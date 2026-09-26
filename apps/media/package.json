@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "The media product, run as a real app over a fake mutable tree. Never published — apps/* proves function before anything consumes it.",
+  "description": "The media product, run as a real app over a fake mutable tree. Never published \u2014 apps/* proves function before anything consumes it.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -20,6 +20,7 @@
     "@tailwindcss/vite": "^4.2.4",
     "gsap": "^3.15.0",
     "hls.js": "^1.7.0",
+    "media-fixture": "workspace:*",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "tailwindcss": "^4.2.4"
