@@ -19,6 +19,7 @@
     "@kolkrabbi/kol-media-client": "workspace:*",
     "@kolkrabbi/kol-notes": "workspace:*",
     "@kolkrabbi/kol-shell": "workspace:*",
+    "@kolkrabbi/kol-styleguide": "workspace:*",
     "@kolkrabbi/kol-theme": "workspace:*",
     "@tailwindcss/vite": "^4.2.4",
     "gsap": "^3.15.0",
