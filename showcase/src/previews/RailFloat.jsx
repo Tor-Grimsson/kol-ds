@@ -10,11 +10,11 @@ export default function RailFloatPreview() {
   return (
     <div className="dark flex flex-wrap items-start gap-6">
       <RailFloat title="Layer" foldable>
-        <LabeledControl variant="float" horizontal label="Visible">
-          <div className="flex w-full justify-end"><ToggleSwitch variant="float" checked={on} onChange={setOn} aria-label="Visible" /></div>
+        <LabeledControl horizontal label="Visible">
+          <div className="flex w-full justify-end"><ToggleSwitch checked={on} onChange={setOn} aria-label="Visible" /></div>
         </LabeledControl>
-        <LabeledControl variant="float" label="Opacity" hint={`${v}%`}>
-          <Slider variant="float" aria-label="Opacity" value={v} onChange={setV} />
+        <LabeledControl label="Opacity" hint={`${v}%`}>
+          <Slider aria-label="Opacity" value={v} onChange={setV} />
         </LabeledControl>
       </RailFloat>
       <RailFloat title="Layer" foldable defaultFolded />

@@ -3,10 +3,10 @@ import { LinkAddRow } from '@kolkrabbi/kol-component'
 
 export const stage = 'full'
 
-export const variants = ['float', 'filled']
+export const variants = ['filled']
 
 /* name · URL · Add link — under the project's head, on the sheet */
-export default function LinkAddRowPreview({ variant = 'float' }) {
+export default function LinkAddRowPreview({ variant = 'filled' }) {
   const [links, setLinks] = useState([])
   return (
     <div className="flex w-full flex-col gap-3">

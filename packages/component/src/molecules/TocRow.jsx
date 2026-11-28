@@ -3,7 +3,7 @@
  * kol-float--style 48:3582). 32 tall on the list radius, 12 in: the number in mono (`kol-float-ruler`, fg-64, two
  * digits), 16 off it the title in `kol-float-hint`. `current` is where the reader is: the row lifts to fg-16 and the
  * title takes the emphasis ink (`aria-current="location"`); the rest sit at fg-64 and brighten under the pointer.
- * `DocsToc variant="float"` draws its list from these.
+ * `DocsToc` draws its list from these.
  *
  * @param {number|string} [number]  padded to two digits when a number
  * @param {ReactNode}     label

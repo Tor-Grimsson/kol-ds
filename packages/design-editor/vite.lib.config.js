@@ -24,6 +24,7 @@ export default defineConfig({
         generators: 'src/packs/generators.js',
         effects: 'src/packs/effects.js',
         motion: 'src/packs/motion.js',
+        'kolbox-pages': 'src/kolbox-pages.js',
       },
       formats: ['es'],
       fileName: (_format, name) => `${name}.js`,

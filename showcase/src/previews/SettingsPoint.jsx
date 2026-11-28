@@ -8,7 +8,7 @@ export default function SettingsPointPreview() {
   const [v, setV] = useState([0.5, 0.5])
   return (
     <div className="w-[198px] max-w-full">
-      <LabeledControl variant="float" label="Centre"><SettingsPoint value={v} onChange={setV} min={-0.5} max={1.5} aria-label="Centre" /></LabeledControl>
+      <LabeledControl label="Centre"><SettingsPoint value={v} onChange={setV} min={-0.5} max={1.5} aria-label="Centre" /></LabeledControl>
     </div>
   )
 }

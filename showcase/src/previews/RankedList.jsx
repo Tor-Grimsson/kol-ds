@@ -2,8 +2,8 @@ import { RankedList } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'md'
 
-/* rows · a trend against `prev` · the empty and loading states · float: the rows in Inter on the float sheet */
-export const variants = ['rows', 'trend', 'empty', 'loading', 'float']
+/* rows · a trend against `prev` · the empty and loading states */
+export const variants = ['rows', 'trend', 'empty', 'loading']
 
 // Inline fixture — links by clicks, last month's in `prev`.
 const rows = [
@@ -25,9 +25,7 @@ export default function RankedListPreview({ variant = 'rows' }) {
       valueLabel="Clicks"
       empty="No clicks this month"
       onPick={() => {}}
-      variant={variant === 'float' ? 'float' : undefined}
     />
   )
-  if (variant === 'float') return <div className="w-full max-w-[560px] bg-surface-secondary rounded-[var(--kol-float-menu-r)] px-5 pb-5 pt-1 flex flex-col">{list}</div>
   return <div className="w-full max-w-[560px] flex flex-col">{list}</div>
 }

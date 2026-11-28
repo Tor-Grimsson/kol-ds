@@ -18,7 +18,7 @@ export default function ProjectCard({ eyebrow, status, title, description, progr
       <h3 className="kol-float-section text-fg-96 mt-9">{title}</h3>
       {description && <p className="kol-float-body text-fg-64 mt-3 max-w-[60ch]">{description}</p>}
       {progress && <div className="mt-16"><ProgressLine label={progress.label} pct={progress.pct} note={progress.note} thick /></div>}
-      {action && <div className="flex justify-end mt-8"><Button variant="float" tone="grey" onClick={onAction} iconRight="arrow-right">{action}</Button></div>}
+      {action && <div className="flex justify-end mt-8"><Button tone="grey" onClick={onAction} iconRight="arrow-right">{action}</Button></div>}
     </section>
   )
 }

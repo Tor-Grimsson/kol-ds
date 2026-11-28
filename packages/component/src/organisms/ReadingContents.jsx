@@ -38,7 +38,7 @@ function ReadingContentsDefault({ book, author, count, chapters = [], current, o
         </div>
       )}
       {(count || chapters.length > 0) && (
-        <LabeledControlSection variant="float" as="nav" aria-label="Contents" rowGap={1}
+        <LabeledControlSection as="nav" aria-label="Contents" rowGap={1}
           label={count && <span className="kol-float-ruler uppercase text-fg-64">{count}</span>}>
           {chapters.map((c, i) => (
             <TocRow key={c.id} number={i + 1} label={c.label} href={c.href} current={c.id === current} onClick={onSelect ? () => onSelect(c.id) : undefined} className="h-9" />
@@ -51,7 +51,7 @@ function ReadingContentsDefault({ book, author, count, chapters = [], current, o
             <span className="kol-float-hint text-fg-64">{progressLabel}</span>
             <span className="kol-float-timecode tabular-nums text-fg-emphasis">{Math.round(progress)}%</span>
           </div>
-          <ProgressBar variant="float" value={progress} ariaLabel={progressLabel} />
+          <ProgressBar value={progress} ariaLabel={progressLabel} />
         </div>
       )}
     </div>

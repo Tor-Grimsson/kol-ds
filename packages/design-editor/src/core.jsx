@@ -10,7 +10,7 @@
 // the built dist/design-editor.css is imported. The lib sheet scopes its
 // resets under .kol-design-editor (the root class stamped below).
 import './index.lib.css'
-import Editor, { EditorProviders, FloatEditor as FloatBody } from './editor/Editor'
+import Editor, { EditorProviders } from './editor/Editor'
 import OutputView, { OutputCanvas, OutputStage } from './editor/OutputView'
 import { useRailExtras, setRailExtras, RAIL_EXTRA_PREFIX } from './railExtras'
 import FilesDialog from './editor/library/FilesDialog'
@@ -72,26 +72,6 @@ export function DesignEditor({ mediaProxyBase, mediaClient, settingsStore } = {}
 export default DesignEditor
 
 /**
- * <FloatDesignEditor /> — the editor in the float chrome (plan-2026-11-05-float-editor W2.1): `DesignEditor` with
- * FloatEditorShell in place of EditorShell — the same engine, state and props. It fills its box; give it a height.
- */
-export function FloatDesignEditor({ mediaProxyBase, mediaClient, settingsStore, className = '' } = {}) {
-  if (mediaProxyBase != null) setMediaProxyBase(mediaProxyBase)
-  if (mediaClient) setMediaClient(mediaClient)
-  useEffect(() => {
-    if (!settingsStore) return
-    setSettingsStore(settingsStore)
-    return () => setSettingsStore(null)
-  }, [settingsStore])
-  useTheme()
-  return (
-    <div className={`kol-design-editor h-full ${className}`.trim()}>
-      <FloatBody />
-    </div>
-  )
-}
-
-/**
  * EditorProviders — the full context stack (error boundary + library > tool >
  * compose > palette > pattern > type) WITHOUT the compose chrome. Exported so
  * a host can mount its own chrome over the same engine: kol-fxr's labs view,
@@ -109,7 +89,7 @@ export { EditorProviders }
 export { OutputView, OutputCanvas, OutputStage }
 
 /**
- * TimelineRail — the Timeline's float Rail with no engine under it (float-views W3.1, 2026-11-04): a layout hands it
+ * TimelineRail — the Timeline's Rail with no engine under it (2026-11-04): a layout hands it
  * rows as data; `timelineView(loop, zoom, now)` is its window. The editor's Timeline renders through the same Rail.
  */
 export { TimelineRail, timelineView } from './editor/params/Timeline'
@@ -125,7 +105,7 @@ export { TimelineRail, timelineView } from './editor/params/Timeline'
 export { setMediaClient, setMediaProxyBase, setSettingsStore }
 
 /** The editor's style (C3): the Style row's app setting, read by a host to pass `<DesignEditor variant>`; the variant
- *  context the shared parts read ('float', 'kolbox' or null). */
+ *  context the shared parts read ('kolbox' or null). */
 export { useAppSettings } from './editor/lib/appSettings'
 export { VariantContext, useVariant, STYLE_OPTIONS } from './editor/variant'
 

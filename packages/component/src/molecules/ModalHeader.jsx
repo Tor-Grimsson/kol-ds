@@ -1,13 +1,12 @@
 import Button from '../atoms/Button.jsx'
 import Avatar from '../atoms/Avatar.jsx'
 import CloseButton from './CloseButton.jsx'
-import Header from './Header.jsx'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
-/* taxonomy-ok: molecule — Avatar (atom) or kol-icons's IconLoader, a title and trailing actions on Button's nav row; the window row nests Button (atom) + CloseButton (molecule); the float window row is Header variant="modal" */
+/* taxonomy-ok: molecule — Avatar (atom) or kol-icons's IconLoader, a title and trailing actions on Button's nav row; the window row nests Button (atom) + CloseButton (molecule) */
 
-/* class-for-class MenuFloatRows' avatar row (menu-system W4.1, 2026-11-07): the nav Button's lg row, `kol-btn-float` on the float */
-const ROW = { float: 'w-full justify-start kol-btn-float', default: 'w-full justify-start h-11 gap-3' }
+/* class-for-class MenuFloatRows' avatar row (menu-system W4.1, 2026-11-07): the nav Button's lg row */
+const ROW = 'w-full justify-start h-11 gap-3'
 /* the classes Button emits for `variant="nav" size="lg"` — the static header draws the same row without the press */
 const NAV_LG = 'kol-btn kol-btn-nav kol-btn-lg kol-mono-16'
 const isSrc = (a) => /[/.:]/.test(a)
@@ -15,38 +14,31 @@ const isSrc = (a) => /[/.:]/.test(a)
 const WINDOW = ['meta', 'nav', 'onMinimise', 'onClose']
 
 /**
- * ModalHeader — The top row of every float sheet and modal: one header, two looks (`default` · `float`), two rows.
- * User 2026-11-07: *"why not just modalheader?"*; 2026-11-08: *"are you both accounting for default and float?"* — the
+ * ModalHeader — The top row of every sheet and modal: two rows.
+ * User 2026-11-07: *"why not just modalheader?"*; 2026-11-08 — the
  * window row that was QuickLookHeader folded in, class for class (QuickLookHeader is its deprecated alias).
  *
  * THE MENU ROW (MenuFloatRows' account row, PanelsMenu's title) — an avatar or a glyph, the title, trailing `actions`. With
  * `onClick` the row is the pressable nav Button; without, the same row as a heading that takes no press. Drawn when
  * `avatar` or `onClick` is set, or when no window control is passed.
  *
- * THE WINDOW ROW (Dialog float, the useModal float prompts, QuickLookFrame) — drawn when `meta`, `nav`, `onMinimise` or
- * `onClose` is passed. Float, it IS `Header variant="modal"` (plan-2026-11-12-one-header W1.1 — deprecated here, use Header).
- * Default: ‹ › n / N · the file's name · its facts · the actions · the close, on
- * `.kol-quicklook-header`. Float (kol-float--style 46:2500): the window's glyph (16, oq-64) · its title in
- * `kol-float-panel` (Inter 13/500) · − minimise · × close, 12 apart, the controls quiet on oq-64 and bright under the
- * pointer. No rule under it — the no-borders law holds on float.
+ * THE WINDOW ROW (QuickLookFrame) — drawn when `meta`, `nav`, `onMinimise` or
+ * `onClose` is passed: ‹ › n / N · the file's name · its facts · the actions · the close, on `.kol-quicklook-header`.
  *
  * @param {ReactNode} title
- * @param {'float'|'default'} [variant='default']
  * @param {string|ReactNode} [avatar]  menu row: a picture url, initials, or a node drawn as is
- * @param {string}    [icon]       a kol-icons name — the menu row's lead when there is no avatar; the float window's glyph
+ * @param {string}    [icon]       a kol-icons name — the menu row's lead when there is no avatar
  * @param {ReactNode} [actions]    trailing controls (before the close on the window row)
  * @param {Function}  [onClick]    menu row: makes the row a press (the account row)
  * @param {ReactNode} [meta]       window, default look: the facts after the name
  * @param {Object}    [nav]        window, default look: `{ index, total, onPrev, onNext }`
- * @param {Function}  [onMinimise] window, float: shows the − control
+ * @param {Function}  [onMinimise] window: shows the − control
  * @param {Function}  [onClose]    window: shows the × control
  * @param {string}    [className]
  */
 export default function ModalHeader(props) {
-  const { title, avatar, icon, actions, variant = 'default', onClick, meta, nav, onMinimise, onClose, className = '' } = props
-  const float = variant === 'float'
+  const { title, avatar, icon, actions, onClick, meta, nav, onMinimise, onClose, className = '' } = props
   if (avatar == null && !onClick && WINDOW.some((k) => k in props)) {
-    if (float) return <Header variant="modal" icon={icon} title={title} end={actions} onMinimise={onMinimise} onClose={onClose} className={className} />
     return (
       <div className={`kol-quicklook-header ${className}`.trim()}>
         {nav?.total > 1 && (
@@ -69,10 +61,10 @@ export default function ModalHeader(props) {
       </div>
     )
   }
-  const cls = `${ROW[float ? 'float' : 'default']} ${className}`.trim()
+  const cls = `${ROW} ${className}`.trim()
   const lead = avatar != null
     ? (typeof avatar === 'string' ? <Avatar {...(isSrc(avatar) ? { src: avatar } : { initial: avatar })} alt="" size="xs" /> : avatar)
-    : icon && <IconLoader name={icon} size={float ? 'var(--kol-float-ic)' : 22} />
+    : icon && <IconLoader name={icon} size={22} />
   const body = <>{lead}{actions ? <span className="flex-1 text-left">{title}</span> : title}{actions && <span className="ml-auto flex shrink-0 items-center pointer-events-auto">{actions}</span>}</>
   if (onClick) return <Button variant="nav" size="lg" className={cls} onClick={onClick}>{body}</Button>
   return <div role="heading" aria-level={2} className={`${NAV_LG} ${cls} cursor-default pointer-events-none`}>{body}</div>

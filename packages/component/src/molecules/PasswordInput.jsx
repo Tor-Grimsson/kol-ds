@@ -6,7 +6,7 @@ import Input from '../atoms/Input.jsx'
  * PasswordInput — A password field with its reveal. `•••••••••••• 👁` (float-everything W3 row 39, 2026-11-04 — the
  * exploration's password field). An `Input type="password"` with the eye at its trailing edge (`eye-on` masked,
  * `eye-off` revealed; 16, oq-64 to oq-96): a press flips the type, the field keeps focus. Every Input prop passes
- * through — `variant="float"` is the capsule, `error` the message under it.
+ * through — `error` is the message under it.
  *
  * @param {boolean} [revealed]      controlled reveal; omit for internal state
  * @param {Function} [onRevealChange]  `(revealed) => void`

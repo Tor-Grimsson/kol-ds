@@ -97,7 +97,7 @@ const timecode = (sec) => `${String(Math.floor(sec)).padStart(2, '0')}:${String(
 /* a float control: an icon on oq ink, the float focus ring, lit when `on`; a `toggle` reports its state */
 function IconButton({ name, label, on = true, toggle = false, size = 14, onClick, disabled, className = '' }) {
   return (
-    <Tooltip label={label} variant="float" asChild>
+    <Tooltip label={label} asChild>
       <button
         type="button" aria-label={label} aria-pressed={toggle ? on : undefined} disabled={disabled}
         onClick={onClick}
@@ -166,7 +166,7 @@ function KeyLane({ track, view, selected, setSelected, writeKeys, lit }) {
         const name = header ? track.names?.[i] : null
         const tip = header ? `${name} · ${secs(kt, view.loop)} s` : `${secs(kt, view.loop)} s · v=${typeof k.v === 'number' ? Math.round(k.v * 100) / 100 : k.v} (alt-click deletes)`
         return (
-          <Tooltip key={i} label={tip} variant="float" asChild>
+          <Tooltip key={i} label={tip} asChild>
             <span
               data-diamond=""
               onPointerDown={onDiamondPointerDown(i)} onPointerMove={onDiamondPointerMove(i)} onPointerUp={onDiamondPointerUp(i)}
@@ -431,7 +431,7 @@ function SelectedKeyEditor({ tracks, selected, setSelected, writeKeys, len }) {
         <span className="kol-float-label text-meta shrink-0">key @ {secs(key.t, len)} s</span>
         {!track.header && (
           <Input
-            variant="float" size="sm" chars={7}
+            size="sm" chars={7}
             type={isNum ? 'number' : 'text'}
             value={String(key.v)}
             onChange={(e) => patchKey({ v: isNum ? Number(e.target.value) || 0 : e.target.value })}
@@ -444,7 +444,7 @@ function SelectedKeyEditor({ tracks, selected, setSelected, writeKeys, len }) {
           onChange={(v) => patchKey({ easing: v === 'custom' ? [...(bezOf(key.easing) ?? EASINGS['in-out'])] : v })}
         />
         <Button
-          variant="float" tone="ghost" size="sm"
+          tone="ghost" size="sm"
           onClick={() => {
             if (track.keys.length > 1) writeKeys(track, track.keys.filter((_, i) => i !== selected.index))
             setSelected(null)
@@ -452,7 +452,7 @@ function SelectedKeyEditor({ tracks, selected, setSelected, writeKeys, len }) {
         >
           Delete key
         </Button>
-        <Button variant="float" tone="ghost" size="sm" className="ml-auto" onClick={() => setSelected(null)}>
+        <Button tone="ghost" size="sm" className="ml-auto" onClick={() => setSelected(null)}>
           Close
         </Button>
       </div>
@@ -648,7 +648,7 @@ export function TimelineRail({ surface = 'solid', title, count = 0, onAdd, mode 
           <span className="kol-float-label text-fg-64">{mode}</span>
           <IconButton name="overlap" label={looping ? 'Loop off' : 'Loop on'} toggle on={looping} onClick={onLoop} />
           <IconButton name="cap-round" label="Fit the loop" on={zoom !== 1} onClick={onFit} />
-          <Tooltip label="Zoom the lanes" variant="float" asChild>
+          <Tooltip label="Zoom the lanes" asChild>
             <button type="button" onClick={onZoom} className="kol-float-timecode text-emphasis leading-none cursor-pointer rounded outline-none focus-visible:shadow-[var(--kol-float-focus)]">{zoom * 100}%</button>
           </Tooltip>
           <IconButton name="nav-create" label={expanded ? 'Fit the timeline to its lanes' : 'Expand the timeline'} on={expanded} onClick={onExpand} />

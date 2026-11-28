@@ -74,23 +74,23 @@ export default function OpenQuestionsRound25() {
         lede="The float views miss the exploration where a shipped part has its own size. Each row shows the part as apps/float renders it beside a plain box at the frame’s size, with both numbers under them. Nothing changes until you rule on a row. The last section asks whether the Rails view stays one page or gets a board with every Rail state."
       />
       <DocSection id="stat-tiles" title="StatTiles float lg">
-        <Row part={<div className="w-[1000px]"><StatTiles variant="float" size="lg" columns="grid-cols-4" items={TRAFFIC} /></div>}
+        <Row part={<div className="w-[1000px]"><StatTiles size="lg" columns="grid-cols-4" items={TRAFFIC} /></div>}
           w={1000} h={132} shipped="143 tall" frame="132 tall" question={KEEP} />
       </DocSection>
       <DocSection id="tabs-row" title="TabsRow float">
-        <Row part={<TabsRow variant="float" surface="solid" size="lg" value={tab} onChange={setTab} ariaLabel="Dashboard" tabs={TABS} />}
+        <Row part={<TabsRow surface="solid" size="lg" value={tab} onChange={setTab} ariaLabel="Dashboard" tabs={TABS} />}
           w={774} h={48} shipped="hug, 719 wide" frame="fixed, 774 wide" question="Keep the tabs hugging their labels, or fix them to the frame’s width?" />
       </DocSection>
       <DocSection id="card-items" title="Card float, items under the head">
-        <Row part={<div className="w-[640px]"><Card variant="float" title="Archive" count={2}><div className="flex gap-16 kol-float-body text-fg-64"><span>buy milk</span><span>call dentist</span></div></Card></div>}
+        <Row part={<div className="w-[640px]"><Card title="Archive" count={2}><div className="flex gap-16 kol-float-body text-fg-64"><span>buy milk</span><span>call dentist</span></div></Card></div>}
           w={640} h={76} shipped="100 tall, items under the head" frame="76 tall, items inline" question="Keep the items under the head, or put them inline as the frame does?" />
       </DocSection>
       <DocSection id="link-add-row" title="LinkAddRow">
-        <Row part={<div className="w-[640px]"><LinkAddRow variant="float" title="kol-vault" href="#" onAdd={noop} /></div>}
+        <Row part={<div className="w-[640px]"><LinkAddRow title="kol-vault" href="#" onAdd={noop} /></div>}
           w={640} h={126} shipped="106 tall" frame="126 tall" question={KEEP} />
       </DocSection>
       <DocSection id="quick-add" title="Quick add">
-        <Row part={<div className="w-[640px]"><InlineAddRow variant="float" label="Quick add — e.g. “Lunch with Ada Friday 12pm”" onAdd={noop} /></div>}
+        <Row part={<div className="w-[640px]"><InlineAddRow label="Quick add — e.g. “Lunch with Ada Friday 12pm”" onAdd={noop} /></div>}
           w={640} h={42} shipped="36 tall" frame="42 tall" question={KEEP} />
       </DocSection>
       <DocSection id="breadcrumb" title="Breadcrumb capsule">
@@ -98,12 +98,12 @@ export default function OpenQuestionsRound25() {
           w={274} h={44} shipped="48 tall" frame="44 tall" question={KEEP} />
       </DocSection>
       <DocSection id="new-task" title="New task Button">
-        <Row part={<Button variant="float" tone="inverted" size="md" iconLeft="plus">New task</Button>}
+        <Row part={<Button tone="inverted" size="md" iconLeft="plus">New task</Button>}
           w={132} h={38} shipped="116 × 36" frame="132 × 38" question={KEEP} />
       </DocSection>
       <DocSection id="filter-capsule" title="Filter capsule">
-        <Row part={<TabsRow variant="float" surface="solid" size="sm" tabs={FILTERS} value={filter} onChange={setFilter} ariaLabel="Task filters"
-          trailing={<Button variant="float" tone="ghost" size="sm">Open only</Button>} />}
+        <Row part={<TabsRow surface="solid" size="sm" tabs={FILTERS} value={filter} onChange={setFilter} ariaLabel="Task filters"
+          trailing={<Button tone="ghost" size="sm">Open only</Button>} />}
           w={706} h={40} shipped="540 × 36" frame="706 × 40" question={KEEP} />
       </DocSection>
       <DocSection id="index-row" title="IndexRow">

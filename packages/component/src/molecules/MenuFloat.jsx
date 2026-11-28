@@ -24,26 +24,20 @@ const FLOAT_ROW = 'w-full justify-start kol-btn-float'
  * @param {Array}    items    `[{ path, label, icon? }]` — destinations, after a divider's worth of nothing
  * @param {string}   active   the item path that is current
  * @param {Function} onPick   `(item | action) => void` — after the row's own press; the sheet closes here
- * @param {'float'} variant  the floating style (round 3, W16 2026-10-31): each row a `kol-btn-float` pill — 40 (48 on touch)
- *                            tall, 12 in, an 18 (20) glyph, the current row oq-16 — in a `.kol-more-sheet-float`; AppFloatNav
- *                            and the signed-out Home pass it. Unset, the rows are A
  * @param {boolean}  itemsFirst  the destinations above the actions (PhoneNav's More, 2026-10-28: the whole nav, then the
  *                            page's buttons); Home's masthead button keeps actions first
  */
-export default function MenuFloatRows({ actions = [], items = [], active, onPick, itemsFirst = false, variant }) {
-  /* the float row's height, inset and gap are the theme's (`.kol-more-sheet-float`, round 3) — no h-11 / gap-3 utility,
-   * which would outrank the components layer */
-  const float = variant === 'float'
-  const rowCls = float ? FLOAT_ROW : 'w-full justify-start h-11 gap-3'
+export default function MenuFloatRows({ actions = [], items = [], active, onPick, itemsFirst = false }) {
+  const rowCls = 'w-full justify-start h-11 gap-3'
   const level = useContext(Level)
-  const glyph = float ? 'var(--kol-float-ic)' : 22
+  const glyph = 22
   const acts = (
     <>
       {actions.map((a) => {
         /* a row with `sub` inside a MenuFloat opens its level instead of picking — the chevron at the row's end */
         const nests = level && a.sub?.length > 0
         /* the account row is the ModalHeader (menu-system W4.1) — avatar · title, pressable */
-        if (a.avatar && !nests) return <ModalHeader key={a.label} variant={float ? 'float' : 'default'} avatar={a.avatar} title={a.label} onClick={() => { onPick?.(a); a.onPress?.() }} />
+        if (a.avatar && !nests) return <ModalHeader key={a.label} avatar={a.avatar} title={a.label} onClick={() => { onPick?.(a); a.onPress?.() }} />
         return (
           /* a nesting row draws its own glyph so the label can take the room between it and the chevron; 8 apart, as Button's */
           <Button key={a.label} variant="nav" size="lg" iconLeft={a.checked === undefined && !nests ? a.icon : undefined} iconSize={glyph} disabled={a.disabled}
@@ -51,7 +45,7 @@ export default function MenuFloatRows({ actions = [], items = [], active, onPick
             aria-haspopup={nests ? 'menu' : undefined} aria-expanded={nests ? level.isOpen(a) : undefined}
             onClick={(e) => { if (nests) { level.open(a, e.currentTarget); return } onPick?.(a); a.onPress?.() }}>
             {a.checked !== undefined && (
-              <span className="inline-flex items-center justify-center shrink-0" style={{ width: float ? 'var(--kol-float-ic)' : 22, height: float ? 'var(--kol-float-ic)' : 22 }}>{a.checked && <IconLoader name="check" size={22} />}</span>
+              <span className="inline-flex items-center justify-center shrink-0" style={{ width: 22, height: 22 }}>{a.checked && <IconLoader name="check" size={22} />}</span>
             )}
             {nests ? <>{a.icon && <IconLoader name={a.icon} size={glyph} />}<span className="flex-1 text-left">{a.label}</span><IconLoader name="chevron-right" size={glyph} className="shrink-0 text-oq-48" /></> : a.label}
           </Button>
@@ -123,7 +117,7 @@ export function MenuFloat({ beside = false, cardClass = '', onLeaf, title, title
     <Level.Provider value={at(depth)}>
       <LevelRows key={`${depth}:${rowKey(trail[depth - 1].row)}`} onKeyDown={keys(depth)}>
         {lead}
-        <MenuFloatRows variant="float" actions={rows} onPick={onLeaf} />
+        <MenuFloatRows actions={rows} onPick={onLeaf} />
       </LevelRows>
     </Level.Provider>
   )

@@ -1,4 +1,4 @@
-import { Button, ButtonGroup, Dropdown, SettingsRow } from '../../float/controls'
+import { Button, ButtonGroup, Dropdown, SettingsRow } from '../../controls'
 import { useEffect, useState } from 'react'
 import { Tooltip } from '@kolkrabbi/kol-component'
 import { useComposeState } from '../state'

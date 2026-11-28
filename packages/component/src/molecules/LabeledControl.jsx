@@ -14,7 +14,7 @@
  *
  * Props:
  *   label  — any node: the label text, or an icon with text (a ToggleSwitch row's glyph). A string takes the
- *            variant's label style (kol-helper-10, tracked; float: the float hint at fg-64).
+ *            variant's label style (kol-helper-10, tracked).
  *   hint   — optional secondary text after the label (lower-case, less
  *            weight). Useful for current-value displays, units, etc.
  *   horizontal — bool. true: the label beside the control (left); false (default): the label above it
@@ -34,11 +34,6 @@
  *   variant — `'panel'` is the hardware panel label (was kol-hardware `PanelLabel`, merged
  *            2026-10-01): `kol-helper-8`, uppercase, hugging the control; it takes
  *            `labelPosition` (`top · bottom · left · right`, default bottom), `labelClass` and `gap`.
- *            `'float'` (float-everything W3 row 37, 2026-11-04): the label over a capsule — the float hint role
- *            (Inter 12) at fg-64, no uppercase, no tracking, `--kol-float-label-gap` from the control; `horizontal` keeps
- *            the same label in the `--kol-float-label-w` column (a `labelWidth` still wins), the row at least the float
- *            sm height. Every float row is this (plan-2026-11-12-float-system W2.1); the wrapper carries
- *            `data-labeled-control`.
  *            `'settings'` (plan-2026-11-12-float-rails-figma W13.1): the generator settings window's row (`Dialog
  *            variant="settings"`): the label in Inter 10 at oq-64, 6 over the control; `horizontal` puts it beside the
  *            control, 8 apart, the label hugging its text (a `labelWidth` still sets a column).
@@ -135,12 +130,11 @@ export default function LabeledControl({
     )
   }
   const showLabel  = !!label
-  const float = variant === 'float'
   const settings = variant === 'settings'
-  const lw = labelWidth ?? (float ? 'var(--kol-float-label-w)' : settings ? 'fit-content' : 48)
-  const gapClass = float ? 'gap-[var(--kol-float-label-gap)]' : settings ? (horizontal ?? inline ? 'gap-2' : 'gap-1.5') : null
+  const lw = labelWidth ?? (settings ? 'fit-content' : 48)
+  const gapClass = settings ? (horizontal ?? inline ? 'gap-2' : 'gap-1.5') : null
   const mark = { 'data-labeled-control': '', ...rest }
-  const labelType = labelClass ?? (float ? 'kol-float-hint text-fg-64' : settings ? SETTINGS_LABEL : 'kol-helper-10 tracking-widest text-meta')
+  const labelType = labelClass ?? (settings ? SETTINGS_LABEL : 'kol-helper-10 tracking-widest text-meta')
   /* a display class from the caller replaces the wrapper's own (`hidden md:flex` must hold) */
   const display = DISPLAY.test(className) ? '' : 'flex'
   /* …and so does a gap class: the caller's spacing, not two utilities racing */
@@ -164,7 +158,7 @@ export default function LabeledControl({
      * showed as "C" or not at all. Label on its line, the value under it. */
     const labelAuto = lw === 'auto'
     return (
-      <div {...mark} className={`${display} ${labelAuto ? `flex-col items-start gap-1 sm:flex-row ${text ? 'sm:items-baseline' : 'sm:items-center'} sm:gap-3` : `${text ? 'items-baseline' : 'items-center'} ${ownGap ? '' : gapClass ?? 'gap-3'}`}${float ? ' min-h-[var(--kol-float-h-sm)]' : ''} ${className}`}>
+      <div {...mark} className={`${display} ${labelAuto ? `flex-col items-start gap-1 sm:flex-row ${text ? 'sm:items-baseline' : 'sm:items-center'} sm:gap-3` : `${text ? 'items-baseline' : 'items-center'} ${ownGap ? '' : gapClass ?? 'gap-3'}`}${className}`}>
         {showLabel && (
           <span
             /* A LABEL NEVER WRAPS (review 2, § 6.2 — the helper law by construction, 01-foundations/03-typography.md:29):

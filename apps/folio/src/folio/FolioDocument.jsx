@@ -137,7 +137,7 @@ export default function FolioDocument() {
         <Masthead onSearch={() => setSearching(true)} />
         <div className="flex flex-col gap-[16px] px-[56px] py-[64px]">
           <p className="kol-folio-section">No such document.</p>
-          <Link to="/" className="kol-folio-body text-folio-green underline">Back to My library</Link>
+          <Link to="/library" className="kol-folio-body text-folio-green underline">Back to My library</Link>
         </div>
       </Frame>
     )

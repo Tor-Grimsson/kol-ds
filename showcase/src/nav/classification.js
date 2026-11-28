@@ -87,7 +87,7 @@ export const TIERS = {
   /* the float cards (float-everything W7 · W10, 2026-11-04): every card is an assembly of nameable parts — a head,
    * rows, a pill, a progress line; a column holding cards is still a card-sized unit, not a region. The three charts
    * are single drawings beside Sparkline: a key, a row of bars, one bar. */
-  SectionHead: 'molecules', FoldedHead: 'molecules', FloatCard: 'molecules', TaskCard: 'molecules',
+  SectionHead: 'molecules', FoldedHead: 'molecules', TaskCard: 'molecules',
   SourceCard: 'molecules', CaptureCard: 'molecules', KanbanColumn: 'molecules', ProjectCard: 'molecules',
   LinkCard: 'molecules', CoverTile: 'molecules', ContinueCard: 'molecules', AssetRow: 'molecules',
   LiveCard: 'molecules', NoteCard: 'molecules', PositionBlock: 'molecules',
@@ -165,7 +165,7 @@ export const TIERS = {
   MenuBar: 'organisms',
   SettingsScaffold: 'organisms', HubSettings: 'organisms', HubSettingsRail: 'organisms', HubDev: 'organisms', HubHome: 'organisms',
   CatalogPage: 'organisms', AppHub: 'modules', AppStudio: 'modules', StudioCreate: 'organisms', StudioDetail: 'organisms', StudioCreateAction: 'atoms', CatalogGrid: 'molecules',
-  PageShell: 'modules', FloatLayout: 'modules',
+  PageShell: 'modules',
   /* the page frames, Modules on the ladder (user ruling 2026-11-03, taxonomy § The ladder) */
   SiteLayout: 'modules', WebsiteLayout: 'modules',
   /* kol-hardware — the panel tier: a rack control is an atom of ITS ladder */
@@ -318,7 +318,7 @@ export const FUNCTIONS_BY_NAME = {
   ToolRail: 'input', ToolRailSlot: 'action', PropertyRail: 'input', DocumentCapsule: 'navigation', GlobalActions: 'action', TopControlsBar: 'navigation', PanelsRestore: 'action',
   ReaderBar: 'navigation', ProgressDock: 'navigation', RailTrigger: 'navigation', RailFlyout: 'navigation', RailDisplayControls: 'action',
   AccountFooter: 'display', Breadcrumb: 'wayfinding', FooterStrip: 'display', PeriodNav: 'navigation', DataStatus: 'feedback',
-  FloatLayout: 'structure', FloatActionMenu: 'overlay',
+  FloatActionMenu: 'overlay',
   /* the one float Rail shell (plan-2026-11-12-float-system W4.1) — kol-component, re-exported by kol-shell */
   RailFloat: 'structure', RailHeader: 'structure', // its header (plan-2026-11-12-float-rails-figma W4.1)
   RailSwitcher: 'navigation', // the narrow rail that switches spaces (plan-2026-11-20-kolbox-everything-left W1.1)
@@ -421,7 +421,7 @@ export const FUNCTIONS_BY_NAME = {
   DashboardGrid: 'structure', GridCard: 'structure', DashTooltip: 'overlay',
   Card: 'structure', RankedList: 'display', StatTiles: 'display', DetailsOverlay: 'overlay',
   /* the float cards (2026-11-04) */
-  SectionHead: 'structure', FoldedHead: 'navigation', FloatCard: 'display', TaskCard: 'display',
+  SectionHead: 'structure', FoldedHead: 'navigation', TaskCard: 'display',
   SourceCard: 'feedback', CaptureCard: 'display', KanbanColumn: 'structure', ProjectCard: 'display',
   LinkCard: 'navigation', CoverTile: 'media', ContinueCard: 'display', AssetRow: 'display',
   LiveCard: 'display', NoteCard: 'display', PositionBlock: 'display',
@@ -550,8 +550,8 @@ export const DEPRECATED = [
   /* ShellSidebar = ShellRail, WorkshopSidebar = WorkshopRail, WorkshopDefaultSidebar = WorkshopDefaultRail (2026-11-08, user: "if it comes to view form the sides ITS RAIL") */
   /* Dialog = ModalDialog, LabWindow = ModalLab (2026-11-12, the family word leads) */
   'Dialog', 'LabWindow',
-  /* FloatModule = RailFloat, FloatModuleHeader = RailHeader variant="float" (2026-11-12, the family word leads) */
-  'FloatModule', 'FloatModuleHeader',
+  /* FloatModule = RailFloat (2026-11-12, the family word leads) */
+  'FloatModule',
   'ShellSidebar', 'WorkshopSidebar', 'WorkshopDefaultSidebar',
   /* Icon = IconLoader (2026-11-08, user: "rename icon to iconloader that is the fucking name") */
   'Icon',

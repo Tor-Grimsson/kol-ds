@@ -287,95 +287,6 @@ importers:
         specifier: ^8.0.10
         version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
 
-  apps/controls:
-    dependencies:
-      '@floating-ui/react':
-        specifier: ^0.27.19
-        version: 0.27.19(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-hardware':
-        specifier: workspace:*
-        version: link:../../packages/hardware
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-
-  apps/curves:
-    dependencies:
-      '@floating-ui/react':
-        specifier: ^0.27.19
-        version: 0.27.19(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-hardware':
-        specifier: workspace:*
-        version: link:../../packages/hardware
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      media-fixture:
-        specifier: workspace:*
-        version: link:../media-fixture
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-
   apps/document:
     dependencies:
       '@floating-ui/react':
@@ -547,110 +458,6 @@ importers:
         specifier: ^5.2.0
         version: 5.2.0(rollup@4.62.2)(typescript@6.0.3)(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
 
-  apps/fixtures:
-    dependencies:
-      '@floating-ui/react':
-        specifier: ^0.27.19
-        version: 0.27.19(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@kolkrabbi/kol-brand':
-        specifier: workspace:*
-        version: link:../../packages/brand
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-markdown':
-        specifier: workspace:*
-        version: link:../../packages/markdown
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      media-fixture:
-        specifier: workspace:*
-        version: link:../media-fixture
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-      voyager-fixture:
-        specifier: workspace:*
-        version: link:../voyager-fixture
-      workshop-fixture:
-        specifier: workspace:*
-        version: link:../workshop-fixture
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-
-  apps/float:
-    dependencies:
-      '@kolkrabbi/design-editor':
-        specifier: workspace:*
-        version: link:../../packages/design-editor
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-dashboards':
-        specifier: workspace:*
-        version: link:../../packages/dashboards
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-styleguide':
-        specifier: workspace:*
-        version: link:../../packages/styleguide
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-      vite-plugin-svgr:
-        specifier: ^5.2.0
-        version: 5.2.0(rollup@4.62.2)(typescript@6.0.3)(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-
   apps/folio:
     dependencies:
       '@codemirror/autocomplete':
@@ -794,52 +601,6 @@ importers:
         specifier: ^8.0.10
         version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
 
-  apps/hub:
-    dependencies:
-      '@floating-ui/react':
-        specifier: ^0.27.19
-        version: 0.27.19(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@kolkrabbi/kol-brand':
-        specifier: workspace:*
-        version: link:../../packages/brand
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      gsap:
-        specifier: ^3.15.0
-        version: 3.15.0
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-
   apps/identity:
     dependencies:
       '@floating-ui/react':
@@ -879,58 +640,6 @@ importers:
       vite:
         specifier: ^8.0.10
         version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-
-  apps/labs:
-    dependencies:
-      '@kolkrabbi/design-editor':
-        specifier: workspace:*
-        version: link:../../packages/design-editor
-      '@kolkrabbi/kol-brand':
-        specifier: workspace:*
-        version: link:../../packages/brand
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-media-client':
-        specifier: workspace:*
-        version: link:../../packages/media-client
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      media-fixture:
-        specifier: workspace:*
-        version: link:../media-fixture
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-      vite-plugin-svgr:
-        specifier: ^5.2.0
-        version: 5.2.0(rollup@4.62.2)(typescript@6.0.3)(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
 
   apps/layouts:
     dependencies:
@@ -1102,58 +811,6 @@ importers:
         specifier: ^8.0.10
         version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
 
-  apps/media:
-    dependencies:
-      '@floating-ui/react':
-        specifier: ^0.27.19
-        version: 0.27.19(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-media-client':
-        specifier: workspace:*
-        version: link:../../packages/media-client
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      gsap:
-        specifier: ^3.15.0
-        version: 3.15.0
-      hls.js:
-        specifier: ^1.7.0
-        version: 1.7.3
-      media-fixture:
-        specifier: workspace:*
-        version: link:../media-fixture
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-
   apps/media-fixture:
     dependencies:
       '@kolkrabbi/kol-component':
@@ -1281,43 +938,6 @@ importers:
       vite:
         specifier: ^8.0.10
         version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-
-  apps/minimal:
-    dependencies:
-      '@kolkrabbi/design-editor':
-        specifier: workspace:*
-        version: link:../../packages/design-editor
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      media-fixture:
-        specifier: workspace:*
-        version: link:../media-fixture
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-      vite-plugin-svgr:
-        specifier: ^5.2.0
-        version: 5.2.0(rollup@4.62.2)(typescript@6.0.3)(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
 
   apps/mixer:
     dependencies:
@@ -1456,64 +1076,6 @@ importers:
         specifier: ^8.0.10
         version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
 
-  apps/note:
-    dependencies:
-      '@floating-ui/react':
-        specifier: ^0.27.19
-        version: 0.27.19(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@kolkrabbi/kol-brand':
-        specifier: workspace:*
-        version: link:../../packages/brand
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-media-client':
-        specifier: workspace:*
-        version: link:../../packages/media-client
-      '@kolkrabbi/kol-notes':
-        specifier: workspace:*
-        version: link:../../packages/notes
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      gsap:
-        specifier: ^3.15.0
-        version: 3.15.0
-      hls.js:
-        specifier: ^1.7.0
-        version: 1.7.3
-      media-fixture:
-        specifier: workspace:*
-        version: link:../media-fixture
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-
   apps/note-hub:
     dependencies:
       '@floating-ui/react':
@@ -1537,153 +1099,6 @@ importers:
       '@kolkrabbi/kol-notes':
         specifier: workspace:*
         version: link:../../packages/notes
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      gsap:
-        specifier: ^3.15.0
-        version: 3.15.0
-      hls.js:
-        specifier: ^1.7.0
-        version: 1.7.3
-      media-fixture:
-        specifier: workspace:*
-        version: link:../media-fixture
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-
-  apps/overlays:
-    dependencies:
-      '@floating-ui/react':
-        specifier: ^0.27.19
-        version: 0.27.19(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-
-  apps/panels:
-    dependencies:
-      '@kolkrabbi/design-editor':
-        specifier: workspace:*
-        version: link:../../packages/design-editor
-      '@kolkrabbi/kol-brand':
-        specifier: workspace:*
-        version: link:../../packages/brand
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-media-client':
-        specifier: workspace:*
-        version: link:../../packages/media-client
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-      vite-plugin-svgr:
-        specifier: ^5.2.0
-        version: 5.2.0(rollup@4.62.2)(typescript@6.0.3)(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-
-  apps/presentation:
-    dependencies:
-      '@floating-ui/react':
-        specifier: ^0.27.19
-        version: 0.27.19(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@kolkrabbi/kol-brand':
-        specifier: workspace:*
-        version: link:../../packages/brand
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-deck':
-        specifier: workspace:*
-        version: link:../../packages/deck
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-media-client':
-        specifier: workspace:*
-        version: link:../../packages/media-client
       '@kolkrabbi/kol-shell':
         specifier: workspace:*
         version: link:../../packages/shell
@@ -2006,55 +1421,6 @@ importers:
         specifier: ^8.0.10
         version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
 
-  apps/randomiser:
-    dependencies:
-      '@kolkrabbi/design-editor':
-        specifier: workspace:*
-        version: link:../../packages/design-editor
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-media-client':
-        specifier: workspace:*
-        version: link:../../packages/media-client
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      media-fixture:
-        specifier: workspace:*
-        version: link:../media-fixture
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-      vite-plugin-svgr:
-        specifier: ^5.2.0
-        version: 5.2.0(rollup@4.62.2)(typescript@6.0.3)(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-
   apps/resume:
     dependencies:
       '@floating-ui/react':
@@ -2165,55 +1531,6 @@ importers:
         specifier: ^8.0.10
         version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
 
-  apps/shell:
-    dependencies:
-      '@floating-ui/react':
-        specifier: ^0.27.19
-        version: 0.27.19(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@kolkrabbi/kol-brand':
-        specifier: workspace:*
-        version: link:../../packages/brand
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      gsap:
-        specifier: ^3.15.0
-        version: 3.15.0
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      react-router-dom:
-        specifier: ^7.14.2
-        version: 7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-
   apps/site-hub:
     dependencies:
       '@floating-ui/react':
@@ -2309,49 +1626,6 @@ importers:
         specifier: ^8.0.10
         version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
 
-  apps/studio:
-    dependencies:
-      '@floating-ui/react':
-        specifier: ^0.27.19
-        version: 0.27.19(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      gsap:
-        specifier: ^3.15.0
-        version: 3.15.0
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-
   apps/studio-hub:
     dependencies:
       '@floating-ui/react':
@@ -2401,52 +1675,6 @@ importers:
         specifier: ^8.0.10
         version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
 
-  apps/style:
-    dependencies:
-      '@floating-ui/react':
-        specifier: ^0.27.19
-        version: 0.27.19(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      react-router-dom:
-        specifier: ^7.14.2
-        version: 7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-      vite-plugin-svgr:
-        specifier: ^5.2.0
-        version: 5.2.0(rollup@4.62.2)(typescript@6.0.3)(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-
   apps/tuner:
     dependencies:
       '@floating-ui/react':
@@ -2491,61 +1719,6 @@ importers:
         version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
 
   apps/voyager-fixture: {}
-
-  apps/workshop:
-    dependencies:
-      '@floating-ui/react':
-        specifier: ^0.27.19
-        version: 0.27.19(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@kolkrabbi/kol-brand':
-        specifier: workspace:*
-        version: link:../../packages/brand
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-markdown':
-        specifier: workspace:*
-        version: link:../../packages/markdown
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@kolkrabbi/kol-workshop':
-        specifier: workspace:*
-        version: link:../../packages/workshop
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      react-router-dom:
-        specifier: ^7.14.2
-        version: 7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-      workshop-fixture:
-        specifier: workspace:*
-        version: link:../workshop-fixture
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
 
   apps/workshop-fixture:
     dependencies:
@@ -3127,6 +2300,9 @@ importers:
       '@kolkrabbi/kol-dashboards':
         specifier: workspace:*
         version: link:../packages/dashboards
+      '@kolkrabbi/kol-deck':
+        specifier: workspace:*
+        version: link:../packages/deck
       '@kolkrabbi/kol-foundry':
         specifier: workspace:*
         version: link:../packages/foundry
@@ -3145,6 +2321,9 @@ importers:
       '@kolkrabbi/kol-media-client':
         specifier: workspace:*
         version: link:../packages/media-client
+      '@kolkrabbi/kol-notes':
+        specifier: workspace:*
+        version: link:../packages/notes
       '@kolkrabbi/kol-print':
         specifier: workspace:*
         version: link:../packages/print
@@ -3190,6 +2369,9 @@ importers:
       hls.js:
         specifier: ^1.6.15
         version: 1.6.16
+      media-fixture:
+        specifier: workspace:*
+        version: link:../apps/media-fixture
       opentype.js:
         specifier: ^1.3.4
         version: 1.3.5

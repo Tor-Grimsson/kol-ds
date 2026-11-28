@@ -18,13 +18,11 @@ sources:
   - packages/theme/kol-components-shell.css
   - packages/design-editor/src/editor/kolbox
   - apps/kolbox/src
-  - apps/editor/src/kolbox
   - .kol/llm-context/plan-2026-11-18-kolbox-system.md
 tags:
   - domain/compositions
   - domain/editor
 related:
-  - "[[24-float-system|float system]]"
   - "[[14-design-editor-system|design-editor system]]"
   - "[[../01-foundations/09-sizes|sizes]]"
   - "[[../01-foundations/03-typography|typography]]"
@@ -37,7 +35,7 @@ related:
 |---|---|---|---|---|---|
 | kolbox | `variant="kolbox"` | `data-theme-variant="kolbox"` (colors only) | [[../01-foundations/09-sizes\|sizes § Kolbox widths]] | `kol-kolbox-*` roles, [[../01-foundations/03-typography\|typography § Kolbox roles]] | `pnpm editor` with Settings › Style Kolbox |
 
-**Kolbox** is KOL's third look, after the default and [[24-float-system|float]]: the editor, Labs and Morph chrome in the
+**Kolbox** is KOL's third look, after the default and float (out since 2026-11-27): the editor, Labs and Morph chrome in the
 groovebox style (Figma `SgfHBi22F7tYO7GHIorUbv`; his editor design is node 149:26890). Docked rails 240 wide on a
 warm ground, 24 controls (`--kol-kolbox-ctl`, one token), Inter 12 labels, a solid accent for the armed tool and the lit menu row, and one floating
 surface for everything that floats (`.kol-kolbox-surface`, the dock's shadow). It moved from `apps/kolbox/src/ui` into
@@ -75,8 +73,9 @@ and the confirm bridge (`ask.js`); beside it `search/`, `app/` (Settings, the na
 bottom bar `PhoneNav`, the shell's states `chrome.js`, the rails' drag `RailResize.jsx`), `files/`, `editor/` (the inspector, layers, windows, export, the generator, Tune), `labs/`,
 `morph/`, `randomiser/`, `pages/` (Editor, Labs, Morph, Randomiser), the screens' host `KolboxView.jsx` and the sheet
 `kolbox.css`. `<DesignEditor variant="kolbox">` mounts them ([[14-design-editor-system|design-editor system]]).
-Home and Library are host pages, not the engine's: their one copy is in `apps/editor/src/kolbox/` (`pages/Home.jsx`,
-`pages/Library.jsx`, `home/`, `library/`, `ui/HomeRail.jsx`), handed to the editor as its `pages` prop. `apps/kolbox`
+Home and Library are host pages, not the engine's: their one copy is in the package's `src/editor/kolbox/`
+(`pages/Home.jsx`, `pages/Library.jsx`, `home/`, `library/`, `ui/HomeRail.jsx`), shipped as
+`@kolkrabbi/design-editor/kolbox-pages` and handed to the editor as its `pages` prop. `apps/kolbox`
 imports the engine's screens and apps/editor's host pages back and keeps only its router and the Dev pages, until it
 retires. Each is built from the package parts above.
 
@@ -170,8 +169,8 @@ top rail: its file is in `_tmp/2026-11-20-top-rail-retired/`.
 | Undocked (Minimize UI, ⇧⌘§) | Two pills over the canvas, the canvas edge to edge, the dock stays: left `RailPill` (the mark opens the main menu, the file name, the toggle that docks again), right `RailPillRight` (account, zoom, Preview). Under them the parts chosen in View › Panels float (Pages, Layers, Properties); docking shows everything, undocking brings the same choice back | `ui/LeftRail.jsx`, `ui/RightRail.jsx` |
 | Hidden (Show/Hide UI, §) | The canvas alone; the key returns to the state it was pressed in | `app/chrome.js` |
 | Minimize left navigation bar (`\`) | RailSwitcher goes on every screen, the left rail moves to the edge; on the editor the mark then stands before the file name. In kolbox the rails' own key is ⇧\ (the editor's left rail, Labs' rails, Home's rail) | View menu, `app/chrome.js` `useSwitcherKey` |
-| Media | The switcher's Media opens the Library on its MEDIA tab: the host's media client, or the editor's sample library with its one line | `apps/editor/src/kolbox/pages/Library.jsx`, `app/sampleMedia.js` |
-| Home's files | Several select (press, ⇧ range, ⌘ add, a band over the ground); the menu's verbs act on all; they drag onto a rail folder or Trash, lit while over it | `apps/editor/src/kolbox/pages/Home.jsx`, `ui/HomeRail.jsx` |
+| Media | The switcher's Media opens the Library on its MEDIA tab: the host's media client, or the editor's sample library with its one line | `packages/design-editor/src/editor/kolbox/pages/Library.jsx`, `app/sampleMedia.js` |
+| Home's files | Several select (press, ⇧ range, ⌘ add, a band over the ground); the menu's verbs act on all; they drag onto a rail folder or Trash, lit while over it | `packages/design-editor/src/editor/kolbox/pages/Home.jsx`, `ui/HomeRail.jsx` |
 | Rail sizes | Each rail resizes by a drag on its canvas-side edge (`col-resize`), the Pages and Layers line by a drag (`row-resize`); floor 240 for the rails, 96 for Pages, the kit's ceiling three times the default; a double press puts it back; remembered | `app/RailResize.jsx` on the kit's `useDragResize`, the sizes in `kolbox.css` |
 
 The state, the floating choice and the sizes are kept in this browser profile's storage, as the rulers are. The View

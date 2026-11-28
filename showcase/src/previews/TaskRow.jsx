@@ -11,7 +11,7 @@ export default function TaskRowPreview() {
       {tasks.map((t) => (
         <TaskRow key={t.id} title={t.title} date={t.date} done={t.done} onDone={(v) => setTasks((ts) => ts.map((x) => (x.id === t.id ? { ...x, done: v } : x)))} onDate={() => {}} />
       ))}
-      <InlineAddRow variant="float" size="sm" label="New brief" onAdd={(title) => setTasks((ts) => [...ts, { id: Date.now(), title, done: false }])} />
+      <InlineAddRow size="sm" label="New brief" onAdd={(title) => setTasks((ts) => [...ts, { id: Date.now(), title, done: false }])} />
     </div>
   )
 }

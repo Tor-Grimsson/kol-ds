@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-dashboards
 
+## 0.18.0 — 2026-11-27
+
+- **BREAKING: float is out** (ARCHITECTURE §8, 2026-11-27, no aliases). `FloatCard` is gone; `Card`, `StatTiles`, `RankedList` and `LineChart` lose `variant="float"` and its float-only props.
+
 ## 0.17.0 — 2026-11-12
 
 plan-2026-11-12-one-header W2.1 leftovers:

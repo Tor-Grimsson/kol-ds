@@ -206,6 +206,21 @@ Unlayered rules outrank every layered rule regardless of specificity or source o
 
 Static assets (fonts, images, favicons) live in **one** `public/` at the repo root — never per-app copies. Every Vite app points at it via `publicDir: '../public'` in its config (native mechanism, preferred); a **symlink** is the fallback only for tools that can't be configured. Rationale: multiple `public/` dirs per repo made assets untrackable. **Do not** create a second `public/` — point or link to the root one.
 
+## §8 — One component set; a theme is values only (2026-11-27 user ruling)
+
+*"in DS we want just ONE set of components with themes"* — *"otherwise we have 3 sets, the showcase components, folio
+and editor, I dont want that"*. There is one set of components with one markup. A **theme** (kolbox, folio, the default)
+is values only — colours, fonts, radius, heights, padding — as CSS variables under the theme's name. A component never
+asks which theme it is in. A `variant` is a different job (a toggle vs a field), never a look.
+
+State on the day of the ruling: kolbox has 204 and folio 81 `variant="kolbox"` / `variant="folio"` branches with their
+own markup and classes; that is three sets, and it is the defect. They fold in family by family: what a branch changes as
+a value becomes the theme's variable, a different markup is ruled on (real variant, shared by everyone, or dropped), and
+the branch goes to `_tmp/`. Float is out (2026-11-24) and is not migrated. Audit: `_tmp/2026-11-27-theme-audit/`.
+
+**Do not** add a `variant="<theme>"` branch or a `--<theme>` class to a component. A font, size or colour that differs
+by theme is a theme variable, not a component property.
+
 ## §N — Non-goals (do not reopen without an explicit ask)
 
 - No build/transpile pipeline for packages (§4) — one ruled exception, `design-editor`, an embeddable app rather than a component set; the exception is the build step and nothing else.

@@ -83,7 +83,7 @@ import { Input, Menu } from '@kolkrabbi/kol-component'
  * depth — `sub`, the More's `actions` and the transport's `sheetFor` rows alike (MenuFloat). On the `dock` a
  * level opens BESIDE its row (the + menu's popover); on every phone variant it REPLACES the card's rows under a Back row. A
  * leaf runs and closes every level; Escape and an outside press close all; ↑ ↓ move, → / Enter open a level, ← goes back one.
- * Its menus are the floating style B (`variant="float"` on the rows, `.kol-more-sheet-float`) — the board's.
+ * Its menus are the floating style B — the board's.
  * @param {boolean} menuBorder  the sheets' 1px hairline (`.kol-more-sheet-bordered`) — off by default, the board's menus have none
  * THE FOUR VARIANTS (user ruling 2026-10-30): `mobile` · `dock` · `panel` · `transport` — nothing else.
  *
@@ -221,7 +221,7 @@ function FloatNav({ items = [], currentPath = '/', onNavigate, actions = [], sha
       {sub && (
         <div className={`kol-phone-nav-more ${card}`} role="menu" aria-label={inBar.find((i) => key(i) === sub)?.label} style={overSlot(inBar.findIndex((i) => key(i) === sub))}>
           <MenuFloat beside={dock} cardClass={card} onLeaf={pickSub} title={inBar.find((i) => key(i) === sub)?.label}>
-            <MenuFloatRows variant="float" actions={inBar.find((i) => key(i) === sub)?.sub} onPick={pickSub} />
+            <MenuFloatRows actions={inBar.find((i) => key(i) === sub)?.sub} onPick={pickSub} />
           </MenuFloat>
         </div>
       )}
@@ -234,16 +234,16 @@ function FloatNav({ items = [], currentPath = '/', onNavigate, actions = [], sha
         <div className={`kol-phone-nav-more ${card}`} role="menu" aria-label="More" style={sheetStyle}>
           {/* the nav, the page's actions, then the pinned foot (frame A2) */}
           <MenuFloat cardClass={card} onLeaf={pickMoreLeaf} title="More">
-          <MenuFloatRows variant="float" actions={actions} items={before} itemsFirst active={active} onPick={(x) => { setOpen(false); if (x.onPress && !actions.includes(x)) { x.onPress(); return } if (x.path) onNavigate?.(x.path) }} />
-          {after.length > 0 && <MenuFloatRows variant="float" items={after} active={active} onPick={(x) => { setOpen(false); if (x.onPress) { x.onPress(); return } if (x.path) onNavigate?.(x.path) }} />}
+          <MenuFloatRows actions={actions} items={before} itemsFirst active={active} onPick={(x) => { setOpen(false); if (x.onPress && !actions.includes(x)) { x.onPress(); return } if (x.path) onNavigate?.(x.path) }} />
+          {after.length > 0 && <MenuFloatRows items={after} active={active} onPick={(x) => { setOpen(false); if (x.onPress) { x.onPress(); return } if (x.path) onNavigate?.(x.path) }} />}
           </MenuFloat>
         </div>
       )}
       {dock && (
         <PopoverPanel popover={morePop} panel={false} focus={false} className={card} style={{ minWidth: 220, maxWidth: 'calc(100vw - 24px)' }}>
           <MenuFloat beside cardClass={card} onLeaf={pickMoreLeaf} title="More">
-          <MenuFloatRows variant="float" actions={actions} items={before} itemsFirst active={active} onPick={(x) => { setOpen(false); if (x.onPress && !actions.includes(x)) { x.onPress(); return } if (x.path) onNavigate?.(x.path) }} />
-          {after.length > 0 && <MenuFloatRows variant="float" items={after} active={active} onPick={(x) => { setOpen(false); if (x.onPress) { x.onPress(); return } if (x.path) onNavigate?.(x.path) }} />}
+          <MenuFloatRows actions={actions} items={before} itemsFirst active={active} onPick={(x) => { setOpen(false); if (x.onPress && !actions.includes(x)) { x.onPress(); return } if (x.path) onNavigate?.(x.path) }} />
+          {after.length > 0 && <MenuFloatRows items={after} active={active} onPick={(x) => { setOpen(false); if (x.onPress) { x.onPress(); return } if (x.path) onNavigate?.(x.path) }} />}
           </MenuFloat>
         </PopoverPanel>
       )}
@@ -364,8 +364,8 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
     const main = canH ? tabs[tabs.length - 1] : null
     const shown = canH ? tabs.slice(0, -1).filter((t) => !isH || t.selected) : tabs
     const slot = (t) => (
-      <Tooltip key={t.value} variant="float" placement={top ? 'bottom' : 'top'} offset={12} label={t.label}>
-        <Button variant="float" tone="ghost" iconOnly={t.icon} aria-label={t.label} pressed={t.selected} onClick={() => press(t.value)} />
+      <Tooltip key={t.value} placement={top ? 'bottom' : 'top'} offset={12} label={t.label}>
+        <Button tone="ghost" iconOnly={t.icon} aria-label={t.label} pressed={t.selected} onClick={() => press(t.value)} />
       </Tooltip>
     )
     /* the desktop capsule — ToolRail's slots laid in a row; the sheet sits over its slot (6 in + 40 a slot + 18 its centre,
@@ -379,7 +379,7 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
         {sheet && (
           <div className={`kol-phone-nav-more kol-more-sheet kol-more-sheet-float ${floatSurfaceClass(surface, true)}${menuBorder ? ' kol-more-sheet-bordered' : ''}`} role="menu" aria-label={items[at]?.label} style={capsuleSheet}>
             <MenuFloat onLeaf={() => setSheet(null)} title={items[at]?.label}>
-              <MenuFloatRows variant="float" actions={sheetFor[sheet]} onPick={() => setSheet(null)} />
+              <MenuFloatRows actions={sheetFor[sheet]} onPick={() => setSheet(null)} />
             </MenuFloat>
           </div>
         )}
@@ -405,7 +405,7 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
       {sheet && (
         <div className={`kol-phone-nav-more kol-more-sheet kol-more-sheet-float ${floatSurfaceClass(surface, true)}${menuBorder ? ' kol-more-sheet-bordered' : ''}`} role="menu" aria-label={items[at]?.label} style={sheetStyle}>
           <MenuFloat onLeaf={() => setSheet(null)} title={items[at]?.label}>
-            <MenuFloatRows variant="float" actions={sheetFor[sheet]} onPick={() => setSheet(null)} />
+            <MenuFloatRows actions={sheetFor[sheet]} onPick={() => setSheet(null)} />
           </MenuFloat>
         </div>
       )}

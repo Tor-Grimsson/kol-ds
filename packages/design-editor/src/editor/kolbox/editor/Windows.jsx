@@ -71,13 +71,16 @@ export function useWindowEvents(setOpen) {
   return useCallback((id) => (WINDOWS_BY_ID[id].event ? fire(id) : setOpen(id)), [setOpen])
 }
 
+/* Settings opened by the #/settings address (app/SettingsHost.jsx) closes back to the screen's address */
+const closeSettings = (onClose) => () => { onClose(); window.dispatchEvent(new CustomEvent('kolbox:settings-closed')) }
+
 /* the generator window (round 3, 1.1) is mounted beside them and opens on the engine's own generator state, not here */
 /* view: the chrome the windows open on (Shortcuts lists its keys), 'editor' unless Labs or Morph says (round 4, 7.3) */
 export default function Windows({ open, onClose, view }) {
   const Window = WINDOWS_BY_ID[open]?.Window
   return (
     <>
-      {Window && <Window onClose={onClose} view={view} />}
+      {Window && <Window onClose={open === 'settings' ? closeSettings(onClose) : onClose} view={view} />}
       <GeneratorWindowHost />
       <MotionWindowHost />
       {/* the small dialogs (round 3, 3.1): the bake's progress, the media picker. The prompt and the confirm every

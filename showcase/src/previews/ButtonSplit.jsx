@@ -2,7 +2,7 @@ import { ButtonSplit } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-export const variants = ['default', 'float', 'kolbox', 'folio']
+export const variants = ['default', 'kolbox', 'folio']
 
 const noop = () => {}
 const items = [{ label: 'Export PNG', onPress: noop }, { label: 'Export loop (webm)', onPress: noop }, { label: 'Record', onPress: noop }, { label: 'Batch export', onPress: noop }]

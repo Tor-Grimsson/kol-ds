@@ -3,7 +3,7 @@
  *
  * `items` are `[{ label, color?, dashed? }]` — the first series in the ink, the rest at fg-48 unless `color` says
  * otherwise, `dashed` draws the swatch as the comparison line; `interval` ("DAILY") closes the row in mono. Mono
- * timecode throughout. `LineChart variant="float"` draws one from its `legend`. */
+ * timecode throughout. `LineChart` draws one from its `legend`. */
 export default function Legend({ items = [], interval, className = '' }) {
   return (
     <div className={`flex items-center gap-4 kol-float-timecode whitespace-nowrap ${className}`.trim()}>

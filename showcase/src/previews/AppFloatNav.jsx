@@ -1,8 +1,7 @@
-import { Button, Input, SegmentedToggle, TabsRow, Tooltip, floatSurfaceClass } from '@kolkrabbi/kol-component'
-import { AccountForm, AppFloatNav } from '@kolkrabbi/kol-shell'
+import { AppFloatNav } from '@kolkrabbi/kol-shell'
 
 /* THE APPFLOATNAV BOARD (FloatingStyleAndSignInDemos § 5 — *"DS should consider hosting such a page on showcase"*; round 3's
- * values, W16 2026-10-31). Every variant on every surface over a busy ground, then the float controls on each surface.
+ * values, W16 2026-10-31). Every variant on every surface over a busy ground.
  * The nav is fixed to the viewport; each frame is transformed, so it is the nav's containing block and the nav sits in it. */
 
 export const stage = 'full'
@@ -71,37 +70,6 @@ function Frame({ label, children, height = 280 }) {
   )
 }
 
-/* the float controls on one surface: buttons at each size, a field, the menu, the toggle, the tabs, the box */
-function Controls({ surface }) {
-  return (
-    <div data-controls={surface} className="flex flex-col gap-4 rounded-[var(--kol-radius-sm)] p-5 min-w-0" style={GROUND}>
-      <div className="flex flex-wrap items-center gap-3">
-        {['sm', 'md', 'lg'].map((size) => (
-          <Button key={size} data-size={size} variant="float" size={size}>Sign in</Button>
-        ))}
-        <Tooltip label="Labs" variant="float" placement="top"><Button variant="float" tone="grey" iconOnly="globe" size="md" aria-label="Labs" /></Tooltip>
-      </div>
-      <div className={`kol-more-sheet kol-more-sheet-float ${floatSurfaceClass(surface, true)} w-[230px]`} role="menu" aria-label="More">
-        {MORE.map((r, i) => (
-          <Button key={r.label} variant="nav" size="lg" iconLeft={r.icon} iconSize="var(--kol-float-ic)" aria-current={i === 2 ? 'page' : undefined} className="w-full justify-start kol-btn-float">{r.label}</Button>
-        ))}
-      </div>
-      <SegmentedToggle variant="float" surface={surface} value="grid" onChange={() => {}} options={[{ value: 'grid', label: 'Grid' }, { value: 'list', label: 'List' }, { value: 'columns', label: 'Columns' }]} ariaLabel="View" className="self-start" />
-      <TabsRow variant="float" value="all" onChange={() => {}} tabs={[{ id: 'all', label: 'All' }, { id: 'laptops', label: 'Laptops' }, { id: 'desktops', label: 'Desktops' }]} ariaLabel="Kind" />
-      <AccountForm
-        variant="box"
-        surface={surface}
-        title="Sign in"
-        fields={[{ id: 'email', placeholder: 'Email', autoComplete: 'email' }, { id: 'password', placeholder: 'Password', type: 'password', autoComplete: 'current-password' }]}
-        okLabel="Sign in"
-        footer={{ text: "Don't have an account?", link: 'Sign up', onPress: () => {} }}
-        onSubmit={async () => {}}
-      />
-      <Input variant="float" size="md" placeholder="Search" aria-label="Search" className="w-full max-w-[340px]" />
-    </div>
-  )
-}
-
 export const variants = ['default', 'kolbox', 'folio']
 
 export default function AppFloatNavPreview({ variant = 'default' }) {
@@ -122,9 +90,6 @@ export default function AppFloatNavPreview({ variant = 'default' }) {
           ))}
         </div>
       ))}
-      <div className="grid gap-4 @4xl:grid-cols-3">
-        {SURFACES.map((surface) => <Controls key={surface} surface={surface} />)}
-      </div>
     </div>
   )
 }

@@ -22,7 +22,7 @@ export default function NoticeBanner({ title, body, action, onAction, className 
         <span className="kol-float-hint truncate text-fg-emphasis">{title}</span>
         {body && <span className="kol-float-label truncate text-fg-64">{body}</span>}
       </span>
-      {action && <Button variant="float" tone="secondary" size="md" className="shrink-0" onClick={onAction}>{action}</Button>}
+      {action && <Button tone="secondary" size="md" className="shrink-0" onClick={onAction}>{action}</Button>}
     </div>
   )
 }

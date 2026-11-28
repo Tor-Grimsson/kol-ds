@@ -550,7 +550,7 @@ function FolioWrite({ routeKey }) {
     const list = tabs.filter((t) => t.path !== path)
     SESSION.delete(path)
     setSettings({ openDocs: list, ...(pair === path ? { editorPair: null } : {}) })
-    if (path === here) navigate(list.at(-1)?.path ?? '/')
+    if (path === here) navigate(list.at(-1)?.path ?? '/library')
   }
   /* 19.8 — another document beside this one: from a tab's menu, View → Split with…, the tree, or a tab dropped on the right half */
   const openBeside = (path, label) => path !== here && setSettings((st) => ({
@@ -583,7 +583,7 @@ function FolioWrite({ routeKey }) {
   const done = async () => {
     if (dirty.current || !file) await save()
     if (pane) { setSettings({ editorPair: null }); return }
-    navigate(where ? `/${where.collection}/${where.id}` : '/')
+    navigate(where ? `/${where.collection}/${where.id}` : '/library')
   }
 
   const body = useMemo(() => embeds(source.replace(/^---\n[\s\S]*?\n---\n?/, ''), urlOf), [source])

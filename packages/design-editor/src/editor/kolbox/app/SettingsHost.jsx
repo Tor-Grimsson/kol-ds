@@ -41,6 +41,7 @@ export default function SettingsHost({ screen, onLeave }) {
   const [open, setOpen] = useState(null)
   const [, setTick] = useState(0)
   const scr = useRef(screen); scr.current = screen
+  const onLeaveRef = useRef(onLeave); onLeaveRef.current = onLeave
   const view = viewOf(screen)
 
   useEffect(() => {
@@ -74,18 +75,23 @@ export default function SettingsHost({ screen, onLeave }) {
     }
   }, [])
 
-  /* #/settings, its own address: this host's window over the screen beneath it (App keeps that screen mounted, Home on a
-     direct load); closing it puts the screen's address back */
+  /* #/settings, its own address, over the screen beneath it (App keeps that screen mounted, Home on a direct load). It
+     asks the screen first, as ⌘, does: a chrome (the editor, Labs, Morph) opens its own Settings inside its providers,
+     the only place the editor's rows can read the canvas; else this host's window. Closing either puts the screen's
+     address back (the chrome's Windows sends kolbox:settings-closed). */
   const atAddress = () => window.location.hash === '#/settings'
   useEffect(() => {
-    const on = () => { if (atAddress()) setOpen({ id: 'settings', tab: 'settings' }) }
+    const ask = () => window.dispatchEvent(new CustomEvent('kol:open-settings', { cancelable: true }))
+    const on = () => { if (atAddress() && ask()) setOpen({ id: 'settings', tab: 'settings' }) }
+    const closed = () => { if (atAddress()) onLeaveRef.current?.() }
     on()
     window.addEventListener('hashchange', on)
-    return () => window.removeEventListener('hashchange', on)
+    window.addEventListener('kolbox:settings-closed', closed)
+    return () => { window.removeEventListener('hashchange', on); window.removeEventListener('kolbox:settings-closed', closed) }
   }, [])
   const close = () => { setOpen(null); if (atAddress()) onLeave?.() }
 
-  if (open?.id === 'settings') return <WindowSettings onClose={close} view={view} tab={open.tab} />
+  if (open?.id === 'settings') return <WindowSettings onClose={close} view={view} tab={open.tab} hubRows />
   if (open?.id === 'shortcuts') return <WindowShortcuts onClose={close} view={view} />
   if (open?.id === 'sign-in') return <WindowSignIn onClose={close} />
   if (open?.id === 'media') return <WindowMediaPicker open onClose={close} onSelect={close} />

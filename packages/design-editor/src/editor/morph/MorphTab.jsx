@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Button, ButtonGroup, LabeledControlSection } from '../float/controls'
+import { Button, ButtonGroup, LabeledControlSection } from '../controls'
 import { StepList, useModal } from '@kolkrabbi/kol-component'
 import { loopById } from '../../loops/registry'
 import { useComposeState } from '../compose/state'

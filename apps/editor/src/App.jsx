@@ -61,11 +61,12 @@ const KolboxSheet = lazy(() => import('./kolbox.css').then(() => {
   if (!location.hash && (here() === '/labs' || here() === '/randomiser')) history.replaceState(null, '', location.pathname + location.search + '#' + here())
   return { default: ({ children }) => children }
 }))
-/* Home and Library under the kolbox style (C3 batch 7): this app's host pages, never the engine's; apps/kolbox uses
- * these same files. Handed to the editor as `pages`, drawn in its kolbox frame on #/home and #/library */
+/* Home and Library under the kolbox style (C3 batch 7): the package's `kolbox-pages` subpath (2026-11-27), the same
+ * files a host outside the repo gets. Handed to the editor as `pages`, drawn in its kolbox frame on #/home and #/library */
+const kolboxPages = () => import('@kolkrabbi/design-editor/kolbox-pages')
 const KOLBOX_PAGES = {
-  '/home': lazy(() => import('./kolbox/pages/Home.jsx')),
-  '/library': lazy(() => import('./kolbox/pages/Library.jsx')),
+  '/home': lazy(() => kolboxPages().then((m) => ({ default: m.Home }))),
+  '/library': lazy(() => kolboxPages().then((m) => ({ default: m.Library }))),
 }
 
 const Editor = lazy(() => full().then((m) => ({

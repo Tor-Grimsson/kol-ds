@@ -203,7 +203,7 @@ export function Masthead({ shelf, reading, onSearch }) {
         {[{ id: 'all', label: 'My library' }, ...SHELVES].map((s) => {
           const on = (shelf ?? 'all') === s.id
           return (
-            <Link key={s.id} to={s.id === 'all' ? '/' : `/?shelf=${s.id}`} aria-current={on ? 'page' : undefined} className={`kol-folio-nav whitespace-nowrap rounded-[3px] px-[12px] py-[11px] ${on ? 'bg-folio-mint font-bold' : 'text-folio-muted hover:text-folio-ink'}`}>{s.label}</Link>
+            <Link key={s.id} to={s.id === 'all' ? '/library' : `/library?shelf=${s.id}`} aria-current={on ? 'page' : undefined} className={`kol-folio-nav whitespace-nowrap rounded-[3px] px-[12px] py-[11px] ${on ? 'bg-folio-mint font-bold' : 'text-folio-muted hover:text-folio-ink'}`}>{s.label}</Link>
           )
         })}
       </nav>

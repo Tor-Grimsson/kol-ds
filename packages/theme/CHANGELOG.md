@@ -1,6 +1,8 @@
 # @kolkrabbi/kol-theme
 
-## Unreleased
+## 0.227.0 — 2026-11-27
+
+- **Float is out** (ARCHITECTURE §8, 2026-11-27). The float-variant rules are removed (`kol-control--float`, `kol-seg--float`, `kol-tabs-float`, `kol-tag--float`, `pill-float`, `kol-badge-float`, `toggle-switch--float`, `toggle-checkbox--float`, `kol-slider-float`, `kol-track--float`, `kol-tooltip-float`, `kol-view-toggle--float`, `kol-menu-panel--float`, `kol-menu-trigger--float`, `kol-dd-trigger--float`, `kol-float-fade`, `kol-float-rail`, `is-float`), and the tokens nothing reads any more (`--kol-float-chev-lg`, `-fold-h`, `-ic-sm`, `-ic-md`, `-ic-lg`, `-label-gap`, `-list-row`, `-module-w-wide`, `-tip-h`, `-tip-t`, `-window-w`). The `kol-float-*` type roles, surfaces and the tokens kept components still read stay.
 
 - **Kolbox light's grounds pulled back to near neutral** (plan-2026-11-18-kolbox-system W17, decided for his review): in `kol-color.css`'s kolbox light block, surface primary `#f9f5d7` → `#f7f6f0`, secondary `#fbf1c7` → `#f6f4ea`, and the pinned oq 08 `#f2e5bc` → `#eeebe2`, 16 `#ebdbb2` → `#e8e4db`, 24 `#d5c4a1` → `#d7d3cb`, 32 `#bdae93` → `#c6c2bc` (24% toward white, then 30% of the chroma kept in Oklab). Inks, accent, status and palette unchanged; derived steps (accent-strong, the other oq steps, secondary hover and press) follow. Kolbox dark, kolcore, minimal and folio: 0 variables changed in light, dark, os-dark and os-light.
 

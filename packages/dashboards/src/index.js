@@ -25,10 +25,9 @@ export { default as GoalsTable } from './cards/GoalsTable.jsx'
 export { default as ColorKey } from './cards/ColorKey.jsx'
 export { default as RecordsTable } from './cards/RecordsTable.jsx'
 
-// The float cards (float-everything W7, 2026-11-04) — Card · StatTiles · RankedList take `variant="float"`
+// The cards from float-everything W7 (2026-11-04)
 export { default as SectionHead } from './cards/SectionHead.jsx'
 export { default as FoldedHead } from './cards/FoldedHead.jsx'
-export { default as FloatCard } from './cards/FloatCard.jsx'
 export { default as TaskCard } from './cards/TaskCard.jsx'
 export { default as SourceCard } from './cards/SourceCard.jsx'
 export { default as CaptureCard } from './cards/CaptureCard.jsx'
@@ -50,7 +49,7 @@ export { default as LineChart } from './charts/LineChart.jsx'
 export { default as DonutChart } from './charts/DonutChart.jsx'
 export { default as Sparkline } from './charts/Sparkline.jsx'
 export { default as Heatmap, CalendarHeatmap, CalendarScale } from './charts/Heatmap.jsx'
-// The float charts (float-everything W10, 2026-11-04) — LineChart takes `variant="float"`
+// The charts from float-everything W10 (2026-11-04)
 export { default as TrendChart } from './charts/TrendChart.jsx'
 export { default as ChartWithLegend } from './charts/ChartWithLegend.jsx'
 export { default as SegmentBar } from './charts/SegmentBar.jsx'

@@ -13,7 +13,7 @@ export default function CaptureCard({ image, src, title, meta, onPrev, onNext, a
   const Frame = onOpen ? 'button' : 'div'
   const pic = image ?? (src && <img src={src} alt="" className="block w-full h-full object-cover" />)
   const row = onPrev || action
-  const next = onNext && <Button variant="float" tone="sunken" size="sm" iconOnly="arrow-right" aria-label="Next" onClick={onNext} />
+  const next = onNext && <Button tone="sunken" size="sm" iconOnly="arrow-right" aria-label="Next" onClick={onNext} />
   return (
     <section className={`${SHEET} flex flex-col p-4 ${className}`.trim()}>
       {pic && (
@@ -28,9 +28,9 @@ export default function CaptureCard({ image, src, title, meta, onPrev, onNext, a
       </span>
       {row && (
         <span className="flex items-center gap-2 mt-6">
-          {onPrev && <Button variant="float" tone="sunken" size="sm" iconOnly="arrow-left" aria-label="Previous" onClick={onPrev} />}
+          {onPrev && <Button tone="sunken" size="sm" iconOnly="arrow-left" aria-label="Previous" onClick={onPrev} />}
           {next}
-          {action && <Button variant="float" tone="sunken" size="sm" onClick={onAction}>{action}</Button>}
+          {action && <Button tone="sunken" size="sm" onClick={onAction}>{action}</Button>}
         </span>
       )}
     </section>

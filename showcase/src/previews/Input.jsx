@@ -6,7 +6,7 @@ export const stage = 'md'
 /* The main instance takes the variant and size pickers (2026-09-30 — filled and outline used to
  * stack); the examples below it are different PROPS (commit on blur, a slot, a property pair),
  * not variants of the same thing. */
-export const variants = ['filled', 'outline', 'float', 'kolbox', 'folio']
+export const variants = ['filled', 'outline', 'kolbox', 'folio']
 export const tones = ['default', 'primary', 'secondary', 'inverted', 'outline', 'ghost', 'grey', 'sunken']
 export const sizes = ['sm', 'md', 'lg', 'xs']
 
@@ -35,17 +35,6 @@ export default function InputPreview({ variant = 'filled', tone = 'default', siz
   /* folio (Folio batch A, 2026-11-22): the bare field on Folio's paper, the width the caller's */
   if (variant === 'folio') {
     return <div data-folio-theme="light" className="flex w-full max-w-md flex-col gap-3 rounded bg-[var(--kol-folio-paper)] p-4 text-[var(--kol-folio-ink)]"><Input variant="folio" placeholder="Find" value={v} onChange={onChange} aria-label="Find" className="w-[220px]" /><Input variant="folio" placeholder="Disabled" disabled aria-label="Disabled" className="w-full" /></div>
-  }
-  /* float (float-everything W3 row 36): the capsule's states — rest · focus (click in) · error with its message · disabled */
-  if (variant === 'float') {
-    return (
-      <div className="grid w-full max-w-2xl grid-cols-2 gap-4">
-        <Input variant="float" size={size} placeholder="Scene name" value={v} onChange={onChange} width="100%" />
-        <Input variant="float" size={size} value="Still in motion" onChange={() => {}} width="100%" autoFocus />
-        <Input variant="float" size={size} type="email" value="alex@" onChange={() => {}} error="Enter a valid email address." width="100%" />
-        <Input variant="float" size={size} placeholder="Available after sign in" disabled width="100%" />
-      </div>
-    )
   }
   return (
     <>

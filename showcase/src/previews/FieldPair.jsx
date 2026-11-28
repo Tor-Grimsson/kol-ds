@@ -3,10 +3,10 @@ import { FieldPair, Input } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-export const variants = ['float', 'filled', 'kolbox', 'folio']
+export const variants = ['filled', 'kolbox', 'folio']
 
 /* two values read together — a position, a size */
-export default function FieldPairPreview({ variant = 'float' }) {
+export default function FieldPairPreview({ variant = 'filled' }) {
   const [x, setX] = useState('1471')
   const [y, setY] = useState('516')
   /* kolbox (W31.2): two slots in equal cells 8 apart, a trailing node after */

@@ -9,41 +9,15 @@
       "permanent": true
     },
     {
-      "source": "/apps/notes/:path*",
-      "destination": "/apps/note/:path*",
-      "permanent": true
-    },
-    {
       "source": "/apps/media-shell/:path*",
       "destination": "/apps/media-hub/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/apps/generator/:path*",
-      "destination": "/apps/randomiser/:path*",
       "permanent": true
     }
   ],
   "rewrites": [
     {
-      "source": "/apps/media/(.*)",
-      "destination": "/apps/media/index.html"
-    },
-    {
       "source": "/apps/media-hub/(.*)",
       "destination": "/apps/media-hub/index.html"
-    },
-    {
-      "source": "/apps/hub/(.*)",
-      "destination": "/apps/hub/index.html"
-    },
-    {
-      "source": "/apps/overlays/(.*)",
-      "destination": "/apps/overlays/index.html"
-    },
-    {
-      "source": "/apps/style/(.*)",
-      "destination": "/apps/style/index.html"
     },
     {
       "source": "/apps/stationery/(.*)",
@@ -52,14 +26,6 @@
     {
       "source": "/apps/brand-lab/(.*)",
       "destination": "/apps/brand-lab/index.html"
-    },
-    {
-      "source": "/apps/note/(.*)",
-      "destination": "/apps/note/index.html"
-    },
-    {
-      "source": "/apps/presentation/(.*)",
-      "destination": "/apps/presentation/index.html"
     },
     {
       "source": "/apps/brand/(.*)",
@@ -76,18 +42,6 @@
     {
       "source": "/apps/editor-hub/(.*)",
       "destination": "/apps/editor-hub/index.html"
-    },
-    {
-      "source": "/apps/controls/(.*)",
-      "destination": "/apps/controls/index.html"
-    },
-    {
-      "source": "/apps/curves/(.*)",
-      "destination": "/apps/curves/index.html"
-    },
-    {
-      "source": "/apps/shell/(.*)",
-      "destination": "/apps/shell/index.html"
     },
     {
       "source": "/apps/note-hub/(.*)",
@@ -130,18 +84,6 @@
       "destination": "/apps/studio-hub/index.html"
     },
     {
-      "source": "/apps/studio/(.*)",
-      "destination": "/apps/studio/index.html"
-    },
-    {
-      "source": "/apps/panels/(.*)",
-      "destination": "/apps/panels/index.html"
-    },
-    {
-      "source": "/apps/fixtures/(.*)",
-      "destination": "/apps/fixtures/index.html"
-    },
-    {
       "source": "/apps/brand-hub/(.*)",
       "destination": "/apps/brand-hub/index.html"
     },
@@ -152,10 +94,6 @@
     {
       "source": "/apps/resume/(.*)",
       "destination": "/apps/resume/index.html"
-    },
-    {
-      "source": "/apps/float/(.*)",
-      "destination": "/apps/float/index.html"
     },
     {
       "source": "/apps/folio/(.*)",

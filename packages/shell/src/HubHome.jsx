@@ -328,8 +328,8 @@ export default function HubHome({
           </div>
         )}
         {/* the + on the phone too (Round 3: the phone had no way to sign in from Home) — top-right on the mark's line, 16 in
-          * and 24 down; its menu is the floating style (`variant="float"`, the board's menus), as the dock's sheets are */}
-        {outActions.length > 0 && <FloatActionMenu actions={outActions} icon="plus" variant="float" surface={surface} className="absolute z-10 right-4 top-6 md:right-16 md:top-16" />}
+          * and 24 down; its menu is the floating style, as the dock's sheets are */}
+        {outActions.length > 0 && <FloatActionMenu actions={outActions} icon="plus" surface={surface} className="absolute z-10 right-4 top-6 md:right-16 md:top-16" />}
         {/* over a stage the dock floats: the transport's shadow (HomeDockShadow, kol-fxr 2026-10-31) */}
         {chromes.length > 0 && <AppFloatNav variant="dock" shape="pill" shadow={stage != null} surface={surface} items={chromes.map((c) => ({ id: c.label, label: c.label, icon: c.icon, onPress: c.onPress, sub: c.sub }))} sheetItems={dockMore} />}
         {/* the walkthrough over the stage, where the catalog's would sit — on the mark's left line */}

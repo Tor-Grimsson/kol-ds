@@ -41,9 +41,9 @@ function ToolRailDefault({ tools = [], value, onChange, surface = 'solid', more,
         /* a slot with its own ▾ shows the member armed from it (the dock's Shapes slot reads Ellipse once Ellipse is picked) */
         const shown = t.more?.find((m) => m.id != null && m.id === value) ?? t
         const slot = (
-          <Tooltip key={t.id} variant="float" placement={row ? 'top' : 'right'} offset={12} label={shown.label} shortcut={shown.kbd}>
+          <Tooltip key={t.id} placement={row ? 'top' : 'right'} offset={12} label={shown.label} shortcut={shown.kbd}>
             {/* every slot at full ink, armed or not (his frame 19:6071 — W1.3; the ghost tone's oq-48 read as disabled) */}
-            <Button variant="float" tone="ghost" iconOnly={shown.icon} aria-label={shown.label} pressed={shown.id === value || t.id === value}
+            <Button tone="ghost" iconOnly={shown.icon} aria-label={shown.label} pressed={shown.id === value || t.id === value}
               onClick={() => (shown.onClick ? shown.onClick() : onChange?.(shown.id))} className="[--kol-tone-fg:var(--kol-oq-96)]" />
           </Tooltip>
         )
@@ -61,8 +61,8 @@ function ToolRailDefault({ tools = [], value, onChange, surface = 'solid', more,
  * `kbd: null` (a phone has no ⌘) draws the glyph alone */
 function ToolSearchPill({ onPress, kbd = '⌘K', label = 'Search', pressed }) {
   return (
-    <Tooltip variant="float" placement="top" offset={12} label={label} shortcut={kbd}>
-      <Button variant="float" tone="ghost" aria-label={label} pressed={pressed} onClick={onPress}
+    <Tooltip placement="top" offset={12} label={label} shortcut={kbd}>
+      <Button tone="ghost" aria-label={label} pressed={pressed} onClick={onPress}
         className={`kol-tool-search gap-2 ${kbd ? 'px-4' : 'px-2.5'} bg-[var(--kol-float-well)] [--kol-tone-fg:var(--kol-oq-96)]`}>
         <IconLoader name="search" size="var(--kol-float-ic)" />
         {kbd && <span className="kol-float-panel">{kbd}</span>}
@@ -79,12 +79,12 @@ function ToolMore({ items, surface, chevron = false, label = 'More tools', onPic
   return (
     <>
       <span ref={pop.refs.setReference} {...pop.getReferenceProps()} className={chevron ? 'inline-flex' : `kol-float-chrome inline-flex rounded-full ${floatSurfaceClass(surface)}`}>
-        <Button variant="float" tone="ghost" iconOnly={chevron ? 'chevron-down' : 'more-vertical'} aria-label={label} pressed={open}
+        <Button tone="ghost" iconOnly={chevron ? 'chevron-down' : 'more-vertical'} aria-label={label} pressed={open}
           className={chevron ? 'kol-tool-chevron [--kol-tone-fg:var(--kol-oq-64)]' : '[--kol-tone-fg:var(--kol-oq-96)]'} />
       </span>
       {open && (
         <PopoverPanel popover={pop} panel={false} focus={false}>
-          <MenuPanel variant="float" className="min-w-[200px]">
+          <MenuPanel className="min-w-[200px]">
             {items.map((it) => (
               <MenuRow key={it.label} rowClass="kol-menu-row kol-helper-12" kbd={it.kbd} disabled={it.disabled}
                 indicator={chevron && it.id != null && it.id === active ? 'dot' : undefined}

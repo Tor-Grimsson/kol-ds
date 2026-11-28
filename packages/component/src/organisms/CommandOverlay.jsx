@@ -9,18 +9,11 @@ import SearchInput from '../molecules/SearchInput.jsx'
 import ModalShell from '../molecules/ModalShell.jsx'
 import Tag from '../atoms/Tag.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
-import Button from '../atoms/Button.jsx'
-import { floatSurfaceClass } from '../utilities/tone.js'
-import { floatMotion } from '../utilities/motion.js'
-import useFloatPresence from '../hooks/useFloatPresence.js'
 import { shortcutInScope } from './ShortcutsOverlay.jsx'
 
 /* ONE COLUMN (2026-09-30): rows, headings and footer sit on the field's own
  * geometry — the p-2 inset, then the md control's 1px ring + 16px pad — so
  * every glyph and word lines up under the field's icon and caret. */
-
-/* the foot's rule runs the card's full width: out through the card's inset, the hints 12 in from the rows' edge */
-const RULE = { margin: '6px calc(-1 * var(--kol-float-inset)) calc(-1 * var(--kol-float-inset))', paddingInline: 'calc(var(--kol-float-inset) + 12px)' }
 
 /* Rows bucketed by `group` in first-seen order, rank kept inside a group —
  * one heading per group; arrows rove this order, not the engine's. */
@@ -160,23 +153,10 @@ function unfold(rows, opened) {
  * @param {string}   [selectLabel] the footer's Enter line while a row is highlighted (default
  *                                 `Go to page`) — a modal whose rows are not pages says what
  *                                 Enter does instead (the rack's module search: `Add module`)
- * @param {'default'|'float'|'kolbox'|'folio'} [variant='default']  the look. `folio`: Folio's search modal and command list (`mode`
+ * @param {'default'|'kolbox'|'folio'} [variant='default']  the look. `folio`: Folio's search modal and command list (`mode`
  *                                 search, commands), see `CommandOverlayFolio`. `default` is the KOL search modal (the overlay
  *                                 panel on oq-04, the field in a grey tone, OptionRow rows, the Kbd footer), as it was
- *                                 drawn up to 0.341.1. `float` is the float card (plan-2026-11-05-float-editor 7.7, his
- *                                 frame float-more 30:914): RailTrigger's (`kol-more-sheet-float` on `--kol-float-menu-r`,
- *                                 the float surface and shadow), the float SearchInput, the float rows (Inter,
- *                                 `--kol-float-row`, the lit row fg-16, the hint right), eyebrow groups, and the key-hint
- *                                 foot under a full-width rule. Float apps only (his ruling 2026-11-20, plan W17.1)
- * @param {'solid'|'glass-dark'|'glass-light'} [surface='solid']  with `variant="float"`, what the card is made of
- * @param {Array}    [tabs]        `[{ id, label }]` — his All · Actions · Tools · Pages: the first shows every row, the
- *                                 rest the rows whose `tab` is their id. Tab / ⇧Tab step through them from the field
- * @param {Object|Element} [anchor] a ref (or element) the card ANCHORS ABOVE — the dock's ⌘K: the card takes the anchor's
- *                                 left and width, 16 over its top, the page undimmed. Unset, the card is centred
- * @param {string}   [shortcutHint] the field's key cap while it is empty (his `⌘K`)
- * @param {boolean|Object} [motion=true]  with `surface`, the card fades and scales in and out over a fading scrim, held in
- *                                 the tree while it leaves (FloatActionStatesAndMotion, 2026-11-04): `true` the
- *                                 `--kol-float-*` tokens · `false` none · `{ duration, ease }` per app
+ *                                 drawn up to 0.341.1.
  */
 function CommandOverlayDefault({
   open,
@@ -206,16 +186,10 @@ function CommandOverlayDefault({
   shortcuts = [],
   currentPath,
   variant = 'default',
-  surface = 'solid',
   tabs,
   anchor,
   shortcutHint,
-  motion = true,
 }) {
-  const float = variant === 'float'
-  const fm = floatMotion(motion)
-  const presence = useFloatPresence(open, float ? fm.ms : 0)
-  const exit = float && presence.exiting ? '' : undefined
   const panelRef = useRef(null)
   const listRef = useRef(null)
   const listId = useId()
@@ -244,7 +218,7 @@ function CommandOverlayDefault({
     window.addEventListener('resize', on)
     return () => window.removeEventListener('resize', on)
   }, [open, anchor])
-  const anchorRect = presence.mounted && anchor ? (anchor.current ?? anchor)?.getBoundingClientRect?.() : null
+  const anchorRect = open && anchor ? (anchor.current ?? anchor)?.getBoundingClientRect?.() : null
   const place = anchorRect ? { left: anchorRect.left, width: anchorRect.width, bottom: window.innerHeight - anchorRect.top + 16 } : null
   const results = unfold(base, opened)
   /* a `disabled` row is drawn but never active: ↑↓ step over it, Enter and click never reach
@@ -281,7 +255,7 @@ function CommandOverlayDefault({
     listRef.current?.querySelectorAll('[role="option"]')[active]?.scrollIntoView({ block: 'nearest' })
   }, [active])
 
-  if (!(float ? presence.mounted : open)) return null
+  if (!open) return null
 
   /* A row that KEEPS THE MODAL OPEN — `keepOpen`, or an `action` row (the contract below always said
    * so; until 0.252.0 every pick closed — ShellSearchOverlayActionKeepsOpen, kol-fxr 2026-10-13). It
@@ -362,11 +336,9 @@ function CommandOverlayDefault({
   const enterWord = results.length > 0
     ? (results[active]?.fold ? (opened.has(results[active].id) ? 'Collapse' : 'Expand') : noField ? 'Collapse' : selectLabel)
     : enterLabel
-  const hint = 'flex items-center gap-1.5 text-oq-64'
-  const hintBtn = `${hint} hover:text-fg-emphasis transition-colors cursor-pointer`
 
   return (
-    <div className={`fixed inset-0 ${place ? '' : 'flex items-start justify-center pt-[20vh]'}`} style={{ zIndex: 'var(--kol-z-modal, 100)', ...(float ? fm.style : null) }}>
+    <div className={`fixed inset-0 ${place ? '' : 'flex items-start justify-center pt-[20vh]'}`} style={{ zIndex: 'var(--kol-z-modal, 100)' }}>
       {/* A BUTTON, not a div (OverlayScrimTapDismiss, 2026-09-01): iOS Safari
         * does not bubble tap-clicks from non-interactive elements, so the div's
         * onClick never fired on a phone and the only way out was the close
@@ -375,8 +347,7 @@ function CommandOverlayDefault({
       <button
         type="button"
         aria-label="Close search"
-        className={`absolute inset-0 ${place ? 'cursor-default' : `kol-overlay-scrim${float ? ' kol-float-fade' : ''}`}`}
-        data-exit={exit}
+        className={`absolute inset-0 ${place ? 'cursor-default' : 'kol-overlay-scrim'}`}
         onClick={onClose}
       />
       <div
@@ -387,36 +358,26 @@ function CommandOverlayDefault({
         role="dialog"
         aria-modal="true"
         aria-label="Search"
-        data-exit={exit}
         data-side={place ? 'top' : undefined}
         style={place ? { position: 'fixed', left: place.left, width: place.width, bottom: place.bottom } : undefined}
-        className={float
-          ? `kol-command kol-more-sheet kol-more-sheet-float kol-float-chrome kol-float-motion ${floatSurfaceClass(surface, true)} overflow-hidden ${place ? '' : `relative w-full mx-4 ${expanded ? 'max-w-[var(--kol-content-panel)]' : 'max-w-xl'}`} ${noField ? 'outline-none' : ''}`.replace(/\s+/g, ' ').trim()
-          : `kol-overlay-panel ${place ? '' : 'mx-4 '}${noField ? 'outline-none ' : ''}${expanded ? 'max-w-[var(--kol-content-panel)]' : 'max-w-lg'}`}
+        className={`kol-overlay-panel ${place ? '' : 'mx-4 '}${noField ? 'outline-none ' : ''}${expanded ? 'max-w-[var(--kol-content-panel)]' : 'max-w-lg'}`}
       >
         {/* THE MODE, said out loud (user 2026-08-01: "how do you set search
           * mode? theres no helper, message or mode clearly readble"). Two
           * modes exist — FILTER (tags narrow a set) and FIND (a keyword jumps
           * to a destination) — and the only signal was whether chips happened
           * to be present. The chips ARE the mode, so they get a label. */}
-        {chips.length > 0 && (float ? (
-          <div className="flex flex-wrap items-center gap-1.5 px-3 pt-2 pb-1">
-            <span className="kol-float-label text-oq-64 shrink-0">Filtering by</span>
-            {chips.map((t) => (
-              <Tag key={t} onRemove={() => onRemoveChip?.(t)}>{t}</Tag>
-            ))}
-          </div>
-        ) : (
+        {chips.length > 0 && (
           <div className="flex flex-wrap items-center gap-1.5 px-4 pt-3">
             <span className="kol-helper-10 text-fg-48 shrink-0">FILTERING BY</span>
             {chips.map((t) => (
               <Tag key={t} onRemove={() => onRemoveChip?.(t)}>{t}</Tag>
             ))}
           </div>
-        ))}
+        )}
         {/* THE BACK ARROW TAKES THE SEARCH GLYPH'S SLOT (user 2026-10-18: *"why would the back move the input?!"*) —
           * a button beside the field shrank it and shifted the caret on every drill-in */}
-        {!noField && !float && (
+        {!noField && (
           /* A REAL FIELD, inset in the panel (2026-09-30, shadcn's search modal as the aim) */
           <div className="kol-tone-grey p-2 flex items-center gap-2">
             <SearchInput
@@ -435,27 +396,9 @@ function CommandOverlayDefault({
             />
           </div>
         )}
-        {!noField && float && (
-          <SearchInput
-            className="w-full min-w-0"
-            value={query}
-            onChange={(e) => onQueryChange?.(e.target.value)}
-            placeholder={chips.length > 0 ? 'Narrow these results…' : placeholder}
-            onKeyDown={handleKeyDown}
-            onBack={back}
-            backLabel={backLabel}
-            shortcutHint={shortcutHint}
-            variant="float"
-            size="lg"
-            role="combobox"
-            aria-expanded={results.length > 0}
-            aria-controls={listId}
-            aria-activedescendant={active >= 0 ? optionId(results[active]) : undefined}
-          />
-        )}
-        {/* his tabs — All · Actions · Tools · Pages — the float TabsRow under the field */}
+        {/* his tabs — All · Actions · Tools · Pages */}
         {tabs?.length > 0 && !expanded && (
-          <TabsRow variant={float ? 'float' : undefined} size="md" tabs={tabs} value={tabNow} onChange={setTab} className={float ? 'pt-2' : 'px-2 pt-2'} />
+          <TabsRow size="md" tabs={tabs} value={tabNow} onChange={setTab} className="px-2 pt-2" />
         )}
 
         {/* WHY THIS IS NOT `molecules/Dropdown` (asked 2026-08-01). Dropdown is
@@ -479,41 +422,18 @@ function CommandOverlayDefault({
           *             its items, a "← All" row back); the consumer swaps `suggestions`/`results`
           * Built by `buildShellSearchItems` (showcase/src/nav/shell-nav.js). */}
         {expanded ? (
-          <div className="border-t border-fg-08 max-h-[70vh] overflow-y-auto" style={float ? RULE : undefined}>{children}</div>
+          <div className="border-t border-fg-08 max-h-[70vh] overflow-y-auto">{children}</div>
         ) : results.length > 0 && (
           /* FIXED BODY HEIGHT — the panel holds still while the list narrows. */
-          <ul ref={listRef} id={listId} role="listbox" className={float ? 'flex h-80 flex-col gap-[var(--kol-spacing-0-5)] overflow-y-auto' : `kol-tone-grey h-80 overflow-y-auto px-2 pb-2${noField ? ' pt-2' : ''}`}>
+          <ul ref={listRef} id={listId} role="listbox" className={`kol-tone-grey h-80 overflow-y-auto px-2 pb-2${noField ? ' pt-2' : ''}`}>
             {results.map((item, i) => {
               const heading = (item.group ?? '') !== (results[i - 1]?.group ?? '') || i === 0
               return (
                 <li key={item.id} role="presentation">
                   {heading && item.group && (
                     /* the rail's eyebrow (user 2026-10-18: *"sections shoudl be uppercase eyebrow like in siderail"*) */
-                    <p className={float ? 'kol-eyebrow text-oq-64 px-3 pt-3 pb-2' : 'kol-eyebrow text-fg-80 px-4 border-x border-transparent pt-3 pb-2'}>{item.group}</p>
+                    <p className="kol-eyebrow text-fg-80 px-4 border-x border-transparent pt-3 pb-2">{item.group}</p>
                   )}
-                  {float ? (
-                  /* the float row: RailTrigger's card row, lit on the float selection while it is the cursor */
-                  <Button
-                    id={optionId(item)}
-                    role="option"
-                    aria-selected={i === active}
-                    aria-disabled={item.disabled || undefined}
-                    tabIndex={-1}
-                    variant="nav"
-                    size="lg"
-                    className={`kol-btn-float w-full justify-start${i === active ? ' kol-btn-pressed' : ''}${item.disabled ? ' opacity-40' : ''}`}
-                    onMouseDown={(e) => e.preventDefault()}
-                    onClick={() => select(item)}
-                    onMouseEnter={() => { if (!item.disabled) { setActiveIndex(i); setNavigated(true) } }}
-                  >
-                    {/* the glyph drawn here, not as `iconLeft` — Button would wrap it and the label in a span that does not take the row */}
-                    <span className="flex min-w-0 flex-1 items-center" style={{ gap: 'var(--kol-float-gap-ic)' }}>
-                      {item.indent ? <span className="inline-block w-4 shrink-0" /> : item.icon && (typeof item.icon === 'string' ? <IconLoader name={item.icon} size="var(--kol-float-ic)" className="shrink-0 text-oq-88" /> : item.icon)}
-                      <span className="truncate text-left"><HighlightMatch label={item.label} query={query} ranges={item.highlights} /></span>
-                      {((item.disabled && item.disabledHint) || item.hint) && <span className="kol-float-hint ml-auto truncate pl-3 text-oq-64">{(item.disabled && item.disabledHint) || item.hint}</span>}
-                    </span>
-                  </Button>
-                  ) : (
                   <OptionRow
                     id={optionId(item)}
                     role="option"
@@ -531,14 +451,13 @@ function CommandOverlayDefault({
                     onClick={() => select(item)}
                     onMouseEnter={() => { if (!item.disabled) { setActiveIndex(i); setNavigated(true) } }}
                   />
-                  )}
                 </li>
               )
             })}
           </ul>
         )}
         {/* THE FOOT — his key hints under a rule that runs the card's full width; it always says what Enter does. */}
-        {!expanded && !float && (results.length > 0 || (query && (enterLabel || onOpenResults))) && (
+        {!expanded && (results.length > 0 || (query && (enterLabel || onOpenResults))) && (
           <div className="border-t border-fg-08 py-2">
             {/* Enter's line names what Enter does NOW: a row is highlighted → it opens that row; no rows → it commits the query */}
             {enterWord && (
@@ -570,25 +489,6 @@ function CommandOverlayDefault({
               >
                 <Kbd icon="command"><IconLoader name="corner-down-left" size={12} /></Kbd>
                 {resultsLabel}
-              </button>
-            )}
-          </div>
-        )}
-        {!expanded && float && (results.length > 0 || (query && (enterLabel || onOpenResults))) && (
-          <div className="kol-float-hint flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-fg-08 py-3 pointer-coarse:min-h-11" style={RULE}>
-            {results.length > 1 && <span className={hint}><span aria-hidden>↑↓</span>Navigate</span>}
-            {enterWord && <span className={hint}><span aria-hidden>↵</span>{enterWord}</span>}
-            <button type="button" className={hintBtn} onMouseDown={(e) => e.preventDefault()} onClick={onClose}><span aria-hidden>Esc</span>Close</button>
-            {/* ⌘↵ — the other one: every fold open or shut, or THE RESULTS LINK (user 2026-10-01: *"make 'all
-              * results...' at the bottom also be a link to the results page"*) — the door ⌘Enter opens */}
-            {folds.length > 0 && !query && (
-              <button type="button" className={`${hintBtn} ml-auto`} onMouseDown={(e) => e.preventDefault()} onClick={toggleAll}>
-                <span aria-hidden>⌘↵</span>{allOpen ? 'Collapse all' : 'Expand all'}
-              </button>
-            )}
-            {query && onOpenResults && (
-              <button type="button" className={`${hintBtn} ml-auto min-w-0`} onMouseDown={(e) => e.preventDefault()} onClick={() => { onOpenResults(query); onClose?.() }}>
-                <span aria-hidden>⌘↵</span><span className="truncate">{resultsLabel}</span>
               </button>
             )}
           </div>

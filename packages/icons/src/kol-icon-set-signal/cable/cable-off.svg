@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2" /><circle cx="19" cy="12" r="2" /><path d="M7 12 H10" /><path d="M14 12 H17" /></svg>
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M4.98221 13.9823C6.08221 13.9823 6.98221 13.0823 6.98221 11.9823C6.98221 10.8823 6.08221 9.9823 4.98221 9.9823C3.88221 9.9823 2.98221 10.8823 2.98221 11.9823C2.98221 13.0823 3.88221 13.9823 4.98221 13.9823Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M18.9822 13.9823C20.0822 13.9823 20.9822 13.0823 20.9822 11.9823C20.9822 10.8823 20.0822 9.9823 18.9822 9.9823C17.8822 9.9823 16.9822 10.8823 16.9822 11.9823C16.9822 13.0823 17.8822 13.9823 18.9822 13.9823Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M7.02286 12.0493L9.99978 11.9998" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M14.0229 12.0493L16.9998 11.9998" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</svg>

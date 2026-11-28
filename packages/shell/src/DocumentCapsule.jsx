@@ -53,13 +53,13 @@ export default function DocumentCapsule({ name, status, statusIcon, onBack, menu
   const card = `kol-more-sheet kol-more-sheet-float ${floatSurfaceClass(surface, true)}`
   return (
     <div className={`kol-document-capsule kol-float-chrome inline-flex items-center gap-3 h-12 pl-2 pr-4 rounded-full ${floatSurfaceClass(surface)} ${className}`.trim()}>
-      {onBack && <Button variant="float" tone="ghost" size="sm" iconOnly="arrow-left" aria-label="Back" onClick={onBack} className="[--kol-tone-fg:var(--kol-oq-96)]" />}
+      {onBack && <Button tone="ghost" size="sm" iconOnly="arrow-left" aria-label="Back" onClick={onBack} className="[--kol-tone-fg:var(--kol-oq-96)]" />}
       {hasMenu || onMenu ? (
         /* the name ▾ is a MenuTrigger float (plan-2026-11-06-buttons-page 2.3 — it was a hand-rolled <button>): clear at
          * rest on the capsule, lit while its menu is open; the popover holds the span, the pattern TopControlsBar uses */
         <span ref={hasMenu ? popover.refs.setReference : undefined} {...(hasMenu ? popover.getReferenceProps() : {})} className="inline-flex">
           {/* inline: the theme's menu-trigger rule sets the well at 3-class weight, a utility class cannot reach it */}
-          <MenuTrigger variant="float" open={hasMenu && open} iconRight="chevron-down" aria-haspopup="menu" aria-expanded={hasMenu ? open : undefined}
+          <MenuTrigger open={hasMenu && open} iconRight="chevron-down" aria-haspopup="menu" aria-expanded={hasMenu ? open : undefined}
             onClick={hasMenu ? undefined : onMenu}
             style={{ '--kol-tone-bg': 'transparent', '--kol-float-px-md': 'var(--kol-spacing-2)' }}>
             {name}
@@ -77,7 +77,7 @@ export default function DocumentCapsule({ name, status, statusIcon, onBack, menu
       {hasMenu && (
         <PopoverPanel popover={popover} panel={false} focus={false} className={card} style={{ minWidth: 220, maxWidth: 'calc(100vw - 24px)' }}>
           <MenuFloat beside cardClass={card} onLeaf={() => setOpen(false)} title={name}>
-            <MenuFloatRows variant="float" actions={menuItems} onPick={() => setOpen(false)} />
+            <MenuFloatRows actions={menuItems} onPick={() => setOpen(false)} />
           </MenuFloat>
         </PopoverPanel>
       )}

@@ -18,7 +18,6 @@ import { TypeStateProvider }    from './modes/type/state'
 import ModalColorModes from './color/ModalColorModes'
 import FilesDialogHost from './library/FilesDialogHost'
 import Compose from './Compose'
-import FloatCompose from './float/FloatCompose'
 
 /**
  * Editor — the whole app, mounted at `/`.
@@ -118,19 +117,6 @@ export default function Editor() {
   return (
     <EditorProviders>
       {narrow && !anyway ? <NarrowWindowNote onContinue={() => setAnyway(true)} /> : <EditorBody />}
-    </EditorProviders>
-  )
-}
-
-/**
- * FloatEditor — the editor in the float chrome (plan-2026-11-05-float-editor W2): the same providers and boot as
- * `Editor`, its body `FloatCompose` (FloatEditorShell) in place of Compose. No narrow-window card — the float chrome
- * has a phone layout of its own (his frame 06).
- */
-export function FloatEditor() {
-  return (
-    <EditorProviders>
-      <EditorBody><FloatCompose /></EditorBody>
     </EditorProviders>
   )
 }

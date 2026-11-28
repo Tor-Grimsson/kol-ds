@@ -18,9 +18,6 @@
 @source "../../../packages/notes/src";
 @source "../../../showcase/src/previews";
 @source "../../../showcase/src/lib";
-@source "../../presentation/src";
-@source "../../notes/src";
-@source "../../media/src";
 
 @import "@kolkrabbi/kol-theme";
 @import "@kolkrabbi/kol-theme/kol-type-roles.css";

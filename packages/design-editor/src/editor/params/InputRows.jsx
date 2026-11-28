@@ -1,5 +1,5 @@
 import { MultiSelect } from '@kolkrabbi/kol-component'
-import { Button, LabeledControlSection } from '../float/controls'
+import { Button, LabeledControlSection } from '../controls'
 import { isBinding, resolveValue } from './resolve'
 import { visibleParams } from './schema'
 import { getSource } from './sources'

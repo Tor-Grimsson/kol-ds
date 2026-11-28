@@ -10,7 +10,7 @@ const TRACK = 'w-full rounded-full bg-[var(--kol-float-well)] p-1 [&>button]:fle
 
 /**
  * ReadingSettings — How the text is set: the Reading side of `ReadingPanel` (float-everything W11 row 151, 2026-11-04 —
- * kol-float--style W2.9 `Contextual reading panel · Reading`). Each setting is a `LabeledControl variant="float"` (the
+ * kol-float--style W2.9 `Contextual reading panel · Reading`). Each setting is a `LabeledControl` (the
  * float label, as written, 8 over the control — plan-2026-11-12-float-rails-figma W12.1; it drew its own uppercase
  * `kol-float-ruler` label until then), 24 between: the theme pick (`themes` — a row of kol-styleguide `ThemeTile`s; kol-component cannot import
  * it), the face as a float Dropdown, the size as the float QuantityInput (`22 px`), leading and width as float
@@ -34,13 +34,13 @@ export default function ReadingSettings({ themes, font, fonts = [], onFont, size
   const L = { ...LABELS, ...l }
   return (
     <div className={`flex flex-col gap-6 ${className}`.trim()}>
-      {themes && <LabeledControl variant="float" label={L.theme}><div className="flex gap-2">{themes}</div></LabeledControl>}
-      {fonts.length > 0 && <LabeledControl variant="float" label={L.font}><Dropdown variant="float" size="md" options={fonts} value={font} onChange={onFont} className="w-full" /></LabeledControl>}
-      <LabeledControl variant="float" label={L.size}><QuantityInput variant="float" unit="px" ariaLabel="text size" value={size} onChange={onSize} min={minSize} max={maxSize} className="w-full" /></LabeledControl>
-      {leadings.length > 0 && <LabeledControl variant="float" label={L.leading}><Dropdown variant="float" size="md" options={leadings} value={leading} onChange={onLeading} className="w-full" /></LabeledControl>}
-      {widths.length > 0 && <LabeledControl variant="float" label={L.width}><Dropdown variant="float" size="md" options={widths} value={width} onChange={onWidth} className="w-full" /></LabeledControl>}
-      <LabeledControl variant="float" label={L.flow}><TabsRow variant="float" size="xs" overflow="wrap" tabs={flows} value={flow} onChange={onFlow} ariaLabel={L.flow} className={TRACK} /></LabeledControl>
-      {onReset && <Button variant="float" tone="secondary" size="lg" onClick={onReset} className="mt-4 w-full justify-center">{resetLabel}</Button>}
+      {themes && <LabeledControl label={L.theme}><div className="flex gap-2">{themes}</div></LabeledControl>}
+      {fonts.length > 0 && <LabeledControl label={L.font}><Dropdown size="md" options={fonts} value={font} onChange={onFont} className="w-full" /></LabeledControl>}
+      <LabeledControl label={L.size}><QuantityInput unit="px" ariaLabel="text size" value={size} onChange={onSize} min={minSize} max={maxSize} className="w-full" /></LabeledControl>
+      {leadings.length > 0 && <LabeledControl label={L.leading}><Dropdown size="md" options={leadings} value={leading} onChange={onLeading} className="w-full" /></LabeledControl>}
+      {widths.length > 0 && <LabeledControl label={L.width}><Dropdown size="md" options={widths} value={width} onChange={onWidth} className="w-full" /></LabeledControl>}
+      <LabeledControl label={L.flow}><TabsRow size="xs" overflow="wrap" tabs={flows} value={flow} onChange={onFlow} ariaLabel={L.flow} className={TRACK} /></LabeledControl>
+      {onReset && <Button tone="secondary" size="lg" onClick={onReset} className="mt-4 w-full justify-center">{resetLabel}</Button>}
     </div>
   )
 }

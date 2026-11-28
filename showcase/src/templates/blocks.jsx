@@ -20,7 +20,7 @@ export const TEMPLATE_BLOCKS = [
   { slug: 'link-list', title: 'Link list', description: 'Pages as links, one line each.', builtFrom: ['Link + kol-doc-body'],
     Preview: () => <div className="flex flex-col gap-2"><p><Link to="/references" className={link}>References</Link> <span className="text-meta">— what depends on what.</span></p><p><Link to="/quarantine" className={link}>Quarantine</Link> <span className="text-meta">— what the sidebar holds.</span></p></div> },
   { slug: 'iframe', title: 'Iframe', description: 'Another page, live, inside this one (`?embed=1` drops its chrome).', builtFrom: ['iframe + ?embed=1'],
-    Preview: () => <iframe title="embedded page" src="/icons/kol-icon-set-interface/chevron?embed=1" className="block w-full border border-fg-08 rounded" style={{ height: 320 }} /> },
+    Preview: () => <iframe title="embedded page" src="/icons/kol-icon-set-interface/arrows?embed=1" className="block w-full border border-fg-08 rounded" style={{ height: 320 }} /> },
   { slug: 'imported-layout', title: 'Imported layout', description: 'A whole layout from another system, with its own header — the media browser.', builtFrom: ['MediaLibrary'],
     Preview: () => <iframe title="media browser" src="/components/preview/MediaLibrary" className="block w-full border border-fg-08 rounded" style={{ height: 480 }} /> },
 ]

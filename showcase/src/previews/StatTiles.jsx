@@ -5,9 +5,7 @@ export const stage = 'md'
 
 /* sm: inside a card's body, static · lg: a card section's head, selectable */
 export const sizes = ['sm', 'lg']
-/* default: metric's tiles · float: each tile its own sheet — lg the stat tile with delta + sparkline, sm the small
- * metric tile with its window */
-export const variants = ['default', 'float']
+export const variants = ['default']
 
 // Inline fixture — a studio's month.
 const items = [
@@ -20,28 +18,8 @@ const items = [
 ]
 const up = (t) => <span style={{ fontSize: 12, color: 'var(--ui-success)' }}>↗ {t}</span>
 
-// the float tiles — a site's traffic, 30 days of pageviews behind each
-const spark = [320, 340, 310, 360, 420, 380, 400, 470, 430, 520, 480, 510, 600, 560, 620, 700, 650, 680, 720, 690, 760, 740, 800, 780, 860, 820, 900, 940, 880, 1036]
-const traffic = [
-  { key: 'visitors', label: 'Unique visitors', value: '12,864', delta: '↗ 19.8%', note: 'from 10,740', spark },
-  { key: 'pageviews', label: 'Pageviews', value: '1,036', note: 'Last 30 days', spark: spark.map((v, i) => v * (1 + Math.sin(i) * 0.3)) },
-]
-const small = [
-  { key: 'repo', label: 'Repository views', value: '6,180', note: '15–28 Oct · 14 days' },
-  { key: 'clones', label: 'Clones', value: '212', note: '15–28 Oct · 14 days' },
-]
-
 export default function StatTilesPreview({ size = 'sm', variant = 'default' }) {
   const [selected, setSelected] = useState('tasks')
-  if (variant === 'float') {
-    return (
-      <div className="w-full max-w-[880px]">
-        {size === 'lg'
-          ? <StatTiles variant="float" size="lg" items={traffic} />
-          : <StatTiles variant="float" size="sm" items={small} />}
-      </div>
-    )
-  }
   if (size === 'lg') {
     return (
       <section className="w-full bg-surface-secondary rounded overflow-hidden">

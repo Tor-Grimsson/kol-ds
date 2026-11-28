@@ -1,8 +1,7 @@
 /** FoldedHead — a folded card's heading as a pill: the title, its count and a ⌄ (float-everything W7 row 100,
  * 2026-11-04; the exploration's "Briefs · 1 · ⌄" at 40 high).
  *
- * A button: `onClick` expands the card it stands for. `title` in Inter panel, `count` in mono. Where a folded card
- * keeps its sheet (row 107), use `Card variant="float" collapsedV`; its ⌄ is 12 (`--kol-float-chev-sm`, plan-2026-11-12-one-header W1.1); this is the compact form for a stack of folded groups. */
+ * A button: `onClick` expands the card it stands for. `title` in Inter panel, `count` in mono. Its ⌄ is 12 (`--kol-float-chev-sm`, plan-2026-11-12-one-header W1.1); this is the compact form for a stack of folded groups. */
 import { Button } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { PRESS } from './_shared/float.js'

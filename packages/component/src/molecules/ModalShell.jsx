@@ -14,14 +14,12 @@ import { KolboxShell } from '../utilities/Popover.jsx'
  *     …body
  *   </ModalShell>
  *
- * ONE RADIUS: `--kol-radius-4` (4px) — the radius Modal's prompts and Dialog wore. The float style's windows keep the
- * float window radius (`float`, 28) and the generator settings window its 20 (`settings`, no outer border — his mock 143:35343, plan-2026-11-12-one-header W8.1); both are the float style's
- * own, drawn in its Figma.
+ * ONE RADIUS: `--kol-radius-4` (4px) — the radius Modal's prompts and Dialog wore. The generator settings window keeps
+ * its 20 (`settings`, no outer border — his mock 143:35343, plan-2026-11-12-one-header W8.1).
  *
- * @param {'lift'|'bordered'|'float'|'settings'|'kolbox'|'folio'} [variant='lift']
+ * @param {'lift'|'bordered'|'settings'|'kolbox'|'folio'} [variant='lift']
  *   `lift` — the overlay panel every KOL overlay wears (`.kol-overlay-panel`: oq-04, no border, the scrim is the edge);
- *   `bordered` — the page surface behind an fg-08 hairline (Modal's prompts); `float` — the float window
- *   (`kol-float-solid`); `settings` — the generator settings window (the secondary surface, radius 20, the float shadow, no border).
+ *   `bordered` — the page surface behind an fg-08 hairline (Modal's prompts); `settings` — the generator settings window (the secondary surface, radius 20, the float shadow, no border).
  *   `kolbox` (plan-2026-11-18-kolbox-system W31.2 batch 4, 2026-11-18) — kolbox's panel shell (its PopoverShell, carried
  *   line for line): radius 16, the secondary surface on the one floating surface, 240 wide (`--kol-kolbox-popover-w`)
  *   unless `width` says; it draws its own header from `leading`, `title`, `actions` and the close (`onClose`), the body,
@@ -37,7 +35,6 @@ import { KolboxShell } from '../utilities/Popover.jsx'
 const VARIANTS = {
   lift: { className: 'kol-overlay-panel rounded-[var(--kol-radius-4)]', style: {} },
   bordered: { className: 'border border-fg-08 rounded-[var(--kol-radius-4)]', style: { background: 'var(--kol-surface-primary)', color: 'var(--kol-surface-on-primary)' } },
-  float: { className: 'kol-float-solid !rounded-[var(--kol-float-window-r)] text-fg-emphasis', style: {} },
   folio: { className: 'kol-modal--folio border rounded-[var(--kol-radius-4)]', style: {} },
   settings: { className: 'rounded-[20px] bg-surface-secondary text-fg-96 font-(family-name:--kol-font-family-float) shadow-[var(--kol-shadow-float)]', style: {} },
 }

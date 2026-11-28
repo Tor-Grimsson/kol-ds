@@ -604,35 +604,25 @@
 @keyframes kol-float-rail-out { to { width: 0; padding-inline: 0; margin-right: calc(-1 * var(--kol-spacing-6)); opacity: 0; } }
 
 .kol-float-motion { animation: kol-float-in var(--kol-float-duration) var(--kol-float-ease) both; transform-origin: top center; }
-.kol-float-fade { animation: kol-float-fade-in var(--kol-float-duration) var(--kol-float-ease) both; }
 .kol-float-motion[data-exit] { animation-name: kol-float-out; pointer-events: none; }
-.kol-float-fade[data-exit] { animation-name: kol-float-fade-out; pointer-events: none; }
 /* from the trigger's side: a card left of its button grows out of the button's edge, and so on round */
 .kol-float-motion[data-side="left"] { --kol-float-from: var(--kol-float-enter-shift) 0; transform-origin: right top; }
 .kol-float-motion[data-side="right"] { --kol-float-from: calc(-1 * var(--kol-float-enter-shift)) 0; transform-origin: left top; }
 .kol-float-motion[data-side="bottom"] { --kol-float-from: 0 calc(-1 * var(--kol-float-enter-shift)); transform-origin: left top; }
-.kol-float-motion[data-side="top"] { --kol-float-from: 0 var(--kol-float-enter-shift); transform-origin: left bottom; }
-
-.kol-float-rail { transition: width var(--kol-float-duration-rail) var(--kol-float-ease); overflow: hidden; }
-.kol-float-rail > * { animation: kol-float-fade-in var(--kol-float-duration-rail) var(--kol-float-ease) both; }
-.kol-float-rail.is-entering { animation: kol-float-rail-in var(--kol-float-duration-rail) var(--kol-float-ease) backwards; } /* backwards, not both: a held width would mute the expand/collapse transition after */
-.kol-float-rail.is-exiting { animation: kol-float-rail-out var(--kol-float-duration-rail) var(--kol-float-ease) forwards; pointer-events: none; }
+.kol-float-motion[data-side="top"] { --kol-float-from: 0 var(--kol-float-enter-shift); transform-origin: left bottom; } /* backwards, not both: a held width would mute the expand/collapse transition after */
 
 .kol-float-turn > * { transition: rotate var(--kol-float-duration) var(--kol-float-ease); }
 .kol-float-turn.is-open > * { rotate: 45deg; } /* the glyph's wrapper, not the svg: Icon re-renders its svg */
 
 /* a float's rows and slots ease their hover on the same clock as its buttons */
-.kol-float-rail button,
 .kol-more-sheet-float button,
-.kol-rail-flyout button,
-.kol-menu-panel--float .kol-menu-row {
+.kol-rail-flyout button{
   transition: background-color var(--kol-float-duration) var(--kol-float-ease), color var(--kol-float-duration) var(--kol-float-ease);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kol-float-motion, .kol-float-fade, .kol-float-rail, .kol-float-rail > *, .kol-float-turn > *,
-  .kol-btn.kol-btn-float, .kol-btn.kol-float-action,
-  .kol-float-rail button, .kol-more-sheet-float button, .kol-rail-flyout button, .kol-menu-panel--float .kol-menu-row {
+  .kol-float-motion, .kol-float-turn > *,
+  .kol-btn.kol-btn-float, .kol-btn.kol-float-action, .kol-more-sheet-float button, .kol-rail-flyout button{
     animation: none;
     transition: none;
   }

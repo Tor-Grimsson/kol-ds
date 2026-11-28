@@ -144,7 +144,7 @@ export function usePopover({
  * kolbox's OverlayLayer carried line for line: the layer `Menu`, `PopoverPanel` and `ModalDialog` draw their kolbox look
  * in. Not floating-ui: its placements (`over`, a Dropdown's list lying over its field, 28.5; `beside`, a child menu
  * beside its parent panel) and its press-outside (on the window in the capture phase, 28.4) are kolbox's behavior and
- * belong to its variant only; KOL's default and float keep usePopover.
+ * belong to its variant only; KOL's default keeps usePopover.
  *
  * A portal to document.body (never inside a rail), fixed at its anchor (an element, a ref, or anything with
  * getBoundingClientRect), closing on a press outside it and its anchor, and on Escape. placement: bottom-start (a menu
@@ -427,8 +427,6 @@ function TooltipOn({
   triggerClassName = 'inline-flex',
   asChild = false,
   disabled = false,
-  /* `float` (W16, round 3 — 2026-10-31): the floating style's tooltip, an inverted pill 24 (28 on touch) tall, 11 (12) type */
-  variant,
 }) {
   const [open, setOpen] = useState(false)
   const [covered, setCovered] = useState(false)
@@ -490,7 +488,7 @@ function TooltipOn({
         popover={popover}
         focus={false}
         panel={false}
-        className={variant === 'float' ? 'kol-tooltip kol-tooltip-float' : 'kol-tooltip'}
+        className="kol-tooltip"
         style={ambient ?? undefined}
       >
         <span>{label}</span>

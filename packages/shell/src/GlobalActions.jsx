@@ -18,15 +18,15 @@ import { Avatar, Button } from '@kolkrabbi/kol-component'
 export default function GlobalActions({ onUndo, onRedo, actionLabel = 'Export', onAction, account, onAccount, className = '' }) {
   return (
     <div className={`kol-global-actions kol-float-chrome inline-flex items-center gap-3 ${className}`.trim()}>
-      {onUndo && <Button variant="float" tone="ghost" size="sm" iconOnly="undo" aria-label="Undo" onClick={onUndo} className="[--kol-tone-fg:var(--kol-oq-96)]" />}
-      {onRedo && <Button variant="float" tone="ghost" size="sm" iconOnly="redo" aria-label="Redo" onClick={onRedo} className="[--kol-tone-fg:var(--kol-oq-96)]" />}
-      {onAction && <Button variant="float" tone="inverted" size="md" onClick={onAction}>{actionLabel}</Button>}
+      {onUndo && <Button tone="ghost" size="sm" iconOnly="undo" aria-label="Undo" onClick={onUndo} className="[--kol-tone-fg:var(--kol-oq-96)]" />}
+      {onRedo && <Button tone="ghost" size="sm" iconOnly="redo" aria-label="Redo" onClick={onRedo} className="[--kol-tone-fg:var(--kol-oq-96)]" />}
+      {onAction && <Button size="md" onClick={onAction}>{actionLabel}</Button>}
       {account?.src || account?.initial ? (
         <button type="button" aria-label={account.label ?? 'Account'} onClick={onAccount} className="inline-flex rounded-full bg-transparent border-0 p-0 cursor-pointer">
           <Avatar src={account.src} initial={account.initial} alt="" size="md" />
         </button>
       ) : (
-        <Button variant="float" tone="grey" size="md" iconOnly="user" aria-label={account?.label ?? 'Account'} onClick={onAccount} />
+        <Button tone="grey" size="md" iconOnly="user" aria-label={account?.label ?? 'Account'} onClick={onAccount} />
       )}
     </div>
   )

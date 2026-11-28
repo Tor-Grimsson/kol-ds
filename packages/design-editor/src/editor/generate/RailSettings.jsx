@@ -33,7 +33,7 @@ const field = 'h-7 !rounded-md'
 const chBox = (chars, prefixed = false) => `calc(${chars}ch + ${prefixed ? 38 : 22}px)`
 
 const dd = (options, value, onChange, aria, disabled) => (
-  <Dropdown variant="float" size="sm" options={options} value={value} onChange={onChange} ariaLabel={aria} disabled={disabled}
+  <Dropdown size="sm" options={options} value={value} onChange={onChange} ariaLabel={aria} disabled={disabled}
     className="w-full [&_.kol-dd-trigger]:w-full [&_.kol-dd-trigger]:!h-7 [&_.kol-dd-trigger]:justify-between [&_.kol-dd-trigger]:!text-[11px] [&_.kol-dd-trigger]:!font-normal" />
 )
 
@@ -45,7 +45,7 @@ function RailControl({ x, t }) {
   switch (x.type) {
     case 'slider': return (
       /* the value is Slider's own float Input pill (`readout="input"`), never a local number box (W6.1, LAW 17) */
-      <Slider variant="float" readout="input" value={Number(value)} onChange={set} min={x.min} max={x.max} step={x.step} formatValue={x.format} disabled={disabled} aria-label={x.name} className="flex-1 min-w-0" />
+      <Slider readout="input" value={Number(value)} onChange={set} min={x.min} max={x.max} step={x.step} formatValue={x.format} disabled={disabled} aria-label={x.name} className="flex-1 min-w-0" />
     )
     case 'range': return (
       <>
@@ -55,23 +55,23 @@ function RailControl({ x, t }) {
       </>
     )
     case 'point': return ['X', 'Y'].map((ax, i) => (
-      <Input key={ax} variant="float" size="sm" prefix={ax} disabled={disabled} aria-label={`${x.name} ${ax}`} className={`flex-1 min-w-0 ${field}`}
+      <Input key={ax} size="sm" prefix={ax} disabled={disabled} aria-label={`${x.name} ${ax}`} className={`flex-1 min-w-0 ${field}`}
         value={Number(value[i]).toFixed(Math.abs(x.max) > 10 ? 0 : 2)}
         onChange={(e) => { const n = parseFloat(e.target.value); if (Number.isFinite(n)) set(i ? [value[0], n] : [n, value[1]]) }} />
     ))
     case 'select': return dd(x.options, value, set, x.name, disabled)
-    case 'segmented': return <TabsRow variant="float" size="xs" tabs={x.options} value={value} onChange={set} ariaLabel={x.name} className="w-full [&>*]:flex-1" />
-    case 'toggle': return <span className="flex-1 flex justify-end"><ToggleSwitch variant="float" checked={!!value} onChange={set} disabled={disabled} aria-label={x.name} /></span>
+    case 'segmented': return <TabsRow size="xs" tabs={x.options} value={value} onChange={set} ariaLabel={x.name} className="w-full [&>*]:flex-1" />
+    case 'toggle': return <span className="flex-1 flex justify-end"><ToggleSwitch checked={!!value} onChange={set} disabled={disabled} aria-label={x.name} /></span>
     case 'text':
-    case 'color': return <Input variant="float" size="sm" value={value ?? ''} disabled={disabled} aria-label={x.name} className={`w-full ${field}`} onChange={(e) => set(e.target.value)} />
+    case 'color': return <Input size="sm" value={value ?? ''} disabled={disabled} aria-label={x.name} className={`w-full ${field}`} onChange={(e) => set(e.target.value)} />
     case 'picker': return dd([{ value: '', label: x.kinds?.includes('photo') ? 'Choose photo layer…' : 'None' }, ...t.layersFor(x)], value ?? '', set, x.name, disabled)
-    case 'button': return <Button variant="float" tone="secondary" size="sm" disabled={disabled} onClick={() => t.run(x.act)} className="w-full">{x.name}</Button>
+    case 'button': return <Button tone="secondary" size="sm" disabled={disabled} onClick={() => t.run(x.act)} className="w-full">{x.name}</Button>
     case 'ramp': return (
       <>
-        <Input variant="float" size="sm" aria-label={`${x.name} A`} width={chBox(5)} className={`shrink-0 !px-2 [&_input]:text-[11px] ${field}`} disabled={disabled} value={String(+Number(value.a).toFixed(3))}
+        <Input size="sm" aria-label={`${x.name} A`} width={chBox(5)} className={`shrink-0 !px-2 [&_input]:text-[11px] ${field}`} disabled={disabled} value={String(+Number(value.a).toFixed(3))}
           onChange={(e) => { const n = parseFloat(e.target.value); if (Number.isFinite(n)) set({ ...value, a: n }) }} />
         <div className="flex-1 min-w-0">{dd(x.curves ?? CURVES, value.curve, (c) => set({ ...value, curve: c }), `${x.name} curve`, disabled)}</div>
-        <Input variant="float" size="sm" aria-label={`${x.name} B`} width={chBox(5)} className={`shrink-0 !px-2 [&_input]:text-[11px] ${field}`} disabled={disabled} value={String(+Number(value.b).toFixed(3))}
+        <Input size="sm" aria-label={`${x.name} B`} width={chBox(5)} className={`shrink-0 !px-2 [&_input]:text-[11px] ${field}`} disabled={disabled} value={String(+Number(value.b).toFixed(3))}
           onChange={(e) => { const n = parseFloat(e.target.value); if (Number.isFinite(n)) set({ ...value, b: n }) }} />
       </>
     )
@@ -88,7 +88,7 @@ function Lights({ x, t }) {
   const set = t.set(x)
   const edit = (i, k, v) => set(list.map((l, j) => (j === i ? { ...l, [k]: v } : l)))
   const num = (i, k, ax) => (
-    <Input variant="float" size="sm" prefix={ax} aria-label={`Light ${i + 1} ${ax ?? k}`} className={`w-full !px-2 !gap-1 [&_input]:text-[11px] ${field}`} value={Number(list[i][k]).toFixed(2)}
+    <Input size="sm" prefix={ax} aria-label={`Light ${i + 1} ${ax ?? k}`} className={`w-full !px-2 !gap-1 [&_input]:text-[11px] ${field}`} value={Number(list[i][k]).toFixed(2)}
       onChange={(e) => { const n = parseFloat(e.target.value); if (Number.isFinite(n)) edit(i, k, n) }} />
   )
   return (
@@ -102,13 +102,13 @@ function Lights({ x, t }) {
           <Fragment key={i}>
             <span className="text-oq-48 select-none" aria-hidden>⠿</span>
             {num(i, 'x', 'X')}{num(i, 'y', 'Y')}{num(i, 'radius')}
-            <Slider variant="float" value={l.intensity} min={0} max={2} step={0.01} onChange={(v) => edit(i, 'intensity', v)} aria-label={`Light ${i + 1} intensity`} className="w-full min-w-0" />
+            <Slider value={l.intensity} min={0} max={2} step={0.01} onChange={(v) => edit(i, 'intensity', v)} aria-label={`Light ${i + 1} intensity`} className="w-full min-w-0" />
             <span className="kol-float-timecode text-fg-emphasis text-[11px] text-right">{l.intensity.toFixed(1)}</span>
-            <Button variant="float" tone="ghost" size="sm" iconOnly="close" aria-label={`Remove light ${i + 1}`} disabled={list.length < 2} onClick={() => set(list.filter((_, j) => j !== i))} />
+            <Button tone="ghost" size="sm" iconOnly="close" aria-label={`Remove light ${i + 1}`} disabled={list.length < 2} onClick={() => set(list.filter((_, j) => j !== i))} />
           </Fragment>
         ))}
       </div>
-      <Button variant="float" tone="ghost" size="sm" iconLeft="plus" disabled={list.length >= 8} className="self-start"
+      <Button tone="ghost" size="sm" iconLeft="plus" disabled={list.length >= 8} className="self-start"
         onClick={() => set([...list, { x: 0.5, y: 0.5, radius: 0.3, intensity: 1 }])}>Add point</Button>
     </div>
   )
@@ -159,7 +159,7 @@ function rowsOf(controls, t) {
     const m = a.name.match(/^(.*) X$/)
     if (m && b?.name === `${m[1]} Y` && a.type === 'slider' && b.type === 'slider') {
       out.push({ type: 'labeled', id: a.id, label: m[1], render: () => [a, b].map((x, j) => (
-        <Input key={x.id} variant="float" size="sm" prefix={j ? 'Y' : 'X'} aria-label={x.name} className={`flex-1 min-w-0 ${field}`} value={Number(t.valueOf(x)).toFixed(2)}
+        <Input key={x.id} size="sm" prefix={j ? 'Y' : 'X'} aria-label={x.name} className={`flex-1 min-w-0 ${field}`} value={Number(t.valueOf(x)).toFixed(2)}
           onChange={(e) => { const n = parseFloat(e.target.value); if (Number.isFinite(n)) t.set(x)(n) }} />
       )) })
       i++
@@ -196,8 +196,8 @@ export default function RailSettings({ id, onClose, className = '' }) {
   let sections, footer
   const live = (
     /* a row like every other: the label in the column, the toggle beside it (W13.1; it drew toggle + words itself) */
-    <LabeledControl variant="float" horizontal label="Live update" className="flex-1">
-      <ToggleSwitch variant="float" checked={t.live} onChange={t.setLive} aria-label="Live update" />
+    <LabeledControl horizontal label="Live update" className="flex-1">
+      <ToggleSwitch checked={t.live} onChange={t.setLive} aria-label="Live update" />
     </LabeledControl>
   )
   if (id === 'generate') {
@@ -226,7 +226,7 @@ export default function RailSettings({ id, onClose, className = '' }) {
     footer = (
       <div className="flex flex-col gap-3">
         <div className="flex items-center gap-2">{live}<span className="kol-float-timecode text-oq-64 text-[11px]">512 × 512 px</span></div>
-        <Button variant="float" tone="primary" size="md" className="w-full [--kol-tone-bg:var(--kol-accent-primary)] [--kol-tone-fg:var(--kol-accent-on-primary)]" onClick={t.apply} data-control="Generate">Generate</Button>
+        <Button tone="primary" size="md" className="w-full [--kol-tone-bg:var(--kol-accent-primary)] [--kol-tone-fg:var(--kol-accent-on-primary)]" onClick={t.apply} data-control="Generate">Generate</Button>
       </div>
     )
   } else if (id === 'repeat') {

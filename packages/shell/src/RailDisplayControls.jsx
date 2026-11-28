@@ -19,8 +19,8 @@ export default function RailDisplayControls({ onCollapse, onHide, theme = true, 
     <div className={`kol-rail-display kol-float-chrome flex flex-col gap-2 ${className}`.trim()}>
       {theme && <ThemeToggle size="sm" fill="none" className="kol-float-label self-start" />}
       <div className="flex items-center gap-1 p-1 rounded-[var(--kol-float-list-r)] bg-[var(--kol-float-well)]">
-        <Button variant="float" tone="ghost" size="md" iconLeft="panel-left" iconGap={10} className="flex-1 justify-start kol-float-label" onClick={onCollapse}>{collapseLabel}</Button>
-        <Button variant="float" tone="ghost" size="md" iconLeft="hamburger" iconGap={10} className="flex-1 justify-start kol-float-label" onClick={onHide}>{hideLabel}</Button>
+        <Button tone="ghost" size="md" iconLeft="panel-left" iconGap={10} className="flex-1 justify-start kol-float-label" onClick={onCollapse}>{collapseLabel}</Button>
+        <Button tone="ghost" size="md" iconLeft="hamburger" iconGap={10} className="flex-1 justify-start kol-float-label" onClick={onHide}>{hideLabel}</Button>
       </div>
     </div>
   )

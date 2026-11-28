@@ -1,5 +1,30 @@
 # @kolkrabbi/kol-icons
 
+## 0.74.0 — 2026-11-28
+
+- **Stroke family in the Editor set:** `join-miter`, `join-bevel`, `join-round`, `cap-butt`, `cap-round` and `cap-square` move from Signal's `cap` group to the Editor set's `design` group, redrawn as one family from the iconset file's Editor page. **Look change:** each join is a thin corner with a dashed inner line, each cap the same look, replacing Signal's bent-bar drawings. Names are unchanged, so `<IconLoader>` calls are unchanged; Signal's `cap` group is gone. Old drawings are in `_tmp/2026-11-28-icons-interface/w18/signal-cap-before/`.
+- **Text-format family:** `bold`, `bold-solid`, `italic` and `underline` are redrawn as one row (same cap height, baseline and stroke). **New:** `strikethrough` and `text-color`.
+- **New `kolbox` group in the Editor set:** 32 glyphs from the Kolbox set, lifted as drawn (tools, layer types, effects, paints): `adjust`, `background-blur`, `brand-flow`, `collapse-all`, `drop-shadow`, `export`, `fill-style`, `flatten`, `inner-shadow`, `keyframe-add`, `layer-absolute`, `layer-autolayout`, `layer-blur`, `layer-image`, `layer-rectangle`, `layer-section`, `layer-slot`, `layer-text`, `layout-vertical`, `no-paint`, `paint-gradient`, `paint-image`, `paint-video`, `pen-tool`, `tool-crop`, `tool-frame`, `tool-hand`, `tool-image`, `tool-pattern`, `tool-pen`, `tool-select`, `tool-text`. Some keep fills and some sit off the grid, as drawn.
+- **Aliases:** 15 Kolbox names draw the same as an icon already in the sets and resolve to it, the existing icon winning: `3d-transform` to `shape-cube`, `edit-vector` to `atomic-organism-blocks`, `layer-instance` to `instance`, `blend-mode` to `mask-solid`, `union` to `boolean-unite-solid`, `subtract` to `boolean-subtract-solid`, `intersect` to `boolean-intersect-solid`, `exclude` to `boolean-exclude-solid`, `tool-ellipse` to `circle`, `layout-horizontal` to `columns-two`, `resize-to-fit` to `contract-cross`, `layer-component` to `component`, `paint-pattern` to `grid-three-by-three`, `tool-rectangle` to `square`, `zigzag` to `wave-triangle`. `layer-frame` resolves to `tool-frame`, `create-component` to `component`.
+- **Tags** on every new icon, every other meaning a tag (`strike`, `font color`, `stroke join`, `line end`, `boolean operation` and more).
+
+## 0.73.1 — 2026-11-28
+
+- **`code`, `code-close` and `code-brackets` (was `code-simple`) are back to their drawings from before 0.73.0.** 0.73.0 shipped them with larger brackets (6 by 12 on one shared bracket), which nobody asked for. Restored point for point: `code` brackets 4 by 7, `code-close` 5 by 8, `code-brackets` 7 by 12.
+- **New: `code-terminal`**, the prompt (`>` and an underscore). `terminal` resolves to it (0.73.0 pointed it at `file-terminal`); `code` and `browser-code` are tagged terminal as well.
+- **Renamed: `code-simple` is `code-brackets`**, old name aliased. Same drawing.
+
+## 0.73.0 — 2026-11-28
+
+- **The Interface set is rebuilt from the iconset file's Interface page: 484 names, 14 with a solid.** Every drawing is flat, stroke 1.5 with round caps, whole-pixel sizes, plain 2 px corners, and families share one base shape. Folders follow the page's nine groups: arrows, pages, square, circle, lines, dots, triangle, nodes, objects. Names are flat, so `<IconLoader>` calls are unchanged.
+- **Look change, whole set:** most Interface icons are redrawn on the grid. Old drawings are kept in `_tmp/2026-11-28-icons-interface/w16/`.
+- **Renamed, old names aliased:** `dot-matrix-three-by-three` to `dots-grid`, `eye-almond` to `eye-on`, `heart-half` to `heart-dashed`, `iteration-clockwise` to `iteration-left`, `iteration-counterclockwise` to `iteration-right`, `git-branch-straight` to `git-branch`, `more` to `more-horizontal`.
+- **Merged, old names aliased:** `location` to `map-pin`, `user-circle` to `circle-user`, `close` to `multiply`, `diamond` to `instance`, `checklist` to `list-checks`, `drag-handle` to `grip-vertical`, `grid-horizontal` to `grip-horizontal`, `journal` to `notebook`, `more-circle` to `more-horizontal`, `stopwatch-solid` to `stopwatch`, `toggle-square-solid` to `toggle-on`, `chart-line-simple` to `chart-line`, `cloud-gear` to `cloud`, `folder-tree` to `tree`, `folder-gear` to `folder`, `scissors` to `cut`, `film` to `film-strip`, `map` to `map-folded`, `cloud-sun` to `cloud`, `terminal` to `file-terminal`, `cone` to `traffic-cone`, `shapes` to `polygon`. `undo` and `redo` now resolve to `corner-down-left` and `corner-down-right`.
+- **Interface is the base set.** Signal's `ascii-backslash`, `ascii-pipe`, `ascii-dot`, `ascii-block` and `dither-diamond` are aliases of Interface's `backslash`, `pipe`, `dot`, `rectangle` and `instance-inset`.
+- **New:** `alarm-clock`, `corner-down-right`, `iceland-west`, `image-plus`, `multiply`, `divide`, `percent`, `per-mille`, `root`, `line`, `backslash`, `pipe`, `dot`, `star-half`, `star-solid`, `alert-triangle-solid`.
+- **Removed:** 107 outlines and 187 solids that left the page with no successor. A removed name renders nothing. The list is in `docs/operations/01-release/04-retirements.md`, the files in `_tmp/2026-11-28-icons-interface/retired/`.
+- **Tags:** every other meaning of a drawing is a tag on the one icon (`undo`, `redo`, `slash`, `grid`, `scanlines` and more).
+
 ## Unreleased — 2026-11-22
 
 - **New set, `kol-icon-set-editor`.** Interface's `design` (167) and `typography` (43) groups move whole to `kol-icon-set-editor/`, its own chunk beside signal, so a page that renders no editor icon never fetches them. Names are unchanged and `<IconLoader>` resolves interface → editor → signal → identity → external, so call sites are unchanged. New exports `KOL_ICON_SET_EDITOR`, `KOL_ICON_SET_EDITOR_NAMES`, `KOL_ICON_SET_EDITOR_META`; `KOL_ICON_SET_INTERFACE` no longer lists `design` or `typography`; `ALL_ICONS`, `KOL_ICON_META`, `getCategory` and `hasIcon` cover the new set.

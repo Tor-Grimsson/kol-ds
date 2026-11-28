@@ -6,9 +6,6 @@ import React from 'react'
  *   variant="bare" (default) — label + track, no box
  *   variant="primary"        — filled shell (surface-secondary), button geometry
  *   variant="outline"        — bordered shell (border-oq-16), button geometry
- *   variant="float"          — the float switch (float-everything W2 row 21, 2026-11-04): a 32 × 20 track with a 14
- *                              thumb 3 in, off oq-16 / oq-64, on fg-64 / the emphasis ink, the label in Inter 500;
- *                              one size, the focus ring on the track, disabled 40%
  *   variant="kolbox"         — kolbox's switch (plan-2026-11-18-kolbox-system W31.2, 2026-11-18), carried class for class:
  *                              a 28 × 16 track with a 12 knob 2 in, inside a 28-high hit box at radius 4; off the oq-24
  *                              track and the ink knob, on the accent track and the on-accent knob; one size, no label
@@ -88,14 +85,12 @@ const ToggleSwitch = ({
   }
 
   const resolvedVariant = LEGACY_VARIANTS[variant] || variant
-  const float = resolvedVariant === 'float'
 
   const cls = [
     'toggle-switch',
     `toggle-switch--${resolvedVariant}`,
-    /* a float switch is one size and types in Inter (the theme's `.toggle-switch--float`) */
-    !float && `toggle-switch--${size}`,
-    !float && SIZE_TYPE[size],
+    `toggle-switch--${size}`,
+    SIZE_TYPE[size],
     className,
   ].filter(Boolean).join(' ')
 

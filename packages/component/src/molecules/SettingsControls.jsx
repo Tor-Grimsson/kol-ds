@@ -11,13 +11,13 @@ import LabeledControl from './LabeledControl.jsx'
 /**
  * The SETTINGS parts — what the generator settings window (`ModalDialog variant="settings"`) draws that is MORE than one
  * base control (plan-2026-11-12-one-header W6.1; the user, P9: *"whats the point of taking a base, and wrapping it and
- * adding nothing"*). A plain row is `LabeledControl variant="float"` around the base itself — `Slider variant="float"
- * readout="input"`, `Dropdown variant="float"`, `Input variant="float"`, `TabsRow variant="float"`, a bare float
+ * adding nothing"*). A plain row is `LabeledControl` around the base itself — `Slider
+ * readout="input"`, `Dropdown`, `Input`, `TabsRow`, a bare float
  * `ToggleSwitch` in a `horizontal` row — never a Settings* part. What stays here composes several:
  *
  *   SettingsGrid      the two-up grid a group lays its rows in
  *   SettingsPoint     an X / Y pair of float Inputs (the prefix names the axis)
- *   SettingsRamp      an A→B row, `LabeledControl variant="float" horizontal`: value A · curve · value B (float Input ·
+ *   SettingsRamp      an A→B row, `LabeledControl horizontal`: value A · curve · value B (float Input ·
  *                     float Dropdown · float Input); `SettingsRampHead` the VALUE A · CURVE · VALUE B row over them
  *   SettingsLights    a list of points — X · Y · radius · intensity float Inputs · delete — and Add light
  *   SettingsFieldMap  the field's gradient strip: FIELD MAP over a 26 strip (`background`) and two captions
@@ -51,7 +51,7 @@ export function SettingsPoint({ value = [0.5, 0.5], onChange, min, max, disabled
   const [x, y] = value
   const clamp = (n) => Math.min(max ?? Infinity, Math.max(min ?? -Infinity, n))
   const field = (axis, v, set) => (
-    <Input variant="float" size="sm" prefix={axis} value={String(v)} disabled={disabled} aria-label={`${ariaLabel ?? 'Point'} ${axis}`}
+    <Input size="sm" prefix={axis} value={String(v)} disabled={disabled} aria-label={`${ariaLabel ?? 'Point'} ${axis}`}
       onCommit={(s) => set(clamp(num(s, v)))} width="100%" />
   )
   return (
@@ -73,16 +73,16 @@ export const SettingsRampHead = () => (
 export function SettingsRamp({ label, value = { a: 0, b: 1, curve: 'linear' }, onChange, curves = [], disabled, partial, ...rest }) {
   const set = (k) => (v) => onChange?.({ ...value, [k]: v })
   const box = (k) => (
-    <Input variant="float" size="sm" value={String(value[k])} aria-label={`${label} value ${k.toUpperCase()}`} disabled={disabled || partial?.[k]}
+    <Input size="sm" value={String(value[k])} aria-label={`${label} value ${k.toUpperCase()}`} disabled={disabled || partial?.[k]}
       onCommit={(s) => set(k)(num(s, value[k]))} width="100%" className={partial?.[k] ? 'opacity-40' : ''} />
   )
   return (
     <Dim disabled={disabled} {...rest}>
-      <LabeledControl variant="float" horizontal label={label}>
+      <LabeledControl horizontal label={label}>
         <div className="grid grid-cols-[minmax(0,87fr)_minmax(0,122fr)_minmax(0,87fr)] gap-x-2 items-center">
           {box('a')}
           <div className={partial?.curve ? 'opacity-40' : ''}>
-            <Dropdown variant="float" size="sm" value={value.curve} onChange={set('curve')} options={curves} ariaLabel={`${label} curve`} disabled={disabled || partial?.curve} className={FILL} />
+            <Dropdown size="sm" value={value.curve} onChange={set('curve')} options={curves} ariaLabel={`${label} curve`} disabled={disabled || partial?.curve} className={FILL} />
           </div>
           {box('b')}
         </div>
@@ -94,7 +94,7 @@ export function SettingsRamp({ label, value = { a: 0, b: 1, curve: 'linear' }, o
 export function SettingsLights({ value = [], onChange, disabled }) {
   const set = (i, k, n) => onChange?.(value.map((l, j) => (j === i ? { ...l, [k]: n } : l)))
   const cell = (i, k, v, label) => (
-    <Input variant="float" size="sm" value={String(v)} aria-label={`Light ${i + 1} ${label}`} width="100%"
+    <Input size="sm" value={String(v)} aria-label={`Light ${i + 1} ${label}`} width="100%"
       onCommit={(s) => set(i, k, num(s, v))} />
   )
   return (
@@ -106,10 +106,10 @@ export function SettingsLights({ value = [], onChange, disabled }) {
       {value.map((l, i) => (
         <div key={i} className="grid grid-cols-[repeat(4,minmax(0,1fr))_28px] gap-x-2 items-center">
           {cell(i, 'x', l.x, 'X')}{cell(i, 'y', l.y, 'Y')}{cell(i, 'radius', l.radius, 'radius')}{cell(i, 'intensity', l.intensity, 'intensity')}
-          <Button variant="float" tone="ghost" size="sm" iconOnly="trash" aria-label={`Delete light ${i + 1}`} onClick={() => onChange?.(value.filter((_, j) => j !== i))} />
+          <Button tone="ghost" size="sm" iconOnly="trash" aria-label={`Delete light ${i + 1}`} onClick={() => onChange?.(value.filter((_, j) => j !== i))} />
         </div>
       ))}
-      <Button variant="float" tone="ghost" size="sm" className="self-start" onClick={() => onChange?.([...value, { x: 0.5, y: 0.5, radius: 0.3, intensity: 1 }])}>+ Add light</Button>
+      <Button tone="ghost" size="sm" className="self-start" onClick={() => onChange?.([...value, { x: 0.5, y: 0.5, radius: 0.3, intensity: 1 }])}>+ Add light</Button>
     </Dim>
   )
 }
@@ -129,18 +129,18 @@ export function SettingsFieldMap({ background, left, right, label = 'Field map' 
 
 /* ── retired 2026-11-12: each renders its base; on the retirement ledger until no repo imports it ─────────────────── */
 
-/** @deprecated 2026-11-12 — `LabeledControl variant="float"` around the control (`col-span-2` for a wide cell) */
+/** @deprecated 2026-11-12 — `LabeledControl` around the control (`col-span-2` for a wide cell) */
 export function SettingsCell({ label, span = 1, disabled, className = '', children, ...rest }) {
   return (
     <Dim disabled={disabled} className={`${span === 2 ? 'col-span-2' : ''} ${className}`.trim()} {...rest}>
-      <LabeledControl variant="float" label={label}>{children}</LabeledControl>
+      <LabeledControl label={label}>{children}</LabeledControl>
     </Dim>
   )
 }
 
-/** @deprecated 2026-11-12 — `Slider variant="float" readout="input"` (`format` → `formatValue`) */
+/** @deprecated 2026-11-12 — `Slider readout="input"` (`format` → `formatValue`) */
 export function SettingsSlider({ value, onChange, min = 0, max = 1, step = 0.01, format, disabled, 'aria-label': ariaLabel }) {
-  return <Slider variant="float" readout="input" value={value} onChange={onChange} min={min} max={max} step={step} formatValue={format} disabled={disabled} aria-label={ariaLabel} />
+  return <Slider readout="input" value={value} onChange={onChange} min={min} max={max} step={step} formatValue={format} disabled={disabled} aria-label={ariaLabel} />
 }
 
 /** @deprecated 2026-11-12 — `Slider variant="dual"` (`value` / `value2`, the formatted values as `label1` / `label2`) */
@@ -152,29 +152,29 @@ export function SettingsRange({ value = [0, 1], onChange, min = 0, max = 1, step
   )
 }
 
-/** @deprecated 2026-11-12 — `Dropdown variant="float"` */
+/** @deprecated 2026-11-12 — `Dropdown` */
 export function SettingsSelect({ value, onChange, options = [], disabled, ariaLabel, className = '' }) {
-  return <Dropdown variant="float" size="sm" value={value} onChange={onChange} options={options} ariaLabel={ariaLabel} disabled={disabled} className={`${FILL} ${className}`.trim()} />
+  return <Dropdown size="sm" value={value} onChange={onChange} options={options} ariaLabel={ariaLabel} disabled={disabled} className={`${FILL} ${className}`.trim()} />
 }
 
-/** @deprecated 2026-11-12 — `TabsRow variant="float"` */
+/** @deprecated 2026-11-12 — `TabsRow` */
 export function SettingsSegmented({ value, onChange, options = [], ariaLabel }) {
-  return <TabsRow variant="float" size="xs" tabs={options} value={value} onChange={onChange} ariaLabel={ariaLabel} className="w-full [&>*]:flex-1" />
+  return <TabsRow size="xs" tabs={options} value={value} onChange={onChange} ariaLabel={ariaLabel} className="w-full [&>*]:flex-1" />
 }
 
-/** @deprecated 2026-11-12 — `LabeledControl variant="float" horizontal` around a bare `ToggleSwitch variant="float"` */
+/** @deprecated 2026-11-12 — `LabeledControl horizontal` around a bare `ToggleSwitch` */
 export function SettingsToggle({ label, checked, onChange, disabled }) {
   return (
-    <LabeledControl variant="float" horizontal label={label} labelWidth="fit-content" className={disabled ? 'opacity-40' : ''}>
-      <ToggleSwitch variant="float" checked={!!checked} onChange={onChange} aria-label={label} disabled={disabled} />
+    <LabeledControl horizontal label={label} labelWidth="fit-content" className={disabled ? 'opacity-40' : ''}>
+      <ToggleSwitch checked={!!checked} onChange={onChange} aria-label={label} disabled={disabled} />
     </LabeledControl>
   )
 }
 
-/** @deprecated 2026-11-12 — `Input variant="float"` */
+/** @deprecated 2026-11-12 — `Input` */
 export function SettingsText({ value, onChange, onCommit, type = 'text', placeholder, disabled, 'aria-label': ariaLabel, className = '' }) {
   return (
-    <Input variant="float" size="sm" type={type} value={value ?? ''} placeholder={placeholder} aria-label={ariaLabel} disabled={disabled} width="100%" className={className}
+    <Input size="sm" type={type} value={value ?? ''} placeholder={placeholder} aria-label={ariaLabel} disabled={disabled} width="100%" className={className}
       onChange={onChange ? (e) => onChange(type === 'number' ? Number(e.target.value) : e.target.value) : undefined} onCommit={onCommit} />
   )
 }

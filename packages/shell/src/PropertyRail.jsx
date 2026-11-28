@@ -9,7 +9,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
  * the selected object's line (kol-component's `LayerRow variant="head"`: glyph, name and eye, W8.1) and sections — each a
  * float `LabeledControlSection` (W10.1: the `kol-float-label` head with an optional + or meta over its rows) of rows that
  * kol-component draws: `fields` two-up Inputs float, `select` a Dropdown, `slider` a Slider float with its
- * readout, `switch` a ToggleSwitch float, or `render`. Every labelled row is `LabeledControl variant="float"`. Nothing is forked: the sheet is the only new chrome. The
+ * readout, `switch` a ToggleSwitch float, or `render`. Every labelled row is `LabeledControl`. Nothing is forked: the sheet is the only new chrome. The
  * exploration's `Floating properties inspector` (kol-float--style 9:9273); the section hairlines stay out (no-borders law).
  * Since 0.123.0 the sheet, header, collapse-v and its pill are kol-component's `RailFloat` (plan-2026-11-12-float-system
  * W4.1) — the one shell NavRail float and ReadingContents draw on too; the body scrolls under the header.
@@ -77,24 +77,24 @@ function PropertyRailWindow({ title, kind, onCollapseH, onCollapse, onExpand, de
       collapsibleV={collapsibleV ?? foldable} collapsedV={collapsedV ?? folded} defaultCollapsedV={defaultCollapsedV ?? defaultFolded} onCollapseV={onCollapseV ?? onFold}
       compact={compact} wide={wide} width={width} surface={surface} className={`kol-property-rail ${className}`.trim()}
       footer={footer && compact ? <div className="pt-4">{footer}</div> : footer}>
-      {tabs?.length > 0 && <TabsRow variant="float" size="xs" tabs={tabs} value={tab} onChange={onTab} ariaLabel={`${title} tabs`} />}
+      {tabs?.length > 0 && <TabsRow size="xs" tabs={tabs} value={tab} onChange={onTab} ariaLabel={`${title} tabs`} />}
       {selected && (
         <LayerRow variant="head" icon={selected.icon} name={selected.name} visible={selected.visible !== false}
           onToggleVisible={selected.onVisible && (() => selected.onVisible(selected.visible === false))} />
       )}
       {sections.map((s, i) => {
-        const add = s.onAdd && <Button variant="float" tone="ghost" size="sm" iconOnly="plus" aria-label={`Add to ${s.label}`} onClick={s.onAdd} />
+        const add = s.onAdd && <Button tone="ghost" size="sm" iconOnly="plus" aria-label={`Add to ${s.label}`} onClick={s.onAdd} />
         const meta = s.meta && <span className="kol-float-timecode text-emphasis">{s.meta}</span>
         /* a collapsible section is LabeledControlSection's own `collapsible`: the title, the meta, the 12 chevron at the head's
          * right end (W10.1). No section pads itself: the space between sections is the body's gap */
         const label = s.collapsible ? <span className="kol-float-panel text-emphasis min-w-0">{s.label}</span> : s.label
         const end = s.collapsible ? (s.meta && <span className="kol-float-timecode text-oq-64">{s.meta}</span>) : (add || meta) && <>{add}{meta}</>
         return (
-          <LabeledControlSection key={s.id ?? s.label ?? i} variant="float" data-section={s.id ?? s.label} label={label} end={end}
+          <LabeledControlSection key={s.id ?? s.label ?? i} data-section={s.id ?? s.label} label={label} end={end}
             collapsible={!!s.collapsible} open={s.collapsible ? !!s.open : undefined} onToggle={s.onToggle}
             gap={compact ? 2 : 'module'} rowGap={compact ? 2 : 'module'}>
             {groups(s.rows ?? []).map((g, j) => (g.head
-              ? <LabeledControlSection key={g.head.id ?? `g${j}`} variant="float" label={g.head.label} end={g.head.meta && <span className="kol-float-label text-fg-emphasis">{g.head.meta}</span>}
+              ? <LabeledControlSection key={g.head.id ?? `g${j}`} label={g.head.label} end={g.head.meta && <span className="kol-float-label text-fg-emphasis">{g.head.meta}</span>}
                   gap={compact ? 2 : 'module'} rowGap={compact ? 2 : 'module'}>
                   {g.rows.map((r, k) => <Row key={r.id ?? k} row={r} />)}
                 </LabeledControlSection>
@@ -120,7 +120,7 @@ function groups(rows) {
 function Row({ row: r }) {
   if (r.type === 'labeled') {
     return (
-      <LabeledControl variant="float" horizontal label={r.label} className="w-full">
+      <LabeledControl horizontal label={r.label} className="w-full">
         <div className="flex w-full min-w-0 items-center gap-1.5" data-control={r.label}>{r.render()}</div>
       </LabeledControl>
     )
@@ -130,28 +130,28 @@ function Row({ row: r }) {
     return (
       <div className="flex gap-2">
         {r.fields.map((f) => (
-          <Input key={f.id} variant="float" size="md" prefix={f.prefix} suffix={f.unit} value={f.value} onChange={(e) => f.onChange?.(e.target.value)} aria-label={f.label ?? f.prefix ?? f.id} className="flex-1 min-w-0" />
+          <Input key={f.id} size="md" prefix={f.prefix} suffix={f.unit} value={f.value} onChange={(e) => f.onChange?.(e.target.value)} aria-label={f.label ?? f.prefix ?? f.id} className="flex-1 min-w-0" />
         ))}
       </div>
     )
   }
   if (r.type === 'select') {
-    const dd = <Dropdown variant="float" size="md" options={r.options} value={r.value} onChange={r.onChange} aria-label={r.label} className="w-full" />
-    return r.label ? <LabeledControl variant="float" label={r.label}>{dd}</LabeledControl> : dd
+    const dd = <Dropdown size="md" options={r.options} value={r.value} onChange={r.onChange} aria-label={r.label} className="w-full" />
+    return r.label ? <LabeledControl label={r.label}>{dd}</LabeledControl> : dd
   }
   if (r.type === 'slider') {
     const shown = r.formatValue ? r.formatValue(r.value) : r.value
     return (
-      <LabeledControl variant="float" label={r.label} hint={shown}>
-        <Slider variant="float" aria-label={r.label} value={r.value} onChange={r.onChange} min={r.min} max={r.max} step={r.step} className="w-full" />
+      <LabeledControl label={r.label} hint={shown}>
+        <Slider aria-label={r.label} value={r.value} onChange={r.onChange} min={r.min} max={r.max} step={r.step} className="w-full" />
       </LabeledControl>
     )
   }
   if (r.type === 'switch') {
     const label = r.icon ? <span className="inline-flex items-center gap-1.5"><IconLoader name={r.icon} size={16} className="text-oq-96" />{r.label}</span> : r.label
     return (
-      <LabeledControl variant="float" horizontal label={label}>
-        <div className="flex w-full justify-end"><ToggleSwitch variant="float" checked={!!r.on} onChange={r.onChange} aria-label={r.label} /></div>
+      <LabeledControl horizontal label={label}>
+        <div className="flex w-full justify-end"><ToggleSwitch checked={!!r.on} onChange={r.onChange} aria-label={r.label} /></div>
       </LabeledControl>
     )
   }

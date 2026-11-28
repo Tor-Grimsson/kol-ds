@@ -47,6 +47,24 @@ The editor mounts wherever you place it and owns no route — it runs on an
 internal `MemoryRouter` and never touches the host's URL bar or
 `document.title`.
 
+## Kolbox pages
+
+`@kolkrabbi/design-editor/kolbox-pages` exports `{ Home, Library }`, the kolbox style's file browser and library.
+`<DesignEditor variant="kolbox" />` owns no Home or Library of its own; a host hands these in as `pages`:
+
+```jsx
+import { DesignEditor } from '@kolkrabbi/design-editor'
+import { Home, Library } from '@kolkrabbi/design-editor/kolbox-pages'
+import '@kolkrabbi/design-editor/style.css'
+import '@kolkrabbi/design-editor/kolbox.css'
+
+<DesignEditor variant="kolbox" mediaClient={client} account={account}
+  pages={{ '/home': Home, '/library': Library }} />
+```
+
+They read the editor's own file library, the `mediaClient` and the `account` the editor was given, so the host passes
+nothing else. Their classes are in `kolbox.css`.
+
 ## Host requirements
 
 | Path | Serve | Why |

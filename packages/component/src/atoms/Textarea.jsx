@@ -8,9 +8,6 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
  *   variant="filled" (default) — persistent solid bg
  *   variant="ghost"            — legacy alias, resolves to outline
  *   variant="outline"          — bordered, transparent bg
- *   variant="float"            — the note field (float-everything W3 row 42, 2026-11-04): the float well on the
- *                                sheet radius (`--kol-float-menu-r`), Inter 500 at the md float type, 12 / 16 in;
- *                                the grip stays, the focus ring is the float's
  *   variant="kolbox"           — kolbox's field (plan-2026-11-18-kolbox-system W31.2, 2026-11-18), carried class for
  *                                class: a bare <textarea> filling its row (flex-1), the field's oq-16 fill, an oq-24 line,
  *                                radius 4, 8 by 4 in, JetBrains Mono 12 / 16 in the ink, the accent line while focused,
@@ -65,8 +62,7 @@ export default function Textarea({
     `kol-control--${resolvedVariant}`,
     'kol-control--textarea',
     `kol-control-${size}`,
-    /* the float note carries its own type (the theme's `.kol-control--float.kol-control--textarea`) */
-    resolvedVariant !== 'float' && SIZE_TYPE[size],
+    SIZE_TYPE[size],
     'relative block w-full',
     className,
   ].filter(Boolean).join(' ')

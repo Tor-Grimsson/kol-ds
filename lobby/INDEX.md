@@ -31,13 +31,17 @@ lobby standard). Spec: `~/.dotfiles/docs/operations/systems/lobby/`.
 **Bar for 🟢 closed in this repo:** a shipped version / changeset cited in the
 resolution. `read` and `addressed` are never `closed`.
 
-## Queue — 112 entries
+## Queue — 116 entries
 The queue holds LIVE TASKS ONLY (user ruling 2026-07-30). Exception below:
 `ListGridCards` sits here as an **open collection** by the user's call — it
 accrues entries and never closes.
 
 | | Entry | About | Staged | State |
 |---|---|---|---|---|
+| 🔵 | [KolboxCaretOnePxLine](inbox/KolboxCaretOnePxLine.md) | **kol-fxr** — the kolbox Dropdown's and ButtonSplit's chevron is drawn at 1.25 px where fxr's own parts and Figma draw 1 px; ask: the 1 px non-scaling line (`.kol-kolbox-icon`) on both carets | 2026-11-28 | `filed` — from a kol-fxr session |
+| 🔵 | [KolboxInputPlainTextField](inbox/KolboxInputPlainTextField.md) | **kol-fxr** — the kolbox Input has no plain text field: `sm` is mono (a value field) and `md` has 4 of side padding (built for a glyph); ask: 8 of padding at `md` with no glyph, and sans at `sm` for words | 2026-11-28 | `filed` — from a kol-fxr session |
+| 🔵 | [KolboxTooltipDelayAndSize](inbox/KolboxTooltipDelayAndSize.md) | **kol-fxr** — the kolbox Tooltip opens after 1 s of rest (it is instant today) and takes Figma's measured box: 24 high, 4 by 8, radius 5, `#1e1e1e`, 11 / 16, a 14 by 7 point, under its trigger | 2026-11-28 | `filed` — from a kol-fxr session |
+| 🔵 | [KolboxAccentBlueAndSecondary](inbox/KolboxAccentBlueAndSecondary.md) | **kol-fxr** — kolbox's primary accent becomes Figma's blue (`#0c8ce9` dark, `#0d99ff` light, white on it), the yellow becomes `--kol-accent-secondary`; base parts that draw the accent take `accent="primary" \| "secondary"` | 2026-11-28 | `filed` — from a kol-fxr session |
 | 🔵 | [FigmaDocFrameRule](inbox/FigmaDocFrameRule.md) | **kol-atlas** — the Figma doc frame rule from his own frame in library--atlas (763:3176): Header, a Wrapper with 24 padding, Specimen, masters; the component set (or Specimen, when the components are separate) holds the 64 padding, fill and dashed stroke; the annotation ignores auto layout, 64 tall, 16 on top, centred; no Grid or Column; doc colours as variables, no hex; sections without a stroke | 2026-11-21 | 🔵 `filed` |
 | 🔵 | [LogoShapes](inbox/LogoShapes.md) | **kol-branding** — logo shape generators as a KOL package: one engine, System (a mark from measures) and Tuner (a form rebuilt from circles and lines on a harmony ladder) first, line effects second; spec is `kol-branding/docs/documentation/05-logo-shapes/`, source in its `_files/` | 2026-11-18 | 🔵 `filed` |
 | 🔵 | [LogoShapesReorganized](inbox/LogoShapesReorganized.md) | **kol-branding** — the same logo shape generators, reorganized and audited, filed beside [LogoShapes](inbox/LogoShapes.md) so the two can be diffed: one master and one sheet per effect, a `variant` number that loads a sheet tile, controls measured and cut (the five 61-control masters now 38 and 32), plus a gradient master, an SVG library, saved slots and an export frame; spec is `kol-branding/docs/documentation/05-logo-shapes/07-controls-audit.md`, source in `_files/canvas-organized/` | 2026-11-21 | 🔵 `filed` |
@@ -536,6 +540,7 @@ outstanding. Returned receipts with `Remainder here: none` graduate to
 
 | | Receipt | Destination | Last known | Remainder here |
 |---|---|---|---|---|
+| 🔵 | [WriterFormatIcons](outbox/WriterFormatIcons.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-11-28 | **none** |
 | 🔵 | [MarkdownPageSiteVariant](outbox/MarkdownPageSiteVariant.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🔵 filed 2026-11-08 | **none** |
 | 🔵 | [GeneratorWindowsFromDS](outbox/GeneratorWindowsFromDS.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-11-05 | **none** |
 | ⚫ | [TimelineRailFromDS](outbox/TimelineRailFromDS.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | ⚫ withdrawn 2026-11-04, the same day — the user: fxr owns its editor; the DS copy is its own, no longer refreshed from fxr | **none** |
@@ -566,6 +571,11 @@ outstanding. Returned receipts with `Remainder here: none` graduate to
 
 | Date | Event |
 |---|---|
+| 2026-11-28 | 🔵 KolboxCaretOnePxLine filed from kol-fxr (kolbox Dropdown and ButtonSplit carets at the 1 px line) |
+| 2026-11-28 | 🔵 WriterFormatIcons filed to kol-fxr (the Writer's format row on the text-format icons of kol-icons 0.74.0) |
+| 2026-11-28 | 🔵 KolboxInputPlainTextField filed from kol-fxr (kolbox Input: plain words at `sm`, side padding at `md`) |
+| 2026-11-28 | 🔵 KolboxTooltipDelayAndSize filed from kol-fxr (the kolbox Tooltip's 1 s delay and Figma's measured box) |
+| 2026-11-28 | 🔵 KolboxAccentBlueAndSecondary filed from kol-fxr (kolbox primary accent to Figma's blue, the yellow a second accent, an `accent` prop on the base parts) |
 | 2026-11-21 | 🔵 LogoShapesReorganized filed from kol-branding (the reorganized, audited Line Swell canvas, to diff against LogoShapes) |
 | 2026-11-21 | 🔵 FigmaDocFrameRule filed from kol-atlas (doc frame structure, floating annotation, doc colours as variables) |
 | 2026-11-18 | 🔵 LogoShapes filed from kol-branding (Line Swell canvas: System, Tuner, line effects) |

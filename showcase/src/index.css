@@ -19,22 +19,16 @@
 @source "../node_modules/@kolkrabbi/kol-styleguide/src";
 @source "../node_modules/@kolkrabbi/kol-resume/src";
 @source "../node_modules/@kolkrabbi/kol-workshop/src";
-/* THE TOOLS' PREVIEWS MOUNT THE APPS' OWN ENTRY FILES (2026-10-01 — previews/Notes · Decks ·
-   MediaLibrary · AppHub · AppStudio · Brand), so their classes — and kol-notes' and kol-deck's, which
-   the showcase does not otherwise import — are scanned where they live. */
+/* THE TOOLS' PREVIEWS MOUNT THE APPS' OWN ENTRY FILES (2026-10-01 — previews/Brand, the rack and mixer
+   sets), so their classes — and kol-notes' and kol-deck's, which the showcase does not otherwise import — are
+   scanned where they live. Notes, Decks, MediaLibrary, AppHub, AppStudio and the Controls and Overlays sets
+   moved their apps' code into showcase/src on 2026-11-27, which the showcase scans as its own. */
 @source "../../packages/notes/src";
 @source "../../packages/deck/src";
-@source "../../apps/note/src";
-@source "../../apps/presentation/src";
-@source "../../apps/media/src";
 @source "../../apps/media-fixture/src";
-@source "../../apps/hub/src";
-@source "../../apps/overlays/src";
-@source "../../apps/studio/src";
 @source "../../apps/brand-hub/src";
 @source "../../apps/rack/src";
 @source "../../apps/mixer/src";
-@source "../../apps/float/src";
 @source "../../packages/design-editor/src";
 
 @import "@kolkrabbi/kol-theme";

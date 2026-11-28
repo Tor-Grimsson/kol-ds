@@ -20,7 +20,7 @@ import LabeledControl from './LabeledControl.jsx'
  * routes were documented and neither was wired, so consumers were reaching into
  * `.slider-black` by specificity from their own stylesheets).
  * `--kol-slider-playhead` works the same way on the dual rail.
- * The minimal and float tracks read the shared track tokens (`--kol-track-h` · `-r` · `-bg` · `-run`, kol-theme
+ * The minimal track reads the shared track tokens (`--kol-track-h` · `-r` · `-bg` · `-run`, kol-theme
  * `.kol-track`, 2026-11-07) — ProgressBar draws the same track from them.
  *
  * DUAL + PLAYHEAD (SliderDualThumbAndPlayhead, kol-mirror 2026-08-30):
@@ -46,8 +46,8 @@ import LabeledControl from './LabeledControl.jsx'
  * @param {string} props.fontSize - Font size for label/value (e.g., '11px')
  * @param {Object} props.style - forwarded to the wrapper; the seam for `--kol-slider-track` / `--kol-slider-playhead`
  * @param {number} props.defaultValue - alt-click the control resets to this (falls back to `min`). Same contract on Knob
- * @param {'input'|'value'|'none'} props.readout - `input` (default) an editable Input · `value` a plain right-aligned span, Knob's own display-only readout · `none`. On `float` unset is `none`; `input` puts the value as an `Input variant="float"` pill at the track's right, sized in `ch` to the widest value (plan-2026-11-12-one-header W6.1 — the settings window's rows; typed values commit on Enter or blur, clamped, Escape reverts)
- * @param {'minimal'|'dual'|'scrub'|'panel'|'float'|'kolbox'} props.variant - `kolbox` (W31.2 batch 3): kolbox's track (2px oq-24, the run in the ink to the value, a 12 ink thumb) in a 24 row (`--kol-kolbox-ctl`); `readout` `value` (its default) the mono 12 value beside it, 40 wide, or `input` the track in an oq-16 field and the value in a text field 2 apart; no visible label (`aria-label` names it), `formatValue` defaults to the raw value · `dual` = two thumbs on one rail · `scrub` = a media scrubber: the thin track with the 4 × 28 pill knob (`.kol-playback-scrub`; `PlaybackBar`'s, 2026-10-02) · `panel` = the rack slider (was kol-hardware `Fader`, merged 2026-10-01): a drawn 2px track for a hardware panel; takes `value · onChange · min · max · step · label` plus `onHold` · `float` (float-everything W2 row 23, 2026-11-04; track only since 2026-11-12): the 3px capsule track at the float sm height — the run fg-64 to a 12 thumb (`.kol-slider-float`); a `label` is drawn by `LabeledControl variant="float"`, a `value` readout as its hint, `formatValue` its words (`65%`)
+ * @param {'input'|'value'|'none'} props.readout - `input` (default) an editable Input · `value` a plain right-aligned span, Knob's own display-only readout · `none`.
+ * @param {'minimal'|'dual'|'scrub'|'panel'|'kolbox'} props.variant - `kolbox` (W31.2 batch 3): kolbox's track (2px oq-24, the run in the ink to the value, a 12 ink thumb) in a 24 row (`--kol-kolbox-ctl`); `readout` `value` (its default) the mono 12 value beside it, 40 wide, or `input` the track in an oq-16 field and the value in a text field 2 apart; no visible label (`aria-label` names it), `formatValue` defaults to the raw value · `dual` = two thumbs on one rail · `scrub` = a media scrubber: the thin track with the 4 × 28 pill knob (`.kol-playback-scrub`; `PlaybackBar`'s, 2026-10-02) · `panel` = the rack slider (was kol-hardware `Fader`, merged 2026-10-01): a drawn 2px track for a hardware panel; takes `value · onChange · min · max · step · label` plus `onHold`
  * @param {'folio'} props.variant - also `folio` (Folio migration batch A, 2026-11-22): Folio's slider, a 24 row, the 2px track in the rule with the run in the accent to a 12 accent thumb, the value (JetBrains Mono 12 / 16, `formatValue` its words, raw by default) 32 wide at the right, 12 off; no visible label (`aria-label`). Chrome in kol-theme `.kol-slider--folio`
  * @param {number[]} props.stops - kolbox only: values marked on the track, a 2 mark each under the thumb's centre (a variable font's named weights)
  * @param {'horizontal'|'vertical'} props.direction - `vertical` stands the track upright at `height`, label above and readout below (2026-10-02 — the volume ranges were hand-drawn for want of it). On `panel`, horizontal takes the row and shows a readout
@@ -370,57 +370,6 @@ const Slider = ({
   const vertical = direction === 'vertical'
   const scrub = variant === 'scrub'
   const length = vertical ? height ?? 96 : size
-
-  /* the float slider: track and thumb only, at the float sm height (plan-2026-11-12-float-system W2.1 — the label head it
-   * carried went; the user: "SOME IDIOT tried to put label on the slider instead of using a fucking LABELEDCONTROL").
-   * Its name is a LabeledControl's: a `label` passed here is drawn by `LabeledControl variant="float"`, the `value`
-   * readout as its hint. The run is the value as a percent on the track. */
-  if (variant === 'float') {
-    const pct = max > min ? ((value - min) / (max - min)) * 100 : 0
-    const track = (
-      <input
-        id={sliderId}
-        type="range"
-        min={min} max={max} step={step} value={value}
-        onChange={handleChange}
-        onClick={onAltReset}
-        disabled={disabled}
-        aria-label={ariaLabel ?? (typeof label === 'string' ? label : undefined)}
-        className={`kol-slider-float block min-w-0 ${readout === 'input' ? 'flex-1 w-full' : label ? 'w-full' : className || 'w-full'}`.trim()}
-        style={{ '--kol-slider-pct': `${pct}%`, ...(length ? { width: length } : null), ...(label || readout === 'input' ? null : style) }}
-      />
-    )
-    /* the value pill: the float Input, its width the widest value in `ch` (never a fixed px — validate:float F4) */
-    const box = readout === 'input' && (
-      <Input
-        type="text"
-        inputMode="decimal"
-        variant="float"
-        size="sm"
-        chars={Math.max(2, fmt(min).length, fmt(max).length)}
-        value={draft}
-        disabled={disabled}
-        aria-label={`${ariaLabel ?? (typeof label === 'string' ? label : 'Value')} value`}
-        /* editing shows the raw number (a `50%` reading is typed as 0.5, the engine's unit) */
-        onFocus={(e) => { const el = e.target; setEditing(true); setDraft(String(value)); requestAnimationFrame(() => el.select()) }}
-        onChange={(e) => setDraft(e.target.value)}
-        onBlur={commit}
-        onKeyDown={onKeyDown}
-        className="shrink-0"
-        inputClassName="text-center"
-      />
-    )
-    const control = box
-      ? <div className={`flex min-w-0 items-center gap-3 ${label ? 'w-full' : className || 'w-full'}`.trim()} style={label ? undefined : style}>{track}{box}</div>
-      : track
-    if (!label) return control
-    return (
-      <LabeledControl variant="float" label={label} hint={readout === 'value' ? displayValue : undefined} className={`${disabled ? 'opacity-40' : ''} ${className}`.trim()}>
-        {control}
-      </LabeledControl>
-    )
-  }
-
 
   const range = (
     <input

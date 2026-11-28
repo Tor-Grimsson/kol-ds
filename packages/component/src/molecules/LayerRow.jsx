@@ -30,7 +30,7 @@ import TreeRow from './TreeRow.jsx'
  */
 export default function LayerRow({ variant = 'row', icon = 'layers', name, selected = false, visible = true, onToggleVisible, locked = false, onToggleLock, depth = 0, onClick, className = '' }) {
   if (variant === 'head') {
-    const btn = (label, glyph, on, fn) => <Button variant="float" tone="ghost" size="sm" iconOnly={glyph} aria-label={label} aria-pressed={on} onClick={fn} />
+    const btn = (label, glyph, on, fn) => <Button tone="ghost" size="sm" iconOnly={glyph} aria-label={label} aria-pressed={on} onClick={fn} />
     return (
       <div className={`flex items-center gap-2 ${className}`.trim()}>
         <IconLoader name={icon} size={18} className="shrink-0 text-oq-64" />

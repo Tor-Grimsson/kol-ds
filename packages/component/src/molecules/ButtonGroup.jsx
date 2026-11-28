@@ -20,8 +20,8 @@
  *
  * row / stack props:
  * @param {'left'|'center'|'right'|'between'} align horizontal alignment + container layout mode (default 'center'); `between`
- *   (2026-11-12, plan-2026-11-12-one-header W6.1) sets the first button at the left and the last at the right — a float
- *   window's Cancel · Export row
+ *   (2026-11-12, plan-2026-11-12-one-header W6.1) sets the first button at the left and the last at the right — a window's
+ *   Cancel · Export row
  * @param {string}    title     optional heading rendered above the group, authored at the call site
  * @param {string}    className extra container classes (appended) — note this lands on the OUTER
  *   container, not the flex row that carries the gap; the gap is responsive by default (8 stacked,
@@ -57,10 +57,8 @@
  *               strip (canvas alignment, transform cluster); onChange is the
  *               action dispatch.
  *   onChange  — handler (newValue) => void
- *   options   — [{ value, label, ariaLabel?, tooltip?, disabled?, count? }] — a cell whose label is not a string
+ *   options   — [{ value, label, ariaLabel?, tooltip?, disabled? }] — a cell whose label is not a string
  *               (a glyph) shows its `ariaLabel` as a KOL Tooltip; `tooltip` overrides it.
- *               `count` (float-everything W2 row 26, 2026-11-04): a number after the label, mono one step down,
- *               12 off the label — `Open 5`; drawn on `variant="float"` (`.kol-seg-count`), ignored elsewhere.
  *               `disabled` (kol-fxr 2026-10-09): the cell draws the family's disabled ink
  *               (`aria-disabled`, not the attribute — the tooltip still gives the reason),
  *               refuses the press, and ←/→ step over it. It may still be the current `value`
@@ -74,8 +72,6 @@
  *               outline shell; the inset ring marks ONLY the selected cell) |
  *               'tonal' (filled tiles, but the clicked cell marks itself by
  *               TONE — surface-tertiary fill, no ring; 2026-08-12).
- *               'float' (W16, round 3 — 2026-10-31): a capsule track 6 in on its `surface`, pills 4 apart at the
- *               float heights (28/36/44, touch 36/44/52), the selected pill filled with the ink.
  *               Every other variant renders at the SAME pinned button-ladder
  *               height (22/26/32/40) — icon or text, the box never moves.
  *   size      — mirrors Button exactly: 'sm' (26px, mono-12, 4/12 pad) |
@@ -89,8 +85,6 @@
  *               selected cell on `--kol-surface-sunken` / `fg-96`, rest cells as the default paints
  *               them; `filled` and `tonal` keep their own selected law. Through `toneClass`, so a
  *               `kol-tone-sunken` wrapper reaches it too. Unset = inherit.
- *   surface   — `variant="float"` only: 'solid' (default) | 'glass-dark' | 'glass-light' — the track's material
- *               (`floatSurfaceClass`, kol-theme `.kol-float-*`)
  *   ariaLabel — accessible name for the group
  *   className — additional classes on the outer shell
  *   variant="kolbox" — kolbox's icon group (W31.2 batch 3): `options` `[{ icon, ariaLabel, pressed, onPress }]`, each its
@@ -100,7 +94,7 @@
  *               `[{ value, label }]`, the picked cell lit, aria-pressed); without, its tool icons joined (`options`
  *               `[{ icon, ariaLabel, pressed, onPress }]`)
  */
-import { toneClass, floatSurfaceClass } from '../utilities/tone.js'
+import { toneClass } from '../utilities/tone.js'
 import { Tooltip } from '../utilities/Popover.jsx'
 import Button from '../atoms/Button.jsx'
 
@@ -205,10 +199,9 @@ function JoinedKolboxChoice({ value, onChange, options, ariaLabel, className }) 
 
 
 /* layout="joined" — the segmented control (SegmentedToggle's implementation, moved here 2026-11-06) */
-function Joined({ value, onChange, options = [], variant = 'default', size = 'md', tone = 'default', surface = 'solid', ariaLabel, className = '' }) {
+function Joined({ value, onChange, options = [], variant = 'default', size = 'md', tone = 'default', ariaLabel, className = '' }) {
   if (variant === 'kolbox') return value == null ? <JoinedKolbox options={options} tone={tone} className={className} /> : <JoinedKolboxChoice value={value} onChange={onChange} options={options} ariaLabel={ariaLabel} className={className} />
   if (variant === 'folio') return <JoinedFolio value={value} onChange={onChange} options={options} ariaLabel={ariaLabel} className={className} />
-  const float = variant === 'float'
   const cellType = { xs: 'kol-mono-8', sm: 'kol-mono-12', md: 'kol-mono-14', lg: 'kol-mono-16' }[size]
   const stateless = value == null
   const focusIdx = Math.max(0, options.findIndex((opt) => opt.value === value))
@@ -240,7 +233,6 @@ function Joined({ value, onChange, options = [], variant = 'default', size = 'md
         (variant === 'filled' || variant === 'tonal') && 'kol-seg--filled',
         variant === 'tonal' && 'kol-seg--tonal',
         size !== 'md' && `kol-seg--${size}`,
-        float && `kol-seg--float ${floatSurfaceClass(surface)}`,
         toneClass(resolvedTone),
         className,
       ].filter(Boolean).join(' ')}
@@ -260,7 +252,6 @@ function Joined({ value, onChange, options = [], variant = 'default', size = 'md
             className={['kol-seg-cell', cellType, isActive && 'is-active'].filter(Boolean).join(' ')}
           >
             {opt.label}
-            {float && opt.count != null && <span className="kol-seg-count">{opt.count}</span>}
           </button>
           </Tooltip>
         )

@@ -39,7 +39,7 @@ pushing it is a prop (`mode`), not a third word. `SettingsPanel`'s two presentat
 `useDragResize` resizes a rail from any edge: `side` `left` · `right` · `top` · `bottom`, the size in
 `--<token>-w` (sides) or `--<token>-h` (top and bottom). On a top or bottom Rail the grab pill wakes on the y axis and travels along x (0.338.1).
 
-**The rail keys** (RailShortcutsAllFrames, 2026-11-04) are one rule in every frame that draws a nav rail — `AppShell`, `SiteLayout` and `FloatLayout`, each through kol-component's `useRailKeys` with its own state:
+**The rail keys** (RailShortcutsAllFrames, 2026-11-04) are one rule in every frame that draws a nav rail — `AppShell` and `SiteLayout`, each through kol-component's `useRailKeys` with its own state:
 
 | Key | Does |
 |---|---|
