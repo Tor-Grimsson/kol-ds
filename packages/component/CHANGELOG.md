@@ -1,5 +1,15 @@
 # @kolkrabbi/kol-component
 
+## 0.381.0 — 2026-11-27
+
+- **`pickImage` and `imageToDataUrl` exported** from the index (the cover picker's file input and its webp data URL). design-editor's kolbox Home imports them by name.
+
+## 0.380.0 — 2026-11-27
+
+- **`LabeledControlSection` keeps `end` and `collapsible` on its one look** (ARCHITECTURE §8): the head's right-hand `end` slot and the collapsible head (`collapsible`, `open` / `defaultOpen`, `onToggle(open)`, the 12 chevron) lived only in the float branch PropertyRail used; they are back on the shared section.
+
+- **BREAKING: float is out** (ARCHITECTURE §8, 2026-11-27, no aliases). `FloatModuleHeader` and `NavRail variant="float"` (`NavRailFloat`) are gone. Every `variant="float"` branch is removed from the shared components (Button, Input, Textarea, ToggleSwitch, ToggleCheckbox, ViewToggle, Badge, Pill, Tag, ProgressBar, SectionLabel, ButtonGroup, ButtonSplit, Dropdown, Menu, MenuList, MenuFloatRows, Modal, ModalHeader, ModalShell, QuickLookFrame, LabeledControl, Slider, TabsRow, QuantityInput, RailHeader, SearchInput, SectionText, SpecList, EmptyState, DocsToc, ContentRow, LinkAddRow, WorkspaceSwitcher, SelectionOverlay, Tooltip, CommandOverlay, ContentFilters, MediaLibrary, SettingsPanel, Table and the rest); `variant="float"` now renders the default. `MenuList`'s `panelClass` export is gone. `RailFloat` / `FloatModule` stay (the rail frame PropertyRail, NavRail and ReadingContents build on).
+
 ## 0.378.0 — 2026-11-13
 
 His ModalSettings mock and windows (plan-2026-11-12-one-header W8.1 · W10.1):

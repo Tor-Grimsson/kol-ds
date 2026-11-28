@@ -23,15 +23,15 @@ export default function ReaderBar({ path, onBack, onContents, onSearch, onBookma
   const surf = floatSurfaceClass(surface)
   return (
     <div className={`kol-reader-bar kol-float-chrome flex items-center justify-between gap-4 ${className}`.trim()}>
-      <Button variant="float" size="lg" iconLeft="arrow-left" iconGap={12} onClick={onBack} className={`${surf} pr-5`}>
+      <Button size="lg" iconLeft="arrow-left" iconGap={12} onClick={onBack} className={`${surf} pr-5`}>
         {Array.isArray(path) ? path.join('  /  ') : path}
       </Button>
       <div className="flex items-center gap-3">
-        {onContents && <Button variant="float" size="lg" iconLeft="list-bullet" onClick={onContents} className={surf}>Contents</Button>}
-        {onSearch && <Button variant="float" size="lg" iconOnly="search" aria-label="Search" onClick={onSearch} className={surf} />}
-        {onBookmark && <Button variant="float" size="lg" iconOnly="bookmark" aria-label="Bookmark" pressed={bookmarked} onClick={onBookmark} className={surf} />}
+        {onContents && <Button size="lg" iconLeft="list-bullet" onClick={onContents} className={surf}>Contents</Button>}
+        {onSearch && <Button size="lg" iconOnly="search" aria-label="Search" onClick={onSearch} className={surf} />}
+        {onBookmark && <Button size="lg" iconOnly="bookmark" aria-label="Bookmark" pressed={bookmarked} onClick={onBookmark} className={surf} />}
         {onTools && (
-          <Button variant="float" size="lg" iconRight="chevron-down" onClick={onTools} className={`${surf} pl-4`}>
+          <Button size="lg" iconRight="chevron-down" onClick={onTools} className={`${surf} pl-4`}>
             <span className="kol-float-body-lg text-emphasis">Aa</span>
             <span>{toolsLabel}</span>
           </Button>
@@ -58,15 +58,15 @@ export function ProgressDock({ page = 1, pages = 1, onPrev, onNext, onSeek, form
   const pct = pages > 1 ? Math.round(((page - 1) / (pages - 1)) * 100) : 100
   return (
     <div className={`kol-progress-dock kol-float-chrome flex items-center gap-4 h-16 px-2.5 rounded-full ${floatSurfaceClass(surface)} ${className}`.trim()} style={{ width }}>
-      <Button variant="float" tone="ghost" size="lg" iconOnly="chevron-left" aria-label="Previous page" onClick={onPrev} disabled={page <= 1} />
+      <Button tone="ghost" size="lg" iconOnly="chevron-left" aria-label="Previous page" onClick={onPrev} disabled={page <= 1} />
       <div className="flex-1 min-w-0 flex flex-col gap-1">
         <div className="flex items-center justify-between">
           <span className="kol-float-hint text-emphasis">{formatPage(page, pages)}</span>
           <span className="kol-float-timecode text-oq-64">{pct}%</span>
         </div>
-        <Slider variant="float" readout="none" aria-label="Reading position" min={1} max={pages} step={1} value={page} onChange={onSeek} className="w-full" />
+        <Slider readout="none" aria-label="Reading position" min={1} max={pages} step={1} value={page} onChange={onSeek} className="w-full" />
       </div>
-      <Button variant="float" tone="ghost" size="lg" iconOnly="chevron-right" aria-label="Next page" onClick={onNext} disabled={page >= pages} />
+      <Button tone="ghost" size="lg" iconOnly="chevron-right" aria-label="Next page" onClick={onNext} disabled={page >= pages} />
     </div>
   )
 }

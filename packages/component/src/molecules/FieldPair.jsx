@@ -20,7 +20,7 @@ import Input from '../atoms/Input.jsx'
  * `.kol-field-pair--folio`.
  *
  * @param {Array}  fields   two Input prop sets — `[{ prefix: 'X', value, onChange, ... }, { prefix: 'Y', ... }]`
- * @param {'float'|'filled'|'outline'|'kolbox'|'folio'} [variant]  passed to both Inputs; `kolbox` takes the slots below
+ * @param {'filled'|'outline'|'kolbox'|'folio'} [variant]  passed to both Inputs; `kolbox` takes the slots below
  * @param {'sm'|'md'|'lg'} [size]  passed to both
  * @param {ReactNode} [first]  kolbox: the left cell
  * @param {ReactNode} [second]  kolbox: the right cell

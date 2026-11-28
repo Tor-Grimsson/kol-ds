@@ -1,5 +1,21 @@
 # @kolkrabbi/design-editor
 
+## 0.49.1 — 2026-11-27
+
+- **Fix: `#/settings` under the narrow-window gate** (below 1024 wide, the gate in place of the kolbox Editor) no longer throws "useComposeState must be inside <ComposeStateProvider>". The shell's own Settings window opens only when no chrome answered, so it now always draws the hub's rows (`WindowSettings hubRows`); the editor's rows stay in the editor's own window.
+
+## 0.49.0 — 2026-11-27
+
+- Needs kol-component 0.381.0 (`pickImage` is imported from its index).
+- **`@kolkrabbi/design-editor/kolbox-pages`**: `{ Home, Library }`, the kolbox Home and Library, moved in from kol-ds-ui's apps/editor (verbatim, only their imports changed) to `src/editor/kolbox/pages/` with `home/`, `library/` and `ui/HomeRail.jsx`. A host passes them as `pages={{ '/home': Home, '/library': Library }}`; they read the editor's own library store, its `mediaClient` and its `account`. Their classes are in `dist/kolbox.css`.
+- **Fix: `#/settings` over the kolbox Editor** no longer throws "useComposeState must be inside <ComposeStateProvider>". The address now opens Settings the way ⌘, does, asking the screen first, so the Editor (and Labs and Morph) open their own Settings window inside their providers; closing it puts the screen's address back.
+
+## 0.48.0 — 2026-11-27
+
+- **`@kolkrabbi/design-editor/kolbox.css`**: the kolbox style's sheet, compiled at build into `dist/kolbox.css` (vite.kolbox.config.js), so a host outside this repo can load the kolbox screens' look. Load it beside `style.css` when mounting `<DesignEditor variant="kolbox" />`; fonts still come from the host's `/fonts/`. Needs kol-component 0.380.0, kol-shell 0.132.0, kol-theme 0.227.0, kol-dashboards 0.18.0.
+
+- **BREAKING: float is out** (ARCHITECTURE §8, 2026-11-27, no aliases). `FloatDesignEditor`, `FloatLabsView` and the float chrome (`editor/float/`: FloatEditorShell, FloatCompose, FloatCommandSearch, FloatTextToolbar, useFloatMenus, Movable; `labs/FloatLabs`) are gone, with `pnpm check:float`. The shared param parts import from `editor/controls.jsx` (plain pass-throughs, was `float/controls.jsx`); the `'float'` branches in LayerInspector, AutoControls, LabsParams, EditorFooter, CanvasArea, ModalSettings, RailSettings and Timeline are removed.
+
 ## 0.46.0 — 2026-11-13
 
 Needs kol-component ≥0.378.0, kol-shell ≥0.131.0 (plan-2026-11-12-one-header W8.1 · W10.1 · W11):

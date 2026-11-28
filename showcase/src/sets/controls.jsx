@@ -14,4 +14,4 @@ export const meta = {
 }
 export const stage = 'full'
 
-export { default } from '../../../apps/controls/src/App.jsx'
+export { default } from './controls/App.jsx'

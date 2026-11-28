@@ -5,7 +5,7 @@
  * `title` in Inter body, `count` in mono beside it (an open count, a row count), `meta` (a support line: "Last 30 days")
  * or `description` under it, `value` at the right in mono (a chart card's total). `controls` is the right group (a
  * `MenuMore`); `onCollapseV` adds the collapse-v chevron — ⌃ open, ⌄ when `collapsedV` (`folded` / `onFold` are their
- * deprecated aliases, plan-2026-11-12-one-header W2.1). `Card variant="float"` draws this head; it is
+ * deprecated aliases, plan-2026-11-12-one-header W2.1). `Card` draws this head; it is
  * exported for a card that draws its own body.
  *
  * `tabs` (`[{ key, label }]`, the editor card — plan-2026-11-05-float-editor W1.2) puts a tab row where the title was:
@@ -18,7 +18,7 @@ export default function SectionHead({ title, count, meta, description, value, co
   const collapse = onCollapseV ?? onFold
   /* the tab form's chevron at oq-64, a step up from the ghost's oq-48 (his frame 20:14470) */
   const chevron = collapse && (
-    <Button variant="float" tone="ghost" size="sm" iconOnly={isCollapsed ? 'chevron-down' : 'chevron-up'}
+    <Button tone="ghost" size="sm" iconOnly={isCollapsed ? 'chevron-down' : 'chevron-up'}
       aria-label={isCollapsed ? 'Expand' : 'Collapse'} aria-expanded={!isCollapsed} onClick={collapse}
       className={tabs?.length ? '[--kol-tone-fg:var(--kol-oq-64)]' : undefined} />
   )

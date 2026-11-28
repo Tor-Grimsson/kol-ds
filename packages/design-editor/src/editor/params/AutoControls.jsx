@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AccordionPanel, ButtonGroup, Dropdown, Input, LabeledControl, LabeledControlSection, SettingsRow, Slider, Textarea, ToggleSwitch, ViewToggle } from '../float/controls'
-import { useChrome } from '../float/chrome'
+import { AccordionPanel, ButtonGroup, Dropdown, Input, LabeledControl, LabeledControlSection, SettingsRow, Slider, Textarea, ToggleSwitch, ViewToggle } from '../controls'
 import Hint from '../components/Hint'
 import { visibleParams, isAnimatable, paramTab, paramSection } from './schema'
 import { isBinding, resolveValue } from './resolve'
@@ -190,10 +189,8 @@ function RangeField({ param: p, layer, setProp, chars: sectionChars }) {
     setProp(p.key, { bind: 'mod', source: 'expr', transform: { ...(bound ? raw.transform : {}), expr: s, range } })
   }
 
-  /* the float track is a bare range (no wrapper of its own, W2.1): the row fills its cell so the track takes the rest */
-  const float = useChrome() === 'float'
   return (
-    <div className={`flex items-center gap-3${float ? ' w-full' : ''}`}>
+    <div className="flex items-center gap-3">
       {/* the DS slider, readout off — the value field beside it is the readout (audit E1; this was
           the one native range input left in src/) */}
       {/* bound: the modulation drives the value, so no disabled slider — the field beside it edits the expression (plan 51 3.1) */}
@@ -237,7 +234,6 @@ const ROW_H = { xs: 'h-[var(--kol-ctl-xs)]', sm: 'h-[var(--kol-ctl-sm)]', md: 'h
 
 function ParamControl({ param: p, layer, setProp, palette, bound, animate, inline, chars }) {
   const cs = useControlSize()
-  const float = useChrome() === 'float'
   const raw = layer[p.key]
   const value = raw === undefined ? p.default : raw
 
@@ -359,8 +355,7 @@ function ParamControl({ param: p, layer, setProp, palette, bound, animate, inlin
    * uppercases too, instead of reading as the odd sentence-case line out. */
   /* a plain bool in the editor skin: label left, switch right, the row's own sentence-case voice */
   const plainBool = p.type === 'toggle' && !p.labels && !inline
-  /* the float chrome's labels are the hint role, as written — no uppercase */
-  const caps = (l) => (float ? l : String(l).toUpperCase())
+  const caps = (l) => String(l).toUpperCase()
   /* …and the row stands as tall as a dropdown's (the user: "same height as dropdown row items") */
   /* a bare switch: SettingsRow wraps it in an inline-flex span that sits on the text baseline, so the
      12px switch rode 6px below the label's middle (the user, 2026-10-09: "align this properly — middle").

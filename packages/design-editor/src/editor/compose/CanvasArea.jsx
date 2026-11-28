@@ -26,8 +26,7 @@ import { CanvasZoomContext } from '../shell/Canvas'
 import { setZoom } from '../shell/zoomStore'
 import { setHoverLayer, useHoverLayer } from './hoverStore'
 import { stillToDataUrl } from '../lib/stillUpload'
-import { useChrome } from '../float/chrome'
-import { rowLabelForLayer } from './labels'
+import { useVariant as useChrome } from '../variant.js'
 
 /* Per-tool cursor on the canvas stage (spec R8.1–R8.2): every tool sets its own. Shape tools
  * `crosshair` (Photoshop/Figma), `cell` for pattern, the `text` I-beam, `zoom-in` (⌥ zoom-out);
@@ -1924,9 +1923,6 @@ export default function CanvasArea() {
                 showHandles={!isMultiSel}
                 showRotate={!isMultiSel}
                 showLabel={!isMultiSel}
-                /* the float chrome draws its own selection: name above, size cap under (W2.6) */
-                variant={chrome === 'float' ? 'float' : undefined}
-                name={chrome === 'float' ? rowLabelForLayer(l) : undefined}
               />
             )
           ))}

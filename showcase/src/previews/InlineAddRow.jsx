@@ -3,10 +3,10 @@ import { InlineAddRow } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-export const variants = ['float', 'filled']
+export const variants = ['filled']
 
 /* type and press Enter — the row adds, then clears */
-export default function InlineAddRowPreview({ variant = 'float' }) {
+export default function InlineAddRowPreview({ variant = 'filled' }) {
   const [added, setAdded] = useState([])
   return (
     <div className="flex w-full max-w-md flex-col gap-3">

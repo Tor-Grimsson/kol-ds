@@ -189,15 +189,7 @@ export function SettingsSwitch({ on = false, onChange, disabled = false, disable
  *  user ruling: it named the place it was first used, not what it is; kol-fxr
  *  took it for a params rail the same day). RENAMED, NO ALIAS — the render is
  *  the 0.104.0 locked composition, untouched.
- *
- *  `variant="float"` — the one float section (plan-2026-11-12-float-rails-figma W10.1, the user: *"this should be a
- *  component with slots that has multiple items?"*): a `head` (the `label`, any node, a string in the float label role,
- *  and `end`, a + button or a meta, at the far end) over the items (children, any number). PropertyRail's sections and
- *  subheads, ReadingContents' chapters and NavRail float's groups all draw it. The head renders only when a label or an
- *  end is given, the items only when there are any. `gap` is head to items, `rowGap` items to items, each a spacing step
- *  (0.5 · 1 · 1.5 · 2 · 3) or `'module'` (`--kol-float-module-gap`); float defaults 3 (12) and 2 (8). `as` the element
- *  (`nav` for a list of links), the rest of the props on it. */
-const GAP = { 0.5: 'gap-0.5', 1: 'gap-1', 1.5: 'gap-1.5', 2: 'gap-2', 3: 'gap-3', module: 'gap-[var(--kol-float-module-gap)]' }
+ */
 const SETTINGS_GAP = { 3: 'gap-3', 4: 'gap-4', settings: 'gap-[7px]' }
 /* `variant="kolbox"` (plan-2026-11-18-kolbox-system W31.2 batch 5, 2026-11-18): kolbox's RailSection (Figma 27:9309),
  * carried from apps/kolbox/src/ui/RailSection.jsx. A 1px rule at the section's top, then the head: a 40 row, the `label`
@@ -264,39 +256,26 @@ function LabeledControlSectionBody({ label, end, variant, divided = false, gap, 
       </Tag>
     )
   }
-  if (variant === 'float') {
-    const items = Children.toArray(children)
-    const hasLabel = label != null && label !== false && label !== ''
-    const head = hasLabel && (typeof label === 'string' ? <span className="kol-float-label text-oq-64">{label}</span> : label)
-    /* `collapsible` (plan-2026-11-12-one-header W10.1): the head is the toggle, ONE indicator — the 12 chevron at its right
-     * end (⌄ open, › closed), the Header's chevron; `open` controlled or `defaultOpen`, `onToggle(open)`. `end` sits before
-     * the chevron and must not be interactive. The items hide while closed. */
-    const isOpen = !collapsible || (open ?? ownOpen)
-    const toggle = () => { const next = !isOpen; if (open === undefined) setOwnOpen(next); onToggle?.(next) }
-    return (
-      <Tag data-labeled-control-section="" data-open={collapsible ? String(isOpen) : undefined} className={`flex flex-col ${GAP[gap ?? 3]} ${className}`.trim()} {...rest}>
-        {collapsible ? (
-          <button type="button" aria-expanded={isOpen} onClick={toggle}
-            className="flex w-full items-center gap-2 text-left rounded-sm cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-float-focus)]">
-            <span className="flex min-w-0 flex-1 items-center">{head}</span>
-            {end}
-            <IconLoader name={isOpen ? 'chevron-down' : 'chevron-right'} size="var(--kol-float-chev-sm)" className="shrink-0 text-oq-64" />
-          </button>
-        ) : (hasLabel || end) && (
-          <div className="flex items-center justify-between">
-            {head}
-            {end}
-          </div>
-        )}
-        {isOpen && items.length > 0 && <div className={`flex flex-col ${GAP[rowGap ?? 2]}`}>{items}</div>}
-      </Tag>
-    )
-  }
   rowGap ??= 2
+  /* `end` and `collapsible` (restored 2026-11-27 on the one component, ARCHITECTURE §8; they lived only in the retired
+   * float branch, which PropertyRail used): `end` sits at the head's right; `collapsible` makes the head the toggle, the
+   * 12 chevron at its right end (⌄ open, › closed), `open` controlled or `defaultOpen`, `onToggle(open)`. `end` must not be
+   * interactive on a collapsible head. The rows hide while closed. */
+  const isOpen = !collapsible || (open ?? ownOpen)
+  const toggle = () => { const next = !isOpen; if (open === undefined) setOwnOpen(next); onToggle?.(next) }
+  const head = label && (typeof label === 'string' ? <p className="kol-eyebrow text-fg-80">{label}</p> : label)
   return (
-    <div className={`flex flex-col gap-3 ${divided ? 'kol-section--divided' : ''} ${className}`.replace(/\s+/g, ' ').trim()}>
-      {label && <p className="kol-eyebrow text-fg-80">{label}</p>}
-      <div className={`flex flex-col ${rowGap === 1 ? 'gap-1' : 'gap-2'}`}>{children}</div>
+    <div data-labeled-control-section="" data-open={collapsible ? String(isOpen) : undefined} className={`flex flex-col gap-3 ${divided ? 'kol-section--divided' : ''} ${className}`.replace(/\s+/g, ' ').trim()} {...rest}>
+      {collapsible ? (
+        <button type="button" aria-expanded={isOpen} onClick={toggle} className="flex w-full cursor-pointer items-center gap-2 text-left">
+          <span className="flex min-w-0 flex-1 items-center">{head}</span>
+          {end}
+          <IconLoader name={isOpen ? 'chevron-down' : 'chevron-right'} size={12} className="shrink-0 text-oq-64" />
+        </button>
+      ) : end ? (
+        <div className="flex items-center justify-between gap-2">{head}{end}</div>
+      ) : head}
+      {isOpen && <div className={`flex flex-col ${rowGap === 1 ? 'gap-1' : 'gap-2'}`}>{children}</div>}
     </div>
   )
 }

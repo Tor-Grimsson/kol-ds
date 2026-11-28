@@ -1,5 +1,5 @@
 @import "tailwindcss";
-/* the workspace form (apps/float's note): the packages sit at packages/*, so each @source points at this app's own
+/* the workspace form: the packages sit at packages/*, so each @source points at this app's own
    node_modules symlinks */
 @source "../node_modules/@kolkrabbi/kol-component/src";
 @source "../node_modules/@kolkrabbi/kol-framework/src";
@@ -52,7 +52,7 @@
 
 /* Folio's colors are kol-theme's `--kol-folio-*` (kol-color.css: the day set at :root, and the data-folio-theme, -palette
    and -accent switches). `inline`, so each utility reads the KOL variable at its own element and every switch reaches it.
-   The face is the DS's Inter (kol-theme ≥ 0.211, --kol-font-family-float). */
+   The face is the DS's Inter (--kol-font-family-sans, Inter since 2026-11-14). */
 @theme inline {
   --color-folio-paper: var(--kol-folio-paper);
   --color-folio-ink: var(--kol-folio-ink);
@@ -61,5 +61,19 @@
   --color-folio-surface: var(--kol-folio-surface);
   --color-folio-mint: var(--kol-folio-mint);
   --color-folio-green: var(--kol-folio-green);
-  --font-folio: var(--kol-font-family-float), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-folio: var(--kol-font-family-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
 }
+/* the front page's Featured stories bottom Rail (folio/LibraryFront.jsx, carried from record's index.css) — the tokens KOL's useDragResize reads for token
+   'kol-library-featured', side 'bottom'. The open height (--kol-library-featured-h) is written by the page from the
+   jacket size; folded it is the bar alone. Height eases except while the grab drags. */
+:root {
+  /* the hook drags --…-h inline and clears it on release near the default — the default itself is the page's --…-open */
+  --kol-library-featured-h: var(--kol-library-featured-open, 260px);
+  --kol-library-featured-h-collapsed: calc(119px + 3vh);
+  --kol-library-featured-snap: 96px;
+  --kol-library-featured-step: 24px;
+  --kol-library-featured-snap-default: 16px;
+}
+.kol-library-featured { height: var(--kol-library-featured-h, 44px); transition: height 300ms ease; }
+:root[data-library-featured="collapsed"] .kol-library-featured { height: var(--kol-library-featured-h-collapsed); }
+:root[data-library-featured-dragging] .kol-library-featured { transition: none; }

@@ -1,5 +1,5 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import { Button, ButtonGroup, Dropdown, LabeledControl, SettingsRow, Slider, Textarea } from '../../float/controls'
+import { Button, ButtonGroup, Dropdown, LabeledControl, SettingsRow, Slider, Textarea } from '../../controls'
 import { Fragment, useEffect, useState } from 'react'
 import { BezierPathEditor, ToggleCheckbox, usePopover, PopoverPanel, MenuDropdownItem, Tooltip } from '@kolkrabbi/kol-component'
 import { ColorField } from './ColorField'

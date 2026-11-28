@@ -19,9 +19,9 @@ const ITEMS = [
 export default function NavDrawerPreview() {
   const [open, setOpen] = useState(true)
   const [path, setPath] = useState('/dashboard/tasks')
-  if (!open) return <Button variant="float" tone="secondary" size="md" iconLeft="hamburger" onClick={() => setOpen(true)}>Navigation</Button>
+  if (!open) return <Button tone="secondary" size="md" iconLeft="hamburger" onClick={() => setOpen(true)}>Navigation</Button>
   return (
     <NavDrawer open fixed={false} title="Studio" items={ITEMS} currentPath={path} onNavigate={setPath} onClose={() => setOpen(false)}
-      footer={<Button variant="float" tone="ghost" size="sm" iconRight="arrow-down">All pages</Button>} />
+      footer={<Button tone="ghost" size="sm" iconRight="arrow-down">All pages</Button>} />
   )
 }

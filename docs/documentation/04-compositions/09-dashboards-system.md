@@ -82,7 +82,6 @@ The float look on the card set and the card kinds the exploration added (float-e
 | `RankedList variant="float"` | as the default | the rows in Inter, the share bar at the 8 list round, fg-16 on hover |
 | `SectionHead` | `title` · `count` · `meta` · `description` · `value` · `controls` · `collapsedV` · `onCollapseV` · `tabs` + `tab` + `onTab` | a float card's head — Card float draws it; exported for a card with its own body; `tabs` is the editor card's tab row |
 | `FoldedHead` | `title` · `count` · `onClick` | a collapsed card's heading as a 40 pill with ⌄ (12) |
-| `FloatCard` | `title` · `support` · `lines` | the glass sheet (`.kol-float-glass-dark`): title, support, a rule, mono lines |
 | `TaskCard` | `title` · `group` · `date` · `chip` · `done` + `onToggle` · `selected` · `onClick` · `size` lg \| sm | a task: checkbox, title, group, the date pill; sm is a group's row with a date or a size chip |
 | `SourceCard` | `code` · `title` · `meta` · `status` · `message` · `detail` · `action` + `onAction` · `children` | a connected source and its state; a healthy one lists its items (`meta` "4 items", rows as `children`) |
 | `CaptureCard` | `image` \| `src` · `title` · `meta` · `onPrev` · `onNext` · `action` + `onAction` · `onOpen` | a captured screen: the image at 5:3, title, age, →; no image = a text capture with ← → and an action ("Archive") in a row under the meta |

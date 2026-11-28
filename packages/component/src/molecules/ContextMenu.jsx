@@ -40,7 +40,6 @@ export function useContextMenu() {
   return { open: !!state, x: state?.x, y: state?.y, payload: state?.payload ?? null, openAt, close }
 }
 
-/** `variant="float"` (float-everything W4 row 55, 2026-11-04): the float list — the list radius, 34 rows, the float flyouts */
 export default function ContextMenu({ menu, children, variant, className = '' }) {
   /* ONE ESCAPE, ONE LEVEL (kol-fxr 2026-10-08: a menu opened inside a FullscreenOverlay took the
    * dialog with it). Open, the menu is the top layer, so the overlay under it ignores that Escape. */

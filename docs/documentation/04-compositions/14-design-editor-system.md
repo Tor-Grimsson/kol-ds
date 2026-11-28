@@ -77,8 +77,9 @@ live in `src/editor/kolbox/` (moved whole from apps/kolbox: `ui`, `search`, `app
 the four pages with the Randomiser and its `randomiser/` parts, and the sheet `kolbox.css`); `apps/kolbox` imports them
 back. Home and Library are host pages, never the engine's: a host hands them in as `pages` (`{ '/home': Home,
 '/library': Library }`) and KolboxView draws them on their addresses, opening on Home when it is given (a phone: the
-Randomiser). Their one copy lives in `apps/editor/src/kolbox/` (`pages/Home.jsx`, `pages/Library.jsx`, `home/`,
-`library/`, `ui/HomeRail.jsx`); `apps/kolbox` imports them from there. `@kolkrabbi/kol-tuner` (the kolbox Tune mode) is
+Randomiser). Their one copy lives in the package (2026-11-27) at `src/editor/kolbox/` (`pages/Home.jsx`,
+`pages/Library.jsx`, `home/`, `library/`, `ui/HomeRail.jsx`) and ships as `@kolkrabbi/design-editor/kolbox-pages`
+(`{ Home, Library }`); apps/editor reads that subpath through its source alias. `@kolkrabbi/kol-tuner` (the kolbox Tune mode) is
 a peer and a `workspace:*` dev dependency, as the other KOL packages. A host hands the media client and the
 settings rows to `editor/kolbox/host.js` (`setKolboxHost`) before a screen loads (DesignEditor does it from its props)
 and loads `kolbox.css` under its own Tailwind root (`apps/editor/src/kolbox.css`). The editor is developed in this repo
@@ -303,54 +304,8 @@ a phone), the float editor in `apps/float`:
 | `/randomiser` | two tools — **Generator** and **Effects**. Effects asks for the input media first and keeps it while effects are browsed; the sheet's Back only closes the sheet | `MobileView` |
 | `/core` | the editor with no layer packs — what `@kolkrabbi/design-editor/core` gives | `DesignEditor` from `/core` |
 | `/output` | chromeless, no rail — the recording surface | `OutputView` |
-| apps/float `/views/float-editor` | **the float editor** — the compositor in the float chrome (FloatEditorShell, below) | `FloatDesignEditor` |
-| apps/float `/views/float-labs` | **Labs in the float chrome** (plan 3.2, 2026-11-06) — kol-shell `FloatLayout`: the catalog as the frame's nav Rail (expanded · collapsed with flyouts · hidden, `\` and `⇧\`), capsule (commands in its ▾) · transport · actions in the bar, LabsParams in the inspector slot, the mode switch in the bottom Rail; the A · B switch is gone; LabsView untouched | `FloatLabsView` |
 
 **The dock and ⌘K** (0.31.0, plan 7.7): View › Tools puts the tools in the left Rail or a bottom dock (the phone's default) — kol-shell's horizontal ToolRail with each family's ▾, hand, undo and the ⌘K pill. ⌘K (`FloatCommandSearch`) lists every menu-bar leaf (Actions), every tool and every page under All · Actions · Tools · Pages, opening on Recent; anchored on the dock while it is up, the centred search modal otherwise.
-
-**The float editor** (design-editor 0.28.0, plan-2026-11-05-float-editor W2). `FloatEditorShell`
-(`editor/float/`) sits beside `EditorShell`, which stays as is: the same engine and state — compose,
-tools, the panels registry and its tabs, the workspace store — under his Section 5 (Figma
-7K5v68l4tblHPFuiLdokRu 20:12208). kol-shell's `MenuBar` on top (its rows `useFloatMenus` — every
-MenuTop command as data, the Window rows under View › Cards), then the canvas edge to edge with the
-chrome floating over it: DocumentCapsule + Breadcrumb top-left, the transport on the clock top-centre,
-GlobalActions top-right, ToolRail and its ⋮ left, the cards right (scrolling), the mode switch
-bottom-left, the Timeline along the bottom while it is up. **The cards are data** (`registry.cards`
-in `float/FloatCompose.jsx`): every registry tab sits in a dashboards `Card variant="float"` —
-Typography (the text surface, out of the inspector under this chrome) · Color/Swatches/Stroke ·
-Layers/Assets/History/Navigator · Transform · Appearance · the object inspector (Design · Motion ·
-Effects, his 19:10408) · Output (the rail footer: two buttons, a `ButtonSplit` "Export PNG" whose ⌄ lists Export PNG · Export loop (webm) · Record · Batch export, and "Open output window"; grey tone under the float chrome, 0.44.0 · 0.45.1). **0.29.0 (W2b):** Transform and Appearance are their
-own cards (his 19:10125 · 19:10192) on the inspector's own fields in his float look — `AxisField` under
-the float chrome is 32 high, radius 8, on the float well; Appearance is the float blend select, the float
-Opacity slider, fill · stroke (hollow) · none swatches (`PaintPopover bare`) and the stroke weight. The
-inspector's Design tab is his: the layer's line, Transform, Appearance, Effects (Drop shadow · Layer blur
-add the effect and open its tab), then a Geometry pane for what his frame has no field for (align,
-origin, skew, flips, corners, the lock, text resizing), the generator's Generate · Style
-(`ParametersPanel only`) and a pattern's surface; Motion is the generator's Animation. A card may
-`hold` tabs (their openers light the tab holding them), `yield` to another (Transform and Appearance
-step out while the inspector is open) and `lead` (the open inspector heads the stack, frame 04).
-Every opener the rails answered unfolds the card holding that tab. A text layer selected brings the
-text options toolbar (family · style · size). The selection draws `SelectionOverlay variant="float"`
-(name above, size under). Under 768 (his frame 06) the menu bar becomes his menu capsule — File ·
-Edit · View · More (Layer, Text, Vector, Tools as levels), kol-shell `MenuBar variant="capsule"` — and
-the app menu and Help sit in the ⋮ top-right; the tools are a row. **The generator windows** (0.29.0, W7): Tools › Generate…,
-Repeat… and Paratype letter… open `editor/generate/ModalSettings.jsx` on kol-component's `ModalDialog
-variant="settings"`, drawn from base float parts only (design-editor 0.45.0: `LabeledControl` around `Slider variant="float" readout="input"`, float Dropdown / Input / TabsRow / Button / ToggleSwitch, a `ButtonGroup` footer) (his 12:2282). The windows are data (`editor/generate/windows.js`, his window spec
-name for name): Generate's Field · Ramp · the style · Mask · Warp · Randomness · Frame, its seven styles;
-Repeat's mode tabs and their rows; the Paratype letter's Glyph · Metrics · Weights · Expressive.
-**fxr's engines** (0.30.0, W7.6): `src/generate/` is fxr's generator and repeat engine copied verbatim
-(field · geom · glyphs · path · raster · repeat · presets · fonts · `styles/` · index, and its `*.check.mjs`
-— `node src/generate/<name>.check.mjs`, all pass); two owners — fxr keeps its own, this copy never feeds
-back. fxr's editor side came with it (`editor/generate/` generateCore · GenerateLayer · RepeatLayer · rings ·
-useGenerateFont · useGenerateImage; the `generate` and `repeat` layer types, their canvas render, their
-export as `<g>` and Expand — `flattenGenerate` · `flattenRepeat`). Every control `bind`s to the engine's
-flat params (`{ get, set }`), so the tool's state IS those params (`editor/generate/store.js`, one per tool,
-`useGeneratorTool` in `tool.jsx`): presets, a reopened layer and both forms read back the same numbers.
-The engine draws eight styles from the seven names (Stipple / Mosaic's cell shape None draws Stipple, Hex ·
-Square Mosaic). Disabled — no engine param: Line Screen's Angle and Flare, Repeat's Align to path.
-**Line Swell, as his canvas has it** (2026-11-19, plan-2026-11-19-kolbox-whats-left R8.1 to 8.3; replaces the W29.2
-port's styles, Steps, Field map, Advanced, Roll and Spread, retired to `_tmp/2026-11-19-line-swell/retired/`). His live
-canvas (claude.ai artifact `4Npm9zbKAg753Cz4TMPSKw`) is the source. `src/generate/lineSwell/`:
 
 | File | What it is |
 |---|---|
@@ -413,13 +368,6 @@ Expand bakes it. The inspector's Generate tab and a double-click on the layer re
 `LabeledControl variant="settings"` (10/12 label 6 over the control; slider rows 44 with a 26 value pill and a bright run), the
 Source group's 12 rows in 301, the footer on one centre line (Live preview + the small switch, Reset · Cancel grey, Apply
 inverted, float sm 28). Measured live: sheet, header, nav, content, aside, footer, sections and rows within 2px.
-**FloatLabs as windows** (0.46.0, W10.1 · W11): the right side is PropertyRail `windows` — the effect's parameters
-(title the effect, the preset its `kind`; `sheetLabels` → `{ title, kind, pill }`), Output and File (`EditorFooter
-part="output" | "file"`), each collapsing alone; the float sections space by gap (no `divided`). The float `Transport` is one
-play/pause button (last, beside the timecode); FloatLabs' is `collapsibleH`. `Movable` keeps a dragged float from its right
-and bottom edges.
-`pnpm check:float` holds MenuTop's rows, the keymap, the rail's tools, band and
-footer, and the registry's tabs against the float chrome's data — 0 missing.
 
 `/core` is a full page load in and out: packs register module-globally when an entry is imported, so
 an SPA hop would reach `/core` with every pack already in. `currentView()` reads the LAST path

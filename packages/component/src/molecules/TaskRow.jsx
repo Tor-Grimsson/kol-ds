@@ -9,7 +9,7 @@ import ToggleCheckbox from '../atoms/ToggleCheckbox.jsx'
  * ink (fg-48 and struck once done), and the date as a chip at the right: a capsule on the well (`--kol-float-well`,
  * the field's ground) at the float md height, the calendar glyph on oq-64, the date in `kol-float-timecode`. `onDate`
  * makes the chip a button (open your date picker there); without it the chip is a label. Lists end in an
- * `InlineAddRow variant="float"` — the panel's `+ New brief`.
+ * `InlineAddRow` — the panel's `+ New brief`.
  *
  * @param {ReactNode} title
  * @param {string}    [date]
@@ -22,7 +22,7 @@ export default function TaskRow({ title, date, done = false, onDone, onDate, onC
   const Chip = onDate ? 'button' : 'span'
   return (
     <div className={`flex min-h-[var(--kol-float-h-md)] w-full items-center gap-3 ${className}`.trim()}>
-      <ToggleCheckbox variant="float" checked={done} onChange={onDone} aria-label="Done" className="shrink-0" />
+      <ToggleCheckbox checked={done} onChange={onDone} aria-label="Done" className="shrink-0" />
       <span
         onClick={onClick}
         className={`kol-float-body-lg min-w-0 flex-1 truncate ${onClick ? 'cursor-pointer' : ''} ${done ? 'text-fg-48 line-through' : 'text-fg-emphasis'}`.trim()}

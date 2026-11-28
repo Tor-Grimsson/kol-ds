@@ -3,7 +3,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
 import KolboxGlyph from '../utilities/kolboxGlyph.jsx'
 import { MenuRow, MenuDivider } from './MenuItem.jsx'
-import { MenuList, MenuLabel, panelClass } from './MenuList.jsx'
+import { MenuList, MenuLabel } from './MenuList.jsx'
 import { PopoverPanel, PopoverLayer, usePopover } from '../utilities/Popover.jsx'
 import { TONE_VARS } from '../utilities/tone.js'
 
@@ -32,24 +32,12 @@ import { TONE_VARS } from '../utilities/tone.js'
  *   · `tone: 'danger'` the destructive row (the error ink).
  *   `search` ({ placeholder, empty }) puts a search field above the rows and filters them by label.
  *   `children` sit above the rows.
- *
- *   THE FLOAT LOOK (float-everything W4, 2026-11-04 — rows 46–60 of the gap map): `variant="float"` on any of them. The
- *   panel is a list on `--kol-float-list-r` (8), 4 in, the float surface and shadow; its rows are 34, 12 in, Inter 12/500,
- *   lifted on `--kol-fg-16`; a flyout opens 8 off the row on the same list. `MenuMore variant="float"` is the More sheet —
- *   `--kol-float-menu-r` (20), 6 in. `MenuTrigger variant="float"` is a `Button variant="float"` capsule on the float well;
- *   `MenuDatePicker variant="float"` sets its value in mono — the date chip (row 33). Today's defaults do not move.
  */
 
 /* the ⋮ — kol-icons `more-vertical` (user 2026-10-31: *"just make a vertical version"* — was `more` turned 90°) */
 const MORE = <IconLoader name="more-vertical" size={16} />
 
-export function MenuTrigger({ open = false, iconOnly, icon, iconComponent, variant, mono = false, size, children, ...rest }) {
-  /* the float trigger: a capsule on the float well, lit fg-16 while its menu is open; `mono` for a value (the date chip) */
-  if (variant === 'float') {
-    const cls = `kol-menu-trigger kol-menu-trigger--float${mono ? ' kol-menu-trigger--mono' : ''} ${rest.className ?? ''}`.trim()
-    if (iconOnly) return <Button variant="float" size={size ?? 'md'} pressed={open} iconOnly={iconOnly === true ? 'more-vertical' : iconOnly} iconComponent={iconOnly === true ? MORE : iconComponent} {...rest} className={cls} />
-    return <Button variant="float" size={size ?? 'md'} pressed={open} iconLeft={icon} iconComponent={iconComponent} {...rest} className={cls}>{children}</Button>
-  }
+export function MenuTrigger({ open = false, iconOnly, icon, iconComponent, variant, size, children, ...rest }) {
   if (iconOnly) {
     return <Button variant="tab" size="sm" pressed={open} iconOnly={iconOnly === true ? 'more-vertical' : iconOnly} iconComponent={iconOnly === true ? MORE : iconComponent} {...rest} className={`kol-menu-trigger ${rest.className ?? ''}`.trim()} />
   }
@@ -58,8 +46,8 @@ export function MenuTrigger({ open = false, iconOnly, icon, iconComponent, varia
   return <Button variant="tab" size="sm" pressed={open} iconLeft={icon} iconComponent={iconComponent} {...rest} className={`kol-menu-trigger kol-menu-trigger--quiet ${rest.className ?? ''}`.trim()}>{children}</Button>
 }
 
-export const MenuPanel = ({ variant, sheet = false, className = '', children, ...rest }) => (
-  <div className={`kol-menu-panel flex flex-col gap-[var(--kol-spacing-0-5)] ${panelClass(variant, sheet)} ${className}`.replace(/\s+/g, ' ').trim()} {...rest}>{children}</div>
+export const MenuPanel = ({ className = '', children, ...rest }) => (
+  <div className={`kol-menu-panel flex flex-col gap-[var(--kol-spacing-0-5)] ${className}`.replace(/\s+/g, ' ').trim()} {...rest}>{children}</div>
 )
 
 export { MenuLabel }
@@ -302,7 +290,6 @@ function MenuFolio({ open, onClose, items = [], anchor, 'aria-label': label, min
  *             `kol-tone-*` wrapper floats on that tone's surface
  *   closeOnSelect  false keeps the panel open while rows toggle (a multiselect)
  *   open / onOpenChange  controlled, when the caller needs the state
- *   variant   'float' — the float list; `sheet` makes it the More sheet (20 radius, 6 in)
  *   offset    the gap under the trigger (default 4; a fused panel sits at -1, a point anchor at 2 — pass one to override)
  *   variant   'kolbox' (plan-2026-11-18-kolbox-system W31.2 batch 4): kolbox's menu, its own API — see `MenuKolbox` above;
  *             it also reads `items` and a point `anchor` (Folio on kolbox, 2026-11-22) — see `MenuKolboxItems`
@@ -316,7 +303,7 @@ export function Menu(props) {
 
 function MenuOn({
   items, trigger, anchor, align = 'start', minWidth, offset, defaultOpen = false, open: openProp, onOpenChange,
-  stayOpen = false, closeOnSelect = true, fused = false, search, role = 'menu', variant, sheet = false,
+  stayOpen = false, closeOnSelect = true, fused = false, search, role = 'menu',
   panelClassName = '', panelStyle, rootClassName, className = '', children,
 }) {
   const [own, setOwn] = useState(defaultOpen)
@@ -350,15 +337,11 @@ function MenuOn({
     if (!open || !rootRef.current) return
     const cs = getComputedStyle(rootRef.current.firstElementChild ?? rootRef.current)
     const vars = {}
-    /* A FLOAT PANEL IS A FLOAT SURFACE (FloatMenuPanelInk, kol-website 2026-11-04): the theme's, as RailTrigger's card,
-     * the search modal and the float Dropdown (which pins `--kol-tone-panel-bg` on its trigger) — never the trigger's
-     * ground. Its rows read theme ink (fg-88, the fg-16 lift), so an inverted trigger's panel-bg painted them out. */
     for (const v of TONE_VARS) {
-      if (variant === 'float' && v.startsWith('--kol-tone-panel')) continue
       const val = cs.getPropertyValue(v).trim(); if (val) vars[v] = val
     }
     setAmbient(vars)
-  }, [open, variant])
+  }, [open])
 
   /* the wrapper takes the ref (a Button need not forward one); the trigger takes the handlers and the aria —
    * `aria-pressed` cleared, an open menu is `aria-expanded`, its fill is the trigger's `pressed` */
@@ -371,11 +354,11 @@ function MenuOn({
       )}
       {open && (
         <PopoverPanel popover={popover} panel={false} focus={false}
-          className={`kol-menu-panel${fused ? ' kol-menu-panel--fused' : ' w-max'} ${panelClass(variant, sheet)} ${panelClassName}`.replace(/\s+/g, ' ').trim()}
+          className={`kol-menu-panel${fused ? ' kol-menu-panel--fused' : ' w-max'} ${panelClassName}`.replace(/\s+/g, ' ').trim()}
           style={{ ...ambient, ...(minWidth ? { minWidth } : null), ...panelStyle }}>
           {/* a row's click closes the menu (it bubbles from `[data-menu-item]`); a flyout row only toggles */}
           <div role="none" className="flex flex-col gap-[var(--kol-spacing-0-5)] min-h-0" onClick={(e) => { if (closeOnSelect && e.target.closest('[data-menu-item]')) setOpen(false) }}>
-            <MenuList items={items} search={search} variant={variant}>
+            <MenuList items={items} search={search}>
               {typeof children === 'function' ? children({ close: () => setOpen(false) }) : children}
             </MenuList>
           </div>
@@ -445,18 +428,16 @@ export function MenuDatePicker({ groups = [], value, onChange, label, icon = 'ca
     ]),
     ...(compare ? [{ divider: true }, { key: 'compare', label: compare.label, kbd: compare.kbd, onClick: compare.onClick }] : []),
   ]
-  /* the float date chip (row 33): the value in mono on the well, the calendar glyph 16 */
   return (
     <Menu align={align} minWidth={minWidth} offset={8} items={items} variant={variant}
-      trigger={({ open, props }) => <MenuTrigger open={open} icon={icon} iconComponent={iconComponent} variant={variant} mono={variant === 'float'} {...props}>{label}</MenuTrigger>} />
+      trigger={({ open, props }) => <MenuTrigger open={open} icon={icon} iconComponent={iconComponent} variant={variant} {...props}>{label}</MenuTrigger>} />
   )
 }
 
-/** MenuMore — the ⋮ chip and its rows (`items`, as `Menu`'s); `label` names it for a screen reader. `variant="float"` is
- *  the More sheet (row 53): the ⋮ as a float circle, the rows in a sheet on `--kol-float-menu-r`. */
+/** MenuMore — the ⋮ chip and its rows (`items`, as `Menu`'s); `label` names it for a screen reader. */
 export function MenuMore({ label, items = [], align = 'end', minWidth = 224, defaultOpen, stayOpen, variant }) {
   return (
-    <Menu align={align} minWidth={minWidth} offset={8} items={items} defaultOpen={defaultOpen} stayOpen={stayOpen} variant={variant} sheet={variant === 'float'}
+    <Menu align={align} minWidth={minWidth} offset={8} items={items} defaultOpen={defaultOpen} stayOpen={stayOpen} variant={variant}
       trigger={({ open, props }) => <MenuTrigger open={open} iconOnly aria-label={label} variant={variant} {...props} />} />
   )
 }

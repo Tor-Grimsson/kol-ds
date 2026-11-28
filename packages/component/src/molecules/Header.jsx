@@ -43,9 +43,9 @@ const CHEV = '[--kol-float-ic:var(--kol-float-chev-sm)]'
 
 export default function Header({ variant = 'property', icon, title, kind, onSwitch, end, onExpand, onCollapseH, collapsedV = false, onCollapseV, onMinimise, onClose, className = '' }) {
   const toggles = <>
-    {onExpand && <Button variant="float" tone="ghost" size="sm" iconOnly="arrow-upright" aria-label="Expand" onClick={onExpand} />}
-    {onCollapseH && <Button variant="float" tone="ghost" size="sm" iconOnly={variant === 'nav' ? 'panel-left' : 'panel-right'} aria-label="Collapse" onClick={onCollapseH} />}
-    {onCollapseV && <Button variant="float" tone="ghost" size="sm" iconOnly={collapsedV ? 'chevron-down' : 'chevron-up'} className={CHEV}
+    {onExpand && <Button tone="ghost" size="sm" iconOnly="arrow-upright" aria-label="Expand" onClick={onExpand} />}
+    {onCollapseH && <Button tone="ghost" size="sm" iconOnly={variant === 'nav' ? 'panel-left' : 'panel-right'} aria-label="Collapse" onClick={onCollapseH} />}
+    {onCollapseV && <Button tone="ghost" size="sm" iconOnly={collapsedV ? 'chevron-down' : 'chevron-up'} className={CHEV}
       aria-label={collapsedV ? 'Expand' : 'Collapse'} aria-expanded={!collapsedV} onClick={onCollapseV} />}
   </>
   const any = end || onExpand || onCollapseH || onCollapseV
@@ -93,7 +93,7 @@ export default function Header({ variant = 'property', icon, title, kind, onSwit
           : <span className="kol-float-panel text-emphasis min-w-0 flex-1 truncate">{slot}</span>)}
       {(any || onClose) && <span className="ml-auto flex shrink-0 items-center gap-1">
         {end}{toggles}
-        {onClose && <Button variant="float" tone="ghost" size="sm" iconOnly="x" aria-label="Close" onClick={onClose} />}
+        {onClose && <Button tone="ghost" size="sm" iconOnly="x" aria-label="Close" onClick={onClose} />}
       </span>}
     </div>
   )

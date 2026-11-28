@@ -42,7 +42,10 @@
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.14.2",
     "tailwindcss": "^4.2.4",
-    "@kolkrabbi/kol-print": "workspace:*"
+    "@kolkrabbi/kol-print": "workspace:*",
+    "@kolkrabbi/kol-deck": "workspace:*",
+    "@kolkrabbi/kol-notes": "workspace:*",
+    "media-fixture": "workspace:*"
   },
   "devDependencies": {
     "@mdx-js/rollup": "^3.1.1",

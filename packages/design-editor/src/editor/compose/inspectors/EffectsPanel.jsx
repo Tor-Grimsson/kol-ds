@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Button, ButtonGroup, Dropdown, Input, LabeledControl, LabeledControlSection, SettingsRow, Slider, ToggleSwitch } from '../../float/controls'
+import { Button, ButtonGroup, Dropdown, Input, LabeledControl, LabeledControlSection, SettingsRow, Slider, ToggleSwitch } from '../../controls'
 import { Tooltip, XYPad } from '@kolkrabbi/kol-component'
 import { PickerRow, PickerDropdown } from './TreePicker'
 import { useComposeState } from '../state'

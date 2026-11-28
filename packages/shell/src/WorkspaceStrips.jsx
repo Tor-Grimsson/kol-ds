@@ -98,9 +98,9 @@ export function FooterStrip({ start, end, className = '' }) {
 export function PeriodNav({ label = 'Today', onPrev, onNext, onToday, surface = 'solid', className = '' }) {
   return (
     <div className={`kol-period-nav kol-float-chrome inline-flex items-center h-9 rounded-full ${floatSurfaceClass(surface)} ${className}`.trim()}>
-      <Button variant="float" tone="ghost" size="md" iconOnly="chevron-left" aria-label="Previous" onClick={onPrev} />
-      <Button variant="float" tone="ghost" size="md" onClick={onToday} className="kol-float-hint px-3">{label}</Button>
-      <Button variant="float" tone="ghost" size="md" iconOnly="chevron-right" aria-label="Next" onClick={onNext} />
+      <Button tone="ghost" size="md" iconOnly="chevron-left" aria-label="Previous" onClick={onPrev} />
+      <Button tone="ghost" size="md" onClick={onToday} className="kol-float-hint px-3">{label}</Button>
+      <Button tone="ghost" size="md" iconOnly="chevron-right" aria-label="Next" onClick={onNext} />
     </div>
   )
 }

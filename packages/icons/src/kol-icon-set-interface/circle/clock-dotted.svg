@@ -1,0 +1,9 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 6.5V12.3235L15 15.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M20.9882 12.46C20.7964 16.2088 18.298 19.4449 14.7198 20.5792C11.1416 21.7136 7.2351 20.5081 4.91846 17.5545" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M4.91846 17.5543C3.33472 15.5352 2.68823 12.936 3.14151 10.4102" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<path d="M3.14151 10.4102C3.88065 6.29149 7.36102 3.22555 11.5401 3.01172" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+<circle cx="15.44" cy="3.68945" r="1" fill="currentColor"/>
+<circle cx="18.36" cy="5.63965" r="1" fill="currentColor"/>
+<circle cx="20.31" cy="8.55957" r="1" fill="currentColor"/>
+</svg>

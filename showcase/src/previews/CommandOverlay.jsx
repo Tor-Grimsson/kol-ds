@@ -3,7 +3,7 @@ import { Button, CommandOverlay } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 /* drill-in: categories first, a `keepOpen` row swaps the list in place (the ⌘K drill-in) */
-export const variants = ['default', 'float', 'drill-in', 'kolbox', 'folio']
+export const variants = ['default', 'drill-in', 'kolbox', 'folio']
 
 const INDEX = [
   { id: 'color', label: 'Color tokens', group: 'Theme', hint: 'kol-color.css' },

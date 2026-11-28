@@ -12,4 +12,4 @@ export const meta = {
 }
 export const stage = 'full'
 
-export { default } from '../../../apps/overlays/src/Overlays.jsx'
+export { default } from './overlays/Overlays.jsx'

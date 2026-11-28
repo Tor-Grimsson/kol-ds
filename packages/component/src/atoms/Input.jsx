@@ -11,9 +11,6 @@ import { glyphSize } from '../hooks/glyphLadders.js'
  *   variant="outline"          — bordered, transparent bg — THE secondary
  *                                treatment (2026-07-08 chrome law: one
  *                                secondary, always subordinate to filled)
- *   variant="float"            — the floating style (round 3, W16 2026-10-31): a capsule on the float's well
- *                                (`--kol-float-well`), 16 in, sm · md · lg 28 · 36 · 44 (touch 36 · 44 · 52) with
- *                                12 · 13 · 14 (13 · 15 · 16) type; AccountForm's box passes it
  *   variant="kolbox"           — kolbox's field (plan-2026-11-18-kolbox-system W31.2 batch 3, 2026-11-18), carried class
  *                                for class: the oq-16 fill, no outline. `size` sm (its default) the 28 field, radius 4,
  *                                8 in, 4 between, the value JetBrains Mono 12 / 16, the accent line inside the box when
@@ -83,8 +80,7 @@ import { glyphSize } from '../hooks/glyphLadders.js'
  *     sat OUTSIDE the field as a second control). Not aria-hidden: it is a control.
  *   error — the field's error (float-everything W3 row 36, 2026-11-04): `true` marks it (`aria-invalid`, the
  *     alert-triangle in the error ink at the trailing edge); a string is also the message under the field, in
- *     the float hint role (Inter 12) with the info glyph. On the float it is the field's third state beside focus
- *     (the 2px ring) and disabled (40%); on the default look the mark and the message are the same.
+ *     the hint role with the info glyph.
  *
  * Chrome (bg/border/padding/transition/disabled) comes from .kol-control;
  * Input owns prefix/suffix/icon layout + the inner <input> styling.
@@ -273,7 +269,7 @@ export default function Input({
   /* the error: a mark inside, a message under (row 36) */
   const errorMark = error ? <span aria-hidden="true" className="kol-control-error flex items-center shrink-0 pl-2 text-[var(--ui-error)]"><IconLoader name="alert-triangle" size={14} /></span> : null
   const errorText = typeof error === 'string' && error ? (
-    <span role="alert" className={`flex items-center gap-1.5 ${resolvedVariant === 'float' ? 'kol-float-label' : 'kol-mono-10'} text-fg-64`}>
+    <span role="alert" className={`flex items-center gap-1.5 kol-mono-10 text-fg-64`}>
       <IconLoader name="info" size={12} />{error}
     </span>
   ) : null

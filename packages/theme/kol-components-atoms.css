@@ -151,7 +151,6 @@
   pointer-events: none;
 }
 
-
 /* ═══════════════════════════════════════════════════════════════
  * FullscreenOverlay — atoms/FullscreenOverlay.jsx
  * The classes existed in JSX with NO rules anywhere (found 2026-07-15 via
@@ -406,7 +405,6 @@
   }
 }
 
-
 /* ═══════════════════════════════════════════════════════════════
  * Toggle Bracket — molecules/ToggleBracket.jsx
  *
@@ -420,7 +418,6 @@
   background-color: var(--kol-accent-primary);
   color: var(--kol-accent-on-primary);
 }
-
 
 /* ═══════════════════════════════════════════════════════════════
  * Toggle Switch — atoms/ToggleSwitch.jsx
@@ -537,7 +534,6 @@
 .toggle-switch--sm[data-state='on'] .toggle-switch-indicator::after { transform: translateX(6px); }
 .toggle-switch--lg[data-state='on'] .toggle-switch-indicator::after { transform: translateX(10px); }
 
-
 /* ═══════════════════════════════════════════════════════════════
  * Toggle Checkbox — atoms/ToggleCheckbox.jsx
  *
@@ -598,7 +594,6 @@
   background-color: var(--kol-color-ab-white);
 }
 
-
 /* ═══════════════════════════════════════════════════════════════
  * Slider — molecules/Slider.jsx
  *
@@ -650,12 +645,6 @@
   --kol-track-r: 0;
   --kol-track-bg: var(--kol-slider-track, var(--kol-fg-64));
   --kol-track-run: var(--kol-surface-on-primary);
-}
-.kol-track--float, .kol-slider-float {
-  --kol-track-h: 3px;
-  --kol-track-r: 999px;
-  --kol-track-bg: var(--kol-oq-16);
-  --kol-track-run: var(--kol-slider-float-run, var(--kol-fg-64));
 }
 .kol-track { height: var(--kol-track-h); border-radius: var(--kol-track-r); background: var(--kol-track-bg); overflow: hidden; }
 .kol-track-run { height: 100%; border-radius: inherit; background: var(--kol-track-run); }
@@ -810,7 +799,6 @@
   border: none;
 }
 
-
 /* ═══════════════════════════════════════════════════════════════
  * Sidenav primitives — promoted from kol-framework.css 2026-04-30.
  *
@@ -899,7 +887,6 @@
   background: currentColor;
 }
 
-
 /* ═══════════════════════════════════════════════════════════════
  * Page section divider — promoted from kol-framework.css.
  * Helper class on the Divider atom when used as a PageSection lead-in.
@@ -914,7 +901,6 @@
 .kol-page-section:first-of-type > .kol-page-section-divider {
   display: none;
 }
-
 
 /* ═══════════════════════════════════════════════════════════════
  * Icon-swap utility — promoted from residual kol-components.css.
@@ -1377,7 +1363,6 @@ a.kol-icon-frame {
   padding: 0;
 }
 
-
 /* ── COARSE-POINTER TEXT FLOOR ──────────────────────────────────────────────
  * iOS Safari zooms the page whenever a focused text field computes under 16px,
  * and it does NOT zoom back out on blur (InputTypeScaleZoomsIOS, kol-website
@@ -1524,12 +1509,8 @@ a.kol-icon-frame {
 }
 /* FLOAT STATES (float-everything W0.2 · W0.7, 2026-11-04): the ground follows the tone as before; focus is a 2px ring of
  * the ink, disabled is 40%. One ladder for every float control. */
-.kol-btn.kol-btn-float:focus-visible,
-.kol-control.kol-control--float:focus-within,
-.kol-seg--float .kol-seg-cell:focus-visible,
-.kol-tabs-float .kol-btn.kol-btn-float:focus-visible { outline: none; box-shadow: var(--kol-float-focus); }
+.kol-btn.kol-btn-float:focus-visible{ outline: none; box-shadow: var(--kol-float-focus); }
 /* the search modal's field is always the focus — CommandOverlay's card draws it ringless (his float-more 30:914) */
-.kol-command .kol-control.kol-control--float:focus-within { box-shadow: none; }
 /* THE INVERTED FLOAT LADDER (FloatActionStatesAndMotion, kol-website 2026-11-04 — user: *"so default is dark - hover is grey -
  * active is grey and modal is white? that makes no sense?"*). rest the solid ink · hover the SAME fill at
  * `--kol-float-hover-opacity` · pressed the same fill at `--kol-float-press-scale` · open (pressed) the same fill. The
@@ -1547,7 +1528,6 @@ a.kol-icon-frame {
   transition: background-color var(--kol-float-duration) var(--kol-float-ease), color var(--kol-float-duration) var(--kol-float-ease),
               opacity var(--kol-float-duration) var(--kol-float-ease), scale var(--kol-float-duration) var(--kol-float-ease);
 }
-.kol-btn.kol-float-action.is-float { box-shadow: var(--kol-shadow-float); }
 @media (hover: hover) {
   .kol-btn.kol-btn-float.kol-tone-inverted:not(:disabled):hover,
   .kol-btn.kol-float-action:not(:disabled):hover { opacity: var(--kol-float-hover-opacity); }
@@ -1555,8 +1535,7 @@ a.kol-icon-frame {
 .kol-btn.kol-btn-float.kol-tone-inverted:not(:disabled):active,
 .kol-btn.kol-float-action:not(:disabled):active { scale: var(--kol-float-press-scale); }
 .kol-btn.kol-btn-float:disabled,
-.kol-btn.kol-btn-float[aria-disabled="true"],
-.kol-control.kol-control--float:has(input:disabled) { opacity: 0.4; }
+.kol-btn.kol-btn-float[aria-disabled="true"]{ opacity: 0.4; }
 .kol-btn.kol-btn-float.kol-btn-sm { height: var(--kol-float-h-sm); padding: 0 var(--kol-float-px-sm); font-size: var(--kol-float-t-sm); }
 .kol-btn.kol-btn-float.kol-btn-lg { height: var(--kol-float-h-lg); padding: 0 var(--kol-float-px-lg); font-size: var(--kol-float-t-lg); }
 .kol-btn.kol-btn-float.kol-btn-icon { width: var(--kol-float-h-md); padding: 0; }
@@ -1565,60 +1544,12 @@ a.kol-icon-frame {
 .kol-btn.kol-btn-float svg { width: var(--kol-float-ic); height: var(--kol-float-ic); }
 
 /* the field: a capsule on the float's well, 16 in; KOL fields keep no focus change */
-.kol-control.kol-control--float {
-  height: var(--kol-float-h-md);
-  padding: 0 16px;
-  border-radius: 999px;
-  border-color: transparent;
-  background-color: var(--kol-float-well);
-  font-family: var(--kol-font-family-float);
-  font-size: var(--kol-float-t-md);
-  font-weight: 500; /* W0.6: every float control at 500 — the shell had the family and size, not the weight (W3 row 36, 2026-11-04) */
-}
-.kol-control.kol-control--float.kol-control-sm { height: var(--kol-float-h-sm); font-size: var(--kol-float-t-sm); }
-.kol-control.kol-control--float.kol-control-lg { height: var(--kol-float-h-lg); font-size: var(--kol-float-t-lg); }
-.kol-control.kol-control--float input { font-size: inherit; line-height: normal; height: auto; }
 
 /* the float Tooltip: an inverted pill */
-.kol-tooltip.kol-tooltip-float {
-  height: var(--kol-float-tip-h);
-  padding: 0 10px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--kol-surface-on-primary);
-  color: var(--kol-surface-primary);
-  font-family: var(--kol-font-family-float);
-  font-size: var(--kol-float-tip-t);
-}
 
 /* the float SegmentedToggle: a capsule track 6 in, pills 4 apart, the selected one filled with the ink */
-.kol-seg.kol-seg--float {
-  height: auto;
-  gap: 4px;
-  padding: var(--kol-float-inset);
-  border: 0;
-  border-radius: 999px;
-  overflow: visible;
-}
-.kol-seg--float .kol-seg-cell {
-  flex: none;
-  height: var(--kol-float-h-md);
-  padding: 0 calc(var(--kol-float-h-md) * 0.45);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--kol-oq-64);
-  font-family: var(--kol-font-family-float);
-  font-size: var(--kol-float-t-md);
-  line-height: 1;
-}
-.kol-seg--float.kol-seg--sm .kol-seg-cell { height: var(--kol-float-h-sm); padding: 0 calc(var(--kol-float-h-sm) * 0.45); font-size: var(--kol-float-t-sm); }
-.kol-seg--float.kol-seg--lg .kol-seg-cell { height: var(--kol-float-h-lg); padding: 0 calc(var(--kol-float-h-lg) * 0.45); font-size: var(--kol-float-t-lg); }
-.kol-seg--float .kol-seg-cell + .kol-seg-cell { border-left: 0; }
-.kol-seg--float .kol-seg-cell.is-active { background: var(--kol-surface-on-primary); color: var(--kol-surface-primary); }
 
-/* the float TabsRow: pills 4 apart, the selected one oq-16 */
-.kol-tabs-float .kol-btn.kol-btn-float { padding: 0 calc(var(--kol-float-h-md) * 0.45); background: transparent; color: var(--kol-oq-64); }
-.kol-tabs-float .kol-btn.kol-btn-float.kol-btn-pressed { background: var(--kol-fg-16); color: var(--kol-fg-emphasis); } /* fg-16, not oq-16: selection on a float is translucent so glass shows through (W0.3, 2026-11-04) */
+/* the float TabsRow: pills 4 apart, the selected one oq-16 */ /* fg-16, not oq-16: selection on a float is translucent so glass shows through (W0.3, 2026-11-04) */
 
 /* ─── FLOAT CONTROLS (float-everything W2 · W3, 2026-11-04 — the gap map's rows 6–45, kol-float--style). The roles are
  * tones (W0.5): primary `inverted` · secondary `secondary` · quiet `ghost` · destructive `danger`; hover and pressed are
@@ -1626,46 +1557,13 @@ a.kol-icon-frame {
  * default look did not: the cap inside a button, the switch, the checkbox, the slider, the note field, a segment's count. ─── */
 /* the key cap inside a float button (row 12): the cap takes the button's own ink, so it reads on the inverted fill too */
 .kol-btn.kol-btn-float .kol-btn-kbd { margin-left: 8px; background: color-mix(in srgb, currentColor 14%, transparent); color: currentColor; opacity: 0.8; }
-/* the switch (row 21): a 32 × 20 track, a 14 thumb 3 in; off oq-16 / oq-64, on fg-64 / the emphasis ink; Inter beside it */
-.toggle-switch.toggle-switch--float { gap: 12px; font-family: var(--kol-font-family-float); font-size: var(--kol-float-t-md); font-weight: 500; letter-spacing: normal; }
-.toggle-switch--float::before { content: ''; position: absolute; inset-inline: 0; top: 50%; height: 24px; translate: 0 -50%; } /* the touch floor, as bare */
-.toggle-switch--float .toggle-switch-indicator { width: 32px; height: 20px; background-color: var(--kol-oq-16); }
-.toggle-switch--float .toggle-switch-indicator::after { width: 14px; height: 14px; top: 3px; left: 3px; background-color: var(--kol-oq-64); }
-.toggle-switch--float[data-state='on'] .toggle-switch-indicator { background-color: var(--kol-fg-64); }
-.toggle-switch--float[data-state='on'] .toggle-switch-indicator::after { transform: translateX(12px); background-color: var(--kol-fg-emphasis); }
-.toggle-switch--float:focus-visible { outline: none; } /* the ring sits on the track, not the whole row */
-.toggle-switch--float:focus-visible .toggle-switch-indicator { box-shadow: var(--kol-float-focus); }
-.toggle-switch--float:disabled { opacity: 0.4; }
+/* the switch (row 21): a 32 × 20 track, a 14 thumb 3 in; off oq-16 / oq-64, on fg-64 / the emphasis ink; Inter beside it */ /* the touch floor, as bare */ /* the ring sits on the track, not the whole row */
 /* the checkbox (row 22): an 18 plate, no hairline; checked is the bare check glyph on nothing */
-.toggle-checkbox.toggle-checkbox--float { gap: 10px; }
-.toggle-checkbox--float .toggle-checkbox-indicator { width: 18px; height: 18px; border-radius: 5px; border: 0; background-color: var(--kol-oq-08); }
-.toggle-checkbox--float .toggle-checkbox-indicator svg { width: 12px; height: 9px; stroke: var(--kol-fg-emphasis); }
-.toggle-checkbox--float.is-active .toggle-checkbox-indicator { background-color: transparent; }
-.toggle-checkbox--float:has(input:focus-visible) .toggle-checkbox-indicator { box-shadow: var(--kol-float-focus); }
-.toggle-checkbox--float:has(input:disabled) { opacity: 0.4; }
 /* the slider (row 23; track only, at the float sm height — plan-2026-11-12-float-system W2.1): the float track (`.kol-track--float` tokens, above): a 3px capsule track, the run fg-64 up to the thumb (`--kol-slider-pct`, set by Slider), a 12 thumb; `--kol-slider-float-run` recolours the run (the generator Rails take the ink accent) */
-.kol-slider-float {
-  -webkit-appearance: none; appearance: none;
-  background: transparent; cursor: pointer; height: var(--kol-float-h-sm); touch-action: pan-y;
-}
-.kol-slider-float::-webkit-slider-runnable-track { height: var(--kol-track-h); border-radius: var(--kol-track-r); background: linear-gradient(var(--kol-track-run), var(--kol-track-run)) 0 0 / var(--kol-slider-pct, 0%) 100% no-repeat, var(--kol-track-bg); }
-.kol-slider-float::-moz-range-track { height: var(--kol-track-h); border-radius: var(--kol-track-r); background: var(--kol-track-bg); }
-.kol-slider-float::-moz-range-progress { height: var(--kol-track-h); border-radius: var(--kol-track-r); background: var(--kol-track-run); }
-.kol-slider-float::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 12px; height: 12px; border-radius: 50%; border: 0; margin-top: -4.5px; background: var(--kol-fg-emphasis); }
-.kol-slider-float::-moz-range-thumb { appearance: none; width: 12px; height: 12px; border-radius: 50%; border: 0; background: var(--kol-fg-emphasis); }
-.kol-slider-float:focus-visible { outline: none; }
-.kol-slider-float:focus-visible::-webkit-slider-thumb { box-shadow: var(--kol-float-focus); }
-.kol-slider-float:disabled { opacity: 0.4; cursor: default; }
 /* the note field (row 42): the float well on the sheet radius, the type 16 in */
-.kol-control.kol-control--float.kol-control--textarea { height: auto; padding: 0; border-radius: var(--kol-float-menu-r); }
-.kol-control.kol-control--float.kol-control--textarea > textarea { padding: 12px 16px; font-family: var(--kol-font-family-float); font-size: var(--kol-float-t-md); font-weight: 500; line-height: 1.4; }
 /* the field's error (row 36): the mark inside takes the error ink; the message under it is the hint role */
-.kol-control.kol-control--float .kol-control-error { color: var(--ui-error); }
 /* a segment's count (row 26): mono, one step down, 12 after the label; on the lit cell it takes the cell's ink */
-.kol-seg--float .kol-seg-count { margin-left: 12px; font-family: var(--kol-font-family-mono); font-size: 11px; font-weight: 400; color: var(--kol-oq-64); }
-.kol-seg--float .kol-seg-cell.is-active .kol-seg-count { color: currentColor; opacity: 0.64; }
 /* the pagination / view circles (row 35): `ViewToggle variant="float"` — 32 rounds, the lit one fg-16 */
-.kol-view-toggle--float button:focus-visible { outline: none; box-shadow: var(--kol-float-focus); }
 
 /* ─── THE SURFACE (`surface="solid|glass-dark|glass-light"`) — what a float is made of. `-m` marks a menu or a box (the
  * medium blur and shadow); a bar, a button or a track is small. Solid is surface-secondary lifted by the float shadow.

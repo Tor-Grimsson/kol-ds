@@ -2,7 +2,7 @@
    (shelf.js · catalogue.js): documents folded into books, titled by shelf, duplicates once. */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { Button, ContentCard, Dropdown, Input, SectionText, Table } from '@kolkrabbi/kol-component'
+import { Button, ContentCard, Dropdown, Input, KbdKeys, SectionText, Table } from '@kolkrabbi/kol-component'
 import { Icon, Jacket } from './parts'
 import { VOLUMES, SHELVES, SUBSHELVES, DOCS } from './shelf'
 import { fmtDate } from '../lib/catalogue'
@@ -167,11 +167,11 @@ export default function FolioShelf() {
 
       <div className="flex flex-col gap-[22px] px-[56px]">
         <div className="flex items-center gap-[12px]">
-          <Input variant="kolbox" size="md" iconLeft="search" aria-label="Search" placeholder="Search titles, call numbers and the text itself" value={q}
-            onChange={(e) => { setQ(e.target.value); setPage(0); setFresh(0) }} className="min-w-0 flex-1"
+          <Input variant="kolbox" size="sm" iconLeft="search" aria-label="Search" placeholder="Search titles, call numbers and the text itself" value={q}
+            onChange={(e) => { setQ(e.target.value); setPage(0); setFresh(0) }} className="min-w-0 flex-1 kol-input--kolbox-md [&_.kol-input-value]:[font-family:inherit]!"
             slotRight={q
               ? <button type="button" onClick={() => setQ('')} className="kol-kolbox-meta shrink-0 text-(--kol-oq-64) hover:text-(--kol-surface-on-primary)">Clear</button>
-              : <button type="button" onClick={() => setSearching(true)} className="kol-kolbox-meta shrink-0 text-(--kol-oq-64) hover:text-(--kol-surface-on-primary)">⌘ K</button>} />
+              : <button type="button" aria-label="Search the library" onClick={() => setSearching(true)} className="flex shrink-0 cursor-pointer"><KbdKeys variant="kolbox" size="sm" keys="⌘K" /></button>} />
           {import.meta.env.DEV && (
             <Button variant="kolbox" tone="primary" onClick={() => navigate('/new')} className="shrink-0">
               New document<span aria-hidden>+</span>

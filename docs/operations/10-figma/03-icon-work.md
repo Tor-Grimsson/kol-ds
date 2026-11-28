@@ -3,7 +3,7 @@ title: Icon work
 type: reference
 status: active
 created: 2026-11-20
-updated: 2026-11-21
+updated: 2026-11-28
 description: The icon workspace is the Figma file iconset--kol-ds-ui; its pages, how a category frame is built, and what a read-back relies on. The former _icon-work page of the library is kept below for the record.
 aliases:
   - icon work
@@ -21,6 +21,16 @@ related:
 ---
 
 # Icon work
+
+> **The iconset file is the build file for the icons (2026-11-28).** An icon is drawn, grouped and approved in `iconset--kol-ds-ui` first. From there it flows one way: iconset file, then code (`packages/icons`, through the export in [[04-icon-export|icon export]]), then the library's `↳ Iconset` page, which is filled from the code files. A drawing is never changed in code or in the library first.
+>
+> | Step | Where | What |
+> |---|---|---|
+> | 1 | `iconset--kol-ds-ui`, page `↳ Interface` (`652:230837`), section `11:4554` | the Interface set: nine group frames (Arrows, Pages, Square, Circle, Lines, Dots, Triangle, Nodes, Objects), each icon one component of flat shapes or one `Interface/<family>` base plus its marks |
+> | 2 | `packages/icons/src/kol-icon-set-interface/<group>/` | one flat file per icon, nine folders named for the frames; old names in `aliases.json`, every other meaning in `tags.json` |
+> | 3 | `❖ library--kol-ds-ui`, page `↳ Iconset` (`29:2`) | one master per icon, updated in place from the code files; he publishes the library |
+>
+> As of `@kolkrabbi/kol-icons@0.73.1` the three agree: 485 Interface icons. The page table below describes the file as it stood on 2026-11-21 and is kept for the record.
 
 The workspace for the icon set is the Figma file `iconset--kol-ds-ui` (`Lud0oSRKPTyHvT9MDVIczN`). On 2026-11-21 the whole set went in flat from the code, one frame per category, every icon a component under its own name, so he can delete what he does not want. When he says he is done, what is left is read back and applied to code and to the library. Plan: `.kol/llm-context/plan-2026-11-20-kolbox-everything-left.md` W21.2b. Tally per category: `_tmp/2026-11-21-iconset-fill/tally.md`.
 

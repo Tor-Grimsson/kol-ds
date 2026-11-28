@@ -5,13 +5,11 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
  * media frame the unchecked hairline vanished over a photo; this variant's
  * UNCHECKED box carries the media control's solid plate (`--kol-oq-12`) so it
  * reads over any image. Checked stays the white plate + black check.
- * `variant="float"` (float-everything W2 row 22, 2026-11-04): an 18 plate on oq-08 with no hairline; checked is the
- * bare check glyph on nothing; the label is the float panel role (Inter 13/500); focus ring on the plate, disabled 40%.
  * `variant="kolbox"` (plan-2026-11-18-kolbox-system W31.2, 2026-11-18), carried class for class: a 16 box at radius 4 in a
  * 28 hit box, unchecked the field's oq-16 fill with an oq-24 line, checked the accent fill and line with your icons'
  * `check` at 12 in the on-accent ink; no label of its own (name it with `aria-label`; a row labels it), a role="checkbox"
  * button with aria-checked, the focus ring the accent's. Chrome in kol-theme `.kol-toggle-checkbox--kolbox`. */
-const VARIANT_CLASS = { media: 'toggle-checkbox--media', float: 'toggle-checkbox--float' }
+const VARIANT_CLASS = { media: 'toggle-checkbox--media' }
 const ToggleCheckbox = ({
   label,
   checked = false,
@@ -59,9 +57,9 @@ const ToggleCheckbox = ({
           <polyline points="1 5 4 8 11 1" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </span>
-      <span className={`toggle-checkbox-label ${variant === 'float' ? 'kol-float-panel' : 'kol-helper-12 tracking-[0.08em]'}`}>
+      <span className={`toggle-checkbox-label kol-helper-12 tracking-[0.08em]`}>
         {label}
-        {hint ? <span className={`ml-2 opacity-60 tracking-normal ${variant === 'float' ? 'kol-float-label' : 'kol-helper-10'}`}>{hint}</span> : null}
+        {hint ? <span className={`ml-2 opacity-60 tracking-normal kol-helper-10`}>{hint}</span> : null}
       </span>
     </label>
   )

@@ -34,8 +34,7 @@ import { floatSurfaceClass } from '../utilities/tone.js'
  *   keeps one line that scrolls sideways with no scrollbar, `.kol-scroll-fade--x` fading the clipped edge(s), and the
  *   active tab scrolled into view when it changes — arrow keys included; `wrap` breaks the tabs onto a second line.
  *   Every variant but `stacked`, which has its phone bar
- * @param {'underline'|'chip'|'text'|'stacked'|'float'|'kolbox'} [variant='underline']  `kolbox` (W31.2 batch 3): kolbox's tab track, see `TabsKolbox` below; takes `tabs`, `value`, `onChange`, `size` (sm, md) and `className` only.  `float` (W16, round 3): `chip`'s row as the floating
- *        style's capsules — float heights (28/36/44, touch 36/44/52), 4 apart, the selected one oq-16
+ * @param {'underline'|'chip'|'text'|'stacked'|'kolbox'} [variant='underline']  `kolbox` (W31.2 batch 3): kolbox's tab track, see `TabsKolbox` below; takes `tabs`, `value`, `onChange`, `size` (sm, md) and `className` only.
  * @param {string} [look]  @deprecated 2026-10-30 — the old spelling of `variant`; `variant` wins when both are passed
  * @param {'mono'|'sans'|'mono-light'} [type='mono']  `underline` only: the tab's type — `mono-light` is `sans`'s row on JetBrains Mono at 300 (his word, 2026-10-30)
  * @param {boolean} [filled=false] - `chip` only: every chip shows at rest (Button `tab-filled`), so the row reads as choices
@@ -79,16 +78,7 @@ import { floatSurfaceClass } from '../utilities/tone.js'
  *        (FloatFoldBothSidesGrey, kol-fxr 2026-11-03)
  * @param {'ground'|'handle'} [foldTone='ground']  the edge tab's look: `ground` is the pill's own; `handle` is the grey edge
  *        handle (iOS's), `--kol-oq-24` with an `--kol-oq-96` chevron, whatever the pill's `surface`
- * THE FLOAT ROW'S PARTS (float-everything W5 rows 67 · 78 and W9 row 137, 2026-11-04 — kol-float--style 46:1948, 46:2316,
- * 48:4586), `variant="float"` only:
- * @param {'xs'|'sm'|'md'|'lg'} [size]  `xs` — the inspector's chip tabs: 26 capsules in `kol-float-label`, 10 in, the
- *        selected one fg-16 (row 67); sm · md · lg are the float button heights
- * @param {'mono'} [type]  `mono` — text tabs: mono labels (`kol-float-timecode`) at the sm height on the list radius, the
- *        selected one FILLED fg-16, the rest fg-48 (row 137 — the underline's rule replaced by the fill)
- * A float tab takes `icon` (before the label, oq) and `count` (after it, mono, fg-64) — `Tasks 5` (row 78).
- * @param {'solid'|'glass-dark'|'glass-light'} [surface]  on `float`: the row sits in its own capsule — the float material,
- *        6 in, so `size="lg"` tabs make the 56 pill (row 78). Unset, the row is bare as before
- * @param {ReactNode} [trailing]  inside the pill, after the tabs: the float capsule's (with `surface`) or the stacked
+ * @param {ReactNode} [trailing]  inside the pill, after the tabs: the stacked
  *        phone pill's — AppFloatNav's transport puts its Timecode here. With `trailing` the phone pill anchors its LEFT
  *        edge where a centred pill without it would start, so every slot stays where it was; it grows to the right
  * Tabs are `{ id, label }` or `{ value, label }` (either key), plus `icon` for stacked; a stacked tab's `selected`
@@ -156,20 +146,6 @@ export default function TabsRow({ tabs: raw = [], value, onChange, onClose, onMi
   const tabs = raw.map((t) => ({ ...t, id: t.id ?? t.value }))
   const look = variant ?? lookLegacy ?? 'underline'
   const wrap = overflow === 'wrap'
-  /* `float` (W16, round 3): the chip row as capsules — float heights, pills 4 apart, the selected one oq-16 */
-  if (look === 'float') {
-    const row = <ChipTabs tabs={tabs} value={value} onChange={onChange} size={size ?? 'md'} float floatType={type} ariaLabel={ariaLabel} className={`${wrap ? 'flex-wrap ' : ''}${surface ? '' : className ?? ''}`} />
-    /* the capsule (row 78): the float material, 6 in, the tabs then the trailing slot */
-    if (surface) {
-      return (
-        <div className={`inline-flex max-w-full items-center gap-1 rounded-full p-1.5 ${floatSurfaceClass(surface)} ${className ?? ''}`.trim()}>
-          <Overflow mode={overflow} value={value}>{row}</Overflow>
-          {trailing && <div className="flex shrink-0 items-center gap-1">{trailing}</div>}
-        </div>
-      )
-    }
-    return <Overflow mode={overflow} value={value}>{row}</Overflow>
-  }
   if (look === 'chip') return <Overflow mode={overflow} value={value}><ChipTabs tabs={tabs} value={value} onChange={onChange} size={size ?? 'sm'} filled={filled} ariaLabel={ariaLabel} className={`${wrap ? 'flex-wrap ' : ''}${className ?? ''}`} /></Overflow>
   if (look === 'text') return <Overflow mode={overflow} value={value}><TextTabs tabs={tabs} value={value} onChange={onChange} size={size ?? 14} tracked={tracked} className={`${wrap ? 'flex-wrap gap-y-2 ' : ''}${className ?? 'gap-6'}`} style={style} /></Overflow>
   if (look === 'stacked') return <StackedTabs trailing={trailing} tabs={tabs} value={value} onChange={onChange} placement={placement} shape={shape} collapsed={collapsed} onExpand={onExpand} edge={edge} border={border} shadow={shadow} dock={dock} active={active} foldable={foldable} folded={folded} onFoldChange={onFoldChange} foldSide={foldSide} foldTone={foldTone} surface={surface} split={split} labels={labels} ariaLabel={ariaLabel} className={className ?? ''} />
@@ -196,34 +172,14 @@ function Overflow({ mode, value, children }) {
 }
 
 /* chip — TabChips verbatim */
-function ChipTabs({ tabs, value, onChange, size, filled, float = false, floatType, ariaLabel, className }) {
-  /* the float's two plain rows — the inspector's 26 chips (xs) and the mono text tabs — are drawn here, not by Button:
-   * neither is a Button rung (26 is not a float height; a mono label is not the float button's type) */
-  const plain = float && (size === 'xs' || floatType === 'mono')
+function ChipTabs({ tabs, value, onChange, size, filled, ariaLabel, className }) {
   return (
-    <div className={`flex items-center ${filled ? 'gap-2' : 'gap-1'}${float ? ' kol-tabs-float' : ''} ${className}`.trim()} role="tablist" aria-label={ariaLabel}>
+    <div className={`flex items-center ${filled ? 'gap-2' : 'gap-1'} ${className}`.trim()} role="tablist" aria-label={ariaLabel}>
       {tabs.map((t) => {
         const active = t.id === value
-        if (plain) {
-          const mono = floatType === 'mono'
-          return (
-            <button key={t.id} type="button" role="tab" aria-selected={active} data-active={active || undefined} onClick={() => onChange?.(t.id)}
-              className={`inline-flex shrink-0 items-center whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-float-focus)] ${mono ? 'kol-float-timecode h-[var(--kol-float-h-sm)] rounded-[var(--kol-float-list-r)] px-3' : 'kol-float-label h-[26px] rounded-full px-2.5'} ${active ? 'bg-fg-16 text-fg-emphasis' : `${mono ? 'text-fg-48' : 'text-fg-64'} hover:bg-fg-08 hover:text-fg-emphasis`}`}>
-              {t.label}
-            </button>
-          )
-        }
-        if (float && (t.icon || t.count != null)) {
-          return (
-            <Button key={t.id} variant="float" size={size} iconLeft={t.icon} pressed={active} role="tab" aria-selected={active} aria-pressed={undefined} data-active={active || undefined} onClick={() => onChange?.(t.id)}>
-              {t.label}
-              {t.count != null && <span className="kol-float-ruler ml-0.5 tabular-nums text-fg-64">{t.count}</span>}
-            </Button>
-          )
-        }
         return (
           /* a tab is selected, not pressed — the role's own attribute replaces Button's aria-pressed */
-          <Button key={t.id} variant={float ? 'float' : filled ? 'tab-filled' : 'tab'} size={size} pressed={active} role="tab" aria-selected={active} aria-pressed={undefined} data-active={active || undefined} onClick={() => onChange?.(t.id)}>
+          <Button key={t.id} variant={filled ? 'tab-filled' : 'tab'} size={size} pressed={active} role="tab" aria-selected={active} aria-pressed={undefined} data-active={active || undefined} onClick={() => onChange?.(t.id)}>
             {t.label}
           </Button>
         )
@@ -314,7 +270,7 @@ function StackedTabs({ trailing, tabs, value, onChange, placement, shape = 'bar'
   const slotW = labels ? TABBAR_PILL_LABEL_TAB : TABBAR_PILL_TAB
   const slotH = labels ? 58 : TABBAR_PILL_TAB
   const ink = (on) => (phone ? (on ? RAIL_ROW.active : RAIL_ROW.rest) : (on ? 'var(--kol-fg-default)' : 'var(--kol-fg-48)'))
-  const tip = (t, el) => <Tooltip key={t.id} label={t.label} placement={top ? 'bottom' : 'top'} offset={10} variant="float" asChild>{el}</Tooltip>
+  const tip = (t, el) => <Tooltip key={t.id} label={t.label} placement={top ? 'bottom' : 'top'} offset={10} asChild>{el}</Tooltip>
   const slot = (t) => {
     const active = t.selected ?? t.id === value
     if (pill) {

@@ -36,6 +36,7 @@ export default defineConfig(({ command }) => ({
       { find: /^@design-editor-src\/(.*)$/, replacement: SRC + '/$1' },
       { find: /^@kolkrabbi\/design-editor$/, replacement: SRC + '/index.jsx' },
       { find: /^@kolkrabbi\/design-editor\/core$/, replacement: SRC + '/core.jsx' },
+      { find: /^@kolkrabbi\/design-editor\/kolbox-pages$/, replacement: SRC + '/kolbox-pages.js' },
       { find: /^@kolkrabbi\/design-editor\/(generators|effects|motion)$/, replacement: SRC + '/packs/$1.js' },
     ],
   },

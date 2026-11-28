@@ -32,9 +32,9 @@ export default function AccountMenu({ initial, src, name = 'Account', items = []
   }
   const avatar = (initial || src) ? <Avatar initial={initial} src={src} alt="" size="xs" /> : null
   return (
-    <Menu align={align} offset={8} minWidth={200} items={items} variant="float" className={className}
+    <Menu align={align} offset={8} minWidth={200} items={items} className={className}
       trigger={({ open, props }) => (
-        <MenuTrigger variant="float" size={size} open={open} iconOnly="user" iconComponent={avatar ?? undefined} aria-label={name} {...props} />
+        <MenuTrigger size={size} open={open} iconOnly="user" iconComponent={avatar ?? undefined} aria-label={name} {...props} />
       )} />
   )
 }

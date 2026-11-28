@@ -11,8 +11,7 @@ import { Button, Input, floatSurfaceClass } from '@kolkrabbi/kol-component'
  * Two looks, one form:
  * - `column` (default) — style A, 360 wide: the desk's sign-in column over Home (HubHome) and the phone column.
  * - `box` — the floating style, the user's phone sign-in box (round 3, W16 2026-10-31): 340 wide, 28 round, 20 in, 8 between
- *   rows, on its `surface`; it passes `variant="float"` to its fields and button (capsules at the float height), so the
- *   consumer never does.
+ *   rows, on its `surface`.
  *
  * @param {string}   title     the eyebrow ("Sign in", "Create account", "Request an invite")
  * @param {Array}    fields    `[{ id, placeholder, type?, autoComplete? }]` — the placeholder is the field's name
@@ -50,7 +49,6 @@ export default function AccountForm({ title, fields = [], okLabel, footer, onSub
           placeholder={f.placeholder}
           aria-label={f.placeholder}
           size="md"
-          variant={box ? 'float' : undefined}
           value={vals[f.id]}
           onChange={(e) => setVals((v) => ({ ...v, [f.id]: e.target.value }))}
           className="w-full"
@@ -63,7 +61,7 @@ export default function AccountForm({ title, fields = [], okLabel, footer, onSub
           {footer.text} <a href={footer.href ?? '#'} onClick={(e) => { if (footer.onPress) { e.preventDefault(); footer.onPress() } }} className="text-emphasis underline">{footer.link}</a>
         </p>
       )}
-      <Button type="submit" variant={box ? 'float' : undefined} tone="inverted" size="md" className={`self-start${box ? '' : ' mt-4'}`} disabled={busy || !!done}>{okLabel}</Button>
+      <Button type="submit" size="md" className={`self-start${box ? '' : ' mt-4'}`} disabled={busy || !!done}>{okLabel}</Button>
     </>
   )
   return box

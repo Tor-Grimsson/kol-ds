@@ -4,7 +4,6 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
 import ToggleCheckbox from '../atoms/ToggleCheckbox.jsx'
-import ButtonGroup from './ButtonGroup.jsx'
 import Header from './Header.jsx'
 import ModalShell from './ModalShell.jsx'
 import { KolboxShell, PopoverLayer } from '../utilities/Popover.jsx'
@@ -63,17 +62,6 @@ import { KolboxShell, PopoverLayer } from '../utilities/Popover.jsx'
  * `values` comes back on cancel too (the toggles as left), so a consumer can remember them either
  * way. Without `options`, confirm still resolves a plain boolean — existing callers untouched.
  *
- * THE FLOAT (`variant: 'float'` on any call or on the provider, float-everything W6 rows 84 · 85 · 89 · 90, 2026-11-04 —
- * kol-float--style 46:2795): the window on `kol-float-solid` at `--kol-float-window-r`, 24 in, 18 between its parts.
- * A `header` (with its `icon`) draws `Header variant="modal"` over the title; the title is the heading
- * (`kol-float-section`… at 20: Inter 500), `body` a line under it in the hint ink; fields are float Inputs, toggles float
- * ToggleCheckboxes; the actions sit apart — the quiet cancel at the left (`tone="ghost"`), the next step at the right
- * (`inverted`, or `danger` when `tone: 'danger'` — the destructive confirm). Still a blocking task, so the scrim
- * stays: the scrim rule is "only when blocking", and a prompt always blocks.
- *
- *   await confirm('Delete “Orbit field”?', { variant: 'float', header: 'Delete layer', icon: 'alert-triangle',
- *     body: 'This removes the layer and its 4 keyframes from Scene 01.', tone: 'danger', okLabel: 'Delete layer', cancelLabel: 'Keep layer' })
- *
  * Mounted once at the app root (BrandLayout). Renders into `document.body`
  * via portal, so it floats above any rail / scroll-context.
  *
@@ -90,9 +78,9 @@ import { KolboxShell, PopoverLayer } from '../utilities/Popover.jsx'
 const ModalCtx = (globalThis[Symbol.for('@kolkrabbi/kol-component/ModalCtx')] ??= createContext(null))
 
 /* THE MODAL VARIANTS (user 2026-10-31: *"do we not use variants for different styles?"*) live on ModalShell (W2.1,
- * 2026-11-08) — the one panel: `lift`, `bordered`, `float`. Each modal keeps its own default (prompts bordered, Dialog
+ * 2026-11-08) — the one panel: `lift`, `bordered`. Each modal keeps its own default (prompts bordered, Dialog
  * lift) until he picks one; an unknown name falls back to that default. */
-const KNOWN = new Set(['lift', 'bordered', 'float'])
+const KNOWN = new Set(['lift', 'bordered'])
 const modalVariant = (v, fallback) => (KNOWN.has(v) ? v : fallback)
 
 export function ModalProvider({ children, variant = 'bordered', container }) {
@@ -134,7 +122,6 @@ export function ModalProvider({ children, variant = 'bordered', container }) {
 
 function ModalView({ state, closeWith, variant, contained }) {
   const look = modalVariant(variant, 'bordered')
-  const float = look === 'float'
   const [val, setVal] = useState(state.defaultValue ?? '')
   const [values, setValues] = useState(() => Object.fromEntries((state.options ?? []).map((o) => [o.id, !!o.defaultValue])))
   const [fieldVals, setFieldVals] = useState(() => Object.fromEntries((state.fields ?? []).map((f) => [f.id, f.defaultValue ?? ''])))
@@ -220,41 +207,32 @@ function ModalView({ state, closeWith, variant, contained }) {
         aria-modal="true"
         aria-labelledby="kol-modal-title"
         onMouseDown={(e) => e.stopPropagation()}
-        className={float ? 'gap-[18px] p-6' : 'gap-4 p-5'}
+        className="gap-4 p-5"
         style={{
           minWidth: 320,
           maxWidth: contained ? '90%' : '90vw',
-          ...(float ? { width: 'var(--kol-float-window-w)' } : {}),
         }}
-        header={float && state.header && <Header variant="modal" icon={state.icon} title={state.header} onClose={cancel} />}
-        footer={float ? (
-          /* the float's actions sit apart: recovery quiet at the left, the next step at the right — one ButtonGroup (LAW 17) */
-          <ButtonGroup align="between">
-            {state.kind !== 'alert' ? <Button variant="float" tone="ghost" size="md" onClick={cancel}>{state.cancelLabel ?? 'Cancel'}</Button> : <span />}
-            <Button variant="float" tone={state.tone === 'danger' ? 'danger' : 'inverted'} size="md" onClick={submit} data-modal-ok>{state.okLabel ?? 'OK'}</Button>
-          </ButtonGroup>
-        ) : (
+        footer={
           <div className="flex gap-2 justify-end">
             {state.kind !== 'alert' && <Button size="sm" onClick={cancel}>{state.cancelLabel ?? 'Cancel'}</Button>}
             {/* inverted, not primary: since tone-is-the-ground-axis (2026-09-03) primary is the
               * dark ground, so OK drew the same as Cancel and nothing showed what Enter does */}
             <Button tone="inverted"  size="sm" onClick={submit} data-modal-ok>{state.okLabel ?? 'OK'}</Button>
           </div>
-        )}
+        }
       >
         {/* kol-mono-12, not helper: dialog copy WRAPS, and helper's
           * line-height 1 is single-line chrome only (type protocol). */}
         {/* pre-line: an alert can carry a failure list, one per line */}
-        <p id="kol-modal-title" className={float ? 'font-[family-name:var(--kol-font-family-float)] text-[20px] font-medium leading-[28px] text-fg-emphasis whitespace-pre-line' : 'kol-mono-12 text-emphasis whitespace-pre-line'}>{state.title}</p>
-        {float && state.body && <p className="kol-float-body text-fg-64 whitespace-pre-line">{state.body}</p>}
+        <p id="kol-modal-title" className="kol-mono-12 text-emphasis whitespace-pre-line">{state.title}</p>
         {state.kind === 'prompt' && (
           <Input
             ref={inputRef}
             type={state.type}
             autoComplete={state.type === 'password' ? 'current-password' : undefined}
             placeholder={state.placeholder}
-            variant={float ? 'float' : 'outline'}
-            size={float ? 'md' : 'sm'}
+            variant="outline"
+            size="sm"
             value={val}
             onChange={(e) => setVal(e.target.value)}
             className="w-full"
@@ -268,8 +246,8 @@ function ModalView({ state, closeWith, variant, contained }) {
             autoComplete={f.autoComplete}
             placeholder={f.placeholder}
             aria-label={f.placeholder ?? f.id}
-            variant={float ? 'float' : 'outline'}
-            size={float ? 'md' : 'sm'}
+            variant="outline"
+            size="sm"
             value={fieldVals[f.id]}
             onChange={(e) => setFieldVals((v) => ({ ...v, [f.id]: e.target.value }))}
             className="w-full"
@@ -282,7 +260,6 @@ function ModalView({ state, closeWith, variant, contained }) {
                 key={o.id}
                 label={o.label}
                 hint={o.hint}
-                variant={float ? 'float' : undefined}
                 checked={values[o.id]}
                 onChange={(next) => setValues((v) => ({ ...v, [o.id]: next }))}
               />
@@ -412,16 +389,10 @@ export function useModal() {
  *
  *   <ModalDialog open={open} onClose={() => setOpen(false)} title="Filter by page" width={560}>…</ModalDialog>
  *
- * `variant="float"` (float-everything W6 rows 83 · 84 · 89, 2026-11-04 — kol-float--style 46:2655): the float window —
- * `kol-float-solid` on `--kol-float-window-r`, `--kol-float-window-w` wide unless `width` says otherwise (plan-2026-11-12-one-header
- * W6.1), 24 in, 18 between its parts, the title drawn as `Header
- * variant="modal"` (`icon` · title · − when `onMinimise` · ×) over the children. `blocking` (default true) keeps the
- * scrim: a blocking task dims the scene, a utility window does not (row 89) — `blocking={false}` drops the scrim and the
- * press-outside close and leaves the scene live (QuickLookFrame float is the utility window proper).
- * @param {'lift'|'bordered'|'float'|'kolbox'|'folio'} [variant='lift']  `kolbox` (W31.2 batch 4): kolbox's Modal, see `ModalDialogKolbox`;
+ * `blocking` (default true) keeps the scrim: a blocking task dims the scene, a utility window does not —
+ * `blocking={false}` drops the scrim and the press-outside close and leaves the scene live.
+ * @param {'lift'|'bordered'|'kolbox'|'folio'} [variant='lift']  `kolbox` (W31.2 batch 4): kolbox's Modal, see `ModalDialogKolbox`;
  *   `folio` (Folio migration batch B): Folio's dialog, `title`, `width` (720), `children`, see `ModalDialogFolio`
- * @param {string}   [icon]       float: the header's glyph
- * @param {Function} [onMinimise] float: the − control
  * @param {boolean}  [blocking=true]
  * @param {Element}  [container]  the portal target instead of `<body>` (float-operational W2, 2026-11-04): the layer turns
  *   `absolute` and fills it — a specimen box (`position: relative`, a height) shows the window open in place. Unset, unchanged.
@@ -563,11 +534,10 @@ export function ModalDialog(props) {
   return <ModalDialogOn {...props} />
 }
 
-function ModalDialogOn({ open, onClose, title, width, variant = 'lift', icon, onMinimise, blocking = true, container, kind, headerEnd, sections, section, onSection, aside, footer, height = 656, movable, sectionsLabel = 'Settings', children }) {
+function ModalDialogOn({ open, onClose, title, width, variant = 'lift', blocking = true, container, kind, headerEnd, sections, section, onSection, aside, footer, height = 656, movable, sectionsLabel = 'Settings', children }) {
   const look = variant === 'settings' ? 'settings' : modalVariant(variant, 'lift')
   const shellRef = useRef(null)
   const mv = useMovable(variant === 'settings' && !container ? movable : undefined, shellRef)
-  const float = look === 'float'
   useEffect(() => {
     if (!open) return undefined
     const onKey = (e) => { if (e.key === 'Escape' && !document.querySelector('.kol-popover-float, [data-state="open"].kol-dd-trigger')) onClose() }
@@ -640,10 +610,8 @@ function ModalDialogOn({ open, onClose, title, width, variant = 'lift', icon, on
         /* THE OVERLAY PANEL (MetricRebuild, 2026-10-31 — user: the filter dialog read as "a borderless box floating
          * mid-page"): it painted the page's own surface behind an fg-08 hairline, so on a dark page it was the page.
          * `.kol-overlay-panel` is the lift every KOL overlay wears (oq-04, no border — the scrim is the edge). */
-        className={float ? `pointer-events-auto gap-[18px] p-6 ${container ? 'max-h-[85%]' : 'max-h-[85vh]'} overflow-auto` : `${container ? 'max-h-[85%]' : 'max-h-[85vh]'}${blocking ? '' : ' pointer-events-auto'}`}
-        /* the float window's width is the token (P8: *"why doesnt it use width?"*); `width` (px) still overrides */
-        style={{ width: `min(${width != null ? `${width}px` : float ? 'var(--kol-float-window-w)' : '560px'}, calc(${container ? '100%' : '100vw'} - 32px))` }}
-        header={float && title && <Header variant="modal" icon={icon} title={title} onMinimise={onMinimise} onClose={onClose} />}
+        className={`${container ? 'max-h-[85%]' : 'max-h-[85vh]'}${blocking ? '' : ' pointer-events-auto'}`}
+        style={{ width: `min(${width != null ? `${width}px` : '560px'}, calc(${container ? '100%' : '100vw'} - 32px))` }}
       >
         {children}
       </ModalShell>

@@ -1,12 +1,11 @@
 import { useState } from 'react'
-import { Card, RankedList, TaskCard } from '@kolkrabbi/kol-dashboards'
+import { Card, RankedList } from '@kolkrabbi/kol-dashboards'
 import { MenuMore } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-/* the three head forms: one title, a tab row, a tab that opens a menu · float: the float sheet — a group card with its
- * rows and add row, and the same card folded */
-export const variants = ['title', 'tabs', 'menu', 'float']
+/* the three head forms: one title, a tab row, a tab that opens a menu */
+export const variants = ['title', 'tabs', 'menu']
 
 // Inline fixture — open tasks by project and by owner.
 const ROWS = {
@@ -20,19 +19,6 @@ const more = <MenuMore label="Sort" minWidth={200} items={[{ heading: 'Sort by' 
 
 export default function CardPreview({ variant = 'title' }) {
   const [tab, setTab] = useState(variant === 'menu' ? 'week' : 'project')
-  const [folded, setFolded] = useState(false)
-  const [done, setDone] = useState(false)
-  if (variant === 'float') {
-    return (
-      <div className="w-full max-w-[640px] flex flex-col gap-4">
-        <Card variant="float" title="Briefs" count="1 open" controls={more} collapsedV={folded} onCollapseV={() => setFolded((f) => !f)} addLabel="New brief" onAdd={() => {}}>
-          <TaskCard size="sm" title="Design the Tasks tab (Briefs / Todos / Other)" date="2026-07-01" done={done} onToggle={setDone} />
-          <TaskCard size="sm" title="Rename a card" chip="S" done={false} onToggle={() => {}} />
-        </Card>
-        <Card variant="float" title="Profiles" collapsedV onCollapseV={() => {}} />
-      </div>
-    )
-  }
   const tabs = variant === 'tabs'
     ? [{ key: 'project', label: 'Projects' }, { key: 'owner', label: 'Owners' }]
     : [{ key: 'project', label: 'Projects' }, { key: 'done', label: 'Done', options: [{ key: 'week', label: 'This week' }, { key: 'month', label: 'This month' }] }]

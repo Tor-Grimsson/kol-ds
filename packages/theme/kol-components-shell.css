@@ -45,7 +45,6 @@
   --kol-shell-page-pad: var(--kol-pad-section-x, clamp(20px, 5vw, 48px));
 }
 
-
 /* ── PageShell ──────────────────────────────────────────────────────────── */
 
 /* THE GEOMETRY IS A CLASS (two-page-scaffolds-one-job, 2026-09-03). It was an
@@ -332,7 +331,6 @@
 /* its current row takes the ink and its dot, NO fill — hover is the only fill in a list (plan-2026-11-12 W11.1) */
 .kol-float-chrome.kol-rail-flyout .kol-btn.kol-btn-float[aria-current="page"]:not(.kol-dd-trigger):not(:hover):not(:focus-visible) { background: transparent; }
 /* the float Slider's track fills a dock's column */
-.kol-progress-dock .kol-slider-float { width: 100%; }
 
 /* ── StudioDetail — the preview's hover veil (kol-shell 0.78.0, 2026-10-24): "Click to expand" over the image on hover
    only; the overlay itself is opacity 0 inline, so a touch device never sees it until a tap opens the full view ── */

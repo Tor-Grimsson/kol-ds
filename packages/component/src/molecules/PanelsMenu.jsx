@@ -17,7 +17,7 @@ import ModalHeader from './ModalHeader.jsx'
 export default function PanelsMenu({ title = 'Workspace panels', panels = [], onAction, className = '' }) {
   return (
     <div className={`flex w-full max-w-md flex-col gap-3 rounded-[var(--kol-float-menu-r)] bg-surface-secondary p-4 ${className}`.trim()}>
-      <ModalHeader variant="float" title={title} />
+      <ModalHeader title={title} />
       <ul className="flex flex-col gap-2">
         {panels.map((p) => (
           <li key={p.id ?? p.name} className="flex items-center gap-4 rounded-[var(--kol-float-list-r)] bg-[var(--kol-float-well)] py-2 pl-4 pr-2">
@@ -26,7 +26,7 @@ export default function PanelsMenu({ title = 'Workspace panels', panels = [], on
               {p.meta && <span className="kol-float-label truncate text-fg-64">{p.meta}</span>}
             </span>
             {p.state && <span className="kol-float-label shrink-0 text-fg-64">{p.state}</span>}
-            <Button variant="float" size="md" tone={p.primary ? 'inverted' : 'secondary'} className="shrink-0 min-w-20" onClick={() => { p.onAction?.(p); onAction?.(p) }}>{p.action}</Button>
+            <Button size="md" tone={p.primary ? 'inverted' : 'secondary'} className="shrink-0 min-w-20" onClick={() => { p.onAction?.(p); onAction?.(p) }}>{p.action}</Button>
           </li>
         ))}
       </ul>

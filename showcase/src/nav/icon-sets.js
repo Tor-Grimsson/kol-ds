@@ -43,7 +43,8 @@ export const ICON_SETS = {
 
 /* The gallery's own group order and display names — folder slugs are the data,
  * these are what a reader sees on the filter chips. */
-const ORDER = ['direction', 'actions', 'navigation', 'status', 'layout', 'files', 'charts', 'flow', 'design', 'shapes',
+/* interface: the nine frames of the iconset file's Interface page, in page order (W16, 2026-11-28) */
+const ORDER = ['arrows', 'pages', 'square', 'circle', 'lines', 'dots', 'triangle', 'nodes', 'objects', 'direction', 'actions', 'navigation', 'status', 'layout', 'files', 'charts', 'flow', 'design', 'shapes',
   'typography', 'media', 'devices', 'code', 'people', 'games', 'communication', 'commerce', 'places', 'planning']
 const LABELS = {}
 export const label = (f) => LABELS[f] ?? f.replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase())

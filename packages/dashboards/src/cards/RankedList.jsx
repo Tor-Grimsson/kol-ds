@@ -7,9 +7,7 @@
  *
  * Phone (plausible.io's, kol-website metric 2026-11-03): labels 14 under md, 12 from md; rows 36 apart under md; a
  * long label wraps to two lines instead of cutting.
- *
- * `variant="float"` (float-everything W7, 2026-11-04): the rows in Inter — labels body 14, the head in label, values in
- * mono timecode — the share bar at the 8 list round, lifted to fg-16 on hover (W0.7). The anatomy is the same. */
+ */
 import { Button, useMediaQuery } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
@@ -23,13 +21,12 @@ const fmtNum = (n) => {
   return `${Math.round(n * 100) / 100}`
 }
 
-export default function RankedList({ rows, total, column, valueLabel = 'Visitors', onPick, loading, empty = 'No data yet', limit = 9, format = fmtNum, variant }) {
+export default function RankedList({ rows, total, column, valueLabel = 'Visitors', onPick, loading, empty = 'No data yet', limit = 9, format = fmtNum }) {
   const shown = (rows || []).slice(0, limit)
   const max = Math.max(1, ...shown.map((r) => r.value))
   const md = useMediaQuery('(min-width: 768px)')
-  const float = variant === 'float'
-  const type = float ? 'kol-float-body' : md ? 'kol-helper-12' : 'kol-helper-14'
-  const head = float ? 'kol-float-label text-fg-64' : 'kol-helper-12 text-fg-48'
+  const type = md ? 'kol-helper-12' : 'kol-helper-14'
+  const head = 'kol-helper-12 text-fg-48'
   return (
     <div className="flex flex-col flex-1 pt-4 min-h-0">
       <div className={`flex items-center justify-between ${head} pb-2`}>
@@ -43,7 +40,7 @@ export default function RankedList({ rows, total, column, valueLabel = 'Visitors
       ) : (
         <div className="flex flex-col gap-1 md:gap-[var(--kol-gap-wall-list)]">
           {shown.map((r) => (
-            <Row key={r.key ?? r.label} r={r} max={max} total={total} type={type} float={float} format={format} onPick={onPick && !r.disabled ? () => onPick(r) : null} />
+            <Row key={r.key ?? r.label} r={r} max={max} total={total} type={type} format={format} onPick={onPick && !r.disabled ? () => onPick(r) : null} />
           ))}
         </div>
       )}
@@ -51,7 +48,7 @@ export default function RankedList({ rows, total, column, valueLabel = 'Visitors
   )
 }
 
-function Row({ r, max, total, type, float, format, onPick }) {
+function Row({ r, max, total, type, format, onPick }) {
   const pct = total ? Math.round((r.value / total) * 1000) / 10 : null
   return (
     <div className="group grid items-center gap-4" style={{ gridTemplateColumns: 'minmax(0, 1fr) auto' }}>
@@ -59,10 +56,10 @@ function Row({ r, max, total, type, float, format, onPick }) {
         variant="bare"
         disabled={!onPick}
         onClick={onPick || undefined}
-        className={`relative min-h-8 min-w-0 text-left ${onPick ? 'cursor-pointer' : 'cursor-default'}${float ? ' focus-visible:outline-none focus-visible:shadow-[var(--kol-float-focus)] rounded-[var(--kol-float-list-r)]' : ''}`}
+        className={`relative min-h-8 min-w-0 text-left ${onPick ? 'cursor-pointer' : 'cursor-default'}`}
       >
         <span
-          className={`absolute inset-y-0 left-0 transition-colors ${float ? 'rounded-[var(--kol-float-list-r)] bg-fg-08 group-hover:bg-fg-16' : 'rounded bg-fg-08 group-hover:bg-fg-12'}`}
+          className={`absolute inset-y-0 left-0 transition-colors rounded bg-fg-08 group-hover:bg-fg-12`}
           style={{ width: `${Math.max(1.5, (r.value / max) * 100)}%` }}
         />
         <span className={`relative flex items-center gap-2 min-h-8 py-1.5 px-2 ${type} text-fg-88 min-w-0`}>
@@ -70,7 +67,7 @@ function Row({ r, max, total, type, float, format, onPick }) {
           <span className="min-w-0 [overflow-wrap:anywhere] line-clamp-2">{r.label}</span>
         </span>
       </Button>
-      <span className={`flex items-center gap-1.5 ${float ? 'kol-float-timecode' : 'kol-helper-12'} text-fg-96 tabular-nums justify-end`} style={{ minWidth: '7ch' }}>
+      <span className={`flex items-center gap-1.5 kol-helper-12 text-fg-96 tabular-nums justify-end`} style={{ minWidth: '7ch' }}>
         {pct != null && <span className="text-fg-56 pr-2 opacity-0 group-hover:opacity-100 transition-opacity">{pct}%</span>}
         {r.display ?? format(r.value)}
         {r.prev !== undefined && <Trend now={r.value} then={r.prev} />}

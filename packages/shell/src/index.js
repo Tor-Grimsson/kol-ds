@@ -22,7 +22,7 @@ export { default as Timecode } from './Timecode.jsx'
 // workspace's chrome on the float tokens, every boxed part on its `surface`. Composed from kol-component's float controls.
 export { default as ToolRail, ToolRailSlot } from './ToolRail.jsx'
 export { default as PropertyRail } from './PropertyRail.jsx'
-export { RailFloat, RailHeader, FloatModule, FloatModuleHeader } from '@kolkrabbi/kol-component' // the float Rail shell and its header live in kol-component (NavRail float draws on it)
+export { RailFloat, RailHeader, FloatModule } from '@kolkrabbi/kol-component' // the float Rail shell and its header live in kol-component (NavRail float draws on it)
 export { default as DocumentCapsule } from './DocumentCapsule.jsx'
 export { default as GlobalActions } from './GlobalActions.jsx'
 export { ZoomReadout, SceneBreadcrumb, CanvasHint, SelectionMeasure } from './CanvasReadouts.jsx'
@@ -37,8 +37,6 @@ export { default as MenuBar } from './MenuBar.jsx'
 export { default as RailFlyout } from './RailFlyout.jsx'
 export { default as RailDisplayControls } from './RailDisplayControls.jsx'
 export { AccountFooter, StatusStrip, Breadcrumb, FooterStrip, PeriodNav, DataStatus } from './WorkspaceStrips.jsx'
-// the float page frame, assembled from the chrome above (plan-2026-11-04-float-views W1.1)
-export { default as FloatLayout } from './FloatLayout.jsx'
 export { default as PhoneNav, PHONE_NAV_VARIANTS } from './PhoneNav.jsx'
 export { default as TransportPill } from './TransportPill.jsx'
 export { default as PageShell, PageBleed } from './PageShell.jsx'

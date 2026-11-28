@@ -11,11 +11,11 @@ export const ICON_CATEGORIES = {
   /* editor (2026-11-22): two groups, design and typography, each its own page */
   'kol-icon-set-editor': [],
   'kol-icon-set-signal': [
-    { slug: 'waves', name: 'Waves', groups: ['wave', 'curve', 'ramp', 'shaper', 'filter'] },
-    { slug: 'patterns', name: 'Patterns', groups: ['dither', 'pattern', 'ascii', 'line', 'radial'] },
-    { slug: 'color-gradient', name: 'Color & gradient', groups: ['generator', 'color', 'gradient'] },
+    { slug: 'waves', name: 'Waves', groups: ['wave'] },
+    { slug: 'patterns', name: 'Patterns', groups: ['dither', 'ascii', 'line', 'radial'] },
+    { slug: 'color-gradient', name: 'Color & gradient', groups: ['generator', 'color'] },
     { slug: 'control', name: 'Control', groups: ['logic', 'sequence', 'transport', 'cable'] },
-    { slug: 'geometry', name: 'Geometry', groups: ['shape', 'cap'] },
+    { slug: 'geometry', name: 'Geometry', groups: ['shape'] },
   ],
   /* identity (kol-icons 0.49.0): two groups, each its own page — no category layer over two rows */
   'kol-icon-set-identity': [],

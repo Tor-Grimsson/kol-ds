@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { LabeledControl, ToggleSwitch } from '@kolkrabbi/kol-component'
 
-/* float (float-everything W2 row 21): the 32 × 20 track, one size */
-export const variants = ['bare', 'primary', 'outline', 'float', 'kolbox', 'folio']
+export const variants = ['bare', 'primary', 'outline', 'kolbox', 'folio']
 export const sizes = ['md', 'xs', 'sm', 'lg']
 
 export default function ToggleSwitchPreview({ variant = 'bare', size = 'md' }) {
@@ -24,8 +23,8 @@ export default function ToggleSwitchPreview({ variant = 'bare', size = 'md' }) {
   return (
     <>
       {/* the switch is bare; its words are a LabeledControl (`label` deprecated 2026-11-12) */}
-      <LabeledControl variant={variant === 'float' ? 'float' : undefined} horizontal label="On" labelWidth="fit-content"><ToggleSwitch checked={on} onChange={setOn} variant={variant} size={size} aria-label="On" /></LabeledControl>
-      <LabeledControl variant={variant === 'float' ? 'float' : undefined} horizontal label="Off" labelWidth="fit-content"><ToggleSwitch checked={off} onChange={setOff} variant={variant} size={size} aria-label="Off" /></LabeledControl>
+      <LabeledControl horizontal label="On" labelWidth="fit-content"><ToggleSwitch checked={on} onChange={setOn} variant={variant} size={size} aria-label="On" /></LabeledControl>
+      <LabeledControl horizontal label="Off" labelWidth="fit-content"><ToggleSwitch checked={off} onChange={setOff} variant={variant} size={size} aria-label="Off" /></LabeledControl>
     </>
   )
 }

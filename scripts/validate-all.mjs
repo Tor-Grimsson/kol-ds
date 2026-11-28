@@ -58,7 +58,6 @@ const GATES = [
   ['control-type', 'validate-control-type.mjs'],
   ['views', 'validate-views.mjs'],
   ['helper-text', 'validate-helper-text.mjs'],
-  ['float', 'validate-float.mjs'],
 ]
 
 /* the frontmatter gate is the sync script in --check mode */

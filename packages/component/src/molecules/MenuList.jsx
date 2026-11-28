@@ -8,7 +8,7 @@ import { Tooltip } from '../utilities/Popover.jsx'
  * MenuList — THE rows of every menu (plan-2026-11-07-menu-system W1.1). `Menu`, `Dropdown` and `ContextMenu` (through
  * `Menu`) render it inside their PopoverPanel; nothing else maps rows. It is the list only — no panel, no trigger.
  *
- *   <MenuList variant="float" search={{ placeholder: 'Find' }} items={[
+ *   <MenuList search={{ placeholder: 'Find' }} items={[
  *     { heading: 'Graph interval' },                         // a MenuLabel
  *     { label: 'Days', current: true, indicator: 'dot', onClick },
  *     { divider: true },                                     // a MenuDivider
@@ -21,13 +21,9 @@ import { Tooltip } from '../utilities/Popover.jsx'
  *             · `size` · `height` · `shortcut` · `prefix` · `onPointerEnter` / `onPointerLeave` (Dropdown's rows do).
  *   search    `{ placeholder, empty }` — a search field above the rows that filters them by label
  *   children  sit above the rows (under the search)
- *   variant   'float' the float list's rows and flyouts · 'sheet' the More sheet's (the same rows)
  *   dividerClassName  the rule's class, whole (default `kol-menu-rule` — the panel's edge-to-edge rule)
  *   headingClassName  the heading's class, whole (default the MenuLabel's)
  */
-
-/* `variant="float"` the list (8) · `sheet` the More sheet (20) on it */
-export const panelClass = (variant, sheet) => (variant === 'float' ? `kol-menu-panel--float${sheet ? ' kol-menu-panel--sheet' : ''}` : '')
 
 export const MenuLabel = ({ className = 'kol-menu-label kol-helper-12', children }) => <div className={className}>{children}</div>
 
@@ -36,8 +32,7 @@ const glyph = (icon, size) => (typeof icon === 'string' ? <IconLoader name={icon
  * `kbd` a key cap, `trailing` an icon name for an action (download) */
 const indicatorOf = (it) => it.indicator ?? (it.checked ? 'check' : undefined)
 
-export function MenuList({ items = [], search, variant, dividerClassName = 'kol-menu-rule', headingClassName, children }) {
-  const float = variant === 'float' || variant === 'sheet'
+export function MenuList({ items = [], search, dividerClassName = 'kol-menu-rule', headingClassName, children }) {
   const [q, setQ] = useState('')
   let rows = items
   if (search) {
@@ -47,7 +42,7 @@ export function MenuList({ items = [], search, variant, dividerClassName = 'kol-
   }
   return (
     <>
-      {search && <div className="pb-1"><SearchInput variant={float ? 'float' : 'outline'} size="sm" value={q} onChange={(e) => setQ(e.target?.value ?? e)} onClear={() => setQ('')} placeholder={search.placeholder || 'Search'} /></div>}
+      {search && <div className="pb-1"><SearchInput variant="outline" size="sm" value={q} onChange={(e) => setQ(e.target?.value ?? e)} onClear={() => setQ('')} placeholder={search.placeholder || 'Search'} /></div>}
       {children}
       {rows.map((it, i) => {
         if (it.divider) return <MenuDivider key={it.key ?? `d${i}`} className={dividerClassName} />
@@ -55,9 +50,8 @@ export function MenuList({ items = [], search, variant, dividerClassName = 'kol-
         const icon = it.icon && <span className="text-oq-88 inline-flex">{glyph(it.icon, 16)}</span>
         const cls = it.rowClass ?? `kol-menu-row kol-helper-12${it.current ? ' kol-menu-row--current' : ''}${it.tone === 'danger' ? ' kol-menu-row--danger' : ''}`
         const row = it.items?.length && !it.disabled ? (
-          /* a float flyout is the same list, 8 off the row (row 55) */
-          <MenuFlyout flyout iconLeft={icon} label={it.label} rowClass={cls} panelClassName={`kol-menu-panel ${float ? 'kol-menu-panel--float' : ''} min-w-[200px]`.replace(/\s+/g, ' ')} panelStyle={{ marginLeft: float ? 8 : 4 }}>
-            <MenuList items={it.items} variant={variant} dividerClassName={dividerClassName} headingClassName={headingClassName} />
+          <MenuFlyout flyout iconLeft={icon} label={it.label} rowClass={cls} panelClassName="kol-menu-panel min-w-[200px]" panelStyle={{ marginLeft: 4 }}>
+            <MenuList items={it.items} dividerClassName={dividerClassName} headingClassName={headingClassName} />
           </MenuFlyout>
         ) : (
           <MenuRow href={it.href} disabled={it.disabled} rowClass={cls} onClick={it.onClick} iconLeft={icon} prefix={it.prefix}

@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-shell
 
+## 0.132.0 — 2026-11-27
+
+- **BREAKING: float is out** (ARCHITECTURE §8, 2026-11-27, no aliases). `FloatLayout` is gone, and the `FloatModuleHeader` re-export with it. The float chrome parts drop the `variant="float"` they passed to their controls and render on the default controls; `FloatActionMenu` loses its float look (`variant`, `surface`, `title`). `PropertyRail`, `AppFloatNav`, `FloatActionMenu` and `HubHome` stay.
+
 ## 0.131.0 — 2026-11-13
 
 Needs kol-component ≥0.378.0 (plan-2026-11-12-one-header W10.1 · W11):

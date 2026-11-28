@@ -167,9 +167,11 @@ function About() {
   )
 }
 
-export default function WindowSettings({ onClose, view = 'editor', tab: first = 'settings' }) {
+/* hubRows: the shell's own window (app/SettingsHost) opens only when no chrome answered, so no editor providers are
+   around it; it always draws the hub's rows, the keymap still the screen's (the narrow gate over #/editor, 2026-11-27) */
+export default function WindowSettings({ onClose, view = 'editor', tab: first = 'settings', hubRows = false }) {
   const [tab, setTab] = useState(first)
-  const editor = view === 'editor'
+  const editor = view === 'editor' && !hubRows
   return (
     <ModalDialog variant="kolbox"
       open

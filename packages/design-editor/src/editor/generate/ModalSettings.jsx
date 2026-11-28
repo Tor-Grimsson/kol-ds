@@ -12,8 +12,8 @@ import { useToolUi, openTool, setUi, getTool, setTool } from './store'
  * variant="settings"` (plan-2026-11-05-float-editor W7; his frame 12:2282, his mock 879P1yBsBPqpdGI5a5v2Y5 143:35343). The
  * window is the spec's data (`./windows.js`): the section list switches the body, each control bound to the engine's params
  * (fxr's `src/generate`, W7.6). ONLY BASE FLOAT PARTS (plan-2026-11-12-one-header W6.1, P8 · P9): every row is a
- * `LabeledControl variant="float"` (label above) around the base itself — `Slider variant="float" readout="input"` (its
- * value an Input pill), `Dropdown variant="float"`, `Input variant="float"`, `TabsRow variant="float"`; a toggle row is
+ * `LabeledControl` (label above) around the base itself — `Slider readout="input"` (its
+ * value an Input pill), `Dropdown`, `Input`, `TabsRow`; a toggle row is
  * `horizontal` around a bare float `ToggleSwitch`; every group a `LabeledControlSection`; the footer's buttons a
  * `ButtonGroup` of float Buttons. Its state is the tool's one state (`./store`), shared with the Rail form. Apply puts a
  * live `generate` / `repeat` layer on the canvas (or updates the one it drew); Expand bakes it (fxr's flattenGenerate ·
@@ -32,20 +32,20 @@ export function Control({ x, t }) {
   const fmt = x.format ?? String
   switch (x.type) {
     /* his mock's slider row: the value pill 26 tall (the sm height scoped to it), the run bright */
-    case 'slider': return <Slider variant="float" readout="input" value={Number(value)} onChange={set} min={x.min} max={x.max} step={x.step} formatValue={x.format} disabled={disabled} aria-label={aria} className="w-full [--kol-float-h-sm:26px] [--kol-slider-float-run:var(--kol-fg-96)] [&_.kol-control]:!px-2" />
+    case 'slider': return <Slider readout="input" value={Number(value)} onChange={set} min={x.min} max={x.max} step={x.step} formatValue={x.format} disabled={disabled} aria-label={aria} className="w-full [--kol-float-h-sm:26px] [--kol-slider-float-run:var(--kol-fg-96)] [&_.kol-control]:!px-2" />
     case 'range': return (
       <Slider variant="dual" value={value[0]} value2={value[1]} min={x.min} max={x.max} step={x.step} disabled={disabled} aria-label={aria} label1={fmt(value[0])} label2={fmt(value[1])}
         onChange={(v) => set([Math.min(v, value[1]), value[1]])} onChange2={(v) => set([value[0], Math.max(v, value[0])])} />
     )
-    case 'segmented': return <TabsRow variant="float" size="xs" tabs={x.options} value={value} onChange={set} ariaLabel={aria} className="w-full [&>*]:flex-1" />
-    case 'select': return <Dropdown variant="float" size="sm" value={value} onChange={set} options={x.options} ariaLabel={aria} className={FILL} />
-    case 'toggle': return <ToggleSwitch variant="float" checked={!!value} onChange={set} disabled={disabled} aria-label={aria} />
+    case 'segmented': return <TabsRow size="xs" tabs={x.options} value={value} onChange={set} ariaLabel={aria} className="w-full [&>*]:flex-1" />
+    case 'select': return <Dropdown size="sm" value={value} onChange={set} options={x.options} ariaLabel={aria} className={FILL} />
+    case 'toggle': return <ToggleSwitch checked={!!value} onChange={set} disabled={disabled} aria-label={aria} />
     case 'point': return <SettingsPoint value={value} onChange={set} min={x.min} max={x.max} disabled={disabled} aria-label={aria} />
     case 'text':
-    case 'color': return <Input variant="float" size="sm" value={value ?? ''} onChange={(e) => set(e.target.value)} disabled={disabled} aria-label={aria} width="100%" />
+    case 'color': return <Input size="sm" value={value ?? ''} onChange={(e) => set(e.target.value)} disabled={disabled} aria-label={aria} width="100%" />
     case 'lights': return <SettingsLights value={value} onChange={set} disabled={disabled} />
-    case 'picker': return <Dropdown variant="float" size="sm" value={value ?? ''} onChange={set} options={[{ value: '', label: 'None' }, ...t.layersFor(x)]} ariaLabel={aria} className={FILL} />
-    case 'button': return <Button variant="float" tone="secondary" size="sm" disabled={disabled} onClick={() => t.run(x.act)} className="w-full">{x.name}</Button>
+    case 'picker': return <Dropdown size="sm" value={value ?? ''} onChange={set} options={[{ value: '', label: 'None' }, ...t.layersFor(x)]} ariaLabel={aria} className={FILL} />
+    case 'button': return <Button tone="secondary" size="sm" disabled={disabled} onClick={() => t.run(x.act)} className="w-full">{x.name}</Button>
     default: return null
   }
 }
@@ -130,11 +130,11 @@ export default function ModalSettings({ id, open, onClose }) {
         <div className="flex items-center gap-2">
           {expandCtl && (
             <Tooltip label="Expand to editable paths">
-              <Button variant="float" tone="ghost" size="sm" disabled={!t.canApply} data-control="Expand" onClick={() => { t.expand(); onClose() }}>Expand</Button>
+              <Button tone="ghost" size="sm" disabled={!t.canApply} data-control="Expand" onClick={() => { t.expand(); onClose() }}>Expand</Button>
             </Tooltip>
           )}
-          {styleCtl && <LabeledControl variant="float" horizontal label="Style" labelWidth="fit-content" className="gap-2"><div className="w-[140px]" data-control="Style"><Dropdown variant="float" size="sm" value={t.valueOf(styleCtl)} onChange={(v) => { t.set(styleCtl)(v); setSection('style') }} options={familyStyles(params)} ariaLabel="Style" className={FILL} /></div></LabeledControl>}
-          {t.presets && <LabeledControl variant="float" horizontal label="Preset" labelWidth="fit-content" className="gap-2"><div className="w-[140px]" data-control="Preset"><Dropdown variant="float" size="sm" value={params.genPreset ?? 'custom'} onChange={t.setPreset} options={t.presets} ariaLabel="Preset" className={FILL} /></div></LabeledControl>}
+          {styleCtl && <LabeledControl horizontal label="Style" labelWidth="fit-content" className="gap-2"><div className="w-[140px]" data-control="Style"><Dropdown size="sm" value={t.valueOf(styleCtl)} onChange={(v) => { t.set(styleCtl)(v); setSection('style') }} options={familyStyles(params)} ariaLabel="Style" className={FILL} /></div></LabeledControl>}
+          {t.presets && <LabeledControl horizontal label="Preset" labelWidth="fit-content" className="gap-2"><div className="w-[140px]" data-control="Preset"><Dropdown size="sm" value={params.genPreset ?? 'custom'} onChange={t.setPreset} options={t.presets} ariaLabel="Preset" className={FILL} /></div></LabeledControl>}
         </div>
       )}
       sections={sections.map((s) => ({ key: s.key, label: s.label, state: s.state?.(params) }))}
@@ -150,14 +150,14 @@ export default function ModalSettings({ id, open, onClose }) {
       footer={(
         <>
           {/* his mock (W8.1): the label 12 off the small (bare) switch; Reset and Cancel on the grey tone; one centre line */}
-          <LabeledControl variant="float" horizontal label="Live preview" labelWidth="fit-content" className="gap-3 mr-[36px]">
+          <LabeledControl horizontal label="Live preview" labelWidth="fit-content" className="gap-3 mr-[36px]">
             <ToggleSwitch checked={t.live} onChange={t.setLive} aria-label="Live preview" className="flex gap-0" />
           </LabeledControl>
-          <Button variant="float" tone="grey" size="sm" onClick={t.reset}>Reset</Button>
-          <Button variant="float" tone="grey" size="sm" onClick={t.randomise} data-control="Randomise">Randomise</Button>
+          <Button tone="grey" size="sm" onClick={t.reset}>Reset</Button>
+          <Button tone="grey" size="sm" onClick={t.randomise} data-control="Randomise">Randomise</Button>
           <ButtonGroup align="right" className="flex-1">
-            <Button variant="float" tone="grey" size="sm" onClick={onClose}>Cancel</Button>
-            <Button variant="float" tone="inverted" size="sm" onClick={() => { t.apply(); onClose() }} disabled={!t.canApply}>Apply</Button>
+            <Button tone="grey" size="sm" onClick={onClose}>Cancel</Button>
+            <Button size="sm" onClick={() => { t.apply(); onClose() }} disabled={!t.canApply}>Apply</Button>
           </ButtonGroup>
         </>
       )}>

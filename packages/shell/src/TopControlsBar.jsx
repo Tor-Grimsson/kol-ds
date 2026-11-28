@@ -24,12 +24,12 @@ export function PanelsRestore({ label = 'Panels', children, items, surface = 'so
   return (
     <>
       <span ref={popover.refs.setReference} {...popover.getReferenceProps()} className="inline-flex">
-        <Button variant="float" size="lg" iconRight="chevron-down" aria-haspopup="menu" aria-expanded={open} className={`${floatSurfaceClass(surface)} ${className}`.trim()}>{label}</Button>
+        <Button size="lg" iconRight="chevron-down" aria-haspopup="menu" aria-expanded={open} className={`${floatSurfaceClass(surface)} ${className}`.trim()}>{label}</Button>
       </span>
       <PopoverPanel popover={popover} panel={false} focus={false} className={card} style={{ minWidth: 220, maxWidth: 'calc(100vw - 24px)' }}>
         {children ?? (
           <MenuFloat beside cardClass={card} onLeaf={() => setOpen(false)} title={label}>
-            <MenuFloatRows variant="float" actions={items ?? []} onPick={() => setOpen(false)} />
+            <MenuFloatRows actions={items ?? []} onPick={() => setOpen(false)} />
           </MenuFloat>
         )}
       </PopoverPanel>
@@ -64,8 +64,8 @@ export default function TopControlsBar({ document, tabs, tab, onTab, onSearch, p
       <div className="flex-1 flex items-center justify-center gap-4 min-w-0">
         {center ?? (
           <>
-            {tabs?.length > 0 && <TabsRow variant="float" tabs={tabs} value={tab} onChange={onTab} className={`rounded-full p-1.5 ${floatSurfaceClass(surface)}`} />}
-            {onSearch && <Button variant="float" tone="ghost" size="lg" iconOnly="search" aria-label="Search" onClick={onSearch} className={floatSurfaceClass(surface)} />}
+            {tabs?.length > 0 && <TabsRow tabs={tabs} value={tab} onChange={onTab} className={`rounded-full p-1.5 ${floatSurfaceClass(surface)}`} />}
+            {onSearch && <Button tone="ghost" size="lg" iconOnly="search" aria-label="Search" onClick={onSearch} className={floatSurfaceClass(surface)} />}
           </>
         )}
       </div>
@@ -73,8 +73,8 @@ export default function TopControlsBar({ document, tabs, tab, onTab, onSearch, p
         {end ?? (
           <>
             {panels && <PanelsRestore {...panels} surface={surface} />}
-            {action && <Button variant="float" tone="inverted" size="lg" iconLeft={action.icon ?? 'plus'} onClick={action.onPress}>{action.label}</Button>}
-            {menu?.length > 0 && <FloatActionMenu actions={menu} icon="plus" variant="float" surface={surface} motion={motion} />}
+            {action && <Button size="lg" iconLeft={action.icon ?? 'plus'} onClick={action.onPress}>{action.label}</Button>}
+            {menu?.length > 0 && <FloatActionMenu actions={menu} icon="plus" surface={surface} motion={motion} />}
           </>
         )}
       </div>

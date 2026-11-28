@@ -3,7 +3,7 @@ import { LabeledControl, WorkspaceSwitcher } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-export const variants = ['float', 'default']
+export const variants = ['default']
 
 const WORKSPACES = [
   { value: 'personal', label: 'Personal / Kolkrabbi' },
@@ -11,11 +11,11 @@ const WORKSPACES = [
   { value: 'client', label: 'Studio / Olina' },
 ]
 
-export default function WorkspaceSwitcherPreview({ variant = 'float' }) {
+export default function WorkspaceSwitcherPreview() {
   const [ws, setWs] = useState('personal')
   return (
-    <LabeledControl label="Workspace" variant={variant === 'float' ? 'float' : undefined} className="w-max">
-      <WorkspaceSwitcher variant={variant === 'float' ? 'float' : undefined} workspaces={WORKSPACES} value={ws} onChange={setWs} />
+    <LabeledControl label="Workspace" className="w-max">
+      <WorkspaceSwitcher workspaces={WORKSPACES} value={ws} onChange={setWs} />
     </LabeledControl>
   )
 }

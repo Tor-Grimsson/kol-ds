@@ -1,0 +1,8 @@
+/* Carried from apps/media/src/index.css (moved in 2026-11-27): the app's one rule the showcase lacked. */
+
+/* The count line: the split is the point — what you are LOOKING AT reads bright, the whole-bucket
+   tail after it stays quiet (user 2026-08-28). Lifting both flattened them into one grey. Scoped to
+   the browse page's own <p> so the crumb row above is untouched. The DS declined this one, by
+   kol-r2b2's own filing — a consumer ruling on a DS-rendered <p>. */
+.media-browse p.kol-mono-12 { color: var(--kol-fg-80); }
+.media-browse p.kol-mono-12 .text-fg-32 { color: var(--kol-fg-32); }

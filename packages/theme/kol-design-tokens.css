@@ -205,26 +205,18 @@
   --kol-float-list-r: 8px;
   --kol-float-window-r: 28px;
   --kol-float-inset: 6px;
-  --kol-float-tip-h: 24px;
-  --kol-float-tip-t: 11px;
   /* THE FLOAT SPEC (plan-2026-11-12-float-system W1.2; the law is docs/documentation/04-compositions/25-float-spec.md,
    * `pnpm validate:float` holds the components to it). What was a literal in each component is a token here.
    * chev  the indicator (a dropdown caret, a section's fold) per control size — the layer rows' 12 at sm and md, 16 at lg
    *       (decided for his review, P3) · ic-*  the adjacent glyph per size (glyphLadders.js ADJACENT) */
   --kol-float-chev-sm: 12px;
   --kol-float-chev-md: 12px;
-  --kol-float-chev-lg: 16px;
-  --kol-float-ic-sm: 14px;
-  --kol-float-ic-md: 16px;
-  --kol-float-ic-lg: 18px;
   /* the float Rail widths — 264 and 360, nothing else (his ruling 2026-11-12, P1 LAW: *"264 AND 360"*): 264 the default
    * Rail (NavRail float expanded, PropertyRail, ReadingContents, the inspector slot), 360 the wide Rail (Labs params, the
    * generator Rails). Replaced 272 · 280 · 352 · 384 */
   --kol-float-module-w: 264px;
-  --kol-float-module-w-wide: 360px;
   /* the float window's width (ModalDialog float, the useModal float prompts, QuickLookFrame float; plan-2026-11-12-one-header
    * W6.1, P8: *"why doesnt it use width?"*) — was a literal 562 / 418 in each */
-  --kol-float-window-w: 562px;
   /* the kolbox variant's widths (his ruling 2026-11-18, plan-2026-11-18-kolbox-system 31.1b: kolbox's widths are kept and
    * written as the kolbox variant's; foundations 09-sizes.md): a popover's panel 240 (its color, stroke and effect
    * popovers, beside the 240 rail) and a centred window 480 (a confirm, a prompt, the restore prompt) */
@@ -251,13 +243,10 @@
    * regular rhythm between rows (compact is spacing-2); the collapsed-v module's pill (`--kol-float-fold-h` is its
    * deprecated alias, plan-2026-11-12-one-header W2.1) */
   --kol-float-label-w: 110px;
-  --kol-float-label-gap: 8px;
   --kol-float-module-gap: 18px;
   --kol-float-collapsed-h: 40px;
-  --kol-float-fold-h: var(--kol-float-collapsed-h);
   /* the float list's row (a Dropdown's, a Menu's); its hover and selected fills are set on the list panel, where the
    * fg ladder resolves for the panel's theme (`.kol-menu-panel--float`, kol-components-molecules.css) */
-  --kol-float-list-row: 34px;
   /* THE FLOAT RADII (float-everything W0.1, 2026-11-04, from the exploration's own scale): a bare list 8 · a sheet or
    * panel 20 (the More sheet, inspector, cards) · a window 28 · a control is a pill. menu-r was 26 (round 3). */
   /* THE FLOAT FOCUS RING (W0.2): 2px of the ink, on every float control's :focus-visible. Round 3 had none. */
@@ -333,14 +322,8 @@
     --kol-float-menu-r: 24px;
     --kol-float-list-r: 10px;
     --kol-float-window-r: 32px;
-    --kol-float-tip-h: 28px;
-    --kol-float-tip-t: 12px;
     --kol-float-chev-sm: 14px;
     --kol-float-chev-md: 14px;
-    --kol-float-chev-lg: 16px;
-    --kol-float-ic-sm: 16px;
-    --kol-float-ic-md: 18px;
-    --kol-float-ic-lg: 20px;
     --kol-float-collapsed-h: 48px;
   }
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, ButtonGroup, Dropdown, LabeledControl, LabeledControlSection, SettingsRow, ViewToggle } from '../../float/controls'
+import { Button, ButtonGroup, Dropdown, LabeledControl, LabeledControlSection, SettingsRow, ViewToggle } from '../../controls'
 import { Divider, Tooltip } from '@kolkrabbi/kol-component'
 import AutoControls from '../../params/AutoControls'
 import RollScopesDialog from '../../params/RollScopesDialog'
