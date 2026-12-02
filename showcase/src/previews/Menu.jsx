@@ -49,9 +49,9 @@ const FOLIO_ITEMS = [
 function FolioMenu() {
   const [open, setOpen] = useState(true)
   return (
-    <div data-folio-theme="light" className="flex min-h-[380px] w-full items-start justify-center bg-(--kol-folio-paper) p-6 font-(family-name:--kol-font-family-float) leading-[1.21] text-(--kol-folio-ink)">
+    <div data-reader-theme="light" className="flex min-h-[380px] w-full items-start justify-center bg-(--kol-reader-paper) p-6 font-(family-name:--kol-font-family-float) leading-[1.21] text-(--kol-reader-ink)">
       <span className="relative">
-        <button type="button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)} className="kol-menubar-trigger--folio flex h-[32px] items-center rounded-[4px] px-[14px]">Edit</button>
+        <button type="button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)} className="kol-menubar-trigger flex h-[32px] items-center rounded-[4px] px-[14px]">Edit</button>
         <Menu variant="folio" open={open} onClose={() => setOpen(false)} aria-label="Edit" items={FOLIO_ITEMS} panelClassName="absolute left-0 top-[calc(100%+4px)]" />
       </span>
     </div>

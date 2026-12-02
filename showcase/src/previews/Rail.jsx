@@ -5,27 +5,17 @@ import { Button, Dropdown, IconFrame, Rail, RailActions, RailFoot, RailHeader, R
 export const stage = 'md'
 const LINKS = ['Overview', 'Fleet', 'Journal', 'Contact']
 
-export const variants = ['default', 'kolbox', 'folio']
+export const variants = ['default', 'docked']
 
 export default function RailPreview({ variant = 'default' }) {
-  /* folio (Folio migration batch D): the bare aside, its edge and width the caller's */
-  if (variant === 'folio') return (
-    <div className="flex h-[240px] w-[260px]" style={{ background: 'var(--kol-folio-paper)', color: 'var(--kol-folio-ink)' }}>
-      <Rail variant="folio" aria-label="Library" className="min-h-0 w-full border-r border-[var(--kol-folio-rule)]">
-        <TreeRow variant="folio" label="Studio" count={2} expanded onToggle={() => {}} />
-        <TreeRow variant="folio" href="#" label="A Markdown sampler" active />
-        <TreeRow variant="folio" href="#" label="Laying Plans" />
-      </Rail>
-    </div>
-  )
-  /* kolbox (plan-2026-11-18-kolbox-system W31.2 batch 5) */
-  if (variant === 'kolbox') return (
+  /* docked (kolbox's rail, a plain mode since plan-2026-11-29-one-set-fold W4 run 1): the frame at its edge, and collapsed */
+  if (variant === 'docked') return (
     <div className="flex h-[320px] w-full justify-center gap-6">
-      <Rail variant="kolbox" side="left" aria-label="Rail" header={<RailHeader variant="kolbox" title="Pages" />}>
-        <LabeledControlSection variant="kolbox" label="Layers"><TreeRow variant="kolbox" label="Page 1" active /><TreeRow variant="kolbox" label="Page 2" /></LabeledControlSection>
-        <LabeledControlSection variant="kolbox" label="Styles" />
+      <Rail mode="docked" side="left" aria-label="Rail" header={<RailHeader docked title="Pages" />}>
+        <LabeledControlSection variant="rail" label="Layers"><TreeRow list label="Page 1" active /><TreeRow list label="Page 2" /></LabeledControlSection>
+        <LabeledControlSection variant="rail" label="Styles" />
       </Rail>
-      <Rail variant="kolbox" side="left" aria-label="Collapsed rail" collapsed />
+      <Rail mode="docked" side="left" aria-label="Collapsed rail" collapsed />
     </div>
   )
   const [open, setOpen] = useState(false)

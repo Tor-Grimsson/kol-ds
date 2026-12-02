@@ -16,28 +16,22 @@
  *                     or 'control-sm' (26px — the kol-control-sm row height, so
  *                     a swatch sits flush beside sm input chrome in a paint bar;
  *                     ColorSwatchFieldSizing 2026-08-12). Default 24.
- *   radius          — 'sm' (4px, default) | 'tight' (2px) | 'none' | 'full' (circle).
+ *   radius          — 'sm' (4px) | 'tight' (2px) | 'none' | 'full' (circle).
+ *                     Unset, the theme's (`--kol-swatch-r`, 4px; kolbox 2px).
  *                     Default was 'tight' until 2026-08-12 — flipped to 'sm' per
  *                     the system radius law (containers are 4px everywhere);
  *                     square-corner contexts opt out via 'tight'/'none'.
- *   frame           — boolean (default true). When false, no border drawn —
- *                     used by tightly-packed grid layouts.
+ *   frame           — boolean (default true). The theme's ring inside the chip
+ *                     (`--kol-swatch-frame`; unset none, kolbox a 1px oq-24 line);
+ *                     false, none — used by tightly-packed grid layouts.
  *   variant         — 'default' (border-based chrome) |
  *                     'halo' (macOS-port double box-shadow halo). Halo
- *                     overrides `frame` since it provides its own ring. |
- *                     'folio' (Folio's Swatch, Folio batch C, 2026-11-22, carried
- *                     class for class): always a button, 24 square at radius 4,
- *                     `frame` Folio's hairline round it, `selected` a 2px outline
- *                     of Folio's ink 2 off it; `title` is the native title, `size`
- *                     and `radius` are not read. With no `hex` the caller paints
- *                     it (an accent swatch: `data-folio-accent` and `hex`
- *                     `var(--kol-folio-green)`). Chrome in kol-theme
- *                     `.kol-color-swatch--folio`. |
- *                     'kolbox' (Folio on kolbox, 2026-11-22): SwatchGrid kolbox's
- *                     cell as one chip, always a button: `size` square (24), radius
- *                     2, `frame` its 1px oq-24 ring inside it, `selected` the 2px
- *                     accent ring 1 off the secondary surface (chrome
- *                     `.kol-swatch-grid-cell`); `title` names it in Tooltip kolbox.
+ *                     overrides `frame` since it provides its own ring.
+ *                     'kolbox' and 'folio' are accepted and draw the default:
+ *                     ONE SWATCH, ITS LOOK THE THEME'S (plan-2026-11-29-one-set-fold
+ *                     W2 run 3; their branches are in _tmp/2026-11-29-one-set-fold/).
+ *                     The selected chrome is the theme's too (`--kol-swatch-sel-border`,
+ *                     `-sel-ring`; kolbox the 2px accent ring 1 off the secondary surface).
  *   hoverable       — boolean (default true). When false, no hover border
  *                     state is applied even if `onClick` is set. For static
  *                     chips that just open a popover (e.g. inspector fill /
@@ -66,6 +60,7 @@ const NAMED_PX = {
   'control-sm': 26, // kol-control-sm outer height — paint-bar swatch flush with sm input chrome
 }
 
+/* unset: no class, the theme's `--kol-swatch-r` (kol-theme `.kol-color-swatch`) */
 const RADIUS_CLASSES = {
   none:  'rounded-none',
   tight: 'rounded-[var(--kol-radius-2)]',
@@ -86,7 +81,7 @@ export default function ColorSwatch({
   hex,
   selected = false,
   size = 24,
-  radius = 'sm',
+  radius,
   frame = true,
   variant = 'default',
   hoverable = true,
@@ -97,34 +92,6 @@ export default function ColorSwatch({
   className = '',
   ...rest
 }) {
-  if (variant === 'kolbox') {
-    return (
-      <Tooltip variant="kolbox" asChild label={title}>
-        <button
-          type="button"
-          aria-pressed={selected}
-          onClick={onClick}
-          {...rest}
-          className={`kol-swatch-grid-cell${selected ? ' is-current ring-2 ring-offset-1' : frame ? ' ring-1 ring-inset' : ''} shrink-0 outline-none ${className}`.trim()}
-          style={{ width: size, height: size, background: hex, ...rest.style }}
-        />
-      </Tooltip>
-    )
-  }
-  if (variant === 'folio') {
-    return (
-      <button
-        type="button"
-        aria-pressed={selected}
-        /* title-ok: a port, verbatim (Folio batch C): Folio's swatches name their color in the browser's own tooltip */
-        title={title}
-        onClick={onClick}
-        {...rest}
-        className={`kol-color-swatch--folio size-[24px] rounded-[4px] ${frame ? 'border ' : ''}${selected ? 'is-selected outline outline-2 outline-offset-2' : ''} ${className}`}
-        style={hex ? { background: hex, ...rest.style } : rest.style}
-      />
-    )
-  }
   const interactive = typeof onClick === 'function'
   const resolvedSize = NAMED_PX[size] ?? size
   const isNamed = typeof resolvedSize === 'string'
@@ -132,7 +99,7 @@ export default function ColorSwatch({
   const sizeStyle = isNamed ? null : { width: resolvedSize, height: resolvedSize }
 
   const isHalo  = variant === 'halo'
-  const radiusCls = RADIUS_CLASSES[radius] ?? RADIUS_CLASSES.sm
+  const radiusCls = RADIUS_CLASSES[radius] ?? ''
 
   /* Halo provides its own ring via box-shadow → no border classes.
    * frame=false → consumer wants a borderless chip (e.g. swatch grids
@@ -146,9 +113,10 @@ export default function ColorSwatch({
    * `frame` and `hoverable` are kept on the API but no longer drive a
    * default-state border; they're advisory for future variants. */
   const cls = [
-    'relative shrink-0 inline-flex overflow-hidden',
+    'kol-color-swatch relative shrink-0 inline-flex overflow-hidden',
     radiusCls,
-    !isHalo && selected ? 'border-2 border-fg-64' : '',
+    !isHalo && selected ? 'is-selected' : '',
+    showBorder && !selected ? 'is-framed' : '',
     interactive ? 'cursor-pointer' : '',
     sizeCls,
     className,

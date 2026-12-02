@@ -140,6 +140,7 @@
   --kol-radius-0: 0;
   --kol-radius-2: 2px;
   --kol-radius-4: 4px;
+  --kol-radius-5: 5px; /* Figma's tooltip, measured 2026-11-28 (KolboxTooltipDelayAndSize); kolbox only */
   --kol-radius-6: 6px;
   --kol-radius-8: 8px;
   --kol-radius-12: 12px;
@@ -217,28 +218,29 @@
   --kol-float-module-w: 264px;
   /* the float window's width (ModalDialog float, the useModal float prompts, QuickLookFrame float; plan-2026-11-12-one-header
    * W6.1, P8: *"why doesnt it use width?"*) — was a literal 562 / 418 in each */
-  /* the kolbox variant's widths (his ruling 2026-11-18, plan-2026-11-18-kolbox-system 31.1b: kolbox's widths are kept and
-   * written as the kolbox variant's; foundations 09-sizes.md): a popover's panel 240 (its color, stroke and effect
-   * popovers, beside the 240 rail) and a centred window 480 (a confirm, a prompt, the restore prompt) */
-  --kol-kolbox-popover-w: 240px;
-  --kol-kolbox-modal-w: 480px;
-  /* batch 5: the rails (240, the collapsed strip 49), the search modal (576), the timeline (200, 480 expanded) */
-  --kol-kolbox-rail-w: 240px;
-  --kol-kolbox-rail-w-collapsed: 49px;
-  --kol-kolbox-search-w: 576px;
-  --kol-kolbox-timeline-h: 200px;
-  --kol-kolbox-timeline-h-expanded: 480px;
-  /* the kolbox control height, ONE place (his ruling 2026-11-19, "they should all be 24 not 28", from his Figma frame):
-   * every kolbox control reads it (Button and its icon button and hover frame, ButtonSplit, ButtonGroup joined, Input
+  /* the kolbox theme's popover (240) and window (480) widths are `--kol-popover-w` and `--kol-modal-w`, set by the panel
+   * shell's theme blocks (kol-components-molecules.css); their old names are in the retirement aliases below (W6) */
+  /* the docked Rail's widths, every theme (plan-2026-11-29-one-set-fold W4 run 1; Rail `mode="docked"`, RailSwitcher):
+   * the kolbox rail's 240 and its collapsed strip 49 (foundations 09-sizes.md) */
+  --kol-rail-docked-w: 240px;
+  --kol-rail-docked-w-collapsed: 49px;
+  /* the search modal's grouped panel (CommandOverlay `groups`), every theme: 576 (plan-2026-11-29-one-set-fold W6) */
+  --kol-command-w: 576px;
+  /* the layer timeline's heights, every theme (plan-2026-11-29-one-set-fold W4 run 2; TimelineDock `layers`): the kolbox
+   * timeline's 200 and 480 expanded (foundations 09-sizes.md) */
+  --kol-timeline-h: 200px;
+  --kol-timeline-h-expanded: 480px;
+  /* the control height, ONE place (his ruling 2026-11-19, "they should all be 24 not 28", from his Figma frame; the kolbox
+   * theme's, `--kol-kolbox-ctl` until W6): every kolbox control reads it (Button and its icon button and hover frame, ButtonSplit, ButtonGroup joined, Input
    * sm, Dropdown, TabsRow sm, Slider, ToggleSwitch, ToggleCheckbox, ColorInputRow, LabeledControl's row, the timeline's
    * time and zoom fields; apps/kolbox's `h-control`). Was 28 */
-  --kol-kolbox-ctl: var(--kol-ctl-24);
-  /* the kolbox UI text, ONE place (plan-2026-11-23-editor-measured-against-figma W2, read from Figma's own editor by the rig
+  --kol-ctl: var(--kol-ctl-24);
+  /* the UI text, ONE place (the kolbox theme's, `--kol-kolbox-text` until W6) (plan-2026-11-23-editor-measured-against-figma W2, read from Figma's own editor by the rig
    * in _tmp/2026-11-23-editor-diff): every label, row, section heading and button reads Inter 11 on a 16 line at 0.005em
    * (Figma 0.055px). Was 12 on 16 or 17, set by eye */
-  --kol-kolbox-text: 11px;
-  --kol-kolbox-text-lh: 16px;
-  --kol-kolbox-text-ls: 0.005em;
+  --kol-ui-text: 11px;
+  --kol-ui-text-lh: 16px;
+  --kol-ui-text-ls: 0.005em;
   /* the module's rows: the label column of a LabeledControl float `inline` row and its gap to the control; the
    * regular rhythm between rows (compact is spacing-2); the collapsed-v module's pill (`--kol-float-fold-h` is its
    * deprecated alias, plan-2026-11-12-one-header W2.1) */
@@ -437,3 +439,24 @@
 :root {
   --kol-shadow-rail-up: 0 -8px 40px rgba(0, 0, 0, 0.45);
 }
+
+/* retirement aliases BEGIN (plan-2026-11-29-one-set-fold W6, 2026-11-29; drop after 2026-12-29, one row each on
+   docs/operations/01-release/04-retirements.md): the kolbox theme's old size names, so a consumer still reading them gets
+   the value. The widths keep the literals they had. The control height runs the other way for the window: kol-fxr sets
+   `--kol-kolbox-ctl` on body (its touch size), so the old name keeps the value and `--kol-ctl` is read from it at every
+   element, which keeps that override landing where it landed before. Until the drop, set an override on the old name. */
+:root {
+  --kol-kolbox-popover-w: 240px;
+  --kol-kolbox-modal-w: 480px;
+  --kol-kolbox-rail-w: var(--kol-rail-docked-w);
+  --kol-kolbox-rail-w-collapsed: var(--kol-rail-docked-w-collapsed);
+  --kol-kolbox-search-w: var(--kol-command-w);
+  --kol-kolbox-timeline-h: var(--kol-timeline-h);
+  --kol-kolbox-timeline-h-expanded: var(--kol-timeline-h-expanded);
+  --kol-kolbox-ctl: var(--kol-ctl-24);
+  --kol-kolbox-text: var(--kol-ui-text);
+  --kol-kolbox-text-lh: var(--kol-ui-text-lh);
+  --kol-kolbox-text-ls: var(--kol-ui-text-ls);
+}
+:where(*) { --kol-ctl: var(--kol-kolbox-ctl); }
+/* retirement aliases END */

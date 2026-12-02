@@ -10,6 +10,7 @@
  * @param {string} label    small mono label above the frame
  * @param {string} caption  figcaption below the frame
  * @param {string} aspect   CSS aspect-ratio value, e.g. '5/3' (default)
+ * @param {string} src      draws the image figure instead (below), with `alt` and `width`
  */
 function FigureDefault({ label, caption, aspect = '5/3', className = '', children }) {
   return (
@@ -26,20 +27,23 @@ function FigureDefault({ label, caption, aspect = '5/3', className = '', childre
   )
 }
 
-/* folio (Folio batch E, 2026-11-22): Folio's figure, carried from apps/folio's Media.jsx: the image on a hairline at
- * radius 2, as wide as it is or `width` px, its caption 10 under it in Folio's meta type, muted. Spans, not <figure>:
- * an image that shares a line with text sits inside a <p>, where a figure is not allowed. Figure's word: `caption`.
- * Folio's own: `src`, `alt`, `width` (the caller reads them off its Markdown). `data-wide` lets Folio's prose grid run it
- * full width. */
-function FigureFolio({ src, alt, caption, width }) {
+/* the image figure (Folio's figure, carried from apps/folio's Media.jsx; drawn by `src` since plan-2026-11-29-one-set-fold
+ * W5, was `variant="folio"`): the image on a hairline (`--kol-figure-rule`) at radius 2, as wide as it is or `width` px,
+ * its caption 10 under it in the meta type, muted (`--kol-figure-muted`). Spans, not <figure>: an image that shares a
+ * line with text sits inside a <p>, where a figure is not allowed. `src`, `alt`, `width` (a caller reads them off its
+ * Markdown) and `caption`. `data-wide` lets a prose grid run it full width. Chrome in kol-theme `.kol-figure--image`. */
+function FigureImage({ src, alt, caption, width }) {
   return (
-    <span data-wide role="figure" aria-label={caption || undefined} className="kol-figure--folio flex flex-col items-start gap-[10px]">
+    <span data-wide role="figure" aria-label={caption || undefined} className="kol-figure--image flex flex-col items-start gap-[10px]">
       <img src={src} alt={alt ?? ''} loading="lazy" className="kol-figure-image max-w-full rounded-[2px] border" style={width ? { width: `${width}px` } : undefined} />
-      {caption && <span className="kol-folio-meta kol-figure-caption block">{caption}</span>}
+      {caption && <span className="kol-reader-meta kol-figure-caption block">{caption}</span>}
     </span>
   )
 }
 
+/* the old theme word: `variant="folio"` draws the image figure, as `src` does (W5, on the retirement ledger) */
+const THEME_WORDS = ['folio']
+
 export default function Figure(props) {
-  return props.variant === 'folio' ? <FigureFolio {...props} /> : <FigureDefault {...props} />
+  return props.src != null || THEME_WORDS.includes(props.variant) ? <FigureImage {...props} /> : <FigureDefault {...props} />
 }

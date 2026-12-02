@@ -29,9 +29,11 @@ import { useRef } from 'react'
  * @param {Function} onChange - `(x, y) => void` on pointer down and on every move while a button is held — the caller coalesces if it wants one patch per gesture
  * @param {ReactNode} xLabel - Left label above the pad
  * @param {ReactNode} yLabel - Right label above the pad
- * @param {'default'|'kolbox'} [variant='default'] - The look. `kolbox` (plan-2026-11-18-kolbox-system W31.2, 2026-11-18):
- *   kolbox's pad carried class for class: no stroke, the field's oq-16 ground at radius 4, 1px oq-24 guides, the puck in
- *   the ink, the labels Inter 11 / 15 in oq-64; it also takes `w-full min-w-0`. Chrome in kol-theme `.kol-xy-pad--kolbox`.
+ * @param {'default'|'kolbox'} [variant] - accepted and nothing (plan-2026-11-29-one-set-fold W2 run 2, on the retirement
+ *   ledger): one pad, its look the theme's. The labels' type and ink, the ground, its line and radius, the guides and the
+ *   puck are `--kol-xy-*` (kol-theme); the default theme leaves them unset, `data-theme-variant="kolbox"` sets kolbox's
+ *   (no line, the field's ground at radius 4, 1px guides in the edge, the puck in the ink, the labels Inter 11 / 15 in
+ *   oq-64). Every pad takes `w-full min-w-0`, as kolbox's did. The old branch is in `_tmp/2026-11-29-one-set-fold/`.
  * @param {string} [className] - Extra classes on the wrapper
  */
 export default function XYPad({
@@ -41,7 +43,6 @@ export default function XYPad({
   onChange,
   xLabel,
   yLabel,
-  variant = 'default',
   className = '',
 }) {
   const ref = useRef(null)
@@ -70,30 +71,10 @@ export default function XYPad({
   const puckX = ((xValue - xMin) / span(xMax, xMin)) * 100
   const puckY = (1 - (yValue - yMin) / span(yMax, yMin)) * 100
 
-  if (variant === 'kolbox') {
-    return (
-      <div className={`kol-xy-pad--kolbox flex w-full min-w-0 flex-col gap-1 ${className}`.trim()}>
-        <div className="kol-xy-pad-labels flex justify-between">
-          <span>{xLabel}</span>
-          <span>{yLabel}</span>
-        </div>
-        <div
-          ref={ref}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          className="kol-xy-pad relative aspect-square w-full cursor-crosshair touch-none"
-        >
-          <div className="kol-xy-pad-guide absolute inset-x-0 top-1/2 h-px" />
-          <div className="kol-xy-pad-guide absolute inset-y-0 left-1/2 w-px" />
-          <div className="kol-xy-pad-puck pointer-events-none absolute -mt-1.5 -ml-1.5 size-3 rounded-full" style={{ left: `${puckX}%`, top: `${puckY}%` }} />
-        </div>
-      </div>
-    )
-  }
-
+  /* one pad, its look the theme's (`--kol-xy-*`, kol-theme kol-components-atoms.css, XYPad) */
   return (
-    <div className={`flex flex-col gap-1 ${className}`.trim()}>
-      <div className="flex justify-between kol-helper-10 tracking-widest text-meta">
+    <div className={`kol-xy flex w-full min-w-0 flex-col gap-1 ${className}`.trim()}>
+      <div className="kol-xy-pad-labels flex justify-between">
         <span>{xLabel}</span>
         <span>{yLabel}</span>
       </div>
@@ -101,14 +82,14 @@ export default function XYPad({
         ref={ref}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
-        className="relative w-full aspect-square border border-oq-16 bg-fg-04 rounded cursor-crosshair touch-none"
+        className="kol-xy-pad relative w-full aspect-square cursor-crosshair touch-none"
       >
         {/* crosshair guides */}
-        <div className="absolute inset-x-0 top-1/2 border-t border-oq-08" />
-        <div className="absolute inset-y-0 left-1/2 border-l border-oq-08" />
+        <div className="kol-xy-pad-guide absolute inset-x-0 top-1/2 h-px" />
+        <div className="kol-xy-pad-guide absolute inset-y-0 left-1/2 w-px" />
         {/* puck */}
         <div
-          className="absolute w-3 h-3 -ml-1.5 -mt-1.5 rounded-full bg-fg-96 border border-oq-04 pointer-events-none"
+          className="kol-xy-pad-puck absolute pointer-events-none"
           style={{ left: `${puckX}%`, top: `${puckY}%` }}
         />
       </div>

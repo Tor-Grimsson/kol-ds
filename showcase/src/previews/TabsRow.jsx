@@ -3,7 +3,7 @@ import { TabsRow } from '@kolkrabbi/kol-component'
 
 /* one tab component, four looks — the picker on the toolbar flips it */
 export const stage = 'md'
-export const variants = ['underline', 'chip', 'text', 'stacked', 'kolbox']
+export const variants = ['underline', 'chip', 'text', 'stacked', 'track']
 
 const TABS = [
   { id: 'overview', label: 'Overview', icon: 'home-01' },
@@ -13,20 +13,20 @@ const TABS = [
 /* record's dashboard: six tabs, 394px of underline — wider than a phone column */
 const SIX = ['Tasks', 'Capture', 'Projects', 'Calendar', 'Metrics', 'Links'].map((l) => ({ id: l.toLowerCase(), label: l }))
 
-/* kolbox (W31.2 batch 3): sm the tab track, md the top rail's mode track; a disabled tab shows its tooltip */
+/* track (kolbox's tabs, W31.2 batch 3): sm the tab track, md the top rail's mode track; a disabled tab shows its tooltip */
 function KolboxRows() {
   const [a, setA] = useState('Generate')
   const [b, setB] = useState('editor')
   return (
     <div className="flex flex-col items-start gap-4">
-      <TabsRow variant="kolbox" tabs={['Generate', 'Style', 'Animation', { value: 'Export', label: 'Export', disabled: true, tooltip: 'Not wired' }]} value={a} onChange={setA} />
-      <TabsRow variant="kolbox" size="md" tabs={[{ value: 'editor', label: 'Editor' }, { value: 'labs', label: 'Labs' }, { value: 'morph', label: 'Morph' }]} value={b} onChange={setB} className="w-72" />
+      <TabsRow variant="track" tabs={['Generate', 'Style', 'Animation', { value: 'Export', label: 'Export', disabled: true, tooltip: 'Not wired' }]} value={a} onChange={setA} />
+      <TabsRow variant="track" size="md" tabs={[{ value: 'editor', label: 'Editor' }, { value: 'labs', label: 'Labs' }, { value: 'morph', label: 'Morph' }]} value={b} onChange={setB} className="w-72" />
     </div>
   )
 }
 
 export default function TabsRowPreview({ variant = 'underline' }) {
-  if (variant === 'kolbox') return <KolboxRows />
+  if (variant === 'track') return <KolboxRows />
   return <Rows variant={variant} />
 }
 

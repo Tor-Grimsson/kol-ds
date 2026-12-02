@@ -16,9 +16,9 @@ export default function ToggleSwitchPreview({ variant = 'bare', size = 'md' }) {
       </div>
     )
   }
-  /* folio (Folio batch A, 2026-11-22): one size, no label of its own, on Folio's paper */
+  /* folio: accepted, the bare switch; folio wears the kolbox theme (W2 run 2) */
   if (variant === 'folio') {
-    return <div data-folio-theme="light" className="flex flex-wrap items-center gap-6 rounded bg-[var(--kol-folio-paper)] p-4 text-[var(--kol-folio-ink)]"><ToggleSwitch variant="folio" checked={on} onChange={setOn} aria-label="On" /><ToggleSwitch variant="folio" checked={off} onChange={setOff} aria-label="Off" /></div>
+    return <div className="flex flex-wrap items-center gap-6"><ToggleSwitch variant="folio" checked={on} onChange={setOn} aria-label="On" /><ToggleSwitch variant="folio" checked={off} onChange={setOff} aria-label="Off" /></div>
   }
   return (
     <>

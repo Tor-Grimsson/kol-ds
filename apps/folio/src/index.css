@@ -33,34 +33,34 @@
 /* Folio's layout in kolbox's colors (plan-2026-11-23 W8.2): under the kolbox scope Folio's inks read kolbox's, on every
    element that sets a Folio theme (the frame, and the editor's canvas that can flip it), so the page, its rules and its
    accents match the kolbox parts on it; on the root too, for the windows and menus that portal to <body>. The rich
-   text's white sheet (--kol-folio-page) is content and stays. */
+   text's white sheet (--kol-reader-page) is content and stays. */
 :root[data-theme-variant="kolbox"],
-:root[data-theme-variant="kolbox"] [data-folio-theme] {
-  --kol-folio-paper: var(--kol-surface-secondary);
-  --kol-folio-surface: var(--kol-kolbox-field);
-  --kol-folio-ink: var(--kol-surface-on-primary);
-  --kol-folio-muted: var(--kol-oq-64);
-  --kol-folio-rule: var(--kol-kolbox-line);
-  --kol-folio-green: var(--kol-accent-primary);
-  --kol-folio-mint: var(--kol-accent-tint);
+:root[data-theme-variant="kolbox"] [data-reader-theme] {
+  --kol-reader-paper: var(--kol-surface-secondary);
+  --kol-reader-surface: var(--kol-ui-field);
+  --kol-reader-ink: var(--kol-surface-on-primary);
+  --kol-reader-muted: var(--kol-oq-64);
+  --kol-reader-rule: var(--kol-ui-line);
+  --kol-reader-green: var(--kol-accent-primary);
+  --kol-reader-mint: var(--kol-accent-tint);
 }
 
 /* Folio's type roles again, UNLAYERED (Folio migration batch 0): kol-theme carries them in the components layer, but the
    app's own copy (reader.css, now in _tmp) was unlayered, so a role outranked any font or leading utility on the same
    element. Until the part batches drop those dead utilities, this keeps them dead and the look unmoved. */
-@import "@kolkrabbi/kol-theme/kol-type-folio-classes.css";
+@import "@kolkrabbi/kol-theme/kol-type-reader-classes.css";
 
-/* Folio's colors are kol-theme's `--kol-folio-*` (kol-color.css: the day set at :root, and the data-folio-theme, -palette
+/* Folio's colors are kol-theme's `--kol-reader-*` (kol-color.css: the day set at :root, and the data-reader-theme, -palette
    and -accent switches). `inline`, so each utility reads the KOL variable at its own element and every switch reaches it.
    The face is the DS's Inter (--kol-font-family-sans, Inter since 2026-11-14). */
 @theme inline {
-  --color-folio-paper: var(--kol-folio-paper);
-  --color-folio-ink: var(--kol-folio-ink);
-  --color-folio-muted: var(--kol-folio-muted);
-  --color-folio-rule: var(--kol-folio-rule);
-  --color-folio-surface: var(--kol-folio-surface);
-  --color-folio-mint: var(--kol-folio-mint);
-  --color-folio-green: var(--kol-folio-green);
+  --color-folio-paper: var(--kol-reader-paper);
+  --color-folio-ink: var(--kol-reader-ink);
+  --color-folio-muted: var(--kol-reader-muted);
+  --color-folio-rule: var(--kol-reader-rule);
+  --color-folio-surface: var(--kol-reader-surface);
+  --color-folio-mint: var(--kol-reader-mint);
+  --color-folio-green: var(--kol-reader-green);
   --font-folio: var(--kol-font-family-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 /* the front page's Featured stories bottom Rail (folio/LibraryFront.jsx, carried from record's index.css) — the tokens KOL's useDragResize reads for token
@@ -77,3 +77,34 @@
 .kol-library-featured { height: var(--kol-library-featured-h, 44px); transition: height 300ms ease; }
 :root[data-library-featured="collapsed"] .kol-library-featured { height: var(--kol-library-featured-h-collapsed); }
 :root[data-library-featured-dragging] .kol-library-featured { transition: none; }
+
+/* Folio's own parts, drawn here since kol-theme 0.239.0 (plan-2026-11-29-one-set-fold W5): the rules kol-theme carried
+   for TreeRow's, Table's, ContentCard's and SectionText's folio builds, moved rule for rule into the same components
+   layer, so the look is unmoved. The library tree's rows (EditorChrome), the table of books and the cover card
+   (FolioShelf), the page titles and section heads (parts.jsx SectionHead). */
+@layer components {
+  /* the library tree's rows: the type 11 / 400. A shelf takes the ink it sits in and the surface on hover, its count
+     muted; a document the muted ink, on hover the surface and the ink, `is-active` the mint and the green */
+  .kol-tree-row--folio { font-family: var(--kol-font-family-float); font-size: 11px; font-weight: 400; line-height: 1.21; }
+  .kol-tree-row--folio .kol-tree-row-count,
+  .kol-tree-row--folio:not(.kol-tree-row--folio-shelf) { color: var(--kol-reader-muted); }
+  @media (hover: hover) {
+    .kol-tree-row--folio:not(.is-active):hover { background-color: var(--kol-reader-surface); }
+    .kol-tree-row--folio:not(.kol-tree-row--folio-shelf):not(.is-active):hover { color: var(--kol-reader-ink); }
+  }
+  .kol-tree-row--folio.is-active { background-color: var(--kol-reader-mint); color: var(--kol-reader-green); }
+
+  /* the table of books: the head muted over the 2px ink rule, rows on the hairline, the surface under the pointer, the
+     arrow muted until its row is hovered */
+  .kol-table--folio .kol-table-head { color: var(--kol-reader-muted); border-color: var(--kol-reader-ink); }
+  .kol-table--folio .kol-table-row { border-color: var(--kol-reader-rule); }
+  .kol-table--folio .kol-table-row:hover { background-color: var(--kol-reader-surface); }
+  .kol-table--folio .kol-table-arrow { color: var(--kol-reader-muted); }
+  .kol-table--folio .kol-table-row:hover .kol-table-arrow { color: var(--kol-reader-ink); }
+
+  /* the page titles and section heads: the eyebrow, body and meta muted; the headline keeps the ink it inherits */
+  .kol-section-text--folio .kol-section-text-muted { color: var(--kol-reader-muted); }
+
+  /* the cover card: the two lines under the title muted */
+  .kol-content-card--folio .kol-content-card-muted { color: var(--kol-reader-muted); }
+}

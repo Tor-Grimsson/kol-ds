@@ -1050,221 +1050,191 @@
  * apps/kolbox/src/ui; every rule hangs off the variant's own root class.
  * ============================================================================= */
 
-/* WheelTriangle kolbox: the handles a ring in the ink over a hairline of the ground; the focus ring the accent */
-.kol-wheel-triangle--kolbox:focus-visible { outline-color: var(--kol-accent-primary); }
-.kol-wheel-triangle--kolbox .kol-wheel-triangle-halo { stroke: var(--kol-surface-primary); }
-.kol-wheel-triangle--kolbox .kol-wheel-triangle-ring { stroke: var(--kol-surface-on-primary); }
+/* Spectrum controls (organisms/SpectrumControls.jsx), one set, its look the theme's (plan-2026-11-29-one-set-fold W2 run 4;
+   `.kol-wheel-triangle--kolbox`, `.kol-spectrum-handle--kolbox` and `.kol-alpha-strip--kolbox` are in
+   _tmp/2026-11-29-one-set-fold/). Neutral names, read with the default as the fallback:
+     handle  --kol-spectrum-handle (size), -handle-fill, -handle-ring, -hue-fill (HueStrip's handle; kolbox the hue)
+     strips  --kol-spectrum-strip-h, -strip-r, -checker (the alpha run's ground), -inset (the handle's travel inset,
+             read by the drag math too), -sb-aspect (SBSquare's shape; unset, its container's)
+     wheel   --kol-wheel-halo, -ring (the handle strokes), -r, -focus-style, -focus-w, -focus-color, -focus-offset
+   kolbox: a 12 handle on a 2px ring in the ink with no fill (the hue's on the hue strip), the strips 12 high and round,
+   the handle to the box's edge, the checker the field washes, the square square; the wheel's ring in the ink over a
+   hairline of the ground, round, its focus ring 1px in the accent 2 out. */
+.kol-spectrum-handle {
+  width: var(--kol-spectrum-handle, 14px); height: var(--kol-spectrum-handle, 14px);
+  transform: translate(-50%, -50%);
+  background-color: var(--kol-spectrum-handle-fill, var(--kol-surface-on-primary));
+  box-shadow: var(--kol-spectrum-handle-ring, 0 0 0 1px #000, 0 0 0 2px #505050);
+}
+.kol-hue-strip .kol-spectrum-handle { background-color: var(--kol-spectrum-hue-fill, var(--kol-spectrum-handle-fill, var(--kol-surface-on-primary))); }
+.kol-spectrum-strip { height: var(--kol-spectrum-strip-h, 12px); border-radius: var(--kol-spectrum-strip-r, var(--kol-radius-2)); }
+.kol-spectrum-strip > .kol-spectrum-inset { left: var(--kol-spectrum-inset, 7px); right: var(--kol-spectrum-inset, 7px); }
+.kol-spectrum-sb { aspect-ratio: var(--kol-spectrum-sb-aspect, auto); }
+.kol-spectrum-sb > .kol-spectrum-inset { inset: var(--kol-spectrum-inset, 7px); }
+.kol-wheel-triangle { border-radius: var(--kol-wheel-r, 0px); }
+.kol-wheel-triangle:focus-visible {
+  outline-style: var(--kol-wheel-focus-style, revert-layer); outline-width: var(--kol-wheel-focus-w, revert-layer);
+  outline-color: var(--kol-wheel-focus-color, revert-layer); outline-offset: var(--kol-wheel-focus-offset, revert-layer);
+}
+.kol-wheel-triangle-halo { stroke: var(--kol-wheel-halo, #000); }
+.kol-wheel-triangle-ring { stroke: var(--kol-wheel-ring, #FFF); }
+[data-theme-variant="kolbox"] :is(.kol-spectrum-strip, .kol-spectrum-sb) {
+  --kol-spectrum-handle: 12px; --kol-spectrum-handle-fill: transparent; --kol-spectrum-handle-ring: 0 0 0 2px var(--kol-surface-on-primary);
+  --kol-spectrum-strip-r: 9999px; --kol-spectrum-inset: 0px; --kol-spectrum-sb-aspect: 1;
+  --kol-spectrum-checker: repeating-conic-gradient(var(--kol-ui-field-strong) 0 25%, var(--kol-ui-field) 0 50%) 0 0 / 8px 8px;
+}
+[data-theme-variant="kolbox"] .kol-hue-strip { --kol-spectrum-hue-fill: var(--kol-spectrum-hue); }
+[data-theme-variant="kolbox"] .kol-wheel-triangle {
+  --kol-wheel-halo: var(--kol-surface-primary); --kol-wheel-ring: var(--kol-surface-on-primary); --kol-wheel-r: 9999px;
+  --kol-wheel-focus-style: solid; --kol-wheel-focus-w: 1px; --kol-wheel-focus-color: var(--kol-accent-primary); --kol-wheel-focus-offset: 2px;
+}
 
 /* batch 5 (W31.2, 2026-11-18): kolbox's editor chrome and color parts, carried class for class from apps/kolbox/src/ui.
    Every rule hangs off the variant's own root class; only what kolbox's own classes set, nothing kolbox inherits. */
 
-/* Rail kolbox: the panel fill, 240 wide (49 collapsed), its edge line the kolbox line (`--kol-kolbox-line`, W16.4) drawn
-   over its own edge (the `before` box is Tailwind's); under 768 the full width, as tall as its content */
-.kol-rail--kolbox { width: var(--kol-kolbox-rail-w); background-color: var(--kol-surface-secondary); }
-.kol-rail--kolbox.is-collapsed { width: var(--kol-kolbox-rail-w-collapsed); }
-.kol-rail--kolbox::before { background-color: var(--kol-kolbox-line); }
-@media (max-width: 767px) { .kol-rail--kolbox, .kol-rail--kolbox.is-collapsed { width: 100%; } }
+/* THE RAIL FAMILY'S THEME VALUES (plan-2026-11-29-one-set-fold W4 run 1): the docked Rail, RailSwitcher, the rail section
+   and StatusBar read neutral properties, each unset or at its default here; the kolbox theme sets them. `--kol-rail-line`
+   (unset: no line) the one edge; `--kol-rail-text` / `-lh` / `-ls` the UI text (11 / 16 / 0.005em); `--kol-rail-title-weight`
+   (500); `--kol-rail-ctl` a head action's box (24); `--kol-rail-field` / `-strong` a fill and a lit fill (unset: none);
+   `--kol-rail-label-weight` (500) (W4 run 2, the layer timeline). The widths are tokens (`--kol-rail-docked-w`, kol-design-tokens.css).
+   `.kol-section--kolbox` is kol-fxr's hook: its own rail section carries the class (the retirement ledger). */
+[data-theme-variant="kolbox"] :is(.kol-rail--docked, .kol-rail-switcher, .kol-section--rail, /* alias */ .kol-section--kolbox, .kol-status-bar, .kol-timeline--layers) {
+  --kol-rail-line: var(--kol-ui-line);
+  --kol-rail-field: var(--kol-ui-field);
+  --kol-rail-field-strong: var(--kol-ui-field-strong);
+  --kol-rail-label-weight: var(--kol-ui-label-weight, 500);
+  --kol-rail-text: var(--kol-ui-text);
+  --kol-rail-text-lh: var(--kol-ui-text-lh);
+  --kol-rail-text-ls: var(--kol-ui-text-ls);
+  --kol-rail-title-weight: var(--kol-ui-title-weight, 500);
+  --kol-rail-ctl: var(--kol-ctl);
+}
 
-/* LabeledControlSection kolbox (kolbox's RailSection): the kolbox line (W16.4) over its top pixel, the title the UI text (11 / 16) in
-   the ink, open or closed, and the head's action glyphs in the same ink (closed is not empty, his "I thought text were
-   white", plan-2026-11-19-kolbox-whats-left R3.2); a lit action keeps its accent */
-.kol-section--kolbox::before { background-color: var(--kol-kolbox-line); }
-.kol-section-title--kolbox { font-size: var(--kol-kolbox-text); line-height: var(--kol-kolbox-text-lh); letter-spacing: var(--kol-kolbox-text-ls); font-weight: var(--kol-kolbox-title-weight, 500); color: var(--kol-surface-on-primary); }
-.kol-section--kolbox > header .kol-icon-btn--kolbox:not(.is-pressed) { color: var(--kol-surface-on-primary); }
-/* the head's actions are 24 boxes (`--kol-kolbox-ctl`) whatever box a caller set (a 16 `size-4!`), as Figma's 24 header buttons
+/* Rail docked (kolbox's rail, `mode="docked"`): the panel fill, 240 wide (49 collapsed), its edge line drawn over its own
+   edge (the `before` box is Tailwind's); under 768 the full width, as tall as its content */
+.kol-rail--docked { width: var(--kol-rail-docked-w); background-color: var(--kol-surface-secondary); }
+.kol-rail--docked.is-collapsed { width: var(--kol-rail-docked-w-collapsed); }
+.kol-rail--docked::before { background-color: var(--kol-rail-line); }
+@media (max-width: 767px) { .kol-rail--docked, .kol-rail--docked.is-collapsed { width: 100%; } }
+
+/* LabeledControlSection rail (kolbox's RailSection): the line over its top pixel, the title the UI text in the ink, open or
+   closed, and the head's action glyphs in the same ink (closed is not empty, his "I thought text were white",
+   plan-2026-11-19-kolbox-whats-left R3.2); a lit action keeps its accent. `--kolbox` are kol-fxr's hook classes */
+:is(.kol-section--rail, /* alias */ .kol-section--kolbox)::before { background-color: var(--kol-rail-line); }
+:is(.kol-section-title--rail, /* alias */ .kol-section-title--kolbox) { font-size: var(--kol-rail-text, 11px); line-height: var(--kol-rail-text-lh, 16px); letter-spacing: var(--kol-rail-text-ls, 0.005em); font-weight: var(--kol-rail-title-weight, 500); color: var(--kol-surface-on-primary); }
+:is(.kol-section--rail, /* alias */ .kol-section--kolbox) > header .kol-btn-icon:not(.kol-btn-pressed) { color: var(--kol-surface-on-primary); }
+/* the head's actions are 24 boxes whatever box a caller set (a 16 `size-4!`), as Figma's 24 header buttons
    (plan-2026-11-23-editor-measured-against-figma W3); important here out-ranks the caller's important utility (layer order) */
-.kol-section--kolbox > header .kol-icon-btn--kolbox { width: var(--kol-kolbox-ctl) !important; height: var(--kol-kolbox-ctl) !important; }
+:is(.kol-section--rail, /* alias */ .kol-section--kolbox) > header .kol-btn-icon { width: var(--kol-rail-ctl, var(--kol-ctl-24)) !important; height: var(--kol-rail-ctl, var(--kol-ctl-24)) !important; }
 
-/* SBSquare, HueStrip, AlphaStrip kolbox (kolbox's ColorField, HueSlider, OpacitySlider): the handle a 2px ring in the
-   ink; the opacity run over the oq-24 / oq-16 checker */
-.kol-spectrum-handle--kolbox { box-shadow: 0 0 0 2px var(--kol-surface-on-primary); }
-.kol-alpha-strip--kolbox { background: repeating-conic-gradient(var(--kol-kolbox-field-strong) 0 25%, var(--kol-kolbox-field) 0 50%) 0 0 / 8px 8px; }
+/* ColorPickerPopover panel (kolbox's PopoverColor, `variant="panel"` since plan-2026-11-29-one-set-fold W5, was
+   `.kol-color-popover-rule--kolbox`): the rule between the picker and the page's swatches, `--kol-color-popover-line`
+   (unset: none), the kolbox theme its one edge */
+.kol-color-popover-rule { background-color: var(--kol-color-popover-line); }
+[data-theme-variant="kolbox"] .kol-color-popover-rule { --kol-color-popover-line: var(--kol-ui-line); }
 
-/* ColorPickerPopover kolbox (kolbox's PopoverColor): the rule between the picker and the page's swatches */
-.kol-color-popover-rule--kolbox { background-color: var(--kol-kolbox-line); }
+/* TimelineDock layers (kolbox's MotionTimeline, `layers` since W4 run 2): 200 high (480 expanded, `--kol-timeline-h`), the
+   panel fill, every line `--kol-rail-line`; the name column the docked rail's width; the lanes on the ground; clips and
+   hovers `--kol-rail-field` (lit `--kol-rail-field-strong`); keys in the ink; the head the accent; the UI text
+   (`--kol-rail-text`) at `--kol-rail-title-weight` and `--kol-rail-label-weight`. Each unset or at its default here, the
+   kolbox theme sets them (the rail family's block above) */
+.kol-timeline--layers { height: var(--kol-timeline-h); border-color: var(--kol-rail-line); background-color: var(--kol-surface-secondary); }
+.kol-timeline--layers.is-expanded { height: var(--kol-timeline-h-expanded); }
+.kol-timeline--layers .kol-timeline-line { border-color: var(--kol-rail-line); }
+.kol-timeline--layers .kol-timeline-names { width: var(--kol-rail-docked-w); }
+.kol-timeline--layers .kol-timeline-tick { background-color: var(--kol-rail-line); }
+.kol-timeline--layers .kol-timeline-ground { background-color: var(--kol-surface-primary); }
+.kol-timeline--layers .kol-timeline-head { background-color: var(--kol-accent-primary); }
+.kol-timeline--layers .kol-timeline-key { background-color: var(--kol-surface-on-primary); }
+.kol-timeline--layers .kol-timeline-clip { background-color: var(--kol-rail-field); }
+.kol-timeline--layers .kol-timeline-clip.is-selected,
+.kol-timeline--layers .kol-timeline-row.is-selected { background-color: var(--kol-rail-field); }
+.kol-timeline--layers .kol-timeline-clip.is-selected { background-color: var(--kol-rail-field-strong); }
+.kol-timeline--layers .kol-timeline-title { font-size: var(--kol-rail-text, 11px); line-height: var(--kol-rail-text-lh, 16px); letter-spacing: var(--kol-rail-text-ls, 0.005em); font-weight: var(--kol-rail-title-weight, 500); color: var(--kol-surface-on-primary); }
+.kol-timeline--layers .kol-timeline-label { font-size: var(--kol-rail-text, 11px); line-height: var(--kol-rail-text-lh, 16px); letter-spacing: var(--kol-rail-text-ls, 0.005em); font-weight: var(--kol-rail-label-weight, 500); color: var(--kol-oq-64); }
+.kol-timeline--layers .kol-timeline-name { font-size: var(--kol-rail-text, 11px); line-height: var(--kol-rail-text-lh, 16px); letter-spacing: var(--kol-rail-text-ls, 0.005em); font-weight: var(--kol-rail-label-weight, 500); color: var(--kol-surface-on-primary); }
+.kol-timeline--layers .kol-timeline-name.is-sub { color: var(--kol-oq-64); }
+.kol-timeline--layers .kol-timeline-meta { font-size: 10px; line-height: 14px; color: var(--kol-oq-64); }
+.kol-timeline--layers .kol-timeline-mono { font-family: var(--kol-font-family-mono); }
+.kol-timeline--layers .kol-timeline-muted { color: var(--kol-oq-64); }
 
-/* TimelineDock kolbox (kolbox's MotionTimeline): 200 high (480 expanded), the panel fill, every line oq-24; the name
-   column the rail's width; the lanes on the ground; clips oq-16 (lit oq-24); keys in the ink; the head the accent */
-.kol-timeline--kolbox { height: var(--kol-kolbox-timeline-h); border-color: var(--kol-kolbox-line); background-color: var(--kol-surface-secondary); }
-.kol-timeline--kolbox.is-expanded { height: var(--kol-kolbox-timeline-h-expanded); }
-.kol-timeline--kolbox .kol-timeline-line { border-color: var(--kol-kolbox-line); }
-.kol-timeline--kolbox .kol-timeline-names { width: var(--kol-kolbox-rail-w); }
-.kol-timeline--kolbox .kol-timeline-tick { background-color: var(--kol-kolbox-line); }
-.kol-timeline--kolbox .kol-timeline-ground { background-color: var(--kol-surface-primary); }
-.kol-timeline--kolbox .kol-timeline-head { background-color: var(--kol-accent-primary); }
-.kol-timeline--kolbox .kol-timeline-key { background-color: var(--kol-surface-on-primary); }
-.kol-timeline--kolbox .kol-timeline-clip { background-color: var(--kol-kolbox-field); }
-.kol-timeline--kolbox .kol-timeline-clip.is-selected,
-.kol-timeline--kolbox .kol-timeline-row.is-selected { background-color: var(--kol-kolbox-field); }
-.kol-timeline--kolbox .kol-timeline-clip.is-selected { background-color: var(--kol-kolbox-field-strong); }
-.kol-timeline--kolbox .kol-timeline-title { font-size: var(--kol-kolbox-text); line-height: var(--kol-kolbox-text-lh); letter-spacing: var(--kol-kolbox-text-ls); font-weight: var(--kol-kolbox-title-weight, 500); color: var(--kol-surface-on-primary); }
-.kol-timeline--kolbox .kol-timeline-label { font-size: var(--kol-kolbox-text); line-height: var(--kol-kolbox-text-lh); letter-spacing: var(--kol-kolbox-text-ls); font-weight: var(--kol-kolbox-label-weight, 500); color: var(--kol-oq-64); }
-.kol-timeline--kolbox .kol-timeline-name { font-size: var(--kol-kolbox-text); line-height: var(--kol-kolbox-text-lh); letter-spacing: var(--kol-kolbox-text-ls); font-weight: var(--kol-kolbox-label-weight, 500); color: var(--kol-surface-on-primary); }
-.kol-timeline--kolbox .kol-timeline-name.is-sub { color: var(--kol-oq-64); }
-.kol-timeline--kolbox .kol-timeline-meta { font-size: 10px; line-height: 14px; color: var(--kol-oq-64); }
-.kol-timeline--kolbox .kol-timeline-mono { font-family: var(--kol-font-family-mono); }
-.kol-timeline--kolbox .kol-timeline-muted { color: var(--kol-oq-64); }
+.kol-timeline--layers .kol-timeline-keylabel:hover { color: var(--kol-surface-on-primary); }
+.kol-timeline--layers .kol-timeline-zoom { font-family: var(--kol-font-family-mono); font-size: 12px; line-height: 16px; color: var(--kol-surface-on-primary); border-radius: var(--kol-radius-4); }
+.kol-timeline--layers .kol-timeline-zoom:hover { background-color: var(--kol-rail-field); }
+.kol-timeline--layers .kol-timeline-zoom:focus-visible,
+.kol-timeline--layers .kol-timeline-toggle:focus-visible { outline-color: var(--kol-accent-primary); }
+.kol-timeline--layers .kol-timeline-time { border-radius: var(--kol-radius-4); background-color: var(--kol-rail-field); }
+.kol-timeline--layers .kol-timeline-time:focus-within { outline-color: var(--kol-accent-primary); }
+.kol-timeline--layers .kol-timeline-time-rule { background-color: var(--kol-rail-line); }
+.kol-timeline--layers .kol-timeline-time-cell { font-family: var(--kol-font-family-mono); font-size: 12px; line-height: 16px; }
+.kol-timeline--layers .kol-timeline-time-cell input { color: var(--kol-surface-on-primary); }
+.kol-timeline--layers .kol-timeline-time-cell span { color: var(--kol-oq-64); }
+.kol-timeline--layers .kol-timeline-toggle { border-radius: var(--kol-radius-4); color: var(--kol-oq-64); }
+.kol-timeline--layers .kol-timeline-toggle.is-on { color: var(--kol-accent-primary); }
+.kol-timeline--layers .kol-timeline-toggle:hover { background-color: var(--kol-rail-field); color: var(--kol-surface-on-primary); }
 
-/* TimelineDock folio (Folio's Timeline, batch D 2026-11-22): the rule over it, the lanes in the surface, the keys in the
-   ink, the head green; the time mono 12 / 16 and the names mono 10 / 14, both muted */
-.kol-timeline--folio { border-color: var(--kol-folio-rule); }
-.kol-timeline--folio .kol-timeline-lane { background-color: var(--kol-folio-surface); }
-.kol-timeline--folio .kol-timeline-key { background-color: var(--kol-folio-ink); }
-.kol-timeline--folio .kol-timeline-head { background-color: var(--kol-folio-green); }
-.kol-timeline--folio .kol-timeline-time { font-family: var(--kol-font-family-mono); font-size: 12px; line-height: 16px; color: var(--kol-folio-muted); }
-.kol-timeline--folio .kol-timeline-name { font-family: var(--kol-font-family-mono); font-size: 10px; line-height: 14px; color: var(--kol-folio-muted); }
-.kol-timeline--kolbox .kol-timeline-keylabel:hover { color: var(--kol-surface-on-primary); }
-.kol-timeline--kolbox .kol-timeline-zoom { font-family: var(--kol-font-family-mono); font-size: 12px; line-height: 16px; color: var(--kol-surface-on-primary); border-radius: var(--kol-radius-4); }
-.kol-timeline--kolbox .kol-timeline-zoom:hover { background-color: var(--kol-kolbox-field); }
-.kol-timeline--kolbox .kol-timeline-zoom:focus-visible,
-.kol-timeline--kolbox .kol-timeline-toggle:focus-visible { outline-color: var(--kol-accent-primary); }
-.kol-timeline--kolbox .kol-timeline-time { border-radius: var(--kol-radius-4); background-color: var(--kol-kolbox-field); }
-.kol-timeline--kolbox .kol-timeline-time:focus-within { outline-color: var(--kol-accent-primary); }
-.kol-timeline--kolbox .kol-timeline-time-rule { background-color: var(--kol-kolbox-line); }
-.kol-timeline--kolbox .kol-timeline-time-cell { font-family: var(--kol-font-family-mono); font-size: 12px; line-height: 16px; }
-.kol-timeline--kolbox .kol-timeline-time-cell input { color: var(--kol-surface-on-primary); }
-.kol-timeline--kolbox .kol-timeline-time-cell span { color: var(--kol-oq-64); }
-.kol-timeline--kolbox .kol-timeline-toggle { border-radius: var(--kol-radius-4); color: var(--kol-oq-64); }
-.kol-timeline--kolbox .kol-timeline-toggle.is-on { color: var(--kol-accent-primary); }
-.kol-timeline--kolbox .kol-timeline-toggle:hover { background-color: var(--kol-kolbox-field); color: var(--kol-surface-on-primary); }
+/* CommandOverlay, the grouped build (kolbox's ModalSearch; plan-2026-11-29-one-set-fold W3): `--kol-command-w` wide (576),
+   radius 12, the panel fill; the group titles 11 / 15 in spaced capitals, the foot's hints 11 / 15, both in the muted ink;
+   the hint at a row's end mono 10 / 14; a row's second line, `body` (Folio on kolbox, 2026-11-22), the help step 11 / 15
+   in the muted ink, drawn only when a row has one. One look in every theme. */
+.kol-command-panel { width: var(--kol-command-w, var(--kol-command-w)); border-radius: var(--kol-radius-12); background-color: var(--kol-surface-secondary); }
+.kol-command-panel .kol-command-group { font-size: 11px; line-height: 15px; color: var(--kol-oq-64); }
+.kol-command-panel .kol-command-rule { background-color: var(--kol-ui-line); }
+.kol-command-panel .kol-command-foot { font-size: 11px; line-height: 15px; color: var(--kol-oq-64); }
+.kol-command-panel .kol-command-foot button:hover { color: var(--kol-surface-on-primary); }
+.kol-command-panel .kol-command-hint { font-family: var(--kol-font-family-mono); font-size: 10px; line-height: 14px; color: var(--kol-oq-64); }
+.kol-command-panel .kol-command-body { font-family: var(--kol-font-family-sans); font-size: 11px; font-weight: 400; line-height: 15px; color: var(--kol-oq-64); }
 
-/* CommandOverlay kolbox (kolbox's ModalSearch): 576 wide, radius 16, the panel fill; the group titles 11 / 15 in spaced
-   capitals, the foot's hints 11 / 15, both in the muted ink; the hint at a row's end mono 10 / 14 */
-.kol-command--kolbox { width: var(--kol-kolbox-search-w); border-radius: var(--kol-radius-12); background-color: var(--kol-surface-secondary); }
-.kol-command--kolbox .kol-command-group { font-size: 11px; line-height: 15px; color: var(--kol-oq-64); }
-.kol-command--kolbox .kol-command-rule { background-color: var(--kol-kolbox-line); }
-.kol-command--kolbox .kol-command-foot { font-size: 11px; line-height: 15px; color: var(--kol-oq-64); }
-.kol-command--kolbox .kol-command-foot button:hover { color: var(--kol-surface-on-primary); }
-.kol-command--kolbox .kol-command-hint { font-family: var(--kol-font-family-mono); font-size: 10px; line-height: 14px; color: var(--kol-oq-64); }
-/* a row's second line, `body` (Folio on kolbox, 2026-11-22): the matched text under a search result, kolbox's help step
-   (11 / 15) in the muted ink; drawn only when a row has one */
-.kol-command--kolbox .kol-command-body { font-family: var(--kol-font-family-sans); font-size: 11px; font-weight: 400; line-height: 15px; color: var(--kol-oq-64); }
+/* Table list and FileTable (kolbox's FileList with its head and rows; `variant="list"` and FileTable since
+   plan-2026-11-29-one-set-fold W5, was `.kol-table--kolbox`): the head Inter 11 / 16 at 450 in the muted ink, the sorted
+   column the ink; a row 11 / 16 at 450 in the ink, the name 550 (Figma's list, measured: plan-2026-11-23 W6); hover and
+   keyboard focus the fg-04 lift; the size mono 10 / 14 muted. No theme value: both themes draw it the same */
+.kol-table--list .kol-table-head { font-size: 11px; line-height: 16px; font-weight: 450; letter-spacing: 0.005em; color: var(--kol-oq-64); }
+.kol-table--list .kol-table-head .is-sorted { color: var(--kol-surface-on-primary); }
+.kol-table--list .kol-table-row { border-bottom: none; font-size: 11px; line-height: 16px; font-weight: 450; letter-spacing: 0.005em; color: var(--kol-surface-on-primary); } /* no rule between rows: Figma's list draws none (W4b, 2026-11-23) */
+.kol-table--list .kol-table-row:hover,
+.kol-table--list .kol-table-row:focus-visible { background-color: var(--kol-fg-04); }
+.kol-table--list .kol-table-name { font-weight: 550; }
+.kol-table--list .kol-table-icon { color: var(--kol-oq-64); }
+.kol-table--list .kol-table-size { font-family: var(--kol-font-family-mono); font-size: 10px; line-height: 14px; color: var(--kol-oq-64); }
 
-/* CommandOverlay folio (Folio batch B, 2026-11-22): the search modal (search) and the command list (commands) in the ink,
-   each with its own shadow; rules Folio's; the field's text Folio's nav (13 / 500), the list's rows and field Folio's
-   meta; the lit row on the surface; hints, the kind and the empty line muted. ShortcutsOverlay folio: the list's shadow,
-   the title muted, a rule over each key, the combo green. */
-.kol-command--folio-search { color: var(--kol-folio-ink); box-shadow: 0 24px 64px rgb(0 0 0 / 0.18); }
-.kol-command--folio-commands { color: var(--kol-folio-ink); box-shadow: 0 2px 6px -2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.4); }
-.kol-command-head--folio,
-.kol-command-result--folio { border-color: var(--kol-folio-rule); }
-.kol-command-search--folio { font-family: var(--kol-font-family-float); font-size: 13px; font-weight: 500; line-height: 1.21; }
-.kol-command-search--folio::placeholder,
-.kol-command-hint--folio,
-.kol-command-empty--folio { color: var(--kol-folio-muted); }
-.kol-command-result--folio.is-active,
-.kol-command-row--folio.is-active { background-color: var(--kol-folio-surface); }
-.kol-command-field--folio { font-family: var(--kol-font-family-float); font-size: 11px; font-weight: 400; line-height: 1.21; border-color: var(--kol-folio-rule); }
-.kol-command-row--folio { font-family: var(--kol-font-family-float); font-size: 11px; font-weight: 400; line-height: 1.21; }
-.kol-shortcuts--folio { box-shadow: 0 24px 64px rgb(0 0 0 / 0.18); }
-.kol-shortcuts-title--folio { color: var(--kol-folio-muted); }
-.kol-shortcuts-row--folio { border-color: var(--kol-folio-rule); }
-.kol-shortcuts-combo--folio { color: var(--kol-folio-green); }
-
-/* Table kolbox (kolbox's FileList with its head and rows): the head Inter 11 / 16 at 450 in the muted ink, the sorted
-   column the ink; a row 11 / 16 at 450 in the ink, the name 550 (Figma's list, measured: plan-2026-11-23 W6); hover and keyboard focus the fg-04 lift; the size mono 10 / 14 muted */
-.kol-table--kolbox .kol-table-head { font-size: 11px; line-height: 16px; font-weight: 450; letter-spacing: 0.005em; color: var(--kol-oq-64); }
-.kol-table--kolbox .kol-table-head .is-sorted { color: var(--kol-surface-on-primary); }
-.kol-table--kolbox .kol-table-row { border-bottom: none; font-size: 11px; line-height: 16px; font-weight: 450; letter-spacing: 0.005em; color: var(--kol-surface-on-primary); } /* no rule between rows: Figma's list draws none (W4b, 2026-11-23) */
-.kol-table--kolbox .kol-table-row:hover,
-.kol-table--kolbox .kol-table-row:focus-visible { background-color: var(--kol-fg-04); }
-.kol-table--kolbox .kol-table-name { font-weight: 550; }
-.kol-table--kolbox .kol-table-icon { color: var(--kol-oq-64); }
-.kol-table--kolbox .kol-table-size { font-family: var(--kol-font-family-mono); font-size: 10px; line-height: 14px; color: var(--kol-oq-64); }
-
-/* Table folio (Folio's table of books, Folio batch E): the head muted over the 2px ink rule, rows on Folio's hairline,
-   the surface under the pointer, the arrow muted until its row is hovered. Folio's own colors (kol-color.css) */
-.kol-table--folio .kol-table-head { color: var(--kol-folio-muted); border-color: var(--kol-folio-ink); }
-.kol-table--folio .kol-table-row { border-color: var(--kol-folio-rule); }
-.kol-table--folio .kol-table-row:hover { background-color: var(--kol-folio-surface); }
-.kol-table--folio .kol-table-arrow { color: var(--kol-folio-muted); }
-.kol-table--folio .kol-table-row:hover .kol-table-arrow { color: var(--kol-folio-ink); }
-
-/* ReadingContents folio (Folio's contents in the reader's left Rail, Folio batch E): the head over the ink rule; the
-   current chapter on mint in the green, the others the surface under the pointer; a chapter's headings on a hairline,
-   quiet until hovered; the progress figure green over the rule-colored track */
-.kol-reading-contents--folio .kol-reading-contents-muted { color: var(--kol-folio-muted); }
-.kol-reading-contents--folio .kol-reading-contents-head { border-color: var(--kol-folio-ink); }
-.kol-reading-contents--folio .kol-reading-contents-row:hover { background-color: var(--kol-folio-surface); }
-.kol-reading-contents--folio .kol-reading-contents-row:not(.is-current) .kol-reading-contents-number { color: var(--kol-folio-muted); }
-.kol-reading-contents--folio .kol-reading-contents-row.is-current { background-color: var(--kol-folio-mint); color: var(--kol-folio-green); }
-.kol-reading-contents--folio .kol-reading-contents-sections { border-color: var(--kol-folio-rule); }
-.kol-reading-contents--folio .kol-reading-contents-quiet { color: var(--kol-folio-muted); }
-.kol-reading-contents--folio .kol-reading-contents-quiet:hover { color: var(--kol-folio-ink); }
-.kol-reading-contents--folio .kol-reading-contents-heading:hover { background-color: var(--kol-folio-surface); }
-.kol-reading-contents--folio .kol-reading-contents-progress { border-color: var(--kol-folio-rule); }
-.kol-reading-contents--folio .kol-reading-contents-figure { color: var(--kol-folio-green); }
-.kol-reading-contents--folio .kol-reading-contents-track { background-color: var(--kol-folio-rule); }
-.kol-reading-contents--folio .kol-reading-contents-fill { background-color: var(--kol-folio-green); }
-
-/* EditorShell kolbox (kolbox's Shell): square, every junction with RailSwitcher and the rails square as Figma's (W16.2,
-   the 12 radius of the old rounded window went), the ground, the label voice in the ink; the canvas oq-08 */
-.kol-editor-shell--kolbox { background-color: var(--kol-surface-primary); font-family: var(--kol-font-family-sans); font-size: var(--kol-kolbox-text); line-height: var(--kol-kolbox-text-lh); letter-spacing: var(--kol-kolbox-text-ls); font-weight: 500; color: var(--kol-surface-on-primary); }
-.kol-editor-shell--kolbox .kol-editor-canvas--kolbox { background-color: var(--kol-kolbox-canvas); }
-
-/* LogoSystem and LogoTuner (W27.4, 2026-11-19): the tuner boards' inks as KOL tokens. The form the ink, grey oq-32 (the
-   wedges too); construction and math 1-wide ink lines (their opacity is the board's); the grid fg-24; the traced line
-   red; the curvature comb yellow, orange and red at 0.8; the handles the accent; the labels mono 15 in board units;
-   a reference image at 0.28 */
-.kol-logo-board .kol-logo-form { fill: var(--kol-fg-96); }
-.kol-logo-board .kol-logo-form.is-grey,
-.kol-logo-board .kol-logo-wedges { fill: var(--kol-oq-32); }
-.kol-logo-board .kol-logo-lines { fill: none; stroke: var(--kol-fg-96); stroke-width: 1; }
-.kol-logo-board .kol-logo-grid { fill: none; stroke: var(--kol-fg-24); stroke-width: 1; }
-.kol-logo-board .kol-logo-trace { fill: none; stroke: var(--kol-palette-red); stroke-width: 1; }
-.kol-logo-board .kol-logo-dots { fill: var(--kol-fg-96); }
-.kol-logo-board .kol-logo-comb { opacity: 0.8; }
-.kol-logo-board .kol-logo-comb.is-0 { fill: var(--kol-palette-yellow); }
-.kol-logo-board .kol-logo-comb.is-1 { fill: var(--kol-palette-orange); }
-.kol-logo-board .kol-logo-comb.is-2 { fill: var(--kol-palette-red); }
-.kol-logo-board .kol-logo-handle { fill: var(--kol-accent-primary); stroke: var(--kol-accent-on-primary); cursor: grab; }
-.kol-logo-board .kol-logo-label { font-family: var(--kol-font-family-mono); font-size: 15px; fill: var(--kol-fg-96); }
-.kol-logo-board .kol-logo-ref { opacity: 0.28; }
-/* a board given its settings' palette (logoBoard inksOf, R9 2026-11-19): the canvas's ground behind it, its ink on the
-   form, lines, dots and labels, the grid that ink at 0.22, the grey form the canvas's #b3b3b3 */
-.kol-logo-board.is-inked { background-color: var(--kol-logo-ground); }
-.kol-logo-board.is-inked .kol-logo-form,
-.kol-logo-board.is-inked .kol-logo-dots,
-.kol-logo-board.is-inked .kol-logo-label { fill: var(--kol-logo-ink); }
-.kol-logo-board.is-inked .kol-logo-lines { stroke: var(--kol-logo-ink); }
-.kol-logo-board.is-inked .kol-logo-grid { stroke: var(--kol-logo-ink); opacity: 0.22; }
-.kol-logo-board.is-inked .kol-logo-form.is-grey,
-.kol-logo-board.is-inked .kol-logo-wedges { fill: #b3b3b3; }
+/* EditorShell docked (kolbox's Shell, `docked` since W4 run 2): square, every junction with RailSwitcher and the rails square
+   as Figma's (W16.2, the 12 radius of the old rounded window went), the ground, the UI text (`--kol-rail-text`) at 500 in the
+   ink; the canvas `--kol-editor-canvas-bg` (unset: none; the kolbox theme its own canvas grey) */
+.kol-editor-shell--docked { background-color: var(--kol-surface-primary); font-family: var(--kol-font-family-sans); font-size: var(--kol-rail-text, 11px); line-height: var(--kol-rail-text-lh, 16px); letter-spacing: var(--kol-rail-text-ls, 0.005em); font-weight: 500; color: var(--kol-surface-on-primary); }
+.kol-editor-shell--docked .kol-editor-canvas--docked { background-color: var(--kol-editor-canvas-bg); }
+[data-theme-variant="kolbox"] .kol-editor-shell--docked { --kol-editor-canvas-bg: var(--kol-ui-canvas); }
 
 /* =============================================================================
  * FOLIO, batch C (Folio batch C, 2026-11-22). `variant="folio"`, carried class for class from
  * apps/folio/src/folio/Chrome.jsx. Every rule hangs off the variant's own root class.
  * ============================================================================= */
 
-/* LabeledControlSection folio (Folio's SettingGroup): the heading 12 / 17 medium in the ink */
-.kol-section--folio > .kol-section-title--folio { font-size: 12px; font-weight: 500; line-height: 17px; color: var(--kol-folio-ink); }
-
-/* ColorPickerPopover folio (Folio's SwatchMenu): the panel on paper in the hairline, Folio's lift (its own two shadows) */
-.kol-color-picker--folio > .kol-color-picker-panel { border-color: var(--kol-folio-rule); background-color: var(--kol-folio-paper); box-shadow: 0 2px 6px -2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.4); }
+/* ColorPickerPopover swatches (Folio's SwatchMenu, `variant="swatches"` since plan-2026-11-29-one-set-fold W5, was
+   `.kol-color-picker--folio`): the panel on paper (`--kol-color-picker-bg`) in the hairline (`--kol-color-picker-rule`),
+   its own two shadows; the defaults are Folio's colors, which every theme carries (kol-color.css) */
+.kol-color-picker--swatches > .kol-color-picker-panel { border-color: var(--kol-color-picker-rule, var(--kol-reader-rule)); background-color: var(--kol-color-picker-bg, var(--kol-reader-paper)); box-shadow: 0 2px 6px -2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.4); }
 
 /* =============================================================================
  * FindBar and StatusBar (Folio on kolbox, 2026-11-22): the document's find bar and status bar, new parts. kolbox on the
  * rail ground with the one kolbox line against the canvas; folio carried class for class from apps/folio EditorChrome.jsx.
  * ============================================================================= */
 
-/* FindBar kolbox: the rail ground, the kolbox line under it, the count in oq-64, the rule between find and replace */
-.kol-find-bar--kolbox { background-color: var(--kol-surface-secondary); border-color: var(--kol-kolbox-line); color: var(--kol-surface-on-primary); }
-.kol-find-bar--kolbox .kol-find-bar-count { color: var(--kol-oq-64); }
-.kol-find-bar--kolbox .kol-find-bar-rule { background-color: var(--kol-kolbox-line); }
+/* FindBar, one bar (W3 run 2): the rail ground, the line under it (`--kol-find-bar-line`; unset none, kolbox the one edge),
+   the count in oq-64, the rule between find and replace */
+.kol-find-bar { background-color: var(--kol-surface-secondary); border-color: var(--kol-find-bar-line); color: var(--kol-surface-on-primary); }
+.kol-find-bar .kol-find-bar-count { color: var(--kol-oq-64); }
+.kol-find-bar .kol-find-bar-rule { background-color: var(--kol-find-bar-line); }
+[data-theme-variant="kolbox"] .kol-find-bar { --kol-find-bar-line: var(--kol-ui-line); }
 
-/* StatusBar kolbox: the rail ground, the kolbox line over it, the ink; the counts in oq-64 */
-.kol-status-bar--kolbox { background-color: var(--kol-surface-secondary); border-color: var(--kol-kolbox-line); color: var(--kol-surface-on-primary); }
-.kol-status-bar--kolbox .kol-status-bar-left { color: var(--kol-oq-64); }
+/* StatusBar, one bar (W4 run 1): the help voice (11 / 15), the rail ground, the rail line over it (`--kol-rail-line`, unset
+   the ink's own colour as before; kolbox the one edge), the ink; the counts in oq-64 */
+.kol-status-bar { font-family: var(--kol-font-family-sans); font-size: 11px; font-weight: 400; line-height: 15px; background-color: var(--kol-surface-secondary); border-color: var(--kol-rail-line); color: var(--kol-surface-on-primary); }
+.kol-status-bar .kol-status-bar-left { color: var(--kol-oq-64); }
 
-/* FindBar folio: its surface under the rule; the count and Aa Folio's meta in the muted ink, Aa lit mint with green */
-.kol-find-bar--folio { background-color: var(--kol-folio-surface); border-color: var(--kol-folio-rule); }
-.kol-find-bar--folio .kol-find-bar-count,
-.kol-find-bar--folio .kol-find-bar-case { font-family: var(--kol-font-family-float); font-size: 11px; font-weight: 400; line-height: 1.21; color: var(--kol-folio-muted); }
-.kol-find-bar--folio .kol-find-bar-case:hover { background-color: var(--kol-folio-paper); }
-.kol-find-bar--folio .kol-find-bar-case.is-on { background-color: var(--kol-folio-mint); color: var(--kol-folio-green); }
-.kol-find-bar--folio .kol-find-bar-rule { background-color: var(--kol-folio-rule); }
-.kol-find-bar--folio .kol-find-bar-close { color: var(--kol-folio-muted); }
-
-/* StatusBar folio: Folio's meta over its rule, the counts muted */
-.kol-status-bar--folio { font-family: var(--kol-font-family-float); font-size: 11px; font-weight: 400; line-height: 1.21; border-color: var(--kol-folio-rule); }
-.kol-status-bar--folio .kol-status-bar-left { color: var(--kol-folio-muted); }
+/* retirement aliases BEGIN (plan-2026-11-29-one-set-fold W6, 2026-11-29; drop after 2026-12-29, one row each on
+   docs/operations/01-release/04-retirements.md). Besides the `.kol-section--kolbox` and `.kol-section-title--kolbox`
+   selectors marked `alias` above (kol-fxr's own rail sections carry them): ColorPickerPopover `swatches` reads the
+   reader's old names first, so a host that still sets `--kol-folio-*` on its own element reaches it. */
+.kol-color-picker--swatches > .kol-color-picker-panel { border-color: var(--kol-color-picker-rule, var(--kol-folio-rule, var(--kol-reader-rule))); background-color: var(--kol-color-picker-bg, var(--kol-folio-paper, var(--kol-reader-paper))); }
+/* retirement aliases END */

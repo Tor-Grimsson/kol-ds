@@ -3,7 +3,7 @@ import Input from '../atoms/Input.jsx'
 import Dropdown from '../molecules/Dropdown.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import Button from '../atoms/Button.jsx'
-import KolboxGlyph from '../utilities/kolboxGlyph.jsx'
+import IconGlyph from '../utilities/IconGlyph.jsx'
 
 /* The six easings the key editor offers. The CURVES stay the consumer's
  * (its interpolator resolves the name); this is the menu, not the math. */
@@ -240,6 +240,7 @@ function SelectedKeyEditor({ tracks, selected, setSelected, writeKeys, easingOpt
  * @param {Function} onChange - `(trackId, keys) => void` — a track's keys after an add, move, edit or delete; already sorted by `t`
  * @param {Array<{value: string, label: string}>} [easingOptions] - The key editor's easing menu (default: `TIMELINE_EASINGS`)
  * @param {string} [className] - Extra classes on the dock
+ * @param {boolean} [layers] - The layer timeline below: a row per layer with its eye and lock, keys in seconds (`time`, `duration`)
  */
 function TimelineDockDefault({ tracks = [], t = 0, onSeek, onChange, easingOptions = TIMELINE_EASINGS, className = '' }) {
   const [selected, setSelected] = useState(null)   /* { trackId, index } */
@@ -262,9 +263,11 @@ function TimelineDockDefault({ tracks = [], t = 0, onSeek, onChange, easingOptio
   )
 }
 
-/* ── kolbox (plan-2026-11-18-kolbox-system W31.2 batch 5, 2026-11-18) ─────────────────────────────────────────────────
- * kolbox's MotionTimeline (Figma plan W15; the real Timeline's parts), carried from apps/kolbox/src/ui/MotionTimeline.jsx.
- * Draws itself only, the full width of its container, 200 high (480 expanded: `--kol-kolbox-timeline-h`, `-expanded`).
+/* ── layers (kolbox's MotionTimeline, plan-2026-11-18-kolbox-system W31.2 batch 5; a plain prop since
+ * plan-2026-11-29-one-set-fold W4 run 2) ─────────────────────────────────────────────────────────────────────────────
+ * `layers`: kolbox's MotionTimeline (Figma plan W15; the real Timeline's parts), carried from apps/kolbox/src/ui/MotionTimeline.jsx.
+ * Draws itself only, the full width of its container, 200 high (480 expanded: `--kol-timeline-h`, `-expanded`). Its look
+ * is the theme's (kol-theme `.kol-timeline--layers`).
  * Header: play, Add a key at the head, the time as seconds and milliseconds, loop; the document's `title` and its layer
  * `count`; at the right Keyframes, Fit the loop, the zoom (100, 200, 400 %), Expand; the panel toggle (`onClose`).
  * Under it the ruler, "Layers" over the names. Body: a row per track, its name column and its lane (the clip, the keys).
@@ -278,7 +281,7 @@ const clampK = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
 const ZOOMS_KOLBOX = [1, 2, 4]
 
 /* a segment of the joined time field: the value mono 12, its unit muted, 2 apart, padding 8; commits on Enter or blur */
-function TimeCellKolbox({ value, unit, label, onCommit }) {
+function TimelineTimeCell({ value, unit, label, onCommit }) {
   return (
     <label className="kol-timeline-time-cell flex shrink-0 items-center gap-0.5 px-2" data-time-segment={unit}>
       <input
@@ -299,7 +302,7 @@ function TimeCellKolbox({ value, unit, label, onCommit }) {
 }
 
 /* a row's eye or lock: 20 square, a 12 glyph; always drawn, as the real ones */
-function RowToggleKolbox({ icon, label, on, onClick }) {
+function TimelineRowToggle({ icon, label, on, onClick }) {
   return (
     <button
       type="button"
@@ -308,12 +311,12 @@ function RowToggleKolbox({ icon, label, on, onClick }) {
       onClick={(e) => { e.stopPropagation(); onClick?.() }}
       className={`kol-timeline-toggle${on ? ' is-on' : ''} flex size-5 shrink-0 items-center justify-center outline-none focus-visible:outline-solid focus-visible:outline-1`}
     >
-      <KolboxGlyph name={icon} size={12} />
+      <IconGlyph name={icon} size={12} />
     </button>
   )
 }
 
-function TimelineKolbox({
+function TimelineLayers({
   tracks = [], time = 0, duration = 12, playing = false, loop = false, title, count,
   onSeek, onPlay, onLoop, onAddKeyframe, onKeyframe, onSelect, onToggleVisible, onToggleLock, onClose,
   onLaneAdd, onKeyMove, onKeyDelete, className = '',
@@ -348,42 +351,42 @@ function TimelineKolbox({
   const fold = (id) => setFolded((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n })
 
   return (
-    <div data-kol-timeline data-expanded={expanded || undefined} className={`kol-timeline--kolbox${expanded ? ' is-expanded' : ''} flex w-full flex-col border-t ${className}`.trim()}>
+    <div data-kol-timeline data-expanded={expanded || undefined} className={`kol-timeline--layers${expanded ? ' is-expanded' : ''} flex w-full flex-col border-t ${className}`.trim()}>
       <div className="kol-timeline-line flex shrink-0 border-b">
         <div className="kol-timeline-names kol-timeline-line flex shrink-0 items-center gap-1 border-r p-2">
-          <Button variant="kolbox" iconOnly={playing ? 'pause' : 'play'} aria-label={playing ? 'Pause' : 'Play'} onClick={() => onPlay?.(!playing)} />
-          {onAddKeyframe ? <Button variant="kolbox" iconOnly="diamond" aria-label="Add a key at the head" onClick={() => onAddKeyframe(time)} />
-            : <Tooltip variant="kolbox" label="Select a layer to key"><Button variant="kolbox" iconOnly="diamond" aria-label="Add a key at the head" disabled /></Tooltip>}
-          <div className="kol-timeline-time flex h-(--kol-kolbox-ctl) shrink-0 items-stretch focus-within:outline-1 focus-within:-outline-offset-1" data-time-field>
-            <TimeCellKolbox value={seconds} unit="s" label="Seconds" onCommit={(n) => onSeek?.(clampK(n + ms / 1000, 0, duration))} />
+          <Button iconOnly={playing ? 'pause' : 'play'} aria-label={playing ? 'Pause' : 'Play'} onClick={() => onPlay?.(!playing)} />
+          {onAddKeyframe ? <Button iconOnly="diamond" aria-label="Add a key at the head" onClick={() => onAddKeyframe(time)} />
+            : <Tooltip label="Select a layer to key"><Button iconOnly="diamond" aria-label="Add a key at the head" disabled /></Tooltip>}
+          <div className="kol-timeline-time flex h-(--kol-ctl-24) shrink-0 items-stretch focus-within:outline-1 focus-within:-outline-offset-1" data-time-field>
+            <TimelineTimeCell value={seconds} unit="s" label="Seconds" onCommit={(n) => onSeek?.(clampK(n + ms / 1000, 0, duration))} />
             <span className="kol-timeline-time-rule w-px shrink-0" />
-            <TimeCellKolbox value={ms} unit="ms" label="Milliseconds" onCommit={(n) => onSeek?.(clampK(seconds + n / 1000, 0, duration))} />
+            <TimelineTimeCell value={ms} unit="ms" label="Milliseconds" onCommit={(n) => onSeek?.(clampK(seconds + n / 1000, 0, duration))} />
           </div>
-          <Button variant="kolbox" iconOnly="repeat" aria-label={loop ? 'Loop off' : 'Loop on'} pressed={loop} onClick={() => onLoop?.(!loop)} />
+          <Button iconOnly="repeat" aria-label={loop ? 'Loop off' : 'Loop on'} pressed={loop} onClick={() => onLoop?.(!loop)} />
         </div>
         <div className="flex min-w-0 flex-1 items-center gap-2 px-4" data-timeline-toolbar>
           {title != null && (
             <>
-              <KolboxGlyph name="layers" className="kol-timeline-muted" />
+              <IconGlyph name="layers" className="kol-timeline-muted" />
               <span className="kol-timeline-title min-w-0 truncate">{title}</span>
               {count != null && <span className="kol-timeline-meta kol-timeline-mono shrink-0">{count} {count === 1 ? 'layer' : 'layers'}</span>}
             </>
           )}
           <span className="kol-timeline-label ml-auto">Keyframes</span>
-          {zoom !== 1 ? <Button variant="kolbox" iconOnly="cap-round" aria-label="Fit the loop" onClick={() => setZoom(1)} />
-            : <Tooltip variant="kolbox" label="The whole loop is in view"><Button variant="kolbox" iconOnly="cap-round" aria-label="Fit the loop" disabled /></Tooltip>}
+          {zoom !== 1 ? <Button iconOnly="cap-round" aria-label="Fit the loop" onClick={() => setZoom(1)} />
+            : <Tooltip label="The whole loop is in view"><Button iconOnly="cap-round" aria-label="Fit the loop" disabled /></Tooltip>}
           <button
             type="button"
             aria-label="Zoom the lanes"
             onClick={() => setZoom(ZOOMS_KOLBOX[(ZOOMS_KOLBOX.indexOf(zoom) + 1) % ZOOMS_KOLBOX.length])}
-            className="kol-timeline-zoom h-(--kol-kolbox-ctl) shrink-0 px-1 tabular-nums outline-none focus-visible:outline-solid focus-visible:outline-1"
+            className="kol-timeline-zoom h-(--kol-ctl-24) shrink-0 px-1 tabular-nums outline-none focus-visible:outline-solid focus-visible:outline-1"
           >
             {zoom * 100}%
           </button>
-          <Button variant="kolbox" iconOnly="nav-create" aria-label={expanded ? 'Fit the timeline to its lanes' : 'Expand the timeline'} pressed={expanded} onClick={() => setExpanded(!expanded)} />
+          <Button iconOnly="nav-create" aria-label={expanded ? 'Fit the timeline to its lanes' : 'Expand the timeline'} pressed={expanded} onClick={() => setExpanded(!expanded)} />
         </div>
         <div className="kol-timeline-line flex w-11 shrink-0 items-center justify-center border-l">
-          <Button variant="kolbox" iconOnly="panel-bottom" aria-label="Timeline" onClick={onClose} />
+          <Button iconOnly="panel-bottom" aria-label="Timeline" onClick={onClose} />
         </div>
       </div>
       {/* the ruler: Layers over the names, the seconds over the lanes; a press or a drag on it moves the head */}
@@ -425,18 +428,18 @@ function TimelineKolbox({
                 onClick={onSelect && !t.sub ? () => onSelect(t) : undefined}
                 className={`kol-timeline-row${t.selected ? ' is-selected' : ''} flex h-7 items-center gap-2 rounded-sm px-2 ${t.sub ? 'pl-8' : ''} ${onSelect && !t.sub ? 'cursor-pointer' : ''}`}
               >
-                {t.icon && !t.sub && <KolboxGlyph name={t.icon} className="kol-timeline-muted" />}
+                {t.icon && !t.sub && <IconGlyph name={t.icon} className="kol-timeline-muted" />}
                 <span className={`kol-timeline-name${t.sub ? ' is-sub' : ''} min-w-0 flex-1 truncate`}>{t.name}</span>
                 {folds.has(t.id) && (
-                  <Button variant="kolbox"
+                  <Button
                     iconOnly={folded.has(t.id) ? 'chevron-right' : 'chevron-down'}
                     aria-label={folded.has(t.id) ? 'Show the morph’s tracks' : 'Hide the morph’s tracks'}
                     onClick={(e) => { e.stopPropagation(); fold(t.id) }}
                     className="size-5!"
                   />
                 )}
-                {t.visible !== undefined && <RowToggleKolbox icon={t.visible ? 'eye-on' : 'eye-off'} label={t.visible ? 'Hide layer' : 'Show layer'} on={false} onClick={() => onToggleVisible?.(t)} />}
-                {t.locked !== undefined && <RowToggleKolbox icon={t.locked ? 'lock' : 'unlock'} label={t.locked ? 'Unlock layer' : 'Lock layer'} on={t.locked} onClick={() => onToggleLock?.(t)} />}
+                {t.visible !== undefined && <TimelineRowToggle icon={t.visible ? 'eye-on' : 'eye-off'} label={t.visible ? 'Hide layer' : 'Show layer'} on={false} onClick={() => onToggleVisible?.(t)} />}
+                {t.locked !== undefined && <TimelineRowToggle icon={t.locked ? 'lock' : 'unlock'} label={t.locked ? 'Unlock layer' : 'Lock layer'} on={t.locked} onClick={() => onToggleLock?.(t)} />}
               </div>
             ))}
           </div>
@@ -503,39 +506,10 @@ function TimelineKolbox({
   )
 }
 
-/* ── folio (Folio migration batch D, 2026-11-22) ──────────────────────────────────────────────────────────────────────
- * Folio's Timeline, carried from apps/folio's EditorChrome.jsx: the default dock's frame, padded 8 by 16 under a rule,
- * the names in a 120 column, a 16 ruler and 20 lanes at radius 4, keys 9 diamonds, the playhead 1.5; Folio's inks (the
- * rule, the surface lanes, the ink keys, the green head, the muted time and names). Display only: no key editing. The
- * default's words, `tracks`, `t` (0..1) and `onSeek(t)`; a track's `keys` are Folio's, plain positions 0..1 (the
- * default's are `{ t, v }`). */
-function TimelineFolio({ tracks = [], t = 0, onSeek, className = '' }) {
-  const seek = (e) => {
-    const r = e.currentTarget.getBoundingClientRect()
-    onSeek?.(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)))
-  }
-  const head = <span aria-hidden className="kol-timeline-head absolute inset-y-0 w-[1.5px]" style={{ left: `${t * 100}%` }} />
-  return (
-    <div className={`kol-timeline--folio flex select-none flex-col gap-[4px] border-t px-[16px] py-[8px] ${className}`.trim()}>
-      <div className="flex items-center gap-[12px]">
-        <span className="kol-timeline-time w-[120px] shrink-0 text-right tabular-nums">{t.toFixed(2)}</span>
-        <div role="slider" aria-label="Time" aria-valuemin={0} aria-valuemax={1} aria-valuenow={t} className="kol-timeline-lane relative h-[16px] flex-1 cursor-ew-resize rounded-[4px]"
-          onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); seek(e) }} onPointerMove={(e) => e.buttons && seek(e)}>{head}</div>
-      </div>
-      {tracks.map((tr) => (
-        <div key={tr.id} className="flex items-center gap-[12px]">
-          <span title={tr.label} className="kol-timeline-name w-[120px] shrink-0 truncate text-right">{tr.label}</span>
-          <div className="kol-timeline-lane relative h-[20px] flex-1 rounded-[4px]">
-            {head}
-            {tr.keys.map((k) => <span key={k} aria-hidden className="kol-timeline-key absolute top-1/2 size-[9px] -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[1.5px]" style={{ left: `${k * 100}%` }} />)}
-          </div>
-        </div>
-      ))}
-    </div>
-  )
-}
+/* the old theme words: accepted, they draw `layers` (W4 run 2, on the retirement ledger). Folio's display-only timeline
+ * went to `_tmp/2026-11-29-one-set-fold/TimelineDock.pre-w4b.jsx`. */
+const THEME_WORDS = ['kolbox', 'folio']
 
 export default function TimelineDock(props) {
-  if (props.variant === 'folio') return <TimelineFolio {...props} />
-  return props.variant === 'kolbox' ? <TimelineKolbox {...props} /> : <TimelineDockDefault {...props} />
+  return props.layers || THEME_WORDS.includes(props.variant) ? <TimelineLayers {...props} /> : <TimelineDockDefault {...props} />
 }

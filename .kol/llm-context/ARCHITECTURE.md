@@ -24,12 +24,12 @@ Kolkrabbi BRAND is kol-website's — *"website/apps/brand owns kolkrabbi brand a
 about kolkrabbi I want DS to own is the fucking identity system, and its just because the favicons have a system that
 needs to be reviewed as a set"*. `@kolkrabbi/kol-brand`'s manifest (meta, colours, ramps, type, presence, press,
 timeline) is a **mirror refreshed from `kol-website/apps/brand/src/brand/` after the fact**, published from here for
-the repos that read it — the design-editor pattern (§3, 2026-10-08). The DS owns the **identity system**: every mark,
+the repos that read it — the pattern design-editor followed until it left on 2026-11-29 (§3, 2026-10-08). The DS owns the **identity system**: every mark,
 wordmark, lockup, favicon and home-screen tile, the brand's and each app's, in `kol-icons` `identity/<id>/`, rendered
 by one rule (`pnpm identity:render`) and reviewed as a set on `apps/identity`. `kol-brand-template` (the schema any
 brand fills) stays the DS's.
 
-## §3 — Twelve UI packages + an app tier + a clients tier
+## §3 — Twelve UI packages + a clients tier
 
 `theme` (CSS only) ← `loader` (Icon) ← `component` (atoms→organisms) ← `framework` (app shell). Cross-package imports use the `@kolkrabbi/*` specifier; **within** a package, imports stay relative file-to-file. The split was derived from the recent single-app source (`_kol-labs-single-init-state`), re-packaged into the monorepo's published topology.
 
@@ -138,24 +138,13 @@ verbatim, its content as props). **Which pages fit which frame is one list, `sho
 apps/layouts, the four frame docs' `## Pages` tables and `validate-placements`, which fails a page (a `structure` organism)
 under no frame and a doc whose table differs.
 
-**APP TIER — `@kolkrabbi/design-editor` (added 2026-09-03, user ruling).** The
-editor as one embeddable `<DesignEditor />`, moved in from kol-fxr — which had
-been publishing it from its own `package.json`, so no gate, roster or taxonomy
-check ever touched it. NOT a UI package and not counted as one: it is an
-application that CONSUMES the UI packages as peers, it is the one package here
-that ships a build (§4's exception), and it carries pixi / three / d3 which no
-`kol-*` package takes. The component-tier parts of that editor still belong in
-`kol-component` — the parts in `component`, the assembled app in
-`design-editor`. kol-fxr is now its first consumer, and the repo that demos and
-drives it.
+**APP TIER — struck 2026-11-29 (user ruling: *"now fxr has fully taken editor so we dont really need it do we? just thining about how we try to lightend the codebase?"*, then *"yeah thats the point isnt it? we should plan this"*).** `@kolkrabbi/design-editor`, the editor as one embeddable
+`<DesignEditor />`, was the app tier from 2026-09-03, and from 2026-10-08 a mirror of kol-fxr's source. kol-fxr now holds
+all of it, so the package, `apps/editor` and `apps/editor-hub` left the tree for `_tmp/2026-11-29-editor-leaves/`
+(plan-2026-11-29-editor-leaves-the-ds). There is no app tier. The editor's component-tier parts that are in
+`kol-component` stay there until he rules on them (that plan's W4). The struck text is in that folder.
 
-**Amended 2026-10-08 (user ruling, against the paragraph above as first written):** the editor is
-**developed in kol-fxr**, which took `packages/design-editor/src` local — *"Im not developing the
-editor in that repo through endless roundtrips"*. This copy is a **mirror, refreshed from fxr's
-source after the fact**; it keeps publishing `@kolkrabbi/design-editor` for the other consumers
-(apps/editor-hub · labs · randomiser · panels here, olina) from what fxr has shipped, never ahead of
-it. No ticket goes to fxr for editor work from here; the component-tier parts still belong in
-`kol-component`, and that is the one direction that stays: fxr files DS asks here as before.
+**Left too, 2026-11-29 (that plan's W5, user: *"fxr has disconnected tuner, so you dont really need it either"*, then *"yes, but we can also take mirror and monitor out right?"*):** the engine `@kolkrabbi/kol-tuner` (deprecated on npm) with kol-component's `LogoSystem` and `LogoTuner` (dropped in 0.383.0), and `apps/mixer`, `apps/mixer-hub`, `apps/rack` and `apps/rack-hub`, kol-mirror's and kol-monitor's copies. `kol-hardware` stays. All in `_tmp/2026-11-29-editor-leaves/`.
 
 **Do not** collapse packages back into one app, and do not add reverse dependencies (e.g. component importing framework).
 
@@ -165,26 +154,9 @@ No build step. Packages publish raw `.jsx` / `.css`. The loader uses `import.met
 
 **Do not** add a dist/transpile step without a reason that outweighs losing source-availability and simplicity.
 
-**ONE EXCEPTION — `@kolkrabbi/design-editor` (user ruling 2026-09-03).** It ships
-a BUILT bundle (`dist/`, rolldown) and is the only package here that does. The
-reason that outweighs the rule is that it is not a component set: it is an
-embeddable APPLICATION, one export (`<DesignEditor />`) that owns its own
-router and state, and it carries pixi / three / d3 — renderers no `kol-*`
-package takes, and which every consumer of a Button would otherwise pay for.
-Raw-source publishing exists so a consumer can read and patch a component; that
-argument does not reach a 4.4MB compositor.
-
-It arrived here by ruling, not by design: it was published from
-`kol-fxr/package.json` — the app publishing itself under the `@kolkrabbi` scope
-— so no gate, roster or taxonomy check ever touched it, and it sat at 0.1.0 for
-two months pinning `^0.1.1` peers and `@kolkrabbi/kol-loader`, a package that no
-longer exists. The lesson is the boundary, not the build: **a package in this
-scope is versioned HERE or it is not versioned at all.**
-
-The exception is the build step and nothing else. It takes the DS as peers like
-any consumer, it publishes from `packages/` under the same gates, and the
-component-tier parts of that editor still belong in `kol-component` — the parts
-in `component`, the assembled app in `design-editor`.
+**The one exception is struck (2026-11-29, user ruling, *"now fxr has fully taken editor so we dont really need it do we? just thining about how we try to lightend the codebase?"*, then *"yeah thats the point isnt it? we should plan this"*).** `@kolkrabbi/design-editor` shipped a built
+bundle from 2026-09-03; it left the tree with the editor (§3), so every package here ships raw source. The lesson it
+left stands: **a package in this scope is versioned HERE or it is not versioned at all.**
 
 ## §5 — CSS cascade order is load-bearing
 
@@ -223,7 +195,7 @@ by theme is a theme variable, not a component property.
 
 ## §N — Non-goals (do not reopen without an explicit ask)
 
-- No build/transpile pipeline for packages (§4) — one ruled exception, `design-editor`, an embeddable app rather than a component set; the exception is the build step and nothing else.
+- No build/transpile pipeline for packages (§4) — no exception since 2026-11-29, when design-editor left.
 - No collapsing the five packages, no reverse deps (§3).
 - No consumer-facing linking/symlinks (§1).
 - No second maintenance home — changes land here, not in kol-monorepo (§2).

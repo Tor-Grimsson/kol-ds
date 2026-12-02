@@ -19,6 +19,7 @@ import { useCallback, useRef, useState } from 'react'
  * @param {'grid'|'stack'} listLayout  the list's container (default `grid`)
  * @param {Function} onColumns      `(n) => void` — the measured track count, whenever it changes
  * @param {ReactNode} children      the cards (grid) or rows (list)
+ * @param {boolean}  browser        the file browser's grid below (no measuring: auto-fill tracks of 240 at least, its own scroller)
  */
 function CatalogGridDefault({ layout = 'grid', minColumn = 160, maxColumns = 6, listColumns = 4, listLayout = 'grid', onColumns, children, className, style }) {
   const [cols, setCols] = useState(null)
@@ -55,9 +56,10 @@ function CatalogGridDefault({ layout = 'grid', minColumn = 160, maxColumns = 6, 
   )
 }
 
-/* kolbox (plan-2026-11-18-kolbox-system W31.2 batch 5): tracks no narrower than 240, gap 32, 34 in from the sides and 22 under the title row, so
+/* browser (kolbox's file grid, plan-2026-11-18-kolbox-system W31.2 batch 5; a plain prop since plan-2026-11-29-one-set-fold
+   W4 run 2): `browser`, the file browser's grid (CatalogPage `browser`): tracks no narrower than 240, gap 32, 34 in from the sides and 22 under the title row, so
    Figma's file browser's 4 cards a row at its width (plan-2026-11-23 W6); one a row on a phone */
-function CatalogGridKolbox({ children, className }) {
+function CatalogGridBrowser({ children, className }) {
     return (
       <div className={`min-h-0 flex-1 overflow-y-auto max-md:flex-none max-md:overflow-visible ${className ?? ''}`.trim()} data-file-grid>
         <div role="list" className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-x-8 gap-y-8 px-[34px] pt-[22px] pb-8 max-md:grid-cols-1 max-md:px-4 max-md:pb-28">{children}</div>
@@ -65,6 +67,9 @@ function CatalogGridKolbox({ children, className }) {
     )
 }
 
+/* the old theme words: accepted, they draw `browser` (W4 run 2, on the retirement ledger) */
+const THEME_WORDS = ['kolbox', 'folio']
+
 export default function CatalogGrid(props) {
-  return props.variant === 'kolbox' ? <CatalogGridKolbox {...props} /> : <CatalogGridDefault {...props} />
+  return props.browser || THEME_WORDS.includes(props.variant) ? <CatalogGridBrowser {...props} /> : <CatalogGridDefault {...props} />
 }

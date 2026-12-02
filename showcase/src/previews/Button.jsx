@@ -38,7 +38,7 @@ export default function ButtonPreview({ variant = 'default', tone = 'default', s
       {/* folio (Folio batch A, 2026-11-22): the page actions (lg, primary and outline, a glyph after the label), the
           editor's tools (md, one lit) and its tool icon, on Folio's paper */}
       {variant === 'folio' && (
-        <div data-folio-theme="light" className="flex flex-wrap items-center gap-2 rounded bg-[var(--kol-folio-paper)] p-4 text-[var(--kol-folio-ink)]">
+        <div data-reader-theme="light" className="flex flex-wrap items-center gap-2 rounded bg-[var(--kol-reader-paper)] p-4 text-[var(--kol-reader-ink)]">
           <Button variant="folio" size="lg" tone="primary" glyph="+">Add a book</Button>
           <Button variant="folio" size="lg" glyph="⌄">All collections</Button>
           <Button variant="folio" iconLeft="search">Find</Button>

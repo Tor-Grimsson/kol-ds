@@ -1,5 +1,41 @@
 # @kolkrabbi/kol-shell
 
+## 0.137.0 — 2026-11-29
+
+Needs kol-theme ≥ 0.240.0 (peer floor raised). The theme words leave the names (plan-2026-11-29-one-set-fold W6). Names only: nothing renders differently.
+
+- **Classes on the markup:** ToolRail and AppFloatNav `kol-kolbox-icon` → `kol-icon-hairline`; ToolRail's dock `kol-kolbox-surface` → `kol-overlay-surface`; DocumentCapsule `kol-kolbox-chevron` → `kol-chevron`. The old classes still answer in kol-theme until 2026-12-29.
+
+## 0.136.0 — 2026-11-29
+
+Needs kol-theme ≥ 0.238.0 (peer floor raised). One component set (plan-2026-11-29-one-set-fold W4 run 2).
+
+- **AppFloatNav `variant="toolbar"`**: kolbox's transport on ToolRail's dock under a plain name; **`variant="phone"`**: kolbox's phone nav (four slots in a pill, More the whole nav), its fills `--kol-rail-field` and `-strong` from the theme. `kolbox` with `transport` draws `toolbar`, `kolbox` alone `phone`.
+- **DocumentCapsule `breadcrumb`**: the top rail's document title (the slash, the name and its chevron) under a plain name.
+- **CatalogPage `browser`** and **CatalogGrid `browser`**: the file browser frame and its grid under a plain name.
+- **Aliases** (retirement ledger): `variant="kolbox"` and `"folio"` stay accepted on all four and draw the plain builds above; every kolbox host draws as before, and the default theme measures as before.
+- **BREAKING (look, folio):** Folio's own transport is gone: `AppFloatNav variant="folio"` draws `toolbar`, which reads `time` and `playing`, not `timecode`. `variant="folio"` on DocumentCapsule, CatalogPage and CatalogGrid now draws the plain build too (it drew the default before; there are no such callers in this repo). Copies in `_tmp/2026-11-29-one-set-fold/*.pre-w4b.jsx`.
+
+## 0.135.0 — 2026-11-29
+
+Needs kol-theme ≥ 0.237.0 (peer floor raised).
+
+- **ToolRail `variant="dock"`** (plan-2026-11-29-one-set-fold W4 run 1): kolbox's tool dock under a plain name; a tool with `more` is `ButtonSplit iconOnly onMenu`; its rules and slot fills read `--kol-rail-line` and `--kol-rail-field`, set by the theme. **ToolRailSlot** is one look (`.kol-tool-slot`). The float default is unchanged. `variant="kolbox"` and `"folio"` are accepted and draw `dock` (retirement ledger).
+- **BREAKING (look, folio):** Folio's own toolbar row is gone; `variant="folio"` draws the dock. apps/folio draws its row itself. Copy in `_tmp/2026-11-29-one-set-fold/ToolRail.pre-w4a.jsx`.
+
+## 0.134.0 — 2026-11-29
+
+Needs kol-component ≥ 0.389.0 and kol-theme ≥ 0.235.0 (peer floors raised).
+
+- **MenuBar `variant="rail"`** (plan-2026-11-29-one-set-fold W3 run 2): kolbox's bar under a plain name, the top rail's 56 with `menus` and `children`, its lists the one `Menu`, its look the theme's `--kol-menubar-*`. `variant="kolbox"` and `"folio"` are accepted and draw `rail` (retirement ledger).
+- **BREAKING (look, folio):** Folio's own bar (48 between two rules, inline lists) is gone; `variant="folio"` draws `rail` in the theme's look. Copy in `_tmp/2026-11-29-one-set-fold/MenuBar.pre-w3b.jsx`.
+
+## 0.133.0 — 2026-11-29
+
+Needs kol-component ≥ 0.384.0 and kol-theme ≥ 0.230.0 (peer floors raised).
+
+- **`AppFloatNav`'s folio transport** (play, stop, loop) passes `keepFocus` to its Buttons: Button's `variant="folio"` is accepted and does nothing since kol-component 0.384.0 (plan-2026-11-29-one-set-fold 1.4), and the transport keeps the press off the focus as before. Its look is the theme's.
+
 ## 0.132.0 — 2026-11-27
 
 - **BREAKING: float is out** (ARCHITECTURE §8, 2026-11-27, no aliases). `FloatLayout` is gone, and the `FloatModuleHeader` re-export with it. The float chrome parts drop the `variant="float"` they passed to their controls and render on the default controls; `FloatActionMenu` loses its float look (`variant`, `surface`, `title`). `PropertyRail`, `AppFloatNav`, `FloatActionMenu` and `HubHome` stay.

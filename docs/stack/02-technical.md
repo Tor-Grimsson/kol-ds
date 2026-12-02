@@ -3,7 +3,7 @@ title: Twenty-two packages, one consumer each
 type: narrative
 status: draft
 created: 2026-10-14
-updated: 2026-10-14
+updated: 2026-11-29
 description: The technical draft of the KOL post
 aliases:
   - stack-technical
@@ -41,9 +41,8 @@ nothing else changes.
 foundation   kol-theme (all CSS)   kol-icons (344 icons, one loader)
 core         kol-component         kol-framework (site)   kol-shell (app)
 domain       workshop · dashboards · hardware · chess · content · foundry · store · styleguide · notes · deck
-engines      kol-markdown, kol-search, kol-growth, kol-tuner   (plain JS, no React; kol-growth's shapes and kol-tuner's tracing draw on a canvas)
+engines      kol-markdown, kol-search, kol-growth   (plain JS, no React; kol-growth's shapes draw on a canvas)
 clients      kol-media-client            (one package per service contract)
-app          design-editor               (the one built package)
 ```
 
 Two rules hold the tiers apart. Cross-package imports use the `@kolkrabbi/*` specifier; inside
@@ -120,6 +119,10 @@ it runs, and the system catches up rather than gating.
 The editor is also the one package that ships a build. It carries pixi, three and d3, and one
 `<DesignEditor />` export that owns its own router and state. Raw-source publishing exists so a
 consumer can read and patch a component; that argument does not reach a 4 MB compositor.
+
+On 2026-11-29 the editor left the system. kol-fxr holds all of it, and the
+mirror, its two apps and the build exception went to `_tmp/` (plan-2026-11-29-editor-leaves-the-ds). Every package
+here now ships raw source.
 
 ## Function first
 

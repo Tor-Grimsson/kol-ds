@@ -86,8 +86,8 @@ export default function SliderPreview({ variant = 'minimal' }) {
         <Slider variant="kolbox" aria-label="Scale" value={v} onChange={setV} className="w-48" />
         <Slider variant="kolbox" readout="input" aria-label="Density" value={v} onChange={setV} className="w-48" />
       </>)}
-      {/* folio (Folio batch A, 2026-11-22): the track with its value, on Folio's paper */}
-      {variant === 'folio' && <div data-folio-theme="light" className="w-56 rounded bg-[var(--kol-folio-paper)] p-4 text-[var(--kol-folio-ink)]"><Slider variant="folio" aria-label="Radius" value={v} onChange={setV} /></div>}
+      {/* folio: accepted, the minimal slider with its value; folio wears the kolbox theme (W2 run 2) */}
+      {variant === 'folio' && <div className="w-56"><Slider variant="folio" aria-label="Radius" value={v} onChange={setV} /></div>}
       {variant === 'panel' && (
         /* panel — the rack slider (was kol-hardware `Fader`): a 2px track and an 8px thumb.
          * Horizontal takes the row and shows a readout; vertical is a fixed height. A 500ms

@@ -36,9 +36,34 @@ export function FolioFrame({ className = 'max-w-[1440px]', attrs, children }) {
 
 export const Icon = ({ name, size = 16 }) => <KolIcon name={name} size={size} />
 
+/* Folio's page titles and section heads (SectionText's folio build until kol-component 0.393.0 drew exactly this,
+   plan-2026-11-29-one-set-fold W5): the `eyebrow` in Folio's label over the `headline` over the `body`, muted; `children`
+   after the body. `headlineSize` title (a page's), chapter or section; `headlineAs` h1 by default. `inline` sets the
+   three on one baseline row, the numbered section head: the eyebrow its number, `meta` the quiet fact after the headline. */
+const HEADLINE = { title: 'kol-reader-title', chapter: 'kol-reader-chapter', section: 'kol-reader-section' }
+export function SectionHead({ eyebrow, headline, headlineSize = 'title', headlineAs: H = 'h1', body, meta, inline = false, gap = 'gap-[12px]', slotClass = {}, className = '', children }) {
+  if (inline) {
+    return (
+      <div className={`kol-section-text--folio flex items-baseline whitespace-nowrap ${gap} ${className}`.trim()}>
+        {eyebrow != null && <p className="kol-reader-label kol-section-text-muted">{eyebrow}</p>}
+        <H className={HEADLINE[headlineSize]}>{headline}</H>
+        {meta && <p className="kol-reader-meta kol-section-text-muted">{meta}</p>}
+      </div>
+    )
+  }
+  return (
+    <div className={`kol-section-text--folio flex flex-col ${gap} ${className}`.trim()}>
+      {eyebrow != null && <p className="kol-reader-label kol-section-text-muted">{eyebrow}</p>}
+      <H className={`${HEADLINE[headlineSize]} ${slotClass.headline ?? ''}`.trim()}>{headline}</H>
+      {body && <p className="kol-reader-body kol-section-text-muted">{body}</p>}
+      {children}
+    </div>
+  )
+}
+
 export function Mark({ src = markSrc, size = 24 }) {
   /* the mark is drawn in ink; on Folio's night paper it turns with the ink */
-  return <img alt="" src={src} width={size} height={size} className="block shrink-0 [[data-folio-theme=dark]_&]:invert" />
+  return <img alt="" src={src} width={size} height={size} className="block shrink-0 [[data-reader-theme=dark]_&]:invert" />
 }
 
 export function Wordmark({ to = '/mockups' }) {

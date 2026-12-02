@@ -69,16 +69,16 @@ export function ImagePicker({ urlOf, onPick, onClose }) {
         leading={
           <div role="tablist" aria-label="Bucket" className="-my-2 -ml-4 mr-auto flex shrink-0 gap-[4px] px-[4px] pt-[10px]">
             {BUCKETS.map((b) => (
-              <button key={b.id} type="button" role="tab" aria-selected={bucket === b.id} onClick={() => setBucket(b.id)} className={`-mb-px flex flex-col items-start gap-[2px] px-[12px] pb-[10px] pt-[4px] text-left ${bucket === b.id ? 'shadow-[inset_0_-2px_0_var(--kol-folio-ink)]' : 'text-folio-muted hover:text-folio-ink'}`}>
-                <span className="kol-folio-control">{b.label}</span>
-                <span className="kol-folio-meta-sm text-folio-muted">{b.note}</span>
+              <button key={b.id} type="button" role="tab" aria-selected={bucket === b.id} onClick={() => setBucket(b.id)} className={`-mb-px flex flex-col items-start gap-[2px] px-[12px] pb-[10px] pt-[4px] text-left ${bucket === b.id ? 'shadow-[inset_0_-2px_0_var(--kol-reader-ink)]' : 'text-folio-muted hover:text-folio-ink'}`}>
+                <span className="kol-reader-control">{b.label}</span>
+                <span className="kol-reader-meta-sm text-folio-muted">{b.note}</span>
               </button>
             ))}
           </div>
         }>
         <div className="flex h-[52px] shrink-0 items-center gap-[12px] border-y border-folio-rule px-[16px]">
           <Input variant="kolbox" size="md" ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Find an image in ${here.label}`} className="min-w-0 flex-1" />
-          <span className="kol-folio-meta text-folio-muted">{state || `${list.length} images${list.length > SHOWN ? `, first ${SHOWN} shown — search to narrow` : ''}, esc`}</span>
+          <span className="kol-reader-meta text-folio-muted">{state || `${list.length} images${list.length > SHOWN ? `, first ${SHOWN} shown — search to narrow` : ''}, esc`}</span>
         </div>
         <div className="grid grid-cols-4 gap-[12px] overflow-y-auto p-[16px]">
           {list.slice(0, SHOWN).map((f) => (
@@ -86,10 +86,10 @@ export function ImagePicker({ urlOf, onPick, onClose }) {
               <span className="block aspect-[4/3] w-full overflow-hidden rounded-[2px] border border-folio-rule bg-folio-surface">
                 <img src={src(f)} alt="" loading="lazy" className="size-full object-cover transition-opacity group-hover:opacity-85" />
               </span>
-              <span className="kol-folio-meta truncate" title={f.key}>{f.name}</span>
+              <span className="kol-reader-meta truncate" title={f.key}>{f.name}</span>
             </button>
           ))}
-          {!state && !list.length && <p className="kol-folio-body col-span-4 py-[24px] text-folio-muted">No image matches “{q}” in {here.label}.</p>}
+          {!state && !list.length && <p className="kol-reader-body col-span-4 py-[24px] text-folio-muted">No image matches “{q}” in {here.label}.</p>}
         </div>
       </ModalShell>
     </div>

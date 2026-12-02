@@ -15,8 +15,10 @@ const ToggleBracket = ({
   onLabel = 'ON',
   variant = 'default',
   className = '',
+  accent,
   ...props
 }) => {
+  if (accent === 'secondary') props['data-accent'] = accent
   const handleClick = () => {
     if (onToggle) onToggle(!value)
     if (onChange) onChange(!value)

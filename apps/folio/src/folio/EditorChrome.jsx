@@ -3,7 +3,7 @@
    renders these same parts; only the writing surface and its toolbar change. */
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Button, ButtonGroup, CommandOverlay, Input, ModalDialog, Rail, TreeRow } from '@kolkrabbi/kol-component'
+import { Button, ButtonGroup, CommandOverlay, Input, ModalDialog } from '@kolkrabbi/kol-component'
 import { Icon } from './parts'
 import { SHELVES, DOCS } from './shelf'
 import { CODE_LANGS } from './Fence'
@@ -20,7 +20,7 @@ export function FindBar({ find, setFind, repl, setRepl, count, onPrev, onNext, o
     <div className="flex h-[48px] shrink-0 items-center gap-[10px] border-b border-folio-rule bg-folio-surface px-[56px]" onKeyDown={(e) => { if (e.key === 'Escape') onClose(); if (e.key === 'Enter') { e.preventDefault(); e.shiftKey ? onPrev() : onNext() } }}>
       <Icon name="search" />
       <Input variant="kolbox" autoFocus aria-label="Find" placeholder="Find" value={find} onChange={(e) => setFind(e.target.value)} className="w-[220px]" />
-      <span className="kol-folio-meta w-[64px] tabular-nums text-folio-muted">{count}</span>
+      <span className="kol-reader-meta w-[64px] tabular-nums text-folio-muted">{count}</span>
       <ButtonGroup layout="joined" variant="kolbox" ariaLabel="Matches" options={[{ icon: 'arrow-left', ariaLabel: 'Previous match', onPress: onPrev }, { icon: 'arrow-right', ariaLabel: 'Next match', onPress: onNext }]} />
       <Button variant="kolbox" pressed={matchCase} aria-pressed={matchCase} onClick={() => setMatchCase(!matchCase)}>Aa</Button>
       <span className="mx-[8px] h-[20px] w-px bg-folio-rule" />
@@ -34,7 +34,7 @@ export function FindBar({ find, setFind, repl, setRepl, count, onPrev, onNext, o
 
 /* ── the status bar: counts on the left; format, language and the view on the right ── */
 export const StatusBar = ({ left, children }) => (
-  <div className="kol-folio-meta flex h-[40px] shrink-0 items-center justify-between gap-[24px] whitespace-pre border-t border-folio-rule px-[56px]">
+  <div className="kol-reader-meta flex h-[40px] shrink-0 items-center justify-between gap-[24px] whitespace-pre border-t border-folio-rule px-[56px]">
     <p className="text-folio-muted">{left}</p>
     <div className="flex items-center gap-[24px]">{children}</div>
   </div>
@@ -48,16 +48,16 @@ export function NewOverlay({ onPick, onClose }) {
       <div className="grid grid-cols-3 gap-[12px] p-[24px]">
         <button type="button" autoFocus onClick={() => onPick('md')} className={card}>
           <span className="text-[16px] font-semibold">Markdown</span>
-          <span className="kol-folio-meta text-folio-muted">Headings, lists and links, with a preview beside it. Saved as .md.</span>
+          <span className="kol-reader-meta text-folio-muted">Headings, lists and links, with a preview beside it. Saved as .md.</span>
         </button>
         <button type="button" onClick={() => onPick('rich')} className={card}>
           <span className="text-[16px] font-semibold">Text</span>
-          <span className="kol-folio-meta text-folio-muted">Fonts, sizes and spacing, like a word processor. ⇧⌘T makes it plain.</span>
+          <span className="kol-reader-meta text-folio-muted">Fonts, sizes and spacing, like a word processor. ⇧⌘T makes it plain.</span>
         </button>
         <div className={`${card} hover:bg-transparent`}>
           <button type="button" onClick={() => onPick('code', 'js')} className="flex flex-col items-start gap-[8px] text-left">
             <span className="text-[16px] font-semibold">Code</span>
-            <span className="kol-folio-meta text-folio-muted">Coloured as you type. Pick a language:</span>
+            <span className="kol-reader-meta text-folio-muted">Coloured as you type. Pick a language:</span>
           </button>
           <span className="flex flex-wrap gap-[4px]">
             {CODE_LANGS.map(([e, , label]) => <Button variant="kolbox" key={e} onClick={() => onPick('code', e)}>{label}</Button>)}
@@ -80,7 +80,8 @@ export function LibraryTree({ current, onContext, reading = false, className = '
   const [shut, setShut] = useState(() => new Set(SHELVES.map((s) => s.id).filter((id) => id !== DOCS.find((d) => pathOf(d) === current)?.shelf)))
   const toggle = (id) => setShut((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n })
   return (
-    <Rail variant="folio" aria-label="Library" className={className}>
+    /* the library's edge: a bare aside (Rail's folio build until kol-component 0.391.0 drew exactly this, plan-2026-11-29-one-set-fold W4) */
+    <aside aria-label="Library" className={`flex min-w-0 flex-col overflow-hidden ${className}`.trim()}>
       <div className="shrink-0 px-[16px] pb-[8px] pt-[16px]">
         <Input variant="kolbox" size="md" aria-label="Filter the library" placeholder="Filter" value={q} onChange={(e) => setQ(e.target.value)} className="w-full" />
       </div>
@@ -91,16 +92,19 @@ export function LibraryTree({ current, onContext, reading = false, className = '
           const open = q.trim() || !shut.has(s.id)
           return (
             <div key={s.id}>
-              <TreeRow variant="folio" label={s.label} count={list.length} expanded={Boolean(open)} onToggle={() => toggle(s.id)} />
+              {/* the shelf row (TreeRow's folio build until kol-component 0.393.0 drew exactly this, plan-2026-11-29-one-set-fold W5) */}
+              <button type="button" aria-expanded={Boolean(open)} onClick={() => toggle(s.id)} className="kol-tree-row--folio kol-tree-row--folio-shelf flex h-[32px] w-full items-center gap-[8px] rounded-[3px] px-[8px] text-left">
+                <Icon name={open ? 'chevron-down' : 'chevron-right'} size={12} />{s.label}<span className="kol-tree-row-count ml-auto">{list.length}</span>
+              </button>
               {open && list.map((d) => {
                 const path = pathOf(d)
-                return <TreeRow variant="folio" key={d.key} href={path} linkComponent={Link} label={d.title} active={path === current} title={d.title} onContextMenu={(e) => onContext?.(e, path, d.title)} />
+                return <Link key={d.key} to={path} aria-current={path === current ? 'page' : undefined} title={d.title} onContextMenu={(e) => onContext?.(e, path, d.title)} className={`kol-tree-row--folio${path === current ? ' is-active' : ''} block truncate rounded-[3px] py-[6px] pl-[28px] pr-[8px]`}>{d.title}</Link>
               })}
             </div>
           )
         })}
       </nav>
-    </Rail>
+    </aside>
   )
 }
 

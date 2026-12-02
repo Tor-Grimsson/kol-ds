@@ -63,6 +63,7 @@ import useMediaQuery from '../hooks/useMediaQuery.js'
  * @param {string}    canvasBg     canvas column background (default var(--kol-surface-primary))
  * @param {string|number} height   shell height (default '100dvh'; pass a bounded value to embed)
  * @param {string}    className    extra classes merged onto the shell root
+ * @param {boolean}   docked       the docked build below: whole Rails, a floating `toolbar` and `canvasFooter`, phone stacking
  */
 function EditorShellDefault({
   topbar,
@@ -181,24 +182,26 @@ function Rail({ side, header, footer, width, resizable, children }) {
   )
 }
 
-/* ── kolbox (plan-2026-11-18-kolbox-system W31.2 batch 5, 2026-11-18) ─────────────────────────────────────────────────
- * kolbox's Shell (plan 3.1), carried from apps/kolbox/src/ui/Shell.jsx: `topbar`, then `left`, the canvas (children),
- * `right`; no gutters, the regions' own edge lines shared, radius 12 on the outer shell only. The rails are fixed, the
- * canvas flexes. `canvasFooter` (kolbox's timeline) floats over the canvas's foot, the canvas's width, under neither
- * rail, out of the layout flow; `toolbar` (the tool dock or the transport) floats at the canvas's bottom centre, 12 above (Figma's, W3)
- * its foot, and an open canvasFooter covers it. Under 768: the canvas on top, the canvasFooter under it (its lanes keep
- * 768 and slide sideways), then both rails in one column at half the display, the right rail first. */
-function EditorShellKolbox({ topbar, left, right, canvasFooter, toolbar, children, className = '' }) {
+/* ── docked (kolbox's Shell, plan-2026-11-18-kolbox-system W31.2 batch 5; a plain prop since plan-2026-11-29-one-set-fold
+ * W4 run 2) ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+ * `docked`: kolbox's Shell (plan 3.1), carried from apps/kolbox/src/ui/Shell.jsx: `topbar`, then `left`, the canvas (children),
+ * `right`; the rails are whole docked Rails (`Rail mode="docked"`) the caller passes, no gutters, the regions' own edge lines
+ * shared. The rails are fixed, the canvas flexes. `canvasFooter` (the timeline) floats over the canvas's foot, the
+ * canvas's width, under neither rail, out of the layout flow; `toolbar` (the tool dock or the transport) floats at the
+ * canvas's bottom centre, 12 above (Figma's, W3) its foot, and an open canvasFooter covers it. Under 768: the canvas on
+ * top, the canvasFooter under it (its lanes keep 768 and slide sideways), then both rails in one column at half the
+ * display, the right rail first. Its look is the theme's (kol-theme `.kol-editor-shell--docked`). */
+function EditorShellDocked({ topbar, left, right, canvasFooter, toolbar, children, className = '' }) {
   const phone = useMediaQuery('(max-width: 767px)')
   const canvas = (
-    <main className="kol-editor-canvas--kolbox relative min-w-0 flex-1 overflow-hidden" data-canvas>
+    <main className="kol-editor-canvas--docked relative min-w-0 flex-1 overflow-hidden" data-canvas>
       {children}
       {toolbar && <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center pb-3 *:pointer-events-auto max-md:px-2" data-toolbar>{toolbar}</div>}
       {canvasFooter && !phone && <div className="absolute inset-x-0 bottom-0 z-20" data-timeline>{canvasFooter}</div>}
     </main>
   )
   return (
-    <div className={`kol-editor-shell--kolbox relative flex h-full flex-col overflow-hidden ${className}`.trim()} data-shell>
+    <div className={`kol-editor-shell--docked relative flex h-full flex-col overflow-hidden ${className}`.trim()} data-shell>
       {topbar}
       {phone ? (
         <>
@@ -217,6 +220,9 @@ function EditorShellKolbox({ topbar, left, right, canvasFooter, toolbar, childre
   )
 }
 
+/* the old theme words: accepted, they draw `docked` (W4 run 2, on the retirement ledger) */
+const THEME_WORDS = ['kolbox', 'folio']
+
 export default function EditorShell(props) {
-  return props.variant === 'kolbox' ? <EditorShellKolbox {...props} /> : <EditorShellDefault {...props} />
+  return props.docked || THEME_WORDS.includes(props.variant) ? <EditorShellDocked {...props} /> : <EditorShellDefault {...props} />
 }

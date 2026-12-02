@@ -23,7 +23,7 @@ related:
 |---|---|---|
 | Focus ring | — | the blue ring fixed in KOL itself |
 | Gates | — | the gates run over `packages/design-editor` |
-| Copies | [[../../documentation/04-compositions/14-design-editor-system\|design-editor system]] | the editor's copies swapped for KOL's; TransportBar rebuilt from KOL parts |
+| Copies | design-editor system | the editor's copies swapped for KOL's; TransportBar rebuilt from KOL parts |
 | Icons | [[../../documentation/02-icons/INDEX\|icons]] | one icon system — `Icon` only; the settings X fixed in kol-icons (the glyph is never the click target) |
 | Inspector | — | 75 browser tooltips → KOL `Tooltip`; one toggle look; labels only where ambiguous; the `S` sheet stays on screen |
 

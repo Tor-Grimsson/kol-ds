@@ -4,7 +4,7 @@ export const meta = {
   title: "LabeledControl",
   type: "reference",
   status: "active",
-  updated: "2026-11-12",
+  updated: "2026-11-29",
   tags: [
     "domain/components",
     "domain/components/molecules",
@@ -44,6 +44,17 @@ text or an icon with text. Compose any
 control as children — a Slider, an Input, a Dropdown. `hint` appends a
 secondary lower-weight readout after the label — useful for current-value
 displays like `Columns · 4`.
+
+## Theme
+
+One LabeledControl, one markup; its look is the theme's (plan-2026-11-29-one-set-fold W2).
+The label's type and ink, its column, the gaps, the row's least height and the
+control body are `--kol-label-*` properties. The default theme leaves them unset;
+`data-theme-variant="kolbox"` sets kolbox's: the label the UI text 11 / 16 in
+oq-64, horizontal a 76 column 8 from the control, the row at least 24, stacked
+4 over a row of controls 4 apart. `controlFirst` puts the control before its
+label, for every row. `variant="kolbox"` and `variant="folio"` are accepted and
+do nothing.
 
 ## Props
 

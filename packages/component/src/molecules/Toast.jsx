@@ -7,7 +7,7 @@ import Link from '../atoms/Link.jsx'
  * Toast — One short message on a floating row, with one action (plan-2026-11-18-kolbox-system W31.2 batch 4,
  * 2026-11-18; kolbox's Toast, Figma 288:7452). One row: the message (Inter 11 / 15 medium, the ink) then one `Link`,
  * 12 apart; padding 8 top and bottom, 12 right, 16 left; radius 12; the secondary surface on the one floating surface
- * (`.kol-kolbox-surface`), clipped. Its one look. Feedback.
+ * (`.kol-overlay-surface`), clipped. Its one look. Feedback.
  *
  *   toast({ message: 'Saved', action: 'Show in Files', onAction })   // from anywhere: raises it in the ToastHost
  *   <ToastHost />                                                     // once, at the app's root
@@ -19,7 +19,7 @@ import Link from '../atoms/Link.jsx'
 export default function Toast({ message = 'File moved', action = 'Show in kol-ds-ui [library files]', onAction }) {
   return (
     <div role="status" data-toast
-      className="kol-toast kol-kolbox-surface flex items-center gap-3 overflow-clip py-2 pr-3 pl-4">
+      className="kol-toast kol-overlay-surface flex items-center gap-3 overflow-clip py-2 pr-3 pl-4">
       <span className="kol-toast-message shrink-0 whitespace-nowrap">{message}</span>
       {action && <Link onClick={onAction}>{action}</Link>}
     </div>

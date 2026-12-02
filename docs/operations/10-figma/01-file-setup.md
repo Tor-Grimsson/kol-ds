@@ -28,7 +28,7 @@ A master stays in the KOL library **only if it belongs to a published KOL packag
 
 ## The files
 
-Fourteen files, in the folder's order (checked against the folder 2026-11-08; `covers` in the folder is a stray file, not part of the set). **Every Figma agent reads this table before its first call** — a file missing here is a file the agent doesn't know exists.
+Fifteen files, in the folder's order (checked against the folder 2026-11-08; `covers` in the folder is a stray file, not part of the set). **Every Figma agent reads this table before its first call** — a file missing here is a file the agent doesn't know exists.
 
 | File | Key | Type | Holds | Published |
 |---|---|---|---|---|
@@ -46,7 +46,8 @@ Fourteen files, in the folder's order (checked against the folder 2026-11-08; `c
 | `modular--kol-ds-ui` | fqkq6IOFPPMFDRYWNwEDBR | family | rack, rack-hub, mixer, mixer-hub | yes |
 | `presentation--kol-ds-ui` | 265LaCcBZ2rPxdtWr2fEn2 | family | presentation, presentation-hub — screens only | no |
 | `metric--kol-ds-ui` | 5zfJNoF3I9vOXjwUqryBKY | family | metric | yes |
-| `editor--kol-ds-ui` | MjcVTXxsOUjCeZ419Bk5J5 | family | editor, labs, randomiser, Morph, float editor, editor-hub | yes |
+| `editor--kol-ds-ui` | MjcVTXxsOUjCeZ419Bk5J5 | family | editor, labs, randomiser, Morph, float editor, editor-hub. fxr's current shape lives in `fxr--kol` | yes |
+| `fxr--kol` | uaSKxmR49yOgWg9c3fTwpi | family | kol-fxr's own parts (Frame, Panels) and screens (Home and Library, Editor, Labs, Morph, Randomiser, Monitor, Write, Type and Tuner, Phone); local `fxr` colours (the blue and the selected tile); base parts are instances from ❖ library--kol-ds-ui. Made by the user 2026-11-29 | no |
 
 
 No showcase file: the showcase is the code rendering the library.

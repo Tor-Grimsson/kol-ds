@@ -65,5 +65,6 @@ Six variants over one anatomy — `default · catalog · print · article · wor
   {"prop":"expandedContent","type":"ReactNode","def":"—","desc":"What the expanded card shows beside the media."},
   {"prop":"selected","type":"boolean","def":"false","desc":"Selected state (border steps up)."},
   {"prop":"href · onClick · onNavigate","type":"string | function","def":"—","desc":"A card with href is an <a>; onClick makes an operable <article>; onNavigate is the SPA seam."},
-  {"prop":"className","type":"string","def":"''","desc":"Extra classes on the card."}
+  {"prop":"className","type":"string","def":"''","desc":"Extra classes on the card."},
+  {"prop":"file","type":"{ id, name, thumb, modified, size, mark, starred, icon }","def":"—","desc":"Draws the record card (kolbox's file card, the one-set fold W5): the 16:9 cover with the mark, download and star, the 59 foot with the name, date and size, the cog and trash; onOpen, onDownload, onStar, onSettings, onRemove, onMenu, media and meta. variant=\"kolbox\" is accepted and nothing."}
 ]} />

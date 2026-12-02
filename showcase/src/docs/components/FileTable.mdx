@@ -1,0 +1,59 @@
+export const meta = {
+  id: "2.87.0",
+  slug: "file-table",
+  title: "FileTable",
+  type: "reference",
+  status: "active",
+  updated: "2026-11-29",
+  tags: [
+    "domain/components",
+    "domain/components/organisms",
+    "domain/data",
+    "pattern/display",
+  ],
+  description: "A list of files.",
+  aliases: [
+    "file-table",
+  ],
+  reuses: [
+    "kol-table-head 1★",
+    "kol-table-row 1★",
+  ],
+}
+
+<Preview name="FileTable" />
+
+## Installation
+
+<Install name="FileTable" />
+
+## Usage
+
+```jsx
+import { FileTable } from '@kolkrabbi/kol-component'
+
+<FileTable rows={files} sort="modified" onOpen={open} />
+```
+
+## Variants
+
+One build: kolbox's file list, carried from Table's `variant="kolbox"` (its own
+part since the one-set fold, 2026-11-29). The head row (39), then one row per
+file, 48 high, touching: the star's 33, Name at half the row, then Last
+modified, Created and Active in file (and Size) sharing the rest; under 768
+Created and Active in file give way. A row opens on a double click or Enter.
+The cog and the trash, with either handler, add the Size column and the actions
+gutter. The look is Table's `list`.
+
+## Props
+
+<Api name="FileTable" rows={[
+  {"prop":"rows","type":"array","def":"[]","desc":"The files: { id, name, modified, created, size, starred, icon }."},
+  {"prop":"sort","type":"modified | created | name","def":"—","desc":"The sorted column, in the ink with its arrow."},
+  {"prop":"onOpen","type":"(file) => void","def":"—","desc":"A row's double click or Enter."},
+  {"prop":"onStar","type":"(file) => void","def":"—","desc":"The star, lit while file.starred; absent, the column is empty."},
+  {"prop":"onSettings","type":"(file) => void","def":"—","desc":"The cog."},
+  {"prop":"onRemove","type":"(file) => void","def":"—","desc":"The trash."},
+  {"prop":"onMenu","type":"(file, event) => void","def":"—","desc":"Right click."},
+  {"prop":"className","type":"string","def":"''","desc":"On the list."}
+]} />

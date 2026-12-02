@@ -4,7 +4,7 @@ export const meta = {
   title: "Button",
   type: "reference",
   status: "active",
-  updated: "2026-07-30",
+  updated: "2026-11-29",
   tags: [
     "domain/components",
     "domain/components/atoms",
@@ -54,7 +54,18 @@ lg 8/20. `primary` is the default; **nothing defaults to `outline`** (standing
 law — outline needs a stated reason at the call site).
 
 Icon-only is a geometry condition, not a variant: `.kol-btn-icon` pads equally
-on all sides at every variant, giving square 24/30/36 boxes.
+on all sides at every variant, giving square 24/30/36 boxes. An icon-only button
+with an `aria-label` names itself in a Tooltip unless it already sits in one.
+
+## Theme
+
+One Button, one markup; its look is the theme's (plan-2026-11-29-one-set-fold 1.4).
+Height, padding, radius, type, the glyph's size and line, the focus line and the
+tone fills are `--kol-btn-*` properties. The default theme leaves them unset and
+draws the ladder above; `data-theme-variant="kolbox"` sets kolbox's values: one
+size, 24 high, 12 in, radius 4, Inter 11 / 16, a 16 glyph, unset tone the field,
+`primary` the accent, an icon-only button lit by a 24 layer behind its glyph.
+`variant="kolbox"` and `variant="folio"` are accepted and do nothing.
 
 ## Props
 
@@ -66,5 +77,7 @@ on all sides at every variant, giving square 24/30/36 boxes.
   {"prop":"href","type":"string","def":"—","desc":"Renders an `<a>` instead of a button."},
   {"prop":"onClick","type":"function","def":"—","desc":"Click handler (renders a `<button>`)."},
   {"prop":"disabled","type":"boolean","def":"false","desc":"Disabled state."},
+  {"prop":"glyph","type":"ReactNode","def":"—","desc":"A character after the label (`+`, `⌄`, `→`), `.kol-btn-glyph`."},
+  {"prop":"keepFocus","type":"boolean","def":"false","desc":"A press does not take the focus (mousedown is prevented), so an editor's selection stays."},
   {"prop":"children","type":"ReactNode","def":"—","desc":"Button label."}
 ]} />

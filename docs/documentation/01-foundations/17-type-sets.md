@@ -16,7 +16,7 @@ sources:
   - packages/framework/src/MarkdownPage.jsx
   - packages/theme/kol-typography.css
   - packages/theme/kol-type-roles.css
-  - packages/theme/kol-type-folio-classes.css
+  - packages/theme/kol-type-reader-classes.css
 tags:
   - domain/tokens
 related:
@@ -119,8 +119,8 @@ on the ramp, so most of its roles move by up to 1px.
 
 ## Folio reader — `.kol-folio-*` (to join `MarkdownPage` as a variant)
 
-Source: `packages/theme/kol-type-folio-classes.css` (`kol-reader-*` in apps/folio until 2026-11-22), the reader's own family on Inter. The reading text scales with the reader's
-size setting (`--kol-folio-prose-size`, 16 by default) and everything inside it is in em; the steps below are at 16.
+Source: `packages/theme/kol-type-reader-classes.css` (`kol-reader-*` in apps/folio until 2026-11-22), the reader's own family on Inter. The reading text scales with the reader's
+size setting (`--kol-reader-prose-size`, 16 by default) and everything inside it is in em; the steps below are at 16.
 
 | Role | Today (size/lh, weight) | Step | Change |
 |---|---|---|---|

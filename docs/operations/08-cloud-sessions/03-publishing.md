@@ -3,7 +3,7 @@ title: Publishing
 type: reference
 status: active
 created: 2026-09-28
-updated: 2026-09-28
+updated: 2026-11-29
 description: The cloud prepares, the user publishes
 tags:
   - domain/workflow
@@ -41,8 +41,6 @@ cd packages/<name>
 pnpm publish --no-git-checks
 npm view @kolkrabbi/<package-name> version     # matches the bump
 ```
-
-`design-editor` builds itself on publish (`prepublishOnly`).
 
 ## Handoff
 

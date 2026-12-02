@@ -86,8 +86,10 @@ export default function IconFrame({
   href,
   tone = 'default',
   className = '',
+  accent,
   ...rest
 }) {
+  if (accent === 'secondary') rest['data-accent'] = accent
   if (!name) return null
   const radiusCls = radius === 'full' ? ' kol-icon-frame-radius-full' : ''
   const resolvedIconSize = iconSize ?? GLYPH[size] ?? GLYPH.md

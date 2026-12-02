@@ -3,7 +3,7 @@ title: Color
 type: reference
 status: active
 created: 2026-07-09
-updated: 2026-08-01
+updated: 2026-11-28
 description: Four identity anchors and seven brand ramps
 aliases:
   - color
@@ -39,6 +39,22 @@ Semantic identity tokens — consume these, not raw stops, for brand-tinted UI:
 ### Accent tints
 
 `--kol-accent-tint` (accent at 25%, the selected wash) and `--kol-accent-tint-soft` (accent at 15%, the soft selected wash) are `color-mix` of `--kol-accent-primary` into transparent, in `kol-color.css` beside `--kol-accent-primary-strong`, defined in every theme and variant; the `folio` variant sets `--kol-accent-tint` to folio's solid mint instead ([[01-tokens|tokens]], Theme variants). Library names: `accent/tint`, `accent/tint-soft`.
+
+### The second accent and `accent="secondary"`
+
+| Token | Default (`kol-color.css`, `:root`) | Set by |
+|---|---|---|
+| `--kol-accent-secondary` | `var(--kol-accent-primary)` | the brand layer (`red-200`), the kolbox theme (`#fabd2f` dark, `#9c4a1e` light) |
+| `--kol-accent-on-secondary` | `var(--kol-accent-on-primary)` | the brand layer, the kolbox theme (`#1d2021` dark, `#f9f5d7` light) |
+| `--kol-accent-secondary-strong` | the secondary at 80% into the surface | (mixed) |
+| `--kol-accent-secondary-tint` | the secondary at 25% (kolbox dark 16%) | (mixed) |
+| `--kol-accent-secondary-tint-soft` | the secondary at 15% | (mixed) |
+
+Every base part that draws the accent (Button, ButtonSplit, ToggleSwitch, ToggleCheckbox, Slider, TabsRow, Menu and the rest)
+takes `accent="primary" | "secondary"` (default primary). `secondary` stamps `data-accent="secondary"` on the part, and ONE
+rule (`[data-accent="secondary"]`, `kol-color.css`) points `--kol-accent-primary`, `-on-primary`, `-primary-strong`, the two
+tints, `--kol-focus-ring` and `--kol-border-focus` at the secondary's, on the part and inside it. A theme with no secondary
+draws its primary. Added 2026-11-28 (KolboxAccentBlueAndSecondary, kol-fxr).
 
 ## The ramps
 

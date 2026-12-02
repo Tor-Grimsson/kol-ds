@@ -1,7 +1,7 @@
 # Plan — The iconset's icons into the code
 
 **Raised:** 2026-11-23, the user. Points verbatim: "I need the icons to the code. how are we doing that?", "ok whats the plan then".
-**Status:** Editor (2026-11-23), Signal (W4–W7, 2026-11-27) and the Interface first pass (W8, 2026-11-28) built in Figma and code, unpublished. Open: W9, his Interface review round (54 points, waiting on his go), then publish.
+**Status:** 🏁 CLOSED 2026-11-28. W1 to W18 built and published (`@kolkrabbi/kol-icons@0.74.1`); leftovers parked at `backlog/2026-11-28-icons-parked.md`; milestone `session-log/2026-11-28-MILESTONE-icons-to-code.md`. Earlier status, for the record: Editor (2026-11-23), Signal (W4–W7, 2026-11-27) and the Interface first pass (W8, 2026-11-28) built in Figma and code, unpublished. Open: W9, his Interface review round (54 points, waiting on his go), then publish.
 **Shape:** W › phase › list.
 **Laws carried:** the recipe is `docs/operations/10-figma/04-icon-export.md`, followed step for step; Figma is read only, nothing in the iconset file changes; names stay as they are; a removed file goes to `_tmp/`, never deleted; nothing publishes without his word; one check at the end.
 **How a phase closes:** measurable acceptance line first, then the icon gates green, then the changed icons seen at 24, old beside new, in an artifact.

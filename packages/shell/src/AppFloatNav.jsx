@@ -97,6 +97,9 @@ import { Input, Menu } from '@kolkrabbi/kol-component'
  * @param {'transport'} variant  `transport` — Labs' transport, what TransportPill drew: `items` are actions
  *                              `[{ id, icon, label, onPress?, selected? }]`, `sheetFor` `{ [id]: rows }` opens rows above a
  *                              slot, it folds to the RIGHT edge; see `Transport` below
+ * @param {'toolbar'|'phone'} variant  THE EDITOR'S TWO (kolbox's, plain variants since plan-2026-11-29-one-set-fold W4 run 2):
+ *                              `toolbar` the transport on ToolRail's dock (play, pause, rewind, stop, the time, loop and its
+ *                              length), `phone` the phone's page nav (four slots in a pill and More); see below
  */
 export const APP_FLOAT_NAV_VARIANTS = {
   /* `mobile` was PhoneNav's `nav` (user ruling 2026-10-30: renamed so it is not reached for off mobile); there is no `nav` */
@@ -113,10 +116,16 @@ const activePath = (items, path) => items
   .filter((i) => (i.path === '/' ? path === '/' : path === i.path || path.startsWith(`${i.path}/`)))
   .sort((a, b) => b.path.length - a.path.length)[0]?.path
 
+/* the old theme words: accepted, they draw the builds that replaced them (W4 run 2, on the retirement ledger): `kolbox`
+ * with `transport` and `folio` draw `toolbar`, `kolbox` alone draws `phone`. Folio's own transport went to
+ * `_tmp/2026-11-29-one-set-fold/AppFloatNav.pre-w4b.jsx`. */
+const THEME_WORDS = { kolbox: (p) => (p.transport ? 'toolbar' : 'phone'), folio: () => 'toolbar' }
+
 export default function AppFloatNav(props) {
-  if (props.variant === 'folio') return <TransportFolio {...props} />
-  if (props.variant === 'kolbox') return props.transport ? <TransportKolbox {...props} /> : <PhoneNavKolbox {...props} />
-  return props.variant === 'transport' ? <Transport {...props} /> : <FloatNav {...props} />
+  const v = Object.hasOwn(THEME_WORDS, props.variant ?? '') ? THEME_WORDS[props.variant](props) : props.variant
+  if (v === 'toolbar') return <TransportToolbar {...props} />
+  if (v === 'phone') return <PhoneNavPhone {...props} />
+  return v === 'transport' ? <Transport {...props} /> : <FloatNav {...props} />
 }
 
 function FloatNav({ items = [], currentPath = '/', onNavigate, actions = [], shape = 'bar', variant, placement: placementProp, border: borderProp, shadow: shadowProp, active: activeProp, foldable: foldableProp, folded, onFoldChange, moreKeepsOpen: keepsOpenProp, moreItems, sheetItems, dock: dockProp, menuBorder = false, surface = 'solid', labels = false, foldSide = 'left', foldTone }) {
@@ -434,17 +443,16 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
   )
 }
 
-/* ── kolbox (plan-2026-11-18-kolbox-system W31.2 batch 5, 2026-11-18) ─────────────────────────────────────────────────
- * `variant="kolbox"`: kolbox's floating nav, both of its members (TransportPill and PhoneNav are this component's
- * aliases, so both kolbox twins land here). `transport` — kolbox's ToolbarTransport; unset — kolbox's RailPhone. */
+/* ── toolbar and phone (kolbox's floating nav, plan-2026-11-18-kolbox-system W31.2 batch 5, 2026-11-18; plain variants since
+ * plan-2026-11-29-one-set-fold W4 run 2) ──────────────────────────────────────────────────────────────────────────────
+ * `variant="toolbar"` kolbox's ToolbarTransport, `variant="phone"` kolbox's RailPhone. */
 
-/* THE TRANSPORT (Figma plan 19.1, W15, W20.1), carried from apps/kolbox/src/ui/ToolbarTransport.jsx: on ToolRail kolbox's
- * shell, Play and Pause each a slot with the current state lit, Rewind, Stop and the time; after a rule, Loop and its
+/* THE TRANSPORT (Figma plan 19.1, W15, W20.1), carried from apps/kolbox/src/ui/ToolbarTransport.jsx: on ToolRail's dock, Play and Pause each a slot with the current state lit, Rewind, Stop and the time; after a rule, Loop and its
  * length ("Loop / 4 s", the length's words as the field's prefix, on one line, the value hugging its text), the
  * Timeline slot (`onTimeline`, lit while `timeline` is up) and `more` (further slots). The length commits on Enter or
  * blur; a unit is part of the value. kolbox's words, no twin in the default transport's props: playing, time, loop,
  * loopLength, timeline, onPlay(on), onRewind, onStop, onLoop(on), onLoopLength(seconds), onTimeline, more. */
-function TransportKolbox({ playing = false, time = 0, loop = false, loopLength = 4, timeline = false, onPlay, onRewind, onStop, onLoop, onLoopLength, onTimeline, more, className = '' }) {
+function TransportToolbar({ playing = false, time = 0, loop = false, loopLength = 4, timeline = false, onPlay, onRewind, onStop, onLoop, onLoopLength, onTimeline, more, className = '' }) {
   const length = `${loopLength} s`
   const commit = (e) => {
     const n = parseFloat(e.target.value)
@@ -453,12 +461,12 @@ function TransportKolbox({ playing = false, time = 0, loop = false, loopLength =
   }
   return (
     <ToolRail
-      variant="kolbox"
-      className={`kol-transport--kolbox ${className}`.trim()}
+      variant="dock"
+      className={`kol-transport--toolbar ${className}`.trim()}
       end={
         <>
           <ToolRailSlot icon="repeat" label="Loop" lit={loop} onClick={() => onLoop?.(!loop)} />
-          <Input variant="kolbox"
+          <Input size="sm"
             key={length}
             prefix="Loop /"
             aria-label="Loop length in seconds"
@@ -482,35 +490,17 @@ function TransportKolbox({ playing = false, time = 0, loop = false, loopLength =
   )
 }
 
-/* ── folio (Folio migration batch D, 2026-11-22) ──────────────────────────────────────────────────────────────────────
- * `variant="folio" transport`: Folio's ToolTransport, carried from apps/folio's EditorChrome.jsx (Folio has no phone
- * nav, so the transport is the look's one member). Play (Pause while playing, lit), Stop and Loop (lit while on), each a
- * 32 square with a 20 glyph, 4 apart, then the time and its total. Words: `timecode` `{ current, total }` (the default
- * transport's; Folio's `time` and `total`); kolbox's `playing`, `onPlay(on)`, `onStop`, `loop`, `onLoop(on)`. The slots
- * are `Button variant="folio" iconOnly` (Folio's ToolIcon, batch A). */
-function TransportFolio({ playing = false, onPlay, onStop, loop = false, onLoop, timecode, className = '' }) {
-  const tc = timecode == null ? {} : typeof timecode === 'string' ? { current: timecode } : timecode
-  return (
-    <span role="group" aria-label="Transport" className={`kol-transport--folio flex shrink-0 items-center gap-[4px] ${className}`.trim()}>
-      <Button variant="folio" iconOnly={playing ? 'pause' : 'play'} aria-label={playing ? 'Pause' : 'Play'} pressed={playing} onClick={() => onPlay?.(!playing)} />
-      <Button variant="folio" iconOnly="stop" aria-label="Stop" onClick={onStop} />
-      <Button variant="folio" iconOnly="repeat" aria-label="Loop" pressed={loop} onClick={() => onLoop?.(!loop)} />
-      <span className="kol-transport-time whitespace-pre px-[8px] tabular-nums">{tc.current}{tc.total != null && <span className="kol-transport-total">{` / ${tc.total}`}</span>}</span>
-    </span>
-  )
-}
-
-/* THE PHONE NAV (round 4, W15), carried from apps/kolbox/src/ui/RailPhone.jsx: the real hub's phone nav in kolbox's
- * look. AppFloatNav's words: `items` [{ path, icon, label, onPress }] in rail order (the app's rows; kolbox's `run` is
+/* THE PHONE NAV (round 4, W15), carried from apps/kolbox/src/ui/RailPhone.jsx: the real hub's phone nav, its look the
+ * theme's (kol-theme `.kol-phone-nav`). AppFloatNav's words: `items` [{ path, icon, label, onPress }] in rail order (the app's rows; kolbox's `run` is
  * `onPress`), `currentPath`. More than five, so the first four sit in the pill and the fifth slot is More; More is the
  * whole nav, titled "More", the current page lit; while it is open the pill gives way (its place kept) and More turns to
  * its × ("Close"); a pick or a press off it closes it. The active slot is the current page's (a page reached through More
  * lights More). Geometry: 66 high, 56 slots 4 apart, 28 glyphs, More its own 66 circle 8 off the pill, 16 off the
  * window's foot. */
-const KOLBOX_IN_BAR = 4
-const kolboxAt = (row, path) => path === row.path || path.startsWith(`${row.path}/`)
-const SlotKolbox = ({ icon, label, lit, onClick, round = false, refEl }) => (
-  <Tooltip variant="kolbox" label={label}>
+const PHONE_IN_BAR = 4
+const phoneAt = (row, path) => path === row.path || path.startsWith(`${row.path}/`)
+const SlotPhone = ({ icon, label, lit, onClick, round = false, refEl }) => (
+  <Tooltip label={label}>
     <button
       ref={refEl}
       type="button"
@@ -519,24 +509,24 @@ const SlotKolbox = ({ icon, label, lit, onClick, round = false, refEl }) => (
       onClick={onClick}
       className={`kol-phone-nav-slot${lit ? ' is-lit' : ''}${round ? ' is-round size-[66px]' : ' size-14'} inline-flex shrink-0 items-center justify-center rounded-full outline-none focus-visible:outline-solid focus-visible:outline-1`}
     >
-      <IconLoader name={icon} size={28} className="kol-kolbox-icon shrink-0" />
+      <IconLoader name={icon} size={28} className="kol-icon-hairline shrink-0" />
     </button>
   </Tooltip>
 )
 
-function PhoneNavKolbox({ items = [], currentPath = '/' }) {
+function PhoneNavPhone({ items = [], currentPath = '/' }) {
   const [open, setOpen] = useState(false)
   const moreRef = useRef(null)
-  const active = items.find((r) => kolboxAt(r, currentPath))
-  const inBar = items.slice(0, KOLBOX_IN_BAR)
+  const active = items.find((r) => phoneAt(r, currentPath))
+  const inBar = items.slice(0, PHONE_IN_BAR)
   const litMore = open || (active && !inBar.includes(active))
   return (
-    <nav aria-label="Pages" className="kol-phone-nav--kolbox pointer-events-none fixed inset-x-0 bottom-4 z-40 flex items-center justify-center gap-2 pb-[env(safe-area-inset-bottom)] *:pointer-events-auto" data-rail-phone>
+    <nav aria-label="Pages" className="kol-phone-nav pointer-events-none fixed inset-x-0 bottom-4 z-40 flex items-center justify-center gap-2 pb-[env(safe-area-inset-bottom)] *:pointer-events-auto" data-rail-phone>
       <div className={`kol-phone-nav-pill flex h-[66px] items-center gap-1 rounded-full p-[5px] ${open ? 'invisible' : ''}`} data-rail-phone-pill>
-        {inBar.map((r) => <SlotKolbox key={r.path} icon={r.icon} label={r.label} lit={r === active} onClick={r.onPress} />)}
+        {inBar.map((r) => <SlotPhone key={r.path} icon={r.icon} label={r.label} lit={r === active} onClick={r.onPress} />)}
       </div>
-      <SlotKolbox round icon={open ? 'x' : 'more'} label={open ? 'Close' : 'More'} lit={litMore} onClick={() => setOpen((o) => !o)} refEl={moreRef} />
-      <Menu variant="kolbox"
+      <SlotPhone round icon={open ? 'x' : 'more'} label={open ? 'Close' : 'More'} lit={litMore} onClick={() => setOpen((o) => !o)} refEl={moreRef} />
+      <Menu
         aria-label="More"
         anchor={moreRef}
         open={open}

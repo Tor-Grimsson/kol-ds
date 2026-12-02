@@ -5,8 +5,7 @@
  *
  * Packages ship raw source (ARCHITECTURE §4) and apps keep them out of Vite's prebundle, so Vite serves each file by the
  * URL it was imported with: `./WorkViewContext` and `./WorkViewContext.jsx` become two modules, and a provider and its
- * hook end up holding two different contexts — in dev only; a build merges them. design-editor is exempt: it ships
- * built. `--write` resolves each bare import to the file on disk and adds the extension.
+ * hook end up holding two different contexts — in dev only; a build merges them. `--write` resolves each bare import to the file on disk and adds the extension.
  *
  * CONTEXTS, too (WebsiteFrameContextStillSplit, 2026-10-29): extensions are not enough on Vite 5, which versions a
  * barrel's re-exports (`?v=`) but not the package's inner imports — two URLs, two modules, again. Every `createContext`
@@ -18,7 +17,6 @@ import { join, dirname, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
-const EXEMPT = new Set(['design-editor'])
 const write = process.argv.includes('--write')
 const RE = /(\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(['"])(\.{1,2}\/[^'"]+)\2/g
 const HAS_EXT = /\.(jsx?|mjs|cjs|css|json|svg|png|jpe?g|webp|md|txt|woff2?|ttf)(\?[\w=&-]+)?$/
@@ -43,7 +41,7 @@ const errors = []
 let fixed = 0
 for (const pkg of readdirSync(join(REPO, 'packages'))) {
   const src = join(REPO, 'packages', pkg, 'src')
-  if (EXEMPT.has(pkg) || !existsSync(src)) continue
+  if (!existsSync(src)) continue
   for (const file of walk(src)) {
     const text = readFileSync(file, 'utf8')
     let changed = false

@@ -3,7 +3,7 @@ title: Studio adoption
 type: playbook
 status: active
 created: 2026-10-24
-updated: 2026-10-24
+updated: 2026-11-29
 audience: internal
 description: Adopting the Studio in a sibling repo, step by step
 tags:
@@ -21,7 +21,7 @@ related:
 
 # Studio adoption
 
-How a sibling repo — kol-fxr, kol-mirror, kol-monitor — takes the Studio as the DS ships it after 2026-10-24, so its Home, Library, Create, settings rail and walkthrough are studio-hub's page for page. Run top to bottom in that repo's session. The worked examples are the in-tree hubs: `apps/editor-hub` (FXR), `apps/mixer-hub` (Mirror), `apps/rack-hub` (Monitor) — each file named below has its finished twin there, read it before writing yours. The pass in step 9 is the acceptance; nothing is adopted until it is green.
+How a sibling repo — kol-fxr, kol-mirror, kol-monitor — takes the Studio as the DS ships it after 2026-10-24, so its Home, Library, Create, settings rail and walkthrough are studio-hub's page for page. Run top to bottom in that repo's session. The worked examples are the in-tree hubs: `apps/editor-hub` (FXR, in `_tmp/2026-11-29-editor-leaves/apps/` since the editor left on 2026-11-29), `apps/mixer-hub` (Mirror), `apps/rack-hub` (Monitor) — each file named below has its finished twin there, read it before writing yours. The pass in step 9 is the acceptance; nothing is adopted until it is green.
 
 | Step | What it closes | The in-tree twin |
 |---|---|---|

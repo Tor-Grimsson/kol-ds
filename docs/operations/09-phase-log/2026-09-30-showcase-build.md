@@ -36,7 +36,7 @@ related:
 | Chrome | [[../../documentation/04-compositions/04-workshop-system\|Workshop system]] | one-word tooltips; icon buttons wear the KOL focus ring; a portalled panel hides with its trigger; the hamburger only below the desktop width |
 | Pages | [[../../documentation/00-overview/05-names\|Names]] | Home: buttons centred, Apps added, the live wall on the first screen; accent white; `color` spelled one way; `EmptyState` back; `ResultRow` |
 | Cards | [[../../documentation/04-compositions/12-section-system\|Section system]] | a new space: 18 website cards — heroes, text and image (left, right, centred, above), CTAs, signup, features, FAQ, content cards |
-| Editor | [[../../documentation/04-compositions/14-design-editor-system\|Design-editor system]] | the ten align, rotate and flip glyphs redrawn; bucket thumbnails in Assets; one look for a boolean |
+| Editor | Design-editor system | the ten align, rotate and flip glyphs redrawn; bucket thumbnails in Assets; one look for a boolean |
 | Breakpoints | [[../../documentation/08-breakpoints/INDEX\|Breakpoints]] | 31 routes at 320 · 390 · 768 · 1024: no horizontal overflow; tag chips and tabs raised to the touch floor |
 
 ## Decisions

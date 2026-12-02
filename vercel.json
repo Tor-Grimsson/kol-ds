@@ -36,14 +36,6 @@
       "destination": "/apps/brand-sections/index.html"
     },
     {
-      "source": "/apps/editor/(.*)",
-      "destination": "/apps/editor/index.html"
-    },
-    {
-      "source": "/apps/editor-hub/(.*)",
-      "destination": "/apps/editor-hub/index.html"
-    },
-    {
       "source": "/apps/note-hub/(.*)",
       "destination": "/apps/note-hub/index.html"
     },

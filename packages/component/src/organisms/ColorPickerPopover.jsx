@@ -273,7 +273,7 @@ function ColorPickerPopoverDefault({ color, onChange, defaultValue, size = 'xs',
   )
 }
 
-/* ── kolbox (plan-2026-11-18-kolbox-system W31.2 batch 5, 2026-11-18) ─────────────────────────────────────────────────
+/* ── `variant="panel"` (kolbox's PopoverColor, a variant since plan-2026-11-29-one-set-fold W5) ────────────────────────
  * kolbox's PopoverColor, carried from apps/kolbox/src/ui/PopoverColor.jsx (W13 state 4): beside the rail; tabs Custom
  * and Libraries with the plus; the paint type row; the square with its handle; the eyedropper, hue and opacity; the
  * format dropdown with the hex and the opacity; "On this page" and the page's swatches. It opens at an `anchor` it does
@@ -294,7 +294,7 @@ const PAINTS = [
 ]
 const toHsv = (hex) => hexToHsva(hex) ?? { hue: 0, sat: 0, val: 0 }
 
-function ColorPickerPopoverKolbox({ anchor, open, onClose, placement, color, opacity: opacityIn = 100, paint: paintIn = 'Solid', swatches, onChange }) {
+function ColorPickerPopoverPanel({ anchor, open, onClose, placement, color, opacity: opacityIn = 100, paint: paintIn = 'Solid', swatches, onChange }) {
   const [hsv, setHsv] = useState(() => toHsv(color ?? pageColor('--kol-accent-primary')))
   const [opacity, setOpacity] = useState(opacityIn)
   const [paint, setPaint] = useState(paintIn)
@@ -328,7 +328,7 @@ function ColorPickerPopoverKolbox({ anchor, open, onClose, placement, color, opa
             <Button variant="kolbox" key={p.value} iconOnly={p.icon} aria-label={p.value} pressed={p.value === paint} onClick={() => set(hsv, opacity, p.value)} />
           ))}
         </div>
-        <SBSquare variant="kolbox" hue={hsv.hue} sat={hsv.sat} val={hsv.val} onChange={(sat, val) => set({ ...hsv, sat, val })} className="rounded-sm" />
+        <SBSquare variant="kolbox" hue={hsv.hue} sat={hsv.sat} val={hsv.val} onChange={(sat, val) => set({ ...hsv, sat, val })} className="aspect-square rounded-sm" />
         <div className="flex items-center gap-2">
           <Button variant="kolbox" iconOnly="eyedropper" aria-label="Eyedropper" onClick={eyedrop} />
           <div className="flex flex-1 flex-col gap-2">
@@ -356,7 +356,7 @@ function ColorPickerPopoverKolbox({ anchor, open, onClose, placement, color, opa
           />
         </div>
       </div>
-      <div role="separator" className="kol-color-popover-rule--kolbox h-px shrink-0" />
+      <div role="separator" className="kol-color-popover-rule h-px shrink-0" />
       <div className="flex flex-col gap-3 px-4 py-3">
         <Dropdown variant="kolbox" value="On this page" options={['On this page']} className="w-full" />
         <SwatchGrid colors={colors} value={hex} onChange={(c) => set(toHsv(c))} />
@@ -365,12 +365,12 @@ function ColorPickerPopoverKolbox({ anchor, open, onClose, placement, color, opa
   )
 }
 
-/* ── folio (Folio batch C, 2026-11-22): Folio's SwatchMenu, carried class for class. The 24 swatch (ColorSwatch folio)
+/* ── `variant="swatches"` (Folio's SwatchMenu, Folio batch C, carried class for class; a variant since W5). The 24 swatch (ColorSwatch folio)
  * opens, 6 under it, a panel padded 8 of the `swatches` ([name, hex]) as a row (SwatchGrid folio); a pick closes it.
  * Folio picks from a set: no spectrum. Esc or a press outside closes. It renders in place, never in a portal, so it keeps
  * the frame's `data-folio-*`. `color` the current hex, `onChange(hex)`, `label` names the swatch and the panel. Chrome
- * in kol-theme `.kol-color-picker--folio`. ── */
-function ColorPickerPopoverFolio({ color, swatches = [], onChange, label }) {
+ * in kol-theme `.kol-color-picker--swatches`. ── */
+function ColorPickerPopoverSwatches({ color, swatches = [], onChange, label }) {
   const [open, setOpen] = useState(false)
   const box = useRef(null)
   useEffect(() => {
@@ -381,7 +381,7 @@ function ColorPickerPopoverFolio({ color, swatches = [], onChange, label }) {
     return () => { removeEventListener('mousedown', off); removeEventListener('keydown', esc) }
   }, [open])
   return (
-    <span ref={box} className="kol-color-picker--folio relative inline-flex">
+    <span ref={box} className="kol-color-picker--swatches relative inline-flex">
       <ColorSwatch variant="folio" hex={color} aria-label={`${label} ${color}`} aria-pressed={undefined} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(!open)} />
       {open && (
         <span role="dialog" aria-label={label} className="kol-color-picker-panel absolute left-0 top-[calc(100%+6px)] z-50 flex rounded-[4px] border p-[8px]">
@@ -394,7 +394,12 @@ function ColorPickerPopoverFolio({ color, swatches = [], onChange, label }) {
   )
 }
 
+/* `variant`: unset the swatch that opens the picker; `panel` the picker beside an `anchor` it does not own; `swatches` a
+   pick from a set. The old theme words draw their builds: `kolbox` the panel, `folio` the swatches (W5, on the
+   retirement ledger) */
+const BUILDS = { panel: ColorPickerPopoverPanel, swatches: ColorPickerPopoverSwatches, kolbox: ColorPickerPopoverPanel, folio: ColorPickerPopoverSwatches }
+
 export default function ColorPickerPopover(props) {
-  if (props.variant === 'folio') return <ColorPickerPopoverFolio {...props} />
-  return props.variant === 'kolbox' ? <ColorPickerPopoverKolbox {...props} /> : <ColorPickerPopoverDefault {...props} />
+  const Build = BUILDS[props.variant] ?? ColorPickerPopoverDefault
+  return <Build {...props} />
 }

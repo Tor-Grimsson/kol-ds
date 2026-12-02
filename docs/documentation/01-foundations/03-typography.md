@@ -121,46 +121,46 @@ The float style's twelve voices, carried from the exploration (kol-float--style,
 | `kol-float-timecode` | 12 / 400 / 18 · mono | timecode, technical readouts |
 | `kol-float-ruler` | 10 / 400 / 14 · mono | metadata, rulers |
 
-### Kolbox roles — the theme's families, fixed sizes (plan-2026-11-18-kolbox-system W31.2, 2026-11-18, `kol-type-kolbox-classes.css`)
+### Kolbox roles — the theme's families, fixed sizes (plan-2026-11-18-kolbox-system W31.2, 2026-11-18, `kol-type-ui-classes.css`)
 
 The kolbox look's eleven voices, carried value for value from kolbox's own steps (`apps/kolbox/src/index.css`), as the float roles were. The families are the theme's own, `--kol-font-family-sans` and `--kol-font-family-mono`, as kolbox reads them, so a theme variant that sets its families reaches these too. Sizes are fixed. A `variant="kolbox"` control sets its type in its own rule at these values; the classes are for text that is not a control.
 
 | Class | Size / weight / LH | Use |
 |---|---|---|
-| `kol-kolbox-title` | 16 / 500 / 22 | a window's or a rail's title line |
-| `kol-kolbox-rail-title` | 14 / 500 / 20 | the selection's name in a rail's header |
-| `kol-kolbox-body` | 14 / 400 / 20 | body text |
-| `kol-kolbox-document` | 13 / 500 / 18 | the file's name (rail and top rail) |
-| `kol-kolbox-brand` | 15 / 600 / 21 | the KOL mark's word |
-| `kol-kolbox-section` | 12 / 500 / 17 | a section heading |
-| `kol-kolbox-label` | 12 / 500 / 16 | control labels |
-| `kol-kolbox-row` | 12 / 400 / 17 | list and menu rows |
-| `kol-kolbox-help` | 11 / 400 / 15 | help and hints |
-| `kol-kolbox-value` | 12 / 400 / 16, mono | values in fields |
-| `kol-kolbox-meta` | 10 / 400 / 14, mono | metadata |
+| `kol-ui-title` | 16 / 500 / 22 | a window's or a rail's title line |
+| `kol-ui-rail-title` | 14 / 500 / 20 | the selection's name in a rail's header |
+| `kol-ui-body` | 14 / 400 / 20 | body text |
+| `kol-ui-document` | 13 / 500 / 18 | the file's name (rail and top rail) |
+| `kol-ui-brand` | 15 / 600 / 21 | the KOL mark's word |
+| `kol-ui-section` | 12 / 500 / 17 | a section heading |
+| `kol-ui-label` | 12 / 500 / 16 | control labels |
+| `kol-ui-row` | 12 / 400 / 17 | list and menu rows |
+| `kol-ui-help` | 11 / 400 / 15 | help and hints |
+| `kol-ui-value` | 12 / 400 / 16, mono | values in fields |
+| `kol-ui-meta` | 10 / 400 / 14, mono | metadata |
 
-### Folio roles — the float face, fixed sizes, a sized prose (Folio migration batch 0, 2026-11-22, `kol-type-folio-classes.css`)
+### Folio roles — the float face, fixed sizes, a sized prose (Folio migration batch 0, 2026-11-22, `kol-type-reader-classes.css`)
 
-The folio look's fifteen voices and its reading text, carried value for value from apps/folio's own family (`src/folio/reader.css`, where they were `kol-reader-*`), as the kolbox roles were. The face is the float style's Inter, `--kol-font-family-float`; the prose's mono switch is `--kol-font-family-mono`. Sizes are fixed except the prose, which the viewer sizes with `--kol-folio-prose-size` (16 when unset) and whose inner steps are in em. A `variant="folio"` control sets its type in its own rule at these values; the classes are for text that is not a control. apps/folio and apps/style import the file a second time unlayered, as the old copy was, until the part batches drop the font utilities it outranks there.
+The folio look's fifteen voices and its reading text, carried value for value from apps/folio's own family (`src/folio/reader.css`, where they were `kol-reader-*`), as the kolbox roles were. The face is the float style's Inter, `--kol-font-family-float`; the prose's mono switch is `--kol-font-family-mono`. Sizes are fixed except the prose, which the viewer sizes with `--kol-reader-prose-size` (16 when unset) and whose inner steps are in em. A `variant="folio"` control sets its type in its own rule at these values; the classes are for text that is not a control. apps/folio and apps/style import the file a second time unlayered, as the old copy was, until the part batches drop the font utilities it outranks there.
 
 | Class | Size / weight / LH, tracking | Use |
 |---|---|---|
-| `kol-folio-wordmark` | 38 / 800 / normal, -2 | the masthead's "folio" |
-| `kol-folio-title` | 72 / 700 / 1, -3.4 | a page title |
-| `kol-folio-figure` | 56 / 700 / 1, -2.5 | a big count |
-| `kol-folio-chapter` | 56 / 700 / 1.05, -2.4 | a chapter's opening title |
-| `kol-folio-section` | 28 / 700 / 1.2, -0.8 | a section heading |
-| `kol-folio-book` | 25 / 700 / 1.21, -0.7 | a book's title in a card or the rail |
-| `kol-folio-shelf` | 16 / 700 / 1.2, -0.3 | a title under a cover |
-| `kol-folio-row` | 14 / 600 / 1.21 | a book's title in the table |
-| `kol-folio-glyph` | 16 / 400 / 1 | the glyph beside a control's label |
-| `kol-folio-nav` | 13 / 500 / 1.21 | masthead and rail links |
-| `kol-folio-body` | 13 / 400 / 1.5 | interface body text |
-| `kol-folio-control` | 12 / 600 / 1.21 | buttons and fields |
-| `kol-folio-meta` | 11 / 400 / 1.21 | supporting text |
-| `kol-folio-meta-sm` | 10 / 400 / 1.21 | table metadata |
-| `kol-folio-label` | 10 / 600 / 1.21, +1.1, capitals | kickers and column heads |
-| `kol-folio-prose` | `--kol-folio-prose-size` / 400 / 1.65 (mono 1.6 with `data-family="mono"`) | the reading text; h2 1.75em, h3 1.25em, h4 0.625em capitals, quote 1.25em, table 0.875em, th 10 capitals, pre 0.9em |
+| `kol-reader-wordmark` | 38 / 800 / normal, -2 | the masthead's "folio" |
+| `kol-reader-title` | 72 / 700 / 1, -3.4 | a page title |
+| `kol-reader-figure` | 56 / 700 / 1, -2.5 | a big count |
+| `kol-reader-chapter` | 56 / 700 / 1.05, -2.4 | a chapter's opening title |
+| `kol-reader-section` | 28 / 700 / 1.2, -0.8 | a section heading |
+| `kol-reader-book` | 25 / 700 / 1.21, -0.7 | a book's title in a card or the rail |
+| `kol-reader-shelf` | 16 / 700 / 1.2, -0.3 | a title under a cover |
+| `kol-reader-row` | 14 / 600 / 1.21 | a book's title in the table |
+| `kol-reader-glyph` | 16 / 400 / 1 | the glyph beside a control's label |
+| `kol-reader-nav` | 13 / 500 / 1.21 | masthead and rail links |
+| `kol-reader-body` | 13 / 400 / 1.5 | interface body text |
+| `kol-reader-control` | 12 / 600 / 1.21 | buttons and fields |
+| `kol-reader-meta` | 11 / 400 / 1.21 | supporting text |
+| `kol-reader-meta-sm` | 10 / 400 / 1.21 | table metadata |
+| `kol-reader-label` | 10 / 600 / 1.21, +1.1, capitals | kickers and column heads |
+| `kol-reader-prose` | `--kol-reader-prose-size` / 400 / 1.65 (mono 1.6 with `data-family="mono"`) | the reading text; h2 1.75em, h3 1.25em, h4 0.625em capitals, quote 1.25em, table 0.875em, th 10 capitals, pre 0.9em |
 
 ### Display — one face, since theme 0.59.0
 

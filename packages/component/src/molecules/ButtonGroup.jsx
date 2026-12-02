@@ -87,12 +87,13 @@
  *               `kol-tone-sunken` wrapper reaches it too. Unset = inherit.
  *   ariaLabel — accessible name for the group
  *   className — additional classes on the outer shell
- *   variant="kolbox" — kolbox's icon group (W31.2 batch 3): `options` `[{ icon, ariaLabel, pressed, onPress }]`, each its
- *               own action; `tone` unset (cells) or `sunken` (the track). With `value` (Folio on kolbox, 2026-11-22) kolbox's
- *               choice that stays, its tab track: `options` `[{ value, label }]`, the picked cell lit, aria-pressed
- *   variant="folio" — Folio's (batch A, 2026-11-22), by the state law: with `value` its segmented choice (`options`
- *               `[{ value, label }]`, the picked cell lit, aria-pressed); without, its tool icons joined (`options`
- *               `[{ icon, ariaLabel, pressed, onPress }]`)
+ *   variant="icons" — the icon group (kolbox's IconGroup, a plain variant since plan-2026-11-29-one-set-fold W3 run 2):
+ *               `options` `[{ icon, ariaLabel, pressed, onPress }]`, each its own action; `tone` unset (cells) or `sunken`
+ *               (the track). Chrome in kol-theme `.kol-btn-group--icons`, its look `--kol-btn-group-*`
+ *   variant="track" — a choice that stays, drawn on the tab track (TabsRow `variant="track"`'s sm track and cells):
+ *               `options` `[{ value, label, disabled? }]`, the picked cell lit and aria-pressed, `ariaLabel` names it
+ *   variant="kolbox" | "folio" — accepted (on the retirement ledger): without `value` they draw `icons`, with one `track`.
+ *               Folio's own segmented row and frameless tool row went to `_tmp/2026-11-29-one-set-fold/ButtonGroup.pre-w3b.jsx`
  */
 import { toneClass } from '../utilities/tone.js'
 import { Tooltip } from '../utilities/Popover.jsx'
@@ -142,53 +143,31 @@ export default function ButtonGroup({ layout = 'row', align = 'center', title, c
   )
 }
 
-/* layout="joined" variant="kolbox" (plan-2026-11-18-kolbox-system W31.2 batch 3, 2026-11-18): kolbox's IconGroup carried
- * class for class. Each option is its own action, a kolbox icon Button (`{ icon, ariaLabel, pressed, onPress }`): no
- * `value`, every option lights by its own `pressed`. Unset tone: each glyph in its own oq-16 cell, 1px apart so the
- * ground shows between them, radius 4 on the group's outer corners only, a pressed cell the accent tint. `tone="sunken"`:
- * Home's view switch, square cells the group's height (24, Figma's view toggles measured, plan-2026-11-23-editor-measured-
- * against-figma W7), side by side on the ground, the pressed cell (aria-pressed only) the oq-16 field
- * with its glyph in the ink, the others bare. Chrome in kol-theme `.kol-btn-group--kolbox`. */
-function JoinedKolbox({ options, tone, className }) {
+/* layout="joined" variant="icons" (kolbox's IconGroup, W31.2 batch 3, 2026-11-18; a plain variant since plan-2026-11-29-one-set-fold
+ * W3 run 2). Each option is its own action, an icon Button (`{ icon, ariaLabel, pressed, onPress }`): no `value`, every
+ * option lights by its own `pressed`. Unset tone: each glyph in its own cell on the group's fill, 1px apart so the ground
+ * shows between them, radius 4 on the group's outer corners only. `tone="sunken"`: square cells the group's height side
+ * by side on the fill, the pressed cell (aria-pressed only) the ground inside the group's line, the others bare. Chrome
+ * in kol-theme `.kol-btn-group--icons`, its look `--kol-btn-group-*` (kolbox: the field fill, the one edge, the control
+ * height). */
+function JoinedIcons({ options, tone, className }) {
   const sunken = tone === 'sunken'
   return (
-    <div className={`kol-btn-group--kolbox${sunken ? ' kol-btn-group--kolbox-sunken' : ' gap-px overflow-hidden'} inline-flex h-(--kol-kolbox-ctl) shrink-0 ${className}`}>
+    <div className={`kol-btn-group--icons${sunken ? ' kol-btn-group--icons-sunken' : ' gap-px overflow-hidden'} inline-flex shrink-0 ${className}`}>
       {options.map(({ icon, ariaLabel, pressed, onPress }) => (sunken
-        ? <Button key={ariaLabel} variant="kolbox" iconOnly={icon} aria-label={ariaLabel} aria-pressed={!!pressed} onClick={onPress} className="aspect-square h-full! w-auto!" />
-        : <Button key={ariaLabel} variant="kolbox" iconOnly={icon} aria-label={ariaLabel} pressed={pressed} onClick={onPress} className="flex-1 rounded-none" />))}
+        ? <Button key={ariaLabel} iconOnly={icon} aria-label={ariaLabel} aria-pressed={!!pressed} onClick={onPress} className="aspect-square h-full! w-auto!" />
+        : <Button key={ariaLabel} iconOnly={icon} aria-label={ariaLabel} pressed={pressed} onClick={onPress} className="flex-1 rounded-none" />))}
     </div>
   )
 }
 
-/* layout="joined" variant="folio" (Folio migration batch A, 2026-11-22): Folio's two joined parts, split by the segmented
- * state law. With a `value` it is Folio's Seg (apps/folio Chrome.jsx), a choice that stays: 32 high, radius 4, the rule
- * line round equal cells padded 16, the picked one the accent's soft ground and strong ink (aria-pressed, as Folio's),
- * the rest muted, the ink on hover. Stateless it is Folio's ToolGroup (EditorChrome.jsx): Folio's tool icons side by side,
- * no gap, `options` `[{ icon, ariaLabel, pressed, onPress }]`, each its own action. Chrome in kol-theme
- * `.kol-btn-group--folio`. */
-function JoinedFolio({ value, onChange, options, ariaLabel, className }) {
-  if (value == null) {
-    return (
-      <span role="group" aria-label={ariaLabel} className={`flex shrink-0 items-center ${className}`.trim()}>
-        {options.map(({ icon, ariaLabel: name, pressed, onPress }) => <Button key={name} variant="folio" iconOnly={icon} aria-label={name} pressed={pressed} onClick={onPress} />)}
-      </span>
-    )
-  }
+/* layout="joined" variant="track" (Folio on kolbox, 2026-11-22; a plain variant since W3 run 2): a choice that stays (Off
+ * and On, Miter, Round and Bevel) on the tab track, TabsRow `variant="track"` sm's track and cells (`.kol-tabs-track`,
+ * kol-components-molecules.css) as a group: `options` `[{ value, label }]`, the picked cell lit and aria-pressed,
+ * `ariaLabel` names it. `kol-tabs--kolbox-sm` stays on the box as a hook for kol-fxr's touch height (retirement ledger). */
+function JoinedTrack({ value, onChange, options, ariaLabel, className }) {
   return (
-    <div role="group" aria-label={ariaLabel} className={`kol-btn-group--folio flex h-[32px] overflow-hidden rounded-[4px] border ${className}`.trim()}>
-      {options.map((opt) => (
-        <button key={opt.value} type="button" aria-pressed={value === opt.value} onClick={() => onChange?.(opt.value)} className="kol-btn-group-cell flex-1 whitespace-nowrap px-[16px]">{opt.label}</button>
-      ))}
-    </div>
-  )
-}
-/* layout="joined" variant="kolbox" with a `value` (Folio on kolbox, 2026-11-22): kolbox's choice that stays (Off and On,
- * Miter, Round and Bevel) is its tab track, so this draws TabsRow kolbox sm's track and cells (its chrome,
- * `.kol-tabs--kolbox-sm`, kol-components-molecules.css) as a group: `options` `[{ value, label }]`, the picked cell lit and
- * aria-pressed, `ariaLabel` names it. */
-function JoinedKolboxChoice({ value, onChange, options, ariaLabel, className }) {
-  return (
-    <div role="group" aria-label={ariaLabel} className={`kol-tabs--kolbox kol-tabs--kolbox-sm inline-flex h-(--kol-kolbox-ctl) items-center gap-px p-0.5 ${className}`.trim()}>
+    <div role="group" aria-label={ariaLabel} className={`kol-tabs-track kol-tabs-track--sm kol-tabs--kolbox-sm inline-flex items-center gap-px p-0.5 ${className}`.trim()}>
       {options.map((opt) => (
         <button key={opt.value} type="button" aria-pressed={opt.value === value} disabled={opt.disabled} onClick={() => onChange?.(opt.value)}
           className={`kol-tabs-tab${opt.value === value ? ' is-active' : ''} flex h-full min-w-0 flex-1 items-center justify-center px-3 whitespace-nowrap outline-none focus-visible:outline-solid focus-visible:outline-1 disabled:opacity-40`}>{opt.label}</button>
@@ -197,11 +176,14 @@ function JoinedKolboxChoice({ value, onChange, options, ariaLabel, className }) 
   )
 }
 
+/* the old theme words: accepted, `icons` without a value, `track` with one (W3 run 2, on the retirement ledger) */
+const THEME_WORDS = ['kolbox', 'folio']
 
 /* layout="joined" — the segmented control (SegmentedToggle's implementation, moved here 2026-11-06) */
-function Joined({ value, onChange, options = [], variant = 'default', size = 'md', tone = 'default', ariaLabel, className = '' }) {
-  if (variant === 'kolbox') return value == null ? <JoinedKolbox options={options} tone={tone} className={className} /> : <JoinedKolboxChoice value={value} onChange={onChange} options={options} ariaLabel={ariaLabel} className={className} />
-  if (variant === 'folio') return <JoinedFolio value={value} onChange={onChange} options={options} ariaLabel={ariaLabel} className={className} />
+function Joined({ value, onChange, options = [], variant: variantProp = 'default', size = 'md', tone = 'default', ariaLabel, className = '' }) {
+  const variant = THEME_WORDS.includes(variantProp) ? (value == null ? 'icons' : 'track') : variantProp
+  if (variant === 'icons') return <JoinedIcons options={options} tone={tone} className={className} />
+  if (variant === 'track') return <JoinedTrack value={value} onChange={onChange} options={options} ariaLabel={ariaLabel} className={className} />
   const cellType = { xs: 'kol-mono-8', sm: 'kol-mono-12', md: 'kol-mono-14', lg: 'kol-mono-16' }[size]
   const stateless = value == null
   const focusIdx = Math.max(0, options.findIndex((opt) => opt.value === value))

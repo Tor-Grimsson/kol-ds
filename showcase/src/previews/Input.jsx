@@ -34,7 +34,7 @@ export default function InputPreview({ variant = 'filled', tone = 'default', siz
   }
   /* folio (Folio batch A, 2026-11-22): the bare field on Folio's paper, the width the caller's */
   if (variant === 'folio') {
-    return <div data-folio-theme="light" className="flex w-full max-w-md flex-col gap-3 rounded bg-[var(--kol-folio-paper)] p-4 text-[var(--kol-folio-ink)]"><Input variant="folio" placeholder="Find" value={v} onChange={onChange} aria-label="Find" className="w-[220px]" /><Input variant="folio" placeholder="Disabled" disabled aria-label="Disabled" className="w-full" /></div>
+    return <div data-reader-theme="light" className="flex w-full max-w-md flex-col gap-3 rounded bg-[var(--kol-reader-paper)] p-4 text-[var(--kol-reader-ink)]"><Input variant="folio" placeholder="Find" value={v} onChange={onChange} aria-label="Find" className="w-[220px]" /><Input variant="folio" placeholder="Disabled" disabled aria-label="Disabled" className="w-full" /></div>
   }
   return (
     <>

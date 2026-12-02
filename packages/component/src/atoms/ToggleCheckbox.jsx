@@ -1,14 +1,15 @@
 import React from 'react'
-import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /* `variant="media"` (ContentFiltersCollection, kol-r2b2 2026-08-27): inside a
  * media frame the unchecked hairline vanished over a photo; this variant's
  * UNCHECKED box carries the media control's solid plate (`--kol-oq-12`) so it
  * reads over any image. Checked stays the white plate + black check.
- * `variant="kolbox"` (plan-2026-11-18-kolbox-system W31.2, 2026-11-18), carried class for class: a 16 box at radius 4 in a
- * 28 hit box, unchecked the field's oq-16 fill with an oq-24 line, checked the accent fill and line with your icons'
- * `check` at 12 in the on-accent ink; no label of its own (name it with `aria-label`; a row labels it), a role="checkbox"
- * button with aria-checked, the focus ring the accent's. Chrome in kol-theme `.kol-toggle-checkbox--kolbox`. */
+ * ONE CHECKBOX, ITS LOOK THE THEME'S (plan-2026-11-29-one-set-fold W2 run 2): the box, its line and fill, the check and,
+ * with no label, the hit box are `--kol-check-*` (kol-theme kol-components-atoms.css, Toggle Checkbox); the default theme
+ * leaves them unset, `data-theme-variant="kolbox"` sets kolbox's (a 16 box at radius 4 in a 24 hit box, unchecked the
+ * field with the oq-24 line, checked the accent with the check in the on-accent ink). `variant="kolbox"` is accepted and
+ * draws the default checkbox (its branch is in `_tmp/2026-11-29-one-set-fold/`); with no `label`, name it with
+ * `aria-label`. */
 const VARIANT_CLASS = { media: 'toggle-checkbox--media' }
 const ToggleCheckbox = ({
   label,
@@ -17,25 +18,11 @@ const ToggleCheckbox = ({
   variant = 'default',
   className = '',
   hint,
+  accent,
+  'aria-label': ariaLabel,
   ...props
 }) => {
-  if (variant === 'kolbox') {
-    return (
-      <button
-        type="button"
-        role="checkbox"
-        aria-checked={checked}
-        onClick={() => onChange?.(!checked)}
-        className={`kol-toggle-checkbox--kolbox${checked ? ' is-active' : ''} inline-flex size-(--kol-kolbox-ctl) shrink-0 items-center justify-center outline-none focus-visible:outline-solid focus-visible:outline-1 ${className}`}
-        {...props}
-      >
-        <span className="kol-toggle-checkbox-box flex size-4 items-center justify-center border">
-          {checked && <IconLoader name="check" size={12} className="kol-kolbox-icon shrink-0" />}
-        </span>
-      </button>
-    )
-  }
-
+  if (accent === 'secondary') props['data-accent'] = accent
   const handleChange = (event) => {
     const next = event.target.checked
     if (onChange) onChange(next)
@@ -50,7 +37,7 @@ const ToggleCheckbox = ({
         type="checkbox"
         checked={checked}
         onChange={handleChange}
-        aria-checked={checked}
+        aria-label={ariaLabel}
       />
       <span className="toggle-checkbox-indicator" aria-hidden="true">
         <svg viewBox="0 0 12 9" width="12" height="9">

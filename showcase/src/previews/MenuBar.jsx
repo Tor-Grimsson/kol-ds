@@ -15,24 +15,19 @@ const MENUS = [
   { label: 'View', items: [{ label: 'Show / hide rulers', checked: true, onClick: noop }, go('Preview mode')] },
 ]
 
-export const variants = ['bar', 'folio', 'kolbox']
+export const variants = ['bar', 'rail']
 
-/* folio (Folio batch B): Folio's editor bar, its lists Menu folio under each trigger in place; `children` at the right */
+/* rail's menus: `children` at the right */
 const FOLIO_MENUS = [
   { label: 'File', items: [{ label: 'New', kbd: '⌘N', checked: false, onClick: noop }, { label: 'Save', kbd: '⌘S', checked: false, onClick: noop }, { divider: true }, { label: 'Export', kbd: '', checked: false, onClick: noop }] },
   { label: 'View', items: [{ label: 'Word wrap', kbd: '', checked: true, onClick: noop }, { label: 'Preview', kbd: '', checked: false, disabled: true }] },
 ]
 
 export default function MenuBarPreview({ variant = 'bar' }) {
-  /* kolbox (Folio on kolbox, 2026-11-22): kolbox's bar at the top rail's height, its lists Menu kolbox; `children` at the right */
-  if (variant === 'kolbox') return (
+  /* rail (kolbox's bar, Folio on kolbox 2026-11-22): the top rail's height, its lists Menus; `children` at the right */
+  if (variant === 'rail') return (
     <div className="h-[300px] w-full">
-      <MenuBar variant="kolbox" menus={FOLIO_MENUS}><Button variant="kolbox" tone="ghost" iconLeft="search">Find</Button></MenuBar>
-    </div>
-  )
-  if (variant === 'folio') return (
-    <div data-folio-theme="light" className="h-[300px] w-full bg-(--kol-folio-paper) font-(family-name:--kol-font-family-float) leading-[1.21] text-(--kol-folio-ink)">
-      <MenuBar variant="folio" menus={FOLIO_MENUS}><span className="kol-folio-meta text-(--kol-folio-muted)">Tools</span></MenuBar>
+      <MenuBar variant="rail" menus={FOLIO_MENUS}><Button tone="ghost" iconLeft="search">Find</Button></MenuBar>
     </div>
   )
   return (
