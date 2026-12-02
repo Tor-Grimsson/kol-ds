@@ -250,7 +250,7 @@ export const FUNCTIONS_BY_NAME = {
   Table: 'display', FileTable: 'display', SectionLabel: 'display', IconLoader: 'display', IconFrame: 'display',
   RecordManager: 'display', FieldRow: 'input', OptionRow: 'input', StatusChip: 'input',
   SideNav: 'navigation', ExitPreview: 'navigation',
-  Tooltip: 'overlay', MenuItem: 'overlay', MenuList: 'overlay',
+  Tooltip: 'overlay', InTooltip: 'overlay', PanelShell: 'overlay', MenuItem: 'overlay', MenuList: 'overlay',
   MenuDropdownItem: 'overlay', MenuDropdownDivider: 'overlay',
   MenuDropdownNest: 'overlay', FullscreenOverlay: 'overlay',
   /* the Menu* family (metric Round 4, 2026-10-31) */
@@ -544,6 +544,8 @@ export const DOCS_ONLY = [
 /* Deprecated aliases / merged-away exports. Story lives on the survivor's page. */
 export const DEPRECATED = [
   'QuantityStepper',
+  /* MenuKolbox = MenuFolio = Menu (plan-2026-11-29-one-set-fold, aliases until 2026-12-29) */
+  'MenuKolbox', 'MenuFolio',
   /* the settings window's pass-through wrappers, each now rendering its base (2026-11-12, plan-2026-11-12-one-header W6.1, LAW 17:
      "whats the point of taking a base, and wrapping it and adding nothing") */
   'SettingsCell', 'SettingsSlider', 'SettingsRange', 'SettingsSelect', 'SettingsSegmented', 'SettingsToggle', 'SettingsText',
