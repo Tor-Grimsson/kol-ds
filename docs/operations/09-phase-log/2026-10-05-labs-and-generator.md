@@ -22,11 +22,11 @@ related:
 | Phase | Docs | What was done |
 |---|---|---|
 | fxr rehearsed | [[../07-apps-tier/INDEX\|apps tier]] | `apps/editor-hub` — kol-fxr's shell and pages, copied, on this repo's packages; every route compared with live fxr at 1600 and 390 |
-| Regressions fixed | [[../../documentation/04-compositions/14-design-editor-system\|design-editor system]] | rail icons blank under a lazy route (kol-icons); labs' and the randomiser's segmented strips as bare text; labs' phone drawer outgrown; a dead Loops row; Crop half outside the inspector |
-| Panels rebuilt | [[../07-apps-tier/INDEX\|apps tier]] · [[../../documentation/04-compositions/14-design-editor-system\|design-editor system]] | `apps/panels` is labs with the stage taken out — labs' params rail beside the compositor's inspector; the invented page retired to `_tmp/` |
+| Regressions fixed | design-editor system | rail icons blank under a lazy route (kol-icons); labs' and the randomiser's segmented strips as bare text; labs' phone drawer outgrown; a dead Loops row; Crop half outside the inspector |
+| Panels rebuilt | [[../07-apps-tier/INDEX\|apps tier]] · design-editor system | `apps/panels` is labs with the stage taken out — labs' params rail beside the compositor's inspector; the invented page retired to `_tmp/` |
 | Two tools alone | [[../07-apps-tier/INDEX\|apps tier]] | `apps/labs` and `apps/generator`, each from design-editor's source |
-| One frame | [[../../documentation/04-compositions/14-design-editor-system\|design-editor system]] | labs and the generator put their controls in the same place per device: a rail on the right at a desk, a sheet along the bottom on a phone; `PanelHeader` · `PanelPills` shared |
-| Two bugs | [[../../documentation/04-compositions/14-design-editor-system\|design-editor system]] | the generator's collapsed row ran off a 390 screen; the transport's loop length had no width on a phone |
+| One frame | design-editor system | labs and the generator put their controls in the same place per device: a rail on the right at a desk, a sheet along the bottom on a phone; `PanelHeader` · `PanelPills` shared |
+| Two bugs | design-editor system | the generator's collapsed row ran off a 390 screen; the transport's loop length had no width on a phone |
 
 ## Decisions
 

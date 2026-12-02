@@ -1,13 +1,6 @@
-import { useRef, useState } from 'react'
+import { forwardRef } from 'react'
 import { Menu } from './Menu.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
-
-/* the hit box per control rung: a field's height, a narrow width; the dot inside it */
-const SIZE = {
-  xs: 'w-4 h-[22px] [--bd-dot:6px]',
-  sm: 'w-5 h-[26px] [--bd-dot:7px]',
-  md: 'w-6 h-8 [--bd-dot:8px]',
-}
 
 /**
  * ParamBindDot — Show a param is bound and open its menu. the small dot beside a param row: hollow at rest,
@@ -39,8 +32,38 @@ const SIZE = {
  * @param {'start'|'end'} [align='end'] - The menu's edge against the dot
  * @param {number} [minWidth=180] - The menu's minimum width
  * @param {string} [className] - Extra classes on the trigger
+ *
+ * ONE DOT, ITS LOOK THE THEME'S (plan-2026-11-29-one-set-fold W2 run 4): the hit box, the dot, its ring and the focus line are
+ * `--kol-bind-*` (kol-theme `.kol-param-bind-dot`), the default theme leaving them unset (the rung's box and dot, a 1.5
+ * ring in oq-48, oq-80 on hover and open, the quiet focus line) and `data-theme-variant="kolbox"` setting kolbox's (a 6
+ * dot in a round 16 box at every rung, a 1px ring in oq-64, the accent focus line). The menu is the one `Menu` with
+ * `items` (kolbox's `{ label, checked, onClick }` rows are Menu rows; the kolbox theme draws them as kolbox's menu). The
+ * kolbox Menu bridge left with the Menu fold (W3): `variant="kolbox"` and `"folio"` are accepted, open the one Menu and
+ * keep kolbox's place for it, under the dot from its left edge (`align` unset reads `start`). The bridge is in
+ * `_tmp/2026-11-29-one-set-fold/ParamBindDot.pre-menu.jsx`.
  */
-function ParamBindDotDefault({
+const THEME_WORDS = ['kolbox', 'folio']
+export default function ParamBindDot({ variant, align, ...props }) {
+  return <ParamBindDotMenu {...props} align={align ?? (THEME_WORDS.includes(variant) ? 'start' : 'end')} />
+}
+
+/* the dot itself, the same button for both menus */
+const Dot = forwardRef(function Dot({ bound, className = '', size = 'sm', accent, open, ...rest }, ref) {
+  return (
+    <button
+      ref={ref}
+      type="button"
+      data-accent={accent === 'secondary' ? accent : undefined}
+      data-size={['xs', 'sm', 'md'].includes(size) ? size : 'sm'}
+      {...rest}
+      className={`kol-param-bind-dot group inline-flex shrink-0 items-center justify-center p-0 border-0 bg-transparent cursor-pointer outline-none${open ? ' is-open' : ''} ${className}`.trim()}
+    >
+      <span aria-hidden="true" className={`kol-bind-dot-mark block rounded-full border-solid transition-colors${bound ? ' is-bound' : ''}`} />
+    </button>
+  )
+})
+
+function ParamBindDotMenu({
   bound = false,
   mode,
   items = [],
@@ -50,57 +73,15 @@ function ParamBindDotDefault({
   align = 'end',
   minWidth = 180,
   className = '',
+  accent,
 }) {
   const tip = tooltip ?? (bound ? (mode ? `Bound · ${mode}` : 'Bound') : 'Modulate')
   const name = [`Modulate${label ? ` ${label}` : ''}`, bound && mode ? `(${mode})` : ''].filter(Boolean).join(' ')
   return (
     <Menu align={align} minWidth={minWidth} items={items} trigger={({ open, props }) => (
       <Tooltip label={open ? null : tip}>
-        <button
-          type="button"
-          aria-label={name}
-          {...props}
-          className={[
-            'kol-param-bind-dot group inline-flex shrink-0 items-center justify-center p-0 border-0 bg-transparent cursor-pointer rounded-[var(--kol-radius-2)] outline-none',
-            'focus-visible:outline focus-visible:outline-1 focus-visible:outline-[var(--kol-focus-ring-quiet)]',
-            SIZE[size] ?? SIZE.sm,
-            className,
-          ].filter(Boolean).join(' ')}
-        >
-          <span
-            aria-hidden="true"
-            className={`block rounded-full border-[1.5px] border-solid transition-colors size-[var(--bd-dot)] ${bound
-              ? 'bg-[var(--kol-accent-primary)] border-[var(--kol-accent-primary)]'
-              : `bg-transparent group-hover:border-[var(--kol-oq-80)] ${open ? 'border-[var(--kol-oq-80)]' : 'border-[var(--kol-oq-48)]'}`}`}
-          />
-        </button>
+        <Dot data-bind-dot aria-label={name} bound={bound} size={size} className={className} accent={accent} open={open} {...props} />
       </Tooltip>
     )} />
   )
-}
-
-/* kolbox (plan-2026-11-18-kolbox-system W31.2 batch 5, 2026-11-18): kolbox's BindDot (round 4, W5), its drawing carried
- * from apps/kolbox/src/labs/Params.jsx (the binding itself stays the caller's): a 16 hit box, a 6 dot hollow on the muted
- * ring, filled in the accent once `bound`; the kolbox Tooltip (`tooltip`, else "Modulate"); a press opens Menu kolbox
- * beside it with `items` ({ label, checked, onClick }) as one group. */
-function ParamBindDotKolbox({ bound = false, items = [], label, tooltip, minWidth = 180 }) {
-  const ref = useRef(null)
-  const [open, setOpen] = useState(false)
-  return (
-    <>
-      <Tooltip variant="kolbox" label={tooltip ?? 'Modulate'}>
-        <button ref={ref} type="button" aria-label={`Modulate${label ? ` ${label}` : ''}`} aria-haspopup="menu" aria-expanded={open} data-bind-dot
-          onClick={() => setOpen((o) => !o)}
-          className="kol-bind-dot--kolbox inline-flex size-4 shrink-0 items-center justify-center rounded-full outline-none focus-visible:outline-solid focus-visible:outline-1">
-          <span className={`kol-bind-dot-mark${bound ? ' is-bound' : ''} size-1.5 rounded-full`} />
-        </button>
-      </Tooltip>
-      <Menu variant="kolbox" aria-label="Modulate" anchor={ref} open={open} onClose={() => setOpen(false)} minWidth={minWidth}
-        groups={[items.map((it, i) => ({ label: it.label, value: i, check: !!it.checked }))]} onSelect={(r) => items[r.value]?.onClick?.()} />
-    </>
-  )
-}
-
-export default function ParamBindDot(props) {
-  return props.variant === 'kolbox' ? <ParamBindDotKolbox {...props} /> : <ParamBindDotDefault {...props} />
 }

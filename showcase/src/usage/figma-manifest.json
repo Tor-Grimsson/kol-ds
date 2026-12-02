@@ -1,11 +1,11 @@
 {
-  "generated": "2026-11-04",
+  "generated": "2026-11-29",
   "counts": {
-    "atoms": 71,
-    "molecules": 215,
-    "organisms": 168,
+    "atoms": 81,
+    "molecules": 255,
+    "organisms": 179,
     "modules": 6,
-    "utilities": 28
+    "utilities": 26
   },
   "components": [
     {
@@ -846,13 +846,17 @@
       "textStyles": [],
       "sets": [
         "app-shell",
+        "chess-apparatus",
         "content-filters",
         "content-set-reference",
+        "foundry-specimen",
         "kind-preview",
+        "loaders",
         "media-library",
-        "mixer",
+        "metrics-dashboard",
         "record-manager-cms",
         "section-set",
+        "specimen",
         "stack-blog",
         "styleguide",
         "work-portfolio"
@@ -906,7 +910,13 @@
         "kol-helper-20"
       ],
       "sets": [
-        "stack-blog"
+        "app-shell",
+        "kind-preview",
+        "media-library",
+        "overlays",
+        "record-manager-cms",
+        "stack-blog",
+        "styleguide"
       ]
     },
     {
@@ -1127,7 +1137,6 @@
         "ErrorBoundary",
         "FoundryCharacterSets",
         "FoundryTypefaceDetails",
-        "FullscreenOverlay",
         "GameArchiveTable",
         "GamePicker",
         "MediaPicker",
@@ -1162,13 +1171,12 @@
         "loaders",
         "media-library",
         "metrics-dashboard",
-        "mixer",
         "overlays",
         "prints-store",
-        "rack",
         "record-manager-cms",
         "section-set",
         "settings",
+        "specimen",
         "stack-blog",
         "styleguide",
         "work-portfolio"
@@ -1177,7 +1185,7 @@
     {
       "name": "CloseButton",
       "pkg": "@kolkrabbi/kol-component",
-      "tier": "atoms",
+      "tier": "molecules",
       "function": "action",
       "description": "The X that dismisses a thing.",
       "props": [
@@ -1235,15 +1243,51 @@
         "loaders",
         "media-library",
         "metrics-dashboard",
-        "mixer",
         "overlays",
         "prints-store",
-        "rack",
         "record-manager-cms",
         "settings",
         "styleguide",
         "work-portfolio"
       ]
+    },
+    {
+      "name": "Chip",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "display",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "specimen"
+      ]
+    },
+    {
+      "name": "SectionHeader",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "atoms",
+      "function": "structure",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "foundry-specimen",
+        "specimen"
+      ]
+    },
+    {
+      "name": "SectionFooter",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "atoms",
+      "function": "structure",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
     },
     {
       "name": "ActionButton",
@@ -1332,12 +1376,16 @@
       "textStyles": [],
       "sets": [
         "app-shell",
+        "chess-apparatus",
         "content-filters",
         "content-set-reference",
+        "foundry-specimen",
         "kind-preview",
+        "loaders",
         "media-library",
-        "mixer",
+        "metrics-dashboard",
         "record-manager-cms",
+        "specimen",
         "stack-blog",
         "styleguide",
         "work-portfolio"
@@ -1656,6 +1704,12 @@
           "type": "—",
           "def": "16",
           "desc": ""
+        },
+        {
+          "prop": "ink",
+          "type": "—",
+          "def": "'fg'",
+          "desc": ""
         }
       ],
       "usedBy": [
@@ -1681,15 +1735,25 @@
         "foundry-specimen",
         "media-library",
         "metrics-dashboard",
-        "mixer",
         "overlays",
         "prints-store",
-        "rack",
         "record-manager-cms",
         "settings",
+        "specimen",
         "stack-blog",
         "styleguide"
       ]
+    },
+    {
+      "name": "DividerLabel",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "structure",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
     },
     {
       "name": "DocsToc",
@@ -1924,12 +1988,11 @@
         "loaders",
         "media-library",
         "metrics-dashboard",
-        "mixer",
         "overlays",
         "prints-store",
-        "rack",
         "record-manager-cms",
         "settings",
+        "specimen",
         "styleguide",
         "work-portfolio"
       ]
@@ -2016,7 +2079,7 @@
         {
           "prop": "iconComponent",
           "type": "—",
-          "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(RENAMED_ICONS[name] ?? name)\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`Icon \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
+          "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(RENAMED_ICONS[name] ?? name)\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
           "desc": ""
         },
         {
@@ -2139,7 +2202,7 @@
     {
       "name": "FullscreenOverlay",
       "pkg": "@kolkrabbi/kol-component",
-      "tier": "utilities",
+      "tier": "molecules",
       "function": "overlay",
       "description": "The scrim and sheet every overlay wears.",
       "props": [
@@ -2181,7 +2244,6 @@
         }
       ],
       "usedBy": [
-        "LoaderOverlay",
         "MediaPicker",
         "MediaViewer"
       ],
@@ -2194,9 +2256,7 @@
         "loaders",
         "media-library",
         "metrics-dashboard",
-        "mixer",
         "overlays",
-        "rack",
         "record-manager-cms",
         "settings",
         "styleguide",
@@ -2432,13 +2492,15 @@
         "design-editor",
         "foundry-specimen",
         "kind-preview",
+        "loaders",
         "media-library",
-        "mixer",
+        "metrics-dashboard",
         "overlays",
-        "rack",
+        "prints-store",
         "record-manager-cms",
         "section-set",
         "settings",
+        "specimen",
         "stack-blog",
         "styleguide",
         "work-portfolio"
@@ -2465,6 +2527,12 @@
         },
         {
           "prop": "htmlFor",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "icon",
           "type": "—",
           "def": "—",
           "desc": ""
@@ -2557,14 +2625,26 @@
       "sets": [
         "app-shell",
         "controls",
+        "foundry-specimen",
+        "kind-preview",
         "media-library",
-        "mixer",
         "overlays",
-        "rack",
         "record-manager-cms",
         "settings",
+        "stack-blog",
         "styleguide"
       ]
+    },
+    {
+      "name": "RailFloat",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "structure",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
     },
     {
       "name": "OverlayGlassPanel",
@@ -2729,6 +2809,12 @@
           "desc": ""
         },
         {
+          "prop": "motion",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
           "prop": "style",
           "type": "—",
           "def": "—",
@@ -2813,7 +2899,7 @@
       "sets": [
         "app-shell",
         "controls",
-        "rack",
+        "metrics-dashboard",
         "settings",
         "styleguide"
       ]
@@ -2884,8 +2970,14 @@
       "pkg": "@kolkrabbi/kol-component",
       "tier": "utilities",
       "function": "display",
-      "description": "Every long-form prose element in one view.",
+      "description": "A style collection in one view: every block a reading surface draws, set in ONE named collection's styles, so the collection can be reviewed end to end.",
       "props": [
+        {
+          "prop": "collection",
+          "type": "—",
+          "def": "'prose'",
+          "desc": ""
+        },
         {
           "prop": "quote",
           "type": "—",
@@ -3252,12 +3344,11 @@
         "foundry-specimen",
         "media-library",
         "metrics-dashboard",
-        "mixer",
         "overlays",
         "prints-store",
-        "rack",
         "record-manager-cms",
         "settings",
+        "specimen",
         "styleguide",
         "work-portfolio"
       ]
@@ -3552,92 +3643,6 @@
       "sets": []
     },
     {
-      "name": "SegmentedToggle",
-      "pkg": "@kolkrabbi/kol-component",
-      "tier": "atoms",
-      "function": "input",
-      "description": "N-way segmented control.",
-      "props": [
-        {
-          "prop": "options",
-          "type": "—",
-          "def": "[]",
-          "desc": ""
-        },
-        {
-          "prop": "variant",
-          "type": "—",
-          "def": "'default'",
-          "desc": ""
-        },
-        {
-          "prop": "size",
-          "type": "—",
-          "def": "'md'",
-          "desc": ""
-        },
-        {
-          "prop": "tone",
-          "type": "—",
-          "def": "'default'",
-          "desc": ""
-        },
-        {
-          "prop": "surface",
-          "type": "—",
-          "def": "'solid'",
-          "desc": ""
-        },
-        {
-          "prop": "className",
-          "type": "—",
-          "def": "''",
-          "desc": ""
-        },
-        {
-          "prop": "value",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "onChange",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "ariaLabel",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        }
-      ],
-      "usedBy": [
-        "MediaPicker",
-        "MetricsDashboard"
-      ],
-      "textStyles": [
-        "kol-mono-12",
-        "kol-mono-14",
-        "kol-mono-16",
-        "kol-mono-8"
-      ],
-      "sets": [
-        "app-shell",
-        "controls",
-        "design-editor",
-        "media-library",
-        "metrics-dashboard",
-        "mixer",
-        "overlays",
-        "rack",
-        "record-manager-cms",
-        "settings",
-        "styleguide"
-      ]
-    },
-    {
       "name": "VariantsControl",
       "pkg": "@kolkrabbi/kol-component",
       "tier": "molecules",
@@ -3812,17 +3817,27 @@
         "loaders",
         "media-library",
         "metrics-dashboard",
-        "mixer",
         "overlays",
         "prints-store",
-        "rack",
         "record-manager-cms",
         "section-set",
         "settings",
+        "specimen",
         "stack-blog",
         "styleguide",
         "work-portfolio"
       ]
+    },
+    {
+      "name": "Link",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "atoms",
+      "function": "action",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
     },
     {
       "name": "Delta",
@@ -4014,7 +4029,10 @@
       ],
       "usedBy": [],
       "textStyles": [],
-      "sets": []
+      "sets": [
+        "design-editor",
+        "styleguide"
+      ]
     },
     {
       "name": "PasswordInput",
@@ -4233,6 +4251,24 @@
       "sets": []
     },
     {
+      "name": "ModalHeader",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "overlay",
+      "description": "The top row of every float sheet and modal: one header, two looks (`default` · `float`), two rows.",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "app-shell",
+        "kind-preview",
+        "media-library",
+        "overlays",
+        "record-manager-cms",
+        "styleguide"
+      ]
+    },
+    {
       "name": "SummaryLine",
       "pkg": "@kolkrabbi/kol-component",
       "tier": "molecules",
@@ -4253,72 +4289,6 @@
         },
         {
           "prop": "value",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        }
-      ],
-      "usedBy": [],
-      "textStyles": [],
-      "sets": []
-    },
-    {
-      "name": "QuickLookHeader",
-      "pkg": "@kolkrabbi/kol-component",
-      "tier": "molecules",
-      "function": "overlay",
-      "description": "A window's title row.",
-      "props": [
-        {
-          "prop": "className",
-          "type": "—",
-          "def": "''",
-          "desc": ""
-        },
-        {
-          "prop": "variant",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "icon",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "title",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "meta",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "actions",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "nav",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "onMinimise",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "onClose",
           "type": "—",
           "def": "—",
           "desc": ""
@@ -4458,7 +4428,12 @@
       ],
       "usedBy": [],
       "textStyles": [],
-      "sets": []
+      "sets": [
+        "app-shell",
+        "media-library",
+        "overlays",
+        "record-manager-cms"
+      ]
     },
     {
       "name": "FlyoutRow",
@@ -5900,9 +5875,7 @@
       "sets": [
         "app-shell",
         "media-library",
-        "mixer",
         "overlays",
-        "rack",
         "record-manager-cms"
       ]
     },
@@ -6000,17 +5973,20 @@
       "textStyles": [],
       "sets": [
         "app-shell",
+        "chess-apparatus",
         "content-filters",
         "content-set-reference",
         "foundry-specimen",
         "kind-preview",
+        "loaders",
         "media-library",
-        "mixer",
+        "metrics-dashboard",
         "overlays",
-        "rack",
         "record-manager-cms",
         "settings",
+        "specimen",
         "stack-blog",
+        "styleguide",
         "work-portfolio"
       ]
     },
@@ -6204,15 +6180,19 @@
       ],
       "sets": [
         "app-shell",
+        "chess-apparatus",
         "content-filters",
         "content-set-reference",
         "controls",
+        "foundry-specimen",
+        "loaders",
         "media-library",
         "metrics-dashboard",
-        "mixer",
         "overlays",
         "record-manager-cms",
+        "specimen",
         "stack-blog",
+        "styleguide",
         "work-portfolio"
       ]
     },
@@ -6286,9 +6266,7 @@
         "app-shell",
         "controls",
         "media-library",
-        "mixer",
         "overlays",
-        "rack",
         "record-manager-cms",
         "settings",
         "styleguide"
@@ -6950,7 +6928,7 @@
         {
           "prop": "iconComponent",
           "type": "—",
-          "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(RENAMED_ICONS[name] ?? name)\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`Icon \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
+          "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(RENAMED_ICONS[name] ?? name)\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
           "desc": ""
         },
         {
@@ -7045,7 +7023,7 @@
         {
           "prop": "iconComponent",
           "type": "—",
-          "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(RENAMED_ICONS[name] ?? name)\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`Icon \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
+          "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(RENAMED_ICONS[name] ?? name)\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
           "desc": ""
         },
         {
@@ -7209,6 +7187,28 @@
       ]
     },
     {
+      "name": "FindBar",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "organisms",
+      "function": "input",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
+    },
+    {
+      "name": "StatusBar",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "organisms",
+      "function": "display",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
+    },
+    {
       "name": "CurveEditor",
       "pkg": "@kolkrabbi/kol-component",
       "tier": "organisms",
@@ -7358,8 +7358,14 @@
       "pkg": "@kolkrabbi/kol-component",
       "tier": "molecules",
       "function": "structure",
-      "description": "Lay out a group of buttons.",
+      "description": "The one component for a group of buttons (plan-2026-11-06-buttons-page 2.7; the user, 2026-11-06: *\"button group CAN be segmented toggle … just by the fact it wraps multiple buttons\"*).",
       "props": [
+        {
+          "prop": "layout",
+          "type": "—",
+          "def": "'row'",
+          "desc": ""
+        },
         {
           "prop": "align",
           "type": "—",
@@ -7389,7 +7395,17 @@
         "FoundryTypefaceDetails"
       ],
       "textStyles": [],
-      "sets": []
+      "sets": [
+        "app-shell",
+        "controls",
+        "design-editor",
+        "media-library",
+        "metrics-dashboard",
+        "overlays",
+        "record-manager-cms",
+        "settings",
+        "styleguide"
+      ]
     },
     {
       "name": "AlignmentGrid",
@@ -7401,7 +7417,7 @@
         {
           "prop": "items",
           "type": "—",
-          "def": "[\n  { axis: 'h', mode: 'start',  icon: 'align-horizontal-left',   title: 'Align left' },\n  { axis: 'h', mode: 'center', icon: 'align-horizontal-center', title: 'Align horizontal center' },\n  { axis: 'h', mode: 'end',    icon: 'align-horizontal-right',  title: 'Align right' },\n  { axis: 'v', mode: 'start',  icon: 'align-vertical-top',      title: 'Align top' },\n  { axis: 'v', mode: 'center', icon: 'align-vertical-center',   title: 'Align vertical center' },\n  { axis: 'v', mode: 'end',    icon: 'align-vertical-bottom',   title: 'Align bottom' },\n]",
+          "def": "[\n  { axis: 'h', mode: 'start',  icon: 'align-horizontal-left-solid',   title: 'Align left' },\n  { axis: 'h', mode: 'center', icon: 'align-horizontal-center-solid', title: 'Align horizontal center' },\n  { axis: 'h', mode: 'end',    icon: 'align-horizontal-right-solid',  title: 'Align right' },\n  { axis: 'v', mode: 'start',  icon: 'align-vertical-top-solid',      title: 'Align top' },\n  { axis: 'v', mode: 'center', icon: 'align-vertical-center-solid',   title: 'Align vertical center' },\n  { axis: 'v', mode: 'end',    icon: 'align-vertical-bottom-solid',   title: 'Align bottom' },\n]",
           "desc": ""
         },
         {
@@ -7532,6 +7548,18 @@
         },
         {
           "prop": "showRotate",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "variant",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "name",
           "type": "—",
           "def": "—",
           "desc": ""
@@ -8158,6 +8186,160 @@
       ]
     },
     {
+      "name": "SwatchTile",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "display",
+      "description": "A color swatch with its name and value under it.",
+      "props": [
+        {
+          "prop": "value",
+          "type": "—",
+          "def": "hex?.toUpperCase()",
+          "desc": ""
+        },
+        {
+          "prop": "size",
+          "type": "—",
+          "def": "'tile'",
+          "desc": ""
+        },
+        {
+          "prop": "height",
+          "type": "—",
+          "def": "96",
+          "desc": ""
+        },
+        {
+          "prop": "anchor",
+          "type": "—",
+          "def": "false",
+          "desc": ""
+        },
+        {
+          "prop": "chipClassName",
+          "type": "—",
+          "def": "''",
+          "desc": ""
+        },
+        {
+          "prop": "className",
+          "type": "—",
+          "def": "''",
+          "desc": ""
+        },
+        {
+          "prop": "hex",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "name",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "meta",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "selected",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "onClick",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "title",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "styleguide"
+      ]
+    },
+    {
+      "name": "SwatchCaption",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "display",
+      "description": "The name, value and meta lines under a swatch.",
+      "props": [
+        {
+          "prop": "layout",
+          "type": "—",
+          "def": "'stacked'",
+          "desc": ""
+        },
+        {
+          "prop": "tone",
+          "type": "—",
+          "def": "'muted'",
+          "desc": ""
+        },
+        {
+          "prop": "metaClass",
+          "type": "—",
+          "def": "'kol-helper-10 text-meta'",
+          "desc": ""
+        },
+        {
+          "prop": "name",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "value",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "meta",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "rowClass",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "nameClass",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "valueClass",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "styleguide"
+      ]
+    },
+    {
       "name": "Dropdown",
       "pkg": "@kolkrabbi/kol-component",
       "tier": "molecules",
@@ -8290,12 +8472,47 @@
         "controls",
         "foundry-specimen",
         "media-library",
-        "mixer",
+        "metrics-dashboard",
         "overlays",
         "prints-store",
-        "rack",
         "record-manager-cms",
         "settings",
+        "specimen",
+        "styleguide"
+      ]
+    },
+    {
+      "name": "DropdownStepper",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "input",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
+    },
+    {
+      "name": "Toast",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "feedback",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
+    },
+    {
+      "name": "SwatchGrid",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "input",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
         "styleguide"
       ]
     },
@@ -8626,7 +8843,8 @@
       "textStyles": [],
       "sets": [
         "section-set",
-        "stack-blog"
+        "stack-blog",
+        "styleguide"
       ]
     },
     {
@@ -8803,12 +9021,17 @@
       ],
       "sets": [
         "app-shell",
+        "chess-apparatus",
         "content-filters",
         "content-set-reference",
+        "foundry-specimen",
+        "loaders",
         "media-library",
-        "mixer",
+        "metrics-dashboard",
         "record-manager-cms",
+        "specimen",
         "stack-blog",
+        "styleguide",
         "work-portfolio"
       ]
     },
@@ -8906,13 +9129,18 @@
       "textStyles": [],
       "sets": [
         "app-shell",
+        "chess-apparatus",
         "content-filters",
         "content-set-reference",
+        "foundry-specimen",
+        "loaders",
         "media-library",
-        "mixer",
+        "metrics-dashboard",
         "record-manager-cms",
         "section-set",
+        "specimen",
         "stack-blog",
+        "styleguide",
         "work-portfolio"
       ]
     },
@@ -9140,11 +9368,17 @@
       ],
       "sets": [
         "app-shell",
+        "chess-apparatus",
         "content-filters",
         "content-set-reference",
+        "foundry-specimen",
+        "loaders",
         "media-library",
+        "metrics-dashboard",
         "record-manager-cms",
+        "specimen",
         "stack-blog",
+        "styleguide",
         "work-portfolio"
       ]
     },
@@ -9294,7 +9528,6 @@
         "content-filters",
         "content-set-reference",
         "media-library",
-        "mixer",
         "record-manager-cms",
         "stack-blog",
         "work-portfolio"
@@ -9472,12 +9705,11 @@
         "foundry-specimen",
         "media-library",
         "metrics-dashboard",
-        "mixer",
         "overlays",
         "prints-store",
-        "rack",
         "record-manager-cms",
         "settings",
+        "specimen",
         "styleguide"
       ]
     },
@@ -9625,12 +9857,11 @@
         "foundry-specimen",
         "media-library",
         "metrics-dashboard",
-        "mixer",
         "overlays",
         "prints-store",
-        "rack",
         "record-manager-cms",
         "settings",
+        "specimen",
         "styleguide"
       ]
     },
@@ -9835,24 +10066,31 @@
       "usedBy": [],
       "textStyles": [],
       "sets": [
-        "controls"
+        "controls",
+        "metrics-dashboard"
       ]
     },
     {
-      "name": "Dialog",
+      "name": "MenuList",
       "pkg": "@kolkrabbi/kol-component",
       "tier": "molecules",
       "function": "overlay",
-      "description": "Modal's shell holding any content (MetricDashboardUpstream, kol-website 2026-10-31 — metric's filter and segment dialogs).",
+      "description": "THE rows of every menu (plan-2026-11-07-menu-system W1.1).",
       "props": [
         {
-          "prop": "state",
+          "prop": "items",
           "type": "—",
-          "def": "—",
+          "def": "[]",
           "desc": ""
         },
         {
-          "prop": "closeWith",
+          "prop": "dividerClassName",
+          "type": "—",
+          "def": "'kol-menu-rule'",
+          "desc": ""
+        },
+        {
+          "prop": "search",
           "type": "—",
           "def": "—",
           "desc": ""
@@ -9862,13 +10100,160 @@
           "type": "—",
           "def": "—",
           "desc": ""
+        },
+        {
+          "prop": "headingClassName",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "children",
+          "type": "—",
+          "def": "—",
+          "desc": ""
         }
       ],
       "usedBy": [],
       "textStyles": [],
       "sets": [
+        "app-shell",
+        "chess-apparatus",
+        "controls",
+        "design-editor",
+        "foundry-specimen",
+        "media-library",
+        "metrics-dashboard",
+        "overlays",
+        "prints-store",
+        "record-manager-cms",
+        "settings",
+        "specimen",
+        "styleguide"
+      ]
+    },
+    {
+      "name": "ModalDialog",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "overlay",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
         "overlays"
       ]
+    },
+    {
+      "name": "ModalShell",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "overlay",
+      "description": "The one modal panel (plan-2026-11-08-outstanding W2.1, his Figma issue 52: *\"modals not built on one modal\"*).",
+      "props": [
+        {
+          "prop": "variant",
+          "type": "—",
+          "def": "'lift'",
+          "desc": ""
+        },
+        {
+          "prop": "className",
+          "type": "—",
+          "def": "''",
+          "desc": ""
+        },
+        {
+          "prop": "header",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "footer",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "style",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "children",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "app-shell",
+        "chess-apparatus",
+        "content-filters",
+        "content-set-reference",
+        "controls",
+        "foundry-specimen",
+        "kind-preview",
+        "loaders",
+        "media-library",
+        "metrics-dashboard",
+        "overlays",
+        "record-manager-cms",
+        "settings",
+        "specimen",
+        "stack-blog",
+        "styleguide",
+        "work-portfolio"
+      ]
+    },
+    {
+      "name": "SettingsPoint",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "input",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
+    },
+    {
+      "name": "SettingsRamp",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "input",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
+    },
+    {
+      "name": "SettingsLights",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "input",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
+    },
+    {
+      "name": "SettingsFieldMap",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "display",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
     },
     {
       "name": "Combobox",
@@ -10110,13 +10495,22 @@
         "app-shell",
         "controls",
         "media-library",
-        "mixer",
         "overlays",
-        "rack",
         "record-manager-cms",
         "settings",
         "styleguide"
       ]
+    },
+    {
+      "name": "RailSwitcher",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "organisms",
+      "function": "navigation",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
     },
     {
       "name": "CommandOverlay",
@@ -10177,6 +10571,24 @@
           "prop": "shortcuts",
           "type": "—",
           "def": "[]",
+          "desc": ""
+        },
+        {
+          "prop": "variant",
+          "type": "—",
+          "def": "'default'",
+          "desc": ""
+        },
+        {
+          "prop": "surface",
+          "type": "—",
+          "def": "'solid'",
+          "desc": ""
+        },
+        {
+          "prop": "motion",
+          "type": "—",
+          "def": "true",
           "desc": ""
         },
         {
@@ -10256,6 +10668,24 @@
           "type": "—",
           "def": "—",
           "desc": ""
+        },
+        {
+          "prop": "tabs",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "anchor",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "shortcutHint",
+          "type": "—",
+          "def": "—",
+          "desc": ""
         }
       ],
       "usedBy": [],
@@ -10263,9 +10693,7 @@
       "sets": [
         "app-shell",
         "media-library",
-        "mixer",
         "overlays",
-        "rack",
         "record-manager-cms"
       ]
     },
@@ -10314,9 +10742,7 @@
       "sets": [
         "app-shell",
         "media-library",
-        "mixer",
         "overlays",
-        "rack",
         "record-manager-cms"
       ]
     },
@@ -10505,11 +10931,70 @@
         "foundry-specimen",
         "kind-preview",
         "media-library",
-        "rack",
         "record-manager-cms",
         "settings",
         "styleguide"
       ]
+    },
+    {
+      "name": "TypeTester",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "input",
+      "description": "One live type-testing block.",
+      "props": [
+        {
+          "prop": "fontStyle",
+          "type": "—",
+          "def": "'normal'",
+          "desc": ""
+        },
+        {
+          "prop": "text",
+          "type": "—",
+          "def": "''",
+          "desc": ""
+        },
+        {
+          "prop": "styles",
+          "type": "—",
+          "def": "[]",
+          "desc": ""
+        },
+        {
+          "prop": "initialStyle",
+          "type": "—",
+          "def": "'Regular'",
+          "desc": ""
+        },
+        {
+          "prop": "initialSize",
+          "type": "—",
+          "def": "64",
+          "desc": ""
+        },
+        {
+          "prop": "initialLeading",
+          "type": "—",
+          "def": "10",
+          "desc": ""
+        },
+        {
+          "prop": "lineClamp",
+          "type": "—",
+          "def": "null",
+          "desc": ""
+        },
+        {
+          "prop": "fontFamily",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
     },
     {
       "name": "SpecList",
@@ -10784,7 +11269,7 @@
         {
           "prop": "iconComponent",
           "type": "—",
-          "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(RENAMED_ICONS[name] ?? name)\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`Icon \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
+          "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(RENAMED_ICONS[name] ?? name)\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
           "desc": ""
         },
         {
@@ -10865,7 +11350,7 @@
         {
           "prop": "iconComponent",
           "type": "—",
-          "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(RENAMED_ICONS[name] ?? name)\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`Icon \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
+          "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(RENAMED_ICONS[name] ?? name)\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
           "desc": ""
         },
         {
@@ -11056,6 +11541,17 @@
           "desc": ""
         }
       ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
+    },
+    {
+      "name": "TabsDocument",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "navigation",
+      "description": "",
+      "props": [],
       "usedBy": [],
       "textStyles": [],
       "sets": []
@@ -11277,7 +11773,7 @@
         "controls",
         "design-editor",
         "media-library",
-        "mixer",
+        "metrics-dashboard",
         "overlays",
         "prints-store",
         "record-manager-cms",
@@ -11579,10 +12075,7 @@
       ],
       "usedBy": [],
       "textStyles": [],
-      "sets": [
-        "mixer",
-        "rack"
-      ]
+      "sets": []
     },
     {
       "name": "CanvasRuler",
@@ -13439,7 +13932,7 @@
     {
       "name": "LoaderOverlay",
       "pkg": "@kolkrabbi/kol-component",
-      "tier": "utilities",
+      "tier": "molecules",
       "function": "overlay",
       "description": "Mounts a loading curtain over everything, dead center.",
       "props": [
@@ -14097,9 +14590,7 @@
       "sets": [
         "app-shell",
         "media-library",
-        "mixer",
         "overlays",
-        "rack",
         "record-manager-cms",
         "settings",
         "styleguide"
@@ -14214,6 +14705,103 @@
         "settings",
         "styleguide"
       ]
+    },
+    {
+      "name": "RailHeader",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "structure",
+      "description": "The rail's title line: title, subtitle, and the actions before the × (which Rail draws).",
+      "props": [
+        {
+          "prop": "title",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "subtitle",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "actions",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "app-shell",
+        "controls",
+        "media-library",
+        "overlays",
+        "record-manager-cms",
+        "settings",
+        "styleguide"
+      ]
+    },
+    {
+      "name": "Header",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "structure",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "app-shell",
+        "chess-apparatus",
+        "content-filters",
+        "content-set-reference",
+        "foundry-specimen",
+        "loaders",
+        "media-library",
+        "metrics-dashboard",
+        "overlays",
+        "record-manager-cms",
+        "specimen",
+        "stack-blog",
+        "styleguide",
+        "work-portfolio"
+      ]
+    },
+    {
+      "name": "ButtonSplit",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "action",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
+    },
+    {
+      "name": "MenuFloatRows",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "navigation",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
+    },
+    {
+      "name": "MenuFloat",
+      "pkg": "@kolkrabbi/kol-component",
+      "tier": "molecules",
+      "function": "overlay",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
     },
     {
       "name": "SectionNewsletter",
@@ -15812,6 +16400,7 @@
         "loaders",
         "metrics-dashboard",
         "record-manager-cms",
+        "specimen",
         "stack-blog",
         "styleguide"
       ]
@@ -16065,6 +16654,12 @@
           "prop": "blocks",
           "type": "—",
           "def": "[]",
+          "desc": ""
+        },
+        {
+          "prop": "variant",
+          "type": "—",
+          "def": "'article'",
           "desc": ""
         },
         {
@@ -17124,6 +17719,12 @@
           "desc": ""
         },
         {
+          "prop": "defaultFolded",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
           "prop": "addLabel",
           "type": "—",
           "def": "—",
@@ -17131,6 +17732,18 @@
         },
         {
           "prop": "onAdd",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "foot",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "radius",
           "type": "—",
           "def": "—",
           "desc": ""
@@ -17341,6 +17954,348 @@
       ]
     },
     {
+      "name": "TopStats",
+      "pkg": "@kolkrabbi/kol-dashboards",
+      "tier": "organisms",
+      "function": "display",
+      "description": "",
+      "props": [
+        {
+          "prop": "variant",
+          "type": "—",
+          "def": "'plausible'",
+          "desc": ""
+        },
+        {
+          "prop": "items",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "selected",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "onSelect",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "children",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "metrics-dashboard"
+      ]
+    },
+    {
+      "name": "MetricTiles",
+      "pkg": "@kolkrabbi/kol-dashboards",
+      "tier": "molecules",
+      "function": "display",
+      "description": "",
+      "props": [
+        {
+          "prop": "items",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "selected",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "onSelect",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "metrics-dashboard"
+      ]
+    },
+    {
+      "name": "ChartHead",
+      "pkg": "@kolkrabbi/kol-dashboards",
+      "tier": "molecules",
+      "function": "structure",
+      "description": "",
+      "props": [
+        {
+          "prop": "seriesOptions",
+          "type": "—",
+          "def": "[]",
+          "desc": ""
+        },
+        {
+          "prop": "picked",
+          "type": "—",
+          "def": "[]",
+          "desc": ""
+        },
+        {
+          "prop": "title",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "view",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "views",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "onView",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "onPicked",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "metrics-dashboard"
+      ]
+    },
+    {
+      "name": "ChangeBadge",
+      "pkg": "@kolkrabbi/kol-dashboards",
+      "tier": "atoms",
+      "function": "display",
+      "description": "",
+      "props": [
+        {
+          "prop": "now",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "then",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "lowerIsBetter",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "metrics-dashboard"
+      ]
+    },
+    {
+      "name": "DeltaBadge",
+      "pkg": "@kolkrabbi/kol-dashboards",
+      "tier": "atoms",
+      "function": "display",
+      "description": "",
+      "props": [
+        {
+          "prop": "kind",
+          "type": "—",
+          "def": "'count'",
+          "desc": ""
+        },
+        {
+          "prop": "now",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "then",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "variant",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "metrics-dashboard"
+      ]
+    },
+    {
+      "name": "Behaviours",
+      "pkg": "@kolkrabbi/kol-dashboards",
+      "tier": "organisms",
+      "function": "display",
+      "description": "",
+      "props": [
+        {
+          "prop": "propertyOptions",
+          "type": "—",
+          "def": "[]",
+          "desc": ""
+        },
+        {
+          "prop": "funnels",
+          "type": "—",
+          "def": "[]",
+          "desc": ""
+        },
+        {
+          "prop": "className",
+          "type": "—",
+          "def": "'lg:col-span-2'",
+          "desc": ""
+        },
+        {
+          "prop": "children",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "metrics-dashboard"
+      ]
+    },
+    {
+      "name": "GoalsTable",
+      "pkg": "@kolkrabbi/kol-dashboards",
+      "tier": "molecules",
+      "function": "display",
+      "description": "",
+      "props": [
+        {
+          "prop": "goals",
+          "type": "—",
+          "def": "[]",
+          "desc": ""
+        },
+        {
+          "prop": "visitors",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "loading",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "onPick",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "metrics-dashboard"
+      ]
+    },
+    {
+      "name": "ColorKey",
+      "pkg": "@kolkrabbi/kol-dashboards",
+      "tier": "atoms",
+      "function": "display",
+      "description": "",
+      "props": [
+        {
+          "prop": "color",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "label",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "value",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "metrics-dashboard"
+      ]
+    },
+    {
+      "name": "RecordsTable",
+      "pkg": "@kolkrabbi/kol-dashboards",
+      "tier": "molecules",
+      "function": "display",
+      "description": "",
+      "props": [
+        {
+          "prop": "empty",
+          "type": "—",
+          "def": "'No data yet'",
+          "desc": ""
+        },
+        {
+          "prop": "columns",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "rows",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "metrics-dashboard"
+      ]
+    },
+    {
       "name": "SectionHead",
       "pkg": "@kolkrabbi/kol-dashboards",
       "tier": "molecules",
@@ -17400,6 +18355,24 @@
           "type": "—",
           "def": "—",
           "desc": ""
+        },
+        {
+          "prop": "tabs",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "tab",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "onTab",
+          "type": "—",
+          "def": "—",
+          "desc": ""
         }
       ],
       "usedBy": [],
@@ -17435,50 +18408,6 @@
         },
         {
           "prop": "onClick",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        }
-      ],
-      "usedBy": [],
-      "textStyles": [],
-      "sets": [
-        "metrics-dashboard"
-      ]
-    },
-    {
-      "name": "FloatCard",
-      "pkg": "@kolkrabbi/kol-dashboards",
-      "tier": "molecules",
-      "function": "display",
-      "description": "The glass sheet that floats over a canvas: a title, a support line, a rule, then mono lines (float-everything W7 row 95, 2026-11-04; the exploration's \"01 / Chrome · Pills · rail · transport · #151619 / 54% …\" — the float style's own recipe card).",
-      "props": [
-        {
-          "prop": "lines",
-          "type": "—",
-          "def": "[]",
-          "desc": ""
-        },
-        {
-          "prop": "className",
-          "type": "—",
-          "def": "''",
-          "desc": ""
-        },
-        {
-          "prop": "title",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "support",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "children",
           "type": "—",
           "def": "—",
           "desc": ""
@@ -17590,6 +18519,12 @@
           "desc": ""
         },
         {
+          "prop": "meta",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
           "prop": "status",
           "type": "—",
           "def": "—",
@@ -17615,6 +18550,12 @@
         },
         {
           "prop": "onAction",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "children",
           "type": "—",
           "def": "—",
           "desc": ""
@@ -17664,7 +18605,25 @@
           "desc": ""
         },
         {
+          "prop": "onPrev",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
           "prop": "onNext",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "action",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "onAction",
           "type": "—",
           "def": "—",
           "desc": ""
@@ -18599,6 +19558,203 @@
       "sets": []
     },
     {
+      "name": "TrendChart",
+      "pkg": "@kolkrabbi/kol-dashboards",
+      "tier": "molecules",
+      "function": "display",
+      "description": "",
+      "props": [
+        {
+          "prop": "color",
+          "type": "—",
+          "def": "'var(--kol-palette-blue)'",
+          "desc": ""
+        },
+        {
+          "prop": "height",
+          "type": "—",
+          "def": "300",
+          "desc": ""
+        },
+        {
+          "prop": "fit",
+          "type": "—",
+          "def": "false",
+          "desc": ""
+        },
+        {
+          "prop": "metric",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "series",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "loading",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "unit",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "period",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "onPick",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "multi",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "metrics-dashboard"
+      ]
+    },
+    {
+      "name": "ChartWithLegend",
+      "pkg": "@kolkrabbi/kol-dashboards",
+      "tier": "molecules",
+      "function": "display",
+      "description": "",
+      "props": [
+        {
+          "prop": "items",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "children",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "metrics-dashboard"
+      ]
+    },
+    {
+      "name": "SegmentBar",
+      "pkg": "@kolkrabbi/kol-dashboards",
+      "tier": "atoms",
+      "function": "display",
+      "description": "",
+      "props": [
+        {
+          "prop": "segments",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "total",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "metrics-dashboard"
+      ]
+    },
+    {
+      "name": "FunnelChart",
+      "pkg": "@kolkrabbi/kol-dashboards",
+      "tier": "molecules",
+      "function": "display",
+      "description": "",
+      "props": [
+        {
+          "prop": "steps",
+          "type": "—",
+          "def": "[]",
+          "desc": ""
+        },
+        {
+          "prop": "title",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "loading",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "metrics-dashboard"
+      ]
+    },
+    {
+      "name": "JourneyExplorer",
+      "pkg": "@kolkrabbi/kol-dashboards",
+      "tier": "organisms",
+      "function": "display",
+      "description": "",
+      "props": [
+        {
+          "prop": "journeys",
+          "type": "—",
+          "def": "[]",
+          "desc": ""
+        },
+        {
+          "prop": "loading",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "metrics-dashboard"
+      ]
+    },
+    {
+      "name": "WorldMap",
+      "pkg": "@kolkrabbi/kol-dashboards",
+      "tier": "molecules",
+      "function": "display",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "metrics-dashboard"
+      ]
+    },
+    {
       "name": "Legend",
       "pkg": "@kolkrabbi/kol-dashboards",
       "tier": "atoms",
@@ -18753,6 +19909,26 @@
         "LineChart",
         "ScatterPlot"
       ],
+      "textStyles": [],
+      "sets": [
+        "metrics-dashboard"
+      ]
+    },
+    {
+      "name": "CalendarIcon",
+      "pkg": "@kolkrabbi/kol-dashboards",
+      "tier": "atoms",
+      "function": "display",
+      "description": "",
+      "props": [
+        {
+          "prop": "size",
+          "type": "—",
+          "def": "14",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
       "textStyles": [],
       "sets": [
         "metrics-dashboard"
@@ -19233,101 +20409,6 @@
       "usedBy": [],
       "textStyles": [],
       "sets": []
-    },
-    {
-      "name": "SpecimenSectionHeader",
-      "pkg": "@kolkrabbi/kol-foundry",
-      "tier": "molecules",
-      "function": "structure",
-      "description": "The shared header every type-specimen section mounts under.",
-      "props": [
-        {
-          "prop": "size",
-          "type": "—",
-          "def": "'lg'",
-          "desc": ""
-        },
-        {
-          "prop": "showDropdown",
-          "type": "—",
-          "def": "true",
-          "desc": ""
-        },
-        {
-          "prop": "styleOptions",
-          "type": "—",
-          "def": "[\n  { label: 'Roman', value: 'roman' },\n  { label: 'Italic', value: 'italic' },\n]",
-          "desc": ""
-        },
-        {
-          "prop": "showWeightDropdown",
-          "type": "—",
-          "def": "true",
-          "desc": ""
-        },
-        {
-          "prop": "weightOptions",
-          "type": "—",
-          "def": "[]",
-          "desc": ""
-        },
-        {
-          "prop": "label",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "badgeText",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "icon",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "selectedStyle",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "onStyleChange",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "selectedWeight",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "onWeightChange",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        }
-      ],
-      "usedBy": [
-        "FontPreviewSection",
-        "FoundryCharacterSets",
-        "FoundryOpentypeFeatures",
-        "FoundryTypefaceDetails",
-        "FoundryTypefacePairing",
-        "GlyphMetricsSection",
-        "TypefaceStyleSection",
-        "VariableFontSection"
-      ],
-      "textStyles": [],
-      "sets": [
-        "foundry-specimen"
-      ]
     },
     {
       "name": "TypefaceHero",
@@ -20004,154 +21085,6 @@
       "sets": []
     },
     {
-      "name": "TypeSample",
-      "pkg": "@kolkrabbi/kol-foundry",
-      "tier": "atoms",
-      "function": "display",
-      "description": "One labelled type specimen.",
-      "props": [
-        {
-          "prop": "weight",
-          "type": "—",
-          "def": "400",
-          "desc": ""
-        },
-        {
-          "prop": "italic",
-          "type": "—",
-          "def": "false",
-          "desc": ""
-        },
-        {
-          "prop": "size",
-          "type": "—",
-          "def": "32",
-          "desc": ""
-        },
-        {
-          "prop": "family",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "lineHeight",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "label",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "children",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        }
-      ],
-      "usedBy": [],
-      "textStyles": [],
-      "sets": [
-        "styleguide"
-      ]
-    },
-    {
-      "name": "TypeSpecCard",
-      "pkg": "@kolkrabbi/kol-foundry",
-      "tier": "atoms",
-      "function": "display",
-      "description": "Font metrics beside a live sample.",
-      "props": [
-        {
-          "prop": "meta",
-          "type": "—",
-          "def": "[]",
-          "desc": ""
-        },
-        {
-          "prop": "label",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "children",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        }
-      ],
-      "usedBy": [],
-      "textStyles": [],
-      "sets": [
-        "styleguide"
-      ]
-    },
-    {
-      "name": "TypeSpecimenLive",
-      "pkg": "@kolkrabbi/kol-foundry",
-      "tier": "organisms",
-      "function": "display",
-      "description": "A self-measuring type specimen.",
-      "props": [
-        {
-          "prop": "specs",
-          "type": "—",
-          "def": "[]",
-          "desc": ""
-        },
-        {
-          "prop": "sampleClassName",
-          "type": "—",
-          "def": "'text-emphasis'",
-          "desc": ""
-        },
-        {
-          "prop": "sansWeightNames",
-          "type": "—",
-          "def": "{ 100: 'Fine', 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'Dark', 700: 'Bold', 900: 'Black' }",
-          "desc": ""
-        },
-        {
-          "prop": "monoWeightNames",
-          "type": "—",
-          "def": "{ 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold' }",
-          "desc": ""
-        },
-        {
-          "prop": "typefaceNames",
-          "type": "—",
-          "def": "{ mono: 'JetBrains Mono', sans: 'Right Grotesk' }",
-          "desc": ""
-        },
-        {
-          "prop": "className",
-          "type": "—",
-          "def": "''",
-          "desc": ""
-        },
-        {
-          "prop": "title",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        },
-        {
-          "prop": "description",
-          "type": "—",
-          "def": "—",
-          "desc": ""
-        }
-      ],
-      "usedBy": [],
-      "textStyles": [],
-      "sets": []
-    },
-    {
       "name": "TextPressure",
       "pkg": "@kolkrabbi/kol-foundry",
       "tier": "atoms",
@@ -20525,6 +21458,12 @@
         },
         {
           "prop": "pageWash",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "railKeys",
           "type": "—",
           "def": "—",
           "desc": ""
@@ -21045,6 +21984,12 @@
       "description": "",
       "props": [
         {
+          "prop": "variant",
+          "type": "—",
+          "def": "'research'",
+          "desc": ""
+        },
+        {
           "prop": "source",
           "type": "—",
           "def": "''",
@@ -21166,6 +22111,48 @@
         },
         {
           "prop": "columns",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
+    },
+    {
+      "name": "IndexCard",
+      "pkg": "@kolkrabbi/kol-framework",
+      "tier": "molecules",
+      "function": "navigation",
+      "description": "The contents card: a chapter or page as one linked card — a label, the title, one small line and the arrow (kol-branding's IndexCard, the in-page anchor half).",
+      "props": [
+        {
+          "prop": "href",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "onClick",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "label",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "title",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "meta",
           "type": "—",
           "def": "—",
           "desc": ""
@@ -21531,8 +22518,7 @@
       "usedBy": [],
       "textStyles": [],
       "sets": [
-        "controls",
-        "rack"
+        "controls"
       ]
     },
     {
@@ -21618,8 +22604,7 @@
       "usedBy": [],
       "textStyles": [],
       "sets": [
-        "controls",
-        "rack"
+        "controls"
       ]
     },
     {
@@ -21720,7 +22705,7 @@
         {
           "prop": "iconComponent",
           "type": "—",
-          "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(RENAMED_ICONS[name] ?? name)\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`Icon \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
+          "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(RENAMED_ICONS[name] ?? name)\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
           "desc": ""
         },
         {
@@ -21928,7 +22913,7 @@
         {
           "prop": "iconComponent",
           "type": "—",
-          "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(RENAMED_ICONS[name] ?? name)\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`Icon \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
+          "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(RENAMED_ICONS[name] ?? name)\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
           "desc": ""
         },
         {
@@ -22015,8 +23000,7 @@
       "usedBy": [],
       "textStyles": [],
       "sets": [
-        "controls",
-        "rack"
+        "controls"
       ]
     },
     {
@@ -22102,8 +23086,7 @@
       "usedBy": [],
       "textStyles": [],
       "sets": [
-        "controls",
-        "rack"
+        "controls"
       ]
     },
     {
@@ -22274,9 +23257,7 @@
       ],
       "usedBy": [],
       "textStyles": [],
-      "sets": [
-        "rack"
-      ]
+      "sets": []
     },
     {
       "name": "RackSlot",
@@ -23170,6 +24151,12 @@
           "desc": ""
         },
         {
+          "prop": "orientation",
+          "type": "—",
+          "def": "'vertical'",
+          "desc": ""
+        },
+        {
           "prop": "className",
           "type": "—",
           "def": "''",
@@ -23186,8 +24173,37 @@
           "type": "—",
           "def": "—",
           "desc": ""
+        },
+        {
+          "prop": "more",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "end",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "search",
+          "type": "—",
+          "def": "—",
+          "desc": ""
         }
       ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
+    },
+    {
+      "name": "ToolRailSlot",
+      "pkg": "@kolkrabbi/kol-shell",
+      "tier": "molecules",
+      "function": "action",
+      "description": "",
+      "props": [],
       "usedBy": [],
       "textStyles": [],
       "sets": []
@@ -23199,6 +24215,12 @@
       "function": "input",
       "description": "The float inspector (float-everything W5 rows 65 · 66, 2026-11-04): a 272 sheet (`--kol-float-menu-r`, 16 in, 18 between) holding its header (the title in `kol-float-panel` and the collapse ⇥), chip tabs (TabsRow float), the selected object's line (glyph · name · eye) and sections — each a `kol-float-label` head with an optional + and rows that kol-component draws: `fields` two-up Inputs float, `select` a Dropdown, `slider` a Slider float with its readout, `switch` a ToggleSwitch float, or `render`.",
       "props": [
+        {
+          "prop": "density",
+          "type": "—",
+          "def": "'regular'",
+          "desc": ""
+        },
         {
           "prop": "sections",
           "type": "—",
@@ -23236,6 +24258,12 @@
           "desc": ""
         },
         {
+          "prop": "onExpand",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
           "prop": "tabs",
           "type": "—",
           "def": "—",
@@ -23258,6 +24286,12 @@
           "type": "—",
           "def": "—",
           "desc": ""
+        },
+        {
+          "prop": "footer",
+          "type": "—",
+          "def": "—",
+          "desc": ""
         }
       ],
       "usedBy": [],
@@ -23269,7 +24303,7 @@
       "pkg": "@kolkrabbi/kol-shell",
       "tier": "molecules",
       "function": "navigation",
-      "description": "The open document's capsule (float-everything W5 row 71, 2026-11-04): 48 tall, the way back, the name (`kol-float-panel`) with a ▾ that opens its rows (the float menu), and the save state (`kol-float-label`, oq-64).",
+      "description": "The open document's capsule (float-everything W5 row 71, 2026-11-04): 48 tall, the way back (at full ink, oq-96 — his frame 19:6067, plan-2026-11-05-float-editor W1.3), the name (`kol-float-panel`) with a ▾ that opens its rows (the float menu), and the save state (`kol-float-label`, oq-64).",
       "props": [
         {
           "prop": "surface",
@@ -23291,6 +24325,12 @@
         },
         {
           "prop": "status",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "statusIcon",
           "type": "—",
           "def": "—",
           "desc": ""
@@ -23323,7 +24363,7 @@
       "pkg": "@kolkrabbi/kol-shell",
       "tier": "molecules",
       "function": "action",
-      "description": "The app's top-right actions (float-everything W5 row 72, 2026-11-04): undo · redo as quiet float glyphs, the primary action as the inverted float capsule (Export), and the account as a round grey slot — the avatar when there is one, the user glyph when not.",
+      "description": "The app's top-right actions (float-everything W5 row 72, 2026-11-04): undo · redo as float glyphs at full ink (oq-96 — his frame 19:6069, plan-2026-11-05-float-editor W1.3; were the ghost's oq-48), the primary action as the inverted float capsule (Export), and the account as a round grey slot — the avatar when there is one, the user glyph when not.",
       "props": [
         {
           "prop": "actionLabel",
@@ -23479,7 +24519,7 @@
       "pkg": "@kolkrabbi/kol-shell",
       "tier": "atoms",
       "function": "display",
-      "description": "The selection's frame on the canvas (float-everything W5 row 76, 2026-11-04): four corner handles around `children`, the object's label above (`kol-float-label`) and the size cap under it (`kol-float-ruler` on the `--kol-float-list-r` round).",
+      "description": "The selection's frame on the canvas (float-everything W5 row 76, 2026-11-04): a 1px outline on oq-64 hugging `children` and its handles, the object's label above (`kol-float-label`) and the size cap under it (`kol-float-ruler` on the `--kol-float-list-r` round).",
       "props": [
         {
           "prop": "className",
@@ -23530,6 +24570,12 @@
           "desc": ""
         },
         {
+          "prop": "motion",
+          "type": "—",
+          "def": "true",
+          "desc": ""
+        },
+        {
           "prop": "className",
           "type": "—",
           "def": "''",
@@ -23573,6 +24619,12 @@
         },
         {
           "prop": "action",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "menu",
           "type": "—",
           "def": "—",
           "desc": ""
@@ -23806,6 +24858,12 @@
           "desc": ""
         },
         {
+          "prop": "motion",
+          "type": "—",
+          "def": "true",
+          "desc": ""
+        },
+        {
           "prop": "className",
           "type": "—",
           "def": "''",
@@ -23825,6 +24883,108 @@
         },
         {
           "prop": "breadcrumb",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "onRestore",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
+    },
+    {
+      "name": "FloatActionMenu",
+      "pkg": "@kolkrabbi/kol-shell",
+      "tier": "molecules",
+      "function": "overlay",
+      "description": "The masthead's round button and its sheet (FloatActionMenuExport, kol-website 2026-11-04 — lifted as is from HubHome's private `HomeMenu`, which it still is): the inverted round button, × while its sheet is open, the sheet beside it to the LEFT, top edges on one line, 12 off (user 2026-10-23), the phone More's rows.",
+      "props": [
+        {
+          "prop": "icon",
+          "type": "—",
+          "def": "'more'",
+          "desc": ""
+        },
+        {
+          "prop": "surface",
+          "type": "—",
+          "def": "'solid'",
+          "desc": ""
+        },
+        {
+          "prop": "iconMotion",
+          "type": "—",
+          "def": "'rotate'",
+          "desc": ""
+        },
+        {
+          "prop": "motion",
+          "type": "—",
+          "def": "true",
+          "desc": ""
+        },
+        {
+          "prop": "className",
+          "type": "—",
+          "def": "''",
+          "desc": ""
+        },
+        {
+          "prop": "actions",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "variant",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        }
+      ],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
+    },
+    {
+      "name": "MenuBar",
+      "pkg": "@kolkrabbi/kol-shell",
+      "tier": "organisms",
+      "function": "navigation",
+      "description": "The app's menu bar, inside the browser, above the app (plan-2026-11-05-float-editor W1.1; his frame 20:13601, Section 5 20:12208).",
+      "props": [
+        {
+          "prop": "menus",
+          "type": "—",
+          "def": "[]",
+          "desc": ""
+        },
+        {
+          "prop": "end",
+          "type": "—",
+          "def": "[]",
+          "desc": ""
+        },
+        {
+          "prop": "variant",
+          "type": "—",
+          "def": "'bar'",
+          "desc": ""
+        },
+        {
+          "prop": "className",
+          "type": "—",
+          "def": "''",
+          "desc": ""
+        },
+        {
+          "prop": "app",
           "type": "—",
           "def": "—",
           "desc": ""
@@ -23863,6 +25023,12 @@
           "prop": "surface",
           "type": "—",
           "def": "'solid'",
+          "desc": ""
+        },
+        {
+          "prop": "motion",
+          "type": "—",
+          "def": "true",
           "desc": ""
         },
         {
@@ -24037,7 +25203,7 @@
       "pkg": "@kolkrabbi/kol-shell",
       "tier": "molecules",
       "function": "wayfinding",
-      "description": "Where the page is (float-everything W9 row 136, 2026-11-04): the crumbs in `kol-float-timecode` (oq-64) with a slash between; a crumb with `onPress` is a button, the last is the page.",
+      "description": "Where the page is (float-everything W9 row 136, 2026-11-04): the crumbs in `kol-float-hint` with a slash between; a crumb with `onPress` is a button, the last is the page.",
       "props": [
         {
           "prop": "items",
@@ -26828,6 +27994,12 @@
           "type": "—",
           "def": "—",
           "desc": ""
+        },
+        {
+          "prop": "langMark",
+          "type": "—",
+          "def": "—",
+          "desc": ""
         }
       ],
       "usedBy": [],
@@ -26882,6 +28054,12 @@
           "type": "—",
           "def": "—",
           "desc": ""
+        },
+        {
+          "prop": "langMark",
+          "type": "—",
+          "def": "—",
+          "desc": ""
         }
       ],
       "usedBy": [],
@@ -26915,6 +28093,12 @@
         },
         {
           "prop": "onOpen",
+          "type": "—",
+          "def": "—",
+          "desc": ""
+        },
+        {
+          "prop": "langMark",
           "type": "—",
           "def": "—",
           "desc": ""
@@ -27264,6 +28448,240 @@
       ]
     },
     {
+      "name": "SpecimenSample",
+      "pkg": "@kolkrabbi/kol-styleguide",
+      "tier": "atoms",
+      "function": "display",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "specimen",
+        "styleguide"
+      ]
+    },
+    {
+      "name": "SpecimenSampleGroup",
+      "pkg": "@kolkrabbi/kol-styleguide",
+      "tier": "molecules",
+      "function": "display",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": []
+    },
+    {
+      "name": "SpecimenSpec",
+      "pkg": "@kolkrabbi/kol-styleguide",
+      "tier": "molecules",
+      "function": "display",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "styleguide"
+      ]
+    },
+    {
+      "name": "SpecimenLive",
+      "pkg": "@kolkrabbi/kol-styleguide",
+      "tier": "organisms",
+      "function": "display",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "specimen"
+      ]
+    },
+    {
+      "name": "SpecimenHeader",
+      "pkg": "@kolkrabbi/kol-styleguide",
+      "tier": "molecules",
+      "function": "structure",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "foundry-specimen",
+        "specimen"
+      ]
+    },
+    {
+      "name": "SpecimenSheet",
+      "pkg": "@kolkrabbi/kol-styleguide",
+      "tier": "organisms",
+      "function": "structure",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "specimen"
+      ]
+    },
+    {
+      "name": "SpecimenFooterGroup",
+      "pkg": "@kolkrabbi/kol-styleguide",
+      "tier": "molecules",
+      "function": "structure",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "specimen"
+      ]
+    },
+    {
+      "name": "SpecimenNote",
+      "pkg": "@kolkrabbi/kol-styleguide",
+      "tier": "atoms",
+      "function": "display",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "specimen"
+      ]
+    },
+    {
+      "name": "SpecimenDisplay",
+      "pkg": "@kolkrabbi/kol-styleguide",
+      "tier": "molecules",
+      "function": "display",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "specimen"
+      ]
+    },
+    {
+      "name": "SpecimenFontCard",
+      "pkg": "@kolkrabbi/kol-styleguide",
+      "tier": "atoms",
+      "function": "display",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "specimen"
+      ]
+    },
+    {
+      "name": "SpecimenFontSheet",
+      "pkg": "@kolkrabbi/kol-styleguide",
+      "tier": "organisms",
+      "function": "display",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "specimen"
+      ]
+    },
+    {
+      "name": "SpecimenFontFace",
+      "pkg": "@kolkrabbi/kol-styleguide",
+      "tier": "atoms",
+      "function": "display",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "specimen"
+      ]
+    },
+    {
+      "name": "SpecimenRamp",
+      "pkg": "@kolkrabbi/kol-styleguide",
+      "tier": "organisms",
+      "function": "display",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "specimen"
+      ]
+    },
+    {
+      "name": "SpecimenRampSection",
+      "pkg": "@kolkrabbi/kol-styleguide",
+      "tier": "molecules",
+      "function": "display",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "specimen"
+      ]
+    },
+    {
+      "name": "SpecimenRampRow",
+      "pkg": "@kolkrabbi/kol-styleguide",
+      "tier": "atoms",
+      "function": "display",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "specimen"
+      ]
+    },
+    {
+      "name": "SpecimenWeights",
+      "pkg": "@kolkrabbi/kol-styleguide",
+      "tier": "organisms",
+      "function": "display",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "specimen"
+      ]
+    },
+    {
+      "name": "SpecimenWeightsSection",
+      "pkg": "@kolkrabbi/kol-styleguide",
+      "tier": "molecules",
+      "function": "display",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "specimen"
+      ]
+    },
+    {
+      "name": "SpecimenWeightsRow",
+      "pkg": "@kolkrabbi/kol-styleguide",
+      "tier": "atoms",
+      "function": "display",
+      "description": "",
+      "props": [],
+      "usedBy": [],
+      "textStyles": [],
+      "sets": [
+        "specimen"
+      ]
+    },
+    {
       "name": "Brand",
       "pkg": "@kolkrabbi/kol-styleguide",
       "tier": "organisms",
@@ -27420,7 +28838,7 @@
       "sets": []
     },
     {
-      "name": "LabWindow",
+      "name": "ModalLab",
       "pkg": "@kolkrabbi/kol-styleguide",
       "tier": "organisms",
       "function": "display",
@@ -27833,7 +29251,7 @@
       "sets": []
     },
     {
-      "name": "ShellSidebar",
+      "name": "ShellRail",
       "pkg": "@kolkrabbi/kol-workshop",
       "tier": "molecules",
       "function": "navigation",
@@ -27998,22 +29416,22 @@
       "sets": []
     },
     {
-      "name": "WorkshopSidebar",
+      "name": "WorkshopRail",
       "pkg": "@kolkrabbi/kol-workshop",
       "tier": "molecules",
       "function": "navigation",
-      "description": "EXAMPLE composition.",
+      "description": "",
       "props": [],
       "usedBy": [],
       "textStyles": [],
       "sets": []
     },
     {
-      "name": "WorkshopDefaultSidebar",
+      "name": "WorkshopDefaultRail",
       "pkg": "@kolkrabbi/kol-workshop",
       "tier": "molecules",
       "function": "navigation",
-      "description": "EXAMPLE composition.",
+      "description": "",
       "props": [],
       "usedBy": [],
       "textStyles": [],
@@ -28071,13 +29489,12 @@
     "loaders",
     "media-library",
     "metrics-dashboard",
-    "mixer",
     "overlays",
     "prints-store",
-    "rack",
     "record-manager-cms",
     "section-set",
     "settings",
+    "specimen",
     "stack-blog",
     "styleguide",
     "work-portfolio"

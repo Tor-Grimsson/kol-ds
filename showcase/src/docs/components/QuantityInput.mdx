@@ -46,6 +46,6 @@ pins it. Controlled: `value` + `onChange(next)`.
   {"prop":"value","type":"number","def":"1","desc":"Current quantity (controlled)."},
   {"prop":"onChange","type":"(n) => void","def":"—","desc":"Fires with the new value."},
   {"prop":"min / max","type":"number","def":"1 / 99","desc":"Bounds; buttons disable at edges."},
-  {"prop":"controls","type":"chevron | split","def":"chevron","desc":"chevron = value + up/down pair; split = − value + pill (former QuantityStepper)."},
+  {"prop":"controls","type":"chevron | split | field","def":"chevron","desc":"chevron = value + up/down pair; split = − value + pill (former QuantityStepper); field = an Input between − and + icon Buttons (kolbox's stepper; `variant=\"kolbox\"` and `\"folio\"` draw it). The value is typed in every layout: Enter or leaving commits it, held to the range and snapped to `step`."},
   {"prop":"size","type":"sm | md | lg","def":"responsive","desc":"Overrides the viewport-based preset."}
 ]} />

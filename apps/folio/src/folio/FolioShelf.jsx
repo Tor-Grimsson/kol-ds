@@ -1,9 +1,9 @@
 /* Folio — My library on the real Library (/demo-4). The look is /demo-3 (Figma 228:13254); the books are the catalogue's
    (shelf.js · catalogue.js): documents folded into books, titled by shelf, duplicates once. */
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { Button, ContentCard, Dropdown, Input, KbdKeys, SectionText, Table } from '@kolkrabbi/kol-component'
-import { Icon, Jacket } from './parts'
+import { Button, Dropdown, Input, KbdKeys } from '@kolkrabbi/kol-component'
+import { Icon, Jacket, SectionHead } from './parts'
 import { VOLUMES, SHELVES, SUBSHELVES, DOCS } from './shelf'
 import { fmtDate } from '../lib/catalogue'
 import { Frame, Masthead, SearchOverlay, useSearchKey, Flags, searchDocs, Marked } from './Chrome'
@@ -20,26 +20,26 @@ const SORT = {
 }
 const DOC_BY_KEY = Object.fromEntries(DOCS.map((d) => [d.key, d]))
 
-/* the table of books' columns (KOL's Table variant="folio", Folio batch E): each cell drawn whole, its width with it */
+/* the table of books' columns (BookTable, below): each cell drawn whole, its width with it */
 const COLUMNS = (terms) => [
   { header: 'Title', render: (book) => (
     <div className="flex min-w-0 flex-1 items-center gap-[16px]">
       <Cover book={book} width={28} />
-      <p className="kol-folio-row min-w-0 flex-1 truncate group-hover:underline"><Marked text={book.title} terms={terms} /></p>
-      {book.chapters.length > 1 && <span className="kol-folio-meta-sm shrink-0 rounded-[3px] bg-folio-surface px-[8px] py-[5px] text-folio-muted group-hover:bg-folio-paper">{book.chapters.length} chapters</span>}
+      <p className="kol-reader-row min-w-0 flex-1 truncate group-hover:underline"><Marked text={book.title} terms={terms} /></p>
+      {book.chapters.length > 1 && <span className="kol-reader-meta-sm shrink-0 rounded-[3px] bg-folio-surface px-[8px] py-[5px] text-folio-muted group-hover:bg-folio-paper">{book.chapters.length} chapters</span>}
     </div>
   ) },
-  { header: 'Call number', width: 195, render: (book) => <p className="kol-folio-meta w-[195px] shrink-0 truncate tabular-nums">{book.call}</p> },
-  { header: 'Shelf', width: 110, render: (book) => <p className="kol-folio-meta w-[110px] shrink-0 truncate text-folio-muted">{book.subLabel ?? book.shelfLabel}</p> },
+  { header: 'Call number', width: 195, render: (book) => <p className="kol-reader-meta w-[195px] shrink-0 truncate tabular-nums">{book.call}</p> },
+  { header: 'Shelf', width: 110, render: (book) => <p className="kol-reader-meta w-[110px] shrink-0 truncate text-folio-muted">{book.subLabel ?? book.shelfLabel}</p> },
   { header: 'Language', width: 76, render: (book) => <p className="w-[76px] shrink-0"><Flags langs={book.langs} /></p> },
   { header: 'Origin', width: 142, render: (book) => (
     <div className="flex w-[142px] shrink-0">
       {book.origin
-        ? <p className="kol-folio-meta-sm rounded-[3px] bg-folio-mint px-[8px] py-[6px] font-semibold text-folio-green">{book.origin}</p>
-        : <p className="kol-folio-meta-sm text-folio-muted">—</p>}
+        ? <p className="kol-reader-meta-sm rounded-[3px] bg-folio-mint px-[8px] py-[6px] font-semibold text-folio-green">{book.origin}</p>
+        : <p className="kol-reader-meta-sm text-folio-muted">—</p>}
     </div>
   ) },
-  { header: 'Date', width: 104, render: (book) => <p className="kol-folio-meta-sm w-[104px] shrink-0 tabular-nums text-folio-muted">{book.date ? (book.first && book.first.slice(0, 4) !== book.date.slice(0, 4) ? `${book.first.slice(0, 4)}–${book.date.slice(0, 4)}` : fmtDate(book.date)) : 'n.d.'}</p> },
+  { header: 'Date', width: 104, render: (book) => <p className="kol-reader-meta-sm w-[104px] shrink-0 tabular-nums text-folio-muted">{book.date ? (book.first && book.first.slice(0, 4) !== book.date.slice(0, 4) ? `${book.first.slice(0, 4)}–${book.date.slice(0, 4)}` : fmtDate(book.date)) : 'n.d.'}</p> },
 ]
 
 /* every cover is a generated jacket — scans and media thumbnails are never covers (user, 2026-11-04) */
@@ -47,8 +47,46 @@ export function Cover({ book, width }) {
   return <Jacket book={book} width={width} />
 }
 
-/* a numbered section head: KOL's SectionText variant="folio", inline (Folio batch E) */
-const Heading = ({ n, title, sub }) => <SectionText variant="folio" inline eyebrow={n} headline={title} headlineSize="section" headlineAs="h2" meta={sub} gap="gap-[18px]" />
+/* the cover card (ContentCard's folio build until kol-component 0.393.0 drew exactly this, plan-2026-11-29-one-set-fold
+   W5): the `media` (the jacket) over three lines 6 apart, 12 under the cover: the `title` in Folio's shelf type, two
+   lines held open and underlined on hover, the `meta` and the `label` in Folio's meta type, muted. The whole card links. */
+function BookCard({ media, title, meta, label, href, style }) {
+  return (
+    <Link to={href} className="kol-content-card--folio group flex min-w-0 flex-1 flex-col gap-[12px]" style={style}>
+      {media}
+      <span className="flex flex-col gap-[6px]">
+        <span className="kol-reader-shelf line-clamp-2 min-h-[38px] group-hover:underline">{title}</span>
+        {meta != null && <span className="kol-reader-meta kol-content-card-muted">{meta}</span>}
+        {label != null && <span className="kol-reader-meta-sm kol-content-card-muted flex items-center gap-[6px]">{label}</span>}
+      </span>
+    </Link>
+  )
+}
+
+/* the table of books (Table's folio build until kol-component 0.393.0 drew exactly this, W5): the head 34 high in Folio's
+   label type, muted, over a 2px rule in the ink; one row per book 70 high on a hairline, lit on hover, the whole row a
+   link; columns 20 apart and a trailing arrow. `columns` ({ header, width?, render(row) }), `rows`, `rowHref(row)`,
+   `empty` (drawn when there are no rows). */
+function BookTable({ columns = [], rows = [], rowHref, empty }) {
+  return (
+    <div className="kol-table--folio flex flex-col">
+      <div className="kol-reader-label kol-table-head flex h-[34px] items-center gap-[20px] border-b-2">
+        {columns.map((c, i) => <p key={i} className={c.width ? 'shrink-0' : 'min-w-0 flex-1'} style={c.width ? { width: c.width } : undefined}>{c.header}</p>)}
+        <span className="w-[18px] shrink-0" />
+      </div>
+      {rows.map((row) => (
+        <Link key={row.id} to={rowHref?.(row)} className="kol-table-row group flex h-[70px] items-center gap-[20px] border-b">
+          {columns.map((c, i) => <Fragment key={i}>{c.render(row)}</Fragment>)}
+          <span className="kol-table-arrow shrink-0"><Icon name="arrow-right" size={18} /></span>
+        </Link>
+      ))}
+      {rows.length === 0 && empty}
+    </div>
+  )
+}
+
+/* a numbered section head, inline (SectionHead, parts.jsx) */
+const Heading = ({ n, title, sub }) => <SectionHead inline eyebrow={n} headline={title} headlineSize="section" headlineAs="h2" meta={sub} gap="gap-[18px]" />
 
 /* the pager's arrow: Button kolbox (plan-2026-11-23 W8.2) */
 const SquareButton = ({ label, icon, onClick, disabled }) => (
@@ -71,19 +109,19 @@ function ContinueCard({ doc, pct, at }) {
     <div className="flex min-w-0 flex-1 items-center gap-[24px] border-t border-folio-rule bg-folio-surface px-[20px] pb-[20px] pt-[19px]">
       <Link to={doc.href} aria-hidden tabIndex={-1}><Cover book={book} width={94} /></Link>
       <div className="flex min-w-0 flex-1 flex-col gap-[9px]">
-        <p className="kol-folio-label truncate text-folio-muted">{book.chapters.length > 1 ? doc.chapter : book.shelfLabel}</p>
-        <p className="kol-folio-book truncate">{book.title}</p>
-        <p className="kol-folio-meta text-folio-muted">{book.chapters.length > 1 ? `Chapter ${book.chapters.indexOf(doc) + 1} of ${book.chapters.length}` : doc.call}</p>
-        <div className="kol-folio-meta flex justify-between">
+        <p className="kol-reader-label truncate text-folio-muted">{book.chapters.length > 1 ? doc.chapter : book.shelfLabel}</p>
+        <p className="kol-reader-book truncate">{book.title}</p>
+        <p className="kol-reader-meta text-folio-muted">{book.chapters.length > 1 ? `Chapter ${book.chapters.indexOf(doc) + 1} of ${book.chapters.length}` : doc.call}</p>
+        <div className="kol-reader-meta flex justify-between">
           <p className="text-folio-muted">{Math.round(pct)}% read</p>
           <p className="font-bold text-folio-green">{Math.round(pct)}%</p>
         </div>
         <div className="h-[4px] w-full bg-folio-rule"><div className="h-full bg-folio-green" style={{ width: `${pct}%` }} /></div>
         <div className="flex items-center justify-between whitespace-nowrap">
-          <Link to={`${doc.href}#resume`} className="kol-folio-control flex gap-[12px] rounded-[3px] bg-folio-mint px-[11px] py-[7px] text-folio-green">
+          <Link to={`${doc.href}#resume`} className="kol-reader-control flex gap-[12px] rounded-[3px] bg-folio-mint px-[11px] py-[7px] text-folio-green">
             <span>Resume reading</span><span aria-hidden>→</span>
           </Link>
-          <p className="kol-folio-meta-sm text-folio-muted">Last read {ago(at)}</p>
+          <p className="kol-reader-meta-sm text-folio-muted">Last read {ago(at)}</p>
         </div>
       </div>
     </div>
@@ -148,7 +186,7 @@ export default function FolioShelf() {
       <SearchOverlay open={searching} onClose={() => setSearching(false)} />
 
       <div className="flex items-end gap-[32px] px-[56px] pb-[32px] pt-[36px]">
-        <SectionText variant="folio" eyebrow={here ? here.note : 'Your own little world'} headline={here ? here.label : 'My library'} body="Old favorites, new discoveries, and the next good chapter." className="min-w-0 flex-1" />
+        <SectionHead eyebrow={here ? here.note : 'Your own little world'} headline={here ? here.label : 'My library'} body="Old favorites, new discoveries, and the next good chapter." className="min-w-0 flex-1" />
         <div className="flex w-[360px] items-end gap-[28px] pb-[4px]">
           <div className="flex h-[79px] w-[170px] items-end gap-[8px]" aria-hidden>
             {VOLUMES_ART.map(([bg, h]) => (
@@ -159,8 +197,8 @@ export default function FolioShelf() {
             ))}
           </div>
           <div className="flex flex-col gap-[6px] whitespace-nowrap">
-            <p className="kol-folio-figure">{onShelf.length}</p>
-            <p className="kol-folio-meta text-folio-muted">books &amp; counting</p>
+            <p className="kol-reader-figure">{onShelf.length}</p>
+            <p className="kol-reader-meta text-folio-muted">books &amp; counting</p>
           </div>
         </div>
       </div>
@@ -168,9 +206,9 @@ export default function FolioShelf() {
       <div className="flex flex-col gap-[22px] px-[56px]">
         <div className="flex items-center gap-[12px]">
           <Input variant="kolbox" size="sm" iconLeft="search" aria-label="Search" placeholder="Search titles, call numbers and the text itself" value={q}
-            onChange={(e) => { setQ(e.target.value); setPage(0); setFresh(0) }} className="min-w-0 flex-1 kol-input--kolbox-md [&_.kol-input-value]:[font-family:inherit]!"
+            onChange={(e) => { setQ(e.target.value); setPage(0); setFresh(0) }} className="min-w-0 flex-1 [--kol-input-size:var(--kol-ui-text)]! [--kol-input-lh:var(--kol-ui-text-lh)]! [--kol-input-ls:var(--kol-ui-text-ls)]! [--kol-input-placeholder:var(--kol-oq-64)]! [--kol-input-font:var(--kol-font-family-sans)]!"
             slotRight={q
-              ? <button type="button" onClick={() => setQ('')} className="kol-kolbox-meta shrink-0 text-(--kol-oq-64) hover:text-(--kol-surface-on-primary)">Clear</button>
+              ? <button type="button" onClick={() => setQ('')} className="kol-ui-meta shrink-0 text-(--kol-oq-64) hover:text-(--kol-surface-on-primary)">Clear</button>
               : <button type="button" aria-label="Search the library" onClick={() => setSearching(true)} className="flex shrink-0 cursor-pointer"><KbdKeys variant="kolbox" size="sm" keys="⌘K" /></button>} />
           {import.meta.env.DEV && (
             <Button variant="kolbox" tone="primary" onClick={() => navigate('/new')} className="shrink-0">
@@ -184,14 +222,14 @@ export default function FolioShelf() {
             {[{ id: 'all', label: 'All books' }, ...SHELVES].map((s) => {
               const on = shelf === s.id
               return (
-                <button key={s.id} type="button" onClick={() => pick(s.id)} className={`-mb-px flex items-start gap-[10px] pb-[16px] ${on ? 'shadow-[inset_0_-3px_0_var(--kol-folio-ink)]' : 'text-folio-muted hover:text-folio-ink'}`}>
-                  <span className={`kol-folio-control ${on ? 'font-bold' : 'font-medium'}`}>{s.label}</span>
-                  <span className="kol-folio-meta-sm">{s.id === 'all' ? matched.length : count(s.id)}</span>
+                <button key={s.id} type="button" onClick={() => pick(s.id)} className={`-mb-px flex items-start gap-[10px] pb-[16px] ${on ? 'shadow-[inset_0_-3px_0_var(--kol-reader-ink)]' : 'text-folio-muted hover:text-folio-ink'}`}>
+                  <span className={`kol-reader-control ${on ? 'font-bold' : 'font-medium'}`}>{s.label}</span>
+                  <span className="kol-reader-meta-sm">{s.id === 'all' ? matched.length : count(s.id)}</span>
                 </button>
               )
             })}
           </div>
-          <p className="kol-folio-meta text-folio-muted">A shelf that’s entirely yours.</p>
+          <p className="kol-reader-meta text-folio-muted">A shelf that’s entirely yours.</p>
         </div>
         {subs && (
           <div className="flex flex-wrap gap-[8px]" aria-label={`${here.label} sub-shelves`}>
@@ -200,7 +238,7 @@ export default function FolioShelf() {
               const n = x.id === 'all' ? inShelf.length : inShelf.filter((b) => b.sub === x.id).length
               return (
                 <Button variant="kolbox" key={x.id} pressed={on} aria-pressed={on} onClick={() => { setParams(x.id === 'all' ? { shelf } : { shelf, sub: x.id }); setPage(0); setFresh(0) }}>
-                  {x.label}<span className="kol-folio-meta-sm">{n}</span>
+                  {x.label}<span className="kol-reader-meta-sm">{n}</span>
                 </Button>
               )
             })}
@@ -213,7 +251,7 @@ export default function FolioShelf() {
           <div className="flex flex-col gap-[18px]">
             <div className="flex items-baseline justify-between whitespace-nowrap">
               <Heading n={num()} title="Pick up where you left off" />
-              <p className="kol-folio-meta text-folio-muted">{reading.length} in progress</p>
+              <p className="kol-reader-meta text-folio-muted">{reading.length} in progress</p>
             </div>
             <div className="flex gap-[24px]">
               {reading.map((r) => <ContinueCard key={r.doc.key} {...r} />)}
@@ -227,14 +265,14 @@ export default function FolioShelf() {
             <div className="flex items-center justify-between">
               <Heading n={num()} title="Fresh on your shelf" sub={shelf === 'all' ? 'The newest from each shelf.' : 'The newest on this shelf, by date.'} />
               <div className="flex items-center gap-[12px]">
-                <p className="kol-folio-meta text-folio-muted">{String(fresh + 1).padStart(2, '0')} / {String(freshPages).padStart(2, '0')}</p>
+                <p className="kol-reader-meta text-folio-muted">{String(fresh + 1).padStart(2, '0')} / {String(freshPages).padStart(2, '0')}</p>
                 <SquareButton label="Previous" icon="arrow-left" disabled={fresh === 0} onClick={() => setFresh(fresh - 1)} />
                 <SquareButton label="Next" icon="arrow-right" disabled={fresh >= freshPages - 1} onClick={() => setFresh(fresh + 1)} />
               </div>
             </div>
             <div ref={freshRow} className="flex gap-[24px]">
               {freshBooks.map((book) => (
-                <ContentCard key={book.id} variant="folio" href={book.href} linkComponent={Link} style={{ maxWidth: coverW }} media={<Cover book={book} width={coverW} />}
+                <BookCard key={book.id} href={book.href} style={{ maxWidth: coverW }} media={<Cover book={book} width={coverW} />}
                   title={book.title} meta={book.chapters.length > 1 ? `${book.chapters.length} chapters` : book.call} label={<>{book.shelfLabel}<Flags langs={book.langs} size={12} /></>} />
               ))}
             </div>
@@ -245,13 +283,13 @@ export default function FolioShelf() {
       <div className="flex flex-col gap-[22px] px-[56px] pb-[30px] pt-[8px]">
         <div className="flex items-center justify-between border-t border-folio-ink pt-[27px]">
           <Heading n={num()} title={hits ? 'Found' : 'All books'} sub={`${sorted.length} ${sorted.length === 1 ? 'book' : 'books'}`} />
-          <p className="kol-folio-label text-folio-muted">{hits ? `Matching “${q}”` : `Sorted by ${SORTS[sort]}`}</p>
+          <p className="kol-reader-label text-folio-muted">{hits ? `Matching “${q}”` : `Sorted by ${SORTS[sort]}`}</p>
         </div>
-        <Table variant="folio" rows={rows} rowHref={(book) => book.href} linkComponent={Link} columns={COLUMNS(terms)}
-          empty={<p className="kol-folio-body py-[24px] text-folio-muted">Nothing on this shelf matches “{q}”.</p>} />
+        <BookTable rows={rows} rowHref={(book) => book.href} columns={COLUMNS(terms)}
+          empty={<p className="kol-reader-body py-[24px] text-folio-muted">Nothing on this shelf matches “{q}”.</p>} />
         <div className="flex items-center justify-between">
-          <p className="kol-folio-meta text-folio-muted">Showing {sorted.length ? page * PER_PAGE + 1 : 0}–{page * PER_PAGE + rows.length} of {sorted.length} books</p>
-          <div className="kol-folio-meta flex items-center gap-[18px]">
+          <p className="kol-reader-meta text-folio-muted">Showing {sorted.length ? page * PER_PAGE + 1 : 0}–{page * PER_PAGE + rows.length} of {sorted.length} books</p>
+          <div className="kol-reader-meta flex items-center gap-[18px]">
             <Button variant="kolbox" disabled={page === 0} onClick={() => setPage(page - 1)}>← Previous</Button>
             {pageList.map((p, i) => (
               <span key={p} className="flex items-center gap-[18px]">
@@ -263,8 +301,8 @@ export default function FolioShelf() {
           </div>
         </div>
         <footer className="flex items-start justify-between whitespace-nowrap border-t border-folio-rule pt-[23px] text-folio-muted">
-          <p className="kol-folio-nav">A good book is a place to begin again.</p>
-          <p className="kol-folio-label">Your library. Your pace.</p>
+          <p className="kol-reader-nav">A good book is a place to begin again.</p>
+          <p className="kol-reader-label">Your library. Your pace.</p>
         </footer>
       </div>
     </Frame>

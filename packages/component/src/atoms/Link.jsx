@@ -11,7 +11,8 @@
  * @param {ReactNode} children - The words
  * @param {string} [className] - Extra classes on the button
  */
-export default function Link({ children, className = '', ...rest }) {
+export default function Link({ children, className = '', accent, ...rest }) {
+  if (accent === 'secondary') rest['data-accent'] = accent
   return (
     <button type="button" className={`kol-link shrink-0 whitespace-nowrap outline-none hover:underline focus-visible:outline-solid focus-visible:outline-1 ${className}`} {...rest}>
       {children}

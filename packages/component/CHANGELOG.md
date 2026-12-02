@@ -1,5 +1,151 @@
 # @kolkrabbi/kol-component
 
+## 0.394.0 — 2026-11-29
+
+The theme words leave the names (plan-2026-11-29-one-set-fold W6). Names only: nothing renders differently. Needs kol-theme ≥ 0.240.0. Every old name keeps working until 2026-12-29 (the retirement ledger, Theme names).
+
+- **Attributes:** `data-kolbox-overlay` → `data-overlay` (every layer stamps both; the layer stack counts a layer carrying either, so a host's own layer with the old name still counts); `data-kolbox-popover` → `data-panel-shell` (PanelShell stamps both); `data-kolbox-menu` → `data-menu-panel`, already on the same panel (Popover's `over` placement reads it; Menu stamps both); `data-kolbox-search` → `data-search-panel` (CommandOverlay's grouped panel stamps both).
+- **Module:** `utilities/kolboxGlyph` (`KolboxGlyph`) → `utilities/IconGlyph` (`IconGlyph`); the old module re-exports it. It draws `kol-icon-hairline` and `kol-chevron` (was `kol-kolbox-icon`, `kol-kolbox-chevron`).
+- **Classes on the markup:** `kol-kolbox-surface` → `kol-overlay-surface` (Toast, CommandOverlay), `kol-kolbox-icon` → `kol-icon-hairline` (ButtonSplit, SwatchControls), `kol-kolbox-row` → `kol-ui-row` (FindBar), `kol-folio-meta` → `kol-reader-meta` (CodeBlock, Figure). `kol-dd--kolbox`, `kol-dd-caret--kolbox`, `kol-menu-row--kolbox`, `kol-tabs--kolbox-sm` and `kol-tree-row--kolbox` stay on the markup as kol-fxr's hooks (on the ledger since W3 and W5).
+- **Properties read:** ColorInputRow's height `--kol-kolbox-ctl` → `--kol-ctl`; SettingsPanel sets `--kol-field-pair-cols` (was `--kol-kolbox-row-cols`); FieldPair still reads `--kol-kolbox-row-cols` first, so a host section that sets it lands.
+- Internal names in TimelineDock: `TimeCellKolbox` → `TimelineTimeCell`, `RowToggleKolbox` → `TimelineRowToggle` (not exported).
+
+## 0.393.0 — 2026-11-29
+
+One component set, a theme is values only (plan-2026-11-29-one-set-fold W5: Table, TreeRow, ContentCard, SectionText, CodeBlock, Figure, ColorPickerPopover). Needs kol-theme ≥ 0.239.0. After this, no file in kol-component branches on `variant === 'kolbox'` or `'folio'`.
+
+- **New export `FileTable`** (organism): kolbox's file list, Table's `variant="kolbox"` without `columns` until now, same props (`rows`, `sort`, `onOpen`, `onStar`, `onSettings`, `onRemove`, `onMenu`).
+- **Table `variant="list"`**: kolbox's `columns` list under a plain name. The default and `simple` tables are unchanged.
+- **TreeRow `list`**: kolbox's ListRow under a plain prop; the search modal's rows draw it. The default float row is unchanged. `kol-tree-row--kolbox` rides along on the row as a hook for kol-fxr's CSS.
+- **ContentCard**: a `file` draws the record card (kolbox's file card). **SectionText `pageHeader`**: kolbox's title row. **CodeBlock `header`**: the 36 header with the language and Copy. **Figure**: a `src` draws the image figure. **ColorPickerPopover `variant="panel"`** and **`variant="swatches"`**.
+- **Aliases** (retirement ledger): `variant="kolbox"` and `"folio"` stay accepted on all seven and draw the plain builds above; every kolbox caller draws as before, and the default theme measures as before.
+- **Fix**: SwatchGrid keys a swatch by its place, so a page whose tokens resolve to one color twice (the panel picker) logs no duplicate-key error.
+- **BREAKING (look, folio):** Folio's own builds of TreeRow, Table, ContentCard and SectionText are gone: `variant="folio"` draws `list`, the `list` table, the default card and the default block. apps/folio draws those pieces itself. Copies in `_tmp/2026-11-29-one-set-fold/*.pre-w5.jsx`.
+
+## 0.392.0 — 2026-11-29
+
+One component set, a theme is values only (plan-2026-11-29-one-set-fold W4 run 2: EditorShell, TimelineDock), and the lobby ticket TooltipUnderOpenLayer. Needs kol-theme ≥ 0.238.0.
+
+- **Tooltip does not open over an open layer** (TooltipUnderOpenLayer, kol-fxr): while a Menu, a Dropdown's list, a PopoverPanel or a ModalDialog is open, a tip whose trigger is outside it does not open, and one already up closes; a trigger inside the open layer still shows its tip at the theme's delay; a trigger with `aria-expanded="true"` never opens its tip. This reaches every DS tip (the auto tip on icon-only Buttons, TabsRow, NavRail). `layerStack.js` keeps a list of open layers apart from the keyboard stack (`openLayer`, `subscribeLayers`, `layerCovers`): `PopoverLayer`, every floating-ui panel `PopoverPanel` draws and `ModalDialog variant="settings"` register; which layer answers Escape and Tab is unchanged. A consumer can drop its `disabled={open}` stopgaps.
+- **EditorShell `docked`**: kolbox's shell under a plain name (whole Rails, a floating `toolbar` and `canvasFooter`, phone stacking); its canvas `--kol-editor-canvas-bg` and text from the theme. The default two-rail build is unchanged.
+- **TimelineDock `layers`**: kolbox's layer timeline under a plain name (keys in seconds, eye and lock, zoom, expand), 200 high (`--kol-timeline-h`), its lines and fills from the theme. The default dock is unchanged.
+- **Aliases** (retirement ledger): `variant="kolbox"` and `"folio"` stay accepted on both and draw `docked` and `layers`; every kolbox host draws as before, and the default theme measures as before.
+- **BREAKING (look, folio):** Folio's display-only timeline is gone: `TimelineDock variant="folio"` draws `layers`, which reads `time`, `duration` and `keyframes`, not Folio's `t` and 0..1 `keys`. Copies in `_tmp/2026-11-29-one-set-fold/*.pre-w4b.jsx`.
+
+## 0.391.0 — 2026-11-29
+
+One component set, a theme is values only (plan-2026-11-29-one-set-fold W4 run 1: Rail, RailHeader, RailSwitcher, LabeledControlSection, StatusBar). Needs kol-theme ≥ 0.237.0.
+
+- **Rail `mode="docked"`**: kolbox's rail under a plain name, a frame always at its edge (`header`, scrolling body, `footer`, `collapsed`), 240 wide (`--kol-rail-docked-w`), its edge line `--kol-rail-line` set by the theme. `over` and `push` are unchanged.
+- **RailHeader `docked`**: kolbox's header (`leading`, `size` md or sm). Unset, the default title line, unchanged.
+- **LabeledControlSection `variant="rail"`**: kolbox's rail section (the rule, the 40 head, inset rows). The default and `settings` sections are unchanged.
+- **RailSwitcher** and **StatusBar** are one look each, their line `--kol-rail-line`; `variant` is accepted and does nothing.
+- **Aliases** (retirement ledger): `variant="kolbox"` and `"folio"` stay accepted. Rail, RailHeader and LabeledControlSection read `kolbox` as the new plain build, so every kolbox host draws as before; the default theme measures as before.
+- **BREAKING (looks, folio):** Folio's own bare Rail, section group and 40 status bar are gone: `Rail variant="folio"` draws `docked`, `LabeledControlSection variant="folio"` the default section, `StatusBar variant="folio"` the one bar. apps/folio draws its library aside itself. Copies in `_tmp/2026-11-29-one-set-fold/*.pre-w4a.jsx`.
+
+## 0.390.0 — 2026-11-29
+
+One component set, a theme is values only (plan-2026-11-29-one-set-fold W3 run 3, the last of W3: CommandOverlay, ShortcutsOverlay, SelectionOverlay, ReadingContents). Needs kol-theme ≥ 0.236.0.
+
+- **CommandOverlay** picks its build by what it is passed: `groups` (or `mode="commands"`, the command list from `results`) draws the grouped search modal (kolbox's, the host keeping `active`, `tab`, `empty`), width `--kol-command-w`; anything else the default build, unchanged. `variant="kolbox"` and `"folio"` are accepted and ask for the grouped build, reading `results` as groups, so every kolbox host draws as before.
+- **ShortcutsOverlay `variant="search"`**: the keymap in the grouped search modal (was `variant="kolbox"`). `overlay` and `rail` are unchanged.
+- **SelectionOverlay `variant="corners"`**: the line, four corner squares and the size chip (was `variant="kolbox"`); unset, the default build, unchanged.
+- **ReadingContents** is one build; Folio's parts are optional props: `eyebrow`, `title` (the list's head, `count` at its right), `sections` under the current chapter, `headings`, `empty`, `linkComponent`, `progressText`. A caller passing none of them draws as before. **TocRow** takes `linkComponent`.
+- **Aliases** (retirement ledger): the theme words above stay accepted. Toast had no branch and is unchanged.
+- **The prompt's field sets words in the sans**: `useModal().prompt` and the form prompt pass `text` on their Input, so in the kolbox theme the placeholder and typed value are Inter 11 / 16; a value field at `sm` elsewhere stays mono (lobby KolboxPromptFieldText).
+- **BREAKING (looks, folio):** Folio's own search modal, command list, key list and reader contents are gone; `variant="folio"` draws the one build in the theme's look (Folio wears the kolbox theme). Copies in `_tmp/2026-11-29-one-set-fold/*.pre-w3c.jsx`.
+
+## 0.389.0 — 2026-11-29
+
+One component set, a theme is values only (plan-2026-11-29-one-set-fold W3 run 2: ButtonGroup, ButtonSplit, AccountMenu, TabsRow, TabsDocument, FindBar). Needs kol-theme ≥ 0.235.0.
+
+- **One markup per part, its look the theme's** (kol-theme's `--kol-btn-group-*`, `--kol-btn-split-fill`, `--kol-account-chip-fill`, `--kol-tabs-track-*`, `--kol-doctabs-*`, `--kol-find-bar-line`): the default theme measures as before; `[data-theme-variant="kolbox"]` draws kolbox's, the same as the old `variant="kolbox"`.
+- **New plain builds:** ButtonGroup `layout="joined"` `variant="icons"` (each option its own action) and `variant="track"` (a choice on the tab track); TabsRow `variant="track"` (sm and md); AccountMenu `compact` (the chip, no menu). ButtonSplit picks its shape by what it is passed: its own menu from `items` at `placement` (unchanged default, `bottom-end`), `onMenu` the host's menu with the narrow ⌄, `iconOnly` the tool dock's slot for every caller.
+- **TabsDocument** and **FindBar** are one build each (the old kolbox ones); `variant` is accepted and does nothing.
+- **Aliases** (retirement ledger): the theme words stay accepted. ButtonGroup `kolbox` and `folio` draw `icons` without a value and `track` with one; TabsRow's draw `track`; AccountMenu `kolbox` draws `compact`; ButtonSplit `kolbox` the `onMenu` shape, `folio` the default. `kol-tabs--kolbox-sm` rides on the sm track as a hook for kol-fxr's touch height. AlignmentGrid's strips name `variant="icons"` (the bridge is gone).
+- **BREAKING (looks, folio):** Folio's own ButtonGroup rows, split, document strip (TabsDocument's old default) and find bar are gone; `variant="folio"` draws the one build in the theme's look (Folio wears the kolbox theme). Copies in `_tmp/2026-11-29-one-set-fold/*.pre-w3b.jsx`.
+
+## 0.388.0 — 2026-11-29
+
+One component set, a theme is values only (plan-2026-11-29-one-set-fold W3 run 1: the Menu fold, with MenuList, Dropdown, DropdownStepper and ParamBindDot). Needs kol-theme ≥ 0.234.0.
+
+- **One Menu.** The three menus (the default engine, kolbox's and Folio's) are one `Menu` on one engine (floating-ui) with one return path. It keeps everything the default did (`trigger`, `items`, composed rows, `search`, `fused`, a point `anchor`, the tone carried onto the panel) and gains kolbox's: an `anchor` element, ref or box with `open`, `onClose` and `placement` (bottom-start, bottom-end, left-start, right-start, `over`), `groups` (`[[row], { title, rows }]`, rows with `check`, `shortcut`, `tag`, `submenu`, `highlighted`, `inset`), `onSelect(row)`, flyouts as a child menu beside the panel, typeahead, and the scroll foot. With no trigger and no anchor the panel hangs under the element it is rendered in.
+- **The keys, every menu:** the panel takes focus on open; the arrows move the lit row (`data-active`), Enter picks, ArrowRight and ArrowLeft open and close a flyout, a letter jumps, Escape closes the topmost menu only; closed from a trigger, the focus goes back to it. A press outside skips a menu or layer opened later and spends a press on `[data-canvas]`.
+- **The look is the theme's** (kol-theme's `--kol-menu-*`): the default theme measures as before; `[data-theme-variant="kolbox"]` draws kolbox's menu (rows 24 touching, the lit row solid accent, the check in the leading column, plain shortcuts, a child menu 4 off the panel and level with its top).
+- **MenuRow** takes `check`, `lead`, `tag`, `flyout`, `expanded`, `chosen`, `rowRef` and `onPointerMove`; its key cap is drawn in `.kol-menu-kbd`. **MenuList** takes `onSelect`, `tag`, `check`, `highlighted` and `inset`; a data flyout is a child `Menu` (it closes when the pointer moves on another row, not when it leaves).
+- **Dropdown `fused`** (true unset): the one-piece select as before; `fused={false}` is the field kolbox drew, its list the one Menu under it, its look the theme's (`--kol-dd-field-*`). `variant="kolbox"` and `"folio"` ask for the field.
+- **ParamBindDot**: the kolbox Menu bridge is gone; `variant="kolbox"` and `"folio"` open the one Menu and keep `align` at `start`. **ContextMenu** passes its own placement (right of the point, 2 off).
+- **Aliases** (retirement ledger): `MenuKolbox` and `MenuFolio` export `Menu`; `Menu variant="kolbox"` and `"folio"` do nothing; `kol-dd--kolbox`, `kol-dd-caret--kolbox` and `kol-menu-row--kolbox` still ride on the same elements as hooks for kol-fxr's CSS.
+- **BREAKING (looks, folio):** `Menu variant="folio"` and `Dropdown variant="folio"` draw the theme's menu and field (Folio wears the kolbox theme); Folio's own in-place list and listbox are gone. A plain Menu in the kolbox theme now draws kolbox's look. Copies in `_tmp/2026-11-29-one-set-fold/`.
+
+## 0.387.0 — 2026-11-29
+
+One component set, a theme is values only (plan-2026-11-29-one-set-fold W2 runs 3 and 4: ColorInputRow, ColorSwatch, SwatchGrid, SwatchControls, AlignmentGrid, ParamBindDot, the spectrum controls). Needs kol-theme ≥ 0.233.0.
+
+- **One markup per part, its look the theme's** (kol-theme's `--kol-color-row-*`, `--kol-swatch-*`, `--kol-swatch-stack-line`, `--kol-bind-*`, `--kol-spectrum-*`, `--kol-wheel-*`): the default theme leaves them unset and measures as before; `[data-theme-variant="kolbox"]` draws kolbox's.
+- **ColorInputRow `joined`**: kolbox's FillRow for everyone, the swatch, hex and opacity in one commit field (`actions`, `picker`, `onSwatch`, `lit`, `hidden`, `clearable`, `resolved`). **`variant="readonly"`**: Folio's colour line, the picker, label and hex, no field. `variant="kolbox"` draws `joined`, `variant="folio"` draws `readonly`.
+- **SwatchStack `variant="compact"`**: kolbox's stack in a 32 dock cell; `variant="kolbox"` draws it.
+- **AlignmentGrid `layout`**: `stacked` (default) or `strips`, kolbox's two strips side by side in a slot FieldPair; `variant="kolbox"` draws `strips`.
+- **ColorSwatch** keeps its Tooltip and one markup; an unnamed `radius`, the `frame` ring and the `selected` chrome are the theme's. **SwatchGrid** with `children` is one wrapping row 8 apart for everyone.
+- **ParamBindDot** is one trigger; kolbox's 6 dot in a 16 box comes from the theme. Without a theme word it opens the one `Menu` (`items`).
+- **SBSquare, HueStrip and AlphaStrip** are one build each with the default's keys and drag for everyone, and all take `className`; the handle, strips, checker and travel inset come from the theme. **WheelTriangle**'s handle strokes and focus ring come from the theme.
+- `variant="kolbox"` and `variant="folio"` are accepted on all of them; where no build is named above they do nothing. On the retirement ledger history.
+- **BREAKING (looks, folio):** `variant="folio"` ColorSwatch draws the default swatch (in the kolbox theme, kolbox's): folio wears the kolbox theme.
+- **No change for kolbox callers:** ParamBindDot with `variant="kolbox"` or `"folio"` still opens kolbox's Menu (a bridge until W3's Menu fold), and ColorPickerPopover `variant="kolbox"` gives its SBSquare its square shape itself, so it draws in any theme.
+
+## 0.386.0 — 2026-11-29
+
+One component set, a theme is values only (plan-2026-11-29-one-set-fold W2 run 2: Slider, QuantityInput, ToggleSwitch, ToggleCheckbox, XYPad). Needs kol-theme ≥ 0.232.0.
+
+- **Slider, QuantityInput, ToggleSwitch, ToggleCheckbox and XYPad have one markup each.** Their look comes from the theme (kol-theme's `--kol-slider-*`, `--kol-switch-*`, `--kol-check-*`, `--kol-xy-*`): the default theme leaves them unset and measures as before; `[data-theme-variant="kolbox"]` draws kolbox's.
+- **`variant="kolbox"` and `variant="folio"` are accepted** on all five. Slider's draw `minimal` with the `value` readout, ToggleSwitch's draw `bare`, ToggleCheckbox's and XYPad's the default; QuantityInput's draw the new `controls="field"`. On the retirement ledger.
+- **QuantityInput `controls="field"`**: an `Input` (sm) between − and + icon `Button`s, kolbox's stepper. The value is typed in every layout (chevron and split too): Enter or leaving commits it, held to `min` and `max` and snapped to `step`.
+- **Slider `stops`** is every horizontal slider's; the `input` readout's keys are every slider's: Escape restores and leaves, ArrowUp and ArrowDown move one `step` (Shift ten) and commit. The readout Input carries `kol-slider-number`, the `value` readout `kol-slider-value`.
+- **ToggleSwitch** is `role="switch"` with `aria-checked` for everyone (was `aria-pressed`).
+- **XYPad** takes `w-full min-w-0` for everyone, as kolbox's did.
+- **ToggleCheckbox**'s input is visually hidden but focusable (was `display: none`): Tab reaches it and Space toggles it in every theme; `aria-label` names the input; the box draws a ring on focus from `--kol-check-focus-*` (kolbox: 1px accent, 4 off).
+- **BREAKING (looks, folio):** `variant="folio"` Slider, QuantityInput and ToggleSwitch draw the default parts (in the kolbox theme, kolbox's): folio wears the kolbox theme. QuantityInput's `down` and `up` text is no longer drawn.
+
+## 0.385.0 — 2026-11-29
+
+One component set, a theme is values only (plan-2026-11-29-one-set-fold W2 run 1: Input, Textarea, FieldPair, LabeledControl, Kbd). Needs kol-theme ≥ 0.231.0.
+
+- **Input, Textarea, FieldPair, LabeledControl and Kbd have one markup each.** Their look comes from the theme (kol-theme's `--kol-input-*`, `--kol-textarea-*`, `--kol-label-*`, `--kol-kbd-*`): the default theme leaves them unset and measures as before; `[data-theme-variant="kolbox"]` draws kolbox's (Input sm 24, md 32, lg 44; Textarea the field in the one edge with native vertical resize; LabeledControl the 76 column; Kbd the canvas plate).
+- **`variant="kolbox"` and `variant="folio"` are accepted and do nothing** on these five and on `KbdKeys`. On Input the old words keep `sm` as the default size, on Textarea the browser's rows, so their callers keep their box. On the retirement ledger.
+- **`useFieldCommit`** (`atoms/Input`): the field's commit, was `useKolboxField` (kept as its alias). Input with `onCommit` uses it for everyone: a changed value commits on Enter or leaving, Escape restores and leaves, ArrowUp and ArrowDown step a number by 1 (Shift 10) and commit; `onChange` still fires live.
+- **Every Input** selects its whole value on the press that focuses it (a second press places the caret); `hug` (the value sized to its text) and `text` (a field for words) are every field's props.
+- **FieldPair takes slots for everyone:** `first`, `second`, `trailing`, `span`; `fields` fills the two slots with Inputs. The row is a grid (the rail's `--kol-kolbox-row-cols` inside a section, else two equal columns and the trailing's own).
+- **LabeledControl `controlFirst`** is every row's: the control, then its label. A stacked row wraps its controls in `.kol-labeled-control-body` (`display: contents` in the default theme, so nothing moves).
+- **Kbd `onAccent`** is every cap's.
+- **BREAKING (looks, folio):** `variant="folio"` Input, FieldPair and LabeledControl draw the default parts (in the kolbox theme, kolbox's): folio wears the kolbox theme. FindBar's folio fields follow.
+
+## 0.384.0 — 2026-11-29
+
+One component set, a theme is values only (plan-2026-11-29-one-set-fold W1). Needs kol-theme ≥ 0.230.0.
+
+- **Tooltip, the panel shell and Button have one markup each.** Their look comes from the theme: the default theme on `:root`, kolbox under `[data-theme-variant="kolbox"]` (kol-theme's `--kol-tooltip-*`, `--kol-modal-*`, `--kol-popover-w` and `--kol-btn-*`). A component never asks which theme it is in.
+- **`variant="kolbox"` and `variant="folio"` are accepted and do nothing** on Tooltip, PanelShell, ModalShell, ModalDialog, useModal (the provider's and a call's `variant`) and Button. Button's real variants (`bare`, `accent`, `danger`, `nav`, `tab`, `tab-filled`) are unchanged. On the retirement ledger.
+- **`PanelShell`** (new export): the one panel shell (header with title and close, a scrolling body, a footer of buttons) under PopoverPanel windows, ModalShell, ModalDialog and useModal. `KolboxShell` stays as its alias. ModalShell given `title`, `leading`, `actions`, `onClose` or `width` is a PanelShell.
+- **`InTooltip`** (new export): the context a Tooltip gives its trigger, so a Button inside one does not tip twice. `InTooltipKolbox` stays as its alias.
+- **Button:** an icon-only Button with an `aria-label` names itself in a Tooltip unless it already sits in one; `children` stand in for a glyph on an icon-only Button. New props `glyph` (a character after the label, `.kol-btn-glyph`) and `keepFocus` (a press does not take the focus, so an editor's selection stays), for every Button. Your icons take the theme's glyph size; a custom `iconComponent` still gets the number.
+- **BREAKING (looks, default theme):** dialogs (useModal confirm and prompt, ModalDialog) are the panel shell, with a header and a close button; useModal's buttons are a ghost Cancel and an inverted OK at `sm`. Tooltips are the measured one for everyone: they open after the theme's delay (400 ms default), stay inside their rail and wrap to it. The folio CSS-only tip and folio's own dim layer are gone.
+- ButtonGroup's folio row, FindBar's folio bar and its close pass `keepFocus`, as their folio look did.
+
+## 0.383.0 — 2026-11-29
+
+- **BREAKING: `LogoSystem`, `LogoTuner` and `logoInks` are gone** (plan-2026-11-29-editor-leaves-the-ds 5.1, no aliases). The form tuner left with the editor: kol-fxr disconnected it and nothing in the estate imports them. The `@kolkrabbi/kol-tuner` dependency is dropped. Sources in `_tmp/2026-11-29-editor-leaves/packages/component-organisms/`. Their board rules left kol-theme 0.229.0.
+
+## 0.382.0 — 2026-11-28
+
+kol-fxr's six kolbox tickets (plan-2026-11-28-fxr-tickets-and-doc-frame W1). Needs kol-theme ≥ 0.228.0.
+
+- **`accent="primary" | "secondary"`** (KolboxAccentBlueAndSecondary) on every base part that draws the accent: Button, ButtonSplit, ToggleSwitch, ToggleCheckbox, ToggleBracket, Slider, TabsRow (its kolbox look), TabsDocument, Menu (its panel and rows), MenuRow, Dropdown, SwatchStack, AccountMenu, TreeRow, ColorInputRow, ContentCard, ParamBindDot, StepList, Kbd, Link, IconToggle, IconFrame, BezierPathEditor, FunctionPlot and OriginPicker. `secondary` stamps `data-accent="secondary"` (kol-theme's one remap rule); a theme with no secondary draws its primary.
+- **BREAKING (behaviour): `Dropdown variant="kolbox"` opens its list under its field** (KolboxDropdownOpensUnder), 4 apart, and over it only when there is no room under; `align="right"` puts the right edges together. It laid the list over the field (the chosen row on it) until now. `PopoverLayer` gains `placement="bottom-end"`.
+- **`Input variant="kolbox"`** (KolboxInputPlainTextField): `md` with no `iconLeft` is 8 in (`px-2`, was 4); new `text` prop sets the value in the sans 11 / 16, `sm` without it keeps the mono.
+- **`Tooltip variant="kolbox"`** (KolboxTooltipDelayAndSize): opens after `delay` ms of rest (new prop, default 1000; was at once), at once within 500 ms of the last tip closing, closes at once on leave, press or blur; 24 high, padded 4 by 8, under its trigger 6 clear and centred (over it when there is no room; was over it, 4 clear), with a point toward the trigger.
+- **`useModal` prompts, confirms and alerts act on Enter's key up** (PromptEnterReopensItsOpener), in the default look and the kolbox look: acting on the key down handed the focus back while the key was still down, and the opener (a Dropdown's button) took the same press and opened again.
+
+
 ## 0.381.0 — 2026-11-27
 
 - **`pickImage` and `imageToDataUrl` exported** from the index (the cover picker's file input and its webp data URL). design-editor's kolbox Home imports them by name.

@@ -49,6 +49,7 @@ export default function BezierPathEditor({
   minPoints = 2,
   ariaLabel = 'Path editor',
   className = '',
+  accent,
 }) {
   const ref = useRef(null)
   const drag = useRef(null) /* { i, part: 'anchor'|'hl'|'hr' } */
@@ -137,6 +138,7 @@ export default function BezierPathEditor({
 
   return (
     <div
+      data-accent={accent === 'secondary' ? accent : undefined}
       ref={ref}
       role="group"
       aria-label={ariaLabel}

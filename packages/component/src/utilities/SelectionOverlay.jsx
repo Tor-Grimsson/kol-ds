@@ -51,12 +51,13 @@ import { Tooltip } from '../utilities/Popover.jsx'
  * @param {string}   accentColor  outline + handle + label color (default var(--kol-accent-primary))
  * @param {Function} labelFormatter (box) => string — dimension readout (default `${round(w)} × ${round(h)}`)
  * @param {string}   rotateTitle  tooltip on the rotate handle (default 'Rotate')
- * @param {'kolbox'} variant   the look (see THE KOLBOX LOOK below); unset, the default look
+ * @param {'corners'} variant  the corner build (see CORNERS below); unset, the default build. The old theme words
+ *                              `kolbox` and `folio` are accepted and ask for `corners` (plan-2026-11-29-one-set-fold W3, on the ledger)
  * @param {number}   scale        screen px per virtual px (default: the zoom); a host whose stage is also fitted passes
  *                                fit × zoom so 1 screen px stays 1
  *
- * THE KOLBOX LOOK (`variant="kolbox"`, plan-2026-11-19-kolbox-whats-left R2, his Figma reference "this is how shape looks
- * like in figma"): one solid 1 screen px accent line, four white 6 squares with a 1px accent edge at the corners only
+ * CORNERS (`variant="corners"`, was `variant="kolbox"`, plan-2026-11-19-kolbox-whats-left R2, his Figma reference "this is
+ * how shape looks like in figma"; its plain name since plan-2026-11-29-one-set-fold W3, decided for his review): one solid 1 screen px accent line, four white 6 squares with a 1px accent edge at the corners only
  * (SelectionBox 28:9356's handle size), no name, and the size on an accent chip centred 8 px under the box (the design's
  * label: medium 10 / 14, 8 by 2 in, radius 4, the accent's own ink). The sides and the rotate are NOT drawn but still
  * answer the pointer: an 8 px band on each side (`data-handle` N, E, S, W, the resize cursors) and a 16 px zone just
@@ -78,6 +79,9 @@ const HANDLE_DIRS = [
  * compensation — fxr's number. */
 const ROTATE_OFFSET = 22
 
+/* the old theme words in `variant`: accepted, they ask for `corners` (W3, on the retirement ledger) */
+const THEME_WORDS = ['kolbox', 'folio']
+
 export default function SelectionOverlay({
   box,
   showHandles = true,
@@ -96,7 +100,7 @@ export default function SelectionOverlay({
   const zoom = useContext(CanvasZoomContext)
 
   if (!box || box.x == null) return null  /* no positional box → no chrome */
-  if (variant === 'kolbox') return <KolboxSelection box={box} s={scale || zoom || 1} showHandles={showHandles} showRotate={showRotate} showLabel={showLabel} labelFormatter={labelFormatter} />
+  if (variant === 'corners' || THEME_WORDS.includes(variant)) return <SelectionCorners box={box} s={scale || zoom || 1} showHandles={showHandles} showRotate={showRotate} showLabel={showLabel} labelFormatter={labelFormatter} />
 
   const { x, y, w, h } = box
   const size = handleSize / zoom
@@ -211,14 +215,14 @@ export default function SelectionOverlay({
   )
 }
 
-/* the kolbox look (see the header): every screen-constant size is `n * px`, px being one screen px in virtual px */
-const KOLBOX_CORNERS = [
+/* the corner build (see the header): every screen-constant size is `n * px`, px being one screen px in virtual px */
+const CORNERS = [
   { dir: 'NW', cursor: 'nwse-resize', x: 0, y: 0 },
   { dir: 'NE', cursor: 'nesw-resize', x: 1, y: 0 },
   { dir: 'SE', cursor: 'nwse-resize', x: 1, y: 1 },
   { dir: 'SW', cursor: 'nesw-resize', x: 0, y: 1 },
 ]
-function KolboxSelection({ box, s, showHandles = true, showRotate, showLabel = true, labelFormatter }) {
+function SelectionCorners({ box, s, showHandles = true, showRotate, showLabel = true, labelFormatter }) {
   const { x, y, w, h } = box
   const px = 1 / s
   const hs = 6 * px, band = 8 * px, rz = 16 * px
@@ -230,10 +234,10 @@ function KolboxSelection({ box, s, showHandles = true, showRotate, showLabel = t
   const zone = { position: 'absolute', pointerEvents: 'auto' }
   return (
     <>
-      <div data-selection="kolbox" style={{ position: 'absolute', left: x, top: y, width: w, height: h, transform: rot ? `rotate(${rot}deg)` : undefined, pointerEvents: 'none', zIndex: 100 }}>
+      <div data-selection="corners" style={{ position: 'absolute', left: x, top: y, width: w, height: h, transform: rot ? `rotate(${rot}deg)` : undefined, pointerEvents: 'none', zIndex: 100 }}>
         {/* a spread shadow, not an outline: an outline's width is rounded to whole layout px before the zoom scales it */}
         <div data-selection-line style={{ position: 'absolute', inset: 0, boxShadow: `0 0 0 ${px}px ${accent}` }} />
-        {rotate && KOLBOX_CORNERS.map(({ dir, x: cx, y: cy }) => (
+        {rotate && CORNERS.map(({ dir, x: cx, y: cy }) => (
           <div key={`r${dir}`} data-handle="ROT" style={{ ...zone, left: cx ? '100%' : -rz, top: cy ? '100%' : -rz, width: rz, height: rz, cursor: 'var(--kol-cursor-rotate, grab)' }} />
         ))}
         {showHandles && (
@@ -242,7 +246,7 @@ function KolboxSelection({ box, s, showHandles = true, showRotate, showLabel = t
             <div data-handle="S" style={{ ...zone, left: hs, right: hs, bottom: -band / 2, height: band, cursor: 'ns-resize' }} />
             <div data-handle="W" style={{ ...zone, top: hs, bottom: hs, left: -band / 2, width: band, cursor: 'ew-resize' }} />
             <div data-handle="E" style={{ ...zone, top: hs, bottom: hs, right: -band / 2, width: band, cursor: 'ew-resize' }} />
-            {KOLBOX_CORNERS.map(({ dir, cursor, x: cx, y: cy }) => (
+            {CORNERS.map(({ dir, cursor, x: cx, y: cy }) => (
               <div
                 key={dir}
                 data-handle={dir}

@@ -9,15 +9,16 @@
  * @param {ReactNode}     label
  * @param {boolean}       [current]
  * @param {string}        [href]
+ * @param {ElementType}   [linkComponent]  a router's Link for `href` (it gets `to`); default `a`
  * @param {Function}      [onClick]
  * @param {string}        [className]
  */
-export default function TocRow({ number, label, current = false, href, onClick, className = '' }) {
-  const Tag = href ? 'a' : 'button'
+export default function TocRow({ number, label, current = false, href, linkComponent, onClick, className = '' }) {
+  const Tag = href ? (linkComponent ?? 'a') : 'button'
   const n = typeof number === 'number' ? String(number).padStart(2, '0') : number
   return (
     <Tag
-      {...(href ? { href } : { type: 'button' })}
+      {...(href ? (Tag === 'a' ? { href } : { to: href }) : { type: 'button' })}
       onClick={onClick}
       aria-current={current ? 'location' : undefined}
       className={`group flex h-8 w-full items-center gap-4 rounded-[var(--kol-float-list-r)] px-3 text-left no-underline cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-float-focus)] ${current ? 'bg-fg-12' : 'hover:bg-fg-04'} ${className}`.trim()}

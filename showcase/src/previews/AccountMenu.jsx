@@ -10,11 +10,11 @@ const ITEMS = [
 ]
 
 /* the account's circle — the user glyph with no initial, the Avatar with one */
-export const variants = ['default', 'kolbox']
+export const variants = ['default', 'compact']
 
 export default function AccountMenuPreview({ variant = 'default' }) {
-  /* kolbox (W31.2 batch 4): kolbox's AccountChip, the trigger only */
-  if (variant === 'kolbox') return <AccountMenu variant="kolbox" initial="T" />
+  /* compact (kolbox's AccountChip, W31.2 batch 4): the trigger only */
+  if (variant === 'compact') return <AccountMenu compact initial="T" />
   return (
     <div className="flex min-h-[200px] w-full items-start justify-center gap-6">
       <AccountMenu items={ITEMS} />

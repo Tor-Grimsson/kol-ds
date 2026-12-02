@@ -10,7 +10,7 @@
  *
  *   T1  No `title=` attribute on an intrinsic element (`<div>`, `<button>`, `<span>` …) or on a
  *       component that forwards it to the DOM (`Button`, `IconFrame`) inside packages/component,
- *       packages/framework, packages/shell, packages/workshop or packages/design-editor (editor audit 2026-09-27). Wrap the control in `Tooltip label=…` and keep its
+ *       packages/framework, packages/shell or packages/workshop (editor audit 2026-09-27). Wrap the control in `Tooltip label=…` and keep its
  *       `aria-label`.
  *
  *   T1b The same `title`, SPREAD: an object carrying a `title:` key that is spread onto an intrinsic
@@ -18,7 +18,7 @@
  *       one for months — T1 read `title=` attributes only, so the gate passed a blind spot
  *       (showcase refinement 2026-09-28).
  *
- *   T2  In packages/design-editor, packages/workshop and packages/framework (widened 2026-09-28), an
+ *   T2  In packages/workshop and packages/framework (widened 2026-09-28), an
  *       icon-only control shows a `Tooltip` — an `IconFrame` is icon-only by definition (editor inspector rebuild,
  *       2026-09-27 — user: "wrong icons … but i cant say what they are called because missing
  *       tooltips"). Flags a `Button iconOnly`, or a `<button>` whose only content is glyphs, that no
@@ -49,7 +49,7 @@ function walk(dir, out = []) {
 
 const errors = []
 let seen = 0
-for (const pkg of ['component', 'framework', 'shell', 'workshop', 'design-editor']) {
+for (const pkg of ['component', 'framework', 'shell', 'workshop']) {
   for (const f of walk(join(ROOT, 'packages', pkg, 'src'))) {
     const src = readFileSync(f, 'utf8')
     const lines = src.split('\n')
@@ -78,7 +78,7 @@ function objectBody(src, open) {
   }
   return ''
 }
-for (const pkg of ['component', 'framework', 'shell', 'workshop', 'design-editor']) {
+for (const pkg of ['component', 'framework', 'shell', 'workshop']) {
   for (const f of walk(join(ROOT, 'packages', pkg, 'src'))) {
     const src = readFileSync(f, 'utf8')
     const lines = src.split('\n')
@@ -112,7 +112,7 @@ function tagEnd(src, i) {
 }
 const insideTooltip = (before) => before.lastIndexOf('<Tooltip') > before.lastIndexOf('</Tooltip>')
 const tipOk = (lines, line) => /tip-ok:/.test(lines[line - 1]) || /tip-ok:/.test(lines[line - 2] ?? '')
-for (const f of ['design-editor', 'workshop', 'framework'].flatMap((pkg) => walk(join(ROOT, 'packages', pkg, 'src')))) {
+for (const f of ['workshop', 'framework'].flatMap((pkg) => walk(join(ROOT, 'packages', pkg, 'src')))) {
   const src = readFileSync(f, 'utf8')
   const lines = src.split('\n')
   const at = (i) => src.slice(0, i).split('\n').length
@@ -146,4 +146,4 @@ if (errors.length) {
   for (const e of errors) console.error('  ' + e)
   process.exit(1)
 }
-console.log("native-title: clean (no native title on DS chrome, attribute or spread; every icon-only control in the editor, the workshop shell and the framework has a Tooltip)")
+console.log("native-title: clean (no native title on DS chrome, attribute or spread; every icon-only control in the workshop shell and the framework has a Tooltip)")

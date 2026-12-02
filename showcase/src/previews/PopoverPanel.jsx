@@ -12,7 +12,7 @@ function KolboxPopover() {
     <>
       <span ref={setAnchor}><Button variant="kolbox" pressed={open} onClick={() => setOpen(!open)}>Open popover</Button></span>
       <PopoverPanel variant="kolbox" anchor={anchor} open={open} onClose={() => setOpen(false)} placement="right-start" title="Stroke">
-        <p className="kol-kolbox-help px-4 pb-4 text-oq-64">The body is the children.</p>
+        <p className="kol-ui-help px-4 pb-4 text-oq-64">The body is the children.</p>
       </PopoverPanel>
     </>
   )

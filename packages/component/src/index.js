@@ -60,7 +60,7 @@ export { default as LabeledControl } from './molecules/LabeledControl.jsx'
 export { default as RailFloat, default as FloatModule } from './molecules/RailFloat.jsx'
 export { default as OverlayGlassPanel } from './utilities/OverlayGlassPanel.jsx'
 export { default as Pill } from './atoms/Pill.jsx'
-export { usePopover, PopoverPanel, PopoverLayer, Tooltip } from './utilities/Popover.jsx'
+export { usePopover, PopoverPanel, PopoverLayer, Tooltip, InTooltip, InTooltip as InTooltipKolbox, PanelShell, PanelShell as KolboxShell } from './utilities/Popover.jsx'
 export { floatSurfaceClass, FLOAT_SURFACES } from './utilities/tone.js'
 export { floatMotion, FLOAT_MOTION } from './utilities/motion.js'
 /* armLongPress — the touch hold the panel value controls report (moved from kol-hardware 2026-10-01) */
@@ -192,7 +192,7 @@ export { default as ContentRow } from './molecules/ContentRow.jsx'
 export { default as ContentItem } from './molecules/ContentItem.jsx'
 export { default as ContentCollection } from './organisms/ContentCollection.jsx'
 export { MenuItem, MenuRow, MenuDivider, MenuFlyout, MenuDropdownItem, MenuDropdownDivider, MenuDropdownNest } from './molecules/MenuItem.jsx'
-export { Menu, MenuTrigger, MenuPanel, MenuLabel, MenuFilter, MenuDatePicker, MenuMore, MenuScroll } from './molecules/Menu.jsx'
+export { Menu, MenuTrigger, MenuPanel, MenuLabel, MenuFilter, MenuDatePicker, MenuMore, MenuScroll, MenuKolbox, MenuFolio } from './molecules/Menu.jsx'
 export { MenuList } from './molecules/MenuList.jsx'
 export { ModalProvider, useModal, ModalDialog, ModalDialog as Dialog } from './molecules/Modal.jsx'
 export { default as ModalShell } from './molecules/ModalShell.jsx'
@@ -277,11 +277,6 @@ export { default as FeaturedCarousel } from './organisms/FeaturedCarousel.jsx'
 export { default as FeaturesCardSection } from './organisms/FeaturesCardSection.jsx'
 /* the growing line on @kolkrabbi/kol-growth (GrowthLineStage, kol-atlas 2026-10-30) */
 export { default as GrowthLineStage } from './organisms/GrowthLineStage.jsx'
-/* the form tuner's two boards on @kolkrabbi/kol-tuner (W27.4, 2026-11-19) */
-export { default as LogoSystem } from './organisms/LogoSystem.jsx'
-export { default as LogoTuner } from './organisms/LogoTuner.jsx'
-/* the boards' palettes, for a host drawing beside them (a sheet of rolls) */
-export { inksOf as logoInks } from './organisms/logoBoard.jsx'
 /* the app loader's runtime half and its intro claim (LoaderAppIntro, kol-fxr 2026-11-01) — here because GrowthLineStage
  * claims it; kol-framework re-exports it, which stays its documented home */
 export { hideLoaderApp, claimIntro, introClaimed, endIntro, releaseIntro } from './utilities/loaderApp.js'
@@ -354,6 +349,7 @@ export { default as imageToDataUrl, pickImage } from './utilities/imageToDataUrl
 export { default as RecordManager } from './organisms/RecordManager.jsx'
 export { default as SpectrumGrid } from './organisms/SpectrumGrid.jsx'
 export { default as Table } from './organisms/Table.jsx'
+export { default as FileTable } from './organisms/FileTable.jsx'
 
 // loaders (re-export — infrastructure, documented on /docs/loaders)
 export { IconLoader, Icon } from '@kolkrabbi/kol-icons' // Icon = IconLoader's deprecated alias (2026-11-08)

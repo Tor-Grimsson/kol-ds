@@ -47,8 +47,6 @@ const ROUTES = {
   presentation: ['', '#list'],
   'note-hub': ['#/', '#/notes'],
   'presentation-hub': ['#/', '#/decks'],
-  editor: ['', 'labs', 'randomiser', 'core'],
-  'editor-hub': ['', 'library', 'settings', 'labs', 'randomiser'],
   labs: ['', '?preset=scan-spaced-drift'],
   /* the rails reference: every rail on one frame, each opened from its button (RailRoles 2026-10-25) */
   /* the page rail (H) opens on a scrim that covers the buttons for the presses after it on the same hash — it goes last */
@@ -57,16 +55,13 @@ const ROUTES = {
   'site-hub': ['', 'brand', 'brand#color', 'assets', 'assets#logos', 'slide-deck', 'research', 'research/compare', 'research/sheet', 'research/boards'],
   studio: [''],
   panels: ['#gen:Scanline', '#fx:halftone', '#fx:fx-rack', '#kin:Type', '#misc:Para Type'],
-  'brand-hub': ['#/', '#/assets', '#/notes', '#/decks', '#/media', '#/editor', '#/settings'],
-  'rack-hub': ['#/', '#/rack', '#/library', '#/library/module/lfo', '#/create', '#/stage', '#/settings'],
-  'mixer-hub': ['#/', '#/library', '#/create', '#/studio', '#/studio-b', '#/expressions', '#/mixer', '#/tape', '#/fronts', '#/icons', '#/settings'],
+  'brand-hub': ['#/', '#/assets', '#/notes', '#/decks', '#/media', '#/settings'],
   fixtures: ['#media/buckets', '#media/files', '#workshop/docs', '#workshop/components', '#voyager/files', '#voyager/brand', '#voyager/business'],
 }
 
 /* KNOWN AND MEANT, or parked on a ruling — every entry names why, and the run prints how many it
  * allowed, so an allowance is never a silent hole. `match` is tested against the violation line. */
 const ALLOWED = [
-  { app: 'editor', match: /R2 overlap: "(Stroke color" and "Fill color|Fill color" and "Stroke color)"/, why: 'SwatchStack overlaps fill + stroke on purpose (the pair model, editor-chrome-review #16)' },
   /* the compositor's phone allowance went 2026-10-05: under 1024 the editor shows a note in the
    * shell's place (Editor.jsx), so there is nothing of it to overlap at 390 */
 ]

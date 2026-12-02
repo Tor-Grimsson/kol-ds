@@ -82,11 +82,21 @@ flush. Columns are objects — `accessor` / `header` / optional `className`
 custom cells ride the column definition. The workshop's DocTable and the
 vault reader's markdown tables are both presets over this component.
 
+`list` (kolbox's `columns` list, a variant since the one-set fold, 2026-11-29)
+draws the caller's columns, `{ header, width?, phone?, render(row) }`, as a
+list: a 40 head and 48 rows on a 33 gutter, a column without `width` taking the
+rest, `phone: false` giving way under 768; a row opens on a double click or
+Enter (`onOpen(row)`). The file list is its own part, FileTable.
+`variant="kolbox"` and `"folio"` are accepted: with `columns` they draw `list`,
+without it FileTable.
+
 ## Props
 
 <Api name="Table" rows={[
   {"prop":"columns","type":"array","def":"—","desc":"Column configs: { accessor, header, render?, className?, wrap? } — wrap: true is the body cell that wraps (kol-table-cell-text--wrap, a 12–32rem measure) for a long free-text column (TableWrapTextCell, 2026-10-24)."},
   {"prop":"rows","type":"array","def":"—","desc":"Row objects; cell read via column.accessor unless render is given."},
-  {"prop":"variant","type":"default | simple","def":"default","desc":"Bordered vs borderless/flush."},
+  {"prop":"variant","type":"default | simple | list","def":"default","desc":"Bordered, borderless/flush, or the list of 48 rows (columns render the cells)."},
+  {"prop":"onOpen","type":"(row) => void","def":"—","desc":"list: a row's double click or Enter."},
+  {"prop":"rowKey","type":"(row) => key","def":"row.id","desc":"list: keys a row."},
   {"prop":"caption","type":"string","def":"—","desc":"Screen-reader caption."}
 ]} />

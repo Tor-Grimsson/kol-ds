@@ -3,7 +3,7 @@ import { toneClass } from '../utilities/tone.js'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { MenuList } from './MenuList.jsx'
 import { Menu } from './Menu.jsx'
-import KolboxGlyph from '../utilities/kolboxGlyph.jsx'
+import IconGlyph from '../utilities/IconGlyph.jsx'
 import { glyphSize, indicatorSize } from '../hooks/glyphLadders.js'
 
 /**
@@ -61,23 +61,24 @@ const ROW = { xs: `kol-mono-8 ${ROW_PAD.xs} ${ROW_H.xs}`, sm: `kol-mono-12 ${ROW
 
 const LEGACY_VARIANTS = { default: 'primary', subtle: 'primary', minimal: 'outline' }
 
-/* `variant="kolbox"` (plan-2026-11-18-kolbox-system W31.2 batch 4, 2026-11-18): kolbox's Dropdown carried line for line,
- * the chrome in kol-theme `.kol-dd--kolbox`. The closed field with the 12 chevron at the right: a button that opens
- * `Menu variant="kolbox"` OVER itself (28.5: the chosen row on the field, the left edges together, at least as wide as
- * the field, flipped to the field's right edge near the window's, 4 from it), with a check on the current option.
- * `options` strings or `{ value, label }`; `onChange` gets the value as a string. Enter, Space or ArrowDown opens; in the
- * menu the arrows move, Enter picks, a letter jumps, Escape closes; focus comes back to the field.
- *   size   sm (unset) the 28 field; xs the 24 filter (Home's), no fill, Figma's filter measured (plan-2026-11-23-editor-
+/* THE FIELD (plan-2026-11-29-one-set-fold W3; kolbox's Dropdown, W31.2 batch 4, carried line for line): `fused={false}`.
+ * The closed field with the 12 chevron at the right: a button that opens the one `Menu` UNDER itself, 4 apart, and over
+ * it only when there is no room under (KolboxDropdownOpensUnder, kol-fxr 2026-11-28, as Figma's lists), at least as wide
+ * as the field, with a check on the current option. Its look is the theme's (`--kol-dd-field-*`, kol-theme `.kol-dd-field`):
+ * the default theme draws KOL's field, `data-theme-variant="kolbox"` kolbox's (28, xs the 24 filter, the kolbox line).
+ *   align  left (unset): the list's left edge on the field's; right (or Folio's bottom-right): its right edge on the field's.
+ * `options` strings or `{ value, label }`; `onChange` gets the value as a string (a number option's as a number). Enter,
+ * Space or ArrowDown opens; in the menu the arrows move, Enter picks, a letter jumps, Escape closes; focus comes back to
+ * the field.
+ *   size   sm (unset) the field; xs the filter (Home's), no fill, Figma's filter measured (plan-2026-11-23-editor-
  *          measured-against-figma W7): the value 8 in, the chevron's glyph 5 after it and 7 off the right edge
- *   tone   unset: the outlined field, the oq-24 line only (the master's default), the line the accent while open or
- *          focused; `grey`: the unbordered field (oq-16 at sm, bare at xs), padding 12 left and 4 right, the chevron 4
- *          after the value, so it hugs its value (the top rail's zoom)
+ *   tone   unset: the outlined field, the line only; `grey`: the unbordered field (the field fill at sm, bare at xs),
+ *          padding 12 left and 4 right, the chevron 4 after the value, so it hugs its value (the top rail's zoom)
  *   menu   a trigger for its own overlay instead of the option list (the zoom's): menu({ anchor, open, onClose }) is drawn
  *          in place of the Menu, and the field reads `value` as it is
  *   ariaLabel  what it chooses, as KOL's Dropdown; other props (disabled, data-*) land on the button
- *   Folio on kolbox (2026-11-22): a number option's value reaches `onChange` as a number (every other as a string); a
- *   `value` no option holds is shown as it is; `align` (folio's) is read and dropped, the list lies over its field */
-function DropdownKolbox({ size, tone, value, options = [], onChange, menu, ariaLabel, align: _align, className = '', variant, ...rest }) {
+ *   a `value` no option holds is shown as it is (Folio on kolbox, 2026-11-22) */
+function DropdownField({ size, tone, value, options = [], onChange, menu, ariaLabel, align = 'left', className = '', variant, accent, ...rest }) { // eslint-disable-line no-unused-vars
   const ref = useRef(null)
   const [open, setOpen] = useState(false)
   const outlined = tone !== 'grey'
@@ -96,6 +97,7 @@ function DropdownKolbox({ size, tone, value, options = [], onChange, menu, ariaL
     const on = o === current
     groups.at(-1).push({ label: o.label, value: o.value, check: held ? on : undefined, highlighted: on })
   }
+  /* `kol-dd--kolbox` and `kol-dd-caret--kolbox` ride along as hooks for kol-fxr's own rules, on the retirement ledger */
   return (
     <>
       <button
@@ -105,6 +107,7 @@ function DropdownKolbox({ size, tone, value, options = [], onChange, menu, ariaL
         aria-expanded={open}
         aria-label={ariaLabel}
         data-kol-dropdown=""
+        data-accent={accent === 'secondary' ? accent : undefined}
         onClick={() => (open ? close() : setOpen(true))}
         onKeyDown={(e) => {
           /* the field's own keys, kept from the page's shortcuts as a native select's are */
@@ -112,20 +115,20 @@ function DropdownKolbox({ size, tone, value, options = [], onChange, menu, ariaL
           e.preventDefault(); e.stopPropagation()
           if (e.key !== 'ArrowUp') setOpen(true)
         }}
-        className={`kol-dd--kolbox${outlined ? ' kol-dd--kolbox-outlined' : ''}${outlined && open ? ' is-open' : ''}${!outlined && !xs ? ' kol-dd--kolbox-filled' : ''} relative flex min-w-0 cursor-pointer items-center disabled:cursor-default disabled:opacity-40 ${xs ? 'h-6 bg-transparent' : 'h-(--kol-kolbox-ctl)'} text-left outline-none ${outlined ? (xs ? 'gap-0.5 border pr-[3px] pl-[7px]' : 'gap-2 border px-2') : 'gap-1 pr-1 pl-3 focus-visible:outline-1'} ${className}`}
+        className={`kol-dd-field kol-dd--kolbox${outlined ? ' kol-dd-field--outlined' : ''}${outlined && open ? ' is-open' : ''}${!outlined && !xs ? ' kol-dd-field--filled' : ''} relative flex min-w-0 cursor-pointer items-center disabled:cursor-default disabled:opacity-40 ${xs ? 'h-[var(--kol-dd-field-xs-h,var(--kol-ctl-xs))] bg-transparent' : 'h-[var(--kol-dd-field-h,var(--kol-ctl-sm))]'} text-left outline-none ${outlined ? (xs ? 'gap-0.5 border pr-[3px] pl-[7px]' : 'gap-2 border px-2') : 'gap-1 pr-1 pl-3 focus-visible:outline-1'} ${className}`}
         {...rest}
       >
         <span className="min-w-0 flex-1 truncate">{current?.label}</span>
-        <KolboxGlyph name="chevron-down" className="kol-dd-caret--kolbox pointer-events-none" />
+        <IconGlyph name="chevron-down" className="kol-dd-field-caret kol-dd-caret--kolbox pointer-events-none" />
       </button>
       {menu ? menu({ anchor: ref, open, onClose: close }) : <Menu
-        variant="kolbox"
         anchor={ref}
         open={open}
         onClose={close}
         onSelect={(row) => onChange?.(typeof row.value === 'number' ? row.value : String(row.value))}
         groups={groups}
-        placement="over"
+        placement={/right/.test(align) ? 'bottom-end' : 'bottom-start'}
+        accent={accent}
         aria-label={ariaLabel}
         minWidth={ref.current?.offsetWidth}
       />}
@@ -133,42 +136,11 @@ function DropdownKolbox({ size, tone, value, options = [], onChange, menu, ariaL
   )
 }
 
-/* `variant="folio"` (Folio migration batch B, 2026-11-22): Folio's Choice carried class for class, the chrome in kol-theme
- * `.kol-dd--folio`. The button is as wide as its text (its type is the caller's or the row's), the ⌄ after it; the list
- * opens under it in place (never portalled, so it keeps the frame's `data-folio-*`), the current row green with its ✓.
- * Esc or a press outside closes. `options` `{ value, label }` (a label may be a node; `value` reaches `onChange` as it
- * is), `ariaLabel`, `disabled`, `className` (the button's). Folio's own word: `align` left (unset), right, bottom-left,
- * bottom-right: the list's edge and side. */
-function DropdownFolio({ value, options = [], onChange, ariaLabel, disabled, align = 'left', className = '' }) {
-  const [open, setOpen] = useState(false)
-  const box = useRef(null)
-  useEffect(() => {
-    if (!open) return undefined
-    const off = (e) => { if (!box.current?.contains(e.target)) setOpen(false) }
-    const esc = (e) => e.key === 'Escape' && setOpen(false)
-    addEventListener('mousedown', off); addEventListener('keydown', esc)
-    return () => { removeEventListener('mousedown', off); removeEventListener('keydown', esc) }
-  }, [open])
-  const current = options.find((o) => o.value === value)?.label ?? value
-  return (
-    <span ref={box} className="relative inline-flex">
-      <button type="button" aria-label={ariaLabel} aria-haspopup="listbox" aria-expanded={open} disabled={disabled} onClick={() => setOpen(!open)} className={`kol-dd--folio inline-flex items-center gap-[4px] rounded-[3px] disabled:cursor-default ${className}`}>
-        {current}{!disabled && <span aria-hidden className="kol-dd-caret--folio">⌄</span>}
-      </button>
-      {open && (
-        <span role="listbox" aria-label={ariaLabel} className={`kol-dd-list--folio absolute z-50 flex min-w-[160px] flex-col rounded-[3px] border py-[4px] ${/right/.test(align) ? 'right-0' : 'left-0'} ${/bottom/.test(align) ? 'bottom-[calc(100%+6px)]' : 'top-[calc(100%+6px)]'}`}>
-          {options.map((o) => (
-            <button key={o.value} type="button" role="option" aria-selected={o.value === value} onClick={() => { setOpen(false); onChange?.(o.value) }} className={`kol-dd-option--folio${o.value === value ? ' is-current' : ''} flex items-center gap-[8px] whitespace-nowrap px-[12px] py-[7px] text-left`}>
-              <span aria-hidden className="kol-dd-check--folio inline-flex size-[16px] shrink-0 items-center justify-center">{o.value === value ? '✓' : ''}</span>{o.label}
-            </button>
-          ))}
-        </span>
-      )}
-    </span>
-  )
-}
-
-const Dropdown = (props) => (props.variant === 'kolbox' ? <DropdownKolbox {...props} /> : props.variant === 'folio' ? <DropdownFolio {...props} /> : <DropdownOn {...props} />)
+/* the old theme words in `variant`: accepted, and they ask for the field (`fused={false}`), the build kolbox and Folio
+ * drew (W3, on the retirement ledger); the theme draws its look. Folio's own list went to _tmp/2026-11-29-one-set-fold/. */
+const THEME_WORDS = ['kolbox', 'folio']
+/* `fused` (true unset): the one-piece select, its list continuing the trigger; false: the field, its list a Menu under it */
+const Dropdown = ({ fused, ...props }) => ((fused ?? !THEME_WORDS.includes(props.variant)) ? <DropdownOn {...props} /> : <DropdownField {...props} />)
 
 const DropdownOn = ({
   options = [],
@@ -237,7 +209,8 @@ const DropdownOn = ({
    * list stays open, and the trigger reads `label` — no fake summary row, no ✓ typed into labels. */
   multiple = false,
   label,
-  className = ''
+  className = '',
+  accent,
 }) => {
   const [isOpen, setIsOpen] = useState(defaultOpen)
 
@@ -266,7 +239,7 @@ const DropdownOn = ({
 
   /* `variant="raised"` retires into `tone="faint"` (2026-10-31) — the alias, until nobody passes it */
   if (variant === 'raised') { variant = undefined; tone = 'faint' }
-  const resolvedVariant = LEGACY_VARIANTS[variant] || variant
+  const resolvedVariant = THEME_WORDS.includes(variant) ? undefined : LEGACY_VARIANTS[variant] || variant
 
   /* The panel is `Menu fused` (plan-2026-10-31-menu-engine W1.3): below the trigger, never flipped (the fused edge
    * assumes below), the trigger's width, a listbox. */
@@ -419,6 +392,7 @@ const DropdownOn = ({
       stayOpen={stayOpen}
       closeOnSelect={!multiple}
       rootClassName={`kol-dd-root relative inline-block align-middle ${className}`}
+      accent={accent}
       trigger={trig}
       panelClassName={`${resolvedVariant ? `kol-dd-panel--${resolvedVariant}` : ''} ${toneClass(tone)} ${inPanel ? 'kol-hw-panel' : ''}`.replace(/\s+/g, ' ').trim()}
       panelStyle={{

@@ -294,7 +294,7 @@ Every exported view has to be mounted somewhere a person can open it — `pnpm v
 **One header, collapse-v / collapse-h** (kol-shell 0.129.0, needs kol-component 0.376.0): PropertyRail's header is `Header variant="property"` — expand (`onExpand`), collapse-h (`onCollapseH`, the panel button; `onCollapse` deprecated), collapse-v (`collapsibleV` · `collapsedV` · `defaultCollapsedV` · `onCollapseV`; the fold names deprecated). MenuFloat's card header is the same `Header`.
 
 **The kolbox look** (W31.2 batch 5, 2026-11-18): `ToolRail variant="kolbox"` is kolbox's tool dock (the panel fill at
-radius 12 on `.kol-kolbox-surface`, a tool's `more` behind its 12 chevron with `onVariants`, `end` after a rule; its cell
+radius 12 on `.kol-overlay-surface`, a tool's `more` behind its 12 chevron with `onVariants`, `end` after a rule; its cell
 `ToolRailSlot`, exported); `AppFloatNav variant="kolbox"` is kolbox's phone nav and, with `transport`, its transport on
 that dock; `CatalogPage`, `CatalogGrid` and `DocumentCapsule` take the look for kolbox's file browser and its top rail's
 document title. See [[26-kolbox-system|kolbox system]]. `MenuBar variant="kolbox"` (Folio on kolbox, 2026-11-22) is

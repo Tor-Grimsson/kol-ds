@@ -4,7 +4,7 @@ export const meta = {
   title: "Input",
   type: "reference",
   status: "active",
-  updated: "2026-07-30",
+  updated: "2026-11-29",
   tags: [
     "domain/components",
     "domain/components/atoms",
@@ -45,6 +45,19 @@ treatment** (2026-07-08 chrome law: one secondary, always subordinate to
 filled); `ghost` is a legacy alias that resolves to outline. Sizes sm/md/lg
 carry matched padding + type class. `chars` maps to the HTML `size` attribute
 so the inner input can size to N characters.
+
+## Theme
+
+One Input, one markup; its look is the theme's (plan-2026-11-29-one-set-fold W2).
+Height, padding, gap, radius, the fill, the focus line, the value's and the
+affixes' type and the glyph are `--kol-input-*` properties. The default theme
+leaves them unset and draws the sizes above; `data-theme-variant="kolbox"` sets
+kolbox's per size: sm the 24 field (8 in, mono 12 / 16), md the rail's search
+(32, the UI text 11 / 16), lg the search modal's field (44, 16 / 22 / 500), all
+on the field fill with no border. Every field selects its whole value on the
+press that focuses it; with `onCommit` it commits a changed value on Enter or
+leaving, Escape restores, the arrows step a number (`useFieldCommit`).
+`variant="kolbox"` and `variant="folio"` are accepted and do nothing.
 
 ## Props
 

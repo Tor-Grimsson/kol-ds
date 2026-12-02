@@ -179,12 +179,26 @@
  * on purpose — a floating menu, not a container. Was `.kol-dd-menu` (round 2, alias below). */
 /* ONE TONE PATH (W1.1): the trigger's resolved tone rides onto the portalled panel (Menu copies `--kol-tone-*`), so a
  * menu inside a toned wrapper floats on that tone's surface; with no tone around it, oq-08 as signed off. */
+/* ONE MENU, ITS LOOK THE THEME'S (plan-2026-11-29-one-set-fold W3): the panel and its rows read `--kol-menu-*`; unset
+ * they draw exactly what they drew, `[data-theme-variant="kolbox"]` sets kolbox's (the block after these rules).
+ *   panel   --kol-menu-bg · -r · -pad · -shadow · -min-w · -max-h · -overflow · -gap (between rows)
+ *   row     --kol-menu-row-h · -px · -r · -ink · -font · -size · -lh · -ls · -weight · -hover-bg · -hover-ink
+ *   parts   --kol-menu-label-* · --kol-menu-rule-my · -rule-ink · --kol-menu-icon-ink · --kol-menu-kbd-* · --kol-menu-tag-*
+ *   flyout  --kol-menu-flyout-gap (off the parent panel's edge) · -on-row (1: its top on the row, 0: on the panel's top)
+ *           · -dy · -min-w · -max-w (Menu reads the three numbers)
+ * The lit row (`data-active`, the pointer's or the keys') shows as the hover in the default theme while the panel is
+ * hovered or worked by the keys, and as kolbox's solid accent always in the kolbox theme. */
 .kol-menu-panel {
-  background-color: var(--kol-tone-panel-bg, var(--kol-oq-08));
-  border-radius: 8px;
-  padding: var(--kol-spacing-1);
-  box-shadow: var(--kol-shadow-float);
+  background-color: var(--kol-menu-bg, var(--kol-tone-panel-bg, var(--kol-oq-08)));
+  border-radius: var(--kol-menu-r, 8px);
+  padding: var(--kol-menu-pad, var(--kol-spacing-1));
+  box-shadow: var(--kol-menu-shadow, var(--kol-shadow-float));
+  min-width: var(--kol-menu-min-w, auto);
+  max-height: var(--kol-menu-max-h, none);
+  overflow-y: var(--kol-menu-overflow, visible);
+  border-color: var(--kol-menu-line, currentColor);
 }
+.kol-menu-panel.kol-menu-panel--fused { min-width: 0; }
 /* @deprecated 2026-10-31 → kol-menu-panel */
 .kol-dd-menu {
   background-color: var(--kol-oq-08);
@@ -197,37 +211,73 @@
  * the current row takes the ink and its dot, no fill. Rows sit `--kol-spacing-0-5` apart (the containers' gap), so two
  * fills never touch. Two classes so it outranks the row's own `text-body` utility. */
 .kol-menu-panel .kol-menu-row {
-  height: 38px;
-  padding-inline: var(--kol-spacing-3);
-  border-radius: 6px;
-  color: var(--kol-fg-88);
+  height: var(--kol-menu-row-h, 38px);
+  padding-inline: var(--kol-menu-row-px, var(--kol-spacing-3));
+  border-radius: var(--kol-menu-row-r, 6px);
+  color: var(--kol-menu-row-ink, var(--kol-fg-88));
+  /* kol-helper-12's face, the row's own class, unless the theme sets one */
+  font-family: var(--kol-menu-row-font, var(--kol-font-family-mono));
+  font-size: var(--kol-menu-row-size, var(--kol-ramp-size-u6));
+  line-height: var(--kol-menu-row-lh, var(--kol-ramp-line-height-u6));
+  letter-spacing: var(--kol-menu-row-ls, 0.06em);
+  font-weight: var(--kol-menu-row-weight, 500);
 }
-.kol-menu-panel .kol-menu-row--current { color: var(--kol-fg-96); }
+.kol-menu-panel .kol-menu-row--current { color: var(--kol-menu-row-current-ink, var(--kol-fg-96)); }
 .kol-menu-panel .kol-menu-row:hover,
 .kol-menu-panel .kol-menu-row:focus-visible,
-.kol-menu-panel .kol-menu-row[aria-expanded="true"] {
-  color: var(--kol-fg-96);
-  background-color: var(--kol-oq-16);
+.kol-menu-panel .kol-menu-row[aria-expanded="true"],
+.kol-menu-panel:is(:hover, [data-keys]) .kol-menu-row[data-active] {
+  color: var(--kol-menu-row-hover-ink, var(--kol-fg-96));
+  background-color: var(--kol-menu-row-hover-bg, var(--kol-oq-16));
   outline: none;
 }
+/* a row the keys lit that is not a menu row (a Dropdown's option, a composed row): the focus ring */
+.kol-menu-panel[data-keys] .kol-menu-btn[data-active]:not(.kol-menu-row) { outline: 2px solid var(--kol-focus-ring); outline-offset: -2px; }
 /* a rule runs edge to edge — through the panel's 4px inset. MenuDivider is the Divider atom (2026-11-07): the ink is
  * its inner line's */
 .kol-menu-panel .kol-menu-rule {
-  margin: var(--kol-spacing-1) calc(var(--kol-spacing-1) * -1);
+  margin: var(--kol-menu-rule-my, var(--kol-spacing-1)) calc(var(--kol-menu-pad, var(--kol-spacing-1)) * -1);
 }
-.kol-menu-panel .kol-menu-rule > div { background-color: var(--kol-oq-16); }
-/* MenuLabel — a section's name */
+.kol-menu-panel .kol-menu-rule > div { background-color: var(--kol-menu-rule-ink, var(--kol-oq-16)); }
+/* MenuLabel — a section's name (kol-helper-12's face unless the theme sets one) */
 .kol-menu-panel .kol-menu-label {
-  padding: var(--kol-spacing-2) var(--kol-spacing-3) var(--kol-spacing-1);
-  text-transform: uppercase;
-  letter-spacing: 0.025em;
-  color: var(--kol-fg-48);
+  padding: var(--kol-menu-label-pad, var(--kol-spacing-2) var(--kol-spacing-3) var(--kol-spacing-1));
+  text-transform: var(--kol-menu-label-case, uppercase);
+  letter-spacing: var(--kol-menu-label-ls, 0.025em);
+  color: var(--kol-menu-label-ink, var(--kol-fg-48));
+  font-family: var(--kol-menu-label-font, var(--kol-font-family-mono));
+  font-size: var(--kol-menu-label-size, var(--kol-ramp-size-u6));
+  line-height: var(--kol-menu-label-lh, var(--kol-ramp-line-height-u6));
+  font-weight: var(--kol-menu-label-weight, 500);
 }
-/* a row's shortcut cap: outlined, no fill — it sits on the filled current row */
+/* a row's key cap: the Kbd md box (`.kol-kbd .kol-kbd-md`); in a panel outlined, no fill — it sits on the filled current row */
+.kol-menu-kbd {
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  height: var(--kol-menu-kbd-h, 1.25rem); min-width: var(--kol-menu-kbd-min-w, 1.25rem); padding-inline: var(--kol-menu-kbd-px, 0.375rem);
+}
 .kol-menu-panel .kol-menu-kbd {
-  background-color: transparent;
-  border: 1px solid var(--kol-oq-24);
-  color: var(--kol-oq-80);
+  background-color: var(--kol-menu-kbd-bg, transparent);
+  border: var(--kol-menu-kbd-border-w, 1px) solid var(--kol-oq-24);
+  color: var(--kol-menu-kbd-ink, var(--kol-oq-80));
+}
+/* ⌘ is the Kbd's glyph; the theme may write it as text instead (kolbox) */
+.kol-menu-kbd-char { display: none; }
+.kol-menu-kbd-glyph { display: inline-flex; flex-shrink: 0; }
+/* the check: after the label (the default), its column kept on every row of a list that has one, empty where unchecked */
+.kol-menu-check { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; color: var(--kol-menu-check-ink, var(--kol-oq-88)); }
+.kol-menu-check:empty { display: none; }
+/* a row's leading glyph */
+.kol-menu-icon { color: var(--kol-menu-icon-ink, var(--kol-oq-88)); }
+/* a row's tag: a small mono chip */
+.kol-menu-tag { border-radius: var(--kol-radius-4); background-color: var(--kol-menu-tag-bg, var(--kol-oq-08)); font-family: var(--kol-font-family-mono); font-size: 10px; line-height: 14px; color: var(--kol-oq-64); }
+/* a child menu's width */
+.kol-menu-panel.kol-menu-flyout { min-width: var(--kol-menu-flyout-min-w, 200px); max-width: var(--kol-menu-flyout-max-w, 320px); }
+/* MenuScroll: sticky at the foot, out through the panel's padding, on the menu's own fill */
+.kol-menu-scroll {
+  bottom: calc(var(--kol-menu-pad, var(--kol-spacing-1)) * -1);
+  margin: 0 calc(var(--kol-menu-pad, var(--kol-spacing-1)) * -1) calc(var(--kol-menu-pad, var(--kol-spacing-1)) * -1);
+  background-color: var(--kol-menu-bg, var(--kol-oq-08));
+  color: var(--kol-oq-64);
 }
 
 /* Popover — default chrome for floating-ui-positioned panels.
@@ -268,20 +318,130 @@
   /* the ambient tone's FLOATING surface and ink when the trigger sits in one (Tooltip copies the
    * resolved `--kol-tone-*` onto the portalled panel, as Dropdown does) — `panel-bg`, not `bg`: it is
    * what a floating thing of that tone paints (outline / ghost paint the ground, never transparent);
-   * its own surface otherwise */
-  background: var(--kol-tone-panel-bg, var(--kol-surface-secondary));
-  color: var(--kol-tone-fg, var(--kol-fg-emphasis));
+   * its own surface otherwise. A theme that sets `--kol-tooltip-bg` / `-fg` (kolbox) paints its own
+   * ground over any tone; the default leaves them unset so the tone, read AT the tip, still wins. */
+  background: var(--kol-tooltip-bg, var(--kol-tone-panel-bg, var(--kol-surface-secondary)));
+  color: var(--kol-tooltip-fg, var(--kol-tone-fg, var(--kol-fg-emphasis)));
   /* the hairline IS the edge (user, 2026-09-26): a same-toned surface over the page reads only by
    * its border — oq-04 did not, and the drop shadow is gone (black on a dark page showed nothing) */
-  border: 1px solid var(--kol-oq-08);
-  border-radius: var(--kol-radius-4);
-  padding: 4px 8px;
-  font-family: var(--kol-font-family-mono);
-  font-size: 11px;
-  line-height: 1;
+  border: var(--kol-tooltip-border);
+  border-radius: var(--kol-tooltip-r);
+  min-height: var(--kol-tooltip-h);
+  padding: var(--kol-tooltip-py) var(--kol-tooltip-px);
+  font-family: var(--kol-tooltip-font);
+  font-size: var(--kol-tooltip-size);
+  line-height: var(--kol-tooltip-lh);
+  letter-spacing: var(--kol-tooltip-ls);
+  font-weight: var(--kol-tooltip-weight);
+  -webkit-font-smoothing: var(--kol-tooltip-smoothing);
+  box-shadow: var(--kol-tooltip-shadow);
   white-space: nowrap;
   pointer-events: none;
-  z-index: calc(var(--kol-z-tooltip, 300) + var(--kol-float-depth, 0) * 100); /* the ladder's float tier, not nav's 1000 (EditorOverlaysOnFullscreenOverlay, user ruling 2026-08-27); + its nesting depth */
+  z-index: var(--kol-tooltip-z, calc(var(--kol-z-tooltip, 300) + var(--kol-float-depth, 0) * 100)); /* the ladder's float tier, not nav's 1000 (EditorOverlaysOnFullscreenOverlay, user ruling 2026-08-27); + its nesting depth */
+}
+/* the point toward the trigger (`data-side`, `--kol-tip-point` its centre along the edge), drawn when the theme says
+   (`--kol-tooltip-point: block`). It sits 1 into the box, so it reaches the 6 gap's far side. */
+.kol-tooltip::before { content: ''; position: absolute; display: var(--kol-tooltip-point); background: inherit; }
+.kol-tooltip[data-side="bottom"]::before,
+.kol-tooltip[data-side="top"]::before { left: calc(var(--kol-tip-point, 50%) - 7px); width: 14px; height: 7px; }
+.kol-tooltip[data-side="bottom"]::before { bottom: calc(100% - 1px); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.kol-tooltip[data-side="top"]::before { top: calc(100% - 1px); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.kol-tooltip[data-side="left"]::before { left: calc(100% - 1px); top: calc(50% - 7px); width: 7px; height: 14px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.kol-tooltip[data-side="right"]::before { right: calc(100% - 1px); top: calc(50% - 7px); width: 7px; height: 14px; clip-path: polygon(100% 0, 100% 100%, 0 50%); }
+
+/* PanelShell (utilities/Popover.jsx) — THE panel shell under every PopoverPanel window, ModalDialog and useModal prompt
+   (plan-2026-11-29-one-set-fold 1.3; kolbox's PopoverShell): never taller than the window less 16 nor wider than it
+   less 32; the look is the theme's (`--kol-modal-*`). Its layer's dim and stacking are the theme's too. */
+.kol-panel-shell { width: var(--kol-popover-w); max-width: calc(100vw - var(--kol-spacing-8)); max-height: calc(100vh - var(--kol-spacing-4)); border-radius: var(--kol-modal-r); background-color: var(--kol-modal-bg); color: var(--kol-modal-fg); box-shadow: var(--kol-modal-shadow); }
+.kol-panel-shell-title { font-family: var(--kol-modal-title-font); font-size: var(--kol-modal-title-size); line-height: var(--kol-modal-title-lh); letter-spacing: var(--kol-modal-title-ls); font-weight: var(--kol-modal-title-weight); color: var(--kol-modal-title-fg); }
+.kol-panel-shell-body { font-family: var(--kol-modal-body-font); font-size: var(--kol-modal-body-size); line-height: var(--kol-modal-body-lh); color: var(--kol-modal-body-fg); }
+.kol-popover-layer-dim { background-color: var(--kol-modal-dim); }
+.kol-popover-layer-center { z-index: var(--kol-modal-z); }
+
+/* THE THEME'S VALUES for Tooltip and the panel shell (plan-2026-11-29-one-set-fold 1.1, 1.3). The default theme on
+   :root draws what the default paths drew: the mono plate on its hairline (Tooltip), the overlay lift (ModalDialog's
+   `lift` panel) on its float shadow, the mono 12 title, the 48 % black scrim. The kolbox theme draws kolbox's branch,
+   value for value: Figma's tip (KolboxTooltipDelayAndSize, kol-fxr 2026-11-28: 24 high, padded 4 by 8, radius 5, the
+   theme's tooltip ground, white 11 / 16 at 450, its two drops, the point, 1000 ms), and kolbox's PopoverShell (radius 12,
+   the secondary surface, the one floating surface's shadow, a 480 window, the title Inter 11 / 16 at the title weight,
+   a confirm's message 11 / 15 in oq-64, the fg-ab-24 dim, z 50 so its Menus, later layers at z 50, open over it). */
+:root {
+  --kol-tooltip-r: var(--kol-radius-4);
+  --kol-tooltip-border: 1px solid var(--kol-oq-08);
+  --kol-tooltip-h: 0;
+  --kol-tooltip-px: 8px;
+  --kol-tooltip-py: 4px;
+  --kol-tooltip-font: var(--kol-font-family-mono);
+  --kol-tooltip-size: 11px;
+  --kol-tooltip-lh: 1;
+  --kol-tooltip-ls: normal;
+  --kol-tooltip-weight: 400;
+  --kol-tooltip-smoothing: auto;
+  --kol-tooltip-shadow: none;
+  --kol-tooltip-point: none;
+  --kol-tooltip-delay: 400ms;
+  --kol-tooltip-key-bg: var(--kol-fg-08);
+  --kol-tooltip-key-fg: var(--kol-surface-on-primary);
+  --kol-popover-w: 240px;
+  --kol-modal-w: 560px;
+  --kol-modal-prompt-w: auto;
+  --kol-modal-r: var(--kol-radius-4);
+  --kol-modal-bg: var(--kol-oq-04);
+  --kol-modal-fg: var(--kol-oq-96);
+  --kol-modal-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.4), 0 2px 6px -2px rgba(0, 0, 0, 0.3);
+  --kol-modal-title-font: var(--kol-font-family-mono);
+  --kol-modal-title-size: var(--kol-ramp-size-l6);
+  --kol-modal-title-lh: var(--kol-ramp-line-height-l6);
+  --kol-modal-title-ls: normal;
+  --kol-modal-title-weight: 400;
+  --kol-modal-title-fg: var(--kol-fg-emphasis);
+  --kol-modal-body-font: var(--kol-font-family-mono);
+  --kol-modal-body-size: var(--kol-ramp-size-l6);
+  --kol-modal-body-lh: var(--kol-ramp-line-height-l6);
+  --kol-modal-body-fg: var(--kol-oq-64);
+  --kol-modal-dim: color-mix(in srgb, var(--kol-color-ab-black) 48%, transparent);
+  --kol-modal-z: 150;
+}
+[data-theme-variant="kolbox"] {
+  --kol-tooltip-bg: var(--kol-ui-tooltip, var(--kol-surface-primary));
+  --kol-tooltip-fg: var(--kol-color-ab-white);
+  --kol-tooltip-r: var(--kol-radius-5);
+  --kol-tooltip-border: none;
+  --kol-tooltip-h: 24px;
+  --kol-tooltip-px: 8px;
+  --kol-tooltip-py: 4px;
+  --kol-tooltip-font: var(--kol-font-family-sans);
+  --kol-tooltip-size: var(--kol-ui-text);
+  --kol-tooltip-lh: var(--kol-ui-text-lh);
+  --kol-tooltip-ls: var(--kol-ui-text-ls);
+  --kol-tooltip-weight: 450;
+  --kol-tooltip-smoothing: antialiased;
+  --kol-tooltip-shadow: 0 5px 12px rgb(0 0 0 / 0.35), 0 1px 3px rgb(0 0 0 / 0.5);
+  --kol-tooltip-point: block;
+  --kol-tooltip-delay: 1000ms;
+  /* kolbox never drew a key chip; on its dark tip the chip takes the tip's own white */
+  --kol-tooltip-key-bg: color-mix(in srgb, currentColor 16%, transparent);
+  --kol-tooltip-key-fg: currentColor;
+  --kol-tooltip-z: 60;
+  --kol-popover-w: 240px;
+  --kol-modal-w: 480px;
+  --kol-modal-prompt-w: 480px;
+  --kol-modal-r: var(--kol-radius-12);
+  --kol-modal-bg: var(--kol-surface-secondary);
+  --kol-modal-fg: var(--kol-surface-on-primary);
+  --kol-modal-shadow: 0 1px 3px rgb(0 0 0 / 0.5), 0 3px 8px var(--kol-float-well), inset 0 0 0.5px rgb(255 255 255 / 0.3), inset 0 0.5px 0 rgb(255 255 255 / 0.08);
+  --kol-modal-title-font: var(--kol-font-family-sans);
+  --kol-modal-title-size: var(--kol-ui-text);
+  --kol-modal-title-lh: var(--kol-ui-text-lh);
+  --kol-modal-title-ls: var(--kol-ui-text-ls);
+  --kol-modal-title-weight: var(--kol-ui-title-weight, 500);
+  --kol-modal-title-fg: var(--kol-surface-on-primary);
+  --kol-modal-body-font: var(--kol-font-family-sans);
+  --kol-modal-body-size: 11px;
+  --kol-modal-body-lh: 15px;
+  --kol-modal-body-fg: var(--kol-oq-64);
+  --kol-modal-dim: var(--kol-fg-ab-24);
+  --kol-modal-z: 50;
 }
 
 .kol-tooltip-key {
@@ -291,11 +451,11 @@
   min-width: 16px;
   height: 16px;
   padding: 0 4px;
-  background: var(--kol-fg-08);
+  background: var(--kol-tooltip-key-bg);
   border-radius: 3px;
   font-size: 10px;
   letter-spacing: 0.02em;
-  color: var(--kol-surface-on-primary);
+  color: var(--kol-tooltip-key-fg);
 }
 
 .pill-inverse {
@@ -2660,193 +2820,251 @@ article[role="button"]:focus-visible {
  * looks cannot change. Only what kolbox's own classes set; nothing kolbox inherits.
  * ============================================================================= */
 
-/* LabeledControl kolbox: the label Inter 12 / 16 medium in oq-64; the controlFirst label 11 / 15 at the row's weight */
-.kol-labeled-control--kolbox .kol-labeled-control-label { font-size: var(--kol-kolbox-text); line-height: var(--kol-kolbox-text-lh); letter-spacing: var(--kol-kolbox-text-ls); font-weight: var(--kol-kolbox-label-weight, 500); color: var(--kol-oq-64); }
-.kol-labeled-control--kolbox .kol-labeled-control-help { font-size: 11px; line-height: 15px; color: var(--kol-oq-64); }
+/* LabeledControl: one row, its look the theme's (plan-2026-11-29-one-set-fold W2; `.kol-labeled-control--kolbox` and
+   `--folio` are in _tmp/2026-11-29-one-set-fold/). The label --kol-label-font, -size, -lh, -weight, -ls, -color (unset
+   kol-helper-10 tracked in the meta ink); its column --kol-label-w (the component's, unset 48); horizontal the gap
+   --kol-label-gap (unset 12), the row's least height --kol-label-row-min-h, the control cell --kol-label-cell-display .
+   -cell-gap (unset a plain block); stacked the gap --kol-label-stack-gap (unset 8) and the body --kol-label-body-display .
+   -body-gap (unset `contents`, so the controls sit in the column as before); controlFirst's label --kol-label-help-size .
+   -help-lh, -help-color (unset the row's own). A caller's `gap-*` utility wins over the gaps. */
+.kol-labeled-control-label { font-family: var(--kol-label-font, var(--kol-font-family-mono)); font-size: var(--kol-label-size, var(--kol-ramp-size-u8)); line-height: var(--kol-label-lh, var(--kol-ramp-line-height-u8)); font-weight: var(--kol-label-weight, 500); letter-spacing: var(--kol-label-ls, 0.1em); color: var(--kol-label-color, var(--kol-fg-meta)); }
+.kol-labeled-control-row { gap: var(--kol-label-gap, 12px); min-height: var(--kol-label-row-min-h, auto); }
+.kol-labeled-control-cell { display: var(--kol-label-cell-display, block); align-items: center; gap: var(--kol-label-cell-gap, 0px); }
+.kol-labeled-control-stack { gap: var(--kol-label-stack-gap, 8px); }
+.kol-labeled-control-body { display: var(--kol-label-body-display, contents); min-width: 0; align-items: center; gap: var(--kol-label-body-gap, 0px); }
+.kol-labeled-control-help { font-size: var(--kol-label-help-size, inherit); line-height: var(--kol-label-help-lh, inherit); color: var(--kol-label-help-color, inherit); }
+
+/* kolbox: the label the UI text 11 / 16 at the label weight in oq-64; horizontal a 76 column, 8 from the control, the row at
+   least 24 and the control cell a row 8 apart; stacked the label 4 over a row of controls 4 apart; controlFirst's label
+   11 / 15 in oq-64. FieldPair outside a section keeps its third (trailing) column. */
+[data-theme-variant="kolbox"] {
+  --kol-label-font: var(--kol-font-family-sans);
+  --kol-label-size: var(--kol-ui-text);
+  --kol-label-lh: var(--kol-ui-text-lh);
+  --kol-label-ls: var(--kol-ui-text-ls);
+  --kol-label-weight: var(--kol-ui-label-weight, 500);
+  --kol-label-color: var(--kol-oq-64);
+  --kol-label-w: 76px;
+  --kol-label-gap: 8px;
+  --kol-label-row-min-h: var(--kol-ctl);
+  --kol-label-cell-display: flex;
+  --kol-label-cell-gap: 8px;
+  --kol-label-stack-gap: 4px;
+  --kol-label-body-display: flex;
+  --kol-label-body-gap: 4px;
+  --kol-label-help-size: 11px;
+  --kol-label-help-lh: 15px;
+  --kol-label-help-color: var(--kol-oq-64);
+  --kol-field-pair-cols: minmax(0, 1fr) minmax(0, 1fr) auto;
+}
 
 /* DividerLabel: the label 11 / 15 in oq-64 at the row's family and weight, the rule oq-24 */
 .kol-divider-label .kol-divider-label-text { font-size: 11px; line-height: 15px; color: var(--kol-oq-64); }
 .kol-divider-label .kol-divider-label-rule { background-color: var(--kol-oq-24); }
 
-/* SwatchStack kolbox: each chip and the none marker ringed by the ground then the oq-24 line; the swap arrow oq-64, the
-   ink on hover; the none marker the ink with the error slash; focus rings the accent */
-.kol-swatch-stack--kolbox .kol-swatch-stack-chip,
-.kol-swatch-stack--kolbox .kol-swatch-stack-none { box-shadow: 0 0 0 1px var(--kol-surface-primary), 0 0 0 2px var(--kol-kolbox-line); }
-.kol-swatch-stack--kolbox .kol-swatch-stack-chip:focus-visible,
-.kol-swatch-stack--kolbox .kol-swatch-stack-swap:focus-visible { outline-color: var(--kol-accent-primary); }
-.kol-swatch-stack--kolbox .kol-swatch-stack-swap { color: var(--kol-oq-64); }
-.kol-swatch-stack--kolbox .kol-swatch-stack-swap:hover { color: var(--kol-surface-on-primary); }
-.kol-swatch-stack--kolbox .kol-swatch-stack-none { background-color: var(--kol-surface-on-primary); background-image: linear-gradient(135deg, transparent 42%, var(--ui-error) 42%, var(--ui-error) 58%, transparent 58%); }
+/* SwatchStack compact (kolbox's SwatchStack; `variant="compact"` since plan-2026-11-29-one-set-fold W2 run 3, was
+   `.kol-swatch-stack--kolbox`): each chip and the none marker ringed by the ground then the theme's line
+   (`--kol-swatch-stack-line`; unset the default halo's fg-32, kolbox its one edge); the swap arrow oq-64, the ink on
+   hover; the none marker the ink with the error slash; focus rings the accent */
+.kol-swatch-stack--compact .kol-swatch-stack-chip,
+.kol-swatch-stack--compact .kol-swatch-stack-none { box-shadow: 0 0 0 1px var(--kol-surface-primary), 0 0 0 2px var(--kol-swatch-stack-line, var(--kol-fg-32)); }
+.kol-swatch-stack--compact .kol-swatch-stack-chip:focus-visible,
+.kol-swatch-stack--compact .kol-swatch-stack-swap:focus-visible { outline-color: var(--kol-accent-primary); }
+.kol-swatch-stack--compact .kol-swatch-stack-swap { color: var(--kol-oq-64); }
+.kol-swatch-stack--compact .kol-swatch-stack-swap:hover { color: var(--kol-surface-on-primary); }
+.kol-swatch-stack--compact .kol-swatch-stack-none { background-color: var(--kol-surface-on-primary); background-image: linear-gradient(135deg, transparent 42%, var(--ui-error) 42%, var(--ui-error) 58%, transparent 58%); }
+[data-theme-variant="kolbox"] .kol-swatch-stack--compact { --kol-swatch-stack-line: var(--kol-ui-line); }
 
-/* batch 3 (W31.2, 2026-11-18): kolbox's Slider, Tabs, SplitButton and IconGroup looks, carried class for class. */
+/* batch 3 (W31.2, 2026-11-18): kolbox's Tabs, SplitButton and IconGroup looks, carried class for class (its Slider is the theme's since W2 run 2). */
 
-/* Slider kolbox: the 16-high range, a 2px oq-24 track with the run in the ink up to --p (set inline), a 12 ink thumb, the
-   accent's focus line 2 off; the value mono 12 / 16 in the ink; the input readout's track in an oq-16 field at radius 4
-   and the number in another, the accent line inside it focused. Pseudo-elements, so these are rules (moved from
-   apps/kolbox's .kol-kolbox-range) */
-.kol-slider--kolbox { border-radius: var(--kol-radius-4); }
-.kol-slider--kolbox .kol-slider-input { appearance: none; background: transparent; height: var(--kol-spacing-4); cursor: pointer; }
-.kol-slider--kolbox .kol-slider-input::-webkit-slider-runnable-track { height: 2px; border-radius: 1px; background: linear-gradient(to right, var(--kol-surface-on-primary) var(--p), var(--kol-kolbox-field-strong) var(--p)); }
-.kol-slider--kolbox .kol-slider-input::-moz-range-track { height: 2px; border-radius: 1px; background: linear-gradient(to right, var(--kol-surface-on-primary) var(--p), var(--kol-kolbox-field-strong) var(--p)); }
-.kol-slider--kolbox .kol-slider-input::-webkit-slider-thumb { appearance: none; width: var(--kol-spacing-3); height: var(--kol-spacing-3); margin-top: -5px; border-radius: 9999px; background: var(--kol-surface-on-primary); border: 0; }
-.kol-slider--kolbox .kol-slider-input::-moz-range-thumb { width: var(--kol-spacing-3); height: var(--kol-spacing-3); border-radius: 9999px; background: var(--kol-surface-on-primary); border: 0; }
-.kol-slider--kolbox .kol-slider-input:focus-visible { outline: 1px solid var(--kol-accent-primary); outline-offset: 2px; }
-.kol-slider--kolbox .kol-slider-value,
-.kol-slider--kolbox .kol-slider-number { font-family: var(--kol-font-family-mono); font-size: 12px; line-height: 16px; color: var(--kol-surface-on-primary); }
-.kol-slider--kolbox .kol-slider-field,
-.kol-slider--kolbox .kol-slider-number { border-radius: var(--kol-radius-4); background-color: var(--kol-kolbox-field); }
-.kol-slider--kolbox .kol-slider-number:focus-visible { outline-color: var(--kol-accent-primary); }
+/* TabsRow track (kolbox's Tabs, a plain variant since plan-2026-11-29-one-set-fold W3 run 2; ButtonGroup `track` draws it
+   too): sm the track on its fill at the control height, the current tab on the stronger fill in the ink; md the top rail's
+   mode track on the ground, the current tab on its own wash; tabs radius 4 in the UI text, the rest oq-64 and the ink on
+   hover while enabled. The look is `--kol-tabs-track-*`, read with the default theme's own draw as the fallback (unset: no
+   fills, 11 / 16 at 500), kolbox's set below */
+.kol-tabs-track--sm { height: var(--kol-tabs-track-h, var(--kol-ctl-24)); border-radius: var(--kol-radius-4); background-color: var(--kol-tabs-track-bg); }
+.kol-tabs-track--md { border-radius: var(--kol-radius-4); background-color: var(--kol-tabs-track-md-bg, var(--kol-surface-primary)); }
+.kol-tabs-track .kol-tabs-tab { border-radius: var(--kol-radius-4); font-size: var(--kol-tabs-track-size, 11px); line-height: var(--kol-tabs-track-lh, 16px); letter-spacing: var(--kol-tabs-track-ls, 0.005em); font-weight: var(--kol-tabs-track-weight, 500); color: var(--kol-oq-64); }
+.kol-tabs-track .kol-tabs-tab:focus-visible { outline-color: var(--kol-accent-primary); }
+.kol-tabs-track .kol-tabs-tab:not(.is-active):enabled:hover { color: var(--kol-surface-on-primary); }
+.kol-tabs-track--sm .kol-tabs-tab.is-active { background-color: var(--kol-tabs-track-active); color: var(--kol-surface-on-primary); }
+.kol-tabs-track--md .kol-tabs-tab.is-active { background-color: var(--kol-tabs-track-md-active); color: var(--kol-surface-on-primary); } /* (plan-2026-11-23-editor-measured-against-figma W4), was the accent label */
+/* kolbox: the field and its strong step, the light mode track's pair, the UI text, the control height (on the element, so
+   a host that re-points `--kol-ctl` under it still moves it) */
+[data-theme-variant="kolbox"] .kol-tabs-track {
+  --kol-tabs-track-h: var(--kol-ctl);
+  --kol-tabs-track-bg: var(--kol-ui-field);
+  --kol-tabs-track-active: var(--kol-ui-field-strong);
+  --kol-tabs-track-md-bg: var(--kol-ui-track, var(--kol-surface-primary));
+  --kol-tabs-track-md-active: var(--kol-ui-track-active, var(--kol-ui-field));
+  --kol-tabs-track-size: var(--kol-ui-text);
+  --kol-tabs-track-lh: var(--kol-ui-text-lh);
+  --kol-tabs-track-ls: var(--kol-ui-text-ls);
+  --kol-tabs-track-weight: var(--kol-ui-label-weight, 500);
+}
 
-/* TabsRow kolbox: sm the track (oq-16, radius 6, the current tab oq-24 in the ink), md the top rail's mode track (the
-   ground, radius 8, the current tab oq-16 with the accent label); tabs radius 4, Inter 12 / 16 / 500, the rest oq-64 and
-   the ink on hover while enabled */
-.kol-tabs--kolbox-sm { border-radius: var(--kol-radius-4); background-color: var(--kol-kolbox-field); }
-.kol-tabs--kolbox-md { border-radius: var(--kol-radius-4); background-color: var(--kol-kolbox-track, var(--kol-surface-primary)); }
-.kol-tabs--kolbox .kol-tabs-tab { border-radius: var(--kol-radius-4); font-size: var(--kol-kolbox-text); line-height: var(--kol-kolbox-text-lh); letter-spacing: var(--kol-kolbox-text-ls); font-weight: var(--kol-kolbox-label-weight, 500); color: var(--kol-oq-64); }
-.kol-tabs--kolbox .kol-tabs-tab:focus-visible { outline-color: var(--kol-accent-primary); }
-.kol-tabs--kolbox .kol-tabs-tab:not(.is-active):enabled:hover { color: var(--kol-surface-on-primary); }
-.kol-tabs--kolbox-sm .kol-tabs-tab.is-active { background-color: var(--kol-kolbox-field-strong); color: var(--kol-surface-on-primary); }
-.kol-tabs--kolbox-md .kol-tabs-tab.is-active { background-color: var(--kol-kolbox-track-active, var(--kol-kolbox-field)); color: var(--kol-surface-on-primary); } /* (plan-2026-11-23-editor-measured-against-figma W4), was the accent label */
+/* TabsDocument, one strip (the document strip, after Figma's tab strip, 2026-11-22; one markup since W3 run 2): the
+   strip's ground and the line under it; a tab in the UI text in oq-64, the ink on hover; the current (and a paired) tab on
+   the active wash in the ink; the close slot the control height. The unsaved dot is the ink. The look is
+   `--kol-doctabs-*` (unset: the secondary surface, no line, no wash); kolbox the panel ground, the field line and wash
+   (light: the mode track's pair, the canvas strip and the ground tab, as the grounds sit too close) */
+.kol-tabs-document { background-color: var(--kol-doctabs-bg, var(--kol-surface-secondary)); }
+.kol-tabs-document::after { background-color: var(--kol-doctabs-line); }
+.kol-tabs-document .kol-tabs-document-tab { font-size: var(--kol-doctabs-size, 11px); line-height: var(--kol-doctabs-lh, 16px); letter-spacing: var(--kol-doctabs-ls, 0.005em); font-weight: var(--kol-doctabs-weight, 500); color: var(--kol-oq-64); }
+.kol-tabs-document .kol-tabs-document-tab:hover,
+.kol-tabs-document .kol-tabs-document-tab.is-active { color: var(--kol-surface-on-primary); }
+.kol-tabs-document .kol-tabs-document-tab.is-active { background-color: var(--kol-doctabs-active); }
+.kol-tabs-document .kol-tabs-document-label:focus-visible { outline-color: var(--kol-accent-primary); }
+.kol-tabs-document .kol-tabs-document-dot { background-color: var(--kol-surface-on-primary); }
+.kol-tabs-document .kol-tabs-document-slot { width: var(--kol-doctabs-ctl, var(--kol-ctl-24)); height: var(--kol-doctabs-ctl, var(--kol-ctl-24)); }
+[data-theme-variant="kolbox"] .kol-tabs-document {
+  --kol-doctabs-bg: var(--kol-ui-track, var(--kol-surface-secondary));
+  --kol-doctabs-line: var(--kol-ui-field);
+  --kol-doctabs-active: var(--kol-ui-track-active, var(--kol-ui-field));
+  --kol-doctabs-size: var(--kol-ui-text);
+  --kol-doctabs-lh: var(--kol-ui-text-lh);
+  --kol-doctabs-ls: var(--kol-ui-text-ls);
+  --kol-doctabs-weight: var(--kol-ui-label-weight, 500);
+  --kol-doctabs-ctl: var(--kol-ctl);
+}
 
-/* TabsDocument kolbox (the document strip, after Figma's tab strip, 2026-11-22): the panel ground and the top rail's field
-   line under it; light takes the mode track's pair (the canvas strip, the ground tab), as the grounds sit too close. A tab
-   12 / 16 at the label weight in oq-64, the ink on hover; the current (and a paired) tab on the field wash (light: the
-   ground) in the ink. The unsaved dot is the ink */
-.kol-tabs-document--kolbox { background-color: var(--kol-kolbox-track, var(--kol-surface-secondary)); }
-.kol-tabs-document--kolbox::after { background-color: var(--kol-kolbox-field); }
-.kol-tabs-document--kolbox .kol-tabs-document-tab { font-size: var(--kol-kolbox-text); line-height: var(--kol-kolbox-text-lh); letter-spacing: var(--kol-kolbox-text-ls); font-weight: var(--kol-kolbox-label-weight, 500); color: var(--kol-oq-64); }
-.kol-tabs-document--kolbox .kol-tabs-document-tab:hover,
-.kol-tabs-document--kolbox .kol-tabs-document-tab.is-active { color: var(--kol-surface-on-primary); }
-.kol-tabs-document--kolbox .kol-tabs-document-tab.is-active { background-color: var(--kol-kolbox-track-active, var(--kol-kolbox-field)); }
-.kol-tabs-document--kolbox .kol-tabs-document-label:focus-visible { outline-color: var(--kol-accent-primary); }
-.kol-tabs-document--kolbox .kol-tabs-document-dot { background-color: var(--kol-surface-on-primary); }
-
-/* TabsDocument folio (Folio's strip, FolioWrite 13.3 and W18, carried): the surface; a tab on the paper when current or
-   paired, the ink 5% over the surface on hover; a chained pair's green line on top; the current name the ink, the rest
-   and the buttons muted, the buttons' hover the surface; the text buttons the ink on hover */
-.kol-tabs-document--folio { background-color: var(--kol-folio-surface); }
-.kol-tabs-document--folio .kol-tabs-document-tab.is-active { background-color: var(--kol-folio-paper); }
-.kol-tabs-document--folio .kol-tabs-document-tab:not(.is-active):hover { background-color: color-mix(in oklab, var(--kol-folio-ink) 5%, var(--kol-folio-surface)); }
-.kol-tabs-document--folio .kol-tabs-document-tab.is-chained { box-shadow: inset 0 2px 0 var(--kol-folio-green); }
-.kol-tabs-document--folio .kol-tabs-document-label { color: var(--kol-folio-muted); }
-.kol-tabs-document--folio .kol-tabs-document-label.is-current { color: var(--kol-folio-ink); }
-.kol-tabs-document--folio .kol-tabs-document-dot { background-color: var(--kol-folio-ink); }
-.kol-tabs-document--folio .kol-tabs-document-btn,
-.kol-tabs-document--folio .kol-tabs-document-text { color: var(--kol-folio-muted); }
-.kol-tabs-document--folio .kol-tabs-document-btn:hover { background-color: var(--kol-folio-surface); }
-.kol-tabs-document--folio .kol-tabs-document-text:hover { color: var(--kol-folio-ink); }
-
-/* ButtonSplit kolbox: a hovered half lays the fg-04 hover over its own fill, so it reads on either tone */
-.kol-btn-split--kolbox .kol-btn--kolbox:enabled:hover { background-image: linear-gradient(var(--kol-fg-04), var(--kol-fg-04)); }
+/* ButtonSplit, the host-menu shape (`onMenu`; kolbox's SplitButton, `.kol-btn-split--narrow` since W3 run 2): a hovered half
+   lays the fg-04 hover over its own fill, so it reads on either tone */
+.kol-btn-split--narrow .kol-btn:not(.kol-btn-animate):not(.kol-dd-trigger):enabled:hover { background-image: linear-gradient(var(--kol-fg-04), var(--kol-fg-04)); }
 /* the ghost tone (the rail's file title, his reference 2026-11-19): in the ink, no fill at rest; hovering either half,
-   or `is-open`, fills BOTH with the field, and the hovered half takes the lighter step above */
-.kol-btn-split--kolbox .kol-btn--kolbox-ghost { color: var(--kol-surface-on-primary); }
-.kol-btn-split--kolbox:hover .kol-btn--kolbox-ghost,
-.kol-btn-split--kolbox.is-open .kol-btn--kolbox-ghost { background-color: var(--kol-kolbox-field); }
-/* the icon-only form (the tool dock's slot with a fold), Figma's dock (W16.3, 2026-11-20): two boxes 1 apart, each
-   radius 6 on all four corners (Figma's 5 on KOL's track stop), in the ink. The tool takes the field fill on hover and,
-   pressed, the solid accent on the accent's ink. The ⌄ is never tinted: no fill at rest, the field fill on hover and
-   while its menu is open (`is-open`) */
-.kol-btn-split--kolbox-icon .kol-btn-split-main,
-.kol-btn-split--kolbox-icon .kol-btn-split-menu { border-radius: var(--kol-radius-4); color: var(--kol-surface-on-primary); }
-.kol-btn-split--kolbox-icon .kol-btn-split-main:focus-visible,
-.kol-btn-split--kolbox-icon .kol-btn-split-menu:focus-visible { outline-color: var(--kol-accent-primary); }
-.kol-btn-split--kolbox-icon:not(.is-pressed) .kol-btn-split-main:enabled:hover,
-.kol-btn-split--kolbox-icon .kol-btn-split-menu:hover,
-.kol-btn-split--kolbox-icon .kol-btn-split-menu.is-open { background-color: var(--kol-kolbox-field); }
-.kol-btn-split--kolbox-icon.is-pressed .kol-btn-split-main { background-color: var(--kol-accent-primary); color: var(--kol-accent-on-primary); }
-.kol-rail-header-title--sm .kol-btn-split--kolbox .kol-btn--kolbox { font-size: inherit; line-height: inherit; letter-spacing: inherit; font-weight: inherit; min-width: 0; }
+   or `is-open`, fills BOTH with the split's fill (`--kol-btn-split-fill`; unset none, kolbox the field), and the hovered
+   half takes the lighter step above */
+.kol-btn-split--narrow .kol-btn.kol-tone-ghost { color: var(--kol-surface-on-primary); }
+.kol-btn-split--narrow:hover .kol-btn.kol-tone-ghost:not(.kol-dd-trigger),
+.kol-btn-split--narrow.is-open .kol-btn.kol-tone-ghost { background-color: var(--kol-btn-split-fill); }
+/* the icon-only form (`iconOnly`, the tool dock's slot with a fold), Figma's dock (W16.3, 2026-11-20): two boxes 1 apart,
+   each radius 4 on all four corners, in the ink. The tool takes the fill on hover and, pressed, the solid accent on the
+   accent's ink. The ⌄ is never tinted: no fill at rest, the fill on hover and while its menu is open (`is-open`) */
+.kol-btn-split--icon .kol-btn-split-main,
+.kol-btn-split--icon .kol-btn-split-menu { border-radius: var(--kol-radius-4); color: var(--kol-surface-on-primary); }
+.kol-btn-split--icon .kol-btn-split-main:focus-visible,
+.kol-btn-split--icon .kol-btn-split-menu:focus-visible { outline-color: var(--kol-accent-primary); }
+.kol-btn-split--icon:not(.is-pressed) .kol-btn-split-main:enabled:hover,
+.kol-btn-split--icon .kol-btn-split-menu:hover,
+.kol-btn-split--icon .kol-btn-split-menu.is-open { background-color: var(--kol-btn-split-fill); }
+.kol-btn-split--icon.is-pressed .kol-btn-split-main { background-color: var(--kol-accent-primary); color: var(--kol-accent-on-primary); }
+.kol-rail-header-title--sm .kol-btn-split--narrow .kol-btn { font-size: inherit; line-height: inherit; letter-spacing: inherit; font-weight: inherit; min-width: 0; }
+[data-theme-variant="kolbox"] .kol-btn-split--narrow { --kol-btn-split-fill: var(--kol-ui-field); }
 
-/* ButtonGroup joined kolbox: radius 4 on the outer corners; the cells' unpressed fill oq-16; sunken, the ground track
-   with its pressed cell oq-16 in the ink */
-.kol-btn-group--kolbox { border-radius: var(--kol-radius-4); }
-.kol-btn-group--kolbox:not(.kol-btn-group--kolbox-sunken) > .kol-icon-btn--kolbox:not(.is-pressed) { background-color: var(--kol-kolbox-field); }
-/* sunken (Figma's grid / list toggle, 2026-11-23): the track is the field; the pressed cell the page ground inside the
-   kolbox line, the glyph the ink */
-.kol-btn-group--kolbox-sunken { background-color: var(--kol-kolbox-field); }
-.kol-btn-group--kolbox-sunken > .kol-icon-btn--kolbox[aria-pressed="true"] { background-color: var(--kol-surface-primary); box-shadow: inset 0 0 0 1px var(--kol-kolbox-line); border-radius: var(--kol-radius-4); color: var(--kol-surface-on-primary); }
+/* ButtonGroup joined icons (kolbox's IconGroup, `variant="icons"` since W3 run 2): the control height, radius 4 on the
+   outer corners; the cells' unpressed fill the group's fill; sunken (Figma's grid / list toggle, 2026-11-23), the track the
+   fill, the pressed cell the page ground inside the group's line, the glyph the ink. The look is `--kol-btn-group-*`
+   (unset: no fill, no line), kolbox the field, the one edge and the control height */
+.kol-btn-group--icons { height: var(--kol-btn-group-h, var(--kol-ctl-24)); border-radius: var(--kol-radius-4); }
+.kol-btn-group--icons:not(.kol-btn-group--icons-sunken) > .kol-btn-icon:not(.kol-btn-pressed) { background-color: var(--kol-btn-group-fill); }
+.kol-btn-group--icons-sunken { background-color: var(--kol-btn-group-fill); }
+.kol-btn-group--icons-sunken > .kol-btn-icon[aria-pressed="true"] { background-color: var(--kol-surface-primary); box-shadow: inset 0 0 0 1px var(--kol-btn-group-line); border-radius: var(--kol-radius-4); color: var(--kol-surface-on-primary); }
+[data-theme-variant="kolbox"] .kol-btn-group--icons { --kol-btn-group-h: var(--kol-ctl); --kol-btn-group-fill: var(--kol-ui-field); --kol-btn-group-line: var(--kol-ui-line); }
 
 /* batch 4 (W31.2, 2026-11-18): kolbox's floating parts, carried class for class: Menu with MenuScroll, Dropdown, Tooltip,
    the panel shell (ModalShell, for PopoverPanel and ModalDialog), the confirm's message, Toast and SwatchGrid. Each on
-   `.kol-kolbox-surface` (kol-components-atoms.css) where it floats. Only what kolbox's own classes set. */
+   `.kol-overlay-surface` (kol-components-atoms.css) where it floats. Only what kolbox's own classes set. */
 
-/* the layer behind a kolbox ModalDialog: the dim, fg-ab-24 */
-.kol-popover-layer--kolbox-dim { background-color: var(--kol-fg-ab-24); }
-
-/* Menu kolbox: the darker list (the ground), radius 12, 8 in, never taller than the window less 16; rows 24, touching,
-   radius 6, Inter 12 / 16 / 500 in the ink, the lit row solid accent with the on-accent ink, a disabled row oq-64; a
-   group's title 11 / 15 in oq-64; the rule between groups oq-24; a row's tag mono 10 / 14 on oq-16 in oq-64 (on the
-   on-accent in the accent when lit); the submenu chevron oq-64 unless lit; MenuScroll on the menu's fill in oq-64 */
-.kol-menu--kolbox { max-height: calc(100vh - var(--kol-spacing-4)); border-radius: var(--kol-radius-12); background-color: var(--kol-surface-primary); }
-.kol-menu-row--kolbox { border-radius: var(--kol-radius-4); font-size: var(--kol-kolbox-text); line-height: var(--kol-kolbox-text-lh); letter-spacing: var(--kol-kolbox-text-ls); font-weight: var(--kol-kolbox-label-weight, 500); color: var(--kol-surface-on-primary); }
-.kol-menu-row--kolbox.is-disabled { color: var(--kol-oq-64); }
-.kol-menu-row--kolbox.is-active { background-color: var(--kol-accent-primary); color: var(--kol-accent-on-primary); }
-.kol-menu-heading--kolbox { font-size: 11px; line-height: 15px; color: var(--kol-oq-64); }
-.kol-menu-rule--kolbox { background-color: var(--kol-kolbox-line); }
-.kol-menu-tag--kolbox { border-radius: var(--kol-radius-4); background-color: var(--kol-kolbox-field); font-family: var(--kol-font-family-mono); font-size: 10px; line-height: 14px; color: var(--kol-oq-64); }
-.kol-menu-tag--kolbox.is-active { background-color: var(--kol-accent-on-primary); color: var(--kol-accent-primary); }
-.kol-menu-sub--kolbox { color: var(--kol-oq-64); }
-.kol-menu-scroll--kolbox { background-color: var(--kol-surface-primary); color: var(--kol-oq-64); }
 
 /* Folio batch B (2026-11-22): Folio's menus, dropdown, split button and dialogs, carried class for class from apps/folio.
    Every rule hangs off the part's `--folio` class, so the other looks cannot move; only what Folio's own classes set.
    The colors are Folio's (`--kol-folio-*`); the shadows and the dim are Folio's literals (no token carries them). */
 
-/* Menu folio: the paper list on the rule, the two-step shadow; rows Folio's meta (11 / 1.21), the surface on hover, a
-   disabled row muted; the ✓ green, the keys muted */
-.kol-menu--folio { border-color: var(--kol-folio-rule); background-color: var(--kol-folio-paper); color: var(--kol-folio-ink); box-shadow: 0 2px 6px -2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.4); }
-.kol-menu-rule--folio { background-color: var(--kol-folio-rule); }
-.kol-menu-row--folio { font-family: var(--kol-font-family-float); font-size: 11px; font-weight: 400; line-height: 1.21; }
-.kol-menu-row--folio:enabled:hover { background-color: var(--kol-folio-surface); }
-.kol-menu-row--folio:disabled { color: var(--kol-folio-muted); }
-.kol-menu-check--folio { color: var(--kol-folio-green); }
-.kol-menu-kbd--folio { color: var(--kol-folio-muted); }
+/* Dropdown's field (`fused={false}`, kolbox's build; plan-2026-11-29-one-set-fold W3): radius 4 in the row's face, the
+   chevron in oq-64; outlined (unset tone) the line, the accent's focus line; `grey` at sm the field fill. Its look is
+   `--kol-dd-field-*`: unset KOL's (the oq-24 line, mono 12 / 16 in fg-88, the oq-08 fill, the ctl-sm and ctl-xs heights),
+   `[data-theme-variant="kolbox"]` kolbox's. */
+.kol-dd-field { border-radius: var(--kol-radius-4); font-family: var(--kol-dd-field-font, var(--kol-font-family-mono)); font-size: var(--kol-dd-field-size, 12px); line-height: var(--kol-dd-field-lh, 16px); letter-spacing: var(--kol-dd-field-ls, normal); font-weight: var(--kol-dd-field-weight, 400); color: var(--kol-dd-field-ink, var(--kol-fg-88)); }
+.kol-dd-field--outlined { border-color: var(--kol-dd-field-line, var(--kol-oq-24)); }
+.kol-dd-field--outlined:focus-visible { border-color: var(--kol-accent-primary); }
+.kol-dd-field:not(.kol-dd-field--outlined):focus-visible { outline-color: var(--kol-accent-primary); }
+.kol-dd-field--filled { background-color: var(--kol-dd-field-fill, var(--kol-oq-08)); }
+.kol-dd-field .kol-dd-field-caret { color: var(--kol-oq-64); }
+/* the caret draws the 6 by 3 chevron on the 1px non-scaling line (KolboxCaretOnePxLine, kol-fxr 2026-11-28) */
+.kol-dd-field-caret *,
+.kol-btn-split--narrow .kol-btn-chevron [stroke-width] { stroke-width: 1px; vector-effect: non-scaling-stroke; }
 
-/* Dropdown folio: the button in the ink, green on hover (the ink while disabled), its ⌄ muted; the list on the paper with
-   the soft shadow, rows Folio's meta, the surface on hover, the current one green */
-.kol-dd--folio { color: var(--kol-folio-ink); }
-.kol-dd--folio:enabled:hover { color: var(--kol-folio-green); }
-.kol-dd-caret--folio { color: var(--kol-folio-muted); }
-.kol-dd-list--folio { border-color: var(--kol-folio-rule); background-color: var(--kol-folio-paper); box-shadow: 0 16px 48px rgb(0 0 0 / 0.14); }
-.kol-dd-option--folio { font-family: var(--kol-font-family-float); font-size: 11px; font-weight: 400; line-height: 1.21; color: var(--kol-folio-ink); }
-.kol-dd-option--folio:hover { background-color: var(--kol-folio-surface); }
-.kol-dd-option--folio.is-current,
-.kol-dd-check--folio { color: var(--kol-folio-green); }
-
-/* ButtonSplit folio: the paper on the rule in the ink, `primary` all green with the paper's ink; the label 12 / 16 / 500 */
-.kol-btn-split--folio .kol-btn-split-box { border-color: var(--kol-folio-rule); background-color: var(--kol-folio-paper); color: var(--kol-folio-ink); }
-.kol-btn-split--folio-primary .kol-btn-split-box { border-color: var(--kol-folio-green); background-color: var(--kol-folio-green); color: var(--kol-folio-paper); }
-.kol-btn-split--folio .kol-btn-split-main { font-size: 12px; font-weight: 500; line-height: 16px; }
-
-/* ModalShell folio: the paper behind the rule. ModalDialog folio: the dim, the two-step shadow, the header's rule, the
-   title 18 / 22 / 600, the × muted on the surface when hovered. The dim is shared by Folio's overlays */
-.kol-modal--folio { border-color: var(--kol-folio-rule); background-color: var(--kol-folio-paper); }
-.kol-modal-dim--folio { background-color: rgb(38 41 34 / 0.32); }
-.kol-modal-dialog--folio { box-shadow: 0 2px 6px -2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.4); }
-.kol-modal-head--folio { border-color: var(--kol-folio-rule); }
-.kol-modal-title--folio { font-size: 18px; font-weight: 600; line-height: 22px; }
-.kol-modal-close--folio { color: var(--kol-folio-muted); }
-.kol-modal-close--folio:hover { background-color: var(--kol-folio-surface); }
-
-/* Dropdown kolbox: radius 4, Inter 12 / 16 / 400 in the ink, the chevron oq-64; outlined (unset tone) the oq-24 line,
-   the accent while open or focused; `grey` at sm the oq-16 field, its focus line the accent */
-.kol-dd--kolbox { border-radius: var(--kol-radius-4); font-size: var(--kol-kolbox-text); line-height: var(--kol-kolbox-text-lh); letter-spacing: var(--kol-kolbox-text-ls); font-weight: var(--kol-kolbox-label-weight, 400); color: var(--kol-surface-on-primary); }
-.kol-dd--kolbox-outlined { border-color: var(--kol-kolbox-line); }
-.kol-dd--kolbox-outlined.is-open { border-color: var(--kol-kolbox-line); } /* (plan-2026-11-23-editor-measured-against-figma W4) */
-.kol-dd--kolbox-outlined:focus-visible { border-color: var(--kol-accent-primary); }
-.kol-dd--kolbox:not(.kol-dd--kolbox-outlined):focus-visible { outline-color: var(--kol-accent-primary); }
-.kol-dd--kolbox-filled { background-color: var(--kol-kolbox-field); }
-.kol-dd--kolbox .kol-dd-caret--kolbox { color: var(--kol-oq-64); }
-
-/* Tooltip kolbox: 28 high, radius 4, the ground, Inter 11 / 15 in the ink */
-.kol-tooltip--kolbox { border-radius: var(--kol-radius-4); background-color: var(--kol-surface-primary); font-size: 11px; line-height: 15px; color: var(--kol-surface-on-primary); }
-
-/* ModalShell kolbox (kolbox's PopoverShell): radius 16, the secondary surface, 240 wide (a ModalDialog 480), never
-   taller than the window less 16 nor wider than it less 32; the title Inter 12 / 17 / 500 in the ink; a confirm's message
-   11 / 15 in oq-64 */
-.kol-modal--kolbox { width: var(--kol-kolbox-popover-w); max-width: calc(100vw - var(--kol-spacing-8)); max-height: calc(100vh - var(--kol-spacing-4)); border-radius: var(--kol-radius-12); background-color: var(--kol-surface-secondary); }
-.kol-modal-title--kolbox { font-size: var(--kol-kolbox-text); line-height: var(--kol-kolbox-text-lh); letter-spacing: var(--kol-kolbox-text-ls); font-weight: var(--kol-kolbox-title-weight, 500); color: var(--kol-surface-on-primary); }
-.kol-modal-body--kolbox { font-size: 11px; line-height: 15px; color: var(--kol-oq-64); }
+/* the kolbox theme's menu and field (W3): the darker list on the ground, radius 12, 8 in, never taller than the window
+   less 16, 160 at least, the dock's floating surface; rows 24 touching, radius 4, the UI text in the ink, the lit row
+   solid accent with the on-accent ink, a disabled row oq-64 at half; a group's title 11 / 15 in oq-64; the rule between
+   groups the kolbox line, 4 above and below; the check in the leading column at 12; the shortcut plain text in oq-64; a
+   tag on the field; the flyout's chevron oq-64 unless lit; a child menu 4 off the panel, level with its top */
+[data-theme-variant="kolbox"] {
+  --kol-menu-bg: var(--kol-surface-primary);
+  --kol-menu-r: var(--kol-radius-12);
+  --kol-menu-pad: 8px;
+  --kol-menu-shadow: 0 1px 3px rgb(0 0 0 / 0.5), 0 3px 8px var(--kol-float-well), inset 0 0 0.5px rgb(255 255 255 / 0.3), inset 0 0.5px 0 rgb(255 255 255 / 0.08);
+  --kol-menu-min-w: 160px;
+  --kol-menu-line: var(--kol-ui-line);
+  --kol-menu-max-h: calc(100vh - var(--kol-spacing-4));
+  --kol-menu-overflow: auto;
+  --kol-menu-gap: 0px;
+  --kol-menu-row-h: 24px;
+  --kol-menu-row-px: 8px;
+  --kol-menu-row-r: var(--kol-radius-4);
+  --kol-menu-row-ink: var(--kol-surface-on-primary);
+  --kol-menu-row-current-ink: var(--kol-surface-on-primary);
+  --kol-menu-row-font: var(--kol-font-family-sans);
+  --kol-menu-row-size: var(--kol-ui-text);
+  --kol-menu-row-lh: var(--kol-ui-text-lh);
+  --kol-menu-row-ls: var(--kol-ui-text-ls);
+  --kol-menu-row-weight: var(--kol-ui-label-weight, 500);
+  --kol-menu-row-hover-bg: transparent;
+  --kol-menu-row-hover-ink: var(--kol-surface-on-primary);
+  --kol-menu-label-pad: 4.5px 8px;
+  --kol-menu-label-case: none;
+  --kol-menu-label-ls: normal;
+  --kol-menu-label-ink: var(--kol-oq-64);
+  --kol-menu-label-font: var(--kol-font-family-sans);
+  --kol-menu-label-size: 11px;
+  --kol-menu-label-lh: 15px;
+  --kol-menu-label-weight: 400;
+  --kol-menu-rule-my: 4px;
+  --kol-menu-rule-ink: var(--kol-ui-line);
+  --kol-menu-icon-ink: currentColor;
+  --kol-menu-check-ink: currentColor;
+  --kol-menu-kbd-h: auto;
+  --kol-menu-kbd-min-w: 0px;
+  --kol-menu-kbd-px: 0px;
+  --kol-menu-kbd-border-w: 0px;
+  --kol-menu-kbd-ink: var(--kol-oq-64);
+  --kol-menu-tag-bg: var(--kol-ui-field);
+  --kol-menu-flyout-gap: 4;
+  --kol-menu-flyout-on-row: 0;
+  --kol-menu-flyout-dy: 0;
+  --kol-menu-flyout-min-w: 160px;
+  --kol-menu-flyout-max-w: none;
+  --kol-dd-field-font: var(--kol-font-family-sans);
+  --kol-dd-field-size: var(--kol-ui-text);
+  --kol-dd-field-lh: var(--kol-ui-text-lh);
+  --kol-dd-field-ls: var(--kol-ui-text-ls);
+  --kol-dd-field-weight: var(--kol-ui-label-weight, 400);
+  --kol-dd-field-ink: var(--kol-surface-on-primary);
+  --kol-dd-field-line: var(--kol-ui-line);
+  --kol-dd-field-fill: var(--kol-ui-field);
+  --kol-dd-field-h: var(--kol-ctl);
+  --kol-dd-field-xs-h: 24px;
+}
+[data-theme-variant="kolbox"] .kol-menu-panel--fused { --kol-menu-gap: var(--kol-spacing-0-5); }
+[data-theme-variant="kolbox"] .kol-menu-panel .kol-menu-row { --kol-menu-row-disabled-opacity: 0.5; }
+[data-theme-variant="kolbox"] .kol-menu-panel .kol-menu-row:disabled { color: var(--kol-oq-64); }
+[data-theme-variant="kolbox"] .kol-menu-panel .kol-menu-row:is([data-active], [aria-expanded="true"]):not(:disabled) { background-color: var(--kol-accent-primary); color: var(--kol-accent-on-primary); }
+[data-theme-variant="kolbox"] .kol-menu-panel .kol-menu-check { order: -1; width: 16px; }
+[data-theme-variant="kolbox"] .kol-menu-panel .kol-menu-check:empty { display: inline-flex; }
+[data-theme-variant="kolbox"] .kol-menu-panel .kol-menu-row:has(> .kol-menu-lead-icon) > .kol-menu-check:empty { display: none; }
+[data-theme-variant="kolbox"] .kol-menu-panel .kol-menu-check svg { width: 12px; height: 12px; }
+[data-theme-variant="kolbox"] .kol-menu-panel :is(.kol-menu-icon, .kol-menu-check) [stroke-width] { stroke-width: 1px; vector-effect: non-scaling-stroke; }
+[data-theme-variant="kolbox"] .kol-menu-panel .kol-menu-row .text-oq-88 { color: inherit; }
+[data-theme-variant="kolbox"] .kol-menu-panel .kol-menu-kbd { font: inherit; letter-spacing: inherit; }
+[data-theme-variant="kolbox"] .kol-menu-panel .kol-menu-row:is([data-active], [aria-expanded="true"]) .kol-menu-kbd { color: inherit; }
+[data-theme-variant="kolbox"] .kol-menu-panel .kol-menu-kbd-glyph { display: none; }
+[data-theme-variant="kolbox"] .kol-menu-panel .kol-menu-kbd-char { display: inline; }
+[data-theme-variant="kolbox"] .kol-menu-panel .kol-menu-row:is([data-active], [aria-expanded="true"]) .kol-menu-tag { background-color: var(--kol-accent-on-primary); color: var(--kol-accent-primary); }
+[data-theme-variant="kolbox"] .kol-menu-panel .kol-menu-chevron { display: inline-flex; width: 12px; height: 12px; align-items: center; justify-content: center; color: var(--kol-oq-64); }
+[data-theme-variant="kolbox"] .kol-menu-panel .kol-menu-chevron svg { width: 8px; height: 8px; }
+[data-theme-variant="kolbox"] .kol-menu-panel .kol-menu-chevron * { stroke-width: 3.75; }
+[data-theme-variant="kolbox"] .kol-menu-panel .kol-menu-row:is([data-active], [aria-expanded="true"]) .kol-menu-chevron { color: inherit; }
+[data-theme-variant="kolbox"] .kol-menu-scroll { background-color: var(--kol-surface-primary); }
 
 /* Toast: radius 12, the secondary surface; the message Inter 11 / 15 / 500 in the ink */
 .kol-toast { border-radius: var(--kol-radius-12); background-color: var(--kol-surface-secondary); }
@@ -2856,125 +3074,163 @@ article[role="button"]:focus-visible {
 .kol-swatch-grid-cell { border-radius: var(--kol-radius-2); --tw-ring-color: var(--kol-oq-24); }
 .kol-swatch-grid-cell.is-current { --tw-ring-color: var(--kol-accent-primary); --tw-ring-offset-color: var(--kol-surface-secondary); }
 
-/* AccountMenu kolbox (kolbox's AccountChip): the Avatar on oq-16, the chevron oq-64, the accent's focus line */
-.kol-account-chip--kolbox:focus-visible { outline-color: var(--kol-accent-primary); }
+/* ColorSwatch, one swatch, its look the theme's (plan-2026-11-29-one-set-fold W2 run 3; `.kol-color-swatch--folio` and the
+   kolbox branch on `.kol-swatch-grid-cell` are in _tmp/2026-11-29-one-set-fold/). Neutral names, read with the default as
+   the fallback: --kol-swatch-r (the radius when the caller names none), -frame (the ring inside a framed chip), -sel-border
+   and -sel-ring (the selected chip). kolbox: SwatchGrid's cell, radius 2, the oq-24 ring inside, selected the 2px accent
+   ring 1 off the secondary surface. A `radius` prop and the `halo` variant's own ring still win. */
+.kol-color-swatch { border-radius: var(--kol-swatch-r, var(--kol-radius-4)); }
+.kol-color-swatch.is-framed { box-shadow: var(--kol-swatch-frame, none); }
+.kol-color-swatch.is-selected {
+  border: var(--kol-swatch-sel-border, 2px solid color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 64%, transparent));
+  box-shadow: var(--kol-swatch-sel-ring, none);
+}
+[data-theme-variant="kolbox"] .kol-color-swatch {
+  --kol-swatch-r: var(--kol-radius-2); --kol-swatch-frame: inset 0 0 0 1px var(--kol-oq-24);
+  --kol-swatch-sel-border: 0 none; --kol-swatch-sel-ring: 0 0 0 1px var(--kol-surface-secondary), 0 0 0 3px var(--kol-accent-primary);
+}
+
+/* AccountMenu compact (kolbox's AccountChip, a plain prop since W3 run 2): the Avatar on the chip's fill
+   (`--kol-account-chip-fill`; unset none, kolbox the field), the chevron oq-64, the accent's focus line */
+.kol-account-chip:focus-visible { outline-color: var(--kol-accent-primary); }
 /* important: the Avatar's own ground is a utility (`bg-surface-secondary`), a later layer; kolbox's was `bg-field!` too */
-.kol-account-chip--kolbox > .kol-avatar { background-color: var(--kol-kolbox-field) !important; }
-.kol-account-chip--kolbox .kol-account-chip-caret { color: var(--kol-oq-64); }
+.kol-account-chip > .kol-avatar { background-color: var(--kol-account-chip-fill) !important; }
+.kol-account-chip .kol-account-chip-caret { color: var(--kol-oq-64); }
+[data-theme-variant="kolbox"] .kol-account-chip { --kol-account-chip-fill: var(--kol-ui-field); }
 
 /* batch 5 (W31.2, 2026-11-18): kolbox's rail rows and headers, the fill row, the file card and the title row, carried
    class for class. Only what kolbox's own classes set. */
 
-/* RailHeader kolbox: md the plain header (title the UI text, 11 / 16), sm the document header (13 / 22, Figma's file name), both in the
+/* RailHeader docked (kolbox's, a plain boolean since W4 run 1): md the plain header (title the UI text, 11 / 16), sm the document header (13 / 22, Figma's file name), both in the
    ink; the meta line at the right mono 10 / 14 in the muted ink */
-.kol-rail-header--kolbox .kol-rail-header-title--md { font-size: var(--kol-kolbox-text); line-height: var(--kol-kolbox-text-lh); letter-spacing: var(--kol-kolbox-text-ls); font-weight: var(--kol-kolbox-title-weight, 500); color: var(--kol-surface-on-primary); }
-.kol-rail-header--kolbox .kol-rail-header-title--sm { font-size: 13px; line-height: 22px; letter-spacing: -0.0025em; font-weight: var(--kol-kolbox-title-weight, 500); color: var(--kol-surface-on-primary); }
-.kol-rail-header--kolbox .kol-rail-header-sub { margin-top: 5px; margin-left: -4px; padding: 0 4px; font-size: var(--kol-kolbox-text); line-height: var(--kol-kolbox-text-lh); letter-spacing: var(--kol-kolbox-text-ls); font-weight: var(--kol-kolbox-label-weight, 400); color: var(--kol-oq-64); }
-.kol-rail-header--kolbox .kol-rail-header-meta { font-family: var(--kol-font-family-mono); font-size: 10px; line-height: 14px; color: var(--kol-oq-64); }
+.kol-rail-header--docked .kol-rail-header-title--md { font-size: var(--kol-rail-text, 11px); line-height: var(--kol-rail-text-lh, 16px); letter-spacing: var(--kol-rail-text-ls, 0.005em); font-weight: var(--kol-rail-title-weight, 500); color: var(--kol-surface-on-primary); }
+.kol-rail-header--docked .kol-rail-header-title--sm { font-size: 13px; line-height: 22px; letter-spacing: -0.0025em; font-weight: var(--kol-rail-title-weight, 500); color: var(--kol-surface-on-primary); }
+.kol-rail-header--docked .kol-rail-header-sub { margin-top: 5px; margin-left: -4px; padding: 0 4px; font-size: var(--kol-rail-text, 11px); line-height: var(--kol-rail-text-lh, 16px); letter-spacing: var(--kol-rail-text-ls, 0.005em); font-weight: var(--kol-rail-label-weight, 400); color: var(--kol-oq-64); }
+.kol-rail-header--docked .kol-rail-header-meta { font-family: var(--kol-font-family-mono); font-size: 10px; line-height: 14px; color: var(--kol-oq-64); }
+/* its theme values (plan-2026-11-29-one-set-fold W4 run 1): the UI text and the two weights, at their defaults above, the
+   kolbox theme its own */
+[data-theme-variant="kolbox"] .kol-rail-header--docked { --kol-rail-text: var(--kol-ui-text); --kol-rail-text-lh: var(--kol-ui-text-lh); --kol-rail-text-ls: var(--kol-ui-text-ls); --kol-rail-title-weight: var(--kol-ui-title-weight, 500); --kol-rail-label-weight: var(--kol-ui-label-weight, 400); }
 
-/* TreeRow kolbox (kolbox's ListRow): radius 4, the accent's focus line. Type by size: xs (and any tree row) 11 / 16
-   regular, sm 11 / 16, md 11 / 16 regular (the UI text tokens), lg 16 / 22 medium. xs and sm: the ink, hover the field fill, active the
-   field fill and the accent ink with the 2 by 14 accent bar; md the ink, hover and active the field fill; lg the muted
-   ink, hover and active the field fill and the ink */
-.kol-tree-row--kolbox { border-radius: var(--kol-radius-4); color: var(--kol-surface-on-primary); }
-.kol-tree-row--kolbox:focus-visible { outline-color: var(--kol-accent-primary); }
-.kol-tree-row--kolbox.kol-tree-row--type-xs { font-size: var(--kol-kolbox-text); line-height: var(--kol-kolbox-text-lh); letter-spacing: var(--kol-kolbox-text-ls); font-weight: var(--kol-kolbox-row-weight, 400); }
-.kol-tree-row--kolbox.kol-tree-row--type-sm,
-.kol-tree-row--kolbox.kol-tree-row--type-md { font-size: var(--kol-kolbox-text); line-height: var(--kol-kolbox-text-lh); letter-spacing: var(--kol-kolbox-text-ls); }
-.kol-tree-row--kolbox.kol-tree-row--type-sm,
-.kol-tree-row--kolbox.kol-tree-row--type-md { font-weight: var(--kol-kolbox-row-weight, 400); }
+/* TreeRow list (kolbox's ListRow, `list` since plan-2026-11-29-one-set-fold W5, was `.kol-tree-row--kolbox`): radius 4,
+   the accent's focus line. Type by size: xs (and any tree row) 11 / 16 regular, sm 11 / 16, md 11 / 16 regular (the UI
+   text, `--kol-tree-row-text` / `-lh` / `-ls`), lg 16 / 22 medium. xs and sm: the ink, hover the field fill, active the
+   field fill; md the ink, hover and active the field fill; lg the muted ink, hover and active the field fill and the ink.
+   The field fill is `--kol-tree-row-field` (unset: none), the weights `--kol-tree-row-weight`, `-title-weight` and
+   `-label-weight`; the kolbox theme sets them, below */
+.kol-tree-row--list { border-radius: var(--kol-radius-4); color: var(--kol-surface-on-primary); }
+.kol-tree-row--list:focus-visible { outline-color: var(--kol-accent-primary); }
+.kol-tree-row--list.kol-tree-row--type-xs { font-size: var(--kol-tree-row-text, 11px); line-height: var(--kol-tree-row-text-lh, 16px); letter-spacing: var(--kol-tree-row-text-ls, 0.005em); font-weight: var(--kol-tree-row-weight, 400); }
+.kol-tree-row--list.kol-tree-row--type-sm,
+.kol-tree-row--list.kol-tree-row--type-md { font-size: var(--kol-tree-row-text, 11px); line-height: var(--kol-tree-row-text-lh, 16px); letter-spacing: var(--kol-tree-row-text-ls, 0.005em); }
+.kol-tree-row--list.kol-tree-row--type-sm,
+.kol-tree-row--list.kol-tree-row--type-md { font-weight: var(--kol-tree-row-weight, 400); }
 /* the selected row reads in the heading weight, as Figma's selected page (W2) */
-.kol-tree-row--kolbox-xs.is-active { font-weight: var(--kol-kolbox-title-weight, 500); }
-.kol-tree-row--kolbox.kol-tree-row--type-lg { font-size: 16px; line-height: 22px; font-weight: var(--kol-kolbox-label-weight, 500); }
-.kol-tree-row--kolbox-xs:enabled:hover,
-.kol-tree-row--kolbox-sm:enabled:hover,
-.kol-tree-row--kolbox-md:hover,
-.kol-tree-row--kolbox-lg:hover,
-.kol-tree-row--kolbox.is-active { background-color: var(--kol-kolbox-field); }
+.kol-tree-row--list-xs.is-active { font-weight: var(--kol-tree-row-title-weight, 500); }
+.kol-tree-row--list.kol-tree-row--type-lg { font-size: 16px; line-height: 22px; font-weight: var(--kol-tree-row-label-weight, 500); }
+.kol-tree-row--list-xs:enabled:hover,
+.kol-tree-row--list-sm:enabled:hover,
+.kol-tree-row--list-md:hover,
+.kol-tree-row--list-lg:hover,
+.kol-tree-row--list.is-active { background-color: var(--kol-tree-row-field); }
 /* the selected row is the field wash and the plain ink, no accent and no bar: Figma's selected row
    (plan-2026-11-23-editor-measured-against-figma W4, decided for his review; was the accent ink and a 2 by 14 accent bar) */
-.kol-tree-row--kolbox-xs.is-active::before,
-.kol-tree-row--kolbox-sm.is-active::before { background-color: transparent; }
-.kol-tree-row--kolbox-lg:not(.is-active) { color: var(--kol-oq-64); }
-.kol-tree-row--kolbox-lg:hover { color: var(--kol-surface-on-primary); }
-/* Folio on kolbox (2026-11-22): a link row takes the xs hover (an anchor is never :enabled); a count the meta role in
-   the muted ink */
-a.kol-tree-row--kolbox-xs:hover { background-color: var(--kol-kolbox-field); }
-.kol-tree-row-count--kolbox { font-family: var(--kol-font-family-mono); font-size: 10px; line-height: 14px; color: var(--kol-oq-64); }
-.kol-tree-row--kolbox .kol-tree-row-icon--muted { color: var(--kol-oq-64); }
+.kol-tree-row--list-xs.is-active::before,
+.kol-tree-row--list-sm.is-active::before { background-color: transparent; }
+.kol-tree-row--list-lg:not(.is-active) { color: var(--kol-oq-64); }
+.kol-tree-row--list-lg:hover { color: var(--kol-surface-on-primary); }
+/* a link row takes the xs hover (an anchor is never :enabled); a count the meta role in the muted ink */
+a.kol-tree-row--list-xs:hover { background-color: var(--kol-tree-row-field); }
+.kol-tree-row-count--list { font-family: var(--kol-font-family-mono); font-size: 10px; line-height: 14px; color: var(--kol-oq-64); }
+.kol-tree-row--list .kol-tree-row-icon--muted { color: var(--kol-oq-64); }
 /* the tree's type glyph (a layer's kind) at oq-48, the ladder's nearest opaque step to Figma's 40% (plan-2026-11-23-editor-
    measured-against-figma W7); the selected row's in the ink */
-.kol-tree-row--kolbox:not(.is-active) .kol-tree-row-type { color: var(--kol-oq-48); }
-.kol-tree-row--kolbox .kol-tree-row-toggle { border-radius: var(--kol-radius-4); }
-.kol-tree-row--kolbox .kol-tree-row-toggle:hover { color: var(--kol-surface-on-primary); }
+.kol-tree-row--list:not(.is-active) .kol-tree-row-type { color: var(--kol-oq-48); }
+.kol-tree-row--list .kol-tree-row-toggle { border-radius: var(--kol-radius-4); }
+.kol-tree-row--list .kol-tree-row-toggle:hover { color: var(--kol-surface-on-primary); }
+/* its theme values (W5): the UI text, the weights and the field fill, the kolbox theme's own */
+[data-theme-variant="kolbox"] .kol-tree-row--list { --kol-tree-row-text: var(--kol-ui-text); --kol-tree-row-text-lh: var(--kol-ui-text-lh); --kol-tree-row-text-ls: var(--kol-ui-text-ls); --kol-tree-row-weight: var(--kol-ui-row-weight, 400); --kol-tree-row-title-weight: var(--kol-ui-title-weight, 500); --kol-tree-row-label-weight: var(--kol-ui-label-weight, 500); --kol-tree-row-field: var(--kol-ui-field); }
 
-/* TreeRow folio (Folio's library tree rows, batch D 2026-11-22): the type 11 / 400 (`kol-folio-meta`). A shelf takes the
-   ink it sits in and the surface on hover, its count muted; a document the muted ink, on hover the surface and the ink,
-   `is-active` the mint and the green */
-.kol-tree-row--folio { font-family: var(--kol-font-family-float); font-size: 11px; font-weight: 400; line-height: 1.21; }
-.kol-tree-row--folio .kol-tree-row-count,
-.kol-tree-row--folio:not(.kol-tree-row--folio-shelf) { color: var(--kol-folio-muted); }
-@media (hover: hover) {
-  .kol-tree-row--folio:not(.is-active):hover { background-color: var(--kol-folio-surface); }
-  .kol-tree-row--folio:not(.kol-tree-row--folio-shelf):not(.is-active):hover { color: var(--kol-folio-ink); }
-}
-.kol-tree-row--folio.is-active { background-color: var(--kol-folio-mint); color: var(--kol-folio-green); }
-
-/* ColorInputRow kolbox (kolbox's FillRow): one joined field, oq-16, radius 4; the accent line while focused or while its
-   color overlay is open; the hex Inter 11 / 15 in capitals, the opacity mono 11 / 15 and its % muted; between them a
-   1 by 22 gap in the rail's ground, as Figma's (W16.5: its divider is the ground showing through, not a light line) */
-.kol-color-row--kolbox .kol-color-row-field { border-radius: var(--kol-radius-4); background-color: var(--kol-kolbox-field); }
+/* ColorInputRow joined (kolbox's FillRow; `joined` for everyone since plan-2026-11-29-one-set-fold W2 run 3, was
+   `.kol-color-row--kolbox`): one joined field, radius 4, its fill the theme's (`--kol-color-row-bg`; unset the default
+   field's ground, kolbox its field wash); no accent line while focused or while its color overlay is open; the hex
+   Inter 11 / 15 in capitals, the opacity mono 11 / 15 and its % muted; between them a 1 by 22 gap in the rail's ground,
+   as Figma's (W16.5: its divider is the ground showing through, not a light line) */
+.kol-color-row--joined .kol-color-row-field { border-radius: var(--kol-radius-4); background-color: var(--kol-color-row-bg, var(--kol-tone-bg, var(--kol-surface-secondary))); }
+[data-theme-variant="kolbox"] .kol-color-row--joined { --kol-color-row-bg: var(--kol-ui-field); }
 /* a hidden paint (its eye is off): the opacity value drops to the muted ink, the color stays (his reference 2026-11-19) */
-.kol-color-row--kolbox.is-hidden .kol-color-row-opacity { color: var(--kol-oq-48); }
+.kol-color-row--joined.is-hidden .kol-color-row-opacity { color: var(--kol-oq-48); }
 /* no accent line on the field while its picker is open or a value is being typed (his ruling 2026-11-19: "remove this
    accent focus its stupid"); a keyboard user still gets the focus line on the swatch itself, below */
-.kol-color-row--kolbox .kol-color-row-field:focus-within,
-.kol-color-row--kolbox .kol-color-row-field.is-lit { outline: none; }
-.kol-color-row--kolbox .kol-color-row-swatch { border-radius: var(--kol-radius-2); } /* 14 square, radius 2: his frame 2386:62548 */
-.kol-color-row--kolbox .kol-color-row-swatch:focus-visible { outline-color: var(--kol-accent-primary); }
-.kol-color-row--kolbox .kol-color-row-hex { font-size: 11px; line-height: 15px; color: var(--kol-surface-on-primary); }
-.kol-color-row--kolbox .kol-color-row-rule { background-color: var(--kol-surface-secondary); }
-.kol-color-row--kolbox .kol-color-row-opacity { font-family: var(--kol-font-family-mono); font-size: 11px; line-height: 15px; color: var(--kol-surface-on-primary); }
-.kol-color-row--kolbox .kol-color-row-unit { font-size: 11px; line-height: 15px; color: var(--kol-oq-64); }
+.kol-color-row--joined .kol-color-row-field:focus-within,
+.kol-color-row--joined .kol-color-row-field.is-lit { outline: none; }
+.kol-color-row--joined .kol-color-row-swatch { border-radius: var(--kol-radius-2); } /* 14 square, radius 2: his frame 2386:62548 */
+.kol-color-row--joined .kol-color-row-swatch:focus-visible { outline-color: var(--kol-accent-primary); }
+.kol-color-row--joined .kol-color-row-hex { font-size: 11px; line-height: 15px; color: var(--kol-surface-on-primary); }
+.kol-color-row--joined .kol-color-row-rule { background-color: var(--kol-surface-secondary); }
+.kol-color-row--joined .kol-color-row-opacity { font-family: var(--kol-font-family-mono); font-size: 11px; line-height: 15px; color: var(--kol-surface-on-primary); }
+.kol-color-row--joined .kol-color-row-unit { font-size: 11px; line-height: 15px; color: var(--kol-oq-64); }
 
-/* ContentCard kolbox (kolbox's FileCard): radius 13 (Figma's file card, measured: plan-2026-11-23 W6), the line, the
-   panel fill, the accent line on keyboard focus; the cover oq-08; the mark and the cover's buttons on the panel; the
-   foot's name Inter 11 / 16 at 550 in the ink, its meta muted Inter 11 / 16 at 450 (both Figma's, tracked 0.005em) */
-.kol-content-card--kolbox { border-radius: var(--kol-radius-13); border-color: var(--kol-kolbox-line); background-color: var(--kol-surface-secondary); }
-.kol-content-card--kolbox:focus-visible { border-color: var(--kol-accent-primary); }
-.kol-content-card--kolbox .kol-content-card-cover { background-color: var(--kol-kolbox-canvas); }
-.kol-content-card--kolbox .kol-content-card-on-panel { background-color: var(--kol-surface-secondary); }
-.kol-content-card--kolbox .kol-content-card-mark { border-radius: var(--kol-radius-4); color: var(--kol-oq-64); }
-.kol-content-card--kolbox .kol-content-card-foot { border-color: var(--kol-kolbox-line); }
-.kol-content-card--kolbox .kol-content-card-icon { color: var(--kol-oq-64); }
-.kol-content-card--kolbox .kol-content-card-name { font-size: 11px; line-height: 16px; font-weight: 550; letter-spacing: 0.005em; color: var(--kol-surface-on-primary); }
-.kol-content-card--kolbox .kol-content-card-meta { font-size: 11px; line-height: 16px; font-weight: 450; letter-spacing: 0.005em; color: var(--kol-oq-64); }
-.kol-content-card--kolbox .kol-content-card-edited { font-size: 11px; line-height: 16px; font-weight: 450; letter-spacing: 0.005em; color: var(--kol-oq-64); }
+/* ContentCard record (kolbox's FileCard, the card a `file` draws since plan-2026-11-29-one-set-fold W5, was
+   `.kol-content-card--kolbox`): radius 13 (Figma's file card, measured: plan-2026-11-23 W6), the line (`--kol-card-line`),
+   the panel fill, the accent line on keyboard focus; the cover `--kol-card-cover`; the mark and the cover's buttons on
+   the panel; the foot's name Inter 11 / 16 at 550 in the ink, its meta muted Inter 11 / 16 at 450 (both Figma's, tracked
+   0.005em). The line and the cover are unset here (the border's own ink, no cover fill), the kolbox theme's below */
+.kol-content-card--record { border-radius: var(--kol-radius-13); border-color: var(--kol-card-line); background-color: var(--kol-surface-secondary); }
+.kol-content-card--record:focus-visible { border-color: var(--kol-accent-primary); }
+.kol-content-card--record .kol-content-card-cover { background-color: var(--kol-card-cover); }
+.kol-content-card--record .kol-content-card-on-panel { background-color: var(--kol-surface-secondary); }
+.kol-content-card--record .kol-content-card-mark { border-radius: var(--kol-radius-4); color: var(--kol-oq-64); }
+.kol-content-card--record .kol-content-card-foot { border-color: var(--kol-card-line); }
+.kol-content-card--record .kol-content-card-icon { color: var(--kol-oq-64); }
+.kol-content-card--record .kol-content-card-name { font-size: 11px; line-height: 16px; font-weight: 550; letter-spacing: 0.005em; color: var(--kol-surface-on-primary); }
+.kol-content-card--record .kol-content-card-meta { font-size: 11px; line-height: 16px; font-weight: 450; letter-spacing: 0.005em; color: var(--kol-oq-64); }
+.kol-content-card--record .kol-content-card-edited { font-size: 11px; line-height: 16px; font-weight: 450; letter-spacing: 0.005em; color: var(--kol-oq-64); }
+[data-theme-variant="kolbox"] .kol-content-card--record { --kol-card-line: var(--kol-ui-line); --kol-card-cover: var(--kol-ui-canvas); }
 
-/* SectionText kolbox (kolbox's BrowserTitleRow): the folder glyph muted, the title 24 / 32 at the heading weight, tracked
-   -0.017em, 4 in, as Figma's folder title (measured W7; was 22 / 28 regular, flush) */
-.kol-section-text--kolbox .kol-section-text-glyph { color: var(--kol-oq-64); }
-.kol-section-text--kolbox .kol-section-text-title { padding-inline: 4px; font-size: 24px; line-height: 32px; letter-spacing: -0.017em; font-weight: var(--kol-kolbox-title-weight, 500); color: var(--kol-surface-on-primary); }
+/* SectionText page header (kolbox's BrowserTitleRow, `pageHeader` since W5, was `.kol-section-text--kolbox`): the folder
+   glyph muted, the title 24 / 32 at the heading weight (`--kol-section-text-title-weight`), tracked -0.017em, 4 in, as
+   Figma's folder title (measured W7; was 22 / 28 regular, flush) */
+.kol-section-text--page-header .kol-section-text-glyph { color: var(--kol-oq-64); }
+.kol-section-text--page-header .kol-section-text-title { padding-inline: 4px; font-size: 24px; line-height: 32px; letter-spacing: -0.017em; font-weight: var(--kol-section-text-title-weight, 500); color: var(--kol-surface-on-primary); }
+[data-theme-variant="kolbox"] .kol-section-text--page-header { --kol-section-text-title-weight: var(--kol-ui-title-weight, 500); }
 
-/* SectionText folio (Folio's page titles and section heads, Folio batch E): the eyebrow, body and meta in Folio's muted
-   ink; the headline keeps the ink it inherits */
-.kol-section-text--folio .kol-section-text-muted { color: var(--kol-folio-muted); }
+/* CodeBlock header (Folio's fenced code, `header` since W5, was `.kol-codeblock--folio`): a hairline frame
+   (`--kol-codeblock-rule`) on its code ground (`--kol-codeblock-bg`, the ink at 4% on the paper); the language in mono
+   11 / 500 capitals, muted (`--kol-codeblock-muted`); Copy muted, `--kol-codeblock-hover` and `--kol-codeblock-ink`
+   under the pointer. The defaults are Folio's colors, which every theme carries (kol-color.css) */
+.kol-codeblock--header { border-color: var(--kol-codeblock-rule, var(--kol-reader-rule)); background-color: var(--kol-codeblock-bg, color-mix(in oklab, var(--kol-reader-ink) 4%, var(--kol-reader-paper))); }
+.kol-codeblock--header .kol-codeblock-head { border-color: var(--kol-codeblock-rule, var(--kol-reader-rule)); }
+.kol-codeblock--header .kol-codeblock-language { font-family: var(--kol-font-family-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.72px; color: var(--kol-codeblock-muted, var(--kol-reader-muted)); }
+.kol-codeblock--header .kol-codeblock-action { color: var(--kol-codeblock-muted, var(--kol-reader-muted)); }
+.kol-codeblock--header .kol-codeblock-action:hover { background-color: var(--kol-codeblock-hover, var(--kol-reader-surface)); color: var(--kol-codeblock-ink, var(--kol-reader-ink)); }
 
-/* ContentCard folio (Folio's cover card, Folio batch E): the two lines under the title in Folio's muted ink */
-.kol-content-card--folio .kol-content-card-muted { color: var(--kol-folio-muted); }
-
-/* CodeBlock folio (Folio's fenced code, Folio batch E): Folio's hairline frame on its code ground (the ink at 4% on the
-   paper); the language in mono 11 / 500 capitals, muted; Copy muted, the surface and the ink under the pointer */
-.kol-codeblock--folio { border-color: var(--kol-folio-rule); background-color: color-mix(in oklab, var(--kol-folio-ink) 4%, var(--kol-folio-paper)); }
-.kol-codeblock--folio .kol-codeblock-head { border-color: var(--kol-folio-rule); }
-.kol-codeblock--folio .kol-codeblock-language { font-family: var(--kol-font-family-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.72px; color: var(--kol-folio-muted); }
-.kol-codeblock--folio .kol-codeblock-action { color: var(--kol-folio-muted); }
-.kol-codeblock--folio .kol-codeblock-action:hover { background-color: var(--kol-folio-surface); color: var(--kol-folio-ink); }
-
-/* ParamBindDot kolbox (kolbox's BindDot): a 6 dot, hollow on the muted ring, filled in the accent once bound */
-.kol-bind-dot--kolbox:focus-visible { outline-color: var(--kol-accent-primary); }
-.kol-bind-dot--kolbox .kol-bind-dot-mark { box-shadow: 0 0 0 1px var(--kol-oq-64); }
-.kol-bind-dot--kolbox .kol-bind-dot-mark.is-bound { box-shadow: none; background-color: var(--kol-accent-primary); }
+/* ParamBindDot, one dot, its look the theme's (plan-2026-11-29-one-set-fold W2 run 4; `.kol-bind-dot--kolbox` is in
+   _tmp/2026-11-29-one-set-fold/). The rung sets the box and the dot (xs 16 by 22 and 6, sm 20 by 26 and 7, md 24 by 32 and
+   8); neutral names over it, read with the rung as the fallback: --kol-bind-w, -h, -r (the hit box), -dot, -dot-bound,
+   -ring-w, -ring, -ring-hover (the dot), -focus (the focus line). kolbox (kolbox's BindDot): a round 16 box at every
+   rung, the dot 8 on a 1px oq-64 ring (the 6 hole kolbox drew), bound a 6 disc in the accent, the accent focus line. */
+.kol-param-bind-dot[data-size="xs"] { --kol-bind-rung-w: 16px; --kol-bind-rung-h: 22px; --kol-bind-rung-dot: 6px; }
+.kol-param-bind-dot[data-size="sm"] { --kol-bind-rung-w: 20px; --kol-bind-rung-h: 26px; --kol-bind-rung-dot: 7px; }
+.kol-param-bind-dot[data-size="md"] { --kol-bind-rung-w: 24px; --kol-bind-rung-h: 32px; --kol-bind-rung-dot: 8px; }
+.kol-param-bind-dot {
+  width: var(--kol-bind-w, var(--kol-bind-rung-w)); height: var(--kol-bind-h, var(--kol-bind-rung-h));
+  border-radius: var(--kol-bind-r, var(--kol-radius-2));
+}
+.kol-param-bind-dot:focus-visible { outline: 1px solid var(--kol-bind-focus, var(--kol-focus-ring-quiet)); }
+.kol-param-bind-dot .kol-bind-dot-mark {
+  width: var(--kol-bind-dot, var(--kol-bind-rung-dot)); height: var(--kol-bind-dot, var(--kol-bind-rung-dot));
+  border-width: var(--kol-bind-ring-w, 1.5px); border-color: var(--kol-bind-ring, var(--kol-oq-48)); background-color: transparent;
+}
+.kol-param-bind-dot:is(:hover, .is-open) .kol-bind-dot-mark:not(.is-bound) { border-color: var(--kol-bind-ring-hover, var(--kol-oq-80)); }
+.kol-param-bind-dot .kol-bind-dot-mark.is-bound {
+  width: var(--kol-bind-dot-bound, var(--kol-bind-dot, var(--kol-bind-rung-dot))); height: var(--kol-bind-dot-bound, var(--kol-bind-dot, var(--kol-bind-rung-dot)));
+  border-color: var(--kol-accent-primary); background-color: var(--kol-accent-primary);
+}
+[data-theme-variant="kolbox"] .kol-param-bind-dot {
+  --kol-bind-w: 16px; --kol-bind-h: 16px; --kol-bind-r: 9999px;
+  --kol-bind-dot: 8px; --kol-bind-dot-bound: 6px; --kol-bind-ring-w: 1px; --kol-bind-ring: var(--kol-oq-64); --kol-bind-ring-hover: var(--kol-oq-64);
+  --kol-bind-focus: var(--kol-accent-primary);
+}
 
 /* =============================================================================
  * FOLIO, batch C (Folio batch C, 2026-11-22). `variant="folio"`, Folio's settings rows and color parts carried class for
@@ -2982,49 +3238,25 @@ a.kol-tree-row--kolbox-xs:hover { background-color: var(--kol-kolbox-field); }
  * classes set, nothing Folio inherits (the family is the frame's).
  * ============================================================================= */
 
-/* LabeledControl folio (Folio's Setting): stacked, Folio's label (10 semibold, tracked, capitals); horizontal, 12 / 16
-   medium; both in the muted ink */
-.kol-labeled-control--folio > .kol-labeled-control-title { font-family: var(--kol-font-family-float); font-size: 10px; font-weight: 600; line-height: 1.21; letter-spacing: 1.1px; text-transform: uppercase; color: var(--kol-folio-muted); }
-.kol-labeled-control--folio > .kol-labeled-control-label { font-size: 12px; font-weight: 500; line-height: 16px; color: var(--kol-folio-muted); }
 
-/* FieldPair folio (Folio's SettingPair): each field on paper in the hairline, green while it has focus; the value mono
-   12 / 16 in the ink, the prefix muted */
-.kol-field-pair--folio .kol-field-pair-field { font-family: var(--kol-font-family-mono); font-size: 12px; line-height: 16px; border-color: var(--kol-folio-rule); background-color: var(--kol-folio-paper); color: var(--kol-folio-ink); }
-.kol-field-pair--folio .kol-field-pair-field:focus-within { border-color: var(--kol-folio-green); }
-.kol-field-pair--folio .kol-field-pair-prefix { color: var(--kol-folio-muted); }
-
-/* ColorSwatch folio (Folio's Swatch): the hairline when framed, the ink's outline when selected */
-.kol-color-swatch--folio { border-color: var(--kol-folio-rule); }
-.kol-color-swatch--folio.is-selected { outline-color: var(--kol-folio-ink); }
-
-/* ColorInputRow folio (Folio's SwatchRow): the label 12 / 16 medium, the hex mono 12 / 16 muted */
-.kol-color-row--folio > .kol-color-row-label { font-size: 12px; font-weight: 500; line-height: 16px; }
-.kol-color-row--folio > .kol-color-row-value { font-family: var(--kol-font-family-mono); font-size: 12px; line-height: 16px; color: var(--kol-folio-muted); }
+/* ColorInputRow readonly (Folio's SwatchRow; `variant="readonly"` since plan-2026-11-29-one-set-fold W2 run 3, was
+   `.kol-color-row--folio`): the label 12 / 16 medium, the hex mono 12 / 16 in oq-64 */
+.kol-color-row--readonly > .kol-color-row-label { font-size: 12px; font-weight: 500; line-height: 16px; }
+.kol-color-row--readonly > .kol-color-row-value { font-family: var(--kol-font-family-mono); font-size: 12px; line-height: 16px; color: var(--kol-oq-64); }
 
 /* FOLIO batch A (Folio migration, 2026-11-22): `variant="folio"` on ButtonGroup joined (Folio's Seg), Slider,
    QuantityInput (Folio's Stepper) and Tooltip, carried class for class from apps/folio (Chrome.jsx, EditorChrome.jsx).
    Colors are Folio's own (`--kol-folio-*`); the family a part inherits from Folio's frame is not set here. */
 
-/* ButtonGroup joined folio (Folio's Seg): the rule line round the cells, each 12 / 16 / 500; muted, the ink on hover, the
-   picked one the accent's soft ground and strong ink */
-.kol-btn-group--folio { border-color: var(--kol-folio-rule); }
-.kol-btn-group--folio .kol-btn-group-cell { font-size: 12px; font-weight: 500; line-height: 16px; color: var(--kol-folio-muted); }
-@media (hover: hover) { .kol-btn-group--folio .kol-btn-group-cell:not([aria-pressed="true"]):hover { color: var(--kol-folio-ink); } }
-.kol-btn-group--folio .kol-btn-group-cell[aria-pressed="true"] { background-color: var(--kol-folio-mint); color: var(--kol-folio-green); }
 
-/* Slider folio: the 2px track in the rule, the run in the accent to `--run`, a 12 accent thumb; the value JetBrains Mono
-   12 / 16 */
-.kol-slider--folio .kol-slider-input::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, var(--kol-folio-green) var(--run), var(--kol-folio-rule) var(--run)); }
-.kol-slider--folio .kol-slider-input::-webkit-slider-thumb { margin-top: -5px; width: 12px; height: 12px; appearance: none; border-radius: 9999px; background-color: var(--kol-folio-green); }
-.kol-slider--folio .kol-slider-input::-moz-range-track { height: 2px; background-color: var(--kol-folio-rule); }
-.kol-slider--folio .kol-slider-input::-moz-range-progress { height: 2px; background-color: var(--kol-folio-green); }
-.kol-slider--folio .kol-slider-input::-moz-range-thumb { width: 12px; height: 12px; border-radius: 9999px; border: 0; background-color: var(--kol-folio-green); }
-.kol-slider--folio .kol-slider-value { font-family: var(--kol-font-family-mono); font-size: 12px; line-height: 16px; }
 
-/* QuantityInput folio (Folio's Stepper): the squares on the rule line, their glyphs 12 / 16 / 500; the value JetBrains
-   Mono 12 / 16 */
-.kol-quantity-input--folio .kol-quantity-input-step { border-color: var(--kol-folio-rule); font-size: 12px; font-weight: 500; line-height: 16px; }
-.kol-quantity-input--folio .kol-quantity-input-value { font-family: var(--kol-font-family-mono); font-size: 12px; line-height: 16px; }
-
-/* Tooltip folio: the rule line on the paper, the ink at 11 / 15 */
-.kol-tooltip--folio { border-color: var(--kol-folio-rule); background-color: var(--kol-folio-paper); color: var(--kol-folio-ink); font-size: 11px; line-height: 15px; }
+/* retirement aliases BEGIN (plan-2026-11-29-one-set-fold W6, 2026-11-29; drop after 2026-12-29, one row each on
+   docs/operations/01-release/04-retirements.md): CodeBlock `header` reads the reader's old names first, so a host that
+   still sets `--kol-folio-*` on its own element (kol-fxr's `.write-type`) reaches it; where none is set the old name is the
+   new one's value (kol-color.css). */
+.kol-codeblock--header { border-color: var(--kol-codeblock-rule, var(--kol-folio-rule, var(--kol-reader-rule))); background-color: var(--kol-codeblock-bg, color-mix(in oklab, var(--kol-folio-ink, var(--kol-reader-ink)) 4%, var(--kol-folio-paper, var(--kol-reader-paper)))); }
+.kol-codeblock--header .kol-codeblock-head { border-color: var(--kol-codeblock-rule, var(--kol-folio-rule, var(--kol-reader-rule))); }
+.kol-codeblock--header .kol-codeblock-language { color: var(--kol-codeblock-muted, var(--kol-folio-muted, var(--kol-reader-muted))); }
+.kol-codeblock--header .kol-codeblock-action { color: var(--kol-codeblock-muted, var(--kol-folio-muted, var(--kol-reader-muted))); }
+.kol-codeblock--header .kol-codeblock-action:hover { background-color: var(--kol-codeblock-hover, var(--kol-folio-surface, var(--kol-reader-surface))); color: var(--kol-codeblock-ink, var(--kol-folio-ink, var(--kol-reader-ink))); }
+/* retirement aliases END */

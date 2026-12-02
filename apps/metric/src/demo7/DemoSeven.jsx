@@ -359,7 +359,6 @@ function FilterDialog({ open, period, filters, onClose, onApply }) {
       {g && (
         <form className="flex flex-col gap-4 p-5"
           onSubmit={(e) => { e.preventDefault(); onApply(rows.map((r, i) => ({ ...r, value: String(valueOf(r, i)).trim() })).filter((r) => r.value)) }}>
-          <p className="kol-mono-12 text-emphasis">Filter by {g.label}</p>
           {rows.map((r, i) => (
             <div key={r.key} className="flex flex-col gap-2">
               <span className="kol-helper-12 text-fg-64">{FILTER_LABEL[r.key]}</span>
@@ -405,7 +404,6 @@ function DatesDialog({ open, title, initial, onClose, onApply }) {
           const t = dayStart(new Date(`${to}T00:00`).getTime()) + 86400000 - 1
           if (s <= t) onApply({ start: s, end: Math.min(t, Date.now()) })
         }}>
-        <h2 className="kol-helper-14 uppercase tracking-wide text-fg-96">{title}</h2>
         <div className="flex gap-2">
           <Input type="date" variant="outline" size="sm" value={from} max={to} onChange={(e) => setFrom(e.target.value)} className="flex-1" />
           <Input type="date" variant="outline" size="sm" value={to} min={from} onChange={(e) => setTo(e.target.value)} className="flex-1" />

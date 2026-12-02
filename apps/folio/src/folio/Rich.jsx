@@ -79,8 +79,8 @@ const Dialog = ({ title, onClose, children, footer }) => (
 )
 const Stepper = ({ label, sub, unit, value, onChange, step = 1 }) => (
   <div className="flex h-[52px] items-center px-[24px]">
-    <span className="kol-folio-body w-[170px] text-[14px] leading-[22px]">{label}</span>
-    <span className="kol-folio-body w-[106px] text-[14px] leading-[22px] text-folio-muted">{sub}</span>
+    <span className="kol-reader-body w-[170px] text-[14px] leading-[22px]">{label}</span>
+    <span className="kol-reader-body w-[106px] text-[14px] leading-[22px] text-folio-muted">{sub}</span>
     <QuantityInput variant="kolbox" ariaLabel={`${label || ''} ${sub || ''}`.trim()} downLabel={`Less ${label || sub}`} upLabel={`More ${label || sub}`}
       value={+value || 0} min={0} max={999} step={step} unit={unit} onChange={(n) => onChange(String(+n.toFixed(2)))} className="w-40" />
   </div>
@@ -102,18 +102,18 @@ function FontChooser({ family, variant, size, onDone, onClose }) {
       </div>
       <div className="mt-[16px] grid h-[196px] grid-cols-[264px_1fr]">
         <div className="flex min-h-0 flex-col border-r border-folio-rule">
-          <p className="kol-folio-meta px-[24px] pb-[10px] text-folio-muted">Family, {FONTS.length} on Google Fonts</p>
+          <p className="kol-reader-meta px-[24px] pb-[10px] text-folio-muted">Family, {FONTS.length} on Google Fonts</p>
           <div role="listbox" aria-label="Family" className="min-h-0 flex-1 overflow-y-auto pl-[16px] pr-[8px]">
             {list.map(([name, cat]) => (
               <button key={name} type="button" role="option" aria-selected={name === f} onClick={() => pick(name)} className={`flex h-[32px] w-full items-center justify-between px-[12px] text-left text-[14px] leading-[22px] ${name === f ? 'bg-folio-mint text-folio-green' : 'hover:bg-folio-surface'}`}>
-                <span className="truncate">{name}</span><span className="kol-folio-meta-sm shrink-0 text-folio-muted">{SYSTEM_NAMES.has(name) ? '' : cat}</span>
+                <span className="truncate">{name}</span><span className="kol-reader-meta-sm shrink-0 text-folio-muted">{SYSTEM_NAMES.has(name) ? '' : cat}</span>
               </button>
             ))}
-            {!list.length && <p className="kol-folio-meta px-[12px] py-[8px] text-folio-muted">No family matches “{q}”.</p>}
+            {!list.length && <p className="kol-reader-meta px-[12px] py-[8px] text-folio-muted">No family matches “{q}”.</p>}
           </div>
         </div>
         <div className="flex min-h-0 flex-col">
-          <p className="kol-folio-meta px-[16px] pb-[10px] text-folio-muted">Style</p>
+          <p className="kol-reader-meta px-[16px] pb-[10px] text-folio-muted">Style</p>
           <div role="listbox" aria-label="Style" className="min-h-0 flex-1 overflow-y-auto px-[8px]">
             {styles.map((s) => (
               <button key={s} type="button" role="option" aria-selected={s === v} onClick={() => setV(s)} style={{ fontFamily: `"${f}"`, fontWeight: parseInt(s, 10), fontStyle: s.endsWith('i') ? 'italic' : 'normal' }} className={`flex h-[32px] w-full items-center px-[12px] text-left text-[14px] leading-[22px] ${s === v ? 'bg-folio-mint text-folio-green' : 'hover:bg-folio-surface'}`}>{styleName(s)}</button>
@@ -124,7 +124,7 @@ function FontChooser({ family, variant, size, onDone, onClose }) {
       <div className="mt-[12px] flex items-end justify-between border-t border-folio-rule px-[24px] pb-[24px] pt-[16px]">
         <div>
           <p className="text-[20px] leading-[28px]" style={{ fontFamily: `"${f}"`, fontWeight: parseInt(v, 10), fontStyle: v.endsWith('i') ? 'italic' : 'normal' }}>The quick brown fox</p>
-          <p className="kol-folio-meta mt-[8px] text-folio-muted">{`${f} ${styleName(v)}, ${size} pt`}</p>
+          <p className="kol-reader-meta mt-[8px] text-folio-muted">{`${f} ${styleName(v)}, ${size} pt`}</p>
         </div>
         <Button variant="kolbox" tone="primary" onClick={() => onDone(f, v)}>Done</Button>
       </div>
@@ -172,9 +172,9 @@ const Ruler = ({ width }) => (
   <div className="relative h-[40px] shrink-0 overflow-hidden border-b border-folio-rule bg-folio-surface" aria-hidden>
     <div className="absolute inset-y-0" style={{ left: 'var(--rich-left)', width }}>
       {[[64, 0, 10, 'muted'], [64, 32, 7, 'rule'], [16, 0, 4, 'rule']].map(([every, at, h, c]) => (
-        <div key={`${every}${at}`} className="absolute inset-x-0 top-0" style={{ height: h, left: at, backgroundImage: `repeating-linear-gradient(90deg, var(--kol-folio-${c}) 0 1px, transparent 1px ${every}px)` }} />
+        <div key={`${every}${at}`} className="absolute inset-x-0 top-0" style={{ height: h, left: at, backgroundImage: `repeating-linear-gradient(90deg, var(--kol-reader-${c}) 0 1px, transparent 1px ${every}px)` }} />
       ))}
-      {Array.from({ length: Math.floor(width / 64) + 1 }, (_, i) => <span key={i} className="kol-folio-meta absolute top-[15px] -translate-x-1/2 text-folio-muted" style={{ left: i * 64 }}>{i}</span>)}
+      {Array.from({ length: Math.floor(width / 64) + 1 }, (_, i) => <span key={i} className="kol-reader-meta absolute top-[15px] -translate-x-1/2 text-folio-muted" style={{ left: i * 64 }}>{i}</span>)}
       <span className="absolute top-0 -translate-x-1/2 text-[10px] leading-[12px] text-folio-green">▼</span>
       <span className="absolute top-0 -translate-x-1/2 text-[10px] leading-[12px] text-folio-green" style={{ left: width }}>▼</span>
     </div>
@@ -293,7 +293,7 @@ export default function Rich({ source, onInput, find, repl, matchCase, onFind, o
     <Nav aria-label="Underline" aria-pressed={!!st.underline} onClick={cmd('underline')} className="w-[46px] px-0 underline">U</Nav>
     <Nav aria-label="Strikethrough" aria-pressed={!!st.strike} onClick={cmd('strikeThrough')} className="w-[44px] px-0 line-through">S</Nav>
     <label aria-label="Text colour" className="relative flex h-[32px] w-[43px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] hover:bg-folio-surface">
-      <span className="kol-folio-meta -mt-[4px]">A</span>
+      <span className="kol-reader-meta -mt-[4px]">A</span>
       <span className="absolute bottom-[4px] left-[8px] h-[3px] w-[27px]" style={{ background: color }} />
       <input type="color" value={color} onChange={(e) => { setColor(e.target.value); cmd('foreColor', e.target.value)() }} className="absolute inset-0 cursor-pointer opacity-0" />
     </label>
@@ -309,7 +309,7 @@ export default function Rich({ source, onInput, find, repl, matchCase, onFind, o
     : view === 'one' ? 'mx-auto my-[40px] min-h-[1123px] px-[80px] py-[72px] shadow-[0_2px_6px_-2px_rgb(0_0_0/0.18),0_8px_24px_-8px_rgb(0_0_0/0.22)]'
       /* page one fills before page two (column-fill auto on a page's height).
          ponytail: past two pages the text runs on to the right; real pagination when a document gets that long */
-      : 'mx-auto my-[40px] h-[1123px] px-[80px] py-[72px] [column-count:2] [column-fill:auto] [column-gap:160px] [column-rule:1px_solid_var(--kol-folio-rule)] shadow-[0_2px_6px_-2px_rgb(0_0_0/0.18),0_8px_24px_-8px_rgb(0_0_0/0.22)]'
+      : 'mx-auto my-[40px] h-[1123px] px-[80px] py-[72px] [column-count:2] [column-fill:auto] [column-gap:160px] [column-rule:1px_solid_var(--kol-reader-rule)] shadow-[0_2px_6px_-2px_rgb(0_0_0/0.18),0_8px_24px_-8px_rgb(0_0_0/0.22)]'
   const pageWidth = view === 'wrap' ? undefined : view === 'one' ? PAGE : PAGE * 2
   /* a page or a spread wider than the window is fitted to it, then zoomed */
   const scale = (zoom / 100) * (pageWidth ? Math.min(1, (room - 80) / pageWidth) : 1)
@@ -317,11 +317,11 @@ export default function Rich({ source, onInput, find, repl, matchCase, onFind, o
   const surface = (
     <div ref={canvas} className="flex min-h-0 flex-1 flex-col overflow-hidden" style={{ '--rich-left': view === 'wrap' ? `${56 * scale}px` : `${Math.max(0, (room - pageWidth * scale) / 2) + 80 * scale}px` }}>
       {!hidden.ruler && <Ruler width={(view === 'wrap' ? width : (pageWidth - 160)) * scale} />}
-      <div className={`min-h-0 flex-1 overflow-auto ${view === 'wrap' ? 'bg-[var(--kol-folio-page)]' : 'bg-folio-surface'}`}>
+      <div className={`min-h-0 flex-1 overflow-auto ${view === 'wrap' ? 'bg-[var(--kol-reader-page)]' : 'bg-folio-surface'}`}>
         <div ref={page} contentEditable suppressContentEditableWarning spellCheck aria-label="Document" role="textbox" aria-multiline
           onInput={changed} onKeyDown={onKey} onBlur={changed}
           style={{ zoom: scale, width: pageWidth }}
-          className={`rich-page bg-[var(--kol-folio-page)] text-[16px] leading-[1.25] text-[var(--kol-folio-page-ink)] caret-folio-ink outline-none [&_a]:text-folio-green [&_a]:underline [&_blockquote]:border-l-2 [&_blockquote]:border-folio-rule [&_blockquote]:pl-[16px] [&_h1]:mb-[12px] [&_h1]:text-[32px] [&_h1]:font-bold [&_h1]:leading-[1.15] [&_h2]:mb-[10px] [&_h2]:text-[24px] [&_h2]:font-semibold [&_h3]:mb-[8px] [&_h3]:text-[19px] [&_h3]:font-semibold [&_hr]:my-[16px] [&_hr]:border-folio-rule [&_img]:max-w-full [&_ol]:list-decimal [&_ol]:pl-[24px] [&_p]:mb-[8px] [&_ul]:list-disc [&_ul]:pl-[24px] ${pageClass}`} />
+          className={`rich-page bg-[var(--kol-reader-page)] text-[16px] leading-[1.25] text-[var(--kol-reader-page-ink)] caret-folio-ink outline-none [&_a]:text-folio-green [&_a]:underline [&_blockquote]:border-l-2 [&_blockquote]:border-folio-rule [&_blockquote]:pl-[16px] [&_h1]:mb-[12px] [&_h1]:text-[32px] [&_h1]:font-bold [&_h1]:leading-[1.15] [&_h2]:mb-[10px] [&_h2]:text-[24px] [&_h2]:font-semibold [&_h3]:mb-[8px] [&_h3]:text-[19px] [&_h3]:font-semibold [&_hr]:my-[16px] [&_hr]:border-folio-rule [&_img]:max-w-full [&_ol]:list-decimal [&_ol]:pl-[24px] [&_p]:mb-[8px] [&_ul]:list-disc [&_ul]:pl-[24px] ${pageClass}`} />
       </div>
     </div>
   )
@@ -330,7 +330,7 @@ export default function Rich({ source, onInput, find, repl, matchCase, onFind, o
     <Dropdown variant="kolbox" tone="grey" size="xs" ariaLabel="Page view" align="bottom-right" value={view} onChange={setView} options={VIEWS.map(([value, label]) => ({ value, label }))} />
     <span className="flex items-center">
       <Nav aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(50, z - 10))} className="w-[32px] px-0">−</Nav>
-      <span className="kol-folio-meta w-[48px] text-center tabular-nums">{zoom}%</span>
+      <span className="kol-reader-meta w-[48px] text-center tabular-nums">{zoom}%</span>
       <Nav aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(200, z + 10))} className="w-[32px] px-0">+</Nav>
     </span>
   </>

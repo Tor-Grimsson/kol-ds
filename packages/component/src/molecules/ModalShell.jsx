@@ -1,5 +1,5 @@
 import { forwardRef } from 'react'
-import { KolboxShell } from '../utilities/Popover.jsx'
+import { PanelShell } from '../utilities/Popover.jsx'
 
 /* taxonomy-ok: molecule — the modal family's panel: the surface every modal, dialog and sheet window draws its parts on */
 
@@ -17,15 +17,14 @@ import { KolboxShell } from '../utilities/Popover.jsx'
  * ONE RADIUS: `--kol-radius-4` (4px) — the radius Modal's prompts and Dialog wore. The generator settings window keeps
  * its 20 (`settings`, no outer border — his mock 143:35343, plan-2026-11-12-one-header W8.1).
  *
- * @param {'lift'|'bordered'|'settings'|'kolbox'|'folio'} [variant='lift']
+ * THE WINDOW (plan-2026-11-29-one-set-fold 1.3): given the shell's own parts — `title`, `leading`, `actions`, `onClose`
+ * or `width` — it is `PanelShell`, the one panel shell (its header, a scrolling body, `footer` as a row of buttons), its
+ * look the theme's. Was `variant="kolbox"`.
+ *
+ * @param {'lift'|'bordered'|'settings'} [variant='lift']
  *   `lift` — the overlay panel every KOL overlay wears (`.kol-overlay-panel`: oq-04, no border, the scrim is the edge);
  *   `bordered` — the page surface behind an fg-08 hairline (Modal's prompts); `settings` — the generator settings window (the secondary surface, radius 20, the float shadow, no border).
- *   `kolbox` (plan-2026-11-18-kolbox-system W31.2 batch 4, 2026-11-18) — kolbox's panel shell (its PopoverShell, carried
- *   line for line): radius 16, the secondary surface on the one floating surface, 240 wide (`--kol-kolbox-popover-w`)
- *   unless `width` says; it draws its own header from `leading`, `title`, `actions` and the close (`onClose`), the body,
- *   and `footer` as a row of buttons; `aria-label` defaults to the title. The panel every kolbox popover and window is.
- *   `folio` (Folio migration batch B, 2026-11-22) — Folio's overlay panel: `bordered`'s hairline and radius 4 on Folio's
- *   paper and rule (`.kol-modal--folio`); its ink and shadow are the caller's (the search modal's, the dialog's).
+ *   `kolbox` and `folio` are accepted and do nothing (2026-11-29): the look is the theme's.
  * @param {ReactNode} [header]   drawn first
  * @param {ReactNode} [footer]   drawn last
  * @param {string}    [className] the caller's layout: padding, gap, size
@@ -35,14 +34,13 @@ import { KolboxShell } from '../utilities/Popover.jsx'
 const VARIANTS = {
   lift: { className: 'kol-overlay-panel rounded-[var(--kol-radius-4)]', style: {} },
   bordered: { className: 'border border-fg-08 rounded-[var(--kol-radius-4)]', style: { background: 'var(--kol-surface-primary)', color: 'var(--kol-surface-on-primary)' } },
-  folio: { className: 'kol-modal--folio border rounded-[var(--kol-radius-4)]', style: {} },
   settings: { className: 'rounded-[20px] bg-surface-secondary text-fg-96 font-(family-name:--kol-font-family-float) shadow-[var(--kol-shadow-float)]', style: {} },
 }
 
 const ModalShell = forwardRef(function ModalShell(props, ref) {
-  if (props.variant === 'kolbox') {
-    const { variant, ...shell } = props
-    return <KolboxShell ref={ref} {...shell} />
+  if (props.title != null || props.leading || props.actions || props.onClose || props.width != null) {
+    const { variant, ...shell } = props // eslint-disable-line no-unused-vars
+    return <PanelShell ref={ref} {...shell} />
   }
   const { variant = 'lift', header, footer, className = '', style, children, ...rest } = props
   const look = VARIANTS[variant] ?? VARIANTS.lift

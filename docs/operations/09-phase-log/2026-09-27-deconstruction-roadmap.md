@@ -21,7 +21,7 @@ related:
 
 | Phase | Docs | What was done |
 |---|---|---|
-| Editor split | [[../../documentation/04-compositions/14-design-editor-system\|design-editor system]] | coupling map; `apps/editor` (:5180) on the media fixture; a pack registry (`registerPack`); the core ships at `@kolkrabbi/design-editor/core`, packs at `/generators` · `/effects` · `/motion`; `pnpm check:core` proves the core reaches no pack |
+| Editor split | design-editor system | coupling map; `apps/editor` (:5180) on the media fixture; a pack registry (`registerPack`); the core ships at `@kolkrabbi/design-editor/core`, packs at `/generators` · `/effects` · `/motion`; `pnpm check:core` proves the core reaches no pack |
 | Controls | [[../../documentation/04-compositions/13-controls-system\|controls system]] | kol-controls renamed **kol-hardware**, grouped value · switches · indicators · panel · frames; `apps/controls` (:5181) |
 | Curve generator | [[../../documentation/04-compositions/13-controls-system\|controls system]] | one signal engine (`kol-hardware/signal`) replacing four drifted copies; `EnvelopeGenerator`; `apps/curves` (:5182) |
 

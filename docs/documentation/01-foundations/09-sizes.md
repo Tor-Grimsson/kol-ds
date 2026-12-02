@@ -82,14 +82,16 @@ written as the variant's). `kol-design-tokens.css`, beside float's window width.
 
 | Token | px | What takes it |
 |---|---|---|
-| `--kol-kolbox-popover-w` | 240 | `ModalShell variant="kolbox"`, so every kolbox popover (`PopoverPanel variant="kolbox"`): the color, stroke and effect popovers beside the 240 rail |
-| `--kol-kolbox-modal-w` | 480 | `ModalDialog variant="kolbox"`: a confirm, a prompt, the restore prompt |
-| `--kol-kolbox-rail-w` | 240 | `Rail variant="kolbox"` (every kolbox rail: the editor's, Labs', Morph's, Home's and the file rail), and the names column of `TimelineDock variant="kolbox"` |
-| `--kol-kolbox-rail-w-collapsed` | 49 | `Rail variant="kolbox" collapsed`: the left rail's strip of layer glyphs |
-| `--kol-kolbox-search-w` | 576 | `CommandOverlay variant="kolbox"`: the search modal and the shortcuts sheet |
-| `--kol-kolbox-timeline-h` | 200 | `TimelineDock variant="kolbox"`, floated over the canvas's foot |
-| `--kol-kolbox-timeline-h-expanded` | 480 | the same timeline expanded (the real dock's most) |
-| `--kol-kolbox-ctl` | 24 (`var(--kol-ctl-24)`) | the kolbox control height, one place: `Button variant="kolbox"` (every tone, `iconOnly` and its hover frame), `ButtonSplit`, `ButtonGroup layout="joined"`, `Input` sm, `Dropdown`, `DropdownStepper`, `TabsRow` sm, `Slider`, `ToggleSwitch`, `ToggleCheckbox`, `ColorInputRow`, `LabeledControl`'s inline row, `TimelineDock`'s time and zoom fields; apps/kolbox's `h-control` and apps/style's `--kolbox-control` read it. Was 28 (his ruling 2026-11-19: "they should all be 24 not 28") |
+| `--kol-popover-w` | 240 | `ModalShell variant="kolbox"`, so every kolbox popover (`PopoverPanel variant="kolbox"`): the color, stroke and effect popovers beside the 240 rail |
+| `--kol-modal-w` | 480 | `ModalDialog variant="kolbox"`: a confirm, a prompt, the restore prompt |
+| `--kol-rail-docked-w` | 240 | `Rail variant="kolbox"` (every kolbox rail: the editor's, Labs', Morph's, Home's and the file rail), and the names column of `TimelineDock variant="kolbox"` |
+| `--kol-rail-docked-w-collapsed` | 49 | `Rail variant="kolbox" collapsed`: the left rail's strip of layer glyphs |
+| `--kol-command-w` | 576 | `CommandOverlay variant="kolbox"`: the search modal and the shortcuts sheet |
+| `--kol-timeline-h` | 200 | `TimelineDock variant="kolbox"`, floated over the canvas's foot |
+| `--kol-timeline-h-expanded` | 480 | the same timeline expanded (the real dock's most) |
+| `--kol-timeline-h` | 200 | `TimelineDock layers`, every theme (plan-2026-11-29-one-set-fold W4 run 2; the kolbox token's value, which stays for its readers until W6) |
+| `--kol-timeline-h-expanded` | 480 | the same timeline expanded |
+| `--kol-ctl` | 24 (`var(--kol-ctl-24)`) | the kolbox control height, one place: `Button variant="kolbox"` (every tone, `iconOnly` and its hover frame), `ButtonSplit`, `ButtonGroup layout="joined"`, `Input` sm, `Dropdown`, `DropdownStepper`, `TabsRow` sm, `Slider`, `ToggleSwitch`, `ToggleCheckbox`, `ColorInputRow`, `LabeledControl`'s inline row, `TimelineDock`'s time and zoom fields; apps/kolbox's `h-control` and apps/style's `--kolbox-control` read it. Was 28 (his ruling 2026-11-19: "they should all be 24 not 28") |
 
 Kolbox heights that are not the control: menu and tree rows 24 (`xs`), the Home rail's rows 28 (`TreeRow` sm), the
 tooltip 28, the top rail's mode track 36 (`TabsRow` md), the tool dock's cells 32, `Input` md 32 and lg 44, the
@@ -185,7 +187,8 @@ without moving the drawn size, as `ToggleSwitch` and `Slider` got in theme
 
 - **2026-11-18** — the kolbox variant's popover (240) and window (480) widths written as tokens (W31.2 batch 4).
 - **2026-11-18** — the kolbox variant's rail (240, collapsed 49), search (576) and timeline (200, expanded 480) sizes written as tokens (W31.2 batch 5).
-- **2026-11-19** — `--kol-kolbox-ctl`, the kolbox control height, 28 to 24 in one token; every kolbox control reads it.
+- **2026-11-19** — `--kol-ctl`, the kolbox control height, 28 to 24 in one token; every kolbox control reads it.
+- **2026-11-29** — `--kol-timeline-h` and `-expanded` (200, 480), the layer timeline's heights for every theme (one-set fold W4 run 2).
 
 - **2026-11-18** — the ladder named by number: `--kol-ctl-22` to `-44`, with 24 and 28 added and 44 the touch size
   (plan-2026-11-18-kolbox-system W1.3). xs, sm, md and lg keep their px. The radius row reads the numbered radius

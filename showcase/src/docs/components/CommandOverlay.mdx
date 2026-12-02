@@ -55,6 +55,14 @@ keymap (`shortcuts`, the AppHub array) as rows — every section at once, the cu
 under Elsewhere — typing filters and Enter runs the row. ↑↓ move through rows; → or Enter opens a category; ←
 goes back. ← and → only step in and out while the field is empty. `ShellSearchOverlay` is the old name, an alias.
 
+## The grouped build
+
+Pass `groups` (`[{ title, rows }]`) and the host keeps the state: `active` and `onActive` for the lit row, `tab` and
+`onTab` for the tabs, `empty` for the line when nothing is found. Rows are titled groups of TreeRow rows with folds, the
+panel `--kol-command-w` wide (576). `mode="commands"` draws the same panel from `results` with no group titles: the command
+list. `variant="kolbox"` and `variant="folio"` are accepted and ask for this build, reading `results` as groups.
+`ShortcutsOverlay variant="search"` is the shortcuts list drawn in it.
+
 ## Props
 
 <Api name="CommandOverlay" rows={[

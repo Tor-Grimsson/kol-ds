@@ -26,7 +26,7 @@ related:
 | W3 Shell + Hub | [[../../documentation/04-compositions/11-shell-system\|shell system]] · [[../../documentation/04-compositions/16-app-anatomy\|app anatomy]] | `<tool>` · `<tool>-hub` · `shell` · `hub`; the phone bottom bar; one masthead per app |
 | W4–W6 | [[../07-apps-tier/INDEX\|apps tier]] | notes and presentation open on a blank editor; `apps/catalog`; `apps/search` holds every search surface |
 | W7 /apps | [[../07-apps-tier/INDEX\|apps tier]] | grouped by layer — Engine · Shell · Hub · Catalog · Tool · Fixture; a home per app |
-| §6c | [[../../documentation/04-compositions/14-design-editor-system\|design-editor system]] · [[../../documentation/04-compositions/16-app-anatomy\|app anatomy § The Studio]] | every editor chrome on one rail; `validate:views`; `AppStudio` + `apps/studio`; `apps/panels`; VOYAGER + `apps/fixtures`; `apps/brand` the catalogue, `apps/brand-hub` a client's home |
+| §6c | design-editor system · [[../../documentation/04-compositions/16-app-anatomy\|app anatomy § The Studio]] | every editor chrome on one rail; `validate:views`; `AppStudio` + `apps/studio`; `apps/panels`; VOYAGER + `apps/fixtures`; `apps/brand` the catalogue, `apps/brand-hub` a client's home |
 
 ## Decisions
 

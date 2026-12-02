@@ -80,7 +80,7 @@ function Controls() {
       <div className="flex items-center justify-between whitespace-nowrap border-b border-folio-rule">
         <div className="flex gap-[32px]">
           {TABS.map(([label, n], i) => (
-            <button key={label} type="button" className={`-mb-px flex items-start gap-[10px] pb-[16px] ${i === 0 ? 'shadow-[inset_0_-3px_0_var(--kol-folio-ink)]' : 'text-folio-muted'}`}>
+            <button key={label} type="button" className={`-mb-px flex items-start gap-[10px] pb-[16px] ${i === 0 ? 'shadow-[inset_0_-3px_0_var(--kol-reader-ink)]' : 'text-folio-muted'}`}>
               <span className={`text-[12px] ${i === 0 ? 'font-bold' : 'font-medium'}`}>{label}</span>
               <span className={`text-[10px] ${i === 0 ? 'text-folio-muted' : ''}`}>{n}</span>
             </button>

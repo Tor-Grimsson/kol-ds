@@ -3,7 +3,7 @@ title: Package topology
 type: reference
 status: canonical
 created: 2026-07-31
-updated: 2026-11-18
+updated: 2026-11-29
 verified: 2026-07-09
 description: UI, engine and clients tiers
 aliases:
@@ -26,7 +26,6 @@ related:
   - "[[../04-compositions/08-chess-system|chess system]]"
   - "[[../04-compositions/09-dashboards-system|dashboards system]]"
   - "[[../04-compositions/10-styleguide-system|styleguide system]]"
-  - "[[../04-compositions/27-tuner|tuner]]"
 ---
 
 # Package topology
@@ -52,7 +51,6 @@ UI packages, an engine tier and a clients tier. Every content/domain system that
 | **Engines** (plain JS) | `@kolkrabbi/kol-markdown` | markdown parser, frontmatter read + round-trip, inventory, tag counts — proved in `apps/markdown` |
 | | `@kolkrabbi/kol-search` | query language, ranking with reasons, disjunctive facets — proved in `apps/search` |
 | | `@kolkrabbi/kol-growth` | the growing line (differential growth into any shape), its seeded rng and shape sources; kol-component's `GrowthLineStage` draws it — proved in `apps/growth` |
-| | `@kolkrabbi/kol-tuner` | the form tuner: harmonies, grids and keylines, Construct, System (a mark from measures) and the Tuner (a form rebuilt on one ladder), carried from kol-branding's Line Swell canvas — proved in `apps/tuner`; see [[../04-compositions/27-tuner\|Tuner]] |
 | **Clients** | `@kolkrabbi/kol-*-client` | headless service SDKs (one per contract) |
 
 **Static assets (ARCHITECTURE §7, 2026-07-15):** ONE `public/` at the repo root (fonts, images, favicons) — every app points at it via Vite `publicDir: '../public'`; symlink only for tools that can't be configured. Never a second per-app `public/`.

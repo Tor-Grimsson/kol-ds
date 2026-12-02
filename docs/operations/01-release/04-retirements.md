@@ -3,7 +3,7 @@ title: Retirements
 type: reference
 status: active
 created: 2026-08-26
-updated: 2026-11-28
+updated: 2026-11-29
 audience: internal
 description: Every shipped alias and when it drops
 tags:
@@ -33,6 +33,10 @@ What counts as an alias is detected from source — a barrel line exporting one 
 
 | Alias | Package | Replacement | Since |
 |---|---|---|---|
+| `InTooltipKolbox` | component | `InTooltip` — the same context, the one Tooltip's (plan-2026-11-29-one-set-fold 1.1) | 2026-11-29 |
+| `MenuKolbox` | component | `Menu` — kolbox's menu is the one Menu (`groups`, check, shortcut, tag, flyouts, typeahead are every menu's) and its look the theme's (`--kol-menu-*`) (plan-2026-11-29-one-set-fold W3) | 2026-11-29 |
+| `MenuFolio` | component | `Menu` — Folio wears the kolbox theme, and the one Menu draws it (W3) | 2026-11-29 |
+| `KolboxShell` | component | `PanelShell` — the same shell, same props; the one panel shell under PopoverPanel, ModalShell, ModalDialog and useModal (plan-2026-11-29-one-set-fold 1.3) | 2026-11-29 |
 | `TypeSample` | foundry | `SpecimenSample` from `@kolkrabbi/kol-styleguide` — the same component, same props, plus `horizontal` (the Specimen kit's one code home, type-ramp plan 7.5) | 2026-11-14 |
 | `TypeSpecCard` | foundry | `SpecimenSpec` from `@kolkrabbi/kol-styleguide` — the same component, same props | 2026-11-14 |
 | `TypeSpecimenLive` | foundry | `SpecimenLive` from `@kolkrabbi/kol-styleguide` — the same component, same props; `readMeta` moved with it (kol-foundry re-exports it) | 2026-11-14 |
@@ -132,6 +136,77 @@ Aliases the gate cannot see — a prop value is not an export. Same lifetime, ke
 
 | Alias | Package | Replacement | Since |
 |---|---|---|---|
+| `Tooltip variant="kolbox"` · `variant="folio"` | component | nothing: one Tooltip, its look the theme's (`data-theme-variant="kolbox"`); the prop is accepted and does nothing (plan-2026-11-29-one-set-fold 1.1) | 2026-11-29 |
+| `PopoverPanel variant="kolbox"` | component | nothing: a PopoverPanel without `popover` is the window beside its `anchor`; the prop is accepted and does nothing (1.3) | 2026-11-29 |
+| `ModalShell variant="kolbox"` · `variant="folio"` | component | the shell's own parts (`title`, `leading`, `actions`, `onClose`, `width`) make it PanelShell; `folio` draws `lift`; accepted and does nothing (1.3) | 2026-11-29 |
+| `ModalDialog variant="kolbox"` · `"folio"` · `"lift"` · `"bordered"` | component | nothing: one window, its look the theme's; `settings` stays its own variant (1.3) | 2026-11-29 |
+| `ModalProvider variant` and a call's `variant` (`kolbox`, `bordered`, `lift`) | component | nothing: one view in PanelShell, its look the theme's (1.3) | 2026-11-29 |
+| `Button variant="kolbox"` and `variant="folio"` | component | nothing: one Button, its look the theme's (`--kol-btn-*`, `data-theme-variant="kolbox"`); folio's trailing glyph is the `glyph` prop and its keep-focus the `keepFocus` prop, for every Button; the prop is accepted and does nothing (1.4) | 2026-11-29 |
+| `useKolboxField` (from `@kolkrabbi/kol-component/atoms/Input`) | component | `useFieldCommit` — the same hook, same arguments; every field's commit (plan-2026-11-29-one-set-fold W2) | 2026-11-29 |
+| `Input variant="kolbox"` and `variant="folio"` | component | nothing: one Input, its look the theme's (`--kol-input-*`, `data-theme-variant="kolbox"`); the old words keep sm as the default size; select on first press, `hug` and `text` are every field's (W2) | 2026-11-29 |
+| `Textarea variant="kolbox"` | component | nothing: one Textarea, its look the theme's (`--kol-textarea-*`); the old word keeps the browser's rows (W2) | 2026-11-29 |
+| `FieldPair variant="kolbox"` and `variant="folio"` | component | nothing: `first`, `second`, `trailing` and `span` are every pair's, `fields` fills the two slots (W2) | 2026-11-29 |
+| `LabeledControl variant="kolbox"` and `variant="folio"` | component | nothing: one row, its look the theme's (`--kol-label-*`); `controlFirst` is every row's (W2) | 2026-11-29 |
+| `Kbd variant="kolbox"`, `KbdKeys variant="kolbox"` | component | nothing: one cap, its look the theme's (`--kol-kbd-*`); `onAccent` is every cap's (W2) | 2026-11-29 |
+| `Slider variant="kolbox"` and `variant="folio"` | component | nothing: one slider, its look the theme's (`--kol-slider-*`); the old words draw `minimal` with the `value` readout; `stops` and the readout's keys are every slider's (W2 run 2) | 2026-11-29 |
+| `QuantityInput variant="kolbox"` and `variant="folio"` | component | `controls="field"` — the same Input between − and + Buttons; the typed value is every layout's; `down` and `up` are not drawn (W2 run 2) | 2026-11-29 |
+| `ToggleSwitch variant="kolbox"` and `variant="folio"` | component | nothing: one switch, its look the theme's (`--kol-switch-*`); the old words draw `bare` (W2 run 2) | 2026-11-29 |
+| `ToggleCheckbox variant="kolbox"` | component | nothing: one checkbox, its look the theme's (`--kol-check-*`); with no `label`, `aria-label` names it (W2 run 2) | 2026-11-29 |
+| `XYPad variant="kolbox"` | component | nothing: one pad, its look the theme's (`--kol-xy-*`) (W2 run 2) | 2026-11-29 |
+| `Menu variant="kolbox"` and `variant="folio"` | component | nothing: one Menu, its look the theme's (`--kol-menu-*`, `data-theme-variant="kolbox"`); `groups`, `anchor`, `onClose`, `onSelect` and `placement` are every menu's (W3) | 2026-11-29 |
+| `Dropdown variant="kolbox"` and `variant="folio"` | component | `fused={false}` — the field whose list is a Menu under it, its look the theme's (`--kol-dd-field-*`); Folio's own inline list is dropped (W3) | 2026-11-29 |
+| `ParamBindDot variant="kolbox"` and `variant="folio"` | component | nothing: the one Menu; the old words keep `align` at `start` (W3, the bridge left) | 2026-11-29 |
+| `DropdownStepper variant="kolbox"` | component | nothing of its own: the word reaches its Buttons (nothing) and its Dropdown (the field) (W3) | 2026-11-29 |
+| classes `kol-dd--kolbox`, `kol-dd-caret--kolbox` and `kol-menu-row--kolbox` | component | `kol-dd-field`, `kol-dd-field-caret` and `kol-menu-row`: no rule of KOL's reads the old names, they ride along on the same elements as hooks for kol-fxr's own CSS (W3) | 2026-11-29 |
+| `ButtonGroup layout="joined" variant="kolbox"` and `variant="folio"` | component | `variant="icons"` without a `value` (each option its own action), `variant="track"` with one (a choice on the tab track); Folio's own segmented row and frameless tool row are dropped (W3 run 2) | 2026-11-29 |
+| `ButtonSplit variant="kolbox"` and `variant="folio"` | component | `kolbox`: the host-menu shape, picked by `onMenu`; `folio`: the default, its own menu from `items` at `placement` (`bottom-end`, the list's right edge under the split's); `iconOnly` is every split's icon form (W3 run 2) | 2026-11-29 |
+| `AccountMenu variant="kolbox"` | component | `compact` — the chip, the trigger only (W3 run 2) | 2026-11-29 |
+| `TabsRow variant="kolbox"` | component | `variant="track"` — the same track at `size` sm or md (W3 run 2) | 2026-11-29 |
+| `TabsDocument variant="kolbox"` and `variant="folio"` | component | nothing: one strip, its look the theme's (`--kol-doctabs-*`); Folio's own strip (the old default) is dropped (W3 run 2) | 2026-11-29 |
+| `FindBar variant="kolbox"` and `variant="folio"` | component | nothing: one bar, its look the theme's (`--kol-find-bar-line`); Folio's own bar is dropped (W3 run 2) | 2026-11-29 |
+| `MenuBar variant="kolbox"` and `variant="folio"` | shell | `variant="rail"` — the top rail's bar, `menus` and `children`; Folio's own bar with inline lists is dropped (W3 run 2) | 2026-11-29 |
+| class `kol-tabs--kolbox-sm` | component | `kol-tabs-track--sm`: no rule of KOL's reads the old name, it rides along on TabsRow's and ButtonGroup `track`'s sm box as the hook kol-fxr's touch height reads (W3 run 2) | 2026-11-29 |
+| `CommandOverlay variant="kolbox"` and `variant="folio"` | component | `groups` (the grouped build; with `results`, read as groups) or `mode="commands"` (the command list from `results`); Folio's own search modal and command list are dropped (W3 run 3) | 2026-11-29 |
+| class `kol-command--kolbox` | component | `kol-command-panel`, its width `--kol-command-w` (W3 run 3) | 2026-11-29 |
+| `ShortcutsOverlay variant="kolbox"` and `variant="folio"` | component | `variant="search"` — the keymap in the search modal; Folio's own flat list is dropped (W3 run 3) | 2026-11-29 |
+| `SelectionOverlay variant="kolbox"` | component | `variant="corners"` — the line, four corner squares, the size chip (W3 run 3) | 2026-11-29 |
+| `ReadingContents variant="folio"` | component | nothing: one build, Folio's parts are its optional props (`eyebrow`, `title`, `sections`, `headings`, `empty`, `linkComponent`, `progressText`) (W3 run 3) | 2026-11-29 |
+| class `kol-modal-dim--folio` | theme | nothing: the search modal and the shortcuts list ride PopoverLayer's dim (W3 run 3) | 2026-11-29 |
+| `Rail variant="kolbox"` and `variant="folio"` | component | `mode="docked"` — the frame always at its edge, `header`, `footer`, `collapsed`; its look the theme's (`--kol-rail-line`, `--kol-rail-docked-w`). Folio's bare aside is dropped: draw an `aside` (W4 run 1) | 2026-11-29 |
+| class `kol-rail--kolbox` | theme | `kol-rail--docked` (W4 run 1) | 2026-11-29 |
+| `RailHeader variant="kolbox"` | component | `docked` — the docked rail's header, `leading` and `size` md or sm (W4 run 1) | 2026-11-29 |
+| class `kol-rail-header--kolbox` | theme | `kol-rail-header--docked` (W4 run 1) | 2026-11-29 |
+| `RailSwitcher variant="kolbox"` | component | nothing: one look, its line the theme's (`--kol-rail-line`); `data-rail-switcher` is empty (W4 run 1) | 2026-11-29 |
+| `LabeledControlSection variant="kolbox"` and `variant="folio"` | component | `kolbox`: `variant="rail"`, the docked rail's section; `folio`: the default section (Folio's own group is dropped) (W4 run 1) | 2026-11-29 |
+| classes `kol-section--kolbox` and `kol-section-title--kolbox` | theme | `kol-section--rail` and `kol-section-title--rail`; KOL's rules still read the old names as kol-fxr's hooks (its own rail section carries them) (W4 run 1) | 2026-11-29 |
+| `StatusBar variant="kolbox"` and `variant="folio"` | component | nothing: one bar, its look the theme's (`--kol-rail-line`); Folio's own 40 bar is dropped (W4 run 1) | 2026-11-29 |
+| classes `kol-status-bar--kolbox`, `kol-status-bar--folio` and `kol-section--folio` | theme | `kol-status-bar`; the folio ones nothing (W4 run 1) | 2026-11-29 |
+| `ToolRail variant="kolbox"` and `variant="folio"` | shell | `variant="dock"` — the tool dock; Folio's own toolbar row is dropped: draw the row (W4 run 1) | 2026-11-29 |
+| classes `kol-tool-rail--kolbox`, `kol-tool-slot--kolbox` and `kol-tool-rail--folio` | theme | `kol-tool-rail--dock` and `kol-tool-slot`; the folio one nothing (W4 run 1) | 2026-11-29 |
+| `EditorShell variant="kolbox"` and `variant="folio"` | component | `docked` — the docked build: whole Rails, a floating `toolbar` and `canvasFooter`, phone stacking (W4 run 2) | 2026-11-29 |
+| classes `kol-editor-shell--kolbox` and `kol-editor-canvas--kolbox` | theme | `kol-editor-shell--docked` and `kol-editor-canvas--docked` (W4 run 2) | 2026-11-29 |
+| `AppFloatNav variant="kolbox"` and `variant="folio"` | shell | `kolbox` with `transport`: `variant="toolbar"`, the transport on the dock; `kolbox` alone: `variant="phone"`, the phone nav; `folio`: `toolbar` (Folio's own transport, its `timecode`, is dropped) (W4 run 2) | 2026-11-29 |
+| classes `kol-transport--kolbox`, `kol-phone-nav--kolbox` and `kol-transport--folio` | theme | `kol-transport--toolbar` and `kol-phone-nav`; the folio one nothing (W4 run 2) | 2026-11-29 |
+| `DocumentCapsule variant="kolbox"` and `variant="folio"` | shell | `breadcrumb` — the top rail's document title (W4 run 2) | 2026-11-29 |
+| class `kol-document-title--kolbox` | theme | `kol-document-title--breadcrumb` (W4 run 2) | 2026-11-29 |
+| `CatalogPage variant="kolbox"` and `variant="folio"`, `CatalogGrid variant="kolbox"` and `variant="folio"` | shell | `browser` on each — the file browser frame and its grid (W4 run 2) | 2026-11-29 |
+| class `kol-catalog-page--kolbox` | theme | `kol-catalog-page--browser` (W4 run 2) | 2026-11-29 |
+| `TimelineDock variant="kolbox"` and `variant="folio"` | component | `layers` — the layer timeline, keys in seconds; Folio's display-only timeline is dropped (W4 run 2) | 2026-11-29 |
+| classes `kol-timeline--kolbox` and `kol-timeline--folio` | theme | `kol-timeline--layers`; the folio one nothing (W4 run 2) | 2026-11-29 |
+| `Table variant="kolbox"` and `variant="folio"` | component | with `columns`, `variant="list"` (the caller's columns as a list of 48 rows); without, `FileTable` (the file list, its own export); Folio's table of books is drawn in apps/folio (W5) | 2026-11-29 |
+| `TreeRow variant="kolbox"` and `variant="folio"` | component | `list` — the list's row, its look the theme's (`--kol-tree-row-*`); Folio's own library rows are drawn in apps/folio (W5) | 2026-11-29 |
+| class `kol-tree-row--kolbox` | component | `kol-tree-row--list`: no rule of KOL's reads the old name, it rides along on the same row as a hook for kol-fxr's own CSS (W5) | 2026-11-29 |
+| classes `kol-tree-row--kolbox-{xs,sm,md,lg}`, `kol-tree-row-count--kolbox`, `kol-tree-row--folio`, `kol-tree-row--folio-shelf` | theme | `kol-tree-row--list-{size}`, `kol-tree-row-count--list`; the folio ones are apps/folio's own (W5) | 2026-11-29 |
+| `ContentCard variant="kolbox"` and `variant="folio"` | component | nothing: a `file` draws the record card, else the default card; Folio's cover card is drawn in apps/folio (W5) | 2026-11-29 |
+| class `kol-content-card--kolbox`, `kol-content-card--folio` | theme | `kol-content-card--record`; the folio one is apps/folio's own (W5) | 2026-11-29 |
+| `SectionText variant="kolbox"` and `variant="folio"` | component | `kolbox`: `pageHeader`; `folio`: the default block; Folio's titles and section heads are drawn in apps/folio (W5) | 2026-11-29 |
+| classes `kol-section-text--kolbox`, `kol-section-text--folio` | theme | `kol-section-text--page-header`; the folio one is apps/folio's own (W5) | 2026-11-29 |
+| `CodeBlock variant="folio"` | component | `header` — the 36 header with the language and Copy (W5) | 2026-11-29 |
+| class `kol-codeblock--folio` | theme | `kol-codeblock--header` (W5) | 2026-11-29 |
+| `Figure variant="folio"` | component | `src` — the image figure (W5) | 2026-11-29 |
+| class `kol-figure--folio` | theme | `kol-figure--image` (W5) | 2026-11-29 |
+| `ColorPickerPopover variant="kolbox"` and `variant="folio"` | component | `variant="panel"` and `variant="swatches"` (W5) | 2026-11-29 |
+| classes `kol-color-popover-rule--kolbox`, `kol-color-picker--folio`, `kol-table--kolbox`, `kol-table--folio` | theme | `kol-color-popover-rule`, `kol-color-picker--swatches`, `kol-table--list`; the folio table is apps/folio's own (W5) | 2026-11-29 |
 | `Button variant="primary" · "outline" · "ghost" · "grey"` | component | `tone` of the same name | 2026-10-01 |
 | `Button variant="secondary"` | component | `tone="inverted"` — `secondary` painted the inverted fill; tone `secondary` is the page surface | 2026-10-01 |
 | `Button variant="control"` | component | `tone="ghost"` | 2026-10-01 |
@@ -164,6 +239,35 @@ Type and chrome classes retire the same way — the marker line above the rule i
 |---|---|---|---|
 | `kol-card-kicker` | theme | `kol-eyebrow` — the eyebrow has one name; the props `kicker` (ContentText) and `label` (SectionText + the sections) are aliases too, documented on the components (the gate cannot see props) | 2026-08-27 |
 
+## Theme names — 2026-11-29
+
+plan-2026-11-29-one-set-fold W6: the theme words leave the names. Each old name keeps working until **2026-12-29**: the properties in a block marked `retirement aliases` in each kol-theme file, the old classes as second selectors marked `alias`, the old attributes still stamped beside the new. Full table for consumers: `_tmp/2026-11-29-one-set-fold/w6-renames.md`. kol-fxr sets two old names on its own elements (`--kol-kolbox-ctl` on body, `--kol-folio-*` on `.write-type`): those overrides still land for the window, and a host moving them should move to the new name only after the drop or set both.
+
+| Alias | Package | Replacement | Since |
+|---|---|---|---|
+| property `--kol-kolbox-ctl` | theme | `--kol-ctl`, the one control height (24); during the window `--kol-ctl` is read from the old name at every element, so an override of the old name lands as before | 2026-11-29 |
+| properties `--kol-kolbox-text`, `-text-lh`, `-text-ls` | theme | `--kol-ui-text`, `--kol-ui-text-lh`, `--kol-ui-text-ls` (11 / 16 / 0.005em) | 2026-11-29 |
+| properties `--kol-kolbox-label-weight`, `-row-weight`, `-title-weight` | theme | `--kol-ui-label-weight`, `--kol-ui-row-weight`, `--kol-ui-title-weight` | 2026-11-29 |
+| properties `--kol-kolbox-field`, `-field-strong`, `-line`, `-canvas`, `-track`, `-track-active`, `-ruler-ink`, `-tooltip` | theme | `--kol-ui-field`, `--kol-ui-field-strong`, `--kol-ui-line`, `--kol-ui-canvas`, `--kol-ui-track`, `--kol-ui-track-active`, `--kol-ui-ruler-ink`, `--kol-ui-tooltip` | 2026-11-29 |
+| properties `--kol-kolbox-popover-w`, `-modal-w` | theme | `--kol-popover-w`, `--kol-modal-w`, already the panel shell's (the kolbox theme sets 240 and 480) | 2026-11-29 |
+| properties `--kol-kolbox-rail-w`, `-rail-w-collapsed`, `-timeline-h`, `-timeline-h-expanded` | theme | `--kol-rail-docked-w`, `--kol-rail-docked-w-collapsed`, `--kol-timeline-h`, `--kol-timeline-h-expanded`, already there since W4 | 2026-11-29 |
+| property `--kol-kolbox-search-w` | theme | `--kol-command-w` (576), now set on `:root` | 2026-11-29 |
+| property `--kol-kolbox-row-cols` | component | `--kol-field-pair-cols`; FieldPair still reads the old name first, so a host's own section setting it lands | 2026-11-29 |
+| properties `--kol-folio-*` (paper, ink, muted, rule, surface, mint, green, accent, accent-soft, page, page-ink, kol-light, kol-dark, kol-surface, prose-size) | theme | `--kol-reader-*`, the same suffixes; the parts read the old name first, so a host setting it on its own element lands | 2026-11-29 |
+| attributes `data-folio-theme`, `data-folio-palette`, `data-folio-accent` | theme | `data-reader-theme`, `data-reader-palette`, `data-reader-accent`; the old switches keep their rules | 2026-11-29 |
+| theme variant `data-theme-variant="folio"` | theme | `data-theme-variant="kolbox"` (P3, folio wears the kolbox theme); its three blocks kept unchanged in kol-color.css's alias block | 2026-11-29 |
+| attribute `data-kolbox-overlay` | component | `data-overlay`; every layer stamps both, and the layer stack still counts a host layer that carries only the old one | 2026-11-29 |
+| attribute `data-kolbox-popover` | component | `data-panel-shell` (PanelShell stamps both) | 2026-11-29 |
+| attribute `data-kolbox-menu` | component | `data-menu-panel`, already on the same panel (Menu stamps both) | 2026-11-29 |
+| attribute `data-kolbox-search` | component | `data-search-panel` (CommandOverlay's grouped panel stamps both) | 2026-11-29 |
+| classes `kol-kolbox-{title,rail-title,body,document,brand,section,label,row,help,value,meta}` | theme | `kol-ui-*`, the same roles (kol-type-ui-classes.css) | 2026-11-29 |
+| classes `kol-folio-{wordmark,title,figure,chapter,section,book,shelf,row,glyph,nav,body,control,meta,meta-sm,label,prose}` | theme | `kol-reader-*`, the same roles (kol-type-reader-classes.css) | 2026-11-29 |
+| files `kol-type-kolbox-classes.css`, `kol-type-folio-classes.css` | theme | `kol-type-ui-classes.css`, `kol-type-reader-classes.css`; the old files import the new | 2026-11-29 |
+| class `kol-kolbox-surface` | theme | `kol-overlay-surface`, the one floating surface | 2026-11-29 |
+| class `kol-kolbox-icon` | theme | `kol-icon-hairline`, a glyph on a 1px unscaled line | 2026-11-29 |
+| class `kol-kolbox-chevron` | theme | `kol-chevron`, the 12 box with the 8 glyph | 2026-11-29 |
+| module `utilities/kolboxGlyph` (`KolboxGlyph`) | component | `utilities/IconGlyph` (`IconGlyph`), the same component; the old module re-exports it | 2026-11-29 |
+
 ## Icon names — 2026-11-28
 
 kol-icons, interface set (plan-2026-11-23-icons-to-code W16.5). The iconset file's Interface page is the set; these names left it with no successor drawing. Their files are in `_tmp/2026-11-28-icons-interface/retired/`, out of the tree since 2026-11-28 and not yet published. The rule is the ledger's: they drop from a release only after the estate scan on the iMac (`pnpm retirements`) shows who still names them; this gate reads barrel exports, and an icon name is not one, so the lists are kept here by hand and come off when that release ships.
@@ -175,6 +279,17 @@ kol-icons, interface set (plan-2026-11-23-icons-to-code W16.5). The iconset file
 - **Round 2, also:** `folder-gear` left the page and is an alias of `folder`. `user-circle` drew the same as `circle-user` and is its alias, file in `_tmp/2026-11-28-icons-interface/retired/circle/`. Signal's plain shapes resolve to Interface, the base set: `ascii-backslash` to `backslash`, `ascii-pipe` to `pipe`, `ascii-dot` to `dot`, `ascii-block` to `rectangle`, `ascii-block-solid` to `square-solid`, `dither-diamond` to `instance-inset`, `dither-diamond-solid` to `instance-inset-solid`; files in `_tmp/2026-11-28-icons-interface/retired/signal/`. These are permanent aliases in `aliases.json`, not drops, so no consumer breaks.
 
 ## History
+
+- 2026-11-29 — **The theme words leave the names** (plan-2026-11-29-one-set-fold W6): 23 `--kol-kolbox-*` and 15 `--kol-folio-*` properties, 4 `data-kolbox-*` and 3 `data-folio-*` attributes, 30 classes, 2 theme files and `KolboxGlyph` take plain names (the Theme names table above); the `folio` theme variant is kept in the alias block. Nothing renders differently. Drop after 2026-12-29.
+
+- 2026-11-29 — **CommandOverlay, ShortcutsOverlay, SelectionOverlay and ReadingContents are one set; W3 is closed** (plan-2026-11-29-one-set-fold W3 run 3): no export renamed. Their theme words are accepted and draw the plain builds above (`groups`, `mode="commands"`, `variant="search"`, `variant="corners"`) or nothing; the grouped search modal's width is `--kol-command-w`. Toast had no branch and is unchanged. The removed paths and selectors are in `_tmp/2026-11-29-one-set-fold/` (`*.pre-w3c.*`, `kol-components-w3c-removed-selectors.css`).
+- 2026-11-29 — **ButtonGroup, ButtonSplit, AccountMenu, TabsRow, TabsDocument, FindBar and MenuBar are one set** (plan-2026-11-29-one-set-fold W3 run 2): no export renamed. Their theme words are accepted and draw the plain builds above (`icons`, `track`, `compact`, `rail`, the `onMenu` shape) or nothing; the look is the theme's `--kol-btn-group-*`, `--kol-btn-split-fill`, `--kol-account-chip-fill`, `--kol-tabs-track-*`, `--kol-doctabs-*`, `--kol-find-bar-line` and `--kol-menubar-*`. AlignmentGrid's strips name `variant="icons"`. The removed paths and selectors are in `_tmp/2026-11-29-one-set-fold/` (`*.pre-w3b.*`, `*.w3b-removed-selectors.css`).
+- 2026-11-29 — **ColorInputRow, ColorSwatch, SwatchGrid, SwatchControls, AlignmentGrid, ParamBindDot and the spectrum controls are one set** (plan-2026-11-29-one-set-fold W2 runs 3 and 4): no export renamed, so no new rows. Their `variant="kolbox"` and `variant="folio"` are accepted: ColorInputRow's draw `joined` and `variant="readonly"`, SwatchStack's `variant="compact"`, AlignmentGrid's `layout="strips"`, the rest do nothing. The look is the theme's `--kol-color-row-*`, `--kol-swatch-*`, `--kol-swatch-stack-line`, `--kol-bind-*`, `--kol-spectrum-*` and `--kol-wheel-*`. The removed paths and selectors are in `_tmp/2026-11-29-one-set-fold/`.
+- 2026-11-29 — **Slider, QuantityInput, ToggleSwitch, ToggleCheckbox and XYPad are one set** (plan-2026-11-29-one-set-fold W2 run 2): their `variant="kolbox"` and `variant="folio"` are accepted (QuantityInput's draw `controls="field"`); the look is the theme's `--kol-slider-*`, `--kol-switch-*`, `--kol-check-*` and `--kol-xy-*`. The removed paths and selectors are in `_tmp/2026-11-29-one-set-fold/`.
+- 2026-11-29 — **Input, Textarea, FieldPair, LabeledControl and Kbd are one set** (plan-2026-11-29-one-set-fold W2 run 1): `useKolboxField` is an alias of `useFieldCommit`; their `variant="kolbox"` and `variant="folio"` are accepted and do nothing; the look is the theme's `--kol-input-*`, `--kol-textarea-*`, `--kol-label-*` and `--kol-kbd-*`. The removed paths and selectors are in `_tmp/2026-11-29-one-set-fold/`.
+- 2026-11-29 — **Button is one set** (plan-2026-11-29-one-set-fold 1.4): `variant="kolbox"` and `variant="folio"` are accepted and do nothing; the look is the theme's `--kol-btn-*`. The removed paths and selectors are in `_tmp/2026-11-29-one-set-fold/`.
+- 2026-11-29 — **Tooltip and the panel shell are one set** (plan-2026-11-29-one-set-fold 1.1, 1.3): `InTooltipKolbox` and `KolboxShell` are aliases; the `variant` looks of Tooltip, PopoverPanel, ModalShell, ModalDialog and ModalProvider are accepted and do nothing. The removed paths and selectors are in `_tmp/2026-11-29-one-set-fold/`.
+- 2026-11-29 — **`LogoSystem`, `LogoTuner` and `logoInks` dropped, not aged out** (plan-2026-11-29-editor-leaves-the-ds 5.1, on his word: *"fxr has disconnected tuner, so you dont really need it either"*). Never aliases, so never rows: the exports left `kol-component` 0.383.0 with the `@kolkrabbi/kol-tuner` dependency, the board rules left `kol-theme` 0.229.0, BREAKING in both changelogs; sources in `_tmp/2026-11-29-editor-leaves/`. `@kolkrabbi/kol-tuner` 0.1.0 is deprecated on the registry. kol-fxr, their one consumer, had already disconnected them.
 
 - 2026-11-28 — **Interface icon names off the page** (W16.5): 107 outlines, 187 solids and 60 aliases retired to `_tmp/2026-11-28-icons-interface/retired/`; the 21 held in code were settled the same day (10 back on the page, 11 aliases); listed above under Icon names. Renamed and merged names are permanent aliases in `aliases.json`, not ledger rows.
 

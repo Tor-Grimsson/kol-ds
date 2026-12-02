@@ -5,7 +5,7 @@ import { useAppItem } from './AppItem.jsx'
 import { toneClass } from '../utilities/tone.js'
 import Button from '../atoms/Button.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
-import KolboxGlyph from '../utilities/kolboxGlyph.jsx'
+import IconGlyph from '../utilities/IconGlyph.jsx'
 
 /**
  * ContentCard — the card form of the content-card system. Variants differ in
@@ -608,7 +608,7 @@ function ContentCardDefault({
   return turn(<article {...common}>{turned}</article>)
 }
 
-/* ── kolbox (plan-2026-11-18-kolbox-system W31.2 batch 5, 2026-11-18) ─────────────────────────────────────────────────
+/* ── the record card (`file`, kolbox's FileCard; picked by the `file` prop since plan-2026-11-29-one-set-fold W5) ──────────
  * kolbox's FileCard (Figma `FileCard`; round 4 W13, his card law), carried from apps/kolbox/src/home/FileCard.jsx; its
  * geometry is Figma's file browser card, measured (plan-2026-11-23 W6): the cover 16:9 (167 on Figma's 297 card; the
  * file's thumbnail whole, fitted and centred on oq-08), the 24 mark and buttons 16 in from the cover's corners, the foot
@@ -616,10 +616,9 @@ function ContentCardDefault({
  * default card has no twin for: `file` { id, name, thumb, modified, size, mark: { icon, label } }, `onOpen(file)`,
  * `onDownload(file)` (the download beside the star), `onSettings(file)` (the cog), `onRemove(file)` (the trash under
  * it), `onStar(file)` (the star, lit while `file.starred`), `onMenu(file, event)` (right click); each part drawn only when
- * given. `file.icon` names the foot's glyph (default `file`; a folder card passes `folder`).
- * Folio on kolbox (2026-11-22): `media`, a node drawn centred in the cover in place of `file.thumb` (Folio's generated
- * jacket); `meta`, a node in place of the foot's second line (Folio's call number, shelf and flags). Unset, the card
- * draws as before. */
+ * given. `file.icon` names the foot's glyph (default `file`; a folder card passes `folder`). `media`, a node drawn
+ * centred in the cover in place of `file.thumb`; `meta`, a node in place of the foot's second line. The look is kol-theme
+ * `.kol-content-card--record`, read from `--kol-card-line` and `--kol-card-cover` (the kolbox theme sets them). */
 
 /* "2 hours ago" from a stored time, in the browser's own words; the ISO day */
 const RTF_KOLBOX = new Intl.RelativeTimeFormat('en', { numeric: 'always' })
@@ -632,37 +631,38 @@ export const fileAgo = (t) => {
 }
 export const fileDay = (t) => (t ? new Date(t).toISOString().slice(0, 10) : '')
 
-function ContentCardKolbox({ file, media, meta, onOpen, onDownload, onStar, onSettings, onRemove, onMenu }) {
+function ContentCardRecord({ file, media, meta, onOpen, onDownload, onStar, onSettings, onRemove, onMenu, accent }) {
   const stop = (fn) => (e) => { e.stopPropagation(); fn(file, e) }
   return (
     <div
+      data-accent={accent === 'secondary' ? accent : undefined}
       role="listitem"
       tabIndex={0}
       aria-label={file.name}
       onDoubleClick={() => onOpen?.(file)}
       onKeyDown={(e) => { if (e.key === 'Enter' && e.target === e.currentTarget) onOpen?.(file) }}
       onContextMenu={onMenu ? (e) => { e.preventDefault(); onMenu(file, e) } : undefined}
-      className="kol-content-card--kolbox flex cursor-default flex-col overflow-hidden border outline-none"
+      className="kol-content-card--record flex cursor-default flex-col overflow-hidden border outline-none"
       data-file-card={file.id}
     >
       <div className="kol-content-card-cover relative aspect-video min-h-0 shrink-0" data-file-cover>
         {media != null ? <div className="flex size-full items-center justify-center">{media}</div> : file.thumb && <img src={file.thumb} alt="" className="size-full object-contain" />}
         {file.mark && (
           <span className="absolute top-4 left-4">
-            <Tooltip variant="kolbox" label={file.mark.label}>
+            <Tooltip label={file.mark.label}>
               <span role="img" aria-label={file.mark.label} className="kol-content-card-mark kol-content-card-on-panel flex size-6 items-center justify-center" data-file-mark>
-                <KolboxGlyph name={file.mark.icon} />
+                <IconGlyph name={file.mark.icon} />
               </span>
             </Tooltip>
           </span>
         )}
         <span className="absolute top-4 right-4 flex gap-1">
-          {onDownload && <Tooltip variant="kolbox" label="Download"><Button variant="kolbox" iconOnly="download" aria-label="Download" onClick={stop(onDownload)} onDoubleClick={(e) => e.stopPropagation()} className="kol-content-card-on-panel size-6!" /></Tooltip>}
-          {onStar && <Tooltip variant="kolbox" label={file.starred ? 'Unstar' : 'Star'}><Button variant="kolbox" iconOnly="star" aria-label="Star" pressed={!!file.starred} onClick={stop(onStar)} onDoubleClick={(e) => e.stopPropagation()} className="kol-content-card-on-panel size-6!" /></Tooltip>}
+          {onDownload && <Tooltip label="Download"><Button iconOnly="download" aria-label="Download" onClick={stop(onDownload)} onDoubleClick={(e) => e.stopPropagation()} className="kol-content-card-on-panel size-6!" /></Tooltip>}
+          {onStar && <Tooltip label={file.starred ? 'Unstar' : 'Star'}><Button iconOnly="star" aria-label="Star" pressed={!!file.starred} onClick={stop(onStar)} onDoubleClick={(e) => e.stopPropagation()} className="kol-content-card-on-panel size-6!" /></Tooltip>}
         </span>
       </div>
       <div className="kol-content-card-foot flex h-[59px] shrink-0 items-center gap-3 border-t px-4 py-3">
-        <KolboxGlyph name={file.icon ?? 'file'} className="kol-content-card-icon" />
+        <IconGlyph name={file.icon ?? 'file'} className="kol-content-card-icon" />
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="kol-content-card-name truncate">{file.name}</span>
           {meta != null
@@ -673,8 +673,8 @@ function ContentCardKolbox({ file, media, meta, onOpen, onDownload, onStar, onSe
         </div>
         {(onSettings || onRemove) && (
           <span className="-mr-2 flex shrink-0 flex-col" onDoubleClick={(e) => e.stopPropagation()}>
-            {onSettings && <Tooltip variant="kolbox" label="Settings"><Button variant="kolbox" iconOnly="settings-01" aria-label="Settings" onClick={stop(onSettings)} className="size-6!" /></Tooltip>}
-            {onRemove && <Tooltip variant="kolbox" label="Delete"><Button variant="kolbox" iconOnly="trash" aria-label="Delete" onClick={stop(onRemove)} className="size-6!" /></Tooltip>}
+            {onSettings && <Tooltip label="Settings"><Button iconOnly="settings-01" aria-label="Settings" onClick={stop(onSettings)} className="size-6!" /></Tooltip>}
+            {onRemove && <Tooltip label="Delete"><Button iconOnly="trash" aria-label="Delete" onClick={stop(onRemove)} className="size-6!" /></Tooltip>}
           </span>
         )}
       </div>
@@ -682,26 +682,12 @@ function ContentCardKolbox({ file, media, meta, onOpen, onDownload, onStar, onSe
   )
 }
 
-/* ── folio (Folio batch E, 2026-11-22) ─────────────────────────────────────────────────────────────────────────────
- * Folio's cover card, carried from apps/folio's FolioShelf ("Fresh on your shelf"): the `media` (Folio's generated
- * jacket, a node the caller draws at the card's width) over three lines 6 apart, 12 under the cover: the `title` in
- * Folio's shelf type, two lines held open and underlined on hover, the `meta` (chapters or call number) and the `label`
- * (the shelf, with its language flags) in Folio's meta type, muted. The whole card is one link: `href`, drawn by
- * `linkComponent` (a router's Link; default `a`); `style` carries the caller's width cap. */
-function ContentCardFolio({ media, title, meta, label, href, linkComponent: L = 'a', style, className = '' }) {
-  return (
-    <L {...(L === 'a' ? { href } : { to: href })} className={`kol-content-card--folio group flex min-w-0 flex-1 flex-col gap-[12px] ${className}`.trim()} style={style}>
-      {media}
-      <span className="flex flex-col gap-[6px]">
-        <span className="kol-folio-shelf line-clamp-2 min-h-[38px] group-hover:underline">{title}</span>
-        {meta != null && <span className="kol-folio-meta kol-content-card-muted">{meta}</span>}
-        {label != null && <span className="kol-folio-meta-sm kol-content-card-muted flex items-center gap-[6px]">{label}</span>}
-      </span>
-    </L>
-  )
-}
+/* the old theme words: accepted and nothing; a `file` draws the record card, as `variant="kolbox"` did, else the default
+   card (W5, on the retirement ledger). Folio's cover card went to `_tmp/2026-11-29-one-set-fold/ContentCard.pre-w5.jsx`;
+   apps/folio draws it itself. */
+const THEME_WORDS = ['kolbox', 'folio']
 
-export default function ContentCard(props) {
-  if (props.variant === 'folio') return <ContentCardFolio {...props} />
-  return props.variant === 'kolbox' ? <ContentCardKolbox {...props} /> : <ContentCardDefault {...props} />
+export default function ContentCard({ variant, ...props }) {
+  if (props.file) return <ContentCardRecord {...props} />
+  return <ContentCardDefault {...props} variant={THEME_WORDS.includes(variant) ? undefined : variant} />
 }

@@ -52,6 +52,7 @@ export default function OriginPicker({
   tone = 'default',
   ariaLabel = 'Origin',
   className = '',
+  accent,
 }) {
   const refs = useRef([])
   const sel = [STEPS.indexOf(value?.[0]), STEPS.indexOf(value?.[1])]
@@ -75,6 +76,7 @@ export default function OriginPicker({
 
   return (
     <div
+      data-accent={accent === 'secondary' ? accent : undefined}
       role="radiogroup"
       aria-label={ariaLabel}
       className={[

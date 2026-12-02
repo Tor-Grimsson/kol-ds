@@ -348,116 +348,6 @@ importers:
         specifier: workspace:*
         version: link:../../packages/markdown
 
-  apps/editor:
-    dependencies:
-      '@kolkrabbi/design-editor':
-        specifier: workspace:*
-        version: link:../../packages/design-editor
-      '@kolkrabbi/kol-brand':
-        specifier: workspace:*
-        version: link:../../packages/brand
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-hardware':
-        specifier: workspace:*
-        version: link:../../packages/hardware
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-media-client':
-        specifier: workspace:*
-        version: link:../../packages/media-client
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      media-fixture:
-        specifier: workspace:*
-        version: link:../media-fixture
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-      vite-plugin-svgr:
-        specifier: ^5.2.0
-        version: 5.2.0(rollup@4.62.2)(typescript@6.0.3)(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-
-  apps/editor-hub:
-    dependencies:
-      '@kolkrabbi/design-editor':
-        specifier: workspace:*
-        version: link:../../packages/design-editor
-      '@kolkrabbi/kol-brand':
-        specifier: workspace:*
-        version: link:../../packages/brand
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-media-client':
-        specifier: workspace:*
-        version: link:../../packages/media-client
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      media-fixture:
-        specifier: workspace:*
-        version: link:../media-fixture
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      react-router-dom:
-        specifier: ^7.14.2
-        version: 7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-      vite-plugin-svgr:
-        specifier: ^5.2.0
-        version: 5.2.0(rollup@4.62.2)(typescript@6.0.3)(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-
   apps/folio:
     dependencies:
       '@codemirror/autocomplete':
@@ -939,143 +829,6 @@ importers:
         specifier: ^8.0.10
         version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
 
-  apps/mixer:
-    dependencies:
-      '@floating-ui/react':
-        specifier: ^0.27.19
-        version: 0.27.19(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@kolkrabbi/kol-brand':
-        specifier: workspace:*
-        version: link:../../packages/brand
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-hardware':
-        specifier: workspace:*
-        version: link:../../packages/hardware
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-media-client':
-        specifier: workspace:*
-        version: link:../../packages/media-client
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      embla-carousel-react:
-        specifier: ^8.6.0
-        version: 8.6.0(react@19.2.7)
-      embla-carousel-wheel-gestures:
-        specifier: ^8.1.0
-        version: 8.1.0(embla-carousel@8.6.0)
-      gsap:
-        specifier: ^3.15.0
-        version: 3.15.0
-      pixi.js:
-        specifier: ^8.19.0
-        version: 8.20.1
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-colorful:
-        specifier: ^5.8.0
-        version: 5.8.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      react-router-dom:
-        specifier: ^7.14.2
-        version: 7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-
-  apps/mixer-hub:
-    dependencies:
-      '@floating-ui/react':
-        specifier: ^0.27.19
-        version: 0.27.19(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@kolkrabbi/kol-brand':
-        specifier: workspace:*
-        version: link:../../packages/brand
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-hardware':
-        specifier: workspace:*
-        version: link:../../packages/hardware
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-media-client':
-        specifier: workspace:*
-        version: link:../../packages/media-client
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      embla-carousel-react:
-        specifier: ^8.6.0
-        version: 8.6.0(react@19.2.7)
-      embla-carousel-wheel-gestures:
-        specifier: ^8.1.0
-        version: 8.1.0(embla-carousel@8.6.0)
-      gsap:
-        specifier: ^3.15.0
-        version: 3.15.0
-      media-fixture:
-        specifier: workspace:*
-        version: link:../media-fixture
-      pixi.js:
-        specifier: ^8.19.0
-        version: 8.20.1
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-colorful:
-        specifier: ^5.8.0
-        version: 5.8.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      react-router-dom:
-        specifier: ^7.14.2
-        version: 7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-
   apps/note-hub:
     dependencies:
       '@floating-ui/react':
@@ -1233,137 +986,6 @@ importers:
       voyager-fixture:
         specifier: workspace:*
         version: link:../voyager-fixture
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-
-  apps/rack:
-    dependencies:
-      '@floating-ui/react':
-        specifier: ^0.27.19
-        version: 0.27.19(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@kolkrabbi/kol-brand':
-        specifier: workspace:*
-        version: link:../../packages/brand
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-hardware':
-        specifier: workspace:*
-        version: link:../../packages/hardware
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      gsap:
-        specifier: ^3.13.0
-        version: 3.15.0
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-colorful:
-        specifier: ^5.8.0
-        version: 5.8.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      react-router-dom:
-        specifier: ^7.14.2
-        version: 7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-      three:
-        specifier: ^0.185.1
-        version: 0.185.1
-      use-context-selector:
-        specifier: ^2.0.0
-        version: 2.0.0(react@19.2.7)(scheduler@0.27.0)
-      webm-muxer:
-        specifier: ^5.1.4
-        version: 5.1.4
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-
-  apps/rack-hub:
-    dependencies:
-      '@floating-ui/react':
-        specifier: ^0.27.19
-        version: 0.27.19(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@kolkrabbi/kol-brand':
-        specifier: workspace:*
-        version: link:../../packages/brand
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-hardware':
-        specifier: workspace:*
-        version: link:../../packages/hardware
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      gsap:
-        specifier: ^3.13.0
-        version: 3.15.0
-      media-fixture:
-        specifier: workspace:*
-        version: link:../media-fixture
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-colorful:
-        specifier: ^5.8.0
-        version: 5.8.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      react-router-dom:
-        specifier: ^7.14.2
-        version: 7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-      three:
-        specifier: ^0.185.1
-        version: 0.185.1
-      use-context-selector:
-        specifier: ^2.0.0
-        version: 2.0.0(react@19.2.7)(scheduler@0.27.0)
-      webm-muxer:
-        specifier: ^5.1.4
-        version: 5.1.4
     devDependencies:
       '@vitejs/plugin-react':
         specifier: ^6.0.1
@@ -1675,49 +1297,6 @@ importers:
         specifier: ^8.0.10
         version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
 
-  apps/tuner:
-    dependencies:
-      '@floating-ui/react':
-        specifier: ^0.27.19
-        version: 0.27.19(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../../packages/component
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../../packages/framework
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../../packages/icons
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../../packages/shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
-      '@kolkrabbi/kol-tuner':
-        specifier: workspace:*
-        version: link:../../packages/tuner
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      react:
-        specifier: ^19.2.0
-        version: 19.2.7
-      react-dom:
-        specifier: ^19.2.0
-        version: 19.2.7(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-    devDependencies:
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-
   apps/voyager-fixture: {}
 
   apps/workshop-fixture:
@@ -1779,9 +1358,6 @@ importers:
       '@kolkrabbi/kol-search':
         specifier: workspace:^
         version: link:../search
-      '@kolkrabbi/kol-tuner':
-        specifier: workspace:^
-        version: link:../tuner
       embla-carousel-react:
         specifier: ^8.6.0
         version: 8.6.0(react@19.2.7)
@@ -1909,88 +1485,6 @@ importers:
       '@kolkrabbi/kol-theme':
         specifier: workspace:^
         version: link:../theme
-
-  packages/design-editor:
-    dependencies:
-      colord:
-        specifier: ^2.9.3
-        version: 2.10.0
-      d3-delaunay:
-        specifier: ^6.0.4
-        version: 6.0.4
-      d3-force:
-        specifier: ^3.0.0
-        version: 3.0.0
-      mediabunny:
-        specifier: ^1.54.0
-        version: 1.55.6
-      opentype.js:
-        specifier: ^2.0.0
-        version: 2.0.0
-      paper:
-        specifier: ^0.12.18
-        version: 0.12.18
-      pixi-filters:
-        specifier: ^6.1.5
-        version: 6.1.5(pixi.js@8.20.1)
-      pixi.js:
-        specifier: ^8.19.0
-        version: 8.20.1
-      simplex-noise:
-        specifier: ^4.0.3
-        version: 4.0.3
-      three:
-        specifier: ^0.185.1
-        version: 0.185.1
-    devDependencies:
-      '@kolkrabbi/kol-component':
-        specifier: workspace:*
-        version: link:../component
-      '@kolkrabbi/kol-dashboards':
-        specifier: workspace:*
-        version: link:../dashboards
-      '@kolkrabbi/kol-framework':
-        specifier: workspace:*
-        version: link:../framework
-      '@kolkrabbi/kol-hardware':
-        specifier: workspace:*
-        version: link:../hardware
-      '@kolkrabbi/kol-icons':
-        specifier: workspace:*
-        version: link:../icons
-      '@kolkrabbi/kol-media-client':
-        specifier: workspace:*
-        version: link:../media-client
-      '@kolkrabbi/kol-shell':
-        specifier: workspace:*
-        version: link:../shell
-      '@kolkrabbi/kol-theme':
-        specifier: workspace:*
-        version: link:../theme
-      '@kolkrabbi/kol-tuner':
-        specifier: workspace:*
-        version: link:../tuner
-      '@tailwindcss/vite':
-        specifier: ^4.2.4
-        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      '@vitejs/plugin-react':
-        specifier: ^6.0.1
-        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
-      react:
-        specifier: ^19.0.0
-        version: 19.2.7
-      react-dom:
-        specifier: ^19.0.0
-        version: 19.2.7(react@19.2.7)
-      tailwindcss:
-        specifier: ^4.2.4
-        version: 4.3.1
-      vite:
-        specifier: ^8.0.10
-        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-      vite-plugin-svgr:
-        specifier: ^5.2.0
-        version: 5.2.0(rollup@4.62.2)(typescript@6.0.3)(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
 
   packages/foundry:
     dependencies:
@@ -2235,8 +1729,6 @@ importers:
 
   packages/theme: {}
 
-  packages/tuner: {}
-
   packages/workshop:
     dependencies:
       '@kolkrabbi/kol-brand':
@@ -2282,9 +1774,6 @@ importers:
 
   showcase:
     dependencies:
-      '@kolkrabbi/design-editor':
-        specifier: workspace:*
-        version: link:../packages/design-editor
       '@kolkrabbi/kol-brand':
         specifier: workspace:^
         version: link:../packages/brand
@@ -3286,9 +2775,6 @@ packages:
   '@pdf-lib/upng@1.0.1':
     resolution: {integrity: sha512-dQK2FUMQtowVP00mtIksrlZhdFXQZPC+taih1q4CvPZ5vqdxR/LKBaFg0oAfzd1GlHZXXSPdQfzQnt+ViGvEIQ==}
 
-  '@pixi/colord@2.9.6':
-    resolution: {integrity: sha512-nezytU2pw587fQstUu1AsJZDVEynjskwOL+kibwcdxsMBFqPsFFNA7xl0ii/gXuDi6M0xj3mfRJj8pBSc2jCfA==}
-
   '@puppeteer/browsers@2.13.2':
     resolution: {integrity: sha512-5EUZSUIc37H6aIXyWO0Z4y8NlF8NnjgmqeQgOGiswAU7pY0HOo16ho4+alIWmSfdZnjqBRawMsP3I5YqLSn6kw==}
     engines: {node: '>=18'}
@@ -3822,23 +3308,11 @@ packages:
   '@types/doctrine@0.0.9':
     resolution: {integrity: sha512-eOIHzCUSH7SMfonMG1LsC2f8vxBFtho6NGBznK41R84YzPuvSBzrhEps33IsQiOW9+VL6NQ9DbjQJznk/S4uRA==}
 
-  '@types/dom-mediacapture-transform@0.1.12':
-    resolution: {integrity: sha512-d7/QsLRwF864A5mgIM/YrfiglHoYn7zgCcAoJgW404r+2DwnNr7EBbLnCWpmOMgH8y0te73L1AV6H1bmauaWFw==}
-
-  '@types/dom-webcodecs@0.1.13':
-    resolution: {integrity: sha512-O5hkiFIcjjszPIYyUSyvScyvrBoV3NOEEZx/pMlsu44TKzWNkLVBBxnxJz42in5n3QIolYOcBYFCPZZ0h8SkwQ==}
-
-  '@types/earcut@3.0.0':
-    resolution: {integrity: sha512-k/9fOUGO39yd2sCjrbAJvGDEQvRwRnQIZlBz43roGwUZo5SHAmyVvSFyaVVZkicRVCaDXPKlbxrUcBuJoSWunQ==}
-
   '@types/estree-jsx@1.0.5':
     resolution: {integrity: sha512-52CcUVNFyfb1A2ALocQw/Dd1BQFNmSdkuC3BkZ6iqhdMfQz7JWOFRuJFloOzjk+6WijU56m9oKXFAXc7o3Towg==}
 
   '@types/estree@1.0.9':
     resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
-
-  '@types/gradient-parser@0.1.5':
-    resolution: {integrity: sha512-r7K3NkJz3A95WkVVmjs0NcchhHstC2C/VIYNX4JC6tieviUNo774FFeOHjThr3Vw/WCeMP9kAT77MKbIRlO/4w==}
 
   '@types/hast@3.0.4':
     resolution: {integrity: sha512-WPs+bbQw5aCj+x6laNGWLH3wviHtoCv/P3+otBhbOhJgG8qtpdAMlTCxLtsTWA7LH1Oh/bFCHsBn0TPS5m30EQ==}
@@ -3882,9 +3356,6 @@ packages:
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
 
-  '@types/wicg-file-system-access@2020.9.8':
-    resolution: {integrity: sha512-ggMz8nOygG7d/stpH40WVaNvBwuyYLnrg5Mbyf6bmsj/8+gb6Ei4ZZ9/4PNpcPNTT8th9Q8sM8wYmWGjMWLX/A==}
-
   '@types/yauzl@2.10.3':
     resolution: {integrity: sha512-oJoftv0LSuaDZE3Le4DbKX+KS9G36NzOeSap90UIK0yMA/NhKJhqlSGtNDORNRaIbQfzjXDrQa0ytJ6mNRGz/Q==}
 
@@ -3914,13 +3385,6 @@ packages:
         optional: true
       babel-plugin-react-compiler:
         optional: true
-
-  '@webgpu/types@0.1.72':
-    resolution: {integrity: sha512-0cF7RFM2edNoiIS1ODJp0/Gzv4/xSXhwoR0YCza+OWpJWtn4wmo9DvK91aLlH9+uUnwIriP7ZiC3WitmyhuzBw==}
-
-  '@xmldom/xmldom@0.8.15':
-    resolution: {integrity: sha512-/5NV/vDALVFDXgLmfsy9TRCBlKwO2LNBFzpzvb9iIj+jR+eSc6DLYYvVOdivT/jm7MtU6TebYuRmzEOI7w40UA==}
-    engines: {node: '>=10.0.0'}
 
   accepts@1.3.8:
     resolution: {integrity: sha512-PYAthTa2m2VKxuvSD3DPC/Gy+U+sOA1LAuT8mkmRuvw+NACSaeXEQ+NHcVF7rONl6qcaxV3Uuemwawk+7+SJLw==}
@@ -4202,9 +3666,6 @@ packages:
 
   color-name@1.1.4:
     resolution: {integrity: sha512-dOy+3AuW3a2wNbZHIuMZpTcgjGuLU/uBL/ubcZF9OXbDo8ff4O8yVp5Bf0efS8uEoYo5q4Fx7dY9OgQGXgAsQA==}
-
-  colord@2.10.0:
-    resolution: {integrity: sha512-AidJptpBJmjTclAp9BkLwJi0T93fo5epJnbaZslpg6QVzpHjAiveF55mE9AcUJiGMqRHgMDY8soMsQtuNYMHfw==}
 
   combined-stream@1.0.8:
     resolution: {integrity: sha512-FQN4MRfuJeHf7cBbBMJFXhKSDq+2kAArBlmRBvcvFE5BB1HZKXtSFASDhdlz9zOYwxh8lDdnvmMOe/+5cdoEdg==}
@@ -4539,9 +4000,6 @@ packages:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
     engines: {node: '>= 0.4'}
 
-  earcut@3.2.3:
-    resolution: {integrity: sha512-vnS4AVwp1KHAF13i1vp1/2D5evWy3k5u/iW/B81QVsUZtV8cv2tU0b2VNFlqvh4kYwrFMDdjPCfAmfyJW9y14Q==}
-
   ee-first@1.1.1:
     resolution: {integrity: sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==}
 
@@ -4557,12 +4015,6 @@ packages:
     resolution: {integrity: sha512-fMVUDUEx0/uIEDM0Mz3dHznDhfX+znCCDCeIophYb1QGVM7YThSWX+wz11zlYwWFOr74b4QLGg0hrGPJeG2s4A==}
     peerDependencies:
       embla-carousel: 8.6.0
-
-  embla-carousel-wheel-gestures@8.1.0:
-    resolution: {integrity: sha512-J68jkYrxbWDmXOm2n2YHl+uMEXzkGSKjWmjaEgL9xVvPb3HqVmg6rJSKfI3sqIDVvm7mkeTy87wtG/5263XqHQ==}
-    engines: {node: '>=10'}
-    peerDependencies:
-      embla-carousel: ^8.0.0 || ~8.0.0-rc03
 
   embla-carousel@8.6.0:
     resolution: {integrity: sha512-SjWyZBHJPbqxHOzckOfo8lHisEaJWmwd23XppYFYVh10bU66/Pn5tkVkbkCMZVdbUE5eTCI2nD8OyIP4Z+uwkA==}
@@ -4687,9 +4139,6 @@ packages:
   esutils@2.0.3:
     resolution: {integrity: sha512-kVscqXk4OCp68SZ0dkgEKVi6/8ij300KBWTJq32P/dYeWTSwK41WyTxalN1eRmA5Z9UU/LX9D7FWSmV9SAYx6g==}
     engines: {node: '>=0.10.0'}
-
-  eventemitter3@5.0.4:
-    resolution: {integrity: sha512-mlsTRyGaPBjPedk6Bvw+aqbsXDtoAyAzm5MO7JgU+yVRyMQ5O8bD4Kcci7BS85f93veegeCPkL8R4GLClnjLFw==}
 
   events-universal@1.0.1:
     resolution: {integrity: sha512-LUd5euvbMLpwOF8m6ivPCbhQeSiYVNb8Vs0fQ8QjXo0JTkEHpz8pxdQf0gStltaPpw0Cca8b39KxvK9cfKRiAw==}
@@ -4839,9 +4288,6 @@ packages:
   get-uri@6.0.5:
     resolution: {integrity: sha512-b1O07XYq8eRuVzBNgJLstU6FYc1tS6wnMtF1I1D9lE8LxZSOGZ7LhxN54yPP6mGw5f2CkXY2BQUL9Fx41qvcIg==}
     engines: {node: '>= 14'}
-
-  gifuct-js@2.1.2:
-    resolution: {integrity: sha512-rI2asw77u0mGgwhV3qA+OEgYqaDn5UNqgs+Bx0FGwSpuqfYn+Ir6RQY5ENNQ8SbIiG/m5gVa7CD5RriO4f4Lsg==}
 
   glob-parent@5.1.2:
     resolution: {integrity: sha512-AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow==}
@@ -5104,9 +4550,6 @@ packages:
   isexe@2.0.0:
     resolution: {integrity: sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw==}
 
-  ismobilejs@1.1.1:
-    resolution: {integrity: sha512-VaFW53yt8QO61k2WJui0dHf4SlL8lxBofUuUmwBo0ljPk0Drz2TiuDW4jo3wDcv41qy/SxrJ+VAzJ/qYqsmzRw==}
-
   jackspeak@4.2.3:
     resolution: {integrity: sha512-ykkVRwrYvFm1nb2AJfKKYPr0emF6IiXDYUaFx4Zn9ZuIH7MrzEZ3sD5RlqGXNRpHtvUHJyOnCEFxOlNDtGo7wg==}
     engines: {node: 20 || >=22}
@@ -5114,9 +4557,6 @@ packages:
   jiti@2.7.0:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
     hasBin: true
-
-  js-binary-schema-parser@2.0.3:
-    resolution: {integrity: sha512-xezGJmOb4lk/M1ZZLTR/jaBHQ4gG/lqQnJqdIv4721DMggsa1bDVlHXNeHYogaIEHD9vCRv0fcL4hMA+Coarkg==}
 
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
@@ -5363,9 +4803,6 @@ packages:
     resolution: {integrity: sha512-dq+qelQ9akHpcOl/gUVRTxVIOkAJ1wR3QAvb4RsVjS8oVoFjDGTc679wJYmUmknUF5HwMLOgb5O+a3KxfWapPQ==}
     engines: {node: '>= 0.6'}
 
-  mediabunny@1.55.6:
-    resolution: {integrity: sha512-IuwxlL8GQ5qODxvdj0mm5bUumrwTr13ooX0UygsrT2u1uwERjV1Awv/zuFoY5iNeYic6SQU78BcGcGLnDgPQ9g==}
-
   merge2@1.4.1:
     resolution: {integrity: sha512-8q7VEgMJW4J8tcfVPy8g09NcQwZdbwFEqhe/WZkoIzjn/3TGDwtOCYtXGxA3O8tPzpczCCDgv+P2P5y00ZJOOg==}
     engines: {node: '>= 8'}
@@ -5590,10 +5027,6 @@ packages:
     deprecated: This version should be ignored, it was meant to be published as 2.0.0 but got published as 1.3.5 by mistake. As of May 6th 2026 the latest v1 release is v1.3.4
     hasBin: true
 
-  opentype.js@2.0.0:
-    resolution: {integrity: sha512-kCyjv6xdDY1W/jLWZ/L3QhhTlKUqDZMQ5+Jdlw12b3dXkKNpYBqqlMMj0YDQPShWFTMwgZI1hG14kN3XUDSg/A==}
-    hasBin: true
-
   outdent@0.5.0:
     resolution: {integrity: sha512-/jHxFIzoMXdqPzTaCpFzAAWhpkSjZPF4Vsn6jAfNpmbH/ymsmd7Qc6VE9BGn0L6YMj6uwpQLxCECpus4ukKS9Q==}
 
@@ -5645,10 +5078,6 @@ packages:
   pako@1.0.11:
     resolution: {integrity: sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw==}
 
-  paper@0.12.18:
-    resolution: {integrity: sha512-ZSLIEejQTJZuYHhSSqAf4jXOnii0kPhCJGAnYAANtdS72aNwXJ9cP95tZHgq1tnNpvEwgQhggy+4OarviqTCGw==}
-    engines: {node: '>=8.0.0'}
-
   parent-module@1.0.1:
     resolution: {integrity: sha512-GQ2EWRpQV8/o+Aw8YqtfZZPfNRWZYkbidE9k5rpl/hC3vtHHBfGm2Ifi6qWV+coDGkrUKZAxE3Lot5kcsRlh+g==}
     engines: {node: '>=6'}
@@ -5659,9 +5088,6 @@ packages:
   parse-json@5.2.0:
     resolution: {integrity: sha512-ayCKvm/phCGxOkYRSCM82iDwct8/EonSEgCSxWxD7ve6jHggsFl4fZVQBPRNgQoKiuV/odhFrGzQXZwbifC8Rg==}
     engines: {node: '>=8'}
-
-  parse-svg-path@0.2.0:
-    resolution: {integrity: sha512-Tf7FFIrguPKQwzD4pWnYkR2VOv3raoHeKED80Bm+BYHI3KxC8KsgsGC5+fSMzAGDA6UEk4bHvmi+RsjmL3khpg==}
 
   parse5@7.3.0:
     resolution: {integrity: sha512-IInvU7fabl34qmi9gY8XOVxhYyMyuH2xUNpb2q8/Y+7552KlejkRvqvD19nMoUW/uQGGbqNpA6Tufu5FL5BZgw==}
@@ -5723,14 +5149,6 @@ packages:
   pify@4.0.1:
     resolution: {integrity: sha512-uB80kBFb/tfd68bVleG9T5GGsGPjJrLAUpR5PZIrhBnIaRTQRjqdJSsIKkOP6OAIFbj7GOrcudc5pNjZ+geV2g==}
     engines: {node: '>=6'}
-
-  pixi-filters@6.1.5:
-    resolution: {integrity: sha512-Ewb/J+kxAbaNN+0/ATJbglAJG+skGJfh7BIDP3ILIDdD6wWk1p0pGa25pVf1T8hGBOQSUNVAmwwJBwkj+cyLLA==}
-    peerDependencies:
-      pixi.js: '>=8.0.0-0'
-
-  pixi.js@8.20.1:
-    resolution: {integrity: sha512-akLVBMLvQbaEViqsmVraK0Njer1q4Q4lm4iNKuzvBiFrV8q+6/+HluJN3sWIwO663IBeQtUUS/CaXFJZs6ffXQ==}
 
   playwright-core@1.63.0:
     resolution: {integrity: sha512-rYCsBF/M5HjUch52bbtVONEFjv6Xu8sm8h72dNlR5bzIE1fvC/bxgspzkjSfU+MweEMmPM8KJebG6nnyxo5mCg==}
@@ -5816,12 +5234,6 @@ packages:
 
   queue@6.0.2:
     resolution: {integrity: sha512-iHZWu+q3IdFZFX36ro/lKBkSvfkztY5Y7HMiPlOUjhupPcG2JMfst2KKEpu5XndviX/3UhFbRngUPNKtgvtZiA==}
-
-  react-colorful@5.8.1:
-    resolution: {integrity: sha512-oz68bhsnFWnpDf1ZR8daiQbYpXUnM2h2J6hl9Zg2rTpM/DU6vCqe1E+CpqmqLnJucMZetHZeifSAfJ+geN9lcA==}
-    peerDependencies:
-      react: '>=16.8.0'
-      react-dom: '>=16.8.0'
 
   react-docgen@8.0.3:
     resolution: {integrity: sha512-aEZ9qP+/M+58x2qgfSFEWH1BxLyHe5+qkLNJOZQb5iGS017jpbRnoKhNRrXPeA6RfBrZO5wZrT9DMC1UqE1f1w==}
@@ -6058,9 +5470,6 @@ packages:
     resolution: {integrity: sha512-bzyZ1e88w9O1iNJbKnOlvYTrWPDl46O1bG0D3XInv+9tkPrxrN8jUUTiFlDkkmKWgn1M6CfIA13SuGqOa9Korw==}
     engines: {node: '>=14'}
 
-  simplex-noise@4.0.3:
-    resolution: {integrity: sha512-qSE2I4AngLQG7BXqoZj51jokT4WUXe8mOBrvfOXpci8+6Yu44+/dD5zqDpOx3Ux792eamTd2lLcI8jqFntk/lg==}
-
   slash@3.0.0:
     resolution: {integrity: sha512-g9Q1haeby36OSStwb4ntCGGGaKsaVSjQ68fBxoQcutl5fS1vuY18H3wSt3jFyFtrkx+Kz0V1G85A4MyAdDMi2Q==}
     engines: {node: '>=8'}
@@ -6210,13 +5619,6 @@ packages:
   text-decoder@1.2.7:
     resolution: {integrity: sha512-vlLytXkeP4xvEq2otHeJfSQIRyWxo/oZGEbXrtEEF9Hnmrdly59sUbzZ/QgyWuLYHctCHxFF4tRQZNQ9k60ExQ==}
 
-  three@0.185.1:
-    resolution: {integrity: sha512-5aojFCXKwnjBRZvUnt3WFfEcvUJgkN5LlijRFN95hMy8WVkG4I0QNcJE+OuWvuJ0bOdStrbfXn0pkd6/QyiAlg==}
-
-  tiny-lru@11.4.7:
-    resolution: {integrity: sha512-w/Te7uMUVeH0CR8vZIjr+XiN41V+30lkDdK+NRIDCUYKKuL9VcmaUEmaPISuwGhLlrTGh5yu18lENtR9axSxYw==}
-    engines: {node: '>=12'}
-
   tinyglobby@0.2.17:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
@@ -6353,12 +5755,6 @@ packages:
   url-parse@1.5.10:
     resolution: {integrity: sha512-WypcfiRhfeUP9vvF0j6rw0J3hrWrw6iZv3+22h6iRMJ/8z1Tj6XfLP4DsUix5MhMPnXpiHDoKyoZ/bdCkwBCiQ==}
 
-  use-context-selector@2.0.0:
-    resolution: {integrity: sha512-owfuSmUNd3eNp3J9CdDl0kMgfidV+MkDvHPpvthN5ThqM+ibMccNE0k+Iq7TWC6JPFvGZqanqiGCuQx6DyV24g==}
-    peerDependencies:
-      react: '>=18.0.0'
-      scheduler: '>=0.19.0'
-
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
@@ -6491,10 +5887,6 @@ packages:
     resolution: {integrity: sha512-VwddBukDzu71offAQR975unBIGqfKZpM+8ZX6ySk8nYhVoo5CYaZyzt3YBvYtRtO+aoGlqxPg/B87NGVZ/fu6g==}
     engines: {node: '>=12'}
 
-  webm-muxer@5.1.4:
-    resolution: {integrity: sha512-ditzgFVFbfqPaugkIr4mGhAdob5K9HY6Rzlh7TRsA368yA1sp/m5O7nQCcMLdgFDeNGtFPg8B+MeXLtpzKWX6Q==}
-    deprecated: This library is superseded by Mediabunny. Please migrate to it.
-
   whatwg-encoding@3.1.1:
     resolution: {integrity: sha512-6qN4hJdMwfYBtE3YBTTHhoeuUrDBPZmbQaxWAqSALV/MeEnR5z1xd8UKud2RAkFoPkmB+hli1TZSnyi84xz1vQ==}
     engines: {node: '>=18'}
@@ -6506,10 +5898,6 @@ packages:
 
   whatwg-url@14.2.0:
     resolution: {integrity: sha512-De72GdQZzNTUBBChsXueQUnPKDkg/5A5zp7pFDuQAj5UFoENpiACU0wlCvzpAGnTkj++ihpKwKyYewn/XNUbKw==}
-    engines: {node: '>=18'}
-
-  wheel-gestures@2.3.0:
-    resolution: {integrity: sha512-6b+PIXuKIy0ibVnF04GoijGKGIDwjlYSK7bCgicuQwPLivfjoLeCCK0bwbjyOdrStDTNPlyGFixIj0d0kZzwiQ==}
     engines: {node: '>=18'}
 
   which@2.0.2:
@@ -7601,8 +6989,6 @@ snapshots:
     dependencies:
       pako: 1.0.11
 
-  '@pixi/colord@2.9.6': {}
-
   '@puppeteer/browsers@2.13.2':
     dependencies:
       debug: 4.4.3
@@ -8018,21 +7404,11 @@ snapshots:
 
   '@types/doctrine@0.0.9': {}
 
-  '@types/dom-mediacapture-transform@0.1.12':
-    dependencies:
-      '@types/dom-webcodecs': 0.1.13
-
-  '@types/dom-webcodecs@0.1.13': {}
-
-  '@types/earcut@3.0.0': {}
-
   '@types/estree-jsx@1.0.5':
     dependencies:
       '@types/estree': 1.0.9
 
   '@types/estree@1.0.9': {}
-
-  '@types/gradient-parser@0.1.5': {}
 
   '@types/hast@3.0.4':
     dependencies:
@@ -8074,8 +7450,6 @@ snapshots:
 
   '@types/unist@3.0.3': {}
 
-  '@types/wicg-file-system-access@2020.9.8': {}
-
   '@types/yauzl@2.10.3':
     dependencies:
       '@types/node': 26.6.6
@@ -8107,10 +7481,6 @@ snapshots:
     dependencies:
       '@rolldown/pluginutils': 1.0.1
       vite: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
-
-  '@webgpu/types@0.1.72': {}
-
-  '@xmldom/xmldom@0.8.15': {}
 
   accepts@1.3.8:
     dependencies:
@@ -8346,8 +7716,6 @@ snapshots:
       color-name: 1.1.4
 
   color-name@1.1.4: {}
-
-  colord@2.10.0: {}
 
   combined-stream@1.0.8:
     dependencies:
@@ -8679,8 +8047,6 @@ snapshots:
       es-errors: 1.3.0
       gopd: 1.2.0
 
-  earcut@3.2.3: {}
-
   ee-first@1.1.1: {}
 
   electron-to-chromium@1.5.372: {}
@@ -8694,11 +8060,6 @@ snapshots:
   embla-carousel-reactive-utils@8.6.0(embla-carousel@8.6.0):
     dependencies:
       embla-carousel: 8.6.0
-
-  embla-carousel-wheel-gestures@8.1.0(embla-carousel@8.6.0):
-    dependencies:
-      embla-carousel: 8.6.0
-      wheel-gestures: 2.3.0
 
   embla-carousel@8.6.0: {}
 
@@ -8846,8 +8207,6 @@ snapshots:
       '@types/estree': 1.0.9
 
   esutils@2.0.3: {}
-
-  eventemitter3@5.0.4: {}
 
   events-universal@1.0.1:
     dependencies:
@@ -9005,10 +8364,6 @@ snapshots:
       debug: 4.4.3
     transitivePeerDependencies:
       - supports-color
-
-  gifuct-js@2.1.2:
-    dependencies:
-      js-binary-schema-parser: 2.0.3
 
   glob-parent@5.1.2:
     dependencies:
@@ -9343,15 +8698,11 @@ snapshots:
 
   isexe@2.0.0: {}
 
-  ismobilejs@1.1.1: {}
-
   jackspeak@4.2.3:
     dependencies:
       '@isaacs/cliui': 9.0.0
 
   jiti@2.7.0: {}
-
-  js-binary-schema-parser@2.0.3: {}
 
   js-tokens@4.0.0: {}
 
@@ -9718,11 +9069,6 @@ snapshots:
       '@types/mdast': 4.0.4
 
   media-typer@0.3.0: {}
-
-  mediabunny@1.55.6:
-    dependencies:
-      '@types/dom-mediacapture-transform': 0.1.12
-      '@types/dom-webcodecs': 0.1.13
 
   merge2@1.4.1: {}
 
@@ -10097,8 +9443,6 @@ snapshots:
 
   opentype.js@1.3.5: {}
 
-  opentype.js@2.0.0: {}
-
   outdent@0.5.0: {}
 
   outvariant@1.4.3: {}
@@ -10153,8 +9497,6 @@ snapshots:
 
   pako@1.0.11: {}
 
-  paper@0.12.18: {}
-
   parent-module@1.0.1:
     dependencies:
       callsites: 3.1.0
@@ -10175,8 +9517,6 @@ snapshots:
       error-ex: 1.3.4
       json-parse-even-better-errors: 2.3.1
       lines-and-columns: 1.2.4
-
-  parse-svg-path@0.2.0: {}
 
   parse5@7.3.0:
     dependencies:
@@ -10223,24 +9563,6 @@ snapshots:
   picomatch@4.0.4: {}
 
   pify@4.0.1: {}
-
-  pixi-filters@6.1.5(pixi.js@8.20.1):
-    dependencies:
-      '@types/gradient-parser': 0.1.5
-      pixi.js: 8.20.1
-
-  pixi.js@8.20.1:
-    dependencies:
-      '@pixi/colord': 2.9.6
-      '@types/earcut': 3.0.0
-      '@webgpu/types': 0.1.72
-      '@xmldom/xmldom': 0.8.15
-      earcut: 3.2.3
-      eventemitter3: 5.0.4
-      gifuct-js: 2.1.2
-      ismobilejs: 1.1.1
-      parse-svg-path: 0.2.0
-      tiny-lru: 11.4.7
 
   playwright-core@1.63.0: {}
 
@@ -10355,11 +9677,6 @@ snapshots:
   queue@6.0.2:
     dependencies:
       inherits: 2.0.4
-
-  react-colorful@5.8.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7):
-    dependencies:
-      react: 19.2.7
-      react-dom: 19.2.7(react@19.2.7)
 
   react-docgen@8.0.3:
     dependencies:
@@ -10713,8 +10030,6 @@ snapshots:
 
   signal-exit@4.1.0: {}
 
-  simplex-noise@4.0.3: {}
-
   slash@3.0.0: {}
 
   slash@5.1.0: {}
@@ -10876,10 +10191,6 @@ snapshots:
     transitivePeerDependencies:
       - react-native-b4a
 
-  three@0.185.1: {}
-
-  tiny-lru@11.4.7: {}
-
   tinyglobby@0.2.17:
     dependencies:
       fdir: 6.5.0(picomatch@4.0.4)
@@ -11006,11 +10317,6 @@ snapshots:
       querystringify: 2.2.0
       requires-port: 1.0.0
 
-  use-context-selector@2.0.0(react@19.2.7)(scheduler@0.27.0):
-    dependencies:
-      react: 19.2.7
-      scheduler: 0.27.0
-
   util-deprecate@1.0.2: {}
 
   vary@1.1.2: {}
@@ -11095,11 +10401,6 @@ snapshots:
 
   webidl-conversions@7.0.0: {}
 
-  webm-muxer@5.1.4:
-    dependencies:
-      '@types/dom-webcodecs': 0.1.13
-      '@types/wicg-file-system-access': 2020.9.8
-
   whatwg-encoding@3.1.1:
     dependencies:
       iconv-lite: 0.6.3
@@ -11110,8 +10411,6 @@ snapshots:
     dependencies:
       tr46: 5.1.1
       webidl-conversions: 7.0.0
-
-  wheel-gestures@2.3.0: {}
 
   which@2.0.2:
     dependencies:

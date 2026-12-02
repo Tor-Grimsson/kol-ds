@@ -1,5 +1,14 @@
 # @kolkrabbi/kol-icons
 
+## 0.75.0 — 2026-11-29
+
+- **New: `folder-solid`**, the `folder` drawing filled (same outline and points, as `star-solid` is to `star`), so a coloured folder carries its colour. `<IconLoader name="folder" variant="solid">` gives it. Tagged.
+
+## 0.74.1 — 2026-11-28
+
+- **`euro` and `pound` are back to their own letterforms.** 0.73.0 shipped them rebuilt as straight points with corner radii, which squared the euro's C and the pound's hook. Restored from the earlier drawings: the euro is the round C with its two bars, now with round caps on every open end; the pound keeps its round hook and foot, with the hook meeting the foot and the crossbar centred on the stem.
+- **`dollar`** takes the drawing as edited in the iconset file on 2026-11-28.
+
 ## 0.74.0 — 2026-11-28
 
 - **Stroke family in the Editor set:** `join-miter`, `join-bevel`, `join-round`, `cap-butt`, `cap-round` and `cap-square` move from Signal's `cap` group to the Editor set's `design` group, redrawn as one family from the iconset file's Editor page. **Look change:** each join is a thin corner with a dashed inner line, each cap the same look, replacing Signal's bent-bar drawings. Names are unchanged, so `<IconLoader>` calls are unchanged; Signal's `cap` group is gone. Old drawings are in `_tmp/2026-11-28-icons-interface/w18/signal-cap-before/`.

@@ -4,20 +4,24 @@
  * RailHeader — the rail kit's title line (RailKit 2026-10-24): title (helper-14 uppercase), a subtitle, the header's
  * actions before the × (which Rail draws). The node Rail's `header` slot takes it; SettingsPanel wears it.
  *
- * `variant="kolbox"` (W31.2 batch 5): kolbox's rail header, with `leading` and `size` md · sm (below).
+ * `docked` (kolbox's rail header, W31.2 batch 5; a plain boolean since plan-2026-11-29-one-set-fold W4 run 1): the header
+ * of a `Rail mode="docked"`, with `leading` and `size` md · sm (below). Chrome in kol-theme `.kol-rail-header--docked`.
+ * `variant="kolbox"` and `"folio"` are accepted and draw it (the retirement ledger).
  *
- * @param {'default'|'kolbox'} [variant='default']
+ * @param {boolean} [docked=false]
  * @param {ReactNode} [title] · {ReactNode} [subtitle] · {ReactNode} [actions] · {string} [className]
  */
-export default function RailHeader({ variant = 'default', title, subtitle, actions, leading, size = 'md', className = '' }) {
-  /* kolbox (plan-2026-11-18-kolbox-system W31.2 batch 5, 2026-11-18): kolbox's RailHeader, carried from
-   * apps/kolbox/src/ui/RailHeader.jsx: a `leading` slot, the title, the `subtitle` as a quiet meta line at the right,
+const THEME_WORDS = ['kolbox', 'folio']
+
+export default function RailHeader({ docked, variant, title, subtitle, actions, leading, size = 'md', className = '' }) {
+  /* docked (kolbox's RailHeader, plan-2026-11-18-kolbox-system W31.2 batch 5, 2026-11-18, carried from
+   * apps/kolbox/src/ui/RailHeader.jsx): a `leading` slot, the title, the `subtitle` as a quiet meta line at the right,
    * the actions; inset 16. `size` md the plain header (48 high), sm the document header (the file's RailHeader 61:11315:
    * 65 high as Figma's, the title on the document voice 13 / 22; below). */
-  if (variant === 'kolbox') {
+  if (docked ?? THEME_WORDS.includes(variant)) {
     const sm = size === 'sm'
     return (
-      <div className={`kol-rail-header--kolbox flex items-center ${sm ? 'items-start! gap-2 pt-[13px] pb-[9px] pr-2 pl-4' : 'h-12 gap-2 px-4'} ${className}`.trim()} data-rail-header>
+      <div className={`kol-rail-header--docked flex items-center ${sm ? 'items-start! gap-2 pt-[13px] pb-[9px] pr-2 pl-4' : 'h-12 gap-2 px-4'} ${className}`.trim()} data-rail-header>
         {leading}
         {sm ? (
           /* sm, the document header: the subtitle is a quiet line UNDER the title, as his reference draws it (2026-11-19);

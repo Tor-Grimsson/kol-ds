@@ -191,49 +191,43 @@ export function SettingsSwitch({ on = false, onChange, disabled = false, disable
  *  the 0.104.0 locked composition, untouched.
  */
 const SETTINGS_GAP = { 3: 'gap-3', 4: 'gap-4', settings: 'gap-[7px]' }
-/* `variant="kolbox"` (plan-2026-11-18-kolbox-system W31.2 batch 5, 2026-11-18): kolbox's RailSection (Figma 27:9309),
- * carried from apps/kolbox/src/ui/RailSection.jsx. A 1px rule at the section's top, then the head: a 40 row, the `label`
- * 16 in, its `end` actions (24 boxes) 4 apart and 8 off the right edge; 4 to the rows, inset 16, 8 apart; 16 under them.
- * With no rows it is the rule and the head alone (41 high). Measured on Figma's own rails (plan-2026-11-23-editor-
- * measured-against-figma W3: Pages, Layers, Page, Styles and Export headers are 40, label 16 in); closed is not empty, so its title and
- * its actions keep the full ink (his "I thought text were white", R3.2).
+/* `variant="rail"` (kolbox's RailSection, Figma 27:9309, plan-2026-11-18-kolbox-system W31.2 batch 5, carried from
+ * apps/kolbox/src/ui/RailSection.jsx; a plain variant since plan-2026-11-29-one-set-fold W4 run 1): the section of a docked
+ * Rail. A 1px rule at the section's top (`--kol-rail-line`), then the head: a 40 row, the `label` 16 in, its `end` actions
+ * (24 boxes) 4 apart and 8 off the right edge; 4 to the rows, inset 16, 8 apart; 16 under them. With no rows it is the rule
+ * and the head alone (41 high). Measured on Figma's own rails (plan-2026-11-23-editor-measured-against-figma W3: Pages,
+ * Layers, Page, Styles and Export headers are 40, label 16 in); closed is not empty, so its title and its actions keep the
+ * full ink (his "I thought text were white", R3.2). Chrome in kol-theme `.kol-section--rail`.
  * THE RAIL'S ONE GRID (plan-2026-11-19-kolbox-whats-left R3.1): in a Rail the rows' tracks are set here, once, as
- * `--kol-kolbox-row-cols`: two field columns and two 16 icon columns, 8 apart (76, 76, 16, 16 in the 240 rail; his
- * design's Stroke row, 149:26890). FieldPair and ColorInputRow kolbox lay out on it; the head's actions sit at the right
- * of the head (above); LabeledControl kolbox's 76 label is the first field column. */
-function LabeledControlSectionKolbox({ label, end, className = '', children }) {
+ * `--kol-field-pair-cols`: two field columns and two 16 icon columns, 8 apart (76, 76, 16, 16 in the 240 rail; his
+ * design's Stroke row, 149:26890). FieldPair and ColorInputRow lay out on it; the head's actions sit at the right of the
+ * head (above); LabeledControl's 76 label is the first field column. */
+function LabeledControlSectionRail({ label, end, className = '', children }) {
   const rows = Children.toArray(children)
   const open = rows.length > 0
   return (
     <section
-      className={`kol-section--kolbox relative flex flex-col gap-1 pt-px ${open ? 'pb-4' : ''} before:absolute before:inset-x-0 before:top-0 before:h-px ${className}`}
+      className={`kol-section--rail relative flex flex-col gap-1 pt-px ${open ? 'pb-4' : ''} before:absolute before:inset-x-0 before:top-0 before:h-px ${className}`}
       data-rail-section={label ?? ''}
     >
       {(label || end) && (
         <header className="flex h-10 items-center pr-2 pl-4">
-          <h3 className="kol-section-title--kolbox min-w-0 flex-1 truncate">{label}</h3>
+          <h3 className="kol-section-title--rail min-w-0 flex-1 truncate">{label}</h3>
           {end && <span className="flex shrink-0 items-center gap-1">{end}</span>}
         </header>
       )}
-      {open && <div className="flex flex-col gap-2 px-4 in-data-rail:[--kol-kolbox-row-cols:minmax(0,1fr)_minmax(0,1fr)_var(--kol-spacing-4)_var(--kol-spacing-4)]">{rows}</div>}
+      {open && <div className="flex flex-col gap-2 px-4 in-data-rail:[--kol-field-pair-cols:minmax(0,1fr)_minmax(0,1fr)_var(--kol-spacing-4)_var(--kol-spacing-4)]">{rows}</div>}
     </section>
   )
 }
 
-/* `variant="folio"` (Folio batch C, 2026-11-22): Folio's SettingGroup, carried class for class. The `label` (12 / 17
- * medium, Folio's ink) 12 over its rows, the rows 8 apart. Chrome in kol-theme `.kol-section--folio`. */
-function LabeledControlSectionFolio({ label, className = '', children }) {
-  return (
-    <div className={`kol-section--folio flex flex-col gap-[12px] ${className}`.trim()}>
-      <p className="kol-section-title--folio">{label}</p>
-      <div className="flex flex-col gap-[8px]">{children}</div>
-    </div>
-  )
-}
+/* the old theme words (W4 run 1, on the retirement ledger): `kolbox` draws `rail`; `folio` (Folio's SettingGroup, its
+ * build in `_tmp/2026-11-29-one-set-fold/SettingsPanel.pre-w4a.jsx`) draws the default section, its 12 and 8 the same */
+const THEME_WORDS = { kolbox: 'rail', folio: undefined }
 
-export function LabeledControlSection(props) {
-  if (props.variant === 'folio') return <LabeledControlSectionFolio {...props} />
-  return props.variant === 'kolbox' ? <LabeledControlSectionKolbox {...props} /> : <LabeledControlSectionBody {...props} />
+export function LabeledControlSection({ variant: variantProp, ...props }) {
+  const variant = variantProp in THEME_WORDS ? THEME_WORDS[variantProp] : variantProp
+  return variant === 'rail' ? <LabeledControlSectionRail {...props} /> : <LabeledControlSectionBody variant={variant} {...props} />
 }
 function LabeledControlSectionBody({ label, end, variant, divided = false, gap, rowGap, collapsible = false, open, defaultOpen = true, onToggle, as: Tag = 'div', children, className = '', ...rest }) {
   const [ownOpen, setOwnOpen] = useState(defaultOpen)

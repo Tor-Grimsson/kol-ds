@@ -3,7 +3,7 @@ title: Candidate apps
 type: reference
 status: active
 created: 2026-09-21
-updated: 2026-09-21
+updated: 2026-11-29
 description: Products the tier absorbs, one at a time
 tags:
   - domain/workflow
@@ -34,7 +34,7 @@ Named by the user, 2026-09-21:
 | Candidate | Known ties in the estate |
 |---|---|
 | The settings + ContentFilters + home system | Shared by kol-fxr, kol-mirror and kol-monitor — the same three repos that produced the `SettingsMastheadCluster` and `SettingsScaffoldFromFxrPage` tickets. A shared shell, which per the concept doc becomes a **package** each app imports, never a copy per app |
-| The fxr editor | Already ships as `@kolkrabbi/design-editor`, the app-tier exception in ARCHITECTURE §4. kol-fxr is its first consumer and still hand-rolls seventeen components (`lobby/inbox/editor-panels-the-held-specs.md`) |
+| The fxr editor | kol-fxr's own: it shipped from here as `@kolkrabbi/design-editor`, the app-tier exception in ARCHITECTURE §4, until it left KOL on 2026-11-29 |
 | The presentation system in the olina brand | kol-client-olina |
 | The brand structure clients get | `packages/brand` + `packages/brand-template` |
 | The 3D / three.js editor | — |

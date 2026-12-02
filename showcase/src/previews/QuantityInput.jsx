@@ -8,8 +8,8 @@ export const sizes = ['sm', 'md', 'lg']
 export default function QuantityInputPreview({ variant = 'default', size = 'md' }) {
   const [qty, setQty] = useState(3)
   const [size16, setSize16] = useState(16)
-  /* folio (Folio batch A, 2026-11-22): the reader's text size, stepping by 2 */
-  if (variant === 'folio') return <div data-folio-theme="light" className="w-48 rounded bg-[var(--kol-folio-paper)] p-4 text-[var(--kol-folio-ink)]"><QuantityInput variant="folio" down="A−" up="A+" downLabel="Smaller text" upLabel="Larger text" value={size16} min={14} max={22} step={2} unit="px" onChange={setSize16} /></div>
+  /* folio: accepted, the field stepper; folio wears the kolbox theme (W2 run 2). The reader's text size, stepping by 2 */
+  if (variant === 'folio') return <div className="w-48"><QuantityInput variant="folio" down="A−" up="A+" downLabel="Smaller text" upLabel="Larger text" value={size16} min={14} max={22} step={2} unit="px" onChange={setSize16} /></div>
   /* kolbox (Folio on kolbox, 2026-11-22): kolbox's field between its − and + icon buttons */
   if (variant === 'kolbox') return <div className="w-48"><QuantityInput variant="kolbox" downLabel="Smaller text" upLabel="Larger text" ariaLabel="Text size" value={size16} min={14} max={22} step={2} unit="px" onChange={setSize16} /></div>
   return (

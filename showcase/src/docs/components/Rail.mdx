@@ -69,7 +69,7 @@ collapses to nothing. `resizable` adds a grab line on the edge that faces the pa
 
 <Api name="Rail" rows={[
   {"prop":"role","type":"patch | page | settings | bottom","def":"—","desc":"The JOB (RailRoles, 2026-10-25): the side, tier, scrim and key of one of the four rails every tool has (RAIL_ROLES), and the phone rule below 768 — the patch rail turns bottom, a settings-shaped rail fills the screen. Explicit props win; useRailKey binds the key."},
-  {"prop":"mode","type":"over | push","def":"over","desc":"Over the page on a scrim, or in the layout pushing it."},
+  {"prop":"mode","type":"over | push | docked","def":"over","desc":"Over the page on a scrim, or in the layout pushing it, or docked: a frame always at its edge (kolbox's rail, 0.391.0) with header, scrolling body, footer and collapsed (49), 240 wide (--kol-rail-docked-w), its edge line --kol-rail-line set by the theme. variant=\"kolbox\" and \"folio\" are accepted and draw it."},
   {"prop":"variant","type":"app | site","def":"—","desc":"The TIER (RailKit, 2026-10-24): the side rail's width when none is given — app and site 380 (--kol-rail-w-app · -site) — and its padding (--kol-pad-rail-app · -site, the overlay inset — 20 · 24 from 768). Unset, the rail is as before."},
   {"prop":"footer","type":"ReactNode","def":"—","desc":"A foot pinned under the scrolling body, drawn as a band with a full-width rule (2026-10-25) — RailFoot is its shape (fxr's transport dock); SettingsFooter's reset on any rail."},
   {"prop":"nav","type":"ReactNode","def":"—","desc":"A rail inside the rail (2026-10-25): RailNav, the collapsed nav rail's 48 icon column, stood at the panel's edge with the header, body and foot padded beside it — the bottom rail over the nav rail carries its views as glyphs under it."},

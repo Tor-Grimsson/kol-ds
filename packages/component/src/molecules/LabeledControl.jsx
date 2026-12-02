@@ -37,15 +37,15 @@
  *            `'settings'` (plan-2026-11-12-float-rails-figma W13.1): the generator settings window's row (`Dialog
  *            variant="settings"`): the label in Inter 10 at oq-64, 6 over the control; `horizontal` puts it beside the
  *            control, 8 apart, the label hugging its text (a `labelWidth` still sets a column).
- *            `'kolbox'` (plan-2026-11-18-kolbox-system W31.2, 2026-11-18): kolbox's row carried class for class, the label
- *            Inter 12 / 16 medium in oq-64. `horizontal`: the label in a 76 column (a `labelWidth` sets another, 160 for a
- *            window's longer labels), 8 from the control, the row at least 28; stacked: the label 4 over a row of controls
- *            4 apart. `controlFirst`: the control at the left, inset 4, then 8 apart the label in Inter 11 / 15, the row as
- *            tall as its control. Chrome in kol-theme `.kol-labeled-control--kolbox`.
- *            `'folio'` (Folio batch C, 2026-11-22): Folio's Setting carried class for class. Stacked: the label (Folio's
- *            label, 10 semibold, tracked, capitals) 8 over the control; `horizontal`: the label (12 / 16 medium) in a 48
- *            column, 12 from the control. Both labels in Folio's muted ink. Chrome in kol-theme `.kol-labeled-control--folio`.
- *   controlFirst — bool, `kolbox` only: the control before its label (kolbox's Clip content row).
+ *            `'kolbox'` and `'folio'` are accepted and do nothing (plan-2026-11-29-one-set-fold W2; their branches are
+ *            in `_tmp/2026-11-29-one-set-fold/`): the look is the theme's. The label's type and ink, its column, the gaps,
+ *            the row's least height and the body are `--kol-label-*` (kol-theme kol-components-molecules.css,
+ *            LabeledControl); the default theme leaves them unset, `data-theme-variant="kolbox"` sets kolbox's (the label
+ *            the UI text 11 / 16 at the label weight in oq-64, horizontal a 76 column 8 from the control and the row at
+ *            least 24, the control cell a row 8 apart; stacked the label 4 over a row of controls 4 apart).
+ *   controlFirst — bool: the control at the left, inset 4, then 8 apart its label (a checkbox row, kolbox's Clip content
+ *            row), the row as tall as its control. The label is the help type (`--kol-label-help-*`; kolbox 11 / 15 in
+ *            oq-64, unset the row's own).
  *   labelClass — the label's type and ink, replacing the variant's (a row that keeps its own label look: Slider's
  *            kol-helper-12, a toggle's words in the settings ink). On `panel` it defaults to kol-helper-8.
  *   children — the control body.
@@ -73,44 +73,11 @@ export default function LabeledControl({
   controlFirst = false,
   ...rest
 }) {
-  if (variant === 'kolbox') {
-    const mark = { 'data-labeled-control': '', ...rest }
-    if (controlFirst) {
-      return (
-        <div {...mark} className={`kol-labeled-control--kolbox flex items-center gap-2 pl-1 ${className}`.trim()}>
-          {children}
-          <span className="kol-labeled-control-help min-w-0 flex-1 truncate">{label}</span>
-        </div>
-      )
-    }
-    if (!(horizontal ?? inline ?? false)) {
-      return (
-        <div {...mark} className={`kol-labeled-control--kolbox flex flex-col gap-1 ${className}`.trim()}>
-          <span className="kol-labeled-control-label">{label}</span>
-          <div className="flex min-w-0 items-center gap-1">{children}</div>
-        </div>
-      )
-    }
+  if (controlFirst) {
     return (
-      <div {...mark} className={`kol-labeled-control--kolbox flex min-h-(--kol-kolbox-ctl) items-center gap-2 ${className}`.trim()}>
-        <span className={`kol-labeled-control-label ${labelWidth == null ? 'w-19 ' : ''}shrink-0 truncate`} style={labelWidth == null ? undefined : { width: labelWidth }}>{label}</span>
-        <div className="flex min-w-0 flex-1 items-center gap-2">{children}</div>
-      </div>
-    )
-  }
-  if (variant === 'folio') {
-    if (horizontal ?? inline ?? false) {
-      return (
-        <div {...rest} className={`kol-labeled-control--folio flex items-center gap-[12px] ${className}`.trim()}>
-          <p className="kol-labeled-control-label w-[48px] shrink-0">{label}</p>
-          <div className="flex min-w-0 flex-1 items-center">{children}</div>
-        </div>
-      )
-    }
-    return (
-      <div {...rest} className={`kol-labeled-control--folio flex flex-col gap-[8px] ${className}`.trim()}>
-        <p className="kol-labeled-control-title">{label}</p>
+      <div data-labeled-control="" {...rest} className={`flex items-center gap-2 pl-1 ${className}`.trim()}>
         {children}
+        <span className="kol-labeled-control-help min-w-0 flex-1 truncate">{label}</span>
       </div>
     )
   }
@@ -131,10 +98,12 @@ export default function LabeledControl({
   }
   const showLabel  = !!label
   const settings = variant === 'settings'
-  const lw = labelWidth ?? (settings ? 'fit-content' : 48)
+  /* the column: the caller's, the settings row's hug, else the theme's (unset 48) */
+  const lw = labelWidth ?? (settings ? 'fit-content' : 'var(--kol-label-w, 48px)')
   const gapClass = settings ? (horizontal ?? inline ? 'gap-2' : 'gap-1.5') : null
   const mark = { 'data-labeled-control': '', ...rest }
-  const labelType = labelClass ?? (settings ? SETTINGS_LABEL : 'kol-helper-10 tracking-widest text-meta')
+  /* the label's own type is the theme's (`.kol-labeled-control-label`, unset kol-helper-10 tracked in the meta ink) */
+  const labelType = labelClass ?? (settings ? SETTINGS_LABEL : 'kol-labeled-control-label')
   /* a display class from the caller replaces the wrapper's own (`hidden md:flex` must hold) */
   const display = DISPLAY.test(className) ? '' : 'flex'
   /* …and so does a gap class: the caller's spacing, not two utilities racing */
@@ -158,7 +127,7 @@ export default function LabeledControl({
      * showed as "C" or not at all. Label on its line, the value under it. */
     const labelAuto = lw === 'auto'
     return (
-      <div {...mark} className={`${display} ${labelAuto ? `flex-col items-start gap-1 sm:flex-row ${text ? 'sm:items-baseline' : 'sm:items-center'} sm:gap-3` : `${text ? 'items-baseline' : 'items-center'} ${ownGap ? '' : gapClass ?? 'gap-3'}`}${className}`}>
+      <div {...mark} className={`${display} ${labelAuto ? `flex-col items-start gap-1 sm:flex-row ${text ? 'sm:items-baseline' : 'sm:items-center'} sm:gap-3` : `kol-labeled-control-row ${text ? 'items-baseline' : 'items-center'} ${ownGap ? '' : gapClass ?? ''}`}${className}`}>
         {showLabel && (
           <span
             /* A LABEL NEVER WRAPS (review 2, § 6.2 — the helper law by construction, 01-foundations/03-typography.md:29):
@@ -169,17 +138,17 @@ export default function LabeledControl({
             {labelInner}
           </span>
         )}
-        <div className={`${text ? 'flex ' : settings ? 'flex items-center ' : ''}${labelAuto ? 'min-w-0 max-w-full sm:overflow-hidden' : 'flex-1 min-w-0'}`}>{children}</div>
+        <div className={`${text ? 'flex ' : settings ? 'flex items-center ' : labelAuto ? '' : 'kol-labeled-control-cell '}${labelAuto ? 'min-w-0 max-w-full sm:overflow-hidden' : 'flex-1 min-w-0'}`}>{children}</div>
       </div>
     )
   }
 
   return (
-    <div {...mark} className={`${display} flex-col ${ownGap ? '' : gapClass ?? 'gap-2'} ${className}`}>
+    <div {...mark} className={`${display} flex-col ${settings ? '' : 'kol-labeled-control-stack'} ${ownGap ? '' : gapClass ?? ''} ${className}`}>
       {showLabel && (
         <span className={labelType}>{labelInner}</span>
       )}
-      {children}
+      {settings ? children : <div className="kol-labeled-control-body">{children}</div>}
     </div>
   )
 }

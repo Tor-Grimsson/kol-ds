@@ -3,7 +3,7 @@ title: App anatomy
 type: reference
 status: draft
 created: 2026-09-26
-updated: 2026-10-29
+updated: 2026-11-29
 description: An app's six layers, engine to fixture
 aliases:
   - app anatomy
@@ -206,7 +206,7 @@ Known tools that ride this anatomy — the roster to be sorted next session:
 - **brand** — on VOYAGER (`apps/voyager-fixture`): `apps/brand` is the HOME over the catalogue and `apps/brand-lab` (2026-10-27); `apps/brand-sections` (apps/brand until then) is the CATALOGUE of brand building blocks (kol-styleguide's blocks in kol-framework's `PageLayout`), and `apps/brand-hub` is a client's HOME — kol-styleguide's `Brand` (BRAND and ASSETS over one manifest) and `BrandGuide` (the guide outline, blank and filled) on kol-framework's `SiteLayout` and the site rail (2026-10-27; it was `AppHub`), with notes · decks · media as opt-in tools and the editor as an opt-in app. That home is what the DS offers the `brand.<domain>` sites (brand.kolkrabbi.io, brand.olina-productions.xyz)
 - **presentation editor** — the deck editor (`apps/presentation`, `apps/presentation-hub`)
 - **note editor** — notes (kol-olina's brand notes page; `DocumentEditor` is its file-shaped sibling; `apps/note`, `apps/note-hub`)
-- **the fxr editor** — `@kolkrabbi/design-editor`
+- **the fxr editor** — kol-fxr's own (it was `@kolkrabbi/design-editor` here until 2026-11-29)
 - **labs** and **generator** — alternate chromes on the editor
 - the monitor rack, the mirror tool, and more
 

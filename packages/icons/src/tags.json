@@ -426,6 +426,7 @@
 "folder-add": ["add directory","create folder","files","new folder"],
 "folder-git": ["files","repo","repository","source","version control folder"],
 "folder-minus": ["delete directory","empty","files","remove folder"],
+"folder-solid": ["container","directory","files","group","filled","solid","selected","colored folder"],
 "folder-open": ["browse","directory","expanded","files","opened folder","folder"],
 "folders": ["collections","directories","files","multiple folders","folder"],
 "font": ["typeface","typography","text","family","letters","editor"],

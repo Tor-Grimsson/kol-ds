@@ -50,6 +50,7 @@ export default function StepList({
   onAdd,
   addLabel = 'Add a step',
   className = '',
+  accent,
 }) {
   const listRef = useRef(null)
   const { drag, startDrag } = usePointerSort(readOnly ? null : onMove)
@@ -58,7 +59,7 @@ export default function StepList({
   const rows = () => listRef.current?.querySelectorAll('.kol-step-list-item')
 
   return (
-    <ul ref={listRef} className={`flex flex-col gap-1 ${className}`.trim()}>
+    <ul data-accent={accent === 'secondary' ? accent : undefined} ref={listRef} className={`flex flex-col gap-1 ${className}`.trim()}>
       {items.map((it, i) => {
         const active = i === activeIndex
         const dragging = drag && drag.from === i

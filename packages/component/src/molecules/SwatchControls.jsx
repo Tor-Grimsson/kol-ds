@@ -35,6 +35,9 @@ import { Tooltip } from '../utilities/Popover.jsx'
 /* Fixed chip slots inside the 44×44 stack — identical in both variants; only
  * the render order changes. Positions live on absolutely-placed wrappers so
  * ColorSwatch keeps its own `relative` root (its box-shadow halo needs it). */
+/* theme words a caller may still pass; they draw `compact`, the build they named (W2 run 3) */
+const THEME_WORDS = ['kolbox', 'folio']
+
 const FILL_SLOT   = 'left-[5px] top-[6px]'
 const STROKE_SLOT = 'left-[15px] top-[16px]'
 
@@ -68,11 +71,13 @@ function PaintChip({ id, label, color, slot, onSwap }) {
  * @param {'fill'|'stroke'} activePaint  which chip paints on top. Default 'fill'
  * @param {Function} onSwap       () => void — either chip or the swap arrow
  * @param {Function} onClear      () => void — the "set to none" marker
- * @param {'default'|'kolbox'} variant  `kolbox` (kolbox's SwatchStack, plan-2026-11-18-kolbox-system W31.2, 2026-11-18,
- *   carried class for class): the stack scaled into the 32 dock cell, 16 chips at 4 / 4 and 12 / 11, each with a halo of
- *   the ground then the oq-24 line; the swap arrow (your icons' `swap`, 12) top right in oq-64, the ink on hover; the
- *   none marker an 8 disc of the ink with the error slash. Chrome in kol-theme `.kol-swatch-stack--kolbox`.
- * @param {string}   className    kolbox: extra classes on the stack
+ * @param {'default'|'compact'} variant  `compact` (kolbox's SwatchStack, plan-2026-11-18-kolbox-system W31.2, 2026-11-18,
+ *   carried class for class; a variant of its own since plan-2026-11-29-one-set-fold W2 run 3): the stack scaled into a
+ *   32 dock cell, 16 chips at 4 / 4 and 12 / 11, each with a halo of the ground then the theme's line
+ *   (`--kol-swatch-stack-line`; unset fg-32, kolbox its line); the swap arrow (your icons' `swap`, 12) top right in oq-64,
+ *   the ink on hover; the none marker an 8 disc of the ink with the error slash. Chrome in kol-theme
+ *   `.kol-swatch-stack--compact`. `variant="kolbox"` and `"folio"` are accepted and draw `compact`.
+ * @param {string}   className    compact: extra classes on the stack
  */
 export function SwatchStack({
   fillColor = '#FFFFFF',
@@ -82,8 +87,9 @@ export function SwatchStack({
   onClear,
   variant = 'default',
   className = '',
+  accent,
 }) {
-  if (variant === 'kolbox') {
+  if (variant === 'compact' || THEME_WORDS.includes(variant)) {
     const chip = (key, label, pos) => (
       <button key={key} type="button" aria-label={label} onClick={onSwap} data-paint={label}
         className={`kol-swatch-stack-chip absolute size-4 rounded-full outline-none focus-visible:outline-solid focus-visible:outline-1 ${pos}`}
@@ -92,11 +98,11 @@ export function SwatchStack({
     const fill = chip('fill', 'Fill color', 'top-1 left-1')
     const stroke = chip('stroke', 'Stroke color', 'top-3 left-[11px]')
     return (
-      <div className={`kol-swatch-stack--kolbox relative size-8 shrink-0 ${className}`.trim()} data-swatch-stack={activePaint}>
+      <div data-accent={accent === 'secondary' ? accent : undefined} className={`kol-swatch-stack--compact relative size-8 shrink-0 ${className}`.trim()} data-swatch-stack={activePaint}>
         {activePaint === 'fill' ? [stroke, fill] : [fill, stroke]}
         <button type="button" aria-label="Swap colors" onClick={onSwap}
           className="kol-swatch-stack-swap absolute top-0 right-0 inline-flex outline-none focus-visible:outline-solid focus-visible:outline-1">
-          <IconLoader name="swap" size={12} className="kol-kolbox-icon shrink-0" />
+          <IconLoader name="swap" size={12} className="kol-icon-hairline shrink-0" />
         </button>
         <button type="button" aria-label="Clear color" onClick={onClear}
           className="kol-swatch-stack-none absolute bottom-0 left-0 size-2 overflow-hidden rounded-full" />

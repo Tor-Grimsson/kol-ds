@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { Menu } from './Menu.jsx'
-import Kbd from '../atoms/Kbd.jsx'
 import Divider from '../atoms/Divider.jsx'
 import { indicatorSize } from '../hooks/glyphLadders.js'
 
@@ -125,43 +124,78 @@ const ROW_BY_SIZE = { xs: 'kol-mono-8 px-2 h-5', sm: 'kol-helper-12 px-2 h-8', m
  * row still fills a fixed panel through `w-full` and lets a content-sized one hug its longest label. */
 const INDICATOR = { dot: 'ascii-dot', check: 'check', chevron: 'chevron-right' }
 
-export function MenuRow({ href, onClick, onPointerEnter, onPointerLeave, disabled, prefix, iconLeft, indicator, kbd, shortcut, hover = true, height, size = 'sm', rowClass, tone, children }) {
+/* ONE ROW, ITS LOOK THE THEME'S (plan-2026-11-29-one-set-fold W3): kolbox's row keys are MenuRow's too.
+ *   check     true | false: a check mark, `menuitemcheckbox`. Where it sits is the theme's (`.kol-menu-check`): after the
+ *             label in the default theme, the leading column in the kolbox theme. `lead` (the list's: a row in it has a
+ *             check) keeps the column on every row, empty where the row is not checked.
+ *   tag       a small mono chip after the shortcut (`.kol-menu-tag`)
+ *   flyout    the row opens a child menu: no pick, `aria-haspopup`, `expanded` while it is open, the chevron last
+ *   chosen    the chosen row (`data-chosen`): where the keys start, what a list laid over its field puts on the field
+ *   rowRef · onPointerMove  for the list that holds it (MenuList's flyouts)
+ * The lit row (the pointer's or the keys') is `data-active`, set by the Menu that holds it, never by React. */
+export function MenuRow({ href, onClick, onPointerEnter, onPointerLeave, onPointerMove, disabled, prefix, iconLeft, indicator, kbd, shortcut, hover = true, height, size = 'sm', rowClass, tone, accent, check, lead = false, tag, flyout = false, expanded, chosen, rowRef, children }) {
   /* `href` makes the row a real link — cmd/ctrl-click and middle-click open a new tab (DocumentHeader, 2026-10-31);
    * a plain click still runs `onClick` (the app's router), which may preventDefault */
   const Row = href && !disabled ? 'a' : 'button'
+  const caps = kbd != null || typeof shortcut === 'string'
   return (
     <Row
+      ref={rowRef}
       {...(Row === 'a' ? { href, onClick: (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; onClick?.(e) } } : { type: 'button', onClick })}
-      data-menu-item
+      /* a flyout row only opens its child: the menu closes on a click from `[data-menu-item]`, never on this one */
+      data-menu-item={flyout ? undefined : ''}
+      data-menu-row=""
+      data-chosen={chosen || undefined}
+      data-accent={accent === 'secondary' ? accent : undefined}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
+      onPointerMove={onPointerMove}
       disabled={Row === 'button' ? disabled : undefined}
-      role="menuitem"
+      role={check === undefined ? 'menuitem' : 'menuitemcheckbox'}
+      aria-checked={check === undefined ? undefined : !!check}
+      aria-haspopup={flyout ? 'menu' : undefined}
+      aria-expanded={flyout ? !!expanded : undefined}
       style={height != null ? { height } : undefined}
-      className={`kol-menu-btn w-full ${rowClass ?? ROW_BY_SIZE[size] ?? ROW_BY_SIZE.sm} shrink-0 flex items-center gap-2 text-body ${hover ? 'hover:text-emphasis' : ''} ${tone === 'danger' ? 'kol-menu-row--danger' : ''} disabled:opacity-40 disabled:cursor-not-allowed text-left`.replace(/\s+/g, ' ')}
+      className={`kol-menu-btn w-full ${rowClass ?? ROW_BY_SIZE[size] ?? ROW_BY_SIZE.sm} shrink-0 flex items-center gap-2 text-body ${hover ? 'hover:text-emphasis' : ''} ${tone === 'danger' ? 'kol-menu-row--danger' : ''} disabled:opacity-[var(--kol-menu-row-disabled-opacity,0.4)] disabled:cursor-not-allowed text-left`.replace(/\s+/g, ' ')}
     >
       {prefix && <span className="shrink-0 inline-flex items-center">{prefix}</span>}
-      {iconLeft && <span className="shrink-0 w-4 inline-flex items-center justify-center">{iconLeft}</span>}
+      {iconLeft && <span className="kol-menu-lead-icon shrink-0 w-4 inline-flex items-center justify-center">{iconLeft}</span>}
       {/* leading-normal: kol-helper-12 is line-height 1, and truncate's
         * overflow clip cuts mono descenders on a 1-em line box ("Show grid"
         * loses its g). The h-8 centered row absorbs the taller line box —
         * zero layout shift (MenuItemDescenderClip, 2026-08-12). */}
       <span className="flex-1 truncate leading-normal">{children}</span>
-      {(indicator || kbd != null || shortcut) && (
+      {lead && <span className="kol-menu-check">{check ? <IconLoader name="check" size={size === 'xs' ? indicatorSize('xs') : 14} /> : null}</span>}
+      {(indicator || caps || (shortcut && typeof shortcut !== 'string')) && (
         <span className="shrink-0 inline-flex items-center gap-2 text-oq-88">
           {/* the dot is kol-icons `ascii-dot` drawn at twice the slot and pulled back into it: at the slot's own size its
             * 2.25/24 circle is a 2.6px speck; at 24 it is the rail's • (≈4.5px) and still takes the check's 14px column */}
           {indicator === 'dot'
             ? <IconLoader name="ascii-dot" size={size === 'xs' ? 16 : 24} style={{ margin: size === 'xs' ? -4 : -5 }} />
             : indicator && <IconLoader name={INDICATOR[indicator] ?? indicator} size={size === 'xs' ? indicatorSize('xs') : 14} />}
-          {/* ⌘ is drawn, never typed — the Kbd's `command` glyph (as SearchInput's and Button's caps; W2 row 27, 2026-11-04) */}
-          {kbd != null && (typeof kbd === 'string' && kbd.startsWith('⌘')
-            ? <Kbd size="md" icon="command" className="kol-menu-kbd">{kbd.slice(1)}</Kbd>
-            : <Kbd size="md" className="kol-menu-kbd">{kbd}</Kbd>)}
-          {typeof shortcut === 'string' ? <Kbd size="md" className="kol-menu-kbd">{shortcut}</Kbd> : shortcut}
+          {kbd != null && <MenuKbd keys={kbd} />}
+          {typeof shortcut === 'string' ? <MenuKbd keys={shortcut} plain /> : shortcut}
         </span>
       )}
+      {tag && <span className="kol-menu-tag shrink-0 px-1">{tag}</span>}
+      {flyout && <IconLoader name="chevron-right" size={10} className="kol-menu-chevron text-emphasis shrink-0" />}
     </Row>
+  )
+}
+
+/* a row's key cap: the Kbd's plate and type (`.kol-kbd .kol-kbd-md`), its box in `.kol-menu-kbd` so the theme can draw
+ * it as plain text (kolbox: the muted ink, no plate, as Figma's menus). ⌘ is drawn, never typed — the Kbd's `command`
+ * glyph (W2 row 27, 2026-11-04) — and kolbox writes it as text: both are here, the theme shows one. `plain`: no ⌘ glyph
+ * (the old free `shortcut` string was a cap as written). */
+function MenuKbd({ keys, plain = false }) {
+  const s = keys
+  const cmd = !plain && typeof s === 'string' && s.startsWith('⌘')
+  return (
+    <kbd aria-hidden="true" className="kol-kbd kol-kbd-md kol-menu-kbd">
+      {cmd && <span className="kol-menu-kbd-glyph"><IconLoader name="command" size={12} className="kol-kbd-icon shrink-0" /></span>}
+      {cmd && <span className="kol-menu-kbd-char">⌘</span>}
+      {cmd ? s.slice(1) : s}
+    </kbd>
   )
 }
 

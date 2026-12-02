@@ -454,6 +454,11 @@
     "source": "kol-atlas/apps/lab/src/pages/t1-type.jsx#L107-L378 · c1-color.jsx#L14-L127 · l1-logo.jsx#L20-L51 · i1-icons.jsx#L9-L110 · v1-verbal.jsx#L35-L121",
     "date": null
   },
+  "LibraryMastersFoundryWebsite": {
+    "repo": "kol-website",
+    "source": "kol-website/.kol/llm-context/plans/2026-11-08-foundry-to-figma.md#2.2b (measurements in kol-website/_tmp/2026-11-08-foundry-figma/ and _tmp/2026-11-08-website-figma/)",
+    "date": null
+  },
   "ListingCardHoverZoom": {
     "repo": "kol-website",
     "source": "kol-website/apps/web/src/routes/Stack.jsx#L155-L175",

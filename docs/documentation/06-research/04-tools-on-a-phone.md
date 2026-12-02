@@ -3,7 +3,7 @@ title: Tools on a phone
 type: reference
 status: active
 created: 2026-10-05
-updated: 2026-10-05
+updated: 2026-11-29
 description: Using a stage with panels on a phone
 aliases:
   - tools on a phone
@@ -84,7 +84,7 @@ Lightroom and Snapseed were meant to stand beside it; neither help page could be
 | Control heights | one height per size — 22 · 26 · 32 · 40 | [[../01-foundations/09-sizes\|sizes]] |
 | Page chrome | drawer below `lg`, rails at `lg` and up | [[../08-breakpoints/04-kol-ds-rules\|breakpoint rules]], law 5 |
 | App shell on a phone | below 768 the rail becomes a bottom bar, or a drawer | [[../04-compositions/16-app-anatomy\|app anatomy]] |
-| Labs and the randomiser | a rail on the right at a desk, a sheet along the bottom on a phone — chosen by touch, not by width | [[../04-compositions/14-design-editor-system\|design-editor system]] |
+| Labs and the randomiser | a rail on the right at a desk, a sheet along the bottom on a phone — chosen by touch, not by width | design-editor system |
 
 The last row is the one place KOL does the opposite of row 1 above.
 

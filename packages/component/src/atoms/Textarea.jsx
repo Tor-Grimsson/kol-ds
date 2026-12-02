@@ -8,12 +8,12 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
  *   variant="filled" (default) — persistent solid bg
  *   variant="ghost"            — legacy alias, resolves to outline
  *   variant="outline"          — bordered, transparent bg
- *   variant="kolbox"           — kolbox's field (plan-2026-11-18-kolbox-system W31.2, 2026-11-18), carried class for
- *                                class: a bare <textarea> filling its row (flex-1), the field's oq-16 fill, an oq-24 line,
- *                                radius 4, 8 by 4 in, JetBrains Mono 12 / 16 in the ink, the accent line while focused,
- *                                native vertical resize, the browser's own rows unless `rows` is given. No size, no grip.
- *                                Chrome in kol-theme `.kol-textarea--kolbox`.
- *
+ *   ONE TEXTAREA, ITS LOOK THE THEME'S (plan-2026-11-29-one-set-fold W2): the fill, the line, the padding, the type
+ *                                and how it resizes are `--kol-textarea-*` (kol-theme kol-components-atoms.css); the
+ *                                default theme leaves them unset (the grip below), `data-theme-variant="kolbox"` sets
+ *                                kolbox's (the field, the one edge, 8 by 4 in, mono 12 / 16, native vertical resize, no
+ *                                grip). `variant="kolbox"` is accepted and does nothing but keep its old rows, the
+ *                                browser's own (its branch is in `_tmp/2026-11-29-one-set-fold/`).
  *   size="sm" / "md" (default) / "lg" — padding + type class
  *
  * Default rows = 3 (kept short — long content gets scrollbars instead of
@@ -37,6 +37,8 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
  */
 
 const SIZE_TYPE = { xs: 'kol-mono-8', sm: 'kol-mono-12', md: 'kol-mono-14', lg: 'kol-mono-16' }
+/* the old theme words in `variant`: accepted, nothing but their old rows (W2, on the retirement ledger) */
+const THEME_WORDS = ['kolbox', 'folio']
 
 export default function Textarea({
   value,
@@ -50,16 +52,14 @@ export default function Textarea({
   className = '',
   ...props
 }) {
-  if (variant === 'kolbox') {
-    return <textarea value={value} onChange={onChange} rows={rows} placeholder={placeholder} disabled={disabled} className={`kol-textarea--kolbox min-w-0 flex-1 resize-y border px-2 py-1 outline-none ${className}`} {...props} />
-  }
-
-  // ghost folds into outline (2026-07-08 chrome law): one secondary treatment.
-  const resolvedVariant = variant === 'ghost' ? 'outline' : variant
+  // ghost folds into outline (2026-07-08 chrome law): one secondary treatment. The theme words are nothing.
+  const themeWord = THEME_WORDS.includes(variant)
+  const resolvedVariant = variant === 'ghost' ? 'outline' : themeWord ? undefined : variant
 
   const wrapperCls = [
     'kol-control',
-    `kol-control--${resolvedVariant}`,
+    'kol-textarea',
+    resolvedVariant && `kol-control--${resolvedVariant}`,
     'kol-control--textarea',
     `kol-control-${size}`,
     SIZE_TYPE[size],
@@ -77,12 +77,11 @@ export default function Textarea({
     <label className={wrapperCls} aria-disabled={disabled || undefined}>
       <textarea
         {...valueProps}
-        rows={rows ?? 3}
+        rows={rows ?? (themeWord ? undefined : 3)}
         placeholder={placeholder}
         disabled={disabled}
         spellCheck={false}
         className="block w-full bg-transparent border-none outline-none text-auto"
-        style={{ resize: 'none' }}
         {...props}
       />
       <span

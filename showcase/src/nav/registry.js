@@ -175,6 +175,7 @@ const DESCRIPTIONS = {
 
   /* organisms */
   Table: 'A data table driven by column definitions and rows.',
+  FileTable: 'A list of files: the head, one row per file, opens on a double click or Enter.',
 
   /* graphics */
   Graphic: 'An SVG illustration loader addressed by category + name.',

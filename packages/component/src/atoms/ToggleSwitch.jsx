@@ -6,18 +6,14 @@ import React from 'react'
  *   variant="bare" (default) — label + track, no box
  *   variant="primary"        — filled shell (surface-secondary), button geometry
  *   variant="outline"        — bordered shell (border-oq-16), button geometry
- *   variant="kolbox"         — kolbox's switch (plan-2026-11-18-kolbox-system W31.2, 2026-11-18), carried class for class:
- *                              a 28 × 16 track with a 12 knob 2 in, inside a 28-high hit box at radius 4; off the oq-24
- *                              track and the ink knob, on the accent track and the on-accent knob; one size, no label
- *                              (name it with `aria-label`; a row's LabeledControl gives the words), role="switch" with
- *                              aria-checked, the focus ring the accent's, disabled 40%. Chrome in kol-theme
- *                              `.kol-toggle-switch--kolbox`.
- *
- *   variant="folio"          — Folio's switch (Folio migration batch A, 2026-11-22), carried class for class: a 20 × 12
- *                              track round an 8 knob that travels 8, the hit box 24 high; off the rule track, on the
- *                              accent, the knob the paper; one size, no label (`aria-label`), role="switch" with
- *                              aria-checked. Chrome in kol-theme `.kol-toggle-switch--folio`.
- *
+ *   ONE SWITCH, ITS LOOK THE THEME'S (plan-2026-11-29-one-set-fold W2 run 2): the track, the knob, its travel and
+ *                              colours, the bare switch's hit box and the focus line are `--kol-switch-*` (kol-theme
+ *                              kol-components-atoms.css, Toggle Switch); the default theme leaves them unset and draws what
+ *                              it always drew, `data-theme-variant="kolbox"` sets kolbox's (a 28 × 16 track, a 12 knob 2 in,
+ *                              a 24 hit box 4 in at radius 4, off oq-24 and the ink, on the accent and the on-accent, one
+ *                              size). `variant="kolbox"` and `"folio"` are accepted and draw the bare switch (their branches
+ *                              are in `_tmp/2026-11-29-one-set-fold/`). Every switch is role="switch" with aria-checked.
+
  *   size="xs" / "sm" / "md" (default) / "lg" — shells match button heights
  *     (22/26/32/40); the track scales with size in all variants. xs is the
  *     panel rung (2026-09-01).
@@ -33,6 +29,8 @@ import React from 'react'
 
 const SIZE_TYPE = { xs: 'kol-mono-8', sm: 'kol-mono-12', md: 'kol-mono-14', lg: 'kol-mono-16' }
 const LEGACY_VARIANTS = { plain: 'bare', default: 'outline' }
+/* the old theme words in `variant`: accepted, drawn as the bare switch (W2 run 2, on the retirement ledger) */
+const THEME_WORDS = ['kolbox', 'folio']
 let warnedLabel = false
 
 const ToggleSwitch = ({
@@ -44,8 +42,10 @@ const ToggleSwitch = ({
   size = 'md',
   className = '',
   hint,
+  accent,
   ...props
 }) => {
+  if (accent === 'secondary') props['data-accent'] = accent
   const handleClick = () => {
     if (onToggle) onToggle(!checked)
     if (onChange) onChange(!checked)
@@ -56,35 +56,7 @@ const ToggleSwitch = ({
     console.warn('ToggleSwitch: `label` is deprecated — wrap the switch in <LabeledControl horizontal label="…">')
   }
 
-  if (variant === 'kolbox') {
-    return (
-      <button
-        type="button"
-        role="switch"
-        aria-checked={checked}
-        onClick={handleClick}
-        className={`kol-toggle-switch--kolbox inline-flex h-(--kol-kolbox-ctl) shrink-0 items-center px-1 outline-none focus-visible:outline-solid focus-visible:outline-1 disabled:opacity-40 ${className}`}
-        data-state={checked ? 'on' : 'off'}
-        {...props}
-      >
-        <span className="kol-toggle-switch-track flex h-4 w-7 items-center rounded-full p-0.5 transition-colors">
-          <span className={`kol-toggle-switch-knob size-3 rounded-full transition-transform${checked ? ' translate-x-3' : ''}`} />
-        </span>
-      </button>
-    )
-  }
-
-  /* folio (Folio migration batch A, 2026-11-22): Folio's Switch carried class for class (apps/folio Chrome.jsx) */
-  if (variant === 'folio') {
-    return (
-      <button type="button" role="switch" aria-checked={checked} onClick={handleClick} {...props}
-        className={`kol-toggle-switch--folio relative h-[12px] w-[20px] shrink-0 rounded-full transition-colors before:absolute before:inset-x-0 before:top-1/2 before:h-[24px] before:-translate-y-1/2 before:content-[''] ${className}`}>
-        <span className={`kol-toggle-switch-knob absolute left-[2px] top-[2px] size-[8px] rounded-full transition-transform ${checked ? 'translate-x-[8px]' : ''}`} />
-      </button>
-    )
-  }
-
-  const resolvedVariant = LEGACY_VARIANTS[variant] || variant
+  const resolvedVariant = THEME_WORDS.includes(variant) ? 'bare' : LEGACY_VARIANTS[variant] || variant
 
   const cls = [
     'toggle-switch',
@@ -100,7 +72,8 @@ const ToggleSwitch = ({
       className={cls}
       data-state={checked ? 'on' : 'off'}
       onClick={handleClick}
-      aria-pressed={checked}
+      role="switch"
+      aria-checked={checked}
       {...props}
     >
       <span className="toggle-switch-label">

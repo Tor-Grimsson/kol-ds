@@ -3,6 +3,9 @@ import { Button, MenuTrigger, usePopover, PopoverPanel, floatSurfaceClass } from
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { MenuFloatRows, MenuFloat } from '@kolkrabbi/kol-component'
 
+/* the old theme words (W4 run 2, on the retirement ledger) */
+const THEME_WORDS = ['kolbox', 'folio']
+
 /* taxonomy-ok: molecule — a float Button, a float MenuTrigger (the name), the More sheet's rows */
 
 /**
@@ -20,29 +23,32 @@ import { MenuFloatRows, MenuFloat } from '@kolkrabbi/kol-component'
  * @param {Function} onMenu     `() => void` — the ▾ press when the consumer owns the menu
  * @param {'solid'|'glass-dark'|'glass-light'} surface  what the capsule (and its menu) is made of (default `solid`)
  * @param {string}   className
+ * @param {boolean}  breadcrumb  THE BREADCRUMB (kolbox's DocumentTitle, plan-2026-11-18-kolbox-system W31.2 batch 5; a plain
+ *                              prop since plan-2026-11-29-one-set-fold W4 run 2): the top rail's document title (the file's
+ *                              TopRail 36:9458), carried from apps/kolbox/src/ui/TopRail.jsx: the slash, then the `name` and
+ *                              its 12 chevron, 12 apart. `onMenu(event)` the name's press (the host owns the menu, anchored
+ *                              to the name; `ref` reaches the name's button); without it the name is not a button's press and
+ *                              draws no chevron. `open` lights the name while its menu is up. No save state (W19.5: saving
+ *                              raises a toast). Its look is the theme's (kol-theme `.kol-document-title--breadcrumb`)
+ * `variant` "kolbox" and "folio" are accepted and draw `breadcrumb` (W4 run 2, on the retirement ledger)
  */
-export default function DocumentCapsule({ name, status, statusIcon, onBack, menuItems, onMenu, surface = 'solid', variant, open: kolboxOpen, ref, className = '' }) {
-  /* kolbox (plan-2026-11-18-kolbox-system W31.2 batch 5, 2026-11-18): the kolbox top rail's DocumentTitle (the file's
-   * TopRail 36:9458), carried from apps/kolbox/src/ui/TopRail.jsx: the slash, then the `name` and its 12 chevron, 12
-   * apart. `onMenu(event)` the name's press (the host owns the menu, anchored to the name; `ref` reaches the name's
-   * button); without it the name is not a button's press and draws no chevron. `open` lights the name while its menu
-   * is up. No save state (W19.5: saving raises a toast). */
-  if (variant === 'kolbox') {
+export default function DocumentCapsule({ name, status, statusIcon, onBack, menuItems, onMenu, surface = 'solid', breadcrumb = false, variant, open: crumbOpen, ref, className = '' }) {
+  if (breadcrumb || THEME_WORDS.includes(variant)) {
     return (
-      <span className={`kol-document-title--kolbox flex min-w-0 items-center gap-3 ${className}`.trim()} data-document-title>
+      <span className={`kol-document-title--breadcrumb flex min-w-0 items-center gap-3 ${className}`.trim()} data-document-title>
         <span className="kol-document-title-slash">/</span>
         <button
           ref={ref}
           type="button"
           aria-haspopup={onMenu ? 'menu' : undefined}
-          aria-expanded={onMenu ? kolboxOpen : undefined}
+          aria-expanded={onMenu ? crumbOpen : undefined}
           disabled={!onMenu}
           onClick={onMenu}
           data-file-name
-          className={`kol-document-title-name${kolboxOpen ? ' is-open' : ''} inline-flex min-w-0 items-center gap-3 outline-none focus-visible:outline-solid focus-visible:outline-1`}
+          className={`kol-document-title-name${crumbOpen ? ' is-open' : ''} inline-flex min-w-0 items-center gap-3 outline-none focus-visible:outline-solid focus-visible:outline-1`}
         >
           <span className="truncate">{name}</span>
-          {onMenu && <IconLoader name="chevron-down" size={12} className={`kol-kolbox-chevron shrink-0${kolboxOpen ? '' : ' kol-document-title-chevron'}`} />}
+          {onMenu && <IconLoader name="chevron-down" size={12} className={`kol-chevron shrink-0${crumbOpen ? '' : ' kol-document-title-chevron'}`} />}
         </button>
       </span>
     )

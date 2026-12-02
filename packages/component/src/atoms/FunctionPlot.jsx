@@ -40,6 +40,7 @@ export default function FunctionPlot({
   labels = true,
   ariaLabel = 'Function plot',
   className = '',
+  accent,
 }) {
   const ref = useRef(null)
   const [w, setW] = useState(0)
@@ -73,6 +74,7 @@ export default function FunctionPlot({
 
   return (
     <div
+      data-accent={accent === 'secondary' ? accent : undefined}
       ref={ref}
       role="img"
       aria-label={ariaLabel}

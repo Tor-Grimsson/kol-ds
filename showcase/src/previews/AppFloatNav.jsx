@@ -1,4 +1,15 @@
+import { useState } from 'react'
 import { AppFloatNav } from '@kolkrabbi/kol-shell'
+
+/* the toolbar transport, live: play and pause, rewind and stop, loop and its length */
+function TransportToolbarPreview() {
+  const [playing, setPlaying] = useState(false)
+  const [time, setTime] = useState(1.25)
+  const [loop, setLoop] = useState(true)
+  const [loopLength, setLoopLength] = useState(4)
+  return <AppFloatNav variant="toolbar" playing={playing} time={time} loop={loop} loopLength={loopLength}
+    onPlay={setPlaying} onRewind={() => setTime(0)} onStop={() => { setPlaying(false); setTime(0) }} onLoop={setLoop} onLoopLength={setLoopLength} />
+}
 
 /* THE APPFLOATNAV BOARD (FloatingStyleAndSignInDemos § 5 — *"DS should consider hosting such a page on showcase"*; round 3's
  * values, W16 2026-10-31). Every variant on every surface over a busy ground.
@@ -70,17 +81,14 @@ function Frame({ label, children, height = 280 }) {
   )
 }
 
-export const variants = ['default', 'kolbox', 'folio']
+export const variants = ['default', 'toolbar', 'phone']
 
 export default function AppFloatNavPreview({ variant = 'default' }) {
-  /* folio (Folio migration batch D): Folio's transport, its slots Button folio's icon */
-  if (variant === 'folio') return (
-    <div className="inline-flex p-4" style={{ background: 'var(--kol-folio-paper)', color: 'var(--kol-folio-ink)' }}><AppFloatNav variant="folio" transport loop timecode={{ current: '00:04', total: '00:12' }} /></div>
+  if (variant === 'phone') return (
+    <AppFloatNav variant="phone" items={[...NAV, ...MORE].map((r) => ({ path: r.path ?? r.id, icon: r.icon, label: r.label, onPress: () => {} }))} currentPath="labs" />
   )
-  /* kolbox (plan-2026-11-18-kolbox-system W31.2 batch 5) */
-  if (variant === 'kolbox') return (
-    <AppFloatNav variant="kolbox" transport time={1.25} loopLength={4} loop />
-  )
+  /* toolbar (kolbox's transport, a plain variant since plan-2026-11-29-one-set-fold W4 run 2) */
+  if (variant === 'toolbar') return <TransportToolbarPreview />
   return (
     <div className="@container flex flex-col gap-8 w-full">
       {Object.entries(SHAPES).map(([shape, nav]) => (

@@ -4,7 +4,7 @@
 import figma from 'figma'
 
 export default {
-  example: figma.code`<motion.TimelineDock />`,
-  imports: ["import { motion } from \"@kolkrabbi/design-editor/motion\""],
+  example: figma.code`<TimelineDock />`,
+  imports: ["import { TimelineDock } from \"@kolkrabbi/kol-component\""],
   id: 'TimelineDock',
 }

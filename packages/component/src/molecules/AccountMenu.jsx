@@ -1,6 +1,6 @@
 import Avatar from '../atoms/Avatar.jsx'
 import { Menu, MenuTrigger } from './Menu.jsx'
-import KolboxGlyph from '../utilities/kolboxGlyph.jsx'
+import IconGlyph from '../utilities/IconGlyph.jsx'
 
 /**
  * AccountMenu — The account's circle and its menu. `(A) ⌄ Profile · Settings · Sign out` (float-everything W4 row 60,
@@ -16,17 +16,23 @@ import KolboxGlyph from '../utilities/kolboxGlyph.jsx'
  * @param {'start'|'end'} [align]  default `end`
  * @param {'sm'|'md'|'lg'} [size]  the circle (default md)
  * @param {string}   [className]
- * @param {'kolbox'} [variant]  `kolbox` (plan-2026-11-18-kolbox-system W31.2 batch 4, 2026-11-18): kolbox's AccountChip, the
- *   trigger only: the xs Avatar (20) on oq-16 then the 12 chevron in oq-64, 4 apart, the accent's focus line. No menu yet
- *   (kolbox has none to open, its no-function list); `items` and `align` are not read. Other props land on the button.
+ * @param {boolean} [compact]  the chip (kolbox's AccountChip, W31.2 batch 4, 2026-11-18; a plain prop since
+ *   plan-2026-11-29-one-set-fold W3 run 2), the trigger only: the xs Avatar (20) on the chip's fill then the 12 chevron in
+ *   oq-64, 4 apart, the accent's focus line. No menu (its host has none to open); `items` and `align` are not read. Other
+ *   props land on the button. Chrome in kol-theme `.kol-account-chip`, the fill `--kol-account-chip-fill` (kolbox the field)
+ * @param {'kolbox'|'folio'} [variant]  accepted (on the retirement ledger): `kolbox` draws `compact`
  */
-export default function AccountMenu({ initial, src, name = 'Account', items = [], align = 'end', size = 'md', className = '', variant, ...rest }) {
-  if (variant === 'kolbox') {
+/* the old theme word: `kolbox` draws the chip (W3 run 2, on the retirement ledger) */
+const THEME_WORDS = ['kolbox']
+
+export default function AccountMenu({ initial, src, name = 'Account', items = [], align = 'end', size = 'md', className = '', variant, compact, accent, ...rest }) {
+  if (accent === 'secondary') rest['data-accent'] = accent
+  if (compact ?? THEME_WORDS.includes(variant)) {
     return (
       <button type="button" aria-label={name} aria-haspopup="menu" data-account-chip
-        className={`kol-account-chip--kolbox inline-flex shrink-0 items-center gap-1 rounded-full outline-none focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-1 ${className}`.trim()} {...rest}>
+        className={`kol-account-chip inline-flex shrink-0 items-center gap-1 rounded-full outline-none focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-1 ${className}`.trim()} {...rest}>
         <Avatar initial={initial} src={src} size="xs" />
-        <KolboxGlyph name="chevron-down" size={12} className="kol-account-chip-caret" />
+        <IconGlyph name="chevron-down" size={12} className="kol-account-chip-caret" />
       </button>
     )
   }

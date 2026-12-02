@@ -4,7 +4,7 @@ export const stage = 'hug'
 
 /* onAlign is the seam a consumer wires to "align these" — a no-op here. */
 export const sizes = ['sm', 'xs', 'md', 'lg']
-/* kolbox (W31.2 batch 3): the two strips as kolbox icon groups side by side; one size */
+/* kolbox: `layout="strips"` (kolbox's align row, W31.2 batch 3), the two strips side by side; one size (W2 run 4) */
 export const variants = ['default', 'kolbox']
 
 const KOLBOX_ITEMS = [
@@ -17,7 +17,7 @@ const KOLBOX_ITEMS = [
 ]
 
 export default function AlignmentGridPreview({ size = 'sm', variant = 'default' }) {
-  if (variant === 'kolbox') return <div className="w-52"><AlignmentGrid variant="kolbox" items={KOLBOX_ITEMS} onAlign={() => {}} /></div>
+  if (variant === 'kolbox') return <div className="w-52"><AlignmentGrid layout="strips" items={KOLBOX_ITEMS} onAlign={() => {}} /></div>
   return (
     <div className="rounded border border-fg-16 bg-surface-primary p-3">
       <AlignmentGrid size={size} onAlign={() => {}} />

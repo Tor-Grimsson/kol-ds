@@ -37,11 +37,20 @@ import { useCallback, useEffect, useId, useRef } from 'react'
  * half the knob hangs off the edge. */
 const HANDLE_R = 7
 
+/* ONE SET, ITS LOOK THE THEME'S (plan-2026-11-29-one-set-fold W2 run 4): the handle, the strips and the checker are
+ * `--kol-spectrum-*` (kol-theme kol-components-organisms.css, Spectrum controls), the default theme leaving them unset
+ * and `data-theme-variant="kolbox"` setting kolbox's. The inset is read here too, so the drag math matches the drawing
+ * (kolbox's handle runs to the box's edge, inset 0). `variant="kolbox"` is accepted and does nothing; its branches are in
+ * `_tmp/2026-11-29-one-set-fold/SpectrumControls.pre-fields3.jsx`. */
+const insetOf = (node) => {
+  const v = parseFloat(getComputedStyle(node).getPropertyValue('--kol-spectrum-inset'))
+  return Number.isFinite(v) ? v : HANDLE_R
+}
+
 const HUE_GRADIENT =
   'linear-gradient(to right, hsl(0,100%,50%), hsl(60,100%,50%), hsl(120,100%,50%), hsl(180,100%,50%), hsl(240,100%,50%), hsl(300,100%,50%), hsl(360,100%,50%))'
 
-/* (the default look; the exported HueStrip below picks the look)
- *
+/*
  * HueStrip — A hue slider. 1D hue slider: a rainbow bar with a draggable knob. Pointer
  * drag anywhere on the strip; focus + Left/Right (or Down/Up) arrow keys
  * nudge hue by 1° (role="slider").
@@ -49,7 +58,7 @@ const HUE_GRADIENT =
  * @param {number}   hue      controlled hue, 0–360
  * @param {Function} onChange (hue: number) => void — fires on press, drag, and arrow keys
  */
-function HueStripDefault({ hue, onChange }) {
+export function HueStrip({ hue, onChange, className = '' }) {
   const ref = useRef(null)
   const dragging = useRef(false)
 
@@ -57,10 +66,11 @@ function HueStripDefault({ hue, onChange }) {
     const node = ref.current
     if (!node) return
     const rect  = node.getBoundingClientRect()
-    const inner = rect.width - 2 * HANDLE_R
+    const inset = insetOf(node)
+    const inner = rect.width - 2 * inset
     if (inner <= 0) return
-    const ratio = Math.max(0, Math.min(1, (clientX - rect.left - HANDLE_R) / inner))
-    onChange(ratio * 360)
+    const ratio = Math.max(0, Math.min(1, (clientX - rect.left - inset) / inner))
+    onChange?.(ratio * 360)
   }, [onChange])
 
   const onDown = (e) => {
@@ -88,7 +98,7 @@ function HueStripDefault({ hue, onChange }) {
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') next = Math.max(0, hue - 1)
     if (next === null) return
     e.preventDefault()
-    onChange(next)
+    onChange?.(next)
   }
 
   const pos = (hue / 360) * 100
@@ -104,12 +114,12 @@ function HueStripDefault({ hue, onChange }) {
       aria-valuenow={Math.round(hue)}
       onPointerDown={onDown}
       onKeyDown={onKeyDown}
-      className="relative rounded-[var(--kol-radius-2)] cursor-pointer touch-none"
-      style={{ height: 12, background: HUE_GRADIENT }}
+      className={`kol-spectrum-strip kol-hue-strip relative cursor-pointer touch-none ${className}`.trim()}
+      style={{ background: HUE_GRADIENT, '--kol-spectrum-hue': `hsl(${hue} 100% 50%)` }}
     >
       {/* Handle positions inside an inset region so 0..100% maps to the
        * area where the knob can sit without spilling out. */}
-      <div className="absolute inset-y-0" style={{ left: HANDLE_R, right: HANDLE_R }}>
+      <div className="kol-spectrum-inset absolute inset-y-0">
         <Handle left={`${pos}%`} top="50%" />
       </div>
     </div>
@@ -119,8 +129,7 @@ function HueStripDefault({ hue, onChange }) {
 /* the transparency checker behind an alpha ramp — literal greys, like the spectra (not themeable) */
 const CHECKER = 'repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 0 0 / 8px 8px'
 
-/* (the default look; the exported AlphaStrip below picks the look)
- *
+/*
  * AlphaStrip — An opacity slider. HueStrip's twin for alpha: the colour ramped from transparent to
  * opaque over a checker, same knob, same inset (ColorPickerPopover, kol-monitor 2026-10-17). Focus +
  * Left/Right (or Down/Up) nudge alpha by 1% (role="slider").
@@ -129,7 +138,7 @@ const CHECKER = 'repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 0 0 / 8px 8p
  * @param {string}   color    the opaque colour the ramp ends on (any CSS colour)
  * @param {Function} onChange (alpha: number) => void — fires on press, drag, and arrow keys
  */
-function AlphaStripDefault({ alpha, color, onChange }) {
+export function AlphaStrip({ alpha = 1, color = 'currentColor', onChange, className = '' }) {
   const ref = useRef(null)
   const dragging = useRef(false)
 
@@ -137,9 +146,10 @@ function AlphaStripDefault({ alpha, color, onChange }) {
     const node = ref.current
     if (!node) return
     const rect  = node.getBoundingClientRect()
-    const inner = rect.width - 2 * HANDLE_R
+    const inset = insetOf(node)
+    const inner = rect.width - 2 * inset
     if (inner <= 0) return
-    onChange(Math.max(0, Math.min(1, (clientX - rect.left - HANDLE_R) / inner)))
+    onChange?.(Math.max(0, Math.min(1, (clientX - rect.left - inset) / inner)))
   }, [onChange])
 
   useEffect(() => {
@@ -161,7 +171,7 @@ function AlphaStripDefault({ alpha, color, onChange }) {
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') next = Math.max(0, alpha - 0.01)
     if (next === null) return
     e.preventDefault()
-    onChange(next)
+    onChange?.(next)
   }
 
   return (
@@ -175,18 +185,17 @@ function AlphaStripDefault({ alpha, color, onChange }) {
       aria-valuenow={Math.round(alpha * 100)}
       onPointerDown={(e) => { dragging.current = true; update(e.clientX); e.preventDefault() }}
       onKeyDown={onKeyDown}
-      className="relative rounded-[var(--kol-radius-2)] cursor-pointer touch-none"
-      style={{ height: 12, background: `linear-gradient(to right, transparent, ${color}), ${CHECKER}` }}
+      className={`kol-spectrum-strip relative cursor-pointer touch-none ${className}`.trim()}
+      style={{ background: `linear-gradient(to right, transparent, ${color}), var(--kol-spectrum-checker, ${CHECKER})` }}
     >
-      <div className="absolute inset-y-0" style={{ left: HANDLE_R, right: HANDLE_R }}>
+      <div className="kol-spectrum-inset absolute inset-y-0">
         <Handle left={`${alpha * 100}%`} top="50%" />
       </div>
     </div>
   )
 }
 
-/* (the default look; the exported SBSquare below picks the look)
- *
+/*
  * SBSquare — Pick saturation and value on a square. 2D saturation/value picker: white→hue horizontal gradient with
  * a black overlay fading upward, crosshair handle. Fills its container
  * (consumer owns the size — and the rounding: apply `rounded-[var(--kol-radius-2)]
@@ -198,7 +207,7 @@ function AlphaStripDefault({ alpha, color, onChange }) {
  * @param {number}   val      controlled value/brightness, 0–100
  * @param {Function} onChange (sat: number, val: number) => void
  */
-function SBSquareDefault({ hue, sat, val, onChange }) {
+export function SBSquare({ hue = 0, sat = 100, val = 100, onChange, className = '' }) {
   const ref = useRef(null)
   const dragging = useRef(false)
 
@@ -206,12 +215,13 @@ function SBSquareDefault({ hue, sat, val, onChange }) {
     const node = ref.current
     if (!node) return
     const rect   = node.getBoundingClientRect()
-    const innerW = rect.width  - 2 * HANDLE_R
-    const innerH = rect.height - 2 * HANDLE_R
+    const inset  = insetOf(node)
+    const innerW = rect.width  - 2 * inset
+    const innerH = rect.height - 2 * inset
     if (innerW <= 0 || innerH <= 0) return
-    const sx = Math.max(0, Math.min(1, (clientX - rect.left - HANDLE_R) / innerW))
-    const sy = Math.max(0, Math.min(1, (clientY - rect.top  - HANDLE_R) / innerH))
-    onChange(sx * 100, (1 - sy) * 100)
+    const sx = Math.max(0, Math.min(1, (clientX - rect.left - inset) / innerW))
+    const sy = Math.max(0, Math.min(1, (clientY - rect.top  - inset) / innerH))
+    onChange?.(sx * 100, (1 - sy) * 100)
   }, [onChange])
 
   const onDown = (e) => {
@@ -235,6 +245,7 @@ function SBSquareDefault({ hue, sat, val, onChange }) {
 
   const onKeyDown = (e) => {
     const clamp = (v) => Math.max(0, Math.min(100, v))
+    if (!onChange) return
     if (e.key === 'ArrowRight')     onChange(clamp(sat + 1), val)
     else if (e.key === 'ArrowLeft') onChange(clamp(sat - 1), val)
     else if (e.key === 'ArrowUp')   onChange(sat, clamp(val + 1))
@@ -260,10 +271,10 @@ function SBSquareDefault({ hue, sat, val, onChange }) {
       aria-valuetext={`Saturation ${Math.round(sat)}%, brightness ${Math.round(val)}%`}
       onPointerDown={onDown}
       onKeyDown={onKeyDown}
-      className="relative cursor-crosshair touch-none w-full h-full"
+      className={`kol-spectrum-sb relative cursor-crosshair touch-none w-full h-full ${className}`.trim()}
       style={{ background: sb }}
     >
-      <div className="absolute" style={{ inset: HANDLE_R }}>
+      <div className="kol-spectrum-inset absolute">
         <Handle left={`${sat}%`} top={`${100 - val}%`} />
       </div>
     </div>
@@ -316,13 +327,12 @@ function vertexAt(angleRad) {
  * @param {number}   val         controlled value/brightness, 0–100
  * @param {Function} onChangeHue (hue: number) => void — ring drag / hue arrow keys
  * @param {Function} onChangeSV  (sat: number, val: number) => void — triangle drag / value arrow keys
- * @param {'default'|'kolbox'} [variant='default'] `kolbox` (kolbox's ColorWheel, plan-2026-11-18-kolbox-system W31.2,
- *   2026-11-18): the same wheel, its handles a ring in the ink over a hairline of the ground (so it reads on the
- *   triangle's white corner) and a round focus ring in the accent, 2 out. Chrome in kol-theme `.kol-wheel-triangle--kolbox`.
+ * The handles' halo and ring and the wrapper's focus ring are the theme's (`--kol-wheel-*`, kol-theme Spectrum controls):
+ * kolbox's ring in the ink over a hairline of the ground and a round accent focus ring 2 out. `variant` is accepted and
+ * does nothing (W2 run 4).
  * @param {string} [className] extra classes on the wrapper
  */
-export function WheelTriangle({ hue, sat, val, onChangeHue, onChangeSV, variant = 'default', className = '' }) {
-  const kolbox = variant === 'kolbox'
+export function WheelTriangle({ hue, sat, val, onChangeHue, onChangeSV, className = '' }) {
   const svgRef   = useRef(null)
   const dragMode = useRef(null)   /* { type: 'ring' } | { type: 'tri', offsetX, offsetY } | null */
 
@@ -467,9 +477,7 @@ export function WheelTriangle({ hue, sat, val, onChangeHue, onChangeSV, variant 
       aria-valuenow={Math.round(hue)}
       aria-valuetext={`Hue ${Math.round(hue)} degrees, saturation ${Math.round(sat)}%, brightness ${Math.round(val)}%`}
       onKeyDown={onKeyDown}
-      className={kolbox
-        ? `kol-wheel-triangle--kolbox aspect-square max-h-full max-w-full rounded-full outline-none focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-2 ${className}`
-        : `aspect-square max-h-full max-w-full ${className}`.trim()}
+      className={`kol-wheel-triangle aspect-square max-h-full max-w-full ${className}`.trim()}
     >
     <svg
       ref={svgRef}
@@ -519,8 +527,8 @@ export function WheelTriangle({ hue, sat, val, onChangeHue, onChangeSV, variant 
       <polygon points={trianglePoints} fill={`url(#${blackFadeId})`} />
 
       {/* Handles. Ring handle is larger than the SV handle to match the Ref. */}
-      <SvgHandle cx={ringHx}  cy={ringHy}  r={3.2} kolbox={kolbox} />
-      <SvgHandle cx={handleX} cy={handleY} r={2.0} kolbox={kolbox} />
+      <SvgHandle cx={ringHx}  cy={ringHy}  r={3.2} />
+      <SvgHandle cx={handleX} cy={handleY} r={2.0} />
     </svg>
     </div>
   )
@@ -529,29 +537,20 @@ export function WheelTriangle({ hue, sat, val, onChangeHue, onChangeSV, variant 
 /* ────────── Internal helpers (not exported) ────────── */
 
 /* DOM handle for HueStrip / SBSquare. Solid white-stroked circle with thin
- * black halo (matching the macOS-port look). */
+ * black halo (matching the macOS-port look); size, fill and ring the theme's
+ * (`.kol-spectrum-handle`). */
 function Handle({ left, top }) {
-  return (
-    <span
-      className="absolute pointer-events-none rounded-full bg-fg"
-      style={{
-        left, top,
-        width: 14, height: 14,
-        transform: 'translate(-50%, -50%)',
-        boxShadow: '0 0 0 1px #000, 0 0 0 2px #505050',
-      }}
-    />
-  )
+  return <span className="kol-spectrum-handle absolute pointer-events-none rounded-full" style={{ left, top }} />
 }
 
 /* SVG handle for WheelTriangle. Two concentric circles to stay sharp at any
  * zoom — outer black halo + white outline. */
-function SvgHandle({ cx, cy, r = 2.4, kolbox = false }) {
-  /* kolbox: the ring in the ink over a hairline of the ground (the theme's `.kol-wheel-triangle--kolbox` strokes) */
+function SvgHandle({ cx, cy, r = 2.4 }) {
+  /* the strokes are the theme's (`--kol-wheel-halo`, `--kol-wheel-ring`; unset, #000 and #FFF) */
   return (
     <g pointerEvents="none">
-      <circle cx={cx} cy={cy} r={r + 0.5} fill="none" stroke={kolbox ? undefined : '#000'} className={kolbox ? 'kol-wheel-triangle-halo' : undefined} strokeOpacity="0.7" strokeWidth="0.5" />
-      <circle cx={cx} cy={cy} r={r}       fill="none" stroke={kolbox ? undefined : '#FFF'} className={kolbox ? 'kol-wheel-triangle-ring' : undefined} strokeWidth="1.4" />
+      <circle cx={cx} cy={cy} r={r + 0.5} fill="none" className="kol-wheel-triangle-halo" strokeOpacity="0.7" strokeWidth="0.5" />
+      <circle cx={cx} cy={cy} r={r}       fill="none" className="kol-wheel-triangle-ring" strokeWidth="1.4" />
     </g>
   )
 }
@@ -580,86 +579,4 @@ export default function SpectrumControls({ value, onChange }) {
       </div>
     </div>
   )
-}
-
-/* ── kolbox (plan-2026-11-18-kolbox-system W31.2 batch 5, 2026-11-18) ─────────────────────────────────────────────────
- * kolbox's ColorField, HueSlider and OpacitySlider, carried from apps/kolbox/src/ui as `variant="kolbox"` of SBSquare,
- * HueStrip and AlphaStrip, on these parts' own words (`hue`, `sat` and `val` 0–100, `alpha` 0–1). Pointer down and drag,
- * no keys (kolbox's have none); the handle a 12 ring in the ink. `className` lands on the part. */
-
-/* pointer down on the element and drag: move(x, y), each clamped to 0..1 of its box */
-function dragKolbox(e, move) {
-  const box = e.currentTarget
-  const at = (ev) => { const r = box.getBoundingClientRect(); move(Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height))) }
-  box.setPointerCapture(e.pointerId)
-  at(e)
-  const up = () => { box.removeEventListener('pointermove', at); box.removeEventListener('pointerup', up) }
-  box.addEventListener('pointermove', at)
-  box.addEventListener('pointerup', up)
-}
-
-/* the saturation and brightness square at the hue (Figma plan W13 state 4); onChange(sat, val) */
-function SBSquareKolbox({ hue = 0, sat = 100, val = 100, onChange, className = '' }) {
-  return (
-    <div
-      role="slider"
-      aria-label="Saturation and brightness"
-      aria-valuetext={`${Math.round(sat)}%, ${Math.round(val)}%`}
-      onPointerDown={(e) => dragKolbox(e, (x, y) => onChange?.(x * 100, (1 - y) * 100))}
-      className={`relative aspect-square w-full cursor-crosshair touch-none ${className}`}
-      style={{ background: `linear-gradient(to top, black, transparent), linear-gradient(to right, white, hsl(${hue} 100% 50%))` }}
-    >
-      <span className="kol-spectrum-handle--kolbox pointer-events-none absolute size-3 -translate-1/2 rounded-full" style={{ left: `${sat}%`, top: `${100 - val}%` }} />
-    </div>
-  )
-}
-
-/* the hue run, 0 to 360, 12 high, its thumb the hue */
-function HueStripKolbox({ hue = 0, onChange, className = '' }) {
-  return (
-    <div
-      role="slider"
-      aria-label="Hue"
-      aria-valuemin={0}
-      aria-valuemax={360}
-      aria-valuenow={Math.round(hue)}
-      onPointerDown={(e) => dragKolbox(e, (x) => onChange?.(x * 360))}
-      className={`relative h-3 w-full cursor-pointer touch-none rounded-full ${className}`}
-      style={{ background: 'linear-gradient(to right, hsl(0 100% 50%), hsl(60 100% 50%), hsl(120 100% 50%), hsl(180 100% 50%), hsl(240 100% 50%), hsl(300 100% 50%), hsl(360 100% 50%))' }}
-    >
-      <span className="kol-spectrum-handle--kolbox pointer-events-none absolute top-1/2 size-3 -translate-1/2 rounded-full" style={{ left: `${(hue / 360) * 100}%`, background: `hsl(${hue} 100% 50%)` }} />
-    </div>
-  )
-}
-
-/* the opacity run, clear to `color` over the checker; onChange(alpha), in whole percents */
-function AlphaStripKolbox({ alpha = 1, color = 'currentColor', onChange, className = '' }) {
-  const value = alpha * 100
-  return (
-    <div
-      role="slider"
-      aria-label="Opacity"
-      aria-valuemin={0}
-      aria-valuemax={100}
-      aria-valuenow={Math.round(value)}
-      onPointerDown={(e) => dragKolbox(e, (x) => onChange?.(Math.round(x * 100) / 100))}
-      className={`kol-alpha-strip--kolbox relative h-3 w-full cursor-pointer touch-none rounded-full ${className}`}
-    >
-      <span className="absolute inset-0 rounded-full" style={{ background: `linear-gradient(to right, transparent, ${color})` }} />
-      <span className="kol-spectrum-handle--kolbox pointer-events-none absolute top-1/2 size-3 -translate-1/2 rounded-full" style={{ left: `${value}%` }} />
-    </div>
-  )
-}
-
-/** SBSquare — Pick saturation and value on a square. @param {'default'|'kolbox'} [variant] `kolbox`: kolbox's ColorField (above) */
-export function SBSquare(props) {
-  return props.variant === 'kolbox' ? <SBSquareKolbox {...props} /> : <SBSquareDefault {...props} />
-}
-/** HueStrip — A hue slider. @param {'default'|'kolbox'} [variant] `kolbox`: kolbox's HueSlider (above) */
-export function HueStrip(props) {
-  return props.variant === 'kolbox' ? <HueStripKolbox {...props} /> : <HueStripDefault {...props} />
-}
-/** AlphaStrip — An opacity slider. @param {'default'|'kolbox'} [variant] `kolbox`: kolbox's OpacitySlider (above) */
-export function AlphaStrip(props) {
-  return props.variant === 'kolbox' ? <AlphaStripKolbox {...props} /> : <AlphaStripDefault {...props} />
 }

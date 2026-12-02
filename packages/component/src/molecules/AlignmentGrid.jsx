@@ -24,9 +24,14 @@ import { glyphSize } from '../hooks/glyphLadders.js'
  * @param {Array} items - `[{ axis, mode, icon, title }]` cells (default the standard 6, three per axis)
  * @param {'xs'|'sm'|'md'|'lg'} size - The strips' rung (default 'sm')
  * @param {string} className - Extra classes on the wrapper
- * @param {'kolbox'} [variant] - `kolbox`: kolbox's align row, the X and Y strips as `ButtonGroup layout="joined" variant="kolbox"`
- *   side by side in a `FieldPair variant="kolbox"`; `items` carry the set's glyph names
+ * @param {'stacked'|'strips'} [layout='stacked'] - `stacked`: the X strip over the Y strip. `strips` (kolbox's align row,
+ *   plan-2026-11-18-kolbox-system W31.2 batch 3; a layout of its own since plan-2026-11-29-one-set-fold W2 run 4): the X
+ *   and Y strips side by side, each filling its cell of a slot `FieldPair` (two cells 8 apart), each cell its own action;
+ *   `items` carry the set's glyph names. The strips are ButtonGroup's icon group (`variant="icons"`, W3 run 2).
+ *   `variant="kolbox"` and `"folio"` are accepted and draw `strips`; the old branch is in
+ *   `_tmp/2026-11-29-one-set-fold/AlignmentGrid.pre-fields3.jsx`.
  */
+const THEME_WORDS = ['kolbox', 'folio']
 const ALIGN_BUTTONS = [
   { axis: 'h', mode: 'start',  icon: 'align-horizontal-left-solid',   title: 'Align left' },
   { axis: 'h', mode: 'center', icon: 'align-horizontal-center-solid', title: 'Align horizontal center' },
@@ -36,16 +41,17 @@ const ALIGN_BUTTONS = [
   { axis: 'v', mode: 'end',    icon: 'align-vertical-bottom-solid',   title: 'Align bottom' },
 ]
 
-export default function AlignmentGrid({ onAlign, items = ALIGN_BUTTONS, size = 'sm', className = '', variant }) {
+export default function AlignmentGrid({ onAlign, items = ALIGN_BUTTONS, size = 'sm', className = '', layout: layoutProp, variant }) {
   const strip = (axis) => items.filter((b) => b.axis === axis)
-  /* `variant="kolbox"` (plan-2026-11-18-kolbox-system W31.2 batch 3, 2026-11-18): kolbox's AlignmentRow carried, the two
-   * strips as kolbox icon groups, each filling its cell of a kolbox FieldPair (two cells 8 apart) */
-  if (variant === 'kolbox') {
+  const layout = layoutProp ?? (THEME_WORDS.includes(variant) ? 'strips' : 'stacked')
+  /* layout="strips" (kolbox's AlignmentRow carried): the two strips as ButtonGroup's icon groups, each filling its cell of
+   * a slot FieldPair (two cells 8 apart) */
+  if (layout === 'strips') {
     const group = (axis) => (
-      <ButtonGroup layout="joined" variant="kolbox" className="w-full"
+      <ButtonGroup layout="joined" variant="icons" className="w-full"
         options={strip(axis).map((b) => ({ icon: b.icon, ariaLabel: b.title, onPress: () => onAlign?.(b.axis, b.mode) }))} />
     )
-    return <FieldPair variant="kolbox" first={group('h')} second={group('v')} />
+    return <FieldPair className={className} first={group('h')} second={group('v')} />
   }
 
   return (

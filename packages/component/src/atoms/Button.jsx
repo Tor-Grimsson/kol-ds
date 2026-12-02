@@ -3,8 +3,7 @@ import { toneClass, VARIANT_TONE } from '../utilities/tone.js'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { glyphSize } from '../hooks/glyphLadders.js'
 import Kbd from './Kbd.jsx'
-import KolboxGlyph from '../utilities/kolboxGlyph.jsx'
-import { InTooltipKolbox, Tooltip } from '../utilities/Popover.jsx'
+import { InTooltip, Tooltip } from '../utilities/Popover.jsx'
 
 /**
  * Button — canonical KOL button. Emits kol-btn* classes (CSS in @kol/theme).
@@ -38,17 +37,22 @@ import { InTooltipKolbox, Tooltip } from '../utilities/Popover.jsx'
  * @param {boolean} props.selected - Selected/active state (toggle highlight)
  * @param {ElementType|ReactNode} props.iconComponent - Icon renderer seam — a component that receives `{ name, size, className, style }` in place of the DS Icon (custom icon registries plug in here), or a pre-rendered node dropped in verbatim where the glyph would go. Defaults to DS Icon.
  * @param {boolean} props.pressed - Toggle state — sets `aria-pressed` (true/false) and `kol-btn-pressed`; a `quiet` button drops its dimming while pressed. Leave undefined for non-toggle buttons.
- * @param {'kolbox'} props.variant - also `kolbox` (plan-2026-11-18-kolbox-system W31.2 batch 3, 2026-11-18): kolbox's button, `--kol-kolbox-ctl` high (24), 12 in, radius 4, a 1px line, Inter 12 / 16 / 500, one size. Its grounds are tones: `primary` the accent with the on-accent ink (110% brightness on hover), `secondary` (also unset) the oq-16 field with the oq-24 line (the line's oq-24 on hover), `ghost` bare in oq-64 (the field and the ink on hover); `pressed` is its lit look (the accent tint, the accent ink) and sets aria-pressed. `iconLeft` is a 16 glyph 8 off the label. With `iconOnly` it is kolbox's icon button: a 28 box, the glyph in oq-64, the ink on hover over a 28 oq-16 frame drawn centred on the glyph, so a caller may set a 16 or 24 box and the frame still lights 28; `pressed` lights the frame in the accent tint with the accent glyph; `aria-pressed` is always set; `children` stand in for a glyph that is not an icon. The glyph is your icons by the set's name at 16 with the stroke lift (`.kol-kolbox-icon`, KolboxGlyph); `iconComponent` is not read here (C9.2: kolbox's data carries the set's names).
- * @param {'folio'} props.variant - also `folio` (Folio migration batch A, 2026-11-22): Folio's buttons carried class for class, the chrome in kol-theme `.kol-btn--folio` and `.kol-icon-btn--folio`, the colors Folio's (`--kol-folio-*`). `size` picks the shape: `md` (default) Folio's editor tool, 32 high, 10 in, radius 3, Inter 11, a 16 `iconLeft` 8 off the label; `lg` Folio's page action, 42 high, 16 in, radius 3, a 1px line, the label 12 / 600 and its `glyph` (a character, 16) 12 after it. Grounds are tones: `ghost` (md's default) bare in the ink, the surface on hover; `outline` (lg's default) the paper with the rule line; `primary` the accent fill with the paper ink. `pressed` is its lit look (the accent's soft ground and strong ink) and sets aria-pressed. With `iconOnly` it is Folio's tool icon: a 32 square at radius 4, the glyph 20, the paper on hover, lit when `pressed`. A press does not take the focus (`mousedown` is prevented), so the editor's selection stays.
- * @param {string} props.glyph - folio `lg` only: the character after the label (`+`, `⌄`, `→`)
+ * ONE BUTTON, ITS LOOK THE THEME'S (plan-2026-11-29-one-set-fold 1.4): height, padding, radius, type, the glyph's size
+ * and line, the focus line and the tone fills are `--kol-btn-*` (kol-theme kol-components-atoms.css, Button); the
+ * default theme leaves them unset and draws what the default path always drew, `data-theme-variant="kolbox"` sets
+ * kolbox's (one size, 24 high, 12 in, radius 4, 11 / 16). `variant="kolbox"` and `variant="folio"` are accepted and do
+ * nothing (their branches went to `_tmp/2026-11-29-one-set-fold/`). An icon-only button with an `aria-label` names itself
+ * in a Tooltip unless it already sits in one, and carries a hover layer (`::before`) that a theme may draw bigger than
+ * its box (kolbox: a 24 fill around a caller's 16 box); `children` stand in for a glyph that is not an icon.
+ * @param {'kolbox'|'folio'} props.variant - also `kolbox` and `folio`: accepted and nothing (1.4; on the retirement ledger), the theme draws the look
+ * @param {ReactNode} props.glyph - a character after the label (`+`, `⌄`, `→`), `.kol-btn-glyph` (Folio's page actions)
+ * @param {boolean} props.keepFocus - a press does not take the focus (`mousedown` is prevented), so an editor's selection stays (Folio's tools)
+ * @param {'primary'|'secondary'} [props.accent='primary'] - which of the theme's two accents the part draws (KolboxAccentBlueAndSecondary, 2026-11-28): `secondary` stamps `data-accent="secondary"`, which points every primary accent token at the secondary's on the part and inside it (kol-theme kol-color.css). A theme with no secondary draws its primary.
  * @param {string} props.kbd - a key cap after the label, inside the button (float-everything W2 row 12, 2026-11-04): `Kbd size="sm"`, a leading ⌘ drawn as the `command` icon.
  */
 const warned = new Set()
-/* kolbox's grounds, by KOL's tone names; unset is its secondary. `outline` the line with no fill (Figma's browser
-   top bar: Share, the adjust and star boxes, 2026-11-23) */
-const KOLBOX_TONES = ['primary', 'secondary', 'outline', 'ghost']
-/* Folio's three grounds; unset is the shape's own (md ghost, lg outline) */
-const FOLIO_TONES = ['primary', 'outline', 'ghost']
+/* the old theme words in `variant`: accepted, nothing (1.4, on the retirement ledger) */
+const THEME_WORDS = ['kolbox', 'folio']
 
 const Button = ({
   children,
@@ -77,10 +81,13 @@ const Button = ({
   tone = 'default',
   kbd,
   glyph,
+  keepFocus = false,
+  accent,
   ...props
 }) => {
-  /* an icon-only kolbox button names itself in a tooltip unless it already sits in one */
-  const inTip = useContext(InTooltipKolbox)
+  if (accent === 'secondary') props['data-accent'] = accent
+  /* an icon-only button names itself in a tooltip unless it already sits in one */
+  const inTip = useContext(InTooltip)
   /* `variant="bare"` (MetricRebuild, 2026-10-31): a pressable SURFACE — a stat tile, a bar row, a column head — that
    * draws itself. No kol-btn chrome (ground, size, type, radius); the button keeps its type, the KOL focus ring
    * (`kol-menu-btn`, as MenuItem's rows) and `disabled`;
@@ -88,85 +95,17 @@ const Button = ({
   if (variant === 'bare') {
     return <button type={type} onClick={onClick} disabled={disabled} className={`kol-menu-btn kol-menu-btn--bare ${className}`.trim()} style={style} {...props}>{children}</button>
   }
-  /* `variant="kolbox"` (plan-2026-11-18-kolbox-system W31.2 batch 3, 2026-11-18): kolbox's Button and IconButton carried
-   * class for class, the chrome in kol-theme `.kol-btn--kolbox` and `.kol-icon-btn--kolbox`. */
-  if (variant === 'kolbox') {
-    const on = Boolean(pressed !== undefined ? pressed : selected)
-    /* your icons as kolbox draws them (KolboxGlyph: the stroke lift, every chevron 12 at the dock chevron's stroke) */
-    const glyph = (name) => <KolboxGlyph name={name} />
-    /* IconButton: a box at the kolbox control height (`--kol-kolbox-ctl`, 24) whose hover and pressed fill is its own
-       layer (::before) at the same height, centred on the glyph, so a caller's 16 box keeps its size in the layout and
-       still lights 24 */
-    if (iconOnly) {
-      const tip = !inTip && props['aria-label'] && props['aria-hidden'] == null ? props['aria-label'] : null
-      const btn = (
-        <button
-          type={type}
-          onClick={onClick}
-          disabled={disabled}
-          style={style}
-          aria-pressed={on}
-          className={`kol-icon-btn--kolbox${on ? ' is-pressed' : ''} relative inline-flex size-(--kol-kolbox-ctl) shrink-0 items-center justify-center outline-none focus-visible:outline-solid focus-visible:outline-1 disabled:opacity-40 disabled:pointer-events-none isolate before:absolute before:top-1/2 before:left-1/2 before:-z-10 before:size-(--kol-kolbox-ctl) before:-translate-1/2 before:content-[''] ${className}`}
-          {...props}
-        >
-          {children ?? glyph(iconOnly)}
-        </button>
-      )
-      return tip ? <Tooltip variant="kolbox" asChild label={tip}>{btn}</Tooltip> : btn
-    }
-    const look = on ? 'lit' : KOLBOX_TONES.includes(tone) ? tone : 'secondary'
-    /* the secondary tone is fill only, no border in any state (W15.4, his "I dont like borders with fill") */
-    return (
-      <button
-        type={type}
-        onClick={onClick}
-        disabled={disabled}
-        style={style}
-        aria-pressed={pressed}
-        className={`kol-btn--kolbox kol-btn--kolbox-${look} inline-flex h-(--kol-kolbox-ctl) shrink-0 items-center justify-center gap-2 ${look === 'secondary' ? 'border-0' : 'border'} px-3 whitespace-nowrap outline-none focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-1 disabled:opacity-40${look === 'primary' ? ' enabled:hover:brightness-110' : ''} ${className}`}
-        {...props}
-      >
-        {iconLeft && glyph(iconLeft)}
-        {children}
-      </button>
-    )
-  }
-  /* `variant="folio"` (Folio migration batch A, 2026-11-22): Folio's Action, Tool and ToolIcon carried class for class
-   * (apps/folio parts.jsx, EditorChrome.jsx), the chrome in kol-theme `.kol-btn--folio` and `.kol-icon-btn--folio`. */
-  if (variant === 'folio') {
-    const on = pressed !== undefined ? pressed : (selected || undefined)
-    const keep = (e) => e.preventDefault()
-    if (iconOnly) {
-      return (
-        <button type={type} onMouseDown={keep} onClick={onClick} disabled={disabled} style={style} aria-pressed={on} {...props} className={`kol-icon-btn--folio flex size-[32px] shrink-0 items-center justify-center rounded-[4px] ${className}`}>
-          {children ?? <IconLoader name={iconOnly} size={20} />}
-        </button>
-      )
-    }
-    const look = FOLIO_TONES.includes(tone) ? tone : size === 'lg' ? 'outline' : 'ghost'
-    if (size === 'lg') {
-      return (
-        <button type={type} onClick={onClick} disabled={disabled} style={style} aria-pressed={on} {...props} className={`kol-btn--folio kol-btn--folio-lg kol-btn--folio-${look} flex h-[42px] shrink-0 items-center gap-[12px] whitespace-nowrap rounded-[3px] border px-[16px] ${className}`}>
-          <span className="kol-btn-label">{children}</span>
-          <span className="kol-btn-glyph">{glyph}</span>
-        </button>
-      )
-    }
-    return (
-      <button type={type} onMouseDown={keep} onClick={onClick} disabled={disabled} style={style} aria-pressed={on} {...props} className={`kol-btn--folio kol-btn--folio-md kol-btn--folio-${look} flex h-[32px] shrink-0 items-center gap-[8px] whitespace-nowrap rounded-[3px] px-[10px] disabled:opacity-30 ${className}`}>
-        {iconLeft && <IconLoader name={iconLeft} size={16} />}{children}
-      </button>
-    )
-  }
   // Two ladders, split on whether a label sits beside the glyph. An icon-only
   // button is a solo glyph in a pinned square, so it takes SOLO (16/20/24) —
   // it took the text-adjacent ladder until component 0.20.0, which put a 14px
-  // glyph in a 28px square at `sm`. `iconSize` still overrides either.
+  // glyph in a 28px square at `sm`. `iconSize` still overrides either; unset, the
+  // theme may set one size for every rung (`--kol-btn-icon`, kolbox 16).
   const resolvedIconSize = iconSize ?? glyphSize(size, Boolean(iconOnly))
+  const glyphBox = iconSize != null ? iconSize : `var(--kol-btn-icon, ${resolvedIconSize}px)`
 
   // `control` is a legacy alias for `ghost` (kept so web call-sites passing
-  // variant="control" keep working post-migration).
-  const resolvedVariant = variant === 'control' ? 'ghost' : variant
+  // variant="control" keep working post-migration). The theme words are nothing.
+  const resolvedVariant = variant === 'control' ? 'ghost' : THEME_WORDS.includes(variant) ? undefined : variant
 
   /* THE GROUND IS A TONE (tone-is-the-ground-axis, 2026-09-03). No variant →
    * NO class: the button paints from the `--kol-tone-*` properties it inherits
@@ -191,14 +130,9 @@ const Button = ({
   if (!known && import.meta.env.DEV) console.warn(`Button: unknown variant "${resolvedVariant}" — rendering the inherited tone (primary)`)
   const variantClass = resolvedVariant && known ? `kol-btn-${resolvedVariant}` : ''
 
-  // Add size class — pairs the padding rule with its mono type class.
-  const sizeClass = size === 'sm'
-    ? 'kol-btn-sm kol-mono-12'
-    : size === 'xs'
-    ? 'kol-btn-xs kol-mono-8'
-    : size === 'lg'
-    ? 'kol-btn-lg kol-mono-16'
-    : 'kol-btn-md kol-mono-14'
+  // Size class — the padding AND the type live in its own rule (ARCHITECTURE §5; the `kol-mono-*` utility it carried
+  // until 1.4 could not be themed): xs mono 8, sm 12, md 14, lg 16 unless the theme sets `--kol-btn-*`.
+  const sizeClass = size === 'sm' ? 'kol-btn-sm' : size === 'xs' ? 'kol-btn-xs' : size === 'lg' ? 'kol-btn-lg' : 'kol-btn-md'
 
   // Add kol-btn-animate class if animateIcon is true to disable default hover states
   const animateClass = animateIcon ? 'kol-btn-animate' : ''
@@ -232,25 +166,31 @@ const Button = ({
     // registry (EditorIcon etc.); a pre-rendered node drops in verbatim.
     if (isValidElement(iconComponent)) return iconComponent
     const IconCmp = iconComponent || IconLoader
+    /* your icons take the theme's size and line (`.kol-btn-svg`); a custom registry keeps the number it always got */
+    const own = !iconComponent
+    /* a chevron's box is the theme's own (`--kol-btn-chevron`, kolbox 12); unset, any glyph's */
+    const chev = own && iconSize == null && iconName?.startsWith('chevron-')
+    const s = !own ? resolvedIconSize : chev ? `var(--kol-btn-chevron, ${glyphBox})` : glyphBox
+    const cls = own ? `kol-btn-svg${chev ? ' kol-btn-chevron' : ''}` : undefined
 
     // If no hover icon, render single icon
     if (!iconHoverName) {
-      return <IconCmp name={iconName} size={resolvedIconSize} />
+      return <IconCmp name={iconName} size={s} className={cls} />
     }
 
     // Render both default and hover icons with positioning
     return (
-      <span className="kol-icon-swap-container" style={{ position: 'relative', display: 'inline-flex', width: resolvedIconSize, height: resolvedIconSize, overflow: 'hidden' }}>
+      <span className="kol-icon-swap-container" style={{ position: 'relative', display: 'inline-flex', width: s, height: s, overflow: 'hidden' }}>
         <IconCmp
           name={iconName}
-          size={resolvedIconSize}
-          className="kol-icon-default"
+          size={s}
+          className={`kol-icon-default ${cls ?? ''}`.trim()}
           style={{ position: 'absolute' }}
         />
         <IconCmp
           name={iconHoverName}
-          size={resolvedIconSize}
-          className="kol-icon-hover"
+          size={s}
+          className={`kol-icon-hover ${cls ?? ''}`.trim()}
           style={{ position: 'absolute' }}
         />
       </span>
@@ -268,19 +208,23 @@ const Button = ({
   const renderContent = () => {
     // Icon-only button
     if (iconOnly) {
-      return renderIcon(iconOnly, iconOnlyHover)
+      return children ?? renderIcon(iconOnly, iconOnlyHover)
     }
+
+    /* the trailing glyph (Folio's page actions): a character after the label */
+    const tail = glyph != null && <span className="kol-btn-glyph">{glyph}</span>
 
     // Button with icon(s) and text. Icons render directly as flex items —
     // wrapper spans (with the old -2px optical margins) sat the glyphs on
     // the span's text baseline instead of letting align-items center them
     // against the label.
-    if (iconLeft || iconRight || iconLeftHover || iconRightHover) {
+    if (iconLeft || iconRight || iconLeftHover || iconRightHover || tail) {
       return (
-        <span className="flex items-center" style={{ gap: iconGap ?? 8 }}>
+        <span className="flex items-center" style={{ gap: iconGap ?? 'var(--kol-btn-gap, 8px)' }}>
           {(iconLeft || iconLeftHover) && renderIcon(iconLeft, iconLeftHover)}
           {children}
           {(iconRight || iconRightHover) && renderIcon(iconRight, iconRightHover)}
+          {tail}
           {cap}
         </span>
       )
@@ -291,37 +235,40 @@ const Button = ({
   }
 
   const mergedStyle = style
+  /* `keepFocus`: the press keeps the focus where it was (the caller's own onMouseDown still runs) */
+  const onMouseDown = keepFocus ? (e) => { e.preventDefault(); props.onMouseDown?.(e) } : props.onMouseDown
+  /* the auto tooltip: an icon-only button with an `aria-label`, not already in a Tooltip, not hidden */
+  const tip = iconOnly && !inTip && props['aria-label'] && props['aria-hidden'] == null ? props['aria-label'] : null
 
   // Render as button
-  if (onClick || !href) {
-    return (
-      <button
-        onClick={onClick}
-        type={type}
-        className={combinedClass}
-        style={mergedStyle}
-        disabled={disabled}
-        aria-pressed={pressed !== undefined ? pressed : (selected ? true : undefined)}
-        aria-label={iconOnly ? (props['aria-label'] || 'Button') : undefined}
-        {...props}
-      >
-        {renderContent()}
-      </button>
-    )
-  }
-
-  // Render as link
-  return (
+  const el = onClick || !href ? (
+    <button
+      onClick={onClick}
+      type={type}
+      className={combinedClass}
+      style={mergedStyle}
+      disabled={disabled}
+      aria-pressed={pressed !== undefined ? pressed : (selected ? true : undefined)}
+      aria-label={iconOnly ? (props['aria-label'] || 'Button') : undefined}
+      {...props}
+      onMouseDown={onMouseDown}
+    >
+      {renderContent()}
+    </button>
+  ) : (
+    // Render as link
     <a
       href={href}
       className={combinedClass}
       style={mergedStyle}
       aria-label={iconOnly ? (props['aria-label'] || 'Link') : undefined}
       {...props}
+      onMouseDown={onMouseDown}
     >
       {renderContent()}
     </a>
   )
+  return tip ? <Tooltip asChild label={tip}>{el}</Tooltip> : el
 }
 
 export default Button

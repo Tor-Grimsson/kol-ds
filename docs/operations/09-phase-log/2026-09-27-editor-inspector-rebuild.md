@@ -22,7 +22,7 @@ related:
 | Phase | Docs | What was done |
 |---|---|---|
 | KOL root | [[../../documentation/03-components/05-control-chrome\|control chrome]] | tool buttons: quiet raised tile, ink-only hover, ~80ms press (scoped to `.kol-tool-palette`); `SegmentedToggle` names its glyph cells with tooltips; the native-title gate's T2 over the editor |
-| Panes | [[../../documentation/04-compositions/14-design-editor-system\|design-editor system]] | Transform · Appearance · Typography as `InspectorSection pane`; no sub-labels, no TEXT row; new `text-valign-*` glyphs |
+| Panes | design-editor system | Transform · Appearance · Typography as `InspectorSection pane`; no sub-labels, no TEXT row; new `text-valign-*` glyphs |
 | Transport | — | fxr's two strips; thin vector lines select on the first click |
 
 ## Decisions

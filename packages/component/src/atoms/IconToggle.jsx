@@ -40,8 +40,10 @@ export default function IconToggle({
   disabled = false,
   iconComponent: IconCmp = IconLoader,
   className = '',
+  accent,
   ...rest
 }) {
+  if (accent === 'secondary') rest['data-accent'] = accent
   const cls = `kol-icon-toggle kol-icon-toggle-${size}${tone === 'danger' ? ' kol-icon-toggle-danger' : ''} ${className}`.trim()
   return (
     <Tooltip label={title ?? label} triggerClassName="inline-flex shrink-0">

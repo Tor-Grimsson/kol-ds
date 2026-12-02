@@ -40,7 +40,6 @@ function Dialogs() {
       ))}
       <ModalDialog open={dialog != null} onClose={() => setDialog(null)} title="Filter by browser" variant={dialog ?? 'lift'}>
         <div className="flex flex-col gap-4 p-6">
-          <span className="kol-mono-14 text-emphasis">Filter by browser</span>
           <div className="flex gap-2"><Button tone="grey" size="md" onClick={() => setDialog(null)}>Apply filter</Button><Button tone="ghost" size="md" onClick={() => setDialog(null)}>Cancel</Button></div>
         </div>
       </ModalDialog>

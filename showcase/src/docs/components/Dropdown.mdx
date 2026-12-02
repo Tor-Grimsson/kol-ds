@@ -54,6 +54,14 @@ pins to the leading edge** (Input's model), caret trailing — never centered,
 whatever width the call site sets. For menu
 actions use [MenuItem](/components/menu-item); this is value-list selection.
 
+**Two builds, one look per theme** (plan-2026-11-29-one-set-fold W3): `fused` (unset) is
+the one-piece select above. `fused={false}` is the field: its list is the one `Menu` under
+it, 4 apart, at least the field's width, the current option checked; unset tone outlined,
+`tone="grey"` unbordered, `size="xs"` the filter, `menu` its own overlay. The field's look
+is `--kol-dd-field-*`: KOL's in the default theme, kolbox's under
+`data-theme-variant="kolbox"`. `variant="kolbox"` and `"folio"` are accepted and ask for the
+field.
+
 ## Props
 
 <Api name="Dropdown" rows={[
@@ -62,5 +70,6 @@ actions use [MenuItem](/components/menu-item); this is value-list selection.
   {"prop":"onChange","type":"(value) => void","def":"—","desc":"Fires with the chosen value."},
   {"prop":"variant","type":"primary | outline","def":"primary","desc":"Button chrome on the trigger (chrome law). Legacy aliases: default/subtle → primary, minimal → outline."},
   {"prop":"size","type":"sm | md | lg","def":"auto","desc":"Overrides the viewport-derived size."},
+  {"prop":"fused","type":"boolean","def":"true","desc":"true: the one-piece select. false: the field, its list a Menu under it (`menu`, `align` left or right, `tone=\"grey\"`, `size=\"xs\"`)."},
   {"prop":"ariaLabel","type":"string","def":"—","desc":"What the dropdown chooses. The trigger's name becomes \"label, value\" (\"Color view, Hue\"), so the current value is still announced. Same name as SegmentedToggle's."}
 ]} />

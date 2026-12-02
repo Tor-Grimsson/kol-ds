@@ -31,20 +31,18 @@ lobby standard). Spec: `~/.dotfiles/docs/operations/systems/lobby/`.
 **Bar for 🟢 closed in this repo:** a shipped version / changeset cited in the
 resolution. `read` and `addressed` are never `closed`.
 
-## Queue — 116 entries
+## Queue — 114 entries
 The queue holds LIVE TASKS ONLY (user ruling 2026-07-30). Exception below:
 `ListGridCards` sits here as an **open collection** by the user's call — it
 accrues entries and never closes.
 
 | | Entry | About | Staged | State |
 |---|---|---|---|---|
-| 🔵 | [KolboxCaretOnePxLine](inbox/KolboxCaretOnePxLine.md) | **kol-fxr** — the kolbox Dropdown's and ButtonSplit's chevron is drawn at 1.25 px where fxr's own parts and Figma draw 1 px; ask: the 1 px non-scaling line (`.kol-kolbox-icon`) on both carets | 2026-11-28 | `filed` — from a kol-fxr session |
-| 🔵 | [KolboxInputPlainTextField](inbox/KolboxInputPlainTextField.md) | **kol-fxr** — the kolbox Input has no plain text field: `sm` is mono (a value field) and `md` has 4 of side padding (built for a glyph); ask: 8 of padding at `md` with no glyph, and sans at `sm` for words | 2026-11-28 | `filed` — from a kol-fxr session |
-| 🔵 | [KolboxTooltipDelayAndSize](inbox/KolboxTooltipDelayAndSize.md) | **kol-fxr** — the kolbox Tooltip opens after 1 s of rest (it is instant today) and takes Figma's measured box: 24 high, 4 by 8, radius 5, `#1e1e1e`, 11 / 16, a 14 by 7 point, under its trigger | 2026-11-28 | `filed` — from a kol-fxr session |
-| 🔵 | [KolboxAccentBlueAndSecondary](inbox/KolboxAccentBlueAndSecondary.md) | **kol-fxr** — kolbox's primary accent becomes Figma's blue (`#0c8ce9` dark, `#0d99ff` light, white on it), the yellow becomes `--kol-accent-secondary`; base parts that draw the accent take `accent="primary" \| "secondary"` | 2026-11-28 | `filed` — from a kol-fxr session |
-| 🔵 | [FigmaDocFrameRule](inbox/FigmaDocFrameRule.md) | **kol-atlas** — the Figma doc frame rule from his own frame in library--atlas (763:3176): Header, a Wrapper with 24 padding, Specimen, masters; the component set (or Specimen, when the components are separate) holds the 64 padding, fill and dashed stroke; the annotation ignores auto layout, 64 tall, 16 on top, centred; no Grid or Column; doc colours as variables, no hex; sections without a stroke | 2026-11-21 | 🔵 `filed` |
-| 🔵 | [LogoShapes](inbox/LogoShapes.md) | **kol-branding** — logo shape generators as a KOL package: one engine, System (a mark from measures) and Tuner (a form rebuilt from circles and lines on a harmony ladder) first, line effects second; spec is `kol-branding/docs/documentation/05-logo-shapes/`, source in its `_files/` | 2026-11-18 | 🔵 `filed` |
-| 🔵 | [LogoShapesReorganized](inbox/LogoShapesReorganized.md) | **kol-branding** — the same logo shape generators, reorganized and audited, filed beside [LogoShapes](inbox/LogoShapes.md) so the two can be diffed: one master and one sheet per effect, a `variant` number that loads a sheet tile, controls measured and cut (the five 61-control masters now 38 and 32), plus a gradient master, an SVG library, saved slots and an export frame; spec is `kol-branding/docs/documentation/05-logo-shapes/07-controls-audit.md`, source in `_files/canvas-organized/` | 2026-11-21 | 🔵 `filed` |
+| 🟢 | [FigmaFileSetupFxrKol](done/FigmaFileSetupFxrKol.md) | **kol-fxr** — the Figma file table has no row for `fxr--kol` | 2026-11-29 | `filed` |
+| 🔵 | [LibraryKolboxBehindCode](inbox/LibraryKolboxBehindCode.md) | **kol-fxr** — the library's kolbox Input leading slot, IconLoader 8 and 22, `shadow/kolbox` unpublished, kolbox `accent` variables still yellow | 2026-11-29 | `filed` |
+| 🟢 | [TooltipUnderOpenLayer](done/TooltipUnderOpenLayer.md) | **kol-fxr** — a tooltip opens beside a menu that is already open; `TooltipOn` reads the layer stack, triggers with `aria-expanded` show none | 2026-11-29 | `filed` |
+| 🟢 | [KolboxPromptFieldText](done/KolboxPromptFieldText.md) | **kol-fxr** — the kolbox prompt's field sets its words in mono; pass `text` on the prompt's `Input` (`molecules/Modal.jsx`) | 2026-11-29 | `filed` |
+| 🟢 | [FolderSolidIcon](done/FolderSolidIcon.md) | **kol-fxr** — kol-icons has no solid folder; `folder-solid` beside `folder`, for a coloured folder | 2026-11-29 | `filed` |
 | 🟢 | [LibraryMastersFoundryWebsite](done/LibraryMastersFoundryWebsite.md) | **kol-website** — Figma only: 14 library masters missing or off for the foundry and website files (TypeTester, SectionFaq + Accordion, ContentRow/ContentCard `typeface`, SectionCardItem text-only, SectionHero `split`, ContentCard `showcase`, SectionCta `centered`, ExhibitLinkCard, SourcesReferences; SectionText/SectionHero/ContentCard heights, ShellHeader tabs slot, Slider `value`; Mirror + Pin icons) | 2026-11-08 | 🟢 `closed` 2026-11-08 — library masters built, ids in the resolution; publish is the user's |
 | 🟢 | [IdentityFoundry](done/IdentityFoundry.md) | **kol-foundry** — kol-icons `identity/foundry`: the Foundry app's mark, the drafting compass (app-icon pick `compass-big-up`), file attached | 2026-11-08 | 🔵 `filed` |
 | 🟢 | [SiteRailPageIcons](done/SiteRailPageIcons.md) | **kol-foundry** — site rail page rows take an icon the app-rail way: glyph in the gutter column, the label where a plain page row's sits (today +20px shift with `alignIcons`) | 2026-11-08 | 🔵 `filed` |
@@ -232,6 +230,13 @@ accrues entries and never closes.
 
 | | Entry | About | Staged | Closed | State |
 |---|---|---|---|---|---|
+| 🟢 | [FigmaDocFrameRule](done/FigmaDocFrameRule.md) | **kol-atlas** — the Figma doc frame rule from his own frame in library--atlas (763:3176): Header, a Wrapper with 24 padding, Specimen, masters; the component set (or Specimen, when the components are separate) holds the 64 padding, fill and dashed stroke; the annotation ignores auto layout, 64 tall, 16 on top, centred; no Grid or Column; doc colours as variables, no hex; sections without a stroke | 2026-11-21 | 🟢 `closed` 2026-11-29 — kol-figma skill §5 and audit.js, `❖ library--util` doc parts on variables, SizeChip rebuilt on the rule; the library-wide section sweep left out on his word |
+| 🟢 | [KolboxDropdownOpensUnder](done/KolboxDropdownOpensUnder.md) | **kol-fxr** — the kolbox Dropdown opens its list under its field, 4 apart, over only with no room; `align` picks the edge | 2026-11-28 | 2026-11-28 | `closed` — **kol-theme 0.228.0 and kol-component 0.382.0** live; receipt to kol-fxr |
+| 🟢 | [PromptEnterReopensItsOpener](done/PromptEnterReopensItsOpener.md) | **kol-fxr** — `useModal` acts on Enter's key up, so the opener is not pressed again | 2026-11-28 | 2026-11-28 | `closed` — **kol-theme 0.228.0 and kol-component 0.382.0** live; receipt to kol-fxr |
+| 🟢 | [KolboxCaretOnePxLine](done/KolboxCaretOnePxLine.md) | **kol-fxr** — the kolbox Dropdown's caret and ButtonSplit's ⌄ on the 1px non-scaling line | 2026-11-28 | 2026-11-28 | `closed` — **kol-theme 0.228.0 and kol-component 0.382.0** live; receipt to kol-fxr |
+| 🟢 | [KolboxInputPlainTextField](done/KolboxInputPlainTextField.md) | **kol-fxr** — kolbox Input: `md` with no glyph 8 in; `text` sets `sm` in the sans 11 / 16 | 2026-11-28 | 2026-11-28 | `closed` — **kol-theme 0.228.0 and kol-component 0.382.0** live; receipt to kol-fxr |
+| 🟢 | [KolboxTooltipDelayAndSize](done/KolboxTooltipDelayAndSize.md) | **kol-fxr** — the kolbox Tooltip waits 1 s (`delay`), Figma's 24 box with its point, under its trigger | 2026-11-28 | 2026-11-28 | `closed` — **kol-theme 0.228.0 and kol-component 0.382.0** live; receipt to kol-fxr |
+| 🟢 | [KolboxAccentBlueAndSecondary](done/KolboxAccentBlueAndSecondary.md) | **kol-fxr** — kolbox's primary accent the repo's blue, the yellow `--kol-accent-secondary`; `accent="primary" \| "secondary"` on the base parts | 2026-11-28 | 2026-11-28 | `closed` — **kol-theme 0.228.0 and kol-component 0.382.0** live; receipt to kol-fxr |
 | 🟢 | [KolPageShrinksInPageShell](done/KolPageShrinksInPageShell.md) | **kol-foundry** — `.kol-page` fills a flex parent (PageShell) instead of shrinking to its content | 2026-11-08 | 2026-11-08 | `closed` — **kol-framework 0.74.1** live; receipt to kol-foundry |
 | 🟢 | [DragResizeBottomWake](done/DragResizeBottomWake.md) | **kol-website** — a top/bottom Rail's grab pill wakes (`useGrabEdge` axis) | 2026-11-04 | 2026-11-04 | `closed` — **kol-component 0.338.1** live; receipt to kol-website |
 | 🟢 | [StyleguideNoMiddots](done/StyleguideNoMiddots.md) | **kol-website** — no `·` in kol-styleguide's shipped copy; `validate:no-middots` gate | 2026-11-04 | 2026-11-04 | `closed` — **kol-styleguide 0.22.1** live; receipt to kol-website |
@@ -571,6 +576,14 @@ outstanding. Returned receipts with `Remainder here: none` graduate to
 
 | Date | Event |
 |---|---|
+| 2026-11-29 | 🔵 FigmaFileSetupFxrKol filed from kol-fxr (a row for fxr--kol) |
+| 2026-11-29 | 🔵 LibraryKolboxBehindCode filed from kol-fxr (library kolbox masters behind the code) |
+| 2026-11-29 | 🔵 TooltipUnderOpenLayer filed from kol-fxr (tips over open menus) |
+| 2026-11-29 | 🔵 KolboxPromptFieldText and FolderSolidIcon filed from kol-fxr (the prompt's field in mono; no solid folder) |
+| 2026-11-29 | 🟢 FigmaDocFrameRule closed (doc frame rule in the kol-figma skill and audit, util doc parts on variables, one frame rebuilt; section sweep left out on his word) |
+| 2026-11-28 | 🟢 KolboxAccentBlueAndSecondary, KolboxCaretOnePxLine, KolboxDropdownOpensUnder, KolboxInputPlainTextField, KolboxTooltipDelayAndSize and PromptEnterReopensItsOpener closed: kol-theme 0.228.0 and kol-component 0.382.0 live; receipts to kol-fxr |
+| 2026-11-28 | ➡️ LogoShapes and LogoShapesReorganized forwarded to kol-fxr on the user's word |
+| 2026-11-28 | 🔵 KolboxDropdownOpensUnder and PromptEnterReopensItsOpener filed from kol-fxr |
 | 2026-11-28 | 🔵 KolboxCaretOnePxLine filed from kol-fxr (kolbox Dropdown and ButtonSplit carets at the 1 px line) |
 | 2026-11-28 | 🔵 WriterFormatIcons filed to kol-fxr (the Writer's format row on the text-format icons of kol-icons 0.74.0) |
 | 2026-11-28 | 🔵 KolboxInputPlainTextField filed from kol-fxr (kolbox Input: plain words at `sm`, side padding at `md`) |
@@ -1431,3 +1444,7 @@ Verified from the published tarball, not the version doc: npm was serving 200 on
 | 2026-11-08 | **`SiteRailPageIcons` closed** → **kol-component@0.353.0**. NavRailSite pageIcons: 'gutter' hangs a page row's glyph in the gutter under the category glyph, so an iconed page row's label sits exactly where a plain one's does (measured: label x 55 for both, both 18px tall). 'inline' stays the default. Through SiteLayout: sideNav={{ pageIcons: 'gutter' }}. |
 | 2026-11-08 | **`IdentityFoundry` closed** → **kol-icons@0.67.0**. identity/foundry added (Foundry app mark, currentColor, keyline) |
 | 2026-11-08 | **`KolPageShrinksInPageShell` closed** → **kol-framework@0.74.1**. `.kol-page` takes `width: 100%` + border-box; fills to `--kol-container-max` inside PageShell. Receipt to kol-foundry, remainder there: kol-kerner drops its two wrappers and bumps. |
+| 2026-11-29 | **`FolderSolidIcon` closed** → **kol-icons@0.75.0**. folder-solid is in kol-icons: the folder drawing filled, same path, 24 grid, currentColor. IconLoader name="folder-solid" or name="folder" variant="solid". |
+| 2026-11-29 | **`KolboxPromptFieldText` closed** → **kol-component@0.390.0**. useModal().prompt and the form prompt pass text on their Input, so in the kolbox theme the placeholder and typed value are Inter 11 / 16; a value field at sm elsewhere stays mono. Needs kol-theme 0.236.0. |
+| 2026-11-29 | **`TooltipUnderOpenLayer` closed** → **kol-component@0.392.0**. A tooltip does not open, and closes if open, while a layer opened after its trigger's own layer is open (Menu, Dropdown list, PopoverPanel, ModalDialog), or when its trigger has aria-expanded=true. A trigger inside the open layer still shows its tip. Note: a persistent window also silences tooltips outside it while it is open; useModal prompts, FullscreenOverlay and Rail do not register. Needs kol-theme 0.238.0. |
+| 2026-11-29 | **`FigmaFileSetupFxrKol` closed** → **docs**. fxr--kol (uaSKxmR49yOgWg9c3fTwpi) has its row in docs/operations/10-figma/01-file-setup.md, the count is fifteen, and editor--kol-ds-ui's row points to it. |

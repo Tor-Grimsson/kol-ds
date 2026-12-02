@@ -1,12 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
 import ToggleCheckbox from '../atoms/ToggleCheckbox.jsx'
 import Header from './Header.jsx'
 import ModalShell from './ModalShell.jsx'
-import { KolboxShell, PopoverLayer } from '../utilities/Popover.jsx'
+import { PanelShell, PopoverLayer } from '../utilities/Popover.jsx'
+import { openLayer } from '../utilities/layerStack.js'
 
 /**
  * Modal — promise-based prompt + confirm + alert dialogs.
@@ -77,13 +77,12 @@ import { KolboxShell, PopoverLayer } from '../utilities/Popover.jsx'
 
 const ModalCtx = (globalThis[Symbol.for('@kolkrabbi/kol-component/ModalCtx')] ??= createContext(null))
 
-/* THE MODAL VARIANTS (user 2026-10-31: *"do we not use variants for different styles?"*) live on ModalShell (W2.1,
- * 2026-11-08) — the one panel: `lift`, `bordered`. Each modal keeps its own default (prompts bordered, Dialog
- * lift) until he picks one; an unknown name falls back to that default. */
-const KNOWN = new Set(['lift', 'bordered'])
-const modalVariant = (v, fallback) => (KNOWN.has(v) ? v : fallback)
-
-export function ModalProvider({ children, variant = 'bordered', container }) {
+/* ONE VIEW, ONE SHELL (plan-2026-11-29-one-set-fold 1.3): every prompt, confirm, alert and form is drawn in PanelShell,
+ * kolbox's confirm and prompt for everyone — the title in the shell's header (a title of several lines, an alert's
+ * failure list, stays in the body, where it can wrap), `body` under it, the fields, the toggles, then Cancel (ghost) and
+ * the action (primary). The look is the theme's. `variant` on the provider or on a call ("bordered", "lift", "kolbox")
+ * is accepted and does nothing; the kolbox view (ModalViewKolbox) went to `_tmp/2026-11-29-one-set-fold/`. */
+export function ModalProvider({ children, variant, container }) { // eslint-disable-line no-unused-vars
   const [state, setState] = useState(null)
 
   const closeWith = useCallback((value) => {
@@ -112,16 +111,15 @@ export function ModalProvider({ children, variant = 'bordered', container }) {
   return (
     <ModalCtx.Provider value={{ prompt, confirm, alert, form }}>
       {children}
-      {variant === 'kolbox' ? <ModalViewKolbox state={state} closeWith={closeWith} /> : state && typeof document !== 'undefined' && createPortal(
-        <ModalView state={state} closeWith={closeWith} variant={state.variant ?? variant} contained={!!container} />,
+      {state && typeof document !== 'undefined' && createPortal(
+        <ModalView state={state} closeWith={closeWith} contained={!!container} />,
         container ?? document.body,
       )}
     </ModalCtx.Provider>
   )
 }
 
-function ModalView({ state, closeWith, variant, contained }) {
-  const look = modalVariant(variant, 'bordered')
+function ModalView({ state, closeWith, contained }) {
   const [val, setVal] = useState(state.defaultValue ?? '')
   const [values, setValues] = useState(() => Object.fromEntries((state.options ?? []).map((o) => [o.id, !!o.defaultValue])))
   const [fieldVals, setFieldVals] = useState(() => Object.fromEntries((state.fields ?? []).map((f) => [f.id, f.defaultValue ?? ''])))
@@ -129,6 +127,8 @@ function ModalView({ state, closeWith, variant, contained }) {
   const dialogRef = useRef(null)
   const overlayRef = useRef(null)
   const typing = state.kind === 'prompt' || state.kind === 'form'
+  /* a title of several lines (an alert's failure list) stays in the body, where it wraps; one line heads the shell */
+  const long = typeof state.title === 'string' && state.title.includes('\n')
 
   /* the visual viewport (PromptHoldsWithKeyboard): the scrim is sized to it, so the dialog centres above the keyboard
    * instead of the browser scrolling the page to clear it; the scroll the page had is restored when the keyboard goes
@@ -162,16 +162,24 @@ function ModalView({ state, closeWith, variant, contained }) {
   const submit = () => closeWith(state.kind === 'prompt' ? val : state.kind === 'form' ? fieldVals : state.kind === 'alert' ? undefined : answer(true))
   const cancel = () => closeWith(typing ? null : state.kind === 'alert' ? undefined : answer(false))
 
-  /* focus once on open — the key effect below re-runs per keystroke and would steal it back */
+  /* focus once on open — the key effect below re-runs per keystroke and would steal it back; a prompt's value is
+   * selected (kolbox's prompt). The focus goes back to whatever held it when the dialog closes. */
   useEffect(() => {
-    if (typing) inputRef.current?.focus({ preventScroll: true })
+    const back = document.activeElement
+    if (typing) { inputRef.current?.focus({ preventScroll: true }); if (state.kind === 'prompt') inputRef.current?.select?.() }
     else dialogRef.current?.querySelector('[data-modal-ok]')?.focus(contained ? { preventScroll: true } : undefined)
+    return () => back?.focus?.({ preventScroll: true })
   }, [state.kind])
 
+  /* Enter acts on its KEY UP (PromptEnterReopensItsOpener, kol-fxr 2026-11-28): acting on the key down handed the focus
+   * back to the opener while the key was still down, and the same press (its keypress or a repeat) pressed the opener
+   * again. The key down only arms it, inside the box; the key up of that press submits. */
+  const enterArmed = useRef(false)
   useEffect(() => {
+    const onUp = (e) => { if (e.key === 'Enter' && enterArmed.current) { enterArmed.current = false; submit() } }
     const onKey = (e) => {
       if (e.key === 'Escape') cancel()
-      if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') submit()
+      if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') { e.preventDefault(); if (!e.repeat) enterArmed.current = true }
       if (e.key === 'Tab') {
         const els = [...(dialogRef.current?.querySelectorAll('button, input') ?? [])].filter((el) => !el.disabled)
         if (!els.length) return
@@ -184,77 +192,75 @@ function ModalView({ state, closeWith, variant, contained }) {
     /* contained, the keys are the box's: Tab, Enter and Esc elsewhere on the page stay the page's */
     const on = contained ? overlayRef.current : window
     on?.addEventListener('keydown', onKey)
-    return () => on?.removeEventListener('keydown', onKey)
+    on?.addEventListener('keyup', onUp)
+    return () => { on?.removeEventListener('keydown', onKey); on?.removeEventListener('keyup', onUp) }
   }, [state.kind, val, values, fieldVals, closeWith]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div
       ref={overlayRef}
       onMouseDown={cancel}
-      /* THE scrim (overlay-scrim-outliers sweep, 2026-09-03): the docs said Modal
-         wore `.kol-overlay-scrim`; the source drew a raw `rgba(0,0,0,0.5)`. The
-         z stays above the drawers it can open from. */
-      className="kol-overlay-scrim"
+      /* the theme's dim (`--kol-modal-dim`); the z stays above the drawers it can open from */
+      className="kol-popover-layer-dim"
       style={{
         position: contained ? 'absolute' : 'fixed', inset: 0, zIndex: 1000,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
       }}
     >
-      <ModalShell
+      <PanelShell
         ref={dialogRef}
-        variant={look}
         role={typing ? 'dialog' : 'alertdialog'}
         aria-modal="true"
-        aria-labelledby="kol-modal-title"
+        aria-label={typeof state.title === 'string' ? state.title : undefined}
+        title={long ? undefined : state.title}
+        onClose={cancel}
         onMouseDown={(e) => e.stopPropagation()}
-        className="gap-4 p-5"
-        style={{
-          minWidth: 320,
-          maxWidth: contained ? '90%' : '90vw',
-        }}
-        footer={
-          <div className="flex gap-2 justify-end">
-            {state.kind !== 'alert' && <Button size="sm" onClick={cancel}>{state.cancelLabel ?? 'Cancel'}</Button>}
-            {/* inverted, not primary: since tone-is-the-ground-axis (2026-09-03) primary is the
-              * dark ground, so OK drew the same as Cancel and nothing showed what Enter does */}
-            <Button tone="inverted"  size="sm" onClick={submit} data-modal-ok>{state.okLabel ?? 'OK'}</Button>
-          </div>
-        }
-      >
-        {/* kol-mono-12, not helper: dialog copy WRAPS, and helper's
-          * line-height 1 is single-line chrome only (type protocol). */}
-        {/* pre-line: an alert can carry a failure list, one per line */}
-        <p id="kol-modal-title" className="kol-mono-12 text-emphasis whitespace-pre-line">{state.title}</p>
-        {state.kind === 'prompt' && (
-          <Input
-            ref={inputRef}
-            type={state.type}
-            autoComplete={state.type === 'password' ? 'current-password' : undefined}
-            placeholder={state.placeholder}
-            variant="outline"
-            size="sm"
-            value={val}
-            onChange={(e) => setVal(e.target.value)}
-            className="w-full"
-          />
+        style={{ width: 'var(--kol-modal-prompt-w)', minWidth: 320, maxWidth: contained ? '90%' : '90vw' }}
+        footer={(
+          <>
+            {state.kind !== 'alert' && <Button tone="ghost" size="sm" onClick={cancel}>{state.cancelLabel ?? 'Cancel'}</Button>}
+            <Button tone="inverted" size="sm" onClick={submit} data-modal-ok>{state.okLabel ?? 'OK'}</Button>
+          </>
         )}
-        {state.kind === 'form' && state.fields.map((f, i) => (
-          <Input
-            key={f.id}
-            ref={i === 0 ? inputRef : undefined}
-            type={f.type ?? 'text'}
-            autoComplete={f.autoComplete}
-            placeholder={f.placeholder}
-            aria-label={f.placeholder ?? f.id}
-            variant="outline"
-            size="sm"
-            value={fieldVals[f.id]}
-            onChange={(e) => setFieldVals((v) => ({ ...v, [f.id]: e.target.value }))}
-            className="w-full"
-          />
-        ))}
+      >
+        {/* pre-line: an alert can carry a failure list, one per line */}
+        {long && <p className="kol-panel-shell-title whitespace-pre-line px-4 pb-2">{state.title}</p>}
+        {state.body && <p className="kol-panel-shell-body whitespace-pre-line px-4 pb-4" data-modal-confirm>{state.body}</p>}
+        {state.kind === 'prompt' && (
+          <div className="px-4 pb-4" data-modal-prompt>
+            <Input
+              variant="kolbox"
+              text
+              ref={inputRef}
+              type={state.type}
+              autoComplete={state.type === 'password' ? 'current-password' : undefined}
+              aria-label={typeof state.title === 'string' ? state.title : undefined}
+              placeholder={state.placeholder}
+              value={val}
+              onChange={(e) => setVal(e.target.value)}
+            />
+          </div>
+        )}
+        {state.kind === 'form' && (
+          <div className="flex flex-col gap-2 px-4 pb-4" data-modal-prompt>
+            {state.fields.map((f, i) => (
+              <Input
+                key={f.id}
+                variant="kolbox"
+                text
+                ref={i === 0 ? inputRef : undefined}
+                type={f.type ?? 'text'}
+                autoComplete={f.autoComplete}
+                placeholder={f.placeholder}
+                aria-label={f.placeholder ?? f.id}
+                value={fieldVals[f.id]}
+                onChange={(e) => setFieldVals((v) => ({ ...v, [f.id]: e.target.value }))}
+              />
+            ))}
+          </div>
+        )}
         {state.options && (
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3 px-4 pb-4">
             {state.options.map((o) => (
               <ToggleCheckbox
                 key={o.id}
@@ -266,86 +272,8 @@ function ModalView({ state, closeWith, variant, contained }) {
             ))}
           </div>
         )}
-      </ModalShell>
+      </PanelShell>
     </div>
-  )
-}
-
-
-/* ── the kolbox look (plan-2026-11-18-kolbox-system W31.2 batch 4, 2026-11-18) ──
- * `ModalProvider variant="kolbox"`: every prompt, confirm and alert is kolbox's ModalPrompt or ModalConfirm, carried line
- * for line, in `ModalDialog variant="kolbox"`. The calls are useModal's, KOL's words: `confirm(title, { okLabel,
- * cancelLabel, body })`, `alert(title, { okLabel, body })` (the action alone), `prompt(title, defaultValue, { okLabel,
- * cancelLabel, placeholder })`. The confirm: the title as its heading, `body` under it, the cancel (ghost) and the action
- * (primary); Enter confirms unless a button has the focus (it answers for itself); Escape and the dim cancel. The prompt:
- * one Input with the value selected; Enter submits. The provider draws its two dialogs in place (they portal
- * themselves); `container` and a per-call `variant` are not read in this look. */
-function ModalConfirmKolbox({ open, title, message, action = 'OK', cancel = 'Cancel', onConfirm, onCancel }) {
-  const ok = useRef(onConfirm); ok.current = onConfirm
-  useEffect(() => {
-    if (!open) return
-    const onKey = (e) => {
-      if (e.key !== 'Enter' || e.target?.closest?.('button')) return
-      e.preventDefault()
-      ok.current?.()
-    }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [open])
-  return (
-    <ModalDialogKolbox
-      open={open}
-      onClose={onCancel}
-      title={title}
-      footer={(
-        <>
-          {cancel != null && <Button variant="kolbox" tone="ghost" onClick={onCancel}>{cancel}</Button>}
-          <Button variant="kolbox" tone="primary" onClick={onConfirm} data-modal-ok>{action}</Button>
-        </>
-      )}
-    >
-      {message && <p className="kol-modal-body--kolbox px-4 pb-4" data-modal-confirm>{message}</p>}
-    </ModalDialogKolbox>
-  )
-}
-
-function ModalPromptKolbox({ open, title, label, value = '', placeholder, action = 'OK', cancel = 'Cancel', onSubmit, onCancel }) {
-  const [draft, setDraft] = useState(value)
-  const field = useRef(null)
-  /* after the dialog has moved the focus into its shell, the field takes it with the value selected */
-  useEffect(() => { if (open) { setDraft(value ?? ''); setTimeout(() => field.current?.select(), 0) } }, [open]) // eslint-disable-line react-hooks/exhaustive-deps
-  return (
-    <ModalDialogKolbox
-      open={open}
-      onClose={onCancel}
-      title={title}
-      footer={(
-        <>
-          <Button variant="kolbox" tone="ghost" onClick={onCancel}>{cancel}</Button>
-          <Button variant="kolbox" tone="primary" onClick={() => onSubmit?.(draft)} data-modal-ok>{action}</Button>
-        </>
-      )}
-    >
-      <div className="px-4 pb-4" data-modal-prompt>
-        <Input variant="kolbox" ref={field} aria-label={label ?? title} placeholder={placeholder} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && onSubmit?.(draft)} />
-      </div>
-    </ModalDialogKolbox>
-  )
-}
-
-function ModalViewKolbox({ state, closeWith }) {
-  const s = state ?? {}
-  const confirming = s.kind === 'confirm' || s.kind === 'alert'
-  const answer = (ok) => (s.options ? { ok, values: Object.fromEntries(s.options.map((o) => [o.id, !!o.defaultValue])) } : ok)
-  return (
-    <>
-      <ModalPromptKolbox open={s.kind === 'prompt'} title={s.title} value={s.defaultValue} placeholder={s.placeholder}
-        action={s.okLabel} cancel={s.cancelLabel} onSubmit={(v) => closeWith(v)} onCancel={() => closeWith(null)} />
-      <ModalConfirmKolbox open={confirming} title={s.title} message={s.body} action={s.okLabel}
-        cancel={s.kind === 'alert' ? null : s.cancelLabel}
-        onConfirm={() => closeWith(s.kind === 'alert' ? undefined : answer(true))}
-        onCancel={() => closeWith(s.kind === 'alert' ? undefined : answer(false))} />
-    </>
   )
 }
 
@@ -382,17 +310,21 @@ export function useModal() {
 
 /**
  * ModalDialog (was `Dialog`, renamed 2026-11-12; `Dialog` stays a deprecated alias) — Modal's shell holding any content (MetricDashboardUpstream, kol-website 2026-10-31 — metric's filter and
- * segment dialogs). The same `.kol-overlay-scrim` + `.kol-modal` surface as the prompts above, with `children` in place
- * of a prompt — both draw their panel through `ModalShell` (W2.1, 2026-11-08). **z 150, not Modal's 1000**, so KOL's portalled floats (z 210+) open ABOVE it — a Dropdown or Combobox
- * inside a dialog has to show its list (a native `<dialog>` cannot: `showModal()` puts it in the top layer, over every
- * portal). Esc and a press on the scrim close it; Esc is left to an open float inside first.
+ * segment dialogs). ONE WINDOW (plan-2026-11-29-one-set-fold 1.3): kolbox's Modal for everyone — `PanelShell` centred
+ * in `PopoverLayer` on the theme's dim: its header holds the `title` and the close, then `children`, then `footer` (a
+ * row of buttons). `width` any CSS length or a number of px (unset: the theme's `--kol-modal-w`). The stacking is the
+ * theme's (`--kol-modal-z`, 150 by default so KOL's portalled floats, z 300+, open ABOVE it — a Dropdown or Combobox
+ * inside a dialog has to show its list; a native `<dialog>` cannot). Escape (the last layer's, left to an open float
+ * first) and a click on the dim close it. Focus moves into the dialog on open and back to whatever held it on close. The
+ * shell's `title`, `leading`, `actions`, `footer` and `aria-label` pass through; `className` reaches the dialog.
  *
  *   <ModalDialog open={open} onClose={() => setOpen(false)} title="Filter by page" width={560}>…</ModalDialog>
  *
- * `blocking` (default true) keeps the scrim: a blocking task dims the scene, a utility window does not —
- * `blocking={false}` drops the scrim and the press-outside close and leaves the scene live.
- * @param {'lift'|'bordered'|'kolbox'|'folio'} [variant='lift']  `kolbox` (W31.2 batch 4): kolbox's Modal, see `ModalDialogKolbox`;
- *   `folio` (Folio migration batch B): Folio's dialog, `title`, `width` (720), `children`, see `ModalDialogFolio`
+ * `blocking` (default true) keeps the dim: a blocking task dims the scene, a utility window does not —
+ * `blocking={false}`: no dim, a press, scroll or pinch outside reaches what is under it and never closes it.
+ * @param {'settings'} [variant]  `settings` is the generator's settings window, below. `lift`, `bordered`, `kolbox` and
+ *   `folio` are accepted and do nothing (2026-11-29): the look is the theme's; the folio dialog and its own dim went to
+ *   `_tmp/2026-11-29-one-set-fold/`.
  * @param {boolean}  [blocking=true]
  * @param {Element}  [container]  the portal target instead of `<body>` (float-operational W2, 2026-11-04): the layer turns
  *   `absolute` and fills it — a specimen box (`position: relative`, a height) shows the window open in place. Unset, unchanged.
@@ -413,22 +345,16 @@ export function useModal() {
  * @param {string} [section] · @param {Function} [onSection]
  * @param {ReactNode} [aside] · @param {ReactNode} [footer] · @param {number} [height=656]
  * @param {string} [sectionsLabel='Settings'] settings: the section list's title (the generator calls its list Steps, W23.3)
- * @param {string} [movable] settings · kolbox: a key; the window drags by its header (see `useMovable`)
- * @param {{x?: number, right?: number, y: number}} [place] kolbox: where the window opens until it is moved, in place of centred: its top at `y`, its left at `x` or its right edge at `right`; kept whole on screen
+ * @param {string} [movable] a key; the window drags by its header (see `useMovable`)
+ * @param {{x?: number, right?: number, y: number}} [place] where the window opens until it is moved, in place of centred: its top at `y`, its left at `x` or its right edge at `right`; kept whole on screen
  */
-/* `variant="kolbox"` (W31.2 batch 4): kolbox's Modal carried line for line: the kolbox panel shell (`ModalShell
- * variant="kolbox"`) centred on the dim (fg-ab-24), 480 wide (`--kol-kolbox-modal-w`) unless `width` (any CSS length)
- * says otherwise. Escape (the last layer's) and a click on the dim close it. `blocking={false}`: a window over a live
- * scene, no dim; a press, scroll or pinch outside it reaches what is under it and never closes it. Focus moves into the dialog on open and back
- * to whatever held it on close. The shell's `title`, `leading`, `actions`, `footer` and `aria-label` pass through;
- * `className` reaches the dialog beside its own. */
 /* A WINDOW THAT MOVES (plan-2026-11-18-kolbox-system W23.1, 2026-11-18; his "still cant grab this modal to move it out
  * of the way"): `movable` (a key, e.g. "generator") lets a press on the window's header, outside its controls, drag it.
  * It can be moved out of the way, never lost: its header stays on screen top to bottom, its left edge (the title,
  * where it is grabbed) stays on screen, and it may hang off the right edge until 160 px of it are left, so it can
  * always be grabbed back. Once moved it is fixed at its own left and top, so a
- * change of content never re-centres it, and its place is kept per key while the app is open. Only the kolbox and
- * settings variants take it; unset, nothing changes. */
+ * change of content never re-centres it, and its place is kept per key while the app is open. The window and the
+ * settings variant take it; unset, nothing changes. */
 const SPOTS = new Map()
 const NO_DRAG = 'button, input, select, textarea, a, [role="button"], [role="combobox"], [role="tab"], [role="switch"], [contenteditable="true"], [data-no-drag]'
 const KEEP = 160
@@ -485,9 +411,9 @@ function useMovable(key, ref, place) {
   }
 }
 
-function ModalDialogKolbox({ open, onClose, width = 'var(--kol-kolbox-modal-w)', className = '', variant, movable, blocking = true, place, ...shell }) {
+function ModalWindow({ open, onClose, width = 'var(--kol-modal-w)', className = '', variant, movable, blocking = true, place, container, ...shell }) { // eslint-disable-line no-unused-vars
   const ref = useRef(null)
-  const mv = useMovable(movable, ref, place)
+  const mv = useMovable(container ? undefined : movable, ref, place)
   useEffect(() => {
     if (!open) return
     const back = document.activeElement
@@ -496,124 +422,74 @@ function ModalDialogKolbox({ open, onClose, width = 'var(--kol-kolbox-modal-w)',
   }, [open])
   const close = () => { if (!mv.dragged()) onClose?.() }
   return (
-    <PopoverLayer open={open} onClose={close} placement="center" kind="modal" blocking={blocking}>
-      <KolboxShell ref={ref} tabIndex={-1} aria-modal={blocking ? 'true' : undefined} onClose={onClose} width={width} className={`outline-none ${mv.handle} ${className}`}
+    <PopoverLayer open={open} onClose={close} placement="center" kind="modal" blocking={blocking} container={container}>
+      <PanelShell ref={ref} tabIndex={-1} aria-modal={blocking ? 'true' : undefined} onClose={onClose} width={width} className={`outline-none ${mv.handle} ${className}`}
         {...shell} style={mv.style ? { width, ...mv.style } : { width }} onPointerDown={mv.onPointerDown} />
     </PopoverLayer>
   )
 }
 
-/* `variant="folio"` (Folio migration batch B, 2026-11-22): Folio's New overlay carried class for class (kol-theme
- * `.kol-modal-dialog--folio`): `ModalShell variant="folio"` 14% down on the Folio dim, `width` wide (720) and never wider
- * than the window, a 64 header (the title, the 32 ×) over a rule, then `children`. Drawn in place, never portalled, so
- * it keeps the frame's `data-folio-*`. Escape and a press on the dim close it. */
-function ModalDialogFolio({ open, onClose, title, width = 720, children }) {
-  useEffect(() => {
-    if (!open) return undefined
-    const esc = (e) => e.key === 'Escape' && onClose?.()
-    addEventListener('keydown', esc)
-    return () => removeEventListener('keydown', esc)
-  }, [open, onClose])
-  if (!open) return null
-  return (
-    <div className="kol-modal-dim--folio fixed inset-0 z-50 flex items-start justify-center px-[16px] pt-[14vh]" onMouseDown={onClose}>
-      <ModalShell variant="folio" role="dialog" aria-label={title} onMouseDown={(e) => e.stopPropagation()} className="kol-modal-dialog--folio max-w-full" style={{ width }}>
-        <div className="kol-modal-head--folio flex h-[64px] items-center justify-between border-b pl-[24px] pr-[16px]">
-          <p className="kol-modal-title--folio">{title}</p>
-          <button type="button" aria-label="Close" onClick={onClose} className="kol-modal-close--folio flex size-[32px] items-center justify-center rounded-[3px]"><IconLoader name="x" size={14} /></button>
-        </div>
-        {children}
-      </ModalShell>
-    </div>
-  )
-}
-
 export function ModalDialog(props) {
-  if (props.variant === 'kolbox') return <ModalDialogKolbox {...props} />
-  if (props.variant === 'folio') return <ModalDialogFolio {...props} />
-  return <ModalDialogOn {...props} />
+  if (props.variant === 'settings') return <ModalDialogSettings {...props} />
+  return <ModalWindow {...props} />
 }
 
-function ModalDialogOn({ open, onClose, title, width, variant = 'lift', blocking = true, container, kind, headerEnd, sections, section, onSection, aside, footer, height = 656, movable, sectionsLabel = 'Settings', children }) {
-  const look = variant === 'settings' ? 'settings' : modalVariant(variant, 'lift')
+function ModalDialogSettings({ open, onClose, title, width, blocking = true, container, kind, headerEnd, sections, section, onSection, aside, footer, height = 656, movable, sectionsLabel = 'Settings', children }) {
   const shellRef = useRef(null)
-  const mv = useMovable(variant === 'settings' && !container ? movable : undefined, shellRef)
+  const mv = useMovable(container ? undefined : movable, shellRef)
   useEffect(() => {
     if (!open) return undefined
     const onKey = (e) => { if (e.key === 'Escape' && !document.querySelector('.kol-popover-float, [data-state="open"].kol-dd-trigger')) onClose() }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [open, onClose])
+  /* an open layer: no tooltip outside it opens (layerStack.js) */
+  const layerRef = useRef(null)
+  useEffect(() => (open && layerRef.current ? openLayer(layerRef.current) : undefined), [open])
   if (!open || typeof document === 'undefined') return null
-  if (variant === 'settings') {
-    const within = container ? '100%' : '100vw'
-    const withinH = container ? '100%' : '100dvh'
-    return createPortal(
-      <div onMouseDown={blocking ? onClose : undefined} className={blocking ? 'kol-overlay-scrim' : 'pointer-events-none'}
-        style={{ position: container ? 'absolute' : 'fixed', inset: 0, zIndex: 150, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <ModalShell ref={shellRef} variant="settings" role="dialog" aria-modal={blocking ? 'true' : undefined} aria-label={title} data-dialog onMouseDown={(e) => e.stopPropagation()}
-          onPointerDown={mv.onPointerDown}
-          className={`kol-settings-window pointer-events-auto overflow-hidden ${mv.handle}`.trim()}
-          style={{ width: `min(${width ?? 880}px, calc(${within} - 32px))`, height: `min(${height}px, calc(${withinH} - 32px))`, ...mv.style }}
-          header={<Header variant="settings" title={title} kind={kind} end={headerEnd} onClose={onClose} />}
-          footer={footer && <footer className="flex items-center gap-3 h-[60px] shrink-0 px-6 border-t border-oq-16">{footer}</footer>}>
-          <div className="flex flex-1 min-h-0">
-            {sections?.length > 0 && (
-              <nav aria-label={sectionsLabel} className="w-[156px] shrink-0 overflow-y-auto bg-surface-primary border-r border-oq-16 px-2 pt-[21px] pb-4">
-                <p className="pl-[10px] pb-[14px] text-[9px] font-medium leading-[11px] uppercase text-oq-64">{sectionsLabel}</p>
-                <div role="tablist" aria-orientation="vertical" className="flex flex-col gap-1.5"
-                  onKeyDown={(e) => {
-                    const dir = { ArrowDown: 1, ArrowUp: -1 }[e.key]
-                    if (!dir) return
-                    e.preventDefault()
-                    const at = sections.findIndex((s) => s.key === section)
-                    const next = sections[(at + dir + sections.length) % sections.length]
-                    onSection?.(next.key)
-                    e.currentTarget.querySelector(`[data-section="${next.key}"]`)?.focus()
-                  }}>
-                  {sections.map((s) => {
-                    const lit = s.key === section
-                    return (
-                      <button key={s.key} type="button" role="tab" aria-selected={lit} data-section={s.key} tabIndex={lit ? 0 : -1}
-                        onClick={() => onSection?.(s.key)}
-                        className={`relative h-[45px] shrink-0 flex flex-col items-start justify-center gap-[5px] px-3 rounded-md text-left focus-visible:outline-none focus-visible:shadow-[var(--kol-float-focus)] ${lit ? 'bg-fg-12' : 'hover:bg-fg-04'}`}>
-                        {lit && <span aria-hidden="true" className="absolute left-0 top-[13px] h-[18px] w-0.5 rounded-[1px] bg-fg-96" />}
-                        <span className={`text-[11px] leading-[13px] text-fg-96 ${lit ? 'font-medium' : ''}`}>{s.label}</span>
-                        {s.state != null && <span className="text-[10px] leading-[12px] text-oq-64">{s.state}</span>}
-                      </button>
-                    )
-                  })}
-                </div>
-              </nav>
-            )}
-            <div className="flex-1 min-w-0 overflow-y-auto pl-6 pr-5 pt-6 pb-6">{children}</div>
-            {aside && <aside className="w-[248px] shrink-0 mr-6 pt-6 pb-6 overflow-y-auto">{aside}</aside>}
-          </div>
-        </ModalShell>
-      </div>,
-      container ?? document.body,
-    )
-  }
+  const within = container ? '100%' : '100vw'
+  const withinH = container ? '100%' : '100dvh'
   return createPortal(
-    <div
-      onMouseDown={blocking ? onClose : undefined}
-      className={blocking ? 'kol-overlay-scrim' : 'pointer-events-none'}
-      style={{ position: container ? 'absolute' : 'fixed', inset: 0, zIndex: 150, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-    >
-      <ModalShell
-        variant={look}
-        role="dialog"
-        aria-modal={blocking ? 'true' : undefined}
-        aria-label={title}
-        data-dialog
-        onMouseDown={(e) => e.stopPropagation()}
-        /* THE OVERLAY PANEL (MetricRebuild, 2026-10-31 — user: the filter dialog read as "a borderless box floating
-         * mid-page"): it painted the page's own surface behind an fg-08 hairline, so on a dark page it was the page.
-         * `.kol-overlay-panel` is the lift every KOL overlay wears (oq-04, no border — the scrim is the edge). */
-        className={`${container ? 'max-h-[85%]' : 'max-h-[85vh]'}${blocking ? '' : ' pointer-events-auto'}`}
-        style={{ width: `min(${width != null ? `${width}px` : '560px'}, calc(${container ? '100%' : '100vw'} - 32px))` }}
-      >
-        {children}
+    <div ref={layerRef} onMouseDown={blocking ? onClose : undefined} className={blocking ? 'kol-overlay-scrim' : 'pointer-events-none'}
+      style={{ position: container ? 'absolute' : 'fixed', inset: 0, zIndex: 150, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <ModalShell ref={shellRef} variant="settings" role="dialog" aria-modal={blocking ? 'true' : undefined} aria-label={title} data-dialog onMouseDown={(e) => e.stopPropagation()}
+        onPointerDown={mv.onPointerDown}
+        className={`kol-settings-window pointer-events-auto overflow-hidden ${mv.handle}`.trim()}
+        style={{ width: `min(${width ?? 880}px, calc(${within} - 32px))`, height: `min(${height}px, calc(${withinH} - 32px))`, ...mv.style }}
+        header={<Header variant="settings" title={title} kind={kind} end={headerEnd} onClose={onClose} />}
+        footer={footer && <footer className="flex items-center gap-3 h-[60px] shrink-0 px-6 border-t border-oq-16">{footer}</footer>}>
+        <div className="flex flex-1 min-h-0">
+          {sections?.length > 0 && (
+            <nav aria-label={sectionsLabel} className="w-[156px] shrink-0 overflow-y-auto bg-surface-primary border-r border-oq-16 px-2 pt-[21px] pb-4">
+              <p className="pl-[10px] pb-[14px] text-[9px] font-medium leading-[11px] uppercase text-oq-64">{sectionsLabel}</p>
+              <div role="tablist" aria-orientation="vertical" className="flex flex-col gap-1.5"
+                onKeyDown={(e) => {
+                  const dir = { ArrowDown: 1, ArrowUp: -1 }[e.key]
+                  if (!dir) return
+                  e.preventDefault()
+                  const at = sections.findIndex((s) => s.key === section)
+                  const next = sections[(at + dir + sections.length) % sections.length]
+                  onSection?.(next.key)
+                  e.currentTarget.querySelector(`[data-section="${next.key}"]`)?.focus()
+                }}>
+                {sections.map((s) => {
+                  const lit = s.key === section
+                  return (
+                    <button key={s.key} type="button" role="tab" aria-selected={lit} data-section={s.key} tabIndex={lit ? 0 : -1}
+                      onClick={() => onSection?.(s.key)}
+                      className={`relative h-[45px] shrink-0 flex flex-col items-start justify-center gap-[5px] px-3 rounded-md text-left focus-visible:outline-none focus-visible:shadow-[var(--kol-float-focus)] ${lit ? 'bg-fg-12' : 'hover:bg-fg-04'}`}>
+                      {lit && <span aria-hidden="true" className="absolute left-0 top-[13px] h-[18px] w-0.5 rounded-[1px] bg-fg-96" />}
+                      <span className={`text-[11px] leading-[13px] text-fg-96 ${lit ? 'font-medium' : ''}`}>{s.label}</span>
+                      {s.state != null && <span className="text-[10px] leading-[12px] text-oq-64">{s.state}</span>}
+                    </button>
+                  )
+                })}
+              </div>
+            </nav>
+          )}
+          <div className="flex-1 min-w-0 overflow-y-auto pl-6 pr-5 pt-6 pb-6">{children}</div>
+          {aside && <aside className="w-[248px] shrink-0 mr-6 pt-6 pb-6 overflow-y-auto">{aside}</aside>}
+        </div>
       </ModalShell>
     </div>,
     container ?? document.body,

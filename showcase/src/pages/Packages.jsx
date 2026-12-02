@@ -29,11 +29,10 @@ const CHANGELOGS = import.meta.glob('../../../packages/*/CHANGELOG.md', { eager:
 const TIER = {
   markdown: 'engine', search: 'engine',
   'media-client': 'client',
-  'design-editor': 'app',
   brand: 'brand kit', 'brand-template': 'brand kit', scrape: 'brand kit',
   controls: 'deprecated alias',
 }
-export const TIER_ORDER = ['UI', 'app', 'engine', 'client', 'brand kit', 'deprecated alias']
+export const TIER_ORDER = ['UI', 'engine', 'client', 'brand kit', 'deprecated alias']
 
 const dirOf = (path) => path.match(/packages\/([^/]+)\//)[1]
 export const PACKAGES = Object.entries(PKG_JSON)

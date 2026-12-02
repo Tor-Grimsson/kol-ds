@@ -58,5 +58,8 @@ with the plain number.
   {"prop":"size","type":"number","def":"—","desc":"Track length in px; unset = fluid track. Mirrors `RotaryDial`'s dial px size."},
   {"prop":"readoutPreset","type":"rail","def":"—","desc":"The readout Input's preset (2026-10-25): rail takes the chip to 8 at the sides."},
   {"prop":"disabled","type":"boolean","def":"false","desc":"Disables track + readout and dims the control."},
-  {"prop":"formatValue","type":"(n) => string","def":"—","desc":"Formatter for the displayed value."}
+  {"prop":"formatValue","type":"(n) => string","def":"—","desc":"Formatter for the displayed value."},
+  {"prop":"readout","type":"input | value | none","def":"input","desc":"`input` an editable number: Enter or leaving commits, Escape restores, ArrowUp and ArrowDown move it one step (Shift ten). `value` the plain value, `none` nothing."},
+  {"prop":"stops","type":"number[]","def":"—","desc":"Values marked on the track, a 2 mark under the thumb's centre at each (a variable font's named weights). Every horizontal slider's since W2 run 2."},
+  {"prop":"variant","type":"minimal | dual | scrub | panel","def":"minimal","desc":"The look is the theme's (`--kol-slider-*`; kolbox under `data-theme-variant=\"kolbox\"`). `kolbox` and `folio` are accepted and draw `minimal` with the `value` readout."}
 ]} />

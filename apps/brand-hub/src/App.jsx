@@ -2,7 +2,7 @@ import { useState, useSyncExternalStore } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { SiteLayout } from '@kolkrabbi/kol-framework'
 import { PageShell } from '@kolkrabbi/kol-shell'
-import { Button, MEDIA_SETTINGS_BASE, PageHeader, SettingsSections } from '@kolkrabbi/kol-component'
+import { MEDIA_SETTINGS_BASE, PageHeader, SettingsSections } from '@kolkrabbi/kol-component'
 import MediaLibrary from '@kolkrabbi/kol-component/organisms/MediaLibrary'
 import { Brand, LayoutGuide } from '@kolkrabbi/kol-styleguide'
 import { GUIDE_SECTIONS, GUIDE_TEMPLATE } from '@kolkrabbi/kol-brand-template'
@@ -23,7 +23,6 @@ import { VOYAGER, VOYAGER_GUIDE } from 'voyager-fixture'
  *   Notes    /notes            opt-in TOOL — kol-notes on the fixture bucket
  *   Decks    /decks            opt-in TOOL — kol-deck
  *   Media    /media            opt-in TOOL — MediaLibrary
- *   Editor   /editor           opt-in APP — the design editor opens as its own app
  *   Settings /settings         which opt-ins this client has
  *
  * A home, not a Studio, and a SITE (2026-10-27): brand runs the site rail (`SiteLayout`), as kol-branding and every
@@ -35,14 +34,11 @@ const OPT_INS = [
   { id: 'notes', label: 'Notes', icon: 'edit', kind: 'tool' },
   { id: 'decks', label: 'Decks', icon: 'rectangle', kind: 'tool' },
   { id: 'media', label: 'Media', icon: 'folder', kind: 'tool' },
-  { id: 'editor', label: 'Editor', icon: 'desktop', kind: 'app' },
 ]
 const OPT_KEY = 'brand-hub:opt-ins'
 const loadOpts = () => {
   try { return { notes: true, decks: true, media: true, editor: true, ...JSON.parse(localStorage.getItem(OPT_KEY) ?? '{}') } } catch { return { notes: true, decks: true, media: true, editor: true } }
 }
-/* the editor is an APP beside this one, not a page inside it — built at /apps/editor/ */
-const EDITOR_URL = `${import.meta.env.BASE_URL.replace(/brand-hub\/$/, '')}editor/`
 
 export default function App() {
   return (
@@ -57,7 +53,6 @@ export default function App() {
           <Route path="/notes/*" element={<OptIn id="notes"><NotesTool /></OptIn>} />
           <Route path="/decks/*" element={<OptIn id="decks"><DecksTool /></OptIn>} />
           <Route path="/media" element={<OptIn id="media"><MediaTool /></OptIn>} />
-          <Route path="/editor" element={<OptIn id="editor"><EditorDoor /></OptIn>} />
           <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
@@ -110,7 +105,7 @@ function Settings() {
   return (
     <div className="kol-page">
       <PageHeader title="Settings" subtitle="Which tools and apps this client has." size="sm" voice="mono" />
-      <SettingsSections sections={[{ label: 'Tools', rows: rows('tool') }, { label: 'Apps', rows: rows('app') }]} className="max-w-panel" />
+      <SettingsSections sections={[{ label: 'Tools', rows: rows('tool') }]} className="max-w-panel" />
     </div>
   )
 }
@@ -142,15 +137,6 @@ function MediaTool() {
     <PageShell mode="fixed">
       <MediaLibrary variant="explorer" {...media.props} {...tool.props} settings={view} onSettingsChange={setView} prefix={prefix} onPrefix={setPrefix} className="gap-10" />
       {tool.overlay}
-    </PageShell>
-  )
-}
-
-function EditorDoor() {
-  return (
-    <PageShell>
-      <PageHeader title="Editor" subtitle="The design editor is an app of its own — it opens beside this one, on the same fixture bucket." size="sm" voice="mono" />
-      <Button tone="primary" size="md" onClick={() => window.open(EDITOR_URL, '_blank', 'noopener')}>Open the editor</Button>
     </PageShell>
   )
 }

@@ -17,12 +17,12 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
  * @param {string|Object} app   the app's name ("FXR"), or a menu `{ label, items }` when the name opens the app menu
  * @param {Array}  menus        `[{ label, items, width? }]` — `width` the list's (default 250)
  * @param {Array}  end          the same, at the bar's far end (Help)
- * @param {'bar'|'capsule'} variant  `capsule` (plan-2026-11-05-float-editor W2b; his phone frame 06, 19:9544 — the Section 4
+ * @param {'bar'|'capsule'|'rail'} variant  `capsule` (plan-2026-11-05-float-editor W2b; his phone frame 06, 19:9544 — the Section 4
  *                                menu capsule 19:10617): the menus on a float sheet (the secondary surface, the window round,
  *                                20 in), each trigger the float label role in caps at fg-48 with the spec chevron (`--kol-float-chev-sm`), 12 apart,
  *                                lit fg-96 while open. The same menus, lists and keys as the bar.
- *                                `folio`: Folio's editor bar, `menus` and `children` only (see `MenuBarFolio`).
- *                                `kolbox`: kolbox's bar, the same two props (see `MenuBarKolbox`).
+ *                                `rail`: the top rail's bar, `menus` and `children` only (see `MenuBarRail`).
+ *                                `kolbox` and `folio` are accepted and draw `rail` (on the retirement ledger).
  * @param {string} className
  *
  * A row in `items` (Menu's own row keys): `{ label, onClick, kbd?, disabled?, checked?, indicator?, icon?, tone? }` ·
@@ -62,54 +62,35 @@ function Rows({ items, width }) {
   })
 }
 
-/* `variant="folio"` (Folio migration batch B, 2026-11-22): Folio's editor menu bar (apps/folio EditorChrome `MenuBar`)
- * carried class for class, the chrome in kol-theme `.kol-menubar--folio`: 48 high between two rules, the menus from 42
- * in, `children` (Folio's word: the tools every format has) at the far right. Each trigger is 32 high, lit while its
- * list is open; once one is open, pointing at another opens it; Esc or a press outside closes. The lists are `Menu
- * variant="folio"` under their trigger, in place. `menus` `[{ label, items }]`, Menu's rows. No app name, no `end`. */
-function MenuBarFolio({ menus = [], children }) {
-  const [open, setOpen] = useState(null)
-  return (
-    <div className="kol-menubar--folio flex h-[48px] shrink-0 items-center gap-[2px] border-y pl-[42px] pr-[48px]">
-      {menus.map(({ label, items }) => (
-        <span key={label} className="relative">
-          <button type="button" aria-haspopup="menu" aria-expanded={open === label} onMouseDown={(e) => e.preventDefault()} onClick={() => setOpen(open === label ? null : label)} onMouseEnter={() => open && setOpen(label)}
-            className={`kol-menubar-trigger--folio${open === label ? ' is-open' : ''} flex h-[32px] items-center rounded-[4px] px-[14px]`}>{label}</button>
-          <Menu variant="folio" open={open === label} onClose={() => setOpen(null)} aria-label={label} items={items} panelClassName="absolute left-0 top-[calc(100%+4px)]" />
-        </span>
-      ))}
-      <div className="ml-auto flex items-center gap-[4px]">{children}</div>
-    </div>
-  )
-}
-
-/* `variant="kolbox"` (Folio on kolbox, 2026-11-22): kolbox's own menu bar (round 2, retired from kolbox's top rail in
- * round 3, `_tmp/2026-11-18-menubar/MenuBar.jsx` and its TopRail) carried class for class, the chrome in kol-theme
- * `.kol-menubar--kolbox`: the top rail's 56 on the panel fill, 16 in, the rails' line under it; each trigger the kolbox
- * control height (`--kol-kolbox-ctl`), 8 in, radius 4, the label role in the ink, the field fill on hover and while its
- * list is open. The lists are `Menu variant="kolbox"` dropped from their trigger; once one is open, pointing at another
- * opens it; Escape or a press outside closes. Folio's words, so a host switches by the variant alone: `menus`
- * `[{ label, items }]` (Menu's rows) and `children` at the far right. */
-function MenuBarKolbox({ menus = [], children }) {
+/* `variant="rail"` (kolbox's own menu bar, Folio on kolbox 2026-11-22; a plain variant since plan-2026-11-29-one-set-fold W3
+ * run 2; round 2, retired from kolbox's top rail in round 3, `_tmp/2026-11-18-menubar/MenuBar.jsx` and its TopRail),
+ * the chrome in kol-theme `.kol-menubar--rail`, its look `--kol-menubar-*`: the top rail's 56 on the panel fill, 16 in, the
+ * rails' line under it; each trigger the control height, 8 in, radius 4, the label role in the ink, the field fill on
+ * hover and while its list is open. The lists are `Menu`s dropped from their trigger; once one is open, pointing at
+ * another opens it; Escape or a press outside closes. `menus` `[{ label, items }]` (Menu's rows) and `children` at the
+ * far right. Folio's own bar (48, inline lists) went to `_tmp/2026-11-29-one-set-fold/MenuBar.pre-w3b.jsx`. */
+function MenuBarRail({ menus = [], children }) {
   const [open, setOpen] = useState(null)
   const refs = useRef({})
   const current = menus.find((m) => m.label === open)
   return (
-    <nav aria-label="Menu bar" className="kol-menubar--kolbox flex h-14 shrink-0 items-center border-b px-4">
+    <nav aria-label="Menu bar" className="kol-menubar--rail flex h-14 shrink-0 items-center border-b px-4">
       {menus.map(({ label }) => (
         <button key={label} ref={(el) => { refs.current[label] = el }} type="button" aria-haspopup="menu" aria-expanded={open === label}
           onMouseDown={(e) => e.preventDefault()} onClick={() => setOpen((o) => (o === label ? null : label))} onPointerEnter={() => { if (open && open !== label) setOpen(label) }}
-          className={`kol-menubar-trigger--kolbox${open === label ? ' is-open' : ''} inline-flex h-(--kol-kolbox-ctl) items-center px-2 outline-none focus-visible:outline-1`}>{label}</button>
+          className={`kol-menubar-trigger${open === label ? ' is-open' : ''} inline-flex items-center px-2 outline-none focus-visible:outline-1`}>{label}</button>
       ))}
-      {current && <Menu key={open} variant="kolbox" aria-label={open} anchor={refs.current[open]} open onClose={() => setOpen(null)} items={current.items} />}
+      {current && <Menu key={open} aria-label={open} anchor={refs.current[open]} open onClose={() => setOpen(null)} items={current.items} />}
       <div className="ml-auto flex items-center gap-1">{children}</div>
     </nav>
   )
 }
 
+/* the old theme words: accepted, they draw `rail` (W3 run 2, on the retirement ledger) */
+const THEME_WORDS = ['kolbox', 'folio']
+
 export default function MenuBar(props) {
-  if (props.variant === 'kolbox') return <MenuBarKolbox {...props} />
-  if (props.variant === 'folio') return <MenuBarFolio {...props} />
+  if (props.variant === 'rail' || THEME_WORDS.includes(props.variant)) return <MenuBarRail {...props} />
   return <MenuBarOn {...props} />
 }
 

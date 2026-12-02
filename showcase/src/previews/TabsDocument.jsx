@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { TabsDocument } from '@kolkrabbi/kol-component'
 
 export const stage = 'full'
-export const variants = ['folio', 'kolbox']
 
 /* the open documents: one unsaved, a new one added by the plus, a closed one gone */
 const START = [
@@ -12,7 +11,7 @@ const START = [
   { value: 'cover', label: 'cover.svg', icon: 'file-svg' },
 ]
 
-export default function TabsDocumentPreview({ variant = 'folio' }) {
+export default function TabsDocumentPreview() {
   const [tabs, setTabs] = useState(START)
   const [value, setValue] = useState('brief')
   const close = (v) => {
@@ -27,7 +26,7 @@ export default function TabsDocumentPreview({ variant = 'folio' }) {
   }
   return (
     <div className="w-full">
-      <TabsDocument variant={variant} tabs={tabs} value={value} onChange={setValue} onClose={close} onNew={add} />
+      <TabsDocument tabs={tabs} value={value} onChange={setValue} onClose={close} onNew={add} />
     </div>
   )
 }

@@ -16,10 +16,10 @@ export default function ModalDialogPreview({ variant = 'default' }) {
 function FolioWindow() {
   const [open, setOpen] = useState(true)
   return (
-    <div data-folio-theme="light" className="relative flex h-[420px] w-full items-center justify-center bg-(--kol-folio-paper) font-(family-name:--kol-font-family-float) leading-[1.21] text-(--kol-folio-ink)" style={{ transform: 'translateZ(0)' }}>
+    <div data-reader-theme="light" className="relative flex h-[420px] w-full items-center justify-center bg-(--kol-reader-paper) font-(family-name:--kol-font-family-float) leading-[1.21] text-(--kol-reader-ink)" style={{ transform: 'translateZ(0)' }}>
       <Button onClick={() => setOpen(true)}>Open dialog</Button>
       <ModalDialog variant="folio" open={open} onClose={() => setOpen(false)} title="New document" width={480}>
-        <p className="kol-folio-body p-[24px]">Any content, under Folio's header.</p>
+        <p className="kol-reader-body p-[24px]">Any content, under Folio's header.</p>
       </ModalDialog>
     </div>
   )
@@ -37,7 +37,7 @@ function KolboxWindow() {
       <Button variant="kolbox" onClick={() => setOpen(true)}>Open window</Button>
       <ModalDialog variant="kolbox" open={open} onClose={() => setOpen(false)} title="Export"
         footer={<><Button variant="kolbox" onClick={() => setOpen(false)}>Cancel</Button><Button variant="kolbox" tone="primary" onClick={() => setOpen(false)}>Export</Button></>}>
-        <p className="kol-kolbox-help px-4 pb-4 text-oq-64">Any content, in the kolbox shell.</p>
+        <p className="kol-ui-help px-4 pb-4 text-oq-64">Any content, in the kolbox shell.</p>
       </ModalDialog>
       <ModalProvider variant="kolbox"><KolboxAsk /></ModalProvider>
     </div>

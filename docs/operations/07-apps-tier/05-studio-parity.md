@@ -3,7 +3,7 @@ title: Studio parity
 type: reference
 status: active
 created: 2026-10-23
-updated: 2026-10-24
+updated: 2026-11-29
 description: Studio parity pass for hubs
 tags:
   - domain/workflow
@@ -20,7 +20,7 @@ related:
 
 # Studio parity
 
-`apps/studio-hub` is the reference for the Studio's shape. A hub on the Studio — FXR, Mirror, Monitor (`apps/editor-hub`, `apps/mixer-hub`, `apps/rack-hub`), and the siblings after their bump — matches it **page for page, measured against it**, or names the sibling's `file:line` that rules the difference.
+`apps/studio-hub` is the reference for the Studio's shape. A hub on the Studio — FXR, Mirror, Monitor (each in its own repo since 2026-11-29: the copies here, `apps/mixer-hub` and `apps/rack-hub`, left for `_tmp/2026-11-29-editor-leaves/`), and the siblings after their bump — matches it **page for page, measured against it**, or names the sibling's `file:line` that rules the difference.
 
 **The pass diffs the hub against the reference directly** (`_tmp/2026-10-24-hubs-pass/pass.mjs`, 2026-10-24 — the fifth hub plan in two days; user: *"why wouldnt you just CHECK THE REFERENCE?"*). The old pass asserted one row per point he had already named, so anything he had not yet complained about passed by construction. This one opens studio-hub and the hub side by side, runs the same steps on both, and compares:
 
@@ -44,7 +44,7 @@ Surfaces, at 1440 (the rail closed, then open) and 390: Home (grid, list), the f
 
 | Hub | Sibling | Name · subtitle | Rail | Library | Differs, and why |
 |---|---|---|---|---|---|
-| FXR (`apps/editor-hub`) | kol-fxr `src/AppLayout.jsx:116` | FXR · Pick a chrome. All three run the same engine. | Library · Editor · Labs · Randomiser · Morph (fxr.kolkrabbi.io's rail, his ruling 2026-10-24); Labs enters, Effects expands — Labs' categories static from the editor's labs catalog, so the rule holds at Home; Morph a placeholder until the mirror carries its route | the files alone, each marked with the chrome it was made with, in the download's box | the mark on every file (`AppLayout.jsx` CHROMES); no parts and no view strip; `navKeys: false` for its chromes' keys; its six settings as typed rows over the editor's store (kol-fxr's AppSettings on adoption) |
+| FXR (kol-fxr; `apps/editor-hub` until 2026-11-29) | kol-fxr `src/AppLayout.jsx:116` | FXR · Pick a chrome. All three run the same engine. | Library · Editor · Labs · Randomiser · Morph (fxr.kolkrabbi.io's rail, his ruling 2026-10-24); Labs enters, Effects expands — Labs' categories static from the editor's labs catalog, so the rule holds at Home; Morph a placeholder until the mirror carries its route | the files alone, each marked with the chrome it was made with, in the download's box | the mark on every file (`AppLayout.jsx` CHROMES); no parts and no view strip; `navKeys: false` for its chromes' keys; its six settings as typed rows over the editor's store (kol-fxr's AppSettings on adoption) |
 | Mirror (`apps/mixer-hub`) | kol-mirror `src/App.jsx:41` | Mirror · Interactive image distortion playground | Library · Create · Studio | PATCHES (Home's files, the same card) · MODULES (the desk's modules through `ModuleMedia`) | a part's `<img>` through `ModuleMedia` (contain, the glyph when none); a part opens its module page (`cursor-pointer`); drag-to-place wraps each part on Create; Patch table and Clear in Create's bar; its render budget as sections under Settings (no app tab); its icon set registered beside the DS's — a DS name never overridden (kol-icons 0.45.0) |
 | Monitor (`apps/rack-hub`) | kol-monitor `src/App.jsx:33` | Monitor · Video synthesis workstation | Library · Create · Rack · Stage; the module catalog in the rail's own slot | PATCHES (the presets, the same card) · MODULES | a part opens its module page; drag-to-place wraps each part on Create; HP as the third bar action; Type and Tags groups on Home; two coming-soon notes under Settings, reset live (the theme) |
 

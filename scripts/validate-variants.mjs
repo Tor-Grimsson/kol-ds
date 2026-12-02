@@ -64,6 +64,10 @@ function allowed(file) {
   const known = src.match(/const KNOWN = \[([^\]]*)\]/)
   /* KNOWN plus any early-return branch (`variant === 'bare'` returns before KNOWN is read) */
   const set = new Set([...src.matchAll(/variant === '([\w-]+)'/g)].map((m) => m[1]))
+  /* the old theme words a folded component still accepts and ignores (plan-2026-11-29-one-set-fold 1.4: Button's
+   * `THEME_WORDS`, on the retirement ledger), legal until the ledger ages them out */
+  const words = src.match(/const THEME_WORDS = \[([^\]]*)\]/)
+  if (words) for (const m of words[1].matchAll(/'([\w-]+)'/g)) set.add(m[1])
   if (known) return new Set([...known[1].matchAll(/'([\w-]+)'/g)].map((m) => m[1]).concat('control', ...set))
   const def = src.match(/variant = '([\w-]+)'/)
   if (def) set.add(def[1])

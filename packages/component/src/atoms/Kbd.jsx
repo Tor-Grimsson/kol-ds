@@ -13,44 +13,35 @@
  *                          is a GLYPH, never a typed character in the mono face.
  *                          It follows the cap: 10 in `sm`, 12 in `md` (2026-10-02 —
  *                          it was 12 in both, so in the small ⌘K cap the ⌘ outgrew the K)
- * @param {'default'|'kolbox'} variant  `kolbox` (plan-2026-11-18-kolbox-system W31.2, 2026-11-18): kolbox's cap carried
- *                          class for class, the same sizes in kolbox's mono steps (sm 10 / 14, md 12 / 16), no gap; chrome
- *                          in kol-theme `.kol-kbd--kolbox`.
- * @param {boolean}   onAccent  kolbox only: on a lit accent row the cap takes the on-accent ink over a 15% wash of it.
+ * ONE CAP, ITS LOOK THE THEME'S (plan-2026-11-29-one-set-fold W2): the plate, the ink, the gap, the type and the glyph's
+ *                          line are `--kol-kbd-*` (kol-theme kol-components-atoms.css); the default theme leaves them
+ *                          unset, `data-theme-variant="kolbox"` sets kolbox's (its canvas plate, mono 10 / 14 and 11 / 16,
+ *                          no gap, a 1px glyph line).
+ * @param {'default'|'kolbox'} variant  `kolbox` is accepted and does nothing (its branch is in `_tmp/2026-11-29-one-set-fold/`).
+ * @param {boolean}   onAccent  on a lit accent row the cap takes the on-accent ink over a 15% wash of it.
  *
  * KbdKeys (a member of Kbd): a drawn shortcut ('⌘⇧S') split into one cap per key, each modifier its own and the rest
  * one key; ⌘ is the `command` glyph. `keys`, `size`, `onAccent`, `variant`, `className`.
  */
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
+/* the box per size; the plate, ink, gap and type in the theme rule (`.kol-kbd`, `.kol-kbd-sm`, `.kol-kbd-md`) */
 const SIZE = {
-  sm: 'h-4 min-w-4 px-1 kol-helper-10',
-  md: 'h-5 min-w-5 px-1.5 kol-helper-12',
+  sm: 'kol-kbd-sm h-4 min-w-4 px-1',
+  md: 'kol-kbd-md h-5 min-w-5 px-1.5',
 }
 const GLYPH = { sm: 10, md: 12 }
-/* kolbox: the same boxes, its type in the theme rule */
-const KOLBOX_SIZE = { sm: 'h-4 min-w-4 px-1', md: 'h-5 min-w-5 px-1.5' }
 
-export default function Kbd({ size = 'md', icon, variant = 'default', onAccent = false, className = '', children, ...rest }) {
-  if (variant === 'kolbox') {
-    return (
-      <kbd
-        aria-hidden="true"
-        className={`kol-kbd--kolbox kol-kbd--kolbox-${size}${onAccent ? ' kol-kbd--kolbox-on-accent' : ''} inline-flex shrink-0 items-center justify-center ${KOLBOX_SIZE[size] ?? KOLBOX_SIZE.md} ${className}`.trim()}
-        {...rest}
-      >
-        {icon && <IconLoader name={icon} size={GLYPH[size] ?? GLYPH.md} className="kol-kolbox-icon shrink-0" />}
-        {children}
-      </kbd>
-    )
-  }
+/* `variant` is read by nobody: the old `kolbox` is accepted and does nothing (W2, on the retirement ledger) */
+export default function Kbd({ size = 'md', icon, variant, onAccent = false, className = '', children, accent, ...rest }) {
+  if (accent === 'secondary') rest['data-accent'] = accent
   return (
     <kbd
       aria-hidden="true"
-      className={`inline-flex items-center justify-center gap-0.5 shrink-0 rounded-[var(--kol-radius-2)] bg-oq-08 text-oq-64 ${SIZE[size] ?? SIZE.md} ${className}`.trim()}
+      className={`kol-kbd ${SIZE[size] ?? SIZE.md}${onAccent ? ' kol-kbd--on-accent' : ''} inline-flex items-center justify-center shrink-0 ${className}`.trim()}
       {...rest}
     >
-      {icon && <IconLoader name={icon} size={GLYPH[size] ?? GLYPH.md} />}
+      {icon && <IconLoader name={icon} size={GLYPH[size] ?? GLYPH.md} className="kol-kbd-icon shrink-0" />}
       {children}
     </kbd>
   )
@@ -68,8 +59,8 @@ export function KbdKeys({ keys, size, onAccent, variant, className = '' }) {
     <span aria-hidden className={`inline-flex shrink-0 items-center gap-0.5 ${className}`} data-keys={keys}>
       {keysOf(keys).map((k, i) => (
         k === '⌘'
-          ? <Kbd key={i} size={size} variant={variant} onAccent={onAccent} icon="command" />
-          : <Kbd key={i} size={size} variant={variant} onAccent={onAccent}>{k}</Kbd>
+          ? <Kbd key={i} size={size} onAccent={onAccent} icon="command" />
+          : <Kbd key={i} size={size} onAccent={onAccent}>{k}</Kbd>
       ))}
     </span>
   )

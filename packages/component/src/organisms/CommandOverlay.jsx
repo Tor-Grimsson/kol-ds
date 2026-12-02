@@ -6,7 +6,6 @@ import OptionRow from '../molecules/OptionRow.jsx'
 import { PopoverLayer } from '../utilities/Popover.jsx'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import SearchInput from '../molecules/SearchInput.jsx'
-import ModalShell from '../molecules/ModalShell.jsx'
 import Tag from '../atoms/Tag.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import { shortcutInScope } from './ShortcutsOverlay.jsx'
@@ -153,10 +152,10 @@ function unfold(rows, opened) {
  * @param {string}   [selectLabel] the footer's Enter line while a row is highlighted (default
  *                                 `Go to page`) — a modal whose rows are not pages says what
  *                                 Enter does instead (the rack's module search: `Add module`)
- * @param {'default'|'kolbox'|'folio'} [variant='default']  the look. `folio`: Folio's search modal and command list (`mode`
- *                                 search, commands), see `CommandOverlayFolio`. `default` is the KOL search modal (the overlay
- *                                 panel on oq-04, the field in a grey tone, OptionRow rows, the Kbd footer), as it was
- *                                 drawn up to 0.341.1.
+ * @param {Array}    [groups]      the grouped build instead (see `CommandOverlayGrouped`): the host keeps the rows and the
+ *                                 lit row. Without it this build: the KOL search modal (the overlay panel, the field in a
+ *                                 grey tone, OptionRow rows, the Kbd footer), as it was drawn up to 0.341.1.
+ * @param {'kolbox'|'folio'} [variant]  the old theme words, accepted: they ask for the grouped build (W3, on the ledger).
  */
 function CommandOverlayDefault({
   open,
@@ -498,32 +497,30 @@ function CommandOverlayDefault({
   )
 }
 
-/* ── kolbox (plan-2026-11-18-kolbox-system W31.2 batch 5, 2026-11-18) ─────────────────────────────────────────────────
- * kolbox's ModalSearch (round 3, 9.1; round 4, 14.1), carried from apps/kolbox/src/ui/ModalSearch.jsx: the panel 576 wide
- * (`--kol-kolbox-search-w`), radius 16, on the one floating surface, in PopoverLayer's body on the dim, 20% down. The
- * field (Input kolbox lg, the lens, the ⌘K mark while empty), the tabs, then the groups: a title and its rows (TreeRow
- * kolbox lg, touching, the active one lit, the hint at the right), then a rule and the foot (↑↓ Navigate, ↵ Run, Esc
- * Close). Presentational: the host passes the rows and keeps the state. CommandOverlay's words: `open`, `onClose`,
- * `query`, `onQueryChange`, `placeholder`, `tabs` [{ value, label }], `onSelect(row)` (kolbox's onRun), `mode` ('search',
- * or 'shortcuts': the real S sheet, the same panel with no field and no tabs, Enter folds a key's section back up and
- * never runs it). kolbox's own: `tab`, `onTab`, `groups` [{ title, rows: [{ id, icon, label, body, hint, kbd, disabled,
- * disabledHint, items, open }] }] (a row with `items` is a fold), `active` (an index into the rows in group order),
- * `onActive(index)`, `empty` (what can be searched, said when nothing is found:
- * plan-2026-11-19 C5.1b). Keys in the field: ↑↓ move the lit row over disabled rows,
- * Enter runs it, Tab and ⇧Tab step the tabs, → and ← open and close a fold while the field is empty, ⌘↵ all folds;
- * Escape is the layer's. */
-function MatchKolbox({ label, query }) {
+/* ── grouped (kolbox's ModalSearch, plan-2026-11-18-kolbox-system W31.2 batch 5; one build since plan-2026-11-29-one-set-fold W3) ──
+ * The search modal the host draws from `groups`: the panel `--kol-command-w` wide (576), radius 12, on the one floating
+ * surface, in PopoverLayer's body on the dim, 20% down. The field (Input lg, the lens, the ⌘K mark while empty), the
+ * tabs (TabsRow track), then the groups: a title and its rows (TreeRow lg, touching, the active one lit, the hint at the
+ * right), then a rule and the foot (↑↓ Navigate, ↵ Run, Esc Close). Presentational: the host passes the rows and keeps the
+ * state. CommandOverlay's words: `open`, `onClose`, `query`, `onQueryChange`, `placeholder`, `tabs` [{ value, label }],
+ * `onSelect(row)`, `mode` ('search', or 'shortcuts': the S sheet, the same panel with no field and no tabs, Enter folds a
+ * key's section back up and never runs it). Its own: `tab`, `onTab`, `groups` [{ title, rows: [{ id, icon, label, body,
+ * hint, kbd, disabled, disabledHint, items, open }] }] (a row with `items` is a fold), `active` (an index into the rows in
+ * group order), `onActive(index)`, `empty` (what can be searched, said when nothing is found: plan-2026-11-19 C5.1b). Keys
+ * in the field: ↑↓ move the lit row over disabled rows, Enter runs it, Tab and ⇧Tab step the tabs, → and ← open and close
+ * a fold while the field is empty, ⌘↵ all folds; Escape is the layer's. Its look is `--kol-command-*` in kol-theme. */
+function MatchLabel({ label, query }) {
   /* a label the host has marked itself (a node) is drawn as it is */
   if (typeof label !== 'string') return label
   const at = query ? label.toLowerCase().indexOf(query.toLowerCase()) : -1
   if (at < 0) return label
   return <>{label.slice(0, at)}<span className="underline decoration-2 underline-offset-[3px]">{label.slice(at, at + query.length)}</span>{label.slice(at + query.length)}</>
 }
-const KeyKolbox = ({ k, children }) => <span className="flex items-center gap-1"><KbdKeys variant="kolbox" size="sm" keys={k} />{children}</span>
+const FootKey = ({ k, children }) => <span className="flex items-center gap-1"><KbdKeys size="sm" keys={k} />{children}</span>
 /* a fold's rows indented to its label: the row's 12 inset, the 20 icon and its 12 gap */
-const INDENT_KOLBOX = { paddingLeft: 'calc(var(--kol-spacing-3) * 2 + 20px)' }
+const FOLD_INDENT = { paddingLeft: 'calc(var(--kol-spacing-3) * 2 + 20px)' }
 
-function CommandOverlayKolbox({ open, onClose, mode = 'search', query = '', onQueryChange, placeholder = 'Search tools, actions, pages…', tabs = [], tab, onTab, groups = [], active = -1, onActive, onSelect, empty, mark = '⌘K', 'aria-label': ariaLabel }) {
+function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQueryChange, placeholder = 'Search tools, actions, pages…', tabs = [], tab, onTab, groups = [], active = -1, onActive, onSelect, empty, mark = '⌘K', 'aria-label': ariaLabel }) {
   const field = mode !== 'shortcuts'
   const input = useRef(null)
   const panel = useRef(null)
@@ -594,14 +591,15 @@ function CommandOverlayKolbox({ open, onClose, mode = 'search', query = '', onQu
         role="dialog"
         aria-modal="true"
         aria-label={ariaLabel ?? (field ? 'Search' : 'Shortcuts')}
+        data-search-panel=""
         data-kolbox-search=""
         tabIndex={field ? undefined : -1}
         onKeyDown={field ? undefined : key}
-        className="kol-command--kolbox kol-kolbox-surface mt-[20vh] flex max-w-[calc(100vw-var(--kol-spacing-8))] flex-col self-start overflow-hidden outline-none"
+        className="kol-command-panel kol-overlay-surface mt-[20vh] flex max-w-[calc(100vw-var(--kol-spacing-8))] flex-col self-start overflow-hidden outline-none"
       >
         {field && (
           <div className="flex flex-col gap-2 p-2">
-            <Input variant="kolbox"
+            <Input
               ref={input}
               size="lg"
               iconLeft="search"
@@ -614,8 +612,8 @@ function CommandOverlayKolbox({ open, onClose, mode = 'search', query = '', onQu
               value={query}
               onChange={(e) => onQueryChange?.(e.target.value)}
               onKeyDown={key}
-              slotRight={!query && mark && <KbdKeys variant="kolbox" size="sm" keys={mark} />} />
-            {tabs.length > 0 && <TabsRow variant="kolbox" tabs={tabs} value={tab} onChange={onTab} className="h-10! w-full [&>button]:flex-1 [&>button]:px-4" />}
+              slotRight={!query && mark && <KbdKeys size="sm" keys={mark} />} />
+            {tabs.length > 0 && <TabsRow variant="track" tabs={tabs} value={tab} onChange={onTab} className="h-10! w-full [&>button]:flex-1 [&>button]:px-4" />}
           </div>
         )}
         {(rows.length > 0 || field) && (
@@ -636,7 +634,7 @@ function CommandOverlayKolbox({ open, onClose, mode = 'search', query = '', onQu
                     return (
                       <TreeRow
                         key={r.id}
-                        variant="kolbox"
+                        list
                         size="lg"
                         id={`${listId}-${i}`}
                         role="option"
@@ -648,16 +646,16 @@ function CommandOverlayKolbox({ open, onClose, mode = 'search', query = '', onQu
                         icon={r.of ? undefined : r.icon}
                         label={r.body
                           /* `body`, an optional second line (Folio's word): the row grows to hold it; a row without one is as before */
-                          ? <span className="flex min-w-0 flex-col"><span className="truncate"><MatchKolbox label={r.label} query={query} /></span><span className="kol-command-body truncate">{r.body}</span></span>
-                          : <MatchKolbox label={r.label} query={query} />}
+                          ? <span className="flex min-w-0 flex-col"><span className="truncate"><MatchLabel label={r.label} query={query} /></span><span className="kol-command-body truncate">{r.body}</span></span>
+                          : <MatchLabel label={r.label} query={query} />}
                         className={r.body ? 'h-auto! min-h-10 py-1.5' : undefined}
                         active={i === active}
                         disabled={r.disabled}
                         onMouseDown={(e) => e.preventDefault()}
                         onMouseEnter={() => !r.disabled && onActive?.(i)}
                         onClick={() => pick(r)}
-                        trailing={hint && (r.kbd && hint === r.hint ? <KbdKeys variant="kolbox" keys={hint} size="md" className="pl-3" /> : <span className="kol-command-hint max-w-1/2 shrink-0 truncate pl-3">{hint}</span>)}
-                        {...(r.of ? { style: INDENT_KOLBOX } : {})}
+                        trailing={hint && (r.kbd && hint === r.hint ? <KbdKeys keys={hint} size="md" className="pl-3" /> : <span className="kol-command-hint max-w-1/2 shrink-0 truncate pl-3">{hint}</span>)}
+                        {...(r.of ? { style: FOLD_INDENT } : {})}
                       />
                     )
                   })}
@@ -666,14 +664,14 @@ function CommandOverlayKolbox({ open, onClose, mode = 'search', query = '', onQu
             </div>}
             <div role="separator" className="kol-command-rule mt-2 h-px shrink-0" />
             <footer className="kol-command-foot flex h-10 shrink-0 items-center gap-4 px-4">
-              {rows.length > 1 && <KeyKolbox k="↑↓">Navigate</KeyKolbox>}
-              {rows.length > 0 && <KeyKolbox k="↵">{enter}</KeyKolbox>}
+              {rows.length > 1 && <FootKey k="↑↓">Navigate</FootKey>}
+              {rows.length > 0 && <FootKey k="↵">{enter}</FootKey>}
               <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={onClose} className="outline-none">
-                <KeyKolbox k="Esc">Close</KeyKolbox>
+                <FootKey k="Esc">Close</FootKey>
               </button>
               {folds.length > 0 && !query && (
                 <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={toggleAll} className="ml-auto outline-none" data-fold-all>
-                  <KeyKolbox k="⌘↵">{allOpen ? 'Collapse all' : 'Expand all'}</KeyKolbox>
+                  <FootKey k="⌘↵">{allOpen ? 'Collapse all' : 'Expand all'}</FootKey>
                 </button>
               )}
             </footer>
@@ -684,84 +682,13 @@ function CommandOverlayKolbox({ open, onClose, mode = 'search', query = '', onQu
   )
 }
 
-/* ── folio (Folio migration batch B, 2026-11-22) ──────────────────────────────────────────────────────────────────────────
- * Folio's two search windows carried class for class, the chrome in kol-theme `.kol-command--folio`, on `ModalShell
- * variant="folio"`, 12% down, drawn in place (never portalled, so they keep the frame's `data-folio-*`); a press outside
- * closes. Presentational, as kolbox's: the host keeps the query, the rows and the lit row.
- *   mode 'search'    the search modal (Folio's SearchOverlay): 720 wide on the Folio dim, the field (the lens, `esc`),
- *                    then each row: `label` (a node, the matches marked by the host) with `group` at the right, `hint`
- *                    under it, `body` (Folio's word: a line of the text) under that
- *   mode 'commands'  the command list (Folio's CommandPalette, ⇧⌘P): 640 wide, no dim, the field, then rows of `label`
- *                    with `hint` (the keys) at the right
- * CommandOverlay's words: `open`, `onClose`, `query`, `onQueryChange`, `placeholder`, `results` `[{ id, label, group,
- * hint, body }]`, `onSelect(row)` (also on Enter with no row in `commands`, so Enter there always closes), `aria-label`.
- * kolbox's: `active`, `onActive`, `empty` (said under the field when it is set). Keys in the field: ↑↓ move the lit
- * row, Enter picks, Escape closes. */
-function CommandOverlayFolio({ open, onClose, mode = 'search', query = '', onQueryChange, placeholder, results = [], active = 0, onActive, onSelect, empty, 'aria-label': label }) {
-  const commands = mode === 'commands'
-  const input = useRef(null)
-  useEffect(() => { if (open && !commands) setTimeout(() => input.current?.focus(), 0) }, [open]) // eslint-disable-line react-hooks/exhaustive-deps
-  if (!open) return null
-  const onKey = (e) => {
-    if (e.key === 'Escape') onClose?.()
-    if (e.key === 'ArrowDown') { e.preventDefault(); onActive?.(Math.min(active + 1, results.length - 1)) }
-    if (e.key === 'ArrowUp') { e.preventDefault(); onActive?.(Math.max(active - 1, 0)) }
-    if (e.key === 'Enter') {
-      if (commands) { e.preventDefault(); onSelect?.(results[active]) }
-      else if (results[active]) onSelect?.(results[active])
-    }
-  }
-  if (commands) {
-    return (
-      <div className="fixed inset-0 z-50 flex items-start justify-center px-[16px] pt-[12vh]" onMouseDown={onClose}>
-        <ModalShell variant="folio" role="dialog" aria-label={label} onMouseDown={(e) => e.stopPropagation()} className="kol-command--folio kol-command--folio-commands max-h-[60vh] w-[640px] max-w-full overflow-hidden">
-          <input autoFocus aria-label="Command" placeholder={placeholder} value={query} onChange={(e) => onQueryChange?.(e.target.value)} onKeyDown={onKey}
-            className="kol-command-field--folio h-[48px] shrink-0 border-b bg-transparent px-[16px] outline-none" />
-          <div role="listbox" aria-label={label} className="min-h-0 overflow-y-auto py-[6px]">
-            {results.map((r, i) => (
-              <button key={r.id ?? r.label} type="button" role="option" aria-selected={i === active} onMouseEnter={() => onActive?.(i)} onClick={() => onSelect?.(r)} className={`kol-command-row--folio${i === active ? ' is-active' : ''} flex h-[32px] w-full items-center px-[16px] text-left`}>
-                {r.label}<span className="kol-command-hint--folio ml-auto">{r.hint ?? ''}</span>
-              </button>
-            ))}
-            {empty && <p className="kol-folio-meta kol-command-empty--folio px-[16px] py-[8px]">{empty}</p>}
-          </div>
-        </ModalShell>
-      </div>
-    )
-  }
-  return (
-    <div className="kol-modal-dim--folio fixed inset-0 z-50 flex items-start justify-center px-[16px] pt-[12vh]" onMouseDown={onClose}>
-      <ModalShell variant="folio" role="dialog" aria-label={label} className="kol-command--folio kol-command--folio-search max-h-[70vh] w-full max-w-[720px] overflow-hidden" onMouseDown={(e) => e.stopPropagation()}>
-        <label className="kol-command-head--folio flex h-[56px] shrink-0 items-center gap-[12px] border-b px-[18px]">
-          <IconLoader name="search" size={18} />
-          <input ref={input} value={query} onChange={(e) => onQueryChange?.(e.target.value)} onKeyDown={onKey} placeholder={placeholder} className="kol-command-search--folio min-w-0 flex-1 bg-transparent outline-none" />
-          <span className="kol-folio-meta kol-command-hint--folio">esc</span>
-        </label>
-        <div className="overflow-y-auto">
-          {empty && <p className="kol-folio-body kol-command-empty--folio px-[18px] py-[20px]">{empty}</p>}
-          {results.map((r, i) => (
-            <button key={r.id} type="button" onMouseEnter={() => onActive?.(i)} onClick={() => onSelect?.(r)} className={`kol-command-result--folio${i === active ? ' is-active' : ''} flex w-full flex-col gap-[6px] border-b px-[18px] py-[14px] text-left`}>
-              <span className="flex items-baseline justify-between gap-[16px]">
-                <span className="kol-folio-shelf">{r.label}</span>
-                <span className="kol-folio-label kol-command-hint--folio shrink-0">{r.group}</span>
-              </span>
-              {r.hint && <span className="kol-folio-meta kol-command-hint--folio">{r.hint}</span>}
-              {r.body && <span className="kol-folio-body kol-command-hint--folio">{r.body}</span>}
-            </button>
-          ))}
-        </div>
-      </ModalShell>
-    </div>
-  )
-}
-
-/* ── kolbox, from `results` (Folio on kolbox, 2026-11-22) ──
- * The folio branch's words under the kolbox look, so a host switches by the variant alone: `results` `[{ id, label, group,
- * hint, body }]` become kolbox's groups (each `group` a titled group, in the order they first come; `hint` at the row's
- * right, as key caps when it is one combo); `body`, when a row has one, is a second line under its label. `mode`
- * 'commands' is the same panel with no group titles: the command list. The row handed to `onSelect` is the host's own. */
+/* ── grouped, from `results` (Folio on kolbox, 2026-11-22) ──
+ * `results` `[{ id, label, group, hint, body }]` drawn as the grouped build: each `group` a titled group, in the order
+ * they first come; `hint` at the row's right, as key caps when it is one combo; `body`, when a row has one, a second line
+ * under its label. `mode` 'commands' is the same panel with no group titles: the command list. The row handed to
+ * `onSelect` is the host's own. Reached by an old theme word in `variant` with `results` (Folio's and kol-fxr's hosts). */
 export const isKeyCombo = (s) => typeof s === 'string' && /^[⌘⇧⌥⌃]*[^\s⌘⇧⌥⌃]+$/.test(s)
-function CommandOverlayKolboxResults({ results, mode, ...props }) {
+function CommandOverlayFromResults({ results, mode, ...props }) {
   const groups = []
   results.forEach((r, i) => {
     const title = mode === 'commands' ? undefined : r.group
@@ -770,11 +697,16 @@ function CommandOverlayKolboxResults({ results, mode, ...props }) {
     g.rows.push({ ...r, id: r.id ?? `${i}:${typeof r.label === 'string' ? r.label : ''}`, hint: r.hint || undefined, kbd: isKeyCombo(r.hint) })
   })
   /* the field's ⌘K mark is the search modal's own key; the command list does not open on it */
-  return <CommandOverlayKolbox {...props} mode="search" groups={groups} mark={mode === 'commands' ? null : undefined} />
+  return <CommandOverlayGrouped {...props} mode="search" groups={groups} mark={mode === 'commands' ? null : undefined} />
 }
 
+/* WHICH BUILD (plan-2026-11-29-one-set-fold W3, decided for his review): `groups`, or `mode="commands"` (the command list
+ * from `results`), asks for the grouped build, which the host keeps (`active`, `tab`); without them the default build
+ * keeps its own state over `results` and `suggestions`. The old
+ * theme words in `variant` are accepted and ask for the grouped build, reading `results` when given (on the retirement
+ * ledger); the theme draws its look. Folio's own search modal and command list went to _tmp/2026-11-29-one-set-fold/. */
+const THEME_WORDS = ['kolbox', 'folio']
 export default function CommandOverlay(props) {
-  if (props.variant === 'folio') return <CommandOverlayFolio {...props} />
-  if (props.variant === 'kolbox') return props.results ? <CommandOverlayKolboxResults {...props} /> : <CommandOverlayKolbox {...props} />
-  return <CommandOverlayDefault {...props} />
+  if (props.groups == null && props.mode !== 'commands' && !THEME_WORDS.includes(props.variant)) return <CommandOverlayDefault {...props} />
+  return props.results ? <CommandOverlayFromResults {...props} /> : <CommandOverlayGrouped {...props} />
 }

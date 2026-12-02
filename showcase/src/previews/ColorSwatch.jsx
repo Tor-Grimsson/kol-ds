@@ -15,12 +15,12 @@ export default function ColorSwatchPreview({ variant = 'default', size = 24 }) {
       <ColorSwatch variant="kolbox" hex="#427b58" frame={false} aria-label="Teal" size={size} onClick={() => {}} />
     </div>
   )
-  /* folio (Folio batch C): Folio's Swatch, framed, selected, and an accent swatch painted by data-folio-accent */
+  /* folio (Folio batch C): Folio's Swatch, framed, selected, and an accent swatch painted by data-reader-accent */
   if (variant === 'folio') return (
     <div className="flex items-center gap-2">
       <ColorSwatch variant="folio" hex="#AD5038" aria-label="Red" onClick={() => {}} />
       <ColorSwatch variant="folio" hex="#AD5038" aria-label="Red" selected onClick={() => {}} />
-      <ColorSwatch variant="folio" hex="var(--kol-folio-green)" frame={false} data-folio-accent="blue" aria-label="blue" onClick={() => {}} />
+      <ColorSwatch variant="folio" hex="var(--kol-reader-green)" frame={false} data-reader-accent="blue" aria-label="blue" onClick={() => {}} />
     </div>
   )
   return (

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { SwatchControls, SwatchStack, EyedropPick } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
-/* kolbox (W31.2): SwatchStack in the 32 dock cell */
+/* kolbox: SwatchStack `variant="compact"` (kolbox's, W31.2), the 32 dock cell (W2 run 3) */
 export const variants = ['default', 'kolbox']
 
 /* The EyeDropper call + canvas sampling are app-side (behind onPick). Here the
@@ -62,7 +62,7 @@ export default function SwatchControlsPreview({ variant = 'default' }) {
         <div className="flex flex-col gap-2">
           <p className="kol-mono-12 text-fg-48">SwatchStack</p>
           <SwatchStack
-            variant={variant}
+            variant={variant === 'kolbox' ? 'compact' : variant}
             fillColor={fill}
             strokeColor={stroke}
             activePaint={active}

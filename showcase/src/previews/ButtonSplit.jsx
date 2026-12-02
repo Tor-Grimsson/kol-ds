@@ -2,19 +2,20 @@ import { ButtonSplit } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-export const variants = ['default', 'kolbox', 'folio']
+/* `default` the menu its own; `onMenu` the host opens its menu (kolbox's SplitButton); `iconOnly` the tool dock's slot */
+export const variants = ['default', 'onMenu', 'iconOnly']
 
 const noop = () => {}
 const items = [{ label: 'Export PNG', onPress: noop }, { label: 'Export loop (webm)', onPress: noop }, { label: 'Record', onPress: noop }, { label: 'Batch export', onPress: noop }]
 
 /* the main action, the divider and the ⌄ menu — primary and the grey well */
 export default function ButtonSplitPreview({ variant = 'default' }) {
-  /* folio (Folio batch B): primary and the paper, the ⌄ opens the list on Menu folio */
-  if (variant === 'folio') return <div data-folio-theme="light" className="flex min-h-[380px] w-full items-start gap-3 justify-center bg-(--kol-folio-paper) p-6 font-(family-name:--kol-font-family-float) leading-[1.21] text-(--kol-folio-ink)"><ButtonSplit variant="folio" tone="primary" onClick={noop} items={items}>Export PNG</ButtonSplit><ButtonSplit variant="folio" onClick={noop} items={items}>Export PNG</ButtonSplit></div>
+  if (variant === 'iconOnly') return <ButtonSplit iconOnly="pen-nib" aria-label="Pen" tooltip="Pen" onClick={noop} items={items} />
+  const host = variant === 'onMenu' ? { onMenu: noop } : {}
   return (
     <div className="flex gap-3">
-      <ButtonSplit variant={variant} tone="primary" icon="download" onClick={noop} items={items}>Export PNG</ButtonSplit>
-      <ButtonSplit variant={variant} tone={variant === 'kolbox' ? 'secondary' : 'grey'} icon="download" onClick={noop} items={items}>Export PNG</ButtonSplit>
+      <ButtonSplit tone="primary" icon="download" onClick={noop} items={items} {...host}>Export PNG</ButtonSplit>
+      <ButtonSplit tone={variant === 'onMenu' ? 'secondary' : 'grey'} icon="download" onClick={noop} items={items} {...host}>Export PNG</ButtonSplit>
     </div>
   )
 }

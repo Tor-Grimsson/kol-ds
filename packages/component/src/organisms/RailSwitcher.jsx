@@ -13,9 +13,10 @@ import { Tooltip } from '../utilities/Popover.jsx'
  * The glyph is drawn at 20: Figma's read 10 to 14 inside their 24 box, the set's at 20 draws 12 to 15.
  * The host owns the list: a space is added by adding a row.
  *
- * @param {'kolbox'} variant  the one look so far: kolbox's panel, its edge line (`--kol-kolbox-line`), the lit tile a neutral wash
- *   (the field fill) with the plain ink, Figma's way (plan-2026-11-23-editor-measured-against-figma W4: the accent is kept for
- *   the primary button, the active tool and selection).
+ * One look: the panel, its edge line (`--kol-rail-line`, set by the theme; chrome in kol-theme `.kol-rail-switcher`), the
+ *   docked rail's collapsed width (`--kol-rail-docked-w-collapsed`), the lit tile a neutral wash (the field fill) with the
+ *   plain ink, Figma's way (plan-2026-11-23-editor-measured-against-figma W4: the accent is kept for the primary button, the
+ *   active tool and selection). `variant` is accepted and does nothing (it was `kolbox`, the one look; the ledger).
  * @param {string}   markIcon      the mark's glyph (your icons), plain, no tile fill (W4)
  * @param {string}   [markLabel]   its tooltip and name (default "Main menu")
  * @param {boolean}  [markOpen]    the main menu is open (the tile stays lit)
@@ -42,17 +43,17 @@ function Row({ row, lit, onSelect }) {
   )
 }
 
-const RailSwitcher = forwardRef(function RailSwitcher({ variant = 'kolbox', markIcon = 'wave', markLabel = 'Main menu', markOpen = false, onMark, items = [], foot = [], value, onSelect, className = '', ...rest }, ref) {
+const RailSwitcher = forwardRef(function RailSwitcher({ variant: _variant, markIcon = 'wave', markLabel = 'Main menu', markOpen = false, onMark, items = [], foot = [], value, onSelect, className = '', ...rest }, ref) {
   return (
-    <nav aria-label="Spaces" data-rail-switcher={variant}
-      className={`relative flex h-full w-(--kol-kolbox-rail-w-collapsed) shrink-0 flex-col items-start bg-panel pt-2 pb-1 after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-(--kol-kolbox-line) ${className}`.trim()} {...rest}>
+    <nav aria-label="Spaces" data-rail-switcher=""
+      className={`kol-rail-switcher relative flex h-full w-(--kol-rail-docked-w-collapsed) shrink-0 flex-col items-start bg-panel pt-2 pb-1 after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-(--kol-rail-line) ${className}`.trim()} {...rest}>
       <Tooltip variant="kolbox" asChild label={markLabel}>
         <button ref={ref} type="button" aria-label={markLabel} aria-haspopup="menu" aria-expanded={markOpen} onClick={onMark} data-mark
           className={`${tile} ml-2 shrink-0 p-1 text-text hover:bg-field ${markOpen ? 'bg-field' : ''} ${focus}`}>
           <IconLoader name={markIcon} size={18} />
         </button>
       </Tooltip>
-      <span aria-hidden className="mx-4 mt-2 mb-[7px] h-px w-4 shrink-0 bg-(--kol-kolbox-line)" data-rail-switcher-divider />
+      <span aria-hidden className="mx-4 mt-2 mb-[7px] h-px w-4 shrink-0 bg-(--kol-rail-line)" data-rail-switcher-divider />
       <div className="flex flex-col">{items.map((r) => <Row key={r.value} row={r} lit={r.value === value} onSelect={onSelect} />)}</div>
       {foot.length > 0 && <div className="mt-auto flex flex-col">{foot.map((r) => <Row key={r.value ?? r.label} row={r} lit={r.value != null && r.value === value} onSelect={onSelect} />)}</div>}
     </nav>

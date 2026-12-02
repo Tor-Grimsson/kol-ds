@@ -28,14 +28,14 @@ export function Frame({ children }) {
   const s = useSettings()
   useKolboxScope(s.theme)
   const attrs = {
-    'data-folio-theme': s.theme,
-    'data-folio-palette': s.palette,
-    'data-folio-accent': s.accent,
+    'data-reader-theme': s.theme,
+    'data-reader-palette': s.palette,
+    'data-reader-accent': s.accent,
     /* the KOL palette's two picks */
     ...(s.palette === 'kol' ? { style: {
-      '--kol-folio-kol-light': s.kolLight,
-      '--kol-folio-kol-dark': s.kolDark,
-      ...(KOL_LIGHTS.find(([, hex]) => hex === s.kolLight)?.[2] ? { '--kol-folio-kol-surface': KOL_LIGHTS.find(([, hex]) => hex === s.kolLight)[2] } : {}),
+      '--kol-reader-kol-light': s.kolLight,
+      '--kol-reader-kol-dark': s.kolDark,
+      ...(KOL_LIGHTS.find(([, hex]) => hex === s.kolLight)?.[2] ? { '--kol-reader-kol-surface': KOL_LIGHTS.find(([, hex]) => hex === s.kolLight)[2] } : {}),
     } } : {}),
   }
   return <FolioFrame className="max-w-none" attrs={attrs}>{children}</FolioFrame>
@@ -44,12 +44,12 @@ export function Frame({ children }) {
 /* ── language flags (kol-icons' external flags) ── */
 const FLAG = { IS: 'flag-is', EN: 'flag-gb', DE: 'flag-de' }
 export function Flags({ langs = [], size = 14 }) {
-  if (!langs.length) return <span className="kol-folio-meta-sm text-folio-muted">—</span>
+  if (!langs.length) return <span className="kol-reader-meta-sm text-folio-muted">—</span>
   return (
     <span className="inline-flex items-center gap-[4px]">
       {langs.map((l) => FLAG[l]
-        ? <span key={l} role="img" aria-label={l} title={l} className="inline-flex overflow-hidden rounded-[2px] shadow-[0_0_0_1px_var(--kol-folio-rule)]"><KolIcon name={FLAG[l]} size={size} /></span>
-        : <span key={l} className="kol-folio-meta-sm text-folio-muted">{l}</span>)}
+        ? <span key={l} role="img" aria-label={l} title={l} className="inline-flex overflow-hidden rounded-[2px] shadow-[0_0_0_1px_var(--kol-reader-rule)]"><KolIcon name={FLAG[l]} size={size} /></span>
+        : <span key={l} className="kol-reader-meta-sm text-folio-muted">{l}</span>)}
     </span>
   )
 }
@@ -62,7 +62,7 @@ export function LangToggle({ langs = [], lang, onLang, size = 18 }) {
     <span className="inline-flex items-center gap-[8px]" role="group" aria-label="Language">
       {langs.map((l) => (
         <button key={l} type="button" onClick={() => onLang(l)} aria-pressed={l === lang} title={l}
-          className={`inline-flex overflow-hidden rounded-[2px] shadow-[0_0_0_1px_var(--kol-folio-rule)] transition-opacity ${l === lang ? '' : 'opacity-40 hover:opacity-80'}`}>
+          className={`inline-flex overflow-hidden rounded-[2px] shadow-[0_0_0_1px_var(--kol-reader-rule)] transition-opacity ${l === lang ? '' : 'opacity-40 hover:opacity-80'}`}>
           <KolIcon name={FLAG[l] ?? 'globe'} size={size} />
         </button>
       ))}
@@ -196,19 +196,19 @@ export function Masthead({ shelf, reading, onSearch }) {
     <header className="flex h-[88px] shrink-0 items-center justify-between gap-[24px] border-b border-folio-ink px-[56px]">
       <KeysPanel />
       <Link to="/" className="flex items-center gap-[10px]">
-        <span className="kol-folio-wordmark">folio</span>
+        <span className="kol-reader-wordmark">folio</span>
         <Mark />
       </Link>
       <nav aria-label="Shelves" className="flex min-w-0 items-center gap-[4px] overflow-x-auto">
         {[{ id: 'all', label: 'My library' }, ...SHELVES].map((s) => {
           const on = (shelf ?? 'all') === s.id
           return (
-            <Link key={s.id} to={s.id === 'all' ? '/library' : `/library?shelf=${s.id}`} aria-current={on ? 'page' : undefined} className={`kol-folio-nav whitespace-nowrap rounded-[3px] px-[12px] py-[11px] ${on ? 'bg-folio-mint font-bold' : 'text-folio-muted hover:text-folio-ink'}`}>{s.label}</Link>
+            <Link key={s.id} to={s.id === 'all' ? '/library' : `/library?shelf=${s.id}`} aria-current={on ? 'page' : undefined} className={`kol-reader-nav whitespace-nowrap rounded-[3px] px-[12px] py-[11px] ${on ? 'bg-folio-mint font-bold' : 'text-folio-muted hover:text-folio-ink'}`}>{s.label}</Link>
           )
         })}
       </nav>
       <div className="flex shrink-0 items-center gap-[12px]">
-        <Button variant="kolbox" iconLeft="search" onClick={onSearch}>Search<span className="kol-kolbox-meta text-(--kol-oq-64)">⌘K</span></Button>
+        <Button variant="kolbox" iconLeft="search" onClick={onSearch}>Search<span className="kol-ui-meta text-(--kol-oq-64)">⌘K</span></Button>
         <SettingsMenu reading={reading} />
       </div>
     </header>
