@@ -15,12 +15,12 @@ export default function StatusBarPreview() {
   return (
     <div className="w-full">
       <StatusBar left={left}>
-        <Dropdown variant="kolbox" tone="grey" size="xs" ariaLabel="Format" value={format} onChange={setFormat} options={FORMATS} />
-        <Dropdown variant="kolbox" tone="grey" size="xs" ariaLabel="Language" value={lang} onChange={setLang} options={LANGS} />
+        <Dropdown fused={false} tone="grey" size="xs" ariaLabel="Format" value={format} onChange={setFormat} options={FORMATS} />
+        <Dropdown fused={false} tone="grey" size="xs" ariaLabel="Language" value={lang} onChange={setLang} options={LANGS} />
         <span className="flex items-center gap-1">
-          <Button variant="kolbox" iconOnly="minus" aria-label="Zoom out" onClick={() => setZoom((z) => z - 10)} />
+          <Button iconOnly="minus" aria-label="Zoom out" onClick={() => setZoom((z) => z - 10)} />
           <span className="w-10 text-center tabular-nums">{zoom}%</span>
-          <Button variant="kolbox" iconOnly="plus" aria-label="Zoom in" onClick={() => setZoom((z) => z + 10)} />
+          <Button iconOnly="plus" aria-label="Zoom in" onClick={() => setZoom((z) => z + 10)} />
         </span>
         <span className="text-oq-64">{'UTF-8      LF'}</span>
       </StatusBar>

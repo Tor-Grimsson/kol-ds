@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-component
 
+## 0.395.0 — 2026-12-02
+
+- **The confirm, prompt and form footer's cancel takes a ground** (lobby ConfirmCancelHasNoGround, kol-fxr): it was `tone="ghost"`, bare text beside the filled OK, so a cancel that is a real second choice (`cancelLabel: 'New file'`) read as a label. It is now `tone="secondary"`: the page surface in the default theme, the field in kolbox. OK is unchanged. No new option.
+
 ## 0.394.0 — 2026-11-29
 
 The theme words leave the names (plan-2026-11-29-one-set-fold W6). Names only: nothing renders differently. Needs kol-theme ≥ 0.240.0. Every old name keeps working until 2026-12-29 (the retirement ledger, Theme names).

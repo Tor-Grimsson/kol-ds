@@ -39,13 +39,13 @@ const resolveRef = (value) => PALETTE[value] ?? null
 
 export const sizes = ['sm', 'xs', 'md']
 
-export const variants = ['default', 'kolbox', 'folio']
+export const variants = ['default', 'joined', 'readonly']
 
 export default function ColorInputRowPreview({ size = 'sm', variant = 'default' }) {
-  /* kolbox: `joined` (kolbox's FillRow, W31.2 batch 5), the theme's look in the kolbox theme (W2 run 3) */
-  /* folio: `variant="readonly"` (Folio's SwatchRow, Folio batch C), its swatch opening the set */
-  if (variant === 'folio') return <FolioRow />
-  if (variant === 'kolbox') return (
+  /* joined (kolbox's FillRow, W31.2 batch 5) */
+  /* readonly: `variant="readonly"` (Folio's SwatchRow, Folio batch C), its swatch opening the set */
+  if (variant === 'readonly') return <FolioRow />
+  if (variant === 'joined') return (
     <div className="flex w-56"><ColorInputRow joined label="Fill" value="#d65d0e" opacity={100} onChange={() => {}} onOpacity={() => {}} picker={ColorPickerPopover} /></div>
   )
   const [fill, setFill] = useState('#49A0A2')

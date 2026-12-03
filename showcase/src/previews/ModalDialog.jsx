@@ -1,47 +1,13 @@
 import { useState } from 'react'
-import { Button, ButtonGroup, ModalDialog, ModalProvider, useModal, LabeledControl, Slider, TabsRow, SummaryLine, LabeledControlSection, SettingsGrid } from '@kolkrabbi/kol-component'
+import { Button, ButtonGroup, ModalDialog, LabeledControl, Slider, TabsRow, SummaryLine, LabeledControlSection, SettingsGrid } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-export const variants = ['default', 'settings', 'kolbox', 'folio']
+export const variants = ['default', 'settings']
 
 export default function ModalDialogPreview({ variant = 'default' }) {
   if (variant === 'settings') return <SettingsWindow />
-  if (variant === 'kolbox') return <KolboxWindow />
-  if (variant === 'folio') return <FolioWindow />
   return <DefaultDialog />
-}
-
-/* folio (Folio batch B): Folio's dialog on its dim, in a box here so it stays in the preview */
-function FolioWindow() {
-  const [open, setOpen] = useState(true)
-  return (
-    <div data-reader-theme="light" className="relative flex h-[420px] w-full items-center justify-center bg-(--kol-reader-paper) font-(family-name:--kol-font-family-float) leading-[1.21] text-(--kol-reader-ink)" style={{ transform: 'translateZ(0)' }}>
-      <Button onClick={() => setOpen(true)}>Open dialog</Button>
-      <ModalDialog variant="folio" open={open} onClose={() => setOpen(false)} title="New document" width={480}>
-        <p className="kol-reader-body p-[24px]">Any content, under Folio's header.</p>
-      </ModalDialog>
-    </div>
-  )
-}
-
-/* kolbox (W31.2 batch 4): the window on the dim, and a confirm from ModalProvider variant="kolbox" */
-function KolboxAsk() {
-  const { confirm } = useModal()
-  return <Button variant="kolbox" onClick={() => confirm('Restore your last canvas?', { okLabel: 'Restore', cancelLabel: 'New file' })}>Open confirm</Button>
-}
-function KolboxWindow() {
-  const [open, setOpen] = useState(false)
-  return (
-    <div className="flex gap-3">
-      <Button variant="kolbox" onClick={() => setOpen(true)}>Open window</Button>
-      <ModalDialog variant="kolbox" open={open} onClose={() => setOpen(false)} title="Export"
-        footer={<><Button variant="kolbox" onClick={() => setOpen(false)}>Cancel</Button><Button variant="kolbox" tone="primary" onClick={() => setOpen(false)}>Export</Button></>}>
-        <p className="kol-ui-help px-4 pb-4 text-oq-64">Any content, in the kolbox shell.</p>
-      </ModalDialog>
-      <ModalProvider variant="kolbox"><KolboxAsk /></ModalProvider>
-    </div>
-  )
 }
 
 function DefaultDialog() {

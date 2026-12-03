@@ -16,9 +16,9 @@ export default function SettingsPanelPreview({ variant = 'drawer' }) {
   /* rail (kolbox's RailSection, a plain variant since plan-2026-11-29-one-set-fold W4 run 1) */
   if (variant === 'rail') return (
     <div className="flex w-60 flex-col">
-      <LabeledControlSection variant="rail" label="Position" end={<Button variant="kolbox" iconOnly="plus" aria-label="Add" className="size-4!" />}>
-        <LabeledControl variant="kolbox" horizontal label="X"><Input variant="kolbox" defaultValue="140" /></LabeledControl>
-        <LabeledControl variant="kolbox" horizontal label="Y"><Input variant="kolbox" defaultValue="280" /></LabeledControl>
+      <LabeledControlSection variant="rail" label="Position" end={<Button iconOnly="plus" aria-label="Add" className="size-4!" />}>
+        <LabeledControl horizontal label="X"><Input size="sm" defaultValue="140" /></LabeledControl>
+        <LabeledControl horizontal label="Y"><Input size="sm" defaultValue="280" /></LabeledControl>
       </LabeledControlSection>
       <LabeledControlSection variant="rail" label="Effects" />
     </div>

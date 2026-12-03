@@ -3,30 +3,19 @@ import { FieldPair, Input } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-export const variants = ['filled', 'kolbox', 'folio']
+export const variants = ['filled', 'slots']
 
 /* two values read together — a position, a size */
 export default function FieldPairPreview({ variant = 'filled' }) {
   const [x, setX] = useState('1471')
   const [y, setY] = useState('516')
-  /* kolbox (W31.2): two slots in equal cells 8 apart, a trailing node after */
-  if (variant === 'kolbox') {
+  /* slots (`first` and `second`, kolbox's until plan-2026-11-29-one-set-fold): two slots in equal cells 8 apart, a trailing node after */
+  if (variant === 'slots') {
     return (
       <div className="w-52">
-        <FieldPair variant="kolbox"
+        <FieldPair
           first={<Input prefix="X" value={x} onChange={(e) => setX(e.target.value)} width="100%" />}
           second={<Input prefix="Y" value={y} onChange={(e) => setY(e.target.value)} width="100%" />} />
-      </div>
-    )
-  }
-  /* folio (Folio batch C): Folio's SettingPair */
-  if (variant === 'folio') {
-    return (
-      <div className="w-64">
-        <FieldPair variant="folio" fields={[
-          { prefix: 'X', value: x, onChange: (e) => setX(e.target.value), 'aria-label': 'X' },
-          { prefix: 'Y', value: y, onChange: (e) => setY(e.target.value), 'aria-label': 'Y' },
-        ]} />
       </div>
     )
   }

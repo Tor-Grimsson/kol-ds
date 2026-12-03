@@ -11,7 +11,7 @@ export default function DropdownStepperPreview() {
   const step = (d) => setValue((v) => PRESETS[(PRESETS.indexOf(v) + d + PRESETS.length) % PRESETS.length])
   return (
     <div className="flex w-64 items-center gap-1">
-      <DropdownStepper variant="kolbox" value={value} options={PRESETS} onChange={setValue} onStep={step} />
+      <DropdownStepper value={value} options={PRESETS.map((p) => ({ value: p, label: p }))} onChange={setValue} onStep={step} />
     </div>
   )
 }

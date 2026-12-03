@@ -5,8 +5,12 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 // the glyph lives in a nested IconLoader (2026-11-07): read its `glyph` swap
+// layers keep their component's name (LAW 18, 2026-12-02): the glyphs are found by order — the first IconLoader is the
+// leading glyph (icon, iconLeft), the last the trailing one (iconRight, trailing)
+const loaders = instance.children.filter((c) => c.type === 'INSTANCE' && c.name === 'IconLoader')
+const pick = (layer) => (/^(iconRight|trailing)$/.test(layer) ? loaders[loaders.length - 1] : loaders[0])
 const glyphOf = (layer, fallback) => {
-  const n = instance.findInstance(layer)
+  const n = pick(layer)
   const s = n && typeof n.getInstanceSwap === 'function' ? n.getInstanceSwap('glyph') : null
   return (s && typeof s.codeConnectId === 'function' && s.codeConnectId()) || fallback
 }

@@ -51,7 +51,7 @@ function PanelPicker() {
   const [open, setOpen] = useState(false)
   return (
     <div className="flex min-h-[520px] w-full items-start justify-center pt-4">
-      <span ref={setEl} className="inline-flex"><Button variant="kolbox" onClick={() => setOpen((o) => !o)}>Color</Button></span>
+      <span ref={setEl} className="inline-flex"><Button onClick={() => setOpen((o) => !o)}>Color</Button></span>
       <ColorPickerPopover variant="panel" anchor={el} open={open} onClose={() => setOpen(false)} placement="bottom-start" color="#D65D0E" />
     </div>
   )

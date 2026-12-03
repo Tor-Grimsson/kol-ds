@@ -7,7 +7,8 @@ import figma from 'figma'
 const instance = figma.selectedInstance
 const ext = instance.getEnum('ext', { "true": true, "false": false })
 const glyphOn = instance.getBoolean('glyph')
-const n = instance.findInstance('glyph')
+// layers keep their component's name (LAW 18): the page's one IconLoader is the glyph
+const n = instance.children.find((c) => c.type === 'INSTANCE' && c.name === 'IconLoader')
 const s = n && typeof n.getInstanceSwap === 'function' ? n.getInstanceSwap('glyph') : null
 const glyph = (s && typeof s.codeConnectId === 'function' && s.codeConnectId()) || 'music-note'
 const xe = ext ? ` ext="${instance.getString('label').toLowerCase()}"` : ''

@@ -218,7 +218,7 @@ function ModalView({ state, closeWith, contained }) {
         style={{ width: 'var(--kol-modal-prompt-w)', minWidth: 320, maxWidth: contained ? '90%' : '90vw' }}
         footer={(
           <>
-            {state.kind !== 'alert' && <Button tone="ghost" size="sm" onClick={cancel}>{state.cancelLabel ?? 'Cancel'}</Button>}
+            {state.kind !== 'alert' && <Button tone="secondary" size="sm" onClick={cancel}>{state.cancelLabel ?? 'Cancel'}</Button>}
             <Button tone="inverted" size="sm" onClick={submit} data-modal-ok>{state.okLabel ?? 'OK'}</Button>
           </>
         )}

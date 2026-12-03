@@ -4,7 +4,7 @@
 import figma from 'figma'
 
 const instance = figma.selectedInstance
-const variant = instance.getEnum('variant', { "float": "float", "modal": "modal", "page": "page" })
+const variant = instance.getEnum('modal', { "false": "page", "true": "modal" })
 
 export default {
   example: variant === 'float'
