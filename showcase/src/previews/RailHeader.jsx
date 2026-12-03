@@ -9,8 +9,8 @@ export default function RailHeaderPreview({ variant = 'default' }) {
   /* docked (kolbox's header, a plain boolean since plan-2026-11-29-one-set-fold W4 run 1) */
   if (variant === 'docked') return (
     <div className="flex w-60 flex-col">
-      <RailHeader docked title="Flow" subtitle="obstacles" actions={<Button variant="kolbox" iconOnly="x" aria-label="Close" />} />
-      <RailHeader docked size="sm" title="Untitled" actions={<Button variant="kolbox" iconOnly="panel-left" aria-label="Collapse" />} />
+      <RailHeader docked title="Flow" subtitle="obstacles" actions={<Button iconOnly="x" aria-label="Close" />} />
+      <RailHeader docked size="sm" title="Untitled" actions={<Button iconOnly="panel-left" aria-label="Collapse" />} />
     </div>
   )
   return (

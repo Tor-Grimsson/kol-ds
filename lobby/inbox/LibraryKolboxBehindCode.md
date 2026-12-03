@@ -87,3 +87,10 @@ Building fxr's transport (`AppFloatNav`, kolbox) in `fxr--kol` from library inst
 - [ ] `shadow/kolbox` is published and importable
 - [ ] kolbox `accent/*` variables equal kol-theme's, both modes
 - [ ] the library published (his click), named in the return
+
+## Added — 2026-12-02, from fxr's variables and text styles (kol-fxr plan 82 W2, W3)
+fxr--kol may keep only what fxr owns; these stay local there until the libraries carry them.
+- `❖ library--kol-ds-ui` has no hardware colours. kol-hardware draws them as `--kol-ctl-*`: `hw-cap` ab-black 90 %, `hw-well` ab-black 95 %, `hw-shade` ab-black 40 %, `hw-cap-edge` ab-white 16 %, `hw-on-cap` ab-white 72 %, `hw-case` #141414, `cable` #f59e0b, `led-red` #e74c3c, `led-green` #2ecc71, `led-yellow` #f1c40f, `led-blue` #3b82f6, `signal-input` #4ade80, `cv-attenuate` #497da2 (and `hw-rail`, a gradient Figma cannot carry as a variable). Only `ab-white` is in the library (`color/ab-white`).
+- `❖ library--util` (l0tvnukIzRz2TzVCfmJhav) has `doc/annotation` #9437FF and `doc/section` white 10 %, but its doc collection is hidden from publishing, so no file can link them and fxr--kol keeps a copy.
+- Unstyled text in library masters: the KOL `Avatar`'s label, and util's `Cover` text.
+- [ ] each of the above published, or ruled out with its reason

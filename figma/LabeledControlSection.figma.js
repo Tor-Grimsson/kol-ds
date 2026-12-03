@@ -5,7 +5,7 @@ import figma from 'figma'
 // head (label slot · end slot) over the items slot; variant default · float · settings (plan-2026-11-12-float-rails-figma W10.2, W13.1).
 // gap / rowGap are spacing overrides on the instance, not properties.
 const instance = figma.selectedInstance
-const variant = instance.getEnum('variant', { "default": "", "float": ' variant="float"', "settings": ' variant="settings"' })
+const variant = instance.getEnum('settings', { "false": "", "true": ' variant="settings"' })
 const divided = instance.getEnum('divided', { "false": false, "true": true })
 const label = instance.getSlot('label')
 const end = instance.getSlot('end')

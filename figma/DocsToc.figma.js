@@ -3,7 +3,7 @@
 // component=DocsToc
 import figma from 'figma'
 const instance = figma.selectedInstance
-const variant = instance.getEnum('variant', { "list": "list", "rail": "rail", "float": "float" })
+const variant = instance.getEnum('rail', { "false": "list", "true": "rail" })
 export default {
   example: variant === 'list' ? figma.code`<DocsToc toc={toc} />` : figma.code`<DocsToc variant="${variant}" toc={toc} />`,
   imports: ["import { DocsToc } from \"@kolkrabbi/kol-component\""],

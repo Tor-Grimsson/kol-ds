@@ -4,10 +4,10 @@
 import figma from 'figma'
 
 const instance = figma.selectedInstance
-const role = instance.getEnum('nav', { "false": "default", "true": "nav" })
+const role = instance.getEnum('variant', { "secondary": "secondary", "nav": "nav", "primary": "primary" })
 const size = instance.getEnum('size', { "sm": "sm", "md": "md", "lg": "lg" })
 const shape = instance.getEnum('round', { "false": "square", "true": "round" })
-const xv = role === 'nav' ? ' variant="nav"' : ''
+const xv = role === 'secondary' ? '' : ` variant="${role}"`
 const xs = size === 'md' ? '' : ` size="${size}"`
 const xr = shape === 'round' ? ' radius="full"' : ''
 

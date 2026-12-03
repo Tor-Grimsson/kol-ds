@@ -31,7 +31,7 @@ lobby standard). Spec: `~/.dotfiles/docs/operations/systems/lobby/`.
 **Bar for 🟢 closed in this repo:** a shipped version / changeset cited in the
 resolution. `read` and `addressed` are never `closed`.
 
-## Queue — 114 entries
+## Queue — 115 entries
 The queue holds LIVE TASKS ONLY (user ruling 2026-07-30). Exception below:
 `ListGridCards` sits here as an **open collection** by the user's call — it
 accrues entries and never closes.
@@ -40,6 +40,8 @@ accrues entries and never closes.
 |---|---|---|---|---|
 | 🟢 | [FigmaFileSetupFxrKol](done/FigmaFileSetupFxrKol.md) | **kol-fxr** — the Figma file table has no row for `fxr--kol` | 2026-11-29 | `filed` |
 | 🔵 | [LibraryKolboxBehindCode](inbox/LibraryKolboxBehindCode.md) | **kol-fxr** — the library's kolbox Input leading slot, IconLoader 8 and 22, `shadow/kolbox` unpublished, kolbox `accent` variables still yellow | 2026-11-29 | `filed` |
+| 🔵 | [LibraryWebsiteMetricsBehindCode](inbox/LibraryWebsiteMetricsBehindCode.md) | **kol-website** — Figma only: library masters behind the code for the website and metrics files (WebsiteLayout padding + overlay slot, ContentCollection children slot, SectionCards/SectionHero/SectionText/ContentFilters/Dropdown; Heatmap, CalendarHeatmap, CalendarScale, Card slots, RankedListRow, Table compact, sm tab chips; five icons) | 2026-12-02 | `filed` |
+| 🟢 | [ConfirmCancelHasNoGround](done/ConfirmCancelHasNoGround.md) | **kol-fxr** — the confirm footer's cancel is a ghost, so "New file" has no button ground | 2026-12-02 | `filed` |
 | 🟢 | [TooltipUnderOpenLayer](done/TooltipUnderOpenLayer.md) | **kol-fxr** — a tooltip opens beside a menu that is already open; `TooltipOn` reads the layer stack, triggers with `aria-expanded` show none | 2026-11-29 | `filed` |
 | 🟢 | [KolboxPromptFieldText](done/KolboxPromptFieldText.md) | **kol-fxr** — the kolbox prompt's field sets its words in mono; pass `text` on the prompt's `Input` (`molecules/Modal.jsx`) | 2026-11-29 | `filed` |
 | 🟢 | [FolderSolidIcon](done/FolderSolidIcon.md) | **kol-fxr** — kol-icons has no solid folder; `folder-solid` beside `folder`, for a coloured folder | 2026-11-29 | `filed` |
@@ -578,6 +580,8 @@ outstanding. Returned receipts with `Remainder here: none` graduate to
 |---|---|
 | 2026-11-29 | 🔵 FigmaFileSetupFxrKol filed from kol-fxr (a row for fxr--kol) |
 | 2026-11-29 | 🔵 LibraryKolboxBehindCode filed from kol-fxr (library kolbox masters behind the code) |
+| 2026-12-02 | 🔵 ConfirmCancelHasNoGround filed from kol-fxr (the confirm's cancel button has no ground) |
+| 2026-12-02 | 🔵 LibraryKolboxBehindCode added to from kol-fxr (hardware colours, util's unpublished doc colours, unstyled Avatar and Cover text) |
 | 2026-11-29 | 🔵 TooltipUnderOpenLayer filed from kol-fxr (tips over open menus) |
 | 2026-11-29 | 🔵 KolboxPromptFieldText and FolderSolidIcon filed from kol-fxr (the prompt's field in mono; no solid folder) |
 | 2026-11-29 | 🟢 FigmaDocFrameRule closed (doc frame rule in the kol-figma skill and audit, util doc parts on variables, one frame rebuilt; section sweep left out on his word) |
@@ -1448,3 +1452,5 @@ Verified from the published tarball, not the version doc: npm was serving 200 on
 | 2026-11-29 | **`KolboxPromptFieldText` closed** → **kol-component@0.390.0**. useModal().prompt and the form prompt pass text on their Input, so in the kolbox theme the placeholder and typed value are Inter 11 / 16; a value field at sm elsewhere stays mono. Needs kol-theme 0.236.0. |
 | 2026-11-29 | **`TooltipUnderOpenLayer` closed** → **kol-component@0.392.0**. A tooltip does not open, and closes if open, while a layer opened after its trigger's own layer is open (Menu, Dropdown list, PopoverPanel, ModalDialog), or when its trigger has aria-expanded=true. A trigger inside the open layer still shows its tip. Note: a persistent window also silences tooltips outside it while it is open; useModal prompts, FullscreenOverlay and Rail do not register. Needs kol-theme 0.238.0. |
 | 2026-11-29 | **`FigmaFileSetupFxrKol` closed** → **docs**. fxr--kol (uaSKxmR49yOgWg9c3fTwpi) has its row in docs/operations/10-figma/01-file-setup.md, the count is fifteen, and editor--kol-ds-ui's row points to it. |
+| 2026-12-02 | **`ConfirmCancelHasNoGround` closed** → **0.395.0**. Confirm/prompt/form cancel now tone=secondary (Modal.jsx:221) — a grounded second action in every theme; kol-component 0.395.0 live. |
+| 2026-12-02 | 🔵 LibraryWebsiteMetricsBehindCode filed from kol-website (website + metrics Figma files, plan W2.3) |

@@ -4,7 +4,7 @@
 import figma from 'figma'
 
 const instance = figma.selectedInstance
-const variant = instance.getEnum('variant', { "primary": "primary", "inverse": "inverse", "float": "float" })
+const variant = instance.getEnum('inverse', { "false": "primary", "true": "inverse" })
 const size = instance.getEnum('size', { "sm": "sm", "md": "md", "lg": "lg" })
 const label = instance.getString('label')
 

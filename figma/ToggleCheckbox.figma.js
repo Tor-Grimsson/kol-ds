@@ -5,7 +5,7 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 // variant default · media × checked (2026-11-07)
-const variant = instance.getEnum('variant', { "default": "default", "media": "media", "float": "float", "kolbox": "kolbox" })
+const variant = instance.getEnum('media', { "false": "default", "true": "media" })
 const checked = instance.getEnum('checked', { "true": "true", "false": "false" })
 const xv = variant === 'media' || variant === 'kolbox' ? ` variant="${variant}"` : ''
 export default {

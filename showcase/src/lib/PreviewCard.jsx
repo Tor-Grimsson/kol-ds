@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { CodeBlock, MultiSelect, TabChips } from '@kolkrabbi/kol-component'
+import { useTheme } from '@kolkrabbi/kol-framework'
 import PreviewStage from './PreviewStage.jsx'
 
 /**
@@ -59,6 +60,10 @@ const GROUNDS = { sunken: 'bg-surface-sunken', primary: 'bg-surface-primary', se
 /* the closed dropdown shows only its value, and Tone also lists Sunken: name each one as a background */
 const GROUND_LABELS = { sunken: 'Sunken bg', primary: 'Primary bg', secondary: 'Secondary bg' }
 const GROUND_KEY = 'kol-showcase-preview-ground'
+/* THE THEME (plan-2026-12-02-after-the-fold 1.2): the preview alone in a theme, never the page. It replaces the old
+ * kolbox variant tabs. A theme's colours resolve only where `data-theme` sits too (kol-color.css), so the canvas carries
+ * the page's light or dark beside it. */
+const THEMES = ['default', 'kolbox']
 const readGround = () => { try { const v = localStorage.getItem(GROUND_KEY); return GROUNDS[v] ? v : 'sunken' } catch { return 'sunken' } }
 
 export default function PreviewCard({
@@ -105,6 +110,8 @@ export default function PreviewCard({
   /* align (plan-2026-10-31-menu-engine W3.1): a floating menu's panel edge — start or end of its trigger */
   const aligns = entry?.aligns ?? null
   const [align, setAlign] = useState(aligns?.[0] ?? null)
+  const [themeVariant, setThemeVariant] = useState('default')
+  const { theme } = useTheme()
   const states = entry?.states ?? null
   const [state, setState] = useState(states?.[0] ?? null)
   /* the axes that have more than one value, in toolbar order — what the MultiSelect picker shows */
@@ -114,6 +121,7 @@ export default function PreviewCard({
     { id: 'size', label: 'Size', options: sizes && byRamp(sizes), value: size, set: setSize },
     { id: 'align', label: 'Align', options: aligns, value: align, set: setAlign },
     { id: 'state', label: 'State', options: states, value: state, set: setState },
+    { id: 'theme', label: 'Theme', options: !renderTab && !renderBody && !entry?.frame ? THEMES : null, value: themeVariant, set: setThemeVariant },
     /* the background rides only the plain canvas — a block's iframe or a custom body paints its own */
     { id: 'ground', label: 'Background', options: !renderTab && !renderBody && !entry?.frame ? Object.keys(GROUNDS) : null, labels: GROUND_LABELS, value: ground, set: setGround },
   ].filter((a) => a.options?.length > 1)
@@ -160,7 +168,7 @@ export default function PreviewCard({
         )
       ) : (
         tab === 'preview' && (
-          <div className={`flex ${minH} items-center justify-center ${GROUNDS[ground]} p-10`}>
+          <div className={`flex ${minH} items-center justify-center ${GROUNDS[ground]} p-10`} {...(themeVariant === 'default' ? {} : { 'data-theme-variant': themeVariant, 'data-theme': theme })}>
             {entry?.Component ? (
               <PreviewStage entry={entry} variant={variant} tone={tone} size={size} align={align} state={state} />
             ) : children || (

@@ -9,7 +9,7 @@ const instance = figma.selectedInstance
 const variant = instance.getEnum('variant', { "default": "default", "property": "property", "float": "float", "outline": "outline", "filled": "filled" })
 const size = instance.getEnum('size', { "xs": "xs", "sm": "sm", "md": "md" })
 const sz = size === 'md' ? '' : ` size="${size}"`
-const dis = instance.getEnum('state', { "rest": "", "focus": "", "disabled": " disabled" })
+const dis = instance.getEnum('disabled', { "false": "", "true": " disabled" })
 // W9 2026-11-12: the frame is the field; `leading` and `trailing` are SLOTS (icon or prefix · suffix, clear, unit)
 const leading = instance.getSlot('leading')
 const trailing = instance.getSlot('trailing')

@@ -6,7 +6,7 @@ import figma from 'figma'
 // kind = the useModal() call (prompt · confirm · alert · form); variant = the ModalShell look; options = confirm's toggle rows
 const instance = figma.selectedInstance
 const kind = instance.getEnum('kind', { "prompt": "prompt", "confirm": "confirm", "alert": "alert", "form": "form" })
-const variant = instance.getEnum('variant', { "bordered": "bordered", "lift": "lift", "float": "float" })
+const variant = instance.getEnum('lift', { "false": "bordered", "true": "lift" })
 const options = instance.getEnum('options', { "false": false, "true": true })
 const look = variant === 'bordered' ? '' : variant === 'lift' ? "variant: 'lift'" : "variant: 'float', header: 'Upload', icon: 'upload'"
 const o = (rest) => [look, rest].filter(Boolean).join(', ')

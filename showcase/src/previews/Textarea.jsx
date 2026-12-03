@@ -3,12 +3,10 @@ import { Textarea } from '@kolkrabbi/kol-component'
 export const stage = 'md'
 
 /* ONE instance; variant and size ride the toolbar pickers (2026-09-30). */
-export const variants = ['filled', 'outline', 'kolbox']
+export const variants = ['filled', 'outline']
 export const sizes = ['sm', 'md', 'lg', 'xs']
 
 export default function TextareaPreview({ variant = 'filled', size = 'sm' }) {
-  /* kolbox (W31.2): the bordered mono field, two rows */
-  if (variant === 'kolbox') return <div className="flex w-52"><Textarea variant="kolbox" rows={2} aria-label="Text" placeholder="Text" /></div>
   return <Textarea variant={variant} size={size} placeholder={variant} />
 }
 

@@ -1,25 +1,12 @@
 import { useState } from 'react'
 import { LabeledControl, ToggleSwitch } from '@kolkrabbi/kol-component'
 
-export const variants = ['bare', 'primary', 'outline', 'kolbox', 'folio']
+export const variants = ['bare', 'primary', 'outline']
 export const sizes = ['md', 'xs', 'sm', 'lg']
 
 export default function ToggleSwitchPreview({ variant = 'bare', size = 'md' }) {
   const [on, setOn] = useState(true)
   const [off, setOff] = useState(false)
-  /* kolbox (W31.2): one size, no label of its own; a kolbox LabeledControl gives the words */
-  if (variant === 'kolbox') {
-    return (
-      <div className="flex w-52 flex-col">
-        <LabeledControl variant="kolbox" horizontal label="On"><ToggleSwitch variant="kolbox" checked={on} onChange={setOn} aria-label="On" /></LabeledControl>
-        <LabeledControl variant="kolbox" horizontal label="Off"><ToggleSwitch variant="kolbox" checked={off} onChange={setOff} aria-label="Off" /></LabeledControl>
-      </div>
-    )
-  }
-  /* folio: accepted, the bare switch; folio wears the kolbox theme (W2 run 2) */
-  if (variant === 'folio') {
-    return <div className="flex flex-wrap items-center gap-6"><ToggleSwitch variant="folio" checked={on} onChange={setOn} aria-label="On" /><ToggleSwitch variant="folio" checked={off} onChange={setOff} aria-label="Off" /></div>
-  }
   return (
     <>
       {/* the switch is bare; its words are a LabeledControl (`label` deprecated 2026-11-12) */}

@@ -2,7 +2,7 @@ import { FileTable } from '@kolkrabbi/kol-component'
 
 export const stage = 'full'
 
-/* kolbox's FileList (Table's `variant="kolbox"` file list until plan-2026-11-29-one-set-fold W5): the head and one row per file */
+/* kolbox's FileList (Table's kolbox file list until plan-2026-11-29-one-set-fold W5): the head and one row per file */
 export const variants = ['default']
 
 export default function FileTablePreview() {
