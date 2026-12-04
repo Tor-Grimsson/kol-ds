@@ -76,7 +76,7 @@ function allowed(file) {
 
 function walk(dir, out = []) {
   for (const e of readdirSync(dir)) {
-    if (e === 'node_modules' || e === 'dist' || e === '_tmp' || e.startsWith('.')) continue
+    if (e === 'node_modules' || e === 'dist' || e === '_tmp' || e === '_local' || e.startsWith('.')) continue
     const p = join(dir, e)
     if (statSync(p).isDirectory()) walk(p, out)
     else if (e.endsWith('.jsx')) out.push(p)

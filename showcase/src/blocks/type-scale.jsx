@@ -39,7 +39,7 @@ export default function TypeScale() {
       <SpecimenSpec
         label="Display 01"
         meta={[
-          ['Family', 'Right Grotesk'],
+          ['Family', 'Special Gothic'],
           ['Weight', '700'],
           ['Size', '64px'],
           ['Line height', '68px'],
@@ -54,7 +54,7 @@ export default function TypeScale() {
       <SpecimenSpec
         label="Body"
         meta={[
-          ['Family', 'Right Grotesk'],
+          ['Family', 'Special Gothic'],
           ['Weight', '400'],
           ['Size', '18px'],
           ['Line height', '28px'],

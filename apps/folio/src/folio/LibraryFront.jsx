@@ -9,7 +9,7 @@ import { VOLUMES } from './shelf'
 import { Jacket } from './parts'
 
 /* his three shelf drawings (Figma 255:15806) — one a visit */
-const SHELF_IMAGES = ['/library/shelf-1.webp', '/library/shelf-2.webp', '/library/shelf-3.webp']
+const SHELF_IMAGES = ['/samples/shelves/shelf-1.webp', '/samples/shelves/shelf-2.webp', '/samples/shelves/shelf-3.webp']
 const FRAUNCES = { fontFamily: "'Fraunces', serif", fontVariationSettings: '"SOFT" 0, "WONK" 1' }
 
 /* featured: the books he pins (`featured: true` in overrides.json), then the most recently dated */

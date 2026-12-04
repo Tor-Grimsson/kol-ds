@@ -1,6 +1,6 @@
 {
   "name": "@kolkrabbi/kol-framework",
-  "version": "0.74.1",
+  "version": "0.75.0",
   "description": "Site shell and page layout",
   "license": "MIT",
   "type": "module",

@@ -17,15 +17,27 @@
  * @param {'xs'|'sm'|'md'|'lg'} size   the control ramp step
  * @param {string}    type     a type class instead of the ramp's (file lists: `kol-item-name`)
  * @param {string}    icon     kol-icons name, drawn in oq (icons-use-oq law)
- * @param {ReactNode} leading  anything else in the icon column (a check, a thumb) — wins over icon
+ * @param {ReactNode} leading  anything else in the icon column (a check, a thumb) — wins over icon; hidden from a screen
+ *                             reader unless `leadingLabelled`
+ * @param {boolean}   leadingLabelled `leading` holds a control or a named mark (a ToggleCheckbox, a layer's named mark): it
+ *                             stays in the accessibility tree (OptionRowLeadingReachable, kol-fxr 2026-12-03)
+ * @param {number}    height   a row off the ramp, its whole height in px, border inside it, no vertical padding: 28 (the
+ *                             type lab's layer rows), 56 (the media picker's phone list, a 40 picture as `leading`), 24
+ *                             with a 24 control as `leading` (OptionRowFitsControl24, kol-fxr 2026-12-03); wins over `size`'s height
  * @param {ReactNode} label
  * @param {ReactNode} hint     secondary text — beside the label, right-aligned on its baseline
+ * @param {ReactNode} description a second line under the label, muted, truncating (kol-fxr's file rows, 2026-12-03)
  * @param {ReactNode} trailing right-aligned (a shortcut, a count, a menu button)
  * @param {string}    as       element to render (`div` · `button` · `li`)
  * @param {boolean}   hover    false = hover paints nothing (the media browser's ruling, 2026-09-02)
  * @param {boolean}   muted    a row that is there but not the point (fg-48)
  * @param {boolean}   disabled a row that is there but cannot be picked: the disabled opacity, no
  *                             hover, not-allowed — the caller keeps it out of its keyboard order
+ *
+ * ITS LOOK A THEME MAY SET (OptionRowKolboxSelectedAndDescription, kol-fxr 2026-12-03): `--kol-option-row-*` (kol-theme
+ * kol-components-molecules.css), each read before the value the row always drew: xs height, side padding, the type (the
+ * row's own rule, `.kol-option-row-type`, when no `type` is passed), the ink, muted ink, hover, active and selected fills.
+ * kolbox: 24, 8 in, the UI text, the field on hover and active, selected the accent tint with the accent ink.
  *
  * `ROW_HEIGHT` / `ROW_TYPE` / `ROW_FILL` are exported for a row that cannot take this anatomy (the
  * media rows view's table row: twisty, drag hit, columns) — it still sits on the same ramp and fills.
@@ -36,20 +48,20 @@ import { glyphSize } from '../hooks/glyphLadders.js'
 /* the box: min-height on the ramp, and a pad that lands one line of the step's type exactly on it —
  * xs 2+1+16+1+2 = 22 · sm 4+1+16+1+4 = 26 · md 6+1+18+1+6 = 32 · lg 10+1+18+1+10 = 40 */
 export const ROW_HEIGHT = {
-  xs: 'min-h-[var(--kol-ctl-xs)] py-0.5',
+  xs: 'min-h-[var(--kol-option-row-h-xs,var(--kol-ctl-xs))] py-0.5',
   sm: 'min-h-[var(--kol-ctl-sm)] py-1',
   md: 'min-h-[var(--kol-ctl-md)] py-1.5',
   lg: 'min-h-[var(--kol-ctl-lg)] py-2.5',
 }
 export const ROW_TYPE = { xs: 'kol-mono-12', sm: 'kol-mono-12', md: 'kol-mono-14', lg: 'kol-mono-14' }
 
-const TONE = 'bg-[var(--kol-tone-bg,var(--kol-surface-secondary))]'
+const TONE = 'bg-[var(--kol-option-row-hover-bg,var(--kol-tone-bg,var(--kol-surface-secondary)))]'
 /* SELECTED IS THE TONE'S PRESSED STATE (user 2026-09-30: *"use white as focused item like grid
  * already does"*) — `--kol-tone-pressed-*`, the fill a pressed button takes; outside a tone, the
  * same surface-on-primary / surface-primary pair the grid's picked name paints. */
 export const ROW_FILL = {
-  selected: 'bg-[var(--kol-tone-pressed-bg,var(--kol-surface-on-primary))] text-[var(--kol-tone-pressed-fg,var(--kol-surface-primary))]',
-  active: `${TONE} text-fg`,
+  selected: 'bg-[var(--kol-option-row-selected-bg,var(--kol-tone-pressed-bg,var(--kol-surface-on-primary)))] text-[var(--kol-option-row-selected-fg,var(--kol-tone-pressed-fg,var(--kol-surface-primary)))]',
+  active: 'bg-[var(--kol-option-row-active-bg,var(--kol-tone-bg,var(--kol-surface-secondary)))] text-fg',
   trail: 'bg-oq-08 text-fg',
 }
 
@@ -65,8 +77,11 @@ export default function OptionRow({
   disabled = false,
   icon,
   leading,
+  leadingLabelled = false,
+  height,
   label,
   hint,
+  description,
   trailing,
   className = '',
   children,
@@ -74,19 +89,25 @@ export default function OptionRow({
 }) {
   const state = disabled ? 'text-fg-80 opacity-[var(--kol-opacity-disabled)]'
     : selected ? ROW_FILL.selected : active ? ROW_FILL.active : trail ? ROW_FILL.trail
-    : `${muted ? 'text-fg-48' : 'text-fg-80'}${hover ? ` hover:${TONE}` : ''}`
+    : `${muted ? 'text-[var(--kol-option-row-muted,var(--kol-fg-48))]' : 'text-[var(--kol-option-row-ink,var(--kol-fg-80))]'}${hover ? ` hover:${TONE}` : ''}`
   const lead = leading ?? (icon && <IconLoader name={icon} size={glyphSize(size)} />)
   return (
     <Tag
-      className={`flex items-center gap-2 px-4 border border-transparent ${ROW_HEIGHT[size] ?? ROW_HEIGHT.md} rounded-[var(--kol-radius-4)] ${disabled ? 'cursor-not-allowed' : 'cursor-pointer'} text-left ${type ?? ROW_TYPE[size] ?? ROW_TYPE.md} transition-colors ${state} ${className}`.trim()}
+      className={`kol-option-row flex items-center gap-2 px-[var(--kol-option-row-px,16px)] border border-transparent ${height ? '' : ROW_HEIGHT[size] ?? ROW_HEIGHT.md} rounded-[var(--kol-radius-4)] ${disabled ? 'cursor-not-allowed' : 'cursor-pointer'} text-left ${type ?? `kol-option-row-type${size === 'md' || size === 'lg' ? ' kol-option-row-type--14' : ''}`} transition-colors ${state} ${className}`.trim()}
       {...rest}
+      style={height ? { height, ...rest.style } : rest.style}
     >
       {/* the glyph takes the row's ink when selected — a grey mark on a white fill reads as a hole */}
-      {lead && <span aria-hidden="true" className={`flex shrink-0${selected ? '' : ' text-oq-48'}`}>{lead}</span>}
+      {lead && <span aria-hidden={leadingLabelled ? undefined : 'true'} className={`flex shrink-0${selected ? '' : ' text-oq-48'}`}>{lead}</span>}
       {/* ONE LINE (user 2026-09-30): the hint sits beside the label on its baseline, right-aligned,
        * so the names read as one column and a long name never pushes the path around */}
       <span className="flex flex-1 items-baseline gap-3 min-w-0">
-        <span className="truncate">{label ?? children}</span>
+        {description != null ? (
+          <span className="flex min-w-0 flex-col">
+            <span className="truncate">{label ?? children}</span>
+            <span className={`truncate${selected ? ' opacity-60' : ' text-[var(--kol-option-row-muted,var(--kol-fg-48))]'}`}>{description}</span>
+          </span>
+        ) : <span className="truncate">{label ?? children}</span>}
         {hint && <span className={`kol-mono-12 ml-auto truncate${selected ? ' opacity-60' : ' text-fg-48'}`}>{hint}</span>}
       </span>
       {trailing && <span className="flex shrink-0 items-center">{trailing}</span>}

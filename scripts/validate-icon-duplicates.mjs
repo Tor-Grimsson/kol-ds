@@ -123,7 +123,7 @@ const line = (p) => `  ${p.a} = ${p.b} ${p.label} (${(p.score * 100).toFixed(1)}
 if (process.argv.includes('--all')) { console.log(`icon-duplicates: ${pairs.length} pair(s) in the set`); pairs.forEach((p) => console.log(line(p))) }
 const cleared = [...base, ...Object.keys(allowed)].filter((k) => !pairs.some((p) => key(p) === k))
 if (cleared.length) console.log(`icon-duplicates: ${cleared.length} baseline pair(s) gone, take them off the baseline: ${cleared.join(', ')}`)
-for (const p of fresh) errors.push(`${line(p).trim()}: two drawings of one drawing. If they are one idea, keep the better drawing and add the other name to packages/icons/src/aliases.json (its file moved to _tmp/); if one is the other's base with another setting (turned, flipped, a badge), add the pair to "allowed" in scripts/icon-duplicates-baseline.json with its reason`)
+for (const p of fresh) errors.push(`${line(p).trim()}: two drawings of one drawing. If they are one idea, keep the better drawing and add the other name to packages/icons/src/aliases.json (its file moved to _local/retired/); if one is the other's base with another setting (turned, flipped, a badge), add the pair to "allowed" in scripts/icon-duplicates-baseline.json with its reason`)
 if (errors.length) {
   console.error(`icon-duplicates: ${errors.length} violation(s)\n`)
   for (const e of errors) console.error('  ' + e)

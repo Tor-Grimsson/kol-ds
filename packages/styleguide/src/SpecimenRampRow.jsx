@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useMeasuredType } from './SpecimenLive.jsx'
-import { fontStack, rampType } from './specimenRamp.js'
+import { fontStack, fontClass, rampType } from './specimenRamp.js'
 
 /* the columns the ramp's heads and rows share: step 160, sample, size, line height, tracking 128 each */
 export const RAMP_COLUMNS = 'grid grid-cols-[160px_minmax(0,1fr)_128px_128px_128px] items-center'
@@ -34,21 +34,23 @@ export default function SpecimenRampRow({
 }) {
   const ref = useRef(null)
   const m = useMeasuredType(ref, `${step}${font?.family}`)
+  /* a set given as classes (`font.stepClass`) carries the step's family, size and line height itself */
+  const stepCls = font?.stepClass ? `${font.stepClass}${step}` : ''
   const type = {
-    ...rampType(step),
-    fontFamily: fontStack(font),
+    ...(stepCls ? {} : rampType(step)),
+    fontFamily: stepCls ? undefined : fontStack(font),
     letterSpacing: font?.tracking?.[step] != null ? `${font.tracking[step]}em` : undefined,
   }
   const pct = m ? `${((m.raw.letterSpacing / m.raw.size) * 100).toFixed(1)}%` : ''
-  const data = 'm-0 text-[16px] leading-5 font-medium text-auto'
+  const data = `m-0 text-[16px] leading-5 font-medium text-auto ${fontClass(font)}`
 
   return (
     /* the row is exactly the step's line height (the master's fixed height), so it meets its SpecimenWeightsRow */
     <div className={`${RAMP_COLUMNS} grid-rows-[minmax(0,1fr)]`} style={{ height: `var(--kol-ramp-line-height-${step})` }}>
-      <p className="m-0 font-normal text-auto" style={type}>{label ?? step.toUpperCase()}</p>
+      <p className={`m-0 font-normal text-auto ${stepCls}`} style={type}>{label ?? step.toUpperCase()}</p>
       <p
         ref={ref}
-        className={`m-0 truncate font-normal text-auto ${upper ? 'uppercase' : ''} ${italic ? 'italic' : ''} ${underline ? 'underline' : ''}`}
+        className={`m-0 truncate font-normal text-auto ${stepCls} ${upper ? 'uppercase' : ''} ${italic ? 'italic' : ''} ${underline ? 'underline' : ''}`}
         style={type}
       >
         {sample}

@@ -27,7 +27,7 @@ related:
 
 Driven 2026-11-19 and 20 in installed Chrome (Playwright, headless, 1440 by 900, dark), `pnpm editor` with the kolbox style.
 Plan phase T2.1 of `plan-2026-11-19-kolbox-whats-left`; T3 to T6 there are rewritten from it.
-2026-11-20 later: the crawl script was updated for the new shell (RailSwitcher, no top rail; runs for Chrome, Firefox, light, touch and phone) in `_tmp/2026-11-20-w13/crawl.mjs`, with partial results beside it; the tables below are still the morning's.
+2026-11-20 later: the crawl script was updated for the new shell (RailSwitcher, no top rail; runs for Chrome, Firefox, light, touch and phone) in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/010-w-rounds/w13/crawl.mjs`, with partial results beside it; the tables below are still the morning's.
 
 ## Counts
 
@@ -289,7 +289,7 @@ then Figma's own editor, read in Chrome on 2026-11-19 in his kolbox file (look o
 Layers and Pages right-click menus, the main and file menus, a field's first click, a tool's and an icon's tooltip)
 and his file browser. A menu row's expectation is its own label, as Figma's same row.
 
-Scripts and shots: `_tmp/2026-11-19-audit/` (`crawl.mjs`, `fx.mjs`, `beh.mjs`, `tips.mjs`, `keys.mjs`, the raw rows
+Scripts and shots: `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/098-audit/` (`crawl.mjs`, `fx.mjs`, `beh.mjs`, `tips.mjs`, `keys.mjs`, the raw rows
 as `rows-*.jsonl`).
 
 ## Every control, by screen

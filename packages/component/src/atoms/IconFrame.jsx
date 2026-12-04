@@ -61,7 +61,13 @@ import { toneClass } from '../utilities/tone.js'
  *
  * @param {string} name       icon name (kol-icons)
  * @param {string} variant    primary|secondary|accent|outline|ghost|nav|grey|danger — unset inherits the nearest `kol-tone-*` wrapper's tone, else secondary
- * @param {string} size       xs|sm|md|lg — square + glyph together (xs = 20px square, 12 glyph; the panel rung, 2026-09-01)
+ * @param {string} size       3xs|xs|sm|md|lg — square + glyph together (xs = 20px square, 12 glyph; the panel rung, 2026-09-01).
+ *                            `3xs` (IconFramePaletteColorAnd16, kol-fxr 2026-12-03): the mark rung, 16 square at radius 2,
+ *                            12 glyph, off the control ladder (Figma's file-kind tile)
+ * @param {string} color      a palette fill, as Tag's keys plus `neutral` (a slate): blue|teal|green|yellow|red|orange|
+ *                            purple|neutral. Fills the frame with `--kol-palette-<key>` and draws the glyph in the ink that
+ *                            reads on it (`--kol-palette-<key>-ink`, else `--kol-palette-ink`: white, the dark ink on the
+ *                            light fills); wins over `variant` and `tone` (kol-fxr's colour tile per file kind)
  * @param {string} radius     sm (default, the system's 4px) | full (9999px).
  *                            Two values, nothing between: a round frame is its
  *                            own chrome idiom (edge-straddling controls, avatars),
@@ -74,7 +80,8 @@ import { toneClass } from '../utilities/tone.js'
  */
 // The solo-glyph ladder, from its one source. This was a local transcription
 // until component 0.20.0 — see hooks/glyphLadders.js for why that mattered.
-const GLYPH = SOLO
+const GLYPH = { '3xs': 12, ...SOLO }
+const PALETTE = new Set(['blue', 'teal', 'green', 'yellow', 'red', 'orange', 'purple', 'neutral'])
 
 export default function IconFrame({
   name,
@@ -87,6 +94,8 @@ export default function IconFrame({
   tone = 'default',
   className = '',
   accent,
+  color,
+  style,
   ...rest
 }) {
   if (accent === 'secondary') rest['data-accent'] = accent
@@ -95,7 +104,9 @@ export default function IconFrame({
   const resolvedIconSize = iconSize ?? GLYPH[size] ?? GLYPH.md
   /* `tone="sunken"` (ControlToneSunken, 2026-08-28) — the control set's dark well + fg-96 ink, no states, as ever */
   /* no variant → no class: the frame inherits a wrapper's tone, else secondary (2026-09-03) */
-  const cls = `kol-icon-frame${variant ? ` kol-icon-frame-${variant}` : ''} kol-icon-frame-${size}${radiusCls} ${toneClass(tone)} ${className}`.replace(/\s+/g, ' ').trim()
+  const hue = PALETTE.has(color) ? color : null
+  const cls = `kol-icon-frame${variant && !hue ? ` kol-icon-frame-${variant}` : ''}${hue ? ' kol-icon-frame--color' : ''} kol-icon-frame-${size}${radiusCls} ${hue ? '' : toneClass(tone)} ${className}`.replace(/\s+/g, ' ').trim()
+  if (hue || style) rest.style = hue ? { '--kol-icon-frame-fill': `var(--kol-palette-${hue})`, '--kol-icon-frame-ink': `var(--kol-palette-${hue}-ink, var(--kol-palette-ink))`, ...style } : style
   const glyph = <IconLoader name={name} size={resolvedIconSize} />
 
   /* The element follows the affordance, and the CLASS is identical in all three

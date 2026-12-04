@@ -4,7 +4,7 @@ export const meta = {
   title: "IconToggle",
   type: "reference",
   status: "active",
-  updated: "2026-10-15",
+  updated: "2026-12-03",
   tags: [
     "domain/components",
     "domain/components/atoms",
@@ -37,3 +37,7 @@ The interactive twin of `IconFrame`: no ground, no border, no pressed fill. Off 
 on is `oq-96`, hover lifts off to `oq-64`. `tone="danger"` puts the on ink on the error red.
 `iconOn` swaps the glyph with the state. `label` is required — there is no visible text — and
 `title` is the tooltip, default `label`. Square on the size ladder: xs 22 · sm 26 · md 32.
+
+`size="2xs"` is the layer row's toggle, 20 square with a 12 glyph. `tone="accent"` puts the on
+ink on the accent. A theme may set the off inks and the focus line: kolbox draws off in oq-64,
+the ink on hover, and the accent's 1px focus line. Still no ground on hover.

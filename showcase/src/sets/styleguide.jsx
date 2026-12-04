@@ -90,15 +90,15 @@ const SPECTRUM_ANCHORS = [
   { ramp: 'kol-color-teal', stop: 300 },
 ]
 
-/* Right Grotesk — the family @font-face'd by @kol/theme, so it exists in-repo
+/* Special Gothic — the family @font-face'd by @kol/theme, so it exists in-repo
  * (same font the type specimen renders in). */
-const FAMILY = 'Right Grotesk'
+const FAMILY = 'Special Gothic'
 const SPECIMEN = 'Kolkrabbi — a design system with a spine'
 const BODY_TEXT =
   'Body copy at reading size. The style guide gathers every brand-facing primitive on one surface so color, type, layout, and prose can be reviewed against each other rather than in isolation.'
 
-/* Asset tiles — showcase public placeholders (served from /public/kol-images). */
-const TILES = ['/kol-images/tt-01.jpg', '/kol-images/tt-02.jpg', '/kol-images/tt-03.jpg', '/kol-images/tt-04.jpg']
+/* Asset tiles — showcase public placeholders (served from /public/samples/photos). */
+const TILES = ['/samples/photos/tt-01.jpg', '/samples/photos/tt-02.jpg', '/samples/photos/tt-03.jpg', '/samples/photos/tt-04.jpg']
 
 /* ── Applied-brand sample data ──────────────────────────────────────────
  * The @kolkrabbi/kol-styleguide components are asset-agnostic — mark, grid,
@@ -108,7 +108,7 @@ const TILES = ['/kol-images/tt-01.jpg', '/kol-images/tt-02.jpg', '/kol-images/tt
  * x-height keyline align to the wordmark. */
 const WORDMARK = (
   <svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KOL">
-    <text x="60" y="30" textAnchor="middle" fontFamily="'Right Grotesk', sans-serif" fontWeight="700" fontSize="34" letterSpacing="1" fill="currentColor">
+    <text x="60" y="30" textAnchor="middle" fontFamily="'Special Gothic', sans-serif" fontWeight="700" fontSize="34" letterSpacing="1" fill="currentColor">
       KOL
     </text>
   </svg>
@@ -117,7 +117,7 @@ const WORDMARK = (
 const LOGOMARK = (
   <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KOL mark">
     <rect x="1.5" y="1.5" width="37" height="37" rx="4" fill="none" stroke="currentColor" strokeWidth="2.5" />
-    <text x="20" y="28" textAnchor="middle" fontFamily="'Right Grotesk', sans-serif" fontWeight="700" fontSize="22" fill="currentColor">
+    <text x="20" y="28" textAnchor="middle" fontFamily="'Special Gothic', sans-serif" fontWeight="700" fontSize="22" fill="currentColor">
       K
     </text>
   </svg>
@@ -188,8 +188,8 @@ const AssetPreview = ({ children, bg }) => (
 )
 
 const ASSET_ROWS = [
-  { id: 'wordmark-svg', name: 'KOL wordmark', preview: <AssetPreview>{WORDMARK}</AssetPreview>, format: 'SVG', dimensions: '120 × 40', href: '/kol-images/tt-01.jpg', filename: 'kol-wordmark.svg' },
-  { id: 'logomark-svg', name: 'KOL logomark', preview: <AssetPreview bg="#222D3D">{LOGOMARK}</AssetPreview>, format: 'SVG', dimensions: '40 × 40', href: '/kol-images/tt-02.jpg', filename: 'kol-logomark.svg' },
+  { id: 'wordmark-svg', name: 'KOL wordmark', preview: <AssetPreview>{WORDMARK}</AssetPreview>, format: 'SVG', dimensions: '120 × 40', href: '/samples/photos/tt-01.jpg', filename: 'kol-wordmark.svg' },
+  { id: 'logomark-svg', name: 'KOL logomark', preview: <AssetPreview bg="#222D3D">{LOGOMARK}</AssetPreview>, format: 'SVG', dimensions: '40 × 40', href: '/samples/photos/tt-02.jpg', filename: 'kol-logomark.svg' },
   { id: 'wordmark-png', name: 'KOL wordmark', preview: <AssetPreview bg="#FFCF33"><span className="kol-helper-12" style={{ color: '#222D3D' }}>KOL</span></AssetPreview>, format: 'PNG @2x', dimensions: '240 × 80', onDownload: (row) => console.log('download', row.name) },
 ]
 
@@ -256,9 +256,9 @@ export default function StyleguideSet() {
 
         {/* Spec card — numeric metrics beside a live sample */}
         <SpecimenSpec
-          label="Right Grotesk / Regular"
+          label="Special Gothic / Regular"
           meta={[
-            ['Family', 'Right Grotesk'],
+            ['Family', 'Special Gothic'],
             ['Weight', '400 Regular'],
             ['Size', '24px'],
             ['Line height', '32px'],
@@ -296,7 +296,7 @@ export default function StyleguideSet() {
             { num: '5', label: 'Stops each' },
             { num: '1', label: 'Source of truth' },
           ]}
-          media={<img src="/kol-images/tt-05.jpg" alt="" className="h-full w-full object-cover" />}
+          media={<img src="/samples/photos/tt-05.jpg" alt="" className="h-full w-full object-cover" />}
           caption="Kolkrabbi — brand foundations"
         />
       </Section>
@@ -334,10 +334,10 @@ export default function StyleguideSet() {
       {/* 7 — MOOD */}
       <Section title="Mood">
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-          <MoodTile src="/kol-images/tt-01.jpg" alt="Plate 01" logo={WORDMARK} caption="Logo lockup over image" />
-          <MoodTile src="/kol-images/tt-02.jpg" alt="Plate 02" logo={WORDMARK} caption="Cover crop — centered" />
-          <MoodTile src="/kol-images/tt-03.jpg" alt="Plate 03" caption="Image only — no overlay" />
-          <MoodTile src="/kol-images/tt-04.jpg" alt="Plate 04" logo={WORDMARK} overlay={false} caption="Overlay off" />
+          <MoodTile src="/samples/photos/tt-01.jpg" alt="Plate 01" logo={WORDMARK} caption="Logo lockup over image" />
+          <MoodTile src="/samples/photos/tt-02.jpg" alt="Plate 02" logo={WORDMARK} caption="Cover crop — centered" />
+          <MoodTile src="/samples/photos/tt-03.jpg" alt="Plate 03" caption="Image only — no overlay" />
+          <MoodTile src="/samples/photos/tt-04.jpg" alt="Plate 04" logo={WORDMARK} overlay={false} caption="Overlay off" />
         </div>
       </Section>
 
@@ -345,7 +345,7 @@ export default function StyleguideSet() {
       <Section title="Type blocks">
         <div className="flex flex-col gap-8 text-auto">
           <BlockType text="The quick brown fox" cut="base" weight={700} size={64} lineHeight={1} />
-          <BlockType text="The quick brown fox" cut="Wide" weight={500} size={36} tracking={0.02} lineHeight={1.1} />
+          <BlockType text="The quick brown fox" width={125} weight={500} size={36} tracking={0.02} lineHeight={1.1} />
           <BlockType text="const fox = () => jump()" cut="mono" weight={400} size={18} lineHeight={1.4} />
         </div>
       </Section>

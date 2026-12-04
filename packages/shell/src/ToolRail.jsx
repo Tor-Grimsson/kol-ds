@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, ButtonSplit, KbdKeys, Tooltip, MenuPanel, MenuRow, PopoverPanel, usePopover, floatSurfaceClass } from '@kolkrabbi/kol-component'
+import { Button, ButtonSplit, KbdKeys, Tooltip, MenuPanel, MenuRow, PopoverPanel, usePopover, floatSurfaceClass, ToolRailSlot } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /* taxonomy-ok: molecule — a column of float Buttons, each named by the float Tooltip */
@@ -113,24 +113,7 @@ function ToolMore({ items, surface, chevron = false, label = 'More tools', onPic
  * Under 768 the dock and its end wrap onto a second row. Sizes are Figma's dock as measured 2026-11-20 (W16.3): 48 high,
  * padding 8, a slot 32 square, 8 between a tool's chevron and the next tool. Glyphs are your icons by the set's names at
  * 22 in the full ink (his "bigger icons", R3.4): drawn 14 to 15, Figma's 16 to 17 inside its 24 box.
- * ToolRailSlot is the dock's slot, one look: chrome in kol-theme `.kol-tool-slot`. */
-export function ToolRailSlot({ icon, label, kbd, active = false, lit = false, className = '', ...rest }) {
-  return (
-    <Tooltip label={kbd ? <>{label}<KbdKeys size="sm" keys={kbd} className="ml-2" /></> : label}>
-      <button
-        type="button"
-        aria-label={label}
-        aria-pressed={active || lit}
-        data-dock-cell
-        className={`kol-tool-slot${active ? ' is-active' : lit ? ' is-lit' : ''} inline-flex size-8 shrink-0 items-center justify-center outline-none focus-visible:outline-solid focus-visible:outline-1 ${active || lit ? '' : 'disabled:opacity-40'} ${className}`.trim()}
-        {...rest}
-      >
-        <IconLoader name={icon} size={22} className="kol-icon-hairline shrink-0" />
-      </button>
-    </Tooltip>
-  )
-}
-
+ * ToolRailSlot is the dock's slot (in kol-component since 2026-12-03, imported here). */
 function ToolRailDock({ tools = [], value, onChange, onVariants, variantsOpen, end, children, className = '' }) {
   const rule = (key) => <span key={key} className="kol-tool-rail-rule h-6 w-px shrink-0" />
   return (

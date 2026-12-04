@@ -14,7 +14,7 @@ import { InTooltip, Tooltip } from '../utilities/Popover.jsx'
  *
  * @param {Object} props
  * @param {ReactNode} props.children - Button content
- * @param {'accent'|'danger'|'nav'|'tab'|'tab-filled'|'bare'} props.variant - `bare` is a pressable surface with no button chrome (a tile, a bar row — the caller draws it). The intent; the GROUND is `tone`. `tab` is the tab chip (2026-10-02): quiet text at rest, a soft filled chip while `pressed`. `tab-filled` (2026-10-29) shows its chip at rest (oq-04), brighter on hover (oq-08) and brightest selected (oq-16). `primary · secondary · outline · ghost · grey · control` are deprecated aliases of tones (2026-10-01, on the retirement ledger): pass `tone` — `secondary` is `tone="inverted"`, `control` is `tone="ghost"`, the rest keep their name. Visual variant. UNSET (the default) inherits the tone of the nearest `kol-tone-*` wrapper, else renders primary; the five ground variants are aliases of `tone`. `danger` is the destructive treatment (--ui-error fill); `nav` is the chrome rung — transparent, oq-64 ink, one step brighter than `ghost`; `control` is an alias for `ghost` (legacy call-sites).
+ * @param {'accent'|'danger'|'nav'|'tab'|'tab-filled'|'bare'|'field'} props.variant - `field` (kol-fxr's paint, effect and style rows, 2026-12-03) is a button that looks like a field and opens a popover: left-aligned, fills its cell, the label truncates, an `iconComponent` node is its leading swatch; `pressed` (or `aria-expanded`) draws a 1px accent line inside. `bare` is a pressable surface with no button chrome (a tile, a bar row — the caller draws it). The intent; the GROUND is `tone`. `tab` is the tab chip (2026-10-02): quiet text at rest, a soft filled chip while `pressed`. `tab-filled` (2026-10-29) shows its chip at rest (oq-04), brighter on hover (oq-08) and brightest selected (oq-16). `primary · secondary · outline · ghost · grey · control` are deprecated aliases of tones (2026-10-01, on the retirement ledger): pass `tone` — `secondary` is `tone="inverted"`, `control` is `tone="ghost"`, the rest keep their name. Visual variant. UNSET (the default) inherits the tone of the nearest `kol-tone-*` wrapper, else renders primary; the five ground variants are aliases of `tone`. `danger` is the destructive treatment (--ui-error fill); `nav` is the chrome rung — transparent, oq-64 ink, one step brighter than `ghost`; `control` is an alias for `ghost` (legacy call-sites).
  * @param {'xs'|'sm'|'md'|'lg'} props.size - Button size (default: 'md'); xs is the panel rung (ControlsXsRung, 2026-09-01) — kol-mono-8 in a 22px shell (20 icon-only), opt-in by prop
  * @param {string} props.iconLeft - Icon name to display on the left
  * @param {string} props.iconRight - Icon name to display on the right
@@ -26,6 +26,7 @@ import { InTooltip, Tooltip } from '../utilities/Popover.jsx'
  * @param {boolean} props.animateIcon - Disable default hover states to focus on icon animation
  * @param {boolean} props.quiet - Dimmed at rest, brightens on hover; stays dimmed when disabled. For secondary icon-only chrome.
  * @param {number} props.iconSize - Size of the icon in pixels (default: auto by size — SOLO when iconOnly, ADJACENT otherwise)
+ * @param {boolean} props.narrow - a labelled button 8 in at the sides (`--kol-btn-px-narrow`) instead of its rung's padding: Figma's file browser at lg, 32 tall and 8 in (ButtonIconOnlyOutlineKolbox follow-up, kol-fxr 2026-12-03); folio's lg keeps 12, so both ship.
  * @param {'sm'|'full'} props.radius - sm (default, the system's radius token) | full (a full round). Two values, nothing between — mirrors IconFrame, and a round control is its own chrome idiom (edge-straddling controls, avatars), the only sanctioned exception to the hard radius invariant.
  * @param {number} props.iconGap - Gap between icon and text (default: 8)
  * @param {string} props.href - Link destination (makes it an <a>)
@@ -48,6 +49,7 @@ import { InTooltip, Tooltip } from '../utilities/Popover.jsx'
  * @param {ReactNode} props.glyph - a character after the label (`+`, `⌄`, `→`), `.kol-btn-glyph` (Folio's page actions)
  * @param {boolean} props.keepFocus - a press does not take the focus (`mousedown` is prevented), so an editor's selection stays (Folio's tools)
  * @param {'primary'|'secondary'} [props.accent='primary'] - which of the theme's two accents the part draws (KolboxAccentBlueAndSecondary, 2026-11-28): `secondary` stamps `data-accent="secondary"`, which points every primary accent token at the secondary's on the part and inside it (kol-theme kol-color.css). A theme with no secondary draws its primary.
+ * @param {boolean} [props.muted=false] - `variant="field"`'s off look (a hidden paint): the label in oq-64
  * @param {string} props.kbd - a key cap after the label, inside the button (float-everything W2 row 12, 2026-11-04): `Kbd size="sm"`, a leading ⌘ drawn as the `command` icon.
  */
 const warned = new Set()
@@ -65,6 +67,7 @@ const Button = ({
   iconOnly,
   iconOnlyHover,
   radius = 'sm',
+  narrow = false,
   animateIcon = false,
   quiet = false,
   iconSize,
@@ -83,6 +86,7 @@ const Button = ({
   glyph,
   keepFocus = false,
   accent,
+  muted = false,
   ...props
 }) => {
   if (accent === 'secondary') props['data-accent'] = accent
@@ -101,7 +105,9 @@ const Button = ({
   // glyph in a 28px square at `sm`. `iconSize` still overrides either; unset, the
   // theme may set one size for every rung (`--kol-btn-icon`, kolbox 16).
   const resolvedIconSize = iconSize ?? glyphSize(size, Boolean(iconOnly))
-  const glyphBox = iconSize != null ? iconSize : `var(--kol-btn-icon, ${resolvedIconSize}px)`
+  /* a theme may give the lg icon-only glyph its own size (`--kol-btn-icon-solo-lg`, kolbox 20 in its 32 square) */
+  const themeIcon = iconOnly && size === 'lg' ? `var(--kol-btn-icon-solo-lg, var(--kol-btn-icon, ${resolvedIconSize}px))` : `var(--kol-btn-icon, ${resolvedIconSize}px)`
+  const glyphBox = iconSize != null ? iconSize : themeIcon
 
   // `control` is a legacy alias for `ghost` (kept so web call-sites passing
   // variant="control" keep working post-migration). The theme words are nothing.
@@ -125,7 +131,7 @@ const Button = ({
     warned.add(variant)
     console.warn(`Button: variant="${variant}" is deprecated — use tone="${VARIANT_TONE[variant]}"`)
   }
-  const KNOWN = ['primary', 'secondary', 'accent', 'outline', 'ghost', 'nav', 'tab', 'tab-filled', 'danger', 'grey']
+  const KNOWN = ['primary', 'secondary', 'accent', 'outline', 'ghost', 'nav', 'tab', 'tab-filled', 'danger', 'grey', 'field']
   const known = !resolvedVariant || KNOWN.includes(resolvedVariant)
   if (!known && import.meta.env.DEV) console.warn(`Button: unknown variant "${resolvedVariant}" — rendering the inherited tone (primary)`)
   const variantClass = resolvedVariant && known ? `kol-btn-${resolvedVariant}` : ''
@@ -156,7 +162,9 @@ const Button = ({
    * icon-only button beside a sunken Dropdown is declared, not painted (kol-website hand-wrote the fill
    * AND guessed the ink — the secondary's dark ink vanished on the forced dark fill). Theme rules. */
   const toneCls       = tone === 'danger' ? 'kol-btn-danger' : toneClass(tone)
-  const combinedClass = `kol-btn ${variantClass} ${sizeClass} ${animateClass} ${quietClass} ${pressedClass} ${iconOnlyClass} ${radiusClass} ${toneCls} ${className}`.trim().replace(/\s+/g, ' ')
+  const isField = resolvedVariant === 'field'
+  const mutedClass = isField && muted ? 'kol-btn-muted' : ''
+  const combinedClass = `kol-btn ${variantClass} ${mutedClass} ${sizeClass} ${animateClass} ${quietClass} ${pressedClass} ${iconOnlyClass} ${radiusClass} ${narrow ? 'kol-btn-narrow' : ''} ${toneCls} ${className}`.trim().replace(/\s+/g, ' ')
 
   // Render icon with optional hover state
   const renderIcon = (iconName, iconHoverName) => {
@@ -218,11 +226,13 @@ const Button = ({
     // wrapper spans (with the old -2px optical margins) sat the glyphs on
     // the span's text baseline instead of letting align-items center them
     // against the label.
-    if (iconLeft || iconRight || iconLeftHover || iconRightHover || tail) {
+    /* a field's leading node (a swatch) needs no icon name */
+    const fieldLead = isField && !iconLeft && !iconLeftHover && isValidElement(iconComponent)
+    if (iconLeft || iconRight || iconLeftHover || iconRightHover || tail || fieldLead) {
       return (
-        <span className="flex items-center" style={{ gap: iconGap ?? 'var(--kol-btn-gap, 8px)' }}>
-          {(iconLeft || iconLeftHover) && renderIcon(iconLeft, iconLeftHover)}
-          {children}
+        <span className={isField ? 'flex min-w-0 items-center' : 'flex items-center'} style={{ gap: iconGap ?? 'var(--kol-btn-gap, 8px)' }}>
+          {fieldLead ? <span className="inline-flex shrink-0">{iconComponent}</span> : (iconLeft || iconLeftHover) && renderIcon(iconLeft, iconLeftHover)}
+          {isField ? <span className="min-w-0 truncate">{children}</span> : children}
           {(iconRight || iconRightHover) && renderIcon(iconRight, iconRightHover)}
           {tail}
           {cap}
@@ -231,6 +241,7 @@ const Button = ({
     }
 
     // Text-only button
+    if (isField) return <span className="min-w-0 truncate">{children}</span>
     return cap ? <>{children}{cap}</> : children
   }
 

@@ -1,0 +1,739 @@
+/**
+ * KOL Typography — Right Grotesk, the alias file (retired 2026-12-03, alias period until 2027-01-02).
+ *
+ * kol-theme 0.250.0 replaced Right Grotesk with Special Gothic (plan-2026-12-03-special-gothic-replaces-right-grotesk).
+ * This file restores the old faces and the old token values for a consumer that needs time. Imported by nothing in
+ * kol-theme; a consumer that opts in imports it after kol-theme, in the same layer:
+ *
+ *   @import "@kolkrabbi/kol-theme";
+ *   @import "@kolkrabbi/kol-theme/kol-typography-right-grotesk.css" layer(components);
+ *
+ * The consumer serves the Right Grotesk files at /fonts/right-grotesk/ itself (kol-ds-ui no longer carries them).
+ * PP weight convention: Fine 100, Light 300, Regular 400, Medium 500, Dark 600, Bold 700, Black 900.
+ * Ledger: docs/operations/01-release/04-retirements.md.
+ */
+
+/* ── Right Grotesk ── */
+@font-face {
+  font-family: "Right Grotesk";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-FineItalic.woff2") format("woff2");
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-Fine.woff2") format("woff2");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-LightItalic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-RegularItalic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-MediumItalic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-DarkItalic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-Dark.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-BlackItalic.woff2") format("woff2");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Right Grotesk Compact ── */
+@font-face {
+  font-family: "Right Grotesk Compact";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-CompactFineItalic.woff2") format("woff2");
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Compact";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-CompactFine.woff2") format("woff2");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Compact";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-CompactLightItalic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Compact";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-CompactLight.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Compact";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-CompactRegularItalic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Compact";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-CompactRegular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Compact";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-CompactMediumItalic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Compact";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-CompactMedium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Compact";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-CompactDarkItalic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Compact";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-CompactDark.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Compact";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-CompactBoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Compact";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-CompactBold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Compact";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-CompactBlackItalic.woff2") format("woff2");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Compact";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-CompactBlack.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Right Grotesk Narrow ── */
+@font-face {
+  font-family: "Right Grotesk Narrow";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-NarrowFineItalic.woff2") format("woff2");
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Narrow";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-NarrowFine.woff2") format("woff2");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Narrow";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-NarrowLightItalic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Narrow";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-NarrowLight.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Narrow";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-NarrowRegularItalic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Narrow";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-NarrowRegular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Narrow";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-NarrowMediumItalic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Narrow";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-NarrowMedium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Narrow";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-NarrowDarkItalic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Narrow";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-NarrowDark.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Narrow";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-NarrowBoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Narrow";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-NarrowBold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Narrow";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-NarrowBlackItalic.woff2") format("woff2");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Narrow";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-NarrowBlack.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Right Grotesk Tall ── */
+@font-face {
+  font-family: "Right Grotesk Tall";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TallFineItalic.woff2") format("woff2");
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tall";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TallFine.woff2") format("woff2");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tall";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TallLightItalic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tall";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TallLight.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tall";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TallRegularItalic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tall";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TallRegular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tall";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TallMediumItalic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tall";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TallMedium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tall";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TallDarkItalic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tall";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TallDark.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tall";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TallBoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tall";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TallBold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tall";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TallBlackItalic.woff2") format("woff2");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tall";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TallBlack.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Right Grotesk Wide ── */
+@font-face {
+  font-family: "Right Grotesk Wide";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-WideFineItalic.woff2") format("woff2");
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Wide";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-WideFine.woff2") format("woff2");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Wide";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-WideLightItalic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Wide";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-WideLight.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Wide";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-WideRegularItalic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Wide";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-WideRegular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Wide";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-WideMediumItalic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Wide";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-WideMedium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Wide";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-WideDarkItalic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Wide";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-WideDark.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Wide";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-WideBoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Wide";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-WideBold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Wide";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-WideBlackItalic.woff2") format("woff2");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Wide";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-WideBlack.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Right Grotesk Spatial ── */
+@font-face {
+  font-family: "Right Grotesk Spatial";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-SpatialFineItalic.woff2") format("woff2");
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Spatial";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-SpatialFine.woff2") format("woff2");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Spatial";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-SpatialLightItalic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Spatial";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-SpatialLight.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Spatial";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-SpatialRegularItalic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Spatial";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-SpatialRegular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Spatial";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-SpatialMediumItalic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Spatial";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-SpatialMedium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Spatial";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-SpatialDarkItalic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Spatial";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-SpatialDark.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Spatial";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-SpatialBoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Spatial";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-SpatialBold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Spatial";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-SpatialBlackItalic.woff2") format("woff2");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Spatial";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-SpatialBlack.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Right Grotesk Tight ── */
+@font-face {
+  font-family: "Right Grotesk Tight";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TightFineItalic.woff2") format("woff2");
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tight";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TightFine.woff2") format("woff2");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tight";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TightLightItalic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tight";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TightLight.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tight";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TightRegularItalic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tight";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TightRegular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tight";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TightMediumItalic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tight";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TightMedium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tight";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TightDarkItalic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tight";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TightDark.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tight";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TightBoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tight";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TightBold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tight";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TightBlackItalic.woff2") format("woff2");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Right Grotesk Tight";
+  src: url("/fonts/right-grotesk/PPRightGrotesk-TightBlack.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* the old token values (kol-theme 0.249.0) */
+:root {
+  --kol-font-family-sans-neutral: 'Public Sans', sans-serif;
+  --kol-font-family-sans-narrow:  'Right Grotesk Narrow', 'Right Grotesk', sans-serif;
+  --kol-font-family-sans-compact: 'Right Grotesk Compact', 'Right Grotesk', sans-serif;
+  --kol-font-family-sans-tight:   'Right Grotesk Tight', 'Right Grotesk', sans-serif;
+}
+
+@theme {
+  --font-display: 'Right Grotesk', sans-serif;
+  --font-text:    'Right Grotesk', sans-serif;
+  --font-serif:   'Right Grotesk', sans-serif;
+  --font-narrow:  'Right Grotesk Narrow', 'Right Grotesk', sans-serif;
+}
+
+/* the old display-01 size; 0.250.0 stepped it down for Special Gothic and the TG Rot default put it back, so this now
+ * equals the default (plan-2026-12-03-font-modes-tg-rot-default W1.2) */
+.kol-sans-display-01 { font-size: var(--kol-text-display-01); }
+@media (min-width: 768px)  { .kol-sans-display-01 { font-size: var(--kol-text-display-01); } }
+@media (min-width: 1280px) { .kol-sans-display-01 { font-size: var(--kol-text-display-01); } }
+
+/* the old top bar wordmark size; 0.250.0 stepped it down below 768 and the TG Rot default put it back, so this now
+ * equals the default (plan-2026-12-03-font-modes-tg-rot-default W1.2) */
+.shell-wordmark-label { font-size: 33px; }

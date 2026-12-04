@@ -5,6 +5,14 @@
 > breaking or global-surface changes (token renames, default flips, new bare-element
 > rules) are flagged **BREAKING**.
 
+## 0.5.1 — 2026-12-03
+
+- **The house type is TG Rot, Inter and JetBrains Mono** (was Special Gothic for one release, 0.5.0): the cut names and the declared faces in `defaults.js` name TG Rot. Pairs with kol-theme 0.251.0.
+
+## 0.5.0 — 2026-12-03
+
+- **The house type is Special Gothic + Inter + JetBrains Mono** (kol-theme 0.250.0): `HOUSE_TYPE.families` names Inter for the sans and Special Gothic Narrow and Compact for the two heading cuts; `HOUSE_TYPE.cuts` lists the faces kol-theme declares (Inter, Special Gothic and its three pinned widths, JetBrains Mono) in place of the eight Right Grotesk cuts. A client that inherits the house type renders the new names.
+
 ## 0.4.0 — 2026-10-27
 
 - **The brand guide outline** (BrandGuideOutlineTwoVersions, kol-hq 2026-10-27): `GUIDE_SECTIONS`, the chapter list of kol-branding's `/template/general`, and `GUIDE_TEMPLATE`, its copy on a blank manifest — `[client-name]` for the name, `[input]` for every value. Also at `./guide`. kol-styleguide 0.8.0's `BrandGuide` renders it; a client fills it with its own `book` under the same keys.

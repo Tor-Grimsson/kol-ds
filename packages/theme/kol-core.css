@@ -22,9 +22,12 @@
 @import "./kol-color.css" layer(components);
 @import "./kol-opacity.css" layer(components);
 @import "./kol-opaque.css" layer(components);
+@import "./kol-inverse-aliases.css" layer(components); /* the four inverse ladders, retired 2026-12-03, aliases until 2027-01-02 */
 @import "./kol-typography.css" layer(components);
 @import "./kol-typography-mono.css" layer(components);
+@import "./kol-typography-modes.css" layer(components); /* the font modes, `data-font` on the root (one column of Figma's kol-typography per value) */
 @import "./kol-type-mono-classes.css" layer(components);
+@import "./kol-type-sans-gothic-classes.css" layer(components); /* the library's sans set, Special Gothic on the ramp */
 @import "./kol-type-roles.css" layer(components);
 @import "./kol-utilities.css" layer(components);
 @import "./kol-components-atoms.css" layer(components);

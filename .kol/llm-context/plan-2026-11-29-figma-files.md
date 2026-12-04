@@ -1,11 +1,12 @@
 # Plan — Figma files: float out of the library, files sorted into stay, leave and stash
 
 **Raised:** 2026-11-29, him, on the folder screenshot (19 files). Points verbatim: P1 *"its a mess"*; P2 *"move all float shit to '◇ style-float--kol-ds-ui' so we have it there"*; P3 *"then we have to just think about the files.. what is going out of kol-ds-ui and what has to be stashed"*.
-**Status:** DRAFT. Nothing built. W2's table is my proposal, his to change.
+**Status:** W2 ruled by him 2026-12-03 (table below, "Ruled 2026-12-03"); files renamed, retired and moved by him. Open: W3 (docs follow the new names).
 **Shape:** W › phase › list.
 **Laws carried:** code only reads Figma as its view, and code wins. Nothing is deleted: Figma content goes to a file's last page `_trash` or to `_stash`, with the `_` prefix. Moves, never recreations. One Figma agent at a time, one check at the end. No time on doc frames, annotations or index frames. All Figma work goes to kol-figma-agent in the background.
 **How a phase closes:** measurable acceptance line first, then one read of the file by script against that line.
-**Time:** two kol-figma-agent runs, about 30 minutes (W1.1) and about 1 hour (W1.2). His part: one cut and paste, two publishes, dragging files between folders, about 15 minutes. W3 is 15 minutes on the main thread.
+**Time (3.2):** about 20 minutes on the main thread, no Figma calls.
+**Time (original):** two kol-figma-agent runs, about 30 minutes (W1.1) and about 1 hour (W1.2). His part: one cut and paste, two publishes, dragging files between folders, about 15 minutes. W3 is 15 minutes on the main thread.
 
 **What is there today (read 2026-11-29, page lists only):**
 
@@ -47,7 +48,7 @@
 
 ---
 
-### 1.3 — Sort the pasted masters by family (P2) — PARKED: his word 2026-11-29, "not now later"
+### 1.3 — Sort the pasted masters by family (P2) — CLOSED unbuilt, his word 2026-12-03: the float file is in `ds-styles--out` and float leaves the code (util-off-kolbox W4)
 - State: staged 2026-11-29 (222 pieces, `_tmp/2026-11-29-figma-files/float-staged.md`), and he pasted them into the float file on the page `Mess-2-Parts` (626:87), still grouped Atoms, Molecules, Organisms, Modules, Utilities, Glass. His words: *"it needs to be carfully organsied. othervise we might as well delete this straight, as it will be useless"*. Publishes not confirmed.
 - Proposed, not approved: rename the page `↳ Masters`; one section per family in the order of `↳ Parts` (Controls, Fields, Menus, Chrome, Windows, Cards + tiles, Lists + tables, Navigation + layout, Charts), one master per row; the 24 glass pieces to a `_stash` page. One agent run, about 40 minutes.
 - **Acceptance:** every master on the page sits in exactly one family section, 0 overlaps, 0 empty sections, and the count of components and variants across `↳ Masters` and `_stash` is 222.
@@ -88,7 +89,29 @@ My proposal. A file stays in **kol-ds-ui [library files]** only if its code is i
 
 **Parked 2026-11-29 on his word:** *"just park it, im way to tired now"*. He does not want a list of drags to do. Nothing more moves until he picks it up.
 
-### 2.1 — The drags, after his ruling (P3)
+
+**Ruled 2026-12-03 (his renames and moves, in the folder `kol-ds-ui [library files]`):** naming is `<mark> <repo>--<name>`, the repo being the one whose code the file draws. Marks: ❖ library (published to every file), ○ build file, ◇ file.
+
+| New name | Key | Was | Published |
+|---|---|---|---|
+| `❖ kol-ds-ui--library` | n48kE2bJtrFjl7wxst30xH | `❖ library--kol-ds-ui` | yes |
+| `❖ kol-ds-ui--util` | l0tvnukIzRz2TzVCfmJhav | `❖ library--util` | yes |
+| `❖ kol-website--website` | 7YxebZmHy7slweU5E1gt7p | `◇ website--kol-ds-ui` | yes (foundry and print build from it) |
+| `○ kol-ds-ui--icons-build` | Lud0oSRKPTyHvT9MDVIczN | `iconset--kol-ds-ui` | no |
+| `◇ kol-ds-ui--brand` | WsyWxelBX6QLNgRBQ1aK4W | `brand--kol-ds-ui` | yes (becomes `◇ kol-branding--brand` if the brand apps move there) |
+| `◇ kol-ds-ui--modular` | fqkq6IOFPPMFDRYWNwEDBR | `modular--kol-ds-ui` | yes (mirror and monitor build from it; code is `packages/hardware`) |
+| `◇ kol-ds-ui--metric` | r1c2JTXjl4VfkYTQmTxLj1 | `◇ metrics--kol-ds-ui` | no |
+| `◇ kol-ds-ui--document` | iYvYkjaQ1JGxGGhh1HO4hk | `document--kol-ds-ui` | no |
+| `◇ kol-ds-ui--layout` | EMdyp9gS3UiMT9tYMZHF5T | `layout--kol-ds-ui` | no |
+| `◇ kol-ds-ui--media` | GqMIvP0T7WKfH8QjFCl98c | `media--kol-ds-ui` | no |
+| `◇ kol-ds-ui--presentation` | 265LaCcBZ2rPxdtWr2fEn2 | `presentation--kol-ds-ui` | no |
+| `◇ kol-fxr--fxr` | uaSKxmR49yOgWg9c3fTwpi | `fxr--kol` | no |
+| `◇ kol-website--foundry` | uKJdSFNoAJkYqqpiSXETFR | `◇ foundry--kol-ds-ui` | no |
+| `◇ kol-website--print` | jQABZz0smdlw5UqbfMd6I4 | `print--kol-ds-ui` | no |
+
+Retired, unpublished and moved to `ds-styles--out`: `◇ style-kolbox--kol-ds-ui` (after W3 of plan-2026-12-03-util-off-kolbox), `editor--kol-ds-ui`, `◇ style-minimal--kol-ds-ui`, `◇ typelab--kol-ds-ui`, `○ type--kol-ds-ui`, `metric--kol-ds-ui` (5zfJNoF3I9vOXjwUqryBKY), `◇ style-float--kol-ds-ui`, `ref-des-tols`.
+
+### 2.1 — The drags, after his ruling (P3) — ✅ done by him 2026-12-03
 - He creates the folders and drags the files per the table as ruled.
 - **Acceptance:** the folder **kol-ds-ui [library files]** lists exactly the files ruled Stay.
 
@@ -113,3 +136,14 @@ Raised 2026-11-29 on his screenshot of the mode picker: *"this is so messy, thou
 - The library's pages table is corrected to today's pages (Styleguide, Identity, Iconset, Utilities, the four Styles pages, Hubs, Wrappers).
 - The "float parts are library" sentence in The rule is replaced by where float now lives.
 - **Acceptance:** every file in the folder has a row with its key, every row's file exists, and `grep -c "float parts are library" docs/operations/10-figma/01-file-setup.md` returns 0.
+
+### 3.2 — Every doc, skill and memory uses the new names (his ask 2026-12-03: *"you update docs with new figma names now? add that to /p"*)
+- Cause: the files were renamed in Figma (Ruled 2026-12-03 table), but 20 files still write the old names: `docs/`, ARCHITECTURE, AGENT-CONTEXT, the kol-figma skill and its LAW, the kol-figma-agent, and memory.
+- `01-file-setup.md`'s Files table becomes the Ruled 2026-12-03 table (new name, key, holds, published), with a second table for the retired files and their keys; the naming rule (`<mark> <repo>--<name>`, ❖ ○ ◇) is written once there, and the others point to it. Every other mention of an old name is rewritten to the new one. Keys never change.
+- **Acceptance:** `grep -rE "library--kol-ds-ui|library--util|iconset--kol-ds-ui|website--kol-ds-ui|metrics--kol-ds-ui|foundry--kol-ds-ui|print--kol-ds-ui|fxr--kol\b|brand--kol-ds-ui|modular--kol-ds-ui"` over those 20 files returns 0 outside session logs and dated plans; the Files table has one row per file in the folder.
+
+## W5 — Brand as its own entity — PARKED (his word 2026-12-03: *"I think it should be on the radar to make brand its own entity"*)
+
+- Today `◇ kol-ds-ui--brand` is a file under kol-ds-ui, and the library uses it in two places (read 2026-12-03): ↳ Sets, section Styleguide, one instance each of `AssetCard`, `BlockType`, `MoodTile`, `TypeSample`, `TypeSpecCard`; ↳ Organisms, section `markdown-page/document/<style>`, 12 `Contents/row` in the `BrandBook` frame and `Group 1`.
+- In code it is `packages/brand` (`@kolkrabbi/kol-brand`) and `packages/brand-template`, consumed by 8 apps across kol-website, kol-fxr, kol-mirror, kol-monitor, kol-atlas and kol-branding.
+- No scope, no time, no go. Waits for his word.

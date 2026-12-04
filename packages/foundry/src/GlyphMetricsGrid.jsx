@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { FontLoader } from './engine/FontLoader.js'
 import { glyphSets } from './glyphData.js'
 import { Tag } from '@kolkrabbi/kol-component'
-const defaultFontUrl = '/fonts/tg-foundry/TGMalromurItalicVF.ttf'
+const defaultFontUrl = '/fonts/tg-typefaces/TGMalromurItalicVF.ttf'
 
 /**
  * GlyphMetricsGrid - Table-style glyph inspector with real font metrics

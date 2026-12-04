@@ -20,5 +20,10 @@ export const rampType = (step) => ({
   lineHeight: `var(--kol-ramp-line-height-${step})`,
 })
 
-/** the sheet font's CSS stack; no font, the KOL sans */
-export const fontStack = (font) => (font?.family ? `"${font.family}", var(--kol-font-family-sans)` : 'var(--kol-font-family-sans)')
+/** the sheet font's CSS stack; no font, the KOL sans; none when the font comes as a class (`font.className`) */
+export const fontStack = (font) =>
+  font?.className ? undefined : font?.family ? `"${font.family}", var(--kol-font-family-sans)` : 'var(--kol-font-family-sans)'
+
+/** the class that sets the sheet font's family, when the font comes as a class: `{ className, stepClass }`, where
+ * `stepClass` + a step (`kol-sans-` + `d1`) is the set's class for that step, family, size and line height in one */
+export const fontClass = (font) => font?.className ?? ''

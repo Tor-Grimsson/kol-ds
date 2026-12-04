@@ -4,7 +4,7 @@ export const meta = {
   title: "Tag",
   type: "reference",
   status: "active",
-  updated: "2026-07-30",
+  updated: "2026-12-03",
   tags: [
     "domain/components",
     "domain/components/atoms",
@@ -57,5 +57,6 @@ labels.
   {"prop":"hash","type":"boolean","def":"true","desc":"Prefix with `#`."},
   {"prop":"size","type":"sm | md | lg","def":"—","desc":"Tag size."},
   {"prop":"icon","type":"string","def":"—","desc":"Leading icon name."},
-  {"prop":"onRemove","type":"function","def":"—","desc":"Shows a remove affordance."}
+  {"prop":"onRemove","type":"function","def":"—","desc":"Shows the dismiss, a real button Tab reaches; with onRemove alone the tag is a span, with onClick too the label and the dismiss are sibling buttons."},
+  {"prop":"removeLabel","type":"string","def":"`Remove ${text}`","desc":"The dismiss's name."}
 ]} />

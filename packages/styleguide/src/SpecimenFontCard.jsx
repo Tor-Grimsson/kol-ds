@@ -1,5 +1,5 @@
 import { Chip } from '@kolkrabbi/kol-component'
-import { fontStack } from './specimenRamp.js'
+import { fontStack, fontClass } from './specimenRamp.js'
 
 /* taxonomy-ok: nests kol-component's Chip (package import). */
 
@@ -25,9 +25,10 @@ const STEPS = [
  */
 export default function SpecimenFontCard({ ramp = false, font, steps = STEPS }) {
   const face = { fontFamily: fontStack(font) }
+  const faceCls = fontClass(font)
   if (!ramp) {
     return (
-      <div className="flex h-200 w-320 flex-col items-center justify-between bg-[var(--kol-color-white)] px-16 py-24 font-bold text-auto" style={face}>
+      <div className={`flex h-200 w-320 flex-col items-center justify-between bg-[var(--kol-color-white)] px-16 py-24 font-bold text-auto ${faceCls}`} style={face}>
         <p className="m-0 text-[22px] leading-7">{font?.family}</p>
         <div className="flex flex-col items-center text-center text-[76px] leading-22">
           <p className="m-0 whitespace-pre-line">{'Aa Bb Cc Dd Ee\nFf Gg Hh Ii Jj Kk Ll Mm\nNn Oo Pp Qq Rr Ss\nTt Uu Vv Ww Xx Yy Zz'}</p>
@@ -42,7 +43,7 @@ export default function SpecimenFontCard({ ramp = false, font, steps = STEPS }) 
       <div className="flex w-98 flex-col justify-between overflow-hidden">
         <div className="flex flex-col gap-24">
           <div className="flex w-90 items-end justify-between p-1">
-            <p className="m-0 text-[96px] leading-24 font-bold tracking-[-0.02em]" style={face}>Aa</p>
+            <p className={`m-0 text-[96px] leading-24 font-bold tracking-[-0.02em] ${faceCls}`} style={face}>Aa</p>
             <div className="flex w-36 flex-col py-[7px] font-[family-name:var(--kol-font-family-sans)]">
               <p className="m-0 text-[36px] leading-11 font-semibold">{font?.role}</p>
               <p className="m-0 text-[18px] leading-7">{font?.family}</p>
@@ -52,20 +53,20 @@ export default function SpecimenFontCard({ ramp = false, font, steps = STEPS }) 
             {(font?.weights ?? []).map((w) => (
               <Chip
                 key={w.value}
-                leading={<span className="text-[24px] leading-8 text-auto" style={{ ...face, fontWeight: w.value }}>Aa</span>}
+                leading={<span className={`text-[24px] leading-8 text-auto ${faceCls}`} style={{ ...face, fontWeight: w.value }}>Aa</span>}
                 title={font.family}
                 meta={w.name}
               />
             ))}
           </div>
         </div>
-        <div className="flex flex-col text-[16px] leading-7 font-bold tracking-[0.02em]" style={face}>
+        <div className={`flex flex-col text-[16px] leading-7 font-bold tracking-[0.02em] ${faceCls}`} style={face}>
           <p className="m-0">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
           <p className="m-0">abcdefghijklmnopqrstuvwxyz</p>
           <p className="m-0">0123456789  !?&amp;%#$€()</p>
         </div>
       </div>
-      <div className="flex w-140 flex-col justify-between overflow-hidden" style={face}>
+      <div className={`flex w-140 flex-col justify-between overflow-hidden ${faceCls}`} style={face}>
         {steps.map(([label, sample, size, lh, weight]) => (
           <div key={label} className="grid grid-cols-[75px_minmax(0,1fr)] items-baseline gap-12 whitespace-nowrap" style={{ fontSize: size, lineHeight: `${lh}px` }}>
             <span className="text-right font-bold">{label}</span>

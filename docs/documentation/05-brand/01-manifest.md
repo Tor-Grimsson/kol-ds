@@ -3,7 +3,7 @@ title: Brand manifest
 type: reference
 status: active
 created: 2026-08-01
-updated: 2026-08-01
+updated: 2026-12-03
 description: The schema every brand instance conforms to
 tags:
   - domain/brand
@@ -20,4 +20,4 @@ The contract a brand is expressed in — the schema, and what generates from it.
 
 **Every field is optional** — fill or leave empty; renderers must degrade gracefully. `defineBrand()` is the type anchor; `validateBrand()` checks types of present fields only.
 
-**House defaults + generator.** `withHouseDefaults()` bakes the shared KOL baseline — the fixed 10-stop grey ramp, the seven house hues + cream, the Right Grotesk (PP) / JetBrains Mono type pair, and the default Kolkrabbi `identity` binding — so a client declares only its deltas (a hue, the identity lines, an overriding `type.families`). `emitBrandColorCss(manifest)` then projects the manifest into the de-facto **4-section `kol-brand-color.css`** skeleton — palette primitives (`--kol-color-*` / `--grey-*`) → brand roles (`--brand-*`) → accent rebind (`--kol-accent-*`) → Tailwind `@theme` contract — ending the hand-authored per-client color file.
+**House defaults + generator.** `withHouseDefaults()` bakes the shared KOL baseline — the fixed 10-stop grey ramp, the seven house hues + cream, the house type (Special Gothic, Inter and JetBrains Mono since kol-brand-template 0.5.0), and the default Kolkrabbi `identity` binding — so a client declares only its deltas (a hue, the identity lines, an overriding `type.families`). `emitBrandColorCss(manifest)` then projects the manifest into the de-facto **4-section `kol-brand-color.css`** skeleton — palette primitives (`--kol-color-*` / `--grey-*`) → brand roles (`--brand-*`) → accent rebind (`--kol-accent-*`) → Tailwind `@theme` contract — ending the hand-authored per-client color file.

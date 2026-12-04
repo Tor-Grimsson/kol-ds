@@ -3,7 +3,7 @@ apps/media fixture: where every file comes from
 
 Every file in this fixture is a real file. Nothing is generated.
 
-img/        stills from this repo's public/kol-images (tt-01 … tt-07, radar-ascii.png)
+img/        stills from this repo's public/samples/photos (tt-01 … tt-07, radar-ascii.png)
             and its own logo and favicons from public/svg and public/favicon
 video/      renders from kol-labs-single (softforms, softforms-3d, optic-reaction)
             softforms-stream/ is softforms.mp4 cut to HLS with ffmpeg: 2 s segments,

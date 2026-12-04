@@ -7,16 +7,16 @@ const SAMPLE = 'The quick brown fox'
 export default function BlockTypePreview() {
   return (
     <div className="flex flex-col gap-8 text-auto">
-      {/* Display — Right Grotesk Bold, large */}
+      {/* Display — Special Gothic Bold, large */}
       <BlockType text={SAMPLE} cut="base" weight={700} size={72} lineHeight={1} />
 
-      {/* Heading — Wide cut, medium, tracked out */}
-      <BlockType text={SAMPLE} cut="Wide" weight={500} size={40} tracking={0.02} lineHeight={1.1} />
+      {/* Heading — width 125, medium, tracked out */}
+      <BlockType text={SAMPLE} width={125} weight={500} size={40} tracking={0.02} lineHeight={1.1} />
 
-      {/* Body — Text cut, regular, wraps */}
+      {/* Body — width 75, regular, wraps */}
       <BlockType
         text="The quick brown fox jumps over the lazy dog. Body copy at reading size, wrapping across lines."
-        cut="Text"
+        width={75}
         weight={400}
         size={20}
         lineHeight={1.5}

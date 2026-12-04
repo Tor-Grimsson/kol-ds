@@ -1,5 +1,5 @@
 import { Chip } from '@kolkrabbi/kol-component'
-import { fontStack } from './specimenRamp.js'
+import { fontStack, fontClass } from './specimenRamp.js'
 
 /* taxonomy-ok: nests kol-component's Chip (package import). */
 
@@ -16,7 +16,7 @@ import { fontStack } from './specimenRamp.js'
 export default function SpecimenDisplay({ ramp = false, font }) {
   const family = fontStack(font)
   return (
-    <div className="flex h-160 items-end justify-between overflow-hidden rounded-3xl bg-surface-secondary p-16" style={{ fontFamily: family }}>
+    <div className={`flex h-160 items-end justify-between overflow-hidden rounded-3xl bg-surface-secondary p-16 ${fontClass(font)}`} style={{ fontFamily: family }}>
       <div className={`flex h-full flex-col justify-between ${ramp ? 'gap-12' : 'gap-8'}`}>
         <div className={`flex flex-col ${ramp ? 'gap-3' : 'gap-2 pb-4'}`}>
           <p className="m-0 text-[64px] leading-18 font-extrabold text-auto">{ramp ? 'Ramp' : font?.family}</p>
@@ -27,7 +27,7 @@ export default function SpecimenDisplay({ ramp = false, font }) {
             {(font?.weights ?? []).map((w) => (
               <Chip
                 key={w.value}
-                leading={<span className="text-[24px] leading-8 text-auto" style={{ fontFamily: family, fontWeight: w.value }}>Aa</span>}
+                leading={<span className={`text-[24px] leading-8 text-auto ${fontClass(font)}`} style={{ fontFamily: family, fontWeight: w.value }}>Aa</span>}
                 title={font.family}
                 meta={w.name}
               />

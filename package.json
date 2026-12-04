@@ -59,6 +59,7 @@
     "validate:render": "node scripts/validate-render.mjs",
     "validate:views": "node scripts/validate-views.mjs",
     "validate:helper-text": "node scripts/validate-helper-text.mjs",
+    "validate:public": "node scripts/validate-public.mjs",
     "props": "node scripts/validate-props.mjs",
     "validate": "node scripts/validate-all.mjs",
     "changeset": "changeset",

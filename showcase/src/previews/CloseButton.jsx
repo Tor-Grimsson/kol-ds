@@ -12,8 +12,14 @@ export const stage = 'hug'
 export const sizes = ['sm', 'xs', 'md', 'lg']
 /* the two bases ride the toolbar (2026-10-01) — they were stacked with lowercase dev notes beside
  * each (`states (Button)` · `no states (IconFrame)`) */
-export const states = ['default', 'no hover', 'no frame']
+export const states = ['default', 'no hover', 'no frame', 'media']
 
 export default function Preview({ size = 'sm', state = 'default' }) {
+  /* media (2026-12-03): the round 44 close over full-screen media, on the scrim */
+  if (state === 'media') return (
+    <div className="flex size-40 items-start justify-end rounded-[var(--kol-radius-4)] bg-[linear-gradient(135deg,#ffcf33,#3366ff)] p-3">
+      <CloseButton variant="media" label="Close preview" onClick={() => {}} />
+    </div>
+  )
   return <CloseButton size={size} hover={state !== 'no hover'} frame={state !== 'no frame'} onClick={() => {}} />
 }

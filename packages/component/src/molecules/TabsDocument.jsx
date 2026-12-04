@@ -1,5 +1,6 @@
 import Button from '../atoms/Button.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
+import { Tooltip } from '../utilities/Popover.jsx'
 
 /**
  * TabsDocument — A strip of open documents. One tab per open document (its glyph, its name, its close), the current one
@@ -9,7 +10,7 @@ import IconGlyph from '../utilities/IconGlyph.jsx'
  * beside and drag, which TabsRow does not.
  *
  * A tablist of tabs: arrow keys, Home and End move between the tabs (Enter or Space opens one); each tab's close button
- * is in the Tab order, named "Close <name>".
+ * is in the Tab order, named "Close <name>" (or `closeLabel`). A middle press on a tab closes it, as a browser's does.
  *
  *   <TabsDocument tabs={[{ value: '/a', label: 'notes.md', icon: 'file-md', dirty: true }]}
  *     value="/a" onChange={open} onClose={close} onNew={create} />
@@ -35,6 +36,17 @@ import IconGlyph from '../utilities/IconGlyph.jsx'
  * @param {(event: MouseEvent, tab: object) => void} [onTabContextMenu] - A tab's context menu; the host opens its menu
  * @param {(event: DragEvent, tab: object) => void} [onTabDragStart] - Makes the other tabs draggable (not the current one);
  *   the host sets the drag data
+ * @param {object} [dragRegion] - Attributes spread on the strip and on its empty space after the tabs (TabsDocumentPinnedTabAndDragRegion,
+ *   kol-fxr 2026-12-03: `{ 'data-tauri-drag-region': '' }` drags the desktop window); KOL names no platform
+ * @param {number|string} [inset] - Space before the first tab (a number is px): the desktop window's traffic lights
+ * A tab's `pinned` (2026-12-03): icon only, a 40 square, its `label` the tooltip and its name; no close, not draggable; in the
+ *   arrow keys as any tab
+ * @param {string|((tab: object) => string)} [closeLabel] - Every close's name, or a function of the tab
+ *   (TabsDocumentCloseLabelAndMiddlePress, kol-fxr 2026-12-03: fxr's "Close tab"); unset `Close <label>`
+ * @param {boolean} [shrink] - The tabs shrink to fit the strip (to 64 each, the glyph and the close) before it scrolls,
+ *   as fxr's desktop strip; unset they keep their width and the strip scrolls
+ * @param {ReactNode} [trailing] - A node drawn inside the strip after its empty run, at the right edge, on the strip's ground
+ *   and over its line (TabsDocumentTrailingSlot, kol-fxr 2026-12-03: the list of open tabs)
  * @param {string} [ariaLabel='Open documents'] - Names the tablist
  * @param {string} [className] - Extra classes on the strip
  */
@@ -42,6 +54,7 @@ export default function TabsDocument({
   variant, // eslint-disable-line no-unused-vars
   tabs = [], value, onChange, onClose, onNew, newLabel = 'New', paired,
   onOpenBeside, onCloseSplit, onTabContextMenu, onTabDragStart, ariaLabel = 'Open documents', className = '', accent,
+  dragRegion, inset, closeLabel, shrink = false, trailing,
 }) {
   const focusable = tabs.some((t) => t.value === value) ? value : tabs[0]?.value
   /* arrows, Home and End move the focus between the tabs; the host opens one on Enter or Space (the tab is a button) */
@@ -55,8 +68,11 @@ export default function TabsDocument({
     all[(to + all.length) % all.length]?.focus()
   }
   const cell = (t) => ({
+    /* a middle press closes the tab (its mousedown kept from starting the browser's autoscroll) */
+    onMouseDown: onClose && !t.pinned ? (e) => { if (e.button === 1) e.preventDefault() } : undefined,
+    onAuxClick: onClose && !t.pinned ? (e) => { if (e.button === 1) onClose(t.value) } : undefined,
     onContextMenu: onTabContextMenu ? (e) => onTabContextMenu(e, t) : undefined,
-    draggable: Boolean(onTabDragStart) && t.value !== value,
+    draggable: Boolean(onTabDragStart) && t.value !== value && !t.pinned,
     onDragStart: onTabDragStart ? (e) => onTabDragStart(e, t) : undefined,
   })
   const tabProps = (t) => ({
@@ -65,15 +81,27 @@ export default function TabsDocument({
   })
 
   return (
-    <div data-accent={accent === 'secondary' ? accent : undefined} role="tablist" aria-label={ariaLabel} onKeyDown={onKeyDown}
+    <div data-accent={accent === 'secondary' ? accent : undefined} role="tablist" aria-label={ariaLabel} onKeyDown={onKeyDown} {...dragRegion}
+      style={inset != null ? { paddingLeft: typeof inset === 'number' ? `${inset}px` : inset } : undefined}
       className={`kol-tabs-document relative flex h-10 shrink-0 items-stretch overflow-x-auto [scrollbar-width:none] after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:content-[''] ${className}`.trim()}>
       {tabs.map((t) => {
         const on = t.value === value
         const lit = on || t.value === paired
         const closeShown = on && !t.dirty
+        if (t.pinned) {
+          return (
+            <div key={t.value} role="presentation" {...cell(t)} className={`kol-tabs-document-tab${lit ? ' is-active' : ''} relative flex size-10 shrink-0 items-center justify-center`}>
+              <Tooltip asChild label={t.label}>
+                <button {...tabProps(t)} aria-label={t.label} className="kol-tabs-document-label flex size-10 items-center justify-center outline-none focus-visible:outline-solid focus-visible:outline-1">
+                  <IconGlyph name={t.icon || 'file'} className="kol-tabs-document-glyph" />
+                </button>
+              </Tooltip>
+            </div>
+          )
+        }
         return (
           <div key={t.value} role="presentation" {...cell(t)}
-            className={`kol-tabs-document-tab${lit ? ' is-active' : ''} group relative flex shrink-0 items-center gap-1 pr-2 pl-3`}>
+            className={`kol-tabs-document-tab${lit ? ' is-active' : ''} group relative flex ${shrink ? 'min-w-16 shrink' : 'shrink-0'} items-center gap-1 pr-2 pl-3`}>
             <button {...tabProps(t)} className="kol-tabs-document-label flex min-w-0 items-center gap-2 self-stretch outline-none focus-visible:outline-solid focus-visible:outline-1">
               <IconGlyph name={t.icon || 'file'} className="kol-tabs-document-glyph" />
               <span className="max-w-[220px] truncate">{t.label}</span>
@@ -85,7 +113,7 @@ export default function TabsDocument({
             {onClose && (
               <span className="kol-tabs-document-slot relative flex items-center justify-center">
                 {t.dirty && <span aria-label="Unsaved changes" role="img" className="kol-tabs-document-dot pointer-events-none absolute size-1.5 rounded-full group-hover:opacity-0 group-focus-within:opacity-0" />}
-                <Button iconOnly="x" aria-label={`Close ${t.label}`} onClick={() => onClose(t.value)}
+                <Button iconOnly="x" aria-label={typeof closeLabel === 'function' ? closeLabel(t) : closeLabel ?? `Close ${t.label}`} onClick={() => onClose(t.value)}
                   className={closeShown ? '' : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'} />
               </span>
             )}
@@ -102,6 +130,8 @@ export default function TabsDocument({
           <Button iconOnly="plus" aria-label={newLabel} onClick={onNew} />
         </span>
       )}
+      {dragRegion && <span aria-hidden="true" className="min-w-0 flex-1" {...dragRegion} />}
+      {trailing && <span className="sticky right-0 ml-auto flex shrink-0 items-center bg-inherit px-2">{trailing}</span>}
     </div>
   )
 }

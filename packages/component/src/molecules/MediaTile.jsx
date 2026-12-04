@@ -16,8 +16,31 @@ import RowMenuButton from './RowMenuButton.jsx'
  * @param {string}    name      the file's name
  * @param {boolean}   selected
  * @param {string}    markKey   the key the marquee reports
+ * @param {'pick'}    [variant] `pick` (MediaTilePickVariant, kol-fxr 2026-12-03): a tile pressed once to pick (an asset, a
+ *                              logo, a preset, a slide), a different job from a file's tile: a real `<button>` with
+ *                              `aria-pressed`, no second-press open, no more button, no marquee; the picture fills a square,
+ *                              the caption (`name`, optional) sits left on one line. Hover the field, picked the accent tint
+ *                              with the caption in the accent (kol-theme `.kol-media-tile-pick`)
+ * @param {boolean}   [disabled] `pick` only
+ * @param {string}    [aspect='1/1'] `pick`: the picture's aspect as a CSS ratio ('16/9', '3/2'); the picture is never cropped
+ *                              to a square it was not drawn for (MediaTilePickAspectAndName, kol-fxr 2026-12-03)
+ * @param {boolean}   [nameWrap] `pick`: the caption on up to two lines instead of one
+ * @param {boolean}   [nameInside] `pick`: the caption drawn inside the picture's box, nothing under it (the type
+ *                              lab's 40 square glyph tile); the box is a centred column, the picture at its own size
+ *                              and the caption under it (MediaTileNameInsideColumn, kol-fxr 2026-12-03)
+ *                              Other props (`aria-label`, `title`, `data-*`) land on the pick tile's button.
  */
-export default function MediaTile({ preview, name, selected = false, markKey, onClick, onDoubleClick, onContextMenu, className = '' }) {
+export default function MediaTile({ preview, name, selected = false, markKey, onClick, onDoubleClick, onContextMenu, variant, disabled, aspect = '1/1', nameWrap = false, nameInside = false, className = '', ...rest }) {
+  if (variant === 'pick') {
+    const caption = name != null && <span className={`kol-media-tile-pick-name ${nameWrap ? 'line-clamp-2' : 'truncate'} ${nameInside ? 'text-center' : 'px-1'}`}>{name}</span>
+    return (
+      <button type="button" aria-pressed={selected} disabled={disabled} onClick={onClick} onContextMenu={onContextMenu} {...rest}
+        className={`kol-media-tile-pick${selected ? ' is-selected' : ''} flex min-w-0 cursor-pointer flex-col gap-1 rounded-[var(--kol-radius-4)] border-0 p-1 text-left ${className}`.trim()}>
+        <span className={`${nameInside ? 'flex flex-col items-center justify-center gap-1' : 'block'} w-full overflow-hidden rounded-[var(--kol-radius-4)] [&>img]:size-full [&>img]:object-cover`} style={{ aspectRatio: aspect }}>{preview}{nameInside && caption}</span>
+        {!nameInside && caption}
+      </button>
+    )
+  }
   return (
     <div className={`kol-media-tile-item relative ${className}`.trim()} data-selected={selected || undefined} data-marquee-key={markKey}
       role="button" tabIndex={0} aria-pressed={selected}

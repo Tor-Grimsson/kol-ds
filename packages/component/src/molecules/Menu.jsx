@@ -32,19 +32,37 @@ import { TONE_VARS } from '../utilities/tone.js'
  *   · `tone: 'danger'` the destructive row (the error ink).
  *   `search` ({ placeholder, empty }) puts a search field above the rows and filters them by label.
  *   `children` sit above the rows.
+ *   `head` (a node, `MenuHead` for the avatar over a name) sits above the search and the rows and stays put while they scroll.
+ *
+ *   MenuTrigger `size` (default sm) is the Button's; `leading` a node before the label (an Avatar), in place of `icon`;
+ *   `chevron` the small chevron after the label. The theme may set the leading trigger's geometry (`--kol-menu-trigger-lead-*`).
  */
 
 /* the ⋮ — kol-icons `more-vertical` (user 2026-10-31: *"just make a vertical version"* — was `more` turned 90°) */
 const MORE = <IconLoader name="more-vertical" size={16} />
 
-export function MenuTrigger({ open = false, iconOnly, icon, iconComponent, variant, size, children, ...rest }) {
+export function MenuTrigger({ open = false, iconOnly, icon, iconComponent, leading, chevron = false, variant, size = 'sm', children, ...rest }) {
   if (iconOnly) {
-    return <Button variant="tab" size="sm" pressed={open} iconOnly={iconOnly === true ? 'more-vertical' : iconOnly} iconComponent={iconOnly === true ? MORE : iconComponent} {...rest} className={`kol-menu-trigger ${rest.className ?? ''}`.trim()} />
+    return <Button variant="tab" size={size} pressed={open} iconOnly={iconOnly === true ? 'more-vertical' : iconOnly} iconComponent={iconOnly === true ? MORE : iconComponent} {...rest} className={`kol-menu-trigger ${rest.className ?? ''}`.trim()} />
   }
   /* a labelled trigger has NO hover wash — its ground shows only while its menu is open (user 2026-10-31, on Plausible:
    * *"its not supposed to be solid, only bg on hover … no hover just click … only [...] has hover"*); the ⋮ keeps it */
-  return <Button variant="tab" size="sm" pressed={open} iconLeft={icon} iconComponent={iconComponent} {...rest} className={`kol-menu-trigger kol-menu-trigger--quiet ${rest.className ?? ''}`.trim()}>{children}</Button>
+  /* `leading` and `chevron` (kol-fxr's rail heads, 2026-12-03): the node and the label in their own row, so the theme
+   * spaces them (`--kol-menu-trigger-lead-gap`), the chevron the Button's own (`--kol-btn-chevron`) */
+  const body = leading != null
+    ? <span className="kol-menu-trigger-body inline-flex min-w-0 items-center">{leading}<span className="min-w-0 truncate">{children}</span></span>
+    : children
+  const cls = `kol-menu-trigger kol-menu-trigger--quiet${leading != null ? ' kol-menu-trigger--lead' : ''}${chevron ? ' kol-menu-trigger--chevron' : ''} ${rest.className ?? ''}`.trim()
+  return <Button variant="tab" size={size} pressed={open} iconLeft={leading != null ? undefined : icon} iconRight={chevron ? 'chevron-down' : undefined} iconComponent={iconComponent} {...rest} className={cls}>{body}</Button>
 }
+
+/** MenuHead — a menu's head (Menu's `head`): the avatar centred, the label under it; static, not in the arrow keys. */
+export const MenuHead = ({ avatar, label, className = '' }) => (
+  <div className={`flex flex-col items-center gap-2 py-2 ${className}`.trim()}>
+    {avatar}
+    {label != null && <span className="kol-menu-head-label max-w-full truncate">{label}</span>}
+  </div>
+)
 
 export const MenuPanel = ({ className = '', children, ...rest }) => (
   <div className={`kol-menu-panel flex flex-col gap-[var(--kol-spacing-0-5)] ${className}`.replace(/\s+/g, ' ').trim()} {...rest}>{children}</div>
@@ -117,7 +135,7 @@ const GAP = { 'left-start': 8, 'right-start': 8 }
  *   open / defaultOpen / onOpenChange / onClose  controlled or not; `onClose` runs on every close
  *   offset    the gap (default 4; a fused panel -1, a point anchor 4, beside 8)
  *   search · minWidth · panelClassName (the panel's class) · panelStyle · aria-label · accent · children (above the rows;
- *             a function gets `{ close }`)
+ *             a function gets `{ close }`); head (above the search and the rows, outside their scroll: `MenuHead`)
  *   variant   'kolbox' | 'folio' are accepted and do nothing: the theme draws the look (on the retirement ledger)
  *
  * The keys, every menu (kolbox's): the panel takes focus on open; the arrows move the lit row, Enter picks (or opens a
@@ -129,7 +147,7 @@ const GAP = { 'left-start': 8, 'right-start': 8 }
 export function Menu({
   items, groups, onSelect, trigger, anchor, placement, align = 'start', minWidth, offset, defaultOpen = false,
   open: openProp, onOpenChange, onClose, stayOpen = false, closeOnSelect = true, fused = false, search, role = 'menu',
-  panelClassName = '', panelStyle, rootClassName, className = '', accent, 'aria-label': ariaLabel, nested = false,
+  panelClassName = '', panelStyle, rootClassName, className = '', accent, 'aria-label': ariaLabel, nested = false, head,
   variant, children, // eslint-disable-line no-unused-vars
 }) {
   const [own, setOwn] = useState(defaultOpen)
@@ -289,6 +307,7 @@ export function Menu({
           }}>
           {/* a row's click closes the menu (it bubbles from `[data-menu-item]`, a child menu's too); a flyout row only opens */}
           <div data-accent={accent === 'secondary' ? accent : undefined} role="none" className="flex flex-col gap-[var(--kol-menu-gap,var(--kol-spacing-0-5))] min-h-0" onClick={(e) => { if (closeOnSelect && e.target.closest('[data-menu-item]')) close() }}>
+            {head != null && <div data-menu-head="" className="kol-menu-head sticky z-[1] shrink-0">{head}</div>}
             <MenuList items={rows} search={search} onSelect={onSelect}>
               {typeof children === 'function' ? children({ close }) : children}
             </MenuList>

@@ -19,7 +19,7 @@ The **row** is the unit; the *column* is the path.
 - one
 - two
 `
-const ASSETS = [{ key: 'img/logo.svg', name: 'logo.svg', url: '/favicon/favicon-kol-ds.svg', contentType: 'image/svg+xml' }]
+const ASSETS = [{ key: 'img/logo.svg', name: 'logo.svg', url: '/identity/kol-ds/kol-ds-favicon.svg', contentType: 'image/svg+xml' }]
 
 export default function DocumentEditorPreview() {
   const [text, setText] = useState(SEED)

@@ -30,7 +30,7 @@ How a site on the site rail — kol-branding, kol-website's brand app, kol-acyr-
 | 3 | the tree: foldernotes, groups, anchor rows | `apps/site-hub/src/App.jsx` NAV |
 | 4 | the pages on the parts | `apps/site-hub/src/research/ResearchPages.jsx` |
 | 5 | what leaves | — |
-| 6 | verification | `_tmp/2026-10-24-site-hub-walk/` |
+| 6 | verification | `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/033-hub/site-hub-walk/` |
 
 ## 0. Prerequisites
 
@@ -64,4 +64,4 @@ The local frame and its CSS, the local rail fork, any article card with a hover 
 
 ## 6. Verification
 
-Walk the site at 1440 and 390: the rail collapses as one motion and a press on the collapsed rail stays collapsed; the phone drawer opens top-right and closes on a destination; each foldernote opens its overview; group labels are uppercase and never light; the console is clean. The site-hub walks in `_tmp/2026-10-24-site-hub-walk/` are the shape of that check.
+Walk the site at 1440 and 390: the rail collapses as one motion and a press on the collapsed rail stays collapsed; the phone drawer opens top-right and closes on a destination; each foldernote opens its overview; group labels are uppercase and never light; the console is clean. The site-hub walks in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/033-hub/site-hub-walk/` are the shape of that check.

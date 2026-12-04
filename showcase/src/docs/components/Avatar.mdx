@@ -4,7 +4,7 @@ export const meta = {
   title: "Avatar",
   type: "reference",
   status: "active",
-  updated: "2026-07-30",
+  updated: "2026-12-03",
   tags: [
     "domain/components",
     "domain/components/atoms",
@@ -39,14 +39,21 @@ import { Avatar } from '@kolkrabbi/kol-component'
 ## Behavior
 
 An initials circle, not an image: renders `initial` centered on a
-surface-secondary fill in the narrow face. Four sizes (sm 32 → xl 96) with a
+surface-secondary fill in the narrow face. Six sizes (xs 20, 24, sm 32 → xl 96) with a
 matched helper type class per rung. Shared primitive — kol-content's author
 rows compose it.
+
+`ring` draws a 1px line round the disc, outside it, so a 24 stays 24. `onRemove`
+makes the avatar a button named by `removeLabel`; a scrim disc with the `x`
+shows on hover and keyboard focus.
 
 ## Props
 
 <Api name="Avatar" rows={[
   {"prop":"initial","type":"ReactNode","def":"—","desc":"Initials/letter shown inside the circle."},
-  {"prop":"size","type":"sm | md | lg | xl","def":"sm","desc":"Diameter preset (32/40/56/96px)."},
+  {"prop":"size","type":"xs | 24 | sm | md | lg | xl","def":"sm","desc":"Diameter preset (20/24/32/40/56/96px)."},
+  {"prop":"ring","type":"boolean","def":"false","desc":"A 1px line round the disc, outside it."},
+  {"prop":"onRemove","type":"() => void","def":"—","desc":"Makes the avatar a remove button; the x shows on hover and focus."},
+  {"prop":"removeLabel","type":"string","def":"'Remove picture'","desc":"The remove button's name."},
   {"prop":"className","type":"string","def":"—","desc":"Extra classes."}
 ]} />

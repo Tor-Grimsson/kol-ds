@@ -92,8 +92,16 @@ body {
    Kolkrabbi yellow for the SITE; the design system's own showcase takes the theme's neutral pair
    back — ink on surface, white in dark — the same accent the apps already wear. Selection, focus
    rings and the editing overlays all read it. */
-:root {
+:root:not([data-theme-variant]) {
   --kol-accent-primary:        var(--kol-surface-on-primary);
   --kol-accent-on-primary:     var(--kol-surface-primary);
   --kol-accent-primary-strong: var(--kol-surface-on-primary);
+}
+/* A THEME VARIANT WEARS ITS OWN ACCENT (2026-12-03: kolbox's blue read as the ink in every preview, so the accent icon
+   button measured the ink). This file and kol-brand-color.css are unlayered and beat kol-theme's layered theme blocks;
+   under a theme variant the accent falls back to the theme's (`revert-layer`). */
+:root[data-theme-variant] {
+  --kol-accent-primary:        revert-layer;
+  --kol-accent-on-primary:     revert-layer;
+  --kol-accent-primary-strong: revert-layer;
 }

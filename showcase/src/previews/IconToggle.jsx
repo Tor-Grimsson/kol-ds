@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { IconToggle } from '@kolkrabbi/kol-component'
 
 /* mirror's studio chrome — Frame · Grid · Lock; size rides the toolbar picker */
-export const variants = ['default', 'danger']
-export const sizes = ['sm', 'md', 'xs']
+export const variants = ['default', 'danger', 'accent']
+export const sizes = ['sm', 'md', 'xs', '2xs']
 
 export default function IconTogglePreview({ variant = 'default', size = 'sm' }) {
   const [frame, setFrame] = useState(true)

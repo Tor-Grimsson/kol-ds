@@ -1,6 +1,6 @@
 import SpecimenRampSection from './SpecimenRampSection.jsx'
 import { RAMP_COLUMNS } from './SpecimenRampRow.jsx'
-import { RAMP, fontStack } from './specimenRamp.js'
+import { RAMP, fontStack, fontClass } from './specimenRamp.js'
 
 /* taxonomy-ok: nests SpecimenRampSection (relative). */
 
@@ -16,7 +16,7 @@ export default function SpecimenRamp({ font, sample }) {
   const head = 'm-0 text-[20px] leading-6 font-medium text-fg-64'
   return (
     <div className="flex flex-col gap-22">
-      <div className={RAMP_COLUMNS} style={{ fontFamily: fontStack(font) }}>
+      <div className={`${RAMP_COLUMNS} ${fontClass(font)}`} style={{ fontFamily: fontStack(font) }}>
         {['Step', 'Sample', 'Size', 'Line height', 'Tracking'].map((h) => <p key={h} className={head}>{h}</p>)}
       </div>
       <div className="flex flex-col gap-24">

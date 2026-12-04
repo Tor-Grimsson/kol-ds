@@ -352,9 +352,17 @@
 /* a lit toggle: the field wash and the ink; only the armed tool keeps the accent (plan-2026-11-23-editor-measured-against-figma W4) */
 .kol-tool-slot.is-lit { background-color: var(--kol-rail-field); color: var(--kol-surface-on-primary); }
 .kol-tool-slot.is-active { background-color: var(--kol-accent-primary); color: var(--kol-accent-on-primary); }
+/* `filled` (ToolRailSlotFilledAndGlyphSize, kol-fxr 2026-12-03): the field fill at rest, the strong field on hover, as ButtonSplit
+   `filled` (unset oq-08 and oq-16); `variant="action"` the split's corners (5); `join` squares the side that meets a neighbour */
+.kol-tool-slot.is-filled:not(.is-active):not(.is-lit) { background-color: var(--kol-rail-field, var(--kol-oq-08)); }
+.kol-tool-slot.is-filled:not(.is-active):not(.is-lit):enabled:hover { background-color: var(--kol-rail-field-strong, var(--kol-oq-16)); }
+.kol-tool-slot--action { border-radius: var(--kol-btn-split-radius, var(--kol-radius-5)); }
+.kol-tool-slot.is-join-left { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.kol-tool-slot.is-join-right { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 /* the dock's theme values (plan-2026-11-29-one-set-fold W4 run 1): `--kol-rail-line` its rules, `--kol-rail-field` a slot's
    hover and lit fill, unset (none) here, the kolbox theme its own. Folio's toolbar row is apps/folio's own since W4 */
 [data-theme-variant="kolbox"] :is(.kol-tool-rail--dock, .kol-tool-slot) { --kol-rail-line: var(--kol-ui-line); --kol-rail-field: var(--kol-ui-field); }
+[data-theme-variant="kolbox"] .kol-tool-slot { --kol-rail-field-strong: var(--kol-ui-field-strong); }
 /* the phone nav and the document title (W4 run 2) read the same two, and the field's lit fill and the title weight */
 [data-theme-variant="kolbox"] :is(.kol-phone-nav, .kol-document-title--breadcrumb) { --kol-rail-field: var(--kol-ui-field); --kol-rail-field-strong: var(--kol-ui-field-strong); --kol-rail-title-weight: var(--kol-ui-title-weight, 500); }
 
@@ -400,4 +408,47 @@
   --kol-menubar-lh: var(--kol-ui-text-lh);
   --kol-menubar-ls: var(--kol-ui-text-ls);
   --kol-menubar-weight: var(--kol-ui-label-weight, 500);
+}
+
+/* Breadcrumb (kol-shell; its look the theme's since BreadcrumbPart, kol-fxr 2026-12-03): the type and the gap its own rule
+   (was the `kol-float-hint` utility on the nav), unset the float hint and its inks: the crumbs and slashes oq-48, the
+   root the emphasis ink, a step oq-96 on hover, the page as its crumb. kolbox: the UI text, 4 apart, every crumb oq-64,
+   the page and the hover the ink. */
+.kol-breadcrumb {
+  gap: var(--kol-breadcrumb-gap, 8px);
+  font-family: var(--kol-breadcrumb-font, var(--kol-font-family-float));
+  font-size: var(--kol-breadcrumb-size, 12px);
+  line-height: var(--kol-breadcrumb-lh, 18px);
+  letter-spacing: var(--kol-breadcrumb-ls, normal);
+  font-weight: var(--kol-breadcrumb-weight, 400);
+  color: var(--kol-breadcrumb-ink, var(--kol-oq-48));
+}
+.kol-breadcrumb .kol-breadcrumb-crumb { gap: var(--kol-breadcrumb-gap, 8px); }
+.kol-breadcrumb .kol-breadcrumb-root { color: var(--kol-breadcrumb-root-ink, var(--kol-fg-emphasis)); }
+.kol-breadcrumb .kol-breadcrumb-page { color: var(--kol-breadcrumb-page-ink, inherit); }
+.kol-breadcrumb .kol-breadcrumb-root.kol-breadcrumb-page { color: var(--kol-breadcrumb-page-ink, var(--kol-breadcrumb-root-ink, var(--kol-fg-emphasis))); }
+.kol-breadcrumb .kol-breadcrumb-step:hover { color: var(--kol-breadcrumb-hover-ink, var(--kol-oq-96)); }
+/* `size="lg"`, the browser top bar's path (BreadcrumbTopBarSize, kol-fxr 2026-12-03): its own type and gap, falling back to
+   the base rung's where a theme sets none; kolbox 13 / 22 at 450, 16 apart */
+.kol-breadcrumb.kol-breadcrumb--lg {
+  --kol-breadcrumb-gap: var(--kol-breadcrumb-lg-gap, 8px);
+  --kol-breadcrumb-size: var(--kol-breadcrumb-lg-size, 12px);
+  --kol-breadcrumb-lh: var(--kol-breadcrumb-lg-lh, 18px);
+  --kol-breadcrumb-weight: var(--kol-breadcrumb-lg-weight, 400);
+}
+[data-theme-variant="kolbox"] {
+  --kol-breadcrumb-gap: 4px;
+  --kol-breadcrumb-lg-gap: 16px;
+  --kol-breadcrumb-lg-size: 13px;
+  --kol-breadcrumb-lg-lh: 22px;
+  --kol-breadcrumb-lg-weight: 450;
+  --kol-breadcrumb-font: var(--kol-font-family-sans);
+  --kol-breadcrumb-size: var(--kol-ui-text);
+  --kol-breadcrumb-lh: var(--kol-ui-text-lh);
+  --kol-breadcrumb-ls: var(--kol-ui-text-ls);
+  --kol-breadcrumb-weight: var(--kol-ui-row-weight, 400);
+  --kol-breadcrumb-ink: var(--kol-oq-64);
+  --kol-breadcrumb-root-ink: var(--kol-oq-64);
+  --kol-breadcrumb-page-ink: var(--kol-surface-on-primary);
+  --kol-breadcrumb-hover-ink: var(--kol-surface-on-primary);
 }

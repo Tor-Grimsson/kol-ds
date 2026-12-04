@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { PopoverPanel, Tooltip, usePopover } from '../utilities/Popover.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
+import { Menu } from './Menu.jsx'
 
 /* taxonomy-ok: molecule — two Buttons (atoms) and a divider, the ⌄ opening a PopoverPanel (utility) of rows */
 
@@ -17,6 +18,10 @@ import IconGlyph from '../utilities/IconGlyph.jsx'
  * @param {Function}  onClick        the main action
  * @param {Array}     [items]        `[{ label, icon?, onPress, disabled? }]` — the menu's rows
  * @param {Function}  [menu]         `(close) => ReactNode` — the menu's content instead of `items`
+ * @param {Array}     [groups]       `Menu`'s groups (`[[row], { title, rows }]`, rows with `check`, `shortcut`, …): the ⌄
+ *                                  opens the one `Menu` under it instead of the plain rows, in every shape that opens its
+ *                                  own menu (ButtonSplitMenuGroups, kol-fxr 2026-12-03: fxr's Preview menu)
+ * @param {Function}  [onSelect]     `(row) => void` — a pick from `groups`
  * ONE SPLIT, THREE SHAPES (plan-2026-11-29-one-set-fold W3 run 2), picked by what the caller passes, never by a theme:
  *   - the menu its own (the default): `items` (or `menu`) open under the ⌄ in a PopoverPanel at `placement`
  *     (`bottom-end`, the list's right edge under the split's right edge)
@@ -26,10 +31,16 @@ import IconGlyph from '../utilities/IconGlyph.jsx'
  *     `--kol-btn-split-fill`)
  *   - `iconOnly` (a glyph name, the tool dock's slot): a 32 tile and a 16 by 32 ⌄, 1 apart; `pressed` the armed look,
  *     `tooltip` the main half's tooltip label, `aria-label` the main half's name, `menuOpen` the ⌄'s menu is open (its
- *     quiet fill); the ⌄ is `onMenu`, else it opens `items` as above (`.kol-btn-split--icon`)
+ *     quiet fill); the ⌄ is `onMenu`, else it opens `items` as above (`.kol-btn-split--icon`). `iconSize` the main glyph's
+ *     box (22); `filled` the split's fill at rest on both halves, one step stronger on hover (over a picture;
+ *     ButtonControlSize32 amendment, kol-fxr 2026-12-03). Two hovers, both in use (his ruling 2026-12-03), as `variant`:
+ *     `tool` (the default) Figma's dock, the hovered half fills alone; `action` fxr's SplitButton (Figma's Present), a
+ *     hover on either half fills both, outer corners 5 and square where they meet, open the ⌄ in the accent tint and the
+ *     main half unfilled (`.kol-btn-split--action`)
  * @param {Function}  [onMenu]       the ⌄'s press when the host opens its menu
- * @param {'kolbox'|'folio'} [variant]  accepted (on the retirement ledger): `kolbox` draws the `onMenu` shape, `folio` the
- *                                  default. Folio's own split (its line, its green) is in `_tmp/2026-11-29-one-set-fold/`
+ * @param {'tool'|'action'|'kolbox'|'folio'} [variant]  with `iconOnly`: `tool` (default) or `action`, above. The old
+ *                                  theme words, accepted (on the retirement ledger): `kolbox` draws the `onMenu` shape,
+ *                                  `folio` the default; with `iconOnly` both draw `tool`. Folio's own split (its line, its green) is in `_tmp/2026-11-29-one-set-fold/`
  * @param {string}    [tone]         · {'xs'|'sm'|'md'|'lg'} [size='md']
  * @param {boolean}   [disabled]     the main action off; the menu still opens
  * @param {string}    [menuLabel='More actions']  the ⌄'s aria-label
@@ -39,12 +50,17 @@ import IconGlyph from '../utilities/IconGlyph.jsx'
 /* the old theme words: `kolbox` the host-menu shape, `folio` the default (W3 run 2, on the retirement ledger) */
 const THEME_WORDS = ['kolbox', 'folio']
 
-export default function ButtonSplit({ children, icon, onClick, items = [], menu, variant, tone, size = 'md', disabled = false, menuLabel = 'More actions', placement = 'bottom-end', className = '', accent, onMenu, menuOpen, iconOnly, pressed, tooltip, 'aria-label': ariaLabel }) {
+export default function ButtonSplit({ children, icon, onClick, items = [], menu, groups, onSelect, variant, tone, size = 'md', disabled = false, menuLabel = 'More actions', placement = 'bottom-end', className = '', accent, onMenu, menuOpen, iconOnly, iconSize = 22, filled = false, pressed, tooltip, 'aria-label': ariaLabel }) {
   const [open, setOpen] = useState(false)
-  const popover = usePopover({ open, onOpenChange: setOpen, placement, offset: 6, role: 'menu' })
+  const popover = usePopover({ open: open && !groups, onOpenChange: setOpen, placement, offset: 6, role: 'menu' })
   const dataAccent = accent === 'secondary' ? accent : undefined
   const close = () => setOpen(false)
   const pick = (it) => () => { if (it.disabled) return; it.onPress?.(); close() }
+  /* `groups`: the one Menu, anchored under the ⌄; the ⌄'s press toggles it */
+  const anchor = useRef(null)
+  const menuOfGroups = groups ? (
+    <Menu aria-label={menuLabel} anchor={anchor} placement={placement} open={open} onOpenChange={setOpen} onSelect={onSelect} groups={groups} />
+  ) : null
   /* the menu its own: the rows of `items` (or `menu`) in a PopoverPanel under the ⌄ */
   const panel = (
     <PopoverPanel popover={popover} panel={false} focus={false}
@@ -65,10 +81,11 @@ export default function ButtonSplit({ children, icon, onClick, items = [], menu,
     const main = (
       <button type="button" aria-label={ariaLabel} aria-pressed={!!pressed} disabled={disabled} onClick={onClick}
         className="kol-btn-split-main inline-flex size-8 shrink-0 items-center justify-center outline-none focus-visible:outline-solid focus-visible:outline-1">
-        <IconLoader name={iconOnly} size={22} className="kol-icon-hairline shrink-0" />
+        <IconLoader name={iconOnly} size={iconSize} className="kol-icon-hairline shrink-0" />
       </button>
     )
     const lit = menuOpen ?? (!onMenu && open)
+    const action = variant === 'action'
     const chevron = (
       <button type="button" aria-label={menuLabel} aria-expanded={!!lit} onClick={onMenu}
         className={`kol-btn-split-menu${lit ? ' is-open' : ''} inline-flex h-8 w-4 shrink-0 items-center justify-center outline-none focus-visible:outline-solid focus-visible:outline-1`}>
@@ -76,12 +93,14 @@ export default function ButtonSplit({ children, icon, onClick, items = [], menu,
       </button>
     )
     return (
-      <div data-accent={dataAccent} className={`kol-btn-split--narrow kol-btn-split--icon${pressed ? ' is-pressed' : ''} inline-flex shrink-0 gap-px ${className}`.trim()}>
+      <div data-accent={dataAccent} className={`kol-btn-split--narrow kol-btn-split--icon${action ? ' kol-btn-split--action' : ''}${action && lit ? ' is-open' : ''}${pressed ? ' is-pressed' : ''}${filled ? ' is-filled' : ''} inline-flex shrink-0 gap-px ${className}`.trim()}>
         {tooltip ? <Tooltip label={tooltip}>{main}</Tooltip> : main}
         {onMenu
           ? <Tooltip asChild label={menuLabel}>{chevron}</Tooltip>
-          : <span ref={popover.refs.setReference} {...popover.getReferenceProps()} className="inline-flex"><Tooltip asChild label={menuLabel}>{chevron}</Tooltip></span>}
-        {!onMenu && panel}
+          : groups
+            ? <span ref={anchor} className="inline-flex" onClick={() => setOpen((o) => !o)}><Tooltip asChild label={menuLabel}>{chevron}</Tooltip></span>
+            : <span ref={popover.refs.setReference} {...popover.getReferenceProps()} className="inline-flex"><Tooltip asChild label={menuLabel}>{chevron}</Tooltip></span>}
+        {!onMenu && (menuOfGroups ?? panel)}
       </div>
     )
   }
@@ -101,11 +120,11 @@ export default function ButtonSplit({ children, icon, onClick, items = [], menu,
     <div data-accent={dataAccent} className={`kol-btn-split inline-flex items-stretch ${className}`.trim()}>
       <Button {...shared} iconLeft={icon} iconSize={12} disabled={disabled} onClick={onClick} className="flex-1 min-w-0 rounded-r-none">{children}</Button>
       <span aria-hidden="true" className="w-px shrink-0 bg-oq-16" />
-      <span ref={popover.refs.setReference} {...popover.getReferenceProps()} className="inline-flex">
+      <span ref={groups ? anchor : popover.refs.setReference} {...(groups ? { onClick: () => setOpen((o) => !o) } : popover.getReferenceProps())} className="inline-flex">
         <Button {...shared} iconOnly="chevron-down" iconSize={12} pressed={open} aria-label={menuLabel}
           className="rounded-l-none" />
       </span>
-      {panel}
+      {menuOfGroups ?? panel}
     </div>
   )
 }

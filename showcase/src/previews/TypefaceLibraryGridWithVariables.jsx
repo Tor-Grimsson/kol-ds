@@ -3,14 +3,14 @@ import { TypefaceLibraryGridWithVariables } from '@kolkrabbi/kol-foundry'
 export const stage = 'full'
 
 /* FONT-ASSET SHIM — the grid's items map typeface names to fixed CSS families;
- * TGRoot is the real in-repo variable font (wght 100–900), the rest alias
- * distinct Right Grotesk cuts so every row renders live. */
+ * every family is its real in-repo font (public/fonts/tg-typefaces/; until 2026-12-03
+ * the other four aliased the old display face's cuts) so every row renders live. */
 const FONT_FACES = `
 @font-face { font-family: 'TGRoot'; src: url('/fonts/tg-typefaces/TGRotVF.ttf') format('truetype'); font-weight: 100 900; }
-@font-face { font-family: 'TGMalromur'; src: url('/fonts/right-grotesk/PPRightGrotesk-RegularItalic.woff2') format('woff2'); font-style: italic; }
-@font-face { font-family: 'TGGullhamrar'; src: url('/fonts/right-grotesk/PPRightGrotesk-Light.woff2') format('woff2'); }
-@font-face { font-family: 'TGTrollatunga'; src: url('/fonts/right-grotesk/PPRightGrotesk-Black.woff2') format('woff2'); }
-@font-face { font-family: 'TGDylgjur'; src: url('/fonts/right-grotesk/PPRightGrotesk-CompactBlack.woff2') format('woff2'); }
+@font-face { font-family: 'TGMalromur'; src: url('/fonts/tg-typefaces/TGMalromurItalicVF.ttf') format('truetype'); font-weight: 100 900; font-style: italic; }
+@font-face { font-family: 'TGGullhamrar'; src: url('/fonts/tg-typefaces/TGGullhamrarVF.ttf') format('truetype'); font-weight: 100 900; }
+@font-face { font-family: 'TGTrollatunga'; src: url('/fonts/tg-typefaces/TGTrollatunga-Regular.otf') format('opentype'); }
+@font-face { font-family: 'TGDylgjur'; src: url('/fonts/tg-typefaces/TGDylgjur-Regular.otf') format('opentype'); }
 `
 
 const TYPEFACES = [

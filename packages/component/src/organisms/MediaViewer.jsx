@@ -27,14 +27,15 @@ import FullscreenOverlay from '../molecules/FullscreenOverlay.jsx'
  *   (MediaPicker's Use / Copy URL) without forking a second lightbox
  */
 
-/* Inverse-tier chip tokens: the overlay scrim is surface-inverse, and .kol-overlay
- * carries no surface-context class, so the standard fg ramp doesn't flip there. */
+/* ALWAYS DARK: the viewer sits on the 48 % black scrim over the media, whatever the page's mode, so its chips, caption
+ * and position set the dark mode on themselves and take the plain steps (W1.2, 2026-12-03: a part sets its mode, the
+ * inverse ladder retired). */
 /* FIXED at the viewport edges, never inside the sheet (DocPageAndKindShowcase,
  * kol-r2b2 2026-08-27 — absolute to the stage they sat inside the plate and
  * centred on stage + caption, "too low"); the body stops 10rem short of the
  * edges so nothing runs under them. */
 const CHIP =
-  'kol-embla-btn fixed top-1/2 z-10 hidden -translate-y-1/2 items-center justify-center border border-fg-inverse-16 text-inverse hover:border-fg-inverse-32 md:flex'
+  'dark kol-embla-btn fixed top-1/2 z-10 hidden -translate-y-1/2 items-center justify-center border border-fg-16 text-emphasis hover:border-fg-32 md:flex'
 
 /* Mounted only while the overlay is open, so embla initializes fresh each open
  * with `startIndex` frozen at mount — no reInit games on later index changes. */
@@ -90,7 +91,7 @@ function ViewerStage({ media, index, onIndexChange }) {
                 <img src={item.url} alt={item.alt || ''} className="max-h-[90vh] max-w-full object-contain" />
               )}
               {item.caption && (
-                <figcaption className="kol-helper-12 text-fg-inverse-64">{item.caption}</figcaption>
+                <figcaption className="dark kol-helper-12 text-fg-64">{item.caption}</figcaption>
               )}
             </figure>
           ))}
@@ -134,7 +135,7 @@ export default function MediaViewer({ open, media = [], index = 0, onIndexChange
       <ViewerStage media={media} index={index} onIndexChange={onIndexChange} />
       {/* on a phone the chips are off and a swipe pages — the position says there is more */}
       {media.length > 1 && (
-        <div className="md:hidden mt-3 text-center kol-helper-12 text-fg-inverse-64" aria-live="polite">{index + 1} / {media.length}</div>
+        <div className="dark md:hidden mt-3 text-center kol-helper-12 text-fg-64" aria-live="polite">{index + 1} / {media.length}</div>
       )}
       {actionRow && (
         <div className="mt-4 flex items-center justify-center gap-2">{actionRow}</div>

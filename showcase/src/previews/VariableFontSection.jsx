@@ -7,11 +7,11 @@ export const stage = 'full'
 export default function VariableFontSectionPreview() {
   return (
     <VariableFontSection
-      fontFamily='"Right Grotesk", system-ui, sans-serif'
+      fontFamily='"Special Gothic", system-ui, sans-serif'
       badgeText="Variable axis"
       text="Kolkrabbi"
-      minWeight={300}
-      maxWeight={900}
+      minWeight={400}
+      maxWeight={700}
     />
   )
 }

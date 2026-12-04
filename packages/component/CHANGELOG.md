@@ -1,5 +1,86 @@
 # @kolkrabbi/kol-component
 
+## 0.404.0 — 2026-12-03
+
+Needs kol-theme ≥ 0.248.0.
+
+- **IconFrame `color` and `size="3xs"`** (lobby IconFramePaletteColorAnd16): a palette fill (blue, teal, green, yellow, red, orange, purple, neutral) with the glyph in the ink that reads on it, and the 16 mark rung at radius 2 with a 12 glyph. Unset, as before.
+
+## 0.403.0 — 2026-12-03
+
+Needs kol-theme ≥ 0.247.0. kol-fxr's plan 90 § 4.9 follow-ups, batch three.
+
+- **Input `unitQuiet`** (lobby InputBareUnitQuiet): under `variant="bare"` the unit in the affixes' muted ink, 2 after the value; unset as before.
+- **MediaTile pick `nameInside`: a column** (lobby MediaTileNameInsideColumn): the picture at its own size, the caption under it, both centred.
+- **OptionRow `height` is the whole height** (lobby OptionRowFitsControl24): border inside it, so `height={24}` with a 24 control is 24; 28 and 56 rows measure as before.
+- **TabsDocument `trailing`** (lobby TabsDocumentTrailingSlot): a node inside the strip at its right edge, on its ground and over its line.
+- **ToolRailSlot `filled`, `iconSize`, `variant="action"`, `join`** (lobby ToolRailSlotFilledAndGlyphSize): the dock's slot unchanged unset.
+
+## 0.402.0 — 2026-12-03
+
+Needs kol-theme ≥ 0.246.0. kol-fxr's plan 90 § 4.9 follow-ups, batch two.
+
+- **Button `narrow`** (lobby ButtonIconOnlyOutlineKolbox, follow-up): a labelled button 8 in at the sides, any rung (Figma's lg); folio's labelled lg keeps 12, so both ship.
+- **CommandOverlay `size="md"`** (grouped; lobby CommandOverlayKolboxSizes): Figma's quick actions window, panel 586, field and rows 32, type 13 / 22 at 450, tabs 24; `lg` as before.
+- **MediaTile pick: `aspect`, `nameWrap`, `nameInside`, rest props** (lobby MediaTilePickAspectAndName): `aria-label`, `title` and `data-*` land on the button.
+- **OptionRow `leadingLabelled`, `height`, a focus line** (lobby OptionRowLeadingReachable).
+- **SwatchStack: the four names as props and `variant="square"`** (lobby SwatchStackLabelsAndSquareChips).
+- **TabsDocument `closeLabel`, middle press closes, `shrink`** (lobby TabsDocumentCloseLabelAndMiddlePress).
+
+## 0.401.0 — 2026-12-03
+
+Needs kol-theme ≥ 0.245.0. kol-fxr's plan 90 § 4.9 follow-ups, batch one.
+
+- **AccountMenu compact `showName`: fixed** (lobby AccountMenuCompactShowNameCaret): picture, caret, then the name 8 after; under kolbox the caret's disc lay over the name's last letters.
+- **ButtonSplit `groups` and `onSelect`** (lobby ButtonSplitMenuGroups): the ⌄ opens the one `Menu` (rules between groups, checked rows) in every shape that opens its own menu; `items` as before.
+- **Breadcrumb `size="lg"`** (lobby BreadcrumbTopBarSize): the browser top bar's path; `sm` as before.
+- **New export `ToolRailSlot`** (lobby ToolRailSlotToComponent): the dock's slot moved from kol-shell, same API and markup.
+- **Input `variant="bare"`: `minChars`** (default 6) **and the unit in the value's type** (lobby InputBareNarrowAndUnit).
+
+## 0.400.0 — 2026-12-03
+
+Needs kol-theme ≥ 0.244.0. A part sets its mode (plan-2026-12-03-color-styles-and-ladders W1.2).
+
+- **MediaViewer** chips, caption and position set the dark mode on themselves and take the plain steps (they always sit on the black scrim). On a dark page they now draw light ink, where the retired inverse ink drew dark ink on the scrim; on a light page the white shifts slightly (#fcfbf8 to #fafafa, kolbox #f9f5d7 to #ffffff).
+- **ContentText** `card` (the showcase drawer) reads the inverse surface's ink directly, the same colors as before.
+
+## 0.399.0 — 2026-12-03
+
+- **New export `Breadcrumb`** (moved from kol-shell; user ruling: a control, not a frame, and kol-fxr imports kol-component alone). Same API, markup and classes as kol-shell 0.138.0's; its look stays in kol-theme `.kol-breadcrumb`.
+
+## 0.398.0 — 2026-12-03
+
+Needs kol-theme ≥ 0.243.0.
+
+- **ButtonSplit `iconOnly`: `variant="tool"` and `variant="action"`** (lobby ButtonControlSize32 follow-up, his ruling: both hovers ship). `tool`, the default, is the look as it was (Figma's dock, the hovered half fills alone); `action` is fxr's SplitButton (a hover on either half fills both, outer corners 5 and square where they meet, open the ⌄ in the accent tint and the main half unfilled). `kolbox` and `folio` draw as before.
+
+## 0.397.0 — 2026-12-03
+
+Needs kol-theme ≥ 0.242.0. Amendments from kol-fxr plan 90 § 2.1.
+
+- **ButtonSplit `iconOnly`: `iconSize` and `filled`** (lobby ButtonControlSize32, amended): the main glyph's box (22 as before) and the fill at rest on both halves; the hover stays per half.
+- **AccountMenu compact: the chevron has its own box** (lobby AccountMenuShowsName, amended), which kolbox draws as a disc over the picture's edge; the default theme is unchanged.
+
+## 0.396.0 — 2026-12-03
+
+- **Avatar: a 24 rung, `ring` and `onRemove`** (lobby AvatarSize24RingRemove, kol-fxr). `size="24"` is a 24 disc (no size name owns 24, so the rung is named by its px, as `--kol-ctl-24`). `ring` draws a 1px line outside the disc in `--kol-ui-line`, `--kol-oq-08` where a theme does not set it, so the disc keeps its size. `onRemove` makes the avatar a `<button>` named by `removeLabel` (default `'Remove picture'`): the overlay scrim and the `x` over the disc, opacity 0 at rest, 1 on hover and keyboard focus. Every existing call draws as before.
+- **Button: kolbox `lg` is 32** (lobby ButtonControlSize32): a labelled `size="lg"` button 32 high, an icon-only one a 32 square with a 20 glyph; xs, sm and md stay 24. The default theme is unchanged.
+- **Button `variant="field"` and `muted`** (lobby ButtonFieldVariant): a field-looking button that opens a popover; left-aligned, fills its cell, an `iconComponent` node is its leading swatch (no icon name needed), the label truncates; `pressed` or `aria-expanded` draws a 1px accent line inside; `muted` the label in oq-64.
+- **MenuTrigger `leading`, `chevron`, `size`; Menu `head`; new export `MenuHead`** (lobby MenuTriggerLeadingAndMenuHead): `leading` a node before the label in place of `icon`, `chevron` the small chevron after it, `size` now honoured (default sm, as it always drew). `head` sits above the search and rows and stays put while they scroll; `MenuHead` draws an avatar centred over a label. AccountMenu's icon-only trigger no longer passes its `size`, so it stays the sm it always drew.
+- **AccountMenu `showName`** (lobby AccountMenuShowsName): the name beside the circle inside the one trigger, 8 after it, truncating; the trigger fills its row. Both forms; the full form's trigger is MenuTrigger with the circle as `leading`.
+- **Input `variant="bare"`** (lobby InputIconGapAndBareVariant): no chrome, as wide as its text (6 characters at least), the row's type and ink, no focus line; `onCommit` as every Input. kolbox md with a glyph takes 8 in and 10 to the text (kol-theme).
+- **IconToggle `size="2xs"` and `tone="accent"`** (lobby IconToggle2xsAccentTone): 20 square with a 12 glyph; the on ink the accent. kolbox draws off in oq-64, the ink on hover, the accent's 1px focus line; still no ground.
+- **OptionRow `description` and its theme values** (lobby OptionRowKolboxSelectedAndDescription): a muted second line under the label; the row's height at xs, padding, type, inks and fills are `--kol-option-row-*` (its type now its own rule, the same mono 12 or 14 by default). kolbox: 24, 8 in, the UI text, the field on hover and active, selected the accent tint with the accent ink. `ROW_FILL` and `ROW_HEIGHT.xs` read the same properties first.
+- **CloseButton `variant="media"`** (lobby CloseButtonOverMedia): the round 44 close over full-screen media, on the overlay scrim, the white `x` at 20 in every theme, one step darker on hover, a white focus line.
+- **TabsRow `orientation="vertical"`** (lobby TabsRowVerticalWithNote): the tabs in a column, `aria-orientation`, up and down keys (wrapping), a tab's `note` under its label, the lit tab on the field with a 2 by 18 accent bar.
+- **TabsDocument: a tab's `pinned`, `dragRegion`, `inset`** (lobby TabsDocumentPinnedTabAndDragRegion): a pinned tab is icon only, a 40 square, no close, not draggable, its label the tooltip and name; `dragRegion` attributes go on the strip and its empty space; `inset` is space before the first tab.
+- **New export `ButtonGrip`; `usePointerSort` exported** (lobby ButtonGripPart): the handle a row is reordered by, 20 wide by its row's height, the 12 grip glyph; `onPointerDown` starts the host's drag, ArrowUp and ArrowDown call `onMove(-1 or 1)`. StepList's grip is now ButtonGrip, so its rows also move by key.
+- **New export `SliderStops`** (lobby SliderStopsGradient): the stops of a gradient over its bar; each stop a keyboard slider (Left and Right 1 %, Shift 10 %, Delete above `min`), a press on the bar adds, a drag 32 off removes. Holds no state.
+- **MediaTile `variant="pick"` and `disabled`** (lobby MediaTilePickVariant): a real button pressed once to pick, `aria-pressed`, no second-press open, no more button, no marquee; hover the field, picked the accent tint.
+- **SwatchStack `onPick`** (lobby SwatchStackPickPerChip): a chip's own press picks its paint with `aria-pressed`; without it every chip swaps as before.
+- **Tag: the dismiss is named and reachable** (lobby TagDismissNamedAndReachable): a real button named `removeLabel` (default "Remove <text>") in the Tab order; with `onRemove` alone the tag is a span (it was a button that did nothing), with `onClick` too the label and the dismiss are sibling buttons.
+- Needs kol-theme ≥ 0.241.0.
+
 ## 0.395.0 — 2026-12-02
 
 - **The confirm, prompt and form footer's cancel takes a ground** (lobby ConfirmCancelHasNoGround, kol-fxr): it was `tone="ghost"`, bare text beside the filled OK, so a cancel that is a real second choice (`cancelLabel: 'New file'`) read as a label. It is now `tone="secondary"`: the page surface in the default theme, the field in kolbox. OK is unchanged. No new option.

@@ -57,11 +57,23 @@ import { glyphSize } from '../hooks/glyphLadders.js'
  * @param {boolean}  frame     the box and its padding (default true); false = the glyph alone
  * @param {boolean}  states    alias of `hover` (kept — every `states={false}` call site reads the same)
  * @param {'xs'|'sm'|'md'|'lg'} size  the rung (default 'sm'); match the row it sits in
+ * @param {'media'} [variant] `media` (CloseButtonOverMedia, kol-fxr 2026-12-03): the close over full-screen media, a round
+ *                             44 (`--kol-ctl-44`, the touch size) on the overlay scrim with the white `x` at 20 in every
+ *                             theme, one step darker on hover, a white focus line; `size`, `hover`, `frame`, `states` unread
  * @param {string}   label     accessible name (default 'Close')
  * @param {string}   className extra classes — positioning, never chrome
  */
-export default function CloseButton({ onClick, size = 'sm', label = 'Close', hover, frame = true, states = true, className = '', ...rest }) {
+export default function CloseButton({ onClick, size = 'sm', label = 'Close', hover, frame = true, states = true, variant, className = '', ...rest }) {
   const washes = hover ?? states
+  if (variant === 'media') {
+    /* the scrim and white ink stay the same in every theme: it sits on a picture (FieldRow's remove badge does the same) */
+    return (
+      <button type="button" onClick={onClick} aria-label={label}
+        className={`kol-overlay-scrim inline-flex size-[var(--kol-ctl-44)] shrink-0 cursor-pointer items-center justify-center rounded-full border-0 p-0 text-white outline-none hover:bg-[color-mix(in_srgb,var(--kol-color-ab-black)_64%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--kol-color-ab-white)] ${className}`.trim()} {...rest}>
+        <IconLoader name="x" size={20} />
+      </button>
+    )
+  }
   if (!frame) {
     return (
       <button type="button" onClick={onClick} aria-label={label} className={`inline-flex shrink-0 items-center justify-center bg-transparent border-none p-0 cursor-pointer text-oq-96 ${className}`.trim()} {...rest}>

@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import Button from '../atoms/Button.jsx'
+import ButtonGrip from '../atoms/ButtonGrip.jsx'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import usePointerSort from '../hooks/usePointerSort.js'
 
@@ -73,16 +74,10 @@ export default function StepList({
           >
             {/* the drop mark: a 1px accent line above or below the row under the pointer */}
             {mark && <span aria-hidden="true" className={`absolute left-2 right-2 h-px ${mark}`} style={{ background: 'var(--kol-accent-primary)' }} />}
+            {/* the one grip (ButtonGrip, 2026-12-03): the pointer drag, and ArrowUp / ArrowDown move the row by one */}
             {grab && (
-              <button
-                type="button"
-                aria-label={`Reorder step ${i + 1}`}
-                className="cursor-grab shrink-0 touch-none border-0 bg-transparent p-0"
-                onPointerDown={(e) => startDrag(e, i, rows())}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <IconLoader name="drag-handle" size={12} className="text-oq-48" />
-              </button>
+              <ButtonGrip label={`Reorder step ${i + 1}`} onPointerDown={(e) => startDrag(e, i, rows())}
+                onMove={(d) => { const to = i + d; if (to >= 0 && to < items.length) onMove(i, to) }} />
             )}
             {arrows && (
               <span className="flex shrink-0 items-center">

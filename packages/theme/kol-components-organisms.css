@@ -266,7 +266,7 @@
  * Port notes (from apps/brand kol-site.css `.site-feature*`):
  *   - text-transform: uppercase DROPPED from kicker / meta-label / caption —
  *     KOL rule: author casing at the call site.
- *   - Hardcoded "Right Grotesk" / "Right Grotesk Text" / "Right Grotesk Wide"
+ *   - Hardcoded display-face families (base, Text and Wide cuts)
  *     families → var(--kol-font-family-sans) (this theme tokenizes only
  *     sans / sans-narrow / sans-compact; no Text/Wide tokens).
  *   - App `--kol-pad-page-*` padding and the shared `.site-*` full-bleed
@@ -350,7 +350,7 @@
 .kol-header-lede-app,
 .kol-header-lede-section {
   /* THE HEADER'S DESCRIPTION (Round 11, approved 2026-10-18 — sizes after Material 3's title large and
-   * body large): Right Grotesk Light, opened tracking, the mono body's 72% ink. Regular 400 at 16 read heavy,
+   * body large): the sans at Light, opened tracking, the mono body's 72% ink. Regular 400 at 16 read heavy,
    * small and tight beside the mono. */
   margin: 0;
   font-family: var(--kol-font-family-sans);
@@ -1184,6 +1184,20 @@
 .kol-command-panel .kol-command-foot button:hover { color: var(--kol-surface-on-primary); }
 .kol-command-panel .kol-command-hint { font-family: var(--kol-font-family-mono); font-size: 10px; line-height: 14px; color: var(--kol-oq-64); }
 .kol-command-panel .kol-command-body { font-family: var(--kol-font-family-sans); font-size: 11px; font-weight: 400; line-height: 15px; color: var(--kol-oq-64); }
+/* `size="md"`, Figma's quick actions window (CommandOverlayKolboxSizes, kol-fxr 2026-12-03, read from the live editor's DOM):
+   panel 586, radius 13; the field Input md at 32, radius 5, the lens drawn 20 in a 32 box (6 in, 10 to the text: the text
+   44 from the panel's left); tabs the track's control height, radius 5, 550 lit and 450 else; titles 11 / 16 at 450; rows
+   32, radius 5, the glyph's box 24, the type 13 / 22 at 450 */
+.kol-command-panel.kol-command-panel--md { width: var(--kol-command-w-md, 586px); border-radius: var(--kol-command-r-md, 13px); }
+.kol-command-panel.kol-command-panel--md .kol-input.kol-control-md {
+  --kol-input-h: 32px; --kol-input-px: 6px; --kol-input-gap: 10px; --kol-input-icon: 20px; --kol-input-r: var(--kol-radius-5); --kol-input-slot-scale: 0;
+  --kol-input-font: var(--kol-font-family-sans); --kol-input-size: 13px; --kol-input-lh: 22px; --kol-input-ls: normal; --kol-input-weight: 450;
+}
+.kol-command-panel.kol-command-panel--md .kol-tabs-tab { border-radius: var(--kol-radius-5); font-weight: 450; }
+.kol-command-panel.kol-command-panel--md .kol-tabs-tab.is-active { font-weight: 550; }
+.kol-command-panel.kol-command-panel--md .kol-command-group { line-height: 16px; font-weight: 450; }
+.kol-command-panel.kol-command-panel--md .kol-tree-row--list { border-radius: var(--kol-radius-5); font-size: 13px; line-height: 22px; font-weight: 450; }
+.kol-command-panel.kol-command-panel--md .kol-tree-row--list > .kol-icon-hairline:first-child { margin-inline: 2px; }
 
 /* Table list and FileTable (kolbox's FileList with its head and rows; `variant="list"` and FileTable since
    plan-2026-11-29-one-set-fold W5, was `.kol-table--kolbox`): the head Inter 11 / 16 at 450 in the muted ink, the sorted

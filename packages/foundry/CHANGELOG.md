@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-foundry
 
+## 0.17.0 — 2026-12-03
+
+- **BREAKING (moved asset paths): every font URL is under `/fonts/tg-typefaces/`.** `typefaceConfig` named `/fonts/TGMalromur…`, `/fonts/TGDylgjur-Regular.otf`, `/fonts/TGGullhamrarVF.ttf` and `/fonts/TGTrollatunga-Regular.otf`, and `GlyphMetricsGrid`'s default named `/fonts/tg-foundry/TGMalromurItalicVF.ttf`; all are now `/fonts/tg-typefaces/<file>`. Serve the foundry's latest exports (`kol-foundry/typefaces/*/export/`) in that folder.
+
 ## 0.16.0 — 2026-11-08
 
 - Renders `IconLoader` (kol-icons' `Icon`, renamed; `Icon` is its deprecated alias). Peer `@kolkrabbi/kol-icons` >=0.68.0.

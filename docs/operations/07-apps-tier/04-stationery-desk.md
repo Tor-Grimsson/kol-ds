@@ -45,7 +45,7 @@ related:
 
 ## Desk
 
-Rebuilt 2026-10-27 (StationeryFromBranding, kol-hq): every layout on kol-branding's `/guide/stationery` canvas page, as plain HTML in `apps/stationery/src/boards/`, each in its own iframe on the desk, in the canvas's row groups. The layouts are kept; the content is VOYAGER's (`apps/voyager-fixture`). No Kolkrabbi or personal detail is on the desk. The 2026-10-20 desk (the iCloud brand sheets, the real invoices, the quote mockups) is in `_tmp/2026-10-27-stationery-desk/`.
+Rebuilt 2026-10-27 (StationeryFromBranding, kol-hq): every layout on kol-branding's `/guide/stationery` canvas page, as plain HTML in `apps/stationery/src/boards/`, each in its own iframe on the desk, in the canvas's row groups. The layouts are kept; the content is VOYAGER's (`apps/voyager-fixture`). No Kolkrabbi or personal detail is on the desk. The 2026-10-20 desk (the iCloud brand sheets, the real invoices, the quote mockups) is in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/031-brand/stationery-desk/`.
 
 | Row | Boards |
 |---|---|

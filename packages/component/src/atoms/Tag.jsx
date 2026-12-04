@@ -42,7 +42,11 @@ const PALETTE = new Set(['blue', 'teal', 'green', 'yellow', 'red', 'orange', 'pu
  * @param {boolean}   hash       prepend `#` (default true); false for plain labels
  * @param {string}    icon       leading icon name
  * @param {number|string} count  a count after the label (row 56): mono, one step down
- * @param {Function}  onRemove   renders the dismiss affordance
+ * @param {Function}  onRemove   renders the dismiss: a real button, reached by Tab (TagDismissNamedAndReachable, kol-fxr
+ *                               2026-12-03; it was an unnamed `span role="button"` inside the tag's button). With `onRemove`
+ *                               alone the tag is a span; with `onClick` too the label is a button and the dismiss its
+ *                               sibling, never one inside the other
+ * @param {string}    removeLabel the dismiss's name; default `Remove <text>`
  * @param {Function}  onClick    makes it a <button>
  */
 export default function Tag({
@@ -55,6 +59,7 @@ export default function Tag({
   icon,
   count,
   onRemove,
+  removeLabel,
   onClick,
   color,
   className = '',
@@ -67,8 +72,10 @@ export default function Tag({
    * hover and active stay the variant's own; `dark` and unknown keys stay neutral. Status is Badge's
    * job (success · warning · error · info), not a Tag color. */
   const hue = PALETTE.has(color) ? `var(--kol-palette-${color})` : null
-  const isInteractive = !!(onClick || onRemove)
-  const Element = isInteractive ? 'button' : 'span'
+  const isInteractive = !!onClick
+  /* both handlers: the tag is a span holding two sibling buttons, the label's and the dismiss */
+  const split = !!(onClick && onRemove)
+  const Element = isInteractive && !split ? 'button' : 'span'
   const iconSize = ICON_SIZES[size] || 12
   const content = children ?? text
 
@@ -104,26 +111,34 @@ export default function Tag({
     onRemove?.(e)
   }
 
-  return (
-    <Element
-      {...props}
-      type={isInteractive ? 'button' : undefined}
-      className={classes}
-      style={hue ? { ...style, '--kol-tag-hue': hue } : style}
-      onClick={onClick}
-    >
+  const body = (
+    <>
       {icon && <IconLoader name={icon} size={iconSize} />}
       <span>{hash ? '#' : ''}{content}</span>
       {count != null && <span className="kol-tag-count">{count}</span>}
+    </>
+  )
+
+  return (
+    <Element
+      {...props}
+      type={Element === 'button' ? 'button' : undefined}
+      className={classes}
+      style={hue ? { ...style, '--kol-tag-hue': hue } : style}
+      onClick={split ? undefined : onClick}
+    >
+      {split
+        ? <button type="button" onClick={onClick} className="inline-flex cursor-pointer items-center gap-[inherit] border-0 bg-transparent p-0 font-[inherit] text-[length:inherit] text-inherit">{body}</button>
+        : body}
       {onRemove && (
-        <span
-          role="button"
-          tabIndex={-1}
+        <button
+          type="button"
+          aria-label={removeLabel ?? `Remove ${typeof content === 'string' ? content : text ?? 'tag'}`}
           className="kol-tag-dismiss"
           onClick={handleRemove}
         >
           <IconLoader name="x" size={iconSize} />
-        </span>
+        </button>
       )}
     </Element>
   )

@@ -508,7 +508,10 @@ function CommandOverlayDefault({
  * hint, kbd, disabled, disabledHint, items, open }] }] (a row with `items` is a fold), `active` (an index into the rows in
  * group order), `onActive(index)`, `empty` (what can be searched, said when nothing is found: plan-2026-11-19 C5.1b). Keys
  * in the field: ↑↓ move the lit row over disabled rows, Enter runs it, Tab and ⇧Tab step the tabs, → and ← open and close
- * a fold while the field is empty, ⌘↵ all folds; Escape is the layer's. Its look is `--kol-command-*` in kol-theme. */
+ * a fold while the field is empty, ⌘↵ all folds; Escape is the layer's. Its look is `--kol-command-*` in kol-theme.
+ * `size`: 'lg' (unset) as above; 'md' Figma's quick actions window (CommandOverlayKolboxSizes, kol-fxr 2026-12-03, his
+ * "the text is wayy to big"): panel 586, radius 13, the field 32 (Input md, the lens in a 32 box, the text 44 from the
+ * panel's left), tabs 24, rows 32 touching, 8 in, the glyph's 24 box 4 in and the label 8 after it, type 13 / 22 at 450. */
 function MatchLabel({ label, query }) {
   /* a label the host has marked itself (a node) is drawn as it is */
   if (typeof label !== 'string') return label
@@ -519,9 +522,12 @@ function MatchLabel({ label, query }) {
 const FootKey = ({ k, children }) => <span className="flex items-center gap-1"><KbdKeys size="sm" keys={k} />{children}</span>
 /* a fold's rows indented to its label: the row's 12 inset, the 20 icon and its 12 gap */
 const FOLD_INDENT = { paddingLeft: 'calc(var(--kol-spacing-3) * 2 + 20px)' }
+/* md: the row's 4 inset, the glyph's 24 box and its 8 gap */
+const FOLD_INDENT_MD = { paddingLeft: 36 }
 
-function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQueryChange, placeholder = 'Search tools, actions, pages…', tabs = [], tab, onTab, groups = [], active = -1, onActive, onSelect, empty, mark = '⌘K', 'aria-label': ariaLabel }) {
+function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQueryChange, placeholder = 'Search tools, actions, pages…', tabs = [], tab, onTab, groups = [], active = -1, onActive, onSelect, empty, mark = '⌘K', size = 'lg', 'aria-label': ariaLabel }) {
   const field = mode !== 'shortcuts'
+  const md = size === 'md'
   const input = useRef(null)
   const panel = useRef(null)
   const list = useRef(null)
@@ -595,13 +601,13 @@ function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQ
         data-kolbox-search=""
         tabIndex={field ? undefined : -1}
         onKeyDown={field ? undefined : key}
-        className="kol-command-panel kol-overlay-surface mt-[20vh] flex max-w-[calc(100vw-var(--kol-spacing-8))] flex-col self-start overflow-hidden outline-none"
+        className={`kol-command-panel${md ? ' kol-command-panel--md' : ''} kol-overlay-surface mt-[20vh] flex max-w-[calc(100vw-var(--kol-spacing-8))] flex-col self-start overflow-hidden outline-none`}
       >
         {field && (
           <div className="flex flex-col gap-2 p-2">
             <Input
               ref={input}
-              size="lg"
+              size={md ? 'md' : 'lg'}
               iconLeft="search"
               placeholder={placeholder}
               aria-label="Search"
@@ -613,7 +619,7 @@ function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQ
               onChange={(e) => onQueryChange?.(e.target.value)}
               onKeyDown={key}
               slotRight={!query && mark && <KbdKeys size="sm" keys={mark} />} />
-            {tabs.length > 0 && <TabsRow variant="track" tabs={tabs} value={tab} onChange={onTab} className="h-10! w-full [&>button]:flex-1 [&>button]:px-4" />}
+            {tabs.length > 0 && <TabsRow variant="track" tabs={tabs} value={tab} onChange={onTab} className={md ? 'w-full [&>button]:flex-1 [&>button]:px-4' : 'h-10! w-full [&>button]:flex-1 [&>button]:px-4'} />}
           </div>
         )}
         {(rows.length > 0 || field) && (
@@ -624,10 +630,10 @@ function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQ
                 {empty && <span className="kol-command-group">{empty}</span>}
               </div>
             )}
-            {rows.length > 0 && <div ref={list} id={listId} role="listbox" className={`flex h-80 flex-col gap-0.5 overflow-y-auto px-2 ${field ? '' : 'pt-2'}`}>
+            {rows.length > 0 && <div ref={list} id={listId} role="listbox" className={`flex h-80 flex-col ${md ? '' : 'gap-0.5 '}overflow-y-auto px-2 ${field ? '' : 'pt-2'}`}>
               {shown.map((g, gi) => (
                 <Fragment key={gi}>
-                  {g.title && g.rows.length > 0 && <div className="kol-command-group shrink-0 px-3 pt-3 pb-2 tracking-wider uppercase">{g.title}</div>}
+                  {g.title && g.rows.length > 0 && <div className={`kol-command-group shrink-0 ${md ? 'px-2' : 'px-3'} pt-3 pb-2 tracking-wider uppercase`}>{g.title}</div>}
                   {g.rows.map((r) => {
                     const i = ++n
                     const hint = (r.disabled && r.disabledHint) || r.hint
@@ -648,14 +654,14 @@ function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQ
                           /* `body`, an optional second line (Folio's word): the row grows to hold it; a row without one is as before */
                           ? <span className="flex min-w-0 flex-col"><span className="truncate"><MatchLabel label={r.label} query={query} /></span><span className="kol-command-body truncate">{r.body}</span></span>
                           : <MatchLabel label={r.label} query={query} />}
-                        className={r.body ? 'h-auto! min-h-10 py-1.5' : undefined}
+                        className={r.body ? `h-auto! ${md ? 'min-h-8' : 'min-h-10'} py-1.5${md ? ' gap-2!' : ''}` : md ? 'h-8! gap-2!' : undefined}
                         active={i === active}
                         disabled={r.disabled}
                         onMouseDown={(e) => e.preventDefault()}
                         onMouseEnter={() => !r.disabled && onActive?.(i)}
                         onClick={() => pick(r)}
                         trailing={hint && (r.kbd && hint === r.hint ? <KbdKeys keys={hint} size="md" className="pl-3" /> : <span className="kol-command-hint max-w-1/2 shrink-0 truncate pl-3">{hint}</span>)}
-                        {...(r.of ? { style: FOLD_INDENT } : {})}
+                        {...(r.of ? { style: md ? FOLD_INDENT_MD : FOLD_INDENT } : md ? { style: { paddingLeft: 4 } } : {})}
                       />
                     )
                   })}

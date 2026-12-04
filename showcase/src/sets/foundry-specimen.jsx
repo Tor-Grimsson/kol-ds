@@ -23,24 +23,22 @@ export const stage = 'full'
 
 /* FONT-ASSET CONTRACT
  * -------------------
- * The specimen renders in "Right Grotesk" — the family already @font-face'd by
- * @kol/theme (weights 100–900 as discrete static faces), so it EXISTS in-repo
- * and needs no extra asset. Because it is not a true variable font, the weight
- * slider snaps between those discrete weights rather than morphing continuously
- * — swap in a variable .ttf to get a smooth axis. GlyphMetricsGrid parses REAL
+ * The specimen renders in "Special Gothic" — the family already @font-face'd by
+ * @kol/theme (one variable face, weight 400 to 700, no italic), so it EXISTS
+ * in-repo and needs no extra asset. GlyphMetricsGrid parses REAL
  * metrics from the served static TTF at
- * /fonts/right-grotesk-ttf/PPRightGrotesk-Regular.ttf via opentype.js (a peer
+ * /fonts/special-gothic/SpecialGothic-Regular.ttf via opentype.js (a peer
  * dep, dynamically imported): after a central `pnpm install` the baseline /
  * x-height / cap / ascender / descender overlay draws from the font's own OS/2 +
  * hhea tables; without opentype installed the grids still render, minus the
  * overlay lines. */
 
-const FAMILY = "'Right Grotesk', system-ui, sans-serif"
-const METRICS_FONT_URL = '/fonts/right-grotesk-ttf/PPRightGrotesk-Regular.ttf'
+const FAMILY = "'Special Gothic', system-ui, sans-serif"
+const METRICS_FONT_URL = '/fonts/special-gothic/SpecialGothic-Regular.ttf'
 
 const TYPEFACE = {
-  id: 'Right Grotesk',
-  displayName: 'Right Grotesk',
+  id: 'Special Gothic',
+  displayName: 'Special Gothic',
   fontFamily: FAMILY,
   fontStyle: 'normal',
   category: 'Grotesque / Display',
@@ -49,24 +47,21 @@ const TYPEFACE = {
 
 const STYLE_CONFIG = {
   fontFamily: FAMILY,
-  badgeText: 'Right Grotesk',
+  badgeText: 'Special Gothic',
   styles: {
     hasWeight: true,
     hasWidth: false,
-    hasItalic: true,
+    hasItalic: false,
     weights: [
-      { label: 'Thin', weight: 100 },
-      { label: 'Light', weight: 300 },
       { label: 'Regular', weight: 400, isDefault: true },
       { label: 'Medium', weight: 500 },
       { label: 'Semibold', weight: 600 },
       { label: 'Bold', weight: 700 },
-      { label: 'Black', weight: 900 },
     ],
   },
 }
 
-const PREVIEW_WEIGHTS = ['Thin', 'Light', 'Regular', 'Medium', 'Semibold', 'Bold', 'Black']
+const PREVIEW_WEIGHTS = ['Regular', 'Medium', 'Semibold', 'Bold']
 
 /* TypeScaleSection recipe — baked here rather than shipped as a component (per
  * the kit brief). A DS Table (simple variant) with a live Preview column that
@@ -115,10 +110,10 @@ export default function FoundrySpecimenSet() {
 
       <VariableFontSection
         fontFamily={FAMILY}
-        badgeText="Right Grotesk"
+        badgeText="Special Gothic"
         text="Variable"
-        minWeight={100}
-        maxWeight={900}
+        minWeight={400}
+        maxWeight={700}
       />
 
       {/* Glyph inspector with parsed-metric overlay */}
@@ -143,7 +138,7 @@ export default function FoundrySpecimenSet() {
 
       <FontPreviewSection
         fontFamily={FAMILY}
-        badgeText="Right Grotesk"
+        badgeText="Special Gothic"
         availableWeights={PREVIEW_WEIGHTS}
         initialWeight="Regular"
       />

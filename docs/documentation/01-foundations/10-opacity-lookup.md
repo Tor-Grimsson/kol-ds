@@ -3,7 +3,7 @@ title: Opacity lookup
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-09-03
+updated: 2026-12-03
 verified: 2026-09-03
 description: Every ink ladder, role and stop
 aliases:
@@ -59,16 +59,16 @@ ladder, never a colour.
 |---|---|---|---|---|
 | `--kol-fg-*` | 16 | ink | translucent | `01`…`96` |
 | `--kol-fg-ab-*` | 16 | ground | translucent | `01`…`96` |
-| `--kol-fg-ab-inverse-*` | 16 | ink | translucent | `01`…`96` |
+| `--kol-fg-ab-inverse-*` (retired 2026-12-03, alias until 2027-01-02) | 16 | ink | translucent | `01`…`96` |
 | `--kol-fg-absolute-*` | 16 | frozen | translucent | `01`…`96` |
 | `--kol-fg-absolute-inverse-*` | 16 | frozen | translucent | `01`…`96` |
-| `--kol-fg-inverse-*` | 16 | ink | translucent | `01`…`96` |
+| `--kol-fg-inverse-*` (retired 2026-12-03, alias until 2027-01-02) | 16 | ink | translucent | `01`…`96` |
 | `--kol-oq-*` | 16 | ink | opaque | `01`…`96` |
 | `--kol-oq-ab-*` | 17 | ground | opaque | `01`…`100` |
-| `--kol-oq-ab-inverse-*` | 17 | ink | opaque | `01`…`100` |
+| `--kol-oq-ab-inverse-*` (retired 2026-12-03, alias until 2027-01-02) | 17 | ink | opaque | `01`…`100` |
 | `--kol-oq-absolute-*` | 16 | frozen | opaque | `01`…`96` |
 | `--kol-oq-absolute-inverse-*` | 16 | frozen | opaque | `01`…`96` |
-| `--kol-oq-inverse-*` | 16 | ground | opaque | `01`…`96` |
+| `--kol-oq-inverse-*` (retired 2026-12-03, alias until 2027-01-02) | 16 | ground | opaque | `01`…`96` |
 
 ## Utilities
 

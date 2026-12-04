@@ -19,9 +19,9 @@ export default {
   type: { base: 16, ratio: 'P4', leading: {}, roles: {} },
   combo: { layout: 'applied-card', logo: false, assign: {} },
   faces: {
-    display: { family: "'Right Grotesk Narrow', 'Right Grotesk', sans-serif", label: 'Right Grotesk Narrow', weight: 500 },
-    heading: { family: "'Right Grotesk Compact', 'Right Grotesk', sans-serif", label: 'Right Grotesk Compact', weight: 500 },
-    text: { family: "'Right Grotesk', sans-serif", label: 'Right Grotesk', weight: 400 },
+    display: { family: "'TG Rot Narrow', 'TG Rot', sans-serif", label: 'TG Rot Narrow', weight: 500 },
+    heading: { family: "'TG Rot Compact', 'TG Rot', sans-serif", label: 'TG Rot Compact', weight: 500 },
+    text: { family: "'Inter', sans-serif", label: 'Inter', weight: 400 },
     mono: { family: "'JetBrains Mono', monospace", label: 'JetBrains Mono', weight: 400 },
   },
   lockup: {

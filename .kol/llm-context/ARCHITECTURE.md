@@ -72,6 +72,9 @@ Rail shell (header, body, fold, folded pill), lives in **kol-component** and kol
 (kol-shell) draws on it, and so do NavRail float and ReadingContents (kol-component), which could not import kol-shell
 without a reverse dependency.
 
+**Same pattern, 2026-12-03 (user ruling):** `Breadcrumb` moved from kol-shell to **kol-component** (a control, not a frame; kol-fxr imports kol-component alone), and kol-shell re-exports it.
+`ToolRailSlot`, the dock's slot, followed the same day by the same ruling (ToolRailSlotToComponent, kol-fxr): it lives in **kol-component** and kol-shell imports and re-exports it.
+
 **Twelfth UI package — `kol-hardware`, born `kol-controls` (added 2026-09-01, renamed 2026-09-27):** hardware panel controls for instruments — knob, fader, LED, toggles, rocker, jack socket, panel selector/dropdown/input, module header, the touch `ParamSheet` — lifted from kol-monitor's rack (`KolControlsPackage`; user: *"make a controls package in the ds … it's mainly about mixer strips, knobs and stuff specific to modules, mixers and synth hardware"*). A different TIER from `component`'s app atoms — a rack fader is a 2px track on a 24px panel, not app chrome — so `Fader`/`PanelDropdown`/`PanelLabel` coexist with `Slider`/`Dropdown`/`LabeledControl` by design. Consumers: kol-monitor (rack), kol-mirror (CRT bezel, transport deck), kol-fxr (editor controls). **Routing, the rack, the registry and render loops stay in the consumers**; the package is presentational with seams (`ModuleHeader powered`, `JackSocket`'s routing props, `iconComponent`). Tokens in `kol-theme` (`kol-components-controls.css`, `--kol-ctl-*` — theme-invariant hardware caps, the set's own LED emitters, hex jack roles). **Do not** fold controls into `component`, and do not swap a consumer's rack controls for app atoms.
 
 **Amended 2026-09-27 (user rulings, deliberately against the line above as first written):**
@@ -176,7 +179,7 @@ Unlayered rules outrank every layered rule regardless of specificity or source o
 
 ## §7 — ONE `public/`, at repo root (2026-07-15 user ruling)
 
-Static assets (fonts, images, favicons) live in **one** `public/` at the repo root — never per-app copies. Every Vite app points at it via `publicDir: '../public'` in its config (native mechanism, preferred); a **symlink** is the fallback only for tools that can't be configured. Rationale: multiple `public/` dirs per repo made assets untrackable. **Do not** create a second `public/` — point or link to the root one.
+Static assets (fonts, images, favicons) live in **one** `public/` at the repo root — never per-app copies. Every Vite app points at it via `publicDir: '../public'` in its config (native mechanism, preferred); a **symlink** is the fallback only for tools that can't be configured. Rationale: multiple `public/` dirs per repo made assets untrackable. **Do not** create a second `public/` — point or link to the root one. Its folders (2026-12-03, plan-2026-12-03-public-folder): `identity/` (written by `pnpm identity:render`, never by hand; `identity/manifests/` the tool apps' manifests), `fonts/`, `samples/` (`photos`, `shapes`, `shelves`), `previews/`, `open-questions/`. `pnpm validate:public` fails on a file nothing loads.
 
 ## §8 — One component set; a theme is values only (2026-11-27 user ruling)
 
@@ -192,6 +195,10 @@ the branch goes to `_tmp/`. Float is out (2026-11-24) and is not migrated. Audit
 
 **Do not** add a `variant="<theme>"` branch or a `--<theme>` class to a component. A font, size or colour that differs
 by theme is a theme variable, not a component property.
+
+## §9 — Figma page setup has ONE source (2026-12-03 user ruling)
+
+*"ATOMS in the RULE we are setting for figma structure GOING FORWARD"*. How every KOL Figma file and page is set up — the library's Atoms page copied whole, util holding the doc styles — is written once, in `~/.claude/skills/kol-figma/PAGE-SETUP.md` (the kol-figma skill). The skill, its LAW, the agent, AGENT-CONTEXT and memory point there and never restate it. **Do not** write the setup anywhere else.
 
 ## §N — Non-goals (do not reopen without an explicit ask)
 

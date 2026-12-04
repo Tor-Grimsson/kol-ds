@@ -4,7 +4,7 @@ export const meta = {
   title: "Input",
   type: "reference",
   status: "active",
-  updated: "2026-11-29",
+  updated: "2026-12-03",
   tags: [
     "domain/components",
     "domain/components/atoms",
@@ -53,17 +53,24 @@ Height, padding, gap, radius, the fill, the focus line, the value's and the
 affixes' type and the glyph are `--kol-input-*` properties. The default theme
 leaves them unset and draws the sizes above; `data-theme-variant="kolbox"` sets
 kolbox's per size: sm the 24 field (8 in, mono 12 / 16), md the rail's search
-(32, the UI text 11 / 16), lg the search modal's field (44, 16 / 22 / 500), all
+(32, 8 in, the text 10 after a glyph, the UI text 11 / 16), lg the search modal's field (44, 16 / 22 / 500), all
 on the field fill with no border. Every field selects its whole value on the
 press that focuses it; with `onCommit` it commits a changed value on Enter or
 leaving, Escape restores, the arrows step a number (`useFieldCommit`).
 
+`variant="bare"` drops the chrome: no ground, padding, height, radius or focus
+line, the value alone, as wide as its text (6 characters at least), in the
+row's type and ink. For a rename in place, where the host row shows the editing
+state. With `unitQuiet` its unit takes the affixes' muted ink, 2 after the value.
+
 ## Props
 
 <Api name="Input" rows={[
+  {"prop":"minChars","type":"number","def":"6","desc":"variant=\"bare\": the least width in characters (1 for a one-digit cell). Under bare the unit takes the value's type and ink."},
+  {"prop":"unitQuiet","type":"boolean","def":"false","desc":"variant=\"bare\": the unit in the affixes' muted ink (--kol-input-affix-color; fg-meta, kolbox oq-64), 2 after the value, still in the value's type."},
   {"prop":"value","type":"string","def":"—","desc":"Field value (controlled)."},
   {"prop":"onChange","type":"(event) => void","def":"—","desc":"Change handler."},
-  {"prop":"variant","type":"filled | outline","def":"filled","desc":"Filled = button-primary chrome; outline = the one secondary treatment. ghost is a legacy alias for outline."},
+  {"prop":"variant","type":"filled | outline | bare","def":"filled","desc":"Filled = button-primary chrome; outline = the one secondary treatment; bare = no chrome, as wide as its text. ghost is a legacy alias for outline."},
   {"prop":"size","type":"sm | md | lg","def":"md","desc":"Field size."},
   {"prop":"preset","type":"rail","def":"—","desc":"The rail preset (2026-10-25): the rung's height, 8 at the sides instead of 12 — a rail row's chip (.kol-control--rail); the Slider's readout passes it through."},
   {"prop":"prefix / suffix","type":"ReactNode","def":"—","desc":"Adornments inside the field."},

@@ -34,6 +34,7 @@ proposal came from grepping code for something already written down.
 | a text style, a type size, a reading style (article, research, site) | [[01-foundations/15-type-ramp\|type ramp]] | ramp = steps (size, line height, tracking) only; style = step + weight + font; set = a purpose's styles; the three reading styles are `MarkdownPage`'s variants; each set's roles on the ramp: [[01-foundations/17-type-sets\|type sets]] |
 | a control's height, or a size that must line up | [[01-foundations/09-sizes\|sizes]] | one height per size — 22 · 26 · 32 · 40 — and every family hits it; glyphs are their own ladder and never follow the box |
 | where a component belongs | [[03-components/02-placement\|placement rules]] | the placement **and** membership tests |
+| a Figma page, section, doc frame or label | [[../operations/10-figma/06-page-setup\|Figma page setup]] | the Atoms page copied whole; util holds the doc styles; one source, everything points there |
 
 **Precedence.** These docs **define**. Code is the current *state*, and current
 state can be wrong — that is what the gates exist for. `pnpm validate` runs 12

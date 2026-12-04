@@ -14,7 +14,7 @@ const Preview = ({ children, bg }) => (
 
 const MiniWordmark = (
   <svg viewBox="0 0 120 40" width="48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KOL">
-    <text x="60" y="30" textAnchor="middle" fontFamily="'Right Grotesk', sans-serif" fontWeight="700" fontSize="30" fill="currentColor">
+    <text x="60" y="30" textAnchor="middle" fontFamily="'Special Gothic', sans-serif" fontWeight="700" fontSize="30" fill="currentColor">
       KOL
     </text>
   </svg>
@@ -27,7 +27,7 @@ const ROWS = [
     preview: <Preview>{MiniWordmark}</Preview>,
     format: 'SVG',
     dimensions: '120 × 40',
-    href: '/kol-images/tt-01.jpg',
+    href: '/samples/photos/tt-01.jpg',
     filename: 'kol-wordmark.svg',
   },
   {
@@ -36,7 +36,7 @@ const ROWS = [
     preview: <Preview bg="#222D3D"><span className="kol-helper-12">K</span></Preview>,
     format: 'SVG',
     dimensions: '40 × 40',
-    href: '/kol-images/tt-02.jpg',
+    href: '/samples/photos/tt-02.jpg',
     filename: 'kol-logomark.svg',
   },
   {
@@ -53,7 +53,7 @@ const ROWS = [
     preview: <Preview bg="#FFCF33" />,
     format: 'SVG',
     dimensions: '48 × 48',
-    href: '/kol-images/tt-03.jpg',
+    href: '/samples/photos/tt-03.jpg',
     filename: 'kol-yellow-300.svg',
   },
 ]

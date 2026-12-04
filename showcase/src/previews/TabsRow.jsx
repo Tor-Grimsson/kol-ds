@@ -3,7 +3,7 @@ import { TabsRow } from '@kolkrabbi/kol-component'
 
 /* one tab component, four looks — the picker on the toolbar flips it */
 export const stage = 'md'
-export const variants = ['underline', 'chip', 'text', 'stacked', 'track']
+export const variants = ['underline', 'chip', 'text', 'stacked', 'track', 'vertical']
 
 const TABS = [
   { id: 'overview', label: 'Overview', icon: 'home-01' },
@@ -27,7 +27,22 @@ function KolboxRows() {
 
 export default function TabsRowPreview({ variant = 'underline' }) {
   if (variant === 'track') return <KolboxRows />
+  if (variant === 'vertical') return <VerticalRows />
   return <Rows variant={variant} />
+}
+
+/* orientation="vertical" (2026-12-03): a window's steps, each tab its name over its state */
+function VerticalRows() {
+  const [v, setV] = useState('colours')
+  return (
+    <div className="w-48">
+      <TabsRow orientation="vertical" ariaLabel="Steps" value={v} onChange={setV} tabs={[
+        { id: 'colours', label: 'Colours', note: '3 colours' },
+        { id: 'motion', label: 'Motion', note: 'Off' },
+        { id: 'export', label: 'Export', note: 'PNG' },
+      ]} />
+    </div>
+  )
 }
 
 function Rows({ variant }) {
@@ -45,7 +60,7 @@ function Rows({ variant }) {
         </div>
       )}
       {variant === 'underline' && (
-        /* the underline row's `type` (2026-10-30): mono (the default), sans (Public Sans at 300, the lab window's), mono-light (the same row on JetBrains Mono) */
+        /* the underline row's `type` (2026-10-30): mono (the default), sans (Inter at 300 since kol-theme 0.250.0, the lab window's), mono-light (the same row on JetBrains Mono) */
         <div className="flex flex-col gap-2">
           <span className="kol-helper-10 text-meta">type sans</span>
           <TabsRow type="sans" tabs={TABS} value={a} onChange={setA} />

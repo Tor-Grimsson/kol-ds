@@ -51,11 +51,11 @@
  * @typedef {Object} BrandTypeFamily
  * @property {string} [token]      e.g. "--kol-font-family-sans"
  * @property {string} [role]
- * @property {string} [cut]        e.g. "Right Grotesk Narrow"
+ * @property {string} [cut]        e.g. "Special Gothic Narrow"
  * @property {(number|string)[]} [weights]
  *
  * @typedef {Object} BrandTypeCut   a font family @font-face declared for the brand
- * @property {string} [family]     e.g. "Right Grotesk Compact"
+ * @property {string} [family]     e.g. "Special Gothic Compact"
  * @property {string} [weights]    display string, e.g. "100i / 400 / 500 / 700"
  * @property {string} [use]
  *

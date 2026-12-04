@@ -4,7 +4,7 @@ export const meta = {
   title: "Button",
   type: "reference",
   status: "active",
-  updated: "2026-11-29",
+  updated: "2026-12-03",
   tags: [
     "domain/components",
     "domain/components/atoms",
@@ -65,18 +65,29 @@ tone fills are `--kol-btn-*` properties. The default theme leaves them unset and
 draws the ladder above; `data-theme-variant="kolbox"` sets kolbox's values: one
 size, 24 high, 12 in, radius 4, Inter 11 / 16, a 16 glyph, unset tone the field,
 `primary` the accent, an icon-only button lit by a 24 layer behind its glyph.
+kolbox's `lg` is its one taller rung, 32 (`--kol-btn-h-lg`): a labelled button 32
+high, an icon-only one a 32 square with a 20 glyph; xs, sm and md stay 24.
+
+`variant="field"` is a button that looks like a field and opens a popover (a
+paint, an effect or a style row): left-aligned, it fills its cell, an
+`iconComponent` node is its leading swatch, the label truncates. `pressed` (or
+`aria-expanded`) draws a 1px accent line inside; `muted` is the off look, the
+label in oq-64. kolbox: 24 high, the field ground, 6 in on the left and 8 on the
+right.
 
 ## Props
 
 <Api name="Button" rows={[
-  {"prop":"variant","type":"primary | secondary | accent | outline | ghost | danger | grey | control","def":"primary","desc":"Visual style. `danger` is the destructive treatment (--ui-error fill)."},
-  {"prop":"size","type":"sm | md | lg","def":"md","desc":"Button size."},
+  {"prop":"variant","type":"primary | secondary | accent | outline | ghost | danger | grey | control | field","def":"primary","desc":"Visual style. `danger` is the destructive treatment (--ui-error fill); `field` a field-looking button that opens a popover."},
+  {"prop":"size","type":"xs | sm | md | lg","def":"md","desc":"Button size. kolbox: lg is 32, the rest 24."},
+  {"prop":"muted","type":"boolean","def":"false","desc":"`variant=\"field\"`'s off look: the label in oq-64."},
   {"prop":"iconLeft / iconRight","type":"string","def":"—","desc":"Icon name on a given side."},
-  {"prop":"iconOnly","type":"string","def":"—","desc":"Renders an icon-only button."},
+  {"prop":"iconOnly","type":"string","def":"—","desc":"Renders an icon-only button. Under kolbox an unset or ghost one is the bare icon; an explicit ground (variant accent, tone primary, secondary, inverted) keeps its ground, and tone outline keeps its 1px line."},
   {"prop":"href","type":"string","def":"—","desc":"Renders an `<a>` instead of a button."},
   {"prop":"onClick","type":"function","def":"—","desc":"Click handler (renders a `<button>`)."},
   {"prop":"disabled","type":"boolean","def":"false","desc":"Disabled state."},
   {"prop":"glyph","type":"ReactNode","def":"—","desc":"A character after the label (`+`, `⌄`, `→`), `.kol-btn-glyph`."},
   {"prop":"keepFocus","type":"boolean","def":"false","desc":"A press does not take the focus (mousedown is prevented), so an editor's selection stays."},
-  {"prop":"children","type":"ReactNode","def":"—","desc":"Button label."}
+  {"prop":"children","type":"ReactNode","def":"—","desc":"Button label."},
+  {"prop":"narrow","type":"boolean","def":"false","desc":"A labelled button 8 in at the sides (`--kol-btn-px-narrow`) instead of its rung's padding: Figma's file browser at lg."},
 ]} />

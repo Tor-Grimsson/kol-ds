@@ -10,6 +10,12 @@
  *
  * Every file it replaces is copied first to before/ next to the export file. --set editor limits it to one set. A name with no file in
  * the interface or signal set is reported and skipped, unless --new name=folder places it.
+ *
+ *   node scripts/import-figma-icons.mjs --parity <export.txt> [--set interface]
+ *
+ * Writes nothing. Lists names in code and not in the export, in the export and not in code, and solid cuts
+ * (`x-solid`) on one side only; exits 1 on any gap. Lines may be `name=<svg body>` or a bare name.
+ * Check: node scripts/import-figma-icons.check.mjs
  */
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, statSync, existsSync } from 'node:fs'
 import { join, dirname, relative } from 'node:path'
@@ -24,11 +30,26 @@ const flag = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : '
 const skip = new Set(flag('--skip').split(',').filter(Boolean))
 const only = flag('--set')
 const fresh = Object.fromEntries(flag('--new').split(',').filter(Boolean).map((p) => p.split('=')))
-if (!input) { console.error('usage: import-figma-icons.mjs <export.txt> [--dry] [--skip a,b] [--new name=set/folder]'); process.exit(1) }
+if (!input) { console.error('usage: import-figma-icons.mjs <export.txt> [--dry] [--skip a,b] [--new name=set/folder] | --parity <export.txt> [--set interface]'); process.exit(1) }
 
+const parity = args.includes('--parity')
 const walk = (dir, out = []) => { for (const f of readdirSync(dir)) { const p = join(dir, f); if (statSync(p).isDirectory()) walk(p, out); else if (f.endsWith('.svg')) out.push(p) } return out }
 const files = new Map()
-for (const set of ['kol-icon-set-interface', 'kol-icon-set-editor', 'kol-icon-set-signal'].filter((x) => !only || x === 'kol-icon-set-' + only)) for (const p of walk(join(SRC, set))) { const n = p.split('/').pop().replace('.svg', ''); if (!files.has(n)) files.set(n, []); files.get(n).push(p) }
+for (const set of ['kol-icon-set-interface', 'kol-icon-set-editor', 'kol-icon-set-signal'].filter((x) => only ? x === 'kol-icon-set-' + only : !(parity && x.endsWith('editor')))) for (const p of walk(join(SRC, set))) { const n = p.split('/').pop().replace('.svg', ''); if (!files.has(n)) files.set(n, []); files.get(n).push(p) }
+
+// --parity: compare the export's names with the code's (interface and signal, or --set); code wins, so any gap exits 1.
+if (parity) {
+  const fig = new Set(readFileSync(input, 'utf8').split('\n').map((l) => l.split('=')[0].trim()).filter(Boolean))
+  const code = new Set(files.keys())
+  const gap = (a, b, solid) => [...a].filter((n) => n.endsWith('-solid') === solid && !b.has(n)).sort()
+  const lists = [
+    ['in code, not in Figma', gap(code, fig, false)],
+    ['in Figma, not in code', gap(fig, code, false)],
+    ['solid cut on one side only', [...gap(code, fig, true).map((n) => n + ' (code only)'), ...gap(fig, code, true).map((n) => n + ' (Figma only)')]],
+  ]
+  for (const [title, names] of lists) console.log(`${title}: ${names.length}${names.length ? '\n  ' + names.join('\n  ') : ''}`)
+  process.exit(lists.some(([, n]) => n.length) ? 1 : 0)
+}
 
 const expand = (body) => body
   .split('~A').join(' stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#FBFAF4"/>\n')

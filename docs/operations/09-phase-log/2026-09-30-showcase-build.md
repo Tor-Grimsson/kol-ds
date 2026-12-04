@@ -56,7 +56,7 @@ reversible and listed here to be reviewed.
 | **Header right side = search · settings · theme.** GitHub is a row in Settings › Links; the hamburger shows only below `lg` (new `menuBelowLg`, off by default) | agent |
 | **The settings drawer was not changed** — shared by every app, and *"layout is wrong"* never said what | agent |
 | **Rails resize by dragging; the icon strip was not built** — there is no icon per chapter to draw | agent |
-| **The ten glyphs were redrawn** — bars 5 tall and wider, a solid axis that never crosses a bar, a dashed flip axis visible at 16px, doubled arrowheads; the old files are at `_tmp/2026-09-30-glyph-redraw-before/` | agent |
+| **The ten glyphs were redrawn** — bars 5 tall and wider, a solid axis that never crosses a bar, a dashed flip axis visible at 16px, doubled arrowheads; the old files are at `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/003-icons/glyph-redraw-before/` | agent |
 | **Asset thumbnails come from the host's media client** — its first store, its first twelve images, click to insert; drag-to-canvas was not built (the canvas has no drop target) | agent |
 | **A boolean is a switch everywhere** — label left, switch right; the Off/On strip stays only where two named states are given | agent |
 | **Package pages are built at runtime** from `package.json` and `CHANGELOG.md` — the frontmatter and the body are what shipped, nothing typed twice | agent |
@@ -71,7 +71,7 @@ The user caught it the next morning: the showcase's settings drawer was hand-bui
 |---|---|
 | the shell's settings drawer — `ShellDrawer` + an eyebrow + undivided rows | `SettingsPanel variant="drawer"` + `SettingsSections divided`, as media |
 | a local rail grip that also persisted the width (against the 2026-09-03 ruling) | `useDragResize` + `.kol-rail-grab`, SideNav's and EditorShell's gesture; width lasts the session |
-| `ResultRow`, a new search row | **Reversed the same day (user):** `ResultRow` was the user's ruled row (Round 2, underline default), not a reinvention — the `ContentRow` swap overrode it and broke the page. Restored from kol-workshop 0.32.0; the swap is at `_tmp/2026-09-30-resultrow-restore/` |
+| `ResultRow`, a new search row | **Reversed the same day (user):** `ResultRow` was the user's ruled row (Round 2, underline default), not a reinvention — the `ContentRow` swap overrode it and broke the page. Restored from kol-workshop 0.32.0; the swap is at `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/008-resultrow-restore/` |
 | a button grid for the editor's asset thumbnails | `AssetGrid` + `MediaTile`, the media library's grid item |
 | hand-built link lists on Tags, Packages, set families, Styles | `Tag` chips and `Table` |
 | `CompositionDiagram` in a second look beside Shell &amp; Layout's own boxes | one component in Shell &amp; Layout's look; that page draws through it |

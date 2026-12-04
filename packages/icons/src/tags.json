@@ -330,6 +330,7 @@
 "fast-forward-solid": ["forward","skip ahead","play faster","media control","transport"],
 "feather": ["quill","light","write","soft edge","plume"],
 "file": ["atlas","blank","document","editor","files","new file","page","paper"],
+"file-solid": ["blank","document","files","filled","page","paper","solid","selected"],
 "file-audio": ["files","mp3","music file","sound file","wav"],
 "file-chart": ["analytics file","atlas","data export","document stats","files","report","security report"],
 "file-check": ["approved file","atlas","document check","files","iso 27001","standard","trust","valid document","verified"],

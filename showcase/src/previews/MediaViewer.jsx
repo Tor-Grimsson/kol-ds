@@ -4,10 +4,10 @@ import { Button, MediaViewer } from '@kolkrabbi/kol-component'
 export const stage = 'md'
 
 const MEDIA = [
-  { url: '/kol-images/tt-01.jpg', alt: 'Plate 01', kind: 'image', caption: 'Plate 01 — tt-01' },
-  { url: '/kol-images/tt-02.jpg', alt: 'Plate 02', kind: 'image', caption: 'Plate 02 — tt-02' },
-  { url: '/kol-images/tt-03.jpg', alt: 'Plate 03', kind: 'image', caption: 'Plate 03 — tt-03' },
-  { url: '/kol-images/tt-04.jpg', alt: 'Plate 04', kind: 'image', caption: 'Plate 04 — tt-04' },
+  { url: '/samples/photos/tt-01.jpg', alt: 'Plate 01', kind: 'image', caption: 'Plate 01 — tt-01' },
+  { url: '/samples/photos/tt-02.jpg', alt: 'Plate 02', kind: 'image', caption: 'Plate 02 — tt-02' },
+  { url: '/samples/photos/tt-03.jpg', alt: 'Plate 03', kind: 'image', caption: 'Plate 03 — tt-03' },
+  { url: '/samples/photos/tt-04.jpg', alt: 'Plate 04', kind: 'image', caption: 'Plate 04 — tt-04' },
 ]
 
 export default function MediaViewerPreview() {

@@ -30,10 +30,10 @@ export const stage = 'full'
 
 /* ─── Editorial imagery ─────────────────────────────────────────────────────
  * Real typeface-specimen photos from the KOL image library (served at
- * /kol-images), cycled through the article's hero, figures, and card
+ * /samples/photos), cycled through the article's hero, figures, and card
  * thumbnails. `ph()` keeps its old signature so every call site is unchanged —
  * it ignores its args and hands back the next image in the set. */
-const KOL_IMAGES = Array.from({ length: 7 }, (_, i) => `/kol-images/tt-0${i + 1}.jpg`)
+const KOL_IMAGES = Array.from({ length: 7 }, (_, i) => `/samples/photos/tt-0${i + 1}.jpg`)
 let _phi = 0
 const ph = () => KOL_IMAGES[_phi++ % KOL_IMAGES.length]
 

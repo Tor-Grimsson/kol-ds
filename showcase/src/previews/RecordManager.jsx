@@ -5,7 +5,7 @@ export const stage = 'full'
 
 /* cover art — real photos from the root public/ (the SVG mock read as a
  * grey blob, nothing like a photo tile) */
-const thumb = (n) => `/kol-images/tt-0${n}.jpg`
+const thumb = (n) => `/samples/photos/tt-0${n}.jpg`
 
 const SEED = [
   { id: 1, title: 'Blue print No. 4', status: 'Live', series: 'editions', artwork: { thumb: thumb(1), name: 'blue-print-04.png' } },

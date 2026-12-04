@@ -443,15 +443,18 @@ export default function ColorLab({ value: valueProp, onChange, samples = [], lib
   ]
   /* THE PREVIEW IN THE PALETTE'S OWN FORMS (review 8 — *"how is this using ANYTHING but the colors?? … show some
    * forms that use the pallette"*): the page in bg and fg, the other colours as forms beside the text; the DS Button */
-  /* KOL's own vector forms (public/kol-vector, the brand's art) in the palette's colours — each a single-fill SVG worn as a
+  /* KOL's own vector forms (public/samples/shapes, the brand's art) in the palette's colours — each a single-fill SVG worn as a
    * CSS mask, so any colour fills it (the user, 2026-10-30: *"find a better SVG image to use, something that actually makes sense"*) */
   const FORMS = [
-    { src: '/kol-vector/form-09.svg', box: { left: '6%', top: '8%', width: '50%', aspectRatio: '163 / 192' } },
-    { src: '/kol-vector/form-05.svg', box: { right: '8%', top: '10%', width: '30%', aspectRatio: '187 / 233' } },
-    { src: '/kol-vector/form-02.svg', box: { right: '12%', bottom: '8%', width: '34%', aspectRatio: '1 / 1' } },
-    { src: '/kol-vector/form-13.svg', box: { left: '8%', bottom: '6%', width: '36%', aspectRatio: '267 / 107' } },
+    { src: '/samples/shapes/form-09.svg', box: { left: '6%', top: '8%', width: '50%', aspectRatio: '163 / 192' } },
+    { src: '/samples/shapes/form-05.svg', box: { right: '8%', top: '10%', width: '30%', aspectRatio: '187 / 233' } },
+    { src: '/samples/shapes/form-02.svg', box: { right: '12%', bottom: '8%', width: '34%', aspectRatio: '1 / 1' } },
+    { src: '/samples/shapes/form-13.svg', box: { left: '8%', bottom: '6%', width: '36%', aspectRatio: '267 / 107' } },
   ]
-  const masked = (src) => ({ WebkitMaskImage: `url(${src})`, maskImage: `url(${src})`, WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskPosition: 'center', maskPosition: 'center' })
+  /* ALIAS PERIOD (plan-2026-12-03-public-folder 2.3, 04-retirements.md): the forms moved from `/kol-vector/` to
+   * `/samples/shapes/` in the consumer's public folder. The old path rides as a second mask layer, so a consumer that has
+   * only one of the two folders still sees its forms (a layer that does not load masks nothing); drops 2027-01-02. */
+  const masked = (path) => { const src = `url(${path}), url(${path.replace('/samples/shapes/', '/kol-vector/')})`; return ({ WebkitMaskImage: src, maskImage: src, WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat', WebkitMaskSize: 'contain', maskSize: 'contain', WebkitMaskPosition: 'center', maskPosition: 'center' }) }
   const forms = c.colors.filter((_, i) => i !== fgI && i !== bgI)
   const contrastStage = (
     <div className="flex h-full min-h-[240px] flex-col gap-3">

@@ -62,7 +62,7 @@ export default function SignIn({ Group }) {
         {/* the stage: Home's ground and a picture for the stage; 1440 × 900 at half, or a 390 phone */}
         <div className={`relative overflow-hidden bg-surface-primary ${phone ? 'w-[390px] h-[760px]' : 'w-full h-[640px]'}`}>
           {way === 'rail' && <div className="absolute inset-0 bg-surface-secondary" aria-hidden="true" />}
-          <img src="/kol-images/tt-01.jpg" alt="" aria-hidden="true" className={`absolute inset-y-0 right-0 h-full object-cover opacity-55 ${way === 'rail' ? 'left-[min(672px,50%)] w-[calc(100%-min(672px,50%))]' : 'left-0 w-full'}`} />
+          <img src="/samples/photos/tt-01.jpg" alt="" aria-hidden="true" className={`absolute inset-y-0 right-0 h-full object-cover opacity-55 ${way === 'rail' ? 'left-[min(672px,50%)] w-[calc(100%-min(672px,50%))]' : 'left-0 w-full'}`} />
           {way === 'rail' && (
             <aside className="absolute inset-y-0 left-0 w-[min(672px,50%)] px-16 flex flex-col justify-center bg-surface-primary">{column}</aside>
           )}

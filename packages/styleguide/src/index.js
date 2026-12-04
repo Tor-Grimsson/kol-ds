@@ -13,7 +13,7 @@ export { default as ColorAnatomy } from './ColorAnatomy.jsx'
 /* group-word-first names (LayoutGroup, 2026-10-31); the old names are aliases on the retirement ledger */
 export { default as BlockType, default as TypeBlock } from './BlockType.jsx'
 export { default as AssetTable } from './AssetTable.jsx'
-export { WEIGHTS, CUTS, CASES, familyFor } from './typographyCuts.js'
+export { WEIGHTS, WIDTH, CUTS, CASES, familyFor } from './typographyCuts.js'
 export { default as CardLogo, default as LogoCard } from './CardLogo.jsx'
 export { default as ClearspaceDiagram, hasFramework } from './ClearspaceDiagram.jsx'
 export { default as LogoScaling } from './LogoScaling.jsx'

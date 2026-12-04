@@ -7,7 +7,7 @@ export const stage = 'full'
 export default function GlyphMetricsGridPreview() {
   return (
     <GlyphMetricsGrid
-      fontFamily='"Right Grotesk", system-ui, sans-serif'
+      fontFamily='"Special Gothic", system-ui, sans-serif'
       initialGlyph="g"
     />
   )

@@ -1,0 +1,49 @@
+export const meta = {
+  id: "2.88.0",
+  slug: "button-grip",
+  title: "ButtonGrip",
+  type: "reference",
+  status: "active",
+  updated: "2026-12-03",
+  tags: [
+    "domain/components",
+    "domain/components/atoms",
+    "pattern/action",
+  ],
+  description: "The handle a row is reordered by.",
+  aliases: [
+    "button-grip",
+  ],
+}
+
+<Preview name="ButtonGrip" />
+
+## Installation
+
+<Install name="ButtonGrip" />
+
+## Usage
+
+```jsx
+import { ButtonGrip, usePointerSort } from '@kolkrabbi/kol-component'
+
+const { startDrag } = usePointerSort(move)
+<ButtonGrip label="Reorder step 1" onPointerDown={(e) => startDrag(e, 0, rows)} onMove={(d) => move(0, d)} />
+```
+
+## Variants
+
+One build: a button 20 wide by its row's height with the 12 grip glyph, no
+ground. The host starts its drag from `onPointerDown` (with `usePointerSort`,
+exported beside it); ArrowUp and ArrowDown call `onMove(-1)` and `onMove(1)`.
+A press never selects the row. StepList's rows draw it.
+
+## Props
+
+<Api name="ButtonGrip" rows={[
+  {"prop":"label","type":"string","def":"—","desc":"Its name (\"Reorder step 3\")."},
+  {"prop":"onPointerDown","type":"(e) => void","def":"—","desc":"The host starts its drag."},
+  {"prop":"onMove","type":"(delta: -1 | 1) => void","def":"—","desc":"ArrowUp and ArrowDown."},
+  {"prop":"size","type":"xs | sm | md | lg","def":"—","desc":"The box's least height on the control ladder; unset, its row's height."},
+  {"prop":"className","type":"string","def":"''","desc":"On the button."}
+]} />

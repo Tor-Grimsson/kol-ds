@@ -43,7 +43,7 @@ const STROKE_SLOT = 'left-[15px] top-[16px]'
 
 /* One 22px paint chip: a halo ColorSwatch pinned to its slot. Click → onSwap
  * (either chip signals swap intent; the app decides fill↔active). */
-function PaintChip({ id, label, color, slot, onSwap }) {
+function PaintChip({ id, label, color, slot, onSwap, onPick, active }) {
   return (
     <span className={`absolute ${slot}`}>
       <ColorSwatch
@@ -52,7 +52,8 @@ function PaintChip({ id, label, color, slot, onSwap }) {
         radius="full"
         variant="halo"
         hoverable={false}
-        onClick={onSwap}
+        onClick={onPick ? () => onPick(id) : onSwap}
+        selected={Boolean(onPick && active)}
         data-id={id}
         aria-label={label}
       />
@@ -71,13 +72,21 @@ function PaintChip({ id, label, color, slot, onSwap }) {
  * @param {'fill'|'stroke'} activePaint  which chip paints on top. Default 'fill'
  * @param {Function} onSwap       () => void — either chip or the swap arrow
  * @param {Function} onClear      () => void — the "set to none" marker
+ * @param {Function} [onPick]     (paint: 'fill'|'stroke') => void — a chip's own press (SwatchStackPickPerChip, kol-fxr
+ *   2026-12-03): with it a chip picks its paint instead of swapping and carries `aria-pressed` (true for `activePaint`);
+ *   the swap arrow still swaps. Without it every chip swaps, as before
  * @param {'default'|'compact'} variant  `compact` (kolbox's SwatchStack, plan-2026-11-18-kolbox-system W31.2, 2026-11-18,
  *   carried class for class; a variant of its own since plan-2026-11-29-one-set-fold W2 run 3): the stack scaled into a
  *   32 dock cell, 16 chips at 4 / 4 and 12 / 11, each with a halo of the ground then the theme's line
  *   (`--kol-swatch-stack-line`; unset fg-32, kolbox its line); the swap arrow (your icons' `swap`, 12) top right in oq-64,
  *   the ink on hover; the none marker an 8 disc of the ink with the error slash. Chrome in kol-theme
  *   `.kol-swatch-stack--compact`. `variant="kolbox"` and `"folio"` are accepted and draw `compact`.
- * @param {string}   className    compact: extra classes on the stack
+ * @param {'square'} variant  also `square` (SwatchStackLabelsAndSquareChips, kol-fxr 2026-12-03, Figma's colour window): the
+ *   same 32 cell with 20 square chips at 0 / 0 and 12 / 12, the stroke drawn as a 4 px ring of its colour, a paint with no
+ *   colour (`null`, 'none', 'transparent') drawn as a checker. Chrome in kol-theme `.kol-swatch-stack--square`
+ * @param {string}   [fillLabel='Fill color'] · [strokeLabel='Stroke color'] · [swapLabel='Swap colors'] · [clearLabel='Clear color']
+ *   the four controls' names (SwatchStackLabelsAndSquareChips: fxr's "Fill", "Stroke", "Swap fill and stroke", "None")
+ * @param {string}   className    compact and square: extra classes on the stack
  */
 export function SwatchStack({
   fillColor = '#FFFFFF',
@@ -85,33 +94,62 @@ export function SwatchStack({
   activePaint = 'fill',
   onSwap,
   onClear,
+  onPick,
   variant = 'default',
   className = '',
   accent,
+  fillLabel = 'Fill color',
+  strokeLabel = 'Stroke color',
+  swapLabel = 'Swap colors',
+  clearLabel = 'Clear color',
 }) {
-  if (variant === 'compact' || THEME_WORDS.includes(variant)) {
-    const chip = (key, label, pos) => (
-      <button key={key} type="button" aria-label={label} onClick={onSwap} data-paint={label}
-        className={`kol-swatch-stack-chip absolute size-4 rounded-full outline-none focus-visible:outline-solid focus-visible:outline-1 ${pos}`}
-        style={{ background: key === 'fill' ? fillColor : strokeColor }} />
-    )
-    const fill = chip('fill', 'Fill color', 'top-1 left-1')
-    const stroke = chip('stroke', 'Stroke color', 'top-3 left-[11px]')
+  if (variant === 'square') {
+    const none = (c) => c == null || c === 'none' || c === 'transparent'
+    const chip = (key, label, pos) => {
+      const c = key === 'fill' ? fillColor : strokeColor
+      return (
+        <button key={key} type="button" aria-label={label} onClick={onPick ? () => onPick(key) : onSwap} aria-pressed={onPick ? activePaint === key : undefined} data-paint={label}
+          className={`kol-swatch-stack-chip kol-swatch-stack-chip--${key}${none(c) ? ' is-none' : ''} absolute size-5 outline-none focus-visible:outline-solid focus-visible:outline-1 ${pos}`}
+          style={none(c) ? undefined : { '--kol-swatch-paint': c }} />
+      )
+    }
+    const fill = chip('fill', fillLabel, 'top-0 left-0')
+    const stroke = chip('stroke', strokeLabel, 'top-3 left-3')
     return (
-      <div data-accent={accent === 'secondary' ? accent : undefined} className={`kol-swatch-stack--compact relative size-8 shrink-0 ${className}`.trim()} data-swatch-stack={activePaint}>
+      <div data-accent={accent === 'secondary' ? accent : undefined} className={`kol-swatch-stack--square relative size-8 shrink-0 ${className}`.trim()} data-swatch-stack={activePaint}>
         {activePaint === 'fill' ? [stroke, fill] : [fill, stroke]}
-        <button type="button" aria-label="Swap colors" onClick={onSwap}
+        <button type="button" aria-label={swapLabel} onClick={onSwap}
           className="kol-swatch-stack-swap absolute top-0 right-0 inline-flex outline-none focus-visible:outline-solid focus-visible:outline-1">
           <IconLoader name="swap" size={12} className="kol-icon-hairline shrink-0" />
         </button>
-        <button type="button" aria-label="Clear color" onClick={onClear}
+        <button type="button" aria-label={clearLabel} onClick={onClear}
+          className="kol-swatch-stack-none absolute bottom-0 left-0 size-2 overflow-hidden rounded-full" />
+      </div>
+    )
+  }
+  if (variant === 'compact' || THEME_WORDS.includes(variant)) {
+    const chip = (key, label, pos) => (
+      <button key={key} type="button" aria-label={label} onClick={onPick ? () => onPick(key) : onSwap} aria-pressed={onPick ? activePaint === key : undefined} data-paint={label}
+        className={`kol-swatch-stack-chip absolute size-4 rounded-full outline-none focus-visible:outline-solid focus-visible:outline-1 ${pos}`}
+        style={{ background: key === 'fill' ? fillColor : strokeColor }} />
+    )
+    const fill = chip('fill', fillLabel, 'top-1 left-1')
+    const stroke = chip('stroke', strokeLabel, 'top-3 left-[11px]')
+    return (
+      <div data-accent={accent === 'secondary' ? accent : undefined} className={`kol-swatch-stack--compact relative size-8 shrink-0 ${className}`.trim()} data-swatch-stack={activePaint}>
+        {activePaint === 'fill' ? [stroke, fill] : [fill, stroke]}
+        <button type="button" aria-label={swapLabel} onClick={onSwap}
+          className="kol-swatch-stack-swap absolute top-0 right-0 inline-flex outline-none focus-visible:outline-solid focus-visible:outline-1">
+          <IconLoader name="swap" size={12} className="kol-icon-hairline shrink-0" />
+        </button>
+        <button type="button" aria-label={clearLabel} onClick={onClear}
           className="kol-swatch-stack-none absolute bottom-0 left-0 size-2 overflow-hidden rounded-full" />
       </div>
     )
   }
 
-  const fill   = <PaintChip key="fill"   id="fill"   label="Fill color"   color={fillColor}   slot={FILL_SLOT}   onSwap={onSwap} />
-  const stroke = <PaintChip key="stroke" id="stroke" label="Stroke color" color={strokeColor} slot={STROKE_SLOT} onSwap={onSwap} />
+  const fill   = <PaintChip key="fill"   id="fill"   label={fillLabel}   color={fillColor}   slot={FILL_SLOT}   onSwap={onSwap} onPick={onPick} active={activePaint === 'fill'} />
+  const stroke = <PaintChip key="stroke" id="stroke" label={strokeLabel} color={strokeColor} slot={STROKE_SLOT} onSwap={onSwap} onPick={onPick} active={activePaint === 'stroke'} />
 
   /* Active paint is rendered SECOND so it paints on top in the overlap. */
   const chips = activePaint === 'fill' ? [stroke, fill] : [fill, stroke]
@@ -119,8 +157,8 @@ export function SwatchStack({
   return (
     <div className="relative shrink-0 w-11 h-11">
       {chips}
-      <SwapButton onSwap={onSwap} />
-      <NoneMarker onClear={onClear} />
+      <SwapButton onSwap={onSwap} label={swapLabel} />
+      <NoneMarker onClear={onClear} label={clearLabel} />
     </div>
   )
 }
@@ -179,12 +217,12 @@ function useEyeDropperSupported() {
 }
 
 /* Swap arrow, pinned top-right of the stack. Same intent as clicking a chip. */
-function SwapButton({ onSwap }) {
+function SwapButton({ onSwap, label = 'Swap colors' }) {
   return (
     <button
       type="button"
       onClick={onSwap}
-      aria-label="Swap colors"
+      aria-label={label}
       className="absolute left-[28px] top-0 inline-flex cursor-pointer text-fg hover:opacity-80"
     >
       <IconLoader name="swap" size={16} />
@@ -195,12 +233,12 @@ function SwapButton({ onSwap }) {
 /* "Set to none" marker, pinned bottom-left of the stack. The red diagonal
  * slash + token ring live in `.kol-swatch-none-marker` (chrome the JSX can't
  * express — a two-stop gradient over a themed box-shadow ring). */
-function NoneMarker({ onClear }) {
+function NoneMarker({ onClear, label = 'Clear color' }) {
   return (
     <button
       type="button"
       onClick={onClear}
-      aria-label="Clear color"
+      aria-label={label}
       className="kol-swatch-none-marker absolute left-[1px] top-[32px] w-2.5 h-2.5 rounded-full overflow-hidden cursor-pointer"
     />
   )

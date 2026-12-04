@@ -3,7 +3,8 @@ import { SwatchControls, SwatchStack, EyedropPick } from '@kolkrabbi/kol-compone
 
 export const stage = 'md'
 /* compact: SwatchStack `variant="compact"` (kolbox's, W31.2), the 32 dock cell (W2 run 3) */
-export const variants = ['default', 'compact']
+/* square: Figma's colour window, 20 square chips, the stroke a 4 px ring, no colour a checker (fxr's four names here) */
+export const variants = ['default', 'compact', 'square']
 
 /* The EyeDropper call + canvas sampling are app-side (behind onPick). Here the
  * call site drives the real browser EyeDropper where it exists; the button is
@@ -66,6 +67,20 @@ export default function SwatchControlsPreview({ variant = 'default' }) {
             fillColor={fill}
             strokeColor={stroke}
             activePaint={active}
+            onSwap={swap}
+            onClear={clear}
+            {...(variant === 'square' ? { fillLabel: 'Fill', strokeLabel: 'Stroke', swapLabel: 'Swap fill and stroke', clearLabel: 'None' } : {})}
+          />
+        </div>
+        {/* onPick (2026-12-03): a press on a chip brings it forward; the arrow still swaps */}
+        <div className="flex flex-col gap-2">
+          <p className="kol-mono-12 text-fg-48">SwatchStack onPick</p>
+          <SwatchStack
+            variant={variant}
+            fillColor={fill}
+            strokeColor={stroke}
+            activePaint={active}
+            onPick={setActive}
             onSwap={swap}
             onClear={clear}
           />

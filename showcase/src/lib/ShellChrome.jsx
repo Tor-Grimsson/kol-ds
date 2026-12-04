@@ -26,6 +26,21 @@ import { APPS, LAYERS } from '../pages/Apps.jsx'
 import { ROUNDS, roundHref } from '../pages/OpenQuestions.jsx'
 import useEmbed from './useEmbed.js'
 
+/* the font modes (kol-theme kol-typography-modes.css), one per column of Figma's kol-typography; `tg-rot` is the
+ * default, no attribute. Kept in localStorage `kol-font`, stamped before first paint by index.html's boot script. */
+const FONT_OPTIONS = [{ value: 'tg-rot', label: 'TG Rot' }, { value: 'special-gothic', label: 'Special Gothic' }, { value: 'inter', label: 'Inter' }, { value: 'jetbrains-mono', label: 'JetBrains Mono' }, { value: 'malromur', label: 'Malromur' }]
+function useFontMode() {
+  const [font, setFont] = useState(() => document.documentElement.dataset.font ?? 'tg-rot')
+  useEffect(() => {
+    const root = document.documentElement
+    const on = font !== 'tg-rot'
+    try { if (on) localStorage.setItem('kol-font', font); else localStorage.removeItem('kol-font') } catch { /* private mode */ }
+    if (on) root.dataset.font = font
+    else delete root.dataset.font
+  }, [font])
+  return [font, setFont]
+}
+
 /* a set member's page, by export name */
 const COMPONENT_BY_NAME = new Map(COMPONENTS_AZ.map((c) => [c.name, c]))
 
@@ -357,6 +372,7 @@ export default function ShellChrome() {
   const routes = devShown ? SHELL_ROUTES : SHELL_ROUTES.filter((r) => r.id !== 'development')
   const searchItems = devShown ? SEARCH_ITEMS : SEARCH_ITEMS.filter((i) => i.space !== 'development')
   const toggleFrontmatter = useFrontmatterToggle()
+  const [font, setFont] = useFontMode()
 
   /* ?embed=1 — main content only, for iframing showcase pages into other
    * repos. The shell is fixed inset-0 with its own scroll regions, so embed
@@ -402,6 +418,8 @@ export default function ShellChrome() {
         { id: 'group', label: 'Group by', render: () => (
           <SettingsChoice value={mode} onChange={setMode} options={GROUP_OPTIONS} />
         ) },
+      ] }, { label: 'Type', rows: [
+        { id: 'font', label: 'Font', type: 'choice', value: font, options: FONT_OPTIONS, onChange: setFont },
       ] }]}
     />
   )

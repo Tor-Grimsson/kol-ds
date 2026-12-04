@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useMemo } from 'react'
 import { Table } from '@kolkrabbi/kol-component'
 import {
   SpecimenSheet, SpecimenFooterGroup, SpecimenNote, SpecimenDisplay, SpecimenFontCard,
@@ -6,7 +6,6 @@ import {
 } from '@kolkrabbi/kol-styleguide'
 import {
   INTER, SPECIAL_GOTHIC, MONO, interTracking, RAMP_TABLE_COLUMNS, rampTableRows, PARTS_COLUMNS, PARTS_ROWS, NOTE,
-  loadSpecialGothic,
 } from '../demo-data/specimen.js'
 
 export const meta = {
@@ -31,7 +30,6 @@ const Notes = () => (
 /* the six views of Figma Previews (2153:1973): the table alone, the font card, the mono card, the font sheet with its
  * footer, the display and ramp with the footer, and the same with the weights hanging outside the frame */
 export default function SpecimenSet() {
-  useEffect(loadSpecialGothic, [])
   const inter = useMemo(() => ({ ...INTER, tracking: interTracking() }), [])
   const rampRows = useMemo(rampTableRows, [])
   const rampFooter = (
@@ -70,6 +68,11 @@ export default function SpecimenSet() {
       </div>
       <SpecimenSheet content={rampContent} footer={rampFooter} />
       <SpecimenSheet content={rampContent} footer={rampFooter} showAside aside={<SpecimenWeights font={inter} />} />
+      {/* the library's sans set (node 2261:37816, its 1832 wide frame, light): Special Gothic on the ramp, from the
+        * kol-sans-<step> classes */}
+      <div data-theme="light" className="w-[1832px] shrink-0 bg-surface-primary">
+        <SpecimenRamp font={SPECIAL_GOTHIC} />
+      </div>
     </div>
   )
 }

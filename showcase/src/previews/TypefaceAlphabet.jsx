@@ -7,9 +7,9 @@ export const stage = 'full'
 export default function TypefaceAlphabetPreview() {
   return (
     <div className="flex w-full flex-col gap-6">
-      <TypefaceAlphabet fontFamily="'Right Grotesk', sans-serif" />
+      <TypefaceAlphabet fontFamily="'Special Gothic', sans-serif" />
       <div className="w-1/2">
-        <TypefaceAlphabet fontFamily="'Right Grotesk Tight', sans-serif" />
+        <TypefaceAlphabet fontFamily="'Special Gothic Tight', sans-serif" />
       </div>
     </div>
   )

@@ -87,6 +87,12 @@
   --kol-palette-red:    #ce4646;
   --kol-palette-orange: #db8000;
   --kol-palette-purple: #9437FF;
+  /* neutral, a slate (IconFramePaletteColorAnd16, kol-fxr 2026-12-03: Figma's Spec tile, rgb 102 119 153); and the ink a
+     glyph takes on a palette fill: white, the dark ink where white reads under 3 to 1 (yellow 1.29, orange 2.96) */
+  --kol-palette-neutral: #667799;
+  --kol-palette-ink: var(--kol-color-ab-white);
+  --kol-palette-yellow-ink: var(--kol-color-ab-black);
+  --kol-palette-orange-ink: var(--kol-color-ab-black);
 
   /* Palette Light — muted variants for light-mode backgrounds */
   --kol-palette-blue-light:   #c8caf4;
@@ -163,14 +169,17 @@
  *
  * The same law as light and dark: explicit choice > system > light. It sets the BASES only. Every fg, oq, border,
  * focus and accent-strong value is derived from them by the DS's own formulas, which re-resolve on `:root` and on the
- * theme selectors; so stamp it on `<html>`, or on an element that also carries `data-theme`. Absolutes, glass, the
+ * theme selectors; so stamp it on `<html>`, or on an element that also carries `data-theme`. A part under it that sets its own
+ * mode (`.light`, `.dark`, `data-theme`) takes this theme's values for that mode, as a Figma frame inherits its theme and
+ * switches only the mode (plan-2026-12-03-color-styles-and-ladders W1.1, his ruling: a part sets its MODE on itself). Absolutes, glass, the
  * float well, sunken and tertiary keep the DS's dark and light values. Light keeps the Gruvbox light inks, accent, status
  * and palette; its grounds (surface primary and secondary, oq 08 16 24 32) are the Gruvbox light grounds mixed 24% toward
  * white, then cut to 30% of their chroma in Oklab at the same lightness: near-neutral warm white (W17, 2026-11-18,
  * decided for his review). Specificity is two attributes so it beats `:root[data-theme="light"]` above and the dark blocks in
  * kol-base-tokens.css; the system mirror is three.
  * ============================================================================= */
-[data-theme-variant="kolbox"]:is(:root, [data-theme="light"], .light) {
+[data-theme-variant="kolbox"]:is(:root, [data-theme="light"], .light),
+[data-theme-variant="kolbox"] :is([data-theme="light"], .light) {
   --kol-surface-primary:      #f7f6f0;
   --kol-surface-on-primary:   #3c3836;
   --kol-surface-secondary:    #f6f4ea;
@@ -215,6 +224,10 @@
   --kol-palette-red:    #9d0006;
   --kol-palette-orange: #af3a03;
   --kol-palette-purple: #8f3f71;
+  /* the neutral slate and the palette's ink (IconFramePaletteColorAnd16): every fill takes white (yellow the lowest, 3.77) */
+  --kol-palette-neutral: #665c54;
+  --kol-palette-yellow-ink: initial;
+  --kol-palette-orange-ink: initial;
   /* the oq ladder rises from the rail ground; ink only (W16.7) */
   --kol-oq-08: #e8e4db;
   --kol-oq-16: #e0dcd3;
@@ -224,7 +237,8 @@
   --kol-oq-64: #7c6f64;
 }
 
-[data-theme-variant="kolbox"]:is([data-theme="dark"], .dark) {
+[data-theme-variant="kolbox"]:is([data-theme="dark"], .dark),
+[data-theme-variant="kolbox"] :is([data-theme="dark"], .dark) {
   /* dark weights as Figma's own dark UI measures them (plan-2026-11-23-editor-measured-against-figma W2): labels and rows 450, headings and the selected row 550. Were 300 / 400 (his test 2026-11-18, by eye) */
   --kol-ui-label-weight: 450; --kol-ui-row-weight: 450; --kol-ui-title-weight: 550;
   --kol-ui-track: initial;
@@ -253,6 +267,11 @@
   --kol-palette-red:    #fb4934;
   --kol-palette-orange: #fe8019;
   --kol-palette-purple: #d3869b;
+  /* the neutral slate and the palette's ink (IconFramePaletteColorAnd16): every fill is light, so the dark ink (4.47 the lowest) */
+  --kol-palette-neutral: #928374;
+  --kol-palette-ink: #1d2021;
+  --kol-palette-yellow-ink: initial;
+  --kol-palette-orange-ink: initial;
   /* W16.4 and W16.7, measured on Figma's own UI 2026-11-20 (_tmp/2026-11-20-w16/figma-measures.md): its field, hover
      and selected fills read 1.19 against its rail ground, its lines 1.43. Ours are fg washes over our rail ground
      #282828 (the oq ladder is ink): field and hover fg-06 1.20, line fg-12 1.47, the strong fill and line fg-24 2.21
@@ -302,6 +321,11 @@
     --kol-palette-red:    #fb4934;
     --kol-palette-orange: #fe8019;
     --kol-palette-purple: #d3869b;
+    /* the neutral slate and the palette's ink (IconFramePaletteColorAnd16): every fill is light, so the dark ink (4.47 the lowest) */
+    --kol-palette-neutral: #928374;
+    --kol-palette-ink: #1d2021;
+    --kol-palette-yellow-ink: initial;
+    --kol-palette-orange-ink: initial;
     /* W16.4 and W16.7, measured on Figma's own UI 2026-11-20 (_tmp/2026-11-20-w16/figma-measures.md): its field, hover
        and selected fills read 1.19 against its rail ground, its lines 1.43. Ours are fg washes over our rail ground
        #282828 (the oq ladder is ink): field and hover fg-06 1.20, line fg-12 1.47, the strong fill and line fg-24 2.21
@@ -333,7 +357,8 @@
 /* MINIMAL — dark is apps/minimal's; light is its plain inverse (W15.3, decided for his review): every base and pinned
  * oq step channel-inverted, status kept where it holds 4.5:1 on the white ground, else scaled toward black to the least
  * that does. Everything else is KOL's own dark or light. */
-[data-theme-variant="minimal"]:is(:root, [data-theme="light"], .light) {
+[data-theme-variant="minimal"]:is(:root, [data-theme="light"], .light),
+[data-theme-variant="minimal"] :is([data-theme="light"], .light) {
   --kol-surface-primary:      #ffffff;
   --kol-surface-on-primary:   #030407;
   --kol-surface-secondary:    #f5f5f5;
@@ -354,7 +379,8 @@
   --ui-success: #268657;
 }
 
-[data-theme-variant="minimal"]:is([data-theme="dark"], .dark) {
+[data-theme-variant="minimal"]:is([data-theme="dark"], .dark),
+[data-theme-variant="minimal"] :is([data-theme="dark"], .dark) {
   --kol-surface-primary:      #000000;
   --kol-surface-on-primary:   #fcfbf8;
   --kol-surface-secondary:    #0a0a0a;
@@ -491,7 +517,8 @@
  * ============================================================================= */
 
 /* 1. FOLIO — apps/folio's paper, ink, green and mint; status and palette stay KOL's. */
-[data-theme-variant="folio"]:is(:root, [data-theme="light"], .light) {
+[data-theme-variant="folio"]:is(:root, [data-theme="light"], .light),
+[data-theme-variant="folio"] :is([data-theme="light"], .light) {
   --kol-surface-primary:      #faf9f5;
   --kol-surface-on-primary:   #262922;
   --kol-surface-secondary:    #f0f0e9;
@@ -505,7 +532,8 @@
   --kol-oq-64: #73766d;
 }
 
-[data-theme-variant="folio"]:is([data-theme="dark"], .dark) {
+[data-theme-variant="folio"]:is([data-theme="dark"], .dark),
+[data-theme-variant="folio"] :is([data-theme="dark"], .dark) {
   --kol-surface-primary:      #1b1d19;
   --kol-surface-on-primary:   #ecebe3;
   --kol-surface-secondary:    #24271f;

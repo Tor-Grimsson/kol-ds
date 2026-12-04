@@ -23,7 +23,7 @@ export const stage = 'full'
 
 /* cover art — REAL photos from the root public/ (the SVG mock read as a grey
  * blob, nothing like the reference's photo tiles — user frame 2026-08-09) */
-const thumb = (n) => `/kol-images/tt-0${n}.jpg`
+const thumb = (n) => `/samples/photos/tt-0${n}.jpg`
 
 const COLLECTIONS = [
   { id: 'news', label: 'News details', count: 8 },

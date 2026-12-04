@@ -139,7 +139,7 @@ for (const line of ledgerText.split('\n')) {
 }
 
 /* ── 3. the estate — who still imports each alias ───────────────────────── */
-const SKIP = new Set(['node_modules', 'dist', '.git', '.vite', 'build', '.next', 'coverage', '_tmp', 'public'])
+const SKIP = new Set(['node_modules', 'dist', '.git', '.vite', 'build', '.next', 'coverage', '_tmp', '_local', 'public'])
 const CODE = /\.(jsx|tsx|js|ts|mdx)$/
 function walk(dir, out = []) {
   let entries = []

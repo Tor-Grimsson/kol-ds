@@ -1,0 +1,104 @@
+/**
+ * KOL Typography — the font modes (plan-2026-12-03-font-modes-tg-rot-default W2.1)
+ *
+ * The Figma library's `kol-typography` collection has one column per font; code has one attribute on the root,
+ * `data-font`, beside `data-theme` and `data-accent`. No attribute is the default column, TG Rot
+ * (kol-typography.css). Each value below is another column, copied row for row:
+ *
+ *   data-font            font/sans, sans-neutral      font/sans-narrow, -compact, -tight     tracking/*
+ *   (none)               Inter                        TG Rot, pinned per cut                 0
+ *   special-gothic       Inter                        Special Gothic, pinned per cut         0
+ *   inter                Inter                        Inter                                  Inter's curve
+ *   jetbrains-mono       JetBrains Mono               JetBrains Mono                         0
+ *   malromur             TG Malromur                  TG Malromur                            0
+ *
+ * font/mono is JetBrains Mono in every column, so `--kol-font-family-mono` is not set here. The float family has no
+ * row in the collection and is not set here either. The `font-style/*`, `font-weight/*` and `font-has/*` rows name
+ * Figma styles; in code the browser does the same thing from the faces' weight ranges (a weight outside a font's
+ * range falls to the nearer end). No class changes: the classes read the tokens.
+ *
+ * Tracking: `--kol-tracking-<size>` is the column's `tracking/<size>` in px. No class reads it yet (the slot classes
+ * carry no letter-spacing); it is here so the tokens equal the Figma rows.
+ *
+ * The faces load only when a mode names them. Special Gothic's are in kol-typography.css, Inter's there too,
+ * JetBrains Mono's in kol-typography-mono.css; Malromur's are below. Files served by the consumer at /fonts/.
+ */
+
+/* =============================================================================
+ * FONT FACE DECLARATIONS — TG Malromur (the `malromur` mode)
+ *
+ * Two variable files, ranges read from their own fvar axes (wght 300 to 900 in each). Named "TG Malromur" here;
+ * kol-foundry loads the same files under its own name, `TGMalromur`.
+ * ============================================================================= */
+
+@font-face {
+  font-family: "TG Malromur";
+  src: url("/fonts/tg-typefaces/TGMalromurRomanVF.ttf") format("truetype");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TG Malromur";
+  src: url("/fonts/tg-typefaces/TGMalromurItalicVF.ttf") format("truetype");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* =============================================================================
+ * TRACKING — the default column (0 on every size)
+ * ============================================================================= */
+
+:root {
+  --kol-tracking-128: 0px; --kol-tracking-112: 0px; --kol-tracking-96: 0px; --kol-tracking-80: 0px;
+  --kol-tracking-72: 0px;  --kol-tracking-64: 0px;  --kol-tracking-56: 0px; --kol-tracking-48: 0px;
+  --kol-tracking-40: 0px;  --kol-tracking-36: 0px;  --kol-tracking-32: 0px; --kol-tracking-28: 0px;
+  --kol-tracking-24: 0px;  --kol-tracking-20: 0px;  --kol-tracking-18: 0px; --kol-tracking-16: 0px;
+  --kol-tracking-14: 0px;  --kol-tracking-12: 0px;  --kol-tracking-11: 0px; --kol-tracking-10: 0px;
+  --kol-tracking-9: 0px;   --kol-tracking-8: 0px;   --kol-tracking-7: 0px;  --kol-tracking-6: 0px;
+}
+
+/* =============================================================================
+ * THE COLUMNS
+ * ============================================================================= */
+
+/* Special Gothic: the cuts on the faces pinned in kol-typography.css (Narrow 75, Compact 81.7, Tight 75 drawn at 400) */
+:root[data-font="special-gothic"] {
+  --kol-font-family-sans:         'Inter', sans-serif;
+  --kol-font-family-sans-neutral: 'Inter', sans-serif;
+  --kol-font-family-sans-narrow:  'Special Gothic Narrow', 'Special Gothic', sans-serif;
+  --kol-font-family-sans-compact: 'Special Gothic Compact', 'Special Gothic', sans-serif;
+  --kol-font-family-sans-tight:   'Special Gothic Tight', 'Special Gothic', sans-serif;
+}
+
+:root[data-font="inter"] {
+  --kol-font-family-sans:         'Inter', sans-serif;
+  --kol-font-family-sans-neutral: 'Inter', sans-serif;
+  --kol-font-family-sans-narrow:  'Inter', sans-serif;
+  --kol-font-family-sans-compact: 'Inter', sans-serif;
+  --kol-font-family-sans-tight:   'Inter', sans-serif;
+  /* tracking/<size>, px as Figma stores them, to two places */
+  --kol-tracking-128: -2.85px; --kol-tracking-112: -2.5px;  --kol-tracking-96: -2.14px; --kol-tracking-80: -1.78px;
+  --kol-tracking-72: -1.61px;  --kol-tracking-64: -1.43px;  --kol-tracking-56: -1.25px; --kol-tracking-48: -1.07px;
+  --kol-tracking-40: -0.89px;  --kol-tracking-36: -0.79px;  --kol-tracking-32: -0.69px; --kol-tracking-28: -0.59px;
+  --kol-tracking-24: -0.47px;  --kol-tracking-20: -0.33px;  --kol-tracking-18: -0.26px; --kol-tracking-16: -0.18px;
+  --kol-tracking-14: -0.09px;  --kol-tracking-12: 0.01px;   --kol-tracking-11: 0.05px;  --kol-tracking-10: 0.1px;
+  --kol-tracking-9: 0.15px;    --kol-tracking-8: 0.19px;    --kol-tracking-7: 0.23px;   --kol-tracking-6: 0.26px;
+}
+
+:root[data-font="jetbrains-mono"] {
+  --kol-font-family-sans:         'JetBrains Mono', monospace;
+  --kol-font-family-sans-neutral: 'JetBrains Mono', monospace;
+  --kol-font-family-sans-narrow:  'JetBrains Mono', monospace;
+  --kol-font-family-sans-compact: 'JetBrains Mono', monospace;
+  --kol-font-family-sans-tight:   'JetBrains Mono', monospace;
+}
+
+:root[data-font="malromur"] {
+  --kol-font-family-sans:         'TG Malromur', serif;
+  --kol-font-family-sans-neutral: 'TG Malromur', serif;
+  --kol-font-family-sans-narrow:  'TG Malromur', serif;
+  --kol-font-family-sans-compact: 'TG Malromur', serif;
+  --kol-font-family-sans-tight:   'TG Malromur', serif;
+}

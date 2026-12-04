@@ -1,4 +1,4 @@
-import { fontStack, rampType } from './specimenRamp.js'
+import { fontStack, fontClass, rampType } from './specimenRamp.js'
 
 /**
  * SpecimenWeightsRow — One step in every weight. The library master `SpecimenWeightsRow` (Styleguide page, Weights
@@ -18,10 +18,10 @@ export default function SpecimenWeightsRow({ step, label, sample, font }) {
   }
   return (
     <div className="flex items-center gap-8 whitespace-nowrap">
-      <p className="m-0 w-50 shrink-0 font-extrabold text-auto" style={type}>{label ?? step.toUpperCase()}</p>
+      <p className={`m-0 w-50 shrink-0 font-extrabold text-auto ${fontClass(font)}`} style={type}>{label ?? step.toUpperCase()}</p>
       <div className="flex items-center gap-16">
         {(font?.weights ?? []).map((w) => (
-          <p key={w.value} className="m-0 text-auto" style={{ ...type, fontWeight: w.value }}>{sample ?? (w.value < 400 ? 'Semi' : 'Bold')}</p>
+          <p key={w.value} className={`m-0 text-auto ${fontClass(font)}`} style={{ ...type, fontWeight: w.value }}>{sample ?? (w.value < 400 ? 'Semi' : 'Bold')}</p>
         ))}
       </div>
     </div>

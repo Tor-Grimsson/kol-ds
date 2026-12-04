@@ -3,7 +3,7 @@ title: Type ramp
 type: reference
 status: draft
 created: 2026-11-14
-updated: 2026-11-14
+updated: 2026-12-03
 description: The size ramp, the styles built on it, and the reading styles that use them
 aliases:
   - type-ramp
@@ -14,9 +14,11 @@ covers:
   - tracking and weights, which belong to the font
   - ramp, style and set, defined
   - the three reading styles (MarkdownPage variants) the sets serve
+  - the font modes, `data-font`, one per Figma column
 sources:
   - packages/framework/src/MarkdownPage.jsx
   - packages/framework/src/markdownVariants.js
+  - packages/theme/kol-typography-modes.css
   - "Figma: ○ type--kol-ds-ui mmBE8t8EcxSdN7g4bUeHok, frame 1:3828 (UI font options)"
 tags:
   - domain/tokens
@@ -95,8 +97,9 @@ Line heights are worked out from the formulas below; check them on the type-size
 
 | Font | Tracking | Status |
 |---|---|---|
-| Inter | the dynamic-metrics curve in the formulas below, per size | starting point; shown on the sheet by default |
-| Special Gothic | its own curve | to set |
+| Inter | the dynamic-metrics curve in the formulas below, per size | in code as `--kol-tracking-<size>` under `data-font="inter"` (Font modes, below); no class reads it yet |
+| TG Rot | its own curve | to set; the slot classes carry none |
+| Special Gothic | its own curve | to set; the library's `sans` styles carry 0 on every step |
 | JetBrains Mono | its own curve | to set |
 
 ## Guidelines — not rules
@@ -112,7 +115,7 @@ Line heights are worked out from the formulas below; check them on the type-size
 | Style | one ramp step + one weight + one font (+ case) | a size of its own: a style always points to a step |
 | Set | the list of styles one purpose uses: `article`, `site` and `research` (MarkdownPage's three variants, below), and UI later | a second ramp |
 
-Fonts per role (2026-11-14): Special Gothic for display and headings, Inter for text, JetBrains Mono for labels.
+Fonts per role (2026-11-14, display face since the TG Rot default): TG Rot for display and headings, Inter for text, JetBrains Mono for labels.
 A new style picks a step and joins a set; if no step fits, the ramp changes on purpose.
 
 ## The reading styles — MarkdownPage's three variants
@@ -138,3 +141,308 @@ Logged 2026-11-14 to build on, not to apply as they are.
 | Tracking by size (Inter's published dynamic metrics) | tracking (em) = −0.0223 + 0.185 × e^(−0.1745 × size in px) | about +1% at 12px, −0.5% at 16, −2% at 24 and up |
 | Line height by size | the ratio falls as size grows: about 140–150% for text, 115–120% for headings, 100–105% for display | leading that shrinks optically with size |
 | Line height from 64px to 128px | headings and display dip below 100%, down to about 90–95% at the top of the range | tight display lockups; each step holds its own percentage, no extra prop |
+
+## TG Rot
+
+**The default since plan-2026-12-03-font-modes-tg-rot-default W1 (unpublished).** The three slot tokens
+`--kol-font-family-sans-narrow`, `-sans-compact` and `-sans-tight` name `'TG Rot Narrow'`, `'TG Rot Compact'` and
+`'TG Rot Tight'`: the one file `public/fonts/tg-typefaces/TGRotVF.ttf` (width 64 to 172, weight 100 to 900, named
+instances at widths 64 Condensed, 82 SemiCondensed, 100, 136 SemiExpanded and 172 Expanded, each in weights 100, 300,
+400, 500, 600, 700 and 900) pinned to the width below. `display-01` and the top bar wordmark are back at their Right
+Grotesk sizes, and the Special Gothic Tight face lost its 70% scale. Special Gothic stays declared for the library's sans
+set.
+
+### The match, measured
+
+Each Right Grotesk cut and weight in use set beside TG Rot at 100px in Chrome, off the real files, kerning on, on real
+lines: the showcase hero "The design system for KOL tools.", the wordmark "DESIGN SYSTEM", the brand guide's heading
+"Sections", its display "Voyager" and its lede "The brand's building blocks, and the lab it is made in." Each cut is
+matched on the lines it sets (Tight: hero and wordmark; Narrow: display and hero; Compact: lede and heading; the
+regular cut, for `BlockType` only: all five), the mean of their width ratios. Stem is the dark run through the middle of
+`I` and `l`. Percent is TG Rot over Right Grotesk.
+
+| Cut | Asked weight | Right Grotesk file | TG Rot wdth | TG Rot wght drawn | Width | Stem | Cap height | x-height | Named cut (Figma) | Width at the named cut |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Tight | 500 | `PPRightGrotesk-TightMedium` | 64 | 672 | +0.5% (hero +1.3, wordmark -0.4) | 0% | 0% | -0.2% | Bold Condensed (64, 700) | +1.7% |
+| Narrow | 400 | `PPRightGrotesk-NarrowRegular` | 87.4 | 400 | -1.6% | -11.1% | 0% | -0.2% | between 82 and 100: Regular SemiCondensed | -8.0% |
+| Narrow | 500 | `PPRightGrotesk-NarrowMedium` | 87.4 | 500 | -0.2% | -10.2% | 0% | -0.2% | between 82 and 100: Medium SemiCondensed | -6.4% |
+| Narrow | 600 | `PPRightGrotesk-NarrowDark` | 87.4 | 700 | +1.4% | -13.3% | 0% | -0.2% | between 82 and 100: Bold SemiCondensed | -4.8% |
+| Compact | 400 | `PPRightGrotesk-CompactRegular` | 112.6 | 400 | -1.4% | -3.5% | 0% | -0.2% | between 100 and 136: Regular | -11.5% |
+| Compact | 500 | `PPRightGrotesk-CompactMedium` | 112.6 | 500 | +1.3% | -1.0% | 0% | -0.2% | between 100 and 136: Medium | -9.1% |
+| Regular (`BlockType`) | 100 | `PPRightGrotesk-Fine` | 139.1 | 100 | 0% | -12.2% | 0% | -0.2% | between 136 and 172: Thin SemiExpanded | -2.1% |
+| Regular (`BlockType`) | 300 | `PPRightGrotesk-Light` | 134.5 | 300 | 0% | +0.9% | 0% | -0.2% | Light SemiExpanded | +1.1% |
+| Regular (`BlockType`) | 400 | `PPRightGrotesk-Regular` | 131.3 | 400 | 0% | -1.5% | 0% | -0.2% | Regular SemiExpanded | +3.4% |
+| Regular (`BlockType`) | 900 | `PPRightGrotesk-Black` | 120 | 900 | 0% | -7.2% | 0% | -0.2% | between 100 and 136: Black SemiExpanded | +12.4% |
+
+- Every cut matches within 2% in width; none is listed as not matched.
+- Cap height is the same number in both fonts (1400 on 2048, 0.6836 em, read from TG Rot's `OS/2` and measured on `H`), so a
+  line sets as tall as it did; x-height is 0.2% lower.
+- Width is per line, not per cut: short strings move more than the mean (the typography page's `Sample display-01` is
+  -5.7%, `Sections` set in Tight would be -9.5%). The hero and the wordmark are the lines measured against the live site.
+
+### Weight: where the stem asked for more
+
+At the asked weight and the matched width, TG Rot draws lighter than Right Grotesk in every narrow cut: Tight 500 -15.3%
+(the stem matches at 672, width 64), Narrow 400 and 500 -10.2% (match at 459 and 584), Narrow 600 -22.7% (900, TG Rot's
+heaviest, at width 82.4 is still -7.4%). Compact is within 3.5%, the regular cut within 1.5% except at 100.
+
+How code draws it, with `@font-face` alone, so it works the same in Chrome and Safari: the browser clamps the weight a
+class asks for to the face's declared weight range, and picks a face by width before weight, so every face of one
+family shares one width.
+
+| Family | Faces (weight range at the width) | A class asking | Draws |
+|---|---|---|---|
+| `TG Rot Tight` | 672 to 900 at 64% | 500 (every use) | 672, the stem match |
+| `TG Rot Narrow` | 100 to 500, and 700 to 900, at 87.4% | 400, 500 / 600 | as asked / 700 |
+| `TG Rot Compact` | 100 to 900 at 112.6% | 400, 500 | as asked |
+
+- Narrow 400 and 500 stay as asked: one face cannot send a 400 and a 500 to two heavier weights, because a 500 takes a
+  face below it before one above. Lifting the 500 to 584 would lift every 400 with it.
+- Narrow 600 goes to 700, not 900: at the family width a 900 sets 6% wider; 700 is the heaviest within 2%.
+- Measured in Chrome (`_local/tmp/005-font-modes/`); Safari follows the same CSS Fonts rules and was not run.
+
+### Against the live site (Right Grotesk), 2026-12-03
+
+Hero and wordmark set length against `ui.kolkrabbi.io`: 375 hero -0.1%, wordmark -0.3%; 768 hero +1.3%, wordmark -0.3%;
+1440 hero +1.3%, wordmark -0.3%. Over the showcase home, `/foundations/typography`, `/sets/preview/specimen` and the
+brand guide front, every text node in the slot is TG Rot (none is Special Gothic or Right Grotesk), with 0 new wraps and
+0 new overflows at 375, 768 and 1440.
+
+## Font modes
+
+**plan-2026-12-03-font-modes-tg-rot-default W2 (unpublished).** The Figma library's `kol-typography` collection has one
+column per font; code has `data-font` on the root, beside `data-theme` and `data-accent`, in
+`packages/theme/kol-typography-modes.css` (imported by `kol-theme.css` and `kol-core.css` after the mono file). No
+attribute is the default, TG Rot. Each value is a Figma column, copied row for row; no class changes.
+
+| `data-font` | Figma column | `sans`, `sans-neutral` | `sans-narrow`, `-compact`, `-tight` | Tracking | Faces it loads |
+|---|---|---|---|---|---|
+| none | Right Grotesk (TG Rot after W3) | Inter | TG Rot, pinned 87.4, 112.6, 64 | 0 | TG Rot Narrow, Compact, Tight |
+| `special-gothic` | Special Gothic | Inter | Special Gothic, pinned 75, 81.7, 75 | 0 | Special Gothic Narrow, Compact, Tight |
+| `inter` | Inter | Inter | Inter | Inter's curve | Inter |
+| `jetbrains-mono` | JetBrains Mono | JetBrains Mono | JetBrains Mono | 0 | JetBrains Mono |
+| `malromur` | Malromur | TG Malromur | TG Malromur | 0 | TG Malromur (`TGMalromurRomanVF.ttf`, `TGMalromurItalicVF.ttf`, weight 300 to 900 read from their `fvar`) |
+
+- `font/mono` is JetBrains Mono in every column, so `--kol-font-family-mono` is not set by a mode. `--kol-font-family-float` has no row and is not set either: float parts stay Inter in every mode.
+- Rows with no token in code: `font/family`, `font/name`, `font/pair/display`, `font/pair/text`, `font/link`, `font/role`, `font/description`, `font/detail`, `tracking-text/*` (strings for the doc frames). The Tailwind `--font-display` and `--font-text` are not emitted, as nothing uses them, so a mode does not set them.
+- `font-style/*`, `font-weight/*` and `font-has/*` name Figma styles. In code the browser does the same from each face's weight range: a weight outside it falls to the nearer end.
+- The Special Gothic Tight cut is his setting (Font Book, width 75, weight 400): its face declares weight 400 alone, so the 500 the display classes ask for draws at 400, as the TG Rot faces map weight. Measured: the hero line at 100px sets 964 px, the same as Special Gothic at width 75 weight 400 (at 500 it is 1051).
+- Tracking: `--kol-tracking-<size>` is the column's `tracking/<size>` in px, 0 in every column but Inter's. The slot classes carry no letter-spacing, and 2.1 changes no class, so nothing reads the tokens yet; making a class read its step's tracking is a class change and waits for his word.
+- The showcase's settings (the gear) have a **Type** section with one **Font** row, the five modes; the choice is kept in localStorage `kol-font` and stamped by `showcase/index.html`'s boot script before first paint, like the theme.
+
+### Acceptance, measured (2026-12-03)
+
+The five pages (showcase home, `/foundations/typography`, `/components/button`, studio-hub `/studio`, the brand guide
+front) at 375, 768 and 1440, dark and light, in Chrome (`_local/tmp/005-font-modes/modes/`).
+
+- No attribute against the state before the change: 8988 text nodes, 0 differ in family, weight, stretch, style, letter spacing or size.
+- Every mode's family and tracking tokens against its Figma column: 0 differences (the pinned cuts count as their font; Figma's `TG Malromur Variable` is the face `TG Malromur`). The default column differs on one row: Figma's Right Grotesk column has `font/sans` PP Right Grotesk, code has had Inter since 2026-11-14; left as code has it.
+- Every face a mode names that a page uses loaded; none failed.
+
+### Each mode, looked at
+
+Counted against the default on the same load. A wrap is a text node set on more lines; an overflow is text cut in its
+own box or past the page edge. Light gives the same counts as dark.
+
+| Mode | Wraps | Overflows | Weights missing (from `font-has/*`) | Seen |
+|---|---|---|---|---|
+| TG Rot (none) | the reference | the reference | none: 100 to 900; Tight draws a 500 at 672, Narrow a 600 at 700 (W1) | |
+| `special-gothic` | 1: the home hero at 768, one line to two | 0 | 100 to 300 fall to 400, 800 and 900 to 700 (thin, extralight, light, extrabold, black); the slot asks 400 to 600, none falls; Tight's 500 draws 400 by his setting | the hero beside his Font Book picture: the same cut, narrow and regular |
+| `inter` | 4: the home hero at 375 (2 to 3), 768 (1 to 3), 1440 (1 to 2); the typography page's "Reading hierarchy (descriptors)" at 375 | 0 | none | the top bar wordmark runs under the header glyphs at 375 |
+| `jetbrains-mono` | 66: the home hero at every width, 41 paragraphs and headings on the typography page, 20 on Button, 2 on the brand front | 0 | Figma's semibold falls to Bold and black to ExtraBold; code's variable file draws 600 as asked and lets 900 fall to 800 | body text set in mono; the wordmark runs under the header glyphs at 375 |
+| `malromur` | 5: the home hero at 375 and 768, three class names in Button's table at 375 | 0 | 100 and 200 fall to 300 (thin, extralight); asked 300 to 700, none falls | a serif in the slot and the body; the wordmark runs under the header glyphs at 375 |
+
+- In every mode the typography page's token tables set wider and scroll sideways further (cells past the table's visible edge, at 375, 768 and 1440: Special Gothic 2, 11, 46; Inter 4, 40, 94; JetBrains Mono 4, 52, 115; Malromur 3, 39, 59). Nothing is cut; the table scrolls.
+- studio-hub's front has no text in the slot; no mode changes it.
+
+## The Special Gothic test — in Right Grotesk's place
+
+**The swap was the default from kol-theme 0.250.0 to the TG Rot default** (2026-12-03, plan-2026-12-03-special-gothic-replaces-right-grotesk).
+The family tokens copy the Figma library's `kol-typography` column `Special Gothic`, row for row, and keep their names:
+`sans`, `float` and `sans-neutral` Inter, `sans-narrow`, `sans-compact` and `sans-tight` Special Gothic pinned to the
+widths measured below (75, 81.7, 75), `mono` JetBrains Mono. Two sizes changed with it (W1.2, decided for review): `kol-sans-display-01` moved down
+the ramp (phone H2, 768 H1, 1280 D3) because the showcase hero wrapped one line more at 375 and 768, and the top bar
+wordmark `.shell-wordmark-label` is H6 (28) below 768, where at 33 it ran under the header's first glyph. Right Grotesk's faces and old token values are on the retirement ledger in the opt-in
+`kol-typography-right-grotesk.css` until 2027-01-02; its files left `public/fonts/`.
+
+What follows is the test that led there (plan-2026-12-03-special-gothic-into-code W3), kept as the record. Its switch,
+`kol-typography-gothic-test.css` under `data-font-test`, and the showcase's Font test row were retired with the swap.
+
+| `data-font-test` (retired) | Did |
+|---|---|
+| `special-gothic` | the Figma library's `kol-typography` collection, column `Special Gothic`, row for row: sans Inter, sans-compact, sans-narrow and sans-tight Special Gothic, sans-neutral Inter, mono JetBrains Mono, float Inter. Special Gothic at its default width, 100 |
+| `special-gothic-widths` | the same, with each Right Grotesk cut on a face pinned to the width measured below (what 0.250.0 ships) |
+
+The font: `public/fonts/special-gothic/SpecialGothic-Variable.woff2`, one variable file, its axes read from its `fvar`:
+weight 400 to 700 (default 400), width 75 to 125 (default 100). kol-theme declares it as `'Special Gothic'` and names it
+`--kol-font-family-sans-gothic`. The column's `pair/display` and `pair/text` rows have no token in code; the Tailwind
+`--font-display` and `--font-text` name the same face.
+
+### The library's `sans` set — one class per style
+
+The Figma library's node `2261:37816`, read 2026-12-03: 48 styles, every size and line height bound to `ramp/size/<step>`
+and `ramp/line-height/<step>`, family Special Gothic in every `kol-typography` mode, no case, decoration or OpenType
+features. Classes in `packages/theme/kol-type-sans-gothic-classes.css`; a Figma style name and its class differ only by
+the separator.
+
+| Style | Group | Step | Size | Line height | Weight | Width | Tracking | Class |
+|---|---|---|---|---|---|---|---|---|
+| `sans/D1` | Display | D1 | 128 | 116 | 400 (Regular) | 100 | 0% | `.kol-sans-d1` |
+| `sans/D2` | Display | D2 | 112 | 104 | 400 (Regular) | 100 | 0% | `.kol-sans-d2` |
+| `sans/D3` | Display | D3 | 96 | 90 | 400 (Regular) | 100 | 0% | `.kol-sans-d3` |
+| `sans/D4` | Display | D4 | 80 | 76 | 400 (Regular) | 100 | 0% | `.kol-sans-d4` |
+| `sans/D5` | Display | D5 | 72 | 70 | 400 (Regular) | 100 | 0% | `.kol-sans-d5` |
+| `sans/D6` | Display | D6 | 64 | 64 | 400 (Regular) | 100 | 0% | `.kol-sans-d6` |
+| `sans/H1` | Heading | H1 | 56 | 56 | 400 (Regular) | 100 | 0% | `.kol-sans-h1` |
+| `sans/H2` | Heading | H2 | 48 | 50 | 400 (Regular) | 100 | 0% | `.kol-sans-h2` |
+| `sans/H3` | Heading | H3 | 40 | 44 | 400 (Regular) | 100 | 0% | `.kol-sans-h3` |
+| `sans/H4` | Heading | H4 | 36 | 40 | 400 (Regular) | 100 | 0% | `.kol-sans-h4` |
+| `sans/H5` | Heading | H5 | 32 | 36 | 400 (Regular) | 100 | 0% | `.kol-sans-h5` |
+| `sans/H6` | Heading | H6 | 28 | 32 | 400 (Regular) | 100 | 0% | `.kol-sans-h6` |
+| `sans/T1` | Text | T1 | 24 | 34 | 400 (Regular) | 100 | 0% | `.kol-sans-t1` |
+| `sans/T2` | Text | T2 | 20 | 30 | 400 (Regular) | 100 | 0% | `.kol-sans-t2` |
+| `sans/T3` | Text | T3 | 18 | 27 | 400 (Regular) | 100 | 0% | `.kol-sans-t3` |
+| `sans/T4` | Text | T4 | 16 | 24 | 400 (Regular) | 100 | 0% | `.kol-sans-t4` |
+| `sans/T5` | Text | T5 | 14 | 20 | 400 (Regular) | 100 | 0% | `.kol-sans-t5` |
+| `sans/T6` | Text | T6 | 12 | 18 | 400 (Regular) | 100 | 0% | `.kol-sans-t6` |
+| `sans/T7` | Text | T7 | 11 | 16 | 400 (Regular) | 100 | 0% | `.kol-sans-t7` |
+| `sans/T8` | Text | T8 | 10 | 15 | 400 (Regular) | 100 | 0% | `.kol-sans-t8` |
+| `sans/T9` | Text | T9 | 9 | 14 | 400 (Regular) | 100 | 0% | `.kol-sans-t9` |
+| `sans/T10` | Text | T10 | 8 | 12 | 400 (Regular) | 100 | 0% | `.kol-sans-t10` |
+| `sans/T11` | Text | T11 | 7 | 11 | 400 (Regular) | 100 | 0% | `.kol-sans-t11` |
+| `sans/T12` | Text | T12 | 6 | 9 | 400 (Regular) | 100 | 0% | `.kol-sans-t12` |
+| `sans/U1` | Utility | U1 | 24 | 24 | 400 (Regular) | 100 | 0% | `.kol-sans-u1` |
+| `sans/U2` | Utility | U2 | 20 | 20 | 400 (Regular) | 100 | 0% | `.kol-sans-u2` |
+| `sans/U3` | Utility | U3 | 18 | 18 | 400 (Regular) | 100 | 0% | `.kol-sans-u3` |
+| `sans/U4` | Utility | U4 | 16 | 16 | 400 (Regular) | 100 | 0% | `.kol-sans-u4` |
+| `sans/U5` | Utility | U5 | 14 | 14 | 400 (Regular) | 100 | 0% | `.kol-sans-u5` |
+| `sans/U6` | Utility | U6 | 12 | 12 | 400 (Regular) | 100 | 0% | `.kol-sans-u6` |
+| `sans/U7` | Utility | U7 | 11 | 11 | 400 (Regular) | 100 | 0% | `.kol-sans-u7` |
+| `sans/U8` | Utility | U8 | 10 | 10 | 400 (Regular) | 100 | 0% | `.kol-sans-u8` |
+| `sans/U9` | Utility | U9 | 9 | 9 | 400 (Regular) | 100 | 0% | `.kol-sans-u9` |
+| `sans/U10` | Utility | U10 | 8 | 8 | 400 (Regular) | 100 | 0% | `.kol-sans-u10` |
+| `sans/U11` | Utility | U11 | 7 | 7 | 400 (Regular) | 100 | 0% | `.kol-sans-u11` |
+| `sans/U12` | Utility | U12 | 6 | 6 | 400 (Regular) | 100 | 0% | `.kol-sans-u12` |
+| `sans/L1` | Label | L1 | 24 | 32 | 400 (Regular) | 100 | 0% | `.kol-sans-l1` |
+| `sans/L2` | Label | L2 | 20 | 26 | 400 (Regular) | 100 | 0% | `.kol-sans-l2` |
+| `sans/L3` | Label | L3 | 18 | 24 | 400 (Regular) | 100 | 0% | `.kol-sans-l3` |
+| `sans/L4` | Label | L4 | 16 | 21 | 400 (Regular) | 100 | 0% | `.kol-sans-l4` |
+| `sans/L5` | Label | L5 | 14 | 18 | 400 (Regular) | 100 | 0% | `.kol-sans-l5` |
+| `sans/L6` | Label | L6 | 12 | 16 | 400 (Regular) | 100 | 0% | `.kol-sans-l6` |
+| `sans/L7` | Label | L7 | 11 | 14 | 400 (Regular) | 100 | 0% | `.kol-sans-l7` |
+| `sans/L8` | Label | L8 | 10 | 13 | 400 (Regular) | 100 | 0% | `.kol-sans-l8` |
+| `sans/L9` | Label | L9 | 9 | 12 | 400 (Regular) | 100 | 0% | `.kol-sans-l9` |
+| `sans/L10` | Label | L10 | 8 | 10 | 400 (Regular) | 100 | 0% | `.kol-sans-l10` |
+| `sans/L11` | Label | L11 | 7 | 9 | 400 (Regular) | 100 | 0% | `.kol-sans-l11` |
+| `sans/L12` | Label | L12 | 6 | 8 | 400 (Regular) | 100 | 0% | `.kol-sans-l12` |
+
+- The 11 local `sans/*` styles the set does not use (`sans/display-01`, `-03`, `heading-01` to `-05`, `body-01` to `-03`, `display-03-upper`) are not part of it.
+- The weight has two modes, Regular and Medium (`kol-typography-weight`, `weight/sans`); Medium is a weight utility on the same class.
+
+### Widths — measured, per cut
+
+Average advance width per glyph (em) over `a` to `z`, `A` to `Z` and `0` to `9`, kerning off, measured in Chrome from
+the font files at the weights each cut is used at. Special Gothic's width is the `wdth` value giving the nearest
+advance at the same weight.
+
+| Cut | Weight | Right Grotesk | Special Gothic at 75 / 100 / 125 | Nearest width |
+|---|---|---|---|---|
+| Narrow | 400 | 0.3504 | 0.3677 / 0.5490 / 0.7243 | under 75, so 75 |
+| Narrow | 500 | 0.3626 | 0.4051 / 0.5667 / 0.7465 | under 75, so 75 |
+| Narrow | 600 | 0.3911 | 0.4176 / 0.5725 / 0.7540 | under 75, so 75 |
+| Compact | 400 | 0.4267 | 0.3677 / 0.5490 / 0.7243 | 83.1 |
+| Compact | 500 | 0.4393 | 0.4051 / 0.5667 / 0.7465 | 80.3 |
+| Tight | 500 | 0.2860 | 0.4051 / 0.5667 / 0.7465 | under 75, so 75 |
+| Regular | 400 | 0.5032 | 0.3677 / 0.5490 / 0.7243 | 93.7 (no token in the switch: nothing in the packages sets the regular cut) |
+
+Pinned per cut in `special-gothic-widths`: Narrow 75, Compact 81.7 (the mean of 83.1 and 80.3), Tight 75. Narrow and
+Tight are narrower than Special Gothic's narrowest at every weight in use; Tight by about 30%.
+
+### Every Right Grotesk use in the packages
+
+One row per `font-family` in `packages/` that resolves to Right Grotesk (43, the `@font-face` declarations left out).
+Weight is the rule's own; "inherited" takes the element's (400 under the theme's preflight).
+
+| Token | Cut | Weight | Class | Where | Under the switch |
+|---|---|---|---|---|---|
+| `--kol-font-family-sans-narrow` | Narrow | 500 | `SocialMocks` type | `styleguide/src/SocialMocks.jsx:45` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-narrow` | Narrow | (alias: `--kol-font-family-heading`) | `:root` | `framework/kol-brand-color.css:135` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-narrow` | Narrow | inherited | `StationeryMocks` type | `styleguide/src/StationeryMocks.jsx:52` | Special Gothic, width 75 under `-widths` |
+| named in code (`familyFor`) | every cut, by name | its `weight` prop, 100 to 900 | `BlockType` style | `styleguide/src/BlockType.jsx:67` | stays Right Grotesk (names the family) |
+| `--kol-font-family-sans-narrow` | Narrow | inherited | `TypeLab` FACES | `styleguide/src/TypeLab.jsx:24` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-compact` | Compact | inherited | `TypeLab` FACES | `styleguide/src/TypeLab.jsx:25` | Special Gothic, width 81.7 under `-widths` |
+| `--kol-font-family-sans-compact` | Compact | 500 | `.kol-doc-heading` | `theme/kol-type-roles.css:48` | Special Gothic, width 81.7 under `-widths` |
+| `--kol-font-family-sans-compact` | Compact | 500 | `.kol-doc-section-title` | `theme/kol-type-roles.css:57` | Special Gothic, width 81.7 under `-widths` |
+| `--kol-font-family-sans-compact` | Compact | 500 | `.kol-card-title` | `theme/kol-type-roles.css:277` | Special Gothic, width 81.7 under `-widths` |
+| `--kol-font-family-sans-narrow` | Narrow | inherited | `.board-playback__title` | `theme/kol-components-chess.css:365` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-narrow` | Narrow | inherited | `.board-playback__value` | `theme/kol-components-chess.css:432` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-narrow` | Narrow | inherited | `.board-playback__avatar-name` | `theme/kol-components-chess.css:540` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-narrow` | Narrow | inherited | `.analysis-table__result` | `theme/kol-components-chess.css:600` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-narrow` | Narrow | 600 | `.chess-hero-metric__value` | `theme/kol-components-chess.css:760` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-narrow` | Narrow | inherited | `.chess-hero__title` | `theme/kol-components-chess.css:820` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-narrow` | Narrow | 600 | `.chess-hero__value` | `theme/kol-components-chess.css:835` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-narrow` | Narrow | 600 | `.chess-hero__side-value` | `theme/kol-components-chess.css:949` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-narrow` | Narrow | inherited | `.chess-donut-chart__title` | `theme/kol-components-chess.css:1075` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-narrow` | Narrow | 600 | `.chess-stacked-bar-chart__title` | `theme/kol-components-chess.css:1209` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-tight` | Tight | 500 | `.kol-sans-display-01` | `theme/kol-typography.css:905` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-tight` | Tight | 500 | `.kol-sans-display-02` | `theme/kol-typography.css:912` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-tight` | Tight | 500 | `.kol-sans-display-03` | `theme/kol-typography.css:919` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-tight` | Tight | 500 | `.kol-sans-display-04` | `theme/kol-typography.css:926` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-narrow` | Narrow | 500 | `.kol-sans-heading-01` | `theme/kol-typography.css:942` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-narrow` | Narrow | 500 | `.kol-sans-heading-02` | `theme/kol-typography.css:949` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-compact` | Compact | 500 | `.kol-sans-heading-03` | `theme/kol-typography.css:956` | Special Gothic, width 81.7 under `-widths` |
+| `--kol-font-family-sans-compact` | Compact | 500 | `.kol-sans-heading-04` | `theme/kol-typography.css:963` | Special Gothic, width 81.7 under `-widths` |
+| `--kol-font-family-sans-compact` | Compact | 500 | `.kol-sans-heading-05` | `theme/kol-typography.css:972` | Special Gothic, width 81.7 under `-widths` |
+| `--kol-font-family-sans-narrow` | Narrow | 500 | `.kol-prose-display` | `theme/kol-typography.css:1069` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-narrow` | Narrow | 500 | `.kol-prose-display-md` | `theme/kol-typography.css:1079` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-narrow` | Narrow | 500 | `.kol-prose-title` | `theme/kol-typography.css:1089` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-compact` | Compact | 400 | `.kol-prose-lede` | `theme/kol-typography.css:1106` | Special Gothic, width 81.7 under `-widths` |
+| `--kol-font-family-sans-narrow` | Narrow | 500 | `.kol-prose-tagline` | `theme/kol-typography.css:1119` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-narrow` | Narrow | inherited | `.kol-prose h1` | `theme/kol-typography.css:1145` | Special Gothic, width 75 under `-widths` |
+| `--kol-font-family-sans-compact` | Compact | 400 | `.kol-prose h2` | `theme/kol-typography.css:1146` | Special Gothic, width 81.7 under `-widths` |
+| `--kol-font-family-sans-compact` | Compact | 400 | `.kol-prose h3` | `theme/kol-typography.css:1147` | Special Gothic, width 81.7 under `-widths` |
+| `--kol-font-family-sans-compact` | Compact | 400 | `.kol-prose h4` | `theme/kol-typography.css:1148` | Special Gothic, width 81.7 under `-widths` |
+| `--kol-font-family-sans-compact` | Compact | 500 | `.kol-prose h5` | `theme/kol-typography.css:1149` | Special Gothic, width 81.7 under `-widths` |
+| `--kol-font-family-sans-compact` | Compact | 500 | `.kol-prose h6` | `theme/kol-typography.css:1150` | Special Gothic, width 81.7 under `-widths` |
+| `--kol-font-family-sans-compact` | Compact | 500 | `.kol-segment-title` | `theme/kol-typography.css:1423` | Special Gothic, width 81.7 under `-widths` |
+| `--kol-font-family-sans-compact` | Compact | 500 | `.kol-combo-label` | `theme/kol-components-styleguide.css:73` | Special Gothic, width 81.7 under `-widths` |
+| `--kol-font-family-sans-compact` | Compact | 500 | `.kol-combo-stripe-method` | `theme/kol-components-styleguide.css:195` | Special Gothic, width 81.7 under `-widths` |
+| `--kol-font-family-sans-tight` | Tight | 500 | `.shell-wordmark-label` | `theme/kol-components-workshop.css:218` | Special Gothic, width 75 under `-widths` |
+
+Also Right Grotesk by name, with no use in the packages: the Tailwind exposures `--font-display`, `--font-text`,
+`--font-serif` (regular cut) and `--font-narrow` (`kol-typography.css`, `@theme`). The switch leaves them alone, as the
+Figma column has no row for them.
+
+### Weights outside 400 to 700
+
+Special Gothic stops at 400 and 700; a weight outside falls to the nearer end, as the Figma column's weight rows do
+(`thin`, `extralight` and `light` to Regular; `extrabold` and `black` to Bold).
+
+| Use | Weights asked | Under the switch |
+|---|---|---|
+| Every token use in the table above | 400, 500, 600 and inherited | none falls: all inside 400 to 700 |
+| `BlockType` (`styleguide/src/BlockType.jsx:67`), weight from `typographyCuts.js` `WEIGHTS` | 100, 300, 900 among them | rebuilt in kol-styleguide 0.30.0 on Special Gothic's own axes; since the TG Rot default on TG Rot's: `WEIGHTS` its seven named weights, 100 to 900, a `width` prop 64 to 172 |
+
+### The test, looked at (3.3, code)
+
+Each page captured with the switch off, `special-gothic` and `special-gothic-widths`, in light and dark, at 1440 by 900
+(`_local/tmp/002-special-gothic/captures/`). Counted against the off capture: text nodes that wrap to more lines or newly
+overflow their box, and the height of the page's scrolling content. The apps take the test file as a style tag on the
+page; nothing in them was changed.
+
+| Page | Right Grotesk nodes (off) | `special-gothic`: wraps, overflows, height | `-widths`: wraps, overflows, height |
+|---|---|---|---|
+| Showcase home | 2 (Tight 500) | 1 (the hero, one line to two), 0, 0 | 0, 0, 0 |
+| Type specimen (`/sets/preview/specimen`) | 0 | 0, 0, 0 | 0, 0, 0 |
+| Button (`/components/button`) | 11 (Compact 500, Tight 500) | 0, 0, 0 | 0, 0, 0 |
+| studio-hub (`/studio`, its canvas front) | 0 | 0, 0, 0 | 0, 0, 0 |
+| Brand guide front (`apps/brand`, `/`) | 4 (Narrow 500, Compact 400 and 500) | 0, 0, 0 | 0, 0, 0 |
+
+Light and dark give the same counts.
+
+| Cut | What holds | What breaks |
+|---|---|---|
+| Narrow | weights 400 to 600 all inside the font; no wrap on the brand front | width out of range: narrower than Special Gothic's 75 at every weight, so `-widths` sits on 75 |
+| Compact | weights 400 and 500; 81.7 lands within 4% of the measured advance; no wrap on Button or brand | nothing measured |
+| Tight | weight 500 inside the font; at 75 the home hero keeps one line | width out of range by about 30%; at the default width the home hero wraps to two lines and the top bar wordmark is about twice as wide (120 to 245 px; 167 at 75) |
+| Weights | every token use asks 400 to 600 | none falls on these pages; only `BlockType` asks 100, 300 and 900, and it is not switched |

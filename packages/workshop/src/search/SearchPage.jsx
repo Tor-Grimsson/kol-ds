@@ -149,7 +149,7 @@ export default function SearchPage({ items = [], spaces: allSpaces = [], facets 
               <div className="flex flex-wrap items-center gap-2">
                 <span className="kol-doc-eyebrow">Read as</span>
                 {tokens.map((t, i) => (
-                  <Tag key={`${t.raw}-${i}`} hash={false} variant="secondary" onRemove={() => removeToken(t.raw)} aria-label={`Remove ${t.raw}`}>{readToken(t)}</Tag>
+                  <Tag key={`${t.raw}-${i}`} hash={false} variant="secondary" onRemove={() => removeToken(t.raw)} removeLabel={`Remove ${t.raw}`}>{readToken(t)}</Tag>
                 ))}
               </div>
             )}

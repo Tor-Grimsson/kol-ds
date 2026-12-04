@@ -1,5 +1,14 @@
 # @kolkrabbi/kol-icons
 
+## 0.77.0 — 2026-12-03
+
+- **New identity: `apps`**, the tool apps' shared home-screen icon (the KOL mark on the dark ground), lifted from kol-ds-ui's `public/apps/app-icon.svg` into `identity/apps/apps-logomark.svg` and rendered like every identity: app icon dark and light, 180, 192, 512, maskable 512, favicon `.ico` and 96, `og.png`. It has no `apps.svg`, so no new `<IconLoader>` name.
+- **`identity/kol-ds/og.png` and `og.svg` re-rendered** from `kol-ds-wordmark.svg` (the card had been rendered before the wordmark existed and showed the mark alone).
+
+## 0.76.0 — 2026-12-03
+
+- **New: `file-solid`**, the page filled as one closed shape with its cut corner kept as the outline, no inner cut and no fold line, drawn in the iconset file (same 16 by 20 bounds as `file`). `<IconLoader name="file" variant="solid">` gives it. Tagged.
+
 ## 0.75.0 — 2026-11-29
 
 - **New: `folder-solid`**, the `folder` drawing filled (same outline and points, as `star-solid` is to `star`), so a coloured folder carries its colour. `<IconLoader name="folder" variant="solid">` gives it. Tagged.
