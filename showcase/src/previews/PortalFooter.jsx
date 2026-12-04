@@ -39,7 +39,7 @@ export default function PortalFooterPreview() {
     <PortalFooter
       brand={
         <a href="https://kolkrabbi.io" target="_blank" rel="noopener" aria-label="Kolkrabbi Vinnustofa">
-          <img src="/favicon/favicon.svg" alt="" width="40" height="40" />
+          <img src="/identity/kolkrabbi/kolkrabbi-favicon.svg" alt="" width="40" height="40" />
         </a>
       }
       columns={columns}

@@ -44,7 +44,7 @@ function DrillIn() {
 export default function CommandOverlayPreview({ variant = 'default' }) {
   /* grouped (kolbox's search modal, plan-2026-11-18-kolbox-system W31.2 batch 5): `groups`, and the command list */
   if (variant === 'grouped') return (
-    <div className="flex gap-2"><GroupedSearch /><GroupedCommands /></div>
+    <div className="flex gap-2"><GroupedSearch /><GroupedSearch size="md" /><GroupedCommands /></div>
   )
   if (variant === 'drill-in') return <DrillIn />
   return <Plain variant={variant} />
@@ -96,15 +96,17 @@ function GroupedCommands() {
   )
 }
 
-function GroupedSearch() {
+/* `size="md"`: Figma's quick actions window (field and rows 32, type 13 / 22), with its tabs */
+function GroupedSearch({ size }) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
   const groups = [{ title: 'Tools', rows: [{ id: 'pen', icon: 'pen', label: 'Pen', hint: 'P', kbd: true }, { id: 'hand', icon: 'hand', label: 'Hand', hint: 'H', kbd: true }] }, { title: 'Pages', rows: [{ id: 'home', icon: 'home-01', label: 'Home' }] }]
   return (
     <>
-      <Button onClick={() => setOpen(true)}>Search</Button>
-      <CommandOverlay open={open} onClose={() => setOpen(false)} query={query} onQueryChange={setQuery} groups={groups} active={active} onActive={setActive} onSelect={() => setOpen(false)} />
+      <Button onClick={() => setOpen(true)}>{size ? 'Search md' : 'Search'}</Button>
+      <CommandOverlay size={size} open={open} onClose={() => setOpen(false)} query={query} onQueryChange={setQuery} groups={groups} active={active} onActive={setActive} onSelect={() => setOpen(false)}
+        {...(size ? { tabs: [{ value: 'all', label: 'All' }, { value: 'tools', label: 'Tools' }], tab: 'all', onTab: () => {} } : {})} />
     </>
   )
 }

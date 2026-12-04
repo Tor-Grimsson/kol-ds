@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-deck
 
+## 0.4.2 — 2026-12-03
+
+- A comment in `webFonts.js` named the wrong theme sans; it is Inter. No behaviour change.
+
 ## 0.4.1 — 2026-11-12
 
 - The Present button names `play-solid`, so it keeps the filled glyph now that `play` is outline (kol-icons 0.69.0). Peer `@kolkrabbi/kol-icons` >=0.69.0.

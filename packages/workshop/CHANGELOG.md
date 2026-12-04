@@ -1,5 +1,11 @@
 # @kolkrabbi/kol-workshop
 
+## 0.49.0 — 2026-12-03
+
+Needs kol-component ≥ 0.396.0 (peer floor raised).
+
+- **SearchPage's token chips name their dismiss:** `removeLabel` ("Remove <token>") in place of `aria-label` on the Tag, which is a span since kol-component 0.396.0.
+
 ## 0.48.0 — 2026-11-08
 
 - **`WorkshopDefaultRail`** is the right-rail example composition's name (same law: *"ITS RAIL"*). Same component, same props; `WorkshopDefaultSidebar` stays as a deprecated alias on the 30-day ledger.

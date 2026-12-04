@@ -3,7 +3,7 @@ title: Sizes
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-11-19
+updated: 2026-12-03
 verified: 2026-09-03
 description: One height per size, every family
 aliases:
@@ -95,7 +95,8 @@ written as the variant's). `kol-design-tokens.css`, beside float's window width.
 
 Kolbox heights that are not the control: menu and tree rows 24 (`xs`), the Home rail's rows 28 (`TreeRow` sm), the
 tooltip 28, the top rail's mode track 36 (`TabsRow` md), the tool dock's cells 32, `Input` md 32 and lg 44, the
-timeline's track rows 28.
+timeline's track rows 28, `Button` lg 32 (`--kol-btn-h-lg: var(--kol-ctl-32)`, labelled and icon-only, kol-component
+0.396.0; his answer "32 becomes a control size").
 
 Float's rails are 264 and 360 by law; these are the kolbox variant's, beside them, not a change to float. What stays an app
 size in kolbox: the top rail (56), the tab windows (320), the Layer Effects window (820) and the generator window

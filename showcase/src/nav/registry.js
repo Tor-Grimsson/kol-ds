@@ -26,6 +26,8 @@ const DESCRIPTIONS = {
   /* atoms */
   Button: 'Trigger an action or event — primary, secondary, outline, ghost, or icon-only.',
   Slider: 'Select a numeric value from a range with a draggable track.',
+  SliderStops: 'The stops of a gradient over the bar they make: each a keyboard slider, a press adds one, a drag off lets one go.',
+  ButtonGrip: 'The handle a row is reordered by: a drag, and ArrowUp or ArrowDown move the row by one.',
   Divider: 'A thin rule separating content, horizontal or vertical.',
   Input: 'Single-line text field with prefix/suffix, icons, and size variants.',
   ToggleCheckbox: 'A labeled checkbox for a binary opt-in.',

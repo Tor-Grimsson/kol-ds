@@ -103,7 +103,9 @@ const RAMP = {
     /* RULED ON /work GRID + shelf (WorkCardAndShelf, 2026-08-27): the title is one
      * line (the site passes its face as titleClass; the truncation is the card's),
      * the meta is the helper voice, uppercase, at inverse 80 */
-    card: { title: 'kol-sans-display-03 text-fg-inverse truncate', meta: 'kol-helper-12 uppercase text-fg-inverse-80', body: 'kol-mono-14 text-fg-inverse-64', date: 'kol-mono-12 text-fg-inverse-48', tags: 'flex flex-wrap gap-2' },
+    /* the drawer flips by itself (always opposite the page), so it stays on the inverse surface, the backup (W1.2,
+     * 2026-12-03): the steps read the surface's ink, the mixes the retired inverse ladder held */
+    card: { title: 'kol-sans-display-03 text-fg-inverse truncate', meta: 'kol-helper-12 uppercase text-[color-mix(in_srgb,var(--kol-surface-on-inverse)_80%,transparent)]', body: 'kol-mono-14 text-[color-mix(in_srgb,var(--kol-surface-on-inverse)_64%,transparent)]', date: 'kol-mono-12 text-[color-mix(in_srgb,var(--kol-surface-on-inverse)_48%,transparent)]', tags: 'flex flex-wrap gap-2' },
     /* verbatim from WorkListItem: title `kol-mono-14` truncated · type
      * `kol-mono-12 md:kol-mono-14` at FULL ink, no opacity step · year
      * `kol-mono-12 text-fg-64` · description `kol-sans-heading-03 text-auto`.

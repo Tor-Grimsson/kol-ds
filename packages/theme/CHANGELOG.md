@@ -1,5 +1,102 @@
 # @kolkrabbi/kol-theme
 
+## 0.251.0 — 2026-12-03
+
+**BREAKING: the heading and display font is TG Rot, and the font is a mode.** Pairs with kol-styleguide 0.31.0.
+
+- **TG Rot takes the place Right Grotesk held** (plan-2026-12-03-font-modes-tg-rot-default W1). `--kol-font-family-sans-narrow`, `-compact` and `-tight` are TG Rot faces pinned to the width that sets a line as wide as the Right Grotesk cut did: `'TG Rot Narrow'` 87.4%, `'TG Rot Compact'` 112.6%, `'TG Rot Tight'` 64%. A face's weight range maps the asked weight to the one whose stem matches: Tight draws 500 at 672, Narrow draws 600 at 700. Cap height is the same as Right Grotesk's. The Tailwind exposures `--font-display`, `--font-text`, `--font-serif` and `--font-narrow` name TG Rot.
+- **The consumer serves `/fonts/tg-typefaces/TGRotVF.ttf`.** Without it the display and heading type falls back to a system font.
+- **`.kol-sans-display-01` and `.shell-wordmark-label` are back at their sizes before 0.250.0** (`--kol-text-display-01`, 33px): TG Rot fits where Right Grotesk did.
+- **Font modes, `kol-typography-modes.css`**, imported by kol-theme and kol-core: `data-font` on the root, beside `data-theme`. No attribute is TG Rot. `special-gothic`, `inter`, `jetbrains-mono` and `malromur` set the family tokens to the Figma library's `kol-typography` column of that name, row for row. In `special-gothic` the Tight cut is width 75 and draws weight 400. `malromur` declares `'TG Malromur'` from `/fonts/tg-typefaces/TGMalromurRomanVF.ttf` and `TGMalromurItalicVF.ttf`; a mode's faces load only when the mode is set.
+- **`--kol-tracking-<size>`** (24 tokens, 6 to 128): 0 by default, Inter's curve under `data-font="inter"`. Nothing reads them yet.
+- `kol-typography-right-grotesk.css` is unchanged and still restores Right Grotesk until 2027-01-02.
+
+## 0.250.0 — 2026-12-03
+
+**BREAKING: the heading and display font changes.** Pairs with kol-styleguide 0.30.0.
+
+- **Special Gothic replaces Right Grotesk** (plan-2026-12-03-special-gothic-replaces-right-grotesk). The family tokens take the Figma library's `kol-typography` column `Special Gothic`, row for row; the names stay. `--kol-font-family-sans-narrow`, `-compact` and `-tight` are Special Gothic faces pinned to one width each (`'Special Gothic Narrow'` 75%, `'Special Gothic Compact'` 81.7%, `'Special Gothic Tight'` 75%, all the one variable file). `--kol-font-family-sans-neutral` is Inter (was Public Sans). `sans`, `float`, `mono` and `-gothic` do not change. The unused Tailwind exposures `--font-display`, `--font-text`, `--font-serif` and `--font-narrow` name Special Gothic.
+- **The consumer serves `/fonts/special-gothic/SpecialGothic-Variable.woff2`** (it already did since 0.249.0 for the gothic classes) and may drop `/fonts/right-grotesk/`: kol-theme declares no Right Grotesk face any more. Special Gothic runs weight 400 to 700; a class asking outside falls to the nearer end.
+- **`.kol-sans-display-01` steps down the ramp** for the wider face: phone `--kol-ramp-size-h2` (48, was 56), from 768 `--kol-ramp-size-h1` (56, was 80), from 1280 `--kol-ramp-size-d3` (96, unchanged). Line height and weight unchanged. **`.shell-wordmark-label`** (the top bar wordmark) is `--kol-ramp-size-h6` (28) below 768, where at 33 it ran under the header's first glyph; from 768 it is 33 as before.
+- **`kol-typography-right-grotesk.css`, opt-in, imported by nothing:** the old Right Grotesk faces, the old values of the four changed tokens and the Tailwind exposures, and the old `display-01` and wordmark sizes. Import it after kol-theme in the same layer and serve `/fonts/right-grotesk/` yourself. On the retirement ledger until 2027-01-02.
+- **`kol-typography-gothic-test.css` is gone** (the 0.249.0 test switch): the swap is the default, so `data-font-test` has nothing left to switch.
+
+## 0.249.0 — 2026-12-03
+
+- **Special Gothic in kol-theme:** one `@font-face` (`'Special Gothic'`, weight 400 to 700, width 75% to 125%, read from the file's axes) at `/fonts/special-gothic/SpecialGothic-Variable.woff2`, and the token `--kol-font-family-sans-gothic`. **The consumer serves the file** at that path, as it serves the other KOL fonts; nothing shipped reads the token yet, so no surface changes font.
+- **`kol-typography-gothic-test.css`, opt-in, imported by nothing:** the test of Special Gothic in Right Grotesk's place. Under `data-font-test="special-gothic"` on the root it sets the family tokens to the Figma `kol-typography` collection's `Special Gothic` column; under `"special-gothic-widths"` the Right Grotesk cuts sit on Special Gothic faces pinned to measured widths (Narrow 75, Compact 81.7, Tight 75). Without the attribute it changes nothing.
+- **`kol-type-sans-gothic-classes.css`, the library's `sans` set as classes:** `.kol-sans-d1` to `-d6`, `-h1` to `-h6`, `-t1` to `-t12`, `-u1` to `-u12`, `-l1` to `-l12` (48), one per Figma style; each reads `--kol-font-family-sans-gothic`, its step's `--kol-ramp-size-*` and `--kol-ramp-line-height-*`, weight 400, width 100%. Imported by kol-theme and kol-core after the mono classes. New class names only; nothing existing changes.
+
+## 0.248.0 — 2026-12-03
+
+Pairs with kol-component 0.404.0.
+
+- **`--kol-palette-neutral`** (a slate: #667799, kolbox light #665c54, kolbox dark #928374) and **the palette's ink**: `--kol-palette-ink` (white; kolbox dark the dark ink #1d2021) with `--kol-palette-yellow-ink` and `-orange-ink` the dark ink in the default theme, where white reads under 3 to 1.
+- **IconFrame `.kol-icon-frame-3xs`** (16 square, radius 2) and **`.kol-icon-frame--color`** (the fill and ink from `--kol-icon-frame-fill` / `-ink`).
+
+## 0.247.0 — 2026-12-03
+
+Pairs with kol-component 0.403.0.
+
+- **ToolRailSlot `.is-filled`, `.kol-tool-slot--action`, `.is-join-left` / `.is-join-right`:** the field fill at rest (`--kol-rail-field`, unset oq-08), the strong field on hover (`--kol-rail-field-strong`, unset oq-16; kolbox now sets it on the slot), the split's corners (5), a squared side.
+
+## 0.246.0 — 2026-12-03
+
+Pairs with kol-component 0.402.0.
+
+- **Button `.kol-btn-narrow`:** a labelled button's sides read `--kol-btn-px-narrow` (8).
+- **CommandOverlay `.kol-command-panel--md`:** Figma's quick actions sizes (586 by radius 13; field, tabs, titles and rows).
+- **OptionRow focus line:** `.kol-option-row:focus-visible` 1px inside in `--kol-option-row-focus` (kolbox the accent), else the focus ring.
+- **SwatchStack `.kol-swatch-stack--square`:** 20 square chips, the stroke a 4px ring, a checker for no colour; kolbox's line.
+
+## 0.245.0 — 2026-12-03
+
+Pairs with kol-component 0.401.0.
+
+- **Icon-only Button, outline tone:** keeps its 1px line under kolbox (added to the grounds an icon-only button keeps; lobby ButtonIconOnlyOutlineKolbox).
+- **Breadcrumb `lg`:** `.kol-breadcrumb--lg` reads `--kol-breadcrumb-lg-gap`, `-size`, `-lh`, `-weight`; kolbox 16, 13, 22, 450.
+
+## 0.244.0 — 2026-12-03
+
+A part sets its mode; the inverse ladders retire (plan-2026-12-03-color-styles-and-ladders W1). Every page-level value is unchanged (699 properties compared in 36 theme, mode and system states: 0 differences).
+
+- **A nested mode takes the theme's values:** `.light`, `.dark` or `data-theme` under a `data-theme-variant` ancestor (kolbox, minimal, folio) now draws that theme's mode, as it does on the page; before, the theme blocks needed both attributes on one element and a nested mode drew the default theme.
+- **The four inverse ladders are aliases:** `fg-inverse`, `oq-inverse`, `fg-ab-inverse` and `oq-ab-inverse` (64 tokens and their `text-`, `bg-`, `border-` and hover classes) moved verbatim to `kol-inverse-aliases.css`, which kol-theme and core still load; on the retirement ledger until 2027-01-02. The inverse surface stays, as the backup.
+- **The inverted tone's hover and active** read the inverse surface directly (the same mixes), so they no longer name the retired ladder.
+
+## 0.243.0 — 2026-12-03
+
+Pairs with kol-component 0.398.0.
+
+- **ButtonSplit `action`:** `.kol-btn-split--action`, outer corners `--kol-btn-split-radius` (unset `--kol-radius-5`), both halves on hover (`--kol-btn-split-fill`, filled `-fill-strong`), open the ⌄ in `--kol-accent-tint` with the accent ink.
+
+## 0.242.0 — 2026-12-03
+
+Pairs with kol-component 0.397.0 (amendments from kol-fxr plan 90 § 2.1). The default theme draws as before.
+
+- **Icon-only Button keeps an explicit ground:** `variant="accent"` (and the `primary` / `secondary` aliases) and `tone` primary, secondary and inverted no longer take the bare icon look under kolbox, and get no hover layer over the ground; the unset and ghost icon buttons keep the one-set fold's ruling (no tone).
+- **ButtonSplit `filled`:** `.kol-btn-split--icon.is-filled`, the split's fill at rest on both halves and `--kol-btn-split-fill-strong` on the hovered half (unset oq-08 and oq-16; kolbox the field and the strong field).
+- **AccountMenu chip geometry:** `--kol-account-chip-avatar`, `-pr` and `-caret-*` (box, margins, ring, fill, hover fill), unset as before; kolbox draws Figma's 51 by 24 chip.
+
+## 0.241.0 — 2026-12-03
+
+Pairs with kol-component 0.396.0 (lobby tickets from kol-fxr plan 90). The default theme draws as before except where a new class is used.
+
+- **Button lg rung:** `--kol-btn-h-lg` (labelled and icon-only), `--kol-btn-layer-lg` (the icon-only hover layer) and `--kol-btn-icon-solo-lg` (its glyph), each unset in the default theme; kolbox sets 32 (`--kol-ctl-32`), the whole box and 20. kolbox's xs, sm and md stay 24.
+- **Button `variant="field"`:** `.kol-btn-field` and `.kol-btn-muted`, read from `--kol-btn-field-bg`, `-hover-bg`, `-pl`, `-pr`; kolbox the field, the strong field, 6 and 8.
+- **MenuTrigger `leading` and `chevron`, Menu `head`:** `.kol-menu-trigger--lead`, `--chevron`, `.kol-menu-trigger-body` (kolbox 4 in, 9 to the label, the chevron's box 10 from the right), `.kol-menu-head` (sticky on the menu's fill) and `.kol-menu-head-label` (the row's type).
+- **AccountMenu `showName`:** `.kol-account-name`, the UI text in the ink at 400.
+- **Input:** kolbox md with a glyph is 8 in and 10 from the glyph's box to the text (was 4 in and 8).
+- **IconToggle:** `.kol-icon-toggle-2xs` (20), `.kol-icon-toggle-accent`; the off inks and the focus line read `--kol-icon-toggle-off`, `-off-hover`, `-focus-w`, `-focus-color`, `-focus-offset` (kolbox oq-64, the ink, 1px accent 1 out).
+- **OptionRow:** `.kol-option-row-type` (and `--14`), the row's type from `--kol-option-row-*`; kolbox sets the 24 xs height, 8 in, the UI text, the inks and the field, accent-tint fills.
+- **TabsRow vertical:** `.kol-tabs-vertical-tab`, `-bar`, `-label`, `-note`.
+
+- **ButtonGrip:** `--kol-button-grip-ink` (unset oq-48); kolbox oq-64.
+- **MediaTile pick:** `.kol-media-tile-pick` and `-name` (hover `--kol-ui-field` or oq-08, picked the accent tint, the caption the UI text).
+- **SliderStops:** `.kol-slider-stops-thumb` ring (white then `--kol-slider-stops-line`, the accent when selected or focused).
+- **Breadcrumb (kol-shell):** `.kol-breadcrumb` carries its own type, gap and inks from `--kol-breadcrumb-*`, unset the float hint as before; kolbox the UI text, 4 apart, oq-64 crumbs, the page and hover the ink.
+- **Tag dismiss:** button chrome reset and a focus line from `--kol-tag-dismiss-focus` (unset the focus ring; kolbox the accent).
+
 ## 0.240.0 — 2026-11-29
 
 The theme words leave the names (plan-2026-11-29-one-set-fold W6). Names only: nothing renders differently, in any theme. Pairs with kol-component 0.394.0 and kol-shell 0.137.0. Every old name below keeps working until 2026-12-29 (the retirement ledger, Theme names): the properties in a block marked `retirement aliases` in each file, the old classes as second selectors marked `alias`.

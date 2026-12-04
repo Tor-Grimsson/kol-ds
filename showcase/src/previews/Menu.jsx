@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, Menu, MenuTrigger } from '@kolkrabbi/kol-component'
+import { Avatar, Button, Menu, MenuHead, MenuTrigger } from '@kolkrabbi/kol-component'
 import { CONTROL_TONES, ALIGNS, toneWrap } from '../lib/controls.js'
 
 /* Index card: the closed trigger — the open panel is portalled to <body> (see previews/MenuItem.jsx) */
@@ -9,7 +9,7 @@ export function Card() {
 
 /* the base: a MenuTrigger and rows as data — a MenuLabel, rows with icons, the dot (the current pick) and key caps, a MenuDivider, a flyout
  * (MenuFlyout) and a disabled row with its reason; `search` puts the field above the rows */
-export const variants = ['rows', 'search', 'groups']
+export const variants = ['rows', 'search', 'groups', 'head']
 export const tones = CONTROL_TONES
 export const aligns = ALIGNS
 
@@ -43,6 +43,14 @@ function GroupsMenu() {
 
 export default function MenuPreview({ variant = 'rows', tone, align = 'start' }) {
   if (variant === 'groups') return <GroupsMenu />
+  /* head (2026-12-03): a lg trigger with a leading Avatar and the chevron, the menu headed by the avatar over the name */
+  if (variant === 'head') return (
+    <div className={`flex min-h-[380px] w-full items-start justify-center ${toneWrap(tone)}`}>
+      <Menu align={align} defaultOpen stayOpen minWidth={232} items={ROWS}
+        head={<MenuHead avatar={<Avatar initial="K" size="md" />} label="Kolkrabbi" />}
+        trigger={({ open, props }) => <MenuTrigger open={open} size="lg" leading={<Avatar initial="K" size="24" ring />} chevron {...props}>Kolkrabbi</MenuTrigger>} />
+    </div>
+  )
   return (
     <div className={`flex min-h-[380px] w-full items-start justify-center ${toneWrap(tone)}`}>
       <Menu key={variant + align} align={align} defaultOpen stayOpen minWidth={variant === 'search' ? 280 : 224}

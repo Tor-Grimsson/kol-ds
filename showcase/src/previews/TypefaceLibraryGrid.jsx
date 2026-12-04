@@ -5,15 +5,15 @@ export const stage = 'full'
 
 /* FONT-ASSET SHIM — TypefaceLibraryItem maps typeface names to fixed CSS
  * families (TGRoot, TGMalromur, …). The showcase ships the real Rót variable
- * font; the other four families alias distinct in-repo Right Grotesk cuts so
- * every library row renders a live, visually distinct face (the same runtime
+ * font and, since 2026-12-03, the other four families' real files too
+ * (public/fonts/tg-typefaces/), so every library row renders its own face (the same runtime
  * @font-face injection TextPressure does for its fontUrl). */
 const FONT_FACES = `
 @font-face { font-family: 'TGRoot'; src: url('/fonts/tg-typefaces/TGRotVF.ttf') format('truetype'); font-weight: 100 900; }
-@font-face { font-family: 'TGMalromur'; src: url('/fonts/right-grotesk/PPRightGrotesk-RegularItalic.woff2') format('woff2'); font-style: italic; }
-@font-face { font-family: 'TGGullhamrar'; src: url('/fonts/right-grotesk/PPRightGrotesk-Light.woff2') format('woff2'); }
-@font-face { font-family: 'TGTrollatunga'; src: url('/fonts/right-grotesk/PPRightGrotesk-Black.woff2') format('woff2'); }
-@font-face { font-family: 'TGDylgjur'; src: url('/fonts/right-grotesk/PPRightGrotesk-CompactBlack.woff2') format('woff2'); }
+@font-face { font-family: 'TGMalromur'; src: url('/fonts/tg-typefaces/TGMalromurItalicVF.ttf') format('truetype'); font-weight: 100 900; font-style: italic; }
+@font-face { font-family: 'TGGullhamrar'; src: url('/fonts/tg-typefaces/TGGullhamrarVF.ttf') format('truetype'); font-weight: 100 900; }
+@font-face { font-family: 'TGTrollatunga'; src: url('/fonts/tg-typefaces/TGTrollatunga-Regular.otf') format('opentype'); }
+@font-face { font-family: 'TGDylgjur'; src: url('/fonts/tg-typefaces/TGDylgjur-Regular.otf') format('opentype'); }
 `
 
 /* MIGRATED 2026-08-30 (ContentSetRetirement step 3): `TypefaceLibraryItem` was

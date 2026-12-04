@@ -1,5 +1,5 @@
 import SpecimenWeightsSection from './SpecimenWeightsSection.jsx'
-import { RAMP, fontStack } from './specimenRamp.js'
+import { RAMP, fontStack, fontClass } from './specimenRamp.js'
 
 /* taxonomy-ok: nests SpecimenWeightsSection (relative). */
 
@@ -16,7 +16,7 @@ export default function SpecimenWeights({ font, sample }) {
   const head = 'm-0 text-[20px] leading-6 font-medium text-fg-64'
   return (
     <div className="flex flex-col gap-22 overflow-hidden bg-surface-tertiary p-16">
-      <div className="flex gap-8" style={{ fontFamily: fontStack(font) }}>
+      <div className={`flex gap-8 ${fontClass(font)}`} style={{ fontFamily: fontStack(font) }}>
         <p className={`${head} w-50`}>Step</p>
         <p className={head}>Weights</p>
       </div>

@@ -1,5 +1,23 @@
 # @kolkrabbi/kol-shell
 
+## 0.140.0 — 2026-12-03
+
+Needs kol-component ≥ 0.401.0 (peer floor raised).
+
+- **`ToolRailSlot` lives in kol-component** (the Breadcrumb ruling, lobby ToolRailSlotToComponent); ToolRail and AppFloatNav import it from there and kol-shell re-exports it, so `import { ToolRailSlot } from '@kolkrabbi/kol-shell'` still works.
+
+## 0.139.0 — 2026-12-03
+
+Needs kol-component ≥ 0.399.0 (peer floor raised).
+
+- **`Breadcrumb` lives in kol-component** (user ruling 2026-12-03); kol-shell re-exports it, so `import { Breadcrumb } from '@kolkrabbi/kol-shell'` still works and draws the same.
+
+## 0.138.0 — 2026-12-03
+
+Needs kol-theme ≥ 0.241.0 (peer floor raised: the crumbs' type now lives in kol-theme).
+
+- **Breadcrumb's look is the theme's** (lobby BreadcrumbPart, kol-fxr): the type, gap and inks read `--kol-breadcrumb-*` (`.kol-breadcrumb`), unset as before; kolbox draws fxr's media picker path (the UI text, 4 apart, crumbs oq-64, the page and hover the ink). Crumbs truncate, the page holds; the accent's 1px focus line; `aria-label` overrides the nav's name.
+
 ## 0.137.0 — 2026-11-29
 
 Needs kol-theme ≥ 0.240.0 (peer floor raised). The theme words leave the names (plan-2026-11-29-one-set-fold W6). Names only: nothing renders differently.

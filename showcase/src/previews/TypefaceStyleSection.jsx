@@ -2,25 +2,21 @@ import { TypefaceStyleSection } from '@kolkrabbi/kol-foundry'
 
 export const stage = 'full'
 
-/* Right Grotesk ships with the theme as static faces at 100/300–700/900 plus
- * true italics, so hasWeight + hasItalic gives the Roman/Italic dropdown and a
- * real weight ramp in the style cards — hover a card to flip the sticky
+/* Special Gothic ships with the theme as one variable face, weight 400 to 700,
+ * with no italic, so hasWeight gives a real weight ramp in the style cards — hover a card to flip the sticky
  * inverted preview panel into that style. */
 const TYPEFACE = {
-  fontFamily: '"Right Grotesk", system-ui, sans-serif',
-  badgeText: 'Right Grotesk',
+  fontFamily: '"Special Gothic", system-ui, sans-serif',
+  badgeText: 'Special Gothic',
   styles: {
     hasWeight: true,
     hasWidth: false,
-    hasItalic: true,
+    hasItalic: false,
     weights: [
-      { label: 'Fine', weight: 100 },
-      { label: 'Light', weight: 300 },
       { label: 'Regular', weight: 400, isDefault: true },
       { label: 'Medium', weight: 500 },
-      { label: 'Dark', weight: 600 },
+      { label: 'SemiBold', weight: 600 },
       { label: 'Bold', weight: 700 },
-      { label: 'Black', weight: 900 },
     ],
   },
 }

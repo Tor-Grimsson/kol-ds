@@ -1,6 +1,6 @@
 import SpecimenFontFace from './SpecimenFontFace.jsx'
 import SpecimenSample from './SpecimenSample.jsx'
-import { fontStack } from './specimenRamp.js'
+import { fontStack, fontClass } from './specimenRamp.js'
 
 /* taxonomy-ok: nests SpecimenFontFace and SpecimenSample (relative). */
 
@@ -28,7 +28,7 @@ export default function SpecimenFontSheet({
     <div className="flex w-full flex-col gap-32 bg-surface-primary px-16 py-24">
       <div className="flex flex-col gap-8 pt-25">
         <p className="m-0 text-[28px] leading-[1.1] font-medium text-[var(--kol-palette-blue)]">{font?.role}</p>
-        <p className="m-0 text-[160px] leading-[160px] font-bold text-auto" style={{ fontFamily: fontStack(font) }}>{word}</p>
+        <p className={`m-0 text-[160px] leading-[160px] font-bold text-auto ${fontClass(font)}`} style={{ fontFamily: fontStack(font) }}>{word}</p>
       </div>
       {showFaces && (
         <div className="flex gap-8">
@@ -37,7 +37,7 @@ export default function SpecimenFontSheet({
       )}
       <div className="flex flex-col gap-8">
         {(font?.weights ?? []).map((w) => (
-          <SpecimenSample key={w.value} horizontal label={w.name} family={font.family} weight={w.value} size={28.8} lineHeight={37.44}>
+          <SpecimenSample key={w.value} horizontal label={w.name} family={font.family} className={fontClass(font)} weight={w.value} size={28.8} lineHeight={37.44}>
             {sample}
           </SpecimenSample>
         ))}

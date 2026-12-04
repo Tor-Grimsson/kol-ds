@@ -216,8 +216,8 @@ export const FUNCTIONS_BY_NAME = {
   /* the app tier, shipped once (ShellHomeSystem, 2026-08-27) */
   SettingsMulti: 'input', CatalogPage: 'structure', SettingsShortcuts: 'display', SettingsLinks: 'wayfinding', SettingsColophon: 'display', TouchDeviceOverlay: 'overlay', useTouchPrimary: 'utility',
   /* component + framework (migrated verbatim from registry.js FUNCTION_MAP) */
-  Button: 'action', ThemeToggle: 'action',
-  Input: 'input', Textarea: 'input', Slider: 'input', Stepper: 'input',
+  Button: 'action', ButtonGrip: 'action', ThemeToggle: 'action',
+  Input: 'input', Textarea: 'input', Slider: 'input', SliderStops: 'input', Stepper: 'input',
   QuantityInput: 'input', PropertyInput: 'input',
   ToggleSwitch: 'input', ToggleCheckbox: 'input', ToggleBracket: 'input', IconToggle: 'input', IconPlate: 'display', CompareGrid: 'display',
   SegmentedToggle: 'input', ViewToggle: 'input', Dropdown: 'input',
@@ -302,7 +302,7 @@ export const FUNCTIONS_BY_NAME = {
   AccordionPanel: 'structure', PageSection: 'structure', BrandHero: 'structure',
   SubPageHero: 'structure', PageHero: 'structure',
   TagPath: 'display',
-  useReveal: 'utility', useScrollSpy: 'utility', useDragResize: 'utility',
+  useReveal: 'utility', useScrollSpy: 'utility', useDragResize: 'utility', usePointerSort: 'utility',
   usePrefersReducedMotion: 'utility', useTilt: 'utility', usePlayback: 'utility', parseFrontmatter: 'utility', readCover: 'utility',
   useCoarsePointer: 'utility', useLongPress: 'utility', useInViewAttention: 'utility', usePlaceholders: 'utility',
   useAxisAnimation: 'utility', useChartTooltip: 'utility', useCountUp: 'utility',
@@ -484,6 +484,10 @@ export const EXEMPT = {
   ShortcutsOverlay: 're-export:@kolkrabbi/kol-component',
   /* the one nav rail moved to kol-component 2026-10-22; kol-shell re-exports these */
   NavRail: 're-export:@kolkrabbi/kol-component', Logomark: 're-export:@kolkrabbi/kol-component', VectorLoader: 're-export:@kolkrabbi/kol-component', useRailSlot: 're-export:@kolkrabbi/kol-component',
+  /* the breadcrumb moved to kol-component 2026-12-03 (user ruling: a control, not a frame); kol-shell re-exports it */
+  Breadcrumb: 're-export:@kolkrabbi/kol-component',
+  /* the dock's slot followed it the same day (ToolRailSlotToComponent) */
+  ToolRailSlot: 're-export:@kolkrabbi/kol-component',
   /* growth — the engine's sim class, plain JS; its stage is kol-component's GrowthLineStage */
   Growth: 'non-component',
   /* chess */
@@ -520,7 +524,7 @@ export const EXEMPT = {
   WheelTriangle: 'member-of:SpectrumControls', AlphaStrip: 'member-of:SpectrumControls',
   KeylineGuide: 'member-of:IconPlate',
   KbdKeys: 'member-of:Kbd',
-  MenuScroll: 'member-of:Menu', ToastHost: 'member-of:Toast', PopoverLayer: 'member-of:PopoverPanel',
+  MenuScroll: 'member-of:Menu', MenuHead: 'member-of:Menu', ToastHost: 'member-of:Toast', PopoverLayer: 'member-of:PopoverPanel',
   SwatchStack: 'member-of:SwatchControls', EyedropPick: 'member-of:SwatchControls',
   CanvasFrame: 'member-of:CanvasEditor',
   StudioCreateAction: 'member-of:StudioCreate',

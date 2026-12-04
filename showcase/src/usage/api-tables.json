@@ -597,6 +597,18 @@
       "desc": ""
     },
     {
+      "prop": "ring",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "removeLabel",
+      "type": "—",
+      "def": "'Remove picture'",
+      "desc": ""
+    },
+    {
       "prop": "className",
       "type": "—",
       "def": "''",
@@ -610,6 +622,44 @@
     },
     {
       "prop": "src",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onRemove",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "ButtonGrip": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onPointerDown",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onMove",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "size",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -661,6 +711,12 @@
       "desc": ""
     },
     {
+      "prop": "narrow",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
       "prop": "animateIcon",
       "type": "—",
       "def": "false",
@@ -706,6 +762,18 @@
       "prop": "tone",
       "type": "—",
       "def": "'default'",
+      "desc": ""
+    },
+    {
+      "prop": "keepFocus",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "muted",
+      "type": "—",
+      "def": "false",
       "desc": ""
     },
     {
@@ -797,6 +865,18 @@
       "type": "—",
       "def": "—",
       "desc": ""
+    },
+    {
+      "prop": "glyph",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "accent",
+      "type": "—",
+      "def": "—",
+      "desc": ""
     }
   ],
   "CloseButton": [
@@ -838,6 +918,90 @@
     },
     {
       "prop": "hover",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "Chip": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "leading",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "meta",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SectionHeader": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "leading",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "trailing",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SectionFooter": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "leading",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "trailing",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -1135,6 +1299,20 @@
       "desc": ""
     }
   ],
+  "DividerLabel": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
   "DocsToc": [
     {
       "prop": "variant",
@@ -1188,12 +1366,6 @@
       "prop": "ariaLabel",
       "type": "—",
       "def": "'On this page'",
-      "desc": ""
-    },
-    {
-      "prop": "numbered",
-      "type": "—",
-      "def": "true",
       "desc": ""
     },
     {
@@ -1289,12 +1461,6 @@
       "type": "—",
       "def": "—",
       "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
     }
   ],
   "IconFrame": [
@@ -1348,6 +1514,24 @@
     },
     {
       "prop": "href",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "accent",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "color",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "style",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -1427,7 +1611,7 @@
     {
       "prop": "iconComponent",
       "type": "—",
-      "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(RENAMED_ICONS[name] ?? name)\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
+      "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(nameOf(name))\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
       "desc": ""
     },
     {
@@ -1462,6 +1646,12 @@
     },
     {
       "prop": "title",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "accent",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -1603,9 +1793,15 @@
       "desc": ""
     },
     {
-      "prop": "size",
+      "prop": "minChars",
       "type": "—",
-      "def": "'md'",
+      "def": "6",
+      "desc": ""
+    },
+    {
+      "prop": "unitQuiet",
+      "type": "—",
+      "def": "false",
       "desc": ""
     },
     {
@@ -1630,6 +1826,18 @@
       "prop": "inputClassName",
       "type": "—",
       "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "hug",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "text",
+      "type": "—",
+      "def": "false",
       "desc": ""
     },
     {
@@ -1658,6 +1866,12 @@
     },
     {
       "prop": "preset",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "size",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -1757,18 +1971,6 @@
   ],
   "LabeledControl": [
     {
-      "prop": "inline",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "labelWidth",
-      "type": "—",
-      "def": "48",
-      "desc": ""
-    },
-    {
       "prop": "className",
       "type": "—",
       "def": "''",
@@ -1787,15 +1989,15 @@
       "desc": ""
     },
     {
-      "prop": "labelClass",
-      "type": "—",
-      "def": "'kol-helper-8'",
-      "desc": ""
-    },
-    {
       "prop": "gap",
       "type": "—",
       "def": "0",
+      "desc": ""
+    },
+    {
+      "prop": "controlFirst",
+      "type": "—",
+      "def": "false",
       "desc": ""
     },
     {
@@ -1811,6 +2013,24 @@
       "desc": ""
     },
     {
+      "prop": "horizontal",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "inline",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "labelWidth",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "children",
       "type": "—",
       "def": "—",
@@ -1818,6 +2038,194 @@
     },
     {
       "prop": "variant",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "labelClass",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "RailFloat": [
+    {
+      "prop": "headerVariant",
+      "type": "—",
+      "def": "'property'",
+      "desc": ""
+    },
+    {
+      "prop": "compact",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "wide",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "inset",
+      "type": "—",
+      "def": "'md'",
+      "desc": ""
+    },
+    {
+      "prop": "surface",
+      "type": "—",
+      "def": "'solid'",
+      "desc": ""
+    },
+    {
+      "prop": "as",
+      "type": "—",
+      "def": "'section'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "bodyClassName",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "header",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "icon",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onSwitch",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "kind",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "head",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "actions",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onExpand",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onCollapseH",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "collapsibleV",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "collapsedV",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "defaultCollapsedV",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onCollapseV",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "foldable",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "folded",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "defaultFolded",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onFold",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "width",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "footer",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "style",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "aria-label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "children",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -1901,21 +2309,17 @@
   ],
   "Tooltip": [
     {
-      "prop": "placement",
+      "prop": "variant",
       "type": "—",
-      "def": "'bottom'",
+      "def": "—",
       "desc": ""
-    },
+    }
+  ],
+  "PopoverLayer": [
     {
       "prop": "offset",
       "type": "—",
       "def": "6",
-      "desc": ""
-    },
-    {
-      "prop": "triggerClassName",
-      "type": "—",
-      "def": "'inline-flex'",
       "desc": ""
     },
     {
@@ -1943,37 +2347,31 @@
       "desc": ""
     },
     {
+      "prop": "placement",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "delay",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "children",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "variant",
+      "prop": "triggerClassName",
       "type": "—",
       "def": "—",
       "desc": ""
     }
   ],
-  "PopoverPanel": [
-    {
-      "prop": "panel",
-      "type": "—",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "modal",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "focus",
-      "type": "—",
-      "def": "true",
-      "desc": ""
-    },
+  "PanelShell": [
     {
       "prop": "className",
       "type": "—",
@@ -1981,7 +2379,37 @@
       "desc": ""
     },
     {
-      "prop": "popover",
+      "prop": "onClose",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "leading",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "actions",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "footer",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "width",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -1991,21 +2419,35 @@
       "type": "—",
       "def": "—",
       "desc": ""
+    }
+  ],
+  "InTooltip": [
+    {
+      "prop": "placement",
+      "type": "—",
+      "def": "'left-start'",
+      "desc": ""
     },
     {
-      "prop": "tone",
+      "prop": "anchor",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "motion",
+      "prop": "open",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "style",
+      "prop": "onClose",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "variant",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -2115,6 +2557,12 @@
       "desc": ""
     },
     {
+      "prop": "step",
+      "type": "—",
+      "def": "1",
+      "desc": ""
+    },
+    {
       "prop": "className",
       "type": "—",
       "def": "''",
@@ -2140,6 +2588,30 @@
     },
     {
       "prop": "unit",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "down",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "up",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "downLabel",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "upLabel",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -2397,53 +2869,11 @@
       "desc": ""
     }
   ],
-  "SectionText": [
-    {
-      "prop": "headlineSize",
-      "type": "—",
-      "def": "'heading-02'",
-      "desc": ""
-    },
-    {
-      "prop": "headlineCase",
-      "type": "—",
-      "def": "'auto'",
-      "desc": ""
-    },
-    {
-      "prop": "align",
-      "type": "—",
-      "def": "'start'",
-      "desc": ""
-    },
-    {
-      "prop": "slotClass",
-      "type": "—",
-      "def": "{}",
-      "desc": ""
-    },
-    {
-      "prop": "slotStyle",
-      "type": "—",
-      "def": "{}",
-      "desc": ""
-    },
+  "SECTION_TEXT_LEVELS": [
     {
       "prop": "className",
       "type": "—",
       "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "eyebrow",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "—",
-      "def": "—",
       "desc": ""
     },
     {
@@ -2453,19 +2883,7 @@
       "desc": ""
     },
     {
-      "prop": "headlineAs",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "headlineClass",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "body",
+      "prop": "menu",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -2475,77 +2893,13 @@
       "type": "—",
       "def": "—",
       "desc": ""
-    },
+    }
+  ],
+  "SectionText": [
     {
-      "prop": "gap",
+      "prop": "pageHeader",
       "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "eyebrowClass",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "labelClass",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "bodyClass",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "actionsClass",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "actionsPlacement",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "style",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "level",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "media",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "meta",
-      "type": "—",
-      "def": "—",
+      "def": "false",
       "desc": ""
     }
   ],
@@ -2557,12 +2911,6 @@
       "desc": ""
     },
     {
-      "prop": "addLabel",
-      "type": "—",
-      "def": "'Add'",
-      "desc": ""
-    },
-    {
       "prop": "className",
       "type": "—",
       "def": "''",
@@ -2570,18 +2918,6 @@
     },
     {
       "prop": "text",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onAdd",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -2695,6 +3031,12 @@
       "desc": ""
     },
     {
+      "prop": "onAccent",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
       "prop": "className",
       "type": "—",
       "def": "''",
@@ -2707,7 +3049,71 @@
       "desc": ""
     },
     {
+      "prop": "variant",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "accent",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "KbdKeys": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "keys",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onAccent",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "Link": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "accent",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -2837,6 +3243,12 @@
       "desc": ""
     },
     {
+      "prop": "span",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
       "prop": "className",
       "type": "—",
       "def": "''",
@@ -2850,6 +3262,24 @@
     },
     {
       "prop": "size",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "first",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "second",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "trailing",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -3073,11 +3503,23 @@
       "desc": ""
     }
   ],
-  "TreeRow": [
+  "TREE_ROW": [
     {
       "prop": "size",
       "type": "—",
-      "def": "'sm'",
+      "def": "'xs'",
+      "desc": ""
+    },
+    {
+      "prop": "depth",
+      "type": "—",
+      "def": "0",
+      "desc": ""
+    },
+    {
+      "prop": "tree",
+      "type": "—",
+      "def": "false",
       "desc": ""
     },
     {
@@ -3087,15 +3529,21 @@
       "desc": ""
     },
     {
-      "prop": "open",
+      "prop": "dimmed",
       "type": "—",
       "def": "false",
       "desc": ""
     },
     {
-      "prop": "depth",
+      "prop": "disabled",
       "type": "—",
-      "def": "0",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "linkComponent",
+      "type": "—",
+      "def": "'a'",
       "desc": ""
     },
     {
@@ -3117,12 +3565,6 @@
       "desc": ""
     },
     {
-      "prop": "count",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
       "prop": "expanded",
       "type": "—",
       "def": "—",
@@ -3130,12 +3572,6 @@
     },
     {
       "prop": "onToggle",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "href",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -3151,9 +3587,47 @@
       "type": "—",
       "def": "—",
       "desc": ""
+    },
+    {
+      "prop": "count",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "href",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "TreeRow": [
+    {
+      "prop": "list",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "accent",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "—",
+      "desc": ""
     }
   ],
   "LayerRow": [
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "'row'",
+      "desc": ""
+    },
     {
       "prop": "icon",
       "type": "—",
@@ -3330,6 +3804,12 @@
     },
     {
       "prop": "href",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "linkComponent",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -3763,13 +4243,19 @@
   ],
   "ReadingContents": [
     {
-      "prop": "title",
+      "prop": "chapters",
       "type": "—",
-      "def": "'Contents'",
+      "def": "[]",
       "desc": ""
     },
     {
-      "prop": "chapters",
+      "prop": "sections",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "headings",
       "type": "—",
       "def": "[]",
       "desc": ""
@@ -3781,15 +4267,15 @@
       "desc": ""
     },
     {
-      "prop": "width",
-      "type": "—",
-      "def": "304",
-      "desc": ""
-    },
-    {
       "prop": "className",
       "type": "—",
       "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "eyebrow",
+      "type": "—",
+      "def": "—",
       "desc": ""
     },
     {
@@ -3800,6 +4286,12 @@
     },
     {
       "prop": "author",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "title",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -3823,19 +4315,25 @@
       "desc": ""
     },
     {
+      "prop": "empty",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "linkComponent",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "progress",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "status",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onFold",
+      "prop": "progressText",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -3874,6 +4372,12 @@
     },
     {
       "prop": "onTab",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onCollapseV",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -4221,12 +4725,6 @@
       "type": "—",
       "def": "—",
       "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
     }
   ],
   "AccountMenu": [
@@ -4261,6 +4759,12 @@
       "desc": ""
     },
     {
+      "prop": "showName",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
       "prop": "initial",
       "type": "—",
       "def": "—",
@@ -4268,6 +4772,24 @@
     },
     {
       "prop": "src",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "compact",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "accent",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -4323,6 +4845,12 @@
       "desc": ""
     },
     {
+      "prop": "leadingLabelled",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
       "prop": "className",
       "type": "—",
       "def": "''",
@@ -4347,6 +4875,12 @@
       "desc": ""
     },
     {
+      "prop": "height",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "label",
       "type": "—",
       "def": "—",
@@ -4359,6 +4893,12 @@
       "desc": ""
     },
     {
+      "prop": "description",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "trailing",
       "type": "—",
       "def": "—",
@@ -4366,6 +4906,162 @@
     },
     {
       "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "Breadcrumb": [
+    {
+      "prop": "items",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'sm'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "aria-label",
+      "type": "—",
+      "def": "'Breadcrumb'",
+      "desc": ""
+    }
+  ],
+  "ToolRailSlot": [
+    {
+      "prop": "active",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "lit",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "filled",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "iconSize",
+      "type": "—",
+      "def": "22",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "icon",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "kbd",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "join",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SliderStops": [
+    {
+      "prop": "stops",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "min",
+      "type": "—",
+      "def": "2",
+      "desc": ""
+    },
+    {
+      "prop": "aria-label",
+      "type": "—",
+      "def": "'Gradient stops'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "background",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "selected",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onSelect",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onAdd",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onRemove",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onCommit",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -4433,6 +5129,12 @@
       "desc": ""
     },
     {
+      "prop": "removeLabel",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "onClick",
       "type": "—",
       "def": "—",
@@ -4465,12 +5167,6 @@
       "desc": ""
     },
     {
-      "prop": "rows",
-      "type": "—",
-      "def": "3",
-      "desc": ""
-    },
-    {
       "prop": "axis",
       "type": "—",
       "def": "'both'",
@@ -4496,6 +5192,12 @@
     },
     {
       "prop": "onChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "rows",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -4555,6 +5257,12 @@
       "type": "—",
       "def": "—",
       "desc": ""
+    },
+    {
+      "prop": "accent",
+      "type": "—",
+      "def": "—",
+      "desc": ""
     }
   ],
   "ToggleCheckbox": [
@@ -4590,6 +5298,18 @@
     },
     {
       "prop": "hint",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "accent",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "aria-label",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -4640,6 +5360,12 @@
     },
     {
       "prop": "hint",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "accent",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -4731,7 +5457,7 @@
     {
       "prop": "options",
       "type": "—",
-      "def": "[\n  { value: 'grid', label: 'Grid view', icon: 'grid' },\n  { value: 'list', label: 'List view', icon: 'view-list' }\n]",
+      "def": "[\n  { value: 'grid', label: 'Grid view', icon: 'grid' },\n  { value: 'list', label: 'List view', icon: 'list-bullet' }\n]",
       "desc": ""
     },
     {
@@ -4851,6 +5577,12 @@
       "type": "—",
       "def": "—",
       "desc": ""
+    },
+    {
+      "prop": "accent",
+      "type": "—",
+      "def": "—",
+      "desc": ""
     }
   ],
   "BezierPathEditor": [
@@ -4898,6 +5630,12 @@
     },
     {
       "prop": "onChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "accent",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -4957,59 +5695,23 @@
       "type": "—",
       "def": "—",
       "desc": ""
+    },
+    {
+      "prop": "accent",
+      "type": "—",
+      "def": "—",
+      "desc": ""
     }
   ],
   "ParamBindDot": [
     {
-      "prop": "bound",
+      "prop": "variant",
       "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "items",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "size",
-      "type": "—",
-      "def": "'sm'",
+      "def": "—",
       "desc": ""
     },
     {
       "prop": "align",
-      "type": "—",
-      "def": "'end'",
-      "desc": ""
-    },
-    {
-      "prop": "minWidth",
-      "type": "—",
-      "def": "180",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "mode",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "tooltip",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -5195,7 +5897,7 @@
     {
       "prop": "iconComponent",
       "type": "—",
-      "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(RENAMED_ICONS[name] ?? name)\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
+      "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(nameOf(name))\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
       "desc": ""
     },
     {
@@ -5275,7 +5977,7 @@
     {
       "prop": "iconComponent",
       "type": "—",
-      "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(RENAMED_ICONS[name] ?? name)\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
+      "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(nameOf(name))\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
       "desc": ""
     },
     {
@@ -5369,6 +6071,26 @@
       "type": "—",
       "def": "—",
       "desc": ""
+    },
+    {
+      "prop": "accent",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "TimelineDock": [
+    {
+      "prop": "t",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onSeek",
+      "type": "—",
+      "def": "—",
+      "desc": ""
     }
   ],
   "TIMELINE_EASINGS": [
@@ -5379,25 +6101,7 @@
       "desc": ""
     }
   ],
-  "TimelineDock": [
-    {
-      "prop": "tracks",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "t",
-      "type": "—",
-      "def": "0",
-      "desc": ""
-    },
-    {
-      "prop": "easingOptions",
-      "type": "—",
-      "def": "[\n  { value: 'linear', label: 'Linear' },\n  { value: 'ease',   label: 'Ease' },\n  { value: 'in',     label: 'Ease in' },\n  { value: 'out',    label: 'Ease out' },\n  { value: 'in-out', label: 'Ease in-out' },\n  { value: 'hold',   label: 'Hold' },\n]",
-      "desc": ""
-    },
+  "FindBar": [
     {
       "prop": "className",
       "type": "—",
@@ -5405,13 +6109,105 @@
       "desc": ""
     },
     {
-      "prop": "onSeek",
+      "prop": "variant",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "onChange",
+      "prop": "query",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onQueryChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "replacement",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onReplacementChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "count",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onPrev",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onNext",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onReplace",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onReplaceAll",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "matchCase",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onMatchCase",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onClose",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "StatusBar": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "left",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "children",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -5645,6 +6441,18 @@
       "type": "—",
       "def": "—",
       "desc": ""
+    },
+    {
+      "prop": "layout",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "—",
+      "desc": ""
     }
   ],
   "ImageBlock": [
@@ -5741,7 +6549,7 @@
       "desc": ""
     },
     {
-      "prop": "name",
+      "prop": "scale",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -5897,141 +6705,21 @@
   ],
   "CodeBlock": [
     {
-      "prop": "bare",
+      "prop": "header",
       "type": "—",
       "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "size",
-      "type": "—",
-      "def": "'md'",
-      "desc": ""
-    },
-    {
-      "prop": "copy",
-      "type": "—",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "code",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "language",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "filename",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "value",
-      "type": "—",
-      "def": "—",
       "desc": ""
     }
   ],
   "ColorInputRow": [
     {
-      "prop": "hideLabel",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "size",
-      "type": "—",
-      "def": "'sm'",
-      "desc": ""
-    },
-    {
-      "prop": "locked",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "disabled",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "unused",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "transparentTone",
-      "type": "—",
-      "def": "'warning'",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "value",
+      "prop": "variant",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "onChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "refs",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "resolveRef",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "autoValue",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onToggleLock",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "tokenName",
+      "prop": "joined",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -6177,12 +6865,6 @@
       "desc": ""
     },
     {
-      "prop": "radius",
-      "type": "—",
-      "def": "'sm'",
-      "desc": ""
-    },
-    {
       "prop": "frame",
       "type": "—",
       "def": "true",
@@ -6220,6 +6902,12 @@
     },
     {
       "prop": "hex",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "radius",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -6369,39 +7057,87 @@
   ],
   "Dropdown": [
     {
+      "prop": "fused",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "DropdownStepper": [
+    {
       "prop": "options",
       "type": "—",
       "def": "[]",
       "desc": ""
     },
     {
-      "prop": "tone",
+      "prop": "prevLabel",
       "type": "—",
-      "def": "'default'",
+      "def": "'Previous'",
       "desc": ""
     },
     {
-      "prop": "maxRows",
+      "prop": "nextLabel",
       "type": "—",
-      "def": "10",
+      "def": "'Next'",
       "desc": ""
     },
     {
-      "prop": "defaultOpen",
+      "prop": "className",
       "type": "—",
-      "def": "false",
+      "def": "'min-w-0 flex-1'",
       "desc": ""
     },
     {
-      "prop": "stayOpen",
+      "prop": "value",
       "type": "—",
-      "def": "false",
+      "def": "—",
       "desc": ""
     },
     {
-      "prop": "multiple",
+      "prop": "onChange",
       "type": "—",
-      "def": "false",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onStep",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "Toast": [
+    {
+      "prop": "message",
+      "type": "—",
+      "def": "'File moved'",
+      "desc": ""
+    },
+    {
+      "prop": "action",
+      "type": "—",
+      "def": "'Show in kol-ds-ui [library files]'",
+      "desc": ""
+    },
+    {
+      "prop": "onAction",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SwatchGrid": [
+    {
+      "prop": "colors",
+      "type": "—",
+      "def": "[]",
       "desc": ""
     },
     {
@@ -6423,49 +7159,7 @@
       "desc": ""
     },
     {
-      "prop": "size",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "rowHeight",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onOptionHover",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "iconOnly",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "triggerAdornment",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "ariaLabel",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "label",
+      "prop": "children",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -6963,204 +7657,6 @@
     {
       "prop": "variant",
       "type": "—",
-      "def": "'file'",
-      "desc": ""
-    },
-    {
-      "prop": "hero",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "backReveal",
-      "type": "—",
-      "def": "'flip-image'",
-      "desc": ""
-    },
-    {
-      "prop": "flipped",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "backHover",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "expanded",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "selected",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "layout",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "pad",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "tagVariant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "media",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "ratio",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "fit",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "frame",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "ring",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "zoom",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "flip",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "fade",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "back",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "plateRule",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "bg",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "tone",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "control",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "controlStart",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "reveal",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "actions",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "expandedContent",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onClick",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onContextMenu",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onDoubleClick",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "href",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onNavigate",
-      "type": "—",
       "def": "—",
       "desc": ""
     }
@@ -7433,6 +7929,18 @@
       "desc": ""
     },
     {
+      "prop": "lead",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "flyout",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
       "prop": "href",
       "type": "—",
       "def": "—",
@@ -7452,6 +7960,12 @@
     },
     {
       "prop": "onPointerLeave",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onPointerMove",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -7506,6 +8020,42 @@
     },
     {
       "prop": "tone",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "accent",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "check",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "tag",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "expanded",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "chosen",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "rowRef",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -7587,26 +8137,6 @@
       "desc": ""
     }
   ],
-  "MenuDropdownItem": [
-    {
-      "prop": "prefix",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "iconLeft",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
   "MenuDropdownDivider": [
     {
       "prop": "prefix",
@@ -7622,18 +8152,6 @@
     },
     {
       "prop": "label",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "disabled",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "children",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -7665,30 +8183,6 @@
       "desc": ""
     },
     {
-      "prop": "scroll",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "rowClass",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "panelClassName",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "panelStyle",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
       "prop": "children",
       "type": "—",
       "def": "—",
@@ -7703,9 +8197,15 @@
       "desc": ""
     },
     {
-      "prop": "mono",
+      "prop": "chevron",
       "type": "—",
       "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'sm'",
       "desc": ""
     },
     {
@@ -7727,13 +8227,13 @@
       "desc": ""
     },
     {
-      "prop": "variant",
+      "prop": "leading",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "size",
+      "prop": "variant",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -7745,13 +8245,7 @@
       "desc": ""
     }
   ],
-  "MenuPanel": [
-    {
-      "prop": "sheet",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
+  "MenuHead": [
     {
       "prop": "className",
       "type": "—",
@@ -7759,13 +8253,35 @@
       "desc": ""
     },
     {
-      "prop": "variant",
+      "prop": "avatar",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "MenuPanel": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
       "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "MenuScroll": [
+    {
+      "prop": "panel",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -7809,12 +8325,6 @@
       "desc": ""
     },
     {
-      "prop": "sheet",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
       "prop": "panelClassName",
       "type": "—",
       "def": "''",
@@ -7827,7 +8337,25 @@
       "desc": ""
     },
     {
+      "prop": "nested",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
       "prop": "items",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "groups",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onSelect",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -7840,6 +8368,12 @@
     },
     {
       "prop": "anchor",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "placement",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -7869,13 +8403,13 @@
       "desc": ""
     },
     {
-      "prop": "search",
+      "prop": "onClose",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "variant",
+      "prop": "search",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -7888,6 +8422,30 @@
     },
     {
       "prop": "rootClassName",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "accent",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "aria-label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "head",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "variant",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -8087,7 +8645,7 @@
       "desc": ""
     },
     {
-      "prop": "variant",
+      "prop": "onSelect",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -8107,13 +8665,13 @@
   ],
   "ModalProvider": [
     {
-      "prop": "variant",
+      "prop": "children",
       "type": "—",
-      "def": "'bordered'",
+      "def": "—",
       "desc": ""
     },
     {
-      "prop": "children",
+      "prop": "variant",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -8125,7 +8683,7 @@
       "desc": ""
     }
   ],
-  "Dialog": [
+  "ModalDialog": [
     {
       "prop": "state",
       "type": "—",
@@ -8139,23 +8697,41 @@
       "desc": ""
     },
     {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
       "prop": "contained",
       "type": "—",
       "def": "—",
       "desc": ""
     }
   ],
-  "ModalShell": [
+  "SettingsPanel": [
+    {
+      "prop": "open",
+      "type": "—",
+      "def": "true",
+      "desc": ""
+    },
     {
       "prop": "variant",
       "type": "—",
-      "def": "'lift'",
+      "def": "'rail'",
+      "desc": ""
+    },
+    {
+      "prop": "tier",
+      "type": "—",
+      "def": "'app'",
+      "desc": ""
+    },
+    {
+      "prop": "role",
+      "type": "—",
+      "def": "'settings'",
+      "desc": ""
+    },
+    {
+      "prop": "mode",
+      "type": "—",
+      "def": "'over'",
       "desc": ""
     },
     {
@@ -8165,7 +8741,31 @@
       "desc": ""
     },
     {
-      "prop": "header",
+      "prop": "width",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "subtitle",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "intro",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onClose",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -8177,7 +8777,325 @@
       "desc": ""
     },
     {
-      "prop": "style",
+      "prop": "headerActions",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "backdrop",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SettingsRow": [
+    {
+      "prop": "align",
+      "type": "—",
+      "def": "'end'",
+      "desc": ""
+    },
+    {
+      "prop": "labelWidth",
+      "type": "—",
+      "def": "160",
+      "desc": ""
+    },
+    {
+      "prop": "text",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "stack",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "hint",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SettingsSwitch": [
+    {
+      "prop": "on",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "disabled",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "onChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "disabledHint",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "LabeledControlSection": [
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SettingsChoice": [
+    {
+      "prop": "options",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "tone",
+      "type": "—",
+      "def": "'default'",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'sm'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "value",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "ariaLabel",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SettingsMulti": [
+    {
+      "prop": "options",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "selected",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "noun",
+      "type": "—",
+      "def": "'kinds'",
+      "desc": ""
+    },
+    {
+      "prop": "tone",
+      "type": "—",
+      "def": "'default'",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'sm'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "onToggle",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SettingsChipRow": [
+    {
+      "prop": "options",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "selected",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "allChip",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "onToggle",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onAll",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SettingsFooter": [
+    {
+      "prop": "resetLabel",
+      "type": "—",
+      "def": "'Reset to defaults'",
+      "desc": ""
+    },
+    {
+      "prop": "resetDisabled",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "onReset",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SettingsGroup": [
+    {
+      "prop": "ruled",
+      "type": "—",
+      "def": "true",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "note",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SettingsDisclosure": [
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "note",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "open",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onToggle",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -8373,59 +9291,35 @@
       "desc": ""
     }
   ],
-  "RAIL_ROLES": [
+  "RailSwitcher": [
     {
-      "prop": "side",
+      "prop": "markIcon",
       "type": "—",
-      "def": "'left'",
+      "def": "'wave'",
       "desc": ""
     },
     {
-      "prop": "mode",
+      "prop": "markLabel",
       "type": "—",
-      "def": "'over'",
+      "def": "'Main menu'",
       "desc": ""
     },
     {
-      "prop": "resizable",
+      "prop": "markOpen",
       "type": "—",
       "def": "false",
       "desc": ""
     },
     {
-      "prop": "minSize",
+      "prop": "items",
       "type": "—",
-      "def": "120",
+      "def": "[]",
       "desc": ""
     },
     {
-      "prop": "maxSize",
+      "prop": "foot",
       "type": "—",
-      "def": "960",
-      "desc": ""
-    },
-    {
-      "prop": "closeSide",
-      "type": "—",
-      "def": "'end'",
-      "desc": ""
-    },
-    {
-      "prop": "backdrop",
-      "type": "—",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "closeSize",
-      "type": "—",
-      "def": "'sm'",
-      "desc": ""
-    },
-    {
-      "prop": "closeHover",
-      "type": "—",
-      "def": "true",
+      "def": "[]",
       "desc": ""
     },
     {
@@ -8435,195 +9329,19 @@
       "desc": ""
     },
     {
-      "prop": "edge",
-      "type": "—",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "shadow",
-      "type": "—",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "data-rail-role",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "style",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "nav",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "open",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onClose",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
       "prop": "variant",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "footer",
+      "prop": "onMark",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "onResize",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "width",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "height",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "header",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "CommandOverlay": [
-    {
-      "prop": "results",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "suggestions",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "expanded",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "chips",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "query",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "resultsLabel",
-      "type": "—",
-      "def": "'All results'",
-      "desc": ""
-    },
-    {
-      "prop": "backLabel",
-      "type": "—",
-      "def": "'Back'",
-      "desc": ""
-    },
-    {
-      "prop": "mode",
-      "type": "—",
-      "def": "'search'",
-      "desc": ""
-    },
-    {
-      "prop": "shortcuts",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "'default'",
-      "desc": ""
-    },
-    {
-      "prop": "surface",
-      "type": "—",
-      "def": "'solid'",
-      "desc": ""
-    },
-    {
-      "prop": "motion",
-      "type": "—",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "open",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onClose",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onExpand",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onRemoveChip",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onQueryChange",
+      "prop": "value",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -8633,57 +9351,23 @@
       "type": "—",
       "def": "—",
       "desc": ""
-    },
+    }
+  ],
+  "CommandOverlay": [
     {
-      "prop": "placeholder",
+      "prop": "label",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "enterLabel",
+      "prop": "query",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "onOpenResults",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "selectLabel",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onBack",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "currentPath",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "tabs",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "anchor",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "shortcutHint",
+      "prop": "ranges",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -8765,12 +9449,6 @@
       "desc": ""
     },
     {
-      "prop": "readout",
-      "type": "—",
-      "def": "'input'",
-      "desc": ""
-    },
-    {
       "prop": "variant",
       "type": "—",
       "def": "'minimal'",
@@ -8825,6 +9503,12 @@
       "desc": ""
     },
     {
+      "prop": "readout",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "value2",
       "type": "—",
       "def": "—",
@@ -8874,6 +9558,18 @@
     },
     {
       "prop": "onHold",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "stops",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "accent",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -8953,21 +9649,15 @@
       "type": "—",
       "def": "''",
       "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "title",
-      "type": "—",
-      "def": "—",
-      "desc": ""
     }
   ],
   "HueStrip": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
     {
       "prop": "hue",
       "type": "—",
@@ -8985,13 +9675,19 @@
     {
       "prop": "alpha",
       "type": "—",
-      "def": "—",
+      "def": "1",
       "desc": ""
     },
     {
       "prop": "color",
       "type": "—",
-      "def": "—",
+      "def": "'currentColor'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
       "desc": ""
     },
     {
@@ -9005,19 +9701,25 @@
     {
       "prop": "hue",
       "type": "—",
-      "def": "—",
+      "def": "0",
       "desc": ""
     },
     {
       "prop": "sat",
       "type": "—",
-      "def": "—",
+      "def": "100",
       "desc": ""
     },
     {
       "prop": "val",
       "type": "—",
-      "def": "—",
+      "def": "100",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
       "desc": ""
     },
     {
@@ -9028,6 +9730,12 @@
     }
   ],
   "WheelTriangle": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
     {
       "prop": "hue",
       "type": "—",
@@ -9075,91 +9783,25 @@
   ],
   "ColorPickerPopover": [
     {
-      "prop": "size",
-      "type": "—",
-      "def": "'xs'",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "—",
-      "def": "'Color'",
-      "desc": ""
-    },
-    {
-      "prop": "placement",
-      "type": "—",
-      "def": "'bottom-end'",
-      "desc": ""
-    },
-    {
-      "prop": "alpha",
-      "type": "—",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "brightness",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "inline",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "modes",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "color",
+      "prop": "ch",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "onChange",
+      "prop": "hex",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "defaultValue",
+      "prop": "hsva",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "trigger",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "hexEnd",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "title",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "footer",
+      "prop": "onHsva",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -9243,7 +9885,7 @@
     {
       "prop": "iconComponent",
       "type": "—",
-      "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(RENAMED_ICONS[name] ?? name)\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
+      "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(nameOf(name))\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
       "desc": ""
     },
     {
@@ -9311,7 +9953,7 @@
     {
       "prop": "iconComponent",
       "type": "—",
-      "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(RENAMED_ICONS[name] ?? name)\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
+      "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(nameOf(name))\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
       "desc": ""
     },
     {
@@ -9439,6 +10081,42 @@
       "desc": ""
     },
     {
+      "prop": "variant",
+      "type": "—",
+      "def": "'default'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "fillLabel",
+      "type": "—",
+      "def": "'Fill color'",
+      "desc": ""
+    },
+    {
+      "prop": "strokeLabel",
+      "type": "—",
+      "def": "'Stroke color'",
+      "desc": ""
+    },
+    {
+      "prop": "swapLabel",
+      "type": "—",
+      "def": "'Swap colors'",
+      "desc": ""
+    },
+    {
+      "prop": "clearLabel",
+      "type": "—",
+      "def": "'Clear color'",
+      "desc": ""
+    },
+    {
       "prop": "onSwap",
       "type": "—",
       "def": "—",
@@ -9446,6 +10124,18 @@
     },
     {
       "prop": "onClear",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onPick",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "accent",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -9527,6 +10217,128 @@
       "desc": ""
     }
   ],
+  "TabsDocument": [
+    {
+      "prop": "tabs",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "newLabel",
+      "type": "—",
+      "def": "'New'",
+      "desc": ""
+    },
+    {
+      "prop": "ariaLabel",
+      "type": "—",
+      "def": "'Open documents'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "shrink",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "value",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onClose",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onNew",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "paired",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onOpenBeside",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onCloseSplit",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onTabContextMenu",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onTabDragStart",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "accent",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "dragRegion",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "inset",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "closeLabel",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "trailing",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
   "TabsRow": [
     {
       "prop": "tabs",
@@ -9568,6 +10380,12 @@
       "prop": "overflow",
       "type": "—",
       "def": "'scroll'",
+      "desc": ""
+    },
+    {
+      "prop": "orientation",
+      "type": "—",
+      "def": "'horizontal'",
       "desc": ""
     },
     {
@@ -9725,9 +10543,15 @@
       "type": "—",
       "def": "—",
       "desc": ""
+    },
+    {
+      "prop": "accent",
+      "type": "—",
+      "def": "—",
+      "desc": ""
     }
   ],
-  "TABBAR_H": [
+  "TABBAR_PILL_H": [
     {
       "prop": "mode",
       "type": "—",
@@ -9747,13 +10571,39 @@
       "desc": ""
     }
   ],
-  "TABBAR_PILL_H": [
+  "TABBAR_PILL_INSET": [
     {
-      "prop": "float",
+      "prop": "className",
       "type": "—",
-      "def": "false",
+      "def": "''",
       "desc": ""
     },
+    {
+      "prop": "tabs",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "value",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "ariaLabel",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "TABBAR_PILL_TAB": [
     {
       "prop": "tabs",
       "type": "—",
@@ -9785,12 +10635,6 @@
       "desc": ""
     },
     {
-      "prop": "floatType",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
       "prop": "ariaLabel",
       "type": "—",
       "def": "—",
@@ -9803,7 +10647,7 @@
       "desc": ""
     }
   ],
-  "TABBAR_PILL_INSET": [
+  "TABBAR_PILL_GAP": [
     {
       "prop": "tabs",
       "type": "—",
@@ -9847,7 +10691,7 @@
       "desc": ""
     }
   ],
-  "TABBAR_PILL_TAB": [
+  "TABBAR_PILL_LABEL_TAB": [
     {
       "prop": "shape",
       "type": "—",
@@ -9987,7 +10831,7 @@
       "desc": ""
     }
   ],
-  "TABBAR_PILL_GAP": [
+  "TABBAR_PILL_SPLIT_GAP": [
     {
       "prop": "tabs",
       "type": "—",
@@ -10922,12 +11766,6 @@
       "prop": "countClassName",
       "type": "—",
       "def": "'kol-helper-12 text-oq-48'",
-      "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
       "desc": ""
     },
     {
@@ -12609,370 +13447,6 @@
       "desc": ""
     }
   ],
-  "SettingsPanel": [
-    {
-      "prop": "open",
-      "type": "—",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "'rail'",
-      "desc": ""
-    },
-    {
-      "prop": "tier",
-      "type": "—",
-      "def": "'app'",
-      "desc": ""
-    },
-    {
-      "prop": "role",
-      "type": "—",
-      "def": "'settings'",
-      "desc": ""
-    },
-    {
-      "prop": "mode",
-      "type": "—",
-      "def": "'over'",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "width",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "title",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "subtitle",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "intro",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onClose",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "footer",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "headerActions",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "backdrop",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "SettingsRow": [
-    {
-      "prop": "align",
-      "type": "—",
-      "def": "'end'",
-      "desc": ""
-    },
-    {
-      "prop": "labelWidth",
-      "type": "—",
-      "def": "160",
-      "desc": ""
-    },
-    {
-      "prop": "text",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "stack",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "hint",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "SettingsSwitch": [
-    {
-      "prop": "on",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "disabled",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "onChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "disabledHint",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "title",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "LabeledControlSection": [
-    {
-      "prop": "divided",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "rowGap",
-      "type": "—",
-      "def": "2",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "SettingsChoice": [
-    {
-      "prop": "options",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "tone",
-      "type": "—",
-      "def": "'default'",
-      "desc": ""
-    },
-    {
-      "prop": "size",
-      "type": "—",
-      "def": "'sm'",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "value",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "ariaLabel",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "SettingsMulti": [
-    {
-      "prop": "options",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "selected",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "noun",
-      "type": "—",
-      "def": "'kinds'",
-      "desc": ""
-    },
-    {
-      "prop": "tone",
-      "type": "—",
-      "def": "'default'",
-      "desc": ""
-    },
-    {
-      "prop": "size",
-      "type": "—",
-      "def": "'sm'",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "onToggle",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "SettingsChipRow": [
-    {
-      "prop": "options",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "selected",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "allChip",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "onToggle",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onAll",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "SettingsFooter": [
-    {
-      "prop": "resetLabel",
-      "type": "—",
-      "def": "'Reset to defaults'",
-      "desc": ""
-    },
-    {
-      "prop": "resetDisabled",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "onReset",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
   "SettingsSections": [
     {
       "prop": "sections",
@@ -13007,6 +13481,30 @@
   ],
   "RailHeader": [
     {
+      "prop": "size",
+      "type": "—",
+      "def": "'md'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "docked",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "title",
       "type": "—",
       "def": "—",
@@ -13020,6 +13518,302 @@
     },
     {
       "prop": "actions",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "leading",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "Header": [
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "'property'",
+      "desc": ""
+    },
+    {
+      "prop": "collapsedV",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "icon",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "kind",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onSwitch",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "end",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onExpand",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onCollapseH",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onCollapseV",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onMinimise",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onClose",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "ButtonSplit": [
+    {
+      "prop": "items",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'md'",
+      "desc": ""
+    },
+    {
+      "prop": "disabled",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "menuLabel",
+      "type": "—",
+      "def": "'More actions'",
+      "desc": ""
+    },
+    {
+      "prop": "placement",
+      "type": "—",
+      "def": "'bottom-end'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "iconSize",
+      "type": "—",
+      "def": "22",
+      "desc": ""
+    },
+    {
+      "prop": "filled",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "icon",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onClick",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "menu",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "groups",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onSelect",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "tone",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "accent",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onMenu",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "menuOpen",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "iconOnly",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "pressed",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "tooltip",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "aria-label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "MenuFloatRows": [
+    {
+      "prop": "actions",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "items",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "itemsFirst",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "active",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onPick",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "MenuFloat": [
+    {
+      "prop": "beside",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "cardClass",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "onLeaf",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "titleActions",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "children",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -13831,30 +14625,6 @@
       "desc": ""
     },
     {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "icon",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onMinimise",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "status",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
       "prop": "title",
       "type": "—",
       "def": "—",
@@ -14153,12 +14923,6 @@
       "desc": ""
     },
     {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
       "prop": "ariaLabel",
       "type": "—",
       "def": "—",
@@ -14168,6 +14932,24 @@
   "MediaTile": [
     {
       "prop": "selected",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "aspect",
+      "type": "—",
+      "def": "'1/1'",
+      "desc": ""
+    },
+    {
+      "prop": "nameWrap",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "nameInside",
       "type": "—",
       "def": "false",
       "desc": ""
@@ -14210,6 +14992,18 @@
     },
     {
       "prop": "onContextMenu",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "disabled",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -14565,12 +15359,6 @@
       "desc": ""
     },
     {
-      "prop": "framed",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
       "prop": "caption",
       "type": "—",
       "def": "—",
@@ -14590,6 +15378,56 @@
     },
     {
       "prop": "rowClassName",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "FileTable": [
+    {
+      "prop": "rows",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "sort",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onOpen",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onStar",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onSettings",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onRemove",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onMenu",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -15627,37 +16465,7 @@
       "desc": ""
     },
     {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
       "prop": "title",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "count",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "meta",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "description",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "value",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -15688,48 +16496,6 @@
     },
     {
       "prop": "onExpand",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "folded",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onFold",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "defaultFolded",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "addLabel",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onAdd",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "foot",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "radius",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -15807,12 +16573,6 @@
       "type": "—",
       "def": "—",
       "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
     }
   ],
   "StatTiles": [
@@ -15832,12 +16592,6 @@
       "prop": "className",
       "type": "—",
       "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
       "desc": ""
     },
     {
@@ -16133,12 +16887,6 @@
   ],
   "SectionHead": [
     {
-      "prop": "folded",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
       "prop": "className",
       "type": "—",
       "def": "''",
@@ -16176,6 +16924,24 @@
     },
     {
       "prop": "controls",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "collapsedV",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onCollapseV",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "folded",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -16226,38 +16992,6 @@
     },
     {
       "prop": "onClick",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "FloatCard": [
-    {
-      "prop": "lines",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "title",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "support",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "children",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -16938,54 +17672,6 @@
     },
     {
       "prop": "yLabels",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "tabs",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "tab",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onTab",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "legend",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "interval",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "peak",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "rules",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -17785,80 +18471,6 @@
       "desc": ""
     }
   ],
-  "SpecimenSectionHeader": [
-    {
-      "prop": "size",
-      "type": "—",
-      "def": "'lg'",
-      "desc": ""
-    },
-    {
-      "prop": "showDropdown",
-      "type": "—",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "styleOptions",
-      "type": "—",
-      "def": "[\n  { label: 'Roman', value: 'roman' },\n  { label: 'Italic', value: 'italic' },\n]",
-      "desc": ""
-    },
-    {
-      "prop": "showWeightDropdown",
-      "type": "—",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "weightOptions",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "badgeText",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "icon",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "selectedStyle",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onStyleChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "selectedWeight",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onWeightChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
   "TypefaceHero": [
     {
       "prop": "typeface",
@@ -17991,7 +18603,7 @@
     {
       "prop": "fontUrl",
       "type": "—",
-      "def": "'/fonts/tg-foundry/TGMalromurItalicVF.ttf'",
+      "def": "'/fonts/tg-typefaces/TGMalromurItalicVF.ttf'",
       "desc": ""
     },
     {
@@ -18352,120 +18964,6 @@
     },
     {
       "prop": "fontFamily",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "TypeSample": [
-    {
-      "prop": "weight",
-      "type": "—",
-      "def": "400",
-      "desc": ""
-    },
-    {
-      "prop": "italic",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "size",
-      "type": "—",
-      "def": "32",
-      "desc": ""
-    },
-    {
-      "prop": "family",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "lineHeight",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "TypeSpecCard": [
-    {
-      "prop": "meta",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "label",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "TypeSpecimenLive": [
-    {
-      "prop": "specs",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "sampleClassName",
-      "type": "—",
-      "def": "'text-emphasis'",
-      "desc": ""
-    },
-    {
-      "prop": "sansWeightNames",
-      "type": "—",
-      "def": "{ 100: 'Fine', 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'Dark', 700: 'Bold', 900: 'Black' }",
-      "desc": ""
-    },
-    {
-      "prop": "monoWeightNames",
-      "type": "—",
-      "def": "{ 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold' }",
-      "desc": ""
-    },
-    {
-      "prop": "typefaceNames",
-      "type": "—",
-      "def": "{ mono: 'JetBrains Mono', sans: 'Right Grotesk' }",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "title",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "description",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -19839,7 +20337,7 @@
     {
       "prop": "iconComponent",
       "type": "—",
-      "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(RENAMED_ICONS[name] ?? name)\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
+      "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(nameOf(name))\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
       "desc": ""
     },
     {
@@ -20013,7 +20511,7 @@
     {
       "prop": "iconComponent",
       "type": "—",
-      "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(RENAMED_ICONS[name] ?? name)\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
+      "def": "({\n  name: baseName,\n  variant = 'outline',\n  size = 16,\n  className = '',\n  style = {},\n  children\n}) => {\n  const name = withVariant(baseName, variant)\n  const ready = useIconsReady(nameOf(name))\n\n  // If children are provided, render directly (for custom icons)\n  if (children) {\n    return (\n      <svg\n        width={size}\n        height={size}\n        viewBox=\"0 0 24 24\"\n        fill=\"currentColor\"\n        xmlns=\"http://www.w3.org/2000/svg\"\n        className={`inline-block ${className}`}\n        style={{\n          verticalAlign: 'middle',\n          ...style\n        }}\n      >\n        {children}\n      </svg>\n    )\n  }\n\n  const dimension = normalizeSize(size)\n\n  // Consumer-registered icons resolve synchronously; the packaged set needs its\n  // chunk. resolveIcon checks CUSTOM first, so custom icons paint on first render.\n  const svgMarkup = resolveIcon(name)\n\n  if (!svgMarkup) {\n    // Not resolved yet. If the packaged chunk is still streaming, hold the layout\n    // box so the icon pops in without shifting. (Custom icons never reach here.)\n    if (!ready) {\n      return (\n        <span\n          aria-hidden=\"true\"\n          className={`inline-flex items-center justify-center ${className}`}\n          style={{ width: dimension, height: dimension, lineHeight: 0, ...style }}\n        />\n      )\n    }\n    console.warn(`IconLoader \"${name}\" not found in icon set`)\n    return null\n  }\n\n  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size=\"var(--kol-float-ic)\"` (every float\n   * Button glyph) wrote `width=\"var(--kol-float-ic)\"` onto the <svg>, which no browser reads — the glyph drew blank in\n   * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */\n  const sizedMarkup = applySizeToMarkup(svgMarkup, /^\\d+(\\.\\d+)?(px)?$/.test(dimension) ? dimension : '100%')\n\n  /* AN ICON IS NEVER THE CLICK TARGET (editor review #7, 2026-09-27: the design editor's settings\n   * drawer would not close on its X). The markup is injected as HTML, so when the icon's subtree\n   * re-renders between press and release the <path> the press landed on is replaced, and the\n   * browser drops the click — it needs the SAME node under both. With pointer events off, the press\n   * lands on the button around the glyph, which survives. Esc and the scrim always worked, which is\n   * how it hid. */\n  return (\n    <span\n      className={`inline-flex items-center justify-center ${className}`}\n      style={{\n        width: dimension,\n        height: dimension,\n        lineHeight: 0,\n        pointerEvents: 'none',\n        ...style\n      }}\n      dangerouslySetInnerHTML={{ __html: sizedMarkup }}\n    />\n  )\n}",
       "desc": ""
     },
     {
@@ -20523,44 +21021,6 @@
       "desc": ""
     }
   ],
-  "IconLoader": [
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "'outline'",
-      "desc": ""
-    },
-    {
-      "prop": "size",
-      "type": "—",
-      "def": "16",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "style",
-      "type": "—",
-      "def": "{}",
-      "desc": ""
-    },
-    {
-      "prop": "name",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
   "Notes": [
     {
       "prop": "client",
@@ -20895,7 +21355,7 @@
     {
       "prop": "railComponent",
       "type": "—",
-      "def": "function NavRail({ variant, preset, ...props }) {\n  if (variant === 'top') return <TopRail {...props} />\n  if (variant === 'float') return <NavRailFloat {...props} />\n  const name = preset ?? (variant === 'site' ? 'site' : 'app')\n  if (name === 'app') return <AppRail {...props} sections={props.sections ?? RAIL_PRESETS.app.sections} />\n  const Named = RAIL_PRESETS[name]?.component\n  if (!Named) { if (import.meta.env?.DEV) console.warn(`NavRail: no rail registered as preset \"${name}\"`); return null }\n  return <Named {...props} />\n}",
+      "def": "function NavRail({ variant, preset, ...props }) {\n  if (variant === 'top') return <TopRail {...props} />\n  const name = preset ?? (variant === 'site' ? 'site' : 'app')\n  if (name === 'app') return <AppRail {...props} sections={props.sections ?? RAIL_PRESETS.app.sections} />\n  const Named = RAIL_PRESETS[name]?.component\n  if (!Named) { if (import.meta.env?.DEV) console.warn(`NavRail: no rail registered as preset \"${name}\"`); return null }\n  return <Named {...props} />\n}",
       "desc": ""
     },
     {
@@ -21291,79 +21751,7 @@
   ],
   "PropertyRail": [
     {
-      "prop": "density",
-      "type": "—",
-      "def": "'regular'",
-      "desc": ""
-    },
-    {
-      "prop": "sections",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "surface",
-      "type": "—",
-      "def": "'solid'",
-      "desc": ""
-    },
-    {
-      "prop": "width",
-      "type": "—",
-      "def": "272",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "title",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onCollapse",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onExpand",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "tabs",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "tab",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onTab",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "selected",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "footer",
+      "prop": "windows",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -21374,6 +21762,12 @@
       "prop": "surface",
       "type": "—",
       "def": "'solid'",
+      "desc": ""
+    },
+    {
+      "prop": "breadcrumb",
+      "type": "—",
+      "def": "false",
       "desc": ""
     },
     {
@@ -21414,6 +21808,24 @@
     },
     {
       "prop": "onMenu",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "variant",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "open",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "ref",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -21867,12 +22279,6 @@
       "desc": ""
     },
     {
-      "prop": "surface",
-      "type": "—",
-      "def": "'solid'",
-      "desc": ""
-    },
-    {
       "prop": "iconMotion",
       "type": "—",
       "def": "'rotate'",
@@ -21895,12 +22301,6 @@
       "type": "—",
       "def": "—",
       "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "—",
-      "desc": ""
     }
   ],
   "MenuBar": [
@@ -21911,25 +22311,7 @@
       "desc": ""
     },
     {
-      "prop": "end",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "variant",
-      "type": "—",
-      "def": "'bar'",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "app",
+      "prop": "children",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -22099,20 +22481,6 @@
       "desc": ""
     }
   ],
-  "Breadcrumb": [
-    {
-      "prop": "items",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    }
-  ],
   "FooterStrip": [
     {
       "prop": "className",
@@ -22186,182 +22554,6 @@
     },
     {
       "prop": "updated",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "FloatLayout": [
-    {
-      "prop": "nav",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "currentPath",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "defaultRail",
-      "type": "—",
-      "def": "'expanded'",
-      "desc": ""
-    },
-    {
-      "prop": "railMode",
-      "type": "—",
-      "def": "'push'",
-      "desc": ""
-    },
-    {
-      "prop": "bar",
-      "type": "—",
-      "def": "{}",
-      "desc": ""
-    },
-    {
-      "prop": "inspectorLabel",
-      "type": "—",
-      "def": "'Inspector'",
-      "desc": ""
-    },
-    {
-      "prop": "defaultInspectorHidden",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "surface",
-      "type": "—",
-      "def": "'solid'",
-      "desc": ""
-    },
-    {
-      "prop": "panels",
-      "type": "—",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "motion",
-      "type": "—",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "onNavigate",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "title",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "icon",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onSwitch",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onSearch",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "rail",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onRailChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "railKeys",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "defaultExpanded",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "railFooter",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "breadcrumb",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "eyebrow",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "inspector",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "bottom",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "inspectorHidden",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onInspectorHiddenChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "search",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "children",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -22549,211 +22741,19 @@
   ],
   "CatalogPage": [
     {
-      "prop": "preset",
-      "type": "—",
-      "def": "'catalog'",
-      "desc": ""
-    },
-    {
-      "prop": "actionsOnPhone",
-      "type": "—",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "width",
-      "type": "—",
-      "def": "PRESETS[preset]?.width ?? 'bleed'",
-      "desc": ""
-    },
-    {
-      "prop": "items",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "searchKeys",
-      "type": "—",
-      "def": "['title', 'name']",
-      "desc": ""
-    },
-    {
-      "prop": "views",
-      "type": "—",
-      "def": "PRESETS[preset]?.views",
-      "desc": ""
-    },
-    {
-      "prop": "defaultView",
-      "type": "—",
-      "def": "PRESETS[preset]?.defaultView",
-      "desc": ""
-    },
-    {
-      "prop": "layouts",
-      "type": "—",
-      "def": "[\n  { value: 'list', label: 'LIST' },\n  { value: 'grid', label: 'GRID' },\n]",
-      "desc": ""
-    },
-    {
-      "prop": "defaultLayout",
-      "type": "—",
-      "def": "'grid'",
-      "desc": ""
-    },
-    {
-      "prop": "minColumn",
-      "type": "—",
-      "def": "PRESETS[preset]?.minColumn ?? 160",
-      "desc": ""
-    },
-    {
-      "prop": "maxColumns",
-      "type": "—",
-      "def": "PRESETS[preset]?.maxColumns ?? 6",
-      "desc": ""
-    },
-    {
-      "prop": "rowVariant",
-      "type": "—",
-      "def": "PRESETS[preset]?.rowVariant ?? 'catalog'",
-      "desc": ""
-    },
-    {
-      "prop": "cardVariant",
-      "type": "—",
-      "def": "PRESETS[preset]?.cardVariant ?? 'catalog'",
-      "desc": ""
-    },
-    {
-      "prop": "listLayout",
-      "type": "—",
-      "def": "PRESETS[preset]?.listLayout ?? 'grid'",
-      "desc": ""
-    },
-    {
-      "prop": "listColumns",
-      "type": "—",
-      "def": "rowVariant === 'file' || rowVariant === 'app' || rowVariant === 'slide' ? 3 : 4",
-      "desc": ""
-    },
-    {
-      "prop": "showCountOnlyWhenFiltering",
-      "type": "—",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "phoneLayout",
-      "type": "—",
-      "def": "'list'",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "header",
+      "prop": "bleed",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
-      "prop": "mode",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "toCard",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "filtersTitle",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "filterGroups",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "view",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onViewChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "walkthrough",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "actions",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "trailingActions",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "iconComponent",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "filtersProps",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "lead",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "flipped",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "backHover",
+      "prop": "place",
       "type": "—",
       "def": "—",
       "desc": ""
     },
     {
       "prop": "children",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "style",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -24299,7 +24299,7 @@
     {
       "prop": "text",
       "type": "—",
-      "def": "'Right Grotesk'",
+      "def": "'Special Gothic'",
       "desc": ""
     },
     {
@@ -24312,6 +24312,12 @@
       "prop": "weight",
       "type": "—",
       "def": "400",
+      "desc": ""
+    },
+    {
+      "prop": "width",
+      "type": "—",
+      "def": "100",
       "desc": ""
     },
     {
@@ -24887,6 +24893,528 @@
       "desc": ""
     }
   ],
+  "SpecimenSample": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "weight",
+      "type": "—",
+      "def": "400",
+      "desc": ""
+    },
+    {
+      "prop": "italic",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "32",
+      "desc": ""
+    },
+    {
+      "prop": "horizontal",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "family",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "lineHeight",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SpecimenSampleGroup": [
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SpecimenSpec": [
+    {
+      "prop": "meta",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SpecimenLive": [
+    {
+      "prop": "specs",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "sampleClassName",
+      "type": "—",
+      "def": "'text-emphasis'",
+      "desc": ""
+    },
+    {
+      "prop": "sansWeightNames",
+      "type": "—",
+      "def": "{ 100: 'Thin', 200: 'ExtraLight', 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold', 900: 'Black' }",
+      "desc": ""
+    },
+    {
+      "prop": "monoWeightNames",
+      "type": "—",
+      "def": "{ 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold' }",
+      "desc": ""
+    },
+    {
+      "prop": "typefaceNames",
+      "type": "—",
+      "def": "{ mono: 'JetBrains Mono' }",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "description",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SpecimenHeader": [
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'lg'",
+      "desc": ""
+    },
+    {
+      "prop": "showDropdown",
+      "type": "—",
+      "def": "true",
+      "desc": ""
+    },
+    {
+      "prop": "styleOptions",
+      "type": "—",
+      "def": "[\n  { label: 'Roman', value: 'roman' },\n  { label: 'Italic', value: 'italic' },\n]",
+      "desc": ""
+    },
+    {
+      "prop": "showWeightDropdown",
+      "type": "—",
+      "def": "true",
+      "desc": ""
+    },
+    {
+      "prop": "weightOptions",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "controls",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "badgeText",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "icon",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "selectedStyle",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onStyleChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "selectedWeight",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onWeightChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SpecimenSheet": [
+    {
+      "prop": "showContent",
+      "type": "—",
+      "def": "true",
+      "desc": ""
+    },
+    {
+      "prop": "showFooter",
+      "type": "—",
+      "def": "true",
+      "desc": ""
+    },
+    {
+      "prop": "showAside",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "content",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "footer",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "aside",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SpecimenFooterGroup": [
+    {
+      "prop": "title",
+      "type": "—",
+      "def": "'Parts'",
+      "desc": ""
+    },
+    {
+      "prop": "showTitle",
+      "type": "—",
+      "def": "true",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SpecimenNote": [
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "'NOTE 1'",
+      "desc": ""
+    },
+    {
+      "prop": "text",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SpecimenDisplay": [
+    {
+      "prop": "ramp",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "font",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SpecimenFontCard": [
+    {
+      "prop": "ramp",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "steps",
+      "type": "—",
+      "def": "[\n  ['H1', 'Wave front', 58, 64, 700], ['H2', 'Manual sweep', 48, 56, 700], ['H3', 'Ranging shields', 44, 52, 700],\n  ['H4', 'Evasive manoeuvres', 36, 44, 700], ['H5', 'Scanning frequencies', 28, 32, 700],\n  ['H6', 'Attack decay sustain release', 22, 28, 700], ['B1', 'Comparing molecular integrity', 18, 28, 400],\n  ['B2', 'Filter envelope modulation', 16, 24, 400], ['B3', 'Sensor reset', 14, 20, 400],\n  ['L1', 'Extrapolating', 14, 16, 500], ['L2', 'Resistance capacity', 12, 16, 700], ['L3', 'Interpreting', 10, 12, 700],\n]",
+      "desc": ""
+    },
+    {
+      "prop": "font",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SpecimenFontSheet": [
+    {
+      "prop": "faces",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "showFaces",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "word",
+      "type": "—",
+      "def": "'Typography'",
+      "desc": ""
+    },
+    {
+      "prop": "sample",
+      "type": "—",
+      "def": "'ABCDEFGHIJKLMNOPQRSTUVWXYZ\\nabcdefghijklmnopqrstuvwxyz\\n0123456789!@#$%^&*()[]?+'",
+      "desc": ""
+    },
+    {
+      "prop": "font",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SpecimenFontFace": [
+    {
+      "prop": "font",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SpecimenRamp": [
+    {
+      "prop": "font",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "sample",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SpecimenRampSection": [
+    {
+      "prop": "row",
+      "type": "—",
+      "def": "'Display'",
+      "desc": ""
+    },
+    {
+      "prop": "font",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "sample",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SpecimenRampRow": [
+    {
+      "prop": "sample",
+      "type": "—",
+      "def": "'Jump really high'",
+      "desc": ""
+    },
+    {
+      "prop": "case",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "italic",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "underline",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "step",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "lineHeight",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "font",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SpecimenWeights": [
+    {
+      "prop": "font",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "sample",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SpecimenWeightsSection": [
+    {
+      "prop": "row",
+      "type": "—",
+      "def": "'Display'",
+      "desc": ""
+    },
+    {
+      "prop": "font",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "sample",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SpecimenWeightsRow": [
+    {
+      "prop": "step",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "sample",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "font",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
   "Brand": [
     {
       "prop": "className",
@@ -25350,6 +25878,18 @@
     },
     {
       "prop": "persistKey",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "searchValue",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onSearchChange",
       "type": "—",
       "def": "—",
       "desc": ""

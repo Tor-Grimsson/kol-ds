@@ -45,7 +45,7 @@
 
 After them, labs at desktop differs from live by 0.17–0.22%, all of it the transport footer the user re-ruled on 2026-09-27; the phone drawer by 0.7%; the randomiser's generator sheet by 1.0%. Everything else that differs is a ruled change and is listed for his eye in `backlog/2026-10-03-fxr-bump-notes.md` § 4.
 
-**`apps/panels`** is labs with the stage taken out: labs' catalog on the rail, labs' `LabsParams` + `EditorFooter` in the rail's own markup, and the compositor's `SelectionPalettePanel` beside it; on a phone, labs' touch drawer. All 21 catalog rows open with a clean console. The invented page is in `_tmp/2026-10-03-panels-invented-page/`.
+**`apps/panels`** is labs with the stage taken out: labs' catalog on the rail, labs' `LabsParams` + `EditorFooter` in the rail's own markup, and the compositor's `SelectionPalettePanel` beside it; on a phone, labs' touch drawer. All 21 catalog rows open with a clean console. The invented page is in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/017-panels-invented-page/`.
 
 **Gates:** `pnpm validate` 31 of 32 — `retirements` 2 (`AppShell`, `BrandHero` in kol-framework, due before this work; the iMac's drop). `validate:render` clean on editor · editor-hub · panels · hub · shell · mixer-hub. Both apps build; the built editor-hub and panels open under their `/apps/…` base with a clean console.
 
@@ -56,7 +56,7 @@ After them, labs at desktop differs from live by 0.17–0.22%, all of it the tra
 
 **Not checked:** export and recording, real iOS Safari.
 
-**Test kit:** `_tmp/2026-10-03-fxr-labs-testbed/` — `hub-compare.mjs` (every state, mine against live, `TOUCH=1 W=390 H=844` for a phone) · `touch-probe.mjs` (the drawer's controls, measured) · `rail-probe2.mjs` (the rail icons) · `dead-rows.mjs` (every labs row pressed) · `panels-walk.mjs` (every panels pick) · `console.mjs` · `shots.mjs` · `static.mjs` (the built output, served as the deploy serves it). They expect editor-hub on 5398 and panels on 5391.
+**Test kit:** `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/018-labs/fxr-labs-testbed/` — `hub-compare.mjs` (every state, mine against live, `TOUCH=1 W=390 H=844` for a phone) · `touch-probe.mjs` (the drawer's controls, measured) · `rail-probe2.mjs` (the rail icons) · `dead-rows.mjs` (every labs row pressed) · `panels-walk.mjs` (every panels pick) · `console.mjs` · `shots.mjs` · `static.mjs` (the built output, served as the deploy serves it). They expect editor-hub on 5398 and panels on 5391.
 
 ## E. 2026-10-05 — labs and the generator alone, on one frame
 
@@ -74,8 +74,8 @@ The user, on the first round: *"what about labs and generate? where are those?"*
 
 **Rulings this touches.** It overrides *"labs needs both sidebars"* (2026-09-01) for the params side, on his yes. Kept: the hamburger top-right with nav from the left (kol-chess, 2026-09-01); the generator's sheet on a phone (2026-08-12); the tab sets as they are.
 
-**Checked:** `_tmp/2026-10-03-fxr-labs-testbed/frame-check.mjs` — fourteen measurements across both tools at both sizes, all passing, console clean (`LABS` / `GEN` point it at the two apps, 5399 and 5400). Screens: `frame/` and `frame2/`.
+**Checked:** `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/018-labs/fxr-labs-testbed/frame-check.mjs` — fourteen measurements across both tools at both sizes, all passing, console clean (`LABS` / `GEN` point it at the two apps, 5399 and 5400). Screens: `frame/` and `frame2/`.
 
-**Quarantined:** `_tmp/2026-10-05-labs-touch-top-bar/` — labs' touch top bar and the drawer's CSS.
+**Quarantined:** `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/018-labs/labs-touch-top-bar/` — labs' touch top bar and the drawer's CSS.
 
 **Not done:** the two tools' tab sets still differ (labs: Gen · Style · Anim plus Output · File below; the generator: Generate · Effects · Transport · Output). Left on purpose.

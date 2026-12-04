@@ -21,7 +21,7 @@ related:
 
 # Studio adoption
 
-How a sibling repo — kol-fxr, kol-mirror, kol-monitor — takes the Studio as the DS ships it after 2026-10-24, so its Home, Library, Create, settings rail and walkthrough are studio-hub's page for page. Run top to bottom in that repo's session. The worked examples are the in-tree hubs: `apps/editor-hub` (FXR, in `_tmp/2026-11-29-editor-leaves/apps/` since the editor left on 2026-11-29), `apps/mixer-hub` (Mirror), `apps/rack-hub` (Monitor) — each file named below has its finished twin there, read it before writing yours. The pass in step 9 is the acceptance; nothing is adopted until it is green.
+How a sibling repo — kol-fxr, kol-mirror, kol-monitor — takes the Studio as the DS ships it after 2026-10-24, so its Home, Library, Create, settings rail and walkthrough are studio-hub's page for page. Run top to bottom in that repo's session. The worked examples are the in-tree hubs: `apps/editor-hub` (FXR, in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/020-editor/editor-leaves/apps/` since the editor left on 2026-11-29), `apps/mixer-hub` (Mirror), `apps/rack-hub` (Monitor) — each file named below has its finished twin there, read it before writing yours. The pass in step 9 is the acceptance; nothing is adopted until it is green.
 
 | Step | What it closes | The in-tree twin |
 |---|---|---|
@@ -33,7 +33,7 @@ How a sibling repo — kol-fxr, kol-mirror, kol-monitor — takes the Studio as 
 | 6 | the settings rail as typed rows | `apps/mixer-hub/src/pages/SettingsPage.jsx` · `apps/editor-hub/src/AppLayout.jsx` useSettings |
 | 7 | the walkthrough and About as data | `apps/rack-hub/src/pages/HomePage.jsx` · `apps/rack-hub/src/pages/SettingsPage.jsx` |
 | 8 | what leaves: the toggle prop, colliding glyphs, the redirect | — |
-| 9 | the pass against studio-hub | `_tmp/2026-10-24-hubs-pass/pass.mjs` |
+| 9 | the pass against studio-hub | `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/033-hub/hubs-pass/pass.mjs` |
 
 ## 0. Prerequisites
 
@@ -126,7 +126,7 @@ The page is kol-shell's `StudioCreate`, passed as `create={{ shell: false, bar: 
 ## 9. Verification
 
 1. In kol-ds-ui: `pnpm hubs` (studio-hub on 5190) — the reference.
-2. In the repo: its dev server on the network, and this repo's pass against it — copy `_tmp/2026-10-24-hubs-pass/pass.mjs`, add the repo as a target (`port`, `mode: 'path' | 'hash'`, `files`, `parts`, `labsPath`) and its allowlist with a `file:line` per ruled difference from step 0, then `node pass.mjs <repo>`.
+2. In the repo: its dev server on the network, and this repo's pass against it — copy `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/033-hub/hubs-pass/pass.mjs`, add the repo as a target (`port`, `mode: 'path' | 'hash'`, `files`, `parts`, `labsPath`) and its allowlist with a `file:line` per ruled difference from step 0, then `node pass.mjs <repo>`.
 3. Green means every row — the class tree with every datum stripped, the card and row boxes, the one-line date · size, the two corner boxes, the file rail's right edge, the settings rail's tabs, controls, toggle and reset, the walkthrough's button, the rail's one rule, the helper law, the phone — or an allowed, cited difference. Read the pairs in `shots/` beside `ref-*.png` before reporting.
 4. `pnpm validate:render <app>` clean in kol-ds-ui's terms, or the repo's own render gate.
 5. The receipt: close the DS's ticket on the registry version and the pass's numbers.

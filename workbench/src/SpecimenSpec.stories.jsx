@@ -5,7 +5,7 @@ export const Default = () => (
     <SpecimenSpec
       label="Heading 01"
       meta={[
-        ['Family', 'Right Grotesk'],
+        ['Family', 'Special Gothic'],
         ['Weight', '700'],
         ['Size', '48px'],
         ['Line height', '52px'],
@@ -23,7 +23,7 @@ export const NoLabel = () => (
   <div className="w-[900px]">
     <SpecimenSpec
       meta={[
-        ['Family', 'Right Grotesk'],
+        ['Family', 'Special Gothic'],
         ['Weight', '400'],
         ['Size', '16px'],
       ]}

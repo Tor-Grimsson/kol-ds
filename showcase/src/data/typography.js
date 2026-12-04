@@ -37,10 +37,10 @@ const familyCols = [
 ]
 
 const familyRows = [
-  { token: '--kol-font-family-sans',         role: 'Sans body',                       cut: 'Right Grotesk (base)' },
-  { token: '--kol-font-family-sans-tight',   role: 'Sans display (01–04)',            cut: 'Right Grotesk Tight' },
-  { token: '--kol-font-family-sans-narrow',  role: 'Sans top headings (H1–H2, prose)', cut: 'Right Grotesk Narrow' },
-  { token: '--kol-font-family-sans-compact', role: 'Sans mid (H2–H6, prose lede)',    cut: 'Right Grotesk Compact' },
+  { token: '--kol-font-family-sans',         role: 'Sans body',                       cut: 'Inter' },
+  { token: '--kol-font-family-sans-tight',   role: 'Sans display (01–04)',            cut: 'TG Rot Tight' },
+  { token: '--kol-font-family-sans-narrow',  role: 'Sans top headings (H1–H2, prose)', cut: 'TG Rot Narrow' },
+  { token: '--kol-font-family-sans-compact', role: 'Sans mid (H2–H6, prose lede)',    cut: 'TG Rot Compact' },
   { token: '--kol-font-family-mono',         role: 'Mono everything',                 cut: 'JetBrains Mono' },
 ]
 
@@ -48,7 +48,7 @@ const familyRows = [
  * Sans atomic — display / heading / body
  * ============================================================================ */
 
-/* `cut` names the Right Grotesk cut alone — every row is sans, saying so
+/* `cut` names the TG Rot cut alone — every row is sans, saying so
  * per-row was noise (2026-08-12 spec-table fix). Size/weight/LH/LS render
  * live off the class (LiveClassValue probe) — no literals. */
 const sansDisplayRows = [
@@ -76,7 +76,7 @@ const sansBodyRows = [
  * Prose elements
  * ============================================================================ */
 
-/* `cut` — Narrow/Compact/Base name the Right Grotesk cut, Mono is JetBrains;
+/* `cut` — Narrow/Compact name the TG Rot cut, Base is Inter, Mono is JetBrains;
  * the "sans-" prefix was per-row noise (2026-08-12 spec-table fix). */
 const proseRows = [
   { role: 'Display',     class: '.kol-prose-display',        cut: 'Narrow',  weight: 500 },
@@ -141,18 +141,20 @@ const floatRows = [
 ]
 
 /* ============================================================================
- * Cuts loaded (Right Grotesk family)
+ * Cuts loaded (TG Rot, Special Gothic, Inter, JetBrains Mono, TG Malromur)
  * ============================================================================ */
 
 const cutsRows = [
-  { family: 'Right Grotesk',         weights: '300 / 500 / 500i / 700 / 700i', use: 'Body, prose container' },
-  { family: 'Right Grotesk Compact', weights: '100i / 400 / 400i / 500 / 700', use: 'Mid headings, prose lede' },
-  { family: 'Right Grotesk Tall',    weights: '400 / 500 / 700 / 900',         use: 'Expressive (Type Lab)' },
-  { family: 'Right Grotesk Wide',    weights: '400 / 500 / 700 / 900',         use: 'Expressive (Type Lab)' },
-  { family: 'Right Grotesk Narrow',  weights: '500 / 700',                     use: 'Display, H1' },
-  { family: 'Right Grotesk Spatial', weights: '300 / 400 / 500 / 700 / 900',   use: 'Expressive (Type Lab)' },
-  { family: 'Right Grotesk Tight',   weights: '400 / 700',                     use: 'Expressive (Type Lab)' },
-  { family: 'Right Grotesk Text',    weights: '400 / 500',                     use: 'Optical-grade body (reserved)' },
+  { family: 'Inter',                  weights: '100 to 900, italic',          use: 'Body, prose container' },
+  { family: 'TG Rot',                 weights: '100 to 900, width 64 to 172', use: 'The display face, every width' },
+  { family: 'TG Rot Compact',         weights: '100 to 900, width 112.6',     use: 'Mid headings, prose lede' },
+  { family: 'TG Rot Narrow',          weights: '100 to 500 and 700 to 900, width 87.4', use: 'Display, H1' },
+  { family: 'TG Rot Tight',           weights: '672 to 900, width 64',        use: 'Display 01 to 04' },
+  { family: 'Special Gothic',         weights: '400 to 700, width 75 to 125', use: 'The library sans set' },
+  { family: 'Special Gothic Narrow',  weights: '400 to 700, width 75',        use: 'The special-gothic font mode: display, H1' },
+  { family: 'Special Gothic Compact', weights: '400 to 700, width 81.7',      use: 'The special-gothic font mode: mid headings, prose lede' },
+  { family: 'Special Gothic Tight',   weights: '400, width 75',               use: 'The special-gothic font mode: display 01 to 04' },
+  { family: 'TG Malromur',            weights: '300 to 900, italic',          use: 'The malromur font mode: every sans token' },
   { family: 'JetBrains Mono',        weights: '400 / 500 / 500i / 600',        use: 'Mono — body, helpers, prose code' },
 ]
 
@@ -194,10 +196,9 @@ export const TYPOGRAPHY_SECTIONS = [
       "Three sans cuts and one mono. Edit a family token to swap any cut " +
       "without touching consumers.",
     reasoning:
-      "Right Grotesk ships many cuts (Tall, Wide, Spatial, Tight, Text-grade, etc.) " +
-      "but daily-use anchors on three: base for body, Narrow for top-of-scale, " +
-      "Compact for mid. Other cuts remain available via direct CSS for " +
-      "expressive one-offs (Type Lab, hero compositions) but aren't tier-canonical. " +
+      "TG Rot is one variable face, weight 100 to 900 and width 64 to 172; " +
+      "the daily surface anchors on Inter for body and three TG Rot widths: " +
+      "Narrow for top-of-scale, Compact for mid, Tight for display. " +
       "Mono is single-cut by design — JetBrains Mono is the entire mono surface.",
     tables: [
       { caption: 'Family tokens', columns: familyCols, rows: familyRows },
@@ -326,15 +327,15 @@ export const TYPOGRAPHY_SECTIONS = [
     label: '15 — type · cuts loaded',
     title: 'Cuts loaded',
     intro:
-      "Font families currently @font-face declared. Right Grotesk variants " +
-      "live in kol-typography.css; JetBrains Mono lives in kol-typography-mono.css.",
+      "Font families currently @font-face declared. TG Rot, Special Gothic and Inter " +
+      "live in kol-typography.css; JetBrains Mono lives in kol-typography-mono.css; " +
+      "TG Malromur lives in kol-typography-modes.css. A face loads only when a page " +
+      "uses it: the Special Gothic cuts and TG Malromur only under their data-font mode.",
     reasoning:
       "Tier-canonical cuts (sans base, sans-narrow, sans-compact, mono) drive " +
-      "the daily atomic + prose surface. Other Right Grotesk variants " +
-      "(Tall, Wide, Spatial, Tight, Text-grade) load alongside but are reserved " +
-      "for expressive use (Type Lab compositions, hero variants, one-off " +
-      "branding moments). Loading them all up-front is cheap (woff2, font-display: " +
-      "swap, browsers fetch lazily); the cost is at use-time decision, not load-time.",
+      "the daily atomic + prose surface. Narrow, Compact and Tight are the one " +
+      "TG Rot file pinned to a width, so every cut costs one download " +
+      "(ttf, font-display: swap).",
     tables: [
       { caption: 'Cuts loaded', columns: 'cuts', rows: cutsRows },
     ],

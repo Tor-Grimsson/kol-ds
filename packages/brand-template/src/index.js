@@ -32,7 +32,7 @@ export { emitBrandColorCss } from './emit-css.js'
 export { GUIDE_SECTIONS, GUIDE_TEMPLATE } from './guide.js'
 
 /* The deltas this dummy client declares. Everything else — the 7 hue ramps,
- * cream, the fixed grey, the Right Grotesk + JetBrains Mono type — is inherited
+ * cream, the fixed grey, the TG Rot + Inter + JetBrains Mono type — is inherited
  * from the house baseline. */
 export const brand = defineBrand(withHouseDefaults({
   meta: {

@@ -2,9 +2,9 @@
 /**
  * figma-tokens.mjs — the KOL Figma library's input (plan-2026-10-31-figma-library W1).
  *
- * Reads kol-theme in a headless browser and writes _tmp/figma/tokens.json:
+ * Reads kol-theme in a headless browser and writes _local/tmp/450-figma-tokens/tokens.json:
  * every USED `--kol-*` token's computed value in light and dark, and every used
- * type class's computed text style. Unused ones go to _tmp/figma/unused.md.
+ * type class's computed text style. Unused ones go to _local/tmp/450-figma-tokens/unused.md.
  *
  * Used = read by packages/<pkg>/src or kol-theme's component / role / utility CSS,
  * plus whatever a used alias points at. Values flow code → Figma, never back.
@@ -16,7 +16,7 @@ import { chromium } from 'playwright'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const THEME = join(REPO, 'packages/theme')
-const OUT = join(REPO, '_tmp/figma')
+const OUT = join(REPO, '_local/tmp/450-figma-tokens')
 
 const TOKEN_FILES = ['kol-base-tokens.css', 'kol-color.css', 'kol-opacity.css', 'kol-opaque.css', 'kol-typography.css', 'kol-typography-mono.css', 'kol-design-tokens.css']
 const TYPE_FILES = ['kol-type-mono-classes.css', 'kol-typography.css', 'kol-type-roles.css']

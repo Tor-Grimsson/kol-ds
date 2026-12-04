@@ -3,13 +3,15 @@ title: Type classes
 type: reference
 status: active
 created: 2026-07-31
-updated: 2026-11-22
+updated: 2026-12-03
 description: The two families, and when to use which
 aliases:
   - type-classes
 sources:
   - packages/theme/kol-type-mono-classes.css
+  - packages/theme/kol-type-sans-gothic-classes.css
   - packages/theme/kol-typography.css
+  - packages/theme/kol-typography-modes.css
 tags:
   - domain/typography
   - domain/tokens
@@ -95,12 +97,24 @@ JetBrains Mono ships as **two** `@font-face` rules — roman and italic, each `f
 
 | Class | Size (desktop base) | LH | Family / weight |
 |---|---|---|---|
-| `kol-sans-display-01/02/03/04` | 56 / 44 / 36 / 32px | 100% | sans-tight 500 |
+| `kol-sans-display-01/02/03/04` | 48 / 44 / 36 / 32px | 100% | sans-tight 500 |
 | `kol-sans-heading-01/02` | 48 / 40px | 110/110% | sans-narrow 500 |
 | `kol-sans-heading-03/04/05` | 32 / 24 / 20px | 120/120/125% | sans-compact 500 |
 | `kol-sans-body-01/02/03` | 16 / 14 / 12px | 160/160/150% | sans 400 |
 
-(`heading-06` token exists; class deferred until a consumer needs it. Sizes step up at the responsive breakpoints — see `kol-typography.css`.)
+(`heading-06` token exists; class deferred until a consumer needs it. Sizes step up at the responsive breakpoints — see `kol-typography.css`. `display-01` reads `--kol-text-display-01` (56, from 768 80, from 1280 96); kol-theme 0.250.0 had stepped it down the ramp for Special Gothic, and the TG Rot default put it back.)
+
+**The families (plan-2026-12-03-font-modes-tg-rot-default W1, unpublished):** `sans`, `float` and `sans-neutral` are Inter; `sans-narrow`, `sans-compact` and `sans-tight` are TG Rot (`/fonts/tg-typefaces/TGRotVF.ttf`, width 64 to 172, weight 100 to 900), each the one variable file pinned to the width measured to set as wide as the Right Grotesk cut it replaces (87.4%, 112.6%, 64%); the Tight face starts at weight 672, so a class's 500 draws with Right Grotesk Tight Medium's stem, and the Narrow face lifts a 600 to 700 ([[15-type-ramp|type ramp § TG Rot]]); `sans-gothic` is Special Gothic, the whole font at its default width; `mono` is JetBrains Mono. From kol-theme 0.250.0 to this change the three slot tokens named Special Gothic. Right Grotesk, the display face until then, is on the retirement ledger with an opt-in alias file, `kol-typography-right-grotesk.css`, until 2027-01-02 ([[../../operations/01-release/04-retirements|retirements]]).
+
+**The font modes (plan-2026-12-03-font-modes-tg-rot-default W2, `kol-typography-modes.css`, unpublished):** `data-font` on the root, beside `data-theme` and `data-accent`, swaps the family tokens to another column of the Figma library's `kol-typography` collection, row for row: `special-gothic` (the slot on Special Gothic pinned at 75, 81.7 and 75, Tight drawn at weight 400), `inter`, `jetbrains-mono` and `malromur` (every `sans*` token that one font). No attribute is TG Rot. `mono` and `float` do not change, and no class changes. The columns, the faces, tracking and what each mode was measured to do are in [[15-type-ramp|type ramp § Font modes]].
+
+### The library's sans set — Special Gothic on the ramp (2026-12-03, `kol-type-sans-gothic-classes.css`)
+
+One class per text style of the Figma library's `sans` set: `sans/D1` is `.kol-sans-d1`, through `d6`, `h1` to `h6`,
+`t1` to `t12`, `u1` to `u12` and `l1` to `l12` (48). Each reads `--kol-font-family-sans-gothic` and its step's
+`--kol-ramp-size-*` and `--kol-ramp-line-height-*`, at weight 400 and width 100%; no tracking, no case. The library's
+Medium weight mode is a weight utility on the same class. The styles, one row each:
+[[15-type-ramp|type ramp § The Special Gothic test]].
 
 ### Float roles — Inter + mono, fixed sizes (float-everything W0.6, 2026-11-04, `kol-type-float-classes.css`)
 
@@ -164,7 +178,7 @@ The folio look's fifteen voices and its reading text, carried value for value fr
 
 ### Display — one face, since theme 0.59.0
 
-The display ramp is **Right Grotesk Tight, weight 500, no tracking**, 01 → 04 (DisplayTightRamp, user ruling 2026-08-27: *"the lg is correct, MORE correct than the numbered ramp … make 01 and 02 tight 500, replace the lg and retire lg … so we only have one system"*). Before 0.59.0 the ramp was Narrow and the Tight cut lived in a second, size-named system lobbied from the website's elder type. Case is a role — `uppercase` at the call site, `headlineCase="upper"` on `SectionText` — not a transform on the class.
+The display ramp is **TG Rot Tight (width 64, drawn at weight 672 for the class's 500; Right Grotesk Tight until kol-theme 0.250.0, Special Gothic Tight until the TG Rot default), weight 500, no tracking**, 01 → 04 (DisplayTightRamp, user ruling 2026-08-27: *"the lg is correct, MORE correct than the numbered ramp … make 01 and 02 tight 500, replace the lg and retire lg … so we only have one system"*). Before 0.59.0 the ramp was Narrow and the Tight cut lived in a second, size-named system lobbied from the website's elder type. Case is a role — `uppercase` at the call site, `headlineCase="upper"` on `SectionText` — not a transform on the class.
 
 **Retired — the elder display voice.** Four aliases, each on the retirement clock ([[../../operations/01-release/04-retirements|retirements]]); they keep the uppercase their contract baked in, the swap adds `uppercase`:
 

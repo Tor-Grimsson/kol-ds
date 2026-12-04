@@ -37,7 +37,7 @@ One object is now the single source; the CSS skeleton is a **projection** of it,
 - **Grey ramp** — the fixed 10-stop neutral `#FCFBFB … #131316`, copied verbatim across every client. Emits as `--grey-NN`.
 - **Seven hue ramps** — `yellow · red · blue · orange · teal · green · purple` (5 stops each; anchors vary). `green` + `purple` are **new house hues** — hexes provisional, confirm before a client ships on them.
 - **Cream** — the project-flavored utility neutral.
-- **Type** — Right Grotesk (PP) cuts + JetBrains Mono, the type of every manifest client.
+- **Type** — TG Rot + Inter + JetBrains Mono, the type of every manifest client (Right Grotesk until 2026-12-03).
 - **Identity** — the default binding is the Kolkrabbi identity (primary `yellow-300`, on-primary `blue-400`, …).
 
 ```js
@@ -77,7 +77,7 @@ writeFileSync('src/brand/kol-brand-color.css', emitBrandColorCss(brand))
 1. **Copy** `src/index.js` into the client repo as a local package (`packages/brand-data/` — never public npm).
 2. **Fill `meta`** — name, founder, url, socials.
 3. **Bind `identity`** — pick which ramp stop is primary/secondary + the ink pairs. Override any `ramps` that differ from the house palette; add client-specific hues by new `id`.
-4. **Type** — inherit Right Grotesk + JetBrains Mono, or override `type.families`.
+4. **Type** — inherit TG Rot + Inter + JetBrains Mono, or override `type.families`.
 5. **Presence** — seed from the scrape adapter (below); add `press` / `timeline` by hand (judgment work).
 6. **Emit** `kol-brand-color.css` from the manifest; import it after the DS theme.
 
@@ -107,7 +107,7 @@ Per-holdout notes from the scan:
 |--------|-------|------|
 | **voyager** | closest to the standard | straight manifest authoring + emit/diff |
 | **canalix** (pair) | ad-hoc | consolidate the two repos onto one shared manifest package |
-| **aftra** | furthest — the lone type outlier (not Right Grotesk / JetBrains) | override `type.families`; do NOT inherit the house type pair |
+| **aftra** | furthest — the lone type outlier (not the house type) | override `type.families`; do NOT inherit the house type pair |
 
 The four conforming clients also normalize: their `--brand-{hue}-*` primitives migrate to `--kol-color-{hue}-*` on the emit/diff pass. `acyr` already has a consolidated `packages/brand-data/` — re-shape its exports to the manifest schema.
 

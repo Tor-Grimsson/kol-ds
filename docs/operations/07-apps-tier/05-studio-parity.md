@@ -20,9 +20,9 @@ related:
 
 # Studio parity
 
-`apps/studio-hub` is the reference for the Studio's shape. A hub on the Studio — FXR, Mirror, Monitor (each in its own repo since 2026-11-29: the copies here, `apps/mixer-hub` and `apps/rack-hub`, left for `_tmp/2026-11-29-editor-leaves/`), and the siblings after their bump — matches it **page for page, measured against it**, or names the sibling's `file:line` that rules the difference.
+`apps/studio-hub` is the reference for the Studio's shape. A hub on the Studio — FXR, Mirror, Monitor (each in its own repo since 2026-11-29: the copies here, `apps/mixer-hub` and `apps/rack-hub`, left for `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/020-editor/editor-leaves/`), and the siblings after their bump — matches it **page for page, measured against it**, or names the sibling's `file:line` that rules the difference.
 
-**The pass diffs the hub against the reference directly** (`_tmp/2026-10-24-hubs-pass/pass.mjs`, 2026-10-24 — the fifth hub plan in two days; user: *"why wouldnt you just CHECK THE REFERENCE?"*). The old pass asserted one row per point he had already named, so anything he had not yet complained about passed by construction. This one opens studio-hub and the hub side by side, runs the same steps on both, and compares:
+**The pass diffs the hub against the reference directly** (`kol-ds-ui-retired-001-122-2026-12-03.zip/retired/033-hub/hubs-pass/pass.mjs`, 2026-10-24 — the fifth hub plan in two days; user: *"why wouldnt you just CHECK THE REFERENCE?"*). The old pass asserted one row per point he had already named, so anything he had not yet complained about passed by construction. This one opens studio-hub and the hub side by side, runs the same steps on both, and compares:
 
 | What | How | Fails when |
 |---|---|---|

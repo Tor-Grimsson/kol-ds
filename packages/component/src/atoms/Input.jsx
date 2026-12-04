@@ -39,6 +39,14 @@ import { glyphSize } from '../hooks/glyphLadders.js'
  *                                It is `useFieldCommit` (W2, adopted for every field): a changed value
  *                                commits on Enter or leaving, Escape restores and leaves, ArrowUp and
  *                                ArrowDown step a number by 1 (Shift 10) and commit.
+ *   variant="bare"             — no chrome (InputIconGapAndBareVariant, kol-fxr 2026-12-03): the value alone (its
+ *                                slots and `unit` beside it), no ground, padding, height, radius or focus line; it
+ *                                sizes to its text (`minChars` characters at least, 6 unset) and takes the row's type
+ *                                and ink; its `unit` is in the value's type and ink, not the meta ink. For a rename in
+ *                                place, where the host row shows the editing state. `minChars` (InputBareNarrowAndUnit,
+ *                                kol-fxr 2026-12-03: the timeline's one-digit time cells) lowers or drops the floor. `unitQuiet` (InputBareUnitQuiet,
+ *                                kol-fxr 2026-12-03): the unit in the affixes' muted ink (`--kol-input-affix-color`, unset
+ *                                fg-meta, kolbox oq-64), 2 after the value, still in the value's type
  *   variant="ghost"            — legacy alias, resolves to outline
  *   variant="property"         — the Figma property field (PropertyField,
  *                                2026-08-12): filled chrome, dim `affordance`
@@ -157,6 +165,8 @@ export default function Input({
   slotRight,
   affordance,
   unit,
+  minChars = 6,
+  unitQuiet = false,
   iconLeft,
   iconSize = null,
   placeholder,
@@ -183,9 +193,10 @@ export default function Input({
   // ghost folds into outline (2026-07-08 chrome law): one secondary treatment.
   // property rides the filled chrome — it is a behaviour variant, not new paint.
   const isProperty = variant === 'property'
-  const resolvedVariant = variant === 'ghost' ? 'outline' : isProperty ? 'filled' : THEME_WORDS.includes(variant) ? undefined : variant
+  const isBare = variant === 'bare'
+  const resolvedVariant = variant === 'ghost' ? 'outline' : isProperty ? 'filled' : THEME_WORDS.includes(variant) || isBare ? undefined : variant
 
-  const shellCls = [
+  const shellCls = isBare ? `inline-flex min-w-0 items-center cursor-text ${className}`.trim() : [
     'kol-control',
     'kol-input',
     /* no variant → no modifier: the shell inherits a wrapper's tone, else filled (2026-09-03) */
@@ -236,7 +247,7 @@ export default function Input({
    * not zoom into it. */
   const heightCls = `${size === 'xs' ? 'h-3' : size === 'sm' ? 'h-4' : size === 'md' ? 'h-[18px]' : 'h-[22px]'} pointer-coarse:not-[.kol-hw-panel_*]:h-[22px]`
 
-  const inputCls = [
+  const inputCls = isBare ? `p-0 bg-transparent border-none outline-none field-sizing-content ${inputClassName}`.trim() : [
     'kol-input-value min-w-0 bg-transparent border-none outline-none text-auto',
     heightCls,
     hug ? 'field-sizing-content' : !fixedChars && !isProperty && 'flex-1',
@@ -286,14 +297,14 @@ export default function Input({
         spellCheck={false}
         size={fixedChars ? chars : undefined}
         className={inputCls}
-        style={isProperty ? { width: `calc(${propertyLen}ch + 2px)` } : undefined}
+        style={isProperty ? { width: `calc(${propertyLen}ch + 2px)` } : isBare ? { minWidth: `${minChars}ch` } : undefined}
         {...inputProps}
         /* the commit pair LAST, so nothing spread above it can shadow onBlur / onKeyDown */
         {...(commitProps || {})}
         onMouseDown={(e) => { inputProps.onMouseDown?.(e); selectOnFirstPress(e) }}
       />
       {unit !== undefined && (
-        <span aria-hidden="true" className="text-meta shrink-0">{unit}</span>
+        <span aria-hidden="true" className={`${!isBare ? 'text-meta ' : unitQuiet ? 'ml-0.5 text-[var(--kol-input-affix-color,var(--kol-fg-meta))] ' : ''}shrink-0`}>{unit}</span>
       )}
       {suffix !== undefined && (
         <span aria-hidden="true" className="kol-input-suffix shrink-0">{suffix}</span>

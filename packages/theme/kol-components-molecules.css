@@ -279,6 +279,22 @@
   background-color: var(--kol-menu-bg, var(--kol-oq-08));
   color: var(--kol-oq-64);
 }
+/* MenuHead (Menu's `head`, kol-fxr's Home rail menu, 2026-12-03): the head sticks to the panel's top on the menu's own
+   fill, so the search and the rows pass under it; the label the row's type in the row's ink */
+.kol-menu-head {
+  top: calc(var(--kol-menu-pad, var(--kol-spacing-1)) * -1);
+  margin: calc(var(--kol-menu-pad, var(--kol-spacing-1)) * -1) calc(var(--kol-menu-pad, var(--kol-spacing-1)) * -1) 0;
+  padding: var(--kol-menu-pad, var(--kol-spacing-1)) var(--kol-menu-pad, var(--kol-spacing-1)) 0;
+  background-color: var(--kol-menu-bg, var(--kol-tone-panel-bg, var(--kol-oq-08)));
+}
+.kol-menu-head-label {
+  color: var(--kol-menu-row-ink, var(--kol-fg-88));
+  font-family: var(--kol-menu-row-font, var(--kol-font-family-mono));
+  font-size: var(--kol-menu-row-size, var(--kol-ramp-size-u6));
+  line-height: var(--kol-menu-row-lh, var(--kol-ramp-line-height-u6));
+  letter-spacing: var(--kol-menu-row-ls, 0.06em);
+  font-weight: var(--kol-menu-row-weight, 500);
+}
 
 /* Popover — default chrome for floating-ui-positioned panels.
  * Used by molecules/Popover.jsx PopoverPanel. */
@@ -696,6 +712,11 @@
   transition: opacity 0.15s ease;
 }
 .kol-tag-dismiss:hover { opacity: 1; }
+/* a real button since TagDismissNamedAndReachable (kol-fxr 2026-12-03): no button chrome, Tab reaches it, its focus line
+   `--kol-tag-dismiss-focus` (unset the focus ring; kolbox the accent) */
+.kol-tag-dismiss { background: transparent; border: 0; padding: 0; color: inherit; font: inherit; }
+.kol-tag-dismiss:focus-visible { opacity: 1; outline: 1px solid var(--kol-tag-dismiss-focus, var(--kol-focus-ring)); outline-offset: 1px; }
+[data-theme-variant="kolbox"] { --kol-tag-dismiss-focus: var(--kol-accent-primary); }
 
 /* The per-color tag palette was DELETED 2026-08-01 with the `color` prop.
  * A chip's look is its variant now (kol-tag--primary|secondary|inverse), the
@@ -1731,6 +1752,23 @@ img.kol-quicklook-media--fill { width: var(--kol-ql-max-w); height: auto; max-he
 .kol-pdf-document-rail button[aria-current] { background: var(--kol-oq-16); }
 .kol-pdf-document-rail .kol-pdf-page { width: 100%; height: auto; display: block; }
 
+/* MediaTile `variant="pick"` (MediaTilePickVariant, kol-fxr 2026-12-03): a tile pressed once to pick. Column, 4 in, 4 apart,
+   radius 4; hover the field (`--kol-ui-field`, oq-08 where a theme sets none); picked the accent tint, the caption the
+   accent; the caption the UI text in the ink; the accent's 1px focus line */
+.kol-media-tile-pick { background-color: transparent; }
+.kol-media-tile-pick:not(.is-selected):not(:disabled):hover { background-color: var(--kol-ui-field, var(--kol-oq-08)); }
+.kol-media-tile-pick.is-selected { background-color: var(--kol-accent-tint); }
+.kol-media-tile-pick:focus-visible { outline: 1px solid var(--kol-accent-primary); outline-offset: -1px; }
+.kol-media-tile-pick:disabled { opacity: var(--kol-opacity-disabled); cursor: default; }
+.kol-media-tile-pick-name { color: var(--kol-surface-on-primary); font-family: var(--kol-font-family-sans); font-size: var(--kol-ui-text); line-height: var(--kol-ui-text-lh); letter-spacing: var(--kol-ui-text-ls); }
+.kol-media-tile-pick.is-selected .kol-media-tile-pick-name { color: var(--kol-accent-primary); }
+
+/* SliderStops (SliderStopsGradient, kol-fxr 2026-12-03): a stop ringed 2 in white then 1 in the line, the accent when
+   selected; the focus line the accent's ring */
+.kol-slider-stops-thumb { box-shadow: 0 0 0 2px var(--kol-color-ab-white), 0 0 0 3px var(--kol-slider-stops-line, color-mix(in srgb, var(--kol-color-ab-black) 32%, transparent)); }
+.kol-slider-stops-thumb[data-selected],
+.kol-slider-stops-thumb:focus-visible { box-shadow: 0 0 0 2px var(--kol-color-ab-white), 0 0 0 3px var(--kol-accent-primary); }
+
 /* MEDIA TILE — the grid's item, Finder's icon view (user 2026-09-23). Preview over name, no card.
  * Selected: a rounded opaque wash behind the preview and the name on an inverse pill. The type is
  * the tile's own rule (§5 — a component's type never rides a utility class on the element). */
@@ -2107,7 +2145,7 @@ img.kol-quicklook-media--fill { width: var(--kol-ql-max-w); height: auto; max-he
  * so a consumer never restates them (brand hand-wrote the fill and GUESSED
  * the ink for its two icon buttons — that fork is what widening the set ends).
  *
- * THE SET: well `fg-inverse-96` (user ruling 2026-08-28, swapped from
+ * THE SET: well the inverse ladder's 96 (user ruling 2026-08-28, swapped from
  * `fg-ab-24` — measured on the dark theme, where the inverse tier is the
  * one that DARKENS: on the #121215 page inverse-96 lands ~14.2 against
  * absolute-24's 13.7, half a level apart. Unlike absolute it follows the
@@ -2126,8 +2164,8 @@ img.kol-quicklook-media--fill { width: var(--kol-ql-max-w); height: auto; max-he
  * property, and drew a different color from its own trigger. Reverted.
  * The collision is a PAGE/token question and belongs there.
  *
- * THE SUNKEN TONE IS `surface-tertiary`, NOT `oq-inverse-96` (measured on
- * kol-fxr's /settings, 2026-08-30). The whole set read `--kol-oq-inverse-96`,
+ * THE SUNKEN TONE IS `surface-tertiary`, NOT the inverse 96 grey (measured on
+ * kol-fxr's /settings, 2026-08-30). The whole set read the inverse 96 grey token,
  * which is `color-mix(#0e0e11 96%, #fcfbf8)` — four percent of near-WHITE mixed
  * in. On the dark theme that lands at luminance **23.7 against an 18.2 page**:
  * a tone named "sunken" was rendering RAISED, and every control wearing it
@@ -2289,11 +2327,13 @@ img.kol-quicklook-media--fill { width: var(--kol-ql-max-w); height: auto; max-he
   --kol-tone-image: none;
   --kol-tone-fg: var(--kol-surface-primary);
   --kol-tone-border: transparent;
-  --kol-tone-hover-bg: var(--kol-oq-inverse-40);
+  /* the inverted tone flips by itself (the ink as its fill, always opposite the page), so it stays on the inverse
+     surface, the backup (W1.2, 2026-12-03): the same mixes the retired inverse ladder held, read from the surface */
+  --kol-tone-hover-bg: color-mix(in srgb, var(--kol-surface-on-inverse) 40%, var(--kol-surface-inverse));
   --kol-tone-hover-image: none;
   --kol-tone-hover-fg: var(--kol-surface-primary);
   --kol-tone-hover-border: transparent;
-  --kol-tone-active-bg: var(--kol-oq-inverse-48);
+  --kol-tone-active-bg: color-mix(in srgb, var(--kol-surface-on-inverse) 48%, var(--kol-surface-inverse));
   --kol-tone-active-image: none;
   --kol-tone-pressed-bg: var(--kol-surface-on-primary);
   --kol-tone-pressed-image: none;
@@ -2449,6 +2489,11 @@ img.kol-quicklook-media--fill { width: var(--kol-ql-max-w); height: auto; max-he
 /* every menu trigger rests at strong ink (fg-80), not the tab's meta (fg-48) — it is a control you use, not a tab you
  * are not on (user 2026-10-31: *"and default bring opacity up on all of them"*) */
 .kol-btn.kol-btn-tab.kol-menu-trigger { --kol-tone-fg: var(--kol-fg-strong); }
+/* MenuTrigger `leading` and `chevron` (2026-12-03): the node 'lead-pl' in, 'lead-gap' to the label, the chevron's box
+   'chevron-pr' from the right; unset, the Button's own padding and gap */
+.kol-btn.kol-menu-trigger--lead { padding-left: var(--kol-menu-trigger-lead-pl, var(--kol-btn-px, 12px)); }
+.kol-btn.kol-menu-trigger--chevron { padding-right: var(--kol-menu-trigger-chevron-pr, var(--kol-btn-px, 12px)); }
+.kol-menu-trigger-body { gap: var(--kol-menu-trigger-lead-gap, var(--kol-btn-gap, 8px)); }
 :where(.kol-btn-tab-filled) {
   --kol-tone-bg: var(--kol-oq-04);
   --kol-tone-image: none;
@@ -2874,6 +2919,19 @@ article[role="button"]:focus-visible {
 .kol-swatch-stack--compact .kol-swatch-stack-swap:hover { color: var(--kol-surface-on-primary); }
 .kol-swatch-stack--compact .kol-swatch-stack-none { background-color: var(--kol-surface-on-primary); background-image: linear-gradient(135deg, transparent 42%, var(--ui-error) 42%, var(--ui-error) 58%, transparent 58%); }
 [data-theme-variant="kolbox"] .kol-swatch-stack--compact { --kol-swatch-stack-line: var(--kol-ui-line); }
+/* SwatchStack `square` (SwatchStackLabelsAndSquareChips, kol-fxr 2026-12-03, Figma's colour window): 20 square chips, the
+   fill a solid square, the stroke a 4px ring of its colour (its centre open), a paint with no colour a checker; each chip,
+   and the none marker, ringed by the theme's line as compact's; swap and none as compact's */
+.kol-swatch-stack--square .kol-swatch-stack-chip { box-shadow: 0 0 0 1px var(--kol-swatch-stack-line, var(--kol-fg-32)); }
+.kol-swatch-stack--square .kol-swatch-stack-chip--fill { background: var(--kol-swatch-paint); }
+.kol-swatch-stack--square .kol-swatch-stack-chip--stroke { background: var(--kol-surface-primary); box-shadow: inset 0 0 0 4px var(--kol-swatch-paint), 0 0 0 1px var(--kol-swatch-stack-line, var(--kol-fg-32)); }
+.kol-swatch-stack--square .kol-swatch-stack-chip.is-none { background: repeating-conic-gradient(var(--kol-oq-16) 0 25%, var(--kol-surface-primary) 0 50%) 0 0 / 8px 8px; }
+.kol-swatch-stack--square .kol-swatch-stack-none { box-shadow: 0 0 0 1px var(--kol-surface-primary), 0 0 0 2px var(--kol-swatch-stack-line, var(--kol-fg-32)); background-color: var(--kol-surface-on-primary); background-image: linear-gradient(135deg, transparent 42%, var(--ui-error) 42%, var(--ui-error) 58%, transparent 58%); }
+.kol-swatch-stack--square .kol-swatch-stack-chip:focus-visible,
+.kol-swatch-stack--square .kol-swatch-stack-swap:focus-visible { outline-color: var(--kol-accent-primary); }
+.kol-swatch-stack--square .kol-swatch-stack-swap { color: var(--kol-oq-64); }
+.kol-swatch-stack--square .kol-swatch-stack-swap:hover { color: var(--kol-surface-on-primary); }
+[data-theme-variant="kolbox"] .kol-swatch-stack--square { --kol-swatch-stack-line: var(--kol-ui-line); }
 
 /* batch 3 (W31.2, 2026-11-18): kolbox's Tabs, SplitButton and IconGroup looks, carried class for class (its Slider is the theme's since W2 run 2). */
 
@@ -2908,6 +2966,17 @@ article[role="button"]:focus-visible {
    the active wash in the ink; the close slot the control height. The unsaved dot is the ink. The look is
    `--kol-doctabs-*` (unset: the secondary surface, no line, no wash); kolbox the panel ground, the field line and wash
    (light: the mode track's pair, the canvas strip and the ground tab, as the grounds sit too close) */
+/* TabsRow `orientation="vertical"` (TabsRowVerticalWithNote, kol-fxr 2026-12-03): the label the UI text in the ink, the note
+   11 / 15 in oq-64; lit the field (`--kol-ui-field`, oq-08 where a theme sets none) with the accent bar, the rest the
+   hover wash; the accent's focus line */
+.kol-tabs-vertical-tab { color: var(--kol-surface-on-primary); }
+.kol-tabs-vertical-tab:not(.is-active):hover { background-color: var(--kol-oq-04); }
+.kol-tabs-vertical-tab.is-active { background-color: var(--kol-ui-field, var(--kol-oq-08)); }
+.kol-tabs-vertical-tab:focus-visible { outline-color: var(--kol-accent-primary); }
+.kol-tabs-vertical-bar { background-color: var(--kol-accent-primary); }
+.kol-tabs-vertical-label { font-family: var(--kol-font-family-sans); font-size: var(--kol-ui-text); line-height: var(--kol-ui-text-lh); letter-spacing: var(--kol-ui-text-ls); font-weight: var(--kol-ui-label-weight, 500); }
+.kol-tabs-vertical-note { font-family: var(--kol-font-family-sans); font-size: var(--kol-ui-text); line-height: 15px; letter-spacing: var(--kol-ui-text-ls); color: var(--kol-oq-64); }
+
 .kol-tabs-document { background-color: var(--kol-doctabs-bg, var(--kol-surface-secondary)); }
 .kol-tabs-document::after { background-color: var(--kol-doctabs-line); }
 .kol-tabs-document .kol-tabs-document-tab { font-size: var(--kol-doctabs-size, 11px); line-height: var(--kol-doctabs-lh, 16px); letter-spacing: var(--kol-doctabs-ls, 0.005em); font-weight: var(--kol-doctabs-weight, 500); color: var(--kol-oq-64); }
@@ -2948,8 +3017,29 @@ article[role="button"]:focus-visible {
 .kol-btn-split--icon .kol-btn-split-menu:hover,
 .kol-btn-split--icon .kol-btn-split-menu.is-open { background-color: var(--kol-btn-split-fill); }
 .kol-btn-split--icon.is-pressed .kol-btn-split-main { background-color: var(--kol-accent-primary); color: var(--kol-accent-on-primary); }
+/* `filled` (ButtonControlSize32 amendment, kol-fxr 2026-12-03): the split's fill at rest on both halves, the hovered half
+   (and the open ⌄) the strong fill; unset oq-08 and oq-16, kolbox the field and the strong field */
+.kol-btn-split--icon.is-filled:not(.is-pressed) .kol-btn-split-main,
+.kol-btn-split--icon.is-filled .kol-btn-split-menu { background-color: var(--kol-btn-split-fill, var(--kol-oq-08)); }
+.kol-btn-split--icon.is-filled:not(.is-pressed) .kol-btn-split-main:enabled:hover,
+.kol-btn-split--icon.is-filled .kol-btn-split-menu:hover,
+.kol-btn-split--icon.is-filled .kol-btn-split-menu.is-open { background-color: var(--kol-btn-split-fill-strong, var(--kol-oq-16)); }
 .kol-rail-header-title--sm .kol-btn-split--narrow .kol-btn { font-size: inherit; line-height: inherit; letter-spacing: inherit; font-weight: inherit; min-width: 0; }
-[data-theme-variant="kolbox"] .kol-btn-split--narrow { --kol-btn-split-fill: var(--kol-ui-field); }
+/* ButtonSplit iconOnly `variant="action"` (fxr's SplitButton, Figma's Present; his ruling 2026-12-03: both hovers ship): outer
+   corners `--kol-btn-split-radius` (5), square where the halves meet; a hover on either half fills BOTH with the split's
+   fill (filled: both one step stronger); open, the ⌄ wears the accent tint in the accent and the main half is unfilled
+   (filled: its rest fill) */
+.kol-btn-split--action .kol-btn-split-main { border-radius: var(--kol-btn-split-radius, var(--kol-radius-5)) 0 0 var(--kol-btn-split-radius, var(--kol-radius-5)); }
+.kol-btn-split--action .kol-btn-split-menu { border-radius: 0 var(--kol-btn-split-radius, var(--kol-radius-5)) var(--kol-btn-split-radius, var(--kol-radius-5)) 0; }
+.kol-btn-split--action:not(.is-open):not(.is-pressed):hover .kol-btn-split-main,
+.kol-btn-split--action:not(.is-open):hover .kol-btn-split-menu { background-color: var(--kol-btn-split-fill); }
+.kol-btn-split--action.is-filled:not(.is-open):not(.is-pressed):hover .kol-btn-split-main,
+.kol-btn-split--action.is-filled:not(.is-open):hover .kol-btn-split-menu { background-color: var(--kol-btn-split-fill-strong, var(--kol-oq-16)); }
+.kol-btn-split--action.is-open:not(.is-pressed) .kol-btn-split-main:enabled { background-color: transparent; }
+.kol-btn-split--action.is-open.is-filled:not(.is-pressed) .kol-btn-split-main:enabled { background-color: var(--kol-btn-split-fill, var(--kol-oq-08)); }
+.kol-btn-split--action.kol-btn-split--icon .kol-btn-split-menu.is-open,
+.kol-btn-split--action.is-filled .kol-btn-split-menu.is-open { background-color: var(--kol-accent-tint); color: var(--kol-accent-primary); }
+[data-theme-variant="kolbox"] .kol-btn-split--narrow { --kol-btn-split-fill: var(--kol-ui-field); --kol-btn-split-fill-strong: var(--kol-ui-field-strong); }
 
 /* ButtonGroup joined icons (kolbox's IconGroup, `variant="icons"` since W3 run 2): the control height, radius 4 on the
    outer corners; the cells' unpressed fill the group's fill; sunken (Figma's grid / list toggle, 2026-11-23), the track the
@@ -2990,6 +3080,9 @@ article[role="button"]:focus-visible {
    groups the kolbox line, 4 above and below; the check in the leading column at 12; the shortcut plain text in oq-64; a
    tag on the field; the flyout's chevron oq-64 unless lit; a child menu 4 off the panel, level with its top */
 [data-theme-variant="kolbox"] {
+  --kol-menu-trigger-lead-pl: 4px;
+  --kol-menu-trigger-lead-gap: 9px;
+  --kol-menu-trigger-chevron-pr: 10px;
   --kol-menu-bg: var(--kol-surface-primary);
   --kol-menu-r: var(--kol-radius-12);
   --kol-menu-pad: 8px;
@@ -3096,7 +3189,66 @@ article[role="button"]:focus-visible {
 /* important: the Avatar's own ground is a utility (`bg-surface-secondary`), a later layer; kolbox's was `bg-field!` too */
 .kol-account-chip > .kol-avatar { background-color: var(--kol-account-chip-fill) !important; }
 .kol-account-chip .kol-account-chip-caret { color: var(--kol-oq-64); }
-[data-theme-variant="kolbox"] .kol-account-chip { --kol-account-chip-fill: var(--kol-ui-field); }
+/* the chip's geometry a theme may set (AccountMenuShowsName amendment, kol-fxr 2026-12-03); unset the 20 picture and the
+   bare 12 chevron 4 after it, as before. The caret's box: its size, its fill, a ring in the ground as a border, a margin
+   that sets it over the picture's edge */
+.kol-account-chip { padding-right: var(--kol-account-chip-pr, 0px); }
+.kol-account-chip .kol-avatar { width: var(--kol-account-chip-avatar, 20px) !important; height: var(--kol-account-chip-avatar, 20px) !important; }
+.kol-account-chip .kol-account-chip-caret {
+  width: var(--kol-account-chip-caret-box, auto);
+  height: var(--kol-account-chip-caret-box, auto);
+  margin: var(--kol-account-chip-caret-my, 0px) 0 var(--kol-account-chip-caret-my, 0px) var(--kol-account-chip-caret-ml, 0px);
+  border: var(--kol-account-chip-caret-ring, 0px) solid var(--kol-account-chip-caret-ring-color, transparent);
+  background-color: var(--kol-account-chip-caret-bg, transparent);
+}
+.kol-account-chip:hover .kol-account-chip-caret { background-color: var(--kol-account-chip-caret-hover-bg, var(--kol-account-chip-caret-bg, transparent)); }
+
+/* OptionRow's type (OptionRowKolboxSelectedAndDescription, 2026-12-03): its own rule, the mono 12 (14 at md and lg) it
+   always drew unless the theme sets `--kol-option-row-font` / `-size` / `-lh` / `-ls` / `-weight` */
+.kol-option-row-type { font-family: var(--kol-option-row-font, var(--kol-font-family-mono)); font-size: var(--kol-option-row-size, var(--kol-ramp-size-l6)); line-height: var(--kol-option-row-lh, var(--kol-ramp-line-height-l6)); letter-spacing: var(--kol-option-row-ls, normal); font-weight: var(--kol-option-row-weight, 400); }
+.kol-option-row-type--14 { font-size: var(--kol-option-row-size, var(--kol-ramp-size-l5)); line-height: var(--kol-option-row-lh, var(--kol-ramp-line-height-l5)); }
+/* the row's own focus line, 1px inside (OptionRowLeadingReachable, kol-fxr 2026-12-03): `--kol-option-row-focus` its colour
+   (kolbox the accent), else the focus ring */
+.kol-option-row:focus-visible { outline: 1px solid var(--kol-option-row-focus, var(--kol-focus-ring, currentColor)); outline-offset: -1px; }
+/* kolbox: xs 24, 8 in, the UI text, the ink, muted oq-64, the field on hover and active, selected the accent tint and ink */
+[data-theme-variant="kolbox"] {
+  --kol-option-row-h-xs: var(--kol-ctl);
+  --kol-option-row-px: 8px;
+  --kol-option-row-font: var(--kol-font-family-sans);
+  --kol-option-row-size: var(--kol-ui-text);
+  --kol-option-row-lh: var(--kol-ui-text-lh);
+  --kol-option-row-ls: var(--kol-ui-text-ls);
+  --kol-option-row-weight: var(--kol-ui-row-weight, 400);
+  --kol-option-row-ink: var(--kol-surface-on-primary);
+  --kol-option-row-muted: var(--kol-oq-64);
+  --kol-option-row-hover-bg: var(--kol-ui-field);
+  --kol-option-row-active-bg: var(--kol-ui-field);
+  --kol-option-row-selected-bg: var(--kol-accent-tint);
+  --kol-option-row-selected-fg: var(--kol-accent-primary);
+  --kol-option-row-focus: var(--kol-accent-primary);
+}
+/* AccountMenu `showName` (2026-12-03): the name the UI text in the ink, regular weight */
+.kol-account-name {
+  color: var(--kol-surface-on-primary);
+  font-family: var(--kol-font-family-sans);
+  font-size: var(--kol-ui-text, var(--kol-ramp-size-u6));
+  line-height: var(--kol-ui-text-lh, var(--kol-ramp-line-height-u6));
+  letter-spacing: var(--kol-ui-text-ls, normal);
+  font-weight: 400;
+}
+[data-theme-variant="kolbox"] .kol-account-chip {
+  --kol-account-chip-fill: var(--kol-ui-field);
+  /* Figma's chip, 51 by 24: 24 + 4 (gap) - 7 + 28 + 2 */
+  --kol-account-chip-avatar: 24px;
+  --kol-account-chip-pr: 2px;
+  --kol-account-chip-caret-box: 28px;
+  --kol-account-chip-caret-my: -2px;
+  --kol-account-chip-caret-ml: -7px;
+  --kol-account-chip-caret-ring: 2px;
+  --kol-account-chip-caret-ring-color: var(--kol-surface-primary);
+  --kol-account-chip-caret-bg: var(--kol-ui-field);
+  --kol-account-chip-caret-hover-bg: var(--kol-ui-field-strong);
+}
 
 /* batch 5 (W31.2, 2026-11-18): kolbox's rail rows and headers, the fill row, the file card and the title row, carried
    class for class. Only what kolbox's own classes set. */

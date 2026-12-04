@@ -320,7 +320,14 @@
 .kol-btn-icon.kol-btn-xs { width: var(--kol-btn-h, var(--kol-ctl-xs)); height: var(--kol-btn-h, var(--kol-ctl-xs)); padding: 0; }
 .kol-btn-icon.kol-btn-sm { width: var(--kol-btn-h, var(--kol-ctl-sm)); height: var(--kol-btn-h, var(--kol-ctl-sm)); padding: 0; }
 .kol-btn-icon.kol-btn-md { width: var(--kol-btn-h, var(--kol-ctl-md)); height: var(--kol-btn-h, var(--kol-ctl-md)); padding: 0; }
-.kol-btn-icon.kol-btn-lg { width: var(--kol-btn-h, var(--kol-ctl-lg)); height: var(--kol-btn-h, var(--kol-ctl-lg)); padding: 0; }
+.kol-btn-icon.kol-btn-lg { width: var(--kol-btn-h-lg, var(--kol-btn-h, var(--kol-ctl-lg))); height: var(--kol-btn-h-lg, var(--kol-btn-h, var(--kol-ctl-lg))); padding: 0; }
+/* THE lg RUNG A THEME MAY SET APART (ButtonControlSize32, kol-fxr 2026-12-03): `--kol-btn-h-lg` the lg height, labelled and
+ * the icon-only square, `--kol-btn-layer-lg` its hover layer; unset, lg reads `--kol-btn-h` as every rung (kolbox: 32) */
+.kol-btn.kol-btn-lg { height: var(--kol-btn-h-lg, var(--kol-btn-h, auto)); }
+/* `narrow` (ButtonIconOnlyOutlineKolbox follow-up, kol-fxr 2026-12-03): a labelled button 8 in at the sides, any rung; a
+   theme may set `--kol-btn-px-narrow` */
+.kol-btn.kol-btn-narrow:not(.kol-btn-icon) { padding-left: var(--kol-btn-px-narrow, 8px); padding-right: var(--kol-btn-px-narrow, 8px); }
+.kol-btn-icon.kol-btn-lg::before { width: var(--kol-btn-layer-lg, var(--kol-btn-layer, 100%)); height: var(--kol-btn-layer-lg, var(--kol-btn-layer, 100%)); }
 /* THE HOVER LAYER (1.4, kolbox's for everyone): an icon-only button's hover and pressed fill may be its own layer,
  * centred on the glyph at `--kol-btn-layer` (unset: the box), so a caller's 16 box keeps its size in the layout and still
  * lights 24. The default theme paints the box itself and leaves the layer clear. */
@@ -1376,6 +1383,12 @@ a.kol-icon-frame {
 .kol-icon-frame-sm { width: var(--kol-ctl-sm); height: var(--kol-ctl-sm); }
 .kol-icon-frame-md { width: var(--kol-ctl-md); height: var(--kol-ctl-md); }
 .kol-icon-frame-lg { width: var(--kol-ctl-lg); height: var(--kol-ctl-lg); }
+/* `3xs`, the mark rung (IconFramePaletteColorAnd16, kol-fxr 2026-12-03: Figma's file-kind tile, measured 16 square at
+   radius 2, the glyph 12); off the control ladder, a mark beside a label, never a control */
+.kol-icon-frame-3xs { width: 16px; height: 16px; border-radius: var(--kol-radius-2); }
+/* `color`: a palette fill (`--kol-palette-<key>`) and the ink that reads on it (`--kol-palette-<key>-ink`, else
+   `--kol-palette-ink`), set on the frame as `--kol-icon-frame-fill` / `-ink` (kol-color.css); no ring */
+.kol-icon-frame.kol-icon-frame--color { background-color: var(--kol-icon-frame-fill); color: var(--kol-icon-frame-ink); border-color: transparent; }
 
 /* `.kol-icon-frame-{primary,secondary,accent,outline,ghost,nav,grey,danger}` — tone aliases, see TONE */
 .kol-icon-frame-plate {
@@ -1411,15 +1424,19 @@ a.kol-icon-frame {
   border: 0;
   background: transparent;
   border-radius: var(--kol-radius-4);
-  color: var(--kol-oq-32);
+  color: var(--kol-icon-toggle-off, var(--kol-oq-32));
   cursor: pointer;
 }
-.kol-icon-toggle[aria-pressed="false"]:not(:disabled):hover { color: var(--kol-oq-64); }
+.kol-icon-toggle[aria-pressed="false"]:not(:disabled):hover { color: var(--kol-icon-toggle-off-hover, var(--kol-oq-64)); }
 .kol-icon-toggle[aria-pressed="true"] { color: var(--kol-oq-96); }
 .kol-icon-toggle-danger[aria-pressed="true"] { color: var(--ui-error); }
+/* `tone="accent"` (2026-12-03): the ON ink the accent (kol-fxr's eye and lock) */
+.kol-icon-toggle-accent[aria-pressed="true"] { color: var(--kol-accent-primary); }
 .kol-icon-toggle:disabled { color: var(--kol-oq-12); cursor: default; }
-.kol-icon-toggle:focus-visible { outline: 2px solid var(--kol-focus-ring); outline-offset: 2px; }
+.kol-icon-toggle:focus-visible { outline: var(--kol-icon-toggle-focus-w, 2px) solid var(--kol-icon-toggle-focus-color, var(--kol-focus-ring)); outline-offset: var(--kol-icon-toggle-focus-offset, 2px); }
 .kol-icon-toggle:focus:not(:focus-visible) { outline: none; }
+/* 2xs: 20, the layer row's toggle in its 24 row; no height token owns 20 (09-sizes), so it is a literal, as Avatar xs */
+.kol-icon-toggle-2xs { width: 20px; height: 20px; }
 .kol-icon-toggle-xs { width: var(--kol-ctl-xs); height: var(--kol-ctl-xs); }
 .kol-icon-toggle-sm { width: var(--kol-ctl-sm); height: var(--kol-ctl-sm); }
 .kol-icon-toggle-md { width: var(--kol-ctl-md); height: var(--kol-ctl-md); }
@@ -1428,7 +1445,7 @@ a.kol-icon-frame {
  * kol-r2b2 2026-08-27): a round `IconFrame secondary lg radius="full"`, hidden
  * at rest, shown on hover of the tile (`.kol-media-tile`) or on focus, over
  * full-bleed artwork. Declared AFTER the variants so it wins in-layer — the
- * consumer no longer restates bg-fg-inverse-64 / border-fg-96 beside the
+ * consumer no longer restates the inverse ladder's 64 fill / border-fg-96 beside the
  * variant. Absolute colors: it sits on artwork, not on the theme. NO
  * backdrop-filter — it flips the tile onto a composited layer on hover and the
  * artwork's saturation jumps (Chrome). */
@@ -1677,7 +1694,7 @@ a.kol-icon-frame {
 /* THE INVERTED FLOAT LADDER (FloatActionStatesAndMotion, kol-website 2026-11-04 — user: *"so default is dark - hover is grey -
  * active is grey and modal is white? that makes no sense?"*). rest the solid ink · hover the SAME fill at
  * `--kol-float-hover-opacity` · pressed the same fill at `--kol-float-press-scale` · open (pressed) the same fill. The
- * inverted tone's grey rungs (oq-inverse-40 · -48, control-chrome's "label stays light, no ink swap") stay the square
+ * inverted tone's grey rungs (the inverse 40 and 48 greys, control-chrome's "label stays light, no ink swap") stay the square
  * Button's; on a float the label still never swaps — only the fill stops greying. `.kol-float-action` is FloatActionMenu's
  * round trigger, which keeps its 40 circle and, as `variant="float"` (`is-float`), adds the float shadow. */
 .kol-btn.kol-btn-float.kol-tone-inverted,
@@ -1890,7 +1907,40 @@ a.kol-icon-frame {
 .kol-btn.kol-tone-outline { --kol-btn-tone-bg: var(--kol-btn-outline-bg); --kol-btn-tone-fg: var(--kol-btn-outline-fg); --kol-btn-tone-border: var(--kol-btn-outline-border); --kol-btn-tone-hover-bg: var(--kol-btn-outline-hover-bg); --kol-btn-tone-hover-fg: var(--kol-btn-outline-hover-fg); --kol-btn-tone-hover-border: var(--kol-btn-outline-hover-border); --kol-btn-tone-hover-filter: var(--kol-btn-outline-hover-filter); --kol-btn-tone-border-w: var(--kol-btn-outline-border-w); }
 .kol-btn.kol-tone-inverted { --kol-btn-tone-bg: var(--kol-btn-inverted-bg); --kol-btn-tone-fg: var(--kol-btn-inverted-fg); --kol-btn-tone-border: var(--kol-btn-inverted-border); --kol-btn-tone-hover-bg: var(--kol-btn-inverted-hover-bg); --kol-btn-tone-hover-fg: var(--kol-btn-inverted-hover-fg); --kol-btn-tone-hover-border: var(--kol-btn-inverted-hover-border); --kol-btn-tone-hover-filter: var(--kol-btn-inverted-hover-filter); --kol-btn-tone-border-w: var(--kol-btn-inverted-border-w); --kol-btn-tone-active-bg: var(--kol-btn-tone-hover-bg); }
 .kol-btn.kol-tone-ghost { --kol-btn-tone-bg: var(--kol-btn-ghost-bg); --kol-btn-tone-fg: var(--kol-btn-ghost-fg); --kol-btn-tone-border: var(--kol-btn-ghost-border); --kol-btn-tone-hover-bg: var(--kol-btn-ghost-hover-bg); --kol-btn-tone-hover-fg: var(--kol-btn-ghost-hover-fg); --kol-btn-tone-hover-border: var(--kol-btn-ghost-hover-border); --kol-btn-tone-hover-filter: var(--kol-btn-ghost-hover-filter); --kol-btn-tone-border-w: var(--kol-btn-ghost-border-w); }
-.kol-btn.kol-btn-icon { --kol-btn-tone-bg: var(--kol-btn-icon-bg); --kol-btn-tone-fg: var(--kol-btn-icon-fg); --kol-btn-tone-border: var(--kol-btn-icon-bg); --kol-btn-tone-hover-bg: var(--kol-btn-icon-bg); --kol-btn-tone-hover-fg: var(--kol-btn-icon-hover-fg); --kol-btn-tone-hover-border: var(--kol-btn-icon-bg); --kol-btn-tone-hover-filter: var(--kol-btn-icon-hover-filter); --kol-btn-tone-border-w: var(--kol-btn-icon-border-w); --kol-btn-tone-active-bg: var(--kol-btn-icon-bg); --kol-btn-tone-pressed-bg: var(--kol-btn-icon-bg); }
+/* An icon-only button with an explicit ground keeps it (ButtonControlSize32 amendment, kol-fxr 2026-12-03: the accent mark
+   drew a grey glyph on nothing under kolbox). The one-set fold's ruling stands for the unset and ghost icon buttons: they
+   read no tone, the bare icon look; `variant="accent"` (and the `primary` / `secondary` aliases) and `tone` primary,
+   secondary and inverted paint their ground, with no hover layer over it. `:where` keeps the rule's weight. The outline
+   tone keeps its 1px line too (ButtonIconOnlyOutlineKolbox, kol-fxr 2026-12-03: Figma's file browser, a 32 square at lg). */
+.kol-btn.kol-btn-icon:is(.kol-btn-accent, .kol-btn-primary, .kol-btn-secondary, .kol-btn-outline, .kol-tone-primary, .kol-tone-secondary, .kol-tone-inverted, .kol-tone-outline) { --kol-btn-layer-hover-bg: transparent; --kol-btn-layer-pressed-bg: transparent; }
+.kol-btn.kol-btn-icon:not(:where(.kol-btn-accent, .kol-btn-primary, .kol-btn-secondary, .kol-btn-outline, .kol-tone-primary, .kol-tone-secondary, .kol-tone-inverted, .kol-tone-outline)) { --kol-btn-tone-bg: var(--kol-btn-icon-bg); --kol-btn-tone-fg: var(--kol-btn-icon-fg); --kol-btn-tone-border: var(--kol-btn-icon-bg); --kol-btn-tone-hover-bg: var(--kol-btn-icon-bg); --kol-btn-tone-hover-fg: var(--kol-btn-icon-hover-fg); --kol-btn-tone-hover-border: var(--kol-btn-icon-bg); --kol-btn-tone-hover-filter: var(--kol-btn-icon-hover-filter); --kol-btn-tone-border-w: var(--kol-btn-icon-border-w); --kol-btn-tone-active-bg: var(--kol-btn-icon-bg); --kol-btn-tone-pressed-bg: var(--kol-btn-icon-bg); }
+
+/* Button `variant="field"` (ButtonFieldVariant, kol-fxr 2026-12-03): a button that looks like a field and opens a popover.
+   Left-aligned, fills its cell, the field's ground (`--kol-btn-field-bg`, unset the secondary surface; hover
+   `--kol-btn-field-hover-bg`, unset oq-08) in the ink, the border transparent (its width the theme's, so the rung's height holds); padding `--kol-btn-field-pl` / `-pr` (unset the rung's
+   own); lit (`pressed` or `aria-expanded`) the ground with a 1px accent line inside; the focus line inside; `muted` the
+   label in oq-64. */
+.kol-btn.kol-btn-field {
+  --kol-btn-tone-bg: var(--kol-btn-field-bg, var(--kol-surface-secondary));
+  --kol-btn-tone-fg: var(--kol-surface-on-primary);
+  --kol-btn-tone-border: transparent;
+  --kol-btn-tone-hover-bg: var(--kol-btn-field-hover-bg, var(--kol-oq-08));
+  --kol-btn-tone-hover-fg: var(--kol-surface-on-primary);
+  --kol-btn-tone-hover-border: transparent;
+  --kol-btn-tone-active-bg: var(--kol-btn-field-hover-bg, var(--kol-oq-08));
+  --kol-btn-tone-pressed-bg: var(--kol-btn-field-bg, var(--kol-surface-secondary));
+  --kol-btn-pressed-fg: var(--kol-surface-on-primary);
+  --kol-btn-focus-offset: -1px;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  justify-content: flex-start;
+  text-align: left;
+  padding-left: var(--kol-btn-field-pl, var(--kol-btn-px, 12px));
+  padding-right: var(--kol-btn-field-pr, var(--kol-btn-px, 12px));
+}
+.kol-btn.kol-btn-field:is(.kol-btn-pressed, [aria-expanded="true"]) { outline: 1px solid var(--kol-accent-primary); outline-offset: -1px; }
+.kol-btn.kol-btn-field.kol-btn-muted { --kol-btn-tone-fg: var(--kol-oq-64); --kol-btn-tone-hover-fg: var(--kol-oq-64); --kol-btn-pressed-fg: var(--kol-oq-64); }
 
 /* kolbox: one size, 24 high (`--kol-ctl`), 12 in, radius 4, the UI text 11 / 16 at the label weight, a 16 glyph on
    a 1px unscaled line, the accent's 1px focus line 1 out, 40 % disabled. Its grounds: unset and `secondary` the field
@@ -1978,6 +2028,24 @@ a.kol-icon-frame {
   --kol-btn-layer: var(--kol-ctl);
   --kol-btn-layer-hover-bg: var(--kol-ui-field);
   --kol-btn-layer-pressed-bg: var(--kol-ui-field);
+  /* lg the 32 rung (ButtonControlSize32, kol-fxr 2026-12-03, his answer "32 becomes a control size"): labelled 32 tall,
+     icon-only a 32 square with a 20 glyph and the layer the whole box; xs, sm and md stay 24 */
+  --kol-btn-h-lg: var(--kol-ctl-32);
+  --kol-btn-icon-solo-lg: 20px;
+  --kol-btn-layer-lg: 100%;
+  /* the field button: the field, the strong field on hover, 6 in on the left and 8 on the right */
+  --kol-btn-field-bg: var(--kol-ui-field);
+  --kol-btn-field-hover-bg: var(--kol-ui-field-strong);
+  --kol-btn-field-pl: 6px;
+  --kol-btn-field-pr: 8px;
+  /* IconToggle: off oq-64, the ink on hover, the accent's 1px focus line 1 out (no ground, by IconToggle's law) */
+  --kol-icon-toggle-off: var(--kol-oq-64);
+  --kol-icon-toggle-off-hover: var(--kol-surface-on-primary);
+  --kol-icon-toggle-focus-w: 1px;
+  --kol-icon-toggle-focus-color: var(--kol-accent-primary);
+  --kol-icon-toggle-focus-offset: 1px;
+  /* ButtonGrip: the grip muted in oq-64 */
+  --kol-button-grip-ink: var(--kol-oq-64);
 }
 
 /* Input: one field, its look the theme's (plan-2026-11-29-one-set-fold W2; kolbox's own `.kol-input--kolbox` and
@@ -2016,7 +2084,7 @@ a.kol-icon-frame {
 .kol-input .kol-input-suffix { padding-left: calc(4px * var(--kol-input-slot-scale, 1)); }
 
 /* kolbox: sm (and xs) the 24 field (`--kol-ctl`), 8 in, 4 between, the value JetBrains Mono 12 / 16, the one
-   edge inside the box focused; md the rail's search, 32, 4 in beside a glyph (8 without), 8 between, the value the UI
+   edge inside the box focused; md the rail's search, 32, 8 in, 8 between (10 after a glyph), the value the UI
    text 11 / 16 in the sans; lg the search modal's field, 44, 12 in and between, the value 16 / 22 / 500, no ring. All
    radius 4, the field fill, no border, a block-level box; the slots spaced by the gap alone, the lead 16 wide, the lead
    and suffix mono 12 / 16 in oq-64, the glyph oq-64 on a 1px unscaled line (16 / 18 / 20), the placeholder oq-64, 40 %
@@ -2050,7 +2118,9 @@ a.kol-icon-frame {
   --kol-input-font: var(--kol-font-family-sans); --kol-input-size: var(--kol-ui-text); --kol-input-lh: var(--kol-ui-text-lh); --kol-input-ls: var(--kol-ui-text-ls);
   --kol-input-placeholder: var(--kol-oq-64);
 }
-[data-theme-variant="kolbox"] .kol-input.kol-control-md:has(> .kol-input-icon) { --kol-input-px: 4px; }
+/* md with a glyph: 8 in, 10 from the glyph's box to the text (InputIconGapAndBareVariant, kol-fxr 2026-12-03, his answer
+   "the icon gap is Input's default, not a prop"); was 4 in and 8 */
+[data-theme-variant="kolbox"] .kol-input.kol-control-md:has(> .kol-input-icon) { --kol-input-gap: 10px; }
 [data-theme-variant="kolbox"] .kol-input.kol-control-lg {
   --kol-input-h: 44px; --kol-input-px: 12px; --kol-input-gap: 12px; --kol-input-focus-w: 0px; --kol-input-icon: 20px;
   --kol-input-font: var(--kol-font-family-sans); --kol-input-size: 16px; --kol-input-lh: 22px; --kol-input-weight: 500;

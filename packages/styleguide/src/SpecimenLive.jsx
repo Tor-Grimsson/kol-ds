@@ -14,8 +14,8 @@ import { useLayoutEffect, useRef, useState } from 'react'
  *
  * Ported from the kol portfolio-kit's `TypeSpecimen` page and generalised for
  * the design system — the kit's hardcoded row list is now the consumer-injected
- * `specs` prop, and the PP-Right-Grotesk / JetBrains-Mono weight-name maps are
- * overridable props (defaulted to the kit's fonts). Casing is untouched: class
+ * `specs` prop, and the weight-name maps are overridable props (defaulted to
+ * the standard names for the proportional faces and JetBrains Mono's). Casing is untouched: class
  * names and samples render verbatim.
  *
  * WHY IT EXISTS: `SpecimenSpec` is a STATIC data sheet — the consumer types the
@@ -32,17 +32,18 @@ import { useLayoutEffect, useRef, useState } from 'react'
  * @param {string} [props.sampleClassName] Extra class(es) on every sample element
  *   (default `text-emphasis` for a legible default color; pass '' to opt out).
  * @param {Object<number,string>} [props.sansWeightNames] weight→name for
- *   proportional faces (default PP Right Grotesk ramp).
+ *   proportional faces (default the standard names, 100 Thin to 900 Black).
  * @param {Object<number,string>} [props.monoWeightNames] weight→name for mono
  *   faces (default JetBrains Mono ramp).
  * @param {{mono:string, sans:string}} [props.typefaceNames] Friendly typeface
- *   labels chosen by the mono/proportional split (default RG / JetBrains).
+ *   labels chosen by the mono/proportional split (default JetBrains Mono, and for
+ *   the sans the rendered family's own name, its pinned-width suffix dropped).
  * @param {string} [props.className] Class(es) on the root <div>.
  */
 
-const DEFAULT_SANS_WEIGHTS = { 100: 'Fine', 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'Dark', 700: 'Bold', 900: 'Black' }
+const DEFAULT_SANS_WEIGHTS = { 100: 'Thin', 200: 'ExtraLight', 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold', 900: 'Black' }
 const DEFAULT_MONO_WEIGHTS = { 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold' }
-const DEFAULT_TYPEFACE_NAMES = { mono: 'JetBrains Mono', sans: 'Right Grotesk' }
+const DEFAULT_TYPEFACE_NAMES = { mono: 'JetBrains Mono' }
 
 /**
  * Read a computed-style object into a printable metric record. Exported so
@@ -55,8 +56,8 @@ export function readMeta(cs, {
 } = {}) {
   const fam = cs.fontFamily.split(',')[0].replace(/["']/g, '').trim()
   const mono = /mono/i.test(fam)
-  const typeface = mono ? typefaceNames.mono : typefaceNames.sans
-  const width = /Narrow/.test(fam) ? 'Narrow' : /Compact/.test(fam) ? 'Compact' : mono ? 'Monospace' : 'Regular'
+  const typeface = mono ? typefaceNames.mono : (typefaceNames.sans ?? fam.replace(/ (Narrow|Compact|Tight)$/, ''))
+  const width = /Narrow/.test(fam) ? 'Narrow' : /Compact/.test(fam) ? 'Compact' : /Tight/.test(fam) ? 'Tight' : mono ? 'Monospace' : 'Regular'
   const w = parseInt(cs.fontWeight, 10)
   const wname = (mono ? monoWeightNames : sansWeightNames)[w]
   const size = parseFloat(cs.fontSize)

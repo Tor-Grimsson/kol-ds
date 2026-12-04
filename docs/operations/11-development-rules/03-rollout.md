@@ -50,7 +50,7 @@ Read 2026-11-20.
 1. **Reduce `apps/*`.** Which apps go is his call. They move to `_tmp/`; nothing is deleted. Acceptance: the count of folders in `apps/` and the list of what moved.
 2. **ESLint in.** One config at the root. The first rules answer corrections already made: empty actions, "Not wired" marks, imports across packages. Acceptance: 0 errors on the repo, and a planted empty action fails the run with a message that says what to do instead.
 3. **Comments out.** Package by package, against the allowed kinds. A comment that guards a constraint becomes a check first. Acceptance: comment lines per package counted before and after; 0 left outside the allowed kinds; the comment rule itself is an ESLint rule, so a new one fails.
-4. **The crawl, widened and timed.** One crawl over the apps that are left, about once a week. It also takes over the four runs the kolbox plan dropped on 2026-11-20 (Firefox, light mode, touch, phone width): the crawl script updated for the new shell and its partial results are in `_tmp/2026-11-20-w13/`. Acceptance: dead 0 and wrong 0 per app, read from the crawl's own table.
+4. **The crawl, widened and timed.** One crawl over the apps that are left, about once a week. It also takes over the four runs the kolbox plan dropped on 2026-11-20 (Firefox, light mode, touch, phone width): the crawl script updated for the new shell and its partial results are in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/010-w-rounds/w13/`. Acceptance: dead 0 and wrong 0 per app, read from the crawl's own table.
 
 ## Open calls
 

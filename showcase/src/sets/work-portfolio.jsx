@@ -25,9 +25,9 @@ export const meta = {
 }
 export const stage = 'full'
 
-/* Real project imagery from the KOL image library (served at /kol-images),
+/* Real project imagery from the KOL image library (served at /samples/photos),
  * cycled through the gallery tiles. `cover()` keeps its signature; args ignored. */
-const KOL_IMAGES = Array.from({ length: 7 }, (_, i) => `/kol-images/tt-0${i + 1}.jpg`)
+const KOL_IMAGES = Array.from({ length: 7 }, (_, i) => `/samples/photos/tt-0${i + 1}.jpg`)
 let _phi = 0
 function cover() {
   const img = KOL_IMAGES[_phi % KOL_IMAGES.length]

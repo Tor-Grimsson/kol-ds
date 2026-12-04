@@ -81,6 +81,8 @@ export default defineConfig({
   },
   /* the moves log is written by the middleware above, and _tmp/ is scratch — neither should ever wake HMR */
   server: {
-    watch: { ignored: ['**/lobby/archive/_assets/IconTreatment/moves.json', '**/_tmp/**'] },
+    host: true,
+    port: 5170,
+    watch: { ignored: ['**/lobby/archive/_assets/IconTreatment/moves.json', '**/_tmp/**', '**/_local/**'] },
   },
 })

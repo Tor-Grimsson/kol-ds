@@ -223,7 +223,6 @@
   letter-spacing: 0;
   white-space: nowrap;
 }
-
 .shell-sidebar-sticky::-webkit-scrollbar {
   display: none;
 }

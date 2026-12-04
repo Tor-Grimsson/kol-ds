@@ -3,7 +3,7 @@ title: Style-guide system
 type: reference
 status: canonical
 created: 2026-07-31
-updated: 2026-11-14
+updated: 2026-12-03
 verified: 2026-07-10
 description: Brand-guide specimens for color, logo and type
 aliases:
@@ -93,8 +93,8 @@ ledger: `TypeScaleLab`, `typeScale`, `typeScaleCss`, `DEFAULT_TYPE_SCALE`, `deri
 ### Type
 | Component | What it is |
 |-----------|-----------|
-| `BlockType` (was `TypeBlock`, an alias) | typography specimen primitive — family/cut/weight/size/tracking/`case` (explicit prop, default `none` — no auto-casing) |
-| `WEIGHTS` · `CUTS` · `CASES` · `familyFor` | cut/weight/case data (`typographyCuts.js`) |
+| `BlockType` (was `TypeBlock`, an alias) | typography specimen primitive — cut (TG Rot or mono), weight 100 to 900, `width` 64 to 172, size, tracking, `case` (explicit prop, default `none` — no auto-casing); on TG Rot's axes since the TG Rot default (Special Gothic's from 0.30.0) |
+| `WEIGHTS`, `WIDTH`, `CUTS`, `CASES` and `familyFor` | weight, width, cut and case data (`typographyCuts.js`) |
 | `TypeLab` | a brand's **type** — base size × musical ratio, a spec row + live sample per step with its line-height factor, and (2026-10-29) sixteen roles on the steps, each with face (display · heading · text · mono), weight, tracking, case and ink, in the brand's own faces (`TypeScaleLab` before) |
 | `typeLab` · `typeLabCss` · `DEFAULT_TYPE_LAB` · `TYPE_RATIOS` · `TYPE_STEPS` · `TYPE_ROLES` · `TYPE_FACES` · `TYPE_CASES` · `TYPE_INKS` | the type math (`typeLab.js`) — steps and roles from `{ base, ratio, leading, roles }`, and the type as `--type-*` variables plus a `.type-<role>` class each reading the colour lab's ink; `typeScale` · `typeScaleCss` · `DEFAULT_TYPE_SCALE` are the old names |
 

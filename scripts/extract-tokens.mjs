@@ -49,7 +49,7 @@ for (const r of ROOT_DEFS) {
   }
 }
 
-const SKIP_DIRS = new Set(['node_modules', 'dist', '.git', '.vite', 'build', '.next', 'coverage', '_tmp'])
+const SKIP_DIRS = new Set(['node_modules', 'dist', '.git', '.vite', 'build', '.next', 'coverage', '_tmp', '_local'])
 const SCAN_RE = /\.(jsx|tsx|js|ts|css|scss|mdx)$/
 const VAR = /--kol-[a-z0-9]+(?:-[a-z0-9]+)*/g
 const CLS = /\bkol-[a-z0-9]+(?:-[a-z0-9]+)*\b/g

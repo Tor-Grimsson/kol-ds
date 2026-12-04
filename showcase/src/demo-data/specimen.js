@@ -22,6 +22,9 @@ export const SPECIAL_GOTHIC = {
   detail: 'Weights 400 to 700.',
   /* the font sheet lists them heaviest first, as the Figma sheet does */
   weights: W([['Bold', 700], ['Semi Bold', 600], ['Medium', 500], ['Regular', 400]]),
+  /* set by kol-theme's classes, not inline: the family token, and the library's sans set one class per step */
+  className: 'font-[family-name:var(--kol-font-family-sans-gothic)]',
+  stepClass: 'kol-sans-',
 }
 
 export const MONO = {
@@ -29,10 +32,6 @@ export const MONO = {
   role: 'Mono',
   weights: W([['Regular', 400], ['Medium', 500], ['Semi Bold', 600], ['Bold', 700]]),
 }
-
-/* Special Gothic is not in kol-theme: the page that shows it adds the Google Fonts link (consumer-served, as
- * Public Sans is) */
-export const SPECIAL_GOTHIC_CSS = 'https://fonts.googleapis.com/css2?family=Special+Gothic:wght@400..700&display=swap'
 
 /* a step's px value off the live token */
 const px = (name) =>
@@ -80,10 +79,3 @@ export const PARTS_ROWS = [
 
 export const NOTE =
   'Guidelines, not rules: the UI rarely needs text under 11px (the ramp goes to 6 so nothing is ever missing); UI headings usually stay at or under about 32px, twice a 16px body, and the larger steps are for the website and brand.'
-
-/* adds the Special Gothic link once */
-export function loadSpecialGothic() {
-  if (typeof document === 'undefined' || document.querySelector(`link[href="${SPECIAL_GOTHIC_CSS}"]`)) return
-  const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: SPECIAL_GOTHIC_CSS })
-  document.head.appendChild(link)
-}

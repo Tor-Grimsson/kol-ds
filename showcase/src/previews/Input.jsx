@@ -16,6 +16,7 @@ export default function InputPreview({ variant = 'filled', tone = 'default', siz
   const [hex, setHex] = useState('FFCF33')
   const [x, setX] = useState('240')
   const [pct, setPct] = useState('100')
+  const [frame, setFrame] = useState('Frame 1')
   const onChange = (e) => setV(e?.target?.value ?? e)
   return (
     <>
@@ -39,6 +40,13 @@ export default function InputPreview({ variant = 'filled', tone = 'default', siz
         <Input variant="property" size="sm" affordance="X" value={x} onChange={(e) => setX(e.target.value)} />
         <Input variant="property" size="sm" value={pct} onChange={(e) => setPct(e.target.value)} unit="%" />
       </div>
+      {/* a glyph before the value (the search field), and bare: no chrome, the width its text's (a rename in place) */}
+      <Input size={size} iconLeft="search" placeholder="Search" />
+      <Input variant="bare" hug value={frame} onCommit={setFrame} />
+      {/* bare with `minChars={1}`: a one-digit time cell, its unit in the value's type */}
+      <Input variant="bare" minChars={1} value="7" unit="s" onChange={() => {}} />
+      {/* `unitQuiet`: the unit in the affixes' muted ink, 2 after the value (the timeline's time cells) */}
+      <Input variant="bare" minChars={1} value="7" unit="s" unitQuiet onChange={() => {}} />
     </>
   )
 }

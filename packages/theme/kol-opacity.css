@@ -90,43 +90,11 @@
   /* fg-ab-inverse — the CONTRASTING pure pole. Declared in this shared scope
    * as the light-ground value (black over a light well); the dark scopes below
    * override it to white. Its `fg-ab` twin above works the same way. */
-  --kol-fg-ab-inverse-01: color-mix(in srgb, var(--kol-color-ab-black) 1%, transparent);
-  --kol-fg-ab-inverse-02: color-mix(in srgb, var(--kol-color-ab-black) 2%, transparent);
-  --kol-fg-ab-inverse-04: color-mix(in srgb, var(--kol-color-ab-black) 4%, transparent);
-  --kol-fg-ab-inverse-06: color-mix(in srgb, var(--kol-color-ab-black) 6%, transparent);
-  --kol-fg-ab-inverse-08: color-mix(in srgb, var(--kol-color-ab-black) 8%, transparent);
-  --kol-fg-ab-inverse-12: color-mix(in srgb, var(--kol-color-ab-black) 12%, transparent);
-  --kol-fg-ab-inverse-16: color-mix(in srgb, var(--kol-color-ab-black) 16%, transparent);
-  --kol-fg-ab-inverse-24: color-mix(in srgb, var(--kol-color-ab-black) 24%, transparent);
-  --kol-fg-ab-inverse-32: color-mix(in srgb, var(--kol-color-ab-black) 32%, transparent);
-  --kol-fg-ab-inverse-40: color-mix(in srgb, var(--kol-color-ab-black) 40%, transparent);
-  --kol-fg-ab-inverse-48: color-mix(in srgb, var(--kol-color-ab-black) 48%, transparent);
-  --kol-fg-ab-inverse-64: color-mix(in srgb, var(--kol-color-ab-black) 64%, transparent);
-  --kol-fg-ab-inverse-72: color-mix(in srgb, var(--kol-color-ab-black) 72%, transparent);
-  --kol-fg-ab-inverse-80: color-mix(in srgb, var(--kol-color-ab-black) 80%, transparent);
-  --kol-fg-ab-inverse-88: color-mix(in srgb, var(--kol-color-ab-black) 88%, transparent);
-  --kol-fg-ab-inverse-96: color-mix(in srgb, var(--kol-color-ab-black) 96%, transparent);
 
   /* ============================================================================
-   * TOKENS — Inverse tier (foreground on inverse surface)
+   * TOKENS — Inverse tier (foreground on inverse surface) — retired 2026-12-03: these moved to kol-inverse-aliases.css (the 30-day ledger); a part sets its mode instead
    * ============================================================================ */
 
-  --kol-fg-inverse-01: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 1%, transparent);
-  --kol-fg-inverse-02: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 2%, transparent);
-  --kol-fg-inverse-04: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 4%, transparent);
-  --kol-fg-inverse-06: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 6%, transparent);
-  --kol-fg-inverse-08: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 8%, transparent);
-  --kol-fg-inverse-12: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 12%, transparent);
-  --kol-fg-inverse-16: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 16%, transparent);
-  --kol-fg-inverse-24: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 24%, transparent);
-  --kol-fg-inverse-32: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 32%, transparent);
-  --kol-fg-inverse-40: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 40%, transparent);
-  --kol-fg-inverse-48: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 48%, transparent);
-  --kol-fg-inverse-64: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 64%, transparent);
-  --kol-fg-inverse-72: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 72%, transparent);
-  --kol-fg-inverse-80: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 80%, transparent);
-  --kol-fg-inverse-88: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 88%, transparent);
-  --kol-fg-inverse-96: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 96%, transparent);
 
   /* Semantic text roles map directly to fg-* primitives via the .text-* role
    * classes below — no intermediate alias tokens. */
@@ -154,22 +122,6 @@
   --kol-fg-ab-88: color-mix(in srgb, var(--kol-color-ab-black) 88%, transparent);
   --kol-fg-ab-96: color-mix(in srgb, var(--kol-color-ab-black) 96%, transparent);
 
-  --kol-fg-ab-inverse-01: color-mix(in srgb, var(--kol-color-ab-white) 1%, transparent);
-  --kol-fg-ab-inverse-02: color-mix(in srgb, var(--kol-color-ab-white) 2%, transparent);
-  --kol-fg-ab-inverse-04: color-mix(in srgb, var(--kol-color-ab-white) 4%, transparent);
-  --kol-fg-ab-inverse-06: color-mix(in srgb, var(--kol-color-ab-white) 6%, transparent);
-  --kol-fg-ab-inverse-08: color-mix(in srgb, var(--kol-color-ab-white) 8%, transparent);
-  --kol-fg-ab-inverse-12: color-mix(in srgb, var(--kol-color-ab-white) 12%, transparent);
-  --kol-fg-ab-inverse-16: color-mix(in srgb, var(--kol-color-ab-white) 16%, transparent);
-  --kol-fg-ab-inverse-24: color-mix(in srgb, var(--kol-color-ab-white) 24%, transparent);
-  --kol-fg-ab-inverse-32: color-mix(in srgb, var(--kol-color-ab-white) 32%, transparent);
-  --kol-fg-ab-inverse-40: color-mix(in srgb, var(--kol-color-ab-white) 40%, transparent);
-  --kol-fg-ab-inverse-48: color-mix(in srgb, var(--kol-color-ab-white) 48%, transparent);
-  --kol-fg-ab-inverse-64: color-mix(in srgb, var(--kol-color-ab-white) 64%, transparent);
-  --kol-fg-ab-inverse-72: color-mix(in srgb, var(--kol-color-ab-white) 72%, transparent);
-  --kol-fg-ab-inverse-80: color-mix(in srgb, var(--kol-color-ab-white) 80%, transparent);
-  --kol-fg-ab-inverse-88: color-mix(in srgb, var(--kol-color-ab-white) 88%, transparent);
-  --kol-fg-ab-inverse-96: color-mix(in srgb, var(--kol-color-ab-white) 96%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -191,22 +143,6 @@
     --kol-fg-ab-88: color-mix(in srgb, var(--kol-color-ab-black) 88%, transparent);
     --kol-fg-ab-96: color-mix(in srgb, var(--kol-color-ab-black) 96%, transparent);
 
-    --kol-fg-ab-inverse-01: color-mix(in srgb, var(--kol-color-ab-white) 1%, transparent);
-    --kol-fg-ab-inverse-02: color-mix(in srgb, var(--kol-color-ab-white) 2%, transparent);
-    --kol-fg-ab-inverse-04: color-mix(in srgb, var(--kol-color-ab-white) 4%, transparent);
-    --kol-fg-ab-inverse-06: color-mix(in srgb, var(--kol-color-ab-white) 6%, transparent);
-    --kol-fg-ab-inverse-08: color-mix(in srgb, var(--kol-color-ab-white) 8%, transparent);
-    --kol-fg-ab-inverse-12: color-mix(in srgb, var(--kol-color-ab-white) 12%, transparent);
-    --kol-fg-ab-inverse-16: color-mix(in srgb, var(--kol-color-ab-white) 16%, transparent);
-    --kol-fg-ab-inverse-24: color-mix(in srgb, var(--kol-color-ab-white) 24%, transparent);
-    --kol-fg-ab-inverse-32: color-mix(in srgb, var(--kol-color-ab-white) 32%, transparent);
-    --kol-fg-ab-inverse-40: color-mix(in srgb, var(--kol-color-ab-white) 40%, transparent);
-    --kol-fg-ab-inverse-48: color-mix(in srgb, var(--kol-color-ab-white) 48%, transparent);
-    --kol-fg-ab-inverse-64: color-mix(in srgb, var(--kol-color-ab-white) 64%, transparent);
-    --kol-fg-ab-inverse-72: color-mix(in srgb, var(--kol-color-ab-white) 72%, transparent);
-    --kol-fg-ab-inverse-80: color-mix(in srgb, var(--kol-color-ab-white) 80%, transparent);
-    --kol-fg-ab-inverse-88: color-mix(in srgb, var(--kol-color-ab-white) 88%, transparent);
-    --kol-fg-ab-inverse-96: color-mix(in srgb, var(--kol-color-ab-white) 96%, transparent);
   }
 }
 
@@ -247,25 +183,9 @@
 .bg-fg-96 { background-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 96%, transparent); }
 
 /* ==============================================================================
- * CLASSES — Background opacity (inverse tier)
+ * CLASSES — Background opacity (inverse tier) — retired 2026-12-03: these moved to kol-inverse-aliases.css (the 30-day ledger); a part sets its mode instead
  * ============================================================================== */
 
-.bg-fg-inverse-01 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 1%, transparent); }
-.bg-fg-inverse-02 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 2%, transparent); }
-.bg-fg-inverse-04 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 4%, transparent); }
-.bg-fg-inverse-06 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 6%, transparent); }
-.bg-fg-inverse-08 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 8%, transparent); }
-.bg-fg-inverse-12 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 12%, transparent); }
-.bg-fg-inverse-16 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 16%, transparent); }
-.bg-fg-inverse-24 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 24%, transparent); }
-.bg-fg-inverse-32 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 32%, transparent); }
-.bg-fg-inverse-40 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 40%, transparent); }
-.bg-fg-inverse-48 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 48%, transparent); }
-.bg-fg-inverse-64 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 64%, transparent); }
-.bg-fg-inverse-72 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 72%, transparent); }
-.bg-fg-inverse-80 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 80%, transparent); }
-.bg-fg-inverse-88 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 88%, transparent); }
-.bg-fg-inverse-96 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 96%, transparent); }
 
 /* ==============================================================================
  * CLASSES — Background opacity (absolute tier — fixed black, theme-independent)
@@ -310,22 +230,6 @@
 .hover\:bg-fg-88:hover { background-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 88%, transparent); }
 .hover\:bg-fg-96:hover { background-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 96%, transparent); }
 
-.hover\:bg-fg-inverse-01:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 1%, transparent); }
-.hover\:bg-fg-inverse-02:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 2%, transparent); }
-.hover\:bg-fg-inverse-04:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 4%, transparent); }
-.hover\:bg-fg-inverse-06:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 6%, transparent); }
-.hover\:bg-fg-inverse-08:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 8%, transparent); }
-.hover\:bg-fg-inverse-12:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 12%, transparent); }
-.hover\:bg-fg-inverse-16:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 16%, transparent); }
-.hover\:bg-fg-inverse-24:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 24%, transparent); }
-.hover\:bg-fg-inverse-32:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 32%, transparent); }
-.hover\:bg-fg-inverse-40:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 40%, transparent); }
-.hover\:bg-fg-inverse-48:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 48%, transparent); }
-.hover\:bg-fg-inverse-64:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 64%, transparent); }
-.hover\:bg-fg-inverse-72:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 72%, transparent); }
-.hover\:bg-fg-inverse-80:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 80%, transparent); }
-.hover\:bg-fg-inverse-88:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 88%, transparent); }
-.hover\:bg-fg-inverse-96:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 96%, transparent); }
 
 /* ==============================================================================
  * CLASSES — Text opacity (standard + inverse)
@@ -349,22 +253,6 @@
 .text-fg-88 { color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 88%, transparent); }
 .text-fg-96 { color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 96%, transparent); }
 
-.text-fg-inverse-01 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 1%, transparent); }
-.text-fg-inverse-02 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 2%, transparent); }
-.text-fg-inverse-04 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 4%, transparent); }
-.text-fg-inverse-06 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 6%, transparent); }
-.text-fg-inverse-08 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 8%, transparent); }
-.text-fg-inverse-12 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 12%, transparent); }
-.text-fg-inverse-16 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 16%, transparent); }
-.text-fg-inverse-24 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 24%, transparent); }
-.text-fg-inverse-32 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 32%, transparent); }
-.text-fg-inverse-40 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 40%, transparent); }
-.text-fg-inverse-48 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 48%, transparent); }
-.text-fg-inverse-64 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 64%, transparent); }
-.text-fg-inverse-72 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 72%, transparent); }
-.text-fg-inverse-80 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 80%, transparent); }
-.text-fg-inverse-88 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 88%, transparent); }
-.text-fg-inverse-96 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 96%, transparent); }
 
 /* ==============================================================================
  * CLASSES — Text hover (standard + inverse)
@@ -388,22 +276,6 @@
 .hover\:text-fg-88:hover { color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 88%, transparent); }
 .hover\:text-fg-96:hover { color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 96%, transparent); }
 
-.hover\:text-fg-inverse-01:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 1%, transparent); }
-.hover\:text-fg-inverse-02:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 2%, transparent); }
-.hover\:text-fg-inverse-04:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 4%, transparent); }
-.hover\:text-fg-inverse-06:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 6%, transparent); }
-.hover\:text-fg-inverse-08:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 8%, transparent); }
-.hover\:text-fg-inverse-12:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 12%, transparent); }
-.hover\:text-fg-inverse-16:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 16%, transparent); }
-.hover\:text-fg-inverse-24:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 24%, transparent); }
-.hover\:text-fg-inverse-32:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 32%, transparent); }
-.hover\:text-fg-inverse-40:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 40%, transparent); }
-.hover\:text-fg-inverse-48:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 48%, transparent); }
-.hover\:text-fg-inverse-64:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 64%, transparent); }
-.hover\:text-fg-inverse-72:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 72%, transparent); }
-.hover\:text-fg-inverse-80:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 80%, transparent); }
-.hover\:text-fg-inverse-88:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 88%, transparent); }
-.hover\:text-fg-inverse-96:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 96%, transparent); }
 
 /* ==============================================================================
  * CLASSES — Border opacity (standard + inverse)
@@ -427,22 +299,6 @@
 .border-fg-88 { border-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 88%, transparent); }
 .border-fg-96 { border-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 96%, transparent); }
 
-.border-fg-inverse-01 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 1%, transparent); }
-.border-fg-inverse-02 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 2%, transparent); }
-.border-fg-inverse-04 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 4%, transparent); }
-.border-fg-inverse-06 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 6%, transparent); }
-.border-fg-inverse-08 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 8%, transparent); }
-.border-fg-inverse-12 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 12%, transparent); }
-.border-fg-inverse-16 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 16%, transparent); }
-.border-fg-inverse-24 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 24%, transparent); }
-.border-fg-inverse-32 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 32%, transparent); }
-.border-fg-inverse-40 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 40%, transparent); }
-.border-fg-inverse-48 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 48%, transparent); }
-.border-fg-inverse-64 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 64%, transparent); }
-.border-fg-inverse-72 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 72%, transparent); }
-.border-fg-inverse-80 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 80%, transparent); }
-.border-fg-inverse-88 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 88%, transparent); }
-.border-fg-inverse-96 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 96%, transparent); }
 
 /* ==============================================================================
  * CLASSES — Border hover (standard + inverse)
@@ -466,22 +322,6 @@
 .hover\:border-fg-88:hover { border-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 88%, transparent); }
 .hover\:border-fg-96:hover { border-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 96%, transparent); }
 
-.hover\:border-fg-inverse-01:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 1%, transparent); }
-.hover\:border-fg-inverse-02:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 2%, transparent); }
-.hover\:border-fg-inverse-04:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 4%, transparent); }
-.hover\:border-fg-inverse-06:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 6%, transparent); }
-.hover\:border-fg-inverse-08:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 8%, transparent); }
-.hover\:border-fg-inverse-12:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 12%, transparent); }
-.hover\:border-fg-inverse-16:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 16%, transparent); }
-.hover\:border-fg-inverse-24:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 24%, transparent); }
-.hover\:border-fg-inverse-32:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 32%, transparent); }
-.hover\:border-fg-inverse-40:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 40%, transparent); }
-.hover\:border-fg-inverse-48:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 48%, transparent); }
-.hover\:border-fg-inverse-64:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 64%, transparent); }
-.hover\:border-fg-inverse-72:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 72%, transparent); }
-.hover\:border-fg-inverse-80:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 80%, transparent); }
-.hover\:border-fg-inverse-88:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 88%, transparent); }
-.hover\:border-fg-inverse-96:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 96%, transparent); }
 
 /* ==============================================================================
  * SEMANTIC OPACITY DESCRIPTORS — EIGHT ROLES (user ruling 2026-08-01)
@@ -715,51 +555,3 @@
 .border-fg-absolute-inverse-80 { border-color: var(--kol-fg-absolute-inverse-80); }
 .border-fg-absolute-inverse-88 { border-color: var(--kol-fg-absolute-inverse-88); }
 .border-fg-absolute-inverse-96 { border-color: var(--kol-fg-absolute-inverse-96); }
-.bg-fg-ab-inverse-01 { background-color: var(--kol-fg-ab-inverse-01); }
-.bg-fg-ab-inverse-02 { background-color: var(--kol-fg-ab-inverse-02); }
-.bg-fg-ab-inverse-04 { background-color: var(--kol-fg-ab-inverse-04); }
-.bg-fg-ab-inverse-06 { background-color: var(--kol-fg-ab-inverse-06); }
-.bg-fg-ab-inverse-08 { background-color: var(--kol-fg-ab-inverse-08); }
-.bg-fg-ab-inverse-12 { background-color: var(--kol-fg-ab-inverse-12); }
-.bg-fg-ab-inverse-16 { background-color: var(--kol-fg-ab-inverse-16); }
-.bg-fg-ab-inverse-24 { background-color: var(--kol-fg-ab-inverse-24); }
-.bg-fg-ab-inverse-32 { background-color: var(--kol-fg-ab-inverse-32); }
-.bg-fg-ab-inverse-40 { background-color: var(--kol-fg-ab-inverse-40); }
-.bg-fg-ab-inverse-48 { background-color: var(--kol-fg-ab-inverse-48); }
-.bg-fg-ab-inverse-64 { background-color: var(--kol-fg-ab-inverse-64); }
-.bg-fg-ab-inverse-72 { background-color: var(--kol-fg-ab-inverse-72); }
-.bg-fg-ab-inverse-80 { background-color: var(--kol-fg-ab-inverse-80); }
-.bg-fg-ab-inverse-88 { background-color: var(--kol-fg-ab-inverse-88); }
-.bg-fg-ab-inverse-96 { background-color: var(--kol-fg-ab-inverse-96); }
-.text-fg-ab-inverse-01 { color: var(--kol-fg-ab-inverse-01); }
-.text-fg-ab-inverse-02 { color: var(--kol-fg-ab-inverse-02); }
-.text-fg-ab-inverse-04 { color: var(--kol-fg-ab-inverse-04); }
-.text-fg-ab-inverse-06 { color: var(--kol-fg-ab-inverse-06); }
-.text-fg-ab-inverse-08 { color: var(--kol-fg-ab-inverse-08); }
-.text-fg-ab-inverse-12 { color: var(--kol-fg-ab-inverse-12); }
-.text-fg-ab-inverse-16 { color: var(--kol-fg-ab-inverse-16); }
-.text-fg-ab-inverse-24 { color: var(--kol-fg-ab-inverse-24); }
-.text-fg-ab-inverse-32 { color: var(--kol-fg-ab-inverse-32); }
-.text-fg-ab-inverse-40 { color: var(--kol-fg-ab-inverse-40); }
-.text-fg-ab-inverse-48 { color: var(--kol-fg-ab-inverse-48); }
-.text-fg-ab-inverse-64 { color: var(--kol-fg-ab-inverse-64); }
-.text-fg-ab-inverse-72 { color: var(--kol-fg-ab-inverse-72); }
-.text-fg-ab-inverse-80 { color: var(--kol-fg-ab-inverse-80); }
-.text-fg-ab-inverse-88 { color: var(--kol-fg-ab-inverse-88); }
-.text-fg-ab-inverse-96 { color: var(--kol-fg-ab-inverse-96); }
-.border-fg-ab-inverse-01 { border-color: var(--kol-fg-ab-inverse-01); }
-.border-fg-ab-inverse-02 { border-color: var(--kol-fg-ab-inverse-02); }
-.border-fg-ab-inverse-04 { border-color: var(--kol-fg-ab-inverse-04); }
-.border-fg-ab-inverse-06 { border-color: var(--kol-fg-ab-inverse-06); }
-.border-fg-ab-inverse-08 { border-color: var(--kol-fg-ab-inverse-08); }
-.border-fg-ab-inverse-12 { border-color: var(--kol-fg-ab-inverse-12); }
-.border-fg-ab-inverse-16 { border-color: var(--kol-fg-ab-inverse-16); }
-.border-fg-ab-inverse-24 { border-color: var(--kol-fg-ab-inverse-24); }
-.border-fg-ab-inverse-32 { border-color: var(--kol-fg-ab-inverse-32); }
-.border-fg-ab-inverse-40 { border-color: var(--kol-fg-ab-inverse-40); }
-.border-fg-ab-inverse-48 { border-color: var(--kol-fg-ab-inverse-48); }
-.border-fg-ab-inverse-64 { border-color: var(--kol-fg-ab-inverse-64); }
-.border-fg-ab-inverse-72 { border-color: var(--kol-fg-ab-inverse-72); }
-.border-fg-ab-inverse-80 { border-color: var(--kol-fg-ab-inverse-80); }
-.border-fg-ab-inverse-88 { border-color: var(--kol-fg-ab-inverse-88); }
-.border-fg-ab-inverse-96 { border-color: var(--kol-fg-ab-inverse-96); }

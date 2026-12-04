@@ -38,7 +38,7 @@ groovebox style (Figma `SgfHBi22F7tYO7GHIorUbv`; his editor design is node 149:2
 warm ground, 24 controls (`--kol-ctl`, one token), Inter 12 labels, a solid accent for the armed tool and the lit menu row, and one floating
 surface for everything that floats (`.kol-overlay-surface`, the dock's shadow). It moved from `apps/kolbox/src/ui` into
 the packages in five batches (plan-2026-11-18-kolbox-system W31.2, 2026-11-18); the map of all 97 parts the sizing
-read is `_tmp/2026-11-18-kolbox-migration/batch-5.md`.
+read is `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/068-kolbox/kolbox-migration/batch-5.md`.
 
 **The word.** `variant="kolbox"` on the component whose twin it is, never a second component. A theme sets colors and
 the two families; the look carries what a theme cannot (heights, widths, structure). A part with no look of its own
@@ -48,7 +48,7 @@ and the document title.
 
 **Its sub-looks are KOL's words.** kolbox's own `variant` values moved to the props KOL already has: heights to
 `size`, a button's role to `tone`, lit to `pressed`, a readout to `readout`, a section's title and actions to
-`label` and `end`, selected to `active`. The tables head each batch file in `_tmp/2026-11-18-kolbox-migration/`.
+`label` and `end`, selected to `active`. The tables head each batch file in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/068-kolbox/kolbox-migration-retired/`.
 
 ## The parts, by family
 
@@ -158,7 +158,7 @@ and handed to the editor as its `pages` prop. Each is built from the package par
 ## The shell: RailSwitcher and the three states
 
 From plan-2026-11-20-kolbox-everything-left W1 and W2, after Figma's shell (measured in Chrome 2026-11-20). There is no
-top rail: its file is in `_tmp/2026-11-20-top-rail-retired/`.
+top rail: its file is in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/024-rail/top-rail-retired/`.
 
 | Part | What it is | Where |
 |---|---|---|

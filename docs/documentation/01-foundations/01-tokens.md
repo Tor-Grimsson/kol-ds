@@ -80,9 +80,11 @@ Light takes the **pole** because a page wash moves the page 250 → 245 and the 
 
 Each tier pairs with an `--kol-surface-on-*` ink. Theme switching is `data-theme` on `<html>` under the standing law **explicit choice > system/auto > light** (corrected 2026-07-28): a stamped `data-theme` or saved toggle choice wins; an un-stamped page follows `prefers-color-scheme` live via the `:root:not([data-theme])` mirror blocks in `kol-base-tokens.css`/`kol-theme.css`; light is the last-resort fallback. The same stamp on any **element** themes that subtree (theme ≥0.52.0): surfaces, fg ramp, roles, `oq` and borders all re-resolve on the stamped element; the **accent family deliberately does not** — `kol-brand-color.css` rebinds it at `:root`, so a nested pane keeps the app's accent. The showcase boots un-stamped (system-follow) unless a saved choice exists; ThemeToggle (framework ≥0.6.0) cycles light → dark → system.
 
+Font switching is `data-font` on `<html>`, beside `data-theme` (plan-2026-12-03-font-modes-tg-rot-default W2, `kol-typography-modes.css`): `special-gothic`, `inter`, `jetbrains-mono` or `malromur` sets the `--kol-font-family-sans*` tokens and `--kol-tracking-<size>` to that column of the Figma library's `kol-typography` collection; no attribute is the default, TG Rot. The showcase keeps the choice in localStorage `kol-font` and stamps it before first paint, as it does the theme. See [[15-type-ramp|type ramp § Font modes]].
+
 ## Theme variants
 
-A theme variant re-points the color **bases** and the two font families and leaves every derived step to KOL's own formulas, so it is a mode of the color and type collections, not a second system. Four ship (plan-2026-11-18-kolbox-system W6, phase 8.2 and W15): `kolcore`, `kolbox`, `minimal` and `folio`. `kolcore` is KOL's default look under a name. Each is equal value for value to the library `theme` and `type` modes of the same name (`_tmp/2026-11-18-kolbox-system/themes.json`).
+A theme variant re-points the color **bases** and the two font families and leaves every derived step to KOL's own formulas, so it is a mode of the color and type collections, not a second system. Four ship (plan-2026-11-18-kolbox-system W6, phase 8.2 and W15): `kolcore`, `kolbox`, `minimal` and `folio`. `kolcore` is KOL's default look under a name. Each is equal value for value to the library `theme` and `type` modes of the same name (`kol-ds-ui-retired-001-122-2026-12-03.zip/retired/068-kolbox/kolbox-system/themes.json`).
 
 | `data-theme-variant` | Modes | Sets |
 |---|---|---|

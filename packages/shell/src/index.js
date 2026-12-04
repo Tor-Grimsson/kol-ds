@@ -20,7 +20,8 @@ export { default as AppFloatNav, APP_FLOAT_NAV_VARIANTS } from './AppFloatNav.js
 export { default as Timecode } from './Timecode.jsx'
 // THE FLOAT CHROME (float-everything W5 · W9, 2026-11-04 — the gap map's rows 63–81 and 129–144): the editor's and the
 // workspace's chrome on the float tokens, every boxed part on its `surface`. Composed from kol-component's float controls.
-export { default as ToolRail, ToolRailSlot } from './ToolRail.jsx'
+export { default as ToolRail } from './ToolRail.jsx'
+export { ToolRailSlot } from '@kolkrabbi/kol-component' // lives in kol-component since 2026-12-03 (the Breadcrumb ruling)
 export { default as PropertyRail } from './PropertyRail.jsx'
 export { RailFloat, RailHeader, FloatModule } from '@kolkrabbi/kol-component' // the float Rail shell and its header live in kol-component (NavRail float draws on it)
 export { default as DocumentCapsule } from './DocumentCapsule.jsx'
@@ -36,7 +37,8 @@ export { MenuFloat, MenuFloatRows } from '@kolkrabbi/kol-component'
 export { default as MenuBar } from './MenuBar.jsx'
 export { default as RailFlyout } from './RailFlyout.jsx'
 export { default as RailDisplayControls } from './RailDisplayControls.jsx'
-export { AccountFooter, StatusStrip, Breadcrumb, FooterStrip, PeriodNav, DataStatus } from './WorkspaceStrips.jsx'
+export { AccountFooter, StatusStrip, FooterStrip, PeriodNav, DataStatus } from './WorkspaceStrips.jsx'
+export { Breadcrumb } from '@kolkrabbi/kol-component' // lives in kol-component since 2026-12-03 (user ruling)
 export { default as PhoneNav, PHONE_NAV_VARIANTS } from './PhoneNav.jsx'
 export { default as TransportPill } from './TransportPill.jsx'
 export { default as PageShell, PageBleed } from './PageShell.jsx'

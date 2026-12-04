@@ -7,7 +7,7 @@ export const stage = 'full'
 export default function FontPreviewSectionPreview() {
   return (
     <FontPreviewSection
-      fontFamily='"Right Grotesk", system-ui, sans-serif'
+      fontFamily='"Special Gothic", system-ui, sans-serif'
       badgeText="Preview"
       initialWeight="Regular"
     />

@@ -3,7 +3,7 @@ title: Save to home screen
 type: playbook
 status: active
 created: 2026-10-26
-updated: 2026-10-28
+updated: 2026-12-03
 audience: internal
 description: Making a KOL app open from the iPhone home screen
 tags:
@@ -70,7 +70,7 @@ How a KOL app opens from the iPhone home screen like an app: no Safari chrome, i
 }
 ```
 
-The in-repo tool apps carry theirs at `public/apps/<name>.webmanifest`.
+The in-repo tool apps carry theirs at `public/identity/manifests/<name>.webmanifest`, their icons in `public/identity/apps/`, both written from the identity set by `pnpm identity:render` (plan-2026-12-03-public-folder W1).
 
 ## 3. Icons — copy the set out of the package
 

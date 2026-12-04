@@ -10,14 +10,14 @@ import { useEffect, useState } from 'react'
  * Resolve a CSS custom property to its raw computed value (untransformed).
  *
  * Returns whatever `getComputedStyle().getPropertyValue()` reads — usually
- * literal values like `48px`, `'Right Grotesk Narrow', sans-serif`,
+ * literal values like `48px`, `'Special Gothic Narrow', sans-serif`,
  * `color-mix(...)`. For var() chains, the chain stays unresolved (use
  * `resolveCssVar` instead, which uses a probe + property assignment to force
  * full resolution). SSR-safe.
  *
  * Use cases:
  *   - size tokens: --kol-text-heading-01 → "48px"
- *   - family tokens: --kol-font-family-sans-narrow → "'Right Grotesk Narrow', ..."
+ *   - family tokens: --kol-font-family-sans-narrow → "'Special Gothic Narrow', ..."
  *   - any non-color token where you want the literal declared value
  */
 export function resolveCssVarRaw(name) {

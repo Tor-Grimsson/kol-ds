@@ -168,7 +168,7 @@ Data: kol-system (kol-client) and kol-acyr-website each hand-carry the same busi
 3. `11-shell-system.md` — the phone bar, the masthead, Hub pages opt-in.
 4. **`apps/studio`** — Home · Library · Create · Use · opt-in pages · Settings, mono.
 5. **`apps/panels`** — parameter panels (categories, sub-categories, tabs, folded sections, labeled controls, modulation, the phone form), on the editor's own parameter data.
-6. **`apps/voyager-fixture`** — the fake client VOYAGER, from `_tmp/kol-client`: marks (7), stationery (7), deck (7), diagrams (10), graphics (41), the logo set in `public/brand/voyager` (16), its fonts (Playfair + Right Grotesk). Business data and whatever else is missing, generated in the same shape the client sites use.
+6. **`apps/voyager-fixture`** — the fake client VOYAGER, from `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/087-kol-client`: marks (7), stationery (7), deck (7), diagrams (10), graphics (41), the logo set in `public/brand/voyager` (16), its fonts (Playfair + Right Grotesk). Business data and whatever else is missing, generated in the same shape the client sites use.
 6b. **`apps/fixtures`** — one page for all the fixtures, a dropdown between them (media · workshop · voyager): what each holds, shown as data — the way `apps/markdown` shows an engine.
 7. **`apps/brand`** — the catalogue of brand building blocks (colour, ramps, swatches, type, clearspace, logo displays, business card, stationery, assets table, business-data table), shell + sidebar, on VOYAGER.
 8. **`apps/brand-hub`** — the client's home on VOYAGER (what apps/brand shows today), with tools (notes · presentation · media) and apps (the editor) as opt-ins.

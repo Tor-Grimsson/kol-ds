@@ -68,5 +68,5 @@ KOL                                   the design system
 
 ## Open issues
 
-- ~~**Sets that equal one package**~~ — **ruled 2026-09-30 (user):** a set exists only when it is a purpose family worth showing apart from its package; a package's own family is its page. Built: `/sets/family/<dir>` → `/packages/<dir>`, the package page carries the family; `SetFamily.jsx` → `_tmp/2026-09-30-set-family/`.
+- ~~**Sets that equal one package**~~ — **ruled 2026-09-30 (user):** a set exists only when it is a purpose family worth showing apart from its package; a package's own family is its page. Built: `/sets/family/<dir>` → `/packages/<dir>`, the package page carries the family; `SetFamily.jsx` → `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/009-set-family/`.
 - Right-rail tags question from `plan-2026-09-30-showcase-corrections` is still open.

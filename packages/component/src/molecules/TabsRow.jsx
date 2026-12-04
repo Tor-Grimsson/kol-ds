@@ -83,6 +83,10 @@ import { floatSurfaceClass } from '../utilities/tone.js'
  * @param {ReactNode} [trailing]  inside the pill, after the tabs: the stacked
  *        phone pill's — AppFloatNav's transport puts its Timecode here. With `trailing` the phone pill anchors its LEFT
  *        edge where a centred pill without it would start, so every slot stays where it was; it grows to the right
+ * @param {'horizontal'|'vertical'} [orientation='horizontal']  `vertical` (TabsRowVerticalWithNote, kol-fxr 2026-12-03): the
+ *        tabs in a column, `aria-orientation="vertical"`, ArrowUp and ArrowDown move the lit tab and focus it (wrapping); a tab's
+ *        `note` is a line under its label. One look whatever `variant`: the lit tab on the field with a 2 by 18 accent bar at
+ *        its left edge, the rest the hover wash (kol-theme `.kol-tabs-vertical`)
  * Tabs are `{ id, label }` or `{ value, label }` (either key), plus `icon` for stacked; a stacked tab's `selected`
  * lights it whatever `value` is — action slots (the transport) light more than one.
  */
@@ -148,7 +152,8 @@ export const tabbarPillSlot = (at, { count, labels = false, split = false } = {}
 /* the collapse's motion — one duration for the width and the glyph swap (300, user 2026-10-23: 180 read as abrupt) */
 const COLLAPSE_MS = 300
 
-export default function TabsRow({ tabs: raw = [], value, onChange, onClose, onMinimise, variant, look: lookLegacy, type, trailing, filled = false, placement = 'inline', shape = 'bar', collapsed = false, onExpand, edge, border, shadow, dock, active, foldable, folded, onFoldChange, foldSide, foldTone, surface, split, labels, size, tracked = false, overflow = 'scroll', ariaLabel, className, style, accent }) {
+export default function TabsRow({ tabs: raw = [], value, onChange, onClose, onMinimise, variant, look: lookLegacy, type, trailing, filled = false, placement = 'inline', shape = 'bar', collapsed = false, onExpand, edge, border, shadow, dock, active, foldable, folded, onFoldChange, foldSide, foldTone, surface, split, labels, size, tracked = false, overflow = 'scroll', orientation = 'horizontal', ariaLabel, className, style, accent }) {
+  if (orientation === 'vertical') return <TabsVertical tabs={raw.map((t) => ({ ...t, id: t.id ?? t.value }))} value={value} onChange={onChange} ariaLabel={ariaLabel} className={className} />
   if (variant === 'track' || THEME_WORDS.includes(variant)) return <TabsTrack tabs={raw} value={value} onChange={onChange} size={size} className={className} accent={accent} />
   const tabs = raw.map((t) => ({ ...t, id: t.id ?? t.value }))
   const look = variant ?? lookLegacy ?? 'underline'
@@ -176,6 +181,35 @@ function Overflow({ mode, value, children }) {
   }, [value, scroll])
   if (!scroll) return children
   return <div ref={ref} className="kol-tabs-scroll kol-scroll-fade--x">{children}</div>
+}
+
+/* vertical — the tabs down a column (kol-fxr's window steps): roving tabIndex, up and down move and focus, wrapping */
+function TabsVertical({ tabs, value, onChange, ariaLabel, className = '' }) {
+  const refs = useRef([])
+  const onKeyDown = (e, i) => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key]
+    if (!step) return
+    e.preventDefault()
+    const n = (i + step + tabs.length) % tabs.length
+    onChange?.(tabs[n].id)
+    refs.current[n]?.focus()
+  }
+  return (
+    <div role="tablist" aria-orientation="vertical" aria-label={ariaLabel} className={`kol-tabs-vertical flex flex-col gap-1.5 ${className}`.trim()}>
+      {tabs.map((t, i) => {
+        const on = t.id === value
+        return (
+          <button key={t.id} ref={(el) => { refs.current[i] = el }} type="button" role="tab" aria-selected={on} tabIndex={on ? 0 : -1}
+            data-active={on || undefined} onClick={() => onChange?.(t.id)} onKeyDown={(e) => onKeyDown(e, i)}
+            className={`kol-tabs-vertical-tab${on ? ' is-active' : ''} relative flex flex-col items-start gap-1 rounded-[var(--kol-radius-4)] px-3 py-2 text-left outline-none focus-visible:outline-solid focus-visible:outline-1`}>
+            {on && <span aria-hidden="true" className="kol-tabs-vertical-bar absolute top-1/2 left-0 h-[18px] w-0.5 -translate-y-1/2 rounded-full" />}
+            <span className="kol-tabs-vertical-label">{t.label}</span>
+            {t.note != null && <span className="kol-tabs-vertical-note">{t.note}</span>}
+          </button>
+        )
+      })}
+    </div>
+  )
 }
 
 /* chip — TabChips verbatim */

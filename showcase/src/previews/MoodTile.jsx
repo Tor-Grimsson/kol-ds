@@ -11,7 +11,7 @@ const WORDMARK = (
       x="60"
       y="30"
       textAnchor="middle"
-      fontFamily="'Right Grotesk', sans-serif"
+      fontFamily="'Special Gothic', sans-serif"
       fontWeight="700"
       fontSize="34"
       letterSpacing="1"
@@ -25,10 +25,10 @@ const WORDMARK = (
 export default function MoodTilePreview() {
   return (
     <div className="grid grid-cols-2 gap-4">
-      <MoodTile src="/kol-images/tt-01.jpg" alt="Plate 01" logo={WORDMARK} caption="Editorial — logo lockup over image" />
-      <MoodTile src="/kol-images/tt-02.jpg" alt="Plate 02" logo={WORDMARK} caption="Cover crop — centered overlay" />
-      <MoodTile src="/kol-images/tt-03.jpg" alt="Plate 03" caption="No overlay — image only" />
-      <MoodTile src="/kol-images/tt-04.jpg" alt="Plate 04" logo={WORDMARK} overlay={false} caption="Overlay off — logo suppressed" />
+      <MoodTile src="/samples/photos/tt-01.jpg" alt="Plate 01" logo={WORDMARK} caption="Editorial — logo lockup over image" />
+      <MoodTile src="/samples/photos/tt-02.jpg" alt="Plate 02" logo={WORDMARK} caption="Cover crop — centered overlay" />
+      <MoodTile src="/samples/photos/tt-03.jpg" alt="Plate 03" caption="No overlay — image only" />
+      <MoodTile src="/samples/photos/tt-04.jpg" alt="Plate 04" logo={WORDMARK} overlay={false} caption="Overlay off — logo suppressed" />
     </div>
   )
 }

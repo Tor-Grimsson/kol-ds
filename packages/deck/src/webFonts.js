@@ -2,7 +2,7 @@
  * webFonts — the families a text layer can carry (kol-olina's brand decks).
  *
  * `sans` and `mono` are the THEME's two families — whatever `--kol-font-family-sans` / `-mono`
- * resolve to in the app the deck runs in (Right Grotesk here, olina's own sans there). After them a
+ * resolve to in the app the deck runs in (Inter here, olina's own sans there). After them a
  * short curated Google list, so a co-branded deck is possible without turning the deck into a type
  * sampler. The list is data; lengthening it is one line.
  *

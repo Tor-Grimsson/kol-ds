@@ -13,11 +13,11 @@
 
 ### 1.0 — Only what the code uses (cause: kol-theme defines more than the code reads) — ✅ built 2026-10-31
 - A token is **used** if some `var(--kol-…)` in `packages/*/src` or kol-theme's component CSS reads it. A type role is used if its class appears in JSX. Only used tokens and roles go to Figma.
-- The ones left out are listed in `_tmp/figma/unused.md` with their file and line, so he can pull any back in during the review.
+- The ones left out are listed in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/046-figma/figma/unused.md` with their file and line, so he can pull any back in during the review.
 - **Acceptance:** every variable and style in the file has ≥1 reference in the scan, and the used and unused lists together add up to every `--kol-*` property kol-theme defines.
 
 ### 1.1 — The sync script (cause: values copied by hand drift) — ✅ built 2026-10-31
-- `scripts/figma-tokens.mjs` loads kol-theme.css in headless Chromium (no server needed), reads each used token's computed value under `data-theme="light"` and `"dark"`, and writes `_tmp/figma/tokens.json`.
+- `scripts/figma-tokens.mjs` loads kol-theme.css in headless Chromium (no server needed), reads each used token's computed value under `data-theme="light"` and `"dark"`, and writes `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/046-figma/figma/tokens.json`.
 - The agent applies that JSON with `use_figma`. Re-running it updates existing variables in place, matched by name, and never makes duplicates.
 - **Acceptance:** after a run, the diff of the JSON against the file's variables reads 0 missing · 0 mismatched · 0 extra. A second run changes 0 variables.
 
@@ -119,14 +119,14 @@ His points: *"I feel like you could have created more styleguide components? f.e
   - SettingsSections follows through its Dropdown instances.
 - **Not swapped:** the ToggleCheckbox tick, which is a hand-drawn 12×9 svg in the code and not a set icon. The ColorSwatch slash is not an icon.
 - **Code Connect for `Icon` — not done.** A template maps one node, so covering 379 single components would take 379 templates. The cheap route is a `name` variant set, which these components are not. This supersedes the 6.1 note that "glyphs stay as measured vectors".
-- **Payloads:** `_tmp/figma/icons/` (`icons.json` and the `c00–c08` chunks). Paths are rounded to 2 decimals and the clip wrappers are stripped.
+- **Payloads:** `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/046-figma/figma/icons/` (`icons.json` and the `c00–c08` chunks). Paths are rounded to 2 decimals and the clip wrappers are stripped.
 
 ## W8 — KeylineGuide — ✅ built 2026-10-31 (his go)
 - `KeylineGuide` on 07-icons (43:107), variants `light=true|false`, drawn from kol-component's `KeylineGuide` SVG (atoms/IconPlate.jsx): dashed diagonals, keyline rects 16×20 · 18×18 · 20×16, centre circle r4. Its colours are literal in the code (#0A8DA4, #CA3ABC, #F2D24B), so they stay raw. Built here instead of linking library--kol-icon's `_icon-grid`, which comes from the old drawing. Code Connect: an `IconPlate … guide` snippet.
 
 ## W9 — Primitives — ✅ built 2026-10-31, the code route (his go: "do all of it")
 - **Code:** kol-theme 0.202.0 — the twelve surface greys defined once as `--kol-neutral-<HSL lightness ×10>`; every `--kol-surface-*` reads a neutral or a pole. 248 colour props measured identical before/after in light · dark · os-dark · os-light.
-- **Figma:** `primitives` collection (12 `neutral/*`, hidden from pickers, code syntax `var(--kol-neutral-…)`). The 8 used surfaces alias a neutral or a `color/*` pole per mode; resolved values checked equal to the old ones (0 mismatches). Ladders stay resolved (a Figma alias cannot change alpha). Known limit: `scripts/figma-tokens.mjs` records an alias from the light block only, so a re-sync must keep the per-mode aliases (they come from `_tmp/figma/primitives.json`).
+- **Figma:** `primitives` collection (12 `neutral/*`, hidden from pickers, code syntax `var(--kol-neutral-…)`). The 8 used surfaces alias a neutral or a `color/*` pole per mode; resolved values checked equal to the old ones (0 mismatches). Ladders stay resolved (a Figma alias cannot change alpha). Known limit: `scripts/figma-tokens.mjs` records an alias from the light block only, so a re-sync must keep the per-mode aliases (they come from `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/046-figma/figma/primitives.json`).
 
 ### W9 as first written — superseded
 - Asked for: a `primitives` collection with the base colours, the ladders and surfaces aliasing it "the way the CSS does".
@@ -171,7 +171,7 @@ His points: *"I feel like you could have created more styleguide components? f.e
   - 09: #color 66:493 · #type 67:100.
   - 10: Home (signed out) 69:87 · Sign in over Home 69:130 · Settings 69:189 · Settings·Shortcuts 69:340.
   - Gradients, the colour picker and glyph-only buttons are named placeholders.
-- **T6 research set:** handed to fork 2 (measured only: `_tmp/figma/w10-md.json`, `w10-doc.json`).
+- **T6 research set:** handed to fork 2 (measured only: `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/046-figma/figma/w10-md.json`, `w10-doc.json`).
 - **Styleguide:** the 16 new sets (23 instances) are on both `Styleguide: light` and `Styleguide: dark`.
 - **Code Connect:** 16 new templates (ArticleHeader, StackHero, ContentCard, ContentRow, PortableTextRenderer, ContentCollection, ShareButtons, SourcesReferences, StickyNavCard, RailRole, SiteLayout, WebsiteLayout, AppShell, ShellLayout, AppStudio, AppHub). 59 published, 0 errors.
 - **Audit (W10 nodes, instances excluded, 984 nodes):**

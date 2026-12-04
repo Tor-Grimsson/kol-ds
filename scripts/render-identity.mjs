@@ -23,12 +23,17 @@
  * Same sharp densities as the apps' generators (300 for the squares, 150 for the card), so a set rendered here
  * is pixel-identical to what an app rendered for itself — that is the 1.2 acceptance, proved on Mirror.
  */
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 
 const SET = join(dirname(fileURLToPath(import.meta.url)), '..', 'packages', 'icons', 'src', 'kol-icon-set-identity')
+/* THE ONE PUBLIC IDENTITY FOLDER (plan-2026-12-03-public-folder 1.1): this repo's pages link their head files from
+ * `public/identity/<id>/`, copied here from the set, never by hand. `apps` is the tool apps' shared icon (1.2). */
+const PUBLIC = join(SET, '..', '..', '..', '..', 'public', 'identity')
+const PUBLIC_IDS = ['kol-ds', 'kolkrabbi', 'apps']
+const HEAD = (id) => [`${id}-favicon.svg`, `${id}-logomark.svg`, 'favicon.ico', 'apple-touch-icon-dark.png', 'apple-touch-icon-light.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png', 'og.png']
 const DARK = '#121215'
 const LIGHT = '#FAFAFA'
 const BOX = 24
@@ -112,6 +117,12 @@ const render = async (id) => {
   writeFileSync(join(dir, 'og.svg'), og)
   await sharp(Buffer.from(og), { density: 150 }).resize(1200, 630).removeAlpha().png().toFile(join(dir, 'og.png'))
   console.log(`${id}: app icon dark + light · 180/192/512 · maskable 512 · og 1200×630 from the ${kind}`)
+  if (PUBLIC_IDS.includes(id)) {
+    mkdirSync(join(PUBLIC, id), { recursive: true })
+    const head = HEAD(id).filter((f) => existsSync(join(dir, f)))
+    for (const f of head) copyFileSync(join(dir, f), join(PUBLIC, id, f))
+    console.log(`${id}: ${head.length} head files copied to public/identity/${id}/`)
+  }
   return true
 }
 

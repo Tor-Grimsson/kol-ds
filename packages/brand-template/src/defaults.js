@@ -15,8 +15,9 @@
  *   - green / purple    — NEW house hues (5 stops, anchored), authored in-family
  *                        to complete the 7-hue set. Hexes provisional — confirm
  *                        against canonical refs before a client ships on them.
- *   - Type families     — Right Grotesk (PP) cuts + JetBrains Mono, the type of
- *                        every manifest client (source: apps/brand typography.js).
+ *   - Type families     — TG Rot + Inter + JetBrains Mono, the type of every
+ *                        manifest client (the TG Rot default, 2026-12-03; Special
+ *                        Gothic from kol-theme 0.250.0 until then).
  *
  * These are DATA, not renderers. The emitter (`emit-css.js`) turns a merged
  * manifest into the kol-brand-color.css skeleton; the schema (`schema.js`) is
@@ -135,25 +136,23 @@ export const HOUSE_HUES = [
   },
 ]
 
-/* ── Type — Right Grotesk (PP) + JetBrains Mono. The house typeface pair. ──── */
+/* ── Type — TG Rot + Inter + JetBrains Mono. The house type (the TG Rot default, plan-2026-12-03-font-modes-tg-rot-default). ── */
 export const HOUSE_TYPE = {
   families: [
-    { token: '--kol-font-family-sans',         role: 'Sans body',                       cut: 'Right Grotesk',         weights: [300, 500, 700] },
-    { token: '--kol-font-family-sans-narrow',  role: 'Sans top-of-scale (display, H1)', cut: 'Right Grotesk Narrow',  weights: [500, 700] },
-    { token: '--kol-font-family-sans-compact', role: 'Sans mid (H2–H6, prose lede)',    cut: 'Right Grotesk Compact', weights: [400, 500, 700] },
+    { token: '--kol-font-family-sans',         role: 'Sans body',                       cut: 'Inter',                  weights: [300, 500, 700] },
+    { token: '--kol-font-family-sans-narrow',  role: 'Sans top-of-scale (display, H1)', cut: 'TG Rot Narrow',  weights: [500, 700] },
+    { token: '--kol-font-family-sans-compact', role: 'Sans mid (H2–H6, prose lede)',    cut: 'TG Rot Compact', weights: [400, 500, 700] },
     { token: '--kol-font-family-mono',         role: 'Mono everything',                 cut: 'JetBrains Mono',        weights: [400, 500, 600] },
   ],
-  // Cuts declared @font-face for the house. Tier-canonical: base, narrow,
-  // compact, mono. The rest load for expressive one-offs (Type Lab).
+  // Faces declared @font-face for the house (kol-typography.css). TG Rot is one variable file
+  // (weight 100 to 900, width 64 to 172); Narrow, Compact and Tight are that file pinned to one width.
+  // Special Gothic's faces stay declared for the `special-gothic` font mode (kol-typography-modes.css).
   cuts: [
-    { family: 'Right Grotesk',         weights: '300 / 500 / 500i / 700 / 700i', use: 'Body, prose container' },
-    { family: 'Right Grotesk Compact', weights: '100i / 400 / 400i / 500 / 700', use: 'Mid headings, prose lede' },
-    { family: 'Right Grotesk Narrow',  weights: '500 / 700',                     use: 'Display, H1' },
-    { family: 'Right Grotesk Tall',    weights: '400 / 500 / 700 / 900',         use: 'Expressive (Type Lab)' },
-    { family: 'Right Grotesk Wide',    weights: '400 / 500 / 700 / 900',         use: 'Expressive (Type Lab)' },
-    { family: 'Right Grotesk Spatial', weights: '300 / 400 / 500 / 700 / 900',   use: 'Expressive (Type Lab)' },
-    { family: 'Right Grotesk Tight',   weights: '400 / 700',                     use: 'Expressive (Type Lab)' },
-    { family: 'Right Grotesk Text',    weights: '400 / 500',                     use: 'Optical-grade body (reserved)' },
+    { family: 'Inter',                  weights: '100 to 900, italic',          use: 'Body, prose container' },
+    { family: 'TG Rot',         weights: '100 to 900, width 64 to 172',             use: 'The display face, every width' },
+    { family: 'TG Rot Compact', weights: '100 to 900, width 112.6',                 use: 'Mid headings, prose lede' },
+    { family: 'TG Rot Narrow',  weights: '100 to 500 and 700 to 900, width 87.4',   use: 'Display, H1' },
+    { family: 'TG Rot Tight',   weights: '672 to 900, width 64',                    use: 'Display 01 to 04' },
     { family: 'JetBrains Mono',        weights: '400 / 500 / 500i / 600',        use: 'Mono — body, helpers, prose code' },
   ],
 }

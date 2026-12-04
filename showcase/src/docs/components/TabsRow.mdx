@@ -4,7 +4,7 @@ export const meta = {
   title: "TabsRow",
   type: "reference",
   status: "active",
-  updated: "2026-07-03",
+  updated: "2026-12-03",
   tags: [
     "domain/color",
     "domain/components",
@@ -46,6 +46,10 @@ semantics**: `role="tablist"`/`role="tab"` + `aria-selected`, roving
 tabindex, ArrowLeft/ArrowRight move focus and activate (wrapping). Labels
 render verbatim — no text-transform. Controlled: the parent owns `value`.
 
+`orientation="vertical"` puts the tabs in a column (`aria-orientation="vertical"`,
+ArrowUp and ArrowDown move and focus, wrapping); a tab's `note` is a line under
+its label. The lit tab sits on the field with a 2 by 18 accent bar at its left.
+
 ## Props
 
 <Api name="TabsRow" rows={[
@@ -64,5 +68,6 @@ render verbatim — no text-transform. Controlled: the parent owns `value`.
   {"prop":"foldSide","type":"left | right","def":"left","desc":"The screen edge the folded tab sits on."},
   {"prop":"size","type":"rung | number","def":"—","desc":"chip: the control rung (sm); text: the helper size (14)."},
   {"prop":"tracked","type":"boolean","def":"false","desc":"text: 1px letter-spacing."},
+  {"prop":"orientation","type":"horizontal | vertical","def":"horizontal","desc":"`vertical`: a column, up and down keys, a tab's `note` under its label, the lit tab on the field with an accent bar."},
   {"prop":"ariaLabel · className · style","type":"—","def":"—","desc":"Passed to the row."}
 ]} />

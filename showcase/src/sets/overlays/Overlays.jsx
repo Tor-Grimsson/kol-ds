@@ -17,8 +17,8 @@ function Group({ title, ships, children }) {
   return <Specimen title={title} ships={ships}>{children}</Specimen>
 }
 
-/* the repo's own images (public/kol-images) */
-const SHOTS = ['tt-01', 'tt-02', 'tt-03', 'tt-06', 'tt-07'].map((n) => ({ url: `/kol-images/${n}.jpg`, kind: 'image', alt: n }))
+/* the repo's own images (public/samples/photos) */
+const SHOTS = ['tt-01', 'tt-02', 'tt-03', 'tt-06', 'tt-07'].map((n) => ({ url: `/samples/photos/${n}.jpg`, kind: 'image', alt: n }))
 
 const Open = ({ onClick, children }) => <Button tone="grey" size="md" onClick={onClick}>{children}</Button>
 

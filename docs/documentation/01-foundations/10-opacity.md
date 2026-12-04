@@ -3,7 +3,7 @@ title: Opacity
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-10-31
+updated: 2026-12-03
 verified: 2026-09-03
 description: Every ink ladder, and which to use
 aliases:
@@ -63,11 +63,11 @@ Two questions decide which one you want: **does it flip with the theme**, and **
 | Family | Flips? | Mixes between | 96 stop · dark → light | Reach for it when |
 |---|---|---|---|---|
 | `fg-*` | **yes** → ink | surface ink → transparent | `250 a.96` → `18 a.96` | ink, borders, dividers, washes on a panel |
-| `fg-inverse-*` | **yes** → ink | the other side's ink → transparent | `14 a.96` → `252 a.96` | ink on an inverted plate |
+| `fg-inverse-*` | **yes** → ink | the other side's ink → transparent | `14 a.96` → `252 a.96` | retired 2026-12-03 (alias until 2027-01-02): set the part's mode and use `fg-*` |
 | `oq-*` | **yes** → ink | surface ink → surface | `241` → `27` | interactive fills — anything over media |
-| `oq-inverse-*` | **yes** → ground | inverted ink → inverted surface | `24` → `242` | fills on an inverted plate |
+| `oq-inverse-*` | **yes** → ground | inverted ink → inverted surface | `24` → `242` | retired 2026-12-03 (alias until 2027-01-02): set the part's mode and use `oq-*` |
 | `ab-*` | **yes** → **ground** | **pure** `#000` / `#fff` | `10` → `245` | a step **past** the theme's own ink — wells, scrims |
-| `ab-inverse-*` | **yes** → ink | the opposite pure pole | `245` → `10` | the contrasting pure pole |
+| `ab-inverse-*` | **yes** → ink | the opposite pure pole | `245` → `10` | retired 2026-12-03 (`fg-ab-inverse-*`, `oq-ab-inverse-*`; alias until 2027-01-02): set the part's mode and use `ab-*` |
 | `absolute-*` | **no, frozen** | **the theme's** `#0e0e11` / `#fcfbf8` | `24` both | chrome that must match a surface without following the theme |
 | `absolute-inverse-*` | **no, frozen** | the theme's opposite pole | `242` both | its inverted twin |
 
@@ -78,6 +78,18 @@ Two questions decide which one you want: **does it flip with the theme**, and **
 **`absolute` is the frozen family, and that is its whole job** — the theme's own two ends, identical in both themes. From 2026-08-28 to 2026-08-30 one name covered both jobs and the `sunken` tone picked the wrong one.
 
 **`-inverse` means two things.** On an ink-flipping family it is *the other theme's side*. On `ab-*` it is *the opposite pole*. Check the Flips column before reading a name.
+
+## A part sets its mode
+
+A part that must read against something the page's mode does not give (a caption over media, a control on a dark plate) sets its **mode** on itself, as a Figma frame does: `class="dark"`, `class="light"` or `data-theme`. It then draws that mode's primary surface and the plain `fg-*` and `oq-*` steps. Under a theme variant (`data-theme-variant` on an ancestor: kolbox, minimal, folio) the nested mode takes **that theme's** values for the mode, so a `.dark` part on a kolbox page draws kolbox dark (plan-2026-12-03-color-styles-and-ladders W1, his ruling 2026-12-03).
+
+| Part | Mode | Why |
+|---|---|---|
+| MediaViewer chips, caption, position | `dark` on each | always over the 48 % black scrim, whatever the page |
+| ContentCard `showcase` drawer text | the backup: reads `--kol-surface-on-inverse` | the drawer is `surface-inverse`, always opposite the page |
+| Button `tone="inverted"` hover and active | the backup: mixes `--kol-surface-on-inverse` into `--kol-surface-inverse` | the ink as its fill, always opposite the page |
+
+**The inverse surface is the backup.** `--kol-surface-inverse`, `--kol-surface-on-inverse` and `.bg-surface-inverse` stay, for a part that has to flip by itself. The four inverse ladders (`fg-inverse`, `oq-inverse`, `fg-ab-inverse`, `oq-ab-inverse`) are retired: they live in kol-theme `kol-inverse-aliases.css` and keep resolving until 2027-01-02 (see the retirement ledger).
 
 Utilities exist for every family and stop: `text-*`, `bg-*`, `border-*` (e.g. `border-fg-08`, `bg-oq-ab-96`, `text-fg-absolute-inverse-64`) — the one exception is the `100` pole, which ships `bg-` only.
 

@@ -16,7 +16,7 @@ import { CursorProvider, CursorTrail } from '@kolkrabbi/kol-framework'
  * kol-foundry ColorLoader dropped the gesture engine on purpose; audit ruling
  * 2026-08-14: keep local. */
 /* THE SEAM (2026-10-28): the word and its variable font are the site's — kolkrabbi.io passes `text="KOLKRABBI"`,
- * `fontFamily="TG Rot"`, `fontUrl="/fonts/tg-foundry/TGRotVF.ttf"`. */
+ * `fontFamily="TG Rot"`, `fontUrl="/fonts/tg-typefaces/TGRotVF.ttf"`. */
 export default function WebsiteIntroLoader({ onEnter, text, fontFamily, fontUrl }) {
   const [showKolkrabbi, setShowKolkrabbi] = useState(false)
   const [showScroll, setShowScroll] = useState(false)

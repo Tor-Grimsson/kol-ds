@@ -21,9 +21,9 @@ import ModalLab, { CopyAction, LabHistory, useLabValue } from './lab/ModalLab.js
  * @param {string}   className classes on the root
  */
 const FACES = {
-  display: { family: 'var(--kol-font-family-sans-narrow)', label: 'Right Grotesk Narrow', weight: 500 },
-  heading: { family: 'var(--kol-font-family-sans-compact)', label: 'Right Grotesk Compact', weight: 500 },
-  text: { family: 'var(--kol-font-family-sans)', label: 'Right Grotesk', weight: 400 },
+  display: { family: 'var(--kol-font-family-sans-narrow)', label: 'TG Rot Narrow', weight: 500 },
+  heading: { family: 'var(--kol-font-family-sans-compact)', label: 'TG Rot Compact', weight: 500 },
+  text: { family: 'var(--kol-font-family-sans)', label: 'Inter', weight: 400 },
   mono: { family: 'var(--kol-font-family-mono)', label: 'JetBrains Mono', weight: 400 },
 }
 const SAMPLE = 'The quick brown fox jumps over the lazy dog'

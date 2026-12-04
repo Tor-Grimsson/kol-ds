@@ -24,8 +24,8 @@ const Tags = ({ list = [] }) =>
     <Tag key={t} variant="primary" hash={false} size="sm" className="kol-tag--data">{t}</Tag>
   ))
 
-/* Real project imagery (served at /kol-images), cycled through the grid. */
-const KOL_IMAGES = Array.from({ length: 7 }, (_, i) => `/kol-images/tt-0${i + 1}.jpg`)
+/* Real project imagery (served at /samples/photos), cycled through the grid. */
+const KOL_IMAGES = Array.from({ length: 7 }, (_, i) => `/samples/photos/tt-0${i + 1}.jpg`)
 let _phi = 0
 const cover = () => KOL_IMAGES[_phi++ % KOL_IMAGES.length]
 

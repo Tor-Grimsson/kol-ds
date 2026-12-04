@@ -70,7 +70,7 @@ const TYPE_COLUMNS = {
     { accessor: 'cut',   header: 'Cut (live)', render: (r) => <span><LiveValue token={r.token} /></span> },
   ],
   /* Full live spec (2026-08-12): size/weight/LH/LS all measured off the
-   * class probe, mirroring the mono columns. `Cut` names the Right Grotesk
+   * class probe, mirroring the mono columns. `Cut` names the Special Gothic
    * cut alone — repeating "sans-" per row was noise. */
   sans: [
     { accessor: 'cls',    header: 'Class',  render: (r) => <TokenName>{r.cls}</TokenName> },

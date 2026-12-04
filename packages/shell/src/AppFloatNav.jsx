@@ -3,7 +3,8 @@ import { Button, TabsRow, Tooltip, TABBAR_H, TABBAR_PILL_H, TABBAR_PILL_INSET, t
 import { hasIcon, IconLoader } from '@kolkrabbi/kol-icons'
 import { MenuFloatRows, MenuFloat } from '@kolkrabbi/kol-component'
 import Timecode from './Timecode.jsx'
-import ToolRail, { ToolRailSlot } from './ToolRail.jsx'
+import { ToolRailSlot } from '@kolkrabbi/kol-component'
+import ToolRail from './ToolRail.jsx'
 import { Input, Menu } from '@kolkrabbi/kol-component'
 
 /* taxonomy-ok: molecule — TabsRow's pill + MenuFloatRows sheets of Buttons */

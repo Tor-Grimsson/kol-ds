@@ -1,0 +1,57 @@
+export const meta = {
+  id: "2.89.0",
+  slug: "slider-stops",
+  title: "SliderStops",
+  type: "reference",
+  status: "active",
+  updated: "2026-12-03",
+  tags: [
+    "domain/components",
+    "domain/components/molecules",
+    "domain/forms",
+    "pattern/input",
+  ],
+  description: "The stops of a gradient over the bar they make.",
+  aliases: [
+    "slider-stops",
+  ],
+}
+
+<Preview name="SliderStops" />
+
+## Installation
+
+<Install name="SliderStops" />
+
+## Usage
+
+```jsx
+import { SliderStops } from '@kolkrabbi/kol-component'
+
+<SliderStops stops={stops} background={gradient} selected={i} onSelect={setI} onChange={setStops} onAdd={add} onRemove={remove} onCommit={commit} />
+```
+
+## Variants
+
+One build: a 16 round bar in the host's background, each stop a 14 keyboard
+slider in its own colour, ringed white then the line, the accent when
+selected. A press on the bar adds a stop; a stop dragged more than 32 off the
+bar fades and is let go on release. Left and Right move a focused stop 1 %
+(Shift 10 %); Delete or Backspace remove it while more than `min` stay. It
+holds no state.
+
+## Props
+
+<Api name="SliderStops" rows={[
+  {"prop":"stops","type":"{ pos, color }[]","def":"[]","desc":"The thumbs, pos 0 to 1."},
+  {"prop":"background","type":"string","def":"—","desc":"The bar's CSS background (the host builds the gradient)."},
+  {"prop":"selected","type":"number","def":"—","desc":"The selected stop's index."},
+  {"prop":"onSelect","type":"(i) => void","def":"—","desc":"A stop focused or pressed."},
+  {"prop":"onChange","type":"(stops) => void","def":"—","desc":"Positions moved (live)."},
+  {"prop":"onAdd","type":"(pos) => void","def":"—","desc":"A press on the bar."},
+  {"prop":"onRemove","type":"(i) => void","def":"—","desc":"Dragged off or Delete; not offered at min stops."},
+  {"prop":"min","type":"number","def":"2","desc":"Stops that always stay."},
+  {"prop":"onCommit","type":"() => void","def":"—","desc":"A drag or key run ended."},
+  {"prop":"aria-label","type":"string","def":"'Gradient stops'","desc":"Names the bar."},
+  {"prop":"className","type":"string","def":"''","desc":"On the bar."}
+]} />

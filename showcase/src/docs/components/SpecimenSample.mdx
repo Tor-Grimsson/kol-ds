@@ -51,6 +51,7 @@ children render verbatim as authored. `horizontal` puts the caption beside the s
 
 <Api name="SpecimenSample" rows={[
   {"prop":"family","type":"string","def":"—","desc":"Font family; unset falls back to var(--kol-font-family-sans)."},
+  {"prop":"className","type":"string","def":"''","desc":"A class that sets the family instead; family is then not set inline."},
   {"prop":"weight","type":"number","def":"400","desc":"font-weight."},
   {"prop":"italic","type":"boolean","def":"false","desc":"Italic sample."},
   {"prop":"size / lineHeight","type":"number","def":"32 / —","desc":"px values; unitless 1.2 line-height when unset."},

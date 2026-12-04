@@ -14,13 +14,13 @@ related:
 
 # Editor leaves
 
-**Run:** 2026-11-29. **Plan:** `.kol/llm-context/plan-2026-11-29-editor-leaves-the-ds.md` (W2, then W5 the same day; W1 checked before it, W3 and W4 not part of the W2 run). **State:** W2 built and checked locally, nothing published; W5 published kol-component 0.383.0 and kol-theme 0.229.0. Everything that left is in `_tmp/2026-11-29-editor-leaves/`.
+**Run:** 2026-11-29. **Plan:** `.kol/llm-context/plan-2026-11-29-editor-leaves-the-ds.md` (W2, then W5 the same day; W1 checked before it, W3 and W4 not part of the W2 run). **State:** W2 built and checked locally, nothing published; W5 published kol-component 0.383.0 and kol-theme 0.229.0. Everything that left is in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/020-editor/editor-leaves/`.
 
 ## Phases
 
 | Phase | What was done | Measured |
 |---|---|---|
-| 2.1 | `packages/design-editor`, `apps/editor`, `apps/editor-hub` and `apps/tuner` moved to `_tmp/2026-11-29-editor-leaves/` (688 source files, 111,275 lines, without node_modules and dist); the root `build`, `editor`, `editor-hub`, `tuner` and `hubs` scripts, `vercel.json`'s two rewrites, `validate-native-title`, `validate-relative-imports` and `validate-render` forget them; `extract-editor-icons.mjs` moved with them | `@kolkrabbi/design-editor` in every `package.json`, `scripts/` and `pnpm-lock.yaml`: 0; `pnpm install` exit 0; workspace links intact |
+| 2.1 | `packages/design-editor`, `apps/editor`, `apps/editor-hub` and `apps/tuner` moved to `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/020-editor/editor-leaves/` (688 source files, 111,275 lines, without node_modules and dist); the root `build`, `editor`, `editor-hub`, `tuner` and `hubs` scripts, `vercel.json`'s two rewrites, `validate-native-title`, `validate-relative-imports` and `validate-render` forget them; `extract-editor-icons.mjs` moved with them | `@kolkrabbi/design-editor` in every `package.json`, `scripts/` and `pnpm-lock.yaml`: 0; `pnpm install` exit 0; workspace links intact |
 | 2.2 | The showcase drops the dependency, the `@source` line, the three Vite aliases, the editor, editor-hub and tuner rows on Apps, the `app` tier on Packages and the package's about page; `figma/TimelineDock.figma.js` points at kol-component's `TimelineDock`; `figma/Timeline.figma.js` (TimelineRail, which only the editor ships) moved out; the usage indexes and the manifest tree regenerated | showcase builds; the nav walk opened 761 pages, no nav row points at an editor app or package page, 9 pages log console errors that are not the editor's (below) |
 | 2.3 | ARCHITECTURE §3 and §4 strike the app tier and the build exception with the date and his words (the struck text in `_tmp`); `14-design-editor-system.md` moved out, its index entry and links cleaned (history keeps the words, unlinked); live instructions corrected in the kolbox system, tuner, app anatomy, package topology, technical stack, publishing, the apps tier docs and the shipped packages list | `pnpm validate:vault-links` clean (1006 resolve); install or mount instructions for the package in `docs/` outside dated history: 0 |
 

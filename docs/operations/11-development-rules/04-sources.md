@@ -27,7 +27,7 @@ related:
 | Source | What it is | Where |
 |---|---|---|
 | Video, 10 min 20 s | A summary of Lauren Tan's talk "All code is slop except mine" | `https://vm.tiktok.com/ZN8agM4Ly/`, sent by him 2026-11-19 |
-| Its captions | The video's own English captions, word for word | `_tmp/2026-11-20-corrections-become-checks/video-captions.eng-US.vtt` (local, not in the vault) |
+| Its captions | The video's own English captions, word for word | `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/099-corrections-become-checks/video-captions.eng-US.vtt` (local, not in the vault) |
 | Skill `no-comments` | Her team's skill that removes comments | `https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md`, sent by him 2026-11-19 |
 | Agent `comment-sicko` | The agent that skill runs, with its keep list | `https://github.com/cursor/plugins/blob/main/pstack/agents/comment-sicko.md` |
 

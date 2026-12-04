@@ -12,6 +12,7 @@
  * Presentational: arbitrary px values are the point, so props map to inline style. Label and children render verbatim.
  *
  * @param {string}    family     font family name (wrapped as `"family", sans-serif`); defaults to the KOL sans token
+ * @param {string}    className  a class that sets the family instead (`family` is then not set inline)
  * @param {number}    weight     font-weight
  * @param {boolean}   italic     italic sample
  * @param {number}    size       font-size in px
@@ -22,6 +23,7 @@
  */
 export default function SpecimenSample({
   family,
+  className = '',
   weight = 400,
   italic = false,
   size = 32,
@@ -31,7 +33,7 @@ export default function SpecimenSample({
   children,
 }) {
   const type = {
-    fontFamily: family ? `"${family}", sans-serif` : 'var(--kol-font-family-sans)',
+    fontFamily: className ? undefined : family ? `"${family}", sans-serif` : 'var(--kol-font-family-sans)',
     fontWeight: weight,
     fontStyle: italic ? 'italic' : 'normal',
     fontSize: `${size}px`,
@@ -41,8 +43,8 @@ export default function SpecimenSample({
   if (horizontal) {
     return (
       <div className="flex items-start justify-between gap-8">
-        {label && <p className="m-0 shrink-0 text-auto" style={type}>{label}</p>}
-        <p className="kol-type-sample-body m-0 min-w-0 whitespace-pre-line text-auto" style={type}>{children}</p>
+        {label && <p className={`m-0 shrink-0 text-auto ${className}`} style={type}>{label}</p>}
+        <p className={`kol-type-sample-body m-0 min-w-0 whitespace-pre-line text-auto ${className}`} style={type}>{children}</p>
       </div>
     )
   }
@@ -54,7 +56,7 @@ export default function SpecimenSample({
           {label}
         </p>
       )}
-      <p className="kol-type-sample-body m-0 text-auto" style={type}>
+      <p className={`kol-type-sample-body m-0 text-auto ${className}`} style={type}>
         {children}
       </p>
     </div>

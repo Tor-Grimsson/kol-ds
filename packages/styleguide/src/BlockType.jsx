@@ -4,10 +4,13 @@ import { familyFor } from './typographyCuts.js'
  * BlockType — typography specimen primitive (TypeBlock until 2026-10-31; the old name is an alias on the retirement ledger).
  *
  * Renders one sample string with a fully consumer-controlled type treatment:
- * cut (Right Grotesk width / mono), weight, italic, size, tracking,
+ * cut (TG Rot / mono), weight, width, italic, size, tracking,
  * line-height, case, alignment, color, and an optional stroke. A pure,
  * stateless render — feed it props, it draws the specimen. Defaults land on
- * Right Grotesk regular so a bare `<BlockType />` shows a legible baseline.
+ * TG Rot regular at its default width so a bare `<BlockType />` shows
+ * a legible baseline. TG Rot runs weight 100 to 900 and width 64 to
+ * 172 (`WEIGHTS`, `WIDTH`); the theme declares no italic for it, so `italic`
+ * slants it (Special Gothic's axes from kol-styleguide 0.30.0 to the TG Rot default).
  *
  * **Position + color are the consumer's job.** BlockType owns no positioned
  * container, outline, or drag chrome, and inherits color by default
@@ -25,9 +28,10 @@ import { familyFor } from './typographyCuts.js'
  * nested `value` object is flattened to discrete props.
  *
  * Props:
- *   text         sample string (default 'Right Grotesk')
- *   cut          Right Grotesk cut key or 'mono' — resolved via familyFor
+ *   text         sample string (default 'TG Rot')
+ *   cut          'base' (TG Rot) or 'mono', resolved via familyFor
  *   weight       numeric font-weight (100–900)
+ *   width        font-stretch in percent (64–172, default 100); the mono ignores it
  *   italic       render the italic style
  *   size         font-size in px
  *   tracking     letter-spacing in em
@@ -43,9 +47,10 @@ import { familyFor } from './typographyCuts.js'
  *   style        inline-style overrides merged last
  */
 export default function BlockType({
-  text = 'Right Grotesk',
+  text = 'TG Rot',
   cut = 'base',
   weight = 400,
+  width = 100,
   italic = false,
   size = 48,
   tracking = 0,
@@ -64,8 +69,9 @@ export default function BlockType({
     <div
       className={className}
       style={{
-        fontFamily: `'${familyFor(cut)}', 'Right Grotesk', sans-serif`,
+        fontFamily: `'${familyFor(cut)}', sans-serif`,
         fontWeight: weight,
+        fontStretch: `${width}%`,
         fontStyle: italic ? 'italic' : 'normal',
         fontSize: `${size}px`,
         letterSpacing: `${tracking}em`,

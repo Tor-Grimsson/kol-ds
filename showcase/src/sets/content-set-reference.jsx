@@ -29,7 +29,7 @@ export const stage = 'full'
  * actually pass; the FACTS tables are transcribed from the box maps in source.
  * A drift between this page and the components is a real defect, not a stale doc. */
 
-const IMGS = ['01', '02', '03', '04', '05', '06'].map((n) => `/kol-images/tt-${n}.jpg`)
+const IMGS = ['01', '02', '03', '04', '05', '06'].map((n) => `/samples/photos/tt-${n}.jpg`)
 const Shot = ({ i = 0 }) => <img src={IMGS[i % IMGS.length]} alt="" />
 
 /* THE FOUR KINDS. `showcase` appears twice because one kind carries two

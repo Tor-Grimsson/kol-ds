@@ -1,0 +1,469 @@
+/* =============================================================================
+ * KOL INVERSE LADDERS — RETIRED ALIASES (plan-2026-12-03-color-styles-and-ladders W1.3)
+ *
+ * `fg-inverse`, `oq-inverse`, `fg-ab-inverse` and `oq-ab-inverse`: the four ladders, their 64 tokens and their
+ * `text-`, `bg-`, `border-` and hover classes, moved here verbatim from kol-opacity.css and kol-opaque.css, under the
+ * selectors they had. On the 30-day retirement ledger (docs/operations/01-release/04-retirements.md), 2026-12-03 to
+ * 2027-01-02. kol-theme still loads this file, so every name keeps resolving.
+ *
+ * What replaces them (his ruling 2026-12-03): a part that must read against the page sets its MODE on itself
+ * (`.light`, `.dark` or `data-theme`, which inherit the page's theme variant) and takes the plain `fg` and `oq` steps.
+ * The inverse SURFACE (`--kol-surface-inverse`, `--kol-surface-on-inverse`, `.bg-surface-inverse`) stays, as the
+ * backup for a part that has to flip by itself.
+ * ============================================================================= */
+
+/* ---- from kol-opacity.css: fg-inverse, fg-ab-inverse ---- */
+
+:root,
+:is([data-theme="light"], .light),
+:is([data-theme="dark"], .dark) {
+  --kol-fg-ab-inverse-01: color-mix(in srgb, var(--kol-color-ab-black) 1%, transparent);
+  --kol-fg-ab-inverse-02: color-mix(in srgb, var(--kol-color-ab-black) 2%, transparent);
+  --kol-fg-ab-inverse-04: color-mix(in srgb, var(--kol-color-ab-black) 4%, transparent);
+  --kol-fg-ab-inverse-06: color-mix(in srgb, var(--kol-color-ab-black) 6%, transparent);
+  --kol-fg-ab-inverse-08: color-mix(in srgb, var(--kol-color-ab-black) 8%, transparent);
+  --kol-fg-ab-inverse-12: color-mix(in srgb, var(--kol-color-ab-black) 12%, transparent);
+  --kol-fg-ab-inverse-16: color-mix(in srgb, var(--kol-color-ab-black) 16%, transparent);
+  --kol-fg-ab-inverse-24: color-mix(in srgb, var(--kol-color-ab-black) 24%, transparent);
+  --kol-fg-ab-inverse-32: color-mix(in srgb, var(--kol-color-ab-black) 32%, transparent);
+  --kol-fg-ab-inverse-40: color-mix(in srgb, var(--kol-color-ab-black) 40%, transparent);
+  --kol-fg-ab-inverse-48: color-mix(in srgb, var(--kol-color-ab-black) 48%, transparent);
+  --kol-fg-ab-inverse-64: color-mix(in srgb, var(--kol-color-ab-black) 64%, transparent);
+  --kol-fg-ab-inverse-72: color-mix(in srgb, var(--kol-color-ab-black) 72%, transparent);
+  --kol-fg-ab-inverse-80: color-mix(in srgb, var(--kol-color-ab-black) 80%, transparent);
+  --kol-fg-ab-inverse-88: color-mix(in srgb, var(--kol-color-ab-black) 88%, transparent);
+  --kol-fg-ab-inverse-96: color-mix(in srgb, var(--kol-color-ab-black) 96%, transparent);
+  --kol-fg-inverse-01: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 1%, transparent);
+  --kol-fg-inverse-02: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 2%, transparent);
+  --kol-fg-inverse-04: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 4%, transparent);
+  --kol-fg-inverse-06: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 6%, transparent);
+  --kol-fg-inverse-08: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 8%, transparent);
+  --kol-fg-inverse-12: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 12%, transparent);
+  --kol-fg-inverse-16: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 16%, transparent);
+  --kol-fg-inverse-24: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 24%, transparent);
+  --kol-fg-inverse-32: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 32%, transparent);
+  --kol-fg-inverse-40: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 40%, transparent);
+  --kol-fg-inverse-48: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 48%, transparent);
+  --kol-fg-inverse-64: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 64%, transparent);
+  --kol-fg-inverse-72: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 72%, transparent);
+  --kol-fg-inverse-80: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 80%, transparent);
+  --kol-fg-inverse-88: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 88%, transparent);
+  --kol-fg-inverse-96: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 96%, transparent);
+}
+
+:is([data-theme="dark"], .dark) {
+  --kol-fg-ab-inverse-01: color-mix(in srgb, var(--kol-color-ab-white) 1%, transparent);
+  --kol-fg-ab-inverse-02: color-mix(in srgb, var(--kol-color-ab-white) 2%, transparent);
+  --kol-fg-ab-inverse-04: color-mix(in srgb, var(--kol-color-ab-white) 4%, transparent);
+  --kol-fg-ab-inverse-06: color-mix(in srgb, var(--kol-color-ab-white) 6%, transparent);
+  --kol-fg-ab-inverse-08: color-mix(in srgb, var(--kol-color-ab-white) 8%, transparent);
+  --kol-fg-ab-inverse-12: color-mix(in srgb, var(--kol-color-ab-white) 12%, transparent);
+  --kol-fg-ab-inverse-16: color-mix(in srgb, var(--kol-color-ab-white) 16%, transparent);
+  --kol-fg-ab-inverse-24: color-mix(in srgb, var(--kol-color-ab-white) 24%, transparent);
+  --kol-fg-ab-inverse-32: color-mix(in srgb, var(--kol-color-ab-white) 32%, transparent);
+  --kol-fg-ab-inverse-40: color-mix(in srgb, var(--kol-color-ab-white) 40%, transparent);
+  --kol-fg-ab-inverse-48: color-mix(in srgb, var(--kol-color-ab-white) 48%, transparent);
+  --kol-fg-ab-inverse-64: color-mix(in srgb, var(--kol-color-ab-white) 64%, transparent);
+  --kol-fg-ab-inverse-72: color-mix(in srgb, var(--kol-color-ab-white) 72%, transparent);
+  --kol-fg-ab-inverse-80: color-mix(in srgb, var(--kol-color-ab-white) 80%, transparent);
+  --kol-fg-ab-inverse-88: color-mix(in srgb, var(--kol-color-ab-white) 88%, transparent);
+  --kol-fg-ab-inverse-96: color-mix(in srgb, var(--kol-color-ab-white) 96%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) {
+    --kol-fg-ab-inverse-01: color-mix(in srgb, var(--kol-color-ab-white) 1%, transparent);
+    --kol-fg-ab-inverse-02: color-mix(in srgb, var(--kol-color-ab-white) 2%, transparent);
+    --kol-fg-ab-inverse-04: color-mix(in srgb, var(--kol-color-ab-white) 4%, transparent);
+    --kol-fg-ab-inverse-06: color-mix(in srgb, var(--kol-color-ab-white) 6%, transparent);
+    --kol-fg-ab-inverse-08: color-mix(in srgb, var(--kol-color-ab-white) 8%, transparent);
+    --kol-fg-ab-inverse-12: color-mix(in srgb, var(--kol-color-ab-white) 12%, transparent);
+    --kol-fg-ab-inverse-16: color-mix(in srgb, var(--kol-color-ab-white) 16%, transparent);
+    --kol-fg-ab-inverse-24: color-mix(in srgb, var(--kol-color-ab-white) 24%, transparent);
+    --kol-fg-ab-inverse-32: color-mix(in srgb, var(--kol-color-ab-white) 32%, transparent);
+    --kol-fg-ab-inverse-40: color-mix(in srgb, var(--kol-color-ab-white) 40%, transparent);
+    --kol-fg-ab-inverse-48: color-mix(in srgb, var(--kol-color-ab-white) 48%, transparent);
+    --kol-fg-ab-inverse-64: color-mix(in srgb, var(--kol-color-ab-white) 64%, transparent);
+    --kol-fg-ab-inverse-72: color-mix(in srgb, var(--kol-color-ab-white) 72%, transparent);
+    --kol-fg-ab-inverse-80: color-mix(in srgb, var(--kol-color-ab-white) 80%, transparent);
+    --kol-fg-ab-inverse-88: color-mix(in srgb, var(--kol-color-ab-white) 88%, transparent);
+    --kol-fg-ab-inverse-96: color-mix(in srgb, var(--kol-color-ab-white) 96%, transparent);
+}
+}
+
+.bg-fg-inverse-01 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 1%, transparent); }
+.bg-fg-inverse-02 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 2%, transparent); }
+.bg-fg-inverse-04 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 4%, transparent); }
+.bg-fg-inverse-06 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 6%, transparent); }
+.bg-fg-inverse-08 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 8%, transparent); }
+.bg-fg-inverse-12 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 12%, transparent); }
+.bg-fg-inverse-16 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 16%, transparent); }
+.bg-fg-inverse-24 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 24%, transparent); }
+.bg-fg-inverse-32 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 32%, transparent); }
+.bg-fg-inverse-40 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 40%, transparent); }
+.bg-fg-inverse-48 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 48%, transparent); }
+.bg-fg-inverse-64 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 64%, transparent); }
+.bg-fg-inverse-72 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 72%, transparent); }
+.bg-fg-inverse-80 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 80%, transparent); }
+.bg-fg-inverse-88 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 88%, transparent); }
+.bg-fg-inverse-96 { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 96%, transparent); }
+.hover\:bg-fg-inverse-01:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 1%, transparent); }
+.hover\:bg-fg-inverse-02:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 2%, transparent); }
+.hover\:bg-fg-inverse-04:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 4%, transparent); }
+.hover\:bg-fg-inverse-06:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 6%, transparent); }
+.hover\:bg-fg-inverse-08:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 8%, transparent); }
+.hover\:bg-fg-inverse-12:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 12%, transparent); }
+.hover\:bg-fg-inverse-16:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 16%, transparent); }
+.hover\:bg-fg-inverse-24:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 24%, transparent); }
+.hover\:bg-fg-inverse-32:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 32%, transparent); }
+.hover\:bg-fg-inverse-40:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 40%, transparent); }
+.hover\:bg-fg-inverse-48:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 48%, transparent); }
+.hover\:bg-fg-inverse-64:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 64%, transparent); }
+.hover\:bg-fg-inverse-72:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 72%, transparent); }
+.hover\:bg-fg-inverse-80:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 80%, transparent); }
+.hover\:bg-fg-inverse-88:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 88%, transparent); }
+.hover\:bg-fg-inverse-96:hover { background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 96%, transparent); }
+.text-fg-inverse-01 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 1%, transparent); }
+.text-fg-inverse-02 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 2%, transparent); }
+.text-fg-inverse-04 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 4%, transparent); }
+.text-fg-inverse-06 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 6%, transparent); }
+.text-fg-inverse-08 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 8%, transparent); }
+.text-fg-inverse-12 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 12%, transparent); }
+.text-fg-inverse-16 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 16%, transparent); }
+.text-fg-inverse-24 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 24%, transparent); }
+.text-fg-inverse-32 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 32%, transparent); }
+.text-fg-inverse-40 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 40%, transparent); }
+.text-fg-inverse-48 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 48%, transparent); }
+.text-fg-inverse-64 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 64%, transparent); }
+.text-fg-inverse-72 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 72%, transparent); }
+.text-fg-inverse-80 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 80%, transparent); }
+.text-fg-inverse-88 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 88%, transparent); }
+.text-fg-inverse-96 { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 96%, transparent); }
+.hover\:text-fg-inverse-01:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 1%, transparent); }
+.hover\:text-fg-inverse-02:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 2%, transparent); }
+.hover\:text-fg-inverse-04:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 4%, transparent); }
+.hover\:text-fg-inverse-06:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 6%, transparent); }
+.hover\:text-fg-inverse-08:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 8%, transparent); }
+.hover\:text-fg-inverse-12:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 12%, transparent); }
+.hover\:text-fg-inverse-16:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 16%, transparent); }
+.hover\:text-fg-inverse-24:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 24%, transparent); }
+.hover\:text-fg-inverse-32:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 32%, transparent); }
+.hover\:text-fg-inverse-40:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 40%, transparent); }
+.hover\:text-fg-inverse-48:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 48%, transparent); }
+.hover\:text-fg-inverse-64:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 64%, transparent); }
+.hover\:text-fg-inverse-72:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 72%, transparent); }
+.hover\:text-fg-inverse-80:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 80%, transparent); }
+.hover\:text-fg-inverse-88:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 88%, transparent); }
+.hover\:text-fg-inverse-96:hover { color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 96%, transparent); }
+.border-fg-inverse-01 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 1%, transparent); }
+.border-fg-inverse-02 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 2%, transparent); }
+.border-fg-inverse-04 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 4%, transparent); }
+.border-fg-inverse-06 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 6%, transparent); }
+.border-fg-inverse-08 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 8%, transparent); }
+.border-fg-inverse-12 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 12%, transparent); }
+.border-fg-inverse-16 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 16%, transparent); }
+.border-fg-inverse-24 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 24%, transparent); }
+.border-fg-inverse-32 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 32%, transparent); }
+.border-fg-inverse-40 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 40%, transparent); }
+.border-fg-inverse-48 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 48%, transparent); }
+.border-fg-inverse-64 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 64%, transparent); }
+.border-fg-inverse-72 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 72%, transparent); }
+.border-fg-inverse-80 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 80%, transparent); }
+.border-fg-inverse-88 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 88%, transparent); }
+.border-fg-inverse-96 { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 96%, transparent); }
+.hover\:border-fg-inverse-01:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 1%, transparent); }
+.hover\:border-fg-inverse-02:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 2%, transparent); }
+.hover\:border-fg-inverse-04:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 4%, transparent); }
+.hover\:border-fg-inverse-06:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 6%, transparent); }
+.hover\:border-fg-inverse-08:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 8%, transparent); }
+.hover\:border-fg-inverse-12:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 12%, transparent); }
+.hover\:border-fg-inverse-16:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 16%, transparent); }
+.hover\:border-fg-inverse-24:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 24%, transparent); }
+.hover\:border-fg-inverse-32:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 32%, transparent); }
+.hover\:border-fg-inverse-40:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 40%, transparent); }
+.hover\:border-fg-inverse-48:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 48%, transparent); }
+.hover\:border-fg-inverse-64:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 64%, transparent); }
+.hover\:border-fg-inverse-72:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 72%, transparent); }
+.hover\:border-fg-inverse-80:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 80%, transparent); }
+.hover\:border-fg-inverse-88:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 88%, transparent); }
+.hover\:border-fg-inverse-96:hover { border-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) 96%, transparent); }
+.bg-fg-ab-inverse-01 { background-color: var(--kol-fg-ab-inverse-01); }
+.bg-fg-ab-inverse-02 { background-color: var(--kol-fg-ab-inverse-02); }
+.bg-fg-ab-inverse-04 { background-color: var(--kol-fg-ab-inverse-04); }
+.bg-fg-ab-inverse-06 { background-color: var(--kol-fg-ab-inverse-06); }
+.bg-fg-ab-inverse-08 { background-color: var(--kol-fg-ab-inverse-08); }
+.bg-fg-ab-inverse-12 { background-color: var(--kol-fg-ab-inverse-12); }
+.bg-fg-ab-inverse-16 { background-color: var(--kol-fg-ab-inverse-16); }
+.bg-fg-ab-inverse-24 { background-color: var(--kol-fg-ab-inverse-24); }
+.bg-fg-ab-inverse-32 { background-color: var(--kol-fg-ab-inverse-32); }
+.bg-fg-ab-inverse-40 { background-color: var(--kol-fg-ab-inverse-40); }
+.bg-fg-ab-inverse-48 { background-color: var(--kol-fg-ab-inverse-48); }
+.bg-fg-ab-inverse-64 { background-color: var(--kol-fg-ab-inverse-64); }
+.bg-fg-ab-inverse-72 { background-color: var(--kol-fg-ab-inverse-72); }
+.bg-fg-ab-inverse-80 { background-color: var(--kol-fg-ab-inverse-80); }
+.bg-fg-ab-inverse-88 { background-color: var(--kol-fg-ab-inverse-88); }
+.bg-fg-ab-inverse-96 { background-color: var(--kol-fg-ab-inverse-96); }
+.text-fg-ab-inverse-01 { color: var(--kol-fg-ab-inverse-01); }
+.text-fg-ab-inverse-02 { color: var(--kol-fg-ab-inverse-02); }
+.text-fg-ab-inverse-04 { color: var(--kol-fg-ab-inverse-04); }
+.text-fg-ab-inverse-06 { color: var(--kol-fg-ab-inverse-06); }
+.text-fg-ab-inverse-08 { color: var(--kol-fg-ab-inverse-08); }
+.text-fg-ab-inverse-12 { color: var(--kol-fg-ab-inverse-12); }
+.text-fg-ab-inverse-16 { color: var(--kol-fg-ab-inverse-16); }
+.text-fg-ab-inverse-24 { color: var(--kol-fg-ab-inverse-24); }
+.text-fg-ab-inverse-32 { color: var(--kol-fg-ab-inverse-32); }
+.text-fg-ab-inverse-40 { color: var(--kol-fg-ab-inverse-40); }
+.text-fg-ab-inverse-48 { color: var(--kol-fg-ab-inverse-48); }
+.text-fg-ab-inverse-64 { color: var(--kol-fg-ab-inverse-64); }
+.text-fg-ab-inverse-72 { color: var(--kol-fg-ab-inverse-72); }
+.text-fg-ab-inverse-80 { color: var(--kol-fg-ab-inverse-80); }
+.text-fg-ab-inverse-88 { color: var(--kol-fg-ab-inverse-88); }
+.text-fg-ab-inverse-96 { color: var(--kol-fg-ab-inverse-96); }
+.border-fg-ab-inverse-01 { border-color: var(--kol-fg-ab-inverse-01); }
+.border-fg-ab-inverse-02 { border-color: var(--kol-fg-ab-inverse-02); }
+.border-fg-ab-inverse-04 { border-color: var(--kol-fg-ab-inverse-04); }
+.border-fg-ab-inverse-06 { border-color: var(--kol-fg-ab-inverse-06); }
+.border-fg-ab-inverse-08 { border-color: var(--kol-fg-ab-inverse-08); }
+.border-fg-ab-inverse-12 { border-color: var(--kol-fg-ab-inverse-12); }
+.border-fg-ab-inverse-16 { border-color: var(--kol-fg-ab-inverse-16); }
+.border-fg-ab-inverse-24 { border-color: var(--kol-fg-ab-inverse-24); }
+.border-fg-ab-inverse-32 { border-color: var(--kol-fg-ab-inverse-32); }
+.border-fg-ab-inverse-40 { border-color: var(--kol-fg-ab-inverse-40); }
+.border-fg-ab-inverse-48 { border-color: var(--kol-fg-ab-inverse-48); }
+.border-fg-ab-inverse-64 { border-color: var(--kol-fg-ab-inverse-64); }
+.border-fg-ab-inverse-72 { border-color: var(--kol-fg-ab-inverse-72); }
+.border-fg-ab-inverse-80 { border-color: var(--kol-fg-ab-inverse-80); }
+.border-fg-ab-inverse-88 { border-color: var(--kol-fg-ab-inverse-88); }
+.border-fg-ab-inverse-96 { border-color: var(--kol-fg-ab-inverse-96); }
+
+/* ---- from kol-opaque.css: oq-inverse, oq-ab-inverse ---- */
+
+:root,
+:is([data-theme="light"], .light),
+:is([data-theme="dark"], .dark) {
+  --kol-oq-inverse-01: color-mix(in srgb, var(--kol-surface-on-inverse) 1%, var(--kol-surface-inverse));
+  --kol-oq-inverse-02: color-mix(in srgb, var(--kol-surface-on-inverse) 2%, var(--kol-surface-inverse));
+  --kol-oq-inverse-04: color-mix(in srgb, var(--kol-surface-on-inverse) 4%, var(--kol-surface-inverse));
+  --kol-oq-inverse-06: color-mix(in srgb, var(--kol-surface-on-inverse) 6%, var(--kol-surface-inverse));
+  --kol-oq-inverse-08: color-mix(in srgb, var(--kol-surface-on-inverse) 8%, var(--kol-surface-inverse));
+  --kol-oq-inverse-12: color-mix(in srgb, var(--kol-surface-on-inverse) 12%, var(--kol-surface-inverse));
+  --kol-oq-inverse-16: color-mix(in srgb, var(--kol-surface-on-inverse) 16%, var(--kol-surface-inverse));
+  --kol-oq-inverse-24: color-mix(in srgb, var(--kol-surface-on-inverse) 24%, var(--kol-surface-inverse));
+  --kol-oq-inverse-32: color-mix(in srgb, var(--kol-surface-on-inverse) 32%, var(--kol-surface-inverse));
+  --kol-oq-inverse-40: color-mix(in srgb, var(--kol-surface-on-inverse) 40%, var(--kol-surface-inverse));
+  --kol-oq-inverse-48: color-mix(in srgb, var(--kol-surface-on-inverse) 48%, var(--kol-surface-inverse));
+  --kol-oq-inverse-64: color-mix(in srgb, var(--kol-surface-on-inverse) 64%, var(--kol-surface-inverse));
+  --kol-oq-inverse-72: color-mix(in srgb, var(--kol-surface-on-inverse) 72%, var(--kol-surface-inverse));
+  --kol-oq-inverse-80: color-mix(in srgb, var(--kol-surface-on-inverse) 80%, var(--kol-surface-inverse));
+  --kol-oq-inverse-88: color-mix(in srgb, var(--kol-surface-on-inverse) 88%, var(--kol-surface-inverse));
+  --kol-oq-inverse-96: color-mix(in srgb, var(--kol-surface-on-inverse) 96%, var(--kol-surface-inverse));
+}
+
+.bg-oq-inverse-01 { background-color: var(--kol-oq-inverse-01); }
+.bg-oq-inverse-02 { background-color: var(--kol-oq-inverse-02); }
+.bg-oq-inverse-04 { background-color: var(--kol-oq-inverse-04); }
+.bg-oq-inverse-06 { background-color: var(--kol-oq-inverse-06); }
+.bg-oq-inverse-08 { background-color: var(--kol-oq-inverse-08); }
+.bg-oq-inverse-12 { background-color: var(--kol-oq-inverse-12); }
+.bg-oq-inverse-16 { background-color: var(--kol-oq-inverse-16); }
+.bg-oq-inverse-24 { background-color: var(--kol-oq-inverse-24); }
+.bg-oq-inverse-32 { background-color: var(--kol-oq-inverse-32); }
+.bg-oq-inverse-40 { background-color: var(--kol-oq-inverse-40); }
+.bg-oq-inverse-48 { background-color: var(--kol-oq-inverse-48); }
+.bg-oq-inverse-64 { background-color: var(--kol-oq-inverse-64); }
+.bg-oq-inverse-72 { background-color: var(--kol-oq-inverse-72); }
+.bg-oq-inverse-80 { background-color: var(--kol-oq-inverse-80); }
+.bg-oq-inverse-88 { background-color: var(--kol-oq-inverse-88); }
+.bg-oq-inverse-96 { background-color: var(--kol-oq-inverse-96); }
+.hover\:bg-oq-inverse-01:hover { background-color: var(--kol-oq-inverse-01); }
+.hover\:bg-oq-inverse-02:hover { background-color: var(--kol-oq-inverse-02); }
+.hover\:bg-oq-inverse-04:hover { background-color: var(--kol-oq-inverse-04); }
+.hover\:bg-oq-inverse-06:hover { background-color: var(--kol-oq-inverse-06); }
+.hover\:bg-oq-inverse-08:hover { background-color: var(--kol-oq-inverse-08); }
+.hover\:bg-oq-inverse-12:hover { background-color: var(--kol-oq-inverse-12); }
+.hover\:bg-oq-inverse-16:hover { background-color: var(--kol-oq-inverse-16); }
+.hover\:bg-oq-inverse-24:hover { background-color: var(--kol-oq-inverse-24); }
+.hover\:bg-oq-inverse-32:hover { background-color: var(--kol-oq-inverse-32); }
+.hover\:bg-oq-inverse-40:hover { background-color: var(--kol-oq-inverse-40); }
+.hover\:bg-oq-inverse-48:hover { background-color: var(--kol-oq-inverse-48); }
+.hover\:bg-oq-inverse-64:hover { background-color: var(--kol-oq-inverse-64); }
+.hover\:bg-oq-inverse-72:hover { background-color: var(--kol-oq-inverse-72); }
+.hover\:bg-oq-inverse-80:hover { background-color: var(--kol-oq-inverse-80); }
+.hover\:bg-oq-inverse-88:hover { background-color: var(--kol-oq-inverse-88); }
+.hover\:bg-oq-inverse-96:hover { background-color: var(--kol-oq-inverse-96); }
+.text-oq-inverse-01 { color: var(--kol-oq-inverse-01); }
+.text-oq-inverse-02 { color: var(--kol-oq-inverse-02); }
+.text-oq-inverse-04 { color: var(--kol-oq-inverse-04); }
+.text-oq-inverse-06 { color: var(--kol-oq-inverse-06); }
+.text-oq-inverse-08 { color: var(--kol-oq-inverse-08); }
+.text-oq-inverse-12 { color: var(--kol-oq-inverse-12); }
+.text-oq-inverse-16 { color: var(--kol-oq-inverse-16); }
+.text-oq-inverse-24 { color: var(--kol-oq-inverse-24); }
+.text-oq-inverse-32 { color: var(--kol-oq-inverse-32); }
+.text-oq-inverse-40 { color: var(--kol-oq-inverse-40); }
+.text-oq-inverse-48 { color: var(--kol-oq-inverse-48); }
+.text-oq-inverse-64 { color: var(--kol-oq-inverse-64); }
+.text-oq-inverse-72 { color: var(--kol-oq-inverse-72); }
+.text-oq-inverse-80 { color: var(--kol-oq-inverse-80); }
+.text-oq-inverse-88 { color: var(--kol-oq-inverse-88); }
+.text-oq-inverse-96 { color: var(--kol-oq-inverse-96); }
+.hover\:text-oq-inverse-01:hover { color: var(--kol-oq-inverse-01); }
+.hover\:text-oq-inverse-02:hover { color: var(--kol-oq-inverse-02); }
+.hover\:text-oq-inverse-04:hover { color: var(--kol-oq-inverse-04); }
+.hover\:text-oq-inverse-06:hover { color: var(--kol-oq-inverse-06); }
+.hover\:text-oq-inverse-08:hover { color: var(--kol-oq-inverse-08); }
+.hover\:text-oq-inverse-12:hover { color: var(--kol-oq-inverse-12); }
+.hover\:text-oq-inverse-16:hover { color: var(--kol-oq-inverse-16); }
+.hover\:text-oq-inverse-24:hover { color: var(--kol-oq-inverse-24); }
+.hover\:text-oq-inverse-32:hover { color: var(--kol-oq-inverse-32); }
+.hover\:text-oq-inverse-40:hover { color: var(--kol-oq-inverse-40); }
+.hover\:text-oq-inverse-48:hover { color: var(--kol-oq-inverse-48); }
+.hover\:text-oq-inverse-64:hover { color: var(--kol-oq-inverse-64); }
+.hover\:text-oq-inverse-72:hover { color: var(--kol-oq-inverse-72); }
+.hover\:text-oq-inverse-80:hover { color: var(--kol-oq-inverse-80); }
+.hover\:text-oq-inverse-88:hover { color: var(--kol-oq-inverse-88); }
+.hover\:text-oq-inverse-96:hover { color: var(--kol-oq-inverse-96); }
+.border-oq-inverse-01 { border-color: var(--kol-oq-inverse-01); }
+.border-oq-inverse-02 { border-color: var(--kol-oq-inverse-02); }
+.border-oq-inverse-04 { border-color: var(--kol-oq-inverse-04); }
+.border-oq-inverse-06 { border-color: var(--kol-oq-inverse-06); }
+.border-oq-inverse-08 { border-color: var(--kol-oq-inverse-08); }
+.border-oq-inverse-12 { border-color: var(--kol-oq-inverse-12); }
+.border-oq-inverse-16 { border-color: var(--kol-oq-inverse-16); }
+.border-oq-inverse-24 { border-color: var(--kol-oq-inverse-24); }
+.border-oq-inverse-32 { border-color: var(--kol-oq-inverse-32); }
+.border-oq-inverse-40 { border-color: var(--kol-oq-inverse-40); }
+.border-oq-inverse-48 { border-color: var(--kol-oq-inverse-48); }
+.border-oq-inverse-64 { border-color: var(--kol-oq-inverse-64); }
+.border-oq-inverse-72 { border-color: var(--kol-oq-inverse-72); }
+.border-oq-inverse-80 { border-color: var(--kol-oq-inverse-80); }
+.border-oq-inverse-88 { border-color: var(--kol-oq-inverse-88); }
+.border-oq-inverse-96 { border-color: var(--kol-oq-inverse-96); }
+
+:root,
+:is([data-theme="light"], .light) {
+  --kol-oq-ab-inverse-01: color-mix(in srgb, var(--kol-color-ab-black) 1%, var(--kol-color-ab-white));
+  --kol-oq-ab-inverse-02: color-mix(in srgb, var(--kol-color-ab-black) 2%, var(--kol-color-ab-white));
+  --kol-oq-ab-inverse-04: color-mix(in srgb, var(--kol-color-ab-black) 4%, var(--kol-color-ab-white));
+  --kol-oq-ab-inverse-06: color-mix(in srgb, var(--kol-color-ab-black) 6%, var(--kol-color-ab-white));
+  --kol-oq-ab-inverse-08: color-mix(in srgb, var(--kol-color-ab-black) 8%, var(--kol-color-ab-white));
+  --kol-oq-ab-inverse-12: color-mix(in srgb, var(--kol-color-ab-black) 12%, var(--kol-color-ab-white));
+  --kol-oq-ab-inverse-16: color-mix(in srgb, var(--kol-color-ab-black) 16%, var(--kol-color-ab-white));
+  --kol-oq-ab-inverse-24: color-mix(in srgb, var(--kol-color-ab-black) 24%, var(--kol-color-ab-white));
+  --kol-oq-ab-inverse-32: color-mix(in srgb, var(--kol-color-ab-black) 32%, var(--kol-color-ab-white));
+  --kol-oq-ab-inverse-40: color-mix(in srgb, var(--kol-color-ab-black) 40%, var(--kol-color-ab-white));
+  --kol-oq-ab-inverse-48: color-mix(in srgb, var(--kol-color-ab-black) 48%, var(--kol-color-ab-white));
+  --kol-oq-ab-inverse-64: color-mix(in srgb, var(--kol-color-ab-black) 64%, var(--kol-color-ab-white));
+  --kol-oq-ab-inverse-72: color-mix(in srgb, var(--kol-color-ab-black) 72%, var(--kol-color-ab-white));
+  --kol-oq-ab-inverse-80: color-mix(in srgb, var(--kol-color-ab-black) 80%, var(--kol-color-ab-white));
+  --kol-oq-ab-inverse-88: color-mix(in srgb, var(--kol-color-ab-black) 88%, var(--kol-color-ab-white));
+  --kol-oq-ab-inverse-96: color-mix(in srgb, var(--kol-color-ab-black) 96%, var(--kol-color-ab-white));
+  --kol-oq-ab-inverse-100: var(--kol-color-ab-black);
+}
+
+:is([data-theme="dark"], .dark) {
+  --kol-oq-ab-inverse-01: color-mix(in srgb, var(--kol-color-ab-white) 1%, var(--kol-color-ab-black));
+  --kol-oq-ab-inverse-02: color-mix(in srgb, var(--kol-color-ab-white) 2%, var(--kol-color-ab-black));
+  --kol-oq-ab-inverse-04: color-mix(in srgb, var(--kol-color-ab-white) 4%, var(--kol-color-ab-black));
+  --kol-oq-ab-inverse-06: color-mix(in srgb, var(--kol-color-ab-white) 6%, var(--kol-color-ab-black));
+  --kol-oq-ab-inverse-08: color-mix(in srgb, var(--kol-color-ab-white) 8%, var(--kol-color-ab-black));
+  --kol-oq-ab-inverse-12: color-mix(in srgb, var(--kol-color-ab-white) 12%, var(--kol-color-ab-black));
+  --kol-oq-ab-inverse-16: color-mix(in srgb, var(--kol-color-ab-white) 16%, var(--kol-color-ab-black));
+  --kol-oq-ab-inverse-24: color-mix(in srgb, var(--kol-color-ab-white) 24%, var(--kol-color-ab-black));
+  --kol-oq-ab-inverse-32: color-mix(in srgb, var(--kol-color-ab-white) 32%, var(--kol-color-ab-black));
+  --kol-oq-ab-inverse-40: color-mix(in srgb, var(--kol-color-ab-white) 40%, var(--kol-color-ab-black));
+  --kol-oq-ab-inverse-48: color-mix(in srgb, var(--kol-color-ab-white) 48%, var(--kol-color-ab-black));
+  --kol-oq-ab-inverse-64: color-mix(in srgb, var(--kol-color-ab-white) 64%, var(--kol-color-ab-black));
+  --kol-oq-ab-inverse-72: color-mix(in srgb, var(--kol-color-ab-white) 72%, var(--kol-color-ab-black));
+  --kol-oq-ab-inverse-80: color-mix(in srgb, var(--kol-color-ab-white) 80%, var(--kol-color-ab-black));
+  --kol-oq-ab-inverse-88: color-mix(in srgb, var(--kol-color-ab-white) 88%, var(--kol-color-ab-black));
+  --kol-oq-ab-inverse-96: color-mix(in srgb, var(--kol-color-ab-white) 96%, var(--kol-color-ab-black));
+  --kol-oq-ab-inverse-100: var(--kol-color-ab-white);
+}
+
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]):not(.light) {
+      --kol-oq-ab-inverse-01: color-mix(in srgb, var(--kol-color-ab-white) 1%, var(--kol-color-ab-black));
+      --kol-oq-ab-inverse-02: color-mix(in srgb, var(--kol-color-ab-white) 2%, var(--kol-color-ab-black));
+      --kol-oq-ab-inverse-04: color-mix(in srgb, var(--kol-color-ab-white) 4%, var(--kol-color-ab-black));
+      --kol-oq-ab-inverse-06: color-mix(in srgb, var(--kol-color-ab-white) 6%, var(--kol-color-ab-black));
+      --kol-oq-ab-inverse-08: color-mix(in srgb, var(--kol-color-ab-white) 8%, var(--kol-color-ab-black));
+      --kol-oq-ab-inverse-12: color-mix(in srgb, var(--kol-color-ab-white) 12%, var(--kol-color-ab-black));
+      --kol-oq-ab-inverse-16: color-mix(in srgb, var(--kol-color-ab-white) 16%, var(--kol-color-ab-black));
+      --kol-oq-ab-inverse-24: color-mix(in srgb, var(--kol-color-ab-white) 24%, var(--kol-color-ab-black));
+      --kol-oq-ab-inverse-32: color-mix(in srgb, var(--kol-color-ab-white) 32%, var(--kol-color-ab-black));
+      --kol-oq-ab-inverse-40: color-mix(in srgb, var(--kol-color-ab-white) 40%, var(--kol-color-ab-black));
+      --kol-oq-ab-inverse-48: color-mix(in srgb, var(--kol-color-ab-white) 48%, var(--kol-color-ab-black));
+      --kol-oq-ab-inverse-64: color-mix(in srgb, var(--kol-color-ab-white) 64%, var(--kol-color-ab-black));
+      --kol-oq-ab-inverse-72: color-mix(in srgb, var(--kol-color-ab-white) 72%, var(--kol-color-ab-black));
+      --kol-oq-ab-inverse-80: color-mix(in srgb, var(--kol-color-ab-white) 80%, var(--kol-color-ab-black));
+      --kol-oq-ab-inverse-88: color-mix(in srgb, var(--kol-color-ab-white) 88%, var(--kol-color-ab-black));
+      --kol-oq-ab-inverse-96: color-mix(in srgb, var(--kol-color-ab-white) 96%, var(--kol-color-ab-black));
+  --kol-oq-ab-inverse-100: var(--kol-color-ab-white);
+}
+}
+
+.bg-oq-ab-inverse-01 { background-color: var(--kol-oq-ab-inverse-01); }
+.bg-oq-ab-inverse-02 { background-color: var(--kol-oq-ab-inverse-02); }
+.bg-oq-ab-inverse-04 { background-color: var(--kol-oq-ab-inverse-04); }
+.bg-oq-ab-inverse-06 { background-color: var(--kol-oq-ab-inverse-06); }
+.bg-oq-ab-inverse-08 { background-color: var(--kol-oq-ab-inverse-08); }
+.bg-oq-ab-inverse-12 { background-color: var(--kol-oq-ab-inverse-12); }
+.bg-oq-ab-inverse-16 { background-color: var(--kol-oq-ab-inverse-16); }
+.bg-oq-ab-inverse-24 { background-color: var(--kol-oq-ab-inverse-24); }
+.bg-oq-ab-inverse-32 { background-color: var(--kol-oq-ab-inverse-32); }
+.bg-oq-ab-inverse-40 { background-color: var(--kol-oq-ab-inverse-40); }
+.bg-oq-ab-inverse-48 { background-color: var(--kol-oq-ab-inverse-48); }
+.bg-oq-ab-inverse-64 { background-color: var(--kol-oq-ab-inverse-64); }
+.bg-oq-ab-inverse-72 { background-color: var(--kol-oq-ab-inverse-72); }
+.bg-oq-ab-inverse-80 { background-color: var(--kol-oq-ab-inverse-80); }
+.bg-oq-ab-inverse-88 { background-color: var(--kol-oq-ab-inverse-88); }
+.bg-oq-ab-inverse-96 { background-color: var(--kol-oq-ab-inverse-96); }
+.hover\:bg-oq-ab-inverse-01:hover { background-color: var(--kol-oq-ab-inverse-01); }
+.hover\:bg-oq-ab-inverse-02:hover { background-color: var(--kol-oq-ab-inverse-02); }
+.hover\:bg-oq-ab-inverse-04:hover { background-color: var(--kol-oq-ab-inverse-04); }
+.hover\:bg-oq-ab-inverse-06:hover { background-color: var(--kol-oq-ab-inverse-06); }
+.hover\:bg-oq-ab-inverse-08:hover { background-color: var(--kol-oq-ab-inverse-08); }
+.hover\:bg-oq-ab-inverse-12:hover { background-color: var(--kol-oq-ab-inverse-12); }
+.hover\:bg-oq-ab-inverse-16:hover { background-color: var(--kol-oq-ab-inverse-16); }
+.hover\:bg-oq-ab-inverse-24:hover { background-color: var(--kol-oq-ab-inverse-24); }
+.hover\:bg-oq-ab-inverse-32:hover { background-color: var(--kol-oq-ab-inverse-32); }
+.hover\:bg-oq-ab-inverse-40:hover { background-color: var(--kol-oq-ab-inverse-40); }
+.hover\:bg-oq-ab-inverse-48:hover { background-color: var(--kol-oq-ab-inverse-48); }
+.hover\:bg-oq-ab-inverse-64:hover { background-color: var(--kol-oq-ab-inverse-64); }
+.hover\:bg-oq-ab-inverse-72:hover { background-color: var(--kol-oq-ab-inverse-72); }
+.hover\:bg-oq-ab-inverse-80:hover { background-color: var(--kol-oq-ab-inverse-80); }
+.hover\:bg-oq-ab-inverse-88:hover { background-color: var(--kol-oq-ab-inverse-88); }
+.hover\:bg-oq-ab-inverse-96:hover { background-color: var(--kol-oq-ab-inverse-96); }
+.text-oq-ab-inverse-01 { color: var(--kol-oq-ab-inverse-01); }
+.text-oq-ab-inverse-02 { color: var(--kol-oq-ab-inverse-02); }
+.text-oq-ab-inverse-04 { color: var(--kol-oq-ab-inverse-04); }
+.text-oq-ab-inverse-06 { color: var(--kol-oq-ab-inverse-06); }
+.text-oq-ab-inverse-08 { color: var(--kol-oq-ab-inverse-08); }
+.text-oq-ab-inverse-12 { color: var(--kol-oq-ab-inverse-12); }
+.text-oq-ab-inverse-16 { color: var(--kol-oq-ab-inverse-16); }
+.text-oq-ab-inverse-24 { color: var(--kol-oq-ab-inverse-24); }
+.text-oq-ab-inverse-32 { color: var(--kol-oq-ab-inverse-32); }
+.text-oq-ab-inverse-40 { color: var(--kol-oq-ab-inverse-40); }
+.text-oq-ab-inverse-48 { color: var(--kol-oq-ab-inverse-48); }
+.text-oq-ab-inverse-64 { color: var(--kol-oq-ab-inverse-64); }
+.text-oq-ab-inverse-72 { color: var(--kol-oq-ab-inverse-72); }
+.text-oq-ab-inverse-80 { color: var(--kol-oq-ab-inverse-80); }
+.text-oq-ab-inverse-88 { color: var(--kol-oq-ab-inverse-88); }
+.text-oq-ab-inverse-96 { color: var(--kol-oq-ab-inverse-96); }
+.border-oq-ab-inverse-01 { border-color: var(--kol-oq-ab-inverse-01); }
+.border-oq-ab-inverse-02 { border-color: var(--kol-oq-ab-inverse-02); }
+.border-oq-ab-inverse-04 { border-color: var(--kol-oq-ab-inverse-04); }
+.border-oq-ab-inverse-06 { border-color: var(--kol-oq-ab-inverse-06); }
+.border-oq-ab-inverse-08 { border-color: var(--kol-oq-ab-inverse-08); }
+.border-oq-ab-inverse-12 { border-color: var(--kol-oq-ab-inverse-12); }
+.border-oq-ab-inverse-16 { border-color: var(--kol-oq-ab-inverse-16); }
+.border-oq-ab-inverse-24 { border-color: var(--kol-oq-ab-inverse-24); }
+.border-oq-ab-inverse-32 { border-color: var(--kol-oq-ab-inverse-32); }
+.border-oq-ab-inverse-40 { border-color: var(--kol-oq-ab-inverse-40); }
+.border-oq-ab-inverse-48 { border-color: var(--kol-oq-ab-inverse-48); }
+.border-oq-ab-inverse-64 { border-color: var(--kol-oq-ab-inverse-64); }
+.border-oq-ab-inverse-72 { border-color: var(--kol-oq-ab-inverse-72); }
+.border-oq-ab-inverse-80 { border-color: var(--kol-oq-ab-inverse-80); }
+.border-oq-ab-inverse-88 { border-color: var(--kol-oq-ab-inverse-88); }
+.border-oq-ab-inverse-96 { border-color: var(--kol-oq-ab-inverse-96); }

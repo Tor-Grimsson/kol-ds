@@ -7,7 +7,7 @@ export default function SpecimenSpecPreview() {
     <SpecimenSpec
       label="Heading 01"
       meta={[
-        ['Family', 'Right Grotesk'],
+        ['Family', 'Special Gothic'],
         ['Weight', '700'],
         ['Size', '48px'],
         ['Line height', '52px'],

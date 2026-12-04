@@ -1,5 +1,30 @@
 # @kolkrabbi/kol-styleguide
 
+## 0.31.0 — 2026-12-03
+
+Pairs with kol-theme 0.251.0. Peer `@kolkrabbi/kol-theme` >=0.251.0 (the `TG Rot` face BlockType draws).
+
+- **BREAKING, `BlockType` and `typographyCuts` are on TG Rot's axes:** `WEIGHTS` is the seven named weights, 100 to 900; `WIDTH` is `{ min: 64, max: 172, default: 100 }`; `familyFor` returns `'TG Rot'` for any cut but `mono`. BlockType's default text is `'TG Rot'`.
+- `TypeLab`'s cut labels say TG Rot Narrow and TG Rot Compact.
+
+## 0.30.0 — 2026-12-03
+
+Pairs with kol-theme 0.250.0. Peer `@kolkrabbi/kol-theme` >=0.249.0 (the `Special Gothic` face BlockType draws).
+
+- **BREAKING, `BlockType` and `typographyCuts` are on Special Gothic's own axes:** `WEIGHTS` is 400 to 700 (Regular, Medium, SemiBold, Bold); new `WIDTH` (`{ min: 75, max: 125, default: 100 }`) and BlockType's `width` prop (font-stretch in percent, default 100); `CUTS` is `base` (Special Gothic) and `mono`, and `familyFor` returns `'Special Gothic'` for any cut but `mono`. The Right Grotesk cut keys (`Narrow`, `Compact`, `Tall`, `Wide`, `Spatial`, `Tight`, `Text`) draw Special Gothic at the `width` you pass. BlockType's default text is `'Special Gothic'`.
+- **`SpecimenLive` / `readMeta`:** the sans weight names are the standard ones (100 Thin to 900 Black, 600 SemiBold), and with no `typefaceNames.sans` the typeface is the rendered family's own name, its pinned-width suffix dropped; `Tight` is read as a width.
+- **`TypeLab`'s default faces** are labelled Special Gothic Narrow, Special Gothic Compact and Inter (the families were already the tokens).
+
+## 0.29.0 — 2026-12-03
+
+Pairs with kol-theme 0.249.0.
+
+- **The Specimen kit takes a font as classes:** a font descriptor may carry `className` (a class that sets the family) and `stepClass` (a prefix; `stepClass` + a step is the set's class for that step, e.g. `kol-sans-` + `d1`). With them, `SpecimenRamp`, `SpecimenRampRow`, `SpecimenFontCard`, `SpecimenFontSheet`, `SpecimenFontFace`, `SpecimenDisplay`, `SpecimenWeights` and `SpecimenWeightsRow` set no inline `font-family`, and a ramp row takes its family, size and line height from the step's class. `SpecimenSample` gains `className` for the same. A descriptor with only `family` renders as before.
+
+## 0.28.0 — 2026-12-03
+
+- **BREAKING (moved asset path): `ColorLab`'s forms are read from `/samples/shapes/`** (`form-02`, `05`, `09`, `13`), no longer `/kol-vector/`. Move those four files in your `public/`. Until 2027-01-02 the old path is still read as a second mask layer, so either folder works (04-retirements.md).
+
 ## 0.27.0 — 2026-11-12
 
 - **`CardLogo`**'s framework switch is a bare `ToggleSwitch` inside a `LabeledControl` (ToggleSwitch `label` is deprecated in kol-component 0.377.0); the words unchanged.

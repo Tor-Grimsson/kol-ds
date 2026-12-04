@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-framework
 
+## 0.75.0 — 2026-12-03
+
+- **BREAKING (moved asset path): `PortalFooter`'s mark is `/identity/kolkrabbi/kolkrabbi-favicon.svg`**, no longer `/favicon/favicon.svg`. Serve kol-icons' `identity/kolkrabbi/kolkrabbi-favicon.svg` at that path. No repo in the estate renders this component, so it moves without an alias.
+
 ## 0.74.0 — 2026-11-08
 
 - Renders `IconLoader` (kol-icons' `Icon`, renamed; `Icon` is its deprecated alias). Peer `@kolkrabbi/kol-icons` >=0.68.0.
