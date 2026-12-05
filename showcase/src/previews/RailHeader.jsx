@@ -14,7 +14,7 @@ export default function RailHeaderPreview({ variant = 'default' }) {
     </div>
   )
   return (
-    <div className="dark flex w-[264px] flex-col gap-4 rounded-[var(--kol-float-menu-r)] bg-surface-secondary p-4">
+    <div className="dark flex w-[264px] flex-col gap-4 rounded-[var(--kol-app-menu-r)] bg-surface-secondary p-4">
       <RailHeader title="Inspector" />
     </div>
   )

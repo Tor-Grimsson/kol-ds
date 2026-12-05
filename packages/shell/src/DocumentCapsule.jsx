@@ -11,8 +11,8 @@ const THEME_WORDS = ['kolbox', 'folio']
 /**
  * DocumentCapsule — The open document's capsule (float-everything W5 row 71, 2026-11-04): 48 tall, the way back (at full
  * ink, oq-96 — his frame 19:6067, plan-2026-11-05-float-editor W1.3), the
- * name (`kol-float-panel`) with a ▾ that opens its rows (the float menu), and the save state (`kol-float-label`,
- * oq-64). The exploration's `Document pill` (kol-float--style 9:9358).
+ * name (`kol-app-panel`) with a ▾ that opens its rows (the float menu), and the save state (`kol-app-label`,
+ * oq-64). The exploration's `Document pill` (style-float--kol-ds-ui 9:9358).
  *
  * @param {string}   name       the document
  * @param {string}   status     the save state, verbatim ("Saved")
@@ -67,15 +67,15 @@ export default function DocumentCapsule({ name, status, statusIcon, onBack, menu
           {/* inline: the theme's menu-trigger rule sets the well at 3-class weight, a utility class cannot reach it */}
           <MenuTrigger open={hasMenu && open} iconRight="chevron-down" aria-haspopup="menu" aria-expanded={hasMenu ? open : undefined}
             onClick={hasMenu ? undefined : onMenu}
-            style={{ '--kol-tone-bg': 'transparent', '--kol-float-px-md': 'var(--kol-spacing-2)' }}>
+            style={{ '--kol-tone-bg': 'transparent', '--kol-app-px-md': 'var(--kol-spacing-2)' }}>
             {name}
           </MenuTrigger>
         </span>
       ) : (
-        <span className="kol-float-panel text-emphasis">{name}</span>
+        <span className="kol-app-panel text-emphasis">{name}</span>
       )}
       {status && (
-        <span className="kol-float-label text-oq-64 inline-flex items-center gap-1">
+        <span className="kol-app-label text-oq-64 inline-flex items-center gap-1">
           {statusIcon && <IconLoader name={statusIcon} size={16} />}
           {status}
         </span>

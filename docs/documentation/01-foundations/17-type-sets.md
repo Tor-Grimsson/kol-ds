@@ -3,7 +3,7 @@ title: Type sets
 type: reference
 status: draft
 created: 2026-11-14
-updated: 2026-11-22
+updated: 2026-12-04
 description: The article, site and research sets and the Folio reader, each role mapped to its step on the type ramp
 aliases:
   - type-sets
@@ -33,7 +33,7 @@ The library's `↳ Typography` page shows the sets in two tiers:
 
 | Tier | Sets | What it is |
 |---|---|---|
-| font sets | `sans`, `mono`, `serif`, `ui` | The whole 48-step ramp in one font (Special Gothic, JetBrains Mono, Malromur, Inter); weight is a variable mode. `ui` also lists the `card` and `float` styles, which are picks from its ramp |
+| font sets | `sans`, `mono`, `serif`, `ui` | The whole 48-step ramp in one font (`sans` the font mode's own: TG Rot by default, Special Gothic, Inter, JetBrains Mono or TG Malromur under `data-font`; JetBrains Mono, Malromur, Inter); weight is a variable mode. `ui` also lists the `card` and `float` styles, which are picks from its ramp |
 | markdown sets | `article`, `site`, `research`, `folio`, `workshop` | The styles one `MarkdownPage` variant uses, with its own fonts |
 
 The font sets are general and wide; a markdown set does not depend on them.

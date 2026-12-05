@@ -7,7 +7,7 @@
  * list source — "social media command center · TODOIST · 124d"); `onPrev` adds ← and `action` + `onAction` a labelled
  * float button ("Archive"), and then the moves sit in their own row under the meta, ← → first (13:5037). */
 import { Button } from '@kolkrabbi/kol-component'
-import { SHEET, PRESS } from './_shared/float.js'
+import { SHEET, PRESS } from './_shared/card.js'
 
 export default function CaptureCard({ image, src, title, meta, onPrev, onNext, action, onAction, onOpen, className = '' }) {
   const Frame = onOpen ? 'button' : 'div'
@@ -17,13 +17,13 @@ export default function CaptureCard({ image, src, title, meta, onPrev, onNext, a
   return (
     <section className={`${SHEET} flex flex-col p-4 ${className}`.trim()}>
       {pic && (
-        <Frame type={onOpen ? 'button' : undefined} onClick={onOpen} className={`block w-full aspect-[5/3] rounded-[var(--kol-float-list-r)] overflow-hidden bg-fg-08 mb-3 ${onOpen ? PRESS : ''}`}>
+        <Frame type={onOpen ? 'button' : undefined} onClick={onOpen} className={`block w-full aspect-[5/3] rounded-[var(--kol-app-list-r)] overflow-hidden bg-fg-08 mb-3 ${onOpen ? PRESS : ''}`}>
           {pic}
         </Frame>
       )}
-      <span className="kol-float-body text-fg-96 truncate">{title}</span>
+      <span className="kol-app-body text-fg-96 truncate">{title}</span>
       <span className="flex items-end justify-between gap-4 mt-2">
-        <span className="kol-float-timecode text-fg-64">{meta}</span>
+        <span className="kol-app-timecode text-fg-64">{meta}</span>
         {!row && next}
       </span>
       {row && (

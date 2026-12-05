@@ -303,7 +303,7 @@ function FloatNav({ items = [], currentPath = '/', onNavigate, actions = [], sha
  * @param {boolean} collapsibleH collapse-h (plan-2026-11-12-one-header W11; was `foldable`, aliased): the pill — a sideways swipe
  *                              folds it into the right edge tab; the inline capsule — it collapses to its LAST item (the
  *                              play/pause, one button in both states) + the timecode + any item that is lit (Loop on); ONE
- *                              regular 12 chevron (`--kol-float-chev-sm`, oq-64) directly left of the play/pause, Figma-style:
+ *                              regular 12 chevron (`--kol-app-chev-sm`, oq-64) directly left of the play/pause, Figma-style:
  *                              ‹ collapsed, › expanded; the other items open to its left, so the play/pause and the right
  *                              edge never move. It starts collapsed (`defaultCollapsedH`, default true) and remembers the
  *                              choice (localStorage `kol-float-transport:collapsed-h`)
@@ -312,7 +312,7 @@ function FloatNav({ items = [], currentPath = '/', onNavigate, actions = [], sha
  * @param {Object|string} timecode  THE TIMECODE (float-everything W5 rows 69 · 70, 2026-11-04): `{ current, total? }` (or the
  *                               current alone) drawn by `Timecode` INSIDE the pill, after the slots — TabsRow's `trailing`
  *                               (kol-component ≥0.335.0); the slots stay where a pill without it puts them. Unset, no readout
- * @param {boolean} inline       THE DESKTOP CAPSULE (plan-2026-11-04-float-operational W1.2; kol-float--style 9:8791): at ≥ md
+ * @param {boolean} inline       THE DESKTOP CAPSULE (plan-2026-11-04-float-operational W1.2; style-float--kol-ds-ui 9:8791): at ≥ md
  *                               the transport is a 48 capsule IN FLOW where the consumer places it — 6 in, the float
  *                               Buttons (ghost, icon-only, 36) 4 apart, the lit slot fg-16, each named by the float Tooltip,
  *                               the Timecode 12 in after them (374 wide with a timecode); a `sheetFor` slot opens its rows
@@ -396,8 +396,8 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
         {shown.map(slot)}
         {main && (
           <button type="button" aria-label={isH ? 'Show transport controls' : 'Hide transport controls'} aria-expanded={!isH} onClick={toggleH} data-collapse-h=""
-            className="inline-flex h-9 w-4 shrink-0 items-center justify-center rounded-full text-oq-64 hover:text-oq-96 cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-float-focus)]">
-            <IconLoader name={isH ? 'chevron-left' : 'chevron-right'} size="var(--kol-float-chev-sm)" />
+            className="inline-flex h-9 w-4 shrink-0 items-center justify-center rounded-full text-oq-64 hover:text-oq-96 cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)]">
+            <IconLoader name={isH ? 'chevron-left' : 'chevron-right'} size="var(--kol-app-chev-sm)" />
           </button>
         )}
         {main && slot(main)}

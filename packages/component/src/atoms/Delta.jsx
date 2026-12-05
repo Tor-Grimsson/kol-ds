@@ -17,11 +17,11 @@ const ARROW = { up: 'arrow-upright', down: 'arrow-downright' }
 export default function Delta({ value, direction = 'up', from, fromLabel = 'from', className = '' }) {
   return (
     <span className={`inline-flex items-center gap-2 ${className}`.trim()}>
-      <span className="inline-flex items-center gap-1 kol-float-timecode text-fg-emphasis">
+      <span className="inline-flex items-center gap-1 kol-app-timecode text-fg-emphasis">
         {ARROW[direction] && <IconLoader name={ARROW[direction]} size={12} className="text-oq-96" />}
         {value}
       </span>
-      {from != null && <span className="kol-float-hint text-fg-64">{fromLabel} {from}</span>}
+      {from != null && <span className="kol-app-hint text-fg-64">{fromLabel} {from}</span>}
     </span>
   )
 }

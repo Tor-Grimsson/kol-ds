@@ -1,5 +1,11 @@
 # @kolkrabbi/kol-shell
 
+## 0.141.0 — 2026-12-05
+
+Needs kol-theme ≥ 0.252.0 (peer floor raised: the `--kol-app-*` tokens live there).
+
+- **The float style's names are `app`:** AppFloatNav, ToolRail, PropertyRail, MenuBar, RailFlyout, RailTrigger, DocumentCapsule, ReaderBar, Timecode, TopControlsBar, GlobalActions, CanvasReadouts, RailDisplayControls, WorkspaceStrips and FloatActionMenu wear `kol-app-*` and read `--kol-app-*` and `--kol-font-family-sans` where they wore `kol-float-*`. Names only: nothing renders differently, and the components keep their names.
+
 ## 0.140.0 — 2026-12-03
 
 Needs kol-component ≥ 0.401.0 (peer floor raised).

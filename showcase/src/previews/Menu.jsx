@@ -9,7 +9,7 @@ export function Card() {
 
 /* the base: a MenuTrigger and rows as data — a MenuLabel, rows with icons, the dot (the current pick) and key caps, a MenuDivider, a flyout
  * (MenuFlyout) and a disabled row with its reason; `search` puts the field above the rows */
-export const variants = ['rows', 'search', 'groups', 'head']
+export const variants = ['rows', 'search', 'groups', 'head', 'tall', 'long']
 export const tones = CONTROL_TONES
 export const aligns = ALIGNS
 
@@ -41,8 +41,30 @@ function GroupsMenu() {
   )
 }
 
+/* tall (2026-12-04): `size="lg"`, rows 40, as Figma's Create menu (MenuKolboxAsFigma) */
+const TALL = [
+  { label: 'New patch', icon: 'grid', onClick: noop },
+  { label: 'New tuned form', icon: 'pen-tool', onClick: noop },
+  { divider: true },
+  { label: 'New folder…', icon: 'folder', onClick: noop },
+  { label: 'Open file…', icon: 'upload', onClick: noop },
+]
+
 export default function MenuPreview({ variant = 'rows', tone, align = 'start' }) {
   if (variant === 'groups') return <GroupsMenu />
+  /* long (2026-12-04): a trigger that fills a 200 rail head, its long name cut, the chevron in place (ButtonKolboxTriggerPillFocus) */
+  if (variant === 'long') return (
+    <div className={`flex min-h-[380px] w-full items-start justify-center ${toneWrap(tone)}`}>
+      <Menu align={align} rootClassName="flex w-[200px] min-w-0" items={ROWS}
+        trigger={({ open, props }) => <MenuTrigger open={open} size="lg" leading={<Avatar initial="K" size="24" />} chevron className="w-full min-w-0" {...props}>Kolkrabbi studio workspace, the long name</MenuTrigger>} />
+    </div>
+  )
+  if (variant === 'tall') return (
+    <div className={`flex min-h-[380px] w-full items-start justify-center ${toneWrap(tone)}`}>
+      <Menu align={align} defaultOpen stayOpen size="lg" minWidth={224} items={TALL}
+        trigger={({ open, props }) => <MenuTrigger open={open} chevron {...props}>More</MenuTrigger>} />
+    </div>
+  )
   /* head (2026-12-03): a lg trigger with a leading Avatar and the chevron, the menu headed by the avatar over the name */
   if (variant === 'head') return (
     <div className={`flex min-h-[380px] w-full items-start justify-center ${toneWrap(tone)}`}>

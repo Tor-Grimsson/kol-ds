@@ -4,7 +4,7 @@ import Button from '../atoms/Button.jsx'
 
 /**
  * ReadingActions — What to do with the selected passage. `Highlight · Note · Copy · ···` (float-everything W11 row 147,
- * 2026-11-04 — kol-float--style W2.9 `Selected passage actions`). A 40 capsule on `surface-secondary` holding sm float
+ * 2026-11-04 — style-float--kol-ds-ui W2.9 `Selected passage actions`). A 40 capsule on `surface-secondary` holding sm float
  * buttons in the quiet tone, each glyph (oq) and its word, the More ··· last as an icon-only round. Floats over the
  * selection; the consumer places it.
  *

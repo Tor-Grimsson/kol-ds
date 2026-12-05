@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { TreeRow } from '@kolkrabbi/kol-component'
+import { IconToggle, TreeRow } from '@kolkrabbi/kol-component'
 
 export const stage = 'sm'
 export const sizes = ['sm', 'xs', 'md', 'lg']
@@ -11,6 +11,8 @@ export default function TreeRowPreview({ size = 'sm', variant = 'default' }) {
   /* list (kolbox's ListRow, a plain prop since plan-2026-11-29-one-set-fold W5) */
   if (variant === 'list') return (
     <div className="flex w-60 flex-col gap-1">
+      {/* `leading`: a control before the name (the type lab's eye), beside the row's button, the name 28 in */}
+      <TreeRow list label="Version 1" active leading={<IconToggle size="2xs" icon="eye-on" label="Hide Version 1" pressed onClick={() => {}} />} />
       <TreeRow list label="Page 1" active />
       <TreeRow list label="Page 2" />
       <TreeRow list tree expanded icon="square" label="Group" />

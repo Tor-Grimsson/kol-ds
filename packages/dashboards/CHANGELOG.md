@@ -1,5 +1,11 @@
 # @kolkrabbi/kol-dashboards
 
+## 0.19.0 — 2026-12-05
+
+Needs kol-theme ≥ 0.252.0 (peer floor raised: the `--kol-app-*` tokens live there).
+
+- **The float style's names are `app`:** the cards, `Legend` and `WeeklyBars` wear `kol-app-*` classes and read `--kol-app-*` where they used the `float` names; the cards' shared module `cards/_shared/float.js` is `cards/_shared/card.js`, the same three exports (package-internal, not exported, so no alias). Names only: nothing renders differently.
+
 ## 0.18.0 — 2026-11-27
 
 - **BREAKING: float is out** (ARCHITECTURE §8, 2026-11-27, no aliases). `FloatCard` is gone; `Card`, `StatTiles`, `RankedList` and `LineChart` lose `variant="float"` and its float-only props.

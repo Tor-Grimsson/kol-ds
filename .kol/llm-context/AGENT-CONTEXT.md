@@ -25,9 +25,13 @@ The maintenance home + npm host + showcase for the KOL design system. See `ARCHI
 
 ## Figma page setup — one source
 
-Every KOL Figma page follows `~/.claude/skills/kol-figma/PAGE-SETUP.md` (the kol-figma skill): the Atoms page copied whole. Read it before any Figma brief; never restate it.
+KOL Figma pages follow `~/.claude/skills/kol-figma/PAGE-SETUP.md` (the kol-figma skill) by default: a guide since 2026-12-04, a departure is named in the report; util parts and `doc` colours hold without exception. Read it before any Figma brief; never restate it.
 
-## 🏁 Current state (2026-12-04 — TG Rot is the default font, font modes in code and Figma)
+## 🏁 Current state (2026-12-05 — type in Figma, float is app, nine fxr tickets, published)
+
+Both type plans are built and closed. Published: kol-theme 0.252.0 (BREAKING: `--kol-ui-row-weight` is the role weight, the list row weight is `--kol-ui-list-row-weight`), kol-component 0.405.0, kol-shell 0.141.0, kol-dashboards 0.19.0, kol-styleguide 0.32.0, kol-icons 0.78.0. The float style's names are `app` in code and Figma; ui type roles are variables a theme sets; the editor icons have no kolbox folder. Owed, his clicks: publish the library, accept in util, delete the empty Styleguide page. Parked on his word: `lobby/inbox/LibraryWebsitePagesOffLive.md`. Log: `session-log/2026-12-05-type-in-figma-float-is-app-nine-fxr-tickets-published.md`.
+
+## Current state (2026-12-04 — TG Rot is the default font, font modes in code and Figma)
 
 `plan-2026-12-03-font-modes-tg-rot-default.md` is built. TG Rot fills Right Grotesk's place (the three slot tokens in `kol-typography.css`), and `data-font` on the root switches to `special-gothic`, `inter`, `jetbrains-mono` or `malromur` (`kol-typography-modes.css`); the showcase has a "Font" row in settings and runs on port 5170. Published: kol-theme 0.251.0, kol-styleguide 0.31.0, kol-brand-template 0.5.1. Figma's `kol-typography` has TG Rot first. His: publish the library, accept the update in util. Known: Figma's Narrow and Compact draw narrower than code (named cuts only, he said fine); mode findings are in `15-type-ramp.md`. Never start work on a message that mixes a go with a question: ask first. Log: `session-log/2026-12-04-tg-rot-default-font-modes-in-code-and-figma.md`.
 
@@ -42,10 +46,6 @@ Seventeen kol-fxr tickets built code only and closed: kol-theme 0.243.0, kol-com
 ## Current state (2026-12-03 night — the library in the Atoms setup, published)
 
 `❖ kol-ds-ui--library` (renamed, key unchanged) follows the kol-figma skill's `PAGE-SETUP.md` on every page, holds the 50 KOL brand colors with a Themes frame on ↳ Colors, takes its doc colors from `❖ kol-ds-ui--util`, and is published. Figma files are named `<mark> <repo>--<name>` (table in `plan-2026-11-29-figma-files.md`). Next: close the two library tickets (LibraryKolboxBehindCode needs its per-row resolution first), then util's Cover relink (W3 of `plan-2026-12-03-util-off-kolbox.md`). Parked on his word: `plan-2026-12-03-color-styles-and-ladders.md` (color styles for the ink ladders, inverse out of the code) and brand as its own entity. Log: `session-log/2026-12-03-library-in-the-atoms-setup-brand-colors-file-names.md`.
-
-## Current state (2026-12-03 later — Figma page setup has one source)
-
-The Figma page setup (Atoms copied whole, width ladder 1200/1600/2000/2200/2400, one width per section) lives only in `~/.claude/skills/kol-figma/PAGE-SETUP.md`; LAW 24, the skill, the agent, ARCHITECTURE §9 and memory point there. util is in that setup, with a reference page `↳ Template`. Log: `session-log/2026-12-03-figma-page-setup-one-source.md`.
 
 ## Repo standup (2026-06-15)
 

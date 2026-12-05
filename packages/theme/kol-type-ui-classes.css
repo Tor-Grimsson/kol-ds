@@ -6,32 +6,65 @@
  * `.kol-kolbox-*` class as a second selector, marked by an alias comment; kol-type-kolbox-classes.css imports this file.
  *
  * Eleven roles, carried value for value from kolbox's own steps (apps/kolbox/src/index.css: text-title … text-rail-title),
- * as float's are in kol-type-float-classes.css. Each class sets family, size, weight and line-height. Sizes are fixed: a
- * kolbox role is a control-sized voice, not a fluid one. The families are the theme's own (`--kol-font-family-sans`,
- * `--kol-font-family-mono`), as kolbox reads them, so a theme variant that sets its families reaches these roles too.
+ * as the app roles are in kol-type-app-classes.css. Sizes are fixed: a ui role is a control-sized voice, not a fluid one.
  *
- *   role        size / weight / lh    use
- *   title       16 / 500 / 22         a window's or a rail's title line
- *   rail-title  14 / 500 / 20         the selection's name in a rail's header
- *   body        14 / 400 / 20         body text
- *   document    13 / 500 / 22         the file's name (rail and top rail)
- *   brand       15 / 600 / 21         the KOL mark's word
- *   section     11 / 500 / 16         a section heading
- *   label       11 / 500 / 16         control labels
- *   row         11 / 400 / 16         list and menu rows
- *   help        11 / 400 / 15         help and hints
- *   value       12 / 400 / 16  mono   values in fields
- *   meta        10 / 400 / 14  mono   metadata
+ * THE UI TYPE SET (2026-12-05, his ruling): every role reads its family, size, line height, weight and letter spacing from
+ * a variable, `--kol-ui-<role>-font`, `-text`, `-text-lh`, `-weight`, `-text-ls` (the pattern of `--kol-ui-text`, `-lh`,
+ * `-ls` and the theme weights `--kol-ui-title-weight`, `--kol-ui-label-weight`). A theme sets its own value for a role
+ * only from a measurement (Figma's own UI); the base values are below. Where a base value is another variable (the
+ * theme's family, a ramp step, the shared ui text, the title weight) it is the fallback in the class, so it resolves where
+ * the class is used (a nested theme, a font mode); a base value that is a number is a `:root` value here.
+ * One base value stays a number in the class: the label role's weight, the fallback 500. `--kol-ui-label-weight` is left
+ * unset in the base theme because components read it with fallbacks of their own (450 in the menu, 400 in the dropdown).
+ * `--kol-ui-row-weight` is the row role's weight since 2026-12-05 (his ruling, no exception to the pattern); the
+ * components' list row weight it used to carry (OptionRow, TreeRow `list`, Breadcrumb; 450 in kolbox dark) is
+ * `--kol-ui-list-row-weight`, set in kol-color.css.
+ * An unset `-text-ls` leaves the role's letter spacing inherited, as it was.
+ *
+ *   role        size / weight / lh    base values                                          use
+ *   title       16 / 500 / 22         --kol-ui-title-text, -text-lh; --kol-ui-title-weight  a window's or a rail's title line
+ *   rail-title  14 / 500 / 20         T5; the title weight                                  the selection's name in a rail's header
+ *   body        14 / 400 / 20         T5                                                    body text
+ *   document    13 / 500 / 22         the title weight                                      the file's name (rail and top rail)
+ *   brand       15 / 600 / 21                                                               the KOL mark's word
+ *   section     11 / 500 / 16         --kol-ui-text, -lh, -ls; the title weight             a section heading
+ *   label       11 / 500 / 16         --kol-ui-text, -lh, -ls; --kol-ui-label-weight        control labels
+ *   row         11 / 400 / 16         --kol-ui-text, -lh, -ls                               list and menu rows
+ *   help        11 / 400 / 15                                                               help and hints
+ *   value       12 / 400 / 16  mono   L6                                                    values in fields
+ *   meta        10 / 400 / 14  mono                                                         metadata
+ *
+ * Theme sets: kolbox, `value` (below). kolbox's title, label and list row weights are in kol-color.css (dark).
  */
 
-.kol-ui-title, /* alias */ .kol-kolbox-title      { font-family: var(--kol-font-family-sans); font-size: 16px; font-weight: var(--kol-ui-title-weight, 500); line-height: 22px; }
-.kol-ui-rail-title, /* alias */ .kol-kolbox-rail-title { font-family: var(--kol-font-family-sans); font-size: 14px; font-weight: var(--kol-ui-title-weight, 500); line-height: 20px; }
-.kol-ui-body, /* alias */ .kol-kolbox-body       { font-family: var(--kol-font-family-sans); font-size: 14px; font-weight: 400; line-height: 20px; }
-.kol-ui-document, /* alias */ .kol-kolbox-document   { font-family: var(--kol-font-family-sans); font-size: 13px; font-weight: var(--kol-ui-title-weight, 500); line-height: 22px; }
-.kol-ui-brand, /* alias */ .kol-kolbox-brand      { font-family: var(--kol-font-family-sans); font-size: 15px; font-weight: 600; line-height: 21px; }
-.kol-ui-section, /* alias */ .kol-kolbox-section    { font-family: var(--kol-font-family-sans); font-size: var(--kol-ui-text); font-weight: var(--kol-ui-title-weight, 500); line-height: var(--kol-ui-text-lh); letter-spacing: var(--kol-ui-text-ls); }
-.kol-ui-label, /* alias */ .kol-kolbox-label      { font-family: var(--kol-font-family-sans); font-size: var(--kol-ui-text); font-weight: var(--kol-ui-label-weight, 500); line-height: var(--kol-ui-text-lh); letter-spacing: var(--kol-ui-text-ls); }
-.kol-ui-row, /* alias */ .kol-kolbox-row        { font-family: var(--kol-font-family-sans); font-size: var(--kol-ui-text); font-weight: 400; line-height: var(--kol-ui-text-lh); letter-spacing: var(--kol-ui-text-ls); }
-.kol-ui-help, /* alias */ .kol-kolbox-help       { font-family: var(--kol-font-family-sans); font-size: 11px; font-weight: 400; line-height: 15px; }
-.kol-ui-value, /* alias */ .kol-kolbox-value      { font-family: var(--kol-font-family-mono); font-size: 12px; font-weight: 400; line-height: 16px; }
-.kol-ui-meta, /* alias */ .kol-kolbox-meta       { font-family: var(--kol-font-family-mono); font-size: 10px; font-weight: 400; line-height: 14px; }
+:root {
+  --kol-ui-title-text: 16px; --kol-ui-title-text-lh: 22px; --kol-ui-title-weight: 500;
+  --kol-ui-body-weight: 400;
+  --kol-ui-document-text: 13px; --kol-ui-document-text-lh: 22px;
+  --kol-ui-brand-text: 15px; --kol-ui-brand-text-lh: 21px; --kol-ui-brand-weight: 600;
+  --kol-ui-row-weight: 400;
+  --kol-ui-help-text: 11px; --kol-ui-help-text-lh: 15px; --kol-ui-help-weight: 400;
+  --kol-ui-value-weight: 400;
+  --kol-ui-meta-text: 10px; --kol-ui-meta-text-lh: 14px; --kol-ui-meta-weight: 400;
+}
+
+/* kolbox's set. value: Figma's X, Y and rotation fields measure Inter 11 / 16 at 450 (his ruling 2026-12-05 on
+   InputKolboxInterAndStepArrows row 1, "yes, for kolbox only"); the theme's sans is Inter, 11 / 16 is T7 */
+[data-theme-variant="kolbox"] {
+  --kol-ui-value-font: var(--kol-font-family-sans);
+  --kol-ui-value-text: var(--kol-ramp-size-t7);
+  --kol-ui-value-text-lh: var(--kol-ramp-line-height-t7);
+  --kol-ui-value-weight: 450;
+}
+
+.kol-ui-title, /* alias */ .kol-kolbox-title { font-family: var(--kol-ui-title-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-title-text); font-weight: var(--kol-ui-title-weight); line-height: var(--kol-ui-title-text-lh); letter-spacing: var(--kol-ui-title-text-ls); }
+.kol-ui-rail-title, /* alias */ .kol-kolbox-rail-title { font-family: var(--kol-ui-rail-title-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-rail-title-text, var(--kol-ramp-size-t5)); font-weight: var(--kol-ui-rail-title-weight, var(--kol-ui-title-weight)); line-height: var(--kol-ui-rail-title-text-lh, var(--kol-ramp-line-height-t5)); letter-spacing: var(--kol-ui-rail-title-text-ls); }
+.kol-ui-body, /* alias */ .kol-kolbox-body { font-family: var(--kol-ui-body-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-body-text, var(--kol-ramp-size-t5)); font-weight: var(--kol-ui-body-weight); line-height: var(--kol-ui-body-text-lh, var(--kol-ramp-line-height-t5)); letter-spacing: var(--kol-ui-body-text-ls); }
+.kol-ui-document, /* alias */ .kol-kolbox-document { font-family: var(--kol-ui-document-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-document-text); font-weight: var(--kol-ui-document-weight, var(--kol-ui-title-weight)); line-height: var(--kol-ui-document-text-lh); letter-spacing: var(--kol-ui-document-text-ls); }
+.kol-ui-brand, /* alias */ .kol-kolbox-brand { font-family: var(--kol-ui-brand-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-brand-text); font-weight: var(--kol-ui-brand-weight); line-height: var(--kol-ui-brand-text-lh); letter-spacing: var(--kol-ui-brand-text-ls); }
+.kol-ui-section, /* alias */ .kol-kolbox-section { font-family: var(--kol-ui-section-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-section-text, var(--kol-ui-text)); font-weight: var(--kol-ui-section-weight, var(--kol-ui-title-weight)); line-height: var(--kol-ui-section-text-lh, var(--kol-ui-text-lh)); letter-spacing: var(--kol-ui-section-text-ls, var(--kol-ui-text-ls)); }
+.kol-ui-label, /* alias */ .kol-kolbox-label { font-family: var(--kol-ui-label-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-label-text, var(--kol-ui-text)); font-weight: var(--kol-ui-label-weight, 500); line-height: var(--kol-ui-label-text-lh, var(--kol-ui-text-lh)); letter-spacing: var(--kol-ui-label-text-ls, var(--kol-ui-text-ls)); }
+.kol-ui-row, /* alias */ .kol-kolbox-row { font-family: var(--kol-ui-row-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-row-text, var(--kol-ui-text)); font-weight: var(--kol-ui-row-weight); line-height: var(--kol-ui-row-text-lh, var(--kol-ui-text-lh)); letter-spacing: var(--kol-ui-row-text-ls, var(--kol-ui-text-ls)); }
+.kol-ui-help, /* alias */ .kol-kolbox-help { font-family: var(--kol-ui-help-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-help-text); font-weight: var(--kol-ui-help-weight); line-height: var(--kol-ui-help-text-lh); letter-spacing: var(--kol-ui-help-text-ls); }
+.kol-ui-value, /* alias */ .kol-kolbox-value { font-family: var(--kol-ui-value-font, var(--kol-font-family-mono)); font-size: var(--kol-ui-value-text, var(--kol-ramp-size-l6)); font-weight: var(--kol-ui-value-weight); line-height: var(--kol-ui-value-text-lh, var(--kol-ramp-line-height-l6)); letter-spacing: var(--kol-ui-value-text-ls); }
+.kol-ui-meta, /* alias */ .kol-kolbox-meta { font-family: var(--kol-ui-meta-font, var(--kol-font-family-mono)); font-size: var(--kol-ui-meta-text); font-weight: var(--kol-ui-meta-weight); line-height: var(--kol-ui-meta-text-lh); letter-spacing: var(--kol-ui-meta-text-ls); }

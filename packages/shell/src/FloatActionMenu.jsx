@@ -19,7 +19,7 @@ import { MenuFloatRows } from '@kolkrabbi/kol-component'
  * @param {string}   [className]
  *
  * The button's ladder (FloatActionStatesAndMotion, kol-website 2026-11-04): rest the solid inverted circle with the float
- * shadow · hover the same fill at `--kol-float-hover-opacity` · pressed `--kol-float-press-scale` · open the × on the same
+ * shadow · hover the same fill at `--kol-app-hover-opacity` · pressed `--kol-app-press-scale` · open the × on the same
  * fill and shadow (`.kol-float-action`).
  */
 export default function FloatActionMenu({ actions, icon = 'more', iconMotion = 'rotate', motion = true, className = '' }) {

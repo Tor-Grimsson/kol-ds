@@ -49,9 +49,10 @@ export function MenuTrigger({ open = false, iconOnly, icon, iconComponent, leadi
    * *"its not supposed to be solid, only bg on hover … no hover just click … only [...] has hover"*); the ⋮ keeps it */
   /* `leading` and `chevron` (kol-fxr's rail heads, 2026-12-03): the node and the label in their own row, so the theme
    * spaces them (`--kol-menu-trigger-lead-gap`), the chevron the Button's own (`--kol-btn-chevron`) */
+  /* a long name is cut with an ellipsis and the chevron keeps its place (ButtonKolboxTriggerPillFocus, kol-fxr 2026-12-04) */
   const body = leading != null
     ? <span className="kol-menu-trigger-body inline-flex min-w-0 items-center">{leading}<span className="min-w-0 truncate">{children}</span></span>
-    : children
+    : chevron ? <span className="min-w-0 truncate">{children}</span> : children
   const cls = `kol-menu-trigger kol-menu-trigger--quiet${leading != null ? ' kol-menu-trigger--lead' : ''}${chevron ? ' kol-menu-trigger--chevron' : ''} ${rest.className ?? ''}`.trim()
   return <Button variant="tab" size={size} pressed={open} iconLeft={leading != null ? undefined : icon} iconRight={chevron ? 'chevron-down' : undefined} iconComponent={iconComponent} {...rest} className={cls}>{body}</Button>
 }
@@ -136,6 +137,7 @@ const GAP = { 'left-start': 8, 'right-start': 8 }
  *   offset    the gap (default 4; a fused panel -1, a point anchor 4, beside 8)
  *   search · minWidth · panelClassName (the panel's class) · panelStyle · aria-label · accent · children (above the rows;
  *             a function gets `{ close }`); head (above the search and the rows, outside their scroll: `MenuHead`)
+ *   size      'lg': rows on the lg rung, 40 high (Figma's Create menu, MenuKolboxAsFigma 2026-12-04); unset the theme's row
  *   variant   'kolbox' | 'folio' are accepted and do nothing: the theme draws the look (on the retirement ledger)
  *
  * The keys, every menu (kolbox's): the panel takes focus on open; the arrows move the lit row, Enter picks (or opens a
@@ -147,7 +149,7 @@ const GAP = { 'left-start': 8, 'right-start': 8 }
 export function Menu({
   items, groups, onSelect, trigger, anchor, placement, align = 'start', minWidth, offset, defaultOpen = false,
   open: openProp, onOpenChange, onClose, stayOpen = false, closeOnSelect = true, fused = false, search, role = 'menu',
-  panelClassName = '', panelStyle, rootClassName, className = '', accent, 'aria-label': ariaLabel, nested = false, head,
+  panelClassName = '', panelStyle, rootClassName, className = '', accent, 'aria-label': ariaLabel, nested = false, head, size,
   variant, children, // eslint-disable-line no-unused-vars
 }) {
   const [own, setOwn] = useState(defaultOpen)
@@ -229,7 +231,16 @@ export function Menu({
   useLayoutEffect(() => {
     if (wasOpen.current && !open && trigger) {
       const f = document.activeElement
-      if (!f || f === document.body) rootRef.current?.querySelector('button, [href], [tabindex]:not([tabindex="-1"])')?.focus({ preventScroll: true })
+      if (!f || f === document.body) {
+        /* marked while it holds the returned focus, so a theme can keep its ring for Tab (kolbox: Escape is a key, and
+           the browser would ring the trigger); the mark goes when the focus leaves */
+        const t = rootRef.current?.querySelector('button, [href], [tabindex]:not([tabindex="-1"])')
+        if (t) {
+          t.setAttribute('data-focus-returned', '')
+          t.addEventListener('blur', () => t.removeAttribute('data-focus-returned'), { once: true })
+          t.focus({ preventScroll: true })
+        }
+      }
     }
     wasOpen.current = open
   }, [open, trigger])
@@ -299,7 +310,7 @@ export function Menu({
       ) : !a && <span ref={here} hidden />}
       {open && (
         <PopoverPanel popover={popover} panel={false} focus={false} panelRef={mount}
-          className={`kol-menu-panel${fused ? ' kol-menu-panel--fused' : ' w-max'} outline-none ${panelClassName}`.replace(/\s+/g, ' ').trim()}
+          className={`kol-menu-panel${fused ? ' kol-menu-panel--fused' : ' w-max'}${size === 'lg' ? ' kol-menu-panel--lg' : ''} outline-none ${panelClassName}`.replace(/\s+/g, ' ').trim()}
           style={{ ...ambient, ...(minWidth ? { minWidth } : null), ...panelStyle }}
           floatingProps={{
             tabIndex: -1, 'aria-label': ariaLabel, 'data-menu-panel': '', 'data-overlay': 'menu', 'data-kolbox-overlay': 'menu', 'data-kolbox-menu': '',

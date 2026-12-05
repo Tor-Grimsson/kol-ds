@@ -22,6 +22,8 @@ export default function ButtonPreview({ variant = 'default', tone = 'default', s
       <Button {...p} iconLeft="plus">With icon</Button>
       <Button {...p} iconOnly="settings-01" />
       <Button {...p} disabled>Disabled</Button>
+      {/* the pill (2026-12-04): `radius="full"`; kolbox 16 in at each side, Figma's create buttons */}
+      <Button {...p} radius="full" iconLeft="plus">Pill</Button>
       {/* variant="field" (2026-12-03): a field-looking button that opens a popover, lit while it is open; `muted` the off look */}
       <div className="flex w-56 flex-col gap-2">
         <Button variant="field" size={size} iconComponent={<span className="size-4 rounded-[var(--kol-radius-2)] bg-[linear-gradient(90deg,#ffcf33,#3366ff)]" />} pressed>Linear</Button>

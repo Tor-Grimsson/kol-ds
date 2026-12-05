@@ -20,9 +20,9 @@ import IconGlyph from '../utilities/IconGlyph.jsx'
  *   plan-2026-11-29-one-set-fold W3 run 2), the trigger only: the xs Avatar (20) on the chip's fill then the 12 chevron in
  *   oq-64, 4 apart, the accent's focus line. No menu (its host has none to open); `items` and `align` are not read. Other
  *   props land on the button. Chrome in kol-theme `.kol-account-chip`, the fill `--kol-account-chip-fill` (kolbox the field).
- *   kolbox draws Figma's chip, 51 by 24 (AccountMenuShowsName amendment, kol-fxr 2026-12-03): the picture at 24, the chevron
- *   on its own 24 disc in the field ringed 2 in the ground, the 28 box 3 over the picture's edge, 2 in at the right
- *   (`--kol-account-chip-avatar`, `-caret-*`, `-pr`)
+ *   kolbox draws Figma's chip, 47 by 24 (AvatarRingInsideAndAccountChip, kol-fxr 2026-12-04; was 51 by 24): the picture at
+ *   24 on top, in a 2 cut of the ground, its 1px ring inside; the chevron on its own flat 24 disc in the field, 5 under the
+ *   picture's edge (`--kol-account-chip-avatar`, `-avatar-cut`, `-cut-color`, `-avatar-ring`, `-caret-*`, `-pr`)
  * @param {boolean} [showName=false]  draws `name` inside the one trigger (kol-fxr's Home rail foot, 2026-12-03), the UI
  *   text in the ink, truncating; compact: after the chip (picture, caret, then the name 8 after), full form: 8 after the circle; the trigger then fills its row. Both forms; the full form's
  *   trigger is `MenuTrigger` with the circle as its `leading`

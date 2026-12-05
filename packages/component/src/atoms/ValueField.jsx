@@ -12,11 +12,11 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
  * @param {'sm'|'md'|'lg'} [size]  the float height (default md)
  * @param {string} [className]
  */
-const H = { sm: 'h-[var(--kol-float-h-sm)] px-3 text-[length:var(--kol-float-t-sm)]', md: 'h-[var(--kol-float-h-md)] px-4 text-[length:var(--kol-float-t-md)]', lg: 'h-[var(--kol-float-h-lg)] px-5 text-[length:var(--kol-float-t-lg)]' }
+const H = { sm: 'h-[var(--kol-app-h-sm)] px-3 text-[length:var(--kol-app-t-sm)]', md: 'h-[var(--kol-app-h-md)] px-4 text-[length:var(--kol-app-t-md)]', lg: 'h-[var(--kol-app-h-lg)] px-5 text-[length:var(--kol-app-t-lg)]' }
 
 export default function ValueField({ children, icon, prefix, size = 'md', className = '', ...rest }) {
   return (
-    <span className={`inline-flex items-center gap-2 rounded-full bg-[var(--kol-float-well)] font-[family-name:var(--kol-font-family-float)] font-medium leading-none text-fg-emphasis ${H[size] ?? H.md} ${className}`.trim()} {...rest}>
+    <span className={`inline-flex items-center gap-2 rounded-full bg-[var(--kol-app-well)] font-[family-name:var(--kol-font-family-sans)] font-medium leading-none text-fg-emphasis ${H[size] ?? H.md} ${className}`.trim()} {...rest}>
       {prefix ?? (icon && <IconLoader name={icon} size={14} className="text-oq-64" />)}
       {children}
     </span>

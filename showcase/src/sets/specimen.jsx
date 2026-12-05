@@ -1,8 +1,7 @@
 import { useMemo } from 'react'
 import { Table } from '@kolkrabbi/kol-component'
 import {
-  SpecimenSheet, SpecimenFooterGroup, SpecimenNote, SpecimenDisplay, SpecimenFontCard,
-  SpecimenFontSheet, SpecimenRamp, SpecimenWeights,
+  SpecimenSheet, SpecimenFooterGroup, SpecimenDisplay, SpecimenFontCard, SpecimenFontSheet, SpecimenRamp,
 } from '@kolkrabbi/kol-styleguide'
 import {
   INTER, SPECIAL_GOTHIC, MONO, interTracking, RAMP_TABLE_COLUMNS, rampTableRows, PARTS_COLUMNS, PARTS_ROWS, NOTE,
@@ -21,10 +20,7 @@ export const meta = {
 export const stage = 'full'
 
 const Notes = () => (
-  <SpecimenFooterGroup title="Notes" showTitle={false}>
-    <SpecimenNote label="NOTE 1" text={NOTE} />
-    <SpecimenNote label="NOTE 2" text={NOTE} />
-  </SpecimenFooterGroup>
+  <SpecimenFooterGroup title="Notes" showTitle={false} notes={[{ label: 'NOTE 1', text: NOTE }, { label: 'NOTE 2', text: NOTE }]} />
 )
 
 /* the six views of Figma Previews (2153:1973): the table alone, the font card, the mono card, the font sheet with its
@@ -67,7 +63,7 @@ export default function SpecimenSet() {
         />
       </div>
       <SpecimenSheet content={rampContent} footer={rampFooter} />
-      <SpecimenSheet content={rampContent} footer={rampFooter} showAside aside={<SpecimenWeights font={inter} />} />
+      <SpecimenSheet content={rampContent} footer={rampFooter} showAside aside={<SpecimenRamp weights font={inter} />} />
       {/* the library's sans set (node 2261:37816, its 1832 wide frame, light): Special Gothic on the ramp, from the
         * kol-sans-<step> classes */}
       <div data-theme="light" className="w-[1832px] shrink-0 bg-surface-primary">

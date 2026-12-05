@@ -27,14 +27,17 @@ const SIZE_MAP = {
  *                           atom never builds a URL
  * @param {string} [alt='']  photo alt text
  * @param {'xs'|'24'|'sm'|'md'|'lg'|'xl'} [size='sm']  `xs` is 20, a rail row's glyph; `24` the 24 disc
- * @param {boolean} [ring=false]  a 1px line round the disc, outside it, so the disc keeps its size
+ * @param {boolean} [ring=false]  a 1px line inside the disc, so the disc measures its size (was outside); its colour `--kol-avatar-ring`, unset the ui line (kolbox the ink at 40%)
  * @param {() => void} [onRemove]  the avatar becomes a button that removes; an x over a scrim shows on hover and focus
  * @param {string} [removeLabel='Remove picture']  the button's name
  */
 export default function Avatar({ initial, src, alt = '', size = 'sm', ring = false, onRemove, removeLabel = 'Remove picture', className = '' }) {
   const sizeCls = SIZE_MAP[size] ?? SIZE_MAP.sm
   const [failed, setFailed] = useState(false)
-  const ringCls = ring ? ' ring-1 ring-[var(--kol-ui-line,var(--kol-oq-08))]' : ''
+  /* inside the disc (AvatarRingInsideAndAccountChip, kol-fxr 2026-12-04, Figma's 1px inset line at white 40%): an outline
+   * pulled in by its width, so it draws over a photo too and the disc measures its size. Its colour is the theme's
+   * (`--kol-avatar-ring`, kolbox the ink at 40%); unset the ui line it always was (ruled 2026-12-05) */
+  const ringCls = ring ? ' outline-1 -outline-offset-1 outline-[color:var(--kol-avatar-ring,var(--kol-ui-line,var(--kol-oq-08)))]' : ''
   const shell = `kol-avatar rounded-full bg-surface-secondary shrink-0 ${sizeCls}${ringCls} ${onRemove ? '' : className}`
 
   const disc = src && !failed ? (

@@ -4,7 +4,7 @@ export const stage = 'md'
 
 /* a typeset jacket, as a reader app would draw one — the tile only sizes it */
 export const Jacket = ({ title = 'The Waves', author = 'Virginia Woolf', edition = 'The folio editions' }) => (
-  <div className="relative w-full h-full" style={{ background: '#a9c3d9', color: '#354e66', fontFamily: 'var(--kol-font-family-float)' }}>
+  <div className="relative w-full h-full" style={{ background: '#a9c3d9', color: '#354e66', fontFamily: 'var(--kol-font-family-sans)' }}>
     <span className="absolute left-[7.5%] top-[5%] text-[3.5cqw] font-semibold uppercase tracking-[0.3em]" style={{ fontSize: '0.56em' }}>{edition}</span>
     <span className="absolute left-[7.5%] top-[13.5%] right-[7.5%] font-bold leading-[1.02] tracking-[-0.03em] whitespace-pre-line" style={{ fontSize: '2.1em' }}>{title.replace(' ', '\n')}</span>
     {[0.39, 0.59, 0.8].map((t) => <span key={t} className="absolute left-0 right-0" style={{ top: `${t * 100}%`, height: '10.3%', background: '#eeeadc' }} />)}

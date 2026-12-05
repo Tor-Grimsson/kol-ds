@@ -230,7 +230,8 @@ const Button = ({
     const fieldLead = isField && !iconLeft && !iconLeftHover && isValidElement(iconComponent)
     if (iconLeft || iconRight || iconLeftHover || iconRightHover || tail || fieldLead) {
       return (
-        <span className={isField ? 'flex min-w-0 items-center' : 'flex items-center'} style={{ gap: iconGap ?? 'var(--kol-btn-gap, 8px)' }}>
+        /* min-w-0: a label that truncates can shrink inside a button its caller sizes; the glyphs never do (.kol-btn-svg) */
+        <span className="flex min-w-0 items-center" style={{ gap: iconGap ?? 'var(--kol-btn-gap, 8px)' }}>
           {fieldLead ? <span className="inline-flex shrink-0">{iconComponent}</span> : (iconLeft || iconLeftHover) && renderIcon(iconLeft, iconLeftHover)}
           {isField ? <span className="min-w-0 truncate">{children}</span> : children}
           {(iconRight || iconRightHover) && renderIcon(iconRight, iconRightHover)}

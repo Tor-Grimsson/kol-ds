@@ -1131,7 +1131,11 @@
    `.kol-color-popover-rule--kolbox`): the rule between the picker and the page's swatches, `--kol-color-popover-line`
    (unset: none), the kolbox theme its one edge */
 .kol-color-popover-rule { background-color: var(--kol-color-popover-line); }
-[data-theme-variant="kolbox"] .kol-color-popover-rule { --kol-color-popover-line: var(--kol-ui-line); }
+/* the old name, kept for one window after it shipped removed (2026-11-29) while kol-fxr's PopoverPaint still draws its
+   rule with it (plan-2026-12-05-closing W4.1); every rule above and below reads it beside the new one */
+/* @deprecated 2026-12-05 → kol-color-popover-rule */
+.kol-color-popover-rule--kolbox { background-color: var(--kol-color-popover-line); }
+[data-theme-variant="kolbox"] :is(.kol-color-popover-rule, /* alias */ .kol-color-popover-rule--kolbox) { --kol-color-popover-line: var(--kol-ui-line); }
 
 /* TimelineDock layers (kolbox's MotionTimeline, `layers` since W4 run 2): 200 high (480 expanded, `--kol-timeline-h`), the
    panel fill, every line `--kol-rail-line`; the name column the docked rail's width; the lanes on the ground; clips and

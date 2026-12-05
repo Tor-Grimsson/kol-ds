@@ -266,6 +266,16 @@ accrues entries and never closes.
 
 | | Entry | About | Staged | Closed | State |
 |---|---|---|---|---|---|
+| 🟢 | [KolboxDefaultsFxrStillSets](done/KolboxDefaultsFxrStillSets.md) | **kol-fxr** — kolbox: seven defaults fxr still sets on KOL controls (the Input's label font, the account chip's cut colour, a pill's gap after a tile, the menu trigger's chevron spacing and open border, the Menu's label gap and group line), each measured with and without fxr's override | 2026-12-05 | 2026-12-05 | `closed` — **kol-theme 0.253.0 and kol-component 0.406.0** live; adopted in kol-fxr, receipt returned |
+| 🟢 | [ButtonKolboxTriggerPillFocus](done/ButtonKolboxTriggerPillFocus.md) | **kol-fxr** — kolbox `Button`: the menu trigger as Figma (hover fill, label 500, corners 4, chevron holds its place), a pill shape, joined corners 5, and no focus ring | 2026-12-04 | 2026-12-05 | `closed` — **kol-theme 0.252.0 and kol-component 0.405.0** live; item 2 ruled no; receipt to kol-fxr |
+| 🟢 | [MenuKolboxAsFigma](done/MenuKolboxAsFigma.md) | **kol-fxr** — kolbox `Menu`: panel and row corners, group spacing and label, 24 icon column, a 40 row, the dim row and position of an open submenu, measured against Figma | 2026-12-04 | 2026-12-05 | `closed` — **kol-theme 0.252.0 and kol-component 0.405.0** live; receipt to kol-fxr |
+| 🟢 | [AvatarRingInsideAndAccountChip](done/AvatarRingInsideAndAccountChip.md) | **kol-fxr** — `Avatar`: the ring inside the circle; the compact account chip 47 by 24 with the avatar on top, as Figma | 2026-12-04 | 2026-12-05 | `closed` — **kol-theme 0.252.0 and kol-component 0.405.0** live; receipt to kol-fxr |
+| 🟢 | [InputKolboxInterAndStepArrows](done/InputKolboxInterAndStepArrows.md) | **kol-fxr** — small kolbox `Input`: Inter 11 / 16 at 450; step arrows as a feature | 2026-12-04 | 2026-12-05 | `closed` — **kol-theme 0.252.0 and kol-component 0.405.0** live; receipt to kol-fxr |
+| 🟢 | [OptionRowAndTagSearchRows](done/OptionRowAndTagSearchRows.md) | **kol-fxr** — `OptionRow` and `Tag`: row heights 40 and 48, a 24 leading column, the hint in the row's type, a 24 filter chip, as Figma's search panel | 2026-12-04 | 2026-12-05 | `closed` — **kol-theme 0.252.0 and kol-component 0.405.0** live; receipt to kol-fxr |
+| 🟢 | [TreeRowListLeadingSlot](done/TreeRowListLeadingSlot.md) | **kol-fxr** — `TreeRow` list: a leading control before the name, and the active weight (a feature, after Glyphs) | 2026-12-04 | 2026-12-05 | `closed` — **kol-component 0.405.0** live; receipt to kol-fxr |
+| 🟢 | [ContentCardClassRenameAnnounced](done/ContentCardClassRenameAnnounced.md) | **kol-fxr** — a kol-theme class rename (`--kolbox` to `--record`) broke fxr's cards silently: announce renames as breaking or keep an alias | 2026-12-04 | 2026-12-05 | `closed` — **kol-theme 0.252.0** live; receipt to kol-fxr |
+| 🟢 | [IconsPlayRoundedCollapseLayers](done/IconsPlayRoundedCollapseLayers.md) | **kol-fxr** — kol-icons: a rounded `play`, and a collapse-layers icon | 2026-12-04 | 2026-12-05 | `closed` — **kol-icons 0.78.0** live; receipt to kol-fxr |
+| 🟢 | [PaletteKolboxTrueBlue](done/PaletteKolboxTrueBlue.md) | **kol-fxr** — kolbox palette: a `blue` that is #0C8CE9 | 2026-12-04 | 2026-12-05 | `closed` — **kol-theme 0.252.0** live; receipt to kol-fxr |
 | 🟢 | [FigmaDocFrameRule](done/FigmaDocFrameRule.md) | **kol-atlas** — the Figma doc frame rule from his own frame in library--atlas (763:3176): Header, a Wrapper with 24 padding, Specimen, masters; the component set (or Specimen, when the components are separate) holds the 64 padding, fill and dashed stroke; the annotation ignores auto layout, 64 tall, 16 on top, centred; no Grid or Column; doc colours as variables, no hex; sections without a stroke | 2026-11-21 | 🟢 `closed` 2026-11-29 — kol-figma skill §5 and audit.js, `❖ library--util` doc parts on variables, SizeChip rebuilt on the rule; the library-wide section sweep left out on his word |
 | 🟢 | [KolboxDropdownOpensUnder](done/KolboxDropdownOpensUnder.md) | **kol-fxr** — the kolbox Dropdown opens its list under its field, 4 apart, over only with no room; `align` picks the edge | 2026-11-28 | 2026-11-28 | `closed` — **kol-theme 0.228.0 and kol-component 0.382.0** live; receipt to kol-fxr |
 | 🟢 | [PromptEnterReopensItsOpener](done/PromptEnterReopensItsOpener.md) | **kol-fxr** — `useModal` acts on Enter's key up, so the opener is not pressed again | 2026-11-28 | 2026-11-28 | `closed` — **kol-theme 0.228.0 and kol-component 0.382.0** live; receipt to kol-fxr |
@@ -571,7 +581,9 @@ accrues entries and never closes.
 
 ## Archived
 
-_(none yet — ⚪ parked and ⚫ retired entries land in `archive/`)_
+| | Entry | About | Staged | Archived | State |
+|---|---|---|---|---|---|
+| ⚫ | [LibraryWebsitePagesOffLive](archive/LibraryWebsitePagesOffLive.md) | **kol-website** — Figma only: library parts off the live size on the website's full-height pages (SectionCards, SectionHero, SectionNewsletter, ContentFilters, ContentRow, ContentCard, WebsiteNavbar), WebsiteLayout's overlay slot hides the menu close X, TakeoverMenu and ShellHeader misses | 2026-12-04 | 2026-12-05 | `retired` — withdrawn by kol-website, closed on his word; nothing built, no version |
 
 ## Filed elsewhere
 
@@ -581,6 +593,7 @@ outstanding. Returned receipts with `Remainder here: none` graduate to
 
 | | Receipt | Destination | Last known | Remainder here |
 |---|---|---|---|---|
+| 🔵 | [RowWeightRenameListRow](outbox/RowWeightRenameListRow.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-05 | **none** |
 | 🔵 | [WriterFormatIcons](outbox/WriterFormatIcons.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-11-28 | **none** |
 | 🔵 | [MarkdownPageSiteVariant](outbox/MarkdownPageSiteVariant.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🔵 filed 2026-11-08 | **none** |
 | 🔵 | [GeneratorWindowsFromDS](outbox/GeneratorWindowsFromDS.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-11-05 | **none** |
@@ -612,6 +625,16 @@ outstanding. Returned receipts with `Remainder here: none` graduate to
 
 | Date | Event |
 |---|---|
+| 2026-12-05 | ⚫ **`LibraryWebsitePagesOffLive` retired** on his word ("close it its already been pulled back"); withdrawn by kol-website, nothing built; receipt returned, remainder none |
+| 2026-12-05 | 🟢 **`KolboxDefaultsFxrStillSets` closed** → **kol-theme 0.253.0 and kol-component 0.406.0**; fxr measured the seven rows equal with its five patches deleted; remainder none |
+| 2026-12-05 | 🔵 **`KolboxDefaultsFxrStillSets` filed from kol-fxr** — the seven kolbox defaults fxr still overrides after adopting the nine plan 94 tickets; on his word |
+| 2026-12-05 | 🟢 **8 closed** on the published versions (kol-fxr plan 94), receipts returned to kol-fxr: MenuKolboxAsFigma, AvatarRingInsideAndAccountChip, InputKolboxInterAndStepArrows, OptionRowAndTagSearchRows (kol-theme 0.252.0, kol-component 0.405.0), TreeRowListLeadingSlot (kol-component 0.405.0), ContentCardClassRenameAnnounced, PaletteKolboxTrueBlue (kol-theme 0.252.0), IconsPlayRoundedCollapseLayers (kol-icons 0.78.0). ButtonKolboxTriggerPillFocus closed the same day on the same versions (item 2 ruled no 2026-12-04); TreeRow's 450 active weight ruled no |
+| 2026-12-05 | **`RowWeightRenameListRow` filed to kol-fxr** — kol-theme 0.252.0 (BREAKING) makes `--kol-ui-row-weight` the row role's weight; fxr's four TreeRows move to `--kol-ui-list-row-weight`; the kol-icons 0.78.0 drawing changes listed for information |
+| 2026-12-05 | 🟠 InputKolboxInterAndStepArrows row 1 built on his ruling ("yes, for kolbox only"), code only, not published: the ui type roles are variables and kolbox sets the `value` role to Inter 11 / 16 at 450; the small kolbox Input reads it |
+| 2026-12-04 | 🟠 3 built, code only, not published (kol-fxr plan 94): IconsPlayRoundedCollapseLayers (the play pair redrawn, `collapse-layers` drawn here for his review), PaletteKolboxTrueBlue (`#0c8ce9` in both kolbox modes, white ink in dark), ContentCardClassRenameAnnounced (the old class an alias again, gate rule R5) |
+| 2026-12-04 | 🟠 3 built, code only, not published (kol-fxr plan 94): MenuKolboxAsFigma (row 9 already `rootClassName`), ButtonKolboxTriggerPillFocus (row 2, a 13 / 24 voice, left for his ruling), InputKolboxInterAndStepArrows (row 1, sans values, left for his ruling: the ui `value` role is mono) |
+| 2026-12-04 | 🟠 3 built, code only, not published (kol-fxr plan 94): AvatarRingInsideAndAccountChip, OptionRowAndTagSearchRows, TreeRowListLeadingSlot (its active weight left for his ruling) |
+| 2026-12-04 | 🔵 9 filed from kol-fxr (plan 94, the inline fixes fxr applies to KOL controls, each row measured against Figma): MenuKolboxAsFigma, ButtonKolboxTriggerPillFocus, AvatarRingInsideAndAccountChip, InputKolboxInterAndStepArrows, OptionRowAndTagSearchRows, TreeRowListLeadingSlot, ContentCardClassRenameAnnounced, IconsPlayRoundedCollapseLayers, PaletteKolboxTrueBlue |
 | 2026-12-03 | 🔵 1 filed from kol-fxr (plan 90 § 3.8, the file kind colour tile): IconFramePaletteColorAnd16 |
 | 2026-12-03 | 🔵 5 filed from kol-fxr (plan 90 § 4.9, what the 11 returns did not fit): TabsDocumentTrailingSlot, MediaTileNameInsideColumn, OptionRowFitsControl24, InputBareUnitQuiet, ToolRailSlotFilledAndGlyphSize |
 | 2026-12-03 | 🔵 11 filed from kol-fxr (plan 90 § 4.9, what the 17 returns did not fit; one a defect, `AccountMenuCompactShowNameCaret`): CommandOverlayKolboxSizes, TabsDocumentCloseLabelAndMiddlePress, SwatchStackLabelsAndSquareChips, MediaTilePickAspectAndName, ButtonIconOnlyOutlineKolbox, ButtonSplitMenuGroups, InputBareNarrowAndUnit, OptionRowLeadingReachable, AccountMenuCompactShowNameCaret, BreadcrumbTopBarSize, ToolRailSlotToComponent |
@@ -1529,3 +1552,5 @@ Verified from the published tarball, not the version doc: npm was serving 200 on
 | 2026-12-03 | **`IconFramePaletteColorAnd16` closed** → **kol-component@0.404.0**. IconFrame takes color (the seven palette keys plus neutral) and size="3xs" (16 by 16, radius 2, glyph 12). The glyph prop stays name. The neutral slate values are a first pick, open to change. Details in the Built block above. |
 | 2026-12-03 | **`LibraryWebsiteMetricsBehindCode` closed** → **library published 2026-12-03**. The library (n48kE2bJtrFjl7wxst30xH) was brought to the code for the website and metrics rows on 2026-12-03 and is published; the per-row answer is in this entry above. |
 | 2026-12-03 | **`LibraryKolboxBehindCode` closed** → **library published 2026-12-03**. Closed on the user's ruling: the library no longer has kolbox masters. Since 2026-12-02 there is one component set and kolbox is theme values only, so the rows about kolbox masters no longer apply. The kolbox accent variables carry the code's blue with the yellow as accent/secondary, folder-solid has its master, and the library is published. Values that differ only in the kolbox theme as geometry or type are not in the library. |
+| 2026-12-04 | 🔵 LibraryWebsitePagesOffLive filed from kol-website (website file ↳ 01 Pages, plan W2 2.5: five routes off the live height on library parts) |
+| 2026-12-05 | **`LibraryWebsitePagesOffLive` withdrawn by kol-website**: the website takes the blocks and cards local and asks nothing of the library; no work owed, the entry is kol-ds-ui's to move |

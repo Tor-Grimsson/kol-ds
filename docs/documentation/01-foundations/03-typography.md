@@ -3,13 +3,13 @@ title: Type classes
 type: reference
 status: active
 created: 2026-07-31
-updated: 2026-12-03
+updated: 2026-12-05
 description: The two families, and when to use which
 aliases:
   - type-classes
 sources:
   - packages/theme/kol-type-mono-classes.css
-  - packages/theme/kol-type-sans-gothic-classes.css
+  - packages/theme/kol-type-sans-classes.css
   - packages/theme/kol-typography.css
   - packages/theme/kol-typography-modes.css
 tags:
@@ -104,58 +104,73 @@ JetBrains Mono ships as **two** `@font-face` rules — roman and italic, each `f
 
 (`heading-06` token exists; class deferred until a consumer needs it. Sizes step up at the responsive breakpoints — see `kol-typography.css`. `display-01` reads `--kol-text-display-01` (56, from 768 80, from 1280 96); kol-theme 0.250.0 had stepped it down the ramp for Special Gothic, and the TG Rot default put it back.)
 
-**The families (plan-2026-12-03-font-modes-tg-rot-default W1, unpublished):** `sans`, `float` and `sans-neutral` are Inter; `sans-narrow`, `sans-compact` and `sans-tight` are TG Rot (`/fonts/tg-typefaces/TGRotVF.ttf`, width 64 to 172, weight 100 to 900), each the one variable file pinned to the width measured to set as wide as the Right Grotesk cut it replaces (87.4%, 112.6%, 64%); the Tight face starts at weight 672, so a class's 500 draws with Right Grotesk Tight Medium's stem, and the Narrow face lifts a 600 to 700 ([[15-type-ramp|type ramp § TG Rot]]); `sans-gothic` is Special Gothic, the whole font at its default width; `mono` is JetBrains Mono. From kol-theme 0.250.0 to this change the three slot tokens named Special Gothic. Right Grotesk, the display face until then, is on the retirement ledger with an opt-in alias file, `kol-typography-right-grotesk.css`, until 2027-01-02 ([[../../operations/01-release/04-retirements|retirements]]).
+**The families (plan-2026-12-03-font-modes-tg-rot-default W1, unpublished):** `sans`, `float` and `sans-neutral` are Inter; `sans-narrow`, `sans-compact` and `sans-tight` are TG Rot (`/fonts/tg-typefaces/TGRotVF.ttf`, width 64 to 172, weight 100 to 900), each the one variable file pinned to the width measured to set as wide as the Right Grotesk cut it replaces (87.4%, 112.6%, 64%); the Tight face starts at weight 672, so a class's 500 draws with Right Grotesk Tight Medium's stem, and the Narrow face lifts a 600 to 700 ([[15-type-ramp|type ramp § TG Rot]]); `sans-set` (`sans-gothic` until 2026-12-05, now its alias) is the whole TG Rot at its default width (Special Gothic until 2026-12-04; it follows the font mode); `mono` is JetBrains Mono. From kol-theme 0.250.0 to this change the three slot tokens named Special Gothic. Right Grotesk, the display face until then, is on the retirement ledger with an opt-in alias file, `kol-typography-right-grotesk.css`, until 2027-01-02 ([[../../operations/01-release/04-retirements|retirements]]).
 
-**The font modes (plan-2026-12-03-font-modes-tg-rot-default W2, `kol-typography-modes.css`, unpublished):** `data-font` on the root, beside `data-theme` and `data-accent`, swaps the family tokens to another column of the Figma library's `kol-typography` collection, row for row: `special-gothic` (the slot on Special Gothic pinned at 75, 81.7 and 75, Tight drawn at weight 400), `inter`, `jetbrains-mono` and `malromur` (every `sans*` token that one font). No attribute is TG Rot. `mono` and `float` do not change, and no class changes. The columns, the faces, tracking and what each mode was measured to do are in [[15-type-ramp|type ramp § Font modes]].
+**The font modes (plan-2026-12-03-font-modes-tg-rot-default W2, `kol-typography-modes.css`, unpublished):** `data-font` on the root, beside `data-theme` and `data-accent`, swaps the family tokens to another column of the Figma library's `kol-typography` collection, row for row: `special-gothic` (the slot on Special Gothic pinned at 75, 81.7 and 75, Tight drawn at weight 400), `inter`, `jetbrains-mono` and `malromur` (every `sans*` token that one font). No attribute is TG Rot. `sans-set`, the library's sans set, takes the mode's whole font (Special Gothic, Inter, JetBrains Mono, TG Malromur). `mono` and `float` do not change. Since W5.2 of plan-2026-12-04-type-in-figma-one-ramp-one-specimen a mode also sets the sizes its wider font needs, from the ramp: `--kol-text-display-01` in `special-gothic`, `inter`, `jetbrains-mono` and `malromur`, and the top bar wordmark below 768 in `inter` (U3), `jetbrains-mono` (U2) and `malromur` (U1). **Tracking:** every type class whose family a mode switches and that sets a letter spacing reads its size's `--kol-tracking-<size>` on top of its own value, `calc(<own em> + var(--kol-tracking-<size>, 0px))`: `.kol-prose` and its `p`, `h6`, `blockquote p` and `blockquote cite`, `.kol-prose-display`, `-display-md`, `-title`, `-lede`, `-tagline`, `.kol-doc-lede` and `.kol-doc-body`. The token is 0 outside `inter`, so the default sets as before. Not reading it: mono and float classes (no mode switches them), `.kol-sheet` (a verbatim port), `.kol-ui-*` (they read `--kol-ui-text-ls`), and the slot classes `kol-sans-display-*` and `kol-sans-heading-*`, which set no letter spacing. The columns, the faces and what each mode was measured to do are in [[15-type-ramp|type ramp § Font modes]].
 
-### The library's sans set — Special Gothic on the ramp (2026-12-03, `kol-type-sans-gothic-classes.css`)
+### The library's sans set — the mode's font on the ramp (2026-12-03, `kol-type-sans-classes.css`; `kol-type-sans-gothic-classes.css` until 2026-12-05, that path now imports it)
 
 One class per text style of the Figma library's `sans` set: `sans/D1` is `.kol-sans-d1`, through `d6`, `h1` to `h6`,
-`t1` to `t12`, `u1` to `u12` and `l1` to `l12` (48). Each reads `--kol-font-family-sans-gothic` and its step's
+`t1` to `t12`, `u1` to `u12` and `l1` to `l12` (48). Each reads `--kol-font-family-sans-set` (TG Rot by default, each
+font mode's own font under `data-font`; Special Gothic in every mode until 2026-12-04) and its step's
 `--kol-ramp-size-*` and `--kol-ramp-line-height-*`, at weight 400 and width 100%; no tracking, no case. The library's
 Medium weight mode is a weight utility on the same class. The styles, one row each:
 [[15-type-ramp|type ramp § The Special Gothic test]].
 
-### Float roles — Inter + mono, fixed sizes (float-everything W0.6, 2026-11-04, `kol-type-float-classes.css`)
+### App roles — Inter + mono, fixed sizes (float-everything W0.6, 2026-11-04, `kol-type-app-classes.css`)
 
-The float style's twelve voices, carried from the exploration (kol-float--style, W2.0 row 2). Inter is `--kol-font-family-float`, self-hosted at `/fonts/inter/`. Sizes are fixed — a float role is a control-sized voice, not a fluid one. Every `variant="float"` control sets Inter 500 at its size (12 · 13 · 14). Figma: text styles `float/<role>`, bound to `font/float`.
+The app's twelve voices, carried from the float exploration (style-float--kol-ds-ui, W2.0 row 2). They were the float style's `kol-float-*` roles on `--kol-font-family-float` until the float fold (2026-12-04); the old classes and the old family token are aliases until 2027-01-03 (`kol-type-float-classes.css` imports this file). The family is `--kol-font-family-sans`, Inter by default, so a font mode reaches these roles too. Sizes are fixed: an app role is a control-sized voice, not a fluid one. Figma still names them `roles/float/<role>`.
 
 | Class | Size / weight / LH · tracking | Use |
 |---|---|---|
-| `kol-float-display` | 116 / 400 / 110 · −7 | the scene title on the canvas |
-| `kol-float-editorial` | 76 / 300 / 84 · −4.8 | the scene subtitle |
-| `kol-float-sheet` | 38 / 500 / 44 · −1.2 | a sheet's display line |
-| `kol-float-section` | 24 / 500 / 32 | a section heading |
-| `kol-float-window` | 18 / 500 / 24 | a window's title line |
-| `kol-float-body-lg` | 16 / 400 / 24 | artwork body |
-| `kol-float-body` | 14 / 400 / 22 | description |
-| `kol-float-panel` | 13 / 500 / 18 | panel titles, control labels |
-| `kol-float-hint` | 12 / 400 / 18 | hints, tooltips |
-| `kol-float-label` | 11 / 400 / 16 | supporting labels |
-| `kol-float-timecode` | 12 / 400 / 18 · mono | timecode, technical readouts |
-| `kol-float-ruler` | 10 / 400 / 14 · mono | metadata, rulers |
+| `kol-app-display` | 116 / 400 / 110 · −7 | the scene title on the canvas |
+| `kol-app-editorial` | 76 / 300 / 84 · −4.8 | the scene subtitle |
+| `kol-app-sheet` | 38 / 500 / 44 · −1.2 | a sheet's display line |
+| `kol-app-section` | 24 / 500 / 32 | a section heading |
+| `kol-app-window` | 18 / 500 / 24 | a window's title line |
+| `kol-app-body-lg` | 16 / 400 / 24 | artwork body |
+| `kol-app-body` | 14 / 400 / 22 | description |
+| `kol-app-panel` | 13 / 500 / 18 | panel titles, control labels |
+| `kol-app-hint` | 12 / 400 / 18 | hints, tooltips |
+| `kol-app-label` | 11 / 400 / 16 | supporting labels |
+| `kol-app-timecode` | 12 / 400 / 18 · mono | timecode, technical readouts |
+| `kol-app-ruler` | 10 / 400 / 14 · mono | metadata, rulers |
 
-### Kolbox roles — the theme's families, fixed sizes (plan-2026-11-18-kolbox-system W31.2, 2026-11-18, `kol-type-ui-classes.css`)
+### UI roles — a type set a theme can carry (plan-2026-11-18-kolbox-system W31.2, 2026-11-18; variables 2026-12-05, `kol-type-ui-classes.css`)
 
-The kolbox look's eleven voices, carried value for value from kolbox's own steps (`apps/kolbox/src/index.css`), as the float roles were. The families are the theme's own, `--kol-font-family-sans` and `--kol-font-family-mono`, as kolbox reads them, so a theme variant that sets its families reaches these too. Sizes are fixed. A `variant="kolbox"` control sets its type in its own rule at these values; the classes are for text that is not a control.
+| Class | Base: size / weight / LH | Size, LH | Weight | Family | kolbox | Use |
+|---|---|---|---|---|---|---|
+| `kol-ui-title` | 16 / 500 / 22 | 16, 22 | `--kol-ui-title-weight` 500 | sans | dark: weight 550 | a window's or a rail's title line |
+| `kol-ui-rail-title` | 14 / 500 / 20 | T5 | the title weight | sans | dark: weight 550 | the selection's name in a rail's header |
+| `kol-ui-body` | 14 / 400 / 20 | T5 | 400 | sans | | body text |
+| `kol-ui-document` | 13 / 500 / 22 | 13, 22 | the title weight | sans | dark: weight 550 | the file's name (rail and top rail) |
+| `kol-ui-brand` | 15 / 600 / 21 | 15, 21 | 600 | sans | | the KOL mark's word |
+| `kol-ui-section` | 11 / 500 / 16 | `--kol-ui-text`, `-lh`, `-ls` | the title weight | sans | dark: weight 550 | a section heading |
+| `kol-ui-label` | 11 / 500 / 16 | `--kol-ui-text`, `-lh`, `-ls` | `--kol-ui-label-weight`, 500 unset | sans | dark: weight 450 | control labels |
+| `kol-ui-row` | 11 / 400 / 16 | `--kol-ui-text`, `-lh`, `-ls` | `--kol-ui-row-weight` 400 | sans | | list and menu rows |
+| `kol-ui-help` | 11 / 400 / 15 | 11, 15 | 400 | sans | | help and hints |
+| `kol-ui-value` | 12 / 400 / 16, mono | L6 | 400 | mono | Inter (the sans) 11 / 16 (T7) at 450 | values in fields |
+| `kol-ui-meta` | 10 / 400 / 14, mono | 10, 14 | 400 | mono | | metadata |
 
-| Class | Size / weight / LH | Use |
-|---|---|---|
-| `kol-ui-title` | 16 / 500 / 22 | a window's or a rail's title line |
-| `kol-ui-rail-title` | 14 / 500 / 20 | the selection's name in a rail's header |
-| `kol-ui-body` | 14 / 400 / 20 | body text |
-| `kol-ui-document` | 13 / 500 / 18 | the file's name (rail and top rail) |
-| `kol-ui-brand` | 15 / 600 / 21 | the KOL mark's word |
-| `kol-ui-section` | 12 / 500 / 17 | a section heading |
-| `kol-ui-label` | 12 / 500 / 16 | control labels |
-| `kol-ui-row` | 12 / 400 / 17 | list and menu rows |
-| `kol-ui-help` | 11 / 400 / 15 | help and hints |
-| `kol-ui-value` | 12 / 400 / 16, mono | values in fields |
-| `kol-ui-meta` | 10 / 400 / 14, mono | metadata |
+| Variable | What it carries |
+|---|---|
+| `--kol-ui-<role>-font` | the family; base: `--kol-font-family-sans`, or `--kol-font-family-mono` for value and meta |
+| `--kol-ui-<role>-text` | the size |
+| `--kol-ui-<role>-text-lh` | the line height |
+| `--kol-ui-<role>-weight` | the weight |
+| `--kol-ui-<role>-text-ls` | the letter spacing; unset leaves it inherited, as it always was, except section, label and row, which read `--kol-ui-text-ls` |
 
-### Folio roles — the float face, fixed sizes, a sized prose (Folio migration batch 0, 2026-11-22, `kol-type-reader-classes.css`)
+**The rule (his ruling, 2026-12-05).** A ui role's values are variables. The base theme holds the defaults, the numbers in the first column. A theme may set its own value for any role; a role gets a theme value only from a measurement (Figma's own UI, read in its page), never by eye. A component never asks which theme it is in (ARCHITECTURE §8): it reads the role.
 
-The folio look's fifteen voices and its reading text, carried value for value from apps/folio's own family (`src/folio/reader.css`, where they were `kol-reader-*`), as the kolbox roles were. The face is the float style's Inter, `--kol-font-family-float`; the prose's mono switch is `--kol-font-family-mono`. Sizes are fixed except the prose, which the viewer sizes with `--kol-reader-prose-size` (16 when unset) and whose inner steps are in em. A `variant="folio"` control sets its type in its own rule at these values; the classes are for text that is not a control. apps/folio and apps/style import the file a second time unlayered, as the old copy was, until the part batches drop the font utilities it outranks there.
+**Kolbox's set.** The `value` role is Inter 11 / 16 at 450 under `data-theme-variant="kolbox"`, in both modes: Figma's X, Y and rotation fields measure that (his ruling 2026-12-05 on InputKolboxInterAndStepArrows row 1, "yes, for kolbox only"). Mono stays the value role in every other theme. The family is the theme's sans, Inter in kolbox, so a `data-font` mode switches it with the rest of the sans. The small and extra small kolbox `Input` draw their value in the role (`kol-components-atoms.css`). Kolbox's dark weights are in `kol-color.css`: title 550, label 450, and the components' list row weight `--kol-ui-list-row-weight` 450 (OptionRow, TreeRow `list`, Breadcrumb). The `row` role does not take it: `--kol-ui-row-weight` is the role's own, 400 in every theme, so FindBar's count stays 400 in kolbox dark (2026-12-05; until then `--kol-ui-row-weight` was the components' name).
+
+**Where the base value lives.** A default that is a number is a `:root` value in `kol-type-ui-classes.css`. A default that is another variable (the theme's family, a ramp step, `--kol-ui-text`, the title weight) is the fallback inside the class, so it resolves where the class is used: a nested theme part or a font mode reaches the role. `--kol-ui-label-weight` has no base value because components read it with fallbacks of their own (450 in the menu, 400 in the dropdown field); the label class's fallback is 500.
+
+The families are the theme's own, as kolbox reads them. Sizes are fixed. The classes are for text that is not a control; a control sets its type in its own rule, reading these variables where it draws a role.
+
+### Folio roles — the sans face, fixed sizes, a sized prose (Folio migration batch 0, 2026-11-22, `kol-type-reader-classes.css`)
+
+The folio look's fifteen voices and its reading text, carried value for value from apps/folio's own family (`src/folio/reader.css`, where they were `kol-reader-*`), as the kolbox roles were. The face is the sans, `--kol-font-family-sans` (the float style's Inter until 2026-12-04); the prose's mono switch is `--kol-font-family-mono`. Sizes are fixed except the prose, which the viewer sizes with `--kol-reader-prose-size` (16 when unset) and whose inner steps are in em. A `variant="folio"` control sets its type in its own rule at these values; the classes are for text that is not a control. apps/folio and apps/style import the file a second time unlayered, as the old copy was, until the part batches drop the font utilities it outranks there.
 
 | Class | Size / weight / LH, tracking | Use |
 |---|---|---|

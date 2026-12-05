@@ -1,5 +1,38 @@
 # @kolkrabbi/kol-theme
 
+## 0.253.0 — 2026-12-05
+
+**Seven kolbox defaults kol-fxr no longer has to set.** Pairs with kol-component 0.406.0 (lobby KolboxDefaultsFxrStillSets).
+
+- **The Input's lead and suffix are the value's face under kolbox:** Inter 11 / 16 through the value role (`--kol-ui-value-font`, `-text`, `-text-lh`), at 400. They were JetBrains Mono 12 / 16 beside an Inter value.
+- **The compact account chip's cut is the rails' ground under kolbox** (`--kol-account-chip-cut-color: var(--kol-surface-secondary)`). On a rail the old surface primary drew a dark ring, not a gap.
+- **A pill spaces its children, every theme:** a `radius="full"` Button that is not icon-only puts `--kol-btn-gap` (8) between its children, so a node before the label (an `IconFrame` tile) sits 8 from it, as an `iconLeft` glyph does. A square Button is unchanged.
+- **The chevron menu trigger under kolbox:** the chevron 3 after the label and 7 from the edge (it was 8 and 10).
+- **A labelled menu trigger draws no pressed border under kolbox,** so its mark, name and chevron no longer move 1 right when its menu opens.
+- **A menu row with a leading icon is 4 from its label under kolbox** (44 from the panel's edge), outside the `lg` menu, which stays at 8. Reads kol-component 0.406.0's `--kol-menu-row-gap`; with an older kol-component the row stays at 8.
+- **The rule between menu groups is the ink at 12% under kolbox** (`--kol-menu-rule-ink: var(--kol-fg-12)`); it was the edge line.
+
+## 0.252.1 — 2026-12-05
+
+**Two kolbox fixes kol-fxr measured after 0.252.0.** Pairs with kol-component 0.405.1.
+
+- **No focus ring on a menu trigger after its menu closes with Escape, under kolbox.** The browser counts Escape as keyboard, so the returned focus drew the ring; Menu marks the trigger `data-focus-returned` until the focus leaves, and kolbox draws no ring on it. Tab to the trigger and it rings as before. Other themes are unchanged.
+- **The joined colour row's opacity reads the value role's font** (`--kol-ui-value-font`): Inter under kolbox, as the Input value beside it; mono everywhere else, as before.
+
+## 0.252.0 — 2026-12-05
+
+**BREAKING: `--kol-ui-row-weight` changed meaning, and the float style's names are `app`.** Pairs with kol-component 0.405.0, kol-shell 0.141.0, kol-dashboards 0.19.0 and kol-styleguide 0.32.0.
+
+- **BREAKING, `--kol-ui-row-weight` is the `row` role's weight** (400 in every theme; ruled 2026-12-05, the ui type set with no exception to its pattern). The components' list row weight it carried until now (OptionRow, TreeRow `list`, Breadcrumb; 450 in kolbox dark) is **`--kol-ui-list-row-weight`**. No alias is possible, because the old name is reused: a consumer that reads `--kol-ui-row-weight` for a list row draws it at 400 instead of 450 in kolbox dark until it reads `--kol-ui-list-row-weight`. `--kol-kolbox-row-weight` still means the list row weight.
+- **BREAKING (names, aliased), the float style is `app`** (the float fold, ruled 2026-12-04). The 12 type classes `.kol-float-<role>` are `.kol-app-<role>`, in `kol-type-app-classes.css`; the 23 `--kol-float-*` tokens are `--kol-app-*`, same suffixes and values, the touch step and the per-theme well included; `--kol-font-family-float` is folded into `--kol-font-family-sans` (Inter by default, as float's was), so the app and reader roles now follow a font mode. The old classes, tokens and file are aliases until 2027-01-03. An old token is read only: an override set on it no longer reaches the parts. Float the behaviour keeps its names (`RailFloat`, `MenuFloat`, `AppFloatNav`, the float motion, surface and Rail module tokens).
+- **`.kol-content-card--kolbox` is back, as an alias of `.kol-content-card--record`.** It was removed on 2026-11-29 without an alias, and a consumer that drew its own card with the old name lost the record look (corners, line, type) with no error. **`.kol-color-popover-rule--kolbox`** is restored the same way, an alias of `.kol-color-popover-rule`. Both on the retirement ledger. A kol-theme class is no longer removed without an alias for the window (`validate:retirements` R5).
+- **The ui type roles read variables:** each `.kol-ui-<role>` takes its font, size, line height, weight and letter spacing from `--kol-ui-<role>-font`, `-text`, `-text-lh`, `-weight` and `-text-ls`, unset as before. kolbox sets the `value` role to the sans 11 / 16 at 450 (it was JetBrains Mono 12 / 16 at 400), and the kolbox xs and sm Input read the role. Every other theme draws the value as before.
+- **The sans set follows the font mode, under the set's name:** `--kol-font-family-sans-set` (TG Rot by default, each mode's own font in `special-gothic`, `inter`, `jetbrains-mono` and `malromur`) and the file `kol-type-sans-classes.css`. `--kol-font-family-sans-gothic` and `kol-type-sans-gothic-classes.css` are aliases until 2027-01-04. The `.kol-sans-*` classes keep their names.
+- **Each font mode sets its own display and wordmark step:** `--kol-text-display-01` and the top bar wordmark take a smaller ramp step in the wider modes (the table is in `kol-typography-modes.css`), so the hero no longer wraps there and the wordmark no longer runs under the header icons at 375. **Letter spacings read `--kol-tracking-*`:** the 15 type classes whose family a mode switches and that set a letter spacing add their size's token to it. The tokens are 0 outside the Inter mode, so nothing moves there.
+- **kolbox, from kol-fxr's tickets:** Menu as Figma's (panel corners 13, rows 5, 7 above and below the group rule, the group label 11 / 16 at 450 and 16 in, a 24 icon column, an open submenu's row dim while the pointer is in the submenu, the submenu 8 above its row, `.kol-menu-panel--lg` with 40 rows); the menu trigger's hover takes the field fill; a pill Button is 16 in at each side; joined group corners 5; the compact account chip 47 by 24 with the picture on top in a cut of the ground; OptionRow lg 40 with a chip and 48 with two lines, a 24 leading column, the hint in the row's type (`.kol-option-row-hint`, unset the mono 12 at fg-48), a Tag in a row 24 high; the Input step arrows (`.kol-input-step-btn`); `--kol-palette-blue` is `#0c8ce9`, with a white `--kol-palette-blue-ink` in dark. Every other theme unchanged.
+- **The Avatar ring's colour is `--kol-avatar-ring`:** unset, the ui line it was; kolbox sets the ink at 40% (white in dark, dark in light).
+- **kolbox keeps the focus ring for the keyboard**, as every theme: none after a mouse press, the part's own ring after Tab (ruled 2026-12-05; the ticket had asked for none).
+
 ## 0.251.0 — 2026-12-03
 
 **BREAKING: the heading and display font is TG Rot, and the font is a mode.** Pairs with kol-styleguide 0.31.0.

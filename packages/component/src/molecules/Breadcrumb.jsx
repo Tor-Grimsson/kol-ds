@@ -4,7 +4,7 @@
  * Breadcrumb — Where the page is (float-everything W9 row 136, 2026-11-04): the crumbs with a slash between; a crumb with
  * `onPress` is a button, the last is the page (`aria-current="page"`). The root crumb (the app) at the emphasis ink,
  * every crumb after it and the slashes at oq-48 (plan-2026-11-05-float-editor W1.3, his frame 19:10911 "FXR / Editor /
- * Still in motion"; was oq-64 throughout, in the timecode role). The exploration's `Breadcrumb and disclosure` (kol-float--style 9:1579).
+ * Still in motion"; was oq-64 throughout, in the timecode role). The exploration's `Breadcrumb and disclosure` (style-float--kol-ds-ui 9:1579).
  *
  * ITS LOOK A THEME MAY SET (BreadcrumbPart, kol-fxr 2026-12-03: fxr's media picker and Library path): the type, the gap, the
  * inks of the crumbs, the root, the page and the hover are `--kol-breadcrumb-*` (kol-theme `.kol-breadcrumb`), unset the

@@ -5,17 +5,17 @@ import IconGlyph from '../utilities/IconGlyph.jsx'
 
 /**
  * TreeRow — One row of a float tree: glyph · name · count · chevron. (float-everything W8 rows 120 · 122 · 123,
- * 2026-11-04 — kol-float--style 48:3564 tree row, 48:3606 nav item, 48:3904 flyout row.) The navigation rows of the
+ * 2026-11-04 — style-float--kol-ds-ui 48:3564 tree row, 48:3606 nav item, 48:3904 flyout row.) The navigation rows of the
  * float are one row at four sizes, so the sidebar, its flyout and the drawer read as one list:
  *
- *   xs  26 · glyph 14 · `kol-float-label` (11)  — a drawer's child row
- *   sm  32 · glyph 15 · `kol-float-hint` (12)   — a tree's row, the sidebar's child row
- *   md  34 · glyph 16 · `kol-float-hint` (12)   — a flyout's destination (`FlyoutRow`)
+ *   xs  26 · glyph 14 · `kol-app-label` (11)  — a drawer's child row
+ *   sm  32 · glyph 15 · `kol-app-hint` (12)   — a tree's row, the sidebar's child row
+ *   md  34 · glyph 16 · `kol-app-hint` (12)   — a flyout's destination (`FlyoutRow`)
  *   lg  40 · glyph 18 · Inter 13               — the sidebar's nav item
  *
- * On the list radius (`--kol-float-list-r`), 10 in. At rest the name is fg-64 and the glyph oq-64; `active` lifts the
+ * On the list radius (`--kol-app-list-r`), 10 in. At rest the name is fg-64 and the glyph oq-64; `active` lifts the
  * row to fg-12 with the emphasis ink (hover fg-04 — his LayerStack board pick C, 2026-11-12) (the selection rule — translucent, so glass shows through); `open` is the parent
- * of the active row: the emphasis ink, no lift. `count` sits right in mono (`kol-float-ruler`, fg-64). A row with
+ * of the active row: the emphasis ink, no lift. `count` sits right in mono (`kol-app-ruler`, fg-64). A row with
  * `expanded` defined draws the chevron at its end — right when shut, down when open — and `onToggle` is its press.
  *
  * `list` (kolbox's ListRow, a plain prop since plan-2026-11-29-one-set-fold W5): the list's row, below. `variant="kolbox"`
@@ -35,13 +35,14 @@ import IconGlyph from '../utilities/IconGlyph.jsx'
  * @param {string}    [href]      renders an anchor
  * @param {Function}  [onClick]
  * @param {ReactNode} [trailing]  controls at the end (LayerRow's eye and lock)
+ * @param {ReactNode} [leading]   `list` only: a control before the name (a 20 IconToggle), the name 28 in
  * @param {string}    [className]
  */
 export const TREE_ROW = {
-  xs: { h: 'h-[26px]', ic: 14, type: 'kol-float-label' },
-  sm: { h: 'h-8', ic: 15, type: 'kol-float-hint' },
-  md: { h: 'h-[34px]', ic: 16, type: 'kol-float-hint' },
-  lg: { h: 'h-10', ic: 18, type: 'font-[family-name:var(--kol-font-family-float)] text-[13px] leading-[18px]' },
+  xs: { h: 'h-[26px]', ic: 14, type: 'kol-app-label' },
+  sm: { h: 'h-8', ic: 15, type: 'kol-app-hint' },
+  md: { h: 'h-[34px]', ic: 16, type: 'kol-app-hint' },
+  lg: { h: 'h-10', ic: 18, type: 'font-[family-name:var(--kol-font-family-sans)] text-[13px] leading-[18px]' },
 }
 
 function TreeRowDefault({ size = 'sm', icon, label, count, active = false, open = false, expanded, onToggle, depth = 0, href, onClick, trailing, className = '', ...rest }) {
@@ -64,13 +65,13 @@ function TreeRowDefault({ size = 'sm', icon, label, count, active = false, open 
       onClick={onClick ?? (expanded !== undefined && !href ? onToggle : undefined)}
       aria-current={active ? 'page' : undefined}
       aria-expanded={expanded}
-      className={`group flex w-full ${S.h} shrink-0 items-center gap-2.5 rounded-[var(--kol-float-list-r)] pr-2.5 text-left no-underline cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-float-focus)] ${active ? 'bg-fg-12' : 'hover:bg-fg-04'} ${className}`.trim()}
+      className={`group flex w-full ${S.h} shrink-0 items-center gap-2.5 rounded-[var(--kol-app-list-r)] pr-2.5 text-left no-underline cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)] ${active ? 'bg-fg-12' : 'hover:bg-fg-04'} ${className}`.trim()}
       style={{ paddingLeft: 10 + depth * 16 }}
       {...rest}
     >
       {icon && <IconLoader name={icon} size={S.ic} className={`shrink-0 ${bright ? 'text-oq-96' : 'text-oq-64 group-hover:text-oq-96'}`} />}
       <span className={`${S.type} min-w-0 flex-1 truncate ${bright ? 'text-fg-emphasis' : 'text-fg-64 group-hover:text-fg-emphasis'}`}>{label}</span>
-      {count != null && <span className="kol-float-ruler shrink-0 tabular-nums text-fg-64">{count}</span>}
+      {count != null && <span className="kol-app-ruler shrink-0 tabular-nums text-fg-64">{count}</span>}
       {trailing}
       {toggle}
     </Tag>
@@ -88,27 +89,29 @@ function TreeRowDefault({ size = 'sm', icon, label, count, active = false, open 
  * through `linkComponent` (a router's Link, given `to`; else an anchor); `count` (when the caller does not say `tree`)
  * sits at the right in the meta role. Glyphs are your icons by the set's name (IconGlyph). Other props land on the
  * row's button. Its look is kol-theme `.kol-tree-row--list`, read from `--kol-tree-row-*` (the kolbox theme sets them);
- * `kol-tree-row--kolbox` rides along on the row as a hook for kol-fxr's own CSS (on the retirement ledger). */
+ * `kol-tree-row--kolbox` rides along on the row as a hook for kol-fxr's own CSS (on the retirement ledger). `leading` (a
+ * control before the name, the type lab's eye, TreeRowListLeadingSlot kol-fxr 2026-12-04): drawn beside the row's button, 4 in,
+ * the name 28 in; the row is then wrapped in a div and `className` and other props stay on the button. */
 const TREE_ROW_LIST = {
   xs: { row: 'h-6 gap-2', bar: 'before:absolute before:top-1/2 before:-translate-y-1/2 before:left-0 before:h-3.5 before:w-0.5 before:rounded-xs', icon: 16, pad: 'var(--kol-spacing-2)' },
   sm: { row: 'relative h-7 gap-2.5', bar: 'before:absolute before:top-1.75 before:left-0 before:h-3.5 before:w-0.5', icon: 18, pad: '6px' },
   lg: { row: 'h-10 gap-3', bar: '', icon: 20, pad: 'var(--kol-spacing-3)' },
   md: { row: 'h-7.5 gap-2', bar: '', icon: 16, pad: '6px' },
 }
-function TreeRowList({ size = 'xs', icon, label, depth = 0, tree: treeProp = false, expanded, onToggle, active = false, dimmed = false, disabled = false, onClick, trailing, count, href, linkComponent: Link = 'a', className = '', ...rest }) {
+function TreeRowList({ size = 'xs', icon, label, depth = 0, tree: treeProp = false, expanded, onToggle, active = false, dimmed = false, disabled = false, onClick, trailing, leading, count, href, linkComponent: Link = 'a', className = '', ...rest }) {
   const v = TREE_ROW_LIST[size] ?? TREE_ROW_LIST.xs
   const implied = !treeProp && (expanded !== undefined || href != null)
   const tree = treeProp || implied
   const Tag = href != null ? Link : 'button'
   const own = href != null ? (Link === 'a' ? { href } : { to: href }) : { type: 'button', disabled }
-  return (
+  const row = (
     <Tag
       {...own}
       aria-current={active || undefined}
       aria-expanded={tree && expanded !== undefined ? expanded : undefined}
       onClick={onClick ?? (implied && expanded !== undefined ? onToggle : undefined)}
       className={`kol-tree-row--list kol-tree-row--list-${size} kol-tree-row--kolbox kol-tree-row--type-${tree ? 'xs' : size}${active ? ` is-active ${v.bar}` : ''} relative flex w-full min-w-0 shrink-0 items-center ${tree ? 'h-8 gap-2' : v.row} pr-2 text-left outline-none focus-visible:outline-solid focus-visible:outline-1 disabled:opacity-40 ${className}`.trim()}
-      style={{ paddingLeft: `calc(${tree ? 'var(--kol-spacing-2)' : v.pad} + ${depth} * var(--kol-spacing-6))` }}
+      style={{ paddingLeft: `calc(${leading != null ? '28px' : tree ? 'var(--kol-spacing-2)' : v.pad} + ${depth} * var(--kol-spacing-6))` }}
       {...rest}
     >
       {tree ? (
@@ -132,6 +135,14 @@ function TreeRowList({ size = 'xs', icon, label, depth = 0, tree: treeProp = fal
       {!treeProp && count != null && <span className="kol-tree-row-count--list shrink-0 tabular-nums">{count}</span>}
       {trailing}
     </Tag>
+  )
+  if (leading == null) return row
+  /* the leading control sits beside the row's button, never inside it (a button in a button), 4 in, over the row's 28 */
+  return (
+    <div className="relative flex w-full min-w-0 shrink-0">
+      {row}
+      <span className="absolute inset-y-0 flex items-center" style={{ left: `calc(var(--kol-spacing-1) + ${depth} * var(--kol-spacing-6))` }}>{leading}</span>
+    </div>
   )
 }
 /* the old theme words: accepted, they draw `list` (W5, on the retirement ledger) */

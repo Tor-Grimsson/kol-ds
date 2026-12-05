@@ -19,7 +19,7 @@ export default function ReadingContentsPreview({ variant = 'default' }) {
     </RailFloat>
   )
   return (
-    <RailFloat as="aside" title="Contents" foldable footer={<span className="kol-float-label text-fg-64">Reading position saved</span>}>
+    <RailFloat as="aside" title="Contents" foldable footer={<span className="kol-app-label text-fg-64">Reading position saved</span>}>
       <ReadingContents book="The Waves" author="Virginia Woolf" count="9 interludes" chapters={CHAPTERS} current={at} onSelect={setAt} progress={42} />
     </RailFloat>
   )

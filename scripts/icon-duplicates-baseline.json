@@ -81,7 +81,7 @@
     "file-checklist file-text": "one file base, different mark in the left cut (checks vs text lines), W9 point 33",
     "file-heart file-pdf": "one file base, different mark in the left cut (heart vs P), W9",
     "atomic-organism-square instance": "one icon is the other turned 45: a real pair, both on the iconset file's Interface page (W16, 2026-11-28)",
-    "atomic-organism-square stop": "two icons on one shape, each its own mark; both drawn on the iconset file's Interface page (W16, 2026-11-28)",
+    "radial-default stop": "two ideas on one rounded square: the radial default turned 45 and transport stop on play's footprint with its 2 px corners (plan-2026-12-05 W4.2)",
     "backslash line": "one icon is the other mirrored: a real pair, both on the iconset file's Interface page (W16, 2026-11-28)",
     "backslash line-line": "one icon is the other mirrored, turned 45: a real pair, both on the iconset file's Interface page (W16, 2026-11-28)",
     "backslash minus": "one icon is the other mirrored, turned 45: a real pair, both on the iconset file's Interface page (W16, 2026-11-28)",
@@ -108,8 +108,7 @@
     "line-line pipe": "one icon is the other turned 90: a real pair, both on the iconset file's Interface page (W16, 2026-11-28)",
     "minus pipe": "one icon is the other turned 90: a real pair, both on the iconset file's Interface page (W16, 2026-11-28)",
     "shape-tetrahedron variant": "two icons on one shape, each its own mark; both drawn on the iconset file's Interface page (W16, 2026-11-28)",
-    "alert-triangle alert-triangle-solid": "the outline and its solid cut; the outline counts as filled only for its dot (W17.1, 2026-11-28)",
-    "columns-two layout-vertical": "Kolbox glyph lifted as drawn, 2026-11-28 (W18.5): measures as the same drawing mirrored, turned 270 (100.0 percent); kept as two icons on the W18 brief, an alias is his call"
+    "alert-triangle alert-triangle-solid": "the outline and its solid cut; the outline counts as filled only for its dot (W17.1, 2026-11-28)"
   },
   "pairs": [
     "3d-axes 3d-cube",

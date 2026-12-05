@@ -11,7 +11,7 @@ export default function LinkAddRowPreview({ variant = 'filled' }) {
   return (
     <div className="flex w-full flex-col gap-3">
       <LinkAddRow variant={variant} title="kol-vault" href="https://kolkrabbi.io" onAdd={(l) => setLinks((a) => [...a, l])} />
-      {links.length > 0 && <ul className="kol-float-hint text-fg-64 flex flex-col gap-1 px-4">{links.map((l, i) => <li key={i}>{l.name || l.url} → {l.url}</li>)}</ul>}
+      {links.length > 0 && <ul className="kol-app-hint text-fg-64 flex flex-col gap-1 px-4">{links.map((l, i) => <li key={i}>{l.name || l.url} → {l.url}</li>)}</ul>}
     </div>
   )
 }

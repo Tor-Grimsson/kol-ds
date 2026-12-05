@@ -6,7 +6,7 @@
  * timecode throughout. `LineChart` draws one from its `legend`. */
 export default function Legend({ items = [], interval, className = '' }) {
   return (
-    <div className={`flex items-center gap-4 kol-float-timecode whitespace-nowrap ${className}`.trim()}>
+    <div className={`flex items-center gap-4 kol-app-timecode whitespace-nowrap ${className}`.trim()}>
       {items.map((it, i) => (
         <span key={it.key ?? it.label} className="flex items-center gap-1.5">
           <span className="block w-4 h-0.5 shrink-0" aria-hidden="true"

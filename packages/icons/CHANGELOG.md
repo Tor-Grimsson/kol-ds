@@ -1,5 +1,17 @@
 # @kolkrabbi/kol-icons
 
+## 0.78.0 — 2026-12-05
+
+**The Editor set's `kolbox` folder is gone, and the transport row and the carets are redrawn on play's triangle.** Every name that loaded before still loads; 19 of them draw a different icon.
+
+- **19 names are aliases of icons already in the sets, so their drawing changes:** `adjust` to `settings-sliders-vertical`, `drop-shadow` to `shadow-drop`, `fill-style` to `circles-grid`, `inner-shadow` to `shadow-inner`, `keyframe-add` to `keyframe`, `layer-image` to `image`, `layer-rectangle` to `rectangle`, `layer-slot` to `plus-square`, `layout-vertical` to `rows-stacked`, `paint-image` to `image`, `pen-tool` to `bezier-pen-handles`, `tool-crop` to `crop`, `tool-frame` to `frame`, `tool-hand` to `hand`, `tool-image` to `image`, `tool-pattern` to `pattern-tool`, `tool-pen` to `pen-nib`, `tool-select` to `pointer`, `tool-text` to `layer-text`. `layer-frame`, an alias of `tool-frame`, now points at `frame` too. On the retirement ledger.
+- **13 move to the Editor set's `design` group under their own names**, drawings unchanged: `background-blur`, `brand-flow`, `export`, `flatten`, `layer-absolute`, `layer-blur`, `layer-text`, `paint-gradient`, `paint-video`, and `layer-autolayout`, `layer-section` and `no-paint` (held on their drawing until a twin is ruled). A name is flat, so nothing that loads them changes. `collapse-all` moves too, redrawn (below).
+- **New: `collapse-layers`**, drawn as a pair with **`collapse-all`**: four lines measured from Figma's Layers icon (8 long, 3 apart, at the set's 1.5 stroke), `collapse-layers` with a down chevron level with the first line and an up chevron level with the last, `collapse-all` with the down one only.
+- **`play` is rounded:** its three points take 2 corners and the triangle is a little larger (it was 10 by 12, sharp); `play-solid`, `play-reverse` and `play-reverse-solid` follow. **The transport row takes play's footprint:** `pause`, `stop`, `rewind`, `fast-forward`, `reverse`, `skip-start`, `skip-end`, `step-back`, `step-forward` and their solids are redrawn to its box, with rounded corners. `loop`, `shuffle` and the seeks are unchanged.
+- **The four carets share play's triangle again:** `caret-up`, `caret-down`, `caret-left` and `caret-right` take its rounded corners and draw about one unit larger.
+- **`letter-a` is redrawn to the 12-unit cap height** of the text-format row.
+- Tags and cuts follow.
+
 ## 0.77.0 — 2026-12-03
 
 - **New identity: `apps`**, the tool apps' shared home-screen icon (the KOL mark on the dark ground), lifted from kol-ds-ui's `public/apps/app-icon.svg` into `identity/apps/apps-logomark.svg` and rendered like every identity: app icon dark and light, 180, 192, 512, maskable 512, favicon `.ico` and 96, `og.png`. It has no `apps.svg`, so no new `<IconLoader>` name.

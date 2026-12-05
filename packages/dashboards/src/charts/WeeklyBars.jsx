@@ -9,9 +9,9 @@ export default function WeeklyBars({ weeks = [], height = 72, className = '' }) 
     <div className={`flex items-end gap-4 ${className}`.trim()}>
       {weeks.map((w) => (
         <div key={w.key ?? w.label} className="flex-1 min-w-0 flex flex-col items-center gap-1.5">
-          <span className="kol-float-timecode text-fg-72 tabular-nums">{w.count}</span>
+          <span className="kol-app-timecode text-fg-72 tabular-nums">{w.count}</span>
           <span className={`block w-full ${w.current ? 'bg-fg-96' : 'bg-fg-16'}`} style={{ height: Math.max(2, Math.round(((w.count ?? 0) / max) * height)) }} />
-          <span className="kol-float-ruler text-fg-64 whitespace-nowrap">{w.label}</span>
+          <span className="kol-app-ruler text-fg-64 whitespace-nowrap">{w.label}</span>
         </div>
       ))}
     </div>

@@ -4,7 +4,7 @@ export const meta = {
   title: "SpecimenSample",
   type: "reference",
   status: "active",
-  updated: "2026-11-14",
+  updated: "2026-12-04",
   tags: [
     "domain/components",
     "domain/components/atoms",
@@ -16,6 +16,9 @@ export const meta = {
   aliases: [
     "specimensample",
     "TypeSample",
+    "SpecimenSpec",
+    "TypeSpecCard",
+    "SpecimenSampleGroup",
   ],
   reuses: [
     "kol-type-sample 2★",
@@ -36,6 +39,7 @@ import { SpecimenSample } from '@kolkrabbi/kol-styleguide'
 
 <SpecimenSample label="Sans, 700, 48/52" weight={700} size={48} lineHeight={52}>Hamburgefonstiv</SpecimenSample>
 <SpecimenSample horizontal label="Bold" weight={700} size={28}>ABCDEFGHIJKLMNOPQRSTUVWXYZ</SpecimenSample>
+<SpecimenSample label="Heading 01" meta={[['Family', 'Sans'], ['Size', '48px']]} weight={700} size={48}>Hamburgefonstiv</SpecimenSample>
 ```
 
 ## Behavior
@@ -45,7 +49,9 @@ paragraph whose typography is driven entirely by props via inline style —
 **arbitrary px values are the point**, so props map to inline style rather
 than fixed kol- size stops. Stack several to show a scale, a weight range or
 a family; adjacent samples get a hairline separator automatically. Label and
-children render verbatim as authored. `horizontal` puts the caption beside the sample, left, in the sample's own type (the font sheet's weight rows), with no hairline. Stack them in a `SpecimenSampleGroup`.
+children render verbatim as authored. `horizontal` puts the caption beside the sample, left, in the sample's own type (the font sheet's weight rows), with no hairline. Stack them in a column (`flex flex-col`; `SpecimenSampleGroup` is that column's old name, an alias on the retirement ledger since 2026-12-04).
+
+`meta` is the "data-sheet" layout, the old `SpecimenSpec` (kol-foundry's `TypeSpecCard`), folded in on 2026-12-04 and kept as an alias: a two-column row pairing a left meta panel of key/value pairs (font metrics) with the sample on the right, `label` as the corner caption. Single column on mobile, `240px + fluid` at lg. `meta` is arbitrary tuples, no fixed metric schema.
 
 ## Props
 
@@ -57,5 +63,6 @@ children render verbatim as authored. `horizontal` puts the caption beside the s
   {"prop":"size / lineHeight","type":"number","def":"32 / —","desc":"px values; unitless 1.2 line-height when unset."},
   {"prop":"label","type":"string","def":"—","desc":"The caption (Figma `caption`); omitted, it is hidden (`show caption`)."},
   {"prop":"horizontal","type":"boolean","def":"false","desc":"Caption beside the sample instead of above it."},
+  {"prop":"meta","type":"[key, value][]","def":"—","desc":"Key/value metric rows beside the sample; label becomes the corner caption (the old SpecimenSpec)."},
   {"prop":"children","type":"ReactNode","def":"—","desc":"The specimen text."}
 ]} />

@@ -242,8 +242,8 @@ function LabeledControlSectionBody({ label, end, variant, divided = false, gap, 
       <Tag data-labeled-control-section="" className={`flex flex-col ${SETTINGS_GAP[gap] ?? 'gap-[15px]'} ${divided ? 'pb-[22px] mb-[18px] border-b border-oq-16 last:border-b-0 last:mb-0' : ''} ${className}`.replace(/\s+/g, ' ').trim()} {...rest}>
         {(hasLabel || end) && (
           <div className="flex items-baseline justify-between gap-4 pr-3">
-            {hasLabel && (typeof label === 'string' ? <h3 className="text-[12px] leading-[15px] font-semibold text-fg-96 font-(family-name:--kol-font-family-float)">{label}</h3> : label)}
-            {end && (typeof end === 'string' ? <span className="text-[10px] leading-[12px] text-oq-64 font-(family-name:--kol-font-family-float)">{end}</span> : end)}
+            {hasLabel && (typeof label === 'string' ? <h3 className="text-[12px] leading-[15px] font-semibold text-fg-96 font-(family-name:--kol-font-family-sans)">{label}</h3> : label)}
+            {end && (typeof end === 'string' ? <span className="text-[10px] leading-[12px] text-oq-64 font-(family-name:--kol-font-family-sans)">{end}</span> : end)}
           </div>
         )}
         {items.length > 0 && <div className={`flex flex-col ${SETTINGS_GAP[rowGap] ?? ''}`.trim()}>{items}</div>}
@@ -397,11 +397,11 @@ export function SettingsGroup({ title, note, ruled = true, className = '', child
 export function SettingsDisclosure({ label, note, open, onToggle, children }) {
   const head = (
     <button type="button" aria-expanded={!!open} onClick={() => onToggle?.(!open)}
-      className="flex flex-1 items-center gap-[11px] h-[19px] text-left rounded focus-visible:outline-none focus-visible:shadow-[var(--kol-float-focus)]">
+      className="flex flex-1 items-center gap-[11px] h-[19px] text-left rounded focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)]">
       {/* the chevron is the 12 token (LAW 9), never a typed › */}
-      <IconLoader name="chevron-right" size="var(--kol-float-chev-sm)" className={`shrink-0 text-oq-64 transition-transform ${open ? 'rotate-90' : ''}`} />
-      <span className={`text-[11px] leading-[13px] text-fg-96 font-(family-name:--kol-font-family-float) font-medium`}>{label}</span>
-      {note && <span className={`text-[10px] leading-[12px] text-oq-64 font-(family-name:--kol-font-family-float) ml-auto`}>{note}</span>}
+      <IconLoader name="chevron-right" size="var(--kol-app-chev-sm)" className={`shrink-0 text-oq-64 transition-transform ${open ? 'rotate-90' : ''}`} />
+      <span className={`text-[11px] leading-[13px] text-fg-96 font-(family-name:--kol-font-family-sans) font-medium`}>{label}</span>
+      {note && <span className={`text-[10px] leading-[12px] text-oq-64 font-(family-name:--kol-font-family-sans) ml-auto`}>{note}</span>}
     </button>
   )
   return (

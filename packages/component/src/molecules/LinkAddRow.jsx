@@ -37,7 +37,7 @@ export default function LinkAddRow({ onAdd, title, href, namePlaceholder = 'Link
   return (
     <div className={`flex flex-col gap-4 ${className}`.trim()}>
       <div className="flex items-center justify-between gap-4">
-        <span className="kol-float-body text-fg-emphasis">{title}</span>
+        <span className="kol-app-body text-fg-emphasis">{title}</span>
         {href && (
           <a href={href} target="_blank" rel="noreferrer" aria-label={`Open ${title}`} className="inline-flex text-oq-64 hover:text-oq-96 transition-colors">
             <IconLoader name="arrow-upright" size={18} />

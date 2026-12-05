@@ -49,7 +49,7 @@ import {
   Letterhead,
   LetterheadCorrespondence,
   EmailSignature,
-  SpecimenSample, SpecimenSpec,
+  SpecimenSample,
 } from '@kolkrabbi/kol-styleguide'
 
 export const meta = {
@@ -255,7 +255,7 @@ export default function StyleguideSet() {
         </div>
 
         {/* Spec card — numeric metrics beside a live sample */}
-        <SpecimenSpec
+        <SpecimenSample
           label="Special Gothic / Regular"
           meta={[
             ['Family', 'Special Gothic'],
@@ -264,11 +264,13 @@ export default function StyleguideSet() {
             ['Line height', '32px'],
             ['Tracking', '0'],
           ]}
+          family={FAMILY}
+          weight={400}
+          size={24}
+          lineHeight={32}
         >
-          <SpecimenSample family={FAMILY} weight={400} size={24} lineHeight={32}>
-            {SPECIMEN}
-          </SpecimenSample>
-        </SpecimenSpec>
+          {SPECIMEN}
+        </SpecimenSample>
       </Section>
 
       {/* 3 — ASSETS & LAYOUT */}

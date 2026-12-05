@@ -1,5 +1,11 @@
 # @kolkrabbi/kol-resume
 
+## 0.2.1 — 2026-12-05
+
+Peer floors raised: kol-component ≥ 0.345.0, kol-theme ≥ 0.226.0.
+
+- **Off two retired names:** the language switch is `ButtonGroup layout="joined"` (was `SegmentedToggle`, its alias since 2026-11-06), and the error boxes' corners read `--kol-radius-4` (was `--kol-radius-sm`, the same 4px). Nothing renders differently.
+
 ## 0.2.0 — 2026-10-29
 
 - **The kit's controls are the system's** (LayoutsAppPages, kol-website — user: *"nothing here is DS, all inline"*). Pages in PDF are `ToggleCheckbox` rows, Role and Company are `Input`s, and the options open in a `PopoverPanel` from a `Button`. The export buttons are `Button`s. The Library's header is `SectionText`, its options a `LabeledControlSection`, and its treatments the catalog's `ContentCard`s, with the downloads as icon actions and no media plate. The record's logic is unchanged.
