@@ -3,7 +3,7 @@ title: Type ramp
 type: reference
 status: draft
 created: 2026-11-14
-updated: 2026-12-03
+updated: 2026-12-05
 description: The size ramp, the styles built on it, and the reading styles that use them
 aliases:
   - type-ramp
@@ -97,7 +97,7 @@ Line heights are worked out from the formulas below; check them on the type-size
 
 | Font | Tracking | Status |
 |---|---|---|
-| Inter | the dynamic-metrics curve in the formulas below, per size | in code as `--kol-tracking-<size>` under `data-font="inter"` (Font modes, below); no class reads it yet |
+| Inter | the dynamic-metrics curve in the formulas below, per size | in code as `--kol-tracking-<size>` under `data-font="inter"` (Font modes, below); read since W5.2 by every switched type class that sets a letter spacing, on top of its own value ([[03-typography|type classes]]) |
 | TG Rot | its own curve | to set; the slot classes carry none |
 | Special Gothic | its own curve | to set; the library's `sans` styles carry 0 on every step |
 | JetBrains Mono | its own curve | to set |
@@ -142,6 +142,52 @@ Logged 2026-11-14 to build on, not to apply as they are.
 | Line height by size | the ratio falls as size grows: about 140–150% for text, 115–120% for headings, 100–105% for display | leading that shrinks optically with size |
 | Line height from 64px to 128px | headings and display dip below 100%, down to about 90–95% at the top of the range | tight display lockups; each step holds its own percentage, no extra prop |
 
+## Classes with no ramp step
+
+Read 2026-12-04 from the type CSS. Each class below writes its size and line height as raw values, so its Figma style
+has no ramp variable to bind. The nearest step is named, not set.
+
+The ui rows (since 2026-12-05) are variables, `--kol-ui-<role>-text` and `-text-lh`, that a theme may set: their base is
+the number shown, or a ramp step where the pair is one ([[03-typography|typography § UI roles]]).
+
+| Set | Class role | Size / line height | Nearest step |
+|---|---|---|---|
+| workshop | eyebrow, table-th | 10 / 10 | U8 |
+| workshop | caption | 12 / 16 | L6 |
+| workshop | code-inline | 12 / auto | U6 |
+| workshop | code | 14 / 22.4 | T5 |
+| workshop | footer | 10 / 14 | T8 |
+| workshop | table-token | 12 / 12 | U6 |
+| workshop | table-copy | 12 / 18 | T6 (equal, written raw) |
+| workshop | heading | 32 / 38.4 | H5 |
+| workshop | section-title | 24 / 24 | U1 |
+| workshop | lede | 16 / 25.6 | T4 |
+| workshop | body | 14 / 22.4 | T5 |
+| card | eyebrow, kicker, meta | 12 / 12 | U6 |
+| card | excerpt | 14 / 18 | L5 |
+| card | value | 16 / 22 | T4 or L4 |
+| card | tag | 10 / 10 | U8 |
+| card | title | line height 125% | T2 |
+| app | display | 116 / 110 | none |
+| app | editorial | 76 / 84 | D4 |
+| app | sheet | 38 / 44 | H3 or H4 |
+| app | section | 24 / 32 | L1 |
+| app | window | 18 / 24 | L3 |
+| app | body-lg | 16 / 24 | T4 |
+| app | body | 14 / 22 | T5 |
+| app | panel | 13 / 18 | none |
+| app | hint, timecode | 12 / 18 | T6 |
+| app | label | 11 / 16 | T7 |
+| app | ruler | 10 / 14 | T8 |
+| ui | title | 16 / 22, a variable (`--kol-ui-title-text`, `-text-lh`) | T4 |
+| ui | rail-title, body | 14 / 20, a variable whose base is T5 (on the ramp) | T5 |
+| ui | document | 13 / 22, a variable | none |
+| ui | brand | 15 / 21, a variable | none |
+| ui | section, label, row | 11 / 16, a variable whose base is `--kol-ui-text` (a token, not a ramp step) | T7 |
+| ui | help | 11 / 15, a variable | T7 |
+| ui | value | 12 / 16, a variable whose base is L6 (on the ramp); kolbox sets T7, 11 / 16 | L6 |
+| ui | meta | 10 / 14, a variable | T8 |
+
 ## TG Rot
 
 **The default since plan-2026-12-03-font-modes-tg-rot-default W1 (unpublished).** The three slot tokens
@@ -149,8 +195,8 @@ Logged 2026-11-14 to build on, not to apply as they are.
 `'TG Rot Tight'`: the one file `public/fonts/tg-typefaces/TGRotVF.ttf` (width 64 to 172, weight 100 to 900, named
 instances at widths 64 Condensed, 82 SemiCondensed, 100, 136 SemiExpanded and 172 Expanded, each in weights 100, 300,
 400, 500, 600, 700 and 900) pinned to the width below. `display-01` and the top bar wordmark are back at their Right
-Grotesk sizes, and the Special Gothic Tight face lost its 70% scale. Special Gothic stays declared for the library's sans
-set.
+Grotesk sizes, and the Special Gothic Tight face lost its 70% scale. Special Gothic stays declared for the `special-gothic`
+mode. The library's sans set draws the whole TG Rot at its default width (Font modes, below).
 
 ### The match, measured
 
@@ -199,7 +245,7 @@ family shares one width.
 - Narrow 400 and 500 stay as asked: one face cannot send a 400 and a 500 to two heavier weights, because a 500 takes a
   face below it before one above. Lifting the 500 to 584 would lift every 400 with it.
 - Narrow 600 goes to 700, not 900: at the family width a 900 sets 6% wider; 700 is the heaviest within 2%.
-- Measured in Chrome (`_local/tmp/005-font-modes/`); Safari follows the same CSS Fonts rules and was not run.
+- Measured in Chrome (`_local/tmp/005-font-modes/`). Run once in Safari's engine (Playwright WebKit 26.6, 2026-12-04, `_local/tmp/007-type-modes-w52/`): WebKit loads the same faces with the same ranges, draws a Tight 500 at 672 like Chrome (the hero at 100px: 743.5 px at 500 and 672, 788.9 at 900, in both), and every mode's hero sets within 0.1 px of Chrome's (Sizes per mode, below).
 
 ### Against the live site (Right Grotesk), 2026-12-03
 
@@ -223,11 +269,12 @@ attribute is the default, TG Rot. Each value is a Figma column, copied row for r
 | `jetbrains-mono` | JetBrains Mono | JetBrains Mono | JetBrains Mono | 0 | JetBrains Mono |
 | `malromur` | Malromur | TG Malromur | TG Malromur | 0 | TG Malromur (`TGMalromurRomanVF.ttf`, `TGMalromurItalicVF.ttf`, weight 300 to 900 read from their `fvar`) |
 
-- `font/mono` is JetBrains Mono in every column, so `--kol-font-family-mono` is not set by a mode. `--kol-font-family-float` has no row and is not set either: float parts stay Inter in every mode.
+- The library's sans set (`.kol-sans-d1` to `.kol-sans-l12`) reads `--kol-font-family-sans-set` (`--kol-font-family-sans-gothic` until 2026-12-05, now its alias), which takes each mode's whole font at its default width (ruled 2026-12-04): none `'TG Rot', sans-serif`, `special-gothic` `'Special Gothic', sans-serif`, `inter` `'Inter', sans-serif`, `jetbrains-mono` `'JetBrains Mono', monospace`, `malromur` `'TG Malromur', serif`. The default is the `TG Rot` face (every width, drawn at 100 by the class's `font-stretch: 100%`), not a pinned slot cut: the set is the whole ramp in the font at weight 400 and width 100. Until this change the token was Special Gothic in every mode.
+- `font/mono` is JetBrains Mono in every column, so `--kol-font-family-mono` is not set by a mode. The float family, `--kol-font-family-float`, is gone since the float fold (2026-12-04): the app roles read `--kol-font-family-sans` and follow the mode; the old token is an alias of the sans until 2027-01-03.
 - Rows with no token in code: `font/family`, `font/name`, `font/pair/display`, `font/pair/text`, `font/link`, `font/role`, `font/description`, `font/detail`, `tracking-text/*` (strings for the doc frames). The Tailwind `--font-display` and `--font-text` are not emitted, as nothing uses them, so a mode does not set them.
 - `font-style/*`, `font-weight/*` and `font-has/*` name Figma styles. In code the browser does the same from each face's weight range: a weight outside it falls to the nearer end.
 - The Special Gothic Tight cut is his setting (Font Book, width 75, weight 400): its face declares weight 400 alone, so the 500 the display classes ask for draws at 400, as the TG Rot faces map weight. Measured: the hero line at 100px sets 964 px, the same as Special Gothic at width 75 weight 400 (at 500 it is 1051).
-- Tracking: `--kol-tracking-<size>` is the column's `tracking/<size>` in px, 0 in every column but Inter's. The slot classes carry no letter-spacing, and 2.1 changes no class, so nothing reads the tokens yet; making a class read its step's tracking is a class change and waits for his word.
+- Tracking: `--kol-tracking-<size>` is the column's `tracking/<size>` in px, 0 in every column but Inter's. Since W5.2 (plan-2026-12-04-type-in-figma-one-ramp-one-specimen) every type class whose family a mode switches and that sets a letter spacing adds its size's token to its own value, `calc(<own em> + var(--kol-tracking-<size>, 0px))`, so the default sets as before and Inter's curve applies in `inter` (`.kol-prose-lede` at 24: 0.48 px, in `inter` 0.01 px). The slot classes `kol-sans-display-*` and `kol-sans-heading-*` set no letter spacing and do not read it; the list is in [[03-typography|type classes]].
 - The showcase's settings (the gear) have a **Type** section with one **Font** row, the five modes; the choice is kept in localStorage `kol-font` and stamped by `showcase/index.html`'s boot script before first paint, like the theme.
 
 ### Acceptance, measured (2026-12-03)
@@ -247,13 +294,44 @@ own box or past the page edge. Light gives the same counts as dark.
 | Mode | Wraps | Overflows | Weights missing (from `font-has/*`) | Seen |
 |---|---|---|---|---|
 | TG Rot (none) | the reference | the reference | none: 100 to 900; Tight draws a 500 at 672, Narrow a 600 at 700 (W1) | |
-| `special-gothic` | 1: the home hero at 768, one line to two | 0 | 100 to 300 fall to 400, 800 and 900 to 700 (thin, extralight, light, extrabold, black); the slot asks 400 to 600, none falls; Tight's 500 draws 400 by his setting | the hero beside his Font Book picture: the same cut, narrow and regular |
-| `inter` | 4: the home hero at 375 (2 to 3), 768 (1 to 3), 1440 (1 to 2); the typography page's "Reading hierarchy (descriptors)" at 375 | 0 | none | the top bar wordmark runs under the header glyphs at 375 |
-| `jetbrains-mono` | 66: the home hero at every width, 41 paragraphs and headings on the typography page, 20 on Button, 2 on the brand front | 0 | Figma's semibold falls to Bold and black to ExtraBold; code's variable file draws 600 as asked and lets 900 fall to 800 | body text set in mono; the wordmark runs under the header glyphs at 375 |
-| `malromur` | 5: the home hero at 375 and 768, three class names in Button's table at 375 | 0 | 100 and 200 fall to 300 (thin, extralight); asked 300 to 700, none falls | a serif in the slot and the body; the wordmark runs under the header glyphs at 375 |
+| `special-gothic` | 1: the home hero at 768, one line to two (fixed in W5.2: display-01 D6 at 768) | 0 | 100 to 300 fall to 400, 800 and 900 to 700 (thin, extralight, light, extrabold, black); the slot asks 400 to 600, none falls; Tight's 500 draws 400 by his setting | the hero beside his Font Book picture: the same cut, narrow and regular |
+| `inter` | 4: the home hero at 375 (2 to 3), 768 (1 to 3), 1440 (1 to 2); the typography page's "Reading hierarchy (descriptors)" at 375. The hero and wordmark are fixed in W5.2 | 0 | none | the top bar wordmark runs under the header glyphs at 375 (fixed in W5.2: U3) |
+| `jetbrains-mono` | 66: the home hero at every width (fixed in W5.2), 41 paragraphs and headings on the typography page, 20 on Button, 2 on the brand front | 0 | Figma's semibold falls to Bold and black to ExtraBold; code's variable file draws 600 as asked and lets 900 fall to 800 | body text set in mono; the wordmark runs under the header glyphs at 375 (fixed in W5.2: U2) |
+| `malromur` | 5: the home hero at 375 and 768 (fixed in W5.2), three class names in Button's table at 375 | 0 | 100 and 200 fall to 300 (thin, extralight); asked 300 to 700, none falls | a serif in the slot and the body; the wordmark runs under the header glyphs at 375 (fixed in W5.2: U1) |
 
 - In every mode the typography page's token tables set wider and scroll sideways further (cells past the table's visible edge, at 375, 768 and 1440: Special Gothic 2, 11, 46; Inter 4, 40, 94; JetBrains Mono 4, 52, 115; Malromur 3, 39, 59). Nothing is cut; the table scrolls.
 - studio-hub's front has no text in the slot; no mode changes it.
+
+### Sizes per mode (W5.2, 2026-12-04)
+
+A mode's wider font in a size chosen for TG Rot wrapped the showcase hero (`kol-sans-display-01`) and ran the top bar
+wordmark (`.shell-wordmark-label`, 33 px, its own size and not a ramp step) under the header icons at 375. Each mode
+that needs it sets a smaller ramp step in `kol-typography-modes.css`: `--kol-text-display-01` per breakpoint, and the
+wordmark below 768 by its class (it has no size token).
+
+| `data-font` | display-01: phone / 768 / 1280 | Wordmark below 768 |
+|---|---|---|
+| none | H1 56 / D4 80 / D3 96 (unchanged) | 33 (unchanged) |
+| `special-gothic` | H1 56 / D6 64 / D3 96 | 33 |
+| `inter` | H4 36 / H3 40 / D4 80 | U3 18 |
+| `jetbrains-mono` | H5 32 / H5 32 / D6 64 | U2 20 |
+| `malromur` | H3 40 / H2 48 / D3 96 | U1 24 |
+
+Measured on the showcase home in Chrome and WebKit (`_local/tmp/007-type-modes-w52/probe.mjs`). Lines: the hero's line
+count. Wordmark: its right edge against the first header icon's left edge (179 at 375, 568 at 768, 1272 at 1440).
+
+| Mode | 375: lines, wordmark | 768: lines, wordmark | 1440: lines, wordmark | Hero width, WebKit against Chrome |
+|---|---|---|---|---|
+| none | 2, 140 / 179 | 1, 257 / 568 | 1, 448 / 1272 | 0% at every width |
+| `special-gothic` | 2, 174 / 179 | 1, 291 / 568 | 1, 482 / 1272 | 0% |
+| `inter` | 2, 166 / 179 | 1, 395 / 568 | 1, 586 / 1272 | 0% |
+| `jetbrains-mono` | 2, 176 / 179 | 1, 394 / 568 | 1, 585 / 1272 | 0% |
+| `malromur` | 2, 175 / 179 | 1, 350 / 568 | 1, 541 / 1272 | 0% (500.9 against 501.0 px at 375) |
+
+- At 375 the hero is two lines in every mode, the default included (it is two lines on `ui.kolkrabbi.io` too). One line
+  at 375 (335 px) would take H3 40 for the default, H5 32 for `special-gothic`, and no Display or Heading step for the
+  other three: `inter` T2 20, `jetbrains-mono` T3 18, `malromur` T1 24. Not set; listed here.
+- WebKit draws the header icons blank in the headless run (the buttons are there and measured); not looked into.
 
 ## The Special Gothic test — in Right Grotesk's place
 
@@ -274,15 +352,15 @@ What follows is the test that led there (plan-2026-12-03-special-gothic-into-cod
 | `special-gothic-widths` | the same, with each Right Grotesk cut on a face pinned to the width measured below (what 0.250.0 ships) |
 
 The font: `public/fonts/special-gothic/SpecialGothic-Variable.woff2`, one variable file, its axes read from its `fvar`:
-weight 400 to 700 (default 400), width 75 to 125 (default 100). kol-theme declares it as `'Special Gothic'` and names it
-`--kol-font-family-sans-gothic`. The column's `pair/display` and `pair/text` rows have no token in code; the Tailwind
+weight 400 to 700 (default 400), width 75 to 125 (default 100). kol-theme declares it as `'Special Gothic'`; it was
+`--kol-font-family-sans-gothic` in every mode until 2026-12-04, and is now that token's value in the `special-gothic` mode (the token is `--kol-font-family-sans-set` since 2026-12-05). The column's `pair/display` and `pair/text` rows have no token in code; the Tailwind
 `--font-display` and `--font-text` name the same face.
 
 ### The library's `sans` set — one class per style
 
 The Figma library's node `2261:37816`, read 2026-12-03: 48 styles, every size and line height bound to `ramp/size/<step>`
 and `ramp/line-height/<step>`, family Special Gothic in every `kol-typography` mode, no case, decoration or OpenType
-features. Classes in `packages/theme/kol-type-sans-gothic-classes.css`; a Figma style name and its class differ only by
+features. In code the family follows the font mode since 2026-12-04 (TG Rot by default; Font modes, above). Classes in `packages/theme/kol-type-sans-classes.css` (`kol-type-sans-gothic-classes.css` until 2026-12-05, an import of it now); a Figma style name and its class differ only by
 the separator.
 
 | Style | Group | Step | Size | Line height | Weight | Width | Tracking | Class |

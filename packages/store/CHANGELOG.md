@@ -4,6 +4,13 @@
 > lives in the repo's session logs). From here every publish adds an entry, and
 > breaking or global-surface changes are flagged **BREAKING**.
 
+## 0.3.2 — 2026-12-05
+
+Peer floor raised: kol-component ≥ 0.237.0.
+
+- **`PrintBuyButton` passes `tone`:** `tone="primary"` and `tone="inverted"` where it passed the deprecated `variant="primary"` and `variant="secondary"`. The same buttons.
+- Each component's doc comment opens with a one-line summary. No code change.
+
 ## 0.3.1 — 2026-09-29
 
 - `PrintBuyButton`'s coming-soon button is the default tone, not the inverted fill.

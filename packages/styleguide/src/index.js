@@ -54,27 +54,26 @@ export {
 // THE SPECIMEN KIT (2026-11-14, type-ramp plan 7.5): one code home for the Figma Specimen family, names and props
 // equal to the library masters (Styleguide page). The first four moved in from kol-foundry, which keeps the old names
 // (TypeSample, TypeSpecCard, TypeSpecimenLive, SpecimenSectionHeader) as aliases on the retirement ledger.
+// The Specimen fold (2026-12-04, plan-2026-12-04-type-in-figma-one-ramp-one-specimen W3.2): eighteen became ten. The
+// ramp is one component (`weights`, `rows`), with one section and one row; the eight old names are aliases on the
+// retirement ledger (specimenAliases.jsx).
 export { default as SpecimenSample } from './SpecimenSample.jsx'
-export { default as SpecimenSampleGroup } from './SpecimenSampleGroup.jsx'
-export { default as SpecimenSpec } from './SpecimenSpec.jsx'
-export { default as SpecimenLive, readMeta } from './SpecimenLive.jsx'
 export { default as SpecimenHeader } from './SpecimenHeader.jsx'
-// the rest of the Figma family (Sheet, Display and cards, Ramp, Weights sections); the ramp reads kol-theme's 48
+// the rest of the Figma family (Sheet, Display and cards, Ramp sections); the ramp reads kol-theme's 48
 // `--kol-ramp-*` steps through RAMP, and a sheet's font is a prop passed down
 export { default as SpecimenSheet } from './SpecimenSheet.jsx'
 export { default as SpecimenFooterGroup } from './SpecimenFooterGroup.jsx'
-export { default as SpecimenNote } from './SpecimenNote.jsx'
 export { default as SpecimenDisplay } from './SpecimenDisplay.jsx'
 export { default as SpecimenFontCard } from './SpecimenFontCard.jsx'
 export { default as SpecimenFontSheet } from './SpecimenFontSheet.jsx'
-export { default as SpecimenFontFace } from './SpecimenFontFace.jsx'
 export { default as SpecimenRamp } from './SpecimenRamp.jsx'
 export { default as SpecimenRampSection } from './SpecimenRampSection.jsx'
-export { default as SpecimenRampRow } from './SpecimenRampRow.jsx'
-export { default as SpecimenWeights } from './SpecimenWeights.jsx'
-export { default as SpecimenWeightsSection } from './SpecimenWeightsSection.jsx'
-export { default as SpecimenWeightsRow } from './SpecimenWeightsRow.jsx'
+export { default as SpecimenRampRow, readMeta } from './SpecimenRampRow.jsx'
 export { RAMP } from './specimenRamp.js'
+export {
+  SpecimenWeights, SpecimenWeightsSection, SpecimenWeightsRow, SpecimenLive,
+  SpecimenSpec, SpecimenSampleGroup, SpecimenNote, SpecimenFontFace,
+} from './specimenAliases.jsx'
 
 // The brand tool (brand-as-a-tool, 2026-09-27): the brand book's two pages over one manifest —
 // kol-olina's apps/brand, carried in. `Brand` is the tool; the pages render alone too.

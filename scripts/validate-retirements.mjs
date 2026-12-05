@@ -25,6 +25,13 @@
  *       dated after the alias's `since` that names the alias and is not its
  *       drop fails the gate — features go on the replacement. Enforced for
  *       entries dated from R4_FROM; the 08-27 entries are the incident.
+ *   R5  a kol-theme class is never removed without an alias (2026-12-04,
+ *       ContentCardClassRenameAnnounced: the 11-29 rename took
+ *       `.kol-content-card--kolbox` out with a ledger row and a BREAKING line,
+ *       no alias, and kol-fxr's cards lost their look with nothing failing). A
+ *       `kol-*` class on scripts/theme-classes-baseline.json that is gone from
+ *       kol-theme fails, unless it was an alias there (its drop). `--write-classes`
+ *       rewrites the baseline: after a release, or after an alias drops.
  *
  * What counts as an alias — detected from source, so nothing already shipped
  * is missed: (a) a barrel line exporting one default under two names
@@ -35,7 +42,7 @@
  * classes retire too; `kol-display-lg` was the first). Read-only; `--check`
  * is the gate, without it the sweep is a report.
  */
-import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs'
+import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from 'node:fs'
 import { join, dirname, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -128,13 +135,20 @@ for (const file of readdirSync(THEME).filter((f) => f.endsWith('.css'))) {
   for (const m of css.matchAll(/\/\*\s*@deprecated\s+\d{4}-\d{2}-\d{2}\s*→\s*([a-z][a-z0-9-]*)\s*\*\/\s*\n\s*\.([a-z][a-z0-9-]*)\s*\{/g)) {
     aliases.set(m[2], { pkg: 'theme', canonical: m[1], file, css: true })
   }
+  /* (c2) a custom property under the same marker (2026-12-05: the sans set's `--kol-font-family-sans-gothic`) */
+  for (const m of css.matchAll(/\/\*\s*@deprecated\s+\d{4}-\d{2}-\d{2}\s*→\s*(--[a-z][a-z0-9-]*)\s*\*\/\s*\n\s*(--[a-z][a-z0-9-]*)\s*:/g)) {
+    aliases.set(m[2], { pkg: 'theme', canonical: m[1], file, css: true })
+  }
+  /* (c3) a whole file that opens with the marker naming the file it imports (2026-12-05: kol-type-sans-gothic-classes.css) */
+  const head = css.match(/^\/\*\s*@deprecated\s+\d{4}-\d{2}-\d{2}\s*→\s*([a-z][a-z0-9.-]*\.css)\s*\*\//)
+  if (head) aliases.set(file, { pkg: 'theme', canonical: head[1], file, css: true })
 }
 
 /* ── 2. the ledger ───────────────────────────────────────────────────────── */
 const ledgerText = existsSync(LEDGER) ? readFileSync(LEDGER, 'utf8') : ''
 const rows = new Map()
 for (const line of ledgerText.split('\n')) {
-  const m = line.match(/^\|\s*`([A-Za-z0-9_-]+)`\s*\|\s*([^|]*)\|\s*([^|]*)\|\s*(\d{4}-\d{2}-\d{2})\s*\|/)
+  const m = line.match(/^\|\s*`([A-Za-z0-9_.-]+)`\s*\|\s*([^|]*)\|\s*([^|]*)\|\s*(\d{4}-\d{2}-\d{2})\s*\|/)
   if (m) rows.set(m[1], { pkg: m[2].trim(), replacement: m[3].trim(), since: m[4] })
 }
 
@@ -182,7 +196,7 @@ const files = roots.flatMap((r) => walk(r.path).map((f) => ({ repo: r.repo, f })
 const usesOf = (name, pkg, css) => {
   /* a CSS alias is used wherever the class string appears in a code file */
   const re = css
-    ? new RegExp(`(?<![\\w-])${name}(?![\\w-])`)
+    ? new RegExp(`(?<![\\w-])${name.replace(/\./g, '\\.')}(?![\\w-])`)
     : new RegExp(`import\\s*\\{[^}]*\\b${name}\\b[^}]*\\}\\s*from\\s*['"]@kolkrabbi/kol-${pkg}(?:/[^'"]*)?['"]`)
   const hits = new Map()
   for (const { repo, f } of files) {
@@ -209,6 +223,27 @@ for (const [name, a] of [...aliases].sort()) {
   if (dropReady) errors.push(`R3  ${name} (kol-${a.pkg}) is DROP-READY — ${age} days old, nobody imports it. Remove the export (or the CSS rule), BREAKING-flag the changelog, delete the row.`)
 }
 for (const [name] of rows) if (!aliases.has(name)) errors.push(`R1  ledger row \`${name}\` names nothing the barrels ship — delete the row (or the alias detection missed it)`)
+
+/* ── R5 — a theme class leaves only as an alias ─────────────────────────── */
+const CLASS_BASELINE = join(ROOT, 'scripts/theme-classes-baseline.json')
+const themeClasses = new Set(), themeAliases = new Set()
+for (const file of readdirSync(THEME).filter((f) => f.endsWith('.css'))) {
+  const css = readFileSync(join(THEME, file), 'utf8')
+  for (const m of css.matchAll(/@deprecated[^*]*\*\/\s*\.([a-z][a-z0-9-]*)/g)) themeAliases.add(m[1])
+  for (const m of css.matchAll(/\/\*\s*alias\s*\*\/\s*\.([a-z][a-z0-9-]*)/g)) themeAliases.add(m[1])
+  for (const m of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/\.(kol-[a-z0-9-]*[a-z0-9])(?![\w-])/g)) themeClasses.add(m[1])
+}
+if (process.argv.includes('--write-classes')) {
+  writeFileSync(CLASS_BASELINE, JSON.stringify({ written: TODAY, aliases: [...themeAliases].filter((c) => themeClasses.has(c)).sort(), classes: [...themeClasses].sort() }, null, 2) + '\n')
+  console.log(`retirements: class baseline written, ${themeClasses.size} classes → scripts/theme-classes-baseline.json\n`)
+}
+const classBase = existsSync(CLASS_BASELINE) ? JSON.parse(readFileSync(CLASS_BASELINE, 'utf8')) : { classes: [], aliases: [] }
+const wasAlias = new Set(classBase.aliases)
+for (const c of classBase.classes) {
+  if (themeClasses.has(c)) continue
+  if (wasAlias.has(c)) lines.push(`  ✂ ${c} dropped (it was an alias) — rewrite the class baseline: --write-classes`)
+  else errors.push(`R5  .${c} is gone from kol-theme with no alias — keep it for the window as \`/* @deprecated ${TODAY} → <new> */\` over its own rule (or \`/* alias */\` beside the new selector) and add its ledger row`)
+}
 
 /* ── R4 — an alias may not gain behaviour ────────────────────────────────── */
 const changelogs = new Map()

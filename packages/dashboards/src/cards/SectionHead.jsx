@@ -9,7 +9,7 @@
  * exported for a card that draws its own body.
  *
  * `tabs` (`[{ key, label }]`, the editor card — plan-2026-11-05-float-editor W1.2) puts a tab row where the title was:
- * the lit tab (`tab`) in `kol-float-panel` at fg-96 on its 2px rule, the rest in `kol-float-label` at fg-48, 12 apart on
+ * the lit tab (`tab`) in `kol-app-panel` at fg-96 on its 2px rule, the rest in `kol-app-label` at fg-48, 12 apart on
  * one baseline, uppercase; `onTab(key)`. Its chevron sits flush with the card's right inset (his frame 20:14470). */
 import { Button } from '@kolkrabbi/kol-component'
 
@@ -30,7 +30,7 @@ export default function SectionHead({ title, count, meta, description, value, co
             const lit = t.key === tab
             return (
               <button key={t.key} type="button" role="tab" aria-selected={lit} onClick={() => onTab?.(t.key)}
-                className={`relative shrink-0 inline-flex items-start h-[26px] bg-transparent border-0 p-0 uppercase whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:shadow-[var(--kol-float-focus)] ${lit ? 'kol-float-panel text-fg-96' : 'kol-float-label text-fg-48 hover:text-fg-80'}`}>
+                className={`relative shrink-0 inline-flex items-start h-[26px] bg-transparent border-0 p-0 uppercase whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)] ${lit ? 'kol-app-panel text-fg-96' : 'kol-app-label text-fg-48 hover:text-fg-80'}`}>
                 {t.label}
                 {lit && <span className="absolute left-0 right-0 -bottom-px h-0.5 bg-fg-96" aria-hidden="true" />}
               </button>
@@ -45,13 +45,13 @@ export default function SectionHead({ title, count, meta, description, value, co
     <header className={`flex items-start gap-3 min-w-0 ${className}`.trim()}>
       <div className="flex-1 min-w-0 flex flex-col gap-1">
         <div className="flex items-baseline gap-3 min-w-0">
-          <span className="kol-float-body text-fg-96 truncate">{title}</span>
-          {count != null && <span className="kol-float-timecode text-fg-64 shrink-0 tabular-nums">{count}</span>}
+          <span className="kol-app-body text-fg-96 truncate">{title}</span>
+          {count != null && <span className="kol-app-timecode text-fg-64 shrink-0 tabular-nums">{count}</span>}
         </div>
-        {meta && <span className="kol-float-label text-fg-64">{meta}</span>}
-        {description && <span className="kol-float-hint text-fg-64">{description}</span>}
+        {meta && <span className="kol-app-label text-fg-64">{meta}</span>}
+        {description && <span className="kol-app-hint text-fg-64">{description}</span>}
       </div>
-      {value != null && <span className="kol-float-timecode text-fg-64 shrink-0 tabular-nums pt-0.5">{value}</span>}
+      {value != null && <span className="kol-app-timecode text-fg-64 shrink-0 tabular-nums pt-0.5">{value}</span>}
       {(controls || collapse) && (
         <span className="flex items-center gap-1 shrink-0 -my-1.5 -mr-2">
           {controls}

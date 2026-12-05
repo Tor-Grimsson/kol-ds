@@ -82,6 +82,9 @@ import { glyphSize } from '../hooks/glyphLadders.js'
  *   slotRight — its trailing mirror: an interactive node inside the shell, after the unit /
  *     suffix — a combo field's chevron (the design editor's type size, 2026-09-27: the chevron
  *     sat OUTSIDE the field as a second control). Not aria-hidden: it is a control.
+ *   stepper — the step arrows (InputKolboxInterAndStepArrows, kol-fxr 2026-12-04, after Glyphs): an up and a down arrow
+ *     at the field's right end, each a press of ArrowUp or ArrowDown (by 1, Shift 10, then commit). Needs `onCommit`; a
+ *     value that is not a number does not step. Out of the tab order (the keys already step). `.kol-input-step` in kol-theme.
  *   error — the field's error (float-everything W3 row 36, 2026-11-04): `true` marks it (`aria-invalid`, the
  *     alert-triangle in the error ink at the trailing edge); a string is also the message under the field, in
  *     the hint role with the info glyph.
@@ -177,6 +180,7 @@ export default function Input({
   inputClassName = '',
   hug = false,
   text = false,
+  stepper = false,
   ...inputProps
 }) {
   /* md, or sm for a caller still passing an old theme word (its field was sm) */
@@ -224,6 +228,11 @@ export default function Input({
   const commitProps = onCommit
     ? { ...field, onChange: (e) => { field.onChange(e); onChange?.(e) } }
     : null
+
+  /* the step arrows press the field's own arrow keys, so a draft, the commit and the selection behave as the keys do */
+  const inputRef = useRef(null)
+  const stepKey = (key) => (e) => commitProps?.onKeyDown({ key, shiftKey: e.shiftKey, metaKey: false, ctrlKey: false, altKey: false, preventDefault() {}, stopPropagation() {}, currentTarget: inputRef.current })
+  const keepFocus = (e) => e.preventDefault()
 
   const propertyLen = Math.max(String(value ?? placeholder ?? '').length, 1)
 
@@ -302,6 +311,7 @@ export default function Input({
         /* the commit pair LAST, so nothing spread above it can shadow onBlur / onKeyDown */
         {...(commitProps || {})}
         onMouseDown={(e) => { inputProps.onMouseDown?.(e); selectOnFirstPress(e) }}
+        ref={(el) => { inputRef.current = el; const r = inputProps.ref; if (typeof r === 'function') r(el); else if (r) r.current = el }}
       />
       {unit !== undefined && (
         <span aria-hidden="true" className={`${!isBare ? 'text-meta ' : unitQuiet ? 'ml-0.5 text-[var(--kol-input-affix-color,var(--kol-fg-meta))] ' : ''}shrink-0`}>{unit}</span>
@@ -311,6 +321,12 @@ export default function Input({
       )}
       {slotRight && (
         <span className="kol-input-trail flex items-center shrink-0 ml-auto">{slotRight}</span>
+      )}
+      {stepper && commitProps && (
+        <span className="kol-input-step flex flex-col shrink-0">
+          <button type="button" tabIndex={-1} aria-label="Step up" disabled={disabled} className="kol-input-step-btn" onMouseDown={keepFocus} onClick={stepKey('ArrowUp')}><IconLoader name="chevron-up" size={10} /></button>
+          <button type="button" tabIndex={-1} aria-label="Step down" disabled={disabled} className="kol-input-step-btn" onMouseDown={keepFocus} onClick={stepKey('ArrowDown')}><IconLoader name="chevron-down" size={10} /></button>
+        </span>
       )}
       {errorMark}
     </label>

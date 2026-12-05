@@ -217,14 +217,17 @@
   --ui-success: #79740e;
   --ui-warning: #af3a03;
   --ui-error:   #9d0006;
-  --kol-palette-blue:   #076678;
+  /* blue is Figma's, not Gruvbox's (PaletteKolboxTrueBlue, kol-fxr 2026-12-04: its primary button and design file tile,
+     #0C8CE9 read from its page; Gruvbox's #076678 is a grey green). The same in light: Figma light's #0D99FF takes white
+     at 2.99, under 3 to 1 */
+  --kol-palette-blue:   #0c8ce9;
   --kol-palette-teal:   #427b58;
   --kol-palette-green:  #79740e;
   --kol-palette-yellow: #b57614;
   --kol-palette-red:    #9d0006;
   --kol-palette-orange: #af3a03;
   --kol-palette-purple: #8f3f71;
-  /* the neutral slate and the palette's ink (IconFramePaletteColorAnd16): every fill takes white (yellow the lowest, 3.77) */
+  /* the neutral slate and the palette's ink (IconFramePaletteColorAnd16): every fill takes white (blue the lowest, 3.53) */
   --kol-palette-neutral: #665c54;
   --kol-palette-yellow-ink: initial;
   --kol-palette-orange-ink: initial;
@@ -240,7 +243,7 @@
 [data-theme-variant="kolbox"]:is([data-theme="dark"], .dark),
 [data-theme-variant="kolbox"] :is([data-theme="dark"], .dark) {
   /* dark weights as Figma's own dark UI measures them (plan-2026-11-23-editor-measured-against-figma W2): labels and rows 450, headings and the selected row 550. Were 300 / 400 (his test 2026-11-18, by eye) */
-  --kol-ui-label-weight: 450; --kol-ui-row-weight: 450; --kol-ui-title-weight: 550;
+  --kol-ui-label-weight: 450; --kol-ui-list-row-weight: 450; --kol-ui-title-weight: 550;
   --kol-ui-track: initial;
   --kol-ui-track-active: initial;
   --kol-surface-primary:      #1d2021;
@@ -260,16 +263,19 @@
   --ui-success: #b8bb26;
   --ui-warning: #fe8019;
   --ui-error:   #fb4934;
-  --kol-palette-blue:   #83a598;
+  /* blue is Figma's (PaletteKolboxTrueBlue, kol-fxr 2026-12-04: #0C8CE9, its primary button and design file tile) */
+  --kol-palette-blue:   #0c8ce9;
   --kol-palette-teal:   #8ec07c;
   --kol-palette-green:  #b8bb26;
   --kol-palette-yellow: #fabd2f;
   --kol-palette-red:    #fb4934;
   --kol-palette-orange: #fe8019;
   --kol-palette-purple: #d3869b;
-  /* the neutral slate and the palette's ink (IconFramePaletteColorAnd16): every fill is light, so the dark ink (4.47 the lowest) */
+  /* the neutral slate and the palette's ink (IconFramePaletteColorAnd16): every fill but blue is light, so the dark ink
+     (4.47 the lowest); blue takes white, 3.53, as Figma's tile does */
   --kol-palette-neutral: #928374;
   --kol-palette-ink: #1d2021;
+  --kol-palette-blue-ink: var(--kol-color-ab-white);
   --kol-palette-yellow-ink: initial;
   --kol-palette-orange-ink: initial;
   /* W16.4 and W16.7, measured on Figma's own UI 2026-11-20 (_tmp/2026-11-20-w16/figma-measures.md): its field, hover
@@ -294,7 +300,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme])[data-theme-variant="kolbox"] {
     /* dark weights as Figma's own dark UI measures them (plan-2026-11-23-editor-measured-against-figma W2): labels and rows 450, headings and the selected row 550. Were 300 / 400 (his test 2026-11-18, by eye) */
-    --kol-ui-label-weight: 450; --kol-ui-row-weight: 450; --kol-ui-title-weight: 550;
+    --kol-ui-label-weight: 450; --kol-ui-list-row-weight: 450; --kol-ui-title-weight: 550;
     --kol-ui-track: initial;
     --kol-ui-track-active: initial;
     --kol-surface-primary:      #1d2021;
@@ -314,16 +320,19 @@
     --ui-success: #b8bb26;
     --ui-warning: #fe8019;
     --ui-error:   #fb4934;
-    --kol-palette-blue:   #83a598;
+    /* blue is Figma's (PaletteKolboxTrueBlue, kol-fxr 2026-12-04: #0C8CE9, its primary button and design file tile) */
+    --kol-palette-blue:   #0c8ce9;
     --kol-palette-teal:   #8ec07c;
     --kol-palette-green:  #b8bb26;
     --kol-palette-yellow: #fabd2f;
     --kol-palette-red:    #fb4934;
     --kol-palette-orange: #fe8019;
     --kol-palette-purple: #d3869b;
-    /* the neutral slate and the palette's ink (IconFramePaletteColorAnd16): every fill is light, so the dark ink (4.47 the lowest) */
+    /* the neutral slate and the palette's ink (IconFramePaletteColorAnd16): every fill but blue is light, so the dark ink
+       (4.47 the lowest); blue takes white, 3.53, as Figma's tile does */
     --kol-palette-neutral: #928374;
     --kol-palette-ink: #1d2021;
+    --kol-palette-blue-ink: var(--kol-color-ab-white);
     --kol-palette-yellow-ink: initial;
     --kol-palette-orange-ink: initial;
     /* W16.4 and W16.7, measured on Figma's own UI 2026-11-20 (_tmp/2026-11-20-w16/figma-measures.md): its field, hover
@@ -575,7 +584,7 @@
   --kol-kolbox-ruler-ink: var(--kol-ui-ruler-ink);
   --kol-kolbox-tooltip: var(--kol-ui-tooltip);
   --kol-kolbox-label-weight: var(--kol-ui-label-weight);
-  --kol-kolbox-row-weight: var(--kol-ui-row-weight);
+  --kol-kolbox-row-weight: var(--kol-ui-list-row-weight);
   --kol-kolbox-title-weight: var(--kol-ui-title-weight);
 }
 

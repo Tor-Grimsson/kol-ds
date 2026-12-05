@@ -4,8 +4,8 @@ import { Avatar, Badge, Button, floatSurfaceClass } from '@kolkrabbi/kol-compone
 
 /**
  * AccountFooter — The account at the rail's foot (float-everything W9 row 132, 2026-11-04): the avatar (a picture or the
- * initial), the name (`kol-float-body`) over the workspace (`kol-float-hint`, oq-64); a press opens the account menu
- * the consumer owns. The exploration's `Account` (kol-float--style 9:1572).
+ * initial), the name (`kol-app-body`) over the workspace (`kol-app-hint`, oq-64); a press opens the account menu
+ * the consumer owns. The exploration's `Account` (style-float--kol-ds-ui 9:1572).
  *
  * @param {string}   name · {string} workspace
  * @param {string}   src · {string} initial   Avatar's picture or glyph
@@ -17,8 +17,8 @@ export function AccountFooter({ name, workspace, src, initial, onPress, classNam
     <>
       <Avatar src={src} initial={initial ?? name?.[0]} alt="" size="sm" />
       <span className="flex flex-col gap-0.5 min-w-0 text-left">
-        <span className="kol-float-body text-emphasis truncate">{name}</span>
-        {workspace && <span className="kol-float-hint text-oq-64 truncate">{workspace}</span>}
+        <span className="kol-app-body text-emphasis truncate">{name}</span>
+        {workspace && <span className="kol-app-hint text-oq-64 truncate">{workspace}</span>}
       </span>
     </>
   )
@@ -30,7 +30,7 @@ export function AccountFooter({ name, workspace, src, initial, onPress, classNam
 
 /**
  * StatusStrip — The system's state as one line (float-everything W9 row 133, 2026-11-04): the outline Badge at its
- * smallest, the words verbatim ("ALL SYSTEMS OBSERVING"). The exploration's `Tracking status` (kol-float--style 9:1571).
+ * smallest, the words verbatim ("ALL SYSTEMS OBSERVING"). The exploration's `Tracking status` (style-float--kol-ds-ui 9:1571).
  *
  * @param {string} label  the words
  * @param {string} className
@@ -43,8 +43,8 @@ export function StatusStrip({ label, className = '' }) {
 
 /**
  * FooterStrip — The page's foot line (float-everything W9 row 139, 2026-11-04): counts at the start, meta at the end,
- * both in `kol-float-timecode` (oq-64); an array joins with ` / `. The exploration's `Workspace footer`
- * (kol-float--style 9:13452).
+ * both in `kol-app-timecode` (oq-64); an array joins with ` / `. The exploration's `Workspace footer`
+ * (style-float--kol-ds-ui 9:13452).
  *
  * @param {ReactNode|string[]} start · {ReactNode|string[]} end
  * @param {string} className
@@ -52,7 +52,7 @@ export function StatusStrip({ label, className = '' }) {
 export function FooterStrip({ start, end, className = '' }) {
   const words = (x) => (Array.isArray(x) ? x.join('  /  ') : x)
   return (
-    <div className={`kol-footer-strip kol-float-timecode text-oq-64 flex items-center justify-between gap-4 ${className}`.trim()}>
+    <div className={`kol-footer-strip kol-app-timecode text-oq-64 flex items-center justify-between gap-4 ${className}`.trim()}>
       <span>{words(start)}</span>
       <span>{words(end)}</span>
     </div>
@@ -61,8 +61,8 @@ export function FooterStrip({ start, end, className = '' }) {
 
 /**
  * PeriodNav — The period's ‹ › Today (float-everything W9 row 142, 2026-11-04): one 36 float capsule — the two chevrons
- * as quiet slots around the word (`kol-float-hint`), a press on it returns to now. The exploration's `Go to today`
- * (kol-float--style 9:13720).
+ * as quiet slots around the word (`kol-app-hint`), a press on it returns to now. The exploration's `Go to today`
+ * (style-float--kol-ds-ui 9:13720).
  *
  * @param {string}   label     the word (default "Today")
  * @param {Function} onPrev · {Function} onNext · {Function} onToday
@@ -73,7 +73,7 @@ export function PeriodNav({ label = 'Today', onPrev, onNext, onToday, surface = 
   return (
     <div className={`kol-period-nav kol-float-chrome inline-flex items-center h-9 rounded-full ${floatSurfaceClass(surface)} ${className}`.trim()}>
       <Button tone="ghost" size="md" iconOnly="chevron-left" aria-label="Previous" onClick={onPrev} />
-      <Button tone="ghost" size="md" onClick={onToday} className="kol-float-hint px-3">{label}</Button>
+      <Button tone="ghost" size="md" onClick={onToday} className="kol-app-hint px-3">{label}</Button>
       <Button tone="ghost" size="md" iconOnly="chevron-right" aria-label="Next" onClick={onNext} />
     </div>
   )
@@ -81,7 +81,7 @@ export function PeriodNav({ label = 'Today', onPrev, onNext, onToday, surface = 
 
 /**
  * DataStatus — What the numbers are (float-everything W9 row 143, 2026-11-04): the disclosure Badge ("Demo data") and
- * when they were last refreshed in `kol-float-timecode` (oq-64). The exploration's `Data status` (kol-float--style 9:1581).
+ * when they were last refreshed in `kol-app-timecode` (oq-64). The exploration's `Data status` (style-float--kol-ds-ui 9:1581).
  *
  * @param {string} badge    the disclosure; unset, none
  * @param {string} updated  the refresh line, verbatim ("UPDATED 14:32 UTC")
@@ -91,7 +91,7 @@ export function DataStatus({ badge, updated, className = '' }) {
   return (
     <div className={`kol-data-status flex items-center gap-4 ${className}`.trim()}>
       {badge && <Badge variant="outline" size="sm">{badge}</Badge>}
-      {updated && <span className="kol-float-timecode text-oq-64">{updated}</span>}
+      {updated && <span className="kol-app-timecode text-oq-64">{updated}</span>}
     </div>
   )
 }

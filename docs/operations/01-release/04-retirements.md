@@ -3,7 +3,7 @@ title: Retirements
 type: reference
 status: active
 created: 2026-08-26
-updated: 2026-12-03
+updated: 2026-12-05
 audience: internal
 description: Every shipped alias and when it drops
 tags:
@@ -26,6 +26,7 @@ Every alias the packages ship — an old name kept so a consumer's next bump doe
 - **R2** — an alias is **dropped when no repo imports it**, decided by grepping the estate (`~/dev/projects/kol-*` + this repo's showcase and workbench), never by waiting for a major.
 - **R3** — an alias older than **30 days** that nobody imports is drop-ready, and the gate **fails** until it is removed: drop the export, quarantine the file, BREAKING-flag the changelog, delete the row.
 - **R4** — **an alias may not gain behaviour.** A changelog entry dated after the alias's `since` that names it and is not its drop fails the gate: features go on the replacement, the alias only ever drops. (2026-08-27: three tickets shipped features on `ListingCard` — frame, zoom, a hero rung — because nothing connected "on the ledger" to "being worked on". Enforced for entries from 2026-08-28.)
+- **R5** — **a kol-theme class never leaves without an alias.** A `kol-*` class on `scripts/theme-classes-baseline.json` that is gone from the theme fails the gate, unless it was an alias there (that is its drop). A rename keeps the old name for the window, as `/* @deprecated YYYY-MM-DD → new */` over its own rule or `/* alias */` beside the new selector, with its row here. `node scripts/validate-retirements.mjs --write-classes` rewrites the baseline after a release or a drop. (2026-12-04, ContentCardClassRenameAnnounced: the 11-29 rename took `kol-content-card--kolbox` out with a row and a BREAKING line but no alias, and kol-fxr's file cards lost their corners, line and type with nothing failing.)
 
 What counts as an alias is detected from source — a barrel line exporting one default under two names, an export whose file (or whose own JSDoc) opens with `@deprecated`, or a kol-theme CSS class whose rule sits directly under a `/* @deprecated YYYY-MM-DD → replacement */` line — so nothing already shipped is missed. A CSS alias counts as used wherever the class string appears in a code file.
 
@@ -38,9 +39,17 @@ What counts as an alias is detected from source — a barrel line exporting one 
 | `MenuFolio` | component | `Menu` — Folio wears the kolbox theme, and the one Menu draws it (W3) | 2026-11-29 |
 | `KolboxShell` | component | `PanelShell` — the same shell, same props; the one panel shell under PopoverPanel, ModalShell, ModalDialog and useModal (plan-2026-11-29-one-set-fold 1.3) | 2026-11-29 |
 | `TypeSample` | foundry | `SpecimenSample` from `@kolkrabbi/kol-styleguide` — the same component, same props, plus `horizontal` (the Specimen kit's one code home, type-ramp plan 7.5) | 2026-11-14 |
-| `TypeSpecCard` | foundry | `SpecimenSpec` from `@kolkrabbi/kol-styleguide` — the same component, same props | 2026-11-14 |
-| `TypeSpecimenLive` | foundry | `SpecimenLive` from `@kolkrabbi/kol-styleguide` — the same component, same props; `readMeta` moved with it (kol-foundry re-exports it) | 2026-11-14 |
+| `TypeSpecCard` | foundry | `SpecimenSample meta` from `@kolkrabbi/kol-styleguide` — re-exports `SpecimenSpec`, itself an alias of `SpecimenSample meta` since 2026-12-04; same props | 2026-11-14 |
+| `TypeSpecimenLive` | foundry | `SpecimenRamp rows` from `@kolkrabbi/kol-styleguide` — re-exports `SpecimenLive`, itself an alias of `SpecimenRamp rows` since 2026-12-04; `readMeta` moved with it (kol-foundry re-exports it) | 2026-11-14 |
 | `SpecimenSectionHeader` | foundry | `SpecimenHeader` from `@kolkrabbi/kol-styleguide` — every prop still works; now on kol-component's `SectionHeader`, the icon in the leading slot (left of the title), plus `controls` | 2026-11-14 |
+| `SpecimenWeights` | styleguide | `SpecimenRamp weights` — the same panel, same props (the Specimen fold, plan-2026-12-04-type-in-figma-one-ramp-one-specimen W3.2) | 2026-12-04 |
+| `SpecimenWeightsSection` | styleguide | `SpecimenRampSection weights` — the same section, same props | 2026-12-04 |
+| `SpecimenWeightsRow` | styleguide | `SpecimenRampRow weights` — the same row, same props | 2026-12-04 |
+| `SpecimenLive` | styleguide | `SpecimenRamp rows={[{ row: title, steps: specs }]}` — the specs become one ramp row of type classes (`{ className, sample, label }`), measured the same way; `description` still prints above it; `sansWeightNames`, `monoWeightNames`, `typefaceNames` and `sampleClassName` are no longer read (`readMeta` still takes them, now from `SpecimenRampRow.jsx`) | 2026-12-04 |
+| `SpecimenSpec` | styleguide | `SpecimenSample meta` — `label` and `meta` go on the sample, the inner `SpecimenSample`'s props with them; the same render | 2026-12-04 |
+| `SpecimenSampleGroup` | styleguide | a `flex flex-col` column of `SpecimenSample`s — it was that column and nothing else; the hairline is the samples' own rule | 2026-12-04 |
+| `SpecimenNote` | styleguide | `SpecimenFooterGroup notes={[{ label, text }]}` — the same note line, drawn by the group | 2026-12-04 |
+| `SpecimenFontFace` | styleguide | `SpecimenFontSheet faces={[font]} showFaces` — the same face block; a sheet with no `font` draws its faces alone | 2026-12-04 |
 | `PageHeader` from `@kolkrabbi/kol-shell` | 2026-09-03 | import it from `@kolkrabbi/kol-component` — same component, same props, plus `register` | moved, not aliased: shell peers on component so every consumer already has it (page-header-one-masthead) |
 | `ShellSidebar` | workshop | `ShellRail` — the same component, same props (a rail is a rail: "if it comes to view form the sides ITS RAIL") | 2026-11-08 |
 | `WorkshopSidebar` | workshop | `WorkshopRail` — the same composition, same props | 2026-11-08 |
@@ -239,6 +248,8 @@ Type and chrome classes retire the same way — the marker line above the rule i
 | Alias | Package | Replacement | Since |
 |---|---|---|---|
 | `kol-card-kicker` | theme | `kol-eyebrow` — the eyebrow has one name; the props `kicker` (ContentText) and `label` (SectionText + the sections) are aliases too, documented on the components (the gate cannot see props) | 2026-08-27 |
+| `kol-content-card--kolbox` | theme | `kol-content-card--record` — the same record card, every rule; restored as an alias 2026-12-04 because the W5 rename (2026-11-29) shipped the old name removed and kol-fxr's own file cards, which wear KOL's classes, lost their corners, line and type with no error (ContentCardClassRenameAnnounced) | 2026-12-04 |
+| `kol-color-popover-rule--kolbox` | theme | `kol-color-popover-rule` — the same rule between the picker and the swatches, its kolbox line too; restored as an alias 2026-12-05 because the W5 rename (2026-11-29) shipped the old name removed while kol-fxr's `PopoverPaint` still draws its rule with it (plan-2026-12-05-closing-type-float-tickets W4.1). The other six names that rename shipped with no alias (`kol-tree-row--kolbox-{xs,sm,md,lg}`, `kol-tree-row-count--kolbox`, `kol-table--kolbox`, `kol-section-text--kolbox`, `kol-codeblock--folio`, `kol-figure--folio`, `kol-color-picker--folio`) have 0 consumer uses and stay gone | 2026-12-05 |
 
 ## Theme names — 2026-11-29
 
@@ -248,7 +259,7 @@ plan-2026-11-29-one-set-fold W6: the theme words leave the names. Each old name 
 |---|---|---|---|
 | property `--kol-kolbox-ctl` | theme | `--kol-ctl`, the one control height (24); during the window `--kol-ctl` is read from the old name at every element, so an override of the old name lands as before | 2026-11-29 |
 | properties `--kol-kolbox-text`, `-text-lh`, `-text-ls` | theme | `--kol-ui-text`, `--kol-ui-text-lh`, `--kol-ui-text-ls` (11 / 16 / 0.005em) | 2026-11-29 |
-| properties `--kol-kolbox-label-weight`, `-row-weight`, `-title-weight` | theme | `--kol-ui-label-weight`, `--kol-ui-row-weight`, `--kol-ui-title-weight` | 2026-11-29 |
+| properties `--kol-kolbox-label-weight`, `-row-weight`, `-title-weight` | theme | `--kol-ui-label-weight`, `--kol-ui-list-row-weight` (was `--kol-ui-row-weight` until 2026-12-05, see Row weight below), `--kol-ui-title-weight` | 2026-11-29 |
 | properties `--kol-kolbox-field`, `-field-strong`, `-line`, `-canvas`, `-track`, `-track-active`, `-ruler-ink`, `-tooltip` | theme | `--kol-ui-field`, `--kol-ui-field-strong`, `--kol-ui-line`, `--kol-ui-canvas`, `--kol-ui-track`, `--kol-ui-track-active`, `--kol-ui-ruler-ink`, `--kol-ui-tooltip` | 2026-11-29 |
 | properties `--kol-kolbox-popover-w`, `-modal-w` | theme | `--kol-popover-w`, `--kol-modal-w`, already the panel shell's (the kolbox theme sets 240 and 480) | 2026-11-29 |
 | properties `--kol-kolbox-rail-w`, `-rail-w-collapsed`, `-timeline-h`, `-timeline-h-expanded` | theme | `--kol-rail-docked-w`, `--kol-rail-docked-w-collapsed`, `--kol-timeline-h`, `--kol-timeline-h-expanded`, already there since W4 | 2026-11-29 |
@@ -274,6 +285,31 @@ plan-2026-11-29-one-set-fold W6: the theme words leave the names. Each old name 
 | ladder `oq-ab-inverse` (16 tokens `--kol-oq-ab-inverse-NN` and their `text-`, `bg-`, `border-` and hover classes; kol-theme `kol-inverse-aliases.css`) | theme | `oq-ab` on a part that sets its own mode (plan-2026-12-03-color-styles-and-ladders W1.3; kol-fxr and kol-monitor still use them) | 2026-12-03 |
 | faces `Right Grotesk`, `Right Grotesk Compact`, `-Narrow`, `-Tall`, `-Wide`, `-Spatial` and `-Tight` (98 `@font-face` blocks) and the old values of `--kol-font-family-sans-narrow`, `-compact`, `-tight`, `-neutral`, the Tailwind `--font-display`, `-text`, `-serif`, `-narrow` and the `kol-sans-display-01` and `.shell-wordmark-label` sizes; kol-theme `kol-typography-right-grotesk.css`, opt-in, imported by nothing, until **2027-01-02** | theme | Special Gothic: the same token names, now `'Special Gothic Narrow'` (75%), `'Special Gothic Compact'` (81.7%), `'Special Gothic Tight'` (75%), and Inter for `-neutral` (kol-theme 0.250.0, plan-2026-12-03-special-gothic-replaces-right-grotesk W2.1). A consumer that needs time imports the file after kol-theme and serves `/fonts/right-grotesk/` itself; this repo's copies are in `_local/retired/128-right-grotesk-fonts/` | 2026-12-03 |
 
+## Float names
+
+2026-12-04, plan-2026-12-03-util-off-kolbox W4.1, the float fold (his go, *"retire float yes"*; ships in kol-theme 0.252.0, kol-component 0.405.0, kol-shell 0.141.0, kol-dashboards 0.19.0 and kol-styleguide 0.32.0): the float STYLE's words leave the names; the values stay, under `app`. No component had a `variant="float"` branch left (they went on 2026-11-27), so no prop changes. Each old name keeps working until **2027-01-03**: the old classes as second selectors marked `alias`, the old properties in a block marked `retirement aliases` (read only: an override set on an old name no longer reaches the parts). Float the BEHAVIOUR keeps its names: `RailFloat` and `FloatModule`, `MenuFloat`, `AppFloatNav`, `FloatActionMenu`, `floatSurfaceClass`, `floatMotion`, `useFloatPresence`, the motion, surface and Rail module classes and tokens. Before and after copies: `_local/retired/132-float-fold/`. kol-fxr reads `kol-float-label`, `-ruler`, `-panel`, `--kol-float-well`, `-menu-r`, `-label-w`, `-h-sm` and `--kol-font-family-float` (`src/editor/params/Timeline.jsx`, `src/editor/generate/settingsParts.jsx`, `src/editor/kolbox.css`); kol-website's apps/record reads `--kol-font-family-float` (`src/index.css`). All resolve through the aliases.
+
+| Alias | Package | Replacement | Since |
+|---|---|---|---|
+| classes `kol-float-{display,editorial,sheet,section,window,body-lg,body,panel,hint,label,timecode,ruler}` | theme | `kol-app-*`, the same roles and values, on the sans (kol-type-app-classes.css) | 2026-12-04 |
+| file `kol-type-float-classes.css` | theme | `kol-type-app-classes.css`; the old file imports the new | 2026-12-04 |
+| property `--kol-font-family-float` | theme | `--kol-font-family-sans` (Inter by default, as float's was); the app and reader roles read the sans, so a font mode now reaches them | 2026-12-04 |
+| properties `--kol-float-{h-sm,h-md,h-lg,t-sm,t-md,t-lg,ic,px-sm,px-md,px-lg,row,gap-ic,menu-r,list-r,window-r,inset,chev-sm,chev-md,label-w,focus,well,hover-opacity,press-scale}` | theme | `--kol-app-*`, the same suffixes and values, touch step and per-theme well included | 2026-12-04 |
+| module `cards/_shared/float.js` | dashboards | `cards/_shared/card.js`, the same three exports; package-internal, no alias kept | 2026-12-04 |
+
+## Row weight
+
+2026-12-05, his ruling, the ui type set with no exception to its pattern (ships in kol-theme 0.252.0, BREAKING; kol-fxr told in its lobby, `RowWeightRenameListRow`): `--kol-ui-row-weight` is now the `kol-ui-row` ROLE's weight (400 in every theme). The components' list row weight it carried until now (OptionRow, TreeRow `list`, Breadcrumb; 450 in kolbox dark) is `--kol-ui-list-row-weight`, its readers and kolbox's dark blocks moved in the same change, nothing changed on screen here. **No alias is possible**, because the old name is reused: BREAKING for a consumer that reads or sets `--kol-ui-row-weight` for the component rows. kol-fxr reads it in four places to set a TreeRow's title weight (`src/typelab/LayersPanel.jsx:34`, `src/editor/ui/RailInserts.jsx:22`, `src/editor/shell/layers/LayersList.jsx:116`, `src/deck/RailDeckInserts.jsx:40`): after the bump those rows draw 400 in kolbox dark instead of 450 until they read `--kol-ui-list-row-weight`. `--kol-kolbox-row-weight` (above) still means the list row weight.
+
+## Sans set
+
+plan-2026-12-05-closing-type-float-tickets W1.2 (ships in kol-theme 0.252.0): the library's sans set was named for Special Gothic, and follows the font mode since 2026-12-04 (TG Rot by default). Its family token and its file take the set's name; the classes (`.kol-sans-d1` to `.kol-sans-l12`) never carried the old word and keep theirs. Each old name keeps working until **2027-01-04**: the token as `var()` of the new one, the file as an import of the new one.
+
+| Alias | Package | Replacement | Since |
+|---|---|---|---|
+| `--kol-font-family-sans-gothic` | theme | `--kol-font-family-sans-set` — the same value in every font mode (TG Rot, Special Gothic, Inter, JetBrains Mono, TG Malromur); the old name reads the new one at the root | 2026-12-05 |
+| `kol-type-sans-gothic-classes.css` | theme | `kol-type-sans-classes.css` — the same 48 `.kol-sans-*` classes; the old file imports the new | 2026-12-05 |
+
 ## Icon names — 2026-11-28
 
 kol-icons, interface set (plan-2026-11-23-icons-to-code W16.5). The iconset file's Interface page is the set; these names left it with no successor drawing. Their files are in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/003-icons/icons-interface/retired/`, out of the tree since 2026-11-28 and not yet published. The rule is the ledger's: they drop from a release only after the estate scan on the iMac (`pnpm retirements`) shows who still names them; this gate reads barrel exports, and an icon name is not one, so the lists are kept here by hand and come off when that release ships.
@@ -284,7 +320,37 @@ kol-icons, interface set (plan-2026-11-23-icons-to-code W16.5). The iconset file
 - **The 21 held, settled the same day (round 2):** back on the page and drawn from it: `check`, `gear`, `maximize`, `rectangle`, `sync`, `circles-three`, `rabbit`, `view-list`, `line`, `star-solid`. Aliases now, their tags on the target, files in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/003-icons/icons-interface/retired/held/`: `checklist` to `list-checks`, `drag-handle` to `grip-vertical`, `journal` to `notebook`, `more-circle` to `more-horizontal`, `stopwatch-solid` to `stopwatch`, `toggle-square-solid` to `toggle-on`, `chart-line-simple` to `chart-line`, `cloud-gear` to `cloud`, `folder-tree` to `tree`, `grid-horizontal` to `grip-horizontal`. `alert-triangle` was an alias of `triangle` for an hour; since W17.1 it is his own drawing on the page, a real file again with its `-solid`. No `held` folder is left.
 - **Round 2, also:** `folder-gear` left the page and is an alias of `folder`. `user-circle` drew the same as `circle-user` and is its alias, file in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/003-icons/icons-interface/retired/circle/`. Signal's plain shapes resolve to Interface, the base set: `ascii-backslash` to `backslash`, `ascii-pipe` to `pipe`, `ascii-dot` to `dot`, `ascii-block` to `rectangle`, `ascii-block-solid` to `square-solid`, `dither-diamond` to `instance-inset`, `dither-diamond-solid` to `instance-inset-solid`; files in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/003-icons/icons-interface/retired/signal/`. These are permanent aliases in `aliases.json`, not drops, so no consumer breaks.
 
+## Icon names — 2026-12-05
+
+kol-icons, editor set (plan-2026-12-05-closing-type-float-tickets W3.1; ships in kol-icons 0.78.0). The `kolbox` folder of `kol-icon-set-editor` is gone; he crossed out 22 of its 32 drawings. Every old name still loads. These are permanent aliases in `packages/icons/src/aliases.json`, not drops, so no consumer breaks; the files are in `_local/retired/135-kolbox-icon-folder/`. Each target was picked by looking at the drawings across all the sets (`_local/tmp/022-closing-plan-pictures/003-kolbox-icons-replacements.png`), and is his to rule on.
+
+| Alias | Package | Replacement | Since |
+|---|---|---|---|
+| icon `adjust` | icons | `settings-sliders-vertical` (interface), the vertical sliders | 2026-12-05 |
+| icon `drop-shadow` | icons | `shadow-drop` (editor) | 2026-12-05 |
+| icon `fill-style` | icons | `circles-grid` (interface), the four circles | 2026-12-05 |
+| icon `inner-shadow` | icons | `shadow-inner` (editor) | 2026-12-05 |
+| icon `keyframe-add` | icons | `keyframe` (editor) | 2026-12-05 |
+| icon `layer-image` | icons | `image` (interface) | 2026-12-05 |
+| icon `layer-rectangle` | icons | `rectangle` (interface) | 2026-12-05 |
+| icon `layer-slot` | icons | `plus-square` (interface) | 2026-12-05 |
+| icon `layout-vertical` | icons | `rows-stacked` (interface), two stacked rows | 2026-12-05 |
+| icon `paint-image` | icons | `image` (interface) | 2026-12-05 |
+| icon `pen-tool` | icons | `bezier-pen-handles` (editor), the same pen with its handles | 2026-12-05 |
+| icon `tool-crop` | icons | `crop` (editor) | 2026-12-05 |
+| icon `tool-frame` | icons | `frame` (editor); `layer-frame`, its alias since 2026-11-28, now points at `frame` too | 2026-12-05 |
+| icon `tool-hand` | icons | `hand` (interface) | 2026-12-05 |
+| icon `tool-image` | icons | `image` (interface) | 2026-12-05 |
+| icon `tool-pattern` | icons | `pattern-tool` (editor) | 2026-12-05 |
+| icon `tool-pen` | icons | `pen-nib` (editor) | 2026-12-05 |
+| icon `tool-select` | icons | `pointer` (editor) | 2026-12-05 |
+| icon `tool-text` | icons | `layer-text` (editor), the T kept from the same folder | 2026-12-05 |
+
+No twin in the sets, held on the old drawing in `design` until he rules: `layer-autolayout`, `layer-section`, `no-paint`. The ten kept (`background-blur`, `brand-flow`, `collapse-all`, `export`, `flatten`, `layer-absolute`, `layer-blur`, `layer-text`, `paint-gradient`, `paint-video`) moved to `design` under their own names; a name is flat, so nothing that loads them changes.
+
 ## History
+
+- 2026-12-05 — **The editor set's `kolbox` folder is gone** (plan-2026-12-05-closing-type-float-tickets W3.1): 19 names are aliases (above), three held, ten moved. The same day (W3.1b, W4.2) `collapse-all` and `collapse-layers` were redrawn as one pair, the transport row took play's footprint and the carets play's triangle; every file redrawn is in `_local/retired/136-closing-icons-redrawn/before/`.
 
 - 2026-12-03 — **Right Grotesk leaves kol-theme** (plan-2026-12-03-special-gothic-replaces-right-grotesk W2.1, kol-theme 0.250.0): the family tokens take Special Gothic, the faces and old values go to the opt-in `kol-typography-right-grotesk.css` until 2027-01-02, the files in `public/fonts/right-grotesk/` to `_local/retired/128-right-grotesk-fonts/`, and the 0.249.0 test file `kol-typography-gothic-test.css` to `_local/retired/129-special-gothic-test/`. `PublicSansByLink` and the Public Sans links stay: `.kol-sheet`'s `--body` still names Public Sans.
 - 2026-11-29 — **The theme words leave the names** (plan-2026-11-29-one-set-fold W6): 23 `--kol-kolbox-*` and 15 `--kol-folio-*` properties, 4 `data-kolbox-*` and 3 `data-folio-*` attributes, 30 classes, 2 theme files and `KolboxGlyph` take plain names (the Theme names table above); the `folio` theme variant is kept in the alias block. Nothing renders differently. Drop after 2026-12-29.

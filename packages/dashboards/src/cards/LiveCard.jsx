@@ -6,23 +6,23 @@
  * this is the minimal one until it lands), `value` in mono 32, `unit` in Inter body, `peak` the Badge's content,
  * `insight` in window, `note` in hint. */
 import { Badge, Divider } from '@kolkrabbi/kol-component'
-import { SHEET } from './_shared/float.js'
+import { SHEET } from './_shared/card.js'
 
 export default function LiveCard({ label = 'Right now', value, unit, peak, insight, note, className = '' }) {
   return (
     <section className={`${SHEET} flex flex-col items-start gap-4 p-4 ${className}`.trim()}>
       <span className="flex items-center gap-2">
         <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: 'var(--ui-success)' }} aria-hidden="true" />
-        <span className="kol-float-ruler text-fg-64 uppercase tracking-[0.06em]">{label}</span>
+        <span className="kol-app-ruler text-fg-64 uppercase tracking-[0.06em]">{label}</span>
       </span>
       <span className="flex items-baseline gap-3 whitespace-nowrap">
         <span className="font-[family-name:var(--kol-font-family-mono)] text-[32px] font-medium leading-[1.1] text-fg-96 tabular-nums">{value}</span>
-        {unit && <span className="kol-float-body text-fg-72">{unit}</span>}
+        {unit && <span className="kol-app-body text-fg-72">{unit}</span>}
       </span>
       <Divider className="w-full" />
       {peak && <Badge variant="secondary" size="sm">{peak}</Badge>}
-      {insight && <p className="kol-float-window text-fg-96">{insight}</p>}
-      {note && <p className="kol-float-hint text-fg-64">{note}</p>}
+      {insight && <p className="kol-app-window text-fg-96">{insight}</p>}
+      {note && <p className="kol-app-hint text-fg-64">{note}</p>}
     </section>
   )
 }

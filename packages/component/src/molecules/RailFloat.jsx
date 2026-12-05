@@ -19,7 +19,7 @@ import { floatSurfaceClass } from '../utilities/tone.js'
  * can use it without a reverse dependency; kol-shell re-exports it (the way NavRail itself moved, ARCHITECTURE §3 2026-10-22).
  *
  * Every size is a token of the float spec (docs/documentation/04-compositions/25-float-spec.md): the width
- * `--kol-float-module-w` (`wide` `--kol-float-module-w-wide`), the radius `--kol-float-menu-r`, the rows
+ * `--kol-float-module-w` (`wide` `--kol-float-module-w-wide`), the radius `--kol-app-menu-r`, the rows
  * `--kol-float-module-gap` (`compact` spacing-2), the collapsed-v pill `--kol-float-collapsed-h`.
  *
  * @param {ReactNode} [header]       the header slot; unset, a Header of `title` · `head` · `actions` · the toggles
@@ -59,7 +59,7 @@ export default function RailFloat({ header, headerVariant = 'property', icon, on
   ))
   const shape = isV
     ? 'flex-row items-center rounded-full pl-4 pr-1.5'
-    : `flex-col ${gap} rounded-[var(--kol-float-menu-r)] ${INSET[inset] ?? INSET.md}`
+    : `flex-col ${gap} rounded-[var(--kol-app-menu-r)] ${INSET[inset] ?? INSET.md}`
   return (
     <Tag data-float-module={isV ? 'collapsed' : 'open'} aria-label={label} style={{ ...style, width: w, ...(isV && { height: 'var(--kol-float-collapsed-h)' }) }}
       className={`kol-float-module kol-float-chrome flex min-h-0 ${isV ? 'shrink-0' : ''} ${shape} ${floatSurfaceClass(surface, true)} ${className}`.replace(/\s+/g, ' ').trim()}>

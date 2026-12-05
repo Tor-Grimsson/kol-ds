@@ -139,7 +139,7 @@ and handed to the editor as its `pages` prop. Each is built from the package par
   right, an 18 title row, 8, then a quiet 11 / 14 line (`subtitle`). Its title is `ButtonSplit variant="kolbox"
   tone="ghost"`: no fill at rest, both halves on the field while hovered or open, the hovered half a step lighter.
 - **Text weight follows the mode.** Dark's UI text is white, so rows and controls draw at 300 and titles at 400
-  (`--kol-ui-row-weight`, `--kol-ui-label-weight`, `--kol-ui-title-weight`, set in kolbox's dark block);
+  (`--kol-ui-list-row-weight`, `--kol-ui-label-weight`, `--kol-ui-title-weight`, set in kolbox's dark block);
   light keeps 400 and 500. The document title stays 500 in both.
 - **Two accents** (KolboxAccentBlueAndSecondary, 2026-11-28): the primary is the repo's blue (`#3b82f6` dark, `#1d4ed8`
   light, white ink), so a match to Figma's blue needs no translating; the old yellow (dark) and rust (light) are the

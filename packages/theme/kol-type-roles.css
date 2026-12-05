@@ -67,7 +67,7 @@
   font-size: var(--kol-text-body-01);
   line-height: 160%;
   font-weight: 400;
-  letter-spacing: 0.04em;
+  letter-spacing: calc(0.04em + var(--kol-tracking-16, 0px));
   color: var(--kol-fg-default);
   max-width: var(--kol-content-measure);
 }
@@ -79,7 +79,7 @@
   font-size: var(--kol-text-body-02);
   line-height: 160%;
   font-weight: 400;
-  letter-spacing: 0.04em;
+  letter-spacing: calc(0.04em + var(--kol-tracking-14, 0px));
   color: var(--kol-fg-default);
   max-width: var(--kol-content-measure);
   /* a run with no space in it — `A`/`B`/`C` code chips, a long path — breaks instead of pushing

@@ -19,11 +19,11 @@ export default function ColorField({ label, value, onClick, swatchFrame = true, 
     <El
       type={onClick ? 'button' : undefined}
       onClick={onClick}
-      className={`flex w-full items-center gap-3 text-left ${onClick ? 'cursor-pointer rounded-full outline-none focus-visible:[box-shadow:var(--kol-float-focus)]' : ''} ${className}`.replace(/\s+/g, ' ').trim()}
+      className={`flex w-full items-center gap-3 text-left ${onClick ? 'cursor-pointer rounded-full outline-none focus-visible:[box-shadow:var(--kol-app-focus)]' : ''} ${className}`.replace(/\s+/g, ' ').trim()}
       {...rest}
     >
       <ColorSwatch hex={value} size={24} radius="sm" frame={swatchFrame} />
-      <span className="flex-1 min-w-0 truncate font-[family-name:var(--kol-font-family-float)] text-[13px] leading-none text-fg-emphasis">{label}</span>
+      <span className="flex-1 min-w-0 truncate font-[family-name:var(--kol-font-family-sans)] text-[13px] leading-none text-fg-emphasis">{label}</span>
       <span className="shrink-0 font-mono text-[11px] leading-none uppercase text-fg-64">{value}</span>
     </El>
   )

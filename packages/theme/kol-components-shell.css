@@ -263,11 +263,11 @@
 .kol-more-sheet-bordered { border: 1px solid var(--kol-oq-08); }
 /* THE FLOAT MENU (`variant="float"` — kol-components-atoms.css; round 3, W16 2026-10-31): r 26 (30 on touch), a 6 inset,
  * pill rows 40 (48) tall, 12 in, the glyph 10 (12) off the label, the lit row oq-16. Its surface is `.kol-float-*` + `-m` */
-.kol-more-sheet.kol-more-sheet-float { padding: var(--kol-float-inset); gap: 0; border-radius: var(--kol-float-menu-r); }
+.kol-more-sheet.kol-more-sheet-float { padding: var(--kol-app-inset); gap: 0; border-radius: var(--kol-app-menu-r); }
 .kol-more-sheet-float .kol-btn.kol-btn-float.kol-btn-lg {
-  height: var(--kol-float-row);
+  height: var(--kol-app-row);
   padding: 0 12px;
-  gap: var(--kol-float-gap-ic);
+  gap: var(--kol-app-gap-ic);
 }
 .kol-more-sheet-float .kol-btn.kol-btn-float[aria-current="page"] { background: var(--kol-fg-16); color: var(--kol-fg-emphasis); } /* fg-16, not oq-16 (float-everything W0.3, 2026-11-04) */
 .kol-phone-nav-more {
@@ -320,14 +320,14 @@
 .kol-float-chrome .kol-btn.kol-btn-float.kol-btn-pressed,
 .kol-float-chrome .kol-btn.kol-btn-float[aria-current="page"] { background: var(--kol-fg-16); color: var(--kol-fg-emphasis); }
 /* ToolRail: the slot is the float row (40, 48 on touch), not the 36 icon button */
-.kol-tool-rail .kol-btn.kol-btn-float.kol-btn-icon { width: var(--kol-float-row); height: var(--kol-float-row); }
+.kol-tool-rail .kol-btn.kol-btn-float.kol-btn-icon { width: var(--kol-app-row); height: var(--kol-app-row); }
 /* the dock's ▾ beside a slot (plan-2026-11-05-float-editor 7.7): a 20 strip at the slot's height, its glyph 14 */
 .kol-tool-rail .kol-btn.kol-btn-float.kol-btn-icon.kol-tool-chevron { width: 20px; }
 .kol-tool-rail .kol-tool-chevron svg { width: 14px; height: 14px; }
 /* the dock's ⌘K pill: the slot's height on the float well */
-.kol-tool-rail .kol-btn.kol-btn-float.kol-tool-search { height: var(--kol-float-row); }
+.kol-tool-rail .kol-btn.kol-btn-float.kol-tool-search { height: var(--kol-app-row); }
 /* RailFlyout: 34 rows on the list round, 12 in, the glyph 12 off the label */
-.kol-rail-flyout .kol-btn.kol-btn-float { height: 34px; padding: 0 12px; gap: 12px; border-radius: var(--kol-float-list-r); font-size: var(--kol-float-t-sm); }
+.kol-rail-flyout .kol-btn.kol-btn-float { height: 34px; padding: 0 12px; gap: 12px; border-radius: var(--kol-app-list-r); font-size: var(--kol-app-t-sm); }
 /* its current row takes the ink and its dot, NO fill — hover is the only fill in a list (plan-2026-11-12 W11.1) */
 .kol-float-chrome.kol-rail-flyout .kol-btn.kol-btn-float[aria-current="page"]:not(.kol-dd-trigger):not(:hover):not(:focus-visible) { background: transparent; }
 /* the float Slider's track fills a dock's column */
@@ -411,12 +411,12 @@
 }
 
 /* Breadcrumb (kol-shell; its look the theme's since BreadcrumbPart, kol-fxr 2026-12-03): the type and the gap its own rule
-   (was the `kol-float-hint` utility on the nav), unset the float hint and its inks: the crumbs and slashes oq-48, the
+   (was the `kol-app-hint` utility on the nav), unset the float hint and its inks: the crumbs and slashes oq-48, the
    root the emphasis ink, a step oq-96 on hover, the page as its crumb. kolbox: the UI text, 4 apart, every crumb oq-64,
    the page and the hover the ink. */
 .kol-breadcrumb {
   gap: var(--kol-breadcrumb-gap, 8px);
-  font-family: var(--kol-breadcrumb-font, var(--kol-font-family-float));
+  font-family: var(--kol-breadcrumb-font, var(--kol-font-family-sans));
   font-size: var(--kol-breadcrumb-size, 12px);
   line-height: var(--kol-breadcrumb-lh, 18px);
   letter-spacing: var(--kol-breadcrumb-ls, normal);
@@ -446,7 +446,7 @@
   --kol-breadcrumb-size: var(--kol-ui-text);
   --kol-breadcrumb-lh: var(--kol-ui-text-lh);
   --kol-breadcrumb-ls: var(--kol-ui-text-ls);
-  --kol-breadcrumb-weight: var(--kol-ui-row-weight, 400);
+  --kol-breadcrumb-weight: var(--kol-ui-list-row-weight, 400);
   --kol-breadcrumb-ink: var(--kol-oq-64);
   --kol-breadcrumb-root-ink: var(--kol-oq-64);
   --kol-breadcrumb-page-ink: var(--kol-surface-on-primary);

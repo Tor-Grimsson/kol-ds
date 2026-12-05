@@ -4,8 +4,8 @@ import { toDate, addDays, sameDay, weekStart, daysBetween, WEEKDAYS } from './ca
 
 /**
  * CalendarMonth — A month as a grid of weeks, with what runs across them. `MON … SUN` over six rows (float-everything
- * W11 row 159, 2026-11-04 — kol-float--style W2.11 `Month calendar`). On the page ground (`bg-surface-primary`) at the
- * sheet radius: a 40 head of weekdays in `kol-float-ruler` (fg-64), then one 60 row per week — the date in mono 11
+ * W11 row 159, 2026-11-04 — style-float--kol-ds-ui W2.11 `Month calendar`). On the page ground (`bg-surface-primary`) at the
+ * sheet radius: a 40 head of weekdays in `kol-app-ruler` (fg-64), then one 60 row per week — the date in mono 11
  * at 16 in (fg-64; outside the month fg-40), today on a 25 disc of the ink, Saturday and Sunday on fg-02. An event is a
  * 16 bar on fg-16 (radius 4, 8 in from its cells) with its label in Inter 10, split at each week's edge and labelled
  * again where it resumes. No gridlines (the no-borders law): the columns read by alignment and the weekend tint.
@@ -27,9 +27,9 @@ export default function CalendarMonth({ month, today, events = [], weekdays = WE
   const evs = events.map((e) => ({ ...e, s: toDate(e.start), e: toDate(e.end ?? e.start) }))
 
   return (
-    <div className={`overflow-hidden rounded-[var(--kol-float-menu-r)] bg-surface-primary ${className}`.trim()}>
+    <div className={`overflow-hidden rounded-[var(--kol-app-menu-r)] bg-surface-primary ${className}`.trim()}>
       <div className="grid h-10 grid-cols-7 items-center">
-        {weekdays.map((d) => <span key={d} className="kol-float-ruler px-4 uppercase text-fg-64">{d}</span>)}
+        {weekdays.map((d) => <span key={d} className="kol-app-ruler px-4 uppercase text-fg-64">{d}</span>)}
       </div>
       {weeks.map((ws) => {
         const we = addDays(ws, 6)
@@ -54,15 +54,15 @@ export default function CalendarMonth({ month, today, events = [], weekdays = WE
               const Cell = onSelect ? 'button' : 'div'
               return (
                 <Cell key={i} {...(onSelect ? { type: 'button', onClick: () => onSelect(day) } : {})}
-                  className={`flex items-start px-4 pt-[9px] text-left ${i >= 5 ? 'bg-fg-02' : ''} ${onSelect ? 'cursor-pointer hover:bg-fg-04 focus-visible:outline-none focus-visible:shadow-[inset_var(--kol-float-focus)]' : ''}`.trim()}>
-                  <span className={`kol-float-ruler inline-flex h-[25px] min-w-[25px] items-center justify-center rounded-full text-[11px] tabular-nums ${isToday ? '-ml-[7px] bg-[var(--kol-surface-on-primary)] text-[var(--kol-surface-primary)]' : out ? 'text-fg-40 justify-start' : 'text-fg-64 justify-start'}`}>
+                  className={`flex items-start px-4 pt-[9px] text-left ${i >= 5 ? 'bg-fg-02' : ''} ${onSelect ? 'cursor-pointer hover:bg-fg-04 focus-visible:outline-none focus-visible:shadow-[inset_var(--kol-app-focus)]' : ''}`.trim()}>
+                  <span className={`kol-app-ruler inline-flex h-[25px] min-w-[25px] items-center justify-center rounded-full text-[11px] tabular-nums ${isToday ? '-ml-[7px] bg-[var(--kol-surface-on-primary)] text-[var(--kol-surface-primary)]' : out ? 'text-fg-40 justify-start' : 'text-fg-64 justify-start'}`}>
                     {day.getDate()}
                   </span>
                 </Cell>
               )
             })}
             {bars.map((b, i) => (
-              <span key={i} className="kol-float-label pointer-events-none absolute flex h-4 items-center truncate rounded-[4px] bg-fg-16 px-2 text-[10px] leading-none text-fg-emphasis"
+              <span key={i} className="kol-app-label pointer-events-none absolute flex h-4 items-center truncate rounded-[4px] bg-fg-16 px-2 text-[10px] leading-none text-fg-emphasis"
                 style={{ top: 38 + b.lane * 20, left: `calc(${(b.a / 7) * 100}% + 8px)`, width: `calc(${((b.b - b.a + 1) / 7) * 100}% - 16px)` }}>
                 {b.label}
               </span>

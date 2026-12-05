@@ -15,7 +15,7 @@ export default function SizeChip({ children, active = false, onClick, className 
       type={onClick ? 'button' : undefined}
       onClick={onClick}
       aria-pressed={onClick ? active : undefined}
-      className={`inline-flex h-7 w-8 shrink-0 items-center justify-center rounded-[var(--kol-float-list-r)] font-mono text-[11px] leading-none transition-colors ${active ? 'bg-fg-16 text-fg-emphasis' : 'bg-[var(--kol-float-well)] text-fg-64'} ${onClick ? 'cursor-pointer hover:text-fg-emphasis outline-none focus-visible:[box-shadow:var(--kol-float-focus)]' : ''} ${className}`.replace(/\s+/g, ' ').trim()}
+      className={`inline-flex h-7 w-8 shrink-0 items-center justify-center rounded-[var(--kol-app-list-r)] font-mono text-[11px] leading-none transition-colors ${active ? 'bg-fg-16 text-fg-emphasis' : 'bg-[var(--kol-app-well)] text-fg-64'} ${onClick ? 'cursor-pointer hover:text-fg-emphasis outline-none focus-visible:[box-shadow:var(--kol-app-focus)]' : ''} ${className}`.replace(/\s+/g, ' ').trim()}
       {...rest}
     >
       {children}

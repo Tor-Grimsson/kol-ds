@@ -6,7 +6,7 @@
  * hint, `page` + `pct` the progress line (4px, the ink at fg-64), `resume` the inverted float button's label
  * (`onResume`), `lastRead` in ruler at the right. */
 import { Button } from '@kolkrabbi/kol-component'
-import { SHEET } from './_shared/float.js'
+import { SHEET } from './_shared/card.js'
 import ProgressLine from './_shared/ProgressLine.jsx'
 
 export default function ContinueCard({ cover, src, eyebrow, title, author, page, pct = 0, resume = 'Resume reading', onResume, lastRead, className = '' }) {
@@ -16,13 +16,13 @@ export default function ContinueCard({ cover, src, eyebrow, title, author, page,
         {cover ?? (src && <img src={src} alt="" className="block w-full h-full object-cover" />)}
       </span>
       <div className="flex-1 min-w-0 flex flex-col">
-        {eyebrow && <span className="kol-float-ruler text-fg-64 uppercase">{eyebrow}</span>}
-        <h3 className="kol-float-section text-fg-96 mt-1 truncate">{title}</h3>
-        {author && <span className="kol-float-hint text-fg-64 mt-0.5">{author}</span>}
+        {eyebrow && <span className="kol-app-ruler text-fg-64 uppercase">{eyebrow}</span>}
+        <h3 className="kol-app-section text-fg-96 mt-1 truncate">{title}</h3>
+        {author && <span className="kol-app-hint text-fg-64 mt-0.5">{author}</span>}
         <div className="mt-3"><ProgressLine label={page} pct={pct} light /></div>
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mt-4">
           <Button size="sm" iconRight="arrow-right" onClick={onResume}>{resume}</Button>
-          {lastRead && <span className="kol-float-ruler text-fg-64 truncate">{lastRead}</span>}
+          {lastRead && <span className="kol-app-ruler text-fg-64 truncate">{lastRead}</span>}
         </div>
       </div>
     </section>

@@ -5,10 +5,10 @@ import Textarea from '../atoms/Textarea.jsx'
 
 /**
  * ReadingNotes — The selected highlight and its note: the Notes side of `ReadingPanel` (float-everything W11 row 150,
- * 2026-11-04 — kol-float--style W2.9 `Contextual reading panel · Notes`). Under a `kol-float-ruler` label (uppercase,
+ * 2026-11-04 — style-float--kol-ds-ui W2.9 `Contextual reading panel · Notes`). Under a `kol-app-ruler` label (uppercase,
  * fg-64): the passage on the float well at radius 14, 14 in, in the reading face at 16 / 1.5; its place in a 32 well
- * capsule (`kol-float-label`, fg-64). Under the second label the note as a float Textarea, its save state in
- * `kol-float-label`, then the way out — `View highlights` as the inverted float capsule (lg, full width) — the quiet
+ * capsule (`kol-app-label`, fg-64). Under the second label the note as a float Textarea, its save state in
+ * `kol-app-label`, then the way out — `View highlights` as the inverted float capsule (lg, full width) — the quiet
  * remove, and the mono footer line.
  *
  * @param {ReactNode} quote          the highlighted passage
@@ -25,15 +25,15 @@ import Textarea from '../atoms/Textarea.jsx'
 export default function ReadingNotes({ quote, location, note = '', onNoteChange, status, onView, viewLabel = 'View highlights', onRemove, removeLabel = 'Remove highlight', footer, quoteLabel = 'Selected highlight', noteLabel = 'Reading note', font = "'Literata', Georgia, serif", className = '' }) {
   return (
     <div className={`flex flex-col ${className}`.trim()}>
-      <span className="kol-float-ruler uppercase text-fg-64">{quoteLabel}</span>
-      <blockquote className="mt-3 rounded-[14px] bg-[var(--kol-float-well)] p-3.5 text-[16px] leading-[1.5] text-fg-emphasis" style={{ fontFamily: font }}>{quote}</blockquote>
-      {location && <span className="kol-float-label mt-5 flex h-8 items-center rounded-full bg-[var(--kol-float-well)] px-4 text-fg-64">{location}</span>}
-      <span className="kol-float-ruler mt-8 uppercase text-fg-64">{noteLabel}</span>
+      <span className="kol-app-ruler uppercase text-fg-64">{quoteLabel}</span>
+      <blockquote className="mt-3 rounded-[14px] bg-[var(--kol-app-well)] p-3.5 text-[16px] leading-[1.5] text-fg-emphasis" style={{ fontFamily: font }}>{quote}</blockquote>
+      {location && <span className="kol-app-label mt-5 flex h-8 items-center rounded-full bg-[var(--kol-app-well)] px-4 text-fg-64">{location}</span>}
+      <span className="kol-app-ruler mt-8 uppercase text-fg-64">{noteLabel}</span>
       <Textarea rows={5} value={note} onChange={(e) => onNoteChange?.(e.target.value)} aria-label={noteLabel} className="mt-3" />
-      {status && <span className="kol-float-label mt-5 text-fg-64">{status}</span>}
+      {status && <span className="kol-app-label mt-5 text-fg-64">{status}</span>}
       {onView && <Button size="lg" iconRight="external-link" onClick={onView} className="mt-6 w-full justify-center">{viewLabel}</Button>}
       {onRemove && <Button tone="ghost" size="sm" onClick={onRemove} className="-ml-3 mt-4 self-start">{removeLabel}</Button>}
-      {footer && <span className="kol-float-ruler mt-5 uppercase text-fg-64">{footer}</span>}
+      {footer && <span className="kol-app-ruler mt-5 uppercase text-fg-64">{footer}</span>}
     </div>
   )
 }

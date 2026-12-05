@@ -104,4 +104,12 @@ body {
   --kol-accent-primary:        revert-layer;
   --kol-accent-on-primary:     revert-layer;
   --kol-accent-primary-strong: revert-layer;
+  /* and its own palette (PaletteKolboxTrueBlue 2026-12-04: the chart palette above hid kolbox's in every preview) */
+  --kol-palette-blue:   revert-layer;
+  --kol-palette-teal:   revert-layer;
+  --kol-palette-green:  revert-layer;
+  --kol-palette-yellow: revert-layer;
+  --kol-palette-red:    revert-layer;
+  --kol-palette-orange: revert-layer;
+  --kol-palette-purple: revert-layer;
 }

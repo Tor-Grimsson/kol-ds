@@ -85,7 +85,7 @@
 @layer components {
   /* the library tree's rows: the type 11 / 400. A shelf takes the ink it sits in and the surface on hover, its count
      muted; a document the muted ink, on hover the surface and the ink, `is-active` the mint and the green */
-  .kol-tree-row--folio { font-family: var(--kol-font-family-float); font-size: 11px; font-weight: 400; line-height: 1.21; }
+  .kol-tree-row--folio { font-family: var(--kol-font-family-sans); font-size: 11px; font-weight: 400; line-height: 1.21; }
   .kol-tree-row--folio .kol-tree-row-count,
   .kol-tree-row--folio:not(.kol-tree-row--folio-shelf) { color: var(--kol-reader-muted); }
   @media (hover: hover) {

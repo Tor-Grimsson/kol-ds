@@ -6,17 +6,17 @@ import { LabeledControlSection } from './SettingsPanel.jsx'
 
 /**
  * ReadingContents — The book's contents, where the reader is in them, and how far through. `The Waves · 9 interludes ·
- * 01 First interlude … · Through the book 42%` (float-everything W11 row 149, 2026-11-04 — kol-float--style W2.9
+ * 01 First interlude … · Through the book 42%` (float-everything W11 row 149, 2026-11-04 — style-float--kol-ds-ui W2.9
  * `Contents panel`). It is BODY CONTENT (plan-2026-11-12-float-rails-figma W4.1): no sheet, no header, no margins of its
  * own. It goes in a `RailFloat`'s body, the module carrying the title (`Contents`), the fold and the status line in its
  * footer:
  *
- *   <RailFloat title="Contents" collapsibleV footer={<span className="kol-float-label text-fg-64">Reading position saved</span>}>
+ *   <RailFloat title="Contents" collapsibleV footer={<span className="kol-app-label text-fg-64">Reading position saved</span>}>
  *     <ReadingContents book="The Waves" author="Virginia Woolf" count="9 interludes" chapters={chapters} … />
  *   </RailFloat>
  *
- * A column, 24 between its parts: `book` (the title in `kol-float-section` over the author in `kol-float-hint` fg-64,
- * 4 apart), the chapters as a float `LabeledControlSection` (the count in `kol-float-ruler` over one 36 `TocRow` per
+ * A column, 24 between its parts: `book` (the title in `kol-app-section` over the author in `kol-app-hint` fg-64,
+ * 4 apart), the chapters as a float `LabeledControlSection` (the count in `kol-app-ruler` over one 36 `TocRow` per
  * chapter, 12 under the count, 4 between rows; `current` lifted fg-16), then `progress` (`Through the book` and the
  * share in mono over the float ProgressBar, 12 apart). Each part renders only when given.
  *
@@ -41,14 +41,14 @@ import { LabeledControlSection } from './SettingsPanel.jsx'
  *                                  build went to _tmp/2026-11-29-one-set-fold/
  */
 export default function ReadingContents({ eyebrow, book, author, title, count, chapters = [], current, onSelect, sections = [], headings = [], empty, linkComponent, progress, progressLabel = 'Through the book', progressText, className = '' }) {
-  const ruler = (text) => <span className="kol-float-ruler uppercase text-fg-64">{text}</span>
+  const ruler = (text) => <span className="kol-app-ruler uppercase text-fg-64">{text}</span>
   return (
     <div data-reading-contents="" className={`flex flex-col gap-6 ${className}`.trim()}>
       {(eyebrow || book || author) && (
         <div className="flex flex-col gap-1">
-          {eyebrow && <span className="kol-float-hint text-fg-64">{eyebrow}</span>}
-          {book && <span className="kol-float-section text-fg-emphasis">{book}</span>}
-          {author && <span className="kol-float-hint text-fg-64">{author}</span>}
+          {eyebrow && <span className="kol-app-hint text-fg-64">{eyebrow}</span>}
+          {book && <span className="kol-app-section text-fg-emphasis">{book}</span>}
+          {author && <span className="kol-app-hint text-fg-64">{author}</span>}
         </div>
       )}
       {(title || count || chapters.length > 0 || headings.length > 0 || empty) && (
@@ -59,14 +59,14 @@ export default function ReadingContents({ eyebrow, book, author, title, count, c
             ...(c.id === current ? sections.map((h) => <TocRow key={`${c.id}#${h.id}`} label={h.label} href={`#${h.id}`} className="pl-11" />) : []),
           ]) : headings.length > 0 ? headings.map((h, i) => (
             <TocRow key={h.id} number={i + 1} label={h.label} href={`#${h.id}`} />
-          )) : empty && <span className="kol-float-hint px-3 text-fg-64">{empty}</span>}
+          )) : empty && <span className="kol-app-hint px-3 text-fg-64">{empty}</span>}
         </LabeledControlSection>
       )}
       {progress != null && (
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between">
-            <span className="kol-float-hint text-fg-64">{progressLabel}</span>
-            <span className="kol-float-timecode tabular-nums text-fg-emphasis">{progressText ?? `${Math.round(progress)}%`}</span>
+            <span className="kol-app-hint text-fg-64">{progressLabel}</span>
+            <span className="kol-app-timecode tabular-nums text-fg-emphasis">{progressText ?? `${Math.round(progress)}%`}</span>
           </div>
           <ProgressBar value={progress} ariaLabel={progressLabel} />
         </div>

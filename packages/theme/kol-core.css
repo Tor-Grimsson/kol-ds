@@ -27,7 +27,7 @@
 @import "./kol-typography-mono.css" layer(components);
 @import "./kol-typography-modes.css" layer(components); /* the font modes, `data-font` on the root (one column of Figma's kol-typography per value) */
 @import "./kol-type-mono-classes.css" layer(components);
-@import "./kol-type-sans-gothic-classes.css" layer(components); /* the library's sans set, Special Gothic on the ramp */
+@import "./kol-type-sans-classes.css" layer(components); /* the library's sans set, the font mode's font on the ramp; kol-type-sans-gothic-classes.css is its old path, an alias until 2027-01-04 */
 @import "./kol-type-roles.css" layer(components);
 @import "./kol-utilities.css" layer(components);
 @import "./kol-components-atoms.css" layer(components);

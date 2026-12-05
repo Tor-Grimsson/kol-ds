@@ -203,10 +203,9 @@ export const TIERS = {
   LayoutType: 'organisms', LayoutColor: 'organisms', LayoutLogo: 'organisms', LayoutText: 'organisms', LayoutGuide: 'organisms',
   BlockType: 'atoms', BlockSwatch: 'molecules', CardLogo: 'molecules', IconBrowser: 'organisms',
   /* the Specimen kit (type-ramp plan 7.5, 2026-11-14): the four from kol-foundry under the Specimen names, then the Figma family */
-  SpecimenSample: 'atoms', SpecimenSampleGroup: 'molecules', SpecimenSpec: 'molecules', SpecimenLive: 'organisms', SpecimenHeader: 'molecules',
-  SpecimenSheet: 'organisms', SpecimenFooterGroup: 'molecules', SpecimenNote: 'atoms', SpecimenDisplay: 'molecules', SpecimenFontCard: 'atoms',
-  SpecimenFontSheet: 'organisms', SpecimenFontFace: 'atoms', SpecimenRamp: 'organisms', SpecimenRampSection: 'molecules',
-  SpecimenRampRow: 'atoms', SpecimenWeights: 'organisms', SpecimenWeightsSection: 'molecules', SpecimenWeightsRow: 'atoms',
+  SpecimenSample: 'atoms', SpecimenHeader: 'molecules',
+  SpecimenSheet: 'organisms', SpecimenFooterGroup: 'molecules', SpecimenDisplay: 'molecules', SpecimenFontCard: 'atoms',
+  SpecimenFontSheet: 'organisms', SpecimenRamp: 'organisms', SpecimenRampSection: 'molecules', SpecimenRampRow: 'atoms',
 }
 
 /* ── Function: closed set — action, input, display, feedback, navigation,
@@ -459,10 +458,9 @@ export const FUNCTIONS_BY_NAME = {
   /* the layouts (LayoutGroup, 2026-10-31) */
   LayoutType: 'display', LayoutColor: 'display', LayoutLogo: 'display', LayoutText: 'display', LayoutGuide: 'structure',
   BlockType: 'display', BlockSwatch: 'display', CardLogo: 'display', IconBrowser: 'wayfinding',
-  SpecimenSample: 'display', SpecimenSampleGroup: 'display', SpecimenSpec: 'display', SpecimenLive: 'display', SpecimenHeader: 'structure',
-  SpecimenSheet: 'structure', SpecimenFooterGroup: 'structure', SpecimenNote: 'display', SpecimenDisplay: 'display', SpecimenFontCard: 'display',
-  SpecimenFontSheet: 'display', SpecimenFontFace: 'display', SpecimenRamp: 'display', SpecimenRampSection: 'display',
-  SpecimenRampRow: 'display', SpecimenWeights: 'display', SpecimenWeightsSection: 'display', SpecimenWeightsRow: 'display',
+  SpecimenSample: 'display', SpecimenHeader: 'structure',
+  SpecimenSheet: 'structure', SpecimenFooterGroup: 'structure', SpecimenDisplay: 'display', SpecimenFontCard: 'display',
+  SpecimenFontSheet: 'display', SpecimenRamp: 'display', SpecimenRampSection: 'display', SpecimenRampRow: 'display',
 }
 
 /* ── Exempt: exports that are deliberately NOT roster rows ─────────────────
@@ -629,6 +627,12 @@ export const DEPRECATED = [
   /* the Specimen kit moved to kol-styleguide (2026-11-14, type-ramp plan 7.5): TypeSample = SpecimenSample, TypeSpecCard = SpecimenSpec,
      TypeSpecimenLive = SpecimenLive, SpecimenSectionHeader = SpecimenHeader; kol-foundry keeps the old names */
   'TypeSample', 'TypeSpecCard', 'TypeSpecimenLive', 'SpecimenSectionHeader',
+  /* the Specimen fold (2026-12-04, plan-2026-12-04-type-in-figma-one-ramp-one-specimen W3.2): SpecimenWeights,
+     SpecimenWeightsSection, SpecimenWeightsRow = the ramp's `weights`; SpecimenLive = SpecimenRamp `rows`;
+     SpecimenSpec = SpecimenSample `meta`; SpecimenSampleGroup = a column of samples; SpecimenNote = SpecimenFooterGroup
+     `notes`; SpecimenFontFace = SpecimenFontSheet `faces` */
+  'SpecimenWeights', 'SpecimenWeightsSection', 'SpecimenWeightsRow', 'SpecimenLive',
+  'SpecimenSpec', 'SpecimenSampleGroup', 'SpecimenNote', 'SpecimenFontFace',
 ]
 
 /* Components that ship without a preview file ON PURPOSE (pnpm validate:preview-files).

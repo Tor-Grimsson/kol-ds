@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { OptionRow, ToggleCheckbox } from '@kolkrabbi/kol-component'
+import { OptionRow, Tag, ToggleCheckbox } from '@kolkrabbi/kol-component'
 
 export const stage = 'sm'
 
@@ -14,6 +14,8 @@ export default function OptionRowPreview({ size = 'md' }) {
       <OptionRow size={size} trail icon="folder" label="og" />
       <OptionRow size={size} icon="file" label="olina-productions-og.png" />
       <OptionRow size={size} icon="file" label="Poster" description="Drafts, Edited 2h ago" />
+      {/* a Tag as the label, the hint beside it (kolbox draws Figma's search panel's filter row: 40, the chip 24) */}
+      <OptionRow size={size} data-preview="filter" label={<Tag variant="tertiary" hash={false}>Type:</Tag>} hint="Filter by resource type" />
       {/* `leadingLabelled`: a control at the head stays reachable; `height` a row's whole height off the ramp (24 with a 24 control, 28, and 56 with a 40 picture) */}
       <OptionRow height={24} leadingLabelled leading={<ToggleCheckbox checked={on} onChange={setOn} aria-label="Blur on" />} label="Blur" />
       <OptionRow height={28} leadingLabelled leading={<ToggleCheckbox checked={on} onChange={setOn} aria-label="Drop shadow on" />} label="Drop shadow" />

@@ -1,7 +1,7 @@
 /**
  * TocRow — One entry of a numbered contents list: `01 · First interlude` (float-everything W8 row 121, 2026-11-04 —
- * kol-float--style 48:3582). 32 tall on the list radius, 12 in: the number in mono (`kol-float-ruler`, fg-64, two
- * digits), 16 off it the title in `kol-float-hint`. `current` is where the reader is: the row lifts to fg-16 and the
+ * style-float--kol-ds-ui 48:3582). 32 tall on the list radius, 12 in: the number in mono (`kol-app-ruler`, fg-64, two
+ * digits), 16 off it the title in `kol-app-hint`. `current` is where the reader is: the row lifts to fg-16 and the
  * title takes the emphasis ink (`aria-current="location"`); the rest sit at fg-64 and brighten under the pointer.
  * `DocsToc` draws its list from these.
  *
@@ -21,10 +21,10 @@ export default function TocRow({ number, label, current = false, href, linkCompo
       {...(href ? (Tag === 'a' ? { href } : { to: href }) : { type: 'button' })}
       onClick={onClick}
       aria-current={current ? 'location' : undefined}
-      className={`group flex h-8 w-full items-center gap-4 rounded-[var(--kol-float-list-r)] px-3 text-left no-underline cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-float-focus)] ${current ? 'bg-fg-12' : 'hover:bg-fg-04'} ${className}`.trim()}
+      className={`group flex h-8 w-full items-center gap-4 rounded-[var(--kol-app-list-r)] px-3 text-left no-underline cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)] ${current ? 'bg-fg-12' : 'hover:bg-fg-04'} ${className}`.trim()}
     >
-      {n != null && <span className="kol-float-ruler w-4 shrink-0 tabular-nums text-fg-64">{n}</span>}
-      <span className={`kol-float-hint min-w-0 flex-1 truncate ${current ? 'text-fg-emphasis' : 'text-fg-64 group-hover:text-fg-emphasis'}`}>{label}</span>
+      {n != null && <span className="kol-app-ruler w-4 shrink-0 tabular-nums text-fg-64">{n}</span>}
+      <span className={`kol-app-hint min-w-0 flex-1 truncate ${current ? 'text-fg-emphasis' : 'text-fg-64 group-hover:text-fg-emphasis'}`}>{label}</span>
     </Tag>
   )
 }

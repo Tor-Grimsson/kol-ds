@@ -31,8 +31,8 @@ import LabeledControl from './LabeledControl.jsx'
  * `disabled` on a part dims it to 40% and takes it out of the tab order (a control whose engine param does not exist yet).
  */
 
-const LABEL = 'text-[10px] leading-[12px] text-oq-64 font-(family-name:--kol-font-family-float)'
-const INK = 'text-[11px] leading-[13px] text-fg-96 font-(family-name:--kol-font-family-float)'
+const LABEL = 'text-[10px] leading-[12px] text-oq-64 font-(family-name:--kol-font-family-sans)'
+const INK = 'text-[11px] leading-[13px] text-fg-96 font-(family-name:--kol-font-family-sans)'
 /* a float Dropdown filling its cell */
 const FILL = 'w-full [&_.kol-dd-trigger]:w-full [&_.kol-dd-trigger]:justify-between'
 const num = (s, fallback) => { const n = parseFloat(String(s).replace(',', '.')); return Number.isFinite(n) ? n : fallback }
@@ -64,7 +64,7 @@ export function SettingsPoint({ value = [0.5, 0.5], onChange, min, max, disabled
 
 /* the head over a ramp table: an empty label column (the float label width), then the three columns */
 export const SettingsRampHead = () => (
-  <div className="grid grid-cols-[var(--kol-float-label-w)_minmax(0,87fr)_minmax(0,122fr)_minmax(0,87fr)] gap-x-2 pb-0.5" aria-hidden="true">
+  <div className="grid grid-cols-[var(--kol-app-label-w)_minmax(0,87fr)_minmax(0,122fr)_minmax(0,87fr)] gap-x-2 pb-0.5" aria-hidden="true">
     <span />
     {['Value A', 'Curve', 'Value B'].map((t) => <span key={t} className={`${LABEL} uppercase text-center`}>{t}</span>)}
   </div>

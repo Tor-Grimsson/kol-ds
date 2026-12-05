@@ -99,7 +99,7 @@ export function MenuItem({
  * Slots:
  *   - prefix    — leading content of arbitrary width (e.g. palette swatch
  *                 strip). Use for visuals wider than a single icon.
- *   - iconLeft  — leading icon, fixed 16px width column (rows align).
+ *   - iconLeft  — leading icon, in a column the theme sizes (`--kol-menu-icon-w`: 16, kolbox 24), rows align.
  *   - children  — main label, flex-1.
  *   - indicator — the row's state mark, ALWAYS a kol-icon (plan-2026-10-31-menu-engine W2, user: *"its mainly about
  *                 using real icons, not typed symbols"*): `dot` the current pick of a single choice (*"• replaces ✓ for
@@ -132,7 +132,9 @@ const INDICATOR = { dot: 'ascii-dot', check: 'check', chevron: 'chevron-right' }
  *   flyout    the row opens a child menu: no pick, `aria-haspopup`, `expanded` while it is open, the chevron last
  *   chosen    the chosen row (`data-chosen`): where the keys start, what a list laid over its field puts on the field
  *   rowRef · onPointerMove  for the list that holds it (MenuList's flyouts)
- * The lit row (the pointer's or the keys') is `data-active`, set by the Menu that holds it, never by React. */
+ * The lit row (the pointer's or the keys') is `data-active`, set by the Menu that holds it, never by React.
+ * The gap between its parts is the theme's (`--kol-menu-row-gap`, unset 8; kolbox 4 after a leading icon outside the lg
+ * menu, KolboxDefaultsFxrStillSets 2026-12-05). */
 export function MenuRow({ href, onClick, onPointerEnter, onPointerLeave, onPointerMove, disabled, prefix, iconLeft, indicator, kbd, shortcut, hover = true, height, size = 'sm', rowClass, tone, accent, check, lead = false, tag, flyout = false, expanded, chosen, rowRef, children }) {
   /* `href` makes the row a real link — cmd/ctrl-click and middle-click open a new tab (DocumentHeader, 2026-10-31);
    * a plain click still runs `onClick` (the app's router), which may preventDefault */
@@ -156,10 +158,10 @@ export function MenuRow({ href, onClick, onPointerEnter, onPointerLeave, onPoint
       aria-haspopup={flyout ? 'menu' : undefined}
       aria-expanded={flyout ? !!expanded : undefined}
       style={height != null ? { height } : undefined}
-      className={`kol-menu-btn w-full ${rowClass ?? ROW_BY_SIZE[size] ?? ROW_BY_SIZE.sm} shrink-0 flex items-center gap-2 text-body ${hover ? 'hover:text-emphasis' : ''} ${tone === 'danger' ? 'kol-menu-row--danger' : ''} disabled:opacity-[var(--kol-menu-row-disabled-opacity,0.4)] disabled:cursor-not-allowed text-left`.replace(/\s+/g, ' ')}
+      className={`kol-menu-btn w-full ${rowClass ?? ROW_BY_SIZE[size] ?? ROW_BY_SIZE.sm} shrink-0 flex items-center gap-[var(--kol-menu-row-gap,calc(var(--spacing)*2))] text-body ${hover ? 'hover:text-emphasis' : ''} ${tone === 'danger' ? 'kol-menu-row--danger' : ''} disabled:opacity-[var(--kol-menu-row-disabled-opacity,0.4)] disabled:cursor-not-allowed text-left`.replace(/\s+/g, ' ')}
     >
       {prefix && <span className="shrink-0 inline-flex items-center">{prefix}</span>}
-      {iconLeft && <span className="kol-menu-lead-icon shrink-0 w-4 inline-flex items-center justify-center">{iconLeft}</span>}
+      {iconLeft && <span className="kol-menu-lead-icon shrink-0 inline-flex items-center justify-center">{iconLeft}</span>}
       {/* leading-normal: kol-helper-12 is line-height 1, and truncate's
         * overflow clip cuts mono descenders on a 1-em line box ("Show grid"
         * loses its g). The h-8 centered row absorbs the taller line box —

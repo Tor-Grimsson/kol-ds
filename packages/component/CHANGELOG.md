@@ -1,5 +1,29 @@
 # @kolkrabbi/kol-component
 
+## 0.406.0 — 2026-12-05
+
+**A menu row's gap is the theme's.** Pairs with kol-theme 0.253.0 (lobby KolboxDefaultsFxrStillSets).
+
+- MenuRow spaces its parts by `--kol-menu-row-gap`, unset 8 as before. kolbox sets 4 after a leading icon outside the `lg` menu. Nothing else draws differently.
+
+## 0.405.1 — 2026-12-05
+
+**Menu marks the trigger it hands the focus back to.** Pairs with kol-theme 0.252.1.
+
+- When a menu closes and the focus returns to its trigger, the trigger carries `data-focus-returned` until the focus leaves it. kolbox uses it to draw no ring after Escape; nothing else reads it.
+
+## 0.405.0 — 2026-12-05
+
+**kol-fxr's plan 94 tickets, and the float style's names are `app`.** Needs kol-theme ≥ 0.252.0: the parts read `--kol-app-*` and the list row weight from there.
+
+- **Avatar `ring` sits inside the disc:** a 1px line pulled in by its width, so it draws over a photo and a ringed 24 measures 24 by 24 (it was outside). Its colour is the theme's `--kol-avatar-ring`, unset the ui line it was (lobby AvatarRingInsideAndAccountChip).
+- **Input `stepper`:** an up and a down arrow at the field's right end, each a press of the field's own ArrowUp or ArrowDown (by 1, Shift 10, then the commit). Needs `onCommit`; out of the tab order; focus stays in the field (lobby InputKolboxInterAndStepArrows).
+- **Menu `size="lg"`:** rows 40 high, Figma's Create menu. A row's leading icon sits in a column the theme sizes (`.kol-menu-lead-icon`, `--kol-menu-icon-w`: 16, kolbox 24), so rows align (lobby MenuKolboxAsFigma).
+- **A long name in a menu trigger is cut with an ellipsis** and the chevron keeps its place; a Button's label can shrink inside a width its caller sets, its glyphs never do (lobby ButtonKolboxTriggerPillFocus).
+- **OptionRow:** the hint and the leading mark are their own parts (`.kol-option-row-hint`, `.kol-option-row-lead`), so the theme sets their type and column; lg's vertical pad reads `--kol-option-row-py-lg`, unset 10 as before (lobby OptionRowAndTagSearchRows).
+- **TreeRow `list` `leading`:** a control before the name (a 20 IconToggle), drawn beside the row's button, never inside it, 4 in, the name 28 in. `className` and the other props stay on the button (lobby TreeRowListLeadingSlot).
+- **The float style's names are `app`:** every part that wore a `kol-float-*` type class or read a `--kol-float-*` token or `--kol-font-family-float` now wears `kol-app-*` and reads `--kol-app-*` and `--kol-font-family-sans`. Names only: nothing renders differently.
+
 ## 0.404.0 — 2026-12-03
 
 Needs kol-theme ≥ 0.248.0.

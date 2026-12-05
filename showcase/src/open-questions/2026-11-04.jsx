@@ -82,7 +82,7 @@ export default function OpenQuestionsRound25() {
           w={774} h={48} shipped="hug, 719 wide" frame="fixed, 774 wide" question="Keep the tabs hugging their labels, or fix them to the frame’s width?" />
       </DocSection>
       <DocSection id="card-items" title="Card float, items under the head">
-        <Row part={<div className="w-[640px]"><Card title="Archive" count={2}><div className="flex gap-16 kol-float-body text-fg-64"><span>buy milk</span><span>call dentist</span></div></Card></div>}
+        <Row part={<div className="w-[640px]"><Card title="Archive" count={2}><div className="flex gap-16 kol-app-body text-fg-64"><span>buy milk</span><span>call dentist</span></div></Card></div>}
           w={640} h={76} shipped="100 tall, items under the head" frame="76 tall, items inline" question="Keep the items under the head, or put them inline as the frame does?" />
       </DocSection>
       <DocSection id="link-add-row" title="LinkAddRow">
@@ -113,12 +113,12 @@ export default function OpenQuestionsRound25() {
       </DocSection>
       <DocSection id="type-roles" title="Type roles">
         <div className="flex flex-col gap-8">
-          <Row part={<span className="kol-float-sheet text-fg-96">Dashboard</span>}
-            w={400} h={44} shipped="kol-float-sheet, 38" frame="36, 40 and 44 across the frames" question="Keep 38, or take one of the frame’s sizes?" />
-          <Row part={<span className="kol-float-window text-fg-96">Linked resources</span>}
-            w={400} h={26} shipped="kol-float-window, 18" frame="20" question="Keep 18, or move to 20?" />
-          <Row part={<div className="flex flex-col gap-2"><span className="kol-float-label text-fg-64">UNIQUE VISITORS</span><span className="kol-float-timecode text-fg-64">UNIQUE VISITORS</span></div>}
-            w={400} h={40} shipped="Inter labels (kol-float-label)" frame="mono labels" question="Keep the labels in Inter, or set them in mono as the frame does?" />
+          <Row part={<span className="kol-app-sheet text-fg-96">Dashboard</span>}
+            w={400} h={44} shipped="kol-app-sheet, 38" frame="36, 40 and 44 across the frames" question="Keep 38, or take one of the frame’s sizes?" />
+          <Row part={<span className="kol-app-window text-fg-96">Linked resources</span>}
+            w={400} h={26} shipped="kol-app-window, 18" frame="20" question="Keep 18, or move to 20?" />
+          <Row part={<div className="flex flex-col gap-2"><span className="kol-app-label text-fg-64">UNIQUE VISITORS</span><span className="kol-app-timecode text-fg-64">UNIQUE VISITORS</span></div>}
+            w={400} h={40} shipped="Inter labels (kol-app-label)" frame="mono labels" question="Keep the labels in Inter, or set them in mono as the frame does?" />
         </div>
       </DocSection>
       <DocSection id="lang-mark" title="DocumentLangMark flag frame">

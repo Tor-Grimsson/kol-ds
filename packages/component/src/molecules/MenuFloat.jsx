@@ -129,7 +129,7 @@ export function MenuFloat({ beside = false, cardClass = '', onLeaf, title, title
   if (!beside && trail.length) {
     const d = trail.length
     return <>{head}{level(d, trail[d - 1].row.sub, (
-      <Button variant="nav" size="lg" iconLeft="chevron-left" iconSize="var(--kol-float-ic)" className={FLOAT_ROW} onClick={() => back(d)}>{trail[d - 1].row.label}</Button>
+      <Button variant="nav" size="lg" iconLeft="chevron-left" iconSize="var(--kol-app-ic)" className={FLOAT_ROW} onClick={() => back(d)}>{trail[d - 1].row.label}</Button>
     ))}</>
   }
   return (

@@ -5,10 +5,10 @@ import TreeRow from '../molecules/TreeRow.jsx'
 /* taxonomy-ok: organism — nests TreeRow (molecule) + kol-icons's Icon. */
 
 /**
- * NavDrawer — The hidden nav, called up on demand. (float-everything W6 row 94, 2026-11-04 — kol-float--style 46:3115.)
+ * NavDrawer — The hidden nav, called up on demand. (float-everything W6 row 94, 2026-11-04 — style-float--kol-ds-ui 46:3115.)
  * When the sidebar is hidden (kol-shell's RailTrigger), this is what the trigger opens: a 280 float overlay on the
  * sheet radius, `kol-float-solid`, 16 in, over the page at its top-left — no scrim, it is not a blocking task. The
- * title (`kol-float-body`) and × on one row; the tree under it — `TreeRow size="md"` for a destination, its `sub` rows
+ * title (`kol-app-body`) and × on one row; the tree under it — `TreeRow size="md"` for a destination, its `sub` rows
  * `TreeRow size="xs"` (26) indented beneath; `footer` at the foot (`All pages ↓`). Escape and the × close it; picking
  * a row navigates and closes it.
  *
@@ -35,18 +35,18 @@ export default function NavDrawer({ open, onClose, title, items = [], currentPat
   const go = (p) => () => { onNavigate?.(p); onClose?.() }
   return (
     <nav aria-label={title ?? 'Navigation'}
-      className={`kol-float-solid flex max-h-[calc(100dvh-32px)] w-[280px] flex-col gap-3 rounded-[var(--kol-float-menu-r)] p-4 ${fixed ? 'fixed left-4 top-4 z-[var(--kol-z-overlay)]' : ''} ${className}`.trim()}>
+      className={`kol-float-solid flex max-h-[calc(100dvh-32px)] w-[280px] flex-col gap-3 rounded-[var(--kol-app-menu-r)] p-4 ${fixed ? 'fixed left-4 top-4 z-[var(--kol-z-overlay)]' : ''} ${className}`.trim()}>
       <div className="flex items-center gap-3 pl-1">
-        <span className="kol-float-body min-w-0 flex-1 truncate text-fg-emphasis">{title}</span>
+        <span className="kol-app-body min-w-0 flex-1 truncate text-fg-emphasis">{title}</span>
         {onClose && (
-          <button type="button" aria-label="Close" onClick={onClose} className="inline-flex size-6 shrink-0 items-center justify-center rounded-full text-oq-64 hover:bg-fg-08 hover:text-oq-96 cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-float-focus)]">
+          <button type="button" aria-label="Close" onClick={onClose} className="inline-flex size-6 shrink-0 items-center justify-center rounded-full text-oq-64 hover:bg-fg-08 hover:text-oq-96 cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)]">
             <IconLoader name="x" size={16} />
           </button>
         )}
       </div>
       <div className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto [scrollbar-width:none]">
         {items.map((it, i) => {
-          if (it.heading) return <span key={`h${i}`} className="kol-float-ruler px-2.5 pb-1 pt-3 text-fg-64">{it.heading}</span>
+          if (it.heading) return <span key={`h${i}`} className="kol-app-ruler px-2.5 pb-1 pt-3 text-fg-64">{it.heading}</span>
           const kids = it.sub ?? []
           const isOpen = expanded.has(it.path)
           return (

@@ -20,12 +20,12 @@ export default function ThemeTile({ label, sample = 'Aa', bg, ink, font = "'Lite
       type={onClick ? 'button' : undefined}
       onClick={onClick}
       aria-pressed={onClick ? selected : undefined}
-      className={`inline-flex h-16 w-22 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl transition-shadow ${onClick ? 'cursor-pointer outline-none focus-visible:[box-shadow:var(--kol-float-focus)]' : ''} ${selected ? '[box-shadow:var(--kol-float-focus)]' : ''} ${className}`.replace(/\s+/g, ' ').trim()}
+      className={`inline-flex h-16 w-22 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl transition-shadow ${onClick ? 'cursor-pointer outline-none focus-visible:[box-shadow:var(--kol-app-focus)]' : ''} ${selected ? '[box-shadow:var(--kol-app-focus)]' : ''} ${className}`.replace(/\s+/g, ' ').trim()}
       style={{ background: bg, color: ink }}
       {...rest}
     >
       <span className="text-[22px] leading-none" style={{ fontFamily: font }}>{sample}</span>
-      <span className="font-[family-name:var(--kol-font-family-float)] text-[10px] leading-none">{label}</span>
+      <span className="font-[family-name:var(--kol-font-family-sans)] text-[10px] leading-none">{label}</span>
     </El>
   )
 }

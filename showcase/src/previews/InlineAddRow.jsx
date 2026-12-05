@@ -11,7 +11,7 @@ export default function InlineAddRowPreview({ variant = 'filled' }) {
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
       <InlineAddRow variant={variant} label="New brief" onAdd={(t) => setAdded((a) => [...a, t])} />
-      {added.length > 0 && <ul className="kol-float-hint text-fg-64 flex flex-col gap-1 px-4">{added.map((t, i) => <li key={i}>{t}</li>)}</ul>}
+      {added.length > 0 && <ul className="kol-app-hint text-fg-64 flex flex-col gap-1 px-4">{added.map((t, i) => <li key={i}>{t}</li>)}</ul>}
     </div>
   )
 }

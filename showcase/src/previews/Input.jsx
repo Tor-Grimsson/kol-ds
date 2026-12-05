@@ -17,6 +17,7 @@ export default function InputPreview({ variant = 'filled', tone = 'default', siz
   const [x, setX] = useState('240')
   const [pct, setPct] = useState('100')
   const [frame, setFrame] = useState('Frame 1')
+  const [scale, setScale] = useState('110%')
   const onChange = (e) => setV(e?.target?.value ?? e)
   return (
     <>
@@ -40,6 +41,8 @@ export default function InputPreview({ variant = 'filled', tone = 'default', siz
         <Input variant="property" size="sm" affordance="X" value={x} onChange={(e) => setX(e.target.value)} />
         <Input variant="property" size="sm" value={pct} onChange={(e) => setPct(e.target.value)} unit="%" />
       </div>
+      {/* `stepper` (2026-12-04): the up and down arrows at the right end, each a press of the arrow key */}
+      <Input size="sm" stepper value={scale} onCommit={setScale} width={101} data-stepper />
       {/* a glyph before the value (the search field), and bare: no chrome, the width its text's (a rename in place) */}
       <Input size={size} iconLeft="search" placeholder="Search" />
       <Input variant="bare" hug value={frame} onCommit={setFrame} />

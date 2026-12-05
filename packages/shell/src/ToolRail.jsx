@@ -6,8 +6,8 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /**
  * ToolRail — The editor's tool column as a float (float-everything W5 row 63, 2026-11-04). A 52 capsule, 6 in, 40 slots
- * (`--kol-float-row`) 4 apart; the armed tool is lit (`--kol-fg-16`, the float selection), the rest at full ink (oq-96, W1.3); every slot is named beside
- * the rail by the float Tooltip with its key. The exploration's `Floating tool rail` (kol-float--style 9:9192).
+ * (`--kol-app-row`) 4 apart; the armed tool is lit (`--kol-fg-16`, the float selection), the rest at full ink (oq-96, W1.3); every slot is named beside
+ * the rail by the float Tooltip with its key. The exploration's `Floating tool rail` (style-float--kol-ds-ui 9:9192).
  *
  * @param {Array}    tools     `[{ id, icon, label, kbd? }]` in rail order — `icon` a kol-icons name, `kbd` the tooltip's key
  * @param {string}   value     the armed tool's id
@@ -63,9 +63,9 @@ function ToolSearchPill({ onPress, kbd = '⌘K', label = 'Search', pressed }) {
   return (
     <Tooltip placement="top" offset={12} label={label} shortcut={kbd}>
       <Button tone="ghost" aria-label={label} pressed={pressed} onClick={onPress}
-        className={`kol-tool-search gap-2 ${kbd ? 'px-4' : 'px-2.5'} bg-[var(--kol-float-well)] [--kol-tone-fg:var(--kol-oq-96)]`}>
-        <IconLoader name="search" size="var(--kol-float-ic)" />
-        {kbd && <span className="kol-float-panel">{kbd}</span>}
+        className={`kol-tool-search gap-2 ${kbd ? 'px-4' : 'px-2.5'} bg-[var(--kol-app-well)] [--kol-tone-fg:var(--kol-oq-96)]`}>
+        <IconLoader name="search" size="var(--kol-app-ic)" />
+        {kbd && <span className="kol-app-panel">{kbd}</span>}
       </Button>
     </Tooltip>
   )

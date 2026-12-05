@@ -123,21 +123,21 @@ const helperRows = [
   { cls: '.kol-helper-8' },
 ]
 
-/* Float — kol-float-<role>: the float style's twelve voices, Inter + mono, fixed sizes
- * (float-everything W0.6, 2026-11-04). Measured live like the mono scales. */
-const floatRows = [
-  { cls: '.kol-float-display' },
-  { cls: '.kol-float-editorial' },
-  { cls: '.kol-float-sheet' },
-  { cls: '.kol-float-section' },
-  { cls: '.kol-float-window' },
-  { cls: '.kol-float-body-lg' },
-  { cls: '.kol-float-body' },
-  { cls: '.kol-float-panel' },
-  { cls: '.kol-float-hint' },
-  { cls: '.kol-float-label' },
-  { cls: '.kol-float-timecode' },
-  { cls: '.kol-float-ruler' },
+/* App — kol-app-<role>: the app's twelve voices, Inter + mono, fixed sizes (float-everything W0.6,
+ * 2026-11-04; `.kol-float-<role>` until the float fold, 2026-12-04). Measured live like the mono scales. */
+const appRows = [
+  { cls: '.kol-app-display' },
+  { cls: '.kol-app-editorial' },
+  { cls: '.kol-app-sheet' },
+  { cls: '.kol-app-section' },
+  { cls: '.kol-app-window' },
+  { cls: '.kol-app-body-lg' },
+  { cls: '.kol-app-body' },
+  { cls: '.kol-app-panel' },
+  { cls: '.kol-app-hint' },
+  { cls: '.kol-app-label' },
+  { cls: '.kol-app-timecode' },
+  { cls: '.kol-app-ruler' },
 ]
 
 /* ============================================================================
@@ -282,22 +282,22 @@ export const TYPOGRAPHY_SECTIONS = [
   },
 
   {
-    id: 'float',
-    label: '14 — type · float',
-    title: 'Float roles',
+    id: 'app',
+    label: '14 — type · app',
+    title: 'App roles',
     intro:
-      "Inter for the interface, JetBrains Mono for precision: the float " +
-      "style's twelve voices, .kol-float-<role>, at fixed sizes. Carried from " +
-      "the float exploration (kol-float--style, 2026-11-04); the family token " +
-      "is --kol-font-family-float. Every variant=\"float\" control sets Inter " +
-      "500 at its own size (12 · 13 · 14).",
+      "Inter for the interface, JetBrains Mono for precision: the app's " +
+      "twelve voices, .kol-app-<role>, at fixed sizes. Carried from the " +
+      "float exploration (style-float--kol-ds-ui, 2026-11-04); the family " +
+      "token is --kol-font-family-sans. Until 2026-12-04 they were the float " +
+      "style's .kol-float-<role>, which stay as aliases until 2027-01-03.",
     reasoning:
-      "A float surface is a window over a scene, so its type is control-sized " +
+      "An app surface is a window over a scene, so its type is control-sized " +
       "and fixed — it never steps with the breakpoints the way the sans sets " +
       "do. Display and editorial are the canvas's own voice; the rest are the " +
       "chrome's. Timecode and ruler stay mono because digits must line up.",
     tables: [
-      { caption: '.kol-float-<role> — Inter 400 / 300 / 500 and mono 400, fixed', columns: 'mono', rows: floatRows },
+      { caption: '.kol-app-<role> — Inter 400 / 300 / 500 and mono 400, fixed', columns: 'mono', rows: appRows },
     ],
   },
 

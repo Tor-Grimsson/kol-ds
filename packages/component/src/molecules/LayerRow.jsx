@@ -6,7 +6,7 @@ import TreeRow from './TreeRow.jsx'
 
 /**
  * LayerRow — A layer in a layers list: glyph · name · eye · lock. `Orbit field` (float-everything W8 row 119,
- * 2026-11-04 — kol-float--style 48:3546). `TreeRow` at `xs` (26, a 14 glyph, the 11 name) with two toggles at its end:
+ * 2026-11-04 — style-float--kol-ds-ui 48:3546). `TreeRow` at `xs` (26, a 14 glyph, the 11 name) with two toggles at its end:
  * the eye (`visible` · `onToggleVisible`) and the lock (`locked` · `onToggleLock`), each drawn only when its handler is
  * given (PropertyRail's selected line has an eye and no lock, plan-2026-11-12-float-rails-figma W8.1). The toggles stay
  * on oq-64 and go oq-96 under the pointer; a hidden layer's name drops to fg-48 and its eye shows `eye-off`. `selected`
@@ -15,7 +15,7 @@ import TreeRow from './TreeRow.jsx'
  *
  * `variant="head"` is the same part as the selected object's line at the top of an inspector (PropertyRail's `selected`,
  * plan-2026-11-12-float-rails-figma W8.1, the user: *"'select' why is this not a component?!?!"*; decided for his review):
- * no row inset and no lift, the 18 glyph at oq-64, the name in `kol-float-panel` at the emphasis ink, the eye and the lock
+ * no row inset and no lift, the 18 glyph at oq-64, the name in `kol-app-panel` at the emphasis ink, the eye and the lock
  * float ghost sm Buttons.
  *
  * @param {'row'|'head'} [variant='row']
@@ -34,7 +34,7 @@ export default function LayerRow({ variant = 'row', icon = 'layers', name, selec
     return (
       <div className={`flex items-center gap-2 ${className}`.trim()}>
         <IconLoader name={icon} size={18} className="shrink-0 text-oq-64" />
-        <span className="kol-float-panel text-emphasis min-w-0 flex-1 truncate">{name}</span>
+        <span className="kol-app-panel text-emphasis min-w-0 flex-1 truncate">{name}</span>
         {onToggleVisible && btn(visible ? 'Hide' : 'Show', visible ? 'eye-on' : 'eye-off', visible, onToggleVisible)}
         {onToggleLock && btn(locked ? 'Unlock' : 'Lock', locked ? 'lock' : 'unlock', locked, onToggleLock)}
       </div>
@@ -48,7 +48,7 @@ export default function LayerRow({ variant = 'row', icon = 'layers', name, selec
       aria-pressed={on}
       onClick={(e) => { e.stopPropagation(); fn() }}
       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); fn() } }}
-      className="inline-flex size-5 shrink-0 items-center justify-center rounded-full text-oq-64 hover:text-oq-96 focus-visible:outline-none focus-visible:shadow-[var(--kol-float-focus)]"
+      className="inline-flex size-5 shrink-0 items-center justify-center rounded-full text-oq-64 hover:text-oq-96 focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)]"
     >
       <IconLoader name={glyph} size={12} />
     </span>

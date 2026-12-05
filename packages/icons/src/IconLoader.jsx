@@ -241,8 +241,8 @@ const IconLoader = ({
     return null
   }
 
-  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size="var(--kol-float-ic)"` (every float
-   * Button glyph) wrote `width="var(--kol-float-ic)"` onto the <svg>, which no browser reads — the glyph drew blank in
+  /* A CSS SIZE IS NOT AN SVG ATTRIBUTE (float-everything W6, 2026-11-04): `size="var(--kol-app-ic)"` (every float
+   * Button glyph) wrote `width="var(--kol-app-ic)"` onto the <svg>, which no browser reads — the glyph drew blank in
    * a box of the right size. The span carries the CSS size; the svg fills it. A plain length still goes on the svg. */
   const sizedMarkup = applySizeToMarkup(svgMarkup, /^\d+(\.\d+)?(px)?$/.test(dimension) ? dimension : '100%')
 

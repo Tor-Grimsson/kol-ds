@@ -3,7 +3,7 @@
  *
  * TG Rot is the display and heading face, in the place Right Grotesk held (plan-2026-12-03-font-modes-tg-rot-default
  * W1; Right Grotesk's faces and old token values are in the opt-in alias file kol-typography-right-grotesk.css until
- * 2027-01-02). Special Gothic stays declared for the library's sans set. Inter is the sans. Mono loads in
+ * 2027-01-02). Special Gothic stays declared for the `special-gothic` mode. Inter is the sans. Mono loads in
  * kol-typography-mono.css.
  *
  * Files at /fonts/tg-typefaces/, /fonts/special-gothic/ and /fonts/inter/, served by the consumer.
@@ -66,7 +66,7 @@
 }
 
 /* =============================================================================
- * FONT FACE DECLARATIONS — Special Gothic (the library's sans set; the Special Gothic mode)
+ * FONT FACE DECLARATIONS — Special Gothic (the Special Gothic mode, and the sans set in it)
  *
  * One variable file, ranges read from its own fvar axes (wght 400 to 700, wdth 75 to 125). A weight outside falls to
  * the nearer end. Inter's faces are at the end of this file; mono's in kol-typography-mono.css.
@@ -122,12 +122,18 @@
    * The token names keep the cut's role; each is a TG Rot face pinned to its width (above).
    * Atomic classes follow the same convention. */
   --kol-font-family-sans:         'Inter', sans-serif; /* the default style's sans is Inter (user 2026-11-14, plan-2026-11-14-ds-pass W3.1) */
-  --kol-font-family-float:        'Inter', sans-serif; /* the float style's sans (float-everything W0.6, 2026-11-04): every `variant="float"` control and the kol-float-* roles */
+  /* retirement alias (the float fold, plan-2026-12-03-util-off-kolbox W4.1, 2026-12-04; drop after 2027-01-03): float's
+   * own Inter is the sans; a consumer still reading the old name gets the sans */
+  --kol-font-family-float:        var(--kol-font-family-sans);
   --kol-font-family-sans-neutral: 'Inter', sans-serif; /* TabsRow type="sans" (2026-10-29); Public Sans until 0.250.0 */
   --kol-font-family-sans-narrow:  'TG Rot Narrow', 'TG Rot', sans-serif;
   --kol-font-family-sans-compact: 'TG Rot Compact', 'TG Rot', sans-serif;
   --kol-font-family-sans-tight:   'TG Rot Tight', 'TG Rot', sans-serif;
-  --kol-font-family-sans-gothic:  'Special Gothic', sans-serif; /* the whole font at its default width; read by the library's sans set (kol-type-sans-gothic-classes.css) */
+  --kol-font-family-sans-set:     'TG Rot', sans-serif; /* the library's sans set (kol-type-sans-classes.css): the mode's whole font at its default width; each mode sets its own (kol-typography-modes.css, ruled 2026-12-04) */
+  /* retirement alias (plan-2026-12-05-closing-type-float-tickets W1.2, 2026-12-05; drop after 2027-01-04): the set's old
+   * name, for Special Gothic; a consumer still reading it gets the set */
+  /* @deprecated 2026-12-05 → --kol-font-family-sans-set */
+  --kol-font-family-sans-gothic:  var(--kol-font-family-sans-set);
 
   /* Type size tokens — numbered scale, 01 = largest, ascending = smaller.
    * Mobile-first; @media overrides below scale display + heading-01 up on
@@ -164,7 +170,7 @@
    * font. One-to-one with the Figma library's `type` collection (`ramp/size/*`, `ramp/line-height/*`). Display and Heading
    * fall toward and below 100% line height as they grow; Text reads (about 150%), Utility is 100% (one line, trimmed cap to
    * baseline), Label about 130%. Text, Utility and Label share one list of 12 sizes. Read by the mono classes
-   * (kol-type-mono-classes.css), the prose headings and the library's sans set (kol-type-sans-gothic-classes.css). */
+   * (kol-type-mono-classes.css), the prose headings and the library's sans set (kol-type-sans-classes.css). */
   /* Display */
   --kol-ramp-size-d1: 128px;      --kol-ramp-line-height-d1: 116px;
   --kol-ramp-size-d2: 112px;      --kol-ramp-line-height-d2: 104px;
@@ -396,7 +402,7 @@
   font-size: var(--kol-ramp-size-t4);
   font-weight: 300;
   line-height: var(--kol-ramp-line-height-t4);
-  letter-spacing: 0.02em;
+  letter-spacing: calc(0.02em + var(--kol-tracking-16, 0px));
   /* Text-role contract (kol-opacity roles): body copy sits at the body role;
    * emphasis/strong/headings climb the ladder from there. */
   color: var(--kol-fg-body);
@@ -449,7 +455,7 @@
   font-size: var(--kol-ramp-size-h1);
   font-weight: 500;
   line-height: var(--kol-ramp-line-height-h1);
-  letter-spacing: -0.01em;
+  letter-spacing: calc(-0.01em + var(--kol-tracking-56, 0px));
   color: var(--kol-surface-on-primary);
   margin: 0 0 24px;
 }
@@ -459,7 +465,7 @@
   font-size: var(--kol-ramp-size-h2);
   font-weight: 500;
   line-height: var(--kol-ramp-line-height-h2);
-  letter-spacing: -0.01em;
+  letter-spacing: calc(-0.01em + var(--kol-tracking-48, 0px));
   color: var(--kol-surface-on-primary);
   margin: 0 0 24px;
 }
@@ -469,16 +475,16 @@
   font-size: var(--kol-ramp-size-h2);
   font-weight: 500;
   line-height: var(--kol-ramp-line-height-h2);
-  letter-spacing: -0.01em;
+  letter-spacing: calc(-0.01em + var(--kol-tracking-48, 0px));
   color: var(--kol-surface-on-primary);
   margin: 0 0 24px;
 }
 
 /* From 768 the head classes take their desktop step (W7.2, 17-type-sets.md): display D4, display-md D6, title H1. */
 @media (min-width: 768px) {
-  .kol-prose-display    { font-size: var(--kol-ramp-size-d4); line-height: var(--kol-ramp-line-height-d4); }
-  .kol-prose-display-md { font-size: var(--kol-ramp-size-d6); line-height: var(--kol-ramp-line-height-d6); }
-  .kol-prose-title      { font-size: var(--kol-ramp-size-h1); line-height: var(--kol-ramp-line-height-h1); }
+  .kol-prose-display    { font-size: var(--kol-ramp-size-d4); line-height: var(--kol-ramp-line-height-d4); letter-spacing: calc(-0.01em + var(--kol-tracking-80, 0px)); }
+  .kol-prose-display-md { font-size: var(--kol-ramp-size-d6); line-height: var(--kol-ramp-line-height-d6); letter-spacing: calc(-0.01em + var(--kol-tracking-64, 0px)); }
+  .kol-prose-title      { font-size: var(--kol-ramp-size-h1); line-height: var(--kol-ramp-line-height-h1); letter-spacing: calc(-0.01em + var(--kol-tracking-56, 0px)); }
 }
 
 .kol-prose-lede {
@@ -486,7 +492,7 @@
   font-size: var(--kol-ramp-size-t1);
   font-weight: 400;
   line-height: var(--kol-ramp-line-height-t1);
-  letter-spacing: 0.02em;
+  letter-spacing: calc(0.02em + var(--kol-tracking-24, 0px));
   color: var(--kol-surface-on-primary);
   margin: 0 0 40px;
 }
@@ -499,7 +505,7 @@
   font-size: var(--kol-ramp-size-l5);
   font-weight: 500;
   line-height: var(--kol-ramp-line-height-l5);
-  letter-spacing: 0.14em;
+  letter-spacing: calc(0.14em + var(--kol-tracking-14, 0px));
   text-transform: uppercase;
   color: var(--kol-fg-body);
   margin: 0;
@@ -526,14 +532,14 @@
 .kol-prose h3 { font-family: var(--kol-font-family-sans-compact); font-weight: 400; font-size: var(--kol-ramp-size-l1); line-height: var(--kol-ramp-line-height-l1); margin: 40px 0 12px; }
 .kol-prose h4 { font-family: var(--kol-font-family-sans-compact); font-weight: 400; font-size: var(--kol-ramp-size-t2); line-height: var(--kol-ramp-line-height-t2); margin: 32px 0  8px; }
 .kol-prose h5 { font-family: var(--kol-font-family-sans-compact); font-weight: 500; font-size: var(--kol-ramp-size-t4); line-height: var(--kol-ramp-line-height-t4); margin: 24px 0  6px; }
-.kol-prose h6 { font-family: var(--kol-font-family-sans-compact); font-weight: 500; font-size: var(--kol-ramp-size-t4); line-height: var(--kol-ramp-line-height-t4); margin: 24px 0  6px; text-transform: uppercase; letter-spacing: 0.04em; }
+.kol-prose h6 { font-family: var(--kol-font-family-sans-compact); font-weight: 500; font-size: var(--kol-ramp-size-t4); line-height: var(--kol-ramp-line-height-t4); margin: 24px 0  6px; text-transform: uppercase; letter-spacing: calc(0.04em + var(--kol-tracking-16, 0px)); }
 /* h1 steps with heading-01's breakpoints (768, 1280): H2, H1, D6 (W7.2, 17-type-sets.md). */
 @media (min-width: 768px)  { .kol-prose h1 { font-size: var(--kol-ramp-size-h1); line-height: var(--kol-ramp-line-height-h1); } }
 @media (min-width: 1280px) { .kol-prose h1 { font-size: var(--kol-ramp-size-d6); line-height: var(--kol-ramp-line-height-d6); } }
 
 /* ─── Body + lists ─── */
 
-.kol-prose p     { margin: 0 0 24px; letter-spacing: 0.02em; }
+.kol-prose p     { margin: 0 0 24px; letter-spacing: calc(0.02em + var(--kol-tracking-16, 0px)); }
 .kol-prose p + p { margin-top: 0; }
 
 .kol-prose ul,
@@ -567,6 +573,7 @@
   margin: 0 0 8px;
   font-size: var(--kol-ramp-size-l1);
   line-height: var(--kol-ramp-line-height-l1);
+  letter-spacing: calc(0.02em + var(--kol-tracking-24, 0px)); /* .kol-prose p's own, at this size */
   color: var(--kol-fg-emphasis);
 }
 
@@ -577,7 +584,7 @@
   font-size: var(--kol-ramp-size-l6);
   font-weight: 500;
   line-height: var(--kol-ramp-line-height-l6);
-  letter-spacing: 0.04em;
+  letter-spacing: calc(0.04em + var(--kol-tracking-12, 0px));
   color: var(--kol-fg-meta);
 }
 

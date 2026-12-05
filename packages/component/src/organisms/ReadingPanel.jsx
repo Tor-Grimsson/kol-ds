@@ -3,12 +3,12 @@ import TabsRow from '../molecules/TabsRow.jsx'
 
 /* taxonomy-ok: organism — the reader's side sheet: header, collapse-v, chip track, body */
 
-const TRACK = 'w-full rounded-full bg-[var(--kol-float-well)] p-1 [&>button]:flex-1 [&>button]:justify-center'
+const TRACK = 'w-full rounded-full bg-[var(--kol-app-well)] p-1 [&>button]:flex-1 [&>button]:justify-center'
 
 /**
  * ReadingPanel — The reader's side sheet: Notes and Reading behind one track (float-everything W11 rows 150 · 151,
- * 2026-11-04 — kol-float--style W2.9 `Contextual reading panel`). A 320 sheet on `surface-secondary` at the sheet
- * radius (`--kol-float-menu-r`), 20 in: `Header variant="property"` — the title in `kol-float-body-lg` with the collapse-v ⌃ (12) at the
+ * 2026-11-04 — style-float--kol-ds-ui W2.9 `Contextual reading panel`). A 320 sheet on `surface-secondary` at the sheet
+ * radius (`--kol-app-menu-r`), 20 in: `Header variant="property"` — the title in `kol-app-body-lg` with the collapse-v ⌃ (12) at the
  * end, the float chip track under it (fg-16 on the well, the halves equal), then the body — `ReadingNotes` or
  * `ReadingSettings` as `children`. No hairline edge.
  *
@@ -24,10 +24,10 @@ const TABS = [{ value: 'notes', label: 'Notes' }, { value: 'reading', label: 'Re
 
 export default function ReadingPanel({ title = 'Reading panel', tabs = TABS, tab = 'notes', onTab, onCollapseV, onFold, children, width = 320, className = '' }) {
   return (
-    <aside className={`flex flex-col rounded-[var(--kol-float-menu-r)] bg-surface-secondary p-5 ${className}`.trim()} style={{ width }} aria-label={title}>
+    <aside className={`flex flex-col rounded-[var(--kol-app-menu-r)] bg-surface-secondary p-5 ${className}`.trim()} style={{ width }} aria-label={title}>
       {/* the one Header (property), its collapse-v chevron the 12 token (plan-2026-11-12-one-header W1.1 leftover); the title
         * keeps its body-lg face as the title slot */}
-      <Header variant="property" title={<span className="kol-float-body-lg text-fg-emphasis truncate">{title}</span>} onCollapseV={onCollapseV ?? onFold} className="h-7 [&>span:last-child]:-mr-1.5" />
+      <Header variant="property" title={<span className="kol-app-body-lg text-fg-emphasis truncate">{title}</span>} onCollapseV={onCollapseV ?? onFold} className="h-7 [&>span:last-child]:-mr-1.5" />
       <TabsRow size="xs" overflow="wrap" tabs={tabs} value={tab} onChange={onTab} ariaLabel={title} className={`mt-4 ${TRACK}`} />
       <div className="mt-6">{children}</div>
     </aside>

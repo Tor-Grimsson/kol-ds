@@ -4,13 +4,13 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 /* taxonomy-ok: organism — kol-component's RailFloat holding LayerRow, LabeledControlSection and kol-component fields (Input · Dropdown · Slider · ToggleSwitch · TabsRow) */
 
 /**
- * PropertyRail — The float inspector (float-everything W5 rows 65 · 66, 2026-11-04): a 264 sheet (`--kol-float-menu-r`,
- * 16 in, 18 between) holding its header (Header variant="property": the title in `kol-float-panel` and the collapse-h ⇥), chip tabs (TabsRow float),
+ * PropertyRail — The float inspector (float-everything W5 rows 65 · 66, 2026-11-04): a 264 sheet (`--kol-app-menu-r`,
+ * 16 in, 18 between) holding its header (Header variant="property": the title in `kol-app-panel` and the collapse-h ⇥), chip tabs (TabsRow float),
  * the selected object's line (kol-component's `LayerRow variant="head"`: glyph, name and eye, W8.1) and sections — each a
- * float `LabeledControlSection` (W10.1: the `kol-float-label` head with an optional + or meta over its rows) of rows that
+ * float `LabeledControlSection` (W10.1: the `kol-app-label` head with an optional + or meta over its rows) of rows that
  * kol-component draws: `fields` two-up Inputs float, `select` a Dropdown, `slider` a Slider float with its
  * readout, `switch` a ToggleSwitch float, or `render`. Every labelled row is `LabeledControl`. Nothing is forked: the sheet is the only new chrome. The
- * exploration's `Floating properties inspector` (kol-float--style 9:9273); the section hairlines stay out (no-borders law).
+ * exploration's `Floating properties inspector` (style-float--kol-ds-ui 9:9273); the section hairlines stay out (no-borders law).
  * Since 0.123.0 the sheet, header, collapse-v and its pill are kol-component's `RailFloat` (plan-2026-11-12-float-system
  * W4.1) — the one shell NavRail float and ReadingContents draw on too; the body scrolls under the header.
  *
@@ -32,11 +32,11 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
  *                               `{ type: 'switch', id?, label, icon?, on, onChange }` (ToggleSwitch float) ·
  *                               `{ id?, render }` — anything else
  *                               `{ type: 'labeled', id?, label, render }` — the tool Rail's row (generator Rails, plan-2026-11-05-float-editor
- *                               W7.6): LabeledControl float `horizontal` — the label in the `--kol-float-label-w` column, the control in the rest ·
+ *                               W7.6): LabeledControl float `horizontal` — the label in the `--kol-app-label-w` column, the control in the rest ·
  *                               `{ type: 'subhead', id?, label, meta? }` — a group's caps head inside a section (LIGHTS / POINT EDITOR): it and the rows
  *                               under it are a float LabeledControlSection of their own ·
  *                               a section may also be `collapsible` (`open` · `onToggle(open)`): LabeledControlSection's own
- *                               collapsible head — the title in `kol-float-panel`, `meta`, the 12 chevron at the right end; its
+ *                               collapsible head — the title in `kol-app-panel`, `meta`, the 12 chevron at the right end; its
  *                               rows shown while open. No section pads itself: the space between sections is the body's gap
  * @param {'regular'|'compact'} density  `compact` — the tool Rail's rhythm (his generator frames 32:16215): 8 between rows
  *                               and between sections (the body's gap, W10.1); `regular` (default) the inspector's 18
@@ -84,17 +84,17 @@ function PropertyRailWindow({ title, kind, onCollapseH, onCollapse, onExpand, de
       )}
       {sections.map((s, i) => {
         const add = s.onAdd && <Button tone="ghost" size="sm" iconOnly="plus" aria-label={`Add to ${s.label}`} onClick={s.onAdd} />
-        const meta = s.meta && <span className="kol-float-timecode text-emphasis">{s.meta}</span>
+        const meta = s.meta && <span className="kol-app-timecode text-emphasis">{s.meta}</span>
         /* a collapsible section is LabeledControlSection's own `collapsible`: the title, the meta, the 12 chevron at the head's
          * right end (W10.1). No section pads itself: the space between sections is the body's gap */
-        const label = s.collapsible ? <span className="kol-float-panel text-emphasis min-w-0">{s.label}</span> : s.label
-        const end = s.collapsible ? (s.meta && <span className="kol-float-timecode text-oq-64">{s.meta}</span>) : (add || meta) && <>{add}{meta}</>
+        const label = s.collapsible ? <span className="kol-app-panel text-emphasis min-w-0">{s.label}</span> : s.label
+        const end = s.collapsible ? (s.meta && <span className="kol-app-timecode text-oq-64">{s.meta}</span>) : (add || meta) && <>{add}{meta}</>
         return (
           <LabeledControlSection key={s.id ?? s.label ?? i} data-section={s.id ?? s.label} label={label} end={end}
             collapsible={!!s.collapsible} open={s.collapsible ? !!s.open : undefined} onToggle={s.onToggle}
             gap={compact ? 2 : 'module'} rowGap={compact ? 2 : 'module'}>
             {groups(s.rows ?? []).map((g, j) => (g.head
-              ? <LabeledControlSection key={g.head.id ?? `g${j}`} label={g.head.label} end={g.head.meta && <span className="kol-float-label text-fg-emphasis">{g.head.meta}</span>}
+              ? <LabeledControlSection key={g.head.id ?? `g${j}`} label={g.head.label} end={g.head.meta && <span className="kol-app-label text-fg-emphasis">{g.head.meta}</span>}
                   gap={compact ? 2 : 'module'} rowGap={compact ? 2 : 'module'}>
                   {g.rows.map((r, k) => <Row key={r.id ?? k} row={r} />)}
                 </LabeledControlSection>

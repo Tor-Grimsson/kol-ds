@@ -6,7 +6,7 @@ import { Avatar, Button } from '@kolkrabbi/kol-component'
  * GlobalActions — The app's top-right actions (float-everything W5 row 72, 2026-11-04): undo · redo as float glyphs at
  * full ink (oq-96 — his frame 19:6069, plan-2026-11-05-float-editor W1.3; were the ghost's oq-48), the primary action as the inverted float capsule (Export), and the account as a round grey slot — the
  * avatar when there is one, the user glyph when not. No box: it sits on the canvas, 12 between. The exploration's
- * `Global actions` (kol-float--style 9:8988).
+ * `Global actions` (style-float--kol-ds-ui 9:8988).
  *
  * @param {Function} onUndo · {Function} onRedo   the history pair; unset, the glyph is left out
  * @param {string}   actionLabel  the primary action's label (default "Export")

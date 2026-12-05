@@ -3,7 +3,7 @@ title: Control chrome
 type: reference
 status: active
 created: 2026-08-01
-updated: 2026-11-04
+updated: 2026-12-05
 verified: 2026-07-08
 description: The button law every interactive control references
 aliases:
@@ -109,6 +109,8 @@ Two values, nothing between — `sm` (the system radius token, default, carries 
 
 A round control is its own chrome idiom (edge-straddling controls, avatars, status dots) rather than a radius tweak, and it is the only sanctioned exception to the hard radius invariant. `.kol-icon-frame-radius-full` and `.kol-btn-radius-full` are **one CSS rule with two selectors** — no `--kol-*` token holds a full round today (checked, zero hits), and a token for a single value used by one rule would add a name without adding a source of truth.
 
+**A pill spaces its children** (kol-theme 0.253.0, KolboxDefaultsFxrStillSets, 2026-12-05): a `radius="full"` Button that is not icon-only puts `--kol-btn-gap` (unset 8) between its own children, so a node before the label (an `IconFrame` tile, which `iconLeft` cannot carry) sits 8 from it in every theme, as an `iconLeft` glyph does. A square Button's children stay as written, unspaced.
+
 ## State model
 
 Interactive fills mix ink into the surface via the **opaque (`oq-*`) tier**, never a translucent `fg-*` wash. A translucent fill over an image or panel reads as the control vanishing — the original bug. Decoration that always sits on a panel (dividers, table washes) still uses `fg-*`; anything that can sit over media uses `oq`. See [[../01-foundations/01-tokens|tokens]] → opaque neutrals.
@@ -124,7 +126,7 @@ Interactive fills mix ink into the surface via the **opaque (`oq-*`) tier**, nev
 | grey *(2026-07-15)* | `oq-12` fill | `oq-16` | `oq-24` |
 | **pressed** (toggle-on) | solid inverted ink (`surface-on-primary` / `surface-primary`) | — | — |
 
-Plus: a `:focus-visible` ring everywhere (2px `--kol-focus-ring`, offset 2); `:disabled` stays `opacity: .5`; the `@media (hover: hover)` touch guards keep hover off touch. The Button `selected` prop is an alias of `pressed`.
+Plus: a `:focus-visible` ring everywhere (2px `--kol-focus-ring`, offset 2), kolbox included: no ring after a mouse press, the part's own ring when the keyboard reaches it (kolbox's is 1px in the accent; ruled 2026-12-05, plan-2026-12-05-closing W4.2, replacing the 2026-12-04 rule that drew none at all; a field's own focus line stays, after a click too, as you type into it); `:disabled` stays `opacity: .5`; the `@media (hover: hover)` touch guards keep hover off touch. The Button `selected` prop is an alias of `pressed`. Under kolbox a labelled `MenuTrigger` draws no pressed border (`--kol-btn-pressed-border-w: 0px`), so its mark, name and chevron hold still when its menu opens (2026-12-05).
 
 ## Conformance
 
@@ -315,7 +317,7 @@ Three deliberately distinct dropdown-ish triggers — do not merge, pick by cont
 | `secondary` | **`surface-primary`** — the page's own color | `surface-on-primary` | `oq-08` · `oq-16` |
 | `primary` | `surface-secondary` | `surface-on-primary` | `oq-08` · `oq-16` |
 | `grey` | `oq-12` | `surface-on-primary` | `oq-16` · `oq-24` |
-| `inverted` | `surface-on-primary` — the text color as fill | `surface-primary` (weight 500 on a Button) | `oq-inverse-40` · `oq-inverse-48`; on `variant="float"` the same fill at `--kol-float-hover-opacity`, pressed at `--kol-float-press-scale` |
+| `inverted` | `surface-on-primary` — the text color as fill | `surface-primary` (weight 500 on a Button) | `oq-inverse-40` · `oq-inverse-48`; on `variant="float"` the same fill at `--kol-app-hover-opacity`, pressed at `--kol-app-press-scale` |
 | `outline` | transparent, + 1px `oq-08` | `surface-on-primary` | `oq-02` (border to 25 % ink) · `oq-08` |
 | `ghost` | transparent | `oq-48` | `oq-04` · `oq-08` |
 

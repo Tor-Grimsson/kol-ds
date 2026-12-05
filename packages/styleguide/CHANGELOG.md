@@ -1,5 +1,13 @@
 # @kolkrabbi/kol-styleguide
 
+## 0.32.0 — 2026-12-05
+
+Pairs with kol-theme 0.252.0. Peer `@kolkrabbi/kol-theme` >=0.252.0 (ThemeTile reads `--kol-app-focus`).
+
+- **The Specimen kit is ten components** (18 files became 10). `SpecimenRamp`, `SpecimenRampSection` and `SpecimenRampRow` draw the weights too, with `weights`; `SpecimenSample` takes `meta`; `SpecimenFooterGroup` takes `notes`; `SpecimenFontSheet` draws a font's faces with `faces` and `showFaces`. The eight old names are aliases on the retirement ledger, their files removed: `SpecimenWeights`, `SpecimenWeightsSection` and `SpecimenWeightsRow` (the ramp with `weights`), `SpecimenLive` (`SpecimenRamp rows`), `SpecimenSpec` (`SpecimenSample meta`), `SpecimenSampleGroup` (a `flex flex-col` column of samples), `SpecimenNote` (`SpecimenFooterGroup notes`), `SpecimenFontFace` (`SpecimenFontSheet faces showFaces`).
+- **BREAKING (look), `SpecimenLive`** draws its specs as one ramp row of type classes, and no longer prints the typeface, width and weight lines: `sansWeightNames`, `monoWeightNames`, `typefaceNames` and `sampleClassName` are not read. `readMeta` still takes them, now from `SpecimenRampRow.jsx`.
+- **ThemeTile** reads `--kol-app-focus` and the sans where it read the float names. Nothing renders differently.
+
 ## 0.31.0 — 2026-12-03
 
 Pairs with kol-theme 0.251.0. Peer `@kolkrabbi/kol-theme` >=0.251.0 (the `TG Rot` face BlockType draws).

@@ -347,6 +347,7 @@
 .kol-btn-icon:not(:disabled):hover::before { background-color: var(--kol-btn-layer-hover-bg, transparent); }
 .kol-btn-icon.kol-btn-pressed::before { background-color: var(--kol-btn-layer-pressed-bg, transparent); }
 /* the glyph's line: a theme may draw every stroke at one width (kolbox 1px, unscaled); unset, the icon's own */
+.kol-btn-svg { flex-shrink: 0; }
 .kol-btn-svg [stroke-width] { stroke-width: var(--kol-btn-icon-stroke, revert-layer); vector-effect: var(--kol-btn-icon-vector, revert-layer); }
 /* a chevron's box, its drawing in it and its line (kolbox: a 12 box, the 6 by 3 glyph drawn at 8, 3.75 in its 24 grid);
    unset, a chevron is any other glyph */
@@ -711,7 +712,7 @@
   --kol-check-mark: var(--kol-accent-on-primary); --kol-check-mark-w: 12px; --kol-check-mark-h: 9px; --kol-check-mark-stroke: 1px;
   --kol-check-bare-gap: 0px; --kol-check-hit: var(--kol-ctl);
   /* the old kolbox button's ring: 1px in the accent round its 24 hit box, so 4 off the 16 box */
-  --kol-check-focus-w: 1px; --kol-check-focus-color: var(--kol-accent-primary); --kol-check-focus-offset: 4px;
+  --kol-check-focus-w: 1px; --kol-check-focus-color: var(--kol-accent-primary); --kol-check-focus-offset: 4px; /* by keyboard only (`:focus-visible`), ruled 2026-12-05 */
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -1375,6 +1376,9 @@ a.kol-icon-frame {
  * token ever lands beside --kol-radius-4, this one selector reads it. */
 .kol-icon-frame-radius-full,
 .kol-btn-radius-full { border-radius: 9999px; }
+/* a pill spaces its own children (KolboxDefaultsFxrStillSets, 2026-12-05): a node before the label (an IconFrame tile,
+   which `iconLeft` cannot carry) sits `--kol-btn-gap` (8) from it, as an iconLeft glyph does; a square Button unchanged */
+.kol-btn.kol-btn-radius-full:not(.kol-btn-icon) { gap: var(--kol-btn-gap, 8px); }
 
 /* pinned squares — the box never moves with glyph size (user law 2026-07-28),
  * on the size's HEIGHT so a frame lines up with the Button, Input and Dropdown
@@ -1678,10 +1682,10 @@ a.kol-icon-frame {
  * The composed float components (AppFloatNav, AccountForm's box, the signed-out Home's menu) pass it to their children.
  * ═══════════════════════════════════════════════════════════════ */
 .kol-btn.kol-btn-float {
-  height: var(--kol-float-h-md);
-  padding: 0 var(--kol-float-px-md);
-  font-family: var(--kol-font-family-float);
-  font-size: var(--kol-float-t-md);
+  height: var(--kol-app-h-md);
+  padding: 0 var(--kol-app-px-md);
+  font-family: var(--kol-font-family-sans);
+  font-size: var(--kol-app-t-md);
   font-weight: 500;
   line-height: 1;
   gap: 8px;
@@ -1689,11 +1693,11 @@ a.kol-icon-frame {
 }
 /* FLOAT STATES (float-everything W0.2 · W0.7, 2026-11-04): the ground follows the tone as before; focus is a 2px ring of
  * the ink, disabled is 40%. One ladder for every float control. */
-.kol-btn.kol-btn-float:focus-visible{ outline: none; box-shadow: var(--kol-float-focus); }
+.kol-btn.kol-btn-float:focus-visible{ outline: none; box-shadow: var(--kol-app-focus); }
 /* the search modal's field is always the focus — CommandOverlay's card draws it ringless (his float-more 30:914) */
 /* THE INVERTED FLOAT LADDER (FloatActionStatesAndMotion, kol-website 2026-11-04 — user: *"so default is dark - hover is grey -
  * active is grey and modal is white? that makes no sense?"*). rest the solid ink · hover the SAME fill at
- * `--kol-float-hover-opacity` · pressed the same fill at `--kol-float-press-scale` · open (pressed) the same fill. The
+ * `--kol-app-hover-opacity` · pressed the same fill at `--kol-app-press-scale` · open (pressed) the same fill. The
  * inverted tone's grey rungs (the inverse 40 and 48 greys, control-chrome's "label stays light, no ink swap") stay the square
  * Button's; on a float the label still never swaps — only the fill stops greying. `.kol-float-action` is FloatActionMenu's
  * round trigger, which keeps its 40 circle and, as `variant="float"` (`is-float`), adds the float shadow. */
@@ -1710,18 +1714,18 @@ a.kol-icon-frame {
 }
 @media (hover: hover) {
   .kol-btn.kol-btn-float.kol-tone-inverted:not(:disabled):hover,
-  .kol-btn.kol-float-action:not(:disabled):hover { opacity: var(--kol-float-hover-opacity); }
+  .kol-btn.kol-float-action:not(:disabled):hover { opacity: var(--kol-app-hover-opacity); }
 }
 .kol-btn.kol-btn-float.kol-tone-inverted:not(:disabled):active,
-.kol-btn.kol-float-action:not(:disabled):active { scale: var(--kol-float-press-scale); }
+.kol-btn.kol-float-action:not(:disabled):active { scale: var(--kol-app-press-scale); }
 .kol-btn.kol-btn-float:disabled,
 .kol-btn.kol-btn-float[aria-disabled="true"]{ opacity: 0.4; }
-.kol-btn.kol-btn-float.kol-btn-sm { height: var(--kol-float-h-sm); padding: 0 var(--kol-float-px-sm); font-size: var(--kol-float-t-sm); }
-.kol-btn.kol-btn-float.kol-btn-lg { height: var(--kol-float-h-lg); padding: 0 var(--kol-float-px-lg); font-size: var(--kol-float-t-lg); }
-.kol-btn.kol-btn-float.kol-btn-icon { width: var(--kol-float-h-md); padding: 0; }
-.kol-btn.kol-btn-float.kol-btn-icon.kol-btn-sm { width: var(--kol-float-h-sm); }
-.kol-btn.kol-btn-float.kol-btn-icon.kol-btn-lg { width: var(--kol-float-h-lg); }
-.kol-btn.kol-btn-float svg { width: var(--kol-float-ic); height: var(--kol-float-ic); }
+.kol-btn.kol-btn-float.kol-btn-sm { height: var(--kol-app-h-sm); padding: 0 var(--kol-app-px-sm); font-size: var(--kol-app-t-sm); }
+.kol-btn.kol-btn-float.kol-btn-lg { height: var(--kol-app-h-lg); padding: 0 var(--kol-app-px-lg); font-size: var(--kol-app-t-lg); }
+.kol-btn.kol-btn-float.kol-btn-icon { width: var(--kol-app-h-md); padding: 0; }
+.kol-btn.kol-btn-float.kol-btn-icon.kol-btn-sm { width: var(--kol-app-h-sm); }
+.kol-btn.kol-btn-float.kol-btn-icon.kol-btn-lg { width: var(--kol-app-h-lg); }
+.kol-btn.kol-btn-float svg { width: var(--kol-app-ic); height: var(--kol-app-ic); }
 
 /* the field: a capsule on the float's well, 16 in; KOL fields keep no focus change */
 
@@ -1731,7 +1735,7 @@ a.kol-icon-frame {
 
 /* the float TabsRow: pills 4 apart, the selected one oq-16 */ /* fg-16, not oq-16: selection on a float is translucent so glass shows through (W0.3, 2026-11-04) */
 
-/* ─── FLOAT CONTROLS (float-everything W2 · W3, 2026-11-04 — the gap map's rows 6–45, kol-float--style). The roles are
+/* ─── FLOAT CONTROLS (float-everything W2 · W3, 2026-11-04 — the gap map's rows 6–45, style-float--kol-ds-ui). The roles are
  * tones (W0.5): primary `inverted` · secondary `secondary` · quiet `ghost` · destructive `danger`; hover and pressed are
  * each tone's own rungs, so no state is restated here. Everything below is a shape the exploration has and KOL's
  * default look did not: the cap inside a button, the switch, the checkbox, the slider, the note field, a segment's count. ─── */
@@ -2047,6 +2051,15 @@ a.kol-icon-frame {
   /* ButtonGrip: the grip muted in oq-64 */
   --kol-button-grip-ink: var(--kol-oq-64);
 }
+/* a pill (`radius="full"`) 16 in at each side, the glyph 16 in and the label 8 after it, as Figma's create buttons
+   (ButtonKolboxTriggerPillFocus, kol-fxr 2026-12-04) */
+[data-theme-variant="kolbox"] .kol-btn.kol-btn-radius-full:not(.kol-btn-icon) { --kol-btn-px: 16px; }
+/* Focus in kolbox, as in every theme (ruled 2026-12-05, plan-2026-12-05-closing W4.2): no ring after a mouse press, the
+   part's own ring when the keyboard reaches it. Every ring is drawn on `:focus-visible`, so no kolbox rule is needed;
+   the blanket that turned them all off (ButtonKolboxTriggerPillFocus, 2026-12-04) is in _local/retired/133-kolbox-focus-blanket/.
+   One case the browser calls keyboard and he does not: a menu closed with Escape hands the focus back to its trigger
+   (Menu marks it `data-focus-returned` until the focus leaves). No ring there; Tab to it and it rings. */
+[data-theme-variant="kolbox"] [data-focus-returned]:focus-visible { outline: none; }
 
 /* Input: one field, its look the theme's (plan-2026-11-29-one-set-fold W2; kolbox's own `.kol-input--kolbox` and
    folio's `.kol-input--folio` rules they replace are in _tmp/2026-11-29-one-set-fold/). Neutral names, read here with the
@@ -2083,11 +2096,17 @@ a.kol-icon-frame {
 .kol-input .kol-input-lead { width: var(--kol-input-lead-w, auto); padding-right: calc(4px * var(--kol-input-slot-scale, 1)); }
 .kol-input .kol-input-suffix { padding-left: calc(4px * var(--kol-input-slot-scale, 1)); }
 
+/* Input `stepper` (InputKolboxInterAndStepArrows, kol-fxr 2026-12-04): the up and down arrows at the right end, each
+   16 by 10, a 10 chevron on the field's glyph line in its glyph ink (kolbox oq-64), the ink on hover */
+.kol-input .kol-input-step-btn { display: flex; align-items: center; justify-content: center; width: 16px; height: 10px; color: var(--kol-input-icon-color, var(--kol-fg-meta)); cursor: default; }
+.kol-input .kol-input-step-btn:not(:disabled):hover { color: var(--kol-surface-on-primary); }
+.kol-input .kol-input-step-btn [stroke-width] { stroke-width: var(--kol-input-icon-stroke, revert-layer); vector-effect: var(--kol-input-icon-vector, revert-layer); }
+
 /* kolbox: sm (and xs) the 24 field (`--kol-ctl`), 8 in, 4 between, the value JetBrains Mono 12 / 16, the one
    edge inside the box focused; md the rail's search, 32, 8 in, 8 between (10 after a glyph), the value the UI
    text 11 / 16 in the sans; lg the search modal's field, 44, 12 in and between, the value 16 / 22 / 500, no ring. All
    radius 4, the field fill, no border, a block-level box; the slots spaced by the gap alone, the lead 16 wide, the lead
-   and suffix mono 12 / 16 in oq-64, the glyph oq-64 on a 1px unscaled line (16 / 18 / 20), the placeholder oq-64, 40 %
+   and suffix the value's Inter 11 / 16 in oq-64, the glyph oq-64 on a 1px unscaled line (16 / 18 / 20), the placeholder oq-64, 40 %
    disabled. `text` sets a field for words in the sans 11 / 16. */
 [data-theme-variant="kolbox"] {
   --kol-input-display: flex;
@@ -2100,9 +2119,11 @@ a.kol-icon-frame {
   --kol-input-focus-color: var(--kol-ui-line);
   --kol-input-slot-scale: 0;
   --kol-input-lead-w: 16px;
-  --kol-input-affix-font: var(--kol-font-family-mono);
-  --kol-input-affix-size: 12px;
-  --kol-input-affix-lh: 16px;
+  /* the lead and suffix the value role's face, Inter 11 / 16, so label and value are one face (KolboxDefaultsFxrStillSets,
+     2026-12-05; was JetBrains Mono 12 / 16) */
+  --kol-input-affix-font: var(--kol-ui-value-font);
+  --kol-input-affix-size: var(--kol-ui-value-text);
+  --kol-input-affix-lh: var(--kol-ui-value-text-lh);
   --kol-input-affix-color: var(--kol-oq-64);
   --kol-input-icon-color: var(--kol-oq-64);
   --kol-input-icon-opacity: 1;
@@ -2111,7 +2132,8 @@ a.kol-icon-frame {
 }
 [data-theme-variant="kolbox"] .kol-input:is(.kol-control-xs, .kol-control-sm) {
   --kol-input-h: var(--kol-ctl); --kol-input-px: 8px; --kol-input-gap: 4px; --kol-input-focus-w: 1px; --kol-input-icon: 16px;
-  --kol-input-font: var(--kol-font-family-mono); --kol-input-size: 12px; --kol-input-lh: 16px;
+  /* the value is the ui set's `value` role, kolbox's Inter 11 / 16 at 450 (kol-type-ui-classes.css; was mono 12 / 16) */
+  --kol-input-font: var(--kol-ui-value-font); --kol-input-size: var(--kol-ui-value-text); --kol-input-lh: var(--kol-ui-value-text-lh); --kol-input-weight: var(--kol-ui-value-weight);
 }
 [data-theme-variant="kolbox"] .kol-input.kol-control-md {
   --kol-input-h: 32px; --kol-input-px: 8px; --kol-input-gap: 8px; --kol-input-focus-w: 1px; --kol-input-icon: 18px;
@@ -2139,7 +2161,7 @@ a.kol-icon-frame {
    bright edge. Where a floating part draws a border, the line is the rails' quiet one, oq-24
    (_tmp/2026-11-18-kolbox-system/w28-surface.md). */
 .kol-overlay-surface, /* alias */ .kol-kolbox-surface {
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.5), 0 3px 8px var(--kol-float-well), inset 0 0 0.5px rgb(255 255 255 / 0.3), inset 0 0.5px 0 rgb(255 255 255 / 0.08);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.5), 0 3px 8px var(--kol-app-well), inset 0 0 0.5px rgb(255 255 255 / 0.3), inset 0 0.5px 0 rgb(255 255 255 / 0.08);
   border-color: var(--kol-ui-line);
 }
 

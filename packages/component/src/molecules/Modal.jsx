@@ -477,7 +477,7 @@ function ModalDialogSettings({ open, onClose, title, width, blocking = true, con
                   return (
                     <button key={s.key} type="button" role="tab" aria-selected={lit} data-section={s.key} tabIndex={lit ? 0 : -1}
                       onClick={() => onSection?.(s.key)}
-                      className={`relative h-[45px] shrink-0 flex flex-col items-start justify-center gap-[5px] px-3 rounded-md text-left focus-visible:outline-none focus-visible:shadow-[var(--kol-float-focus)] ${lit ? 'bg-fg-12' : 'hover:bg-fg-04'}`}>
+                      className={`relative h-[45px] shrink-0 flex flex-col items-start justify-center gap-[5px] px-3 rounded-md text-left focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)] ${lit ? 'bg-fg-12' : 'hover:bg-fg-04'}`}>
                       {lit && <span aria-hidden="true" className="absolute left-0 top-[13px] h-[18px] w-0.5 rounded-[1px] bg-fg-96" />}
                       <span className={`text-[11px] leading-[13px] text-fg-96 ${lit ? 'font-medium' : ''}`}>{s.label}</span>
                       {s.state != null && <span className="text-[10px] leading-[12px] text-oq-64">{s.state}</span>}

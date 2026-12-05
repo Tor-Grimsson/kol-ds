@@ -73,7 +73,7 @@ Also exported: `formatCount` · `formatDuration` · `formatRange` · `formatBuck
 
 ### The float cards (0.10.0 — the float style, W7)
 
-The float look on the card set and the card kinds the exploration added (float-everything W7 rows 95–114, 2026-11-04; the gap map in kol-float--style). One recipe, worn inline from kol-theme ≥ 0.211.0: a 20 sheet (`--kol-float-menu-r`) on the secondary surface, no rim, Inter through the `kol-float-*` roles with JetBrains Mono for numbers, a sunken pill or field in `--kol-float-well`, selection at fg-16, hover fg-08, the 2px `--kol-float-focus` ring. Rows a group card holds are `TaskCard size="sm"`; the live dot in `LiveCard` is drawn inline until W2's `LiveDot` lands.
+The float look on the card set and the card kinds the exploration added (float-everything W7 rows 95–114, 2026-11-04; the gap map in style-float--kol-ds-ui). One recipe, worn inline from kol-theme ≥ 0.211.0: a 20 sheet (`--kol-app-menu-r`) on the secondary surface, no rim, Inter through the `kol-float-*` roles with JetBrains Mono for numbers, a sunken pill or field in `--kol-app-well`, selection at fg-16, hover fg-08, the 2px `--kol-app-focus` ring. Rows a group card holds are `TaskCard size="sm"`; the live dot in `LiveCard` is drawn inline until W2's `LiveDot` lands.
 
 | Component | Main props | What it is |
 |-----------|-----------|-----------|

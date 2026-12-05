@@ -6,13 +6,13 @@ import LabeledControl from './LabeledControl.jsx'
 
 /* taxonomy-ok: molecule — float Dropdowns, QuantityInput, TabsRow and Button, each in a float LabeledControl */
 
-const TRACK = 'w-full rounded-full bg-[var(--kol-float-well)] p-1 [&>button]:flex-1 [&>button]:justify-center'
+const TRACK = 'w-full rounded-full bg-[var(--kol-app-well)] p-1 [&>button]:flex-1 [&>button]:justify-center'
 
 /**
  * ReadingSettings — How the text is set: the Reading side of `ReadingPanel` (float-everything W11 row 151, 2026-11-04 —
- * kol-float--style W2.9 `Contextual reading panel · Reading`). Each setting is a `LabeledControl` (the
+ * style-float--kol-ds-ui W2.9 `Contextual reading panel · Reading`). Each setting is a `LabeledControl` (the
  * float label, as written, 8 over the control — plan-2026-11-12-float-rails-figma W12.1; it drew its own uppercase
- * `kol-float-ruler` label until then), 24 between: the theme pick (`themes` — a row of kol-styleguide `ThemeTile`s; kol-component cannot import
+ * `kol-app-ruler` label until then), 24 between: the theme pick (`themes` — a row of kol-styleguide `ThemeTile`s; kol-component cannot import
  * it), the face as a float Dropdown, the size as the float QuantityInput (`22 px`), leading and width as float
  * Dropdowns, the page flow as the float chip track (Scroll · Pages, fg-16 on the well), and `Reset defaults` as the
  * secondary float capsule. Every control is a shipped float part, worn whole.

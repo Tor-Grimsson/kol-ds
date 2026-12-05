@@ -6,11 +6,11 @@ import { MenuFloatRows, MenuFloat } from '@kolkrabbi/kol-component'
 
 /**
  * RailTrigger — The rail's hidden state (float-everything W9 row 129, 2026-11-04): no rail space is reserved — one 44
- * float button at the page's corner, the breadcrumb beside it (`kol-float-hint`, oq-64), and a press opens the whole
+ * float button at the page's corner, the breadcrumb beside it (`kol-app-hint`, oq-64), and a press opens the whole
  * nav as a float card over the page (the title with its ×, then the rail's rows as the float menu — a row with `sub`
  * opens its level in place). Escape and an outside press close it; a pick routes and closes. `AppShell railTrigger`
  * draws it while the rail is hidden. The exploration's `Hidden navigation · Closed` + `Temporary navigation overlay`
- * (kol-float--style 9:15047 · 9:15071).
+ * (style-float--kol-ds-ui 9:15047 · 9:15071).
  *
  * @param {Array}    items        `[{ path, label, icon?, sub? }]` — the nav, in rail order
  * @param {string}   currentPath  the current route, lit in the card
@@ -34,7 +34,7 @@ export default function RailTrigger({ items = [], currentPath = '/', onNavigate,
       <span ref={popover.refs.setReference} {...popover.getReferenceProps()} className="inline-flex">
         <Button size="lg" iconOnly="hamburger" aria-label="Open navigation" aria-haspopup="menu" aria-expanded={open} className={floatSurfaceClass(surface)} />
       </span>
-      {breadcrumb && <span className="kol-float-hint text-oq-64">{Array.isArray(breadcrumb) ? breadcrumb.join('  /  ') : breadcrumb}</span>}
+      {breadcrumb && <span className="kol-app-hint text-oq-64">{Array.isArray(breadcrumb) ? breadcrumb.join('  /  ') : breadcrumb}</span>}
       <PopoverPanel popover={popover} panel={false} focus={false} motion={motion} className={`${card} w-[280px]`} style={{ maxWidth: 'calc(100vw - 24px)' }}>
         <MenuFloat cardClass={card} onLeaf={pick} title={title}
           titleActions={<Button tone="ghost" size="sm" iconOnly="x" aria-label="Close" onClick={() => setOpen(false)} />}>

@@ -54,7 +54,7 @@
  *            lands on the wrapper.
  */
 /* the settings window's label (Dialog variant="settings"): Inter 10 on a 12 line at oq-64 */
-const SETTINGS_LABEL = 'text-[10px] leading-[12px] text-oq-64 font-(family-name:--kol-font-family-float)'
+const SETTINGS_LABEL = 'text-[10px] leading-[12px] text-oq-64 font-(family-name:--kol-font-family-sans)'
 const DISPLAY = /(^|\s)(hidden|block|inline-block|flex|inline-flex|grid|inline-grid|contents)(?=\s|$)/
 
 export default function LabeledControl({

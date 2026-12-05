@@ -23,7 +23,7 @@ export const SPECIAL_GOTHIC = {
   /* the font sheet lists them heaviest first, as the Figma sheet does */
   weights: W([['Bold', 700], ['Semi Bold', 600], ['Medium', 500], ['Regular', 400]]),
   /* set by kol-theme's classes, not inline: the family token, and the library's sans set one class per step */
-  className: 'font-[family-name:var(--kol-font-family-sans-gothic)]',
+  className: 'font-[family-name:var(--kol-font-family-sans-set)]',
   stepClass: 'kol-sans-',
 }
 

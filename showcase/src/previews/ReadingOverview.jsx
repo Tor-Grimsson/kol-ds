@@ -6,9 +6,9 @@ export const stage = 'full'
 function Cover() {
   return (
     <div className="flex h-full w-full flex-col justify-between bg-[#a9c3d9] p-6 text-[#354e66]">
-      <span className="font-[family-name:var(--kol-font-family-float)] text-[10px] font-semibold uppercase">The Folio Editions</span>
-      <span className="font-[family-name:var(--kol-font-family-float)] text-[38px] font-bold leading-none">The<br />Waves</span>
-      <span className="font-[family-name:var(--kol-font-family-float)] text-[10px] font-semibold uppercase">Virginia Woolf</span>
+      <span className="font-[family-name:var(--kol-font-family-sans)] text-[10px] font-semibold uppercase">The Folio Editions</span>
+      <span className="font-[family-name:var(--kol-font-family-sans)] text-[38px] font-bold leading-none">The<br />Waves</span>
+      <span className="font-[family-name:var(--kol-font-family-sans)] text-[10px] font-semibold uppercase">Virginia Woolf</span>
     </div>
   )
 }

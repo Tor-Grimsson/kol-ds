@@ -19,7 +19,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
  * @param {Array}  end          the same, at the bar's far end (Help)
  * @param {'bar'|'capsule'|'rail'} variant  `capsule` (plan-2026-11-05-float-editor W2b; his phone frame 06, 19:9544 — the Section 4
  *                                menu capsule 19:10617): the menus on a float sheet (the secondary surface, the window round,
- *                                20 in), each trigger the float label role in caps at fg-48 with the spec chevron (`--kol-float-chev-sm`), 12 apart,
+ *                                20 in), each trigger the float label role in caps at fg-48 with the spec chevron (`--kol-app-chev-sm`), 12 apart,
  *                                lit fg-96 while open. The same menus, lists and keys as the bar.
  *                                `rail`: the top rail's bar, `menus` and `children` only (see `MenuBarRail`).
  *                                `kolbox` and `folio` are accepted and draw `rail` (on the retirement ledger).
@@ -32,7 +32,7 @@ const ROW = 'kol-menubar-row w-full shrink-0 flex items-center gap-2 h-6 px-2 ro
 /* the list: the secondary surface, a 2% rim, 4 in, the large shadow; the key cap on the rim's fill, its ink oq-80 */
 const LIST = 'kol-menubar-list flex flex-col bg-[var(--kol-surface-secondary)] border border-[var(--kol-fg-02)] rounded-[var(--kol-radius-4)] p-1 shadow-[0_10px_15px_rgba(0,0,0,0.1)] [&_.kol-menu-kbd]:bg-[var(--kol-fg-02)] [&_.kol-menu-kbd]:border [&_.kol-menu-kbd]:border-[var(--kol-fg-02)] [&_.kol-menu-kbd]:text-[var(--kol-oq-80)] [&_.kol-menu-kbd]:rounded-[2px]'
 /* the capsule's trigger (his 19:9544): Inter 11 caps at fg-48, the chevron 8 after, 26 tall, the text on the top */
-const CAPSULE_TRIGGER = 'kol-menu-btn inline-flex items-start gap-2 h-[26px] p-0 bg-transparent border-0 kol-float-label uppercase whitespace-nowrap text-fg-48 hover:text-(--kol-fg-80) aria-expanded:text-(--kol-fg-96) focus-visible:outline-none focus-visible:text-(--kol-fg-96) [&_svg]:mt-[3px]'
+const CAPSULE_TRIGGER = 'kol-menu-btn inline-flex items-start gap-2 h-[26px] p-0 bg-transparent border-0 kol-app-label uppercase whitespace-nowrap text-fg-48 hover:text-(--kol-fg-80) aria-expanded:text-(--kol-fg-96) focus-visible:outline-none focus-visible:text-(--kol-fg-96) [&_svg]:mt-[3px]'
 /* the trigger: 26 tall, 12 in; lit while its menu is open. The line box is the pill (leading 26, not 13): a 13 line box
  * centred in 26 starts on a half pixel, and the glyphs rode it — the label's cap centre on the pill's centre, measured
  * in Chromium and Firefox (±0.5 at 1x is the 9px cap's own rounding). */
@@ -136,7 +136,7 @@ function MenuBarOn({ app, menus = [], end = [], variant = 'bar', className = '' 
             onPointerEnter={() => { if (open != null && open !== i) setOpen(i) }}
             className={capsule ? CAPSULE_TRIGGER : `${TRIGGER} ${m.app ? 'font-bold' : 'font-medium'}`}>
             {m.label}
-            {capsule && <IconLoader name="chevron-down" size="var(--kol-float-chev-sm)" className="text-oq-48" />}
+            {capsule && <IconLoader name="chevron-down" size="var(--kol-app-chev-sm)" className="text-oq-48" />}
           </button>
         )}
       >
@@ -148,7 +148,7 @@ function MenuBarOn({ app, menus = [], end = [], variant = 'bar', className = '' 
   const startCount = (appMenu ? 1 : 0) + menus.length
   if (capsule) {
     return (
-      <div role="menubar" aria-label="Menu bar" className={`kol-menubar kol-menubar--capsule flex items-start gap-3 p-5 rounded-[var(--kol-float-window-r)] bg-[var(--kol-surface-secondary)] ${className}`.trim()}>
+      <div role="menubar" aria-label="Menu bar" className={`kol-menubar kol-menubar--capsule flex items-start gap-3 p-5 rounded-[var(--kol-app-window-r)] bg-[var(--kol-surface-secondary)] ${className}`.trim()}>
         {all.map((m, i) => item(m, i))}
       </div>
     )

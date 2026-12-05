@@ -3,7 +3,7 @@ title: Style-guide system
 type: reference
 status: canonical
 created: 2026-07-31
-updated: 2026-12-03
+updated: 2026-12-04
 verified: 2026-07-10
 description: Brand-guide specimens for color, logo and type
 aliases:
@@ -15,6 +15,7 @@ sources:
   - packages/styleguide/src/index.js
   - packages/styleguide/README.md
   - packages/styleguide/src/specimenRamp.js
+  - packages/styleguide/src/specimenAliases.jsx
   - showcase/src/sets/specimen.jsx
 tags:
   - domain/compositions
@@ -99,24 +100,21 @@ ledger: `TypeScaleLab`, `typeScale`, `typeScaleCss`, `DEFAULT_TYPE_SCALE`, `deri
 | `typeLab` · `typeLabCss` · `DEFAULT_TYPE_LAB` · `TYPE_RATIOS` · `TYPE_STEPS` · `TYPE_ROLES` · `TYPE_FACES` · `TYPE_CASES` · `TYPE_INKS` | the type math (`typeLab.js`) — steps and roles from `{ base, ratio, leading, roles }`, and the type as `--type-*` variables plus a `.type-<role>` class each reading the colour lab's ink; `typeScale` · `typeScaleCss` · `DEFAULT_TYPE_SCALE` are the old names |
 
 ### Specimen — the type-specimen kit (type-ramp plan 7.5, 2026-11-14)
-One code home for the library's Specimen family (Styleguide page of the KOL library: sections Sheet, Display and cards, Ramp, Weights, Samples), names and props equal to the Figma masters. A sheet's font is a prop, `font = { family, weights: [{ name, value }], link, role, tracking? }` (`tracking` per step, em), passed down; no component names a font. The six views of the Figma Previews section render at showcase `/sets/specimen`.
+One code home for the library's Specimen family (Styleguide page of the KOL library: sections Sheet, Display and cards, Ramp, Weights, Samples), names and props equal to the Figma masters until the fold below; Figma follows it. A sheet's font is a prop, `font = { family, weights: [{ name, value }], link, role, tracking? }` (`tracking` per step, em), passed down; no component names a font. The six views of the Figma Previews section render at showcase `/sets/specimen`.
 
 | Component | What it is |
 |-----------|-----------|
-| `SpecimenSample` (was kol-foundry's `TypeSample`, an alias) | one caption and one sample, typography by props; `horizontal` puts the caption beside the sample, in its type; `label` omitted hides the caption |
-| `SpecimenSampleGroup` | a stack of `SpecimenSample`, the fg-08 hairline between them |
-| `SpecimenSpec` (was `TypeSpecCard`) | font metrics beside a live sample slot (a `SpecimenSample`) |
-| `SpecimenLive` (was `TypeSpecimenLive`) | the self-measuring specimen; ships `readMeta`, and its measuring (`useMeasuredType`) is what `SpecimenRampRow` uses |
+| `SpecimenSample` (was kol-foundry's `TypeSample`, an alias) | one caption and one sample, typography by props; `horizontal` puts the caption beside the sample, in its type; `label` omitted hides the caption; `meta` (key/value tuples) puts the font's metrics beside the sample, `label` the corner caption (the old `SpecimenSpec`, kol-foundry's `TypeSpecCard`). Samples stacked in a `flex flex-col` column get the fg-08 hairline between them (the old `SpecimenSampleGroup`) |
 | `SpecimenHeader` (was `SpecimenSectionHeader`) | the section head on kol-component's `SectionHeader`: icon in the leading slot, `controls` (bool) puts the weight and style dropdowns in the trailing slot; defaults on when dropdown props are given |
 | `SpecimenSheet` | the one layout: the dark frame (1600, `content` slot on a light sheet, `footer` slot) and the `aside` slot beside it; `showContent`, `showFooter`, `showAside`. Dark is set on the frame, Light on the content and the aside |
-| `SpecimenFooterGroup` | a footer group: `title` (mono 12, uppercase; `showTitle`) over its content (a library `Table`, `SpecimenNote`s) |
-| `SpecimenNote` | a label cell (320) and a text cell behind an oq-08 rule |
+| `SpecimenFooterGroup` | a footer group: `title` (mono 12, uppercase; `showTitle`) over its content (a library `Table`); `notes` (`[{ label, text }]`) draws one note line each, a label cell (320) and a text cell behind an oq-08 rule (the old `SpecimenNote`) |
 | `SpecimenDisplay` | the "Aa" card: `ramp` false shows the font's name, link and a `Chip` per weight (the grid clips at 408 × 328, as the master does); `ramp` true the plain "Ramp" card |
 | `SpecimenFontCard` | a font's card for any font, 1280 × 800: `ramp` false is the alphabet card; `ramp` true is the mark, cuts and alphabet beside the font's own ramp |
-| `SpecimenFontSheet`, `SpecimenFontFace` | the word, the pair (`faces`, `showFaces`) and every weight as a `SpecimenSample horizontal`; one face described |
-| `SpecimenRamp` → `SpecimenRampSection` (`row`) → `SpecimenRampRow` | the 48 steps from `RAMP` (Display d1 to d6, Heading h1 to h6, Text, Utility and Label 1 to 12), each row at `--kol-ramp-size-*` / `--kol-ramp-line-height-*`, its size, line height and tracking measured off the rendered sample; `case`, `italic`, `underline` |
-| `SpecimenWeights` → `SpecimenWeightsSection` → `SpecimenWeightsRow` | the same steps in every weight of the font, each row the height of its ramp row, so the panel in a sheet's `aside` meets the ramp row for row |
-| `RAMP` | the rows and steps the ramp and weights read |
+| `SpecimenFontSheet` | the word, the pair (`faces`, `showFaces`: each face's name over its description and detail, in the face; the old `SpecimenFontFace`) and every weight as a `SpecimenSample horizontal`; with no `font`, the faces alone |
+| `SpecimenRamp` → `SpecimenRampSection` (`row`) → `SpecimenRampRow` | the 48 steps from `RAMP` (Display d1 to d6, Heading h1 to h6, Text, Utility and Label 1 to 12), each row at `--kol-ramp-size-*` / `--kol-ramp-line-height-*`, its size, line height and tracking measured off the rendered sample (`useMeasuredType`, `readMeta`); `case`, `italic`, `underline`. `weights` (on all three) is the same steps in every weight of the font, each row the height of its ramp row, on surface-tertiary, 64 in, so the panel in a sheet's `aside` meets the ramp row for row (the old `SpecimenWeights`, `SpecimenWeightsSection`, `SpecimenWeightsRow`). `rows` (`[{ row, steps }]`) takes any rows, and a step may be a type class `{ className, sample, label }` measured the same way (the old `SpecimenLive`) |
+| `RAMP` | the rows and steps the ramp reads |
+
+**The Specimen fold (2026-12-04, plan-2026-12-04-type-in-figma-one-ramp-one-specimen W3.2):** eighteen components became the ten above. The eight old names (`SpecimenWeights`, `SpecimenWeightsSection`, `SpecimenWeightsRow`, `SpecimenLive`, `SpecimenSpec`, `SpecimenSampleGroup`, `SpecimenNote`, `SpecimenFontFace`) still render, as aliases in `src/specimenAliases.jsx` on the [[../../operations/01-release/04-retirements|retirement ledger]].
 
 Figma values with no KOL token, written as Tailwind spacing: frame side padding and aside gap 120 (`px-30`, `gap-30`), card padding 96 (`py-24`), font sheet title 100 down (`pt-25`), content gap 128 (`gap-32`), ramp sections 96 apart (`gap-24`), heads to sections 88 (`gap-22`), display radius 24 (`rounded-3xl`), the aside 800 down (`pt-200`: the master's 768 plus the frame's 32 top padding, so the rows meet).
 

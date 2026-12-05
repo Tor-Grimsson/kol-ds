@@ -3,7 +3,7 @@ title: Phase log
 type: index
 status: active
 created: 2026-09-30
-updated: 2026-11-29
+updated: 2026-12-05
 description: Every run of work, newest first
 tags:
   - domain/workflow
@@ -27,6 +27,8 @@ here in the same pass that closes it.
 
 | Date | Run | What was done | State |
 |---|---|---|---|
+| 2026-12-05 | [[2026-12-05-closing-plan\|Closing plan]] | what the type plan, the float rename and the nine fxr tickets left open: the `app` and sans set names in Figma and code, the ui roles on the sans, the editor icons out of the kolbox folder, aliases for the renames, the focus ring on Tab | published, 9 of 9 tickets closed; the library publish is his |
+| 2026-12-04 | [[2026-12-04-type-in-figma\|Type in Figma]] | TG Rot on the Typography page, text styles in three groups, the Specimen kit folded to ten, the font modes' display steps and tracking | built, kol-styleguide published; the library publish is his |
 | 2026-11-29 | [[2026-11-29-editor-leaves\|Editor leaves]] | `packages/design-editor`, `apps/editor`, `apps/editor-hub` and `apps/tuner` to `_tmp`; the workspace, the showcase and the docs forget them; ARCHITECTURE strikes the app tier and the build exception | built, nothing published; W3 (npm) and W4 wait |
 | 2026-11-28 | [[2026-11-28-fxr-tickets\|Fxr kolbox tickets]] | kol-fxr's six kolbox tickets: two accents and one `accent` prop, 1px carets, Dropdown under its field, Input for words, Figma's tooltip, the prompt's Enter on key up | published, tickets closed |
 | 2026-11-13 | [[2026-11-13-float-file-screens\|Float file screens]] | float Figma file: Labs, Randomiser, Record and Metric dashboards (tabs/standard + float with a main view, desktop + phone), the Ebook system in two styles; Figma LAW 18–20 + audit checks | built · nothing published; library masters open |
