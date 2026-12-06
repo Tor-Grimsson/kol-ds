@@ -4,7 +4,7 @@ import Link from '../atoms/Link.jsx'
 /* taxonomy-ok: molecule — a message and a Link on one floating row */
 
 /**
- * Toast — One short message on a floating row, with one action (plan-2026-11-18-kolbox-system W31.2 batch 4,
+ * Toast — A short floating message with one action. One short message on a floating row, with one action (plan-2026-11-18-kolbox-system W31.2 batch 4,
  * 2026-11-18; kolbox's Toast, Figma 288:7452). One row: the message (Inter 11 / 15 medium, the ink) then one `Link`,
  * 12 apart; padding 8 top and bottom, 12 right, 16 left; radius 12; the secondary surface on the one floating surface
  * (`.kol-overlay-surface`), clipped. Its one look. Feedback.
@@ -33,7 +33,7 @@ const TOAST_EVENT = 'kol:toast'
 export const toast = (detail) => window.dispatchEvent(new CustomEvent(TOAST_EVENT, { detail }))
 
 /**
- * ToastHost — The one toast on screen: at the foot of the window, centred, 80 up so it clears an editor's dock, for
+ * ToastHost — The one toast on screen, mounted once. The one toast on screen: at the foot of the window, centred, 80 up so it clears an editor's dock, for
  * 4 s or until the next one. Mount it once.
  */
 export function ToastHost() {

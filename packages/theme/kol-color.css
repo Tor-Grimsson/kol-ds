@@ -93,6 +93,14 @@
   --kol-palette-ink: var(--kol-color-ab-white);
   --kol-palette-yellow-ink: var(--kol-color-ab-black);
   --kol-palette-orange-ink: var(--kol-color-ab-black);
+  /* Glyphs' own label colours, the same in light and dark and in every theme (PaletteGlyphsLabelColours, kol-fxr
+     2026-12-05: read from Glyphs 4's `+[GSGlyphsInfo labelColors]` under Aqua and DarkAqua, in sRGB). The dark ink where
+     white reads under 3 to 1 (magenta 2.92, light gray 1.84; brown 3.85 keeps white) */
+  --kol-palette-brown:      #a67a33;
+  --kol-palette-magenta:    #fa5cab;
+  --kol-palette-light-gray: #bfbfbf;
+  --kol-palette-magenta-ink:    var(--kol-color-ab-black);
+  --kol-palette-light-gray-ink: var(--kol-color-ab-black);
 
   /* Palette Light — muted variants for light-mode backgrounds */
   --kol-palette-blue-light:   #c8caf4;

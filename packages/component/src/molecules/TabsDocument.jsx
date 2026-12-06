@@ -51,7 +51,6 @@ import { Tooltip } from '../utilities/Popover.jsx'
  * @param {string} [className] - Extra classes on the strip
  */
 export default function TabsDocument({
-  variant, // eslint-disable-line no-unused-vars
   tabs = [], value, onChange, onClose, onNew, newLabel = 'New', paired,
   onOpenBeside, onCloseSplit, onTabContextMenu, onTabDragStart, ariaLabel = 'Open documents', className = '', accent,
   dragRegion, inset, closeLabel, shrink = false, trailing,

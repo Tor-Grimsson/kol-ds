@@ -2,6 +2,8 @@
 // source=packages/component/src/organisms/SettingsPanel.jsx
 // component=LabeledControlSection
 import figma from 'figma'
+// kolbox: the `kolbox dark` and `kolbox light` modes of the library's kol-color collection on this set; in code the kolbox theme (`data-theme-variant="kolbox"`), where `variant="kolbox"` is a no-op alias. Code Connect cannot read a mode, so one example serves both themes.
+// folded 2026-12-06 from LabeledControlSectionKolbox.figma.js (its retired set 2323:12332): LabeledControlSection variant="kolbox" (kolbox's RailSection); open=false is the closed section, its rows not rendered. (F4, 2026-11-19)
 // head (label slot · end slot) over the items slot; variant default · float · settings (plan-2026-11-12-float-rails-figma W10.2, W13.1).
 // gap / rowGap are spacing overrides on the instance, not properties.
 const instance = figma.selectedInstance
@@ -12,7 +14,7 @@ const end = instance.getSlot('end')
 const items = instance.getSlot('items')
 // collapsible: the 12 chevron at the head's right end (W10.2); open=false hides the items
 const collapsible = instance.getBoolean('collapsible')
-const open = instance.getEnum('open', { "true": true, "false": false })
+const open = instance.getEnum('open', { "true": true })
 const col = collapsible ? (open ? ' collapsible' : ' collapsible defaultOpen={false}') : ''
 
 export default {

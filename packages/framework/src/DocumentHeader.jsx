@@ -1,7 +1,7 @@
 import { SectionText, TabsRow, Menu, MenuTrigger } from '@kolkrabbi/kol-component'
 
 /**
- * DocumentHeader — a document page's header (kol-atlas's tabs header, apps/document 2026-10-31): the title as SectionText
+ * DocumentHeader — A document page's title and navigation row. a document page's header (kol-atlas's tabs header, apps/document 2026-10-31): the title as SectionText
  * `variant="document"` (headline only — user: *"this without section header is how atlas does it"*), then ONE navigation
  * row under a fg-12 rule: TabsRow for the plain tabs, the groups as Menus at its right end. Layout carried from the hand-
  * written header it replaced: `.kol-page` inset with no bottom pad, 16 between title and row, 24 between the row's parts.

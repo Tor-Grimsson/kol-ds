@@ -2,6 +2,8 @@
 // source=packages/component/src/atoms/Kbd.jsx
 // component=Kbd
 import figma from 'figma'
+// kolbox: the `kolbox dark` and `kolbox light` modes of the library's kol-color collection on this set; in code the kolbox theme (`data-theme-variant="kolbox"`), where `variant="kolbox"` is a no-op alias. Code Connect cannot read a mode, so one example serves both themes.
+// folded 2026-12-06 from KbdKolbox.figma.js (its retired set 2323:11527): Kbd variant="kolbox"; onAccent on a lit accent row. (F4, 2026-11-19)
 
 const instance = figma.selectedInstance
 // size is the `kbd` variable mode on the instance (md · sm), which Code Connect cannot read; md is the default (2026-11-12)

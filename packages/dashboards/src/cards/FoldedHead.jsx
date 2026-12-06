@@ -1,4 +1,4 @@
-/** FoldedHead — a folded card's heading as a pill: the title, its count and a ⌄ (float-everything W7 row 100,
+/** FoldedHead — A folded card's heading as a pill. a folded card's heading as a pill: the title, its count and a ⌄ (float-everything W7 row 100,
  * 2026-11-04; the exploration's "Briefs · 1 · ⌄" at 40 high).
  *
  * A button: `onClick` expands the card it stands for. `title` in Inter panel, `count` in mono. Its ⌄ is 12 (`--kol-app-chev-sm`, plan-2026-11-12-one-header W1.1); this is the compact form for a stack of folded groups. */

@@ -5,7 +5,7 @@ import { Tooltip } from '../utilities/Popover.jsx'
 /* taxonomy-ok: molecule — a 32 tile Button-like press with your icon, named by the Tooltip with its key */
 
 /**
- * ToolRailSlot — The dock's tool slot, one look: a 32 square tile, armed (`active`) in the accent, lit (`lit`) in the field,
+ * ToolRailSlot — One square tool tile in the dock. The dock's tool slot, one look: a 32 square tile, armed (`active`) in the accent, lit (`lit`) in the field,
  * its key in the tooltip; chrome in kol-theme `.kol-tool-slot`. kol-shell's ToolRail draws it. In kol-component since
  * 2026-12-03 (ToolRailSlotToComponent, kol-fxr: by his ruling that moved Breadcrumb, a control belongs in kol-component);
  * kol-shell re-exports it.

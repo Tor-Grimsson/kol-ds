@@ -3,8 +3,8 @@ title: Icon batch scan
 type: log
 status: active
 created: 2026-10-31
-updated: 2026-10-31
-description: The 252-icon ClaudeListIconSet batch scanned before import — duplicates inside the batch, collisions with kol-icon-set, a group and a name for each
+updated: 2026-12-06
+description: A 252-icon batch scanned before import
 tags:
   - domain/iconography
   - domain/workflow

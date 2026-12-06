@@ -3,7 +3,7 @@ import { Avatar, Badge, Button, floatSurfaceClass } from '@kolkrabbi/kol-compone
 /* taxonomy-ok: molecule — a workspace's strips: Avatar · Badge · float Buttons on the float type roles */
 
 /**
- * AccountFooter — The account at the rail's foot (float-everything W9 row 132, 2026-11-04): the avatar (a picture or the
+ * AccountFooter — The account row at the rail's foot. The account at the rail's foot (float-everything W9 row 132, 2026-11-04): the avatar (a picture or the
  * initial), the name (`kol-app-body`) over the workspace (`kol-app-hint`, oq-64); a press opens the account menu
  * the consumer owns. The exploration's `Account` (style-float--kol-ds-ui 9:1572).
  *
@@ -29,7 +29,7 @@ export function AccountFooter({ name, workspace, src, initial, onPress, classNam
 }
 
 /**
- * StatusStrip — The system's state as one line (float-everything W9 row 133, 2026-11-04): the outline Badge at its
+ * StatusStrip — The system's state as one line. The system's state as one line (float-everything W9 row 133, 2026-11-04): the outline Badge at its
  * smallest, the words verbatim ("ALL SYSTEMS OBSERVING"). The exploration's `Tracking status` (style-float--kol-ds-ui 9:1571).
  *
  * @param {string} label  the words
@@ -42,7 +42,7 @@ export function StatusStrip({ label, className = '' }) {
 /* Breadcrumb moved to kol-component on 2026-12-03 (user ruling: a control, not a frame); kol-shell re-exports it from index.js */
 
 /**
- * FooterStrip — The page's foot line (float-everything W9 row 139, 2026-11-04): counts at the start, meta at the end,
+ * FooterStrip — The page's foot line of counts and meta. The page's foot line (float-everything W9 row 139, 2026-11-04): counts at the start, meta at the end,
  * both in `kol-app-timecode` (oq-64); an array joins with ` / `. The exploration's `Workspace footer`
  * (style-float--kol-ds-ui 9:13452).
  *
@@ -60,7 +60,7 @@ export function FooterStrip({ start, end, className = '' }) {
 }
 
 /**
- * PeriodNav — The period's ‹ › Today (float-everything W9 row 142, 2026-11-04): one 36 float capsule — the two chevrons
+ * PeriodNav — Previous, next and today for a period. The period's ‹ › Today (float-everything W9 row 142, 2026-11-04): one 36 float capsule — the two chevrons
  * as quiet slots around the word (`kol-app-hint`), a press on it returns to now. The exploration's `Go to today`
  * (style-float--kol-ds-ui 9:13720).
  *
@@ -80,7 +80,7 @@ export function PeriodNav({ label = 'Today', onPrev, onNext, onToday, surface = 
 }
 
 /**
- * DataStatus — What the numbers are (float-everything W9 row 143, 2026-11-04): the disclosure Badge ("Demo data") and
+ * DataStatus — What the numbers are and when refreshed. What the numbers are (float-everything W9 row 143, 2026-11-04): the disclosure Badge ("Demo data") and
  * when they were last refreshed in `kol-app-timecode` (oq-64). The exploration's `Data status` (style-float--kol-ds-ui 9:1581).
  *
  * @param {string} badge    the disclosure; unset, none

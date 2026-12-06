@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 170 across 69 files in 12 apps
-- **Weighted inbound:** 240★ across 69 edges — 3×5★ · 27×4★ · 39×3★
-- **Used in:** kol-client, kol-client-ac, kol-client-acyr-website, kol-client-canalix, kol-client-kolkrabbi, kol-divs, kol-draw-3d, kol-editor, kol-editor-radar, kol-labs-monorepo, kol-modulator, kol-website
+- **Real-world usages found:** 9 across 7 files in 3 apps
+- **Weighted inbound:** 22★ across 7 edges — 1×4★ · 6×3★
+- **Used in:** kol-branding, kol-foundry, kol-website
 
 ## Who depends on this
 
@@ -12,19 +12,13 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 5 | 4 | `kol-apps/kol-client-canalix/src/pages/branded-house/LockupControls.jsx` |
-| 5 | 3 | `kol-apps/kol-client/src/pages/foundations/ComboLab.jsx` |
-| 5 | 3 | `kol-apps/kol-client-canalix/src/pages/foundations/ComboLab.jsx` |
-| 4 | 6 | `kol-apps/kol-editor-radar/src-grab/components/styleguide/preview/atoms/TogglesPreview.jsx` |
-| 4 | 6 | `kol-apps/kol-modulator/src/components/styleguide/preview/atoms/TogglesPreview.jsx` |
-| 4 | 5 | `kol-apps/kol-client-ac/src/editor/compose/inspectors/LayerInspector.jsx` |
-| 4 | 5 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/compose/inspectors/LayerInspector.jsx` |
-| 4 | 5 | `kol-apps/kol-client-kolkrabbi/src/editor/compose/inspectors/LayerInspector.jsx` |
-| 4 | 5 | `kol-apps/kol-divs/src/pages/Flex.jsx` |
-| 4 | 5 | `kol-apps/kol-divs/src/pages/Grid.jsx` |
-| 4 | 5 | `kol-apps/kol-labs-monorepo/apps/divs/src/pages/Flex.jsx` |
-| 4 | 5 | `kol-apps/kol-labs-monorepo/apps/divs/src/pages/Grid.jsx` |
-| … | | _57 more_ |
+| 4 | 3 | `kol-branding/packages/kol-deck/src/SlideInspector.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-deck/src/DeckEditor.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-styleguide/src/Brand.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-styleguide/src/IconBrowser.jsx` |
+| 3 | 1 | `kol-foundry/tools/kol-kerner/src/specimens/shared/GridToggle.jsx` |
+| 3 | 1 | `kol-foundry/tools/kol-specimen/reference/kol-web-2025/specimens/_extra/GridToggle.jsx` |
+| 3 | 1 | `kol-website/apps/record/src/brand/pages/IconsGallery.jsx` |
 
 ## Import
 
@@ -34,53 +28,55 @@ import { ViewToggle } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client/src/pages/foundations/TypographySections.jsx`:
+From `kol-branding/packages/kol-deck/src/DeckEditor.jsx`:
 
 ```jsx
-<ViewToggle
-            viewMode={familyId}
-            onViewChange={setFamilyId}
-            options={Object.values(FAMILIES).map((f) => ({ value: f.id, label: f.label }))}
-          />
+<ViewToggle variant="icon" tone="sunken" viewMode={locked ? 'lock' : 'edit'} onViewChange={(v) => setLocked(v === 'lock')}
+            options={[{ value: 'edit', label: 'Edit', icon: 'pen-nib' }, { value: 'lock', label: 'Lock', icon: 'lock' }]} />
 ```
 
-From `kol-apps/kol-client-ac/src/editor/compose/AssetsBody.jsx`:
+From `kol-foundry/tools/kol-kerner/src/specimens/shared/GridToggle.jsx`:
 
 ```jsx
 <ViewToggle
-          variant="icon"
-          viewMode={view}
-          onViewChange={setView}
-          options={VIEW_OPTIONS}
-        />
+        variant="icon"
+        viewMode={getModeValue()}
+        onViewChange={(mode) => {
+          onToggle(mode)
+        }}
+        options={[
+          { value: 'both', label: 'Column + Baseline', icon: 'grid' },
+          { value: 'columns', label: 'Columns only', icon: 'columns' },
+          { value: 'off', label: 'Hide grid', icon: 'eye-off' }
+        ]}
+      />
 ```
 
-From `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/compose/inspectors/LayerInspector.jsx`:
+From `kol-website/apps/record/src/brand/pages/IconsGallery.jsx`:
 
 ```jsx
-<ViewToggle
-            options={SHAPE_FIT_OPTIONS}
-            viewMode={layer.fit ?? 'fill'}
-            onViewChange={(v) => setProp('fit', v)}
-          />
+<ViewToggle tone="sunken" variant="icon" options={GROUNDS} viewMode={ground} onViewChange={setGroundOverride} />
 ```
 
-From `kol-apps/kol-client-canalix/src/pages/branded-house/LockupControls.jsx`:
+From `kol-foundry/tools/kol-specimen/reference/kol-web-2025/specimens/_extra/GridToggle.jsx`:
 
 ```jsx
 <ViewToggle
-          viewMode={parent}
-          onViewChange={(v) => onChange({ parent: v })}
-          options={toOptions(PARENTS)}
-        />
+        variant="icon"
+        viewMode={getModeValue()}
+        onViewChange={(mode) => {
+          onToggle(mode)
+        }}
+        options={[
+          { value: 'both', label: 'Column + Baseline', icon: 'grid-04' },
+          { value: 'columns', label: 'Columns only', icon: 'grid-02' },
+          { value: 'off', label: 'Hide grid', icon: 'grid-01' }
+        ]}
+      />
 ```
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/organisms/filters/ContentFilters.jsx`:
+From `kol-branding/packages/kol-deck/src/SlideInspector.jsx`:
 
 ```jsx
-<ViewToggle
-              viewMode={viewMode}
-              onViewChange={handleViewModeChange}
-              options={viewModeOptions}
-            />
+<ViewToggle variant="icon" tone="sunken" viewMode={layer.align} onViewChange={set('align')} options={ALIGN_H} />
 ```

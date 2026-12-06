@@ -2,18 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-chess`
 - **Category:** apparatus
-- **Real-world usages found:** 2 across 2 files in 2 apps
-- **Weighted inbound:** 6★ across 2 edges — 2×3★
-- **Used in:** kol-client-kolkrabbi, kol-labs-monorepo
-
-## Who depends on this
-
-Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is removed; a 3★ dependent loses one element.
-
-| ★ | uses | file |
-|---|---|---|
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/chess/apparatus/ChessAnalysisLayout.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/apps/chess/src/chess/apparatus/ChessAnalysisLayout.jsx` |
+- **Real-world usages found:** 0 across 0 files in 0 apps
+- **Weighted inbound:** 0★ across 0 edges
+- **Used in:** — (no consumer usage found)
 
 ## Import
 
@@ -21,10 +12,4 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 import { ChessBoardWithControls } from '@kolkrabbi/kol-chess'
 ```
 
-## Real usage
-
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/chess/apparatus/ChessAnalysisLayout.jsx`:
-
-```jsx
-<ChessBoardWithControls externalGame={loadedGame} />
-```
+_No consumer usage mined yet — component is published but unused across the scanned apps._

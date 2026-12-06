@@ -4,7 +4,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 /* taxonomy-ok: molecule — float Buttons and a Slider float on the float surface */
 
 /**
- * ReaderBar — The reader's top controls (float-everything W5 row 80, 2026-11-04): the way back with the path
+ * ReaderBar — The reader's top controls. The reader's top controls (float-everything W5 row 80, 2026-11-04): the way back with the path
  * ("My library / The Waves") as one 44 capsule at the start; Contents, search, bookmark and the `Aa` reading tools
  * capsule at the end — each its own float, 12 apart. The exploration's `Floating reader controls` (style-float--kol-ds-ui
  * 9:16150).
@@ -42,7 +42,7 @@ export default function ReaderBar({ path, onBack, onContents, onSearch, onBookma
 }
 
 /**
- * ProgressDock — The reading position (float-everything W5 row 81, 2026-11-04): a 64 capsule — ‹ and › as 44 float
+ * ProgressDock — The reader's page controls and progress track. The reading position (float-everything W5 row 81, 2026-11-04): a 64 capsule — ‹ and › as 44 float
  * slots, between them the page line (`kol-app-hint`) with the share in `kol-app-timecode` (oq-64), and the Slider
  * float's 3px track under them. The exploration's `Reading progress dock` (style-float--kol-ds-ui 9:16203).
  *

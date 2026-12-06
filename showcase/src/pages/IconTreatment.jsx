@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react'
-import { IconBrowser } from '@kolkrabbi/kol-styleguide'
+import IconBrowser from '../lib/IconBrowser.jsx'
 import { ContextMenu, useContextMenu, MenuRow, MenuFlyout, MenuDivider, ModalProvider, useModal } from '@kolkrabbi/kol-component'
 import { ThemeToggle } from '@kolkrabbi/kol-framework'
 import DATA from '../../../_tmp/2026-10-31-icon-page/icon-treatment.json'
 
 /* IconTreatment — DEV ONLY (App.jsx lazy-loads it at /demo/icon-treatment, outside the shell, behind import.meta.env.DEV, so neither the data nor the SVGs reach
- * the ui.kolkrabbi.io bundle). The 559 treated icons of the IconTreatment ticket on kol-styleguide's IconBrowser:
+ * the ui.kolkrabbi.io bundle). The 559 treated icons of the IconTreatment ticket on the showcase's copy of kol-styleguide's IconBrowser:
  * every facet a Dropdown, labels off, icons first (2026-10-31 — user: "I really just need to see the icons"). */
 const SVG = import.meta.glob('../../../lobby/archive/_assets/IconTreatment/treated/*.svg', { query: '?raw', import: 'default', eager: true })
 const svgOf = Object.fromEntries(Object.entries(SVG).map(([p, s]) => [p.split('/').pop().slice(0, -4), s]))

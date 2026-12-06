@@ -10,8 +10,8 @@ import { useCover } from './PlayTile.jsx'
  * MediaPlayer — Play a video or an audio file. the media, `PlaybackBar` and the `usePlayback` hook
  * as ONE player (user ruling 2026-10-02: *"I was referring to the two players in the quicklook in
  * media"*). It was four components — `VideoSheet` and `AudioSheet` (the Quick Look pair),
- * `AudioPreview` (its own transport) and `AudioPlayer` (the browser's strip) — and each is an
- * alias of this one now, on the retirement ledger.
+ * `AudioPreview` (its own transport) and `AudioPlayer` (the browser's strip) — each was an alias
+ * of this one until 0.412.0 dropped them.
  *
  * `variant` is what plays. `frame` is where: given, the player draws inside `QuickLookFrame` (the
  * Quick Look window — the bar docked in its footer); absent, it plays inline (*"why would media
@@ -67,41 +67,3 @@ export default function MediaPlayer({ variant = 'video', src, poster, ext, onMet
   )
 }
 
-/**
- * @deprecated 2026-10-02 — use `<MediaPlayer variant="video" frame={…}>`. Drops when nobody imports it (04-retirements.md).
- * VideoSheet — the video in the Quick Look window. Same props.
- */
-export function VideoSheet({ frame, ...props }) {
-  return <MediaPlayer variant="video" frame={frame ?? {}} {...props} />
-}
-
-/**
- * @deprecated 2026-10-02 — use `<MediaPlayer variant="audio" frame={…}>`; `onDuration(seconds)` is `onMeta({ len })`. Drops when nobody imports it (04-retirements.md).
- * AudioSheet — audio in the Quick Look window.
- */
-export function AudioSheet({ frame, onDuration, ...props }) {
-  return <MediaPlayer variant="audio" frame={frame ?? {}} onMeta={onDuration && ((m) => onDuration(m.len))} {...props} />
-}
-
-/**
- * @deprecated 2026-10-02 — use `<MediaPlayer variant="audio">`; `onDuration(seconds)` is `onMeta({ len })`. Drops when nobody imports it (04-retirements.md).
- * AudioPreview — the inline audio player. Its own transport is the `PlaybackBar` now.
- */
-export function AudioPreview({ onDuration, ...props }) {
-  return <MediaPlayer variant="audio" onMeta={onDuration && ((m) => onDuration(m.len))} {...props} />
-}
-
-/**
- * @deprecated 2026-10-02 — use `<MediaPlayer variant="audio">`. Drops when nobody imports it (04-retirements.md).
- * AudioPlayer — the native audio strip with a label. The strip is the
- * `PlaybackBar` now; the label is the caller's to draw.
- */
-export function AudioPlayer({ src, label, preload, className = '' }) {
-  if (!src) return null
-  return (
-    <figure className={`kol-audio-player flex flex-col gap-3 ${className}`.trim()}>
-      {label && <figcaption className="kol-mono-12 text-fg-48">{label}</figcaption>}
-      <MediaPlayer variant="audio" src={src} preload={preload} />
-    </figure>
-  )
-}

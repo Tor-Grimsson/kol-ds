@@ -4,7 +4,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import { Tooltip } from '../utilities/Popover.jsx'
 
 /**
- * RailSwitcher — the narrow Rail at the far left that switches spaces (plan-2026-11-20-kolbox-everything-left W1.1). Top
+ * RailSwitcher — The narrow left rail that switches spaces. the narrow Rail at the far left that switches spaces (plan-2026-11-20-kolbox-everything-left W1.1). Top
  * to bottom: the mark (it opens the host's main menu), a divider, the spaces, and the foot rows at the bottom. Measured
  * on Figma's own navigation bar in Chrome 2026-11-20, and again by the rig 2026-11-23 (plan-2026-11-23-editor-measured-
  * against-figma W2, _tmp/2026-11-23-editor-diff): 48 wide plus its 1 edge line (49), the mark a 32 square at 8 in and 8
@@ -17,7 +17,10 @@ import { Tooltip } from '../utilities/Popover.jsx'
  *   docked rail's collapsed width (`--kol-rail-docked-w-collapsed`), the lit tile a neutral wash (the field fill) with the
  *   plain ink, Figma's way (plan-2026-11-23-editor-measured-against-figma W4: the accent is kept for the primary button, the
  *   active tool and selection). `variant` is accepted and does nothing (it was `kolbox`, the one look; the ledger).
- * @param {string}   markIcon      the mark's glyph (your icons), plain, no tile fill (W4)
+ * @param {ReactNode} [mark]       the mark, drawn in the 32 tile at the glyph's 18 (the slot, 0.408.0: the host passes its own,
+ *                                 e.g. kol-identity's `<IconIdentity name="fxr" size={18} />`); the system holds no app's mark
+ * @param {string}   [markIcon]    the mark as a glyph name, read when `mark` is not passed; a name of your icons (an identity
+ *                                 mark's name no longer resolves: the set left kol-icons in 0.81.0 for kol-identity)
  * @param {string}   [markLabel]   its tooltip and name (default "Main menu")
  * @param {boolean}  [markOpen]    the main menu is open (the tile stays lit)
  * @param {Function} [onMark]      a press on the mark
@@ -43,14 +46,14 @@ function Row({ row, lit, onSelect }) {
   )
 }
 
-const RailSwitcher = forwardRef(function RailSwitcher({ variant: _variant, markIcon = 'wave', markLabel = 'Main menu', markOpen = false, onMark, items = [], foot = [], value, onSelect, className = '', ...rest }, ref) {
+const RailSwitcher = forwardRef(function RailSwitcher({ variant: _variant, mark, markIcon = 'wave', markLabel = 'Main menu', markOpen = false, onMark, items = [], foot = [], value, onSelect, className = '', ...rest }, ref) {
   return (
     <nav aria-label="Spaces" data-rail-switcher=""
       className={`kol-rail-switcher relative flex h-full w-(--kol-rail-docked-w-collapsed) shrink-0 flex-col items-start bg-panel pt-2 pb-1 after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-(--kol-rail-line) ${className}`.trim()} {...rest}>
       <Tooltip variant="kolbox" asChild label={markLabel}>
         <button ref={ref} type="button" aria-label={markLabel} aria-haspopup="menu" aria-expanded={markOpen} onClick={onMark} data-mark
           className={`${tile} ml-2 shrink-0 p-1 text-text hover:bg-field ${markOpen ? 'bg-field' : ''} ${focus}`}>
-          <IconLoader name={markIcon} size={18} />
+          {mark ?? <IconLoader name={markIcon} size={18} />}
         </button>
       </Tooltip>
       <span aria-hidden className="mx-4 mt-2 mb-[7px] h-px w-4 shrink-0 bg-(--kol-rail-line)" data-rail-switcher-divider />

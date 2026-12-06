@@ -391,7 +391,9 @@ const DropdownOn = ({
       onOpenChange={setIsOpen}
       stayOpen={stayOpen}
       closeOnSelect={!multiple}
-      rootClassName={`kol-dd-root relative inline-block align-middle ${className}`}
+      /* inline-flex, not inline-block: no line box of its own around the trigger, which made an sm root 27
+       * with the trigger 1 down. align-top: a block parent's line box takes the control's height (0.411.0). */
+      rootClassName={`kol-dd-root relative inline-flex align-top ${className}`}
       accent={accent}
       trigger={trig}
       panelClassName={`${resolvedVariant ? `kol-dd-panel--${resolvedVariant}` : ''} ${toneClass(tone)} ${inPanel ? 'kol-hw-panel' : ''}`.replace(/\s+/g, ' ').trim()}

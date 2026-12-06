@@ -257,10 +257,16 @@ const sectionsOf = (pkg) => {
   }
   return changelogs.get(pkg)
 }
+/* KNOWN INCIDENTS (2026-12-06, plan-2026-12-06-validate-green 3.3): a past changelog entry cannot be unwritten, and an
+ * alias that is still imported cannot drop, so six October entries kept this gate red with nothing anyone could do. The
+ * ledger's `## Incidents` table names each by alias and version; that exact pair is skipped. Any other entry still fails. */
+const incidents = new Set()
+for (const m of (ledgerText.split(/^## Incidents$/m)[1] ?? '').split(/^## /m)[0].matchAll(/^\|\s*`([A-Za-z0-9_.-]+)`\s*\|\s*([0-9][0-9.]*)\s*\|\s*\d{4}-\d{2}-\d{2}\s*\|\s*$/gm)) incidents.add(`${m[1]}@${m[2]}`)
 for (const [name, row] of rows) {
   const a = aliases.get(name); if (!a) continue
   for (const { version, date, body } of sectionsOf(row.pkg)) {
     if (date <= row.since || date < R4_FROM) continue
+    if (incidents.has(`${name}@${version}`)) continue
     const named = new RegExp(`(?<![\\w-])${name}(?![\\w-])`).test(body)
     const drop = /\b(dropped|removed|deleted|retired)\b/i.test(body)
     if (named && !drop) errors.push(`R4  ${name} (kol-${row.pkg}) gained behaviour in ${version} (${date}) — an alias only drops; put the feature on ${row.replacement}`)

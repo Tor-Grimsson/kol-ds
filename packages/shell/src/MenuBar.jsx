@@ -5,7 +5,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 /* taxonomy-ok: organism — a row of kol-component `Menu`s with MenuRow · MenuFlyout · MenuDivider rows */
 
 /**
- * MenuBar — The app's menu bar, inside the browser, above the app (plan-2026-11-05-float-editor W1.1; his frame
+ * MenuBar — The app's menu bar above the app. The app's menu bar, inside the browser, above the app (plan-2026-11-05-float-editor W1.1; his frame
  * 20:13601, Section 5 20:12208). 40 tall on the secondary surface: the app's name first (bold), its menus beside it,
  * the `end` menus at the far right (Help). Every menu is DATA, so each app (the editor, Labs, Randomiser, Morph)
  * passes its own. Built on kol-component's `Menu` (the one engine) and its parts — MenuRow, MenuFlyout, MenuDivider,

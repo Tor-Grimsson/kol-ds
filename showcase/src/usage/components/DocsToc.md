@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 7 across 7 files in 5 apps
-- **Weighted inbound:** 21★ across 7 edges — 7×3★
-- **Used in:** kol-client-kolkrabbi, kol-docs, kol-docs-md, kol-labs-monorepo, kol-website
+- **Real-world usages found:** 6 across 6 files in 2 apps
+- **Weighted inbound:** 18★ across 6 edges — 6×3★
+- **Used in:** kol-branding, kol-website
 
 ## Who depends on this
 
@@ -12,13 +12,12 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/molecules/WorkshopSidebarContent.jsx` |
-| 3 | 1 | `kol-apps/kol-docs/src/components/WikiLayout.jsx` |
-| 3 | 1 | `kol-apps/kol-docs-md/src/components/WikiLayout.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/apps/chess/src/workshop/WorkshopSidebarContent.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/apps/metrics/src/workshop/WorkshopSidebarContent.jsx` |
-| 3 | 1 | `kol-website/_tmp/2026-08-08-workshop-system-elder/workshop-system/docs/DocumentationReader.jsx` |
-| 3 | 1 | `kol-website/_tmp/2026-08-15-exhibit-adoption/WorkshopSidebarContent.jsx` |
+| 3 | 1 | `kol-branding/apps/site/src/hub/PageToc.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-styleguide/src/Brand.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-styleguide/src/LayoutGuide.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-styleguide/src/LayoutText.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-styleguide/src/LayoutType.jsx` |
+| 3 | 1 | `kol-website/apps/record/src/pages/Clients.jsx` |
 
 ## Import
 
@@ -28,14 +27,32 @@ import { DocsToc } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/molecules/WorkshopSidebarContent.jsx`:
+From `kol-branding/apps/site/src/hub/PageToc.jsx`:
 
 ```jsx
-<DocsToc toc={sections} />
+<DocsToc variant="rail" toc={toc} onNavigate={scrollToAnchor} className="hidden xl:flex" />
 ```
 
-From `kol-apps/kol-docs/src/components/WikiLayout.jsx`:
+From `kol-website/apps/record/src/pages/Clients.jsx`:
 
 ```jsx
-<DocsToc toc={toc} />
+<DocsToc toc={TOC} variant="rail" />
+```
+
+From `kol-branding/packages/kol-styleguide/src/Brand.jsx`:
+
+```jsx
+<DocsToc key={view} variant="rail" toc={brandToc(brand, view)} onNavigate={scrollToAnchor} className="hidden xl:flex" />
+```
+
+From `kol-branding/packages/kol-styleguide/src/LayoutGuide.jsx`:
+
+```jsx
+<DocsToc variant="rail" toc={guideToc(brand, sections)} onNavigate={scrollToAnchor} className="hidden xl:flex" />
+```
+
+From `kol-branding/packages/kol-styleguide/src/LayoutText.jsx`:
+
+```jsx
+<DocsToc toc={toc} variant="rail" className="[&_.kol-toc-child]:h-4" />
 ```

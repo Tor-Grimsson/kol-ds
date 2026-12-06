@@ -317,7 +317,7 @@
    TopControlsBar, ReaderBar, ProgressDock, RailTrigger, RailFlyout, RailDisplayControls, PeriodNav: every control on them
    is a kol-component float Button; what Tailwind cannot say is here. The lit slot is the float selection (`--kol-fg-16`,
    W0.3), the More sheet's rule. ── */
-.kol-float-chrome .kol-btn.kol-btn-float.kol-btn-pressed,
+.kol-float-chrome .kol-btn.kol-btn-float.kol-btn-pressed:not(.kol-dd-trigger),
 .kol-float-chrome .kol-btn.kol-btn-float[aria-current="page"] { background: var(--kol-fg-16); color: var(--kol-fg-emphasis); }
 /* ToolRail: the slot is the float row (40, 48 on touch), not the 36 icon button */
 .kol-tool-rail .kol-btn.kol-btn-float.kol-btn-icon { width: var(--kol-app-row); height: var(--kol-app-row); }

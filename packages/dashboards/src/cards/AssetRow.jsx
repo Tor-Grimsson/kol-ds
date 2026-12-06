@@ -1,4 +1,4 @@
-/** AssetRow — an asset as a 54 row: its thumbnail, the name with a mono meta line, a ✓ at the right when selected
+/** AssetRow — An asset as a row with thumbnail. an asset as a 54 row: its thumbnail, the name with a mono meta line, a ✓ at the right when selected
  * (float-everything W7 row 110, 2026-11-04; the exploration's "Luminous portrait · 1200 × 1500 · PNG · ✓").
  *
  * `thumb` a node or `src` an image, in a 44 × 54 frame with an 8 round; `name` in Inter panel, `meta` in mono ruler;

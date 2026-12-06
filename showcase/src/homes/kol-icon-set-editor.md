@@ -3,10 +3,11 @@ title: Editor
 type: reference
 status: active
 created: 2026-11-22
-updated: 2026-12-05
+updated: 2026-12-06
 description: The design-tool icon set
 tags:
   - domain/iconography
+  - domain/editor
 ---
 
 # Editor

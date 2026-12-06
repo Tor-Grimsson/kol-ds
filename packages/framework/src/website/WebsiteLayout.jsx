@@ -10,7 +10,7 @@ import CursorOverlay from './CursorOverlay.jsx'
 import { AsciiCursor } from '@kolkrabbi/kol-component'
 
 /**
- * WebsiteLayout — a website's frame: the top bar and its takeover menu, full-bleed pages, the footer, an optional cursor
+ * WebsiteLayout — A website's frame of bar, pages and footer. a website's frame: the top bar and its takeover menu, full-bleed pages, the footer, an optional cursor
  * layer. kolkrabbi.io's `components/layout/WebsiteLayout.jsx`, carried verbatim into kol-framework (LayoutsAndWebsiteLayout,
  * kol-website 2026-10-28 — *"copy it, don't redesign it"*). The one change is the seams: what the site says comes in.
  *

@@ -1281,7 +1281,7 @@ a:hover .icon-hover,
  * rule — author labels/pullouts in their final case.
  * The type-specimen kit rules (TypeSample / TypeSpecCard / TextPressure)
  * moved to kol-components-foundry.css 2026-07-09 with the components'
- * move to @kolkrabbi/kol-foundry.
+ * move to the foundry package (retired from KOL 2026-12-05; the file left kol-theme in 0.257.0, kol-website holds it).
  * ───────────────────────────────────────────────────────────────────── */
 
 /* ─── ProsePreview — atoms/ProsePreview.jsx ───
@@ -1716,8 +1716,8 @@ a.kol-icon-frame {
   .kol-btn.kol-btn-float.kol-tone-inverted:not(:disabled):hover,
   .kol-btn.kol-float-action:not(:disabled):hover { opacity: var(--kol-app-hover-opacity); }
 }
-.kol-btn.kol-btn-float.kol-tone-inverted:not(:disabled):active,
-.kol-btn.kol-float-action:not(:disabled):active { scale: var(--kol-app-press-scale); }
+.kol-btn.kol-btn-float.kol-tone-inverted:not(:disabled):active:not(.kol-dd-trigger),
+.kol-btn.kol-float-action:not(:disabled):active:not(.kol-dd-trigger) { scale: var(--kol-app-press-scale); }
 .kol-btn.kol-btn-float:disabled,
 .kol-btn.kol-btn-float[aria-disabled="true"]{ opacity: 0.4; }
 .kol-btn.kol-btn-float.kol-btn-sm { height: var(--kol-app-h-sm); padding: 0 var(--kol-app-px-sm); font-size: var(--kol-app-t-sm); }
@@ -1943,7 +1943,9 @@ a.kol-icon-frame {
   padding-left: var(--kol-btn-field-pl, var(--kol-btn-px, 12px));
   padding-right: var(--kol-btn-field-pr, var(--kol-btn-px, 12px));
 }
-.kol-btn.kol-btn-field:is(.kol-btn-pressed, [aria-expanded="true"]) { outline: 1px solid var(--kol-accent-primary); outline-offset: -1px; }
+/* a dropdown trigger has rest and open, never pressed (validate-dd-trigger): its open state is `aria-expanded` */
+.kol-btn.kol-btn-field.kol-btn-pressed:not(.kol-dd-trigger),
+.kol-btn.kol-btn-field[aria-expanded="true"] { outline: 1px solid var(--kol-accent-primary); outline-offset: -1px; }
 .kol-btn.kol-btn-field.kol-btn-muted { --kol-btn-tone-fg: var(--kol-oq-64); --kol-btn-tone-hover-fg: var(--kol-oq-64); --kol-btn-pressed-fg: var(--kol-oq-64); }
 
 /* kolbox: one size, 24 high (`--kol-ctl`), 12 in, radius 4, the UI text 11 / 16 at the label weight, a 16 glyph on
@@ -2057,9 +2059,13 @@ a.kol-icon-frame {
 /* Focus in kolbox, as in every theme (ruled 2026-12-05, plan-2026-12-05-closing W4.2): no ring after a mouse press, the
    part's own ring when the keyboard reaches it. Every ring is drawn on `:focus-visible`, so no kolbox rule is needed;
    the blanket that turned them all off (ButtonKolboxTriggerPillFocus, 2026-12-04) is in _local/retired/133-kolbox-focus-blanket/.
-   One case the browser calls keyboard and he does not: a menu closed with Escape hands the focus back to its trigger
-   (Menu marks it `data-focus-returned` until the focus leaves). No ring there; Tab to it and it rings. */
-[data-theme-variant="kolbox"] [data-focus-returned]:focus-visible { outline: none; }
+   A RING ON TAB ONLY (his ruling 2026-12-05, SelectionHeadSplitAndFigmaGaps row 9): the browser rings a control the
+   pointer pressed as soon as any key follows (a shortcut, an arrow, Escape handing a menu's focus back). kol-framework's
+   `installPointerFocus()` keeps `data-pointer-focus` on <html> from a pointer press until Tab; while it is there kolbox
+   draws no ring. A text field keeps its caret and its focus line. Important, so the ring utilities' later layer loses too;
+   the `data-focus-returned` rule it replaces is in _local/retired/139-focus-returned/. */
+[data-pointer-focus] :is([data-theme-variant="kolbox"] :focus-visible):not(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select, [contenteditable]),
+[data-pointer-focus] :is([data-theme-variant="kolbox"] .toggle-checkbox):has(input:focus-visible) .toggle-checkbox-indicator { outline: none !important; }
 
 /* Input: one field, its look the theme's (plan-2026-11-29-one-set-fold W2; kolbox's own `.kol-input--kolbox` and
    folio's `.kol-input--folio` rules they replace are in _tmp/2026-11-29-one-set-fold/). Neutral names, read here with the
@@ -2101,6 +2107,17 @@ a.kol-icon-frame {
 .kol-input .kol-input-step-btn { display: flex; align-items: center; justify-content: center; width: 16px; height: 10px; color: var(--kol-input-icon-color, var(--kol-fg-meta)); cursor: default; }
 .kol-input .kol-input-step-btn:not(:disabled):hover { color: var(--kol-surface-on-primary); }
 .kol-input .kol-input-step-btn [stroke-width] { stroke-width: var(--kol-input-icon-stroke, revert-layer); vector-effect: var(--kol-input-icon-vector, revert-layer); }
+
+/* InputMode (SelectionHeadSplitAndFigmaGaps row 7, kol-fxr 2026-12-05, Figma's W, H and gap fields, picture 15): the end
+   trigger, the 12 chevron (`.kol-chevron`, 6 by 3) or the mode's label as a tag, both in the value's ink and type, the
+   chevron on the field's glyph line (kolbox 1px unscaled, else the chevron's own); with the tag the value takes the
+   affixes' ink (Figma: the tag 255, the value 195, the W and H letters' ink) */
+.kol-input .kol-input-mode { display: inline-flex; align-items: center; cursor: default; font-family: var(--kol-input-font, inherit); font-size: var(--kol-input-size, inherit); line-height: var(--kol-input-lh, inherit); letter-spacing: var(--kol-input-ls, inherit); font-weight: var(--kol-input-weight, inherit); }
+/* its ring on Tab, the control chrome's (2px --kol-focus-ring, 2 out; kolbox 1px in the accent, 05-control-chrome.md) */
+.kol-input .kol-input-mode:focus-visible { outline: 2px solid var(--kol-focus-ring); outline-offset: 2px; border-radius: var(--kol-radius-2); }
+[data-theme-variant="kolbox"] .kol-input .kol-input-mode:focus-visible { outline-width: 1px; }
+.kol-input .kol-input-mode [stroke-width] { stroke-width: var(--kol-input-icon-stroke, 3.75); vector-effect: var(--kol-input-icon-vector, none); }
+.kol-input .kol-input-value--quiet { color: var(--kol-input-affix-color, var(--kol-fg-meta)); }
 
 /* kolbox: sm (and xs) the 24 field (`--kol-ctl`), 8 in, 4 between, the value JetBrains Mono 12 / 16, the one
    edge inside the box focused; md the rail's search, 32, 8 in, 8 between (10 after a glyph), the value the UI

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { IconIdentity } from '@kolkrabbi/kol-identity'
 import {
   Dropdown, SettingsMulti, MultiSelect, MenuFilter, MenuDatePicker, MenuMore, MenuItem, MenuRow, MenuDivider,
   ContextMenu, useContextMenu, IconLoader,
@@ -21,7 +22,7 @@ const PICKERS = [
 const FILTERS = [
   { key: 'page', label: 'Page', icon: 'file', fields: [{ key: 'path', label: 'Page' }] },
   { key: 'location', label: 'Location', icon: 'pushpin', more: true, fields: [{ key: 'country', label: 'Country' }, { key: 'city', label: 'City' }] },
-  { key: 'screen', label: 'Screen size', icon: 'monitor', fields: [], disabled: 'Not available' },
+  { key: 'screen', label: 'Screen size', icon: <IconIdentity name="monitor" size={16} />, fields: [], disabled: 'Not available' },
 ]
 const RANGES = [
   [{ key: 'day', label: 'Today', kbd: 'D' }, { key: '7d', label: 'Last 7 Days', kbd: 'W' }],

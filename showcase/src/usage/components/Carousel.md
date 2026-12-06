@@ -2,29 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 18 across 18 files in 9 apps
-- **Weighted inbound:** 54★ across 18 edges — 18×3★
-- **Used in:** kol-client, kol-client-ac, kol-client-acyr-website, kol-client-canalix, kol-client-kolkrabbi, kol-docs-noter, kol-editor, kol-modulator, kol-website
-
-## Who depends on this
-
-Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is removed; a 3★ dependent loses one element.
-
-| ★ | uses | file |
-|---|---|---|
-| 3 | 1 | `kol-apps/kol-client/src/components/framework/brand/AssetCarousel.jsx` |
-| 3 | 1 | `kol-apps/kol-client/src/components/framework/sections/LogoCarousel.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/components/styleguide/AssetCarousel.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/components/styleguide/LogoCarousel.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/pages/site/About.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/components/styleguide/AssetCarousel.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/components/styleguide/LogoCarousel.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/website/src/pages/site/About.jsx` |
-| 3 | 1 | `kol-apps/kol-client-canalix/src/components/brand/AssetCarousel.jsx` |
-| 3 | 1 | `kol-apps/kol-client-canalix/src/components/cards/LogoCarousel.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/src/components/styleguide/AssetCarousel.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/src/components/styleguide/LogoCarousel.jsx` |
-| … | | _6 more_ |
+- **Real-world usages found:** 0 across 0 files in 0 apps
+- **Weighted inbound:** 0★ across 0 edges
+- **Used in:** — (no consumer usage found)
 
 ## Import
 
@@ -32,48 +12,4 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 import { Carousel } from '@kolkrabbi/kol-component'
 ```
 
-## Real usage
-
-From `kol-apps/kol-client/src/components/framework/brand/AssetCarousel.jsx`:
-
-```jsx
-<Carousel className={`kol-asset-carousel ${className}`.trim()} {...(options ? { options } : {})}>
-        {items.map((item, i) => (
-          <AssetCard key={item.src ?? i} item={item} category={category} onOpen={() => setCurrent(item)} />
-```
-
-From `kol-apps/kol-client-ac/src/components/styleguide/LogoCarousel.jsx`:
-
-```jsx
-<Carousel>
-      {logos.map((l) => (
-        <LogoCard
-          key={l.name}
-          name={l.name}
-          caption={l.caption}
-          backdrop={l.backdrop ?? backdrop}
-          light={light}
-        />
-```
-
-From `kol-apps/kol-client-acyr-website/apps/styleguide/src/components/styleguide/AssetCarousel.jsx`:
-
-```jsx
-<Carousel className={`ac-asset-carousel ${className}`.trim()} {...(options ? { options } : {})}>
-        {items.map((item, i) => (
-          <AssetCard key={item.src ?? i} item={item} category={category} onOpen={() => setCurrent(item)} />
-```
-
-From `kol-apps/kol-client-canalix/src/components/brand/AssetCarousel.jsx`:
-
-```jsx
-<Carousel className={`kol-asset-carousel ${className}`.trim()} {...(options ? { options } : {})}>
-        {items.map((item, i) => (
-          <AssetCard key={item.src ?? i} item={item} onOpen={() => setCurrent(item)} />
-```
-
-From `kol-apps/kol-docs-noter/src/components/ui/carousel.tsx`:
-
-```jsx
-<Carousel />
-```
+_No consumer usage mined yet — component is published but unused across the scanned apps._

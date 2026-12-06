@@ -107,10 +107,11 @@ if (/\{hasFilters && viewMode === 'graph' \?/.test(overlaySrc)) {
  * highlighted and clicked, and then did nothing at all. Silent, and invisible
  * to every other check here because the row LOOKED right. */
 const shellSrc = read('packages/workshop/src/shell/ShellLayout.jsx')
-const projection = shellSrc.slice(
-  shellSrc.indexOf('const searchResults'),
-  shellSrc.indexOf('}))', shellSrc.indexOf('const searchResults')),
-)
+/* the projection is `toRow` since 2026-11-20 (quick rows, pages first); `const searchResults` is gone, and slicing from a
+ * name that is not there read from the last character to nowhere, so the gate failed on code that keeps `action`
+ * (2026-12-06). A missing `toRow` still fails: an empty slice has no `action`. */
+const rowAt = shellSrc.indexOf('const toRow')
+const projection = rowAt < 0 ? '' : shellSrc.slice(rowAt, shellSrc.indexOf('\nconst ', rowAt + 1))
 if (!/action:\s*item\.action/.test(projection)) {
   errors.push(
     'packages/workshop/src/shell/ShellLayout.jsx  searchResults drops `action` — ' +

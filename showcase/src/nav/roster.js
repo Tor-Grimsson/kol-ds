@@ -21,6 +21,10 @@ const barrelTxts = import.meta.glob('../../../packages/*/src/**/index.js', {
 const pkgJsons = import.meta.glob('../../../packages/*/package.json', {
   eager: true, import: 'default',
 })
+/* THE SHOWCASE'S SPECIMEN COPY (2026-12-05): kol-styleguide left for kol-branding, and the showcase keeps an unpublished
+ * copy of its Specimen kit (showcase/src/specimen). Its rows read as family `showcase`; `pkg` stays the published home a
+ * consumer installs. */
+const showcaseBarrel = import.meta.glob('../specimen/index.js', { eager: true, query: '?raw', import: 'default' })
 
 /* `utilities` joined 2026-08-09 (the "atoms paint" ruling): purpose-without-a-
  * face components — layout wrappers, worn mechanisms, guards, fallback states —
@@ -63,6 +67,14 @@ for (const [dir, files] of Object.entries(byPackage)) {
      * way — `admitted` decides whether the SIDEBAR shows it, never whether it
      * exists. The gate is hand-authored in admitted.js. */
     ROSTER.push({ name, pkg, family: dir, src, tier: rowTier, admitted: isComponentAdmitted(rowTier) })
+  }
+}
+
+for (const txt of Object.values(showcaseBarrel)) {
+  for (const { name, src } of parseBarrelExports({ 'index.js': txt })) {
+    if (!isComponentName(name) || EXEMPT[name]) continue
+    const tier = TIERS[name] ?? 'misc'
+    ROSTER.push({ name, pkg: '@kolkrabbi/kol-styleguide', family: 'showcase', src, tier, admitted: isComponentAdmitted(tier) })
   }
 }
 

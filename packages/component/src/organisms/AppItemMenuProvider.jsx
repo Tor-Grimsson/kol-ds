@@ -124,8 +124,8 @@ function FileImages({ images, cover, back, editing, onImages, onCover, onBack })
         {canEdit && (
           <figure className="flex min-w-0 flex-col gap-1.5">
             <button type="button" onClick={add} aria-label="Upload image"
-              className="flex aspect-square w-full items-center justify-center rounded-[var(--kol-radius-4)] border border-dashed border-[var(--kol-fg-24)] bg-[var(--kol-fg-02)] text-fg-48">
-              <IconLoader name="plus" size={20} />
+              className="flex aspect-square w-full items-center justify-center rounded-[var(--kol-radius-4)] border border-dashed border-[var(--kol-fg-24)] bg-[var(--kol-fg-02)]">
+              <IconLoader name="plus" size={20} className="text-oq-48" />
             </button>
             <figcaption className="kol-mono-12 text-meta">Upload image</figcaption>
           </figure>

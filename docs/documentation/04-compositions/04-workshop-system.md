@@ -3,7 +3,7 @@ title: Workshop system
 type: reference
 status: active
 created: 2026-08-01
-updated: 2026-11-08
+updated: 2026-12-05
 description: The handrolled docs subsystem in kol-workshop
 aliases:
   - workshop system
@@ -37,7 +37,7 @@ This doc is the map: what it is, what the package owns vs. reuses, the engine AP
 | **Engine** | Handrolled markdown parser, frontmatter parser, doc inventory, search-match predicate, tag co-occurrence, doc helpers. **No `remark`/`gray-matter`/`fuse.js`** — all bespoke. | `kol-workshop/src/engine/` (React-free, zero-dep) |
 | **Docs viewer** | Renders a parsed doc — `DocumentationReader` + `DocsArticle`/`DocsHeader`/`DocsFrontmatter` + `render-tokens` (the JSX render layer for the parser). **Speaks the doc voice, not prose** (0.3.4 retype): every element typed through the `kol-doc-*` roles — the same dialect as the showcase MDX map — sections via `DocSection`, markdown tables via the kol-component `Table` (`variant="simple"` + `.kol-doc-table`), code/tables panel-capped. `.kol-prose` is the blog/CMS voice and never wraps a docs surface. | `kol-workshop/src/docs/` |
 | **Tag system** | `TagMode` context/overlay/gate + `TagGraph` (force-directed, **the only heavy dep — `d3`**). Frontmatter `tags:` + inline `#hashtags` merged. | `kol-workshop/src/tags/` |
-| **Shell composition** | `ShellLayout` (grid + 3 contexts) + `ShellRail`. Composes the DS shell primitives; owns the docs-specific `FullHeight` context. Grid gutter is theme-owned (0.3.1): `.shell-content-grid` gap 32px / 48px ≥1600 — no `gap-*` utility on the element (§5: a utility outranks the layered rule and killed the wide step). | `kol-workshop/src/shell/` |
+| **Shell composition** | `ShellLayout` (grid + 3 contexts) + `ShellRail` (`iconComponent`, 0.51.0: the host's renderer for the routes' `icon` names). Composes the DS shell primitives; owns the docs-specific `FullHeight` context. Grid gutter is theme-owned (0.3.1): `.shell-content-grid` gap 32px / 48px ≥1600 — no `gap-*` utility on the element (§5: a utility outranks the layered rule and killed the wide step). | `kol-workshop/src/shell/` |
 | **Compositions** | `WorkshopRail` (primary + docs nav) + `WorkshopDefaultRail` (right rail) — example consumers copy. | `kol-workshop/src/compositions/` |
 
 ## Pages
@@ -82,8 +82,8 @@ The package is **not** self-contained. Much of the shell chrome **already existe
 **The engine left the package (2026-09-28, the engine tier — ARCHITECTURE §3).** Everything above
 lives in `@kolkrabbi/kol-markdown` now (`matchSearchItems` in `@kolkrabbi/kol-search`); the root
 barrel and `./engine` re-export the same names so nothing breaks. Self-checks: `pnpm --filter
-@kolkrabbi/kol-markdown test` · `pnpm --filter @kolkrabbi/kol-search test`. Proved in `apps/markdown`
-and `apps/search`.
+@kolkrabbi/kol-markdown test` · `pnpm --filter @kolkrabbi/kol-search test`. Proved in `apps/tools`
+(`/markdown` and `/search`).
 
 ### Search, settings, keys (2026-09-28)
 
@@ -158,6 +158,7 @@ Conformed on lift (verified by grep + esbuild parse across 25 files):
 | 5 frontmatter field icons (`type`, `calendar`, `layers`, `tag`, `clock`) | **no v1 equivalent** → icon dropped, label kept. Author them into v1 to restore. |
 | `share-2` (tag graph-view toggle) | remapped to `polygon` (closest v1 node-graph glyph) — eyeball it. |
 | `dock-right` (DS `ShellHeader`'s TOC-rail toggle) | no `panel-right` in v1 → legacy fallback in the DS component itself (pre-existing, not ours). |
+| The header's two wordmarks | `siteMark` and `mark` (0.50.0), nodes the host passes, drawn 24 tall where the built-in KOLKRABBI and WORKSHOP marks stood; `brandLabel` still wins over `mark`, `brand` over both. The built-ins (kol-brand's `Asset`) left in 0.52.0 with the package's kol-brand dependency: not passed, the places are empty. |
 | `ShellHeader` prop API | DS `ShellHeader` is **not** a drop-in for the monorepo one — `ShellLayout` adapts `routes`→`nav`, builds a `brand` node, `onSearchOpen`→`actions` slot, `onMenuOpen`→`onMenuClick`. |
 
 ## Provenance

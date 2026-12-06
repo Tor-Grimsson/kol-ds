@@ -1,4 +1,4 @@
-/** Sparkline — one trend line in a box, no axes: the series normalised to the height, an optional fill under it. Inside
+/** Sparkline — One trend line in a box. one trend line in a box, no axes: the series normalised to the height, an optional fill under it. Inside
  * `StatTiles` it is the tile's trend (float-everything W10 row 154, 2026-11-04) at `strokeWidth` 1.5. */
 import { useMemo } from 'react'
 

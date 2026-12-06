@@ -3,9 +3,9 @@ title: Color lookup
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-09-03
+updated: 2026-12-06
 verified: 2026-09-03
-description: Every surface, accent, state and ramp value
+description: Every color value in the system
 aliases:
   - color-lookup
   - colors-lookup
@@ -16,7 +16,7 @@ sources:
   - packages/framework/kol-brand-color.css
 tags:
   - domain/tokens
-  - audience/consumer
+  - domain/color
 related:
   - "[[02-color|color]]"
   - "[[10-opacity|opacity]]"

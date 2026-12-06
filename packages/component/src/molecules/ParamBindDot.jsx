@@ -3,7 +3,7 @@ import { Menu } from './Menu.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 
 /**
- * ParamBindDot — Show a param is bound and open its menu. the small dot beside a param row: hollow at rest,
+ * ParamBindDot — A dot showing a param is bound. Show a param is bound and open its menu. the small dot beside a param row: hollow at rest,
  * filled in the accent once the param is bound (modulated); a click opens a menu of actions.
  *
  * Lobby ParamBindDot (kol-fxr, 2026-10-31): fxr's `params/BindDot.jsx` was a raw `<button>` dot and a

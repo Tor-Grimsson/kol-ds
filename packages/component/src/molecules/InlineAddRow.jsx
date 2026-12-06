@@ -3,7 +3,7 @@ import Input from '../atoms/Input.jsx'
 import Kbd from '../atoms/Kbd.jsx'
 
 /**
- * InlineAddRow — Add a row where the next row would be. `+ New brief · ↵` (float-everything W3 row 41, 2026-11-04 —
+ * InlineAddRow — An input row that adds an item. Add a row where the next row would be. `+ New brief · ↵` (float-everything W3 row 41, 2026-11-04 —
  * the exploration's inline add). A full-width `Input` led by the plus and trailed by the return cap: type, press
  * Enter, `onAdd(text)` fires and the field clears; Escape clears it. Nothing opens, nothing moves — the row is the
  * form.

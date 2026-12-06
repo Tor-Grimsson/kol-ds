@@ -3,7 +3,7 @@ import { timelineModel } from './time/model.js'
 import { mountTimeline } from './time/view.js'
 
 /**
- * TimeSet — a project in time, four ways: Timeline (phases across the whole project, dated checkpoints, breaks, the Today
+ * TimeSet — A project in time across four views. a project in time, four ways: Timeline (phases across the whole project, dated checkpoints, breaks, the Today
  * line) · Month · Week · Day, one switch, one legend, a phase's detail on click. kol-atlas's timeline views carried
  * verbatim (TimeSetAndSiteRailFade, kol-website 2026-10-29 — user: *"in kol-atlas there are date components … we might
  * just need day? and then we have a full 'time' set?"*), Day added. The views are plain HTML from `time/view.js`; this

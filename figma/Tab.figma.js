@@ -8,8 +8,8 @@ const instance = figma.selectedInstance
 const label = instance.getString('label')
 const active = instance.getEnum('active', { "true": true, "false": false })
 const icon = instance.getBoolean('icon')
-// kolbox (F4, 2026-11-19): the variant=kolbox member folded into this set.
-const kolbox = instance.getPropertyValue('variant') === 'kolbox'
+// the kolbox member is the `track` toggle since the fold (TabsRow variant="track", 2026-11-29): its tabs are plain strings
+const kolbox = instance.getEnum('track', { "false": false, "true": true })
 
 export default {
   example: kolbox ? figma.code`'${label}'${active ? ' // value' : ''}` : figma.code`{ id: '${label.toLowerCase()}', label: '${label}'${icon ? ", icon: 'layers'" : ''} }${active ? ' // value' : ''}`,

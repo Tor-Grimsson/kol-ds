@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=745-24118
+// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=739-55391
 // source=packages/dashboards/src/cards/RankedList.jsx
 // component=RankedListRow
 import figma from 'figma'

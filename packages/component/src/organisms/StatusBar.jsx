@@ -1,5 +1,5 @@
 /**
- * StatusBar — a document's status along its foot (Folio's StatusBar, 2026-11-22): the counts on the left, the host's
+ * StatusBar — A document's status bar along its foot. a document's status along its foot (Folio's StatusBar, 2026-11-22): the counts on the left, the host's
  * cells on the right (the format, the language, the zoom, the encoding). It holds no state; the cells are the host's.
  * Spaces in `left` are kept (Folio spaces its counts with them). One bar (plan-2026-11-29-one-set-fold W4 run 1): 32 high
  * on the rail ground, the rail line over it (`--kol-rail-line`, set by the theme), the help voice (11 / 15), the counts

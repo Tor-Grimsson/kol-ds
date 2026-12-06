@@ -7,7 +7,6 @@ import { HubSettingsRail } from '@kolkrabbi/kol-shell'
 import { createIndex, search } from '@kolkrabbi/kol-search'
 import { useTagMode } from '../tags/TagModeContext.jsx'
 import TagModeOverlay from '../tags/TagModeOverlay.jsx'
-import { Asset } from '@kolkrabbi/kol-brand/svg'
 
 // Pages can register right-rail TOC content via this context.
 // Usage: const setTocContent = useContext(ShellTocContext)
@@ -262,6 +261,13 @@ const toSearchItem = (item, i) => ({
  *                               consumer adds to the Settings tab of the hub's rail
  * @param {Object} [app]         `{ name, about, links, docs }` — the rail's About and Docs tabs, as on AppHub
  *                               (WorkshopSettingsRailAndBars, 2026-10-29)
+ * @param {ReactNode} [siteMark]  the first wordmark, the site's (it links to `/`), drawn 24 tall where the KOLKRABBI mark
+ *                               stood (the slot, 0.50.0: the host passes it, e.g. kol-identity's
+ *                               `kolkrabbi/kolkrabbi-wordmark.svg?raw` inlined); not passed, the place is empty (0.52.0: the
+ *                               built-in KOLKRABBI left with the kol-brand dependency)
+ * @param {ReactNode} [mark]      the second wordmark, the shell's own (it links to `basePath`), drawn 24 tall where the
+ *                               WORKSHOP mark stood (the slot, 0.50.0); `brandLabel` still wins over it. Not passed, the
+ *                               place is empty (0.52.0: the built-in WORKSHOP left)
  * @param {string|Function} [brandLabel]  a TYPED label in the second wordmark slot instead of
  *                               the drawn WORKSHOP mark — a string, or `({ activeRoute }) => string`
  *                               so it names the space you are in
@@ -272,7 +278,7 @@ const toSearchItem = (item, i) => ({
  *                               2026-10-02): every `ShellRail` reads it by itself, so `mode`
  *                               is only for what else the consumer puts in the rail
  */
-const ShellLayout = ({ routes = [], basePath = '/', brand: brandProp, brandLogoSrc, brandLogoAlt = '', renderSidebar, searchItems, searchPath, settings = [], app, brandLabel, defaultTocContent, isActive: isActiveProp, actions, shortcuts = [] }) => {
+const ShellLayout = ({ routes = [], basePath = '/', brand: brandProp, siteMark, mark, brandLogoSrc, brandLogoAlt = '', renderSidebar, searchItems, searchPath, settings = [], app, brandLabel, defaultTocContent, isActive: isActiveProp, actions, shortcuts = [] }) => {
   const [isNavDrawerOpen, setIsNavDrawerOpen] = useState(false)
   const [prefs, setPrefs] = useState(readSettings)
   /* the store is the truth — the rail keys write it directly, so a pref merges onto what is stored, never onto a stale copy */
@@ -536,7 +542,7 @@ const ShellLayout = ({ routes = [], basePath = '/', brand: brandProp, brandLogoS
   }
   /* `brand` takes any node — a consumer that isn't the workshop needs its own
    * wordmark, and brandLogoSrc only ever accepted an <img>. Falls back to the
-   * logo-src form, then to the KOLKRABBI + WORKSHOP pair. */
+   * logo-src form, then to the host's `siteMark` + `mark` pair (empty when not passed). */
   const brand = brandProp ?? (brandLogoSrc ? (
     <Link to={basePath} className="shell-header-logo flex items-center text-emphasis">
       <img src={brandLogoSrc} alt={brandLogoAlt} className="h-6 w-auto" />
@@ -550,12 +556,12 @@ const ShellLayout = ({ routes = [], basePath = '/', brand: brandProp, brandLogoS
     // could change with the site's navigation") — typed, naming the space.
     <>
       <Link to="/" className="shell-header-logo hidden md:flex shrink-0 items-center text-emphasis lg:w-[calc(var(--kol-shell-nav-w)_+_var(--kol-pad-section-x)_-_32px)]">
-        <Asset name="kol-wordmark" title="Kolkrabbi" className="inline-flex [&>svg]:h-6 [&>svg]:w-auto" />
+        {siteMark}
       </Link>
       <Link to={basePath} className="shell-header-logo flex items-center text-emphasis">
         {brandLabel
           ? <span className="shell-wordmark-label">{typeof brandLabel === 'function' ? brandLabel({ activeRoute }) : brandLabel}</span>
-          : <Asset name="wordmark-workshop" title="Workshop" className="inline-flex [&>svg]:h-6 [&>svg]:w-auto" />}
+          : mark}
       </Link>
     </>
   ))

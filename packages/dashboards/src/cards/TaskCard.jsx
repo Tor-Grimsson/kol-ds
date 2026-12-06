@@ -1,4 +1,4 @@
-/** TaskCard — a task as a row: a checkbox, the title, its group under it, a date pill at the right (float-everything W7
+/** TaskCard — A task as a row with a date. a task as a row: a checkbox, the title, its group under it, a date pill at the right (float-everything W7
  * row 112, 2026-11-04; the exploration's "Design the Tasks tab · Brief · 2026-07-01").
  *
  * `size="lg"` (default) is the card: title in Inter window, `group` under it, the `date` in a mono well pill, 8 radius

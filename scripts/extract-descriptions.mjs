@@ -38,8 +38,8 @@ function extractSentence(txt, name) {
 }
 
 const out = {}
-for (const dir of readdirSync(PKGS)) {
-  const src = join(PKGS, dir, 'src')
+/* the packages, then the showcase's Specimen copy (2026-12-05, kol-styleguide left for kol-branding) */
+for (const src of [...readdirSync(PKGS).map((dir) => join(PKGS, dir, 'src')), join(REPO, 'showcase/src/specimen')]) {
   if (!existsSync(join(src, 'index.js'))) continue
   const files = {}
   const walk = (d) => {

@@ -4,7 +4,7 @@ import IconGlyph from '../utilities/IconGlyph.jsx'
 /* taxonomy-ok: molecule — nests kol-icons's Icon. */
 
 /**
- * TreeRow — One row of a float tree: glyph · name · count · chevron. (float-everything W8 rows 120 · 122 · 123,
+ * TreeRow — One row of a navigation tree. One row of a float tree: glyph · name · count · chevron. (float-everything W8 rows 120 · 122 · 123,
  * 2026-11-04 — style-float--kol-ds-ui 48:3564 tree row, 48:3606 nav item, 48:3904 flyout row.) The navigation rows of the
  * float are one row at four sizes, so the sidebar, its flyout and the drawer read as one list:
  *

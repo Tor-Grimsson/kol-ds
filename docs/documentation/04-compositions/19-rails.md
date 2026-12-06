@@ -3,8 +3,8 @@ title: Rails
 type: reference
 status: active
 created: 2026-10-24
-updated: 2026-10-25
-description: The four rail roles, the phone rule, the rail kit and the two tiers
+updated: 2026-12-06
+description: The rail roles and kit
 aliases:
   - rail-kit
   - rails
@@ -13,7 +13,7 @@ sources:
   - packages/component/src/organisms/RailKit.jsx
   - packages/component/src/organisms/SettingsPanel.jsx
   - packages/theme/kol-design-tokens.css
-  - apps/rails/src/App.jsx
+  - apps/layouts/src/rails/App.jsx
 tags:
   - domain/app-shell
   - pattern/blocks
@@ -26,7 +26,7 @@ related:
 
 # Rails
 
-A Rail is a surface docked to an edge (`Rail`, [[11-shell-system|the shell system]]'s word: left, right, top or bottom; over the page on a scrim or pushing the layout). What goes IN one was every app's own until 2026-10-24 (RailKit, kol-monitor — *"FXR uses a system of components to structure their rails … if we can have some reference source of truth"*): the DS shipped the parts and no recipe, so monitor's patch table came out 440 wide with its own padding and a hand-made table, and the settings rail stood at 380 with a different inset again. Now a rail is `Rail` for the shell, the kit for the content, and a tier for the size. The reference is `apps/rails` (`pnpm rails`, 5206), built the way studio-hub is: `AppHub` with the nav rail, two pages (Stage, Rack), the Hub's settings rail on `,`, and on each page the patch rail on P, the page's settings on H and the bottom rail on E — stacking in the order they open, Escape closing the top one. The Variants button carries one axis, Rail: app · site — site swaps the frame for `SiteLayout` with the site rail and the settings rail at the site tier.
+A Rail is a surface docked to an edge (`Rail`, [[11-shell-system|the shell system]]'s word: left, right, top or bottom; over the page on a scrim or pushing the layout). What goes IN one was every app's own until 2026-10-24 (RailKit, kol-monitor — *"FXR uses a system of components to structure their rails … if we can have some reference source of truth"*): the DS shipped the parts and no recipe, so monitor's patch table came out 440 wide with its own padding and a hand-made table, and the settings rail stood at 380 with a different inset again. Now a rail is `Rail` for the shell, the kit for the content, and a tier for the size. The reference is the rails page of `apps/layouts` (`pnpm layouts`, 5212, at `/rails`; its own app `apps/rails` until 2026-12-05), built the way the studio hub is: `AppHub` with the nav rail, two pages (Stage, Rack), the Hub's settings rail on `,`, and on each page the patch rail on P, the page's settings on H and the bottom rail on E — stacking in the order they open, Escape closing the top one. The Variants button carries one axis, Rail: app · site — site swaps the frame for `SiteLayout` with the site rail and the settings rail at the site tier.
 
 ## The roles
 
@@ -77,9 +77,11 @@ The anatomy is fxr's inspector (`kol-fxr/src/editor/labs/LabsView.jsx` LabsRail,
 
 `Rail footer` (new with the kit) is pinned under the scrolling body; `SettingsPanel`'s footer rides it, so reset and the file verbs stay in reach while the sections scroll.
 
-## The whole rails
+## Whole rails
 
-| Role | Built from | In `apps/rails` |
+The whole rails.
+
+| Role | Built from | In the rails reference (`apps/layouts`, `/rails`) |
 |---|---|---|
 | `patch` | `Rail role="patch"` + `RailHeader` (the title alone), the cables as a `Table` (simple, compact — FROM · OUT · TO · IN · the remove, aligned columns: *"a grided way matrix"*), Add a cable as a `RailSection` of two rows under it, `SettingsFooter` in the foot clearing the table | P |
 | `page` | `SettingsPanel variant="rail" role="page"` → `RailHeader` (the page's title), the tab row where the page has sets (the Stage: Stage · Marks), `SettingsSections` (typed rows — `type: 'slider'` for the Stage's parameters, switches for its marks), `SettingsFooter` pinned — the settings rail under the page's key, no scrim | H |
@@ -88,6 +90,8 @@ The anatomy is fxr's inspector (`kol-fxr/src/editor/labs/LabsView.jsx` LabsRail,
 
 A page-level rail opens over a live page without the scrim; the settings rail keeps its scrim.
 
-## fxr's inspector against the kit
+## Inspector
+
+fxr's inspector against the kit.
 
 Checked 2026-10-24: every part of LabsRail maps onto the kit — the title (`RailHeader`), the segmented tabs (`RailTabs`), `LabeledControlSection` + `SettingsRow` (the same components), the hint (`RailHint`, fxr's `kol-mono-10 text-meta`), the full-width buttons and the icon row (`RailActions`), the transport dock (`RailFoot` on `Rail footer`). Two deviations are fxr's own, in its stylesheet: its body padding is `20px 16px` where the tier's is the overlay inset (20 · 24), and its width rides the shell rail's 264 · 320 ramp where the tier is 320 flat. Neither needs a kit change; fxr can adopt the kit and drop `kol-compose-rail*` from `kol-editor.css` when it bumps.

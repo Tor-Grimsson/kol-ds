@@ -12,97 +12,6 @@ import useMediaQuery from '../hooks/useMediaQuery.js'
 import useMarquee from '../hooks/useMarquee.js'
 import { GRAB_COLUMN } from '../utilities/motion.js'
 
-/**
- * ColumnBrowser — Finder-style columns over a bucket. Finder-style Miller columns over a flat key space (kol-r2b2's
- * `src/ColumnBrowser.jsx`, built and ruled there first — user 2026-08-27: "make
- * it locally first, then ship it" — and shipped verbatim; ticket ColumnBrowser).
- * The listing surface's FOLDER view: it replaces the folder rows above the
- * files, it is not a card layout.
- *
- * One column per path segment of `prefix`: column 0 is the root level, column
- * k the contents of the k-th folder on the path. Picking a folder sets the
- * prefix to it (and so truncates deeper columns); picking a file highlights it
- * and opens a PREVIEW column on the right — the image and its facts, as Finder
- * does.
- *
- * Keyboard, Finder's: ↑/↓ move within the column (a folder opens its column as
- * you land on it, a file previews), → steps into the open folder's column,
- * ← steps back to the parent column. Space = Quick Look: `onQuickLook({ files,
- * index })` over the column's files; while it is open ↑/↓ step the file off
- * `window` (the overlay holds focus) and space closes — the opening keystroke
- * bubbles from here and is ignored.
- *
- * Rows wear the DS Table's cell metrics (12px 16px, mono 12) with NO divider —
- * the row is a rounded pill on a constant 4px inset, so selecting never shifts
- * the layout (BrowsePageRulingsAndSeams, 2026-09-02). ONE fill on screen and it
- * means selected: hover and the bare keyboard cursor paint nothing, the trail is
- * `fg-02` and the deepest column holding a selection is `fg-04`.
- * Height defaults to 528px = 12 rows × 44px (user ruling); columns scroll. Both
- * the height and every column's width are DRAGGABLE, Finder-style
- * (ColumnBrowserResize, kol-r2b2 2026-08-27 — user: "column height drag yes and
- * individual column width drag" · "that should be a set in ds"): a strip along
- * the browser's bottom edge (`row-resize`) and one on each column's right edge
- * (`col-resize`, the border already there is the visual — the strip is the hit
- * area). Each strip carries the estate's GRAB PILL: hidden at rest, woken by
- * pointer PROXIMITY (`useGrabEdge`, the rail's hook) and travelling along the
- * line to meet the cursor. Pointer events with `setPointerCapture`, no library;
- * native CSS `resize:` was rejected.
- *
- * The app-owned bits are SEAMS with working defaults: `urlOf(o)` (the preview
- * image — no URL, no image), `kindOf(o)` (image / video / audio / file from
- * `contentType`), `kindLabel`, `formatSize`, `partition(objects, level)`.
- *
- * @param {Array<{key: string, size?: number, uploaded?: string, contentType?: string}>} objects  the flat key space
- * @param {string}   prefix       the open folder path ('' = root, 'a/b/' = two deep)
- * @param {Function} onPrefix     (prefix) => void
- * @param {{files: object[], index: number}|null} quickLook   the open Quick Look, or null
- * @param {Function} onQuickLook  (quickLook|null) => void — space opens / closes, ↑/↓ step while open
- * @param {Function} onPick       (file|null) => void — the picked file whenever it changes (a folder pick or an outside prefix change → null)
- * @param {Function} urlOf        (o) => string — the object's public URL for the preview image
- * @param {Function} kindOf       (o) => 'image' | 'video' | 'audio' | string
- * @param {Object}   kindLabel    kind → label shown when there is no visual preview
- * @param {Function} formatSize   (bytes) => string
- * @param {Function} formatDate   (isoString) => string — the row/preview date, ISO date-only by default
- * @param {Function} partition    (objects, level) => { folders: string[], files: object[] }
- * @param {Function} renderPreview  (file) => ReactNode — replaces the preview column's media frame (the facts stay — Dimensions and Length are read off whatever <img> / <video> / <audio> the node loads); without it images render the organism's <img>, everything else the DS KindPreview
- * @param {Function} renderDetails  (file) => ReactNode — rows under the preview column's facts (tags, an Edit action); absent, nothing is added
- * @param {number|string} height    controlled height — px as a number, or ANY CSS length (`'100%'`, `'60vh'`,
- *                                  `'calc(100dvh - 240px)'`) so the browser can fill the space it is given
- *                                  (kol-client-olina 2026-09-22); a CSS length draws no height grabber;
- *                                  omit for uncontrolled
- * @param {number}   defaultHeight  uncontrolled start height (528); min 240
- * @param {Function} onHeightChange (px) => void — on every drag step, always px; the consumer persists it
- * @param {number}   columnWidth    every column's start width (260); the preview column starts at 320; min 160
- * @param {Object}   columnWidths   the CONTROLLED counterpart to `onColumnResize` (ColumnBrowserWidthsPersist,
- *                                  kol-r2b2 2026-08-27): a map keyed by column index plus `'preview'` —
- *                                  `{ 0: 300, 2: 190, preview: 420 }` — the same shape the callback reports,
- *                                  so a consumer hands back what it stored. A key with no column is ignored;
- *                                  any column it does not name falls back to the drag state, then `columnWidth`
- * @param {Function} onColumnResize (index, px) => void — the column's index, or `'preview'`
- * @param {'inline'|'dock'} previewPlacement  the preview column after the last column (default), or docked at the right edge, the columns scrolling to its left; empty until something is shown
- * @param {Function} onDropFiles   (files, folderPath) => void — OS files dropped on a folder row or column; the consumer uploads
- * @param {string}   className    extra classes on the browser
- *
- * @param {Function} thumbnailFor  (o) => node — the 44px tile's content below the breakpoint; null falls back to the kind glyph. WHERE a thumbnail comes from is the consumer's: R2 and B2 serve originals, so a 44px tile can mean a 2 MB download
- * NOTE, both seams: the key/prefix they receive is the one the browser was GIVEN, verbatim. A
- * consumer that mounts a virtual root above real storage (multi-bucket browse hands these
- * `KOL-R2B2/<label>/…`) must strip its own prefix before it can look anything up or build a URL —
- * the browser has no idea which part of a path is yours (kol-r2b2 2026-09-04).
- * @param {Function} folderMeta  (prefix, view) => string — a folder's own meta line (`date · N items` in list, `N items` in grid). A SEAM, not a computation: counting by prefix is O(n) per folder, and a consumer that already holds a folder tree answers it for free
- * @param {boolean} tapSelects  below the breakpoint a file tap selects only, no Quick Look (a picker)
- * @param {'list'|'grid'} stackView  the mobile view below the breakpoint (default 'list'); `grid` is 3-up tiles, flat — a grid has nowhere to put an inline child list
- *
- * BELOW `md` (768) THIS IS A DIFFERENT TREE — one full-width inline-expanding
- * list, not columns (`ColumnBrowserStackMode`, kol-r2b2 2026-09-03, user-ruled
- * inline expand over push). `height` / `defaultHeight` / `onHeightChange`,
- * `columnWidth` / `columnWidths` / `onColumnResize` and the resize handles are
- * all DESKTOP-ONLY and inert there: a stored height is a value someone dragged
- * on a desktop, and the list takes the viewport instead. A file tap fires
- * `onQuickLook` rather than opening the preview column, so the consumer's
- * existing full-screen inspector is the phone's preview. Everything else —
- * `prefix`/`onPrefix`, `onPick`, the seams, the keyboard on a device that has
- * one — is unchanged.
- */
 
 /* the DS kinds (mediaKinds — kol-r2b2's classification, promoted 2026-08-27) */
 const defaultKindOf = dsKindOf
@@ -504,6 +413,97 @@ const MIN_H = 240
 const MIN_W = 160
 const PREVIEW_W = 320
 
+/**
+ * ColumnBrowser — Finder-style columns over a bucket. Finder-style Miller columns over a flat key space (kol-r2b2's
+ * `src/ColumnBrowser.jsx`, built and ruled there first — user 2026-08-27: "make
+ * it locally first, then ship it" — and shipped verbatim; ticket ColumnBrowser).
+ * The listing surface's FOLDER view: it replaces the folder rows above the
+ * files, it is not a card layout.
+ *
+ * One column per path segment of `prefix`: column 0 is the root level, column
+ * k the contents of the k-th folder on the path. Picking a folder sets the
+ * prefix to it (and so truncates deeper columns); picking a file highlights it
+ * and opens a PREVIEW column on the right — the image and its facts, as Finder
+ * does.
+ *
+ * Keyboard, Finder's: ↑/↓ move within the column (a folder opens its column as
+ * you land on it, a file previews), → steps into the open folder's column,
+ * ← steps back to the parent column. Space = Quick Look: `onQuickLook({ files,
+ * index })` over the column's files; while it is open ↑/↓ step the file off
+ * `window` (the overlay holds focus) and space closes — the opening keystroke
+ * bubbles from here and is ignored.
+ *
+ * Rows wear the DS Table's cell metrics (12px 16px, mono 12) with NO divider —
+ * the row is a rounded pill on a constant 4px inset, so selecting never shifts
+ * the layout (BrowsePageRulingsAndSeams, 2026-09-02). ONE fill on screen and it
+ * means selected: hover and the bare keyboard cursor paint nothing, the trail is
+ * `fg-02` and the deepest column holding a selection is `fg-04`.
+ * Height defaults to 528px = 12 rows × 44px (user ruling); columns scroll. Both
+ * the height and every column's width are DRAGGABLE, Finder-style
+ * (ColumnBrowserResize, kol-r2b2 2026-08-27 — user: "column height drag yes and
+ * individual column width drag" · "that should be a set in ds"): a strip along
+ * the browser's bottom edge (`row-resize`) and one on each column's right edge
+ * (`col-resize`, the border already there is the visual — the strip is the hit
+ * area). Each strip carries the estate's GRAB PILL: hidden at rest, woken by
+ * pointer PROXIMITY (`useGrabEdge`, the rail's hook) and travelling along the
+ * line to meet the cursor. Pointer events with `setPointerCapture`, no library;
+ * native CSS `resize:` was rejected.
+ *
+ * The app-owned bits are SEAMS with working defaults: `urlOf(o)` (the preview
+ * image — no URL, no image), `kindOf(o)` (image / video / audio / file from
+ * `contentType`), `kindLabel`, `formatSize`, `partition(objects, level)`.
+ *
+ * @param {Array<{key: string, size?: number, uploaded?: string, contentType?: string}>} objects  the flat key space
+ * @param {string}   prefix       the open folder path ('' = root, 'a/b/' = two deep)
+ * @param {Function} onPrefix     (prefix) => void
+ * @param {{files: object[], index: number}|null} quickLook   the open Quick Look, or null
+ * @param {Function} onQuickLook  (quickLook|null) => void — space opens / closes, ↑/↓ step while open
+ * @param {Function} onPick       (file|null) => void — the picked file whenever it changes (a folder pick or an outside prefix change → null)
+ * @param {Function} urlOf        (o) => string — the object's public URL for the preview image
+ * @param {Function} kindOf       (o) => 'image' | 'video' | 'audio' | string
+ * @param {Object}   kindLabel    kind → label shown when there is no visual preview
+ * @param {Function} formatSize   (bytes) => string
+ * @param {Function} formatDate   (isoString) => string — the row/preview date, ISO date-only by default
+ * @param {Function} partition    (objects, level) => { folders: string[], files: object[] }
+ * @param {Function} renderPreview  (file) => ReactNode — replaces the preview column's media frame (the facts stay — Dimensions and Length are read off whatever <img> / <video> / <audio> the node loads); without it images render the organism's <img>, everything else the DS KindPreview
+ * @param {Function} renderDetails  (file) => ReactNode — rows under the preview column's facts (tags, an Edit action); absent, nothing is added
+ * @param {number|string} height    controlled height — px as a number, or ANY CSS length (`'100%'`, `'60vh'`,
+ *                                  `'calc(100dvh - 240px)'`) so the browser can fill the space it is given
+ *                                  (kol-client-olina 2026-09-22); a CSS length draws no height grabber;
+ *                                  omit for uncontrolled
+ * @param {number}   defaultHeight  uncontrolled start height (528); min 240
+ * @param {Function} onHeightChange (px) => void — on every drag step, always px; the consumer persists it
+ * @param {number}   columnWidth    every column's start width (260); the preview column starts at 320; min 160
+ * @param {Object}   columnWidths   the CONTROLLED counterpart to `onColumnResize` (ColumnBrowserWidthsPersist,
+ *                                  kol-r2b2 2026-08-27): a map keyed by column index plus `'preview'` —
+ *                                  `{ 0: 300, 2: 190, preview: 420 }` — the same shape the callback reports,
+ *                                  so a consumer hands back what it stored. A key with no column is ignored;
+ *                                  any column it does not name falls back to the drag state, then `columnWidth`
+ * @param {Function} onColumnResize (index, px) => void — the column's index, or `'preview'`
+ * @param {'inline'|'dock'} previewPlacement  the preview column after the last column (default), or docked at the right edge, the columns scrolling to its left; empty until something is shown
+ * @param {Function} onDropFiles   (files, folderPath) => void — OS files dropped on a folder row or column; the consumer uploads
+ * @param {string}   className    extra classes on the browser
+ *
+ * @param {Function} thumbnailFor  (o) => node — the 44px tile's content below the breakpoint; null falls back to the kind glyph. WHERE a thumbnail comes from is the consumer's: R2 and B2 serve originals, so a 44px tile can mean a 2 MB download
+ * NOTE, both seams: the key/prefix they receive is the one the browser was GIVEN, verbatim. A
+ * consumer that mounts a virtual root above real storage (multi-bucket browse hands these
+ * `KOL-R2B2/<label>/…`) must strip its own prefix before it can look anything up or build a URL —
+ * the browser has no idea which part of a path is yours (kol-r2b2 2026-09-04).
+ * @param {Function} folderMeta  (prefix, view) => string — a folder's own meta line (`date · N items` in list, `N items` in grid). A SEAM, not a computation: counting by prefix is O(n) per folder, and a consumer that already holds a folder tree answers it for free
+ * @param {boolean} tapSelects  below the breakpoint a file tap selects only, no Quick Look (a picker)
+ * @param {'list'|'grid'} stackView  the mobile view below the breakpoint (default 'list'); `grid` is 3-up tiles, flat — a grid has nowhere to put an inline child list
+ *
+ * BELOW `md` (768) THIS IS A DIFFERENT TREE — one full-width inline-expanding
+ * list, not columns (`ColumnBrowserStackMode`, kol-r2b2 2026-09-03, user-ruled
+ * inline expand over push). `height` / `defaultHeight` / `onHeightChange`,
+ * `columnWidth` / `columnWidths` / `onColumnResize` and the resize handles are
+ * all DESKTOP-ONLY and inert there: a stored height is a value someone dragged
+ * on a desktop, and the list takes the viewport instead. A file tap fires
+ * `onQuickLook` rather than opening the preview column, so the consumer's
+ * existing full-screen inspector is the phone's preview. Everything else —
+ * `prefix`/`onPrefix`, `onPick`, the seams, the keyboard on a device that has
+ * one — is unchanged.
+ */
 export default function ColumnBrowser({
   objects = [],
   prefix = '',
@@ -540,7 +540,7 @@ export default function ColumnBrowser({
   columnWidth = 260,
   columnWidths,
   onColumnResize,
-  /* RIGHT-CLICK AND DROP, handed down (2026-09-21). `onRowContextMenu(event, { type, path, o })`
+  /* RIGHT-CLICK AND DROP, handed down (2026-09-21). `onRowContextMenu(event, info)` (`info` is `{ type, path, o }`)
    * and `dragFor(path)` are the page's; this component owns the geometry of a row, never what a
    * row can have done to it. Absent, the columns behave exactly as they did. */
   onRowContextMenu,

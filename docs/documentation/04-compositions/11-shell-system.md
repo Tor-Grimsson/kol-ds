@@ -68,7 +68,7 @@ import {
   PageShell, PageBleed,
   ContentFilters, TabStrip, GridCard,
   SettingsScaffold, LabeledControlSection, LabelRow,
-  WalkthroughPanel, ShortcutsOverlay (lives in kol-component since 0.228.0, re-exported), Logomark,
+  WalkthroughPanel, ShortcutsOverlay (lives in kol-component since 0.228.0, re-exported), VectorLoader,
 } from '@kolkrabbi/kol-shell'
 ```
 
@@ -76,7 +76,7 @@ import {
 
 **The rail's list fades at its foot (kol-shell 0.61.0, 2026-10-02).** `NavRail`'s rows sit in their own scroll region between the mark and the pinned bottom rows; a list longer than the window scrolls and runs out under a 3rem fade — the workshop rail's mask — instead of being cut by the edge. `fade` (default `true`) on `NavRail`, `railFade` on `AppShell`; `false` draws the list plain.
 
-**`NavRail` lives in kol-component (2026-10-22, the one nav rail).** `NavRail`, `Logomark` and `RailSlotProvider` / `useRailSlot` moved out of kol-shell, which re-exports all of them — every import from `@kolkrabbi/kol-shell` keeps working. `NavRail variant="site"` is the site sidebar that was kol-framework's `SideNav`, carried class-for-class; `SideNav` is now that variant under its old name, on the retirement ledger, with react-router and the ThemeToggle wired in. A site needs no kol-shell for its sidebar — the `PageHeader` precedent.
+**`NavRail` lives in kol-component (2026-10-22, the one nav rail).** `NavRail`, `Logomark` (now `VectorLoader`; the old name dropped in kol-shell 0.143.0) and `RailSlotProvider` / `useRailSlot` moved out of kol-shell, which re-exports all of them — every import from `@kolkrabbi/kol-shell` keeps working. `NavRail variant="site"` is the site sidebar that was kol-framework's `SideNav`, carried class-for-class; `SideNav` is now that variant under its old name, on the retirement ledger, with react-router and the ThemeToggle wired in. A site needs no kol-shell for its sidebar — the `PageHeader` precedent.
 
 **How a section opens is opt-in (kol-shell, 2026-10-06 · 2026-10-22).** Two independent choices, both off by default:
 
@@ -91,7 +91,9 @@ import {
   router's element as children. No react-router dependency.
 - **Icons** — resolved through the consumer's registry via Button's
   `iconComponent` seam; `ContentFilters` needs `filter` + `search` (in the DS
-  set; the seam accepts any renderer).
+  set; the seam accepts any renderer). Since kol-shell 0.142.0 the same seam reaches the phone
+  nav and the rail trigger (`AppFloatNav`, `RailTrigger`, `RailFlyout` take `iconComponent`), so an
+  app's own mark (kol-identity) is drawn by its renderer, never looked up by name.
 - **Chrome in kol-theme** — `kol-components-shell.css`:
   `--kol-shell-rail-width` is **live** (theme ≥0.80.0) — the sidenav's width in
   its current state, `0px` while hidden — for consumers that offset a fixed
@@ -136,7 +138,7 @@ import {
   `kol-mono-12`, the section labels `kol-helper-14` — kol-monitor's page of 2026-09-02 was the source.
 - **`CatalogPage mode`** (shell ≥0.77.0): `fixed` is the app tier's default (the `app` and `catalog` presets), `scroll` the site tier's (`capped`, `shelf`) — the page at the viewport's height, the
   catalog scrolling in its own region to the page's edge; Home's New and Walkthrough in the masthead's round button and its sheet (the phone More's rows, 2026-10-23), no foot row
-  (plan-2026-10-23 § 4.12, his idea, shown on `apps/studio-hub` as Home B).
+  (plan-2026-10-23 § 4.12, his idea, shown on the studio hub as Home B; `apps/layouts`, `/app/studio` since 2026-12-05).
 - **Grid geometry (documented default):** catalog grid = **up to** six tracks,
   gap 24 · list = up to four, gap 8 — a CEILING WITH A FLOOR, the same law
   `ContentCollection` carries (2026-09-01): the floor is `CatalogPage
@@ -247,7 +249,7 @@ Both phone navs ship (2026-10-23 — *"fxr on mobile uses the bottom a lot … w
 bar's labels wear the rail's row type and ink — `kol-helper-12 uppercase`, oq-64 at rest, oq-96 on the route, the
 20px glyph — from one constant (`hooks/railRow.js`) that `NavRail` and `TabsRow`'s phone tab both read.
 `barHiddenOn` (paths) lets the bar step aside for a tool: on one, the bar unmounts and `--kol-shell-bar-h` is 0,
-so the canvas takes the full height (studio-hub: `/studio` and under `/chrome`). Below `md` a `CatalogPage`
+so the canvas takes the full height (the studio hub: `/studio` and under `/chrome`). Below `md` a `CatalogPage`
 draws rows — the preset's row, no LIST / GRID strip (`phoneLayout="grid"` opts back) — and `HubHome`'s
 `touch.doors` are an opt-in 2 × 2 of large buttons above them (`CatalogPage lead`; fxr's chromes). `PageShell`'s
 heights are `100dvh` with `100vh` as the fallback, so a fixed page's foot sits above iOS Safari's chrome.

@@ -59,7 +59,7 @@ export default defineConfig({
   // mdx MUST precede react: it compiles .mdx → JSX, which react then transforms.
   // `providerImportSource` lets MDXProvider inject the shared component map, so
   // a doc gets <Preview>, <ApiTable> etc. without importing them per file.
-  plugins: [iconTreatmentMoves(), quietGlobChanges(), devFavicon({ label: 'K' }), loaderApp({ graphic: '../packages/icons/src/kol-icon-set-identity/kol-ds/kol-ds-wordmark.svg', size: 840 }), 
+  plugins: [iconTreatmentMoves(), quietGlobChanges(), devFavicon({ label: 'K' }), loaderApp({ graphic: './node_modules/@kolkrabbi/kol-identity/src/kol-icon-set-identity/kol-ds/kol-ds-wordmark.svg', size: 840 }), 
     /* include: .mdx ONLY — the plugin also claims .md by default, which turns
        every `?raw` markdown import (the docs vault, the lobby queue) into a
        compiled module and breaks the markdown engine downstream. */
@@ -79,6 +79,8 @@ export default defineConfig({
   resolve: {
     dedupe: ['react', 'react-dom'],
   },
+  /* kol-identity builds its name list with import.meta.glob, which prebundling would ship empty */
+  optimizeDeps: { exclude: ['@kolkrabbi/kol-identity'] },
   /* the moves log is written by the middleware above, and _tmp/ is scratch — neither should ever wake HMR */
   server: {
     host: true,

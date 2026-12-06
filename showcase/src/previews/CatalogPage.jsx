@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Button, MenuRow, SectionText } from '@kolkrabbi/kol-component'
 import { CatalogPage } from '@kolkrabbi/kol-shell'
+import { IconIdentity } from '@kolkrabbi/kol-identity'
 
 export const stage = 'full'
 /* `catalog` = the app tier's Home / Library page · `app` = an app's saved files (preset) · `shelf` = the whole deck page as one word (preset) */
@@ -30,7 +31,7 @@ export default function CatalogPagePreview({ variant = 'catalog' }) {
   const [tour, setTour] = useState(false)
   const [favs, setFavs] = useState(() => new Set(['press']))
   const [files, setFiles] = useState(() => [
-    { id: 'f1', name: 'Morph W 1791484577796', savedAt: Date.parse('2026-10-22'), bytes: 18400, thumb: IMG(20), tags: ['poster', 'loop'], details: [{ label: 'Modules', value: 12 }, { label: 'Connections', value: 9 }] },
+    { id: 'f1', name: 'Morph W 1791484577796', savedAt: Date.parse('2026-10-22'), bytes: 18400, thumb: IMG(20), tags: ['poster', 'loop'], details: [{ label: 'Modules', value: 12 }, { label: 'Connections', value: 9 }], mark: { icon: <IconIdentity name="fxr" size={20} />, label: 'FXR', of: 'App' } },
     { id: 'f2', name: 'Poster 04', savedAt: Date.parse('2026-10-20'), bytes: 6200, tags: ['poster'], details: [{ label: 'Layers', value: 3 }] },
     { id: 'f3', name: 'Loop study', savedAt: Date.parse('2026-10-18'), bytes: 41000, thumb: IMG(200), tags: ['loop'], details: [{ label: 'Layers', value: 5 }] },
   ])
@@ -49,7 +50,7 @@ export default function CatalogPagePreview({ variant = 'catalog' }) {
         searchKeys={['name']}
         toCard={(f) => ({
           key: f.id, title: f.name, date: f.savedAt, size: f.bytes, media: f.thumb,
-          tags: f.tags, details: f.details,
+          tags: f.tags, details: f.details, mark: f.mark,
           onTags: (tags) => write(f.id, (fs, i) => fs.map((x, j) => (j === i ? { ...x, tags } : x))),
           download: () => {},
           verbs: {

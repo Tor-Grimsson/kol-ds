@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-dashboards
 
+## 0.19.1 — 2026-12-06
+
+- `Card`'s tab label carries its type on its own element inside the Button, where a type class on the Button fought the size's own. Drawn the same.
+
 ## 0.19.0 — 2026-12-05
 
 Needs kol-theme ≥ 0.252.0 (peer floor raised: the `--kol-app-*` tokens live there).

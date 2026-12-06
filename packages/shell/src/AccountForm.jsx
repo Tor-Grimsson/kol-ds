@@ -4,7 +4,7 @@ import { Button, Input, floatSurfaceClass } from '@kolkrabbi/kol-component'
 /* taxonomy-ok: molecule — Inputs + a Button */
 
 /**
- * AccountForm — Sign in, sign up, request an invite, drawn from data. (FloatingStyleAndSignInDemos, kol-fxr 2026-10-30,
+ * AccountForm — A sign-in form drawn from data. Sign in, sign up, request an invite, drawn from data. (FloatingStyleAndSignInDemos, kol-fxr 2026-10-30,
  * canvas Round 3 — fxr's FrameC form, carried: *"fxr can pass data (its rows, its sign-in page) with no local styling"*.)
  * The order is the frames': the eyebrow, the fields, the line linking the other page, then the button.
  *

@@ -3,7 +3,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 /* taxonomy-ok: molecule — one contents row as a card: label · title · meta · the arrow */
 
 /**
- * IndexCard — The contents card: a chapter or page as one linked card — a label, the title, one small line and the arrow
+ * IndexCard — A chapter or page as one linked card. The contents card: a chapter or page as one linked card — a label, the title, one small line and the arrow
  * (kol-branding's IndexCard, the in-page anchor half). The brand book's Chapters, a folder's DocumentIndex and the site
  * markdown page's Chapters are lists of these (`Contents`). Its own file since 2026-11-08 (it was private to
  * DocumentIndex.jsx) so the brand chapter card is one component, in code and in the Figma library.

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { AppHub, PageShell } from '@kolkrabbi/kol-shell'
 import { Button, Dropdown, PageHeader, SettingsChoice, SettingsSwitch, downloadBlob } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import logomark from '@kolkrabbi/kol-icons/identity/kolkrabbi/kolkrabbi-logomark.svg?url'
+import logomark from '@kolkrabbi/kol-identity/svg/kolkrabbi/kolkrabbi-logomark.svg?url'
 
 /* THE HUB'S REFERENCE APP (the app anatomy, 2026-09-26). Shell + Hub + a placeholder tool,
  * judged on its own: everything on screen except the tool page is kol-shell's `AppHub`. An
@@ -10,7 +10,7 @@ import logomark from '@kolkrabbi/kol-icons/identity/kolkrabbi/kolkrabbi-logomark
  *
  * HOME IS DATA (HubHomeContract, 2026-10-23): this app hands `HubHome` its files and the handlers,
  * and the Hub draws every card — the same card fxr, mirror and monitor get. The review surface for
- * the Studio shape is `apps/studio-hub`; this app is the Hub alone, as it was.
+ * the Studio shape is `apps/layouts` (`/app/studio`); this app is the Hub alone, as it was.
  *
  * Routing is the hash, so a reload lands where you were:  #/  home · #/tool · #/settings */
 

@@ -5,7 +5,7 @@ import TreeRow from './TreeRow.jsx'
 /* taxonomy-ok: molecule — TreeRow (molecule) + Button (atom) + kol-icons's Icon. */
 
 /**
- * LayerRow — A layer in a layers list: glyph · name · eye · lock. `Orbit field` (float-everything W8 row 119,
+ * LayerRow — A layer row with visibility and lock toggles. A layer in a layers list: glyph · name · eye · lock. `Orbit field` (float-everything W8 row 119,
  * 2026-11-04 — style-float--kol-ds-ui 48:3546). `TreeRow` at `xs` (26, a 14 glyph, the 11 name) with two toggles at its end:
  * the eye (`visible` · `onToggleVisible`) and the lock (`locked` · `onToggleLock`), each drawn only when its handler is
  * given (PropertyRail's selected line has an eye and no lock, plan-2026-11-12-float-rails-figma W8.1). The toggles stay

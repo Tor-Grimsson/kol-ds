@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-dashboards`
 - **Category:** charts
-- **Real-world usages found:** 21 across 9 files in 2 apps
-- **Weighted inbound:** 29★ across 9 edges — 2×4★ · 7×3★
-- **Used in:** kol-labs-monorepo, kol-website
+- **Real-world usages found:** 3 across 1 files in 1 apps
+- **Weighted inbound:** 4★ across 1 edges — 1×4★
+- **Used in:** kol-chess
 
 ## Who depends on this
 
@@ -12,15 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 5 | `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardComponents.jsx` |
-| 4 | 5 | `kol-website/apps/web/src/routes/workshop/DashboardComponents.jsx` |
-| 3 | 2 | `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardAnalysis.jsx` |
-| 3 | 2 | `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardMetrics.jsx` |
-| 3 | 2 | `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/MetricsLive.jsx` |
-| 3 | 2 | `kol-website/apps/web/src/routes/Metrics.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/apps/chess/src/pages/ChessMetrics.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardPerformance.jsx` |
-| 3 | 1 | `kol-website/_tmp/workshop-museum-elder/routes/workshop/ChessMetrics.jsx` |
+| 4 | 3 | `kol-chess/src/stats/StatsPage.jsx` |
 
 ## Import
 
@@ -30,52 +22,43 @@ import { DonutChart } from '@kolkrabbi/kol-dashboards'
 
 ## Real usage
 
-From `kol-apps/kol-labs-monorepo/apps/chess/src/pages/ChessMetrics.jsx`:
-
-```jsx
-<DonutChart segments={wdlSegments} size={240} thickness={32}
-            centerLabel={`${l.winRate.toFixed(1)}%`} />
-```
-
-From `kol-website/apps/web/src/routes/Metrics.jsx`:
+From `kol-chess/src/stats/StatsPage.jsx`:
 
 ```jsx
 <DonutChart
-              segments={devices.length > 0 ? devicesToSegments(devices) : [{ value: 1, label: 'No data', color: 'var(--kol-palette-blue)' }]}
-              size={120}
-              thickness={20}
-              centerLabel={totalSessions}
-              showLegend
-            />
+                  size={150}
+                  centerLabel={formatPercent(stats.totals.winPct)}
+                  showLegend
+                  segments={[
+                    { label: 'Wins', value: stats.totals.win, color: GREEN },
+                    { label: 'Draws', value: stats.totals.draw, color: BLUE },
+                    { label: 'Losses', value: stats.totals.loss, color: RED }
+                  ]}
+                />
 ```
 
-From `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardAnalysis.jsx`:
-
-```jsx
-<DonutChart segments={segments} size={200} thickness={28}
-                      centerLabel={`${metrics.winRate.toFixed(1)}%`} />
-```
-
-From `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardMetrics.jsx`:
+From `kol-chess/src/stats/StatsPage.jsx`:
 
 ```jsx
 <DonutChart
-                    segments={devices.length > 0 ? devicesToSegments(devices) : [{ value: 1, label: 'No data', color: 'var(--kol-palette-blue)' }]}
-                    size={140}
-                    thickness={24}
-                    centerLabel={totalSessions}
-                    showLegend
-                  />
+                  size={150}
+                  centerLabel={stats.totals.games.toLocaleString()}
+                  showLegend
+                  segments={terminationSegments(stats.terminations.byMethod)}
+                />
 ```
 
-From `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardMetrics.jsx`:
+From `kol-chess/src/stats/StatsPage.jsx`:
 
 ```jsx
 <DonutChart
-                    segments={sanityTypesToSegments(t)}
-                    size={140}
-                    thickness={24}
-                    centerLabel={String(sanityData.totalDocuments)}
-                    showLegend
-                  />
+                  size={150}
+                  centerLabel={stats.dominantClass}
+                  showLegend
+                  segments={stats.timeClasses.map((t, i) => ({
+                    label: `${t.timeClass} (${t.games.toLocaleString()})`,
+                    value: t.games,
+                    color: [GREEN, YELLOW, BLUE, RED][i % 4]
+                  }))}
+                />
 ```

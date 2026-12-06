@@ -22,8 +22,8 @@ import { Tooltip } from '../utilities/Popover.jsx'
  *
  * Ships from this file: `CanvasZoomContext`, `CanvasFrame` (the bare scale
  * layer), `CanvasEditor` (the letterbox, default export), `PanZoomViewport` (pan +
- * zoom + rulers + guides — deprecated, the engine is the hook), `PanViewport` (pan
- * only — deprecated) and `useFps` (re-exported from the hook).
+ * zoom + rulers + guides — deprecated, the engine is the hook) and `useFps`
+ * (re-exported from the hook). `PanViewport` (pan only) dropped in 0.412.0.
  *
  * Ported from kol-fxr's editor with three app-couplings dropped (per lobby
  * spec): the static `ASPECTS` table → an `aspects` prop (+ DEFAULT_ASPECTS);
@@ -265,107 +265,6 @@ export default function CanvasEditor({
     >
       {letterbox}
     </PanZoomViewport>
-  )
-}
-
-/**
- * @deprecated 2026-10-23 → `CanvasEditor panEnabled` (the engine is `useCanvasViewport`); kept so a consumer composing its own viewport keeps resolving.
- * PanViewport — Space + drag pan wrapper. **Pan only, no zoom.**
- *
- * Kept for a consumer composing its own viewport, and because it is what
- * shipped. An editor wants `PanZoomViewport` (below): this one publishes no
- * `CanvasZoomContext`, so editing chrome inside it cannot stay
- * screen-constant, which is the defect kol-fxr measured on 2026-09-03.
- *
- * Hold Space → cursor `grab`. Mousedown while held → drag-pan, cursor
- * `grabbing`. The pan transform applies to the child div that holds the frame;
- * the viewport itself stays fixed. Pointer events on the transform layer
- * disable while Space is held so layer-level mousedowns don't fire mid-pan.
- * At rest the cursor is left unset so a consumer's tool cursor shows through.
- *
- * @param {ReactNode} backdrop  placed behind the frame (grid / dark bg); the
- *                              consumer owns its sizing (oversize it so panning
- *                              never reveals an edge)
- * @param {ReactNode} children  the letterboxed frame
- */
-export function PanViewport({ backdrop, children }) {
-  const [spaceHeld, setSpaceHeld] = useState(false)
-  const [pan, setPan]             = useState({ x: 0, y: 0 })
-  const [dragging, setDragging]   = useState(false)
-  const dragStart                 = useRef(null)
-
-  useEffect(() => {
-    const isInputTarget = (el) =>
-      el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)
-    const onKeyDown = (e) => {
-      if (e.code === 'Space' && !isInputTarget(e.target)) {
-        e.preventDefault()
-        setSpaceHeld(true)
-      }
-    }
-    const onKeyUp = (e) => {
-      if (e.code === 'Space') {
-        setSpaceHeld(false)
-        setDragging(false)
-        dragStart.current = null
-      }
-    }
-    window.addEventListener('keydown', onKeyDown)
-    window.addEventListener('keyup', onKeyUp)
-    return () => {
-      window.removeEventListener('keydown', onKeyDown)
-      window.removeEventListener('keyup', onKeyUp)
-    }
-  }, [])
-
-  useEffect(() => {
-    if (!dragging) return
-    const onMove = (e) => {
-      if (!dragStart.current) return
-      setPan({
-        x: e.clientX - dragStart.current.x,
-        y: e.clientY - dragStart.current.y,
-      })
-    }
-    const onUp = () => {
-      setDragging(false)
-      dragStart.current = null
-    }
-    window.addEventListener('mousemove', onMove)
-    window.addEventListener('mouseup', onUp)
-    return () => {
-      window.removeEventListener('mousemove', onMove)
-      window.removeEventListener('mouseup', onUp)
-    }
-  }, [dragging])
-
-  const onMouseDown = (e) => {
-    if (!spaceHeld) return
-    e.preventDefault()
-    dragStart.current = { x: e.clientX - pan.x, y: e.clientY - pan.y }
-    setDragging(true)
-  }
-
-  const cursor = dragging ? 'grabbing' : spaceHeld ? 'grab' : undefined
-
-  return (
-    <div
-      className="relative w-full h-full overflow-hidden select-none"
-      style={cursor ? { cursor } : undefined}
-      onMouseDown={onMouseDown}
-    >
-      <div
-        className="absolute inset-0"
-        style={{
-          transform:     `translate(${pan.x}px, ${pan.y}px)`,
-          transition:    dragging ? 'none' : 'transform 120ms ease-out',
-          pointerEvents: spaceHeld ? 'none' : 'auto',
-        }}
-      >
-        {backdrop}
-        <div className="relative w-full h-full">{children}</div>
-      </div>
-    </div>
   )
 }
 

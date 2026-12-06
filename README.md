@@ -8,7 +8,7 @@ This repo is the source of truth. The older copies in `kol-monorepo` are downstr
 
 ## Packages
 
-All published under `@kolkrabbi/*`. The UI tier is a four-layer stack — `theme ← icons ← component ← framework` — with six standalone **domain** packages above it and a clients tier alongside. See [`docs/documentation/00-overview/01-package-topology.md`](docs/documentation/00-overview/01-package-topology.md) for the full map.
+All published under `@kolkrabbi/*`. The UI tier is a four-layer stack — `theme ← icons ← component ← framework` — with five standalone **domain** packages above it and a clients tier alongside. See [`docs/documentation/00-overview/01-package-topology.md`](docs/documentation/00-overview/01-package-topology.md) for the full map.
 
 | Package | Tier | What it is |
 | --- | --- | --- |
@@ -20,12 +20,11 @@ All published under `@kolkrabbi/*`. The UI tier is a four-layer stack — `theme
 | `kol-dashboards` | Domain | Analytics — card family, hand-rolled SVG charts (no d3), `MetricsDashboard`. |
 | `kol-chess` | Domain | Chess board + apparatus + pieces + a bundled `./data` adapter. |
 | `kol-content` | Domain | CMS — the `/stack` (blog) + `/work` (portfolio) Sanity streams. |
-| `kol-foundry` | Domain | Type-specimen apparatus + the font-facing set (TextPressure, TypeSample, …). |
 | `kol-store` | Domain | Commerce — `ProductDetailLayout`, `PriceDisplay`, marquee. |
 | `kol-media-client` | Client | Read-only client for the kol-media CDN. Plain ESM, no React. |
-| `kol-brand-template` | Brand | The brand-manifest schema — the blank slate copied per client. |
-| `kol-brand` | Brand | Kolkrabbi's own manifest + logo SVGs. Public-safe. |
 | `kol-scrape` | Tool | Zero-dep presence/press scraper CLI. |
+
+The brand side (kol-styleguide, kol-brand-template, kol-brand, kol-print, kol-deck, kol-resume, kol-identity) is published from kol-branding since 2026-12-05, and the foundry system lives in kol-website.
 
 ## Consuming
 
@@ -53,14 +52,13 @@ CSS cascade order is load-bearing — import in exactly this order:
 @source "../node_modules/@kolkrabbi/kol-component/src";
 @source "../node_modules/@kolkrabbi/kol-content/src";
 @source "../node_modules/@kolkrabbi/kol-dashboards/src";
-@source "../node_modules/@kolkrabbi/kol-foundry/src";
 @source "../node_modules/@kolkrabbi/kol-framework/src";
 @source "../node_modules/@kolkrabbi/kol-icons/src";
 @source "../node_modules/@kolkrabbi/kol-store/src";
 @source "../node_modules/@kolkrabbi/kol-workshop/src";
 ```
 
-Only `kol-theme` (CSS-only) and the non-UI packages (`kol-media-client`, `kol-brand*`, `kol-scrape`) need no line. Newly added `@source` paths need a dev-server restart — HMR won't pick them up.
+Only `kol-theme` (CSS-only) and the non-UI packages (`kol-media-client`, `kol-scrape`) need no line. Newly added `@source` paths need a dev-server restart — HMR won't pick them up.
 
 ```jsx
 import { Button, Tag } from '@kolkrabbi/kol-component'

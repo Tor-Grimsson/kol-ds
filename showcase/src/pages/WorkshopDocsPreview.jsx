@@ -1,6 +1,7 @@
 import { Routes, Route, Link } from 'react-router-dom'
 import { ShellLayout, TagModeProvider, DocumentationReader } from '@kolkrabbi/kol-workshop'
 import { buildInventory } from '@kolkrabbi/kol-workshop/engine'
+import { KolkrabbiWordmark, WorkshopWordmark } from '../lib/marks.jsx'
 
 /* Live dogfood of @kolkrabbi/kol-workshop — the real shell + docs viewer fed
  * showcase-local sample markdown via the content-injection seam. */
@@ -55,6 +56,8 @@ export default function WorkshopDocsPreview() {
             <ShellLayout
               routes={NAV}
               basePath={basePath}
+              siteMark={<KolkrabbiWordmark />}
+              mark={<WorkshopWordmark />}
               brandLogoAlt="Workshop"
               renderSidebar={() => <DocsSidebar />}
               searchItems={searchItems}

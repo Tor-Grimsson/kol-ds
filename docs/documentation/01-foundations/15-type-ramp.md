@@ -3,8 +3,8 @@ title: Type ramp
 type: reference
 status: draft
 created: 2026-11-14
-updated: 2026-12-05
-description: The size ramp, the styles built on it, and the reading styles that use them
+updated: 2026-12-06
+description: The size ramp and its styles
 aliases:
   - type-ramp
   - size-ramp
@@ -22,6 +22,7 @@ sources:
   - "Figma: ○ type--kol-ds-ui mmBE8t8EcxSdN7g4bUeHok, frame 1:3828 (UI font options)"
 tags:
   - domain/tokens
+  - domain/typography
 related:
   - "[[03-typography|type classes]]"
   - "[[12-typography-lookup|type lookup]]"
@@ -93,7 +94,9 @@ Label runs about 130%. Display and Heading fall toward and below 100% as they gr
 
 Line heights are worked out from the formulas below; check them on the type-size-ramp sheet before they become tokens.
 
-## Tracking — per font, not per step
+## Tracking
+
+Per font, not per step.
 
 | Font | Tracking | Status |
 |---|---|---|
@@ -102,12 +105,16 @@ Line heights are worked out from the formulas below; check them on the type-size
 | Special Gothic | its own curve | to set; the library's `sans` styles carry 0 on every step |
 | JetBrains Mono | its own curve | to set |
 
-## Guidelines — not rules
+## Guidelines
+
+Not rules.
 
 - The UI rarely needs text under 11px; the ramp goes to 6 so nothing is ever missing.
 - UI headings usually stay at or under about 32px (twice a 16px body); the larger steps are for the website and brand.
 
-## Ramp, style, set
+## Layers
+
+Ramp, style, set.
 
 | Word | Is | Is not |
 |---|---|---|
@@ -118,21 +125,25 @@ Line heights are worked out from the formulas below; check them on the type-size
 Fonts per role (2026-11-14, display face since the TG Rot default): TG Rot for display and headings, Inter for text, JetBrains Mono for labels.
 A new style picks a step and joins a set; if no step fits, the ramp changes on purpose.
 
-## The reading styles — MarkdownPage's three variants
+## Reading styles
+
+MarkdownPage's three variants.
 
 The text sets serve one component: **`MarkdownPage`** (kol-framework), whose `variant` picks the reading style. The
 styles live in `packages/framework/src/markdownVariants.js`, shared with kol-content's `PortableTextRenderer`.
 
 | Variant | Is | Root class | Shown in |
 |---|---|---|---|
-| `research` (default) | the document sheet: a long document on the `.kol-sheet` style, with numbered paragraphs and footnotes | `.kol-sheet` | `apps/document` |
+| `research` (default) | the document sheet: a long document on the `.kol-sheet` style, with numbered paragraphs and footnotes | `.kol-sheet` | kol-branding's document app |
 | `article` | the website article | `.kol-prose` | the website's articles |
 | `site` | the brand-guide text style, on `SiteLayout` (not "the website"): page hero, chapter cards, one section per heading | `.kol-prose` in a page wash | brand pages |
 
-"Document" in KOL names this sheet style (`apps/document`, `DocumentView`, `DocumentLibrary`), so it is not free
+"Document" in KOL names this sheet style (kol-branding's document app, `DocumentView`, `DocumentLibrary`), so it is not free
 as a package name.
 
-## Formulas — starting points, not the rule
+## Formulas
+
+Starting points, not the rule.
 
 Logged 2026-11-14 to build on, not to apply as they are.
 
@@ -142,7 +153,9 @@ Logged 2026-11-14 to build on, not to apply as they are.
 | Line height by size | the ratio falls as size grows: about 140–150% for text, 115–120% for headings, 100–105% for display | leading that shrinks optically with size |
 | Line height from 64px to 128px | headings and display dip below 100%, down to about 90–95% at the top of the range | tight display lockups; each step holds its own percentage, no extra prop |
 
-## Classes with no ramp step
+## Off ramp
+
+Classes with no ramp step.
 
 Read 2026-12-04 from the type CSS. Each class below writes its size and line height as raw values, so its Figma style
 has no ramp variable to bind. The nearest step is named, not set.
@@ -333,7 +346,9 @@ count. Wordmark: its right edge against the first header icon's left edge (179 a
   other three: `inter` T2 20, `jetbrains-mono` T3 18, `malromur` T1 24. Not set; listed here.
 - WebKit draws the header icons blank in the headless run (the buttons are there and measured); not looked into.
 
-## The Special Gothic test — in Right Grotesk's place
+## Special Gothic
+
+The test, in Right Grotesk's place.
 
 **The swap was the default from kol-theme 0.250.0 to the TG Rot default** (2026-12-03, plan-2026-12-03-special-gothic-replaces-right-grotesk).
 The family tokens copy the Figma library's `kol-typography` column `Special Gothic`, row for row, and keep their names:

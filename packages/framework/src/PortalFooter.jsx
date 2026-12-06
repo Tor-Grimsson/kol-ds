@@ -1,8 +1,13 @@
 /**
  * PortalFooter — site footer chrome.
  *
- * Zero-prop: the Kolkrabbi favicon mark + credit line (portal default,
- * unchanged). Opt-in slots turn it into a full site footer:
+ * Zero-prop: the credit line, with the host's mark beside it when passed.
+ *   mark     node — the minimal footer's mark, drawn 32 square in the link (the slot,
+ *            0.77.0: the host passes it, e.g. kol-identity's kolkrabbi-favicon.svg?url
+ *            in an <img>). Not passed, the link is empty (0.78.0: the read of
+ *            `/identity/kolkrabbi/kolkrabbi-favicon.svg` left). It does not turn on
+ *            the full footer.
+ * Opt-in slots turn it into a full site footer:
  *   brand    node — brand block (wordmark/logo), top-left.
  *   columns  [{ title, links: [{ label, href }] }] — link columns, top-right.
  *   socials  [{ label, href, icon? }] — bottom-bar strip; icon node optional,
@@ -11,7 +16,7 @@
  *   children node — escape hatch, rendered between columns and the bottom bar.
  * Links are plain <a href> — router-agnostic. Strings render as authored.
  */
-export default function PortalFooter({ brand, columns, socials, note, children }) {
+export default function PortalFooter({ mark, brand, columns, socials, note, children }) {
   const year = new Date().getFullYear()
   const hasColumns = columns?.length > 0
   const hasSocials = socials?.length > 0
@@ -25,7 +30,7 @@ export default function PortalFooter({ brand, columns, socials, note, children }
           rel="noopener"
           aria-label="Kolkrabbi Vinnustofa"
         >
-          <img src="/identity/kolkrabbi/kolkrabbi-favicon.svg" alt="" width="32" height="32" />
+          {mark}
         </a>
         <p className="kol-helper-12 text-meta">
           <a href="https://kolkrabbi.io" target="_blank" rel="noopener" className="hover:text-strong">

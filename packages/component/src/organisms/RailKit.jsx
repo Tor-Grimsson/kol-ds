@@ -38,24 +38,24 @@ import { RAIL_ROW } from '../hooks/railRow.js'
 /* RailHeader is its own molecule (molecules/RailHeader.jsx, 2026-11-12 — the default and float headers, one component); the kit ships it */
 export { default as RailHeader } from '../molecules/RailHeader.jsx'
 
-/** RailTabs — segmented tabs across the rail: `tabs` `[{ value, label }]`, controlled by `value` / `onChange`. */
+/** RailTabs — Segmented tabs across the rail. segmented tabs across the rail: `tabs` `[{ value, label }]`, controlled by `value` / `onChange`. */
 export function RailTabs({ tabs = [], value, onChange, ariaLabel = 'Tabs', className = '' }) {
   return <ButtonGroup layout="joined" size="sm" className={`w-full ${className}`.trim()} options={tabs} value={value} onChange={onChange} ariaLabel={ariaLabel} />
 }
 
-/** RailHint — one quiet line of guidance under a row or a group; a sentence, never a label. */
+/** RailHint — One quiet line of guidance. one quiet line of guidance under a row or a group; a sentence, never a label. */
 export function RailHint({ children, className = '' }) {
   return <p className={`kol-mono-10 text-meta ${className}`.trim()}>{children}</p>
 }
 
-/** RailActions — the rail's buttons: stacked full width (default), or `row` for a line of icon buttons. */
+/** RailActions — The rail's buttons, stacked or in a row. the rail's buttons: stacked full width (default), or `row` for a line of icon buttons. */
 export function RailActions({ row = false, children, className = '' }) {
   return row
     ? <div className={`flex items-center gap-2 ${className}`.trim()}>{children}</div>
     : <div className={`flex flex-col gap-2 [&>*]:w-full ${className}`.trim()}>{children}</div>
 }
 
-/** RailFoot — the pinned foot for Rail's `footer` slot: its own tabs when it has them, then the slot (the rule is the Rail's band, 2026-10-25). */
+/** RailFoot — The pinned foot of a rail. the pinned foot for Rail's `footer` slot: its own tabs when it has them, then the slot (the rule is the Rail's band, 2026-10-25). */
 export function RailFoot({ tabs, value, onChange, ariaLabel = 'Foot tabs', children, className = '' }) {
   return (
     <div className={`flex flex-col gap-4 ${className}`.trim()}>
@@ -65,7 +65,7 @@ export function RailFoot({ tabs, value, onChange, ariaLabel = 'Foot tabs', child
   )
 }
 
-/** RailNav — the collapsed nav rail's icon column inside a rail: `items` `[{ id, icon, label }]`, the active `value`,
+/** RailNav — The nav rail's icon column inside a rail. the collapsed nav rail's icon column inside a rail: `items` `[{ id, icon, label }]`, the active `value`,
  *  `onChange(id)`. The nav rail's own geometry and ink (48 wide, `px-2 gap-2 pt-4`, md nav buttons with the 20 glyph at
  *  oq-96, `aria-current` on the active one, the DS tooltip to the right), no edge of its own (his review 2026-10-25:
  *  *"remove the border on the bottom rail siderail"*) — so a bottom rail over the nav rail carries its views exactly

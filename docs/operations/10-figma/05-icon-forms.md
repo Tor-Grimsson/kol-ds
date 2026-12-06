@@ -3,9 +3,9 @@ title: Icon forms
 type: reference
 status: active
 created: 2026-11-21
-updated: 2026-12-03
+updated: 2026-12-06
 verified: 2026-11-21
-description: How an icon is built in the iconset Figma file, from drawn part to form to base to build output to category, with the line form as the worked example
+description: How an icon is built in Figma
 aliases:
   - icon forms
   - form base

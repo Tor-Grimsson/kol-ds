@@ -1,8 +1,7 @@
 /**
  * icon-set.mjs — the icon set as the loader sees it, for the scripts (W19, 2026-11-20).
  *
- * `drawings()` → Map name → { name, set, group, path, svg }: every SVG file in the four sets (identity: the file named
- * like its folder). One flat drawing file per icon (W21.1, 2026-11-21: bases live in the Figma workshop, never in code).
+ * `drawings()` → Map name → { name, set, group, path, svg }: every SVG file in the sets. One flat drawing file per icon (W21.1, 2026-11-21: bases live in the Figma workshop, never in code).
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, dirname, relative } from 'node:path'
@@ -15,11 +14,10 @@ const walk = (d) => readdirSync(d).flatMap((e) => {
 })
 export function drawings(src = ICONS_SRC) {
   const out = new Map()
-  for (const set of ['interface', 'editor', 'signal', 'identity', 'external']) {
+  for (const set of ['interface', 'editor', 'signal', 'external']) {
     for (const path of walk(join(src, `kol-icon-set-${set}`))) {
       const parts = relative(join(src, `kol-icon-set-${set}`), path).split('/')
       const name = parts.at(-1).slice(0, -4)
-      if (set === 'identity' && name !== parts.at(-2)) continue
       if (!out.has(name)) out.set(name, { name, set, group: parts.length > 1 ? parts.at(-2) : 'misc', path, svg: readFileSync(path, 'utf8') })
     }
   }

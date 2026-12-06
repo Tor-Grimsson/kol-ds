@@ -19,21 +19,23 @@ export const LAYERS = [
   { id: 'hub', label: 'Hub', what: 'The standard pages around the work — Home, Settings, the shortcuts sheet, the walkthrough. Opt-in, page by page. The Studio is the Hub plus the workstation pages — Library · Create · Use.', lives: 'kol-shell AppHub · AppStudio' },
   { id: 'catalog', label: 'Catalog', what: 'The ContentFilters page — masthead, filter + search, views, LIST · GRID, the cards.', lives: 'kol-shell CatalogPage' },
   { id: 'tool', label: 'Tool', what: 'The work itself. <tool> is the tool alone; <tool>-hub is Shell + Hub + the same tool.', lives: 'each tool’s own package' },
-  { id: 'fixture', label: 'Fixture', what: 'Fake, mutable data and the wiring hooks the apps share — no page of their own; apps/fixtures shows every one as data.', lives: 'apps/media-fixture · apps/workshop-fixture · apps/voyager-fixture · apps/fixtures' },
+  { id: 'fixture', label: 'Fixture', what: 'Fake, mutable data and the wiring hooks the apps share — no page of their own; apps/fixtures shows every one as data.', lives: 'apps/media-fixture · apps/workshop-fixture · apps/layouts-fixture · apps/fixtures' },
 ]
 
 const PWA = 'a web manifest with display: standalone + the Apple meta tags (public/apps/<name>.webmanifest)'
 
 /* layers = what the app is built from; packages = the KOL packages it takes; optIns = the
- * features it turns on; consumer = what a repo sets to ship the same thing */
+ * features it turns on; consumer = what a repo sets to ship the same thing. `run` and `open` (2026-12-05, plan-2026-12-05-brand-side-leaves-foundry-retires
+ * W3): the hubs and rails joined apps/layouts and the engine labs and catalog joined apps/tools, so their page is a route
+ * there; the brand apps left for kol-branding. */
 export const APPS = [
-  { name: 'markdown', layer: 'engine', port: 5184, what: 'The markdown engine alone — a doc beside what kol-markdown reads from it: rendered, frontmatter, structure, tags, inventory.',
+  { name: 'markdown', layer: 'engine', port: 5184, run: 'tools', open: '/apps/tools/markdown', what: 'The markdown engine alone — a doc beside what kol-markdown reads from it: rendered, frontmatter, structure, tags, inventory.',
     layers: ['Engine'], packages: ['kol-markdown', 'kol-workshop'], optIns: ['fixture: workshop-fixture'], consumer: 'Depend on @kolkrabbi/kol-markdown; it is plain ESM — no Vite, no React needed.' },
-  { name: 'search', layer: 'engine', port: 5185, run: 'search-app', what: 'Everything search — the ⌘K search modal, the results page with reasons and facets, / focus, and the tag graph.',
+  { name: 'search', layer: 'engine', port: 5184, run: 'tools', open: '/apps/tools/search', what: 'Everything search — the ⌘K search modal, the results page with reasons and facets, / focus, and the tag graph.',
     layers: ['Engine', 'Tool frame'], packages: ['kol-search', 'kol-component (ShellSearchOverlay)', 'kol-workshop (TagGraph)'], optIns: ['search engine', 'tag system', 'node graph', 'fixture: workshop-fixture'], consumer: 'Depend on @kolkrabbi/kol-search; index your items with createIndex, query with search, graph with tagGraph.' },
-  { name: 'growth', layer: 'engine', port: 5215, what: 'The growing line alone — one closed line growing into the orb and into an SVG path; the pointer pushes it, a press blasts it.',
+  { name: 'growth', layer: 'engine', port: 5184, run: 'tools', open: '/apps/tools/growth', what: 'The growing line alone — one closed line growing into the orb and into an SVG path; the pointer pushes it, a press blasts it.',
     layers: ['Engine', 'Hub'], packages: ['kol-growth', 'kol-component (GrowthLineStage)', 'kol-shell'], optIns: [], consumer: 'GrowthLineStage from @kolkrabbi/kol-component with a shape; or run @kolkrabbi/kol-growth Growth in your own loop.' },
-  { name: 'studio-hub', layer: 'hub', port: 5190, what: 'The Studio hub — the workstation shape around a studio: Home, Library, Create, Studio, Media, Sign in and Settings. The review surface for the apps that share this shape (fxr, mirror, monitor). Dark by default, installable to a phone\u2019s home screen.',
+  { name: 'studio-hub', layer: 'hub', port: 5212, run: 'layouts', open: '/apps/layouts/app/studio', what: 'The Studio hub — the workstation shape around a studio: Home, Library, Create, Studio, Media, Sign in and Settings. The review surface for the apps that share this shape (fxr, mirror, monitor). Dark by default, installable to a phone\u2019s home screen.',
     layers: ['Shell', 'Hub', 'Catalog (Home, Library, Create)', 'Tool (the studio canvas)'], packages: ['kol-shell', 'kol-component'], optIns: ['home (the data contract)', 'library', 'create (StudioCreate)', 'use (CanvasStudio)', 'pages', 'media', 'signIn', 'settings', 'walkthrough', 'phone bar', 'PWA'],
     consumer: 'AppStudio with app, home (files and handlers), library, create, use, media, signIn, settings; each slot renames with { path, label, icon }. Mono unless masthead="display".',
     routes: [
@@ -44,55 +46,15 @@ export const APPS = [
       { path: '#/chrome/…', what: 'Chrome, a section that enters to Editor, Labs, Randomiser and Morph; Labs enters its fields, every row full size (the rail shape proposed for fxr, as a dummy)' },
       { path: '#/settings', what: 'Settings (HubSettings)' },
     ] },
-  { name: 'catalog', layer: 'catalog', port: 5189, what: 'The Catalog alone — the ContentFilters page on the kol-search engine, with the masthead option.',
+  { name: 'catalog', layer: 'catalog', port: 5184, run: 'tools', open: '/apps/tools/catalog', what: 'The Catalog alone — the ContentFilters page on the kol-search engine, with the masthead option.',
     layers: ['Catalog'], packages: ['kol-shell', 'kol-component', 'kol-search'], optIns: ['search engine', 'masthead: display | mono'], consumer: 'CatalogPage with items + toCard; outside a Shell pass header.masthead.' },
-  { name: 'media-hub', layer: 'tool', port: 5175, what: 'Media as it ships — Shell + Hub + the media tool. One settings place; the phone bar.',
+  { name: 'media-hub', layer: 'tool', port: 5212, run: 'layouts', open: '/apps/layouts/app/media', what: 'Media as it ships — Shell + Hub + the media tool. One settings place; the phone bar.',
     layers: ['Shell', 'Hub (Settings)', 'Tool'], packages: ['kol-shell', 'kol-component', 'kol-media-client', 'kol-search'], optIns: ['search engine', 'settings', 'phone bar', 'PWA', 'fixture: media-fixture'], consumer: `AppHub around MediaLibrary with onOpenSettings → your settings route; ${PWA}.` },
-  { name: 'note-hub', layer: 'tool', port: 5187, what: 'Notes on the Hub — Write (a blank note) and Notes (the list) on one rail.',
+  { name: 'note-hub', layer: 'tool', port: 5212, run: 'layouts', open: '/apps/layouts/app/notes', what: 'Notes on the Hub — Write (a blank note) and Notes (the list) on one rail.',
     layers: ['Shell', 'Hub', 'Tool'], packages: ['kol-shell', 'kol-notes'], optIns: ['phone bar', 'PWA', 'fixture: media-fixture'], consumer: `AppHub around Notes; ${PWA}.` },
-  { name: 'presentation-hub', layer: 'tool', port: 5188, what: 'Presentation on the Hub — Edit (a blank deck) and Decks (the shelf) on one rail.',
-    layers: ['Shell', 'Hub', 'Tool'], packages: ['kol-shell', 'kol-deck'], optIns: ['phone bar', 'PWA', 'fixture: media-fixture'], consumer: `AppHub around Decks; ${PWA}.` },
-  { name: 'brand', layer: 'tool', port: 5179, what: 'The brand home — the front door over brand-sections (the building blocks) and brand-lab (where a brand is made), on the site rail.',
-    layers: ['Site frame (SiteLayout)'], packages: ['kol-framework (SiteLayout)'], optIns: ['PWA'], consumer: `SiteLayout with a Home of cards, one per app; ${PWA}.` },
-  { name: 'brand-sections', layer: 'tool', port: 5207, what: 'The brand catalogue — every building block a brand is made of, one page each, on VOYAGER, in kol-framework’s brand-book frame.',
-    layers: ['Shell (SiteLayout, the site frame)', 'Tool (the brand blocks)'], packages: ['kol-styleguide', 'kol-framework (SiteLayout)'], optIns: ['PWA', 'fixture: voyager-fixture'],
-    consumer: `SiteLayout with a navTree, and the kol-styleguide blocks over your manifest — BlockSwatch · ColorAnatomy · ComboLab · BlockType · CardLogo · LogoScaling · the stationery mocks · AssetTable · MoodTile; ${PWA}.`,
-    routes: [
-      { path: '/colour/ramps · swatches · anchors · combinations', what: 'BlockSwatch per stop, the anchors large, ColorAnatomy per role, ComboLab' },
-      { path: '/type/families · scale', what: 'BlockType per family (Playfair included), the scale' },
-      { path: '/logo/displays · clearspace · scaling', what: 'CardLogo per mark, the construction diagrams, LogoScaling' },
-      { path: '/stationery/business-card · set', what: 'BusinessCardFront/Back, Envelope · Letterhead · EmailSignature, the carried files' },
-      { path: '/assets/downloads · imagery · business', what: 'AssetTable per file group, mood and graphics, the business-data tables' },
-    ] },
-  { name: 'site-hub', layer: 'tool', port: 5205, what: 'The sites\u2019 reference on VOYAGER — kol-framework\u2019s SiteLayout with the site rail (Home, Brand, Assets, Research), as studio-hub is the Studio\u2019s.',
+  { name: 'site-hub', layer: 'tool', port: 5212, run: 'layouts', open: '/apps/layouts/site/hub', what: 'The sites\u2019 reference on VOYAGER — kol-framework\u2019s SiteLayout with the site rail (Home, Brand, Assets, Research), as studio-hub is the Studio\u2019s.',
     layers: ['Site frame (SiteLayout)'], packages: ['kol-framework (SiteLayout)', 'kol-component (NavRail variant="site")'], optIns: [], consumer: 'A site is SiteLayout + a tree + routes (04-compositions/18-site-frame).' },
-  { name: 'document', layer: 'tool', port: 5208, what: 'kol-atlas\u2019s documents as pages \u2014 the review surface for MarkdownPage, the markdown page kol-website\u2019s brand will render its folder with. The site rail on the left, kol-atlas\u2019s tabs header on top of every page, no TOC rail; the switch shows the same pages in AppShell.',
-    layers: ['Site frame (SiteLayout)', 'Tool (MarkdownPage, born here)'], packages: ['kol-framework (SiteLayout)', 'kol-markdown', 'kol-theme (.kol-sheet)'], optIns: ['fixture: document-fixture'],
-    consumer: 'A folder of .md files, a glob and menu rows: MarkdownPage on the page route, DocumentIndex on the folder route (plan-2026-10-28-document; ships from kol-framework after review).' },
-  { name: 'brand-hub', layer: 'tool', port: 5193, what: 'A client’s home on VOYAGER — the brand book and its assets (kol-styleguide’s Brand), with notes · decks · media as opt-in tools.',
-    layers: ['Site frame (SiteLayout)', 'Tool (Brand · LayoutGuide)', 'Tools (opt-in)'], packages: ['kol-framework (SiteLayout)', 'kol-styleguide', 'kol-brand-template (the guide outline)', 'kol-notes', 'kol-deck', 'kol-component (MediaLibrary)'], optIns: ['notes', 'decks', 'media', 'settings', 'fixture: voyager-fixture', 'fixture: media-fixture'],
-    consumer: 'SiteLayout around Brand and LayoutGuide over your manifest; each tool a rail row the client turns on in Settings. What a brand.<domain> site is made of.',
-    routes: [
-      { path: '/ · /assets', what: 'The book and the assets (Brand)' },
-      { path: '/guide/blank · /guide/voyager', what: 'The brand guide outline, blank and filled (LayoutGuide)' },
-      { path: '/notes · /decks · /media', what: 'The opt-in tools, on the fixture bucket' },
-      { path: '/settings', what: 'Which opt-ins this client has' },
-    ] },
-  { name: 'brand-lab', layer: 'tool', port: 5203, what: 'Where a brand is made — the color builder, the type-scale generator and the lockup builder over one draft, the draft’s brand book in its own colors and faces, and the result as CSS and data. The Kolkrabbi revamp is the first draft.',
-    layers: ['Tool'], packages: ['kol-styleguide (ColorLab · TypeScaleLab · LockupBuilder · Brand)', 'kol-shell (PageShell)'], optIns: [],
-    consumer: 'ColorLab · TypeScaleLab · LockupBuilder, each controlled by one value; deriveColorLab · colorLabCss · typeScale · typeScaleCss turn the values into a palette and CSS without the UI.',
-    routes: [
-      { path: '/ · #type · #logo', what: 'The three generators (ColorLab · TypeScaleLab · LockupBuilder)' },
-      { path: '#guide', what: 'The draft’s brand book (Brand), in the draft’s colors and faces' },
-      { path: '#export', what: 'The draft, its color CSS and its type CSS' },
-    ] },
-  { name: 'stationery', layer: 'tool', port: 5202, what: 'The stationery desk — Kolkrabbi’s printed set on a pan-and-zoom canvas: the brand sheets and the real invoices as references, the brand book’s card · envelope · letterhead · signature at print size, and the quote and invoice layouts being designed on A4. The paper is always light; what overflows A4 hangs off the sheet past a red line.',
-    layers: ['Tool'], packages: ['kol-component (PanZoomViewport)', 'kol-styleguide', 'kol-brand'], optIns: ['Space + drag · ⌘ scroll · ⌘0 · G dots · T ground · S sheet'],
-    consumer: 'Nothing to install yet — the layouts move into a package (kol-stationery) once the quote is settled; until then the desk is the workbench and the Kolkrabbi Stationery artifact is the hand-off.',
-    routes: [
-      { path: '/', what: 'The desk — references · the brand book’s set · the A4 row (letterhead, correspondence, quote v1 · v2 · v3, invoice)' },
-    ] },
-  { name: 'rails', layer: 'tool', port: 5206, what: 'The rails reference — every rail on one frame: the nav rail (app or site on the Variants button), the Hub\u2019s settings rail on comma, and on each page the patch rail on P, the page settings on H and the bottom rail on E, stacking.',
+  { name: 'rails', layer: 'tool', port: 5212, run: 'layouts', open: '/apps/layouts/rails', what: 'The rails reference — every rail on one frame: the nav rail (app or site on the Variants button), the Hub\u2019s settings rail on comma, and on each page the patch rail on P, the page settings on H and the bottom rail on E, stacking.',
     layers: ['Shell', 'Hub (Settings, Dev)', 'Tool (Stage, Rack)'], packages: ['kol-shell (AppHub)', 'kol-framework (SiteLayout)', 'kol-component (Rail role · the rail kit · SettingsPanel)', 'kol-theme (the tier tokens)'], optIns: ['settings', 'dev'], consumer: 'Rail role="patch" | "page" | "settings" | "bottom" and useRailKey for the shell and the key, variant for the tier, RailHeader · RailTabs · RailSection · RailRow · RailHint · RailActions · RailFoot for the content; SettingsPanel tier for the settings rail.' },
   { name: 'folio', layer: 'tool', port: 5217, what: 'Folio — kol-website record\u2019s ebook library, reader and editor, copied verbatim onto a fixture corpus behind one data client; its look is its own until the evaluation is ruled.',
     layers: ['Tool'], packages: ['kol-component (FileQuickLook · MediaPlayer)', 'kol-search', 'kol-icons', 'kol-framework (documentLibrary)'], optIns: [],
@@ -107,8 +69,6 @@ export const APPS = [
     layers: ['Fixture'], packages: ['kol-media-client', 'kol-component', 'kol-deck'], optIns: [], consumer: 'Nothing — it stands in for the repo’s own client. Its verbs are the contract the real client meets.' },
   { name: 'workshop-fixture', layer: 'fixture', what: 'An invented corpus — spaces, a component tree, vault docs with frontmatter and tags — for the workshop, markdown and search apps.',
     layers: ['Fixture'], packages: ['kol-markdown', 'kol-search'], optIns: [], consumer: 'Nothing — it stands in for the repo’s own content.' },
-  { name: 'voyager-fixture', layer: 'fixture', what: 'VOYAGER, the fake client — marks, stationery, deck, diagrams, graphics, mood and Playfair carried from the client template; a brand manifest in kol-brand’s shape; invented business data in the client sites’ shape.',
-    layers: ['Fixture'], packages: ['(none — data and files)'], optIns: [], consumer: 'Nothing — it stands in for a client’s own brand package: the manifest is what kol-styleguide’s Brand renders, the business data is what a client site hand-carries today.' },
 ]
 
 const layerOf = (id) => LAYERS.find((l) => l.id === id)

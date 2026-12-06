@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme-default="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/identity/kol-ds/kol-ds-favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Layouts</title>
     <script>
-      // kol-framework THEME_BOOT_SCRIPT — stamps the saved theme before paint (no flash). Dark by default, as the studio apps are.
+      // kol-framework THEME_BOOT_SCRIPT — stamps the saved theme before paint (no flash). DARK FIRST (his ruling 2026-12-05,
+      // "dark mode first is our default"): with none saved the page lands on the root's `data-theme-default`, the framework's
+      // word for an app's default (applyTheme('system') falls back to it too); a visitor's saved choice still wins.
       try {
         if (localStorage.getItem('kol-theme-v') !== '3') {
           localStorage.removeItem('kol-theme')
@@ -14,7 +16,7 @@
           localStorage.setItem('kol-theme-v', '3')
         }
         var t = localStorage.getItem('kol-theme')
-        document.documentElement.dataset.theme = (t === 'light' || t === 'dark') ? t : 'dark'
+        document.documentElement.dataset.theme = (t === 'light' || t === 'dark') ? t : document.documentElement.dataset.themeDefault
       } catch (e) { document.documentElement.dataset.theme = 'dark' }
     </script>
   </head>

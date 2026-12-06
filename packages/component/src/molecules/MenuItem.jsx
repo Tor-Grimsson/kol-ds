@@ -81,7 +81,7 @@ export function MenuItem({
 }
 
 /**
- * MenuRow — action row inside a menu panel (`Menu`, `MenuItem`). Was `MenuDropdownItem` (alias kept, 2026-10-31).
+ * MenuRow — One action row inside a menu panel. action row inside a menu panel (`Menu`, `MenuItem`). Was `MenuDropdownItem` (alias kept, 2026-10-31).
  *
  * `height` (default none — the `h-8` rung) — an inline row height, for a panel
  * in a chrome whose own rows are shorter (DropdownGhostWidthAndListHeight,

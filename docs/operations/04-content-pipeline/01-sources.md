@@ -3,7 +3,7 @@ title: Content roots
 type: reference
 status: active
 created: 2026-08-01
-updated: 2026-08-01
+updated: 2026-12-06
 description: Every place showcase content is authored or generated
 aliases:
   - content-roots
@@ -51,7 +51,7 @@ The framework already carries this shape — its "Generated folders" clause perm
 
 ### What went wrong — `07-usage/`
 
-`scripts/extract-usage.mjs` mines JSX call-sites from `kol-apps/*` and `kol-website` and emits two things:
+`scripts/extract-usage.mjs` mines JSX call-sites from every `kol-*` repo beside this one (the list is read from disk by `scripts/lib/consumer-roots.mjs`, since 2026-12-06; `kol-website` and one other repo must be there or it stops) and emits two things:
 
 - `showcase/src/usage/usage-index.json` — machine-readable, and **the only one the app renders**
 - `docs/documentation/07-usage/<Component>.md` — 219 files, one per component

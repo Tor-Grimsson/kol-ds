@@ -1,4 +1,4 @@
-/** SourceCard — a connected source and its state: a mono code, the name, a status pill, then the message, its detail
+/** SourceCard — A connected source and its state. a connected source and its state: a mono code, the name, a status pill, then the message, its detail
  * and one action (float-everything W7 row 102, 2026-11-04; the exploration's "#KOL-OB · Obsidian · Needs attention ·
  * Retry").
  *

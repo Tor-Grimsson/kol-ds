@@ -34,7 +34,7 @@ export const RAIL_FOLD_EVENT = 'kol-rail-fold'
  * `full`, is the whole-tree sheet's: an open rail with every fold open. */
 export const ShellRailModeContext = (globalThis[Symbol.for('@kolkrabbi/kol-workshop/ShellRailModeContext')] ??= createContext('open'))
 
-const ShellRail = ({ routes = [], basePath = '/', onNavigate, label = 'Navigation', labelTo, collapsed, onToggle, defaultCollapsed = false }) => {
+const ShellRail = ({ routes = [], basePath = '/', onNavigate, label = 'Navigation', labelTo, collapsed, onToggle, defaultCollapsed = false, iconComponent: Glyph = IconLoader }) => {
   const location = useLocation()
   const navigate = useNavigate()
   const mode = useContext(ShellRailModeContext)
@@ -124,8 +124,10 @@ const ShellRail = ({ routes = [], basePath = '/', onNavigate, label = 'Navigatio
    * same RailSection rung, the same count and chevron, stepped in one row-indent by `.shell-nav-nest`
    * so its caret sits on its siblings' text edge. A leaf is a RailRow wherever it lands. */
   /* A ROUTE MAY CARRY A GLYPH (rail icons, open-questions Round 6, ruled 2026-10-01): `icon` is an
-   * icon name, drawn on the row or beside the group's label. The consumer decides which routes. */
-  const glyphOf = (route) => (route.icon ? <IconLoader name={route.icon} size={14} className="shrink-0" /> : undefined)
+   * icon name, drawn on the row or beside the group's label. The consumer decides which routes. `iconComponent` draws
+   * it (default kol-icons `IconLoader`), AppHub's seam and contract: `{ name, size, className }`, so a consumer's own mark
+   * (kol-identity) is its renderer's, never a name the rail looks up (2026-12-05). */
+  const glyphOf = (route) => (route.icon ? <Glyph name={route.icon} size={14} className="shrink-0" /> : undefined)
   const renderGroup = (route) => (
     <RailSection
       level={2}

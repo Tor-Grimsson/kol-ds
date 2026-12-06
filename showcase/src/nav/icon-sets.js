@@ -1,11 +1,11 @@
 /* THE ICON-SET REGISTRY (2026-11-05) — one source for every surface that lists the sets: the gallery, the rail
  * (ShellChrome), the Styles index and ⌘K (shell-nav). It lived in pages/IconsGallery.jsx, and ⌘K hard-coded
  * interface + signal beside it, so identity and external never indexed. A new set is added HERE and nowhere else. */
-import { KOL_ICON_SET_INTERFACE, KOL_ICON_SET_EDITOR, KOL_ICON_SET_SIGNAL, KOL_ICON_SET_IDENTITY, KOL_ICON_SET_EXTERNAL } from '@kolkrabbi/kol-icons'
+import { KOL_ICON_SET_INTERFACE, KOL_ICON_SET_EDITOR, KOL_ICON_SET_SIGNAL, KOL_ICON_SET_EXTERNAL } from '@kolkrabbi/kol-icons'
 import { ICON_CATEGORIES } from './icon-categories.js'
 
 /* Icon-set registry — the shipped sets: interface is app chrome (kol-icons ≥0.25.0), signal is the instrument
- * vocabulary, identity the marks (≥0.49.0, 2026-10-28 — user: "identity should be separate from signal and interface"). The route's `:set` segment
+ * vocabulary (the identity marks left for kol-identity, kol-icons 0.81.0). The route's `:set` segment
  * names one; a route that carries none falls back to interface.
  *
  * The group index comes FROM the package (`KOL_ICON_SET_INTERFACE`, built by
@@ -27,11 +27,6 @@ export const ICON_SETS = {
     label: 'kol-icon-set-signal',
     title: 'Signal',
     groups: KOL_ICON_SET_SIGNAL,
-  },
-  'kol-icon-set-identity': {
-    label: 'kol-icon-set-identity',
-    title: 'Identity',
-    groups: KOL_ICON_SET_IDENTITY,
   },
   /* external (2026-10-31, IconSetExternal): flags and brands drawn by others, colour, never recoloured */
   'kol-icon-set-external': {

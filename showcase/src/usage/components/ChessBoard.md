@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-chess`
 - **Category:** apparatus
-- **Real-world usages found:** 16 across 8 files in 3 apps
-- **Weighted inbound:** 26★ across 8 edges — 2×4★ · 6×3★
-- **Used in:** kol-client-kolkrabbi, kol-labs-monorepo, kol-website
+- **Real-world usages found:** 3 across 3 files in 1 apps
+- **Weighted inbound:** 9★ across 3 edges — 3×3★
+- **Used in:** kol-chess
 
 ## Who depends on this
 
@@ -12,14 +12,9 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 5 | `kol-apps/kol-labs-monorepo/apps/chess/src/pages/ChessComponents.jsx` |
-| 4 | 5 | `kol-website/_tmp/workshop-museum-elder/routes/workshop/ChessComponents.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/chess/apparatus/ChessBoardFullscreen.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/chess/apparatus/ChessBoardWithControls.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/chess/apparatus/ChessBoardWithSidebar.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/apps/chess/src/chess/apparatus/ChessBoardFullscreen.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/apps/chess/src/chess/apparatus/ChessBoardWithControls.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/apps/chess/src/chess/apparatus/ChessBoardWithSidebar.jsx` |
+| 3 | 1 | `kol-chess/src/board/Stage.jsx` |
+| 3 | 1 | `kol-chess/src/lib/rules.test.js` |
+| 3 | 1 | `kol-chess/src/play/PlayPage.jsx` |
 
 ## Import
 
@@ -29,39 +24,37 @@ import { ChessBoard } from '@kolkrabbi/kol-chess'
 
 ## Real usage
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/chess/apparatus/ChessBoardWithControls.jsx`:
+From `kol-chess/src/board/Stage.jsx`:
 
 ```jsx
 <ChessBoard
-      fen={snapshots[moveIndex]?.fen}
+      fen={activeFen}
       size="fluid"
       orientation={orientation}
       lastMove={lastMove}
       pieceSet={pieceSet}
       boardTheme={boardTheme}
+      interactive={!isEditMode}
+      onMove={playMove}
+      onSquareClick={isEditMode ? placePiece : null}
     />
 ```
 
-From `kol-apps/kol-labs-monorepo/apps/chess/src/chess/apparatus/ChessBoardFullscreen.jsx`:
+From `kol-chess/src/play/PlayPage.jsx`:
 
 ```jsx
-<ChessBoard size={boardSize} {...restBoardProps} />
+<ChessBoard
+            fen={fen}
+            size="fluid"
+            orientation={myColour}
+            interactive={myTurn && !over && !promotion}
+            dests={dests}
+            onMove={onMove}
+          />
 ```
 
-From `kol-website/_tmp/workshop-museum-elder/routes/workshop/ChessComponents.jsx`:
+From `kol-chess/src/lib/rules.test.js`:
 
 ```jsx
-<ChessBoard size="desktop" />
-```
-
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/chess/apparatus/ChessBoardWithSidebar.jsx`:
-
-```jsx
-<ChessBoard fen={snapshots[moveIndex]?.fen} size="fluid" orientation={orientation} />
-```
-
-From `kol-apps/kol-labs-monorepo/apps/chess/src/pages/ChessComponents.jsx`:
-
-```jsx
-<ChessBoard size="mobile" />
+<ChessBoard dests>
 ```

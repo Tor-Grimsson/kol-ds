@@ -3,7 +3,7 @@ title: Opacity
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-12-03
+updated: 2026-12-06
 verified: 2026-09-03
 description: Every ink ladder, and which to use
 aliases:
@@ -79,7 +79,9 @@ Two questions decide which one you want: **does it flip with the theme**, and **
 
 **`-inverse` means two things.** On an ink-flipping family it is *the other theme's side*. On `ab-*` it is *the opposite pole*. Check the Flips column before reading a name.
 
-## A part sets its mode
+## Part mode
+
+A part sets its mode.
 
 A part that must read against something the page's mode does not give (a caption over media, a control on a dark plate) sets its **mode** on itself, as a Figma frame does: `class="dark"`, `class="light"` or `data-theme`. It then draws that mode's primary surface and the plain `fg-*` and `oq-*` steps. Under a theme variant (`data-theme-variant` on an ancestor: kolbox, minimal, folio) the nested mode takes **that theme's** values for the mode, so a `.dark` part on a kolbox page draws kolbox dark (plan-2026-12-03-color-styles-and-ladders W1, his ruling 2026-12-03).
 

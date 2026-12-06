@@ -297,7 +297,7 @@ export function PopoverLayer({ anchor, open, onClose, placement = 'bottom-start'
 const FloatDepth = (globalThis[Symbol.for('@kolkrabbi/kol-component/FloatDepth')] ??= createContext(0))
 
 /**
- * Tooltip — THE tooltip (plan-2026-11-29-one-set-fold 1.1): the measured tip kolbox built (W31.2 batch 4, W23.2,
+ * Tooltip — A short label floating beside a control. THE tooltip (plan-2026-11-29-one-set-fold 1.1): the measured tip kolbox built (W31.2 batch 4, W23.2,
  * KolboxTooltipDelayAndSize 2026-11-28) for everyone. Its look is the theme's (`--kol-tooltip-*`, kol-theme
  * `.kol-tooltip`): the default theme draws KOL's mono plate, `data-theme-variant="kolbox"` Figma's dark tip with its
  * point. `variant` ("kolbox", "folio") is accepted and does nothing (the folio CSS-only tip went to
@@ -313,8 +313,10 @@ const FloatDepth = (globalThis[Symbol.for('@kolkrabbi/kol-component/FloatDepth')
  *
  *   placement  unset: under the trigger, centred, over it when there is no room under; inside a rail (`[data-rail]`)
  *              level with the trigger at its left, so it never sits over a section's divider, and a tip too long for
- *              the rail wraps to its width. 'top' | 'bottom' | 'left' | 'right' (a `-start` / `-end` suffix is read as
- *              its side): that side, flipped to the other when there is no room. Kept 8 inside the window.
+ *              the rail wraps to its width; in a rail's head (`[data-rail-head]`: RailHeader, a section's head row)
+ *              under again, where buttons stand side by side and a tip at the left covers the neighbour (2026-12-06). 'top' | 'bottom' | 'left' | 'right' (a `-start` / `-end` suffix is read as
+ *              its side): that side, flipped to the other when there is no room. Kept 8 inside the window. Unset, a
+ *              theme may name it where the trigger sits (`--kol-tooltip-placement`, the same values).
  *   offset     the gap to the trigger (6)
  *   shortcut   a key chip after the label (`.kol-tooltip-key`)
  *   asChild    no wrapper: the tip hangs on its one child element, whose own ref and handlers are kept (React 18: a
@@ -401,8 +403,10 @@ function TooltipOn({ label, shortcut, placement, offset = 6, delay, children, tr
     t.style.maxWidth = ''; t.style.whiteSpace = ''; t.style.height = ''
     let w = t.offsetWidth, h = t.offsetHeight
     let x, y, wrapped = null
-    let side = placement ? placement.split('-')[0] : 'bottom'
-    if (placement) {
+    /* unset, the theme may name the side (`--kol-tooltip-placement` where the trigger sits; kolbox's ButtonSplit iconOnly: bottom) */
+    const place = placement || getComputedStyle(w0).getPropertyValue('--kol-tooltip-placement').trim() || undefined
+    let side = place ? place.split('-')[0] : 'bottom'
+    if (place) {
       /* the side asked for, flipped to the other when the window ends */
       if (side === 'top' || side === 'bottom') {
         x = r.left + r.width / 2 - w / 2
@@ -417,9 +421,10 @@ function TooltipOn({ label, shortcut, placement, offset = 6, delay, children, tr
       }
     } else {
       const railEl = w0.closest('[data-rail]')
+      const inHead = !!w0.closest('[data-rail-head]')
       const rail = railEl?.getBoundingClientRect()
       /* inside a rail the tip stands level with its trigger, at its left, so it never sits over a section's divider */
-      if (rail && r.left - offset - w >= rail.left + TIP_EDGE) { x = r.left - offset - w; y = r.top + r.height / 2 - h / 2; side = 'left' }
+      if (rail && !inHead && r.left - offset - w >= rail.left + TIP_EDGE) { x = r.left - offset - w; y = r.top + r.height / 2 - h / 2; side = 'left' }
       else {
         /* a tip too long for the rail wraps to the rail's width */
         if (rail && w > rail.width - 2 * TIP_EDGE) {
@@ -490,7 +495,7 @@ function TooltipOn({ label, shortcut, placement, offset = 6, delay, children, tr
 }
 
 /**
- * PanelShell — THE panel shell (plan-2026-11-29-one-set-fold 1.3; kolbox's PopoverShell, W31.2 batch 4, for everyone):
+ * PanelShell — The window every popover and dialog draws. THE panel shell (plan-2026-11-29-one-set-fold 1.3; kolbox's PopoverShell, W31.2 batch 4, for everyone):
  * the window every popover window, ModalDialog and useModal prompt draws. Header: a `leading` slot (tabs, or an icon and
  * a name), the `title`, the `actions`, the close (only with `onClose`: a dialog with none cannot be dismissed). The body
  * is the children and scrolls; `footer`, when given, is a row of buttons under it. `width` any CSS length (unset: the

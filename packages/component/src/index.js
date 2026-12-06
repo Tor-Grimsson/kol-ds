@@ -53,8 +53,8 @@ export { default as FullscreenOverlay } from './molecules/FullscreenOverlay.jsx'
  * (kol-shell's walkthrough) joins the same stack instead of a second one (2026-10-09) */
 export { pushLayer, popLayer, isTopLayer } from './utilities/layerStack.js'
 /* BackgroundVideo — renamed from HlsVideo and moved to utilities 2026-10-01 (user ruling: no UI,
- * and the name said how it streams, not what it is for). `HlsVideo` is the alias, on the ledger. */
-export { default as BackgroundVideo, default as HlsVideo } from './utilities/BackgroundVideo.jsx'
+ * and the name said how it streams, not what it is for). `HlsVideo`, its alias, dropped in 0.412.0. */
+export { default as BackgroundVideo } from './utilities/BackgroundVideo.jsx'
 export { default as Input } from './atoms/Input.jsx'
 export { default as Label } from './atoms/Label.jsx'
 export { default as LabeledControl } from './molecules/LabeledControl.jsx'
@@ -70,8 +70,8 @@ export { default as ContextMenu, useContextMenu } from './molecules/ContextMenu.
 export { default as AppItemMenuProvider } from './organisms/AppItemMenuProvider.jsx'
 export { default as ProsePreview } from './utilities/ProsePreview.jsx'
 export { default as QuantityInput } from './molecules/QuantityInput.jsx'
-/* Knob — the survivor's name (2026-10-02): `variant` dial · panel. `RotaryDial` is the alias, on the ledger. */
-export { default as Knob, default as RotaryDial } from './molecules/Knob.jsx'
+/* Knob — the survivor's name (2026-10-02): `variant` dial · panel. `RotaryDial`, its alias, dropped in 0.412.0. */
+export { default as Knob } from './molecules/Knob.jsx'
 export { default as SearchInput } from './molecules/SearchInput.jsx'
 export { default as InspectorSection, default as Section } from './molecules/InspectorSection.jsx'
 export { default as SectionText, SECTION_TEXT_LEVELS } from './molecules/SectionText.jsx'
@@ -90,6 +90,8 @@ export { default as SizeChip } from './atoms/SizeChip.jsx'
 export { default as ValueField } from './atoms/ValueField.jsx'
 export { default as FieldPair } from './molecules/FieldPair.jsx'
 export { default as PasswordInput } from './molecules/PasswordInput.jsx'
+/* Figma's W, H and gap fields, an Input with its mode menu (SelectionHeadSplitAndFigmaGaps row 7, kol-fxr 2026-12-05) */
+export { default as InputMode } from './molecules/InputMode.jsx'
 export { default as InlineAddRow } from './molecules/InlineAddRow.jsx'
 export { default as LinkAddRow } from './molecules/LinkAddRow.jsx'
 export { default as ColorField } from './molecules/ColorField.jsx'
@@ -239,9 +241,9 @@ export { default as TabsRow, TABBAR_H, TABBAR_PILL_H, TABBAR_PILL_INSET, TABBAR_
 export { default as TabChips } from './molecules/TabChips.jsx'
 
 // organisms
-/* monorepo sets (P6–P10) — organism members. Foundry members live in the
-   standalone @kolkrabbi/kol-foundry package (with the type-specimen kit +
-   live-font effects moved there 2026-07-09) — never re-exported here. */
+/* monorepo sets (P6–P10) — organism members. Foundry members are kol-website's
+   (apps/web/src/components/foundry/; the foundry package retired from KOL
+   2026-12-05) — never re-exported here. */
 /* `CanvasZoomContext` and `PanZoomViewport` are the load-bearing pair for an
  * editor: the viewport publishes the zoom, every piece of editing chrome reads
  * it. Absent from this barrel until 0.185.0, which is why the first port of
@@ -249,7 +251,7 @@ export { default as TabChips } from './molecules/TabChips.jsx'
 /* THE CANVAS FAMILY (2026-10-23): `CanvasEditor` is the artboard (`Canvas`, its old name, is an alias
  * on the ledger — one default under two names), `CanvasStudio` the infinite dotted surface the rack and
  * the desk sit on; both read `useCanvasViewport`, one engine, one key table (`CANVAS_KEYS`). */
-export { default as CanvasEditor, default as Canvas, CanvasFrame, PanViewport, PanZoomViewport, CanvasZoomContext, useFps, CANVAS_VIRTUAL_W, DEFAULT_ASPECTS, CANVAS_DEFAULTS } from './organisms/Canvas.jsx'
+export { default as CanvasEditor, default as Canvas, CanvasFrame, PanZoomViewport, CanvasZoomContext, useFps, CANVAS_VIRTUAL_W, DEFAULT_ASPECTS, CANVAS_DEFAULTS } from './organisms/Canvas.jsx'
 export { default as CanvasStudio } from './organisms/CanvasStudio.jsx'
 export { useCanvasViewport, CANVAS_KEYS, SNAP_PADDING, CANVAS_GRID_CELL, CANVAS_GRID_IMAGE } from './hooks/canvasViewport.js'
 /* The rulers and the guides, public since 2026-09-03 (rulers-and-guides-are-private):
@@ -265,15 +267,13 @@ export { default as Carousel } from './molecules/Carousel.jsx'
  * stage reaches for it instead of re-typing the button markup, which is how the
  * three in-package copies (and kol-website's CarouselNavigation) happened. */
 export { default as EmblaNav } from './molecules/EmblaNav.jsx'
-/** @deprecated 2026-10-17 — alias of `TabsRow variant="stacked" placement="phone"` */
-export { default as MobileTabBar } from './molecules/MobileTabBar.jsx'
 export { default as ContentFilters } from './organisms/ContentFilters.jsx'
-export { default as PageHeader, PAGE_HEADER_ROLES } from './molecules/PageHeader.jsx'
+export { default as PageHeader } from './molecules/PageHeader.jsx'
 /* the one nav rail (2026-10-22) — `variant` app (the flat 48px rail) · site (the grouped site
  * sidebar, kol-framework's SideNav until then). Moved from kol-shell, which re-exports all three. */
 export { default as NavRail, RAIL_PRESETS, registerRailPreset } from './organisms/NavRail.jsx'
-/* any SVG by URL, inlined — `Logomark` until 0.308.0 (2026-10-28: "it just has a terrible name"); the alias is on the ledger */
-export { default as VectorLoader, default as Logomark } from './atoms/VectorLoader.jsx'
+/* any SVG by URL, inlined — `Logomark` until 0.308.0 (2026-10-28: "it just has a terrible name"); the alias dropped in 0.412.0 */
+export { default as VectorLoader } from './atoms/VectorLoader.jsx'
 export { RailSlotProvider, useRailSlot } from './hooks/railSlot.jsx'
 export { MastheadContext, MASTHEADS, useMasthead, mastheadTitleClass } from './utilities/masthead.js'
 export { default as ErrorBoundary } from './utilities/ErrorBoundary.jsx'
@@ -324,8 +324,8 @@ export { default as NewsletterBand } from './organisms/NewsletterBand.jsx'
 export { default as ColumnBrowser, ResizeHandle } from './organisms/ColumnBrowser.jsx'
 export { default as KindPreview } from './molecules/KindPreview.jsx'
 /* MediaPlayer — the one player (2026-10-02): `variant` video · audio, `frame` for the Quick Look
- * window. VideoSheet · AudioSheet · AudioPreview · AudioPlayer are its aliases, on the ledger. */
-export { default as MediaPlayer, VideoSheet, AudioSheet, AudioPreview, AudioPlayer } from './molecules/MediaPlayer.jsx'
+ * window. Its aliases VideoSheet, AudioSheet, AudioPreview and AudioPlayer dropped in 0.412.0. */
+export { default as MediaPlayer } from './molecules/MediaPlayer.jsx'
 export { AudioTile, VideoTile, formatLength } from './molecules/PlayTile.jsx'
 export { default as PlaybackBar } from './molecules/PlaybackBar.jsx'
 export { default as QuickLookFrame } from './molecules/QuickLookFrame.jsx'

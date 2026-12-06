@@ -193,9 +193,9 @@ const indentOf = (depth) => `calc(var(--kol-pad-chrome-x) + 2rem + ${depth} * va
  * router lives in the consumer (kol-framework's `SideNav` wraps this with react-router). A
  * modified click (cmd, ctrl, shift, middle) is left to the browser, as a NavLink left it.
  * Hoisted out of the component so its identity is stable across renders (see `leafProps`). */
-function RouteLeaf({ to, href, active, onNavigate, className, style, title, children, onPress }) {
+function RouteLeaf({ to, href, active, onNavigate, className, style, children, onPress }) {
   return (
-    <a href={href} style={style} title={title} className={className(active)} aria-current={active ? 'page' : undefined}
+    <a href={href} style={style} className={className(active)} aria-current={active ? 'page' : undefined}
       onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); onPress?.(); onNavigate(e, to) }}>{children}</a>
   )
 }
@@ -208,9 +208,12 @@ const LEVEL_CASE = { category: 'upper', group: 'upper', page: 'as-written' }
 const ICON_SIZE = { category: 16, group: 12, page: 12 }
 const withCls = (...parts) => parts.filter(Boolean).join(' ')
 /* `external`: a plain new-tab link, never the router's */
-const ExternalLeaf = ({ to, className, style, title, children }) => (
-  <a href={to} target="_blank" rel="noopener noreferrer" style={style} title={title} className={className}>{children}</a>
+const ExternalLeaf = ({ to, className, style, children }) => (
+  <a href={to} target="_blank" rel="noopener noreferrer" style={style} className={className}>{children}</a>
 )
+/* a node's `title` is its tip: the KOL Tooltip, never the browser's (validate-native-title, 2026-12-06). A row with no
+ * `title` is drawn exactly as before, with no wrapper. */
+const tip = (row, node) => (row.title ? <Tooltip label={row.title} placement="right" triggerClassName="block">{node}</Tooltip> : node)
 
 export default function NavRailSite({
   currentPath: pathname = '',
@@ -260,7 +263,7 @@ export default function NavRailSite({
   const tailOf = (node) => (node.trailing != null || node.external) && (
     <>
       {node.trailing != null && <span className="shrink-0 text-subtle">{node.trailing}</span>}
-      {node.external && <span className="shrink-0 inline-flex text-subtle" aria-hidden="true"><IconLoader name="external-link" size={10} /></span>}
+      {node.external && <span className="shrink-0 inline-flex" aria-hidden="true"><IconLoader name="external-link" size={10} className="text-oq-24" /></span>}
     </>
   )
   /* the tree fades where it clips — the head once scrolled, the foot while more lies below (kol-theme `.kol-scroll-fade`;
@@ -399,7 +402,7 @@ export default function NavRailSite({
       const { rowCase, content } = body(row, caseCls(row, 'group'))
       return (
         <li key={row.id ?? `${row.label}-${i}`}>
-          <div
+          {tip(row, <div
             /* UPPERCASE (user 2026-10-24, the another-creation reference: "look at uppercase sections") — the fork's
              * `uppercase` utility returns, as the reference carries it; the group is a section label in the rows' voice.
              * ONE INK (user 2026-10-24: "just keep them same opacity"): the label never lights — the row's dot says
@@ -407,10 +410,9 @@ export default function NavRailSite({
              * utility (NavRailRowProps). */
             className={withCls('kol-sidenav-group kol-helper-10', rowCase || 'uppercase', 'text-subtle', row.className)}
             style={depth ? { paddingLeft: indentOf(depth) } : undefined}
-            title={row.title}
           >
             {content}
-          </div>
+          </div>)}
           <ul className="kol-sidenav-list">{renderRows(rowsOf(row.children), depth + 1)}</ul>
         </li>
       )
@@ -423,31 +425,30 @@ export default function NavRailSite({
     if (row.onSelect) {
       return (
         <li key={row.id ?? `${row.label}-${i}`}>
-          <button
+          {tip(row, <button
             type="button"
             style={leafStyle}
             className={withCls(`${row.active ? pageActiveCls : pageCls} w-full bg-transparent border-0 cursor-pointer text-left truncate`, rowCase, row.className)}
             aria-pressed={!!row.active}
-            title={row.title}
             onClick={(e) => handleSelect(e, row)}
           >
             {content}
-          </button>
+          </button>)}
         </li>
       )
     }
     if (row.external) {
       return (
         <li key={row.to}>
-          <ExternalLeaf to={row.to} style={leafStyle} title={row.title} className={withCls(pageCls, rowCase, row.className)}>{content}</ExternalLeaf>
+          {tip(row, <ExternalLeaf to={row.to} style={leafStyle} className={withCls(pageCls, rowCase, row.className)}>{content}</ExternalLeaf>)}
         </li>
       )
     }
     return (
       <li key={row.to}>
-        <RouteLeaf {...leafProps(row.to)} style={leafStyle} title={row.title} className={(active) => withCls(active ? pageActiveCls : pageCls, rowCase, row.className)}>
+        {tip(row, <RouteLeaf {...leafProps(row.to)} style={leafStyle} className={(active) => withCls(active ? pageActiveCls : pageCls, rowCase, row.className)}>
           {content}
-        </RouteLeaf>
+        </RouteLeaf>)}
       </li>
     )
     })
@@ -539,18 +540,18 @@ export default function NavRailSite({
                   >
                     <span className={`kol-sidenav-hop-chevron${isOpen ? '' : ' -rotate-90'}`}><IconLoader name="chevron-down" size={12} /></span>
                   </button>
-                  <RouteLeaf {...leafProps(cat.to)} title={cat.title} onPress={discloseOnTitle ? () => discloseCat(cat.id) : undefined} className={(active) => `${rowCls} kol-sidenav-hop--split${(active || isActiveCat(cat)) ? ' is-active' : ''}`}>
+                  <RouteLeaf {...leafProps(cat.to)} onPress={discloseOnTitle ? () => discloseCat(cat.id) : undefined} className={(active) => `${rowCls} kol-sidenav-hop--split${(active || isActiveCat(cat)) ? ' is-active' : ''}`}>
                     {glyph}
                     {label(<span className="kol-sidenav-hop-title">{cat.label}</span>)}
                   </RouteLeaf>
                 </>
               ) : isLink && cat.external ? (
-                <ExternalLeaf to={cat.to} title={cat.title} className={rowCls}>
+                <ExternalLeaf to={cat.to} className={rowCls}>
                   {glyph}
                   {label(cat.label)}
                 </ExternalLeaf>
               ) : isLink ? (
-                <RouteLeaf {...leafProps(cat.to)} title={cat.title} className={(active) => `${rowCls}${active ? ' is-active' : ''}`}>
+                <RouteLeaf {...leafProps(cat.to)} className={(active) => `${rowCls}${active ? ' is-active' : ''}`}>
                   {glyph}
                   {label(cat.label)}
                 </RouteLeaf>
@@ -560,7 +561,6 @@ export default function NavRailSite({
                   data-panel-trigger={cat.id}
                   className={`${rowCls} bg-transparent border-0 cursor-pointer text-left${openPanel === cat.id ? ' is-active' : ''}`}
                   aria-expanded={openPanel === cat.id}
-                  title={cat.title}
                   onClick={() => setOpenPanel((o) => (o === cat.id ? null : cat.id))}
                 >
                   {glyph}
@@ -571,7 +571,6 @@ export default function NavRailSite({
                   type="button"
                   className={`${rowCls} bg-transparent border-0 cursor-pointer text-left${cat.active ? ' is-active' : ''}`}
                   aria-pressed={!!cat.active}
-                  title={cat.title}
                   onClick={(e) => handleSelect(e, cat)}
                 >
                   {glyph}
@@ -582,7 +581,6 @@ export default function NavRailSite({
                   type="button"
                   className={`${rowCls} bg-transparent border-0 cursor-pointer text-left${isActiveCat(cat) ? ' is-active' : ''}`}
                   aria-expanded={isOpen}
-                  title={cat.title}
                   /* Collapsed rail: the click meant "open this" — expand the
                    * rail AND disclose the category, or the tap is wasted on
                    * an expand that lands on a closed tree. */
@@ -614,7 +612,7 @@ export default function NavRailSite({
                   {/* ONE TREE IN BOTH STATES (2026-10-24, the clip model): the Tooltip wraps the row expanded too,
                       disabled — wrapping only when collapsed rebuilt every row on the toggle, losing hover and
                       focus and flashing the rail. Portalled, so overflow can't clip it. */}
-                  <Tooltip label={cat.label} placement="right" triggerClassName={isFolder ? 'block relative kol-sidenav-hop-split' : 'block'} disabled={!collapsed}>
+                  <Tooltip label={collapsed ? cat.label : (cat.title ?? cat.label)} placement="right" triggerClassName={isFolder ? 'block relative kol-sidenav-hop-split' : 'block'} disabled={!collapsed && !cat.title}>
                     {head}
                   </Tooltip>
 

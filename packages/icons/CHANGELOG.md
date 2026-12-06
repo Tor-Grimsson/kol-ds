@@ -1,5 +1,37 @@
 # @kolkrabbi/kol-icons
 
+## 0.82.0 — 2026-12-06
+
+**BREAKING: three aliases dropped** (the retirement ledger, R3: past 30 days, nobody in the estate imports them). The set was renamed on 2026-09-30; the icon names did not change.
+
+- `KOL_ICON_SET_V1`: use `KOL_ICON_SET_INTERFACE`.
+- `KOL_ICON_SET_V1_NAMES`: use `KOL_ICON_SET_INTERFACE_NAMES`.
+- `KOL_ICON_SET_V1_META`: use `KOL_ICON_SET_INTERFACE_META`.
+
+## 0.81.0 — 2026-12-05
+
+**BREAKING: the identity set is gone.** The marks live in `@kolkrabbi/kol-identity` (published from kol-branding, 0.1.0, the same files byte for byte); the alias window announced in 0.80.0 is closed early, on his word.
+
+- **Removed exports:** `KOL_ICON_SET_IDENTITY`, `KOL_ICON_SET_IDENTITY_NAMES`, `KOL_ICON_SET_IDENTITY_META` (and its entries in `KOL_ICON_META`, so `getSet` and `getCut` return `null` for a mark), and `IDENTITY_NAMES` from `src/iconNames.js`.
+- **Removed path:** the `./identity/*` export. `@kolkrabbi/kol-icons/identity/<id>/<file>` becomes `@kolkrabbi/kol-identity/svg/<id>/<file>`.
+- **Removed names:** the 13 marks `<IconLoader>` resolved (`apps`, `brand`, `foundry`, `fxr`, `kol-ds`, `kolkrabbi`, `metric`, `mirror`, `monitor`, `r2b2`, `record`, `studio`, `workshop`) now render nothing; `<IconLoader name="fxr" />` becomes `<IconIdentity name="fxr" />` from kol-identity. The renamed names `user-interface` and `metrics` leave `RENAMED_ICONS` with them (kol-identity carries them as `RENAMED_IDENTITY`).
+- **Removed files:** `src/kol-icon-set-identity/` (13 folders) and `src/sets/identity.js`; the 84 identity entries of `src/tags.json` (`KOL_ICON_TAGS`).
+
+## 0.80.0 — 2026-12-05
+
+**Five auto layout icons, and the identity set is an alias of `@kolkrabbi/kol-identity` until 2027-01-04.**
+
+- Editor set, `design`: `resize-to-fit`, `gap-between`, `padding-horizontal`, `padding-vertical`, `padding-individual` (IconsAutoLayoutFiveMore, kol-fxr); `resize-to-fit` is no longer an alias of `contract-cross`.
+- **The identity marks moved to `@kolkrabbi/kol-identity`** (published from kol-branding, the same files byte for byte). `kol-icon-set-identity`, its names and the `./identity/*` export stay untouched until 2027-01-04, then leave; nothing warns meanwhile. `<IconLoader name="fxr" />` becomes `<IconIdentity name="fxr" />`, `@kolkrabbi/kol-icons/identity/<id>/<file>` becomes `@kolkrabbi/kol-identity/svg/<id>/<file>` (README).
+
+## 0.79.0 — 2026-12-05
+
+**Five icons measured from Figma, and the collapse pair at Figma's width.**
+
+- **`edit-object`** (Editor set, `design`): Figma's Edit object, a square with a round node on each corner.
+- **`flow-free`, `flow-vertical`, `flow-horizontal`, `flow-grid`** (Editor set, `design`): auto layout's four flows, one family.
+- **`collapse-all` and `collapse-layers`** are 14 by 10 in the 16 box, as Figma's (the chevrons were 1.5 narrow in 0.78.0).
+
 ## 0.78.0 — 2026-12-05
 
 **The Editor set's `kolbox` folder is gone, and the transport row and the carets are redrawn on play's triangle.** Every name that loaded before still loads; 19 of them draw a different icon.

@@ -44,7 +44,7 @@ export default function RailPreview({ variant = 'default' }) {
 }
 
 /* THE KIT (RailKit, 2026-10-24): the parts a rail's content is built from, laid out as fxr's inspector — at the app tier's
- * width and padding. The whole rails are `apps/rails`. */
+ * width and padding. The whole rails are `apps/layouts` (`/rails`). */
 function Kit() {
   const [tab, setTab] = useState('generate')
   const [foot, setFoot] = useState('transport')

@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-framework`
 - **Category:** framework
-- **Real-world usages found:** 14 across 14 files in 12 apps
-- **Weighted inbound:** 42★ across 14 edges — 14×3★
-- **Used in:** kol-client, kol-client-ac, kol-client-acyr-website, kol-client-canalix, kol-client-canalix-contract, kol-client-kolkrabbi, kol-divs, kol-editor, kol-labs-monorepo, kol-labs-single, kol-lightroom, kol-website
+- **Real-world usages found:** 3 across 2 files in 1 apps
+- **Weighted inbound:** 6★ across 2 edges — 2×3★
+- **Used in:** kol-website
 
 ## Who depends on this
 
@@ -12,19 +12,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-apps/kol-client/src/components/framework/chrome/Layout.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/components/framework/Layout.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/components/framework/Layout.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/website/src/components/framework/Layout.jsx` |
-| 3 | 1 | `kol-apps/kol-client-canalix/src/layout/Layout.jsx` |
-| 3 | 1 | `kol-apps/kol-client-canalix-contract/src/main.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/src/components/framework/Layout.jsx` |
-| 3 | 1 | `kol-apps/kol-divs/src/components/layouts/Layout.jsx` |
-| 3 | 1 | `kol-apps/kol-editor/_a-torg/_kol-packages-reference/kol-framework/src/chrome/Layout.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/apps/divs/src/App.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/packages/framework/src/Layout.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-single/src/components/framework/Layout.jsx` |
-| … | | _2 more_ |
+| 3 | 2 | `kol-website/apps/record/src/App.jsx` |
+| 3 | 1 | `kol-website/apps/record/src/brand/components/framework/Layout.jsx` |
 
 ## Import
 
@@ -34,7 +23,7 @@ import { ScrollToTop } from '@kolkrabbi/kol-framework'
 
 ## Real usage
 
-From `kol-apps/kol-client/src/components/framework/chrome/Layout.jsx`:
+From `kol-website/apps/record/src/App.jsx`:
 
 ```jsx
 <ScrollToTop />

@@ -2,11 +2,15 @@
 // source=packages/component/src/atoms/Button.jsx
 // component=Button
 import figma from 'figma'
+// kolbox: the `kolbox dark` and `kolbox light` modes of the library's kol-color collection on this set; in code the kolbox theme (`data-theme-variant="kolbox"`), where `variant="kolbox"` is a no-op alias. Code Connect cannot read a mode, so one example serves both themes.
+// folded 2026-12-06 from ButtonKolbox.figma.js (its retired set 2323:11133): Button kolbox: the same Button with variant="kolbox"; the role is `tone`, the lit look `pressed`. (F4, 2026-11-19)
+// folded 2026-12-06 from ButtonKolboxIconOnly.figma.js (its retired set 2323:11238): kolbox's icon button: Button variant="kolbox" iconOnly; lit and active are `pressed`. (F4, 2026-11-19)
 
 // axes = what the code uses (2026-11-06): role · size · iconOnly · state · round (true/false toggles, 2026-11-12). Color is NOT a property: it is the
 // instance's `tone` variable mode (in code `tone="…"` or a `kol-tone-*` wrapper), which Code Connect cannot read.
 const instance = figma.selectedInstance
-const role = instance.getEnum('role', { "default": "default", "nav": "nav", "tab-filled": "tab-filled", "tab": "tab" })
+// the set's `variant` (was `role`, 2026-12-06); `field` is the property row's button, tab xs the TabsRow chip's
+const role = instance.getEnum('variant', { "default": "default", "nav": "nav", "tab-filled": "tab-filled", "tab": "tab", "field": "field" })
 const size = instance.getEnum('size', { "xs": "xs", "sm": "sm", "md": "md", "lg": "lg" })
 const content = instance.getEnum('iconOnly', { "false": "text", "true": "icon" })
 const state = instance.getEnum('state', { "rest": "rest", "quiet": "quiet", "pressed": "pressed", "disabled": "disabled", "hover": "rest" })

@@ -1,7 +1,7 @@
-/* The Specimen kit's preview data (kol-styleguide, type-ramp plan 7.5): the three fonts the Figma Previews section
+/* The Specimen kit's preview data (the showcase's copy in ../specimen, type-ramp plan 7.5): the three fonts the Figma Previews section
  * (library Styleguide page, 2153:1973) sets, the footer tables and notes. Data only; the components name no font.
  * Sizes and line heights are READ from kol-theme's --kol-ramp-* tokens, never typed here. */
-import { RAMP } from '@kolkrabbi/kol-styleguide'
+import { RAMP } from '../specimen/index.js'
 
 const W = (pairs) => pairs.map(([name, value]) => ({ name, value }))
 

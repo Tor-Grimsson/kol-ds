@@ -3,9 +3,9 @@ title: Studio adoption
 type: playbook
 status: active
 created: 2026-10-24
-updated: 2026-11-29
+updated: 2026-12-06
 audience: internal
-description: Adopting the Studio in a sibling repo, step by step
+description: Adopting the Studio, step by step
 tags:
   - domain/workflow
   - audience/agency-internal
@@ -38,12 +38,12 @@ How a sibling repo — kol-fxr, kol-mirror, kol-monitor — takes the Studio as 
 ## 0. Prerequisites
 
 - The DS wave is live on the registry: `@kolkrabbi/kol-component` ≥0.296.0, `@kolkrabbi/kol-shell` ≥0.77.0, `@kolkrabbi/kol-icons` ≥0.45.0, `@kolkrabbi/kol-theme` ≥0.184.0, `@kolkrabbi/kol-framework` ≥0.53.0. Check with `curl -s https://registry.npmjs.org/@kolkrabbi/kol-shell | jq .\"dist-tags\"`.
-- kol-ds-ui checked out beside the repo (`~/dev/projects/kol-ds-ui`) for the twins and the pass, with `pnpm hubs` able to run — studio-hub is the reference the pass opens.
+- kol-ds-ui checked out beside the repo (`~/dev/projects/kol-ds-ui`) for the twins and the pass, with `pnpm layouts` able to run — the studio hub (`/app/studio` there since 2026-12-05) is the reference the pass opens.
 - The repo's own rulings, read first: FXR keeps `navKeys: false` for its chromes' keys and its chromes own the phone's bottom edge; Mirror's Patch table and Clear are Create's bar actions, its modules draw through `ModuleMedia`; Monitor's HP is Create's third bar action, its module catalog sits in the rail's slot. Everything else is studio-hub's.
 
 ## 1. Bump
 
-```
+```text
 /bump
 ```
 
@@ -125,7 +125,7 @@ The page is kol-shell's `StudioCreate`, passed as `create={{ shell: false, bar: 
 
 ## 9. Verification
 
-1. In kol-ds-ui: `pnpm hubs` (studio-hub on 5190) — the reference.
+1. In kol-ds-ui: `pnpm layouts` (the studio hub at `localhost:5212/app/studio`) — the reference.
 2. In the repo: its dev server on the network, and this repo's pass against it — copy `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/033-hub/hubs-pass/pass.mjs`, add the repo as a target (`port`, `mode: 'path' | 'hash'`, `files`, `parts`, `labsPath`) and its allowlist with a `file:line` per ruled difference from step 0, then `node pass.mjs <repo>`.
 3. Green means every row — the class tree with every datum stripped, the card and row boxes, the one-line date · size, the two corner boxes, the file rail's right edge, the settings rail's tabs, controls, toggle and reset, the walkthrough's button, the rail's one rule, the helper law, the phone — or an allowed, cited difference. Read the pairs in `shots/` beside `ref-*.png` before reporting.
 4. `pnpm validate:render <app>` clean in kol-ds-ui's terms, or the repo's own render gate.

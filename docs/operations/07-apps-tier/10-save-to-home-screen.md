@@ -3,9 +3,9 @@ title: Save to home screen
 type: playbook
 status: active
 created: 2026-10-26
-updated: 2026-12-03
+updated: 2026-12-06
 audience: internal
-description: Making a KOL app open from the iPhone home screen
+description: Open a KOL app from iPhone
 tags:
   - domain/workflow
   - audience/agency-internal
@@ -16,7 +16,6 @@ aliases:
   - standalone
 related:
   - "[[INDEX|Apps tier]]"
-  - "[[../../documentation/02-icons/05-app-icons|App icons]]"
 ---
 
 # Save to home screen
@@ -27,13 +26,13 @@ How a KOL app opens from the iPhone home screen like an app: no Safari chrome, i
 |---|---|---|
 | Head tags | the app, `index.html` | manifest link, Apple meta, `viewport-fit=cover`, `theme-color` |
 | Manifest | the app, `public/manifest.webmanifest` | `display: standalone`, name, colours, icons |
-| Icons | **kol-icons ≥ 0.50.0**, `identity/<id>/` — the app copies its set into `public/` (step 3) | see [[../../documentation/02-icons/05-app-icons\|App icons]]; reviewed as a family on `apps/identity` |
+| Icons | **`@kolkrabbi/kol-identity` ≥ 0.1.0** (kol-branding's), `<id>/` — the app copies its set into `public/` (step 3) | kol-branding's app icons page; reviewed as a family on kol-branding's `apps/identity` |
 | Ground and top inset | **kol-theme ≥ 0.191.0**, `kol-base-tokens.css` | `html` on `--kol-surface-primary`; standalone `body` padded by the top inset |
 
 ## 0. Prerequisites
 
 - `@kolkrabbi/kol-theme` 0.191.0 or later, through `core` or the umbrella. Older themes leave `html` unpainted and the top unpadded (see 5).
-- The app's identity folder in `@kolkrabbi/kol-icons` (`identity/<id>/`). A new or changed mark is drawn in the app with `/app-icon`, ticketed here (`/lobby-icon`), normalised and rendered by the DS (`pnpm identity:render`), and comes back on the next bump.
+- The app's identity folder in `@kolkrabbi/kol-identity` (`svg/<id>/`; it left kol-icons in 0.81.0, 2026-12-05). A new or changed mark is drawn in the app with `/app-icon`, ticketed to kol-branding, normalised, rendered and published there, and comes back on the next bump.
 
 ## 1. Head tags
 
@@ -70,17 +69,17 @@ How a KOL app opens from the iPhone home screen like an app: no Safari chrome, i
 }
 ```
 
-The in-repo tool apps carry theirs at `public/identity/manifests/<name>.webmanifest`, their icons in `public/identity/apps/`, both written from the identity set by `pnpm identity:render` (plan-2026-12-03-public-folder W1).
+The in-repo tool apps carry theirs at `public/identity/manifests/<name>.webmanifest`, their icons in `public/identity/apps/`, both copied from the installed `@kolkrabbi/kol-identity` by `pnpm identity:copy` (kol-branding renders the set, `pnpm identity:render` there, since 2026-12-05) (plan-2026-12-03-public-folder W1).
 
 ## 3. Icons — copy the set out of the package
 
-The app draws nothing and renders nothing: no `sharp`, no `generate-icons.mjs`. Its `pnpm icons` copies its folder out of kol-icons; run it after every `/bump` of `@kolkrabbi/kol-icons`.
+The app draws nothing and renders nothing: no `sharp`, no `generate-icons.mjs`. Its `pnpm icons` copies its folder out of kol-identity; run it after every `/bump` of `@kolkrabbi/kol-identity`.
 
 ```js
 // scripts/icons.mjs — package.json: "icons": "node scripts/icons.mjs"
 import { cpSync, mkdirSync } from 'node:fs'
 const ID = 'mirror' // the app's identity folder
-const SET = `node_modules/@kolkrabbi/kol-icons/src/kol-icon-set-identity/${ID}`
+const SET = `node_modules/@kolkrabbi/kol-identity/src/kol-icon-set-identity/${ID}`
 for (const d of ['public/touch-icons', 'public/svg', 'public/og']) mkdirSync(d, { recursive: true })
 for (const f of ['apple-touch-icon-dark.png', 'icon-192.png', 'icon-512.png', 'icon-512-maskable.png']) cpSync(`${SET}/${f}`, `public/touch-icons/${f}`)
 cpSync(`${SET}/${ID}-favicon.svg`, 'public/svg/favicon.svg')

@@ -626,5 +626,5 @@
     animation: none;
     transition: none;
   }
-  .kol-btn.kol-btn-float.kol-tone-inverted:not(:disabled):active, .kol-btn.kol-float-action:not(:disabled):active { scale: none; }
+  .kol-btn.kol-btn-float.kol-tone-inverted:not(:disabled):active:not(.kol-dd-trigger), .kol-btn.kol-float-action:not(:disabled):active:not(.kol-dd-trigger) { scale: none; }
 }

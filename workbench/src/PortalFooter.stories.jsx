@@ -1,7 +1,8 @@
 import { PortalFooter } from '@kolkrabbi/kol-framework'
+import KOLKRABBI_FAVICON from '@kolkrabbi/kol-identity/svg/kolkrabbi/kolkrabbi-favicon.svg?url'
 
-/* Zero-prop portal default — the favicon mark + Kolkrabbi credit line. */
-export const Minimal = () => <PortalFooter />
+/* Minimal portal footer — the host's favicon mark (kol-identity, passed through `mark`) + Kolkrabbi credit line. */
+export const Minimal = () => <PortalFooter mark={<img src={KOLKRABBI_FAVICON} alt="" width="32" height="32" />} />
 
 const columns = [
   {

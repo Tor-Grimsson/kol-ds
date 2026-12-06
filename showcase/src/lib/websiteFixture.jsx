@@ -1,4 +1,4 @@
-import { VOYAGER } from 'voyager-fixture'
+import { VOYAGER } from 'layouts-fixture'
 
 /* the website frame's previews' site — VOYAGER's marks (currentColor, as the frame expects) and its links */
 export const SITE = {

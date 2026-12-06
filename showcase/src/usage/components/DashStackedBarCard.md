@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-dashboards`
 - **Category:** cards
-- **Real-world usages found:** 10 across 7 files in 2 apps
-- **Weighted inbound:** 21★ across 7 edges — 7×3★
-- **Used in:** kol-labs-monorepo, kol-website
+- **Real-world usages found:** 1 across 1 files in 1 apps
+- **Weighted inbound:** 3★ across 1 edges — 1×3★
+- **Used in:** kol-chess
 
 ## Who depends on this
 
@@ -12,13 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 2 | `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardAnalysis.jsx` |
-| 3 | 2 | `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardComponents.jsx` |
-| 3 | 2 | `kol-website/apps/web/src/routes/workshop/DashboardComponents.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/apps/chess/src/pages/ChessMetrics.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/MetricsLive.jsx` |
-| 3 | 1 | `kol-website/_tmp/workshop-museum-elder/routes/workshop/ChessMetrics.jsx` |
-| 3 | 1 | `kol-website/apps/web/src/routes/Metrics.jsx` |
+| 3 | 1 | `kol-chess/src/stats/StatsPage.jsx` |
 
 ## Import
 
@@ -28,58 +22,20 @@ import { DashStackedBarCard } from '@kolkrabbi/kol-dashboards'
 
 ## Real usage
 
-From `kol-apps/kol-labs-monorepo/apps/chess/src/pages/ChessMetrics.jsx`:
-
-```jsx
-<DashStackedBarCard className="h-full" title="Mode focus" icon="chess-rook"
-        value={`${top?.percent ?? 0}%`} label={top?.label ?? 'Mode'} trend="up"
-        data={l.compactStackedData}
-        footerLeft={`${l.monthsTracked} months`} footerRight="Game history" />
-```
-
-From `kol-website/apps/web/src/routes/workshop/DashboardComponents.jsx`:
+From `kol-chess/src/stats/StatsPage.jsx`:
 
 ```jsx
 <DashStackedBarCard
-                title="WIN RATE"
-                value="47.1%"
-                data={sampleStackedBarData}
-              />
-```
-
-From `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardAnalysis.jsx`:
-
-```jsx
-<DashStackedBarCard
-              className="h-full"
-              title="Last 12 months"
-              value={`${metrics.winRate.toFixed(1)}% win rate`}
-              data={stackedBarData}
+              title="By colour"
+              value={`${formatPercent(stats.colours.white.winPct)} / ${formatPercent(stats.colours.black.winPct)}`}
+              label="win rate W / B"
+              data={[stats.colours.white, stats.colours.black].map((c) => ({
+                win: c.win,
+                draw: c.draw,
+                loss: c.loss,
+                total: c.games
+              }))}
+              footerLeft={`White · ${stats.colours.white.games.toLocaleString()}`}
+              footerRight={`Black · ${stats.colours.black.games.toLocaleString()}`}
             />
-```
-
-From `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardAnalysis.jsx`:
-
-```jsx
-<DashStackedBarCard
-              className="h-full"
-              title="Mode focus"
-              icon="chess-rook"
-              value={`${shareWithDisplay[0]?.percent ?? 0}%`}
-              label={shareWithDisplay[0]?.label ?? 'Mode'}
-              trend="up"
-              data={compactStackedData}
-              footerLeft={`${analyticsSnapshot.monthlySummary.length} months`}
-              footerRight="Game history"
-            />
-```
-
-From `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardComponents.jsx`:
-
-```jsx
-<DashStackedBarCard
-                    title="WIN RATE"
-                    value="47.1%"
-                    data={sampleStackedBarData}
-                  />
 ```

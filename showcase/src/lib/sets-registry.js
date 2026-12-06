@@ -65,7 +65,6 @@ export const SET_FAMILY = {
   'content-set-reference': 'content',
   'design-editor': 'component',
   float: 'shell',
-  'foundry-specimen': 'foundry',
   'kind-preview': 'component',
   'media-library': 'component',
   overlays: 'component',
@@ -74,8 +73,7 @@ export const SET_FAMILY = {
   'record-manager-cms': 'component',
   'section-set': 'component',
   'stack-blog': 'content',
-  styleguide: 'styleguide',
-  specimen: 'styleguide',
+  specimen: 'showcase',
   'work-portfolio': 'content',
 }
 export const setsOfFamily = (dir) => SETS.filter((s) => (SET_FAMILY[s.key] ?? 'component') === dir)

@@ -7,7 +7,7 @@ import { MenuFloatRows, MenuFloat } from '@kolkrabbi/kol-component'
 /* taxonomy-ok: organism — the top bar: DocumentCapsule · TabsRow float · float Buttons · PanelsRestore */
 
 /**
- * PanelsRestore — The Panels ▾ control (float-everything W5 row 79, 2026-11-04): a float capsule that opens the
+ * PanelsRestore — The Panels control that opens the panels menu. The Panels ▾ control (float-everything W5 row 79, 2026-11-04): a float capsule that opens the
  * workspace's panels menu — `children` when the consumer brings one (kol-component's PanelsMenu), else `items` as the
  * float menu's rows. The exploration's `Panels restore control` (style-float--kol-ds-ui 9:15406).
  *
@@ -38,7 +38,7 @@ export function PanelsRestore({ label = 'Panels', children, items, surface = 'so
 }
 
 /**
- * TopControlsBar — The one 64 bar over a workspace (float-everything W5 row 77, 2026-11-04): the document capsule at
+ * TopControlsBar — The one bar of controls over a workspace. The one 64 bar over a workspace (float-everything W5 row 77, 2026-11-04): the document capsule at
  * the start, the section tabs (TabsRow float) in the middle with the search glyph, Panels ▾ and the primary action at the
  * end — every piece a float on its `surface`, 16 between, nothing behind them. `start` · `center` · `end` replace any
  * of the three. The exploration's `Floating application controls` (style-float--kol-ds-ui 9:14341).

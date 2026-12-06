@@ -3,7 +3,7 @@ title: Color
 type: reference
 status: active
 created: 2026-07-09
-updated: 2026-11-28
+updated: 2026-12-05
 description: Four identity anchors and seven brand ramps
 aliases:
   - color
@@ -18,7 +18,6 @@ tags:
 related:
   - "[[01-tokens|foundations]]"
   - "[[10-opacity|opacity]]"
-  - "[[../05-brand/INDEX|brand kit]]"
 ---
 
 # Color — anchors and ramps

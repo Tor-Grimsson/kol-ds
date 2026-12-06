@@ -3,8 +3,8 @@ title: Authoring an icon
 type: reference
 status: active
 created: 2026-08-01
-updated: 2026-11-28
-description: The drawing rules, the keyline guide, and Graphic
+updated: 2026-12-06
+description: How to draw an icon
 tags:
   - domain/iconography
   - domain/content

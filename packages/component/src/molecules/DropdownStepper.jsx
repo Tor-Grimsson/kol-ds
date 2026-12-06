@@ -4,7 +4,7 @@ import Dropdown from './Dropdown.jsx'
 /* taxonomy-ok: molecule — a Dropdown with its previous and next Buttons */
 
 /**
- * DropdownStepper — A Dropdown with the previous and next buttons round it (plan-2026-11-18-kolbox-system W31.2
+ * DropdownStepper — A dropdown flanked by previous and next buttons. A Dropdown with the previous and next buttons round it (plan-2026-11-18-kolbox-system W31.2
  * batch 4, 2026-11-18; kolbox's, Labs' preset stepper): `onStep(-1)` and `onStep(1)` walk the options, the Dropdown picks
  * any. With one option the buttons are not drawn. It renders its three parts with no wrapper, so they sit in the
  * caller's row. `variant` reaches the Buttons (icon-only chevrons) and the Dropdown (`kolbox` is kolbox's look). Input.

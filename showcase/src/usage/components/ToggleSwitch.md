@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 130 across 63 files in 9 apps
-- **Weighted inbound:** 202★ across 63 edges — 13×4★ · 50×3★
-- **Used in:** kol-client-ac, kol-client-acyr-website, kol-client-kolkrabbi, kol-editor-radar, kol-labs-monorepo, kol-labs-single, kol-modulator, kol-video-editor, kol-website
+- **Real-world usages found:** 33 across 19 files in 5 apps
+- **Weighted inbound:** 58★ across 19 edges — 1×4★ · 18×3★
+- **Used in:** kol-atlas, kol-branding, kol-chess, kol-foundry, kol-fxr
 
 ## Who depends on this
 
@@ -12,19 +12,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 7 | `kol-apps/kol-labs-single/src/pages/gradient/primitive/PrimitiveScenePage.jsx` |
-| 4 | 6 | `kol-apps/kol-labs-single/src/pages/math/parametric/ParametricEditor.jsx` |
-| 4 | 6 | `kol-apps/kol-labs-single/src/pages/radar/refract/LensShell.jsx` |
-| 4 | 5 | `kol-apps/kol-labs-single/src/pages/penrose/PenrosePage.jsx` |
-| 4 | 4 | `kol-apps/kol-client-kolkrabbi/src/pages/Components.jsx` |
-| 4 | 4 | `kol-apps/kol-labs-single/src/pages/math/fields/FieldsEditor.jsx` |
-| 4 | 4 | `kol-apps/kol-labs-single/src/pages/math/uzumaki/components/ClipForm.jsx` |
-| 4 | 4 | `kol-website/apps/brand/src/pages/Components.jsx` |
-| 4 | 3 | `kol-apps/kol-labs-single/src/pages/Home.jsx` |
-| 4 | 3 | `kol-apps/kol-labs-single/src/pages/gradient/ribbon/RibbonPage.jsx` |
-| 4 | 3 | `kol-apps/kol-labs-single/src/pages/kinetic/EditControls.jsx` |
-| 4 | 3 | `kol-apps/kol-labs-single/src/pages/live/LiveEditor.jsx` |
-| … | | _51 more_ |
+| 4 | 9 | `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx` |
+| 3 | 2 | `kol-atlas/apps/workspace/src/components/graphics/ColorLab.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/generate/ModalSettings.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/labs/ModalRollScopes.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/params/RollScopesDialog.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/shell/export/WindowExport.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/shell/generate/GeneratorWindow.jsx` |
+| 3 | 1 | `kol-atlas/apps/workspace/src/components/brandguide/AnotherCreation.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-styleguide/src/CardLogo.jsx` |
+| 3 | 1 | `kol-chess/src/play/PlayPage.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/labs/Params.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/labs/Parts.jsx` |
+| … | | _7 more_ |
 
 ## Import
 
@@ -34,45 +34,42 @@ import { ToggleSwitch } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-ac/src/components/styleguide/LogoCard.jsx`:
+From `kol-branding/packages/kol-styleguide/src/CardLogo.jsx`:
 
 ```jsx
 <ToggleSwitch
-            variant="plain"
-            label="Clearspace"
-            checked={showFramework}
-            onToggle={setShowFramework}
-          />
+                variant="bare"
+                aria-label={typeof toggleLabel === 'string' ? toggleLabel : undefined}
+                checked={showFramework}
+                onToggle={setShowFramework}
+              />
 ```
 
-From `kol-apps/kol-editor-radar/src-grab/components/styleguide/preview/atoms/TogglesPreview.jsx`:
+From `kol-chess/src/play/PlayPage.jsx`:
 
 ```jsx
 <ToggleSwitch
-            label="Dark mode"
-            checked={switchState}
-            onChange={setSwitchState}
-          />
-```
-
-From `kol-apps/kol-labs-single/src/pages/Home.jsx`:
-
-```jsx
-<ToggleSwitch
-              variant="plain"
-              checked={!!autoplay}
-              onChange={(v) => setAppSetting('autoplay', v)}
+              size="sm"
+              checked={extras}
+              onChange={setExtras}
+              aria-label="Show opponent internals"
             />
 ```
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/atoms/TogglesPreview.jsx`:
+From `kol-atlas/apps/workspace/src/components/brandguide/AnotherCreation.jsx`:
 
 ```jsx
-<ToggleSwitch label="Dark mode" checked={switchState} onChange={setSwitchState} />
+<ToggleSwitch variant="plain" label="Clearspace" checked={showFramework} onToggle={setShowFramework} />
 ```
 
-From `kol-apps/kol-labs-monorepo/apps/chess/src/workshop/WorkshopSidebarContent.jsx`:
+From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
-<ToggleSwitch label="Expand all" checked={allExpanded} onChange={onToggleAll} style={{ border: 'none', padding: 0 }} />
+<ToggleSwitch variant="float" checked={motion.loop} onChange={(on) => setMotion((m) => ({ ...(m || newMotion()), loop: on }))} aria-label="Loop" />
+```
+
+From `kol-fxr/src/editor/generate/ModalSettings.jsx`:
+
+```jsx
+<ToggleSwitch checked={!!value} onChange={set} disabled={disabled} aria-label={aria} />
 ```

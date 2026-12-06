@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 27 across 19 files in 9 apps
-- **Weighted inbound:** 59★ across 19 edges — 2×4★ · 17×3★
-- **Used in:** kol-client-ac, kol-client-acyr-website, kol-client-kolkrabbi, kol-draw-3d, kol-editor, kol-labs-monorepo, kol-labs-single, kol-lightroom, kol-website
+- **Real-world usages found:** 25 across 10 files in 4 apps
+- **Weighted inbound:** 34★ across 10 edges — 4×4★ · 6×3★
+- **Used in:** kol-fxr, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -12,19 +12,16 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 4 | `kol-apps/kol-client-kolkrabbi/src/pages/Components.jsx` |
-| 4 | 4 | `kol-website/apps/brand/src/pages/Components.jsx` |
-| 3 | 2 | `kol-apps/kol-editor/src/pages/KolEditor.jsx` |
-| 3 | 2 | `kol-apps/kol-labs-monorepo/apps/editor/src/pages/KolEditor.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/components/molecules/PropertyInput.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/editor/modes/pattern/RuleRow.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/modes/pattern/RuleRow.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/website/src/components/molecules/PropertyInput.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/src/components/molecules/PropertyInput.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/src/editor/modes/pattern/RuleRow.jsx` |
-| 3 | 1 | `kol-apps/kol-draw-3d/src/components/molecules/PropertyInput.jsx` |
-| 3 | 1 | `kol-apps/kol-editor/src/components/molecules/PropertyInput.jsx` |
-| … | | _7 more_ |
+| 4 | 6 | `kol-fxr/src/writer/Rich.jsx` |
+| 4 | 6 | `kol-website/apps/record/src/folio/Rich.jsx` |
+| 4 | 3 | `kol-fxr/src/monitor/modules/display/RecorderModule.jsx` |
+| 4 | 3 | `kol-monitor/src/modules/display/RecorderModule.jsx` |
+| 3 | 2 | `kol-mirror/src/components/mirror/StudioRail.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/color/PaletteBody.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/modes/pattern/RuleRow.jsx` |
+| 3 | 1 | `kol-fxr/src/monitor/modules/display/RasterModule.jsx` |
+| 3 | 1 | `kol-monitor/src/modules/display/RasterModule.jsx` |
+| 3 | 1 | `kol-monitor/src/pages/dev/ControlsAbPage.jsx` |
 
 ## Import
 
@@ -34,7 +31,7 @@ import { Stepper } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-ac/src/editor/modes/pattern/RuleRow.jsx`:
+From `kol-fxr/src/editor/modes/pattern/RuleRow.jsx`:
 
 ```jsx
 <Stepper
@@ -47,34 +44,26 @@ From `kol-apps/kol-client-ac/src/editor/modes/pattern/RuleRow.jsx`:
     />
 ```
 
-From `kol-apps/kol-editor/src/pages/KolEditor.jsx`:
+From `kol-mirror/src/components/mirror/StudioRail.jsx`:
 
 ```jsx
-<Stepper
-              value={canvasDialog.width}
-              min={200}
-              onChange={(e) => setCanvasDialog((prev) => ({ ...prev, width: Number(e.target.value) }))}
-            />
+<Stepper value={w} onChange={(e) => { const n = Number(e.target.value); if (e.target.value !== '' && !isNaN(n)) setW(n) }} min={100} max={4096} style={{ width: 72 }} />
 ```
 
-From `kol-apps/kol-labs-monorepo/apps/editor/src/pages/KolEditor.jsx`:
+From `kol-monitor/src/modules/display/RasterModule.jsx`:
 
 ```jsx
-<Stepper
-              value={canvasDialog.height}
-              min={200}
-              onChange={(e) => setCanvasDialog((prev) => ({ ...prev, height: Number(e.target.value) }))}
-            />
+<Stepper size="xs" layout="inline" className="uppercase" options={MODES} value={mode} onChange={(e) => onModeChange(e.target.value)} />
 ```
 
-From `kol-apps/kol-client-acyr-website/apps/website/src/components/molecules/PropertyInput.jsx`:
+From `kol-website/apps/record/src/folio/Rich.jsx`:
 
 ```jsx
-<Stepper value={value} onChange={onChange} min={min} max={max} step={step} />
+<Stepper label="Line height multiple" unit="times" step={0.05} {...field('multiple')} />
 ```
 
-From `kol-apps/kol-client-kolkrabbi/src/pages/Components.jsx`:
+From `kol-fxr/src/editor/color/PaletteBody.jsx`:
 
 ```jsx
-<Stepper size="sm" value={stepSm} onChange={(e) => setStepSm(Number(e.target.value))} min={0} max={100} style={{ width: 120 }} />
+<Stepper size={cs} min={2} max={8} value={items.length} onChange={(e) => changeCount(e.target.value)} className="w-16" aria-label="Colors" />
 ```

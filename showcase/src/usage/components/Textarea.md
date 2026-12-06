@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 30 across 19 files in 7 apps
-- **Weighted inbound:** 60★ across 19 edges — 3×4★ · 16×3★
-- **Used in:** kol-client-ac, kol-client-acyr-website, kol-client-kolkrabbi, kol-docs-noter, kol-labs-monorepo, kol-labs-single, kol-website
+- **Real-world usages found:** 17 across 16 files in 3 apps
+- **Weighted inbound:** 48★ across 16 edges — 16×3★
+- **Used in:** kol-branding, kol-chess, kol-fxr
 
 ## Who depends on this
 
@@ -12,19 +12,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 3 | `kol-apps/kol-client-kolkrabbi/src/pages/Components.jsx` |
-| 4 | 3 | `kol-apps/kol-docs-noter/src/components/note-editor/modular/BlockItem.tsx` |
-| 4 | 3 | `kol-website/apps/brand/src/pages/Components.jsx` |
-| 3 | 2 | `kol-apps/kol-client-ac/src/editor/compose/inspectors/LayerInspector.jsx` |
-| 3 | 2 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/compose/inspectors/LayerInspector.jsx` |
-| 3 | 2 | `kol-apps/kol-client-kolkrabbi/src/editor/compose/inspectors/LayerInspector.jsx` |
-| 3 | 2 | `kol-apps/kol-labs-monorepo/apps/generator/src/editor/compose/inspectors/LayerInspector.jsx` |
-| 3 | 2 | `kol-website/_tmp/brand-triage-elder/editor/compose/inspectors/LayerInspector.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/editor/modes/pattern/PatternControls.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/pages/site/Contact.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/pages/site/Handmade.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/modes/pattern/PatternControls.jsx` |
-| … | | _7 more_ |
+| 3 | 2 | `kol-branding/apps/studio/src/components/guidelines/guideline-mission-panel.jsx` |
+| 3 | 1 | `kol-branding/apps/studio/src/components/accessibility/a11y-type-panel.jsx` |
+| 3 | 1 | `kol-branding/apps/studio/src/components/brand/fields/brand-identity-fields.jsx` |
+| 3 | 1 | `kol-branding/apps/studio/src/components/brand/import-css-button.jsx` |
+| 3 | 1 | `kol-branding/apps/studio/src/components/colors/palette-import-dialog.jsx` |
+| 3 | 1 | `kol-branding/apps/studio/src/components/guidelines/guideline-voice-panel.jsx` |
+| 3 | 1 | `kol-branding/apps/studio/src/components/logo/logo-editor-panel.jsx` |
+| 3 | 1 | `kol-branding/apps/studio/src/components/svg/svg-document-panel.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-styleguide/src/PrintStudio.jsx` |
+| 3 | 1 | `kol-chess/src/lib/PasteGame.jsx` |
+| 3 | 1 | `kol-fxr/src/deck/DeckScreen.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/compose/inspectors/KineticPanel.jsx` |
+| … | | _4 more_ |
 
 ## Import
 
@@ -34,53 +34,59 @@ import { Textarea } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-ac/src/editor/compose/inspectors/LayerInspector.jsx`:
+From `kol-branding/apps/studio/src/components/accessibility/a11y-type-panel.jsx`:
 
 ```jsx
 <Textarea
-            variant="ghost" size="sm" rows={3}
-            value={layer.customSvg ?? ''}
-            onChange={(e) => setProp('customSvg', e.target.value)}
-            placeholder='<svg viewBox="0 0 24 24">…</svg>'
-          />
-```
-
-From `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/compose/inspectors/LayerInspector.jsx`:
-
-```jsx
-<Textarea
-          variant="ghost"
-          size="sm"
-          rows={2}
-          value={layer.text ?? ''}
-          onChange={(e) => setProp('text', e.target.value)}
+          id="a11y-sample"
+          value={sample}
+          onChange={(event) => setSample(event.target.value)}
+          className="min-h-28"
         />
 ```
 
-From `kol-apps/kol-client-kolkrabbi/src/editor/modes/pattern/PatternControls.jsx`:
+From `kol-chess/src/lib/PasteGame.jsx`:
 
 ```jsx
 <Textarea
-              variant="filled" size="sm"
-              value={customSvg}
-              onChange={(e) => setCustomSvg(e.target.value)}
-              placeholder='<svg viewBox="0 0 24 24">…</svg>'
-            />
-```
-
-From `kol-apps/kol-docs-noter/src/components/note-editor/modular/BlockItem.tsx`:
-
-```jsx
-<Textarea
-            value={block.content}
-            onChange={(e) => onUpdate(block.id, e.target.value)}
-            placeholder="Start writing..."
-            className="bg-transparent !border-0 !rounded-none focus-visible:!ring-0 focus:!ring-0 focus:!outline-none !shadow-none px-0 min-h-[100px] resize-none text-xs ring-0 ring-offset-0"
+            value={input}
+            onChange={(event) => setInput(event.target.value)}
+            rows={6}
+            placeholder={'Paste a PGN (chess.com Share → PGN)\nor a chess.com URL of one of your own games'}
           />
 ```
 
-From `kol-apps/kol-labs-single/src/pages/kinetic/DesignControls.jsx`:
+From `kol-fxr/src/editor/compose/inspectors/KineticPanel.jsx`:
 
 ```jsx
-<Textarea key={ins.id} value={ins.text} onChange={(e) => onText(ins.id, e.target.value)} rows={2} resize="vertical" placeholder="Type…" />
+<Textarea
+              variant="filled" size={cs} rows={2} axis="y"
+              value={insts[idx]?.text ?? ''}
+              onChange={(e) => patchInstance(idx, { text: e.target.value })}
+            />
+```
+
+From `kol-branding/apps/studio/src/components/brand/fields/brand-identity-fields.jsx`:
+
+```jsx
+<Textarea
+          id="brand-description"
+          value={profile.description}
+          maxLength={240}
+          onChange={(event) => updateProfile({ description: event.target.value })}
+          className="min-h-16"
+        />
+```
+
+From `kol-branding/apps/studio/src/components/brand/import-css-button.jsx`:
+
+```jsx
+<Textarea
+            value={css}
+            onChange={(event) => setCss(event.target.value)}
+            aria-label={t("brand.css.label")}
+            placeholder={CSS_PLACEHOLDER}
+            spellCheck={false}
+            className="h-40 font-mono text-xs"
+          />
 ```

@@ -78,7 +78,7 @@ function useTextContent(url, enabled, limit, credentials) {
  * here"*). The browser loads the file with `FontFace` and the specimen sets it: `Aa`, then the
  * alphabet and the figures. Scoped to a generated family so it can never collide with the app's
  * type, and removed on unmount. Lifted from the media app's overview so the pane and Quick Look
- * get it too — no `kol-foundry` dependency, which sits above this package. */
+ * get it too — no dependency on the foundry package, which sat above this package. */
 function useFontFace(src) {
   const [family, setFamily] = useState({ src: null, name: null, failed: false })
   useEffect(() => {

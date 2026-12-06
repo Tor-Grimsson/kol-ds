@@ -3,12 +3,13 @@ title: Archive ledger
 type: reference
 status: active
 created: 2026-12-03
-updated: 2026-12-03
-description: Every archive taken off this machine, with what is in it and where it is kept, plus where files that are not in git live.
+updated: 2026-12-06
+description: Every archive and where it lives
 aliases:
   - archive ledger
 tags:
   - domain/workflow
+  - domain/release
 related:
   - "[[INDEX|Archive]]"
 ---
@@ -21,7 +22,9 @@ related:
 
 Add a row each time an archive leaves this machine, and beside it a copy of the archive's own `INDEX.md`, named after the zip. Number the next retired folder `123` or higher, so it never clashes with an archive.
 
-## Where files outside git live
+## Outside git
+
+Where files outside git live.
 
 | Folder | Holds | Rule |
 |---|---|---|

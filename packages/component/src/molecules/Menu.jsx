@@ -57,7 +57,7 @@ export function MenuTrigger({ open = false, iconOnly, icon, iconComponent, leadi
   return <Button variant="tab" size={size} pressed={open} iconLeft={leading != null ? undefined : icon} iconRight={chevron ? 'chevron-down' : undefined} iconComponent={iconComponent} {...rest} className={cls}>{body}</Button>
 }
 
-/** MenuHead — a menu's head (Menu's `head`): the avatar centred, the label under it; static, not in the arrow keys. */
+/** MenuHead — A menu's head with avatar and label. a menu's head (Menu's `head`): the avatar centred, the label under it; static, not in the arrow keys. */
 export const MenuHead = ({ avatar, label, className = '' }) => (
   <div className={`flex flex-col items-center gap-2 py-2 ${className}`.trim()}>
     {avatar}
@@ -73,7 +73,7 @@ export { MenuLabel }
 
 
 /**
- * MenuScroll — the foot of a menu taller than the window (Menu family, W31.2 batch 4; Figma 288:8017): the full panel
+ * MenuScroll — The foot that scrolls a tall menu. the foot of a menu taller than the window (Menu family, W31.2 batch 4; Figma 288:8017): the full panel
  * width, 24 high, the 12 chevron-down centred in oq-64. While the pointer is on it the panel scrolls down, 4 px a frame,
  * until the end or the pointer leaves. It sits sticky on the menu's own fill so the rows pass under it. `Menu` draws it on
  * its own when its panel scrolls (the theme gives the panel a height cap: kolbox's, the window less 16); `panel` is the
@@ -117,7 +117,7 @@ const PLACE = { 'bottom-start': 'bottom-start', 'bottom-end': 'bottom-end', 'lef
 const GAP = { 'left-start': 8, 'right-start': 8 }
 
 /**
- * Menu — THE menu (plan-2026-10-31-menu-engine W1; one menu since plan-2026-11-29-one-set-fold W3). Every list that floats
+ * Menu — The list that floats over a trigger. THE menu (plan-2026-10-31-menu-engine W1; one menu since plan-2026-11-29-one-set-fold W3). Every list that floats
  * over a trigger or an anchor is this: the Menu* menus, Dropdown (a `fused` select, and its field's list), MultiSelect
  * (columns), MenuItem (a menubar entry), ContextMenu (a point), MenuBar, the kolbox menus. Its look is the theme's
  * (`--kol-menu-*`, kol-theme `.kol-menu-panel` and its rows): the default theme draws KOL's panel, `data-theme-variant=
@@ -150,7 +150,7 @@ export function Menu({
   items, groups, onSelect, trigger, anchor, placement, align = 'start', minWidth, offset, defaultOpen = false,
   open: openProp, onOpenChange, onClose, stayOpen = false, closeOnSelect = true, fused = false, search, role = 'menu',
   panelClassName = '', panelStyle, rootClassName, className = '', accent, 'aria-label': ariaLabel, nested = false, head, size,
-  variant, children, // eslint-disable-line no-unused-vars
+  children,
 }) {
   const [own, setOwn] = useState(defaultOpen)
   const controlled = openProp !== undefined
@@ -232,14 +232,9 @@ export function Menu({
     if (wasOpen.current && !open && trigger) {
       const f = document.activeElement
       if (!f || f === document.body) {
-        /* marked while it holds the returned focus, so a theme can keep its ring for Tab (kolbox: Escape is a key, and
-           the browser would ring the trigger); the mark goes when the focus leaves */
+        /* no ring on it after a pointer press (kolbox, `data-pointer-focus`: kol-framework installPointerFocus) */
         const t = rootRef.current?.querySelector('button, [href], [tabindex]:not([tabindex="-1"])')
-        if (t) {
-          t.setAttribute('data-focus-returned', '')
-          t.addEventListener('blur', () => t.removeAttribute('data-focus-returned'), { once: true })
-          t.focus({ preventScroll: true })
-        }
+        t?.focus({ preventScroll: true })
       }
     }
     wasOpen.current = open
@@ -333,7 +328,7 @@ export function Menu({
 /* ── the ready-made menus ── */
 
 /**
- * MenuFilter — category rows (`groups`: `{ key, label, icon, fields: [{ key, label }], more, disabled: 'why' }` or
+ * MenuFilter — A menu of filter categories and their fields. category rows (`groups`: `{ key, label, icon, fields: [{ key, label }], more, disabled: 'why' }` or
  * `{ divider: true }`). A group with one field is a plain row that opens it; a `more` group with 2+ fields opens a flyout
  * of them; a `more` group with none is disabled with ›; a disabled group shows its reason. `onPick({ group, field? })`.
  * `active` (`[{ key, label, group, field? }]`) — metric Round 6 (user: *"dont put this tag there, it breaks the layout"*):
@@ -375,7 +370,7 @@ export function MenuFilter({ groups = [], onPick, active = [], onRemove, onClear
 }
 
 /**
- * MenuDatePicker — range `groups` (`[[{ key, label, kbd }]]`, a rule between groups), `value` the current key (filled,
+ * MenuDatePicker — A menu for picking a date range. range `groups` (`[[{ key, label, kbd }]]`, a rule between groups), `value` the current key (filled,
  * ✓), `onChange(key)` (a custom-range key is the caller's to open its dialog). `compare` (`{ label, kbd, onClick }`)
  * adds the compare row under a rule. The trigger shows `label` beside the calendar glyph (`icon` / `iconComponent`).
  * metric Round 6 (user: *"relation ship between tab and dropdown is much better at reference"* — plausible.io): the
@@ -396,7 +391,7 @@ export function MenuDatePicker({ groups = [], value, onChange, label, icon = 'ca
   )
 }
 
-/** MenuMore — the ⋮ chip and its rows (`items`, as `Menu`'s); `label` names it for a screen reader. */
+/** MenuMore — The more chip and its menu rows. the ⋮ chip and its rows (`items`, as `Menu`'s); `label` names it for a screen reader. */
 export function MenuMore({ label, items = [], align = 'end', minWidth = 224, defaultOpen, stayOpen, variant }) {
   return (
     <Menu align={align} minWidth={minWidth} offset={8} items={items} defaultOpen={defaultOpen} stayOpen={stayOpen}

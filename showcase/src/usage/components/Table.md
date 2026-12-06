@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
-- **Real-world usages found:** 128 across 41 files in 10 apps
-- **Weighted inbound:** 133★ across 41 edges — 10×4★ · 31×3★
-- **Used in:** kol-client, kol-client-ac, kol-client-acyr-website, kol-client-canalix, kol-client-kolkrabbi, kol-editor, kol-editor-radar, kol-labs-monorepo, kol-modulator, kol-website
+- **Real-world usages found:** 37 across 30 files in 6 apps
+- **Weighted inbound:** 91★ across 30 edges — 1×4★ · 29×3★
+- **Used in:** kol-atlas, kol-branding, kol-fxr, kol-hq, kol-mirror, kol-website
 
 ## Who depends on this
 
@@ -12,19 +12,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 14 | `kol-apps/kol-client-ac/src/pages/Acyr.jsx` |
-| 4 | 14 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/pages/Acyr.jsx` |
-| 4 | 14 | `kol-apps/kol-client-kolkrabbi/src/pages/Acyr.jsx` |
-| 4 | 12 | `kol-website/_tmp/brand-triage-elder/pages/Kolkrabbi.jsx` |
-| 4 | 10 | `kol-website/_tmp/workshop-museum-elder/routes/workshop/Colors.jsx` |
-| 4 | 8 | `kol-apps/kol-client-kolkrabbi/src/pages/Reference.jsx` |
-| 4 | 6 | `kol-website/apps/brand/src/pages/Reference.jsx` |
-| 4 | 5 | `kol-apps/kol-client-ac/src/pages/Reference.jsx` |
-| 4 | 5 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/pages/Reference.jsx` |
-| 4 | 5 | `kol-website/_tmp/workshop-museum-elder/routes/workshop/Typography.jsx` |
-| 3 | 2 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/molecules/TablePreview.jsx` |
-| 3 | 2 | `kol-apps/kol-editor-radar/src-grab/components/styleguide/preview/molecules/TablePreview.jsx` |
-| … | | _29 more_ |
+| 4 | 3 | `kol-branding/packages/kol-styleguide/src/LayoutGuide.jsx` |
+| 3 | 2 | `kol-branding/apps/lab/src/pages/c1-color.jsx` |
+| 3 | 2 | `kol-branding/apps/lab/src/pages/t1-type.jsx` |
+| 3 | 2 | `kol-branding/packages/kol-styleguide/src/LayoutText.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/pages/Library.jsx` |
+| 3 | 2 | `kol-website/apps/record/src/pages/Bucket.jsx` |
+| 3 | 1 | `kol-atlas/apps/website/src/site/docs/blocks/Blocks.jsx` |
+| 3 | 1 | `kol-atlas/apps/workspace/src/components/Sheet.jsx` |
+| 3 | 1 | `kol-atlas/apps/workspace/src/components/brandguide/AnotherCreation.jsx` |
+| 3 | 1 | `kol-atlas/apps/workspace/src/components/graphics/TypeScale.jsx` |
+| 3 | 1 | `kol-branding/apps/brand-sections/src/App.jsx` |
+| 3 | 1 | `kol-branding/apps/lab/src/pages/n1-names.jsx` |
+| … | | _18 more_ |
 
 ## Import
 
@@ -34,57 +34,48 @@ import { Table } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-ac/src/pages/Reference.jsx`:
+From `kol-branding/apps/lab/src/pages/n1-names.jsx`:
+
+```jsx
+<Table key={t.id} variant="simple" width="column" caption={t.caption}
+          columns={t.columns.map((c, i) => ({ accessor: String(i), header: c, wrap: true }))}
+          rows={t.rows.map((r, j) => ({ id: j, ...Object.fromEntries(r.map((v, i) => [String(i), v])) }))} />
+```
+
+From `kol-hq/apps/site/src/card-blocks.jsx`:
 
 ```jsx
 <Table
-          key={`${section.id}-${i}`}
-          caption={t.caption}
-          columns={typeof t.columns === 'string' ? columnsDict[t.columns] : t.columns}
-          rows={t.rows}
           variant="simple"
-          className="mt-8"
+          columns={block.headers.map((header, i) => ({ accessor: `c${i}`, header, className: i === 0 ? 'kol-doc-table-token' : 'kol-doc-table-copy' }))}
+          rows={block.rows.map((row, r) => ({ id: r, ...Object.fromEntries(row.map((c, i) => [`c${i}`, cell(c, `${key}-${r}-${i}`)])) }))}
+          className="kol-doc-table"
         />
 ```
 
-From `kol-apps/kol-client-acyr-website/apps/styleguide/src/pages/Reference.jsx`:
+From `kol-website/apps/record/src/components/DashboardLinks.jsx`:
 
 ```jsx
 <Table
-          key={`${section.id}-${i}`}
-          caption={t.caption}
-          columns={typeof t.columns === 'string' ? columnsDict[t.columns] : t.columns}
-          rows={t.rows}
-          variant="simple"
-        />
-```
-
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/chess/apparatus/GameArchiveTable.jsx`:
-
-```jsx
-<Table
-            caption="Archive of chess games matching current filters"
-            columns={columns}
-            rows={tableRows}
+            key={s.title}
+            width="column"
+            variant="simple"
+            rows={s.items}
+            columns={[
+              { header: s.title, accessor: 'label', sortable: true, render: (it) => <a href={it.url} target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline">{it.label}</a> },
+              { header: '', accessor: 'sub', wrap: true },
+            ]}
           />
 ```
 
-From `kol-apps/kol-editor-radar/src-grab/components/styleguide/preview/molecules/TablePreview.jsx`:
+From `kol-atlas/apps/workspace/src/components/Sheet.jsx`:
 
 ```jsx
-<Table
-            caption="Page surface tokens"
-            columns={sampleColumns}
-            rows={sampleRows}
-          />
+<Table variant="simple" width="column" className="overscroll-x-contain" columns={columns} rows={body} lastRule={!!rows.at(-1)?.total} />
 ```
 
-From `kol-website/_tmp/workshop-museum-elder/components/workshop/molecules/TablePreview.jsx`:
+From `kol-fxr/src/editor/pages/Home.jsx`:
 
 ```jsx
-<Table
-          caption="Page surface tokens"
-          columns={sampleColumns}
-          rows={sampleRows}
-        />
+<Table variant="kolbox" rows={files} sort={place === 'trash' ? trashSort : sort} {...cardProps} />
 ```

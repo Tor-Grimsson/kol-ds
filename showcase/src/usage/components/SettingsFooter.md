@@ -2,9 +2,19 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
-- **Real-world usages found:** 0 across 0 files in 0 apps
-- **Weighted inbound:** 0★ across 0 edges
-- **Used in:** — (no consumer usage found)
+- **Real-world usages found:** 3 across 3 files in 2 apps
+- **Weighted inbound:** 9★ across 3 edges — 3×3★
+- **Used in:** kol-mirror, kol-website
+
+## Who depends on this
+
+Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is removed; a 3★ dependent loses one element.
+
+| ★ | uses | file |
+|---|---|---|
+| 3 | 1 | `kol-mirror/src/components/hall-of-mirrors/PatchTableOverlay.jsx` |
+| 3 | 1 | `kol-mirror/src/components/mirror/StudioRail.jsx` |
+| 3 | 1 | `kol-website/apps/media/src/App.jsx` |
 
 ## Import
 
@@ -12,4 +22,23 @@
 import { SettingsFooter } from '@kolkrabbi/kol-component'
 ```
 
-_No consumer usage mined yet — component is published but unused across the scanned apps._
+## Real usage
+
+From `kol-website/apps/media/src/App.jsx`:
+
+```jsx
+<SettingsFooter onReset={onReset} resetLabel="Reset preferences">{footer}</SettingsFooter>}>
+      <TabsRow look="text" size={12} tracked overflow="wrap" className="gap-x-6" tabs={RAIL_TABS} value={tab} onChange={onTab} ariaLabel="Settings tabs" />
+```
+
+From `kol-mirror/src/components/hall-of-mirrors/PatchTableOverlay.jsx`:
+
+```jsx
+<SettingsFooter onReset={clearAll} />
+```
+
+From `kol-mirror/src/components/mirror/StudioRail.jsx`:
+
+```jsx
+<SettingsFooter onReset={reset} />
+```

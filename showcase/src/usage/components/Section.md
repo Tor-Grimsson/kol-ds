@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 584 across 104 files in 8 apps
-- **Weighted inbound:** 385★ across 104 edges — 73×4★ · 31×3★
-- **Used in:** kol-client-ac, kol-client-acyr-website, kol-client-kolkrabbi, kol-editor, kol-labs-monorepo, kol-labs-single, kol-lightroom, kol-website
+- **Real-world usages found:** 44 across 25 files in 4 apps
+- **Weighted inbound:** 79★ across 25 edges — 4×4★ · 21×3★
+- **Used in:** kol-atlas, kol-branding, kol-fxr, kol-website
 
 ## Who depends on this
 
@@ -12,19 +12,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 16 | `kol-apps/kol-labs-single/src/pages/math/parametric/ParametricEditor.jsx` |
-| 4 | 15 | `kol-apps/kol-labs-single/src/pages/loops/PatternControls.jsx` |
-| 4 | 14 | `kol-apps/kol-client-ac/src/editor/modes/type/TypeControls.jsx` |
-| 4 | 14 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/modes/type/TypeControls.jsx` |
-| 4 | 14 | `kol-apps/kol-client-kolkrabbi/src/editor/modes/type/TypeControls.jsx` |
-| 4 | 14 | `kol-apps/kol-editor/docs/editor-port/from-kol-ac/color-review-refs/generators/compositor/Compositor.jsx` |
-| 4 | 14 | `kol-apps/kol-labs-monorepo/apps/generator/src/editor/modes/type/TypeControls.jsx` |
-| 4 | 14 | `kol-website/_tmp/brand-triage-elder/editor/modes/type/TypeControls.jsx` |
-| 4 | 13 | `kol-apps/kol-editor/docs/editor-port/from-kol-ac/color-review-refs/generators/type-lab/TypeControls.jsx` |
-| 4 | 13 | `kol-apps/kol-labs-single/src/pages/radar/refract/LensShell.jsx` |
-| 4 | 11 | `kol-apps/kol-client-ac/src/editor/modes/pattern/PatternControls.jsx` |
-| 4 | 11 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/modes/pattern/PatternControls.jsx` |
-| … | | _92 more_ |
+| 4 | 8 | `kol-fxr/src/editor/modes/pattern/RuleRow.jsx` |
+| 4 | 3 | `kol-atlas/apps/website/src/site/pages/Backups.jsx` |
+| 4 | 3 | `kol-fxr/src/editor/library/LibraryFile.jsx` |
+| 4 | 3 | `kol-fxr/src/editor/shell/windows/WindowColorModes.jsx` |
+| 3 | 2 | `kol-atlas/apps/website/src/site/pages/About.jsx` |
+| 3 | 2 | `kol-atlas/apps/website/src/site/pages/Blog.jsx` |
+| 3 | 2 | `kol-atlas/apps/website/src/site/pages/Pricing.jsx` |
+| 3 | 2 | `kol-atlas/apps/website/src/site/pages/Record.jsx` |
+| 3 | 2 | `kol-fxr/src/pages/DevCards.jsx` |
+| 3 | 2 | `kol-website/apps/record/src/components/LibraryTOC.jsx` |
+| 3 | 1 | `kol-atlas/apps/website/src/site/components/PageHeader.jsx` |
+| 3 | 1 | `kol-atlas/apps/website/src/site/components/SectionCentered.jsx` |
+| … | | _13 more_ |
 
 ## Import
 
@@ -34,59 +34,52 @@ import { Section } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-ac/src/editor/modes/palette/PaletteControls.jsx`:
+From `kol-atlas/apps/website/src/site/components/PageHeader.jsx`:
 
 ```jsx
-<Section label="Aspect">
-              <Dropdown
-                variant="subtle" size="sm" className="w-full"
-                options={ASPECT_OPTIONS}
-                value={aspect}
-                onChange={setAspect}
-              />
+<Section rule={false} className={`flex flex-col gap-5 ${center ? 'items-center text-center' : ''} ${flushBottom ? '!pb-16' : ''}`}>
+      {before}
+      {tag && <div className="lk flex items-center gap-2 px-4 py-2 t-text-t4 text-accent-default"><Icon name={tag.icon} />
 ```
 
-From `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/modes/palette/PaletteControls.jsx`:
+From `kol-fxr/src/editor/library/LibraryFile.jsx`:
 
 ```jsx
-<Section label="Logo">
-            <ViewToggle
-              variant="single"
-              options={[{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }]}
-              viewMode={logoId === 'no-logo' ? 'off' : 'on'}
-              onViewChange={(v) => setLogoId(v === 'off' ? 'no-logo' : 'client')}
-            />
+<Section title="Steps">
+              {file.steps.map((s, i) => <p key={i} className="flex gap-3 font-mono text-value text-muted"><span>{i + 1}</span>{s}</p>)}
+            </Section>
+          )}
+          {file.tags.length > 0 && <Section title="Tags"><p className="font-mono text-value text-muted">{file.tags.join(', ')}</p></Section>}
+          <div className="mt-auto flex flex-col gap-4 pt-6">
+            <div className="h-px bg-border" />
 ```
 
-From `kol-apps/kol-client-kolkrabbi/src/editor/modes/palette/PaletteControls.jsx`:
+From `kol-website/apps/record/src/components/LibraryTOC.jsx`:
 
 ```jsx
-<Section label="Layout">
-              <Dropdown variant="subtle" size="sm" className="w-full" options={LAYOUT_OPTIONS} value={layoutId} onChange={setLayoutId} />
+<Section title="Shelves" count={BOOKS.length}>
+          <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter books and chapters" className="kol-mono-14 border-fg-16 rounded border bg-transparent px-3 py-2" />
 ```
 
-From `kol-apps/kol-editor/docs/editor-port/from-kol-ac/color-review-refs/generators/combo-lab/ComboLab.jsx`:
+From `kol-branding/apps/studio/src/components/export/token-settings.jsx`:
 
 ```jsx
-<Section label="Aspect">
-            <Dropdown
-              variant="subtle"
-              size="sm"
-              className="w-full"
-              options={ASPECT_OPTIONS}
-              value={aspect}
-              onChange={setAspect}
-            />
+<Section id="export-settings-include" title="Include">
+          <fieldset aria-label="Include" className="flex flex-col gap-2">
+            {Object.keys(sectionLabels).map((section) => (
+              <div key={section} className="flex items-center justify-between">
+                <Label htmlFor={`section-${section}`}>{sectionLabels[section]}</Label>
+                <Switch
+                  id={`section-${section}`}
+                  checked={settings.sections[section] ?? true}
+                  onCheckedChange={() => toggleSection(section)}
+                  disabled={section === "shades" && !settings.sections.colors}
+                />
 ```
 
-From `kol-apps/kol-labs-monorepo/apps/generator/src/editor/modes/palette/PaletteControls.jsx`:
+From `kol-atlas/apps/website/src/site/pages/About.jsx`:
 
 ```jsx
-<Section label="BG">
-            <ViewToggle
-              variant="single"
-              options={[{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }]}
-              viewMode={bgOn ? 'on' : 'off'}
-              onViewChange={(v) => { if ((v === 'on') !== bgOn) toggleBg() }}
-            />
+<Section key={g.title}>
+            <SectionHeader title={g.title} lead={text[0]} className="mb-10" />
 ```

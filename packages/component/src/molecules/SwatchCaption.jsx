@@ -1,5 +1,5 @@
 /**
- * SwatchCaption — The name, value and meta lines under a swatch. the text block of the SWATCH family
+ * SwatchCaption — The text lines under a swatch. The name, value and meta lines under a swatch. the text block of the SWATCH family
  * (SwatchTile renders it for every size, 2026-11-08), as ContentText / SectionText are for theirs: slots
  * opt-in, type by ROLE, every default class a SEAM. It renders siblings (a fragment), so the parent owns the
  * gap and the alignment — SwatchTile wraps it where a form needs a box.

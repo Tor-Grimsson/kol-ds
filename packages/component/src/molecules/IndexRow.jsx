@@ -3,7 +3,7 @@ import ToggleCheckbox from '../atoms/ToggleCheckbox.jsx'
 /* taxonomy-ok: molecule — nests ToggleCheckbox (atom). */
 
 /**
- * IndexRow — One line of a dense index: check · title · columns. `□ Design the Tasks tab · Briefs · — · Open`
+ * IndexRow — One line of a dense index. One line of a dense index: check · title · columns. `□ Design the Tasks tab · Briefs · — · Open`
  * (float-everything W8 row 117, 2026-11-04 — style-float--kol-ds-ui 48:3503). 28 tall on the list radius, 10 in: a float
  * ToggleCheckbox (when `onCheck` is given), the title in `kol-app-hint` on the emphasis ink taking the room, then
  * `cells` — short facts in fixed columns (`kol-app-label` on fg-64; a cell `{ value, mono: true }` is mono, a date or

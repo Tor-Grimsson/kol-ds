@@ -109,7 +109,9 @@ if (ANY_CONTENT_CAP.test(outsideMain)) {
  * be the improvisation this gate exists to stop, pointed the other way. */
 /* packages/framework/src/website/ is kolkrabbi.io's frame CARRIED VERBATIM (LayoutsAndWebsiteLayout, 2026-10-28): a port keeps
  * its values class for class — the takeover's 520px column is the site's, not a page cap this law governs */
-const SKIP = /showcase\/src\/(previews|blocks|sets)\/|packages\/framework\/src\/website\//
+/* showcase/src/open-questions/ are dated specimen sheets (a part, its measure and its question side by side): a 380px lede
+ * under a specimen is the sheet's own size, as a preview's is (2026-12-06) */
+const SKIP = /showcase\/src\/(previews|blocks|sets|open-questions)\/|packages\/framework\/src\/website\//
 const SCOPES = ['showcase/src', 'packages/workshop/src', 'packages/framework/src']
 for (const scope of SCOPES) {
   for (const file of walk(join(REPO, scope))) {
@@ -117,7 +119,9 @@ for (const scope of SCOPES) {
     const lines = readFileSync(file, 'utf8').split('\n')
     for (const [i, line] of lines.entries()) {
       if (isComment(line)) continue
-      const m = line.match(/max-w-\[(\d+)px\]|max-width:\s*(\d+)px/)
+      /* `(max-width: 767px)` in brackets is a media query, the phone breakpoint, not a cap on content (SiteLayout's NARROW,
+       * 2026-12-06) */
+      const m = line.match(/max-w-\[(\d+)px\]|(?<!\()max-width:\s*(\d+)px/)
       if (m) {
         errors.push(
           `${rel(file)}:${i + 1}  hardcoded max-width ${m[1] || m[2]}px — ` +

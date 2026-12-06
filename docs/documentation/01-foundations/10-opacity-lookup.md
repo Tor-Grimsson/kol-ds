@@ -3,7 +3,7 @@ title: Opacity lookup
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-12-03
+updated: 2026-12-06
 verified: 2026-09-03
 description: Every ink ladder, role and stop
 aliases:
@@ -16,7 +16,7 @@ sources:
   - packages/theme/kol-opaque.css
 tags:
   - domain/tokens
-  - audience/consumer
+  - domain/color
 related:
   - "[[01-tokens|tokens]]"
   - "[[11-color-lookup|color lookup]]"

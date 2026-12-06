@@ -1,7 +1,7 @@
 import ColorSwatch from './ColorSwatch.jsx'
 
 /**
- * ColorField — A color as a row: swatch, name, hex. `■ Background #0B0B0B` (float-everything W3 row 44, 2026-11-04 —
+ * ColorField — A color row with swatch, name and hex. A color as a row: swatch, name, hex. `■ Background #0B0B0B` (float-everything W3 row 44, 2026-11-04 —
  * the exploration's inline color field; KOL had only the picker popover). A 24 `ColorSwatch`, the name in Inter 13
  * taking the room, the hex in mono 11 at fg-64 at the end. With `onClick` the row is a button — the caller opens its
  * `ColorPickerPopover` from it; without one it reads. The hex is uppercased for the readout only; `value` is passed

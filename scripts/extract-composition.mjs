@@ -82,8 +82,11 @@ function importsOf(file) {
  * transitively into the real component. Replaces the 4-barrel hand list that
  * silently skipped the domain packages (2026-07-15 audit P2-3). */
 const EXPORT_MAP = {}
-for (const dir of readdirSync(join(REPO, 'packages'))) {
-  const src = join(REPO, 'packages', dir, 'src')
+/* the showcase's Specimen copy (2026-12-05, kol-styleguide left for kol-branding) reads as a package: its barrel's
+ * names are KOL components, as they were when the showcase imported @kolkrabbi/kol-styleguide */
+const SPECIMEN_DIR = join(REPO, 'showcase/src/specimen')
+const SPECIMEN = join(SPECIMEN_DIR, 'index.js')
+for (const src of [...readdirSync(join(REPO, 'packages')).map((dir) => join(REPO, 'packages', dir, 'src')), SPECIMEN_DIR]) {
   const entry = join(src, 'index.js')
   if (!existsSync(entry)) continue
   const files = {}
@@ -112,7 +115,7 @@ function areaOf(file) {
   return parts[0]
 }
 
-const inPkg = (f) => f.replace(/\\/g, '/').includes('/packages/')
+const inPkg = (f) => f.replace(/\\/g, '/').includes('/packages/') || f.startsWith(SPECIMEN_DIR)
 
 /* Walk one entry transitively — INTO the package sources — and collect the manifest. */
 function scan(entry) {
@@ -130,7 +133,7 @@ function scan(entry) {
     const fromPkg = inPkg(file)
 
     for (const { spec, names } of importsOf(file)) {
-      if (KOL_PKGS.includes(spec)) {
+      if (KOL_PKGS.includes(spec) || (spec.startsWith('.') && resolveImport(file, spec) === SPECIMEN)) {
         // published KOL import — record every name, then walk into its source
         for (const n of names) {
           if (isComponent(n)) kol.add(n)

@@ -4,9 +4,10 @@
 import figma from 'figma'
 // variant float (the capsule, hugs its value); default with controls chevron, split or field (Button, Input sm with the unit as suffix, Button)
 const instance = figma.selectedInstance
-const variant = instance.getEnum('float', { "false": "default", "true": "float" })
+// float is a theme (a kol-color mode) since 2026-12-02, no longer a property
+const variant = "default"
 const controls = instance.getEnum('controls', { chevron: 'chevron', split: 'split', field: 'field' })
-const size = instance.getEnum('size', { sm: 'sm', md: 'md', lg: 'lg' })
+const size = instance.getEnum('size', { md: 'md' })
 const value = instance.getString('value')
 const un = instance.getBoolean('unit') ? ` unit="${instance.getString('unitText')}"` : ''
 const sz = size !== 'md' ? ` size="${size}"` : ''

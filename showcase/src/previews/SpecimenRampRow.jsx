@@ -1,4 +1,4 @@
-import { SpecimenRampRow } from '@kolkrabbi/kol-styleguide'
+import { SpecimenRampRow } from '../specimen/index.js'
 import { INTER } from '../demo-data/specimen.js'
 
 export const stage = 'full'

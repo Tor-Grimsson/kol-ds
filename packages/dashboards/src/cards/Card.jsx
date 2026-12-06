@@ -19,9 +19,10 @@ const TabButton = ({ active, open, children, ...rest }) => (
     variant="bare"
     {...rest}
     style={{ height: 'var(--kol-ctl-sm)' }}
-    className={`relative inline-flex items-start kol-helper-12 uppercase tracking-wide whitespace-nowrap transition-colors ${active || open ? 'text-fg-96' : 'text-fg-48 hover:text-fg-80'}`}
+    className={`relative inline-flex items-start whitespace-nowrap transition-colors ${active || open ? 'text-fg-96' : 'text-fg-48 hover:text-fg-80'}`}
   >
-    {children}
+    {/* the tab's type sits on its own element: a type class on the Button fights the size's own (validate-control-type) */}
+    <span className="inline-flex items-start kol-helper-12 uppercase tracking-wide">{children}</span>
     {active && <span className="absolute left-0 right-0 -bottom-px h-0.5 bg-fg-96" />}
   </Button>
 )

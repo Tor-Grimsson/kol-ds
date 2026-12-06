@@ -1,5 +1,5 @@
 /**
- * ProsePreview — A style collection in one view: every block a reading surface draws, set in ONE named collection's
+ * ProsePreview — One style collection shown as a reading surface. A style collection in one view: every block a reading surface draws, set in ONE named collection's
  * styles, so the collection can be reviewed end to end. Built from the collection's own parts — its text roles, its pull
  * quote, its indent and its code block are the theme's named classes; no style is written in this file
  * (plan-2026-11-07-figma-library-tiers 2.8, the user: *"should it not be made from other components? f.e. text style

@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 487 across 163 files in 9 apps
-- **Weighted inbound:** 557★ across 163 edges — 2×5★ · 64×4★ · 97×3★
-- **Used in:** kol-client-ac, kol-client-acyr-website, kol-client-kolkrabbi, kol-editor, kol-editor-radar, kol-labs-monorepo, kol-labs-single, kol-modulator, kol-website
+- **Real-world usages found:** 181 across 87 files in 7 apps
+- **Weighted inbound:** 284★ across 87 edges — 23×4★ · 64×3★
+- **Used in:** kol-atlas, kol-branding, kol-chess, kol-fxr, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -12,19 +12,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 5 | 3 | `kol-apps/kol-editor/src/components/organisms/ColorLabPanel.jsx` |
-| 5 | 3 | `kol-apps/kol-labs-monorepo/apps/editor/src/components/organisms/ColorLabPanel.jsx` |
-| 4 | 12 | `kol-apps/kol-labs-single/src/pages/loops/PatternControls.jsx` |
-| 4 | 12 | `kol-apps/kol-labs-single/src/pages/math/fields/FieldsEditor.jsx` |
-| 4 | 11 | `kol-apps/kol-client-ac/src/editor/compose/inspectors/LayerInspector.jsx` |
-| 4 | 11 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/compose/inspectors/LayerInspector.jsx` |
-| 4 | 11 | `kol-apps/kol-client-kolkrabbi/src/editor/compose/inspectors/LayerInspector.jsx` |
-| 4 | 11 | `kol-apps/kol-editor-radar/src-grab/components/hall-of-mirrors/SymphonyMixer.jsx` |
-| 4 | 11 | `kol-apps/kol-labs-monorepo/apps/generator/src/editor/compose/inspectors/LayerInspector.jsx` |
-| 4 | 11 | `kol-apps/kol-labs-monorepo/apps/mirror/src/components/hall-of-mirrors/SymphonyMixer.jsx` |
-| 4 | 11 | `kol-website/_tmp/brand-triage-elder/editor/compose/inspectors/LayerInspector.jsx` |
-| 4 | 9 | `kol-apps/kol-labs-single/src/pages/math/surfaces/SurfacesEditor.jsx` |
-| … | | _151 more_ |
+| 4 | 6 | `kol-fxr/src/editor/labs/Generative.jsx` |
+| 4 | 5 | `kol-chess/src/play/PlayPage.jsx` |
+| 4 | 5 | `kol-fxr/src/editor/pages/Morph.jsx` |
+| 4 | 5 | `kol-fxr/src/editor/shell/generate/GeneratorWindow.jsx` |
+| 4 | 5 | `kol-fxr/src/editor/ui/PopoverPaint.jsx` |
+| 4 | 5 | `kol-fxr/src/monitor/rack/RailRack.jsx` |
+| 4 | 5 | `kol-fxr/src/writer/Writer.jsx` |
+| 4 | 5 | `kol-mirror/src/components/hall-of-mirrors/modules/GeneratorModule.jsx` |
+| 4 | 4 | `kol-fxr/src/deck/DeckSections.jsx` |
+| 4 | 4 | `kol-fxr/src/editor/generate/ModalSettings.jsx` |
+| 4 | 4 | `kol-fxr/src/editor/labs/Params.jsx` |
+| 4 | 4 | `kol-fxr/src/editor/pages/Home.jsx` |
+| … | | _75 more_ |
 
 ## Import
 
@@ -34,62 +34,52 @@ import { Dropdown } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-ac/src/editor/color/ColourPanel.jsx`:
+From `kol-branding/packages/kol-styleguide/src/PrintStudio.jsx`:
 
 ```jsx
-<Dropdown
-          variant="subtle"
-          size="sm"
-          options={MODE_OPTIONS}
-          value={mode}
-          onChange={setMode}
-          className="w-[110px]"
-        />
+<Dropdown size="sm" value={layout} onChange={setLayout} ariaLabel="Layout"
+            options={[{ value: 'document', label: 'Document' }, ...templates.map((t) => ({ value: t.id, label: t.label }))]} />
 ```
 
-From `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/color/SwatchesPanel.jsx`:
+From `kol-chess/src/play/NewGameDialog.jsx`:
 
 ```jsx
 <Dropdown
-        variant="subtle"
-        size="sm"
-        options={PALETTES}
-        value={palette}
-        onChange={setPalette}
-        className="w-full"
-      />
+                className="w-full"
+                size="lg"
+                value={draft.opponentKey}
+                options={OPPONENTS.map((o) => ({ value: o.key, label: o.label }))}
+                onChange={(v) => setDraft((d) => ({ ...d, opponentKey: v }))}
+              />
 ```
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/molecules/foundry/FontControlsPanel.jsx`:
+From `kol-fxr/src/deck/DeckScreen.jsx`:
 
 ```jsx
-<Dropdown
-            options={weightOptions}
-            value={selectedWeight}
-            onChange={onWeightChange}
-            className="min-w-[140px]"
-          />
+<Dropdown variant="kolbox" tone="grey" ariaLabel="Zoom" value={`${Math.round(z * 100)}%`}
+      menu={(m) => <MenuZoom {...m} zoom={z} onZoom={zoomSet} rows={zoomRows} under select />
 ```
 
-From `kol-apps/kol-editor/docs/editor-port/from-kol-ac/color-review-refs/compose/LayerStack.jsx`:
+From `kol-mirror/src/components/hall-of-mirrors/FxUnit.jsx`:
 
 ```jsx
 <Dropdown
-            variant="subtle" size="sm"
-            options={BLEND_MODES}
-            value={layer.blend ?? 'normal'}
-            onChange={(v) => onUpdate({ blend: v })}
-          />
+                options={[
+                  { value: 'dark', label: 'Dark' },
+                  { value: 'light', label: 'Light' },
+                ]}
+                value={rasterTheme}
+                onChange={onRasterThemeChange}
+              />
 ```
 
-From `kol-apps/kol-editor-radar/src/App.jsx`:
+From `kol-monitor/src/pages/StagePage.jsx`:
 
 ```jsx
 <Dropdown
-          options={[{ value: '', label: 'Add FX...' }, ...CANVAS_FX_DEFS.map(d => ({ value: d.id, label: d.label }))]}
-          value=""
-          onChange={(v) => addFx(v)}
-          variant="minimal"
-          className="w-full"
-        />
+              options={STAGE_KEYS.map(k => ({ value: k, label: stages[k].label }))}
+              value={stages[stageKey] ? stageKey : undefined}
+              onChange={k => navigate(`/stage/${k}`)}
+              variant="grey"
+            />
 ```

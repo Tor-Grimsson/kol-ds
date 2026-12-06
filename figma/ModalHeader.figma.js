@@ -8,12 +8,13 @@ import figma from 'figma'
 const instance = figma.selectedInstance
 const row = instance.getEnum('window', { "false": "menu", "true": "window" })
 const lead = instance.getEnum('lead', { "avatar": "avatar", "icon": "icon", "none": "none" })
-const variant = instance.getEnum('float', { "false": "", "true": ' variant="float"' })
+// float is a theme (a kol-color mode) since 2026-12-02, no longer a property
+const variant = ""
 const title = instance.getString('title')
 const actions = instance.getBoolean('actions')
 const meta = instance.getString('meta')
 const xn = instance.getBoolean('nav') ? ' nav={{ index, total, onPrev, onNext }}' : ''
-const xm = instance.getBoolean('minimise') ? ' onMinimise={minimise}' : ''
+const xm = '' // `minimise` is not a property of the set
 const xc = instance.getBoolean('close') ? ' onClose={close}' : ''
 const l = lead === 'avatar' ? ' avatar="TG"' : lead === 'icon' ? ' icon="search"' : ''
 const a = actions ? ' actions={<Button variant="float" size="sm" tone="ghost" iconOnly="x" aria-label="Close" />}' : ''

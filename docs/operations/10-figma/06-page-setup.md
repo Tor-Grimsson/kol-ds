@@ -3,8 +3,8 @@ title: Page setup
 type: reference
 status: active
 created: 2026-12-03
-updated: 2026-12-03
-description: THE one source for how every KOL Figma file and page is set up — the library's Atoms page, copied whole. Everything else points here.
+updated: 2026-12-06
+description: How every Figma page is set up
 aliases:
   - page setup
   - figma page setup

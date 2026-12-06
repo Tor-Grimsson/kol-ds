@@ -1,4 +1,4 @@
-import { SpecimenSample } from '@kolkrabbi/kol-styleguide'
+import { SpecimenSample } from '../specimen/index.js'
 
 export const stage = 'full'
 

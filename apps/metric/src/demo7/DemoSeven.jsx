@@ -4,6 +4,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Button, Dropdown, Tooltip, Input, SettingsPanel, SettingsRow, SettingsChoice, ToggleCheckbox, SettingsMulti, ShortcutsOverlay, CommandOverlay, IconFrame, SettingsSections, MenuFilter, MenuDatePicker, MenuMore } from '@kolkrabbi/kol-component'
 import { ModalDialog } from '@kolkrabbi/kol-component'
+import { IconIdentity } from '@kolkrabbi/kol-identity'
 import MetricStats, { seriesFor, METRICS } from './TopStats.jsx'
 import { SourcesCard, PagesCard, LocationsCard, DevicesCard } from './Cards.jsx'
 import BehavioursCard from './Behaviours.jsx'
@@ -323,7 +324,7 @@ const FILTER_GROUPS = {
   utm: { label: 'UTM tags', icon: 'target', more: true, fields: [] },
   location: { label: 'Location', icon: 'pushpin', more: true, fields: [{ key: 'country', type: 'country', label: 'Country' }, { key: 'region', type: 'region', label: 'Region' }, { key: 'city', type: 'city', label: 'City' }] },
   /* Round 6: Umami's `device` (mobile · tablet · laptop · desktop) is its screen-size class — the Devices card's third tab */
-  screen: { label: 'Screen size', icon: 'monitor', fields: [{ key: 'device', type: 'device', label: 'Device' }] },
+  screen: { label: 'Screen size', icon: <IconIdentity name="monitor" size={16} />, fields: [{ key: 'device', type: 'device', label: 'Device' }] },
   browser: { label: 'Browser', icon: 'layout', more: true, fields: [{ key: 'browser', type: 'browser', label: 'Browser' }] },
   os: { label: 'Operating system', icon: 'desktop', more: true, fields: [{ key: 'os', type: 'os', label: 'Operating system' }] },
   goal: { label: 'Goal', icon: 'check', fields: [{ key: 'event', type: 'event' }] },
@@ -376,7 +377,7 @@ function FilterDialog({ open, period, filters, onClose, onApply }) {
           ))}
           <div className="flex gap-2 justify-end">
             <Button size="sm" onClick={onClose}>Cancel</Button>
-            <Button tone="inverted" size="sm" type="submit">Apply filter</Button>
+            <Button size="sm" type="submit">Apply filter</Button>
           </div>
         </form>
       )}

@@ -1,5 +1,5 @@
 import { TimeSet } from '@kolkrabbi/kol-component'
-import { VOYAGER_MILESTONES } from 'voyager-fixture/timeline'
+import { VOYAGER_MILESTONES } from 'layouts-fixture/timeline'
 
 export const stage = 'full'
 

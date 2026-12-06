@@ -38,7 +38,12 @@ const pagesOf = (names) => [...(names ?? [])]
  * classes. The page now reads the component's own file (lazily, only the one it shows): every component it renders, the
  * kol-icons it names and the kol type classes it sets. A part with no page of its own (a file-local card, an alias such
  * as PageHeader) is walked into, so what it renders is listed in its place. */
-const RAW = import.meta.glob('../../../packages/*/src/**/*.{js,jsx}', { query: '?raw', import: 'default' })
+const RAW = {
+  ...import.meta.glob('../../../packages/*/src/**/*.{js,jsx}', { query: '?raw', import: 'default' }),
+  /* the showcase's Specimen copy (2026-12-05), keyed as its repo path like the packages */
+  ...Object.fromEntries(Object.entries(import.meta.glob('../specimen/*.{js,jsx}', { query: '?raw', import: 'default' }))
+    .map(([k, v]) => [k.replace('../specimen/', '../../../showcase/src/specimen/'), v])),
+}
 const rawKey = (file) => `../../../${file}`
 const join = (from, rel) => {
   const parts = from.split('/').slice(0, -1)

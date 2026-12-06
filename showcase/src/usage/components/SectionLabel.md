@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 30 across 17 files in 5 apps
-- **Weighted inbound:** 58★ across 17 edges — 3×5★ · 1×4★ · 13×3★
-- **Used in:** kol-client-kolkrabbi, kol-editor-radar, kol-modulator, kol-website, kol-years
+- **Real-world usages found:** 14 across 3 files in 2 apps
+- **Weighted inbound:** 12★ across 3 edges — 3×4★
+- **Used in:** kol-branding, kol-foundry
 
 ## Who depends on this
 
@@ -12,19 +12,9 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 5 | 4 | `kol-apps/kol-years/src/App.jsx` |
-| 5 | 3 | `kol-apps/kol-editor-radar/src-grab/components/styleguide/preview/molecules/SectionLabelPreview.jsx` |
-| 5 | 3 | `kol-apps/kol-modulator/src/components/styleguide/preview/molecules/SectionLabelPreview.jsx` |
-| 4 | 4 | `kol-website/_tmp/workshop-museum-elder/routes/workshop/Animations.jsx` |
-| 3 | 2 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/molecules/SectionLabelPreview.jsx` |
-| 3 | 2 | `kol-apps/kol-years/timeline-app.jsx` |
-| 3 | 2 | `kol-website/_tmp/workshop-museum-elder/components/workshop/molecules/SectionLabelPreview.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/molecules/ComponentPreview.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/organisms/CardFeatures.jsx` |
-| 3 | 1 | `kol-apps/kol-editor-radar/src-grab/components/styleguide/preview/molecules/ComponentPreview.jsx` |
-| 3 | 1 | `kol-apps/kol-editor-radar/src-grab/components/styleguide/preview/organisms/CardFeatures.jsx` |
-| 3 | 1 | `kol-apps/kol-modulator/src/components/styleguide/preview/molecules/ComponentPreview.jsx` |
-| … | | _5 more_ |
+| 4 | 5 | `kol-foundry/tools/kol-kerner/src/specimens/rot/RotDesignSystem.jsx` |
+| 4 | 5 | `kol-foundry/tools/kol-specimen/reference/kol-web-2025/specimens/rot/RotDesignSystem.jsx` |
+| 4 | 4 | `kol-branding/packages/kol-styleguide/src/LayoutType.jsx` |
 
 ## Import
 
@@ -34,33 +24,44 @@ import { SectionLabel } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-years/src/App.jsx`:
+From `kol-branding/packages/kol-styleguide/src/LayoutType.jsx`:
 
 ```jsx
-<SectionLabel>{col.name || "Work"}</SectionLabel>
-                <ImageGrid images={col.images} onOpen={setLightboxImage} />
+<SectionLabel>Display</SectionLabel>
+          <div className="flex flex-col">{DISPLAY.map(([k, text]) => <Styleholder key={k} k={k} text={text} large />
 ```
 
-From `kol-website/_tmp/2026-08-15-anatomy-adoption/FoundryFeatureSection.jsx`:
+From `kol-foundry/tools/kol-kerner/src/specimens/rot/RotDesignSystem.jsx`:
 
 ```jsx
-<SectionLabel className="inline-flex w-auto whitespace-nowrap" text={label} size={labelSize} />
+<SectionLabel text="Variable Axes" size="md" />
 ```
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/molecules/SectionLabelPreview.jsx`:
+From `kol-branding/packages/kol-styleguide/src/LayoutType.jsx`:
 
 ```jsx
-<SectionLabel text="Featured Work" size="md" />
+<SectionLabel>Headings</SectionLabel>
+          <div className="flex flex-col">{HEADINGS.map(([k, text]) => <Styleholder key={k} k={k} text={text} large />
 ```
 
-From `kol-apps/kol-editor-radar/src-grab/components/styleguide/preview/molecules/SectionLabelPreview.jsx`:
+From `kol-branding/packages/kol-styleguide/src/LayoutType.jsx`:
 
 ```jsx
-<SectionLabel text="Featured Work" size={size} />
+<SectionLabel>Paragraph</SectionLabel>
+          <div className="flex flex-col">{TEXTS.map(([k, text]) => <Styleholder key={k} k={k} text={text} large={text === DYN} />
 ```
 
-From `kol-apps/kol-modulator/src/components/styleguide/preview/organisms/CardFeatures.jsx`:
+From `kol-branding/packages/kol-styleguide/src/LayoutType.jsx`:
 
 ```jsx
-<SectionLabel text={title} />
+<SectionLabel narrow>Utility</SectionLabel>
+          <div className="flex flex-col gap-16">
+            <Specced id="scale-blockquote" label="block quote"><BlockQuote>{LOREM_UT}</BlockQuote></Specced>
+            <Specced id="scale-bullets" label="Bullet list"><ul className="t-body m-0 flex list-disc flex-col gap-1 px-6 [&_li]:ms-6">{LIST.map((x) => <li key={x}>{x}</li>)}</ul></Specced>
+            <Specced id="scale-numbered" label="numbered list"><ol className="t-body m-0 flex list-decimal flex-col gap-1 px-6 [&_li]:ms-6">{LIST.map((x) => <li key={x}>{x}</li>)}</ol></Specced>
+          </div>
+        </div>
+      </div>
+    </Board>
+    </>
 ```

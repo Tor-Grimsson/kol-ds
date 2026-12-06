@@ -1,4 +1,5 @@
 import { PortalFooter } from '@kolkrabbi/kol-framework'
+import KOLKRABBI_FAVICON from '@kolkrabbi/kol-identity/svg/kolkrabbi/kolkrabbi-favicon.svg?url'
 
 export const stage = 'full'
 
@@ -33,13 +34,13 @@ const socials = [
 ]
 
 /* Rich configuration — brand slot, link columns, socials strip, legal note.
-   Zero-prop <PortalFooter /> stays the minimal favicon + credit line. */
+   Without these, <PortalFooter mark={…} /> is the minimal mark + credit line. */
 export default function PortalFooterPreview() {
   return (
     <PortalFooter
       brand={
         <a href="https://kolkrabbi.io" target="_blank" rel="noopener" aria-label="Kolkrabbi Vinnustofa">
-          <img src="/identity/kolkrabbi/kolkrabbi-favicon.svg" alt="" width="40" height="40" />
+          <img src={KOLKRABBI_FAVICON} alt="" width="40" height="40" />
         </a>
       }
       columns={columns}

@@ -1,5 +1,5 @@
 import { MarkdownPage } from '@kolkrabbi/kol-framework'
-import { TABS, docSource, assetUrl } from 'document-fixture'
+import { TABS, docSource, assetUrl } from 'layouts-fixture/atlas'
 
 export const stage = 'full'
 

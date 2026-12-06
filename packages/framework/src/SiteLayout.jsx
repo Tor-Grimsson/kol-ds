@@ -1,7 +1,7 @@
 import { createContext, useEffect, useRef, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import SideNav from './SideNav.jsx'
-import { Button, ModalProvider, useRailKeys } from '@kolkrabbi/kol-component'
+import { Button, ModalProvider, Tooltip, useRailKeys } from '@kolkrabbi/kol-component'
 
 /* Pages can register right-rail TOC content via this context.
  * Usage: const setTocContent = useContext(ShellTocContext)
@@ -159,14 +159,16 @@ export default function SiteLayout({ navTree = [], header, footer, defaultTocCon
             {/* THE TRIGGER SHIPS HERE, as the app rail's does in AppShell — hamburger closed, × open; 32px clears the
               * 24px touch floor; pinned top-right so it never meets the left-hand panel */}
             {narrow && (
-              <Button
-                variant="nav"
-                iconOnly={drawerOpen ? 'x' : 'hamburger'}
-                aria-label={drawerOpen ? 'Close navigation' : 'Open navigation'}
-                aria-expanded={drawerOpen}
-                className="kol-shell-drawer-trigger"
-                onClick={() => setDrawerOpen((o) => !o)}
-              />
+              <Tooltip label={drawerOpen ? 'Close navigation' : 'Open navigation'} asChild>
+                <Button
+                  variant="nav"
+                  iconOnly={drawerOpen ? 'x' : 'hamburger'}
+                  aria-label={drawerOpen ? 'Close navigation' : 'Open navigation'}
+                  aria-expanded={drawerOpen}
+                  className="kol-shell-drawer-trigger"
+                  onClick={() => setDrawerOpen((o) => !o)}
+                />
+              </Tooltip>
             )}
             {narrow && drawerOpen && (
               /* A BUTTON, not a div: iOS Safari does not bubble tap-clicks from non-interactive elements */

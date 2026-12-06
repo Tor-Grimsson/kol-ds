@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-dashboards`
 - **Category:** cards
-- **Real-world usages found:** 13 across 5 files in 2 apps
-- **Weighted inbound:** 18★ across 5 edges — 3×4★ · 2×3★
-- **Used in:** kol-labs-monorepo, kol-website
+- **Real-world usages found:** 5 across 2 files in 1 apps
+- **Weighted inbound:** 7★ across 2 edges — 1×4★ · 1×3★
+- **Used in:** kol-chess
 
 ## Who depends on this
 
@@ -12,11 +12,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 3 | `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardMetrics.jsx` |
-| 4 | 3 | `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/MetricsLive.jsx` |
-| 4 | 3 | `kol-website/apps/web/src/routes/Metrics.jsx` |
-| 3 | 2 | `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardComponents.jsx` |
-| 3 | 2 | `kol-website/apps/web/src/routes/workshop/DashboardComponents.jsx` |
+| 4 | 4 | `kol-chess/src/stats/StatsPage.jsx` |
+| 3 | 1 | `kol-chess/src/insights/InsightsPage.jsx` |
 
 ## Import
 
@@ -26,69 +23,71 @@ import { DashTableCard } from '@kolkrabbi/kol-dashboards'
 
 ## Real usage
 
-From `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardComponents.jsx`:
+From `kol-chess/src/insights/InsightsPage.jsx`:
 
 ```jsx
 <DashTableCard
-                title="OPENING STATISTICS"
-                subtitle="Performance by opening"
-                columns={sampleTableColumns}
-                rows={sampleTableRows}
-                footer="Showing top 5 openings by game count"
+                  icon={KIND[f.kind].icon}
+                  title={f.title}
+                  subtitle={f.line}
+                  rows={f.evidence.map(([k, v]) => ({ k, v }))}
+                  columns={EVIDENCE_COLUMNS}
+                  footer={KIND[f.kind].label}
+                />
+```
+
+From `kol-chess/src/stats/StatsPage.jsx`:
+
+```jsx
+<DashTableCard
+                title={o.label}
+                subtitle={`as ${o.side} · ${o.mine.games.toLocaleString()} games · ${formatPercent(o.mine.scorePct)} · as classified, transpositions included`}
+                rows={o.variations}
+                columns={VARIATION_COLUMNS}
+                footer={bandTrend(o)}
               />
 ```
 
-From `kol-website/apps/web/src/routes/Metrics.jsx`:
+From `kol-chess/src/stats/StatsPage.jsx`:
 
 ```jsx
 <DashTableCard
-          className="h-full"
-          title="Recent CMS edits"
-          subtitle="Sanity dataset"
-          columns={EDIT_COLUMNS}
-          rows={editsToRows(sanity.recentEdits)}
-          footer="Live from Sanity API"
-        />
+              title="Most frequent opponents"
+              subtitle={`${stats.opponents.unique.toLocaleString()} unique opponents`}
+              rows={stats.opponents.frequent}
+              columns={OPPONENT_COLUMNS}
+              footer={`best matchup ${stats.opponents.bestMatchup?.username} ${recordCell(stats.opponents.bestMatchup)} · worst ${stats.opponents.worstMatchup?.username} ${recordCell(stats.opponents.worstMatchup)} (min 5 games)`}
+            />
 ```
 
-From `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardMetrics.jsx`:
+From `kol-chess/src/stats/StatsPage.jsx`:
 
 ```jsx
 <DashTableCard
-                className="h-full"
-                title="Recent CMS edits"
-                subtitle="Sanity dataset"
-                icon="dashboard-book-open"
-                columns={EDIT_COLUMNS}
-                rows={editsToRows(sanityData.recentEdits)}
-                footer="Live from Sanity API"
-              />
+              title="Openings as White"
+              subtitle="most played families"
+              rows={stats.openings.white.played}
+              columns={OPENING_COLUMNS}
+              footer={
+                stats.openings.white.best
+                  ? `best score: ${stats.openings.white.best.family} — ${formatPercent(stats.openings.white.best.scorePct)} over ${stats.openings.white.best.games} games`
+                  : undefined
+              }
+            />
 ```
 
-From `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardMetrics.jsx`:
+From `kol-chess/src/stats/StatsPage.jsx`:
 
 ```jsx
 <DashTableCard
-                className="h-full"
-                title="Recent deploys"
-                subtitle="Vercel deployment history"
-                icon="trending"
-                columns={DEPLOY_COLUMNS}
-                rows={deploysToRows(deploys)}
-                footer={`${totalDeploys} total deploys`}
-              />
-```
-
-From `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardMetrics.jsx`:
-
-```jsx
-<DashTableCard
-                className="h-full"
-                title="Recent uploads"
-                subtitle="Across all buckets"
-                icon="dashboard-bookmark"
-                columns={UPLOAD_COLUMNS}
-                rows={recentUploadsToRows(b2Data.buckets)}
-                footer="Sorted by upload date"
-              />
+              title="Openings as Black"
+              subtitle="most played families"
+              rows={stats.openings.black.played}
+              columns={OPENING_COLUMNS}
+              footer={
+                stats.openings.black.best
+                  ? `best score: ${stats.openings.black.best.family} — ${formatPercent(stats.openings.black.best.scorePct)} over ${stats.openings.black.best.games} games`
+                  : undefined
+              }
+            />
 ```

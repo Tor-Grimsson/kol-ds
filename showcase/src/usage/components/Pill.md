@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 39 across 20 files in 4 apps
-- **Weighted inbound:** 62★ across 20 edges — 2×4★ · 18×3★
-- **Used in:** kol-client-kolkrabbi, kol-editor-radar, kol-modulator, kol-website
+- **Real-world usages found:** 20 across 7 files in 3 apps
+- **Weighted inbound:** 23★ across 7 edges — 2×4★ · 5×3★
+- **Used in:** kol-branding, kol-foundry, kol-website
 
 ## Who depends on this
 
@@ -12,19 +12,13 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 6 | `kol-apps/kol-editor-radar/src-grab/components/styleguide/Components.jsx` |
-| 4 | 6 | `kol-apps/kol-modulator/src/components/styleguide/Components.jsx` |
-| 3 | 2 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/molecules/OverviewHero.jsx` |
-| 3 | 2 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/molecules/foundry/VariableFontDisplay.jsx` |
-| 3 | 2 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/prose/layouts/ArticleHeader.jsx` |
-| 3 | 2 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/prose/layouts/ArticleRichProse.jsx` |
-| 3 | 2 | `kol-website/_tmp/2026-08-14-prose-export/components/layouts/ArticleHeader.jsx` |
-| 3 | 2 | `kol-website/_tmp/2026-08-15-anatomy-adoption/ArticleHeader.jsx` |
-| 3 | 2 | `kol-website/_tmp/packages-elder-flush/ui/src/molecules/OverviewHero.jsx` |
-| 3 | 2 | `kol-website/_tmp/packages-elder-flush/ui/src/molecules/foundry/VariableFontDisplay.jsx` |
-| 3 | 2 | `kol-website/_tmp/web-quarantine-elder/ArticleRichProse.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/molecules/CollectionCard.jsx` |
-| … | | _8 more_ |
+| 4 | 7 | `kol-foundry/tools/kol-kerner/src/specimens/rot/RotDesignSystem.jsx` |
+| 4 | 7 | `kol-foundry/tools/kol-specimen/reference/kol-web-2025/specimens/rot/RotDesignSystem.jsx` |
+| 3 | 2 | `kol-branding/packages/kol-styleguide/src/LayoutLogo.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-styleguide/src/LayoutType.jsx` |
+| 3 | 1 | `kol-website/apps/web/src/components/content/ArticleHeader.jsx` |
+| 3 | 1 | `kol-website/apps/web/src/components/foundry/VariableFontSection.jsx` |
+| 3 | 1 | `kol-website/apps/web/src/routes/foundry/FoundryLicensing.jsx` |
 
 ## Import
 
@@ -34,88 +28,63 @@ import { Pill } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/molecules/foundry/VariableFontDisplay.jsx`:
+From `kol-branding/packages/kol-styleguide/src/LayoutType.jsx`:
 
 ```jsx
-<Pill variant="subtle">wght {weight}</Pill>
-            {width !== undefined && <Pill variant="subtle">wdth {width}</Pill>}
-          </div>
-        </div>
-
-        {/* Bottom Row - Play/Pause + Sliders */}
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-4">
-            <PlayPauseButton
-              isPlaying={isAnimating}
-              onToggle={onToggleAnimation}
-            />
-```
-
-From `kol-apps/kol-editor-radar/src-grab/components/styleguide/Components.jsx`:
-
-```jsx
-<Pill size="sm">Small</Pill>
-        <Pill size="md">Medium</Pill>
-        <Pill size="lg">Large</Pill>
-      </VariantGroup>
-    </ComponentShowcase>
-  )
-}
-
-function QuantityInputShowcase() {
-  return (
-    <ComponentShowcase name="QuantityInput" description="Quantity input with +/- controls">
-      <VariantGroup label="Default">
-        <QuantityInput value={1} min={0} max={10} />
-```
-
-From `kol-apps/kol-modulator/src/components/styleguide/Components.jsx`:
-
-```jsx
-<Pill size="md">Medium</Pill>
-        <Pill size="lg">Large</Pill>
-      </VariantGroup>
-    </ComponentShowcase>
-  )
-}
-
-function QuantityInputShowcase() {
-  return (
-    <ComponentShowcase name="QuantityInput" description="Quantity input with +/- controls">
-      <VariantGroup label="Default">
-        <QuantityInput value={1} min={0} max={10} />
-```
-
-From `kol-website/_tmp/2026-08-14-prose-export/components/layouts/ArticleHeader.jsx`:
-
-```jsx
-<Pill key={index} variant="inverse" size="sm">
-                  {tag}
-                </Pill>
-              ))}
-            </div>
-            <div className="reveal hidden lg:flex flex-wrap items-center gap-2 pb-6" style={{ '--reveal-delay': '0s' }}>
-              {tags.map((tag, index) => (
-                <Pill key={index} variant="inverse" size="md">
-                  {tag}
-                </Pill>
-              ))}
-            </div>
+<Pill>t-{k}</Pill>
+      <div className="flex w-full flex-col gap-8">
+        {large ? (
+          <>
+            <p className={`t-${k} pr-[140px]`}>{text}</p>
+            <p className="t-small max-w-[368px]">{LOREM}</p>
           </>
 ```
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/molecules/foundry/VariableFontDisplay.jsx`:
+From `kol-foundry/tools/kol-kerner/src/specimens/rot/RotDesignSystem.jsx`:
 
 ```jsx
-<Pill variant="subtle">wdth {width}</Pill>}
-          </div>
-        </div>
+<Pill variant="inverse">Design System</Pill>
 
-        {/* Bottom Row - Play/Pause + Sliders */}
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-4">
-            <PlayPauseButton
-              isPlaying={isAnimating}
-              onToggle={onToggleAnimation}
-            />
+          <h1 className="kol-sans-display-01 text-auto mt-6 mb-6" style={{ fontFamily: 'TGRoot', fontWeight: 700 }}>
+            TG Rót
+          </h1>
+
+          <div className="w-32 h-[1px] bg-fg-24 mx-auto mb-6" />
+```
+
+From `kol-website/apps/web/src/routes/foundry/FoundryLicensing.jsx`:
+
+```jsx
+<Pill variant="subtle">Free & Open Source</Pill>}
+        headline="Licensing"
+        headlineSize="display-01"
+        headlineAs="h1"
+        body="All Kolkrabbi typefaces are free for personal and commercial use. No sign-up, no tracking, no restrictions on usage."
+      />
+```
+
+From `kol-foundry/tools/kol-kerner/src/specimens/rot/RotDesignSystem.jsx`:
+
+```jsx
+<Pill variant="subtle" size="sm">Uppercase</Pill>
+              <p
+                className="text-5xl text-auto tracking-wide"
+                style={{ fontFamily: 'TGRoot', fontWeight: 400 }}
+              >
+                ABCDEFGHIJKLMNOPQRSTUVWXYZ
+              </p>
+              <div className="w-full h-[1px] bg-fg-12" />
+```
+
+From `kol-foundry/tools/kol-kerner/src/specimens/rot/RotDesignSystem.jsx`:
+
+```jsx
+<Pill variant="subtle" size="sm">Lowercase</Pill>
+              <p
+                className="text-5xl text-auto tracking-wide"
+                style={{ fontFamily: 'TGRoot', fontWeight: 400 }}
+              >
+                abcdefghijklmnopqrstuvwxyz
+              </p>
+              <div className="w-full h-[1px] bg-fg-12" />
 ```

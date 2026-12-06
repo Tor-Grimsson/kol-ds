@@ -1,4 +1,4 @@
-/** ProjectCard — a project's card: a mono eyebrow and a status pill, the name, a line about it, its completion as a
+/** ProjectCard — A project's card with status and progress. a project's card: a mono eyebrow and a status pill, the name, a line about it, its completion as a
  * progress line, and one action (float-everything W7 row 105, 2026-11-04; the exploration's "REPO · Active ·
  * kol-studio · Completion 50% · Details →").
  *

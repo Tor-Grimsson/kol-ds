@@ -3,8 +3,8 @@ title: Figma file setup
 type: reference
 status: active
 created: 2026-11-04
-updated: 2026-11-04
-description: How design systems set up Figma libraries and component pages, and how an agent checks its Figma work
+updated: 2026-12-06
+description: How Figma libraries are set up
 aliases:
   - figma setup
   - figma practices
@@ -38,7 +38,9 @@ Outside reading on two questions. How do mature design systems split and arrange
 | 10 | **A script audit runs until clean** | Geist skill (unofficial) | A read-only `audit.js` checks values, geometry, overlays, instances, look-alikes, prototype and theme. "The audit runs until it is clean." Its report lists what was built, the evidence, and the agent's own choices. |
 | 11 | **Figma now ships its own linter** | Figma | Check designs (June 2026) flags hard-coded colour, text, radius and spacing, contrast, library mismatches and detached components. It is limited to Organization and Enterprise plans, and designers report false positives on intentional exceptions. |
 
-## How the named systems are set up
+## Named systems
+
+How the named systems are set up.
 
 | System | What could be confirmed |
 |---|---|
@@ -47,7 +49,9 @@ Outside reading on two questions. How do mature design systems split and arrange
 | **Ant Design** | No official Figma library. ant.design lists the open-source Figma kit under *Third Party*, and the community kit's preview groups pages as Dashboard, Style Guide, Components and Blocks. |
 | **Vercel Geist** | No official Figma file. Geist ships as code (`@vercel/geistcn`, `@vercel/geistcn-assets`) and a machine-readable `design.md`. The community Figma files are unofficial recreations. |
 
-## Three library files, read
+## Library files
+
+Three library files, read.
 
 The user opened three community libraries on 2026-11-04 (three more in round 2, below) as the model for how a library file should be built. The files were read by script, read-only, and every number below comes from the file itself.
 
@@ -123,13 +127,17 @@ Raised 2026-11-04 and parked by the user: *"lets park it but base the move in re
 - **The move itself:** masters are moved, never rebuilt, so every instance stays linked; the audit script runs clean on each page.
 - **Next step:** a demo file with two or three families laid out this way (one simple set, one large set, one foundation card), for his review before anything moves.
 
-## Why KOL's Figma agents kept shipping mess
+## Agent mess
+
+Why KOL's Figma agents kept shipping mess.
 
 - **Their one check was a thumbnail.** "Check once" turned into one screenshot of a whole page or a 7000px section, where overlaps, stretched glyphs and stray labels can't be seen (practice 9).
 - **Layout had no script check.** The close-out audit covered colours, instances and glyphs, but not overlaps, spills, duplicate properties or stacked variants, which is where the 2026-11-04 defects were (practice 10).
 - **One file holds everything.** Masters, foundations, icon masters, every app's screens, sets and the Float family all sit in `❖ library--kol-ds-ui`, which is the opposite of practices 1 and 2.
 
-## What KOL took from it
+## Takeaways
+
+What KOL took from it.
 
 The user ruled 2026-11-04 (*"Yes, all three"*):
 

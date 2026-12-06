@@ -6,7 +6,7 @@ import TabsRow from '../molecules/TabsRow.jsx'
 const TRACK = 'w-full rounded-full bg-[var(--kol-app-well)] p-1 [&>button]:flex-1 [&>button]:justify-center'
 
 /**
- * ReadingPanel — The reader's side sheet: Notes and Reading behind one track (float-everything W11 rows 150 · 151,
+ * ReadingPanel — Notes and reading settings behind one tab track. The reader's side sheet: Notes and Reading behind one track (float-everything W11 rows 150 · 151,
  * 2026-11-04 — style-float--kol-ds-ui W2.9 `Contextual reading panel`). A 320 sheet on `surface-secondary` at the sheet
  * radius (`--kol-app-menu-r`), 20 in: `Header variant="property"` — the title in `kol-app-body-lg` with the collapse-v ⌃ (12) at the
  * end, the float chip track under it (fg-16 on the well, the halves equal), then the body — `ReadingNotes` or

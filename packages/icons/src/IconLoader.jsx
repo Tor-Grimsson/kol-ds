@@ -2,7 +2,7 @@
  * IconLoader Component (named Icon until 0.68.0 — `Icon` stays exported as a deprecated alias)
  *
  * Dynamically loads and renders SVG icons from kol-icon-set-interface, kol-icon-set-editor,
- * kol-icon-set-signal, kol-icon-set-identity and kol-icon-set-external (or consumer-registered sets)
+ * kol-icon-set-signal and kol-icon-set-external (or consumer-registered sets)
  *
  * @param {Object} props
  * @param {string} props.name - Icon name (matches SVG filename without extension)
@@ -21,14 +21,13 @@ import ALIASES from './aliases.json'
  * module, so the first <IconLoader> on a website pulled every rack waveform and every app mark too — the "a website pays
  * nothing for the rest" claim was never true in the bundle. Now each set is its own module under ./sets/, and a
  * name's set is known from the keys-only index (iconNames.js, no SVG text) BEFORE anything is fetched: the first
- * interface name fetches the interface chunk and nothing else; signal and identity load the first time one of their
+ * interface name fetches the interface chunk and nothing else; the other sets load the first time one of their
  * names renders. Within a set it is still the whole set — one request, not one per glyph. Once a chunk lands its map
  * is cached at module scope, so resolution stays synchronous for every render after. Nothing is prefetched at boot. */
 const SETS = {
   interface: () => import('./sets/interface.js'),
   editor: () => import('./sets/editor.js'),
   signal: () => import('./sets/signal.js'),
-  identity: () => import('./sets/identity.js'),
   external: () => import('./sets/external.js'),
 }
 const LOADED = {}           // set → { name: svg } once its chunk resolves
@@ -102,7 +101,7 @@ export const registerIcons = (globMap) => {
   }
 }
 
-/* Resolution order: kol-icon-set-interface → kol-icon-set-signal → kol-icon-set-identity (0.49.0) → kol-icon-set-external → consumer-registered.
+/* Resolution order: kol-icon-set-interface → kol-icon-set-signal → kol-icon-set-external → consumer-registered.
  * That's the whole chain — a miss is a real miss.
  *
  * v1 BEFORE signal, and it decides the twelve names both sets drew (2026-08-28):
@@ -114,8 +113,6 @@ export const registerIcons = (globMap) => {
  * blank an icon. Drop each once no repo in the estate names it (Retirements R2).
  *   customize → nav-settings (2026-10-09: two drawings of one sliders mark; nav-settings has the
  *     punched hole)
- *   user-interface → metrics → metric (2026-10-09: it is the metrics app's mark, moved to `identity`)
- *   metrics → metric (2026-10-28: one word, singular, the app's own name — `apps/metric`, metric.kolkrabbi.io)
  *   rack → rack-v (2026-10-09: beside the new rack-h)
  *   flask-round → lab-flask · flask-conical → lab-conical · beaker → lab-beaker (2026-11-05: the family word leads)
  *   cube-dashed-02 → cube-dashed · select-frame-02 → select-frame · kanban-02 → kanban · calendar-02 → calendar ·
@@ -123,7 +120,7 @@ export const registerIcons = (globMap) => {
  *   tr-right → play · tr-pause → pause · tr-inf → loop · tr-carets → reverse · tr-skip → skip-start · tr-rew → rewind ·
  *     tr-fwd → fast-forward (2026-11-12: the transport set lands in media; the signal drawings moved to
  *     _tmp/2026-11-12-transport-replaced/). tr-left has no successor and stays a signal glyph. */
-export const RENAMED_ICONS = { overlap: 'transparency', customize: 'settings-sliders', 'user-interface': 'metric', metrics: 'metric', rack: 'columns', 'flask-round': 'lab-flask', 'flask-conical': 'lab-conical', beaker: 'lab-beaker', 'cube-dashed-02': 'cube-dashed', 'select-frame-02': 'select-frame', 'kanban-02': 'kanban', 'calendar-02': 'calendar', 'direction-opposite': 'swap', 'nav-rack': 'columns', 'lines-three': 'hamburger', 'tr-right': 'play', 'tr-pause': 'pause', 'tr-inf': 'loop', 'tr-carets': 'reverse', 'tr-skip': 'skip-start', 'tr-rew': 'rewind', 'tr-fwd': 'fast-forward', 'skip-back-bold': 'step-back', 'skip-forward-bold': 'step-forward' }
+export const RENAMED_ICONS = { overlap: 'transparency', customize: 'settings-sliders', rack: 'columns', 'flask-round': 'lab-flask', 'flask-conical': 'lab-conical', beaker: 'lab-beaker', 'cube-dashed-02': 'cube-dashed', 'select-frame-02': 'select-frame', 'kanban-02': 'kanban', 'calendar-02': 'calendar', 'direction-opposite': 'swap', 'nav-rack': 'columns', 'lines-three': 'hamburger', 'tr-right': 'play', 'tr-pause': 'pause', 'tr-inf': 'loop', 'tr-carets': 'reverse', 'tr-skip': 'skip-start', 'tr-rew': 'rewind', 'tr-fwd': 'fast-forward', 'skip-back-bold': 'step-back', 'skip-forward-bold': 'step-forward' }
 
 /* HIS ATLAS NAMES (W20.1, 2026-11-20 — user: "did I say that you can choose?"): every name in his atlas set loads.
  * aliases.json maps each of his names that is not a drawing or an entry of its own to the icon that draws it (his

@@ -4,7 +4,7 @@
  * the set and `pnpm controls` cannot drift (the Overlays set's pattern). */
 export const meta = {
   title: 'Controls',
-  description: 'Every KOL control and how it behaves, menus included',
+  description: 'Every KOL control and its behaviour',
   category: 'app',
   featured: true,
   type: 'reference',

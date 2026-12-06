@@ -9,8 +9,9 @@
  * every file it can match.
  *
  * Two exceptions, both checked another way:
- *   public/identity/<id>/   the identity set's rendered files, copied by `pnpm identity:render`. They must be
- *                           byte-equal to their source in packages/icons/src/kol-icon-set-identity/<id>/, a
+ *   public/identity/<id>/   the identity set's rendered files, copied by `pnpm identity:copy`. They must be
+ *                           byte-equal to their source in @kolkrabbi/kol-identity's src/kol-icon-set-identity/<id>/
+ *                           (node_modules, a root devDependency since the set left kol-icons, 0.81.0), a
  *                           page head may link any of them, so they are not load-checked. `manifests/` is.
  *   robots.txt              read by crawlers by name.
  *
@@ -23,7 +24,7 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const PUBLIC = join(ROOT, 'public')
-const SET = join(ROOT, 'packages/icons/src/kol-icon-set-identity')
+const SET = join(ROOT, 'node_modules/@kolkrabbi/kol-identity/src/kol-icon-set-identity')
 const SELF = relative(ROOT, fileURLToPath(import.meta.url))
 const CODE_EXT = new Set(['.js', '.jsx', '.mjs', '.cjs', '.ts', '.tsx', '.css', '.html', '.json', '.mdx', '.webmanifest', '.xml', '.txt'])
 const SKIP_DIR = new Set(['node_modules', 'dist', '.git', '.vite'])
@@ -90,7 +91,7 @@ if (process.argv.includes('--self-check')) {
 
 const { unloaded, stale } = scan(files)
 for (const f of unloaded) console.error(`  unloaded  public/${f}`)
-for (const f of stale) console.error(`  stale     public/${f} (differs from its identity source; run pnpm identity:render)`)
+for (const f of stale) console.error(`  stale     public/${f} (differs from its identity source; run pnpm identity:copy)`)
 const n = unloaded.length + stale.length
 console.log(`validate-public: ${n} ${n === 1 ? 'file' : 'files'} (${files.length} in public/, ${unloaded.length} unloaded, ${stale.length} stale identity copies)`)
 process.exit(n ? 1 : 0)

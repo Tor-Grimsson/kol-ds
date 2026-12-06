@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 12 across 6 files in 5 apps
-- **Weighted inbound:** 20★ across 6 edges — 2×4★ · 4×3★
-- **Used in:** kol-client-kolkrabbi, kol-editor-radar, kol-labs-monorepo, kol-modulator, kol-website
+- **Real-world usages found:** 2 across 1 files in 1 apps
+- **Weighted inbound:** 3★ across 1 edges — 1×3★
+- **Used in:** kol-fxr
 
 ## Who depends on this
 
@@ -12,12 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 4 | `kol-apps/kol-editor-radar/src-grab/components/mirror/MirrorSidebar.jsx` |
-| 4 | 4 | `kol-apps/kol-labs-monorepo/apps/mirror/src/components/mirror/MirrorSidebar.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/atoms/QuantityStepperPreview.jsx` |
-| 3 | 1 | `kol-apps/kol-editor-radar/src-grab/components/styleguide/Components.jsx` |
-| 3 | 1 | `kol-apps/kol-modulator/src/components/styleguide/Components.jsx` |
-| 3 | 1 | `kol-website/_tmp/workshop-museum-elder/components/workshop/atoms/QuantityStepperPreview.jsx` |
+| 3 | 2 | `kol-fxr/src/writer/Rich.jsx` |
 
 ## Import
 
@@ -27,32 +22,15 @@ import { QuantityInput } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/atoms/QuantityStepperPreview.jsx`:
+From `kol-fxr/src/writer/Rich.jsx`:
 
 ```jsx
-<QuantityInput value={inputValue} onChange={setInputValue} min={1} max={10} />
+<QuantityInput variant="kolbox" ariaLabel={`${label || ''} ${sub || ''}`.trim()} downLabel={`Less ${label || sub}`} upLabel={`More ${label || sub}`}
+      value={+value || 0} min={0} max={999} step={step} unit={unit} onChange={(n) => onChange(String(+n.toFixed(2)))} className="ml-auto w-40" />
 ```
 
-From `kol-apps/kol-editor-radar/src-grab/components/mirror/MirrorSidebar.jsx`:
+From `kol-fxr/src/writer/Rich.jsx`:
 
 ```jsx
-<QuantityInput value={state.hallCustomWidth} onChange={state.setHallCustomWidth} min={100} max={4096} />
-```
-
-From `kol-apps/kol-labs-monorepo/apps/mirror/src/components/mirror/MirrorSidebar.jsx`:
-
-```jsx
-<QuantityInput value={state.hallCustomHeight} onChange={state.setHallCustomHeight} min={100} max={4096} />
-```
-
-From `kol-apps/kol-modulator/src/components/styleguide/Components.jsx`:
-
-```jsx
-<QuantityInput value={1} min={0} max={10} />
-```
-
-From `kol-apps/kol-editor-radar/src-grab/components/mirror/MirrorSidebar.jsx`:
-
-```jsx
-<QuantityInput value={state.symphonyCustomWidth} onChange={state.setSymphonyCustomWidth} min={100} max={4096} />
+<QuantityInput variant="kolbox" ariaLabel="Image width" downLabel="Narrower" upLabel="Wider" value={Math.round(shown.getBoundingClientRect().width / scale)} min={40} max={2000} step={10} unit="px" onChange={(n) => onImage((el) => setWide(el, n))} className="min-w-0 flex-1" />
 ```

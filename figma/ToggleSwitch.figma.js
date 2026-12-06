@@ -5,7 +5,7 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 // variant bare · outline · primary · float × size × checked. No label: a labelled switch is a LabeledControl (LAW 17).
-const variant = instance.getEnum('variant', { "bare": "bare", "outline": "outline", "primary": "primary", "float": "float", "kolbox": "kolbox" })
+const variant = instance.getEnum('variant', { "bare": "bare", "outline": "outline", "primary": "primary" })
 const size = instance.getEnum('size', { "xs": "xs", "sm": "sm", "md": "md", "lg": "lg" })
 const checked = instance.getEnum('checked', { "true": "true", "false": "false" })
 const xv = (variant === 'bare' ? '' : ` variant="${variant}"`) + (size === 'md' ? '' : ` size="${size}"`)

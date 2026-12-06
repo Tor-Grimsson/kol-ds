@@ -1,6 +1,6 @@
 {
   "name": "@kolkrabbi/kol-framework",
-  "version": "0.75.0",
+  "version": "0.79.0",
   "description": "Site shell and page layout",
   "license": "MIT",
   "type": "module",
@@ -56,5 +56,8 @@
   ],
   "dependencies": {
     "@gsap/react": "^2.1.2"
+  },
+  "scripts": {
+    "prepublishOnly": "node ../../scripts/validate-all.mjs"
   }
 }

@@ -2,14 +2,14 @@ import { useMemo } from 'react'
 import { Table } from '@kolkrabbi/kol-component'
 import {
   SpecimenSheet, SpecimenFooterGroup, SpecimenDisplay, SpecimenFontCard, SpecimenFontSheet, SpecimenRamp,
-} from '@kolkrabbi/kol-styleguide'
+} from '../specimen/index.js'
 import {
   INTER, SPECIAL_GOTHIC, MONO, interTracking, RAMP_TABLE_COLUMNS, rampTableRows, PARTS_COLUMNS, PARTS_ROWS, NOTE,
 } from '../demo-data/specimen.js'
 
 export const meta = {
   title: 'Specimen',
-  description: 'The Specimen kit: the six sheets of the library Previews section, built from the Specimen components',
+  description: 'The six Specimen sheets of Previews',
   category: 'foundry',
   featured: false,
   type: 'reference',

@@ -25,6 +25,8 @@ import { IconLoader, ICONS, ALL_ICONS, hasIcon } from '@kolkrabbi/kol-icons'
 - `hasIcon(name)` / `getCategory(name)` — lookup helpers.
 - `SVG_ENTRIES` — raw SVG strings for building icon galleries.
 
+The identity marks (the brand's own and each app's) are not in this package: they ship in `@kolkrabbi/kol-identity`, published from kol-branding (`<IconIdentity name="fxr" />`).
+
 ## Bring your own icons
 
 Register an app-local SVG folder so `<IconLoader name>` resolves icons that never ship in the package — each repo carries only what it needs, and the shared set stays small.

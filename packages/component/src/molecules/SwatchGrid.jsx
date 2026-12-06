@@ -1,7 +1,7 @@
 /* taxonomy-ok: molecule — a listbox of swatches, the current one ringed */
 
 /**
- * SwatchGrid — Pick one color from a grid of swatches (plan-2026-11-18-kolbox-system W31.2 batch 4, 2026-11-18;
+ * SwatchGrid — A grid of swatches to pick one color. Pick one color from a grid of swatches (plan-2026-11-18-kolbox-system W31.2 batch 4, 2026-11-18;
  * kolbox's, the swatches under "On this page" in its color popover). Squares at radius 2, 8 across, 8 apart; each ringed
  * by a 1px oq-24 line inside it, the current one by a 2px accent ring 1 off the secondary surface. A listbox of options,
  * each named by its color. Its one look. Input.

@@ -1,10 +1,10 @@
 ---
-title: The KOL Figma library
+title: Figma library
 type: log
 status: active
 created: 2026-10-31
-updated: 2026-10-31
-description: The code-built Figma mirror of the design system — tokens, components, pages, Code Connect
+updated: 2026-12-06
+description: The code-built Figma mirror
 tags:
   - domain/workflow
   - audience/agency-internal
@@ -17,7 +17,9 @@ related:
 
 **Run:** 2026-10-31 (one day, several goals and parallel builds) · **Plan:** [[_files/plan-2026-10-31-figma-library|plan-2026-10-31-figma-library]] (live copy `.kol/llm-context/plan-2026-10-31-figma-library.md`; W16–W19 still running there) · **File:** https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH · **State:** W1–W15 built; the library publish is his click.
 
-## What it is
+## Summary
+
+What it is.
 
 The user: *"I wanna create a figma mirror to the DS … tokens color, opacity, spacing, text … then we set up a styleguide and at least the control atoms and some molecules and maybe a few modals and organisms"*. Built from the code, never drawn: every component is rendered through the showcase, measured with `getComputedStyle` in light and dark, and rebuilt in Figma bound to variables. Values flow code → Figma only.
 
@@ -33,6 +35,8 @@ The user: *"I wanna create a figma mirror to the DS … tokens color, opacity, s
 | W11, W14 — kol-atlas + helpers | 2026-10-31 | TableCell / TableRow, table text styles at the code's line heights, Dropdown fill; nine helper atoms; Button 57 variants; the old Rail retired, not deleted |
 | W12 — breakpoints | 2026-10-31 | `breakpoint` collection (Phone · Tablet · Desktop) checked at 375 / 800 / 1280; a Phone frame beside every layout and app page |
 
-## Laws it set
+## Laws
+
+Laws it set.
 
 Every page canvas #1E1E1E · variant property names are the code's prop names · transparent control borders bind `tone/border` · icons on `oq` · nothing stored in the file's plugin data · one writer per region of the file · ask before new scope.

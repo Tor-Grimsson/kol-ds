@@ -2,6 +2,8 @@
 // source=packages/shell/src/AppFloatNav.jsx
 // component=AppFloatNav
 import figma from 'figma'
+// kolbox: the `kolbox dark` and `kolbox light` modes of the library's kol-color collection on this set; in code the kolbox theme (`data-theme-variant="kolbox"`), where `variant="kolbox"` is a no-op alias. Code Connect cannot read a mode, so one example serves both themes.
+// folded 2026-12-06 from AppFloatNavKolboxTransport.figma.js (its retired set 2323:12547): AppFloatNav variant="kolbox" transport (kolbox's ToolbarTransport). (F4, 2026-11-19)
 
 const instance = figma.selectedInstance
 const variant = instance.getEnum('variant', { "mobile": "mobile", "dock": "dock", "panel": "panel", "transport": "transport" })

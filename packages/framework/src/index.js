@@ -8,8 +8,8 @@
  */
 
 /* the site frame — `SiteLayout` (2026-10-24, named for the rail variant it frames); `PageLayout` and `AppShell` are
- * its earlier names, aliases on the retirements ledger */
-export { default as SiteLayout, default as PageLayout, default as AppShell } from './SiteLayout.jsx'
+ * its earlier names, aliases on the retirements ledger (`AppShell` dropped in 0.79.0) */
+export { default as SiteLayout, default as PageLayout } from './SiteLayout.jsx'
 export { ShellTocContext, ShellTocCollapsedContext } from './SiteLayout.jsx'
 export { default as SideNav } from './SideNav.jsx'
 /* MOVED to kol-component 2026-09-03 (editor-set-is-behind-its-source): its
@@ -18,14 +18,14 @@ export { default as SideNav } from './SideNav.jsx'
 export { useDragResize } from '@kolkrabbi/kol-component'
 export { default as ShellHeader, HEADER_ICON } from './ShellHeader.jsx'
 export { default as ThemeToggle } from './ThemeToggle.jsx'
-export { useTheme, applyTheme, getInitialTheme, THEME_STORAGE_KEY, THEME_BOOT_SCRIPT } from './theme.js'
+export { useTheme, applyTheme, getInitialTheme, THEME_STORAGE_KEY, THEME_BOOT_SCRIPT, installPointerFocus } from './theme.js'
 /* the app loader's runtime half — the build half is `loaderApp()` in `@kolkrabbi/kol-framework/vite` */
 export { hideLoaderApp, claimIntro, introClaimed, endIntro, releaseIntro } from './loaderApp.js'
 export { default as Layout } from './Layout.jsx'
 export { default as PageSection } from './PageSection.jsx'
 export { default as PortalFooter } from './PortalFooter.jsx'
 export { default as ScrollToTop } from './ScrollToTop.jsx'
-export { default as PageHero, default as BrandHero, default as SubPageHero } from './PageHero.jsx'
+export { default as PageHero, default as SubPageHero } from './PageHero.jsx'
 /* a site's landing — the full-screen image, wash, mark and name (ArticleRendererHomeHeroSelection, 2026-10-28) */
 export { default as SiteHero } from './SiteHero.jsx'
 export { default as CategoryPage } from './CategoryPage.jsx'
@@ -44,8 +44,9 @@ export { default as DocumentHeader } from './DocumentHeader.jsx'
 export { default as documentLibrary, matchOriginals, kindAndTitle, libraryLinks, KINDS as DOCUMENT_KINDS, LANGS as DOCUMENT_LANGS } from './documentLibrary.js'
 
 /* a website's frame — kolkrabbi.io's top bar, takeover menu, footer and cursor layer, carried verbatim
- * (LayoutsAndWebsiteLayout, 2026-10-28); what the site says comes in as props. Its intro is kol-foundry's
- * `WebsiteIntroLoader` (drawn by TextPressure); its ASCII cursor is kol-component's `AsciiCursor`. */
+ * (LayoutsAndWebsiteLayout, 2026-10-28); what the site says comes in as props. Its intro is the site's own
+ * `WebsiteIntroLoader` (kol-website apps/web/src/components/foundry/; the foundry package that carried it here retired
+ * 2026-12-05); its ASCII cursor is kol-component's `AsciiCursor`. */
 export { default as WebsiteLayout } from './website/WebsiteLayout.jsx'
 export { default as WebsiteNavbar } from './website/Navbar.jsx'
 export { default as TakeoverMenu } from './website/TakeoverMenu.jsx'

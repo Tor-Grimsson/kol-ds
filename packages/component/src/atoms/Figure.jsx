@@ -35,7 +35,7 @@ function FigureDefault({ label, caption, aspect = '5/3', className = '', childre
 function FigureImage({ src, alt, caption, width }) {
   return (
     <span data-wide role="figure" aria-label={caption || undefined} className="kol-figure--image flex flex-col items-start gap-[10px]">
-      <img src={src} alt={alt ?? ''} loading="lazy" className="kol-figure-image max-w-full rounded-[2px] border" style={width ? { width: `${width}px` } : undefined} />
+      <img src={src} alt={alt ?? ''} loading="lazy" className="kol-figure-image max-w-full rounded-[var(--kol-radius-2)] border" style={width ? { width: `${width}px` } : undefined} />
       {caption && <span className="kol-reader-meta kol-figure-caption block">{caption}</span>}
     </span>
   )

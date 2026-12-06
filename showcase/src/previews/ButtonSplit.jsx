@@ -17,6 +17,8 @@ export default function ButtonSplitPreview({ variant = 'default' }) {
       <ButtonSplit iconOnly="pen-nib" variant="tool" aria-label="Pen" tooltip="Pen" onClick={noop} items={items} />
       <ButtonSplit iconOnly="play" variant="action" aria-label="Present" tooltip="Present" onClick={noop} items={items} />
       <ButtonSplit iconOnly="play" variant="action" iconSize={18} filled aria-label="Present filled" tooltip="Present" onClick={noop} items={items} />
+      {/* `size="sm"`: the 24 rung, the 16 glyph and a 16 by 24 ⌄ (Figma's selection head) */}
+      <ButtonSplit iconOnly="play" variant="action" size="sm" aria-label="Present small" tooltip="Present" onClick={noop} items={items} />
       {/* `groups`: the ⌄ opens the one Menu, rules between groups and checked rows (fxr's Preview menu) */}
       <ButtonSplit iconOnly="play" variant="action" aria-label="Preview" tooltip="Preview" onClick={noop} onSelect={noop}
         groups={[[{ label: 'Preview in place', check: true }, { label: 'Preview in a window' }], [{ label: 'Show grid', check: true }]]} />

@@ -29,7 +29,7 @@ const CHANGELOGS = import.meta.glob('../../../packages/*/CHANGELOG.md', { eager:
 const TIER = {
   markdown: 'engine', search: 'engine',
   'media-client': 'client',
-  brand: 'brand kit', 'brand-template': 'brand kit', scrape: 'brand kit',
+  scrape: 'brand kit',
   controls: 'deprecated alias',
 }
 export const TIER_ORDER = ['UI', 'engine', 'client', 'brand kit', 'deprecated alias']

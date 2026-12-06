@@ -1,5 +1,5 @@
 /**
- * SectionFooter — A section's foot: the rule above, then a leading slot, the label and a trailing slot.
+ * SectionFooter — A section's label row with the rule above. A section's foot: the rule above, then a leading slot, the label and a trailing slot.
  *
  * The library master `SectionFooter` (Atoms page, 2169:1251; type-ramp plan 6.8): `SectionHeader`'s partner, the same
  * row with the fg-08 rule drawn on top, 13 above the row.

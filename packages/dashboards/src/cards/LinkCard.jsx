@@ -1,4 +1,4 @@
-/** LinkCard — an outbound link as a 66 row: the title, a mono meta line under it, ↗ at the right (float-everything W7
+/** LinkCard — An outbound link as a row. an outbound link as a 66 row: the title, a mono meta line under it, ↗ at the right (float-everything W7
  * row 106, 2026-11-04; the exploration's "kolkrabbi.io · Studio site · ↗").
  *
  * An `<a>` when `href` is given (opens in a new tab), a button with `onClick` otherwise. Sits in the well with an 8

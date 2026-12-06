@@ -40,7 +40,7 @@ skippable**:
    paths**) as **BREAKING** — a flipped default is invisible at the call site and silent
    at build time, and it is the class of change that has repeatedly bitten consumers
    (ThemeToggle `icon`→`button`, Pill `size`→`sm`, component 0.28.0's broken publish).
-3. `pnpm publish --no-git-checks` from the package dir.
+3. `pnpm publish --no-git-checks` from the package dir. Every package runs `pnpm validate` first (`prepublishOnly`, since 2026-12-06): a failing gate stops the publish.
 4. **Verify on the registry** — `npm view @kolkrabbi/kol-<name> version`.
 5. **Update [[02-shipped-packages|SHIPPED-PACKAGES.md]]** in the same pass — and where
    the wave answers a lobby ticket, close the ticket with the version cited.

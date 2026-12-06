@@ -1,15 +1,29 @@
 # NavRail
 
-- **Package:** `@kolkrabbi/kol-shell`
-- **Category:** flat
-- **Real-world usages found:** 0 across 0 files in 0 apps
-- **Weighted inbound:** 0★ across 0 edges
-- **Used in:** — (no consumer usage found)
+- **Package:** `@kolkrabbi/kol-component`
+- **Category:** organisms
+- **Real-world usages found:** 1 across 1 files in 1 apps
+- **Weighted inbound:** 3★ across 1 edges — 1×3★
+- **Used in:** kol-atlas
+
+## Who depends on this
+
+Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is removed; a 3★ dependent loses one element.
+
+| ★ | uses | file |
+|---|---|---|
+| 3 | 1 | `kol-atlas/apps/workspace/src/components/Shell.jsx` |
 
 ## Import
 
 ```jsx
-import { NavRail } from '@kolkrabbi/kol-shell'
+import { NavRail } from '@kolkrabbi/kol-component'
 ```
 
-_No consumer usage mined yet — component is published but unused across the scanned apps._
+## Real usage
+
+From `kol-atlas/apps/workspace/src/components/Shell.jsx`:
+
+```jsx
+<NavRail items={items} logomark={logomark} currentPath={currentPath} onNavigate={(path, ...rest) => { setOpen(false); return onNavigate?.(path, ...rest) }} drawer fade={false} preset="app" />
+```

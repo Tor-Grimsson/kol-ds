@@ -3,8 +3,8 @@ title: Figma file setup
 type: reference
 status: active
 created: 2026-11-06
-updated: 2026-12-03
-description: Which Figma file holds what — the KOL library, the family files, the move between them
+updated: 2026-12-06
+description: Which Figma file holds what
 aliases:
   - figma files
   - figma setup

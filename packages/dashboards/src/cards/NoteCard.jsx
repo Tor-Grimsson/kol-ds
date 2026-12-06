@@ -1,4 +1,4 @@
-/** NoteCard — a reading note: a mono eyebrow naming where it was taken, the note itself (float-everything W7 row 113,
+/** NoteCard — A reading note with where it was taken. a reading note: a mono eyebrow naming where it was taken, the note itself (float-everything W7 row 113,
  * 2026-11-04; the exploration's "READING NOTE / PAGE 125 · The intervals matter as much as the arrivals.").
  *
  * `eyebrow` in mono ruler, the note as `children` in Inter body. `onClick` makes it pressable (opens the passage). */

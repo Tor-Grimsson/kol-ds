@@ -1,10 +1,10 @@
 # ButtonGroup
 
 - **Package:** `@kolkrabbi/kol-component`
-- **Category:** utilities
-- **Real-world usages found:** 30 across 24 files in 5 apps
-- **Weighted inbound:** 76★ across 24 edges — 2×5★ · 22×3★
-- **Used in:** kol-client-kolkrabbi, kol-editor-radar, kol-labs-single, kol-modulator, kol-website
+- **Category:** molecules
+- **Real-world usages found:** 46 across 29 files in 4 apps
+- **Weighted inbound:** 90★ across 29 edges — 3×4★ · 26×3★
+- **Used in:** kol-branding, kol-foundry, kol-fxr, kol-website
 
 ## Who depends on this
 
@@ -12,19 +12,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 5 | 3 | `kol-apps/kol-editor-radar/src-grab/components/styleguide/preview/molecules/ButtonsPreview.jsx` |
-| 5 | 3 | `kol-apps/kol-modulator/src/components/styleguide/preview/molecules/ButtonsPreview.jsx` |
-| 3 | 2 | `kol-apps/kol-labs-single/src/components/molecules/ButtonGroup.jsx` |
-| 3 | 2 | `kol-apps/kol-labs-single/src/pages/radar/refract/LensShell.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/molecules/OverviewHero.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/sections/home/WorkshopFeatures.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/sections/shared/FeaturesCardSection.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/molecules/ButtonsPreview.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-single/src/components/framework/EditorFooter.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-single/src/pages/effects/EffectsEditor.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-single/src/pages/interfaces/InterfacesPage.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-single/src/pages/kinetic/KineticPage.jsx` |
-| … | | _12 more_ |
+| 4 | 5 | `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx` |
+| 4 | 3 | `kol-fxr/src/deck/DeckSections.jsx` |
+| 4 | 3 | `kol-fxr/src/editor/shell/properties/Typography.jsx` |
+| 3 | 2 | `kol-branding/packages/kol-deck/src/SlideInspector.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/compose/inspectors/KineticPanel.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/labs/Generative.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/pages/Library.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/randomiser/RailRandomiser.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/shell/Properties.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/shell/properties/Sections.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/ui/PopoverStroke.jsx` |
+| 3 | 2 | `kol-fxr/src/typelab/LeftBar.jsx` |
+| … | | _17 more_ |
 
 ## Import
 
@@ -34,54 +34,61 @@ import { ButtonGroup } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/sections/shared/FeaturesCardSection.jsx`:
+From `kol-branding/packages/kol-resume/src/components/LangToggle.jsx`:
 
 ```jsx
-<ButtonGroup
-              buttons={actions}
-              align={buttonAlign}
-            />
+<ButtonGroup layout="joined"
+      value={readLang(params)}
+      onChange={set}
+      size="sm"
+      ariaLabel="Language"
+      options={[
+        { value: 'en', label: 'EN' },
+        { value: 'is', label: 'IS' },
+      ]}
+      className={className}
+    />
 ```
 
-From `kol-apps/kol-editor-radar/src-grab/components/styleguide/preview/molecules/ButtonsPreview.jsx`:
+From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
-<ButtonGroup
-                      buttons={sampleButtonsThree.map(btn => ({
-                        ...btn,
-                        size: buttonBreakpointConfig[bp.id].size,
-                        style: {
-                          padding: buttonBreakpointConfig[bp.id].padding,
-                          fontSize: buttonBreakpointConfig[bp.id].fontSize
-                        }
-                      }))}
-                      align="center"
-                    />
+<ButtonGroup align="left">
+                  <Button variant="float" tone="secondary" size="sm" iconLeft="trash" disabled={!tracks.length} onClick={() => setMotion(newMotion())}>Clear every track</Button>
+                </ButtonGroup>
 ```
 
-From `kol-apps/kol-labs-single/src/components/framework/EditorFooter.jsx`:
+From `kol-fxr/src/editor/compose/inspectors/KineticPanel.jsx`:
 
 ```jsx
-<ButtonGroup orientation="vertical" className="w-full">
-        <Button variant="primary" size="sm" iconLeft="download" onClick={save} className="w-full">Save settings</Button>
-        <Button variant="primary" size="sm" iconLeft="upload" onClick={() => fileRef.current?.click()} className="w-full">Load settings</Button>
-        <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={load} />
+<ButtonGroup layout="joined" size={cs} className="w-full"
+                options={[{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }]}
+                value={layer.themeInvert ? 'on' : 'off'}
+                onChange={(v) => applyTheme(layer.themeId ?? DEFAULT_THEME, v === 'on')}
+              />
 ```
 
-From `kol-website/_tmp/2026-08-12-chrome-fork-retirement/FeaturesCardSection-local-fork.jsx`:
+From `kol-website/apps/web/src/components/foundry/FoundryTypefaceDetails.jsx`:
 
 ```jsx
-<ButtonGroup align={buttonAlign}>
-              {actions.map((a, i) => (
-                <Button key={i} variant={a.variant} href={a.href} onClick={a.onClick} className={a.className}>
-                  {a.label}
-                </Button>
-              ))}
-            </ButtonGroup>
+<ButtonGroup align="center">
+      <Button tone="primary">Download Font</Button>
+      <Button tone="outline">View Specimen</Button>
+    </ButtonGroup>
+  ) : actions
+  return (
+    <section className={`w-full py-12 lg:py-16 ${className}`.trim()}>
+      <div className="max-w-[var(--kol-container-max)] mx-auto flex flex-col gap-8">
+        <SpecimenSectionHeader label={label} icon={icon} size="md" showDropdown={false} />
 ```
 
-From `kol-apps/kol-modulator/src/components/styleguide/preview/molecules/ButtonsPreview.jsx`:
+From `kol-branding/packages/kol-resume/src/pages/CoverLetter.jsx`:
 
 ```jsx
-<ButtonGroup buttons={[{ label: "Primary", variant: "primary" }, { label: "Secondary", variant: "outline" }]} align="center" />
+<ButtonGroup layout="joined"
+          value={id}
+          onChange={setId}
+          options={LETTERS.map((l) => ({ value: l.id, label: l.label }))}
+          className="mb-8 max-w-md print:hidden"
+        />
 ```

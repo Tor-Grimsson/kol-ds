@@ -3,8 +3,8 @@ title: Figma issues to revisit
 type: reference
 status: active
 created: 2026-11-07
-updated: 2026-11-07
-description: His questions on the KOL library's built pages, parked to revisit — nothing here is fixed yet
+updated: 2026-12-06
+description: Parked questions on the library pages
 aliases:
   - figma issues
 tags:
@@ -19,7 +19,9 @@ related:
 
 Raised by the user on 2026-11-07 after the Atoms page was built (`.kol/llm-context/plan-2026-11-07-figma-library-tiers.md` W2). Each row names the plan phase that answers it (`.kol/llm-context/plan-2026-11-07-figma-library-tiers.md`). His summary: *"either the text in 'in use' is bullshit or there are serious problems."*
 
-## Atoms page — 2026-11-07
+## Atoms page
+
+2026-11-07.
 
 | # | Component | His point (verbatim) |
 |---|---|---|
@@ -42,14 +44,18 @@ Raised by the user on 2026-11-07 after the Atoms page was built (`.kol/llm-conte
 | 17 | Kbd | The stroke should get smaller at the small size (it is the same), the height should match, and In use does not show it. → plan 2.12 |
 | 18 | Divider | *"no master in library nests divider, i find that hard to believe."* → plan 2.10 |
 
-## Icon masters — 2026-11-07
+## Icon masters
+
+2026-11-07.
 
 | # | Item | His point |
 |---|---|---|
 | 19 | KeylineGuide | Should go to the utility page (the private `_Doc parts` page): it is a drawing aid, not an icon. → plan 2.14 |
 | 20 | Identity section | Identity *icons* belong on Icon masters, but the identity *set* (the marks, logomark and favicon system) does not. → plan 2.14 |
 
-## Atoms and Molecules, round 2 — 2026-11-07
+## Round 2
+
+Atoms and Molecules, 2026-11-07.
 
 His read: *"I could go through every single instance, but I think the point remains."* The common cause: masters are drawn as loose frames instead of nesting the components the code nests. Every Molecules phase must check its masters against the code's imports.
 
@@ -76,7 +82,9 @@ His read: *"I could go through every single instance, but I think the point rema
 | 39 | CodeBlock | What is `bare` true/false for? → plan 3.3 |
 | 40 | QuickLookHeader | Its float variant is totally different from the other. Should it be a modal header? Are both the eyebrow and mono variants needed just for a font change? → plan 3.3 |
 
-## Molecules, round 3 — 2026-11-07
+## Round 3
+
+Molecules, 2026-11-07.
 
 His read: *"I could go on, but I think you can just log this for now."* The common causes again: parts drawn instead of nested (headers, labels, text blocks as loose frames), components that exist only to restyle another, and float vs default drawn inconsistently.
 
@@ -123,7 +131,9 @@ His read: *"I could go on, but I think you can just log this for now."* The comm
 | 79 | SplitToolButton | Wrong colour set (the active tile is white with an invisible glyph). |
 | 80 | Dropdown | Doesn't use Button. Its chevron icon says size 12 but renders 6 × 6. |
 
-## Organisms — 2026-11-07
+## Organisms
+
+2026-11-07.
 
 His read: *"blabla bla. you get what im saying"* — the same causes as Molecules (drawn parts, no shared bases, wrong tier, modals not built on one modal).
 
@@ -145,7 +155,9 @@ His read: *"blabla bla. you get what im saying"* — the same causes as Molecule
 | 94 | ProgressDock | Doesn't use the slider base. → plan 4.3 |
 | 95 | Decks + media | He asks why the deck frames would move to the presentation file at all — answered 2026-11-07: by the rule (only the deck tool uses them); his call whether to move. → plan 4.6 |
 
-## Round 4 — 2026-11-07
+## Round 4
+
+2026-11-07.
 
 | # | Component | His point |
 |---|---|---|
@@ -154,7 +166,9 @@ His read: *"blabla bla. you get what im saying"* — the same causes as Molecule
 | 98 | Dropdown | The chevron draws ~6 × 6 while the layer says 12: a frame named "icon", not an IconLoader instance. Code: IconLoader at the indicator ladder (xs 8, sm 12, md 14, lg 16). Dropdown also doesn't nest Button (issue 80). |
 | 99 | The nesting check | Cause of 96–98: the check matched layers by NAME, so frames named after a component passed as instances. It must check component keys; re-run over Atoms, Molecules and Organisms. |
 
-## Held in the library until fixed — 2026-11-07
+## Held back
+
+Held in the library until fixed, 2026-11-07.
 
 His ruling: *"nothing can leave here in this state."* These may move to their family files once they are fixed:
 
@@ -167,7 +181,9 @@ His ruling: *"nothing can leave here in this state."* These may move to their fa
 | DeckEditor/present | presentation--kol-ds-ui | https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=1391-13853 |
 | Timeline (the design editor's keyframe timeline) | editor--kol-ds-ui | https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=1365-11879 |
 
-## Code findings — where his expectation needs a code change first
+## Code findings
+
+Where his expectation needs a code change first.
 
 Figma mirrors the code, so these stay as they are in Figma until the code changes (found while building W3–W4, 2026-11-07):
 - SearchInput and QuantityInput don't render Input; QuantityInput's arrows are inline SVG, not Icon.
@@ -186,14 +202,18 @@ Figma mirrors the code, so these stay as they are in Figma until the code change
 - **Tone `accent` (W5.2, 2026-11-07):** Figma's tone collection gained an `accent` mode for PropertyRail's Generate button; the code has no such tone — it reaches the look with `tone="primary"` plus an accent override. Either the code gains `tone="accent"` or the Figma mode goes.
 - **Rails (W5.2, 2026-11-07):** `RailSection` / `RailRow` name two different components (kol-component aliases of LabeledControlSection / SettingsRow, and kol-workshop's own); `InspectorRail` renders no rows and FloatCompose imports design-editor's own copy (the kol-component one is showcase-only); the inventory files Rail and the rail kit under Molecules while the taxonomy and RailKit.jsx say organism; Figma `AppItemRail` has no code export.
 
-## References — the modal
+## References
+
+The modal.
 
 Figma's own modals, his model for the shared modal shell (plan 4.1):
 - Figma's account modal (row 52's reference): a header row of tabs + close, its own padding, a rule, then the body.
 - Figma's "Move file" modal: `_files/ref-figma-modal-move-file.png` — header (title + close) with its own padding and a rule under it; a search field band; a tab row (Suggested · Starred · All); the list body; a footer band with Cancel and the primary action, separated by a rule. Each band has its own padding; the bands stack.
 
 
-## Known before (other pages)
+## Known before
+
+Other pages.
 
 - **Buttons:** the split button has a border and breaks at lg; ButtonGroup is incomplete; one `_Button/bare` instance remains on Atoms. See `plan-2026-11-06-buttons-page.md` W3.
 - **Atoms build:**

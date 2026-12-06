@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** graphics
-- **Real-world usages found:** 91 across 25 files in 9 apps
-- **Weighted inbound:** 81★ across 25 edges — 6×4★ · 19×3★
-- **Used in:** kol-client, kol-client-ac, kol-client-acyr-website, kol-client-kolkrabbi, kol-editor, kol-labs-monorepo, kol-labs-single, kol-lightroom, kol-website
+- **Real-world usages found:** 21 across 8 files in 2 apps
+- **Weighted inbound:** 26★ across 8 edges — 2×4★ · 6×3★
+- **Used in:** kol-atlas, kol-branding
 
 ## Who depends on this
 
@@ -12,19 +12,14 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 29 | `kol-apps/kol-client-ac/src/pages/Styleguide.jsx` |
-| 4 | 29 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/pages/Styleguide.jsx` |
-| 4 | 4 | `kol-apps/kol-client-kolkrabbi/src/pages/Styleguide.jsx` |
-| 4 | 4 | `kol-website/_tmp/brand-page-split-elder/Assets.jsx` |
-| 4 | 3 | `kol-apps/kol-client/src/pages/foundations/Logo.jsx` |
-| 4 | 3 | `kol-website/apps/brand/src/pages/assets/Social.jsx` |
-| 3 | 1 | `kol-apps/kol-client/src/components/client/graphics/Graphic.jsx` |
-| 3 | 1 | `kol-apps/kol-client/src/pages/Landing.jsx` |
-| 3 | 1 | `kol-apps/kol-client/src/pages/client-site/Home.jsx` |
-| 3 | 1 | `kol-apps/kol-client/src/pages/foundations/GraphicsAssets.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/components/loaders/graphics/Graphic.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/components/styleguide/AssetTable.jsx` |
-| … | | _13 more_ |
+| 4 | 10 | `kol-atlas/apps/workspace/src/components/brandguide/AnotherCreation.jsx` |
+| 4 | 3 | `kol-atlas/apps/manual/src/sections/Elements.jsx` |
+| 3 | 2 | `kol-atlas/apps/manual/src/sections/Motion.jsx` |
+| 3 | 2 | `kol-branding/packages/kol-styleguide/src/LayoutGuide.jsx` |
+| 3 | 1 | `kol-atlas/apps/manual/src/art.jsx` |
+| 3 | 1 | `kol-atlas/apps/manual/src/sections/Kit.jsx` |
+| 3 | 1 | `kol-atlas/apps/manual/src/sections/Product.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-brand/src/svg/AssetLoader.jsx` |
 
 ## Import
 
@@ -34,32 +29,43 @@ import { Graphic } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client/src/pages/Landing.jsx`:
+From `kol-atlas/apps/manual/src/art.jsx`:
 
 ```jsx
-<Graphic category="abstract" name="abstract-03" />
+<Graphic size={layer.size} cover className={cx('size-full', className)}><Live />
 ```
 
-From `kol-apps/kol-client-ac/src/pages/Styleguide.jsx`:
+From `kol-branding/packages/kol-brand/src/svg/AssetLoader.jsx`:
 
 ```jsx
-<Graphic category="stationery" name="business-card-front" />
+<Graphic> pattern, rehomed to kol-brand for
+ * the brand marks (logos, wordmark, favicons). It sits in the same folder as
+ * the SVGs and globs its siblings (`./*.svg`, `?raw`), injecting the markup so
+ * `currentColor` styling works. Nothing is inlined in source — the assets are
+ * files, loaded.
+ *
+ * Name = filename without extension:
+ *   kol-wordmark · kol-logomark · kol-lockup-hori · kol-lockup-vert
+ *   favicon-kolkrabbi · favicon-kol-ds
+ *
+ *   import { Asset, ASSET_NAMES } from '@kolkrabbi/kol-brand/svg'
+ *   <Asset name="kol-wordmark" className="h-6 w-auto text-fg-88" />
 ```
 
-From `kol-apps/kol-client-acyr-website/apps/styleguide/src/pages/Styleguide.jsx`:
+From `kol-atlas/apps/manual/src/sections/Elements.jsx`:
 
 ```jsx
-<Graphic category="stationery" name="business-card-back" />
+<Graphic size={item.SIZE} className="md:col-span-7"><item.Component key={name} {...values} />
 ```
 
-From `kol-apps/kol-client-kolkrabbi/src/components/loaders/graphics/Graphic.jsx`:
+From `kol-atlas/apps/manual/src/sections/Elements.jsx`:
 
 ```jsx
-<Graphic category="patterns" name="pattern-05" />
+<Graphic size={S.SIZE}><S.Component key={S.name} />
 ```
 
-From `kol-website/_tmp/brand-page-split-elder/Assets.jsx`:
+From `kol-atlas/apps/manual/src/sections/Elements.jsx`:
 
 ```jsx
-<Graphic category={category} name={name} />
+<Graphic size={HERO.SIZE} cover className="size-full"><HERO.Component />
 ```

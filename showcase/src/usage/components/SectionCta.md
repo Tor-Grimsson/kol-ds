@@ -34,7 +34,7 @@ From `kol-website/apps/web/src/components/sections/foundry/TypefacePage.jsx`:
             headline="Licence"
             body="TG Málrómur is available for both personal and commercial use. Please review licensing terms before use."
             actions={
-              <Button variant="primary" href="/foundry/licensing" onClick={(e) => { e.preventDefault(); navigate('/foundry/licensing') }}>
+              <Button tone="primary" href="/foundry/licensing" onClick={(e) => { e.preventDefault(); navigate('/foundry/licensing') }}>
                 Licence details
               </Button>
             }
@@ -59,11 +59,11 @@ From `kol-website/apps/web/src/routes/foundry/FoundryLicensing.jsx`:
 
 ```jsx
 <SectionCta
-        variant="centered"
-        headline="Need Custom Licensing?"
-        body="If you need custom licensing terms, extended technical support, or commissioned typeface work, get in touch."
-        actions={<Button href="mailto:hello@kolkrabbi.com">Contact Us</Button>}
-      />
+          variant="centered"
+          headline="Need Custom Licensing?"
+          body="If you need custom licensing terms, extended technical support, or commissioned typeface work, get in touch."
+          actions={<Button href="mailto:hello@kolkrabbi.com">Contact Us</Button>}
+        />
 ```
 
 From `kol-website/apps/web/src/routes/foundry/FoundryTypefaces.jsx`:
@@ -74,7 +74,7 @@ From `kol-website/apps/web/src/routes/foundry/FoundryTypefaces.jsx`:
         headline="Licence"
         body="All Kolkrabbi typefaces are free for personal and commercial use. No sign-up, no tracking, no restrictions on usage."
         actions={
-          <Button variant="primary" href="/foundry/licensing" onClick={(e) => { e.preventDefault(); navigate('/foundry/licensing') }}>
+          <Button tone="primary" href="/foundry/licensing" onClick={(e) => { e.preventDefault(); navigate('/foundry/licensing') }}>
             Licence details
           </Button>
         }
@@ -85,9 +85,9 @@ From `kol-website/apps/web/src/routes/prints/PrintsGrid.jsx`:
 
 ```jsx
 <SectionCta
-          variant="centered"
-          headline="Custom Commissions"
-          body="Interested in a custom piece or collaboration? Get in touch to discuss your project."
-          actions={<Button href="mailto:hello@kolkrabbi.io">Get in Touch</Button>}
-        />
+            variant="centered"
+            headline="Custom Commissions"
+            body="Interested in a custom piece or collaboration? Get in touch to discuss your project."
+            actions={<Button href="mailto:hello@kolkrabbi.io">Get in Touch</Button>}
+          />
 ```

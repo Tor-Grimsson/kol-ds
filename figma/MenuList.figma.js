@@ -5,7 +5,7 @@ import figma from 'figma'
 
 const instance = figma.selectedInstance
 // the rows only (plan-2026-11-07-menu-system W2.2); Menu / Dropdown render it in their PopoverPanel
-const variant = instance.getEnum('variant', { "default": "", "float": ' variant="float"', "sheet": ' variant="sheet"', "select": "" })
+const variant = instance.getEnum('variant', { "default": "", "sheet": ' variant="sheet"', "select": "" })
 
 export default {
   example: figma.code`<MenuList${variant} items={items} />`,

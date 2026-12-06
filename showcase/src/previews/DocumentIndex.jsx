@@ -1,5 +1,5 @@
 import { DocumentIndex } from '@kolkrabbi/kol-framework'
-import { TABS, assetUrl } from 'document-fixture'
+import { TABS, assetUrl } from 'layouts-fixture/atlas'
 
 export const stage = 'full'
 

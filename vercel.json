@@ -5,87 +5,72 @@
   "redirects": [
     {
       "source": "/apps/notes-hub/:path*",
-      "destination": "/apps/note-hub/:path*",
+      "destination": "/apps/layouts/app/notes",
       "permanent": true
     },
     {
       "source": "/apps/media-shell/:path*",
-      "destination": "/apps/media-hub/:path*",
+      "destination": "/apps/layouts/app/media",
+      "permanent": true
+    },
+    {
+      "source": "/apps/site-hub/:path*",
+      "destination": "/apps/layouts/site/hub",
+      "permanent": true
+    },
+    {
+      "source": "/apps/studio-hub/:path*",
+      "destination": "/apps/layouts/app/studio",
+      "permanent": true
+    },
+    {
+      "source": "/apps/media-hub/:path*",
+      "destination": "/apps/layouts/app/media",
+      "permanent": true
+    },
+    {
+      "source": "/apps/note-hub/:path*",
+      "destination": "/apps/layouts/app/notes",
+      "permanent": true
+    },
+    {
+      "source": "/apps/rails/:path*",
+      "destination": "/apps/layouts/rails",
+      "permanent": true
+    },
+    {
+      "source": "/apps/markdown/:path*",
+      "destination": "/apps/tools/markdown",
+      "permanent": true
+    },
+    {
+      "source": "/apps/search/:path*",
+      "destination": "/apps/tools/search",
+      "permanent": true
+    },
+    {
+      "source": "/apps/growth/:path*",
+      "destination": "/apps/tools/growth",
+      "permanent": true
+    },
+    {
+      "source": "/apps/catalog/:path*",
+      "destination": "/apps/tools/catalog",
       "permanent": true
     }
   ],
   "rewrites": [
     {
-      "source": "/apps/media-hub/(.*)",
-      "destination": "/apps/media-hub/index.html"
+      "source": "/apps/layouts/(.*)",
+      "destination": "/apps/layouts/index.html"
     },
     {
-      "source": "/apps/stationery/(.*)",
-      "destination": "/apps/stationery/index.html"
-    },
-    {
-      "source": "/apps/brand-lab/(.*)",
-      "destination": "/apps/brand-lab/index.html"
-    },
-    {
-      "source": "/apps/brand/(.*)",
-      "destination": "/apps/brand/index.html"
-    },
-    {
-      "source": "/apps/brand-sections/(.*)",
-      "destination": "/apps/brand-sections/index.html"
-    },
-    {
-      "source": "/apps/note-hub/(.*)",
-      "destination": "/apps/note-hub/index.html"
-    },
-    {
-      "source": "/apps/presentation-hub/(.*)",
-      "destination": "/apps/presentation-hub/index.html"
-    },
-    {
-      "source": "/apps/catalog/(.*)",
-      "destination": "/apps/catalog/index.html"
-    },
-    {
-      "source": "/apps/rails/(.*)",
-      "destination": "/apps/rails/index.html"
-    },
-    {
-      "source": "/apps/identity/(.*)",
-      "destination": "/apps/identity/index.html"
-    },
-    {
-      "source": "/apps/print/(.*)",
-      "destination": "/apps/print/index.html"
-    },
-    {
-      "source": "/apps/growth/(.*)",
-      "destination": "/apps/growth/index.html"
-    },
-    {
-      "source": "/apps/site-hub/(.*)",
-      "destination": "/apps/site-hub/index.html"
-    },
-    {
-      "source": "/apps/document/(.*)",
-      "destination": "/apps/document/index.html"
-    },
-    {
-      "source": "/apps/studio-hub/(.*)",
-      "destination": "/apps/studio-hub/index.html"
-    },
-    {
-      "source": "/apps/brand-hub/(.*)",
-      "destination": "/apps/brand-hub/index.html"
+      "source": "/apps/tools/(.*)",
+      "destination": "/apps/tools/index.html"
     },
     {
       "source": "/apps/metric/(.*)",
       "destination": "/apps/metric/index.html"
-    },
-    {
-      "source": "/apps/resume/(.*)",
-      "destination": "/apps/resume/index.html"
     },
     {
       "source": "/apps/folio/(.*)",

@@ -3,8 +3,8 @@ title: Float file screens
 type: log
 status: active
 created: 2026-11-13
-updated: 2026-11-13
-description: The float Figma file's Labs, Randomiser, Record dashboard, Metric dashboard and Ebook pages built from the live apps, in three rounds; Figma LAW 18–20 and two audit checks added
+updated: 2026-12-06
+description: Float Figma file screens built from apps
 tags:
   - domain/workflow
   - audience/agency-internal

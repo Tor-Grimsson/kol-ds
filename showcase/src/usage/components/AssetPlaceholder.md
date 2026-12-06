@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** utilities
-- **Real-world usages found:** 25 across 25 files in 9 apps
-- **Weighted inbound:** 75★ across 25 edges — 25×3★
-- **Used in:** kol-client, kol-client-ac, kol-client-acyr-website, kol-client-kolkrabbi, kol-editor, kol-labs-monorepo, kol-labs-single, kol-lightroom, kol-website
+- **Real-world usages found:** 4 across 4 files in 1 apps
+- **Weighted inbound:** 12★ across 4 edges — 4×3★
+- **Used in:** kol-website
 
 ## Who depends on this
 
@@ -12,19 +12,10 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-apps/kol-client/src/components/client/graphics/Graphic.jsx` |
-| 3 | 1 | `kol-apps/kol-client/src/components/client/icons/Icon.jsx` |
-| 3 | 1 | `kol-apps/kol-client/src/components/framework/primitives/Image.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/components/loaders/graphics/Graphic.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/components/loaders/images/Image.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/components/primitives/Image.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/components/loaders/graphics/Graphic.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/components/loaders/images/Image.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/website/src/components/loaders/images/Image.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/website/src/components/primitives/Image.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/src/components/loaders/graphics/Graphic.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/src/components/primitives/Image.jsx` |
-| … | | _13 more_ |
+| 3 | 1 | `kol-website/apps/web/src/components/content/ContentMedia.jsx` |
+| 3 | 1 | `kol-website/apps/web/src/components/sections/blocks/SectionHero.jsx` |
+| 3 | 1 | `kol-website/apps/web/src/components/sections/blocks/SectionSplit.jsx` |
+| 3 | 1 | `kol-website/apps/web/src/components/sections/home/TiltBento.jsx` |
 
 ## Import
 
@@ -34,32 +25,26 @@ import { AssetPlaceholder } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client/src/components/client/graphics/Graphic.jsx`:
+From `kol-website/apps/web/src/components/content/ContentMedia.jsx`:
 
 ```jsx
-<AssetPlaceholder category={category} name={name} aspectRatio={aspectRatio} note="pending" className={className} />
+<AssetPlaceholder radius={radius} aspectRatio={ratio ?? undefined} className={ratio == null ? `h-full ${className}` : className} />
 ```
 
-From `kol-apps/kol-client-ac/src/components/loaders/images/Image.jsx`:
+From `kol-website/apps/web/src/components/sections/blocks/SectionHero.jsx`:
 
 ```jsx
-<AssetPlaceholder category={category} name={name} note="pending" className={className} />
+<AssetPlaceholder radius={false} className="h-full w-full" />
 ```
 
-From `kol-apps/kol-client-acyr-website/apps/website/src/components/primitives/Image.jsx`:
+From `kol-website/apps/web/src/components/sections/blocks/SectionSplit.jsx`:
 
 ```jsx
-<AssetPlaceholder category={category} name={name} aspectRatio={aspectRatio} note="missing" className={className} />
+<AssetPlaceholder className="h-full w-full" />
 ```
 
-From `kol-website/apps/web/src/components/sections/foundry/InDevelopmentSection.jsx`:
+From `kol-website/apps/web/src/components/sections/home/TiltBento.jsx`:
 
 ```jsx
-<AssetPlaceholder />
-```
-
-From `kol-apps/kol-client/src/components/client/icons/Icon.jsx`:
-
-```jsx
-<AssetPlaceholder category="icons" name={name} aspectRatio="1 / 1" note="pending" className={className} />
+<AssetPlaceholder className={className} />
 ```

@@ -4,7 +4,8 @@
 import figma from 'figma'
 
 const instance = figma.selectedInstance
-const float = instance.getEnum('float', { "false": false, "true": true })
+// float is a theme (a kol-color mode) since 2026-12-02, no longer a property
+const float = false
 const tone = instance.getEnum('tone', { "default": "default", "success": "success", "warning": "warning", "error": "error", "info": "info" })
 
 export default {

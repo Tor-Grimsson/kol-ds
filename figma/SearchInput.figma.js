@@ -4,7 +4,8 @@
 import figma from 'figma'
 // variant default (square control) · float (the capsule); outline is a tone mode
 const instance = figma.selectedInstance
-const variant = instance.getEnum('float', { "false": "default", "true": "float" })
+// float is a theme (a kol-color mode) since 2026-12-02, no longer a property
+const variant = "default"
 const size = instance.getEnum('size', { sm: 'sm', md: 'md', lg: 'lg' })
 const placeholder = instance.getString('placeholder')
 const hint = instance.getBoolean('kbd') ? ' shortcutHint="⌘K"' : ''

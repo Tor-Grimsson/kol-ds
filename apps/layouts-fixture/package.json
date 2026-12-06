@@ -1,0 +1,14 @@
+{
+  "name": "layouts-fixture",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "What the staying apps still read from the two fixtures that left with the brand side (2026-12-05, plan-2026-12-05-brand-side-leaves-foundry-retires W3): VOYAGER's name, marks, business data, ramps, mood, stationery and deck boards, its schedule, its document library and its Field Manual brief (from voyager-fixture), and kol-atlas's documents and reviews as markdown with the two images the previews show (from document-fixture). Read by apps/layouts, apps/tools and the showcase previews they mount. Never published.",
+  "exports": {
+    ".": "./src/index.js",
+    "./timeline": "./src/timeline.js",
+    "./library": "./src/library.js",
+    "./documents/*": "./src/documents/*",
+    "./atlas": "./src/atlas/index.js"
+  }
+}

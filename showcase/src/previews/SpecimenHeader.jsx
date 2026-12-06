@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { SpecimenHeader } from '@kolkrabbi/kol-styleguide'
+import { SpecimenHeader } from '../specimen/index.js'
 
 export const stage = 'md'
 

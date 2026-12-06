@@ -125,10 +125,8 @@ const DESCRIPTIONS = {
   /* P4 — effects */
   TiltCard: 'A self-contained image card with a pointer-following spring 3D tilt; a grounded variant plants it at the bottom edge.',
   AnimatedTitle: 'A scroll-triggered heading that reveals its words one by one as it enters the viewport (GSAP + ScrollTrigger).',
-  TextPressure: 'A line of variable-font text whose glyphs deform toward the pointer — width/weight/italic falling off with distance.',
   AsciiCursor: 'A decorative ASCII cursor-follow overlay; vanishes on coarse pointers and prefers-reduced-motion.',
-  IntroLoader: 'A full-height branded intro/loading curtain — a timed variable-font wordmark and scroll cue, with click-to-dismiss.',
-  LoaderOverlay: 'A loading curtain mounted over everything — wraps FullscreenOverlay, renders children or an injected `loader` slot (e.g. foundry’s ColorLoader).',
+  LoaderOverlay: 'A loading curtain mounted over everything — wraps FullscreenOverlay, renders children or an injected `loader` slot.',
 
   /* P5 — color kit */
   SpectrumControls: 'The HSV color-picker family — HueStrip, SBSquare, WheelTriangle, and the composed square picker.',
@@ -160,14 +158,8 @@ const DESCRIPTIONS = {
   FunctionPlot: 'A plot of y = f(u) over one loop — the curve, the zero line and a cursor at the current u.',
   ParamBindDot: 'The dot beside a param row — hollow at rest, the accent when bound, a click opens its menu.',
 
-  /* P9 foundry (subpath @kolkrabbi/kol-component/foundry) */
+  /* P9 the Specimen kit (kol-styleguide; the rest of this block was the foundry package's, retired 2026-12-05) */
   SpecimenHeader: 'The Specimen section head on SectionHeader: icon, title and, with controls, the weight and style dropdowns.',
-  GlyphMetricsGrid: 'A glyph grid with opentype-parsed metric overlays — baseline, x-height, cap, ascender, descender.',
-  VariableFontSection: 'A variable-font axis playground — sliders drive font-variation-settings live.',
-  TypefaceHero: 'A typeface specimen hero — a large live type render with a category pill.',
-  TypefaceStyleSection: 'A weights/widths style grid for a typeface family.',
-  FontPreviewSection: 'A size-ladder font preview — one string rendered down a scale.',
-  FoundryCharacterSets: 'A glyph / character-set browser grouped by category.',
 
   /* multi-export infrastructure modules */
   Popover: 'The floating-primitive module — usePopover, PopoverPanel, and Tooltip on Floating UI.',
@@ -187,7 +179,6 @@ const DESCRIPTIONS = {
   SideNav: 'The grouped, scroll-spied navigation rail.',
   ScrollToTop: 'Resets scroll position on route change.',
   Layout: 'The outer page layout wrapper.',
-  BrandHero: 'A large hero band for brand/landing pages.',
   PageHero: 'The page kit\'s opening band — label · title · lede on SectionText, with an optional mark and back link.',
   AppShell: 'The top-level app frame — sidenav, drawer, modal provider, outlet.',
   SiteLayout: 'The site frame — the .kol-brand-layout grid: the site rail, the phone drawer, modal provider, outlet, optional TOC rail; pageWash on the plane, bare for an embed. PageLayout and AppShell alias it.',
@@ -224,7 +215,7 @@ export const CATEGORY_LABELS = {
  * no longer the default grouping. Keyed by package dir (`family` on the roster row). */
 export const PACKAGE_ORDER = [
   'component', 'framework', 'shell', 'workshop', 'hardware', 'dashboards', 'chess',
-  'foundry', 'styleguide', 'content', 'store', 'deck', 'notes', 'icons', 'brand', 'brand-template',
+  'content', 'store', 'notes', 'icons',
 ]
 export const packageLabel = (dir) => labelFromSlug(dir)
 

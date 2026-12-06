@@ -50,7 +50,7 @@ export const ALL_ROUTES = [
    * were two tabs with no way to reach the parent they share; they are its two chapters now.
    * FIRST IN THE HEADER (2026-10-01 — user: "can library be nr 1 in the header, then styles nr 2"). */
   { id: 'library', label: 'Library', icon: 'layers', path: '/library' },
-  { id: 'styles', label: 'Styles', icon: 'paint-drop', path: '/styles' },
+  { id: 'styles', label: 'Styles', icon: 'drop', path: '/styles' },
   { id: 'docs', label: 'Docs', icon: 'book-open', path: '/docs' },
   /* SEARCH is a space (2026-09-30): its four views are its chapters; the magnifier still opens the
    * search modal — one engine behind both. */
@@ -94,7 +94,7 @@ export const LOOKUP = [
   { label: 'Names', icon: 'bookmark', file: '00-overview/05-names.md', description: 'What every level and kind is called, the site tree, and the plan shape.' },
   { label: 'Opacity', icon: 'opacity', file: '01-foundations/10-opacity-lookup.md', description: 'Every ink ladder, role and stop.' },
   { label: 'Sizes', icon: 'resize-fixed', file: '01-foundations/09-size-lookup.md', description: 'One height per size, every family.' },
-  { label: 'Color', icon: 'paint-drop', file: '01-foundations/11-color-lookup.md', description: 'Every color value, looked up.' },
+  { label: 'Color', icon: 'drop', file: '01-foundations/11-color-lookup.md', description: 'Every color value, looked up.' },
   { label: 'Typography', icon: 'type', file: '01-foundations/12-typography-lookup.md', description: 'Every type class, with its real values.' },
   { label: 'Tones', icon: 'brightness', file: '01-foundations/13-tone-lookup.md', description: 'The seven control tones, ordered by depth.' },
   { label: 'Tiers', icon: 'layers', file: '03-components/00-taxonomy.md', description: 'Atom, molecule, organism, utility — what each is.' },

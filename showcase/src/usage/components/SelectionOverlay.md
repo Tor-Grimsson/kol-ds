@@ -1,10 +1,10 @@
 # SelectionOverlay
 
 - **Package:** `@kolkrabbi/kol-component`
-- **Category:** atoms
-- **Real-world usages found:** 6 across 6 files in 6 apps
-- **Weighted inbound:** 18★ across 6 edges — 6×3★
-- **Used in:** kol-client-ac, kol-client-acyr-website, kol-client-kolkrabbi, kol-editor, kol-labs-monorepo, kol-website
+- **Category:** utilities
+- **Real-world usages found:** 8 across 4 files in 2 apps
+- **Weighted inbound:** 13★ across 4 edges — 1×4★ · 3×3★
+- **Used in:** kol-branding, kol-fxr
 
 ## Who depends on this
 
@@ -12,12 +12,10 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-apps/kol-client-ac/src/editor/compose/CanvasArea.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/compose/CanvasArea.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/src/editor/compose/CanvasArea.jsx` |
-| 3 | 1 | `kol-apps/kol-editor/docs/editor-port/from-kol-ac/color-review-refs/compose/CanvasArea.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/apps/generator/src/editor/compose/CanvasArea.jsx` |
-| 3 | 1 | `kol-website/_tmp/brand-triage-elder/editor/compose/CanvasArea.jsx` |
+| 4 | 5 | `kol-fxr/src/editor/compose/CanvasArea.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-deck/src/SlideStage.jsx` |
+| 3 | 1 | `kol-fxr/src/deck/DeckStage.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/compose/FrameChrome.jsx` |
 
 ## Import
 
@@ -27,19 +25,42 @@ import { SelectionOverlay } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-ac/src/editor/compose/CanvasArea.jsx`:
+From `kol-branding/packages/kol-deck/src/SlideStage.jsx`:
 
 ```jsx
 <SelectionOverlay
-              key={l.id}
-              layer={l}
-              showHandles={!isMultiSel}
-              showLabel={!isMultiSel}
-            />
+                  box={{ x: selected.x, y: selected.y, w: selected.w, h: selected.h, rotation: selected.rotate ?? 0 }}
+                  accentColor="var(--kol-color-absolute-white)"
+                />
 ```
 
-From `kol-apps/kol-editor/docs/editor-port/from-kol-ac/color-review-refs/compose/CanvasArea.jsx`:
+From `kol-fxr/src/deck/DeckStage.jsx`:
 
 ```jsx
-<SelectionOverlay layer={selectedLayer} />
+<SelectionOverlay key={l.id} variant="kolbox" scale={z} showHandles={picked.length === 1} showLabel={picked.length === 1}
+              box={{ x: l.x, y: l.y, w: l.w, h: l.h, rotation: l.rotate ?? 0 }} />
+```
+
+From `kol-fxr/src/editor/compose/CanvasArea.jsx`:
+
+```jsx
+<SelectionOverlay
+                key={l.id}
+                box={l}
+                showHandles={!isMultiSel}
+                showRotate={!isMultiSel}
+                showLabel={!isMultiSel}
+              />
+```
+
+From `kol-fxr/src/editor/compose/CanvasArea.jsx`:
+
+```jsx
+<SelectionOverlay variant="kolbox" box={l} scale={screenScale} showHandles={false} showRotate={false} showLabel={false} />
+```
+
+From `kol-fxr/src/editor/compose/CanvasArea.jsx`:
+
+```jsx
+<SelectionOverlay variant="kolbox" box={groupBox} scale={screenScale} showRotate={false} />
 ```

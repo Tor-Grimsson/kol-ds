@@ -1,4 +1,4 @@
-/** PositionBlock — the saved place in a book: a mono eyebrow, the chapter, the page and its share as a progress line
+/** PositionBlock — The saved place in a book. the saved place in a book: a mono eyebrow, the chapter, the page and its share as a progress line
  * (float-everything W7 row 114, 2026-11-04; the exploration's "YOUR PLACE · The third interlude · Page 125 of 297 ·
  * 42%").
  *

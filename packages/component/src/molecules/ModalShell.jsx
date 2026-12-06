@@ -4,7 +4,7 @@ import { PanelShell } from '../utilities/Popover.jsx'
 /* taxonomy-ok: molecule — the modal family's panel: the surface every modal, dialog and sheet window draws its parts on */
 
 /**
- * ModalShell — The one modal panel (plan-2026-11-08-outstanding W2.1, his Figma issue 52: *"modals not built on one
+ * ModalShell — The one modal panel with header and footer. The one modal panel (plan-2026-11-08-outstanding W2.1, his Figma issue 52: *"modals not built on one
  * modal"*). The surface, the radius, a header slot, the body and a footer slot — nothing else. The scrim, the portal,
  * the keys and the size stay the caller's (Modal, Dialog, FullscreenOverlay), so every overlay can wear it whatever
  * layer it sits in. Padding and the gap between the parts are the caller's too (`className`): a prompt and a media
@@ -34,7 +34,7 @@ import { PanelShell } from '../utilities/Popover.jsx'
 const VARIANTS = {
   lift: { className: 'kol-overlay-panel rounded-[var(--kol-radius-4)]', style: {} },
   bordered: { className: 'border border-fg-08 rounded-[var(--kol-radius-4)]', style: { background: 'var(--kol-surface-primary)', color: 'var(--kol-surface-on-primary)' } },
-  settings: { className: 'rounded-[20px] bg-surface-secondary text-fg-96 font-(family-name:--kol-font-family-sans) shadow-[var(--kol-shadow-float)]', style: {} },
+  settings: { className: 'rounded-[var(--kol-radius-20)] bg-surface-secondary text-fg-96 font-(family-name:--kol-font-family-sans) shadow-[var(--kol-shadow-float)]', style: {} },
 }
 
 const ModalShell = forwardRef(function ModalShell(props, ref) {

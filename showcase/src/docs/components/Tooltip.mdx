@@ -13,7 +13,7 @@ export const meta = {
     "domain/typography",
     "pattern/overlay",
   ],
-  description: "Hover-triggered popover with text content.",
+  description: "A short label floating beside a control.",
   aliases: [
     "tooltip",
   ],
@@ -59,7 +59,7 @@ a trigger inside the open layer still shows its tip. A trigger with
 <Api name="Tooltip" rows={[
   {"prop":"label","type":"ReactNode","def":"—","desc":"Tooltip content."},
   {"prop":"shortcut","type":"ReactNode","def":"—","desc":"Trailing shortcut badge."},
-  {"prop":"placement","type":"top | bottom | left | right","def":"—","desc":"The side, flipped when there is no room. Unset: under the trigger, or at its left inside a rail."},
+  {"prop":"placement","type":"top | bottom | left | right","def":"—","desc":"The side, flipped when there is no room. Unset: the side the theme names where the trigger sits (`--kol-tooltip-placement`; kolbox: bottom on ButtonSplit iconOnly), else under the trigger, or at its left inside a rail."},
   {"prop":"offset","type":"number","def":"6","desc":"Gap between trigger and tooltip."},
   {"prop":"delay","type":"number","def":"—","desc":"Open delay in ms. Unset: the theme's --kol-tooltip-delay (400 default, 1000 kolbox)."},
   {"prop":"asChild","type":"boolean","def":"false","desc":"No wrapper: the tip hangs on its one child element."},

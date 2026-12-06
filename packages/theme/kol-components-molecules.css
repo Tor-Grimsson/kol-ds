@@ -176,7 +176,7 @@
 /* THE MENU PANEL (the Menu* family, metric Round 4, 2026-10-31) — `Menu`'s panel: it floats under the caller's
  * trigger (never fused to it), one step up from the cards. The oq ramp swaps per theme, so the one rule is light
  * and dark. 8px / 6px are the look the user signed off on the metric page (round 1), above the 4px container rung
- * on purpose — a floating menu, not a container. Was `.kol-dd-menu` (round 2, alias below). */
+ * on purpose — a floating menu, not a container. Was `.kol-dd-menu` (round 2; the alias dropped in kol-theme 0.258.0). */
 /* ONE TONE PATH (W1.1): the trigger's resolved tone rides onto the portalled panel (Menu copies `--kol-tone-*`), so a
  * menu inside a toned wrapper floats on that tone's surface; with no tone around it, oq-08 as signed off. */
 /* ONE MENU, ITS LOOK THE THEME'S (plan-2026-11-29-one-set-fold W3): the panel and its rows read `--kol-menu-*`; unset
@@ -200,13 +200,6 @@
   border-color: var(--kol-menu-line, currentColor);
 }
 .kol-menu-panel.kol-menu-panel--fused { min-width: 0; }
-/* @deprecated 2026-10-31 → kol-menu-panel */
-.kol-dd-menu {
-  background-color: var(--kol-oq-08);
-  border-radius: 8px;
-  padding: var(--kol-spacing-1);
-  box-shadow: var(--kol-shadow-float);
-}
 /* the row: tall (38), inset by the panel's 4, ink one step down until hovered. HOVER IS THE ONLY FILL (plan-2026-11-12
  * W11.1 — *"what did I also say now 5 times about hover states and gaps?"*): hovered, keyboard-focused or opened it fills;
  * the current row takes the ink and its dot, no fill. Rows sit `--kol-spacing-0-5` apart (the containers' gap), so two
@@ -2501,6 +2494,11 @@ img.kol-quicklook-media--fill { width: var(--kol-ql-max-w); height: auto; max-he
 .kol-btn.kol-menu-trigger--lead { padding-left: var(--kol-menu-trigger-lead-pl, var(--kol-btn-px, 12px)); }
 .kol-btn.kol-menu-trigger--chevron { padding-right: var(--kol-menu-trigger-chevron-pr, var(--kol-btn-px, 12px)); }
 .kol-menu-trigger-body { gap: var(--kol-menu-trigger-lead-gap, var(--kol-btn-gap, 8px)); }
+/* the trigger's own chevron glyph (this trigger only; chevrons elsewhere keep the 12 law): its drawing box
+   `--kol-menu-trigger-chevron` (unset, the Button chevron's) and its height stretched by `--kol-menu-trigger-chevron-stretch`
+   (unset 1), so a theme can draw a chevron flatter or taller than the icon's 2 to 1 */
+.kol-menu-trigger .kol-btn-chevron svg { width: var(--kol-menu-trigger-chevron, var(--kol-btn-chevron-glyph, 100%)); height: var(--kol-menu-trigger-chevron, var(--kol-btn-chevron-glyph, 100%)); }
+.kol-menu-trigger .kol-btn-chevron path { scale: 1 var(--kol-menu-trigger-chevron-stretch, 1); transform-box: fill-box; transform-origin: center; }
 :where(.kol-btn-tab-filled) {
   --kol-tone-bg: var(--kol-oq-04);
   --kol-tone-image: none;
@@ -3047,6 +3045,9 @@ article[role="button"]:focus-visible {
 .kol-btn-split--action.kol-btn-split--icon .kol-btn-split-menu.is-open,
 .kol-btn-split--action.is-filled .kol-btn-split-menu.is-open { background-color: var(--kol-accent-tint); color: var(--kol-accent-primary); }
 [data-theme-variant="kolbox"] .kol-btn-split--narrow { --kol-btn-split-fill: var(--kol-ui-field); --kol-btn-split-fill-strong: var(--kol-ui-field-strong); }
+/* kolbox: the icon split's two tooltips open under it, as Figma's selection head (SelectionHeadSplitAndFigmaGaps row 1,
+   kol-fxr 2026-12-05); `tooltipPlacement` still wins */
+[data-theme-variant="kolbox"] .kol-btn-split--icon { --kol-tooltip-placement: bottom; }
 
 /* ButtonGroup joined icons (kolbox's IconGroup, `variant="icons"` since W3 run 2): the control height, radius 4 on the
    outer corners; the cells' unpressed fill the group's fill; sunken (Figma's grid / list toggle, 2026-11-23), the track the
@@ -3156,6 +3157,14 @@ article[role="button"]:focus-visible {
 [data-theme-variant="kolbox"] .kol-menu-panel:not(.kol-menu-panel--lg) .kol-menu-row:has(> .kol-menu-lead-icon) { --kol-menu-row-gap: 4px; }
 [data-theme-variant="kolbox"] .kol-btn.kol-menu-trigger--quiet { --kol-btn-pressed-border-w: 0px; }
 [data-theme-variant="kolbox"] .kol-btn.kol-menu-trigger--chevron { --kol-btn-gap: 3px; --kol-menu-trigger-chevron-pr: 7px; }
+/* the trigger's chevron as Figma's Home head (picture 17, SelectionHeadSplitAndFigmaGaps row 4): 5 by 3.5 with its 1px
+   line, the icon's 18 by 9 path drawn at 16/3 (4 by 2) and stretched to 2.5 tall */
+[data-theme-variant="kolbox"] .kol-menu-trigger {
+  --kol-menu-trigger-chevron: calc(16px / 3);
+  --kol-menu-trigger-chevron-stretch: 1.25;
+  --kol-btn-chevron-stroke: 1px;
+  --kol-btn-chevron-vector: non-scaling-stroke;
+}
 [data-theme-variant="kolbox"] .kol-menu-panel .kol-menu-row { --kol-menu-row-disabled-opacity: 0.5; }
 [data-theme-variant="kolbox"] .kol-menu-panel .kol-menu-row:disabled { color: var(--kol-oq-64); }
 [data-theme-variant="kolbox"] .kol-menu-panel .kol-menu-row:is([data-active], [aria-expanded="true"]):not(:disabled) { background-color: var(--kol-accent-primary); color: var(--kol-accent-on-primary); }

@@ -1,4 +1,4 @@
-/** ProportionBar — a whole split into its shares as one 8px bar: a segment per share, 3 apart, each as wide as its
+/** ProportionBar — A whole split into shares as one bar. a whole split into its shares as one 8px bar: a segment per share, 3 apart, each as wide as its
  * share (float-everything W10 row 156, 2026-11-04; the exploration's devices / browsers split).
  *
  * `segments` are `[{ value, color?, label? }]`; widths follow value / total. Without `color` the segments step down

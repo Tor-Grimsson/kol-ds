@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 66 across 34 files in 12 apps
-- **Weighted inbound:** 106★ across 34 edges — 4×4★ · 30×3★
-- **Used in:** kol-client-ac, kol-client-acyr-website, kol-client-kolkrabbi, kol-docs, kol-docs-md, kol-docs-noter, kol-editor-radar, kol-labs-monorepo, kol-labs-single, kol-lightroom, kol-modulator, kol-website
+- **Real-world usages found:** 30 across 22 files in 5 apps
+- **Weighted inbound:** 69★ across 22 edges — 3×4★ · 19×3★
+- **Used in:** kol-atlas, kol-branding, kol-fxr, kol-mirror, kol-website
 
 ## Who depends on this
 
@@ -12,19 +12,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 14 | `kol-apps/kol-docs-noter/src/pages/component-test.tsx` |
-| 4 | 4 | `kol-website/apps/web/src/routes/workshop/DocsComponents.jsx` |
-| 4 | 3 | `kol-apps/kol-editor-radar/src-grab/components/styleguide/Components.jsx` |
-| 4 | 3 | `kol-apps/kol-modulator/src/components/styleguide/Components.jsx` |
-| 3 | 2 | `kol-apps/kol-client-ac/src/editor/color/SwatchControls.jsx` |
-| 3 | 2 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/color/SwatchControls.jsx` |
-| 3 | 2 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/molecules/CollectionCard.jsx` |
-| 3 | 2 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/fontviewer/GlyphMetricsGrid.jsx` |
-| 3 | 2 | `kol-apps/kol-client-kolkrabbi/src/editor/color/SwatchControls.jsx` |
-| 3 | 2 | `kol-apps/kol-docs-noter/src/components/metadata/sections/SectionConnections.tsx` |
-| 3 | 2 | `kol-apps/kol-docs-noter/src/components/note-browsing/NoteCard.tsx` |
-| 3 | 2 | `kol-apps/kol-labs-monorepo/apps/generator/src/editor/color/SwatchControls.jsx` |
-| … | | _22 more_ |
+| 4 | 3 | `kol-atlas/apps/website/src/site/components/IconLink.jsx` |
+| 4 | 3 | `kol-mirror/src/components/hall-of-mirrors/RoutingMatrix.jsx` |
+| 4 | 3 | `kol-mirror/src/components/mixer/ChannelMaster.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/home/RailFile.jsx` |
+| 3 | 2 | `kol-website/apps/web/src/components/foundry/GlyphMetricsGrid.jsx` |
+| 3 | 1 | `kol-atlas/apps/website/src/site/components/Button.jsx` |
+| 3 | 1 | `kol-atlas/apps/website/src/site/components/PriceCard.jsx` |
+| 3 | 1 | `kol-atlas/apps/website/src/site/components/Wide.jsx` |
+| 3 | 1 | `kol-atlas/apps/website/src/site/pages/Parts.jsx` |
+| 3 | 1 | `kol-branding/apps/identity/src/App.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-styleguide/src/DocumentLibrary.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-styleguide/src/LayoutType.jsx` |
+| … | | _10 more_ |
 
 ## Import
 
@@ -34,67 +34,40 @@ import { Tag } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-ac/src/editor/color/SwatchControls.jsx`:
+From `kol-atlas/apps/website/src/site/components/Button.jsx`:
 
 ```jsx
-<Tag
-      {...props}
-      {...rest}
-      className={`inline-block ${onClick ? 'cursor-pointer' : ''} ${className}`}
-      style={{
-        width: size,
-        height: size,
-        background: color,
-        borderRadius: shape === 'circle' ? '50%' : 0,
-        boxShadow: '0 0 0 1px #000, 0 0 0 2px #505050',
-        padding: 0,
-        border: 'none',
-        ...style,
-      }}
-    />
+<Tag {...p} className={`inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full whitespace-nowrap border no-underline transition-colors t-utility-u5 active:scale-[0.98] active:duration-(--motion-state) disabled:pointer-events-none disabled:opacity-60 ${small ? 'h-6 px-3' : 'h-11 px-6'} ${tone} ${className}`}>
+      {icon && <Icon name={icon} size={16} />
 ```
 
-From `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/color/SwatchControls.jsx`:
+From `kol-branding/apps/identity/src/App.jsx`:
 
 ```jsx
-<Tag
-      {...props}
-      className={`rounded-full overflow-hidden ${className}`}
-      style={{
-        width: 10,
-        height: 10,
-        background:
-          'linear-gradient(45deg, #fff 0%, #fff 42%, #DC2626 42%, #DC2626 58%, #fff 58%, #fff 100%)',
-        boxShadow: '0 0 0 1px var(--ac-fg-32)',
-        ...style,
-      }}
-    />
+<Tag>{path}</Tag></div>
+                  <div className="flex flex-wrap items-end gap-6">
+                    <AppIcon svg={svg} size={120} guides={guides} />
 ```
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/molecules/CollectionCard.jsx`:
+From `kol-fxr/src/editor/home/RailFile.jsx`:
 
 ```jsx
-<Tag variant="light" size="sm">
-                {item.type}
-              </Tag>
+<Tag key={t} variant="tertiary" hash={false} onRemove={() => putTags(tags.filter((x) => x !== t))} data-file-tag>{t}</Tag>)}</div>}
+                    <Input variant="kolbox" aria-label="Add a tag" placeholder="Add a tag" value={tag} onChange={(e) => setTag(e.target.value)} onBlur={addTag} onKeyDown={(e) => e.key === 'Enter' && addTag()} />
 ```
 
-From `kol-apps/kol-docs/src/components/docs/DocsHeader.jsx`:
+From `kol-mirror/src/components/hall-of-mirrors/RoutingMatrix.jsx`:
 
 ```jsx
-<Tag id={headingId} className={`docs-heading ${headingClasses[level]}`}>
-          {title}
-        </Tag>
+<Tag hash={false} size="xs">FB</Tag>,
+                  <Tag hash={false} size="xs">FB</Tag>,
+                ]}
+              />
 ```
 
-From `kol-apps/kol-docs-noter/src/components/note-browsing/NoteCard.tsx`:
+From `kol-website/apps/record/src/components/DashboardCapture.jsx`:
 
 ```jsx
-<Tag
-                  key={tag}
-                  label={tag}
-                  color={note.tagColors?.[tag]}
-                  variant="default"
-                  size="sm"
-                />
+<Tag size="xs" hash={false} variant="secondary">{SOURCE_LABEL[c.source]}</Tag>}
+              <StatusChip cycle size="xs" value={c.size} options={SIZES} placeholder="—" onChange={(size) => setSize(c.id, size)} ariaLabel="Size" />
 ```

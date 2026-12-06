@@ -4,7 +4,7 @@
 import figma from 'figma'
 
 const instance = figma.selectedInstance
-const variant = instance.getEnum('variant', { "underline": "underline", "chip": "chip", "text": "text", "float": "float", "kolbox": "kolbox" })
+const variant = instance.getEnum('variant', { "underline": "underline", "chip": "chip", "text": "text", "track": "track" })
 const type = instance.getEnum('type', { "mono": "mono", "sans": "sans", "mono-light": "mono-light" })
 const size = instance.getEnum('sm', { "false": "md", "true": "sm" })
 // tabs: the `tabs` slot holds Tab instances (Tab.figma.js) or the Button / Button float the row renders (W10.2)

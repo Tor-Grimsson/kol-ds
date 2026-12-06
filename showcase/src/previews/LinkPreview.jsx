@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { LinkPreview } from '@kolkrabbi/kol-framework'
-import { TABS, docSource, assetUrl } from 'document-fixture'
+import { TABS, docSource, assetUrl } from 'layouts-fixture/atlas'
 import { splitFrontmatter } from '@kolkrabbi/kol-markdown'
 
 export const stage = 'full'

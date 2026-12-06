@@ -3,7 +3,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 /* taxonomy-ok: atom — readout lines on the canvas: a glyph and a float type role, no box */
 
 /**
- * ZoomReadout — The canvas zoom on the float chrome (float-everything W5 row 73, 2026-11-04): the value in
+ * ZoomReadout — The canvas zoom with its menu and fit. The canvas zoom on the float chrome (float-everything W5 row 73, 2026-11-04): the value in
  * `kol-app-timecode` (oq-64) with a ▾ that opens the zoom menu, and ⤢ that fits the canvas. The exploration's
  * `Canvas zoom` (style-float--kol-ds-ui 9:8979).
  *
@@ -29,7 +29,7 @@ export function ZoomReadout({ value, onMenu, onFit, className = '' }) {
 }
 
 /**
- * SceneBreadcrumb — The scene's line on the canvas (float-everything W5 row 74, 2026-11-04): the scene glyph, its name
+ * SceneBreadcrumb — The scene's name and meta on the canvas. The scene's line on the canvas (float-everything W5 row 74, 2026-11-04): the scene glyph, its name
  * (`kol-app-label`, oq-64), a slash and the technical meta in `kol-app-ruler` (oq-48). The exploration's
  * `Scene breadcrumb` (style-float--kol-ds-ui 9:8983).
  *
@@ -50,7 +50,7 @@ export function SceneBreadcrumb({ icon = 'video', name, meta, className = '' }) 
 }
 
 /**
- * CanvasHint — The hint line under the canvas (float-everything W5 row 75, 2026-11-04): the pointer glyph and the
+ * CanvasHint — The gesture hint line under the canvas. The hint line under the canvas (float-everything W5 row 75, 2026-11-04): the pointer glyph and the
  * gestures in `kol-app-ruler` (oq-48), ` · ` between. The exploration's `Canvas footer` (style-float--kol-ds-ui 9:8806).
  *
  * @param {string}          icon   the glyph (default `pointer`)
@@ -67,7 +67,7 @@ export function CanvasHint({ icon = 'pointer', hint, className = '' }) {
 }
 
 /**
- * SelectionMeasure — The selection's frame on the canvas (float-everything W5 row 76, 2026-11-04): a 1px outline on
+ * SelectionMeasure — The selection's outline, label and size. The selection's frame on the canvas (float-everything W5 row 76, 2026-11-04): a 1px outline on
  * oq-64 hugging `children` and its handles, the object's label above (`kol-app-label`) and the size cap under it
  * (`kol-app-ruler` on the `--kol-app-list-r` round). The exploration's `Selection measurement` (style-float--kol-ds-ui
  * 9:8594: outline + eight 6 handles centred on it); since 0.104.0 the outline is drawn (float-figma-review W3.5).

@@ -1,5 +1,47 @@
 # @kolkrabbi/kol-theme
 
+## 0.258.0 — 2026-12-06
+
+**BREAKING: one class alias dropped** (the retirement ledger, R3: past 30 days, nobody in the estate uses it).
+
+- `.kol-dd-menu`: use `.kol-menu-panel`, the same rule (`Menu`'s panel).
+
+Also in this version, from the `pnpm validate` pass (plan-2026-12-06-validate-green W4):
+
+- **Three radius steps:** `--kol-radius-3`, `--kol-radius-14` and `--kol-radius-20`, the values kol-component drew by hand. kol-component 0.412.0 reads them.
+- **A dropdown trigger takes no press look.** The float press scale, the float chrome's lit slot and the field's pressed outline exclude `.kol-dd-trigger`; a field trigger keeps its outline while open (`aria-expanded`).
+
+## 0.257.0 — 2026-12-05
+
+**BREAKING:** the foundry rules left; kol-website holds them.
+
+- `kol-components-foundry.css` (304 lines, the type specimen rows and the font viewer) is out of the cascade and the package. kol-website carries it as `apps/web/src/components/foundry/kol-foundry.css` (lobby ticket FoundryCssComesHome, closed). Nothing in kol-ds-ui uses it: the showcase's Specimen copy carries its three rules itself.
+
+## 0.256.0 — 2026-12-05
+
+**BREAKING:** the styleguide rules left for `@kolkrabbi/kol-styleguide` 0.33.0, which ships them itself; bump both together.
+
+- `kol-components-styleguide.css` (484 lines, the mood tiles, the combo lab, the anatomy samples, the lab window) is out of the cascade and the package. kol-styleguide 0.33.0 carries the same rules in its own `src/kol-styleguide.css`, imported by the components that use them, so a consumer adds nothing.
+- `kol-sources.css` no longer names `kol-brand` or `kol-styleguide` (both kol-branding's). A consumer that renders kol-styleguide parts adds its own `@source` for it.
+- `kol-components-foundry.css` stays until kol-website takes its foundry copy's CSS home (lobby ticket FoundryCssComesHome).
+
+## 0.255.0 — 2026-12-05
+
+**Three palette keys** (PaletteGlyphsLabelColours, kol-fxr).
+
+- Palette: `--kol-palette-brown`, `--kol-palette-magenta`, `--kol-palette-light-gray` and the dark ink for magenta and light gray (`--kol-palette-magenta-ink`, `--kol-palette-light-gray-ink`) (PaletteGlyphsLabelColours, kol-fxr).
+- `kol-sources.css` no longer names `kol-foundry` (the package retired from KOL); a consumer that still installs it adds its own `@source`. Comments in `kol-components-atoms.css`, `kol-components-foundry.css` and `kol-typography-modes.css` follow.
+
+## 0.254.0 — 2026-12-05
+
+**kolbox, from kol-fxr's SelectionHeadSplitAndFigmaGaps: a ring on Tab only, the icon split's tooltips under, the menu trigger's chevron at Figma's size.** Pairs with kol-component 0.407.0 and kol-framework 0.76.0.
+
+- **kolbox draws a focus ring on Tab only.** While the root carries `data-pointer-focus` (set by kol-framework's `installPointerFocus()` from a pointer press until Tab), no control but a text field draws its ring, also after a key follows the press. The `data-focus-returned` rule of 0.252.1 is retired: the new rule covers a menu closed with Escape.
+- **kolbox opens the icon ButtonSplit's tooltips underneath** (`--kol-tooltip-placement: bottom` on `.kol-btn-split--icon`); a Tooltip with no `placement` reads that variable.
+- **MenuTrigger's own chevron has a size:** `--kol-menu-trigger-chevron` and `--kol-menu-trigger-chevron-stretch`, defaults today's drawing. kolbox draws it 5 by 3.5 with a 1px line, as Figma's Home head.
+- **Input:** `.kol-input-mode` (InputMode's trigger, in the value's ink and type, with its Tab ring) and `.kol-input-value--quiet` (the value in the affixes' ink).
+- **OriginPicker `flow`:** the alignment box two field rows tall, the picked point three accent bars.
+
 ## 0.253.0 — 2026-12-05
 
 **Seven kolbox defaults kol-fxr no longer has to set.** Pairs with kol-component 0.406.0 (lobby KolboxDefaultsFxrStillSets).

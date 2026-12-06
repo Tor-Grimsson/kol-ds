@@ -23,7 +23,7 @@ import {
 } from './metrics-constants.js'
 
 /**
- * MetricsDashboard — a full analytics apparatus (site / project / infra /
+ * MetricsDashboard — A full analytics dashboard fed by data. a full analytics apparatus (site / project / infra /
  * sessions) built on the dashboards primitives.
  *
  * Presentation only: all data is injected via the `data` prop (the consumer

@@ -75,9 +75,21 @@ const PAINT = /<(svg|path|line|circle|rect|img|video|canvas|figcaption)\b|border
  * wearing an IconFrame; CloseButton itself became a molecule 2026-11-07, the check stays). */
 const rendersAtom = (txt) => [...txt.matchAll(/import\s+(\w+)\s+from\s+'(?:\.\/|\.\.\/atoms\/)\w+\.jsx'/g)]
   .some(([, name]) => new RegExp(`<${name}\\b`).test(txt))
+/* A THEME CLASS THAT PAINTS (2026-12-06). Since the one-set fold an atom's look is its own kol-theme class (`kol-kbd`,
+ * `kol-xy-pad`, `kol-app-timecode`), which the fixed list in PAINT never named, and `IconLoader` is the icon tag now: Delta,
+ * Kbd and XYPad all draw and all failed. A `kol-*` class counts when a kol-theme rule for it sets a colour, a border, a
+ * background, a fill, a stroke or a shadow. */
+const THEME_DIR = join(SRC, '..', '..', 'theme')
+const themeCss = readdirSync(THEME_DIR).filter((n) => n.endsWith('.css')).map((n) => readFileSync(join(THEME_DIR, n), 'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\//g, '')
+const paintClasses = new Set()
+for (const m of themeCss.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+  if (!/(^|[\s;])(color|background(-color)?|border(-[a-z-]+)?|fill|stroke|box-shadow|outline)\s*:/.test(m[2])) continue
+  for (const c of m[1].matchAll(/\.(kol-[a-z0-9-]+)/g)) paintClasses.add(c[1])
+}
+const wearsPaintClass = (txt) => [...txt.matchAll(/(?<![\w-])(kol-[a-z0-9-]+)/g)].some(([, c]) => paintClasses.has(c))
 for (const f of files('atoms')) {
   const txt = readFileSync(join(SRC, 'atoms', f), 'utf8')
-  if (!PAINT.test(txt) && !rendersAtom(txt)) {
+  if (!PAINT.test(txt) && !rendersAtom(txt) && !/<IconLoader\b/.test(txt) && !wearsPaintClass(txt)) {
     violations.push(`paints: atoms/${f} renders no visible mark of its own — an atom paints; move it to utilities/ (or up)`)
   }
 }

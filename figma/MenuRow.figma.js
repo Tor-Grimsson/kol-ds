@@ -20,7 +20,7 @@ const tone = instance.getEnum('danger', { "false": "default", "true": "danger" }
 // state + indicator in words (plan-2026-11-07-menu-system W2.1); variant select is Dropdown's row
 const state = instance.getEnum('state', { "rest": "rest", "current": "current", "disabled": "disabled" })
 const indicator = instance.getEnum('indicator', { "none": "none", "check": "check", "dot": "dot", "chevron": "chevron" })
-const iconOn = instance.getBoolean('icon')
+const iconOn = instance.getEnum('icon', { "false": false, "true": true })
 const icon = glyphOf('icon', 'layout')
 const kbd = instance.getBoolean('kbd')
 const trailOn = instance.getBoolean('trailing')

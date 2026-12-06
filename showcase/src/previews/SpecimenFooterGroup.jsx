@@ -1,4 +1,4 @@
-import { SpecimenFooterGroup } from '@kolkrabbi/kol-styleguide'
+import { SpecimenFooterGroup } from '../specimen/index.js'
 import { NOTE } from '../demo-data/specimen.js'
 
 export const stage = 'full'

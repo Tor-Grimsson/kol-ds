@@ -9,7 +9,7 @@ const THEME_WORDS = ['kolbox', 'folio']
 /* taxonomy-ok: molecule — a float Button, a float MenuTrigger (the name), the More sheet's rows */
 
 /**
- * DocumentCapsule — The open document's capsule (float-everything W5 row 71, 2026-11-04): 48 tall, the way back (at full
+ * DocumentCapsule — The open document's name and save state. The open document's capsule (float-everything W5 row 71, 2026-11-04): 48 tall, the way back (at full
  * ink, oq-96 — his frame 19:6067, plan-2026-11-05-float-editor W1.3), the
  * name (`kol-app-panel`) with a ▾ that opens its rows (the float menu), and the save state (`kol-app-label`,
  * oq-64). The exploration's `Document pill` (style-float--kol-ds-ui 9:9358).

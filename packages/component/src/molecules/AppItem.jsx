@@ -65,7 +65,9 @@ const placeholder = (
 /**
  * useAppItem(variant, props) — the `file` props an `app` item draws with, or null for any other variant.
  * `tags`, `details`, `onTags`, `note` and `onNote` go to the rail, never to the card; `mark` `{ icon, label, of? }` marks the
- * cover's other corner and reads in the rail. Always runs the same hooks (one
+ * cover's other corner and reads in the rail. `mark.icon` is a node drawn in the 20 box (the slot, 0.408.0: the app passes
+ * its own mark, e.g. kol-identity's `<IconIdentity name="fxr" size={20} />`) or a name of your icons (an identity mark's
+ * name no longer resolves: the set left kol-icons in 0.81.0 for kol-identity). Always runs the same hooks (one
  * context read), so ContentCard / ContentRow call it unconditionally.
  */
 export function useAppItem(variant, { title, verbs, download, menuItems, date, size, media, back, tone, tags, details, onTags, note, onNote, mark, onCover, onInsert, images, onImages, onBack, row = false }) {
@@ -101,7 +103,7 @@ export function useAppItem(variant, { title, verbs, download, menuItems, date, s
     controlStart: mark?.icon ? (
       <Tooltip label={mark.label}>
         <span className="kol-media-control" role="img" aria-label={mark.label} style={{ cursor: 'default' }}>
-          <span className="kol-action-glyph inline-grid place-items-center" style={{ width: 20, height: 20 }}><IconLoader name={mark.icon} size={20} /></span>
+          <span className="kol-action-glyph inline-grid place-items-center" style={{ width: 20, height: 20 }}>{typeof mark.icon === 'string' ? <IconLoader name={mark.icon} size={20} /> : mark.icon}</span>
         </span>
       </Tooltip>
     /* INSERT ON A CARD (StudioCreate's parts, 2026-10-24 — every card the same fields and icons, so a part keeps its plate):

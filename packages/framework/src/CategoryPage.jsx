@@ -126,7 +126,7 @@ export default function CategoryPage({ navTree = [], id, min = '280px', ratio = 
               ratio={ratio}
               media={typeof p.card.media === 'string' ? <img src={p.card.media} alt="" className="size-full object-cover" /> : p.card.media}
               eyebrow={p.card.eyebrow}
-              title={p.label}
+              title={p.label} /* title-ok: the card's heading, drawn as text; the gate reads it against the <img> above */
               body={p.card.body}
               date={p.card.meta}
               onClick={() => navigate(p.to)}

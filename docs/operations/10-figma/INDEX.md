@@ -3,8 +3,8 @@ title: Figma
 type: index
 status: active
 created: 2026-11-06
-updated: 2026-12-03
-description: The KOL Figma files and how they are kept
+updated: 2026-12-06
+description: The KOL Figma files
 tags:
   - domain/figma
   - audience/agency-internal

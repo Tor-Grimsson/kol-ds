@@ -4,7 +4,7 @@
 import figma from 'figma'
 
 const instance = figma.selectedInstance
-const size = instance.getEnum('size', { "xs": "xs", "sm": "sm", "md": "md", "lg": "lg" })
+const size = instance.getEnum('size', { "xs": "xs", "sm": "sm", "md": "md", "lg": "lg", "24": "24" })
 
 export default {
   example: figma.code`<Avatar initial="A" size="${size}" />`,

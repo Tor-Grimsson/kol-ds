@@ -35,27 +35,27 @@ const VIEWPORTS = [
 ]
 /* app → hash routes worth opening (default: the landing only) */
 const ROUTES = {
-  'media-hub': ['#/', '#/library', '#/settings', '#/notes', '#/decks', '#/brand'],
-  'media-hub': ['#/', '#/settings'],
   hub: ['#/', '#/settings', '#/tool'],
   shell: ['#/one', '#/settings'],
-  brand: ['colour/ramps', 'colour/anchors', 'colour/combinations', 'type/families', 'logo/displays', 'logo/clearspace', 'logo/scaling', 'stationery/business-card', 'stationery/set', 'assets/downloads', 'assets/imagery', 'assets/business'],
   /* an object names a control to PRESS after the route loads — an overlay (the picker, the viewer)
    * is nothing until something opens it, and a route alone never measured one */
   media: ['', 'library', { path: 'picker', press: 'Pick media' }, { path: 'picker/b', press: 'Pick media' }, { path: 'viewer', press: 'tt-01.jpg' }],
   note: ['', '#list'],
   presentation: ['', '#list'],
-  'note-hub': ['#/', '#/notes'],
-  'presentation-hub': ['#/', '#/decks'],
   labs: ['', '?preset=scan-spaced-drift'],
-  /* the rails reference: every rail on one frame, each opened from its button (RailRoles 2026-10-25) */
-  /* the page rail (H) opens on a scrim that covers the buttons for the presses after it on the same hash — it goes last */
-  rails: ['#/stage', '#/rack', { path: '#/stage', press: 'Bottom rail E' }, { path: '#/stage', press: 'Patch table P' }, { path: '#/stage', press: 'Page settings H' }],
-  'studio-hub': ['#/', '#/library', '#/library/patch/mesh', '#/library/part/lfo', '#/create', '#/studio', '#/chrome', '#/chrome/labs', '#/settings'],
-  'site-hub': ['', 'brand', 'brand#color', 'assets', 'assets#logos', 'slide-deck', 'research', 'research/compare', 'research/sheet', 'research/boards'],
+  /* layouts carries the hubs and the rails reference since 2026-12-05, each under its prefix (plan-2026-12-05-brand-side-
+   * leaves-foundry-retires W3). The rails reference: every rail on one frame, each opened from its button (RailRoles
+   * 2026-10-25); the page rail (H) opens on a scrim that covers the buttons for the presses after it on the same page, so it
+   * goes last. The site hub's brand and assets pages left with the brand side. */
+  layouts: [
+    'site/hub', 'site/hub/slide-deck', 'site/hub/research', 'site/hub/research/compare', 'site/hub/research/sheet', 'site/hub/research/boards',
+    'app/studio', 'app/studio/library', 'app/studio/library/patch/mesh', 'app/studio/library/part/lfo', 'app/studio/create', 'app/studio/studio', 'app/studio/chrome', 'app/studio/chrome/labs', 'app/studio/settings',
+    'app/media', 'app/media/settings', 'app/notes', 'app/notes/notes',
+    'rails/stage', 'rails/rack', { path: 'rails/stage', press: 'Bottom rail E' }, { path: 'rails/stage', press: 'Patch table P' }, { path: 'rails/stage', press: 'Page settings H' },
+  ],
+  tools: ['', 'markdown', 'search', 'growth/orb', 'catalog'],
   studio: [''],
   panels: ['#gen:Scanline', '#fx:halftone', '#fx:fx-rack', '#kin:Type', '#misc:Para Type'],
-  'brand-hub': ['#/', '#/assets', '#/notes', '#/decks', '#/media', '#/settings'],
   fixtures: ['#media/buckets', '#media/files', '#workshop/docs', '#workshop/components', '#voyager/files', '#voyager/brand', '#voyager/business'],
 }
 

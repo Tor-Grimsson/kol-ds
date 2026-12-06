@@ -19,8 +19,10 @@ const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 
 /* the live exports: every name a package's barrels export — the roster gate's own reading (parse-barrel) */
 const live = new Set()
-for (const dir of readdirSync(join(REPO, 'packages'))) {
-  const src = join(REPO, 'packages', dir, 'src')
+/* and the showcase's own Specimen copy, as the roster gate reads it (2026-12-06: SpecimenSheet is the showcase's export
+ * since kol-styleguide left, so neither a placement nor a NOT_A_PAGE reason could name it) */
+for (const dir of [...readdirSync(join(REPO, 'packages')), 'showcase']) {
+  const src = dir === 'showcase' ? join(REPO, 'showcase/src/specimen') : join(REPO, 'packages', dir, 'src')
   if (!existsSync(join(src, 'index.js'))) continue
   const files = {}
   const walk = (d) => {

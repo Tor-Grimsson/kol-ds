@@ -25,6 +25,7 @@ import { PACKAGES, TIER_ORDER, packageHref, tierHref, tierLabel } from '../pages
 import { APPS, LAYERS } from '../pages/Apps.jsx'
 import { ROUNDS, roundHref } from '../pages/OpenQuestions.jsx'
 import useEmbed from './useEmbed.js'
+import { KolkrabbiWordmark, RailGlyph } from './marks.jsx'
 
 /* the font modes (kol-theme kol-typography-modes.css), one per column of Figma's kol-typography; `tg-rot` is the
  * default, no attribute. Kept in localStorage `kol-font`, stamped before first paint by index.html's boot script. */
@@ -186,7 +187,7 @@ const RAIL_ICONS = {
   'layer-engine': 'bolt', 'layer-shell': 'panel-left', 'layer-hub': 'home-01', 'layer-catalog': 'grid', 'layer-tool': 'pen', 'layer-fixture': 'database',
   'pkg-tier-UI': 'metrics', 'pkg-tier-app': 'desktop', 'pkg-tier-engine': 'bolt', 'pkg-tier-client': 'cloud', 'pkg-tier-brand kit': 'kolkrabbi', 'pkg-tier-deprecated alias': 'trash',
   'set-app-shell': 'panel-left', 'set-chess-apparatus': 'chess-rook', 'set-content-filters': 'filter', 'set-content-set-reference': 'rows',
-  'set-design-editor': 'pen-nib', 'set-foundry-specimen': 'font-01', 'set-kind-preview': 'eye-on', 'set-media-library': 'image',
+  'set-design-editor': 'pen-nib', 'set-kind-preview': 'eye-on', 'set-media-library': 'image',
   'set-metrics-dashboard': 'stat-chart-a', 'set-mixer': 'slider-02', 'set-prints-store': 'bucket', 'set-rack': 'rack-v',
   'set-loaders': 'refresh', 'set-record-manager-cms': 'database', 'set-section-set': 'row', 'set-stack-blog': 'journal', 'set-styleguide': 'paint-drop', 'set-work-portfolio': 'grid',
 }
@@ -218,7 +219,7 @@ function SpaceRail({ space, onNavigate, railMode }) {
   /* the category label opens the space's home (2026-09-30) */
   const one = (label, routes, labelTo) => (
     <div className="shell-rail-stack">
-      <ShellRail routes={routes} basePath="/" label={label} labelTo={labelTo} onNavigate={onNavigate} />
+      <ShellRail iconComponent={RailGlyph} routes={routes} basePath="/" label={label} labelTo={labelTo} onNavigate={onNavigate} />
     </div>
   )
 
@@ -299,12 +300,12 @@ function SpaceRail({ space, onNavigate, railMode }) {
         )}
         {/* LOOKUP leads the rail (2026-10-01): the names and values you check while building — one
           * section of three groups since 2026-10-02 (Start · Foundations · Taxonomy) */}
-        <ShellRail routes={withIcons(LOOKUP_GROUPS.map((g) => ({ id: g.id, label: g.label, path: g.path, children: rowsOf(g.items) })), { pages: true })} basePath="/" label="Lookup" labelTo={LOOKUP_ROOT} onNavigate={onNavigate} />
+        <ShellRail iconComponent={RailGlyph} routes={withIcons(LOOKUP_GROUPS.map((g) => ({ id: g.id, label: g.label, path: g.path, children: rowsOf(g.items) })), { pages: true })} basePath="/" label="Lookup" labelTo={LOOKUP_ROOT} onNavigate={onNavigate} />
         {/* NO "LIBRARY" LEVEL (2026-10-01 — user: "why does library as a home have to list it self
           * as the parent? … it should just show group-by, composition and Collection as top level
           * (uppercase)"). The space is the header tab; its two chapters are the rail's eyebrows. */}
-        {composition.length > 0 && <ShellRail routes={withIcons(composition)} basePath="/" label="Composition" labelTo="/composition" onNavigate={onNavigate} />}
-        <ShellRail routes={withIcons(collection)} basePath="/" label="Collection" labelTo="/collection" onNavigate={onNavigate} />
+        {composition.length > 0 && <ShellRail iconComponent={RailGlyph} routes={withIcons(composition)} basePath="/" label="Composition" labelTo="/composition" onNavigate={onNavigate} />}
+        <ShellRail iconComponent={RailGlyph} routes={withIcons(collection)} basePath="/" label="Collection" labelTo="/collection" onNavigate={onNavigate} />
       </div>
     )
   }
@@ -321,8 +322,8 @@ function SpaceRail({ space, onNavigate, railMode }) {
     return (
       <div className="shell-rail-stack">
         {/* each category opens its own INDEX.md (W3, 2026-09-30 — the eyebrows linked nowhere) */}
-        <ShellRail routes={withIcons(vault.filter((g) => g.category === 'documentation'), { pages: true })} basePath="/" label="Documentation" labelTo={categoryHref('documentation')} onNavigate={onNavigate} />
-        <ShellRail routes={withIcons(vault.filter((g) => g.category === 'operations'), { pages: true })} basePath="/" label="Operations" labelTo={categoryHref('operations')} onNavigate={onNavigate} />
+        <ShellRail iconComponent={RailGlyph} routes={withIcons(vault.filter((g) => g.category === 'documentation'), { pages: true })} basePath="/" label="Documentation" labelTo={categoryHref('documentation')} onNavigate={onNavigate} />
+        <ShellRail iconComponent={RailGlyph} routes={withIcons(vault.filter((g) => g.category === 'operations'), { pages: true })} basePath="/" label="Operations" labelTo={categoryHref('operations')} onNavigate={onNavigate} />
       </div>
     )
   }
@@ -333,16 +334,16 @@ function SpaceRail({ space, onNavigate, railMode }) {
      * Guides are the rail's top layer; a page with no children lists its sections. */
     return (
       <div className="shell-rail-stack">
-        <ShellRail routes={withIcons(withSections(rowsOf(DOCS_SPECIMENS.filter((x) => !x.parent))).map((r) => {
+        <ShellRail iconComponent={RailGlyph} routes={withIcons(withSections(rowsOf(DOCS_SPECIMENS.filter((x) => !x.parent))).map((r) => {
           /* a page filed under another (`parent`) rides after that page's sections */
           const kids = rowsOf(DOCS_SPECIMENS.filter((x) => x.parent === r.id))
           return kids.length ? { ...r, children: [...(r.children ?? []), ...kids] } : r
         }), { pages: true })} basePath="/" label="Foundations" labelTo="/foundations" onNavigate={onNavigate} />
         {/* each set folds into its categories, each a page over its groups, each a page (W3, 2026-09-30; Round 15, 2026-10-20) */}
-        <ShellRail routes={withIcons(Object.keys(ICON_SETS).map((k) => ({ id: `icons-${k}`, label: labelFromSlug(k.replace('kol-icon-set-', '')), path: `/icons/${k}`, children: iconCategories(k).map((c) => (c.slug
+        <ShellRail iconComponent={RailGlyph} routes={withIcons(Object.keys(ICON_SETS).map((k) => ({ id: `icons-${k}`, label: labelFromSlug(k.replace('kol-icon-set-', '')), path: `/icons/${k}`, children: iconCategories(k).map((c) => (c.slug
           ? { id: `icons-${k}-c-${c.slug}`, label: c.name, path: `/icons/${k}/${c.slug}`, children: c.groups.map((g) => ({ id: `icons-${k}-${g.folder}`, label: g.label, path: `/icons/${k}/${g.folder}` })) }
           : { id: `icons-${k}-${c.folder}`, label: c.label, path: `/icons/${k}/${c.folder}` })) })), { pages: true, leaf: 'grid' })} basePath="/" label="Icons" labelTo="/icons" onNavigate={onNavigate} />
-        <ShellRail routes={withIcons(withSections(rowsOf(DOCS_GUIDES)), { pages: true })} basePath="/" label="Guides" labelTo="/styles/guides" onNavigate={onNavigate} />
+        <ShellRail iconComponent={RailGlyph} routes={withIcons(withSections(rowsOf(DOCS_GUIDES)), { pages: true })} basePath="/" label="Guides" labelTo="/styles/guides" onNavigate={onNavigate} />
       </div>
     )
   }
@@ -351,10 +352,10 @@ function SpaceRail({ space, onNavigate, railMode }) {
     const tools = withIcons(withSections(rowsOf(DEV_TOOLS)).map((r) => (r.id === 'dev-references' ? { ...r, children: REFERENCE_TREE } : r)))
     return (
       <div className="shell-rail-stack">
-        <ShellRail routes={tools} basePath="/" label="Tools" labelTo="/development/tools" onNavigate={onNavigate} />
-        <ShellRail routes={[PHASE_LOG_ROUTE, { id: 'dev-open-questions', label: 'Open questions', path: '/development/open-questions', children: ROUNDS.map((r) => ({ id: `oq-${r.slug}`, label: `Round ${r.meta.round}`, path: roundHref(r.slug) })) }]} basePath="/" label="Records" labelTo="/development/records" onNavigate={onNavigate} />
+        <ShellRail iconComponent={RailGlyph} routes={tools} basePath="/" label="Tools" labelTo="/development/tools" onNavigate={onNavigate} />
+        <ShellRail iconComponent={RailGlyph} routes={[PHASE_LOG_ROUTE, { id: 'dev-open-questions', label: 'Open questions', path: '/development/open-questions', children: ROUNDS.map((r) => ({ id: `oq-${r.slug}`, label: `Round ${r.meta.round}`, path: roundHref(r.slug) })) }]} basePath="/" label="Records" labelTo="/development/records" onNavigate={onNavigate} />
         {/* the lobby — dev only, read like a record: the ledger on the label, Inbox · Done · Archive */}
-        {import.meta.env.DEV && <ShellRail routes={LOBBY_CHAPTERS} basePath="/" label="Lobby" labelTo={LOBBY_INDEX} onNavigate={onNavigate} />}
+        {import.meta.env.DEV && <ShellRail iconComponent={RailGlyph} routes={LOBBY_CHAPTERS} basePath="/" label="Lobby" labelTo={LOBBY_INDEX} onNavigate={onNavigate} />}
       </div>
     )
   }
@@ -394,6 +395,7 @@ export default function ShellChrome() {
     <ShellLayout
       routes={routes}
       basePath="/"
+      siteMark={<KolkrabbiWordmark />}
       isActive={isShellTabActive(pathname)}
       renderSidebar={({ activeRoute, onNavigate, mode: railMode }) => <SpaceRail space={activeRoute?.id} onNavigate={onNavigate} railMode={railMode} />}
       defaultTocContent={({ activeRoute }) => <SpaceToc space={activeRoute?.id} />}

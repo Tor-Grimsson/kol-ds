@@ -1,4 +1,4 @@
-/** ContinueCard — pick the book up where it was left: the cover, the chapter eyebrow, title and author, the page and
+/** ContinueCard — A card to resume a book where left. pick the book up where it was left: the cover, the chapter eyebrow, title and author, the page and
  * its share as a progress line, a resume button and when it was last read (float-everything W7 row 109, 2026-11-04;
  * the exploration's "THE THIRD INTERLUDE · The Waves · Page 125 of 297 · 42% · Resume reading →").
  *

@@ -26,9 +26,9 @@ How a site on the site rail — kol-branding, kol-website's brand app, kol-acyr-
 | Step | What it closes | The reference |
 |---|---|---|
 | 1 | the bump | — |
-| 2 | the frame: `SiteLayout` replaces the repo's `BrandLayout.jsx` | `apps/site-hub/src/App.jsx` Frame |
-| 3 | the tree: foldernotes, groups, anchor rows | `apps/site-hub/src/App.jsx` NAV |
-| 4 | the pages on the parts | `apps/site-hub/src/research/ResearchPages.jsx` |
+| 2 | the frame: `SiteLayout` replaces the repo's `BrandLayout.jsx` | `apps/layouts/src/site/App.jsx` Frame (the site hub, `/site/hub`) |
+| 3 | the tree: foldernotes, groups, anchor rows | `apps/layouts/src/site/App.jsx` NAV |
+| 4 | the pages on the parts | `apps/layouts/src/site/research/ResearchPages.jsx` |
 | 5 | what leaves | — |
 | 6 | verification | `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/033-hub/site-hub-walk/` |
 
@@ -49,7 +49,7 @@ Mount `<SiteLayout navTree={NAV} pageWash="var(--kol-fg-02)">` as the route elem
 
 - A category that is a page of its own gets `to` beside its `pages` — the foldernote; its Overview sub-row goes.
 - A page split into sections keeps one route with `#section` rows; a page split into sub-pages keeps routes. Either can be grouped with `{ label, children }` — within a category, every row grouped or none.
-- The page's opening section joins the scroll spy first so the bare row lights at the top (site-hub's `OPENERS`).
+- The page's opening section joins the scroll spy first so the bare row lights at the top (site-hub's `OPENERS`, which left with its Brand and Assets pages on 2026-12-05; the code is in `_local/retired/143-apps-folded-into-layouts/site-hub/src/App.jsx`).
 
 ## 4. The pages
 

@@ -14,8 +14,7 @@ export { default as AppShell } from './AppShell.jsx'
 export { NavHiddenContext, useNavHidden } from './navHidden.js'
 export { SettingsToggleContext, useSettingsToggle } from './settingsToggle.js'
 export { NavRail } from '@kolkrabbi/kol-component' // lives in kol-component since 2026-10-22
-// the floating nav, one family (AppFloatNav, kol-fxr 2026-10-30) — PhoneNav and TransportPill are its deprecated aliases
-// on the retirement ledger (PhoneNav's `nav` is `mobile`; TransportPill is `variant="transport"`)
+// the floating nav, one family (AppFloatNav, kol-fxr 2026-10-30) — its aliases PhoneNav and TransportPill dropped in 0.143.0
 export { default as AppFloatNav, APP_FLOAT_NAV_VARIANTS } from './AppFloatNav.jsx'
 export { default as Timecode } from './Timecode.jsx'
 // THE FLOAT CHROME (float-everything W5 · W9, 2026-11-04 — the gap map's rows 63–81 and 129–144): the editor's and the
@@ -39,8 +38,6 @@ export { default as RailFlyout } from './RailFlyout.jsx'
 export { default as RailDisplayControls } from './RailDisplayControls.jsx'
 export { AccountFooter, StatusStrip, FooterStrip, PeriodNav, DataStatus } from './WorkspaceStrips.jsx'
 export { Breadcrumb } from '@kolkrabbi/kol-component' // lives in kol-component since 2026-12-03 (user ruling)
-export { default as PhoneNav, PHONE_NAV_VARIANTS } from './PhoneNav.jsx'
-export { default as TransportPill } from './TransportPill.jsx'
 export { default as PageShell, PageBleed } from './PageShell.jsx'
 /* PageHeader MOVED to @kolkrabbi/kol-component 2026-09-03 (page-header-one-masthead).
  * Not re-exported: every kol-shell consumer already has kol-component as a peer,
@@ -53,7 +50,7 @@ export { default as SettingsScaffold } from './SettingsScaffold.jsx'
 export { default as WalkthroughPanel } from './WalkthroughPanel.jsx'
 /* lives in kol-component since 0.228.0 — re-exported so every kol-shell import keeps resolving */
 export { ShortcutsOverlay, shortcutInScope } from '@kolkrabbi/kol-component'
-export { VectorLoader, Logomark } from '@kolkrabbi/kol-component'
+export { VectorLoader } from '@kolkrabbi/kol-component'
 // the app tier, shipped once (ShellHomeSystem, kol-fxr 2026-08-27)
 export { default as CatalogPage } from './CatalogPage.jsx'
 export { default as CatalogGrid } from './CatalogGrid.jsx'

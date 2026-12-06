@@ -1,5 +1,5 @@
 /**
- * DividerLabel — A label, then a rule to the row's end. a group's name over a list, ruled off: the label in 11 / 15 at
+ * DividerLabel — A label followed by a rule. A label, then a rule to the row's end. a group's name over a list, ruled off: the label in 11 / 15 at
  * oq-64, 8 apart a 1px oq-24 rule that takes the rest of the row (kolbox's GroupLabel over the effect rows,
  * plan-2026-11-18-kolbox-system W31.2, 2026-11-18, carried class for class). A label and a Divider, so a molecule;
  * `Divider` itself takes no label. The family and weight are the row's. Chrome in kol-theme `.kol-divider-label`.

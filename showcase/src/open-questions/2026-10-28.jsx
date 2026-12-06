@@ -1,5 +1,5 @@
 import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
-import { TABS, docSource, assetUrl } from 'document-fixture'
+import { TABS, docSource, assetUrl } from 'layouts-fixture/atlas'
 import { MarkdownPage } from '@kolkrabbi/kol-framework'
 
 /* Round 23 — the document page's body face (plan-2026-10-28-document W4). RULED 2026-10-28: Public Sans, like the

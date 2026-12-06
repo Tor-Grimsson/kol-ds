@@ -3,8 +3,8 @@ title: Type sets
 type: reference
 status: draft
 created: 2026-11-14
-updated: 2026-12-04
-description: The article, site and research sets and the Folio reader, each role mapped to its step on the type ramp
+updated: 2026-12-06
+description: Each type set mapped onto the ramp
 aliases:
   - type-sets
 covers:
@@ -19,6 +19,7 @@ sources:
   - packages/theme/kol-type-reader-classes.css
 tags:
   - domain/tokens
+  - domain/typography
 related:
   - "[[15-type-ramp|type ramp]]"
   - "[[03-typography|type classes]]"
@@ -42,7 +43,9 @@ How a role gets its step: the step of the same size whose line height is nearest
 the nearest size; a tie goes to the larger. The Change column is what a reader would see: size first, then line height
 (lh), in px. Size changes over 2px were put to him and ruled (below).
 
-## article — `.kol-prose`
+## Article
+
+`.kol-prose`.
 
 | Role | Today (size/lh, weight, font) | Step | Change |
 |---|---|---|---|
@@ -69,7 +72,9 @@ the nearest size; a tie goes to the larger. The Change column is what a reader w
 | caption | 12/16, 400, mono | L6 12/16 | none |
 | footer | 10/14, 400, mono | L8 10/13 | lh −1 |
 
-## site — `PageHero`, `PageSection`, `IndexCard`, then `.kol-prose`
+## Site
+
+`PageHero`, `PageSection`, `IndexCard`, then `.kol-prose`.
 
 The site set is the article set plus the page parts that frame it.
 
@@ -83,7 +88,9 @@ The site set is the article set plus the page parts that frame it.
 | chapter card (`kol-mono-14`, `-12`, `-10`) | 14, 12, 10, mono | L5 14/18, L6 12/16, L8 10/13 | the mono classes read these steps since 2026-11-15; lh −1 at 10 |
 | every block under a section | the article set | as above | as above |
 
-## research — `.kol-sheet`
+## Research
+
+`.kol-sheet`.
 
 The sheet came from another project's stylesheet with half-pixel sizes; none of 13, 13.5, 14.5, 15, 15.5, 11.5 or 12.5 is
 on the ramp, so most of its roles move by up to 1px.
@@ -117,7 +124,9 @@ on the ramp, so most of its roles move by up to 1px.
 | outline item number | 11.5, mono | L7 11/14 | size −0.5 |
 | outline count | 12, mono | L6 12/16 | none |
 
-## Folio reader — `.kol-folio-*` (to join `MarkdownPage` as a variant)
+## Folio reader
+
+`.kol-folio-*`, to join `MarkdownPage` as a variant.
 
 Source: `packages/theme/kol-type-reader-classes.css` (`kol-reader-*` in apps/folio until 2026-11-22), the reader's own family on Inter. The reading text scales with the reader's
 size setting (`--kol-reader-prose-size`, 16 by default) and everything inside it is in em; the steps below are at 16.
@@ -148,7 +157,9 @@ size setting (`--kol-reader-prose-size`, 16 by default) and everything inside it
 | label | 10/12.1, 600, uppercase | L8 10/13 | none |
 | wordmark | 38, 800 | not a text style: the mark stays as drawn | none |
 
-## Ruled 2026-11-14
+## Ruling
+
+Ruled 2026-11-14.
 
 - Phone title: 48 (H2). Research body: 16 (T4). Folio's 13px interface text: 14.
 

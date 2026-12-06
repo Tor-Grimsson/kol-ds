@@ -81,6 +81,8 @@ const roots = readdirSync(join(REPO, 'packages'), { withFileTypes: true })
     base: join(REPO, 'packages', d.name, 'src'),
   }))
   .filter((r) => existsSync(r.index))
+/* the showcase's Specimen copy (2026-12-05): kol-styleguide left for kol-branding, the showcase keeps the kit */
+roots.push({ pkg: 'showcase', index: join(REPO, 'showcase/src/specimen/index.js'), base: join(REPO, 'showcase/src/specimen') })
 for (const { index, base } of roots) {
   const byFile = new Map()
   for (const e of parseExports(index)) {

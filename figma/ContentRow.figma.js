@@ -4,7 +4,7 @@
 import figma from 'figma'
 // rebuilt 2026-11-07: ContentMedia (thumb) + ContentText form row; float is the link row (no ContentText)
 const instance = figma.selectedInstance
-const variant = instance.getEnum('variant', { "work": "work", "article": "article", "float": "float", "app": "app", "catalog": "catalog", "slide": "slide" })
+const variant = instance.getEnum('variant', { "work": "work", "article": "article", "app": "app", "catalog": "catalog", "slide": "slide", "typeface": "typeface" })
 export default {
   example: variant === 'float'
     ? figma.code`<ContentRow variant="float" title="Instagram · @kolkrabbi_" url="www.instagram.com/kolkrabbi_" href="https://www.instagram.com/kolkrabbi_" />`

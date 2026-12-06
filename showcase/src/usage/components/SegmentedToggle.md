@@ -1,10 +1,10 @@
 # SegmentedToggle
 
 - **Package:** `@kolkrabbi/kol-component`
-- **Category:** atoms
-- **Real-world usages found:** 103 across 63 files in 7 apps
-- **Weighted inbound:** 202★ across 63 edges — 13×4★ · 50×3★
-- **Used in:** kol-client-ac, kol-client-acyr-website, kol-client-kolkrabbi, kol-labs-monorepo, kol-labs-single, kol-lightroom, kol-website
+- **Category:** molecules
+- **Real-world usages found:** 10 across 8 files in 5 apps
+- **Weighted inbound:** 24★ across 8 edges — 8×3★
+- **Used in:** kol-atlas, kol-branding, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -12,19 +12,14 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 5 | `kol-apps/kol-labs-single/src/pages/radar/refract/LensShell.jsx` |
-| 4 | 5 | `kol-apps/kol-labs-single/src/pages/scanlines/ScanlineEditor.jsx` |
-| 4 | 4 | `kol-apps/kol-labs-single/src/pages/interfaces/InterfacesPage.jsx` |
-| 4 | 3 | `kol-apps/kol-client-ac/src/editor/color/StrokePanel.jsx` |
-| 4 | 3 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/color/StrokePanel.jsx` |
-| 4 | 3 | `kol-apps/kol-client-kolkrabbi/src/editor/color/StrokePanel.jsx` |
-| 4 | 3 | `kol-apps/kol-labs-monorepo/apps/generator/src/editor/color/StrokePanel.jsx` |
-| 4 | 3 | `kol-apps/kol-labs-single/src/pages/kinetic/KineticPage.jsx` |
-| 4 | 3 | `kol-apps/kol-labs-single/src/pages/math/surfaces/SurfacesEditor.jsx` |
-| 4 | 3 | `kol-apps/kol-labs-single/src/pages/math/waveforms/WaveformsEditor.jsx` |
-| 4 | 3 | `kol-apps/kol-labs-single/src/pages/optic/halftone/HalftonePage.jsx` |
-| 4 | 3 | `kol-apps/kol-labs-single/src/pages/para-type/ParaTypePage.jsx` |
-| … | | _51 more_ |
+| 3 | 2 | `kol-atlas/apps/workspace/src/components/lockup/LiveLockup.jsx` |
+| 3 | 2 | `kol-monitor/src/pages/dev/TabStyles.jsx` |
+| 3 | 1 | `kol-atlas/apps/workspace/src/App.jsx` |
+| 3 | 1 | `kol-branding/apps/workspace/src/App.jsx` |
+| 3 | 1 | `kol-mirror/src/components/mirror/MobileStudio.jsx` |
+| 3 | 1 | `kol-website/apps/record/src/components/DashboardMetrics.jsx` |
+| 3 | 1 | `kol-website/apps/record/src/components/LibraryFront.jsx` |
+| 3 | 1 | `kol-website/apps/record/src/pages/Library.jsx` |
 
 ## Import
 
@@ -34,41 +29,38 @@ import { SegmentedToggle } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-ac/src/components/molecules/SegmentedToggle.jsx`:
+From `kol-mirror/src/components/mirror/MobileStudio.jsx`:
 
 ```jsx
 <SegmentedToggle
- *     value={current}
- *     onChange={setCurrent}
- *     options={[{ value, label }]}
- *   />
+                value={hall.id}
+                onChange={(id) => state.selectHall(id)}
+                options={HALLS.map((h) => ({ value: h.id, label: h.label }))}
+                size="sm"
+                className="w-full"
+              />
 ```
 
-From `kol-apps/kol-labs-single/src/components/framework/MediaPicker.jsx`:
+From `kol-atlas/apps/workspace/src/App.jsx`:
 
 ```jsx
-<SegmentedToggle
-            className="w-56 shrink-0"
-            value={source}
-            onChange={setSource}
-            options={[{ value: 'library', label: 'Library' }, { value: 'gallery', label: 'Gallery' }]}
-          />
+<SegmentedToggle className="mt-4" size="sm" ariaLabel="Language" value={shown.lang} onChange={setLang} options={langs.map((t) => ({ value: t.lang, label: t.label }))} />
 ```
 
-From `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/color/ColourPanel.jsx`:
+From `kol-monitor/src/pages/dev/TabStyles.jsx`:
 
 ```jsx
-<SegmentedToggle value={model} onChange={setModel} options={MODEL_OPTIONS} />
+<SegmentedToggle options={OPTIONS} value={v} onChange={setV} size="sm" ariaLabel="Sheet" />
 ```
 
-From `kol-apps/kol-client-kolkrabbi/src/editor/color/StrokePanel.jsx`:
+From `kol-website/apps/record/src/components/DashboardMetrics.jsx`:
 
 ```jsx
-<SegmentedToggle size="sm" value={style} onChange={onStyle} options={STYLE_OPTIONS} />
+<SegmentedToggle value={range} onChange={setRange} options={RANGES.map((r) => ({ value: r, label: `${r}d` }))} />
 ```
 
-From `kol-apps/kol-labs-monorepo/apps/generator/src/editor/color/StrokePanel.jsx`:
+From `kol-atlas/apps/workspace/src/components/lockup/LiveLockup.jsx`:
 
 ```jsx
-<SegmentedToggle value={cap}   onChange={(v) => setProp('strokeLinecap',  v)} options={CAP_OPTIONS}   />
+<SegmentedToggle size="sm" value={s.variant} onChange={(v) => set({ variant: v })} options={VARIANTS} />
 ```

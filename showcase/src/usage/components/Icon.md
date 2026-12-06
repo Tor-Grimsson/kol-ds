@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-icons`
 - **Category:** flat
-- **Real-world usages found:** 1072 across 468 files in 21 apps
-- **Weighted inbound:** 1574★ across 468 edges — 61×5★ · 48×4★ · 359×3★
-- **Used in:** kol-client, kol-client-ac, kol-client-acyr-website, kol-client-aftra, kol-client-canalix, kol-client-kolkrabbi, kol-divs, kol-docs, kol-docs-md, kol-docs-noter, kol-draw-3d, kol-editor, kol-editor-radar, kol-labs-monorepo, kol-labs-single, kol-lightroom, kol-modulator, kol-radial, kol-svg-distress, kol-video-editor, kol-website
+- **Real-world usages found:** 269 across 127 files in 9 apps
+- **Weighted inbound:** 417★ across 127 edges — 3×5★ · 30×4★ · 94×3★
+- **Used in:** kol-atlas, kol-branding, kol-chess, kol-foundry, kol-fxr, kol-hq, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -12,19 +12,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 5 | 8 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/atoms/ThemeToggleButton.jsx` |
-| 5 | 8 | `kol-apps/kol-client-kolkrabbi/_tmp/icons/app.jsx` |
-| 5 | 8 | `kol-apps/kol-editor/src/components/atoms/ThemeToggleButton.jsx` |
-| 5 | 8 | `kol-apps/kol-labs-monorepo/apps/editor/src/components/atoms/ThemeToggleButton.jsx` |
-| 5 | 8 | `kol-apps/kol-radial/src/components/atoms/ThemeToggleButton.jsx` |
-| 5 | 8 | `kol-apps/kol-svg-distress/a-ref/kolkrabbi-radial/src/components/atoms/ThemeToggleButton.jsx` |
-| 5 | 8 | `kol-apps/kol-svg-distress/src/components/atoms/ThemeToggleButton.jsx` |
-| 5 | 8 | `kol-website/_tmp/packages-elder-flush/ui/src/atoms/ThemeToggleButton.jsx` |
-| 5 | 6 | `kol-apps/kol-labs-single/src/pages/library/LibraryPage.jsx` |
-| 5 | 5 | `kol-apps/kol-editor/docs/editor-port/from-kol-ac/color-review-refs/compose/ComposeTopbar.jsx` |
-| 5 | 5 | `kol-apps/kol-editor/src/components/molecules/ToolButton.jsx` |
-| 5 | 5 | `kol-apps/kol-labs-monorepo/apps/editor/src/components/molecules/ToolButton.jsx` |
-| … | | _456 more_ |
+| 5 | 4 | `kol-atlas/apps/workspace/src/components/brandguide/ac/DeckShell.jsx` |
+| 5 | 3 | `kol-atlas/apps/website/src/site/dashboard/shell/LeftRail.jsx` |
+| 5 | 3 | `kol-atlas/apps/website/src/site/docs/shell/LeftRail.jsx` |
+| 4 | 10 | `kol-website/apps/record/src/folio/FolioWrite.jsx` |
+| 4 | 8 | `kol-monitor/src/pages/dev/ModuleDesignPage.jsx` |
+| 4 | 7 | `kol-atlas/apps/website/src/site/pages/Docs.jsx` |
+| 4 | 7 | `kol-website/apps/record/src/folio/EditorChrome.jsx` |
+| 4 | 6 | `kol-fxr/src/editor/shell/windows/WindowMediaPicker.jsx` |
+| 4 | 5 | `kol-atlas/apps/website/src/site/dashboard/shell/TopRail.jsx` |
+| 4 | 5 | `kol-atlas/apps/website/src/site/docs/blocks/Blocks.jsx` |
+| 4 | 5 | `kol-fxr/src/editor/pages/Home.jsx` |
+| 4 | 5 | `kol-fxr/src/editor/randomiser/RailRandomiser.jsx` |
+| … | | _115 more_ |
 
 ## Import
 
@@ -34,57 +34,45 @@ import { Icon } from '@kolkrabbi/kol-icons'
 
 ## Real usage
 
-From `kol-apps/kol-client/src/components/atoms/Button.jsx`:
+From `kol-branding/packages/kol-styleguide/src/CardLogo.jsx`:
 
 ```jsx
-<Icon
-          name={iconName}
-          size={iconSize}
-          className="kol-icon-default"
-          style={{ position: 'absolute' }}
-        />
+<Icon>/svg nodes.
+ *
+ *   import { CardLogo } from '@kolkrabbi/kol-styleguide'
+ *   import { Asset } from '@kolkrabbi/kol-brand/svg'
+ *   <CardLogo
+ *     caption="Logomark"
+ *     aspect="1 / 1"
+ *     logo={<Asset name="kol-logomark" />
 ```
 
-From `kol-apps/kol-client-ac/src/components/atoms/Button.jsx`:
+From `kol-fxr/src/monitor/modules/math/QuadVCAModule.jsx`:
 
 ```jsx
-<Icon
-          name={iconHoverName}
-          size={iconSize}
-          className="kol-icon-hover"
-          style={{ position: 'absolute' }}
-        />
+<Icon name="caret-down" size={8} style={{
+                color: 'var(--kol-fg-24)',
+                position: 'absolute', bottom: -10, left: '50%', transform: 'translateX(-50%)',
+              }} />
 ```
 
-From `kol-apps/kol-client-acyr-website/apps/website/src/components/atoms/Button.jsx`:
+From `kol-monitor/src/modules/math/QuadVCAModule.jsx`:
 
 ```jsx
-<Icon
-          name={iconName}
-          size={iconSize}
-          className="ac-icon-default"
-          style={{ position: 'absolute' }}
-        />
+<Icon name="caret-right" size={8} style={{
+                  color: 'var(--kol-fg-24)',
+                  position: 'absolute', right: -14, top: '50%', transform: 'translateY(-50%)',
+                }} />
 ```
 
-From `kol-apps/kol-client-canalix/src/components/ui/SectionLabel.jsx`:
+From `kol-atlas/apps/website/src/site/components/FeatureList.jsx`:
 
 ```jsx
-<Icon
-          name="arrow-downright"
-          size={config.iconSize}
-          className="icon-default"
-          style={{ position: 'absolute' }}
-        />
+<Icon name={it.icon} size={22} className="mt-0.5 text-ink-body transition-colors group-hover:text-accent-default group-focus-visible:text-accent-default" />
 ```
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/atoms/Button.jsx`:
+From `kol-foundry/tools/kol-typelab/_ref/prototypo/app/scripts/components/account/account-manage-sub-users.components.jsx`:
 
 ```jsx
-<Icon
-          name={iconName}
-          size={resolvedIconSize}
-          className="icon-default"
-          style={{ position: 'absolute' }}
-        />
+<Icon className="manage-sub-users-icon" name="sub-account-pending" />
 ```

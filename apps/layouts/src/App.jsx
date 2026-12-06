@@ -1,14 +1,23 @@
-import { Component as ReactComponent, useEffect, useState } from 'react'
+import { Component as ReactComponent, Suspense, lazy, useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { SiteLayout, WebsiteLayout, useWorkView } from '@kolkrabbi/kol-framework'
 import { WorkViewToggle } from '@kolkrabbi/kol-content'
 import { VariantsControl, useScrollSpy } from '@kolkrabbi/kol-component'
 import { AppShell } from '@kolkrabbi/kol-shell'
 import { ShellLayout } from '@kolkrabbi/kol-workshop'
-import { VOYAGER } from 'voyager-fixture'
-import { FRAMES, PAGE_INFO } from '../../../showcase/src/nav/placements.js'
+import { VOYAGER } from 'layouts-fixture'
+import { PAGE_INFO } from '../../../showcase/src/nav/placements.js'
 import { loadPage, peekPage } from './pages.jsx'
-import { frameOf, first, groupOf, siteTree, appItems, shellRoutes } from './nav.js'
+import { FRAMES, frameOf, first, groupOf, siteTree, appItems, shellRoutes } from './nav.js'
+
+/* THE APPS FOLDED IN (2026-12-05, plan-2026-12-05-brand-side-leaves-foundry-retires W3.1 and 3.2): each runs whole, its
+   own frame and its own routes under its prefix, loaded when first opened */
+const SiteHub = lazy(() => import('./site/App.jsx'))
+const StudioHub = lazy(() => import('./studio/App.jsx'))
+const MediaHub = lazy(() => import('./media/App.jsx'))
+const NoteHub = lazy(() => import('./notes/App.jsx'))
+const Rails = lazy(() => import('./rails/App.jsx'))
+const folded = (C) => <Suspense fallback={<div className="min-h-dvh" />}><C /></Suspense>
 
 /* THE LAYOUTS APP (LayoutsAndWebsiteLayout, kol-website 2026-10-28 — *"No one can see what fits where"*). The four frames
  * the system has, and in each one every page that fits it — the real package component on VOYAGER's fixture, inside the
@@ -20,7 +29,8 @@ import { frameOf, first, groupOf, siteTree, appItems, shellRoutes } from './nav.
  * layout's pages, and what the page is — always there, in every layout. Each layout's own nav lists the pages too, the way
  * its apps arrange them (nav.js). Switching layouts keeps the page where the next one holds it.
  *
- * Routing:  /<frame>/<Page>[#section]   e.g. /site/Brand#color · /app/HubHome · /shell/DocumentationReader */
+ * Routing: /<frame>/<Page>[#section], for example /site/PageHero, /app/HubHome or /shell/DocumentationReader; the folded
+ * apps at /site/hub/..., /app/studio/..., /app/media/..., /app/notes/... and /rails/... */
 
 /* where a frame's own chrome holds the top-right corner (the Hub's actions, the shell header's icons, the website's menu
    button), the control starts just below it; it can be dragged anywhere and remembers where */
@@ -130,7 +140,7 @@ function Page() {
 function Site({ f }) {
   const { pathname } = useLocation()
   const tree = siteTree(f)
-  /* the Brand page's chapters are rail rows lit by scroll, as brand's /brand#about (site-hub's spy) */
+  /* a page's sections in the tree are rail rows lit by scroll (site-hub's spy) */
   const leaves = (rows) => rows.flatMap((r) => (r.children ? leaves(r.children) : [r]))
   const sectionIds = leaves(tree.flatMap((c) => c.pages ?? [])).map((p) => p.to.split('#')).filter(([path, h]) => path === pathname && h).map(([, h]) => h)
   const activeId = useScrollSpy(sectionIds)
@@ -206,6 +216,11 @@ export default function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <Routes>
+        <Route path="/site/hub/*" element={folded(SiteHub)} />
+        <Route path="/app/studio/*" element={folded(StudioHub)} />
+        <Route path="/app/media/*" element={folded(MediaHub)} />
+        <Route path="/app/notes/*" element={folded(NoteHub)} />
+        <Route path="/rails/*" element={folded(Rails)} />
         <Route path="/:frame" element={<Root />}>
           <Route path=":page" element={<Page />} />
           <Route index element={<Page />} />

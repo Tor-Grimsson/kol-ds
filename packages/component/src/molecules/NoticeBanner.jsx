@@ -3,7 +3,7 @@ import Button from '../atoms/Button.jsx'
 /* taxonomy-ok: molecule — nests Button (atom). */
 
 /**
- * NoticeBanner — Something needs attention, and the one thing that fixes it. `Calendar needs attention · Reconnect`
+ * NoticeBanner — A strip naming a problem and its fix. Something needs attention, and the one thing that fixes it. `Calendar needs attention · Reconnect`
  * (float-everything W6 row 93, 2026-11-04 — style-float--kol-ds-ui 46:3097). A full-width float strip on the sheet radius
  * (`--kol-app-menu-r`), `kol-float-solid`'s ground without its shadow (it sits in the page, not over it), 16 in: the
  * title in `kol-app-hint` on the emphasis ink over the detail in `kol-app-label` on fg-64, the action at the right

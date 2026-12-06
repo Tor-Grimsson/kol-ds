@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-workshop`
 - **Category:** shell
-- **Real-world usages found:** 8 across 5 files in 2 apps
-- **Weighted inbound:** 15★ across 5 edges — 5×3★
-- **Used in:** kol-client-kolkrabbi, kol-website
+- **Real-world usages found:** 3 across 2 files in 2 apps
+- **Weighted inbound:** 6★ across 2 edges — 2×3★
+- **Used in:** kol-hq, kol-website
 
 ## Who depends on this
 
@@ -12,11 +12,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 2 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/layout/ShellLayout.jsx` |
-| 3 | 2 | `kol-website/_tmp/2026-08-08-workshop-system-elder/workshop-system/shell/ShellLayout.jsx` |
-| 3 | 2 | `kol-website/apps/web/src/components/workshop/WorkshopChrome.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/WorkshopSidebar.jsx` |
-| 3 | 1 | `kol-website/_tmp/2026-08-08-workshop-system-elder/workshop-system/compositions/WorkshopSidebar.jsx` |
+| 3 | 2 | `kol-hq/apps/site/src/App.jsx` |
+| 3 | 1 | `kol-website/apps/web/src/components/workshop/WorkshopChrome.jsx` |
 
 ## Import
 
@@ -26,39 +23,11 @@ import { ShellSidebar } from '@kolkrabbi/kol-workshop'
 
 ## Real usage
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/WorkshopSidebar.jsx`:
-
-```jsx
-<ShellSidebar
-        routes={workshopRoutes}
-        basePath="/workshop"
-        onNavigate={onNavigate}
-        label="Workshop"
-        labelTo="/workshop"
-        collapsed={workshopCollapsed}
-        onToggle={() => setWorkshopCollapsed(p => !p)}
-      />
-```
-
-From `kol-website/_tmp/2026-08-08-workshop-system-elder/workshop-system/compositions/WorkshopSidebar.jsx`:
-
-```jsx
-<ShellSidebar
-        routes={workshopRoutes}
-        basePath={basePath}
-        onNavigate={onNavigate}
-        label="Workshop"
-        labelTo={basePath}
-        collapsed={workshopCollapsed}
-        onToggle={() => setWorkshopCollapsed(p => !p)}
-      />
-```
-
 From `kol-website/apps/web/src/components/workshop/WorkshopChrome.jsx`:
 
 ```jsx
 <ShellSidebar
-        routes={surfaceRoutes}
+        routes={WORKSHOP_ROUTES}
         basePath="/workshop"
         label="Workshop"
         labelTo="/workshop"
@@ -66,20 +35,14 @@ From `kol-website/apps/web/src/components/workshop/WorkshopChrome.jsx`:
       />
 ```
 
-From `kol-website/apps/web/src/components/workshop/WorkshopChrome.jsx`:
+From `kol-hq/apps/site/src/App.jsx`:
 
 ```jsx
-<ShellSidebar
-          key={category}
-          routes={groups}
-          basePath="/"
-          label={labelFromSlug(category)}
-          onNavigate={onNavigate}
-        />
+<ShellSidebar routes={SPACES} basePath="/" label="Repos" onNavigate={onNavigate} />
 ```
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/layout/ShellLayout.jsx`:
+From `kol-hq/apps/site/src/App.jsx`:
 
 ```jsx
-<ShellSidebar routes={routes} basePath={basePath} />
+<ShellSidebar key={c || 'root'} routes={tree.filter((g) => g.category === c)} basePath="/" label={c || 'Overview'} onNavigate={onNavigate} />
 ```

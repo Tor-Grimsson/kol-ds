@@ -40,8 +40,12 @@ function exportsOf(file) {
       const name = part.trim().split(/\s+as\s+/).pop()?.trim()
       if (name) names.add(name)
       if (/^default\s+as\s+/.test(part.trim()) && name) defaults.push(name)
+      /* a NAMED export under a second name (`PanelShell, PanelShell as KolboxShell`, 2026-12-06) is the same one view:
+       * the old name is reached when the name it stands for is */
+      const [from, to] = part.trim().split(/\s+as\s+/).map((x) => x.trim())
+      if (to && from !== 'default' && from !== to) ALIASES.set(to, [...(ALIASES.get(to) ?? []), from])
     }
-    if (defaults.length > 1) for (const d of defaults) ALIASES.set(d, defaults)
+    if (defaults.length > 1) for (const d of defaults) ALIASES.set(d, [...(ALIASES.get(d) ?? []), ...defaults])
   }
   for (const m of src.matchAll(/export\s+(?:default\s+)?(?:function|const|class)\s+([A-Za-z0-9_]+)/g)) names.add(m[1])
   return [...names].filter((n) => VIEW.test(n))

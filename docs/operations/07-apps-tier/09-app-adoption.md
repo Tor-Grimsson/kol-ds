@@ -3,7 +3,7 @@ title: App adoption
 type: playbook
 status: active
 created: 2026-10-24
-updated: 2026-10-24
+updated: 2026-12-06
 audience: internal
 description: Taking the app frame in a sibling repo
 tags:
@@ -41,7 +41,7 @@ How a tool with a hand-rolled rail takes the app frame as the DS ships it after 
 
 ## 1. Bump
 
-```
+```text
 /bump
 ```
 

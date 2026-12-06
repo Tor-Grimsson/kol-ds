@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { IconIdentity } from '@kolkrabbi/kol-identity'
 import { MenuFilter } from '@kolkrabbi/kol-component'
 import { CONTROL_TONES, ALIGNS, toneWrap } from '../lib/controls.js'
 
@@ -11,7 +12,7 @@ const GROUPS = [
   { divider: true },
   { key: 'page', label: 'Page', icon: 'file', more: true, fields: [{ key: 'path', label: 'Page' }] },
   { key: 'location', label: 'Location', icon: 'pushpin', more: true, fields: [{ key: 'country', label: 'Country' }, { key: 'city', label: 'City' }] },
-  { key: 'screen', label: 'Screen size', icon: 'monitor', fields: [], disabled: 'Not available' },
+  { key: 'screen', label: 'Screen size', icon: <IconIdentity name="monitor" size={16} />, fields: [], disabled: 'Not available' },
   { key: 'goal', label: 'Goal', icon: 'check', fields: [{ key: 'event', label: 'Goal' }] },
 ]
 

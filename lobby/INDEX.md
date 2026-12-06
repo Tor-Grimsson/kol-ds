@@ -31,13 +31,15 @@ lobby standard). Spec: `~/.dotfiles/docs/operations/systems/lobby/`.
 **Bar for 🟢 closed in this repo:** a shipped version / changeset cited in the
 resolution. `read` and `addressed` are never `closed`.
 
-## Queue — 149 entries
+## Queue — 148 entries
 The queue holds LIVE TASKS ONLY (user ruling 2026-07-30). Exception below:
 `ListGridCards` sits here as an **open collection** by the user's call — it
 accrues entries and never closes.
 
 | | Entry | About | Staged | State |
 |---|---|---|---|---|
+| 🟠 | [FigmaLibraryGapsFxrScreens](inbox/FigmaLibraryGapsFxrScreens.md) | **kol-fxr** — 37 gaps in the Figma library against the code, read from seven fxr screens: 3 missing sets, 5 stale `figma/` urls, missing look props, kolbox sizes, 8 icons; one pass with FigmaAvatarTagButtonCatchUp, one publish | 2026-12-06 | 🟠 `addressed` 2026-12-06: built in the library, 🟢 on his publish |
+| 🟠 | [FigmaAvatarTagButtonCatchUp](inbox/FigmaAvatarTagButtonCatchUp.md) | **kol-fxr** — three Figma masters catch up with their code: Avatar takes an icon in its middle, Tag gets `tertiary`, Button lg narrow's text binds to `label`; then one publish | 2026-12-06 | 🟠 `addressed` 2026-12-06: built in the library, 🟢 on his publish |
 | 🟢 | [CommandOverlayKolboxSizes](done/CommandOverlayKolboxSizes.md) | **kol-fxr** — `CommandOverlay` under kolbox at Figma's quick actions sizes (field 32, rows 32, type 13/22); today lg, 1.3 times that (plan 90 3.5) | 2026-12-03 | `filed` |
 | 🟢 | [TabsDocumentCloseLabelAndMiddlePress](done/TabsDocumentCloseLabelAndMiddlePress.md) | **kol-fxr** — `TabsDocument`: the close's name as a prop, middle-press close, tabs that shrink to fit (plan 90 gap 11, the return did not fit) | 2026-12-03 | `filed` |
 | 🟢 | [SwatchStackLabelsAndSquareChips](done/SwatchStackLabelsAndSquareChips.md) | **kol-fxr** — `SwatchStack`: its four names as props; kolbox's 20 square chips, the stroke a 4 px ring, a checker for none (plan 90 gap 14, the return did not fit) | 2026-12-03 | `filed` |
@@ -266,6 +268,11 @@ accrues entries and never closes.
 
 | | Entry | About | Staged | Closed | State |
 |---|---|---|---|---|---|
+| 🟢 | [TooltipRailHeadOpensUnder](done/TooltipRailHeadOpensUnder.md) | **kol-fxr** — Tooltip's rail rule skips `[data-rail-head]`: a tip in a rail's head opens under its trigger, not over the neighbouring button; RailHeader and LabeledControlSection's head carry the attribute | 2026-12-06 | 🟢 `closed` 2026-12-06, kol-component 0.413.0 |
+| 🟢 | [FigmaKolboxFilesFoldIn](done/FigmaKolboxFilesFoldIn.md) | **kol-fxr** — the 36 `figma/*Kolbox*.figma.js` files fold into their components; kolbox is a kol-color mode, so 24 carry it as a comment, ButtonGroup and Menu map their live `icons` and `kolbox`; 3 new files on live sets; 5 components with no set | 2026-12-06 | 2026-12-06 | `closed` — `figma/` only, no version; the 36 in `_local/retired/153-figma-kolbox-files/` |
+| 🟢 | [IconsAutoLayoutFiveMore](done/IconsAutoLayoutFiveMore.md) | **kol-fxr** — five auto layout icons (Resize to fit, the gap's, the two padding fields', Individual padding) fxr draws with the nearest name; each described and placed in his picture 15 | 2026-12-05 | 2026-12-05 | `closed` — **kol-icons 0.80.0** live; receipt to kol-fxr |
+| 🟢 | [PaletteGlyphsLabelColours](done/PaletteGlyphsLabelColours.md) | **kol-fxr** — three palette keys (`--kol-palette-brown`, `-magenta`, `-light-gray`) with Glyphs' own label colours, read from Glyphs 4's framework in light and dark (the same in both); follows `SelectionHeadSplitAndFigmaGaps` row 10 | 2026-12-05 | 2026-12-05 | `closed` — **kol-theme 0.255.0** live; receipt to kol-fxr |
+| 🟢 | [SelectionHeadSplitAndFigmaGaps](done/SelectionHeadSplitAndFigmaGaps.md) | **kol-fxr** — ten gaps from fxr's plan 95, each measured: `ButtonSplit` icon shape (tooltip placement, a 24 rung), icons (Edit object, auto layout's four flows, `collapse-layers` width), `MenuTrigger`'s chevron size, `Input` with a mode menu and a tag, `OriginPicker` with alignment marks, the ring on Tab only, three label colour keys | 2026-12-05 | 2026-12-05 | `closed` — **kol-theme 0.254.0, kol-component 0.407.0, kol-icons 0.79.0 and kol-framework 0.76.0** live; row 10 answered no; receipt to kol-fxr |
 | 🟢 | [KolboxDefaultsFxrStillSets](done/KolboxDefaultsFxrStillSets.md) | **kol-fxr** — kolbox: seven defaults fxr still sets on KOL controls (the Input's label font, the account chip's cut colour, a pill's gap after a tile, the menu trigger's chevron spacing and open border, the Menu's label gap and group line), each measured with and without fxr's override | 2026-12-05 | 2026-12-05 | `closed` — **kol-theme 0.253.0 and kol-component 0.406.0** live; adopted in kol-fxr, receipt returned |
 | 🟢 | [ButtonKolboxTriggerPillFocus](done/ButtonKolboxTriggerPillFocus.md) | **kol-fxr** — kolbox `Button`: the menu trigger as Figma (hover fill, label 500, corners 4, chevron holds its place), a pill shape, joined corners 5, and no focus ring | 2026-12-04 | 2026-12-05 | `closed` — **kol-theme 0.252.0 and kol-component 0.405.0** live; item 2 ruled no; receipt to kol-fxr |
 | 🟢 | [MenuKolboxAsFigma](done/MenuKolboxAsFigma.md) | **kol-fxr** — kolbox `Menu`: panel and row corners, group spacing and label, 24 icon column, a 40 row, the dim row and position of an open submenu, measured against Figma | 2026-12-04 | 2026-12-05 | `closed` — **kol-theme 0.252.0 and kol-component 0.405.0** live; receipt to kol-fxr |
@@ -593,6 +600,13 @@ outstanding. Returned receipts with `Remainder here: none` graduate to
 
 | | Receipt | Destination | Last known | Remainder here |
 |---|---|---|---|---|
+| 🟢 | [FoundryCssComesHome-website](outbox/FoundryCssComesHome-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 closed 2026-12-05 — the foundry CSS is apps/web's; kol-theme 0.257.0 drops its copy | **none** |
+| 🔵 | [StyleguideCssInItsPackage-website](outbox/StyleguideCssInItsPackage-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🔵 filed 2026-12-05 | **none** |
+| 🟢 | [StyleguideCssInItsPackage-atlas](outbox/StyleguideCssInItsPackage-atlas.md) | **kol-atlas** — `~/dev/projects/kol-atlas/lobby/INDEX.md` | 🟢 closed 2026-12-05: apps/brand on kol-theme 0.257.0 and kol-styleguide 0.33.0 (plus kol-component 0.409.0, kol-icons 0.80.0, kol-print 0.1.2) | **none** |
+| 🔵 | [IdentityMarksMoveToKolIdentity-website](outbox/IdentityMarksMoveToKolIdentity-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🔵 filed 2026-12-05 | **none** |
+| 🔵 | [IdentityMarksMoveToKolIdentity-fxr](outbox/IdentityMarksMoveToKolIdentity-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-05 | **none** |
+| 🔵 | [IdentityMarksMoveToKolIdentity-monitor](outbox/IdentityMarksMoveToKolIdentity-monitor.md) | **kol-monitor** — `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🔵 filed 2026-12-05 | **none** |
+| 🔵 | [IdentityMarksMoveToKolIdentity-mirror](outbox/IdentityMarksMoveToKolIdentity-mirror.md) | **kol-mirror** — `~/dev/projects/kol-mirror/lobby/INDEX.md` | 🔵 filed 2026-12-05 | **none** |
 | 🔵 | [RowWeightRenameListRow](outbox/RowWeightRenameListRow.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-05 | **none** |
 | 🔵 | [WriterFormatIcons](outbox/WriterFormatIcons.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-11-28 | **none** |
 | 🔵 | [MarkdownPageSiteVariant](outbox/MarkdownPageSiteVariant.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🔵 filed 2026-11-08 | **none** |
@@ -625,6 +639,22 @@ outstanding. Returned receipts with `Remainder here: none` graduate to
 
 | Date | Event |
 |---|---|
+| 2026-12-06 | 🟢 **`TooltipRailHeadOpensUnder` closed**, receipt returned to kol-fxr: kol-component 0.413.0 published; 📌 fxr bumps, marks its rail tops, drops seven `placement="bottom"` patches |
+| 2026-12-06 | 🟠 **`TooltipRailHeadOpensUnder` addressed** — tips in a rail head open under; kol-component 0.413.0 waits on his publish |
+| 2026-12-06 | 🔵 **`TooltipRailHeadOpensUnder` filed from kol-fxr** — tips in a rail's head open under |
+| 2026-12-06 | 🟢 **`FigmaKolboxFilesFoldIn` closed**, receipt returned to kol-fxr: 0 kolbox files in `figma/`; its url half noted in FigmaLibraryGapsFxrScreens (224 of 271 rows live, 16 repointed, 28 files with no code retired, 47 with no set yet) |
+| 2026-12-06 | 🟠 **`FigmaAvatarTagButtonCatchUp` and `FigmaLibraryGapsFxrScreens` addressed** — built in the library in one pass; 🟢 when he publishes it |
+| 2026-12-06 | 🔵 **`FigmaLibraryGapsFxrScreens` filed from kol-fxr** — 37 library gaps from seven screens |
+| 2026-12-06 | 🔵 **`FigmaKolboxFilesFoldIn` filed from kol-fxr** — 36 retired-name code-to-Figma files |
+| 2026-12-06 | 🔵 **`FigmaAvatarTagButtonCatchUp` filed from kol-fxr** — Avatar icon swap, Tag tertiary, Button lg narrow label, in the Figma library |
+| 2026-12-05 | 🟢 **`FoundryCssComesHome` returned by kol-website**: its foundry CSS is `apps/web/src/components/foundry/kol-foundry.css`; kol-theme 0.257.0 drops `kol-components-foundry.css`, remainder here none |
+| 2026-12-05 | 🔵 **`FoundryCssComesHome` filed to kol-website, `StyleguideCssInItsPackage` to kol-website and kol-atlas**: kol-theme 0.256.0 drops the styleguide CSS (kol-styleguide 0.33.0 ships it), the foundry CSS goes home to apps/web and leaves kol-theme once that closes |
+| 2026-12-05 | 🟢 **2 closed**, receipts returned to kol-fxr: PaletteGlyphsLabelColours (kol-theme 0.255.0, three palette keys, not measured in a browser), IconsAutoLayoutFiveMore (kol-icons 0.80.0, five icons from picture 15) |
+| 2026-12-05 | 🔵 **`IdentityMarksMoveToKolIdentity` filed to kol-website, kol-fxr, kol-monitor and kol-mirror**: the identity marks move to `@kolkrabbi/kol-identity` 0.1.0, each repo's own lines to switch before 2027-01-04 (plan-2026-12-05-brand-side-leaves-foundry-retires W5); kol-atlas has no identity read, nothing filed |
+| 2026-12-05 | 🔵 **`IconsAutoLayoutFiveMore` filed from kol-fxr** — five auto layout icons from picture 15 |
+| 2026-12-05 | 🔵 **`PaletteGlyphsLabelColours` filed from kol-fxr** — the three label colours measured from Glyphs 4's own framework, light and dark |
+| 2026-12-05 | 🟢 **`SelectionHeadSplitAndFigmaGaps` closed** → **kol-theme 0.254.0, kol-component 0.407.0, kol-icons 0.79.0 and kol-framework 0.76.0**; fxr measured rows 1 to 9 right; row 10 answered no until Glyphs is measured (fxr files it anew); remainder none |
+| 2026-12-05 | 🔵 **`SelectionHeadSplitAndFigmaGaps` filed from kol-fxr** — ten measured gaps from plan 95 (the selection head's split, icons, the trigger chevron, auto layout's fields, the focus ring, label colours) |
 | 2026-12-05 | ⚫ **`LibraryWebsitePagesOffLive` retired** on his word ("close it its already been pulled back"); withdrawn by kol-website, nothing built; receipt returned, remainder none |
 | 2026-12-05 | 🟢 **`KolboxDefaultsFxrStillSets` closed** → **kol-theme 0.253.0 and kol-component 0.406.0**; fxr measured the seven rows equal with its five patches deleted; remainder none |
 | 2026-12-05 | 🔵 **`KolboxDefaultsFxrStillSets` filed from kol-fxr** — the seven kolbox defaults fxr still overrides after adopting the nine plan 94 tickets; on his word |

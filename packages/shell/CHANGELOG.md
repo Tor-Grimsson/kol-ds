@@ -1,5 +1,20 @@
 # @kolkrabbi/kol-shell
 
+## 0.143.0 — 2026-12-06
+
+**BREAKING: three aliases dropped, and a re-export** (the retirement ledger, R3: past 30 days, nobody in the estate imports them).
+
+- `PhoneNav`: use `AppFloatNav`, same props; `variant="nav"` is `variant="mobile"`.
+- `PHONE_NAV_VARIANTS`: use `APP_FLOAT_NAV_VARIANTS`; `nav` is `mobile`.
+- `TransportPill`: use `AppFloatNav variant="transport"`, same props.
+- `Logomark` (kol-component's, re-exported here): use `VectorLoader`, which kol-shell still re-exports. kol-component 0.412.0 dropped the name.
+
+## 0.142.0 — 2026-12-05
+
+Needs kol-component ≥ 0.409.0 (peer floor raised: TabsRow's and MenuFloatRows' `iconComponent`).
+
+- **`iconComponent` on `AppFloatNav`, `RailFlyout` and `RailTrigger`** (AppHub's seam and contract: an `ElementType` given `{ name, size, className }`, default kol-icons `IconLoader`): AppFloatNav's items, actions and sheet rows in every variant (the pill, the dock, `transport`, `phone`), RailFlyout's section glyph and rows, RailTrigger's card rows. AppHub had it and its phone nav did not; now `AppShell` hands its `iconComponent` to the phone nav and the rail trigger too. Not passed, nothing changes.
+
 ## 0.141.0 — 2026-12-05
 
 Needs kol-theme ≥ 0.252.0 (peer floor raised: the `--kol-app-*` tokens live there).

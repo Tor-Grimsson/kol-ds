@@ -2,7 +2,7 @@ import Input from '../atoms/Input.jsx'
 import Button from '../atoms/Button.jsx'
 
 /**
- * FindBar — find and replace over a document, one bar across its top (Folio's FindBar, 2026-11-22). It holds no
+ * FindBar — A find and replace bar over a document. find and replace over a document, one bar across its top (Folio's FindBar, 2026-11-22). It holds no
  * document state: the host keeps the query, the replacement, the count and match case, and does the finding.
  *
  * The find field takes focus when the bar mounts. In either field Enter is the next match, Shift+Enter the previous;
@@ -29,7 +29,7 @@ import Button from '../atoms/Button.jsx'
  * @param {() => void} onClose
  * @param {string} [className] - Extra classes on the bar
  */
-export default function FindBar({ variant, query, // eslint-disable-line no-unused-vars
+export default function FindBar({ query,
    onQueryChange, replacement, onReplacementChange, count, onPrev, onNext, onReplace, onReplaceAll, matchCase, onMatchCase, onClose, className = '' }) {
   /* Enter steps only from a field, so a focused button still presses on Enter */
   const onKeyDown = (e) => {

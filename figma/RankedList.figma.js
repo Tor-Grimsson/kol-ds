@@ -1,10 +1,11 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=563-19254
+// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=563-19222
 // source=packages/dashboards/src/cards/RankedList.jsx
 // component=RankedList
 import figma from 'figma'
 
 const instance = figma.selectedInstance
-const variant = instance.getEnum('float', { "false": "default", "true": "float" })
+// float is a theme (a kol-color mode) since 2026-12-02, no longer a property
+const variant = "default"
 
 export default {
   example: variant === 'float'

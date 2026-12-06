@@ -4,7 +4,7 @@ const PAD = 6
 const fmt = (v) => (Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(2))
 
 /**
- * FunctionPlot — Plot y = f(u) over one loop. a read-only plot of a function over u ∈ 0–1 with a cursor at
+ * FunctionPlot — A plot of a function over one loop. Plot y = f(u) over one loop. a read-only plot of a function over u ∈ 0–1 with a cursor at
  * the current u: the curve faint ahead of the cursor, solid behind it, a dot on the current value.
  *
  * Lobby FunctionPlot (kol-fxr, 2026-10-31): fxr's `params/ModulationEditor.jsx` drew its `ExprPlot` on a

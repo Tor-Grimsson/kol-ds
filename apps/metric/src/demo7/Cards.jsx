@@ -3,6 +3,7 @@
  * Operating systems · Devices). Rows are Umami's; a row Umami can filter on filters the page when clicked. */
 import { useState } from 'react'
 import { IconLoader, KOL_ICON_SET_EXTERNAL_NAMES } from '@kolkrabbi/kol-icons'
+import { IconIdentity, KOL_IDENTITY_NAMES } from '@kolkrabbi/kol-identity'
 import { MenuMore } from '@kolkrabbi/kol-component'
 import { Card, RankedList, DetailsOverlay, WorldMap, REGION_NAMES as REGIONS } from '@kolkrabbi/kol-dashboards'
 import { umami, report, useAsync, filterParams, countryName, isDevHost, fmtNum, fmtDuration } from './data.js'
@@ -36,9 +37,11 @@ const SOURCES = [
 const FAVICONS = Object.fromEntries(Object.entries(import.meta.glob('./favicons/*.{png,svg}', { eager: true, query: '?url', import: 'default' }))
   .map(([p, url]) => [p.split('/').pop().replace(/\.(png|svg)$/, ''), url]))
 
-const Mark = ({ name, fallback = 'globe' }) => (
-  <span className="w-4 h-4 shrink-0 inline-flex items-center justify-center"><IconLoader name={name || fallback} size={16} className={name ? '' : 'text-fg-48'} /></span>
-)
+/* an app's mark (kolkrabbi.io's, the monitor fallback) is kol-identity's, every other glyph kol-icons' */
+const Mark = ({ name, fallback = 'globe' }) => {
+  const Glyph = KOL_IDENTITY_NAMES.includes(name || fallback) ? IconIdentity : IconLoader
+  return <span className="w-4 h-4 shrink-0 inline-flex items-center justify-center"><Glyph name={name || fallback} size={16} className={name ? '' : 'text-fg-48'} /></span>
+}
 const Brand = ({ name }) => <Mark name={name} />
 export const Favicon = ({ host }) => {
   const h = host || ''

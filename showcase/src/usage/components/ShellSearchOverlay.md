@@ -4,7 +4,7 @@
 - **Category:** organisms
 - **Real-world usages found:** 2 across 2 files in 2 apps
 - **Weighted inbound:** 6★ across 2 edges — 2×3★
-- **Used in:** kol-client-kolkrabbi, kol-website
+- **Used in:** kol-fxr, kol-mirror
 
 ## Who depends on this
 
@@ -12,8 +12,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/layout/ShellLayout.jsx` |
-| 3 | 1 | `kol-website/_tmp/2026-08-08-workshop-system-elder/workshop-system/shell/ShellLayout.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/morph/StepPicker.jsx` |
+| 3 | 1 | `kol-mirror/src/pages/MirrorPlayground.jsx` |
 
 ## Import
 
@@ -23,14 +23,34 @@ import { ShellSearchOverlay } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/layout/ShellLayout.jsx`:
+From `kol-fxr/src/editor/morph/StepPicker.jsx`:
 
 ```jsx
 <ShellSearchOverlay
-            isOpen={isSearchOpen}
-            onClose={() => setIsSearchOpen(false)}
-            routes={routes}
-            basePath={basePath}
-            items={searchItems}
-          />
+      open
+      onClose={onClose}
+      suggestions={suggestions}
+      results={results}
+      query={query}
+      onQueryChange={setQuery}
+      onSelect={onSelect}
+      placeholder="Search presets and files"
+      selectLabel="Add step"
+    />
+```
+
+From `kol-mirror/src/pages/MirrorPlayground.jsx`:
+
+```jsx
+<ShellSearchOverlay
+        open={palette === 'search'}
+        onClose={() => { setPalette(null); setModuleQuery('') }}
+        query={moduleQuery}
+        onQueryChange={setModuleQuery}
+        results={moduleQuery.trim() ? searchModules(moduleQuery).map(moduleRow) : []}
+        suggestions={MODULE_ROWS}
+        placeholder="Search modules…"
+        selectLabel="Add module"
+        onSelect={(m) => m.add?.(paletteApi)}
+      />
 ```

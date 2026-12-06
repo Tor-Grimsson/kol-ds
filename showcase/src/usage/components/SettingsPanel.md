@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
-- **Real-world usages found:** 10 across 10 files in 1 apps
-- **Weighted inbound:** 30★ across 10 edges — 10×3★
-- **Used in:** kol-labs-single
+- **Real-world usages found:** 2 across 2 files in 2 apps
+- **Weighted inbound:** 6★ across 2 edges — 2×3★
+- **Used in:** kol-mirror, kol-website
 
 ## Who depends on this
 
@@ -12,16 +12,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-apps/kol-labs-single/src/pages/gradient/GradientPage.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-single/src/pages/gradient/environments/EnvironmentShell.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-single/src/pages/gradient/forms/FormShell.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-single/src/pages/gradient/primitive/PrimitiveScenePage.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-single/src/pages/loops/LoopsShell.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-single/src/pages/math/attractor/AttractorPage.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-single/src/pages/math/complex/ComplexPage.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-single/src/pages/math/field/FieldPage.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-single/src/pages/math/fourier/FourierPage.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-single/src/pages/math/surface/SurfacePage.jsx` |
+| 3 | 1 | `kol-mirror/src/components/mirror/StudioRail.jsx` |
+| 3 | 1 | `kol-website/apps/media/src/App.jsx` |
 
 ## Import
 
@@ -31,93 +23,15 @@ import { SettingsPanel } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-labs-single/src/pages/gradient/GradientPage.jsx`:
+From `kol-website/apps/media/src/App.jsx`:
 
 ```jsx
-<SettingsPanel
-            page="gradient"
-            theme={themeId}
-            onTheme={setThemeId}
-            invert={invert}
-            onInvert={setInvert}
-            onRandomize={randomize}
-            seed={seedBase}
-            onSeed={setSeedBase}
-            getSettings={getSettings}
-            applySettings={applySettings}
-            showIO={false}
-          />
+<SettingsPanel variant="rail" title="Settings" onClose={onClose} footer={<SettingsFooter onReset={onReset} resetLabel="Reset preferences">{footer}</SettingsFooter>}>
+      <TabsRow look="text" size={12} tracked overflow="wrap" className="gap-x-6" tabs={RAIL_TABS} value={tab} onChange={onTab} ariaLabel="Settings tabs" />
 ```
 
-From `kol-apps/kol-labs-single/src/pages/gradient/environments/EnvironmentShell.jsx`:
+From `kol-mirror/src/components/mirror/StudioRail.jsx`:
 
 ```jsx
-<SettingsPanel
-          page={`environments-${env}`}
-          theme={themeId}
-          onTheme={setThemeId}
-          invert={invert}
-          onInvert={setInvert}
-          onRandomize={onRandomize}
-          seed={seed}
-          onSeed={setSeed}
-          showIO={false}
-          getSettings={getSettings}
-          applySettings={applySettings}
-        />
-```
-
-From `kol-apps/kol-labs-single/src/pages/gradient/forms/FormShell.jsx`:
-
-```jsx
-<SettingsPanel
-          page={`forms-${form}`}
-          theme={themeId}
-          onTheme={setThemeId}
-          invert={invert}
-          onInvert={setInvert}
-          onRandomize={onRandomize}
-          seed={seed}
-          onSeed={setSeed}
-          showIO={false}
-          getSettings={getSettings}
-          applySettings={applySettings}
-        />
-```
-
-From `kol-apps/kol-labs-single/src/pages/gradient/primitive/PrimitiveScenePage.jsx`:
-
-```jsx
-<SettingsPanel
-            page="primitive"
-            showIO={false}
-            theme={themeId}
-            onTheme={setThemeId}
-            invert={invert}
-            onInvert={setInvert}
-            onRandomize={randomize}
-            seed={seed}
-            onSeed={reseed}
-            getSettings={getSettings}
-            applySettings={applySettings}
-            label="Generate"
-          />
-```
-
-From `kol-apps/kol-labs-single/src/pages/loops/LoopsShell.jsx`:
-
-```jsx
-<SettingsPanel
-            page="loops"
-            showIO={false}
-            theme={themeId}
-            onTheme={setThemeId}
-            invert={invert}
-            onInvert={setInvert}
-            onRandomize={onRandomize}
-            seed={seed}
-            onSeed={(n) => { setSeed(n); rollWith(n) }}
-            getSettings={getSettings}
-            applySettings={applySettings}
-          />
+<SettingsPanel open={open} onClose={onClose} variant="rail" role="page" title="Studio" footer={<SettingsFooter onReset={reset} />
 ```

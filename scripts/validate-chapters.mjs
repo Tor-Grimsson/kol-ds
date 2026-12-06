@@ -97,7 +97,12 @@ for (const category of readdirSync(VAULT)) {
         errors.push(`${relative(REPO, f)}  renders as \`${chapterLabel} › ${chapterLabel}\` — a row must not repeat its chapter's name. Rename the file for what the page IS.`)
       }
     }
-    if (pages.length < MIN) {
+    /* A LEDGER CHAPTER (2026-12-06, plan-2026-12-06-validate-green 2.2, approved as part of that plan): a folder that
+     * gains one page per event (one record per archive of `_local/retired/`) is short only until its events have
+     * happened; the archive has had one. It cannot be padded and it cannot fold, because the archive procedure names
+     * this folder. Named here, one folder, so the law holds everywhere else. */
+    const LEDGER_CHAPTERS = new Set(['docs/operations/12-archive'])
+    if (pages.length < MIN && !LEDGER_CHAPTERS.has(rel)) {
       errors.push(
         `${rel}  ${pages.length} page(s) beside INDEX, needs ${MIN} — a folder holding fewer is a document that grew a directory. Split it if it has three subjects; fold it into a sibling if it does not.`
       )

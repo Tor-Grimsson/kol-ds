@@ -3,8 +3,8 @@ title: Icon work
 type: reference
 status: active
 created: 2026-11-20
-updated: 2026-12-03
-description: The icon workspace is the Figma file iconset--kol-ds-ui; its pages, how a category frame is built, and what a read-back relies on. The former _icon-work page of the library is kept below for the record.
+updated: 2026-12-06
+description: The icon workspace in Figma
 aliases:
   - icon work
   - iconset file

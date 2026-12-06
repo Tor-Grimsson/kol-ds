@@ -32,7 +32,7 @@
  * FONT FACE DECLARATIONS — TG Malromur (the `malromur` mode)
  *
  * Two variable files, ranges read from their own fvar axes (wght 300 to 900 in each). Named "TG Malromur" here;
- * kol-foundry loads the same files under its own name, `TGMalromur`.
+ * kol-website's foundry pages load the same files under their own name, `TGMalromur`.
  * ============================================================================= */
 
 @font-face {

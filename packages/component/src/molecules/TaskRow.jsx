@@ -4,7 +4,7 @@ import ToggleCheckbox from '../atoms/ToggleCheckbox.jsx'
 /* taxonomy-ok: molecule — nests ToggleCheckbox (atom) + kol-icons's Icon. */
 
 /**
- * TaskRow — A task: check · title · date chip. `Design the Tasks tab · 2026-07-01` (float-everything W8 row 118,
+ * TaskRow — A task row with check, title and date. A task: check · title · date chip. `Design the Tasks tab · 2026-07-01` (float-everything W8 row 118,
  * 2026-11-04 — style-float--kol-ds-ui 48:3522). The float ToggleCheckbox, the title in `kol-app-body-lg` on the emphasis
  * ink (fg-48 and struck once done), and the date as a chip at the right: a capsule on the well (`--kol-app-well`,
  * the field's ground) at the float md height, the calendar glyph on oq-64, the date in `kol-app-timecode`. `onDate`

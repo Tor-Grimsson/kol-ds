@@ -1,10 +1,10 @@
 # GridCard
 
-- **Package:** `@kolkrabbi/kol-shell`
-- **Category:** flat
-- **Real-world usages found:** 170 across 10 files in 2 apps
-- **Weighted inbound:** 36★ across 10 edges — 6×4★ · 4×3★
-- **Used in:** kol-labs-monorepo, kol-website
+- **Package:** `@kolkrabbi/kol-dashboards`
+- **Category:** layout
+- **Real-world usages found:** 11 across 2 files in 1 apps
+- **Weighted inbound:** 7★ across 2 edges — 1×4★ · 1×3★
+- **Used in:** kol-chess
 
 ## Who depends on this
 
@@ -12,98 +12,75 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 40 | `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardMetrics.jsx` |
-| 4 | 12 | `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardAnalysis.jsx` |
-| 4 | 9 | `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardPerformance.jsx` |
-| 4 | 6 | `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardComponents.jsx` |
-| 4 | 6 | `kol-website/apps/web/src/routes/workshop/DashboardComponents.jsx` |
-| 4 | 4 | `kol-apps/kol-labs-monorepo/apps/monitor/src/pages/LibraryPage.jsx` |
-| 3 | 2 | `kol-apps/kol-labs-monorepo/apps/chess/src/pages/ChessMetrics.jsx` |
-| 3 | 2 | `kol-apps/kol-labs-monorepo/apps/monitor/src/pages/CreatePage.jsx` |
-| 3 | 2 | `kol-apps/kol-labs-monorepo/apps/monitor/src/pages/HomePage.jsx` |
-| 3 | 2 | `kol-website/_tmp/workshop-museum-elder/routes/workshop/ChessMetrics.jsx` |
+| 4 | 10 | `kol-chess/src/stats/StatsPage.jsx` |
+| 3 | 1 | `kol-chess/src/insights/InsightsPage.jsx` |
 
 ## Import
 
 ```jsx
-import { GridCard } from '@kolkrabbi/kol-shell'
+import { GridCard } from '@kolkrabbi/kol-dashboards'
 ```
 
 ## Real usage
 
-From `kol-apps/kol-labs-monorepo/apps/chess/src/pages/ChessMetrics.jsx`:
+From `kol-chess/src/insights/InsightsPage.jsx`:
 
 ```jsx
-<GridCard key={`slot-${idx}`} span={span}>
-        {contents[0].jsx}
-      </GridCard>
-    )
-  }
-
-  return (
-    <>
-      <DesPage
-        title="Chess Metrics"
-        subtitle="Explore chess performance data with period-based filtering."
-        meta="Metrics • Dashboard • Interactive data"
-      />
+<GridCard key={f.id} span="2x1">
+                <DashTableCard
+                  icon={KIND[f.kind].icon}
+                  title={f.title}
+                  subtitle={f.line}
+                  rows={f.evidence.map(([k, v]) => ({ k, v }))}
+                  columns={EVIDENCE_COLUMNS}
+                  footer={KIND[f.kind].label}
+                />
 ```
 
-From `kol-website/_tmp/workshop-museum-elder/routes/workshop/ChessMetrics.jsx`:
+From `kol-chess/src/stats/StatsPage.jsx`:
 
 ```jsx
-<GridCard key={`slot-${idx}`} span={span}>
-        {contents[0].jsx}
-      </GridCard>
-    )
-  }
-
-  return (
-    <div>
-      <PageSection
-        id="chess-metrics"
-        label="Metrics • Dashboard • Interactive data"
-        title="Chess Metrics"
-        body="Explore chess performance data with period-based filtering."
-      />
-```
-
-From `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardAnalysis.jsx`:
-
-```jsx
-<GridCard span="1x2">
-            <DashStackedBarCard
-              className="h-full"
-              title="Last 12 months"
-              value={`${metrics.winRate.toFixed(1)}% win rate`}
-              data={stackedBarData}
+<GridCard span="1x1">
+            <DashMetricCard
+              label="Games played"
+              value={stats.totals.games.toLocaleString()}
+              delta={`${stats.totals.win.toLocaleString()}W · ${stats.totals.draw.toLocaleString()}D · ${stats.totals.loss.toLocaleString()}L`}
             />
 ```
 
-From `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardAnalysis.jsx`:
+From `kol-chess/src/stats/StatsPage.jsx`:
 
 ```jsx
-<GridCard span="2x1">
-            <div className="grid grid-cols-2 gap-4 h-full">
-              <DashMetricCard
-                className="h-full"
-                label="Win rate"
-                value={`${metrics.winRate.toFixed(1)}%`}
-                delta={`${metrics.wins.toLocaleString()} wins`}
-                borderColor="var(--kol-palette-green)"
-              />
+<GridCard span="1x1">
+            <DashMetricCard
+              label="Win rate"
+              value={formatPercent(stats.totals.winPct)}
+              delta={`as White ${formatPercent(stats.colours.white.winPct)} · as Black ${formatPercent(stats.colours.black.winPct)}`}
+              borderColor={GREEN}
+            />
 ```
 
-From `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardAnalysis.jsx`:
+From `kol-chess/src/stats/StatsPage.jsx`:
 
 ```jsx
-<GridCard span="2x1">
-            <div className="grid grid-cols-2 gap-4 h-full">
-              <DashMetricCard
-                className="h-full"
-                label="Avg rating"
-                value={metrics.avgRating.toLocaleString()}
-                delta={`Peak ${metrics.peakRating.toLocaleString()}`}
-                borderColor="var(--kol-palette-purple)"
+<GridCard span="1x1">
+            <DashMetricCard
+              label={`Peak rating · ${stats.dominantClass}`}
+              value={String(stats.rating.peak?.rating ?? '—')}
+              delta={`${monthLabel(stats.rating.peak?.month)} · avg opponent ${stats.records.avgOpponentRating}`}
+              borderColor={YELLOW}
+              sparkline={<Sparkline data={stats.rating.series.map((p) => p.y)} height={28} />
+```
+
+From `kol-chess/src/stats/StatsPage.jsx`:
+
+```jsx
+<GridCard key={o.key} span="2x2">
+              <DashTableCard
+                title={o.label}
+                subtitle={`as ${o.side} · ${o.mine.games.toLocaleString()} games · ${formatPercent(o.mine.scorePct)} · as classified, transpositions included`}
+                rows={o.variations}
+                columns={VARIATION_COLUMNS}
+                footer={bandTrend(o)}
               />
 ```

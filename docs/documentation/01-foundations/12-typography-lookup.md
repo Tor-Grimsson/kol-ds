@@ -3,7 +3,7 @@ title: Typography lookup
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-11-14
+updated: 2026-12-06
 verified: 2026-09-03
 description: Every type class, with its real values
 aliases:
@@ -16,7 +16,7 @@ sources:
   - packages/theme/kol-type-roles.css
 tags:
   - domain/tokens
-  - audience/consumer
+  - domain/typography
 related:
   - "[[03-typography|type classes]]"
   - "[[09-sizes|sizes]]"

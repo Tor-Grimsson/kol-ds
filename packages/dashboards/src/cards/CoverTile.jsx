@@ -1,4 +1,4 @@
-/** CoverTile — a book as its cover: the typeset jacket at 5:7, the title and author captioned under it (float-everything
+/** CoverTile — A book as its cover with caption. a book as its cover: the typeset jacket at 5:7, the title and author captioned under it (float-everything
  * W7 row 108, 2026-11-04; the exploration's "The Waves · Virginia Woolf").
  *
  * `cover` is a node — the jacket as the consumer typesets it — or `src` an image of it; the tile only sizes it (`width`,

@@ -31,25 +31,14 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSync } from 'node:fs'
 import { join, basename, relative, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { homedir } from 'node:os'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const REPO = join(HERE, '..')
-const DEV = join(homedir(), 'dev/projects')   // was hard-coded to the iMac's home; the MBP is a different user
+import { DEV, consumerRoots, SKIP_DIRS } from './lib/consumer-roots.mjs'
 
-const ROOT_DEFS = [
-  { path: 'kol-apps', kind: 'group' },
-  { path: 'kol-website', kind: 'app' },
-].map((r) => ({ ...r, abs: join(DEV, r.path) }))
+const ROOT_DEFS = consumerRoots('extract-tokens')
 
-for (const r of ROOT_DEFS) {
-  if (!existsSync(r.abs)) {
-    console.error(`extract-tokens: consumer root MISSING: ${r.abs} — fix ROOT_DEFS before mining.`)
-    process.exit(1)
-  }
-}
 
-const SKIP_DIRS = new Set(['node_modules', 'dist', '.git', '.vite', 'build', '.next', 'coverage', '_tmp', '_local'])
 const SCAN_RE = /\.(jsx|tsx|js|ts|css|scss|mdx)$/
 const VAR = /--kol-[a-z0-9]+(?:-[a-z0-9]+)*/g
 const CLS = /\bkol-[a-z0-9]+(?:-[a-z0-9]+)*\b/g

@@ -5,7 +5,7 @@ import { toHours } from './calendarDates.js'
 const HOUR = 25
 
 /**
- * CalendarDay — One day: what lasts all of it, then the hours. `All day · 07:00 … 19:00` (float-everything W11 row
+ * CalendarDay — One day as an all-day lane and hours. One day: what lasts all of it, then the hours. `All day · 07:00 … 19:00` (float-everything W11 row
  * 161, 2026-11-04 — style-float--kol-ds-ui W2.11 `Day calendar`). On the page ground at the sheet radius: a 62 all-day lane
  * (`All day` in `kol-app-label`, fg-64, 18 in; each all-day item a 32 bar on fg-16, radius 8, its label in
  * `kol-app-hint`), then one 25 row per hour with the time in `kol-app-ruler` in a 110 gutter. A timed event is an

@@ -1,5 +1,5 @@
 /**
- * TocRow — One entry of a numbered contents list: `01 · First interlude` (float-everything W8 row 121, 2026-11-04 —
+ * TocRow — One entry of a numbered contents list. One entry of a numbered contents list: `01 · First interlude` (float-everything W8 row 121, 2026-11-04 —
  * style-float--kol-ds-ui 48:3582). 32 tall on the list radius, 12 in: the number in mono (`kol-app-ruler`, fg-64, two
  * digits), 16 off it the title in `kol-app-hint`. `current` is where the reader is: the row lifts to fg-16 and the
  * title takes the emphasis ink (`aria-current="location"`); the rest sit at fg-64 and brighten under the pointer.

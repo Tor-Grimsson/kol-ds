@@ -1,10 +1,10 @@
 # ColorSwatch
 
 - **Package:** `@kolkrabbi/kol-component`
-- **Category:** atoms
-- **Real-world usages found:** 57 across 37 files in 9 apps
-- **Weighted inbound:** 113★ across 37 edges — 2×4★ · 35×3★
-- **Used in:** kol-client-ac, kol-client-acyr-website, kol-client-kolkrabbi, kol-editor, kol-editor-radar, kol-labs-monorepo, kol-labs-single, kol-modulator, kol-website
+- **Category:** molecules
+- **Real-world usages found:** 7 across 5 files in 2 apps
+- **Weighted inbound:** 15★ across 5 edges — 5×3★
+- **Used in:** kol-branding, kol-fxr
 
 ## Who depends on this
 
@@ -12,19 +12,11 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 6 | `kol-apps/kol-client-kolkrabbi/src/pages/Components.jsx` |
-| 4 | 6 | `kol-website/apps/brand/src/pages/Components.jsx` |
-| 3 | 2 | `kol-apps/kol-client-ac/src/editor/compose/inspectors/LayerInspector.jsx` |
-| 3 | 2 | `kol-apps/kol-client-ac/src/editor/modes/type/TypeControls.jsx` |
-| 3 | 2 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/compose/inspectors/LayerInspector.jsx` |
-| 3 | 2 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/modes/type/TypeControls.jsx` |
-| 3 | 2 | `kol-apps/kol-client-kolkrabbi/src/editor/compose/inspectors/LayerInspector.jsx` |
-| 3 | 2 | `kol-apps/kol-client-kolkrabbi/src/editor/modes/type/TypeControls.jsx` |
-| 3 | 2 | `kol-apps/kol-labs-monorepo/apps/generator/src/editor/compose/inspectors/LayerInspector.jsx` |
-| 3 | 2 | `kol-apps/kol-labs-monorepo/apps/generator/src/editor/modes/type/TypeControls.jsx` |
-| 3 | 2 | `kol-website/_tmp/brand-triage-elder/editor/compose/inspectors/LayerInspector.jsx` |
-| 3 | 2 | `kol-website/_tmp/brand-triage-elder/editor/modes/type/TypeControls.jsx` |
-| … | | _25 more_ |
+| 3 | 2 | `kol-branding/packages/kol-styleguide/src/ColorAnatomy.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/compose/inspectors/ColorField.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-deck/src/DeckSettings.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-deck/src/SlideInspector.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/shell/windows/WindowSwatches.jsx` |
 
 ## Import
 
@@ -34,66 +26,60 @@ import { ColorSwatch } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-ac/src/editor/color/SwatchesPanel.jsx`:
+From `kol-branding/packages/kol-deck/src/DeckSettings.jsx`:
 
 ```jsx
 <ColorSwatch
-            key={`${hex}-${i}`}
-            hex={hex}
-            size="stretch"
-            radius="tight"
-            frame={false}
-            onClick={onPick ? () => onPick(hex) : undefined}
-          />
+                key={token}
+                hex={hex}
+                size={22}
+                selected={background === token}
+                title={token}
+                onClick={() => setBackground(token)}
+              />
 ```
 
-From `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/components/TypeBlockToolbar.jsx`:
-
-```jsx
-<ColorSwatch
-        hex={value}
-        size={20}
-        onClick={() => inputRef.current?.click()}
-        title="Frame color"
-      />
-```
-
-From `kol-apps/kol-client-kolkrabbi/src/editor/compose/SwatchRow.jsx`:
-
-```jsx
-<ColorSwatch
-          hex={unused ? null : hex}
-          showTransparent={unused}
-          size="stretch"
-          onClick={onToggleLock}
-          aria-pressed={locked}
-          title={locked ? 'Unlock' : 'Lock'}
-        />
-```
-
-From `kol-apps/kol-labs-monorepo/apps/generator/src/editor/compose/inspectors/LayerInspector.jsx`:
+From `kol-fxr/src/editor/compose/inspectors/ColorField.jsx`:
 
 ```jsx
 <ColorSwatch
             hex={resolved}
-            size={32}
+            size={inBar ? 'control-sm' : (inline ? 24 : 32)}
             showTransparent={isNone}
             transparentTone={isStroke ? 'error' : 'warning'}
             hoverable={false}
+            className="border border-oq-08"
           />
 ```
 
-From `kol-apps/kol-labs-single/src/components/color/ColorPicker.jsx`:
+From `kol-branding/packages/kol-deck/src/SlideInspector.jsx`:
 
 ```jsx
 <ColorSwatch
-              key={`${p}-${i}`}
-              hex={p}
-              size={18}
-              radius="tight"
-              frame={false}
-              selected={clampHex(p) === hex}
-              onClick={() => set(p)}
-              title={clampHex(p)}
-            />
+                        key={token}
+                        hex={hex}
+                        size={20}
+                        selected={layer.color === token}
+                        title={token}
+                        onClick={() => set('color')(token)}
+                      />
+```
+
+From `kol-fxr/src/editor/compose/inspectors/ColorField.jsx`:
+
+```jsx
+<ColorSwatch
+                  key={ref.value}
+                  hex={resolveColor(ref.value, palette) ?? '#000000'}
+                  size="fill"
+                  selected={value === ref.value}
+                  title={ref.label}
+                  onClick={() => { onChange(ref.value); close() }}
+                />
+```
+
+From `kol-fxr/src/editor/shell/windows/WindowSwatches.jsx`:
+
+```jsx
+<ColorSwatch size={16} hex={hex ?? undefined} showTransparent={!hex} title={name} aria-label={name} onClick={onClick} data-swatch-fixed={name} />
 ```

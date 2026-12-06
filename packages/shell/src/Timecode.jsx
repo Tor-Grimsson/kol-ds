@@ -1,7 +1,7 @@
 /* taxonomy-ok: atom — one line of the float's mono role */
 
 /**
- * Timecode — The transport's readout (float-everything W5 row 70, 2026-11-04): the current position in
+ * Timecode — The transport's position and total readout. The transport's readout (float-everything W5 row 70, 2026-11-04): the current position in
  * `kol-app-timecode` (the emphasis ink) and, 12 after it, `/ total` in the same role at oq-48. The transport draws it
  * in its own capsule (`AppFloatNav variant="transport" timecode`); alone, it is the line. The exploration's `Timecode`
  * (style-float--kol-ds-ui 9:9350).

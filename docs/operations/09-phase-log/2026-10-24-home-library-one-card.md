@@ -3,8 +3,8 @@ title: Home + Library
 type: log
 status: active
 created: 2026-10-24
-updated: 2026-10-24
-description: Home is the user's saves, Library is what ships, one card and one detail page across fxr · mirror · monitor
+updated: 2026-12-06
+description: One card across Home and Library
 tags:
   - domain/workflow
   - audience/agency-internal

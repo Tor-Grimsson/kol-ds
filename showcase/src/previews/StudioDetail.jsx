@@ -1,5 +1,5 @@
 import { StudioDetail } from '@kolkrabbi/kol-shell'
-import { VOYAGER } from 'voyager-fixture'
+import { VOYAGER } from 'layouts-fixture'
 
 export const stage = 'full'
 

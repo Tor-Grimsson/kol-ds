@@ -14,7 +14,7 @@ const isSrc = (a) => /[/.:]/.test(a)
 const WINDOW = ['meta', 'nav', 'onMinimise', 'onClose']
 
 /**
- * ModalHeader — The top row of every sheet and modal: two rows.
+ * ModalHeader — The top row of every modal. The top row of every sheet and modal: two rows.
  * User 2026-11-07: *"why not just modalheader?"*; 2026-11-08 — the
  * window row that was QuickLookHeader folded in, class for class (QuickLookHeader is its deprecated alias).
  *

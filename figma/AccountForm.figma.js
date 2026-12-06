@@ -7,7 +7,7 @@ const variant = instance.getEnum('column', { "false": "box", "true": "column" })
 const title = instance.getString('title')
 const footerText = instance.getString('footerText')
 const footerLink = instance.getString('footerLink')
-const done = instance.getEnum('state', { "done": instance.getString('done') })
+const done = instance.getEnum('state', { "rest": "", "error": "", "busy": "", "done": instance.getString('done') })
 // `fields` (slot): one Input per field — the placeholder is the field's name; state error is AccountForm's own (a throw from onSubmit), busy the pending submit
 const v = variant === 'box' ? ' variant="box"' : ''
 const d = done ? ` done="${done}"` : ''

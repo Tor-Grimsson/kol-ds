@@ -1,6 +1,6 @@
 {
   "name": "@kolkrabbi/kol-component",
-  "version": "0.406.0",
+  "version": "0.413.0",
   "description": "The core component library",
   "license": "MIT",
   "type": "module",
@@ -8,7 +8,6 @@
   "module": "./src/index.js",
   "exports": {
     ".": "./src/index.js",
-    "./atoms/RotaryDial": "./src/molecules/Knob.jsx",
     "./molecules/Rail": "./src/organisms/Rail.jsx",
     "./molecules/ShellDrawer": "./src/organisms/ShellDrawer.jsx",
     "./utilities/ButtonGroup": "./src/molecules/ButtonGroup.jsx",
@@ -66,5 +65,8 @@
   "publishConfig": {
     "access": "public"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "scripts": {
+    "prepublishOnly": "node ../../scripts/validate-all.mjs"
+  }
 }

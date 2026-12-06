@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { IconIdentity } from '@kolkrabbi/kol-identity'
 import { Avatar, Button, Menu, MenuHead, MenuTrigger } from '@kolkrabbi/kol-component'
 import { CONTROL_TONES, ALIGNS, toneWrap } from '../lib/controls.js'
 
@@ -20,7 +21,7 @@ const ROWS = [
   { label: 'Days', kbd: 'D', current: true, indicator: 'dot', onClick: noop },
   { divider: true },
   { label: 'Location', icon: 'pushpin', items: [{ label: 'Country', onClick: noop }, { label: 'City', onClick: noop }] },
-  { label: 'Screen size', icon: 'monitor', disabled: true, tooltip: 'Not available' },
+  { label: 'Screen size', icon: <IconIdentity name="monitor" size={16} />, disabled: true, tooltip: 'Not available' },
   { label: 'Export stats', trailing: 'download', onClick: noop },
 ]
 const PROPS = ['Author', 'Category', 'Plan', 'Theme'].map((label) => ({ label, onClick: noop }))

@@ -2,9 +2,18 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
-- **Real-world usages found:** 0 across 0 files in 0 apps
-- **Weighted inbound:** 0★ across 0 edges
-- **Used in:** — (no consumer usage found)
+- **Real-world usages found:** 6 across 2 files in 1 apps
+- **Weighted inbound:** 7★ across 2 edges — 1×4★ · 1×3★
+- **Used in:** kol-monitor
+
+## Who depends on this
+
+Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is removed; a 3★ dependent loses one element.
+
+| ★ | uses | file |
+|---|---|---|
+| 4 | 5 | `kol-monitor/src/pages/StagePage.jsx` |
+| 3 | 1 | `kol-monitor/src/stage/StageParams.jsx` |
 
 ## Import
 
@@ -12,4 +21,34 @@
 import { SettingsSwitch } from '@kolkrabbi/kol-component'
 ```
 
-_No consumer usage mined yet — component is published but unused across the scanned apps._
+## Real usage
+
+From `kol-monitor/src/pages/StagePage.jsx`:
+
+```jsx
+<SettingsSwitch on={allEnabled} onChange={toggleAll} label="Running" />
+```
+
+From `kol-monitor/src/pages/StagePage.jsx`:
+
+```jsx
+<SettingsSwitch on={dockOpen} onChange={() => setDockOpen(v => !v)} label="Modules" />
+```
+
+From `kol-monitor/src/pages/StagePage.jsx`:
+
+```jsx
+<SettingsSwitch on={bgVideo} onChange={() => setBgVideo(v => !v)} label="Background video" />
+```
+
+From `kol-monitor/src/pages/StagePage.jsx`:
+
+```jsx
+<SettingsSwitch on={gridOn} onChange={() => setGridOn(v => !v)} label="Grid dots" />
+```
+
+From `kol-monitor/src/pages/StagePage.jsx`:
+
+```jsx
+<SettingsSwitch on={outputOnly} onChange={() => setOutputOnly(v => !v)} label="Output only" />
+```

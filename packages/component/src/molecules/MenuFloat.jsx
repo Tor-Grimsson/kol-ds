@@ -26,11 +26,14 @@ const FLOAT_ROW = 'w-full justify-start kol-btn-float'
  * @param {Function} onPick   `(item | action) => void` — after the row's own press; the sheet closes here
  * @param {boolean}  itemsFirst  the destinations above the actions (PhoneNav's More, 2026-10-28: the whole nav, then the
  *                            page's buttons); Home's masthead button keeps actions first
+ * @param {ElementType} iconComponent  icon renderer seam for the rows' `icon` names (default kol-icons `IconLoader`), as
+ *                            AppHub's: it gets `{ name, size, className }`
  */
-export default function MenuFloatRows({ actions = [], items = [], active, onPick, itemsFirst = false }) {
+export default function MenuFloatRows({ actions = [], items = [], active, onPick, itemsFirst = false, iconComponent }) {
   const rowCls = 'w-full justify-start h-11 gap-3'
   const level = useContext(Level)
   const glyph = 22
+  const Glyph = iconComponent ?? IconLoader
   const acts = (
     <>
       {actions.map((a) => {
@@ -40,14 +43,14 @@ export default function MenuFloatRows({ actions = [], items = [], active, onPick
         if (a.avatar && !nests) return <ModalHeader key={a.label} avatar={a.avatar} title={a.label} onClick={() => { onPick?.(a); a.onPress?.() }} />
         return (
           /* a nesting row draws its own glyph so the label can take the room between it and the chevron; 8 apart, as Button's */
-          <Button key={a.label} variant="nav" size="lg" iconLeft={a.checked === undefined && !nests ? a.icon : undefined} iconSize={glyph} disabled={a.disabled}
+          <Button key={a.label} variant="nav" size="lg" iconLeft={a.checked === undefined && !nests ? a.icon : undefined} iconSize={glyph} iconComponent={iconComponent} disabled={a.disabled}
             className={rowCls} style={nests ? { gap: 8 } : undefined}
             aria-haspopup={nests ? 'menu' : undefined} aria-expanded={nests ? level.isOpen(a) : undefined}
             onClick={(e) => { if (nests) { level.open(a, e.currentTarget); return } onPick?.(a); a.onPress?.() }}>
             {a.checked !== undefined && (
               <span className="inline-flex items-center justify-center shrink-0" style={{ width: 22, height: 22 }}>{a.checked && <IconLoader name="check" size={22} />}</span>
             )}
-            {nests ? <>{a.icon && <IconLoader name={a.icon} size={glyph} />}<span className="flex-1 text-left">{a.label}</span><IconLoader name="chevron-right" size={glyph} className="shrink-0 text-oq-48" /></> : a.label}
+            {nests ? <>{a.icon && <Glyph name={a.icon} size={glyph} />}<span className="flex-1 text-left">{a.label}</span><IconLoader name="chevron-right" size={glyph} className="shrink-0 text-oq-48" /></> : a.label}
           </Button>
         )
       })}
@@ -62,6 +65,7 @@ export default function MenuFloatRows({ actions = [], items = [], active, onPick
           size="lg"
           iconLeft={i.icon}
           iconSize={glyph}
+          iconComponent={iconComponent}
           aria-current={i.path != null && i.path === active ? 'page' : undefined}
           className={rowCls}
           onClick={() => onPick?.(i)}
@@ -77,7 +81,7 @@ export default function MenuFloatRows({ actions = [], items = [], active, onPick
 const rowKey = (r) => r.id ?? r.path ?? r.label
 
 /**
- * MenuFloat — A float's card with NESTED LEVELS (FloatsOwnItems, kol-fxr 2026-10-31 — *"does the float nav offer nested
+ * MenuFloat — A float card with nested menu levels. A float's card with NESTED LEVELS (FloatsOwnItems, kol-fxr 2026-10-31 — *"does the float nav offer nested
  * menus"*). Wraps the card's first level (`children`, MenuFloatRows); a MenuFloatRows action with `sub` opens the next level, the same
  * row shape to any depth (`sub[].sub[].sub…`). How a level opens is one rule, by room:
  * - `beside` (the desk's `dock`) — a card of the same chrome beside its parent row, right of it, the bottom edges on one

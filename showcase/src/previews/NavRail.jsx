@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import KOL_DS_FAVICON from '@kolkrabbi/kol-identity/svg/kol-ds/kol-ds-favicon.svg?url'
 import { NavRail, Menu, MenuTrigger } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 /* importing kol-workshop registers the `workshop` preset (ShellRail) under NavRail */
@@ -16,7 +17,7 @@ function TopPreview() {
   const [view, setView] = useState('Specimen')
   const views = ['Specimen', 'Grid', 'Sheet']
   return (
-    <NavRail variant="top" logomark={{ svgUrl: '/identity/kol-ds/kol-ds-favicon.svg', title: 'Lab' }} onNavigate={() => {}}
+    <NavRail variant="top" logomark={{ svgUrl: KOL_DS_FAVICON, title: 'Lab' }} onNavigate={() => {}}
       actions={<Menu align="end" items={views.map((v) => ({ label: v, current: v === view, onClick: () => setView(v) }))}
         trigger={({ open, props }) => <MenuTrigger open={open} {...props}>{view}</MenuTrigger>} />} />
   )
@@ -85,7 +86,7 @@ export default function NavRailPreview({ variant = 'app' }) {
   }
   return (
     <>
-      <NavRail preset="app" items={ITEMS} bottomItems={[{ icon: 'image', path: '#media', label: 'Media' }, { icon: 'user', path: '#sign-in', label: 'Sign in' }, { icon: 'settings-01', path: '/settings', label: 'Settings' }]} logomark={{ svgUrl: '/identity/kol-ds/kol-ds-favicon.svg', title: 'Studio' }} currentPath={path} onNavigate={setPath} iconComponent={IconLoader} />
+      <NavRail preset="app" items={ITEMS} bottomItems={[{ icon: 'image', path: '#media', label: 'Media' }, { icon: 'user', path: '#sign-in', label: 'Sign in' }, { icon: 'settings-01', path: '/settings', label: 'Settings' }]} logomark={{ svgUrl: KOL_DS_FAVICON, title: 'Studio' }} currentPath={path} onNavigate={setPath} iconComponent={IconLoader} />
       <p className="kol-mono-14 text-meta" style={{ padding: '24px 24px 24px 88px' }}>{path}</p>
     </>
   )

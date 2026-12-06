@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
-- **Real-world usages found:** 12 across 12 files in 3 apps
-- **Weighted inbound:** 36★ across 12 edges — 12×3★
-- **Used in:** kol-client-ac, kol-client-kolkrabbi, kol-website
+- **Real-world usages found:** 4 across 4 files in 1 apps
+- **Weighted inbound:** 12★ across 4 edges — 4×3★
+- **Used in:** kol-website
 
 ## Who depends on this
 
@@ -12,15 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-apps/kol-client-ac/src/pages/site/Shop.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/organisms/CollectionFiltersPreview.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/src/pages/Icons.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/src/pages/IconsVariants.jsx` |
-| 3 | 1 | `kol-website/_tmp/2026-08-14-prose-export/consumers-reference/Stack.jsx` |
-| 3 | 1 | `kol-website/_tmp/2026-08-27-foundry-reconcile/TypefaceLibraryGridWithVariables.jsx` |
-| 3 | 1 | `kol-website/_tmp/brand-triage-elder/pages/Icons.jsx` |
-| 3 | 1 | `kol-website/_tmp/brand-triage-elder/pages/IconsVariants.jsx` |
-| 3 | 1 | `kol-website/_tmp/workshop-museum-elder/components/workshop/organisms/CollectionFiltersPreview.jsx` |
+| 3 | 1 | `kol-website/apps/web/src/components/foundry/TypefaceLibraryGridWithVariables.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/routes/Stack.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/routes/Work.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/routes/prints/PrintsGrid.jsx` |
@@ -33,72 +25,71 @@ import { ContentFilters } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-ac/src/pages/site/Shop.jsx`:
+From `kol-website/apps/web/src/routes/prints/PrintsGrid.jsx`:
 
 ```jsx
 <ContentFilters
-          items={products}
-          title="Shop"
-          totalCount={products.length}
-          filterGroups={FILTER_GROUPS}
-          searchKeys={['name', 'type', 'print']}
-          renderItem={(filteredItems) => <ShopGrid items={filteredItems} />
+            layoutPlacement="header"
+            items={ordered}
+            title="All Prints"
+            totalCount={prints.length}
+            filterGroups={filterGroups}
+            renderItem={renderPrints}
+            layoutOptions={[{ value: 'list', label: 'LIST' }, { value: 'grid', label: 'GRID' }]}
+            layoutClassName="kol-helper-14"
+            defaultLayout="grid"
+          />
 ```
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/organisms/CollectionFiltersPreview.jsx`:
+From `kol-website/apps/web/src/components/foundry/TypefaceLibraryGridWithVariables.jsx`:
 
 ```jsx
-<ContentFilters
-          items={sampleItems}
-          title="Sample Collection"
-          totalCount={sampleItems.length}
+<ContentFilters showCountOnlyWhenFiltering
+          items={typefaces}
+          title="All Typefaces"
+          titleIcon={titleIcon}
+          totalCount={totalCount}
           filterGroups={filterGroups}
           renderItem={renderItems}
+          layoutPlacement="header"
+          layoutOptions={layoutOptions}
+          layoutClassName="kol-helper-14"
+          defaultLayout="list"
+          mutuallyExclusiveFilters={['name']}
+          onFilterChange={handleFilterChange}
+          customFilterKeys={['axis']}
         />
 ```
 
-From `kol-website/_tmp/2026-08-14-prose-export/consumers-reference/Stack.jsx`:
+From `kol-website/apps/web/src/routes/Stack.jsx`:
 
 ```jsx
 <ContentFilters
+                layoutPlacement="header"
                 items={otherArticles}
                 title="Stack Articles"
                 totalCount={otherArticles.length}
                 filterGroups={filterGroups}
+                mutuallyExclusiveFilters={['type']}
                 renderItem={renderArticles}
-                defaultViewMode="grid"
+                layoutOptions={[{ value: 'list', label: 'LIST' }, { value: 'grid', label: 'GRID' }]}
+                /* LIST/GRID sits in the RECENT/SAVED spot here, so it wears that spot's voice */
+                layoutClassName="kol-helper-14"
+                defaultLayout="grid"
               />
 ```
 
-From `kol-apps/kol-client-kolkrabbi/src/pages/Icons.jsx`:
+From `kol-website/apps/web/src/routes/Work.jsx`:
 
 ```jsx
 <ContentFilters
-        items={loaderEntries}
-        title="Icons"
-        totalCount={loaderEntries.length}
-        filterGroups={filterGroups}
-        renderItem={renderItems}
-        searchKeys={['name', 'folder']}
-        viewModeOptions={[
-          { value: 'grid', label: 'Grid' },
-          { value: 'list', label: 'List' },
-        ]}
-        defaultViewMode="grid"
-        showCountOnlyWhenFiltering
-      />
-```
-
-From `kol-apps/kol-client-kolkrabbi/src/pages/IconsVariants.jsx`:
-
-```jsx
-<ContentFilters
-        items={items}
-        title="Variants"
-        totalCount={items.length}
-        filterGroups={filterGroups}
-        renderItem={renderItems}
-        searchKeys={['name', 'folder']}
-        showCountOnlyWhenFiltering
-      />
+      layoutPlacement="header"
+      items={projects.map((p) => ({ ...p, type: TYPE_LABELS[p.type] || p.type }))}
+      title="All Projects"
+      totalCount={total}
+      filterGroups={filterGroups}
+      mutuallyExclusiveFilters={['type']}
+      layoutOptions={[{ value: 'list', label: 'LIST' }, { value: 'grid', label: 'GRID' }]}
+      layoutClassName="kol-helper-14"
+      renderItem={(filteredItems, _view, layout) => <ListRows projects={filteredItems} layout={layout} />
 ```

@@ -147,3 +147,17 @@ export function useTheme() {
     clear: () => setTheme('system'),
   }
 }
+
+/* A RING ON TAB ONLY (his ruling 2026-12-05, SelectionHeadSplitAndFigmaGaps row 9, from kol-fxr's interim). The browser
+ * draws no ring on a control the pointer pressed until a key follows; then it rings the control still holding the focus,
+ * and in a tool every key is a shortcut. So <html> says how the focus got where it is: `data-pointer-focus` from a pointer
+ * press until Tab moves it, and kol-theme draws no ring while it is set (kolbox only, `[data-theme-variant="kolbox"]`).
+ * Call once at boot, beside the root's other attributes; a second call does nothing. */
+let pointerFocusOn = false
+export function installPointerFocus() {
+  if (pointerFocusOn || typeof document === 'undefined') return
+  pointerFocusOn = true
+  const root = document.documentElement
+  addEventListener('pointerdown', () => { root.dataset.pointerFocus = '' }, true)
+  addEventListener('keydown', (e) => { if (e.key === 'Tab') delete root.dataset.pointerFocus }, true)
+}

@@ -29,7 +29,7 @@ export default function TopStatsPreview({ variant = 'plausible' }) {
     <div className="w-full max-w-[1200px]">
       <TopStats variant={variant} items={variant === 'colour' ? colour : plausible} selected={sel} onSelect={setSel}>
         <ChartHead title="Unique visitors" view={view} views={[{ id: 'trend', label: 'Unique visitors' }, { id: 'combined', label: 'Combined' }]} onView={setView} />
-        <div className="kol-helper-12 text-fg-48 py-10 text-center">The chart goes here (TrendChart)</div>
+        <div className="kol-mono-12 text-fg-48 py-10 text-center">The chart goes here (TrendChart)</div>
       </TopStats>
     </div>
   )

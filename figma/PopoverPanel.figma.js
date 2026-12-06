@@ -1,10 +1,11 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=1218-116
+// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=1218-114
 // source=packages/component/src/utilities/Popover.jsx
 // component=PopoverPanel
 import figma from 'figma'
 
 const instance = figma.selectedInstance
-const variant = instance.getEnum('float', { "false": "default", "true": "float" })
+// float is a theme (a kol-color mode) since 2026-12-02, no longer a property
+const variant = "default"
 
 export default {
   example: variant === 'float'

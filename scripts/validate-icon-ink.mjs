@@ -84,7 +84,9 @@ for (const f of css) {
   const src = readFileSync(f, 'utf8')
   for (const m of src.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     const sel = m[1].split('*/').pop().trim()
-    if (!ICON_SEL.test(sel)) continue
+    /* what a `:has(…)` names is the CONDITION, not what the rule inks: `.split:has(> .caret:hover) .hop` colours the row's
+     * text, and the row's icon has its own rule (kol-framework.css, 2026-12-06) */
+    if (!ICON_SEL.test(sel.replace(/:has\([^()]*\)/g, ''))) continue
     rules++
     const hit = m[2].match(FG_VAR)
     if (hit) {

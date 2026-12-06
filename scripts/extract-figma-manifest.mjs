@@ -43,7 +43,8 @@ const setsOf = {}
 for (const [key, entry] of Object.entries(composition.sets ?? {})) for (const n of entry?.kol ?? []) (setsOf[n] ||= []).push(key)
 
 function barrels(pkgDir) {
-  const src = join(PKGS, pkgDir, 'src')
+  /* `showcase` is the showcase's Specimen copy (2026-12-05, kol-styleguide left for kol-branding) */
+  const src = pkgDir === 'showcase' ? join(REPO, 'showcase/src/specimen') : join(PKGS, pkgDir, 'src')
   if (!existsSync(join(src, 'index.js'))) return null
   const files = {}
   const walk = (dir) => {
@@ -59,10 +60,10 @@ function barrels(pkgDir) {
 
 const rows = []
 const seen = new Set()
-for (const dir of readdirSync(PKGS).sort()) {
+for (const dir of [...readdirSync(PKGS).sort(), 'showcase']) {
   const files = barrels(dir)
   if (!files) continue
-  const pkg = JSON.parse(readFileSync(join(PKGS, dir, 'package.json'), 'utf8')).name
+  const pkg = dir === 'showcase' ? '@kolkrabbi/kol-styleguide' : JSON.parse(readFileSync(join(PKGS, dir, 'package.json'), 'utf8')).name
   for (const { name, src } of parseBarrelExports(files)) {
     if (!isComponentName(name) || seen.has(name)) continue
     if (EXEMPT[name] && !EXEMPT[name].startsWith('re-export')) continue

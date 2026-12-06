@@ -3,9 +3,9 @@ title: App dev with a local worker
 type: playbook
 status: active
 created: 2026-10-24
-updated: 2026-10-24
+updated: 2026-12-06
 audience: internal
-description: One pnpm dev runs the app and its D1 worker locally — kol-fxr's setup, the rule for every app with a worker
+description: Running an app with its worker
 tags:
   - domain/workflow
   - pattern/workflow

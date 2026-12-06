@@ -39,7 +39,7 @@ export default function MultiSelect({ groups = [], value = {}, onChange, label, 
       role="dialog"
       defaultOpen={defaultOpen}
       closeOnSelect={false}
-      rootClassName={`relative inline-block align-middle ${className}`.trim()}
+      rootClassName={`relative inline-flex align-top ${className}`.trim()}
       trigger={({ open, props }) => (
         <button
           {...props}

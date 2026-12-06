@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** utilities
-- **Real-world usages found:** 20 across 20 files in 5 apps
-- **Weighted inbound:** 60★ across 20 edges — 20×3★
-- **Used in:** kol-client-ac, kol-client-acyr-website, kol-client-kolkrabbi, kol-labs-monorepo, kol-website
+- **Real-world usages found:** 8 across 8 files in 1 apps
+- **Weighted inbound:** 24★ across 8 edges — 8×3★
+- **Used in:** kol-fxr
 
 ## Who depends on this
 
@@ -12,19 +12,14 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-apps/kol-client-ac/src/editor/modes/compose/Compose.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/editor/modes/palette/ComboLab.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/editor/modes/pattern/PatternLab.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/editor/modes/type/TypeLab.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/modes/compose/Compose.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/modes/palette/ComboLab.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/modes/pattern/PatternLab.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/modes/type/TypeLab.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/src/editor/modes/palette/ComboLab.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/src/editor/modes/pattern/PatternLab.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/src/editor/modes/type/TypeLab.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/src/pages/Compose.jsx` |
-| … | | _8 more_ |
+| 3 | 1 | `kol-fxr/src/editor/pages/Editor.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/pages/Labs.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/pages/Morph.jsx` |
+| 3 | 1 | `kol-fxr/src/monitor/rack/VideoModulo.jsx` |
+| 3 | 1 | `kol-fxr/src/pages/DevWriteTop.jsx` |
+| 3 | 1 | `kol-fxr/src/tune/TunerScreen.jsx` |
+| 3 | 1 | `kol-fxr/src/typelab/TypeScreen.jsx` |
+| 3 | 1 | `kol-fxr/src/writer/Writer.jsx` |
 
 ## Import
 
@@ -34,26 +29,45 @@ import { EditorShell } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-ac/src/editor/modes/compose/Compose.jsx`:
+From `kol-fxr/src/editor/pages/Editor.jsx`:
 
 ```jsx
-<EditorShell registry={COMPOSE_REGISTRY} />
+<EditorShell variant="kolbox"
+      left={(
+        <>
+        {/* the layer menu on a row and on the canvas (round 4, W1); mounted with the rail so a collapsed rail keeps it */}
+        <LayerMenuHost />
 ```
 
-From `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/modes/palette/ComboLab.jsx`:
+From `kol-fxr/src/editor/pages/Labs.jsx`:
 
 ```jsx
-<EditorShell registry={PALETTE_REGISTRY} />
+<EditorShell variant="kolbox"
+      toolbar={<LabsTransport railsHidden={railsHidden} onRails={() => setRailsHidden((v) => !v)} />
 ```
 
-From `kol-apps/kol-client-kolkrabbi/src/editor/modes/pattern/PatternLab.jsx`:
+From `kol-fxr/src/editor/pages/Morph.jsx`:
 
 ```jsx
-<EditorShell registry={PATTERN_REGISTRY} />
+<EditorShell variant="kolbox"
+      canvasFooter={timelineOn && <MorphTimeline morph={morph} onClose={() => setTimelineOn(false)} />
 ```
 
-From `kol-apps/kol-labs-monorepo/apps/generator/src/editor/modes/type/TypeLab.jsx`:
+From `kol-fxr/src/monitor/rack/VideoModulo.jsx`:
 
 ```jsx
-<EditorShell registry={TYPE_REGISTRY} />
+<EditorShell variant="kolbox"
+      toolbar={<ToolDockMonitor tools={tools} />
+```
+
+From `kol-fxr/src/tune/TunerScreen.jsx`:
+
+```jsx
+<EditorShell
+        left={left && (
+          <RailResize token="kol-kolbox-rail-left" side="left">
+            <Rail side="left" aria-label="Form" header={header}>
+              {s && (tab === 'generate'
+                /* Generate: the 24 rolls to pick from (the panel's own section, moved to this rail) */
+                ? <SystemRolls values={s.gen} onPick={(n) => store.set((t) => ({ gen: systemWrite(t.gen, 'random', n) }))} />
 ```

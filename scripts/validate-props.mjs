@@ -62,7 +62,9 @@ function walk(dir, out = []) {
 /* EXPORTED components only. An internal helper is not a public contract, and
  * pairing a component's docblock with the little `FadeImg` defined under it was
  * the second wave of false positives this gate produced on itself. */
-const DEFS = /\/\*\*([\s\S]*?)\*\/\s*export\s+(?:default\s+)?(?:function\s+(\w+)\s*\(\{([\s\S]*?)\}\)|const\s+(\w+)\s*=\s*\(\{([\s\S]*?)\}\)\s*=>)/g
+/* ONE docblock, never two: the lazy `[\s\S]*?` ran past a block's own closing mark to the next exported signature, so
+ * ColumnBrowser's file-top docblock and `stackRows`' were both read against `ResizeHandle` (30 false P1s, 2026-12-06). */
+const DEFS = /\/\*\*((?:(?!\*\/)[\s\S])*?)\*\/\s*export\s+(?:default\s+)?(?:function\s+(\w+)\s*\(\{([\s\S]*?)\}\)|const\s+(\w+)\s*=\s*\(\{([\s\S]*?)\}\)\s*=>)/g
 
 const IDENT = /^[A-Za-z_$][\w$]*$/
 

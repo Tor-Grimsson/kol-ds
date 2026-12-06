@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-dashboards`
 - **Category:** cards
-- **Real-world usages found:** 133 across 10 files in 2 apps
-- **Weighted inbound:** 39★ across 10 edges — 9×4★ · 1×3★
-- **Used in:** kol-labs-monorepo, kol-website
+- **Real-world usages found:** 6 across 2 files in 2 apps
+- **Weighted inbound:** 8★ across 2 edges — 2×4★
+- **Used in:** kol-chess, kol-website
 
 ## Who depends on this
 
@@ -12,16 +12,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 30 | `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/MetricsLive.jsx` |
-| 4 | 30 | `kol-website/apps/web/src/routes/Metrics.jsx` |
-| 4 | 28 | `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardMetrics.jsx` |
-| 4 | 12 | `kol-apps/kol-labs-monorepo/apps/chess/src/pages/ChessMetrics.jsx` |
-| 4 | 12 | `kol-website/_tmp/workshop-museum-elder/routes/workshop/ChessMetrics.jsx` |
-| 4 | 6 | `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardAnalysis.jsx` |
-| 4 | 6 | `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardPerformance.jsx` |
-| 4 | 4 | `kol-apps/kol-labs-monorepo/apps/metrics/src/pages/DashboardComponents.jsx` |
-| 4 | 4 | `kol-website/apps/web/src/routes/workshop/DashboardComponents.jsx` |
-| 3 | 1 | `kol-website/apps/web/src/routes/workshop/DashboardMetricsSetup.jsx` |
+| 4 | 3 | `kol-chess/src/stats/StatsPage.jsx` |
+| 4 | 3 | `kol-website/apps/record/src/components/DashboardMetrics.jsx` |
 
 ## Import
 
@@ -31,39 +23,48 @@ import { DashMetricCard } from '@kolkrabbi/kol-dashboards'
 
 ## Real usage
 
-From `kol-apps/kol-labs-monorepo/apps/chess/src/pages/ChessMetrics.jsx`:
+From `kol-chess/src/stats/StatsPage.jsx`:
 
 ```jsx
-<DashMetricCard className="h-full" label="Win rate" value={`${l.winRate.toFixed(1)}%`}
-      delta={`${l.wins.toLocaleString()} wins`} borderColor="var(--kol-palette-green)" />
+<DashMetricCard
+              label="Games played"
+              value={stats.totals.games.toLocaleString()}
+              delta={`${stats.totals.win.toLocaleString()}W · ${stats.totals.draw.toLocaleString()}D · ${stats.totals.loss.toLocaleString()}L`}
+            />
 ```
 
-From `kol-website/_tmp/workshop-museum-elder/routes/workshop/ChessMetrics.jsx`:
+From `kol-website/apps/record/src/components/DashboardMetrics.jsx`:
 
 ```jsx
-<DashMetricCard className="h-full" label="Draw rate" value={`${l.drawRate.toFixed(1)}%`}
-      delta={`${l.draws.toLocaleString()} draws`} borderColor="var(--kol-palette-blue)" />
+<DashMetricCard label="Pageviews" value={nf(t.pageviews)} delta={`last ${data.range} days`} borderColor="var(--kol-palette-green)"
+              sparkline={series.length > 2 ? <Sparkline data={series.map((d) => d.pageviews)} height={24} fill color="var(--kol-palette-green)" />
 ```
 
-From `kol-apps/kol-labs-monorepo/apps/chess/src/pages/ChessMetrics.jsx`:
+From `kol-chess/src/stats/StatsPage.jsx`:
 
 ```jsx
-<DashMetricCard className="h-full" label="Avg rating" value={l.avgRating.toLocaleString()}
-      delta={`Opp avg ${l.avgOpponentRating.toLocaleString()}`} borderColor="var(--kol-palette-purple)"
-      sparkline={l.ratingTrend.length > 2
-        ? <Sparkline data={l.ratingTrend.map(d => d.count)} height={28} fill color="var(--kol-palette-purple)" />
+<DashMetricCard
+              label="Win rate"
+              value={formatPercent(stats.totals.winPct)}
+              delta={`as White ${formatPercent(stats.colours.white.winPct)} · as Black ${formatPercent(stats.colours.black.winPct)}`}
+              borderColor={GREEN}
+            />
 ```
 
-From `kol-apps/kol-labs-monorepo/apps/chess/src/pages/ChessMetrics.jsx`:
+From `kol-chess/src/stats/StatsPage.jsx`:
 
 ```jsx
-<DashMetricCard className="h-full" label="Total games" value={formatCompactNumber(l.totalGames)}
-      delta={`${l.uniqueOpponents.toLocaleString()} opponents`} borderColor="var(--kol-palette-orange)" />
+<DashMetricCard
+              label={`Peak rating · ${stats.dominantClass}`}
+              value={String(stats.rating.peak?.rating ?? '—')}
+              delta={`${monthLabel(stats.rating.peak?.month)} · avg opponent ${stats.records.avgOpponentRating}`}
+              borderColor={YELLOW}
+              sparkline={<Sparkline data={stats.rating.series.map((p) => p.y)} height={28} />
 ```
 
-From `kol-apps/kol-labs-monorepo/apps/chess/src/pages/ChessMetrics.jsx`:
+From `kol-website/apps/record/src/components/DashboardMetrics.jsx`:
 
 ```jsx
-<DashMetricCard className="h-full" label="Months tracked" value={l.monthsTracked.toLocaleString()}
-      delta="Continuous record" />
+<DashMetricCard label="Visitors" value={nf(t.visitors)} delta={`last ${data.range} days`} borderColor="var(--kol-palette-blue)"
+              sparkline={series.length > 2 ? <Sparkline data={series.map((d) => d.visitors)} height={24} fill color="var(--kol-palette-blue)" />
 ```

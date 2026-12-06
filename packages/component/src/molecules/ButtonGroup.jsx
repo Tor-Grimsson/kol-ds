@@ -1,5 +1,5 @@
 /**
- * ButtonGroup — the one component for a group of buttons (plan-2026-11-06-buttons-page 2.7; the user,
+ * ButtonGroup — A group of buttons in one layout. the one component for a group of buttons (plan-2026-11-06-buttons-page 2.7; the user,
  * 2026-11-06: *"button group CAN be segmented toggle … just by the fact it wraps multiple buttons"*).
  * Five layouts:
  *

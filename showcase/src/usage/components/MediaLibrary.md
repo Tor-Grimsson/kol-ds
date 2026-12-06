@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
-- **Real-world usages found:** 1 across 1 files in 1 apps
-- **Weighted inbound:** 3★ across 1 edges — 1×3★
-- **Used in:** kol-website
+- **Real-world usages found:** 8 across 8 files in 3 apps
+- **Weighted inbound:** 24★ across 8 edges — 8×3★
+- **Used in:** kol-branding, kol-fxr, kol-website
 
 ## Who depends on this
 
@@ -12,7 +12,14 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-website/apps/brand/src/pages/Library.jsx` |
+| 3 | 1 | `kol-branding/apps/brand-hub/src/App.jsx` |
+| 3 | 1 | `kol-branding/fixtures/media-fixture/src/tool.jsx` |
+| 3 | 1 | `kol-branding/fixtures/media-fixture/src/wiring.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-deck/src/SlideInspector.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-resume/src/pages/ResumeLibrary.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/library/FilesDialog.jsx` |
+| 3 | 1 | `kol-website/apps/record/src/brand/pages/Library.jsx` |
+| 3 | 1 | `kol-website/apps/record/src/brand/pages/LibraryBrowse.jsx` |
 
 ## Import
 
@@ -22,8 +29,64 @@ import { MediaLibrary } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-website/apps/brand/src/pages/Library.jsx`:
+From `kol-branding/packages/kol-deck/src/SlideInspector.jsx`:
 
 ```jsx
-<MediaLibrary variant="page" client={mediaClient} />
+<MediaLibrary
+                variant="modal"
+                open={picking}
+                client={mediaClient}
+                accept="image"
+                onClose={() => setPicking(false)}
+                onSelect={(url) => set('src')(url)}
+              />
+```
+
+From `kol-fxr/src/editor/library/FilesDialog.jsx`:
+
+```jsx
+<MediaLibrary
+          variant="browse"
+          client={client}
+          title="Files"
+          searchPlaceholder="Search files"
+          refreshKey={refreshKey}
+          prefix={prefix}
+          onPrefix={setPrefix}
+          view={view}
+          onViewChange={onViewChange}
+          settings={settings}
+          onSettingsChange={setSettings}
+          fileActions={fileActions}
+          onPickFile={setPicked}
+          thumbnailFor={thumbnailFor}
+        />
+```
+
+From `kol-website/apps/record/src/brand/pages/Library.jsx`:
+
+```jsx
+<MediaLibrary
+        variant="library"
+        client={mediaClient}
+        title="Library"
+        defaults={{ layout: 'grid' }}
+        headerActions={
+          <Button tone="inverted" size="sm" href="https://media.kolkrabbi.io" iconRight="external-link" iconSize={14} target="_blank" rel="noreferrer">
+            Open admin
+          </Button>
+        }
+      />
+```
+
+From `kol-branding/apps/brand-hub/src/App.jsx`:
+
+```jsx
+<MediaLibrary variant="explorer" {...media.props} {...tool.props} settings={view} onSettingsChange={setView} prefix={prefix} onPrefix={setPrefix} className="gap-10" />
+```
+
+From `kol-branding/fixtures/media-fixture/src/tool.jsx`:
+
+```jsx
+<MediaLibrary variant="explorer" {...media.props} {...tool.props} … />
 ```

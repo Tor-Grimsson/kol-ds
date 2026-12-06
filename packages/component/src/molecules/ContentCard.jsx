@@ -613,7 +613,8 @@ function ContentCardDefault({
  * geometry is Figma's file browser card, measured (plan-2026-11-23 W6): the cover 16:9 (167 on Figma's 297 card; the
  * file's thumbnail whole, fitted and centred on oq-08), the 24 mark and buttons 16 in from the cover's corners, the foot
  * 59 with 12 / 16 padding: the file glyph, the name and the meta line 2 under it. Opens on a double click or Enter. kolbox's words, which the
- * default card has no twin for: `file` { id, name, thumb, modified, size, mark: { icon, label } }, `onOpen(file)`,
+ * default card has no twin for: `file` { id, name, thumb, modified, size, mark: { icon, label } } (`mark.icon` a node, the
+ * slot, or a name of your icons; an identity mark's name no longer resolves), `onOpen(file)`,
  * `onDownload(file)` (the download beside the star), `onSettings(file)` (the cog), `onRemove(file)` (the trash under
  * it), `onStar(file)` (the star, lit while `file.starred`), `onMenu(file, event)` (right click); each part drawn only when
  * given. `file.icon` names the foot's glyph (default `file`; a folder card passes `folder`). `media`, a node drawn
@@ -651,7 +652,7 @@ function ContentCardRecord({ file, media, meta, onOpen, onDownload, onStar, onSe
           <span className="absolute top-4 left-4">
             <Tooltip label={file.mark.label}>
               <span role="img" aria-label={file.mark.label} className="kol-content-card-mark kol-content-card-on-panel flex size-6 items-center justify-center" data-file-mark>
-                <IconGlyph name={file.mark.icon} />
+                {typeof file.mark.icon === 'string' ? <IconGlyph name={file.mark.icon} /> : file.mark.icon}
               </span>
             </Tooltip>
           </span>

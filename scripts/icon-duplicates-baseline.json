@@ -1,6 +1,11 @@
 {
   "written": "2026-11-20",
   "allowed": {
+    "padding-horizontal padding-vertical": "one base, another setting: turned 90 (auto layout's padding pair, measured from picture 15, 2026-12-05)",
+    "atomic-organism-blocks edit-object": "two ideas on one corner-node square: atomic design's organism (square blocks, 5 outer) and Figma's Edit object (round nodes, 6 outer, measured from his selection head picture 2026-12-05)",
+    "circles-grid flow-grid": "two ideas on a two by two: a fill style of four circles, and auto layout's grid flow of four rounded squares (measured from picture 15, 2026-12-05)",
+    "flow-horizontal flow-vertical": "one base, another setting: mirrored, turned 270 (auto layout's flows, one family measured from picture 15, 2026-12-05)",
+    "letter-a seq-a": "two ideas on one letter: the type glyph at the 12-unit cap height of bold and italic, and step A of the sequence set (letter-a redrawn 2026-12-05)",
     "chess-bishop chess-pawn": "one chess foot, a different piece on it (W9 round three, the foot is the Chess base)",
     "image image-minus": "image-minus is the image base cut for a minus badge (W9 round three)",
     "navigation pointer-node": "two ideas on one arrow shape: a location arrow and a cursor",

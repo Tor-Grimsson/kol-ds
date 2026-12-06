@@ -112,7 +112,7 @@ export default function Foundations() {
           {RADII.map((t) => (
             /* a radius specimen, not a color — drawn inline like the shadow row below */
             <div key={t.token} className="kol-swatch">
-              <div className="kol-swatch-chip relative border border-fg-08" style={{ background: 'var(--kol-fg-08)', borderRadius: `var(${t.token})` }} />
+              <div className="kol-swatch-chip relative border border-fg-08 bg-fg-08" style={{ borderRadius: `var(${t.token})` }} />
               <div className="kol-swatch-meta kol-helper-10">
                 {t.label && <span className="text-meta">{t.label}</span>}
                 {shown(val(t.token)) && <span className="text-strong font-semibold">{shown(val(t.token))}</span>}

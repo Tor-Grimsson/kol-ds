@@ -211,7 +211,7 @@ function LabeledControlSectionRail({ label, end, className = '', children }) {
       data-rail-section={label ?? ''}
     >
       {(label || end) && (
-        <header className="flex h-10 items-center pr-2 pl-4">
+        <header className="flex h-10 items-center pr-2 pl-4" data-rail-head>
           <h3 className="kol-section-title--rail min-w-0 flex-1 truncate">{label}</h3>
           {end && <span className="flex shrink-0 items-center gap-1">{end}</span>}
         </header>
@@ -241,7 +241,7 @@ function LabeledControlSectionBody({ label, end, variant, divided = false, gap, 
     return (
       <Tag data-labeled-control-section="" className={`flex flex-col ${SETTINGS_GAP[gap] ?? 'gap-[15px]'} ${divided ? 'pb-[22px] mb-[18px] border-b border-oq-16 last:border-b-0 last:mb-0' : ''} ${className}`.replace(/\s+/g, ' ').trim()} {...rest}>
         {(hasLabel || end) && (
-          <div className="flex items-baseline justify-between gap-4 pr-3">
+          <div className="flex items-baseline justify-between gap-4 pr-3" data-rail-head>
             {hasLabel && (typeof label === 'string' ? <h3 className="text-[12px] leading-[15px] font-semibold text-fg-96 font-(family-name:--kol-font-family-sans)">{label}</h3> : label)}
             {end && (typeof end === 'string' ? <span className="text-[10px] leading-[12px] text-oq-64 font-(family-name:--kol-font-family-sans)">{end}</span> : end)}
           </div>
@@ -391,7 +391,7 @@ export function SettingsGroup({ title, note, ruled = true, className = '', child
   return <LabeledControlSection variant="settings" label={title} end={note} divided={ruled} className={className}>{children}</LabeledControlSection>
 }
 
-/** SettingsDisclosure — the settings window's group that starts closed (`Dialog variant="settings"`, W7.2):
+/** SettingsDisclosure — A settings group that starts closed. the settings window's group that starts closed (`Dialog variant="settings"`, W7.2):
  *  `LabeledControlSection variant="settings"` whose label is the toggle — the 12 chevron, the title, its note right
  *  (plan-2026-11-12-float-rails-figma W13.1; it typed a 16px › until then). Lives here beside the section it draws. */
 export function SettingsDisclosure({ label, note, open, onToggle, children }) {

@@ -51,6 +51,7 @@
     "access": "public"
   },
   "scripts": {
-    "test": "node src/signal/signal.test.mjs"
+    "test": "node src/signal/signal.test.mjs",
+    "prepublishOnly": "node ../../scripts/validate-all.mjs"
   }
 }

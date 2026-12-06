@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { SpecimenSample, SpecimenSpec } from '@kolkrabbi/kol-styleguide'
+import { SpecimenSample, SpecimenSpec } from '../specimen/index.js'
 
 export const meta = {
   title: 'Type scale',

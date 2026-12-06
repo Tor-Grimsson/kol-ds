@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 8 across 5 files in 2 apps
-- **Weighted inbound:** 15★ across 5 edges — 5×3★
-- **Used in:** kol-client-kolkrabbi, kol-website
+- **Real-world usages found:** 4 across 4 files in 3 apps
+- **Weighted inbound:** 12★ across 4 edges — 4×3★
+- **Used in:** kol-foundry, kol-fxr, kol-website
 
 ## Who depends on this
 
@@ -12,11 +12,10 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 2 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/layout/ShellHeader.jsx` |
-| 3 | 2 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/molecules/InputPreview.jsx` |
-| 3 | 2 | `kol-website/_tmp/workshop-museum-elder/components/workshop/molecules/InputPreview.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/layout/ShellSearchOverlay.jsx` |
-| 3 | 1 | `kol-website/_tmp/2026-08-08-workshop-system-elder/workshop-system/shell/WorkshopHeader.jsx` |
+| 3 | 1 | `kol-foundry/tools/kol-typelab/src/pages/Home.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/tabs/TabsDocument.jsx` |
+| 3 | 1 | `kol-website/apps/metric/src/dashboard/Behaviours.jsx` |
+| 3 | 1 | `kol-website/apps/web/src/components/content/WorkViewToggle.jsx` |
 
 ## Import
 
@@ -26,51 +25,37 @@ import { SearchInput } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/layout/ShellHeader.jsx`:
+From `kol-foundry/tools/kol-typelab/src/pages/Home.jsx`:
+
+```jsx
+<SearchInput variant="float" size="md" className="!h-9 w-full !rounded-lg" placeholder="Search projects" value={query}
+              onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} />
+```
+
+From `kol-website/apps/web/src/components/content/WorkViewToggle.jsx`:
 
 ```jsx
 <SearchInput
-                value={searchQuery || ''}
-                onChange={(e) => onSearch(e.target.value)}
-                placeholder="Search..."
-              />
+        expanding
+        size="lg"
+        iconSize={16}
+        open={open}
+        onOpenChange={handleOpenChange}
+        value={query}
+        onChange={(e) => onQuery?.(e.target.value)}
+        placeholder={placeholder}
+        triggerLabel="Search projects"
+      />
 ```
 
-From `kol-website/_tmp/2026-08-08-workshop-system-elder/workshop-system/shell/WorkshopHeader.jsx`:
+From `kol-fxr/src/editor/tabs/TabsDocument.jsx`:
 
 ```jsx
-<SearchInput
-                  className="shrink-0 self-center"
-                  aria-label="Search"
-                  {...(search === true ? {} : search)}
-                />
+<SearchInput variant="outline" size="sm" value={q} onChange={(e) => setQ(e.target?.value ?? e)} onClear={() => setQ('')} placeholder="Search tabs" shortcutHint="⇧⌘Y" />
 ```
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/layout/ShellSearchOverlay.jsx`:
+From `kol-website/apps/metric/src/dashboard/Behaviours.jsx`:
 
 ```jsx
-<SearchInput
-          bare
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search…"
-          onKeyDown={handleKeyDown}
-          autoFocus
-        />
-```
-
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/molecules/InputPreview.jsx`:
-
-```jsx
-<SearchInput
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search…"
-          />
-```
-
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/molecules/InputPreview.jsx`:
-
-```jsx
-<SearchInput value={query} onChange={(e) => setQuery(e.target.value)} />
+<SearchInput variant="outline" size="sm" value={q} onChange={(e) => setQ(e.target?.value ?? e)} onClear={() => setQ('')} placeholder="Search" />
 ```

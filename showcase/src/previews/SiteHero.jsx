@@ -1,6 +1,6 @@
 import { SiteHero } from '@kolkrabbi/kol-framework'
 import { Button } from '@kolkrabbi/kol-component'
-import logomark from '@kolkrabbi/kol-icons/identity/kolkrabbi/kolkrabbi-logomark.svg?url'
+import logomark from '@kolkrabbi/kol-identity/svg/kolkrabbi/kolkrabbi-logomark.svg?url'
 
 export const stage = 'full'
 

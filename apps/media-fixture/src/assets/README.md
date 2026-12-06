@@ -20,7 +20,6 @@ All published under `@kolkrabbi/*`. The UI tier is a four-layer stack — `theme
 | `kol-dashboards` | Domain | Analytics — card family, hand-rolled SVG charts (no d3), `MetricsDashboard`. |
 | `kol-chess` | Domain | Chess board + apparatus + pieces + a bundled `./data` adapter. |
 | `kol-content` | Domain | CMS — the `/stack` (blog) + `/work` (portfolio) Sanity streams. |
-| `kol-foundry` | Domain | Type-specimen apparatus + the font-facing set (TextPressure, TypeSample, …). |
 | `kol-store` | Domain | Commerce — `ProductDetailLayout`, `PriceDisplay`, marquee. |
 | `kol-media-client` | Client | Read-only client for the kol-media CDN. Plain ESM, no React. |
 | `kol-brand-template` | Brand | The brand-manifest schema — the blank slate copied per client. |
@@ -53,7 +52,6 @@ CSS cascade order is load-bearing — import in exactly this order:
 @source "../node_modules/@kolkrabbi/kol-component/src";
 @source "../node_modules/@kolkrabbi/kol-content/src";
 @source "../node_modules/@kolkrabbi/kol-dashboards/src";
-@source "../node_modules/@kolkrabbi/kol-foundry/src";
 @source "../node_modules/@kolkrabbi/kol-framework/src";
 @source "../node_modules/@kolkrabbi/kol-icons/src";
 @source "../node_modules/@kolkrabbi/kol-store/src";

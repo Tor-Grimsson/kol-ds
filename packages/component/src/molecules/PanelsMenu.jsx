@@ -2,7 +2,7 @@ import Button from '../atoms/Button.jsx'
 import ModalHeader from './ModalHeader.jsx'
 
 /**
- * PanelsMenu — Which panels are shown, and the button that changes it. `Side panel · Hidden · Show` (float-everything
+ * PanelsMenu — A menu listing panels with their show state. Which panels are shown, and the button that changes it. `Side panel · Hidden · Show` (float-everything
  * W4 row 57, 2026-11-04 — the exploration's workspace panels menu). A float sheet (`--kol-app-menu-r`, 16 in) with
  * a ModalHeader (no avatar) and one row per panel on the list radius: the panel's name over its meta at the left, its state in the
  * middle, its action as a float button at the end — `primary` draws the inverted capsule (the one the user most

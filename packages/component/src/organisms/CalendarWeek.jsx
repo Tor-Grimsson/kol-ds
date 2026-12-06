@@ -3,7 +3,7 @@ import { toDate, addDays, sameDay, weekStart, WEEKDAYS } from './calendarDates.j
 /* taxonomy-ok: organism — a whole calendar region: seven day columns and the running list */
 
 /**
- * CalendarWeek — A week as seven columns, and what runs through it. `MON 2 … SUN 8` (float-everything W11 row 160,
+ * CalendarWeek — A week as seven day columns. A week as seven columns, and what runs through it. `MON 2 … SUN 8` (float-everything W11 row 160,
  * 2026-11-04 — style-float--kol-ds-ui W2.11 `Week calendar`). On the page ground at the sheet radius: each column 20 in, the
  * weekday in `kol-app-ruler` (fg-64), the date in Inter 17 under it (today on a 32 disc of the ink), the day's events
  * as fg-16 chips on the list radius; Saturday and Sunday on fg-02. With no events, `empty` sits along the columns'
@@ -57,7 +57,7 @@ export default function CalendarWeek({ week, today, events = [], empty, running 
           <span className="kol-app-ruler uppercase text-fg-64">{runningLabel}</span>
           {running.map((r, i) => (
             <div key={i} className="flex h-[92px] items-center gap-4 rounded-2xl bg-surface-secondary px-5">
-              <span className="h-[38px] w-[7px] shrink-0 rounded-[4px] bg-fg-64" />
+              <span className="h-[38px] w-[7px] shrink-0 rounded-[var(--kol-radius-4)] bg-fg-64" />
               <span className="flex min-w-0 flex-1 flex-col gap-1">
                 <span className="kol-app-body-lg truncate text-fg-emphasis">{r.label}</span>
                 {r.meta && <span className="kol-app-ruler text-fg-64">{r.meta}</span>}

@@ -9,7 +9,7 @@ import ThemeToggle from '../ThemeToggle.jsx'
 gsap.registerPlugin(useGSAP)
 
 /**
- * TakeoverMenu — the site's ONE navigation surface, extracted from Navbar so
+ * TakeoverMenu — The site's full-screen navigation menu. the site's ONE navigation surface, extracted from Navbar so
  * other chromes (workshop) can mount the same menu without carrying the top
  * bar. Full-bleed opaque takeover (ref. roscoproduction.com): big logomark
  * top-left, studio block + instagram + theme toggle bottom-left, the seven

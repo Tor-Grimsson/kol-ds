@@ -3,7 +3,7 @@ import { toDate, addDays, sameDay, weekStart, daysBetween, WEEKDAYS } from './ca
 /* taxonomy-ok: organism — a whole calendar region: weekday head, six week rows, event bars */
 
 /**
- * CalendarMonth — A month as a grid of weeks, with what runs across them. `MON … SUN` over six rows (float-everything
+ * CalendarMonth — A month as a grid of weeks. A month as a grid of weeks, with what runs across them. `MON … SUN` over six rows (float-everything
  * W11 row 159, 2026-11-04 — style-float--kol-ds-ui W2.11 `Month calendar`). On the page ground (`bg-surface-primary`) at the
  * sheet radius: a 40 head of weekdays in `kol-app-ruler` (fg-64), then one 60 row per week — the date in mono 11
  * at 16 in (fg-64; outside the month fg-40), today on a 25 disc of the ink, Saturday and Sunday on fg-02. An event is a
@@ -62,7 +62,7 @@ export default function CalendarMonth({ month, today, events = [], weekdays = WE
               )
             })}
             {bars.map((b, i) => (
-              <span key={i} className="kol-app-label pointer-events-none absolute flex h-4 items-center truncate rounded-[4px] bg-fg-16 px-2 text-[10px] leading-none text-fg-emphasis"
+              <span key={i} className="kol-app-label pointer-events-none absolute flex h-4 items-center truncate rounded-[var(--kol-radius-4)] bg-fg-16 px-2 text-[10px] leading-none text-fg-emphasis"
                 style={{ top: 38 + b.lane * 20, left: `calc(${(b.a / 7) * 100}% + 8px)`, width: `calc(${((b.b - b.a + 1) / 7) * 100}% - 16px)` }}>
                 {b.label}
               </span>

@@ -14,7 +14,7 @@ export default function ModalShellPreview({ variant = 'lift' }) {
       footer={(
         <div className="flex justify-end gap-2">
           <Button size="sm" tone="ghost">Cancel</Button>
-          <Button size="sm" tone="inverted">OK</Button>
+          <Button size="sm">OK</Button>
         </div>
       )}>
       <p className="kol-mono-12 text-fg-64">The body. Any overlay draws its parts on this one panel.</p>

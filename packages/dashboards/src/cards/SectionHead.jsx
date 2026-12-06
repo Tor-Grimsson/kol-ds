@@ -1,4 +1,4 @@
-/** SectionHead — a float card's head: the title with its count, a meta line or description under it, a value at the
+/** SectionHead — A float card's head with title and controls. a float card's head: the title with its count, a meta line or description under it, a value at the
  * right, the card's controls and the fold chevron (float-everything W7 row 98, 2026-11-04; the exploration's "Briefs ·
  * 1 · ··· · ⌃").
  *

@@ -11,7 +11,7 @@ const MIN_H = {
 }
 
 /**
- * ButtonGrip — The handle a row is reordered by (ButtonGripPart, kol-fxr 2026-12-03, his answer: the grip stands). A button
+ * ButtonGrip — The handle a row is reordered by. The handle a row is reordered by (ButtonGripPart, kol-fxr 2026-12-03, his answer: the grip stands). A button
  * 20 wide by its row's height, your icons' `drag-handle` at 12, no ground; the host starts its drag from `onPointerDown`
  * (with `usePointerSort`, exported beside it) and ArrowUp and ArrowDown call `onMove(-1)` and `onMove(1)`. A press never
  * reaches the row (it would select it). StepList's rows draw it, so there is one grip.

@@ -136,7 +136,6 @@ const PKG_TAG = {
   chess: 'domain/chess',
   content: 'domain/content',
   dashboards: 'domain/dashboards',
-  foundry: 'domain/foundry',
   store: 'domain/store',
   styleguide: 'domain/styleguide',
   framework: 'pattern/app-shell',

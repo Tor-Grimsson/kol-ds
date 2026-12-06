@@ -3,7 +3,7 @@ title: Site frame
 type: reference
 status: active
 created: 2026-10-24
-updated: 2026-10-29
+updated: 2026-12-06
 description: The frame a site stands in
 aliases:
   - site frame
@@ -18,12 +18,11 @@ sources:
   - packages/framework/src/LinkPreview.jsx
   - packages/framework/src/documentTabs.js
   - packages/framework/src/documentFiles.js
-  - packages/styleguide/src/DocumentIndex.jsx
+  - packages/framework/src/DocumentIndex.jsx
   - packages/framework/src/documentLibrary.js
-  - packages/styleguide/src/DocumentLibrary.jsx
   - packages/component/src/molecules/PageControls.jsx
   - packages/theme/kol-typography.css
-  - apps/site-hub/src/App.jsx
+  - apps/layouts/src/site/App.jsx
   - showcase/src/nav/placements.js
 tags:
   - domain/compositions
@@ -34,12 +33,12 @@ related:
   - "[[16-app-anatomy|App anatomy]]"
   - "[[../../operations/07-apps-tier/08-site-adoption|Site adoption]]"
   - "[[23-website-frame|Website frame]]"
-  - "[[20-document|Document page]]"
+  - "[[20-markdown-page|Markdown page]]"
 ---
 
 # Site frame
 
-A site is `SiteLayout` plus a nav tree and routes. That is the whole contract: the frame draws the rail, the plane, the phone drawer, the TOC rail and the width rungs; the tree says what the rail holds; the pages are composed from the parts below. `apps/site-hub` is the reference, as `apps/studio-hub` is for the Studio.
+A site is `SiteLayout` plus a nav tree and routes. That is the whole contract: the frame draws the rail, the plane, the phone drawer, the TOC rail and the width rungs; the tree says what the rail holds; the pages are composed from the parts below. The site hub (`apps/layouts`, `/site/hub`) is the reference, as the studio hub (`/app/studio`) is for the Studio.
 
 ## The parts
 
@@ -51,12 +50,12 @@ A site is `SiteLayout` plus a nav tree and routes. That is the whole contract: t
 | `CategoryPage` | kol-framework | the foldernote's page: the category's label and lede over its pages as the article card, read from the tree; `view="toc"` lists every page in the rail's order (groups as sub-headings), `list` as a table, `head` `hero` · `section` · `none` · a node (0.65.0; site-hub's Mission log `/log`) |
 | `PageControls` | kol-component | a page's own controls in one sticky strip — toggles, views, count, jump, legend |
 | `.kol-sheet` | kol-theme | the document voice (kol-atlas's Research-Spec), beside `.kol-prose` the article voice |
-| `MarkdownPage` · `LinkPreview` · `documentTabs` · `documentFiles` | kol-framework | a markdown file as `.kol-sheet`, the hover card for its links, a folder's markdown as page rows and its PDFs and images as file rows — [[20-document\|Document page]] |
-| `DocumentIndex` | kol-styleguide | a folder's pages as the brand book's contents cards |
-| `documentLibrary` · `DocumentLibrary` · `DocumentView` | kol-framework · kol-styleguide | a library of documents — a table per folder with kind, date, language, the originals in Quick Look and the markdown — and the open document with the same buttons — [[20-document\|Document page]] |
+| `MarkdownPage` · `LinkPreview` · `documentTabs` · `documentFiles` | kol-framework | a markdown file as `.kol-sheet`, the hover card for its links, a folder's markdown as page rows and its PDFs and images as file rows |
+| `DocumentIndex` | kol-framework | a folder's pages as the brand book's contents cards |
+| `documentLibrary` | kol-framework | a library of documents as data: a table per folder with kind, date, language, the originals and the markdown. `DocumentLibrary` and `DocumentView`, which draw it, are kol-styleguide's, in kol-branding since 2026-12-05 |
 | `SiteHero` | kol-framework | a site's landing — image, wash, mark, name, tagline, actions (0.61.0) |
 | `PageHero` · `PageHeader` | kol-framework · kol-component | the brand book's opening band (`size="compact"` drops the band's height for an ordinary page head, 0.65.0); the page header at the top of every other page |
-| `BrandBook` · `BrandAssets` | kol-styleguide | the brand pages, chapters on the rail |
+| `BrandBook` · `BrandAssets` | kol-styleguide, in kol-branding since 2026-12-05 | the brand pages, chapters on the rail |
 
 ## Pages
 
@@ -66,21 +65,12 @@ Every page that fits SiteLayout, from `showcase/src/nav/placements.js` (the list
 | Page | Placement |
 |---|---|
 | `SiteHero` | runs here today |
-| `Brand` | runs here today |
-| `LayoutGuide` | runs here today |
 | `PageHero` | fits, placed for review |
 | `SectionText` | runs here today |
 | `PageSection` | runs here today |
 | `CategoryPage` | runs here today |
 | `MarkdownPage` | fits, placed for review |
 | `DocumentIndex` | runs here today |
-| `DocumentLibrary` | fits, placed for review |
-| `A4Pages` | fits, placed for review |
-| `ResumeLibrary` | runs here today |
-| `ResumeSource` | runs here today |
-| `ResumeTreatment` | runs here today |
-| `KitPreview` | fits, placed for review |
-| `Decks` | runs here today |
 | `Notes` | runs here today |
 | `MediaLibrary` | runs here today |
 | `TimeSet` | fits, placed for review |
@@ -117,9 +107,11 @@ Every row is overridable (kol-component 0.317.0). With none passed, the rail ren
 | `className` / `title` | node | — | a class on the row; a tooltip when the label truncates |
 | `external` | node with `to` | — | the external-link glyph, opens a new tab |
 
-`apps/site-hub`'s Mission log category is the reference: an `upper` page beside pages as written, icon rows beside plain ones on one column, a group label with an icon, trailing counts.
+The site hub's Mission log category (`apps/layouts`, `/site/hub/log`) is the reference: an `upper` page beside pages as written, icon rows beside plain ones on one column, a group label with an icon, trailing counts.
 
-## The frame's behaviour
+## Behaviour
+
+The frame's behaviour.
 
 | | |
 |---|---|
@@ -134,12 +126,16 @@ Every row is overridable (kol-component 0.317.0). With none passed, the rail ren
 | the TOC rail | a page registers it through `ShellTocContext`; `DocsToc` draws it from the page's headings |
 | the wash | `pageWash` paints the plane; the strip and a nested `PageShell` read it, never paint it twice |
 
-## Building a site
+## Building
 
-1. Install kol-theme, kol-component, kol-framework (and kol-styleguide for a brand site); the cascade order and the `@source` lines are the consumer contract.
-2. Write the tree and mount `<SiteLayout navTree={tree}>` as the route element, the pages as its child routes; `apps/site-hub/src/App.jsx` is the shape to copy.
-3. Compose pages from the parts: a foldernote's overview is `CategoryPage`, a controls page carries `PageControls`, a document wears `.kol-sheet`, the brand pages are kol-styleguide's.
+Building a site.
 
-## Why one frame
+1. Install kol-theme, kol-component, kol-framework (and kol-styleguide, published from kol-branding, for a brand site); the cascade order and the `@source` lines are the consumer contract.
+2. Write the tree and mount `<SiteLayout navTree={tree}>` as the route element, the pages as its child routes; `apps/layouts/src/site/App.jsx` (the site hub) is the shape to copy.
+3. Compose pages from the parts: a foldernote's overview is `CategoryPage`, a controls page carries `PageControls`, a document wears `.kol-sheet`, the brand pages are kol-styleguide's (kol-branding).
+
+## Rationale
+
+Why one frame.
 
 Every site on the site rail used to carry its own copy of this frame (`BrandLayout.jsx` in kol-website, kol-branding, kol-acyr-website, kol-olina, and a forked `SideNav.jsx`), and the copies drifted the way the app shells drifted before kol-shell. The frame is the package's now, named for the rail variant it frames, and the sites adopt rather than copy — [[../../operations/07-apps-tier/08-site-adoption|Site adoption]] is the playbook.

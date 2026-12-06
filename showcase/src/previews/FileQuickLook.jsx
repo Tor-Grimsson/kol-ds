@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Button, FileQuickLook } from '@kolkrabbi/kol-component'
-import { LIBRARY_FILES } from 'voyager-fixture/library'
+import { LIBRARY_FILES } from 'layouts-fixture/library'
 
 export const stage = 'md'
 

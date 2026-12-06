@@ -22,12 +22,22 @@ The `@kolkrabbi/kol-*` packages here are canonical. The older copies in `kol-mon
 **Amended 2026-10-28 (user ruling, against "this repo is the source of truth" above, for one package):** the
 Kolkrabbi BRAND is kol-website's — *"website/apps/brand owns kolkrabbi brand as a source of truth yes? … the only thing
 about kolkrabbi I want DS to own is the fucking identity system, and its just because the favicons have a system that
-needs to be reviewed as a set"*. `@kolkrabbi/kol-brand`'s manifest (meta, colours, ramps, type, presence, press,
-timeline) is a **mirror refreshed from `kol-website/apps/brand/src/brand/` after the fact**, published from here for
-the repos that read it — the pattern design-editor followed until it left on 2026-11-29 (§3, 2026-10-08). The DS owns the **identity system**: every mark,
-wordmark, lockup, favicon and home-screen tile, the brand's and each app's, in `kol-icons` `identity/<id>/`, rendered
-by one rule (`pnpm identity:render`) and reviewed as a set on `apps/identity`. `kol-brand-template` (the schema any
-brand fills) stays the DS's.
+needs to be reviewed as a set"*. `@kolkrabbi/kol-brand` was published from here as a mirror of kol-website's brand app,
+and the identity system (every mark, wordmark, lockup, favicon and home-screen tile) lived in `kol-icons` `identity/<id>/`.
+
+**Amended 2026-12-05 (user rulings, against the 10-28 amendment above: *"we dont need letter layouts, brand guide sets styleguide
+set and all that. I'd much rather give that to its own repo"*, *"kol brand and kol-ds are seperate"*, *"we could also use the
+opertunity and remove identity to kol-branding?"*):** this repo holds **the bases**, nothing of any brand. **kol-branding owns and
+publishes the brand side** under the same npm names, so no consumer edits an import: `@kolkrabbi/kol-styleguide`,
+`@kolkrabbi/kol-brand-template`, `@kolkrabbi/kol-brand`, `@kolkrabbi/kol-print`, `@kolkrabbi/kol-deck`, `@kolkrabbi/kol-resume`, and
+`@kolkrabbi/kol-identity` (the identity marks, moved out of kol-icons byte for byte, with `IconIdentity`). **kol-website owns the
+foundry system** (its own copy in `apps/web/src/components/foundry/`; `@kolkrabbi/kol-foundry` is deprecated on npm naming it).
+The showcase keeps an **unpublished copy** of kol-styleguide's ten Specimen components (`showcase/src/specimen/`) for the type
+pages; the two copies may differ from then on. **A base takes a mark as a slot and never fetches one** (`mark`: `RailSwitcher
+mark`, `mark.icon` as a node, `ShellLayout siteMark` and `mark`, `PortalFooter mark`; a rail or nav draws its items' icon names through AppHub's `iconComponent`): the system holds no app's mark, and an
+app passes its own from kol-identity, never from a package's dependency. **Dropped 2026-12-05, not windowed:** kol-icons'
+identity set (0.81.0) and the bases' by-name mark reads, with kol-workshop's kol-brand dependency (0.52.0); the retirement
+ledger's section The identity marks leave for kol-branding says what left.
 
 ## §3 — Twelve UI packages + a clients tier
 
@@ -39,9 +49,9 @@ brand fills) stays the DS's.
 
 **Seventh UI package — `kol-chess` (added 2026-07-09):** the chess system — board + variants, pieces (3 SVG sets), the play/analysis apparatus (notation, playback, variation tree, game-archive table), a PGN engine, and a **bundled game-data adapter** (`./data` subpath: demo set + Backblaze-B2 CDN fetch for the full 27k-game archive) — **lifted out of `component`** into its own package. Same trigger as dashboards: **multiple consumers** + independent versioning. Deps: `chess.js` + `kol-{component,icons,theme}`. Data is adapter-injected via a `chessData` prop; CSS stays in `kol-theme`. **Do not** fold chess back into `component`.
 
-**Eighth UI package — `kol-content` (added 2026-07-09):** the CMS/content system — the two Sanity streams `/stack` (blog editorial) + `/work` (portfolio) — lifted out of `component` into one package. Trigger: **multiple consumers** + a shared content model versioning on its own cadence. Owns the article masthead/cards/portable-text renderer + author/share/sources pieces and the work shelf/list apparatus (embla `ParallaxShelf`, gsap `ScrollDriftGallery`, `WorkViewToggle`). **Shared primitives stay in `component`** — `ContentFilters`/`DropdownTagFilter` (filtering is core, 7–10 consumers), `ShellSearchOverlay`, `GalleryCarousel` (embla wrapper), `Avatar`/`Tag`; kol-content depends on them. Data is consumer-injected; CSS (`.kol-prose`) stays in `kol-theme`. **Not CMS** — `prints` and `foundry` (type) are separate domains, now their own packages (below). Supersedes the seven-package count.
+**Eighth UI package — `kol-content` (added 2026-07-09):** the CMS/content system — the two Sanity streams `/stack` (blog editorial) + `/work` (portfolio) — lifted out of `component` into one package. Trigger: **multiple consumers** + a shared content model versioning on its own cadence. Owns the article masthead/cards/portable-text renderer + author/share/sources pieces and the work shelf/list apparatus (embla `ParallaxShelf`, gsap `ScrollDriftGallery`, `WorkViewToggle`). **Shared primitives stay in `component`** — `ContentFilters`/`DropdownTagFilter` (filtering is core, 7–10 consumers), `ShellSearchOverlay`, `GalleryCarousel` (embla wrapper), `Avatar`/`Tag`; kol-content depends on them. Data is consumer-injected; CSS (`.kol-prose`) stays in `kol-theme`. **Not CMS** — `prints` (kol-store, below) and `foundry` (type, kol-website's since 2026-12-05) are separate domains. Supersedes the seven-package count.
 
-**Ninth UI package — `kol-foundry` (added 2026-07-09):** the type-specimen apparatus — typeface hero, variable-font axis playground, parsed-metric glyph inspector via optional `opentype.js`, character-set browser, font preview, and the typeface-catalog grid: the component set a type foundry's site is built from. **Membership test: a component must render, inspect, or manipulate a live font** — the commercial chrome (pairings, licensing, CTA/promo cards, OpenType descriptor cards) was **cut** (13 components removed 2026-07-09; the live `kol-foundry@0.1.0` name is reused → republished **0.2.0**). Graduated from the `component/foundry` subpath. A distinct content domain (typefaces / glyph metrics, not Sanity CMS) with its own consumer + cadence. Shared primitives (`Tag`/`Pill`/`Slider`/`Button`/`Divider`/`Dropdown`/`ContentFilters`/`useAxisAnimation`) stay in `component`; `opentype.js` is an **optional** peer. **Deferred:** the `@kol/fontviewer` variable-font engine + the site loader/`FontPreviewCard`, not yet extracted. **Note:** "specimen" is reserved for a future paragraph/layout tester — not this component set.
+**Ninth UI package — `kol-foundry` — retired 2026-12-05** (his word: *"foundry is owned by website so we can retire foundry as a package right?"*): the type-specimen apparatus is kol-website's system now; nothing in the estate imported the package. It left whole at 0.17.0 for `_local/retired/140-foundry-package/` (the text that stood here is in `_local/retired/146-records-before/`). its CSS left kol-theme in 0.257.0 for kol-website's own copy (`FoundryCssComesHome`); the styleguide CSS left kol-theme in 0.256.0 (kol-styleguide 0.33.0 ships it).
 
 **Tenth UI package — `kol-store` (added 2026-07-09):** the commerce / storefront system — `ProductDetailLayout`, `PriceDisplay`, and the gsap `DiagonalMarqueeRiver` — lifted out of `component`; the prints store is its consumer. Form primitives (`QuantityInput`/`SpecList`/`TabsRow`/`Pill`/`Divider`/`Dropdown`) stay in `component`; `gsap` is a peer. **Do not** fold either back into `component`.
 
@@ -108,32 +118,22 @@ never the other way round. First two, both lifted out of `kol-workshop`'s `engin
 carried their own frontmatter code) and `@kolkrabbi/kol-search` (the query model, scopes, filters,
 ranking, facet counts — `ContentFilters`, `MediaLibrary` and `MediaPicker` each hand-rolled a
 substring match). The trigger is the same as the UI packages': **a second consumer that exists
-today**, not one that might. Each engine gets its own app (`apps/markdown`, `apps/search`) where it
+today**, not one that might. Each engine gets its own page in `apps/tools` (`/markdown`, `/search`) where it
 is proved before a consumer switches. **Do not** put a React component in an engine package, and
 do not merge engines into one grab-bag — they version on their own contracts, like the clients.
 **An engine may depend on another engine, never on a UI package** (2026-09-29): the tag graph is
 the search index's, so `tagGraph` lives in kol-search and kol-markdown's `buildTagCooccurrence`
 adapts onto it (deprecated) — one implementation, not a copy per engine.
 
-**Third engine, `@kolkrabbi/kol-print` (2026-10-28, user's go on PdfToolsFromStudio):** markdown → a Kolkrabbi A4
-document — the sheets, PDF, DOCX, MD — the dotfiles `/kol-print` pipeline moved in, its consumers that skill and kol-website's
-apps/record. **The one DOM in an engine, on purpose:** pagination is measured, so it needs a layout — `paginateInDocument`
-takes the document it runs in (PrintStudio's browser) and the CLI hands the same script to headless Chrome; nothing else
-touches a DOM, and nothing imports React. Its parser is `marked` with kol-print's own rules, carried verbatim for byte-for-byte
-parity with the dotfiles output — moving it onto kol-markdown is a later, measured step, not part of the move. Its app is
-`apps/print`; its UI half (`PrintStudio`, `A4Pages`) is kol-styleguide's.
+**Third engine, `@kolkrabbi/kol-print` — kol-branding's since 2026-12-05:** markdown → a Kolkrabbi A4 document, with the one DOM in an engine on purpose (measured pagination). It left with the brand side (§2); its UI half went with kol-styleguide.
 
 **Fourth engine, `@kolkrabbi/kol-growth` (2026-10-30, GrowthLineStage from kol-atlas — decided, for his review):** kol-fxr's
 growing line (differential growth), its `mulberry32` and the orb / SVG-path shape sources. Its consumers are fxr's own loops
 (the generator and the effect) and kol-component's `GrowthLineStage`, so the engine is its own package and the stage a
-kol-component organism over it. Like kol-print it touches a canvas on purpose (`densityFrom`, the shapes); the sim never
-does. App: `apps/growth`.
+kol-component organism over it. It touches a canvas on purpose (`densityFrom`, the shapes); the sim never
+does. Page: `apps/tools` `/growth`.
 
-**UI package `@kolkrabbi/kol-resume` (2026-10-28, ResumeKit from kol-website):** apps/record's resume kit, carried verbatim
-— pages, controls, CSS, the URL-to-PDF export. Its own package, not kol-styleguide, because it is a whole tool with routes
-(react-router), a vite plugin and a bin. **The person is a prop, never data in the package** — `ResumeProvider` is the one
-seam. Its print rules are opt-in (`kol-resume.css`), never in kol-theme: they style the whole page for print. App:
-`apps/resume`, on VOYAGER's invented person (`voyager-fixture/resume`).
+**UI package `@kolkrabbi/kol-resume` — kol-branding's since 2026-12-05:** kol-website's resume kit, the person a prop through `ResumeProvider`; it left with the brand side (§2), its app and VOYAGER's resume fixture with it.
 
 **Four frames (2026-10-28, LayoutsAndWebsiteLayout):** `SiteLayout` (kol-framework), `AppShell` (kol-shell, with the AppHub
 and AppStudio page sets), `ShellLayout` (kol-workshop) and `WebsiteLayout` (kol-framework — kolkrabbi.io's frame, carried
@@ -148,6 +148,8 @@ all of it, so the package, `apps/editor` and `apps/editor-hub` left the tree for
 `kol-component` stay there until he rules on them (that plan's W4). The struck text is in that folder.
 
 **Left too, 2026-11-29 (that plan's W5, user: *"fxr has disconnected tuner, so you dont really need it either"*, then *"yes, but we can also take mirror and monitor out right?"*):** the engine `@kolkrabbi/kol-tuner` (deprecated on npm) with kol-component's `LogoSystem` and `LogoTuner` (dropped in 0.383.0), and `apps/mixer`, `apps/mixer-hub`, `apps/rack` and `apps/rack-hub`, kol-mirror's and kol-monitor's copies. `kol-hardware` stays. All in `_tmp/2026-11-29-editor-leaves/`.
+
+**Left too, 2026-12-05 (plan-2026-12-05-brand-side-leaves-foundry-retires):** the brand side and foundry (§2, above), and the apps with them. `apps/` is four apps and three fixtures: `layouts` (the four frames, with the former site, studio, media and notes hubs and the rails reference as routes), `tools` (markdown, search, growth and catalog, a page each), `folio` and `metric` (copies of real website apps), and the fixtures `media-fixture`, `workshop-fixture` and `layouts-fixture` (what layouts reads from the invented client). The brand apps and `identity` are kol-branding's; all in `_local/retired/140` to `145`.
 
 **Do not** collapse packages back into one app, and do not add reverse dependencies (e.g. component importing framework).
 
@@ -195,6 +197,8 @@ the branch goes to `_tmp/`. Float is out (2026-11-24) and is not migrated. Audit
 
 **Do not** add a `variant="<theme>"` branch or a `--<theme>` class to a component. A font, size or colour that differs
 by theme is a theme variable, not a component property.
+
+**Dark is the default (2026-12-05 user ruling: *"dark mode first is our default"*).** Apps boot dark: the root carries `data-theme-default="dark"` (or AppHub's `defaultTheme: 'dark'`), the boot script lands on it when nothing is saved, and a visitor's saved choice still wins.
 
 ## §9 — Figma page setup has ONE source (2026-12-03 user ruling)
 

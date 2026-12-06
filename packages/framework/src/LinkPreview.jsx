@@ -72,7 +72,7 @@ export default function LinkPreview({ root, cardFor }) {
       data-link-card
       onPointerEnter={() => { over.current = true }}
       onPointerLeave={() => { over.current = false; setCard(null) }}
-      className="fixed z-[var(--kol-z-tooltip,60)] block overflow-hidden rounded border border-fg-12 bg-surface-primary no-underline shadow-[0_8px_24px_rgba(0,0,0,.18)]"
+      className="fixed z-[var(--kol-z-tooltip,60)] block overflow-hidden rounded border border-fg-12 bg-surface-primary no-underline shadow-[var(--kol-shadow-float)]"
       style={{ width: W, left: card.left, top: card.top ?? undefined, bottom: card.bottom ?? undefined }}
     >
       {card.image && (

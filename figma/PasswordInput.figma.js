@@ -3,7 +3,8 @@
 // component=PasswordInput
 import figma from 'figma'
 const instance = figma.selectedInstance
-const variant = instance.getEnum('float', { "false": "default", "true": "float" })
+// float is a theme (a kol-color mode) since 2026-12-02, no longer a property
+const variant = "default"
 const revealed = instance.getEnum('revealed', { "true": true, "false": false })
 export default {
   example: figma.code`<PasswordInput${variant === 'float' ? ' variant="float"' : ''} value={value} onChange={setValue}${revealed ? ' revealed onRevealChange={setRevealed}' : ''} width="100%" />`,

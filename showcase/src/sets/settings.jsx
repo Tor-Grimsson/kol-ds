@@ -3,7 +3,7 @@ import { Button, SettingsFooter, SettingsPanel, SettingsSections, TabsRow } from
 import { HubSettings } from '@kolkrabbi/kol-shell'
 
 /* SETTINGS — the three tiers, each built without the Hub (user 2026-10-24: *"how would I tell an agent about the settings
- * tier, and how would he use it without the apphub?"*). The RAIL is the first tier and studio-hub's: `SettingsPanel
+ * tier, and how would he use it without the apphub?"*). The RAIL is the first tier and the studio hub's: `SettingsPanel
  * variant="rail"` over `SettingsSections`, with a text `TabsRow` when the content outgrows one column (Monitor: Settings ·
  * Shortcuts · About · Repo). The PAGE is `HubSettings` (`SettingsScaffold` underneath) with its two columns; the FILTERED
  * PAGE is the same with its filter bar, tabs and search. AppHub's `settings` prop maps onto exactly these three. */
@@ -44,7 +44,7 @@ function RailTier({ sections }) {
   const [tab, setTab] = useState('settings')
   return (
     <div className="flex flex-col gap-3">
-      <p className="kol-mono-14 text-meta">Tier 1, the rail. <code>SettingsPanel variant="rail"</code> over <code>SettingsSections</code>; a text <code>TabsRow</code> under the header when the content is big. studio-hub's tier, and AppHub's default.</p>
+      <p className="kol-mono-14 text-meta">Tier 1, the rail. <code>SettingsPanel variant="rail"</code> over <code>SettingsSections</code>; a text <code>TabsRow</code> under the header when the content is big. the studio hub's tier, and AppHub's default.</p>
       <Button tone="grey" size="md" onClick={() => setOpen(true)}>Open the rail</Button>
       <SettingsPanel open={open} variant="rail" title="Settings" onClose={() => setOpen(false)} footer={<SettingsFooter onReset={() => {}} />}>
         <TabsRow variant="text" size={12} tracked tabs={[{ id: 'settings', label: 'Settings' }, { id: 'shortcuts', label: 'Shortcuts' }, { id: 'about', label: 'About' }]} value={tab} onChange={setTab} ariaLabel="Settings tabs" />

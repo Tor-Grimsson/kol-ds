@@ -118,7 +118,7 @@ export function SettingsFieldMap({ background, left, right, label = 'Field map' 
   return (
     <div className="flex flex-col">
       <span className={`${LABEL} uppercase pb-[9px]`}>{label}</span>
-      <div className="h-[26px] rounded-[4px] bg-surface-primary" style={{ background }} role="img" aria-label={`${label}: ${left ?? ''}`} />
+      <div className="h-[26px] rounded-[var(--kol-radius-4)] bg-surface-primary" style={{ background }} role="img" aria-label={`${label}: ${left ?? ''}`} />
       <div className="flex justify-between gap-2 pt-2.5 pr-6">
         <span className={INK}>{left}</span>
         <span className={`${LABEL} !text-(--kol-fg-64)`}>{right}</span>

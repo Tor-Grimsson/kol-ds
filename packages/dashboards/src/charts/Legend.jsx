@@ -1,4 +1,4 @@
-/** Legend — a chart's series key: a 16 × 2 swatch and the label per series, the interval word at the end
+/** Legend — A chart's series key. a chart's series key: a 16 × 2 swatch and the label per series, the interval word at the end
  * (float-everything W10 row 157, 2026-11-04; the exploration's "— This period · — Previous period · DAILY").
  *
  * `items` are `[{ label, color?, dashed? }]` — the first series in the ink, the rest at fg-48 unless `color` says

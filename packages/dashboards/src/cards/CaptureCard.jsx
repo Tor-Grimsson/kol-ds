@@ -1,4 +1,4 @@
-/** CaptureCard — a captured screen as a card: the image, its title, a mono meta line and the → that advances it
+/** CaptureCard — A captured screen as a card. a captured screen as a card: the image, its title, a mono meta line and the → that advances it
  * (float-everything W7 row 103, 2026-11-04; the exploration's "#kol-ob bingo · 124d · →").
  *
  * `image` is a node (an `<img>`, a drawn placeholder) shown at the capture's 5:3 in an 8 round; `src` draws one for

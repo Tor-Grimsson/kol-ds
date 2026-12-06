@@ -99,8 +99,10 @@ for (const dir of componentDirs) {
     const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
     const isInteractive = /\bonClick\b|\bonRemove\b|'button'/.test(code)
 
+    /* a map of OBJECTS (`lift: { className, style }`, ModalShell) is not the name-to-class literal this gate reads: its
+     * `[^}]*` stops at the first inner brace and reads a prop name as a variant (2026-12-06). Skipped out loud, like the rest. */
     const map = code.match(MAP_RE)
-    if (!map) {
+    if (!map || map[2].includes('{')) {
       /* Declares a `variant` prop but its class map is not a plain literal —
        * computed, inlined in the className, or absent. Named out loud rather
        * than passed silently: a skip nobody can see is a false green. */

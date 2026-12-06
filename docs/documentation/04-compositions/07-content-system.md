@@ -3,7 +3,7 @@ title: Content system
 type: reference
 status: canonical
 created: 2026-07-31
-updated: 2026-08-01
+updated: 2026-12-05
 verified: 2026-07-09
 description: The two Sanity CMS streams, stack and work
 aliases:
@@ -22,8 +22,8 @@ tags:
   - domain/data
 related:
   - "[[../00-overview/01-package-topology|package topology]]"
-  - "[[05-foundry-system|foundry system]]"
   - "[[06-store-system|store system]]"
+  - "[[20-markdown-page|Markdown page]]"
 ---
 
 # Content system — `@kolkrabbi/kol-content`

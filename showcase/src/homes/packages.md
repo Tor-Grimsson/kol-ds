@@ -20,5 +20,5 @@ Every `@kolkrabbi/*` package this repo publishes, by tier. Each package has a pa
 | App | an embeddable application that takes the UI packages as peers |
 | Engine | plain JavaScript that more than one package needs — no React, no DOM |
 | Client | a headless service SDK, one per service contract |
-| Brand kit | the brand manifest, its template and the scraper that fills it |
+| Brand kit | the scraper that gathers a brand; the manifest and its template live in kol-branding |
 | Deprecated alias | a renamed package kept so consumers keep resolving |

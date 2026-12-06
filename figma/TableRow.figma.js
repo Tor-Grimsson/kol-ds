@@ -4,14 +4,11 @@
 import figma from 'figma'
 
 // TableRow is a part of Table: in code a column is one entry in `columns`, not a component of its own
-// kolbox (F4, 2026-11-19): the variant=kolbox member folded into this set.
 const instance = figma.selectedInstance
-const kolbox = instance.getPropertyValue('variant') === 'kolbox'
-const head = instance.getPropertyValue('head') === 'true'
-const row = kolbox && !head ? `{ name: '${instance.getString('name')}', modified: '${instance.getString('last modified')}', created: '${instance.getString('created')}' }` : ''
+// the kolbox member left the set (Table variant="list" since 2026-11-29 has no set of its own)
 
 export default {
-  example: kolbox ? figma.code`<Table variant="kolbox" rows={[${row}]} />` : figma.code`<Table
+  example: figma.code`<Table
   columns={[
     { accessor: 'name', header: 'Name' },
     { accessor: 'kind', header: 'Kind' },

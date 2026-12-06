@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-chess`
 - **Category:** apparatus
-- **Real-world usages found:** 2 across 2 files in 2 apps
-- **Weighted inbound:** 6★ across 2 edges — 2×3★
-- **Used in:** kol-client-kolkrabbi, kol-labs-monorepo
+- **Real-world usages found:** 3 across 3 files in 1 apps
+- **Weighted inbound:** 9★ across 3 edges — 3×3★
+- **Used in:** kol-chess
 
 ## Who depends on this
 
@@ -12,8 +12,9 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/chess/apparatus/AlternativeControlsMock.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/apps/chess/src/chess/apparatus/AlternativeControlsMock.jsx` |
+| 3 | 1 | `kol-chess/src/board/Rail.jsx` |
+| 3 | 1 | `kol-chess/src/engine/ReviewPanel.jsx` |
+| 3 | 1 | `kol-chess/src/play/PlayPage.jsx` |
 
 ## Import
 
@@ -23,13 +24,40 @@ import { NotationPanel } from '@kolkrabbi/kol-chess'
 
 ## Real usage
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/chess/apparatus/AlternativeControlsMock.jsx`:
+From `kol-chess/src/board/Rail.jsx`:
 
 ```jsx
 <NotationPanel
                 notationPairs={notationPairs}
                 activePly={moveIndex}
-                onSelectPly={setMoveIndex}
+                onSelectPly={selectPly}
                 isLoading={isLoading}
+                sidelines={sidelines}
+                activeSideline={activeSideline}
+                onSelectSidelineMove={goToSidelineMove}
               />
+```
+
+From `kol-chess/src/engine/ReviewPanel.jsx`:
+
+```jsx
+<NotationPanel
+            notationPairs={notationPairs}
+            activePly={moveIndex}
+            onSelectPly={selectPly}
+            decorate={(entry) => {
+              const r = byPly.get(entry.ply)
+              return r && r.classification !== 'excellent' ? (
+                <Badge variant={BADGE_VARIANT[r.classification]} size="sm">
+                  {r.classification}
+                </Badge>
+              ) : null
+            }}
+          />
+```
+
+From `kol-chess/src/play/PlayPage.jsx`:
+
+```jsx
+<NotationPanel notationPairs={pairs} activePly={moves.length} />
 ```

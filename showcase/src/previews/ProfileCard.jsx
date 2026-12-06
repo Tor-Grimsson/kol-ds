@@ -1,18 +1,18 @@
 import { ProfileCard } from '@kolkrabbi/kol-component'
-import { Asset } from '@kolkrabbi/kol-brand/svg'
+import LOCKUP from '@kolkrabbi/kol-identity/svg/kolkrabbi/kolkrabbi-lockup-v.svg?raw'
 
 export const stage = 'lg'
 
 /* THE REAL CARD, not a stand-in (user, 2026-09-01: "website has the info
  * fields you should design for"). Every field is the studio's own — the b2
- * photo, the kol-brand lockup through the `logo` slot, the name, the mailto
+ * photo, the Kolkrabbi lockup (kol-identity) through the `logo` slot, the name, the mailto
  * and the five socials — exactly what `/studio` passes. The component bakes
  * none of it; the preview is where the design is checked against the content
  * it exists for. */
 const CARD = {
   image: 'https://b2.kolkrabbi.io/website/asset-library/studio/card-about/studio-about-1200.jpg',
   alt: 'Tór Grímsson — Kolkrabbi',
-  logo: <Asset name="kol-lockup-vert" title="Kolkrabbi" />,
+  logo: <span role="img" aria-label="Kolkrabbi" dangerouslySetInnerHTML={{ __html: LOCKUP }} />,
   name: 'Tór Grímsson',
   email: 'hello@kolkrabbi.io',
   socials: [

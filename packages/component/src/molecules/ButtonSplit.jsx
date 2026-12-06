@@ -8,7 +8,7 @@ import { Menu } from './Menu.jsx'
 /* taxonomy-ok: molecule — two Buttons (atoms) and a divider, the ⌄ opening a PopoverPanel (utility) of rows */
 
 /**
- * ButtonSplit — the main action, a 1px divider and a ⌄ that opens a menu of the other actions (plan-2026-11-12-one-header
+ * ButtonSplit — A main action with a menu of others. the main action, a 1px divider and a ⌄ that opens a menu of the other actions (plan-2026-11-12-one-header
  * W4.1; the user: *"its basically 4 exports and 1 open, isnt that just 2 buttons with menufloat?"*). The app's square Buttons at `size`, the menu a plain list (SplitToolButton's rows).
  *
  * `tone` is the Buttons' ground (Button's tones).
@@ -31,8 +31,10 @@ import { Menu } from './Menu.jsx'
  *     `--kol-btn-split-fill`)
  *   - `iconOnly` (a glyph name, the tool dock's slot): a 32 tile and a 16 by 32 ⌄, 1 apart; `pressed` the armed look,
  *     `tooltip` the main half's tooltip label, `aria-label` the main half's name, `menuOpen` the ⌄'s menu is open (its
- *     quiet fill); the ⌄ is `onMenu`, else it opens `items` as above (`.kol-btn-split--icon`). `iconSize` the main glyph's
- *     box (22); `filled` the split's fill at rest on both halves, one step stronger on hover (over a picture;
+ *     quiet fill); the ⌄ is `onMenu`, else it opens `items` as above (`.kol-btn-split--icon`). `size="sm"` the 24 rung: a
+ *     24 tile and a 16 by 24 ⌄, the 16 glyph (SelectionHeadSplitAndFigmaGaps, kol-fxr 2026-12-05; any other size the 32).
+ *     `tooltipPlacement` both halves' tooltip side (Tooltip's `placement`, its values; unset the Tooltip's own, and kolbox
+ *     sets bottom with `--kol-tooltip-placement`). `iconSize` the main glyph's box (22, 16 at sm); `filled` the split's fill at rest on both halves, one step stronger on hover (over a picture;
  *     ButtonControlSize32 amendment, kol-fxr 2026-12-03). Two hovers, both in use (his ruling 2026-12-03), as `variant`:
  *     `tool` (the default) Figma's dock, the hovered half fills alone; `action` fxr's SplitButton (Figma's Present), a
  *     hover on either half fills both, outer corners 5 and square where they meet, open the ⌄ in the accent tint and the
@@ -50,7 +52,7 @@ import { Menu } from './Menu.jsx'
 /* the old theme words: `kolbox` the host-menu shape, `folio` the default (W3 run 2, on the retirement ledger) */
 const THEME_WORDS = ['kolbox', 'folio']
 
-export default function ButtonSplit({ children, icon, onClick, items = [], menu, groups, onSelect, variant, tone, size = 'md', disabled = false, menuLabel = 'More actions', placement = 'bottom-end', className = '', accent, onMenu, menuOpen, iconOnly, iconSize = 22, filled = false, pressed, tooltip, 'aria-label': ariaLabel }) {
+export default function ButtonSplit({ children, icon, onClick, items = [], menu, groups, onSelect, variant, tone, size = 'md', disabled = false, menuLabel = 'More actions', placement = 'bottom-end', className = '', accent, onMenu, menuOpen, iconOnly, iconSize, filled = false, pressed, tooltip, tooltipPlacement, 'aria-label': ariaLabel }) {
   const [open, setOpen] = useState(false)
   const popover = usePopover({ open: open && !groups, onOpenChange: setOpen, placement, offset: 6, role: 'menu' })
   const dataAccent = accent === 'secondary' ? accent : undefined
@@ -78,28 +80,30 @@ export default function ButtonSplit({ children, icon, onClick, items = [], menu,
    * four corners, solid accent while `pressed`; the ⌄ its own 16 by 32 button, no fill at rest (pressed or not), the quiet
    * fill on hover and while its menu is open (`menuOpen`); `tooltip` names the main half */
   if (iconOnly) {
+    /* the 24 rung (`size="sm"`, Figma's selection head): a 24 tile with the 16 glyph and a 16 by 24 ⌄; else the 32 */
+    const sm = size === 'sm'
     const main = (
       <button type="button" aria-label={ariaLabel} aria-pressed={!!pressed} disabled={disabled} onClick={onClick}
-        className="kol-btn-split-main inline-flex size-8 shrink-0 items-center justify-center outline-none focus-visible:outline-solid focus-visible:outline-1">
-        <IconLoader name={iconOnly} size={iconSize} className="kol-icon-hairline shrink-0" />
+        className={`kol-btn-split-main inline-flex ${sm ? 'size-6' : 'size-8'} shrink-0 items-center justify-center outline-none focus-visible:outline-solid focus-visible:outline-1`}>
+        <IconLoader name={iconOnly} size={iconSize ?? (sm ? 16 : 22)} className="kol-icon-hairline shrink-0" />
       </button>
     )
     const lit = menuOpen ?? (!onMenu && open)
     const action = variant === 'action'
     const chevron = (
       <button type="button" aria-label={menuLabel} aria-expanded={!!lit} onClick={onMenu}
-        className={`kol-btn-split-menu${lit ? ' is-open' : ''} inline-flex h-8 w-4 shrink-0 items-center justify-center outline-none focus-visible:outline-solid focus-visible:outline-1`}>
+        className={`kol-btn-split-menu${lit ? ' is-open' : ''} inline-flex ${sm ? 'h-6' : 'h-8'} w-4 shrink-0 items-center justify-center outline-none focus-visible:outline-solid focus-visible:outline-1`}>
         <IconGlyph name="chevron-down" />
       </button>
     )
     return (
       <div data-accent={dataAccent} className={`kol-btn-split--narrow kol-btn-split--icon${action ? ' kol-btn-split--action' : ''}${action && lit ? ' is-open' : ''}${pressed ? ' is-pressed' : ''}${filled ? ' is-filled' : ''} inline-flex shrink-0 gap-px ${className}`.trim()}>
-        {tooltip ? <Tooltip label={tooltip}>{main}</Tooltip> : main}
+        {tooltip ? <Tooltip label={tooltip} placement={tooltipPlacement}>{main}</Tooltip> : main}
         {onMenu
-          ? <Tooltip asChild label={menuLabel}>{chevron}</Tooltip>
+          ? <Tooltip asChild label={menuLabel} placement={tooltipPlacement}>{chevron}</Tooltip>
           : groups
-            ? <span ref={anchor} className="inline-flex" onClick={() => setOpen((o) => !o)}><Tooltip asChild label={menuLabel}>{chevron}</Tooltip></span>
-            : <span ref={popover.refs.setReference} {...popover.getReferenceProps()} className="inline-flex"><Tooltip asChild label={menuLabel}>{chevron}</Tooltip></span>}
+            ? <span ref={anchor} className="inline-flex" onClick={() => setOpen((o) => !o)}><Tooltip asChild label={menuLabel} placement={tooltipPlacement}>{chevron}</Tooltip></span>
+            : <span ref={popover.refs.setReference} {...popover.getReferenceProps()} className="inline-flex"><Tooltip asChild label={menuLabel} placement={tooltipPlacement}>{chevron}</Tooltip></span>}
         {!onMenu && (menuOfGroups ?? panel)}
       </div>
     )

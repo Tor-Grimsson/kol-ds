@@ -3,7 +3,7 @@ import { DocumentHeader } from '@kolkrabbi/kol-framework'
 
 export const stage = 'full'
 
-/* apps/document's header on the document fixture's names: the client, the plain tabs, the groups as menus */
+/* apps/document's header (the app left for kol-branding 2026-12-05) on the document fixture's names: the client, the plain tabs, the groups as menus */
 const TABS = [{ id: 'overview', label: 'Overview' }, { id: 'project', label: 'Project' }, { id: 'plan', label: 'Plan' }, { id: 'quote', label: 'Client quote' }]
 const rows = (...labels) => labels.map((label) => ({ label, onClick: () => {} }))
 const MENUS = [

@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 114 across 21 files in 8 apps
-- **Weighted inbound:** 72★ across 21 edges — 9×4★ · 12×3★
-- **Used in:** kol-client-ac, kol-client-acyr-website, kol-client-kolkrabbi, kol-draw-3d, kol-labs-monorepo, kol-labs-single, kol-lightroom, kol-website
+- **Real-world usages found:** 8 across 3 files in 2 apps
+- **Weighted inbound:** 11★ across 3 edges — 2×4★ · 1×3★
+- **Used in:** kol-fxr, kol-monitor
 
 ## Who depends on this
 
@@ -12,19 +12,9 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 13 | `kol-apps/kol-client-ac/src/editor/shell/MenuTop.jsx` |
-| 4 | 13 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/shell/MenuTop.jsx` |
-| 4 | 13 | `kol-apps/kol-client-kolkrabbi/src/editor/shell/MenuTop.jsx` |
-| 4 | 13 | `kol-apps/kol-draw-3d/src/components/chrome/TopBar.jsx` |
-| 4 | 13 | `kol-apps/kol-labs-monorepo/apps/draw-3d/src/components/chrome/TopBar.jsx` |
-| 4 | 13 | `kol-apps/kol-labs-monorepo/apps/generator/src/editor/shell/MenuTop.jsx` |
-| 4 | 13 | `kol-website/_tmp/brand-triage-elder/editor/shell/MenuTop.jsx` |
-| 4 | 3 | `kol-apps/kol-draw-3d/src/components/studio/LayersPanel.jsx` |
-| 4 | 3 | `kol-apps/kol-labs-monorepo/apps/draw-3d/src/components/studio/LayersPanel.jsx` |
-| 3 | 2 | `kol-apps/kol-client-ac/src/editor/compose/LayerStack.jsx` |
-| 3 | 2 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/compose/LayerStack.jsx` |
-| 3 | 2 | `kol-apps/kol-client-kolkrabbi/src/editor/compose/LayerStack.jsx` |
-| … | | _9 more_ |
+| 4 | 4 | `kol-monitor/src/rack/ModuleMenu.jsx` |
+| 4 | 3 | `kol-fxr/src/editor/shell/LiveFilterRows.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/compose/CanvasArea.jsx` |
 
 ## Import
 
@@ -34,51 +24,47 @@ import { MenuDropdownItem } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-ac/src/components/molecules/Dropdown.jsx`:
+From `kol-fxr/src/editor/shell/LiveFilterRows.jsx`:
 
 ```jsx
-<MenuDropdownItem
-                key={option.value}
-                onClick={() => handleSelect(option)}
-                shortcut={isActive ? <Icon name="check" size={11} />
+<MenuDropdownItem onClick={t.clear} disabled={t.chain.length === 0}>None</MenuDropdownItem>
+      <MenuDropdownDivider />
 ```
 
-From `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/compose/LayerStack.jsx`:
+From `kol-monitor/src/rack/ModuleMenu.jsx`:
 
 ```jsx
-<MenuDropdownItem
-                    key={k.id}
-                    iconLeft={<EditorIcon name={k.icon} size={12} />
+<MenuDropdownItem onClick={() => navigate(`/library/module/${p.mod.type}`)}>Open module page</MenuDropdownItem>
+          {p.parked
+            ? (onReturn && <MenuDropdownItem onClick={() => onReturn(p.mod.id)}>Return</MenuDropdownItem>)
+            : (onPark && <MenuDropdownItem onClick={() => onPark(p.mod.id)}>Park</MenuDropdownItem>)}
+          {onDelete && <MenuDropdownItem onClick={() => onDelete(p.mod.id)}>Delete</MenuDropdownItem>}
+        </>
 ```
 
-From `kol-apps/kol-client-kolkrabbi/src/editor/compose/LayerStack.jsx`:
+From `kol-fxr/src/editor/shell/LiveFilterRows.jsx`:
 
 ```jsx
-<MenuDropdownItem
-              key={t.id}
-              iconLeft={<EditorIcon name={TYPE_ICONS[t.id] ?? 'layer-shape'} size={12} />
+<MenuDropdownItem key={f.id} onClick={() => t.apply(f)} shortcut={check(t.inChain(f.id))}>{fx().liveFilterLabel(f)}…</MenuDropdownItem>
+          ))}
+        </MenuDropdownNest>
+      )))}
+    </>
 ```
 
-From `kol-apps/kol-draw-3d/src/components/chrome/TopBar.jsx`:
+From `kol-monitor/src/rack/ModuleMenu.jsx`:
 
 ```jsx
-<MenuDropdownItem
-                  key={o.value}
-                  onClick={() => setArmature({ system: o.value })}
-                  shortcut={check(armature.system === o.value)}
-                >
-                  {o.label}
-                </MenuDropdownItem>
-              ))}
-            </MenuDropdownNest>
-            <MenuDropdownDivider />
+<MenuDropdownItem onClick={() => onReturn(p.mod.id)}>Return</MenuDropdownItem>)
+            : (onPark && <MenuDropdownItem onClick={() => onPark(p.mod.id)}>Park</MenuDropdownItem>)}
+          {onDelete && <MenuDropdownItem onClick={() => onDelete(p.mod.id)}>Delete</MenuDropdownItem>}
+        </>
 ```
 
-From `kol-apps/kol-labs-monorepo/apps/draw-3d/src/components/chrome/TopBar.jsx`:
+From `kol-monitor/src/rack/ModuleMenu.jsx`:
 
 ```jsx
-<MenuDropdownItem onClick={() => setArmature({ showLines: !armature.showLines })} shortcut={check(armature.showLines)}>Lines</MenuDropdownItem>
-            <MenuDropdownItem onClick={() => setArmature({ showNodes: !armature.showNodes })} shortcut={check(armature.showNodes)}>Nodes</MenuDropdownItem>
-            <MenuDropdownItem onClick={() => setArmature({ snap: !armature.snap })} shortcut={check(armature.snap)}>Snap</MenuDropdownItem>
-            <MenuDropdownDivider />
+<MenuDropdownItem onClick={() => onPark(p.mod.id)}>Park</MenuDropdownItem>)}
+          {onDelete && <MenuDropdownItem onClick={() => onDelete(p.mod.id)}>Delete</MenuDropdownItem>}
+        </>
 ```

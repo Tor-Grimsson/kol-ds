@@ -25,5 +25,11 @@ import { PrintsGrid } from '@kolkrabbi/kol-store'
 From `kol-website/apps/web/src/routes/Prints.jsx`:
 
 ```jsx
-<PrintsGrid onCardClick={handleCardClick} activeSlug={slug} />
+<PrintsGrid
+        prints={ordered}
+        imageKind={imageKind}
+        rolls={rolls}
+        onCardClick={handleCardClick}
+        activeSlug={slug}
+      />
 ```

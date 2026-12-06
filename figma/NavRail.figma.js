@@ -4,7 +4,7 @@
 import figma from 'figma'
 
 const instance = figma.selectedInstance
-// variant="float" is a RailFloat instance: header ← Header variant=nav (glyph · title · ⌄ 12, collapse-v), body ← its own content (NavRailFloat.figma.js — collapse-h, the 72 column;
+// variant="float" is a RailFloat instance: header ← Header variant=nav (glyph · title · ⌄ 12, collapse-v), body ← its own content (NavRailFloat.figma.js, retired 2026-12-06 to _local/retired/154-figma-code-gone/ — collapse-h, the 72 column;
 // NavRailFloatBody retired 2026-11-13), footer ← RailDisplayControls (plan-2026-11-12-float-rails-figma 4.2) — RailFloat.figma.js
 const variant = instance.getEnum('variant', { side: 'side', top: 'top', site: 'site' })
 const collapsed = instance.getEnum('collapsed', { "false": false, "true": true })

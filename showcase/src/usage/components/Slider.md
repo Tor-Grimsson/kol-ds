@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 1026 across 196 files in 13 apps
-- **Weighted inbound:** 713★ across 196 edges — 11×5★ · 103×4★ · 82×3★
-- **Used in:** kol-client-ac, kol-client-acyr-website, kol-client-kolkrabbi, kol-draw-3d, kol-editor, kol-editor-radar, kol-labs-monorepo, kol-labs-single, kol-lightroom, kol-modulator, kol-radial, kol-svg-distress, kol-website
+- **Real-world usages found:** 63 across 45 files in 6 apps
+- **Weighted inbound:** 140★ across 45 edges — 1×5★ · 3×4★ · 41×3★
+- **Used in:** kol-branding, kol-foundry, kol-fxr, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -12,19 +12,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 5 | 8 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/molecules/WorkControlsPanel.jsx` |
-| 5 | 8 | `kol-website/_tmp/workshop-museum-elder/components/workshop/molecules/WorkControlsPanel.jsx` |
-| 5 | 4 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/fontviewer/FontPreviewCard.jsx` |
-| 5 | 4 | `kol-website/_tmp/2026-08-27-dev-demo-retired/FontPreviewCard.jsx` |
-| 5 | 3 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/molecules/DistortionControlsPanel.jsx` |
-| 5 | 3 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/molecules/MovementControlsPanel.jsx` |
-| 5 | 3 | `kol-apps/kol-editor-radar/src-grab/components/styleguide/preview/molecules/DistortionControlsPanel.jsx` |
-| 5 | 3 | `kol-apps/kol-modulator/src/components/styleguide/preview/molecules/DistortionControlsPanel.jsx` |
-| 5 | 3 | `kol-website/_tmp/2026-08-27-foundry-reconcile/TypefaceVariablePreview.jsx` |
-| 5 | 3 | `kol-website/_tmp/workshop-museum-elder/components/workshop/molecules/DistortionControlsPanel.jsx` |
-| 5 | 3 | `kol-website/_tmp/workshop-museum-elder/components/workshop/molecules/MovementControlsPanel.jsx` |
-| 4 | 40 | `kol-apps/kol-editor/src/components/organisms/FilterPanel.jsx` |
-| … | | _184 more_ |
+| 5 | 3 | `kol-website/apps/web/src/components/foundry/TypefaceVariablePreview.jsx` |
+| 4 | 4 | `kol-fxr/src/editor/shell/properties/Typography.jsx` |
+| 4 | 4 | `kol-mirror/src/components/hall-of-mirrors/MasterModule.jsx` |
+| 4 | 3 | `kol-fxr/src/editor/shell/properties/Parameters.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/compose/inspectors/KineticPanel.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/generate/ModalSettings.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/labs/Kinetic.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/labs/Params.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/labs/Parts.jsx` |
+| 3 | 2 | `kol-mirror/src/components/hall-of-mirrors/ExpressionReference.jsx` |
+| 3 | 2 | `kol-mirror/src/components/hall-of-mirrors/SymphonyMixer.jsx` |
+| 3 | 2 | `kol-mirror/src/components/hall-of-mirrors/TrailUnit.jsx` |
+| … | | _33 more_ |
 
 ## Import
 
@@ -34,62 +34,74 @@ import { Slider } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-ac/src/editor/compose/inspectors/CanvasInspector.jsx`:
+From `kol-branding/apps/studio/src/components/colors/channel-slider.jsx`:
 
 ```jsx
 <Slider
-          min={0}
-          max={100}
-          value={Math.round((canvasFillOpacity ?? 1) * 100)}
-          onChange={(v) => setCanvasFillOpacity(v / 100)}
-        />
+        id={id}
+        aria-label={label}
+        value={[value]}
+        min={min}
+        max={max}
+        step={step}
+        onValueChange={([next]) => onChange(next ?? value)}
+        trackStyle={{ background: gradient }}
+      />
 ```
 
-From `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/compose/inspectors/LayerInspector.jsx`:
+From `kol-foundry/tools/kol-typelab/_ref/prototypo/app/scripts/components/onboarding/onboarding-slider.components.jsx`:
 
 ```jsx
 <Slider
-            min={3} max={12} step={1}
-            value={layer.sides ?? 5}
-            formatValue={(v) => `${v}`}
-            onChange={(v) => setProp('sides', v)}
-          />
+					className="onboarding-slider-controller"
+					changeParam={infos =>
+						onChange({
+							value: infos.value,
+							name: infos.name,
+							force: true,
+						})
+					}
+					label={label}
+					min={min}
+					max={max}
+					realMin={min}
+					realMax={max}
+					maxAdvised={max}
+					minAdvised={min}
+					name={name}
+					value={value}
+				/>
 ```
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/molecules/foundry/FontControlsPanel.jsx`:
+From `kol-fxr/src/editor/generate/ModalSettings.jsx`:
+
+```jsx
+<Slider variant="dual" value={value[0]} value2={value[1]} min={x.min} max={x.max} step={x.step} disabled={disabled} aria-label={aria} label1={fmt(value[0])} label2={fmt(value[1])}
+        onChange={(v) => set([Math.min(v, value[1]), value[1]])} onChange2={(v) => set([value[0], Math.max(v, value[0])])} />
+```
+
+From `kol-mirror/src/components/hall-of-mirrors/MasterModule.jsx`:
 
 ```jsx
 <Slider
-            label="Size"
-            min={sizeMin}
-            max={sizeMax}
-            value={size}
-            onChange={onSizeChange}
-            displayWidth={12}
-            className="w-full"
+            label="Opacity"
+            min={0} max={100} step={1}
+            value={opacity}
+            onChange={(v) => onMasterChange({ opacity: v })}
+            formatValue={(v) => `${Math.round(v)}%`}
             variant="minimal"
           />
 ```
 
-From `kol-apps/kol-draw-3d/src/components/studio/InspectorPanel.jsx`:
+From `kol-website/apps/web/src/components/foundry/TypefaceVariablePreview.jsx`:
 
 ```jsx
-<Slider
-          min={0.05}
-          max={1}
-          step={0.05}
-          value={cuboid.style?.opacity ?? 1}
-          onChange={(v) => setStyle('opacity', v)}
-        />
-```
-
-From `kol-apps/kol-editor/docs/editor-port/from-kol-ac/color-review-refs/compose/LayerStack.jsx`:
-
-```jsx
-<Slider
-              min={0} max={100} step={1}
-              value={Math.round(layer.opacity * 100)}
-              onChange={(v) => onUpdate({ opacity: v / 100 })}
-              variant="minimal"
-            />
+<Slider readoutPreset="rail" displayWidth={4}
+            label="Size"
+            min={12}
+            max={200}
+            value={size}
+            onChange={setSize}
+            className="w-56"
+          />
 ```

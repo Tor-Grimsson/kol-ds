@@ -3,7 +3,7 @@ import SwatchCaption from './SwatchCaption.jsx'
 import { isLight } from '../hooks/cssVar.js'
 
 /**
- * SwatchTile — A color swatch with its name and value under it. the ColorSwatch chip plus its caption, so a
+ * SwatchTile — A color swatch with its name and value. A color swatch with its name and value under it. the ColorSwatch chip plus its caption, so a
  * swatch grid stops being drawn by hand at every call site (2026-11-07). Each `size` is the form an existing
  * caller drew, carried through class for class:
  *

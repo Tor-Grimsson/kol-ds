@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react'
 
 /**
- * VectorLoader — ANY SVG by URL, fetched and INLINED so `currentColor` theming works (`Logomark` until kol-component
+ * VectorLoader — Any SVG fetched by URL and inlined. ANY SVG by URL, fetched and INLINED so `currentColor` theming works (`Logomark` until kol-component
  * 0.308.0 — user 2026-10-28: "Logomark is the loader Im talking about, it just has a terrible name"; the old name
  * stays an alias on the retirements ledger). `src` is the URL; `svgUrl` is the old prop and still works. Pair it
- * with a path export — `@kolkrabbi/kol-icons/identity/kolkrabbi/kolkrabbi-wordmark.svg?url` — or any file of your own.
+ * with a path export — `@kolkrabbi/kol-identity/svg/kolkrabbi/kolkrabbi-wordmark.svg?url` — or any file of your own.
  * Fetches and inlines so currentColor theming works: an
  * <img> renders a currentColor mark black in dark mode (invisible). Ported
  * verbatim from the kol-mirror cut (module-level cache; async resolve even on

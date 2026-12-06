@@ -1,5 +1,5 @@
 /**
- * ReadingHighlight — A passage the reader marked, with its note marker. `… a willingness to remain. · Your highlight ·
+ * ReadingHighlight — A marked passage with its note marker. A passage the reader marked, with its note marker. `… a willingness to remain. · Your highlight ·
  * Note 1` (float-everything W11 row 146, 2026-11-04 — style-float--kol-ds-ui W2.9 `Existing highlight · Note marker`). A block
  * on `surface-secondary` at radius 12, 20 in, 16 between: the passage in the reading face (`font`, default Literata) at
  * the column's size and leading on the emphasis ink, the marker under it in `kol-app-label` (fg-64). With `onClick`

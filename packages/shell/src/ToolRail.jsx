@@ -5,7 +5,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 /* taxonomy-ok: molecule — a column of float Buttons, each named by the float Tooltip */
 
 /**
- * ToolRail — The editor's tool column as a float (float-everything W5 row 63, 2026-11-04). A 52 capsule, 6 in, 40 slots
+ * ToolRail — The editor's tool column as a float. The editor's tool column as a float (float-everything W5 row 63, 2026-11-04). A 52 capsule, 6 in, 40 slots
  * (`--kol-app-row`) 4 apart; the armed tool is lit (`--kol-fg-16`, the float selection), the rest at full ink (oq-96, W1.3); every slot is named beside
  * the rail by the float Tooltip with its key. The exploration's `Floating tool rail` (style-float--kol-ds-ui 9:9192).
  *

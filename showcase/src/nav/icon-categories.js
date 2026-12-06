@@ -17,8 +17,6 @@ export const ICON_CATEGORIES = {
     { slug: 'control', name: 'Control', groups: ['logic', 'sequence', 'transport', 'cable'] },
     { slug: 'geometry', name: 'Geometry', groups: ['shape'] },
   ],
-  /* identity (kol-icons 0.49.0): two groups, each its own page — no category layer over two rows */
-  'kol-icon-set-identity': [],
   /* external (IconSetExternal, 2026-10-31): flags · brands, each its own page */
   'kol-icon-set-external': [],
 }

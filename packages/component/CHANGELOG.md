@@ -1,5 +1,69 @@
 # @kolkrabbi/kol-component
 
+## 0.413.0 — 2026-12-06
+
+- A Tooltip with no `placement` in a rail's head opens under its trigger again, not level at its left over the neighbouring button. The head is `[data-rail-head]`: RailHeader's root and a LabeledControlSection's head row carry it; an app's own rail top can too. A rail's rows keep the tip at the left (lobby: TooltipRailHeadOpensUnder).
+
+## 0.412.0 — 2026-12-06
+
+**BREAKING: ten aliases dropped** (the retirement ledger, R3: past 30 days, nobody in the estate imports them).
+
+- `AudioPlayer`: use `MediaPlayer variant="audio"`; the label is yours to draw.
+- `AudioPreview`: use `MediaPlayer variant="audio"`; `onDuration(s)` is `onMeta({ len })`.
+- `AudioSheet`: use `MediaPlayer variant="audio" frame={…}`; `onDuration(s)` is `onMeta({ len })`.
+- `VideoSheet`: use `MediaPlayer variant="video" frame={…}`, same props.
+- `HlsVideo`: use `BackgroundVideo`, same props.
+- `Logomark`: use `VectorLoader`, same props. kol-shell before 0.143.0 re-exports `Logomark` from here: bump kol-shell with this.
+- `MobileTabBar`: use `TabsRow variant="stacked" placement="phone"`, same props; `TABBAR_H` comes from TabsRow.
+- `PAGE_HEADER_ROLES`: use `SECTION_TEXT_LEVELS`.
+- `PanViewport`: use `CanvasEditor panEnabled`.
+- `RotaryDial`: use `Knob`, same props; the `./atoms/RotaryDial` deep path is dropped with it.
+
+Also in this version, from the `pnpm validate` pass (plan-2026-12-06-validate-green W4). Needs kol-theme ≥ 0.258.0 for the three radius steps below.
+
+- **The site rail shows the KOL Tooltip, never the browser's.** A nav node's `title` in `NavRail variant="site"` is drawn as a `Tooltip` beside the row; a category's `title` replaces its label in the tip when the rail is expanded. A node with no `title` is drawn as before.
+- `VariantsControl`'s "Drag to move" hint is a `Tooltip`, hidden while its panel is open.
+- Corners read the scale: the reader's code block `--kol-radius-3`, its quoted passage `--kol-radius-14`, the settings window `--kol-radius-20`, and six 4px corners `--kol-radius-4`. Nothing changes size.
+- `Menu`, `TabsDocument` and `FindBar` no longer list `variant` in their signature. It did nothing before and does nothing now.
+- Two icons take their ink on the opaque ladder: the upload tile's plus (`oq-48`) and the site rail's external-link glyph (`oq-24`).
+- `ColumnBrowser`'s docstring sits above `ColumnBrowser`. Comments only: 118 header comments open with a short description.
+
+## 0.411.0 — 2026-12-05
+
+**A Dropdown's root is the control's height.** The `Dropdown` and `MultiSelect` roots are `inline-flex align-top`, no longer `inline-block align-middle`. The inline-block root made a line box of its own around the trigger, so an sm root was 27 with the trigger 1 down and an xs root was 26 with the trigger 4 down, in every parent. A block parent then added a fraction more. Measured at 2x with getBoundingClientRect in the showcase's body text, row height then trigger top:
+
+- sm, before: block 27.156 / 1.156, LabeledControl 27.156 / 1.156, grid 27 / 1, flex row 27 / 1, inline in a sentence 27.156 / 1.156. After: 26 / 0 in all five.
+- xs, before: block 26.656 / 4.656, LabeledControl 26.656 / 4.656, grid 26 / 4, flex row 26 / 4, inline 26.656 / 4.656. After: block 24 / 0, LabeledControl 24 / 0, grid 26 / 0 (the grid row is the 26 input beside it), flex row 24 / 1, inline 25.594 / 0.
+- md and lg: 32 and 40 in every parent, before and after. Widths unchanged at every size.
+
+Two costs, accepted. An xs Dropdown in a block parent makes a 24 row, not 22, because the parent's text line is taller than the control. An inline Dropdown sits on the top of its text line, not its middle.
+
+## 0.410.0 — 2026-12-05
+
+**BREAKING: an identity mark's name no longer draws in `RailSwitcher markIcon` or a string `mark.icon`** (the `app` card and row through `useAppItem`, the record card's `file.mark`), because kol-icons 0.81.0 dropped the identity set. Both still name your icons. Pass the mark as a node instead: `mark={<IconIdentity name="fxr" size={18} />}`, `mark.icon` as `<IconIdentity name="fxr" size={20} />` (kol-identity). Comments only in this package; the alias window announced in 0.408.0 is closed early, on his word.
+
+## 0.409.0 — 2026-12-05
+
+**`iconComponent` on `TabsRow` and `MenuFloatRows`: the rail and nav glyphs take the host's renderer** (AppHub's seam and contract: an `ElementType` given `{ name, size, className }`, default kol-icons `IconLoader`). TabsRow draws its tabs' `icon` names through it (stacked and underline); MenuFloatRows its rows' and actions'. Not passed, nothing changes. AppFloatNav (kol-shell) hands its own through both, so an app's mark is its renderer's, never a name a base looks up.
+
+## 0.408.0 — 2026-12-05
+
+**The bases take a mark, they do not fetch one** (plan-2026-12-05-brand-side-leaves-foundry-retires W5.1; the identity marks moved to `@kolkrabbi/kol-identity`).
+
+- **`RailSwitcher mark`:** the host's own mark as a node, drawn in the 32 tile at 18 where `markIcon` drew it (`mark={<IconIdentity name="fxr" size={18} />}`). `markIcon` is read when `mark` is not passed; an identity mark's name there is an alias until 2027-01-04.
+- **`mark.icon` takes a node** on the `app` card and row and on the record card's `file.mark` (the 20 box, the record card's 16 with `.kol-icon-hairline`, as the name drew). A string still names your icons; an identity mark's name is an alias until 2027-01-04.
+- Comments only: the foundry package's mentions say it retired (SectionHeader, KindPreview, LoaderOverlay, the barrel), and VectorLoader's path example reads kol-identity.
+
+## 0.407.0 — 2026-12-05
+
+**InputMode, OriginPicker `flow`, and the icon ButtonSplit's 24 rung** (kol-fxr's SelectionHeadSplitAndFigmaGaps). Needs kol-theme 0.254.0.
+
+- **`InputMode` (new):** an Input with a mode menu at its end, Figma's W, H and gap fields. `modes`, `mode`, `onModeChange`, and `modeTag` to show the mode's label in place of the chevron; every Input prop passes through.
+- **`OriginPicker flow="horizontal" | "vertical"`:** auto layout's alignment box, two field rows tall, the picked point drawn as three accent bars across the flow. With no `flow` it is the nine dots as before.
+- **`ButtonSplit iconOnly size="sm"`:** the 24 rung (24 tile, 16 glyph, 16 by 24 chevron half). The default stays 32.
+- **`ButtonSplit tooltipPlacement`:** for both halves' tooltips. A `Tooltip` with no `placement` reads the theme's `--kol-tooltip-placement`.
+- `Menu` no longer marks a returned trigger `data-focus-returned`; kol-theme 0.254.0 does not read it.
+
 ## 0.406.0 — 2026-12-05
 
 **A menu row's gap is the theme's.** Pairs with kol-theme 0.253.0 (lobby KolboxDefaultsFxrStillSets).

@@ -5,7 +5,7 @@ import { LabeledControlSection } from './SettingsPanel.jsx'
 /* taxonomy-ok: organism — the reader's contents, a module's body: book head, LabeledControlSection of TocRows, progress */
 
 /**
- * ReadingContents — The book's contents, where the reader is in them, and how far through. `The Waves · 9 interludes ·
+ * ReadingContents — A book's contents with the reader's progress. The book's contents, where the reader is in them, and how far through. `The Waves · 9 interludes ·
  * 01 First interlude … · Through the book 42%` (float-everything W11 row 149, 2026-11-04 — style-float--kol-ds-ui W2.9
  * `Contents panel`). It is BODY CONTENT (plan-2026-11-12-float-rails-figma W4.1): no sheet, no header, no margins of its
  * own. It goes in a `RailFloat`'s body, the module carrying the title (`Contents`), the fold and the status line in its

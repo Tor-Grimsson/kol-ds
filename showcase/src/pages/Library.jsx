@@ -35,7 +35,7 @@ const TREE = {
 /* THE LADDER (user ruling 2026-11-03, taxonomy § The ladder) — each layer made of the ones inside it.
  * One drawing: Composition's "By size" and the /components home both render it. */
 export const LADDER = {
-  label: 'App — a whole tool · studio-hub, metric',
+  label: 'App — a whole tool · layouts, metric',
   to: '/apps',
   children: [
     { label: 'Module — a page frame or a page arrangement · AppHub, SiteLayout', to: '/components/tier/modules', children: [

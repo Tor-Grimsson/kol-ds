@@ -1,10 +1,10 @@
 ---
-title: apps/metric rebuilt on KOL parts
+title: Metric rebuild
 type: log
 status: active
 created: 2026-10-31
-updated: 2026-10-31
-description: apps/metric scanned component by component, its raw buttons and hand-made menus moved onto KOL parts, one new Menu molecule, three UX fixes — for review
+updated: 2026-12-06
+description: Metric app moved onto KOL parts
 tags:
   - domain/workflow
   - audience/agency-internal
@@ -188,7 +188,9 @@ Gates: retirements (the four new rows listed, none failing; other R3/R4 lines pr
 
 **Screenshots** (`…/scratchpad/shots/`): `rebuild-light.png` · `rebuild-dark.png` · `rebuild-menu-filter.png` · `rebuild-menu-dates.png` · `rebuild-menu-graph.png` · `rebuild-menu-series.png` · `rebuild-menu-card.png` · `rebuild-filter-modal.png` · `rebuild-dark-filter-modal.png` · `rebuild-filter-chip.png` · `rebuild-deploys-tab.png`. Before: `…/scratchpad/pre/pre-*.png`.
 
-## Round 5 — modal variants
+## Round 5
+
+Modal variants.
 
 | # | Before | After | Why |
 |---|---|---|---|
@@ -199,7 +201,9 @@ Gates: retirements (the four new rows listed, none failing; other R3/R4 lines pr
 | R5.5 | open select: trigger on its tone, panel raised to oq-08 — two grounds in one control | `.kol-dd-trigger--open` takes the panel's oq-08 | user: *"why are there two TONEs in one component here?"* — measured equal, light + dark |
 | R5.6 | `TopStats.jsx` Combined drew `data.data[i]` while a new pick was still loading — `TypeError … buckets` | stale results (length ≠ picked) are not drawn | user hit it "all the time" |
 
-## Round 6 — the filter
+## Round 6
+
+The filter.
 
 | # | Before | After | Why |
 |---|---|---|---|
@@ -209,7 +213,9 @@ Gates: retirements (the four new rows listed, none failing; other R3/R4 lines pr
 | R6.4 | FilterDialog: kol-helper-14 caps title, Combobox value field, `primary` Apply + `ghost` Cancel, left-aligned, `--kol-pad-card-lg` | the useModal prompt's parts: `p-5` `gap-4`, kol-mono-12 `text-emphasis` title, Cancel `size="sm"` + Apply `tone="inverted" size="sm"` right-aligned; operator = the outline sm Dropdown; value = the same outline sm Dropdown fed by the data for `is` / `is not`, the prompt's `Input variant="outline" size="sm"` for `contains` / `does not contain` or a field with no data | user: *"wrong dropdown"*, *"wrong search input"*, *"wrong buttons"* — `useModal().form` is Inputs only and sits at z 1000, above KOL's floats (z 210+), so a select's list could not show in it; Dialog (z 150) with the prompt's parts. Matched against the `lift` prompt in apps/overlays, light + dark |
 | R6.5 | MenuDatePicker trigger a quiet tab at rest; panel 4px under it | the trigger holds a value, so it wears its chip at rest — the tab's pressed oq-08, measured equal to `.kol-menu-panel`'s ground (light + dark); the panel opens right-aligned, 8px under it (`Menu` gains `offset`, default 4 for the rest of the family) | user: *"relation ship between tab and dropdown is much better at reference"* — plausible.io measured live: 8px gap, right edges flush. Its chip (10px pad, 32 tall, 14px type) is on its own scale; ours stays on the KOL sm rung beside Filter |
 
-## Round 7 — the triggers, as Plausible
+## Round 7
+
+The triggers, as Plausible.
 
 | # | Before | After | Why |
 |---|---|---|---|
@@ -218,13 +224,17 @@ Gates: retirements (the four new rows listed, none failing; other R3/R4 lines pr
 | R7.3 | menu triggers rested at the tab's meta ink (fg-48) | every `MenuTrigger` (Filter · date · every ⋮) rests at fg-80 (`.kol-menu-trigger`) | user: *"and default bring opacity up on all of them"* — measured 0.8, light + dark |
 | R7.4 | the ⋮ = kol-icons `more` turned 90° (`rotate-90`) | new kol-icons `more-vertical` (nav, solid, dots at 12·5 / 12·12 / 12·19), no rotation; 16px | user: *"just make a vertical version"* — every ⋮ checked |
 
-## Before kol-component is released
+## Before release
+
+Before kol-component is released.
 
 - The dock's slot hover (kol-shell 0.95.0, HomeDockRound4) is a Tailwind class forced over TabsRow's inline slot background. Move it into TabsRow (a slot hover state + a ref through to the slots), then drop the override in AppFloatNav.
 
 | R8.1 | 0.208.0 put every select back on its own tone, undoing R3.4's raised panel | Dropdown `variant="raised"` (oq-08 trigger · open trigger · panel + float shadow); the sites select uses it; the default select keeps 0.208.0 | user: *"I dont wanna break anything, should we just make a variant?"* — both rulings hold: R3.4 "same as the menus" and "one tone closed or open"; measured rest = open = panel, light + dark |
 
-## Round 9 — responsive (from kol-website)
+## Round 9
+
+Responsive, from kol-website.
 
 | # | Before | After | Why |
 |---|---|---|---|

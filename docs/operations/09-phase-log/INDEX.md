@@ -3,7 +3,7 @@ title: Phase log
 type: index
 status: active
 created: 2026-09-30
-updated: 2026-12-05
+updated: 2026-12-06
 description: Every run of work, newest first
 tags:
   - domain/workflow
@@ -27,6 +27,9 @@ here in the same pass that closes it.
 
 | Date | Run | What was done | State |
 |---|---|---|---|
+| 2026-12-06 | [[2026-12-06-validate-green\|Validate green]] | every gate clean: header comments, vault docs, 19 aliases dropped, the code gates, previews; validate runs before a publish | built and published |
+| 2026-12-05 | [[2026-12-05-figma-follows-the-move\|Figma follows the move]] | the library catches up with the day's code; mark slots; `❖ kol-branding--library` with the 99 identity marks | built; both publishes are his, then the swap script; the 24 brand masters wait on a rebuild |
+| 2026-12-05 | [[2026-12-05-brand-side-leaves\|Brand side leaves]] | foundry retired; the brand side, the identity marks and `apps/identity` to kol-branding; the hubs, rails and engine apps folded into `apps/layouts` and `apps/tools`; the bases take a mark as a slot | built, published; the identity aliases drop 2027-01-04 |
 | 2026-12-05 | [[2026-12-05-closing-plan\|Closing plan]] | what the type plan, the float rename and the nine fxr tickets left open: the `app` and sans set names in Figma and code, the ui roles on the sans, the editor icons out of the kolbox folder, aliases for the renames, the focus ring on Tab | published, 9 of 9 tickets closed; the library publish is his |
 | 2026-12-04 | [[2026-12-04-type-in-figma\|Type in Figma]] | TG Rot on the Typography page, text styles in three groups, the Specimen kit folded to ten, the font modes' display steps and tracking | built, kol-styleguide published; the library publish is his |
 | 2026-11-29 | [[2026-11-29-editor-leaves\|Editor leaves]] | `packages/design-editor`, `apps/editor`, `apps/editor-hub` and `apps/tuner` to `_tmp`; the workspace, the showcase and the docs forget them; ARCHITECTURE strikes the app tier and the build exception | built, nothing published; W3 (npm) and W4 wait |

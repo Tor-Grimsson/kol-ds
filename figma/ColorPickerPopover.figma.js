@@ -2,11 +2,13 @@
 // source=packages/component/src/organisms/ColorPickerPopover.jsx
 // component=ColorPickerPopover
 import figma from 'figma'
+// kolbox: the `kolbox dark` and `kolbox light` modes of the library's kol-color collection on this set; in code the kolbox theme (`data-theme-variant="kolbox"`), where `variant="kolbox"` is a no-op alias. Code Connect cannot read a mode, so one example serves both themes.
+// folded 2026-12-06 from ColorPickerPopoverKolbox.figma.js (its retired set 2323:13761): ColorPickerPopover variant="kolbox" (kolbox's PopoverColor). (F4, 2026-11-19)
 
 const instance = figma.selectedInstance
 const inline = instance.getEnum('inline', { "true": true, "false": false })
 const modes = instance.getBoolean('modes2')
-const hexEnd = instance.getBoolean('hexEnd')
+const hexEnd = false // `hexEnd` is not a property of the set
 const alpha = instance.getBoolean('alpha')
 const xm = modes ? ' modes' : ''
 const xa = alpha ? '' : ' alpha={false}'

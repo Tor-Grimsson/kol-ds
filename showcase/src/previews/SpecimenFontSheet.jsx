@@ -1,4 +1,4 @@
-import { SpecimenFontSheet } from '@kolkrabbi/kol-styleguide'
+import { SpecimenFontSheet } from '../specimen/index.js'
 import { SPECIAL_GOTHIC, INTER } from '../demo-data/specimen.js'
 
 export const stage = 'full'

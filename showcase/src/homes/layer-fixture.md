@@ -15,4 +15,4 @@ tags:
 
 Fake, mutable data and the wiring hooks the apps share. A fixture has no page of its own; apps/fixtures shows every one as data.
 
-**Lives in:** apps/media-fixture · workshop-fixture · voyager-fixture
+**Lives in:** apps/media-fixture · workshop-fixture · layouts-fixture

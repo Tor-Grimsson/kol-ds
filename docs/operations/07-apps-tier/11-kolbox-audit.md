@@ -3,8 +3,8 @@ title: Kolbox audit
 type: audit
 status: active
 created: 2026-11-20
-updated: 2026-11-20
-description: Every control of the kolbox style of the editor driven once, with what it should do, where that comes from and its state; the effects by seven steps, the tools by six, the behaviour set
+updated: 2026-12-06
+description: Every kolbox editor control, driven once
 aliases:
   - kolbox audit
   - T2.1 audit
@@ -59,7 +59,9 @@ what). A control already on its current choice (the tab you are on, the current 
 names change on every load (the random palette in Color Modes, the files' edited times) take the state of the same
 control where it was reached.
 
-## The ten worst findings
+## Worst findings
+
+The ten worst findings.
 
 1. **The frame's inspector is a picture.** With a frame selected, 27 of its 54 controls do nothing: Create component,
    Use as mask, Boolean, Edit object, the six aligns, rotation, rotate, both flips, constrain proportions, Hide layer,
@@ -96,7 +98,9 @@ control where it was reached.
    Edit, Color with nothing selected opens a picker that moves nothing; the Eyedropper arms with no cursor or sign;
    the Randomiser's Camera says nothing when the camera is refused.
 
-## Effects (T6)
+## Effects
+
+T6.
 
 Each effect in the Effects menu, added to a rectangle (Morph to a text layer), through the seven steps. Reopen is the
 draft reloaded. The export is the Export window on the selection, as SVG, compared with the same export before the
@@ -197,7 +201,9 @@ effect. Cells passing: 633 of 637 on 2026-11-19; 637 of 637 after T6.1 and T6.2 
 | Vector effects › Zigzag | rectangle | pass | pass | pass | pass | pass | pass | pass |
 
 
-## Tools (T6)
+## Tools
+
+T6.
 
 Each tool in the dock and its folds through the six steps, drawn on a file with two rectangles, a frame and a text.
 Cells passing: 82 of 102 on 2026-11-19; 102 of 102 after T6.3 and T6.4 (re-run 2026-11-20).
@@ -225,7 +231,9 @@ Cells passing: 82 of 102 on 2026-11-19; 102 of 102 after T6.3 and T6.4 (re-run 2
 
 Keys: 53 printed editor shortcuts pressed once, a rectangle selected: 53 did their action.
 
-## The behaviour set (T5)
+## Behaviour set
+
+T5.
 
 One set, each line with its source; where a place breaks it, the place is named. Written to be carried into
 [[../../documentation/04-compositions/26-kolbox-system|Kolbox system]] by T5.
@@ -249,7 +257,9 @@ One set, each line with its source; where a place breaks it, the place is named.
 | Right-click | On a page: Copy link, Rename, Duplicate, Move down, Move to bottom, Delete | Figma (read 2026-11-19) | ours has Copy link to page, Rename, Duplicate, Move up, Move down, Delete since 2026-11-20; the two moves greyed (no page order write in the engine yet) |
 | Undo | Every edit is one undo step | plan T5 | the Text tool (2), Kinetic type (more than 6); every effect passes |
 
-## What the code says that the screen cannot
+## Code findings
+
+What the code says that the screen cannot.
 
 | Mark | Count | Where |
 |---|---|---|
@@ -282,7 +292,9 @@ Not covered: touch and the phone layout; Firefox (his browser); light mode; drag
 outline export's type features (T1.1) and the many-selected Effects section (T1.2), which another agent was building
 during this run.
 
-## How the expectation was set
+## Expectation
+
+How the expectation was set.
 
 His rulings first (plan sections R and S, [[../../documentation/04-compositions/26-kolbox-system|Kolbox system]]),
 then Figma's own editor, read in Chrome on 2026-11-19 in his kolbox file (look only: a layer selected, the canvas,
@@ -292,7 +304,9 @@ and his file browser. A menu row's expectation is its own label, as Figma's same
 Scripts and shots: `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/098-audit/` (`crawl.mjs`, `fx.mjs`, `beh.mjs`, `tips.mjs`, `keys.mjs`, the raw rows
 as `rows-*.jsonl`).
 
-## Every control, by screen
+## Controls
+
+Every control, by screen.
 
 
 ### Home

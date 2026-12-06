@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-chess`
 - **Category:** apparatus
-- **Real-world usages found:** 4 across 4 files in 3 apps
-- **Weighted inbound:** 12★ across 4 edges — 4×3★
-- **Used in:** kol-client-kolkrabbi, kol-labs-monorepo, kol-website
+- **Real-world usages found:** 2 across 2 files in 1 apps
+- **Weighted inbound:** 6★ across 2 edges — 2×3★
+- **Used in:** kol-chess
 
 ## Who depends on this
 
@@ -12,10 +12,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/chess/apparatus/ChessAnalysisLayout.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/apps/chess/src/chess/apparatus/ChessAnalysisLayout.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/apps/chess/src/pages/ChessComponents.jsx` |
-| 3 | 1 | `kol-website/_tmp/workshop-museum-elder/routes/workshop/ChessComponents.jsx` |
+| 3 | 1 | `kol-chess/src/App.jsx` |
+| 3 | 1 | `kol-chess/src/database/DatabasePage.jsx` |
 
 ## Import
 
@@ -25,20 +23,20 @@ import { GameArchiveTable } from '@kolkrabbi/kol-chess'
 
 ## Real usage
 
-From `kol-apps/kol-labs-monorepo/apps/chess/src/pages/ChessComponents.jsx`:
+From `kol-chess/src/App.jsx`:
 
 ```jsx
-<GameArchiveTable onGameLoad={(game) => console.log('Game loaded:', game)} />
+<GameArchiveTable
+            chessData={chessData}
+            onGameLoad={(game) => {
+              setLoadedGame(game)
+              setArchiveOpen(false)
+            }}
+          />
 ```
 
-From `kol-website/_tmp/workshop-museum-elder/routes/workshop/ChessComponents.jsx`:
+From `kol-chess/src/database/DatabasePage.jsx`:
 
 ```jsx
-<GameArchiveTable chessData={chessData} onGameLoad={(game) => console.log('Game loaded:', game)} />
-```
-
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/chess/apparatus/ChessAnalysisLayout.jsx`:
-
-```jsx
-<GameArchiveTable onGameLoad={handleGameLoad} />
+<GameArchiveTable chessData={chessData} onGameLoad={loadOnBoard} />
 ```

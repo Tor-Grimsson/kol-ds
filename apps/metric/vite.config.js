@@ -44,6 +44,6 @@ export default defineConfig(({ command }) => ({
     ],
     // kol-icons builds its map with import.meta.glob — a Vite source macro the
     // dep optimizer doesn't run, so prebundling it ships an EMPTY icon map.
-    exclude: ['@kolkrabbi/kol-icons'],
+    exclude: ['@kolkrabbi/kol-icons', '@kolkrabbi/kol-identity'],
   },
 }))

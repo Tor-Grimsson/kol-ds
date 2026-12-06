@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
-import { IconBrowser } from '@kolkrabbi/kol-styleguide'
+import IconBrowser from '../lib/IconBrowser.jsx'
 import { PageHeader } from '@kolkrabbi/kol-component'
 import { DocHeader } from '@kolkrabbi/kol-workshop'
 import HomeDoc from '../lib/HomeDoc.jsx'
@@ -48,7 +48,7 @@ const ALL_ITEMS = pairUp(Object.values(ICON_SETS).flatMap((x) => Object.keys(x.g
   x.groups[folder].map((name) => ({ name, set: x.title, category: label(folder), group: `${x.title} / ${label(folder)}`, type: CUT_LABEL[getCut(name)] ?? 'Stroke', tags: getTags(name) })))))
 const ALL_CATEGORIES = [...new Set(ALL_ITEMS.map((i) => i.category))]
 
-/* the browser — filter row, controls, plates — is kol-styleguide's IconBrowser since 2026-10-31 (LayoutGroup: kol-atlas's
+/* the browser — filter row, controls, plates — is kol-styleguide's IconBrowser since 2026-10-31, the showcase's own copy (lib/IconBrowser.jsx) since 2026-12-05 (LayoutGroup: kol-atlas's
  * icon view was a second copy of it); this page keeps the set's routing, home and groups */
 /**
  * IconsGallery — THE icons page: `/icons` carries no segment and takes the

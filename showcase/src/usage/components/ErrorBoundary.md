@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** utilities
-- **Real-world usages found:** 2 across 2 files in 2 apps
-- **Weighted inbound:** 6★ across 2 edges — 2×3★
-- **Used in:** kol-video-editor, kol-website
+- **Real-world usages found:** 1 across 1 files in 1 apps
+- **Weighted inbound:** 3★ across 1 edges — 1×3★
+- **Used in:** kol-website
 
 ## Who depends on this
 
@@ -12,7 +12,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-apps/kol-video-editor/Clypra/src/components/screens/EditorScreen.tsx` |
 | 3 | 1 | `kol-website/apps/web/src/App.jsx` |
 
 ## Import
@@ -22,15 +21,6 @@ import { ErrorBoundary } from '@kolkrabbi/kol-component'
 ```
 
 ## Real usage
-
-From `kol-apps/kol-video-editor/Clypra/src/components/screens/EditorScreen.tsx`:
-
-```jsx
-<ErrorBoundary>
-      <DndProvider backend={HTML5Backend}>
-        <div className="w-full h-full overflow-hidden">
-          <EditorLayout />
-```
 
 From `kol-website/apps/web/src/App.jsx`:
 

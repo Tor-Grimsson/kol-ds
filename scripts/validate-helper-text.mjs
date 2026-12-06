@@ -45,6 +45,9 @@ function skipBraces(src, i) {
   for (let j = i; j < src.length; j++) {
     const c = src[j]
     if (q) { if (c === '\\') j++; else if (c === q) q = null; continue }
+    /* a comment is not code: an apostrophe in `{/* the footer's idiom *\/}` opened a string that never closed, and the
+     * attributes of the next element were read as this one's text (CommandOverlay, 2026-12-06) */
+    if (c === '/' && src[j + 1] === '*') { const e = src.indexOf('*/', j + 2); j = e < 0 ? src.length : e + 1; continue }
     if (c === '"' || c === "'" || c === '`') { q = c; continue }
     if (c === '{') depth++
     else if (c === '}' && --depth === 0) return j + 1

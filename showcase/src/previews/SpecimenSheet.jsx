@@ -1,4 +1,4 @@
-import { SpecimenSheet, SpecimenFooterGroup, SpecimenFontCard } from '@kolkrabbi/kol-styleguide'
+import { SpecimenSheet, SpecimenFooterGroup, SpecimenFontCard } from '../specimen/index.js'
 import { SPECIAL_GOTHIC, NOTE } from '../demo-data/specimen.js'
 
 export const stage = 'full'

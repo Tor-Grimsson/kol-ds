@@ -13,33 +13,19 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync, existsSync } from 'node:fs'
 import { join, basename, relative, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { homedir } from 'node:os'
 import { parseBarrelExports, isComponentName, folderOf } from './lib/parse-barrel.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const REPO = join(HERE, '..')
-const DEV = join(homedir(), 'dev/projects')   // was hard-coded to the iMac's home; the MBP is a different user
+import { DEV, consumerRoots, SKIP_DIRS } from './lib/consumer-roots.mjs'
 
 // --- consumer roots: the real KOL use cases (exclude this repo + the seeds) ---
 // kind 'group' = each child folder is its own app; kind 'app' = the root is the app.
-// Post-2026-07 rename: consumers live under kol-apps/* + kol-website.
-const ROOT_DEFS = [
-  { path: 'kol-apps', kind: 'group' },
-  { path: 'kol-website', kind: 'app' },
-].map((r) => ({ ...r, abs: join(DEV, r.path) }))
+// Since 2026-12-06: every kol-* repo beside this one (scripts/lib/consumer-roots.mjs).
+const ROOT_DEFS = consumerRoots('extract-usage')
 const ROOTS = ROOT_DEFS.map((r) => r.abs)
 
-// A missing root means the repo layout moved again — hard-fail so this miner
-// can never silently emit an empty index over the real one (2026-07-15 audit:
-// nine dead roots produced a "clean" run that would have wiped the data).
-for (const r of ROOT_DEFS) {
-  if (!existsSync(r.abs)) {
-    console.error(`extract-usage: consumer root MISSING: ${r.abs} — fix ROOT_DEFS before mining.`)
-    process.exit(1)
-  }
-}
 
-const SKIP_DIRS = new Set(['node_modules', 'dist', '.git', '.vite', 'build', '.next', 'coverage'])
 const CODE_RE = /\.(jsx|tsx|js|ts)$/
 
 // --- the component registry: EVERY package barrel, via the shared parser -------

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import KOL_DS_FAVICON from '@kolkrabbi/kol-identity/svg/kol-ds/kol-ds-favicon.svg?url'
 import { Button, DocumentEditor } from '@kolkrabbi/kol-component'
 
 export const stage = 'hug'
@@ -19,7 +20,7 @@ The **row** is the unit; the *column* is the path.
 - one
 - two
 `
-const ASSETS = [{ key: 'img/logo.svg', name: 'logo.svg', url: '/identity/kol-ds/kol-ds-favicon.svg', contentType: 'image/svg+xml' }]
+const ASSETS = [{ key: 'img/logo.svg', name: 'logo.svg', url: KOL_DS_FAVICON, contentType: 'image/svg+xml' }]
 
 export default function DocumentEditorPreview() {
   const [text, setText] = useState(SEED)

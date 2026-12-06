@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 20 across 16 files in 5 apps
-- **Weighted inbound:** 50★ across 16 edges — 2×4★ · 14×3★
-- **Used in:** kol-client-ac, kol-client-acyr-website, kol-client-kolkrabbi, kol-labs-monorepo, kol-website
+- **Real-world usages found:** 1 across 1 files in 1 apps
+- **Weighted inbound:** 3★ across 1 edges — 1×3★
+- **Used in:** kol-fxr
 
 ## Who depends on this
 
@@ -12,19 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 3 | `kol-apps/kol-client-kolkrabbi/src/pages/Demo.jsx` |
-| 4 | 3 | `kol-website/_tmp/brand-triage-elder/pages/Demo.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/editor/color/ColourPanel.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/editor/color/ColourPanelRef.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/editor/color/SwatchControls.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/color/ColourPanel.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/color/ColourPanelRef.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/color/SwatchControls.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/src/editor/color/ColourPanel.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/src/editor/color/ColourPanelRef.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/src/editor/color/SwatchControls.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/apps/generator/src/editor/color/ColourPanel.jsx` |
-| … | | _4 more_ |
+| 3 | 1 | `kol-fxr/src/editor/shell/windows/WindowColor.jsx` |
 
 ## Import
 
@@ -34,44 +22,9 @@ import { SwatchStack } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-ac/src/editor/color/ColourPanel.jsx`:
+From `kol-fxr/src/editor/shell/windows/WindowColor.jsx`:
 
 ```jsx
-<SwatchStack
-        fillColor={fillColor}
-        strokeColor={strokeColor}
-        activePaint={activePaint}
-        onSwap={swap}
-        onClear={onClear}
-      />
-```
-
-From `kol-apps/kol-client-kolkrabbi/src/pages/Demo.jsx`:
-
-```jsx
-<SwatchStack
-            fillColor="#FFFFFF"
-            strokeColor="#000000"
-            activePaint={variant === 'a' ? 'fill' : 'stroke'}
-            onSwap={() => setVariant(v => v === 'a' ? 'b' : 'a')}
-            onClear={() => {}}
-          />
-```
-
-From `kol-website/_tmp/brand-triage-elder/pages/Demo.jsx`:
-
-```jsx
-<SwatchStack fillColor="#FFFFFF" strokeColor="#000000" activePaint="fill"   onSwap={() => {}} onClear={() => {}} />
-```
-
-From `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/color/SwatchControls.jsx`:
-
-```jsx
-<SwatchStack fillColor strokeColor activePaint onSwap onClear />
-```
-
-From `kol-apps/kol-client-kolkrabbi/src/pages/Demo.jsx`:
-
-```jsx
-<SwatchStack fillColor="#FFFFFF" strokeColor="#000000" activePaint="stroke" onSwap={() => {}} onClear={() => {}} />
+<SwatchStack variant="square" fillColor={target.fillHex} strokeColor={target.strokeHex} activePaint={target.activePaint} onPick={target.setActivePaint}
+          onSwap={target.swap} onClear={() => target.onChange(null)} fillLabel="Fill" strokeLabel="Stroke" swapLabel="Swap fill and stroke" clearLabel="None" />
 ```

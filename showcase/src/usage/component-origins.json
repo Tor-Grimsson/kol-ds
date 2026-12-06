@@ -1,4 +1,9 @@
 {
+  "AccountMenu": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/ui/HomeRail.jsx#L160-L169",
+    "date": null
+  },
   "AccountRowNoPictureIsTheIcon": {
     "repo": "kol-fxr,",
     "source": "kol-fxr, live on kol-shell 0.87.0",
@@ -34,14 +39,39 @@
     "source": "kol-r2b2/src/KindPreview.jsx#L78-L87",
     "date": null
   },
+  "Avatar": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/ui/HomeRail.jsx#L128-L141",
+    "date": null
+  },
   "BezierPathEditor — a 2D bezier node editor: nodes with in/out handles, drag, add (double-click), delete; a value of points": {
     "repo": "kol-fxr",
     "source": "kol-fxr `compose/inspectors/ProfileEditor.jsx` (the organic band's edge profile) and `KineticPanel.jsx` `CustomPathPoints` (a kinetic layer's custom path)",
     "date": null
   },
+  "Breadcrumb": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/pages/Library.jsx#L300",
+    "date": null
+  },
+  "Button": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/pages/Home.jsx#L527-L531",
+    "date": null
+  },
+  "ButtonGrip": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/labs/Parts.jsx#L26-L40",
+    "date": null
+  },
   "Button (tone primary, hover)": {
     "repo": "kol-fxr",
     "source": "kol-fxr/src/editor/compose/inspectors/LayerInspector.jsx#L275",
+    "date": null
+  },
+  "ButtonSplit": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/ui/SplitButton.jsx",
     "date": null
   },
   "CardFeatureHoverZoom": {
@@ -57,6 +87,11 @@
   "ChessBoardFluidCoordinates": {
     "repo": "kol-chess",
     "source": "kol-chess ChessBoard (apparatus) · coordinate labels",
+    "date": null
+  },
+  "CloseButton": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/OutputView.jsx#L133-L139",
     "date": null
   },
   "CodeBlockMobileOverflow": {
@@ -102,6 +137,11 @@
   "ColumnStripHoldsStill": {
     "repo": "kol-component",
     "source": "kol-component/src/organisms/MediaLibraryPages.jsx (0.341.0) — the columns effect ~L2148–2154",
+    "date": null
+  },
+  "CommandOverlay": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/search/",
     "date": null
   },
   "ComponentSideEffectsField": {
@@ -409,6 +449,11 @@
     "source": "kol-fxr / at 1600 (AppHub's HubHome, kol-shell 0.62.0) — `walkthrough={WALKTHROUGH(enter)}`",
     "date": null
   },
+  "IconFrame": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/layout/Table.jsx#L66",
+    "date": null
+  },
   "IconSetCut": {
     "repo": "kol-website",
     "source": "kol-website/apps/brand/src/pages/IconsGallery.jsx (the `CUT` glob) + kol-icons/src/index.js (`KOL_ICON_SET_V1`)",
@@ -420,8 +465,13 @@
     "date": null
   },
   "IconToggle": {
-    "repo": "kol-mirror",
-    "source": "kol-mirror/src/components/hall-of-mirrors/SymphonyMixer.jsx#L1037-L1079",
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/shell/layers/LayersList.jsx#L39-L52",
+    "date": null
+  },
+  "Input": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/ui/HomeRail.jsx#L86-L87",
     "date": null
   },
   "ItemList — a reorderable list of rows: number · swatch · eye · name · inline control · actions, one row selected": {
@@ -519,9 +569,19 @@
     "source": "kol-component/src/organisms/MediaLibraryPages.jsx#L265-L280 (0.317.0); call sites L1889, L2105",
     "date": null
   },
+  "MediaTile": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/shell/windows/WindowAssets.jsx#L36-L72",
+    "date": null
+  },
   "MenuDropdownItem (label span)": {
     "repo": "kol-fxr",
     "source": "kol-fxr — editor menubar, Settings → \"Show grid\" (any label with descenders)",
+    "date": null
+  },
+  "MenuTrigger": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/ui/HomeRail.jsx#L128-L141",
     "date": null
   },
   "MetricDashboardUpstream": {
@@ -562,6 +622,11 @@
   "NotationPanelMoveDecorations": {
     "repo": "kol-chess",
     "source": "kol-chess NotationPanel (apparatus) · move rows",
+    "date": null
+  },
+  "OptionRow": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/shell/windows/WindowLayerEffects.jsx#L97",
     "date": null
   },
   "OriginPicker — a 3×3 transform-origin / anchor value picker": {
@@ -894,6 +959,11 @@
     "source": "kol-mirror/src/components/atoms/Slider.jsx (the whole local component) · kol-mirror/src/styles/components.css#L36-L181 (its skin) · consumers at kol-mirror/src/components/hall-of-mirrors/RecorderUnit.jsx + SymphonyMixer.jsx",
     "date": null
   },
+  "SliderStops": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/ui/PopoverPaint.jsx#L296-L345",
+    "date": null
+  },
   "Slider": {
     "repo": "packages",
     "source": "packages/component/src/molecules/Slider.jsx (the docstring and the signature disagree) · packages/theme/kol-components-atoms.css#L674 (`.slider-black`)",
@@ -919,9 +989,29 @@
     "source": "kol-styleguide/package.json#exports · kol-framework/package.json#exports · kol-branding/vite.config.js#L10-L18",
     "date": null
   },
+  "SwatchStack": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/shell/windows/WindowColor.jsx#L34-L48",
+    "date": null
+  },
   "TableMobileScroll": {
     "repo": "kol-theme",
     "source": "kol-theme .kol-table (kol-components-*.css) · kol-component Table",
+    "date": null
+  },
+  "TabsDocument": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/tabs/TabsDocument.jsx#L117",
+    "date": null
+  },
+  "TabsRow": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/shell/windows/WindowFrame.jsx#L11-L40",
+    "date": null
+  },
+  "Tag": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/home/RailFile.jsx#L19-L24",
     "date": null
   },
   "TagTertiary": {
@@ -957,6 +1047,11 @@
   "TimeStripInADock": {
     "repo": "kol-fxr,",
     "source": "kol-fxr, adopting TransportFromHardware on kol-hardware 0.8.0",
+    "date": null
+  },
+  "ToolRailSlot": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/shell/frame/ToolRail.jsx#L25",
     "date": null
   },
   "TransportIcons (kol-icons set additions)": {

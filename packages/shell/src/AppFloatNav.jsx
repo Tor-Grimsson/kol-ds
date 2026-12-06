@@ -30,6 +30,8 @@ import { Input, Menu } from '@kolkrabbi/kol-component'
  * destination inside More lights More.
  *
  * @param {Array}    items        `{ icon, path, label }` in rail order, bottom rows last
+ * @param {ElementType} iconComponent  icon renderer seam for the items' and actions' `icon` names, every variant (default
+ *                              kol-icons `IconLoader`), AppHub's seam and contract: it gets `{ name, size, className }`
  * @param {string}   currentPath
  * @param {Function} onNavigate   `(path) => void`
  * @param {Array}    actions      `[{ label, icon?, onPress }]` — the page's own buttons, at the top of More (Home's New and
@@ -129,7 +131,7 @@ export default function AppFloatNav(props) {
   return v === 'transport' ? <Transport {...props} /> : <FloatNav {...props} />
 }
 
-function FloatNav({ items = [], currentPath = '/', onNavigate, actions = [], shape = 'bar', variant, placement: placementProp, border: borderProp, shadow: shadowProp, active: activeProp, foldable: foldableProp, folded, onFoldChange, moreKeepsOpen: keepsOpenProp, moreItems, sheetItems, dock: dockProp, menuBorder = false, surface = 'solid', labels = false, foldSide = 'left', foldTone }) {
+function FloatNav({ items = [], currentPath = '/', onNavigate, actions = [], shape = 'bar', variant, placement: placementProp, border: borderProp, shadow: shadowProp, active: activeProp, foldable: foldableProp, folded, onFoldChange, moreKeepsOpen: keepsOpenProp, moreItems, sheetItems, dock: dockProp, menuBorder = false, surface = 'solid', labels = false, foldSide = 'left', foldTone, iconComponent }) {
   const preset = APP_FLOAT_NAV_VARIANTS[variant] ?? {}
   const placement = placementProp ?? preset.placement ?? 'bottom'
   const border = borderProp ?? preset.border ?? true
@@ -231,7 +233,7 @@ function FloatNav({ items = [], currentPath = '/', onNavigate, actions = [], sha
       {sub && (
         <div className={`kol-phone-nav-more ${card}`} role="menu" aria-label={inBar.find((i) => key(i) === sub)?.label} style={overSlot(inBar.findIndex((i) => key(i) === sub))}>
           <MenuFloat beside={dock} cardClass={card} onLeaf={pickSub} title={inBar.find((i) => key(i) === sub)?.label}>
-            <MenuFloatRows actions={inBar.find((i) => key(i) === sub)?.sub} onPick={pickSub} />
+            <MenuFloatRows actions={inBar.find((i) => key(i) === sub)?.sub} onPick={pickSub} iconComponent={iconComponent} />
           </MenuFloat>
         </div>
       )}
@@ -244,16 +246,16 @@ function FloatNav({ items = [], currentPath = '/', onNavigate, actions = [], sha
         <div className={`kol-phone-nav-more ${card}`} role="menu" aria-label="More" style={sheetStyle}>
           {/* the nav, the page's actions, then the pinned foot (frame A2) */}
           <MenuFloat cardClass={card} onLeaf={pickMoreLeaf} title="More">
-          <MenuFloatRows actions={actions} items={before} itemsFirst active={active} onPick={(x) => { setOpen(false); if (x.onPress && !actions.includes(x)) { x.onPress(); return } if (x.path) onNavigate?.(x.path) }} />
-          {after.length > 0 && <MenuFloatRows items={after} active={active} onPick={(x) => { setOpen(false); if (x.onPress) { x.onPress(); return } if (x.path) onNavigate?.(x.path) }} />}
+          <MenuFloatRows actions={actions} items={before} itemsFirst active={active} iconComponent={iconComponent} onPick={(x) => { setOpen(false); if (x.onPress && !actions.includes(x)) { x.onPress(); return } if (x.path) onNavigate?.(x.path) }} />
+          {after.length > 0 && <MenuFloatRows items={after} active={active} iconComponent={iconComponent} onPick={(x) => { setOpen(false); if (x.onPress) { x.onPress(); return } if (x.path) onNavigate?.(x.path) }} />}
           </MenuFloat>
         </div>
       )}
       {dock && (
         <PopoverPanel popover={morePop} panel={false} focus={false} className={card} style={{ minWidth: 220, maxWidth: 'calc(100vw - 24px)' }}>
           <MenuFloat beside cardClass={card} onLeaf={pickMoreLeaf} title="More">
-          <MenuFloatRows actions={actions} items={before} itemsFirst active={active} onPick={(x) => { setOpen(false); if (x.onPress && !actions.includes(x)) { x.onPress(); return } if (x.path) onNavigate?.(x.path) }} />
-          {after.length > 0 && <MenuFloatRows items={after} active={active} onPick={(x) => { setOpen(false); if (x.onPress) { x.onPress(); return } if (x.path) onNavigate?.(x.path) }} />}
+          <MenuFloatRows actions={actions} items={before} itemsFirst active={active} iconComponent={iconComponent} onPick={(x) => { setOpen(false); if (x.onPress && !actions.includes(x)) { x.onPress(); return } if (x.path) onNavigate?.(x.path) }} />
+          {after.length > 0 && <MenuFloatRows items={after} active={active} iconComponent={iconComponent} onPick={(x) => { setOpen(false); if (x.onPress) { x.onPress(); return } if (x.path) onNavigate?.(x.path) }} />}
           </MenuFloat>
         </PopoverPanel>
       )}
@@ -281,6 +283,7 @@ function FloatNav({ items = [], currentPath = '/', onNavigate, actions = [], sha
         tabs={tabs}
         value={value}
         onChange={press}
+        iconComponent={iconComponent}
       />
       </div>
     </>
@@ -321,7 +324,7 @@ function FloatNav({ items = [], currentPath = '/', onNavigate, actions = [], sha
  */
 const COLLAPSED_H_KEY = 'kol-float-transport:collapsed-h'
 
-function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibleH, collapsedH, defaultCollapsedH = true, onCollapseH, foldable, folded, onFoldChange, menuBorder = false, surface = 'solid', labels = false, foldSide = 'right', foldTone, timecode, inline = false, className = '' }) {
+function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibleH, collapsedH, defaultCollapsedH = true, onCollapseH, foldable, folded, onFoldChange, menuBorder = false, surface = 'solid', labels = false, foldSide = 'right', foldTone, timecode, inline = false, className = '', iconComponent }) {
   const [sheet, setSheet] = useState(null)
   const canH = collapsibleH ?? foldable ?? false
   const ctlH = collapsedH ?? folded
@@ -375,7 +378,7 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
     const shown = canH ? tabs.slice(0, -1).filter((t) => !isH || t.selected) : tabs
     const slot = (t) => (
       <Tooltip key={t.value} placement={top ? 'bottom' : 'top'} offset={12} label={t.label}>
-        <Button tone="ghost" iconOnly={t.icon} aria-label={t.label} pressed={t.selected} onClick={() => press(t.value)} />
+        <Button tone="ghost" iconOnly={t.icon} iconComponent={iconComponent} aria-label={t.label} pressed={t.selected} onClick={() => press(t.value)} />
       </Tooltip>
     )
     /* the desktop capsule — ToolRail's slots laid in a row; the sheet sits over its slot (6 in + 40 a slot + 18 its centre,
@@ -389,7 +392,7 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
         {sheet && (
           <div className={`kol-phone-nav-more kol-more-sheet kol-more-sheet-float ${floatSurfaceClass(surface, true)}${menuBorder ? ' kol-more-sheet-bordered' : ''}`} role="menu" aria-label={items[at]?.label} style={capsuleSheet}>
             <MenuFloat onLeaf={() => setSheet(null)} title={items[at]?.label}>
-              <MenuFloatRows actions={sheetFor[sheet]} onPick={() => setSheet(null)} />
+              <MenuFloatRows actions={sheetFor[sheet]} onPick={() => setSheet(null)} iconComponent={iconComponent} />
             </MenuFloat>
           </div>
         )}
@@ -415,7 +418,7 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
       {sheet && (
         <div className={`kol-phone-nav-more kol-more-sheet kol-more-sheet-float ${floatSurfaceClass(surface, true)}${menuBorder ? ' kol-more-sheet-bordered' : ''}`} role="menu" aria-label={items[at]?.label} style={sheetStyle}>
           <MenuFloat onLeaf={() => setSheet(null)} title={items[at]?.label}>
-            <MenuFloatRows actions={sheetFor[sheet]} onPick={() => setSheet(null)} />
+            <MenuFloatRows actions={sheetFor[sheet]} onPick={() => setSheet(null)} iconComponent={iconComponent} />
           </MenuFloat>
         </div>
       )}
@@ -439,6 +442,7 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
         trailing={tc ? <Timecode {...tc} /> : undefined}
         tabs={tabs}
         onChange={press}
+        iconComponent={iconComponent}
       />
     </>
   )
@@ -500,7 +504,7 @@ function TransportToolbar({ playing = false, time = 0, loop = false, loopLength 
  * window's foot. */
 const PHONE_IN_BAR = 4
 const phoneAt = (row, path) => path === row.path || path.startsWith(`${row.path}/`)
-const SlotPhone = ({ icon, label, lit, onClick, round = false, refEl }) => (
+const SlotPhone = ({ icon, label, lit, onClick, round = false, refEl, Glyph = IconLoader }) => (
   <Tooltip label={label}>
     <button
       ref={refEl}
@@ -510,12 +514,12 @@ const SlotPhone = ({ icon, label, lit, onClick, round = false, refEl }) => (
       onClick={onClick}
       className={`kol-phone-nav-slot${lit ? ' is-lit' : ''}${round ? ' is-round size-[66px]' : ' size-14'} inline-flex shrink-0 items-center justify-center rounded-full outline-none focus-visible:outline-solid focus-visible:outline-1`}
     >
-      <IconLoader name={icon} size={28} className="kol-icon-hairline shrink-0" />
+      <Glyph name={icon} size={28} className="kol-icon-hairline shrink-0" />
     </button>
   </Tooltip>
 )
 
-function PhoneNavPhone({ items = [], currentPath = '/' }) {
+function PhoneNavPhone({ items = [], currentPath = '/', iconComponent: Glyph }) {
   const [open, setOpen] = useState(false)
   const moreRef = useRef(null)
   const active = items.find((r) => phoneAt(r, currentPath))
@@ -524,7 +528,7 @@ function PhoneNavPhone({ items = [], currentPath = '/' }) {
   return (
     <nav aria-label="Pages" className="kol-phone-nav pointer-events-none fixed inset-x-0 bottom-4 z-40 flex items-center justify-center gap-2 pb-[env(safe-area-inset-bottom)] *:pointer-events-auto" data-rail-phone>
       <div className={`kol-phone-nav-pill flex h-[66px] items-center gap-1 rounded-full p-[5px] ${open ? 'invisible' : ''}`} data-rail-phone-pill>
-        {inBar.map((r) => <SlotPhone key={r.path} icon={r.icon} label={r.label} lit={r === active} onClick={r.onPress} />)}
+        {inBar.map((r) => <SlotPhone key={r.path} icon={r.icon} label={r.label} lit={r === active} onClick={r.onPress} Glyph={Glyph} />)}
       </div>
       <SlotPhone round icon={open ? 'x' : 'more'} label={open ? 'Close' : 'More'} lit={litMore} onClick={() => setOpen((o) => !o)} refEl={moreRef} />
       <Menu
@@ -534,7 +538,7 @@ function PhoneNavPhone({ items = [], currentPath = '/' }) {
         placement="left-start"
         onClose={() => setOpen(false)}
         onSelect={(row) => row.run?.()}
-        groups={[{ title: 'More', rows: items.map((r) => ({ label: r.label, icon: r.icon, highlighted: r === active, run: r.onPress })) }]}
+        groups={[{ title: 'More', rows: items.map((r) => ({ label: r.label, icon: Glyph && r.icon ? <Glyph name={r.icon} size={16} /> : r.icon, highlighted: r === active, run: r.onPress })) }]}
       />
     </nav>
   )

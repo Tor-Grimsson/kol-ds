@@ -6,7 +6,7 @@ import { Menu } from './Menu.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 
 /**
- * MenuList — THE rows of every menu (plan-2026-11-07-menu-system W1.1). `Menu`, `Dropdown` and `ContextMenu` (through
+ * MenuList — The rows of every menu. THE rows of every menu (plan-2026-11-07-menu-system W1.1). `Menu`, `Dropdown` and `ContextMenu` (through
  * `Menu`) render it inside their PopoverPanel; nothing else maps rows. It is the list only — no panel, no trigger.
  *
  *   <MenuList search={{ placeholder: 'Find' }} items={[

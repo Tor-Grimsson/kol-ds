@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-workshop`
 - **Category:** tags
-- **Real-world usages found:** 1 across 1 files in 1 apps
-- **Weighted inbound:** 3★ across 1 edges — 1×3★
-- **Used in:** kol-website
+- **Real-world usages found:** 4 across 4 files in 2 apps
+- **Weighted inbound:** 12★ across 4 edges — 4×3★
+- **Used in:** kol-hq, kol-website
 
 ## Who depends on this
 
@@ -12,7 +12,10 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-website/apps/web/src/components/workshop/WorkshopChrome.jsx` |
+| 3 | 1 | `kol-hq/apps/site/src/App.jsx` |
+| 3 | 1 | `kol-website/apps/web/src/components/workshop/docs/DocsFrontmatter.jsx` |
+| 3 | 1 | `kol-website/apps/web/src/components/workshop/docs/DocumentationReader.jsx` |
+| 3 | 1 | `kol-website/apps/web/src/components/workshop/tags/TagModeOverlay.jsx` |
 
 ## Import
 
@@ -22,7 +25,7 @@ import { TagPath } from '@kolkrabbi/kol-workshop'
 
 ## Real usage
 
-From `kol-website/apps/web/src/components/workshop/WorkshopChrome.jsx`:
+From `kol-hq/apps/site/src/App.jsx`:
 
 ```jsx
 <TagPath tag={tag} />

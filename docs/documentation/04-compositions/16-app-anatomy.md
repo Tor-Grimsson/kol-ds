@@ -3,7 +3,7 @@ title: App anatomy
 type: reference
 status: draft
 created: 2026-09-26
-updated: 2026-11-29
+updated: 2026-12-05
 description: An app's six layers, engine to fixture
 aliases:
   - app anatomy
@@ -17,7 +17,7 @@ sources:
   - apps/hub/src/App.jsx
   - packages/shell/src/CatalogPage.jsx
   - packages/shell/src/SettingsScaffold.jsx
-  - apps/media-hub/src/App.jsx
+  - apps/layouts/src/media/App.jsx
   - packages/shell/src/PageShell.jsx
   - apps/curves/src/App.jsx
   - showcase/src/nav/placements.js
@@ -86,17 +86,10 @@ Every page that fits AppShell, from `showcase/src/nav/placements.js` (the list a
 | `SettingsScaffold` | fits, placed for review |
 | `EditorShell` | fits, placed for review |
 | `MediaLibrary` | runs here today |
-| `Decks` | runs here today |
-| `DeckEditor` | runs here today |
 | `Notes` | runs here today |
-| `PrintStudio` | runs here today |
 | `MetricsDashboard` | runs here today |
 | `ChessAnalysisLayout` | fits, placed for review |
 | `TimeSet` | fits, placed for review |
-| `ResumeLibrary` | runs here today |
-| `ResumeSource` | runs here today |
-| `ResumeTreatment` | runs here today |
-| `KitPreview` | fits, placed for review |
 <!-- /placements: app -->
 
 ## Dev favicon
@@ -135,24 +128,27 @@ mirror · monitor each hand-build, monitor.kolkrabbi.io the reference. `AppStudi
 | Settings | `/settings` | `settings` | `HubSettings`, pinned at the rail's foot |
 
 The **order** is the Studio's; each slot renames with `{ path, label, icon }` (monitor's Use is
-"Rack" at `/rack`), and an omitted slot is not there. **The rail is `NavRail preset="app"`** (2026-10-24): the pill below `md`, collapsing into its × beside the More sheet; sections that enter and expand; the bar away on Use and on any page with `bar: false`; Media, Sign in, Settings at the foot — an app passes nothing about the rail, and `shell` overrides only on purpose. The parity checklist every Studio app is read against is `docs/operations/07-apps-tier/05-studio-parity.md` — a pass that diffs each hub against studio-hub directly (2026-10-24). **Mono by default** — fxr · mirror · monitor
+"Rack" at `/rack`), and an omitted slot is not there. **The rail is `NavRail preset="app"`** (2026-10-24): the pill below `md`, collapsing into its × beside the More sheet; sections that enter and expand; the bar away on Use and on any page with `bar: false`; Media, Sign in, Settings at the foot — an app passes nothing about the rail, and `shell` overrides only on purpose. The parity checklist every Studio app is read against is `docs/operations/07-apps-tier/05-studio-parity.md` — a pass that diffs each hub against the studio hub directly (2026-10-24; it runs in `apps/layouts` at `/app/studio` since 2026-12-05). **Mono by default** — fxr · mirror · monitor
 are mono by ruling; `masthead="display"` overrides. Everything else is `AppHub`'s: keys, the bar,
-the sheet. Notes, presentation and brand are create tools and can ride it too. brand-hub is a
-site, not an app: it runs `SiteLayout` and the site rail since 2026-10-27, as every brand.<client> site does.
+the sheet. Notes, presentation and brand are create tools and can ride it too. The brand hub is a
+site, not an app: it runs `SiteLayout` and the site rail since 2026-10-27, as every brand.<client> site does (kol-branding's since 2026-12-05).
 
 ## Apps tier
 
-Named by what they hold (ruling D2, 2026-09-29 — `-shell` apps were Shell + Hub, so the name lied):
+Named by what they hold (ruling D2, 2026-09-29 — `-shell` apps were Shell + Hub, so the name lied). Since 2026-12-05
+(plan-2026-12-05-brand-side-leaves-foundry-retires W3) the frame demos are one app and the tool labs another:
 
 | App | Layers | Job |
 |---|---|---|
-| `apps/shell` | the Shell alone + ten placeholder pages | the reference for the Shell — the rail and the phone bar's More overflow |
-| `apps/hub` | Shell + Hub + a placeholder tool | the reference for the Hub — judged on its own |
-| `apps/studio` | Shell + Hub + the Studio pages, placeholders | the reference for the Studio — the workstation shape |
-| `apps/catalog` | the Catalog alone | the reference for the Catalog — the masthead option, the engine in its search |
-| `apps/<tool>` | the tool alone | the tool judged without chrome |
-| `apps/<tool>-hub` | Shell + Hub + the tool | the app as it ships — `media-hub`, `note-hub`, `presentation-hub` |
-| `apps/<engine>` | the engine, as a lab | `markdown`, `search` — input in, what the engine reads out |
+| `apps/layouts` | the four frames, every page type under each, and the frame apps folded in | `/site/hub` the site hub (the site rail around a client's site); `/app/studio` the Studio (the workstation shape: Home, Library, Create, Studio, Media, Sign in, Settings); `/app/media` and `/app/notes` the media and notes tools on the Hub; `/rails` every rail on one frame (P, H, E, comma) |
+| `apps/tools` | each tool or engine alone in the tool frame, one page each | `/markdown` and `/search` (input in, what the engine reads out), `/growth` (the growing line), `/catalog` (the Catalog alone, with its variants) |
+| `apps/folio`, `apps/metric` | full copies of real website apps | |
+| `apps/layouts-fixture`, `apps/media-fixture`, `apps/workshop-fixture` | data, no page | VOYAGER and kol-atlas's documents; the media bucket; the docs corpus |
+
+Where the earlier apps went (2026-12-05): `site-hub`, `studio-hub`, `media-hub`, `note-hub` and `rails` run in
+`apps/layouts` under the prefixes above; `markdown`, `search`, `growth` and `catalog` are pages of `apps/tools`; `brand`,
+`brand-hub`, `brand-lab`, `brand-sections`, `stationery`, `print`, `resume`, `document`, `document-fixture`,
+`presentation-hub` and `voyager-fixture` are kol-branding's, and so is `identity` (the identity set reviewed whole), which left with the marks the same day. The folders are in `_local/retired/142` to `145`.
 
 The showcase's `/apps` groups them by layer; each has a home at `/app/<name>` with its spec (layers, packages, opt-ins, port, what a consumer repo sets).
 
@@ -191,7 +187,7 @@ The page a tool gets (user ruling 2026-09-27, `plan-2026-09-27-app-frame-and-cur
 </PageShell>
 ```
 
-`apps/media-hub` runs on `AppHub`: the tool loads at `/`, and since 2026-09-29 the rail is Browse + Settings and nothing else — the Library Home, Notes, Decks and Brand left (notes, decks and brand are their own apps, and come back as opt-ins when they are ready to). Settings is the Hub's and the ONE settings place: it carries media's display rows (`mediaSettingsSections`, one settings object), the tool's gear hands over to it (`MediaLibrary onOpenSettings`), and the page has no drawer of its own. Smart folders are gone (user ruling). A tool's features ship in the DS and show in `apps/<tool>`; the `-hub` app adds only the Shell and the Hub around it.
+The media hub (`apps/layouts`, `/app/media`) runs on `AppHub`: the tool loads at `/`, and since 2026-09-29 the rail is Browse + Settings and nothing else — the Library Home, Notes, Decks and Brand left (notes, decks and brand are their own apps, and come back as opt-ins when they are ready to). Settings is the Hub's and the ONE settings place: it carries media's display rows (`mediaSettingsSections`, one settings object), the tool's gear hands over to it (`MediaLibrary onOpenSettings`), and the page has no drawer of its own. Smart folders are gone (user ruling). A tool's features ship in the DS and show in `apps/<tool>`; the `-hub` app adds only the Shell and the Hub around it.
 
 **Notes and presentation open on a blank editor (2026-09-29).** *"you open it and start writing, then you decide what you want to do with it"* — `Notes open={NEW_NOTE}` and `Decks open={NEW_DECK}` are a document not saved yet; the first Save names and files it. The list is a page you go to, not the landing.
 
@@ -203,9 +199,9 @@ An app that ships to kolkrabbi.io takes a subdomain that is one word, singular, 
 Known tools that ride this anatomy — the roster to be sorted next session:
 
 - **media** — the media browser (`apps/media`)
-- **brand** — on VOYAGER (`apps/voyager-fixture`): `apps/brand` is the HOME over the catalogue and `apps/brand-lab` (2026-10-27); `apps/brand-sections` (apps/brand until then) is the CATALOGUE of brand building blocks (kol-styleguide's blocks in kol-framework's `PageLayout`), and `apps/brand-hub` is a client's HOME — kol-styleguide's `Brand` (BRAND and ASSETS over one manifest) and `BrandGuide` (the guide outline, blank and filled) on kol-framework's `SiteLayout` and the site rail (2026-10-27; it was `AppHub`), with notes · decks · media as opt-in tools and the editor as an opt-in app. That home is what the DS offers the `brand.<domain>` sites (brand.kolkrabbi.io, brand.olina-productions.xyz)
-- **presentation editor** — the deck editor (`apps/presentation`, `apps/presentation-hub`)
-- **note editor** — notes (kol-olina's brand notes page; `DocumentEditor` is its file-shaped sibling; `apps/note`, `apps/note-hub`)
+- **brand** — kol-branding's since 2026-12-05 (the brand apps, the styleguide and VOYAGER's fixture moved there). Until then, on VOYAGER: the brand app was the HOME over the catalogue and the brand lab (2026-10-27); the brand sections app was the CATALOGUE of brand building blocks (kol-styleguide's blocks in kol-framework's `PageLayout`), and the brand hub a client's HOME — kol-styleguide's `Brand` (BRAND and ASSETS over one manifest) and `BrandGuide` (the guide outline, blank and filled) on kol-framework's `SiteLayout` and the site rail (2026-10-27; it was `AppHub`), with notes · decks · media as opt-in tools and the editor as an opt-in app. That home is what the DS offers the `brand.<domain>` sites (brand.kolkrabbi.io, brand.olina-productions.xyz)
+- **presentation editor** — the deck editor (kol-deck, kol-branding's since 2026-12-05)
+- **note editor** — notes (kol-olina's brand notes page; `DocumentEditor` is its file-shaped sibling; `apps/layouts` at `/app/notes`)
 - **the fxr editor** — kol-fxr's own (it was `@kolkrabbi/design-editor` here until 2026-11-29)
 - **labs** and **generator** — alternate chromes on the editor
 - the monitor rack, the mirror tool, and more
@@ -214,4 +210,4 @@ Known tools that ride this anatomy — the roster to be sorted next session:
 
 - monitor's tap-⌥-then-digit form is not in `navKeys` yet — monitor keeps it local until it is.
 - Whether a tool can itself contain a Catalog (media's own file wall is catalog-shaped).
-- The Home variant for a document-shaped tool (brand) — brand-hub opens on the book itself, with no Catalog Home (2026-09-29).
+- The Home variant for a document-shaped tool (brand) — the brand hub opened on the book itself, with no Catalog Home (2026-09-29; kol-branding's since 2026-12-05).

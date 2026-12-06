@@ -4,7 +4,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 /* taxonomy-ok: organism — kol-component's RailFloat holding LayerRow, LabeledControlSection and kol-component fields (Input · Dropdown · Slider · ToggleSwitch · TabsRow) */
 
 /**
- * PropertyRail — The float inspector (float-everything W5 rows 65 · 66, 2026-11-04): a 264 sheet (`--kol-app-menu-r`,
+ * PropertyRail — The float inspector for the selected object. The float inspector (float-everything W5 rows 65 · 66, 2026-11-04): a 264 sheet (`--kol-app-menu-r`,
  * 16 in, 18 between) holding its header (Header variant="property": the title in `kol-app-panel` and the collapse-h ⇥), chip tabs (TabsRow float),
  * the selected object's line (kol-component's `LayerRow variant="head"`: glyph, name and eye, W8.1) and sections — each a
  * float `LabeledControlSection` (W10.1: the `kol-app-label` head with an optional + or meta over its rows) of rows that

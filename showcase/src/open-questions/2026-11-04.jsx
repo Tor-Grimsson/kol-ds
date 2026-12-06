@@ -3,8 +3,6 @@ import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
 import { Button, Delta, IndexRow, InlineAddRow, LinkAddRow, TabsRow } from '@kolkrabbi/kol-component'
 import { Card, StatTiles } from '@kolkrabbi/kol-dashboards'
 import { Breadcrumb } from '@kolkrabbi/kol-shell'
-import { DocumentLibrary } from '@kolkrabbi/kol-styleguide'
-import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /* Round 25 — float operational, W6 and W7 (plan-2026-11-04-float-operational). Every row is the shipped part, rendered
  * with the props apps/float uses, beside a plain box at the exploration frame's size. Nothing decided; his call per row. */
@@ -32,15 +30,6 @@ const TABS = [
   { id: 'links', label: 'Links', icon: 'link' },
 ]
 const FILTERS = [{ id: 'all', label: 'All tasks', count: 5 }, { id: 'briefs', label: 'Briefs', count: 1 }, { id: 'todos', label: 'Todos', count: 3 }, { id: 'other', label: 'Other', count: 1 }]
-const LIBRARY = {
-  folders: [{ id: '', label: 'Documents' }],
-  rows: [{ id: 'terms', folder: '', title: 'Terms', to: '#', kind: 'Contract', date: '2026-11-04', lang: 'is en', files: [] }],
-}
-const roundFlag = (code) => {
-  const name = { is: 'flag-is', en: 'flag-gb', de: 'flag-de' }[code]
-  return <span role="img" aria-label={code} className="inline-flex overflow-hidden rounded-full shadow-[0_0_0_1px_var(--kol-border-default)]"><IconLoader name={name} size={12} /></span>
-}
-
 /* the shipped part beside the frame's box, both numbers under them, the question last */
 function Row({ part, w, h, shipped, frame, question }) {
   return (
@@ -119,15 +108,6 @@ export default function OpenQuestionsRound25() {
             w={400} h={26} shipped="kol-app-window, 18" frame="20" question="Keep 18, or move to 20?" />
           <Row part={<div className="flex flex-col gap-2"><span className="kol-app-label text-fg-64">UNIQUE VISITORS</span><span className="kol-app-timecode text-fg-64">UNIQUE VISITORS</span></div>}
             w={400} h={40} shipped="Inter labels (kol-app-label)" frame="mono labels" question="Keep the labels in Inter, or set them in mono as the frame does?" />
-        </div>
-      </DocSection>
-      <DocSection id="lang-mark" title="DocumentLangMark flag frame">
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-wrap gap-8">
-            <div className="flex flex-col gap-2"><DocumentLibrary library={LIBRARY} columns={['title', 'lang']} langMark="flags" /><span className="kol-mono-12 text-meta">shipped: 2px-rounded square</span></div>
-            <div className="flex flex-col gap-2"><DocumentLibrary library={LIBRARY} columns={['title', 'lang']} langMark={roundFlag} /><span className="kol-mono-12 text-meta">round (rounded-full on the same Icon)</span></div>
-          </div>
-          <p className="kol-helper-14">Keep the square frame on the flags, or make them round?</p>
         </div>
       </DocSection>
       <DocSection id="rails" title="W7: the Rails view">

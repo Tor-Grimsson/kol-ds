@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-framework`
 - **Category:** framework
-- **Real-world usages found:** 309 across 102 files in 10 apps
-- **Weighted inbound:** 331★ across 102 edges — 25×4★ · 77×3★
-- **Used in:** kol-client, kol-client-ac, kol-client-acyr-website, kol-client-canalix, kol-client-canalix-contract, kol-client-kolkrabbi, kol-divs, kol-editor, kol-labs-monorepo, kol-website
+- **Real-world usages found:** 39 across 26 files in 4 apps
+- **Weighted inbound:** 79★ across 26 edges — 1×4★ · 25×3★
+- **Used in:** kol-atlas, kol-branding, kol-fxr, kol-website
 
 ## Who depends on this
 
@@ -12,19 +12,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 14 | `kol-apps/kol-client-ac/src/pages/Acyr.jsx` |
-| 4 | 14 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/pages/Acyr.jsx` |
-| 4 | 14 | `kol-apps/kol-client-kolkrabbi/src/pages/Acyr.jsx` |
-| 4 | 12 | `kol-website/_tmp/brand-triage-elder/pages/Kolkrabbi.jsx` |
-| 4 | 11 | `kol-website/_tmp/brand-page-split-elder/Assets.jsx` |
-| 4 | 11 | `kol-website/apps/web/src/routes/workshop/DashboardComponents.jsx` |
-| 4 | 10 | `kol-apps/kol-client-kolkrabbi/src/pages/Reference.jsx` |
-| 4 | 10 | `kol-apps/kol-client-kolkrabbi/src/pages/Styleguide.jsx` |
-| 4 | 9 | `kol-apps/kol-client-ac/src/pages/Styleguide.jsx` |
-| 4 | 9 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/pages/Styleguide.jsx` |
-| 4 | 8 | `kol-apps/kol-client-ac/src/pages/Reference.jsx` |
-| 4 | 8 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/pages/Reference.jsx` |
-| … | | _90 more_ |
+| 4 | 10 | `kol-atlas/apps/workspace/src/components/brandguide/AnotherCreation.jsx` |
+| 3 | 2 | `kol-branding/apps/site/src/pages/BrandGuide.jsx` |
+| 3 | 2 | `kol-website/apps/record/src/pages/Bucket.jsx` |
+| 3 | 2 | `kol-website/apps/record/src/pages/Clients.jsx` |
+| 3 | 2 | `kol-website/apps/web/src/routes/workshop/WorkshopIntroduction.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/App.jsx` |
+| 3 | 1 | `kol-branding/apps/site/src/pages/BoardPage.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-styleguide/src/DocumentLibrary.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-styleguide/src/LayoutGuide.jsx` |
+| 3 | 1 | `kol-fxr/src/writer/Writer.jsx` |
+| 3 | 1 | `kol-website/apps/record/src/brand/pages/IconsGallery.jsx` |
+| 3 | 1 | `kol-website/apps/record/src/brand/pages/Library.jsx` |
+| … | | _14 more_ |
 
 ## Import
 
@@ -34,41 +34,52 @@ import { PageSection } from '@kolkrabbi/kol-framework'
 
 ## Real usage
 
-From `kol-apps/kol-client/src/components/framework/sections/TypeScaleSection.jsx`:
+From `kol-atlas/apps/workspace/src/components/brandguide/AnotherCreation.jsx`:
 
 ```jsx
-<PageSection id={id} label={label} title={title} body={body}>
-      <Table className="kol-table--simple" columns={cols} rows={rows} />
+<PageSection label="05 — logos · types" title="Marks and lockups" body="Logomark, wordmark, and two primary lockups.">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <LogoCard variant="logomark" caption="Logomark" />
 ```
 
-From `kol-apps/kol-client-ac/src/pages/Acyr.jsx`:
+From `kol-branding/apps/brand/src/App.jsx`:
 
 ```jsx
-<PageSection id="identity" label="01 — identity" title="Identity" body="Pulled live from src/data/brand-info.js.">
-        <div className="mt-8"><Table columns={identityCols} rows={identityRows} />
+<PageSection id="apps">
+      <ContentCollection min="280px">
+        {APPS.map((a) => (
+          <ContentCard key={a.id} variant="article" ratio="16 / 9" eyebrow={a.eyebrow} title={a.label} body={a.body}
+            media={a.media && <img src={a.media} alt="" className="size-full object-cover" />
 ```
 
-From `kol-apps/kol-client-acyr-website/apps/styleguide/src/components/styleguide/TypeScaleSection.jsx`:
+From `kol-website/apps/record/src/brand/pages/Library.jsx`:
 
 ```jsx
-<PageSection id={id} label={label} title={title} body={body}>
-      <Table className="ac-table--simple" columns={cols} rows={rows} />
-```
-
-From `kol-apps/kol-client-canalix/src/_archive/pages/Typography.jsx`:
-
-```jsx
-<PageSection
-        id="introduction"
-        label="00 — introduction"
-        title="Typography"
-        body="The Canalix house runs on two families: Montserrat for product and UI, PP Hatton as the serif display partner for marketing moments. Every style below is production-sized — px values, not clamps. Letter-spacing is 0 across the board."
+<PageSection id="library">
+      <MediaLibrary
+        variant="library"
+        client={mediaClient}
+        title="Library"
+        defaults={{ layout: 'grid' }}
+        headerActions={
+          <Button tone="inverted" size="sm" href="https://media.kolkrabbi.io" iconRight="external-link" iconSize={14} target="_blank" rel="noreferrer">
+            Open admin
+          </Button>
+        }
       />
 ```
 
-From `kol-apps/kol-client-kolkrabbi/src/pages/Acyr.jsx`:
+From `kol-fxr/src/writer/Writer.jsx`:
 
 ```jsx
-<PageSection id="identity" label="01 — identity" title="Identity" body="Pulled live from src/brand/data/info.js.">
-        <div className="mt-8"><Table columns={identityCols} rows={identityRows} />
+<PageSection page={page} onPage={onPage} margins={m.margins} defaults={writePage?.margins} />
+```
+
+From `kol-atlas/apps/workspace/src/components/brandguide/AnotherCreation.jsx`:
+
+```jsx
+<PageSection label="08 — assets · stationery" title="Stationery" body="Standard correspondence — business card, envelope, letterhead, email signature. Quiet typography, generous space, monochrome restraint.">
+        {STATIONERY.map((row) => (
+          <div key={row[0][1]} className="ac-grid">
+            {row.map(([caption, name]) => <div key={name} className="col-span-2"><AssetCard caption={caption}><Graphic category="stationery" name={name} />
 ```

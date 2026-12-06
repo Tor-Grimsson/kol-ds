@@ -3,7 +3,7 @@ title: Editor leaves
 type: log
 status: active
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-06
 description: The design editor leaves the tree for kol-fxr
 tags:
   - domain/workflow
@@ -43,6 +43,8 @@ W5 moved 26 files (1,996 lines) for 5.1 and 983 files (49,349 lines) for 5.2, wi
 | agent, for review | 5.2: the canvas family and studio adoption docs still name `apps/rack` and `apps/mixer-hub` files as where a pattern came from; left as history |
 | agent, for review | `apps/metric`'s `repo-metrics.json` left as it is: it is kol-website's measured data with no generator in this repo |
 
-## Not the editor's
+## Other homes
+
+Not the editor's.
 
 The nav walk's console errors on 9 of 761 pages come from parts this run did not touch: `/components/brand`, `brand-assets` and `brand-book` (a Router inside a Router), `/components/glyph-metrics-grid` (a font file served as HTML), and five dashboard cards (`applied-card`, `card-row`, `quad-split`, `ratio-bar`, `tower`: a hex helper handed no colour). `validate:native-title` reports 13 violations, all in kol-component and kol-framework.

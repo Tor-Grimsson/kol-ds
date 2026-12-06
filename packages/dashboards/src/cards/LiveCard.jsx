@@ -1,4 +1,4 @@
-/** LiveCard — what is happening right now: a live dot and its label, the live count with its unit, then under a rule the
+/** LiveCard — A live count with its peak and insight. what is happening right now: a live dot and its label, the live count with its unit, then under a rule the
  * peak as a badge, one insight line and a note (float-everything W7 row 111, 2026-11-04; the exploration's "● RIGHT
  * NOW · 8 active visitors · 18 OCT · TRAFFIC PEAK · 910 visitors after the toolbox release.").
  *

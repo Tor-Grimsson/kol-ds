@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 18 across 11 files in 4 apps
-- **Weighted inbound:** 33★ across 11 edges — 11×3★
-- **Used in:** kol-client-canalix-contract, kol-divs, kol-labs-monorepo, kol-website
+- **Real-world usages found:** 24 across 15 files in 5 apps
+- **Weighted inbound:** 47★ across 15 edges — 2×4★ · 13×3★
+- **Used in:** kol-atlas, kol-branding, kol-chess, kol-fxr, kol-website
 
 ## Who depends on this
 
@@ -12,17 +12,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 2 | `kol-apps/kol-divs/src/pages/Box.jsx` |
-| 3 | 2 | `kol-apps/kol-divs/src/pages/Flex.jsx` |
-| 3 | 2 | `kol-apps/kol-divs/src/pages/Grid.jsx` |
-| 3 | 2 | `kol-apps/kol-labs-monorepo/apps/divs/src/pages/Box.jsx` |
-| 3 | 2 | `kol-apps/kol-labs-monorepo/apps/divs/src/pages/Flex.jsx` |
-| 3 | 2 | `kol-apps/kol-labs-monorepo/apps/divs/src/pages/Grid.jsx` |
-| 3 | 2 | `kol-website/_tmp/2026-08-08-workshop-system-elder/workshop-system/docs/DocumentationReader.jsx` |
-| 3 | 1 | `kol-apps/kol-client-canalix-contract/src/pages/foundations/Overview.jsx` |
-| 3 | 1 | `kol-apps/kol-divs/src/pages/Recipes.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/apps/divs/src/pages/Recipes.jsx` |
-| 3 | 1 | `kol-website/apps/web/src/routes/workshop/Documentations.jsx` |
+| 4 | 5 | `kol-chess/src/play/BotPage.jsx` |
+| 4 | 4 | `kol-branding/apps/brand-lab/src/App.jsx` |
+| 3 | 2 | `kol-atlas/apps/workspace/src/components/Sheet.jsx` |
+| 3 | 2 | `kol-branding/apps/workspace/src/components/Sheet.jsx` |
+| 3 | 1 | `kol-atlas/apps/workspace/src/components/graphics/Prose.jsx` |
+| 3 | 1 | `kol-branding/apps/identity/src/App.jsx` |
+| 3 | 1 | `kol-branding/apps/studio/src/components/accessibility/a11y-report-panel.jsx` |
+| 3 | 1 | `kol-branding/apps/studio/src/components/colors/gradient-studio.jsx` |
+| 3 | 1 | `kol-branding/apps/studio/src/components/export/export-panel.jsx` |
+| 3 | 1 | `kol-branding/apps/studio/src/components/icons/favicon-generator.jsx` |
+| 3 | 1 | `kol-branding/apps/studio/src/components/logo/logo-export-panel.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-styleguide/src/lab/ModalLab.jsx` |
+| … | | _3 more_ |
 
 ## Import
 
@@ -32,60 +34,33 @@ import { CodeBlock } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-canalix-contract/src/pages/foundations/Overview.jsx`:
+From `kol-chess/src/play/BotPage.jsx`:
 
 ```jsx
-<CodeBlock>{`/* primitive → never changes with theme */
---iris-600: #5A50C8;
-
-/* semantic → swaps light / dark */
-[data-mode="light"] { --text-primary: var(--neutral-950); }
-[data-mode="dark"]  { --text-primary: var(--neutral-50); }`}</CodeBlock>
+<CodeBlock language="python" filename="train/encoding.py" size="sm"
+          code={excerpt(encodingSrc, 'encode_board')} />
 ```
 
-From `kol-apps/kol-divs/src/pages/Box.jsx`:
+From `kol-atlas/apps/workspace/src/components/Sheet.jsx`:
 
 ```jsx
-<CodeBlock language="tailwind">{codeString}</CodeBlock>
-          <CodeBlock language="css">{cssString}</CodeBlock>
-        </div>
-      </div>
-
-      <div className="bg-fg-04 rounded-sm p-6 mt-6 flex flex-col gap-4">
-        <ControlRow label="display">
-          <ViewToggle viewMode={display} onViewChange={setDisplay} options={DISPLAY_OPTIONS} />
+<CodeBlock code={el.dataset.code} language={el.dataset.lang} />
 ```
 
-From `kol-apps/kol-labs-monorepo/apps/divs/src/pages/Box.jsx`:
+From `kol-branding/apps/brand-lab/src/App.jsx`:
 
 ```jsx
-<CodeBlock language="css">{cssString}</CodeBlock>
-        </div>
-      </div>
-
-      <div className="bg-fg-04 rounded-sm p-6 mt-6 flex flex-col gap-4">
-        <ControlRow label="display">
-          <ViewToggle viewMode={display} onViewChange={setDisplay} options={DISPLAY_OPTIONS} />
+<CodeBlock filename="drafts/kolkrabbi.js" language="javascript" code={`export default ${JSON.stringify(draft, null, 2)}\n`} />
 ```
 
-From `kol-website/_tmp/2026-08-08-workshop-system-elder/workshop-system/docs/DocumentationReader.jsx`:
+From `kol-fxr/src/writer/Writer.jsx`:
 
 ```jsx
-<CodeBlock
-                  key={blockKey}
-                  code={block.lines.join('\n')}
-                  language={block.lang}
-                />
+<CodeBlock variant="folio" {...fence} dark={dark} />
 ```
 
-From `kol-apps/kol-divs/src/pages/Flex.jsx`:
+From `kol-website/apps/web/src/components/workshop/docs/DocumentationReader.jsx`:
 
 ```jsx
-<CodeBlock language="tailwind">{classes}</CodeBlock>
-          <CodeBlock language="css">{cssString}</CodeBlock>
-        </div>
-      </div>
-
-      <div className="bg-fg-04 rounded-sm p-6 mt-6 flex flex-col gap-4">
-        <ControlRow label="direction"><ViewToggle viewMode={dir}   onViewChange={setDir}   options={DIRECTIONS} />
+<CodeBlock code={block.lines.join('\n')} language={block.lang} />
 ```

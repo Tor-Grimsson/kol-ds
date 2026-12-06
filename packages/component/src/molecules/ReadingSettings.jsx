@@ -9,7 +9,7 @@ import LabeledControl from './LabeledControl.jsx'
 const TRACK = 'w-full rounded-full bg-[var(--kol-app-well)] p-1 [&>button]:flex-1 [&>button]:justify-center'
 
 /**
- * ReadingSettings — How the text is set: the Reading side of `ReadingPanel` (float-everything W11 row 151, 2026-11-04 —
+ * ReadingSettings — The controls for how the text is set. How the text is set: the Reading side of `ReadingPanel` (float-everything W11 row 151, 2026-11-04 —
  * style-float--kol-ds-ui W2.9 `Contextual reading panel · Reading`). Each setting is a `LabeledControl` (the
  * float label, as written, 8 over the control — plan-2026-11-12-float-rails-figma W12.1; it drew its own uppercase
  * `kol-app-ruler` label until then), 24 between: the theme pick (`themes` — a row of kol-styleguide `ThemeTile`s; kol-component cannot import

@@ -384,7 +384,7 @@ function ColorPickerPopoverSwatches({ color, swatches = [], onChange, label }) {
     <span ref={box} className="kol-color-picker--swatches relative inline-flex">
       <ColorSwatch variant="folio" hex={color} aria-label={`${label} ${color}`} aria-pressed={undefined} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(!open)} />
       {open && (
-        <span role="dialog" aria-label={label} className="kol-color-picker-panel absolute left-0 top-[calc(100%+6px)] z-50 flex rounded-[4px] border p-[8px]">
+        <span role="dialog" aria-label={label} className="kol-color-picker-panel absolute left-0 top-[calc(100%+6px)] z-50 flex rounded-[var(--kol-radius-4)] border p-[8px]">
           <SwatchGrid variant="folio" aria-label={label}>
             {swatches.map(([name, hex]) => <ColorSwatch variant="folio" key={name} hex={hex} title={`${name} ${hex}`} aria-label={`${name} ${hex}`} selected={color === hex} onClick={() => { setOpen(false); onChange?.(hex) }} />)}
           </SwatchGrid>

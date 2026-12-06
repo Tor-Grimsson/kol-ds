@@ -123,8 +123,8 @@ export const CATEGORIES = [
     surfaces: [],
     categories: [
       'fw-chrome', 'fw-structure', 'fw-behavior',
-      'workshop', 'dashboards', 'chess', 'foundry', 'styleguide',
-      'content', 'store', 'brand', 'brand-template', 'misc',
+      'workshop', 'dashboards', 'chess',
+      'content', 'store', 'misc',
     ],
     rule: 'docs/documentation/03-components/02-placement.md',
     awaits: 'R1 · membership — same 2026-08-09 pass, per package',

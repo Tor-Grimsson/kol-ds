@@ -4,7 +4,7 @@ import { ThemeToggle } from '@kolkrabbi/kol-framework'
 /* taxonomy-ok: molecule — kol-framework's ThemeToggle over a row of float Buttons */
 
 /**
- * RailDisplayControls — The rail's foot (float-everything W9 row 134, 2026-11-04): the theme row (kol-framework's
+ * RailDisplayControls — The rail's foot with theme and collapse controls. The rail's foot (float-everything W9 row 134, 2026-11-04): the theme row (kol-framework's
  * ThemeToggle, which names what the next click does) over a well on the `--kol-app-list-r` round holding Collapse
  * and Hide as two quiet float buttons with their glyphs (`kol-app-label`). The exploration's `Sidebar display
  * controls` (style-float--kol-ds-ui 9:14611).

@@ -1,16 +1,4 @@
 {
-  "packages/brand/src/svg/AssetLoader.jsx": [
-    {
-      "target": "Graphic",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "Icon",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
   "packages/chess/src/apparatus/AlternativeControlsMock.jsx": [
     {
       "target": "NotationPanel",
@@ -66,6 +54,11 @@
     },
     {
       "target": "GameArchiveTable",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ModalShell",
       "uses": 1,
       "stars": 3
     }
@@ -145,7 +138,7 @@
       "stars": 3
     },
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
@@ -236,30 +229,70 @@
       "stars": 3
     }
   ],
-  "packages/component/src/atoms/ActionButton.jsx": [
+  "packages/component/src/atoms/Avatar.jsx": [
     {
-      "target": "Icon",
-      "uses": 2,
+      "target": "IconLoader",
+      "uses": 1,
       "stars": 3
     }
   ],
   "packages/component/src/atoms/Badge.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
   ],
-  "packages/component/src/atoms/ColorSwatch.jsx": [
+  "packages/component/src/atoms/Button.jsx": [
     {
-      "target": "TransparentX",
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/atoms/ButtonGrip.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/atoms/Delta.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/atoms/FileIcon.jsx": [
+    {
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
   ],
   "packages/component/src/atoms/IconFrame.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/atoms/IconPlate.jsx": [
+    {
+      "target": "KeylineGuide",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/atoms/IconToggle.jsx": [
+    {
+      "target": "Tooltip",
       "uses": 1,
       "stars": 3
     }
@@ -273,49 +306,75 @@
   ],
   "packages/component/src/atoms/Input.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
+      "uses": 5,
+      "stars": 5
+    }
+  ],
+  "packages/component/src/atoms/Kbd.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/atoms/Label.jsx": [
+    {
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
   ],
   "packages/component/src/atoms/SectionLabel.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 2,
       "stars": 3
     }
   ],
   "packages/component/src/atoms/SizeOrDownload.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
   ],
   "packages/component/src/atoms/SortHeader.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
   ],
   "packages/component/src/atoms/Tag.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 2,
       "stars": 3
     }
   ],
   "packages/component/src/atoms/Textarea.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/atoms/ValueField.jsx": [
+    {
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
   ],
   "packages/component/src/atoms/ViewToggle.jsx": [
     {
-      "target": "Icon",
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
@@ -334,6 +393,18 @@
       "stars": 3
     }
   ],
+  "packages/component/src/hooks/railSlot.jsx": [
+    {
+      "target": "RailSlotProvider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "AppStudio",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/component/src/hooks/usePlaceholders.js": [
     {
       "target": "EmptyState",
@@ -348,43 +419,99 @@
       "stars": 3
     }
   ],
-  "packages/component/src/molecules/AlignmentGrid.jsx": [
+  "packages/component/src/molecules/AccountMenu.jsx": [
     {
-      "target": "Button",
+      "target": "Avatar",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Menu",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "MenuTrigger",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/ActionButton.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Tooltip",
       "uses": 1,
       "stars": 3
     }
   ],
-  "packages/component/src/molecules/AudioPreview.jsx": [
+  "packages/component/src/molecules/AlignmentGrid.jsx": [
     {
-      "target": "IconFrame",
+      "target": "ButtonGroup",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "FieldPair",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/AppItem.jsx": [
+    {
+      "target": "ActionButton",
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "IconLoader",
       "uses": 3,
       "stars": 4
     },
     {
-      "target": "Slider",
+      "target": "Tooltip",
       "uses": 1,
       "stars": 3
     }
   ],
-  "packages/component/src/molecules/BentoCard.jsx": [
-    {
-      "target": "AssetPlaceholder",
-      "uses": 1,
-      "stars": 3
-    },
+  "packages/component/src/molecules/ButtonGroup.jsx": [
     {
       "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/ButtonSplit.jsx": [
+    {
+      "target": "Button",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "Tooltip",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "HlsVideo",
+      "target": "Menu",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "Image",
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
@@ -396,6 +523,23 @@
       "stars": 3
     }
   ],
+  "packages/component/src/molecules/CloseButton.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconFrame",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/component/src/molecules/CodeBlock.jsx": [
     {
       "target": "CopyButton",
@@ -403,9 +547,21 @@
       "stars": 3
     }
   ],
+  "packages/component/src/molecules/ColorField.jsx": [
+    {
+      "target": "ColorSwatch",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/component/src/molecules/ColorInputRow.jsx": [
     {
       "target": "ColorSwatch",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "Tooltip",
       "uses": 2,
       "stars": 3
     },
@@ -415,14 +571,43 @@
       "stars": 3
     },
     {
-      "target": "Icon",
+      "target": "FieldPair",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
   ],
   "packages/component/src/molecules/ColorRamp.jsx": [
     {
-      "target": "ColorSwatch",
+      "target": "SwatchTile",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/ColorSwatch.jsx": [
+    {
+      "target": "Tooltip",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "TransparentX",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/Combobox.jsx": [
+    {
+      "target": "SearchInput",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuRow",
       "uses": 1,
       "stars": 3
     }
@@ -430,7 +615,17 @@
   "packages/component/src/molecules/ContentCard.jsx": [
     {
       "target": "ContentMedia",
+      "uses": 6,
+      "stars": 4
+    },
+    {
+      "target": "Tooltip",
       "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "Button",
+      "uses": 4,
       "stars": 4
     },
     {
@@ -461,11 +656,25 @@
   "packages/component/src/molecules/ContentRow.jsx": [
     {
       "target": "ContentText",
-      "uses": 2,
+      "uses": 3,
+      "stars": 5
+    }
+  ],
+  "packages/component/src/molecules/ContentText.jsx": [
+    {
+      "target": "Tag",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/ContextMenu.jsx": [
+    {
+      "target": "MenuRow",
+      "uses": 1,
       "stars": 3
     },
     {
-      "target": "ContentMedia",
+      "target": "Menu",
       "uses": 1,
       "stars": 3
     }
@@ -477,33 +686,81 @@
       "stars": 3
     }
   ],
+  "packages/component/src/molecules/DocFrontmatter.jsx": [
+    {
+      "target": "Tag",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/DocPage.jsx": [
+    {
+      "target": "DocFrontmatter",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/component/src/molecules/Dropdown.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Menu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuList",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/DropdownStepper.jsx": [
+    {
+      "target": "Button",
       "uses": 2,
       "stars": 3
     },
     {
-      "target": "MenuDropdownItem",
+      "target": "Dropdown",
       "uses": 1,
       "stars": 3
     }
   ],
   "packages/component/src/molecules/EmblaNav.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 2,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/FieldPair.jsx": [
+    {
+      "target": "Input",
+      "uses": 1,
       "stars": 3
     }
   ],
   "packages/component/src/molecules/FieldRow.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 5,
       "stars": 4
     },
     {
       "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "OptionRow",
       "uses": 1,
       "stars": 3
     },
@@ -518,6 +775,32 @@
       "stars": 3
     }
   ],
+  "packages/component/src/molecules/FlyoutRow.jsx": [
+    {
+      "target": "TreeRow",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/FullscreenOverlay.jsx": [
+    {
+      "target": "CloseButton",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/Header.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "Button",
+      "uses": 4,
+      "stars": 4
+    }
+  ],
   "packages/component/src/molecules/ImageBlock.jsx": [
     {
       "target": "Figure",
@@ -526,6 +809,37 @@
     },
     {
       "target": "Image",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/IndexRow.jsx": [
+    {
+      "target": "ToggleCheckbox",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/InlineAddRow.jsx": [
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Kbd",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/InputMode.jsx": [
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Menu",
       "uses": 1,
       "stars": 3
     }
@@ -539,12 +853,22 @@
   ],
   "packages/component/src/molecules/KindPreview.jsx": [
     {
-      "target": "AssetPlaceholder",
+      "target": "BackgroundVideo",
       "uses": 2,
       "stars": 3
     },
     {
-      "target": "HlsVideo",
+      "target": "DocPage",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "AssetPlaceholder",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "FileIcon",
       "uses": 1,
       "stars": 3
     },
@@ -576,17 +900,181 @@
       "stars": 3
     }
   ],
-  "packages/component/src/molecules/MediaCard.jsx": [
+  "packages/component/src/molecules/LayerRow.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/LinkAddRow.jsx": [
+    {
+      "target": "Input",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/LoaderOverlay.jsx": [
+    {
+      "target": "FullscreenOverlay",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/MediaPlayer.jsx": [
+    {
+      "target": "PlaybackBar",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "FileIcon",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "QuickLookFrame",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/MediaTile.jsx": [
+    {
+      "target": "RowMenuButton",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/Menu.jsx": [
+    {
+      "target": "MenuTrigger",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "MenuRow",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "MenuDivider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuLabel",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuScroll",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuList",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/MenuFloat.jsx": [
+    {
+      "target": "Button",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "IconLoader",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ModalHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Header",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuFloatRows",
+      "uses": 1,
       "stars": 3
     }
   ],
   "packages/component/src/molecules/MenuItem.jsx": [
     {
-      "target": "Icon",
-      "uses": 2,
+      "target": "IconLoader",
+      "uses": 8,
+      "stars": 4
+    },
+    {
+      "target": "Divider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/MenuList.jsx": [
+    {
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SearchInput",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuDivider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Menu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuLabel",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
       "stars": 3
     }
   ],
@@ -598,6 +1086,187 @@
     },
     {
       "target": "Input",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "PopoverLayer",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PanelShell",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ToggleCheckbox",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ModalShell",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Header",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/ModalHeader.jsx": [
+    {
+      "target": "Button",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Avatar",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "CloseButton",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/ModalShell.jsx": [
+    {
+      "target": "PanelShell",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ModalHeader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/MultiSelect.jsx": [
+    {
+      "target": "MenuRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/NoticeBanner.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/OptionRow.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/PageControls.jsx": [
+    {
+      "target": "Tag",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ButtonGroup",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "TabsRow",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/PageHeader.jsx": [
+    {
+      "target": "SectionText",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/PanelsMenu.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ModalHeader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/ParamBindDot.jsx": [
+    {
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Menu",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/PasswordInput.jsx": [
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/PlayTile.jsx": [
+    {
+      "target": "IconFrame",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/PlaybackBar.jsx": [
+    {
+      "target": "IconFrame",
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "Slider",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/ProfileCard.jsx": [
+    {
+      "target": "IconFrame",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
@@ -619,18 +1288,163 @@
       "stars": 3
     }
   ],
+  "packages/component/src/molecules/QuantityInput.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/QuickLookFrame.jsx": [
+    {
+      "target": "ModalHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ModalShell",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/RailFloat.jsx": [
+    {
+      "target": "Header",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Tag",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/ReadingActions.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/ReadingChapterNav.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/ReadingNotes.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Textarea",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/ReadingSettings.jsx": [
+    {
+      "target": "LabeledControl",
+      "uses": 6,
+      "stars": 4
+    },
+    {
+      "target": "Dropdown",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "QuantityInput",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "TabsRow",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/RowMenuButton.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/component/src/molecules/SearchInput.jsx": [
     {
-      "target": "Icon",
-      "uses": 3,
-      "stars": 5
+      "target": "IconLoader",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "Kbd",
+      "uses": 2,
+      "stars": 3
     }
   ],
   "packages/component/src/molecules/SectionCardItem.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 3,
       "stars": 5
+    }
+  ],
+  "packages/component/src/molecules/SegmentedToggle.jsx": [
+    {
+      "target": "ButtonGroup",
+      "uses": 3,
+      "stars": 5
+    }
+  ],
+  "packages/component/src/molecules/SettingsControls.jsx": [
+    {
+      "target": "Input",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "LabeledControl",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Dropdown",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Slider",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ToggleSwitch",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "TabsRow",
+      "uses": 1,
+      "stars": 3
     }
   ],
   "packages/component/src/molecules/ShapeDropdown.jsx": [
@@ -640,24 +1454,17 @@
       "stars": 4
     },
     {
-      "target": "Icon",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "MenuDropdownItem",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "packages/component/src/molecules/ShellDrawer.jsx": [
-    {
-      "target": "Button",
+      "target": "Tooltip",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "Icon",
+      "target": "MenuRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
@@ -685,16 +1492,33 @@
   ],
   "packages/component/src/molecules/SplitToolButton.jsx": [
     {
-      "target": "Icon",
-      "uses": 2,
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/StepList.jsx": [
+    {
+      "target": "Button",
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "ButtonGrip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
       "stars": 3
     }
   ],
   "packages/component/src/molecules/Stepper.jsx": [
     {
-      "target": "Icon",
-      "uses": 2,
-      "stars": 3
+      "target": "IconLoader",
+      "uses": 4,
+      "stars": 4
     },
     {
       "target": "Input",
@@ -703,6 +1527,11 @@
     }
   ],
   "packages/component/src/molecules/SwatchControls.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 4,
+      "stars": 4
+    },
     {
       "target": "ColorSwatch",
       "uses": 2,
@@ -719,15 +1548,162 @@
       "stars": 3
     },
     {
-      "target": "Icon",
-      "uses": 2,
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/SwatchTile.jsx": [
+    {
+      "target": "ColorSwatch",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "SwatchCaption",
+      "uses": 3,
+      "stars": 4
+    }
+  ],
+  "packages/component/src/molecules/TabChips.jsx": [
+    {
+      "target": "TabsRow",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/TabsDocument.jsx": [
+    {
+      "target": "Button",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "Tooltip",
+      "uses": 1,
       "stars": 3
     }
   ],
   "packages/component/src/molecules/TabsRow.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "CloseButton",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/TaskRow.jsx": [
+    {
+      "target": "Chip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ToggleCheckbox",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/TextFold.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Tag",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/TiltBento.jsx": [
+    {
+      "target": "AssetPlaceholder",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "BackgroundVideo",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Image",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/Toast.jsx": [
+    {
+      "target": "ToastHost",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/ToolRailSlot.jsx": [
+    {
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "KbdKeys",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/TreeRow.jsx": [
+    {
+      "target": "IconLoader",
       "uses": 2,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/TypeTester.jsx": [
+    {
+      "target": "Slider",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Dropdown",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/VariantsControl.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ButtonGroup",
+      "uses": 1,
       "stars": 3
     }
   ],
@@ -738,38 +1714,268 @@
       "stars": 3
     }
   ],
-  "packages/component/src/molecules/VideoSheet.jsx": [
+  "packages/component/src/molecules/WorkspaceSwitcher.jsx": [
     {
-      "target": "IconFrame",
-      "uses": 4,
+      "target": "LabeledControl",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Dropdown",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/AppItemMenuProvider.jsx": [
+    {
+      "target": "MenuRow",
+      "uses": 3,
       "stars": 4
     },
     {
-      "target": "Slider",
+      "target": "Input",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Tag",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "SettingsSections",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ActionButton",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconFrame",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ContextMenu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Textarea",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MediaInspector",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsPanel",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "LabeledControlSection",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
   ],
   "packages/component/src/organisms/Canvas.jsx": [
     {
-      "target": "CanvasFrame",
+      "target": "CanvasRuler",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "CanvasGuides",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/CanvasStudio.jsx": [
+    {
+      "target": "Tooltip",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "PanViewport",
+      "target": "CanvasZoomContext",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/ColorPickerPopover.jsx": [
+    {
+      "target": "Input",
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "ColorSwatch",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "Dropdown",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "Button",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "HueStrip",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "SBSquare",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "AlphaStrip",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "ChannelStrip",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "SwatchGrid",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Slider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "TabsRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
   ],
   "packages/component/src/organisms/ColumnBrowser.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
+      "uses": 7,
+      "stars": 4
+    },
+    {
+      "target": "ResizeHandle",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "RowMenuButton",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "FileIcon",
       "uses": 2,
       "stars": 3
     },
     {
+      "target": "OptionRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ContentText",
+      "uses": 1,
+      "stars": 3
+    },
+    {
       "target": "KindPreview",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/CommandOverlay.jsx": [
+    {
+      "target": "Kbd",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "KbdKeys",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "TabsRow",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SearchInput",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "OptionRow",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/CompareGrid.jsx": [
+    {
+      "target": "ButtonGroup",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "IconToggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Pill",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ViewToggle",
       "uses": 1,
       "stars": 3
     }
@@ -786,6 +1992,60 @@
       "stars": 3
     }
   ],
+  "packages/component/src/organisms/CurveEditor.jsx": [
+    {
+      "target": "LabeledControl",
+      "uses": 7,
+      "stars": 4
+    },
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Input",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Dropdown",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/DocumentEditor.jsx": [
+    {
+      "target": "Input",
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "Button",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "ViewToggle",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Textarea",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "KindPreview",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "QuickLookFrame",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/component/src/organisms/FeatureSplit.jsx": [
     {
       "target": "SectionSplit",
@@ -795,7 +2055,7 @@
   ],
   "packages/component/src/organisms/FeaturedCarousel.jsx": [
     {
-      "target": "HlsVideo",
+      "target": "BackgroundVideo",
       "uses": 1,
       "stars": 3
     },
@@ -814,6 +2074,52 @@
     {
       "target": "SectionCards",
       "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/FileQuickLook.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "FullscreenOverlay",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "KindPreview",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "QuickLookFrame",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/FileTable.jsx": [
+    {
+      "target": "Button",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Tooltip",
+      "uses": 3,
+      "stars": 4
+    }
+  ],
+  "packages/component/src/organisms/FindBar.jsx": [
+    {
+      "target": "Button",
+      "uses": 6,
+      "stars": 4
+    },
+    {
+      "target": "Input",
+      "uses": 2,
       "stars": 3
     }
   ],
@@ -836,10 +2142,88 @@
       "stars": 3
     }
   ],
+  "packages/component/src/organisms/Kanban.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/KeyframeEditor.jsx": [
+    {
+      "target": "LabeledControl",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Dropdown",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Slider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/LayerStack.jsx": [
+    {
+      "target": "Tooltip",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "LayerRow",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "MenuRow",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuFlyout",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/MediaGalleryModes.jsx": [
+    {
+      "target": "ButtonGroup",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "GalleryCarousel",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MediaTileGallery",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MediaViewer",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/component/src/organisms/MediaLibrary.jsx": [
     {
-      "target": "Icon",
-      "uses": 6,
+      "target": "IconLoader",
+      "uses": 8,
       "stars": 4
     },
     {
@@ -849,7 +2233,159 @@
     },
     {
       "target": "ActionButton",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "SortControls",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Divider",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Tooltip",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Breadcrumb",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ViewToggle",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "MenuRow",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "FullscreenOverlay",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Dropdown",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ContentRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuItem",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuDivider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ModalShell",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MastheadContext",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MediaLibraryExplorer",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MediaViewer",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsChipRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MediaTile",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/MediaLibraryPages.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 34,
+      "stars": 4
+    },
+    {
+      "target": "MenuRow",
+      "uses": 27,
+      "stars": 4
+    },
+    {
+      "target": "MenuDivider",
+      "uses": 9,
+      "stars": 4
+    },
+    {
+      "target": "Tooltip",
+      "uses": 8,
+      "stars": 4
+    },
+    {
+      "target": "Button",
+      "uses": 7,
+      "stars": 4
+    },
+    {
+      "target": "SettingsSwitch",
+      "uses": 6,
+      "stars": 4
+    },
+    {
+      "target": "SettingsChoice",
+      "uses": 6,
+      "stars": 4
+    },
+    {
+      "target": "ActionButton",
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "IconFrame",
       "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "KindPreview",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "ViewToggle",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "MediaTile",
+      "uses": 3,
       "stars": 4
     },
     {
@@ -858,7 +2394,52 @@
       "stars": 3
     },
     {
-      "target": "SizeOrDownload",
+      "target": "Input",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "MenuItem",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Slider",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "DocumentEditor",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "TabsRow",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "MediaInspector",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "MediaPlayer",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "QuickLookFrame",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "RowMenuButton",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "CloseButton",
       "uses": 1,
       "stars": 3
     },
@@ -873,17 +2454,27 @@
       "stars": 3
     },
     {
-      "target": "Input",
+      "target": "ContextMenu",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "SegmentedToggle",
+      "target": "SearchInput",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "ViewToggle",
+      "target": "Tag",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ToggleCheckbox",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Dropdown",
       "uses": 1,
       "stars": 3
     },
@@ -898,17 +2489,32 @@
       "stars": 3
     },
     {
+      "target": "CommandOverlay",
+      "uses": 1,
+      "stars": 3
+    },
+    {
       "target": "ContentFilters",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "MediaViewer",
+      "target": "SettingsPanel",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "SettingsChipRow",
+      "target": "SettingsMulti",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsFooter",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsSections",
       "uses": 1,
       "stars": 3
     }
@@ -922,7 +2528,7 @@
   ],
   "packages/component/src/organisms/MediaViewer.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 2,
       "stars": 3
     },
@@ -932,9 +2538,144 @@
       "stars": 3
     }
   ],
+  "packages/component/src/organisms/NavDrawer.jsx": [
+    {
+      "target": "TreeRow",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/NavRail.jsx": [
+    {
+      "target": "VectorLoader",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/NavRailSite.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 3,
+      "stars": 5
+    }
+  ],
   "packages/component/src/organisms/NewsletterBand.jsx": [
     {
       "target": "SectionNewsletter",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/Rail.jsx": [
+    {
+      "target": "CloseButton",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Divider",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/RailKit.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ButtonGroup",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RailTabs",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/RailSwitcher.jsx": [
+    {
+      "target": "Tooltip",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/ReadingColumn.jsx": [
+    {
+      "target": "ReadingChapterNav",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/ReadingContents.jsx": [
+    {
+      "target": "TocRow",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "RailFloat",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "LabeledControlSection",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ProgressBar",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/ReadingOverview.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ProgressBar",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/ReadingPanel.jsx": [
+    {
+      "target": "TabsRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Header",
       "uses": 1,
       "stars": 3
     }
@@ -951,7 +2692,7 @@
       "stars": 3
     },
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 2,
       "stars": 3
     },
@@ -971,7 +2712,7 @@
       "stars": 3
     },
     {
-      "target": "ShellDrawer",
+      "target": "Rail",
       "uses": 1,
       "stars": 3
     },
@@ -1034,7 +2775,7 @@
       "stars": 3
     },
     {
-      "target": "HlsVideo",
+      "target": "BackgroundVideo",
       "uses": 1,
       "stars": 3
     },
@@ -1061,19 +2802,46 @@
       "stars": 3
     }
   ],
-  "packages/component/src/organisms/SettingsPanel.jsx": [
+  "packages/component/src/organisms/SectionSplit.jsx": [
     {
-      "target": "Divider",
-      "uses": 2,
+      "target": "AssetPlaceholder",
+      "uses": 1,
       "stars": 3
-    },
+    }
+  ],
+  "packages/component/src/organisms/SettingsPanel.jsx": [
     {
       "target": "Dropdown",
       "uses": 2,
       "stars": 3
     },
     {
+      "target": "IconLoader",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "CloseButton",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Divider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
       "target": "IconFrame",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "FullscreenOverlay",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Tooltip",
       "uses": 1,
       "stars": 3
     },
@@ -1083,19 +2851,92 @@
       "stars": 3
     },
     {
-      "target": "ShellDrawer",
+      "target": "ModalShell",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "LabeledControlSection",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RailHeader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/SettingsSections.jsx": [
+    {
+      "target": "SettingsSwitch",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "SettingsChoice",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Slider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsPanel",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsScaffold",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/ShellDrawer.jsx": [
+    {
+      "target": "Rail",
       "uses": 1,
       "stars": 3
     }
   ],
   "packages/component/src/organisms/ShellSearchOverlay.jsx": [
     {
-      "target": "SearchInput",
+      "target": "CommandOverlay",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/ShortcutsOverlay.jsx": [
+    {
+      "target": "CommandOverlay",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "Tag",
+      "target": "SettingsPanel",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "LabeledControlSection",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsRow",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/SortableGrid.jsx": [
+    {
+      "target": "Button",
       "uses": 1,
       "stars": 3
     }
@@ -1119,14 +2960,75 @@
   ],
   "packages/component/src/organisms/SpectrumGrid.jsx": [
     {
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
       "target": "ColorSwatch",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/StatusBar.jsx": [
+    {
+      "target": "Dropdown",
       "uses": 1,
       "stars": 3
     }
   ],
   "packages/component/src/organisms/Table.jsx": [
     {
-      "target": "Icon",
+      "target": "FileTable",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/TimelineDock.jsx": [
+    {
+      "target": "Button",
+      "uses": 9,
+      "stars": 4
+    },
+    {
+      "target": "Tooltip",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Dropdown",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/ToolPalette.jsx": [
+    {
+      "target": "Divider",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SplitToolButton",
       "uses": 1,
       "stars": 3
     }
@@ -1134,8 +3036,13 @@
   "packages/component/src/utilities/EditorShell.jsx": [
     {
       "target": "Divider",
-      "uses": 5,
-      "stars": 5
+      "uses": 7,
+      "stars": 4
+    },
+    {
+      "target": "Rail",
+      "uses": 1,
+      "stars": 3
     }
   ],
   "packages/component/src/utilities/ErrorBoundary.jsx": [
@@ -1145,21 +3052,16 @@
       "stars": 3
     }
   ],
-  "packages/component/src/utilities/FullscreenOverlay.jsx": [
+  "packages/component/src/utilities/ExitPreview.jsx": [
     {
-      "target": "Button",
+      "target": "Link",
       "uses": 1,
       "stars": 3
     }
   ],
-  "packages/component/src/utilities/LoaderOverlay.jsx": [
+  "packages/component/src/utilities/IconGlyph.jsx": [
     {
-      "target": "FullscreenOverlay",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "ColorLoader",
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
@@ -1167,9 +3069,26 @@
   "packages/component/src/utilities/Popover.jsx": [
     {
       "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "PopoverLayer",
       "uses": 1,
       "stars": 3
     },
+    {
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PanelShell",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/utilities/SelectionOverlay.jsx": [
     {
       "target": "Tooltip",
       "uses": 1,
@@ -1200,24 +3119,7 @@
       "stars": 3
     }
   ],
-  "packages/content/src/ListingCard.jsx": [
-    {
-      "target": "Pill",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "Image",
-      "uses": 2,
-      "stars": 3
-    }
-  ],
   "packages/content/src/ParallaxShelf.jsx": [
-    {
-      "target": "TiltCard",
-      "uses": 1,
-      "stars": 3
-    },
     {
       "target": "ContentCard",
       "uses": 1,
@@ -1261,6 +3163,11 @@
       "target": "Button",
       "uses": 2,
       "stars": 3
+    },
+    {
+      "target": "LabeledControl",
+      "uses": 1,
+      "stars": 3
     }
   ],
   "packages/content/src/StackHero.jsx": [
@@ -1275,38 +3182,42 @@
       "stars": 3
     }
   ],
-  "packages/content/src/WorkCard.jsx": [
-    {
-      "target": "AssetPlaceholder",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "TiltCard",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "packages/content/src/WorkListItem.jsx": [
-    {
-      "target": "Tag",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "Image",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
   "packages/content/src/WorkViewToggle.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 2,
       "stars": 3
     },
     {
       "target": "SearchInput",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/content/src/prose/ImageBlock.jsx": [
+    {
+      "target": "Figure",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/content/src/prose/PortableTextComponents.jsx": [
+    {
+      "target": "ImageBlock",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/content/src/prose/TableBlock.jsx": [
+    {
+      "target": "Table",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/content/src/prose/VideoBlock.jsx": [
+    {
+      "target": "Figure",
       "uses": 1,
       "stars": 3
     }
@@ -1328,7 +3239,7 @@
       "stars": 4
     },
     {
-      "target": "SegmentedToggle",
+      "target": "ButtonGroup",
       "uses": 3,
       "stars": 4
     },
@@ -1368,6 +3279,87 @@
       "stars": 3
     }
   ],
+  "packages/dashboards/src/cards/AssetRow.jsx": [
+    {
+      "target": "Tag",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/Behaviours.jsx": [
+    {
+      "target": "Card",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/CaptureCard.jsx": [
+    {
+      "target": "Button",
+      "uses": 3,
+      "stars": 5
+    }
+  ],
+  "packages/dashboards/src/cards/Card.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Menu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/ChangeBadge.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/ChartHead.jsx": [
+    {
+      "target": "MenuMore",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "TabsRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Card",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/ContinueCard.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/CoverTile.jsx": [
+    {
+      "target": "Tag",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/dashboards/src/cards/DashAlertCard.jsx": [
     {
       "target": "Badge",
@@ -1398,21 +3390,210 @@
   ],
   "packages/dashboards/src/cards/DashStackedBarCard.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 2,
       "stars": 3
     }
   ],
   "packages/dashboards/src/cards/DashTableCard.jsx": [
     {
+      "target": "Badge",
+      "uses": 1,
+      "stars": 3
+    },
+    {
       "target": "Table",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/DeltaBadge.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/DetailsOverlay.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "CloseButton",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Divider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "FullscreenOverlay",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SearchInput",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ModalShell",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/FoldedHead.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/GoalsTable.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/LinkCard.jsx": [
+    {
+      "target": "Tag",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/LiveCard.jsx": [
+    {
+      "target": "Badge",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Divider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/MetricTiles.jsx": [
+    {
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/NoteCard.jsx": [
+    {
+      "target": "Tag",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/PositionBlock.jsx": [
+    {
+      "target": "Tag",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/ProjectCard.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/RankedList.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/RecordsTable.jsx": [
+    {
+      "target": "Table",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/SectionHead.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/SourceCard.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/StatTiles.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/TaskCard.jsx": [
+    {
+      "target": "Tag",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ToggleCheckbox",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/cards/TopStats.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "StatTiles",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MetricTiles",
       "uses": 1,
       "stars": 3
     }
   ],
   "packages/dashboards/src/cards/_shared/CardHeader.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
@@ -1422,6 +3603,13 @@
       "target": "DashTooltip",
       "uses": 1,
       "stars": 3
+    }
+  ],
+  "packages/dashboards/src/charts/FunnelChart.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 3,
+      "stars": 5
     }
   ],
   "packages/dashboards/src/charts/Heatmap.jsx": [
@@ -1434,6 +3622,28 @@
   "packages/dashboards/src/charts/Histogram.jsx": [
     {
       "target": "DashTooltip",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/dashboards/src/charts/JourneyExplorer.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SearchInput",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Dropdown",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
@@ -1452,248 +3662,92 @@
       "stars": 3
     }
   ],
-  "packages/foundry/src/ColorLoader.jsx": [
-    {
-      "target": "TextPressure",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "packages/foundry/src/FontPreviewSection.jsx": [
-    {
-      "target": "Slider",
-      "uses": 3,
-      "stars": 4
-    },
-    {
-      "target": "Dropdown",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "SpecimenSectionHeader",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "packages/foundry/src/FoundryCharacterSets.jsx": [
-    {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "SpecimenSectionHeader",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "GlyphItem",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "packages/foundry/src/FoundryOpentypeFeatures.jsx": [
-    {
-      "target": "SectionCardItem",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "SpecimenSectionHeader",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "packages/foundry/src/FoundryTypefaceDetails.jsx": [
-    {
-      "target": "Button",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "ButtonGroup",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "SectionCardItem",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "SpecimenSectionHeader",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "packages/foundry/src/FoundryTypefacePairing.jsx": [
-    {
-      "target": "SpecimenSectionHeader",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "PairingCard",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "packages/foundry/src/GlyphMetricsGrid.jsx": [
-    {
-      "target": "Tag",
-      "uses": 2,
-      "stars": 3
-    }
-  ],
-  "packages/foundry/src/GlyphMetricsSection.jsx": [
-    {
-      "target": "SpecimenSectionHeader",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "GlyphMetricsGrid",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "packages/foundry/src/PairingCard.jsx": [
-    {
-      "target": "Divider",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "packages/foundry/src/SpecimenSectionHeader.jsx": [
-    {
-      "target": "Dropdown",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "Divider",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "IconFrame",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "packages/foundry/src/TypefaceHero.jsx": [
-    {
-      "target": "Button",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "Pill",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "packages/foundry/src/TypefaceLibraryGrid.jsx": [
-    {
-      "target": "ContentFilters",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "packages/foundry/src/TypefaceLibraryGridWithVariables.jsx": [
-    {
-      "target": "ContentCollection",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "ContentRow",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "ContentFilters",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "TypefaceVariablePreview",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "TypefaceAlphabet",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "packages/foundry/src/TypefaceSpecimenPage.jsx": [
-    {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "TypefaceStyleSection",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "FontPreviewSection",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "VariableFontSection",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "GlyphMetricsSection",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "packages/foundry/src/TypefaceStyleSection.jsx": [
-    {
-      "target": "SpecimenSectionHeader",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "packages/foundry/src/TypefaceVariablePreview.jsx": [
-    {
-      "target": "Slider",
-      "uses": 3,
-      "stars": 5
-    }
-  ],
-  "packages/foundry/src/VariableFontSection.jsx": [
-    {
-      "target": "Pill",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "Slider",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "SpecimenSectionHeader",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "packages/framework/src/AppShell.jsx": [
-    {
-      "target": "SideNav",
-      "uses": 1,
-      "stars": 3
-    },
+  "packages/dashboards/src/shared/CalendarIcon.jsx": [
     {
       "target": "Icon",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/framework/src/CategoryPage.jsx": [
+    {
+      "target": "ContentCard",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ContentCollection",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Table",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PageSection",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PageHero",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/framework/src/DocumentHeader.jsx": [
+    {
+      "target": "SectionText",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Menu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuTrigger",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "TabsRow",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/framework/src/DocumentIndex.jsx": [
+    {
+      "target": "SectionText",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "FileQuickLook",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Table",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IndexCard",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/framework/src/IndexCard.jsx": [
+    {
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
@@ -1710,9 +3764,75 @@
       "stars": 3
     }
   ],
+  "packages/framework/src/LinkPreview.jsx": [
+    {
+      "target": "ContentText",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ContentMedia",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/framework/src/MarkdownPage.jsx": [
+    {
+      "target": "PageSection",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "DocsToc",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Tag",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "CodeBlock",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Table",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PageHero",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Notes",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/framework/src/PageHero.jsx": [
+    {
+      "target": "SectionText",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Link",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/framework/src/PageSection.jsx": [
     {
       "target": "Divider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SectionText",
       "uses": 1,
       "stars": 3
     }
@@ -1725,8 +3845,8 @@
     },
     {
       "target": "Tooltip",
-      "uses": 3,
-      "stars": 4
+      "uses": 1,
+      "stars": 3
     },
     {
       "target": "SearchInput",
@@ -1739,20 +3859,15 @@
       "stars": 3
     },
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
   ],
   "packages/framework/src/SideNav.jsx": [
     {
-      "target": "Icon",
+      "target": "NavRail",
       "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "Tooltip",
-      "uses": 1,
       "stars": 3
     },
     {
@@ -1761,35 +3876,415 @@
       "stars": 3
     }
   ],
-  "packages/framework/src/ThemeToggle.jsx": [
+  "packages/framework/src/SiteHero.jsx": [
     {
-      "target": "Icon",
+      "target": "VectorLoader",
       "uses": 1,
       "stars": 3
     }
   ],
-  "packages/icons/src/iconData.js": [
+  "packages/framework/src/SiteLayout.jsx": [
     {
-      "target": "Icon",
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ShellTocContext",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ShellTocCollapsedContext",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SideNav",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/framework/src/ThemeToggle.jsx": [
+    {
+      "target": "Tooltip",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/framework/src/website/Navbar.jsx": [
+    {
+      "target": "Link",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "WorkViewToggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "TakeoverMenu",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/framework/src/website/TakeoverMenu.jsx": [
+    {
+      "target": "Divider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Link",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ThemeToggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/framework/src/website/WebsiteLayout.jsx": [
+    {
+      "target": "AsciiCursor",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "CursorProvider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "CursorOverlay",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "WorkViewProvider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/hardware/src/frames/ModuleFrame.jsx": [
+    {
+      "target": "ModuleHeader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/hardware/src/frames/Rack.jsx": [
+    {
+      "target": "Rail",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "packages/hardware/src/panel/ModuleHeader.jsx": [
+    {
+      "target": "Tooltip",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Toggle",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/hardware/src/panel/PanelLabel.jsx": [
+    {
+      "target": "LabeledControl",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "packages/hardware/src/panel/SignalReference.jsx": [
+    {
+      "target": "Section",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "TabsRow",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/hardware/src/value/EnvelopeGenerator.jsx": [
+    {
+      "target": "Button",
+      "uses": 6,
+      "stars": 4
+    },
+    {
+      "target": "Divider",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Input",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "SignalReference",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Knob",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ButtonGroup",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Slider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ParamSheet",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Toggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "EnvelopeModeToggle",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/hardware/src/value/Fader.jsx": [
+    {
+      "target": "Slider",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "packages/hardware/src/value/Modulatable.jsx": [
+    {
+      "target": "Knob",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/hardware/src/value/ParamSheet.jsx": [
+    {
+      "target": "Slider",
       "uses": 1,
       "stars": 3
     }
   ],
   "packages/icons/src/index.js": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
+      "uses": 3,
+      "stars": 5
+    }
+  ],
+  "packages/notes/src/NoteEditor.jsx": [
+    {
+      "target": "DocumentEditor",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PageShell",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/notes/src/NoteThumb.jsx": [
+    {
+      "target": "KindPreview",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/notes/src/Notes.jsx": [
+    {
+      "target": "NotesCatalog",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "NoteEditor",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/notes/src/NotesCatalog.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "NoteThumb",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/AccountForm.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/AppFloatNav.jsx": [
+    {
+      "target": "MenuFloatRows",
+      "uses": 7,
+      "stars": 4
+    },
+    {
+      "target": "ToolRailSlot",
+      "uses": 6,
+      "stars": 4
+    },
+    {
+      "target": "MenuFloat",
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "Tooltip",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "TabsRow",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Timecode",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Menu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ToolRail",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/AppHub.jsx": [
+    {
+      "target": "CommandOverlay",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Avatar",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ShortcutsOverlay",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MediaLibrary",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "HubHome",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "HubSettings",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "HubSettingsRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "HubDev",
       "uses": 1,
       "stars": 3
     }
   ],
   "packages/shell/src/AppShell.jsx": [
     {
-      "target": "NavHiddenContext",
+      "target": "AppFloatNav",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Button",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "NavRail",
+      "target": "Rail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RailTrigger",
       "uses": 1,
       "stars": 3
     },
@@ -1799,7 +4294,51 @@
       "stars": 3
     }
   ],
+  "packages/shell/src/AppStudio.jsx": [
+    {
+      "target": "PageHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PageShell",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "CatalogPage",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "AppHub",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/CanvasReadouts.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 4,
+      "stars": 5
+    }
+  ],
   "packages/shell/src/CatalogPage.jsx": [
+    {
+      "target": "ActionButton",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "SizeOrDownload",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "AppItemMenuProvider",
+      "uses": 1,
+      "stars": 3
+    },
     {
       "target": "ContentCard",
       "uses": 1,
@@ -1811,12 +4350,12 @@
       "stars": 3
     },
     {
-      "target": "PageShell",
+      "target": "PageHeader",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "PageHeader",
+      "target": "PageShell",
       "uses": 1,
       "stars": 3
     },
@@ -1826,14 +4365,60 @@
       "stars": 3
     }
   ],
-  "packages/shell/src/SettingsScaffold.jsx": [
+  "packages/shell/src/DocumentCapsule.jsx": [
     {
-      "target": "Divider",
+      "target": "IconLoader",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Button",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "PageShell",
+      "target": "MenuTrigger",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuFloatRows",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuFloat",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/FloatActionMenu.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuFloatRows",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/GlobalActions.jsx": [
+    {
+      "target": "Button",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "Avatar",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/HubDev.jsx": [
+    {
+      "target": "TabsRow",
       "uses": 1,
       "stars": 3
     },
@@ -1843,14 +4428,444 @@
       "stars": 3
     },
     {
-      "target": "TabStrip",
+      "target": "PageShell",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/HubHome.jsx": [
+    {
+      "target": "FloatActionMenu",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "AccountForm",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "VectorLoader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "AppFloatNav",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "WalkthroughPanel",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/HubSettings.jsx": [
+    {
+      "target": "LabeledControlSection",
+      "uses": 6,
+      "stars": 4
+    },
+    {
+      "target": "SettingsSections",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "SettingsShortcuts",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "SettingsLinks",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "SettingsColophon",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Divider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ViewToggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsPanel",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsFooter",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/HubSettingsRail.jsx": [
+    {
+      "target": "LabeledControlSection",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "SettingsSections",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "TabsRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsFooter",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RailFoot",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ThemeToggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsLinks",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsColophon",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/MenuBar.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "MenuDivider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuFlyout",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Menu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuLabel",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/PropertyRail.jsx": [
+    {
+      "target": "LabeledControl",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "LabeledControlSection",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RailFloat",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "LayerRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ToggleSwitch",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Dropdown",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Slider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "TabsRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/RailDisplayControls.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ThemeToggle",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/RailFlyout.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/RailTrigger.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "MenuFloatRows",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuFloat",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/ReaderBar.jsx": [
+    {
+      "target": "Button",
+      "uses": 6,
+      "stars": 4
+    },
+    {
+      "target": "Slider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/SettingsScaffold.jsx": [
+    {
+      "target": "IconFrame",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PageHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PageShell",
       "uses": 1,
       "stars": 3
     }
   ],
   "packages/shell/src/SettingsShortcuts.jsx": [
     {
-      "target": "LabelRow",
+      "target": "SettingsRow",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/StudioCreate.jsx": [
+    {
+      "target": "ActionButton",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Divider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconFrame",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ContentCard",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ContentRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PageHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PageShell",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/StudioDetail.jsx": [
+    {
+      "target": "Divider",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "SectionText",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "PageShell",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/TabStrip.jsx": [
+    {
+      "target": "TabsRow",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/ToolRail.jsx": [
+    {
+      "target": "Button",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Tooltip",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ToolRailSlot",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "KbdKeys",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuPanel",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ButtonSplit",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/TopControlsBar.jsx": [
+    {
+      "target": "Button",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "TabsRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuFloatRows",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuFloat",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocumentCapsule",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PanelsRestore",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "FloatActionMenu",
       "uses": 1,
       "stars": 3
     }
@@ -1858,7 +4873,24 @@
   "packages/shell/src/WalkthroughPanel.jsx": [
     {
       "target": "Button",
-      "uses": 2,
+      "uses": 3,
+      "stars": 5
+    }
+  ],
+  "packages/shell/src/WorkspaceStrips.jsx": [
+    {
+      "target": "Button",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Avatar",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Badge",
+      "uses": 1,
       "stars": 3
     }
   ],
@@ -1871,12 +4903,12 @@
   ],
   "packages/store/src/PrintsGrid.jsx": [
     {
-      "target": "ContentFilters",
+      "target": "ContentCard",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "PrintGridCard",
+      "target": "ContentFilters",
       "uses": 1,
       "stars": 3
     }
@@ -1913,71 +4945,21 @@
       "stars": 3
     }
   ],
-  "packages/styleguide/src/AssetTable.jsx": [
-    {
-      "target": "Icon",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "Table",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "packages/styleguide/src/ColorAnatomy.jsx": [
-    {
-      "target": "ColorSwatch",
-      "uses": 2,
-      "stars": 3
-    }
-  ],
-  "packages/styleguide/src/ComboLab.jsx": [
-    {
-      "target": "ViewToggle",
-      "uses": 3,
-      "stars": 5
-    }
-  ],
-  "packages/styleguide/src/LogoCard.jsx": [
-    {
-      "target": "ClearspaceDiagram",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "ToggleSwitch",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "Icon",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "packages/styleguide/src/comboMath.js": [
-    {
-      "target": "ComboLab",
-      "uses": 2,
-      "stars": 3
-    }
-  ],
-  "packages/workshop/src/compositions/WorkshopDefaultSidebar.jsx": [
+  "packages/workshop/src/compositions/WorkshopDefaultRail.jsx": [
     {
       "target": "RailRow",
       "uses": 5,
       "stars": 4
     },
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 4,
       "stars": 4
     }
   ],
-  "packages/workshop/src/compositions/WorkshopSidebar.jsx": [
+  "packages/workshop/src/compositions/WorkshopRail.jsx": [
     {
-      "target": "ShellSidebar",
+      "target": "ShellRail",
       "uses": 1,
       "stars": 3
     }
@@ -1991,7 +4973,7 @@
   ],
   "packages/workshop/src/docs/DocsFrontmatter.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 2,
       "stars": 3
     },
@@ -2008,7 +4990,7 @@
   ],
   "packages/workshop/src/docs/DocumentationReader.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 5,
       "stars": 4
     },
@@ -2018,12 +5000,12 @@
       "stars": 3
     },
     {
-      "target": "CodeBlock",
+      "target": "Link",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "Table",
+      "target": "CodeBlock",
       "uses": 1,
       "stars": 3
     },
@@ -2058,9 +5040,16 @@
       "stars": 3
     }
   ],
+  "packages/workshop/src/docs/render-tokens.jsx": [
+    {
+      "target": "Link",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/workshop/src/exhibit/ExhibitLinkCard.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 2,
       "stars": 3
     },
@@ -2106,7 +5095,7 @@
   ],
   "packages/workshop/src/exhibit/ExhibitSidebar.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 4,
       "stars": 4
     },
@@ -2114,6 +5103,11 @@
       "target": "RailSection",
       "uses": 3,
       "stars": 4
+    },
+    {
+      "target": "Link",
+      "uses": 2,
+      "stars": 3
     },
     {
       "target": "DocsToc",
@@ -2126,36 +5120,109 @@
       "stars": 3
     }
   ],
+  "packages/workshop/src/search/ResultRow.jsx": [
+    {
+      "target": "Link",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/workshop/src/search/SearchPage.jsx": [
+    {
+      "target": "EmptyState",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Tag",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ResultRow",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/workshop/src/shell/RailRow.jsx": [
+    {
+      "target": "Link",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/workshop/src/shell/RailSection.jsx": [
+    {
+      "target": "Link",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/workshop/src/shell/RightRail.jsx": [
     {
       "target": "RailRow",
       "uses": 3,
-      "stars": 5
+      "stars": 4
+    },
+    {
+      "target": "RailSection",
+      "uses": 1,
+      "stars": 3
     }
   ],
   "packages/workshop/src/shell/ShellLayout.jsx": [
     {
-      "target": "ShellSidebar",
+      "target": "Link",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "ShellRail",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "IconFrame",
       "uses": 2,
       "stars": 3
     },
     {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "IconFrame",
-      "uses": 1,
-      "stars": 3
-    },
-    {
       "target": "Tooltip",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Rail",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "ShellDrawer",
+      "target": "CommandOverlay",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "HubSettingsRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ShellNavColumn",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ShellRailModeContext",
       "uses": 1,
       "stars": 3
     },
@@ -2165,7 +5232,22 @@
       "stars": 3
     }
   ],
-  "packages/workshop/src/shell/ShellSidebar.jsx": [
+  "packages/workshop/src/shell/ShellRail.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RailSection",
+      "uses": 1,
+      "stars": 3
+    },
     {
       "target": "RailRow",
       "uses": 1,
@@ -2227,16 +5309,14 @@
   ],
   "showcase/src/blocks/article-grid.jsx": [
     {
-      "target": "ArticleCard",
-      "uses": 3,
-      "stars": 5
-    }
-  ],
-  "showcase/src/blocks/bento-wall.jsx": [
+      "target": "ContentCard",
+      "uses": 2,
+      "stars": 3
+    },
     {
-      "target": "BentoCard",
-      "uses": 5,
-      "stars": 5
+      "target": "ContentRow",
+      "uses": 1,
+      "stars": 3
     }
   ],
   "showcase/src/blocks/color-picker.jsx": [
@@ -2274,25 +5354,6 @@
     },
     {
       "target": "ShapeDropdown",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/blocks/command-palette.jsx": [
-    {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "ShellSearchOverlay",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/blocks/cta-band.jsx": [
-    {
-      "target": "CtaGlobal",
       "uses": 1,
       "stars": 3
     }
@@ -2341,13 +5402,6 @@
       "stars": 3
     }
   ],
-  "showcase/src/blocks/hero-full-bleed.jsx": [
-    {
-      "target": "Button",
-      "uses": 2,
-      "stars": 3
-    }
-  ],
   "showcase/src/blocks/inspector-panel.jsx": [
     {
       "target": "Section",
@@ -2385,20 +5439,6 @@
       "stars": 3
     }
   ],
-  "showcase/src/blocks/media-carousel.jsx": [
-    {
-      "target": "FeaturedCarousel",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/blocks/newsletter-signup.jsx": [
-    {
-      "target": "NewsletterBand",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
   "showcase/src/blocks/palette-reference.jsx": [
     {
       "target": "ColorRamp",
@@ -2411,14 +5451,12 @@
       "stars": 3
     }
   ],
-  "showcase/src/blocks/product-panel.jsx": [
-    {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
   "showcase/src/blocks/settings-form.jsx": [
+    {
+      "target": "LabeledControl",
+      "uses": 4,
+      "stars": 4
+    },
     {
       "target": "Button",
       "uses": 2,
@@ -2426,11 +5464,6 @@
     },
     {
       "target": "Divider",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "LabeledControl",
       "uses": 2,
       "stars": 3
     },
@@ -2450,6 +5483,33 @@
       "stars": 3
     }
   ],
+  "showcase/src/blocks/shell-rail-states.jsx": [
+    {
+      "target": "SegmentedToggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ShellHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ShellRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ShellNavColumn",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RightRail",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "showcase/src/blocks/shell-topbar.jsx": [
     {
       "target": "Button",
@@ -2459,7 +5519,7 @@
   ],
   "showcase/src/blocks/sidenav-docs.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 4,
       "stars": 4
     },
@@ -2471,14 +5531,14 @@
   ],
   "showcase/src/blocks/sidenav-kol.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 3,
       "stars": 5
     }
   ],
   "showcase/src/blocks/sidenav-workshop.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 6,
       "stars": 4
     },
@@ -2488,33 +5548,14 @@
       "stars": 3
     }
   ],
-  "showcase/src/blocks/site-footer.jsx": [
-    {
-      "target": "PortalFooter",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/blocks/type-scale.jsx": [
-    {
-      "target": "TypeSample",
-      "uses": 7,
-      "stars": 4
-    },
-    {
-      "target": "TypeSpecCard",
-      "uses": 2,
-      "stars": 3
-    }
-  ],
   "showcase/src/blocks/work-grid.jsx": [
     {
-      "target": "WorkCard",
+      "target": "ContentCard",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "WorkListItem",
+      "target": "ContentRow",
       "uses": 1,
       "stars": 3
     },
@@ -2524,594 +5565,170 @@
       "stars": 3
     }
   ],
-  "showcase/src/demos/Accordion.jsx": [
+  "showcase/src/cards/content-article.jsx": [
     {
-      "target": "AccordionPanel",
-      "uses": 3,
-      "stars": 5
-    }
-  ],
-  "showcase/src/demos/AccordionPanel.jsx": [
-    {
-      "target": "Accordion",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/AlternativeControlsMock.jsx": [
-    {
-      "target": "ChessControlsProvider",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/AnimatedTitle.jsx": [
-    {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/AsciiCursor.jsx": [
-    {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/AssetGrid.jsx": [
-    {
-      "target": "AssetPlaceholder",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/AudioPreview.jsx": [
-    {
-      "target": "AudioTile",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "VideoTile",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/BadgeSizes.jsx": [
-    {
-      "target": "Badge",
-      "uses": 3,
-      "stars": 5
-    }
-  ],
-  "showcase/src/demos/BadgeWithIcon.jsx": [
-    {
-      "target": "Badge",
-      "uses": 3,
-      "stars": 5
-    }
-  ],
-  "showcase/src/demos/ButtonGroup.jsx": [
-    {
-      "target": "Button",
+      "target": "ContentCard",
       "uses": 4,
       "stars": 5
     }
   ],
-  "showcase/src/demos/ButtonPressed.jsx": [
+  "showcase/src/cards/content-bento.jsx": [
     {
-      "target": "Button",
+      "target": "TiltBento",
       "uses": 4,
       "stars": 5
     }
   ],
-  "showcase/src/demos/CatalogPage.jsx": [
-    {
-      "target": "Button",
-      "uses": 3,
-      "stars": 5
-    }
-  ],
-  "showcase/src/demos/ChessBoardFullscreen.jsx": [
-    {
-      "target": "ChessControlsProvider",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/ChessSidebar.jsx": [
-    {
-      "target": "ChessControlsProvider",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/CodeBlock.jsx": [
-    {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/ColorLoader.jsx": [
-    {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/ColumnBrowser.jsx": [
-    {
-      "target": "ViewToggle",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/ContentCard.jsx": [
-    {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/ContentCollection.jsx": [
-    {
-      "target": "SegmentedToggle",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "ContentItem",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/ContentItem.jsx": [
-    {
-      "target": "SegmentedToggle",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/DashChartCard.jsx": [
-    {
-      "target": "DonutChart",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/DashFeaturedCard.jsx": [
-    {
-      "target": "LineChart",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/DashMetricCard.jsx": [
-    {
-      "target": "Sparkline",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/DashSlotCard.jsx": [
-    {
-      "target": "LineChart",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/DashboardGrid.jsx": [
-    {
-      "target": "GridCard",
-      "uses": 7,
-      "stars": 4
-    },
-    {
-      "target": "DashMetricCard",
-      "uses": 5,
-      "stars": 4
-    },
-    {
-      "target": "DashChartCard",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "Sparkline",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "LineChart",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "DonutChart",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/EditorShell.jsx": [
-    {
-      "target": "RailSection",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/ErrorBoundary.jsx": [
-    {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/FeatureSplit.jsx": [
-    {
-      "target": "Button",
-      "uses": 2,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/FeaturesCardSection.jsx": [
-    {
-      "target": "Button",
-      "uses": 2,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/FullBleedHero.jsx": [
-    {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "OverlayGlassPanel",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/FullscreenOverlay.jsx": [
-    {
-      "target": "Button",
-      "uses": 3,
-      "stars": 5
-    }
-  ],
-  "showcase/src/demos/GridCard.jsx": [
-    {
-      "target": "DashboardGrid",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/Input.jsx": [
-    {
-      "target": "ColorSwatch",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/InspectorSection.jsx": [
-    {
-      "target": "Section",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/LabeledControl.jsx": [
-    {
-      "target": "Input",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "Slider",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/LoaderOverlay.jsx": [
-    {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "ColorLoader",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/MediaCard.jsx": [
-    {
-      "target": "Button",
-      "uses": 4,
-      "stars": 4
-    },
-    {
-      "target": "Icon",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/MediaPicker.jsx": [
-    {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/MediaRow.jsx": [
+  "showcase/src/cards/cta-centered.jsx": [
     {
       "target": "Button",
       "uses": 2,
       "stars": 3
     },
     {
-      "target": "Icon",
+      "target": "SectionCta",
       "uses": 1,
       "stars": 3
     }
   ],
-  "showcase/src/demos/MediaViewer.jsx": [
+  "showcase/src/cards/cta-connect.jsx": [
     {
-      "target": "Button",
+      "target": "SectionCta",
       "uses": 1,
       "stars": 3
     }
   ],
-  "showcase/src/demos/MenuDropdownDivider.jsx": [
+  "showcase/src/cards/cta-editorial.jsx": [
     {
-      "target": "MenuDropdownItem",
-      "uses": 5,
-      "stars": 4
-    },
-    {
-      "target": "MenuItem",
-      "uses": 2,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/MenuDropdownItem.jsx": [
-    {
-      "target": "Icon",
-      "uses": 4,
-      "stars": 4
-    },
-    {
-      "target": "MenuItem",
-      "uses": 2,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/MenuDropdownNest.jsx": [
-    {
-      "target": "MenuDropdownItem",
-      "uses": 6,
-      "stars": 4
-    },
-    {
-      "target": "MenuItem",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "Icon",
-      "uses": 2,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/MenuItem.jsx": [
-    {
-      "target": "MenuDropdownItem",
-      "uses": 4,
-      "stars": 4
-    },
-    {
-      "target": "Icon",
-      "uses": 4,
-      "stars": 4
-    },
-    {
-      "target": "MenuDropdownDivider",
+      "target": "SectionCta",
       "uses": 1,
       "stars": 3
     }
   ],
-  "showcase/src/demos/NotationPanel.jsx": [
+  "showcase/src/cards/faq.jsx": [
     {
-      "target": "Badge",
+      "target": "SectionFaq",
       "uses": 1,
       "stars": 3
     }
   ],
-  "showcase/src/demos/OverlayGlassPanel.jsx": [
-    {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/PlaybackControls.jsx": [
-    {
-      "target": "ChessControlsProvider",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/ProductDetailLayout.jsx": [
-    {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/SectionCards.jsx": [
+  "showcase/src/cards/features-cards.jsx": [
     {
       "target": "Button",
       "uses": 2,
       "stars": 3
+    },
+    {
+      "target": "SectionCards",
+      "uses": 1,
+      "stars": 3
     }
   ],
-  "showcase/src/demos/SectionCta.jsx": [
+  "showcase/src/cards/hero-carousel.jsx": [
+    {
+      "target": "SectionHero",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/cards/hero-end.jsx": [
+    {
+      "target": "SectionHero",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/cards/hero-media.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SectionHero",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/cards/hero-split.jsx": [
+    {
+      "target": "SectionHero",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/cards/hero-text.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SectionHero",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/cards/signup-newsletter.jsx": [
+    {
+      "target": "SectionNewsletter",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/cards/split-centered.jsx": [
     {
       "target": "Button",
       "uses": 2,
       "stars": 3
+    },
+    {
+      "target": "SectionSplit",
+      "uses": 1,
+      "stars": 3
     }
   ],
-  "showcase/src/demos/SectionHero.jsx": [
+  "showcase/src/cards/split-fill.jsx": [
+    {
+      "target": "SectionSplit",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/cards/split-image-left.jsx": [
     {
       "target": "Button",
       "uses": 2,
       "stars": 3
+    },
+    {
+      "target": "SectionSplit",
+      "uses": 1,
+      "stars": 3
     }
   ],
-  "showcase/src/demos/SectionSplit.jsx": [
+  "showcase/src/cards/split-image-right.jsx": [
     {
       "target": "Button",
       "uses": 2,
       "stars": 3
-    }
-  ],
-  "showcase/src/demos/SectionText.jsx": [
-    {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
     },
     {
-      "target": "Tag",
+      "target": "SectionSplit",
       "uses": 1,
       "stars": 3
     }
   ],
-  "showcase/src/demos/SettingsLinks.jsx": [
-    {
-      "target": "SettingsColophon",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/SettingsPanel.jsx": [
-    {
-      "target": "SettingsRow",
-      "uses": 10,
-      "stars": 4
-    },
-    {
-      "target": "SettingsChoice",
-      "uses": 5,
-      "stars": 4
-    },
-    {
-      "target": "SettingsSwitch",
-      "uses": 4,
-      "stars": 4
-    },
-    {
-      "target": "SettingsSection",
-      "uses": 3,
-      "stars": 4
-    },
-    {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "SettingsMulti",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "SettingsFooter",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/ShellDrawer.jsx": [
+  "showcase/src/cards/split-image-top.jsx": [
     {
       "target": "Button",
       "uses": 2,
       "stars": 3
-    }
-  ],
-  "showcase/src/demos/ShellSearchOverlay.jsx": [
-    {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/SpectrumControls.jsx": [
-    {
-      "target": "WheelTriangle",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/SplitToolButton.jsx": [
-    {
-      "target": "Button",
-      "uses": 2,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/SwatchControls.jsx": [
-    {
-      "target": "EyedropPick",
-      "uses": 2,
-      "stars": 3
     },
     {
-      "target": "SwatchStack",
+      "target": "SectionSplit",
       "uses": 1,
       "stars": 3
-    }
-  ],
-  "showcase/src/demos/Tooltip.jsx": [
-    {
-      "target": "Button",
-      "uses": 2,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/TypeSpecCard.jsx": [
-    {
-      "target": "TypeSample",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/TypefaceLibraryGrid.jsx": [
-    {
-      "target": "TypefaceLibraryItem",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/VariationTree.jsx": [
-    {
-      "target": "ChessControlsProvider",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/demos/useModal.jsx": [
-    {
-      "target": "Button",
-      "uses": 3,
-      "stars": 5
     }
   ],
   "showcase/src/lib/BlockViewer.jsx": [
@@ -3121,24 +5738,56 @@
       "stars": 5
     }
   ],
+  "showcase/src/lib/ChapterHome.jsx": [
+    {
+      "target": "Link",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Table",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "showcase/src/lib/CollectionLanding.jsx": [
     {
-      "target": "Button",
+      "target": "Link",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "IconLoader",
       "uses": 2,
       "stars": 3
     },
     {
-      "target": "Icon",
-      "uses": 2,
+      "target": "Button",
+      "uses": 1,
       "stars": 3
     },
     {
       "target": "ViewToggle",
       "uses": 1,
       "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
     }
   ],
   "showcase/src/lib/CollectionPage.jsx": [
+    {
+      "target": "Link",
+      "uses": 4,
+      "stars": 4
+    },
     {
       "target": "DocHeader",
       "uses": 2,
@@ -3155,7 +5804,113 @@
       "stars": 3
     }
   ],
-  "showcase/src/lib/DemoStage.jsx": [
+  "showcase/src/lib/CompositionDiagram.jsx": [
+    {
+      "target": "Label",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Link",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/lib/HomeDoc.jsx": [
+    {
+      "target": "DocumentationReader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/lib/IconBrowser.jsx": [
+    {
+      "target": "IconPlate",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "IconToggle",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "IconLoader",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Divider",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Tooltip",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ToggleCheckbox",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ContentCollection",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ViewToggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Dropdown",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ContentRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuDivider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Menu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Slider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "TabsRow",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/lib/LandingWall.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Link",
+      "uses": 1,
+      "stars": 3
+    },
     {
       "target": "ErrorBoundary",
       "uses": 1,
@@ -3174,19 +5929,38 @@
       "stars": 3
     }
   ],
-  "showcase/src/lib/PreviewCard.jsx": [
+  "showcase/src/lib/NodeLabel.jsx": [
     {
-      "target": "SegmentedToggle",
+      "target": "Tooltip",
       "uses": 1,
       "stars": 3
     },
+    {
+      "target": "Link",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/lib/PreviewCard.jsx": [
     {
       "target": "CodeBlock",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "Dropdown",
+      "target": "MultiSelect",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "TabChips",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/lib/PreviewStage.jsx": [
+    {
+      "target": "ErrorBoundary",
       "uses": 1,
       "stars": 3
     }
@@ -3215,13 +5989,13 @@
   ],
   "showcase/src/lib/ShellChrome.jsx": [
     {
-      "target": "Icon",
-      "uses": 5,
+      "target": "ShellRail",
+      "uses": 12,
       "stars": 4
     },
     {
-      "target": "ShellSidebar",
-      "uses": 3,
+      "target": "IconLoader",
+      "uses": 4,
       "stars": 4
     },
     {
@@ -3230,7 +6004,22 @@
       "stars": 3
     },
     {
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
       "target": "SegmentedToggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Link",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsChoice",
       "uses": 1,
       "stars": 3
     },
@@ -3252,12 +6041,46 @@
   ],
   "showcase/src/lib/component-page-parts.jsx": [
     {
+      "target": "Link",
+      "uses": 3,
+      "stars": 4
+    },
+    {
       "target": "CodeBlock",
       "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Icon",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/lib/icon-controls.jsx": [
+    {
+      "target": "KeylineGuide",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/lib/marks.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 1,
       "stars": 3
     }
   ],
   "showcase/src/lib/mdx-components.jsx": [
+    {
+      "target": "Link",
+      "uses": 1,
+      "stars": 3
+    },
     {
       "target": "CodeBlock",
       "uses": 1,
@@ -3269,12 +6092,651 @@
       "stars": 3
     }
   ],
-  "showcase/src/pages/ComponentPage.jsx": [
+  "showcase/src/open-questions/2026-09-30-b.jsx": [
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-09-30-c.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 5,
+      "stars": 4
+    },
     {
       "target": "DocSection",
       "uses": 4,
       "stars": 4
     },
+    {
+      "target": "SettingsSwitch",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Tooltip",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "IconFrame",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SegmentedToggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ToggleSwitch",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsSections",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-09-30-d.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-09-30-e.jsx": [
+    {
+      "target": "Kbd",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ShellSearchOverlay",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-09-30.jsx": [
+    {
+      "target": "DocSection",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "Link",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "IconFrame",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SelectionOverlay",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-10-01.jsx": [
+    {
+      "target": "Dropdown",
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "DocSection",
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "ResultRow",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "SegmentedToggle",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "RailRow",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "MultiSelect",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "TabsRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "TabChips",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-10-02.jsx": [
+    {
+      "target": "DocSection",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-10-08.jsx": [
+    {
+      "target": "DocSection",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-10-09-b.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "IconPlate",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-10-09.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-10-17.jsx": [
+    {
+      "target": "PageHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-10-18-b.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-10-18-c.jsx": [
+    {
+      "target": "CatalogPage",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-10-18.jsx": [
+    {
+      "target": "IconPlate",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-10-20.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-10-22.jsx": [
+    {
+      "target": "DocSection",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Dropdown",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PageHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-10-24-b.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsPanel",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsFooter",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsSections",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-10-24.jsx": [
+    {
+      "target": "AppItemMenuProvider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ContentCard",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-10-25.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ActionButton",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Divider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Rail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RailHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RailHint",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-10-27-b.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-10-27-c.jsx": [
+    {
+      "target": "AppFloatNav",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-10-27.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-10-28.jsx": [
+    {
+      "target": "MarkdownPage",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-10-30.jsx": [
+    {
+      "target": "DocSection",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "IconLoader",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/open-questions/2026-11-04.jsx": [
+    {
+      "target": "DocSection",
+      "uses": 11,
+      "stars": 4
+    },
+    {
+      "target": "Delta",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "TabsRow",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "InlineAddRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "LinkAddRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IndexRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Breadcrumb",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Card",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "StatTiles",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/pages/AppHome.jsx": [
+    {
+      "target": "Table",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/pages/Apps.jsx": [
+    {
+      "target": "DocSection",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Table",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/pages/ComponentPage.jsx": [
     {
       "target": "DocsFrontmatter",
       "uses": 1,
@@ -3284,21 +6746,31 @@
       "target": "DocHeader",
       "uses": 1,
       "stars": 3
-    },
-    {
-      "target": "DocTable",
-      "uses": 1,
-      "stars": 3
     }
   ],
   "showcase/src/pages/Components.jsx": [
     {
-      "target": "Input",
+      "target": "Link",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "EmptyState",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "DocHeader",
+      "target": "SegmentedToggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsMulti",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
       "uses": 1,
       "stars": 3
     }
@@ -3311,6 +6783,77 @@
     },
     {
       "target": "ThemeToggle",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/pages/DevTools.jsx": [
+    {
+      "target": "LabeledControl",
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "Tag",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Slider",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SegmentedToggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Link",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsChipRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "TagGraph",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/pages/Development.jsx": [
+    {
+      "target": "Link",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/pages/DocsIndex.jsx": [
+    {
+      "target": "DocSection",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Link",
       "uses": 1,
       "stars": 3
     }
@@ -3349,12 +6892,22 @@
       "stars": 4
     },
     {
-      "target": "DocHeader",
+      "target": "Link",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SwatchTile",
       "uses": 1,
       "stars": 3
     }
   ],
   "showcase/src/pages/FoundationsColor.jsx": [
+    {
+      "target": "Chip",
+      "uses": 4,
+      "stars": 4
+    },
     {
       "target": "Table",
       "uses": 1,
@@ -3362,6 +6915,63 @@
     },
     {
       "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/pages/FoundationsTones.jsx": [
+    {
+      "target": "Button",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "IconFrame",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "Dropdown",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SearchInput",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ViewToggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsSwitch",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsChoice",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ThemeToggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
       "uses": 1,
       "stars": 3
     }
@@ -3374,6 +6984,35 @@
     },
     {
       "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/pages/GroupBy.jsx": [
+    {
+      "target": "SegmentedToggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Link",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/pages/GuidesHome.jsx": [
+    {
+      "target": "Link",
       "uses": 1,
       "stars": 3
     },
@@ -3401,11 +7040,6 @@
     },
     {
       "target": "Button",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "ErrorBoundary",
       "uses": 1,
       "stars": 3
     },
@@ -3445,9 +7079,36 @@
       "stars": 3
     }
   ],
-  "showcase/src/pages/Icons.jsx": [
+  "showcase/src/pages/IconTreatment.jsx": [
     {
-      "target": "Icon",
+      "target": "MenuRow",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "MenuDivider",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ContextMenu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuFlyout",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ThemeToggle",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/pages/IconsGallery.jsx": [
+    {
+      "target": "PageHeader",
       "uses": 1,
       "stars": 3
     },
@@ -3455,6 +7116,13 @@
       "target": "DocHeader",
       "uses": 1,
       "stars": 3
+    }
+  ],
+  "showcase/src/pages/Library.jsx": [
+    {
+      "target": "DocSection",
+      "uses": 3,
+      "stars": 5
     }
   ],
   "showcase/src/pages/Lobby.jsx": [
@@ -3464,22 +7132,102 @@
       "stars": 3
     }
   ],
+  "showcase/src/pages/Lookup.jsx": [
+    {
+      "target": "Link",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/pages/OpenQuestions.jsx": [
+    {
+      "target": "Link",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocsFrontmatter",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/pages/Packages.jsx": [
+    {
+      "target": "DocSection",
+      "uses": 8,
+      "stars": 4
+    },
+    {
+      "target": "Table",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "Link",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "DocumentationReader",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/pages/PreviewFrame.jsx": [
+    {
+      "target": "ErrorBoundary",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "showcase/src/pages/Quarantine.jsx": [
+    {
+      "target": "Table",
+      "uses": 2,
+      "stars": 3
+    },
     {
       "target": "DocSection",
       "uses": 2,
       "stars": 3
     },
     {
-      "target": "DocHeader",
+      "target": "Link",
       "uses": 1,
       "stars": 3
     }
   ],
   "showcase/src/pages/ReferenceNode.jsx": [
     {
+      "target": "Link",
+      "uses": 3,
+      "stars": 4
+    },
+    {
       "target": "DocHeader",
       "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/pages/ReferenceSlice.jsx": [
+    {
+      "target": "DocHeader",
+      "uses": 1,
       "stars": 3
     },
     {
@@ -3490,24 +7238,78 @@
   ],
   "showcase/src/pages/References.jsx": [
     {
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ContentFilters",
+      "uses": 1,
+      "stars": 3
+    },
+    {
       "target": "Table",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "DocHeader",
+      "target": "DocSection",
       "uses": 1,
       "stars": 3
     }
   ],
-  "showcase/src/pages/SearchResults.jsx": [
+  "showcase/src/pages/Search.jsx": [
+    {
+      "target": "SegmentedToggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocsFrontmatter",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SearchPage",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/pages/SetPage.jsx": [
+    {
+      "target": "Link",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "DocHeader",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "CodeBlock",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocsFrontmatter",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/pages/StylesIndex.jsx": [
     {
       "target": "DocSection",
       "uses": 3,
       "stars": 4
     },
     {
-      "target": "SearchInput",
+      "target": "Link",
       "uses": 1,
       "stars": 3
     },
@@ -3515,10 +7317,27 @@
       "target": "Table",
       "uses": 1,
       "stars": 3
+    }
+  ],
+  "showcase/src/pages/Templates.jsx": [
+    {
+      "target": "DocSection",
+      "uses": 8,
+      "stars": 4
     },
     {
       "target": "DocHeader",
-      "uses": 1,
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "Link",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Table",
+      "uses": 2,
       "stars": 3
     }
   ],
@@ -3539,86 +7358,852 @@
       "stars": 3
     }
   ],
-  "showcase/src/sets/chess-apparatus.jsx": [
+  "showcase/src/previews/Accordion.jsx": [
     {
-      "target": "ChessAnalysisLayout",
+      "target": "AccordionPanel",
+      "uses": 3,
+      "stars": 5
+    }
+  ],
+  "showcase/src/previews/AccordionPanel.jsx": [
+    {
+      "target": "Accordion",
       "uses": 1,
       "stars": 3
     }
   ],
-  "showcase/src/sets/content-card-comparison.jsx": [
+  "showcase/src/previews/AlternativeControlsMock.jsx": [
     {
-      "target": "ContentCard",
-      "uses": 12,
-      "stars": 4
+      "target": "ChessControlsProvider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/AnimatedTitle.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/AsciiCursor.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/AssetGrid.jsx": [
+    {
+      "target": "AssetPlaceholder",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/BadgeSizes.jsx": [
+    {
+      "target": "Badge",
+      "uses": 3,
+      "stars": 5
+    }
+  ],
+  "showcase/src/previews/BadgeWithIcon.jsx": [
+    {
+      "target": "Badge",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/Behaviours.jsx": [
+    {
+      "target": "RankedList",
+      "uses": 1,
+      "stars": 3
     },
     {
-      "target": "ContentRow",
-      "uses": 11,
-      "stars": 4
+      "target": "GoalsTable",
+      "uses": 1,
+      "stars": 3
     },
     {
-      "target": "SizeOrDownload",
+      "target": "FunnelChart",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "JourneyExplorer",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ButtonGroup.jsx": [
+    {
+      "target": "Button",
+      "uses": 10,
+      "stars": 5
+    }
+  ],
+  "showcase/src/previews/ButtonPressed.jsx": [
+    {
+      "target": "Button",
       "uses": 4,
+      "stars": 5
+    }
+  ],
+  "showcase/src/previews/CanvasEditor.jsx": [
+    {
+      "target": "SelectionOverlay",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/Card.jsx": [
+    {
+      "target": "MenuMore",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RankedList",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/CatalogPage.jsx": [
+    {
+      "target": "Button",
+      "uses": 5,
       "stars": 4
     },
     {
-      "target": "Pill",
-      "uses": 4,
-      "stars": 4
+      "target": "SectionText",
+      "uses": 1,
+      "stars": 3
     },
     {
-      "target": "ListingCard",
-      "uses": 4,
-      "stars": 4
+      "target": "MenuRow",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ChannelStrip.jsx": [
+    {
+      "target": "Knob",
+      "uses": 2,
+      "stars": 3
     },
+    {
+      "target": "Slider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Toggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconButton",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ChartWithLegend.jsx": [
+    {
+      "target": "Sparkline",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ChessBoardFullscreen.jsx": [
+    {
+      "target": "ChessControlsProvider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ChessSidebar.jsx": [
+    {
+      "target": "ChessControlsProvider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/Chip.jsx": [
+    {
+      "target": "IconFrame",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/CodeBlock.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ColorPickerPopover.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ColorSwatch",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ColumnBrowser.jsx": [
+    {
+      "target": "ViewToggle",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/CommandOverlay.jsx": [
+    {
+      "target": "Button",
+      "uses": 4,
+      "stars": 5
+    }
+  ],
+  "showcase/src/previews/CompareGrid.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ContentCard.jsx": [
     {
       "target": "ActionButton",
-      "uses": 3,
+      "uses": 9,
       "stars": 4
     },
     {
-      "target": "GridCard",
-      "uses": 3,
-      "stars": 4
-    },
-    {
-      "target": "TypefaceLibraryItem",
-      "uses": 3,
-      "stars": 4
-    },
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ContentCollection.jsx": [
     {
       "target": "SegmentedToggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ContentItem",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ContentItem.jsx": [
+    {
+      "target": "SegmentedToggle",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ContentRow.jsx": [
+    {
+      "target": "ActionButton",
       "uses": 2,
       "stars": 3
     },
     {
-      "target": "MediaCard",
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ContextMenu.jsx": [
+    {
+      "target": "MenuRow",
+      "uses": 3,
+      "stars": 5
+    }
+  ],
+  "showcase/src/previews/CursorOverlay.jsx": [
+    {
+      "target": "CursorProvider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/CursorTrail.jsx": [
+    {
+      "target": "CursorProvider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/DashChartCard.jsx": [
+    {
+      "target": "DonutChart",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/DashFeaturedCard.jsx": [
+    {
+      "target": "LineChart",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/DashMetricCard.jsx": [
+    {
+      "target": "Sparkline",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/DashSlotCard.jsx": [
+    {
+      "target": "LineChart",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/DashboardGrid.jsx": [
+    {
+      "target": "GridCard",
+      "uses": 7,
+      "stars": 4
+    },
+    {
+      "target": "DashMetricCard",
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "DashChartCard",
       "uses": 2,
       "stars": 3
     },
     {
-      "target": "MediaRow",
+      "target": "Sparkline",
       "uses": 2,
       "stars": 3
     },
     {
-      "target": "WorkCard",
+      "target": "LineChart",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DonutChart",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/DetailsOverlay.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/DocPage.jsx": [
+    {
+      "target": "KindPreview",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/DocumentEditor.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/EditorShell.jsx": [
+    {
+      "target": "Rail",
       "uses": 2,
       "stars": 3
     },
     {
-      "target": "WorkListItem",
+      "target": "RailSection",
       "uses": 2,
       "stars": 3
     },
     {
-      "target": "PageHeader",
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ErrorBoundary.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ExhibitCard.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ExhibitPage.jsx": [
+    {
+      "target": "Badge",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/FeatureSplit.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/FeaturesCardSection.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/FieldPair.jsx": [
+    {
+      "target": "Input",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/FileQuickLook.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/FlipCard.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/FullBleedHero.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "OverlayGlassPanel",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/FullscreenOverlay.jsx": [
+    {
+      "target": "Button",
+      "uses": 3,
+      "stars": 5
+    }
+  ],
+  "showcase/src/previews/GamePicker.jsx": [
+    {
+      "target": "ChessControlsProvider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/HubDev.jsx": [
+    {
+      "target": "CompareGrid",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/HubHome.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/HubSettings.jsx": [
+    {
+      "target": "LabeledControlSection",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsRow",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/HubSettingsRail.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/Icon.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/IconPlate.jsx": [
+    {
+      "target": "IconLoader",
       "uses": 2,
       "stars": 3
     },
     {
-      "target": "PrintGridCard",
+      "target": "IconToggle",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/InTooltip.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/Input.jsx": [
+    {
+      "target": "ColorSwatch",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/InputMode.jsx": [
+    {
+      "target": "FieldPair",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/InspectorRail.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/InspectorSection.jsx": [
+    {
+      "target": "Section",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/Kanban.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "StatusChip",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/KanbanColumn.jsx": [
+    {
+      "target": "CaptureCard",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/Kbd.jsx": [
+    {
+      "target": "KbdKeys",
+      "uses": 3,
+      "stars": 5
+    }
+  ],
+  "showcase/src/previews/LabeledControl.jsx": [
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Slider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/LabeledJack.jsx": [
+    {
+      "target": "JackSocket",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/LayerStack.jsx": [
+    {
+      "target": "AddLayerButton",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/LoaderOverlay.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/MaterialSummary.jsx": [
+    {
+      "target": "ChessControlsProvider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/MediaPicker.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/MediaTile.jsx": [
+    {
+      "target": "FileIcon",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/MediaViewer.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/Menu.jsx": [
+    {
+      "target": "MenuTrigger",
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "Avatar",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuHead",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/MenuBar.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/MenuDropdownDivider.jsx": [
+    {
+      "target": "MenuDropdownItem",
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "MenuItem",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/MenuDropdownItem.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "MenuItem",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/MenuDropdownNest.jsx": [
+    {
+      "target": "MenuDropdownItem",
+      "uses": 7,
+      "stars": 4
+    },
+    {
+      "target": "MenuItem",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/MenuFloat.jsx": [
+    {
+      "target": "MenuFloatRows",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/MenuItem.jsx": [
+    {
+      "target": "MenuRow",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "IconLoader",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "MenuDivider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/MetricTiles.jsx": [
+    {
+      "target": "ChangeBadge",
+      "uses": 6,
+      "stars": 5
+    }
+  ],
+  "showcase/src/previews/ModalDialog.jsx": [
+    {
+      "target": "Button",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "LabeledControl",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ButtonGroup",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsGrid",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Slider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "TabsRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "LabeledControlSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ModalHeader.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ModalShell.jsx": [
+    {
+      "target": "Button",
+      "uses": 4,
+      "stars": 5
+    }
+  ],
+  "showcase/src/previews/Modulatable.jsx": [
+    {
+      "target": "Knob",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Slider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ModuleFrame.jsx": [
+    {
+      "target": "Knob",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "LabeledJack",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/NavDrawer.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/NavRail.jsx": [
+    {
+      "target": "Menu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuTrigger",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/NotationPanel.jsx": [
+    {
+      "target": "Badge",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/OptionRow.jsx": [
+    {
+      "target": "ToggleCheckbox",
       "uses": 2,
       "stars": 3
     },
@@ -3626,14 +8211,842 @@
       "target": "Tag",
       "uses": 1,
       "stars": 3
+    }
+  ],
+  "showcase/src/previews/OriginPicker.jsx": [
+    {
+      "target": "Input",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/OverlayGlassPanel.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/PanelShell.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ParamBindDot.jsx": [
+    {
+      "target": "Slider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ParamSheet.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
     },
     {
-      "target": "ContentCollection",
+      "target": "Knob",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/PasswordInput.jsx": [
+    {
+      "target": "LabeledControl",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/PiecePalette.jsx": [
+    {
+      "target": "ChessControlsProvider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/PlaybackControls.jsx": [
+    {
+      "target": "ChessControlsProvider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/PopoverPanel.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ProductDetailLayout.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/QuickLookFrame.jsx": [
+    {
+      "target": "ActionButton",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "FileIcon",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/RackCase.jsx": [
+    {
+      "target": "RackSlot",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "LabeledJack",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ModuleFrame",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "RackRow",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Knob",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "LED",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/RackRow.jsx": [
+    {
+      "target": "RackCase",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/RackSlot.jsx": [
+    {
+      "target": "ModuleFrame",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RackCase",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RackRow",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/Rail.jsx": [
+    {
+      "target": "Button",
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "TreeRow",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "LabeledControlSection",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "RailHeader",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "RailActions",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "RailRow",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "IconFrame",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SegmentedToggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Dropdown",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RailTabs",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RailHint",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RailFoot",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RailSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/RailFloat.jsx": [
+    {
+      "target": "LabeledControl",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ToggleSwitch",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Slider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/RailHeader.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/RailRow.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/RailSection.jsx": [
+    {
+      "target": "RailRow",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ReadingColumn.jsx": [
+    {
+      "target": "ReadingHighlight",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ReadingContents.jsx": [
+    {
+      "target": "RailFloat",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ReadingPanel.jsx": [
+    {
+      "target": "ReadingNotes",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ReadingSettings",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/RightRail.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SectionCards.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SectionCta.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SectionFooter.jsx": [
+    {
+      "target": "IconFrame",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Dropdown",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SectionHead.jsx": [
+    {
+      "target": "MenuMore",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SectionHeader.jsx": [
+    {
+      "target": "IconFrame",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Dropdown",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SectionHero.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SectionSplit.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SectionText.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Tag",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SettingsLinks.jsx": [
+    {
+      "target": "SettingsColophon",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SettingsPanel.jsx": [
+    {
+      "target": "SettingsRow",
+      "uses": 10,
+      "stars": 4
+    },
+    {
+      "target": "LabeledControlSection",
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "SettingsChoice",
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "SettingsSwitch",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Input",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "LabeledControl",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "SettingsMulti",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsFooter",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SettingsPoint.jsx": [
+    {
+      "target": "LabeledControl",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SettingsRamp.jsx": [
+    {
+      "target": "SettingsRampHead",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SettingsScaffold.jsx": [
+    {
+      "target": "ToggleSwitch",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "SettingsRow",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "LabeledControlSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SettingsSections.jsx": [
+    {
+      "target": "SettingsSwitch",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "SettingsChoice",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SetupPanel.jsx": [
+    {
+      "target": "ChessControlsProvider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ShortcutsOverlay.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SignalScope.jsx": [
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SiteHero.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SortableGrid.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "StatusChip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "FlipCard",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ProgressBar",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SpectrumControls.jsx": [
+    {
+      "target": "HueStrip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SBSquare",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "WheelTriangle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "AlphaStrip",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SplitToolButton.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/StatusBar.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Dropdown",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/StepList.jsx": [
+    {
+      "target": "Slider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/StudioCreate.jsx": [
+    {
+      "target": "StudioCreateAction",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SwatchControls.jsx": [
+    {
+      "target": "SwatchStack",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "EyedropPick",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/SwatchGrid.jsx": [
+    {
+      "target": "ColorSwatch",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/TabsDocument.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/TaskRow.jsx": [
+    {
+      "target": "InlineAddRow",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/TimeStrip.jsx": [
+    {
+      "target": "Button",
+      "uses": 3,
+      "stars": 5
+    }
+  ],
+  "showcase/src/previews/ToggleSwitch.jsx": [
+    {
+      "target": "LabeledControl",
+      "uses": 3,
+      "stars": 5
+    }
+  ],
+  "showcase/src/previews/ToolRail.jsx": [
+    {
+      "target": "ToolRailSlot",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "ButtonSplit",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/Tooltip.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/TopStats.jsx": [
+    {
+      "target": "ChangeBadge",
+      "uses": 6,
+      "stars": 4
+    },
+    {
+      "target": "DeltaBadge",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "ChartHead",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/TreeRow.jsx": [
+    {
+      "target": "IconToggle",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/VariationTree.jsx": [
+    {
+      "target": "ChessControlsProvider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/ViewToggle.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "IconFrame",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Dropdown",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ThemeToggle",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/WalkthroughPanel.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/WebsiteNavbar.jsx": [
+    {
+      "target": "WorkViewProvider",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/WorkspaceSwitcher.jsx": [
+    {
+      "target": "LabeledControl",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/apps/hub/App.jsx": [
+    {
+      "target": "SettingsSwitch",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Dropdown",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PageHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsChoice",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     },
     {
       "target": "PageShell",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/apps/media/App.jsx": [
+    {
+      "target": "PageHeader",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "MediaLibrary",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "PageShell",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ShortcutsOverlay",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MediaTileGallery",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/apps/note/App.jsx": [
+    {
+      "target": "Notes",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/apps/studio/App.jsx": [
+    {
+      "target": "CanvasStudio",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PageHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PageShell",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/useModal.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/sets/app-shell.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ShortcutsOverlay",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsScaffold",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "CatalogPage",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsShortcuts",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsLinks",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsColophon",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/sets/chess-apparatus.jsx": [
+    {
+      "target": "ChessAnalysisLayout",
       "uses": 1,
       "stars": 3
     }
@@ -3650,6 +9063,338 @@
       "stars": 3
     }
   ],
+  "showcase/src/sets/content-set-reference.jsx": [
+    {
+      "target": "ContentRow",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "ActionButton",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ContentCard",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/sets/controls/App.jsx": [
+    {
+      "target": "ButtonGroup",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PageHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PageShell",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/sets/controls/pages/AppControls.jsx": [
+    {
+      "target": "LabeledControl",
+      "uses": 9,
+      "stars": 4
+    },
+    {
+      "target": "Slider",
+      "uses": 6,
+      "stars": 4
+    },
+    {
+      "target": "Stepper",
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "ButtonGroup",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "Button",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Knob",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "ToggleSwitch",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Dropdown",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Input",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "InspectorSection",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "LabeledControlSection",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "SettingsRow",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ToggleCheckbox",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "XYPad",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsSwitch",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/sets/controls/pages/Compositions.jsx": [
+    {
+      "target": "LabeledControl",
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "Slider",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "LabeledJack",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "Knob",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "LabeledControlSection",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Toggle",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ToggleSwitch",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "LayerStack",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "TimelineDock",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "CurveEditor",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ButtonGroup",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Dropdown",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "FlipCard",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconButton",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "LED",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PanelLabel",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ModuleFrame",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ChannelStrip",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/sets/controls/pages/Menus.jsx": [
+    {
+      "target": "MenuRow",
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "IconLoader",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Dropdown",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "MultiSelect",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ContextMenu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuItem",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuDivider",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuFilter",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuDatePicker",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuMore",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsMulti",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/sets/controls/pages/Parametric.jsx": [
+    {
+      "target": "Knob",
+      "uses": 8,
+      "stars": 4
+    },
+    {
+      "target": "LabeledJack",
+      "uses": 5,
+      "stars": 4
+    },
+    {
+      "target": "Toggle",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "LED",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "JackSocket",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "Fader",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "IconButton",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "ModuleHeader",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "FlipToggle",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "PanelLabel",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ParamSheet",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RockerSwitch",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "EnvelopeGenerator",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "showcase/src/sets/design-editor.jsx": [
     {
       "target": "Button",
@@ -3657,7 +9402,12 @@
       "stars": 4
     },
     {
-      "target": "EmptyState",
+      "target": "XYPad",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "InspectorRail",
       "uses": 1,
       "stars": 3
     },
@@ -3682,44 +9432,56 @@
       "stars": 3
     }
   ],
-  "showcase/src/sets/foundry-specimen.jsx": [
+  "showcase/src/sets/kind-preview.jsx": [
     {
-      "target": "SpecimenSectionHeader",
-      "uses": 2,
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "FullscreenOverlay",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "KindPreview",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MediaPlayer",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PlaybackBar",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/sets/loaders.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "LoaderOverlay",
+      "uses": 1,
       "stars": 3
     },
     {
       "target": "Table",
       "uses": 1,
       "stars": 3
-    },
-    {
-      "target": "TypefaceHero",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "FontPreviewSection",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "VariableFontSection",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "GlyphMetricsGrid",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "FoundryCharacterSets",
-      "uses": 1,
-      "stars": 3
     }
   ],
   "showcase/src/sets/media-library.jsx": [
+    {
+      "target": "MediaLibrary",
+      "uses": 2,
+      "stars": 3
+    },
     {
       "target": "Button",
       "uses": 1,
@@ -3729,11 +9491,6 @@
       "target": "MediaPicker",
       "uses": 1,
       "stars": 3
-    },
-    {
-      "target": "MediaBrowser",
-      "uses": 1,
-      "stars": 3
     }
   ],
   "showcase/src/sets/metrics-dashboard.jsx": [
@@ -3741,6 +9498,79 @@
       "target": "MetricsDashboard",
       "uses": 1,
       "stars": 3
+    }
+  ],
+  "showcase/src/sets/overlays/App.jsx": [
+    {
+      "target": "PageHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ThemeToggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PageShell",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/sets/overlays/CommandModes.jsx": [
+    {
+      "target": "CommandOverlay",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/sets/overlays/Overlays.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "FullscreenOverlay",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ModalDialog",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsPanel",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "LabeledControlSection",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "QuickLookFrame",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/sets/overlays/SignIn.jsx": [
+    {
+      "target": "TabsRow",
+      "uses": 4,
+      "stars": 4
+    },
+    {
+      "target": "AccountForm",
+      "uses": 3,
+      "stars": 4
     }
   ],
   "showcase/src/sets/prints-store.jsx": [
@@ -3757,7 +9587,7 @@
   ],
   "showcase/src/sets/record-manager-cms.jsx": [
     {
-      "target": "Icon",
+      "target": "IconLoader",
       "uses": 2,
       "stars": 3
     },
@@ -3804,11 +9634,60 @@
       "stars": 3
     }
   ],
+  "showcase/src/sets/settings.jsx": [
+    {
+      "target": "SettingsSections",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "HubSettings",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "TabsRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsPanel",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SettingsFooter",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/sets/specimen.jsx": [
+    {
+      "target": "Table",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Notes",
+      "uses": 2,
+      "stars": 3
+    }
+  ],
   "showcase/src/sets/stack-blog.jsx": [
     {
-      "target": "ArticleCard",
-      "uses": 3,
-      "stars": 4
+      "target": "ContentCard",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ContentRow",
+      "uses": 1,
+      "stars": 3
     },
     {
       "target": "StackHero",
@@ -3836,101 +9715,19 @@
       "stars": 3
     }
   ],
-  "showcase/src/sets/styleguide.jsx": [
-    {
-      "target": "Section",
-      "uses": 9,
-      "stars": 4
-    },
-    {
-      "target": "ColorRamp",
-      "uses": 4,
-      "stars": 4
-    },
-    {
-      "target": "MoodTile",
-      "uses": 4,
-      "stars": 4
-    },
-    {
-      "target": "ColorAnatomy",
-      "uses": 3,
-      "stars": 4
-    },
-    {
-      "target": "TypeBlock",
-      "uses": 3,
-      "stars": 4
-    },
-    {
-      "target": "ColorInputRow",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "AssetGrid",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "ProsePreview",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "ColorSwatch",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "FeatureSplit",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "SpectrumGrid",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "TypeSample",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "AssetTable",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "LogoCard",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "LogoScaling",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "ComboLab",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
   "showcase/src/sets/work-portfolio.jsx": [
     {
+      "target": "ContentCard",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ContentRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
       "target": "GalleryCarousel",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "WorkCard",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "WorkListItem",
       "uses": 1,
       "stars": 3
     },
@@ -3945,14 +9742,116 @@
       "stars": 3
     }
   ],
-  "packages/component/src/organisms/NavRail.jsx": [
+  "showcase/src/specimen/SpecimenDisplay.jsx": [
     {
-      "target": "Button",
+      "target": "Chip",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/specimen/SpecimenFontCard.jsx": [
+    {
+      "target": "Chip",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/specimen/SpecimenHeader.jsx": [
+    {
+      "target": "Dropdown",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "SectionHeader",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "Logomark",
+      "target": "IconFrame",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/templates/blocks.jsx": [
+    {
+      "target": "Link",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "SectionText",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Table",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/templates/document.jsx": [
+    {
+      "target": "SectionText",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SectionHero",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Table",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/templates/gallery.jsx": [
+    {
+      "target": "IconPlate",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconToggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SegmentedToggle",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/templates/index-page.jsx": [
+    {
+      "target": "Link",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Table",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "DocSection",
       "uses": 1,
       "stars": 3
     }

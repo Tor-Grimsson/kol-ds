@@ -149,10 +149,10 @@ function CodeBlockHeader({ code: codeProp, children, language, dark = false }) {
   const [copied, setCopied] = useState(false)
   const copy = () => navigator.clipboard?.writeText(text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1400) }).catch(() => {})
   return (
-    <div data-wide className="kol-codeblock--header overflow-hidden rounded-[3px] border">
+    <div data-wide className="kol-codeblock--header overflow-hidden rounded-[var(--kol-radius-3)] border">
       <div className="kol-codeblock-head flex h-[36px] items-center justify-between border-b px-[14px]">
         <span className="kol-codeblock-language uppercase">{LANGUAGE_NAME[language] ?? language}</span>
-        <button type="button" onClick={copy} className="kol-reader-meta kol-codeblock-action rounded-[3px] px-[8px] py-[4px]">{copied ? 'Copied' : 'Copy'}</button>
+        <button type="button" onClick={copy} className="kol-reader-meta kol-codeblock-action rounded-[var(--kol-radius-3)] px-[8px] py-[4px]">{copied ? 'Copied' : 'Copy'}</button>
       </div>
       <div className="overflow-x-auto px-[16px] py-[14px]">
         <SyntaxHighlighter language={language} style={dark ? HEADER_DARK : HEADER_LIGHT} wrapLongLines>{text}</SyntaxHighlighter>

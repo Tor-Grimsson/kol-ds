@@ -4,7 +4,7 @@
 import figma from 'figma'
 // mode comes from ShellRailModeContext: open (RailSection + RailRow) · icons (a Button nav per route)
 const instance = figma.selectedInstance
-const mode = instance.getEnum('mode', { "open": "open", "icons": "icons" })
+const mode = instance.getEnum('icons', { "false": "open", "true": "icons" })
 export default {
   example: mode === 'icons'
     ? figma.code`<ShellRailModeContext.Provider value="icons"><ShellRail routes={routes} basePath="/" /></ShellRailModeContext.Provider>`

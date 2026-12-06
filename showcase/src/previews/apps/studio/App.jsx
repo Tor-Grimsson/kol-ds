@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { PageShell } from '@kolkrabbi/kol-shell'
 import { CanvasStudio, PageHeader } from '@kolkrabbi/kol-component'
 
-/* THE STUDIO CANVAS ALONE (apps-tier naming D2: `apps/<tool>` is the tool, `apps/studio-hub` adds the Shell and Hub
+/* THE STUDIO CANVAS ALONE (apps-tier naming D2: `apps/<tool>` is the tool, `apps/layouts` (`/app/studio`) adds the Shell and Hub
  * around it; plan-2026-10-23 § 3.1). kol-component's `CanvasStudio` — the dotted surface monitor's rack and mirror's
  * desk sit on — under the tool frame, with a few real tiles to move around and nothing else.
  *

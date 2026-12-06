@@ -1,0 +1,2064 @@
+{
+  "Accordion": [
+    {
+      "node": "1805:58428",
+      "source": "packages/component/src/molecules/Accordion.jsx",
+      "file": "Accordion.figma.js"
+    }
+  ],
+  "AccordionPanel": [
+    {
+      "node": "1805:58427",
+      "source": "packages/component/src/molecules/Accordion.jsx",
+      "file": "AccordionPanel.figma.js"
+    }
+  ],
+  "AccountFooter": [
+    {
+      "node": "569:19883",
+      "source": "packages/shell/src/WorkspaceStrips.jsx",
+      "file": "AccountFooter.figma.js"
+    }
+  ],
+  "AccountForm": [
+    {
+      "node": "99:1264",
+      "source": "packages/shell/src/AccountForm.jsx",
+      "file": "AccountForm.figma.js"
+    }
+  ],
+  "ActionButton": [
+    {
+      "node": "1265:5297",
+      "source": "packages/component/src/molecules/ActionButton.jsx",
+      "file": "ActionButton.figma.js"
+    }
+  ],
+  "AppFloatNav": [
+    {
+      "node": "99:1236",
+      "source": "packages/shell/src/AppFloatNav.jsx",
+      "file": "AppFloatNav.figma.js"
+    }
+  ],
+  "AppHub": [
+    {
+      "node": "64:674",
+      "source": "packages/shell/src/AppHub.jsx",
+      "file": "AppHub.figma.js"
+    }
+  ],
+  "AppHub/header-actions": [
+    {
+      "node": "1074:3441",
+      "source": "packages/component/src/organisms/MediaLibraryPages.jsx",
+      "file": "AppHubHeaderActions.figma.js"
+    }
+  ],
+  "AppShell": [
+    {
+      "node": "385:21254",
+      "source": "packages/shell/src/AppShell.jsx",
+      "file": "AppShell.figma.js"
+    }
+  ],
+  "AppStudio": [
+    {
+      "node": "385:22475",
+      "source": "packages/shell/src/AppStudio.jsx",
+      "file": "AppStudio.figma.js"
+    }
+  ],
+  "ArticleHeader": [
+    {
+      "node": "53:285",
+      "source": "packages/content/src/ArticleHeader.jsx",
+      "file": "ArticleHeader.figma.js"
+    }
+  ],
+  "AssetPlaceholder": [
+    {
+      "node": "1259:12516",
+      "source": "packages/component/src/utilities/AssetPlaceholder.jsx",
+      "file": "AssetPlaceholder.figma.js"
+    }
+  ],
+  "AssetRow": [
+    {
+      "node": "559:19068",
+      "source": "packages/dashboards/src/cards/AssetRow.jsx",
+      "file": "AssetRow.figma.js"
+    }
+  ],
+  "AuthorLine": [
+    {
+      "node": "435:11722",
+      "source": "packages/content/src/AuthorLine.jsx",
+      "file": "AuthorLine.figma.js"
+    }
+  ],
+  "Avatar": [
+    {
+      "node": "20:48",
+      "source": "packages/component/src/atoms/Avatar.jsx",
+      "file": "Avatar.figma.js"
+    }
+  ],
+  "Badge": [
+    {
+      "node": "20:105",
+      "source": "packages/component/src/atoms/Badge.jsx",
+      "file": "Badge.figma.js"
+    }
+  ],
+  "Breadcrumb": [
+    {
+      "node": "569:19867",
+      "source": "packages/shell/src/WorkspaceStrips.jsx",
+      "file": "Breadcrumb.figma.js"
+    }
+  ],
+  "BusinessCardBack": [
+    {
+      "node": "494:15444",
+      "source": "packages/styleguide/src/StationeryMocks.jsx",
+      "file": "BusinessCardBack.figma.js"
+    }
+  ],
+  "BusinessCardFront": [
+    {
+      "node": "494:15404",
+      "source": "packages/styleguide/src/StationeryMocks.jsx",
+      "file": "BusinessCardFront.figma.js"
+    }
+  ],
+  "Button": [
+    {
+      "node": "8:32",
+      "source": "packages/component/src/atoms/Button.jsx",
+      "file": "Button.figma.js"
+    },
+    {
+      "node": "1143:1260",
+      "source": "packages/component/src/atoms/Button.jsx",
+      "file": "ButtonFloat.figma.js"
+    }
+  ],
+  "ButtonGroup": [
+    {
+      "node": "21:174",
+      "source": "packages/component/src/molecules/ButtonGroup.jsx",
+      "file": "ButtonGroup.figma.js"
+    }
+  ],
+  "ButtonSplit": [
+    {
+      "node": "1632:8621",
+      "source": "packages/component/src/molecules/ButtonSplit.jsx",
+      "file": "ButtonSplit.figma.js"
+    }
+  ],
+  "CalendarDay": [
+    {
+      "node": "588:20574",
+      "source": "packages/component/src/organisms/CalendarDay.jsx",
+      "file": "CalendarDay.figma.js"
+    }
+  ],
+  "CalendarMonth": [
+    {
+      "node": "588:20418",
+      "source": "packages/component/src/organisms/CalendarMonth.jsx",
+      "file": "CalendarMonth.figma.js"
+    }
+  ],
+  "CalendarTimeline": [
+    {
+      "node": "588:20595",
+      "source": "packages/component/src/organisms/CalendarTimeline.jsx",
+      "file": "CalendarTimeline.figma.js"
+    }
+  ],
+  "CalendarWeek": [
+    {
+      "node": "588:20541",
+      "source": "packages/component/src/organisms/CalendarWeek.jsx",
+      "file": "CalendarWeek.figma.js"
+    }
+  ],
+  "CanvasHint": [
+    {
+      "node": "569:19847",
+      "source": "packages/shell/src/CanvasReadouts.jsx",
+      "file": "CanvasHint.figma.js"
+    }
+  ],
+  "CaptureCard": [
+    {
+      "node": "561:19087",
+      "source": "packages/dashboards/src/cards/CaptureCard.jsx",
+      "file": "CaptureCard.figma.js"
+    }
+  ],
+  "Card": [
+    {
+      "node": "563:19118",
+      "source": "packages/dashboards/src/cards/Card.jsx",
+      "file": "Card.figma.js"
+    }
+  ],
+  "CardTab": [
+    {
+      "node": "739:54393",
+      "source": "packages/dashboards/src/cards/Card.jsx",
+      "file": "CardTab.figma.js"
+    }
+  ],
+  "Chip": [
+    {
+      "node": "2167:11003",
+      "source": "packages/component/src/molecules/Chip.jsx",
+      "file": "Chip.figma.js"
+    }
+  ],
+  "ClearspaceDiagram": [
+    {
+      "node": "1290:8880",
+      "source": "packages/styleguide/src/ClearspaceDiagram.jsx",
+      "file": "ClearspaceDiagram.figma.js"
+    }
+  ],
+  "CloseButton": [
+    {
+      "node": "78:198",
+      "source": "packages/component/src/molecules/CloseButton.jsx",
+      "file": "CloseButton.figma.js"
+    }
+  ],
+  "CodeBlock": [
+    {
+      "node": "514:18900",
+      "source": "packages/component/src/molecules/CodeBlock.jsx",
+      "file": "CodeBlock.figma.js"
+    }
+  ],
+  "ColorAnatomy": [
+    {
+      "node": "25:28",
+      "source": "packages/styleguide/src/ColorAnatomy.jsx",
+      "file": "ColorAnatomy.figma.js"
+    }
+  ],
+  "ColorField": [
+    {
+      "node": "581:20122",
+      "source": "packages/component/src/molecules/ColorField.jsx",
+      "file": "ColorField.figma.js"
+    }
+  ],
+  "ColorInputRow": [
+    {
+      "node": "1384:12933",
+      "source": "packages/component/src/molecules/ColorInputRow.jsx",
+      "file": "ColorInputRow.figma.js"
+    }
+  ],
+  "ColorPickerPopover": [
+    {
+      "node": "730:40171",
+      "source": "packages/component/src/organisms/ColorPickerPopover.jsx",
+      "file": "ColorPickerPopover.figma.js"
+    }
+  ],
+  "ColorRamp": [
+    {
+      "node": "25:2",
+      "source": "packages/component/src/molecules/ColorRamp.jsx",
+      "file": "ColorRamp.figma.js"
+    }
+  ],
+  "ColorSwatch": [
+    {
+      "node": "22:59",
+      "source": "packages/component/src/molecules/ColorSwatch.jsx",
+      "file": "ColorSwatch.figma.js"
+    }
+  ],
+  "CommandOverlay": [
+    {
+      "node": "744:24387",
+      "source": "packages/component/src/organisms/CommandOverlay.jsx",
+      "file": "CommandOverlay.figma.js"
+    }
+  ],
+  "CommandOverlayRow": [
+    {
+      "node": "739:56136",
+      "source": "packages/component/src/organisms/CommandOverlay.jsx",
+      "file": "CommandOverlayRow.figma.js"
+    }
+  ],
+  "ContentCard": [
+    {
+      "node": "52:308",
+      "source": "packages/component/src/molecules/ContentCard.jsx",
+      "file": "ContentCard.figma.js"
+    }
+  ],
+  "ContentCollection": [
+    {
+      "node": "57:259",
+      "source": "packages/component/src/organisms/ContentCollection.jsx",
+      "file": "ContentCollection.figma.js"
+    }
+  ],
+  "ContentFilters": [
+    {
+      "node": "580:20236",
+      "source": "packages/component/src/organisms/ContentFilters.jsx",
+      "file": "ContentFilters.figma.js"
+    }
+  ],
+  "ContentMedia": [
+    {
+      "node": "1264:5161",
+      "source": "packages/component/src/molecules/ContentMedia.jsx",
+      "file": "ContentMedia.figma.js"
+    }
+  ],
+  "ContentRow": [
+    {
+      "node": "529:18982",
+      "source": "packages/component/src/molecules/ContentRow.jsx",
+      "file": "ContentRow.figma.js"
+    }
+  ],
+  "ContentText": [
+    {
+      "node": "1264:5245",
+      "source": "packages/component/src/molecules/ContentText.jsx",
+      "file": "ContentText.figma.js"
+    }
+  ],
+  "ContinueCard": [
+    {
+      "node": "561:19182",
+      "source": "packages/dashboards/src/cards/ContinueCard.jsx",
+      "file": "ContinueCard.figma.js"
+    }
+  ],
+  "CopyButton": [
+    {
+      "node": "1546:13314",
+      "source": "packages/component/src/molecules/CopyButton.jsx",
+      "file": "CopyButton.figma.js"
+    }
+  ],
+  "CoverTile": [
+    {
+      "node": "561:19154",
+      "source": "packages/dashboards/src/cards/CoverTile.jsx",
+      "file": "CoverTile.figma.js"
+    }
+  ],
+  "DashTooltip": [
+    {
+      "node": "1311:11723",
+      "source": "packages/dashboards/src/shared/DashTooltip.jsx",
+      "file": "DashTooltip.figma.js"
+    }
+  ],
+  "DataStatus": [
+    {
+      "node": "569:19876",
+      "source": "packages/shell/src/WorkspaceStrips.jsx",
+      "file": "DataStatus.figma.js"
+    }
+  ],
+  "DeckEditor": [
+    {
+      "node": "1079:27925",
+      "source": "packages/deck/src/DeckEditor.jsx",
+      "file": "DeckEditor.figma.js"
+    }
+  ],
+  "DeckEditor/layout-tile": [
+    {
+      "node": "1079:27892",
+      "source": "packages/deck/src/DeckEditor.jsx",
+      "file": "DeckEditorLayoutTile.figma.js"
+    }
+  ],
+  "DeckEditor/present": [
+    {
+      "node": "1079:27925",
+      "source": "packages/deck/src/DeckEditor.jsx",
+      "file": "DeckEditorPresent.figma.js"
+    }
+  ],
+  "DeckFile": [
+    {
+      "node": "1075:824",
+      "source": "packages/deck/src/DeckFile.jsx",
+      "file": "DeckFile.figma.js"
+    }
+  ],
+  "DeckSettings": [
+    {
+      "node": "1075:940",
+      "source": "packages/deck/src/DeckSettings.jsx",
+      "file": "DeckSettings.figma.js"
+    }
+  ],
+  "Delta": [
+    {
+      "node": "576:19981",
+      "source": "packages/component/src/atoms/Delta.jsx",
+      "file": "Delta.figma.js"
+    }
+  ],
+  "DeltaBadge": [
+    {
+      "node": "1455:16146",
+      "source": "packages/dashboards/src/cards/DeltaBadge.jsx",
+      "file": "DeltaBadge.figma.js"
+    }
+  ],
+  "Divider": [
+    {
+      "node": "20:10",
+      "source": "packages/component/src/atoms/Divider.jsx",
+      "file": "Divider.figma.js"
+    }
+  ],
+  "DividerLabel": [
+    {
+      "node": "2323:11482",
+      "source": "packages/component/src/molecules/DividerLabel.jsx",
+      "file": "DividerLabel.figma.js"
+    }
+  ],
+  "DocsToc": [
+    {
+      "node": "585:20442",
+      "source": "packages/component/src/molecules/DocsToc.jsx",
+      "file": "DocsToc.figma.js"
+    }
+  ],
+  "DocumentCapsule": [
+    {
+      "node": "570:19788",
+      "source": "packages/shell/src/DocumentCapsule.jsx",
+      "file": "DocumentCapsule.figma.js"
+    }
+  ],
+  "DocumentFiles": [
+    {
+      "node": "1746:15815",
+      "source": "packages/styleguide/src/DocumentLibrary.jsx",
+      "file": "DocumentFiles.figma.js"
+    }
+  ],
+  "DocumentHeader": [
+    {
+      "node": "247:2894",
+      "source": "packages/framework/src/DocumentHeader.jsx",
+      "file": "DocumentHeader.figma.js"
+    }
+  ],
+  "DocumentIndex": [
+    {
+      "node": "198:700",
+      "source": "packages/framework/src/DocumentIndex.jsx",
+      "file": "DocumentIndex.figma.js"
+    }
+  ],
+  "DocumentLibrary": [
+    {
+      "node": "262:320",
+      "source": "packages/styleguide/src/DocumentLibrary.jsx",
+      "file": "DocumentLibrary.figma.js"
+    }
+  ],
+  "DocumentMarkdown": [
+    {
+      "node": "1746:15816",
+      "source": "packages/styleguide/src/DocumentLibrary.jsx",
+      "file": "DocumentMarkdown.figma.js"
+    }
+  ],
+  "DocumentView": [
+    {
+      "node": "262:1308",
+      "source": "packages/styleguide/src/DocumentLibrary.jsx",
+      "file": "DocumentView.figma.js"
+    }
+  ],
+  "Dropdown": [
+    {
+      "node": "9:63",
+      "source": "packages/component/src/molecules/Dropdown.jsx",
+      "file": "Dropdown.figma.js"
+    }
+  ],
+  "EmailSignature": [
+    {
+      "node": "494:15471",
+      "source": "packages/styleguide/src/StationeryMocks.jsx",
+      "file": "EmailSignature.figma.js"
+    }
+  ],
+  "EmptyState": [
+    {
+      "node": "678:25038",
+      "source": "packages/component/src/molecules/EmptyState.jsx",
+      "file": "EmptyState.figma.js"
+    }
+  ],
+  "Envelope": [
+    {
+      "node": "494:15427",
+      "source": "packages/styleguide/src/StationeryMocks.jsx",
+      "file": "Envelope.figma.js"
+    }
+  ],
+  "ExhibitLinkCard": [
+    {
+      "node": "1807:9220",
+      "source": "packages/workshop/src/exhibit/ExhibitLinkCard.jsx",
+      "file": "ExhibitLinkCard.figma.js"
+    }
+  ],
+  "Favicon": [
+    {
+      "node": "739:53393",
+      "source": "apps/metric/src/demo7/Cards.jsx",
+      "file": "Favicon.figma.js"
+    }
+  ],
+  "FieldPair": [
+    {
+      "node": "1256:4770",
+      "source": "packages/component/src/molecules/FieldPair.jsx",
+      "file": "FieldPair.figma.js"
+    }
+  ],
+  "FileIcon": [
+    {
+      "node": "1234:22036",
+      "source": "packages/component/src/atoms/FileIcon.jsx",
+      "file": "FileIcon.figma.js"
+    }
+  ],
+  "FloatActionMenu": [
+    {
+      "node": "744:24483",
+      "source": "packages/shell/src/FloatActionMenu.jsx",
+      "file": "FloatActionMenu.figma.js"
+    }
+  ],
+  "FloatCard": [
+    {
+      "node": "561:19212",
+      "source": "packages/dashboards/src/cards/FloatCard.jsx",
+      "file": "FloatCard.figma.js"
+    }
+  ],
+  "FloatLayout": [
+    {
+      "node": "666:21294",
+      "source": "packages/shell/src/FloatLayout.jsx",
+      "file": "FloatLayout.figma.js"
+    }
+  ],
+  "FlyoutRow": [
+    {
+      "node": "583:20232",
+      "source": "packages/component/src/molecules/FlyoutRow.jsx",
+      "file": "FlyoutRow.figma.js"
+    }
+  ],
+  "FoldedHead": [
+    {
+      "node": "559:19048",
+      "source": "packages/dashboards/src/cards/FoldedHead.jsx",
+      "file": "FoldedHead.figma.js"
+    }
+  ],
+  "FooterStrip": [
+    {
+      "node": "569:19871",
+      "source": "packages/shell/src/WorkspaceStrips.jsx",
+      "file": "FooterStrip.figma.js"
+    }
+  ],
+  "GlobalActions": [
+    {
+      "node": "570:19825",
+      "source": "packages/shell/src/GlobalActions.jsx",
+      "file": "GlobalActions.figma.js"
+    }
+  ],
+  "Header": [
+    {
+      "node": "2055:15993",
+      "source": "packages/component/src/molecules/Header.jsx",
+      "file": "Header.figma.js"
+    }
+  ],
+  "HubHome": [
+    {
+      "node": "1505:6928",
+      "source": "packages/shell/src/HubHome.jsx",
+      "file": "HubHome.figma.js"
+    }
+  ],
+  "HubSettings": [
+    {
+      "node": "1510:27996",
+      "source": "packages/shell/src/HubSettings.jsx",
+      "file": "HubSettings.figma.js"
+    }
+  ],
+  "HubSettingsRail": [
+    {
+      "node": "395:20610",
+      "source": "packages/shell/src/HubSettingsRail.jsx",
+      "file": "HubSettingsRail.figma.js"
+    }
+  ],
+  "IconFrame": [
+    {
+      "node": "78:166",
+      "source": "packages/component/src/atoms/IconFrame.jsx",
+      "file": "IconFrame.figma.js"
+    }
+  ],
+  "IconLoader": [
+    {
+      "node": "1234:22012",
+      "source": "packages/icons/src/IconLoader.jsx",
+      "file": "IconLoader.figma.js"
+    }
+  ],
+  "IconPlate": [
+    {
+      "node": "78:177",
+      "source": "packages/component/src/atoms/IconPlate.jsx",
+      "file": "IconPlate.figma.js"
+    }
+  ],
+  "IconToggle": [
+    {
+      "node": "78:235",
+      "source": "packages/component/src/atoms/IconToggle.jsx",
+      "file": "IconToggle.figma.js"
+    }
+  ],
+  "Image": [
+    {
+      "node": "1349:3581",
+      "source": "packages/component/src/atoms/Image.jsx",
+      "file": "Image.figma.js"
+    }
+  ],
+  "IndexRow": [
+    {
+      "node": "583:20296",
+      "source": "packages/component/src/molecules/IndexRow.jsx",
+      "file": "IndexRow.figma.js"
+    }
+  ],
+  "InlineAddRow": [
+    {
+      "node": "1256:4816",
+      "source": "packages/component/src/molecules/InlineAddRow.jsx",
+      "file": "InlineAddRow.figma.js"
+    }
+  ],
+  "Input": [
+    {
+      "node": "9:20",
+      "source": "packages/component/src/atoms/Input.jsx",
+      "file": "Input.figma.js"
+    }
+  ],
+  "InspectorRail": [
+    {
+      "node": "1489:13263",
+      "source": "packages/component/src/molecules/InspectorRail.jsx",
+      "file": "InspectorRail.figma.js"
+    }
+  ],
+  "KanbanColumn": [
+    {
+      "node": "561:19119",
+      "source": "packages/dashboards/src/cards/KanbanColumn.jsx",
+      "file": "KanbanColumn.figma.js"
+    }
+  ],
+  "Kbd": [
+    {
+      "node": "78:250",
+      "source": "packages/component/src/atoms/Kbd.jsx",
+      "file": "Kbd.figma.js"
+    }
+  ],
+  "KeylineGuide": [
+    {
+      "node": "43:107",
+      "source": "packages/component/src/atoms/IconPlate.jsx",
+      "file": "KeylineGuide.figma.js"
+    }
+  ],
+  "LabeledControl": [
+    {
+      "node": "22:34",
+      "source": "packages/component/src/molecules/LabeledControl.jsx",
+      "file": "LabeledControl.figma.js"
+    }
+  ],
+  "LabeledControlSection": [
+    {
+      "node": "1417:14004",
+      "source": "packages/component/src/organisms/SettingsPanel.jsx",
+      "file": "LabeledControlSection.figma.js"
+    }
+  ],
+  "LayerRow": [
+    {
+      "node": "583:20270",
+      "source": "packages/component/src/molecules/LayerRow.jsx",
+      "file": "LayerRow.figma.js"
+    }
+  ],
+  "LayerStack": [
+    {
+      "node": "1381:11269",
+      "source": "packages/component/src/organisms/LayerStack.jsx",
+      "file": "LayerStack.figma.js"
+    }
+  ],
+  "LayerStackRow": [
+    {
+      "node": "824:68319",
+      "source": "packages/design-editor/src/editor/compose/LayerStackView.jsx",
+      "file": "LayerStackRow.figma.js"
+    }
+  ],
+  "Legend": [
+    {
+      "node": "559:18985",
+      "source": "packages/dashboards/src/charts/Legend.jsx",
+      "file": "Legend.figma.js"
+    }
+  ],
+  "Letterhead": [
+    {
+      "node": "496:15406",
+      "source": "packages/styleguide/src/StationeryMocks.jsx",
+      "file": "Letterhead.figma.js"
+    }
+  ],
+  "LetterheadCorrespondence": [
+    {
+      "node": "496:15437",
+      "source": "packages/styleguide/src/StationeryMocks.jsx",
+      "file": "LetterheadCorrespondence.figma.js"
+    }
+  ],
+  "LineChart": [
+    {
+      "node": "563:19316",
+      "source": "packages/dashboards/src/charts/LineChart.jsx",
+      "file": "LineChart.figma.js"
+    }
+  ],
+  "Link": [
+    {
+      "node": "2323:11505",
+      "source": "packages/component/src/atoms/Link.jsx",
+      "file": "Link.figma.js"
+    }
+  ],
+  "LinkAddRow": [
+    {
+      "node": "1256:4930",
+      "source": "packages/component/src/molecules/LinkAddRow.jsx",
+      "file": "LinkAddRow.figma.js"
+    }
+  ],
+  "LinkCard": [
+    {
+      "node": "559:19054",
+      "source": "packages/dashboards/src/cards/LinkCard.jsx",
+      "file": "LinkCard.figma.js"
+    }
+  ],
+  "LinkPreview": [
+    {
+      "node": "917:25001",
+      "source": "packages/framework/src/LinkPreview.jsx",
+      "file": "LinkPreview.figma.js"
+    }
+  ],
+  "List": [
+    {
+      "node": "91:248",
+      "source": "packages/theme/kol-typography.css",
+      "file": "List.figma.js"
+    }
+  ],
+  "LiveCard": [
+    {
+      "node": "561:19195",
+      "source": "packages/dashboards/src/cards/LiveCard.jsx",
+      "file": "LiveCard.figma.js"
+    }
+  ],
+  "LiveDot": [
+    {
+      "node": "576:19991",
+      "source": "packages/component/src/atoms/LiveDot.jsx",
+      "file": "LiveDot.figma.js"
+    }
+  ],
+  "MediaLibrary": [
+    {
+      "node": "1337:18468",
+      "source": "packages/component/src/organisms/MediaLibrary.jsx",
+      "file": "MediaLibrary.figma.js"
+    }
+  ],
+  "MediaLibrary/file-row": [
+    {
+      "node": "1074:3194",
+      "source": "packages/component/src/organisms/MediaLibraryPages.jsx",
+      "file": "MediaLibraryFileRow.figma.js"
+    }
+  ],
+  "MediaLibrary/filters": [
+    {
+      "node": "1074:3489",
+      "source": "packages/component/src/organisms/MediaLibraryPages.jsx",
+      "file": "MediaLibraryFilters.figma.js"
+    }
+  ],
+  "MediaLibrary/header": [
+    {
+      "node": "1076:27821",
+      "source": "packages/component/src/organisms/MediaLibraryPages.jsx",
+      "file": "MediaLibraryHeader.figma.js"
+    }
+  ],
+  "MediaLibrary/pathbar": [
+    {
+      "node": "1074:2975",
+      "source": "packages/component/src/organisms/MediaLibraryPages.jsx",
+      "file": "MediaLibraryPathbar.figma.js"
+    }
+  ],
+  "MediaLibrary/settings": [
+    {
+      "node": "1074:3496",
+      "source": "packages/component/src/organisms/MediaLibraryPages.jsx",
+      "file": "MediaLibrarySettings.figma.js"
+    }
+  ],
+  "MediaLibrary/sort": [
+    {
+      "node": "1074:3177",
+      "source": "packages/component/src/organisms/MediaLibraryPages.jsx",
+      "file": "MediaLibrarySort.figma.js"
+    }
+  ],
+  "MediaLibrary/stats": [
+    {
+      "node": "1076:27822",
+      "source": "packages/component/src/organisms/MediaLibraryPages.jsx",
+      "file": "MediaLibraryStats.figma.js"
+    }
+  ],
+  "MediaLibrary/tags": [
+    {
+      "node": "1074:3674",
+      "source": "packages/component/src/organisms/MediaLibraryPages.jsx",
+      "file": "MediaLibraryTags.figma.js"
+    }
+  ],
+  "MediaLibrary/toolbar": [
+    {
+      "node": "1076:27823",
+      "source": "packages/component/src/organisms/MediaLibraryPages.jsx",
+      "file": "MediaLibraryToolbar.figma.js"
+    }
+  ],
+  "MediaTile": [
+    {
+      "node": "1074:3221",
+      "source": "packages/component/src/molecules/MediaTile.jsx",
+      "file": "MediaTile.figma.js"
+    }
+  ],
+  "Menu": [
+    {
+      "node": "1311:11714",
+      "source": "packages/component/src/molecules/Menu.jsx",
+      "file": "Menu.figma.js"
+    }
+  ],
+  "MenuBar": [
+    {
+      "node": "1032:26160",
+      "source": "packages/shell/src/MenuBar.jsx",
+      "file": "MenuBar.figma.js"
+    }
+  ],
+  "MenuFloat": [
+    {
+      "node": "99:1398",
+      "source": "packages/component/src/molecules/MenuFloat.jsx",
+      "file": "MenuFloat.figma.js"
+    }
+  ],
+  "MenuFloatRows": [
+    {
+      "node": "2017:14268",
+      "source": "packages/component/src/molecules/MenuFloat.jsx",
+      "file": "MenuFloatRows.figma.js"
+    }
+  ],
+  "MenuList": [
+    {
+      "node": "1591:9345",
+      "source": "packages/component/src/molecules/MenuList.jsx",
+      "file": "MenuList.figma.js"
+    }
+  ],
+  "MenuRow": [
+    {
+      "node": "273:323",
+      "source": "packages/component/src/molecules/MenuItem.jsx",
+      "file": "MenuRow.figma.js"
+    }
+  ],
+  "MenuScroll": [
+    {
+      "node": "2323:12506",
+      "source": "packages/component/src/molecules/Menu.jsx",
+      "file": "MenuScroll.figma.js"
+    }
+  ],
+  "Modal": [
+    {
+      "node": "10:38",
+      "source": "packages/component/src/molecules/Modal.jsx",
+      "file": "Modal.figma.js"
+    }
+  ],
+  "ModalDialog": [
+    {
+      "node": "1043:26465",
+      "source": "packages/component/src/molecules/Modal.jsx",
+      "file": "ModalDialog.figma.js"
+    }
+  ],
+  "ModalHeader": [
+    {
+      "node": "1625:8555",
+      "source": "packages/component/src/molecules/ModalHeader.jsx",
+      "file": "ModalHeader.figma.js"
+    }
+  ],
+  "ModalShell": [
+    {
+      "node": "1332:11693",
+      "source": "packages/component/src/molecules/ModalShell.jsx",
+      "file": "ModalShell.figma.js"
+    }
+  ],
+  "NavDrawer": [
+    {
+      "node": "584:20372",
+      "source": "packages/component/src/organisms/NavDrawer.jsx",
+      "file": "NavDrawer.figma.js"
+    }
+  ],
+  "NavRail": [
+    {
+      "node": "277:527",
+      "source": "packages/component/src/organisms/NavRail.jsx",
+      "file": "NavRail.figma.js"
+    }
+  ],
+  "NavRailFloat": [
+    {
+      "node": "2085:16101",
+      "source": "packages/component/src/organisms/NavRailFloat.jsx",
+      "file": "NavRailFloat.figma.js"
+    }
+  ],
+  "NoteCard": [
+    {
+      "node": "559:19072",
+      "source": "packages/dashboards/src/cards/NoteCard.jsx",
+      "file": "NoteCard.figma.js"
+    }
+  ],
+  "Notes": [
+    {
+      "node": "1363:10461",
+      "source": "packages/notes/src/Notes.jsx",
+      "file": "Notes.figma.js"
+    }
+  ],
+  "NoticeBanner": [
+    {
+      "node": "583:20319",
+      "source": "packages/component/src/molecules/NoticeBanner.jsx",
+      "file": "NoticeBanner.figma.js"
+    }
+  ],
+  "OriginPicker": [
+    {
+      "node": "283:1047",
+      "source": "packages/component/src/atoms/OriginPicker.jsx",
+      "file": "OriginPicker.figma.js"
+    }
+  ],
+  "Overlay": [
+    {
+      "node": "1076:27819",
+      "source": "packages/component/src/molecules/FullscreenOverlay.jsx",
+      "file": "Overlay.figma.js"
+    }
+  ],
+  "PageHeader": [
+    {
+      "node": "1007:134240",
+      "source": "packages/component/src/molecules/PageHeader.jsx",
+      "file": "PageHeader.figma.js"
+    }
+  ],
+  "PageHeader/float": [
+    {
+      "node": "659:20701",
+      "source": "packages/component/src/molecules/SectionText.jsx",
+      "file": "PageHeaderFloat.figma.js"
+    }
+  ],
+  "PageHero": [
+    {
+      "node": "456:11766",
+      "source": "packages/framework/src/PageHero.jsx",
+      "file": "PageHero.figma.js"
+    }
+  ],
+  "PageSection": [
+    {
+      "node": "456:11774",
+      "source": "packages/framework/src/PageSection.jsx",
+      "file": "PageSection.figma.js"
+    }
+  ],
+  "PageShell": [
+    {
+      "node": "413:11647",
+      "source": "packages/shell/src/PageShell.jsx",
+      "file": "PageShell.figma.js"
+    }
+  ],
+  "PanelsMenu": [
+    {
+      "node": "581:20128",
+      "source": "packages/component/src/molecules/PanelsMenu.jsx",
+      "file": "PanelsMenu.figma.js"
+    }
+  ],
+  "PanelsRestore": [
+    {
+      "node": "570:19830",
+      "source": "packages/shell/src/TopControlsBar.jsx",
+      "file": "PanelsRestore.figma.js"
+    }
+  ],
+  "ParallaxShelf": [
+    {
+      "node": "472:15186",
+      "source": "packages/content/src/ParallaxShelf.jsx",
+      "file": "ParallaxShelf.figma.js"
+    }
+  ],
+  "PasswordInput": [
+    {
+      "node": "581:20096",
+      "source": "packages/component/src/molecules/PasswordInput.jsx",
+      "file": "PasswordInput.figma.js"
+    }
+  ],
+  "PeriodNav": [
+    {
+      "node": "569:19893",
+      "source": "packages/shell/src/WorkspaceStrips.jsx",
+      "file": "PeriodNav.figma.js"
+    }
+  ],
+  "Pill": [
+    {
+      "node": "20:39",
+      "source": "packages/component/src/atoms/Pill.jsx",
+      "file": "Pill.figma.js"
+    }
+  ],
+  "PopoverPanel": [
+    {
+      "node": "1218:116",
+      "source": "packages/component/src/utilities/Popover.jsx",
+      "file": "PopoverPanel.figma.js"
+    }
+  ],
+  "PortableTextRenderer": [
+    {
+      "node": "57:232",
+      "source": "packages/content/src/PortableTextRenderer.jsx",
+      "file": "PortableTextRenderer.figma.js"
+    }
+  ],
+  "PositionBlock": [
+    {
+      "node": "559:19081",
+      "source": "packages/dashboards/src/cards/PositionBlock.jsx",
+      "file": "PositionBlock.figma.js"
+    }
+  ],
+  "PostEditorial": [
+    {
+      "node": "493:15428",
+      "source": "packages/styleguide/src/SocialMocks.jsx",
+      "file": "PostEditorial.figma.js"
+    }
+  ],
+  "PostPhoto": [
+    {
+      "node": "493:15403",
+      "source": "packages/styleguide/src/SocialMocks.jsx",
+      "file": "PostPhoto.figma.js"
+    }
+  ],
+  "ProgressBar": [
+    {
+      "node": "79:200",
+      "source": "packages/component/src/atoms/ProgressBar.jsx",
+      "file": "ProgressBar.figma.js"
+    }
+  ],
+  "ProgressDock": [
+    {
+      "node": "571:20224",
+      "source": "packages/shell/src/ReaderBar.jsx",
+      "file": "ProgressDock.figma.js"
+    }
+  ],
+  "ProgressLine": [
+    {
+      "node": "1288:8692",
+      "source": "packages/dashboards/src/cards/_shared/ProgressLine.jsx",
+      "file": "ProgressLine.figma.js"
+    }
+  ],
+  "ProjectCard": [
+    {
+      "node": "561:19142",
+      "source": "packages/dashboards/src/cards/ProjectCard.jsx",
+      "file": "ProjectCard.figma.js"
+    }
+  ],
+  "ProportionBar": [
+    {
+      "node": "559:19008",
+      "source": "packages/dashboards/src/charts/ProportionBar.jsx",
+      "file": "ProportionBar.figma.js"
+    }
+  ],
+  "Prose": [
+    {
+      "node": "10:2",
+      "source": "packages/theme/kol-typography.css",
+      "file": "Prose.figma.js"
+    }
+  ],
+  "ProsePreview": [
+    {
+      "node": "1218:136",
+      "source": "packages/component/src/utilities/ProsePreview.jsx",
+      "file": "ProsePreview.figma.js"
+    }
+  ],
+  "QuantityInput": [
+    {
+      "node": "659:20591",
+      "source": "packages/component/src/molecules/QuantityInput.jsx",
+      "file": "QuantityInput.figma.js"
+    }
+  ],
+  "QuickLookFrame": [
+    {
+      "node": "584:20281",
+      "source": "packages/component/src/molecules/QuickLookFrame.jsx",
+      "file": "QuickLookFrame.figma.js"
+    }
+  ],
+  "Rail": [
+    {
+      "node": "54:301",
+      "source": "packages/component/src/organisms/Rail.jsx",
+      "file": "Rail.figma.js"
+    }
+  ],
+  "RailActions": [
+    {
+      "node": "1486:13749",
+      "source": "packages/component/src/organisms/RailKit.jsx",
+      "file": "RailActions.figma.js"
+    }
+  ],
+  "RailDisplayControls": [
+    {
+      "node": "570:19864",
+      "source": "packages/shell/src/RailDisplayControls.jsx",
+      "file": "RailDisplayControls.figma.js"
+    }
+  ],
+  "RailFloat": [
+    {
+      "node": "1877:9436",
+      "source": "packages/component/src/molecules/RailFloat.jsx",
+      "file": "RailFloat.figma.js"
+    }
+  ],
+  "RailFlyout": [
+    {
+      "node": "570:19966",
+      "source": "packages/shell/src/RailFlyout.jsx",
+      "file": "RailFlyout.figma.js"
+    }
+  ],
+  "RailFoot": [
+    {
+      "node": "1486:13750",
+      "source": "packages/component/src/organisms/RailKit.jsx",
+      "file": "RailFoot.figma.js"
+    }
+  ],
+  "RailHeader": [
+    {
+      "node": "1486:13691",
+      "source": "packages/component/src/organisms/RailKit.jsx",
+      "file": "RailHeader.figma.js"
+    }
+  ],
+  "RailHint": [
+    {
+      "node": "1486:13696",
+      "source": "packages/component/src/organisms/RailKit.jsx",
+      "file": "RailHint.figma.js"
+    }
+  ],
+  "RailNav": [
+    {
+      "node": "1486:13778",
+      "source": "packages/component/src/organisms/RailKit.jsx",
+      "file": "RailNav.figma.js"
+    }
+  ],
+  "RailRow": [
+    {
+      "node": "1258:4880",
+      "source": "packages/workshop/src/shell/RailRow.jsx",
+      "file": "RailRow.figma.js"
+    }
+  ],
+  "RailSection": [
+    {
+      "node": "1258:4988",
+      "source": "packages/workshop/src/shell/RailSection.jsx",
+      "file": "RailSection.figma.js"
+    }
+  ],
+  "RailTabs": [
+    {
+      "node": "1486:13698",
+      "source": "packages/component/src/organisms/RailKit.jsx",
+      "file": "RailTabs.figma.js"
+    }
+  ],
+  "RailTrigger": [
+    {
+      "node": "570:19923",
+      "source": "packages/shell/src/RailTrigger.jsx",
+      "file": "RailTrigger.figma.js"
+    }
+  ],
+  "RankedList": [
+    {
+      "node": "563:19254",
+      "source": "packages/dashboards/src/cards/RankedList.jsx",
+      "file": "RankedList.figma.js"
+    }
+  ],
+  "RankedListRow": [
+    {
+      "node": "745:24118",
+      "source": "packages/dashboards/src/cards/RankedList.jsx",
+      "file": "RankedListRow.figma.js"
+    }
+  ],
+  "ReaderBar": [
+    {
+      "node": "571:20208",
+      "source": "packages/shell/src/ReaderBar.jsx",
+      "file": "ReaderBar.figma.js"
+    }
+  ],
+  "ReadingActions": [
+    {
+      "node": "589:20420",
+      "source": "packages/component/src/molecules/ReadingActions.jsx",
+      "file": "ReadingActions.figma.js"
+    }
+  ],
+  "ReadingChapterNav": [
+    {
+      "node": "589:20433",
+      "source": "packages/component/src/molecules/ReadingChapterNav.jsx",
+      "file": "ReadingChapterNav.figma.js"
+    }
+  ],
+  "ReadingColumn": [
+    {
+      "node": "591:20545",
+      "source": "packages/component/src/organisms/ReadingColumn.jsx",
+      "file": "ReadingColumn.figma.js"
+    }
+  ],
+  "ReadingContents": [
+    {
+      "node": "1865:20365",
+      "source": "packages/component/src/organisms/ReadingContents.jsx",
+      "file": "ReadingContents.figma.js"
+    }
+  ],
+  "ReadingHighlight": [
+    {
+      "node": "589:20417",
+      "source": "packages/component/src/molecules/ReadingHighlight.jsx",
+      "file": "ReadingHighlight.figma.js"
+    }
+  ],
+  "ReadingNotes": [
+    {
+      "node": "590:20447",
+      "source": "packages/component/src/molecules/ReadingNotes.jsx",
+      "file": "ReadingNotes.figma.js"
+    }
+  ],
+  "ReadingOverview": [
+    {
+      "node": "591:20574",
+      "source": "packages/component/src/organisms/ReadingOverview.jsx",
+      "file": "ReadingOverview.figma.js"
+    }
+  ],
+  "ReadingPanel": [
+    {
+      "node": "590:20508",
+      "source": "packages/component/src/organisms/ReadingPanel.jsx",
+      "file": "ReadingPanel.figma.js"
+    }
+  ],
+  "ReadingSettings": [
+    {
+      "node": "590:20462",
+      "source": "packages/component/src/molecules/ReadingSettings.jsx",
+      "file": "ReadingSettings.figma.js"
+    }
+  ],
+  "ResizeHandle": [
+    {
+      "node": "731:22965",
+      "source": "packages/component/src/organisms/ColumnBrowser.jsx",
+      "file": "ResizeHandle.figma.js"
+    }
+  ],
+  "RightRail": [
+    {
+      "node": "370:10169",
+      "source": "packages/workshop/src/shell/RightRail.jsx",
+      "file": "RightRail.figma.js"
+    }
+  ],
+  "RowMenuButton": [
+    {
+      "node": "1632:8641",
+      "source": "packages/component/src/molecules/RowMenuButton.jsx",
+      "file": "RowMenuButton.figma.js"
+    }
+  ],
+  "SceneBreadcrumb": [
+    {
+      "node": "569:19842",
+      "source": "packages/shell/src/CanvasReadouts.jsx",
+      "file": "SceneBreadcrumb.figma.js"
+    }
+  ],
+  "SearchInput": [
+    {
+      "node": "659:20624",
+      "source": "packages/component/src/molecules/SearchInput.jsx",
+      "file": "SearchInput.figma.js"
+    }
+  ],
+  "Section": [
+    {
+      "node": "22:2",
+      "source": "packages/component/src/molecules/InspectorSection.jsx",
+      "file": "Section.figma.js"
+    }
+  ],
+  "SectionCardItem": [
+    {
+      "node": "471:14994",
+      "source": "packages/component/src/molecules/SectionCardItem.jsx",
+      "file": "SectionCardItem.figma.js"
+    }
+  ],
+  "SectionCards": [
+    {
+      "node": "472:15087",
+      "source": "packages/component/src/organisms/SectionCards.jsx",
+      "file": "SectionCards.figma.js"
+    }
+  ],
+  "SectionCta": [
+    {
+      "node": "471:15015",
+      "source": "packages/component/src/organisms/SectionCta.jsx",
+      "file": "SectionCta.figma.js"
+    }
+  ],
+  "SectionFaq": [
+    {
+      "node": "1808:46173",
+      "source": "packages/component/src/organisms/SectionFaq.jsx",
+      "file": "SectionFaq.figma.js"
+    }
+  ],
+  "SectionFooter": [
+    {
+      "node": "2169:1251",
+      "source": "packages/component/src/atoms/SectionFooter.jsx",
+      "file": "SectionFooter.figma.js"
+    }
+  ],
+  "SectionHead": [
+    {
+      "node": "559:19043",
+      "source": "packages/dashboards/src/cards/SectionHead.jsx",
+      "file": "SectionHead.figma.js"
+    }
+  ],
+  "SectionHeader": [
+    {
+      "node": "2169:1239",
+      "source": "packages/component/src/atoms/SectionHeader.jsx",
+      "file": "SectionHeader.figma.js"
+    }
+  ],
+  "SectionHero": [
+    {
+      "node": "472:15141",
+      "source": "packages/component/src/organisms/SectionHero.jsx",
+      "file": "SectionHero.figma.js"
+    }
+  ],
+  "SectionNewsletter": [
+    {
+      "node": "471:15049",
+      "source": "packages/component/src/organisms/SectionNewsletter.jsx",
+      "file": "SectionNewsletter.figma.js"
+    }
+  ],
+  "SectionSplit": [
+    {
+      "node": "472:15120",
+      "source": "packages/component/src/organisms/SectionSplit.jsx",
+      "file": "SectionSplit.figma.js"
+    }
+  ],
+  "SectionText": [
+    {
+      "node": "197:1153",
+      "source": "packages/component/src/molecules/SectionText.jsx",
+      "file": "SectionText.figma.js"
+    }
+  ],
+  "SelectionMeasure": [
+    {
+      "node": "706:52572",
+      "source": "packages/shell/src/CanvasReadouts.jsx",
+      "file": "SelectionMeasure.figma.js"
+    }
+  ],
+  "SettingsChoice": [
+    {
+      "node": "716:56475",
+      "source": "packages/component/src/organisms/SettingsPanel.jsx",
+      "file": "SettingsChoice.figma.js"
+    }
+  ],
+  "SettingsDisclosure": [
+    {
+      "node": "1035:26232",
+      "source": "packages/component/src/organisms/SettingsPanel.jsx",
+      "file": "SettingsDisclosure.figma.js"
+    }
+  ],
+  "SettingsFieldMap": [
+    {
+      "node": "1035:26225",
+      "source": "packages/component/src/molecules/SettingsControls.jsx",
+      "file": "SettingsFieldMap.figma.js"
+    }
+  ],
+  "SettingsGrid": [
+    {
+      "node": "1035:26080",
+      "source": "packages/component/src/molecules/SettingsControls.jsx",
+      "file": "SettingsGrid.figma.js"
+    }
+  ],
+  "SettingsGroup": [
+    {
+      "node": "1035:26021",
+      "source": "packages/component/src/organisms/SettingsPanel.jsx",
+      "file": "SettingsGroup.figma.js"
+    }
+  ],
+  "SettingsLights": [
+    {
+      "node": "1035:26199",
+      "source": "packages/component/src/molecules/SettingsControls.jsx",
+      "file": "SettingsLights.figma.js"
+    }
+  ],
+  "SettingsMulti": [
+    {
+      "node": "716:56469",
+      "source": "packages/component/src/organisms/SettingsPanel.jsx",
+      "file": "SettingsMulti.figma.js"
+    }
+  ],
+  "SettingsPanel": [
+    {
+      "node": "1383:11577",
+      "source": "packages/component/src/organisms/SettingsPanel.jsx",
+      "file": "SettingsPanel.figma.js"
+    }
+  ],
+  "SettingsPoint": [
+    {
+      "node": "1035:26170",
+      "source": "packages/component/src/molecules/SettingsControls.jsx",
+      "file": "SettingsPoint.figma.js"
+    }
+  ],
+  "SettingsRamp": [
+    {
+      "node": "1035:26184",
+      "source": "packages/component/src/molecules/SettingsControls.jsx",
+      "file": "SettingsRamp.figma.js"
+    }
+  ],
+  "SettingsRampHead": [
+    {
+      "node": "1035:26179",
+      "source": "packages/component/src/molecules/SettingsControls.jsx",
+      "file": "SettingsRampHead.figma.js"
+    }
+  ],
+  "SettingsRow": [
+    {
+      "node": "1693:8733",
+      "source": "packages/component/src/organisms/SettingsPanel.jsx",
+      "file": "SettingsRow.figma.js"
+    }
+  ],
+  "SettingsSections": [
+    {
+      "node": "27:5",
+      "source": "packages/component/src/organisms/SettingsSections.jsx",
+      "file": "SettingsSections.figma.js"
+    }
+  ],
+  "ShareButtons": [
+    {
+      "node": "54:302",
+      "source": "packages/content/src/ShareButtons.jsx",
+      "file": "ShareButtons.figma.js"
+    }
+  ],
+  "ShellHeader": [
+    {
+      "node": "1475:13767",
+      "source": "packages/framework/src/ShellHeader.jsx",
+      "file": "ShellHeader.figma.js"
+    }
+  ],
+  "ShellLayout": [
+    {
+      "node": "1470:6292",
+      "source": "packages/workshop/src/shell/ShellLayout.jsx",
+      "file": "ShellLayout.figma.js"
+    }
+  ],
+  "ShellNavColumn": [
+    {
+      "node": "370:10261",
+      "source": "packages/workshop/src/shell/ShellLayout.jsx",
+      "file": "ShellNavColumn.figma.js"
+    }
+  ],
+  "ShellRail": [
+    {
+      "node": "1269:5710",
+      "source": "packages/workshop/src/shell/ShellRail.jsx",
+      "file": "ShellRail.figma.js"
+    }
+  ],
+  "ShortcutsOverlay": [
+    {
+      "node": "718:26018",
+      "source": "packages/component/src/organisms/ShortcutsOverlay.jsx",
+      "file": "ShortcutsOverlay.figma.js"
+    }
+  ],
+  "SiteLayout": [
+    {
+      "node": "385:12042",
+      "source": "packages/framework/src/SiteLayout.jsx",
+      "file": "SiteLayout.figma.js"
+    },
+    {
+      "node": "917:24980",
+      "source": "packages/framework/src/SiteLayout.jsx",
+      "file": "SiteLayoutTocSlot.figma.js"
+    }
+  ],
+  "SizeChip": [
+    {
+      "node": "576:19998",
+      "source": "packages/component/src/atoms/SizeChip.jsx",
+      "file": "SizeChip.figma.js"
+    }
+  ],
+  "SlideInspector": [
+    {
+      "node": "1386:12377",
+      "source": "packages/deck/src/SlideInspector.jsx",
+      "file": "SlideInspector.figma.js"
+    }
+  ],
+  "SlideRenderer": [
+    {
+      "node": "1078:27943",
+      "source": "packages/deck/src/SlideRenderer.jsx",
+      "file": "SlideRenderer.figma.js"
+    }
+  ],
+  "SlideThumb": [
+    {
+      "node": "1079:27891",
+      "source": "packages/deck/src/SlideThumb.jsx",
+      "file": "SlideThumb.figma.js"
+    }
+  ],
+  "Slider": [
+    {
+      "node": "577:20000",
+      "source": "packages/component/src/molecules/Slider.jsx",
+      "file": "Slider.figma.js"
+    }
+  ],
+  "SortHeader": [
+    {
+      "node": "79:213",
+      "source": "packages/component/src/atoms/SortHeader.jsx",
+      "file": "SortHeader.figma.js"
+    }
+  ],
+  "SourceCard": [
+    {
+      "node": "561:19060",
+      "source": "packages/dashboards/src/cards/SourceCard.jsx",
+      "file": "SourceCard.figma.js"
+    }
+  ],
+  "SourcesReferences": [
+    {
+      "node": "1805:58451",
+      "source": "packages/content/src/SourcesReferences.jsx",
+      "file": "SourcesReferences.figma.js"
+    }
+  ],
+  "Sparkline": [
+    {
+      "node": "559:19016",
+      "source": "packages/dashboards/src/charts/Sparkline.jsx",
+      "file": "Sparkline.figma.js"
+    }
+  ],
+  "SpecList": [
+    {
+      "node": "584:20332",
+      "source": "packages/component/src/molecules/SpecList.jsx",
+      "file": "SpecList.figma.js"
+    }
+  ],
+  "StackHero": [
+    {
+      "node": "52:334",
+      "source": "packages/content/src/StackHero.jsx",
+      "file": "StackHero.figma.js"
+    }
+  ],
+  "StatTile": [
+    {
+      "node": "739:56655",
+      "source": "packages/dashboards/src/cards/StatTiles.jsx",
+      "file": "StatTile.figma.js"
+    }
+  ],
+  "StatTiles": [
+    {
+      "node": "563:19191",
+      "source": "packages/dashboards/src/cards/StatTiles.jsx",
+      "file": "StatTiles.figma.js"
+    }
+  ],
+  "StatusStrip": [
+    {
+      "node": "569:19860",
+      "source": "packages/shell/src/WorkspaceStrips.jsx",
+      "file": "StatusStrip.figma.js"
+    }
+  ],
+  "StickyNavCard": [
+    {
+      "node": "146:605",
+      "source": "packages/content/src/prose/StickyNavCard.jsx",
+      "file": "StickyNavCard.figma.js"
+    }
+  ],
+  "StoryPhoto": [
+    {
+      "node": "493:15443",
+      "source": "packages/styleguide/src/SocialMocks.jsx",
+      "file": "StoryPhoto.figma.js"
+    }
+  ],
+  "SummaryLine": [
+    {
+      "node": "583:20316",
+      "source": "packages/component/src/molecules/SummaryLine.jsx",
+      "file": "SummaryLine.figma.js"
+    }
+  ],
+  "Swatch": [
+    {
+      "node": "25:44",
+      "source": "packages/styleguide/src/Swatch.jsx",
+      "file": "Swatch.figma.js"
+    }
+  ],
+  "SwatchCaption": [
+    {
+      "node": "1655:8578",
+      "source": "packages/component/src/molecules/SwatchCaption.jsx",
+      "file": "SwatchCaption.figma.js"
+    }
+  ],
+  "SwatchGrid": [
+    {
+      "node": "2323:12370",
+      "source": "packages/component/src/molecules/SwatchGrid.jsx",
+      "file": "SwatchGrid.figma.js"
+    }
+  ],
+  "SwatchStack": [
+    {
+      "node": "699:26746",
+      "source": "packages/component/src/molecules/SwatchControls.jsx",
+      "file": "SwatchStack.figma.js"
+    }
+  ],
+  "Tab": [
+    {
+      "node": "2099:9392",
+      "source": "packages/component/src/molecules/TabsRow.jsx",
+      "file": "Tab.figma.js"
+    }
+  ],
+  "Table": [
+    {
+      "node": "23:60",
+      "source": "packages/component/src/organisms/Table.jsx",
+      "file": "Table.figma.js"
+    },
+    {
+      "node": "49:188",
+      "source": "packages/component/src/organisms/Table.jsx",
+      "file": "TableCell.figma.js"
+    },
+    {
+      "node": "49:277",
+      "source": "packages/component/src/organisms/Table.jsx",
+      "file": "TableRow.figma.js"
+    }
+  ],
+  "TabsRow": [
+    {
+      "node": "9:123",
+      "source": "packages/component/src/molecules/TabsRow.jsx",
+      "file": "TabsRow.figma.js"
+    },
+    {
+      "node": "1356:7698",
+      "source": "packages/component/src/molecules/TabsRow.jsx",
+      "file": "TabsRowStacked.figma.js"
+    }
+  ],
+  "Tag": [
+    {
+      "node": "9:140",
+      "source": "packages/component/src/atoms/Tag.jsx",
+      "file": "Tag.figma.js"
+    }
+  ],
+  "TakeoverMenu": [
+    {
+      "node": "433:11643",
+      "source": "packages/framework/src/website/TakeoverMenu.jsx",
+      "file": "TakeoverMenu.figma.js"
+    }
+  ],
+  "TaskCard": [
+    {
+      "node": "561:19045",
+      "source": "packages/dashboards/src/cards/TaskCard.jsx",
+      "file": "TaskCard.figma.js"
+    }
+  ],
+  "TaskRow": [
+    {
+      "node": "583:20315",
+      "source": "packages/component/src/molecules/TaskRow.jsx",
+      "file": "TaskRow.figma.js"
+    }
+  ],
+  "Textarea": [
+    {
+      "node": "21:42",
+      "source": "packages/component/src/atoms/Textarea.jsx",
+      "file": "Textarea.figma.js"
+    }
+  ],
+  "ThemeTile": [
+    {
+      "node": "581:20198",
+      "source": "packages/styleguide/src/ThemeTile.jsx",
+      "file": "ThemeTile.figma.js"
+    }
+  ],
+  "ThemeToggle": [
+    {
+      "node": "1349:3579",
+      "source": "packages/framework/src/ThemeToggle.jsx",
+      "file": "ThemeToggle.figma.js"
+    }
+  ],
+  "Timecode": [
+    {
+      "node": "569:19824",
+      "source": "packages/shell/src/Timecode.jsx",
+      "file": "Timecode.figma.js"
+    }
+  ],
+  "TimelineDock": [
+    {
+      "node": "705:21931",
+      "source": "packages/design-editor/src/editor/params/TimelineDock.jsx",
+      "file": "TimelineDock.figma.js"
+    }
+  ],
+  "Toast": [
+    {
+      "node": "2323:12883",
+      "source": "packages/component/src/molecules/Toast.jsx",
+      "file": "Toast.figma.js"
+    }
+  ],
+  "TocRow": [
+    {
+      "node": "583:20277",
+      "source": "packages/component/src/molecules/TocRow.jsx",
+      "file": "TocRow.figma.js"
+    }
+  ],
+  "ToggleCheckbox": [
+    {
+      "node": "20:20",
+      "source": "packages/component/src/atoms/ToggleCheckbox.jsx",
+      "file": "ToggleCheckbox.figma.js"
+    }
+  ],
+  "ToggleSwitch": [
+    {
+      "node": "9:88",
+      "source": "packages/component/src/atoms/ToggleSwitch.jsx",
+      "file": "ToggleSwitch.figma.js"
+    }
+  ],
+  "ToolPalette": [
+    {
+      "node": "1381:11025",
+      "source": "packages/component/src/organisms/ToolPalette.jsx",
+      "file": "ToolPalette.figma.js"
+    }
+  ],
+  "ToolRail": [
+    {
+      "node": "569:19820",
+      "source": "packages/shell/src/ToolRail.jsx",
+      "file": "ToolRail.figma.js"
+    }
+  ],
+  "ToolRailSlot": [
+    {
+      "node": "2323:11603",
+      "source": "packages/shell/src/ToolRail.jsx",
+      "file": "ToolRailSlot.figma.js"
+    }
+  ],
+  "Tooltip": [
+    {
+      "node": "1218:95",
+      "source": "packages/component/src/utilities/Popover.jsx",
+      "file": "Tooltip.figma.js"
+    }
+  ],
+  "TopControlsBar": [
+    {
+      "node": "571:20184",
+      "source": "packages/shell/src/TopControlsBar.jsx",
+      "file": "TopControlsBar.figma.js"
+    }
+  ],
+  "TransparentX": [
+    {
+      "node": "1289:382",
+      "source": "packages/component/src/utilities/TransparentX.jsx",
+      "file": "TransparentX.figma.js"
+    }
+  ],
+  "TreeRow": [
+    {
+      "node": "583:20231",
+      "source": "packages/component/src/molecules/TreeRow.jsx",
+      "file": "TreeRow.figma.js"
+    }
+  ],
+  "TypeBlock": [
+    {
+      "node": "25:102",
+      "source": "packages/styleguide/src/TypeBlock.jsx",
+      "file": "TypeBlock.figma.js"
+    }
+  ],
+  "TypeTester": [
+    {
+      "node": "1807:9219",
+      "source": "packages/component/src/molecules/TypeTester.jsx",
+      "file": "TypeTester.figma.js"
+    }
+  ],
+  "ValueField": [
+    {
+      "node": "576:20013",
+      "source": "packages/component/src/atoms/ValueField.jsx",
+      "file": "ValueField.figma.js"
+    }
+  ],
+  "ViewToggle": [
+    {
+      "node": "21:65",
+      "source": "packages/component/src/atoms/ViewToggle.jsx",
+      "file": "ViewToggle.figma.js"
+    }
+  ],
+  "WalkthroughPanel": [
+    {
+      "node": "867:24971",
+      "source": "packages/shell/src/WalkthroughPanel.jsx",
+      "file": "WalkthroughPanel.figma.js"
+    }
+  ],
+  "WebsiteFooter": [
+    {
+      "node": "433:11585",
+      "source": "packages/framework/src/website/Footer.jsx",
+      "file": "WebsiteFooter.figma.js"
+    }
+  ],
+  "WebsiteLayout": [
+    {
+      "node": "439:22687",
+      "source": "packages/framework/src/website/WebsiteLayout.jsx",
+      "file": "WebsiteLayout.figma.js"
+    }
+  ],
+  "WebsiteNavbar": [
+    {
+      "node": "433:11574",
+      "source": "packages/framework/src/website/Navbar.jsx",
+      "file": "WebsiteNavbar.figma.js"
+    }
+  ],
+  "WeeklyBars": [
+    {
+      "node": "559:19003",
+      "source": "packages/dashboards/src/charts/WeeklyBars.jsx",
+      "file": "WeeklyBars.figma.js"
+    }
+  ],
+  "WorkViewToggle": [
+    {
+      "node": "471:14979",
+      "source": "packages/content/src/WorkViewToggle.jsx",
+      "file": "WorkViewToggle.figma.js"
+    }
+  ],
+  "WorkspaceSwitcher": [
+    {
+      "node": "581:20146",
+      "source": "packages/component/src/molecules/WorkspaceSwitcher.jsx",
+      "file": "WorkspaceSwitcher.figma.js"
+    }
+  ],
+  "ZoomReadout": [
+    {
+      "node": "569:19834",
+      "source": "packages/shell/src/CanvasReadouts.jsx",
+      "file": "ZoomReadout.figma.js"
+    }
+  ]
+}

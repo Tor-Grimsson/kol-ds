@@ -1,7 +1,7 @@
 import { VectorLoader } from '@kolkrabbi/kol-component'
 
 /**
- * SiteHero — A site's landing: a full-screen image, a wash, the mark, the name. kol-website apps/brand's `Landing`, class
+ * SiteHero — A site's full-screen landing with mark and name. A site's landing: a full-screen image, a wash, the mark, the name. kol-website apps/brand's `Landing`, class
  * for class (ArticleRendererHomeHeroSelection, kol-website 2026-10-28 — three hand-built copies: brand's Landing, record's
  * Home, site-hub's Home; web's /stack hero wears the same wash). Every part is optional, so the next site needs no copy.
  *

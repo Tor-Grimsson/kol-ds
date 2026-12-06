@@ -3,7 +3,7 @@ import { seekToSeconds } from '../signal/transport.js'
 import { useTransport, useTransportNow } from './useTransport.js'
 
 /**
- * TimeStrip — the one clock drawn as a line you can grab (user 2026-10-15:
+ * TimeStrip — The clock drawn as a line to scrub. the one clock drawn as a line you can grab (user 2026-10-15:
  * *"loop section? or timeline preview with scrubber? like |-->----------|"* and
  * *"a timeline section like fxr labs has, it could be hidden by default but
  * shown on shortcut"*).

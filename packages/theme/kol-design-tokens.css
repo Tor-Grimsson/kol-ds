@@ -139,13 +139,16 @@
      a re-widening of any container, and every old name below still lands on 4. */
   --kol-radius-0: 0;
   --kol-radius-2: 2px;
+  --kol-radius-3: 3px; /* the reader's code block and its Copy button, as drawn (validate-chrome, 2026-12-06) */
   --kol-radius-4: 4px;
   --kol-radius-5: 5px; /* Figma's tooltip, measured 2026-11-28 (KolboxTooltipDelayAndSize); kolbox only */
   --kol-radius-6: 6px;
   --kol-radius-8: 8px;
   --kol-radius-12: 12px;
   --kol-radius-13: 13px; /* Figma's file card and toolbar corner, measured (plan-2026-11-23-editor-measured-against-figma W6, W7); kolbox only */
+  --kol-radius-14: 14px; /* the reader's quoted passage, as drawn (validate-chrome, 2026-12-06) */
   --kol-radius-16: 16px;
+  --kol-radius-20: 20px; /* the settings window, as drawn (validate-chrome, 2026-12-06) */
   --kol-radius-full: 9999px;
   /* ALIASES — the size names (on the retirement ledger 2026-11-18), each the px it was: none 0, xs 2, the rest 4
      (md/lg/xl/2xl collapsed to 4 by the 2026-08-09 ruling). New code writes the number. */

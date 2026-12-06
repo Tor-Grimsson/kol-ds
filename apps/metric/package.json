@@ -14,6 +14,7 @@
     "@kolkrabbi/kol-dashboards": "workspace:*",
     "@kolkrabbi/kol-framework": "workspace:*",
     "@kolkrabbi/kol-icons": "workspace:*",
+    "@kolkrabbi/kol-identity": "0.1.0",
     "@kolkrabbi/kol-search": "workspace:*",
     "@kolkrabbi/kol-shell": "workspace:*",
     "@kolkrabbi/kol-theme": "workspace:*",

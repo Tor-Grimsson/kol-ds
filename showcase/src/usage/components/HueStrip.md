@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
-- **Real-world usages found:** 12 across 12 files in 6 apps
-- **Weighted inbound:** 36★ across 12 edges — 12×3★
-- **Used in:** kol-client-ac, kol-client-acyr-website, kol-client-kolkrabbi, kol-labs-monorepo, kol-labs-single, kol-website
+- **Real-world usages found:** 2 across 2 files in 1 apps
+- **Weighted inbound:** 6★ across 2 edges — 2×3★
+- **Used in:** kol-fxr
 
 ## Who depends on this
 
@@ -12,18 +12,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-apps/kol-client-ac/src/editor/color/ColourPanel.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/editor/color/SpectrumControls.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/color/ColourPanel.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/color/SpectrumControls.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/src/editor/color/ColourPanel.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/src/editor/color/SpectrumControls.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/apps/generator/src/editor/color/ColourPanel.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/apps/generator/src/editor/color/SpectrumControls.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-single/src/components/color/ColorPicker.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-single/src/components/color/SpectrumControls.jsx` |
-| 3 | 1 | `kol-website/_tmp/brand-triage-elder/editor/color/ColourPanel.jsx` |
-| 3 | 1 | `kol-website/_tmp/brand-triage-elder/editor/color/SpectrumControls.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/shell/windows/WindowColor.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/ui/PopoverPaint.jsx` |
 
 ## Import
 
@@ -33,14 +23,14 @@ import { HueStrip } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-ac/src/editor/color/ColourPanel.jsx`:
+From `kol-fxr/src/editor/shell/windows/WindowColor.jsx`:
 
 ```jsx
-<HueStrip hue={hsv.h} onChange={onHue} />
+<HueStrip variant="kolbox" hue={hsv.h} onChange={(h) => set(hsvToHex({ ...hsv, h }))} />
 ```
 
-From `kol-apps/kol-client-acyr-website/apps/styleguide/src/editor/color/SpectrumControls.jsx`:
+From `kol-fxr/src/editor/ui/PopoverPaint.jsx`:
 
 ```jsx
-<HueStrip hue onChange />
+<HueStrip variant="kolbox" hue={hsv.hue} onChange={(h) => set({ ...hsv, hue: h })} />
 ```

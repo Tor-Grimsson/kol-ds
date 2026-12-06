@@ -4,7 +4,7 @@ export const stage = 'full'
 
 /* The page kit's opening band — label · title · lede on `SectionText` in the
  * `kol-prose-*` voices; `backTo` adds the sub-page's back link, `mark` a node
- * beside the text. `BrandHero` and `SubPageHero` alias it. */
+ * beside the text. `SubPageHero` aliases it. */
 export default function PageHeroPreview() {
   // .kol-page-hero is min-h-72dvh by design — collapse it for the preview.
   return (

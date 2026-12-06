@@ -3,7 +3,7 @@ title: Component taxonomy
 type: reference
 status: canonical
 created: 2026-07-15
-updated: 2026-11-08
+updated: 2026-12-06
 verified: 2026-07-04
 description: The tier axis and the function axis
 aliases:
@@ -39,11 +39,13 @@ A component has exactly one Tier **and** exactly one Function. `Slider` is a *mo
 
 ---
 
-## The ladder (user ruling 2026-11-03)
+## The ladder
+
+User ruling 2026-11-03.
 
 One ladder, one word per layer. Each layer is made of the ones below it.
 
-```
+```text
 Components
 ├─ Atoms       one element            Button, Input, Tag
 ├─ Molecules   a small unit           Slider, MenuRow, ButtonGroup
@@ -51,7 +53,7 @@ Components
 ├─ Modules     a page frame or        AppShell, AppStudio, AppHub, SiteLayout,
 │              a page arrangement     hero, footer, CTA band
 └─ Utilities   no face of its own     Tooltip, AsciiCursor
-Apps           a whole tool           studio-hub, metric
+Apps           a whole tool           layouts, metric
 ```
 
 - **Not the classic atomic ladder.** There is no templates/pages tier; Module is the one layer above organisms.

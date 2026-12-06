@@ -3,7 +3,7 @@ import ReadingChapterNav from '../molecules/ReadingChapterNav.jsx'
 /* taxonomy-ok: organism — the reader's whole text region: position line, head, prose, chapter nav */
 
 /**
- * ReadingColumn — The text itself, set for reading (float-everything W11 row 145, 2026-11-04 — style-float--kol-ds-ui W2.9
+ * ReadingColumn — A column of text set for reading. The text itself, set for reading (float-everything W11 row 145, 2026-11-04 — style-float--kol-ds-ui W2.9
  * `Reading column`). A column `width` wide (default 760): the position line in `kol-app-ruler` (where in the book ·
  * `125 / 297`), the eyebrow, the title in the reading face at 48 / 1.25, the standfirst in Inter 12 / 1.6 (fg-64),
  * then `children` — the prose, 24 between blocks: paragraphs in the reading face at `size` / `leading` on fg-88, `h2`

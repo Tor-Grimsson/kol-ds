@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 12 across 12 files in 9 apps
-- **Weighted inbound:** 36★ across 12 edges — 12×3★
-- **Used in:** kol-client, kol-client-ac, kol-client-acyr-website, kol-client-kolkrabbi, kol-editor, kol-labs-monorepo, kol-labs-single, kol-lightroom, kol-website
+- **Real-world usages found:** 1 across 1 files in 1 apps
+- **Weighted inbound:** 3★ across 1 edges — 1×3★
+- **Used in:** kol-website
 
 ## Who depends on this
 
@@ -12,18 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-apps/kol-client/src/components/framework/primitives/Accordion.jsx` |
-| 3 | 1 | `kol-apps/kol-client/src/pages/foundations/ColorTokens.jsx` |
-| 3 | 1 | `kol-apps/kol-client/src/pages/foundations/ColorUI.jsx` |
-| 3 | 1 | `kol-apps/kol-client/src/pages/foundations/TypographySections.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/components/primitives/Accordion.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/website/src/components/primitives/Accordion.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/src/components/primitives/Accordion.jsx` |
-| 3 | 1 | `kol-apps/kol-editor/_a-torg/_kol-packages-reference/kol-framework/src/primitives/Accordion.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/packages/component/src/primitives/Accordion.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-single/src/components/primitives/Accordion.jsx` |
-| 3 | 1 | `kol-apps/kol-lightroom/src/components/primitives/Accordion.jsx` |
-| 3 | 1 | `kol-website/_tmp/packages-elder-flush/component/src/primitives/Accordion.jsx` |
+| 3 | 1 | `kol-website/apps/web/src/components/sections/blocks/SectionFaq.jsx` |
 
 ## Import
 
@@ -33,45 +22,21 @@ import { Accordion } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client/src/pages/foundations/ColorTokens.jsx`:
+From `kol-website/apps/web/src/components/sections/blocks/SectionFaq.jsx`:
 
 ```jsx
-<Accordion>
-        <AccordionPanel title="Brand"     meta={`${BRAND.length} tokens`} defaultOpen>
-          <TokenTable rows={BRAND} />
-```
-
-From `kol-apps/kol-client-ac/src/components/primitives/Accordion.jsx`:
-
-```jsx
-<Accordion>
-```
-
-From `kol-apps/kol-client/src/pages/foundations/ColorUI.jsx`:
-
-```jsx
-<Accordion>
-        <AccordionPanel title="Neutrals" meta={`${NEUTRALS.length} tokens`} defaultOpen>
-          <div className="kol-prose mb-6">
-            <p>
-              Cool grey scale — slate-leaning to contrast warm burgundy. Surfaces
-              go dark-to-light in dark mode; ink runs the inverse. Border and divider
-              split the remaining structural duties.
-            </p>
-          </div>
-          <SwatchGrid items={NEUTRALS} />
-```
-
-From `kol-apps/kol-client/src/pages/foundations/TypographySections.jsx`:
-
-```jsx
-<Accordion>
-          {active.display && (
-            <AccordionPanel
-              title="Display"
-              meta={`${active.display.length} specimens`}
-              defaultOpen
-            >
-              {active.display.map((d) => (
-                <DisplaySpec key={d.token} family={active.label} fontFamily={active.family} spec={d} />
+<Accordion className="mt-0 mb-0">
+            {items.map((item, i) => (
+              <AccordionPanel
+                key={i}
+                title={item.q}
+                meta={item.meta}
+                {...(singleOpen
+                  ? { open: open === i, onToggle: (next) => setOpen(next ? i : null) }
+                  : { defaultOpen: defaultOpen === i })}
+              >
+                {item.a}
+              </AccordionPanel>
+            ))}
+          </Accordion>
 ```

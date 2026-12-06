@@ -5,12 +5,10 @@ import figma from 'figma'
 
 /* drawn as HomeFoundry uses it: align left, ratio 5/4, height 80. breakpoint is the viewport, not a prop */
 const instance = figma.selectedInstance
-const eyebrow = instance.getString('eyebrow')
-const headline = instance.getString('headline')
-const body = instance.getString('body')
+// the set carries no text property for eyebrow, headline, body (2026-12-06): the example names them
 
 export default {
-  example: figma.code`<SectionSplit align="left" ratio="5/4" height="80" eyebrow="${eyebrow}" headline="${headline}" headlineSize="heading-01" body="${body}" actions={actions} media={media} />`,
+  example: figma.code`<SectionSplit align="left" ratio="5/4" height="80" eyebrow={eyebrow} headline={headline} headlineSize="heading-01" body={body} actions={actions} media={media} />`,
   imports: ["import { SectionSplit } from \"@kolkrabbi/kol-component\""],
   id: 'SectionSplit',
 }

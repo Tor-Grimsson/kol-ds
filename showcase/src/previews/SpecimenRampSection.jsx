@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { SpecimenRampSection } from '@kolkrabbi/kol-styleguide'
+import { SpecimenRampSection } from '../specimen/index.js'
 import { INTER, interTracking } from '../demo-data/specimen.js'
 
 export const stage = 'full'

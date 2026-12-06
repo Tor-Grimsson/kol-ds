@@ -5,11 +5,10 @@ import figma from 'figma'
 
 /* drawn with kolkrabbi.io's HomeSignup settings: controlSize lg, submitVariant secondary. breakpoint is the viewport, not a prop */
 const instance = figma.selectedInstance
-const headline = instance.getString('headline')
-const body = instance.getString('body')
+// the set carries no text property for headline, body (2026-12-06): the example names them
 
 export default {
-  example: figma.code`<SectionNewsletter fullBleed background="none" controlSize="lg" submitVariant="secondary" headline="${headline}" body="${body}" placeholder="Your mail address" submitLabel="Subscribe" onSubmit={onSubmit} />`,
+  example: figma.code`<SectionNewsletter fullBleed background="none" controlSize="lg" submitVariant="secondary" headline={headline} body={body} placeholder="Your mail address" submitLabel="Subscribe" onSubmit={onSubmit} />`,
   imports: ["import { SectionNewsletter } from \"@kolkrabbi/kol-component\""],
   id: 'SectionNewsletter',
 }

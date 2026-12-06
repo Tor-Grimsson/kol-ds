@@ -1,4 +1,4 @@
-/** WeeklyBars — a rhythm as bars: one column a week, the count over it, the dates under it, the current week in the ink
+/** WeeklyBars — One bar per week with its count. a rhythm as bars: one column a week, the count over it, the dates under it, the current week in the ink
  * (float-everything W10 row 155, 2026-11-04; the exploration's "13 · 19 · 24 · 31 over 01–07 … 22–28").
  *
  * `weeks` are `[{ count, label, current? }]`; bars scale to the largest count within `height` (72). Counts in mono

@@ -1,5 +1,5 @@
 /**
- * Chip — A tile with a leading slot, a title and a meta line.
+ * Chip — A tile with a leading slot and title. A tile with a leading slot, a title and a meta line.
  *
  * The library master `Chip` (Molecules page, 2167:11003; type-ramp plan 6.3): a 192 × 64 tile on surface-tertiary,
  * the leading slot a 48 square on oq-04 (an `IconFrame` or "Aa" in the Specimen font chips), then the title in sans 14

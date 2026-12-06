@@ -4,7 +4,7 @@ import { MenuRow } from './MenuItem.jsx'
 import { PopoverPanel, usePopover } from '../utilities/Popover.jsx'
 
 /**
- * Combobox — A searchable value field: type to filter, pick a row. (MetricDashboardUpstream, kol-website 2026-10-31 —
+ * Combobox — A searchable field that filters a list. A searchable value field: type to filter, pick a row. (MetricDashboardUpstream, kol-website 2026-10-31 —
  * metric's filter-value picker, plausible.io's.) Built from the parts, never a fork of them: the field is `SearchInput`
  * (outline, sm) and the list is `Dropdown`'s own panel (`kol-dd-panel` · `kol-dd-div` · `kol-dd-list`, rows
  * `MenuRow` at Dropdown's sm row), matched to the field's width and hung 1px under it.

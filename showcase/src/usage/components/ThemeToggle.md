@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-framework`
 - **Category:** framework
-- **Real-world usages found:** 44 across 35 files in 14 apps
-- **Weighted inbound:** 106★ across 35 edges — 1×4★ · 34×3★
-- **Used in:** kol-client, kol-client-ac, kol-client-acyr-website, kol-client-canalix-contract, kol-client-kolkrabbi, kol-divs, kol-draw-3d, kol-editor, kol-editor-radar, kol-labs-monorepo, kol-labs-single, kol-lightroom, kol-modulator, kol-website
+- **Real-world usages found:** 12 across 12 files in 7 apps
+- **Weighted inbound:** 36★ across 12 edges — 12×3★
+- **Used in:** kol-atlas, kol-branding, kol-chess, kol-foundry, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -12,19 +12,18 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 3 | `kol-website/_tmp/workshop-museum-elder/data/workshop/tokens.js` |
-| 3 | 2 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/molecules/ComponentPreview.jsx` |
-| 3 | 2 | `kol-apps/kol-client-kolkrabbi/src/pages/Components.jsx` |
-| 3 | 2 | `kol-apps/kol-editor-radar/src-grab/components/styleguide/preview/molecules/ComponentPreview.jsx` |
-| 3 | 2 | `kol-apps/kol-modulator/src/components/styleguide/preview/molecules/ComponentPreview.jsx` |
-| 3 | 2 | `kol-website/_tmp/2026-08-08-workshop-system-elder/workshop-system/shell/WorkshopHeader.jsx` |
-| 3 | 2 | `kol-website/_tmp/workshop-museum-elder/components/workshop/molecules/ComponentPreview.jsx` |
-| 3 | 2 | `kol-website/apps/brand/src/pages/Components.jsx` |
-| 3 | 1 | `kol-apps/kol-client/src/components/framework/chrome/TopNav.jsx` |
-| 3 | 1 | `kol-apps/kol-client/src/pages/client-site/SiteNav.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/components/framework/SideNav.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/components/site/SiteLayout.jsx` |
-| … | | _23 more_ |
+| 3 | 1 | `kol-atlas/apps/workspace/src/components/Header.jsx` |
+| 3 | 1 | `kol-atlas/apps/workspace/src/components/Shell.jsx` |
+| 3 | 1 | `kol-branding/apps/stationery/src/App.jsx` |
+| 3 | 1 | `kol-branding/apps/studio/src/components/layout/app-shell.jsx` |
+| 3 | 1 | `kol-branding/apps/workspace/src/components/Header.jsx` |
+| 3 | 1 | `kol-branding/apps/workspace/src/components/Shell.jsx` |
+| 3 | 1 | `kol-chess/src/SettingsPage.jsx` |
+| 3 | 1 | `kol-foundry/tools/kol-kerner/src/pages/Settings.jsx` |
+| 3 | 1 | `kol-mirror/src/components/mirror/StudioRail.jsx` |
+| 3 | 1 | `kol-monitor/src/pages/StagePage.jsx` |
+| 3 | 1 | `kol-website/apps/record/src/brand/pages/IconsGallery.jsx` |
+| 3 | 1 | `kol-website/apps/web/src/components/layout/website/TakeoverMenu.jsx` |
 
 ## Import
 
@@ -34,32 +33,32 @@ import { ThemeToggle } from '@kolkrabbi/kol-framework'
 
 ## Real usage
 
-From `kol-website/_tmp/2026-08-09-brand-sidenav-fork-elder/SideNav.jsx`:
+From `kol-atlas/apps/workspace/src/components/Header.jsx`:
 
 ```jsx
-<ThemeToggle variant={collapsed ? 'icon' : 'hop-bare'} size="md" />
+<ThemeToggle label={false} className="mt-1 shrink-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100 max-md:hidden" />
 ```
 
-From `kol-apps/kol-client-ac/src/components/framework/SideNav.jsx`:
+From `kol-branding/apps/stationery/src/App.jsx`:
 
 ```jsx
-<ThemeToggle variant="hop-bare" />
+<ThemeToggle fill="none" label={false} size="sm" />
 ```
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/atoms/ThemeToggle.jsx`:
+From `kol-chess/src/SettingsPage.jsx`:
 
 ```jsx
-<ThemeToggle variant="default" />
+<ThemeToggle variant="button" fill="subtle" size="sm" label={false} />
 ```
 
-From `kol-apps/kol-divs/src/components/navigation/SideNav.jsx`:
+From `kol-website/apps/record/src/brand/pages/IconsGallery.jsx`:
 
 ```jsx
-<ThemeToggle variant="hop" />
+<ThemeToggle variant="button" tone="sunken" size="sm" label={false} fill="subtle" />
 ```
 
-From `kol-apps/kol-editor/src/components/organisms/TopNav.jsx`:
+From `kol-mirror/src/components/mirror/StudioRail.jsx`:
 
 ```jsx
-<ThemeToggle variant="icon" />
+<ThemeToggle label={false} />
 ```

@@ -3,8 +3,8 @@ title: Type references
 type: reference
 status: draft
 created: 2026-11-14
-updated: 2026-11-14
-description: How Material, Atlassian, Tailwind and Carbon build their type scales, next to KOL's ramp
+updated: 2026-12-06
+description: How other systems scale type
 aliases:
   - type-references
 covers:
@@ -18,6 +18,7 @@ sources:
   - https://carbondesignsystem.com/elements/typography/type-sets/
 tags:
   - domain/tokens
+  - domain/typography
 related:
   - "[[15-type-ramp|type ramp]]"
 ---
@@ -45,7 +46,9 @@ before any value becomes a token.
 - **Fixed scale, breakpoint switching:** Tailwind and Carbon's productive set do not scale fluidly; a style picks a
   different size per breakpoint.
 
-## What KOL takes
+## KOL takes
+
+What KOL takes.
 
 - The ramp holds size, line height and tracking only; weight stays in the style. Material bakes weight into the style
   too, so this matches.

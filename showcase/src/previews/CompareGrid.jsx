@@ -1,5 +1,6 @@
 import { CompareGrid } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
+import { IconIdentity } from '@kolkrabbi/kol-identity'
 
 /* old vs new on four glyphs — two changed, one the same, one new in B only */
 export const stage = 'full'
@@ -8,7 +9,7 @@ const ITEMS = [
   { id: 'a', label: 'chevron-down', a: icon('chevron-down'), b: icon('chevron-down'), state: 'same' },
   { id: 'b', label: 'arrow-right', a: icon('arrow-left'), b: icon('arrow-right'), state: 'changed' },
   { id: 'c', label: 'grid', a: icon('rows'), b: icon('grid'), state: 'changed' },
-  { id: 'd', label: 'monitor', a: null, b: icon('monitor'), state: 'missing' },
+  { id: 'd', label: 'monitor', a: null, b: ({ size }) => <IconIdentity name="monitor" size={size} />, state: 'missing' },
 ]
 
 export default function CompareGridPreview() {

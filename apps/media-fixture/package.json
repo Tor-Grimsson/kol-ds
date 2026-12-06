@@ -23,9 +23,11 @@
   },
   "dependencies": {
     "@kolkrabbi/kol-component": "workspace:*",
-    "@kolkrabbi/kol-deck": "workspace:*",
+    "@kolkrabbi/kol-deck": "0.4.3",
     "@kolkrabbi/kol-framework": "workspace:*",
     "@kolkrabbi/kol-icons": "workspace:*",
-    "@kolkrabbi/kol-media-client": "workspace:*"
+    "@kolkrabbi/kol-media-client": "workspace:*",
+    "@kolkrabbi/kol-shell": "workspace:*",
+    "@kolkrabbi/kol-theme": "workspace:*"
   }
 }

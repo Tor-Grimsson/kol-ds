@@ -77,7 +77,6 @@ the design system, documented. Source root: `docs/documentation`
 | Icon loader | `/documentation/02-loader` | `docs/documentation/02-icons/02-loader.md` | `vault` |
 | Custom icons | `/documentation/03-custom` | `docs/documentation/02-icons/03-custom.md` | `vault` |
 | Authoring an icon | `/documentation/04-authoring` | `docs/documentation/02-icons/04-authoring.md` | `vault` |
-| App icons | `/documentation/05-app-icons` | `docs/documentation/02-icons/05-app-icons.md` | `vault` |
 | Icon survey | `/documentation/06-survey` | `docs/documentation/02-icons/06-survey.md` | `vault` |
 | Icons | `/documentation/02-icons-INDEX` | `docs/documentation/02-icons/INDEX.md` | `vault` |
 
@@ -103,12 +102,10 @@ the design system, documented. Source root: `docs/documentation`
 | Reference shells | `/documentation/02-shells` | `docs/documentation/04-compositions/02-shells.md` | `vault` |
 | Composition gallery | `/documentation/03-slug-composition-gallery` | `docs/documentation/04-compositions/03-slug-composition-gallery.md` | `vault` |
 | Workshop system | `/documentation/04-workshop-system` | `docs/documentation/04-compositions/04-workshop-system.md` | `vault` |
-| Foundry system | `/documentation/05-foundry-system` | `docs/documentation/04-compositions/05-foundry-system.md` | `vault` |
 | Store system | `/documentation/06-store-system` | `docs/documentation/04-compositions/06-store-system.md` | `vault` |
 | Content system | `/documentation/07-content-system` | `docs/documentation/04-compositions/07-content-system.md` | `vault` |
 | Chess system | `/documentation/08-chess-system` | `docs/documentation/04-compositions/08-chess-system.md` | `vault` |
 | Dashboards system | `/documentation/09-dashboards-system` | `docs/documentation/04-compositions/09-dashboards-system.md` | `vault` |
-| Style-guide system | `/documentation/10-styleguide-system` | `docs/documentation/04-compositions/10-styleguide-system.md` | `vault` |
 | Shell system | `/documentation/11-shell-system` | `docs/documentation/04-compositions/11-shell-system.md` | `vault` |
 | Section system | `/documentation/12-section-system` | `docs/documentation/04-compositions/12-section-system.md` | `vault` |
 | Hardware system | `/documentation/13-controls-system` | `docs/documentation/04-compositions/13-controls-system.md` | `vault` |
@@ -118,21 +115,9 @@ the design system, documented. Source root: `docs/documentation`
 | Settings | `/documentation/17-settings` | `docs/documentation/04-compositions/17-settings.md` | `vault` |
 | Site frame | `/documentation/18-site-frame` | `docs/documentation/04-compositions/18-site-frame.md` | `vault` |
 | Rails | `/documentation/19-rails` | `docs/documentation/04-compositions/19-rails.md` | `vault` |
-| Document page | `/documentation/20-document` | `docs/documentation/04-compositions/20-document.md` | `vault` |
-| Print | `/documentation/21-print` | `docs/documentation/04-compositions/21-print.md` | `vault` |
-| Resume | `/documentation/22-resume` | `docs/documentation/04-compositions/22-resume.md` | `vault` |
 | Website frame | `/documentation/23-website-frame` | `docs/documentation/04-compositions/23-website-frame.md` | `vault` |
 | Kolbox system | `/documentation/26-kolbox-system` | `docs/documentation/04-compositions/26-kolbox-system.md` | `vault` |
 | Compositions | `/documentation/04-compositions-INDEX` | `docs/documentation/04-compositions/INDEX.md` | `vault` |
-
-### Brand · `05-brand`
-
-| Page | Path | Source | Render |
-|---|---|---|---|
-| Brand manifest | `/documentation/01-manifest` | `docs/documentation/05-brand/01-manifest.md` | `vault` |
-| Brand packages | `/documentation/02-packages` | `docs/documentation/05-brand/02-packages.md` | `vault` |
-| Feeding a brand | `/documentation/03-feeding` | `docs/documentation/05-brand/03-feeding.md` | `vault` |
-| Brand kit | `/documentation/05-brand-INDEX` | `docs/documentation/05-brand/INDEX.md` | `vault` |
 
 ### Research · `06-research`
 
@@ -158,7 +143,7 @@ the design system, documented. Source root: `docs/documentation`
 
 derived from the package barrels — chapters are tiers. Source root: `packages/*/src/**/index.js`
 
-### Atoms · 40
+### Atoms · 41
 
 | Page | Path | Source | Render |
 |---|---|---|---|
@@ -167,6 +152,7 @@ derived from the package barrels — chapters are tiers. Source root: `packages/
 | Badge | `/components/badge` | `showcase/src/docs/components/Badge.mdx` | `mdx` |
 | BezierPathEditor | `/components/bezier-path-editor` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | Button | `/components/button` | `showcase/src/docs/components/Button.mdx` | `mdx` |
+| ButtonGrip | `/components/button-grip` | `showcase/src/docs/components/ButtonGrip.mdx` | `mdx` |
 | Delta | `/components/delta` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | Divider | `/components/divider` | `showcase/src/docs/components/Divider.mdx` | `mdx` |
 | Figure | `/components/figure` | `showcase/src/docs/components/Figure.mdx` | `mdx` |
@@ -203,7 +189,7 @@ derived from the package barrels — chapters are tiers. Source root: `packages/
 | ViewToggle | `/components/view-toggle` | `showcase/src/docs/components/ViewToggle.mdx` | `mdx` |
 | XYPad | `/components/xypad` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 
-### Molecules · 153
+### Molecules · 160
 
 | Page | Path | Source | Render |
 |---|---|---|---|
@@ -217,6 +203,7 @@ derived from the package barrels — chapters are tiers. Source root: `packages/
 | AudioSheet | `/components/audio-sheet` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | AudioTile | `/components/audio-tile` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | BentoCard | `/components/bento-card` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
+| Breadcrumb | `/components/breadcrumb` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | ButtonGroup | `/components/button-group` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | ButtonSplit | `/components/button-split` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | CardFeatureItem | `/components/card-feature-item` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
@@ -255,6 +242,7 @@ derived from the package barrels — chapters are tiers. Source root: `packages/
 | ImageBlock | `/components/image-block` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | IndexRow | `/components/index-row` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | InlineAddRow | `/components/inline-add-row` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
+| InputMode | `/components/input-mode` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | InspectorRail | `/components/inspector-rail` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | InspectorSection | `/components/inspector-section` | `showcase/src/docs/components/InspectorSection.mdx` | `mdx` |
 | KindPreview | `/components/kind-preview` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
@@ -275,7 +263,10 @@ derived from the package barrels — chapters are tiers. Source root: `packages/
 | MenuFloat | `/components/menu-float` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | MenuFloatRows | `/components/menu-float-rows` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | MenuFlyout | `/components/menu-flyout` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
+| MenuFolio | `/components/menu-folio` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
+| MenuHead | `/components/menu-head` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | MenuItem | `/components/menu-item` | `showcase/src/docs/components/MenuItem.mdx` | `mdx` |
+| MenuKolbox | `/components/menu-kolbox` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | MenuLabel | `/components/menu-label` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | MenuList | `/components/menu-list` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | MenuMore | `/components/menu-more` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
@@ -332,6 +323,7 @@ derived from the package barrels — chapters are tiers. Source root: `packages/
 | SettingsToggle | `/components/settings-toggle` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | ShapeDropdown | `/components/shape-dropdown` | `showcase/src/docs/components/ShapeDropdown.mdx` | `mdx` |
 | Slider | `/components/slider` | `showcase/src/docs/components/Slider.mdx` | `mdx` |
+| SliderStops | `/components/slider-stops` | `showcase/src/docs/components/SliderStops.mdx` | `mdx` |
 | SortControls | `/components/sort-controls` | `showcase/src/docs/components/SortControls.mdx` | `mdx` |
 | SpecList | `/components/spec-list` | `showcase/src/docs/components/SpecList.mdx` | `mdx` |
 | SplitToolButton | `/components/split-tool-button` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
@@ -353,6 +345,7 @@ derived from the package barrels — chapters are tiers. Source root: `packages/
 | Toast | `/components/toast` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | ToastHost | `/components/toast-host` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | TocRow | `/components/toc-row` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
+| ToolRailSlot | `/components/tool-rail-slot` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | TreeRow | `/components/tree-row` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | TypeTester | `/components/type-tester` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | VariantsControl | `/components/variants-control` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
@@ -361,7 +354,7 @@ derived from the package barrels — chapters are tiers. Source root: `packages/
 | VideoTile | `/components/video-tile` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | WorkspaceSwitcher | `/components/workspace-switcher` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 
-### Organisms · 92
+### Organisms · 93
 
 | Page | Path | Source | Render |
 |---|---|---|---|
@@ -392,6 +385,7 @@ derived from the package barrels — chapters are tiers. Source root: `packages/
 | FeaturesCardSection | `/components/features-card-section` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | FeatureSplit | `/components/feature-split` | `showcase/src/docs/components/FeatureSplit.mdx` | `mdx` |
 | FileQuickLook | `/components/file-quick-look` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
+| FileTable | `/components/file-table` | `showcase/src/docs/components/FileTable.mdx` | `mdx` |
 | FindBar | `/components/find-bar` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | FramedMediaBand | `/components/framed-media-band` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | FullBleedHero | `/components/full-bleed-hero` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
@@ -487,7 +481,7 @@ derived from the package barrels — chapters are tiers. Source root: `packages/
 | SetupPanel | `/components/setup-panel` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | VariationTree | `/components/variation-tree` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 
-### Component · 23
+### Component · 25
 
 | Page | Path | Source | Render |
 |---|---|---|---|
@@ -503,8 +497,10 @@ derived from the package barrels — chapters are tiers. Source root: `packages/
 | FlipCard | `/components/flip-card` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | Graphic | `/components/graphic` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | HlsVideo | `/components/hls-video` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
+| InTooltip | `/components/in-tooltip` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | MastheadContext | `/components/masthead-context` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | OverlayGlassPanel | `/components/overlay-glass-panel` | `showcase/src/docs/components/OverlayGlassPanel.mdx` | `mdx` |
+| PanelShell | `/components/panel-shell` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | PathNodeOverlay | `/components/path-node-overlay` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | PopoverLayer | `/components/popover-layer` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | PopoverPanel | `/components/popover-panel` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
@@ -592,53 +588,6 @@ derived from the package barrels — chapters are tiers. Source root: `packages/
 | TrendChart | `/components/trend-chart` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | WeeklyBars | `/components/weekly-bars` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | WorldMap | `/components/world-map` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-
-### Deck · 9
-
-| Page | Path | Source | Render |
-|---|---|---|---|
-| DeckEditor | `/components/deck-editor` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| DeckFile | `/components/deck-file` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| Decks | `/components/decks` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| DecksCatalog | `/components/decks-catalog` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| DeckSettings | `/components/deck-settings` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| SlideInspector | `/components/slide-inspector` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| SlideRenderer | `/components/slide-renderer` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| SlideStage | `/components/slide-stage` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| SlideThumb | `/components/slide-thumb` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-
-### Foundry · 28
-
-| Page | Path | Source | Render |
-|---|---|---|---|
-| ColorLoader | `/components/color-loader` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| FontPreviewSection | `/components/font-preview-section` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| FontViewerComponent | `/components/font-viewer-component` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| FontViewerSection | `/components/font-viewer-section` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| FoundryCharacterSets | `/components/foundry-character-sets` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| FoundryOpentypeFeatures | `/components/foundry-opentype-features` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| FoundryTypefaceDetails | `/components/foundry-typeface-details` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| FoundryTypefacePairing | `/components/foundry-typeface-pairing` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| GlyphItem | `/components/glyph-item` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| GlyphMetricsGrid | `/components/glyph-metrics-grid` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| GlyphMetricsSection | `/components/glyph-metrics-section` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| IntroLoader | `/components/intro-loader` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| LoaderIntro | `/components/loader-intro` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| PairingCard | `/components/pairing-card` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| SpecimenSectionHeader | `/components/specimen-section-header` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| TextPressure | `/components/text-pressure` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| TypefaceAlphabet | `/components/typeface-alphabet` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| TypefaceHero | `/components/typeface-hero` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| TypefaceLibraryGrid | `/components/typeface-library-grid` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| TypefaceLibraryGridWithVariables | `/components/typeface-library-grid-with-variables` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| TypefaceSpecimenPage | `/components/typeface-specimen-page` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| TypefaceStyleSection | `/components/typeface-style-section` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| TypefaceVariablePreview | `/components/typeface-variable-preview` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| TypeSample | `/components/type-sample` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| TypeSpecCard | `/components/type-spec-card` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| TypeSpecimenLive | `/components/type-specimen-live` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| VariableFontSection | `/components/variable-font-section` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| WebsiteIntroLoader | `/components/website-intro-loader` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 
 ### Framework · 31
 
@@ -728,29 +677,7 @@ derived from the package barrels — chapters are tiers. Source root: `packages/
 | NotesCatalog | `/components/notes-catalog` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | NoteThumb | `/components/note-thumb` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 
-### Resume · 17
-
-| Page | Path | Source | Render |
-|---|---|---|---|
-| Backside | `/components/backside` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| ContactLine | `/components/contact-line` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| Cover | `/components/cover` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| CoverLetter | `/components/cover-letter` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| ExportButtons | `/components/export-buttons` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| KitOptions | `/components/kit-options` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| KitPreview | `/components/kit-preview` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| LangToggle | `/components/lang-toggle` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| Portfolio | `/components/portfolio` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| Resume | `/components/resume` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| ResumeGrid | `/components/resume-grid` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| ResumeLibrary | `/components/resume-library` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| ResumeMarginalia | `/components/resume-marginalia` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| ResumeProvider | `/components/resume-provider` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| ResumeRail | `/components/resume-rail` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| ResumeSource | `/components/resume-source` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| ResumeTreatment | `/components/resume-treatment` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-
-### Shell · 52
+### Shell · 50
 
 | Page | Path | Source | Render |
 |---|---|---|---|
@@ -760,7 +687,6 @@ derived from the package barrels — chapters are tiers. Source root: `packages/
 | AppHub | `/components/app-hub` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | AppShell | `/components/app-shell` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | AppStudio | `/components/app-studio` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| Breadcrumb | `/components/breadcrumb` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | CanvasHint | `/components/canvas-hint` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | CatalogGrid | `/components/catalog-grid` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | CatalogPage | `/components/catalog-page` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
@@ -800,7 +726,6 @@ derived from the package barrels — chapters are tiers. Source root: `packages/
 | TabStrip | `/components/tab-strip` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | Timecode | `/components/timecode` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | ToolRail | `/components/tool-rail` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| ToolRailSlot | `/components/tool-rail-slot` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | TopControlsBar | `/components/top-controls-bar` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | TouchDeviceOverlay | `/components/touch-device-overlay` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | TransportPill | `/components/transport-pill` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
@@ -817,90 +742,6 @@ derived from the package barrels — chapters are tiers. Source root: `packages/
 | PrintGridCardGsap | `/components/print-grid-card-gsap` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | PrintsGrid | `/components/prints-grid` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 | ProductDetailLayout | `/components/product-detail-layout` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-
-### Styleguide · 79
-
-| Page | Path | Source | Render |
-|---|---|---|---|
-| A4Pages | `/components/a4-pages` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| AppliedCard | `/components/applied-card` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| AssetCard | `/components/asset-card` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| AssetTable | `/components/asset-table` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| BlockSwatch | `/components/block-swatch` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| BlockType | `/components/block-type` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| Brand | `/components/brand` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| BrandAssets | `/components/brand-assets` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| BrandAvatar | `/components/brand-avatar` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| BrandBook | `/components/brand-book` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| BrandGuide | `/components/brand-guide` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| BrandLockup | `/components/brand-lockup` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| BusinessCardBack | `/components/business-card-back` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| BusinessCardFront | `/components/business-card-front` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| CardLogo | `/components/card-logo` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| CardRow | `/components/card-row` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| ClearspaceDiagram | `/components/clearspace-diagram` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| ColorAnatomy | `/components/color-anatomy` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| ColorLab | `/components/color-lab` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| ComboLab | `/components/combo-lab` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| DocumentFiles | `/components/document-files` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| DocumentIndex | `/components/document-index` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| DocumentLibrary | `/components/document-library` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| DocumentMarkdown | `/components/document-markdown` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| DocumentView | `/components/document-view` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| EmailSignature | `/components/email-signature` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| Envelope | `/components/envelope` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| IconBrowser | `/components/icon-browser` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| LabOutput | `/components/lab-output` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| LayoutColor | `/components/layout-color` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| LayoutGuide | `/components/layout-guide` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| LayoutLogo | `/components/layout-logo` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| LayoutText | `/components/layout-text` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| LayoutType | `/components/layout-type` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| Letterhead | `/components/letterhead` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| LetterheadB | `/components/letterhead-b` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| LetterheadCorrespondence | `/components/letterhead-correspondence` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| Lockup | `/components/lockup` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| LockupBuilder | `/components/lockup-builder` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| LockupLab | `/components/lockup-lab` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| LogoCard | `/components/logo-card` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| LogoScaling | `/components/logo-scaling` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| ModalLab | `/components/modal-lab` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| MoodTile | `/components/mood-tile` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| PostEditorial | `/components/post-editorial` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| PostPhoto | `/components/post-photo` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| PostProduct | `/components/post-product` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| PostType | `/components/post-type` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| PrintStudio | `/components/print-studio` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| ProfileAvatar | `/components/profile-avatar` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| QuadSplit | `/components/quad-split` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| RatioBar | `/components/ratio-bar` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| SpecimenDisplay | `/components/specimen-display` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| SpecimenFontCard | `/components/specimen-font-card` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| SpecimenFontFace | `/components/specimen-font-face` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| SpecimenFontSheet | `/components/specimen-font-sheet` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| SpecimenFooterGroup | `/components/specimen-footer-group` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| SpecimenHeader | `/components/specimen-header` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| SpecimenLive | `/components/specimen-live` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| SpecimenNote | `/components/specimen-note` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| SpecimenRamp | `/components/specimen-ramp` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| SpecimenRampRow | `/components/specimen-ramp-row` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| SpecimenRampSection | `/components/specimen-ramp-section` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| SpecimenSample | `/components/specimen-sample` | `showcase/src/docs/components/SpecimenSample.mdx` | `mdx` |
-| SpecimenSampleGroup | `/components/specimen-sample-group` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| SpecimenSheet | `/components/specimen-sheet` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| SpecimenSpec | `/components/specimen-spec` | `showcase/src/docs/components/SpecimenSpec.mdx` | `mdx` |
-| SpecimenWeights | `/components/specimen-weights` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| SpecimenWeightsRow | `/components/specimen-weights-row` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| SpecimenWeightsSection | `/components/specimen-weights-section` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| StoryPhoto | `/components/story-photo` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| StoryType | `/components/story-type` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| StripeRow | `/components/stripe-row` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| Swatch | `/components/swatch` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| ThemeTile | `/components/theme-tile` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| Tower | `/components/tower` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| TypeBlock | `/components/type-block` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| TypeLab | `/components/type-lab` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
-| TypeScaleLab | `/components/type-scale-lab` | `showcase/src/pages/ComponentPage.jsx (generated)` | `page` |
 
 ### Workshop · 38
 
@@ -1075,6 +916,8 @@ repo machinery. Source root: `docs/operations`
 | Float file screens | `/documentation/2026-11-13-float-file-screens` | `docs/operations/09-phase-log/2026-11-13-float-file-screens.md` | `vault` |
 | Fxr kolbox tickets | `/documentation/2026-11-28-fxr-tickets` | `docs/operations/09-phase-log/2026-11-28-fxr-tickets.md` | `vault` |
 | Editor leaves | `/documentation/2026-11-29-editor-leaves` | `docs/operations/09-phase-log/2026-11-29-editor-leaves.md` | `vault` |
+| Type in Figma | `/documentation/2026-12-04-type-in-figma` | `docs/operations/09-phase-log/2026-12-04-type-in-figma.md` | `vault` |
+| Closing plan | `/documentation/2026-12-05-closing-plan` | `docs/operations/09-phase-log/2026-12-05-closing-plan.md` | `vault` |
 | Phase log | `/documentation/09-phase-log-INDEX` | `docs/operations/09-phase-log/INDEX.md` | `vault` |
 
 ### Figma · `10-figma`
@@ -1086,6 +929,7 @@ repo machinery. Source root: `docs/operations`
 | Icon work | `/documentation/03-icon-work` | `docs/operations/10-figma/03-icon-work.md` | `vault` |
 | Icon export | `/documentation/04-icon-export` | `docs/operations/10-figma/04-icon-export.md` | `vault` |
 | Icon forms | `/documentation/05-icon-forms` | `docs/operations/10-figma/05-icon-forms.md` | `vault` |
+| Page setup | `/documentation/06-page-setup` | `docs/operations/10-figma/06-page-setup.md` | `vault` |
 | Figma | `/documentation/10-figma-INDEX` | `docs/operations/10-figma/INDEX.md` | `vault` |
 
 ### Development rules · `11-development-rules`
@@ -1097,6 +941,14 @@ repo machinery. Source root: `docs/operations`
 | Rollout of the development rules | `/documentation/03-rollout` | `docs/operations/11-development-rules/03-rollout.md` | `vault` |
 | Sources of the development rules | `/documentation/04-sources` | `docs/operations/11-development-rules/04-sources.md` | `vault` |
 | Development rules | `/documentation/11-development-rules-INDEX` | `docs/operations/11-development-rules/INDEX.md` | `vault` |
+
+### Archive · `12-archive`
+
+| Page | Path | Source | Render |
+|---|---|---|---|
+| Archive ledger | `/documentation/01-archive-ledger` | `docs/operations/12-archive/01-archive-ledger.md` | `vault` |
+| kol-ds-ui-retired-001-122-2026-12-03 | `/documentation/02-kol-ds-ui-retired-001-122-2026-12-03` | `docs/operations/12-archive/02-kol-ds-ui-retired-001-122-2026-12-03.md` | `vault` |
+| Archive | `/documentation/12-archive-INDEX` | `docs/operations/12-archive/INDEX.md` | `vault` |
 
 ## TOOLS
 
@@ -1118,4 +970,4 @@ routes the app serves — not a body of material, so not a category in the stric
 | | |
 |---|---|
 | Categories | 4 |
-| Pages | 866 |
+| Pages | 739 |

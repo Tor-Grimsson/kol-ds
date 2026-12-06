@@ -1,0 +1,152 @@
+---
+title: Markdown page
+type: reference
+status: active
+created: 2026-12-05
+updated: 2026-12-05
+verified: 2026-12-05
+description: A markdown file as a document page
+aliases:
+  - markdown page
+  - MarkdownPage
+  - document page
+sources:
+  - packages/framework/src/MarkdownPage.jsx
+  - packages/framework/src/markdownVariants.js
+  - packages/framework/src/DocumentIndex.jsx
+  - packages/framework/src/IndexCard.jsx
+  - packages/framework/src/LinkPreview.jsx
+  - packages/framework/src/documentTabs.js
+  - packages/framework/src/documentFiles.js
+  - packages/framework/src/documentLibrary.js
+  - packages/theme/kol-typography.css
+  - showcase/src/previews/MarkdownPage.jsx
+  - apps/layouts/src/pages.jsx
+tags:
+  - domain/compositions
+  - audience/agency-internal
+related:
+  - "[[INDEX|Compositions]]"
+  - "[[18-site-frame|Site frame]]"
+  - "[[07-content-system|Content system]]"
+  - "[[../01-foundations/15-type-ramp|Type ramp]]"
+  - "[[../../operations/09-phase-log/2026-10-28-document|Phase log: Document space]]"
+---
+
+# Markdown page
+
+`MarkdownPage` takes the text of a markdown file as `source` and draws it as a document page. kol-markdown parses it, and the page writes the markup the theme already styles. It has no class of its own. The brand document layouts live in kol-branding.
+
+## Parts
+
+| Part | From | What it is |
+|---|---|---|
+| `MarkdownPage` | `@kolkrabbi/kol-framework` | The page. `source` in; headings with their numbers and marks, meta lines, notes under their passage, tables on `Table`, fences on `CodeBlock`, the figure grid, quotes with their cite |
+| `parseDocsMarkdown`, `splitFrontmatter` | `@kolkrabbi/kol-markdown` | The one parser and the frontmatter split. `{ numbered: true }` lets a `###` carry a bare integer |
+| `markdownVariants.js` | kol-framework | The block to class map for the three variants. Shared with kol-content's `PortableTextRenderer` |
+| `PageHero`, `PageSection`, `Contents` | kol-framework | What the `site` variant draws: the hero, one section per `##`, and the Chapters cards (`Contents` is a list of `IndexCard`) |
+| `DocsToc`, `ShellTocContext` | kol-component, kol-framework | The TOC. Published to the frame's rail through the context, or drawn as `DocsToc variant="rail"` |
+| `Table`, `CodeBlock` | kol-component | Tables and fences |
+| `.kol-sheet`, `.kol-prose`, `.kol-page` | kol-theme (`kol-typography.css`), kol-framework (`kol-framework.css`) | The styles. `.kol-sheet` is `research`, `.kol-prose` is `article` and `site`, `.kol-page` is the inset |
+| `documentTabs(glob)` | kol-framework | A folder's markdown as rows `{ id, title, group, file, source }`. A row's `source` is what `MarkdownPage` takes |
+| `documentFiles(glob)` | kol-framework | The files beside the markdown as rows `{ id, title, group, file, ext, kind }`, from a `?url` glob |
+| `DocumentIndex` | kol-framework | A folder's index page: pages and files as contents cards grouped by `part`, or `variant="table"`. A file row opens in `FileQuickLook` |
+| `documentLibrary(glob, options)` | kol-framework | A folder of markdown as a library with a kind, date and language per row, and the originals beside each. Exported with `matchOriginals`, `kindAndTitle`, `libraryLinks`, `DOCUMENT_KINDS` and `DOCUMENT_LANGS` |
+| `LinkPreview` | kol-framework | The hover card for links inside `.kol-sheet`. `cardFor(anchor)` is the app's. Not mounted by `MarkdownPage` |
+
+## Props
+
+`MarkdownPage` has nine props.
+
+| Prop | Default | What it does |
+|---|---|---|
+| `variant` | `'research'` | The render style, see Variants. An unknown value falls back to `research` |
+| `source` | `''` | The file's text, frontmatter included |
+| `numbered` | `false` | A numbered document: `.proj`, the number gutter, `data-ms` levels. Draws in `research` only |
+| `toc` | `'frame'` | `'frame'` sends the headings to the frame's TOC rail through `ShellTocContext` and draws nothing. Without a frame, or with `'rail'`, it draws `DocsToc variant="rail"`, shown from `xl` up and only when there is more than one `##`. `false` draws none |
+| `linkNotes` | `false` | Every external link becomes a numbered note as well |
+| `fit` | `'cover'` | A figure fills its frame. `'contain'` shows the whole image on the plate |
+| `ratio` | theme, `4/3` | The figure frame's aspect ratio as CSS, passed as `--media-ratio` |
+| `resolveLink` | identity | `(url) => href`. The app maps `#page`, `#page--section` and `.md` links to its routes |
+| `assetUrl` | `() => null` | `(file) => url` for `![[file]]` embeds and local images. `null` draws the file's name on a plate |
+
+`DocumentIndex` has seven.
+
+| Prop | Default | What it does |
+|---|---|---|
+| `rows` | required | A page `{ id, to, label?, title, part, meta?, icon? }` or a file `{ id, file, title, part, ext?, kind? }`. A row with `file` opens in Quick Look, paging through the folder's files |
+| `variant` | `'cards'` | `'cards'` or `'table'` |
+| `title`, `lede` | none | The header, as `SectionText level="document"`. Omit both for a folder under its document |
+| `onNavigate` | none | `(to) => void`, the app's router. Without it a row is a plain link |
+| `columns` | No., Part, Date, Covers | Table only: `[{ accessor, header }]` beside Title |
+| `accent` | `var(--kol-accent-primary)` | Table only: the hover underline |
+
+## Variants
+
+| Variant | Root class | Draws |
+|---|---|---|
+| `research` | `.kol-sheet` in `.kol-page`, 980 wide | The document sheet. The only one with the number gutter, the `Sources` list and `LinkPreview` |
+| `article` | `.kol-prose` in `.kol-page`, 980 wide | The website article |
+| `site` | `.kol-prose` on the `fg-02` wash | `PageHero` from the title, frontmatter `label` and `description`, a Chapters section when there is more than one `##`, then one `PageSection` per `##`. The wash comes through `--kol-shell-page-wash`, so inside `SiteLayout` there is one wash |
+
+The three are the reading styles of [[../01-foundations/15-type-ramp|Type ramp]].
+
+## Wiring
+
+```jsx
+import { MarkdownPage, DocumentIndex, documentTabs, documentFiles } from '@kolkrabbi/kol-framework'
+
+const PAGES = documentTabs(import.meta.glob('./docs/**/*.md', { query: '?raw', import: 'default', eager: true }))
+const FILES = documentFiles(import.meta.glob('./docs/**/*.{pdf,png,jpg,webp,svg}', { query: '?url', import: 'default', eager: true }))
+
+// a page route
+<MarkdownPage source={row.source} numbered linkNotes resolveLink={toRoute} assetUrl={(name) => urlOf(row, name)} />
+
+// the folder route
+<DocumentIndex
+  rows={[...PAGES.map((r) => ({ id: r.id, to: `/${r.id}`, title: r.title, part: r.group })), ...FILES.map((f) => ({ ...f, part: f.group }))]}
+  onNavigate={navigate}
+/>
+```
+
+The app loads `@kolkrabbi/kol-framework/kol-brand-color.css` for the sheet's accent ramps, and a Tailwind `@source` line for the framework package.
+
+## Where shown
+
+| Where | What |
+|---|---|
+| `showcase/src/previews/MarkdownPage.jsx` | One of kol-atlas's documents from `layouts-fixture/atlas`: numbered, `linkNotes`, `toc={false}`, in a 720 high scroller |
+| `apps/layouts` | The Documents group, the `MarkdownPage` page (`src/pages.jsx`): Voyager's Field Manual brief, `numbered linkNotes`, its TOC in the frame's right rail. `DocumentIndex` is the next page |
+| `apps/tools` | Not shown. Its markdown tool reads the engine with `DocumentationReader` |
+
+`showcase/src/nav/placements.js` places both pages in the site and docs shells.
+
+## File content
+
+Everything `parseDocsMarkdown` reads, drawn as follows.
+
+| In the file | On the page |
+|---|---|
+| `# Title` | The `h1`. Else frontmatter `title` |
+| `## Section {#id}`, `###`, `####` | `h2` in a `section`, then `h3` and `h4`. Two sections with one heading get one anchor each |
+| Marks with a reason after the title | `.mk` and `.why`. A bare mark leads the title. A done mark sets `.done` |
+| Meta lines such as `Dates:` | One `p.when` per run, each key in `.k`. `Acceptance:` is its own `p.dw` |
+| An italic-only paragraph | `p.note` |
+| `[^key]` and `[^key]: text` | `sup.fn` and a note under the passage |
+| `## Sources` list | A numbered `ol.fns.src` with each item's short address |
+| `> quote` with a cite | `blockquote` with `cite` |
+| `![[file\|caption]]` runs | One `.media` grid, 2, 3 or 4 columns by count. A web link is a card linking out |
+| Tables | `Table`, in `.tablewrap`. A two-column table is plain `kv` |
+| Fences | `CodeBlock` |
+
+## Notes
+
+One sequence through the page in reading order, headings included. A `[^key]` takes its number at its first reference, or when its definition is listed. With `linkNotes` every external link takes a new number where it stands, and the same address twice in one passage shares one. The pending notes are listed before the next `##` or `###` and at the end, under the passage they belong to. A note's own links join its list.
+
+## Levels
+
+In a numbered document in `research`, text has three levels. Milestone text, the intro and what sits under a `##` before any `###`, hangs back into the gutter with `data-ms`. Phase text under a `###` sits at the padded edge. Item text under a `####` is `.tb`, one gutter further.
+
+## Why
+
+One parser and one set of classes, so the same file reads the same wherever it is shown. The variants are a map, not three components, so `PortableTextRenderer` draws the same blocks the same way.

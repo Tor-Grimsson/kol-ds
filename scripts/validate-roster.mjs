@@ -27,7 +27,8 @@ const VALID_FUNCTIONS = new Set(['action', 'input', 'display', 'feedback', 'navi
 
 /* collect every index.js under a package's src tree, keyed relative to src/ */
 function collectBarrels(pkgDir) {
-  const src = join(PKGS, pkgDir, 'src')
+  /* `showcase` is the showcase's Specimen copy (2026-12-05, kol-styleguide left for kol-branding) */
+  const src = pkgDir === 'showcase' ? join(REPO, 'showcase/src/specimen') : join(PKGS, pkgDir, 'src')
   if (!existsSync(join(src, 'index.js'))) return null
   const files = {}
   const walk = (dir) => {
@@ -45,7 +46,7 @@ const errors = []
 const liveNames = new Set()
 const owners = {} // name → [pkgDir, ...] for collision detection
 
-for (const dir of readdirSync(PKGS)) {
+for (const dir of [...readdirSync(PKGS), 'showcase']) {
   const files = collectBarrels(dir)
   if (!files) continue
   for (const { name, src } of parseBarrelExports(files)) {

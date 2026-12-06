@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 /**
- * validate-no-middots.mjs — no `·` in kol-styleguide's shipped copy (pnpm validate:no-middots).
+ * validate-no-middots.mjs — no `·` in the Specimen kit's copy (pnpm validate:no-middots).
+ *
+ * It checked kol-styleguide's shipped copy until the package left for kol-branding (2026-12-05); it now reads the
+ * showcase's copy of the Specimen kit, the part of kol-styleguide this repo keeps.
  *
  * The law (StyleguideNoMiddots, kol-website 2026-11-04 — the user: "NO FUCKING BULLETS IN TITLES").
  * A label's two parts take a comma, a value list takes spans with a gap. Comments are exempt.
@@ -10,7 +13,7 @@ import { join, dirname, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const SRC = join(ROOT, 'packages', 'styleguide', 'src')
+const SRC = join(ROOT, 'showcase', 'src', 'specimen')
 
 const walk = (dir, out = []) => {
   for (const e of readdirSync(dir)) {

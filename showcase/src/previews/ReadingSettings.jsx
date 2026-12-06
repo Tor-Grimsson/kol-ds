@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ReadingSettings } from '@kolkrabbi/kol-component'
-import { ThemeTile } from '@kolkrabbi/kol-styleguide'
+import ThemeTile from '../lib/ThemeTile.jsx'
 
 export const stage = 'hug'
 

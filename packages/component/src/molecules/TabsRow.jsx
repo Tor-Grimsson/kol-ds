@@ -37,7 +37,7 @@ import { floatSurfaceClass } from '../utilities/tone.js'
  * @param {'underline'|'chip'|'text'|'stacked'|'track'} [variant='underline']  `track` (kolbox's tabs, W31.2 batch 3; a plain variant
  *   since plan-2026-11-29-one-set-fold W3 run 2): the tab track, see `TabsTrack` below; takes `tabs`, `value`, `onChange`, `size`
  *   (sm, md) and `className` only. `kolbox` and `folio` are accepted and draw `track` (on the retirement ledger).
- * @param {string} [look]  @deprecated 2026-10-30 — the old spelling of `variant`; `variant` wins when both are passed
+ * @param {string} [look]  deprecated alias of `variant` (2026-10-30), its old spelling; `variant` wins when both are passed
  * @param {'mono'|'sans'|'mono-light'} [type='mono']  `underline` only: the tab's type — `mono-light` is `sans`'s row on JetBrains Mono at 300 (his word, 2026-10-30)
  * @param {boolean} [filled=false] - `chip` only: every chip shows at rest (Button `tab-filled`), so the row reads as choices
  *        underline — this row, as it always was; a tab's `icon` sits before its label. `type` picks its type: `mono`
@@ -87,6 +87,8 @@ import { floatSurfaceClass } from '../utilities/tone.js'
  *        tabs in a column, `aria-orientation="vertical"`, ArrowUp and ArrowDown move the lit tab and focus it (wrapping); a tab's
  *        `note` is a line under its label. One look whatever `variant`: the lit tab on the field with a 2 by 18 accent bar at
  *        its left edge, the rest the hover wash (kol-theme `.kol-tabs-vertical`)
+ * @param {ElementType} [iconComponent]  icon renderer seam for the tabs' `icon` names, stacked and underline (default kol-icons
+ *        `IconLoader`), as AppHub's: it gets `{ name, size, className }`
  * Tabs are `{ id, label }` or `{ value, label }` (either key), plus `icon` for stacked; a stacked tab's `selected`
  * lights it whatever `value` is — action slots (the transport) light more than one.
  */
@@ -152,7 +154,7 @@ export const tabbarPillSlot = (at, { count, labels = false, split = false } = {}
 /* the collapse's motion — one duration for the width and the glyph swap (300, user 2026-10-23: 180 read as abrupt) */
 const COLLAPSE_MS = 300
 
-export default function TabsRow({ tabs: raw = [], value, onChange, onClose, onMinimise, variant, look: lookLegacy, type, trailing, filled = false, placement = 'inline', shape = 'bar', collapsed = false, onExpand, edge, border, shadow, dock, active, foldable, folded, onFoldChange, foldSide, foldTone, surface, split, labels, size, tracked = false, overflow = 'scroll', orientation = 'horizontal', ariaLabel, className, style, accent }) {
+export default function TabsRow({ tabs: raw = [], value, onChange, onClose, onMinimise, variant, look: lookLegacy, type, trailing, filled = false, placement = 'inline', shape = 'bar', collapsed = false, onExpand, edge, border, shadow, dock, active, foldable, folded, onFoldChange, foldSide, foldTone, surface, split, labels, size, tracked = false, overflow = 'scroll', orientation = 'horizontal', ariaLabel, className, style, accent, iconComponent }) {
   if (orientation === 'vertical') return <TabsVertical tabs={raw.map((t) => ({ ...t, id: t.id ?? t.value }))} value={value} onChange={onChange} ariaLabel={ariaLabel} className={className} />
   if (variant === 'track' || THEME_WORDS.includes(variant)) return <TabsTrack tabs={raw} value={value} onChange={onChange} size={size} className={className} accent={accent} />
   const tabs = raw.map((t) => ({ ...t, id: t.id ?? t.value }))
@@ -160,8 +162,8 @@ export default function TabsRow({ tabs: raw = [], value, onChange, onClose, onMi
   const wrap = overflow === 'wrap'
   if (look === 'chip') return <Overflow mode={overflow} value={value}><ChipTabs tabs={tabs} value={value} onChange={onChange} size={size ?? 'sm'} filled={filled} ariaLabel={ariaLabel} className={`${wrap ? 'flex-wrap ' : ''}${className ?? ''}`} /></Overflow>
   if (look === 'text') return <Overflow mode={overflow} value={value}><TextTabs tabs={tabs} value={value} onChange={onChange} size={size ?? 14} tracked={tracked} className={`${wrap ? 'flex-wrap gap-y-2 ' : ''}${className ?? 'gap-6'}`} style={style} /></Overflow>
-  if (look === 'stacked') return <StackedTabs trailing={trailing} tabs={tabs} value={value} onChange={onChange} placement={placement} shape={shape} collapsed={collapsed} onExpand={onExpand} edge={edge} border={border} shadow={shadow} dock={dock} active={active} foldable={foldable} folded={folded} onFoldChange={onFoldChange} foldSide={foldSide} foldTone={foldTone} surface={surface} split={split} labels={labels} ariaLabel={ariaLabel} className={className ?? ''} />
-  return <Overflow mode={overflow} value={value}><UnderlineTabs tabs={tabs} value={value} onChange={onChange} onClose={onClose} onMinimise={onMinimise} wrap={wrap} type={type ?? 'mono'} /></Overflow>
+  if (look === 'stacked') return <StackedTabs trailing={trailing} tabs={tabs} value={value} onChange={onChange} placement={placement} shape={shape} collapsed={collapsed} onExpand={onExpand} edge={edge} border={border} shadow={shadow} dock={dock} active={active} foldable={foldable} folded={folded} onFoldChange={onFoldChange} foldSide={foldSide} foldTone={foldTone} surface={surface} split={split} labels={labels} ariaLabel={ariaLabel} className={className ?? ''} iconComponent={iconComponent} />
+  return <Overflow mode={overflow} value={value}><UnderlineTabs tabs={tabs} value={value} onChange={onChange} onClose={onClose} onMinimise={onMinimise} wrap={wrap} type={type ?? 'mono'} iconComponent={iconComponent} /></Overflow>
 }
 
 /* `overflow="scroll"`: the row in a sideways scroller that fades its clipped edges and keeps the active tab (`data-active`)
@@ -252,7 +254,7 @@ function TextTabs({ tabs, value, onChange, size, tracked, className, style }) {
 /* the fold: a sideways swipe past this folds the pill, as frame E's prototype measures it */
 const FOLD_SWIPE = 40
 
-function StackedTabs({ trailing, tabs, value, onChange, placement, shape = 'bar', collapsed = false, onExpand, edge = 'bottom', border = true, shadow = false, dock = false, active: activeShape = 'fill', foldable = false, folded: foldedProp, onFoldChange, foldSide: foldSideProp = 'left', foldTone = 'ground', surface = 'solid', split: splitProp = false, labels = false, ariaLabel = 'Sections', className }) {
+function StackedTabs({ trailing, tabs, value, onChange, placement, shape = 'bar', collapsed = false, onExpand, edge = 'bottom', border = true, shadow = false, dock = false, active: activeShape = 'fill', foldable = false, folded: foldedProp, onFoldChange, foldSide: foldSideProp = 'left', foldTone = 'ground', surface = 'solid', split: splitProp = false, labels = false, ariaLabel = 'Sections', className, iconComponent: Glyph = IconLoader }) {
   const [foldedOwn, setFoldedOwn] = useState(false)
   const swipe = useRef({ x: null, swiped: false })
   const [swipeSide, setSwipeSide] = useState('left')
@@ -329,7 +331,7 @@ function StackedTabs({ trailing, tabs, value, onChange, placement, shape = 'bar'
           className={`flex flex-col items-center justify-center rounded-full cursor-pointer flex-none bg-[var(--slot-bg)] text-[var(--slot-ink)]${dock && !active ? ' hover:bg-[var(--kol-oq-04)] hover:text-[var(--kol-surface-on-primary)]' : ''}${labels ? ' gap-0.5' : ''}`}
           style={{ width: slotW, height: slotH, padding: 0, border: 'none', '--slot-bg': active ? 'var(--kol-oq-16)' : 'transparent', '--slot-ink': ink(active) }}
         >
-          {t.icon && <IconLoader name={t.icon} size={labels ? 24 : 28} />}
+          {t.icon && <Glyph name={t.icon} size={labels ? 24 : 28} />}
           {labels && <span className="truncate max-w-full px-1.5" style={{ fontFamily: 'var(--kol-font-family-mono)', fontSize: 11, lineHeight: 1.2, fontWeight: 600 }}>{t.label}</span>}
         </button>
       ))
@@ -348,7 +350,7 @@ function StackedTabs({ trailing, tabs, value, onChange, placement, shape = 'bar'
          * an inline stacked row keeps MobileTabBar's own */
         style={{ background: 'transparent', border: 'none', color: ink(active) }}
       >
-        {t.icon && <IconLoader name={t.icon} size={phone ? 24 : 18} />}
+        {t.icon && <Glyph name={t.icon} size={phone ? 24 : 18} />}
         {/* helper is single-line chrome, which a tab label always is */}
         {!phone && <span className="kol-helper-10 truncate max-w-full px-1">{t.label}</span>}
       </button>
@@ -445,14 +447,14 @@ function StackedTabs({ trailing, tabs, value, onChange, placement, shape = 'bar'
           className={`flex items-center justify-center rounded-full cursor-pointer flex-none ${material}`.trim()}
           style={{ width: TABBAR_PILL_H, height: TABBAR_PILL_H, padding: 0, border: edgeLine, ...solidLook, color: ink(isCollapsed || (last.selected ?? last.id === value)) }}
         >
-          <IconLoader name={isCollapsed ? 'x' : last.icon} size={labels ? 24 : 28} />
+          {isCollapsed ? <IconLoader name="x" size={labels ? 24 : 28} /> : <Glyph name={last.icon} size={labels ? 24 : 28} />}
         </button>
       ))}
     </nav>
   )
 }
 
-function UnderlineTabs({ tabs, value, onChange, onClose, onMinimise, wrap, type }) {
+function UnderlineTabs({ tabs, value, onChange, onClose, onMinimise, wrap, type, iconComponent: Glyph = IconLoader }) {
   /* `type="sans"` (2026-10-29, the user's ref — Adobe's tab strip): the neutral sans at 300 (his word, 2026-10-30), a 20px glyph at the
    * set's 1.5 stroke and a 1px underline (his word, 2026-10-30), a 40px row (his word, 2026-10-30), 24 between tabs — review 8: *"the problem … was thickness and stroke"* */
   const md = type === 'sans' || type === 'mono-light'
@@ -497,7 +499,7 @@ function UnderlineTabs({ tabs, value, onChange, onClose, onMinimise, wrap, type 
             >
               {/* a tab may carry its glyph before the label (2026-10-29, Adobe's Base color · Image · Color wheel) */}
               {/* the glyph in OPAQUE ink (icons take oq, never fg) — full when active, meta otherwise, full under the pointer */}
-              {t.icon && <IconLoader name={t.icon} size={md ? 20 : 16} className={isActive ? 'text-oq-96' : 'text-oq-48 group-hover:text-oq-80'} />}
+              {t.icon && <Glyph name={t.icon} size={md ? 20 : 16} className={isActive ? 'text-oq-96' : 'text-oq-48 group-hover:text-oq-80'} />}
               {t.label}
             </button>
           )

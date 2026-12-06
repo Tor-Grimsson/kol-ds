@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 784 across 273 files in 16 apps
-- **Weighted inbound:** 937★ across 273 edges — 22×5★ · 74×4★ · 177×3★
-- **Used in:** kol-client-ac, kol-client-acyr-website, kol-client-kolkrabbi, kol-divs, kol-docs-noter, kol-draw-3d, kol-editor, kol-editor-radar, kol-labs-monorepo, kol-labs-single, kol-lightroom, kol-modulator, kol-radial, kol-svg-distress, kol-video-editor, kol-website
+- **Real-world usages found:** 750 across 281 files in 9 apps
+- **Weighted inbound:** 944★ across 281 edges — 9×5★ · 83×4★ · 189×3★
+- **Used in:** kol-atlas, kol-branding, kol-chess, kol-foundry, kol-fxr, kol-hq, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -12,19 +12,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 5 | 14 | `kol-apps/kol-docs-noter/src/components/overviews/OverviewSystem.tsx` |
-| 5 | 13 | `kol-apps/kol-video-editor/Clypra/src/components/editor/timeline/TimelineToolbar.tsx` |
-| 5 | 12 | `kol-apps/kol-docs-noter/src/components/overviews/OverviewProject.tsx` |
-| 5 | 6 | `kol-apps/kol-video-editor/Clypra/src/components/screens/LaunchScreen.tsx` |
-| 5 | 5 | `kol-apps/kol-docs-noter/src/components/note-editor/visual/VisualEditor.tsx` |
-| 5 | 5 | `kol-apps/kol-docs-noter/src/pages/ProjectView.tsx` |
-| 5 | 4 | `kol-apps/kol-docs-noter/src/components/note-editor/modular/BlockEditor.tsx` |
-| 5 | 4 | `kol-apps/kol-docs-noter/src/components/vault-system/VaultProvider.tsx` |
-| 5 | 4 | `kol-apps/kol-svg-distress/src/components/ControlsPanel.jsx` |
-| 5 | 4 | `kol-apps/kol-video-editor/Clypra/src/components/editor/media-tabs/CaptionsTab.tsx` |
-| 5 | 3 | `kol-apps/kol-client-acyr-website/apps/website/src/pages/site/LoaderDev.jsx` |
-| 5 | 3 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/atoms/PrintBuyButton.jsx` |
-| … | | _261 more_ |
+| 5 | 7 | `kol-foundry/tools/kol-typelab/_ref/prototypo/stories/Button.story.js` |
+| 5 | 4 | `kol-branding/apps/studio/src/components/backgrounds/background-output.jsx` |
+| 5 | 4 | `kol-branding/apps/studio/src/components/export/token-output.jsx` |
+| 5 | 4 | `kol-branding/apps/studio/src/components/guidelines/guideline-export-panel.jsx` |
+| 5 | 3 | `kol-branding/apps/studio/src/components/canvas/svg-preview-canvas.jsx` |
+| 5 | 3 | `kol-branding/apps/studio/src/components/typography/specimen-preview.jsx` |
+| 5 | 3 | `kol-foundry/tools/kol-typelab/_ref/prototypo/app/scripts/components/account/account-subscription.components.jsx` |
+| 5 | 3 | `kol-foundry/tools/kol-typelab/_ref/prototypo/app/scripts/components/oauth-buttons.components.jsx` |
+| 5 | 3 | `kol-website/apps/web/src/components/prints/PrintBuyButton.jsx` |
+| 4 | 20 | `kol-fxr/src/editor/randomiser/RailRandomiser.jsx` |
+| 4 | 18 | `kol-fxr/src/editor/labs/Kinetic.jsx` |
+| 4 | 16 | `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx` |
+| … | | _269 more_ |
 
 ## Import
 
@@ -34,52 +34,53 @@ import { Button } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-ac/src/pages/site/Cart.jsx`:
+From `kol-atlas/apps/website/src/site/components/Compare.jsx`:
 
 ```jsx
-<Button variant="primary" size="lg" className="w-full" onClick={() => navigate('/site/checkout')}>
-                  Checkout
-                </Button>
+<Button small type="button" aria-expanded={all} onClick={() => setOpen(groups.map(() => !all))}>{expand[all ? 1 : 0]}</Button>}</div>
+        <div className="ln-t grid items-center px-6 py-4" style={cols}><span />
 ```
 
-From `kol-apps/kol-client-acyr-website/apps/styleguide/src/pages/Demo.jsx`:
+From `kol-branding/apps/brand-lab/src/App.jsx`:
 
 ```jsx
-<Button variant={variant} size={size}>
-                    {variant.charAt(0).toUpperCase() + variant.slice(1)} {size}
-                  </Button>
-                </div>
-              ))}
-              <span aria-hidden="true" />
+<Button size="sm" tone="ghost" onClick={() => setDraft(kolkrabbi)}>Reset</Button>
+          </div>
+        )}
+      />
 ```
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-packageui-src/atoms/PrintBuyButton.jsx`:
+From `kol-atlas/apps/website/src/site/dashboard/Overview.jsx`:
 
 ```jsx
-<Button
-          variant="secondary"
-          size={size}
-          disabled
-        >
-          Coming Soon
-        </Button>
+<Button solid small href={url('/dashboard/backups')} icon="plus">{O.empty.call}</Button>
+          </div>
+        ) : (
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+            <div className="flex min-w-0 flex-col gap-3">
+              <RunBar className="ln-box" run={O.run(FMT.n(nightsCount(d)))} clock={FMT.time(Math.max(...runs.map((r) => r.finished)))} state={allSigned ? O.runStates[1] : O.notSigned} done={allSigned} />
 ```
 
-From `kol-apps/kol-divs/src/components/site/CopyButton.jsx`:
+From `kol-atlas/apps/website/src/site/dashboard/parts.jsx`:
 
 ```jsx
-<Button variant="outline" size={size} onClick={handle} className={className}>
-      {copied ? 'copied' : 'copy'}
-    </Button>
+<Button solid icon="plus" onClick={onCall} className="mt-2">{call}</Button>}
+    </div>
+  )
+}
+
+/* the one thing wrong, said plainly, with the action that fixes it */
+export function Fault({ text, children }) {
+  return (
+    <div role="alert" className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-sm bg-fg-08 px-4 py-3">
+      <Icon name="alert-triangle" size={16} className="shrink-0 text-brand-oxide" />
 ```
 
-From `kol-apps/kol-docs-noter/src/components/app-shell/ConflictResolutionDialog.tsx`:
+From `kol-atlas/apps/website/src/site/pages/About.jsx`:
 
 ```jsx
-<Button
-              variant={localNewer ? 'default' : 'secondary'}
-              onClick={onKeepLocal}
-              className="flex items-center gap-2"
-            >
-              <CheckCircle className="w-4 h-4" />
+<Button key={x.items[0]} href={url('/blog')}>{x.items[0]}</Button>)}</div>
+          </Section>
+        )
+        if (!people.length) return <SectionCentered key={g.title} header={<SectionHeader align="Center" title={g.title} />
 ```

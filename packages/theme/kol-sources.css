@@ -44,8 +44,6 @@
  * chase the footgun again.
  */
 
-@source "../kol-brand/src";
-@source "../../../../../@kolkrabbi/kol-brand/src";
 @source "../kol-chess/src";
 @source "../../../../../@kolkrabbi/kol-chess/src";
 @source "../kol-component/src";
@@ -54,8 +52,6 @@
 @source "../../../../../@kolkrabbi/kol-content/src";
 @source "../kol-dashboards/src";
 @source "../../../../../@kolkrabbi/kol-dashboards/src";
-@source "../kol-foundry/src";
-@source "../../../../../@kolkrabbi/kol-foundry/src";
 @source "../kol-framework/src";
 @source "../../../../../@kolkrabbi/kol-framework/src";
 @source "../kol-hardware/src";
@@ -66,7 +62,5 @@
 @source "../../../../../@kolkrabbi/kol-shell/src";
 @source "../kol-store/src";
 @source "../../../../../@kolkrabbi/kol-store/src";
-@source "../kol-styleguide/src";
-@source "../../../../../@kolkrabbi/kol-styleguide/src";
 @source "../kol-workshop/src";
 @source "../../../../../@kolkrabbi/kol-workshop/src";

@@ -3,12 +3,13 @@ title: Archive
 type: index
 status: active
 created: 2026-12-03
-updated: 2026-12-03
-description: Every archive taken off this machine, and where files that are not in git live.
+updated: 2026-12-06
+description: Archives and files outside git
 aliases:
   - archive section
 tags:
   - domain/workflow
+  - domain/release
 related:
   - "[[../INDEX|Operations]]"
   - "[[01-archive-ledger|Archive ledger]]"

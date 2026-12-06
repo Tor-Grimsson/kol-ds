@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=1074-3221
+// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=2906-8513
 // source=packages/component/src/molecules/MediaTile.jsx
 // component=MediaTile
 import figma from 'figma'

@@ -1,4 +1,4 @@
-import { SpecimenSample } from '@kolkrabbi/kol-styleguide'
+import { SpecimenSample } from '../../showcase/src/specimen/index.js'
 
 export const Default = () => (
   <div className="w-[560px]">

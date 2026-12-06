@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 23 across 13 files in 9 apps
-- **Weighted inbound:** 43★ across 13 edges — 1×5★ · 2×4★ · 10×3★
-- **Used in:** kol-client, kol-client-ac, kol-client-acyr-website, kol-client-kolkrabbi, kol-editor, kol-labs-monorepo, kol-labs-single, kol-lightroom, kol-website
+- **Real-world usages found:** 1 across 1 files in 1 apps
+- **Weighted inbound:** 3★ across 1 edges — 1×3★
+- **Used in:** kol-website
 
 ## Who depends on this
 
@@ -12,19 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 5 | 3 | `kol-apps/kol-client/src/pages/foundations/ColorReasoning.jsx` |
-| 4 | 5 | `kol-apps/kol-client/src/pages/foundations/ColorTokens.jsx` |
-| 4 | 4 | `kol-apps/kol-client/src/pages/foundations/TypographySections.jsx` |
-| 3 | 2 | `kol-apps/kol-client/src/pages/foundations/ColorUI.jsx` |
-| 3 | 1 | `kol-apps/kol-client/src/components/framework/primitives/Accordion.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/components/primitives/Accordion.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/website/src/components/primitives/Accordion.jsx` |
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/src/components/primitives/Accordion.jsx` |
-| 3 | 1 | `kol-apps/kol-editor/_a-torg/_kol-packages-reference/kol-framework/src/primitives/Accordion.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-monorepo/packages/component/src/primitives/Accordion.jsx` |
-| 3 | 1 | `kol-apps/kol-labs-single/src/components/primitives/Accordion.jsx` |
-| 3 | 1 | `kol-apps/kol-lightroom/src/components/primitives/Accordion.jsx` |
-| … | | _1 more_ |
+| 3 | 1 | `kol-website/apps/web/src/components/sections/blocks/SectionFaq.jsx` |
 
 ## Import
 
@@ -34,36 +22,17 @@ import { AccordionPanel } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client/src/pages/foundations/ColorTokens.jsx`:
+From `kol-website/apps/web/src/components/sections/blocks/SectionFaq.jsx`:
 
 ```jsx
-<AccordionPanel title="Brand"     meta={`${BRAND.length} tokens`} defaultOpen>
-          <TokenTable rows={BRAND} />
-```
-
-From `kol-apps/kol-client-ac/src/components/primitives/Accordion.jsx`:
-
-```jsx
-<AccordionPanel>
-```
-
-From `kol-apps/kol-client/src/pages/foundations/ColorTokens.jsx`:
-
-```jsx
-<AccordionPanel title="Surfaces"  meta={`${UI_SURFACE.length} tokens`}>
-          <TokenTable rows={UI_SURFACE} />
-```
-
-From `kol-apps/kol-client/src/pages/foundations/ColorTokens.jsx`:
-
-```jsx
-<AccordionPanel title="Text"      meta={`${UI_INK.length} tokens`}>
-          <TokenTable rows={UI_INK} />
-```
-
-From `kol-apps/kol-client/src/pages/foundations/ColorTokens.jsx`:
-
-```jsx
-<AccordionPanel title="Structure" meta={`${UI_STRUCTURE.length} tokens`}>
-          <TokenTable rows={UI_STRUCTURE} />
+<AccordionPanel
+                key={i}
+                title={item.q}
+                meta={item.meta}
+                {...(singleOpen
+                  ? { open: open === i, onToggle: (next) => setOpen(next ? i : null) }
+                  : { defaultOpen: defaultOpen === i })}
+              >
+                {item.a}
+              </AccordionPanel>
 ```

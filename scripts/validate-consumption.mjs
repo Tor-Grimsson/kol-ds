@@ -46,7 +46,8 @@ const walk = (dir, out = []) => {
   return out
 }
 
-const EXEMPT_TOKEN = /var\(--kol-(content|pad|radius|z|spacing|font-family|palette|reveal|card-|dd-|shell-)/
+/* `app-focus` (2026-12-05): the focus ring is a box-shadow token, and no class draws it (kol-component's rows set it the same way) */
+const EXEMPT_TOKEN = /var\(--kol-(content|pad|radius|z|spacing|font-family|palette|reveal|card-|dd-|shell-|app-focus)/
 /* comments carry no chrome — a line that is a comment, or the comment segments
  * inside a line (`{/* … *\/}` in JSX), are stripped before the checks run */
 const stripComments = (line) => line.replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/\/\*[\s\S]*?\*\//g, '')

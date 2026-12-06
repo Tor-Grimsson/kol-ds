@@ -1,7 +1,7 @@
 /* taxonomy-ok: molecule — the rail kit's title line */
 
 /**
- * RailHeader — the rail kit's title line (RailKit 2026-10-24): title (helper-14 uppercase), a subtitle, the header's
+ * RailHeader — The rail's title line with its actions. the rail kit's title line (RailKit 2026-10-24): title (helper-14 uppercase), a subtitle, the header's
  * actions before the × (which Rail draws). The node Rail's `header` slot takes it; SettingsPanel wears it.
  *
  * `docked` (kolbox's rail header, W31.2 batch 5; a plain boolean since plan-2026-11-29-one-set-fold W4 run 1): the header
@@ -21,7 +21,7 @@ export default function RailHeader({ docked, variant, title, subtitle, actions, 
   if (docked ?? THEME_WORDS.includes(variant)) {
     const sm = size === 'sm'
     return (
-      <div className={`kol-rail-header--docked flex items-center ${sm ? 'items-start! gap-2 pt-[13px] pb-[9px] pr-2 pl-4' : 'h-12 gap-2 px-4'} ${className}`.trim()} data-rail-header>
+      <div className={`kol-rail-header--docked flex items-center ${sm ? 'items-start! gap-2 pt-[13px] pb-[9px] pr-2 pl-4' : 'h-12 gap-2 px-4'} ${className}`.trim()} data-rail-header data-rail-head>
         {leading}
         {sm ? (
           /* sm, the document header: the subtitle is a quiet line UNDER the title, as his reference draws it (2026-11-19);
@@ -43,7 +43,7 @@ export default function RailHeader({ docked, variant, title, subtitle, actions, 
     )
   }
   return (
-    <div className={`flex min-w-0 items-center gap-2 ${className}`.trim()}>
+    <div className={`flex min-w-0 items-center gap-2 ${className}`.trim()} data-rail-head>
       <div className="flex min-w-0 flex-1 flex-col">
         {title && <span className="kol-helper-14 uppercase text-emphasis">{title}</span>}
         {subtitle && <span className="kol-mono-12 text-meta">{subtitle}</span>}

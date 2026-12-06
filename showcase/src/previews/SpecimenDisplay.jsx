@@ -1,4 +1,4 @@
-import { SpecimenDisplay } from '@kolkrabbi/kol-styleguide'
+import { SpecimenDisplay } from '../specimen/index.js'
 import { INTER } from '../demo-data/specimen.js'
 
 export const stage = 'full'

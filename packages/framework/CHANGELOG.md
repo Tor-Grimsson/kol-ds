@@ -1,5 +1,34 @@
 # @kolkrabbi/kol-framework
 
+## 0.79.0 — 2026-12-06
+
+**BREAKING: two aliases dropped** (the retirement ledger, R3: past 30 days, nobody in the estate imports them).
+
+- `AppShell`: use `SiteLayout` (or `PageLayout`), same props. kol-shell's `AppShell` is a different component and is unchanged.
+- `BrandHero`: use `PageHero`, same props.
+
+Also in this version, from the `pnpm validate` pass (plan-2026-12-06-validate-green W4):
+
+- `SiteLayout`'s phone drawer button shows a `Tooltip` (Open navigation, Close navigation).
+- `LinkPreview`'s shadow is `--kol-shadow-float`, where it was a hand-typed `0 8px 24px` at 18 %.
+
+## 0.78.0 — 2026-12-05
+
+**BREAKING: `PortalFooter` reads no mark of its own.** The zero-prop footer's fallback `<img src="/identity/kolkrabbi/kolkrabbi-favicon.svg">` is gone: with `mark` not passed, the link beside the credit line is empty. Pass the mark (kol-identity's `kolkrabbi/kolkrabbi-favicon.svg?url` in a 32 `<img>`). The alias window announced in 0.77.0 is closed early, on his word.
+
+## 0.77.0 — 2026-12-05
+
+**`PortalFooter mark`** (plan-2026-12-05-brand-side-leaves-foundry-retires W5.1).
+
+- `mark` takes the minimal footer's mark as a node, drawn in the link where `/identity/kolkrabbi/kolkrabbi-favicon.svg` was (kol-identity's `kolkrabbi-favicon.svg?url` in a 32 `<img>`). Passing it does not turn on the full footer. Not passed, the path is read as before: an alias until 2027-01-04.
+- Comments only: `WebsiteLayout`'s intro loader is the site's own (the foundry package retired).
+
+## 0.76.0 — 2026-12-05
+
+**`installPointerFocus()`.** Pairs with kol-theme 0.254.0.
+
+- Call it once at boot (beside `applyTheme`) and the root carries `data-pointer-focus` from a pointer press until the next Tab. kolbox reads it to draw a focus ring on Tab only; other themes ignore it.
+
 ## 0.75.0 — 2026-12-03
 
 - **BREAKING (moved asset path): `PortalFooter`'s mark is `/identity/kolkrabbi/kolkrabbi-favicon.svg`**, no longer `/favicon/favicon.svg`. Serve kol-icons' `identity/kolkrabbi/kolkrabbi-favicon.svg` at that path. No repo in the estate renders this component, so it moves without an alias.

@@ -157,7 +157,7 @@ const USES = {
     ['kol-website', '/work · WorkDetail · /prints list'],
     ['kol-content', 'ParallaxShelf'],
   ],
-  showcaseCanvas: [['kol-foundry', 'TypefaceLibraryGridWithVariables']],
+  showcaseCanvas: [['kol-website', '/foundry · TypefaceLibraryGridWithVariables']],
 }
 
 function FactList({ rows }) {

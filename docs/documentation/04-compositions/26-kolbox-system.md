@@ -3,8 +3,8 @@ title: Kolbox system
 type: reference
 status: active
 created: 2026-11-18
-updated: 2026-11-29
-description: The kolbox look — docked rails on a warm ground, a solid accent, one floating surface — every part of it by family, where each lives and the props it maps
+updated: 2026-12-06
+description: The kolbox look, part by part
 aliases:
   - kolbox
   - kolbox look
@@ -50,7 +50,9 @@ and the document title.
 `size`, a button's role to `tone`, lit to `pressed`, a readout to `readout`, a section's title and actions to
 `label` and `end`, selected to `active`. The tables head each batch file in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/068-kolbox/kolbox-migration-retired/`.
 
-## The parts, by family
+## Parts
+
+The parts, by family.
 
 | Family | Parts (kolbox's name → KOL's) | Where | Batch |
 |---|---|---|---|
@@ -155,7 +157,9 @@ and handed to the editor as its `pages` prop. Each is built from the package par
 - **Seams still open**: `ColorInputRow`'s `picker` (a molecule cannot import the color popover organism), and kolbox's data shapes
   kept under the look (Menu's `groups`, the timeline's tracks in seconds). The batch file lists each. Kolbox's glyph names went 2026-11-19 (C9.2): its data carries the set's names and the kolbox parts take no `iconComponent`.
 
-## The shell: RailSwitcher and the three states
+## Shell
+
+RailSwitcher and the three states.
 
 From plan-2026-11-20-kolbox-everything-left W1 and W2, after Figma's shell (measured in Chrome 2026-11-20). There is no
 top rail: its file is in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/024-rail/top-rail-retired/`.
@@ -176,7 +180,9 @@ top rail: its file is in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/024-r
 The state, the floating choice and the sizes are kept in this browser profile's storage, as the rulers are. The View
 menu's rows are Figma's [35]: Minimize left navigation bar, Minimize UI, Show/Hide UI, Panels.
 
-## The behaviour set
+## Behaviour set
+
+The behaviour set.
 
 One set for every kolbox screen, carried by the shared parts so a fix reaches every place at once (plan
 2026-11-19-kolbox-whats-left T5; the audit's rows in [[../../operations/07-apps-tier/11-kolbox-audit|Kolbox audit]]).

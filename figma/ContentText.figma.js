@@ -3,7 +3,7 @@
 // component=ContentText
 import figma from 'figma'
 const instance = figma.selectedInstance
-const variant = instance.getEnum('variant', { "article": "article", "file": "file", "slide": "slide", "catalog": "catalog", "showcase": "showcase" })
+const variant = instance.getEnum('variant', { "article": "article", "file": "file", "slide": "slide", "catalog": "catalog", "showcase": "showcase", "showcaseCanvas": "showcaseCanvas" })
 const form = instance.getEnum('form', { "card": "card", "row": "row", "hero": "hero" })
 const title = instance.getString('title')
 export default {

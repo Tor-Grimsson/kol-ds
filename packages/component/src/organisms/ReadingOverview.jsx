@@ -6,7 +6,7 @@ import { floatSurfaceClass } from '../utilities/tone.js'
 /* taxonomy-ok: organism — the book's page: cover, metadata, the saved place, the two ways in */
 
 /**
- * ReadingOverview — A book before you open it: cover, what it is, and where you left it (float-everything W11 row 152,
+ * ReadingOverview — A book's cover, details and resume point. A book before you open it: cover, what it is, and where you left it (float-everything W11 row 152,
  * 2026-11-04 — style-float--kol-ds-ui W2.9 `Book overview`). The way back as a quiet float capsule over two columns: the
  * `cover` (300 × 420, the consumer's image) and, 52 off it, the title in the reading face at 52 / 1.45, the author in
  * `kol-app-window` (fg-64), the metadata as float Tags (md, 12 apart), the description in `kol-app-body-lg` (fg-64),

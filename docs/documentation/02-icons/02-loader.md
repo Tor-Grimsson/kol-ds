@@ -38,7 +38,7 @@ import { KOL_ICON_TAGS, getTags } from '@kolkrabbi/kol-icons'
 getTags('lab-flask') // ['lab', 'science', 'chemistry', 'bottle', 'experiment']
 ```
 
-- **Source:** `packages/icons/src/tags.json`, name to 2–6 lowercase tags, every glyph in all four sets (identity: every file in its folders).
+- **Source:** `packages/icons/src/tags.json`, name to 2–6 lowercase tags, every glyph in all four sets.
 - **What a tag is:** a synonym or a use a person types ("lab" for the flasks), never the name split again.
 - **Read by:** the showcase's ⌘K search (icon rows' keywords) and `IconBrowser`'s search (`searchKeys={['name', 'tags']}`).
 - **Gate:** `pnpm validate:icon-tags` (gate `icon-tags`) fails when a glyph has no entry or an entry names a glyph that is gone. A new SVG lands with its tags row.

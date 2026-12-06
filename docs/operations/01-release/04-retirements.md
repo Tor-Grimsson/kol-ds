@@ -3,7 +3,7 @@ title: Retirements
 type: reference
 status: active
 created: 2026-08-26
-updated: 2026-12-05
+updated: 2026-12-06
 audience: internal
 description: Every shipped alias and when it drops
 tags:
@@ -38,27 +38,13 @@ What counts as an alias is detected from source — a barrel line exporting one 
 | `MenuKolbox` | component | `Menu` — kolbox's menu is the one Menu (`groups`, check, shortcut, tag, flyouts, typeahead are every menu's) and its look the theme's (`--kol-menu-*`) (plan-2026-11-29-one-set-fold W3) | 2026-11-29 |
 | `MenuFolio` | component | `Menu` — Folio wears the kolbox theme, and the one Menu draws it (W3) | 2026-11-29 |
 | `KolboxShell` | component | `PanelShell` — the same shell, same props; the one panel shell under PopoverPanel, ModalShell, ModalDialog and useModal (plan-2026-11-29-one-set-fold 1.3) | 2026-11-29 |
-| `TypeSample` | foundry | `SpecimenSample` from `@kolkrabbi/kol-styleguide` — the same component, same props, plus `horizontal` (the Specimen kit's one code home, type-ramp plan 7.5) | 2026-11-14 |
-| `TypeSpecCard` | foundry | `SpecimenSample meta` from `@kolkrabbi/kol-styleguide` — re-exports `SpecimenSpec`, itself an alias of `SpecimenSample meta` since 2026-12-04; same props | 2026-11-14 |
-| `TypeSpecimenLive` | foundry | `SpecimenRamp rows` from `@kolkrabbi/kol-styleguide` — re-exports `SpecimenLive`, itself an alias of `SpecimenRamp rows` since 2026-12-04; `readMeta` moved with it (kol-foundry re-exports it) | 2026-11-14 |
-| `SpecimenSectionHeader` | foundry | `SpecimenHeader` from `@kolkrabbi/kol-styleguide` — every prop still works; now on kol-component's `SectionHeader`, the icon in the leading slot (left of the title), plus `controls` | 2026-11-14 |
-| `SpecimenWeights` | styleguide | `SpecimenRamp weights` — the same panel, same props (the Specimen fold, plan-2026-12-04-type-in-figma-one-ramp-one-specimen W3.2) | 2026-12-04 |
-| `SpecimenWeightsSection` | styleguide | `SpecimenRampSection weights` — the same section, same props | 2026-12-04 |
-| `SpecimenWeightsRow` | styleguide | `SpecimenRampRow weights` — the same row, same props | 2026-12-04 |
-| `SpecimenLive` | styleguide | `SpecimenRamp rows={[{ row: title, steps: specs }]}` — the specs become one ramp row of type classes (`{ className, sample, label }`), measured the same way; `description` still prints above it; `sansWeightNames`, `monoWeightNames`, `typefaceNames` and `sampleClassName` are no longer read (`readMeta` still takes them, now from `SpecimenRampRow.jsx`) | 2026-12-04 |
-| `SpecimenSpec` | styleguide | `SpecimenSample meta` — `label` and `meta` go on the sample, the inner `SpecimenSample`'s props with them; the same render | 2026-12-04 |
-| `SpecimenSampleGroup` | styleguide | a `flex flex-col` column of `SpecimenSample`s — it was that column and nothing else; the hairline is the samples' own rule | 2026-12-04 |
-| `SpecimenNote` | styleguide | `SpecimenFooterGroup notes={[{ label, text }]}` — the same note line, drawn by the group | 2026-12-04 |
-| `SpecimenFontFace` | styleguide | `SpecimenFontSheet faces={[font]} showFaces` — the same face block; a sheet with no `font` draws its faces alone | 2026-12-04 |
 | `PageHeader` from `@kolkrabbi/kol-shell` | 2026-09-03 | import it from `@kolkrabbi/kol-component` — same component, same props, plus `register` | moved, not aliased: shell peers on component so every consumer already has it (page-header-one-masthead) |
 | `ShellSidebar` | workshop | `ShellRail` — the same component, same props (a rail is a rail: "if it comes to view form the sides ITS RAIL") | 2026-11-08 |
 | `WorkshopSidebar` | workshop | `WorkshopRail` — the same composition, same props | 2026-11-08 |
 | `WorkshopDefaultSidebar` | workshop | `WorkshopDefaultRail` — the same composition, same props | 2026-11-08 |
 | `Icon` | icons | `IconLoader` — the same component, same props; kol-component re-exports both names | 2026-11-08 |
 | `Dialog` | component | `ModalDialog` — the same component, same props (a family leads with its word: Modal) | 2026-11-12 |
-| `LabWindow` | styleguide | `ModalLab` — the same component, same props; `/lab` ships both names | 2026-11-12 |
 | `FloatModule` | component | `RailFloat` — the same component, same props; kol-shell re-exports both names | 2026-11-12 |
-| `GeneratorRail` | design-editor | `RailSettings` — the same Rail, now on `RailFloat`; the `/generators` pack keeps `GeneratorRail` as a deprecated key (`GeneratorWindow`, `LayerEffectsWindow`, `ColorModesWindow` are now `ModalSettings`, `ModalLayerEffects`, `ModalColorModes`, 0.43.0) | 2026-11-12 |
 | `RailSection` | component | `LabeledControlSection` — the same component, same props (it has nothing to do with a Rail; "I never approved the rename"). kol-workshop's own `RailSection` is a different, nav component and keeps its name | 2026-11-08 |
 | `RailRow` | component | `SettingsRow` — the same component, same props. kol-workshop's own `RailRow` is a different, nav component and keeps its name | 2026-11-08 |
 | `QuickLookHeader` | component | `ModalHeader` — the same component, same props; the window row (`meta` · `nav` · `onMinimise` · `onClose`) in both looks | 2026-11-08 |
@@ -76,56 +62,23 @@ What counts as an alias is detected from source — a barrel line exporting one 
 | Dropdown `variant="raised"` | component | `tone="faint"` — the same oq-06 ground; the variant only ever differed by colour | 2026-10-31 |
 | `MenuDropdownNest` | component | `MenuFlyout` — same component, same props | 2026-10-31 |
 | `SegmentedToggle` | component | `ButtonGroup layout="joined"` — same props, same DOM; one component for a group of buttons (plan-2026-11-06-buttons-page 2.7) | 2026-11-06 |
-| `/kol-vector/form-*.svg` (public path) | styleguide | `/samples/shapes/form-*.svg` — `ColorLab`'s four forms, read from the consumer's public folder, moved with the rest of this repo's sample pictures (plan-2026-12-03-public-folder 2.3); the old path rides as a second mask layer until the drop | 2026-12-03 |
 | `kol-component/atoms/CloseButton` (deep path) | component | `kol-component/molecules/CloseButton` or the barrel — the file moved to `molecules/` (it composes Button and IconFrame); the old path is an `exports` alias | 2026-11-07 |
 | `kol-component/utilities/FullscreenOverlay` (deep path) | component | `kol-component/molecules/FullscreenOverlay` or the barrel — moved with CloseButton (it composes one; a utility may not import a molecule); kol-website and media-fixture import the old path | 2026-11-07 |
 | `kol-component/utilities/LoaderOverlay` (deep path) | component | `kol-component/molecules/LoaderOverlay` or the barrel — moved with FullscreenOverlay, which it wraps | 2026-11-07 |
-| `kol-dd-menu` | theme | `kol-menu-panel` — same rule (`Menu`'s panel) | 2026-10-31 |
 | `PageHeader` | component | `SectionText` with `level` (page · app · section · content) — `title` → `headline`, `subtitle` → `body`, `titleClass` → `headlineClass` | 2026-10-22 |
-| `PAGE_HEADER_ROLES` | component | `SECTION_TEXT_LEVELS` | 2026-10-22 |
 | `SideNav` | framework | `NavRail variant="site"` from kol-component (same props; kol-framework's `SideNav` keeps the react-router read and the ThemeToggle) | 2026-10-22 |
-| `PhoneNav` | shell | `AppFloatNav` — same props; `variant="nav"` is `variant="mobile"` | 2026-10-30 |
-| `PHONE_NAV_VARIANTS` | shell | `APP_FLOAT_NAV_VARIANTS` (`nav` is `mobile`) | 2026-10-30 |
-| `TransportPill` | shell | `AppFloatNav variant="transport"` — same props | 2026-10-30 |
-| `TypeScaleLab` | styleguide | `TypeLab` — the lab family's name (kol-styleguide/lab); same value, plus roles and leading | 2026-10-29 |
-| `typeScale` | styleguide | `typeLab(value).steps` | 2026-10-29 |
-| `typeScaleCss` | styleguide | `typeLabCss` (which also emits the faces, the roles and a `.type-<role>` class each) | 2026-10-29 |
-| `DEFAULT_TYPE_SCALE` | styleguide | `DEFAULT_TYPE_LAB` | 2026-10-29 |
-| `deriveColorLab` | styleguide | `colorLab` | 2026-10-29 |
-| `DEFAULT_PALETTE` | styleguide | `DEFAULT_COMBO_LAB` | 2026-10-29 |
-| `generatePalette` | styleguide | `generateColors` (colorLab.js — the one colour engine: OKLCH, base is colour 1, 2–8 colours, jobs by look) | 2026-10-29 |
-| `LockupBuilder` | styleguide | `LockupLab` — same props | 2026-10-29 |
-| `TypeBlock` | styleguide | `BlockType` — same component, same props; named group-word-first (LayoutGroup) | 2026-10-31 |
-| `Swatch` | styleguide | `BlockSwatch` — same component, same props, plus `variant="cell"` | 2026-10-31 |
-| `LogoCard` | styleguide | `CardLogo` — same component, same props, plus `variant="plate"` | 2026-10-31 |
-| `BrandGuide` | styleguide | `LayoutGuide` — same component, same props; also from `@kolkrabbi/kol-styleguide/layout` | 2026-10-31 |
-| `DocumentIndex` | styleguide | import it from `@kolkrabbi/kol-framework` — same component, same props, plus `variant="table"` | 2026-10-31 |
-| `Logomark` | component | `VectorLoader` — the same component, any SVG by URL; `src` is the URL (`svgUrl` still works) | 2026-10-28 |
-| `BrandHero` | framework | `PageHero` | 2026-09-03 |
 | `SubPageHero` | framework | `PageHero` (`backTo` / `backLabel` kept) | 2026-09-03 |
-| `AppShell` | framework | `PageLayout` (+ `pageWash`, `bare`; kol-shell's `AppShell` is a different component, unchanged) | 2026-09-03 |
 | `PageLayout` | framework | `SiteLayout` — the same frame, named for the rail variant it frames (`variant="site"`); `AppShell` now aliases `SiteLayout` too | 2026-10-24 |
 | `TabChips` | component | `TabsRow variant="chip"` (same props) | 2026-10-17 |
-| `MobileTabBar` | component | `TabsRow variant="stacked" placement="phone"` (same props; `TABBAR_H` from TabsRow) | 2026-10-17 |
 | `TabStrip` | shell | kol-component's `TabsRow variant="text"` (`options` → `tabs`) | 2026-10-17 |
 | `ShellDrawer` | component | `Rail` (same props, plus `side="top"` · `mode="push"` · `resizable`) | 2026-10-17 |
 | `ShellSearchOverlay` | component | `CommandOverlay` (same props, plus `mode` · `shortcuts` · `currentPath`) | 2026-10-17 |
-| `ColorLoader` | foundry | `LoaderIntro` | 2026-09-30 |
-| `IntroLoader` | foundry | `LoaderIntro` | 2026-10-17 |
 | `DropdownTagFilter` | component | `SettingsMulti` (`selectedValues` → `selected`, `onChange` → `onToggle`; the standard `Dropdown`'s variants, tones and radius) | 2026-10-01 |
-| `HlsVideo` | component | `BackgroundVideo` — same component, same props; it is a utility now, not an atom | 2026-10-02 |
-| `ProfileAvatar` | styleguide | `BrandAvatar` — same component, same props | 2026-10-02 |
 | `Fader` | hardware | `Slider variant="panel"` (kol-component) — same props | 2026-10-02 |
 | `Knob` | hardware | `Knob variant="panel"` (kol-component) — same props; `variant` (the label placement) is `labelPlacement` | 2026-10-02 |
-| `RotaryDial` | component | `Knob` — same component, same props; the ring-and-disc is `variant="dial"`, the default | 2026-10-02 |
 | `PanelLabel` | hardware | `LabeledControl variant="panel"` (kol-component) — same props; `horizontal` is `labelPosition="right"` | 2026-10-02 |
-| `VideoSheet` | component | `MediaPlayer variant="video" frame={…}` — same props | 2026-10-02 |
-| `AudioSheet` | component | `MediaPlayer variant="audio" frame={…}` (`onDuration(s)` → `onMeta({ len })`) | 2026-10-02 |
-| `AudioPreview` | component | `MediaPlayer variant="audio"` (`onDuration(s)` → `onMeta({ len })`) — the transport is `PlaybackBar` | 2026-10-02 |
 | `Canvas` | component | `CanvasEditor` — same component, same props; the artboard of the canvas family (`CanvasStudio` is the dotted surface, both on `useCanvasViewport`) | 2026-10-23 |
 | `PanZoomViewport` | component | `CanvasEditor panEnabled` — the pan and zoom are `useCanvasViewport`'s, shared with `CanvasStudio`; same props on the editor | 2026-10-23 |
-| `PanViewport` | component | `CanvasEditor panEnabled` — pan only was a third of the viewport; the engine carries pan and zoom | 2026-10-23 |
-| `AudioPlayer` | component | `MediaPlayer variant="audio"` — the native strip is `PlaybackBar`; the label is the caller's | 2026-10-02 |
 | `MediaPicker` | component | `MediaLibrary variant="modal"` | 2026-08-01 |
 | `FullBleedHero` | component | `SectionHero` | 2026-08-26 |
 | `FeatureSplit` | component | `SectionSplit` (`flip` → `align="left"`) | 2026-08-26 |
@@ -136,9 +89,40 @@ What counts as an alias is detected from source — a barrel line exporting one 
 | `CardFeatureItem` | component | `SectionCardItem` | 2026-08-26 |
 | `NewsletterBand` | component | `SectionNewsletter` (`title` → `headline`, `description` → `body`) | 2026-08-27 |
 | `BentoCard` | component | `TiltBento` (the Tilt family) | 2026-08-27 |
-| `KOL_ICON_SET_V1` | icons | `KOL_ICON_SET_INTERFACE` — the set was renamed, the icon names did not change | 2026-09-30 |
-| `KOL_ICON_SET_V1_NAMES` | icons | `KOL_ICON_SET_INTERFACE_NAMES` | 2026-09-30 |
-| `KOL_ICON_SET_V1_META` | icons | `KOL_ICON_SET_INTERFACE_META` | 2026-09-30 |
+
+## kol-foundry leaves
+
+2026-12-05, plan-2026-12-05-brand-side-leaves-foundry-retires W1 (his word: *"foundry is owned by website so we can retire foundry as a package right?"*): `@kolkrabbi/kol-foundry` left this repo whole at 0.17.0, its last version. Nothing in the estate imported it: kol-website copied the files it uses at 0.12.0 into `apps/web/src/components/foundry/`, and the showcase, `apps/layouts` and the workbench were its only users here. Its six aliases left with it, never dropped one by one: `TypeSample`, `TypeSpecCard`, `TypeSpecimenLive` and `SpecimenSectionHeader` (their replacements are kol-styleguide's `SpecimenSample`, `SpecimenSample meta`, `SpecimenRamp rows` and `SpecimenHeader`, which ship unchanged), and `ColorLoader` and `IntroLoader` (aliases of `LoaderIntro`, which retired with the package: no KOL package and no consumer imports it, and kol-website runs its own `WebsiteIntroLoader`). The package, the showcase's foundry set, 20 previews and 26 usage pages, two workbench stories, the four font files in `public/fonts/` only its `typefaceConfig` loaded (`SpecialGothic-Regular.ttf`, `TGDylgjur-Regular.otf`, `TGGullhamrarVF.ttf`, `TGTrollatunga-Regular.otf`) and `04-compositions/05-foundry-system.md` are in `_local/retired/140-foundry-package/`, every edited file as it was in `before/`. kol-theme keeps `kol-components-foundry.css`: the website's copy still wears its classes.
+
+## Brand side
+
+The brand side leaves for kol-branding.
+
+2026-12-05, plan-2026-12-05-brand-side-leaves-foundry-retires W4 (his word: *"we should for sure have the atomic bases and all that, but we dont need letter layouts, brand guide sets styleguide set and all that. I'd much rather give that to its own repo"*): six packages left this repo whole, each published from kol-branding under the same name the same day, so no consumer edits an import: `@kolkrabbi/kol-styleguide` 0.32.1, `kol-brand-template` 0.5.2, `kol-brand` 0.2.2, `kol-print` 0.1.2, `kol-deck` 0.4.3 and `kol-resume` 0.2.2. Their 24 alias rows left with them, never dropped one by one, all kol-styleguide's: the eight Specimen-fold names (`SpecimenWeights`, `SpecimenWeightsSection`, `SpecimenWeightsRow`, `SpecimenLive`, `SpecimenSpec`, `SpecimenSampleGroup`, `SpecimenNote`, `SpecimenFontFace`), `LabWindow`, the `/kol-vector/form-*.svg` public path, the lab family's old names (`TypeScaleLab`, `typeScale`, `typeScaleCss`, `DEFAULT_TYPE_SCALE`, `deriveColorLab`, `DEFAULT_PALETTE`, `generatePalette`, `LockupBuilder`), the group-word-first names (`TypeBlock`, `Swatch`, `LogoCard`, `BrandGuide`), `DocumentIndex` (kol-framework's, which ships unchanged) and `ProfileAvatar`. kol-branding's ledger carries them from here. The showcase keeps an unpublished copy of the ten Specimen components with their eight aliases (`showcase/src/specimen/`, his word: *"leave them in kol-styleguide, and just have a unpublished copy in showcase"*), so the type pages read their own copy. One staying package reads a moved one from npm: kol-workshop's `ShellLayout` imports `Asset` from `@kolkrabbi/kol-brand/svg` (`^0.2.2`) until the bases take the mark as a slot (W5, done 2026-12-05; the read and the dependency left in kol-workshop 0.52.0 the same day, see The identity marks leave for kol-branding). The packages, the showcase's styleguide set, 62 previews and the presentation tool one of them mounted, 14 usage pages, the resume fixture, four package-about pages, the four `public/samples/shapes/form-*.svg` files only `ColorLab` loaded, and the docs `05-brand/` and `04-compositions/10-styleguide-system.md`, `20-document.md`, `21-print.md`, `22-resume.md` (kol-branding holds copies under `docs/documentation/03-brand-kit/` and `04-brand-compositions/`) are in `_local/retired/141-brand-packages/`, every edited file as it was in `before/`. kol-theme keeps `kol-components-styleguide.css` and the `kol-brand` and `kol-styleguide` lines of `kol-sources.css`: the packages' consumers still wear those classes. `pnpm validate:no-middots`, which only read kol-styleguide, now reads the showcase's Specimen copy.
+
+## Identity marks
+
+The identity marks leave for kol-branding.
+
+2026-12-05, plan-2026-12-05-brand-side-leaves-foundry-retires W5 (his word: *"we could also use the opertunity and remove identity to kol-branding?"*): the identity marks moved to `@kolkrabbi/kol-identity` 0.1.0, published from kol-branding the same day, holding every file of kol-icons' `src/kol-icon-set-identity/` byte for byte in the same 13 folders (`apps`, `brand`, `foundry`, `fxr`, `kol-ds`, `kolkrabbi`, `metric`, `mirror`, `monitor`, `r2b2`, `record`, `studio`, `workshop`: 99 SVGs, 77 PNGs, 11 ICOs) and the tags. `<IconLoader name="fxr" />` becomes `<IconIdentity name="fxr" />` (same props, same markup), and `@kolkrabbi/kol-icons/identity/<id>/<file>` becomes `@kolkrabbi/kol-identity/svg/<id>/<file>`. The bases take a mark as a node instead of looking one up (`RailSwitcher mark`, `mark.icon` as a node, `ShellLayout siteMark` and `mark`, `PortalFooter mark`). `apps/identity`, the set reviewed whole, is kol-branding's: it is in `_local/retired/145-identity-app/`. kol-fxr, kol-website, kol-monitor and kol-mirror were each told through the lobby (`IdentityMarksMoveToKolIdentity`, receipts in `lobby/outbox/`); kol-atlas reads no mark. This repo moved first: `apps/` and `showcase/` read their own marks from kol-identity (exact 0.1.0, a dependency of the apps, the showcase, the workbench and the root's scripts, never of a package).
+
+**Dropped the same day, not windowed** (his word, 2026-12-05: *"ok do it then? whats the blocker"*, finished now as the styleguide and foundry CSS were). Nobody in the estate imported `@kolkrabbi/kol-icons/identity/`; kol-fxr reads `fxr` by name in three places (`src/editor/ui/HomeRail.jsx:140` and `:144`, `src/editor/pages/Home.jsx:619`) and was told on its ticket before its next kol-icons bump. What left, each flagged BREAKING in its changelog:
+
+- kol-icons 0.81.0: `src/kol-icon-set-identity/` and `src/sets/identity.js`; the `identity` set chunk in `IconLoader`; `user-interface` and `metrics` from `RENAMED_ICONS` (kol-identity carries them as `RENAMED_IDENTITY`); `IDENTITY_NAMES` and the `identity` branch of `setOf`; `KOL_ICON_SET_IDENTITY`, `KOL_ICON_SET_IDENTITY_NAMES`, `KOL_ICON_SET_IDENTITY_META` and its spread in `KOL_ICON_META`; the 84 identity entries of `tags.json`; the `./identity/*` export.
+- kol-workshop 0.52.0: `ShellLayout`'s built-in KOLKRABBI and WORKSHOP wordmarks and the `@kolkrabbi/kol-brand` dependency; `siteMark` and `mark` not passed draw nothing.
+- kol-framework 0.78.0: `PortalFooter`'s `/identity/kolkrabbi/kolkrabbi-favicon.svg` fallback; `mark` not passed leaves the link empty.
+- kol-component 0.410.0 (comments only): `RailSwitcher markIcon` and a string `mark.icon` keep naming your icons; an identity mark's name there stops resolving.
+- Scripts: the render left for kol-branding the same day (`scripts/render-identity.mjs` there, beside the marks; here `pnpm identity:copy` copies the head files out of the installed package, and the old script is in `_local/retired/150-identity-render/`). `copy-identity.mjs` and `validate-public.mjs` read `node_modules/@kolkrabbi/kol-identity/src/kol-icon-set-identity` (`@kolkrabbi/kol-identity` 0.1.0 a root devDependency); `validate-icon-tags.mjs` and `icon-set.mjs` list four sets.
+- Docs: the inventory's Identity set section, `02-icons/05-app-icons.md` and the icons INDEX's owner line (kol-branding holds the owner's copy); `07-apps-tier/10-save-to-home-screen.md` points at kol-identity.
+- Showcase: the `kol-icon-set-identity` entry of `nav/icon-sets.js` and `nav/icon-categories.js`, and the gallery's alias line. The workbench's minimal `PortalFooter` story passes kol-identity's favicon as `mark`.
+
+Everything that left, and every edited file as it was in `before/`, is in `_local/retired/149-identity-set/`.
+
+## Styleguide CSS
+
+2026-12-05, plan-2026-12-05-brand-side-leaves-foundry-retires (the brand CSS, the last parked item; his word: finished now, not windowed): `kol-components-styleguide.css` (484 lines, 51 classes; the mood tiles, the combo lab, the anatomy samples, the lab window) left kol-theme in 0.256.0, flagged BREAKING. `@kolkrabbi/kol-styleguide` 0.33.0, published from kol-branding, ships the same rules in its own `src/kol-styleguide.css`, imported by its components, so a consumer adds nothing but bumps both together. `kol-sources.css` lost its `kol-brand` and `kol-styleguide` `@source` pairs. No base, showcase page or app here used one of its classes outside those parts. The file is in `_local/retired/147-styleguide-css/`. Done the same day, so there is no drop date and no alias. kol-website and kol-atlas are ticketed (`StyleguideCssInItsPackage`).
+
+**`kol-components-foundry.css` left too** (304 lines, the type specimen rows and the font viewer), in kol-theme 0.257.0, flagged BREAKING, once kol-website's `FoundryCssComesHome` closed: kol-website holds the rules as `apps/web/src/components/foundry/kol-foundry.css`. Nothing in kol-ds-ui used the file; the showcase's Specimen copy carries its three rules itself (`showcase/src/index.css`). The file is in `_local/retired/148-foundry-css/`. Done, no drop date.
 
 ## Props
 
@@ -172,6 +156,7 @@ Aliases the gate cannot see — a prop value is not an export. Same lifetime, ke
 | `ButtonSplit variant="kolbox"` and `variant="folio"` | component | `kolbox`: the host-menu shape, picked by `onMenu`; `folio`: the default, its own menu from `items` at `placement` (`bottom-end`, the list's right edge under the split's); `iconOnly` is every split's icon form (W3 run 2) | 2026-11-29 |
 | `AccountMenu variant="kolbox"` | component | `compact` — the chip, the trigger only (W3 run 2) | 2026-11-29 |
 | `TabsRow variant="kolbox"` | component | `variant="track"` — the same track at `size` sm or md (W3 run 2) | 2026-11-29 |
+| `TabsRow look` | component | `variant` — the same values; `variant` wins when both are passed (the user, 2026-10-30: *"USE VARIANT"*). Its `@deprecated` tag in TabsRow's doc block read as the whole component's, so the gate took `TabsRow` and its nine phone-bar constants for aliases; the tag is plain words now (2026-12-06) | 2026-10-30 |
 | `TabsDocument variant="kolbox"` and `variant="folio"` | component | nothing: one strip, its look the theme's (`--kol-doctabs-*`); Folio's own strip (the old default) is dropped (W3 run 2) | 2026-11-29 |
 | `FindBar variant="kolbox"` and `variant="folio"` | component | nothing: one bar, its look the theme's (`--kol-find-bar-line`); Folio's own bar is dropped (W3 run 2) | 2026-11-29 |
 | `MenuBar variant="kolbox"` and `variant="folio"` | shell | `variant="rail"` — the top rail's bar, `menus` and `children`; Folio's own bar with inline lists is dropped (W3 run 2) | 2026-11-29 |
@@ -221,7 +206,6 @@ Aliases the gate cannot see — a prop value is not an export. Same lifetime, ke
 | `Button variant="secondary"` | component | `tone="inverted"` — `secondary` painted the inverted fill; tone `secondary` is the page surface | 2026-10-01 |
 | `Button variant="control"` | component | `tone="ghost"` | 2026-10-01 |
 | `SectionText level` · `PageHeader level` | component | `variant` — same values (page · app · section · content · document); `variant` is the only word for a variant (user 2026-10-31). Still read by kol-shell (CatalogPage, AppStudio, HubDev, StudioDetail) and kol-framework (DocumentIndex) until their next release | 2026-10-31 |
-| `RailHeader` | component | `Header variant="property"` — the same row; `actions` → `end`, `folded` / `onFold` → `collapsedV` / `onCollapseV` (plan-2026-11-12-one-header W1.1). RailHeader's default title line stays | 2026-11-12 |
 | `ModalHeader` window row (`onMinimise` · `onClose`) | component | `Header variant="modal"` — the same row; `actions` → `end`. ModalHeader's menu row and default window row stay | 2026-11-12 |
 | `foldable` · `folded` · `defaultFolded` · `onFold` on `RailFloat` · `NavRail` · `PropertyRail` | component · shell | `collapsibleV` · `collapsedV` · `defaultCollapsedV` · `onCollapseV` — collapse-v, the Rail collapses up to its header bar (plan-2026-11-12-one-header W2.1: *"we dont say 'folded'… we say EXPAND COLLAPSE"*) | 2026-11-12 |
 | `foldable` · `folded` · `onFoldChange` on `AppFloatNav variant="transport"` | shell | `collapsibleH` · `collapsedH` · `onCollapseH` — collapse-h; the inline capsule collapses to the play/pause + timecode (plan-2026-11-12-one-header W11) | 2026-11-13 |
@@ -251,7 +235,9 @@ Type and chrome classes retire the same way — the marker line above the rule i
 | `kol-content-card--kolbox` | theme | `kol-content-card--record` — the same record card, every rule; restored as an alias 2026-12-04 because the W5 rename (2026-11-29) shipped the old name removed and kol-fxr's own file cards, which wear KOL's classes, lost their corners, line and type with no error (ContentCardClassRenameAnnounced) | 2026-12-04 |
 | `kol-color-popover-rule--kolbox` | theme | `kol-color-popover-rule` — the same rule between the picker and the swatches, its kolbox line too; restored as an alias 2026-12-05 because the W5 rename (2026-11-29) shipped the old name removed while kol-fxr's `PopoverPaint` still draws its rule with it (plan-2026-12-05-closing-type-float-tickets W4.1). The other six names that rename shipped with no alias (`kol-tree-row--kolbox-{xs,sm,md,lg}`, `kol-tree-row-count--kolbox`, `kol-table--kolbox`, `kol-section-text--kolbox`, `kol-codeblock--folio`, `kol-figure--folio`, `kol-color-picker--folio`) have 0 consumer uses and stay gone | 2026-12-05 |
 
-## Theme names — 2026-11-29
+## Theme names
+
+2026-11-29.
 
 plan-2026-11-29-one-set-fold W6: the theme words leave the names. Each old name keeps working until **2026-12-29**: the properties in a block marked `retirement aliases` in each kol-theme file, the old classes as second selectors marked `alias`, the old attributes still stamped beside the new. Full table for consumers: `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/101-one-set-fold/w6-renames.md`. kol-fxr sets two old names on its own elements (`--kol-kolbox-ctl` on body, `--kol-folio-*` on `.write-type`): those overrides still land for the window, and a host moving them should move to the new name only after the drop or set both.
 
@@ -310,7 +296,9 @@ plan-2026-12-05-closing-type-float-tickets W1.2 (ships in kol-theme 0.252.0): th
 | `--kol-font-family-sans-gothic` | theme | `--kol-font-family-sans-set` — the same value in every font mode (TG Rot, Special Gothic, Inter, JetBrains Mono, TG Malromur); the old name reads the new one at the root | 2026-12-05 |
 | `kol-type-sans-gothic-classes.css` | theme | `kol-type-sans-classes.css` — the same 48 `.kol-sans-*` classes; the old file imports the new | 2026-12-05 |
 
-## Icon names — 2026-11-28
+## Icon names
+
+2026-11-28.
 
 kol-icons, interface set (plan-2026-11-23-icons-to-code W16.5). The iconset file's Interface page is the set; these names left it with no successor drawing. Their files are in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/003-icons/icons-interface/retired/`, out of the tree since 2026-11-28 and not yet published. The rule is the ledger's: they drop from a release only after the estate scan on the iMac (`pnpm retirements`) shows who still names them; this gate reads barrel exports, and an icon name is not one, so the lists are kept here by hand and come off when that release ships.
 
@@ -320,7 +308,9 @@ kol-icons, interface set (plan-2026-11-23-icons-to-code W16.5). The iconset file
 - **The 21 held, settled the same day (round 2):** back on the page and drawn from it: `check`, `gear`, `maximize`, `rectangle`, `sync`, `circles-three`, `rabbit`, `view-list`, `line`, `star-solid`. Aliases now, their tags on the target, files in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/003-icons/icons-interface/retired/held/`: `checklist` to `list-checks`, `drag-handle` to `grip-vertical`, `journal` to `notebook`, `more-circle` to `more-horizontal`, `stopwatch-solid` to `stopwatch`, `toggle-square-solid` to `toggle-on`, `chart-line-simple` to `chart-line`, `cloud-gear` to `cloud`, `folder-tree` to `tree`, `grid-horizontal` to `grip-horizontal`. `alert-triangle` was an alias of `triangle` for an hour; since W17.1 it is his own drawing on the page, a real file again with its `-solid`. No `held` folder is left.
 - **Round 2, also:** `folder-gear` left the page and is an alias of `folder`. `user-circle` drew the same as `circle-user` and is its alias, file in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/003-icons/icons-interface/retired/circle/`. Signal's plain shapes resolve to Interface, the base set: `ascii-backslash` to `backslash`, `ascii-pipe` to `pipe`, `ascii-dot` to `dot`, `ascii-block` to `rectangle`, `ascii-block-solid` to `square-solid`, `dither-diamond` to `instance-inset`, `dither-diamond-solid` to `instance-inset-solid`; files in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/003-icons/icons-interface/retired/signal/`. These are permanent aliases in `aliases.json`, not drops, so no consumer breaks.
 
-## Icon names — 2026-12-05
+## Icon renames
+
+2026-12-05.
 
 kol-icons, editor set (plan-2026-12-05-closing-type-float-tickets W3.1; ships in kol-icons 0.78.0). The `kolbox` folder of `kol-icon-set-editor` is gone; he crossed out 22 of its 32 drawings. Every old name still loads. These are permanent aliases in `packages/icons/src/aliases.json`, not drops, so no consumer breaks; the files are in `_local/retired/135-kolbox-icon-folder/`. Each target was picked by looking at the drawings across all the sets (`_local/tmp/022-closing-plan-pictures/003-kolbox-icons-replacements.png`), and is his to rule on.
 
@@ -348,7 +338,28 @@ kol-icons, editor set (plan-2026-12-05-closing-type-float-tickets W3.1; ships in
 
 No twin in the sets, held on the old drawing in `design` until he rules: `layer-autolayout`, `layer-section`, `no-paint`. The ten kept (`background-blur`, `brand-flow`, `collapse-all`, `export`, `flatten`, `layer-absolute`, `layer-blur`, `layer-text`, `paint-gradient`, `paint-video`) moved to `design` under their own names; a name is flat, so nothing that loads them changes.
 
+## Incidents
+
+Old names that gained a feature while already on the ledger. The rule (R4) is that an old name only waits to be removed. These six are past and cannot be undone, and each name is still imported, so it cannot drop yet. The gate skips an incident listed here by name and version; a new one still fails.
+
+| Old name | Package version | Date |
+|---|---|---|
+| `PageHeader` | 0.324.0 | 2026-10-31 |
+| `SideNav` | 0.54.0 | 2026-10-24 |
+| `TabChips` | 0.317.3 | 2026-10-30 |
+| `ShellDrawer` | 0.333.1 | 2026-11-03 |
+| `Fader` | 0.8.0 | 2026-10-28 |
+| `Knob` | 0.8.0 | 2026-10-28 |
+
 ## History
+
+- 2026-12-06 — **19 aliases dropped, R3: past 30 days, nobody in the estate imports them** (plan-2026-12-06-validate-green 3.1). Each export left its barrel, flagged BREAKING in its changelog, its row left the table above: kol-component 0.412.0 `AudioPlayer`, `AudioPreview` and `AudioSheet` (use `MediaPlayer variant="audio"`, `frame` for the window, `onDuration(s)` is `onMeta({ len })`), `VideoSheet` (`MediaPlayer variant="video" frame`), `HlsVideo` (`BackgroundVideo`), `Logomark` (`VectorLoader`), `MobileTabBar` (`TabsRow variant="stacked" placement="phone"`), `PAGE_HEADER_ROLES` (`SECTION_TEXT_LEVELS`), `PanViewport` (`CanvasEditor panEnabled`) and `RotaryDial` (`Knob`, with its `./atoms/RotaryDial` deep path); kol-framework 0.79.0 `AppShell` (`SiteLayout`, or `PageLayout`; kol-shell's `AppShell` is a different component and stays) and `BrandHero` (`PageHero`); kol-shell 0.143.0 `PhoneNav` (`AppFloatNav`, `nav` is `mobile`), `PHONE_NAV_VARIANTS` (`APP_FLOAT_NAV_VARIANTS`), `TransportPill` (`AppFloatNav variant="transport"`) and its `Logomark` re-export; kol-icons 0.82.0 `KOL_ICON_SET_V1`, `KOL_ICON_SET_V1_NAMES` and `KOL_ICON_SET_V1_META` (the `KOL_ICON_SET_INTERFACE` names); kol-theme 0.258.0 the class `kol-dd-menu` (`kol-menu-panel`), the class baseline rewritten. Nothing in this repo imported or rendered any of them (only comments named them). `MobileTabBar.jsx`, `PhoneNav.jsx`, `TransportPill.jsx`, the showcase's `BrandHero.mdx`, and every edited file as it was (`before/`) are in `_local/retired/152-aliases-dropped/`. Two ghost rows left the tables the same day (3.2): `GeneratorRail` (kol-design-editor's, which no barrel here ships: the editor left this repo) and `RailHeader` (a live component, never marked as an alias; the row, which mapped it onto `Header variant="property"`, is in `before/`). The ten R1 lines on `TabsRow`, its seven `TABBAR_*` constants and `tabbarPillWidth` and `tabbarPillSlot` were not aliases: see the `TabsRow look` row under Props.
+- 2026-12-05 — **the identity set dropped from kol-icons, not windowed** (his word: *"ok do it then? whats the blocker"*): kol-icons 0.81.0, kol-workshop 0.52.0 (no kol-brand dependency), kol-framework 0.78.0 and kol-component 0.410.0, each BREAKING; the four Props rows are gone; the section The identity marks leave for kol-branding says what left. Everything is in `_local/retired/149-identity-set/`.
+- 2026-12-05 — **the foundry CSS left kol-theme** (0.257.0, BREAKING): kol-website holds it (`FoundryCssComesHome`, closed); nothing in kol-ds-ui used it.
+- 2026-12-05 — **the styleguide CSS left kol-theme** (0.256.0, BREAKING): kol-styleguide 0.33.0 ships it; the kol-brand and kol-styleguide `@source` pairs are out of `kol-sources.css`; `kol-components-foundry.css` stays until kol-website's `FoundryCssComesHome` closes.
+- 2026-12-05 — **the identity marks left for kol-branding** (plan-2026-12-05-brand-side-leaves-foundry-retires W5): `@kolkrabbi/kol-identity` 0.1.0 holds them; kol-icons' identity set is an alias until 2027-01-04; four bases take the mark as a node (`RailSwitcher mark`, `mark.icon` as a node, `ShellLayout siteMark` and `mark`, `PortalFooter mark`), their by-name reads four Props rows; `apps/identity` to `_local/retired/145-identity-app/`. The section The identity marks leave for kol-branding above has the drop's steps.
+- 2026-12-05 — **the brand side left for kol-branding** (plan-2026-12-05-brand-side-leaves-foundry-retires W4): `kol-styleguide`, `kol-brand-template`, `kol-brand`, `kol-print`, `kol-deck` and `kol-resume`, published from kol-branding from today, and kol-styleguide's 24 alias rows; the section The brand side leaves for kol-branding above says where everything went.
+- 2026-12-05 — **kol-foundry retired from this repo** (plan-2026-12-05-brand-side-leaves-foundry-retires W1): the package at 0.17.0, its six alias rows (`TypeSample`, `TypeSpecCard`, `TypeSpecimenLive`, `SpecimenSectionHeader`, `ColorLoader`, `IntroLoader`) and `LoaderIntro` left together; the section kol-foundry leaves above says where everything went. The foundry system is kol-website's.
 
 - 2026-12-05 — **The editor set's `kolbox` folder is gone** (plan-2026-12-05-closing-type-float-tickets W3.1): 19 names are aliases (above), three held, ten moved. The same day (W3.1b, W4.2) `collapse-all` and `collapse-layers` were redrawn as one pair, the transport row took play's footprint and the carets play's triangle; every file redrawn is in `_local/retired/136-closing-icons-redrawn/before/`.
 

@@ -5,7 +5,7 @@ import { MenuFloatRows } from '@kolkrabbi/kol-component'
 /* taxonomy-ok: molecule — a round Button that opens the More sheet's rows */
 
 /**
- * FloatActionMenu — The masthead's round button and its sheet (FloatActionMenuExport, kol-website 2026-11-04 — lifted as is
+ * FloatActionMenu — A round masthead button and its menu. The masthead's round button and its sheet (FloatActionMenuExport, kol-website 2026-11-04 — lifted as is
  * from HubHome's private `HomeMenu`, which it still is): the inverted round button, × while its sheet is open, the sheet
  * beside it to the LEFT, top edges on one line, 12 off (user 2026-10-23), the phone More's rows. The catalog's
  * VariantsButton shape. FloatLayout draws it at the bar's end from `bar.menu`.

@@ -5,7 +5,7 @@ import { MenuFloatRows, MenuFloat } from '@kolkrabbi/kol-component'
 /* taxonomy-ok: molecule — a float Button that opens the More sheet's rows */
 
 /**
- * RailTrigger — The rail's hidden state (float-everything W9 row 129, 2026-11-04): no rail space is reserved — one 44
+ * RailTrigger — A corner button that opens the hidden rail. The rail's hidden state (float-everything W9 row 129, 2026-11-04): no rail space is reserved — one 44
  * float button at the page's corner, the breadcrumb beside it (`kol-app-hint`, oq-64), and a press opens the whole
  * nav as a float card over the page (the title with its ×, then the rail's rows as the float menu — a row with `sub`
  * opens its level in place). Escape and an outside press close it; a pick routes and closes. `AppShell railTrigger`
@@ -23,8 +23,10 @@ import { MenuFloatRows, MenuFloat } from '@kolkrabbi/kol-component'
  * @param {boolean|Object} [motion=true]  the card's enter and leave and the button's states: `true` the `--kol-float-*` tokens ·
  *                                `false` none · `{ duration, ease }` per app (FloatActionStatesAndMotion, 2026-11-04)
  * @param {string}   className
+ * @param {ElementType} iconComponent  icon renderer seam for the items' `icon` names (default kol-icons `IconLoader`), AppHub's
+ *                                seam and contract: it gets `{ name, size, className }`
  */
-export default function RailTrigger({ items = [], currentPath = '/', onNavigate, title, breadcrumb, surface = 'solid', onRestore, motion = true, className = '' }) {
+export default function RailTrigger({ items = [], currentPath = '/', onNavigate, title, breadcrumb, surface = 'solid', onRestore, motion = true, className = '', iconComponent }) {
   const [open, setOpen] = useState(false)
   const popover = usePopover({ open, onOpenChange: setOpen, placement: 'bottom-start', offset: 8, dismiss: { outsidePress: (e) => !e.target?.closest?.('.kol-float-level') } })
   const card = `kol-more-sheet kol-more-sheet-float ${floatSurfaceClass(surface, true)}`
@@ -38,7 +40,7 @@ export default function RailTrigger({ items = [], currentPath = '/', onNavigate,
       <PopoverPanel popover={popover} panel={false} focus={false} motion={motion} className={`${card} w-[280px]`} style={{ maxWidth: 'calc(100vw - 24px)' }}>
         <MenuFloat cardClass={card} onLeaf={pick} title={title}
           titleActions={<Button tone="ghost" size="sm" iconOnly="x" aria-label="Close" onClick={() => setOpen(false)} />}>
-          <MenuFloatRows items={items.filter((i) => !i.heading)} active={currentPath} onPick={pick} itemsFirst
+          <MenuFloatRows items={items.filter((i) => !i.heading)} active={currentPath} onPick={pick} iconComponent={iconComponent} itemsFirst
             actions={onRestore ? [{ label: 'Show navigation', icon: 'panel-left', restore: true }] : undefined} />
         </MenuFloat>
       </PopoverPanel>

@@ -1,14 +1,16 @@
-// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=563-19118
+// url=https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH/library--kol-ds-ui?node-id=563-19082
 // source=packages/dashboards/src/cards/Card.jsx
 // component=Card
 import figma from 'figma'
 
 const instance = figma.selectedInstance
-const variant = instance.getEnum('float', { "false": "default", "true": "float" })
-const collapsedV = instance.getEnum('collapse-v', { "true": "true", "false": "false" })
-const radius = instance.getEnum('window', { "false": "default", "true": "window" })
+// float is a theme (a kol-color mode) since 2026-12-02, no longer a property
+const variant = "default"
+// `collapse-v`, `window` and `value` left with float; the set is header, body and foot slots
+const collapsedV = 'false'
+const radius = 'default'
 // rows: the float sheet's rows slot — the Card's children
-const value = instance.getBoolean('showValue') ? ` value="${instance.getString('value')}"` : ''
+const value = ''
 
 export default {
   example: variant === 'float' && radius === 'window'

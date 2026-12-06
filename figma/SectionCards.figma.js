@@ -5,11 +5,10 @@ import figma from 'figma'
 
 /* the features slot holds SectionCardItem; in code they are the features array. breakpoint is the viewport, not a prop */
 const instance = figma.selectedInstance
-const headline = instance.getString('headline')
-const body = instance.getString('body')
+// the set carries no text property for headline, body (2026-12-06): the example names them
 
 export default {
-  example: figma.code`<SectionCards headline="${headline}" body="${body}" features={features} actions={actions} />`,
+  example: figma.code`<SectionCards headline={headline} body={body} features={features} actions={actions} />`,
   imports: ["import { SectionCards } from \"@kolkrabbi/kol-component\""],
   id: 'SectionCards',
 }

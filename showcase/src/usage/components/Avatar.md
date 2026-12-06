@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 32 across 14 files in 7 apps
-- **Weighted inbound:** 47★ across 14 edges — 5×4★ · 9×3★
-- **Used in:** kol-client, kol-client-ac, kol-client-acyr-website, kol-client-kolkrabbi, kol-docs-noter, kol-modulator, kol-website
+- **Real-world usages found:** 13 across 9 files in 3 apps
+- **Weighted inbound:** 28★ across 9 edges — 1×4★ · 8×3★
+- **Used in:** kol-atlas, kol-fxr, kol-website
 
 ## Who depends on this
 
@@ -12,19 +12,15 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 4 | `kol-apps/kol-client-ac/src/pages/Styleguide.jsx` |
-| 4 | 4 | `kol-apps/kol-client-acyr-website/apps/styleguide/src/pages/Styleguide.jsx` |
-| 4 | 4 | `kol-apps/kol-client-kolkrabbi/src/pages/Styleguide.jsx` |
-| 4 | 4 | `kol-website/_tmp/brand-page-split-elder/Assets.jsx` |
-| 4 | 4 | `kol-website/apps/brand/src/pages/assets/Profile.jsx` |
-| 3 | 2 | `kol-apps/kol-client/src/pages/client-site/BlogArticle.jsx` |
-| 3 | 2 | `kol-apps/kol-client-ac/src/pages/site/BlogArticle.jsx` |
-| 3 | 2 | `kol-apps/kol-client-acyr-website/apps/website/src/pages/site/JournalArticle.jsx` |
-| 3 | 1 | `kol-apps/kol-client-ac/src/pages/site/BlogAuthor.jsx` |
-| 3 | 1 | `kol-apps/kol-client-acyr-website/apps/website/src/pages/site/JournalAuthor.jsx` |
-| 3 | 1 | `kol-apps/kol-docs-noter/src/components/app-shell/UserProfile.tsx` |
-| 3 | 1 | `kol-apps/kol-docs-noter/src/components/ui-elements/atoms/Avatar.tsx` |
-| … | | _2 more_ |
+| 4 | 4 | `kol-atlas/apps/workspace/src/components/brandguide/AnotherCreation.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/ui/HomeRail.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/mobile/MobileNotification.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/mobile/MobilePlanRow.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/mobile/MobileProfileRow.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/mobile/screens/DevMobile.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/mobile/screens/HomePhone.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/shell/windows/Profile.jsx` |
+| 3 | 1 | `kol-website/apps/web/src/components/content/AuthorLine.jsx` |
 
 ## Import
 
@@ -34,39 +30,32 @@ import { Avatar } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-client-acyr-website/apps/website/src/pages/site/JournalArticle.jsx`:
+From `kol-fxr/src/editor/mobile/MobileNotification.jsx`:
 
 ```jsx
-<Avatar
-                  initial={author.avatarInitial}
-                  src={author.avatar ? urlFor(author.avatar).width(64).height(64).url() : null}
-                  alt={author.name}
-                  size="sm"
-                />
+<Avatar size="xs" initial={initial} src={picture ?? undefined} />
 ```
 
-From `kol-apps/kol-docs-noter/src/components/app-shell/UserProfile.tsx`:
+From `kol-website/apps/web/src/components/content/AuthorLine.jsx`:
 
 ```jsx
-<Avatar className="h-16 w-16">
-              <AvatarImage src="" alt="User" />
+<Avatar initial={glyph} src={image} alt={name ? `${name}` : ''} size={size} />
 ```
 
-From `kol-apps/kol-modulator/design-system/components/00-dont-touch/ui-elements/atoms/Avatar.tsx`:
+From `kol-atlas/apps/workspace/src/components/brandguide/AnotherCreation.jsx`:
 
 ```jsx
-<Avatar className={cn(sizeStyles[size], className)}>
-      {imageUrl && <AvatarImage src={imageUrl} alt={name} />
+<Avatar bg="#FCFBFB" polarity="dark" />
 ```
 
-From `kol-apps/kol-client/src/pages/client-site/BlogArticle.jsx`:
+From `kol-fxr/src/editor/mobile/screens/HomePhone.jsx`:
 
 ```jsx
-<Avatar initial={author.avatarInitial} size="lg" />
+<Avatar size="xs" initial={initial} src={user?.picture ?? undefined} />
 ```
 
-From `kol-apps/kol-client-ac/src/pages/site/BlogArticle.jsx`:
+From `kol-fxr/src/editor/shell/windows/Profile.jsx`:
 
 ```jsx
-<Avatar initial={author.avatarInitial} size="sm" />
+<Avatar size="sm" initial="" src={account.avatar} alt={account.name} removeLabel="Remove picture" onRemove={() => run(() => updateAccount({ avatar: null }))} />
 ```

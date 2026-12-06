@@ -1,5 +1,21 @@
 # @kolkrabbi/kol-workshop
 
+## 0.52.0 — 2026-12-05
+
+**BREAKING: `ShellLayout` draws no wordmark of its own.** With neither `siteMark` nor `mark` passed (and no `brand` or `brandLogoSrc`), the header's two wordmark places are empty: the built-in KOLKRABBI and WORKSHOP marks it read from kol-brand (`Asset name="kol-wordmark"` and `"wordmark-workshop"`) are gone, and so is the `@kolkrabbi/kol-brand` dependency. Pass your own marks, e.g. kol-identity's `kolkrabbi/kolkrabbi-wordmark.svg?raw` and `workshop/workshop-wordmark.svg?raw` inlined. The alias window announced in 0.50.0 is closed early, on his word.
+
+## 0.51.0 — 2026-12-05
+
+**`ShellRail iconComponent`: a route's `icon` is drawn by the host's renderer** (AppHub's seam and contract: an `ElementType` given `{ name, size, className }`, default kol-icons `IconLoader`), on the row and beside a group's label. Not passed, nothing changes. The showcase passes one that draws its marks from `@kolkrabbi/kol-identity`.
+
+## 0.50.0 — 2026-12-05
+
+**`ShellLayout siteMark` and `mark`: the header's two wordmarks are the host's** (plan-2026-12-05-brand-side-leaves-foundry-retires W5.1).
+
+- `siteMark` (the first wordmark, links to `/`) and `mark` (the second, links to `basePath`) take nodes, drawn 24 tall where the built-in KOLKRABBI and WORKSHOP marks stood. `brandLabel` still wins over `mark`, `brand` over both.
+- Not passed, the built-in wordmarks read from `@kolkrabbi/kol-brand` are drawn as before: an alias until 2027-01-04, and the `@kolkrabbi/kol-brand` `^0.2.2` dependency stays for that window only.
+- The workspace dependencies are `workspace:^` in the manifest (published as the versions of the day).
+
 ## 0.49.0 — 2026-12-03
 
 Needs kol-component ≥ 0.396.0 (peer floor raised).

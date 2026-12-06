@@ -5,7 +5,7 @@ import Button from '../atoms/Button.jsx'
 /* taxonomy-ok: molecule — a title slot and the header's toggles (Button atoms, kol-icons's IconLoader); the one header of every Rail, modal and settings window */
 
 /**
- * Header — THE header (plan-2026-11-12-one-header W1.1; the user: *"I JUST WANT ONE MOTHERFUCKING COMPONENT FOR THE FUCKING
+ * Header — The one header row, picked by variant. THE header (plan-2026-11-12-one-header W1.1; the user: *"I JUST WANT ONE MOTHERFUCKING COMPONENT FOR THE FUCKING
  * HEADERS"*). One component, `variant` picks the row; the toggles render only when given:
  *
  *   nav       NavRail float's switcher row — the glyph (18) · the title (`kol-app-body-lg`) · the ⌄ when `onSwitch`, one

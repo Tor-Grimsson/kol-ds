@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import useExpressionValue from './useExpressionValue.js'
 
 /**
- * Modulatable — any value control, made patchable: an EXPRESSION in its readout and a MODULATION SOURCE on right-click.
+ * Modulatable — Any value control made patchable. any value control, made patchable: an EXPRESSION in its readout and a MODULATION SOURCE on right-click.
  * kol-mirror's `RotaryDial` adapter and its `ModulationAssign` menu, carried (ModulatableControls, 2026-10-28 — user:
  * *"expression generator engine lives in DS, rotary dial lives in DS. nothing here is unique to mirror except that it homes
  * modulation source"*). The app passes its sources and its clock; the behaviour is the DS's.

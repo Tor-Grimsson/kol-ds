@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-workshop`
 - **Category:** tags
-- **Real-world usages found:** 2 across 2 files in 2 apps
-- **Weighted inbound:** 6★ across 2 edges — 2×3★
-- **Used in:** kol-client-kolkrabbi, kol-website
+- **Real-world usages found:** 1 across 1 files in 1 apps
+- **Weighted inbound:** 3★ across 1 edges — 1×3★
+- **Used in:** kol-website
 
 ## Who depends on this
 
@@ -12,8 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/docs/TagModeOverlay.jsx` |
-| 3 | 1 | `kol-website/_tmp/2026-08-08-workshop-system-elder/workshop-system/tags/TagModeOverlay.jsx` |
+| 3 | 1 | `kol-website/apps/web/src/components/workshop/tags/TagModeOverlay.jsx` |
 
 ## Import
 
@@ -23,22 +22,11 @@ import { TagGraph } from '@kolkrabbi/kol-workshop'
 
 ## Real usage
 
-From `kol-apps/kol-client-kolkrabbi/_tmp/_import-dump/monorepo-web-src/workshop/docs/TagModeOverlay.jsx`:
+From `kol-website/apps/web/src/components/workshop/tags/TagModeOverlay.jsx`:
 
 ```jsx
 <TagGraph
-                  docs={filteredDocs}
-                  allDocs={documentationInventory}
-                  activeTag={activeTag}
-                  onTagClick={(tag) => toggleTag(tag)}
-                />
-```
-
-From `kol-website/_tmp/2026-08-08-workshop-system-elder/workshop-system/tags/TagModeOverlay.jsx`:
-
-```jsx
-<TagGraph
-                  docs={filteredDocs}
+                  docs={hasFilters ? filteredDocs : inventory}
                   allDocs={inventory}
                   activeTag={activeTag}
                   onTagClick={(tag) => toggleTag(tag)}

@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** utilities
-- **Real-world usages found:** 76 across 37 files in 11 apps
-- **Weighted inbound:** 126★ across 37 edges — 4×5★ · 7×4★ · 26×3★
-- **Used in:** kol-client-ac, kol-client-acyr-website, kol-client-kolkrabbi, kol-docs-noter, kol-draw-3d, kol-labs-monorepo, kol-labs-single, kol-lightroom, kol-modulator, kol-video-editor, kol-website
+- **Real-world usages found:** 106 across 56 files in 6 apps
+- **Weighted inbound:** 179★ across 56 edges — 11×4★ · 45×3★
+- **Used in:** kol-branding, kol-foundry, kol-fxr, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -12,19 +12,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 5 | 5 | `kol-apps/kol-labs-monorepo/apps/chess/src/assets/chess/dashboard/dashboard -chess-elite.jsx` |
-| 5 | 5 | `kol-website/_tmp/packages-elder-flush/ui/assets/chess/dashboard/dashboard -chess-elite.jsx` |
-| 5 | 4 | `kol-apps/kol-labs-monorepo/apps/chess/src/assets/chess/dashboard/dashboard -chess-experimental.jsx` |
-| 5 | 4 | `kol-website/_tmp/packages-elder-flush/ui/assets/chess/dashboard/dashboard -chess-experimental.jsx` |
-| 4 | 4 | `kol-apps/kol-docs-noter/src/components/app-shell/ExplorerSidebar.tsx` |
-| 4 | 4 | `kol-apps/kol-labs-monorepo/apps/chess/src/assets/chess/dashboard/dashboard -chess.jsx` |
-| 4 | 4 | `kol-apps/kol-modulator/design-system/components/00-dont-touch/app-shell/ExplorerSidebar.tsx` |
-| 4 | 4 | `kol-website/_tmp/2026-08-08-workshop-system-elder/workshop-system/shell/WorkshopHeader.jsx` |
-| 4 | 4 | `kol-website/_tmp/packages-elder-flush/ui/assets/chess/dashboard/dashboard -chess.jsx` |
-| 4 | 3 | `kol-website/_tmp/2026-08-08-workshop-system-elder/workshop-system/tags/TagModeOverlay.jsx` |
+| 4 | 7 | `kol-branding/packages/kol-styleguide/src/ColorLab.jsx` |
+| 4 | 7 | `kol-fxr/src/editor/compose/inspectors/KineticPanel.jsx` |
+| 4 | 4 | `kol-fxr/src/editor/shell/windows/WindowLayerEffects.jsx` |
+| 4 | 4 | `kol-fxr/src/editor/ui/FileCard.jsx` |
+| 4 | 3 | `kol-branding/fixtures/media-fixture/src/tool.jsx` |
+| 4 | 3 | `kol-fxr/src/editor/play/Present.jsx` |
+| 4 | 3 | `kol-fxr/src/editor/shell/generate/GeneratorWindow.jsx` |
+| 4 | 3 | `kol-fxr/src/writer/Writer.jsx` |
+| 4 | 3 | `kol-monitor/src/modules/math/MagnetoModule.jsx` |
+| 4 | 3 | `kol-website/apps/media/src/App.jsx` |
 | 4 | 3 | `kol-website/apps/web/src/components/ui/ImageLightbox.jsx` |
-| 3 | 2 | `kol-apps/kol-labs-monorepo/apps/chess/src/assets/chess/dashboard/dashboard -chess-sankey.jsx` |
-| … | | _25 more_ |
+| 3 | 2 | `kol-branding/apps/studio/src/components/colors/palette-toolbar.jsx` |
+| … | | _44 more_ |
 
 ## Import
 
@@ -34,45 +34,43 @@ import { Tooltip } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-apps/kol-docs-noter/src/components/app-shell/ExplorerSidebar.tsx`:
+From `kol-branding/apps/studio/src/components/colors/palette-toolbar.jsx`:
 
 ```jsx
 <Tooltip>
-              <TooltipTrigger asChild>
-                <Button size="icon" variant="ghost" className="w-10 h-10">
-                  <Network className="w-4 h-4" />
+        <TooltipTrigger asChild>
+          <Button variant="outline" size="icon" onClick={undo} disabled={!canUndo} aria-label={t("common.undo")}>
+            <Undo2 />
 ```
 
-From `kol-apps/kol-labs-monorepo/apps/chess/src/assets/chess/dashboard/dashboard -chess-elite.jsx`:
+From `kol-fxr/src/editor/compose/inspectors/KineticPanel.jsx`:
 
 ```jsx
-<Tooltip 
-                  contentStyle={{ backgroundColor: '#1a1a1a', border: '1px solid #333', borderRadius: '8px' }}
-                  labelStyle={{ color: '#999', fontSize: '11px' }}
-                />
+<Tooltip label="Duplicate element"><Button
+                tone="ghost" size={cs} quiet iconOnly="copy" iconSize={12}
+                aria-label="Duplicate element"
+                onClick={(e) => { e.stopPropagation(); duplicate(i) }}
+              />
 ```
 
-From `kol-apps/kol-modulator/design-system/components/00-dont-touch/app-shell/ExplorerSidebar.tsx`:
+From `kol-mirror/src/components/mirror/Console.jsx`:
 
 ```jsx
-<Tooltip>
-              <TooltipTrigger asChild>
-                <Button size="icon" variant="ghost" className="w-10 h-10">
-                  <Folder className="w-4 h-4" />
+<Tooltip label={title} triggerClassName="inline-flex shrink-0">
+      <Button tone="outline" size="xs" iconOnly={icon} iconSize={10} aria-label={title} onClick={onClick} />
 ```
 
-From `kol-apps/kol-video-editor/Clypra/src/components/editor/media-tabs/AudioTab.tsx`:
+From `kol-monitor/src/components/FpsChip.jsx`:
 
 ```jsx
-<Tooltip>
-          <TooltipTrigger asChild>
-            <button onClick={handleAddToTimeline} disabled={isDownloading} className="w-9 h-9 flex items-center justify-center hover:bg-white/10 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
-              {isDownloading ? <Download className="w-4 h-4 text-accent animate-pulse" />
+<Tooltip label="Framerate — press F to hide">
+        <span className="rounded border border-oq-08 bg-surface-secondary px-2 py-1 kol-mono-12 text-emphasis tabular-nums">{fps} fps</span>
+      </Tooltip>
 ```
 
-From `kol-website/_tmp/2026-08-08-workshop-system-elder/workshop-system/shell/ShellLayout.jsx`:
+From `kol-website/apps/media/src/App.jsx`:
 
 ```jsx
-<Tooltip label="Search">
-      <Button variant="ghost" quiet iconOnly="search" iconSize={18} onClick={() => setIsSearchOpen(true)} aria-label="Search" />
+<Tooltip label={signed ? 'Sign out' : 'Sign in'}>
+        <IconFrame name={signed ? 'user' : 'lock'} variant="nav" size="sm" onClick={onLock} aria-label={signed ? 'Sign out' : 'Sign in'} />
 ```
