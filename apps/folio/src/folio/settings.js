@@ -1,3 +1,4 @@
+/* fxr source: kol-fxr src/writer/settings.js (plan-2026-12-06-folio-home W4): fxr's one change taken, the Rail open by default. */
 /* /demo-4's per-viewer state (plan W1.2 · W1.3 · W3 · W10 · W11): reading size and family, theme, palette, accent, and
    where each document was left. Kept in this browser (localStorage); every read and write is wrapped — a private
    window or blocked storage leaves the defaults and no error. */
@@ -7,7 +8,7 @@ const KEY = 'folio-demo-4'
 export const SIZES = [14, 16, 18, 20, 22]
 export const ACCENTS = ['green', 'teal', 'blue', 'orange', 'red', 'purple']
 /* his starting point (2026-11-04): dark, the KOL palette on cream and #19191D, teal */
-const DEFAULTS = { size: 16, family: 'auto', theme: 'dark', palette: 'kol', accent: 'teal', canvas: 'match', editorTree: true, kolLight: '#faf9f5', kolDark: '#19191d', reading: {} }
+const DEFAULTS = { size: 16, family: 'auto', theme: 'dark', palette: 'kol', accent: 'teal', canvas: 'match', editorTree: true, editorRail: true, kolLight: '#faf9f5', kolDark: '#19191d', reading: {} }
 /* the KOL neutral ramp (kol-theme), the off-whites and the darks he picks from (W11.2) */
 /* plus his (2026-11-04): the cream #FAF9F5 with its own highlight #F0F0E9, and a bluer dark #222429 — not on the KOL ramp yet.
    A third entry is that off-white's highlight surface; without one the surface is mixed from paper and ink. */

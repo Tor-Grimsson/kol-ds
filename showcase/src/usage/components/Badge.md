@@ -12,18 +12,18 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 2 | `kol-branding/apps/studio/src/components/accessibility/gradient-contrast-results.jsx` |
-| 3 | 2 | `kol-branding/apps/studio/src/components/colors/oklch-editor.jsx` |
-| 3 | 2 | `kol-branding/apps/studio/src/components/logo/print-check.jsx` |
+| 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/accessibility/gradient-contrast-results.jsx` |
+| 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/colors/oklch-editor.jsx` |
+| 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/logo/print-check.jsx` |
 | 3 | 2 | `kol-chess/src/engine/ReviewPanel.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/accessibility/contrast-results.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/accessibility/focus-indicator-results.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/accessibility/headings-results.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/accessibility/motion-results.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/colors/contrast-checker.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/effects/focus-ring-controls.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/effects/highlighter-controls.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/effects/link-underline-controls.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/accessibility/contrast-results.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/accessibility/focus-indicator-results.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/accessibility/headings-results.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/accessibility/motion-results.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/colors/contrast-checker.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/effects/focus-ring-controls.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/effects/highlighter-controls.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/effects/link-underline-controls.jsx` |
 | … | | _7 more_ |
 
 ## Import
@@ -34,7 +34,7 @@ import { Badge } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-branding/apps/studio/src/components/accessibility/focus-indicator-results.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/accessibility/focus-indicator-results.jsx`:
 
 ```jsx
 <Badge variant={value >= check.required ? "success" : "destructive"}>
@@ -61,21 +61,21 @@ From `kol-chess/src/engine/ReviewPanel.jsx`:
           />
 ```
 
-From `kol-branding/apps/studio/src/components/accessibility/headings-results.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/accessibility/headings-results.jsx`:
 
 ```jsx
 <Badge variant="destructive">
                 <X aria-hidden />
 ```
 
-From `kol-branding/apps/studio/src/components/accessibility/motion-results.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/accessibility/motion-results.jsx`:
 
 ```jsx
 <Badge variant={row.pass ? "success" : "destructive"}>
                 {row.pass ? <Check aria-hidden />
 ```
 
-From `kol-branding/apps/studio/src/components/colors/contrast-checker.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/colors/contrast-checker.jsx`:
 
 ```jsx
 <Badge variant="outline" className="ml-auto">

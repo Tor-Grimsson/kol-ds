@@ -12,10 +12,10 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-branding/apps/identity/src/App.jsx` |
-| 3 | 1 | `kol-branding/apps/presentation-hub/src/App.jsx` |
-| 3 | 1 | `kol-branding/apps/print/src/App.jsx` |
-| 3 | 1 | `kol-branding/apps/resume/src/App.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/identity/App.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/presentation/App.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/print/App.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/resume/App.jsx` |
 
 ## Import
 
@@ -25,7 +25,7 @@ import { AppHub } from '@kolkrabbi/kol-shell'
 
 ## Real usage
 
-From `kol-branding/apps/identity/src/App.jsx`:
+From `kol-branding/apps/brand/src/identity/App.jsx`:
 
 ```jsx
 <AppHub app={APP} items={ITEMS} iconComponent={RailIcon} currentPath={path} onNavigate={navigate} homePath="/family" dev={{ tabs: [] }}>
@@ -33,7 +33,7 @@ From `kol-branding/apps/identity/src/App.jsx`:
         {id ? <Identity id={id} />
 ```
 
-From `kol-branding/apps/presentation-hub/src/App.jsx`:
+From `kol-branding/apps/brand/src/presentation/App.jsx`:
 
 ```jsx
 <AppHub
@@ -45,7 +45,7 @@ From `kol-branding/apps/presentation-hub/src/App.jsx`:
       <Decks {...decks.props} open={open} onOpenChange={onOpenChange} railLeft="var(--kol-shell-rail-width, 48px)" />
 ```
 
-From `kol-branding/apps/print/src/App.jsx`:
+From `kol-branding/apps/brand/src/print/App.jsx`:
 
 ```jsx
 <AppHub app={APP} items={[{ icon: 'file', path: '/print', label: 'Print' }]} currentPath={path} onNavigate={(p) => { location.hash = encodeURI(p) }} homePath="/print" dev={{ tabs: [] }}>
@@ -54,7 +54,7 @@ From `kol-branding/apps/print/src/App.jsx`:
         <PrintStudio studio={studio} logoSvg={logoSvg} meta={meta} markdown={sample} templates={templates} />
 ```
 
-From `kol-branding/apps/resume/src/App.jsx`:
+From `kol-branding/apps/brand/src/resume/App.jsx`:
 
 ```jsx
 <AppHub app={APP} items={ITEMS} currentPath={pathname} onNavigate={navigate} homePath="/resume/library" dev={{ tabs: [] }}>

@@ -219,7 +219,7 @@ function ColorPickerPopoverDefault({ color, onChange, defaultValue, size = 'xs',
     return hsva && (
       <div className={`flex w-full flex-col gap-3 ${className}`.trim()}>
         <div className="flex items-center justify-between gap-3">
-          <span className="kol-eyebrow text-fg-80">{title ?? label}</span>
+          <span className="kol-eyebrow text-strong">{title ?? label}</span>
           {modes && <Dropdown size="sm" value={mode} onChange={setMode} options={PICKER_MODES} ariaLabel={`${label} mode`} />}
         </div>
         {hexField}
@@ -260,7 +260,7 @@ function ColorPickerPopoverDefault({ color, onChange, defaultValue, size = 'xs',
         <PopoverPanel
           popover={popover}
           panel={false}
-          className="bg-surface-secondary border border-fg-08 rounded p-2 flex flex-col gap-2 shadow-lg"
+          className="bg-surface-secondary border border-ui-line rounded p-2 flex flex-col gap-2 shadow-lg"
           style={{ width: modes ? 296 : PANEL_W + 16 }}
         >
           {head}

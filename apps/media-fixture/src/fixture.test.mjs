@@ -83,6 +83,17 @@ store.put('r2', 'drop/a.jpg', { size: 1, contentType: 'image/jpeg', url: 'blob:x
 store.rename('r2', 'drop/a.jpg', 'drop/b.jpg')
 assert.equal(store.urlOf('r2', 'drop/b.jpg'), 'blob:x')
 
+// Two dates per file: created is written once, modified on every replace (plan 13.5).
+const dated = (k) => store.list('r2').find((f) => f.key === k)
+const first = dated('drop/b.jpg')
+assert.ok(first.created && first.modified, 'an upload carries no dates')
+await new Promise((r) => setTimeout(r, 5))
+store.put('r2', 'drop/b.jpg', { size: 2, contentType: 'image/jpeg' })
+assert.equal(dated('drop/b.jpg').created, first.created, 'a replace moved the created date')
+assert.ok(dated('drop/b.jpg').modified > first.modified, 'a replace did not move the modified date')
+const seededFile = store.list('r2').find((f) => f.key === src)
+assert.equal(seededFile.created, seededFile.modified, 'a file with one date does not start both from it')
+
 // The read-only bucket refuses every write.
 assert.throws(() => store.remove('b2', 'website/favicon.svg'), /read-only/)
 assert.throws(() => store.createFolder('b2', 'website/nope/'), /read-only/)

@@ -19,7 +19,7 @@ registerRailPreset('workshop', ShellRailForPreset)
 /* the left rail's column and its three states — open · icons · hidden (2026-10-02) */
 export { ShellNavColumn } from './ShellLayout.jsx'
 export { ShellRailModeContext } from './ShellRail.jsx'
-/* RailSection — THE rail ladder. Every rail header at every rung comes from
+/* RailSection — THE rail ladder. Every rail header at every step comes from
  * here, in both rails; see the file header for why a class alone was not
  * enough. `pnpm validate:rails` R4 asserts it. */
 export { default as RailSection } from './RailSection.jsx'

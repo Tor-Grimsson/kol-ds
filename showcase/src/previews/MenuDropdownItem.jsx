@@ -8,7 +8,7 @@ export function Card() {
 
 export default function MenuDropdownItemPreview() {
   return (
-    <MenuItem label="Edit" defaultOpen>
+    <MenuItem label="Edit">
       <div className="min-w-[200px] py-1">
         <MenuDropdownItem iconLeft={<IconLoader name="cut" size={14} />} kbd="⌘X" onClick={() => {}}>
           Cut

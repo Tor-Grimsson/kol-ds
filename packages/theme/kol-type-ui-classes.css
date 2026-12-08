@@ -55,6 +55,17 @@
   --kol-ui-value-text: var(--kol-ramp-size-t7);
   --kol-ui-value-text-lh: var(--kol-ramp-line-height-t7);
   --kol-ui-value-weight: 450;
+  /* 4.1's rows that had no name, read off fxr 2026-12-06 (plan-2026-12-06-media-kolbox 6.1): the crumb and the current
+     crumb (13 / 22 at 450), a strong row name (550), a control's lead label (400 in oq-64), small meta (help's 11 / 15 in
+     oq-64), a dimmed header name (white 80%); meta is row 8, the UI text at 450 in oq-64, no longer mono */
+  --kol-ui-crumb-text: 13px; --kol-ui-crumb-text-lh: 22px; --kol-ui-crumb-weight: 450; --kol-ui-crumb-text-ls: var(--kol-ui-text-ls);
+  --kol-ui-crumb-ink: var(--kol-oq-64); --kol-ui-crumb-current-ink: var(--kol-surface-on-primary);
+  --kol-ui-row-strong-weight: 550;
+  --kol-ui-lead-weight: 400; --kol-ui-lead-ink: var(--kol-oq-64);
+  --kol-ui-help-ink: var(--kol-oq-64);
+  --kol-ui-header-dim-ink: color-mix(in srgb, var(--kol-surface-on-primary) 80%, transparent);
+  --kol-ui-meta-font: var(--kol-font-family-sans); --kol-ui-meta-text: var(--kol-ui-text); --kol-ui-meta-text-lh: var(--kol-ui-text-lh);
+  --kol-ui-meta-weight: 450; --kol-ui-meta-text-ls: var(--kol-ui-text-ls); --kol-ui-meta-ink: var(--kol-oq-64);
 }
 
 .kol-ui-title, /* alias */ .kol-kolbox-title { font-family: var(--kol-ui-title-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-title-text); font-weight: var(--kol-ui-title-weight); line-height: var(--kol-ui-title-text-lh); letter-spacing: var(--kol-ui-title-text-ls); }
@@ -68,3 +79,39 @@
 .kol-ui-help, /* alias */ .kol-kolbox-help { font-family: var(--kol-ui-help-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-help-text); font-weight: var(--kol-ui-help-weight); line-height: var(--kol-ui-help-text-lh); letter-spacing: var(--kol-ui-help-text-ls); }
 .kol-ui-value, /* alias */ .kol-kolbox-value { font-family: var(--kol-ui-value-font, var(--kol-font-family-mono)); font-size: var(--kol-ui-value-text, var(--kol-ramp-size-l6)); font-weight: var(--kol-ui-value-weight); line-height: var(--kol-ui-value-text-lh, var(--kol-ramp-line-height-l6)); letter-spacing: var(--kol-ui-value-text-ls); }
 .kol-ui-meta, /* alias */ .kol-kolbox-meta { font-family: var(--kol-ui-meta-font, var(--kol-font-family-mono)); font-size: var(--kol-ui-meta-text); font-weight: var(--kol-ui-meta-weight); line-height: var(--kol-ui-meta-text-lh); letter-spacing: var(--kol-ui-meta-text-ls); }
+
+/* ROLE HOOKS (plan-2026-12-06-media-kolbox 6.1): a part's text that keeps its own look by default and reads a ui role under
+   kolbox. Its default case and ink sit here, not in utilities, so a theme can reach them (a utility outranks the layer). */
+.kol-rail-head-title { text-transform: uppercase; color: var(--kol-fg-emphasis); }
+.kol-text-tab { color: var(--kol-fg-subtle); }
+.kol-text-tab:hover { color: var(--kol-fg-meta); }
+.kol-text-tab[data-active] { color: var(--kol-fg-scream); }
+/* the eyebrow's values, carried here: an app that imports kol-type-roles.css unlayered (media) would otherwise outrank the theme */
+/* the search window's group label is this heading too (CommandOverlay; Kolbox draws its own, fxr's) */
+.kol-settings-heading, .kol-command-panel .kol-command-group { font-family: var(--kol-font-family-mono); font-size: 12px; line-height: 1; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--kol-fg-strong); }
+.kol-settings-row { --kol-label-case: uppercase; }
+.kol-media-picker-meta { color: var(--kol-fg-meta); }
+
+/* a rail's title the document role (row 1) */
+[data-theme-variant="kolbox"] .kol-rail-head-title { font-family: var(--kol-ui-document-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-document-text); font-weight: var(--kol-ui-document-weight, var(--kol-ui-title-weight)); line-height: var(--kol-ui-document-text-lh); letter-spacing: var(--kol-ui-text-ls); text-transform: none; color: var(--kol-surface-on-primary); }
+/* text tabs the row role (6): the rest in oq-64, the open one and the hovered in the ink */
+[data-theme-variant="kolbox"] .kol-text-tab { font-family: var(--kol-ui-row-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-text); font-weight: var(--kol-ui-list-row-weight, 450); line-height: var(--kol-ui-text-lh); letter-spacing: var(--kol-ui-text-ls); color: var(--kol-oq-64); }
+[data-theme-variant="kolbox"] .kol-text-tab:is(:hover, [data-active]) { color: var(--kol-surface-on-primary); }
+/* a settings section's heading the section role (4) */
+[data-theme-variant="kolbox"] .kol-settings-heading { font-family: var(--kol-ui-section-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-text); font-weight: var(--kol-ui-title-weight); line-height: var(--kol-ui-text-lh); letter-spacing: var(--kol-ui-text-ls); text-transform: none; color: var(--kol-surface-on-primary); }
+/* a settings row's label as written (7) */
+[data-theme-variant="kolbox"] .kol-settings-row { --kol-label-case: none; }
+/* the window's status, sizes and count the meta role (8) */
+/* the Media window preview's file name: the value role (plan-2026-12-06-media-window-fold 3.2) */
+.kol-media-picker-name { font-size: 12px; line-height: 16px; font-weight: 500; }
+[data-theme-variant="kolbox"] .kol-media-picker-name { font-family: var(--kol-ui-value-font); font-size: var(--kol-ui-value-text); line-height: var(--kol-ui-value-text-lh); font-weight: 500; }
+[data-theme-variant="kolbox"] .kol-media-picker-meta { font-family: var(--kol-ui-meta-font); font-size: var(--kol-ui-meta-text); font-weight: var(--kol-ui-meta-weight); line-height: var(--kol-ui-meta-text-lh); letter-spacing: var(--kol-ui-meta-text-ls); color: var(--kol-ui-meta-ink); }
+/* the preview pane (6.1's preview roles, assigned not read): the name a strong row (5), a label meta (8), a value a row (6) */
+.kol-preview-name { color: var(--kol-preview-name-ink, var(--kol-fg-default)); }
+.kol-preview-value { color: var(--kol-fg-default); }
+.kol-preview-label { color: var(--kol-fg-meta); }
+[data-theme-variant="kolbox"] .kol-preview-name { font-family: var(--kol-font-family-sans); font-size: var(--kol-ui-text); line-height: var(--kol-ui-text-lh); letter-spacing: var(--kol-ui-text-ls); font-weight: var(--kol-ui-row-strong-weight); color: var(--kol-surface-on-primary); }
+[data-theme-variant="kolbox"] .kol-preview-label { color: var(--kol-ui-meta-ink); }
+[data-theme-variant="kolbox"] .kol-preview-value { color: var(--kol-surface-on-primary); }
+/* the media surfaces' remaining mono 12 (notes, counts, the preview's lines) in the UI text, their inks their own */
+[data-theme-variant="kolbox"] :is(.kol-media-library, [data-window="media-picker"]) .kol-mono-12:not(.kol-preview-name) { font-family: var(--kol-font-family-sans); font-size: var(--kol-ui-text); line-height: var(--kol-ui-text-lh); letter-spacing: var(--kol-ui-text-ls); font-weight: var(--kol-ui-list-row-weight, 450); }

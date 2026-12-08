@@ -2,8 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 181 across 87 files in 7 apps
-- **Weighted inbound:** 284★ across 87 edges — 23×4★ · 64×3★
+- **Real-world usages found:** 180 across 86 files in 7 apps
+- **Weighted inbound:** 281★ across 86 edges — 23×4★ · 63×3★
 - **Used in:** kol-atlas, kol-branding, kol-chess, kol-fxr, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
@@ -24,7 +24,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 4 | 4 | `kol-fxr/src/editor/generate/ModalSettings.jsx` |
 | 4 | 4 | `kol-fxr/src/editor/labs/Params.jsx` |
 | 4 | 4 | `kol-fxr/src/editor/pages/Home.jsx` |
-| … | | _75 more_ |
+| … | | _74 more_ |
 
 ## Import
 

@@ -98,7 +98,7 @@ export default function SectionCardItem({
         <h3 className="kol-helper-16">{title}</h3>
         {icon && <IconLoader name={icon} size={16} className="shrink-0" />}
       </div>
-      <p className="kol-mono-12 text-fg-48">{description}</p>
+      <p className="kol-mono-12 text-meta">{description}</p>
     </>
   ) : (
     <>
@@ -145,7 +145,7 @@ export default function SectionCardItem({
         )}
       </div>
 
-      <p className="kol-mono-12 text-fg-48">{description}</p>
+      <p className="kol-mono-12 text-meta">{description}</p>
     </>
   )
 
@@ -154,8 +154,8 @@ export default function SectionCardItem({
   const rootStyle = zoom != null ? { ...style, '--kol-card-feature-zoom': zoom } : style
 
   const baseClasses = textOnly
-    ? `kol-card-feature kol-card-feature--text w-full flex-1 min-h-[180px] p-4 md:p-5 lg:p-6 gap-2 ${bg} rounded border border-fg-08 flex flex-col justify-between items-start overflow-hidden ${className}`
-    : `kol-card-feature w-full flex-1 h-[304px] md:h-72 p-4 md:p-6 gap-4 ${bg} rounded border border-fg-08 flex flex-col justify-between items-start overflow-hidden ${className}`.trim()
+    ? `kol-card-feature kol-card-feature--text w-full flex-1 min-h-[180px] p-4 md:p-5 lg:p-6 gap-2 ${bg} rounded border border-ui-line flex flex-col justify-between items-start overflow-hidden ${className}`
+    : `kol-card-feature w-full flex-1 h-[304px] md:h-72 p-4 md:p-6 gap-4 ${bg} rounded border border-ui-line flex flex-col justify-between items-start overflow-hidden ${className}`.trim()
 
   if (href) {
     const isExternal = href.startsWith('http') || href.startsWith('mailto')
@@ -166,7 +166,7 @@ export default function SectionCardItem({
           ref={viewRef}
           data-attention={attention || undefined}
           href={href}
-          className={`${baseClasses} hover:border-fg-32 transition-colors duration-300`}
+          className={`${baseClasses} hover:border-ui-line-strong transition-colors duration-300`}
           style={rootStyle}
           target="_blank"
           rel="noreferrer noopener"
@@ -182,7 +182,7 @@ export default function SectionCardItem({
         data-attention={attention || undefined}
         href={href}
         onClick={onNavigate}
-        className={`${baseClasses} hover:border-fg-24 transition-colors duration-300`}
+        className={`${baseClasses} hover:border-ui-line-strong transition-colors duration-300`}
         style={rootStyle}
       >
         {content}

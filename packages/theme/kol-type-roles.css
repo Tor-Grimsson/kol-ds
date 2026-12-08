@@ -72,7 +72,7 @@
   max-width: var(--kol-content-measure);
 }
 
-/* body — doc running copy one rung under the lede. Running text self-caps
+/* body — doc running copy one step under the lede. Running text self-caps
  * at the measure (one-frame law: text never runs the full shell). */
 .kol-doc-body {
   font-family: var(--kol-font-family-sans);
@@ -358,7 +358,10 @@
  * regardless of mode"*). A size setting scales the row and the glyph, never this. Mono because a
  * truncated row on the helper ramp's line-height 1 clips its descenders. */
 .kol-item-name {
-  font-family: var(--kol-font-family-mono);
-  font-size: 12px;
-  line-height: 16px;
+  font-family: var(--kol-item-name-font, var(--kol-font-family-mono));
+  font-size: var(--kol-item-name-size, 12px);
+  line-height: var(--kol-item-name-lh, 16px);
+  /* a theme's values (plan-2026-12-06-folio-in-kolbox W6.3): unset, the weight and spacing are the parent's, as before */
+  font-weight: var(--kol-item-name-weight, inherit);
+  letter-spacing: var(--kol-item-name-ls, inherit);
 }

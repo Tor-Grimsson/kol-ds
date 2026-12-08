@@ -12,7 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 2 | `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx` |
+| 3 | 2 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 | 3 | 1 | `kol-fxr/src/deck/DeckScreen.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/nav/Transport.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/shell/tools/ToolDockEditor.jsx` |
@@ -28,7 +28,7 @@ import { ToolRail } from '@kolkrabbi/kol-shell'
 
 ## Real usage
 
-From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
 <ToolRail orientation="horizontal" value={tool} onChange={pickTool}
@@ -44,7 +44,7 @@ From `kol-fxr/src/deck/DeckScreen.jsx`:
         <ToolRailSlot icon="rectangle" label="Slide view" lit={view === 'slide'} onClick={() => setView('slide')} data-view="slide" />
 ```
 
-From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
 <ToolRail orientation="horizontal" value={edTool} onChange={setEdTool}

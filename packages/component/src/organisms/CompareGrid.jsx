@@ -86,7 +86,7 @@ export default function CompareGrid({ items = [], labels = { a: 'A', b: 'B' }, d
       </div>
       <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${2 * size + 52}px), 1fr))` }}>
         {shown.map((item) => (
-          <div key={item.id} className="flex flex-col items-center gap-3 rounded border border-fg-08 p-3">
+          <div key={item.id} className="flex flex-col items-center gap-3 rounded border border-ui-line p-3">
             <div className="flex items-start gap-3">
               <Side name={labels.a} item={item} side="a" size={size} ground={ground} guide={guide} showActual={showActual} />
               <Side name={labels.b} item={item} side="b" size={size} ground={ground} guide={guide} showActual={showActual} />

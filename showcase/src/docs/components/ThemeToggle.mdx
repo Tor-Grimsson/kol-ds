@@ -52,7 +52,7 @@ The visible label names the **target** — "Dark mode" while light, "Light mode"
 
 **Two positions:** clicking cycles **light ↔ dark**. `system` is not one of
 them — it is the *absence* of a choice, so a click can never walk into it
-(user ruling 2026-07-30). As a labelled third rung it made the control claim
+(user ruling 2026-07-30). As a labelled third step it made the control claim
 a mode called "System" when what had actually happened was the user unsetting
 their preference, and it left the button unable to say what the next click
 would do, because from `system` the result depends on the OS.
@@ -77,9 +77,9 @@ everything else is a prop:
 
 | Variant | Prop | Values | Description |
 |---|---|---|---|
-| **`button`** — padded rung + corner radius (the button container) | `fill` | **`none` (default)** · `subtle` | the one bg element — `none` = the invisible container (nav rows, sidebars) · `subtle` = the grey filled rung. **The default flipped at 0.10.0**: a bare `<ThemeToggle />` used to render the filled rung, which is why sidebars got a button nobody asked for |
+| **`button`** — padded step + corner radius (the button container) | `fill` | **`none` (default)** · `subtle` | the one bg element — `none` = the invisible container (nav rows, sidebars) · `subtle` = the grey filled step. **The default flipped at 0.10.0**: a bare `<ThemeToggle />` used to render the filled step, which is why sidebars got a button nobody asked for |
 | | `iconRight` | `false` · `true` | glyph right of the text (left default) |
-| | `label` | `true` · `false` | text on/off — off pins the square box per rung (28/32/36; icon-only is a geometry condition, not a variant) |
+| | `label` | `true` · `false` | text on/off — off pins the square box per step (28/32/36; icon-only is a geometry condition, not a variant) |
 | | `fullWidth` | `false` · `true` | stretches to a sidenav row |
 | | `size` | `sm` · `md` · `lg` | moves pad + text + glyph together |
 | **`flush`** — no pad, no radius, no fill, ever | `iconRight` / `label` / `fullWidth` / `size` | same | same list minus `fill`; no square pinning — there is no box; `size` scales text + glyph only |
@@ -104,7 +104,7 @@ Deprecated aliases render their 0.6.x chrome verbatim: `icon` →
 <Api name="ThemeToggle" rows={[
   {"prop":"variant","type":"button | flush | row","def":"button","desc":"Container geometry; row = the sidenav's tree row. Deprecated aliases: icon, hop, hop-bare (render old chrome verbatim)."},
   {"prop":"fill","type":"subtle | none","def":"—","desc":"The one bg element — button variant only. subtle = grey fill, none = invisible container."},
-  {"prop":"label","type":"boolean","def":"true","desc":"Text on/off. Off on button geometry pins the square box per rung."},
+  {"prop":"label","type":"boolean","def":"true","desc":"Text on/off. Off on button geometry pins the square box per step."},
   {"prop":"iconRight","type":"boolean","def":"false","desc":"Glyph right of the text (left default)."},
   {"prop":"fullWidth","type":"boolean","def":"false","desc":"Stretch to a sidenav row (label left-aligned)."},
   {"prop":"size","type":"sm | md | lg","def":"md","desc":"Button: moves pad + text + glyph together. Flush: text + glyph only."}

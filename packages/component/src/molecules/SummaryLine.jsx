@@ -11,7 +11,7 @@
 export default function SummaryLine({ label, value, className = '' }) {
   return (
     <div className={`flex w-full items-baseline justify-between gap-4 ${className}`.trim()}>
-      <span className="kol-app-hint min-w-0 truncate text-fg-64">{label}</span>
+      <span className="kol-app-hint min-w-0 truncate text-body">{label}</span>
       <span className="kol-app-timecode shrink-0 tabular-nums text-fg-emphasis">{value}</span>
     </div>
   )

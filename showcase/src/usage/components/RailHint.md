@@ -12,7 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx` |
+| 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 | 3 | 1 | `kol-mirror/src/components/hall-of-mirrors/PatchTableOverlay.jsx` |
 | 3 | 1 | `kol-monitor/src/overlays/PatchTableOverlay.jsx` |
 
@@ -24,7 +24,7 @@ import { RailHint } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
 <RailHint>Nothing moves yet. Open Animate in Properties and key a parameter at two places on the timeline.</RailHint>

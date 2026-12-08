@@ -29,7 +29,7 @@ import usePointerSort from '../hooks/usePointerSort.js'
  * @param {number|null} activeIndex  the highlighted (editing) row
  * @param {'grab'|'arrows'} reorder  `grab`: a ⠿ handle and a pointer drag (touch too) · `arrows`: ↑ ↓ quiet buttons, one slot a press
  * @param {boolean} readOnly  no handle or arrows, no ×, no add row; the body does not open
- * @param {'xs'|'sm'|'md'|'lg'} size  the control rung the × and the arrows ride
+ * @param {'xs'|'sm'|'md'|'lg'} size  the control step the × and the arrows ride
  * @param {(index: number) => void} onSelect  the body pressed
  * @param {(index: number) => void} onRemove  ×
  * @param {(from: number, to: number) => void} onMove  after a drop or an arrow press
@@ -69,7 +69,7 @@ export default function StepList({
         return (
           <li
             key={it.id}
-            className={`kol-step-list-item relative flex items-center gap-2 rounded px-2 py-1${readOnly ? '' : ' cursor-pointer'}${active ? ' bg-fg-08' : ''}${dragging ? ' opacity-40' : ''}`}
+            className={`kol-step-list-item relative flex items-center gap-2 rounded px-2 py-1${readOnly ? '' : ' cursor-pointer'}${active ? ' bg-ui-field' : ''}${dragging ? ' opacity-40' : ''}`}
             onClick={readOnly ? undefined : () => onSelect?.(i)}
           >
             {/* the drop mark: a 1px accent line above or below the row under the pointer */}
@@ -117,7 +117,7 @@ export default function StepList({
         <li>
           <button
             type="button"
-            className="flex w-full items-center gap-2 rounded border border-dashed border-oq-16 px-2 py-1 text-meta hover:text-body hover:border-oq-24"
+            className="flex w-full items-center gap-2 rounded border border-dashed border-ui-line px-2 py-1 text-meta hover:text-body hover:border-ui-line-strong"
             onClick={onAdd}
           >
             <span className="kol-helper-10 tabular-nums w-4 shrink-0">{items.length + 1}</span>

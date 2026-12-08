@@ -11,7 +11,7 @@
  */
 export default function SectionFooter({ leading, label, trailing, className = '', ...rest }) {
   return (
-    <div className={`flex w-full flex-row flex-wrap items-end justify-between gap-4 border-t border-fg-08 pt-[13px] ${className}`.trim()} {...rest}>
+    <div className={`flex w-full flex-row flex-wrap items-end justify-between gap-4 border-t border-ui-line pt-[13px] ${className}`.trim()} {...rest}>
       <div className="flex items-center gap-3 md:gap-4">
         {leading}
         <span className="kol-btn kol-btn-md kol-helper-16">{label}</span>

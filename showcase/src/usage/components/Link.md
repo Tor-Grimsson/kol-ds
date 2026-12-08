@@ -2,8 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 125 across 78 files in 7 apps
-- **Weighted inbound:** 247★ across 78 edges — 2×5★ · 9×4★ · 67×3★
+- **Real-world usages found:** 160 across 97 files in 7 apps
+- **Weighted inbound:** 308★ across 97 edges — 3×5★ · 11×4★ · 83×3★
 - **Used in:** kol-atlas, kol-branding, kol-chess, kol-foundry, kol-fxr, kol-hq, kol-website
 
 ## Who depends on this
@@ -12,19 +12,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 5 | 3 | `kol-foundry/tools/kol-typelab/_ref/prototypo/app/scripts/components/library/library-fontinuse.components.jsx` |
+| 5 | 3 | `kol-foundry/tg-media/repos/typelab-ref/prototypo/app/scripts/components/library/library-fontinuse.components.jsx` |
+| 5 | 3 | `kol-foundry/tg-tools/kol-typelab/_ref/prototypo/app/scripts/components/library/library-fontinuse.components.jsx` |
 | 5 | 3 | `kol-website/apps/web/src/routes/NotFound.jsx` |
 | 4 | 8 | `kol-website/apps/web/src/components/sections/foundry/TypefacePageNext.jsx` |
+| 4 | 6 | `kol-website/apps/web/src/components/sections/foundry/FoundryNextKolbox.jsx` |
 | 4 | 5 | `kol-website/apps/record/src/folio/FolioDocument.jsx` |
-| 4 | 4 | `kol-branding/apps/studio/src/components/export/asset-exports.jsx` |
+| 4 | 4 | `kol-branding/apps/brand/src/studiolab/components/export/asset-exports.jsx` |
 | 4 | 4 | `kol-website/apps/record/src/components/LibraryTOC.jsx` |
 | 4 | 4 | `kol-website/apps/record/src/pages/Library.jsx` |
 | 4 | 4 | `kol-website/apps/web/src/components/workshop/shell/ShellLayout.jsx` |
-| 4 | 3 | `kol-branding/apps/studio/src/components/export/brand-asset-exports.jsx` |
+| 4 | 3 | `kol-branding/apps/brand/src/studiolab/components/export/brand-asset-exports.jsx` |
 | 4 | 3 | `kol-website/apps/record/src/folio/FolioArticle.jsx` |
-| 4 | 3 | `kol-website/apps/record/src/folio/FolioShelf.jsx` |
-| 3 | 2 | `kol-branding/apps/studio/src/components/export/token-sources.jsx` |
-| … | | _66 more_ |
+| … | | _85 more_ |
 
 ## Import
 
@@ -41,7 +41,7 @@ From `kol-atlas/apps/manual/src/sections/Home.jsx`:
               <Layer layer={ART[s.id][2]} />
 ```
 
-From `kol-branding/apps/studio/src/components/accessibility/palette-vision-results.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/accessibility/palette-vision-results.jsx`:
 
 ```jsx
 <Link to="/colors" className="self-end text-xs text-muted-foreground underline-offset-4 hover:underline">
@@ -57,12 +57,16 @@ From `kol-chess/src/play/PlayLobby.jsx`:
         </Link>
 ```
 
-From `kol-foundry/tools/kol-kerner/src/pages/Proof.jsx`:
+From `kol-foundry/tg-media/repos/typelab-ref/prototypo/app/scripts/components/academy/academy-course-card.components.jsx`:
 
 ```jsx
-<Link to="/foundry/typefaces/malromur">← Málrómur</Link>
-        <strong>TG Málrómur — specimen &amp; proof · 14 styles</strong>
-        <span className="sp" />
+<Link to={`/academy/course/${tutorial.slug}`}>
+					<div className="academy-course-list-elem-header">
+						<img
+							className="header-image"
+							src={tutorial.headerImage}
+							alt={`${tutorial.title} header`}
+						/>
 ```
 
 From `kol-fxr/src/editor/ui/Find.jsx`:

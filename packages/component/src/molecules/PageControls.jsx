@@ -16,7 +16,7 @@ import TabsRow from './TabsRow.jsx'
  *   row 2   jump                        the section tabs (TabsRow variant="chip"), scrolling sideways when long
  *   row 3   legend                      a dot and a name per series, as many columns as series
  *
- * STICKY by default: `sticky top-0` on the page's z-sticky rung, a hairline under it, the surface painted so the
+ * STICKY by default: `sticky top-0` on the page's z-sticky step, a hairline under it, the surface painted so the
  * page scrolls beneath — kol-branding's StickyBar line, carried. The host page gives it the page's horizontal
  * edge (a `kol-shell-page-bleed` in the app shell, nothing on a site plane).
  *
@@ -32,7 +32,7 @@ export default function PageControls({ toggles, views = [], count, jump, legend,
   const rowOne = toggles || views.length > 0 || count != null
   return (
     <div
-      className={`${sticky ? 'md:sticky top-0 z-[calc(var(--kol-z-sticky)-1)]' : ''} flex flex-col gap-3 border-b border-fg-08 bg-surface-primary bg-[linear-gradient(var(--kol-shell-page-wash,transparent),var(--kol-shell-page-wash,transparent))] py-3 ${className}`.replace(/\s+/g, ' ').trim()}
+      className={`${sticky ? 'md:sticky top-0 z-[calc(var(--kol-z-sticky)-1)]' : ''} flex flex-col gap-3 border-b border-ui-line bg-surface-primary bg-[linear-gradient(var(--kol-shell-page-wash,transparent),var(--kol-shell-page-wash,transparent))] py-3 ${className}`.replace(/\s+/g, ' ').trim()}
     >
       {rowOne && (
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -46,7 +46,7 @@ export default function PageControls({ toggles, views = [], count, jump, legend,
           {views.map((v) => (
             <ButtonGroup layout="joined" key={v.label} ariaLabel={v.label} size="sm" value={v.value} onChange={v.onChange} options={v.options} />
           ))}
-          {count != null && <span className="kol-mono-12 text-fg-48 ml-auto">{count}</span>}
+          {count != null && <span className="kol-mono-12 text-meta ml-auto">{count}</span>}
         </div>
       )}
       {jump && (
@@ -58,7 +58,7 @@ export default function PageControls({ toggles, views = [], count, jump, legend,
         <div className="grid grid-cols-1 gap-4 xl:[grid-template-columns:var(--cols)]" style={{ '--cols': `repeat(${legend.length}, minmax(0, 1fr))` }}>
           {legend.map((l) => (
             <span key={l.id} className="flex items-center gap-2 min-w-0">
-              <span className="h-2.5 w-2.5 flex-none rounded-full border border-fg-24" style={{ background: l.color }} aria-hidden="true" />
+              <span className="h-2.5 w-2.5 flex-none rounded-full border border-ui-line-strong" style={{ background: l.color }} aria-hidden="true" />
               <span className="kol-mono-12 truncate">{l.label}</span>
             </span>
           ))}

@@ -15,12 +15,15 @@ const SIX = ['Tasks', 'Capture', 'Projects', 'Calendar', 'Metrics', 'Links'].map
 
 /* track (kolbox's tabs, W31.2 batch 3): sm the tab track, md the top rail's mode track; a disabled tab shows its tooltip */
 function KolboxRows() {
+  const [c, setC] = useState('recent')
   const [a, setA] = useState('Generate')
   const [b, setB] = useState('editor')
   return (
     <div className="flex flex-col items-start gap-4">
       <TabsRow variant="track" tabs={['Generate', 'Style', 'Animation', { value: 'Export', label: 'Export', disabled: true, tooltip: 'Not wired' }]} value={a} onChange={setA} />
       <TabsRow variant="track" size="md" tabs={[{ value: 'editor', label: 'Editor' }, { value: 'labs', label: 'Labs' }, { value: 'morph', label: 'Morph' }]} value={b} onChange={setB} className="w-72" />
+      {/* `choice`: the track as a setting (pressed buttons, not tabs), Sort by in folio (2026-12-06; was ButtonGroup's track) */}
+      <TabsRow variant="track" choice ariaLabel="Sort by" tabs={[{ value: 'recent', label: 'Most recent' }, { value: 'title', label: 'Title' }, { value: 'shelf', label: 'Shelf' }]} value={c} onChange={setC} />
     </div>
   )
 }

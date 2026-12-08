@@ -1,0 +1,36 @@
+{
+ "wrongSet": [],
+ "retired": [],
+ "props": [
+  "Button.iconLeft=chevron-down: Figma false"
+ ],
+ "icons": [],
+ "colours": [
+  "chevron-down at 126.7,18: code rgb(255, 255, 255) x1, Figma #b2b2b2 x1",
+  "eye-on at 1384,417: code rgb(255, 255, 255) x1, Figma #b2b2b2 x1",
+  "circles-grid at 1384,502: code rgb(255, 255, 255) x1, Figma #b2b2b2 x1"
+ ],
+ "handOpacity": [],
+ "boxes": [
+  "ButtonSplit code 59,12,85.7,24 Figma 65,12,79,24",
+  "Button code 59,12,60.7,24 Figma 65,12,54,24",
+  "Icon code 126.7,18,12,12 Figma 123.5,16,16,16",
+  "Icon code 77,158,16,16 Figma 83,158,16,16",
+  "IconToggle code 239,156,20,20 Figma 235,156,20,20",
+  "IconToggle code 259,156,20,20 Figma 255,156,20,20",
+  "IconToggle code 239,188,20,20 Figma 235,188,20,20",
+  "IconToggle code 259,188,20,20 Figma 255,188,20,20",
+  "Button code 1380,413,24,24 Figma 1384,413,24,24",
+  "Icon code 1384,417,16,16 Figma 1388,417,16,16",
+  "Button code 1380,498,24,24 Figma 1384,498,24,24",
+  "Icon code 1384,502,16,16 Figma 1388,502,16,16",
+  "Button code 1384,538,16,16 Figma 1392,538,16,16",
+  "Icon code 1384,538,16,16 Figma 1392,538,16,16",
+  "Button code 1412,538,16,16 Figma 1416,538,16,16",
+  "Icon code 1412,538,16,16 Figma 1416,538,16,16"
+ ],
+ "missing": [
+  "Button 1208,93,73.3,24",
+  "FieldPair 1216,534,216,24"
+ ]
+}

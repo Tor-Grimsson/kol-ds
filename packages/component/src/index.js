@@ -81,6 +81,7 @@ export { default as SegmentedToggle } from './molecules/SegmentedToggle.jsx'
 export { default as VariantsControl } from './molecules/VariantsControl.jsx'
 export { default as Stepper } from './molecules/Stepper.jsx'
 export { default as Kbd, KbdKeys } from './atoms/Kbd.jsx'
+export { default as Slot } from './atoms/Slot.jsx'
 /* a text action in the link color (kolbox's Link, plan-2026-11-18-kolbox-system W31.2, 2026-11-18) */
 export { default as Link } from './atoms/Link.jsx'
 /* the float parts (float-everything W2 · W3 · W4, 2026-11-04) */
@@ -96,12 +97,13 @@ export { default as InlineAddRow } from './molecules/InlineAddRow.jsx'
 export { default as LinkAddRow } from './molecules/LinkAddRow.jsx'
 export { default as ColorField } from './molecules/ColorField.jsx'
 export { default as PanelsMenu } from './molecules/PanelsMenu.jsx'
-/* ModalHeader is the one modal header (2026-11-08); `QuickLookHeader` is its deprecated alias on the retirement ledger */
-export { default as ModalHeader, default as QuickLookHeader } from './molecules/ModalHeader.jsx'
+/* ModalHeader is the one modal header (2026-11-08); its alias `QuickLookHeader` was dropped 2026-12-08, 30 days on the ledger with no importer */
+export { default as ModalHeader } from './molecules/ModalHeader.jsx'
 /* float-everything W6 · W8 (0.335.0) */
 export { default as SummaryLine } from './molecules/SummaryLine.jsx'
 export { default as NoticeBanner } from './molecules/NoticeBanner.jsx'
 export { default as TreeRow, TREE_ROW } from './molecules/TreeRow.jsx'
+export { default as NavRow } from './molecules/NavRow.jsx'
 export { default as FlyoutRow } from './molecules/FlyoutRow.jsx'
 export { default as LayerRow } from './molecules/LayerRow.jsx'
 export { default as IndexRow } from './molecules/IndexRow.jsx'
@@ -120,6 +122,7 @@ export { default as ReadingChapterNav } from './molecules/ReadingChapterNav.jsx'
 export { default as ReadingContents } from './organisms/ReadingContents.jsx'
 export { default as ReadingPanel } from './organisms/ReadingPanel.jsx'
 export { default as ReadingNotes } from './molecules/ReadingNotes.jsx'
+export { default as ReadingContinue } from './molecules/ReadingContinue.jsx'
 export { default as ReadingSettings } from './molecules/ReadingSettings.jsx'
 export { default as ReadingOverview } from './organisms/ReadingOverview.jsx'
 export { default as WorkspaceSwitcher } from './molecules/WorkspaceSwitcher.jsx'
@@ -201,6 +204,10 @@ export { default as ContentCollection } from './organisms/ContentCollection.jsx'
 export { MenuItem, MenuRow, MenuDivider, MenuFlyout, MenuDropdownItem, MenuDropdownDivider, MenuDropdownNest } from './molecules/MenuItem.jsx'
 export { Menu, MenuTrigger, MenuHead, MenuPanel, MenuLabel, MenuFilter, MenuDatePicker, MenuMore, MenuScroll, MenuKolbox, MenuFolio } from './molecules/Menu.jsx'
 export { MenuList } from './molecules/MenuList.jsx'
+/* SearchPopover — a file-browser search panel over its field (plan-2026-12-06-media-kolbox 10.1, from kol-fxr's Home) */
+export { default as SearchPopover } from './organisms/SearchPopover.jsx'
+/* HomeRail — the rail outside a document, Figma's file-browser rail (plan-2026-12-06-media-kolbox 10.1, from kol-fxr's Home) */
+export { default as HomeRail } from './organisms/HomeRail.jsx'
 export { ModalProvider, useModal, ModalDialog, ModalDialog as Dialog } from './molecules/Modal.jsx'
 export { default as ModalShell } from './molecules/ModalShell.jsx'
 /* the generator settings window's composite parts (plan-2026-11-05-float-editor W7.2); SettingsCell · SettingsSlider · SettingsRange ·
@@ -293,7 +300,8 @@ export { default as SectionFaq } from './organisms/SectionFaq.jsx'
 export { default as LoaderOverlay } from './molecules/LoaderOverlay.jsx'
 /* dev chrome: name an element, agree on a cell, emit one sync line */
 export { default as QuadrantSync } from './utilities/QuadrantSync.jsx'
-export { default as MediaLibrary, MediaLibraryProvider, useMediaLibrary, MediaPicker } from './organisms/MediaLibrary.jsx'
+export { default as MediaLibrary, MediaLibraryProvider, useMediaLibrary } from './organisms/MediaLibrary.jsx'
+export { default as MediaPicker } from './organisms/MediaPicker.jsx'
 /* the full-screen file viewer — public 2026-09-04 (user ruling): it already
  * rendered both mobile viewer views and was module-private, so every consumer
  * needing a phone viewer hand-rolled one. */
@@ -369,7 +377,7 @@ export { GRAPHIC_RAW } from './graphics/graphicData.js'
  * took `20`, and neither could reference the rule it was meant to follow.
  * Cross-package imports go through the `@kolkrabbi/*` specifier (ARCHITECTURE
  * §3), so an export is the only way another package can obey the ladder. */
-export { SOLO, ADJACENT, INDICATOR, glyphSize, indicatorSize } from './hooks/glyphLadders.js'
+export { SOLO, ADJACENT, INDICATOR, INSET, glyphSize, indicatorSize, insetGlyph } from './hooks/glyphLadders.js'
 
 // hooks
 export { default as usePrefersReducedMotion } from './hooks/usePrefersReducedMotion.js'

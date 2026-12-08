@@ -31,20 +31,22 @@
 /* =============================================================================
  * FONT FACE DECLARATIONS — TG Malromur (the `malromur` mode)
  *
- * Two variable files, ranges read from their own fvar axes (wght 300 to 900 in each). Named "TG Malromur" here;
+ * Two variable files, ranges read from their own fvar axes (wght 300 to 900 in each). The files are the Glyphs export,
+ * `~/dev/projects/kol-foundry/tg-collection/web/tg-malromur/` (created 2026-11-12, ledger hashes Roman 130159131671,
+ * Italic b1fd1ec3e4c6), woff2 only (0.260.0). Named "TG Malromur" here;
  * kol-website's foundry pages load the same files under their own name, `TGMalromur`.
  * ============================================================================= */
 
 @font-face {
   font-family: "TG Malromur";
-  src: url("/fonts/tg-typefaces/TGMalromurRomanVF.ttf") format("truetype");
+  src: url("/fonts/tg-typefaces/TGMalromurRomanVF.woff2") format("woff2");
   font-weight: 300 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "TG Malromur";
-  src: url("/fonts/tg-typefaces/TGMalromurItalicVF.ttf") format("truetype");
+  src: url("/fonts/tg-typefaces/TGMalromurItalicVF.woff2") format("woff2");
   font-weight: 300 900;
   font-style: italic;
   font-display: swap;

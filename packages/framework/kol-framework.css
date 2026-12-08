@@ -58,16 +58,16 @@ body {
      user ruling on the brand book: 320 desktop · 264 laptop · collapsed
      tablet · hamburger mobile; the footer wordmark truncated at 16rem on a
      desktop). 264 here, 320 from 1536 (Tailwind's `2xl`, the site's desktop
-     rung — the framework carries no named desktop breakpoint) in the media
+     step — the framework carries no named desktop breakpoint) in the media
      rule below the grid; ≤1024 and <768 were already the collapse and the
-     drawer. useDragResize snaps to whichever rung the window is on; a stored
+     drawer. useDragResize snaps to whichever step the window is on; a stored
      drag still wins on load. Anything that must line up with the rail reads
      this token — a literal 256 is now wrong at every width. */
   /* Grab-edge gesture (lobby: SideNavGrabResize, 2026-08-09). Minted HERE —
      no --kol-* token carried these before (checked: only -w, -w-collapsed,
      -dot-left shipped). kol-mirror carried them as bare literals, the
      consumer-app slack the brief bans copying; both widths reference the
-     spacing ladder (the mirror strip's width lands on the ladder's first rung). */
+     spacing ladder (the mirror strip's width lands on the ladder's first step). */
   --kol-sidenav-grab-w: var(--kol-spacing-2);  /* the strip's hit width (doubled 2026-08-09 — the pill made it a click target) */
   --kol-sidenav-snap: 12rem;                   /* drag under this snaps to -w-collapsed */
   --kol-sidenav-step: var(--kol-spacing-4);    /* keyboard resize increment */
@@ -154,7 +154,7 @@ body {
 }
 
 @media (min-width: 1280px) { :root { --kol-container-max: 1600px; } }
-/* The ladder's last rung is the law's frame itself: --kol-container-max is the
+/* The ladder's last step is the law's frame itself: --kol-container-max is the
  * responsive RESOLUTION of --kol-content-shell (kol-theme), not a second width
  * family. Before 2026-07-30 the ladder stopped at 1600 while the stated law
  * said 1800 — same element, two answers (lobby/WidthSystemContradictions). */
@@ -388,7 +388,7 @@ body {
  * (useDragResize stamps the attribute for the drag's duration). */
 :root[data-sidenav-dragging] .kol-brand-layout { transition: none; }
 
-/* the desktop rung of the ladder (SideNavWidthLadder) */
+/* the desktop step of the ladder (SideNavWidthLadder) */
 @media (min-width: 1536px) { :root { --kol-sidenav-w: 320px; } }
 
 /* ───── Brand doc layout (sidebar + content) ─────

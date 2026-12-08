@@ -15,6 +15,8 @@ const size = instance.getEnum('size', { "xs": "xs", "sm": "sm", "md": "md", "lg"
 const content = instance.getEnum('iconOnly', { "false": "text", "true": "icon" })
 const state = instance.getEnum('state', { "rest": "rest", "quiet": "quiet", "pressed": "pressed", "disabled": "disabled", "hover": "rest" })
 const shape = instance.getEnum('round', { "false": "square", "true": "round" })
+// tone (2026-12-06, FigmaLibraryGapsSecondPass item 1): the ground; default leaves it to the wrapper
+const tone = instance.getEnum('tone', { "default": "", "ghost": "ghost", "primary": "primary", "outline": "outline" })
 // the glyph lives in a nested IconLoader (2026-11-07): read its `glyph` swap; a layer name never follows a swap
 // layers keep their component's name (LAW 18, 2026-12-02): the glyphs are found by order — the first IconLoader is the
 // leading glyph (icon, iconLeft), the last the trailing one (iconRight, trailing)
@@ -30,7 +32,7 @@ const iconLeftOn = instance.getBoolean('iconLeft')
 const left = glyphOf('iconLeft', 'search')
 const iconRightOn = instance.getBoolean('iconRight')
 const right = glyphOf('iconRight', 'chevron-down')
-const v = role === 'default' ? '' : `variant="${role}" `
+const v = (role === 'default' ? '' : `variant="${role}" `) + (tone ? `tone="${tone}" ` : '')
 const r = shape === 'round' ? ' radius="full"' : ''
 const xs = (state === 'pressed' ? ' pressed' : '') + (state === 'disabled' ? ' disabled' : '') + (state === 'quiet' ? ' quiet' : '')
 const xl = (iconLeftOn ? ` iconLeft="${left}"` : '') + (iconRightOn ? ` iconRight="${right}"` : '')

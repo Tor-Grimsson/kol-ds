@@ -1,5 +1,4 @@
 import Button from '../atoms/Button.jsx'
-import IconFrame from '../atoms/IconFrame.jsx'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { glyphSize } from '../hooks/glyphLadders.js'
 
@@ -24,10 +23,10 @@ import { glyphSize } from '../hooks/glyphLadders.js'
  * that makes the box unwritable by hand.
  *
  * THE IDIOM, in one place: `variant="nav"` — bare glyph, no box, the wash on
- * hover — at `sm` (26), the same rung as the controls a close usually sits
+ * hover — at `sm` (24), the same step as the controls a close usually sits
  * beside. `size` is here because a close in a taller chrome row legitimately
- * takes that row's rung; it is the ONLY thing a call site may vary, and it must
- * be a rung, never an `iconSize`. The glyph follows from the rung.
+ * takes that row's step; it is the ONLY thing a call site may vary, and it must
+ * be a step, never an `iconSize`. The glyph follows from the step.
  *
  * UTILITY, by the placement test (2026-08-09): an X on a canvas alone means
  * nothing — it is only ever worn BY the thing it dismisses, the same row
@@ -42,7 +41,7 @@ import { glyphSize } from '../hooks/glyphLadders.js'
  * which has NO interactive states by contract: for a close that is decoration
  * over something already dismissible, or one inside a surface that owns the
  * whole hit area, where a lighting-up X is noise. Same glyph, same variant, same
- * rung either way — only the state machine differs, which is exactly the
+ * step either way — only the state machine differs, which is exactly the
  * distinction IconFrame was promoted for (2026-08-01).
  *
  * TWO SWITCHES, INDEPENDENT (user 2026-10-23: *"why dont we ship close button with and without frame, padding,
@@ -50,13 +49,13 @@ import { glyphSize } from '../hooks/glyphLadders.js'
  * `hover={false}` keeps the box and its padding (the hit area and the alignment do not move) and drops the wash; its
  * ink steps instead, oq-80 at rest and oq-96 on hover (`.kol-ink-step`) —
  * the IconFrame base, which is what `states={false}` always was; `states` stays as its alias. `frame={false}` is the
- * glyph alone: no box, no padding, the rung's solo glyph size at full ink. Both default on, so no close changes.
+ * glyph alone: no box, no padding, the step's solo glyph size at full ink. Both default on, so no close changes.
  *
  * @param {Function} onClick   dismiss
  * @param {boolean}  hover     the hover wash (default true); false keeps the box, drops the wash
  * @param {boolean}  frame     the box and its padding (default true); false = the glyph alone
  * @param {boolean}  states    alias of `hover` (kept — every `states={false}` call site reads the same)
- * @param {'xs'|'sm'|'md'|'lg'} size  the rung (default 'sm'); match the row it sits in
+ * @param {'xs'|'sm'|'md'|'lg'} size  the step (default 'sm'); match the row it sits in
  * @param {'media'} [variant] `media` (CloseButtonOverMedia, kol-fxr 2026-12-03): the close over full-screen media, a round
  *                             44 (`--kol-ctl-44`, the touch size) on the overlay scrim with the white `x` at 20 in every
  *                             theme, one step darker on hover, a white focus line; `size`, `hover`, `frame`, `states` unread
@@ -84,13 +83,13 @@ export default function CloseButton({ onClick, size = 'sm', label = 'Close', hov
   if (!washes) {
     /* no wash: the INK steps instead — oq-80 at rest, oq-96 on hover (`.kol-ink-step`, kol-theme) */
     return (
-      <IconFrame
-        name="x"
+      <Button
         variant="nav"
         size={size}
+        iconOnly="x"
         onClick={onClick}
         aria-label={label}
-        className={`kol-ink-step ${className}`.trim()}
+        className={`kol-ink-step [--kol-btn-layer-hover-bg:transparent] [--kol-btn-layer-pressed-bg:transparent] ${className}`.trim()}
         {...rest}
       />
     )

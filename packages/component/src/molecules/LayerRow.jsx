@@ -57,7 +57,7 @@ export default function LayerRow({ variant = 'row', icon = 'layers', name, selec
     <TreeRow
       size="xs"
       icon={icon}
-      label={<span className={visible ? undefined : 'text-fg-48'}>{name}</span>}
+      label={<span className={visible ? undefined : 'text-meta'}>{name}</span>}
       active={selected}
       depth={depth}
       onClick={onClick}

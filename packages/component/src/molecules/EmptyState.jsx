@@ -28,7 +28,7 @@ export default function EmptyState({ eyebrow, title, body, footer, gated = false
       {eyebrow && <p className="kol-helper-10 text-meta mb-1">{eyebrow}</p>}
       {title && <p className="kol-mono-16 text-emphasis mb-3">{title}</p>}
       {body && <p className="kol-sans-body-03 text-body mb-4">{body}</p>}
-      {footer && <p className="kol-mono-12 text-meta pt-3 border-t border-fg-08">{footer}</p>}
+      {footer && <p className="kol-mono-12 text-meta pt-3 border-t border-ui-line">{footer}</p>}
     </div>
   )
 }

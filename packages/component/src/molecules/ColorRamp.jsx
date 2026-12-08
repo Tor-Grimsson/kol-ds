@@ -79,7 +79,7 @@ export default function ColorRamp({
   const cols = Math.min(chips.length, 10)
 
   return (
-    <div className="flex flex-col gap-3 py-5 border-b border-fg-08 last:border-b-0">
+    <div className="flex flex-col gap-3 py-5 border-b border-ui-line last:border-b-0">
       {(rampLabel || note) && (
         <div className="flex items-baseline justify-between gap-6 flex-wrap">
           {rampLabel && <span className="kol-helper-12 tracking-widest text-emphasis">{rampLabel}</span>}

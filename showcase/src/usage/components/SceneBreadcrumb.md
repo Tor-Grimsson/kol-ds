@@ -12,8 +12,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-foundry/tools/kol-typelab/src/lab/views/GlyphWorld.jsx` |
-| 3 | 1 | `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx` |
+| 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/lab/views/GlyphWorld.jsx` |
+| 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 
 ## Import
 
@@ -23,13 +23,13 @@ import { SceneBreadcrumb } from '@kolkrabbi/kol-shell'
 
 ## Real usage
 
-From `kol-foundry/tools/kol-typelab/src/lab/views/GlyphWorld.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/lab/views/GlyphWorld.jsx`:
 
 ```jsx
 <SceneBreadcrumb icon="letter-a" name={ch} meta={`${unicode(ch)} · advance ${p.layout.lines[0]?.width ?? 0}`} />
 ```
 
-From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
 <SceneBreadcrumb icon="letter-a" name={focus} meta={`${unicode(focus)} · ${targetGlyph ? `advance ${targetGlyph.advance}` : 'not drawn yet'}`} />

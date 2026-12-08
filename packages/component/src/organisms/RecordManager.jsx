@@ -4,7 +4,6 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
 import SearchInput from '../molecules/SearchInput.jsx'
 import ToggleCheckbox from '../atoms/ToggleCheckbox.jsx'
-import IconFrame from '../atoms/IconFrame.jsx'
 import Rail from './Rail.jsx'
 import FieldRow, { StatusChip } from '../molecules/FieldRow.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
@@ -28,7 +27,7 @@ const ToolbarIcon = ({ name, label, onClick, active = false, triggerClassName })
        * icon, and only when pressed". Rest is bare; hover is ink only. */
       /* 20px glyph, half-step pad — "TOO SMALL, TOO MUCH PADDING" (user
        * frames 2026-08-09): the reference icons nearly fill their box. */
-      className={`inline-flex cursor-pointer rounded-sm border-0 p-0.5 transition-colors duration-150 ${active ? 'bg-fg-08 text-emphasis' : 'bg-transparent text-oq-64 hover:text-emphasis'}`}
+      className={`inline-flex cursor-pointer rounded-sm border-0 p-0.5 transition-colors duration-150 ${active ? 'bg-ui-field text-emphasis' : 'bg-transparent text-oq-64 hover:text-emphasis'}`}
     >
       <IconLoader name={name} size={20} />
     </button>
@@ -141,14 +140,13 @@ export default function RecordManager({
                 * (2026-08-09, "use 3px … use [3px]"); arbitrary utilities have
                 * missed consumer generation before — if this renders unpadded
                 * in a consumer, this class is why. */}
-              <IconFrame
-                name="toggle-overlay"
-                variant="outline"
+              <Button
+                tone="outline"
                 size="sm"
-                iconSize="100%"
+                iconOnly="toggle-overlay"
                 aria-label="Toggle overlay"
                 onClick={() => openRecord(row)}
-                className="p-[3px] opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+                className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
               />
             </span>
           ),
@@ -190,7 +188,7 @@ export default function RecordManager({
             return media ? (
               /* measured off the reference frame: the tile is chip-height —
                * ~24px tall, 2:1 — not a 40px block (user re-call 2026-08-09) */
-              <img src={media.thumb ?? media.url} alt={media.name ?? ''} className="h-6 w-12 rounded object-cover bg-fg-04" />
+              <img src={media.thumb ?? media.url} alt={media.name ?? ''} className="h-6 w-12 rounded object-cover bg-ui-field" />
             ) : (
               <span className="kol-helper-10 text-meta">—</span>
             )
@@ -290,7 +288,7 @@ export default function RecordManager({
          * user frame 2026-08-09) — scoped here; Table's base stays v-top */
         rowClassName={(row, i) =>
           `group align-middle${drag && i === drag.from ? ' opacity-40' : ''}${
-            drag && i === drag.over && drag.over !== drag.from ? ' bg-fg-04' : ''
+            drag && i === drag.over && drag.over !== drag.from ? ' bg-ui-field' : ''
           }`
         }
       />
@@ -338,7 +336,7 @@ export default function RecordManager({
         {record && (
           /* border-t: the reference rules EVERY seam — including above the
            * first row; each FieldRow carries its own border-b (frame 2026-08-09) */
-          <div className="flex flex-col border-t border-fg-08">
+          <div className="flex flex-col border-t border-ui-line">
             {fields.map((f) => (
               <FieldRow
                 key={f.key}

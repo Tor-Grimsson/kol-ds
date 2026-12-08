@@ -37,7 +37,7 @@ Five tokens, `packages/theme/kol-theme.css` content-widths block. The old `page`
 (1400) and `wide` (1024) tiers were killed at theme 0.11.22 — width is content,
 not page identity — and that still holds: `canvas` is **not** the old `page` tier
 restored. `page` was a page *identity* ("this is a page, so it is 1400"); canvas
-is a content kind ("this is a field of items"), and it earns its rung because the
+is a content kind ("this is a field of items"), and it earns its step because the
 shell's main track can never reach the frame value and panel squeezes a grid.
 
 | Token | Value | For |

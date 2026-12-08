@@ -90,12 +90,12 @@
    * flips toward the ground, `oq-ab-96` IS the well everywhere — 245 under a
    * 250 page in light, 10 under an 18 page in dark. The per-theme alias this
    * replaced was the tell that the ladder underneath was wrong. */
-  /* ASYMMETRIC BY RULING (user 2026-08-30: pure white in light, the 96 rung in
+  /* ASYMMETRIC BY RULING (user 2026-08-30: pure white in light, the 96 step in
    * dark — *"I really only wanted that extreme for light"*).
    *
    * LIGHT takes the pole, `oq-ab-100` = #ffffff. A page wash moves 250 → 245,
-   * and at the old 96 rung the well was ALSO 245 — the collision this closes.
-   * At the pole the gap is 10 and no wash rung can reach it.
+   * and at the old 96 step the well was ALSO 245 — the collision this closes.
+   * At the pole the gap is 10 and no wash step can reach it.
    * DARK stays at `oq-ab-96` = 10 under an 18 page. Pure #000 was a 23-level
    * step and too deep; dark never had the collision anyway, because its wash is
    * a white film that moves the page AWAY from the well.
@@ -135,7 +135,7 @@
   --kol-surface-on-secondary: var(--kol-neutral-973);
 
   --kol-surface-tertiary: var(--kol-color-black);
-  /* the well is the 96 rung in dark, not the pole — see the light block */
+  /* the well is the 96 step in dark, not the pole — see the light block */
   --kol-surface-sunken: var(--kol-oq-ab-96);
   /* dark: rest 25 minus 8 was 17 on an 18 rail — the button vanished on hover. The well (10)
    * is the step; press is one past it. */
@@ -187,7 +187,7 @@
     --kol-surface-on-secondary: var(--kol-neutral-973);
 
     --kol-surface-tertiary: var(--kol-color-black);
-    /* the well is the 96 rung in dark, not the pole — see the light block */
+    /* the well is the 96 step in dark, not the pole — see the light block */
     --kol-surface-sunken: var(--kol-oq-ab-96);
     /* dark: rest 25 minus 8 was 17 on an 18 rail — the button vanished on hover. The well (10)
      * is the step; press is one past it. */
@@ -227,9 +227,9 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
- * THE CONTROL LADDER, AS TOKENS — and its TOUCH RUNG (ruling D5, apps review 2026-09-29)
+ * THE CONTROL LADDER, AS TOKENS — and its TOUCH STEP (ruling D5, apps review 2026-09-29)
  *
- * 22 · 26 · 32 · 40 (01-foundations/09-sizes.md). Every PINNED control height — an icon-only
+ * 22 · 24 · 32 · 40 (01-foundations/09-sizes.md). Every PINNED control height — an icon-only
  * square, a dropdown trigger, a segmented strip, an IconFrame, a menu trigger — reads these, so the
  * pinned boxes and the derived ones (padding + line-height + ring) move together.
  *
@@ -241,7 +241,7 @@
  * ═══════════════════════════════════════════════════════════════ */
 /* THE LADDER BY NUMBER (plan-2026-11-18-kolbox-system W1.3): 22, 24, 26, 28, 32, 40 and 44, each named by its px
  * and the same on every pointer. 24 and 28 are where tool UIs sit; 44 is the touch size. The size names stay, and they
- * are what moves to the touch rung below; a number never does. */
+ * are what moves to the touch step below; a number never does. */
 :root {
   --kol-ctl-22: 22px;
   --kol-ctl-24: 24px;
@@ -252,7 +252,7 @@
   --kol-ctl-44: 44px;
 
   --kol-ctl-xs: var(--kol-ctl-22);
-  --kol-ctl-sm: var(--kol-ctl-26);
+  --kol-ctl-sm: var(--kol-ctl-24); /* 24 since 2026-12-08 (his "lets unify to 24": Default's sm was 26, Kolbox's control 24) */
   --kol-ctl-md: var(--kol-ctl-32);
   --kol-ctl-lg: var(--kol-ctl-40);
 }
@@ -264,21 +264,57 @@
     --kol-ctl-lg: 40px;
   }
 }
-
-/* THE PAGE DOES NOT BOUNCE (OverscrollNone, kol-monitor 2026-10-22): rubber-banding on Safari and iPhone.
- * Nine apps each carried their own copy; this file is loaded by both `core` and the umbrella, so every
- * KOL app gets it. `none`, not `-x` — that stopped only the sideways bounce. */
-html { overscroll-behavior: none; }
-
-/* THE PAGE HAS A GROUND (StandaloneSafeAreaAndPageGround, kol-mirror 2026-10-26): saved to the iPhone
- * home screen with `black-translucent` + `viewport-fit=cover`, the viewport is shorter than the screen by
- * the top inset, and an unpainted `html` shows the bare canvas white below the shell and behind the status
- * bar. Tokens alone paint nothing; kol-framework painted it, and apps without it (Mirror, Monitor) did not. */
-html { background: var(--kol-surface-primary); }
-
-/* Standalone, the status bar sits over the page: pad the top inset so a title clears it. The padding also
- * pushes the content one inset past the short viewport, so the overflow covers the bottom — deliberate, and
- * the ground above keeps whatever shows there dark. A browser tab reports no inset and pays nothing. */
-@media (display-mode: standalone) {
-  body { padding-top: env(safe-area-inset-top, 0px); }
+/* THE STEP (plan-2026-12-08-one-build-per-control 2.3): what xs, sm, md and lg MEAN for a pressable control and a small
+   field, with the glyph that sits in a cell of it (alone, and beside a label) and the inset at its sides. Button, the
+   Dropdown's trigger, the icon button, the small control shell and Input read these; none reads a size from a skin.
+   `--kol-ctl-*` stays the fixed ladder for everything else, the same in every skin. */
+:root {
+  --kol-size-xs: var(--kol-ctl-xs); --kol-size-sm: var(--kol-ctl-sm); --kol-size-md: var(--kol-ctl-md); --kol-size-lg: var(--kol-ctl-lg);
+  /* @deprecated 2026-12-08 → --kol-size-xs */
+  --kol-rung-xs: var(--kol-size-xs);
+  /* @deprecated 2026-12-08 → --kol-size-sm */
+  --kol-rung-sm: var(--kol-size-sm);
+  /* @deprecated 2026-12-08 → --kol-size-md */
+  --kol-rung-md: var(--kol-size-md);
+  /* @deprecated 2026-12-08 → --kol-size-lg */
+  --kol-rung-lg: var(--kol-size-lg);
+  --kol-glyph-solo-xs: 12px; --kol-glyph-solo-sm: 16px; --kol-glyph-solo-md: 20px; --kol-glyph-solo-lg: 24px;
+  --kol-glyph-adj-xs: 10px;  --kol-glyph-adj-sm: 16px;  --kol-glyph-adj-md: 16px;  --kol-glyph-adj-lg: 18px;
+  --kol-ctl-px-xs: 8px;      --kol-ctl-px-sm: 12px;     --kol-ctl-px-md: 16px;     --kol-ctl-px-lg: 20px;
+  /* THE CONTROL TEXT (plan-2026-12-08-default-on-roles 8.1): the type a control of that size sets its label in. Button,
+     the tabs, the Dropdown's field and an option row read these; a skin sets them here, beside its density. */
+  --kol-ctl-font: var(--kol-font-family-mono); --kol-ctl-weight: 400; --kol-ctl-ls: normal;
+  --kol-ctl-text-xs: var(--kol-ramp-size-t10); --kol-ctl-text-lh-xs: var(--kol-ramp-line-height-t10);
+  --kol-ctl-text-sm: var(--kol-ramp-size-l6);  --kol-ctl-text-lh-sm: var(--kol-ramp-line-height-l6);
+  --kol-ctl-text-md: var(--kol-ramp-size-l5);  --kol-ctl-text-lh-md: var(--kol-ramp-line-height-l5);
+  --kol-ctl-text-lg: var(--kol-ramp-size-l4);  --kol-ctl-text-lh-lg: var(--kol-ramp-line-height-l4);
+}
+/* DENSITY IS THE SKIN'S, HERE AND ONLY HERE: Kolbox's steps are 24, 24, 24 and 32 (its one control height, and the 32 of
+   ButtonControlSize32), on every pointer. A skin sets these and nothing else about a control's size. */
+[data-theme-variant="kolbox"] {
+  --kol-size-xs: var(--kol-ctl-24); --kol-size-sm: var(--kol-ctl-24); --kol-size-md: var(--kol-ctl-24); --kol-size-lg: var(--kol-ctl-32);
+  /* @deprecated 2026-12-08 → --kol-size-xs */
+  --kol-rung-xs: var(--kol-size-xs);
+  /* @deprecated 2026-12-08 → --kol-size-sm */
+  --kol-rung-sm: var(--kol-size-sm);
+  /* @deprecated 2026-12-08 → --kol-size-md */
+  --kol-rung-md: var(--kol-size-md);
+  /* @deprecated 2026-12-08 → --kol-size-lg */
+  --kol-rung-lg: var(--kol-size-lg);
+  --kol-glyph-solo-xs: 16px; --kol-glyph-solo-sm: 16px; --kol-glyph-solo-md: 16px; --kol-glyph-solo-lg: 20px;
+  --kol-glyph-adj-xs: 16px;  --kol-glyph-adj-sm: 16px;  --kol-glyph-adj-md: 16px;  --kol-glyph-adj-lg: 16px;
+  --kol-ctl-px-xs: 12px;     --kol-ctl-px-sm: 12px;     --kol-ctl-px-md: 12px;     --kol-ctl-px-lg: 12px;
+  /* Kolbox's control text is the UI text at every size (11 on 16) */
+  --kol-ctl-font: var(--kol-font-family-sans); --kol-ctl-weight: var(--kol-ui-label-weight, 500); --kol-ctl-ls: var(--kol-ui-text-ls);
+  --kol-ctl-text-xs: var(--kol-ui-text); --kol-ctl-text-lh-xs: var(--kol-ui-text-lh);
+  --kol-ctl-text-sm: var(--kol-ui-text); --kol-ctl-text-lh-sm: var(--kol-ui-text-lh);
+  --kol-ctl-text-md: var(--kol-ui-text); --kol-ctl-text-lh-md: var(--kol-ui-text-lh);
+  --kol-ctl-text-lg: var(--kol-ui-text); --kol-ctl-text-lh-lg: var(--kol-ui-text-lh);
+}
+/* a finger gets a step of type: Kolbox's control text is 13 on 18 (his ruling 8.1; the float style's touch `sm` is 13 too) */
+@media (pointer: coarse) {
+  [data-theme-variant="kolbox"] {
+    --kol-ctl-text-xs: 13px; --kol-ctl-text-lh-xs: 18px; --kol-ctl-text-sm: 13px; --kol-ctl-text-lh-sm: 18px;
+    --kol-ctl-text-md: 13px; --kol-ctl-text-lh-md: 18px; --kol-ctl-text-lg: 13px; --kol-ctl-text-lh-lg: 18px;
+  }
 }

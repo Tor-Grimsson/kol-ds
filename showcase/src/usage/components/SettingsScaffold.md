@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-shell`
 - **Category:** flat
-- **Real-world usages found:** 2 across 2 files in 2 apps
-- **Weighted inbound:** 6★ across 2 edges — 2×3★
-- **Used in:** kol-chess, kol-foundry
+- **Real-world usages found:** 1 across 1 files in 1 apps
+- **Weighted inbound:** 3★ across 1 edges — 1×3★
+- **Used in:** kol-chess
 
 ## Who depends on this
 
@@ -13,7 +13,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 3 | 1 | `kol-chess/src/SettingsPage.jsx` |
-| 3 | 1 | `kol-foundry/tools/kol-kerner/src/pages/Settings.jsx` |
 
 ## Import
 
@@ -31,10 +30,4 @@ From `kol-chess/src/SettingsPage.jsx`:
       defaultTab="settings"
       header={{ voice: 'mono', size: 'sm' }}
       themeToggle={<ThemeToggle variant="button" fill="subtle" size="sm" label={false} />
-```
-
-From `kol-foundry/tools/kol-kerner/src/pages/Settings.jsx`:
-
-```jsx
-<SettingsScaffold themeToggle={<ThemeToggle />
 ```

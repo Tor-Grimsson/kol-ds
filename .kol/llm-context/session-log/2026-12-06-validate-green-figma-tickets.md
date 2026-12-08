@@ -34,3 +34,9 @@
 1. He publishes the library; both Figma tickets go 🟢 with receipts to kol-fxr.
 2. His call on the hairline stroke at 22 and 32 in Figma.
 3. Parked, own sessions: a kolbox version of media; finalise folio for kol-website's record.
+
+## Amended — 2026-12-06
+
+- Library published by him; FigmaAvatarTagButtonCatchUp, FigmaLibraryGapsFxrScreens and FigmaLibraryGapsSecondPass closed with receipts (second pass: Button `tone`, ButtonSplit `ghost` and `action`, LabeledControlSection `rail`, Tag `row`, ColorInputRow actions, RailHeader sm title slot; `figma/MenuTrigger` and `RailSwitcher` written). fxr keeps three overrides of its own.
+- `plan-2026-12-06-tg-fonts-woff2.md` BUILT: kol-theme 0.259.0 loads TG Rot (with its drawn italic, new) and Malromur as woff2 from the Glyphs export `kol-foundry/tg-collection/web/`, ttf as fallback; old ttf to `_local/retired/156-tg-ttf/`; `03-typography.md` § Font files holds dates, hashes, the font users and the update steps. TgFontsServedAsTtf closed; woff2 tickets to kol-fxr, kol-atlas, kol-hq, kol-branding.
+- Parked in AGENT-CONTEXT Later: a kolbox version of media; finalise folio for kol-website's record.

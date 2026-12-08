@@ -12,7 +12,7 @@ const OPTIONS = [
  * three variants used to stack side by side, one of them open). */
 export const variants = ['primary', 'grey', 'outline', 'field']
 
-/* xs is the panel rung (ControlsXsRung, 2026-09-01) — opt-in; the default stays sm */
+/* xs is the panel step (ControlsXsStep, 2026-09-01) — opt-in; the default stays sm */
 export const tones = ['default', 'primary', 'secondary', 'inverted', 'outline', 'ghost', 'grey', 'faint', 'sunken']
 export const sizes = ['sm', 'md', 'lg', 'xs']
 /* the axes as ONE MultiSelect in the toolbar (2026-10-02, the user's preview of it on this page) */

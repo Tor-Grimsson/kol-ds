@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-framework`
 - **Category:** framework
-- **Real-world usages found:** 6 across 5 files in 2 apps
-- **Weighted inbound:** 15★ across 5 edges — 5×3★
-- **Used in:** kol-branding, kol-foundry
+- **Real-world usages found:** 4 across 3 files in 1 apps
+- **Weighted inbound:** 9★ across 3 edges — 3×3★
+- **Used in:** kol-branding
 
 ## Who depends on this
 
@@ -12,11 +12,9 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 2 | `kol-branding/apps/document/src/App.jsx` |
+| 3 | 2 | `kol-branding/apps/brand/src/document/App.jsx` |
 | 3 | 1 | `kol-branding/apps/lab/src/App.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/DocumentLibrary.jsx` |
-| 3 | 1 | `kol-foundry/tools/kol-kerner/src/pages/Index.jsx` |
-| 3 | 1 | `kol-foundry/tools/kol-kerner/src/pages/Specimen.jsx` |
 
 ## Import
 
@@ -26,24 +24,13 @@ import { DocumentIndex } from '@kolkrabbi/kol-framework'
 
 ## Real usage
 
-From `kol-foundry/tools/kol-kerner/src/pages/Index.jsx`:
-
-```jsx
-<DocumentIndex
-      title="From blank canvas to retail-ready"
-      lede="A best-practice path through every stage of finishing a typeface — so a face never stalls at 80% again. Follow the chapters in order; the tools built in this repo plug in where they earn their keep."
-      rows={ROWS}
-      onNavigate={navigate}
-    />
-```
-
-From `kol-branding/apps/document/src/App.jsx`:
+From `kol-branding/apps/brand/src/document/App.jsx`:
 
 ```jsx
 <DocumentIndex rows={rows} onNavigate={navigate} />
 ```
 
-From `kol-branding/apps/document/src/App.jsx`:
+From `kol-branding/apps/brand/src/document/App.jsx`:
 
 ```jsx
 <DocumentIndex title="Research reviews" lede="kol-atlas's research-data reviews: a verdict, the claims checked against their sources, the sources." rows={rows} onNavigate={navigate} />

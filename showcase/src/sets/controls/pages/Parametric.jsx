@@ -6,7 +6,7 @@ import {
 import { Button } from '@kolkrabbi/kol-component'
 import Specimen from '../Specimen.jsx'
 
-/* The instrument rung — kol-hardware, on the surface its consumers mount it on. Sizes and props as the package
+/* The instrument step — kol-hardware, on the surface its consumers mount it on. Sizes and props as the package
  * ships them; nothing restyled here. */
 export default function Parametric() {
   const [v, setV] = useState(35)

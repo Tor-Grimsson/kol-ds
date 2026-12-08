@@ -12,16 +12,16 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 3 | `kol-branding/apps/studio/src/components/export/asset-exports.jsx` |
-| 3 | 2 | `kol-branding/apps/studio/src/components/social/social-export-panel.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/brand-dna/dna-result-editor.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/colors/color-input.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/export/brand-asset-exports.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/export/code-block.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/export/export-panel.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/icons/icon-preview.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/typography/clamp-generator.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/typography/scale-table.jsx` |
+| 4 | 3 | `kol-branding/apps/brand/src/studiolab/components/export/asset-exports.jsx` |
+| 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/social/social-export-panel.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/brand-dna/dna-result-editor.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/colors/color-input.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/export/brand-asset-exports.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/export/code-block.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/export/export-panel.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/icons/icon-preview.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/typography/clamp-generator.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/typography/scale-table.jsx` |
 | 3 | 1 | `kol-fxr/src/docs/Blocks.jsx` |
 
 ## Import
@@ -32,7 +32,7 @@ import { CopyButton } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-branding/apps/studio/src/components/brand-dna/dna-result-editor.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/brand-dna/dna-result-editor.jsx`:
 
 ```jsx
 <CopyButton
@@ -49,7 +49,7 @@ From `kol-fxr/src/docs/Blocks.jsx`:
 <CopyButton text={b.code} label="Copy" confirmLabel="Copy" />
 ```
 
-From `kol-branding/apps/studio/src/components/colors/color-input.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/colors/color-input.jsx`:
 
 ```jsx
 <CopyButton
@@ -60,7 +60,7 @@ From `kol-branding/apps/studio/src/components/colors/color-input.jsx`:
       />
 ```
 
-From `kol-branding/apps/studio/src/components/export/asset-exports.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/export/asset-exports.jsx`:
 
 ```jsx
 <CopyButton value={backgroundStyles} variant="outline" size="sm" toastMessage="Background CSS copied">
@@ -74,7 +74,7 @@ From `kol-branding/apps/studio/src/components/export/asset-exports.jsx`:
                 <Download />
 ```
 
-From `kol-branding/apps/studio/src/components/export/asset-exports.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/export/asset-exports.jsx`:
 
 ```jsx
 <CopyButton value={effectsCss} variant="outline" size="sm" toastMessage="Effects CSS copied">

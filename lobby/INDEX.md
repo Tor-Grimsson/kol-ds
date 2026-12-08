@@ -31,15 +31,16 @@ lobby standard). Spec: `~/.dotfiles/docs/operations/systems/lobby/`.
 **Bar for 🟢 closed in this repo:** a shipped version / changeset cited in the
 resolution. `read` and `addressed` are never `closed`.
 
-## Queue — 148 entries
+## Queue — 150 entries
 The queue holds LIVE TASKS ONLY (user ruling 2026-07-30). Exception below:
 `ListGridCards` sits here as an **open collection** by the user's call — it
 accrues entries and never closes.
 
 | | Entry | About | Staged | State |
 |---|---|---|---|---|
-| 🟠 | [FigmaLibraryGapsFxrScreens](inbox/FigmaLibraryGapsFxrScreens.md) | **kol-fxr** — 37 gaps in the Figma library against the code, read from seven fxr screens: 3 missing sets, 5 stale `figma/` urls, missing look props, kolbox sizes, 8 icons; one pass with FigmaAvatarTagButtonCatchUp, one publish | 2026-12-06 | 🟠 `addressed` 2026-12-06: built in the library, 🟢 on his publish |
-| 🟠 | [FigmaAvatarTagButtonCatchUp](inbox/FigmaAvatarTagButtonCatchUp.md) | **kol-fxr** — three Figma masters catch up with their code: Avatar takes an icon in its middle, Tag gets `tertiary`, Button lg narrow's text binds to `label`; then one publish | 2026-12-06 | 🟠 `addressed` 2026-12-06: built in the library, 🟢 on his publish |
+| 🟢 | [FigmaLibraryAfterFinalPass](done/FigmaLibraryAfterFinalPass.md) | **kol-fxr** — four left after the published FinalPass on fxr's screens (TreeRow lead lost its auto-layout, RailHeader subtitle glyph 4 right, document-tab close 3 left, Input disabled 0.5 not 0.4); one library pass, one publish | 2026-12-06 | `addressed` |
+| 🟢 | [FigmaLibraryGapsFinalPass](done/FigmaLibraryGapsFinalPass.md) | **kol-fxr** — the last 17 library gaps on fxr's nine screens (Button disabled 0.4, MenuRow lead/kbd/ink, Dropdown xs border and sm padding/ink/swatch, OptionRow hint face, ButtonGroup kolbox, pressed and disabled, ghost iconRight ink, TabsDocumentTab glyph and layout, RailHeader subtitle glyph, OriginPicker xs, EditorShell canvasFooter, TreeRow xs leading, pressed Button glyph, ButtonSplit sm chevron 24); one library pass, one publish | 2026-12-06 | `addressed` |
+| 🟢 | [FigmaLibraryGapsAllScreens](done/FigmaLibraryGapsAllScreens.md) | **kol-fxr** — every library gap left on fxr's nine screens: 31 items, one per set, with the code's numbers and the checker; close only when each landed as asked; one publish | 2026-12-06 | 🟢 `closed` 2026-12-06, library published; 📌 fxr fixes its own drawing for 2, 3, 6, 12, 16, 17, 20, 27 to 30 and the Deck dock |
 | 🟢 | [CommandOverlayKolboxSizes](done/CommandOverlayKolboxSizes.md) | **kol-fxr** — `CommandOverlay` under kolbox at Figma's quick actions sizes (field 32, rows 32, type 13/22); today lg, 1.3 times that (plan 90 3.5) | 2026-12-03 | `filed` |
 | 🟢 | [TabsDocumentCloseLabelAndMiddlePress](done/TabsDocumentCloseLabelAndMiddlePress.md) | **kol-fxr** — `TabsDocument`: the close's name as a prop, middle-press close, tabs that shrink to fit (plan 90 gap 11, the return did not fit) | 2026-12-03 | `filed` |
 | 🟢 | [SwatchStackLabelsAndSquareChips](done/SwatchStackLabelsAndSquareChips.md) | **kol-fxr** — `SwatchStack`: its four names as props; kolbox's 20 square chips, the stroke a 4 px ring, a checker for none (plan 90 gap 14, the return did not fit) | 2026-12-03 | `filed` |
@@ -268,6 +269,11 @@ accrues entries and never closes.
 
 | | Entry | About | Staged | Closed | State |
 |---|---|---|---|---|---|
+| 🟢 | [TgFontsServedAsTtf](done/TgFontsServedAsTtf.md) | **kol-website** — QUESTION, do not start: why kol-theme loads `TGRotVF.ttf` and the two Malromur ttf files when woff2 copies sit beside them; answer, then wait for the user | 2026-12-06 | 🟢 `closed` 2026-12-06, kol-theme 0.259.0 |
+| 🟢 | [FigmaLibraryGapsThirdPass](done/FigmaLibraryGapsThirdPass.md) | **kol-fxr** — seven library masters still drawn otherwise than the code on fxr's editor screen (icon tones on RailSwitcher, section-head buttons and Input; TreeRow tree+active; MenuTrigger chevron and width; Dropdown sm width and rest fill; ColorInputRow on FieldPair; RailSwitcher foot row; ButtonSplit 32 icon binding); one library pass, one publish | 2026-12-06 | 🟢 `closed` 2026-12-06, library published; 📌 fxr keeps its own overrides (lit row blue, Dropdown sm no fill, MenuTrigger 73.3, TreeRow 24, ColorInputRow 216) |
+| 🟢 | [FigmaLibraryGapsSecondPass](done/FigmaLibraryGapsSecondPass.md) | **kol-fxr** — the published library read against the code again: 6 gaps not done, 8 landed differently, LabeledControlSection kolbox head, RailHeader title slot, ColorInputRow actions slot, EditorShell toolbar, two missing `figma/` files; one publish | 2026-12-06 | 🟢 `closed` 2026-12-06, library published |
+| 🟢 | [FigmaAvatarTagButtonCatchUp](done/FigmaAvatarTagButtonCatchUp.md) | **kol-fxr** — three Figma masters catch up with their code: Avatar takes an icon in its middle, Tag gets `tertiary`, Button lg narrow's text binds to `label`; then one publish | 2026-12-06 | 🟢 `closed` 2026-12-06, library published; the rest is FigmaLibraryGapsSecondPass |
+| 🟢 | [FigmaLibraryGapsFxrScreens](done/FigmaLibraryGapsFxrScreens.md) | **kol-fxr** — 37 gaps in the Figma library against the code, read from seven fxr screens: 3 missing sets, 5 stale `figma/` urls, missing look props, kolbox sizes, 8 icons; one pass with FigmaAvatarTagButtonCatchUp, one publish | 2026-12-06 | 🟢 `closed` 2026-12-06, library published; the rest is FigmaLibraryGapsSecondPass |
 | 🟢 | [TooltipRailHeadOpensUnder](done/TooltipRailHeadOpensUnder.md) | **kol-fxr** — Tooltip's rail rule skips `[data-rail-head]`: a tip in a rail's head opens under its trigger, not over the neighbouring button; RailHeader and LabeledControlSection's head carry the attribute | 2026-12-06 | 🟢 `closed` 2026-12-06, kol-component 0.413.0 |
 | 🟢 | [FigmaKolboxFilesFoldIn](done/FigmaKolboxFilesFoldIn.md) | **kol-fxr** — the 36 `figma/*Kolbox*.figma.js` files fold into their components; kolbox is a kol-color mode, so 24 carry it as a comment, ButtonGroup and Menu map their live `icons` and `kolbox`; 3 new files on live sets; 5 components with no set | 2026-12-06 | 2026-12-06 | `closed` — `figma/` only, no version; the 36 in `_local/retired/153-figma-kolbox-files/` |
 | 🟢 | [IconsAutoLayoutFiveMore](done/IconsAutoLayoutFiveMore.md) | **kol-fxr** — five auto layout icons (Resize to fit, the gap's, the two padding fields', Individual padding) fxr draws with the nearest name; each described and placed in his picture 15 | 2026-12-05 | 2026-12-05 | `closed` — **kol-icons 0.80.0** live; receipt to kol-fxr |
@@ -600,6 +606,15 @@ outstanding. Returned receipts with `Remainder here: none` graduate to
 
 | | Receipt | Destination | Last known | Remainder here |
 |---|---|---|---|---|
+| 🔵 | [MediaKolboxDrawFromKol](outbox/MediaKolboxDrawFromKol.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
+| 🔵 | [SurfaceNamesFromKol](outbox/SurfaceNamesFromKol.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
+| 🔵 | [EditorHeadBlueMark](outbox/EditorHeadBlueMark.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
+| 🔵 | [PlaySplitGlyphSize](outbox/PlaySplitGlyphSize.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
+| 🔵 | [ColumnsPreviewDock](outbox/ColumnsPreviewDock.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
+| 🔵 | [TgFontsWoff2-fxr](outbox/TgFontsWoff2-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
+| 🔵 | [TgFontsWoff2-atlas](outbox/TgFontsWoff2-atlas.md) | **kol-atlas** — `~/dev/projects/kol-atlas/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
+| 🔵 | [TgFontsWoff2-hq](outbox/TgFontsWoff2-hq.md) | **kol-hq** — `~/dev/projects/kol-hq/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
+| 🔵 | [TgFontsWoff2-branding](outbox/TgFontsWoff2-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
 | 🟢 | [FoundryCssComesHome-website](outbox/FoundryCssComesHome-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 closed 2026-12-05 — the foundry CSS is apps/web's; kol-theme 0.257.0 drops its copy | **none** |
 | 🔵 | [StyleguideCssInItsPackage-website](outbox/StyleguideCssInItsPackage-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🔵 filed 2026-12-05 | **none** |
 | 🟢 | [StyleguideCssInItsPackage-atlas](outbox/StyleguideCssInItsPackage-atlas.md) | **kol-atlas** — `~/dev/projects/kol-atlas/lobby/INDEX.md` | 🟢 closed 2026-12-05: apps/brand on kol-theme 0.257.0 and kol-styleguide 0.33.0 (plus kol-component 0.409.0, kol-icons 0.80.0, kol-print 0.1.2) | **none** |
@@ -639,6 +654,22 @@ outstanding. Returned receipts with `Remainder here: none` graduate to
 
 | Date | Event |
 |---|---|
+| 2026-12-06 | 🟢 **`FigmaLibraryAfterFinalPass` closed**, published by the user; remainder to kol-fxr: its TreeRow lead (6 in, gap 2) |
+| 2026-12-06 | 🟠 **`FigmaLibraryAfterFinalPass` addressed**, built in the library (TreeRow lead auto-layout, RailHeader subtitle row, Input disabled variable; the document tab already matched); 🟢 when he publishes it |
+| 2026-12-06 | 🔵 **`FigmaLibraryAfterFinalPass` filed from kol-fxr** — four left after the published pass |
+| 2026-12-06 | 🟢 **`FigmaLibraryGapsFinalPass` closed**, the library published by him; item 8's swatch moves to his decisions; kol-fxr owes its instance settings |
+| 2026-12-06 | 🟠 **`FigmaLibraryGapsFinalPass` addressed**, built in the library in one pass (16 of 17; item 8's swatch needs his call); 🟢 when he publishes it |
+| 2026-12-06 | 🔵 **`FigmaLibraryGapsFinalPass` filed from kol-fxr** — the last 17 library gaps on the nine screens |
+| 2026-12-06 | 🟢 **`FigmaLibraryGapsAllScreens` closed** on his library publish; receipt to kol-fxr; 📌 fxr fixes its own drawing |
+| 2026-12-06 | 🟡 **`FigmaLibraryGapsAllScreens` working** — library pass started |
+| 2026-12-06 | 🔵 **`FigmaLibraryGapsAllScreens` filed from kol-fxr** — 31 library items across nine screens |
+| 2026-12-06 | 🟢 **`FigmaLibraryGapsThirdPass` closed** on his library publish; receipt to kol-fxr; 📌 fxr keeps its own overrides |
+| 2026-12-06 | 🔵 **`FigmaLibraryGapsThirdPass` filed from kol-fxr** — seven library misses left on the editor screen |
+| 2026-12-06 | 🔵 **`TgFontsServedAsTtf` filed from kol-website** — a question about the ttf font paths; not to be started without the user |
+| 2026-12-06 | 🔵 **`FigmaLibraryGapsSecondPass` filed from kol-fxr** — what the first gap pass left |
+| 2026-12-06 | 🟢 **`TgFontsServedAsTtf` closed**, receipt returned to kol-website: kol-theme 0.259.0 loads woff2 from the Glyphs export, TG Rot italic; woff2 tickets filed to kol-fxr, kol-atlas, kol-hq, kol-branding |
+| 2026-12-06 | 🟢 **`FigmaLibraryGapsSecondPass` closed** on his library publish; receipt to kol-fxr; 📌 fxr keeps its three overrides (TreeRow 24 and depth, LayerRow hover toggles, EditorShell toolbar 20) |
+| 2026-12-06 | 🟢 **`FigmaAvatarTagButtonCatchUp` and `FigmaLibraryGapsFxrScreens` closed** on the library publish; receipts to kol-fxr; the rest is FigmaLibraryGapsSecondPass |
 | 2026-12-06 | 🟢 **`TooltipRailHeadOpensUnder` closed**, receipt returned to kol-fxr: kol-component 0.413.0 published; 📌 fxr bumps, marks its rail tops, drops seven `placement="bottom"` patches |
 | 2026-12-06 | 🟠 **`TooltipRailHeadOpensUnder` addressed** — tips in a rail head open under; kol-component 0.413.0 waits on his publish |
 | 2026-12-06 | 🔵 **`TooltipRailHeadOpensUnder` filed from kol-fxr** — tips in a rail's head open under |

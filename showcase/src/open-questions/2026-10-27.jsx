@@ -85,8 +85,8 @@ function SiteCurrent() {
   )
 }
 
-/* the same tree on the app rail's row: glyph rung, label column, chevron button; the pages and the group on the label
- * column (the 8 pad + the 32 rung + the 12 gap = 52), on the expanded group's sm rung and 4 gap */
+/* the same tree on the app rail's row: glyph step, label column, chevron button; the pages and the group on the label
+ * column (the 8 pad + the 32 step + the 12 gap = 52), on the expanded group's sm step and 4 gap */
 function SiteProposed() {
   const page = (l) => (
     <div key={l} className="flex h-[26px] items-center w-full" style={{ paddingLeft: 44 }}>
@@ -112,7 +112,7 @@ function SiteProposed() {
 
 const SPECIMENS = [
   { id: 'site', title: 'site (today)', lede: 'NavRail preset="site", SideNav carried class-for-class. CSS padding 20 left, 40 right; the glyph 16 in a 20 span at 20; the chevron a bare 12 glyph pinned 12 from the edge; pages on the chrome inset (24); rows on a 2 gap.', node: <SiteCurrent /> },
-  { id: 'proposed', title: 'site (proposed, rejected)', lede: 'Rejected: it made site look like app, and the pages spread too far apart. The site tree on the app row: the same rung, glyph, label column and chevron button as app, the group and its pages on the label column at the expanded rung (26, 4 gap). Copy and ink unchanged; only the box moves.', node: <SiteProposed /> },
+  { id: 'proposed', title: 'site (proposed, rejected)', lede: 'Rejected: it made site look like app, and the pages spread too far apart. The site tree on the app row: the same step, glyph, label column and chevron button as app, the group and its pages on the label column at the expanded step (26, 4 gap). Copy and ink unchanged; only the box moves.', node: <SiteProposed /> },
   { id: 'app', title: 'app (today, the reference)', lede: 'NavRail preset="app". 32px buttons in an 8px pad; the glyph 14 in, the chevron a 16 glyph in its own 32 button, 16 from the edge; rows on an 8 gap.', node: <AppCurrent /> },
 ]
 

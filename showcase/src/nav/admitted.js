@@ -228,7 +228,7 @@ export const gateOfChapter = (folder) => BY_CHAPTER.get(folder) ?? WILDCARD
  * fell straight through to the wildcard — Documentation's key — and rendered an
  * OPERATIONS eyebrow holding one file while all five of its chapters stayed
  * held. One category's admission was opening another category's content: the
- * exact leak this gate exists to stop, one rung below where it was last found.
+ * exact leak this gate exists to stop, one step below where it was last found.
  *
  * A category key IS its folder name, so the lookup needs no second map. */
 export const gateOfCategory = (category) =>

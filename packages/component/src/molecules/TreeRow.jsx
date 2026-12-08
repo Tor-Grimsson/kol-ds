@@ -65,13 +65,13 @@ function TreeRowDefault({ size = 'sm', icon, label, count, active = false, open 
       onClick={onClick ?? (expanded !== undefined && !href ? onToggle : undefined)}
       aria-current={active ? 'page' : undefined}
       aria-expanded={expanded}
-      className={`group flex w-full ${S.h} shrink-0 items-center gap-2.5 rounded-[var(--kol-app-list-r)] pr-2.5 text-left no-underline cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)] ${active ? 'bg-fg-12' : 'hover:bg-fg-04'} ${className}`.trim()}
+      className={`group flex w-full ${S.h} shrink-0 items-center gap-2.5 rounded-[var(--kol-app-list-r)] pr-2.5 text-left no-underline cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)] ${active ? 'bg-ui-field-strong' : 'hover:bg-ui-field'} ${className}`.trim()}
       style={{ paddingLeft: 10 + depth * 16 }}
       {...rest}
     >
       {icon && <IconLoader name={icon} size={S.ic} className={`shrink-0 ${bright ? 'text-oq-96' : 'text-oq-64 group-hover:text-oq-96'}`} />}
-      <span className={`${S.type} min-w-0 flex-1 truncate ${bright ? 'text-fg-emphasis' : 'text-fg-64 group-hover:text-fg-emphasis'}`}>{label}</span>
-      {count != null && <span className="kol-app-ruler shrink-0 tabular-nums text-fg-64">{count}</span>}
+      <span className={`${S.type} min-w-0 flex-1 truncate ${bright ? 'text-fg-emphasis' : 'text-body group-hover:text-fg-emphasis'}`}>{label}</span>
+      {count != null && <span className="kol-app-ruler shrink-0 tabular-nums text-body">{count}</span>}
       {trailing}
       {toggle}
     </Tag>

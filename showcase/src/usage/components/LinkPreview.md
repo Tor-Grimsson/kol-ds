@@ -13,7 +13,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 3 | 1 | `kol-atlas/apps/workspace/src/App.jsx` |
-| 3 | 1 | `kol-branding/apps/document/src/App.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/document/App.jsx` |
 
 ## Import
 
@@ -29,7 +29,7 @@ From `kol-atlas/apps/workspace/src/App.jsx`:
 <LinkPreview onGo={go} onView={(items, index) => setViewer({ items, index })} />
 ```
 
-From `kol-branding/apps/document/src/App.jsx`:
+From `kol-branding/apps/brand/src/document/App.jsx`:
 
 ```jsx
 <LinkPreview cardFor={cardFor} />

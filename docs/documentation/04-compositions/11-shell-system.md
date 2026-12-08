@@ -55,11 +55,11 @@ width. **Label threshold 160** (`RAIL_LABELS`): below it the rail is icons only 
 section chevrons and the mark's title hide (a container query on the rail), never a label
 clipped in a narrow strip; at 160 and up the rows are labelled and `railOpen` is true
 (sub rows, the consumer slot, `aria-expanded`). Nothing is persisted — every load starts
-at 48. Every row is `[32px rung][label][chevron]`, so the icon column never moves, and the
+at 48. Every row is `[32px step][label][chevron]`, so the icon column never moves, and the
 content column follows the same variable. **The rail has three presets** (2026-10-24, `NavRail preset`): `app` the studio rail described here, `site` the brand rail (brand.kolkrabbi.io), `workshop` the workshop rail (ui.kolkrabbi.io, kol-workshop's ShellRail registered under the name). `AppShell rail` names one and passes nothing else about the rail. **Sections, two word pairs** (2026-10-23, against fxr's labs rail; the words ruled 2026-10-24): an item with `sub` is a section. A section **expands** (`sections="expand"`) — its rows open under it in place as FULL rows, the same 20px glyph, `kol-helper-12` and oq-96 ink, each level 38px in so a child's glyph starts on its parent's label column — and **collapses**. A section **enters** (`sections="enter"`, the `app` preset's) — its rows replace the list under a Back row — and **exits** on Back. One rule decides which: a section whose rows hold sections of their own enters; a section whose rows are leaves expands. Chrome enters, Labs enters, Effects expands. The 12px-glyph, oq-64 L2 row of 2026-08 is retired. Nothing auto-expands. A sub row with no `icon` renders label-only on the label column.
 
 `settings` and `themeToggle` left with the SideNav rail: Settings is a
-`bottomItems` rung whose open/close is the consumer's `onNavigate`, and the
+`bottomItems` step whose open/close is the consumer's `onNavigate`, and the
 theme toggle lives on the settings page.
 
 ```js
@@ -166,7 +166,7 @@ import {
   `rowVariant` picks the row — `catalog` (default,
   the 36px no-thumb row the app tier was ruled on) or `file` (the 48px thumb
   row) for a catalog whose grid shows a cover. `width="capped"` also takes `.kol-page`'s 64px
-  vertical rung (theme ≥0.136.0), so a capped catalog sits level with the
+  vertical step (theme ≥0.136.0), so a capped catalog sits level with the
   `PageSection` pages beside it.
 - **Shortcuts single-source:** one consumer array feeds both
   `ShortcutsOverlay` and the settings page's `LabelRow` map.
@@ -175,7 +175,7 @@ import {
   Option not Command (⌘1–9 is the browser's), matched on `e.code`. With a
   `logomark` that is the mark (`/`) then the items, the order on screen; without
   one, `items[n-1]` (shell ≥0.19.0 — until then it counted `items` only, so ⌥1
-  landed on the second rung). Off by default; monitor · mirror · fxr pass it.
+  landed on the second step). Off by default; monitor · mirror · fxr pass it.
 - **`PageHeader` left for `kol-component`** (component 0.174.0, 2026-09-03,
   page-header-one-masthead): the app-shell tier is rails, drawers and the
   portal frame, and a site with no shell could not take the masthead without

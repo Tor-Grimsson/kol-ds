@@ -1,5 +1,5 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import { MenuRow } from './MenuItem.jsx'
+import { MenuList } from './MenuList.jsx'
 import { Menu } from './Menu.jsx'
 import { indicatorSize } from '../hooks/glyphLadders.js'
 
@@ -58,13 +58,8 @@ export default function MultiSelect({ groups = [], value = {}, onChange, label, 
         {groups.map((g) => (
           <div key={g.id} role="listbox" aria-label={g.label} className="flex min-w-32 flex-col">
             <div className={`${ROW[size] ?? ROW.sm} flex shrink-0 items-center text-meta`}>{g.label}</div>
-            {g.options.map((o) => (
-              <MenuRow key={o.value} hover={false} size={size} rowClass={ROW[size] ?? ROW.sm}
-                onClick={() => onChange?.(g.id, o.value)}
-                indicator={o.value === value[g.id] ? 'dot' : undefined}>
-                {o.label ?? o.value}
-              </MenuRow>
-            ))}
+            <MenuList items={g.options.map((o) => ({ key: o.value, hover: false, size, rowClass: ROW[size] ?? ROW.sm,
+              onClick: () => onChange?.(g.id, o.value), indicator: o.value === value[g.id] ? 'dot' : undefined, label: o.label ?? o.value }))} />
           </div>
         ))}
       </div>

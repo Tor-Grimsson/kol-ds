@@ -43,7 +43,7 @@ import { floatSurfaceClass } from '../utilities/tone.js'
  *        underline — this row, as it always was; a tab's `icon` sits before its label. `type` picks its type: `mono`
  *                    (default, the mono-12 row) or `sans` (the neutral sans at 300, a 20px glyph in a 40px row — the
  *                    user's ref, Adobe's tab strip, 2026-10-29; named `type` by him, 2026-10-30)
- *        chip      — the active tab a filled chip, the rest quiet (was `TabChips`); `size` is the control rung
+ *        chip      — the active tab a filled chip, the rest quiet (was `TabChips`); `size` is the control step
  *        text      — flat helper-type tabs, the active one bright (was kol-shell's `TabStrip`); `size` is the
  *                    helper size (default 14), `tracked` adds 1px tracking
  *        stacked   — icon over label (was `MobileTabBar`); tabs take `icon`
@@ -94,17 +94,21 @@ import { floatSurfaceClass } from '../utilities/tone.js'
  */
 /* `variant="track"` (kolbox's Tabs, plan-2026-11-18-kolbox-system W31.2 batch 3, 2026-11-18; a plain variant since
  * plan-2026-11-29-one-set-fold W3 run 2), chrome in kol-theme `.kol-tabs-track`, its look `--kol-tabs-track-*`. `size` sm
- * (its default) the tab track: the control height on the track's fill, 2 in, the tabs 1 apart at radius 4, 12 in, the
+ * (its default) the tab track: the control height on the track's fill, 2 in (`--kol-tabs-track-inset`, which the tab's
+ * corner follows: the track's corner less the inset), the tabs 1 apart, 12 in, the
  * current one on the stronger fill in the ink; md the top rail's mode track: 32 on the ground, 4 in, the tabs touching, 8
  * in. The UI text, the rest oq-64, the ink on hover. Tabs are strings or `{ value, label, disabled, tooltip }`: a disabled
- * tab is 40%, takes no hover or focus and shows its `tooltip`. In a track narrower than the labels and their padding the
- * tabs share it equally and the padding gives way. kolbox sets the fills, the type and the height
+ * tab is 40%, takes no hover or focus and shows its `tooltip`. An sm tab sizes to its label and keeps its 12 (0.413.1; it
+ * took an equal share before, so short labels sprawled and long ones lost their padding); md tabs share the track equally. kolbox sets the fills, the type and the height
  * (kol-components-molecules.css). `kol-tabs--kolbox-sm` stays on the sm box as a hook for kol-fxr's touch height
  * (retirement ledger). */
-function TabsTrack({ tabs = [], value, onChange, size = 'sm', className = '', accent }) {
+/* `choice` (2026-12-06): the same track as a setting, not tabs: a group of pressed buttons (`role="group"`, `aria-pressed`)
+ * that names itself with `ariaLabel`. Sort by, Miter Round Bevel, Off and On. ButtonGroup's old `track` draws through here. */
+/* a `choice` track (a setting, not tabs) fills its cell and shares it equally (plan-2026-12-06-media-kolbox 7.3); tabs hug */
+export function TabsTrack({ tabs = [], value, onChange, size = 'sm', className = '', accent, choice = false, ariaLabel }) {
   const md = size === 'md'
   return (
-    <div data-accent={accent === 'secondary' ? accent : undefined} role="tablist" className={`kol-tabs-track kol-tabs-track--${md ? 'md' : 'sm kol-tabs--kolbox-sm'} inline-flex items-center ${md ? 'h-8 p-1' : 'gap-px p-0.5'} ${className}`}>
+    <div data-accent={accent === 'secondary' ? accent : undefined} role={choice ? 'group' : 'tablist'} aria-label={ariaLabel} className={`kol-tabs-track kol-tabs-track--${md ? 'md' : 'sm kol-tabs--kolbox-sm'} ${choice ? 'flex w-full' : 'inline-flex'} items-center ${md ? 'h-8' : 'gap-px'} p-[var(--kol-tabs-track-inset)] ${className}`}>
       {tabs.map((t) => {
         const { value: v, label, disabled, tooltip } = typeof t === 'string' ? { value: t, label: t } : t
         const on = v === value
@@ -112,16 +116,17 @@ function TabsTrack({ tabs = [], value, onChange, size = 'sm', className = '', ac
           <button
             key={v}
             type="button"
-            role="tab"
-            aria-selected={on}
+            role={choice ? undefined : 'tab'}
+            aria-selected={choice ? undefined : on}
+            aria-pressed={choice ? on : undefined}
             disabled={disabled}
             onClick={() => onChange?.(v)}
-            className={`kol-tabs-tab${on ? ' is-active' : ''} flex h-full min-w-0 flex-1 items-center justify-center ${md ? 'px-2' : 'px-3'} whitespace-nowrap outline-none focus-visible:outline-solid focus-visible:outline-1 disabled:opacity-40`}
+            className={`kol-tabs-tab${on ? ' is-active' : ''} flex h-full ${md || choice ? 'min-w-0 flex-1' : 'flex-none'} items-center justify-center ${md ? 'px-2' : 'px-3'} whitespace-nowrap outline-none focus-visible:outline-solid focus-visible:outline-1 disabled:opacity-40`}
           >
             {label}
           </button>
         )
-        return tooltip ? <span key={v} className="flex h-full flex-1 [&>span]:h-full [&>span]:flex-1 [&_button]:w-full">{<Tooltip label={tooltip}>{tab}</Tooltip>}</span> : tab
+        return tooltip ? <span key={v} className={`flex h-full ${md || choice ? 'min-w-0 flex-1' : 'flex-none'} [&>span]:h-full [&>span]:flex-1 [&_button]:w-full`}>{<Tooltip label={tooltip}>{tab}</Tooltip>}</span> : tab
       })}
     </div>
   )
@@ -154,9 +159,9 @@ export const tabbarPillSlot = (at, { count, labels = false, split = false } = {}
 /* the collapse's motion — one duration for the width and the glyph swap (300, user 2026-10-23: 180 read as abrupt) */
 const COLLAPSE_MS = 300
 
-export default function TabsRow({ tabs: raw = [], value, onChange, onClose, onMinimise, variant, look: lookLegacy, type, trailing, filled = false, placement = 'inline', shape = 'bar', collapsed = false, onExpand, edge, border, shadow, dock, active, foldable, folded, onFoldChange, foldSide, foldTone, surface, split, labels, size, tracked = false, overflow = 'scroll', orientation = 'horizontal', ariaLabel, className, style, accent, iconComponent }) {
+export default function TabsRow({ tabs: raw = [], value, onChange, onClose, onMinimise, variant, look: lookLegacy, type, trailing, filled = false, placement = 'inline', shape = 'bar', collapsed = false, onExpand, edge, border, shadow, dock, active, foldable, folded, onFoldChange, foldSide, foldTone, surface, split, labels, size, tracked = false, overflow = 'scroll', orientation = 'horizontal', ariaLabel, className, style, accent, iconComponent, choice = false }) {
   if (orientation === 'vertical') return <TabsVertical tabs={raw.map((t) => ({ ...t, id: t.id ?? t.value }))} value={value} onChange={onChange} ariaLabel={ariaLabel} className={className} />
-  if (variant === 'track' || THEME_WORDS.includes(variant)) return <TabsTrack tabs={raw} value={value} onChange={onChange} size={size} className={className} accent={accent} />
+  if (variant === 'track' || THEME_WORDS.includes(variant)) return <TabsTrack tabs={raw} value={value} onChange={onChange} size={size} className={className} accent={accent} choice={choice} ariaLabel={ariaLabel} />
   const tabs = raw.map((t) => ({ ...t, id: t.id ?? t.value }))
   const look = variant ?? lookLegacy ?? 'underline'
   const wrap = overflow === 'wrap'
@@ -240,7 +245,7 @@ function TextTabs({ tabs, value, onChange, size, tracked, className, style }) {
           key={opt.id}
           data-active={value === opt.id || undefined}
           onClick={() => onChange?.(opt.id)}
-          className={`kol-helper-${size} cursor-pointer select-none ${value === opt.id ? 'text-fg-96' : 'text-fg-32 hover:text-fg-48'}`}
+          className={`kol-text-tab kol-helper-${size} cursor-pointer select-none`}
           style={tracked ? { letterSpacing: 1 } : undefined}
         >
           {opt.label}
@@ -473,7 +478,7 @@ function UnderlineTabs({ tabs, value, onChange, onClose, onMinimise, wrap, type,
   return (
     <div className={`flex items-stretch gap-4 ${wrap ? 'min-h-10' : 'h-10'}`}>
       {onClose && (
-        /* the one close, at the rung whose glyph is the 12 this hand-rolled
+        /* the one close, at the step whose glyph is the 12 this hand-rolled
          * (2026-09-03) — xs SOLO is 12, so the drawing does not move */
         <CloseButton onClick={onClose} size="xs" className="self-center" />
       )}

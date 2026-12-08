@@ -188,7 +188,7 @@ export default function TiltBento({
           )}
           <div className={contentStackClassName}>
             {title && <h3 className={titleClassName}>{title}</h3>}
-            {/* kol-mono-14 — one rung above the mono-12 description, as the retired
+            {/* kol-mono-14 — one step above the mono-12 description, as the retired
               * fork drew it (TiltBentoVoiceAndDefaults, kol-website 2026-08-27: this
               * rode `kol-mono-text`, a class retired from the theme — zero rules emitted) */}
             {subtitle && <p className={`kol-mono-14 text-ab-white ${revealClass}`}>{subtitle}</p>}

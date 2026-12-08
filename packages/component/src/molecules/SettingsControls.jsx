@@ -32,7 +32,7 @@ import LabeledControl from './LabeledControl.jsx'
  */
 
 const LABEL = 'text-[10px] leading-[12px] text-oq-64 font-(family-name:--kol-font-family-sans)'
-const INK = 'text-[11px] leading-[13px] text-fg-96 font-(family-name:--kol-font-family-sans)'
+const INK = 'text-[11px] leading-[13px] text-scream font-(family-name:--kol-font-family-sans)'
 /* a float Dropdown filling its cell */
 const FILL = 'w-full [&_.kol-dd-trigger]:w-full [&_.kol-dd-trigger]:justify-between'
 const num = (s, fallback) => { const n = parseFloat(String(s).replace(',', '.')); return Number.isFinite(n) ? n : fallback }

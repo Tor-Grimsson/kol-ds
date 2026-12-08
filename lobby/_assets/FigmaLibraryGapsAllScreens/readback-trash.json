@@ -1,0 +1,1541 @@
+[
+ {
+  "id": "354:8968",
+  "set": "Rail",
+  "setKey": "99f7bdb337588fa76f5277e994341cc625b5e2f5",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "children": "<node>",
+   "footer": "<node>",
+   "header": "<node>",
+   "role": "page",
+   "phone": "false",
+   "docked": "true",
+   "right": "false"
+  },
+  "icon": null,
+  "box": [
+   0,
+   0,
+   240,
+   900
+  ],
+  "fills": [
+   {
+    "hex": "#282828",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:31985;354:8988",
+  "set": "Menu",
+  "setKey": "04d2aa41bfff2c5b77f1b3d31950c2fcacc7d242",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "trigger": "<node>",
+   "open": "false",
+   "head": "false",
+   "kolbox": "false"
+  },
+  "icon": null,
+  "box": [
+   8,
+   8,
+   184,
+   32
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:31985;354:8988;1321:12403;354:8991",
+  "set": "MenuTrigger",
+  "setKey": "0736e15409cc86f147ffcdf6626d5d3e8a638afe",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "icon": false,
+   "leading node": "<node>",
+   "chevron": true,
+   "label": "Home",
+   "size": "lg",
+   "open": "false",
+   "iconOnly": "false",
+   "leading": "true"
+  },
+  "icon": null,
+  "box": [
+   8,
+   8,
+   184,
+   32
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:31985;354:8988;1321:12403;354:8991;2909:7839",
+  "set": "Avatar",
+  "setKey": "4e1c980a85a957fcb6e8139c1425d16ee149bced",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "remove": false,
+   "label": "A",
+   "size": "24",
+   "ring": "true",
+   "icon": "false"
+  },
+  "icon": null,
+  "box": [
+   12,
+   12,
+   24,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#282828",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:31985;354:8988;1321:12403;354:8991;3170:36136",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "chevron-down",
+   "size": "12",
+   "solid": "false"
+  },
+  "icon": "chevron-down",
+  "box": [
+   79,
+   18,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:31985;354:8989",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "chevron": false,
+   "iconFrame": false,
+   "iconRight": false,
+   "iconLeft": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "lg",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   200,
+   8,
+   32,
+   32
+  ],
+  "fills": [
+   {
+    "hex": "#282828",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:31985;354:8989;79:223",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "bell",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "bell",
+  "box": [
+   208,
+   16,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#f6f6f6",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:32167;354:8999",
+  "set": "Input",
+  "setKey": "c54dd448ddeb45bc940a1ffce1fd04eee9be3cda",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "unit": "px",
+   "stepper": false,
+   "showTrailing": false,
+   "leading": "<node>",
+   "showUnit": false,
+   "showLeading": true,
+   "placeholder": "Search",
+   "variant": "default",
+   "size": "md",
+   "disabled": "false",
+   "unitQuiet": "false"
+  },
+  "icon": null,
+  "box": [
+   8,
+   48,
+   224,
+   32
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 0.1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:32167;354:8999;1903:44185;354:9042",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "search",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "search",
+  "box": [
+   16,
+   56,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:32167;354:9001",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "clock",
+   "size": "18",
+   "solid": "false"
+  },
+  "icon": "clock",
+  "box": [
+   15,
+   95,
+   18,
+   18
+  ],
+  "fills": [
+   {
+    "hex": "#f6f6f6",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:32167;354:9004",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "pen-nib",
+   "size": "18",
+   "solid": "false"
+  },
+  "icon": "pen-nib",
+  "box": [
+   15,
+   127,
+   18,
+   18
+  ],
+  "fills": [
+   {
+    "hex": "#f6f6f6",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:32167;354:9007",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "keyframe",
+   "size": "18",
+   "solid": "false"
+  },
+  "icon": "keyframe",
+  "box": [
+   15,
+   159,
+   18,
+   18
+  ],
+  "fills": [
+   {
+    "hex": "#f6f6f6",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:32167;354:9010",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "rows",
+   "size": "18",
+   "solid": "false"
+  },
+  "icon": "rows",
+  "box": [
+   15,
+   191,
+   18,
+   18
+  ],
+  "fills": [
+   {
+    "hex": "#f6f6f6",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:32167;354:9013",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "file-text",
+   "size": "18",
+   "solid": "false"
+  },
+  "icon": "file-text",
+  "box": [
+   15,
+   223,
+   18,
+   18
+  ],
+  "fills": [
+   {
+    "hex": "#f6f6f6",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:32167;354:9016",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "type",
+   "size": "18",
+   "solid": "false"
+  },
+  "icon": "type",
+  "box": [
+   15,
+   255,
+   18,
+   18
+  ],
+  "fills": [
+   {
+    "hex": "#f6f6f6",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:32167;354:9019",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "drafting-compass",
+   "size": "18",
+   "solid": "false"
+  },
+  "icon": "drafting-compass",
+  "box": [
+   15,
+   287,
+   18,
+   18
+  ],
+  "fills": [
+   {
+    "hex": "#f6f6f6",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:32167;354:9022",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "presentation",
+   "size": "18",
+   "solid": "false"
+  },
+  "icon": "presentation",
+  "box": [
+   15,
+   319,
+   18,
+   18
+  ],
+  "fills": [
+   {
+    "hex": "#f6f6f6",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:32167;354:9025",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "file",
+   "size": "18",
+   "solid": "false"
+  },
+  "icon": "file",
+  "box": [
+   15,
+   351,
+   18,
+   18
+  ],
+  "fills": [
+   {
+    "hex": "#f6f6f6",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:32167;354:9028",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "grid-two-by-two",
+   "size": "18",
+   "solid": "false"
+  },
+  "icon": "grid-two-by-two",
+  "box": [
+   15,
+   383,
+   18,
+   18
+  ],
+  "fills": [
+   {
+    "hex": "#f6f6f6",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:32167;354:9031",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "trash",
+   "size": "18",
+   "solid": "false"
+  },
+  "icon": "trash",
+  "box": [
+   15,
+   415,
+   18,
+   18
+  ],
+  "fills": [
+   {
+    "hex": "#f6f6f6",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:32167;354:9034",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "gear",
+   "size": "18",
+   "solid": "false"
+  },
+  "icon": "gear",
+  "box": [
+   15,
+   447,
+   18,
+   18
+  ],
+  "fills": [
+   {
+    "hex": "#f6f6f6",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:32167;354:9039",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "chevron-down",
+   "size": "12",
+   "solid": "false"
+  },
+  "icon": "chevron-down",
+  "box": [
+   2,
+   484,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#f6f6f6",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:32168;354:8994",
+  "set": "AccountMenu",
+  "setKey": "bd39cfde08844e0dd09defe92d7d9a311a1f5fae",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "name": "Not signed in",
+   "compact": "true",
+   "showName": "true"
+  },
+  "icon": null,
+  "box": [
+   12,
+   866,
+   216,
+   20
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:32168;354:8994;2910:7863",
+  "set": "Avatar",
+  "setKey": "4e1c980a85a957fcb6e8139c1425d16ee149bced",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "remove": false,
+   "label": "T",
+   "size": "xs",
+   "ring": "false",
+   "icon": "true"
+  },
+  "icon": null,
+  "box": [
+   12,
+   864,
+   24,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 0.1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:32168;354:8994;2910:7863;3123:32768",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "user",
+   "size": "12",
+   "solid": "false"
+  },
+  "icon": "user",
+  "box": [
+   17,
+   869,
+   14,
+   14
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:32168;354:8994;2910:7871",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "chevron-down",
+   "size": "12",
+   "solid": "false"
+  },
+  "icon": "chevron-down",
+  "box": [
+   41,
+   870,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8968;3130:32168;354:8995",
+  "set": "Divider",
+  "setKey": "10bb7af219fa20e842b7faf3c47a7ddec3a89140",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "vertical": "false",
+   "oq": "false"
+  },
+  "icon": null,
+  "box": [
+   0,
+   852,
+   240,
+   1
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "354:8972",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "chevron": false,
+   "iconFrame": false,
+   "iconRight": false,
+   "iconLeft": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "sm",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   260,
+   12.5,
+   24,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#000000",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8972;79:215",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "chevron-left",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "chevron-left",
+  "box": [
+   264,
+   16.5,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "354:8973",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "chevron": false,
+   "iconRight": false,
+   "iconLeft": false,
+   "iconFrame": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "sm",
+   "iconOnly": "true",
+   "state": "disabled",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   284,
+   12.5,
+   24,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#000000",
+    "alpha": 0
+   }
+  ],
+  "opacity": 0.5,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8973;114:1437",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "chevron-right",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "chevron-right",
+  "box": [
+   288,
+   16.5,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 0.5
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "354:8974",
+  "set": "Breadcrumb",
+  "setKey": "f28fabe2b5a1616e4de3d83e7848ff158e5dd45b",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "page": "Trash",
+   "crumb": "Analytics",
+   "root": "Recents",
+   "lg": "true"
+  },
+  "icon": null,
+  "box": [
+   316,
+   13.5,
+   1092,
+   22
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "354:8982",
+  "set": "Dropdown",
+  "setKey": "96fb03c6b74a73d1936f3d1d498fb19feddd26c6",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "outline": "false",
+   "size": "xs",
+   "open": "false"
+  },
+  "icon": null,
+  "box": [
+   1052,
+   69,
+   145,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8982;3057:36075",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "chevron": false,
+   "iconRight": true,
+   "iconLeft": false,
+   "iconFrame": false,
+   "label": "All types",
+   "variant": "default",
+   "size": "xs",
+   "iconOnly": "false",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   1052,
+   69,
+   145,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8982;3057:36075;1152:2750",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "chevron-down",
+   "size": "10",
+   "solid": "false"
+  },
+  "icon": "chevron-down",
+  "box": [
+   1174,
+   76,
+   10,
+   10
+  ],
+  "fills": [
+   {
+    "hex": "#f6f6f6",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "354:8983",
+  "set": "Dropdown",
+  "setKey": "96fb03c6b74a73d1936f3d1d498fb19feddd26c6",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "outline": "false",
+   "size": "xs",
+   "open": "false"
+  },
+  "icon": null,
+  "box": [
+   1205,
+   69,
+   145,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8983;3057:36075",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "chevron": false,
+   "iconRight": true,
+   "iconLeft": false,
+   "iconFrame": false,
+   "label": "Date trashed",
+   "variant": "default",
+   "size": "xs",
+   "iconOnly": "false",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   1205,
+   69,
+   145,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8983;3057:36075;1152:2750",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "chevron-down",
+   "size": "10",
+   "solid": "false"
+  },
+  "icon": "chevron-down",
+  "box": [
+   1327,
+   76,
+   10,
+   10
+  ],
+  "fills": [
+   {
+    "hex": "#f6f6f6",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "354:8984",
+  "set": "ButtonGroup",
+  "setKey": "198b121f81bab01a616b01f0afaabcc6887cf3aa",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "layout": "joined",
+   "variant": "icons",
+   "size": "sm",
+   "iconOnly": "true",
+   "sunken": "true"
+  },
+  "icon": null,
+  "box": [
+   1358,
+   69,
+   48,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 0.1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8984;3130:10166",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "chevron": false,
+   "iconFrame": false,
+   "iconRight": false,
+   "iconLeft": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "sm",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   1358,
+   69,
+   24,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8984;3130:10166;79:215",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "grid",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "grid",
+  "box": [
+   1362,
+   73,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#f6f6f6",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8984;3130:10167",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "chevron": false,
+   "iconFrame": false,
+   "iconRight": false,
+   "iconLeft": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "sm",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   1382,
+   69,
+   24,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#1d2021",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8984;3130:10167;79:215",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "list-bullet",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "list-bullet",
+  "box": [
+   1386,
+   73,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#f6f6f6",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "354:9798",
+  "set": "TabsRow",
+  "setKey": "ade2c53814cc6574d94e94af9753aa3785ad4602",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "tabs": "<node>",
+   "closable": false,
+   "variant": "chip",
+   "type": "mono",
+   "bare": "false",
+   "hover": "false",
+   "sm": "false",
+   "vertical": "false"
+  },
+  "icon": null,
+  "box": [
+   272,
+   65,
+   360,
+   32
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:9798;9:110;354:9938",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "iconFrame": false,
+   "chevron": false,
+   "iconRight": false,
+   "iconLeft": false,
+   "label": "Files",
+   "variant": "tab",
+   "size": "xs",
+   "iconOnly": "false",
+   "state": "pressed",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   272,
+   69,
+   50,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#343434",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:9798;9:110;354:9939",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "iconFrame": false,
+   "iconRight": false,
+   "chevron": false,
+   "iconLeft": false,
+   "label": "Folders",
+   "variant": "tab",
+   "size": "xs",
+   "iconOnly": "false",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   326,
+   69,
+   65,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "354:8985",
+  "set": "Table",
+  "setKey": "1429cfb11bdcdf137c807fae96ecab002ca068f3",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "rows": "false",
+   "simple": "false",
+   "compact": "false"
+  },
+  "icon": null,
+  "box": [
+   240,
+   93,
+   1200,
+   807
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8985;49:278",
+  "set": "TableRow",
+  "setKey": "26596519368a45e118e0bf08162b211cddceaf87",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "cells": "<node>",
+   "head": "true",
+   "simple": "false",
+   "compact": "false"
+  },
+  "icon": null,
+  "box": [
+   241,
+   94,
+   1198,
+   40.5
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8985;49:278;195:1175;354:9143",
+  "set": "TableCell",
+  "setKey": "52c68aa43a934120466e60706effd2c094102796",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "iconName": "file",
+   "chip": false,
+   "icon": false,
+   "label": "Name",
+   "head": "true",
+   "position": "first",
+   "simple": "false",
+   "compact": "false"
+  },
+  "icon": null,
+  "box": [
+   241,
+   94,
+   661,
+   40
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8985;49:278;195:1175;354:9144",
+  "set": "TableCell",
+  "setKey": "52c68aa43a934120466e60706effd2c094102796",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "iconName": "file",
+   "icon": false,
+   "chip": false,
+   "label": "Last modified",
+   "head": "true",
+   "position": "middle",
+   "simple": "false",
+   "compact": "false"
+  },
+  "icon": null,
+  "box": [
+   902,
+   94,
+   139,
+   40
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8985;49:278;195:1175;354:9145",
+  "set": "TableCell",
+  "setKey": "52c68aa43a934120466e60706effd2c094102796",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "iconName": "file",
+   "chip": false,
+   "icon": false,
+   "label": "Created",
+   "head": "true",
+   "position": "last",
+   "simple": "false",
+   "compact": "false"
+  },
+  "icon": null,
+  "box": [
+   1041,
+   94,
+   139,
+   40
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8985;49:278;195:1175;354:9146",
+  "set": "TableCell",
+  "setKey": "52c68aa43a934120466e60706effd2c094102796",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "iconName": "file",
+   "icon": false,
+   "chip": false,
+   "label": "Active in file",
+   "head": "true",
+   "position": "middle",
+   "simple": "false",
+   "compact": "false"
+  },
+  "icon": null,
+  "box": [
+   1180,
+   94,
+   139,
+   40
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I354:8985;49:278;195:1175;354:9147",
+  "set": "TableCell",
+  "setKey": "52c68aa43a934120466e60706effd2c094102796",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "iconName": "file",
+   "icon": false,
+   "chip": false,
+   "label": "Size",
+   "head": "true",
+   "position": "middle",
+   "simple": "false",
+   "compact": "false"
+  },
+  "icon": null,
+  "box": [
+   1319,
+   94,
+   120,
+   40
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ }
+]

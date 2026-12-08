@@ -23,7 +23,7 @@ import ThemeToggle from './ThemeToggle.jsx'
  * viewport bumps) lives in kol-framework.css under kol-shell-header-*.
  *
  * Every icon-only control is Tooltip-wrapped and aria-labelled, the bar is a
- * real `<header>` landmark, and the theme toggle steps up a rung at lg+ —
+ * real `<header>` landmark, and the theme toggle steps up a step at lg+ —
  * folded in from the kol-website workshop fork (2026-07-30), which existed
  * only to add these. Consumers get ONE header; the fork is retired.
  *
@@ -50,11 +50,11 @@ import ThemeToggle from './ThemeToggle.jsx'
 
 /* ONE header-action glyph size (user 2026-08-01: "icon in navbar is small and
  * wrong"). The row mixed sizes: the ThemeToggle draws its solo glyph at 24 on
- * the `lg` rung while search, GitHub and the hamburger sat at 18 — four
+ * the `lg` step while search, GitHub and the hamburger sat at 18 — four
  * controls, two scales, in a row eight inches wide.
  *
- * It is NOT an independent number. Every header control is a `lg` rung, and
- * `SOLO.lg` (hooks/glyphLadders.js) is 24 — this constant is that ladder rung
+ * It is NOT an independent number. Every header control is a `lg` step, and
+ * `SOLO.lg` (hooks/glyphLadders.js) is 24 — this constant is that ladder step
  * under a name the chrome can import. Naming it once was not enough on its own:
  * it shipped exported and the two rail toggles still hardcoded 18 three rows
  * below it, which is the whole reason the row looked wrong after the fix. The
@@ -62,12 +62,12 @@ import ThemeToggle from './ThemeToggle.jsx'
  * writes `size="lg"` and the ladder resolves it.
  *
  * @deprecated 2026-08-01 — **zero consumers as of this change.** Every header
- * control now names its rung and takes the glyph from `SOLO`. Kept exported
+ * control now names its step and takes the glyph from `SOLO`. Kept exported
  * because it is public API of a published package (breaking an export needs a
  * changeset + major bump); a consumer still importing it gets the right number,
  * it is just no longer how the chrome decides. Passing it as `iconSize` is the
  * anti-pattern this whole change removes: it pins the glyph while leaving the
- * SQUARE on whatever rung the call site forgot to set, which is precisely how
+ * SQUARE on whatever step the call site forgot to set, which is precisely how
  * the search trigger ended up drawing an lg glyph in an md box. */
 export const HEADER_ICON = 24
 
@@ -189,7 +189,7 @@ export default function ShellHeader({
                         * 14 — the same value ADJACENT.sm carries, but written
                         * out, so the tab could not follow the rule it was
                         * meant to. The tab's own type is 14/18, which is that
-                        * rung. */}
+                        * step. */}
                       {item.icon && <IconLoader name={item.icon} size={glyphSize('sm')} />}
                       {item.label}
                     </a>

@@ -36,33 +36,33 @@ export default function CalendarWeek({ week, today, events = [], empty, running 
           const Cell = onSelect ? 'button' : 'div'
           return (
             <Cell key={i} {...(onSelect ? { type: 'button', onClick: () => onSelect(day) } : {})}
-              className={`flex min-w-0 flex-col items-start gap-1.5 px-5 pt-5 text-left ${i >= 5 ? 'bg-fg-02' : ''} ${onSelect ? 'cursor-pointer focus-visible:outline-none focus-visible:shadow-[inset_var(--kol-app-focus)]' : ''}`.trim()}>
-              <span className="kol-app-ruler uppercase text-fg-64">{weekdays[i]}</span>
+              className={`flex min-w-0 flex-col items-start gap-1.5 px-5 pt-5 text-left ${i >= 5 ? 'bg-ui-field' : ''} ${onSelect ? 'cursor-pointer focus-visible:outline-none focus-visible:shadow-[inset_var(--kol-app-focus)]' : ''}`.trim()}>
+              <span className="kol-app-ruler uppercase text-body">{weekdays[i]}</span>
               <span className={`inline-flex h-8 min-w-8 items-center justify-center rounded-full font-[family-name:var(--kol-font-family-sans)] text-[17px] tabular-nums ${isToday ? '-ml-[9px] bg-[var(--kol-surface-on-primary)] text-[var(--kol-surface-primary)]' : 'justify-start text-fg-emphasis'}`}>
                 {day.getDate()}
               </span>
               {list.map((e, k) => (
-                <span key={k} className="kol-app-label flex w-full min-w-0 flex-col rounded-[var(--kol-app-list-r)] bg-fg-16 px-2 py-1 text-fg-emphasis">
-                  {e.time && <span className="kol-app-ruler text-fg-64">{e.time}</span>}
+                <span key={k} className="kol-app-label flex w-full min-w-0 flex-col rounded-[var(--kol-app-list-r)] bg-ui-field-strong px-2 py-1 text-fg-emphasis">
+                  {e.time && <span className="kol-app-ruler text-body">{e.time}</span>}
                   <span className="truncate">{e.label}</span>
                 </span>
               ))}
             </Cell>
           )
         })}
-        {empty && evs.length === 0 && <span className="kol-app-hint pointer-events-none absolute bottom-5 left-6 text-fg-64">{empty}</span>}
+        {empty && evs.length === 0 && <span className="kol-app-hint pointer-events-none absolute bottom-5 left-6 text-body">{empty}</span>}
       </div>
       {running.length > 0 && (
         <div className="flex flex-col gap-4 px-6 pb-6 pt-8">
-          <span className="kol-app-ruler uppercase text-fg-64">{runningLabel}</span>
+          <span className="kol-app-ruler uppercase text-body">{runningLabel}</span>
           {running.map((r, i) => (
             <div key={i} className="flex h-[92px] items-center gap-4 rounded-2xl bg-surface-secondary px-5">
               <span className="h-[38px] w-[7px] shrink-0 rounded-[var(--kol-radius-4)] bg-fg-64" />
               <span className="flex min-w-0 flex-1 flex-col gap-1">
                 <span className="kol-app-body-lg truncate text-fg-emphasis">{r.label}</span>
-                {r.meta && <span className="kol-app-ruler text-fg-64">{r.meta}</span>}
+                {r.meta && <span className="kol-app-ruler text-body">{r.meta}</span>}
               </span>
-              {r.range && <span className="kol-app-timecode shrink-0 text-fg-64">{r.range}</span>}
+              {r.range && <span className="kol-app-timecode shrink-0 text-body">{r.range}</span>}
             </div>
           ))}
         </div>

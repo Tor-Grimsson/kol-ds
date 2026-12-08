@@ -17,21 +17,21 @@
  *   R2  labels wear ONE voice         — kol-doc-eyebrow, nothing else
  *   R3  eyebrows wear ONE box         — shell-sidebar-toggle, and no second
  *                                       spacing owner stacked on top of it
- *   R4  headers come from RailSection — no hand-written rung class, no
+ *   R4  headers come from RailSection — no hand-written step class, no
  *                                       hand-placed count, order is the law
  *
  * R4 was added 2026-08-01 for the same reason R3 was, one level up. R3 made
  * the eyebrow's BOX have one owner; the user then pointed at the COUNT — (7)
  * on the right rail's L1, (8) on the left rail's L2, two rails printing the
  * same affordance on different rows. The classes were never the problem: the
- * three rungs already had a class each. What was missing is that nothing
- * declared them a LADDER, and every affordance hanging off a rung — count,
+ * three steps already had a class each. What was missing is that nothing
+ * declared them a LADDER, and every affordance hanging off a step — count,
  * collapse, chevron — was hand-typed at each call site.
  *
- * So the fix is a component, not a class: `RailSection` owns the rung and
+ * So the fix is a component, not a class: `RailSection` owns the step and
  * therefore owns where the count goes. R4 asserts nobody bypasses it. The
- * proof this works was already in the repo — L3 is the one rung a component
- * (`DocsToc`) already owned, and the one rung that never drifted.
+ * proof this works was already in the repo — L3 is the one step a component
+ * (`DocsToc`) already owned, and the one step that never drifted.
  *
  * R3 was added 2026-08-01 after the user measured the two rails against each
  * other: the left eyebrow carried `shell-sidebar-toggle shell-sidebar-label`
@@ -86,7 +86,7 @@ const FOREIGN_TYPE = /\b(kol-mono-(?!14\b)\d+|kol-helper-\d+|kol-sans-[\w-]+)\b/
  * class inflates every box and moves a label's centre off its own tick.
  *
  * The gate forced `kol-mono-14` there in kol-component 0.188.0, overriding a
- * rung its designer had specified. That is the failure mode this file's own
+ * step its designer had specified. That is the failure mode this file's own
  * header warns about — *"a gate that cries wolf gets muted"* — one level up: a
  * gate that is confidently wrong is worse, because it gets obeyed.
  *
@@ -115,10 +115,10 @@ const IS_EYEBROW = new RegExp(`\\b${LABEL_CLASS}\\b`)
 /* y-spacing set inline is another owner — invisible from the stylesheet. */
 const INLINE_Y = /\b(padding|paddingTop|paddingBottom|paddingBlock|margin|marginTop|marginBottom|marginBlock|height)\s*:\s*['"]?[\d.]/
 
-/* R4 — the rungs come from RailSection.
+/* R4 — the steps come from RailSection.
  *
- * RailSection.jsx is the ONE file allowed to name a rung class or write a
- * count span; that is the whole point of it. Everywhere else, a rung class in
+ * RailSection.jsx is the ONE file allowed to name a step class or write a
+ * count span; that is the whole point of it. Everywhere else, a step class in
  * a className means a header was hand-built, and a `({...})` span means a
  * count was hand-placed — which is how (7) landed on L1 and (8) on L2. */
 const LADDER_OWNER = 'packages/workshop/src/shell/RailSection.jsx'
@@ -137,7 +137,7 @@ const ROW_OWNERS = [
   'packages/component/src/molecules/DocsToc.jsx',
 ]
 const ROW_CLASS_RE = /\bshell-nav-item\b/
-const RUNG_CLASSES = /\b(shell-sidebar-toggle|shell-nav-group-header)\b/
+const STEP_CLASSES = /\b(shell-sidebar-toggle|shell-nav-group-header)\b/
 /* Anchored to JSX-TEXT position — `>({expr})<` — not a bare `({…})`, which
  * also matches a destructuring arrow param like `({ isActive }) =>`. The count
  * is the only thing that renders as parens-around-an-expression between tags. */
@@ -215,7 +215,7 @@ for (const relPath of RAIL_FILES) {
       )
     }
 
-    /* R4 — the rung is RailSection's to name, the row is RailRow's, and the
+    /* R4 — the step is RailSection's to name, the row is RailRow's, and the
      * count is theirs to place. */
     if (!ROW_OWNERS.includes(relPath) && ROW_CLASS_RE.test(line) && /class(Name)?\s*=/.test(line)) {
       errors.push(
@@ -224,17 +224,17 @@ for (const relPath of RAIL_FILES) {
       )
     }
     if (relPath !== LADDER_OWNER) {
-      const rung = line.match(RUNG_CLASSES)
-      if (rung && /class(Name)?\s*=/.test(line)) {
+      const step = line.match(STEP_CLASSES)
+      if (step && /class(Name)?\s*=/.test(line)) {
         errors.push(
-          `${relPath}:${i + 1}  '${rung[0]}' written by hand — rail headers come ` +
-          `from <RailSection level={1|2}>, which owns the rung's class AND its count`
+          `${relPath}:${i + 1}  '${step[0]}' written by hand — rail headers come ` +
+          `from <RailSection level={1|2}>, which owns the step's class AND its count`
         )
       }
       if (HAND_COUNT.test(line)) {
         errors.push(
           `${relPath}:${i + 1}  a count span placed by hand — pass \`count\` to ` +
-          `RailSection so both rails put it on the same rung`
+          `RailSection so both rails put it on the same step`
         )
       }
     }

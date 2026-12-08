@@ -3,7 +3,7 @@
  *
  *   size="xs" / "sm" (default) / "md" / "lg" — matched padding + type class.
  *   Chevron scale follows the size: 6 / 8 / 10 / 12 px each, stacked. xs is the
- *   panel rung (ControlsXsRung, kol-monitor 2026-09-01).
+ *   panel step (ControlsXsStep, kol-monitor 2026-09-01).
  *
  *   options — step through a LIST instead of a number range (the rack's
  *   ‹ value › Selector, as a variant of this on the ladder; user: "selector
@@ -17,7 +17,7 @@
  *   this): the chevrons flank the value as left/right hit targets, the value is
  *   centred in a 3ch floor so the row does not jitter as it steps, and there is
  *   NO `.kol-control` field chrome — it is inline text on the panel. Value
- *   `text-fg-64`, chevrons `text-fg-40`, type from the size ladder; casing is the
+ *   `text-body`, chevrons `text-meta`, type from the size ladder; casing is the
  *   caller's. Works for `options` and for the number range alike. Default
  *   `stacked` is the field with the chevron stack, exactly as before.
  *
@@ -82,7 +82,7 @@ export default function Stepper({
         <button type="button" onClick={handleDecrement} className="inline-flex items-center justify-center px-0.5 text-oq-40 hover:text-emphasis transition-colors" aria-label="Previous">
           <IconLoader name="chevron-left" size={chev} />
         </button>
-        <span className="min-w-[3ch] text-center text-fg-64" {...props}>{value ?? ''}</span>
+        <span className="min-w-[3ch] text-center text-body" {...props}>{value ?? ''}</span>
         <button type="button" onClick={handleIncrement} className="inline-flex items-center justify-center px-0.5 text-oq-40 hover:text-emphasis transition-colors" aria-label="Next">
           <IconLoader name="chevron-right" size={chev} />
         </button>

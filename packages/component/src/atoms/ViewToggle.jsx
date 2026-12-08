@@ -31,7 +31,7 @@ import { Tooltip } from '../utilities/Popover.jsx'
  * (`pageWash`, `fg-04`) the default grey well reads as a second plate, so the
  * icon variant's two values swap — the well takes the dark chip
  * (`fg-ab-24`), the active chip the `fg-16` ink wash (user, on the live
- * page: "just use bg-fg-16"), the inactive hover a lighter wash. Theme rules on `.kol-tone-inverse`
+ * page: "just use bg-ui-field-strong"), the inactive hover a lighter wash. Theme rules on `.kol-tone-inverse`
  * (kol-theme ≥0.78.0); the same prop on `Dropdown` and `Input`.
  */
 const ViewToggle = ({
@@ -78,16 +78,18 @@ const ViewToggle = ({
    * last chip on every side, so a row's `gap-4` read 20 on this side and 16 on the other, and every
    * consumer subtracted it with a `-ml-1` on the neighbour. `-mx-1` draws the padding inward from the
    * declared box — the chips sit where the box says, the well bleeds 4px into the gap. */
+  /* the icon well's geometry is the theme's (`--kol-view-toggle-pad`, `-gap`, `-radius`, `-btn-pad`, `-btn-radius`, `-glyph`,
+   * `-rule-w`; unset 4, 4, 4, 6, 4, 14, 1), its fills and inks kol-theme's `--kol-view-toggle-*` */
   const containerClasses = isIconVariant
-    ? `kol-view-toggle inline-flex items-center gap-1 p-1 -mx-1 rounded ${toneClass(tone)} ${className}`.replace(/\s+/g, ' ').trim()
+    ? `kol-view-toggle inline-flex items-center gap-[var(--kol-view-toggle-gap,0.25rem)] p-[var(--kol-view-toggle-pad,0.25rem)] mx-[calc(var(--kol-view-toggle-pad,0.25rem)*-1)] rounded-[var(--kol-view-toggle-radius,0.25rem)] overflow-hidden ${toneClass(tone)} ${className}`.replace(/\s+/g, ' ').trim()
     : `flex gap-2 ${className}`
 
   const buttonClasses = (isActive) => {
     if (isIconVariant) {
-      // Inset "well" pattern — container is bg-fg-04 (slight lift from page),
+      // Inset "well" pattern — container is bg-ui-field (slight lift from page),
       // active button uses bg-fg-ab-24 (theme-invariant black, always
       // darkens regardless of theme) so it reads as recessed/pressed.
-      return `inline-flex items-center justify-center p-1.5 rounded transition-colors text-emphasis cursor-pointer ${
+      return `inline-flex items-center justify-center p-[var(--kol-view-toggle-btn-pad,0.375rem)] rounded-[var(--kol-view-toggle-btn-radius,0.25rem)] transition-colors text-emphasis cursor-pointer ${
         isActive ? 'bg-fg-ab-24' : 'hover:bg-fg-ab-08'
       }`
     }
@@ -115,7 +117,7 @@ const ViewToggle = ({
             aria-pressed={option.onClick && option.pressed == null ? undefined : active}
           >
             {isIconVariant && option.icon ? (
-              <IconLoader name={option.icon} size={14} variant={iconVariant} />
+              <IconLoader name={option.icon} size="var(--kol-view-toggle-glyph, 14px)" variant={iconVariant} />
             ) : (
               option.label
             )}
@@ -131,7 +133,7 @@ const ViewToggle = ({
          * same kind of thing — filter and search are two independent actions, and two bare chips
          * side by side read as one control. A light hairline (oq-16, opaque, flips with the theme) — the dark one vanished. */
         return isIconVariant && option.dividerBefore
-          ? <Fragment key={option.value}><span aria-hidden="true" className="w-px h-4 shrink-0 bg-oq-16" />{item}</Fragment>
+          ? <Fragment key={option.value}><span aria-hidden="true" className="w-[var(--kol-view-toggle-rule-w,1px)] h-4 shrink-0 bg-ui-field-strong" />{item}</Fragment>
           : item
       })}
     </div>

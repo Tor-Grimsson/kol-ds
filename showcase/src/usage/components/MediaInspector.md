@@ -2,8 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
-- **Real-world usages found:** 3 across 3 files in 2 apps
-- **Weighted inbound:** 9★ across 3 edges — 3×3★
+- **Real-world usages found:** 2 across 2 files in 2 apps
+- **Weighted inbound:** 6★ across 2 edges — 2×3★
 - **Used in:** kol-atlas, kol-branding
 
 ## Who depends on this
@@ -13,7 +13,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 3 | 1 | `kol-atlas/apps/workspace/src/components/ImageInspector.jsx` |
-| 3 | 1 | `kol-branding/apps/workspace/src/components/ImageInspector.jsx` |
 | 3 | 1 | `kol-branding/fixtures/media-fixture/src/FileFormats.jsx` |
 
 ## Import

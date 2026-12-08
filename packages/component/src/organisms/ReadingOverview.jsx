@@ -33,15 +33,15 @@ export default function ReadingOverview({ onBack, backLabel = 'Back to my librar
         {cover && <div className="aspect-[300/420] w-full max-w-[300px] shrink-0 self-start overflow-hidden rounded-sm">{cover}</div>}
         <div className="flex min-w-0 flex-1 flex-col">
           <h1 className="m-0 text-[52px] font-normal leading-[1.45] text-fg-emphasis" style={{ fontFamily: font }}>{title}</h1>
-          {author && <span className="kol-app-window mt-3 font-normal text-fg-64">{author}</span>}
+          {author && <span className="kol-app-window mt-3 font-normal text-body">{author}</span>}
           {meta.length > 0 && <div className="mt-5 flex flex-wrap gap-3">{meta.map((m) => <Tag key={m} size="md" hash={false}>{m}</Tag>)}</div>}
-          {description && <p className="kol-app-body-lg m-0 mt-6 text-fg-64">{description}</p>}
+          {description && <p className="kol-app-body-lg m-0 mt-6 text-body">{description}</p>}
           {place && (
             <div className="mt-10 flex flex-col rounded-[var(--kol-app-menu-r)] bg-surface-secondary px-6 py-4">
-              <span className="kol-app-ruler uppercase text-fg-64">{place.label ?? 'Your place'}</span>
+              <span className="kol-app-ruler uppercase text-body">{place.label ?? 'Your place'}</span>
               <span className="kol-app-window mt-2 font-normal text-fg-emphasis">{place.title}</span>
               <div className="mt-2 flex items-center justify-between">
-                <span className="kol-app-hint text-fg-64">{place.line}</span>
+                <span className="kol-app-hint text-body">{place.line}</span>
                 {place.progress != null && <span className="kol-app-timecode tabular-nums text-fg-emphasis">{Math.round(place.progress)}%</span>}
               </div>
               {place.progress != null && <ProgressBar value={place.progress} ariaLabel={place.label ?? 'Your place'} className="mt-2" />}

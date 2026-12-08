@@ -32,15 +32,15 @@ import AssetPlaceholder from '../utilities/AssetPlaceholder.jsx'
  * THREE separate edge treatments, because the shipped components use three:
  *
  *   frame   a TINTED box + border UNDER the media — article's card media is
- *           `bg-fg-04 border-fg-08`, and the tint shows wherever a 16/9 thumb
+ *           `bg-ui-field border-ui-line`, and the tint shows wherever a 16/9 thumb
  *           does not fill its box
- *   border  border ONLY, no tint — WorkListItem's thumb is `border-fg-08` over
+ *   border  border ONLY, no tint — WorkListItem's thumb is `border-ui-line` over
  *           a full-bleed image, where a tint would never be seen anyway and
  *           painting one is just a wrong value nobody notices
  *   ring    an inset hairline OVER the artwork — how a print card keeps a light
  *           image from bleeding into a light page
  *
- * `bg` tints without any border — ListingCard's row thumb is `bg-fg-12` bare.
+ * `bg` tints without any border — ListingCard's row thumb is `bg-ui-field-strong` bare.
  * They compose; a frame behind a full-bleed cover image is invisible, a ring
  * over one is the only thing you see.
  *
@@ -60,7 +60,7 @@ import AssetPlaceholder from '../utilities/AssetPlaceholder.jsx'
  * @param {string}    borderHover  border color on hover (article's fg-16 step)
  * @param {boolean}   ring      hairline border OVER the media, inset
  * @param {boolean|'hero'} zoom  the artwork creeps up inside its frame on the
- *                            card's hover — 1.06; `'hero'` = the hero rung, 1.02
+ *                            card's hover — 1.06; `'hero'` = the hero step, 1.02
  *                            (StackCardHover, 2026-08-27) — same pixel travel on a
  *                            ~1500px thumb as 1.06 on a 500px one. Was:
  *                              CARD's hover — image-led variants only
@@ -125,13 +125,13 @@ export default function ContentMedia({
   const round = radius ? 'rounded-[var(--kol-radius-4)]' : ''
   return (
     <div
-      className={`relative ${fillHeight ? 'h-full w-auto' : 'w-full'} overflow-hidden ${round} ${FIT[fit] ?? FIT.cover} ${frame ? 'bg-fg-04 border border-fg-08' : ''} ${border ? 'border border-fg-08' : ''} ${zoom ? `kol-media-zoom${zoom === 'hero' ? ' is-hero' : ''}` : ''} ${borderHover ? 'transition-colors hover:border-fg-16' : ''} ${ratio == null ? 'h-full' : ''} ${className}`.trim()}
+      className={`relative ${fillHeight ? 'h-full w-auto' : 'w-full'} overflow-hidden ${round} ${FIT[fit] ?? FIT.cover} ${frame ? 'bg-ui-field border border-ui-line' : ''} ${border ? 'border border-ui-line' : ''} ${zoom ? `kol-media-zoom${zoom === 'hero' ? ' is-hero' : ''}` : ''} ${borderHover ? 'transition-colors hover:border-ui-line' : ''} ${ratio == null ? 'h-full' : ''} ${className}`.trim()}
       style={{ ...(ratio != null ? { aspectRatio: ratio } : null), background: bg }}
     >
       {fade ? withFade(children) : children}
       {/* OVER the artwork, and inert — a hairline that must not eat the click
         * the card above it is listening for. */}
-      {ring && <div className={`kol-media-ring pointer-events-none absolute inset-0 border border-fg-08 ${round}`} />}
+      {ring && <div className={`kol-media-ring pointer-events-none absolute inset-0 border border-ui-line ${round}`} />}
     </div>
   )
 }

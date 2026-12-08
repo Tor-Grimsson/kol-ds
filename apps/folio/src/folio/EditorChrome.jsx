@@ -1,76 +1,101 @@
-/* The editor's one set of chrome (plan W16, user 2026-11-04: "there are so many inconsistencies"): the menu bar, the
-   find bar, the status bar, New's format Overlay and the library tree Rail (W17). Every format — Markdown, Text, Code —
-   renders these same parts; only the writing surface and its toolbar change. */
-import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { Button, ButtonGroup, CommandOverlay, Input, ModalDialog } from '@kolkrabbi/kol-component'
+/* fxr source: kol-fxr src/writer/EditorChrome.jsx (plan-2026-12-06-folio-home 4.2, carried as it is). Write's one set of
+   chrome (plan W16; plan 65 on fxr's parts): the tool row, the library Rail (W17), the command list, and the menus as data.
+   fxr's own parts are KOL's here: its Rail KOL's docked `Rail`, its section KOL's `LabeledControlSection` (variant
+   `editor`, the look fxr's copy has), its find bar and status bar KOL's `FindBar` and `StatusBar` (FolioWrite draws them).
+   fxr hands its menus to its main menu; folio keeps a menu bar (KOL `MenuBar`), so `barMenus` turns them into its
+   `{ label, items }`. fxr's `LibraryTree` is `RailLibrary` here: `LibraryTree` is the reader's (FolioDocument), kept as
+   it was. Every format (Markdown, Text, Code) renders these same parts; only the writing surface and its toolbar change. */
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { Button, CommandOverlay, Input, LabeledControlSection, Menu, Rail, Tooltip, TreeRow } from '@kolkrabbi/kol-component'
 import { Icon } from './parts'
 import { SHELVES, DOCS } from './shelf'
-import { CODE_LANGS } from './Fence'
 
-/* ── menus: [label, fn, keys, checked] or '-', as Folio's menus are written, into Menu's rows (Menu folio, MenuBar
-   folio): a row with no fn is disabled; every row keeps the check and key columns, as Folio's list drew them ── */
-export const folioItems = (items, variant = 'folio') => items.map((it) => (it === '-' ? { divider: true } : { label: it[0], onClick: it[1], kbd: it[2] ?? '', checked: variant === 'kolbox' && it.length < 4 ? undefined : !!it[3], disabled: !it[1] }))
-/* the menu bar's menus, [label, items], as MenuBar's `{ label, items }` */
-export const folioMenus = (menus, variant = 'folio') => menus.map(([label, items]) => ({ label, items: folioItems(items, variant) }))
+/* ── menus: [label, fn, keys, checked] or '-', as Write's menus are written. `menuItems` turns them into Menu's
+   `items` (the right-click menu, the tool row's More); `barMenus` turns [label, items] into the menu bar's
+   `{ label, items }`. A row with no fn is disabled; a row with a fourth field carries a check. ── */
+/* `{ heading }` starts a titled group (the Menu's own group title), as Insert's Placeholder text (plan 66 9.1) */
+export const menuItems = (items) => items.map((it) => (it === '-' ? { divider: true } : it.heading ? { heading: it.heading } : { label: it[0], onClick: it[1], kbd: it[2] ?? '', checked: it.length < 4 ? undefined : !!it[3], disabled: !it[1] }))
+export const barMenus = (menus) => menus.map(([label, items]) => ({ label, items: menuItems(items) }))
 
-/* ── find & replace: the same bar in every format ── */
-export function FindBar({ find, setFind, repl, setRepl, count, onPrev, onNext, onReplace, onReplaceAll, matchCase, setMatchCase, onClose }) {
+/* the toolbar's tools on one line. A tool that does not fit wraps under the row, out of sight (a zero-wide strut makes
+   the first line the row's full 48, so the second starts below it), and a More button then opens the same commands as a
+   menu: nothing is cut in half and nothing is lost when a rail is dragged wide */
+export function ToolRow({ children, more = [], end }) {
+  const line = useRef(null), at = useRef(null)
+  const [over, setOver] = useState(false), [open, setOpen] = useState(false)
+  useLayoutEffect(() => {
+    const el = line.current
+    /* 48: the row's height, where the wrapped line starts. A wrapped tool is also taken out of the Tab order */
+    const read = () => setOver([...el.children].map((c) => (c.inert = c.offsetTop >= 48)).some(Boolean))
+    read()
+    const ro = new ResizeObserver(read); ro.observe(el)
+    return () => ro.disconnect()
+  })
   return (
-    <div className="flex h-[48px] shrink-0 items-center gap-[10px] border-b border-folio-rule bg-folio-surface px-[56px]" onKeyDown={(e) => { if (e.key === 'Escape') onClose(); if (e.key === 'Enter') { e.preventDefault(); e.shiftKey ? onPrev() : onNext() } }}>
-      <Icon name="search" />
-      <Input variant="kolbox" autoFocus aria-label="Find" placeholder="Find" value={find} onChange={(e) => setFind(e.target.value)} className="w-[220px]" />
-      <span className="kol-reader-meta w-[64px] tabular-nums text-folio-muted">{count}</span>
-      <ButtonGroup layout="joined" variant="kolbox" ariaLabel="Matches" options={[{ icon: 'arrow-left', ariaLabel: 'Previous match', onPress: onPrev }, { icon: 'arrow-right', ariaLabel: 'Next match', onPress: onNext }]} />
-      <Button variant="kolbox" pressed={matchCase} aria-pressed={matchCase} onClick={() => setMatchCase(!matchCase)}>Aa</Button>
-      <span className="mx-[8px] h-[20px] w-px bg-folio-rule" />
-      <Input variant="kolbox" aria-label="Replace with" placeholder="Replace with" value={repl} onChange={(e) => setRepl(e.target.value)} className="w-[220px]" />
-      <Button variant="kolbox" onClick={onReplace}>Replace</Button>
-      <Button variant="kolbox" onClick={onReplaceAll}>Replace all</Button>
-      <Button variant="kolbox" iconOnly="x" aria-label="Close find" onClick={onClose} className="ml-auto" />
+    <div className="flex h-12 shrink-0 items-center gap-2 bg-panel px-6" role="toolbar" aria-label="Toolbar">
+      <div ref={line} className="relative flex h-12 min-w-0 flex-1 flex-wrap content-start items-center gap-x-2 gap-y-12 overflow-hidden">
+        <span className="-mr-2 h-12 w-0" />
+        {children}
+      </div>
+      {over && more.length > 0 && <>
+        <span ref={at} className="flex shrink-0">
+          <Tooltip variant="kolbox" asChild label="More tools"><Button variant="kolbox" iconOnly="more" aria-label="More tools" pressed={open} onMouseDown={(e) => e.preventDefault()} onClick={() => setOpen((o) => !o)} /></Tooltip>
+        </span>
+        {open && <Menu variant="kolbox" open anchor={at} aria-label="More tools" items={menuItems(more)} onClose={() => setOpen(false)} />}
+      </>}
+      {end}
     </div>
   )
 }
 
-/* ── the status bar: counts on the left; format, language and the view on the right ── */
-export const StatusBar = ({ left, children }) => (
-  <div className="kol-reader-meta flex h-[40px] shrink-0 items-center justify-between gap-[24px] whitespace-pre border-t border-folio-rule px-[56px]">
-    <p className="text-folio-muted">{left}</p>
-    <div className="flex items-center gap-[24px]">{children}</div>
-  </div>
-)
-
-/* ── New: what to make (16.3): ModalDialog folio, its body the three formats ── */
-export function NewOverlay({ onPick, onClose }) {
-  const card = 'flex flex-col items-start gap-[8px] rounded-[4px] border border-folio-rule p-[20px] text-left hover:border-folio-green hover:bg-folio-mint'
+/* ── the library rail (W17; plan 65 1.1 on fxr's parts): the Editor's left rail, `Rail` with the file's `header`, the
+   Filter field, then the shelves (NavRow sm, 28, their press opens and closes them) with their documents under them
+   (TreeRow sm, 28, the open document the tree's chosen row). Folio's shelves and documents (shelf.js), its router ── */
+export function RailLibrary({ current, onContext, header, onNew }) {
+  const navigate = useNavigate()
+  const pathOf = (d) => `/edit/${d.collection}/${d.id}`
+  const [q, setQ] = useState('')
+  /* the filter opens from the first section's head, as the Editor's find does from Pages, and closes empty */
+  const [finding, setFinding] = useState(false)
+  const closeFind = () => { setFinding(false); setQ('') }
+  const docs = useMemo(() => {
+    const n = q.trim().toLowerCase()
+    return DOCS.filter((d) => !d.hidden && (!n || d.title.toLowerCase().includes(n)))
+  }, [q])
+  /* the section actions are bare 16 glyphs, as LeftRail's are */
+  const action = (icon, label, onClick, pressed) => <Button variant="kolbox" iconOnly={icon} aria-label={label} pressed={pressed} onClick={onClick} className="size-4!" />
+  const shelves = SHELVES.map((s) => [s, docs.filter((d) => d.shelf === s.id)]).filter(([, list], i) => list.length || (i === 0 && !SHELVES.some((x) => docs.some((d) => d.shelf === x.id))))
   return (
-    <ModalDialog variant="kolbox" open title="New document" width={720} onClose={onClose}>
-      <div className="grid grid-cols-3 gap-[12px] p-[24px]">
-        <button type="button" autoFocus onClick={() => onPick('md')} className={card}>
-          <span className="text-[16px] font-semibold">Markdown</span>
-          <span className="kol-reader-meta text-folio-muted">Headings, lists and links, with a preview beside it. Saved as .md.</span>
-        </button>
-        <button type="button" onClick={() => onPick('rich')} className={card}>
-          <span className="text-[16px] font-semibold">Text</span>
-          <span className="kol-reader-meta text-folio-muted">Fonts, sizes and spacing, like a word processor. ⇧⌘T makes it plain.</span>
-        </button>
-        <div className={`${card} hover:bg-transparent`}>
-          <button type="button" onClick={() => onPick('code', 'js')} className="flex flex-col items-start gap-[8px] text-left">
-            <span className="text-[16px] font-semibold">Code</span>
-            <span className="kol-reader-meta text-folio-muted">Coloured as you type. Pick a language:</span>
-          </button>
-          <span className="flex flex-wrap gap-[4px]">
-            {CODE_LANGS.map(([e, , label]) => <Button variant="kolbox" key={e} onClick={() => onPick('code', e)}>{label}</Button>)}
-          </span>
+    <Rail mode="docked" side="left" aria-label="Library" header={header}>
+      {finding && (
+        <div className="px-4 pt-1 pb-2">
+          {/* the DS's md field is its search field: it is built to carry its glyph, which is what insets the text */}
+          <Input variant="kolbox" size="md" text iconLeft="search" autoFocus aria-label="Filter the library" placeholder="Filter" value={q} onChange={(e) => setQ(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); closeFind() } }} className="w-full" />
         </div>
-      </div>
-    </ModalDialog>
+      )}
+      {/* a shelf is a section, as Pages and Layers are on the Editor; a document's row has one state, hover (the open
+          one is named in the header) */}
+      {shelves.map(([s, list], i) => (
+        <LabeledControlSection variant="editor" key={s.id} label={s.label} end={i === 0 && <>{action('search', 'Filter', () => (finding ? closeFind() : setFinding(true)), finding)}{onNew && action('plus', 'New document', onNew)}</>}>
+          {list.length > 0 && (
+            <nav className="-mx-1.5 flex flex-col">
+              {list.map((d) => {
+                const path = pathOf(d)
+                return <TreeRow list key={d.key} size="sm" label={d.title} aria-current={path === current ? 'page' : undefined} onClick={() => navigate(path)} onContextMenu={(e) => onContext?.(e, path, d.title)} />
+              })}
+            </nav>
+          )}
+        </LabeledControlSection>
+      ))}
+    </Rail>
   )
 }
 
-/* ── the library as a tree (W17, on the reader too since 7.1): shelves as folders, their documents under them; `reading`
-   links each to its reader page instead of its editor ── */
-export function LibraryTree({ current, onContext, reading = false, className = 'min-h-0 border-r border-folio-rule' }) {
+/* ── the library as a tree, the READER's (FolioDocument's left rail, W17 and 7.1), as it was before W4: shelves as
+   folders, their documents under them; `reading` links each to its reader page instead of its editor ── */
+export function LibraryTree({ current, onContext, reading = false, className = 'min-h-0 border-r border-border' }) {
   const pathOf = (d) => (reading ? d.href : `/edit/${d.collection}/${d.id}`)
   const [q, setQ] = useState('')
   const docs = useMemo(() => {
@@ -109,11 +134,15 @@ export function LibraryTree({ current, onContext, reading = false, className = '
 }
 
 /* ── the command list (19.5, ⇧⌘P or F1): every menu item by name, filtered as you type, like VS Code's palette;
-   CommandOverlay folio, this host keeps the query, the lit row and the list ── */
+   CommandOverlay kolbox, this host keeps the query, the lit row and the list ── */
 export function CommandPalette({ menus, onClose }) {
   const [q, setQ] = useState('')
   const [at, setAt] = useState(0)
-  const all = useMemo(() => menus.flatMap(([group, items]) => items.filter((it) => it !== '-' && it[1]).map((it) => ({ label: `${group}: ${it[0]}`, run: it[1], hint: it[2] }))), [menus])
+  /* a row under a titled group is named with its title: Insert: Placeholder text, A page */
+  const all = useMemo(() => menus.flatMap(([group, items]) => { let title = null; return items.flatMap((it) => {
+    if (it === '-' || it.heading) { title = it.heading ?? null; return [] }
+    return it[1] ? [{ label: `${group}: ${title ? `${title}, ` : ''}${it[0]}`, run: it[1], hint: it[2] }] : []
+  }) }), [menus])
   const list = useMemo(() => { const n = q.trim().toLowerCase(); return n ? all.filter((c) => n.split(/\s+/).every((w) => c.label.toLowerCase().includes(w))) : all }, [all, q])
   return (
     <CommandOverlay variant="kolbox" mode="commands" open aria-label="Commands" placeholder="Type a command" onClose={onClose}

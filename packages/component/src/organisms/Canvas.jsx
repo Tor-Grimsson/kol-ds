@@ -440,7 +440,7 @@ export function PanZoomViewport({
           <button
             type="button"
             onClick={() => setView({ zoom: 1, x: 0, y: 0 })}
-            className="px-2 py-1 rounded border border-fg-08 bg-surface-secondary kol-mono-12 text-emphasis tabular-nums"
+            className="px-2 py-1 rounded border border-ui-line bg-surface-secondary kol-mono-12 text-emphasis tabular-nums"
             style={{ opacity: atRest && !showFps ? 0.55 : 1 }}
           >
             {Math.round(view.zoom * 100)}%
@@ -449,7 +449,7 @@ export function PanZoomViewport({
           {showFps && (
             <Tooltip label="Framerate — press F to hide" asChild>
             <span
-              className="px-2 py-1 rounded border border-fg-08 bg-surface-secondary kol-mono-12 text-emphasis tabular-nums"
+              className="px-2 py-1 rounded border border-ui-line bg-surface-secondary kol-mono-12 text-emphasis tabular-nums"
             >
               {fps} fps
             </span>
@@ -604,8 +604,13 @@ export function useFrameGeom(containerRef, virtualWidth = CANVAS_VIRTUAL_W) {
  * @param {React.RefObject<HTMLElement>} containerRef - The positioned box the bars sit in
  * @param {number} [virtualWidth=CANVAS_VIRTUAL_W] - The frame's virtual width, forwarded to `useFrameGeom`
  * @param {boolean} [disabled=false] - Let a pointerdown bubble instead of starting a guide (a pan gesture is holding the surface)
+ * @param {'both'|'h'} [axes='both'] - `h` draws the top ruler alone, no left bar and no corner (a document page's ruler:
+ *   folio's editor, after kol-fxr's writer); the default draws both
+ * @param {'plain'} [variant] - `plain` (kol-fxr's rulers, carried 2026-12-06 for folio's writer, plan-2026-12-06-folio-home
+ *   4.2): the bars on the rail ground, no ticks, each number centred on its position in the ruler ink at weight 300, the
+ *   one edge for the hairline; chrome in kol-theme `.kol-canvas-ruler--plain`. Unset, the graduated rulers
  */
-export function CanvasRuler({ containerRef, virtualWidth = CANVAS_VIRTUAL_W, disabled = false }) {
+export function CanvasRuler({ containerRef, virtualWidth = CANVAS_VIRTUAL_W, disabled = false, axes = 'both', variant }) {
   const geom = useFrameGeom(containerRef, virtualWidth)
   const hPointer = useRef(null)
   const vPointer = useRef(null)
@@ -664,35 +669,37 @@ export function CanvasRuler({ containerRef, virtualWidth = CANVAS_VIRTUAL_W, dis
   const borderColor = 'var(--kol-oq-16)'
   const labelStyle  = { fontFamily: 'var(--kol-font-family-sans)', fontSize: 10 }
   const label = (k) => Math.round(k * minor)
+  const plain = variant === 'plain'
+  const bar = plain ? 'kol-canvas-ruler--plain' : undefined
 
   return (
     <>
-      <svg width="100%" height={RULER}
+      <svg width="100%" height={RULER} className={bar}
         onPointerDown={startGuideDrag('h')}
         style={{ position: 'absolute', top: 0, left: 0, zIndex: 4, cursor: 'row-resize' }}>
         {hTicks.map(({ k, s, rank }) => (
           <g key={k}>
-            <line x1={s} y1={RULER - LEN[rank]} x2={s} y2={RULER} stroke={tickColor[rank]} strokeWidth={1} />
-            {rank === 0 && <text x={s + 3} y={10} fill={textColor} style={labelStyle}>{label(k)}</text>}
+            {!plain && <line x1={s} y1={RULER - LEN[rank]} x2={s} y2={RULER} stroke={tickColor[rank]} strokeWidth={1} />}
+            {rank === 0 && <text x={plain ? s : s + 3} y={10} fill={textColor} style={labelStyle}>{label(k)}</text>}
           </g>
         ))}
-        <line x1={0} y1={RULER - 0.5} x2="100%" y2={RULER - 0.5} stroke={borderColor} strokeWidth={1} />
+        <line x1={0} y1={RULER - 0.5} x2="100%" y2={RULER - 0.5} stroke={borderColor} strokeWidth={1} data-ruler-edge />
         <line ref={hPointer} x1={0.5} y1={0} x2={0.5} y2={RULER} stroke={textColor} strokeWidth={1} visibility="hidden" />
       </svg>
-      <svg width={RULER} height="100%"
+      {axes !== 'h' && <><svg width={RULER} height="100%" className={bar}
         onPointerDown={startGuideDrag('v')}
         style={{ position: 'absolute', top: 0, left: 0, zIndex: 4, cursor: 'col-resize' }}>
         {vTicks.map(({ k, s, rank }) => (
           <g key={k}>
-            <line x1={RULER - LEN[rank]} y1={s} x2={RULER} y2={s} stroke={tickColor[rank]} strokeWidth={1} />
-            {rank === 0 && <text x={10} y={s - 3} fill={textColor} style={labelStyle}
-              transform={`rotate(-90 10 ${s - 3})`}>{label(k)}</text>}
+            {!plain && <line x1={RULER - LEN[rank]} y1={s} x2={RULER} y2={s} stroke={tickColor[rank]} strokeWidth={1} />}
+            {rank === 0 && <text x={10} y={plain ? s : s - 3} fill={textColor} style={labelStyle}
+              transform={`rotate(-90 10 ${plain ? s : s - 3})`}>{label(k)}</text>}
           </g>
         ))}
-        <line x1={RULER - 0.5} y1={0} x2={RULER - 0.5} y2="100%" stroke={borderColor} strokeWidth={1} />
+        <line x1={RULER - 0.5} y1={0} x2={RULER - 0.5} y2="100%" stroke={borderColor} strokeWidth={1} data-ruler-edge />
         <line ref={vPointer} x1={0} y1={0.5} x2={RULER} y2={0.5} stroke={textColor} strokeWidth={1} visibility="hidden" />
       </svg>
-      <div style={{ position: 'absolute', top: 0, left: 0, width: RULER, height: RULER, borderRight: `1px solid ${borderColor}`, borderBottom: `1px solid ${borderColor}`, zIndex: 4, pointerEvents: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', color: textColor, ...labelStyle }}>px</div>
+      <div style={{ position: 'absolute', top: 0, left: 0, width: RULER, height: RULER, borderRight: `1px solid ${borderColor}`, borderBottom: `1px solid ${borderColor}`, zIndex: 4, pointerEvents: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', color: textColor, ...labelStyle }}>px</div></>}
     </>
   )
 }

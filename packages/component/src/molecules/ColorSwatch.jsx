@@ -13,7 +13,7 @@
  *   size            — number (px) for fixed-size, 'fill' (w-full aspect-square,
  *                     for grid cells that should stay square), 'stretch'
  *                     (w-full h-full, for grid cells that stretch to row height),
- *                     or 'control-sm' (26px — the kol-control-sm row height, so
+ *                     or 'control-sm' (24px — the kol-control-sm row height, so
  *                     a swatch sits flush beside sm input chrome in a paint bar;
  *                     ColorSwatchFieldSizing 2026-08-12). Default 24.
  *   radius          — 'sm' (4px) | 'tight' (2px) | 'none' | 'full' (circle).
@@ -57,7 +57,7 @@ const SIZE_CLASSES = {
 /* Named px sizes that track the control ladder — inline style, not a
  * utility class (package chrome never rides arbitrary utilities). */
 const NAMED_PX = {
-  'control-sm': 26, // kol-control-sm outer height — paint-bar swatch flush with sm input chrome
+  'control-sm': 24, // kol-control-sm outer height — paint-bar swatch flush with sm input chrome
 }
 
 /* unset: no class, the theme's `--kol-swatch-r` (kol-theme `.kol-color-swatch`) */

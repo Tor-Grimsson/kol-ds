@@ -86,7 +86,9 @@ export function list(bucketId, prefix = '') {
   for (const f of files.values()) {
     if (prefix && !f.key.startsWith(prefix)) continue
     const { text, ...rest } = f
-    out.push({ ...rest })
+    /* TWO DATES PER FILE (plan-2026-12-08-default-on-roles 13.5): `created`, written once, and `modified`, written on every
+     * replace; a file that has only its one date starts both from it */
+    out.push({ ...rest, created: f.created ?? f.uploaded, modified: f.modified ?? f.uploaded })
   }
   return out
 }
@@ -248,6 +250,8 @@ export function put(bucketId, key, { size, contentType, url } = {}) {
     contentType: contentType || contentTypeOf(key),
     size: size ?? 0,
     uploaded: new Date().toISOString(),
+    created: prior?.created ?? prior?.uploaded ?? new Date().toISOString(), // once: a replace keeps it
+    modified: new Date().toISOString(),
     ...(url && { url }),
   })
   let up = parentOf(key)
@@ -262,7 +266,7 @@ export function copy(bucketId, from, to) {
   const f = files.get(from)
   if (!f) throw new Error(`${from} not found`)
   if (files.has(to)) throw new Error(`${to} already exists`)
-  files.set(to, { ...f, id: mintId(), key: to, uploaded: new Date().toISOString() })
+  files.set(to, { ...f, id: mintId(), key: to, uploaded: new Date().toISOString(), created: new Date().toISOString(), modified: new Date().toISOString() })
   let up = parentOf(to)
   while (up) { folders.add(up); up = parentOf(up) }
   return { ok: true, from, to }
@@ -286,7 +290,9 @@ export function writeText(bucketId, key, text) {
   f.text = body
   f.size = new TextEncoder().encode(body).length
   f.url = `data:${f.contentType || 'text/plain'};charset=utf-8,${encodeURIComponent(body)}`
+  f.created ??= f.uploaded
   f.uploaded = new Date().toISOString()
+  f.modified = f.uploaded
   return { ok: true, key, size: f.size }
 }
 

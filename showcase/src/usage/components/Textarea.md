@@ -12,14 +12,14 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 2 | `kol-branding/apps/studio/src/components/guidelines/guideline-mission-panel.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/accessibility/a11y-type-panel.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/brand/fields/brand-identity-fields.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/brand/import-css-button.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/colors/palette-import-dialog.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/guidelines/guideline-voice-panel.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/logo/logo-editor-panel.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/svg/svg-document-panel.jsx` |
+| 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/guidelines/guideline-mission-panel.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/accessibility/a11y-type-panel.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/brand/fields/brand-identity-fields.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/brand/import-css-button.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/colors/palette-import-dialog.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/guidelines/guideline-voice-panel.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/logo/logo-editor-panel.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/svg/svg-document-panel.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/PrintStudio.jsx` |
 | 3 | 1 | `kol-chess/src/lib/PasteGame.jsx` |
 | 3 | 1 | `kol-fxr/src/deck/DeckScreen.jsx` |
@@ -34,7 +34,7 @@ import { Textarea } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-branding/apps/studio/src/components/accessibility/a11y-type-panel.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/accessibility/a11y-type-panel.jsx`:
 
 ```jsx
 <Textarea
@@ -66,7 +66,7 @@ From `kol-fxr/src/editor/compose/inspectors/KineticPanel.jsx`:
             />
 ```
 
-From `kol-branding/apps/studio/src/components/brand/fields/brand-identity-fields.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/brand/fields/brand-identity-fields.jsx`:
 
 ```jsx
 <Textarea
@@ -78,7 +78,7 @@ From `kol-branding/apps/studio/src/components/brand/fields/brand-identity-fields
         />
 ```
 
-From `kol-branding/apps/studio/src/components/brand/import-css-button.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/brand/import-css-button.jsx`:
 
 ```jsx
 <Textarea

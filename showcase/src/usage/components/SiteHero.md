@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-framework`
 - **Category:** framework
-- **Real-world usages found:** 3 across 3 files in 2 apps
-- **Weighted inbound:** 9★ across 3 edges — 3×3★
-- **Used in:** kol-foundry, kol-website
+- **Real-world usages found:** 2 across 2 files in 1 apps
+- **Weighted inbound:** 6★ across 2 edges — 2×3★
+- **Used in:** kol-website
 
 ## Who depends on this
 
@@ -12,7 +12,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-foundry/tools/kol-kerner/src/pages/Home.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/brand/pages/Landing.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/pages/Home.jsx` |
 
@@ -37,12 +36,6 @@ From `kol-website/apps/record/src/brand/pages/Landing.jsx`:
       title={BRAND.name}
       tagline="A design studio rooted in craft and clarity."
     />
-```
-
-From `kol-foundry/tools/kol-kerner/src/pages/Home.jsx`:
-
-```jsx
-<SiteHero image={{ src: COVER }} overlay={{ light: 0, dark: 56 }} title={<Lockups />
 ```
 
 From `kol-website/apps/record/src/pages/Home.jsx`:

@@ -20,12 +20,16 @@ import { Tooltip } from '../utilities/Popover.jsx'
  *             · `indicator` 'dot' | 'check' | 'chevron' · `checked` (or `check`) · `kbd` · `tag` · `inset`
  *             · `highlighted` · `disabled` + `tooltip` · `tone: 'danger'` · `href` · `onClick` · `items` (a flyout) · `key`.
  *             A row may also carry MenuRow's own `rowClass` · `hover` · `size` · `height` · `prefix` · `onPointerEnter` /
- *             `onPointerLeave` (Dropdown's rows do).
+ *             `onPointerLeave` (Dropdown's rows do); `iconLeft` a glyph node in MenuRow's own lead slot; `rowClass: null` MenuRow's own
+ *             row (a list that had mapped MenuRow itself keeps its look, plan-2026-12-06-media-kolbox 8.2).
  *   search    `{ placeholder, empty }` — a search field above the rows that filters them by label
  *   onSelect  `(row)` on a pick, before the row's own `onClick` (Menu passes its own; a flyout's pick is its parent's)
  *   children  sit above the rows (under the search)
  *   dividerClassName  the rule's class, whole (default `kol-menu-rule` — the panel's edge-to-edge rule)
  *   headingClassName  the heading's class, whole (default the MenuLabel's)
+ *
+ * VARIANTS, by row (plan-2026-12-06-media-kolbox 8.1): `plain` (label and key), `choice` (a row carries `checked`: the ✓
+ * column holds on every row, an icon row's too, no trailing mark), `icon` (a row carries `icon`: the glyph column).
  *
  * ONE LIST (plan-2026-11-29-one-set-fold W3): kolbox's rows are these rows. A flyout is a child `Menu` beside the panel,
  * opened by the pointer moving on its row, a click, ArrowRight or Enter, closed by the pointer moving on another row,
@@ -64,10 +68,10 @@ export function MenuList({ items = [], search, onSelect, dividerClassName = 'kol
         const key = it.key ?? `r${i}`
         const icon = it.icon ? <span className="kol-menu-icon inline-flex">{glyph(it.icon, 16)}</span> : it.inset ? <span className="size-4" /> : null
         /* `kol-menu-row--kolbox` rides along as a hook for kol-fxr's own rules (on the retirement ledger) */
-        const cls = it.rowClass ?? `kol-menu-row kol-menu-row--kolbox kol-helper-12${it.current ? ' kol-menu-row--current' : ''}${it.tone === 'danger' ? ' kol-menu-row--danger' : ''}`
+        const cls = it.rowClass === null ? undefined : it.rowClass ?? `kol-menu-row kol-menu-row--kolbox kol-helper-12${it.current ? ' kol-menu-row--current' : ''}${it.tone === 'danger' ? ' kol-menu-row--danger' : ''}`
         const common = {
-          rowClass: cls, iconLeft: icon, prefix: it.prefix, disabled: it.disabled, check: checkOf(it), lead, tag: it.tag,
-          chosen: it.highlighted, hover: it.hover, size: it.size, height: it.height, kbd: it.kbd,
+          rowClass: cls, iconLeft: it.iconLeft ?? icon, prefix: it.prefix, disabled: it.disabled, check: checkOf(it), lead, tag: it.tag,
+          chosen: it.highlighted, hover: it.hover, size: it.size, height: it.height, kbd: it.kbd, tone: it.tone,
         }
         const opens = it.items?.length && !it.disabled
         const open = opens && flyout === key

@@ -54,7 +54,6 @@
     "typeClasses": [],
     "composes": [
       "Button",
-      "IconFrame",
       "IconLoader"
     ]
   },
@@ -179,7 +178,8 @@
   },
   "Figure": {
     "typeClasses": [
-      "kol-prose-figure"
+      "kol-prose-figure",
+      "kol-prose-figure-frame"
     ],
     "composes": []
   },
@@ -302,12 +302,11 @@
     ],
     "composes": [
       "MenuCtx",
-      "MenuRow",
+      "MenuList",
       "ActionButton",
       "Tag",
       "Input",
       "Textarea",
-      "IconFrame",
       "Button",
       "Tooltip",
       "SettingsSections",
@@ -456,6 +455,10 @@
       "IconLoader"
     ]
   },
+  "Slot": {
+    "typeClasses": [],
+    "composes": []
+  },
   "Link": {
     "typeClasses": [],
     "composes": []
@@ -531,19 +534,6 @@
   },
   "ModalHeader": {
     "typeClasses": [
-      "kol-mono-12",
-      "kol-mono-16"
-    ],
-    "composes": [
-      "Button",
-      "Avatar",
-      "CloseButton",
-      "IconLoader"
-    ]
-  },
-  "QuickLookHeader": {
-    "typeClasses": [
-      "kol-mono-12",
       "kol-mono-16"
     ],
     "composes": [
@@ -574,6 +564,12 @@
     "typeClasses": [],
     "composes": [
       "IconGlyph",
+      "IconLoader"
+    ]
+  },
+  "NavRow": {
+    "typeClasses": [],
+    "composes": [
       "IconLoader"
     ]
   },
@@ -677,6 +673,13 @@
     "composes": [
       "Button",
       "Textarea"
+    ]
+  },
+  "ReadingContinue": {
+    "typeClasses": [],
+    "composes": [
+      "Button",
+      "ProgressBar"
     ]
   },
   "ReadingSettings": {
@@ -846,8 +849,8 @@
     "composes": [
       "Button",
       "Input",
-      "MenuRow",
       "MenuFlyout",
+      "MenuList",
       "PopoverPanel",
       "Tooltip"
     ]
@@ -859,8 +862,8 @@
     "composes": [
       "Button",
       "Input",
-      "MenuRow",
       "MenuFlyout",
+      "MenuList",
       "PopoverPanel",
       "Tooltip"
     ]
@@ -872,8 +875,8 @@
     "composes": [
       "Button",
       "Input",
-      "MenuRow",
       "MenuFlyout",
+      "MenuList",
       "PopoverPanel",
       "Tooltip"
     ]
@@ -1024,7 +1027,8 @@
     ],
     "composes": [
       "Tooltip",
-      "Button"
+      "Button",
+      "TabsTrack"
     ]
   },
   "AlignmentGrid": {
@@ -1184,7 +1188,7 @@
       "kol-mono-8"
     ],
     "composes": [
-      "MenuRow",
+      "MenuList",
       "Menu",
       "IconLoader"
     ]
@@ -1369,7 +1373,6 @@
     "composes": [
       "Button",
       "IconGlyph",
-      "MenuRow",
       "MenuDivider",
       "MenuList",
       "MenuLabel",
@@ -1386,7 +1389,6 @@
     "composes": [
       "Button",
       "IconGlyph",
-      "MenuRow",
       "MenuDivider",
       "MenuList",
       "MenuLabel",
@@ -1403,7 +1405,6 @@
     "composes": [
       "Button",
       "IconGlyph",
-      "MenuRow",
       "MenuDivider",
       "MenuList",
       "MenuLabel",
@@ -1420,7 +1421,6 @@
     "composes": [
       "Button",
       "IconGlyph",
-      "MenuRow",
       "MenuDivider",
       "MenuList",
       "MenuLabel",
@@ -1437,7 +1437,6 @@
     "composes": [
       "Button",
       "IconGlyph",
-      "MenuRow",
       "MenuDivider",
       "MenuList",
       "MenuLabel",
@@ -1454,7 +1453,6 @@
     "composes": [
       "Button",
       "IconGlyph",
-      "MenuRow",
       "MenuDivider",
       "MenuList",
       "MenuLabel",
@@ -1471,7 +1469,6 @@
     "composes": [
       "Button",
       "IconGlyph",
-      "MenuRow",
       "MenuDivider",
       "MenuList",
       "MenuLabel",
@@ -1488,7 +1485,6 @@
     "composes": [
       "Button",
       "IconGlyph",
-      "MenuRow",
       "MenuDivider",
       "MenuList",
       "MenuLabel",
@@ -1505,7 +1501,6 @@
     "composes": [
       "Button",
       "IconGlyph",
-      "MenuRow",
       "MenuDivider",
       "MenuList",
       "MenuLabel",
@@ -1522,7 +1517,6 @@
     "composes": [
       "Button",
       "IconGlyph",
-      "MenuRow",
       "MenuDivider",
       "MenuList",
       "MenuLabel",
@@ -1539,7 +1533,6 @@
     "composes": [
       "Button",
       "IconGlyph",
-      "MenuRow",
       "MenuDivider",
       "MenuList",
       "MenuLabel",
@@ -1559,6 +1552,36 @@
       "MenuDivider",
       "Menu",
       "Tooltip",
+      "IconLoader"
+    ]
+  },
+  "SearchPopover": {
+    "typeClasses": [],
+    "composes": [
+      "Input",
+      "Tag",
+      "IconFrame",
+      "OptionRow",
+      "Menu",
+      "PopoverLayer",
+      "IconLoader"
+    ]
+  },
+  "HomeRail": {
+    "typeClasses": [],
+    "composes": [
+      "Rail",
+      "RailHeader",
+      "NavRow",
+      "AccountMenu",
+      "Avatar",
+      "Button",
+      "Input",
+      "Menu",
+      "MenuHead",
+      "MenuTrigger",
+      "Tooltip",
+      "SearchPopover",
       "IconLoader"
     ]
   },
@@ -1602,7 +1625,6 @@
       "Dropdown",
       "CloseButton",
       "Divider",
-      "IconFrame",
       "LabeledControl",
       "ToggleSwitch",
       "Rail",
@@ -1623,7 +1645,6 @@
       "Dropdown",
       "CloseButton",
       "Divider",
-      "IconFrame",
       "LabeledControl",
       "ToggleSwitch",
       "Rail",
@@ -1640,7 +1661,7 @@
     ],
     "composes": [
       "SearchInput",
-      "MenuRow",
+      "MenuList",
       "PopoverPanel"
     ]
   },
@@ -1666,7 +1687,7 @@
       "Button",
       "PopoverPanel",
       "Tooltip",
-      "MenuRow",
+      "MenuList",
       "IconLoader"
     ]
   },
@@ -1688,6 +1709,7 @@
     "typeClasses": [],
     "composes": [
       "Tooltip",
+      "INSET",
       "IconLoader"
     ]
   },
@@ -1699,15 +1721,13 @@
   },
   "CommandOverlay": {
     "typeClasses": [
-      "kol-helper-10",
-      "kol-helper-12"
+      "kol-helper-10"
     ],
     "composes": [
       "Input",
+      "KbdKeys",
       "TreeRow",
-      "OptionRow",
       "PopoverLayer",
-      "SearchInput",
       "Tag",
       "TabsRow",
       "IconLoader"
@@ -2407,8 +2427,7 @@
       "ContentRow",
       "ContentFilters",
       "MenuItem",
-      "MenuRow",
-      "MenuDivider",
+      "MenuList",
       "MediaViewer",
       "MediaLibraryBrowse",
       "MediaLibraryLibrary",
@@ -2438,8 +2457,7 @@
       "ContentRow",
       "ContentFilters",
       "MenuItem",
-      "MenuRow",
-      "MenuDivider",
+      "MenuList",
       "MediaViewer",
       "MediaLibraryBrowse",
       "MediaLibraryLibrary",
@@ -2451,34 +2469,17 @@
     ]
   },
   "MediaPicker": {
-    "typeClasses": [
-      "kol-helper-12",
-      "kol-mono-12"
-    ],
+    "typeClasses": [],
     "composes": [
-      "ActionButton",
+      "ModalDialog",
+      "BucketSplit",
       "Button",
-      "Divider",
-      "Dropdown",
-      "Input",
-      "ViewToggle",
-      "FullscreenOverlay",
-      "ModalShell",
+      "Slot",
+      "ButtonGroup",
       "Tooltip",
-      "MediaTile",
-      "ContentRow",
-      "ContentFilters",
-      "MenuItem",
-      "MenuRow",
-      "MenuDivider",
-      "MediaViewer",
+      "PickerBrowse",
       "MediaLibraryBrowse",
-      "MediaLibraryLibrary",
-      "SETTINGS_BASE",
-      "MediaLibraryExplorer",
-      "MastheadContext",
-      "SettingsChipRow",
-      "IconLoader"
+      "SETTINGS_BASE"
     ]
   },
   "MediaInspector": {
@@ -2491,7 +2492,9 @@
     "composes": [
       "ROW_HEIGHT",
       "ROW_FILL",
+      "INSET",
       "Button",
+      "ButtonGroup",
       "Divider",
       "Input",
       "Tag",
@@ -2501,21 +2504,22 @@
       "SizeOrDownload",
       "ToggleCheckbox",
       "ViewToggle",
-      "Dropdown",
       "ContentCard",
       "MediaTile",
       "RowMenuButton",
       "ContentRow",
       "SortControls",
       "SearchInput",
+      "Combobox",
       "MenuItem",
-      "MenuRow",
-      "MenuDivider",
+      "MenuList",
       "Tooltip",
+      "BucketSplit",
       "KindPreview",
       "MediaPlayer",
       "Slider",
       "QuickLookFrame",
+      "Slot",
       "FullscreenOverlay",
       "ContentFilters",
       "DocumentEditor",
@@ -2559,6 +2563,11 @@
     ],
     "composes": [
       "FullscreenOverlay",
+      "Button",
+      "QuickLookFrame",
+      "KindPreview",
+      "MediaPlayer",
+      "KIND_LABEL",
       "IconLoader"
     ]
   },
@@ -2572,7 +2581,6 @@
       "Dropdown",
       "CloseButton",
       "Divider",
-      "IconFrame",
       "LabeledControl",
       "ToggleSwitch",
       "Rail",
@@ -2593,7 +2601,6 @@
       "Dropdown",
       "CloseButton",
       "Divider",
-      "IconFrame",
       "LabeledControl",
       "ToggleSwitch",
       "Rail",
@@ -2614,7 +2621,6 @@
       "Dropdown",
       "CloseButton",
       "Divider",
-      "IconFrame",
       "LabeledControl",
       "ToggleSwitch",
       "Rail",
@@ -2635,7 +2641,6 @@
       "Dropdown",
       "CloseButton",
       "Divider",
-      "IconFrame",
       "LabeledControl",
       "ToggleSwitch",
       "Rail",
@@ -2656,7 +2661,6 @@
       "Dropdown",
       "CloseButton",
       "Divider",
-      "IconFrame",
       "LabeledControl",
       "ToggleSwitch",
       "Rail",
@@ -2677,7 +2681,6 @@
       "Dropdown",
       "CloseButton",
       "Divider",
-      "IconFrame",
       "LabeledControl",
       "ToggleSwitch",
       "Rail",
@@ -2698,7 +2701,6 @@
       "Dropdown",
       "CloseButton",
       "Divider",
-      "IconFrame",
       "LabeledControl",
       "ToggleSwitch",
       "Rail",
@@ -2719,7 +2721,6 @@
       "Dropdown",
       "CloseButton",
       "Divider",
-      "IconFrame",
       "LabeledControl",
       "ToggleSwitch",
       "Rail",
@@ -2758,7 +2759,8 @@
   },
   "ButtonSplit": {
     "typeClasses": [
-      "kol-helper-12"
+      "kol-helper-12",
+      "kol-mono-12"
     ],
     "composes": [
       "Button",
@@ -2867,6 +2869,8 @@
       "kol-mono-12"
     ],
     "composes": [
+      "KIND_GLYPH",
+      "MediaViewer",
       "FileIcon",
       "RowMenuButton",
       "OptionRow",
@@ -2882,6 +2886,8 @@
       "kol-mono-12"
     ],
     "composes": [
+      "KIND_GLYPH",
+      "MediaViewer",
       "FileIcon",
       "RowMenuButton",
       "OptionRow",
@@ -2893,7 +2899,6 @@
   },
   "KindPreview": {
     "typeClasses": [
-      "kol-mono-12",
       "kol-prose"
     ],
     "composes": [
@@ -2908,9 +2913,7 @@
     ]
   },
   "MediaPlayer": {
-    "typeClasses": [
-      "kol-mono-16"
-    ],
+    "typeClasses": [],
     "composes": [
       "QuickLookFrame",
       "FileIcon"
@@ -2919,24 +2922,23 @@
   "AudioTile": {
     "typeClasses": [],
     "composes": [
-      "IconFrame"
+      "Button"
     ]
   },
   "VideoTile": {
     "typeClasses": [],
     "composes": [
-      "IconFrame"
+      "Button"
     ]
   },
   "PlaybackBar": {
     "typeClasses": [
-      "kol-mono-12",
       "kol-mono-16"
     ],
     "composes": [
-      "IconFrame",
       "Slider",
-      "PopoverPanel"
+      "PopoverPanel",
+      "Button"
     ]
   },
   "QuickLookFrame": {
@@ -2949,11 +2951,7 @@
   "FileQuickLook": {
     "typeClasses": [],
     "composes": [
-      "Button",
-      "FullscreenOverlay",
-      "QuickLookFrame",
-      "KindPreview",
-      "KIND_LABEL"
+      "MediaViewer"
     ]
   },
   "FlipCard": {
@@ -3051,7 +3049,6 @@
       "Button",
       "SearchInput",
       "ToggleCheckbox",
-      "IconFrame",
       "Rail",
       "Tooltip",
       "Table",
@@ -3110,6 +3107,10 @@
     "composes": []
   },
   "INDICATOR": {
+    "typeClasses": [],
+    "composes": []
+  },
+  "INSET": {
     "typeClasses": [],
     "composes": []
   },

@@ -3,7 +3,7 @@ import { Button, SectionText, Tag } from '@kolkrabbi/kol-component'
 /* The ruled text block every section composes: label · headline · body ·
  * actions, each opt-in. `align` centres the block. The header LEVELS (2026-10-22 — PageHeader folded in):
  * page · app · section · content · document, each a role set an explicit prop still overrides. */
-export const variants = ['block', 'centred', 'page', 'app', 'section', 'content', 'document', 'pageHeader']
+export const variants = ['block', 'centred', 'page', 'app', 'section', 'content', 'document', 'pageHeader', 'inline']
 export const stage = 'full'
 
 const LEVEL = {
@@ -16,6 +16,8 @@ const LEVEL = {
 
 export default function SectionTextPreview({ variant = 'block' }) {
   /* pageHeader (kolbox's BrowserTitleRow, a plain prop since plan-2026-11-29-one-set-fold W5) */
+  /* inline (apps/folio's numbered section head, plan-2026-12-06-folio-home W1.1): eyebrow, headline and meta on one baseline */
+  if (variant === 'inline') return <SectionText inline eyebrow="03" headline="All books" meta="48 books" />
   if (variant === 'pageHeader') return <div className="w-full"><SectionText pageHeader headline="Drafts" actions={<Button>New file</Button>} /></div>
   if (LEVEL[variant]) return (
     <div className="flex w-full flex-col">

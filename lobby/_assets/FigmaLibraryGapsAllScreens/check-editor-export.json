@@ -1,0 +1,46 @@
+{
+ "wrongSet": [],
+ "retired": [],
+ "props": [
+  "Button.iconLeft=chevron-down: Figma false"
+ ],
+ "icons": [],
+ "colours": [
+  "chevron-down at 126.7,18: code rgb(255, 255, 255) x1, Figma #b2b2b2 x1",
+  "download at 1072.5,742: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "eye-on at 1384,417: code rgb(255, 255, 255) x1, Figma #b2b2b2 x1",
+  "circles-grid at 1384,502: code rgb(255, 255, 255) x1, Figma #b2b2b2 x1"
+ ],
+ "handOpacity": [],
+ "boxes": [
+  "ButtonSplit code 59,12,85.7,24 Figma 65,12,79,24",
+  "Button code 59,12,60.7,24 Figma 65,12,54,24",
+  "Icon code 126.7,18,12,12 Figma 123.5,16,16,16",
+  "Icon code 77,158,16,16 Figma 83,158,16,16",
+  "IconToggle code 239,156,20,20 Figma 235,156,20,20",
+  "IconToggle code 259,156,20,20 Figma 255,156,20,20",
+  "IconToggle code 239,188,20,20 Figma 235,188,20,20",
+  "IconToggle code 259,188,20,20 Figma 255,188,20,20",
+  "Input code 304,299,528,24 Figma 304,295,528,24",
+  "TabsRow code 304,400,560,24 Figma 304,395,560,24",
+  "LabeledControl code 304,440,560,44 Figma 304,435,560,42",
+  "Dropdown code 304,460,560,24 Figma 304,453,560,24",
+  "LabeledControl code 304,500,560,24 Figma 304,493,560,24",
+  "Button code 296,738,53.6,24 Figma 296,738,56,24",
+  "Button code 1380,413,24,24 Figma 1384,413,24,24",
+  "Icon code 1384,417,16,16 Figma 1388,417,16,16",
+  "Button code 1380,498,24,24 Figma 1384,498,24,24",
+  "Icon code 1384,502,16,16 Figma 1388,502,16,16",
+  "Button code 1384,538,16,16 Figma 1392,538,16,16",
+  "Icon code 1384,538,16,16 Figma 1392,538,16,16",
+  "Button code 1412,538,16,16 Figma 1416,538,16,16",
+  "Icon code 1412,538,16,16 Figma 1416,538,16,16"
+ ],
+ "missing": [
+  "Icon 843,245,12,12",
+  "Icon 843,466,12,12",
+  "ToggleSwitch 472,500,36,24",
+  "Button 1208,93,73.3,24",
+  "FieldPair 1216,534,216,24"
+ ]
+}

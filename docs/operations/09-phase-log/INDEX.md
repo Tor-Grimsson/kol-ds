@@ -27,7 +27,13 @@ here in the same pass that closes it.
 
 | Date | Run | What was done | State |
 |---|---|---|---|
+| 2026-12-06 | [[2026-12-06-media-one-build\|Media one build]] | Slot; one MediaViewer for the explorer preview, the window preview and Quick Look; Figma masters and the Kolbox screens from the same masters | built, nothing published |
+| 2026-12-06 | [[2026-12-06-folio-in-kolbox\|Folio in kolbox]] | folio in kolbox's browser frame: library, reader and writer; media parts take a kolbox skin, viewed in `apps/media`; the folio variants, mockups and masthead retired | built, nothing published; W7 waits on his review and publish |
+| 2026-12-06 | [[2026-12-06-tg-fonts-woff2\|TG fonts woff2]] | the TG fonts load woff2 from the Glyphs export, TG Rot italic, the font users list | built and published |
 | 2026-12-06 | [[2026-12-06-validate-green\|Validate green]] | every gate clean: header comments, vault docs, 19 aliases dropped, the code gates, previews; validate runs before a publish | built and published |
+| 2026-12-08 | [[2026-12-08-size-tokens\|Size tokens]] | the control size tokens are `--kol-size-*`, the old names aliases for one release; the word is "step"; a gate | published 2026-12-08 |
+| 2026-12-08 | [[2026-12-08-default-on-roles\|Default on roles]] | grounds, lines and text inks name a role in both skins; a colour measure and a gate | published 2026-12-08 |
+| 2026-12-08 | [[2026-12-08-one-build-per-control\|One control build]] | Default and Kolbox draw one control build: Kolbox's geometry in the components, the skin's density as one ladder, the colour roles on Default, a measure and a gate | published 2026-12-08 |
 | 2026-12-05 | [[2026-12-05-figma-follows-the-move\|Figma follows the move]] | the library catches up with the day's code; mark slots; `❖ kol-branding--library` with the 99 identity marks | built; both publishes are his, then the swap script; the 24 brand masters wait on a rebuild |
 | 2026-12-05 | [[2026-12-05-brand-side-leaves\|Brand side leaves]] | foundry retired; the brand side, the identity marks and `apps/identity` to kol-branding; the hubs, rails and engine apps folded into `apps/layouts` and `apps/tools`; the bases take a mark as a slot | built, published; the identity aliases drop 2027-01-04 |
 | 2026-12-05 | [[2026-12-05-closing-plan\|Closing plan]] | what the type plan, the float rename and the nine fxr tickets left open: the `app` and sans set names in Figma and code, the ui roles on the sans, the editor icons out of the kolbox folder, aliases for the renames, the focus ring on Tab | published, 9 of 9 tickets closed; the library publish is his |

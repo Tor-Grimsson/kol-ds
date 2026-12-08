@@ -1,5 +1,11 @@
 # @kolkrabbi/kol-search
 
+## 0.4.0 — 2026-12-08
+
+- **BREAKING: a reason's `rung` field is `step`** (`{ term, field, step, weight }`): which step of the match ladder a hit landed on. Same values.
+
+- `highlightRanges` returns indexes into the text as given: a text whose folding changes its length (`…`, accented letters) no longer puts the highlight a few letters off.
+
 ## 0.3.0 — 2026-10-02
 
 - **`indexGraph(items, { files, orphans, filter })`** — the index as a network of tags and the items that carry them: a node per tagged item joined to its tags, a node per untagged item, and a text filter. With nothing switched on it is `tagGraph`.

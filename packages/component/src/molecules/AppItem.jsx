@@ -57,7 +57,7 @@ function AppPlate({ name, verbs, onSettings }) {
 }
 
 const placeholder = (
-  <div className="size-full flex items-center justify-center bg-oq-04 text-oq-24" aria-label="No preview yet">
+  <div className="size-full flex items-center justify-center bg-ui-field text-oq-24" aria-label="No preview yet">
     <IconLoader name="image" size={24} />
   </div>
 )

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Menu, MenuRow, MenuDivider, MenuFlyout, MenuLabel } from '@kolkrabbi/kol-component'
+import { Menu, MenuList, MenuDivider, MenuFlyout, MenuLabel } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /* taxonomy-ok: organism — a row of kol-component `Menu`s with MenuRow · MenuFlyout · MenuDivider rows */
@@ -54,10 +54,9 @@ function Rows({ items, width }) {
       )
     }
     return (
-      <MenuRow key={key} rowClass={ROW} onClick={it.onClick} disabled={it.disabled} iconLeft={icon} tone={it.tone}
-        indicator={it.indicator ?? (it.checked ? 'check' : undefined)} kbd={it.kbd}>
-        {it.label}
-      </MenuRow>
+      /* the row is MenuList's (plan-2026-12-06-media-kolbox 8.2) */
+      <MenuList key={key} items={[{ key, rowClass: ROW, onClick: it.onClick, disabled: it.disabled, iconLeft: icon, tone: it.tone,
+        indicator: it.indicator ?? (it.checked ? 'check' : undefined), kbd: it.kbd, label: it.label }]} />
     )
   })
 }

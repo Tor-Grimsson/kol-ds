@@ -24,13 +24,13 @@ export default function IndexRow({ title, cells = [], checked = false, onCheck, 
       onClick={onClick}
       onKeyDown={onClick ? (e) => { if (e.key === 'Enter') onClick(e) } : undefined}
       aria-selected={onClick ? selected : undefined}
-      className={`flex h-7 w-full items-center gap-3 rounded-[var(--kol-app-list-r)] px-2.5 ${onClick ? 'cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)]' : ''} ${selected ? 'bg-fg-12' : 'hover:bg-fg-04'} ${className}`.trim()}
+      className={`flex h-7 w-full items-center gap-3 rounded-[var(--kol-app-list-r)] px-2.5 ${onClick ? 'cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)]' : ''} ${selected ? 'bg-ui-field-strong' : 'hover:bg-ui-field'} ${className}`.trim()}
     >
       {onCheck && <span onClick={(e) => e.stopPropagation()} className="inline-flex shrink-0"><ToggleCheckbox checked={checked} onChange={onCheck} aria-label="Done" /></span>}
-      <span className={`kol-app-hint min-w-0 flex-1 truncate ${checked ? 'text-fg-48' : 'text-fg-emphasis'}`}>{title}</span>
+      <span className={`kol-app-hint min-w-0 flex-1 truncate ${checked ? 'text-meta' : 'text-fg-emphasis'}`}>{title}</span>
       {cells.map((c, i) => {
         const cell = c && typeof c === 'object' && 'value' in c ? c : { value: c }
-        return <span key={i} className={`${cell.mono ? 'kol-app-ruler' : 'kol-app-label'} shrink-0 truncate text-fg-64`} style={{ width: cell.width ?? 96 }}>{cell.value}</span>
+        return <span key={i} className={`${cell.mono ? 'kol-app-ruler' : 'kol-app-label'} shrink-0 truncate text-body`} style={{ width: cell.width ?? 96 }}>{cell.value}</span>
       })}
     </div>
   )

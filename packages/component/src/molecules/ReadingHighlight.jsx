@@ -20,7 +20,7 @@ export default function ReadingHighlight({ children, meta, note, font = "'Litera
     <El {...(onClick ? { type: 'button', onClick } : {})}
       className={`flex w-full flex-col gap-4 rounded-xl bg-surface-secondary p-5 text-left ${onClick ? 'cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)]' : ''} ${className}`.trim()}>
       <span className="text-fg-emphasis" style={{ fontFamily: font, fontSize: size, lineHeight: leading }}>{children}</span>
-      <span className="kol-app-label text-fg-64">{marker}</span>
+      <span className="kol-app-label text-body">{marker}</span>
     </El>
   )
 }

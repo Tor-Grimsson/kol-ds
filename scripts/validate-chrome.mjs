@@ -26,7 +26,7 @@
  * bg-black/60 backdrop-blur-[1px]` — four values, none referenced anywhere
  * else, and a 20px radius that appears NOWHERE in this repo's chrome (which
  * counts `sm` and `full`). It read as a foreign product because it was one.
- * The rule is the same one the width family already states: if no rung fits,
+ * The rule is the same one the width family already states: if no step fits,
  * say so and add the token — do not improvise it at the call site.
  *
  * C2 is scoped to interactive components on purpose. Pill is STATIC by

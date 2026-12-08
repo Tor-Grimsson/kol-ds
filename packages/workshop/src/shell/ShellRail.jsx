@@ -121,7 +121,7 @@ const ShellRail = ({ routes = [], basePath = '/', onNavigate, label = 'Navigatio
   const leafCount = leavesOf(routes)
 
   /* ONE GROUP, AT ANY DEPTH. A chapter's child with children of its own is a chapter again — the
-   * same RailSection rung, the same count and chevron, stepped in one row-indent by `.shell-nav-nest`
+   * same RailSection step, the same count and chevron, stepped in one row-indent by `.shell-nav-nest`
    * so its caret sits on its siblings' text edge. A leaf is a RailRow wherever it lands. */
   /* A ROUTE MAY CARRY A GLYPH (rail icons, open-questions Round 6, ruled 2026-10-01): `icon` is an
    * icon name, drawn on the row or beside the group's label. The consumer decides which routes. `iconComponent` draws
@@ -158,7 +158,7 @@ const ShellRail = ({ routes = [], basePath = '/', onNavigate, label = 'Navigatio
     </RailSection>
   )
   /* ICONS ONLY — one glyph per group (a group's own, else the folder; a page's, else the file), no
-   * eyebrow, no rows. The DS nav button on the control ladder's `md` rung, the same rung the header
+   * eyebrow, no rows. The DS nav button on the control ladder's `md` step, the same step the header
    * glyphs stand on; the group you are in holds the rail's active wash (`.shell-rail-icons`). */
   if (mode === 'icons') {
     const holds = (r) => isHere(r) || (r.children ?? []).some(holds)

@@ -1,0 +1,46 @@
+{
+ "wrongSet": [],
+ "retired": [],
+ "props": [
+  "Menu.head=<node>: Figma false",
+  "MenuTrigger.leading=<node>: Figma true"
+ ],
+ "icons": [],
+ "colours": [
+  "chevron-down at 85.1,18: code color(srgb 1 1 1 / 0.8) x1, Figma #ffffff x1",
+  "bell at 208,16: code rgb(178, 178, 178) x1, Figma #f6f6f6 x1",
+  "clock at 15,95: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "pen-nib at 15,127: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "keyframe at 15,159: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "rack-h at 15,191: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "file-text at 15,223: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "type at 15,255: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "drafting-compass at 15,287: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "presentation at 15,319: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "file at 15,351: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "grid-2x2 at 15,383: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "trash at 15,415: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "settings-01 at 15,447: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "chevron-down at 2,484: code oklab(0.999994 0.0000455678 0.0000200868 / 0.4) x1, Figma #f6f6f6 x1",
+  "chevron-right at 290,18.5: code rgb(178, 178, 178) x0.4, Figma #b2b2b2 x0.5",
+  "grid at 1362,73: code rgb(178, 178, 178) x1, Figma #f6f6f6 x1",
+  "list-bullet at 1386,73: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1"
+ ],
+ "handOpacity": [],
+ "boxes": [
+  "Icon code 85.1,18,12,12 Figma 79,18,12,12",
+  "Icon code 16,52,24,24 Figma 16,56,16,16",
+  "AccountMenu code 12,864,216,24 Figma 12,866,216,20",
+  "Icon code 266,18.5,12,12 Figma 264,16.5,16,16",
+  "Icon code 290,18.5,12,12 Figma 288,16.5,16,16",
+  "Breadcrumb code 316,13.5,1076,22 Figma 316,13.5,1092,22",
+  "TabsRow code 272,65,117.6,32 Figma 272,65,360,32",
+  "Dropdown code 1256.5,69,93.5,24 Figma 1205,69,145,24"
+ ],
+ "missing": [
+  "Button 8,8,184,32",
+  "Dropdown 1176.6,69,71.9,24",
+  "Icon 1232.5,75,12,12",
+  "Icon 1334,75,12,12"
+ ]
+}

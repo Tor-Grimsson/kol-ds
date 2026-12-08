@@ -123,12 +123,12 @@
    (TimeSetAndSiteRailFade, 2026-10-29) — ShellLayout's rails wear it. */
 
 .shell-rail--nav {
-  border-right: 1px solid var(--kol-oq-08);
+  border-right: 1px solid var(--kol-ui-line);
   padding-inline-end: var(--kol-pad-chrome-x);
 }
 
 .shell-rail--toc {
-  border-left: 1px solid var(--kol-oq-08);
+  border-left: 1px solid var(--kol-ui-line);
   padding-inline-start: var(--kol-pad-chrome-x);
 }
 
@@ -158,7 +158,7 @@
 /* the group you are in: the rail's active wash HELD ON (the 2026-08-12 ruling `.kol-shell-rail`
  * already carries — navigation is location, never a pressed tool) */
 .shell-rail-icons .kol-btn-nav[aria-current="page"] {
-  background-color: var(--kol-oq-04);
+  background-color: var(--kol-ui-field);
   color: var(--kol-oq-96);
 }
 
@@ -177,7 +177,7 @@
   max-width: calc(100vw - 2 * var(--kol-pad-section-x));
   max-height: calc(100dvh - 2 * var(--kol-spacing-12));
   padding: var(--kol-spacing-6);
-  border: 1px solid var(--kol-oq-08);
+  border: 1px solid var(--kol-ui-line);
   border-radius: var(--kol-radius-4);
   overflow-x: auto;
 }
@@ -401,7 +401,7 @@
  * margin on every child but the first, so it fights any child that sets its own
  * margin, and the eyebrow box DOES (see the box law above). Flex gap does not.
  *
- * Two rungs, two gaps, one definition each. A rail stack is never a utility. */
+ * Two steps, two gaps, one definition each. A rail stack is never a utility. */
 .shell-rail-stack {
   display: flex;
   flex-direction: column;
@@ -458,7 +458,7 @@
  * focus-visible:ring-focus hover:text-emphasis` in one rail, bare
  * `kol-mono-14` in the other, `flex items-center gap-2 …` for actions. R1/R2
  * locked the TYPE class and nothing locked the stack: the eyebrow-box failure,
- * one rung down.
+ * one step down.
  *
  * Layout, color, hover, transition and focus live HERE now. Markup comes from
  * `RailRow`; `validate:rails` R4 fails a hand-written `shell-nav-item`.
@@ -493,7 +493,7 @@
   border-radius: 0px;
   text-decoration: none;
   /* fg-64 → fg-80 (ShellNavItemInk, user ruling 2026-08-12) */
-  color: var(--kol-fg-80);
+  color: var(--kol-fg-strong);
   cursor: pointer;
   transition: color 0.15s ease, background-color 0.15s ease;
   /* THE TEXT INDENT, named (2026-08-01). It was the last value of the padding
@@ -558,7 +558,7 @@
 .shell-nav-item-trailing {
   margin-left: auto;
   flex-shrink: 0;
-  color: var(--kol-fg-48);
+  color: var(--kol-fg-meta);
 }
 
 .shell-nav-item-doc {
@@ -753,7 +753,7 @@
 
 /* THE TOUCH FLOOR ON DOC CHROME (2026-09-30, the names audit's breakpoint + touch pass): a tag
  * chip, the frontmatter's Expand and a tab cell were 14–24px tall — under any tap target. On a
- * coarse pointer they take the control ladder's `sm` rung (26 → 32 on touch, kol-base-tokens
+ * coarse pointer they take the control ladder's `sm` step (26 → 32 on touch, kol-base-tokens
  * `--kol-ctl-sm`), the same floor every control already stands on. Desktop is untouched. */
 @media (pointer: coarse) {
   .docs-frontmatter-toggle,

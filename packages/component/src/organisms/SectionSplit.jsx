@@ -46,10 +46,10 @@ import { minHeightClass } from './sectionHeights.js'
  * @param {ReactNode} actions      button row
  * @param {ReactNode} media        image / video / interactive node for the visual column
  * @param {string}    [ratio='4/5'] aspect ratio of the media frame. THE FRAME IS BOUNDED BY THE
- *   RUNG (SectionSplitMediaBounded, 2026-08-27): its height is the section's `height` rung minus
- *   the vertical padding, its width follows the ratio (capped at the column) — the RUNG is the
+ *   STEP (SectionSplitMediaBounded, 2026-08-27): its height is the section's `height` step minus
+ *   the vertical padding, its width follows the ratio (capped at the column) — the STEP is the
  *   dimension that holds and the WIDTH the one that yields, so a frame can stand narrower than its
- *   column; take a taller rung for bigger media. Below 901px, stacked, it is the other way round:
+ *   column; take a taller step for bigger media. Below 901px, stacked, it is the other way round:
  *   the frame is as wide as the column and its height follows the ratio. Before, the frame
  *   was as wide as its column and set the section's height itself, so `40` · `60` · `80`
  *   rendered identically — a ladder that only floors is decorative for a card with media.
@@ -62,7 +62,7 @@ import { minHeightClass } from './sectionHeights.js'
  * @param {boolean}   [fill=false]  THE HALF-FILLING FORM (section-split-fill-variant,
  *   kol-client-olina 2026-09-03). The bounded frame is the right rule for a card with media
  *   and the wrong one for a half: `fill` releases it — the media column loses the ratio, the
- *   rung-minus-padding height, the radius and the section padding, and covers its half edge to
+ *   step-minus-padding height, the radius and the section padding, and covers its half edge to
  *   edge, with the text centred in the other. `align` still picks the side; below 901px the
  *   media stacks on top at `min-h-[50vh]`. This is the layout `SectionHero variant="split"`
  *   draws, without the hero's overlay / glass panel / carousel machinery or its name — the
@@ -140,7 +140,7 @@ export default function SectionSplit({
 
   /* THE FILL FORM — two halves, no frame. Deliberately its own return rather
    * than conditionals threaded through the bounded one: every bounded rule
-   * (the container cap, the section padding, the ratio box, the rung-minus-
+   * (the container cap, the section padding, the ratio box, the step-minus-
    * padding height) is a rule this form does not have, so sharing the JSX would
    * mean negating each of them at its own site. `.kol-section-split-visual`
    * stays on the media half because its `img { object-fit: cover }` rule is
@@ -234,7 +234,7 @@ export default function SectionSplit({
           )}
         </SectionText>
         {(media || placeholder) && (
-          /* height = the rung minus the padding; width follows the ratio and
+          /* height = the step minus the padding; width follows the ratio and
            * caps at the column — the media takes its size from the section,
            * never gives it */
           <div
@@ -249,12 +249,12 @@ export default function SectionSplit({
              * phone with browser chrome sits in the 660–720 band, which is why
              * this was reported from a device four times and never reproduced
              * against a nominal 844-tall test. `max-w-full` alone only caps. */
-            /* THE RUNG STOPS AT THE STACK (SectionSplitVisualHeightRemainder,
-             * kol-website 2026-09-01). The bounded-frame height (rung − 2×py,
+            /* THE STEP STOPS AT THE STACK (SectionSplitVisualHeightRemainder,
+             * kol-website 2026-09-01). The bounded-frame height (step − 2×py,
              * SectionSplitMediaBounded) is a two-column ruling: it holds where
              * the text sits BESIDE the media. Stacked below 901px the text sits
-             * ABOVE it, the same calc handed the frame whatever the rung's
-             * arithmetic left (rung 40 at a 700-tall phone = 117px), and
+             * ABOVE it, the same calc handed the frame whatever the step's
+             * arithmetic left (step 40 at a 700-tall phone = 117px), and
              * `overflow-hidden` clipped a 350px card to a letterbox strip —
              * silently, which is why it was reported as a ProfileCard crop.
              * Below 901 the frame is `w-full` + ratio: width decides, height
@@ -263,13 +263,13 @@ export default function SectionSplit({
              * kol-website 2026-10-02; user: *"why is this no longer its original ratio? its
              * squished?"*). `w-full` was written for the stack and applied at every width, so
              * beside the text the frame had BOTH dimensions fixed — the column's width and the
-             * rung's height — and `aspect-ratio` had nothing left to decide: a `5/4` frame
+             * step's height — and `aspect-ratio` had nothing left to decide: a `5/4` frame
              * rendered 2.22 at 1600 and cropped its image. From 901 the width is `auto` again:
-             * the rung sets the height, the ratio sets the width, the column caps it — the
+             * the step sets the height, the ratio sets the width, the column caps it — the
              * 2026-08-27 rule written on the `ratio` prop. */
             /* `ratio="auto"` IS CONTENT, NOT A FRAME (section-split-content-media-and-ruled-gutter,
              * kol-website 2026-10-06): with no ratio there is nothing for the width to follow, so
-             * the rung-minus-padding height made a fixed window over a card with its own height —
+             * the step-minus-padding height made a fixed window over a card with its own height —
              * /studio's 621px ProfileCard showed as a 104px strip at 1440. Auto media takes the
              * column's width and its own height, at every width; a ratio keeps the bounded rule. */
             className={`kol-section-split-visual relative w-full max-w-full justify-self-center rounded-[var(--kol-radius-4)] ${ratio === 'auto' ? '' : 'min-[901px]:w-auto min-[901px]:h-[calc(var(--kol-section-h,60vh)_-_2*var(--kol-section-py,4rem))]'} ${mediaClip ? 'overflow-hidden' : ''} ${mediaHover ? 'is-hoverable' : ''} ${mediaFirst ? 'order-1' : ''} ${centred ? 'max-w-[640px]' : ''}`.replace(/\s+/g, ' ').trim()}

@@ -1,0 +1,22 @@
+{
+ "wrongSet": [],
+ "retired": [],
+ "props": [],
+ "icons": [],
+ "colours": [
+  "image at 28,156: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "library at 28,180: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "globe at 28,204: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "swap at 28,228: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "refresh at 28,252: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "rack-h at 28,276: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "book-open at 28,315: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "home-01 at 28,339: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1"
+ ],
+ "handOpacity": [
+  "Button opacity 0.4",
+  "Button opacity 0.4"
+ ],
+ "boxes": [],
+ "missing": []
+}

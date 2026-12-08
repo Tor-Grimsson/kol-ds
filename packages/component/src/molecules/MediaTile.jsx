@@ -1,5 +1,6 @@
 /* taxonomy-ok: molecule — lays out a caller's preview node and a name; its one DS part is the touch `···`. */
 import RowMenuButton from './RowMenuButton.jsx'
+import '../utilities/keyTravel.js'
 
 /**
  * MediaTile — One file in the grid view. one file in the grid view, Finder's icon view (user 2026-09-23: *"skip the container

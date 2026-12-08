@@ -14,7 +14,7 @@ const PRESETS = Array.from({ length: 40 }, (_, i) => `Preset ${String(i + 1).pad
 export default function MenuDropdownNestPreview({ variant = 'accordion' }) {
   const flyout = variant === 'flyout'
   return (
-    <MenuItem key={variant} label="Insert" defaultOpen>
+    <MenuItem key={variant} label="Insert">
       <div className="min-w-[200px] py-1">
         <MenuDropdownItem onClick={() => {}}>Text block</MenuDropdownItem>
         <MenuDropdownNest flyout={flyout} iconLeft={<IconLoader name="image" size={14} />} label="Media">

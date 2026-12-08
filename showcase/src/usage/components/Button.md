@@ -2,8 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 750 across 281 files in 9 apps
-- **Weighted inbound:** 944★ across 281 edges — 9×5★ · 83×4★ · 189×3★
+- **Real-world usages found:** 796 across 305 files in 9 apps
+- **Weighted inbound:** 1024★ across 305 edges — 12×5★ · 85×4★ · 208×3★
 - **Used in:** kol-atlas, kol-branding, kol-chess, kol-foundry, kol-fxr, kol-hq, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
@@ -12,19 +12,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 5 | 7 | `kol-foundry/tools/kol-typelab/_ref/prototypo/stories/Button.story.js` |
-| 5 | 4 | `kol-branding/apps/studio/src/components/backgrounds/background-output.jsx` |
-| 5 | 4 | `kol-branding/apps/studio/src/components/export/token-output.jsx` |
-| 5 | 4 | `kol-branding/apps/studio/src/components/guidelines/guideline-export-panel.jsx` |
-| 5 | 3 | `kol-branding/apps/studio/src/components/canvas/svg-preview-canvas.jsx` |
-| 5 | 3 | `kol-branding/apps/studio/src/components/typography/specimen-preview.jsx` |
-| 5 | 3 | `kol-foundry/tools/kol-typelab/_ref/prototypo/app/scripts/components/account/account-subscription.components.jsx` |
-| 5 | 3 | `kol-foundry/tools/kol-typelab/_ref/prototypo/app/scripts/components/oauth-buttons.components.jsx` |
+| 5 | 7 | `kol-foundry/tg-media/repos/typelab-ref/prototypo/stories/Button.story.js` |
+| 5 | 7 | `kol-foundry/tg-tools/kol-typelab/_ref/prototypo/stories/Button.story.js` |
+| 5 | 4 | `kol-branding/apps/brand/src/studiolab/components/backgrounds/background-output.jsx` |
+| 5 | 4 | `kol-branding/apps/brand/src/studiolab/components/export/token-output.jsx` |
+| 5 | 4 | `kol-branding/apps/brand/src/studiolab/components/guidelines/guideline-export-panel.jsx` |
+| 5 | 3 | `kol-branding/apps/brand/src/studiolab/components/canvas/svg-preview-canvas.jsx` |
+| 5 | 3 | `kol-branding/apps/brand/src/studiolab/components/typography/specimen-preview.jsx` |
+| 5 | 3 | `kol-foundry/tg-media/repos/typelab-ref/prototypo/app/scripts/components/account/account-subscription.components.jsx` |
+| 5 | 3 | `kol-foundry/tg-media/repos/typelab-ref/prototypo/app/scripts/components/oauth-buttons.components.jsx` |
+| 5 | 3 | `kol-foundry/tg-tools/kol-typelab/_ref/prototypo/app/scripts/components/account/account-subscription.components.jsx` |
+| 5 | 3 | `kol-foundry/tg-tools/kol-typelab/_ref/prototypo/app/scripts/components/oauth-buttons.components.jsx` |
 | 5 | 3 | `kol-website/apps/web/src/components/prints/PrintBuyButton.jsx` |
-| 4 | 20 | `kol-fxr/src/editor/randomiser/RailRandomiser.jsx` |
-| 4 | 18 | `kol-fxr/src/editor/labs/Kinetic.jsx` |
-| 4 | 16 | `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx` |
-| … | | _269 more_ |
+| … | | _293 more_ |
 
 ## Import
 
@@ -41,7 +41,7 @@ From `kol-atlas/apps/website/src/site/components/Compare.jsx`:
         <div className="ln-t grid items-center px-6 py-4" style={cols}><span />
 ```
 
-From `kol-branding/apps/brand-lab/src/App.jsx`:
+From `kol-branding/apps/brand/src/lab/App.jsx`:
 
 ```jsx
 <Button size="sm" tone="ghost" onClick={() => setDraft(kolkrabbi)}>Reset</Button>

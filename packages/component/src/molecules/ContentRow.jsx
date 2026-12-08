@@ -21,17 +21,17 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
  * @param {ReactNode|false} media  thumb content (omit → placeholder; `false` → no thumb at all — the
  *                             content HAS no cover, as against one that failed to load)
  * @param {number|'fill'} thumb  thumb edge px — overrides the ruled default; 0 hides; `'fill'` = a square
- *                             the height of the row's content, whatever the rung (WorkListingRowsAndFilters)
+ *                             the height of the row's content, whatever the step (WorkListingRowsAndFilters)
  * @param {string}    ratio     thumb aspect-ratio — overrides the ruled default.
- *                             Under `thumb="fill"` the rung is the thumb's HEIGHT,
+ *                             Under `thumb="fill"` the step is the thumb's HEIGHT,
  *                             so a non-square ratio widens the thumb rather than
- *                             growing the row past its rung (ruled 2026-08-30)
+ *                             growing the row past its step (ruled 2026-08-30)
  * @param {number}    paddingY  vertical padding px — overrides the ruled default
- * @param {number}    minHeight the row's rung in px — overrides the variant's
+ * @param {number}    minHeight the row's step in px — overrides the variant's
  * @param {'width'|'height'} ratioAxis  under `thumb="fill"`, WHICH AXIS PAYS for a
  *                             non-square `ratio`. `width` (default) holds the height
- *                             at the rung and narrows the thumb; `height` holds the
- *                             width and lets the thumb grow taller than the rung
+ *                             at the step and narrows the thumb; `height` holds the
+ *                             width and lets the thumb grow taller than the step
  * @param {{label: ReactNode, value: ReactNode}[]} specs  label/value pairs on the
  *                             row's trailing edge, independent of variant.
  *                             Horizontal variants only — `typeface` is a column
@@ -57,19 +57,19 @@ const BOX = {
    * and actions live inside that one padded box. */
   file:  { thumb: 72, ratio: '1 / 1', pad: '0px', gap: '0px', align: 'items-stretch', bg: 'var(--kol-fg-02)', clip: true, plate: S3 },
   /* SLIDE (slide-variant-and-shelf-preset, 2026-09-03): file's row with the thumb FILLING the
-   * rung's height and taking its width from 16:9 — 48 tall, 85 wide, the whole frame — not
+   * step's height and taking its width from 16:9 — 48 tall, 85 wide, the whole frame — not
    * the 48 square, which cropped a deck to a sliver (read off olina's /slide-deck). `minH` 64
    * = the 48 thumb plus the row's 8px pads; a fill thumb reads its height off the row's
-   * rung, and without one it fell to the 96 fallback (80 × 142, measured on the showcase). */
+   * step, and without one it fell to the 96 fallback (80 × 142, measured on the showcase). */
   slide: { thumb: 'fill', ratio: '16 / 9', pad: `${S2} 0`, gap: S3, align: 'items-center', divider: true, minH: 64 },
   /* catalog/print rows render AT 36px — the shipped GridCard list row is a
    * fixed 36 and the Y padding was what pushed it past that. X padding stays;
    * `minH` is now the whole height budget and the row centres inside it. */
   /* catalog carries a thumb (2026-10-09 — user: "catalog should change its default"): the full
-   * 36 rung, square, and ONLY when `media` is passed — every catalog row that never had one keeps
+   * 36 step, square, and ONLY when `media` is passed — every catalog row that never had one keeps
    * none, rather than growing a MISSING plate (`mediaOnly`). */
   catalog:  { thumb: 36,  mediaOnly: true, ratio: '1 / 1',  pad: `0 ${S3}`,     gap: S3, frame: 'var(--kol-fg-04)', bg: 'var(--kol-surface-tertiary)', minH: 36, align: 'items-center', hover: 'var(--kol-oq-04)' },
-  /* ListingCard's row thumb is `bg-fg-12` bare — a tint, no border. */
+  /* ListingCard's row thumb is `bg-ui-field-strong` bare — a tint, no border. */
   /* article had NO hover of any kind — the only row in the family you could
    * point at and get nothing back. It has no surface of its own, so it takes
    * the lightest step there is. Its thumb zooms: on an article row the image
@@ -82,7 +82,7 @@ const BOX = {
    * the content height (136 in a 168 row) with no hairline, the frame steps
    * transparent → fg-08 on hover ("0 → 16 is a big jump"). No md step: the rows
    * were approved at their base values. */
-  /* `heightSm` — a FIXED rung below the md container, the floor above it
+  /* `heightSm` — a FIXED step below the md container, the floor above it
    * (ContentRowShowcaseImageDrivenHeight, kol-website 2026-09-01, user ruling:
    * the row's height is a function of the image, content fits inside it). On a
    * 390 phone the narrow text column wrapped five tags to four rows and grew
@@ -119,7 +119,7 @@ const BOX = {
    * fill with an fg-08 outline, against showcase's filled surface with no
    * outline. Side by side they read as two systems.
    *
-   * It is DERIVED from `showcase` now, so fill, frame, hover, pad and rung
+   * It is DERIVED from `showcase` now, so fill, frame, hover, pad and step
    * cannot drift again — there is one set of values. Only the arrangement
    * differs: no thumb, and `column` stacks the band under the text instead of
    * laying a thumb beside it. That arrangement is the only reason this key
@@ -234,25 +234,25 @@ export default function ContentRow({
     '--kol-row-pad-md': box.padMd,
     '--kol-row-gap': box.gap,
     '--kol-row-gap-md': box.gapMd,
-    /* THE RUNG IS A PROP (RowRungAndFillThumb, kol-website 2026-08-30). It was
+    /* THE STEP IS A PROP (RowStepAndFillThumb, kol-website 2026-08-30). It was
      * the variant's literal published as an inline custom property, and an
      * inline property cannot be reached from a stylesheet — so a page wanting a
      * taller row carried `--kol-row-min-h: 224px !important`. */
     '--kol-row-min-h': minHeight != null ? `${minHeight}px` : box.minH != null ? `${box.minH}px` : undefined,
     '--kol-row-min-h-md': box.minHMd != null ? `${box.minHMd}px` : undefined,
-    /* A FIXED rung, not a floor — `roster` only. `minHeight` still overrides it,
+    /* A FIXED step, not a floor — `roster` only. `minHeight` still overrides it,
      * so a consumer that wants a taller pick row gets one; what it cannot get is
      * a row whose height drifts with its own copy. */
     '--kol-row-h': box.height != null ? `${minHeight ?? box.height}px` : undefined,
-    /* the stacked case's fixed rung — `heightSm` variants only; `minHeight`
+    /* the stacked case's fixed step — `heightSm` variants only; `minHeight`
      * still overrides, same contract as `height` above */
     '--kol-row-h-sm': box.heightSm != null ? `${minHeight ?? box.heightSm}px` : undefined,
-    /* `fill` = the rung minus the vertical padding — a definite number, not a
+    /* `fill` = the step minus the vertical padding — a definite number, not a
      * stretch (a min-height row has no definite cross size, so a stretched
      * aspect-ratio square resolved to the image's intrinsic width).
      *
-     * THE EFFECTIVE RUNG, not the variant's. This read `box.minH` — the literal
-     * — so raising the rung grew the ROW and left the thumb at its old height,
+     * THE EFFECTIVE STEP, not the variant's. This read `box.minH` — the literal
+     * — so raising the step grew the ROW and left the thumb at its old height,
      * floating. It is now `--kol-row-min-h`, whatever set it, resolved in CSS.
      * That was the second `!important` kol-website was carrying. */
     '--kol-row-pad-y': padY,

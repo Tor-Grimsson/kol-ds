@@ -1,0 +1,54 @@
+/* THE TYPE RAMP (plan-2026-12-06-folio-home W3.0). The library's `kol-typography` collection, `ramp/size/<STEP>` and
+ * `ramp/line-height/<STEP>`, in px, read from Figma 2026-12-06: 48 steps, D1 to D6, H1 to H6, T, U and L each 1 to 12.
+ * The same in every font mode, so no mode sets them. A step is a size and a line height, nothing else (docs
+ * 01-foundations/15-type-ramp.md). Styles point here; nothing writes a raw size where a step fits. */
+:root {
+  --kol-ramp-d1: 128px; --kol-ramp-d1-lh: 116px;
+  --kol-ramp-d2: 112px; --kol-ramp-d2-lh: 104px;
+  --kol-ramp-d3: 96px; --kol-ramp-d3-lh: 90px;
+  --kol-ramp-d4: 80px; --kol-ramp-d4-lh: 76px;
+  --kol-ramp-d5: 72px; --kol-ramp-d5-lh: 70px;
+  --kol-ramp-d6: 64px; --kol-ramp-d6-lh: 64px;
+  --kol-ramp-h1: 56px; --kol-ramp-h1-lh: 56px;
+  --kol-ramp-h2: 48px; --kol-ramp-h2-lh: 50px;
+  --kol-ramp-h3: 40px; --kol-ramp-h3-lh: 44px;
+  --kol-ramp-h4: 36px; --kol-ramp-h4-lh: 40px;
+  --kol-ramp-h5: 32px; --kol-ramp-h5-lh: 36px;
+  --kol-ramp-h6: 28px; --kol-ramp-h6-lh: 32px;
+  --kol-ramp-t1: 24px; --kol-ramp-t1-lh: 34px;
+  --kol-ramp-t2: 20px; --kol-ramp-t2-lh: 30px;
+  --kol-ramp-t3: 18px; --kol-ramp-t3-lh: 27px;
+  --kol-ramp-t4: 16px; --kol-ramp-t4-lh: 24px;
+  --kol-ramp-t5: 14px; --kol-ramp-t5-lh: 20px;
+  --kol-ramp-t6: 12px; --kol-ramp-t6-lh: 18px;
+  --kol-ramp-t7: 11px; --kol-ramp-t7-lh: 16px;
+  --kol-ramp-t8: 10px; --kol-ramp-t8-lh: 15px;
+  --kol-ramp-t9: 9px; --kol-ramp-t9-lh: 14px;
+  --kol-ramp-t10: 8px; --kol-ramp-t10-lh: 12px;
+  --kol-ramp-t11: 7px; --kol-ramp-t11-lh: 11px;
+  --kol-ramp-t12: 6px; --kol-ramp-t12-lh: 9px;
+  --kol-ramp-u1: 24px; --kol-ramp-u1-lh: 24px;
+  --kol-ramp-u2: 20px; --kol-ramp-u2-lh: 20px;
+  --kol-ramp-u3: 18px; --kol-ramp-u3-lh: 18px;
+  --kol-ramp-u4: 16px; --kol-ramp-u4-lh: 16px;
+  --kol-ramp-u5: 14px; --kol-ramp-u5-lh: 14px;
+  --kol-ramp-u6: 12px; --kol-ramp-u6-lh: 12px;
+  --kol-ramp-u7: 11px; --kol-ramp-u7-lh: 11px;
+  --kol-ramp-u8: 10px; --kol-ramp-u8-lh: 10px;
+  --kol-ramp-u9: 9px; --kol-ramp-u9-lh: 9px;
+  --kol-ramp-u10: 8px; --kol-ramp-u10-lh: 8px;
+  --kol-ramp-u11: 7px; --kol-ramp-u11-lh: 7px;
+  --kol-ramp-u12: 6px; --kol-ramp-u12-lh: 6px;
+  --kol-ramp-l1: 24px; --kol-ramp-l1-lh: 32px;
+  --kol-ramp-l2: 20px; --kol-ramp-l2-lh: 26px;
+  --kol-ramp-l3: 18px; --kol-ramp-l3-lh: 24px;
+  --kol-ramp-l4: 16px; --kol-ramp-l4-lh: 21px;
+  --kol-ramp-l5: 14px; --kol-ramp-l5-lh: 18px;
+  --kol-ramp-l6: 12px; --kol-ramp-l6-lh: 16px;
+  --kol-ramp-l7: 11px; --kol-ramp-l7-lh: 14px;
+  --kol-ramp-l8: 10px; --kol-ramp-l8-lh: 13px;
+  --kol-ramp-l9: 9px; --kol-ramp-l9-lh: 12px;
+  --kol-ramp-l10: 8px; --kol-ramp-l10-lh: 10px;
+  --kol-ramp-l11: 7px; --kol-ramp-l11-lh: 9px;
+  --kol-ramp-l12: 6px; --kol-ramp-l12-lh: 8px;
+}

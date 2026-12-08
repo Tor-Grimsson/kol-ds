@@ -68,7 +68,7 @@ export const SPRING = {
  *                 held 7.5 % clear of each end — on a 900px rail, y 67 to 833.
  *                 Unclamped it tracked the pointer to within the CSS `clamp()`'s
  *                 36px of the top, which put it beside the logomark and the
- *                 first rung. The band is a fraction, not px, so it scales with
+ *                 first step. The band is a fraction, not px, so it scales with
  *                 the viewport instead of pinning a gap that reads differently
  *                 on a laptop and a 27".
  *   travel        the chase. 1.1s, down from 2.8 with the grid: the throw now

@@ -20,7 +20,7 @@
  *       and a drop-ready alias FAILS the gate until it is removed. Reinforced,
  *       not remembered.
  *   R4  an alias may NOT gain behaviour (2026-08-27 — three tickets shipped
- *       frame / zoom / a hero rung on the retiring ListingCard and nothing
+ *       frame / zoom / a hero step on the retiring ListingCard and nothing
  *       connected "on the ledger" to "being worked on"): a CHANGELOG entry
  *       dated after the alias's `since` that names the alias and is not its
  *       drop fails the gate — features go on the replacement. Enforced for

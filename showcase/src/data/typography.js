@@ -220,7 +220,7 @@ export const TYPOGRAPHY_SECTIONS = [
       "follows HTML's H1 = biggest convention. Class prefix is family-first " +
       "(.kol-sans-) to mirror mono naming and read naturally — \"the sans " +
       "system, display role, stop 01\". H1 and H2 use Narrow (condensed for " +
-      "impact — the boundary moved down one rung 2026-08-12); H3–H5 use Compact " +
+      "impact — the boundary moved down one step 2026-08-12); H3–H5 use Compact " +
       "(slightly wider, mid-tier); body uses base. Atomic body " +
       "weight is 400 (regular) for chrome; prose body is 300 (light) for " +
       "editorial reading copy — different defaults per context.",

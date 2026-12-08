@@ -35,9 +35,9 @@ export default function CalendarTimeline({ year, rows = [], today, label = 'Phas
   return (
     <div className={`overflow-hidden rounded-[var(--kol-app-menu-r)] bg-surface-primary pb-3 ${className}`.trim()}>
       <div className="flex h-11 items-center">
-        <span className="kol-app-ruler w-[172px] shrink-0 pl-5 uppercase text-fg-64">{label}</span>
+        <span className="kol-app-ruler w-[172px] shrink-0 pl-5 uppercase text-body">{label}</span>
         <div className="grid flex-1 grid-cols-12">
-          {months.map((m) => <span key={m} className="kol-app-label pl-[11px] text-fg-64">{m}</span>)}
+          {months.map((m) => <span key={m} className="kol-app-label pl-[11px] text-body">{m}</span>)}
         </div>
       </div>
       <div className="relative flex flex-col">
@@ -46,9 +46,9 @@ export default function CalendarTimeline({ year, rows = [], today, label = 'Phas
           const b = at(toDate(r.end ?? r.start), true)
           return (
             <div key={i} className="flex h-[26px] items-center">
-              <span className={`w-[172px] shrink-0 truncate pl-5 ${r.emphasis ? 'kol-app-hint text-fg-emphasis' : 'kol-app-label text-fg-64'}`}>{r.label}</span>
+              <span className={`w-[172px] shrink-0 truncate pl-5 ${r.emphasis ? 'kol-app-hint text-fg-emphasis' : 'kol-app-label text-body'}`}>{r.label}</span>
               <div className="relative h-full flex-1">
-                <span className={`absolute top-1/2 -translate-y-1/2 ${r.emphasis ? 'h-[7px] rounded-[var(--kol-radius-4)] bg-fg-64' : 'h-[18px] rounded-[6px] bg-fg-16'}`}
+                <span className={`absolute top-1/2 -translate-y-1/2 ${r.emphasis ? 'h-[7px] rounded-[var(--kol-radius-4)] bg-fg-64' : 'h-[18px] rounded-[6px] bg-ui-field-strong'}`}
                   style={{ left: `calc(${pct(a)} + 4px)`, width: `calc(${pct(b - a)} - 8px)` }} />
               </div>
             </div>

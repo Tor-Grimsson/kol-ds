@@ -34,7 +34,7 @@ import NavRailSite from './NavRailSite.jsx'
  * THE GRAB OPENS IT (user: "when you grab it should not move the icons one
  * pixel, only reveal the title, and a chevron to see sub categories" · "when it
  * opens it should push the main content inside"). Closed, every row is the rail
- * minus its gutter — the 32px rung alone shows and the label and chevron exist
+ * minus its gutter — the 32px step alone shows and the label and chevron exist
  * but are clipped by the row's own width. Open, the clip reveals them. Nothing
  * in the icon column moves between the two states, and the content column
  * follows because AppShell offsets by the same live variable.
@@ -54,13 +54,13 @@ import NavRailSite from './NavRailSite.jsx'
  * you won't be aware of until you actually open labs, which should not happen
  * automatically"). An item with `sub` is a SECTION: the same L1 row, plus a caret.
  * Its rows are L2 — a 12px glyph in a 20px box, indented so its glyph column sits
- * to the RIGHT of L1's (glyph x 14 → 30), resting a rung quieter at `oq-64` and
+ * to the RIGHT of L1's (glyph x 14 → 30), resting a step quieter at `oq-64` and
  * going `oq-96` when it is the route. fxr's labs chrome is ~44 rows across four
  * method sections; on one level they flatten into an icon column built for five
  * destinations and the section names have nowhere to render at all.
  *
- * L2 is NOT a `Button`: the icon-button ladder is 22/26/32/40 (2026-09-03) and this
- * rung is 20 — there is nothing below sm, and adding one is a change to that
+ * L2 is NOT a `Button`: the icon-button ladder is 22/24/32/40 (2026-09-03) and this
+ * step is 20 — there is nothing below sm, and adding one is a change to that
  * ladder's law, which is the user's call and not this ticket's. The row is
  * written directly and keys `aria-current`, so kol-theme's
  * `.kol-shell-rail .kol-btn-nav` active rules still reach it. A sub row with no
@@ -109,7 +109,7 @@ const RAIL_W = '--kol-shell-rail-width'
 const CLOSED = 48
 
 /* the OPEN width is the rail's own ladder (`--kol-shell-rail-open` in kol-theme: 264, 320
- * from 1536), read at drag time so the rail lands on whichever rung the window is on */
+ * from 1536), read at drag time so the rail lands on whichever step the window is on */
 const openWidth = () => {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--kol-shell-rail-open').trim()
   const px = parseFloat(v)
@@ -135,7 +135,7 @@ const openWidth = () => {
  * max-width `hidden` container query on the rows, measured on the rail's content box = LABELS − its px-2 gutter), never
  * a label clipped in a narrow strip. `onSnap` reports from the same threshold: crossings during a drag report live,
  * a snap reports its target once at the start of the tween (as before) — the sub rows render only while it is true,
- * because closed they would still take their height and push the rungs below them.
+ * because closed they would still take their height and push the steps below them.
  *
  * ONE AXIS: the gesture reads `pos` and `size` only. A side rail reads x and width; a top rail (variant="top" — built
  * 2026-10-31 as `TopRail`, without a drag) would swap them for y and height — nothing else in here assumes a side. */
@@ -207,7 +207,7 @@ function useRailDrag(railRef, grabRef, onSnap, snapRef, enabled = true) {
   }, [railRef, grabRef, onSnap, snapRef])
 }
 
-/* one row: the rung exactly where the closed rail had it, then the label and
+/* one row: the step exactly where the closed rail had it, then the label and
  * (with `sub`) the chevron — the row clips to the rail's width */
 /* the L2 glyph goes through the same injection seam Button gives L1 */
 
@@ -247,7 +247,7 @@ function RailItem({ icon, path, to, label, sub, currentPath, onNavigate, iconCom
     <>
       {/* an expanded row is the SAME row as its parent — same glyph, same type, same ink — shifted so its icon starts on
         * the parent's LABEL column (user 2026-10-23: *"same image size same text size but aligned to where the word LABS
-        * starts"*): the label sits 44px in (the 32px rung + the 12px gap) and the glyph 6px inside its rung, so one step is 38px — the child's glyph starts on the parent's label column */}
+        * starts"*): the label sits 44px in (the 32px step + the 12px gap) and the glyph 6px inside its step, so one step is 38px — the child's glyph starts on the parent's label column */}
       <div className="flex items-center gap-3 w-full overflow-hidden shrink-0" style={depth ? { paddingLeft: depth * 38 } : undefined}>
         {/* the DS tooltip, not the browser's (the native-title sweep, 2026-09-26) — to the RIGHT,
           * out over the page, since the collapsed rail's glyph is all there is to read */}
@@ -257,13 +257,13 @@ function RailItem({ icon, path, to, label, sub, currentPath, onNavigate, iconCom
           iconSize={RAIL_ROW.glyph}
           iconComponent={iconComponent}
           variant="nav"
-          /* an expanded row sits on the sm rung (26), the glyph and the type unchanged */
+          /* an expanded row sits on the sm step (24), the glyph and the type unchanged */
           size={depth ? 'sm' : 'md'}
           className="shrink-0"
           /* nav ACTIVE keys off aria-current="page" (kol-components-atoms.css) —
            * a brighter glyph, never the pressed fill */
           aria-current={active ? 'page' : undefined}
-          /* oq-96 on every rung: the nav variant's oq-64 rest is site-nav quiet
+          /* oq-96 on every step: the nav variant's oq-64 rest is site-nav quiet
            * and too dim on an icon rail (user: "make the color .96 on every icon
            * in the rail") */
           style={{ color: 'var(--kol-oq-96)' }}
@@ -284,7 +284,7 @@ function RailItem({ icon, path, to, label, sub, currentPath, onNavigate, iconCom
             iconSize={16}
             iconComponent={iconComponent}
             variant="nav"
-            /* md, the row's rung — at sm it stood 26 beside the 32 glyph button (render gate R1,
+            /* md, the row's step — at sm it stood 26 beside the 32 glyph button (render gate R1,
              * one row one size, found on apps/editor's labs rail 2026-09-29) */
             size="md"
             className="shrink-0"
@@ -300,7 +300,7 @@ function RailItem({ icon, path, to, label, sub, currentPath, onNavigate, iconCom
         * oq-64, 18px-gutter L2 row is retired: *"why are the sub items so small? low opacity?"*). An expanded row may expand
         * again; it recurses. THE EXPANDED ROWS ARE A GROUP (user 2026-10-24: *"should the expanded list not be a little
         * tighter? … I dont see that its a contained group"*): their own container, `.kol-rail-group`, the rows at the sm
-        * rung (26) with the same 20 glyph and type, on a 4px gap — against the top level's 32 rows on 8 */}
+        * step (24) with the same 20 glyph and type, on a 4px gap — against the top level's 32 rows on 8 */}
       {railOpen && open && !onEnter && (
         <div className="kol-rail-group flex w-full flex-col items-start gap-1">
           {sub.map((s) => (
@@ -339,12 +339,12 @@ export default function NavRail({ variant, preset, ...props }) {
 /* THE TOP RAIL (`variant="top"`, 2026-10-31 — user: *"it would have to be a TopNavRail? and completely rebuilt with Rail
  * Component? so we wouldnt ever import this, but make something in its stead"*). Replaces Atlas's /lab header ("Lab bar"
  * in Figma): the rail's own parts laid out on a row, 48 tall — the mark and the app name (the side rail's logomark row),
- * the items as rail rows (a nav Button rung + the rail label), then `actions` on the right (views / menus — a `Menu` with
+ * the items as rail rows (a nav Button step + the rail label), then `actions` on the right (views / menus — a `Menu` with
  * a `MenuTrigger`). Same type and inks as the side rail; no grab, no drag. A row's `sub` is not drawn here. */
 function TopRail({ items = [], logomark, currentPath = '', onNavigate, iconComponent, actions, hidden = false, className = '' }) {
   if (hidden) return null
   return (
-    <header className={`kol-shell-rail kol-shell-rail--top bg-surface-primary sticky top-0 flex h-12 w-full items-center gap-6 px-4 border-b border-fg-08 ${className}`.trim()}>
+    <header className={`kol-shell-rail kol-shell-rail--top bg-surface-primary sticky top-0 flex h-12 w-full items-center gap-6 px-4 border-b border-ui-line ${className}`.trim()}>
       {logomark && (
         <div onClick={() => onNavigate?.('/')} className="text-oq-96 cursor-pointer flex items-center gap-3 shrink-0">
           {logomark.svgUrl && <VectorLoader src={logomark.svgUrl} size={20} />}
@@ -428,7 +428,7 @@ function AppRail({
         * trigger travelling to mid-screen, never the navigation's side. The
         * trigger is now pinned top-right in both states, so a left panel has
         * nothing to collide with and the drawer opens where the rail lives. */
-      className="@container/rail kol-shell-rail bg-surface-primary fixed inset-y-0 left-0 flex flex-col items-start pt-4 pb-4 px-2 gap-2 border-r border-fg-08"
+      className="@container/rail kol-shell-rail bg-surface-primary fixed inset-y-0 left-0 flex flex-col items-start pt-4 pb-4 px-2 gap-2 border-r border-ui-line"
       /* A drawer takes its own width, NOT the live rail token — that token is
         * zeroed in drawer mode so the content gets the whole viewport back. */
       style={{ width: drawer ? 'var(--kol-shell-drawer-width, 240px)' : `var(${RAIL_W})` }}
@@ -494,7 +494,7 @@ function AppRail({
         />
       )}
       {/* the rule runs the full rail width, out past the px-2 */}
-      {bottomItems.length > 0 && <div className="self-stretch -mx-2 border-t border-fg-08" />}
+      {bottomItems.length > 0 && <div className="self-stretch -mx-2 border-t border-ui-line" />}
       {bottomItems.map(row)}
     </div>
   )

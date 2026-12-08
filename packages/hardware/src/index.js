@@ -11,7 +11,7 @@
 //                rack they mount in: RackCase · RackRow · RackSlot
 //
 // App-scale inputs are kol-component's (Dropdown · Input · Stepper at size="xs"); the panel copies
-// retired in kol-controls 0.3.0 (ControlsXsRung).
+// retired in kol-controls 0.3.0 (ControlsXsStep).
 
 // value
 export { default as Knob } from './value/Knob.jsx'

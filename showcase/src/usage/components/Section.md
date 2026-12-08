@@ -61,7 +61,7 @@ From `kol-website/apps/record/src/components/LibraryTOC.jsx`:
           <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter books and chapters" className="kol-mono-14 border-fg-16 rounded border bg-transparent px-3 py-2" />
 ```
 
-From `kol-branding/apps/studio/src/components/export/token-settings.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/export/token-settings.jsx`:
 
 ```jsx
 <Section id="export-settings-include" title="Include">

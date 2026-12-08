@@ -12,7 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-branding/apps/stationery/src/App.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/stationery/App.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-deck/src/DeckEditor.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/routes/Prints.jsx` |
 
@@ -24,7 +24,7 @@ import { ShortcutsOverlay } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-branding/apps/stationery/src/App.jsx`:
+From `kol-branding/apps/brand/src/stationery/App.jsx`:
 
 ```jsx
 <ShortcutsOverlay shortcuts={SHORTCUTS} onClose={() => setSheet(false)} />

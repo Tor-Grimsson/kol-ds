@@ -134,7 +134,7 @@ const pageOf = (abs) => ({
 /* ── vault categories: numbered folders are chapters, .md files are pages.
  *    A chapter's own subfolders (06-research/workflows/) are read RECURSIVELY
  *    into the chapter — the taxonomy has three levels, so a nested folder is
- *    an authoring convenience, not a fourth rung. ─────────────────────── */
+ *    an authoring convenience, not a fourth step. ─────────────────────── */
 function readVault(cat) {
   const root = join(REPO, cat.root)
   const chapters = []

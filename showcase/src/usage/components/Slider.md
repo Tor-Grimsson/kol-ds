@@ -2,8 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 63 across 45 files in 6 apps
-- **Weighted inbound:** 140★ across 45 edges — 1×5★ · 3×4★ · 41×3★
+- **Real-world usages found:** 68 across 48 files in 6 apps
+- **Weighted inbound:** 150★ across 48 edges — 1×5★ · 4×4★ · 43×3★
 - **Used in:** kol-branding, kol-foundry, kol-fxr, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
@@ -16,6 +16,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 4 | 4 | `kol-fxr/src/editor/shell/properties/Typography.jsx` |
 | 4 | 4 | `kol-mirror/src/components/hall-of-mirrors/MasterModule.jsx` |
 | 4 | 3 | `kol-fxr/src/editor/shell/properties/Parameters.jsx` |
+| 4 | 3 | `kol-website/apps/web/src/components/sections/foundry/FoundryNextKolbox.jsx` |
 | 3 | 2 | `kol-fxr/src/editor/compose/inspectors/KineticPanel.jsx` |
 | 3 | 2 | `kol-fxr/src/editor/generate/ModalSettings.jsx` |
 | 3 | 2 | `kol-fxr/src/editor/labs/Kinetic.jsx` |
@@ -23,8 +24,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 2 | `kol-fxr/src/editor/labs/Parts.jsx` |
 | 3 | 2 | `kol-mirror/src/components/hall-of-mirrors/ExpressionReference.jsx` |
 | 3 | 2 | `kol-mirror/src/components/hall-of-mirrors/SymphonyMixer.jsx` |
-| 3 | 2 | `kol-mirror/src/components/hall-of-mirrors/TrailUnit.jsx` |
-| … | | _33 more_ |
+| … | | _36 more_ |
 
 ## Import
 
@@ -34,7 +34,7 @@ import { Slider } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-branding/apps/studio/src/components/colors/channel-slider.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/colors/channel-slider.jsx`:
 
 ```jsx
 <Slider
@@ -49,7 +49,7 @@ From `kol-branding/apps/studio/src/components/colors/channel-slider.jsx`:
       />
 ```
 
-From `kol-foundry/tools/kol-typelab/_ref/prototypo/app/scripts/components/onboarding/onboarding-slider.components.jsx`:
+From `kol-foundry/tg-media/repos/typelab-ref/prototypo/app/scripts/components/onboarding/onboarding-slider.components.jsx`:
 
 ```jsx
 <Slider

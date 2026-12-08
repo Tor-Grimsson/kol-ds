@@ -15,7 +15,7 @@ import RailRow from '../shell/RailRow.jsx'
  * — the eyebrow-box law in kol-components-workshop.css says an eyebrow wears
  * ONE box class and sets no y-spacing inline, and the 2026-08-01 ruling says L1
  * draws no chevron (it still collapses; the glyph is simply not there). The
- * rungs come from RailSection now, so this block cannot drift from either rail.
+ * steps come from RailSection now, so this block cannot drift from either rail.
  * `pnpm validate:rails` R3 + R4 assert both halves.
  *
  * Router-agnostic in the same way as WorkshopRail: hrefs are built from
@@ -25,7 +25,7 @@ import RailRow from '../shell/RailRow.jsx'
  * @param {Array}  [links]    documentation links: [{ id, label }]
  * @param {string} [basePath] workshop mount point — drives the quick-action hrefs
  * @param {Function} [docHref] `(id) => url`; omit for `${basePath}/docs/${id}`
- * @param {boolean} [actions=true] render the quick-actions rung
+ * @param {boolean} [actions=true] render the quick-actions step
  */
 export default function ExhibitSidebar({
   sections = [],

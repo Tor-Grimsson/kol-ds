@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/identity/kol-ds/kol-ds-favicon.svg" />
+    <!-- `viewport-fit=cover` lets the page use the full screen in standalone; the safe-area
+         insets in src/index.css keep content out from under the notch and home indicator. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- INTERNAL (2026-10-14): the admin is not for search engines — same rule as brand and metrics.
+         The header twin lives in public/_headers (X-Robots-Tag) so a crawler that skips the HTML sees it too. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Media — Kolkrabbi</title>
+    <meta name="description" content="Internal media admin: the Kolkrabbi R2 and B2 stores, uploads, folders and permanent URLs." />
+    <link rel="canonical" href="https://media.kolkrabbi.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kolkrabbi" />
+    <meta property="og:title" content="Media — Kolkrabbi" />
+    <meta property="og:description" content="Internal media admin: the Kolkrabbi R2 and B2 stores, uploads, folders and permanent URLs." />
+    <meta property="og:url" content="https://media.kolkrabbi.io/" />
+    <meta property="og:image" content="https://media.kolkrabbi.io/identity/og/media.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Media — Kolkrabbi" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Media — Kolkrabbi" />
+    <meta name="twitter:description" content="Internal media admin: the Kolkrabbi R2 and B2 stores, uploads, folders and permanent URLs." />
+    <meta name="twitter:image" content="https://media.kolkrabbi.io/identity/og/media.png" />
+
+    <!-- ADD TO HOME SCREEN. Saved to the home screen this runs without Safari's chrome, which is
+         ~180px of a 844pt phone back. `black-translucent` puts the page under the status bar for
+         the full height — that is what the safe-area padding is for.
+         Icons are kol-website's, verbatim: the KOL touch icon spec is in the SVG itself
+         (24-grid, mark on the 18×18 keyline square, rx1 at x3 y3, 180×180 out). This repo's
+         favicon.svg is already byte-identical to that repo's, so the mark was shared before this. -->
+    <link rel="apple-touch-icon" href="/identity/apps/apple-touch-icon-dark.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="R2B2" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAFA" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121215" />
+      <script>
+      // kol-framework THEME_BOOT_SCRIPT — stamps the saved theme before paint (no flash).
+      try {
+        if (localStorage.getItem('kol-theme-v') !== '3') {
+          localStorage.removeItem('kol-theme')
+          localStorage.removeItem('theme')
+          localStorage.setItem('kol-theme-v', '3')
+        }
+        var t = localStorage.getItem('kol-theme')
+        // no saved pref → dark (user 2026-10-29); the toggle's first press saves light
+        document.documentElement.dataset.theme = (t === 'light' || t === 'dark') ? t : 'dark'
+      } catch (e) { document.documentElement.dataset.theme = 'dark' }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

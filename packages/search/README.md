@@ -8,7 +8,7 @@ import { createIndex, search } from '@kolkrabbi/kol-search'
 
 const index = createIndex(items)                    // items: { id, title, kind?, space?, category?, tags?, headings?, keywords?, description?, body?, date? }
 const { results, facets, query, total } = search(index, 'atom tag:pattern/input -legacy', { scope: { space: 'components' } })
-results[0].reasons   // [{ term, field, rung, weight, hit? }] — why it ranked there
+results[0].reasons   // [{ term, field, step, weight, hit? }] — why it ranked there
 facets.category      // [{ value, count, selected }]
 query.tokens         // how the box was read, for chips
 ```

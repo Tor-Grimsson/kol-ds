@@ -87,7 +87,7 @@
    * 2026-08-15), so a reader bumping their browser text size must not re-space
    * every wall in the estate.
    *
-   * Two rungs because a wall of CARDS and a stack of ROWS want different air:
+   * Two steps because a wall of CARDS and a stack of ROWS want different air:
    * cards are objects with their own edges and need separating; rows are lines
    * in a table and 24px between them reads as a broken list. */
   --kol-gap-wall-grid: 24px;
@@ -119,7 +119,7 @@
    * kol-framework's --kol-container-max is the responsive RESOLUTION of the
    * shell (100% → 1400 → 1600 → shell), not a rival family.
    *
-   * canvas (2026-07-31, user ruling) — the rung between shell and panel: the
+   * canvas (2026-07-31, user ruling) — the step between shell and panel: the
    * BODY of a page inside the shell's main column, i.e. item fields (swatch
    * grids, the icon wall, card galleries) that panel would squeeze and the
    * frame does not bind. Authored in rem because it is a max-width, not a
@@ -133,9 +133,9 @@
   --kol-content-measure: 65ch;
 
   /* Border radius — NAMED BY ITS NUMBER (plan-2026-11-18-kolbox-system W1.2, his word: *"I want numbers for radius not
-     xc sm md etc."*). One value in every theme: a theme does not change a corner. 2 is the hairline rung (2026-08-01:
+     xc sm md etc."*). One value in every theme: a theme does not change a corner. 2 is the hairline step (2026-08-01:
      six hand-written `rounded-[2px]` call sites and no token). 4 IS STILL THE CONTAINER (user ruling 2026-08-09,
-     "change 8px radius to 4px in containers. everywhere."): the new 6, 8, 12 and 16 are rungs a tool UI may pick, not
+     "change 8px radius to 4px in containers. everywhere."): the new 6, 8, 12 and 16 are steps a tool UI may pick, not
      a re-widening of any container, and every old name below still lands on 4. */
   --kol-radius-0: 0;
   --kol-radius-2: 2px;
@@ -227,6 +227,18 @@
    * the kolbox rail's 240 and its collapsed strip 49 (foundations 09-sizes.md) */
   --kol-rail-docked-w: 240px;
   --kol-rail-docked-w-collapsed: 49px;
+  /* sizes fxr draws that KOL had not named, every theme (plan-2026-12-06-media-kolbox 5.4, read off kol-fxr 2026-12-06):
+   * a Rail's place row 28 on a 32 pitch (NavRow sm), a file list's row 48, a rail head 48 or 64 with a crumb under the
+   * title, the editor's Media window 820 by 656 (MediaPicker), the style editor's popover 320, Home's search popover 380 */
+  --kol-rail-row-h: 28px;
+  --kol-rail-row-pitch: 32px;
+  --kol-list-row-h: 48px;
+  --kol-rail-head-h: 48px;
+  --kol-rail-head-h-crumb: 64px;
+  --kol-window-media-w: 820px;
+  --kol-window-media-h: 656px;
+  --kol-popover-w-lg: 320px;
+  --kol-search-popover-w: 380px;
   /* the search modal's grouped panel (CommandOverlay `groups`), every theme: 576 (plan-2026-11-29-one-set-fold W6) */
   --kol-command-w: 576px;
   /* the layer timeline's heights, every theme (plan-2026-11-29-one-set-fold W4 run 2; TimelineDock `layers`): the kolbox
@@ -358,7 +370,7 @@
  * the brand app's full-consumption pass). Two of the six consumption checks say
  * reach these tokens by class — check 2 flags `var(--kol-*)` in JSX, check 5
  * flags a raw `z-[…]` — and the theme registered neither namespace, so the only
- * way to use a content width or a z rung from JSX was
+ * way to use a content width or a z step from JSX was
  * `max-w-[var(--kol-content-measure)]` / `z-[var(--kol-z-modal)]`, which trip
  * those very checks. Every consumer was hand-binding the same nine lines in its
  * own `@theme` to get out of it; the brand app had done exactly that.

@@ -35,8 +35,8 @@ const TABLE_COLUMNS = [
   { accessor: 'notes', header: 'Notes', className: 'kol-table-cell-meta' },
 ]
 const TABLE_ROWS = [
-  { id: '1', token: '--kol-text-body-01', value: '16px', notes: 'lede rung' },
-  { id: '2', token: '--kol-text-body-02', value: '14px', notes: 'body rung' },
+  { id: '1', token: '--kol-text-body-01', value: '16px', notes: 'lede step' },
+  { id: '2', token: '--kol-text-body-02', value: '14px', notes: 'body step' },
   { id: '3', token: '--kol-radius-sm', value: '4px', notes: 'THE radius' },
 ]
 
@@ -139,7 +139,7 @@ export default function DocsTypeRoles() {
         </Spec>
         <Spec label="kol-doc-body · sans body-02">
           <p className="kol-doc-body">
-            Body copy one rung down, holding <code className="kol-doc-code-inline">inline code</code> without breaking rhythm.
+            Body copy one step down, holding <code className="kol-doc-code-inline">inline code</code> without breaking rhythm.
           </p>
         </Spec>
         <Spec label="kol-doc-figure + kol-doc-caption">
@@ -214,7 +214,7 @@ export default function DocsTypeRoles() {
             { prop: '.kol-doc-heading', type: 'sans-compact · 32px (heading-03)/120% · 500', def: 'fg-emphasis', desc: 'Doc page H1 (the DocHeader contract).' },
             { prop: '.kol-doc-section-title', type: 'sans-compact · 24px (heading-04)/100% · 500', def: 'fg-emphasis', desc: 'Anchored section H2 (DocSection).' },
             { prop: '.kol-doc-lede', type: 'sans · 16px (body-01)/160% · 400 · ls 0.04em · max 65ch', def: 'fg-body', desc: 'Descriptive paragraph under a heading.' },
-            { prop: '.kol-doc-body', type: 'sans · 14px (body-02)/160% · 400 · ls 0.04em', def: 'fg-body', desc: 'Doc running copy, one rung under the lede.' },
+            { prop: '.kol-doc-body', type: 'sans · 14px (body-02)/160% · 400 · ls 0.04em', def: 'fg-body', desc: 'Doc running copy, one step under the lede.' },
             { prop: '.kol-doc-code', type: 'mono · 14px/1.6 · 400 · pad 16/20 · r4', def: 'bg fg-04', desc: 'Code block text rule. Twin: .kol-prose pre. CodeBlock rides it.' },
             { prop: '.kol-doc-code-inline', type: 'mono · 0.875em · 400 · pad 0.1/0.35em · r4', def: 'bg fg-04', desc: 'Inline code. Twin: .kol-prose code.' },
             { prop: '.kol-doc-table', type: 'cells sans 14px/160% 400 · th mono 10px/1 400 ls 0.10em caps · value-cells mono 12px/16px', def: 'cells fg-body · th fg-meta', desc: 'Doc table classes. Twin: .kol-prose table.' },

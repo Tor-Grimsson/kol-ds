@@ -39,7 +39,7 @@ const INDEX = [
   { id: 'button-group', label: 'ButtonGroup', group: 'Molecules' },
   { id: 'input', label: 'Input', group: 'Atoms' },
   { id: 'search-input', label: 'SearchInput', group: 'Molecules' },
-  { id: 'sizes', label: 'Sizes', group: 'Documentation', hint: 'one height per size — 22 · 26 · 32 · 40' },
+  { id: 'sizes', label: 'Sizes', group: 'Documentation', hint: 'one height per size — 22 · 24 · 32 · 40' },
 ]
 
 export default function OpenQuestionsRound5() {

@@ -13,7 +13,7 @@
  */
 export default function SectionHeader({ leading, label, trailing, className = '', ...rest }) {
   return (
-    <div className={`flex w-full flex-row flex-wrap items-end justify-between gap-4 border-b border-fg-08 pb-[13px] ${className}`.trim()} {...rest}>
+    <div className={`flex w-full flex-row flex-wrap items-end justify-between gap-4 border-b border-ui-line pb-[13px] ${className}`.trim()} {...rest}>
       <div className="flex items-center gap-3 md:gap-4">
         {leading}
         <span className="kol-btn kol-btn-md kol-helper-16">{label}</span>

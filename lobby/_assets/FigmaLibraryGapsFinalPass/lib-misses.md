@@ -1,0 +1,20 @@
+# Library misses found while drawing (plan 96, 2026-12-06), for one ticket to kol-ds-ui
+
+1. Button `state=disabled` is a fixed 0.5 opacity. Under kolbox the code draws it at 0.4 (`--kol-btn-disabled-opacity: 0.4`, kol-components-atoms.css:1979; default `--kol-opacity-disabled` 0.5). Seen: Home, Main menu, Search, All folders, Trash back/forward (260,12.5 and 284,12.5). The screens carry a 0.4 instance override until the variant follows the kolbox mode.
+2. MenuRow `icon=false` keeps its `lead` frame visible (24x100, empty), so the label sits 32 right of the code's (code: no lead, label at the row's padding). fxr hides it per instance on the Settings… row.
+3. MenuRow `kbd` is a boolean wired to nothing: the Kbd layer has no property reference, so `kbd=true` draws no key (code: `⌘,` at the row's right, kol-kbd-md, ink oq/64). Seen on Main menu and All folders, the Settings… row.
+4. MenuRow's lead glyph ink is bound to oq/96 (#f6f6f6); the code draws `.kol-menu-icon` in the row's ink, white (kol-color/menu/row-ink). Seen on all eight menu items on Main menu and All folders.
+5. Dropdown xs (kolbox) draws no border: its Button's stroke is tone/border at 0 weight. The code's `.kol-dd` field under kolbox has a 1px #444 border and radius 4. Seen on All folders' sort Dropdown at 1254.4,81.
+6. OptionRow's `hint` text is JetBrains Mono 12; under kolbox the code sets it in the UI face, Inter 11/16 at 450, ink fg-72. Seen on Search's three filter rows.
+7. ButtonGroup has no kolbox variant, and its pressed Button keeps the glyph at fg-72 #b2b2b2; the code's active segment (`ButtonGroup variant="kolbox"`) draws the glyph white. Seen on Deck's Background group, paint-bucket at 1242.3,295.
+8. Dropdown sm is padded 12 and 4 with its chevron at oq/96 #f6f6f6; the code's kolbox Dropdown is padded 9 (the screen carries that override) with the chevron at fg-72 #b2b2b2, after a 12 colour swatch the Figma Dropdown has no slot for. Seen on Deck's Background colour Dropdown, chevron at 1403,329.
+9. Not KOL, the font: Figma's Inter has only wght and slnt, no optical size, while the browser sets Inter 13px at opsz auto, so a 13px label is about 4% wider in Figma (Deck's project title "Untitled 1": code 57.4, Figma 60, which moves the ButtonSplit, its two Buttons and the chevron 2.6 right: four box misses). It can't be fixed in the file.
+10. Button `tone=ghost` draws its iconRight glyph at fg-72 #b2b2b2; the code draws a ghost Button's trailing icon in the label's ink, white (tone=default already does). Seen on Deck's New slide button, chevron at 180.3,86.
+11. TabsDocumentTab always draws a file glyph before its label and has no property to drop it; the code's kolbox document tabs show the label alone, centred, with the close button right after the label (Type's active tab: close at 945.8,2); Figma's close sits after a left-aligned label (781.5). Seen on Type's Font and hello tabs.
+12. RailHeader's subtitle is a text property with no leading slot; the code puts a 14 `check` glyph at fg-72 before "Saved just now". Seen on Type at 65,41.
+13. OriginPicker has no size property: it draws 26; the code's `size="xs"` is 22. Seen on Type's bottom info bar at 770,796.5.
+14. ButtonGroup has no disabled state, so a disabled group is drawn as three disabled Buttons at 0.4; the code dims the whole group to 0.4 over its own disabled buttons, 0.16 in all. Seen on Type's Stroke corners group at 1285,716.
+15. EditorShell's canvasFooter is a slot property, so it can't be switched off; the code renders no canvas footer (`canvasFooter=false`). In Figma the slot is left empty at 0 high. Seen on Type.
+16. TreeRow xs draws its leading slot absolute at 1px above the row (y -1), so its IconToggle sits 3px high; the code centres it (row 133, toggle 135). The position can't be overridden in an instance. Seen on Type's Versions row at 1212,132.
+17. A pressed Button (not in a group) keeps its glyph at #b2b2b2; the code lights it to white. Seen on Type's Transformations lock at 1233,359.
+18. ButtonSplit sm's chevron segment is 22 wide and can't be resized in an instance; the code's is 24 (Type's project title, chevron at 129.4,12,24,24).

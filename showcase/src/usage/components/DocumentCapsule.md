@@ -12,7 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx` |
+| 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 
 ## Import
 
@@ -22,7 +22,7 @@ import { DocumentCapsule } from '@kolkrabbi/kol-shell'
 
 ## Real usage
 
-From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
 <DocumentCapsule name={project.name} status={saveStatus?.label} statusIcon={saveStatus?.icon} onBack={goHome}

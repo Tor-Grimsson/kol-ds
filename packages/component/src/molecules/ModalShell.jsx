@@ -33,8 +33,8 @@ import { PanelShell } from '../utilities/Popover.jsx'
  */
 const VARIANTS = {
   lift: { className: 'kol-overlay-panel rounded-[var(--kol-radius-4)]', style: {} },
-  bordered: { className: 'border border-fg-08 rounded-[var(--kol-radius-4)]', style: { background: 'var(--kol-surface-primary)', color: 'var(--kol-surface-on-primary)' } },
-  settings: { className: 'rounded-[var(--kol-radius-20)] bg-surface-secondary text-fg-96 font-(family-name:--kol-font-family-sans) shadow-[var(--kol-shadow-float)]', style: {} },
+  bordered: { className: 'border border-ui-line rounded-[var(--kol-radius-4)]', style: { background: 'var(--kol-surface-primary)', color: 'var(--kol-surface-on-primary)' } },
+  settings: { className: 'rounded-[var(--kol-radius-20)] bg-surface-secondary text-scream font-(family-name:--kol-font-family-sans) shadow-[var(--kol-shadow-float)]', style: {} },
 }
 
 const ModalShell = forwardRef(function ModalShell(props, ref) {

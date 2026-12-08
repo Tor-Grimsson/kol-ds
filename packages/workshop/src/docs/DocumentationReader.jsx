@@ -17,7 +17,7 @@ import { renderInlineTokens } from './render-tokens.jsx'
  * carry its own — `DocReaderSidebar`, with its own section set, its own collapse
  * state and its own JSX — while the showcase's ShellChrome carried a second one.
  * They disagreed about which sections exist, so sections appeared and vanished,
- * and `SidebarSection` here was a third spelling of a rung `RailSection` already
+ * and `SidebarSection` here was a third spelling of a step `RailSection` already
  * owned. All of it is `RightRail` now; this is an adapter that hands it data. */
 const DocReaderSidebar = ({ toc, allTags, related, docId, docsIndexHref, componentsHref, docFilePath, topTags = [] }) => {
   const navigate = useNavigate()

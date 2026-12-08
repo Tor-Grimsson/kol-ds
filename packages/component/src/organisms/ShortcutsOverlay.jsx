@@ -27,7 +27,7 @@ import CommandOverlay, { isKeyCombo } from './CommandOverlay.jsx'
  * *"align it more to the settings sidebar"* → *"lets normalise a component
  * they can grab"*). This sheet and `SettingsShortcuts` render the SAME keymap
  * array and had drifted into two anatomies — a bespoke two-column grid with a
- * plain `text-fg-32` heading and hand-rolled `<span>` pairs here, against
+ * plain `text-meta` heading and hand-rolled `<span>` pairs here, against
  * eyebrow sections over `SettingsRow`s there, down to the combo being `fg-96`
  * in one and `fg-32` in the other. Both go through `SettingsSections` now, the
  * same call the settings page and the settings drawer use, so a shortcut reads
@@ -91,7 +91,7 @@ export default function ShortcutsOverlay({ shortcuts = [], onClose, currentPath,
           {(sec.items ?? []).map((it, i) => (
             /* the index keeps two keys with one label apart (monitor's Pointer has two "Pan") */
             <SettingsRow key={it.id ?? `${i}:${it.label}`} label={it.label} text>
-              <span className="kol-mono-12 text-fg-80">{it.combo ?? it.keys}</span>
+              <span className="kol-mono-12 text-strong">{it.combo ?? it.keys}</span>
             </SettingsRow>
           ))}
         </LabeledControlSection>

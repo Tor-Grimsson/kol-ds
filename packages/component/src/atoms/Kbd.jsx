@@ -27,8 +27,9 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /* the box per size; the plate, ink, gap and type in the theme rule (`.kol-kbd`, `.kol-kbd-sm`, `.kol-kbd-md`) */
 const SIZE = {
-  sm: 'kol-kbd-sm h-4 min-w-4 px-1',
-  md: 'kol-kbd-md h-5 min-w-5 px-1.5',
+  /* its height, least width and padding in the size class (h-4 min-w-4 px-1, h-5 min-w-5 px-1.5), so a theme reaches them */
+  sm: 'kol-kbd-sm',
+  md: 'kol-kbd-md',
 }
 const GLYPH = { sm: 10, md: 12 }
 
@@ -54,12 +55,15 @@ const keysOf = (s) => {
   return [...m, ...(rest ? [rest] : [])]
 }
 
+/* the keys the icon set draws; ⇧ ⌥ ⌃ have no glyph in it and stay a character in their own cap */
+const KEY_ICON = { '⌘': 'command', '↵': 'corner-down-left' }
+
 export function KbdKeys({ keys, size, onAccent, variant, className = '' }) {
   return (
     <span aria-hidden className={`inline-flex shrink-0 items-center gap-0.5 ${className}`} data-keys={keys}>
       {keysOf(keys).map((k, i) => (
-        k === '⌘'
-          ? <Kbd key={i} size={size} onAccent={onAccent} icon="command" />
+        KEY_ICON[k]
+          ? <Kbd key={i} size={size} onAccent={onAccent} icon={KEY_ICON[k]} />
           : <Kbd key={i} size={size} onAccent={onAccent}>{k}</Kbd>
       ))}
     </span>

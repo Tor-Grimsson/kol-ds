@@ -1,3 +1,4 @@
+/* fxr source: kol-fxr src/writer/Fence.jsx (plan-2026-12-06-folio-home W4): the same file in both, unchanged. */
 /* Fenced code in Folio: `fenceOf` reads a fence's language and text off react-markdown's <pre>, which renders as KOL's
    CodeBlock variant="folio" (its header, Copy and Prism colouring live there since Folio batch E). A fence that names no
    language (the old archive's indented passages) is not code and stays plain text: `fenceOf` returns null for it. */

@@ -79,14 +79,14 @@ export default function VariantsControl({ axes = [], value = {}, onChange, child
       </span>
       <PopoverPanel popover={popover} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 p-3 max-w-[calc(100vw-16px)]">
         {axes.map((a) => [
-          <span key={`${a.key}-l`} className="kol-mono-12 text-fg-64">{a.label}</span>,
+          <span key={`${a.key}-l`} className="kol-mono-12 text-body">{a.label}</span>,
           /* a row wider than the panel (a phone, a long axis) scrolls sideways in its cell — every option still one tap away */
           <div key={a.key} className="min-w-0 overflow-x-auto">
             <ButtonGroup layout="joined" size="sm" className="w-max min-w-full" ariaLabel={a.label} value={value[a.key]} onChange={(v) => onChange?.(a.key, v)}
               options={a.options ?? (a.values ?? []).map((v) => ({ value: v, label: cap(v) }))} />
           </div>,
         ])}
-        {children != null && <div className="col-span-2 border-t border-fg-08 pt-3 mt-1">{children}</div>}
+        {children != null && <div className="col-span-2 border-t border-ui-line pt-3 mt-1">{children}</div>}
       </PopoverPanel>
     </div>
   )

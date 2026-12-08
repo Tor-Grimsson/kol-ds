@@ -10,21 +10,30 @@ import { Jacket } from './parts'
 
 /* his three shelf drawings (Figma 255:15806) — one a visit */
 const SHELF_IMAGES = ['/samples/shelves/shelf-1.webp', '/samples/shelves/shelf-2.webp', '/samples/shelves/shelf-3.webp']
-const FRAUNCES = { fontFamily: "'Fraunces', serif", fontVariationSettings: '"SOFT" 0, "WONK" 1' }
+export const FRAUNCES = { fontFamily: "'Fraunces', serif", fontVariationSettings: '"SOFT" 0, "WONK" 1' }
 
 /* featured: the books he pins (`featured: true` in overrides.json), then the most recently dated */
-const FEATURED = [...VOLUMES].sort((a, b) => Number(Boolean(b.chapters[0]?.own?.featured)) - Number(Boolean(a.chapters[0]?.own?.featured)) || (b.date || '').localeCompare(a.date || '')).slice(0, 12)
-const PAGE = 4
+export const FEATURED = [...VOLUMES].sort((a, b) => Number(Boolean(b.chapters[0]?.own?.featured)) - Number(Boolean(a.chapters[0]?.own?.featured)) || (b.date || '').localeCompare(a.date || '')).slice(0, 12)
+export const PAGE = 4
 /* the folded Rail: the Featured stories bar alone */
 const RAIL_BAR = 44
 /* a jacket is 281.862 tall for 201.33 wide (parts.jsx J); at most 135 wide, ~17% of the window tall — 0.6 of the first size (user, 2026-11-04) */
 const jacketWidth = () => Math.round(Math.min(168.75, Math.max(100, (typeof innerHeight === 'number' ? innerHeight : 900) * 0.21 * (201.33 / 281.862))))
 
 export const SORTS = [{ value: 'recent', label: 'Most recent' }, { value: 'title', label: 'Title' }, { value: 'shelf', label: 'Shelf' }]
-export const sortRows = (rows, sort) => (sort === 'recent'
-  ? [...rows].sort((a, b) => (b.date || '').localeCompare(a.date || ''))
-  : sort === 'title' ? [...rows].sort((a, b) => a.title.localeCompare(b.title, 'is'))
-    : rows)
+/* the table's sorts: each key's own order, `dir` 'asc' or 'desc' turning it round ('recent' is newest first at 'desc') */
+const ORDER = {
+  recent: (a, b) => (a.date || '').localeCompare(b.date || ''),
+  title: (a, b) => a.title.localeCompare(b.title, 'is'),
+  call: (a, b) => String(a.call ?? '').localeCompare(String(b.call ?? ''), 'is', { numeric: true }),
+  shelf: (a, b) => String(a.subLabel ?? a.shelfLabel ?? '').localeCompare(String(b.subLabel ?? b.shelfLabel ?? ''), 'is'),
+}
+export const sortRows = (rows, sort, dir = sort === 'recent' ? 'desc' : 'asc') => {
+  const by = ORDER[sort]
+  if (!by) return rows
+  const out = [...rows].sort(by)
+  return dir === 'desc' ? out.reverse() : out
+}
 
 export default function LibraryFront({ sort, onSort }) {
   const navigate = useNavigate()
@@ -49,22 +58,22 @@ export default function LibraryFront({ sort, onSort }) {
   const open = (b) => navigate(b.href)
   return (
     <div className="flex h-full flex-col gap-[3vh] overflow-hidden px-[var(--kol-shell-page-pad)]">
-      {/* ── the hero (Figma 251:15648): a paper block in both themes — the drawing is on paper ── */}
-      <div className="-mx-[var(--kol-shell-page-pad)] flex min-h-0 flex-1 flex-col items-center justify-center bg-[#faf9f5] px-[var(--kol-shell-page-pad)] pb-[3vh] pt-[5vh] text-center text-[#121215]">
-        <h1 className="shrink-0 text-[clamp(32px,min(6vw,7.5vh),72px)] leading-none" style={FRAUNCES}>
+      {/* ── the hero (Figma 251:15648): the paper block bled to the window, filling what the rail leaves ── */}
+      <LandingHero className="-mx-(--kol-shell-page-pad) min-h-0 flex-1 justify-center px-(--kol-shell-page-pad) pb-[3vh] pt-[5vh]"
+        headline={<h1 className="shrink-0 text-[clamp(32px,min(6vw,7.5vh),72px)] leading-none" style={FRAUNCES}>
           <span className="font-black">WATERCOOLER</span><br />
           <span className="font-normal italic">Library of </span><span className="font-bold italic">tortoro</span>
-        </h1>
-        <img src={image} alt="Books, leaning and stacked, an open book among them" className="mt-2 block h-auto min-h-0 w-auto max-w-[min(100%,1017px)] object-contain"
-          /* the paper is cut out of his drawings (transparent WebP, from his PNGs in _tmp/2026-11-04-library-front/png/) */ />
-        <p className="mt-6 shrink-0 text-[clamp(16px,min(2.2vw,3vh),28px)] italic leading-none" style={FRAUNCES}>Library of Internal behaviour, workplace etiquette &amp; watercooler romance</p>
-      </div>
+        </h1>}
+        /* the paper is cut out of his drawings (transparent WebP, from his PNGs in _tmp/2026-11-04-library-front/png/) */
+        media={<img src={image} alt="Books, leaning and stacked, an open book among them" className="block h-auto min-h-0 w-auto max-w-[min(100%,var(--kol-content-panel))] object-contain" />}
+        body={<p className="text-[clamp(16px,min(2.2vw,3vh),28px)] italic leading-none" style={FRAUNCES}>Library of Internal behaviour, workplace etiquette &amp; watercooler romance</p>}
+      />
 
       {/* ── featured ── */}
       <div ref={railRef} className="kol-library-featured relative -mr-[var(--kol-shell-page-pad)] shrink-0">
       <div {...grabProps} className="kol-rail-grab kol-rail-grab--top" aria-label="Show or hide the featured books" />
       <section aria-label="Featured stories" className="flex h-full flex-col gap-4 overflow-hidden">
-        <div className="mr-[var(--kol-shell-page-pad)] flex shrink-0 items-end justify-between border-b border-fg-88 pb-2" style={{ height: RAIL_BAR }}>
+        <div className="mr-[var(--kol-shell-page-pad)] flex shrink-0 items-end justify-between border-b border-folio-rule pb-2" style={{ height: RAIL_BAR }}>
           <h2 className="kol-sans-heading-05">Featured stories</h2>
           <div className="flex gap-2">
             <Button variant="nav" size="sm" iconOnly="arrow-left" aria-label="Previous" disabled={page === 0} onClick={() => setPage(page - 1)} />
@@ -93,5 +102,17 @@ export default function LibraryFront({ sort, onSort }) {
         <SegmentedToggle value={sort} onChange={onSort} options={SORTS} />
       </div>}
     </div>
+  )
+}
+
+/* folio's own landing hero (plan-2026-12-06-folio-in-kolbox W5.1; was KOL's SectionHero `folio`, which only this page
+   drew): a light paper block, centred, the headline, the drawing 8 under it, the line 24 under that */
+function LandingHero({ headline, media, body, className = '' }) {
+  return (
+    <section data-theme="light" className={`flex flex-col items-center bg-surface-primary text-center text-(--kol-surface-on-primary) ${className}`}>
+      {headline}
+      <div className="mt-2 flex min-h-0 justify-center">{media}</div>
+      <div className="mt-6 shrink-0">{body}</div>
+    </section>
   )
 }

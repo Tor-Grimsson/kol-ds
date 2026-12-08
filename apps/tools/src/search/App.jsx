@@ -43,7 +43,7 @@ const FACETS = [
   ['tags', 'Tags'],
 ]
 
-const RUNG_LABEL = {
+const STEP_LABEL = {
   titleExact: 'title exact',
   titlePrefix: 'title prefix',
   titleWord: 'title word',
@@ -155,7 +155,7 @@ function Results({ results, total }) {
               {r.item.description && <p className="kol-doc-body">{r.item.description}</p>}
               {r.reasons.length > 0 && (
                 <p className="kol-helper-12 text-subtle">
-                  {[...best.values()].map((b) => `“${b.term}” ${RUNG_LABEL[b.rung]}${b.hit ? ` (${b.hit})` : ''} +${b.weight}`).join(' · ')}
+                  {[...best.values()].map((b) => `“${b.term}” ${STEP_LABEL[b.step]}${b.hit ? ` (${b.hit})` : ''} +${b.weight}`).join(' · ')}
                   {r.reasons.length > best.size && ` — also ${r.reasons.length - best.size} weaker hit${r.reasons.length - best.size > 1 ? 's' : ''}`}
                 </p>
               )}

@@ -40,14 +40,11 @@ What counts as an alias is detected from source — a barrel line exporting one 
 | `KolboxShell` | component | `PanelShell` — the same shell, same props; the one panel shell under PopoverPanel, ModalShell, ModalDialog and useModal (plan-2026-11-29-one-set-fold 1.3) | 2026-11-29 |
 | `PageHeader` from `@kolkrabbi/kol-shell` | 2026-09-03 | import it from `@kolkrabbi/kol-component` — same component, same props, plus `register` | moved, not aliased: shell peers on component so every consumer already has it (page-header-one-masthead) |
 | `ShellSidebar` | workshop | `ShellRail` — the same component, same props (a rail is a rail: "if it comes to view form the sides ITS RAIL") | 2026-11-08 |
-| `WorkshopSidebar` | workshop | `WorkshopRail` — the same composition, same props | 2026-11-08 |
-| `WorkshopDefaultSidebar` | workshop | `WorkshopDefaultRail` — the same composition, same props | 2026-11-08 |
 | `Icon` | icons | `IconLoader` — the same component, same props; kol-component re-exports both names | 2026-11-08 |
 | `Dialog` | component | `ModalDialog` — the same component, same props (a family leads with its word: Modal) | 2026-11-12 |
 | `FloatModule` | component | `RailFloat` — the same component, same props; kol-shell re-exports both names | 2026-11-12 |
 | `RailSection` | component | `LabeledControlSection` — the same component, same props (it has nothing to do with a Rail; "I never approved the rename"). kol-workshop's own `RailSection` is a different, nav component and keeps its name | 2026-11-08 |
 | `RailRow` | component | `SettingsRow` — the same component, same props. kol-workshop's own `RailRow` is a different, nav component and keeps its name | 2026-11-08 |
-| `QuickLookHeader` | component | `ModalHeader` — the same component, same props; the window row (`meta` · `nav` · `onMinimise` · `onClose`) in both looks | 2026-11-08 |
 | `SettingsGroup` | component | `LabeledControlSection variant="settings"` — `title` → `label`, `note` → `end`, `ruled` → `divided`; the same render (plan-2026-11-12-float-rails-figma W13.1: every group is a LabeledControlSection) | 2026-11-12 |
 | `SettingsCell` | component | `LabeledControl` around the control (`col-span-2` for a wide cell) — it wrapped LabeledControl and added nothing (plan-2026-11-12-one-header W6.1, P9: *"SettingsCell … just wraps labeled control for NO reason"*) | 2026-11-12 |
 | `SettingsSlider` | component | `Slider readout="input"` — the float track with its value as a float Input pill; `format` → `formatValue`. The private `NumberBox` it drew is gone (P9: *"'readout' should just be an input"*) | 2026-11-12 |
@@ -79,7 +76,7 @@ What counts as an alias is detected from source — a barrel line exporting one 
 | `PanelLabel` | hardware | `LabeledControl variant="panel"` (kol-component) — same props; `horizontal` is `labelPosition="right"` | 2026-10-02 |
 | `Canvas` | component | `CanvasEditor` — same component, same props; the artboard of the canvas family (`CanvasStudio` is the dotted surface, both on `useCanvasViewport`) | 2026-10-23 |
 | `PanZoomViewport` | component | `CanvasEditor panEnabled` — the pan and zoom are `useCanvasViewport`'s, shared with `CanvasStudio`; same props on the editor | 2026-10-23 |
-| `MediaPicker` | component | `MediaLibrary variant="modal"` | 2026-08-01 |
+| `MediaPicker` (the alias) | component | `MediaLibrary variant="modal"`; dropped 2026-12-06, nothing imported it, and the name went to fxr's Media window (`organisms/MediaPicker.jsx`) | 2026-08-01 |
 | `FullBleedHero` | component | `SectionHero` | 2026-08-26 |
 | `FeatureSplit` | component | `SectionSplit` (`flip` → `align="left"`) | 2026-08-26 |
 | `FeaturesCardSection` | component | `SectionCards` | 2026-08-26 |
@@ -153,6 +150,8 @@ Aliases the gate cannot see — a prop value is not an export. Same lifetime, ke
 | `DropdownStepper variant="kolbox"` | component | nothing of its own: the word reaches its Buttons (nothing) and its Dropdown (the field) (W3) | 2026-11-29 |
 | classes `kol-dd--kolbox`, `kol-dd-caret--kolbox` and `kol-menu-row--kolbox` | component | `kol-dd-field`, `kol-dd-field-caret` and `kol-menu-row`: no rule of KOL's reads the old names, they ride along on the same elements as hooks for kol-fxr's own CSS (W3) | 2026-11-29 |
 | `ButtonGroup layout="joined" variant="kolbox"` and `variant="folio"` | component | `variant="icons"` without a `value` (each option its own action), `variant="track"` with one (a choice on the tab track); Folio's own segmented row and frameless tool row are dropped (W3 run 2) | 2026-11-29 |
+| `ButtonGroup layout="joined" variant="track"`, and `kolbox` or `folio` with a `value` | component | `TabsRow variant="track" choice` (`options` become `tabs`): a pick-one is a segmented control, and ButtonGroup's track was a second copy of TabsRow's sm track that drifted. Draws through TabsRow's track until callers move (kol-fxr, kol-website) | 2026-12-06 |
+| `Table variant="catalog"` | component | `Table variant="list"` with `sortKey` columns, `sort`, `dir`, `onSort`, and `rowHref` with `linkComponent` (one list anatomy, kolbox's file table look; never published) | 2026-12-06 |
 | `ButtonSplit variant="kolbox"` and `variant="folio"` | component | `kolbox`: the host-menu shape, picked by `onMenu`; `folio`: the default, its own menu from `items` at `placement` (`bottom-end`, the list's right edge under the split's); `iconOnly` is every split's icon form (W3 run 2) | 2026-11-29 |
 | `AccountMenu variant="kolbox"` | component | `compact` — the chip, the trigger only (W3 run 2) | 2026-11-29 |
 | `TabsRow variant="kolbox"` | component | `variant="track"` — the same track at `size` sm or md (W3 run 2) | 2026-11-29 |
@@ -162,6 +161,7 @@ Aliases the gate cannot see — a prop value is not an export. Same lifetime, ke
 | `MenuBar variant="kolbox"` and `variant="folio"` | shell | `variant="rail"` — the top rail's bar, `menus` and `children`; Folio's own bar with inline lists is dropped (W3 run 2) | 2026-11-29 |
 | class `kol-tabs--kolbox-sm` | component | `kol-tabs-track--sm`: no rule of KOL's reads the old name, it rides along on TabsRow's and ButtonGroup `track`'s sm box as the hook kol-fxr's touch height reads (W3 run 2) | 2026-11-29 |
 | `CommandOverlay variant="kolbox"` and `variant="folio"` | component | `groups` (the grouped build; with `results`, read as groups) or `mode="commands"` (the command list from `results`); Folio's own search modal and command list are dropped (W3 run 3) | 2026-11-29 |
+| `CommandOverlay anchor` | component | none — the window is centred; no caller in the estate passed it, and it went with the build that read it (plan-2026-12-08-default-on-roles 9.1) | 2026-12-08 |
 | class `kol-command--kolbox` | component | `kol-command-panel`, its width `--kol-command-w` (W3 run 3) | 2026-11-29 |
 | `ShortcutsOverlay variant="kolbox"` and `variant="folio"` | component | `variant="search"` — the keymap in the search modal; Folio's own flat list is dropped (W3 run 3) | 2026-11-29 |
 | `SelectionOverlay variant="kolbox"` | component | `variant="corners"` — the line, four corner squares, the size chip (W3 run 3) | 2026-11-29 |
@@ -294,6 +294,11 @@ plan-2026-12-05-closing-type-float-tickets W1.2 (ships in kol-theme 0.252.0): th
 | Alias | Package | Replacement | Since |
 |---|---|---|---|
 | `--kol-font-family-sans-gothic` | theme | `--kol-font-family-sans-set` — the same value in every font mode (TG Rot, Special Gothic, Inter, JetBrains Mono, TG Malromur); the old name reads the new one at the root | 2026-12-05 |
+| `--kol-rung-xs` | theme | `--kol-size-xs` — the same value in every skin; the old name reads the new (plan-2026-12-08-rename-rung 2.1: one word for a step of a scale) | 2026-12-08 |
+| `--kol-rung-sm` | theme | `--kol-size-sm` — the same value in every skin; the old name reads the new (plan-2026-12-08-rename-rung 2.1: one word for a step of a scale) | 2026-12-08 |
+| `--kol-rung-md` | theme | `--kol-size-md` — the same value in every skin; the old name reads the new (plan-2026-12-08-rename-rung 2.1: one word for a step of a scale) | 2026-12-08 |
+| `--kol-rung-lg` | theme | `--kol-size-lg` — the same value in every skin; the old name reads the new (plan-2026-12-08-rename-rung 2.1: one word for a step of a scale) | 2026-12-08 |
+| `--kol-media-tile-lit`, `--kol-media-tile-pill`, `--kol-media-tile-pill-ink` | theme | `--kol-ui-selected` — a picked tile's thumb and name wear the selected role in every theme; no reader was left, so no alias (plan-2026-12-08-default-on-roles 12.4) | 2026-12-08 |
 | `kol-type-sans-gothic-classes.css` | theme | `kol-type-sans-classes.css` — the same 48 `.kol-sans-*` classes; the old file imports the new | 2026-12-05 |
 
 ## Icon names
@@ -337,6 +342,17 @@ kol-icons, editor set (plan-2026-12-05-closing-type-float-tickets W3.1; ships in
 | icon `tool-text` | icons | `layer-text` (editor), the T kept from the same folder | 2026-12-05 |
 
 No twin in the sets, held on the old drawing in `design` until he rules: `layer-autolayout`, `layer-section`, `no-paint`. The ten kept (`background-blur`, `brand-flow`, `collapse-all`, `export`, `flatten`, `layer-absolute`, `layer-blur`, `layer-text`, `paint-gradient`, `paint-video`) moved to `design` under their own names; a name is flat, so nothing that loads them changes.
+
+## Markdown modes
+
+plan-2026-12-06-folio-home W3.1 (kol-theme 0.262.0, kol-framework 0.80.0): the five markdown text-style sets are one sheet and five modes, `kol-markdown.css` and `data-markdown` (docs `01-foundations/03-typography.md` § Markdown modes). The older classes are not aliased onto it yet: their rules stay as they were, so kol-website, kol-atlas, kol-branding and kol-workshop draw as before, and they retire one by one as each consumer moves its markup to `data-markdown`. A `MarkdownPage` root carries both (the old class for layout, the mode for type; the mode is later in the cascade). No date set; each drops when the estate grep finds no user.
+
+| Old | Where | Replacement | Since |
+|---|---|---|---|
+| `.kol-prose h1` to `h6`, `p`, `li`, `blockquote`, `code`, `pre`, `table`, `figure`, `footer` (the element type; `.kol-prose-display`, `-title`, `-lede`, `-label`, `-tagline` too) | kol-typography.css, kol-type-roles.css | `data-markdown="article"` (or `site`), `.kol-md-<role>` | 2026-12-06 |
+| `.kol-sheet` element type (h1 to h4, p, li, th, td, footnotes); its layout (number gutter, notes, outline) stays its own | kol-typography.css | `data-markdown="research"` | 2026-12-06 |
+| `.kol-reader-prose` and its element rules, `.kol-reader-title`, `-chapter`, `-section` and the other reader roles (and their `.kol-folio-*` aliases) | kol-type-reader-classes.css | `data-markdown="folio"`, `.kol-md-<role>`; W3.2 moves folio | 2026-12-06 |
+| `.kol-doc-*` (eyebrow, heading, section-title, lede, body, code, code-inline, table, figure, caption, footer) | kol-type-roles.css | `data-markdown="workshop"`; kol-workshop's DocumentationReader moves | 2026-12-06 |
 
 ## Incidents
 

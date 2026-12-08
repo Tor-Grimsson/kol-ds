@@ -39,14 +39,14 @@ export default function NavDrawer({ open, onClose, title, items = [], currentPat
       <div className="flex items-center gap-3 pl-1">
         <span className="kol-app-body min-w-0 flex-1 truncate text-fg-emphasis">{title}</span>
         {onClose && (
-          <button type="button" aria-label="Close" onClick={onClose} className="inline-flex size-6 shrink-0 items-center justify-center rounded-full text-oq-64 hover:bg-fg-08 hover:text-oq-96 cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)]">
+          <button type="button" aria-label="Close" onClick={onClose} className="inline-flex size-6 shrink-0 items-center justify-center rounded-full text-oq-64 hover:bg-ui-field-hover hover:text-oq-96 cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)]">
             <IconLoader name="x" size={16} />
           </button>
         )}
       </div>
       <div className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto [scrollbar-width:none]">
         {items.map((it, i) => {
-          if (it.heading) return <span key={`h${i}`} className="kol-app-ruler px-2.5 pb-1 pt-3 text-fg-64">{it.heading}</span>
+          if (it.heading) return <span key={`h${i}`} className="kol-app-ruler px-2.5 pb-1 pt-3 text-body">{it.heading}</span>
           const kids = it.sub ?? []
           const isOpen = expanded.has(it.path)
           return (

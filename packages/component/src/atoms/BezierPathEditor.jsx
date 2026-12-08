@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { pathD, nearestSegmentT, splitSegment } from '../hooks/pathMath.js'
 
-/* anchor · handle radius (px) per control rung; the hit target rides a wider transparent ring */
+/* anchor · handle radius (px) per control step; the hit target rides a wider transparent ring */
 const RADII = { xs: [3.5, 2.5], sm: [4.5, 3], md: [5.5, 3.5] }
 const HIT = 6
 
@@ -35,7 +35,7 @@ const clamp01 = (v) => Math.min(1, Math.max(0, v))
  * @param {(points:Array) => void} onChange - Fired with the next node array on every drag move, add and delete
  * @param {boolean} [closed=false] - Close the path (last node joins the first)
  * @param {number} [aspect=1] - The box's width ÷ height; it fills its container's width
- * @param {'xs'|'sm'|'md'} [size='sm'] - The control rung — the anchor and handle sizes
+ * @param {'xs'|'sm'|'md'} [size='sm'] - The control step — the anchor and handle sizes
  * @param {number} [minPoints=2] - Alt-click never deletes below this many nodes
  * @param {string} [ariaLabel='Path editor'] - The box's accessible name
  * @param {string} [className] - Extra classes on the box

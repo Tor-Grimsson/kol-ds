@@ -12,7 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 9 | `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx` |
+| 4 | 9 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 | 3 | 2 | `kol-atlas/apps/workspace/src/components/graphics/ColorLab.jsx` |
 | 3 | 2 | `kol-fxr/src/editor/generate/ModalSettings.jsx` |
 | 3 | 2 | `kol-fxr/src/editor/labs/ModalRollScopes.jsx` |
@@ -62,7 +62,7 @@ From `kol-atlas/apps/workspace/src/components/brandguide/AnotherCreation.jsx`:
 <ToggleSwitch variant="plain" label="Clearspace" checked={showFramework} onToggle={setShowFramework} />
 ```
 
-From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
 <ToggleSwitch variant="float" checked={motion.loop} onChange={(on) => setMotion((m) => ({ ...(m || newMotion()), loop: on }))} aria-label="Loop" />

@@ -70,7 +70,7 @@ export default function KnobPanel({ value, onChange, min, max, label, variant = 
         style={{ cursor: 'ns-resize', touchAction: 'none', display: 'flex', alignItems: 'center', gap: 4 }}
       >
         {label && (
-          <span className="kol-helper-8 text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>
+          <span className="kol-helper-8 text-meta" style={{ textTransform: 'uppercase', lineHeight: 1 }}>
             {label}
           </span>
         )}
@@ -87,7 +87,7 @@ export default function KnobPanel({ value, onChange, min, max, label, variant = 
       >
         {knobSvg}
         {label && (
-          <span className="kol-helper-8 text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1, minWidth: labelMinWidth }}>
+          <span className="kol-helper-8 text-meta" style={{ textTransform: 'uppercase', lineHeight: 1, minWidth: labelMinWidth }}>
             {label}
           </span>
         )}
@@ -101,13 +101,13 @@ export default function KnobPanel({ value, onChange, min, max, label, variant = 
       style={{ cursor: 'ns-resize', touchAction: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}
     >
       {bipolar && (
-        <span className="kol-helper-8 text-fg-32" style={{ lineHeight: 1 }}>
+        <span className="kol-helper-8 text-meta" style={{ lineHeight: 1 }}>
           -/+
         </span>
       )}
       {knobSvg}
       {label && (
-        <span className="kol-helper-8 text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>
+        <span className="kol-helper-8 text-meta" style={{ textTransform: 'uppercase', lineHeight: 1 }}>
           {label}
         </span>
       )}

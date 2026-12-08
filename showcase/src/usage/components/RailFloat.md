@@ -12,7 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 2 | `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx` |
+| 3 | 2 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 
 ## Import
 
@@ -22,7 +22,7 @@ import { RailFloat } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
 <RailFloat title="Layers" compact>
@@ -32,7 +32,7 @@ From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
                   <span className="flex w-full justify-end"><ToggleSwitch variant="float" checked={!!layers[k]} onChange={() => toggleLayer(k)} aria-label={label} data-layer={k} />
 ```
 
-From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
 <RailFloat title="Timeline" kind={`${tracks.length} ${tracks.length === 1 ? 'track' : 'tracks'}`} width="100%" compact>

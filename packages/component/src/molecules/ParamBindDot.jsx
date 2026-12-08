@@ -11,7 +11,7 @@ import { Tooltip } from '../utilities/Popover.jsx'
  * rows and dismissal are the Menu family's, so `items` take every Menu row key (`checked`, `divider`,
  * `heading`, `icon`, `disabled`…), not just `{ label, onClick }`.
  *
- * ON THE CONTROL RAMP. The hit box is a field's height at the same `size` (xs 22 · sm 26 · md 32) and narrow,
+ * ON THE CONTROL RAMP. The hit box is a field's height at the same `size` (xs 22 · sm 24 · md 32) and narrow,
  * so it sits in a `SettingsRow`'s trailing slot level with the control. The dot itself: xs 6 · sm 7 · md 8.
  *
  * STATES (the icon ink law — oq, never fg): at rest a hollow ring in oq-48, hover lifts it to oq-80, bound
@@ -28,15 +28,15 @@ import { Tooltip } from '../utilities/Popover.jsx'
  * @param {Array<Object>} [items=[]] - The menu rows — `{ label, onClick }` and every other Menu row key
  * @param {string} [label] - The param's name, for the accessible name ("Modulate Opacity")
  * @param {string} [tooltip] - Overrides the tooltip (default "Modulate", or "Bound · <mode>" while bound)
- * @param {'xs'|'sm'|'md'} [size='sm'] - The control rung — the hit box matches a field of this size
+ * @param {'xs'|'sm'|'md'} [size='sm'] - The control step — the hit box matches a field of this size
  * @param {'start'|'end'} [align='end'] - The menu's edge against the dot
  * @param {number} [minWidth=180] - The menu's minimum width
  * @param {string} [className] - Extra classes on the trigger
  *
  * ONE DOT, ITS LOOK THE THEME'S (plan-2026-11-29-one-set-fold W2 run 4): the hit box, the dot, its ring and the focus line are
- * `--kol-bind-*` (kol-theme `.kol-param-bind-dot`), the default theme leaving them unset (the rung's box and dot, a 1.5
+ * `--kol-bind-*` (kol-theme `.kol-param-bind-dot`), the default theme leaving them unset (the step's box and dot, a 1.5
  * ring in oq-48, oq-80 on hover and open, the quiet focus line) and `data-theme-variant="kolbox"` setting kolbox's (a 6
- * dot in a round 16 box at every rung, a 1px ring in oq-64, the accent focus line). The menu is the one `Menu` with
+ * dot in a round 16 box at every step, a 1px ring in oq-64, the accent focus line). The menu is the one `Menu` with
  * `items` (kolbox's `{ label, checked, onClick }` rows are Menu rows; the kolbox theme draws them as kolbox's menu). The
  * kolbox Menu bridge left with the Menu fold (W3): `variant="kolbox"` and `"folio"` are accepted, open the one Menu and
  * keep kolbox's place for it, under the dot from its left edge (`align` unset reads `start`). The bridge is in

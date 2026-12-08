@@ -10,16 +10,20 @@
  *     <Dropdown ... /><span>UTF-8      LF</span>
  *   </StatusBar>
  *
+ * @param {'page'} [variant] - `page`: the bar under a page (40 high, 24 in, no rule); unset, the 32 bar
  * @param {ReactNode} [left] - The text on the left
  * @param {ReactNode} [children] - The right-hand cells, 16 apart
  * @param {string} [className] - Extra classes on the bar
  */
-// eslint-disable-next-line no-unused-vars
+/* `variant="page"` (kol-fxr's writer's own bar, carried 2026-12-06 for folio's writer, plan-2026-12-06-folio-home 4.2):
+ * the bar under a page, 40 high, 24 in at each side as the page is, its cells 24 apart, on the rail ground with no rule
+ * over it, in the weight of the frame it sits in (`.kol-status-bar--page`). Any other word draws the 32 bar. */
 export default function StatusBar({ variant, left, children, className = '' }) {
+  const page = variant === 'page'
   return (
-    <div className={`kol-status-bar flex h-8 shrink-0 items-center justify-between gap-4 whitespace-pre border-t pr-2 pl-3 ${className}`.trim()}>
+    <div className={`kol-status-bar flex shrink-0 items-center justify-between whitespace-pre ${page ? 'kol-status-bar--page h-10 gap-6 px-6' : 'h-8 gap-4 border-t pr-2 pl-3'} ${className}`.trim()}>
       <p className="kol-status-bar-left min-w-0 overflow-hidden text-ellipsis">{left}</p>
-      <div className="flex shrink-0 items-center gap-4">{children}</div>
+      <div className={`flex shrink-0 items-center ${page ? 'gap-6' : 'gap-4'}`}>{children}</div>
     </div>
   )
 }

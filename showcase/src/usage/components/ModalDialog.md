@@ -12,7 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 2 | `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx` |
+| 3 | 2 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 | 3 | 2 | `kol-fxr/src/editor/app/WindowSignIn.jsx` |
 | 3 | 1 | `kol-fxr/src/deck/DeckSections.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/files/Autosave.jsx` |
@@ -34,7 +34,7 @@ import { ModalDialog } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
 <ModalDialog open={overlay === 'settings'} onClose={() => setOverlay(null)} title="Settings" variant="float" width={720}>
@@ -50,7 +50,7 @@ From `kol-fxr/src/editor/app/WindowSignIn.jsx`:
         footer={<><span className="flex-1" />
 ```
 
-From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
 <ModalDialog open={overlay === 'shortcuts'} onClose={() => setOverlay(null)} title="Shortcuts" variant="float" width={480}>

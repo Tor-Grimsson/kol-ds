@@ -1,27 +1,37 @@
-/* Folio — the document editor (Figma 234:14649 · 236:1146), /demo-4/new and /demo-4/edit/<collection>/<id>. Source and
-   preview side by side (Write · Split · Preview), Markdown shortcuts, autosave, Export (.md) and Done. Built locally in the
-   Folio look; the frame's Input · Button · SegmentedToggle are local here too. Writes go through record's dev server
-   (vite.config.js folioEditPlugin), so the editor lives on his machine only. */
+/* fxr source: kol-fxr src/writer/Writer.jsx (plan-2026-12-06-folio-home 4.2), carried as it is and drawn as fxr's writer
+   draws, box for box (his words 2026-12-06: "fxr version is more correct then what you built"). What is folio's: the page
+   (the Frame and its masthead over the editor), the menu bar row (fxr moved its menus into its wave-mark menu), the
+   router, the data (folio's client, shelf.js: the document list lists folio's shelves where fxr lists its folders), the
+   dev-only gate, the bucket snapshots (Save to Media, Save to Private) and the masthead's S. fxr's icon strip and account
+   button are fxr's app, not the writer, so neither is here. fxr's app parts are KOL's: EditorShell docked, the rails
+   KOL's docked `Rail` and `RailHeader`, their sections `LabeledControlSection` (variant editor), the status bar
+   `StatusBar` (variant page), the find bar `FindBar`, the colour picker `ColorPickerPopover`, the shortcuts sheet
+   `ShortcutsOverlay`, a rail's drag KOL's `useDragResize`; the rail top, the zoom menu and the margin fields are composed
+   from KOL's Button, ButtonSplit, Menu and Input as fxr's RightRailTop, MenuZoom and number field compose them.
+   /new and /edit/<collection>/<id>. */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
-import Rich, { withFonts, withoutFonts } from './Rich'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import Rich, { withFonts, withoutFonts, lorem, LOREM_SENTENCE, LOREM_PARAGRAPH, LOREM_WRAP, CANVASES, groundOf, paperTheme } from './Rich'
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Icon } from './parts'
-import { SHELVES, findDoc } from './shelf'
-import { Frame, Masthead, SearchOverlay, useSearchKey } from './Chrome'
-import { ago, useSKey, useSettings, setSettings, CanvasTheme } from './settings'
+import { SHELVES, findDoc, urlOf } from './shelf'
+import { Frame, SearchOverlay, useSearchKey } from './Chrome'
+import FolioBrowser from './Browser'
+
+/* the app strip at the writer's left (fxr's icon strip): back to the library, and writing */
+const STRIP = [{ icon: 'library', path: '/', label: 'Library' }, { icon: 'edit', path: '/new', label: 'Write' }]
+import { ago, useSettings, setSettings, CanvasTheme } from './settings'
 import { fenceOf, CodeLine, CODE_LANGS, prismOf, useCodeTheme } from './Fence'
-import { Button, CodeBlock, Dropdown, Figure, Input, Menu, TabsRow, Textarea, Tooltip } from '@kolkrabbi/kol-component'
-import { MenuBar } from '@kolkrabbi/kol-shell'
-import { FindBar, StatusBar, NewOverlay, LibraryTree, CommandPalette, folioItems, folioMenus } from './EditorChrome'
+import { Button, ButtonSplit, CodeBlock, ColorInputRow, ColorPickerPopover, Dropdown, EditorShell, Figure, FindBar, Input, LabeledControl, LabeledControlSection, Menu, Rail, RailHeader, ShortcutsOverlay, StatusBar, TabsRow, Textarea, Tooltip, useDragResize } from '@kolkrabbi/kol-component'
+import { RailLibrary, CommandPalette, ToolRow, menuItems, barMenus } from './EditorChrome'
 import CodeEditor, { formatDocument } from './CodeEditor'
 import { undo as cmUndo, redo as cmRedo, toggleComment, selectAll as cmSelectAll } from '@codemirror/commands'
 import { foldAll, unfoldAll } from '@codemirror/language'
 import { nextDiagnostic, openLintPanel } from '@codemirror/lint'
 import { figureOf, ImagePicker, embeds, pastedImage } from './Media'
-import { urlOf } from './shelf'
 import { client } from './client'
+import { mdOf } from './toMd.js'
 
 /* the data seam (client.js): record's dev-server endpoints, now the client's verbs */
 const post = (verb, body) => client()[verb](body)
@@ -30,13 +40,21 @@ const post = (verb, body) => client()[verb](body)
 const MARKED = /^(#{1,6}\s|>|```|\[.*\]\(.*\)\s*$)/
 /* inside a line: `code`, **bold**, *italic*, [links](…) — same characters, only coloured, so the caret stays aligned */
 const TOKEN = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*\s][^*]*\*|\[[^\]]+\]\([^)]*\))/g
-const Tokens = ({ line }) => line.split(TOKEN).map((part, i) => (i % 2 ? <span key={i} className="text-folio-green">{part}</span> : part))
+const Tokens = ({ line }) => line.split(TOKEN).map((part, i) => (i % 2 ? <span key={i} className="text-accent">{part}</span> : part))
 const STARTER = '# Untitled\n\nA first line.\n'
+/* folio's bucket snapshots (W15): the two buckets its client uploads to */
 const BUCKET_LABEL = { r2: 'Media', private: 'Private' }
 /* three formats (user, 2026-11-04: "Markdown, Text, Code"); Text is rich or plain, switched any time like TextEdit's
    Make Plain Text ⇧⌘T — not a choice made once */
-const FORMATS = [['md', 'Markdown'], ['text', 'Text'], ['code', 'Code']]
-const kindOf = (f) => (f === 'rich' || f === 'txt' ? 'text' : f)
+/* Text first: it is what Write opens on */
+/* two formats (the user, 2026-11-28: "only 2 buttons TEXT and CODE, what is markdown? either its text or code"):
+   Markdown is one of Code's languages, the first in its picker (plan 66 2.1). Stored, a Markdown file is still `md` */
+const FORMATS = [['text', 'Text'], ['code', 'Code']]
+const kindOf = (f) => (f === 'rich' || f === 'txt' ? 'text' : 'code')
+/* Code's languages as the footer's picker and the Format menu list them: Markdown first */
+const LANGUAGES = [['md', 'Markdown'], ...CODE_LANGS.map(([e, , label]) => [e, label])]
+/* Text to Markdown (MW7): toMd.js, given the page's HTML as nodes */
+const toMd = (html) => { const d = document.createElement('div'); d.innerHTML = html; return mdOf(d) }
 const toPlain = (html) => { const d = document.createElement('div'); d.innerHTML = html.replace(/<\/(p|h\d|li|blockquote|div)>/gi, '$&\n'); return (d.textContent ?? '').replace(/\n{3,}/g, '\n\n') }
 /* a new file's first lines, per format and language (16.4) */
 const CODE_START = { js: '// untitled.js\n\n', jsx: 'export default function Untitled() {\n  return <div />\n}\n', ts: '// untitled.ts\n\n', json: '{\n  \n}\n', css: '/* untitled.css */\n\n', py: '# untitled.py\n\n', sh: '#!/usr/bin/env bash\n\n', yaml: '# untitled.yaml\n\n' }
@@ -52,7 +70,7 @@ const Found = ({ line, finder }) => {
   const parts = []
   let at = 0
   for (const m of line.matchAll(finder)) {
-    parts.push(line.slice(at, m.index), <mark key={m.index} className="rounded-[2px] bg-[color-mix(in_oklab,var(--kol-reader-green)_30%,transparent)] text-inherit">{m[0]}</mark>)
+    parts.push(line.slice(at, m.index), <mark key={m.index} className="rounded-xs bg-accent-tint text-inherit">{m[0]}</mark>)
     at = m.index + m[0].length
   }
   parts.push(line.slice(at))
@@ -73,26 +91,24 @@ const SHORTCUTS = [
 
 /* the preview, set as the frame's right pane */
 const PREVIEW = {
-  h1: ({ children }) => <h1 className="text-[34px] font-bold leading-[38px] tracking-[-1.2px]">{children}</h1>,
-  h2: ({ children }) => <h2 className="mt-[16px] text-[20px] font-bold leading-[26px]">{children}</h2>,
-  h3: ({ children }) => <h3 className="mt-[8px] text-[16px] font-bold leading-[22px]">{children}</h3>,
-  p: ({ node, children }) => (node?.children?.length === 1 && node.children[0].tagName === 'img' ? <>{children}</> : <p className="text-[14px] leading-[22px] [h1+&]:text-folio-muted">{children}</p>),
-  ul: ({ children }) => <ul className="flex list-disc flex-col pl-[18px] text-[14px] leading-[28px] marker:text-folio-ink">{children}</ul>,
-  ol: ({ children }) => <ol className="flex list-decimal flex-col pl-[18px] text-[14px] leading-[28px]">{children}</ol>,
+  /* headings and body are index.css `.kol-folio-write`, the styleset Text's page shares (plan 65 W7) */
+  p: ({ node, children }) => (node?.children?.length === 1 && node.children[0].tagName === 'img' ? <>{children}</> : <p className="[h1+&]:text-muted">{children}</p>),
+  ul: ({ children }) => <ul className="flex flex-col pl-4.5 marker:text-text">{children}</ul>,
+  ol: ({ children }) => <ol className="flex flex-col pl-4.5">{children}</ol>,
   strong: ({ children }) => <b className="font-semibold">{children}</b>,
-  blockquote: ({ children }) => <blockquote className="border-l-2 border-folio-green bg-folio-mint px-[20px] py-[13px] text-[14px] leading-[22px] text-folio-green [&_p]:text-folio-green">{children}</blockquote>,
+  blockquote: ({ children }) => <blockquote className="border-l-2 border-accent bg-accent-tint px-5 py-3.25 text-sm leading-5.5 text-accent [&_p]:text-accent">{children}</blockquote>,
   pre: ({ children }) => {
     const dark = useCodeTheme() === 'dark'
     const fence = fenceOf(children)
-    return fence ? <CodeBlock header {...fence} dark={dark} /> : <pre className="overflow-x-auto bg-[color-mix(in_oklab,var(--kol-reader-ink)_6%,var(--kol-reader-paper))] px-[16px] py-[12px] font-[family-name:var(--kol-font-family-mono)] text-[12px] leading-[24px] [&_code]:bg-transparent [&_code]:p-0">{children}</pre>
+    return fence ? <CodeBlock variant="folio" {...fence} dark={dark} /> : <pre className="overflow-x-auto bg-field px-4 py-3 font-mono text-value leading-6 [&_code]:bg-transparent [&_code]:p-0">{children}</pre>
   },
-  code: ({ children }) => <code className="rounded-[3px] bg-[color-mix(in_oklab,var(--kol-reader-ink)_8%,transparent)] px-[5px] py-[1px] font-[family-name:var(--kol-font-family-mono)] text-[12px]">{children}</code>,
-  a: ({ href, children }) => <a href={href} target="_blank" rel="noreferrer" className="text-[14px] leading-[22px] text-folio-green underline">{children}</a>,
-  table: ({ children }) => <table className="w-full border-collapse text-[13px]">{children}</table>,
-  th: ({ children }) => <th className="border-b border-folio-ink py-[6px] pr-[12px] text-left">{children}</th>,
-  td: ({ children }) => <td className="border-b border-folio-rule py-[6px] pr-[12px] align-top">{children}</td>,
-  hr: () => <hr className="border-folio-rule" />,
-  img: (props) => <Figure {...figureOf(props)} />,
+  code: ({ children }) => <code className="rounded-xs bg-field px-1.25 py-px font-mono text-value">{children}</code>,
+  a: ({ href, children }) => <a href={href} target="_blank" rel="noreferrer" className="text-accent underline">{children}</a>,
+  table: ({ children }) => <table className="w-full border-collapse text-document">{children}</table>,
+  th: ({ children }) => <th className="border-b border-text py-1.5 pr-3 text-left">{children}</th>,
+  td: ({ children }) => <td className="border-b border-border py-1.5 pr-3 align-top">{children}</td>,
+  hr: () => <hr className="border-border" />,
+  img: (props) => <Figure variant="folio" {...figureOf(props)} />,
 }
 
 /* the field and the tool button wear kolbox's look (plan-2026-11-23 W8.2): Input kolbox, Button kolbox ghost */
@@ -100,6 +116,8 @@ const Field = (props) => <Input variant="kolbox" {...props} />
 const Tool = ({ icon, children, ...rest }) => (
   <Button variant="kolbox" tone="ghost" iconLeft={icon} pressed={rest['aria-pressed']} {...rest} className="shrink-0 whitespace-nowrap">{children}</Button>
 )
+
+/* the tool row (ToolRow) moved to EditorChrome.jsx (plan 68 2.1), so the type lab's screen draws the same one */
 
 /* the shortcut reference the rail lists */
 const KEYS = [
@@ -113,7 +131,7 @@ const KEYS = [
 function shortcutsFor(format) {
   const everywhere = ['Everywhere', [
     ['Save now', '⌘S'], ['Undo', '⌘Z'], ['Redo', '⇧⌘Z'], ['Cut, copy, paste', '⌘X ⌘C ⌘V'], ['Select all', '⌘A'],
-    ['Find & replace', '⌘F'], ['Next, previous match', '↩ ⇧↩'], ['Command list', '⇧⌘P or F1'], ['Open the Rail at Shortcuts', 'S or ⌥S'],
+    ['Find & replace', '⌘F'], ['Next, previous match', '↩ ⇧↩'], ['Command list', '⇧⌘P or F1'], ['Shortcuts', 'S or ⌥S'],
     ['The menu for what is under the pointer', 'right-click'],
   ]]
   const bands = ['Show and hide', [['Writing mode', keyOf('W')], ...BANDS.filter(([k]) => k !== 'ruler' || format === 'Rich text').map(([, l, key]) => [l, keyOf(key)])]]
@@ -121,7 +139,7 @@ function shortcutsFor(format) {
     ['Bold', '⌘B'], ['Italic', '⌘I'], ['Link', '⌘K'], ['Indent, outdent', 'Tab ⇧Tab'],
     ...KEYS.filter(([what]) => !['Save now', 'Shortcuts (opens the rail)', 'Settings rail', 'Bold', 'Italic', 'Link'].includes(what)).map(([what, md, key]) => [what, key, md]),
   ]] : format === 'Rich text' ? ['Text', [
-    ['Bold, italic, underline', '⌘B ⌘I ⌘U'], ['Make plain text', '⇧⌘T'],
+    ['Bold, italic, underline', '⌘B ⌘I ⌘U'], ['List level deeper', '⇥'], ['List level back', '⇧⇥'], ['Make plain text', '⇧⌘T'],
   ]] : format === 'Plain text' ? ['Text', [
     ['Make rich text', '⇧⌘T'], ['Indent, outdent', 'Tab ⇧Tab'],
   ]] : ['Code', [
@@ -134,6 +152,8 @@ function shortcutsFor(format) {
   ]]
   return [own, everywhere, bands]
 }
+/* the same rows as the sheet's sections (WindowShortcuts `sections`): a row's keys, or its Markdown when it has none */
+const sheetOf = (format) => shortcutsFor(format).map(([section, rows]) => ({ section, items: rows.map(([label, keys, md], i) => ({ id: `${section}-${i}`, label, keys: keys || md })) }))
 
 /* Details (user, 2026-11-04: "yes detail button"): the frontmatter the library reads — date, language, description —
    as a form; it writes or updates the --- block at the top and leaves every other line of it as it was */
@@ -152,64 +172,119 @@ function writeFm(src, fields) {
 }
 const LANGS = ['is', 'en', 'de']
 
-/* the editor's settings rail (user, 2026-11-04: "siderail settings … where we can reference"): the shortcut reference,
-   the details (written live into the --- block) and the document — shelf, format, file, counts. Toggled from the
-   toolbar; its open state is kept per viewer. */
-function EditorRail({ source, onApply, isMd, shelf, onShelf, format, fileName, words, lines }) {
+/* the right rail's sections (user, 2026-11-04: "siderail settings … where we can reference"; plan 65 4.2: drawn as the
+   Editor's Properties are): Document (shelf, format, file, counts) and, in Markdown, Details (written live into the ---
+   block), each a LabeledControlSection of LabeledControl rows. The Rail and its top row are the shell's. */
+function DocumentSections({ source, onApply, isMd, shelf, onShelf, format, fileName, words, lines }) {
   const fm = readFm(source)
   const langs = (fm.lang ?? '').toLowerCase().split(/[-,\s]+/).filter(Boolean)
   const set = (fields) => onApply(writeFm(source, { date: fm.date ?? '', lang: langs.join(', '), description: fm.description ?? '', ...fields }))
-  const Head = ({ children }) => <p className="kol-reader-label border-b border-folio-ink pb-[10px] text-folio-muted">{children}</p>
+  /* a bare value starts where a field's text does (plan 66 6.1): the kolbox field's 1 of line and 8 of padding, the
+     line unseen */
+  const Value = ({ children }) => <span className="min-w-0 flex-1 truncate border border-transparent px-2 text-text">{children}</span>
   return (
-    <aside aria-label="Editor settings" className="flex min-h-0 min-w-0 flex-col gap-[28px] overflow-y-auto overscroll-contain border-l border-folio-rule px-[24px] pb-[40px] pt-[24px]">
-      <div className="flex flex-col gap-[10px]">
-        <Head>Document</Head>
-        <div className="kol-reader-meta flex items-center justify-between gap-[12px]"><span className="text-folio-muted">Shelf</span>
-          <Dropdown variant="kolbox" ariaLabel="Shelf" align="right" value={shelf} onChange={onShelf} options={SHELVES.map((x) => ({ value: x.id, label: x.label }))} />
-        </div>
-        <p className="kol-reader-meta flex justify-between"><span className="text-folio-muted">Format</span><span>{format}</span></p>
-        <p className="kol-reader-meta flex justify-between gap-[12px]"><span className="text-folio-muted">File</span><span className="truncate">{fileName}</span></p>
-        <p className="kol-reader-meta flex justify-between"><span className="text-folio-muted">Length</span><span>{words} words, {lines} lines</span></p>
-      </div>
+    <>
+      <LabeledControlSection variant="editor" label="Document">
+        {/* the document's shelf (fxr: its folder, plan 66 6.2): folio's shelves, as the masthead lists them */}
+        <LabeledControl variant="kolbox" horizontal label="Shelf">
+          <Dropdown variant="kolbox" ariaLabel="Shelf" className="min-w-0 flex-1" value={shelf} onChange={onShelf} options={SHELVES.map((x) => ({ value: x.id, label: x.label }))} />
+        </LabeledControl>
+        <LabeledControl variant="kolbox" horizontal label="Format"><Value>{format}</Value></LabeledControl>
+        <LabeledControl variant="kolbox" horizontal label="File"><Value>{fileName}</Value></LabeledControl>
+        <LabeledControl variant="kolbox" horizontal label="Length"><Value>{words} words, {lines} lines</Value></LabeledControl>
+      </LabeledControlSection>
       {isMd && (
-        <div className="flex flex-col gap-[12px]">
-          <Head>Details</Head>
-          <label className="flex flex-col gap-[6px]">
-            <span className="kol-reader-meta text-folio-muted">Date</span>
-            <Field type="date" value={/^\d{4}-\d{2}-\d{2}$/.test(fm.date ?? '') ? fm.date : ''} onChange={(e) => set({ date: e.target.value })} />
-          </label>
-          <div className="flex flex-col gap-[6px]">
-            <span className="kol-reader-meta text-folio-muted">Language</span>
-            <div className="flex gap-[6px]">
-              {LANGS.map((l) => {
-                const on = langs.includes(l)
-                return <Button variant="kolbox" key={l} pressed={on} aria-pressed={on} onClick={() => set({ lang: (on ? langs.filter((x) => x !== l) : [...langs, l]).join(', ') })} className="flex-1 uppercase">{l}</Button>
-              })}
-            </div>
-          </div>
-          <label className="flex flex-col gap-[6px]">
-            <span className="kol-reader-meta text-folio-muted">Description</span>
-            <Textarea variant="kolbox" value={fm.description ?? ''} onChange={(e) => set({ description: e.target.value })} rows={3} className="[&_textarea]:resize-none!" />
-          </label>
-        </div>
+        <LabeledControlSection variant="editor" label="Details">
+          <LabeledControl variant="kolbox" label="Date">
+            <Field type="date" value={/^\d{4}-\d{2}-\d{2}$/.test(fm.date ?? '') ? fm.date : ''} onChange={(e) => set({ date: e.target.value })} className="min-w-0 flex-1" />
+          </LabeledControl>
+          <LabeledControl variant="kolbox" label="Language">
+            {LANGS.map((l) => {
+              const on = langs.includes(l)
+              return <Button variant="kolbox" key={l} pressed={on} aria-pressed={on} onClick={() => set({ lang: (on ? langs.filter((x) => x !== l) : [...langs, l]).join(', ') })} className="flex-1 uppercase">{l}</Button>
+            })}
+          </LabeledControl>
+          <LabeledControl variant="kolbox" label="Description">
+            <Textarea variant="kolbox" value={fm.description ?? ''} onChange={(e) => set({ description: e.target.value })} rows={3} className="min-w-0 flex-1 resize-none" />
+          </LabeledControl>
+        </LabeledControlSection>
       )}
-      {/* every key the editor answers to, for this format (user, 2026-11-04: "its called SHORTCUTS") */}
-      <div className="flex flex-col gap-[2px]">
-        <Head>Shortcuts</Head>
-        {shortcutsFor(format).map(([group, rows]) => (
-          <div key={group} className="flex flex-col">
-            <p className="kol-reader-meta pb-[4px] pt-[14px] font-semibold text-folio-muted">{group}</p>
-            {rows.map(([what, keys, md]) => (
-              <div key={what} className="kol-reader-meta grid grid-cols-[1fr_auto] items-baseline gap-x-[10px] py-[6px]">
-                <span className="font-semibold">{what}{md && keys && <span className="ml-[6px] font-normal text-folio-muted">{keys}</span>}</span>
-                {md ? <code className="font-[family-name:var(--kol-font-family-mono)] text-folio-green">{md}</code> : <span className="text-folio-muted">{keys}</span>}
-              </div>
-            ))}
-          </div>
-        ))}
-        <p className="kol-reader-meta mt-[10px] text-folio-muted">Letters work as they are when you are not typing; while writing, hold ⌥ with the letter.</p>
+      {/* the shortcuts left the rail (plan 65 4.1): S, or ⌥S while writing, opens fxr's shortcuts sheet with them */}
+    </>
+  )
+}
+
+/* the zoom's look in the rail's second row (RightRail's RAIL_ZOOM), lit while its menu is open: the selected tile and its
+   text (plan 66 1.2, Figma's open zoom, the split button's arrow) in place of the field's fill */
+const RAIL_ZOOM_LIT = 'font-(family-name:--kol-font-family-sans) bg-transparent hover:bg-field [&_.kol-dd-caret--kolbox]:text-text aria-expanded:bg-(--kol-folio-selected) aria-expanded:text-(--kol-folio-on-selected) aria-expanded:[&_.kol-dd-caret--kolbox]:text-(--kol-folio-on-selected)'
+/* the zoom's look at rest (fxr RightRail's RAIL_ZOOM): plain text and its chevron in the ink, the field fill on hover or
+   while open */
+const RAIL_ZOOM = 'font-(family-name:--kol-font-family-sans) bg-transparent hover:bg-field aria-expanded:bg-field [&_.kol-dd-caret--kolbox]:text-text'
+
+/* the zoom menu (fxr's MenuZoom, as Write opens it: `under` and `select`): KOL's Menu under the field, its right edge on
+   the field's, 4 below, 199 wide; at its head an Input holding the live percent (a number and Enter zooms to it, focused
+   and selected on open), then the zoom rows, then the show and hide rows under a line */
+const ZOOM_W = 199
+function ZoomMenu({ anchor, open, onClose, zoom = 1, onZoom, rows, groups = [] }) {
+  const pct = `${Math.round(zoom * 100)}%`
+  const [draft, setDraft] = useState(null)
+  const fieldAt = useRef(null)
+  const at = useMemo(() => ({
+    getBoundingClientRect() { const r = anchor?.current?.getBoundingClientRect() ?? new DOMRect(); return { left: r.right - ZOOM_W, right: r.right, top: r.top, bottom: r.bottom, width: ZOOM_W, height: r.height } },
+    contains: (t) => !!anchor?.current?.contains(t),
+  }), [anchor])
+  useEffect(() => {
+    if (!open) return
+    const id = requestAnimationFrame(() => { const el = fieldAt.current?.querySelector('input'); el?.focus(); el?.select() })
+    return () => cancelAnimationFrame(id)
+  }, [open])
+  return (
+    <Menu variant="kolbox" aria-label="Zoom" anchor={at} open={open} onClose={onClose} groups={[rows, ...groups]} onSelect={(row) => row.run?.()} placement="bottom-start" panelClassName="w-[199px]">
+      <div ref={fieldAt} className="flex shrink-0" data-menu-field data-chosen>
+        <Input variant="kolbox" aria-label="Zoom" className="flex-1" value={draft ?? pct} onChange={(e) => setDraft(e.target.value)} onBlur={() => setDraft(null)}
+          onKeyDown={(e) => {
+            if (e.key !== 'Enter') return
+            e.preventDefault()
+            const n = parseFloat(draft ?? pct)
+            if (Number.isFinite(n) && n > 0) onZoom(n / 100)
+            setDraft(null)
+            onClose?.()
+          }} />
       </div>
-    </aside>
+    </Menu>
+  )
+}
+
+/* the page's own section (plan 66 3.1, 7.1), under Document: Paper and Ink at its head, each the Editor's Page row
+   (Canvas.jsx: the kolbox ColorInputRow opening KOL's picker, ColorPickerPopover, which fxr's PopoverSolid was carried from) under its name, then in Text the four
+   margins as the Editor's number cells (fxr's Field: the kolbox Input, hugging), and Reset in its head as the Editor's section actions are (Effects' Reset to
+   defaults). No opacity segment: beside the row's name the rail's column is 124 wide, and the hex was cut to four
+   digits with it. `margins`: the numbers on the page now (the view's own where the document has none); unset, no
+   margin rows */
+const hexOf = (c) => (c ? `#${String(c).replace('#', '').slice(0, 6).toUpperCase()}` : null)
+export function ColorRow({ label, value, onChange }) {
+  return (
+    <LabeledControl variant="kolbox" horizontal label={label}>
+      <div className="min-w-0 flex-1">
+        <ColorInputRow variant="kolbox" picker={ColorPickerPopover} clearable label={label} value={hexOf(value)} resolved={hexOf(value)} opacity={null} onChange={(v) => onChange(hexOf(v))} />
+      </div>
+    </LabeledControl>
+  )
+}
+export const MARGINS = [['l', 'Left'], ['r', 'Right'], ['t', 'Top'], ['b', 'Bottom']]
+function PageSection({ page, onPage, margins, defaults }) {
+  const set = (k) => (v) => onPage((p) => { const n = { ...p }; if (v) n[k] = v; else delete n[k]; return n })
+  return (
+    <LabeledControlSection variant="editor" label="Page" end={margins && <Button variant="kolbox" iconOnly="refresh" aria-label="Reset margins" onClick={() => onPage((p) => { const { margins: _m, ...rest } = p; return defaults ? { ...rest, margins: { ...defaults } } : rest })} className="size-4! rounded-xs" />}>
+      <ColorRow label="Paper" value={page.paper} onChange={set('paper')} />
+      <ColorRow label="Ink" value={page.ink} onChange={set('ink')} />
+      {margins && MARGINS.map(([k, label]) => (
+        <LabeledControl key={k} variant="kolbox" horizontal label={label}>
+          {/* fxr's number cell (its properties Field): the kolbox Input hugging its value, Enter or leaving commits */}
+          <Input variant="kolbox" hug aria-label={`${label} margin`} value={Math.round(margins[k])} onCommit={(text) => { const n = parseFloat(text); if (Number.isFinite(n)) onPage((p) => ({ ...p, margins: { ...p.margins, [k]: Math.max(0, Math.min(400, Math.round(n))) } })) }} className="w-full" />
+        </LabeledControl>
+      ))}
+    </LabeledControlSection>
   )
 }
 
@@ -235,14 +310,20 @@ const MOVED = new Set()
 /* 19.7 — every band shows or hides on one letter, like S and comma: the bare key outside a field, ⌥ and the key while
    writing (user, 2026-11-04: "T tabs H header M menu B toolbar F footer L library rail is , and R ruler"). The Rails
    keep their own settings (Library · Rail buttons); the rest live in `hidden`. */
-const BANDS = [['tabs', 'Tabs', 'T'], ['head', 'Document header', 'H'], ['menus', 'Menu bar', 'M'], ['tools', 'Toolbar', 'B'], ['foot', 'Footer', 'F'], ['tree', 'Library', 'L'], ['rail', 'Rail', ','], ['ruler', 'Ruler', 'R']]
+/* plan 65 2.2: the document header and the menu bar are gone (the name is the library rail's header, the menus the wave
+   mark's), so H and M left the list */
+/* the two rails are on [ and ] (the user, 2026-11-28: "left and right sould open on [ and ] not L and whatever") */
+/* folio keeps its menu bar (fxr moved its menus into its main menu), so M hides and shows it */
+const BANDS = [['tools', 'Toolbar', 'B'], ['foot', 'Footer', 'F'], ['tree', 'Library', '['], ['rail', 'Rail', ']'], ['ruler', 'Ruler', 'R']]
+/* a band's key as the keyboard reports it: the key's place, so a layout that moves the character keeps the key */
+const codeOf = (key) => ({ '[': 'BracketLeft', ']': 'BracketRight' }[key] ?? `Key${key}`)
 const RAILS = { tree: 'editorTree', rail: 'editorRail' }
 const flipBand = (k) => setSettings((st) => (RAILS[k] ? { [RAILS[k]]: !st[RAILS[k]] } : { hidden: { ...st.hidden, [k]: !st.hidden?.[k] } }))
 /* W — writing mode ("take Tabs, Header and Menu and close rails if open"); W again puts back what was there */
 const flipWriting = () => setSettings((st) => (st.writing
   ? { ...st.writing, writing: null }
-  : { writing: { hidden: st.hidden ?? {}, editorTree: st.editorTree, editorRail: st.editorRail }, hidden: { ...st.hidden, tabs: true, head: true, menus: true }, editorTree: false, editorRail: false }))
-const keyOf = (key) => (key === ',' ? ',' : `${key} or ⌥${key}`)
+  : { writing: { hidden: st.hidden ?? {}, editorTree: st.editorTree, editorRail: st.editorRail }, editorTree: false, editorRail: false }))
+const keyOf = (key) => `${key} or ⌥${key}`
 
 /* the document tabs (13.3), kept per viewer: [{ path, label }] */
 function useTabs(path, label) {
@@ -263,13 +344,39 @@ function useTabs(path, label) {
 
 /* each document its own editor: an address is its key; every visit to /demo-4/new is a new document (the router's
    location key), and a new document keeps its editor through its first save (ALIAS) */
-export default function FolioWriteRoute() {
+export default function WriterRoute() {
   const { pathname, key, search } = useLocation()
   /* the first location of a page load is keyed "default" by the router — give it this load's own id; once it is
      chosen, a new document carries that id as ?d= (19.1), so its tab returns to it instead of starting another */
   const d = pathname === '/new' ? new URLSearchParams(search).get('d') : null
   const k = ALIAS.keys[pathname] ?? (pathname === '/new' ? `new:${d ?? (key === 'default' ? BOOT : key)}` : pathname)
+  /* folio's: writing goes through the client his dev server answers, so a built copy is read-only */
+  if (!import.meta.env.DEV) return <ReadOnly />
   return <FolioWrite key={k} routeKey={k} />
+}
+
+function ReadOnly() {
+  return (
+    <FolioBrowser place="new" crumbs={['Library', 'New document']}>
+      <p className="kol-ui-body px-8 pt-8 text-muted">Writing lives on the dev machine — this copy of the library is read-only.</p>
+    </FolioBrowser>
+  )
+}
+
+/* a rail's width by a drag (fxr's RailResize, on KOL's useDragResize, its `line` handle): no line drawn, the pointer
+   turns to the two arrows over the inner edge, a drag sizes it, a double press puts it back. The size lives in
+   `--<token>-w` on the root (index.css holds its default, floor and step) and reaches the docked Rail through
+   `--kol-rail-docked-w` on this wrapper */
+function RailSize({ token, side, children }) {
+  const ref = useRef(null)
+  const { grabProps } = useDragResize(ref, { token, side, persistWidth: true, variant: 'line' })
+  const reset = () => grabProps.onKeyDown({ key: 'Home', preventDefault() {} })
+  return (
+    <div ref={ref} className="relative flex h-full shrink-0" style={{ '--kol-rail-docked-w': `var(--${token}-w)` }} data-rail-size={side}>
+      {children}
+      <div {...grabProps} onDoubleClick={reset} aria-label="Resize rail" className={`absolute inset-y-0 z-20 w-2 cursor-col-resize outline-none ${side === 'left' ? '-right-1' : '-left-1'}`} data-rail-edge={side} />
+    </div>
+  )
 }
 
 function FolioWrite({ routeKey }) {
@@ -277,33 +384,49 @@ function FolioWrite({ routeKey }) {
   const id = useParams()['*']
   const existing = collection ? findDoc(collection, id) : null
   const navigate = useNavigate()
-  const [searching, setSearching] = useState(false)
-  useSearchKey(setSearching)
 
   const location = useLocation()
   const isNew = location.pathname === '/new'
   const memory = isNew ? SESSION.get(routeKey) : (SESSION.get(location.pathname) ?? SESSION.get(routeKey))
   /* W18 — the right half of a split is this editor in a frame (?pane): no tabs of its own */
   const pane = new URLSearchParams(location.search).has('pane')
-  /* 16.3 — a new document asks what it is first */
-  const [choosing, setChoosing] = useState(isNew && !memory && !pane)
+  /* 16.3 had a new document ask what it is first, in a window over the page. His rulings (2026-11-28: "when you enter
+     write we dont want this overlay modal", "text edit should be default"): Write opens straight on a new Text document;
+     the format is changed from the Format menu or the footer's format picker. The window is in
+     _tmp/2026-11-28-plan65/retired/. */
   /* this document's address: a new one is /demo-4/new?d=<its id> */
   const here = isNew ? `/new?d=${routeKey.slice(4)}` : location.pathname
-  useEffect(() => { if (isNew && !choosing && !pane && location.pathname + location.search !== here) navigate(here, { replace: true }) }, [choosing])
+  useEffect(() => { if (isNew && !pane && location.pathname + location.search !== here) navigate(here, { replace: true }) }, [])
   const [file, setFile] = useState(memory?.file ?? existing?.file ?? null)
   const [where, setWhere] = useState(memory?.where ?? (existing ? { collection: existing.collection, id: existing.id } : null))
-  const [source, setSource] = useState(memory?.source ?? existing?.source ?? STARTER)
-  const [name, setName] = useState(memory?.name ?? (existing ? existing.id.split('/').pop() : ''))
-  const [shelf, setShelf] = useState(memory?.shelf ?? existing?.own?.shelf ?? existing?.shelf ?? 'self')
+  /* a new document is Text (plan 65 W3), so it starts empty: Text's starter is no text */
+  const [source, setSource] = useState(memory?.source ?? existing?.source ?? starterOf('rich'))
+  /* the name given with Rename… (none for a stored document: its title is the stored one) */
+  const [name, setName] = useState(memory?.name ?? '')
+  /* a stored document's shelf (his edit first, then the library's) wins over the tab's memory (fxr: its folder) */
+  const [shelf, setShelf] = useState(existing?.own?.shelf ?? existing?.shelf ?? memory?.shelf ?? 'self')
   const [mode, setMode] = useState('split')
-  const { editorRail: rail, editorTree: tree, editorPair: pair, theme, palette, accent, canvas = 'match', hidden = {}, writing, codeZoom = 100, codeMap = false } = useSettings()
-  /* View → Canvas: the writing surface light or dark whatever the theme; the chrome keeps the theme */
-  const canvasTheme = canvas === 'match' ? theme : canvas
-  useSKey(() => setSettings({ editorRail: true }))
+  const { editorRail: rail, editorTree: tree, editorPair: pair, theme, palette, accent, hidden = {}, writing, codeZoom = 100, codeMap = false } = useSettings()
+  /* the page's own settings, saved with the document beside its source (plan 66 3.1, 7.1): { margins: { l, r, t, b },
+     paper, ink }, each unset for the app's own. A new document starts from Settings' Write section (7.2) */
+  /* fxr starts a new one from its app settings; folio has none, so a new page starts unset */
+  const writePage = null
+  const [page, setPage] = useState(() => memory?.page ?? (existing ? existing.page ?? {} : structuredClone(writePage ?? {})))
+  const onPage = (fn) => { dirty.current = true; setPage((p) => (typeof fn === 'function' ? fn(p) : fn)) }
+  /* View › Light canvas, Dark canvas are the two quick pairs of Paper and Ink; Canvas matches the theme clears them. The
+     page's ground alone takes them (the user, 2026-11-28: "should only be the canvas"): the ruler over it and the rest
+     of the frame stay the app's */
+  const canvas = !page.paper && !page.ink ? 'match' : Object.keys(CANVASES).find((k) => CANVASES[k].paper === page.paper && CANVASES[k].ink === page.ink) ?? null
+  const canvasTheme = paperTheme(page) ?? theme
+  const ground = groundOf(page)
+  /* the editor's shortcuts sheet (fxr's, plan 65 4.1) opens from Help; S is the masthead's, which lists folio's keys.
+     ⌘K is Link here, as in fxr: search is the masthead's button */
+  const [keysOpen, setKeysOpen] = useState(false)
+  const [searching, setSearching] = useState(false)
   /* 19.7 — the band letters and W (the rule useSKey keeps: bare outside a field, ⌥ while writing); 19.5 — ⇧⌘P or F1 opens the command list */
   const [commands, setCommands] = useState(false)
   useEffect(() => {
-    const codes = Object.fromEntries(BANDS.filter(([, , key]) => key !== ',').map(([k, , key]) => [`Key${key}`, k]))
+    const codes = Object.fromEntries(BANDS.map(([k, , key]) => [codeOf(key), k]))
     const on = (e) => {
       if (e.key === 'F1' || ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'p')) { e.preventDefault(); setCommands(true); return }
       const band = codes[e.code], writing = e.code === 'KeyW'
@@ -314,11 +437,11 @@ function FolioWrite({ routeKey }) {
     addEventListener('keydown', on)
     return () => removeEventListener('keydown', on)
   }, [])
-  useSKey(() => setSettings((st) => ({ editorRail: !st.editorRail })), ['Comma'])
   /* the format (user, 2026-11-04): Markdown, Plain text or Code — chosen before the first save; after it, the file's
      extension decides */
-  const [format, setFormat] = useState(memory?.format ?? existing?.format ?? 'md')
-  const [ext, setExt] = useState(memory?.ext ?? existing?.ext ?? 'js')
+  /* a document of the library carries no format of its own: it is Markdown (folio's), a new one Text (fxr's) */
+  const [format, setFormat] = useState(memory?.format ?? (existing ? existing.format ?? 'md' : 'rich'))
+  const [ext, setExt] = useState(memory?.ext ?? existing?.ext ?? 'md')
   const isMd = format === 'md'
   const isRich = format === 'rich'
   const extension = extOf(format, ext)
@@ -332,7 +455,10 @@ function FolioWrite({ routeKey }) {
   const scroller = useRef(null)
   const dirty = useRef(false)
 
-  const title = (isMd && /^#\s+(.+)$/m.exec(source)?.[1]?.trim()) || (isRich && /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(source)?.[1]?.replace(/<[^>]+>/g, '').trim()) || existing?.title || (name ? name.replace(/\.\w+$/, '') : 'Untitled')
+  /* the title (MW3): the first heading while there is one, else the name given with Rename…, else the stored one; each
+     save carries it */
+  const heading1 = (isMd && /^#\s+(.+)$/m.exec(source)?.[1]?.trim()) || (isRich && /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(source)?.[1]?.replace(/<[^>]+>/g, '').trim()) || ''
+  const title = heading1 || (name ? name.replace(/\.\w+$/, '') : '') || existing?.title || 'Untitled'
   const lines = source.split('\n')
   const words = (source.match(/[\p{L}\p{N}’'-]+/gu) ?? []).length
   const shelfLabel = SHELVES.find((s) => s.id === shelf)?.label ?? shelf
@@ -343,20 +469,21 @@ function FolioWrite({ routeKey }) {
     setState('Saving…')
     try {
       if (!file) {
-        const made = await post('create', { name: fileName, ext: extension, title, shelf, source: isRich ? withFonts(source) : source })
+        const made = await post('create', { name: fileName, ext: extension, title, shelf, page, source: isRich ? withFonts(source) : source })
         setFile(made.file); setWhere({ collection: made.collection, id: made.id })
         const to = `/edit/${made.collection}/${made.id}`
         ALIAS.from = location.pathname; ALIAS.to = to; ALIAS.keys[to] = routeKey
         /* 19.6 — the render between this save and the address change must not add the old address back as a second tab */
         MOVED.add(here)
-        SESSION.set(to, { source, file: made.file, where: { collection: made.collection, id: made.id }, hist: hist.current, format, ext, name, shelf, sel: caret() })
+        SESSION.set(to, { source, page, file: made.file, where: { collection: made.collection, id: made.id }, hist: hist.current, format, ext, name, shelf, sel: caret() })
         setSettings((st) => {
           const next = (st.openDocs ?? []).map((t) => (t.path === here ? { ...t, path: to } : t))
           return { openDocs: next.filter((t, i) => next.findIndex((x) => x.path === t.path) === i) }
         })
         navigate(to, { replace: true })
       } else {
-        await post('save', { file, source: isRich ? withFonts(source) : source })
+        const made = await post('save', { file, page, title, source: isRich ? withFonts(source) : source })
+        if (made?.file && made.file !== file) setFile(made.file)
         if (where && shelf !== existing?.shelf) await post('meta', { key: `${where.collection}/${where.id}`, ...(existing?.own ?? {}), shelf })
       }
       dirty.current = false
@@ -368,7 +495,7 @@ function FolioWrite({ routeKey }) {
     const t = setTimeout(save, 1000)
     return () => clearTimeout(t)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [source, shelf])
+  }, [source, shelf, page, name])
   useEffect(() => { const t = setInterval(() => tick((n) => n + 1), 30000); return () => clearInterval(t) }, [])
 
   /* undo / redo (13.2): the editor's own history — a shortcut, a paste, Details or an image is one step; typing joins
@@ -404,7 +531,7 @@ function FolioWrite({ routeKey }) {
   }
   const undo = () => travel('past', 'future')
   const redo = () => travel('future', 'past')
-  useEffect(() => { SESSION.set(file && location.pathname !== '/new' ? location.pathname : routeKey, { source, file, where, hist: hist.current, format, ext, name, shelf, sel: caret() }) })
+  useEffect(() => { SESSION.set(file && location.pathname !== '/new' ? location.pathname : routeKey, { source, page, file, where, hist: hist.current, format, ext, name, shelf, sel: caret() }) })
   useEffect(() => { if (memory?.sel) requestAnimationFrame(() => { area.current?.focus(); area.current?.setSelectionRange(...memory.sel) }) }, [])
   const shortcut = (s) => {
     const el = area.current
@@ -438,6 +565,15 @@ function FolioWrite({ routeKey }) {
     const start = source.lastIndexOf('\n', a - 1) + 1
     if (e.key === 'Tab') {
       e.preventDefault()
+      /* Markdown: on a list line, Tab takes the item a level deeper and ⇧Tab back, by the width its parent's marker
+         needs (2 for a bullet, 3 for "1. "; plan 66 10.1), wherever the caret is in the line */
+      const item = isMd && a === b && /^(\s*)([-*+]|\d+[.)])\s/.exec(source.slice(start))
+      if (item) {
+        const w = item[2].length + 1
+        if (!e.shiftKey) return edit(source.slice(0, start) + ' '.repeat(w) + source.slice(start), a + w)
+        const cut = Math.min(w, item[1].length)
+        return cut ? edit(source.slice(0, start) + source.slice(start + cut), Math.max(start, a - cut)) : undefined
+      }
       if (a === b && !e.shiftKey) return edit(source.slice(0, a) + '  ' + source.slice(b), a + 2)
       const block = source.slice(start, b)
       const out = e.shiftKey ? block.replace(/^ {1,2}/gm, '') : block.replace(/^/gm, '  ')
@@ -472,6 +608,9 @@ function FolioWrite({ routeKey }) {
   }
   /* 19.9 — the page's own right-click menu everywhere, in place of the browser's; text fields keep the browser's */
   const [ctx, setCtx] = useState(null)
+  /* the file name's own menu, from the library rail's header */
+  const fileAt = useRef(null)
+  const [fileOpen, setFileOpen] = useState(false)
   const closeCtx = useCallback(() => setCtx(null), [])
   const openCtx = (e, items) => {
     if (e.target.closest?.('input, select, [role=dialog], [role=menu]')) return
@@ -543,14 +682,14 @@ function FolioWrite({ routeKey }) {
 
   /* the document tabs (13.3) */
   const tabLabel = file ? file.split('/').pop() : fileName
-  const tabs = useTabs(choosing || pane ? null : here, tabLabel)
+  const tabs = useTabs(pane ? null : here, tabLabel)
   const openTab = async (path) => { if (path === here) return; if (dirty.current) await save(); navigate(path) }
   const closeTab = (path) => {
     if (path === here && dirty.current && !confirm('This document has unsaved changes. Close it anyway?')) return
     const list = tabs.filter((t) => t.path !== path)
     SESSION.delete(path)
     setSettings({ openDocs: list, ...(pair === path ? { editorPair: null } : {}) })
-    if (path === here) navigate(list.at(-1)?.path ?? '/library')
+    if (path === here) navigate(list.at(-1)?.path ?? '/')
   }
   /* 19.8 — another document beside this one: from a tab's menu, View → Split with…, the tree, or a tab dropped on the right half */
   const openBeside = (path, label) => path !== here && setSettings((st) => ({
@@ -562,13 +701,23 @@ function FolioWrite({ routeKey }) {
   const TAB = 'text/x-folio-tab'
   const rightHalf = (e) => { const r = e.currentTarget.getBoundingClientRect(); return e.clientX > r.left + r.width / 2 }
 
+  /* the page's paper and ink go with the file (plan 66 7.1), so it reads the same outside Write */
+  const bodyStyle = [page.paper && `background-color: ${page.paper}`, page.ink && `color: ${page.ink}`].filter(Boolean).join('; ')
+  const exported = () => new Blob([isRich ? `<!doctype html>\n<html><head><meta charset="utf-8"><title>${title}</title></head><body${bodyStyle ? ` style="${bodyStyle}"` : ''}>\n${withFonts(source)}\n</body></html>\n` : source], { type: isRich ? 'text/html' : isMd ? 'text/markdown' : 'text/plain' })
   const exportMd = () => {
-    const out = isRich ? `<!doctype html>\n<html><head><meta charset="utf-8"><title>${title}</title></head><body>\n${withFonts(source)}\n</body></html>\n` : source
-    const url = URL.createObjectURL(new Blob([out], { type: isRich ? 'text/html' : isMd ? 'text/markdown' : 'text/plain' }))
+    const url = URL.createObjectURL(exported())
     Object.assign(document.createElement('a'), { href: url, download: fileName }).click()
     URL.revokeObjectURL(url)
   }
-  /* W15 — a snapshot of the saved file in a bucket (Media or Private); the library copy stays the one he edits */
+  /* the rail top's Preview (the Editor's split button, plan 65 2.2): Markdown flips to its Preview; Text and Code open
+     the file Export would write in a new tab. Decided for review */
+  const preview = () => {
+    if (isMd) { setMode((v) => (v === 'preview' ? 'split' : 'preview')); return }
+    window.open(URL.createObjectURL(exported()), '_blank', 'noopener')
+  }
+
+  /* W15 (folio's, which fxr's client has no buckets for): a snapshot of the saved file in a bucket (Media or Private);
+     the library copy stays the one he edits */
   const [shared, setShared] = useState(null)
   const toBucket = async (bucket) => {
     if (dirty.current || !file) await save()
@@ -578,47 +727,42 @@ function FolioWrite({ routeKey }) {
       setShared({ bucket, url: out.url }); setState('')
     } catch (e) { setState(`Not in ${BUCKET_LABEL[bucket]} — ${e.message}`) }
   }
-  const sharedLink = shared && <a href={shared.url} target="_blank" rel="noreferrer" className="kol-reader-meta text-folio-green underline">In {BUCKET_LABEL[shared.bucket]} ↗</a>
 
   const done = async () => {
     if (dirty.current || !file) await save()
     if (pane) { setSettings({ editorPair: null }); return }
-    navigate(where ? `/${where.collection}/${where.id}` : '/library')
+    navigate(where ? `/${where.collection}/${where.id}` : '/')
   }
 
   const body = useMemo(() => embeds(source.replace(/^---\n[\s\S]*?\n---\n?/, ''), urlOf), [source])
-  if (!import.meta.env.DEV) {
-    return (
-      <Frame>
-        <Masthead onSearch={() => setSearching(true)} />
-        <p className="kol-reader-body px-[56px] py-[64px] text-folio-muted">Writing lives on the dev machine — this copy of the library is read-only.</p>
-      </Frame>
-    )
-  }
 
   /* 16.2 — any format to any other, from every format, before or after the first save. A saved file changes its
      extension in place (only the ones written here — the library's own Markdown stays Markdown). Text is rich or plain
      (TextEdit's Make Plain Text, ⇧⌘T). */
+  /* folio's: only a document written here converts; the library's own Markdown stays Markdown */
   const canConvert = !file || file.includes('/documents/new/')
   async function convertTo(f, lang) {
-    const to = f === 'text' ? (kindOf(format) === 'text' ? format : 'rich') : f
-    const toExt = to === 'code' ? (lang ?? (format === 'code' ? ext : 'js')) : extOf(to)
+    /* Code opens on the language it had last (`ext` keeps it, Markdown's is `md`); from a Text that never was code, on
+       Markdown, which Text turns into without losing a word */
+    const language = f === 'code' ? (lang ?? (format === 'md' ? 'md' : LANGUAGES.some(([e]) => e === ext) ? ext : 'md')) : null
+    const to = f === 'text' ? (kindOf(format) === 'text' ? format : 'rich') : f === 'code' ? (language === 'md' ? 'md' : 'code') : f
+    const toExt = to === 'code' ? language : extOf(to)
     if (to === format && toExt === extension) return
     const fresh = !source.trim() || source === starterOf(format, ext)
     const next = fresh ? starterOf(to, toExt)
       : to === 'rich' ? (format === 'rich' ? source : toRich(source))
-        : format === 'rich' ? toPlain(withoutFonts(source)) : source
+        : format === 'rich' ? (to === 'md' ? toMd(withoutFonts(source)) : toPlain(withoutFonts(source))) : source
     hist.current = { past: [], future: [], at: 0 }
-    const nextExt = to === 'code' ? toExt : ext
+    const nextExt = to === 'code' || to === 'md' ? toExt : ext
     if (file) {
       try {
-        const made = await post('convert', { file, ext: toExt, source: to === 'rich' ? withFonts(next) : next })
+        const made = await post('convert', { file, ext: toExt, page, source: to === 'rich' ? withFonts(next) : next })
         const path = `/edit/${made.collection}/${made.id}`
         ALIAS.keys[path] = routeKey
         MOVED.add(location.pathname); MOVED.delete(path)
         setSettings((st) => ({ openDocs: (st.openDocs ?? []).map((t) => (t.path === here ? { path, label: made.file.split('/').pop() } : t)) }))
         setFile(made.file); setWhere({ collection: made.collection, id: made.id })
-        SESSION.set(path, { source: next, file: made.file, where: { collection: made.collection, id: made.id }, hist: hist.current, format: to, ext: nextExt, name, shelf })
+        SESSION.set(path, { source: next, page, file: made.file, where: { collection: made.collection, id: made.id }, hist: hist.current, format: to, ext: nextExt, name, shelf })
         navigate(path, { replace: true })
       } catch (e) { setState(`Not changed — ${e.message}`); return }
     }
@@ -626,18 +770,23 @@ function FolioWrite({ routeKey }) {
     setSource(next); setFormat(to); setExt(nextExt)
   }
   const switchText = () => kindOf(format) === 'text' && convertTo(format === 'rich' ? 'txt' : 'rich')
-  const choose = (f, e) => {
-    setChoosing(false)
-    setFormat(f); if (e) setExt(e)
-    setSource(starterOf(f, e ?? ext))
-    hist.current = { past: [], future: [], at: 0 }
-  }
+  /* Text's page is drawn again on a new `rev` (fxr's Version history restores through it; folio's client keeps no
+     versions, so nothing bumps it yet) */
+  const [rev] = useState(0)
 
   const showSource = !isMd || mode !== 'preview'
   const showPreview = isMd && mode !== 'write'
   const langLabel = CODE_LANGS.find(([e]) => e === ext)?.[2] ?? ext
+  const formatLabel = { md: 'Markdown', rich: 'Rich text', txt: 'Plain text', code: `${langLabel} code` }[format]
   const insertText = (t) => { if (codeView.current) { codeView.current.dispatch(codeView.current.state.replaceSelection(t)); codeView.current.focus(); return } const a = area.current?.selectionStart ?? source.length, b = area.current?.selectionEnd ?? source.length; edit(source.slice(0, a) + t + source.slice(b), a + t.length) }
   const today = () => new Date().toISOString().slice(0, 10)
+  /* placeholder text in Markdown's source (plan 66 9.1): a sentence at the caret, more as paragraphs of their own */
+  const fillMd = (n) => {
+    const a = area.current?.selectionStart ?? source.length, b = area.current?.selectionEnd ?? source.length
+    if (n === LOREM_SENTENCE) return insertText(`${a && !/\s/.test(source[a - 1]) ? ' ' : ''}${lorem(n)}`)
+    const pre = source.slice(0, a), post = source.slice(b)
+    insertText(`${!pre || pre.endsWith('\n\n') ? '' : pre.endsWith('\n') ? '\n' : '\n\n'}${lorem(n).replace(/\n/g, '\n\n')}${!post || post.startsWith('\n\n') ? '' : post.startsWith('\n') ? '\n' : '\n\n'}`)
+  }
 
   /* 19.7 — the bands he can hide, in his numbering */
   const shown = (k) => (k === 'tree' ? Boolean(tree) : k === 'rail' ? Boolean(rail) : !hidden[k])
@@ -654,8 +803,11 @@ function FolioWrite({ routeKey }) {
 
   /* ── the one shell (W16): every format hands in its own parts — `m` — and wears the same chrome ── */
   const shell = (m) => {
+    /* the file's rows: the File menu, and the file name's own menu in the library rail's header. Save to Media and
+       Private are folio's (its client's upload); fxr's Version history has no folio verb */
+    const fileRows = [['New document…', () => navigate('/new')], ['Rename…', heading1 ? null : () => { const n = prompt('File name', name || fileName); if (n != null && n.trim()) { dirty.current = true; setName(n.trim()) } }], ['Save', save, '⌘S'], [`Export .${extension}`, exportMd], '-', ['Save to Media', () => toBucket('r2')], ['Save to Private', () => toBucket('private')], '-', ['Back to library', done]]
     const menus = [
-      ['File', [['New document…', () => navigate('/new')], ['Save', save, '⌘S'], [`Export .${extension}`, exportMd], '-', ['Save to Media', () => toBucket('r2')], ['Save to Private', () => toBucket('private')], '-', ['Back to library', done]]],
+      ['File', fileRows],
       ['Edit', [['Undo', m.undo, '⌘Z'], ['Redo', m.redo, '⇧⌘Z'], '-', ...m.edit, '-', ['Find & replace', () => setFinding(true), '⌘F']]],
       ['Insert', m.insert],
       ['Format', [
@@ -663,42 +815,123 @@ function FolioWrite({ routeKey }) {
         ...(kindOf(format) === 'text' ? ['-', [format === 'rich' ? 'Make Plain Text' : 'Make Rich Text', switchText, '⇧⌘T']] : []),
         ...(m.format.length ? ['-', ...m.format] : []),
       ]],
-      ['View', [...m.view, ...(m.view.length ? ['-'] : []), ...[['match', 'Canvas matches the theme'], ['light', 'Light canvas'], ['dark', 'Dark canvas']].map(([v, l]) => [l, () => setSettings({ canvas: v }), '', canvas === v]), '-', ...bandItems, ...(splitItems().length ? ['-', ...splitItems()] : [])]],
+      ['View', [...m.view, ...(m.view.length ? ['-'] : []), ...[['match', 'Canvas matches the theme'], ['light', 'Light canvas'], ['dark', 'Dark canvas']].map(([v, l]) => [l, () => onPage((p) => { const { paper: _p, ink: _i, ...rest } = p; return v === 'match' ? rest : { ...rest, ...CANVASES[v] } }), '', canvas === v]), '-', ...bandItems, ...(splitItems().length ? ['-', ...splitItems()] : [])]],
       ['Tools', [[`${m.stats.words} words, ${m.stats.chars} characters`], '-', ['Find & replace', () => setFinding(true), '⌘F'], ...(m.tools ?? []), '-', ['Command list…', () => setCommands(true), '⇧⌘P']]],
-      ['Help', [['Undo, redo', null, '⌘Z ⇧⌘Z'], ['Save, find', null, '⌘S ⌘F'], ...m.help, ['Rail', null, ','], ['Writing mode', null, 'W'], ['Show or hide a band', null, 'T H M B F L , R'], ['Command list', null, '⇧⌘P or F1']]],
+      ['Help', [['Shortcuts…', () => setKeysOpen(true)], '-', ['Undo, redo', null, '⌘Z ⇧⌘Z'], ['Save, find', null, '⌘S ⌘F'], ...m.help, ['Library, Rail', null, '[ ]'], ['Writing mode', null, 'W'], ['Show or hide a band', null, 'M B F [ ] R'], ['Command list', null, '⇧⌘P or F1']]],
     ]
-    return <>
-      {commands && <CommandPalette menus={menus} onClose={() => setCommands(false)} />}
-      {!hidden.menus && <MenuBar variant="kolbox" menus={folioMenus(menus, 'kolbox')}>
-        <Tool icon="search" aria-pressed={finding} onClick={() => setFinding(!finding)}>Find &amp; replace</Tool>
-        <Tool icon="folder-tree" aria-pressed={Boolean(tree)} onClick={() => setSettings({ editorTree: !tree })}>Library</Tool>
-        <Tool icon="panel-right" aria-pressed={Boolean(rail)} onClick={() => setSettings({ editorRail: !rail })}>Rail</Tool>
-      </MenuBar>}
-      {/* the toolbar row under the menus (ToolRail's folio build until kol-shell 0.135.0 drew exactly this, plan-2026-11-29-one-set-fold W4) */}
-      {!hidden.tools && <div className="flex h-[56px] shrink-0 items-center gap-[8px] overflow-x-auto border-b border-folio-rule px-[56px] [scrollbar-width:none]">{m.toolbar}
-        {/* Undo · Redo at the toolbar's right end, under Rail (user, 2026-11-04) */}
-        <div className="-mr-[8px] ml-auto flex shrink-0 items-center gap-[4px]">
-          <Tooltip variant="kolbox" asChild label="Undo ⌘Z"><Button variant="kolbox" iconOnly="undo" aria-label="Undo" disabled={m.canUndo === false} onMouseDown={(e) => e.preventDefault()} onClick={m.undo} /></Tooltip>
-          <Tooltip variant="kolbox" asChild label="Redo ⇧⌘Z"><Button variant="kolbox" iconOnly="redo" aria-label="Redo" disabled={m.canRedo === false} onMouseDown={(e) => e.preventDefault()} onClick={m.redo} /></Tooltip>
-        </div>
-      </div>}
-      {finding && <FindBar find={find} setFind={(v) => { setFind(v); setHit(0) }} repl={repl} setRepl={setRepl} matchCase={matchCase} setMatchCase={setMatchCase}
-        count={m.find.count} onPrev={m.find.prev} onNext={m.find.next} onReplace={m.find.replaceOne} onReplaceAll={m.find.replaceAll} onClose={() => setFinding(false)} />}
-      <div className="grid min-h-0 flex-1 overflow-hidden" style={{ gridTemplateColumns: `${tree ? 'minmax(0,300px) ' : ''}minmax(420px,1fr)${rail ? ' minmax(0,300px)' : ''}` }}>
-        {tree && <LibraryTree current={location.pathname} onContext={(e, path, label) => openCtx(e, [['Open', () => openTab(path)], ['Open beside', path === here ? null : () => openBeside(path, label)]])} />}
-        <CanvasTheme.Provider value={canvasTheme}><div data-reader-theme={canvasTheme} data-reader-palette={palette} data-reader-accent={accent} className="flex min-h-0 min-w-0 flex-col bg-folio-paper text-folio-ink"
-          onContextMenu={(e) => openCtx(e, [['Undo', m.undo, '⌘Z'], ['Redo', m.redo, '⇧⌘Z'], '-', ...m.edit, ...(m.context ?? (m.format.length && format !== 'code' ? ['-', ...m.format] : [])), '-', ['Find & replace', () => setFinding(true), '⌘F']])}>{m.surface}</div></CanvasTheme.Provider>
-        {rail && <EditorRail source={source} onApply={(next) => edit(next)} isMd={isMd} shelf={shelf} onShelf={(v) => { dirty.current = true; setShelf(v) }}
-          format={{ md: 'Markdown', rich: 'Rich text', txt: 'Plain text', code: `${langLabel} code` }[format]} fileName={file ? file.split('/').pop() : fileName} words={m.stats.words} lines={m.stats.lines} />}
-      </div>
-      {!hidden.foot && <StatusBar left={`${m.stats.words} words      ${m.stats.chars} characters      ${m.stats.lines} ${isRich ? 'paragraphs' : 'lines'}`}>
-        <span title={canConvert ? 'Change the format' : 'A library Markdown file stays Markdown'}>
-          <Dropdown variant="kolbox" tone="grey" size="xs" ariaLabel="Format" align="bottom-right" value={kindOf(format)} disabled={!canConvert} onChange={convertTo} options={FORMATS.map(([value, label]) => ({ value, label }))} />
-        </span>
-        {format === 'code' && <Dropdown variant="kolbox" tone="grey" size="xs" ariaLabel="Language" align="bottom-right" value={ext} disabled={!canConvert} onChange={(e) => convertTo('code', e)} options={CODE_LANGS.map(([e, , label]) => ({ value: e, label }))} />}
-        {m.status}
-      </StatusBar>}
+    /* the frame (plan 65 2.2, the Editor's): the library a left Rail with the file's name and saved line as its header;
+       Document a right Rail under the Editor's rail top; over the page one tool row on the panel, at the page's text
+       inset (80: the stage's 24 and the page's 56); the page on the stage; the status bar on the panel */
+    /* the library rail's header is the Editor's (LeftRail's, pages/Editor.jsx): the file's name a ghost split button
+       that opens the file's own menu, the saved line under it, the rail's toggle at the right. A new file is named
+       from its title; Rename… names it before its first save, as the field it replaces did */
+    const fileHeader = (
+      <RailHeader docked size="sm"
+        title={(
+          <span ref={fileAt} className="-my-px -ml-1.5 flex min-w-0 max-w-[calc(100%+0.375rem)]">
+            <ButtonSplit variant="kolbox" tone="ghost" menuLabel="File menu" aria-expanded={fileOpen}
+              onClick={() => setFileOpen((o) => !o)} onMenu={() => setFileOpen((o) => !o)}
+              className={`min-w-0 [&>button]:px-[5px]! [&>button:first-child]:min-w-0 ${fileOpen ? 'is-open' : ''}`}>
+              <span className="truncate">{file ? file.split('/').pop() : fileName}</span>
+            </ButtonSplit>
+          </span>
+        )}
+        subtitle={<span role="status" className="flex items-center gap-1">{state || (saved ? <><Icon name="check" size={14} />Saved {ago(saved)}</> : 'Not saved yet')}{shared && <a href={shared.url} target="_blank" rel="noreferrer" className="ml-1 text-accent underline">In {BUCKET_LABEL[shared.bucket]} ↗</a>}</span>}
+        /* plan 91 13.1 (audit 2026-12-03, as the File, Type and Deck heads): KOL's 24 button 12 down and 16 in, its
+           tooltip under it with its key */
+        actions={<Tooltip label="Hide the library" shortcut="[" triggerClassName="mt-1 mr-2 inline-flex"><Button variant="kolbox" iconOnly="panel-left" aria-label="Hide the library" onClick={() => flipBand('tree')} iconSize={16} /></Tooltip>} />
+    )
+    /* the rail's second row, as the Editor's Design and Prototype and its zoom: Write's two formats, and the zoom
+       of the format that has one (Text's page, Code's type) */
+    const kind = kindOf(format)
+    const steps = m.zoom ? [...new Set([50, 75, 100, 125, 150, 200, m.zoom.value])].sort((a, b) => a - b) : []
+    /* Text's zoom opens the Editor's own zoom menu (plan 66 1.2, Figma's): under the button, the field focused and
+       selected, the zoom rows with their keys (no Zoom to fit in Wrap), then under a line Write's show and hide rows */
+    const zoomRows = m.zoom?.in && [
+      { label: 'Zoom in', shortcut: '⌘+', run: m.zoom.in },
+      { label: 'Zoom out', shortcut: '⌘−', run: m.zoom.out },
+      ...(m.zoom.fit ? [{ label: 'Zoom to fit', shortcut: '⇧1', run: m.zoom.fit }] : []),
+      { label: 'Zoom to 50%', run: () => m.zoom.set(50) },
+      { label: 'Zoom to 100%', shortcut: '⌘0', run: () => m.zoom.set(100) },
+      { label: 'Zoom to 200%', run: () => m.zoom.set(200) },
+    ]
+    const bandRows = [...BANDS.filter(([k]) => k === 'ruler'), ...BANDS.filter(([k]) => k !== 'ruler')].map(([k, label, key]) => ({ label, shortcut: key, check: shown(k), run: () => flipBand(k) }))
+    const railRow = <>
+      {/* two formats (plan 66 2.1): the Editor's own tab part, as its Design and Prototype (RightRail.jsx, the zoom row) */}
+      <TabsRow variant="kolbox" size="md" tabs={FORMATS.map(([value, label]) => ({ value, label }))} value={kind} onChange={(v) => v !== kind && canConvert && convertTo(v)} className="bg-transparent!" />
+      <span className="flex-1" />
+      {zoomRows ? <Dropdown variant="kolbox" tone="grey" ariaLabel="Zoom" value={`${m.zoom.value}%`}
+        menu={(z) => <ZoomMenu {...z} zoom={m.zoom.value / 100} onZoom={(s) => m.zoom.set(s * 100)} rows={zoomRows} groups={[bandRows]} />}
+        /* 4 of lead in place of the field's 12 (it has no fill at rest); lit while its menu is open, the selected tile and
+           its text (Figma's, the split button's) */
+        className={`${RAIL_ZOOM_LIT} shrink-0 pl-1!`} />
+        : m.zoom && <Dropdown variant="kolbox" tone="grey" ariaLabel="Zoom" value={m.zoom.value} onChange={m.zoom.set} options={steps.map((n) => ({ value: n, label: `${n}%` }))}
+        /* 4 of lead in place of the field's 12 (it has no fill at rest), or 100% does not fit beside three formats at 240 */
+        className={`${RAIL_ZOOM} shrink-0 pl-1!`} />}
     </>
+    /* the Document rail's top (fxr's RightRailTop, its account chip fxr's alone): row one 48 high, the play split button
+       (Preview, its menu the one row) and Export at the right 8 in, 4 apart; row two 32 high, the two formats and the zoom.
+       Every tab row in the top hugs its labels, 6 apart (fxr plan 91 5.1) */
+    const railTop = (
+      <div className="pb-2 [&_.kol-tabs-track]:gap-1.5 [&_.kol-tabs-track]:bg-transparent! [&_.kol-tabs-tab]:flex-none [&_.kol-tabs-tab]:px-2" data-rail-top data-rail-head>
+        <div className="flex h-12 items-center gap-1 pr-2 pl-3">
+          <span className="ml-auto flex items-center gap-1">
+            <span className="contents" data-rail-preview>
+              <ButtonSplit variant="action" iconOnly="play" iconSize={32} aria-label="Preview" tooltip="Preview" onClick={preview} menuLabel="Preview options"
+                onSelect={(r) => r.run?.()} groups={[[{ label: 'Preview', icon: 'play', check: true, run: preview }]]} />
+            </span>
+            <Button variant="kolbox" tone="primary" size="lg" narrow onClick={exportMd}>Export</Button>
+          </span>
+        </div>
+        <div className="flex h-8 items-center pr-2 pl-1">{railRow}</div>
+      </div>
+    )
+    return (
+      <EditorShell docked
+        /* no menu bar (plan-2026-12-06-folio-in-kolbox W4): the menus are the file name's menu, as fxr's are its main menu */
+        topbar={null}
+        left={tree && (
+          <RailSize token="kol-folio-rail-left" side="left">
+            <RailLibrary current={location.pathname} header={fileHeader} onNew={() => navigate('/new')} onContext={(e, path, label) => openCtx(e, [['Open', () => openTab(path)], ['Open beside', path === here ? null : () => openBeside(path, label)]])} />
+          </RailSize>
+        )}
+        right={rail && (
+          <RailSize token="kol-folio-rail-right" side="right">
+            <Rail mode="docked" side="right" aria-label="Document" header={railTop}>
+              {m.rail}
+              <DocumentSections source={source} onApply={(next) => edit(next)} isMd={isMd} shelf={shelf} onShelf={(v) => { dirty.current = true; setShelf(v) }}
+                format={formatLabel} fileName={file ? file.split('/').pop() : fileName} words={m.stats.words} lines={m.stats.lines} />
+              <PageSection page={page} onPage={onPage} margins={m.margins} defaults={writePage?.margins} />
+            </Rail>
+          </RailSize>
+        )}>
+        {fileOpen && <Menu variant="kolbox" open anchor={fileAt} aria-label="File" items={[...menuItems(fileRows), { divider: true }, ...menus.slice(1).map(([label, items]) => ({ label, items: menuItems(items) }))]} onClose={() => setFileOpen(false)} />}
+        {commands && <CommandPalette menus={menus} onClose={() => setCommands(false)} />}
+        <div className="flex h-full min-h-0 flex-col"
+          onContextMenu={(e) => openCtx(e, [['Undo', m.undo, '⌘Z'], ['Redo', m.redo, '⇧⌘Z'], '-', ...m.edit, ...(m.context ?? (m.format.length && format !== 'code' ? ['-', ...m.format] : [])), '-', ['Find & replace', () => setFinding(true), '⌘F']])}>
+          {!hidden.tools && (
+            <ToolRow more={[...m.format, ...(m.format.length && m.insert.length ? ['-'] : []), ...m.insert, ...(m.tools?.length ? ['-', ...m.tools] : [])]}
+              /* Undo and Redo at the toolbar's right end (user, 2026-11-04) */
+              end={<div className="flex shrink-0 items-center gap-1">
+                <Tooltip variant="kolbox" asChild label="Undo ⌘Z"><Button variant="kolbox" iconOnly="undo" aria-label="Undo" disabled={m.canUndo === false} onMouseDown={(e) => e.preventDefault()} onClick={m.undo} /></Tooltip>
+                <Tooltip variant="kolbox" asChild label="Redo ⇧⌘Z"><Button variant="kolbox" iconOnly="redo" aria-label="Redo" disabled={m.canRedo === false} onMouseDown={(e) => e.preventDefault()} onClick={m.redo} /></Tooltip>
+              </div>}>
+              {m.toolbar}
+            </ToolRow>
+          )}
+          {finding && <FindBar query={find} onQueryChange={(v) => { setFind(v); setHit(0) }} replacement={repl} onReplacementChange={setRepl} matchCase={matchCase} onMatchCase={setMatchCase}
+            count={m.find.count} onPrev={m.find.prev} onNext={m.find.next} onReplace={m.find.replaceOne} onReplaceAll={m.find.replaceAll} onClose={() => setFinding(false)} />}
+          {/* the ground round the page, the page's own colour (the user, 2026-11-28: "it shoud be same color but keep the padding"); View › Canvas flips it alone */}
+          <CanvasTheme.Provider value={canvasTheme}>
+            <div className="flex min-h-0 flex-1 flex-col">{m.surface}</div>
+          </CanvasTheme.Provider>
+          {!hidden.foot && <StatusBar variant="page" left={`${m.stats.words} words      ${m.stats.chars} characters      ${m.stats.lines} ${isRich ? 'paragraphs' : 'lines'}`}>
+            {kindOf(format) === 'code' && <Dropdown variant="kolbox" tone="grey" size="xs" ariaLabel="Language" value={isMd ? 'md' : ext} disabled={!canConvert} onChange={(e) => convertTo('code', e)} options={LANGUAGES.map(([value, label]) => ({ value, label }))} />}
+            {m.status}
+          </StatusBar>}
+        </div>
+      </EditorShell>
+    )
   }
 
   /* the plain surfaces: Markdown (source + preview), plain text and code share the textarea editor */
@@ -711,93 +944,92 @@ function FolioWrite({ routeKey }) {
     undo: isCode ? cm(cmUndo) : undo, redo: isCode ? cm(cmRedo) : redo,
     canUndo: isCode ? undefined : hist.current.past.length > 0, canRedo: isCode ? undefined : hist.current.future.length > 0,
     tools: isCode ? codeTools : [],
+    zoom: isCode ? { value: codeZoom, set: zoomTo } : undefined,
     context: isCode ? ['-', ...codeTools] : undefined,
     stats: { words, chars: source.length, lines: lines.length },
     find: { count: find ? (hits.length ? `${Math.min(hit + 1, hits.length)} of ${hits.length}` : 'none') : '', next: () => goTo(hit + 1), prev: () => goTo(hit - 1), replaceOne, replaceAll },
     edit: [['Cut', () => clip('cut'), '⌘X'], ['Copy', () => clip('copy'), '⌘C'], ['Paste', () => clip('paste'), '⌘V'], ['Select all', isCode ? cm(cmSelectAll) : () => { area.current?.focus(); area.current?.select() }, '⌘A']],
     insert: isMd
-      ? [['Image…', () => setPicking(true)], ['Link', () => shortcut(SHORTCUTS[3]), '⌘K'], ['Code block', () => shortcut(SHORTCUTS[6])], ['Horizontal rule', () => insertText('\n---\n')], '-', ['Date', () => insertText(today())]]
+      ? [['Image…', () => setPicking(true)], ['Link', () => shortcut(SHORTCUTS[3]), '⌘K'], ['Code block', () => shortcut(SHORTCUTS[6])], ['Horizontal rule', () => insertText('\n---\n')], '-', ['Date', () => insertText(today())],
+        /* plan 66 9.1: as plain lines; Markdown has no sheet, so A page is Wrap's 400 words */
+        { heading: 'Placeholder text' }, ['A sentence', () => fillMd(LOREM_SENTENCE)], ['A paragraph', () => fillMd(LOREM_PARAGRAPH)], ['A page', () => fillMd(LOREM_WRAP)]]
       : [['Date', () => insertText(today())], ['Date and time', () => insertText(new Date().toLocaleString('en-GB'))]],
     format: isMd ? [...[1, 2, 3, 4, 5, 6].map((n) => [`Heading ${n}`, () => heading(n)]), ['Body text', () => heading(0)], '-', ['Bold', () => shortcut(SHORTCUTS[1]), '⌘B'], ['Italic', () => shortcut(SHORTCUTS[2]), '⌘I'], ['Inline code', () => shortcut(SHORTCUTS[5])], ['List', () => shortcut(SHORTCUTS[4])], ['Quote', () => shortcut({ line: '> ' })]]
-      : format === 'code' ? CODE_LANGS.map(([e, , label]) => [label, canConvert ? () => convertTo('code', e) : null, '', ext === e]) : [],
+      : format === 'code' ? LANGUAGES.map(([e, label]) => [label, canConvert ? () => convertTo('code', e) : null, '', ext === e]) : [],
     view: isMd ? [['Write', () => setMode('write'), '', mode === 'write'], ['Split', () => setMode('split'), '', mode === 'split'], ['Preview', () => setMode('preview'), '', mode === 'preview']]
       : isCode ? [['Minimap', () => setSettings({ codeMap: !codeMap }), '', codeMap], '-', ['Zoom in', () => zoomTo(codeZoom + 10)], ['Zoom out', () => zoomTo(codeZoom - 10)], ['Actual size', () => zoomTo(100)]] : [],
     help: isMd ? [['Bold, italic, link', null, '⌘B ⌘I ⌘K']] : format === 'code' ? [['Indent, outdent', null, 'Tab ⇧Tab'], ['Comment line', null, '⌘/'], ['Fold, unfold here', null, '⌥⌘[ ⌥⌘]']] : [['Make Rich Text', null, '⇧⌘T']],
     toolbar: isMd ? <>
       {/* the mode tabs sit on the toolbar's bottom rule (13.1) */}
-      <TabsRow variant="kolbox" tabs={[{ value: 'write', label: 'Write' }, { value: 'split', label: 'Split' }, { value: 'preview', label: 'Preview' }]} value={mode} onChange={setMode} className="mr-[32px] shrink-0" />
+      <TabsRow variant="kolbox" tabs={[{ value: 'write', label: 'Write' }, { value: 'split', label: 'Split' }, { value: 'preview', label: 'Preview' }]} value={mode} onChange={setMode} className="mr-8 shrink-0" />
       <Dropdown variant="kolbox" tone="grey" ariaLabel="Heading" value={<span className="flex items-center gap-2"><Icon name="heading-6" />Heading</span>} onChange={heading} options={[...[1, 2, 3, 4, 5, 6].map((n) => ({ value: n, label: `Heading ${n}` })), { value: 0, label: 'Body text' }]}
         className="shrink-0" />
       {SHORTCUTS.slice(1).map((sc) => <Tool key={sc.label} icon={sc.icon} onMouseDown={(e) => e.preventDefault()} onClick={() => shortcut(sc)}>{sc.label}</Tool>)}
       <Tool icon="image" onClick={() => setPicking(true)}>Image</Tool>
     </> : format === 'txt' ? <>
-      <Tool onClick={switchText} title="⇧⌘T">Make Rich Text</Tool>
-      <p className="kol-reader-meta ml-[8px] text-folio-muted">Plain text — no formatting, nothing to preview.</p>
-    </> : <div className="-ml-[10px] flex items-center gap-[8px]">
-      {codeTools.map(([label, fn, keys]) => <Button variant="kolbox" key={label} title={keys} onClick={fn}>{label}</Button>)}
-      <span className="mx-[4px] h-[20px] w-px shrink-0 bg-folio-rule" />
-      <Button variant="kolbox" iconLeft="search" onClick={() => setCommands(true)} title="⇧⌘P or F1">Commands</Button>
-    </div>,
+      <Tool onClick={switchText}>Make Rich Text</Tool>
+      <p className="ml-2 text-help text-muted">Plain text — no formatting, nothing to preview.</p>
+    </> : <>
+      {codeTools.map(([label, fn]) => <Button variant="kolbox" key={label} onClick={fn}>{label}</Button>)}
+      <span className="mx-1 h-5 w-px shrink-0 bg-border" />
+      <Button variant="kolbox" iconLeft="search" onClick={() => setCommands(true)}>Commands</Button>
+    </>,
     status: isCode ? <>
-      <button type="button" onClick={cm((v) => { openLintPanel(v); nextDiagnostic(v) })} title="Go to the next problem" className={`flex items-center gap-[10px] tabular-nums ${problems.errors ? 'text-[#c0392b]' : 'text-folio-muted'} hover:text-folio-ink`}>
-        <span>ⓧ {problems.errors}</span><span className={problems.warnings ? 'text-[#b7791f]' : ''}>⚠ {problems.warnings}</span>
-      </button>
-      <span className="flex items-center">
-        <Button variant="kolbox" aria-label="Zoom out" onClick={() => zoomTo(codeZoom - 10)} className="w-[32px] justify-center px-0">−</Button>
-        <span className="w-[48px] text-center tabular-nums">{codeZoom}%</span>
-        <Button variant="kolbox" aria-label="Zoom in" onClick={() => zoomTo(codeZoom + 10)} className="w-[32px] justify-center px-0">+</Button>
-      </span>
-      <span className="text-folio-muted">{'UTF-8      LF'}</span>
-    </> : <span className="text-folio-muted">{'UTF-8      LF'}</span>,
+      <Button variant="kolbox" tone="ghost" onClick={cm((v) => { openLintPanel(v); nextDiagnostic(v) })} title="Go to the next problem">
+        <span className="flex items-center gap-2.5 tabular-nums"><span className={problems.errors ? 'text-error' : ''}>ⓧ {problems.errors}</span><span className={problems.warnings ? 'text-[#b7791f]' : ''}>⚠ {problems.warnings}</span></span>
+      </Button>
+      <span className="text-muted">{'UTF-8      LF'}</span>
+    </> : <span className="text-muted">{'UTF-8      LF'}</span>,
     surface: isCode ? (
-      <section className="flex min-h-0 min-w-0 flex-1 flex-col pt-[24px]" onKeyDown={(e) => {
+      /* the page on the stage: the stage's 24 round it, the page its own ground (one step off the stage) */
+      <div {...ground} className="flex min-h-0 flex-1 bg-ground p-6 text-text"><section className="flex min-h-0 min-w-0 flex-1 flex-col bg-ground pt-6" onKeyDown={(e) => {
         if (e.code === 'KeyF' && e.altKey && e.shiftKey && !e.metaKey) { e.preventDefault(); cm(formatDocument)(); return }
         if (!(e.metaKey || e.ctrlKey)) return
         const k = e.key.toLowerCase()
         if (k === 's') { e.preventDefault(); save() }
         if (k === 'f') { e.preventDefault(); setFinding(true) }
       }}>
-        <div className="flex items-baseline justify-between px-[56px] pb-[18px]">
-          <p className="font-[family-name:var(--kol-font-family-mono)] text-[12px] font-medium uppercase leading-[12px] tracking-[0.72px] text-folio-muted">Source</p>
-          <p className="kol-reader-meta text-folio-muted">{tabLabel}</p>
+        <div className="flex items-baseline justify-between px-14 pb-4.5">
+          <p className="font-mono text-value/3 font-medium uppercase tracking-wider text-muted">Source</p>
+          <p className="text-help text-muted">{tabLabel}</p>
         </div>
         <CodeEditor value={source} onChange={(v) => { if (v === source) return; dirty.current = true; setSource(v) }} ext={ext} dark={canvasTheme === 'dark'} zoom={codeZoom} minimap={codeMap} viewRef={codeView} onProblems={setProblems} />
-      </section>
+      </section></div>
     ) : (
-      <div className="grid min-h-0 flex-1" style={{ gridTemplateColumns: showSource && showPreview ? '1fr 1fr' : '1fr' }}>
+      <div {...ground} className="flex min-h-0 flex-1 bg-ground p-6 text-text"><div className="grid min-h-0 flex-1 bg-ground" style={{ gridTemplateColumns: showSource && showPreview ? '1fr 1fr' : '1fr' }}>
         {showSource && (
-          <section className="flex min-h-0 min-w-0 flex-col overflow-y-auto overscroll-contain px-[56px] pb-[40px] pt-[24px] [&+section]:border-l [&+section]:border-folio-rule">
-            <div className="flex items-baseline justify-between pb-[34px]">
-              <p className="font-[family-name:var(--kol-font-family-mono)] text-[12px] font-medium uppercase leading-[12px] tracking-[0.72px] text-folio-muted">Source</p>
-              <p className="kol-reader-meta text-folio-muted">{isMd ? 'Plain text, with a little structure.' : tabLabel}</p>
+          <section className="flex min-h-0 min-w-0 flex-col overflow-y-auto overscroll-contain px-14 pt-6 pb-10">
+            <div className="flex items-baseline justify-between pb-8.5">
+              <p className="font-mono text-value/3 font-medium uppercase tracking-wider text-muted">Source</p>
+              <p className="text-help text-muted">{isMd ? 'Plain text, with a little structure.' : tabLabel}</p>
             </div>
             {/* the highlighted lines sit under a transparent textarea with the same metrics, so the caret writes on them */}
-            <div ref={scroller} className="relative font-[family-name:var(--kol-font-family-mono)] text-[14px] leading-[24px]">
+            <div ref={scroller} className="relative font-mono text-sm/6">
               <div aria-hidden className="pointer-events-none">
                 {lines.map((line, n) => (
-                  <div key={n} className="grid grid-cols-[48px_1fr]">
-                    <span className="select-none text-[12px] tabular-nums text-folio-muted">{String(n + 1).padStart(2, ' ')}</span>
-                    <span className={`whitespace-pre-wrap break-words ${isMd && MARKED.test(line) ? 'text-folio-green' : ''}`}>{line ? (finding && finder && line.search(finder) >= 0 ? <Found line={line} finder={finder} /> : format === 'code' ? <CodeLine language={prismOf(ext)} line={line} /> : !isMd ? line : MARKED.test(line) ? line : <Tokens line={line} />) : '​'}</span>
+                  <div key={n} className="grid grid-cols-[3rem_1fr]">
+                    <span className="select-none text-xs/6 tabular-nums text-muted">{String(n + 1).padStart(2, ' ')}</span>
+                    <span className={`whitespace-pre-wrap break-words ${isMd && MARKED.test(line) ? 'text-accent' : ''}`}>{line ? (finding && finder && line.search(finder) >= 0 ? <Found line={line} finder={finder} /> : format === 'code' ? <CodeLine language={prismOf(ext)} line={line} /> : !isMd ? line : MARKED.test(line) ? line : <Tokens line={line} />) : '​'}</span>
                   </div>
                 ))}
               </div>
-              <textarea ref={area} value={source} onChange={(e) => edit(e.target.value)} onKeyDown={onKey} onPaste={onPaste} spellCheck={format !== 'code'} aria-label="Source"
-                className="absolute inset-y-0 left-[48px] right-0 resize-none overflow-hidden whitespace-pre-wrap break-words bg-transparent p-0 text-transparent caret-folio-ink outline-none selection:bg-[color-mix(in_oklab,var(--kol-reader-green)_22%,transparent)] selection:text-transparent" />
+              <textarea ref={area} data-source value={source} onChange={(e) => edit(e.target.value)} onKeyDown={onKey} onPaste={onPaste} spellCheck={format !== 'code'} aria-label="Source"
+                className="absolute inset-y-0 right-0 left-12 resize-none overflow-hidden whitespace-pre-wrap break-words bg-transparent p-0 text-transparent caret-text outline-none selection:bg-accent-tint selection:text-transparent" />
             </div>
           </section>
         )}
         {showPreview && (
-          <section className="min-h-0 min-w-0 overflow-y-auto overscroll-contain border-l border-folio-rule bg-folio-surface px-[56px] pb-[40px] pt-[24px]">
-            <div className="flex items-baseline justify-between pb-[30px]">
-              <p className="font-[family-name:var(--kol-font-family-mono)] text-[12px] font-medium uppercase leading-[12px] tracking-[0.72px] text-folio-muted">Preview</p>
-              <p className="kol-reader-meta text-folio-muted">How your document reads</p>
+          <section className="min-h-0 min-w-0 overflow-y-auto overscroll-contain border-l border-border px-14 pt-6 pb-10">
+            <div className="flex items-baseline justify-between pb-7.5">
+              <p className="font-mono text-value/3 font-medium uppercase tracking-wider text-muted">Preview</p>
+              <p className="text-help text-muted">How your document reads</p>
             </div>
-            <div className="flex max-w-[608px] flex-col gap-[20px] font-folio">
+            <div className="kol-folio-write flex max-w-152 flex-col gap-5">
               <Markdown remarkPlugins={[remarkGfm]} components={PREVIEW}>{body}</Markdown>
             </div>
           </section>
         )}
-      </div>
+      </div></div>
     ),
   })
 
@@ -805,74 +1037,37 @@ function FolioWrite({ routeKey }) {
   const paired = !pane && pair && pair !== here && tabs.some((t) => t.path === pair) ? pair : null
 
   const editor = <>
-    {/* ── document identity ── */}
-    {!hidden.head && <div className="flex shrink-0 items-end justify-between gap-[32px] px-[56px] pb-[17px] pt-[24px]">
-      <div className="flex min-w-0 flex-col gap-[16px]">
-        <p className="kol-reader-meta flex items-center gap-[8px] whitespace-pre text-folio-muted">
-          <Link to={where ? `/${where.collection}/${where.id}` : '/'} className="flex items-center gap-[8px] hover:text-folio-ink"><Icon name="arrow-left" />My library</Link>
-          {'   /   '}{existing ? existing.title : title === 'Untitled' ? 'New document' : title}
-        </p>
-        <div className="flex items-center gap-[23px]">
-          <Field aria-label="File name" value={file ? file.split('/').pop() : name} placeholder={fileName} readOnly={Boolean(file)} onChange={(e) => setName(e.target.value)} className="w-[280px]" />
-          <p className="kol-reader-meta flex items-center gap-[8px] text-folio-green" role="status">
-            {state || (saved ? <><Icon name="check" size={14} />Saved {ago(saved)}</> : 'Not saved yet')}
-          </p>
-          {sharedLink}
-        </div>
-      </div>
-      <div className="flex shrink-0 flex-col items-end gap-[24px]">
-        <div className="flex gap-[4px]">
-          <span className="flex items-center px-[8px]"><Dropdown variant="kolbox" tone="grey" ariaLabel="Save to bucket" align="right" value="Save to bucket" onChange={toBucket} options={client().read('buckets').filter((b) => b.upload).sort((a, b) => a.upload - b.upload).map((b) => ({ value: b.id, label: `${b.label}, ${b.host}` }))} /></span>
-          <Tool icon="download" onClick={exportMd}>Export</Tool>
-          <Button variant="kolbox" tone="primary" onClick={done}>Done</Button>
-        </div>
-        <p className="kol-reader-meta flex items-center gap-[6px] text-folio-muted">
-          In My library<span aria-hidden>/</span>
-          <Dropdown variant="kolbox" ariaLabel="Shelf" align="right" value={shelf} onChange={(v) => { dirty.current = true; setShelf(v) }} options={SHELVES.map((x) => ({ value: x.id, label: x.label }))} />
-        </p>
-      </div>
-    </div>}
-
+    {/* the document header (the crumb, the name, Export, Done, the shelf) left the top (plan 65 2.2): the name and
+        the saved line are the library rail's header, Export the rail top's, Done is File › Back to library, the shelf
+        is Document's; the old block is in _tmp/2026-11-28-plan65/retired/Writer.before-two.jsx.txt */}
     {isRich
-      ? <Rich key={routeKey} source={source} find={find} repl={repl} matchCase={matchCase} onFind={() => setFinding(true)} onSave={save} onPlain={switchText}
-          onInput={(html) => { if (html === source) return; dirty.current = true; setSource(html) }}>
+      ? <Rich key={`${routeKey}:${rev}`} source={source} sheet={page} onSheet={onPage} find={find} repl={repl} matchCase={matchCase} onFind={() => setFinding(true)} onSave={save} onPlain={switchText}
+          onInput={(html) => { if (html === source || (!source && html === '<p><br></p>')) return; dirty.current = true; setSource(html) }}>
           {(r) => shell({ ...r, edit: r.menus.edit, insert: r.menus.insert, format: r.menus.format, view: r.menus.view, help: [...r.menus.help, ['Make Plain Text', null, '⇧⌘T']] })}
         </Rich>
       : plain()}
   </>
 
   return (
-    <Frame>
+    <>
+      {/* folio's page: the Frame and its masthead, the editor filling the rest of the window; it never scrolls as a page,
+          source and preview scroll inside. Drawn antialiased, as fxr's body is (its audit measured every weight so) */}
+      <Frame>
+      <div className="flex h-dvh flex-col overflow-hidden antialiased" onContextMenu={(e) => openCtx(e, chromeItems())} data-folio-write>
       <SearchOverlay open={searching} onClose={() => setSearching(false)} />
-      {/* the editor fills the window and never scrolls as a page — source and preview scroll inside; no masthead here,
-          the breadcrumb leads back (user, 2026-11-04) */}
-      <div className="flex h-screen flex-col overflow-hidden" onContextMenu={(e) => openCtx(e, chromeItems())}>
 
-      {/* ── document tabs (13.3); a tab opened beside this one is chained to it (W18) ── */}
-      {!pane && !hidden.tabs && (
-        <div role="tablist" aria-label="Open documents" className="flex h-[44px] shrink-0 items-end gap-[2px] overflow-x-auto bg-folio-surface px-[56px] [scrollbar-width:none]">
-          {tabs.map((t) => {
-            const on = t.path === here
-            const chained = paired && (on || t.path === paired)
-            return (
-              <span key={t.path} role="tab" aria-selected={on} draggable={!on} onDragStart={(e) => e.dataTransfer.setData(TAB, JSON.stringify(t))}
-                onContextMenu={(e) => openCtx(e, [
-                  ...(on ? (paired ? [['Close split', () => setSettings({ editorPair: null })]] : []) : [t.path === paired ? ['Close split', () => setSettings({ editorPair: null })] : ['Open beside', () => openBeside(t.path, t.label)]]),
-                  ['Close', () => closeTab(t.path)], ['Close other tabs', tabs.length > 1 ? () => closeOthers(t.path) : null], '-', ['New document…', () => navigate('/new')]])}
-                className={`group flex h-[36px] shrink-0 items-center gap-[8px] rounded-t-[3px] pl-[14px] pr-[6px] ${chained ? 'shadow-[inset_0_2px_0_var(--kol-reader-green)]' : ''} ${on || t.path === paired ? 'bg-folio-paper' : 'hover:bg-[color-mix(in_oklab,var(--kol-reader-ink)_5%,var(--kol-reader-surface))]'}`}>
-                <button type="button" onClick={() => { if (t.path === paired) setSettings({ editorPair: here }); openTab(t.path) }} className={`kol-reader-meta max-w-[220px] truncate ${on ? 'font-semibold text-folio-ink' : 'text-folio-muted'}`}>{t.label}</button>
-                {on && (dirty.current || state === 'Saving…') && <span aria-label="Unsaved changes" className="size-[6px] rounded-full bg-folio-ink" />}
-                {!on && t.path !== paired && <button type="button" aria-label={`Open ${t.label} beside`} title="Open beside" onClick={() => setSettings({ editorPair: t.path })} className="flex size-[20px] items-center justify-center rounded-[3px] text-folio-muted opacity-0 hover:bg-folio-surface group-hover:opacity-100"><Icon name="panel-right" size={12} /></button>}
-                <button type="button" aria-label={`Close ${t.label}`} onClick={() => closeTab(t.path)} className="flex size-[20px] items-center justify-center rounded-[3px] text-folio-muted opacity-60 hover:bg-folio-surface hover:opacity-100"><Icon name="x" size={12} /></button>
-              </span>
-            )
-          })}
-          {paired && <button type="button" onClick={() => setSettings({ editorPair: null })} className="kol-reader-meta flex h-[36px] shrink-0 items-center gap-[6px] px-[12px] text-folio-muted hover:text-folio-ink"><Icon name="panel-right" size={12} />Close split</button>}
-          <Link to="/new" className="kol-reader-meta flex h-[36px] shrink-0 items-center gap-[6px] px-[12px] text-folio-muted hover:text-folio-ink"><Icon name="plus" size={12} />New</Link>
-        </div>
+      {/* the document tab strip is gone (his, 2026-11-28: "we dont want the tabs, we have tabs in the browser, we will
+          use tabs in the taurus app later"); the block is kept in _tmp/2026-11-28-writer/tab-strip.jsx.txt */}
+
+      <div className="flex min-h-0 flex-1">
+      {!pane && (
+        <Rail mode="docked" side="left" collapsed aria-label="Folio">
+          <div className="flex flex-col items-center gap-2 pt-2">
+            {STRIP.map((t) => <Tooltip key={t.path} label={t.label} placement="right"><Button variant="kolbox" size="lg" iconOnly={t.icon} aria-label={t.label} pressed={t.path === '/new'} onClick={() => navigate(t.path)} /></Tooltip>)}
+          </div>
+        </Rail>
       )}
-
-      <div className="relative flex min-h-0 flex-1 flex-col"
+      <div className="relative flex min-h-0 min-w-0 flex-1 flex-col"
         onDragOver={(e) => { if (!e.dataTransfer.types.includes(TAB)) return; e.preventDefault(); setDrop(rightHalf(e)) }}
         onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setDrop(false) }}
         onDrop={(e) => { const raw = e.dataTransfer.getData(TAB); setDrop(false); if (!raw) return; e.preventDefault(); const t = JSON.parse(raw); if (rightHalf(e)) openBeside(t.path, t.label) }}>
@@ -881,17 +1076,19 @@ function FolioWrite({ routeKey }) {
           <div className="flex min-w-0 flex-1 flex-col">{editor}</div>
           {/* ponytail: the second document is the same editor in a frame — its own state, the library and settings shared
               through storage; one component tree holding two documents when a frame gets in the way */}
-          <iframe title="The document beside" src={`${paired}${paired.includes('?') ? '&' : '?'}pane`} className="min-w-0 flex-1 border-l border-folio-rule bg-folio-paper" />
+          <iframe title="The document beside" src={`${paired}${paired.includes('?') ? '&' : '?'}pane`} className="min-w-0 flex-1 border-l border-border bg-ground" />
         </div>
       ) : editor}
-      {drop && <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 z-40 w-1/2 border-2 border-folio-green bg-[color-mix(in_oklab,var(--kol-reader-green)_12%,transparent)]" />}
+      {drop && <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 z-40 w-1/2 border-2 border-accent bg-accent-tint" />}
+      </div>
       </div>
 
       {picking && <ImagePicker urlOf={urlOf} onPick={insertImage} onClose={() => setPicking(false)} />}
-      {choosing && <NewOverlay onPick={choose} onClose={() => setChoosing(false)} />}
 
-      {ctx && <Menu variant="kolbox" open anchor={ctx} aria-label="Context" items={folioItems(ctx.items, 'kolbox')} onClose={closeCtx} />}
+      {keysOpen && <ShortcutsOverlay variant="kolbox" title="Writing" shortcuts={sheetOf(formatLabel)} onClose={() => setKeysOpen(false)} />}
+      {ctx && <Menu variant="kolbox" open anchor={ctx} aria-label="Context" items={menuItems(ctx.items)} onClose={closeCtx} />}
       </div>
-    </Frame>
+      </Frame>
+    </>
   )
 }

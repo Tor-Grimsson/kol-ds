@@ -12,7 +12,8 @@ import { Tooltip } from '../utilities/Popover.jsx'
 import MediaTile from '../molecules/MediaTile.jsx'
 import ContentRow from '../molecules/ContentRow.jsx'
 import ContentFilters from './ContentFilters.jsx'
-import { MenuItem, MenuRow, MenuDivider } from '../molecules/MenuItem.jsx'
+import { MenuItem } from '../molecules/MenuItem.jsx'
+import { MenuList } from '../molecules/MenuList.jsx'
 import MediaViewer from './MediaViewer.jsx'
 import { MediaLibraryBrowse, MediaLibraryLibrary, SETTINGS_BASE } from './MediaLibraryPages.jsx'
 import MediaLibraryExplorer from './MediaLibraryExplorer.jsx'
@@ -615,7 +616,7 @@ function SortControls() {
 
 /* The bare toolbar — filter · search on the left; Flat · view · sort on the
  * right. No title: that is the consumer's page header. The icon buttons are
- * DS Buttons on the nav rung (the box has an owner), `pressed` when the
+ * DS Buttons on the nav step (the box has an owner), `pressed` when the
  * filter is open or narrowing. */
 function Toolbar({ viewMode, onViewMode }) {
   const { search, setSearch, kindsPresent, kinds, toggleKind, flat, setFlat } = useMediaLibrary()
@@ -715,7 +716,7 @@ function FilesBody({ files, viewMode, onOpen, onPick }) {
     const open = openerFor(row)
     return (
       <div
-        className={`w-full h-full flex items-center justify-center bg-fg-04 overflow-hidden${open ? ' cursor-zoom-in' : ''}`}
+        className={`w-full h-full flex items-center justify-center bg-ui-field overflow-hidden${open ? ' cursor-zoom-in' : ''}`}
         onClick={open}
       >
         <Thumb row={row} mediaUrl={mediaUrl} />
@@ -765,7 +766,7 @@ function FilesBody({ files, viewMode, onOpen, onPick }) {
             <MediaTile
               key={row.key}
               markKey={row.key}
-              preview={<div className="w-full h-full flex items-center justify-center bg-fg-04 overflow-hidden"><Thumb row={row} mediaUrl={mediaUrl} /></div>}
+              preview={<div className="w-full h-full flex items-center justify-center bg-ui-field overflow-hidden"><Thumb row={row} mediaUrl={mediaUrl} /></div>}
               name={nameFor(row)}
               onClick={openerFor(row)}
               onDoubleClick={onPick ? () => onPick(row) : undefined}
@@ -949,13 +950,11 @@ function LibraryChrome({ onOpen, onPick }) {
               <MenuItem label={<IconLoader name="more" size={16} />} caret={false} align="end" size="sm" buttonClassName="shrink-0 px-2">
                 {({ close }) => (
                   <div className="py-1 w-[200px]">
-                    {VIEW_OPTIONS.map((opt) => (
-                      <MenuRow key={opt.value} onClick={() => { setViewMode(opt.value); close() }} indicator={viewMode === opt.value ? 'dot' : undefined}>{opt.label}</MenuRow>
-                    ))}
-                    <MenuDivider />
-                    {SORT_OPTIONS.map((opt) => (
-                      <MenuRow key={opt.value} onClick={() => { sortBy(opt.value); close() }} shortcut={sort.by === opt.value ? <IconLoader name={sort.dir === 'desc' ? 'arrow-down' : 'arrow-up'} size={11} /> : undefined}>{opt.label}</MenuRow>
-                    ))}
+                    <MenuList dividerClassName="my-1" items={[
+                      ...VIEW_OPTIONS.map((opt) => ({ key: opt.value, rowClass: null, label: opt.label, onClick: () => { setViewMode(opt.value); close() }, indicator: viewMode === opt.value ? 'dot' : undefined })),
+                      { divider: true, key: 'd' },
+                      ...SORT_OPTIONS.map((opt) => ({ key: `s-${opt.value}`, rowClass: null, label: opt.label, onClick: () => { sortBy(opt.value); close() }, shortcut: sort.by === opt.value ? <IconLoader name={sort.dir === 'desc' ? 'arrow-down' : 'arrow-up'} size={11} /> : undefined })),
+                    ]} />
                   </div>
                 )}
               </MenuItem>
@@ -1085,8 +1084,16 @@ export default function MediaLibrary({
  * picker picks). Its settings are held here and never saved, so a consumer's stored browse
  * settings are untouched. The views take the card's height less its chrome. */
 const PICKER_CHROME = 252 // ponytail: hand-measured header + count line + footer (280 less the 28px close lane, 2026-10-20); tune if the chrome changes
-function PickerBrowse({ client, accept, onClose, onSelect, title = 'MEDIA', ...browseProps }) {
-  const [settings, setSettings] = useState(() => ({ ...SETTINGS_BASE, columnHeight: `calc(var(--kol-media-picker-h) - ${PICKER_CHROME}px)` }))
+export function PickerBrowse({ client, accept, onClose, onSelect, title = 'MEDIA', settings: hostSettings, onSettingsChange: hostChange, ...browseProps }) {
+  /* ONE RAIL (his ruling 2026-12-07): a host that hands its settings in shares them with the card, and its `onOpenSettings`
+   * opens the host's own rail; the card's column height stays the card's and is never written back. Without them the
+   * card holds a private set, never saved, as before. */
+  const columnHeight = `calc(var(--kol-media-picker-h) - ${PICKER_CHROME}px)`
+  const [ownSettings, setOwnSettings] = useState(() => ({ ...SETTINGS_BASE, columnHeight }))
+  const settings = hostSettings ? { ...hostSettings, columnHeight } : ownSettings
+  const setSettings = hostSettings
+    ? (next) => { const { columnHeight: _ch, ...rest } = next; hostChange?.('columnHeight' in hostSettings ? { ...rest, columnHeight: hostSettings.columnHeight } : rest) } // eslint-disable-line no-unused-vars
+    : setOwnSettings
   const [bucket, setBucket] = useState(browseProps.bucket)
   const [file, setFile] = useState(null)
   const fits = (f) => !!f && acceptsKind(accept)({ ...f, kind: kindOf(f) })
@@ -1109,7 +1116,7 @@ function PickerBrowse({ client, accept, onClose, onSelect, title = 'MEDIA', ...b
       <ModalShell className="kol-media-picker max-md:rounded-none gap-4 pt-5"
         footer={!phone && (
           <div className="mt-auto flex items-center justify-end gap-4">
-            <span className="kol-mono-12 text-fg-48 truncate mr-auto">{file ? file.key : 'Select a file'}</span>
+            <span className="kol-mono-12 text-meta truncate mr-auto">{file ? file.key : 'Select a file'}</span>
             <Button tone="grey" size="md" onClick={onClose}>Cancel</Button>
             <Button size="md" disabled={!ok} onClick={() => use()}>Use</Button>
           </div>
@@ -1140,18 +1147,3 @@ function PickerBrowse({ client, accept, onClose, onSelect, title = 'MEDIA', ...b
   )
 }
 
-/** @deprecated 2026-08-01 — alias of `MediaLibrary variant="modal"`. Kept so
- *  existing call sites and the fxr editor's `onPick` naming keep working;
- *  drops when nobody imports it (04-retirements.md). */
-export function MediaPicker({ open, client, accept = 'all', onClose, onPick }) {
-  return (
-    <MediaLibrary
-      variant="modal"
-      open={open}
-      client={client}
-      accept={accept}
-      onClose={onClose}
-      onSelect={onPick}
-    />
-  )
-}

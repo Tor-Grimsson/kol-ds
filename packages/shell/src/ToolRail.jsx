@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, ButtonSplit, KbdKeys, Tooltip, MenuPanel, MenuRow, PopoverPanel, usePopover, floatSurfaceClass, ToolRailSlot } from '@kolkrabbi/kol-component'
+import { Button, ButtonSplit, KbdKeys, Tooltip, MenuPanel, MenuList, PopoverPanel, usePopover, floatSurfaceClass, ToolRailSlot } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /* taxonomy-ok: molecule — a column of float Buttons, each named by the float Tooltip */
@@ -85,12 +85,11 @@ function ToolMore({ items, surface, chevron = false, label = 'More tools', onPic
       {open && (
         <PopoverPanel popover={pop} panel={false} focus={false}>
           <MenuPanel className="min-w-[200px]">
-            {items.map((it) => (
-              <MenuRow key={it.label} rowClass="kol-menu-row kol-helper-12" kbd={it.kbd} disabled={it.disabled}
-                indicator={chevron && it.id != null && it.id === active ? 'dot' : undefined}
-                iconLeft={it.icon && <IconLoader name={it.icon} size={16} className="text-oq-88" />}
-                onClick={() => { setOpen(false); onPick ? onPick(it) : it.onClick?.() }}>{it.label}</MenuRow>
-            ))}
+            {/* the rows are MenuList's (plan-2026-12-06-media-kolbox 8.2) */}
+            <MenuList items={items.map((it) => ({ key: it.label, rowClass: 'kol-menu-row kol-helper-12', kbd: it.kbd, disabled: it.disabled,
+              indicator: chevron && it.id != null && it.id === active ? 'dot' : undefined,
+              iconLeft: it.icon && <IconLoader name={it.icon} size={16} className="text-oq-88" />, label: it.label,
+              onClick: () => { setOpen(false); onPick ? onPick(it) : it.onClick?.() } }))} />
           </MenuPanel>
         </PopoverPanel>
       )}

@@ -6,7 +6,7 @@
  * Day view's rules at the foot. A host can still set any --tl-* on .tl. */
 .tl {
   --tl-bg: var(--kol-surface-primary); --tl-surface: var(--kol-surface-primary); --tl-ink: var(--kol-surface-on-primary);
-  --tl-muted: var(--kol-fg-64); --tl-line: var(--kol-fg-12); --tl-soft: var(--kol-fg-04); --tl-accent: var(--kol-accent-primary);
+  --tl-muted: var(--kol-fg-64); --tl-line: var(--kol-ui-line); --tl-soft: var(--kol-fg-04); --tl-accent: var(--kol-accent-primary);
   /* three milestones, three steps: the accent (in KOL the ink), 64 % ink, 14 % ink — atlas's accent and ink were two colours */
   --tl-m1: var(--kol-accent-primary); --tl-on-m1: var(--kol-accent-on-primary); --tl-m2: var(--kol-fg-64); --tl-on-m2: var(--kol-surface-primary);
   --tl-m3: color-mix(in srgb, var(--kol-surface-on-primary) 14%, transparent); --tl-on-m3: var(--kol-surface-on-primary);

@@ -35,7 +35,7 @@ Every component gets exactly one location, decided by **judgment on what it IS**
 ## Rules
 
 1. **Imports are irrelevant to placement.** A hand-rolled trigger + panel + tag list is a molecule (`DropdownTagFilter`); a single dial importing nothing is an atom (`RotaryDial`) — and so is a single Image wrapper importing its fallback (`Image`).
-2. **Downward-only imports.** Atoms never import molecules or organisms; molecules never import organisms; sideways is legal at every rung. Enforced by `scripts/validate-taxonomy.mjs` — the one mechanical residue.
+2. **Downward-only imports.** Atoms never import molecules or organisms; molecules never import organisms; sideways is legal at every step. Enforced by `scripts/validate-taxonomy.mjs` — the one mechanical residue.
 3. **Single-value selection controls are atoms** — `ViewToggle`, `ToggleBracket`. Cells are options of one control, not Buttons. The segmented control is `ButtonGroup layout="joined"` (a molecule) since 2026-11-06; `SegmentedToggle` is its alias.
 4. **A real input beside real buttons is a molecule** — `Stepper`, `QuantityInput`, `SearchInput`.
 5. **One element with elaborate behavior is still an atom** — `AsciiCursor`, `InteractiveImage`, `TiltCard`.

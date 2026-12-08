@@ -12,7 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 11 | `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx` |
+| 4 | 11 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 | 4 | 10 | `kol-fxr/src/editor/shell/Properties.jsx` |
 | 4 | 8 | `kol-fxr/src/deck/DeckSections.jsx` |
 | 4 | 8 | `kol-fxr/src/editor/labs/Generative.jsx` |
@@ -49,7 +49,7 @@ From `kol-chess/src/SettingsPage.jsx`:
             <SettingsLinks links={LINKS} />
 ```
 
-From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
 <LabeledControlSection variant="float" label="Clip" rowGap={2}>

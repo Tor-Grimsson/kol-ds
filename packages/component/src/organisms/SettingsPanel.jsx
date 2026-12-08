@@ -4,7 +4,6 @@ import Button from '../atoms/Button.jsx'
 import Dropdown from '../molecules/Dropdown.jsx'
 import CloseButton from '../molecules/CloseButton.jsx'
 import Divider from '../atoms/Divider.jsx'
-import IconFrame from '../atoms/IconFrame.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import ToggleSwitch from '../atoms/ToggleSwitch.jsx'
 import Rail from './Rail.jsx'
@@ -155,7 +154,7 @@ export default function SettingsPanel({
 export function SettingsRow({ label, hint, align = 'end', labelWidth = 160, text = false, stack = false, children }) {
   if (stack) align = 'fill'
   return (
-    <LabeledControl horizontal={!stack} text={text} label={typeof label === 'string' ? label.toUpperCase() : label} labelWidth={labelWidth}>
+    <LabeledControl className="kol-settings-row" horizontal={!stack} text={text} label={label} labelWidth={labelWidth}>
       {hint
         ? <Tooltip label={hint} triggerClassName={`flex min-h-6 items-center w-full ${align === 'fill' ? '' : 'justify-end'}`.trim()}>{children}</Tooltip>
         /* `flex`, not `inline-flex`: an inline box rode the label's text baseline and sat 5px low (2026-10-31) */
@@ -182,7 +181,7 @@ export function SettingsSwitch({ on = false, onChange, disabled = false, disable
 }
 
 /** LabeledControlSection — A titled section of labelled controls. a section of LabeledControls: the EYEBROW
- *  (`kol-eyebrow text-fg-80`) standing apart from the rows (gap-3), the rows in
+ *  (`kol-eyebrow text-strong`) standing apart from the rows (gap-3), the rows in
  *  their own stack — `rowGap` 1 for switch rows (24 tall already), 2 for
  *  dropdown rows. `divided` = a hairline above (between sections).
  *  Was `SettingsSection` until 2026-08-27 (LabeledControlSection, kol-r2b2 —
@@ -202,21 +201,26 @@ const SETTINGS_GAP = { 3: 'gap-3', 4: 'gap-4', settings: 'gap-[7px]' }
  * `--kol-field-pair-cols`: two field columns and two 16 icon columns, 8 apart (76, 76, 16, 16 in the 240 rail; his
  * design's Stroke row, 149:26890). FieldPair and ColorInputRow lay out on it; the head's actions sit at the right of the
  * head (above); LabeledControl's 76 label is the first field column. */
-function LabeledControlSectionRail({ label, end, className = '', children }) {
+/* `variant="editor"` (kol-fxr's editor rail section, its plan 91 5.1 audit against Figma, carried 2026-12-06 for folio's
+ * writer, plan-2026-12-06-folio-home 4.2): the rail section with the rows 16 in and 8 from the right edge (Figma's 88, 88
+ * and one 24 icon column in the 240 rail, set as `--kol-field-pair-cols`), and a section with no head 16 over its rows,
+ * as under them. Everything else is `rail`'s. */
+function LabeledControlSectionRail({ label, end, editor = false, className = '', children }) {
   const rows = Children.toArray(children)
   const open = rows.length > 0
+  const head = Boolean(label || end)
   return (
     <section
-      className={`kol-section--rail relative flex flex-col gap-1 pt-px ${open ? 'pb-4' : ''} before:absolute before:inset-x-0 before:top-0 before:h-px ${className}`}
+      className={`kol-section--rail relative flex flex-col gap-1 ${editor && !head && open ? 'pt-4' : 'pt-px'} ${open ? 'pb-4' : ''} before:absolute before:inset-x-0 before:top-0 before:h-px ${className}`}
       data-rail-section={label ?? ''}
     >
-      {(label || end) && (
+      {head && (
         <header className="flex h-10 items-center pr-2 pl-4" data-rail-head>
           <h3 className="kol-section-title--rail min-w-0 flex-1 truncate">{label}</h3>
           {end && <span className="flex shrink-0 items-center gap-1">{end}</span>}
         </header>
       )}
-      {open && <div className="flex flex-col gap-2 px-4 in-data-rail:[--kol-field-pair-cols:minmax(0,1fr)_minmax(0,1fr)_var(--kol-spacing-4)_var(--kol-spacing-4)]">{rows}</div>}
+      {open && <div className={`flex flex-col gap-2 ${editor ? 'pr-2 pl-4 in-data-rail:[--kol-field-pair-cols:minmax(0,1fr)_minmax(0,1fr)_var(--kol-spacing-6)]' : 'px-4 in-data-rail:[--kol-field-pair-cols:minmax(0,1fr)_minmax(0,1fr)_var(--kol-spacing-4)_var(--kol-spacing-4)]'}`}>{rows}</div>}
     </section>
   )
 }
@@ -227,7 +231,8 @@ const THEME_WORDS = { kolbox: 'rail', folio: undefined }
 
 export function LabeledControlSection({ variant: variantProp, ...props }) {
   const variant = variantProp in THEME_WORDS ? THEME_WORDS[variantProp] : variantProp
-  return variant === 'rail' ? <LabeledControlSectionRail {...props} /> : <LabeledControlSectionBody variant={variant} {...props} />
+  if (variant === 'rail' || variant === 'editor') return <LabeledControlSectionRail editor={variant === 'editor'} {...props} />
+  return <LabeledControlSectionBody variant={variant} {...props} />
 }
 function LabeledControlSectionBody({ label, end, variant, divided = false, gap, rowGap, collapsible = false, open, defaultOpen = true, onToggle, as: Tag = 'div', children, className = '', ...rest }) {
   const [ownOpen, setOwnOpen] = useState(defaultOpen)
@@ -239,10 +244,10 @@ function LabeledControlSectionBody({ label, end, variant, divided = false, gap, 
     const items = Children.toArray(children)
     const hasLabel = label != null && label !== false && label !== ''
     return (
-      <Tag data-labeled-control-section="" className={`flex flex-col ${SETTINGS_GAP[gap] ?? 'gap-[15px]'} ${divided ? 'pb-[22px] mb-[18px] border-b border-oq-16 last:border-b-0 last:mb-0' : ''} ${className}`.replace(/\s+/g, ' ').trim()} {...rest}>
+      <Tag data-labeled-control-section="" className={`flex flex-col ${SETTINGS_GAP[gap] ?? 'gap-[15px]'} ${divided ? 'pb-[22px] mb-[18px] border-b border-ui-line last:border-b-0 last:mb-0' : ''} ${className}`.replace(/\s+/g, ' ').trim()} {...rest}>
         {(hasLabel || end) && (
           <div className="flex items-baseline justify-between gap-4 pr-3" data-rail-head>
-            {hasLabel && (typeof label === 'string' ? <h3 className="text-[12px] leading-[15px] font-semibold text-fg-96 font-(family-name:--kol-font-family-sans)">{label}</h3> : label)}
+            {hasLabel && (typeof label === 'string' ? <h3 className="text-[12px] leading-[15px] font-semibold text-scream font-(family-name:--kol-font-family-sans)">{label}</h3> : label)}
             {end && (typeof end === 'string' ? <span className="text-[10px] leading-[12px] text-oq-64 font-(family-name:--kol-font-family-sans)">{end}</span> : end)}
           </div>
         )}
@@ -257,7 +262,7 @@ function LabeledControlSectionBody({ label, end, variant, divided = false, gap, 
    * interactive on a collapsible head. The rows hide while closed. */
   const isOpen = !collapsible || (open ?? ownOpen)
   const toggle = () => { const next = !isOpen; if (open === undefined) setOwnOpen(next); onToggle?.(next) }
-  const head = label && (typeof label === 'string' ? <p className="kol-eyebrow text-fg-80">{label}</p> : label)
+  const head = label && (typeof label === 'string' ? <p className="kol-settings-heading">{label}</p> : label)
   return (
     <div data-labeled-control-section="" data-open={collapsible ? String(isOpen) : undefined} className={`flex flex-col gap-3 ${divided ? 'kol-section--divided' : ''} ${className}`.replace(/\s+/g, ' ').trim()} {...rest}>
       {collapsible ? (
@@ -379,7 +384,7 @@ export function SettingsFooter({ onReset, resetLabel = 'Reset to defaults', rese
           * not the app has preferences to reset yet (user 2026-10-24: *"standardise what goes in"*) */}
         {(onReset || resetDisabled) && (
           <Tooltip label={resetDisabled ? 'Nothing to reset' : resetLabel}>
-            <IconFrame name="refresh" variant="nav" size="sm" onClick={resetDisabled ? undefined : onReset} aria-label={resetLabel} aria-disabled={resetDisabled || undefined} className={resetDisabled ? 'opacity-40 pointer-events-none' : ''} />
+            <Button variant="nav" size="sm" iconOnly="refresh" onClick={resetDisabled ? undefined : onReset} aria-label={resetLabel} aria-disabled={resetDisabled || undefined} className={resetDisabled ? 'opacity-40 pointer-events-none' : ''} />
           </Tooltip>
         )}
       </div>
@@ -400,7 +405,7 @@ export function SettingsDisclosure({ label, note, open, onToggle, children }) {
       className="flex flex-1 items-center gap-[11px] h-[19px] text-left rounded focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)]">
       {/* the chevron is the 12 token (LAW 9), never a typed › */}
       <IconLoader name="chevron-right" size="var(--kol-app-chev-sm)" className={`shrink-0 text-oq-64 transition-transform ${open ? 'rotate-90' : ''}`} />
-      <span className={`text-[11px] leading-[13px] text-fg-96 font-(family-name:--kol-font-family-sans) font-medium`}>{label}</span>
+      <span className={`text-[11px] leading-[13px] text-scream font-(family-name:--kol-font-family-sans) font-medium`}>{label}</span>
       {note && <span className={`text-[10px] leading-[12px] text-oq-64 font-(family-name:--kol-font-family-sans) ml-auto`}>{note}</span>}
     </button>
   )

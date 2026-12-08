@@ -38,7 +38,7 @@ import Button from '../atoms/Button.jsx'
  * @param {Function}  [onClose]     the ×
  * @param {string}    [className]
  */
-const CTL = 'inline-flex size-6 shrink-0 items-center justify-center rounded-full text-oq-64 hover:text-oq-96 hover:bg-fg-08 focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)] cursor-pointer'
+const CTL = 'inline-flex size-6 shrink-0 items-center justify-center rounded-full text-oq-64 hover:text-oq-96 hover:bg-ui-field-hover focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)] cursor-pointer'
 const CHEV = '[--kol-app-ic:var(--kol-app-chev-sm)]'
 
 export default function Header({ variant = 'property', icon, title, kind, onSwitch, end, onExpand, onCollapseH, collapsedV = false, onCollapseV, onMinimise, onClose, className = '' }) {
@@ -51,7 +51,7 @@ export default function Header({ variant = 'property', icon, title, kind, onSwit
   const any = end || onExpand || onCollapseH || onCollapseV
 
   if (variant === 'settings') return (
-    <header className={`flex items-center gap-4 h-[60px] shrink-0 pl-6 pr-[15px] border-b border-oq-16 ${className}`.trim()}>
+    <header className={`flex items-center gap-4 h-[60px] shrink-0 pl-6 pr-[15px] border-b border-ui-line ${className}`.trim()}>
       <h2 className="text-[14px] font-semibold leading-none">{title}</h2>
       {kind && <span className="text-[11px] text-oq-64 leading-none mt-px">{kind}</span>}
       {/* `end`: the header's right side pushed by its own margin, no spacer (LAW 10) */}
@@ -76,7 +76,7 @@ export default function Header({ variant = 'property', icon, title, kind, onSwit
   /* nav · property: the Rail's row */
   const slot = variant === 'nav' && !isValidElement(title) && title != null && title !== false
     ? (
-      <button type="button" onClick={onSwitch} className="flex h-10 w-full items-center gap-2.5 rounded-[var(--kol-app-list-r)] px-2.5 text-left cursor-pointer hover:bg-fg-08 focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)]">
+      <button type="button" onClick={onSwitch} className="flex h-10 w-full items-center gap-2.5 rounded-[var(--kol-app-list-r)] px-2.5 text-left cursor-pointer hover:bg-ui-field-hover focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)]">
         {icon && <IconLoader name={icon} size={18} className="shrink-0 text-oq-96" />}
         <span className="kol-app-body-lg min-w-0 flex-1 truncate text-fg-emphasis">{title}</span>
         {onSwitch && <IconLoader name="chevron-down" size="var(--kol-app-chev-sm)" className="shrink-0 text-oq-64" />}

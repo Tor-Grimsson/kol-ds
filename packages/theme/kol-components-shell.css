@@ -86,7 +86,7 @@
   max-width: var(--kol-container-max, none);
   margin-inline: auto;
   width: 100%;
-  /* the site tier's VERTICAL rung too: `.kol-page` pads `64px` block, and a
+  /* the site tier's VERTICAL step too: `.kol-page` pads `64px` block, and a
    * capped page beside twenty `.kol-page` siblings sat 16px higher on the 48
    * gutter (kol-client-olina 2026-09-03, on the link). Verbatim to `.kol-page`;
    * the app tier (bleed) keeps its 48 — every monitor / mirror / fxr page. */
@@ -144,7 +144,7 @@
 /* The 2026-08-12 active-state ruling, carried natively so consumers delete
  * their overrides: ink full-strength in EVERY state (the nav variant's oq-64
  * rest is site-nav quiet, wrong on an icon rail — the rail also sets oq-96
- * inline per rung); hover = the oq-04 wash from the variant; active route =
+ * inline per step); hover = the oq-04 wash from the variant; active route =
  * that wash HELD ON. Never `selected`/`pressed` — navigation is location, not
  * a toggled tool. Scoped to the rail: the global
  * `.kol-btn-nav[aria-current="page"]` brightness-only rule stays the site-nav law. */
@@ -152,7 +152,7 @@
   color: var(--kol-oq-96);
 }
 .kol-shell-rail .kol-btn-nav[aria-current="page"] {
-  background-color: var(--kol-oq-04);
+  background-color: var(--kol-ui-field);
   color: var(--kol-oq-96);
 }
 
@@ -183,7 +183,7 @@
  * paints ::selection brand-yellow, which is a SITE's; an app is not a site.
  * AppShell wraps its tree in `.kol-app-shell`. */
 .kol-app-shell ::selection {
-  background-color: var(--kol-fg-24);
+  background-color: var(--kol-ui-field-strong);
   color: inherit;
 }
 
@@ -260,7 +260,7 @@
 }
 /* NO BORDER BY DEFAULT (FloatingStyleAndSignInDemos, kol-fxr 2026-10-30 — the Round 3 board's menus have none); the
  * hairline is opt-in, the `menuBorder` prop of AppFloatNav and TransportPill */
-.kol-more-sheet-bordered { border: 1px solid var(--kol-oq-08); }
+.kol-more-sheet-bordered { border: 1px solid var(--kol-ui-line); }
 /* THE FLOAT MENU (`variant="float"` — kol-components-atoms.css; round 3, W16 2026-10-31): r 26 (30 on touch), a 6 inset,
  * pill rows 40 (48) tall, 12 in, the glyph 10 (12) off the label, the lit row oq-16. Its surface is `.kol-float-*` + `-m` */
 .kol-more-sheet.kol-more-sheet-float { padding: var(--kol-app-inset); gap: 0; border-radius: var(--kol-app-menu-r); }
@@ -269,7 +269,7 @@
   padding: 0 12px;
   gap: var(--kol-app-gap-ic);
 }
-.kol-more-sheet-float .kol-btn.kol-btn-float[aria-current="page"] { background: var(--kol-fg-16); color: var(--kol-fg-emphasis); } /* fg-16, not oq-16 (float-everything W0.3, 2026-11-04) */
+.kol-more-sheet-float .kol-btn.kol-btn-float[aria-current="page"] { background: var(--kol-ui-field-strong); color: var(--kol-fg-emphasis); } /* fg-16, not oq-16 (float-everything W0.3, 2026-11-04) */
 .kol-phone-nav-more {
   position: fixed;
   left: 12px;
@@ -318,7 +318,7 @@
    is a kol-component float Button; what Tailwind cannot say is here. The lit slot is the float selection (`--kol-fg-16`,
    W0.3), the More sheet's rule. ── */
 .kol-float-chrome .kol-btn.kol-btn-float.kol-btn-pressed:not(.kol-dd-trigger),
-.kol-float-chrome .kol-btn.kol-btn-float[aria-current="page"] { background: var(--kol-fg-16); color: var(--kol-fg-emphasis); }
+.kol-float-chrome .kol-btn.kol-btn-float[aria-current="page"] { background: var(--kol-ui-field-deep); color: var(--kol-fg-emphasis); }
 /* ToolRail: the slot is the float row (40, 48 on touch), not the 36 icon button */
 .kol-tool-rail .kol-btn.kol-btn-float.kol-btn-icon { width: var(--kol-app-row); height: var(--kol-app-row); }
 /* the dock's ▾ beside a slot (plan-2026-11-05-float-editor 7.7): a 20 strip at the slot's height, its glyph 14 */
@@ -354,17 +354,22 @@
 .kol-tool-slot.is-active { background-color: var(--kol-accent-primary); color: var(--kol-accent-on-primary); }
 /* `filled` (ToolRailSlotFilledAndGlyphSize, kol-fxr 2026-12-03): the field fill at rest, the strong field on hover, as ButtonSplit
    `filled` (unset oq-08 and oq-16); `variant="action"` the split's corners (5); `join` squares the side that meets a neighbour */
-.kol-tool-slot.is-filled:not(.is-active):not(.is-lit) { background-color: var(--kol-rail-field, var(--kol-oq-08)); }
-.kol-tool-slot.is-filled:not(.is-active):not(.is-lit):enabled:hover { background-color: var(--kol-rail-field-strong, var(--kol-oq-16)); }
+.kol-tool-slot.is-filled:not(.is-active):not(.is-lit) { background-color: var(--kol-rail-field, var(--kol-ui-field-hover)); }
+.kol-tool-slot.is-filled:not(.is-active):not(.is-lit):enabled:hover { background-color: var(--kol-rail-field-strong, var(--kol-ui-field-deep)); }
 .kol-tool-slot--action { border-radius: var(--kol-btn-split-radius, var(--kol-radius-5)); }
 .kol-tool-slot.is-join-left { border-top-left-radius: 0; border-bottom-left-radius: 0; }
 .kol-tool-slot.is-join-right { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 /* the dock's theme values (plan-2026-11-29-one-set-fold W4 run 1): `--kol-rail-line` its rules, `--kol-rail-field` a slot's
    hover and lit fill, unset (none) here, the kolbox theme its own. Folio's toolbar row is apps/folio's own since W4 */
-[data-theme-variant="kolbox"] :is(.kol-tool-rail--dock, .kol-tool-slot) { --kol-rail-line: var(--kol-ui-line); --kol-rail-field: var(--kol-ui-field); }
-[data-theme-variant="kolbox"] .kol-tool-slot { --kol-rail-field-strong: var(--kol-ui-field-strong); }
+/* reads a role in every theme (plan-2026-12-08-one-build-per-control W3): was Kolbox's alone */
+:is(.kol-tool-rail--dock, .kol-tool-slot) { --kol-rail-line: var(--kol-ui-line); --kol-rail-field: var(--kol-ui-field); }
+[data-theme-variant="kolbox"] :is(.kol-tool-rail--dock, .kol-tool-slot) {   }
+/* reads a role in every theme (plan-2026-12-08-one-build-per-control W3): was Kolbox's alone */
+.kol-tool-slot { --kol-rail-field-strong: var(--kol-ui-field-strong); }
+[data-theme-variant="kolbox"] .kol-tool-slot {  }
 /* the phone nav and the document title (W4 run 2) read the same two, and the field's lit fill and the title weight */
-[data-theme-variant="kolbox"] :is(.kol-phone-nav, .kol-document-title--breadcrumb) { --kol-rail-field: var(--kol-ui-field); --kol-rail-field-strong: var(--kol-ui-field-strong); --kol-rail-title-weight: var(--kol-ui-title-weight, 500); }
+/* reads a role in every theme (plan-2026-12-08-one-build-per-control W3): was Kolbox's alone */
+:is(.kol-phone-nav, .kol-document-title--breadcrumb) { --kol-rail-field: var(--kol-ui-field); --kol-rail-field-strong: var(--kol-ui-field-strong); }
 
 /* AppFloatNav toolbar, the transport (`variant="toolbar"` since W4 run 2): the time mono 12 / 16 in the ink */
 .kol-transport--toolbar .kol-transport-time { font-family: var(--kol-font-family-mono); font-size: 12px; line-height: 16px; color: var(--kol-surface-on-primary); }
@@ -385,7 +390,7 @@
    13 / 18 at `--kol-rail-title-weight` in the ink, `--kol-rail-field` on hover and while its menu is open (unset: none; the
    kolbox theme its field); the chevron muted at rest */
 .kol-document-title--breadcrumb .kol-document-title-slash { font-size: 14px; line-height: 20px; color: var(--kol-oq-64); }
-.kol-document-title--breadcrumb .kol-document-title-name { border-radius: var(--kol-radius-4); font-size: 13px; line-height: 18px; font-weight: var(--kol-rail-title-weight, 500); color: var(--kol-surface-on-primary); }
+.kol-document-title--breadcrumb .kol-document-title-name { border-radius: var(--kol-radius-4); font-size: 13px; line-height: 18px; font-weight: var(--kol-rail-title-weight, var(--kol-ui-title-weight, 500)); color: var(--kol-surface-on-primary); }
 .kol-document-title--breadcrumb .kol-document-title-name:enabled:hover,
 .kol-document-title--breadcrumb .kol-document-title-name.is-open { background-color: var(--kol-rail-field); } /* (plan-2026-11-23-editor-measured-against-figma W4), was the accent ink */
 .kol-document-title--breadcrumb .kol-document-title-name:focus-visible { outline-color: var(--kol-accent-primary); }
@@ -396,19 +401,14 @@
    on hover and while its list is open, the accent's focus line. The look is `--kol-menubar-*` (unset: no line, no fill,
    the UI text 11 / 16 at 500), kolbox the one edge, the field and its own type and height */
 .kol-menubar--rail { background-color: var(--kol-surface-secondary); border-color: var(--kol-menubar-line); }
-.kol-menubar-trigger { height: var(--kol-menubar-trigger-h, var(--kol-ctl-24)); border-radius: var(--kol-radius-4); font-family: var(--kol-font-family-sans); font-size: var(--kol-menubar-size, 11px); line-height: var(--kol-menubar-lh, 16px); letter-spacing: var(--kol-menubar-ls, 0.005em); font-weight: var(--kol-menubar-weight, 500); color: var(--kol-surface-on-primary); }
+.kol-menubar-trigger { height: var(--kol-menubar-trigger-h, var(--kol-ctl-24)); border-radius: var(--kol-radius-4); font-family: var(--kol-font-family-sans); font-size: var(--kol-menubar-size, var(--kol-ui-text)); line-height: var(--kol-menubar-lh, var(--kol-ui-text-lh)); letter-spacing: var(--kol-menubar-ls, var(--kol-ui-text-ls)); font-weight: var(--kol-menubar-weight, var(--kol-ui-label-weight, 500)); color: var(--kol-surface-on-primary); }
 .kol-menubar-trigger:hover,
 .kol-menubar-trigger.is-open { background-color: var(--kol-menubar-fill); }
 .kol-menubar-trigger:focus-visible { outline-color: var(--kol-accent-primary); }
-[data-theme-variant="kolbox"] .kol-menubar--rail {
-  --kol-menubar-line: var(--kol-ui-line);
-  --kol-menubar-fill: var(--kol-ui-field);
-  --kol-menubar-trigger-h: var(--kol-ctl);
-  --kol-menubar-size: var(--kol-ui-text);
-  --kol-menubar-lh: var(--kol-ui-text-lh);
-  --kol-menubar-ls: var(--kol-ui-text-ls);
-  --kol-menubar-weight: var(--kol-ui-label-weight, 500);
-}
+/* one build (plan-2026-12-08-one-build-per-control): was Kolbox's alone */
+.kol-menubar--rail { --kol-menubar-trigger-h: var(--kol-ctl); }
+/* reads a role in every theme (plan-2026-12-08-one-build-per-control W3): was Kolbox's alone */
+.kol-menubar--rail { --kol-menubar-line: var(--kol-ui-line); --kol-menubar-fill: var(--kol-ui-field); }
 
 /* Breadcrumb (kol-shell; its look the theme's since BreadcrumbPart, kol-fxr 2026-12-03): the type and the gap its own rule
    (was the `kol-app-hint` utility on the nav), unset the float hint and its inks: the crumbs and slashes oq-48, the
@@ -429,16 +429,20 @@
 .kol-breadcrumb .kol-breadcrumb-root.kol-breadcrumb-page { color: var(--kol-breadcrumb-page-ink, var(--kol-breadcrumb-root-ink, var(--kol-fg-emphasis))); }
 .kol-breadcrumb .kol-breadcrumb-step:hover { color: var(--kol-breadcrumb-hover-ink, var(--kol-oq-96)); }
 /* `size="lg"`, the browser top bar's path (BreadcrumbTopBarSize, kol-fxr 2026-12-03): its own type and gap, falling back to
-   the base rung's where a theme sets none; kolbox 13 / 22 at 450, 16 apart */
+   the base step's where a theme sets none; kolbox 13 / 22 at 450, 16 apart */
 .kol-breadcrumb.kol-breadcrumb--lg {
   --kol-breadcrumb-gap: var(--kol-breadcrumb-lg-gap, 8px);
   --kol-breadcrumb-size: var(--kol-breadcrumb-lg-size, 12px);
   --kol-breadcrumb-lh: var(--kol-breadcrumb-lg-lh, 18px);
   --kol-breadcrumb-weight: var(--kol-breadcrumb-lg-weight, 400);
 }
+/* one build (plan-2026-12-08-one-build-per-control): was Kolbox's alone */
+:root { --kol-breadcrumb-gap: 4px; --kol-breadcrumb-lg-gap: 16px; }
+/* reads a role in every theme (plan-2026-12-08-one-build-per-control W3): was Kolbox's alone */
+:root { --kol-breadcrumb-ink: var(--kol-fg-body); --kol-breadcrumb-root-ink: var(--kol-fg-body); --kol-breadcrumb-page-ink: var(--kol-fg-emphasis); --kol-breadcrumb-hover-ink: var(--kol-fg-emphasis); }
 [data-theme-variant="kolbox"] {
-  --kol-breadcrumb-gap: 4px;
-  --kol-breadcrumb-lg-gap: 16px;
+  
+  
   --kol-breadcrumb-lg-size: 13px;
   --kol-breadcrumb-lg-lh: 22px;
   --kol-breadcrumb-lg-weight: 450;
@@ -447,8 +451,8 @@
   --kol-breadcrumb-lh: var(--kol-ui-text-lh);
   --kol-breadcrumb-ls: var(--kol-ui-text-ls);
   --kol-breadcrumb-weight: var(--kol-ui-list-row-weight, 400);
-  --kol-breadcrumb-ink: var(--kol-oq-64);
-  --kol-breadcrumb-root-ink: var(--kol-oq-64);
-  --kol-breadcrumb-page-ink: var(--kol-surface-on-primary);
-  --kol-breadcrumb-hover-ink: var(--kol-surface-on-primary);
+  
+  
+  
+  
 }

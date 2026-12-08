@@ -173,7 +173,7 @@ argument was answered by the ramp's own shape, not dismissed. `default` names a
 stop by its **relationship to the others** — it is the one they deviate from —
 which stops being meaningful in a ladder of eight where four stops sit above it.
 `body` names the stop by **what it is for**, exactly as `meta`, `lede` and
-`subtle` do; against seven siblings it reads as one rung, not as a type role.
+`subtle` do; against seven siblings it reads as one step, not as a type role.
 
 The concern that produced the morning ruling is real and is now carried by the
 ladder instead of the name: these are ink roles, they only ever appear as

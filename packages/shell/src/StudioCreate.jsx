@@ -129,7 +129,7 @@ export default function StudioCreate({
     <ActionButton chrome="inline" size="sm" icon="plus" label="Insert" onAction={(e) => { e?.stopPropagation(); onPlace(part) }} />
   ) : undefined
   const [cols, setCols] = useState(null)
-  /* a phone gets the rows alone, no LIST GRID line — CatalogPage's `phoneLayout` rule, the same rung (768) */
+  /* a phone gets the rows alone, no LIST GRID line — CatalogPage's `phoneLayout` rule, the same step (768) */
   const phoneRows = useMediaQuery('(max-width: 767px)')
 
   return (

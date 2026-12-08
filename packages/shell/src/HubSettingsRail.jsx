@@ -35,7 +35,7 @@ export const hubThemeToggle = <ThemeToggle variant="button" fill="none" label={f
 const RAIL_TABS = {
   shortcuts: {
     label: 'Shortcuts',
-    draw: ({ shortcuts }) => <SettingsSections divided sections={shortcuts.map((s) => ({ label: s.section, rows: (s.items ?? []).map((k, i) => ({ id: k.id ?? `${i}:${k.label}`, label: k.label, value: k.combo ?? k.keys })) }))} />,
+    draw: ({ shortcuts }) => <SettingsSections divided sections={shortcuts.map((s) => ({ label: s.section, rows: (s.items ?? []).map((k, i) => ({ id: k.id ?? `${i}:${k.label}`, label: k.label, type: 'key', value: k.combo ?? k.keys })) }))} />,
   },
   about: {
     label: 'About',

@@ -502,7 +502,7 @@ function TooltipOn({ label, shortcut, placement, offset = 6, delay, children, tr
  * theme's `--kol-popover-w`). Its look is the theme's (`--kol-modal-*`, kol-theme `.kol-panel-shell`). Other props
  * (role, aria-*, data-*, style, handlers) and the ref go on the dialog. `KolboxShell` is its old name.
  */
-export const PanelShell = forwardRef(function PanelShell({ onClose, title, leading, actions, footer, width, className = '', children, ...rest }, ref) {
+export const PanelShell = forwardRef(function PanelShell({ onClose, title, leading, actions, footer, edges, width, className = '', children, ...rest }, ref) {
   return (
     <section
       ref={ref}
@@ -510,7 +510,7 @@ export const PanelShell = forwardRef(function PanelShell({ onClose, title, leadi
       aria-label={typeof title === 'string' ? title : undefined}
       data-panel-shell=""
       data-kolbox-popover=""
-      className={`kol-panel-shell flex flex-col overflow-hidden ${className}`}
+      className={`kol-panel-shell flex flex-col overflow-hidden${edges ? ' relative' : ''} ${className}`}
       style={width ? { width } : undefined}
       {...rest}
     >
@@ -523,6 +523,7 @@ export const PanelShell = forwardRef(function PanelShell({ onClose, title, leadi
       </header>
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">{children}</div>
       {footer && <footer className="flex shrink-0 items-center justify-end gap-2 px-4 pb-4">{footer}</footer>}
+      {edges}
     </section>
   )
 })

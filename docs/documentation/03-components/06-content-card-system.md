@@ -82,7 +82,7 @@ a new variant cheap — a variant is a `ContentText` composition plus a
 
 ## The variants
 
-**A fifth kind, `slide`** (2026-09-03, user-ruled — *"they are genuinely different with 16:9 layout and those exposed properties"*): a deck is a 1920×1080 stage. Card: file's stack at `16 / 9`, plate `surface-primary` rest and hover. Row: the thumb fills the rung's height and takes its width from the ratio (48 × 85). Text: `title · date · size · meta` (the slide count). Every value read off kol-client-olina's /slide-deck; `CatalogPage preset="shelf"` composes it.
+**A fifth kind, `slide`** (2026-09-03, user-ruled — *"they are genuinely different with 16:9 layout and those exposed properties"*): a deck is a 1920×1080 stage. Card: file's stack at `16 / 9`, plate `surface-primary` rest and hover. Row: the thumb fills the step's height and takes its width from the ratio (48 × 85). Text: `title · date · size · meta` (the slide count). Every value read off kol-client-olina's /slide-deck; `CatalogPage preset="shelf"` composes it.
 
 **The mark is a node (kol-component 0.408.0):** `mark.icon` takes the app's own mark as a node (kol-identity's `<IconIdentity name="fxr" size={20} />`), drawn in the 20 box where the name was; a name of your icons still works; an identity mark's name stopped resolving when the identity set left kol-icons (0.81.0) for kol-identity.
 
@@ -293,7 +293,7 @@ false since it was written; that is what stopped the on-state working.)*
 
 **Built.** Family: `tags` slot · body `clamp` · `ContentMedia` `fit`/`frame`/
 `border`/`bg`/`ring` · per-variant hover steps · responsive row and plate steps
-at the ruled `md` rung · **the root follows the affordance** (`href` → real
+at the ruled `md` step · **the root follows the affordance** (`href` → real
 `<a>` + `onNavigate`; `onClick` → `role`/`tabIndex`/Enter+Space, which every
 shipped variant lacked). Per variant: catalog renders **at** 36 on
 `surface-tertiary` with a 4px title↔detail gap; print's overlay ring is back
@@ -411,7 +411,7 @@ different spelling.
 
 ### article · hero — `ListingCard size="hero"` → `ContentCard variant="article" hero` (2026-08-27)
 
-The featured card riding a page's fold (Stack) — `ListingCard size="hero"` as Stack rendered it, carried through verbatim (user 2026-08-27). `hero` adds a header row above the media — `label` left (`kol-helper-14 text-fg-64`), `meta` chips right (`kol-helper-12 text-fg-48`) — puts the media on the zoom's hero rung (1.02, `is-hero`) and the text on ContentText's `hero` form: kicker `kol-card-kicker tracking-wide text-fg-64`, title **display-03 uppercase**, clamp 2, dim on hover; body `kol-mono-14 text-fg-48` clamp 2; date · size. Tags are `data-tags` on the root, not chips. Same `frame` (off by default). The row form has no hero.
+The featured card riding a page's fold (Stack) — `ListingCard size="hero"` as Stack rendered it, carried through verbatim (user 2026-08-27). `hero` adds a header row above the media — `label` left (`kol-helper-14 text-fg-64`), `meta` chips right (`kol-helper-12 text-fg-48`) — puts the media on the zoom's hero step (1.02, `is-hero`) and the text on ContentText's `hero` form: kicker `kol-card-kicker tracking-wide text-fg-64`, title **display-03 uppercase**, clamp 2, dim on hover; body `kol-mono-14 text-fg-48` clamp 2; date · size. Tags are `data-tags` on the root, not chips. Same `frame` (off by default). The row form has no hero.
 
 ### article · card — `ListingCard size="default"` → `ContentCard`
 
@@ -435,7 +435,7 @@ The featured card riding a page's fold (Stack) — `ListingCard size="hero"` as 
 | **Thumb ratio** | `120×120` — **square** | 120 wide × `16 / 9` ≈ 68 tall — **different geometry** |
 | Thumb fallback | `bg-fg-12` box | `AssetPlaceholder` |
 | Outer gap | `gap-6` = 24px | `--kol-spacing-6` = 24px `=` |
-| Inner gap | `gap-2.5` = 10px | `'10px'` raw literal `=` — the scale has no rung here |
+| Inner gap | `gap-2.5` = 10px | `'10px'` raw literal `=` — the scale has no step here |
 | **Title type** | `kol-mono-14` | `kol-sans-heading-05` — **different family** |
 | Title clamp | `line-clamp-2` | **none** |
 | Body | `kol-mono-14 text-fg-64 line-clamp-2` | `kol-mono-14 text-body`, **no clamp** |

@@ -7,10 +7,14 @@ import figma from 'figma'
 // head (label slot · end slot) over the items slot; variant default · float · settings (plan-2026-11-12-float-rails-figma W10.2, W13.1).
 // gap / rowGap are spacing overrides on the instance, not properties.
 const instance = figma.selectedInstance
-const variant = instance.getEnum('settings', { "false": "", "true": ' variant="settings"' })
+// rail (2026-12-06, FigmaLibraryGapsSecondPass item 10): LabeledControlSectionRail, variant="rail" (kolbox's RailSection)
+const rail = instance.getEnum('rail', { "false": false, "true": true })
+const variant = rail ? ' variant="rail"' : instance.getEnum('settings', { "false": "", "true": ' variant="settings"' })
 const divided = instance.getEnum('divided', { "false": false, "true": true })
 const label = instance.getSlot('label')
-const end = instance.getSlot('end')
+// endButton (2026-12-06, FigmaLibraryGapsThirdPass item 2): rail heads carry the end Button built in (md iconOnly, 24, ink on-primary), as SettingsPanel's preview
+const endButton = rail && instance.getBoolean('endButton')
+const end = endButton ? '<Button iconOnly="plus" aria-label="Add" />' : instance.getSlot('end')
 const items = instance.getSlot('items')
 // collapsible: the 12 chevron at the head's right end (W10.2); open=false hides the items
 const collapsible = instance.getBoolean('collapsible')
@@ -21,6 +25,6 @@ export default {
   example: figma.code`<LabeledControlSection${variant} label={${label}} end={${end}}${divided ? ' divided' : ''}${col}>
   ${items}
 </LabeledControlSection>`,
-  imports: ["import { LabeledControlSection } from \"@kolkrabbi/kol-component\""],
+  imports: ["import { LabeledControlSection, Button } from \"@kolkrabbi/kol-component\""],
   id: 'LabeledControlSection',
 }

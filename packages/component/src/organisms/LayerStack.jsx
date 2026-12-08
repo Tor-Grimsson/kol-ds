@@ -2,7 +2,8 @@ import { useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
-import { MenuRow, MenuFlyout } from '../molecules/MenuItem.jsx'
+import { MenuFlyout } from '../molecules/MenuItem.jsx'
+import { MenuList } from '../molecules/MenuList.jsx'
 import { usePopover, PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
 import { rowLabelForLayer, findLayerDeep } from '../hooks/layerTree.js'
 
@@ -421,7 +422,7 @@ export default function LayerStack({
         * lives in the panel's tab row (AddLayerButton), delete is the
         * consumer's keymap. */}
       {onGroup && layerSelectionCount >= 2 && (
-        <div className="mt-auto flex items-center gap-2 px-3 h-10 border-t border-fg-08">
+        <div className="mt-auto flex items-center gap-2 px-3 h-10 border-t border-ui-line">
           <Tooltip label={`Group ${layerSelectionCount} selected layers`}>
           <Button
             iconComponent={IconC}
@@ -489,18 +490,12 @@ export function AddLayerButton({
           if (nested && t.id === nested.typeId) {
             return (
               <MenuFlyout key={t.id} iconLeft={<IconC name={t.icon ?? iconFor(t.id)} size={12} />} label={t.label}>
-                {nested.kinds.map((k) => (
-                  <MenuRow key={k.id} iconLeft={<IconC name={k.icon ?? iconFor(t.id)} size={12} />} onClick={() => pick(t.id, k.extras)}>
-                    {k.label}
-                  </MenuRow>
-                ))}
+                <MenuList items={nested.kinds.map((k) => ({ key: k.id, rowClass: null, iconLeft: <IconC name={k.icon ?? iconFor(t.id)} size={12} />, label: k.label, onClick: () => pick(t.id, k.extras) }))} />
               </MenuFlyout>
             )
           }
           return (
-            <MenuRow key={t.id} iconLeft={<IconC name={t.icon ?? iconFor(t.id)} size={12} />} onClick={() => pick(t.id)}>
-              {t.label}
-            </MenuRow>
+            <MenuList key={t.id} items={[{ key: t.id, rowClass: null, iconLeft: <IconC name={t.icon ?? iconFor(t.id)} size={12} />, label: t.label, onClick: () => pick(t.id) }]} />
           )
         })}
       </PopoverPanel>

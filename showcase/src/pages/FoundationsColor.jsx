@@ -194,6 +194,17 @@ export default function FoundationsColor() {
         )}
       </DocSection>
 
+      <DocSection id="ui-roles" title="UI roles" lede="What a component's ground or line names. Each skin supplies the value, so switch the skin and the swatches follow.">
+        <div className="flex flex-wrap gap-4">
+          {['bg-ui-field', 'bg-ui-field-hover', 'bg-ui-field-strong', 'bg-ui-field-deep', 'border-ui-line', 'border-ui-line-strong'].map((cls) => (
+            <div key={cls} className="flex flex-col gap-2">
+              <div className={`h-16 w-32 rounded-[var(--kol-radius-4)] ${cls.startsWith('border') ? `border ${cls}` : cls}`} />
+              <TokenName>{cls}</TokenName>
+            </div>
+          ))}
+        </div>
+      </DocSection>
+
       {/* UI colors — chrome layer (surface · state · absolute · fg-* opacity) */}
       {UI_COLORS_SECTIONS.map((section) => (
         <SystemSection key={section.id} section={section} columnsDict={COLOR_COLUMNS} />

@@ -67,7 +67,7 @@ export default function ExhibitPage({ sections = [], toc }) {
 
           {/* The reading measure is the reference implementation's, kept
             * verbatim — kol-website's prose companions all wrap at 60ch on the
-            * body-02 rung. */}
+            * body-02 step. */}
           {children && (
             <div className={prose ? 'mt-8 max-w-[60ch] space-y-6 kol-sans-body-02' : 'mt-8'}>
               {children}

@@ -8,7 +8,7 @@ export function Card() {
 
 export default function MenuDropdownDividerPreview() {
   return (
-    <MenuItem label="View" defaultOpen>
+    <MenuItem label="View">
       <div className="min-w-[180px] py-1">
         <MenuDropdownItem onClick={() => {}}>Zoom in</MenuDropdownItem>
         <MenuDropdownItem onClick={() => {}}>Zoom out</MenuDropdownItem>

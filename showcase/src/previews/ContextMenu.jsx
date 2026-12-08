@@ -1,4 +1,4 @@
-import { ContextMenu, MenuRow, useContextMenu } from '@kolkrabbi/kol-component'
+import { ContextMenu, MenuList, useContextMenu } from '@kolkrabbi/kol-component'
 import { CONTROL_TONES, ALIGNS, toneWrap } from '../lib/controls.js'
 
 export const stage = 'sm'
@@ -23,11 +23,11 @@ export default function ContextMenuPreview({ tone, variant = 'default' }) {
       <p className="kol-mono-12 text-meta">Right-click a row.</p>
       <ContextMenu menu={menu}>
         {(row) => (
-          <>
-            <MenuRow onClick={() => {}}>Rename {row}</MenuRow>
-            <MenuRow onClick={() => {}}>Move</MenuRow>
-            <MenuRow onClick={() => {}}>Delete</MenuRow>
-          </>
+          <MenuList items={[
+            { key: 'rename', rowClass: null, label: `Rename ${row}`, onClick: () => {} },
+            { key: 'move', rowClass: null, label: 'Move', onClick: () => {} },
+            { key: 'delete', rowClass: null, label: 'Delete', onClick: () => {} },
+          ]} />
         )}
       </ContextMenu>
     </div>

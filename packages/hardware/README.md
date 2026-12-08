@@ -31,7 +31,7 @@ import { Knob, Fader, LED, ModuleFrame, EnvelopeGenerator } from '@kolkrabbi/kol
 import { compileExpression, envelopeAt } from '@kolkrabbi/kol-hardware/signal'
 ```
 
-**Not here, on purpose:** the panel's text field, select and ‹ value › stepper are `kol-component`'s `Input size="xs" onCommit`, `Dropdown size="xs"` and `Stepper size="xs" options` — the `xs` rung is what let them collapse (ControlsXsRung, kol-controls 0.3.0). `IconButton` stays: the lit border + momentary pulse are hardware semantics. **Frames are shapes, not modules** — routing, the rack and the render loop stay in the consumer.
+**Not here, on purpose:** the panel's text field, select and ‹ value › stepper are `kol-component`'s `Input size="xs" onCommit`, `Dropdown size="xs"` and `Stepper size="xs" options` — the `xs` step is what let them collapse (ControlsXsStep, kol-controls 0.3.0). `IconButton` stays: the lit border + momentary pulse are hardware semantics. **Frames are shapes, not modules** — routing, the rack and the render loop stay in the consumer.
 
 ## The signal engine — `./signal`
 

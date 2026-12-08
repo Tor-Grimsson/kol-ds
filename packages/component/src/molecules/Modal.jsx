@@ -166,9 +166,12 @@ function ModalView({ state, closeWith, contained }) {
    * selected (kolbox's prompt). The focus goes back to whatever held it when the dialog closes. */
   useEffect(() => {
     const back = document.activeElement
+    const ring = back?.matches?.(':focus-visible')
     if (typing) { inputRef.current?.focus({ preventScroll: true }); if (state.kind === 'prompt') inputRef.current?.select?.() }
     else dialogRef.current?.querySelector('[data-modal-ok]')?.focus(contained ? { preventScroll: true } : undefined)
-    return () => back?.focus?.({ preventScroll: true })
+    /* focus goes back only to an opener reached by the keyboard: a clicked opener handed focus back on Escape lit Chrome's ring
+     * (`focusVisible: false` is ignored there), his "focus ring should only appear on tab" (2026-12-07) */
+    return () => { if (ring) back?.focus?.({ preventScroll: true }) }
   }, [state.kind])
 
   /* Enter acts on its KEY UP (PromptEnterReopensItsOpener, kol-fxr 2026-11-28): acting on the key down handed the focus
@@ -408,23 +411,57 @@ function useMovable(key, ref, place) {
     onPointerDown: key ? onPointerDown : undefined,
     handle: key ? '[&>header]:cursor-grab [&>header]:active:cursor-grabbing' : '',
     dragged: () => moved.current,
+    moveTo: setAt,
+    held: moved,
   }
 }
 
-function ModalWindow({ open, onClose, width = 'var(--kol-modal-w)', className = '', variant, movable, blocking = true, place, container, ...shell }) { // eslint-disable-line no-unused-vars
+/* RESIZABLE (his ask 2026-12-06: "drag corners and sides"): eight grab zones on the window's edge and corners. A drag
+ * moves only the edges it holds, the window pinned where it stands, never smaller than 480 by 320 nor past the screen. */
+const EDGES = { n: 'top-0 inset-x-2 h-1.5 cursor-ns-resize', s: 'bottom-0 inset-x-2 h-1.5 cursor-ns-resize', e: 'right-0 inset-y-2 w-1.5 cursor-ew-resize', w: 'left-0 inset-y-2 w-1.5 cursor-ew-resize',
+  nw: 'top-0 left-0 size-4 cursor-nwse-resize', se: 'bottom-0 right-0 size-4 cursor-nwse-resize', ne: 'top-0 right-0 size-4 cursor-nesw-resize', sw: 'bottom-0 left-0 size-4 cursor-nesw-resize' }
+function useResizable(on, ref, moveTo, held) {
+  const [size, setSize] = useState(null)
+  if (!on) return { size: null, edges: null }
+  const grab = (dir) => (e) => {
+    if (e.button !== 0) return
+    e.preventDefault(); e.stopPropagation()
+    const r = ref.current.getBoundingClientRect(), sx = e.clientX, sy = e.clientY
+    const move = (ev) => {
+      const dx = ev.clientX - sx, dy = ev.clientY - sy
+      let { left, top, width, height } = r
+      if (dir.includes('e')) width = Math.min(Math.max(480, r.width + dx), window.innerWidth - r.left)
+      if (dir.includes('s')) height = Math.min(Math.max(320, r.height + dy), window.innerHeight - r.top)
+      if (dir.includes('w')) { width = Math.max(480, r.width - Math.max(dx, -r.left)); left = r.right - width }
+      if (dir.includes('n')) { height = Math.max(320, r.height - Math.max(dy, -r.top)); top = r.bottom - height }
+      held.current = true /* the release over the dim is not a press outside */
+      moveTo({ x: left, y: top })
+      setSize({ width, height })
+    }
+    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); setTimeout(() => { held.current = false }) }
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up)
+  }
+  return { size, edges: Object.entries(EDGES).map(([dir, cls]) => <div key={dir} aria-hidden className={`absolute z-10 ${cls}`} onPointerDown={grab(dir)} />) }
+}
+
+function ModalWindow({ open, onClose, width = 'var(--kol-modal-w)', className = '', variant, movable, resizable, blocking = true, place, container, ...shell }) { // eslint-disable-line no-unused-vars
   const ref = useRef(null)
   const mv = useMovable(container ? undefined : movable, ref, place)
+  const rs = useResizable(resizable && !container, ref, mv.moveTo, mv.held)
   useEffect(() => {
     if (!open) return
     const back = document.activeElement
+    const ring = back?.matches?.(':focus-visible')
     ref.current?.focus({ preventScroll: true })
-    return () => back?.focus?.({ preventScroll: true })
+    /* focus goes back only to an opener reached by the keyboard: a clicked opener handed focus back on Escape lit Chrome's ring
+     * (`focusVisible: false` is ignored there), his "focus ring should only appear on tab" (2026-12-07) */
+    return () => { if (ring) back?.focus?.({ preventScroll: true }) }
   }, [open])
   const close = () => { if (!mv.dragged()) onClose?.() }
   return (
     <PopoverLayer open={open} onClose={close} placement="center" kind="modal" blocking={blocking} container={container}>
       <PanelShell ref={ref} tabIndex={-1} aria-modal={blocking ? 'true' : undefined} onClose={onClose} width={width} className={`outline-none ${mv.handle} ${className}`}
-        {...shell} style={mv.style ? { width, ...mv.style } : { width }} onPointerDown={mv.onPointerDown} />
+        {...shell} edges={rs.edges} style={{ width, ...mv.style, ...rs.size }} onPointerDown={mv.onPointerDown} />
     </PopoverLayer>
   )
 }
@@ -457,10 +494,10 @@ function ModalDialogSettings({ open, onClose, title, width, blocking = true, con
         className={`kol-settings-window pointer-events-auto overflow-hidden ${mv.handle}`.trim()}
         style={{ width: `min(${width ?? 880}px, calc(${within} - 32px))`, height: `min(${height}px, calc(${withinH} - 32px))`, ...mv.style }}
         header={<Header variant="settings" title={title} kind={kind} end={headerEnd} onClose={onClose} />}
-        footer={footer && <footer className="flex items-center gap-3 h-[60px] shrink-0 px-6 border-t border-oq-16">{footer}</footer>}>
+        footer={footer && <footer className="flex items-center gap-3 h-[60px] shrink-0 px-6 border-t border-ui-line">{footer}</footer>}>
         <div className="flex flex-1 min-h-0">
           {sections?.length > 0 && (
-            <nav aria-label={sectionsLabel} className="w-[156px] shrink-0 overflow-y-auto bg-surface-primary border-r border-oq-16 px-2 pt-[21px] pb-4">
+            <nav aria-label={sectionsLabel} className="w-[156px] shrink-0 overflow-y-auto bg-surface-primary border-r border-ui-line px-2 pt-[21px] pb-4">
               <p className="pl-[10px] pb-[14px] text-[9px] font-medium leading-[11px] uppercase text-oq-64">{sectionsLabel}</p>
               <div role="tablist" aria-orientation="vertical" className="flex flex-col gap-1.5"
                 onKeyDown={(e) => {
@@ -477,9 +514,9 @@ function ModalDialogSettings({ open, onClose, title, width, blocking = true, con
                   return (
                     <button key={s.key} type="button" role="tab" aria-selected={lit} data-section={s.key} tabIndex={lit ? 0 : -1}
                       onClick={() => onSection?.(s.key)}
-                      className={`relative h-[45px] shrink-0 flex flex-col items-start justify-center gap-[5px] px-3 rounded-md text-left focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)] ${lit ? 'bg-fg-12' : 'hover:bg-fg-04'}`}>
+                      className={`relative h-[45px] shrink-0 flex flex-col items-start justify-center gap-[5px] px-3 rounded-md text-left focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)] ${lit ? 'bg-ui-field-strong' : 'hover:bg-ui-field'}`}>
                       {lit && <span aria-hidden="true" className="absolute left-0 top-[13px] h-[18px] w-0.5 rounded-[var(--kol-radius-full)] bg-fg-96" />}
-                      <span className={`text-[11px] leading-[13px] text-fg-96 ${lit ? 'font-medium' : ''}`}>{s.label}</span>
+                      <span className={`text-[11px] leading-[13px] text-scream ${lit ? 'font-medium' : ''}`}>{s.label}</span>
                       {s.state != null && <span className="text-[10px] leading-[12px] text-oq-64">{s.state}</span>}
                     </button>
                   )

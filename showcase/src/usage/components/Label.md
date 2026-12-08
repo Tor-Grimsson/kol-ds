@@ -13,15 +13,15 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 5 | 4 | `kol-atlas/apps/manual/src/sections/Photography.jsx` |
-| 5 | 3 | `kol-branding/apps/studio/src/components/brand/fields/brand-type-fields.jsx` |
-| 4 | 6 | `kol-branding/apps/studio/src/components/social/social-content-panel.jsx` |
+| 5 | 3 | `kol-branding/apps/brand/src/studiolab/components/brand/fields/brand-type-fields.jsx` |
+| 4 | 6 | `kol-branding/apps/brand/src/studiolab/components/social/social-content-panel.jsx` |
 | 4 | 5 | `kol-atlas/apps/manual/src/sections/Logo.jsx` |
-| 4 | 4 | `kol-branding/apps/studio/src/components/brand-dna/ai-key-panel.jsx` |
-| 4 | 4 | `kol-branding/apps/studio/src/components/brand-dna/dna-result-editor.jsx` |
-| 4 | 3 | `kol-branding/apps/studio/src/components/backgrounds/background-controls.jsx` |
-| 4 | 3 | `kol-branding/apps/studio/src/components/effects/fields.jsx` |
-| 4 | 3 | `kol-branding/apps/studio/src/components/export/token-settings.jsx` |
-| 4 | 3 | `kol-branding/apps/studio/src/components/guidelines/guideline-mission-panel.jsx` |
+| 4 | 4 | `kol-branding/apps/brand/src/studiolab/components/brand-dna/ai-key-panel.jsx` |
+| 4 | 4 | `kol-branding/apps/brand/src/studiolab/components/brand-dna/dna-result-editor.jsx` |
+| 4 | 3 | `kol-branding/apps/brand/src/studiolab/components/backgrounds/background-controls.jsx` |
+| 4 | 3 | `kol-branding/apps/brand/src/studiolab/components/effects/fields.jsx` |
+| 4 | 3 | `kol-branding/apps/brand/src/studiolab/components/export/token-settings.jsx` |
+| 4 | 3 | `kol-branding/apps/brand/src/studiolab/components/guidelines/guideline-mission-panel.jsx` |
 | 3 | 2 | `kol-atlas/apps/manual/src/sections/Elements.jsx` |
 | 3 | 2 | `kol-atlas/apps/manual/src/sections/Kit.jsx` |
 | … | | _45 more_ |
@@ -46,7 +46,7 @@ From `kol-atlas/apps/manual/src/sections/About.jsx`:
     </>
 ```
 
-From `kol-branding/apps/studio/src/components/accessibility/a11y-type-panel.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/accessibility/a11y-type-panel.jsx`:
 
 ```jsx
 <Label>Typeface</Label>

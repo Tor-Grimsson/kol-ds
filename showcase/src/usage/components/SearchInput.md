@@ -12,7 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-foundry/tools/kol-typelab/src/pages/Home.jsx` |
+| 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/tabs/TabsDocument.jsx` |
 | 3 | 1 | `kol-website/apps/metric/src/dashboard/Behaviours.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/components/content/WorkViewToggle.jsx` |
@@ -25,7 +25,7 @@ import { SearchInput } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-foundry/tools/kol-typelab/src/pages/Home.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx`:
 
 ```jsx
 <SearchInput variant="float" size="md" className="!h-9 w-full !rounded-lg" placeholder="Search projects" value={query}

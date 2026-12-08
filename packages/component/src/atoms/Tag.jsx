@@ -136,6 +136,9 @@ export default function Tag({
           aria-label={removeLabel ?? `Remove ${typeof content === 'string' ? content : text ?? 'tag'}`}
           className="kol-tag-dismiss"
           onClick={handleRemove}
+          /* the × balanced with the left padding (plan-2026-12-06-media-kolbox 7.5): the x glyph's path ends 5.64 short of its 24
+           * box and its line is a fixed 1.5 on screen (non-scaling), so the button pulls in by the blank less the line's half */
+          style={{ marginRight: `${-(iconSize * 5.64 / 24 - 0.75).toFixed(2)}px` }}
         >
           <IconLoader name="x" size={iconSize} />
         </button>

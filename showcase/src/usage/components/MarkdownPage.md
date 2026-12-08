@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-framework`
 - **Category:** framework
-- **Real-world usages found:** 12 across 10 files in 3 apps
-- **Weighted inbound:** 30★ across 10 edges — 10×3★
-- **Used in:** kol-branding, kol-foundry, kol-website
+- **Real-world usages found:** 10 across 9 files in 2 apps
+- **Weighted inbound:** 27★ across 9 edges — 9×3★
+- **Used in:** kol-branding, kol-website
 
 ## Who depends on this
 
@@ -12,10 +12,9 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 2 | `kol-branding/apps/document/src/App.jsx` |
-| 3 | 2 | `kol-foundry/tools/kol-kerner/src/pages/Chapter.jsx` |
+| 3 | 2 | `kol-branding/apps/brand/src/document/App.jsx` |
+| 3 | 1 | `kol-branding/apps/workspace/src/App.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/DocumentLibrary.jsx` |
-| 3 | 1 | `kol-foundry/tools/kol-kerner/src/pages/Tools.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/pages/Clients.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/pages/Finances.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/pages/Opportunities.jsx` |
@@ -31,16 +30,10 @@ import { MarkdownPage } from '@kolkrabbi/kol-framework'
 
 ## Real usage
 
-From `kol-branding/apps/document/src/App.jsx`:
+From `kol-branding/apps/brand/src/document/App.jsx`:
 
 ```jsx
 <MarkdownPage key={t.id} source={docSource(t.file)} numbered={t.numbered} toc={toc} linkNotes={t.notes} resolveLink={resolveLink} assetUrl={assetOf(t.file)} />
-```
-
-From `kol-foundry/tools/kol-kerner/src/pages/Chapter.jsx`:
-
-```jsx
-<MarkdownPage variant="article" toc="rail" source={'# Not found\n\nNo chapter at this address.'} />
 ```
 
 From `kol-website/apps/record/src/pages/Clients.jsx`:
@@ -49,10 +42,16 @@ From `kol-website/apps/record/src/pages/Clients.jsx`:
 <MarkdownPage key={d.id} source={d.body} toc={false} />
 ```
 
-From `kol-branding/apps/document/src/App.jsx`:
+From `kol-branding/apps/brand/src/document/App.jsx`:
 
 ```jsx
 <MarkdownPage key={name} source={src} toc={toc} resolveLink={resolveLink} assetUrl={assetOf('')} />
+```
+
+From `kol-branding/apps/workspace/src/App.jsx`:
+
+```jsx
+<MarkdownPage key={shown ? shown.id : active} source={md} toc={false} resolveLink={resolveLink} />
 ```
 
 From `kol-branding/packages/kol-styleguide/src/DocumentLibrary.jsx`:

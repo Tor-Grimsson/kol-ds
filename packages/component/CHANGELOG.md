@@ -1,5 +1,95 @@
 # @kolkrabbi/kol-component
 
+## 0.415.0 — 2026-12-08
+
+- **BREAKING: the alias `QuickLookHeader` is dropped.** It was `ModalHeader` under its old name, 30 days on the retirement ledger with no importer in the estate. Import `ModalHeader`.
+
+- Media's search: a kind tab lists the bucket's files of that kind with nothing typed (it showed "Nothing to show"). CommandOverlay: pressing a tab leaves the typing in the field. A media client may seed `created` and `modified` from the upload date for files it already holds.
+
+- Media's search rows read a date line where they read the folder path (plan-2026-12-08-default-on-roles 13.5): Edited or Created from a file's new `modified` and `created`, Uploaded when a client hands only `uploaded`. A client should record `created` once and `modified` on every replace.
+
+- SettingsSections draws a `key` row with `KbdKeys`; `KbdKeys` draws ↵ as a glyph (13.7).
+
+- **BREAKING (look): MediaPicker's window draws the page's crumb row, count line, size slider and search** (plan-2026-12-08-default-on-roles 13.2), through `MediaLibraryBrowse`'s new `outlets`. The window's own Breadcrumb, expanding search field and count line are gone; `formatSize` is no longer read. Media's search window is `size="md"` with four tabs that fit (13.3).
+
+- **BREAKING (look and keys): MediaPicker's window draws the media page's own views** (plan-2026-12-08-default-on-roles 12.1): its rows, grid, columns and preview, its keys and its menu. The window keeps its head, crumb line, foot and `accept`. Opening a file (a double click) takes it when its kind is one the place takes. The window's own rows, pick tiles, columns and inline preview are in `_local/retired/175-media-picker-own-views/`.
+
+- `MediaLibraryBrowse`: `chrome={false}` draws the listing alone; `query` hands it a host's filter. Media's search window passes `tabs` (All, then one per kind the bucket holds).
+
+- 12 `IconFrame`s used as buttons are icon `Button`s (11.2): CloseButton's `hover={false}` form, PlaybackBar's five, PlayTile's disc, SettingsPanel's reset, the media head's Trash and Display settings, RecordManager's row button, the file rail's foot. `IconFrame` still takes `onClick`.
+
+- `utilities/keyTravel.js`: the root carries `data-kol-keys` from a key that is not a modifier alone until the next pointer press (12.5). MediaTile imports it.
+
+- TabsRow's track padding reads `--kol-tabs-track-inset`. CommandOverlay's tabs track scrolls when it holds more tabs than fit.
+
+- **BREAKING (look): CommandOverlay is one build** (plan-2026-12-08-default-on-roles 9.1). A caller that passes no `groups` (`results`, `suggestions`, `shortcuts`) now gets the same window as one that does: the field with its key mark, the tabs track, grouped rows, the key legend. Its words are kept (`suggestions`, `tabs` with `id`, `selectLabel`, `enterLabel`, `onOpenResults`, `onBack`, `chips`, `expanded`, `onExpand`, `keepOpen` rows). `shortcutHint` is the field's key mark (`⌘K` in `search`, `false` for none). `anchor` is gone: no caller in the estate passed it. The old build is in `_local/retired/174-command-overlay-default/`.
+
+- Components read `--kol-size-*` for a control's size (were `--kol-rung-*`): SearchInput's square and OptionRow's `xs` row. Needs the kol-theme release that carries the new names.
+
+- **BREAKING: components name colour roles, not ladder steps** (plan-2026-12-08-default-on-roles). 134 ground and line utilities in 65 files are `bg-ui-field`, `-field-hover`, `-field-strong`, `-field-deep`, `border-ui-line` and `-line-strong` (were `bg-fg-*`, `bg-oq-*`, `border-fg-*`, `border-oq-*`); 195 text inks are `text-subtle` to `text-scream` (were `text-fg-*`). Icons stay on `text-oq-*`. Needs the theme of the same release.
+
+- MediaPicker: Cancel, Use and the size button say `sm`, so they are 24 high in every skin (size-less they were 32 on Default).
+
+- MediaPicker: Use carries the class `kol-media-picker-use`, the hook Default colours it by.
+
+- Media explorer: the view switcher is the Media window's divided icon group (was its sunken form), and the row and tile size Sliders fold behind a button on the count line, as in the window. `SizeFold` moved to `MediaLibraryPages.jsx` and takes its Slider as a child.
+
+- Button's glyph box reads the skin's density (`--kol-glyph-solo-*`, `--kol-glyph-adj-*`; `--kol-btn-icon` still pins one for a group) and its chevron is a 12 box in every theme; OptionRow's xs row reads `--kol-rung-xs` (kol-theme, one build per control).
+- `sm` is 24 high (was 26, kol-theme): OptionRow's sm pad is 3px, OriginPicker's sm box loses its 1px pad on a fine pointer, ColorSwatch's `control-sm` is 24.
+- A third glyph ladder, `INSET` (xs 12, sm 14, md 18, lg 22: about 56% of the pinned square, to the nearest even) with `insetGlyph(size)`, exported beside `SOLO` and `ADJACENT`: an icon alone in a cell that wants air round it, opt-in, never a default. RailSwitcher's spaces and fallback mark read `INSET.md`, 18 as before. Additive. The media explorer's header frames (lock, trash, settings) draw 14 (`iconSize={INSET.sm}`, was 16). Its trash and settings frames take `kol-ink-step` (ink to full on hover).
+- ButtonSplit, the host-menu shape: `menuOpen` lights the ⌄ in the accent tint while the host's menu is open (BucketSplit passes it); `onRename` (with `renameValue`) makes the main half's press a rename field over the split, Enter or a press outside commits, Escape leaves. The shape now passes `size` to its two Buttons (was always md); BucketSplit asks for `sm`. Additive.
+- The media explorer back to production (plan-2026-12-06-media-explorer-back): MediaLibraryPages' preview docks by default again (`previewPlacement="dock"`; reverts 9.1's default), the bucket field is `BucketSplit` (new molecule, moved out of MediaPicker and re-exported there), the tools and views are `ButtonGroup layout="joined" variant="icons"` (the views `tone="sunken"`), the preview's star and tags are parked, `onOpenSettings={false}` hides the gear, Space never presses a mouse-clicked button and closes a folder's Quick Look. MediaViewer's inline audio and video are KindPreview's play tiles. MediaPicker `layout` (`compact` default, `explorer` the explorer in a window, which takes the host's `settings`, `onSettingsChange` and `onOpenSettings`). ButtonGroup icons options take `dividerBefore`. FullscreenOverlay and Modal hand focus back only to an opener reached by the keyboard. Needs the kol-theme that ships with it.
+- New `SearchPopover` and `HomeRail` (plan-2026-12-06-media-kolbox 10.1): kol-fxr's Home search panel and Home rail, built from KOL parts with the data as props, read live equal to fxr's. `NavRow` takes `iconColor` and `lit` (additive). Previews in the showcase, and the Controls set's fxr parts page sets each beside fxr's picture.
+- ColumnBrowser's `inline` preview is Finder's (plan-2026-12-06-media-kolbox 9.1): the column after the last one fills the rest of the width, its content at the preview width and centred (`.kol-column-browser-preview-fill`); it no longer takes a drag handle. MediaLibraryPages' `previewPlacement` defaults to `inline` (was `dock`): a page that wants the docked pane passes `previewPlacement="dock"` (kol-website's media page, ticketed).
+- One menu list (plan-2026-12-06-media-kolbox 8.2): every menu's rows go through `MenuList` (Dropdown's options and Combobox's, MultiSelect, ShapeDropdown, MenuFilter's active rows, LayerStack's add menu, AppItemMenuProvider's and MediaLibrary's context menus, MediaLibrary's view menus); a row takes `iconLeft`, `rowClass: null` (MenuRow's own row) and `tone` (additive). A multi-select Dropdown is MenuList's `choice`: each row's check in the lead column, no trailing ✓. Default 0 pixels changed (the bucket, Kinds and file menus diffed).
+- Combobox `onCommit(text)` (additive): Enter commits the typed text and a picked row commits its value; `size` (unset sm). MediaLibrary's tag field is a Combobox on the bucket's tags (was an Input with a native datalist; Enter adds, comma-separated adds several). The preview pane's name, labels and values carry `.kol-preview-name`, `-label`, `-value` (plan-2026-12-06-media-kolbox 7.6, 6.1). Default changes in the tag field only (KOL's field and list in place of Chrome's).
+- Tag: the × pulls in by its glyph's blank (less the fixed line's half), so the space right of it equals the space left of the label in every theme (plan-2026-12-06-media-kolbox 7.5).
+- TabsTrack: a `choice` track fills its cell and shares it equally (plan-2026-12-06-media-kolbox 7.3); a track of tabs still hugs. Changes media's Skin and folio's Typeface and Theme rows in both skins.
+- Text reads a role (plan-2026-12-06-media-kolbox 6.1): RailHeader's title, TabsRow's text tabs, SettingsPanel's section heading and MediaPicker's meta lines carry role hooks in place of their type and ink utilities; SettingsRow passes its label as written (the case is the theme's `--kol-label-case`, uppercase by default); SettingsSections `type: 'key'` draws a row's value as a `Kbd`; Kbd's box moved into its size classes. Needs the kol-theme that ships with it. Default unchanged except the Shortcuts tab, whose keys are now caps.
+- NavRow `sm` reads `--kol-rail-row-h`, MediaPicker's window `--kol-window-media-w` and `-h` (the same 28, 820 and 656). Needs the kol-theme that ships with it.
+- `Divider` `color`: a CSS colour in place of the ramp class. Rail's header rule and footer edge read `--kol-rail-rule` (unset fg-08 and oq-08). Default 0 pixels changed. Additive.
+- ColumnBrowser's two preview frames and MediaLibrary's folder preview read `--kol-column-browser-preview-well` (unset their fg-04 and oq-04). Default 0 pixels changed.
+- MediaPicker's regions (plan-2026-12-06-media-kolbox 5.1): the body, crumb row, listing and count row carry `data-region` (the listing `flush`), the columns a line read from `--kol-region-line-w`, the listing's well `--kol-media-picker-well` and `-r` (unset the surface and 8). Rail's over panel reads `--kol-rail-fill`, `--kol-rail-line`, `--kol-rail-line-w` and its scrim `--kol-rail-scrim`, each unset as before. Needs the kol-theme that ships with it. Default 0 pixels changed.
+- `MediaPicker` is kol-fxr's editor Media window (plan-2026-12-06-media-kolbox 3.1): pick one file from a bucket in a ModalDialog, its data a `client` as MediaLibrary's; the bucket Dropdown, crumbs, Search, columns, rows and grid, the count line with the size Slider, Cancel and Use; `onSelect(url, { key, bucket, contentType, kind })`. BREAKING for the old name: it was a deprecated alias of `MediaLibrary variant="modal"` (`onPick`), which nothing imported; use that variant directly.
+- `NavRow` `size="xs"` (24 high, the 16 glyph 8 in and 8 to the label) and a `trailing` slot. Additive.
+- MediaLibrary `onMedia`: a Media button after Search in the tools well. Additive.
+- MediaLibrary's header and count lines carry `.kol-media-head` and `.kol-media-foot` (kolbox draws its full-width bar lines on them). Same look by default.
+- MenuItem's sm to lg row reads `--kol-menu-item-h` and `--kol-menu-item-px`, unset its 32 and 8, so a theme gives a composed row (ContextMenu's MenuRow) its menu's row. Same look by default.
+- MenuItem: a single pick also draws a check before its label (`.kol-menu-pick-check`, hidden unless the theme shows it) and its dot sits in `.kol-menu-dot`, so a theme picks the mark by value. Default unchanged.
+- MediaLibrary under kolbox looks like kol-fxr's media window (kolbox media as kol-fxr's media window, 2026-12-06), by variables only: the masthead title (`.kol-media-library-title`), the crumb row (`.kol-media-crumbs`, its casing now CSS: same strings, same look by default), the tool row (`.kol-media-tools`, `.kol-media-views`), the count line (`.kol-media-count`); ColumnBrowser's frame, lines and column width, OptionRow's md height and glyph ink and ViewToggle's icon well read new `--kol-column-browser-*`, `--kol-option-row-*` and `--kol-view-toggle-*` variables, unset as before. Needs the kol-theme that ships with it. 0 pixels change by default.
+- `NavRow`: a Rail's places (a row you go somewhere from, not a tree's): 28 high, the 18 glyph and label in the ink, hover the field fill, `selected` lit in `--kol-ui-selected`, a count at the right. From kol-fxr's own NavRow (its `sm`). Additive.
+- Media parts take their look from kol-theme variables (plan-2026-12-06-folio-in-kolbox W6): PlaybackBar's glyphs, clock and speed, ModalHeader's Quick Look name and facts, MediaPlayer's `Time:` line, KindPreview's notes, Figure's frame and MediaViewer's caption wear their own classes instead of type and colour utilities, and MediaLibrary's pages carry `.kol-media-library`. Needs the kol-theme that ships with it. Same look by default.
+- CommandOverlay: a row's `highlights` (kol-search's [start, end] ranges) now underline in the grouped build too, and a row with a `body` underlines its `bodyHighlights`; a host no longer marks its own labels.
+- Table `list` sorts and links: a column's `sortKey` with `sort`, `dir` and `onSort(key)` makes its header a button (the sorted one in the ink with its 12 arrow), and `rowHref` with `linkComponent` makes each row a link. `catalog` (never published) is retired into it and draws `list`. The column list drops its empty leading column, sits its cells on the page gutter with the hover fill 12 past it, and rules its head.
+
+
+- Table `catalog`, ContentCard `book` and ReadingContinue read kolbox's UI type roles (`kol-ui-*`) for their interface text instead of folio's `kol-reader-*` (label to section, meta to help, meta-sm to meta, row to rail-title, shelf to title); display titles keep theirs.
+
+- Table `catalog` is built on Table's list anatomy: one grid for head and rows, `role` table, row and cell, a 64 row 12 in at each side so the hover sits around the cells (it was cut at the first and last), rows 4 apart with no rules, the KOL list hover (`fg-04`, radius 8).
+
+
+- TabsRow `variant="track" choice`: the track as a setting, a group of pressed buttons named by `ariaLabel` (not tabs). A pick-one (Sort by, Miter Round Bevel, Off and On) is a segmented control, and this is its one home.
+- ButtonGroup `layout="joined" variant="track"` (and `kolbox` or `folio` with a `value`) is RETIRED into it, on the retirement ledger; until callers move it draws through TabsRow's track, so a long label keeps its 12 a side instead of running to the edge (folio's Sort by).
+
+- `LabeledControlSection variant="editor"`: the rail section of kol-fxr's writer (folio's editor, plan-2026-12-06-folio-home 4.2): the rail section with its rows inset 16 left and 8 right, the field pair on two equal columns and a 16 icon column, and a headless section 16 down. `rail` is unchanged.
+- `StatusBar variant="page"`: the page's foot of kol-fxr's writer: 40 high, 24 in, 24 between cells, no rule over it, in the frame's weight. Needs kol-theme's `.kol-status-bar--page`. The default bar is unchanged.
+- `CanvasRuler variant="plain"`: kol-fxr's rulers: no ticks, each number centred on its position, the hairline marked `data-ruler-edge`. Needs kol-theme's `.kol-canvas-ruler--plain`. The default is unchanged.
+- `RailHeader docked size="sm"`: 64 high (8 under the line, was 9), Figma's file header as kol-fxr re-measured it.
+- `CanvasRuler`: `axes="h"` draws the top ruler alone, no left bar and no corner (folio's editor page ruler, after kol-fxr's writer, plan-2026-12-06-folio-home W4). The default, `both`, is unchanged.
+
+## 0.414.0 — 2026-12-06
+
+Folio's own parts come home (plan-2026-12-06-folio-home W1.1). Needs kol-theme 0.263.0 for their look.
+
+- `ReadingContinue`, new: a book partway through and the way back in (folio's continue card, which it drew twice): `media`, `eyebrow` with `end`, `title`, `meta`, `progress` with `progressLabel` and `progressText` over the ProgressBar, `onResume` and `resumeLabel` (a Button with its arrow), `note`.
+- `Table variant="catalog"`: a catalogue whose every row links to its item (folio's table of books): `columns` ({ header, width, render }), `rows`, `rowKey`, `rowHref`, `linkComponent`, `empty`.
+- `ContentCard variant="book"`: the cover card (folio's), the cover over the title, meta and label, the whole card a link (`href`, `linkComponent`).
+- `SectionText`: `inline` draws the numbered section head, eyebrow, headline and meta on one baseline row; `metaClass` replaces the meta's class.
+
+## 0.413.1 — 2026-12-06
+
+- `TabsRow variant="track"` at sm: each tab sizes to its label and keeps its 12 padding. It took an equal share of the track, so "All" sprawled and "Sans Serif" lost its padding (kol-website). md, the mode track stretched to a width, still shares it equally.
+
 ## 0.413.0 — 2026-12-06
 
 - A Tooltip with no `placement` in a rail's head opens under its trigger again, not level at its left over the neighbouring button. The head is `[data-rail-head]`: RailHeader's root and a LabeledControlSection's head row carry it; an app's own rail top can too. A rail's rows keep the tip at the left (lobby: TooltipRailHeadOpensUnder).

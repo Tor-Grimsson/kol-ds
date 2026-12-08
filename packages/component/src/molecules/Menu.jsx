@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
-import { MenuRow, MenuDivider } from './MenuItem.jsx'
+import { MenuDivider } from './MenuItem.jsx'
 import { MenuList, MenuLabel } from './MenuList.jsx'
 import { PopoverPanel, usePopover, spend, OVERLAY } from '../utilities/Popover.jsx'
 import { TONE_VARS } from '../utilities/tone.js'
@@ -137,7 +137,7 @@ const GAP = { 'left-start': 8, 'right-start': 8 }
  *   offset    the gap (default 4; a fused panel -1, a point anchor 4, beside 8)
  *   search · minWidth · panelClassName (the panel's class) · panelStyle · aria-label · accent · children (above the rows;
  *             a function gets `{ close }`); head (above the search and the rows, outside their scroll: `MenuHead`)
- *   size      'lg': rows on the lg rung, 40 high (Figma's Create menu, MenuKolboxAsFigma 2026-12-04); unset the theme's row
+ *   size      'lg': rows on the lg step, 40 high (Figma's Create menu, MenuKolboxAsFigma 2026-12-04); unset the theme's row
  *   variant   'kolbox' | 'folio' are accepted and do nothing: the theme draws the look (on the retirement ledger)
  *
  * The keys, every menu (kolbox's): the panel takes focus on open; the arrows move the lit row, Enter picks (or opens a
@@ -356,12 +356,12 @@ export function MenuFilter({ groups = [], onPick, active = [], onRemove, onClear
           {active.map((f) => (
             <div key={f.key} className="flex items-center">
               <div className="flex-1 min-w-0">
-                <MenuRow rowClass={rowCls} onClick={() => onPick?.({ group: f.group, field: f.field })}>{f.label}</MenuRow>
+                <MenuList items={[{ key: f.key, rowClass: rowCls, label: f.label, onClick: () => onPick?.({ group: f.group, field: f.field }) }]} />
               </div>
               <Button tone="ghost" size="xs" iconOnly="x" aria-label={`Remove filter: ${f.label}`} onClick={() => onRemove?.(f)} />
             </div>
           ))}
-          {active.length > 1 && onClear && <MenuRow rowClass={rowCls} onClick={onClear}>Clear all</MenuRow>}
+          {active.length > 1 && onClear && <MenuList items={[{ key: 'clear', rowClass: rowCls, label: 'Clear all', onClick: onClear }]} />}
           <MenuDivider className="kol-menu-rule" />
         </>
       )}

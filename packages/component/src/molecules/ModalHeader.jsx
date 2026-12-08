@@ -16,7 +16,7 @@ const WINDOW = ['meta', 'nav', 'onMinimise', 'onClose']
 /**
  * ModalHeader — The top row of every modal. The top row of every sheet and modal: two rows.
  * User 2026-11-07: *"why not just modalheader?"*; 2026-11-08 — the
- * window row that was QuickLookHeader folded in, class for class (QuickLookHeader is its deprecated alias).
+ * window row that was QuickLookHeader folded in, class for class (the alias QuickLookHeader was dropped 2026-12-08).
  *
  * THE MENU ROW (MenuFloatRows' account row, PanelsMenu's title) — an avatar or a glyph, the title, trailing `actions`. With
  * `onClick` the row is the pressable nav Button; without, the same row as a heading that takes no press. Drawn when
@@ -47,11 +47,11 @@ export default function ModalHeader(props) {
           <span className="flex items-center gap-1 mr-3">
             <Button variant="nav" size="sm" iconOnly="chevron-left" onClick={nav.onPrev} aria-label="Previous" />
             <Button variant="nav" size="sm" iconOnly="chevron-right" onClick={nav.onNext} aria-label="Next" />
-            <span className="kol-mono-12 text-meta tabular-nums ml-3">{nav.index + 1} / {nav.total}</span>
+            <span className="kol-quicklook-meta tabular-nums ml-3">{nav.index + 1} / {nav.total}</span>
           </span>
         )}
-        {title && <span className="kol-mono-12 text-strong truncate">{title}</span>}
-        {meta && <span className="kol-mono-12 text-meta truncate">{meta}</span>}
+        {title && <span className="kol-quicklook-title truncate">{title}</span>}
+        {meta && <span className="kol-quicklook-meta truncate">{meta}</span>}
         <span className="flex-1" />
         {actions}
         {/* THE ESTATE'S CLOSE IDIOM, and every header control wears it (user 2026-09-23): bare at

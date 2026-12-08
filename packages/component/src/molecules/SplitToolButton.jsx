@@ -21,11 +21,11 @@ import { glyphSize } from '../hooks/glyphLadders.js'
  * visual contract stay Button's.
  *
  * `size` was a raw px number (28) with a transcribed 14px glyph until 0.182.0:
- * off the 22 · 26 · 32 · 40 ladder in a set whose whole point is that one row
+ * off the 22 · 24 · 32 · 40 ladder in a set whose whole point is that one row
  * is one box, and the glyph pinned where the SOLO ladder should have decided
  * it. kol-fxr's tool rail hand-rolls this trigger at 36/22 rather than
  * importing it (design-editor-set-is-a-half-port, 2026-09-03) — 36 is not a
- * rung either, and the DS answer to a bespoke 36 is `size="lg"`.
+ * step either, and the DS answer to a bespoke 36 is `size="lg"`.
  *
  * For a text-trigger single-select use `Dropdown`; for the two-button
  * action-half + chevron-half split use `ShapeDropdown`.
@@ -34,7 +34,7 @@ import { glyphSize } from '../hooks/glyphLadders.js'
  * square trigger it was asked to (2026-09-03, `editor-set-is-behind-its-
  * source`). The ticket's premise — *"it hand-rolls a `<button>` re-emitting
  * Button's classes"* — is gone: since 0.182.0 this wears
- * `kol-btn-icon kol-btn-{size}`, the same class output at the same rungs, so
+ * `kol-btn-icon kol-btn-{size}`, the same class output at the same steps, so
  * there is no second implementation of the box left to collapse. What remains
  * is ONE behaviour Dropdown does not have and should not grow for one caller:
  * a click on the trigger both ARMS the last-picked variant and opens the menu,
@@ -52,7 +52,7 @@ import { glyphSize } from '../hooks/glyphLadders.js'
  * @param {Function} props.onChange - Fires with a variant id — on menu pick, and on trigger click while inactive (arming)
  * @param {string} props.lastPicked - Variant id the trigger shows while the group is inactive (default: variants[0])
  * @param {boolean} props.active - Whether this tool group is the active tool — lit trigger, `aria-pressed`
- * @param {'xs'|'sm'|'md'|'lg'} props.size - Trigger box on the pinned-square ladder — 22 · 26 · 32 · 40 (default: 'md'). The glyph follows the SOLO ladder; it is never set at the call site
+ * @param {'xs'|'sm'|'md'|'lg'} props.size - Trigger box on the pinned-square ladder — 22 · 24 · 32 · 40 (default: 'md'). The glyph follows the SOLO ladder; it is never set at the call site
  * @param {boolean} props.blurOnClick - Blur the trigger after click so a canvas can reclaim focus and refresh its cursor (default: false)
  * @param {Function} props.onTrigger - Replaces the trigger's arm: fires with the trigger variant's id on every click. For a fold of one-shot ACTIONS (Boolean: the trigger re-runs the last-picked op) — no pressed state is implied (default: arm via `onChange`)
  * @param {boolean} props.disabled - Disarms the trigger's ACTION and dims it; the fold still opens, so what the tool offers stays visible (SplitToolButtonFoldAlwaysOpens, kol-fxr 2026-10-13 — user: *"even if nothing is applicable shouldn't it still show what's available"*). Grey the rows that do not apply with `variants[].disabled` (default: false)
@@ -144,7 +144,7 @@ const SplitToolButton = ({
         popover={popover}
         panel={false}
         focus={false}
-        className="w-max bg-surface-secondary border border-oq-08 rounded shadow-lg"
+        className="w-max bg-surface-secondary border border-ui-line rounded shadow-lg"
       >
         {variants.map((variant) => {
           const isActive = active && variant.id === value

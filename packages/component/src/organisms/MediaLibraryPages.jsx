@@ -1,10 +1,12 @@
 import { Fragment, createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { registerCredentialedOrigin } from '../utilities/credentials.js'
 import formatSize from '../utilities/formatSize.js'
 import { ROW_HEIGHT, ROW_FILL } from '../molecules/OptionRow.jsx'
-import { glyphSize } from '../hooks/glyphLadders.js'
+import { glyphSize, INSET } from '../hooks/glyphLadders.js'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
+import ButtonGroup from '../molecules/ButtonGroup.jsx'
 import Divider from '../atoms/Divider.jsx'
 import Input from '../atoms/Input.jsx'
 import Tag from '../atoms/Tag.jsx'
@@ -14,26 +16,30 @@ import ActionButton from '../molecules/ActionButton.jsx'
 import SizeOrDownload from '../atoms/SizeOrDownload.jsx'
 import ToggleCheckbox from '../atoms/ToggleCheckbox.jsx'
 import ViewToggle from '../atoms/ViewToggle.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
 import ContentCard from '../molecules/ContentCard.jsx'
 import MediaTile from '../molecules/MediaTile.jsx'
 import RowMenuButton from '../molecules/RowMenuButton.jsx'
 import ContentRow from '../molecules/ContentRow.jsx'
 import SortControls from '../molecules/SortControls.jsx'
 import SearchInput from '../molecules/SearchInput.jsx'
+import Combobox from '../molecules/Combobox.jsx'
 import TabsRow, { TABBAR_H } from '../molecules/TabsRow.jsx'
 import { filterMedia, rankMedia } from '../utilities/mediaSearch.js'
 import { useMasthead, mastheadTitleClass } from '../utilities/masthead.js'
-import { MenuItem, MenuRow, MenuDivider } from '../molecules/MenuItem.jsx'
+import { MenuItem } from '../molecules/MenuItem.jsx'
+import { MenuList } from '../molecules/MenuList.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import ContextMenu, { useContextMenu } from '../molecules/ContextMenu.jsx'
+import BucketSplit from '../molecules/BucketSplit.jsx'
 import useMarquee from '../hooks/useMarquee.js'
 import useLongPress from '../hooks/useLongPress.js'
 import useMediaQuery from '../hooks/useMediaQuery.js'
 import KindPreview from '../molecules/KindPreview.jsx'
 import MediaPlayer from '../molecules/MediaPlayer.jsx'
 import Slider from '../molecules/Slider.jsx'
+import MediaViewer, { ViewerWindowStage } from './MediaViewer.jsx'
 import QuickLookFrame from '../molecules/QuickLookFrame.jsx'
+import Slot from '../atoms/Slot.jsx'
 import { formatLength } from '../molecules/PlayTile.jsx'
 import FullscreenOverlay from '../molecules/FullscreenOverlay.jsx'
 import { useModal } from '../molecules/Modal.jsx'
@@ -57,7 +63,7 @@ import { nearestRatio } from '../utilities/ratios.js'
  * content filters, one page for folder/files, and a local gallery. Bucket is a
  * control, not a page"):
  *
- *   MediaLibraryBrowse   `variant="browse"`  — r2b2's header (the bucket Dropdown,
+ *   MediaLibraryBrowse   `variant="browse"`  — r2b2's header (the bucket split,
  *                        a lock when read-only, settings) · the crumb line with the
  *                        ROW | COLUMN toggle · ColumnBrowser (or folder rows) on the
  *                        flat key space · the count line
@@ -131,6 +137,37 @@ export const SETTINGS_BASE = {
 /* THREE, NOT FOUR (user 2026-09-23: *"list view is the same as row view now..so redundant"*). It
  * was: the wall's list is a row per file with a thumbnail, which is what the row view became the
  * moment it took the pane, the columns and the preview. A stored `list` lands on `rows`. */
+/* A SEARCH ROW'S DATE LINE (plan-2026-12-08-default-on-roles 13.5), fxr's search's format ("Edited Nov 27, 10:25 PM"). A
+ * client hands `created` (written once) and `modified` (written on every replace); a file never replaced reads Created,
+ * one whose client keeps only `uploaded` reads Uploaded. */
+const dateLine = (word, t) => { const d = new Date(t); return Number.isNaN(+d) ? undefined : `${word} ${d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}, ${d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}` }
+const stampOf = (o) => (o?.modified && o?.created
+  ? dateLine(o.modified !== o.created ? 'Edited' : 'Created', o.modified)
+  : o?.uploaded ? dateLine('Uploaded', o.uploaded) : undefined)
+
+/* THE SIZE SLIDER FOLDS BEHIND A BUTTON (plan-2026-12-06-media-window-fold 1.2, his P5): a press slides the Slider out to
+ * the button's left, a second press, Escape or a press elsewhere folds it back. The Media window's since then, and the
+ * explorer's own count line since 2026-12-08 (his "make default follow kolbox"); `label` names the button, the child is the Slider */
+export function SizeFold({ label = 'Row size', children }) {
+  const [out, setOut] = useState(false)
+  const ref = useRef(null)
+  useEffect(() => {
+    if (!out) return undefined
+    const away = (e) => { if (!ref.current?.contains(e.target)) setOut(false) }
+    document.addEventListener('pointerdown', away)
+    return () => document.removeEventListener('pointerdown', away)
+  }, [out])
+  return (
+    <div ref={ref} className="flex items-center gap-2" data-media-size
+      onKeyDown={(e) => { if (e.key === 'Escape' && out) { e.stopPropagation(); setOut(false) } }}>
+      <div className={`overflow-hidden transition-[max-width] duration-150 ease-out ${out ? 'max-w-40' : 'max-w-0'}`} aria-hidden={!out || undefined} inert={!out || undefined}>
+        {children}
+      </div>
+      <Button size="sm" iconOnly="settings-sliders" tone="ghost" aria-label={label} aria-expanded={out} onClick={() => setOut((o) => !o)} />
+    </div>
+  )
+}
+
 const VIEW_OPTIONS = [
   { value: 'columns', label: 'Columns', icon: 'columns' },
   /* `rows` in the set is a BRANCH glyph, not a row stack — the tree list takes `row` (stacked
@@ -262,29 +299,6 @@ function useBucketLibrary({ client, bucket, defaults, settings: controlled, onSe
 
 /* ── shared pieces, kol-r2b2's ─────────────────────────────────────────────── */
 
-/* The frame is square until the file reports its size. `mode="native"` (the default since
- * MediaPreviewNativeRatio, kol-website 2026-10-30 — a certificate lost its top and bottom) then takes
- * the file's own ratio and shows it whole, a very tall one capped at the media box's height (the pane
- * shrinks that box to what is left under the facts) so it never runs off. `mode="preset"` is the older look: snap to
- * the nearest preset; a photo near one fills it (`cover`, a few percent cropped); a vector or anything
- * past the ladder's ends — a 2.8:1 wordmark, an 11:1 nav logo — shows whole (`contain`,
- * kol-client-olina 2026-09-25). */
-function ImageFrame({ src, vector, mode = 'native' }) {
-  const [frame, setFrame] = useState({ ratio: '1 / 1', contain: !!vector })
-  const native = mode !== 'preset'
-  const onLoad = (e) => {
-    const { naturalWidth: w, naturalHeight: h } = e.target
-    const r = w && h ? w / h : 1
-    if (native) setFrame({ ratio: w && h ? `${w} / ${h}` : '1 / 1', contain: true })
-    else setFrame({ ratio: nearestRatio(w, h), contain: vector || r > 16 / 9 || r < 9 / 16 })
-  }
-  return (
-    <div className={`w-full rounded overflow-hidden flex items-center justify-center${native ? ' max-h-full' : ''}`} style={{ aspectRatio: frame.ratio }}>
-      <img src={src} alt="" className={`w-full h-full ${frame.contain ? 'object-contain' : 'object-cover'}`} loading="lazy" onLoad={onLoad} />
-    </div>
-  )
-}
-
 /* THE PAGE'S OWN KEYS, ONE GUARD. `,` toggles the settings drawer (MediaPreviewNativeRatio,
  * kol-website 2026-10-30: the media app is not on AppHub, which binds its own); `mod+i` opens Get
  * Info (MediaLibraryInfoKey, kol-website 2026-10-30). AppHub's guard — no other modifiers, no
@@ -314,7 +328,7 @@ function useHotkey(combo, on, run) {
  * one field that adds on Enter — comma-separated adds several. Tags are the CLIENT's (`setTags`);
  * without it, or on a read-only bucket, the chips show and nothing edits them. */
 function TagEditor({ tags = [], onChange, suggestions = [] }) {
-  const listId = useMemo(() => `kol-tags-${Math.random().toString(36).slice(2, 8)}`, [])
+  const [draft, setDraft] = useState('')
   const add = (raw) => {
     const next = raw.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean)
     if (next.length) onChange([...new Set([...tags, ...next])])
@@ -322,7 +336,7 @@ function TagEditor({ tags = [], onChange, suggestions = [] }) {
   if (!onChange && !tags.length) return null
   return (
     <div className="flex flex-col gap-2">
-      <span className="kol-mono-12 text-fg-48">Tags</span>
+      <span className="kol-preview-label kol-mono-12">Tags</span>
       {tags.length > 0 && (
         <div className="flex flex-wrap gap-1">
           {tags.map((t) => (
@@ -330,12 +344,12 @@ function TagEditor({ tags = [], onChange, suggestions = [] }) {
           ))}
         </div>
       )}
-      {/* the bucket's own tags as suggestions — native autocomplete, so a typo does not fork the vocabulary */}
-      {onChange && <Input size="xs" value="" placeholder="Add a tag" aria-label="Add a tag" onCommit={add} list={listId} />}
+      {/* the bucket's own tags as suggestions, so a typo does not fork the vocabulary: KOL's Combobox, Enter adds what is typed
+        * (plan-2026-12-06-media-kolbox 7.6; was the browser's own suggestion list, Chrome's caret and bubble) */}
       {onChange && (
-        <datalist id={listId}>
-          {suggestions.filter((t) => !tags.includes(t)).map((t) => <option key={t} value={t} />)}
-        </datalist>
+        <Combobox size="xs" value={draft} onChange={setDraft} onCommit={(t) => { add(t); setDraft('') }}
+          options={suggestions.filter((t) => !tags.includes(t)).map((t) => ({ value: t, label: t }))}
+          placeholder="Add a tag" ariaLabel="Add a tag" />
       )}
     </div>
   )
@@ -407,8 +421,8 @@ function FolderRow({ name, icon = 'folder', onClick, onDoubleClick, depth = 0, e
           promised a click that opens, and a click now SELECTS (opening is a double-click). */}
       {cols && <>
         {cols.tags != null && <span className="shrink-0" style={{ width: cols.tags }} />}
-        <span className={`kol-item-name ${selected ? "opacity-60" : "text-fg-32"} shrink-0 truncate`} style={{ width: cols.date }}>{meta}</span>
-        <span className={`kol-item-name ${selected ? "opacity-60" : "text-fg-24"} shrink-0 truncate`} style={{ width: cols.size }}>—</span>
+        <span className={`kol-item-name ${selected ? "opacity-60" : "text-meta"} shrink-0 truncate`} style={{ width: cols.date }}>{meta}</span>
+        <span className={`kol-item-name ${selected ? "opacity-60" : "text-subtle"} shrink-0 truncate`} style={{ width: cols.size }}>—</span>
       </>}
       <RowMenuButton onOpen={onContextMenu} className="-my-1 -mr-1" />
     </li>
@@ -484,9 +498,9 @@ function FileRow({ o, onClick, onDoubleClick, depth = 0, formatDate, thumb, cols
       </span>
       <span className="flex-1" />
       {cols && <>
-        {cols.tags != null && <span className={`kol-item-name ${selected ? "opacity-60" : "text-fg-48"} shrink-0 truncate`} style={{ width: cols.tags }}>{(o.tags ?? []).map((t) => `#${t}`).join(' ')}</span>}
-        <span className={`kol-item-name ${selected ? "opacity-60" : "text-fg-32"} shrink-0 truncate`} style={{ width: cols.date }}>{formatDate?.(o.uploaded)}</span>
-        <span className={`kol-item-name ${selected ? "opacity-60" : "text-fg-32"} shrink-0 truncate`} style={{ width: cols.size }}>{formatSize(o.size)}</span>
+        {cols.tags != null && <span className={`kol-item-name ${selected ? "opacity-60" : "text-meta"} shrink-0 truncate`} style={{ width: cols.tags }}>{(o.tags ?? []).map((t) => `#${t}`).join(' ')}</span>}
+        <span className={`kol-item-name ${selected ? "opacity-60" : "text-meta"} shrink-0 truncate`} style={{ width: cols.date }}>{formatDate?.(o.uploaded)}</span>
+        <span className={`kol-item-name ${selected ? "opacity-60" : "text-meta"} shrink-0 truncate`} style={{ width: cols.size }}>{formatSize(o.size)}</span>
       </>}
       <RowMenuButton onOpen={onContextMenu} className="-my-1 -mr-1" />
     </li>
@@ -518,15 +532,15 @@ function ContainerPreview({ name, icon, facts, width, details }) {
     <div className="kol-column-browser-preview shrink-0 overflow-y-auto p-4 flex flex-col gap-4" style={{ width }}>
       {/* the folder fills its box with the tile's inset (user 2026-09-24: a 64px glyph floated in
           a 300px square while the grid's folder tile fills its own) */}
-      <div className="w-full aspect-square bg-oq-04 rounded flex items-center justify-center p-[5%]">
+      <div className="w-full aspect-square bg-[var(--kol-column-browser-preview-well,var(--kol-oq-04))] rounded flex items-center justify-center p-[5%]">
         <IconLoader name={icon} size="100%" className="text-oq-48" />
       </div>
-      <p className="kol-mono-12 text-fg-default break-all">{name}</p>
+      <p className="kol-preview-name kol-mono-12 break-all">{name}</p>
       <dl className="flex flex-col gap-1">
         {facts.map(([k, v]) => (
           <div key={k} className="flex justify-between gap-4 kol-mono-12">
-            <dt className="text-fg-48">{k}</dt>
-            <dd className="text-fg-default text-right break-all">{v}</dd>
+            <dt className="kol-preview-label">{k}</dt>
+            <dd className="kol-preview-value text-right break-all">{v}</dd>
           </div>
         ))}
       </dl>
@@ -559,7 +573,7 @@ function InfoBody({ icon, name, size, modified, tags, general, preview }) {
         {general.map(([k, v]) => (
           <div key={k} className="flex justify-between gap-4 kol-mono-12">
             <dt className="text-meta shrink-0">{k}</dt>
-            <dd className="text-fg-default text-right break-all">{v}</dd>
+            <dd className="kol-preview-value text-right break-all">{v}</dd>
           </div>
         ))}
       </dl>
@@ -614,7 +628,7 @@ function GetInfoModal({ path, objects, where, onClose, formatDate, tags, mediaUr
         ['Type', o.contentType || '—'],
         ['Size', infoSize(o.size ?? 0)],
         ['Where', crumb],
-        ['Modified', formatDate(o.uploaded) || '—'],
+        ['Modified', formatDate(o.modified ?? o.uploaded) || '—'],
         ...(sized ? [['Dimensions', dims?.w ? `${dims.w} × ${dims.h} px` : url ? '…' : '—']] : []),
         ...(timed ? [['Length', dims?.len ? formatLength(dims.len) : url ? '…' : '—']] : []),
         ...(url ? [['URL', <span key="u" className="inline-flex items-center gap-1">{url}<CopyAction label="Copy URL" text={url} /></span>]] : []),
@@ -625,7 +639,10 @@ function GetInfoModal({ path, objects, where, onClose, formatDate, tags, mediaUr
       preview={url && (isImage(o.contentType) ? (
         <img src={url} alt="" className="block max-w-full max-h-[32vh] w-auto h-auto mx-auto rounded" onLoad={(e) => setDims({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })} />
       ) : kind === 'video' ? (
-        <video src={`${url}#t=0.1`} poster={poster ? mediaUrl(poster) : undefined} preload="metadata" controls className="block max-w-full max-h-[32vh] w-auto h-auto mx-auto rounded" onLoadedMetadata={onMeta} />
+        /* KOL's player, not the browser's (plan-2026-12-06-media-window-fold 5.1) */
+        <div className="relative mx-auto max-w-full overflow-hidden rounded [&_video]:max-h-[32vh]" data-media-preview>
+          <MediaPlayer variant="video" src={`${url}#t=0.1`} poster={poster ? mediaUrl(poster) : undefined} onMeta={(m) => setDims(m)} />
+        </div>
       ) : kind === 'audio' ? (
         /* no picture to show; loaded only for its length */
         <audio src={url} preload="metadata" className="hidden" onLoadedMetadata={onMeta} />
@@ -658,7 +675,7 @@ function RowHeader({ sortBy = 'name', sortDir = 'asc', onSort, width, cols, onRe
     return (
       <button type="button" onClick={() => onSort(key, active && sortDir === 'asc' ? 'desc' : 'asc')}
         aria-sort={active ? (sortDir === 'desc' ? 'descending' : 'ascending') : 'none'}
-        className={`kol-helper-12 cursor-pointer inline-flex items-center gap-1 w-full transition-colors ${active ? 'text-fg-default' : 'text-fg-48 hover:text-fg-default'}`}>
+        className={`kol-helper-12 cursor-pointer inline-flex items-center gap-1 w-full transition-colors ${active ? 'text-fg-default' : 'text-meta hover:text-fg-default'}`}>
         {text}
         {active && <IconLoader name={sortDir === 'desc' ? 'arrow-up' : 'arrow-down'} size={9} />}
       </button>
@@ -704,7 +721,7 @@ function RowHeader({ sortBy = 'name', sortDir = 'asc', onSort, width, cols, onRe
       {cols.tags != null && (
         <div className="relative shrink-0 border-l" style={{ width: cols.tags, borderColor: 'var(--kol-oq-08)' }}>
           {handle('tags')}
-          <span className="kol-helper-12 text-fg-48">Tags</span>
+          <span className="kol-helper-12 text-meta">Tags</span>
         </div>
       )}
       {column('date', 'Date')}
@@ -750,8 +767,8 @@ function FileEditorHost({ o, client, bucket, onClose, onSaved, assets }) {
  * component was right, its visibility was not.
  *
  * Shell is `FullscreenOverlay` (scrim, Escape, backdrop dismiss, scroll lock).
- * The stage is kol-r2b2's MediaLightbox verbatim. Not `MediaViewer`, which is a
- * gallery — muted, looping, no controls, image and video only.
+ * The stage is MediaViewer's window (`ViewerWindowStage`, plan-2026-12-06-media-one-build 2.2); this keeps
+ * the state (the size, fit or fill, the read dimensions) and builds the header.
  *
  * @param {Array<Object>} files - The set being paged through
  * @param {number} index - Which one is open
@@ -823,35 +840,9 @@ export function MediaInspector({ files, index, onClose, onPrev, onNext, mediaUrl
     ),
   }
   return (
-    /* QUICK LOOK DIMS, it does not black out — you keep the list you came from in view */
-    <FullscreenOverlay open onClose={onClose} closeButton={false} scrim>
-      {!hasUrl ? (
-        /* nothing to fetch, so nothing to draw — said, not spun on (kol-fxr 2026-10-08) */
-        <QuickLookFrame {...frame}>
-          <p className="kol-helper-12 text-meta p-8">No preview</p>
-        </QuickLookFrame>
-      ) : isImage(o.contentType) ? (
-        <QuickLookFrame {...frame}>
-          {/* A SMALL VECTOR HAS NO USEFUL PIXEL SIZE (user 2026-09-24: a 32px logo.svg opened as a 32px
-            * window). One under 640 wide — or with no size at all — is drawn in a 640 box, the window's
-            * max if that is smaller; a big one fits the window like a raster (kol-atlas 2026-10-19: its
-            * 1200×800 cards sat in the 640 box). A click toggles fit ↔ fill width; paging resets to fit. */}
-          <img src={mediaUrl(o.key)} alt={o.displayKey}
-            className={`kol-quicklook-media${fill ? ' kol-quicklook-media--fill' : ''}`}
-            style={!fill && (extOf(o.key) === 'svg' || o.contentType === 'image/svg+xml') && !(shownDims?.w >= 640) ? { width: 'min(var(--kol-ql-max-w), 640px)', height: 'min(var(--kol-ql-media-h), 640px)' } : undefined}
-            onClick={() => setFillKey(fill ? null : o.key)}
-            onLoad={(e) => setDims({ key: o.key, w: e.target.naturalWidth, h: e.target.naturalHeight })} />
-        </QuickLookFrame>
-      ) : isVideo(o.contentType) ? (
-        <MediaPlayer key={o.key} variant="video" src={mediaUrl(o.key)} poster={poster ? mediaUrl(poster) : undefined} onMeta={(m) => setDims({ key: o.key, ...m })} frame={frame} />
-      ) : kind === 'audio' ? (
-        <MediaPlayer key={o.key} variant="audio" src={mediaUrl(o.key)} ext={extOf(o.key)} onMeta={(m) => setDims({ key: o.key, ...m })} frame={frame} />
-      ) : (
-        <QuickLookFrame {...frame}>
-          <KindPreview o={o} fit="sheet" urlOf={(x) => mediaUrl(x.key)} poster={poster ? mediaUrl(poster) : undefined} />
-        </QuickLookFrame>
-      )}
-    </FullscreenOverlay>
+    /* MediaViewer's window (plan-2026-12-06-media-one-build 2.2): the stage is its; the state and the header are this page's */
+    <ViewerWindowStage file={o} url={mediaUrl(o.key)} poster={poster ? mediaUrl(poster) : undefined} frame={frame} hasUrl={hasUrl}
+      kindOf={kindOf} fill={fill} onFill={() => setFillKey(fill ? null : o.key)} onMeta={(m) => setDims({ key: o.key, ...m })} wideVector={shownDims?.w >= 640} />
   )
 }
 
@@ -917,7 +908,7 @@ function MediaSettings({ settings, onChange, onReset, onClose, profile, settings
   )
 }
 
-/* ── the header — bucket Dropdown · lock / the app's actions · settings ────
+/* ── the header — bucket split · lock / the app's actions · settings ────
  *
  * THE ROW HAS TO GIVE AT 390 (StackModeChromeAndAncestors §4, kol-r2b2
  * 2026-09-04). The title was `white-space: normal` in a box the fixed `w-48`
@@ -1034,10 +1025,10 @@ function TrashPanel({ trash, onClose, run, confirm }) {
           if (!target) return null
           const n = target.ids.length
           return (
-            <>
-              {trash.restore && <MenuRow iconLeft={<IconLoader name="refresh" size={14} />} onClick={() => restore(target.ids)}>{n > 1 ? `Restore ${n}` : 'Restore'}</MenuRow>}
-              {trash.purge && <MenuRow iconLeft={<IconLoader name="trash" size={14} />} onClick={() => purge(target.ids)}>{n > 1 ? `Delete ${n} forever` : 'Delete forever'}</MenuRow>}
-            </>
+            <MenuList items={[
+              ...(trash.restore ? [{ key: 'restore', rowClass: null, iconLeft: <IconLoader name="refresh" size={14} />, onClick: () => restore(target.ids), label: n > 1 ? `Restore ${n}` : 'Restore' }] : []),
+              ...(trash.purge ? [{ key: 'purge', rowClass: null, iconLeft: <IconLoader name="trash" size={14} />, onClick: () => purge(target.ids), label: n > 1 ? `Delete ${n} forever` : 'Delete forever' }] : []),
+            ]} />
           )
         }}
       </ContextMenu>
@@ -1045,7 +1036,7 @@ function TrashPanel({ trash, onClose, run, confirm }) {
   )
 }
 
-function LibraryHeader({ title, buckets, bucketId, appRoot, onBucket, bucketMeta, writable, headerActions, onSettings, onTrash, onHome, headerTrailing, onClose }) {
+function LibraryHeader({ title, mark, buckets, bucketId, appRoot, onBucket, bucketMeta, writable, headerActions, onSettings, onTrash, onHome, headerTrailing, onClose }) {
   /* the app's masthead voice when a Shell sets one (2026-09-29), else the display voice as before */
   const titleCls = mastheadTitleClass(useMasthead(), 'kol-sans-display-03')
   /* ONE BUCKET, NO DROPDOWN (user 2026-09-22) — a picker with one thing in it chooses nothing. */
@@ -1057,37 +1048,41 @@ function LibraryHeader({ title, buckets, bucketId, appRoot, onBucket, bucketMeta
   /* CENTRED, not baseline (MediaPickerHeaderCentred, kol-monitor 2026-10-16): on the baseline the
    * controls' 12px text sat on the display title's, so every control box hung below the wordmark */
   return (
-    <header className="flex items-center justify-between gap-4">
+    <header className="kol-media-head flex items-center justify-between gap-4">
       {onHome ? (
         <button type="button" onClick={onHome}
-          className={`${titleCls} text-fg-96 min-w-0 truncate text-left cursor-pointer transition-opacity hover:opacity-64`}
-          aria-label={`${title} — back to the top`}>{title}</button>
+          className={`kol-media-library-title ${titleCls} text-scream min-w-0 truncate text-left cursor-pointer transition-opacity hover:opacity-64`}
+          aria-label={`${title} — back to the top`}>{mark ?? title}</button>
       ) : (
         /* its own ink (media-picker-close-and-title, kol-mirror 2026-10-15): portalled into a body
          * with no colour, the title inherited black on the dark card */
-        <h1 className={`${titleCls} text-fg-96 min-w-0 truncate`}>{title}</h1>
+        <h1 className={`kol-media-library-title ${titleCls} text-scream min-w-0 truncate`} aria-label={mark ? title : undefined}>{mark ?? title}</h1>
       )}
       <div className={`flex items-center gap-2 min-w-0${onClose ? ' ml-auto' : ''}`}>
-        {options.length > 0 && <Dropdown className="min-w-0 max-w-[45vw] md:w-48 md:max-w-none" value={appRoot ? 'all' : bucketId} onChange={onBucket} options={options} />}
+        {/* the bucket split, the Media window's (plan-2026-12-06-media-explorer-back 10.5, his "this should also use this
+          * component in the main view"); Default draws it as production's field */}
+        {options.length > 0 && <BucketSplit className="kol-media-bucket min-w-0" label={(options.find((o) => o.value === (appRoot ? 'all' : bucketId)) ?? options[0]).label} options={options} onChange={onBucket} />}
         {headerActions}
         {/* The DS's own `Tooltip` (utilities/Popover → `.kol-tooltip`), not a `title`
             attribute. These two were the only header chrome still handing the label to
             the browser, which drew its native box beside DS-styled ones. */}
         {!writable && bucketMeta.id && (
           <Tooltip label={`${bucketMeta.label} is read-only here`}>
-            <IconFrame name="lock" variant="primary" size="sm" aria-label="Read-only" />
+            <IconFrame name="lock" variant="primary" size="sm" iconSize={INSET.sm} aria-label="Read-only" />
           </Tooltip>
         )}
         {/* THE TRASH (user 2026-09-23) — the failsafe for every delete. Search moved back to the crumb
             row, into the well beside the view switch. */}
         {onTrash && (
           <Tooltip label="Trash">
-            <IconFrame name="trash" variant="primary" size="sm" onClick={onTrash} aria-label="Trash" />
+            <Button variant="nav" size="sm" iconOnly="trash" iconSize={INSET.sm} className="bg-[var(--kol-ui-field)]" onClick={onTrash} aria-label="Trash" />
           </Tooltip>
         )}
-        <Tooltip label="Display settings">
-          <IconFrame name="settings-01" variant="primary" size="sm" onClick={onSettings} aria-label="Display settings" />
-        </Tooltip>
+        {onSettings && (
+          <Tooltip label="Display settings">
+            <Button variant="nav" size="sm" iconOnly="settings-01" iconSize={INSET.sm} className="bg-[var(--kol-ui-field)]" onClick={onSettings} aria-label="Display settings" />
+          </Tooltip>
+        )}
         {/* AFTER the icons, because the crumb row below reads `[icons] │ ROW COLUMN` and a text
           * switch in this surface sits to the RIGHT of its divider. Put before them it mirrored
           * the row directly beneath it. */}
@@ -1176,7 +1171,8 @@ function sortObjects(objects, sortBy = 'name', sortDir = 'asc') {
 }
 
 export function MediaLibraryBrowse({
-  client, title = 'MEDIA', bucket, onBucketChange, prefix: prefixProp, onPrefix, defaults, settings: settingsProp, onSettingsChange,
+  /* `mark` (plan-2026-12-06-media-window-fold 6.6): a node drawn where the title's text was (the app's identity mark); `title` stays its name */
+  client, title = 'MEDIA', mark, bucket, onBucketChange, prefix: prefixProp, onPrefix, defaults, settings: settingsProp, onSettingsChange,
   /* THE ONE VIEW (2026-09-22): 'columns' | 'rows' | 'grid' | 'list'. Controlled or from settings;
    * `folderView` and `layout` are kept in step beneath it so a consumer still on those keeps
    * rendering what it rendered. */
@@ -1188,6 +1184,8 @@ export function MediaLibraryBrowse({
    * image and maybe dropdown says insert"*); `canInsert(o)` gates it per file (the picker's `accept`) */
   onInsert,
   canInsert,
+  /* `onMedia` — a Media button after Search in the tools well, opening the host's MediaPicker (plan-2026-12-06-media-kolbox 3.2) */
+  onMedia,
   /* `smartFolder` — a smart folder's id to open ON (a Home tile linking straight to one); the chips
    * take over from there (media D1 plan v2) */
   smartFolder,
@@ -1239,7 +1237,8 @@ export function MediaLibraryBrowse({
   onKinds,
   /* `onOpenSettings` — the gear HANDS OVER to the host (apps review 2026-09-29: three settings in
    * media-hub, "two too many"). Given, the gear calls it and this page opens no drawer of its own —
-   * inside a Hub the Hub's Settings is the one place. Absent, the gear opens the drawer as always. */
+   * inside a Hub the Hub's Settings is the one place. Absent, the gear opens the drawer as always. `false`: no gear and no
+   * drawer, where a host wants no settings at all (his ruling 2026-12-07: "one rail, or no rail"). */
   onOpenSettings,
   /* `searchSuggestions` — what the search modal lists before you type. Absent: favourites, smart
    * folders, then the bucket's top-level folders. An array replaces them; a function receives them
@@ -1255,6 +1254,15 @@ export function MediaLibraryBrowse({
    * browse surface inside the modal card needs the selection for its Use button). Keys are
    * bucket-relative. Absent, nothing. */
   onPickFile,
+  /* `chrome={false}` — THE LISTING ALONE (plan-2026-12-08-default-on-roles 12.1): no header, crumb row, tools, smart
+   * folder chips, count line or tab pill. A host that draws its own head and foot (MediaPicker's window) mounts the
+   * page's views this way, so the window and the page are one set of rows, tiles, columns and preview. The host drives
+   * `view`, `bucket`, `prefix` and `query` (the listing's filter, where the page keeps its own). */
+  chrome = true,
+  /* a host that draws its own bars (MediaPicker's window) hands the nodes the page's own crumb row, count line, size
+   * slider and search button are drawn into: `{ crumbs, count, size, search }`. One part, two places. */
+  outlets,
+  query: queryProp,
   /* `searchPlaceholder` — the search field's words; a store that is not a bucket names itself (kol-fxr 2026-10-08) */
   searchPlaceholder = 'Search this bucket',
   /* `o.displayName` on a listed object is its LABEL in every view, Quick Look and search (kol-fxr
@@ -1274,9 +1282,9 @@ export function MediaLibraryBrowse({
    * draw a picked folder's; `false` leaves the column empty, as before. */
   infoKey = 'mod+i',
   columnFolderInfo = true,
-  /* `previewPlacement` — Columns: the preview pane docked at the right edge as Rows and Grid dock
-   * theirs (`'dock'`, ColumnPreviewDocked, kol-website 2026-10-30), or the column after the last
-   * one (`'inline'`, as before). Handed to ColumnBrowser. */
+  /* `previewPlacement` — Columns: the column after the last one, filling the rest (`'inline'`, Finder's, the default since
+   * plan-2026-12-06-media-kolbox 9.1), or the pane docked at the right edge as Rows and Grid dock theirs (`'dock'`,
+   * ColumnPreviewDocked, kol-website 2026-10-30, which now passes it). Handed to ColumnBrowser. */
   previewPlacement = 'dock',
 }) {
   const [ownPrefix, setOwnPrefix] = useState('')
@@ -1448,7 +1456,7 @@ export function MediaLibraryBrowse({
     if (next.length !== current.length) { await client.setTags(key, next, bucketKey); patchPath(key, { tags: next }) }
   }
   const afterEdit = (key, res, text) => {
-    if (res?.size != null) lib.setObjects((list) => list.map((o) => (o.key === key ? { ...o, size: res.size, uploaded: new Date().toISOString() } : o)))
+    if (res?.size != null) lib.setObjects((list) => list.map((o) => (o.key === key ? { ...o, size: res.size, uploaded: new Date().toISOString(), created: o.created ?? o.uploaded, modified: new Date().toISOString() } : o)))
     syncFrontmatterTags(key, text).catch(() => {})
   }
   const createDocument = async ({ name, text }) => {
@@ -1471,33 +1479,17 @@ export function MediaLibraryBrowse({
     return (
       <div className="flex items-center gap-3">
         <Button size="sm" iconLeft="edit" disabled={tooBig} onClick={() => openEditor(o)}>Edit</Button>
-        {tooBig && <span className="kol-mono-12 text-fg-48">Over 1 MB — too large to edit here</span>}
-        {!tooBig && draftKeys.has(o.key) && <span className="kol-mono-12 text-fg-48">Unsaved draft</span>}
+        {tooBig && <span className="kol-mono-12 text-meta">Over 1 MB — too large to edit here</span>}
+        {!tooBig && draftKeys.has(o.key) && <span className="kol-mono-12 text-meta">Unsaved draft</span>}
       </div>
     )
   }
-  /* what the preview pane adds under a file's or a folder's facts, in every view */
+  /* what the preview pane adds under a file's or a folder's facts, in every view: the editor's block only. The favourite star and
+   * the tags field are PARKED (plan-2026-12-06-media-explorer-back 5.1, his "this components is ugly and text too small"); Get Info
+   * keeps the tags, and `canFavourite` / `canTag` stay for their return. */
   const detailsFor = (o) => {
-    const path = o.key ?? o
-    const tags = tagsOf(path)
     const edit = typeof o === 'object' ? editBlock(o) : null
-    if (!edit && !canTag && !canFavourite && !tags.length) return null
-    return (
-      <div className="flex flex-col gap-4">
-        {(edit || canFavourite) && (
-          <div className="flex items-center gap-3">
-            {canFavourite && (
-              <Tooltip label={isFavourite(path) ? 'Remove from favourites' : 'Add to favourites'}>
-                <Button variant="nav" size="sm" iconOnly={isFavourite(path) ? 'star-solid' : 'star'} onClick={() => toggleFavourite(path)}
-                  aria-label={isFavourite(path) ? 'Remove from favourites' : 'Add to favourites'} aria-pressed={isFavourite(path)} />
-              </Tooltip>
-            )}
-            {edit}
-          </div>
-        )}
-        {(canTag || tags.length > 0) && <TagEditor tags={tags} suggestions={allTags} onChange={canTag ? (next) => saveTags(path, next) : undefined} />}
-      </div>
-    )
+    return edit ? <div className="flex items-center gap-3">{edit}</div> : null
   }
   const doTags = async (keys) => {
     const one = keys.length === 1
@@ -1760,6 +1752,8 @@ export function MediaLibraryBrowse({
    * caller handed over. Every open goes through here so no view pages a different set. */
   const openQuickLook = (q) => {
     if (!q) { setQuickLook(null); return }
+    /* in a host's window (`chrome={false}` with `onInsert`) opening a file takes it, when its kind is one the host takes */
+    if (!chrome && onInsert) { const f = q.files?.[q.index]; if (f && (!canInsert || canInsert(f))) onInsert(f); return }
     /* in the order on screen when the caller's list holds the whole selection, else bucket order */
     const inView = q.files.filter((o) => rowSelection.has(o.key))
     const sel = inView.length === rowSelection.size ? inView : objects.filter((o) => rowSelection.has(o.key))
@@ -1951,6 +1945,19 @@ export function MediaLibraryBrowse({
           if (sel?.endsWith('/')) { e.preventDefault(); goFolder(sel); return }
         }
       }
+      /* SPACE IS QUICK LOOK FROM A CLICKED BUTTON TOO (his 2026-12-07: "why does spacebar open settings?"): a button the
+       * mouse left focused (the gear, a view, a tool) does not take Space; a button reached by Tab still does. And in the
+       * columns Space closes a folder's Quick Look as it opens it ("spacebar should also close, but on folder it only opens"):
+       * the columns' own handler closes a file's, but a folder's is this page's `infoFor`. */
+      if (e.key === ' ' && view === 'columns' && !searchOpen) {
+        /* not the press the columns just opened it with (React has already re-rendered with it by the time this runs) */
+        const fresh = !e.defaultPrevented
+        const clicked = el && el === pressedBtnRef.current
+        /* a clicked button never takes Space, whatever else this press does (Quick Look open included) */
+        if (clicked) { e.preventDefault(); el.blur() }
+        if (infoFor && fresh) { e.preventDefault(); setInfoFor(null); return }
+        if (!quickLook && fresh && clicked) { spaceQuickLook(); return }
+      }
       /* the columns keep their own space handler — theirs knows the column's cursor */
       if (e.key === ' ' && view !== 'columns' && !searchOpen) {
         e.preventDefault()
@@ -1959,9 +1966,16 @@ export function MediaLibraryBrowse({
         else spaceQuickLook()
       }
     }
+    /* the button the mouse last pressed in the explorer, so Space skips it; Tab hands the button back to the keyboard. A press
+     * outside the page (the settings rail, a window) leaves it: the rail hands focus back to the gear when it closes */
+    const onPointer = (e) => { if (pageRef.current?.contains(e.target)) pressedBtnRef.current = e.target.closest?.('button, [role="button"]') ?? null }
+    const onTab = (e) => { if (e.key === 'Tab') pressedBtnRef.current = null }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    window.addEventListener('pointerdown', onPointer, true)
+    window.addEventListener('keydown', onTab, true)
+    return () => { window.removeEventListener('keydown', onKey); window.removeEventListener('pointerdown', onPointer, true); window.removeEventListener('keydown', onTab, true) }
   })
+  const pressedBtnRef = useRef(null)
 
   const [quickLook, setQuickLook] = useState(null)
   const [infoFor, setInfoFor] = useState(null)
@@ -2045,10 +2059,10 @@ export function MediaLibraryBrowse({
       <ColumnPreview key={previewFile.key} o={previewFile} urlOf={(o) => mediaUrl(o.key)} kindOf={kindOf} kindLabel={KIND_LABEL}
         formatSize={formatSize} formatDate={formatDate} width={previewWidth}
         renderDetails={detailsFor}
+        /* MediaViewer's inline variant, the file alone (plan-2026-12-06-media-one-build 2.1) */
         renderPreview={(o) => {
-          if (isImage(o.contentType)) return <ImageFrame src={mediaUrl(o.key)} vector={o.contentType === 'image/svg+xml'} mode={previewFrame} />
           const poster = posterFor(o.key, keySet)
-          return <KindPreview o={o} urlOf={(x) => mediaUrl(x.key)} poster={poster ? mediaUrl(poster) : undefined} kindOf={kindOf} kindLabel={KIND_LABEL} />
+          return <MediaViewer variant="inline" file={o} url={mediaUrl(o.key)} poster={poster ? mediaUrl(poster) : undefined} frame={previewFrame} kindOf={kindOf} kindLabel={KIND_LABEL} />
         }} />
     ) : previewFolder ? (
       <FolderPreview key={previewFolder} path={previewFolder} objects={objects} width={previewWidth} formatDate={formatDate} details={detailsFor(previewFolder)} />
@@ -2063,7 +2077,8 @@ export function MediaLibraryBrowse({
    * SORT became unreachable on a phone; both references carry exactly these two
    * controls above the list. Search is page state, not a setting — a query is
    * something you are doing, not something you have configured. */
-  const [query, setQuery] = useState('')
+  const [ownQuery, setQuery] = useState('')
+  const query = queryProp ?? ownQuery
 
   /* Search filters the KEY SPACE, so the tree still navigates: a path survives
    * when a file under it matches and ColumnBrowser's own partition does the
@@ -2242,6 +2257,7 @@ export function MediaLibraryBrowse({
                 onPick={(o) => setPickedFile(o ? { ...o, key: o.key.slice(VROOT.length) } : null)}
                 quickLook={quickLook && { ...quickLook, files: quickLook.files.map((o) => ({ ...o, key: `${VROOT}${o.key}` })) }}
                 onQuickLook={(q) => openQuickLook(q && { ...q, files: q.files.map((o) => ({ ...o, key: o.key.slice(VROOT.length) })) })}
+                onFolderLook={() => spaceQuickLook()}
                 urlOf={(o) => mediaUrl(o.key.slice(VROOT.length))}
                 kindOf={kindOf}
                 kindLabel={KIND_LABEL}
@@ -2264,9 +2280,8 @@ export function MediaLibraryBrowse({
                 } : undefined}
                 renderPreview={(o) => {
                   const real = { ...o, key: o.key.slice(VROOT.length) }
-                  if (isImage(real.contentType)) return <ImageFrame src={mediaUrl(real.key)} vector={real.contentType === 'image/svg+xml'} mode={previewFrame} />
                   const poster = posterFor(real.key, keySet)
-                  return <KindPreview o={real} urlOf={(x) => mediaUrl(x.key)} poster={poster ? mediaUrl(poster) : undefined} kindOf={kindOf} kindLabel={KIND_LABEL} />
+                  return <MediaViewer variant="inline" file={real} url={mediaUrl(real.key)} poster={poster ? mediaUrl(poster) : undefined} frame={previewFrame} kindOf={kindOf} kindLabel={KIND_LABEL} />
                 }}
                 /* THE COLUMNS SPEAK IN VIRTUAL PATHS. With more than one bucket every level is
                   * prefixed `<title>/<bucket>/` so the stores share one tree — so a path coming OUT
@@ -2324,8 +2339,8 @@ export function MediaLibraryBrowse({
                 onResize={(key, px) => setSettings({ ...settings, rowColumnWidths: { ...rowColWidths(settings), [key]: px } })}
                 onSort={(sortBy, sortDir) => setSettings({ ...settings, sortBy, sortDir })} />
             )}
-            <div className="relative border rounded flex overflow-hidden flex-1 min-h-0"
-              style={{ borderColor: 'var(--kol-oq-08)' }}>
+            <div className="kol-media-well relative border rounded flex overflow-hidden flex-1 min-h-0"
+              style={{ borderColor: 'var(--kol-column-browser-edge, var(--kol-oq-08))', borderWidth: 'var(--kol-column-browser-edge-w, 1px)', backgroundColor: 'var(--kol-column-browser-ground)' }}>
             <div className={`flex-1 min-w-0 flex flex-col${showRowPreview ? ' border-r' : ''}`} style={{ borderColor: 'var(--kol-oq-08)' }}>
             <ul ref={rowsMarquee.ref} {...rowsMarquee.props}
             /* the background deselects, here as in the columns */
@@ -2437,7 +2452,7 @@ export function MediaLibraryBrowse({
    * in the tree views as a list, the rows' shape; the wall keeps its tiles */
   const wallPane = (files, hits = false) => (
     <div ref={viewRef} className="flex flex-col gap-2" style={{ height: colH }}>
-    <div className="relative border rounded flex overflow-hidden flex-1 min-h-0" style={{ borderColor: 'var(--kol-oq-08)' }}>
+    <div className="kol-media-well relative border rounded flex overflow-hidden flex-1 min-h-0" style={{ borderColor: 'var(--kol-column-browser-edge, var(--kol-oq-08))', borderWidth: 'var(--kol-column-browser-edge-w, 1px)', backgroundColor: 'var(--kol-column-browser-ground)' }}>
     {/* THE MARQUEE IS THE PANE'S, not the tile grid's (user 2026-09-23: a drag only started where
       * there were tiles — the grid is as tall as its tiles, the pane is the whole frame). The rows'
       * band has always been on their full-height list; this is the grid catching up. */}
@@ -2491,21 +2506,33 @@ export function MediaLibraryBrowse({
   const searchResults = rankMedia(objects, searchQuery, { limit: 50 }).map((o) => ({
     id: o.key,
     label: o.displayName ?? o.key.split('/').pop(),
-    hint: o.key.slice(0, o.key.lastIndexOf('/') + 1) || 'the bucket root',
+    hint: stampOf(o),
     group: KIND_LABEL[kindOf(o)] || 'File',
+    tab: kindOf(o),
   }))
+  /* the search window's tabs: the first shows every hit, then one per kind the bucket holds, named as the kind filter
+     names them (plan-2026-12-08-default-on-roles 9.2) */
+  const kindCount = (k) => objects.reduce((n, o) => n + (kindOf(o) === k ? 1 : 0), 0)
+  /* FOUR TABS THAT FIT, as fxr's search (plan 13.3): All, then the three kinds the bucket holds most of. One per kind was 14 and scrolled. */
+  const searchTabs = [{ id: 'all', label: 'All' }, ...KINDS.filter((k) => kindCount(k) > 0).sort((a, b) => kindCount(b) - kindCount(a)).slice(0, 3).map((k) => ({ id: k, label: KIND_LABEL[k] || k }))]
   /* THE SEARCH MODAL OPENS ON SOMEWHERE TO GO (user 2026-09-30: it opened blank in olina). */
   const openFolder = (path) => { setAppRoot(false); goFolder(path) }
   const leafOf = (path) => path.replace(/\/$/, '').split('/').pop()
-  const hintOf = (path) => dirOf(path) || 'the bucket root'
+  /* a folder has no date of its own: it reads its newest file's */
+  const folderStamp = (path) => { const t = objects.reduce((m, o) => { const d = o.modified ?? o.uploaded; return o.key.startsWith(path) && d && d > m ? d : m }, ''); return t ? dateLine('Edited', t) : undefined }
   const defaultSuggestions = [
     ...Object.keys(folderRows ?? {}).filter((p) => folderRows[p]?.favourite).sort()
-      .map((p) => ({ id: p, label: leafOf(p), hint: hintOf(p), group: 'Favourites', icon: 'folder', run: () => openFolder(p) })),
+      .map((p) => ({ id: p, label: leafOf(p), hint: folderStamp(p), group: 'Favourites', icon: 'folder', run: () => openFolder(p) })),
     ...objects.filter((o) => o.favourite && !isSystemFile(o.key))
-      .map((o) => ({ id: o.key, label: leafOf(o.key), hint: hintOf(o.key), group: 'Favourites', icon: 'file' })),
+      .map((o) => ({ id: o.key, label: leafOf(o.key), hint: stampOf(o), group: 'Favourites', icon: 'file' })),
     ...smartFolders.map((sf) => ({ id: `smart:${sf.id}`, label: sf.name, group: 'Smart folders', icon: 'folder', run: () => setActiveSmart(sf.id) })),
     ...[...new Set([...treeFolders(''), ...partition(objects.filter((o) => !isSystemFile(o.key)), '').folders])].sort()
-      .map((f) => ({ id: f, label: leafOf(f), group: 'Folders', icon: 'folder', run: () => openFolder(f) })),
+      .map((f) => ({ id: f, label: leafOf(f), hint: folderStamp(f), group: 'Folders', icon: 'folder', run: () => openFolder(f) })),
+    /* A KIND TAB WITH NOTHING TYPED lists the bucket's files of that kind, newest first (his 2026-12-08: Image showed
+     * "Nothing to show"): the rows above carry no kind, so the tab had nothing to keep. `tabOnly` keeps them off All. */
+    ...searchTabs.slice(1).flatMap((t) => objects.filter((o) => kindOf(o) === t.id && !isSystemFile(o.key))
+      .sort((a, b) => String(b.modified ?? b.uploaded ?? '').localeCompare(String(a.modified ?? a.uploaded ?? ''))).slice(0, 50)
+      .map((o) => ({ id: o.key, label: leafOf(o.key), hint: stampOf(o), group: t.label, tab: t.id, tabOnly: true, icon: 'file' }))),
   ]
   const suggestions = typeof searchSuggestions === 'function' ? searchSuggestions(defaultSuggestions) : (searchSuggestions ?? defaultSuggestions)
   const jumpTo = (key) => {
@@ -2538,13 +2565,31 @@ export function MediaLibraryBrowse({
       ? wallPane(filtered ?? wallFiles)
       : treeBody(filtered ? new Set(filtered.map((f) => f.key)) : null))
 
+  /* THE TOOLS, production's two wells on the crumb row (plan-2026-12-06-media-explorer-back 1.1; fold 6.4 reverted): filter, search
+   * and the host's Media window in one, the views in the other. Both are the Media window's ButtonGroup (10.1, 10.2, his "I want
+   * the same setup here"): the tools and the views both as the window's views are (the views were its sunken form until 2026-12-08, his "we should also
+   * use that in full screen"); each theme draws them */
+  const tools = (
+    <div className="hidden md:flex items-center gap-4">
+      <ButtonGroup layout="joined" variant="icons" className="kol-media-tools" options={[
+        { icon: 'filter', ariaLabel: 'Filter', pressed: filtersOn, onPress: () => setSettings({ ...settings, filters: !filtersOn }) },
+        { icon: 'search', ariaLabel: 'Search', dividerBefore: true, onPress: () => setSearchOpen(true) },
+        ...(onMedia ? [{ icon: 'image', ariaLabel: 'Media', dividerBefore: true, onPress: onMedia }] : []),
+      ]} />
+      <Divider variant="vertical" />
+      <ButtonGroup layout="joined" variant="icons" className="kol-media-views"
+        options={VIEW_OPTIONS.map((o) => ({ icon: o.icon, ariaLabel: o.label, pressed: view === o.value, onPress: () => setView(o.value) }))} />
+    </div>
+  )
   return (
-    <div ref={pageRef} {...press} className={`flex flex-col gap-6 ${className}`.trim()}>
+    <div ref={pageRef} {...press} className={`kol-media-library flex flex-col gap-6 ${className}`.trim()}>
     <RowSize.Provider value={rowSize}>
-      <LibraryHeader title={title} buckets={buckets} bucketId={bucketMeta.id} appRoot={atTitleRoot} bucketMeta={bucketMeta} writable={writable} headerActions={headerActions} headerTrailing={headerTrailing} onClose={onHeaderClose} onTrash={trash ? () => setTrashOpen(true) : undefined}
+      {chrome && (
+      <LibraryHeader title={title} mark={mark} buckets={buckets} bucketId={bucketMeta.id} appRoot={atTitleRoot} bucketMeta={bucketMeta} writable={writable} headerActions={headerActions} headerTrailing={headerTrailing} onClose={onHeaderClose} onTrash={trash ? () => setTrashOpen(true) : undefined}
         onHome={goTitleRoot}
         onBucket={(v) => { if (v === 'all') goTitleRoot(); else { setAppRoot(false); switchBucket(v) } }}
-        onSettings={onOpenSettings ?? (() => setSettingsOpen(true))} />
+        onSettings={onOpenSettings === false ? null : onOpenSettings ?? (() => setSettingsOpen(true))} />
+      )}
 
       {/* THE BANNER SLOT — anything that must sit directly under the header and above the body.
         * The upload drop zone is why it exists: a consumer rendering it AFTER the page put it
@@ -2565,67 +2610,24 @@ export function MediaLibraryBrowse({
           * path line and the toggles collapse into the settings drawer — where
           * both already live, so nothing new was minted to hold them. Both
           * references (iOS Files, Dropbox) put these behind a `···` too. */}
+        {(chrome || outlets?.crumbs) && ((row) => (chrome ? row : createPortal(row, outlets.crumbs)))(
         <div className="flex items-center justify-between gap-4">
           {/* the elided line — first segment, an ellipsis for anything between,
             * and the current one. Below `md` only. */}
-          <div className="flex md:hidden items-center gap-2 kol-mono-12 min-w-0">
+          <div className="kol-media-crumbs flex md:hidden items-center gap-[var(--kol-media-crumb-gap,0.5rem)] kol-mono-12 min-w-0">
             <button className={crumbCls(atTitleRoot && !atTop)} onClick={single ? goTitleRoot : goTop}>{ROOT}</button>
             {!atTitleRoot && bucketMeta.id && crumbs.length > 1 && (
               <><span className="text-oq-32">/</span><span className="text-oq-32">…</span></>
             )}
             {!atTitleRoot && bucketMeta.id && (
-              <span className="flex items-center gap-2 min-w-0">
+              <span className="flex items-center gap-[var(--kol-media-crumb-gap,0.5rem)] min-w-0">
                 <span className="text-oq-32">/</span>
                 <button
                   className={`${crumbCls(true)} truncate`}
                   onClick={() => goFolder(crumbs.length ? crumbs.join('/') + '/' : '')}
                 >
-                  {(crumbs[crumbs.length - 1] ?? label).toUpperCase()}
+                  {(crumbs[crumbs.length - 1] ?? label)}
                 </button>
-              </span>
-            )}
-          </div>
-          <div className="hidden md:flex items-center gap-2 kol-mono-12">
-            <button className={crumbCls(atTitleRoot && (!atTop || pickedBucket === ROOT_KEY))} onClick={single ? goTitleRoot : goTop}>{ROOT}</button>
-            {/* A PICKED BUCKET ENDS THE CRUMB at the title level (user 2026-09-24: a selected folder
-              * must show in the crumb, as a selected file does — a bucket is a folder) */}
-            {titleLevel && !atTop && pickedBucket && rootItems.some((it) => it.key === pickedBucket) && (
-              <span className="flex items-center gap-2"><span className="text-oq-32 select-none">/</span>
-                <span className={crumbCls(true)}>{rootItems.find((it) => it.key === pickedBucket).name.toUpperCase()}</span>
-              </span>
-            )}
-            {!atTitleRoot && bucketMeta.id && (
-              <span className="flex items-center gap-2">
-                <span className="text-oq-32 select-none">/</span>
-                {crumbs.length === 0 && !pickedFile && !pickedFolder
-                  ? <CopyCrumb className={crumbCls(true)} label={label.toUpperCase()} path={fullPath()} />
-                  : <button className={crumbCls(false)} onClick={() => goFolder('')}>{label.toUpperCase()}</button>}
-              </span>
-            )}
-            {!atTitleRoot && crumbs.map((seg, i) => {
-              const to = crumbs.slice(0, i + 1).join('/') + '/'
-              const last = i === crumbs.length - 1
-              const current = last && !pickedFile && !pickedFolder
-              return (
-                <span key={to} className="flex items-center gap-2">
-                  <span className="text-oq-32 select-none">/</span>
-                  {current
-                    ? <CopyCrumb className={crumbCls(true)} label={seg.toUpperCase()} path={fullPath()} />
-                    : <button className={crumbCls(false)} onClick={() => goFolder(to)}>{seg.toUpperCase()}</button>}
-                </span>
-              )
-            })}
-            {/* THE PICKED FILE ENDS THE CRUMB IN EVERY VIEW (kol-client-olina 2026-09-23 — it was the
-              * columns' alone, so a file picked in rows showed its folder and never itself) */}
-            {pickedFile && pickedFile.key.startsWith(prefix) && (
-              <span className="flex items-center gap-2"><span className="text-oq-32 select-none">/</span>
-                <CopyCrumb className={crumbCls(true)} label={pickedFile.key.slice(prefix.length).toUpperCase()} path={fullPath(pickedFile.key.slice(prefix.length))} />
-              </span>
-            )}
-            {/* …and so does a picked folder */}
-            {!pickedFile && pickedFolder && pickedFolder !== prefix && pickedFolder.startsWith(prefix) && (
-              <span className="flex items-center gap-2"><span className="text-oq-32 select-none">/</span>
-                <CopyCrumb className={crumbCls(true)} label={pickedFolder.slice(prefix.length).replace(/\/$/, '').toUpperCase()} path={fullPath(pickedFolder.slice(prefix.length).replace(/\/$/, ''))} />
               </span>
             )}
           </div>
@@ -2635,23 +2637,60 @@ export function MediaLibraryBrowse({
             * ONE SWITCH FOR FOUR VIEWS (the merge, 2026-09-22). Two views were a pair of words;
             * four are an icon strip — the same reason Finder draws four glyphs and no labels.
             * Beside it: the filter bar's funnel and search, which belong to every view now. */}
-          <div className="hidden md:flex items-center gap-4">
-            {/* FILTER AND SEARCH, ONE WELL (user 2026-09-23): the same chip and height as the view
-              * switch beside them — the bare filter frame sat shorter than the well, and search had
-              * wandered up to the header. Tooltips are the word, not a sentence. */}
-            <ViewToggle variant="icon" viewMode={null} onViewChange={() => {}} options={[
-              { value: 'filter', label: 'Filter', icon: 'filter', pressed: filtersOn, onClick: () => setSettings({ ...settings, filters: !filtersOn }) },
-              { value: 'search', label: 'Search', icon: 'search', dividerBefore: true, onClick: () => setSearchOpen(true) },
-            ]} />
-            <Divider variant="vertical" />
-            <ViewToggle viewMode={view} onViewChange={setView} variant="icon" options={VIEW_OPTIONS} />
+          {/* the full crumb, desktop (back above the listing, production's place) */}
+          <div className="kol-media-crumbs hidden md:flex items-center gap-[var(--kol-media-crumb-gap,0.5rem)] kol-mono-12">
+            <button className={crumbCls(atTitleRoot && (!atTop || pickedBucket === ROOT_KEY))} onClick={single ? goTitleRoot : goTop}>{ROOT}</button>
+            {/* A PICKED BUCKET ENDS THE CRUMB at the title level (user 2026-09-24: a selected folder
+              * must show in the crumb, as a selected file does — a bucket is a folder) */}
+            {titleLevel && !atTop && pickedBucket && rootItems.some((it) => it.key === pickedBucket) && (
+              <span className="flex items-center gap-[var(--kol-media-crumb-gap,0.5rem)]"><span className="text-meta select-none">/</span>
+                <span className={crumbCls(true)}>{rootItems.find((it) => it.key === pickedBucket).name}</span>
+              </span>
+            )}
+            {!atTitleRoot && bucketMeta.id && (
+              <span className="flex items-center gap-[var(--kol-media-crumb-gap,0.5rem)]">
+                <span className="text-oq-32 select-none">/</span>
+                {crumbs.length === 0 && !pickedFile && !pickedFolder
+                  ? <CopyCrumb className={crumbCls(true)} label={label} path={fullPath()} />
+                  : <button className={crumbCls(false)} onClick={() => goFolder('')}>{label}</button>}
+              </span>
+            )}
+            {!atTitleRoot && crumbs.map((seg, i) => {
+              const to = crumbs.slice(0, i + 1).join('/') + '/'
+              const last = i === crumbs.length - 1
+              const current = last && !pickedFile && !pickedFolder
+              return (
+                <span key={to} className="flex items-center gap-[var(--kol-media-crumb-gap,0.5rem)]">
+                  <span className="text-oq-32 select-none">/</span>
+                  {current
+                    ? <CopyCrumb className={crumbCls(true)} label={seg} path={fullPath()} />
+                    : <button className={crumbCls(false)} onClick={() => goFolder(to)}>{seg}</button>}
+                </span>
+              )
+            })}
+            {/* THE PICKED FILE ENDS THE CRUMB IN EVERY VIEW (kol-client-olina 2026-09-23 — it was the
+              * columns' alone, so a file picked in rows showed its folder and never itself) */}
+            {pickedFile && pickedFile.key.startsWith(prefix) && (
+              <span className="flex items-center gap-[var(--kol-media-crumb-gap,0.5rem)]"><span className="text-meta select-none">/</span>
+                <CopyCrumb className={crumbCls(true)} label={pickedFile.key.slice(prefix.length)} path={fullPath(pickedFile.key.slice(prefix.length))} />
+              </span>
+            )}
+            {/* …and so does a picked folder */}
+            {!pickedFile && pickedFolder && pickedFolder !== prefix && pickedFolder.startsWith(prefix) && (
+              <span className="flex items-center gap-[var(--kol-media-crumb-gap,0.5rem)]"><span className="text-meta select-none">/</span>
+                <CopyCrumb className={crumbCls(true)} label={pickedFolder.slice(prefix.length).replace(/\/$/, '')} path={fullPath(pickedFolder.slice(prefix.length).replace(/\/$/, ''))} />
+              </span>
+            )}
           </div>
+          {chrome && tools}
         </div>
+        )}
 
         {/* PINNED ABOVE THE LIST, below `md` (item 15). Search sits here and not
             inside the ContentFilters wall, because the wall is a DIFFERENT
             SURFACE — on a phone it is a tab away, so a control living in it is
             a control you cannot reach from the thing you are searching. */}
+        {chrome && (
         <div className="flex md:hidden items-center gap-2">
           <SearchInput
             value={query}
@@ -2673,47 +2712,29 @@ export function MediaLibraryBrowse({
           >
             {({ close }) => (
               <div className="py-1 w-[200px]">
-                {STACK_VIEW_OPTIONS.map((opt) => (
-                  <MenuRow
-                    key={opt.value}
-                    onClick={() => { setSettings({ ...settings, stackView: opt.value }); close() }}
-                    indicator={(settings.stackView ?? 'list') === opt.value ? 'dot' : undefined}
-                  >
-                    {opt.label}
-                  </MenuRow>
-                ))}
-                <MenuDivider />
-                {SORT_OPTIONS.map((opt) => (
-                  <MenuRow
-                    key={opt.value}
-                    /* tapping the ACTIVE key flips the direction, which is how
-                       both references let you reverse without a second control */
-                    onClick={() => {
+                {/* the rows are MenuList's (plan-2026-12-06-media-kolbox 8.2); tapping the ACTIVE sort key flips the direction, which is
+                  * how both references let you reverse without a second control */}
+                <MenuList dividerClassName="my-1" items={[
+                  ...STACK_VIEW_OPTIONS.map((opt) => ({ key: opt.value, rowClass: null, label: opt.label,
+                    onClick: () => { setSettings({ ...settings, stackView: opt.value }); close() },
+                    indicator: (settings.stackView ?? 'list') === opt.value ? 'dot' : undefined })),
+                  { divider: true, key: 'd1' },
+                  ...SORT_OPTIONS.map((opt) => ({ key: `s-${opt.value}`, rowClass: null, label: opt.label,
+                    onClick: () => {
                       const same = (settings.sortBy ?? 'name') === opt.value
-                      setSettings({
-                        ...settings,
-                        sortBy: opt.value,
-                        sortDir: same && settings.sortDir !== 'desc' ? 'desc' : 'asc',
-                      })
+                      setSettings({ ...settings, sortBy: opt.value, sortDir: same && settings.sortDir !== 'desc' ? 'desc' : 'asc' })
                       close()
-                    }}
-                    shortcut={(settings.sortBy ?? 'name') === opt.value
+                    },
+                    shortcut: (settings.sortBy ?? 'name') === opt.value
                       ? <IconLoader name={settings.sortDir === 'desc' ? 'arrow-up' : 'arrow-down'} size={11} />
-                      : undefined}
-                  >
-                    {opt.label}
-                  </MenuRow>
-                ))}
-                {onKinds && (
-                  <>
-                    <MenuDivider />
-                    <MenuRow onClick={() => { onKinds(); close() }} kbd="K">File formats</MenuRow>
-                  </>
-                )}
+                      : undefined })),
+                  ...(onKinds ? [{ divider: true, key: 'd2' }, { key: 'kinds', rowClass: null, label: 'File formats', kbd: 'K', onClick: () => { onKinds(); close() } }] : []),
+                ]} />
               </div>
             )}
           </MenuItem>
         </div>
+        )}
 
         {searchOpen && (
           <CommandOverlay
@@ -2723,6 +2744,8 @@ export function MediaLibraryBrowse({
             onQueryChange={setSearchQuery}
             placeholder={searchPlaceholder}
             results={searchResults}
+            size="md"
+            tabs={searchTabs.length > 2 ? searchTabs : undefined}
             onExpand={() => searchResults[0] && jumpTo(searchResults[0].id)}
             onSelect={(item) => (item.run ? item.run() : jumpTo(item.id))}
             suggestions={suggestions}
@@ -2765,9 +2788,9 @@ export function MediaLibraryBrowse({
         )}
 
         {/* SMART FOLDERS — one chip each; a chip shows its matches flat in place of the body */}
-        {canSmart && (smartFolders.length > 0 || canWrite) && !atTitleRoot && (
+        {chrome && canSmart && (smartFolders.length > 0 || canWrite) && !atTitleRoot && (
           <div className="flex flex-wrap items-center gap-2">
-            <span className="kol-mono-12 text-fg-48">Smart folders</span>
+            <span className="kol-mono-12 text-meta">Smart folders</span>
             {smartFolders.map((sf) => (
               <Tag key={sf.id} variant="secondary" size="sm" hash={false} active={activeSmart === sf.id}
                 onClick={() => setActiveSmart((a) => (a === sf.id ? null : sf.id))}
@@ -2804,35 +2827,42 @@ export function MediaLibraryBrowse({
           * height again, and one shared `gap-3` puts both gaps level on its own. */}
         {/* THE COUNT LINE IS EVERY VIEW'S (user 2026-09-23) — and in the grid it carries the tile-size
           * slider at its right end, bare: no glyph, no readout (Finder's). */}
-        {atTitleRoot && !single ? (
-          <div className="flex items-center justify-between gap-4 h-4">
-          <p className="kol-mono-12 text-fg-48" hidden={!showCount}>
+        {/* ONE COUNT LINE AND ONE SLIDER, the page's foot or a host's bars (`outlets`, plan 13.2): the window draws these, not its own */}
+        {(() => {
+          const titleRoot = atTitleRoot && !single
+          const shown = showCount || !chrome
+          const count = titleRoot ? (
+            <Slot as="p" name="count" className="kol-media-count kol-mono-12 text-meta" hidden={!shown}>
             {atTop ? '1 folder' : `${bucketList.length} ${bucketList.length === 1 ? 'bucket' : 'buckets'}`}
-            {folderTree && ` · ${Object.values(folderTree).reduce((n, t) => n + (t.files ?? 0), 0)} files · ${formatSize(Object.values(folderTree).reduce((n, t) => n + (t.bytes ?? 0), 0))}`}
-          </p>
-          {isWall ? sizeSlider : !phone && rowSlider}
-          </div>
-        ) : isWall ? (
-          /* ONE LINE'S HEIGHT, like the other views' count line — the slider is 24px tall and made
-           * this row 8px taller than the fill budget, so the page scrolled by that much */
-          <div className="flex items-center justify-between gap-4 h-4">
-            <p className="kol-mono-12 text-fg-48" hidden={!showCount}>
-              {!settings.flat && folders.length > 0 && `${folders.length} folder${folders.length > 1 ? 's' : ''} · `}{wallFiles.length} {wallFiles.length === 1 ? 'file' : 'files'} · {formatSize(wallFiles.reduce((n, o) => n + (o.size ?? 0), 0))}
-            </p>
-            {sizeSlider}
-          </div>
-        ) : showCount && (
-          <p className="kol-mono-12 text-fg-48">
-            {folders.length > 0 && `${folders.length} folder${folders.length > 1 ? 's' : ''} · `}
-            {rawFiles.length} {rawFiles.length === 1 ? 'file' : 'files'} · {formatSize(totalBytes)}
+            {folderTree && `, ${Object.values(folderTree).reduce((n, t) => n + (t.files ?? 0), 0)} files, ${formatSize(Object.values(folderTree).reduce((n, t) => n + (t.bytes ?? 0), 0))}`}
+            </Slot>
+          ) : isWall ? (
+            <Slot as="p" name="count" className="kol-media-count kol-mono-12 text-meta" hidden={!shown}>
+              {!settings.flat && folders.length > 0 && `${folders.length} folder${folders.length > 1 ? 's' : ''}, `}{wallFiles.length} {wallFiles.length === 1 ? 'file' : 'files'}, {formatSize(wallFiles.reduce((n, o) => n + (o.size ?? 0), 0))}
+            </Slot>
+          ) : shown ? (
+            <Slot as="p" name="count" className={`${chrome ? 'kol-media-foot ' : ''}kol-media-count kol-mono-12 text-meta`}>
+            {folders.length > 0 && `${folders.length} folder${folders.length > 1 ? 's' : ''}, `}
+            {rawFiles.length} {rawFiles.length === 1 ? 'file' : 'files'}, {formatSize(totalBytes)}
             {/* THE GREY TAIL TOTALS WHERE YOU STAND (kol-client-olina 2026-09-23): the bucket at the
               * root, the current folder recursively below it. Hidden when it would repeat the
               * bright part — a leaf has nothing beneath it to add. */}
-            {!prefix && rawFiles.length !== bucketFiles && <span className="text-fg-32">{'  ·  bucket: '}{bucketFiles} files · {formatSize(bucketBytes)}</span>}
-            {prefix && scoped.length !== levelFiles.length && <span className="text-fg-32">{`  ·  in ${crumbs.at(-1)}: `}{scoped.length} files · {formatSize(scoped.reduce((n, o) => n + (o.size || 0), 0))}</span>}
-            {systemCount > 0 && <span className="text-fg-32">{'  ·  '}{systemCount} system files hidden</span>}
-          </p>
-        )}
+            {!prefix && rawFiles.length !== bucketFiles && <span className="text-meta">{', bucket: '}{bucketFiles} files, {formatSize(bucketBytes)}</span>}
+            {prefix && scoped.length !== levelFiles.length && <span className="text-meta">{`, in ${crumbs.at(-1)}: `}{scoped.length} files, {formatSize(scoped.reduce((n, o) => n + (o.size || 0), 0))}</span>}
+            {systemCount > 0 && <span className="text-meta">{', '}{systemCount} system files hidden</span>}
+            </Slot>
+          ) : null
+          const size = isWall ? <SizeFold label="Tile size">{sizeSlider}</SizeFold> : (titleRoot || !chrome) && !phone ? <SizeFold>{rowSlider}</SizeFold> : null
+          if (!chrome) return (
+            <>
+              {outlets?.count && createPortal(count, outlets.count)}
+              {outlets?.size && createPortal(size, outlets.size)}
+              {outlets?.search && createPortal(<Button size="sm" tone="ghost" iconOnly="search" aria-label="Search" onClick={() => setSearchOpen(true)} />, outlets.search)}
+            </>
+          )
+          /* ONE LINE'S HEIGHT where the slider rides: it is 24px tall and made this row 8px taller than the fill budget */
+          return titleRoot || isWall ? <div className="kol-media-foot flex items-center justify-between gap-4 h-4">{count}{size}</div> : count
+        })()}
         {void onOpen}
 
         {/* ONE MENU FOR EVERY ROW. `useContextMenu` carries the payload from whichever row opened
@@ -2853,111 +2883,54 @@ export function MediaLibraryBrowse({
                * single and disappears from a multi-selection rather than lying about what it does. */
               const many = (target.targets ?? []).length > 1 ? target.targets : null
               const custom = (fa.items ?? []).filter((it) => !it.when || it.when(target))
-              const customItems = custom.length > 0 && (
-                <>
-                  <MenuDivider />
-                  {custom.map((it) => (
-                    <MenuRow key={it.label} iconLeft={it.icon ? <IconLoader name={it.icon} size={14} /> : undefined} onClick={() => runAction(() => it.run(target))}>{it.label}</MenuRow>
-                  ))}
-                </>
-              )
+              /* the rows are MenuList's (plan-2026-12-06-media-kolbox 8.2): one list of rows, each MenuRow's own (`rowClass: null`),
+               * its glyph the 14 it always had; the order and every condition as they were */
+              const g = (name) => <IconLoader name={name} size={14} />
+              const row = (key, icon, label, onClick, more) => ({ key, rowClass: null, iconLeft: icon ? g(icon) : undefined, label, onClick, ...more })
+              const rule = (key) => ({ divider: true, key })
+              const customItems = custom.length > 0 ? [rule('dc'), ...custom.map((it) => row(it.label, it.icon, it.label, () => runAction(() => it.run(target))))] : []
               if (many) {
                 return (
-                  <>
-                    <MenuRow disabled>{many.length} selected</MenuRow>
-                    <MenuDivider />
-                    {fa.move && (
-                      <MenuRow iconLeft={<IconLoader name="arrow-right" size={14} />} onClick={() => doBatch(many, 'move', 'Move')}>Move {many.length} to…</MenuRow>
-                    )}
-                    {hasUrl && many.every((p) => !p.endsWith('/')) && (
-                      <>
-                        <MenuRow iconLeft={<IconLoader name="copy" size={14} />} onClick={() => doCopyUrl(many)}>Copy {many.length} URLs</MenuRow>
-                        <MenuRow iconLeft={<IconLoader name="download" size={14} />} onClick={() => doDownload(many)}>Download {many.length}</MenuRow>
-                        {canTag && <MenuRow iconLeft={<IconLoader name="hash-01" size={14} />} onClick={() => doTags(many)}>Add tags to {many.length}…</MenuRow>}
-                      </>
-                    )}
-                    {fa.remove && (
-                      <MenuRow iconLeft={<IconLoader name="trash" size={14} />} onClick={() => doBatch(many, 'remove', 'Delete')}>Delete {many.length}</MenuRow>
-                    )}
-                    {customItems}
-                  </>
+                  <MenuList dividerClassName="my-1" items={[
+                    row('n', null, `${many.length} selected`, undefined, { disabled: true }),
+                    rule('d0'),
+                    ...(fa.move ? [row('move', 'arrow-right', `Move ${many.length} to…`, () => doBatch(many, 'move', 'Move'))] : []),
+                    ...(hasUrl && many.every((p) => !p.endsWith('/')) ? [
+                      row('copy', 'copy', `Copy ${many.length} URLs`, () => doCopyUrl(many)),
+                      row('download', 'download', `Download ${many.length}`, () => doDownload(many)),
+                      ...(canTag ? [row('tags', 'hash-01', `Add tags to ${many.length}…`, () => doTags(many))] : []),
+                    ] : []),
+                    ...(fa.remove ? [row('remove', 'trash', `Delete ${many.length}`, () => doBatch(many, 'remove', 'Delete'))] : []),
+                    ...customItems,
+                  ]} />
                 )
               }
               const qlFile = onPickFile && target.type === 'file' ? objects.find((o) => o.key === target.path) : null
               const insFile = onInsert && target.type === 'file' ? (objects.find((o) => o.key === target.path) ?? target.o) : null
+              const into = isFolder ? target.path : (isLevel ? target.path : prefix)
+              const leaf = target.path.replace(/\/$/, '').split('/').pop()
+              /* A PICKER'S TAP SELECTS (`tapSelects`), so Quick Look needs a door of its own on a phone — the menu (kol-fxr
+               * 2026-10-08). Only with `onPickFile`; others are unchanged. NEW DOCUMENT is the writing page (a name, a type,
+               * fields for markdown); New file stays for a client that cannot write text. A FOLDER GETS COPY URL TOO (user
+               * 2026-09-23) through the same `mediaUrl` seam a file goes through; no Download: a folder is not an object to fetch. */
               return (
-                <>
-                  {insFile && (!canInsert || canInsert(insFile)) && (
-                    <>
-                      <MenuRow iconLeft={<IconLoader name="plus" size={14} />} onClick={() => { onInsert(insFile); close() }}>Insert</MenuRow>
-                      <MenuDivider />
-                    </>
-                  )}
-                  {/* A PICKER'S TAP SELECTS (`tapSelects`), so Quick Look needs a door of its own on a
-                    * phone — the menu (kol-fxr 2026-10-08). Only with `onPickFile`; others are unchanged. */}
-                  {qlFile && (
-                    <>
-                      <MenuRow iconLeft={<IconLoader name="eye-on" size={14} />} onClick={() => openQuickLook({ files: [qlFile], index: 0 })}>Quick Look</MenuRow>
-                      <MenuDivider />
-                    </>
-                  )}
-                  {fa.createFolder && (
-                    <MenuRow iconLeft={<IconLoader name="folder" size={14} />} onClick={() => doCreateFolder(isFolder ? target.path : (isLevel ? target.path : prefix))}>
-                      New folder{isFolder ? ` in ${target.path.replace(/\/$/, '').split('/').pop()}` : ''}
-                    </MenuRow>
-                  )}
-                  {/* NEW DOCUMENT is the writing page (a name, a type, fields for markdown); New file stays for
-                      a client that cannot write text — it makes the empty file and nothing else */}
-                  {canNewDoc ? (
-                    <MenuRow iconLeft={<IconLoader name="file" size={14} />} onClick={() => newDocument(isFolder ? target.path : (isLevel ? target.path : prefix))}>
-                      New document…
-                    </MenuRow>
-                  ) : fa.createFile && (
-                    <MenuRow iconLeft={<IconLoader name="file" size={14} />} onClick={() => doCreateFile(isFolder ? target.path : (isLevel ? target.path : prefix))}>
-                      New file
-                    </MenuRow>
-                  )}
-                  {dropFilesTo && !(target.type === 'file') && (
-                    <MenuRow iconLeft={<IconLoader name="upload" size={14} />} onClick={() => doUpload(target.path)}>
-                      {isFolder ? `Upload into ${target.path.replace(/\/$/, '').split('/').pop()}…` : 'Upload here…'}
-                    </MenuRow>
-                  )}
-                  {!isLevel && <MenuDivider />}
-                  {!isLevel && fa.rename && (
-                    <MenuRow iconLeft={<IconLoader name="edit" size={14} />} onClick={() => doRename(target.path, isFolder)}>Rename</MenuRow>
-                  )}
-                  {!isLevel && fa.move && (
-                    <MenuRow iconLeft={<IconLoader name="arrow-right" size={14} />} onClick={() => doMove(target.path)}>Move to…</MenuRow>
-                  )}
-                  {/* A FOLDER GETS COPY URL TOO (user 2026-09-23) — through the SAME `mediaUrl`
-                      seam a file goes through, so what a folder URL means is the consumer's call
-                      (a CDN prefix, a listing, a signed path) and never this page's guess. No
-                      Download: a folder is not an object to fetch. */}
-                  {hasUrl && !isLevel && (
-                    <MenuRow iconLeft={<IconLoader name="copy" size={14} />} onClick={() => doCopyUrl([target.path])}>Copy URL</MenuRow>
-                  )}
-                  {hasUrl && target.type === 'file' && (
-                    <MenuRow iconLeft={<IconLoader name="download" size={14} />} onClick={() => doDownload([target.path])}>Download</MenuRow>
-                  )}
-                  {!isLevel && canTag && (
-                    <MenuRow iconLeft={<IconLoader name="hash-01" size={14} />} onClick={() => doTags([target.path])}>Tags…</MenuRow>
-                  )}
-                  {!isLevel && canFavourite && (
-                    <MenuRow iconLeft={<IconLoader name={isFavourite(target.path) ? 'star-solid' : 'star'} size={14} />} onClick={() => toggleFavourite(target.path)}>
-                      {isFavourite(target.path) ? 'Remove from favourites' : 'Add to favourites'}
-                    </MenuRow>
-                  )}
-                  {target.type === 'file' && canEdit && editKindOf(target.o ?? { key: target.path }) && (
-                    <MenuRow iconLeft={<IconLoader name="edit" size={14} />} onClick={() => openEditor(objects.find((o) => o.key === target.path) ?? { key: target.path })}>Edit</MenuRow>
-                  )}
-                  {!isLevel && fa.remove && (
-                    <>
-                      <MenuDivider />
-                      <MenuRow iconLeft={<IconLoader name="trash" size={14} />} onClick={() => doDelete(target.path, isFolder)}>Delete</MenuRow>
-                    </>
-                  )}
-                  {customItems}
-                </>
+                <MenuList dividerClassName="my-1" items={[
+                  ...(insFile && (!canInsert || canInsert(insFile)) ? [row('insert', 'plus', 'Insert', () => { onInsert(insFile); close() }), rule('d1')] : []),
+                  ...(qlFile ? [row('ql', 'eye-on', 'Quick Look', () => openQuickLook({ files: [qlFile], index: 0 })), rule('d2')] : []),
+                  ...(fa.createFolder ? [row('folder', 'folder', `New folder${isFolder ? ` in ${leaf}` : ''}`, () => doCreateFolder(into))] : []),
+                  ...(canNewDoc ? [row('doc', 'file', 'New document…', () => newDocument(into))] : fa.createFile ? [row('file', 'file', 'New file', () => doCreateFile(into))] : []),
+                  ...(dropFilesTo && !(target.type === 'file') ? [row('upload', 'upload', isFolder ? `Upload into ${leaf}…` : 'Upload here…', () => doUpload(target.path))] : []),
+                  ...(!isLevel ? [rule('d3')] : []),
+                  ...(!isLevel && fa.rename ? [row('rename', 'edit', 'Rename', () => doRename(target.path, isFolder))] : []),
+                  ...(!isLevel && fa.move ? [row('moveto', 'arrow-right', 'Move to…', () => doMove(target.path))] : []),
+                  ...(hasUrl && !isLevel ? [row('url', 'copy', 'Copy URL', () => doCopyUrl([target.path]))] : []),
+                  ...(hasUrl && target.type === 'file' ? [row('dl', 'download', 'Download', () => doDownload([target.path]))] : []),
+                  ...(!isLevel && canTag ? [row('tags', 'hash-01', 'Tags…', () => doTags([target.path]))] : []),
+                  ...(!isLevel && canFavourite ? [row('fav', isFavourite(target.path) ? 'star-solid' : 'star', isFavourite(target.path) ? 'Remove from favourites' : 'Add to favourites', () => toggleFavourite(target.path))] : []),
+                  ...(target.type === 'file' && canEdit && editKindOf(target.o ?? { key: target.path }) ? [row('edit', 'edit', 'Edit', () => openEditor(objects.find((o) => o.key === target.path) ?? { key: target.path }))] : []),
+                  ...(!isLevel && fa.remove ? [rule('d4'), row('delete', 'trash', 'Delete', () => doDelete(target.path, isFolder))] : []),
+                  ...customItems,
+                ]} />
               )
             }}
           </ContextMenu>
@@ -2975,7 +2948,7 @@ export function MediaLibraryBrowse({
             bar. The comment above named the failure it was meant to prevent and
             the block sat in the wrong place anyway. Below `md` only; above it
             the 2026-08-26 one-view ruling stands. */}
-        {tabs?.length > 0 && (
+        {chrome && tabs?.length > 0 && (
           <>
             <div className="md:hidden" aria-hidden="true" style={{ height: TABBAR_H }} />
             <TabsRow variant="stacked" placement="phone" tabs={tabs} value={activeTab} onChange={onTabChange} />
@@ -3078,8 +3051,8 @@ export function WallBody({
     if (imgSrc) return <img src={imgSrc} alt="" loading="lazy" className={onClick ? 'cursor-zoom-in' : undefined} onClick={onClick || undefined} />
     if (isVideo(o.contentType) && videoPreview === 'none') {
       return (
-        <div className={`w-full h-full flex items-center justify-center bg-oq-04 overflow-hidden${onClick ? ' cursor-zoom-in' : ''}`} onClick={onClick || undefined}>
-          <span className="kol-mono-12 text-fg-48">video</span>
+        <div className={`w-full h-full flex items-center justify-center bg-ui-field overflow-hidden${onClick ? ' cursor-zoom-in' : ''}`} onClick={onClick || undefined}>
+          <span className="kol-mono-12 text-meta">video</span>
         </div>
       )
     }
@@ -3087,7 +3060,7 @@ export function WallBody({
      * `KindPreview` at `fit="tile"` — audio gets the same tile the pane shows, a PDF its first
      * page, a document its zoomed page. The glyph branch that stood here was a second ladder, and
      * a second ladder is the thing this pass exists to delete: a glyph is for a FOLDER. */
-    const cls = `kol-media-thumb w-full h-full flex items-center justify-center bg-oq-04 overflow-hidden${onClick ? ' cursor-zoom-in' : ''}`
+    const cls = `kol-media-thumb w-full h-full flex items-center justify-center bg-ui-field overflow-hidden${onClick ? ' cursor-zoom-in' : ''}`
     const preview = <KindPreview o={o} fit="tile" urlOf={(x) => mediaUrl(x.key)} poster={poster ? mediaUrl(poster) : undefined} kindOf={kindOf} kindLabel={KIND_LABEL} />
     if (DOC_KINDS.has(kind)) {
       return <DocThumb className={cls} pageWidth={pageWidthFor(kind)} onClick={onClick || undefined}>{preview}</DocThumb>
@@ -3150,7 +3123,7 @@ export function WallBody({
         </div>
       )}
       {more > 0 && (
-        <button type="button" onClick={() => setVisible((v) => v + PAGE)} className="kol-mono-12 text-fg-48 hover:text-fg-default transition-colors self-start py-2">
+        <button type="button" onClick={() => setVisible((v) => v + PAGE)} className="kol-mono-12 text-meta hover:text-fg-default transition-colors self-start py-2">
           Show {Math.min(more, PAGE)} more · {more} remaining
         </button>
       )}
@@ -3164,7 +3137,7 @@ export function WallBody({
 
 /* ══ LIBRARY — the content-filters wall ═══════════════════════════════════ */
 export function MediaLibraryLibrary({
-  client, title = 'MEDIA', bucket, onBucketChange, prefix = '', defaults, settings: settingsProp, onSettingsChange,
+  client, title = 'MEDIA', mark, bucket, onBucketChange, prefix = '', defaults, settings: settingsProp, onSettingsChange,
   headerActions, headerTrailing, refreshKey, header = true, stats = true, settingsFooter, className = '', banner,
   /* the same pill the browse page takes — the wall is one of the surfaces it
      switches between, so it has to carry it too (item 16) */
@@ -3333,9 +3306,9 @@ export function MediaLibraryLibrary({
   ]
 
   return (
-    <div className={`flex flex-col gap-6 ${className}`.trim()}>
+    <div className={`kol-media-library flex flex-col gap-6 ${className}`.trim()}>
       {header && (
-        <LibraryHeader title={title} buckets={buckets} bucketId={bucketMeta.id} appRoot={false} bucketMeta={bucketMeta} writable={writable} headerActions={headerActions} headerTrailing={headerTrailing}
+        <LibraryHeader title={title} mark={mark} buckets={buckets} bucketId={bucketMeta.id} appRoot={false} bucketMeta={bucketMeta} writable={writable} headerActions={headerActions} headerTrailing={headerTrailing}
           onBucket={(v) => { if (v === 'all') return; if (bucket == null) setOwnBucket(v); onBucketChange?.(v) }} onSettings={() => setSettingsOpen(true)} />
       )}
       {/* A SEAM ON ONE PAGE IS A SEAM ON BOTH — `banner` is shared chrome, so it lands here in the
@@ -3348,9 +3321,9 @@ export function MediaLibraryLibrary({
       {/* `stats={false}` (ColumnBrowserSeams, kol-r2b2 2026-08-28) — beside `header={false}`: a browse
         * page stacked above this one already prints the folder-aware count ("it used to be a row") */}
       {stats && (
-        <p className="kol-mono-12 text-fg-48">
+        <p className="kol-mono-12 text-meta">
           {files.length !== rawFiles.length ? `${files.length} of ${rawFiles.length}` : rawFiles.length}{' '}{rawFiles.length === 1 ? 'file' : 'files'} · {formatSize(totalBytes)}
-          {systemCount > 0 && <span className="text-fg-32">{'  ·  '}{systemCount} system files hidden</span>}
+          {systemCount > 0 && <span className="text-meta">{'  ·  '}{systemCount} system files hidden</span>}
         </p>
       )}
 
@@ -3362,7 +3335,7 @@ export function MediaLibraryLibrary({
         filterGroups={[{ label: 'Kind', key: 'kind', values: chipKinds }]}
         mutuallyExclusiveFilters={['kind']}
         leadingActions={writable ? (
-          <div className={`flex items-center gap-4 kol-mono-12 text-fg-48 h-8 ${selectMode ? '' : 'hidden'}`} aria-hidden={!selectMode}>
+          <div className={`flex items-center gap-4 kol-mono-12 text-meta h-8 ${selectMode ? '' : 'hidden'}`} aria-hidden={!selectMode}>
             <span className="text-fg-default">{selected.size} selected</span>
             <button type="button" onClick={selectAll} className="hover:text-fg-default transition-colors">Select all ({files.length})</button>
             <Divider variant="vertical" />
@@ -3388,13 +3361,11 @@ export function MediaLibraryLibrary({
               <MenuItem label={<IconLoader name="more" size={16} />} caret={false} align="end" size="sm" buttonClassName="shrink-0 px-2">
                 {({ close }) => (
                   <div className="py-1 w-[200px]">
-                    {LAYOUT_OPTIONS.map((opt) => (
-                      <MenuRow key={opt.value} onClick={() => { setLayout(opt.value); close() }} indicator={layout === opt.value ? 'dot' : undefined}>{opt.label}</MenuRow>
-                    ))}
-                    <MenuDivider />
-                    {SORT_OPTIONS.map((opt) => (
-                      <MenuRow key={opt.value} onClick={() => { handleSort(opt.value); close() }} shortcut={sortBy === opt.value ? <IconLoader name={sortDir === 'desc' ? 'arrow-down' : 'arrow-up'} size={11} /> : undefined}>{opt.label}</MenuRow>
-                    ))}
+                    <MenuList dividerClassName="my-1" items={[
+                      ...LAYOUT_OPTIONS.map((opt) => ({ key: opt.value, rowClass: null, label: opt.label, onClick: () => { setLayout(opt.value); close() }, indicator: layout === opt.value ? 'dot' : undefined })),
+                      { divider: true, key: 'd' },
+                      ...SORT_OPTIONS.map((opt) => ({ key: `s-${opt.value}`, rowClass: null, label: opt.label, onClick: () => { handleSort(opt.value); close() }, shortcut: sortBy === opt.value ? <IconLoader name={sortDir === 'desc' ? 'arrow-down' : 'arrow-up'} size={11} /> : undefined })),
+                    ]} />
                   </div>
                 )}
               </MenuItem>

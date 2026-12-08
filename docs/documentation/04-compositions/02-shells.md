@@ -83,7 +83,7 @@ kol-website did **not** consume the package — `apps/web/vite.config.js:37` ali
 | Taken from the website | Where it landed |
 |---|---|
 | Tooltips on every icon-only control | `packages/framework/src/ShellHeader.jsx`, `packages/workshop/src/shell/{ShellLayout,ShellRail}.jsx`, `compositions/WorkshopRail.jsx`, `tags/TagModeOverlay.jsx` |
-| `<header>` landmark · `kol-mono-14` tabs · lg-rung ThemeToggle | `ShellHeader.jsx` — the website's 158-line `WorkshopHeader` fork existed ONLY for these, so it is retired, not imported |
+| `<header>` landmark · `kol-mono-14` tabs · lg-step ThemeToggle | `ShellHeader.jsx` — the website's 158-line `WorkshopHeader` fork existed ONLY for these, so it is retired, not imported |
 | `aria-label` on nav/TOC asides · `id="main"` | `shell/ShellLayout.jsx` |
 | Brand link split — KOLKRABBI → site home, WORKSHOP → shell root | `shell/ShellLayout.jsx` |
 
@@ -124,19 +124,19 @@ Enforced as **R3** in the same gate. The failure mode is *count*, not value — 
 
 **No chevron on a rail eyebrow (user ruling 2026-08-01):** section eyebrows still collapse and expand on click; the icon is simply not drawn. This reverses the 2026-07-30 affordance note in `DocumentationReader` — the chevron was added because bare text gave no signal, and the ruling is that the signal is not worth the glyph.
 
-### THE RAIL LADDER — three rungs, one component (user ruling 2026-08-01)
+### THE RAIL LADDER — three steps, one component (user ruling 2026-08-01)
 
 R3 fixed the eyebrow's box and the rails still disagreed, because the user then pointed at the **count**: `(7)` on the right rail's L1, `(8)` on the left rail's L2 — the same affordance printed on different rows. His question was the right one: *"how can we use classes to make the system work for us?"*
 
-**The answer is that a class can't.** The three rungs already had a class each; that was never the gap. What was missing is that nothing declared them a **ladder**, and every affordance hanging off a rung — count, collapse, chevron — was hand-typed at each call site. A class is vocabulary; it cannot stop a wrong composition.
+**The answer is that a class can't.** The three steps already had a class each; that was never the gap. What was missing is that nothing declared them a **ladder**, and every affordance hanging off a step — count, collapse, chevron — was hand-typed at each call site. A class is vocabulary; it cannot stop a wrong composition.
 
-| Rung | Class | Chrome | Owner |
+| Step | Class | Chrome | Owner |
 |---|---|---|---|
 | **L1** section | `.shell-sidebar-toggle` · `kol-doc-eyebrow` | collapse · state glyph at the end · count **while folded** *(Superseded 2026-09-28: was no count, no chevron — a folded eyebrow read as an empty category)* | `RailSection level={1}` |
 | **L2** group | `.shell-nav-group-header` · `kol-mono-14` | collapse · **count** · **chevron** | `RailSection level={2}` |
 | **L3** row | `.shell-nav-item` · `kol-mono-14` | leaf link · **active** | **`RailRow`** (+ `DocsToc`) |
 
-The proof was already in the repo: **L3 is the one rung a component already owned, and the one rung that never drifted.**
+The proof was already in the repo: **L3 is the one step a component already owned, and the one step that never drifted.**
 
 **L3 was closed 2026-08-01.** `.shell-nav-item` turned out to be a shared *name* and nothing else: **nine hand-written utility stacks across five files** wore it, and their containers disagreed too (`space-y-0` against `space-y-4` for one list). The class now owns the whole look — layout, color, hover, focus, active — and `RailRow` owns the markup. `.shell-nav-items` owns the gap.
 
@@ -150,9 +150,9 @@ The proof was already in the repo: **L3 is the one rung a component already owne
 
 **`useScrollSpy` gained a `root`.** The shell scrolls `#main` internally (it is `fixed inset-0`), so an observer rooted at the viewport never fired — which is why the right rail could not highlight anything no matter what class it wore.
 
-`RailSection` (`packages/workshop/src/shell/RailSection.jsx`) is now that component for L1 and L2. It picks the rung's class, it **places the count**, it owns the collapse. No rail writes a header again — you cannot misplace a count you never type.
+`RailSection` (`packages/workshop/src/shell/RailSection.jsx`) is now that component for L1 and L2. It picks the step's class, it **places the count**, it owns the collapse. No rail writes a header again — you cannot misplace a count you never type.
 
-**The count is an L2 affordance (user ruling 2026-08-01):** *"dont list counter next to eyebrow category, just inside."* A category eyebrow names a body of material; the tally belongs to the groups inside it, not to the label over them. `RailSection` **drops a `count` passed at L1** rather than rendering it — the rung refuses it, so no call site can put one back. This settles the earlier same-level question by removing the affordance from that rung entirely rather than duplicating it.
+**The count is an L2 affordance (user ruling 2026-08-01):** *"dont list counter next to eyebrow category, just inside."* A category eyebrow names a body of material; the tally belongs to the groups inside it, not to the label over them. `RailSection` **drops a `count` passed at L1** rather than rendering it — the step refuses it, so no call site can put one back. This settles the earlier same-level question by removing the affordance from that step entirely rather than duplicating it.
 
 **Rail row labels are the NAME, not the title (user ruling 2026-08-01):** *"dont Foundtation - the token system, just 'foundation'."* A doc's `title` is written for the document; a rail row is not the place to read a sentence — three of eight rows wrapped to two and three lines. `cleanTitle` now drops everything from a spaced em/en dash onward, so `Type classes — the two families and when to use which` renders as `Type classes`. An unspaced dash is a compound word and survives.
 
@@ -166,7 +166,7 @@ The proof was already in the repo: **L3 is the one rung a component already owne
 
 *Superseded 2026-09-28 — rails are per space; the one ruled order is the Docs rail's, Documentation · Operations since 2026-09-30 (§ The space table, R4b).* **Section order is the law, and now a gate.** `Components · Tools · Documentation · Operations` — **re-ruled by the user 2026-08-09** (*"components, sets, blocks etc. should be before Documentation"*): in the design system's own showcase, the showcase sections outrank the written record. This reverses the 2026-07-31 order (`Documentation · Components · Tools`), which had itself been rendered backwards by `ShellChrome` until the gate existed — the lesson both times is the same: nothing holds an order but the gate.
 
-All of it is **R4**: a rung class written by hand fails, a `({n})` span placed by hand fails, section order out of sequence fails.
+All of it is **R4**: a step class written by hand fails, a `({n})` span placed by hand fails, section order out of sequence fails.
 
 ### THE STYLING CONTRACT IS GENERATED (user ruling 2026-08-01)
 
@@ -185,7 +185,7 @@ A component page carried frontmatter, tags, install, usage prose and a props tab
 
 ### THE RAIL'S VOCABULARY (user ruling 2026-08-01)
 
-Four rungs, four names, used in code comments, gate messages and here:
+Four steps, four names, used in code comments, gate messages and here:
 
 | Name | Row | Class | Weight |
 |---|---|---|---|
@@ -200,7 +200,7 @@ Chapter and Page were **indistinguishable**: both `kol-mono-14`, and the only di
 R1's ramp law governs rail **rows** — the nav idiom above. `DocsToc
 variant="rail"` is a different object: a fisheye ruler whose labels are
 graduations, `white-space: nowrap`, and its label wears **`kol-helper-12`**, not
-the row rung. That is the type law's own fault line deciding it
+the row step. That is the type law's own fault line deciding it
 ([[../01-foundations/03-typography|type classes]]: *"can this string ever wrap?
 No (structurally single-line) → helper"*), and it is **functional here, not
 aesthetic** — the rail measures each row's box with `getBoundingClientRect()` to
@@ -208,13 +208,13 @@ place its detents, so a line-height-bearing class adds leading the string never
 uses, inflates every box and moves a label's centre off its own tick.
 
 It shipped wrong once, in kol-component 0.188.0: `validate:rails` R1 tested the
-class prefix rather than the rung's purpose, forced the label to `kol-mono-14`,
-and overrode a rung the consumer's designer had specified. The gate now exempts
+class prefix rather than the step's purpose, forced the label to `kol-mono-14`,
+and overrode a step the consumer's designer had specified. The gate now exempts
 `kol-toc-label` **by class, with this reason** — everything else in a rail file
 still answers to R1. A gate that cries wolf gets muted; a gate that is
 confidently wrong gets obeyed, which is worse.
 
-*Superseded 2026-09-28 — both rails are 256px on the shell's own pair, `--kol-shell-nav-w` · `--kol-shell-toc-w`; the sidenav ladder stays the draggable app sidenav's.* **Both rails are `--kol-sidenav-w` wide.** The right read 14rem against the left's 16rem; two rails framing the same content at different widths is a frame nobody drew on purpose. **The left is a ladder since framework 0.32.0** (SideNavWidthLadder, user ruling 2026-08-27 on the brand book: *320 on desktop, 264 on laptop, collapsed on tablet, hamburger on mobile*): `--kol-sidenav-w` is 264px and 320px from 1536 (`2xl`); the drag snaps to the window's rung. `--kol-shell-toc-w` is still 16rem — whether the right rail climbs the same ladder is held for the user.
+*Superseded 2026-09-28 — both rails are 256px on the shell's own pair, `--kol-shell-nav-w` · `--kol-shell-toc-w`; the sidenav ladder stays the draggable app sidenav's.* **Both rails are `--kol-sidenav-w` wide.** The right read 14rem against the left's 16rem; two rails framing the same content at different widths is a frame nobody drew on purpose. **The left is a ladder since framework 0.32.0** (SideNavWidthLadder, user ruling 2026-08-27 on the brand book: *320 on desktop, 264 on laptop, collapsed on tablet, hamburger on mobile*): `--kol-sidenav-w` is 264px and 320px from 1536 (`2xl`); the drag snaps to the window's step. `--kol-shell-toc-w` is still 16rem — whether the right rail climbs the same ladder is held for the user.
 
 ### ONE GEOMETRY FOR THE WORKSPACE RAILS (user ruling 2026-08-27)
 
@@ -279,7 +279,7 @@ The second one is **deleted, not aligned.** Tags are rows in the shell's index, 
 | Reaching the graph | an unlabelled hex glyph in the overlay's corner | a **Graph view** row in the rail |
 | `view` state | local to the overlay | in the **context** — `openTagMode(tag, { view })` |
 
-*Superseded 2026-09-30 (W15) — Tags is its own L1 section; § The space table.* **Tags is a category**, not a tag dump: `Graph view` · `Search` · this page's tags. `Quick actions` sits on the same rung. Both are `RailSection level={2}`.
+*Superseded 2026-09-30 (W15) — Tags is its own L1 section; § The space table.* **Tags is a category**, not a tag dump: `Graph view` · `Search` · this page's tags. `Quick actions` sits on the same step. Both are `RailSection level={2}`.
 
 *Superseded 2026-09-30 (W17) — `Tag color` mixes the primary chip's fill, hover and active from one hue (`.kol-tag--hue`), so a colored chip keeps its states; tags wear their namespace color (`getTagColor`), status wears `Badge`'s tones.* **Tag chrome:** no `color`, no `size`. Passing `color` swaps the base class off `tag-control`, and **only `tag-control` carries a `:hover` rule** — a colored Tag silently loses its interaction state. `sm` is the default and the only size used. Color is a separate decision, later.
 
@@ -359,7 +359,7 @@ All three surfaces now carry the same fields: the vault's 46 markdown docs alrea
 
 The same disease as `--kol-container-max` resolving short of `--kol-content-shell`: one element, two answers. `validate:width`'s W1 was a file-wide regex, so an uncapped main and a capped frame — opposite defects — both passed it; it now asserts the cap is **inside** `MainColumn`, **is the canvas token**, and is **absent everywhere else** in the file.
 
-**Why canvas and not shell on the main column (2026-07-31).** Capping main at the frame token was code that could never fire: the middle grid track is the viewport minus both rails, both gutters and the chrome inset — about 1516 of room at a 2200 window — so it never approached the frame value and every page inherited whatever the window gave it. `--kol-content-canvas` is the rung that actually binds. It is set **once**, here; a brief attempt to make every page carry its own cap flagged 14 files that were already correct and would have pushed one number into 14 call sites — the improvisation the width law exists to stop. A page declares its own cap only when its content is *narrower* than the body: a table, a code block, a reading column.
+**Why canvas and not shell on the main column (2026-07-31).** Capping main at the frame token was code that could never fire: the middle grid track is the viewport minus both rails, both gutters and the chrome inset — about 1516 of room at a 2200 window — so it never approached the frame value and every page inherited whatever the window gave it. `--kol-content-canvas` is the step that actually binds. It is set **once**, here; a brief attempt to make every page carry its own cap flagged 14 files that were already correct and would have pushed one number into 14 call sites — the improvisation the width law exists to stop. A page declares its own cap only when its content is *narrower* than the body: a table, a code block, a reading column.
 
 The TOC column also renders at `xl`, matching the breakpoint at which the grid actually declares a third column. At `lg` it put three children in a two-column grid between 1024 and 1279px: the rail wrapped to an implicit second row and `h-full` split the height, giving `<main>` ~373px of a 900px window — which is why `/icons` and `/components` read as empty pages when they were rendering 165 icons and 188 components. Every component page prints its **Source** path (provenance ruling — `scripts/extract-api.mjs` emits `component-sources.json`); MDX docs render a **Frontmatter panel** from their meta. The preview figure ALWAYS caps at the panel token (the stage-conditional cap made sibling pages disagree).
 

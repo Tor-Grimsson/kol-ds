@@ -23,9 +23,9 @@ export default function PanelsMenu({ title = 'Workspace panels', panels = [], on
           <li key={p.id ?? p.name} className="flex items-center gap-4 rounded-[var(--kol-app-list-r)] bg-[var(--kol-app-well)] py-2 pl-4 pr-2">
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className="kol-app-hint truncate text-fg-emphasis">{p.name}</span>
-              {p.meta && <span className="kol-app-label truncate text-fg-64">{p.meta}</span>}
+              {p.meta && <span className="kol-app-label truncate text-body">{p.meta}</span>}
             </span>
-            {p.state && <span className="kol-app-label shrink-0 text-fg-64">{p.state}</span>}
+            {p.state && <span className="kol-app-label shrink-0 text-body">{p.state}</span>}
             <Button size="md" tone={p.primary ? 'inverted' : 'secondary'} className="shrink-0 min-w-20" onClick={() => { p.onAction?.(p); onAction?.(p) }}>{p.action}</Button>
           </li>
         ))}

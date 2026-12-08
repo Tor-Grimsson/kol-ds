@@ -6,7 +6,7 @@ import { Stepper } from '@kolkrabbi/kol-component'
  * sm 4/12 mono-12 · md 6/16 mono-14 · lg 8/20 mono-16. */
 export const sizes = ['sm', 'md', 'lg', 'xs']
 
-/* xs is the panel rung (ControlsXsRung, 2026-09-01); `options` steps a LIST —
+/* xs is the panel step (ControlsXsStep, 2026-09-01); `options` steps a LIST —
  * the rack's ‹ value › Selector as a variant of this — wrapping at both ends,
  * reporting the option in the same `{ target: { value } }` shape. */
 export default function StepperPreview({ size = 'sm' }) {

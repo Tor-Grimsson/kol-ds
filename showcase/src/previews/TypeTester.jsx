@@ -2,7 +2,7 @@ import { TypeTester } from '@kolkrabbi/kol-component'
 
 export const stage = 'lg'
 
-/* One rung of a type tester — the caller stacks them into a size ladder. */
+/* One step of a type tester — the caller stacks them into a size ladder. */
 const STYLES = [
   { label: 'Light', value: 300 },
   { label: 'Regular', value: 400 },

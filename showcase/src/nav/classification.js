@@ -83,7 +83,7 @@ export const TIERS = {
   /* (was) RailSection is an ATOM by the placement test: it renders one row and its
    * children slot, composes no KOL component (the chevron is injected), and
    * previews in isolation. It is the rail LADDER — every rail header at every
-   * rung comes from it (2026-08-01). */
+   * step comes from it (2026-08-01). */
   /* The two sidebars compose RailSection and RailRow — the RightRail precedent below (W18). */
   /* the left rail's column: a slot frame that paints only its seam — EditorShell's shelf (2026-10-02) */
   ShellNavColumn: 'utilities',
@@ -184,7 +184,7 @@ export const FUNCTIONS_BY_NAME = {
   FindBar: 'input', StatusBar: 'display',
   /* kolbox's DropdownStepper, Toast and SwatchGrid, new 2026-11-18 (W31.2 batch 4) */
   DropdownStepper: 'input', Toast: 'feedback', SwatchGrid: 'input', toast: 'utility',
-  Badge: 'display', Kbd: 'display', Tag: 'display', Pill: 'display', Avatar: 'display',
+  Badge: 'display', Kbd: 'display', Slot: 'display', Tag: 'display', Pill: 'display', Avatar: 'display',
   /* the float parts (float-everything W2 · W3 · W4, 2026-11-04) */
   /* type-ramp plan 6.3, 6.8 */
   Chip: 'display', SectionHeader: 'structure', SectionFooter: 'structure',
@@ -195,11 +195,11 @@ export const FUNCTIONS_BY_NAME = {
   /* the generator settings window's new controls (plan-2026-11-05-float-editor W7.2) */
   SettingsRamp: 'input', SettingsPoint: 'input', SettingsLights: 'input', SettingsFieldMap: 'display',
   SummaryLine: 'display', NoticeBanner: 'display', NavDrawer: 'navigation',
-  TreeRow: 'navigation', FlyoutRow: 'navigation', TocRow: 'navigation', LayerRow: 'input', IndexRow: 'display', TaskRow: 'input',
+  TreeRow: 'navigation', NavRow: 'navigation', FlyoutRow: 'navigation', TocRow: 'navigation', LayerRow: 'input', IndexRow: 'display', TaskRow: 'input',
   /* float-everything W11 — calendar + reader (0.336.0) */
   CalendarTimeline: 'display', CalendarMonth: 'display', CalendarWeek: 'display', CalendarDay: 'display',
   ReadingColumn: 'display', ReadingHighlight: 'display', ReadingActions: 'action', ReadingChapterNav: 'navigation',
-  ReadingContents: 'navigation', ReadingPanel: 'overlay', ReadingNotes: 'input', ReadingSettings: 'input', ReadingOverview: 'display',
+  ReadingContents: 'navigation', ReadingPanel: 'overlay', ReadingNotes: 'input', ReadingSettings: 'input', ReadingOverview: 'display', ReadingContinue: 'display',
   ColorSwatch: 'display', SwatchTile: 'display', SwatchCaption: 'display', TypeTester: 'input', TransparentX: 'display', CodeBlock: 'display',
   Table: 'display', FileTable: 'display', SectionLabel: 'display', IconLoader: 'display', IconFrame: 'display',
   RecordManager: 'display', FieldRow: 'input', OptionRow: 'input', StatusChip: 'input',
@@ -238,7 +238,7 @@ export const FUNCTIONS_BY_NAME = {
   BentoCard: 'display', TiltBento: 'display', ProfileCard: 'display', FeaturedCarousel: 'media', GrowthLineStage: 'display',
   TiltCard: 'display', AnimatedTitle: 'display',
   LoaderOverlay: 'overlay',
-  SpectrumControls: 'input', SwatchControls: 'input', ColorInputRow: 'input', ColorPickerPopover: 'input',
+  SpectrumControls: 'input', SwatchControls: 'input', ColorInputRow: 'input', ColorPickerPopover: 'input', SearchPopover: 'input', HomeRail: 'navigation',
   ColorRamp: 'display', SpectrumGrid: 'display',
   ArticleHeader: 'structure', ImageBlock: 'media', VideoBlock: 'media', StickyNavCard: 'navigation', SiteHero: 'structure', DocumentHeader: 'structure',
   PortableTextRenderer: 'display', StackHero: 'structure',
@@ -466,7 +466,7 @@ export const DEPRECATED = [
   'Dialog',
   /* FloatModule = RailFloat (2026-11-12, the family word leads) */
   'FloatModule',
-  'ShellSidebar', 'WorkshopSidebar', 'WorkshopDefaultSidebar',
+  'ShellSidebar',
   /* Icon = IconLoader (2026-11-08, user: "rename icon to iconloader that is the fucking name") */
   'Icon',
   /* kol-component's RailSection = LabeledControlSection, RailRow = SettingsRow (2026-11-08, user: "I never approved the rename"); kol-workshop's own RailSection/RailRow are different components and stay */

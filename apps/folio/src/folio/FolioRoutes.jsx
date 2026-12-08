@@ -1,39 +1,38 @@
-/* record's /demo-4 routes, the shelf now at /library behind record's /library front page at the root (2026-11-27);
-   /demo-3's mockups under /mockups (kol-website apps/record/src/App.jsx) */
+/* folio's routes: the library at /, a document at /<collection>/<id>, the writer at /new and /edit, the WATERCOOLER
+   landing at /landing (plan-2026-12-06-folio-in-kolbox; the /mockups screens retired in W5.2) */
 import { useState } from 'react'
-import { Routes, Route } from 'react-router-dom'
-import FolioLibrary from './FolioLibrary'
-import FolioReader from './FolioReader'
-import FolioArticle from './FolioArticle'
-import FolioIdentity from './FolioIdentity'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import FolioShelf from './FolioShelf'
 import FolioDocument from './FolioDocument'
 import FolioWrite from './FolioWrite'
 import LibraryFront from './LibraryFront'
-import { Frame, Masthead, SearchOverlay, useSearchKey } from './Chrome'
+import { Frame, SearchOverlay, useSearchKey } from './Chrome'
 
-/* the front under Folio's masthead, as record drew it under its shell: one screen, the masthead's shelves lead in */
+/* the WATERCOOLER landing, one screen, no masthead (W5.1): folio's own landing, its way in is the library at / */
 function FolioFront() {
   const [searching, setSearching] = useState(false)
   useSearchKey(setSearching)
   return (
     <Frame>
-      <Masthead shelf="front" onSearch={() => setSearching(true)} />
       <SearchOverlay open={searching} onClose={() => setSearching(false)} />
-      <div className="h-[calc(100dvh-88px)]"><LibraryFront /></div>
+      <div className="h-dvh"><LibraryFront /></div>
     </Frame>
   )
+}
+
+function ToRoot() {
+  const { search } = useLocation()
+  return <Navigate to={{ pathname: '/', search }} replace />
 }
 
 export default function FolioRoutes() {
   return (
     <Routes>
-      <Route path="/mockups" element={<FolioLibrary />} />
-      <Route path="/mockups/reader" element={<FolioReader />} />
-      <Route path="/mockups/article" element={<FolioArticle />} />
-      <Route path="/mockups/identity" element={<FolioIdentity />} />
-      <Route path="/" element={<FolioFront />} />
-      <Route path="/library" element={<FolioShelf />} />
+      <Route path="/" element={<FolioShelf />} />
+      {/* the WATERCOOLER one-screen landing, held as a variant (plan-2026-12-06-folio-home W2) */}
+      <Route path="/landing" element={<FolioFront />} />
+      {/* the library is / since plan-2026-12-06-folio-in-kolbox W2; old links keep their shelf */}
+      <Route path="/library" element={<ToRoot />} />
       <Route path="/new" element={<FolioWrite />} />
       <Route path="/edit/:collection/*" element={<FolioWrite />} />
       <Route path="/:collection/*" element={<FolioDocument />} />

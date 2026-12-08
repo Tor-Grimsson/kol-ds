@@ -19,7 +19,7 @@ const GLYPH = { '2xs': 12, ...SOLO }
  *
  * Ink on the `oq` ladder (icons-use-oq law): on 96 · off 32 · off-hover 64 · disabled 12;
  * `tone="danger"` puts the ON ink on `--ui-error` (mirror's Lock: a locked view reads as a warning).
- * Square on the size ladder (xs 22 · sm 26 · md 32), glyph on the solo ladder. `2xs` (IconToggle2xsAccentTone, kol-fxr
+ * Square on the size ladder (xs 22 · sm 24 · md 32), glyph on the solo ladder. `2xs` (IconToggle2xsAccentTone, kol-fxr
  * 2026-12-03, his answer "the 20 toggle is a size and an on-ink") is the layer row's toggle, 20 square with a 12 glyph;
  * `tone="accent"` puts the ON ink on the accent. A theme may set the off inks and the focus line (`--kol-icon-toggle-*`).
  *

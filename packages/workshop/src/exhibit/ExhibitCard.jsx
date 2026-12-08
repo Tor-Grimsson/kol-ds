@@ -4,7 +4,7 @@
  * prop signature. Recreated from kol-website's local `DesCard` (37L), which
  * every showcase page in that repo imported by relative path.
  *
- * Card-level hierarchy, one rung under the section's own PageSection title:
+ * Card-level hierarchy, one step under the section's own PageSection title:
  * name `kol-card-value` · description `kol-mono-12` · details/code `kol-mono-10`.
  * The type comes from the role classes, never from a utility stack at the call
  * site — the 2026-07-30 law that a component's type lives in its own rule.

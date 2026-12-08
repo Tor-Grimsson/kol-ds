@@ -97,7 +97,7 @@ function useFontFace(src) {
 function FontSpecimen({ src, fit, fallback }) {
   const { name, failed } = useFontFace(src)
   if (failed) return fallback
-  if (!name) return <span className="kol-mono-12 text-meta">Loading the face…</span>
+  if (!name) return <span className="kol-kind-preview-note">Loading the face…</span>
   const big = fit === 'sheet'
   return (
     <div className={`kol-font-specimen${big ? ' kol-font-specimen--sheet' : ''}`} style={{ fontFamily: `"${name}"` }}>
@@ -180,7 +180,7 @@ export default function KindPreview({
     return (
       <div className="flex flex-col items-center gap-2">
         <BackgroundVideo src={url} poster={poster} className="max-w-full max-h-[70vh] rounded" />
-        <span className="kol-mono-12 text-meta">HLS stream · playback is preview-only, no controls</span>
+        <span className="kol-kind-preview-note">HLS stream · playback is preview-only, no controls</span>
       </div>
     )
   }
@@ -192,14 +192,14 @@ export default function KindPreview({
      * out of hit-testing and the tab order, so the tap lands on the tile. The pane and the sheet
      * are for reading, and keep their links. */
     const picture = (node) => (fit === 'tile' || fit === 'thumb' ? <div inert className="contents">{node}</div> : node)
-    if (loading) return <span className="kol-mono-12 text-meta">Loading…</span>
-    if (error) return <span className="kol-mono-12 text-ui-error">Couldn’t load: {error}</span>
+    if (loading) return <span className="kol-kind-preview-note">Loading…</span>
+    if (error) return <span className="kol-kind-preview-note kol-kind-preview-note--error">Couldn’t load: {error}</span>
     if (kind === 'markdown') {
       const meta = parseFrontmatter(text)
       return picture(
         <DocPage frontmatter={Object.keys(meta).length ? meta : null}>
           <div className="kol-prose" dangerouslySetInnerHTML={{ __html: markdownToHtml(text) }} />
-          {truncated && <p className="kol-mono-12 text-meta">truncated at {textLimit / 1024} KB</p>}
+          {truncated && <p className="kol-kind-preview-note">truncated at {textLimit / 1024} KB</p>}
         </DocPage>
       )
     }
@@ -207,7 +207,7 @@ export default function KindPreview({
     return picture(
       <DocPage>
         <CodeBlock code={text} language={language} filename={name} copy={false} />
-        {truncated && <p className="kol-mono-12 text-meta">truncated at {textLimit / 1024} KB</p>}
+        {truncated && <p className="kol-kind-preview-note">truncated at {textLimit / 1024} KB</p>}
       </DocPage>
     )
   }

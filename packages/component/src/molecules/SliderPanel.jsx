@@ -48,17 +48,17 @@ export default function SliderPanel({ value, onChange, min = 0, max = 100, step 
     return (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
         {label && (
-          <span className="kol-helper-8 text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>
+          <span className="kol-helper-8 text-meta" style={{ textTransform: 'uppercase', lineHeight: 1 }}>
             {label}
           </span>
         )}
         <div
           ref={trackRef}
           onPointerDown={handlePointerDown}
-          className="bg-fg-16"
+          className="bg-ui-field-strong"
           style={{ width: 2, height: height ?? 60, position: 'relative', cursor: 'ns-resize', touchAction: 'none' }}
         >
-          <div className="bg-fg-16" style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: `${norm * 100}%` }} />
+          <div className="bg-ui-field-strong" style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: `${norm * 100}%` }} />
           <div className="bg-fg-72" style={{ position: 'absolute', bottom: `calc(${norm * 100}% - 4px)`, left: -3, width: 8, height: 8, borderRadius: '50%' }} />
         </div>
       </div>
@@ -68,19 +68,19 @@ export default function SliderPanel({ value, onChange, min = 0, max = 100, step 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 1 }}>
       {label && (
-        <span className="kol-helper-8 text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1, flexShrink: 0, minWidth: 20 }}>
+        <span className="kol-helper-8 text-meta" style={{ textTransform: 'uppercase', lineHeight: 1, flexShrink: 0, minWidth: 20 }}>
           {label}
         </span>
       )}
       <div
         ref={trackRef}
         onPointerDown={handlePointerDown}
-        className="bg-fg-16"
+        className="bg-ui-field-strong"
         style={{ flex: 1, height: 2, position: 'relative', cursor: 'pointer', touchAction: 'none' }}
       >
         <div className="bg-fg-72" style={{ position: 'absolute', left: `calc(${norm * 100}% - 4px)`, top: -3, width: 8, height: 8, borderRadius: '50%' }} />
       </div>
-      <span className="kol-helper-8 text-fg-32" style={{ lineHeight: 1, flexShrink: 0, minWidth: 16, textAlign: 'right' }}>
+      <span className="kol-helper-8 text-meta" style={{ lineHeight: 1, flexShrink: 0, minWidth: 16, textAlign: 'right' }}>
         {Math.round(value ?? 0)}
       </span>
     </div>

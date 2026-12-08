@@ -1,0 +1,53 @@
+{
+ "wrongSet": [],
+ "retired": [],
+ "props": [
+  "Button.iconLeft=chevron-down: Figma false",
+  "Button.iconRight=chevron-down: Figma false",
+  "Textarea.value=: Figma Add presenter notes...",
+  "LabeledControlSection.end=<node>: Figma false"
+ ],
+ "icons": [
+  "tool-text at 15,147: Figma plus-square"
+ ],
+ "colours": [
+  "chevron-down at 135.4,18: code rgb(255, 255, 255) x1, Figma #b2b2b2 x1"
+ ],
+ "handOpacity": [],
+ "boxes": [
+  "ButtonSplit code 59,12,94.4,24 Figma 65,12,87,24",
+  "Button code 59,12,69.4,24 Figma 65,12,62,24",
+  "Icon code 135.4,18,12,12 Figma 131.5,16,16,16",
+  "Icon code 180.3,86,12,12 Figma 182,89,8,8",
+  "MediaTile code 85,128,188,105.8 Figma 85,130,188,92",
+  "ToolRailSlot code 626,848,32,32 Figma 623.5,848,32,32",
+  "Icon code 631,853,22,22 Figma 628.5,853,22,22",
+  "ToolRailSlot code 666,848,32,32 Figma 663.5,848,32,32",
+  "Icon code 671,853,22,22 Figma 668.5,853,22,22",
+  "ToolRailSlot code 706,848,32,32 Figma 703.5,848,32,32",
+  "Icon code 711,853,22,22 Figma 708.5,853,22,22",
+  "ToolRailSlot code 746,848,32,32 Figma 743.5,848,32,32",
+  "Icon code 751,853,22,22 Figma 748.5,853,22,22",
+  "ToolRailSlot code 795,848,32,32 Figma 792.5,848,32,32",
+  "Icon code 800,853,22,22 Figma 797.5,853,22,22",
+  "TabsRow code 1204,48,125.9,32 Figma 1204,44,136,32",
+  "Dropdown code 1382.6,52,49.4,24 Figma 1375.3,48,58,24",
+  "Icon code 1416,58,12,12 Figma 1416.3,54,12,12",
+  "LabeledControlSection (fxr copy) code 1200,137,240,109 Figma 1200,146,240,119",
+  "LabeledControlSection (fxr copy) code 1200,246,240,117 Figma 1200,265,240,85"
+ ],
+ "missing": [
+  "Icon 15,187,18,18",
+  "Icon 15,227,18,18",
+  "Button 1408,146,24,24",
+  "Icon 1412,150,16,16",
+  "ButtonGroup 1216,291,208,24",
+  "Icon 1242.3,295,16,16",
+  "Icon 1312,295,16,16",
+  "Icon 1381.7,295,16,16",
+  "Dropdown 1216,323,208,24",
+  "Icon 1403,329,12,12",
+  "LabeledControlSection (fxr copy) 1200,363,240,85",
+  "ColorInputRow 1216,408,216,24"
+ ]
+}

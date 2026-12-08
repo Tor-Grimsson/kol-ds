@@ -103,7 +103,7 @@ My proposal. A file stays in **kol-ds-ui [library files]** only if its code is i
 | `◇ kol-ds-ui--metric` | r1c2JTXjl4VfkYTQmTxLj1 | `◇ metrics--kol-ds-ui` | no |
 | `◇ kol-ds-ui--document` | iYvYkjaQ1JGxGGhh1HO4hk | `document--kol-ds-ui` | no |
 | `◇ kol-ds-ui--layout` | EMdyp9gS3UiMT9tYMZHF5T | `layout--kol-ds-ui` | no |
-| `◇ kol-ds-ui--media` | GqMIvP0T7WKfH8QjFCl98c | `media--kol-ds-ui` | no |
+| `◇ kol-ds-ui--media` | retired 2026-12-06: the media screens live on the library's Media page (`n48kE2bJtrFjl7wxst30xH`, node `3221:24459`); the old file is his to archive | — | no |
 | `◇ kol-ds-ui--presentation` | 265LaCcBZ2rPxdtWr2fEn2 | `presentation--kol-ds-ui` | no |
 | `◇ kol-fxr--fxr` | uaSKxmR49yOgWg9c3fTwpi | `fxr--kol` | no |
 | `◇ kol-website--foundry` | uKJdSFNoAJkYqqpiSXETFR | `◇ foundry--kol-ds-ui` | no |

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
 import { PopoverPanel, usePopover, Tooltip } from '../utilities/Popover.jsx'
-import { MenuRow } from './MenuItem.jsx'
+import { MenuList } from './MenuList.jsx'
 
 /**
  * ShapeDropdown — A tool button with a shape menu. split icon-button + variant-menu molecule (the tool-palette
@@ -77,18 +77,11 @@ const ShapeDropdown = ({ options = [], value, onChange, onAction, className = ''
         popover={popover}
         panel={false}
         focus={false}
-        className="w-max bg-surface-secondary border border-fg-08 rounded shadow-lg"
+        className="w-max bg-surface-secondary border border-ui-line rounded shadow-lg"
       >
-        {options.map((option) => (
-          <MenuRow
-            key={option.id}
-            onClick={() => handleSelect(option)}
-            iconLeft={option.icon ? <IconLoader name={option.icon} size={14} /> : undefined}
-            indicator={option.id === current?.id ? 'dot' : undefined}
-          >
-            {option.label}
-          </MenuRow>
-        ))}
+        <MenuList items={options.map((option) => ({ key: option.id, rowClass: null, onClick: () => handleSelect(option),
+          iconLeft: option.icon ? <IconLoader name={option.icon} size={14} /> : undefined,
+          indicator: option.id === current?.id ? 'dot' : undefined, label: option.label }))} />
       </PopoverPanel>
     </div>
   )

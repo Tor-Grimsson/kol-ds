@@ -2,8 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** utilities
-- **Real-world usages found:** 106 across 56 files in 6 apps
-- **Weighted inbound:** 179★ across 56 edges — 11×4★ · 45×3★
+- **Real-world usages found:** 107 across 57 files in 6 apps
+- **Weighted inbound:** 182★ across 57 edges — 11×4★ · 46×3★
 - **Used in:** kol-branding, kol-foundry, kol-fxr, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
@@ -23,8 +23,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 4 | 3 | `kol-monitor/src/modules/math/MagnetoModule.jsx` |
 | 4 | 3 | `kol-website/apps/media/src/App.jsx` |
 | 4 | 3 | `kol-website/apps/web/src/components/ui/ImageLightbox.jsx` |
-| 3 | 2 | `kol-branding/apps/studio/src/components/colors/palette-toolbar.jsx` |
-| … | | _44 more_ |
+| 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/colors/palette-toolbar.jsx` |
+| … | | _45 more_ |
 
 ## Import
 
@@ -34,7 +34,7 @@ import { Tooltip } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-branding/apps/studio/src/components/colors/palette-toolbar.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/colors/palette-toolbar.jsx`:
 
 ```jsx
 <Tooltip>

@@ -26,6 +26,8 @@ const walk = (dir) => {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name)
     if (name === 'node_modules') continue
+    /* a fixture's data/ is a corpus read as text (?raw), never run: record's documents/new/*.js are his scraps */
+    if (/[\\/]fixture[\\/]data$/.test(p)) continue
     if (statSync(p).isDirectory()) walk(p)
     else if (/\.(jsx|js)$/.test(name)) files.push(p)
   }

@@ -25,7 +25,7 @@ import useGrabEdge from './useGrabEdge.js'
  *  - CLICK TOGGLES expand↔collapse: pointerup with < 3px of travel is a
  *    click, never a resize — drags only start past the slop, so toggle
  *    presses can't jitter the rail. Expanding by a press lands on the
- *    stylesheet's rung for the viewport, not a remembered drag width
+ *    stylesheet's step for the viewport, not a remembered drag width
  *    (2026-10-24).
  *  - DRAG resizes; live width goes to --kol-sidenav-w on :root so the grid,
  *    shell-header brand block and aside follow one number. Dragging under
@@ -121,11 +121,11 @@ const readBack = (n) => {
  *
  *           It used to be unconditional, and the width was replayed on boot as
  *           an INLINE custom property on `:root` — which outranks every
- *           stylesheet rule, so one drag on a laptop killed both shipped rungs
+ *           stylesheet rule, so one drag on a laptop killed both shipped steps
  *           (`--kol-sidenav-w: 264px` and the 320px `min-width:1536px` rule)
  *           permanently, on every machine, with no UI saying so and no selector
  *           a consumer could beat. Measured at 1600×900: a stored 210 rendered
- *           210 and the 1536 rung did nothing. A one-off gesture had become a
+ *           210 and the 1536 step did nothing. A one-off gesture had become a
  *           permanent global.
  *
  *           Off, a drag still works and lasts the session; the rail follows the
@@ -192,7 +192,7 @@ export default function useDragResize(ref, options = {}) {
   const toggleCollapsed = () => {
     const { collapsed: c } = readBack(names)
     stampCollapsed(names, !c)
-    /* EXPANDING BY A PRESS LANDS ON THE RUNG (user 2026-10-24: "clicking the rail when collapsed should go to
+    /* EXPANDING BY A PRESS LANDS ON THE STEP (user 2026-10-24: "clicking the rail when collapsed should go to
      * that default"): the stylesheet's width for this viewport (264 · 320 from 1536), never a remembered drag
      * width — the override is cleared, and persisted as cleared */
     if (c) writeWidth(names, null)

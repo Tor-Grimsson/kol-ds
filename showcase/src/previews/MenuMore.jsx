@@ -14,7 +14,7 @@ export default function MenuMorePreview({ tone, align = 'start', variant = 'defa
   const [unit, setUnit] = useState('day')
   return (
     <div className={`flex min-h-[220px] w-full items-start justify-center ${toneWrap(tone)}`}>
-      <MenuMore key={align} label="Graph settings" align={align} defaultOpen stayOpen items={[
+      <MenuMore key={align} label="Graph settings" align={align} items={[
         { heading: 'Graph interval' },
         ...[['hour', 'Hours'], ['day', 'Days'], ['week', 'Weeks']].map(([key, label]) => ({ key, label, current: key === unit, indicator: key === unit ? 'dot' : undefined, onClick: () => setUnit(key) })),
         { divider: true },

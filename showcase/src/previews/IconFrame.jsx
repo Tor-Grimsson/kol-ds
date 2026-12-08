@@ -7,7 +7,7 @@ export const variants = ['primary', 'secondary', 'accent', 'outline', 'ghost', '
 export const tones = ['default', 'primary', 'secondary', 'inverted', 'outline', 'ghost', 'grey', 'sunken']
 export const sizes = ['sm', 'md', 'lg', 'xs']
 
-/* `color` on the `3xs` mark rung (16, radius 2, glyph 12): kol-fxr's colour tile per file kind */
+/* `color` on the `3xs` mark step (16, radius 2, glyph 12): kol-fxr's colour tile per file kind */
 const KINDS = [['blue', 'pen-nib', 'Design'], ['purple', 'keyframe', 'Motion'], ['teal', 'swap', 'Morph'], ['green', 'rack-h', 'Patch'],
   ['neutral', 'file-text', 'Document'], ['red', 'type', 'Type project'], ['orange', 'drafting-compass', 'Tuned form'], ['yellow', 'presentation', 'Deck']]
 

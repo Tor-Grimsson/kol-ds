@@ -108,7 +108,7 @@ Deliberate boundary calls, so they aren't relitigated:
 2. **A real input beside real buttons is a molecule** — `Stepper`, `QuantityInput`, `SearchInput`: an Input visibly composed with adjuncts.
 3. **One element with elaborate behavior is still an atom** — `RotaryDial`: a single control, however much it does. *(CurveOverlay left for utilities 2026-09-30 — it paints only over a target.)* *(Reworded 2026-08-09 night — the original examples all left atoms the same day: `TiltCard` and `AsciiCursor` to utilities on the paints-and-stands law — fixed-position whole-viewport chrome fails "stands alone", the ExitPreview precedent — and `InteractiveImage` retired to `_tmp/` on zero consumers. The call itself stands: elaborateness never promotes.)*
 4. **`IconLoader`/`Graphic` never affect tier** — loader infrastructure, invisible to the judgment.
-5. **Imports still go downward only** — atoms never import molecules/organisms; molecules never import organisms; sideways is legal at every rung. This is the part that stays lint-enforced (`scripts/validate-taxonomy.mjs`); placement itself is authored, and the authored map lives in [[02-placement|component placement]].
+5. **Imports still go downward only** — atoms never import molecules/organisms; molecules never import organisms; sideways is legal at every step. This is the part that stays lint-enforced (`scripts/validate-taxonomy.mjs`); placement itself is authored, and the authored map lives in [[02-placement|component placement]].
 
 ### An atom PAINTS, and it stands alone (2026-08-09 ruling)
 

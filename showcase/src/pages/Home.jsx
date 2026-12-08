@@ -378,7 +378,7 @@ export default function Home() {
 
       {/* ── Hero — the arrival: one screen, nothing else above the fold ──
         * SectionHero's text-only route (no media → composed text on the
-        * surface, no glass). `80` is the tallest rung that fits under the
+        * surface, no glass). `80` is the tallest step that fits under the
         * header without arithmetic; `full` is 100dvh and would push the wall
         * a header-height below the fold. Copy verbatim from the old block. */}
       <SectionHero
@@ -386,7 +386,7 @@ export default function Home() {
          * live wall now starts on the first screen */
         /* A MINIMUM ON A PHONE (2026-10-02, the phone pass): `60` is a fixed 50svh there, and five
          * buttons plus the install line stand taller than that — the hero clipped them and the wall
-         * sat on the Source button. The same rung from md, where the content fits. */
+         * sat on the Source button. The same step from md, where the content fits. */
         height="min-h-[50svh] md:h-[60vh]"
         background="primary"
         panelMaxWidth="max-w-none"

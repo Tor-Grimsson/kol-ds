@@ -4,7 +4,7 @@ export const stage = 'hug'
 
 /**
  * CloseButton — the one X that dismisses a thing. `variant="nav"` (bare glyph,
- * no box) at the row's rung. Every close in the system renders this, so there is
+ * no box) at the row's step. Every close in the system renders this, so there is
  * one to change rather than five to keep in step.
  *
  * `hover={false}` keeps the box and drops the wash; `frame={false}` is the glyph alone.

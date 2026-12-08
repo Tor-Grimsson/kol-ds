@@ -3,12 +3,11 @@ import { createPortal } from 'react-dom'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { MenuCtx, useAsk, glyph } from '../molecules/AppItem.jsx'
 import ContextMenu, { useContextMenu } from '../molecules/ContextMenu.jsx'
-import { MenuRow } from '../molecules/MenuItem.jsx'
+import { MenuList } from '../molecules/MenuList.jsx'
 import ActionButton from '../molecules/ActionButton.jsx'
 import Tag from '../atoms/Tag.jsx'
 import Input from '../atoms/Input.jsx'
 import Textarea from '../atoms/Textarea.jsx'
-import IconFrame from '../atoms/IconFrame.jsx'
 import Button from '../atoms/Button.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import { pickImage } from '../utilities/imageToDataUrl.js'
@@ -37,7 +36,7 @@ import { MediaInspector } from './MediaLibraryPages.jsx'
  * DATE · SIZE · COVER (user 2026-10-24: *"why is date and size not included in file info? same with upload image?"* ·
  * *"why is edit 32px icon when others are 26px??"*): Details opens with the card's own Date and Size; in edit mode a
  * Cover row offers Upload image — the DS picker, a webp data URL, handed to the file's `onCover(src)` (HubHome's
- * `onCover(file, src)`); and the pencil is the rows' `sm` frame (26), as the × beside it.
+ * `onCover(file, src)`); and the pencil is the rows' `sm` frame (24), as the × beside it.
  *
  * FILES (FileRailImages, kol-monitor 2026-10-24 — user: *"it should show images associated with file … literally the
  * files that you could click and view with quicklook (like media) and you can remove them and upload new … You would
@@ -98,7 +97,7 @@ function FileImages({ images, cover, back, editing, onImages, onCover, onBack })
           return (
             <figure key={img.id} className="flex min-w-0 flex-col gap-1.5">
               <div className="relative">
-                <button type="button" className="block aspect-square w-full overflow-hidden rounded-[var(--kol-radius-4)] bg-fg-04" onClick={() => setLook(i)} aria-label={`Open ${label}`}>
+                <button type="button" className="block aspect-square w-full overflow-hidden rounded-[var(--kol-radius-4)] bg-ui-field" onClick={() => setLook(i)} aria-label={`Open ${label}`}>
                   <img src={img.src} alt="" className="size-full object-cover" style={{ objectPosition: 'var(--kol-media-focus, center)' }} />
                 </button>
                 {/* the × in the card's own media-corner chrome (the download's plate), so it reads on a dark picture —
@@ -228,7 +227,7 @@ function fileRailFoot(item, ask, onClose, edit) {
   const { name, verbs, download } = item
   if (!(edit || download || verbs?.duplicate || verbs?.remove)) return undefined
   const verb = (icon, label, onClick) => (
-    <Tooltip label={label}><IconFrame name={icon} variant="nav" size="sm" onClick={onClick} aria-label={label} /></Tooltip>
+    <Tooltip label={label}><Button variant="nav" size="sm" iconOnly={icon} onClick={onClick} aria-label={label} /></Tooltip>
   )
   return (
     <SettingsFooter>
@@ -256,9 +255,12 @@ export default function AppItemMenuProvider({ children }) {
       <ContextMenu menu={menu}>
         {(item) => item && (
           <>
-            {item.verbs?.rename && <MenuRow iconLeft={glyph('edit')} onClick={() => ask.rename(item.name, item.verbs)}>Rename</MenuRow>}
-            {item.verbs?.duplicate && <MenuRow iconLeft={glyph('copy')} onClick={item.verbs.duplicate}>Duplicate</MenuRow>}
-            {item.verbs?.remove && <MenuRow iconLeft={glyph('trash')} onClick={() => ask.remove(item.name, item.verbs)}>Delete</MenuRow>}
+            {/* the rows are MenuList's (plan-2026-12-06-media-kolbox 8.2), each MenuRow's own */}
+            <MenuList items={[
+              ...(item.verbs?.rename ? [{ key: 'rename', rowClass: null, iconLeft: glyph('edit'), label: 'Rename', onClick: () => ask.rename(item.name, item.verbs) }] : []),
+              ...(item.verbs?.duplicate ? [{ key: 'duplicate', rowClass: null, iconLeft: glyph('copy'), label: 'Duplicate', onClick: item.verbs.duplicate }] : []),
+              ...(item.verbs?.remove ? [{ key: 'remove', rowClass: null, iconLeft: glyph('trash'), label: 'Delete', onClick: () => ask.remove(item.name, item.verbs) }] : []),
+            ]} />
             {item.menuItems}
           </>
         )}

@@ -21,7 +21,7 @@ related:
 
 # Doc + card sets — one role system, two entry points
 
-Phases 1–4 **executed same day** (theme 0.11.9 + workshop 0.1.8 + showcase swap; the rung mapping was delegated to the agent, reviewed via `/docs/type-roles`). Phase 5 (consumer opt-in) stays open. User rulings from the 2026-07-28 session are marked ⚖; open items marked ❓.
+Phases 1–4 **executed same day** (theme 0.11.9 + workshop 0.1.8 + showcase swap; the step mapping was delegated to the agent, reviewed via `/docs/type-roles`). Phase 5 (consumer opt-in) stays open. User rulings from the 2026-07-28 session are marked ⚖; open items marked ❓.
 
 ## Why
 
@@ -87,7 +87,7 @@ Card-optimized ramp: tighter line-heights, truncation baked in. Consumed by Arti
 
 ## Phases
 
-1. **`kol-doc-*` roles in theme** — the 11 rules, double-selectored; rung mapping per role is a ❓ **design pass with the user** (which kol-sans/kol-mono rung each role gets).
+1. **`kol-doc-*` roles in theme** — the 11 rules, double-selectored; step mapping per role is a ❓ **design pass with the user** (which kol-sans/kol-mono step each role gets).
 2. **`kol-card-*` roles in theme** — same pass for the card ramp.
 3. **`Doc*` family in kol-workshop** — build composers, absorb ApiTable/PreviewCard.
 4. **Showcase dogfood swap** — showcase pages onto `Doc*` + roles; visual parity check with the user.
@@ -102,7 +102,7 @@ Card-optimized ramp: tighter line-heights, truncation baked in. Consumed by Arti
 
 ## Open questions
 
-- ❓ Per-role rung mapping (joint design pass).
+- ❓ Per-role step mapping (joint design pass).
 - ❓ `.kol-doc-lede` prose twin — structural (`> p:first-child`) or authored-only.
 - ❓ Excerpt clamp: fixed lines per variant or a `--kol-card-excerpt-lines` knob.
 - ❓ Whether `DocHeader` also ships a footer slot or `.kol-doc-footer` stays free-floating.

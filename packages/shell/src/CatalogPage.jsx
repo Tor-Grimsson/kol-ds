@@ -75,7 +75,7 @@ import CatalogGrid from './CatalogGrid.jsx'
  *                                 its slots (`date` · `size` · `meta` · `selected`) come from `toCard` like everything else
  * @param {number}  listColumns  the list grid's column ceiling (default 3 for a file, app or slide row, else 4); tracks never go under 240
  * @param {'grid'|'stack'} listLayout   the list's container (default `grid`, rows four across — monitor's ruling); `stack` = one row per line
- * @param {'list'|'grid'} phoneLayout  below `md` (768, the shell's `drawerBelow` rung): `list` (default) draws the list with the
+ * @param {'list'|'grid'} phoneLayout  below `md` (768, the shell's `drawerBelow` step): `list` (default) draws the list with the
  *                                 preset's row and no LIST / GRID strip — a phone gets rows, the grid card breaks its
  *                                 layout (studio-hub review 2, § 7.2 — *"I do like just using row contentcard for mobile …
  *                                 if we opt for just using row card on mobile, then we don't need to show it at all"*);

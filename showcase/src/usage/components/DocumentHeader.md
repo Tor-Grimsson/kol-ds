@@ -12,7 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-branding/apps/document/src/App.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/document/App.jsx` |
 
 ## Import
 
@@ -22,7 +22,7 @@ import { DocumentHeader } from '@kolkrabbi/kol-framework'
 
 ## Real usage
 
-From `kol-branding/apps/document/src/App.jsx`:
+From `kol-branding/apps/brand/src/document/App.jsx`:
 
 ```jsx
 <DocumentHeader title={CLIENT} tabs={plain} value={plain.find((t) => t.id === pathname)?.id ?? ''} onChange={navigate} menus={menus} />

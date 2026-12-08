@@ -37,7 +37,7 @@ export default function FramedMediaBand({
     <section className={`w-full overflow-hidden py-16 ${className}`.trim()}>
       <div className={`${maxWidth} mx-auto`}>
         <div style={{ aspectRatio }}>
-          <div className="w-full h-full bg-surface-secondary rounded border border-fg-08">
+          <div className="w-full h-full bg-surface-secondary rounded border border-ui-line">
             {media ?? (
               <Image
                 src={src}
@@ -49,7 +49,7 @@ export default function FramedMediaBand({
             )}
           </div>
         </div>
-        {caption && <p className="kol-mono-12 text-fg-48 mt-3">{caption}</p>}
+        {caption && <p className="kol-mono-12 text-meta mt-3">{caption}</p>}
       </div>
     </section>
   )

@@ -7,8 +7,8 @@
  *
  * The ladders split on ONE question: is there a label beside the glyph?
  *
- *   SOLO      an icon alone in a pinned square (22/26/32/40) — takes the room
- *   ADJACENT  an icon inside a rung's line box, beside a label
+ *   SOLO      an icon alone in a pinned square (22/24/32/40) — takes the room
+ *   ADJACENT  an icon inside a step's line box, beside a label
  *
  * Stated in the DS before this file existed — ThemeToggle.jsx:40 ("solo
  * 16/20/24, the pinned-square pairing") and IconFrame.jsx ("the solo-glyph
@@ -23,25 +23,25 @@
  * carrying a label) and nothing connected the two.
  */
 
-/** Icon alone in a pinned square. Pairs with squares 22 · 26 · 32 · 40. */
+/** Icon alone in a pinned square. Pairs with squares 22 · 24 · 32 · 40. */
 export const SOLO = { xs: 12, sm: 16, md: 20, lg: 24 }
 
-/** Icon beside a label, inside the rung's line box. */
+/** Icon beside a label, inside the step's line box. */
 export const ADJACENT = { xs: 10, sm: 14, md: 16, lg: 18 }
 
 /**
  * Indicator glyph — a caret/chevron that DECORATES a control rather than
  * naming it (a dropdown caret, a sort arrow). Pairs 1:1 with the control's
- * mono text rung, one step under ADJACENT: an indicator never outweighs the
+ * mono text step, one step under ADJACENT: an indicator never outweighs the
  * label it points at. Promoted 2026-08-09 — Table's sort chevron and
  * Dropdown's caret each hand-typed their number (Dropdown took the ADJACENT
- * rung, the oversize the user called): two transcriptions, the folklore
+ * step, the oversize the user called): two transcriptions, the folklore
  * threshold. */
 export const INDICATOR = { xs: 8, sm: 12, md: 14, lg: 16 }
 
 /**
  * Resolve a glyph size. `solo` picks the ladder; `size` indexes it.
- * Falls back to the md rung so an unknown size never yields undefined.
+ * Falls back to the md step so an unknown size never yields undefined.
  */
 export function glyphSize(size, solo = false) {
   const ladder = solo ? SOLO : ADJACENT
@@ -51,4 +51,19 @@ export function glyphSize(size, solo = false) {
 /** Resolve an indicator size. Separate helper — `solo` never applies. */
 export function indicatorSize(size) {
   return INDICATOR[size] ?? INDICATOR.md
+}
+
+/**
+ * Inset glyph — an icon alone in a cell that wants air round it: about 56% of
+ * the pinned square (22/24/32/40), to the nearest even number (a 24 cell takes
+ * 14, a 20 cell 12). Opt-in, never a default: SOLO stays the default for a
+ * pinned square. Read today by RailSwitcher (md, its 32 tile) and the media
+ * explorer's header frames and tool groups (sm; the groups as literals in
+ * kol-theme, CSS cannot read this). Half the cell was tried first and read too
+ * small (2026-12-08). */
+export const INSET = { xs: 12, sm: 14, md: 18, lg: 22 }
+
+/** Resolve an inset glyph size. Falls back to the md step like the others. */
+export function insetGlyph(size) {
+  return INSET[size] ?? INSET.md
 }

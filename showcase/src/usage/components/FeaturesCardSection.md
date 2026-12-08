@@ -12,11 +12,11 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-foundry/tools/kol-specimen/reference/kol-web-2025/specimens/dylgjur/DylgjurHub.jsx` |
-| 3 | 1 | `kol-foundry/tools/kol-specimen/reference/kol-web-2025/specimens/gullhamrar/GullhamrarHub.jsx` |
-| 3 | 1 | `kol-foundry/tools/kol-specimen/reference/kol-web-2025/specimens/malromur/routes/MalromurHub.jsx` |
-| 3 | 1 | `kol-foundry/tools/kol-specimen/reference/kol-web-2025/specimens/rot/RotHub.jsx` |
-| 3 | 1 | `kol-foundry/tools/kol-specimen/reference/kol-web-2025/specimens/trollatunga/TrollatungaHub.jsx` |
+| 3 | 1 | `kol-foundry/tg-media/repos/kol-web-2025/specimens/dylgjur/DylgjurHub.jsx` |
+| 3 | 1 | `kol-foundry/tg-media/repos/kol-web-2025/specimens/gullhamrar/GullhamrarHub.jsx` |
+| 3 | 1 | `kol-foundry/tg-media/repos/kol-web-2025/specimens/malromur/routes/MalromurHub.jsx` |
+| 3 | 1 | `kol-foundry/tg-media/repos/kol-web-2025/specimens/rot/RotHub.jsx` |
+| 3 | 1 | `kol-foundry/tg-media/repos/kol-web-2025/specimens/trollatunga/TrollatungaHub.jsx` |
 
 ## Import
 
@@ -26,7 +26,7 @@ import { FeaturesCardSection } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-foundry/tools/kol-specimen/reference/kol-web-2025/specimens/dylgjur/DylgjurHub.jsx`:
+From `kol-foundry/tg-media/repos/kol-web-2025/specimens/dylgjur/DylgjurHub.jsx`:
 
 ```jsx
 <FeaturesCardSection
@@ -42,7 +42,7 @@ From `kol-foundry/tools/kol-specimen/reference/kol-web-2025/specimens/dylgjur/Dy
         />
 ```
 
-From `kol-foundry/tools/kol-specimen/reference/kol-web-2025/specimens/gullhamrar/GullhamrarHub.jsx`:
+From `kol-foundry/tg-media/repos/kol-web-2025/specimens/gullhamrar/GullhamrarHub.jsx`:
 
 ```jsx
 <FeaturesCardSection
@@ -58,7 +58,7 @@ From `kol-foundry/tools/kol-specimen/reference/kol-web-2025/specimens/gullhamrar
         />
 ```
 
-From `kol-foundry/tools/kol-specimen/reference/kol-web-2025/specimens/malromur/routes/MalromurHub.jsx`:
+From `kol-foundry/tg-media/repos/kol-web-2025/specimens/malromur/routes/MalromurHub.jsx`:
 
 ```jsx
 <FeaturesCardSection
@@ -74,7 +74,7 @@ From `kol-foundry/tools/kol-specimen/reference/kol-web-2025/specimens/malromur/r
         />
 ```
 
-From `kol-foundry/tools/kol-specimen/reference/kol-web-2025/specimens/trollatunga/TrollatungaHub.jsx`:
+From `kol-foundry/tg-media/repos/kol-web-2025/specimens/trollatunga/TrollatungaHub.jsx`:
 
 ```jsx
 <FeaturesCardSection

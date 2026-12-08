@@ -22,7 +22,7 @@ export default function InputPreview({ variant = 'filled', tone = 'default', siz
   return (
     <>
       <Input variant={variant} tone={tone} size={size} placeholder={variant} value={v} onChange={onChange} />
-      {/* xs + onCommit (ControlsXsRung, 2026-09-01): the panel rung, committing on blur / Enter — the value beside it is what was committed */}
+      {/* xs + onCommit (ControlsXsStep, 2026-09-01): the panel step, committing on blur / Enter — the value beside it is what was committed */}
       <div className="flex items-center gap-2">
         <Input variant="outline" size="xs" value={name} onCommit={setName} placeholder="module name" chars={12} />
         <span className="kol-helper-8 text-meta" data-committed={name}>{name}</span>

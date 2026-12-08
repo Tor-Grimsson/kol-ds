@@ -61,7 +61,7 @@ const DocsSidebar = ({ inventory = [], docHref, basePath, onNavigate, collapsed,
 
   return (
     <div className="shell-rail-stack-inner">
-      {/* L1 from RailSection — the same rung and the same box as every other
+      {/* L1 from RailSection — the same step and the same box as every other
         * rail header. No count: the eyebrow names the material, the groups
         * inside carry the tally (user ruling 2026-08-01). */}
       <RailSection

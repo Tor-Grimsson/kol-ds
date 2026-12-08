@@ -22,7 +22,7 @@ import PageShell from './PageShell.jsx'
  *   the preview                 the right column (a desk: 50 %; a phone: a 160 band above) — click to expand
  *   the actions                 `[{ label, onClick }]`, drawn as DS Buttons under a hairline
  *
- * The prose is `kol-mono-12` (line-height-bearing), the section labels `kol-helper-14` — kol-monitor's rungs, kept.
+ * The prose is `kol-mono-12` (line-height-bearing), the section labels `kol-helper-14` — kol-monitor's steps, kept.
  *
  * @param {{ label?: string, onClick?: Function }} [back]  the eyebrow link; `onClick` defaults to `history.back()`
  * @param {ReactNode} title · subtitle   the masthead
@@ -45,7 +45,7 @@ export default function StudioDetail({ back, title, subtitle, description, secti
   if (notFound) {
     return (
       <PageShell className={className}>
-        {/* the subtitle keeps the masthead on every other page's rung; the requested id is the one fact the reader is missing */}
+        {/* the subtitle keeps the masthead on every other page's step; the requested id is the one fact the reader is missing */}
         <SectionText level="app" headline={notFound.title} body={notFound.subtitle} />
       </PageShell>
     )

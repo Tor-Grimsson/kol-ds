@@ -21,7 +21,7 @@ import { indicatorSize } from '../hooks/glyphLadders.js'
  * `Dropdown` molecule instead — MenuItem is for action menus / popovers
  * that hold arbitrary children.
  */
-/* the ladder's tokens, so the touch rung (D5, 2026-09-29) grows the trigger with its row */
+/* the ladder's tokens, so the touch step (D5, 2026-09-29) grows the trigger with its row */
 const TRIGGER_H = { xs: 'var(--kol-ctl-xs)', sm: 'var(--kol-ctl-sm)', md: 'var(--kol-ctl-md)', lg: 'var(--kol-ctl-lg)' }
 /* and its type: xs wears its rows' face, as `Button size="xs"` beside it does (MenuItemXsTriggerType,
  * kol-monitor 2026-10-15 — 12px helper type in a 22px box) */
@@ -43,7 +43,7 @@ export function MenuItem({
   caret = true,
   /* THE TRIGGER IS ON THE LADDER (apps review 2026-09-29). It was a fixed `h-8` — 32px whatever sat
    * beside it, so media's phone `···` stood 32 next to a 26 `sm` search field. `size` pins it to the
-   * control heights (01-foundations/09-sizes: 22 · 26 · 32 · 40); `md` is the 32 it always was. */
+   * control heights (01-foundations/09-sizes: 22 · 24 · 32 · 40); `md` is the 32 it always was. */
   size = 'md',
   /* the panel's gap below the trigger. A trigger inside a taller bar passes a negative value so
    * the panel's top lands on the bar's own line (MenuItemOffset, kol-fxr 2026-10-13) */
@@ -83,7 +83,7 @@ export function MenuItem({
 /**
  * MenuRow — One action row inside a menu panel. action row inside a menu panel (`Menu`, `MenuItem`). Was `MenuDropdownItem` (alias kept, 2026-10-31).
  *
- * `height` (default none — the `h-8` rung) — an inline row height, for a panel
+ * `height` (default none — the `h-8` step) — an inline row height, for a panel
  * in a chrome whose own rows are shorter (DropdownGhostWidthAndListHeight,
  * kol-mirror 2026-08-28: its controls sit in 24px rows and the DS row was a
  * third taller). Inline because `h-8` is a utility and a rule cannot out-rank it.
@@ -109,13 +109,16 @@ export function MenuItem({
  *   - tone      — `'danger'` (float-everything W4 row 50, 2026-11-04): the destructive row — the error ink, the same
  *                 lift as every row (`.kol-menu-row--danger`). Delete layer, Remove, Sign out.
  */
-/* the row follows the trigger's rung (DropdownXsList, kol-monitor 2026-09-01):
+/* the row follows the trigger's step (DropdownXsList, kol-monitor 2026-09-01):
  * at xs the list kept sm rows — kol-helper-12 in a 32px pitch — inside a panel
  * fused to an 8px-type trigger, so the options truncated. One map, both ends. */
 /* xs wears the TRIGGER's face (kol-mono-8), not the helper: the trigger's ghost
  * stack reserves the widest label in its own face, and a row set in a different
  * one measured 3px wider and clipped the selected row beside its check. */
-const ROW_BY_SIZE = { xs: 'kol-mono-8 px-2 h-5', sm: 'kol-helper-12 px-2 h-8', md: 'kol-helper-12 px-2 h-8', lg: 'kol-helper-12 px-2 h-8' }
+/* the sm to lg row's height and side padding read `--kol-menu-item-h` and `-px`, unset what they were (h-8, px-2), so a
+ * theme can give a composed row (ContextMenu's MenuRow) its menu's rows (kolbox: plan-2026-12-06-media-kolbox 2.2) */
+const ROW_SM = 'kol-helper-12 px-[var(--kol-menu-item-px,calc(var(--spacing)*2))] h-[var(--kol-menu-item-h,calc(var(--spacing)*8))]'
+const ROW_BY_SIZE = { xs: 'kol-mono-8 px-2 h-5', sm: ROW_SM, md: ROW_SM, lg: ROW_SM }
 /* `rowClass` — the row's type, side padding and height, whole, in place of the size's own
  * (Dropdown passes it, 2026-10-02: its rows wear the trigger's face and sit on the trigger's
  * text edge; a menu's rows keep `ROW_BY_SIZE`). */
@@ -168,12 +171,15 @@ export function MenuRow({ href, onClick, onPointerEnter, onPointerLeave, onPoint
         * zero layout shift (MenuItemDescenderClip, 2026-08-12). */}
       <span className="flex-1 truncate leading-normal">{children}</span>
       {lead && <span className="kol-menu-check">{check ? <IconLoader name="check" size={size === 'xs' ? indicatorSize('xs') : 14} /> : null}</span>}
+      {/* a single pick's mark is drawn twice, as MenuKbd's ⌘: the dot after the label and a check before it; the theme shows
+        * one (the default the dot, kolbox the check, as Figma's lists) */}
+      {indicator === 'dot' && <span aria-hidden="true" className="kol-menu-pick-check"><IconLoader name="check" size={14} /></span>}
       {(indicator || caps || (shortcut && typeof shortcut !== 'string')) && (
         <span className="shrink-0 inline-flex items-center gap-2 text-oq-88">
           {/* the dot is kol-icons `ascii-dot` drawn at twice the slot and pulled back into it: at the slot's own size its
             * 2.25/24 circle is a 2.6px speck; at 24 it is the rail's • (≈4.5px) and still takes the check's 14px column */}
           {indicator === 'dot'
-            ? <IconLoader name="ascii-dot" size={size === 'xs' ? 16 : 24} style={{ margin: size === 'xs' ? -4 : -5 }} />
+            ? <span className="kol-menu-dot"><IconLoader name="ascii-dot" size={size === 'xs' ? 16 : 24} style={{ margin: size === 'xs' ? -4 : -5 }} /></span>
             : indicator && <IconLoader name={INDICATOR[indicator] ?? indicator} size={size === 'xs' ? indicatorSize('xs') : 14} />}
           {kbd != null && <MenuKbd keys={kbd} />}
           {typeof shortcut === 'string' ? <MenuKbd keys={shortcut} plain /> : shortcut}
@@ -275,7 +281,7 @@ function MenuAccordionNest({ prefix, iconLeft, label, disabled, children }) {
         />
       </button>
       {open && (
-        <div className="ml-3 border-l border-oq-08">
+        <div className="ml-3 border-l border-ui-line">
           {children}
         </div>
       )}
@@ -331,7 +337,7 @@ function MenuFlyoutNest({ prefix, iconLeft, label, disabled, scroll, rowClass, p
         <div
           ref={panel}
           role="menu"
-          className={`absolute ${fit.flip ? 'right-full' : 'left-full'} flex flex-col gap-[var(--kol-spacing-0-5)] w-max min-w-[180px] max-w-[320px] z-10 ${panelClassName ?? 'py-1 bg-surface-secondary rounded border border-oq-08 shadow-lg'} ${scroll ? 'max-h-[60vh] overflow-y-auto' : ''}`}
+          className={`absolute ${fit.flip ? 'right-full' : 'left-full'} flex flex-col gap-[var(--kol-spacing-0-5)] w-max min-w-[180px] max-w-[320px] z-10 ${panelClassName ?? 'py-1 bg-surface-secondary rounded border border-ui-line shadow-lg'} ${scroll ? 'max-h-[60vh] overflow-y-auto' : ''}`}
           style={{ top: -5 + fit.dy, ...(fit.flip && panelStyle?.marginLeft != null ? { ...panelStyle, marginLeft: undefined, marginRight: panelStyle.marginLeft } : panelStyle) }}
         >
           {children}

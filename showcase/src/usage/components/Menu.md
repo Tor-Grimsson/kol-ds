@@ -12,7 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 3 | `kol-foundry/tools/kol-typelab/src/pages/Home.jsx` |
+| 4 | 3 | `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx` |
 | 4 | 3 | `kol-fxr/src/editor/shell/Properties.jsx` |
 | 4 | 3 | `kol-fxr/src/editor/ui/HomeRail.jsx` |
 | 3 | 2 | `kol-fxr/src/deck/DeckScreen.jsx` |
@@ -20,8 +20,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 2 | `kol-fxr/src/editor/ui/PopoverEffect.jsx` |
 | 3 | 1 | `kol-atlas/apps/manual/src/App.jsx` |
 | 3 | 1 | `kol-atlas/apps/website/src/site/dashboard/shell/TopRail.jsx` |
-| 3 | 1 | `kol-branding/apps/manual/src/App.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/layout/mobile-nav.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/manual/App.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/layout/mobile-nav.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/IconBrowser.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/KolboxView.jsx` |
 | … | | _28 more_ |
@@ -34,7 +34,7 @@ import { Menu } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-foundry/tools/kol-typelab/src/pages/Home.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx`:
 
 ```jsx
 <Menu align="end" minWidth={220} items={createItems} trigger={({ props }) => (

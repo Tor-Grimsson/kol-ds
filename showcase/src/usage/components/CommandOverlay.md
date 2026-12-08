@@ -14,7 +14,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 |---|---|---|
 | 3 | 2 | `kol-website/apps/metric/src/dashboard/Dashboard.jsx` |
 | 3 | 1 | `kol-branding/apps/site/src/App.jsx` |
-| 3 | 1 | `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx` |
+| 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/search/ModalSearchHost.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/shell/windows/WindowShortcuts.jsx` |
 | 3 | 1 | `kol-fxr/src/monitor/rack/ModalSearchModules.jsx` |
@@ -71,7 +71,7 @@ From `kol-website/apps/metric/src/dashboard/Dashboard.jsx`:
       onSelect={(r) => onPick(r.item.section ? { section: r.item.section } : { key: r.item.key, op: 'eq', value: r.item.value })} />
 ```
 
-From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
 <CommandOverlay open={overlay === 'search'} onClose={() => setOverlay(null)} query={query} onQueryChange={setQuery}

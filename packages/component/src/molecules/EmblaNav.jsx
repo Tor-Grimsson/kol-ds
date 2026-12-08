@@ -4,7 +4,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
  * EmblaNav — THE prev/next pair for an embla carousel.
  *
  * WHY IT EXISTS. Three components hand-wrote the same
- * `.kol-embla-btn border border-fg-16 hover:border-fg-32 text-auto` string with
+ * `.kol-embla-btn border border-ui-line hover:border-ui-line-strong text-auto` string with
  * their own aria labels, and two of them used the literal text glyphs `‹` and
  * `›` as the arrows — in a design system that ships a chevron icon set. The
  * FeaturedCarousel reconciliation (2026-08-15) found the consumer's fork had
@@ -34,7 +34,7 @@ export default function EmblaNav({
   nextLabel = 'Next',
   className = '',
 }) {
-  const btn = 'kol-embla-btn border border-fg-16 hover:border-fg-32 text-auto'
+  const btn = 'kol-embla-btn border border-ui-line hover:border-ui-line-strong text-auto'
 
   return (
     <div

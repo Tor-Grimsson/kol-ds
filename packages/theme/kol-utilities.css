@@ -110,3 +110,26 @@
 :root:not([data-kol-placeholders]) .kol-placeholder {
   display: none;
 }
+
+
+/* UI ROLE utilities (plan-2026-12-08-default-on-roles 4.1). A component's ground or line names a ROLE, and each skin
+ * supplies the value (kol-color.css); a ladder step typed as a ground (`bg-fg-08`, `bg-oq-04`) is what made Default
+ * and Kolbox drift. Grounds: bg-ui-field, -field-hover, -field-strong, -field-deep. Lines: border-ui-line, -line-strong. */
+.bg-ui-field { background-color: var(--kol-ui-field); }
+.hover\:bg-ui-field:hover { background-color: var(--kol-ui-field); }
+.active\:bg-ui-field:active { background-color: var(--kol-ui-field); }
+.bg-ui-field-hover { background-color: var(--kol-ui-field-hover); }
+.hover\:bg-ui-field-hover:hover { background-color: var(--kol-ui-field-hover); }
+.active\:bg-ui-field-hover:active { background-color: var(--kol-ui-field-hover); }
+.bg-ui-field-strong { background-color: var(--kol-ui-field-strong); }
+.hover\:bg-ui-field-strong:hover { background-color: var(--kol-ui-field-strong); }
+.active\:bg-ui-field-strong:active { background-color: var(--kol-ui-field-strong); }
+.bg-ui-field-deep { background-color: var(--kol-ui-field-deep); }
+.hover\:bg-ui-field-deep:hover { background-color: var(--kol-ui-field-deep); }
+.active\:bg-ui-field-deep:active { background-color: var(--kol-ui-field-deep); }
+.border-ui-line { border-color: var(--kol-ui-line); }
+.hover\:border-ui-line:hover { border-color: var(--kol-ui-line); }
+.active\:border-ui-line:active { border-color: var(--kol-ui-line); }
+.border-ui-line-strong { border-color: var(--kol-ui-line-strong); }
+.hover\:border-ui-line-strong:hover { border-color: var(--kol-ui-line-strong); }
+.active\:border-ui-line-strong:active { border-color: var(--kol-ui-line-strong); }

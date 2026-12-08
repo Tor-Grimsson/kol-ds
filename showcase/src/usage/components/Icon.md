@@ -2,8 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-icons`
 - **Category:** flat
-- **Real-world usages found:** 269 across 127 files in 9 apps
-- **Weighted inbound:** 417★ across 127 edges — 3×5★ · 30×4★ · 94×3★
+- **Real-world usages found:** 278 across 132 files in 9 apps
+- **Weighted inbound:** 433★ across 132 edges — 3×5★ · 31×4★ · 98×3★
 - **Used in:** kol-atlas, kol-branding, kol-chess, kol-foundry, kol-fxr, kol-hq, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
@@ -24,7 +24,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 4 | 5 | `kol-atlas/apps/website/src/site/docs/blocks/Blocks.jsx` |
 | 4 | 5 | `kol-fxr/src/editor/pages/Home.jsx` |
 | 4 | 5 | `kol-fxr/src/editor/randomiser/RailRandomiser.jsx` |
-| … | | _115 more_ |
+| … | | _120 more_ |
 
 ## Import
 
@@ -71,7 +71,7 @@ From `kol-atlas/apps/website/src/site/components/FeatureList.jsx`:
 <Icon name={it.icon} size={22} className="mt-0.5 text-ink-body transition-colors group-hover:text-accent-default group-focus-visible:text-accent-default" />
 ```
 
-From `kol-foundry/tools/kol-typelab/_ref/prototypo/app/scripts/components/account/account-manage-sub-users.components.jsx`:
+From `kol-foundry/tg-media/repos/typelab-ref/prototypo/app/scripts/components/account/account-manage-sub-users.components.jsx`:
 
 ```jsx
 <Icon className="manage-sub-users-icon" name="sub-account-pending" />

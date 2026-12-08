@@ -48,8 +48,11 @@ const GATES = [
   ['motion', 'validate-motion.mjs'],
   ['props', 'validate-props.mjs'],
   ['dd-trigger', 'validate-dd-trigger.mjs'],
+  ['skin-geometry', 'validate-skin-geometry.mjs'],
+  ['colour-roles', 'validate-colour-roles.mjs'],
   ['consumption', 'validate-consumption.mjs'],
   ['icon-ink', 'validate-icon-ink.mjs'],
+  ['step-word', 'validate-step-word.mjs'],
   ['icon-duplicates', 'validate-icon-duplicates.mjs'],
   ['icon-fills', 'validate-icon-fills.mjs'],
   ['native-title', 'validate-native-title.mjs'],
@@ -66,7 +69,7 @@ const GATES = [
  * dd-trigger reported their violations to stdout and this runner read a green
  * status (found 2026-09-03: the props gate had carried one P2 since the day it
  * was written and `pnpm validate` never showed it — `pnpm validate:props` did). */
-const ARGS = { 'sync-mdx-frontmatter.mjs': ['--check'], 'validate-retirements.mjs': ['--check'], 'extract-icon-cuts.mjs': ['--check'], 'validate-props.mjs': ['--check'], 'validate-dd-trigger.mjs': ['--check'] }
+const ARGS = { 'validate-colour-roles.mjs': ['--check'], 'sync-mdx-frontmatter.mjs': ['--check'], 'validate-retirements.mjs': ['--check'], 'extract-icon-cuts.mjs': ['--check'], 'validate-props.mjs': ['--check'], 'validate-dd-trigger.mjs': ['--check'], 'validate-skin-geometry.mjs': ['--check'] }
 
 const results = []
 for (const [name, file] of GATES) {

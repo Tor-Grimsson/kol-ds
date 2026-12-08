@@ -38,7 +38,7 @@ related:
 
 # Site frame
 
-A site is `SiteLayout` plus a nav tree and routes. That is the whole contract: the frame draws the rail, the plane, the phone drawer, the TOC rail and the width rungs; the tree says what the rail holds; the pages are composed from the parts below. The site hub (`apps/layouts`, `/site/hub`) is the reference, as the studio hub (`/app/studio`) is for the Studio.
+A site is `SiteLayout` plus a nav tree and routes. That is the whole contract: the frame draws the rail, the plane, the phone drawer, the TOC rail and the width steps; the tree says what the rail holds; the pages are composed from the parts below. The site hub (`apps/layouts`, `/site/hub`) is the reference, as the studio hub (`/app/studio`) is for the Studio.
 
 ## The parts
 
@@ -116,7 +116,7 @@ The frame's behaviour.
 | | |
 |---|---|
 | widths | collapsed below 1024 · 264 to 1535 · 320 from 1536 — the app rail's ladder |
-| collapse | the grab edge: a press toggles, a drag resizes; a press from collapsed lands on the rung for the viewport, not a remembered drag width |
+| collapse | the grab edge: a press toggles, a drag resizes; a press from collapsed lands on the step for the viewport, not a remembered drag width |
 | the toggle | one motion: the narrow row is the wide row with its gutter eased and its label faded on the grid's 180ms clock; nothing remounts |
 | a press when collapsed | does its job and the rail stays collapsed (`expandOnSelect` is off by default) |
 | opening on load | nothing opens: `defaultOpen` (category ids) opens some on first render, `openOnRoute` opens the route's category on every arrival |

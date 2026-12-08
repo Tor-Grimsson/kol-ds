@@ -165,7 +165,7 @@ export function NodeTable({ nodes, threshold, title = 'Nodes', caption, limit = 
   const table = (rows) => (
     <>
       {/* A DATA table declares its own width — seven columns need the
-        * content column, not the panel rung meant for two. */}
+        * content column, not the panel step meant for two. */}
       <Table width="column" caption={caption} columns={columns} rows={rows.slice(0, limit).map((n) => ({ ...n, id: `${n.kind}:${n.name}` }))} />
       {rows.length > limit && <p className="kol-mono-12 text-meta mt-4">Showing the top {limit} of {rows.length}. Narrow with the search.</p>}
     </>

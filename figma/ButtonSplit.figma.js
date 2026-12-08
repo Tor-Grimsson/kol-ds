@@ -12,11 +12,13 @@ const instance = figma.selectedInstance
 const float = false
 const size = instance.getEnum('size', { sm: 'sm', md: 'md', lg: 'lg' })
 const grey = '' // `grey` left with float
+// ghost (2026-12-06, FigmaLibraryGapsSecondPass item 4): tone="ghost", transparent halves and oq-64 ink
+const ghost = instance.getEnum('ghost', { "false": '', "true": ' tone="ghost"' })
 
 export default {
   example: float
     ? figma.code`<ButtonSplit variant="float"${grey} icon="download" onClick={exportPng} items={[{ label: 'Export loop (webm)', onPress: exportLoop }, { label: 'Record', onPress: record }, { label: 'Batch export', onPress: batch }]}>Export PNG</ButtonSplit>`
-    : figma.code`<ButtonSplit${size === 'md' ? '' : ` size="${size}"`} onClick={run} items={items}>Run</ButtonSplit>`,
+    : figma.code`<ButtonSplit${size === 'md' ? '' : ` size="${size}"`}${ghost} onClick={run} items={items}>Run</ButtonSplit>`,
   imports: ["import { ButtonSplit } from \"@kolkrabbi/kol-component\""],
   id: 'ButtonSplit',
 }

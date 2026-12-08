@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-workshop
 
+## 0.53.0 — 2026-12-08
+
+**BREAKING: the aliases `WorkshopSidebar` and `WorkshopDefaultSidebar` are dropped.** They were `WorkshopRail` and `WorkshopDefaultRail` under their old names, 30 days on the retirement ledger with no importer in the estate. Import the Rail names.
+
 ## 0.52.0 — 2026-12-05
 
 **BREAKING: `ShellLayout` draws no wordmark of its own.** With neither `siteMark` nor `mark` passed (and no `brand` or `brandLogoSrc`), the header's two wordmark places are empty: the built-in KOLKRABBI and WORKSHOP marks it read from kol-brand (`Asset name="kol-wordmark"` and `"wordmark-workshop"`) are gone, and so is the `@kolkrabbi/kol-brand` dependency. Pass your own marks, e.g. kol-identity's `kolkrabbi/kolkrabbi-wordmark.svg?raw` and `workshop/workshop-wordmark.svg?raw` inlined. The alias window announced in 0.50.0 is closed early, on his word.

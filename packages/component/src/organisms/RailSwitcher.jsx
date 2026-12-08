@@ -2,6 +2,7 @@ import { forwardRef } from 'react'
 /* taxonomy-ok: organism — nests Tooltip (utility) and IconLoader (atom) in a full-height Rail of its own. */
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { Tooltip } from '../utilities/Popover.jsx'
+import { INSET } from '../hooks/glyphLadders.js'
 
 /**
  * RailSwitcher — The narrow left rail that switches spaces. the narrow Rail at the far left that switches spaces (plan-2026-11-20-kolbox-everything-left W1.1). Top
@@ -10,15 +11,15 @@ import { Tooltip } from '../utilities/Popover.jsx'
  * against-figma W2, _tmp/2026-11-23-editor-diff): 48 wide plus its 1 edge line (49), the mark a 32 square at 8 in and 8
  * down (4 padding round its glyph); the divider 16 by 1 under it. Each space is a 48 by 40 row, the full width, 4 above
  * and below, the rows touching, the first at 56; its lit and hover wash a 32 tile centred in it (the kit's track radius).
- * The glyph is drawn at 20: Figma's read 10 to 14 inside their 24 box, the set's at 20 draws 12 to 15.
+ * The glyph is drawn at 18, the INSET ladder's md step (about 56% of the 32 tile, glyphLadders.js).
  * The host owns the list: a space is added by adding a row.
  *
  * One look: the panel, its edge line (`--kol-rail-line`, set by the theme; chrome in kol-theme `.kol-rail-switcher`), the
  *   docked rail's collapsed width (`--kol-rail-docked-w-collapsed`), the lit tile a neutral wash (the field fill) with the
  *   plain ink, Figma's way (plan-2026-11-23-editor-measured-against-figma W4: the accent is kept for the primary button, the
  *   active tool and selection). `variant` is accepted and does nothing (it was `kolbox`, the one look; the ledger).
- * @param {ReactNode} [mark]       the mark, drawn in the 32 tile at the glyph's 18 (the slot, 0.408.0: the host passes its own,
- *                                 e.g. kol-identity's `<IconIdentity name="fxr" size={18} />`); the system holds no app's mark
+ * @param {ReactNode} [mark]       the mark, drawn in the 32 tile at the glyph's 18, INSET.md (the slot, 0.408.0: the host passes its
+ *                                 own at its own size, e.g. kol-identity's `<IconIdentity name="fxr" size={18} />`); the system holds no app's mark
  * @param {string}   [markIcon]    the mark as a glyph name, read when `mark` is not passed; a name of your icons (an identity
  *                                 mark's name no longer resolves: the set left kol-icons in 0.81.0 for kol-identity)
  * @param {string}   [markLabel]   its tooltip and name (default "Main menu")
@@ -40,7 +41,7 @@ function Row({ row, lit, onSelect }) {
       <button type="button" aria-label={row.label} aria-current={lit ? 'page' : undefined} data-space={row.value}
         onClick={() => (row.onClick ? row.onClick() : onSelect?.(row))}
         className={`${rowCls} ${focus}`}>
-        <span className={`${tile} ${lit ? 'bg-field text-text' : 'text-text group-hover:bg-field'}`}><IconLoader name={row.icon} size={18} /></span>
+        <span className={`${tile} ${lit ? 'bg-field text-text' : 'text-text group-hover:bg-field'}`}><IconLoader name={row.icon} size={INSET.md} /></span>
       </button>
     </Tooltip>
   )
@@ -53,7 +54,7 @@ const RailSwitcher = forwardRef(function RailSwitcher({ variant: _variant, mark,
       <Tooltip variant="kolbox" asChild label={markLabel}>
         <button ref={ref} type="button" aria-label={markLabel} aria-haspopup="menu" aria-expanded={markOpen} onClick={onMark} data-mark
           className={`${tile} ml-2 shrink-0 p-1 text-text hover:bg-field ${markOpen ? 'bg-field' : ''} ${focus}`}>
-          {mark ?? <IconLoader name={markIcon} size={18} />}
+          {mark ?? <IconLoader name={markIcon} size={INSET.md} />}
         </button>
       </Tooltip>
       <span aria-hidden className="mx-4 mt-2 mb-[7px] h-px w-4 shrink-0 bg-(--kol-rail-line)" data-rail-switcher-divider />

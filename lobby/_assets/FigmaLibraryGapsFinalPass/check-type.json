@@ -1,0 +1,40 @@
+{
+ "wrongSet": [],
+ "retired": [],
+ "props": [
+  "EditorShell.canvasFooter=false: Figma true"
+ ],
+ "icons": [],
+ "colours": [
+  "grid at 140.5,76: code rgb(255, 255, 255) x1, Figma #b2b2b2 x1",
+  "minus at 1240,165: code rgb(178, 178, 178) x0.4, Figma #b2b2b2 x1",
+  "chevron-down at 1411,300: code rgb(178, 178, 178) x1, Figma #f6f6f6 x1",
+  "lock at 1233,359: code rgb(255, 255, 255) x1, Figma #b2b2b2 x1",
+  "chevron-up at 1345,357: code rgb(178, 178, 178) x0.4, Figma #b2b2b2 x1",
+  "chevron-down at 1345,367: code rgb(178, 178, 178) x0.4, Figma #b2b2b2 x1",
+  "boolean-unite at 1284,539: code rgb(178, 178, 178) x0.4, Figma #b2b2b2 x1",
+  "boolean-subtract at 1316,539: code rgb(178, 178, 178) x0.4, Figma #b2b2b2 x1",
+  "boolean-intersect at 1348,539: code rgb(178, 178, 178) x0.4, Figma #b2b2b2 x1",
+  "align-horizontal-center at 1247,656: code rgb(255, 255, 255) x1, Figma #b2b2b2 x1",
+  "cap-butt at 1291,688: code rgb(255, 255, 255) x1, Figma #b2b2b2 x1",
+  "join-miter at 1291,720: code rgb(255, 255, 255) x0.16, Figma #b2b2b2 x1",
+  "join-round at 1316,720: code rgb(178, 178, 178) x0.16, Figma #b2b2b2 x1",
+  "join-bevel at 1341,720: code rgb(178, 178, 178) x0.16, Figma #b2b2b2 x1"
+ ],
+ "handOpacity": [],
+ "boxes": [
+  "Button code 59,12,69.4,24 Figma 59,12,72,24",
+  "Button code 129.4,12,24,24 Figma 132,12,22,24",
+  "OriginPicker code 770,796.5,22,22 Figma 770,796.5,26,26",
+  "Dropdown code 1382.9,52,49.1,24 Figma 1385,52,47,24",
+  "IconToggle code 1212,135,20,20 Figma 1212,132,20,20",
+  "Icon code 1216,139,12,12 Figma 1216,136,12,12",
+  "Icon code 1411,300,12,12 Figma 1416,300,12,12"
+ ],
+ "missing": [
+  "Icon (fxr copy) 65,41,14,14",
+  "Icon 65,41,14,14",
+  "Button 945.8,2,24,24",
+  "Icon 949.8,6,16,16"
+ ]
+}

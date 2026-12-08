@@ -6,7 +6,7 @@ import { Tooltip } from '../utilities/Popover.jsx'
 
 /**
  * ToolPalette — The editor's tool bar. the editor's tool bar as one row (kol-fxr `shell/panels/ToolPalette.jsx`,
- * editor-panels-the-held-specs A3, 2026-09-25). Four kinds of cell, all on one pinned-square rung:
+ * editor-panels-the-held-specs A3, 2026-09-25). Four kinds of cell, all on one pinned-square step:
  *
  * - `tool` — arms a mode; lit while `activeId` is its id
  * - `action` — a one-shot operation (flip, rotate, duplicate)
@@ -29,7 +29,7 @@ import { Tooltip } from '../utilities/Popover.jsx'
  * @param {Function} props.onSelect - (id) => void — a tool (or a tool variant) was armed
  * @param {Function} props.onAction - (id) => void — an action (or an action variant) was run
  * @param {'horizontal'|'vertical'} props.orientation - A row (default), or a one-button-wide strip: hairline dividers across it, folds opening to its right (ToolPaletteVertical, kol-fxr 2026-10-13)
- * @param {'xs'|'sm'|'md'|'lg'} props.size - The rung — 22 · 26 · 32 · 40 (default: 'md', the source's 32)
+ * @param {'xs'|'sm'|'md'|'lg'} props.size - The step — 22 · 24 · 32 · 40 (default: 'md', the source's 32)
  * @param {ElementType} props.iconComponent - Glyph renderer receiving `{ name, size, className, style }` (default: DS `Icon`)
  * @param {string} props.className - Additional classes on the row
  */

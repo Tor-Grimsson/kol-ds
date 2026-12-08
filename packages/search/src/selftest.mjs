@@ -19,6 +19,9 @@ assert.equal(singular('atoms'), 'atom')
 assert.equal(singular('categories'), 'category')
 assert.equal(singular('class'), 'class')
 assert.deepEqual(highlightRanges('ColorAnatomy', ['atom']), [[7, 11]])
+/* folding changes length (… to ..., é to e and a mark): the ranges still index the text as given */
+assert.deepEqual(highlightRanges('…at kol writing/stack/article', ['stack']), [[16, 21]])
+assert.deepEqual(highlightRanges('Café — café', ['cafe']), [[0, 4], [7, 11]])
 
 // --- parse: prefixes, aliases, negation, phrases, dates, smart terms ---
 const p = parseQuery('tag:domain/layout in:docs -legacy "atom" after:2026-09-01 #x http://a', index)
@@ -33,7 +36,7 @@ assert.equal(smart.tokens[0].via, 'smart')
 // --- ranking: a title hit outranks a description hit; reasons say why ---
 const r1 = search(index, 'button')
 assert.deepEqual(r1.results.map((r) => r.item.id), ['button', 'sizes'])
-assert.equal(r1.results[0].reasons[0].rung, 'titleExact')
+assert.equal(r1.results[0].reasons[0].step, 'titleExact')
 assert.equal(r1.results[1].reasons[0].field, 'body')
 
 // --- smart term filters; a quoted one searches the text instead ---

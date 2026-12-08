@@ -52,7 +52,7 @@ export default function MediaPlayer({ variant = 'video', src, poster, ext, onMet
                 ? <img src={cover} alt="" className="w-full h-full object-cover" />
                 : <FileIcon ext={ext} glyph="music-note" className="w-[52%]" />}
             </div>
-            <span className="kol-mono-16 text-meta">Time: <b className="text-strong">{clock(bar.duration)}</b></span>
+            <span className="kol-quicklook-time">Time: <b className="kol-quicklook-time-value">{clock(bar.duration)}</b></span>
           </div>
         )}
       </QuickLookFrame>

@@ -401,6 +401,16 @@
 .hover\:text-emphasis:hover  { color: var(--kol-fg-emphasis); }
 .hover\:text-default:hover   { color: var(--kol-fg-body); }
 
+/* lit by a `.group` ancestor, as the ladder's own group-hover steps are (kol-opaque.css) */
+.group:hover .group-hover\:text-subtle { color: var(--kol-fg-subtle); }
+.group:hover .group-hover\:text-meta { color: var(--kol-fg-meta); }
+.group:hover .group-hover\:text-body { color: var(--kol-fg-body); }
+.group:hover .group-hover\:text-lede { color: var(--kol-fg-lede); }
+.group:hover .group-hover\:text-strong { color: var(--kol-fg-strong); }
+.group:hover .group-hover\:text-shout { color: var(--kol-fg-shout); }
+.group:hover .group-hover\:text-scream { color: var(--kol-fg-scream); }
+.group:hover .group-hover\:text-emphasis { color: var(--kol-fg-emphasis); }
+
 /* ============================================================================
  * `absolute` — THE THEME'S OWN POLES, FROZEN (user ruling 2026-08-30)
  *

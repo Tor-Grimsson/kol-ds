@@ -12,18 +12,18 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 5 | 3 | `kol-branding/apps/studio/src/components/effects/text-outline-controls.jsx` |
-| 4 | 4 | `kol-branding/apps/studio/src/components/effects/focus-ring-controls.jsx` |
-| 4 | 3 | `kol-branding/apps/studio/src/components/effects/scrollbar-controls.jsx` |
-| 4 | 3 | `kol-branding/apps/studio/src/components/effects/selection-controls.jsx` |
-| 3 | 2 | `kol-branding/apps/studio/src/components/effects/duotone-controls.jsx` |
-| 3 | 2 | `kol-branding/apps/studio/src/components/effects/highlighter-controls.jsx` |
-| 3 | 2 | `kol-branding/apps/studio/src/components/effects/inset-controls.jsx` |
-| 3 | 2 | `kol-branding/apps/studio/src/components/effects/link-underline-controls.jsx` |
-| 3 | 2 | `kol-branding/apps/studio/src/components/effects/long-shadow-controls.jsx` |
-| 3 | 2 | `kol-branding/apps/studio/src/components/effects/scrim-controls.jsx` |
-| 3 | 2 | `kol-branding/apps/studio/src/components/effects/scroll-shadow-controls.jsx` |
-| 3 | 2 | `kol-branding/apps/studio/src/components/effects/skeleton-controls.jsx` |
+| 5 | 3 | `kol-branding/apps/brand/src/studiolab/components/effects/text-outline-controls.jsx` |
+| 4 | 4 | `kol-branding/apps/brand/src/studiolab/components/effects/focus-ring-controls.jsx` |
+| 4 | 3 | `kol-branding/apps/brand/src/studiolab/components/effects/scrollbar-controls.jsx` |
+| 4 | 3 | `kol-branding/apps/brand/src/studiolab/components/effects/selection-controls.jsx` |
+| 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/effects/duotone-controls.jsx` |
+| 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/effects/highlighter-controls.jsx` |
+| 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/effects/inset-controls.jsx` |
+| 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/effects/link-underline-controls.jsx` |
+| 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/effects/long-shadow-controls.jsx` |
+| 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/effects/scrim-controls.jsx` |
+| 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/effects/scroll-shadow-controls.jsx` |
+| 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/effects/skeleton-controls.jsx` |
 | … | | _11 more_ |
 
 ## Import
@@ -34,7 +34,7 @@ import { ColorField } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-branding/apps/studio/src/components/accessibility/a11y-colors-panel.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/accessibility/a11y-colors-panel.jsx`:
 
 ```jsx
 <ColorField
@@ -57,7 +57,7 @@ From `kol-fxr/src/editor/compose/inspectors/KineticPanel.jsx`:
           />
 ```
 
-From `kol-branding/apps/studio/src/components/effects/focus-ring-controls.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/effects/focus-ring-controls.jsx`:
 
 ```jsx
 <ColorField
@@ -67,7 +67,7 @@ From `kol-branding/apps/studio/src/components/effects/focus-ring-controls.jsx`:
       />
 ```
 
-From `kol-branding/apps/studio/src/components/effects/focus-ring-controls.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/effects/focus-ring-controls.jsx`:
 
 ```jsx
 <ColorField
@@ -77,7 +77,7 @@ From `kol-branding/apps/studio/src/components/effects/focus-ring-controls.jsx`:
       />
 ```
 
-From `kol-branding/apps/studio/src/components/effects/gradient-text-controls.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/effects/gradient-text-controls.jsx`:
 
 ```jsx
 <ColorField

@@ -1,5 +1,12 @@
 # @kolkrabbi/kol-framework
 
+## Unreleased
+
+
+## 0.80.0 — 2026-12-06
+
+- `MarkdownPage` sets `data-markdown="<variant>"` on its root, and `variant` takes `folio` and `workshop` besides `research`, `article` and `site` (the two on the article's page structure). Needs kol-theme 0.262.0 for the modes; below it the attribute does nothing. The old root classes stay for layout; where they and the mode both set type, the mode wins.
+
 ## 0.79.0 — 2026-12-06
 
 **BREAKING: two aliases dropped** (the retirement ledger, R3: past 30 days, nobody in the estate imports them).

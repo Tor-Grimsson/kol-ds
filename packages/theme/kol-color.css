@@ -145,6 +145,39 @@
   --kol-border-default: color-mix(in srgb, var(--kol-surface-on-primary) 8%, transparent);
   --kol-border-focus: color-mix(in srgb, var(--kol-accent-primary) 70%, var(--kol-surface-on-primary));
   --kol-focus-ring-quiet: var(--kol-fg-32);
+  /* THE UI ROLES ON DEFAULT (his 2026-12-08, "we want things to match so theme changing isnt a problem"): the parts born
+     on Kolbox read a field, a strong field and a line, which only Kolbox set, so on Default each drew nothing or a typed
+     one-off. Default's own, read off its controls: the field is the Dropdown's fill, the line its dividers' oq-08, the
+     strong field oq-12 (his ruling, Kolbox's four-to-one over the field; oq-16 "too strong"). Kolbox overrides all three.
+     BOTH FIELDS ARE WASHES (his 2026-12-08, "doesnt have bg"): the field was the fixed secondary surface, and on a raised
+     window of nearly that grey (27 against 25) the bucket split and the view cells drew nothing. The ink at 4% is the
+     same step on the page and shows on any ground, as Kolbox's does */
+  --kol-ui-field:        var(--kol-fg-04);
+  --kol-ui-field-strong: var(--kol-fg-12);
+  --kol-ui-line:         var(--kol-oq-08);
+  /* THE REST OF THE SET (plan-2026-12-08-default-on-roles 2.1): a fill is the field, its hover, the strong field or the
+     deep one (a strong fill's own hover or press), all washes; a line or its strong form. Both skins set every one, so no rule types a ladder step for a ground, a fill or a line */
+  --kol-ui-field-hover:  var(--kol-fg-08);
+  --kol-ui-field-deep:   var(--kol-fg-16);
+  --kol-ui-line-strong:  var(--kol-fg-32);
+  /* a bare icon button's ink at rest and lit. OPAQUE, never an ink role: a role is a wash, and a wash stacks where a
+     glyph's strokes cross (the icon-ink law, validate-icon-ink.mjs) */
+  --kol-ui-icon:         var(--kol-oq-64);
+  --kol-ui-icon-hover:   var(--kol-surface-on-primary);
+  /* the rest of the roles a part reads (W3): a filled track is the field and its current tab the page ground, as the
+     sm track and the view well draw them; the canvas (an editor's, a card's cover) the first step off the ground */
+  --kol-ui-track:        var(--kol-ui-field);
+  --kol-ui-track-active: var(--kol-surface-primary);
+  --kol-ui-canvas:       var(--kol-oq-04);
+}
+/* THE SELECTED ROLES ON DEFAULT (his 2026-12-08, "we use the blue accent for default as well"; plan-2026-12-08-default-on-
+   roles 12.4): a picked row, tile or cell is this fill, and the glyph on it this ink. Kolbox's own values, Figma's
+   selected tile; Default set neither and drew the pick inverted, as a primary button. Light, dark and the system's dark */
+:root,
+:is([data-theme="light"], .light) { --kol-ui-selected: #e5f4ff; --kol-ui-selected-ink: #007be5; }
+:is([data-theme="dark"], .dark) { --kol-ui-selected: #394360; --kol-ui-selected-ink: #7cc4f8; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { --kol-ui-selected: #394360; --kol-ui-selected-ink: #7cc4f8; }
 }
 
 :root[data-theme="light"] {
@@ -194,9 +227,9 @@
   --kol-surface-on-secondary: #3c3836;
   --kol-surface-inverse:      #3c3836;
   --kol-surface-on-inverse:   #f9f5d7;
-  /* primary is the repo's own blue (KolboxAccentBlueAndSecondary 2026-11-28: the base --ui-info), the old rust the
-     secondary */
-  --kol-accent-primary:       #1d4ed8;
+  /* primary is Figma's brand blue in light, read off its page (kol-fxr's kolbox.css, plan-2026-12-06-media-kolbox; was
+     the base --ui-info #1d4ed8, KolboxAccentBlueAndSecondary 2026-11-28), the old rust the secondary */
+  --kol-accent-primary:       #0d99ff;
   --kol-accent-on-primary:    #ffffff;
   --kol-accent-secondary:           #9c4a1e;
   --kol-accent-on-secondary:        #f9f5d7;
@@ -211,6 +244,20 @@
      and line fg-16 1.32 (1.35), the rails' and sections' line fg-08 1.15 (1.15) */
   --kol-ui-field:        var(--kol-fg-08);
   --kol-ui-field-strong: var(--kol-fg-16);
+  --kol-ui-field-hover:  var(--kol-fg-12);
+  --kol-ui-field-deep:   var(--kol-fg-24);
+  --kol-ui-line-strong:  var(--kol-fg-24);
+  --kol-ui-icon:         var(--kol-oq-64);
+  --kol-ui-icon-hover:   var(--kol-surface-on-primary);
+  /* Figma's selected tile (its --color-bg-selected), exact: a NavRow's place on screen */
+  --kol-ui-selected:     #e5f4ff;
+  /* fxr's focus line, the muted ink (plan-2026-12-06-media-kolbox 7.1) */
+  --kol-focus-ring: var(--kol-oq-64);
+  /* the glyph on the selected tile (Figma's --color-icon-brand, read off fxr 2026-12-06, plan-2026-12-06-media-kolbox 5.2) */
+  --kol-ui-selected-ink: #007be5;
+  /* a tool group's well and its picked cell: fxr's Home view toggle, read live (5.2) */
+  --kol-ui-well: var(--kol-ui-field);
+  --kol-ui-well-pick: var(--kol-surface-primary);
   /* THE ONE EDGE (plan-2026-11-23-editor-measured-against-figma W4b): every kolbox border, outline, ring and rule reads
      it, 1px. Figma draws one edge, its dark #444444 (measured 2026-11-23, _tmp/2026-11-23-editor-diff); light takes
      Figma light's #e6e6e6 (decided for his review). Was two lines, fg-08 and the strong fg-16 */
@@ -260,9 +307,9 @@
   --kol-surface-on-secondary: #ffffff;
   --kol-surface-inverse:      #ebdbb2;
   --kol-surface-on-inverse:   #1d2021;
-  /* primary is the repo's own blue (KolboxAccentBlueAndSecondary 2026-11-28: --kol-ctl-led-blue's value), the old
-     yellow the secondary */
-  --kol-accent-primary:       #3b82f6;
+  /* primary is Figma's brand blue, read off its page (kol-fxr's kolbox.css, plan-2026-12-06-media-kolbox: kolbox is
+     fxr's colours; was the repo's #3b82f6, KolboxAccentBlueAndSecondary 2026-11-28), the old yellow the secondary */
+  --kol-accent-primary:       #0c8ce9;
   --kol-accent-on-primary:    #ffffff;
   --kol-accent-secondary:           #fabd2f;
   --kol-accent-on-secondary:        #1d2021;
@@ -291,7 +338,16 @@
      #282828 (the oq ladder is ink): field and hover fg-06 1.20, line fg-12 1.47, the strong fill and line fg-24 2.21
      (the oq-24 step it replaces, 2.21). The canvas grey is its own surface */
   --kol-ui-field: var(--kol-fg-06);
-  --kol-ui-field-strong: var(--kol-fg-24);
+  --kol-ui-field-strong: var(--kol-fg-16); /* was fg-24, too strong on a hovered split (his 2026-12-08); light's value */
+  --kol-ui-field-hover: var(--kol-fg-12); --kol-ui-field-deep: var(--kol-fg-24); --kol-ui-line-strong: var(--kol-fg-24); --kol-ui-icon: var(--kol-oq-64); --kol-ui-icon-hover: var(--kol-surface-on-primary);
+  --kol-ui-selected: #394360; /* Figma's selected tile (its --color-bg-selected), exact */
+  /* fxr's focus line, the muted ink (plan-2026-12-06-media-kolbox 7.1) */
+  --kol-focus-ring: var(--kol-oq-64);
+  /* the glyph on the selected tile (Figma's --color-icon-brand, read off fxr 2026-12-06, plan-2026-12-06-media-kolbox 5.2) */
+  --kol-ui-selected-ink: #7cc4f8;
+  /* a tool group's well and its picked cell: fxr's Home view toggle, read live (5.2) */
+  --kol-ui-well: var(--kol-ui-field);
+  --kol-ui-well-pick: var(--kol-surface-primary);
   --kol-oq-08: #343434;
   --kol-oq-16: #414141;
   --kol-ui-canvas: #393939;
@@ -317,9 +373,8 @@
     --kol-surface-on-secondary: #ffffff;
     --kol-surface-inverse:      #ebdbb2;
     --kol-surface-on-inverse:   #1d2021;
-    /* primary is the repo's own blue (KolboxAccentBlueAndSecondary 2026-11-28: --kol-ctl-led-blue's value), the old
-       yellow the secondary */
-    --kol-accent-primary:       #3b82f6;
+    /* primary is Figma's brand blue, as the dark block above */
+    --kol-accent-primary:       #0c8ce9;
     --kol-accent-on-primary:    #ffffff;
     --kol-accent-secondary:           #fabd2f;
     --kol-accent-on-secondary:        #1d2021;
@@ -348,7 +403,16 @@
        #282828 (the oq ladder is ink): field and hover fg-06 1.20, line fg-12 1.47, the strong fill and line fg-24 2.21
        (the oq-24 step it replaces, 2.21). The canvas grey is its own surface */
     --kol-ui-field: var(--kol-fg-06);
-    --kol-ui-field-strong: var(--kol-fg-24);
+    --kol-ui-field-strong: var(--kol-fg-16); /* was fg-24, too strong on a hovered split (his 2026-12-08); light's value */
+  --kol-ui-field-hover: var(--kol-fg-12); --kol-ui-field-deep: var(--kol-fg-24); --kol-ui-line-strong: var(--kol-fg-24); --kol-ui-icon: var(--kol-oq-64); --kol-ui-icon-hover: var(--kol-surface-on-primary);
+    --kol-ui-selected: #394360;
+    /* fxr's focus line, the muted ink (plan-2026-12-06-media-kolbox 7.1) */
+    --kol-focus-ring: var(--kol-oq-64);
+    /* the glyph on the selected tile (Figma's --color-icon-brand, read off fxr 2026-12-06, plan-2026-12-06-media-kolbox 5.2) */
+    --kol-ui-selected-ink: #7cc4f8;
+    /* a tool group's well and its picked cell: fxr's Home view toggle, read live (5.2) */
+    --kol-ui-well: var(--kol-ui-field);
+    --kol-ui-well-pick: var(--kol-surface-primary);
     --kol-oq-08: #343434;
     --kol-oq-16: #414141;
     --kol-ui-canvas: #393939;

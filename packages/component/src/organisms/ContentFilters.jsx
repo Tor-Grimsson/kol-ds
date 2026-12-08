@@ -26,7 +26,7 @@ import { filterItems } from '../utilities/searchItems.js'
  * @param {'auto'|'header'|'below'} props.viewPlacement — WHERE the RECENT/SAVED strip sits (ContentFiltersViewStripOverflow,
  *   kol-mirror 2026-09-02): `auto` (default) rides the header row from `md` and takes its OWN line under the divider
  *   below it, full width and wrapping — five views at 390 were 440px in a 390px page, two cut off and unreachable;
- *   `header` always the header row; `below` always its own line. Same family, same rung as LIST/GRID's drop.
+ *   `header` always the header row; `below` always its own line. Same family, same step as LIST/GRID's drop.
  * @param {string} props.defaultViewMode — default view mode (falls back to the FIRST option)
  * @param {string} props.layout — controlled LIST/GRID value (kol-r2b2 2026-08-27: a consumer that persists
  *   layout per bucket needs the strip's value back; `defaultLayout` alone kept it internal)
@@ -39,7 +39,7 @@ import { filterItems } from '../utilities/searchItems.js'
  * @param {'auto'|'header'|'below'} props.trailingPlacement — WHERE `trailingActions` sit (the showcase's icons page,
  *   2026-09-02: brand's ground + guide cluster in this slot measured 223px and scrolled `main` sideways at 390):
  *   `auto` (default) the header from `md`, their OWN line under the divider below it — full width, wrapping; `header` / `below` pin it.
- *   The same rung `viewPlacement` and LIST/GRID have.
+ *   The same step `viewPlacement` and LIST/GRID have.
  *   (kol-r2b2 2026-08-27: a consumer's own controls — sort, flat, select — belong there;
  *   `headerActions` is the left group beside search and was never that)
  * @param {Function} props.onFilterChange — optional callback when filters change
@@ -52,7 +52,7 @@ import { filterItems } from '../utilities/searchItems.js'
  * Look seams — all default to the shipped values, pass nothing and nothing changes:
  * @param {string}  props.titleClassName      — header title type/ink
  * @param {boolean} props.titleUppercase      — cases the title (default false)
- * @param {string}  props.labelClassName      — filter-group label type/ink (default `kol-eyebrow text-fg-96`)
+ * @param {string}  props.labelClassName      — filter-group label type/ink (default `kol-eyebrow text-scream`)
  * @param {boolean} props.labelUppercase      — cases the group label (default true)
  * groups: `{ label, key, values, stack?, className?, wrapClassName? }` — THE FIRST GROUP IS ONE CATALOG COLUMN
  * WIDE (`(row − 120px) / 6`, the `1fr` of `repeat(6, 1fr)` gap 24 — a fraction, never a px; `.kol-filters-first`,
@@ -140,24 +140,24 @@ const ContentFilters = ({
   /* the category label is the EYEBROW role (ContentFiltersEqualColumns, what stood —
    * kol-fxr 2026-08-27: every section / category label in the app tier is
    * kol-eyebrow; the role carries the uppercase) */
-  labelClassName = 'kol-eyebrow text-fg-96',
+  labelClassName = 'kol-eyebrow text-scream',
   labelUppercase = true,
   tagVariant = 'primary',
   tagSize = 'sm',
-  tagActiveClassName = 'text-fg-96',
-  tagRestClassName = 'text-fg-48',
+  tagActiveClassName = 'text-scream',
+  tagRestClassName = 'text-meta',
   viewClassName = 'kol-helper-14',
   layoutClassName = 'kol-helper-12',
   /* REST WAS TOO DARK (user ruling 2026-08-15). `fg-32` is a third of the ink
    * and read as DISABLED rather than unselected — the same complaint the
    * IconFrame `nav` variant already settled ("the dimmed row read as disabled
-   * beside the ThemeToggle"). Rest is now the ghost rung, oq-48, and the whole
+   * beside the ThemeToggle"). Rest is now the ghost step, oq-48, and the whole
    * pair moves to the opaque tier so it never washes out over a tinted surface. */
   stripActiveClassName = 'text-oq-96',
   stripRestClassName = 'text-oq-48 hover:text-oq-64',
-  /* THE COUNT IS PART OF THE STRIP IT SITS ON — same rung as LIST/GRID
-   * (`kol-helper-12`), same opaque tier. It carried `text-fg-64`, a
-   * translucent value on neither the active nor the rest rung, so it read as a
+  /* THE COUNT IS PART OF THE STRIP IT SITS ON — same step as LIST/GRID
+   * (`kol-helper-12`), same opaque tier. It carried `text-body`, a
+   * translucent value on neither the active nor the rest step, so it read as a
    * third state that means nothing. It is static information: the REST ink. */
   countClassName = 'kol-helper-12 text-oq-48',
 }) => {
@@ -322,13 +322,13 @@ const ContentFilters = ({
     const first = index === 0 && stacked
     return (
     <div key={group.key} className={`flex flex-col gap-3 ${first ? 'kol-filters-first' : stacked ? 'shrink-0' : 'min-w-0 flex-1'} ${group.className ?? ''}`.trim()}>
-      {/* THE CATEGORY LABEL IS THE ACTIVE INK — `kol-helper-12` at `text-fg-96`,
+      {/* THE CATEGORY LABEL IS THE ACTIVE INK — `kol-helper-12` at `text-scream`,
         * the same full opacity a SELECTED layout item wears (user ruling
         * 2026-08-15: "TAGS and other categories are ACTIVE state full opacity").
         *
         * Read the RENDER, not the default: the retired fork defaulted this to
-        * `text-fg-32` and kol-monitor overrode it per call site with
-        * `labelClassName="kol-helper-12 text-fg-96"` — so the fork's default was
+        * `text-meta` and kol-monitor overrode it per call site with
+        * `labelClassName="kol-helper-12 text-scream"` — so the fork's default was
         * never what anyone looked at. No inline letter-spacing: the helper ramp
         * carries its own, and the override the fork added was not in the
         * rendered path either. */}
@@ -385,7 +385,7 @@ const ContentFilters = ({
         *   divider → strip     12  same, it belongs to what follows
         *   strip   → content   24  the one real break, wall starts here
         *
-        * 12/12/24 on the --kol-spacing-* rungs. The old 16/16/32 spaced the
+        * 12/12/24 on the --kol-spacing-* steps. The old 16/16/32 spaced the
         * divider equally from both sides, so it read as a free-floating line
         * rather than the header's own baseline. */}
       <div className="flex items-center justify-between" style={{ marginBottom: 'var(--kol-spacing-3)' }}>
@@ -402,7 +402,7 @@ const ContentFilters = ({
               * icon glyphs (the frames carry 8px of air a side) and read pushed
               * toward the title; 16px on the title side balances it. The seam
               * `titleClassName` stays what it was.
-              * MOBILE RUNG (ContentFiltersMobileGaps, 2026-09-01): the seam and
+              * MOBILE STEP (ContentFiltersMobileGaps, 2026-09-01): the seam and
               * the pad both halve below md — gap-3 + pr-2 keeps the same
               * frame-air balance (12+8 glyph side · 12+8 title side) without
               * spending 40px of a 390px viewport on one divider. */}
@@ -470,7 +470,7 @@ const ContentFilters = ({
               /* 16 in the 32 box, matching the filter beside it and the copy
                * button everywhere else. */
               iconSize={16}
-              /* a rung under the 32 square: this field sits beside two BARE
+              /* a step under the 32 square: this field sits beside two BARE
                * glyphs, and at the full square it read as a chunky input. */
               fieldHeight={28}
             />
@@ -478,18 +478,18 @@ const ContentFilters = ({
           </div>
           {liveFilters.size > 0 && (
             <span
-              className="kol-helper-12 text-fg-48 cursor-pointer select-none group flex items-center gap-2"
+              className="kol-helper-12 text-meta cursor-pointer select-none group flex items-center gap-2"
               onClick={(e) => { e.stopPropagation(); clearAllFilters() }}
             >
               <span className="underline">({liveFilters.size}) {liveFilters.size === 1 ? 'filter' : 'filters'} active</span>
-              <span className="hidden group-hover:inline text-fg-64">×</span>
+              <span className="hidden group-hover:inline text-body">×</span>
             </span>
           )}
         </div>
 
         <div className="flex items-center gap-6">
           {/* the consumer's trailing controls ride the header from `md` under
-            * `auto`; below it they move to the below-divider row (same rung as
+            * `auto`; below it they move to the below-divider row (same step as
             * the view strip and LIST/GRID) so the header row never scrolls */}
           {trailingActions && trailingPlacement !== 'below' && (
             <div className={`${trailingPlacement === 'auto' ? 'hidden md:flex' : 'flex'} items-center gap-6`}>
@@ -503,13 +503,13 @@ const ContentFilters = ({
           {/* RECENT / SAVED is the SAME STRIP as LIST / GRID, not a ViewToggle.
             * Read off kol-monitor's original (_tmp/2026-08-15-shell-adoption/
             * ContentFilters.jsx:225-232): inline spans, `kol-helper-14`,
-            * uppercase + 1px tracking, `text-fg-96` active / `text-fg-32` rest.
+            * uppercase + 1px tracking, `text-scream` active / `text-meta` rest.
             * That file imports ViewToggle and never renders it for this.
             *
             * This REPLACES the filled-chip reading of the 2026-07-28 ruling on
             * this surface — user ruling 2026-08-15: the fork's look, everywhere.
             * One family across the whole row. */}
-          {/* THE STRIP HAS A NARROW RUNG (ContentFiltersViewStripOverflow,
+          {/* THE STRIP HAS A NARROW STEP (ContentFiltersViewStripOverflow,
             * kol-mirror 2026-09-02): in the header it is `hidden md:flex` under
             * `auto`, and the same options render on their own line under the
             * divider below `md` — full width, wrapping. */}
@@ -525,7 +525,7 @@ const ContentFilters = ({
         * full width, wrapping, so no view is ever off the page */}
       {/* BELOW `md` THE VIEW STRIP AND THE TRAILING CONTROLS SHARE ONE WRAPPING LINE (kol-fxr
         * 2026-10-09, HubSettingsHeaderAt390: fxr's SETTINGS label and its options/shortcuts toggle
-        * were two ragged rows of one rung). Same rung, same line; it still wraps when they do not
+        * were two ragged rows of one step). Same step, same line; it still wraps when they do not
         * fit, so nothing is ever off the page. `below` placements keep their own line at every width. */}
       {(() => {
         const view = viewModeOptions && viewPlacement !== 'header'
@@ -579,7 +579,7 @@ const ContentFilters = ({
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="kol-helper-12 transition-colors underline text-fg-32 hover:text-fg-48"
+                className="kol-helper-12 transition-colors underline text-meta hover:text-body"
                 style={{ background: 'transparent', border: 'none', cursor: 'pointer' }}
               >
                 Clear all ({liveFilters.size})
@@ -591,7 +591,7 @@ const ContentFilters = ({
             * puts it here. The count is a report of what the filters did, so it
             * lives with them and appears only while they are open — unfiltered
             * it always reads "N of N", a number that has never told anyone
-            * anything. Ink stays `text-fg-64`: static information, not a
+            * anything. Ink stays `text-body`: static information, not a
             * toggle, so it takes neither the 96 active nor the 32 rest. */}
           {/* ONE LINE — the count sits BESIDE LIST/GRID, not stacked above it.
             * They are the same strip of chrome reading left to right. */}

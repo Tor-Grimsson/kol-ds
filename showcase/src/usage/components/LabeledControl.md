@@ -12,7 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 23 | `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx` |
+| 4 | 23 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 | 4 | 14 | `kol-fxr/src/editor/shell/export/WindowExport.jsx` |
 | 4 | 13 | `kol-fxr/src/editor/labs/Generative.jsx` |
 | 4 | 13 | `kol-fxr/src/editor/labs/Params.jsx` |
@@ -41,7 +41,7 @@ From `kol-branding/packages/kol-deck/src/DeckSettings.jsx`:
             <Input size="sm" className="w-full" value={name} onChange={(e) => setName(e.target.value)} />
 ```
 
-From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
 <LabeledControl key={k} variant="float" horizontal label={d.label} hint={fmt(k, params[k])}>

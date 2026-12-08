@@ -30,7 +30,7 @@ const COLLECTIONS = {
   prose: {
     /* carried through verbatim from the one-block version, so `prose` renders exactly as before */
     root: 'kol-prose', h1: null, h2: null, h3: null, h4: null, lede: 'kol-sans-body-01 text-strong mb-6', body: null,
-    quote: null, indent: 'kol-prose-indented', code: 'bg-fg-04 border border-fg-08',
+    quote: null, indent: 'kol-prose-indented', code: 'bg-ui-field border border-ui-line',
     pullout: 'kol-prose-pullout kol-helper-12 tracking-widest text-body', list: null,
   },
   doc: {

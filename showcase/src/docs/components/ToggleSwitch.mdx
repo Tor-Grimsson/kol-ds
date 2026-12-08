@@ -40,7 +40,7 @@ import { ToggleSwitch } from '@kolkrabbi/kol-component'
 **Bare by default** (2026-07-08 chrome law rewrite): `bare` is label + track
 with no box; `primary` is the filled shell (surface-secondary) on button
 geometry; `outline` the bordered shell. Shells match button heights
-(26/32/40) and the track scales with size in every variant. Legacy aliases:
+(24/32/40) and the track scales with size in every variant. Legacy aliases:
 `plain` → bare, `default` (the old boxed look) → outline. No auto-uppercase —
 casing is authored at the call site.
 
@@ -52,5 +52,5 @@ casing is authored at the call site.
   {"prop":"label","type":"string","def":"—","desc":"Field label."},
   {"prop":"hint","type":"string","def":"—","desc":"Secondary hint text."},
   {"prop":"variant","type":"bare | primary | outline","def":"bare","desc":"Bare = label + track, no box. Shells use button geometry. Legacy: plain → bare, default → outline. The look is the theme's (`--kol-switch-*`); `kolbox` and `folio` are accepted and draw bare."},
-  {"prop":"size","type":"sm | md | lg","def":"md","desc":"Shell matches button heights (26/32/40); track scales in all variants."}
+  {"prop":"size","type":"sm | md | lg","def":"md","desc":"Shell matches button heights (24/32/40); track scales in all variants."}
 ]} />

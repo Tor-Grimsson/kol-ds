@@ -3,7 +3,7 @@ title: Typography lookup
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-12-06
+updated: 2026-12-08
 verified: 2026-09-03
 description: Every type class, with its real values
 aliases:
@@ -91,7 +91,7 @@ Single-line chrome. Weight 500, no leading, letter-spaced. Each reads its Utilit
 | `.kol-doc-section-title` | `sans-compact` | `heading-04` | 100% | 500 | — | — |
 | `.kol-doc-lede` | `sans` | `body-01` | 160% | 400 | 0.04em | — |
 | `.kol-doc-body` | `sans` | `body-02` | 160% | 400 | 0.04em | — |
-| `.kol-doc-code` | `inherit` | — | — | — | — | — |
+| `.kol-doc-code` | `mono` | `14px` | 1.6 | 400 | — | — |
 | `.kol-doc-table` | `sans` | `body-02` | 160% | 400 | — | — |
 | `.kol-doc-figure` | `inherit` | — | — | — | — | — |
 | `.kol-doc-caption` | `mono` | `12px` | 16px | 400 | 0.02em | — |

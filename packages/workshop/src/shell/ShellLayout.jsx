@@ -24,7 +24,7 @@ export const ShellFullHeightContext = (globalThis[Symbol.for('@kolkrabbi/kol-wor
 //   'canvas' (default) — capped at --kol-content-canvas, LEFT against the nav:
 //                        doc pages, where the constant gap to the rail is the
 //                        consistency that matters, especially for narrow content
-//   'shell'            — capped at --kol-content-shell and centred: the frame rung
+//   'shell'            — capped at --kol-content-shell and centred: the frame step
 //   'none'             — spans the main track: a landing page with a centred
 //                        hero, a wall that should use the room it is given
 // Usage: const setContentWidth = useContext(ShellContentWidthContext)
@@ -159,7 +159,7 @@ const MainColumn = ({ children, fullHeight, width = 'canvas', padStart, padEnd }
   >
     {/* The cap lives HERE, on the CONTENT — not on the grid that holds the
       * rails. WHICH cap is the page's call — see ShellContentWidthContext.
-      * Canvas stays left-anchored (never mx-auto — W4); shell is the frame rung
+      * Canvas stays left-anchored (never mx-auto — W4); shell is the frame step
       * and centres; none spans the track. `fullHeight` stays uncapped — it IS
       * the fill-the-viewport escape hatch (iframe embeds). */}
     {fullHeight
@@ -573,7 +573,7 @@ const ShellLayout = ({ routes = [], basePath = '/', brand: brandProp, siteMark, 
       <Tooltip label="Search">
         {/* `md` + full-ink nav (user re-rule 2026-08-09; repeals the 2026-08-01
           * lg ruling). The row law is unchanged: every header glyph on ONE
-          * rung, one variant — the rung is just md now. */}
+          * step, one variant — the step is just md now. */}
         <IconFrame name="search" variant="nav" size="md" onClick={() => setIsSearchOpen(true)} aria-label="Search" />
       </Tooltip>
       <Tooltip label="Settings">

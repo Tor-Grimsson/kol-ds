@@ -73,10 +73,6 @@
       "destination": "/apps/metric/index.html"
     },
     {
-      "source": "/apps/folio/(.*)",
-      "destination": "/apps/folio/index.html"
-    },
-    {
       "source": "/media/(.*)",
       "destination": "https://r2.kolkrabbi.io/$1"
     },

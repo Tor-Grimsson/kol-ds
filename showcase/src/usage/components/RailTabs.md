@@ -12,7 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 3 | `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx` |
+| 4 | 3 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 
 ## Import
 
@@ -22,21 +22,21 @@ import { RailTabs } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
 <RailTabs className="shrink-0" ariaLabel="Base" value={base} onChange={(b) => update((p) => ({ ...p, base: b }))}
           tabs={[{ value: 'sans', label: 'Sans' }, { value: 'serif', label: 'Serif' }, { value: 'blackletter', label: 'Black' }]} />
 ```
 
-From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
 <RailTabs className="shrink-0" ariaLabel="Settings" value={settingsTab} onChange={setSettingsTab}
             tabs={[{ value: 'project', label: 'Project' }, { value: 'view', label: 'View' }, { value: 'metrics', label: 'Metrics' }, { value: 'motion', label: 'Motion' }]} />
 ```
 
-From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
 <RailTabs className="shrink-0" ariaLabel="Properties" value={propTab} onChange={setPropTab} tabs={[{ value: 'design', label: 'Design' }, { value: 'animate', label: 'Animate' }]} />

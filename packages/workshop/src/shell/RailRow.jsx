@@ -1,7 +1,7 @@
 import { Link, NavLink } from 'react-router-dom'
 
 /**
- * RailRow — THE L3 rail row. The ladder's bottom rung, owned like the other two.
+ * RailRow — THE L3 rail row. The ladder's bottom step, owned like the other two.
  *
  * WHY IT EXISTS (user ruling 2026-08-01). `.shell-nav-item` was a shared class
  * name and nothing more: every call site hand-wrote its own utility stack
@@ -16,7 +16,7 @@ import { Link, NavLink } from 'react-router-dom'
  *
  * — and their containers disagreed too (`space-y-0` against `space-y-4` for the
  * same list). R1/R2 lock the TYPE class; nothing locked the stack. That is the
- * eyebrow-box failure exactly, one rung further down, which is why the rails
+ * eyebrow-box failure exactly, one step further down, which is why the rails
  * kept drifting after RailSection fixed L1 and L2.
  *
  * The look now lives in `.shell-nav-item` (layout, color, hover, focus,
@@ -24,7 +24,7 @@ import { Link, NavLink } from 'react-router-dom'
  * hand-written `shell-nav-item` anywhere but here.
  *
  * ACTIVE IS BOTH RAILS' (user ruling 2026-08-01). The left tree highlighted the
- * current page and the right rail highlighted nothing — same rung, one state.
+ * current page and the right rail highlighted nothing — same step, one state.
  * `NavLink` drives it for routes; `active` drives it for hash links and
  * buttons, which react-router cannot resolve.
  *

@@ -55,9 +55,9 @@ import { usePopover, PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
  *                     token that flips with light/dark. Set, the popover
  *                     offers a Theme button; unset, it does not — a field with
  *                     no auto value has no theme to fall back to
- *   size            — control rung for the hex input, 'xs'|'sm'|'md'|'lg'
+ *   size            — control step for the hex input, 'xs'|'sm'|'md'|'lg'
  *                     (default 'sm'). A rail renders a dozen of these and the
- *                     rung is the rail's decision, not each row's
+ *                     step is the rail's decision, not each row's
  *   locked          — lock overlay pinned visible, aria-pressed on the swatch
  *   onToggleLock    — () => void — swatch click toggles the lock
  *   tokenName       — resolved token readout (kol-helper-10) → grid mode
@@ -222,7 +222,7 @@ function ColorInputRowDefault({
           popover={popover}
           panel={false}
           focus={false}
-          className="bg-surface-secondary border border-fg-08 rounded p-2 flex flex-col gap-2 shadow-lg"
+          className="bg-surface-secondary border border-ui-line rounded p-2 flex flex-col gap-2 shadow-lg"
           style={{ minWidth: 200 }}
         >
           {hasRefs && (
@@ -253,7 +253,7 @@ function ColorInputRowDefault({
                 type="button"
                 onClick={() => { onChange?.(autoValue); setOpen(false) }}
                 aria-pressed={isVar}
-                className="flex items-center gap-1.5 kol-helper-12 text-fg-64 rounded px-1.5 h-6 border border-fg-08"
+                className="flex items-center gap-1.5 kol-helper-12 text-body rounded px-1.5 h-6 border border-ui-line"
               >
                 <ColorSwatch hex={resolve(autoValue) ?? autoValue} size={14} hoverable={false} />
                 Theme
@@ -263,7 +263,7 @@ function ColorInputRowDefault({
               type="button"
               onClick={() => { onChange?.(null); setOpen(false) }}
               aria-pressed={isNone}
-              className="flex items-center gap-1.5 kol-helper-12 text-fg-64 rounded px-1.5 h-6 border border-fg-08"
+              className="flex items-center gap-1.5 kol-helper-12 text-body rounded px-1.5 h-6 border border-ui-line"
             >
               <ColorSwatch
                 hex="#FFFFFF"

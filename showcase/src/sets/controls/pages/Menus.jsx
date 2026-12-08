@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { IconIdentity } from '@kolkrabbi/kol-identity'
 import {
-  Dropdown, SettingsMulti, MultiSelect, MenuFilter, MenuDatePicker, MenuMore, MenuItem, MenuRow, MenuDivider,
+  Dropdown, SettingsMulti, MultiSelect, MenuFilter, MenuDatePicker, MenuMore, MenuItem, MenuList,
   ContextMenu, useContextMenu, IconLoader,
 } from '@kolkrabbi/kol-component'
 import Specimen from '../Specimen.jsx'
@@ -92,10 +92,12 @@ export default function Menus() {
       <Specimen bare title="Menubar" ships="kol-component · MenuItem"
         does={['A named menu in a bar. Rows run actions; a key shows only when the row passes one.']}>
         <MenuItem key={align} label="File" size={size} align={align}>
-          <MenuRow iconLeft={<IconLoader name="file" size={14} />} onClick={() => {}}>New file</MenuRow>
-          <MenuRow iconLeft={<IconLoader name="save" size={14} />} kbd="⌘S" onClick={() => {}}>Save</MenuRow>
-          <MenuDivider />
-          <MenuRow iconLeft={<IconLoader name="trash" size={14} />} disabled onClick={() => {}}>Delete</MenuRow>
+          <MenuList dividerClassName="my-1" items={[
+            { key: 'new', rowClass: null, iconLeft: <IconLoader name="file" size={14} />, label: 'New file', onClick: () => {} },
+            { key: 'save', rowClass: null, iconLeft: <IconLoader name="save" size={14} />, kbd: '⌘S', label: 'Save', onClick: () => {} },
+            { divider: true, key: 'd' },
+            { key: 'delete', rowClass: null, iconLeft: <IconLoader name="trash" size={14} />, disabled: true, label: 'Delete', onClick: () => {} },
+          ]} />
         </MenuItem>
       </Specimen>
 
@@ -108,10 +110,7 @@ export default function Menus() {
         </ul>
         <ContextMenu menu={menu}>
           {(row) => (
-            <>
-              <MenuRow onClick={() => {}}>Rename {row}</MenuRow>
-              <MenuRow onClick={() => {}}>Delete</MenuRow>
-            </>
+            <MenuList items={[{ key: 'rename', rowClass: null, label: `Rename ${row}`, onClick: () => {} }, { key: 'delete', rowClass: null, label: 'Delete', onClick: () => {} }]} />
           )}
         </ContextMenu>
       </Specimen>

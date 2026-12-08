@@ -18,7 +18,7 @@
  * their own index. A folder holding one file is not a chapter; it is a document
  * that grew a directory, and the rail renders it as a group of one whose label
  * repeats its parent's. The vault's whole grammar is category → chapter → page,
- * and a chapter with no pages breaks the middle rung while looking correct in
+ * and a chapter with no pages breaks the middle step while looking correct in
  * every listing.
  *
  * It also cuts the other way: a folder that cannot reach three pages is telling
@@ -77,7 +77,7 @@ for (const category of readdirSync(VAULT)) {
     }
 
     /* A chapter's own subfolders fold into it — the taxonomy has three levels,
-     * so a nested folder is an authoring convenience, not a fourth rung. */
+     * so a nested folder is an authoring convenience, not a fourth step. */
     const pages = mdUnder(chPath).filter((f) => !/\/index\.md$/i.test(f))
 
     /* NO ROW REPEATS ITS OWN CHAPTER (2026-08-02). `08-breakpoints/01-breakpoints`

@@ -39,7 +39,7 @@ export default function MediaTileGallery({ items = [], layout = 'stack', cols = 
           <figure key={i} className={isFall ? 'mb-4 min-w-0 break-inside-avoid' : 'min-w-0'}>
             <button
               type="button"
-              className={`block w-full cursor-zoom-in overflow-hidden rounded border border-fg-08 bg-fg-04 ${tileClassName}`.trim()}
+              className={`block w-full cursor-zoom-in overflow-hidden rounded border border-ui-line bg-ui-field ${tileClassName}`.trim()}
               onClick={() => (onOpen ?? setCurrent)(i)}
             >
               <img src={item.url} alt={item.alt || ''} loading="lazy" className="block h-auto w-full" />

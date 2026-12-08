@@ -2,8 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 46 across 29 files in 4 apps
-- **Weighted inbound:** 90★ across 29 edges — 3×4★ · 26×3★
+- **Real-world usages found:** 48 across 30 files in 4 apps
+- **Weighted inbound:** 93★ across 30 edges — 3×4★ · 27×3★
 - **Used in:** kol-branding, kol-foundry, kol-fxr, kol-website
 
 ## Who depends on this
@@ -12,7 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 5 | `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx` |
+| 4 | 5 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 | 4 | 3 | `kol-fxr/src/deck/DeckSections.jsx` |
 | 4 | 3 | `kol-fxr/src/editor/shell/properties/Typography.jsx` |
 | 3 | 2 | `kol-branding/packages/kol-deck/src/SlideInspector.jsx` |
@@ -24,7 +24,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 2 | `kol-fxr/src/editor/shell/properties/Sections.jsx` |
 | 3 | 2 | `kol-fxr/src/editor/ui/PopoverStroke.jsx` |
 | 3 | 2 | `kol-fxr/src/typelab/LeftBar.jsx` |
-| … | | _17 more_ |
+| … | | _18 more_ |
 
 ## Import
 
@@ -50,7 +50,7 @@ From `kol-branding/packages/kol-resume/src/components/LangToggle.jsx`:
     />
 ```
 
-From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
 <ButtonGroup align="left">

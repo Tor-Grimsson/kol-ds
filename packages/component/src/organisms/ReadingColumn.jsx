@@ -26,13 +26,13 @@ export default function ReadingColumn({ position, page, eyebrow, title, standfir
     <article className={`mx-auto flex w-full flex-col gap-6 ${className}`.trim()} style={{ maxWidth: width, '--reading-font': font, '--reading-size': `${size}px`, '--reading-leading': leading }}>
       {(position || page) && (
         <div className="flex items-baseline justify-between gap-4">
-          <span className="kol-app-ruler truncate uppercase text-fg-64">{position}</span>
-          {page && <span className="kol-app-ruler shrink-0 text-[11px] tabular-nums text-fg-64">{page}</span>}
+          <span className="kol-app-ruler truncate uppercase text-body">{position}</span>
+          {page && <span className="kol-app-ruler shrink-0 text-[11px] tabular-nums text-body">{page}</span>}
         </div>
       )}
-      {eyebrow && <span className="kol-app-ruler mt-4 uppercase text-fg-64">{eyebrow}</span>}
+      {eyebrow && <span className="kol-app-ruler mt-4 uppercase text-body">{eyebrow}</span>}
       {title && <h1 className="m-0 -mt-2 text-[48px] font-normal leading-[1.25] text-fg-emphasis [font-family:var(--reading-font)]">{title}</h1>}
-      {standfirst && <p className="m-0 font-[family-name:var(--kol-font-family-sans)] text-[12px] leading-[1.6] text-fg-64">{standfirst}</p>}
+      {standfirst && <p className="m-0 font-[family-name:var(--kol-font-family-sans)] text-[12px] leading-[1.6] text-body">{standfirst}</p>}
       <div className="flex flex-col gap-6 [&_p]:m-0 [&_p]:text-[length:var(--reading-size)] [&_p]:leading-[var(--reading-leading)] [&_p]:[color:var(--kol-fg-88)] [&_p]:[font-family:var(--reading-font)] [&_h2]:m-0 [&_h2]:mt-2 [&_h2]:text-[28px] [&_h2]:font-normal [&_h2]:leading-[1.45] [&_h2]:[color:var(--kol-fg-emphasis)] [&_h2]:[font-family:var(--reading-font)] [&_blockquote]:m-0 [&_blockquote]:flex [&_blockquote]:flex-col [&_blockquote]:gap-4 [&_blockquote]:rounded-xl [&_blockquote]:[background:var(--kol-fg-04)] [&_blockquote]:p-5 [&_blockquote_p]:text-[26px] [&_blockquote_p]:leading-[1.45] [&_blockquote_p]:[color:var(--kol-fg-emphasis)] [&_cite]:font-[family-name:var(--kol-font-family-sans)] [&_cite]:text-[11px] [&_cite]:leading-4 [&_cite]:not-italic [&_cite]:[color:var(--kol-fg-64)] [&_small]:font-[family-name:var(--kol-font-family-sans)] [&_small]:text-[12px] [&_small]:leading-[1.6] [&_small]:[color:var(--kol-fg-64)]">
         {children}
       </div>

@@ -34,7 +34,7 @@ import Kbd from '../atoms/Kbd.jsx'
  * @param {Function} onClear      () => void — trailing × click; × renders only when set and value is non-empty
  * @param {string}   shortcutHint caller-authored kbd chip (e.g. "⌘K"); shown while the value is empty
  * @param {Function} onFocus      (event) => void — input focus
- * @param {string}   size         'xs' | 'sm' | 'md' — kol-control size + matched mono type class (xs = the panel rung, 2026-09-01)
+ * @param {string}   size         'xs' | 'sm' | 'md' — kol-control size + matched mono type class (xs = the panel step, 2026-09-01)
  * @param {string}   variant      'filled' | 'ghost' | 'outline' — kol-control variant, same chrome as Input (ignored when bare/expanding)
  * @param {string}   tone         'default' | 'inverse' — the dark chip for a washed plane (ControlToneInverse, 2026-08-27); on the expanding pill it is the OPEN fill
  * @param {boolean}  bare         borderless inline field for overlay panels (full width, no shell chrome; keeps icon/clear/chip slots)
@@ -70,7 +70,7 @@ import Kbd from '../atoms/Kbd.jsx'
  *   ADJACENT  the leading glyph inside an open field, sitting in the input's
  *             line box beside the query text. 14 / 16 / 18.
  *
- * The flat `{ sm: 14, md: 14 }` it used to carry was the ADJACENT sm rung
+ * The flat `{ sm: 14, md: 14 }` it used to carry was the ADJACENT sm step
  * frozen for both sizes — right ladder, no size. */
 const SIZE_TYPE = { xs: 'kol-mono-8', sm: 'kol-mono-12', md: 'kol-mono-14' }
 
@@ -110,9 +110,10 @@ export default function SearchInput({
     if (expanding && isOpen) inputRef.current?.focus()
   }, [expanding, isOpen])
 
-  /* the pinned squares, 01-foundations/09-sizes.md — 22 · 26 · 32 · 40, read from the theme's
-   * `--kol-ctl-*` so the touch rung (D5, 2026-09-29) grows them with every other control */
-  const square = `var(--kol-ctl-${['xs', 'sm', 'md', 'lg'].includes(size) ? size : 'md'})`
+  /* the pinned squares, 01-foundations/09-sizes.md — 22 · 24 · 32 · 40, read from the theme's
+   * `--kol-ctl-*` so the touch step (D5, 2026-09-29) grows them with every other control */
+  /* the icon button's square where a theme sets one (`--kol-btn-h`, kolbox's 24), so the glyph sits in the close's frame */
+  const square = `var(--kol-btn-h, var(--kol-size-${['xs', 'sm', 'md', 'lg'].includes(size) ? size : 'md'}))`
   /* THE OPEN FIELD'S HEIGHT IS ITS OWN KNOB, defaulting to the square.
    *
    * /work's pill is `h-9` open AND closed, sitting level with a 36px toggle —
@@ -160,14 +161,14 @@ export default function SearchInput({
         ref={shellRef}
         /* THE FILL BELONGS TO THE FIELD, NOT THE TRIGGER. At rest this is a
            glyph you click, and it must read as one — bare, exactly like the
-           filter icon it sits beside. `bg-fg-04` was unconditional, so the
+           filter icon it sits beside. `bg-ui-field` was unconditional, so the
            collapsed pill rendered as a filled circle next to a bare glyph and
            the pair looked like two different kinds of control. */
         /* THE SQUARE FOLLOWS THE LADDER, and it follows `size` like every other
-           control: 22 · 26 · 32 · 40 (01-foundations/09-sizes.md). This was a
+           control: 22 · 24 · 32 · 40 (01-foundations/09-sizes.md). This was a
            hardcoded 36 — the LG square — so an expanding search sat beside a
            `kol-btn-md` filter button at two different sizes. */
-        className={`kol-expand flex items-center rounded-full ${isOpen ? `kol-expand--open ${toneClass(tone)}` : ''} ${className}`.replace(/\s+/g, ' ').trim()}
+        className={`kol-expand flex items-center rounded-[var(--kol-expand-r,9999px)] ${isOpen ? `kol-expand--open ${toneClass(tone)}` : ''} ${className}`.replace(/\s+/g, ' ').trim()}
         style={{ height: isOpen ? fieldH : square, width: isOpen ? expandedWidth : square }}
       >
         {/* THE GLYPH IS THE CLOSED STATE, and only that (user ruling
@@ -177,7 +178,7 @@ export default function SearchInput({
         {glyphIn && !isOpen && (
           <button
             type="button"
-            className="flex items-center justify-center rounded-full text-auto flex-shrink-0 border border-transparent transition-colors hover:border-oq-08"
+            className="kol-expand-trigger flex items-center justify-center rounded-[var(--kol-expand-trigger-r,9999px)] text-auto flex-shrink-0 border border-transparent transition-colors hover:border-ui-line"
             style={{ width: square, height: square }}
             onClick={() => setOpen(true)}
             aria-label={triggerLabel}
@@ -199,7 +200,8 @@ export default function SearchInput({
             placeholder={placeholder}
             spellCheck={false}
             className={`bg-transparent outline-none ${SIZE_TYPE[size] ?? SIZE_TYPE.md} flex-1 text-oq-80 caret-current px-4 min-w-0 appearance-none [&::-webkit-search-cancel-button]:hidden`}
-            onKeyDown={(e) => { if (e.key === 'Escape') setOpen(false) }}
+            /* the field's Escape is the field's: it stops before the document, so a window holding the search stays open (MediaPicker, 2026-12-06) */
+            onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false) } }}
             {...inputProps}
           />
         )}
@@ -211,7 +213,7 @@ export default function SearchInput({
       /* kol-control--bare: zero-chrome marker so the theme's coarse-pointer
        * 16px floor covers this body plan too (OverlaySearchFieldZoomsIOS).
        * Chrome off, geometry on: the size's padding + a transparent 1px ring
-       * land it on the 22 · 26 · 32 · 40 ladder like the shell (09-sizes) */
+       * land it on the 22 · 24 · 32 · 40 ladder like the shell (09-sizes) */
       ? `kol-control--bare kol-control-${size} flex w-full border border-transparent gap-2`
       : `kol-control${variant ? ` kol-control--${variant}` : ''} kol-control-${size} gap-2${toneClass(tone) ? ` ${toneClass(tone)}` : ''}`,
     'items-center cursor-text',
@@ -222,7 +224,7 @@ export default function SearchInput({
   /* Same height pin as Input: Chromium sizes an <input> from font metrics,
    * not CSS line-height, so without this the shell lands ~0.5px tall.
    * h-4 / h-[18px] match the kol-mono-12 / -14 line-heights. On TOUCH the input types 16 / 22 (the
-   * touch rung, D5 2026-09-29), and this utility out-ranked the theme's coarse rule — 16px text in a
+   * touch step, D5 2026-09-29), and this utility out-ranked the theme's coarse rule — 16px text in a
    * 16px line in a 26px box; `pointer-coarse:` carries the 22 so the box grows with its row. */
   const heightCls = `${size === 'sm' ? 'h-4' : 'h-[18px]'} pointer-coarse:h-[22px]`
 
@@ -248,7 +250,7 @@ export default function SearchInput({
       ) : (
         <span
           aria-hidden="true"
-          className={`flex items-center shrink-0 ${bare ? 'text-oq-48' : 'text-auto opacity-50'}`}
+          className={`kol-search-input-glyph flex items-center shrink-0 ${bare ? 'text-meta' : 'text-auto opacity-50'}`}
         >
           {/* ADJACENT — this glyph sits in the field's line box beside the query */}
           <IconLoader name="search" size={iconSize ?? glyphSize(size)} />

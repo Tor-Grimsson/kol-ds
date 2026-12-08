@@ -5,7 +5,7 @@ import React from 'react'
  *
  *   variant="bare" (default) — label + track, no box
  *   variant="primary"        — filled shell (surface-secondary), button geometry
- *   variant="outline"        — bordered shell (border-oq-16), button geometry
+ *   variant="outline"        — bordered shell (border-ui-line), button geometry
  *   ONE SWITCH, ITS LOOK THE THEME'S (plan-2026-11-29-one-set-fold W2 run 2): the track, the knob, its travel and
  *                              colours, the bare switch's hit box and the focus line are `--kol-switch-*` (kol-theme
  *                              kol-components-atoms.css, Toggle Switch); the default theme leaves them unset and draws what
@@ -15,8 +15,8 @@ import React from 'react'
  *                              are in `_tmp/2026-11-29-one-set-fold/`). Every switch is role="switch" with aria-checked.
 
  *   size="xs" / "sm" / "md" (default) / "lg" — shells match button heights
- *     (22/26/32/40); the track scales with size in all variants. xs is the
- *     panel rung (2026-09-01).
+ *     (22/24/32/40); the track scales with size in all variants. xs is the
+ *     panel step (2026-09-01).
  *
  * `label` (and its `hint`) is DEPRECATED 2026-11-12 (plan-2026-11-12-one-header W6.1, LAW 17 — the user: *"illegal
  * toggleswitch that has LABEL!! no toggle with label is LABELEDCONTROL"*): a switch is the bare control; its words are a

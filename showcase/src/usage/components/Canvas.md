@@ -13,8 +13,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 3 | 2 | `kol-fxr/src/editor/compose/CanvasArea.jsx` |
-| 3 | 1 | `kol-foundry/tools/kol-typelab/src/lab/views/Frame.jsx` |
-| 3 | 1 | `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx` |
+| 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/lab/views/Frame.jsx` |
+| 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 | 3 | 1 | `kol-fxr/src/pages/DevType.jsx` |
 | 3 | 1 | `kol-fxr/src/typelab/views/Frame.jsx` |
 
@@ -26,7 +26,7 @@ import { Canvas } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
 <Canvas {...canvasProps} fit={{ l: 24, r: 24 }} fitWidth={widest} zoomTo={zoomTo} layout={layout} caret={caret} edited={edited}
@@ -49,7 +49,7 @@ From `kol-fxr/src/pages/DevType.jsx`:
           fit={{ l: 24, r: 24 }} onSelect={() => {}} onEdit={() => {}} />
 ```
 
-From `kol-foundry/tools/kol-typelab/src/lab/views/Frame.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/lab/views/Frame.jsx`:
 
 ```jsx
 <Canvas {...canvasProps} layout={layout} params={params} frameT={{ z: s, x: w / 2 - 290 * s, y: base }} specFull />

@@ -33,7 +33,7 @@ const GROUPS = [
 ]
 function GroupsMenu() {
   const [anchor, setAnchor] = useState(null)
-  const [open, setOpen] = useState(true)
+  const [open, setOpen] = useState(false)
   return (
     <div className="flex min-h-[380px] w-full items-start justify-center">
       <span ref={setAnchor}><Button pressed={open} onClick={() => setOpen(!open)}>Menu</Button></span>
@@ -62,21 +62,21 @@ export default function MenuPreview({ variant = 'rows', tone, align = 'start' })
   )
   if (variant === 'tall') return (
     <div className={`flex min-h-[380px] w-full items-start justify-center ${toneWrap(tone)}`}>
-      <Menu align={align} defaultOpen stayOpen size="lg" minWidth={224} items={TALL}
+      <Menu align={align} size="lg" minWidth={224} items={TALL}
         trigger={({ open, props }) => <MenuTrigger open={open} chevron {...props}>More</MenuTrigger>} />
     </div>
   )
   /* head (2026-12-03): a lg trigger with a leading Avatar and the chevron, the menu headed by the avatar over the name */
   if (variant === 'head') return (
     <div className={`flex min-h-[380px] w-full items-start justify-center ${toneWrap(tone)}`}>
-      <Menu align={align} defaultOpen stayOpen minWidth={232} items={ROWS}
+      <Menu align={align} minWidth={232} items={ROWS}
         head={<MenuHead avatar={<Avatar initial="K" size="md" />} label="Kolkrabbi" />}
         trigger={({ open, props }) => <MenuTrigger open={open} size="lg" leading={<Avatar initial="K" size="24" ring />} chevron {...props}>Kolkrabbi</MenuTrigger>} />
     </div>
   )
   return (
     <div className={`flex min-h-[380px] w-full items-start justify-center ${toneWrap(tone)}`}>
-      <Menu key={variant + align} align={align} defaultOpen stayOpen minWidth={variant === 'search' ? 280 : 224}
+      <Menu key={variant + align} align={align} minWidth={variant === 'search' ? 280 : 224}
         search={variant === 'search' ? {} : undefined} items={variant === 'search' ? PROPS : ROWS}
         trigger={({ open, props }) => <MenuTrigger open={open} {...props}>{variant === 'search' ? 'Properties' : 'Menu'}</MenuTrigger>} />
     </div>

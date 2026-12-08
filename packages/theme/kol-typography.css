@@ -24,17 +24,29 @@
  * ============================================================================= */
 
 /* the whole font, every width */
+/* The files are the Glyphs export, `~/dev/projects/kol-foundry/tg-collection/web/tg-rot/` (created 2026-11-12, ledger
+ * hashes TGRotVF 47a1681a5fcd, TGRotItalicVF 7490cc97afab), served by the app at /fonts/tg-typefaces/ as woff2 only (0.260.0).
+ * Each face has its italic twin from TGRotItalicVF, so an
+ * italic is the drawn italic, not the browser's slant (plan-2026-12-06-tg-fonts-woff2). */
 @font-face {
   font-family: "TG Rot";
-  src: url("/fonts/tg-typefaces/TGRotVF.ttf") format("truetype");
+  src: url("/fonts/tg-typefaces/TGRotVF.woff2") format("woff2");
   font-weight: 100 900;
   font-stretch: 64% 172%;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
+  font-family: "TG Rot";
+  src: url("/fonts/tg-typefaces/TGRotItalicVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 64% 172%;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
   font-family: "TG Rot Narrow";
-  src: url("/fonts/tg-typefaces/TGRotVF.ttf") format("truetype");
+  src: url("/fonts/tg-typefaces/TGRotVF.woff2") format("woff2");
   font-weight: 100 500;
   font-stretch: 87.4%;
   font-style: normal;
@@ -42,26 +54,58 @@
 }
 @font-face {
   font-family: "TG Rot Narrow";
-  src: url("/fonts/tg-typefaces/TGRotVF.ttf") format("truetype");
+  src: url("/fonts/tg-typefaces/TGRotItalicVF.woff2") format("woff2");
+  font-weight: 100 500;
+  font-stretch: 87.4%;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TG Rot Narrow";
+  src: url("/fonts/tg-typefaces/TGRotVF.woff2") format("woff2");
   font-weight: 700 900;
   font-stretch: 87.4%;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
+  font-family: "TG Rot Narrow";
+  src: url("/fonts/tg-typefaces/TGRotItalicVF.woff2") format("woff2");
+  font-weight: 700 900;
+  font-stretch: 87.4%;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
   font-family: "TG Rot Compact";
-  src: url("/fonts/tg-typefaces/TGRotVF.ttf") format("truetype");
+  src: url("/fonts/tg-typefaces/TGRotVF.woff2") format("woff2");
   font-weight: 100 900;
   font-stretch: 112.6%;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
+  font-family: "TG Rot Compact";
+  src: url("/fonts/tg-typefaces/TGRotItalicVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 112.6%;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
   font-family: "TG Rot Tight";
-  src: url("/fonts/tg-typefaces/TGRotVF.ttf") format("truetype");
+  src: url("/fonts/tg-typefaces/TGRotVF.woff2") format("woff2");
   font-weight: 672 900;
   font-stretch: 64%;
   font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TG Rot Tight";
+  src: url("/fonts/tg-typefaces/TGRotItalicVF.woff2") format("woff2");
+  font-weight: 672 900;
+  font-stretch: 64%;
+  font-style: italic;
   font-display: swap;
 }
 
@@ -317,7 +361,7 @@
 /* =============================================================================
  * HEADINGS — H1+H2 sans Narrow, H3-H5 sans Compact, weight 500.
  * 01 = H1 anchor (matches prose H1). The narrow/compact boundary moved down
- * one rung 2026-08-12 (HeadingTwoNarrow, user ruling: "make heading-02 narrow
+ * one step 2026-08-12 (HeadingTwoNarrow, user ruling: "make heading-02 narrow
  * not compact"). 03-06 use Compact for visual rhythm. The PROSE ramp is
  * untouched — it deliberately skips heading-02. 06 token defined; class
  * deferred until consumer.
@@ -438,13 +482,13 @@
 /* Display scale — D1 (hero), D2 (sub-hero), D3 (chapter title / .kol-prose-title alias).
  *
  * ON THE LADDER, NOT FIXED (ProseTitleFixedSize, kol-website 2026-09-01): these
- * three were the only display steps with no responsive rung — `.kol-prose-title`
+ * three were the only display steps with no responsive step — `.kol-prose-title`
  * set a real article title to four lines of 56px at 390 and spent the fold
  * before the first word of body. Each now reads the display token whose DESKTOP
  * value it already was (80 → display-01, 64 → display-tight-01, 56 → display-02),
  * CAPPED at that value with `min()`: below 768 they take the ladder's mobile step
  * (56 · 48 · 44), and from 768 up they are pixel-identical to before — the
- * ladder's third rung (96 · 72 · 64 at 1280) is deliberately not taken, a prose
+ * ladder's third step (96 · 72 · 64 at 1280) is deliberately not taken, a prose
  * title at 64 was never the design. Line-heights became the same ratios
  * (1 · 1.0625 · 1.07) so the leading follows the size. The ramp lives in the
  * token, as the ticket asked; the ceiling stays where the design was.

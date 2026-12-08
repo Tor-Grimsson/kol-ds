@@ -10,14 +10,23 @@ export const singular = (w) => {
   return w
 }
 
-/** Every occurrence of every term in `text`, as merged `[start, end]` ranges — for highlighting. */
+/** Every occurrence of every term in `text`, as merged `[start, end]` ranges — for highlighting. The ranges are
+ * indexes into `text` itself: folding changes a string's length (`…` folds to `...`, `é` to `e` and a mark), so the
+ * text is folded a character at a time and each folded character remembers where it came from. */
 export function highlightRanges(text = '', terms = []) {
-  const hay = norm(text)
+  let hay = '', at = 0
+  const from = [], to = []
+  for (const ch of String(text ?? '')) {
+    const n = norm(ch)
+    hay += n
+    for (let k = 0; k < n.length; k++) { from.push(at); to.push(at + ch.length) }
+    at += ch.length
+  }
   const ranges = []
   for (const t of terms) {
     const needle = norm(t)
     if (!needle) continue
-    for (let i = hay.indexOf(needle); i !== -1; i = hay.indexOf(needle, i + needle.length)) ranges.push([i, i + needle.length])
+    for (let i = hay.indexOf(needle); i !== -1; i = hay.indexOf(needle, i + needle.length)) ranges.push([from[i], to[i + needle.length - 1]])
   }
   ranges.sort((a, b) => a[0] - b[0])
   const merged = []

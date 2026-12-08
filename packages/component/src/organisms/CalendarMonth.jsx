@@ -29,7 +29,7 @@ export default function CalendarMonth({ month, today, events = [], weekdays = WE
   return (
     <div className={`overflow-hidden rounded-[var(--kol-app-menu-r)] bg-surface-primary ${className}`.trim()}>
       <div className="grid h-10 grid-cols-7 items-center">
-        {weekdays.map((d) => <span key={d} className="kol-app-ruler px-4 uppercase text-fg-64">{d}</span>)}
+        {weekdays.map((d) => <span key={d} className="kol-app-ruler px-4 uppercase text-body">{d}</span>)}
       </div>
       {weeks.map((ws) => {
         const we = addDays(ws, 6)
@@ -54,15 +54,15 @@ export default function CalendarMonth({ month, today, events = [], weekdays = WE
               const Cell = onSelect ? 'button' : 'div'
               return (
                 <Cell key={i} {...(onSelect ? { type: 'button', onClick: () => onSelect(day) } : {})}
-                  className={`flex items-start px-4 pt-[9px] text-left ${i >= 5 ? 'bg-fg-02' : ''} ${onSelect ? 'cursor-pointer hover:bg-fg-04 focus-visible:outline-none focus-visible:shadow-[inset_var(--kol-app-focus)]' : ''}`.trim()}>
-                  <span className={`kol-app-ruler inline-flex h-[25px] min-w-[25px] items-center justify-center rounded-full text-[11px] tabular-nums ${isToday ? '-ml-[7px] bg-[var(--kol-surface-on-primary)] text-[var(--kol-surface-primary)]' : out ? 'text-fg-40 justify-start' : 'text-fg-64 justify-start'}`}>
+                  className={`flex items-start px-4 pt-[9px] text-left ${i >= 5 ? 'bg-ui-field' : ''} ${onSelect ? 'cursor-pointer hover:bg-ui-field focus-visible:outline-none focus-visible:shadow-[inset_var(--kol-app-focus)]' : ''}`.trim()}>
+                  <span className={`kol-app-ruler inline-flex h-[25px] min-w-[25px] items-center justify-center rounded-full text-[11px] tabular-nums ${isToday ? '-ml-[7px] bg-[var(--kol-surface-on-primary)] text-[var(--kol-surface-primary)]' : out ? 'text-meta justify-start' : 'text-body justify-start'}`}>
                     {day.getDate()}
                   </span>
                 </Cell>
               )
             })}
             {bars.map((b, i) => (
-              <span key={i} className="kol-app-label pointer-events-none absolute flex h-4 items-center truncate rounded-[var(--kol-radius-4)] bg-fg-16 px-2 text-[10px] leading-none text-fg-emphasis"
+              <span key={i} className="kol-app-label pointer-events-none absolute flex h-4 items-center truncate rounded-[var(--kol-radius-4)] bg-ui-field-strong px-2 text-[10px] leading-none text-fg-emphasis"
                 style={{ top: 38 + b.lane * 20, left: `calc(${(b.a / 7) * 100}% + 8px)`, width: `calc(${((b.b - b.a + 1) / 7) * 100}% - 16px)` }}>
                 {b.label}
               </span>

@@ -1,5 +1,6 @@
 import { LabeledControlSection, SettingsChoice, SettingsRow, SettingsSwitch } from './SettingsPanel.jsx'
 import Slider from '../molecules/Slider.jsx'
+import Kbd, { KbdKeys } from '../atoms/Kbd.jsx'
 
 /* A STRING VALUE WEARS THE DS'S CLASS (user 2026-10-24, on Mirror's settings rail: *"YOU ARE USING A HELPER text for
  * paragraphs"* — *"THIS SHOULDNT BE POSSIBLE if you were using a preset"*). A consumer that hands rows as data never
@@ -12,6 +13,8 @@ const textValue = (v) => <span className="kol-mono-12 text-body">{v}</span>
 const notes = (note) => (Array.isArray(note) ? note : [note]).map((n, i) => <p key={i} className="kol-mono-12 text-meta">{n}</p>)
 /* the typed controls — the DS's, in the surface's tone; `render` stays the escape hatch for a control the DS has no word for */
 const control = (row) => {
+  /* a shortcut row's key is the skin's own key mark, unaltered, one cap per key (plan-2026-12-08-default-on-roles 13.7) */
+  if (row.type === 'key') return isText(row.value) ? <KbdKeys keys={row.value} /> : <Kbd>{row.value}</Kbd>
   if (row.type === 'choice') return <SettingsChoice options={row.options ?? []} value={row.value} onChange={row.onChange} ariaLabel={row.ariaLabel ?? (typeof row.label === 'string' ? row.label : undefined)} />
   if (row.type === 'switch') return <SettingsSwitch on={!!row.on} onChange={row.onChange} disabled={row.disabled} disabledHint={row.disabledHint} label={row.ariaLabel ?? (typeof row.label === 'string' ? row.label : undefined)} />
   /* a slider row (review 2, 2026-10-25 — the Stage's parameters in H): the DS Slider across the value column, the track
@@ -35,7 +38,7 @@ const rowAlign = (row, fallback) => row.align ?? (row.type === 'choice' || row.t
  * 160px label column — and every surface looped over them itself: kol-fxr's
  * `AppSettingsSections`, the settings page, the drawer, the shortcuts sheet.
  * Four hand-written loops over one anatomy is how the sheet ended up with a
- * plain `text-fg-32` heading and `fg-96` combos while the page two clicks away
+ * plain `text-meta` heading and `fg-96` combos while the page two clicks away
  * had eyebrows and `fg-32`.
  *
  * THE SECTIONS ARE A VALUE, so one declaration feeds every frame that shows
@@ -60,7 +63,7 @@ const rowAlign = (row, fallback) => row.align ?? (row.type === 'choice' || row.t
  * TYPED ROWS (user 2026-10-24, on FXR's rail drawing its own sunken dropdown beside the reference's: *"we are literally
  * avoiding this custom per repo shit"*): a row names its CONTROL as data and this draws it — `{ type: 'choice', options,
  * value, onChange, ariaLabel? }` is a `SettingsChoice`, `{ type: 'switch', on, onChange, disabled?, disabledHint? }` a
- * `SettingsSwitch`, `{ type: 'slider', min, max, step, value, onChange }` the DS `Slider` (review 2, 2026-10-25) — in
+ * `SettingsSwitch`, `{ type: 'key', value }` the value a `Kbd` (a shortcut), `{ type: 'slider', min, max, step, value, onChange }` the DS `Slider` (review 2, 2026-10-25) — in
  * the surface's tone, never the consumer's. The Hub's rail takes typed rows and refuses `render`.
  *
  * `divided` puts the hairline above a section — pass it on EVERY section, the

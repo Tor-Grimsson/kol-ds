@@ -72,7 +72,7 @@ const shell = readFileSync(SHELL, 'utf8')
 /* CANVAS specifically, not any --kol-content-* (2026-07-31). `shell` here was
  * real code that could never fire: the middle grid track is the viewport minus
  * both rails, both gutters and the chrome inset, so it never reaches the frame
- * value and every page inherited the raw window. The rung that binds the main
+ * value and every page inherited the raw window. The step that binds the main
  * column is canvas. */
 const CAP = /max-w-\[var\(--kol-content-canvas\)\]/
 const ANY_CONTENT_CAP = /max-w-\[var\(--kol-content-/

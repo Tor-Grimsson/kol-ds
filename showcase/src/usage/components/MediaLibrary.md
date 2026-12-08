@@ -12,7 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-branding/apps/brand-hub/src/App.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/hub/App.jsx` |
 | 3 | 1 | `kol-branding/fixtures/media-fixture/src/tool.jsx` |
 | 3 | 1 | `kol-branding/fixtures/media-fixture/src/wiring.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-deck/src/SlideInspector.jsx` |
@@ -79,7 +79,7 @@ From `kol-website/apps/record/src/brand/pages/Library.jsx`:
       />
 ```
 
-From `kol-branding/apps/brand-hub/src/App.jsx`:
+From `kol-branding/apps/brand/src/hub/App.jsx`:
 
 ```jsx
 <MediaLibrary variant="explorer" {...media.props} {...tool.props} settings={view} onSettingsChange={setView} prefix={prefix} onPrefix={setPrefix} className="gap-10" />

@@ -51,6 +51,10 @@ import IconGlyph from '../utilities/IconGlyph.jsx'
  * @param {ReactNode} media        a mark above the eyebrow (a logo, an SVG) — with a `level` only
  * @param {ReactNode} meta         a fact at the far end of the HEADLINE's row (float-everything W9 row 140, 2026-11-04 —
  *                    `Website traffic · kolkrabbi.io · Umami`): the source or scope, in mono on fg-64 (`kol-mono-12 text-meta`), baseline-aligned with the title. Unset, nothing
+ * @param {string}    [metaClass]  the meta's class, replacing `kol-mono-12 text-meta` whole (plan-2026-12-06-folio-home W1.1)
+ * @param {boolean}   [inline=false]  the numbered section head (apps/folio's, plan-2026-12-06-folio-home W1.1): the eyebrow,
+ *                    the headline and the meta on one baseline row, `gap` apart and in that order, the meta right after the
+ *                    headline; body and actions are not drawn
  */
 export const HEADLINE_ROLE = {
   pull: 'kol-section-text-pull',
@@ -73,10 +77,10 @@ export const SECTION_TEXT_LEVELS = {
   section: { title: 'kol-sans-display-03', lede: 'kol-header-lede-section', as: 'h2' },
   /* content (DevSectionHeader, kol-fxr 2026-10-22 — the user's approved look: *"maybe title and description is
    * one step bigger?"*; never `kol-helper-*` for a paragraph) */
-  content: { title: 'kol-sans-heading-04', lede: 'kol-sans-body-01 text-fg-64', eyebrow: 'kol-eyebrow text-fg-48', as: 'h3', gap: 'gap-2', mb: '16px', measure: '64ch' },
+  content: { title: 'kol-sans-heading-04', lede: 'kol-sans-body-01 text-body', eyebrow: 'kol-eyebrow text-meta', as: 'h3', gap: 'gap-2', mb: '16px', measure: '64ch' },
   /* document (DocumentIndexFigma, kol-atlas 2026-10-31) — the Research page header, the workspace sheet's: 36/1.2 bold
    * display face at −0.005em, 12 under it; the lede 15/1.6 in the body face to a 724 edge */
-  document: { title: 'font-[family-name:var(--kol-font-family-sans)] text-[36px] font-bold leading-[1.2] tracking-[-0.005em]', lede: 'm-0 font-[family-name:var(--kol-font-family-sans-neutral)] text-[15px] leading-[1.6] text-fg-96', measure: '724px' },
+  document: { title: 'font-[family-name:var(--kol-font-family-sans)] text-[36px] font-bold leading-[1.2] tracking-[-0.005em]', lede: 'm-0 font-[family-name:var(--kol-font-family-sans-neutral)] text-[15px] leading-[1.6] text-scream', measure: '724px' },
 }
 
 function SectionTextDefault({
@@ -111,7 +115,7 @@ function SectionTextDefault({
    * the block 10px taller — measured across two apps, and the masthead is the
    * one block every page shares, so a page with a control cluster sat lower
    * than one without. `h-0 self-center` makes the children overflow a
-   * zero-height box symmetrically; the row's height is the TEXT's, at any rung.
+   * zero-height box symmetrically; the row's height is the TEXT's, at any step.
    * Horizontal layout is untouched, so a long body cannot run under the
    * controls (PageHeaderTrailingSlot / PageHeaderActionsGrowsBlock, carried in
    * from `PageHeader` when it became a composition of this base). */
@@ -128,13 +132,15 @@ function SectionTextDefault({
   level,
   media,
   meta,
+  metaClass = 'kol-mono-12 text-meta',
+  inline = false,
 }) {
   /* a LEVEL fills the header defaults; an explicit prop always wins */
   const variant = variantProp ?? level
   const L = variant ? SECTION_TEXT_LEVELS[variant] ?? SECTION_TEXT_LEVELS.page : null
   const Headline = headlineAs ?? L?.as ?? (L ? 'h1' : 'h2')
   if (L) {
-    headlineClass = `text-fg-96 ${headlineClass ?? L.title}`
+    headlineClass = `text-scream ${headlineClass ?? L.title}`
     bodyClass ??= `${L.lede} min-w-0`
     actionsClass ??= 'flex items-center gap-4'
     actionsPlacement ??= 'inline'
@@ -157,10 +163,20 @@ function SectionTextDefault({
    * *"more aligned like 'Studio'"* — it sat on the subtitle's line); centred on the title, not on its baseline */
   const headRow = actionsPlacement === 'head' && !!actions && !!headline
   const inlineHead = (actionsPlacement === 'inline' && !!actions && !body && !!headline) || headRow
+  if (inline) {
+    const H = headlineAs ?? 'h2'
+    return (
+      <div className={`kol-section-text flex items-baseline whitespace-nowrap ${gap ?? 'gap-4'} ${className}`.trim()} style={style}>
+        {eb != null && <span className={cls(`kol-section-text-eyebrow ${eyebrowClass ?? labelClass ?? 'kol-helper-12 text-meta'}`, 'eyebrow')}>{eb}</span>}
+        <H className={cls(`kol-section-text-headline ${headlineClass ?? (HEADLINE_ROLE[headlineSize] ?? HEADLINE_ROLE['heading-02'])}`, 'headline')}>{headline}</H>
+        {meta != null && <span className={metaClass}>{meta}</span>}
+      </div>
+    )
+  }
   const titleNode = headline && <Headline className={cls(`kol-section-text-headline ${headlineClass ?? (HEADLINE_ROLE[headlineSize] ?? HEADLINE_ROLE['heading-02'])}${headlineCase === 'upper' ? ' kol-section-text-caps' : ''}`, 'headline')} style={slotStyle.headline}>{headline}</Headline>
   /* `meta` rides the headline's row, at its far end */
   const headlineNode = titleNode && meta
-    ? <div className="flex self-stretch items-baseline justify-between gap-6">{titleNode}<span className={`kol-mono-12 text-meta shrink-0`}>{meta}</span></div>
+    ? <div className="flex self-stretch items-baseline justify-between gap-6">{titleNode}<span className={`${metaClass} shrink-0`}>{meta}</span></div>
     : titleNode
   const bodyNode = body && (typeof body === 'string'
     ? <p className={cls(bodyClass, 'body')} style={slotStyle.body}>{body}</p>

@@ -4,18 +4,18 @@ import { IconLoader } from '@kolkrabbi/kol-component'
 
 /**
  * RailSection — THE rail ladder. One component owns every rail header, at
- * every rung, in both rails.
+ * every step, in both rails.
  *
  * WHY IT EXISTS (user ruling 2026-08-01). The rails already had a class per
- * rung — `.shell-sidebar-toggle` (L1), `.shell-nav-group-header` (L2),
+ * step — `.shell-sidebar-toggle` (L1), `.shell-nav-group-header` (L2),
  * `.shell-nav-item` (L3) — and drifted anyway, because a class is vocabulary
  * and not grammar. Nothing declared the three a LADDER, and every affordance
- * that hangs off a rung (the count, the collapse, the chevron) was hand-typed
+ * that hangs off a step (the count, the collapse, the chevron) was hand-typed
  * at each call site. So the right rail put its count on L1 and the left rail
  * put its count on L2, and the user had to catch it in a screenshot.
  *
- * L3 is the proof of the fix: it is the only rung a component already owned
- * (`DocsToc`), and it is the only rung that never drifted.
+ * L3 is the proof of the fix: it is the only step a component already owned
+ * (`DocsToc`), and it is the only step that never drifted.
  *
  * THE LADDER
  *
@@ -30,27 +30,27 @@ import { IconLoader } from '@kolkrabbi/kol-component'
  *
  * THE RULES THIS COMPONENT ENFORCES BY CONSTRUCTION
  *
- *   - A rung's class is chosen here, never at the call site. Same rung in
+ *   - A step's class is chosen here, never at the call site. Same step in
  *     either rail is literally the same string.
- *   - The COUNT is placed by the rung, not by the caller. You cannot put it in
+ *   - The COUNT is placed by the step, not by the caller. You cannot put it in
  *     the wrong place because you never write the span.
  *   - L1 SAYS WHETHER IT IS FOLDED (2026-09-28, reversing the 2026-08-01 "no
  *     chevron at L1"): a collapsed eyebrow read as an EMPTY category — "it just
  *     has an interaction, but no states or indicator of folded content". The
  *     state glyph sits at the row's END (the eyebrow's text keeps the rail's
  *     left edge), and a collapsed L1 shows how much it is hiding. L2 keeps its
- *     leading chevron: the rung where a caret means "there is a subtree here".
- *   - The box (padding + margin) belongs to the rung class alone. Nothing here
+ *     leading chevron: the step where a caret means "there is a subtree here".
+ *   - The box (padding + margin) belongs to the step class alone. Nothing here
  *     sets y-spacing inline; see the eyebrow-box law in kol-components-workshop.css.
  *
  * `pnpm validate:rails` R4 asserts that rail headers come from here.
  *
- * @param {1|2}      level        which rung. L3 rows are links, not sections.
+ * @param {1|2}      level        which step. L3 rows are links, not sections.
  * @param {string}   label        header text, rendered verbatim (casing is authored)
  * @param {number}   [count]      leaf rows this section contains — L1 counts the
  *                                whole subtree, L2 counts its own children
  * @param {string}   [to]         L2: make the LABEL a link (the rest of the row
- *                                still toggles). Non-collapsible rungs: the whole
+ *                                still toggles). Non-collapsible steps: the whole
  *                                row is the link. Ignored on a collapsible L1 —
  *                                the eyebrow is a pure two-way toggle (2026-08-09)
  * @param {boolean}  [collapsible=true]  false → a static header, no toggle, no aria
@@ -81,7 +81,7 @@ export default function RailSection({
   const isCollapsed = isControlled ? collapsed : internal
   const toggle = isControlled ? onToggle : () => setInternal((c) => !c)
 
-  /* The rung decides the class. This is the single line that used to live at
+  /* The step decides the class. This is the single line that used to live at
    * four call sites in two rails, spelled differently at each. */
   const headerClass = level === 1
     ? 'shell-sidebar-toggle kol-doc-eyebrow'
@@ -162,7 +162,7 @@ export default function RailSection({
   )
 
   if (!collapsible) {
-    /* A rung with nothing to expand is not a section — it is a row that goes
+    /* A step with nothing to expand is not a section — it is a row that goes
      * somewhere. It used to render as a header anyway: a chevron rotating over
      * an empty body that never navigated, so "Icons" and "Components" did
      * nothing when clicked. With `to` the WHOLE row is the link (the label

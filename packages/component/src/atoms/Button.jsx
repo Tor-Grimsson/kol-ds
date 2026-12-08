@@ -14,8 +14,8 @@ import { InTooltip, Tooltip } from '../utilities/Popover.jsx'
  *
  * @param {Object} props
  * @param {ReactNode} props.children - Button content
- * @param {'accent'|'danger'|'nav'|'tab'|'tab-filled'|'bare'|'field'} props.variant - `field` (kol-fxr's paint, effect and style rows, 2026-12-03) is a button that looks like a field and opens a popover: left-aligned, fills its cell, the label truncates, an `iconComponent` node is its leading swatch; `pressed` (or `aria-expanded`) draws a 1px accent line inside. `bare` is a pressable surface with no button chrome (a tile, a bar row — the caller draws it). The intent; the GROUND is `tone`. `tab` is the tab chip (2026-10-02): quiet text at rest, a soft filled chip while `pressed`. `tab-filled` (2026-10-29) shows its chip at rest (oq-04), brighter on hover (oq-08) and brightest selected (oq-16). `primary · secondary · outline · ghost · grey · control` are deprecated aliases of tones (2026-10-01, on the retirement ledger): pass `tone` — `secondary` is `tone="inverted"`, `control` is `tone="ghost"`, the rest keep their name. Visual variant. UNSET (the default) inherits the tone of the nearest `kol-tone-*` wrapper, else renders primary; the five ground variants are aliases of `tone`. `danger` is the destructive treatment (--ui-error fill); `nav` is the chrome rung — transparent, oq-64 ink, one step brighter than `ghost`; `control` is an alias for `ghost` (legacy call-sites).
- * @param {'xs'|'sm'|'md'|'lg'} props.size - Button size (default: 'md'); xs is the panel rung (ControlsXsRung, 2026-09-01) — kol-mono-8 in a 22px shell (20 icon-only), opt-in by prop
+ * @param {'accent'|'danger'|'nav'|'tab'|'tab-filled'|'bare'|'field'} props.variant - `field` (kol-fxr's paint, effect and style rows, 2026-12-03) is a button that looks like a field and opens a popover: left-aligned, fills its cell, the label truncates, an `iconComponent` node is its leading swatch; `pressed` (or `aria-expanded`) draws a 1px accent line inside. `bare` is a pressable surface with no button chrome (a tile, a bar row — the caller draws it). The intent; the GROUND is `tone`. `tab` is the tab chip (2026-10-02): quiet text at rest, a soft filled chip while `pressed`. `tab-filled` (2026-10-29) shows its chip at rest (oq-04), brighter on hover (oq-08) and brightest selected (oq-16). `primary · secondary · outline · ghost · grey · control` are deprecated aliases of tones (2026-10-01, on the retirement ledger): pass `tone` — `secondary` is `tone="inverted"`, `control` is `tone="ghost"`, the rest keep their name. Visual variant. UNSET (the default) inherits the tone of the nearest `kol-tone-*` wrapper, else renders primary; the five ground variants are aliases of `tone`. `danger` is the destructive treatment (--ui-error fill); `nav` is the chrome step — transparent, oq-64 ink, one step brighter than `ghost`; `control` is an alias for `ghost` (legacy call-sites).
+ * @param {'xs'|'sm'|'md'|'lg'} props.size - Button size (default: 'md'); xs is the panel step (ControlsXsStep, 2026-09-01) — kol-mono-8 in a 22px shell (20 icon-only), opt-in by prop
  * @param {string} props.iconLeft - Icon name to display on the left
  * @param {string} props.iconRight - Icon name to display on the right
  * @param {string} props.iconLeftHover - Icon to show on hover (left position)
@@ -26,7 +26,7 @@ import { InTooltip, Tooltip } from '../utilities/Popover.jsx'
  * @param {boolean} props.animateIcon - Disable default hover states to focus on icon animation
  * @param {boolean} props.quiet - Dimmed at rest, brightens on hover; stays dimmed when disabled. For secondary icon-only chrome.
  * @param {number} props.iconSize - Size of the icon in pixels (default: auto by size — SOLO when iconOnly, ADJACENT otherwise)
- * @param {boolean} props.narrow - a labelled button 8 in at the sides (`--kol-btn-px-narrow`) instead of its rung's padding: Figma's file browser at lg, 32 tall and 8 in (ButtonIconOnlyOutlineKolbox follow-up, kol-fxr 2026-12-03); folio's lg keeps 12, so both ship.
+ * @param {boolean} props.narrow - a labelled button 8 in at the sides (`--kol-btn-px-narrow`) instead of its step's padding: Figma's file browser at lg, 32 tall and 8 in (ButtonIconOnlyOutlineKolbox follow-up, kol-fxr 2026-12-03); folio's lg keeps 12, so both ship.
  * @param {'sm'|'full'} props.radius - sm (default, the system's radius token) | full (a full round). Two values, nothing between — mirrors IconFrame, and a round control is its own chrome idiom (edge-straddling controls, avatars), the only sanctioned exception to the hard radius invariant.
  * @param {number} props.iconGap - Gap between icon and text (default: 8)
  * @param {string} props.href - Link destination (makes it an <a>)
@@ -95,18 +95,18 @@ const Button = ({
   /* `variant="bare"` (MetricRebuild, 2026-10-31): a pressable SURFACE — a stat tile, a bar row, a column head — that
    * draws itself. No kol-btn chrome (ground, size, type, radius); the button keeps its type, the KOL focus ring
    * (`kol-menu-btn`, as MenuItem's rows) and `disabled`;
-   * `kol-menu-btn--bare` keeps it out of the touch rung, so its type holds on every pointer. For a control that looks like a button, use any other variant. */
+   * `kol-menu-btn--bare` keeps it out of the touch step, so its type holds on every pointer. For a control that looks like a button, use any other variant. */
   if (variant === 'bare') {
     return <button type={type} onClick={onClick} disabled={disabled} className={`kol-menu-btn kol-menu-btn--bare ${className}`.trim()} style={style} {...props}>{children}</button>
   }
   // Two ladders, split on whether a label sits beside the glyph. An icon-only
   // button is a solo glyph in a pinned square, so it takes SOLO (16/20/24) —
   // it took the text-adjacent ladder until component 0.20.0, which put a 14px
-  // glyph in a 28px square at `sm`. `iconSize` still overrides either; unset, the
-  // theme may set one size for every rung (`--kol-btn-icon`, kolbox 16).
+  // glyph in a 28px square at `sm`. `iconSize` still overrides either.
   const resolvedIconSize = iconSize ?? glyphSize(size, Boolean(iconOnly))
-  /* a theme may give the lg icon-only glyph its own size (`--kol-btn-icon-solo-lg`, kolbox 20 in its 32 square) */
-  const themeIcon = iconOnly && size === 'lg' ? `var(--kol-btn-icon-solo-lg, var(--kol-btn-icon, ${resolvedIconSize}px))` : `var(--kol-btn-icon, ${resolvedIconSize}px)`
+  /* the glyph is the ladder's for the step (`--kol-glyph-solo-*`, `--kol-glyph-adj-*`), which a skin's density re-maps;
+   * a caller's group may pin one (`--kol-btn-icon`, the icon ButtonGroup's 14) */
+  const themeIcon = `var(--kol-btn-icon, var(--kol-glyph-${iconOnly ? 'solo' : 'adj'}-${size}, ${resolvedIconSize}px))`
   const glyphBox = iconSize != null ? iconSize : themeIcon
 
   // `control` is a legacy alias for `ghost` (kept so web call-sites passing
@@ -119,7 +119,7 @@ const Button = ({
    * set gets its tone "already set". An explicit variant stamps its class,
    * which is an alias of the tone (primary · secondary · outline · ghost ·
    * grey) or its own bundle (nav · danger · accent); `nav` is ghost's chrome
-   * rung, oq-80 ink + aria-current — it had lived in the theme with no
+   * step, oq-80 ink + aria-current — it had lived in the theme with no
    * component able to emit it, the direct cause of the four-container header. */
   /* An UNKNOWN variant is a typo, not a request for the inverted fill — it fell back to
    * `kol-btn-secondary` (the text color as fill) until 2026-09-29, so a misspelt variant
@@ -176,9 +176,9 @@ const Button = ({
     const IconCmp = iconComponent || IconLoader
     /* your icons take the theme's size and line (`.kol-btn-svg`); a custom registry keeps the number it always got */
     const own = !iconComponent
-    /* a chevron's box is the theme's own (`--kol-btn-chevron`, kolbox 12); unset, any glyph's */
+    /* a chevron's box is 12 in every theme (the 8 glyph in it); a caller may set `--kol-btn-chevron` */
     const chev = own && iconSize == null && iconName?.startsWith('chevron-')
-    const s = !own ? resolvedIconSize : chev ? `var(--kol-btn-chevron, ${glyphBox})` : glyphBox
+    const s = !own ? resolvedIconSize : chev ? 'var(--kol-btn-chevron, 12px)' : glyphBox
     const cls = own ? `kol-btn-svg${chev ? ' kol-btn-chevron' : ''}` : undefined
 
     // If no hover icon, render single icon

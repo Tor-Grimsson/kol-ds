@@ -19,7 +19,7 @@ import { Button, TabsRow, usePopover, PopoverPanel } from '@kolkrabbi/kol-compon
  * @param {Array}  tabs       `[{ id, label, sections }]` (EXPRESSION_TABS, ADSR_TABS); a tab with
  *                            id `saved` renders the host's `saved` rows, and is hidden without them
  * @param {Array}  saved      `[code, label]` rows the host keeps (its library)
- * @param {'xs'|'sm'|'md'} size  the popover buttons' rung (default sm) — match the row they sit in
+ * @param {'xs'|'sm'|'md'} size  the popover buttons' step (default sm) — match the row they sit in
  */
 function Code({ text, onPick, onAppend }) {
   return (

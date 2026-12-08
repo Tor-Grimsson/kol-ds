@@ -2,8 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 30 across 22 files in 5 apps
-- **Weighted inbound:** 69★ across 22 edges — 3×4★ · 19×3★
+- **Real-world usages found:** 33 across 23 files in 5 apps
+- **Weighted inbound:** 73★ across 23 edges — 4×4★ · 19×3★
 - **Used in:** kol-atlas, kol-branding, kol-fxr, kol-mirror, kol-website
 
 ## Who depends on this
@@ -15,16 +15,16 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 4 | 3 | `kol-atlas/apps/website/src/site/components/IconLink.jsx` |
 | 4 | 3 | `kol-mirror/src/components/hall-of-mirrors/RoutingMatrix.jsx` |
 | 4 | 3 | `kol-mirror/src/components/mixer/ChannelMaster.jsx` |
+| 4 | 3 | `kol-website/apps/web/src/components/sections/foundry/FoundryNextKolbox.jsx` |
 | 3 | 2 | `kol-fxr/src/editor/home/RailFile.jsx` |
 | 3 | 2 | `kol-website/apps/web/src/components/foundry/GlyphMetricsGrid.jsx` |
 | 3 | 1 | `kol-atlas/apps/website/src/site/components/Button.jsx` |
 | 3 | 1 | `kol-atlas/apps/website/src/site/components/PriceCard.jsx` |
 | 3 | 1 | `kol-atlas/apps/website/src/site/components/Wide.jsx` |
 | 3 | 1 | `kol-atlas/apps/website/src/site/pages/Parts.jsx` |
-| 3 | 1 | `kol-branding/apps/identity/src/App.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/identity/App.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/DocumentLibrary.jsx` |
-| 3 | 1 | `kol-branding/packages/kol-styleguide/src/LayoutType.jsx` |
-| … | | _10 more_ |
+| … | | _11 more_ |
 
 ## Import
 
@@ -41,7 +41,7 @@ From `kol-atlas/apps/website/src/site/components/Button.jsx`:
       {icon && <Icon name={icon} size={16} />
 ```
 
-From `kol-branding/apps/identity/src/App.jsx`:
+From `kol-branding/apps/brand/src/identity/App.jsx`:
 
 ```jsx
 <Tag>{path}</Tag></div>

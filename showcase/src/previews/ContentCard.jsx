@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ActionButton, Button, ContentCard } from '@kolkrabbi/kol-component'
-/* a flat placeholder so the media (and its zoom rung) has something to render */
+/* a flat placeholder so the media (and its zoom step) has something to render */
 const bg = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><rect width="1600" height="900" fill="#6b7280"/></svg>')
 const img = <img src={bg} alt="" />
 
@@ -76,7 +76,7 @@ const slide = (title, i) => (
 /* ONE VARIANT AT A TIME, IN THE PICKER (2026-10-09 — user: "just show default and give options to
  * variants, thats the rule"). The five content KINDS plus canvas (2026-10-22 — the picker listed the old
  * alias names, default · print · work · typeface, and had no slide). */
-export const variants = ['file', 'catalog', 'slide', 'article', 'showcase', 'canvas', 'record']
+export const variants = ['file', 'catalog', 'slide', 'article', 'showcase', 'canvas', 'record', 'folio']
 
 /* THE PROPS NO SPECIMEN SHOWED (2026-10-22, "missing properties"), as the third axis: `specimens` is the
  * variant's own set; every other state draws that prop on the picked variant */
@@ -116,7 +116,7 @@ function Specimens({ variant }) {
   if (variant === 'article') return (
     <div className="flex w-full flex-col gap-8">
       {/* the HERO — the featured card riding a page's fold: header row (label · meta chips), media
-        * on the 1.02 zoom rung, display-03 title */}
+        * on the 1.02 zoom step, display-03 title */}
       <ContentCard variant="article" hero label="Featured" meta={['15 Aug 2026', '5 min read']} kicker={S.kicker} title={S.title} body={S.body} tags={['design-system', 'type']} media={img} href="#" onNavigate={(e) => e.preventDefault()} />
       <div className={grid}>
         {/* a titleClass override keeps the hover dim — the hook is behaviour, not voice; tags on a
@@ -174,6 +174,8 @@ const TALL = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.
 
 export default function ContentCardPreview({ variant = 'file', state = 'specimens' }) {
   /* record (kolbox's FileCard, the card a `file` draws since plan-2026-11-29-one-set-fold W5) */
+  /* book (apps/folio's cover card, plan-2026-12-06-folio-home W1.1): the cover over its title, meta and label; the card links */
+  if (variant === 'folio') return <div className="flex w-[420px] gap-6">{['The Waves', 'A Room of One’s Own'].map((t, i) => <ContentCard key={t} variant="book" href="#" media={<div className="aspect-[201/282] w-full" style={{ background: ['#a9c3d9', '#d9806b'][i] }} />} title={t} meta="Virginia Woolf" label="Fiction" />)}</div>
   if (variant === 'record') return <div className="w-[356px]"><ContentCard file={{ id: 'a', name: 'Composition 01', modified: Date.now() - 2 * 36e5, size: '1.2 MB', mark: { icon: 'desktop', label: 'Editor' } }} onDownload={() => {}} onSettings={() => {}} onRemove={() => {}} /></div>
   return state === 'specimens' ? <Specimens variant={variant} /> : <PropState variant={variant} state={state} />
 }

@@ -17,18 +17,18 @@ import { useTheme } from './theme.js'
  * THE SPEC (approved 2026-07-30 — variants are container GEOMETRY only;
  * everything else is a prop):
  *
- *   variant "button" — padded rung + corner radius (THE button container)
+ *   variant "button" — padded step + corner radius (THE button container)
  *     fill       'none' (default) | 'subtle'   the one bg element — none = the
  *                                    invisible container (nav rows, sidebars,
- *                                    chrome) · subtle = the grey filled rung,
+ *                                    chrome) · subtle = the grey filled step,
  *                                    for a toggle that IS a button on a page.
  *                                    The old default was 'subtle' and its
- *                                    docstring claimed the filled rung suited
+ *                                    docstring claimed the filled step suited
  *                                    the brand sidebar; the ruling withdrew
  *                                    that — a sidebar row is not a button.
  *     iconRight  bool                glyph right of the text (left default)
  *     label      bool                text on/off — off pins the square box
- *                                    per size (22/26/32/40; icon-only is a
+ *                                    per size (22/24/32/40; icon-only is a
  *                                    geometry condition, not a variant)
  *     fullWidth  bool                stretches to a sidenav row
  *     size       'sm' | 'md' | 'lg'  moves pad + text + glyph together
@@ -45,7 +45,7 @@ import { useTheme } from './theme.js'
  *     label or width: a row is the rail's geometry, not the toggle's. kol-framework's SideNav
  *     passes it to the rail's theme slot.
  *
- * Glyph law: text-adjacent 14/16/18 (stays inside the rung line box);
+ * Glyph law: text-adjacent 14/16/18 (stays inside the step line box);
  * solo 16/20/24 (the pinned-square pairing).
  *
  * DEPRECATED aliases (0.6.x variants) — render their old chrome verbatim so
@@ -63,7 +63,7 @@ import { useTheme } from './theme.js'
  *    there, that is not a state."
  *
  * `system` is the ABSENCE of a choice — theme.js says so in its own words — so
- * it can never be a labelled rung a click walks into. Promoting it made the
+ * it can never be a labelled step a click walks into. Promoting it made the
  * control lie twice: it claimed a mode called "System", and it stopped being
  * able to tell you what the next click would do, because from system the
  * result depends on the OS.
@@ -84,7 +84,7 @@ const SLOT = { dark: 0, light: 1 }
 export default function ThemeToggle({
   variant = 'button',
   /* DEFAULT FLIPPED subtle → none (user ruling 2026-07-30, finding #2): a bare
-   * <ThemeToggle /> was taking the grey filled rung, which is why the brand
+   * <ThemeToggle /> was taking the grey filled step, which is why the brand
    * sidebar rendered a filled button nobody asked for. `none` is the quiet
    * container — identical geometry, hover wash, no box. Consumers that want
    * the fill now say so. */
@@ -149,12 +149,12 @@ export default function ThemeToggle({
   )
 
   const mono = size === 'sm' ? 'kol-mono-12' : size === 'lg' ? 'kol-mono-16' : 'kol-mono-14'
-  /* Glyph law: text-adjacent stays inside the rung line box; solo takes the
+  /* Glyph law: text-adjacent stays inside the step line box; solo takes the
    * pinned-square pairing sizes. */
   const glyphWithText = size === 'sm' ? 14 : size === 'lg' ? 18 : 16
   const glyphSolo = size === 'sm' ? 16 : size === 'lg' ? 24 : 20
 
-  /* alt/shift-click = the reset. A modifier, not a rung — the ruling's
+  /* alt/shift-click = the reset. A modifier, not a step — the ruling's
    * "separate affordance", costing no chrome and no third stop. Announced in
    * the title so it's discoverable without being in the way. */
   const onClick = (e) => (e.altKey || e.shiftKey ? clear() : cycle())
@@ -204,7 +204,7 @@ export default function ThemeToggle({
      * 24px glyph beside 14px text — and it took the SOLO glyph ladder despite
      * carrying a label, against the glyph law in this docstring.
      *
-     * One container across all three rungs: same bare full-width row, only the
+     * One container across all three steps: same bare full-width row, only the
      * vertical pad, the type and the glyph move (4/6/8 · 12/14/16 · 14/16/18).
      * The 24px horizontal gutter is FIXED at every size — it aligns the row with
      * the sidenav's own pl-6, which is the whole reason this alias exists.
@@ -240,12 +240,12 @@ export default function ThemeToggle({
     )
   }
 
-  /* variant === 'button' (default) — the padded rung. fill is the one bg
+  /* variant === 'button' (default) — the padded step. fill is the one bg
    * element: subtle = the grey fill, none = the invisible container. Geometry
    * identical; no hover on either — no variant carries an interactive state. */
   const fillCls = fill === 'none' ? 'kol-theme-toggle-none' : 'kol-theme-toggle-subtle'
   if (!label) {
-    // icon-only pins the square box per rung — geometry condition, not a variant
+    // icon-only pins the square box per step — geometry condition, not a variant
     return wrap(
       <button {...shared} className={`kol-theme-toggle ${fillCls} kol-btn-${size} kol-btn-icon ${width} ${extra}`.replace(/\s+/g, ' ').trim()}>
         {iconSwap(glyphSolo)}

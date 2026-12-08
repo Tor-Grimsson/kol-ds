@@ -143,7 +143,7 @@ export function useTheme() {
      * thing a user can predict from what they're looking at. */
     cycle: () => setTheme(state.theme === 'dark' ? 'light' : 'dark'),
     /* the reset — hands the page back to the OS. Kept as its own verb, not a
-     * rung, so no single click can walk into it. */
+     * step, so no single click can walk into it. */
     clear: () => setTheme('system'),
   }
 }

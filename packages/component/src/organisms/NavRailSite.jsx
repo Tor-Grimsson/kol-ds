@@ -155,7 +155,7 @@ import useScrollFade from '../hooks/useScrollFade.js'
  * `background` (2026-08-09, prop): `true` (default) paints the rail surface;
  * `false` renders chromeless so the rail can float over a consumer's media
  * (the brand-hero model — the consumer owns the plane). `hairline` (2026-08-26,
- * default `false`) paints the right-edge `border-r border-fg-08` — split out
+ * default `false`) paints the right-edge `border-r border-ui-line` — split out
  * of `background` so the line is a choice of its own.
  */
 
@@ -173,7 +173,7 @@ const pageBase =
 /* inline, as the group's pages are: a new arbitrary utility in package source is never generated in a consumer */
 const pageStyle = { paddingLeft: 'calc(var(--kol-sidenav-pad-x) + 2rem + 2px)', '--kol-sidenav-dot-left': 'calc(var(--kol-sidenav-pad-x) + 1.125rem + 2px)' }
 /* Category and page must not share a stop: category `emphasis`, page `strong`
- * — two rungs of one ladder, so the tree reads as hierarchy (elder ruling). */
+ * — two steps of one ladder, so the tree reads as hierarchy (elder ruling). */
 const pageCls = `${pageBase} text-strong hover:text-emphasis`
 const pageActiveCls = `${pageBase} is-active`
 
@@ -637,7 +637,7 @@ export default function NavRailSite({
        * (kol-framework.css). `sticky … h-dvh z-20` here outranked the 767px
        * drawer rule's `position: fixed`, so every consumer page opened one
        * viewport down on phones. Only color utilities ride the element. */
-      className={`kol-sidenav${background ? ' bg-surface-primary' : ''}${hairline ? ' border-r border-fg-08' : ''}${collapsed ? ' is-collapsed' : ''}${drawerOpen ? ' is-drawer-open' : ''}`}
+      className={`kol-sidenav${background ? ' bg-surface-primary' : ''}${hairline ? ' border-r border-ui-line' : ''}${collapsed ? ' is-collapsed' : ''}${drawerOpen ? ' is-drawer-open' : ''}`}
     >
       {/* NO chip Button in either state (user build order 2026-08-09 — "MAKE
         * IT"; supersedes the elder A/B): the pill-marked grab edge below is
@@ -680,7 +680,7 @@ export default function NavRailSite({
       </div>
 
       {footer != null && footer !== false && (
-        <div className="kol-sidenav-footer flex items-center h-14 border-t border-fg-08 min-w-0">
+        <div className="kol-sidenav-footer flex items-center h-14 border-t border-ui-line min-w-0">
           {footer !== 'credit' ? footer : (
             <a
               href="https://kolkrabbi.io"
@@ -704,7 +704,7 @@ export default function NavRailSite({
       {/* the open panel leaf's panel — a portal above its row, the rail's width */}
       {panelNode && panelBox && createPortal(
         <div
-          className="kol-sidenav-panel fixed flex flex-col gap-[2px] py-2 bg-surface-primary border-t border-r border-fg-08"
+          className="kol-sidenav-panel fixed flex flex-col gap-[2px] py-2 bg-surface-primary border-t border-r border-ui-line"
           style={{ left: panelBox.left, width: panelBox.width, bottom: panelBox.bottom, zIndex: 'var(--kol-z-tooltip)' }}
         >
           {typeof panelNode.panel === 'function' ? panelNode.panel({ collapsed, close: () => setOpenPanel(null) }) : panelNode.panel}

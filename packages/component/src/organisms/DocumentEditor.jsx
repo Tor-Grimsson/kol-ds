@@ -220,16 +220,16 @@ export default function DocumentEditor({
                     <Input variant="filled" size="xs" value={pickQuery} placeholder="Find a file to attach" aria-label="Find a file to attach"
                       onChange={(e) => setPickQuery(e.target.value)} autoFocus />
                     <div className="flex flex-col overflow-y-auto" style={{ maxHeight: 200 }}>
-                      {pickList.length === 0 && <span className="kol-mono-12 text-fg-48 p-2">No file matches.</span>}
+                      {pickList.length === 0 && <span className="kol-mono-12 text-meta p-2">No file matches.</span>}
                       {pickList.map((a) => (
                         <button key={a.key} type="button" onClick={() => insertAsset(a)}
-                          className="kol-mono-12 text-left px-2 py-1 rounded text-fg-default hover:bg-oq-04 truncate">{a.key}</button>
+                          className="kol-mono-12 text-left px-2 py-1 rounded text-fg-default hover:bg-ui-field truncate">{a.key}</button>
                       ))}
                     </div>
                   </div>
                 )}
                 {value == null
-                  ? <p className="kol-mono-12 text-fg-48">Loading…</p>
+                  ? <p className="kol-mono-12 text-meta">Loading…</p>
                   : <Textarea variant="filled" size="sm" rows={18} axis="vertical" className="w-full flex-1"
                       value={md ? parts.body : value} onChange={(e) => (md ? setBody(e.target.value) : change(e.target.value))}
                       spellCheck={kind === 'markdown' || kind === 'text'} aria-label="Document text"
@@ -255,7 +255,7 @@ function FieldsForm({ fields, onChange }) {
   const missing = SUGGESTED.filter((s) => !fields.some(([k]) => k.toLowerCase() === s))
   return (
     <div className="flex flex-col gap-2">
-      <span className="kol-mono-12 text-fg-48">Fields</span>
+      <span className="kol-mono-12 text-meta">Fields</span>
       {fields.map(([key, v], i) => (
         <div key={i} className="flex items-center gap-2">
           <Input variant="filled" size="xs" value={key} aria-label="Field name" className="w-28 shrink-0"

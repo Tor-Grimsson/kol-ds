@@ -3,7 +3,7 @@ title: Sizes
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-12-03
+updated: 2026-12-08
 verified: 2026-09-03
 description: One height per size, every family
 aliases:
@@ -48,26 +48,29 @@ one box.
 
 ## The table
 
+**`sm` is 24 since 2026-12-08** (his ruling: *"I think it makes more sense to unify either 24 or 26, not both"*, then *"lets unify to 24"*). It was 26 on Default while Kolbox's one control height was 24.
+
 | | **xs** | **sm** | **md** | **lg** |
 |---|---|---|---|---|
-| **Height** | **22** | **26** | **32** | **40** |
-| Padding | `4px 8px` | `4px 12px` | `6px 16px` | `8px 20px` |
+| **Height** | **22** | **24** | **32** | **40** |
+| Padding | `0 8px` | `0 12px` | `0 16px` | `0 20px` |
 | Type | `kol-mono-8` | `kol-mono-12` | `kol-mono-14` | `kol-mono-16` |
 | Radius | `--kol-radius-2` | `--kol-radius-4` | `4` | `4` |
 | Solo glyph | 12 | 16 | 20 | 24 |
-| Adjacent glyph | 10 | 14 | 16 | 18 |
+| Adjacent glyph | 10 | 14 (a Button's: 16) | 16 | 18 |
+| Inset glyph (opt-in) | 12 | 14 | 18 | 22 |
 
 ## By number
 
 **Seven heights, each named by its px** (plan-2026-11-18-kolbox-system W1.3: KOL had no step at 24 or 28, where
 tool UIs sit). `--kol-ctl-22`, `-24`, `-26`, `-28`, `-32`, `-40` and `-44` in `kol-base-tokens.css`. A number
-is the same on every pointer; the size names are what move to the touch rung.
+is the same on every pointer; the size names are what move to the touch step.
 
 | Token | px | Size name |
 |---|---|---|
 | `--kol-ctl-22` | 22 | `xs` |
-| `--kol-ctl-24` | 24 | — |
-| `--kol-ctl-26` | 26 | `sm` |
+| `--kol-ctl-24` | 24 | `sm` |
+| `--kol-ctl-26` | 26 | — (`sm` until 2026-12-08) |
 | `--kol-ctl-28` | 28 | — |
 | `--kol-ctl-32` | 32 | `md` |
 | `--kol-ctl-40` | 40 | `lg` |
@@ -86,6 +89,15 @@ written as the variant's). `kol-design-tokens.css`, beside float's window width.
 | `--kol-modal-w` | 480 | `ModalDialog variant="kolbox"`: a confirm, a prompt, the restore prompt |
 | `--kol-rail-docked-w` | 240 | `Rail variant="kolbox"` (every kolbox rail: the editor's, Labs', Morph's, Home's and the file rail), and the names column of `TimelineDock variant="kolbox"` |
 | `--kol-rail-docked-w-collapsed` | 49 | `Rail variant="kolbox" collapsed`: the left rail's strip of layer glyphs |
+| `--kol-rail-row-h` | 28 | `NavRow size="sm"`: a Rail's place row |
+| `--kol-rail-row-pitch` | 32 | a Rail's place rows, row to row |
+| `--kol-list-row-h` | 48 | a file list's row (fxr's Home) |
+| `--kol-rail-head-h` | 48 | a rail's head |
+| `--kol-rail-head-h-crumb` | 64 | a rail's head with a crumb under the title |
+| `--kol-window-media-w` | 820 | `MediaPicker`'s window |
+| `--kol-window-media-h` | 656 | `MediaPicker`'s window |
+| `--kol-popover-w-lg` | 320 | the style editor's popover |
+| `--kol-search-popover-w` | 380 | Home's search popover |
 | `--kol-command-w` | 576 | `CommandOverlay variant="kolbox"`: the search modal and the shortcuts sheet |
 | `--kol-timeline-h` | 200 | `TimelineDock variant="kolbox"`, floated over the canvas's foot |
 | `--kol-timeline-h-expanded` | 480 | the same timeline expanded (the real dock's most) |
@@ -102,14 +114,29 @@ Float's rails are 264 and 360 by law; these are the kolbox variant's, beside the
 size in kolbox: the top rail (56), the tab windows (320), the Layer Effects window (820) and the generator window
 (880 by 656, equal to ModalSettings'), each on a part that stays in kolbox.
 
+## One build
+
+**A control has one build since 2026-12-08** (his *"when I say built different thats what i mean, different padding, different icon size"* and *"we want things to match so theme changing isnt a problem"*; plan-2026-12-08-one-build-per-control). Height, padding, gap, glyph box, border width and hit area are the component's, the same on Default and on Kolbox. A skin sets colour, font, radius and its **density**, in one place:
+
+| Token | Default | Kolbox | Read by |
+|---|---|---|---|
+| `--kol-size-xs`, `-sm`, `-md`, `-lg` | 22, 24, 32, 40 (the ladder) | 24, 24, 24, 32 | Button, the icon button, the Dropdown's trigger, the small control shell, Input xs and sm, OptionRow xs |
+| `--kol-glyph-solo-*` | 12, 16, 20, 24 | 16, 16, 16, 20 | a Button's glyph alone |
+| `--kol-glyph-adj-*` | 10, 16, 16, 18 | 16 at every step | a Button's glyph beside a label |
+| `--kol-ctl-px-*` | 8, 12, 16, 20 | 12 at every step | a Button's inset at the sides |
+
+`--kol-ctl-*` stays the fixed ladder for everything else (IconFrame, SegmentedToggle, MenuItem), the same in both skins. The one named exception is Tag: Kolbox's is fxr's control-height chip and Default's a four-size pill, so its box stays the skin's.
+
+Two tools hold it. `pnpm measure:skins <showcase url>` opens every control's preview in both skins and lists where the geometry differs (0 today; `--all` for every preview). The `skin-geometry` gate in `pnpm validate` fails on a geometry value inside a skin's rule.
+
 ## Mechanisms
 
 Two mechanisms reach the same number. **Neither is free to drift from it.**
 
 | Family | Class | How it gets there |
 |---|---|---|
-| Input · Textarea · SearchInput · Stepper | `.kol-control-*` | **derived** — padding + type line-height + ring |
-| Button, with a label | `.kol-btn-*` | **derived** — same padding, same type |
+| Input · SearchInput · Stepper | `.kol-control-*` | **pinned** height since 2026-12-08: xs and sm the step, md 32, lg 44 |
+| Button, with a label | `.kol-btn-*` | **pinned** height since 2026-12-08, no padding above or below |
 | ToggleSwitch (`primary` / `outline` shells) | `.toggle-switch--*` | **derived** — same padding |
 | Button `iconOnly` | `.kol-btn-icon.kol-btn-*` | **pinned** square |
 | IconFrame | `.kol-icon-frame-*` | **pinned** square |
@@ -121,7 +148,7 @@ line-height + the 1px ring`:
 
 ```text
 xs   4 + 4 + 12 + 2 = 22
-sm   4 + 4 + 16 + 2 = 26
+sm   3 + 3 + 16 + 2 = 24
 md   6 + 6 + 18 + 2 = 32
 lg   8 + 8 + 22 + 2 = 40
 ```
@@ -132,7 +159,7 @@ cells must not grow with the tallest cell. A pinned number is only ever a copy
 of the derived one. **If you change a padding or a mono line-height, the pinned
 numbers move with it or the scale breaks.**
 
-## Touch rung
+## Touch step
 
 **On a coarse pointer the ladder is 32 · 32 · 36 · 40** (ruling D5, 2026-09-29). Every text field on a
 touch device must type at 16px or iOS zooms the page into it, and 16px text in a 26px `sm` box beside
@@ -143,7 +170,7 @@ The pinned numbers are tokens — `--kol-ctl-xs · -sm · -md · -lg` in `kol-ba
 under `@media (pointer: coarse)` — and every pinned family reads them (icon-only squares, IconFrame,
 dropdown triggers, segmented strips, `MenuItem`'s trigger, `SearchInput`'s square). **A new pinned
 height is a token read, never a pixel literal.** `pnpm validate:render` measures rows at 390 on a
-touch pointer, so a control left off the rung fails R1.
+touch pointer, so a control left off the step fails R1.
 
 ## Glyphs
 
@@ -156,6 +183,12 @@ you are in:
 |---|---|---|
 | `SOLO` | 12 · 16 · 20 · 24 | an icon alone in a pinned square |
 | `ADJACENT` | 10 · 14 · 16 · 18 | an icon in a line box beside a label or value |
+| `INSET` | 12, 14, 18, 22 | an icon alone in a cell that wants air round it (opt-in) |
+
+`INSET` is about 56% of the pinned square, to the nearest even number, read through `insetGlyph(size)`. It is opt-in and
+never a default: an ordinary icon-only button stays on `SOLO`. Two parts read it today: `RailSwitcher` (18 in its 32
+tile) and the media explorer's tool groups, in both skins (14 in the 24 cell, 12 in the
+sunken group's 20 cell); those are literals in kol-theme, as CSS cannot read the ladder. The explorer's header lock (an `IconFrame`) and its trash and settings buttons (icon `Button`s since 2026-12-08) read it too, 14 through `iconSize`.
 
 **`iconSize` overrides either, and is almost always a mistake.** It pins the
 glyph and leaves the box on whatever size the call site asked for, which is how
@@ -197,7 +230,7 @@ without moving the drawn size, as `ToggleSwitch` and `Slider` got in theme
 
 - **2026-09-03** — the ladder conformed. Only `md` had lined up: icon squares
   and `IconFrame` read 20/28/32/36 and the Dropdown trigger 28/32/36, against
-  22/26/32/40 for every padding-driven family. An icon button stood 2px *taller*
+  22/24/32/40 for every padding-driven family. An icon button stood 2px *taller*
   than the Input beside it at `sm`, 4px *shorter* at `lg`. The pinned numbers
   were conformed to the derived ones — three families against two, and the
   derived height is the one that follows from the type scale rather than being

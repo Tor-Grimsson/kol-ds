@@ -11,7 +11,7 @@ const SPECS = [
   { className: 'kol-sans-heading-01', sample: 'Kolkrabbi foundry' },
   { className: 'kol-sans-heading-03', sample: 'Eight arms, one system' },
   { className: 'kol-sans-body-02', sample: 'The quick brown fox jumps over the lazy dog, then reads its own computed style.' },
-  { className: 'kol-mono-12', sample: 'fontUrl: /fonts/tg-typefaces/TGRotVF.ttf, wght 100–900' },
+  { className: 'kol-mono-12', sample: 'fontUrl: /fonts/tg-typefaces/TGRotVF.woff2, wght 100–900' },
 ]
 
 /* all 48 steps, each row measuring its own sample; then the same steps in every weight (`weights`, the panel a

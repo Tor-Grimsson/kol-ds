@@ -1297,6 +1297,12 @@
       "type": "—",
       "def": "'fg'",
       "desc": ""
+    },
+    {
+      "prop": "color",
+      "type": "—",
+      "def": "—",
+      "desc": ""
     }
   ],
   "DividerLabel": [
@@ -2415,6 +2421,12 @@
       "desc": ""
     },
     {
+      "prop": "edges",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "width",
       "type": "—",
       "def": "—",
@@ -3105,6 +3117,38 @@
       "desc": ""
     }
   ],
+  "Slot": [
+    {
+      "prop": "bar",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "as",
+      "type": "—",
+      "def": "'div'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "name",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
   "Link": [
     {
       "prop": "className",
@@ -3666,6 +3710,86 @@
     },
     {
       "prop": "variant",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "NavRow": [
+    {
+      "prop": "size",
+      "type": "—",
+      "def": "'sm'",
+      "desc": ""
+    },
+    {
+      "prop": "selected",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "lit",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "linkComponent",
+      "type": "—",
+      "def": "'a'",
+      "desc": ""
+    },
+    {
+      "prop": "disabled",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "icon",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "iconColor",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "label",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "count",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "trailing",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "href",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onClick",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -4526,6 +4650,80 @@
     },
     {
       "prop": "footer",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "ReadingContinue": [
+    {
+      "prop": "resumeLabel",
+      "type": "—",
+      "def": "'Resume reading'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "media",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "eyebrow",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "end",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "meta",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "progress",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "progressLabel",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "progressText",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onResume",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "note",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -8713,6 +8911,166 @@
       "desc": ""
     }
   ],
+  "SearchPopover": [
+    {
+      "prop": "query",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "filters",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "searches",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "files",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "placeholder",
+      "type": "—",
+      "def": "'Search'",
+      "desc": ""
+    },
+    {
+      "prop": "recentLabel",
+      "type": "—",
+      "def": "'Recent'",
+      "desc": ""
+    },
+    {
+      "prop": "anchor",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "open",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onClose",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onQueryChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onSearch",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "HomeRail": [
+    {
+      "prop": "title",
+      "type": "—",
+      "def": "'Home'",
+      "desc": ""
+    },
+    {
+      "prop": "accountMenu",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "query",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "items",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "starred",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "starredLabel",
+      "type": "—",
+      "def": "'Starred'",
+      "desc": ""
+    },
+    {
+      "prop": "accountLabel",
+      "type": "—",
+      "def": "'Account'",
+      "desc": ""
+    },
+    {
+      "prop": "searchLabel",
+      "type": "—",
+      "def": "'Search'",
+      "desc": ""
+    },
+    {
+      "prop": "mark",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "homeMenu",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "headAction",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "account",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onQueryChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "recent",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "dropType",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
   "ModalProvider": [
     {
       "prop": "children",
@@ -9171,6 +9529,12 @@
       "desc": ""
     },
     {
+      "prop": "size",
+      "type": "—",
+      "def": "'sm'",
+      "desc": ""
+    },
+    {
       "prop": "value",
       "type": "—",
       "def": "—",
@@ -9178,6 +9542,12 @@
     },
     {
       "prop": "onChange",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onCommit",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -10439,6 +10809,12 @@
       "desc": ""
     },
     {
+      "prop": "choice",
+      "type": "—",
+      "def": "false",
+      "desc": ""
+    },
+    {
       "prop": "value",
       "type": "—",
       "def": "—",
@@ -11137,7 +11513,19 @@
       "desc": ""
     },
     {
+      "prop": "axes",
+      "type": "—",
+      "def": "'both'",
+      "desc": ""
+    },
+    {
       "prop": "containerRef",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "variant",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -11759,7 +12147,7 @@
     {
       "prop": "labelClassName",
       "type": "—",
-      "def": "'kol-eyebrow text-fg-96'",
+      "def": "'kol-eyebrow text-scream'",
       "desc": ""
     },
     {
@@ -11783,13 +12171,13 @@
     {
       "prop": "tagActiveClassName",
       "type": "—",
-      "def": "'text-fg-96'",
+      "def": "'text-scream'",
       "desc": ""
     },
     {
       "prop": "tagRestClassName",
       "type": "—",
-      "def": "'text-fg-48'",
+      "def": "'text-meta'",
       "desc": ""
     },
     {
@@ -13245,33 +13633,9 @@
   ],
   "MediaPicker": [
     {
-      "prop": "accept",
+      "prop": "layout",
       "type": "—",
-      "def": "'all'",
-      "desc": ""
-    },
-    {
-      "prop": "open",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "client",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onClose",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onPick",
-      "type": "—",
-      "def": "—",
+      "def": "'compact'",
       "desc": ""
     }
   ],
@@ -13465,39 +13829,9 @@
   ],
   "MediaViewer": [
     {
-      "prop": "media",
+      "prop": "variant",
       "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "index",
-      "type": "—",
-      "def": "0",
-      "desc": ""
-    },
-    {
-      "prop": "open",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onIndexChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onClose",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "actions",
-      "type": "—",
-      "def": "—",
+      "def": "'gallery'",
       "desc": ""
     }
   ],
@@ -13768,6 +14102,18 @@
     },
     {
       "prop": "menuOpen",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onRename",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "renameValue",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -14299,6 +14645,12 @@
       "desc": ""
     },
     {
+      "prop": "onFolderLook",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "onPick",
       "type": "—",
       "def": "—",
@@ -14684,56 +15036,6 @@
     },
     {
       "prop": "children",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
-  "FileQuickLook": [
-    {
-      "prop": "files",
-      "type": "—",
-      "def": "[]",
-      "desc": ""
-    },
-    {
-      "prop": "urlOf",
-      "type": "—",
-      "def": "(f) => f.url",
-      "desc": ""
-    },
-    {
-      "prop": "download",
-      "type": "—",
-      "def": "true",
-      "desc": ""
-    },
-    {
-      "prop": "index",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onIndex",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onClose",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "meta",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "actions",
       "type": "—",
       "def": "—",
       "desc": ""

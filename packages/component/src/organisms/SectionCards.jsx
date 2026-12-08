@@ -88,7 +88,7 @@ export default function SectionCards({
              * lede's 12px step, as the band has always drawn them */
             headlineClass={`${HEADLINE_ROLE[headlineSize] ?? HEADLINE_ROLE['heading-03']} flex items-center h-8`}
             body={body}
-            bodyClass={`kol-mono-14 text-fg-64 ${headerTextWidthClass}`}
+            bodyClass={`kol-mono-14 text-body ${headerTextWidthClass}`}
             labelClass="kol-helper-12 text-meta"
             gap="gap-3"
             slotClass={slotClass}

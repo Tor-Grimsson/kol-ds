@@ -21,10 +21,10 @@ export default function TocRow({ number, label, current = false, href, linkCompo
       {...(href ? (Tag === 'a' ? { href } : { to: href }) : { type: 'button' })}
       onClick={onClick}
       aria-current={current ? 'location' : undefined}
-      className={`group flex h-8 w-full items-center gap-4 rounded-[var(--kol-app-list-r)] px-3 text-left no-underline cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)] ${current ? 'bg-fg-12' : 'hover:bg-fg-04'} ${className}`.trim()}
+      className={`group flex h-8 w-full items-center gap-4 rounded-[var(--kol-app-list-r)] px-3 text-left no-underline cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)] ${current ? 'bg-ui-field-strong' : 'hover:bg-ui-field'} ${className}`.trim()}
     >
-      {n != null && <span className="kol-app-ruler w-4 shrink-0 tabular-nums text-fg-64">{n}</span>}
-      <span className={`kol-app-hint min-w-0 flex-1 truncate ${current ? 'text-fg-emphasis' : 'text-fg-64 group-hover:text-fg-emphasis'}`}>{label}</span>
+      {n != null && <span className="kol-app-ruler w-4 shrink-0 tabular-nums text-body">{n}</span>}
+      <span className={`kol-app-hint min-w-0 flex-1 truncate ${current ? 'text-fg-emphasis' : 'text-body group-hover:text-fg-emphasis'}`}>{label}</span>
     </Tag>
   )
 }

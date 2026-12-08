@@ -63,7 +63,7 @@
 /* =============================================================================
  * MONO HEADING ROLES — the app tier's masthead voice (PageHeaderMonoTitle,
  * kol-fxr 2026-08-27; user ruling: kol-monitor's deployed masthead — JetBrains
- * Mono 32 / 500 — is the look for the app tier). Three rungs mirroring the
+ * Mono 32 / 500 — is the look for the app tier). Three steps mirroring the
  * sans roles PageHeader's sizes ride: heading-03 (32), display-03, display-02,
  * mono at weight 500. `PageHeader voice="mono"` wears them.
  * ============================================================================= */

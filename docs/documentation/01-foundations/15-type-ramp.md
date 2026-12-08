@@ -18,6 +18,8 @@ covers:
 sources:
   - packages/framework/src/MarkdownPage.jsx
   - packages/framework/src/markdownVariants.js
+  - packages/theme/kol-type-ramp.css
+  - packages/theme/kol-markdown.css
   - packages/theme/kol-typography-modes.css
   - "Figma: ○ type--kol-ds-ui mmBE8t8EcxSdN7g4bUeHok, frame 1:3828 (UI font options)"
 tags:
@@ -94,6 +96,15 @@ Label runs about 130%. Display and Heading fall toward and below 100% as they gr
 
 Line heights are worked out from the formulas below; check them on the type-size-ramp sheet before they become tokens.
 
+## Ramp tokens
+
+Shipped in kol-theme 0.262.0.
+The 48 steps are CSS variables in `packages/theme/kol-type-ramp.css` (imported by `kol-theme.css` and `kol-core.css` before
+`kol-typography.css`), named as the Figma variables `ramp/size/<STEP>` and `ramp/line-height/<STEP>` in the `kol-typography`
+collection, lowercase: `--kol-ramp-t2` (size, 20px) and `--kol-ramp-t2-lh` (line height, 30px). They are the same in every font
+mode. Read against Figma once, 2026-12-06 (0 missing, 0 different); no gate keeps them in step. The older
+`--kol-ramp-size-<step>` and `--kol-ramp-line-height-<step>` in `kol-typography.css` and the `--kol-text-*` set stay until nothing reads them.
+
 ## Tracking
 
 Per font, not per step.
@@ -127,18 +138,27 @@ A new style picks a step and joins a set; if no step fits, the ramp changes on p
 
 ## Reading styles
 
-MarkdownPage's three variants.
+MarkdownPage's variants are the five **markdown modes**.
 
-The text sets serve one component: **`MarkdownPage`** (kol-framework), whose `variant` picks the reading style. The
-styles live in `packages/framework/src/markdownVariants.js`, shared with kol-content's `PortableTextRenderer`.
+The text sets serve one component: **`MarkdownPage`** (kol-framework), whose `variant` picks the reading style and sets
+`data-markdown="<variant>"` on its root. The map is `packages/framework/src/markdownVariants.js`, shared with kol-content's
+`PortableTextRenderer`. The type of each style is kol-theme's `kol-markdown.css`: one element sheet reading `--kol-md-<role>-*`
+variables, and five modes that set them, one per Figma `markdown-sets/<set>` (116 text styles, read 2026-12-06), as `data-theme` and
+`data-font` switch a theme and a font. Roles style their tag inside `[data-markdown]` (h1 to h6, p, li, blockquote and its cite, code, pre,
+td, th, figcaption, the footnote) and are `.kol-md-<role>` for blocks that are not that tag (lede, label, tagline, a folio shelf title).
+A style bound to the ramp reads `var(--kol-ramp-<step>)` and `-lh`; one bound to nothing (all of workshop, research `th`) keeps its stored
+value. Switching the attribute on one page changes it to each set (showcase: Markdown modes).
 
-| Variant | Is | Root class | Shown in |
+| Mode | Is | Old root class (kept, on the retirement ledger) | Shown in |
 |---|---|---|---|
-| `research` (default) | the document sheet: a long document on the `.kol-sheet` style, with numbered paragraphs and footnotes | `.kol-sheet` | kol-branding's document app |
+| `research` (default) | the document sheet: a long document, numbered paragraphs and footnotes | `.kol-sheet` (its layout, gutter and notes stay its own; its type is the mode's) | kol-branding's document app, kol-atlas |
 | `article` | the website article | `.kol-prose` | the website's articles |
-| `site` | the brand-guide text style, on `SiteLayout` (not "the website"): page hero, chapter cards, one section per heading | `.kol-prose` in a page wash | brand pages |
+| `site` | the brand-guide text style, on `SiteLayout`: hero, chapter cards, one section per heading. Names no markdown element, so its elements are article's | `.kol-prose` in a page wash | brand pages |
+| `folio` | the reading app's text (`kol-reader-*`) | `.kol-reader-*` | folio, from W3.2 |
+| `workshop` | the workshop's documentation text (`kol-doc-*`) | `.kol-doc-*` | kol-workshop's DocumentationReader |
 
-"Document" in KOL names this sheet style (kol-branding's document app, `DocumentView`, `DocumentLibrary`), so it is not free
+Article held two generations of h1, title and display; the ramp-bound one is built. `MarkdownPage` folio and workshop render on the article's
+page structure (`.kol-prose`). "Document" in KOL names the sheet style (kol-branding's document app, `DocumentView`, `DocumentLibrary`), so it is not free
 as a package name.
 
 ## Formulas
@@ -205,7 +225,7 @@ the number shown, or a ramp step where the pair is one ([[03-typography|typograp
 
 **The default since plan-2026-12-03-font-modes-tg-rot-default W1 (unpublished).** The three slot tokens
 `--kol-font-family-sans-narrow`, `-sans-compact` and `-sans-tight` name `'TG Rot Narrow'`, `'TG Rot Compact'` and
-`'TG Rot Tight'`: the one file `public/fonts/tg-typefaces/TGRotVF.ttf` (width 64 to 172, weight 100 to 900, named
+`'TG Rot Tight'`: the one file `public/fonts/tg-typefaces/TGRotVF.woff2`, with its italic `TGRotItalicVF.woff2` (both from the Glyphs export `kol-foundry/tg-collection/web/tg-rot/`; `desktop/` there holds the otf and ttf; the files, dates and update steps are in [[03-typography|Typography]] § Font files) (width 64 to 172, weight 100 to 900, named
 instances at widths 64 Condensed, 82 SemiCondensed, 100, 136 SemiExpanded and 172 Expanded, each in weights 100, 300,
 400, 500, 600, 700 and 900) pinned to the width below. `display-01` and the top bar wordmark are back at their Right
 Grotesk sizes, and the Special Gothic Tight face lost its 70% scale. Special Gothic stays declared for the `special-gothic`
@@ -280,7 +300,7 @@ attribute is the default, TG Rot. Each value is a Figma column, copied row for r
 | `special-gothic` | Special Gothic | Inter | Special Gothic, pinned 75, 81.7, 75 | 0 | Special Gothic Narrow, Compact, Tight |
 | `inter` | Inter | Inter | Inter | Inter's curve | Inter |
 | `jetbrains-mono` | JetBrains Mono | JetBrains Mono | JetBrains Mono | 0 | JetBrains Mono |
-| `malromur` | Malromur | TG Malromur | TG Malromur | 0 | TG Malromur (`TGMalromurRomanVF.ttf`, `TGMalromurItalicVF.ttf`, weight 300 to 900 read from their `fvar`) |
+| `malromur` | Malromur | TG Malromur | TG Malromur | 0 | TG Malromur (`TGMalromurRomanVF.woff2`, `TGMalromurItalicVF.woff2` from `tg-collection/web/tg-malromur/`, weight 300 to 900 read from their `fvar`) |
 
 - The library's sans set (`.kol-sans-d1` to `.kol-sans-l12`) reads `--kol-font-family-sans-set` (`--kol-font-family-sans-gothic` until 2026-12-05, now its alias), which takes each mode's whole font at its default width (ruled 2026-12-04): none `'TG Rot', sans-serif`, `special-gothic` `'Special Gothic', sans-serif`, `inter` `'Inter', sans-serif`, `jetbrains-mono` `'JetBrains Mono', monospace`, `malromur` `'TG Malromur', serif`. The default is the `TG Rot` face (every width, drawn at 100 by the class's `font-stretch: 100%`), not a pinned slot cut: the set is the whole ramp in the font at weight 400 and width 100. Until this change the token was Special Gothic in every mode.
 - `font/mono` is JetBrains Mono in every column, so `--kol-font-family-mono` is not set by a mode. The float family, `--kol-font-family-float`, is gone since the float fold (2026-12-04): the app roles read `--kol-font-family-sans` and follow the mode; the old token is an alias of the sans until 2027-01-03.

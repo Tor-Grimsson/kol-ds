@@ -17,8 +17,8 @@ export default function SpecList({ items = [], framed = false, className = '' })
         {items.map((item, index) => (
           <div key={item.label}>
             <div className="flex items-center justify-between gap-6 py-3">
-              <dt className="kol-helper-12 text-fg-48 whitespace-nowrap">{item.label}</dt>
-              <dd className="kol-mono-12 text-right text-fg-64">{item.value}</dd>
+              <dt className="kol-helper-12 text-meta whitespace-nowrap">{item.label}</dt>
+              <dd className="kol-mono-12 text-right text-body">{item.value}</dd>
             </div>
             {index < items.length - 1 && <Divider />}
           </div>

@@ -2,8 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 9 across 7 files in 3 apps
-- **Weighted inbound:** 22★ across 7 edges — 1×4★ · 6×3★
+- **Real-world usages found:** 8 across 6 files in 3 apps
+- **Weighted inbound:** 19★ across 6 edges — 1×4★ · 5×3★
 - **Used in:** kol-branding, kol-foundry, kol-website
 
 ## Who depends on this
@@ -16,8 +16,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-branding/packages/kol-deck/src/DeckEditor.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/Brand.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/IconBrowser.jsx` |
-| 3 | 1 | `kol-foundry/tools/kol-kerner/src/specimens/shared/GridToggle.jsx` |
-| 3 | 1 | `kol-foundry/tools/kol-specimen/reference/kol-web-2025/specimens/_extra/GridToggle.jsx` |
+| 3 | 1 | `kol-foundry/tg-media/repos/kol-web-2025/specimens/_extra/GridToggle.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/brand/pages/IconsGallery.jsx` |
 
 ## Import
@@ -35,30 +34,7 @@ From `kol-branding/packages/kol-deck/src/DeckEditor.jsx`:
             options={[{ value: 'edit', label: 'Edit', icon: 'pen-nib' }, { value: 'lock', label: 'Lock', icon: 'lock' }]} />
 ```
 
-From `kol-foundry/tools/kol-kerner/src/specimens/shared/GridToggle.jsx`:
-
-```jsx
-<ViewToggle
-        variant="icon"
-        viewMode={getModeValue()}
-        onViewChange={(mode) => {
-          onToggle(mode)
-        }}
-        options={[
-          { value: 'both', label: 'Column + Baseline', icon: 'grid' },
-          { value: 'columns', label: 'Columns only', icon: 'columns' },
-          { value: 'off', label: 'Hide grid', icon: 'eye-off' }
-        ]}
-      />
-```
-
-From `kol-website/apps/record/src/brand/pages/IconsGallery.jsx`:
-
-```jsx
-<ViewToggle tone="sunken" variant="icon" options={GROUNDS} viewMode={ground} onViewChange={setGroundOverride} />
-```
-
-From `kol-foundry/tools/kol-specimen/reference/kol-web-2025/specimens/_extra/GridToggle.jsx`:
+From `kol-foundry/tg-media/repos/kol-web-2025/specimens/_extra/GridToggle.jsx`:
 
 ```jsx
 <ViewToggle
@@ -75,8 +51,20 @@ From `kol-foundry/tools/kol-specimen/reference/kol-web-2025/specimens/_extra/Gri
       />
 ```
 
+From `kol-website/apps/record/src/brand/pages/IconsGallery.jsx`:
+
+```jsx
+<ViewToggle tone="sunken" variant="icon" options={GROUNDS} viewMode={ground} onViewChange={setGroundOverride} />
+```
+
 From `kol-branding/packages/kol-deck/src/SlideInspector.jsx`:
 
 ```jsx
 <ViewToggle variant="icon" tone="sunken" viewMode={layer.align} onViewChange={set('align')} options={ALIGN_H} />
+```
+
+From `kol-branding/packages/kol-deck/src/SlideInspector.jsx`:
+
+```jsx
+<ViewToggle variant="icon" tone="sunken" viewMode={layer.valign} onViewChange={set('valign')} options={ALIGN_V} />
 ```

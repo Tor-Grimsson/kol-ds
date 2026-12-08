@@ -15,11 +15,11 @@ export default function Chip({ leading, title, meta, className = '', ...rest }) 
   return (
     <div className={`flex h-16 w-48 items-center gap-3 rounded-lg bg-surface-tertiary p-2 ${className}`.trim()} {...rest}>
       {leading != null && (
-        <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-oq-04">{leading}</div>
+        <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-ui-field">{leading}</div>
       )}
       <div className="flex min-w-0 flex-col items-start gap-1 overflow-hidden whitespace-nowrap font-[family-name:var(--kol-font-family-sans)] font-normal leading-[14px]">
         <p className="text-[14px] text-auto">{title}</p>
-        {meta != null && <p className="text-[12px] text-fg-64">{meta}</p>}
+        {meta != null && <p className="text-[12px] text-body">{meta}</p>}
       </div>
     </div>
   )

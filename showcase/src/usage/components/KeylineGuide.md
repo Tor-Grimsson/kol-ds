@@ -12,7 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 2 | `kol-branding/apps/identity/src/App.jsx` |
+| 3 | 2 | `kol-branding/apps/brand/src/identity/App.jsx` |
 | 3 | 1 | `kol-branding/apps/lab/src/pages/i1-icons.jsx` |
 
 ## Import
@@ -23,7 +23,7 @@ import { KeylineGuide } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-branding/apps/identity/src/App.jsx`:
+From `kol-branding/apps/brand/src/identity/App.jsx`:
 
 ```jsx
 <KeylineGuide light={!dark} />

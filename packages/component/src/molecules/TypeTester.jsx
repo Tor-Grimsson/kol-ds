@@ -5,7 +5,7 @@ import Slider from './Slider.jsx'
 /**
  * TypeTester — One live type-testing block. a style Dropdown and Size / Leading / Spacing Sliders over an
  * editable sample in the font under test (lobby TypeTester, 2026-11-08 — ported class-for-class from
- * kol-website's foundry FontPreviewItem). The size ladder around it is the caller's: render one per rung.
+ * kol-website's foundry FontPreviewItem). The size ladder around it is the caller's: render one per step.
  *
  * Leading maps 0–50 → 90–140% line-height. Below md only Size shows. The sample re-seeds from `text` only
  * when its content differs, so in-place edits survive a re-render.
@@ -47,7 +47,7 @@ export default function TypeTester({
   }, [text])
 
   return (
-    <div className="self-stretch min-h-40 p-4 md:p-6 rounded border border-fg-08 hover:border-fg-24 transition-colors duration-300 flex flex-col justify-start items-start gap-6 bg-surface-primary">
+    <div className="self-stretch min-h-40 p-4 md:p-6 rounded border border-ui-line hover:border-ui-line-strong transition-colors duration-300 flex flex-col justify-start items-start gap-6 bg-surface-primary">
       <div className="self-stretch flex flex-wrap justify-between items-start gap-4 md:gap-8">
         <div className="flex-shrink-0">
           <Dropdown options={styles} value={weight} onChange={setWeight} />

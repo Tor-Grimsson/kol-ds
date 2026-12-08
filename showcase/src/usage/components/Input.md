@@ -2,8 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 166 across 108 files in 7 apps
-- **Weighted inbound:** 334★ across 108 edges — 10×4★ · 98×3★
+- **Real-world usages found:** 169 across 109 files in 7 apps
+- **Weighted inbound:** 338★ across 109 edges — 11×4★ · 98×3★
 - **Used in:** kol-atlas, kol-branding, kol-foundry, kol-fxr, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
@@ -13,8 +13,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 4 | 10 | `kol-branding/packages/kol-deck/src/SlideInspector.jsx` |
-| 4 | 9 | `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx` |
-| 4 | 4 | `kol-branding/apps/studio/src/components/brand-dna/ai-key-panel.jsx` |
+| 4 | 9 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
+| 4 | 4 | `kol-branding/apps/brand/src/studiolab/components/brand-dna/ai-key-panel.jsx` |
 | 4 | 3 | `kol-atlas/apps/website/src/site/pages/Login.jsx` |
 | 4 | 3 | `kol-atlas/apps/workspace/src/components/lockup/LiveLockup.jsx` |
 | 4 | 3 | `kol-fxr/src/editor/generate/settingsParts.jsx` |
@@ -22,9 +22,9 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 4 | 3 | `kol-fxr/src/typelab/FontWindow.jsx` |
 | 4 | 3 | `kol-fxr/src/writer/EditorChrome.jsx` |
 | 4 | 3 | `kol-website/apps/metric/src/dashboard/Dashboard.jsx` |
-| 3 | 2 | `kol-branding/apps/studio/src/components/accessibility/targets-panel.jsx` |
-| 3 | 2 | `kol-branding/apps/studio/src/components/export/token-settings.jsx` |
-| … | | _96 more_ |
+| 4 | 3 | `kol-website/apps/web/src/components/sections/foundry/FoundryNextKolbox.jsx` |
+| 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/accessibility/targets-panel.jsx` |
+| … | | _97 more_ |
 
 ## Import
 
@@ -41,7 +41,7 @@ From `kol-atlas/apps/workspace/login/Login.jsx`:
           value={password} onChange={(e) => setPassword(e.target.value)} className="w-full" />
 ```
 
-From `kol-branding/apps/studio/src/components/accessibility/targets-panel.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/accessibility/targets-panel.jsx`:
 
 ```jsx
 <Input
@@ -52,7 +52,7 @@ From `kol-branding/apps/studio/src/components/accessibility/targets-panel.jsx`:
             />
 ```
 
-From `kol-foundry/tools/kol-typelab/src/pages/Workspace.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
 <Input variant="float" size="sm" className="w-full" type="number" min={1} max={60} value={motion.duration} data-duration

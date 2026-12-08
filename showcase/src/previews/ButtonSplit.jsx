@@ -17,7 +17,7 @@ export default function ButtonSplitPreview({ variant = 'default' }) {
       <ButtonSplit iconOnly="pen-nib" variant="tool" aria-label="Pen" tooltip="Pen" onClick={noop} items={items} />
       <ButtonSplit iconOnly="play" variant="action" aria-label="Present" tooltip="Present" onClick={noop} items={items} />
       <ButtonSplit iconOnly="play" variant="action" iconSize={18} filled aria-label="Present filled" tooltip="Present" onClick={noop} items={items} />
-      {/* `size="sm"`: the 24 rung, the 16 glyph and a 16 by 24 ⌄ (Figma's selection head) */}
+      {/* `size="sm"`: the 24 step, the 16 glyph and a 16 by 24 ⌄ (Figma's selection head) */}
       <ButtonSplit iconOnly="play" variant="action" size="sm" aria-label="Present small" tooltip="Present" onClick={noop} items={items} />
       {/* `groups`: the ⌄ opens the one Menu, rules between groups and checked rows (fxr's Preview menu) */}
       <ButtonSplit iconOnly="play" variant="action" aria-label="Preview" tooltip="Preview" onClick={noop} onSelect={noop}
@@ -27,6 +27,8 @@ export default function ButtonSplitPreview({ variant = 'default' }) {
   const host = variant === 'onMenu' ? { onMenu: noop } : {}
   return (
     <div className="flex gap-3">
+      {/* `onRename`: the main half's press turns the split into a rename field */}
+      {variant === 'onMenu' && <ButtonSplit tone="ghost" onMenu={noop} onRename={noop} menuLabel="File menu">untitled</ButtonSplit>}
       <ButtonSplit tone="primary" icon="download" onClick={noop} items={items} {...host}>Export PNG</ButtonSplit>
       <ButtonSplit tone={variant === 'onMenu' ? 'secondary' : 'grey'} icon="download" onClick={noop} items={items} {...host}>Export PNG</ButtonSplit>
     </div>

@@ -1,6 +1,5 @@
-/* Folio — local parts for the /demo-3 proposal (Figma zzzb4WqmCsDTPlP95Weo2M, section 228:12990).
-   Built straight from the frames; no KOL components. Icons are the kol-icon-set glyphs the frames use. */
-import { Link } from 'react-router-dom'
+/* Folio — its own small parts: the frame's paper, the mark and the generated book jacket. The /mockups screens and
+   their type constants left with plan-2026-12-06-folio-in-kolbox W5.2 (_local/retired/162-folio-in-kolbox/w5/). */
 import { IconLoader as KolIcon } from '@kolkrabbi/kol-icons'
 import markSrc from './assets/mark.svg'
 import fieldBlue from './assets/field-blue.svg'
@@ -8,22 +7,6 @@ import fieldOchre from './assets/field-ochre.svg'
 import fieldViolet from './assets/field-violet.svg'
 import fieldSage from './assets/field-sage.svg'
 import fieldRose from './assets/field-rose.svg'
-
-export const LABEL = 'text-[10px] font-semibold tracking-[1.1px]'
-export const SECTION = 'text-[28px] font-bold tracking-[-0.8px]'
-export const PROSE = 'text-[20px] leading-[1.65]'
-/* the controls' text, kolbox's roles (apps/kolbox/src/index.css): a label in Inter 12/16 medium, a value in JetBrains Mono 12/16 */
-export const CONTROL = 'text-[12px] font-medium leading-[16px]'
-export const VALUE = 'font-[family-name:var(--kol-font-family-mono)] text-[12px] leading-[16px]'
-/* and the rest of kolbox's roles the parts read: a group's heading 12/17 medium, help 11/15, meta in mono 10/14 */
-export const GROUP = 'text-[12px] font-medium leading-[17px]'
-export const HELP = 'text-[11px] leading-[15px]'
-export const META = 'font-[family-name:var(--kol-font-family-mono)] text-[10px] leading-[14px]'
-
-/* the ✓ beside a picked row (Choice, the menus); the box is KOL's checkbox, 16 square */
-export const Check = ({ checked }) => (
-  <span aria-hidden className="inline-flex size-[16px] shrink-0 items-center justify-center text-folio-green">{checked ? '✓' : ''}</span>
-)
 
 /* the face is the DS's Inter (kol-theme ≥ 0.211, /fonts/inter); `attrs` carries /demo-4's theme, palette, accent */
 export function FolioFrame({ className = 'max-w-[1440px]', attrs, children }) {
@@ -34,51 +17,12 @@ export function FolioFrame({ className = 'max-w-[1440px]', attrs, children }) {
   )
 }
 
+/* the editor's (FolioWrite, EditorChrome) until W4 carries fxr's writer; every other folio file draws IconLoader itself */
 export const Icon = ({ name, size = 16 }) => <KolIcon name={name} size={size} />
-
-/* Folio's page titles and section heads (SectionText's folio build until kol-component 0.393.0 drew exactly this,
-   plan-2026-11-29-one-set-fold W5): the `eyebrow` in Folio's label over the `headline` over the `body`, muted; `children`
-   after the body. `headlineSize` title (a page's), chapter or section; `headlineAs` h1 by default. `inline` sets the
-   three on one baseline row, the numbered section head: the eyebrow its number, `meta` the quiet fact after the headline. */
-const HEADLINE = { title: 'kol-reader-title', chapter: 'kol-reader-chapter', section: 'kol-reader-section' }
-export function SectionHead({ eyebrow, headline, headlineSize = 'title', headlineAs: H = 'h1', body, meta, inline = false, gap = 'gap-[12px]', slotClass = {}, className = '', children }) {
-  if (inline) {
-    return (
-      <div className={`kol-section-text--folio flex items-baseline whitespace-nowrap ${gap} ${className}`.trim()}>
-        {eyebrow != null && <p className="kol-reader-label kol-section-text-muted">{eyebrow}</p>}
-        <H className={HEADLINE[headlineSize]}>{headline}</H>
-        {meta && <p className="kol-reader-meta kol-section-text-muted">{meta}</p>}
-      </div>
-    )
-  }
-  return (
-    <div className={`kol-section-text--folio flex flex-col ${gap} ${className}`.trim()}>
-      {eyebrow != null && <p className="kol-reader-label kol-section-text-muted">{eyebrow}</p>}
-      <H className={`${HEADLINE[headlineSize]} ${slotClass.headline ?? ''}`.trim()}>{headline}</H>
-      {body && <p className="kol-reader-body kol-section-text-muted">{body}</p>}
-      {children}
-    </div>
-  )
-}
 
 export function Mark({ src = markSrc, size = 24 }) {
   /* the mark is drawn in ink; on Folio's night paper it turns with the ink */
   return <img alt="" src={src} width={size} height={size} className="block shrink-0 [[data-reader-theme=dark]_&]:invert" />
-}
-
-export function Wordmark({ to = '/mockups' }) {
-  return (
-    <Link to={to} className="flex items-center gap-[10px]">
-      <span className="text-[38px] font-extrabold tracking-[-2px]">folio</span>
-      <Mark />
-    </Link>
-  )
-}
-
-export function Profile() {
-  return (
-    <div className="flex size-[34px] items-center justify-center rounded-full border border-folio-rule bg-folio-surface text-[11px] font-bold">JL</div>
-  )
 }
 
 /* ── the abstract jacket: drawn once at the shelf size, scaled to any width ── */
@@ -168,52 +112,10 @@ export function Jacket({ book, width }) {
           {book.cover
             ? book.cover.map(line => <p key={line}>{line}</p>)
             : <p className="line-clamp-2 break-words">{book.coverTitle ?? book.title}</p>}
-          {book.subtitle && <p className="mt-[5px] line-clamp-2 text-[9px] font-semibold leading-[1.25] tracking-[0.1px]">{book.subtitle}</p>}
+          {book.subtitle && <p className="mt-1 line-clamp-2 text-[9px] font-semibold leading-[1.25] tracking-[0.1px]">{book.subtitle}</p>}
         </div>
         <p className="absolute left-[14.99px] top-[13.92px] w-[171.345px] text-[6.961px] font-semibold tracking-[0.8567px]">{book.series ?? 'THE FOLIO EDITIONS'}</p>
         {book.colours ? PATTERN[book.pattern](book.colours) : ART[book.art]}
-      </div>
-    </div>
-  )
-}
-
-export const BOOKS = [
-  { title: 'The Waves', cover: ['The', 'Waves'], author: 'Virginia Woolf', genre: 'Fiction', art: 'blue', bg: '#a9c3d9', ink: '#354e66', status: 'Reading, 42%', reading: true, added: 'Today' },
-  { title: 'A Room of One’s Own', cover: ['A Room of', 'One’s Own'], author: 'Virginia Woolf', genre: 'Essays', art: 'terracotta', bg: '#d9806b', ink: '#4c302b', status: 'Reading, 18%', reading: true, added: 'Today' },
-  { title: 'The Garden Party', cover: ['The Garden', 'Party'], author: 'Katherine Mansfield', genre: 'Fiction', art: 'ochre', bg: '#e9cb7e', ink: '#51543a', status: 'Unread', added: 'Oct 29, 2026' },
-  { title: 'The Metamorphosis', cover: ['The', 'Metamorphosis'], author: 'Franz Kafka', genre: 'Fiction', art: 'violet', bg: '#c5b7d5', ink: '#453a55', titleSize: 21.418, status: '✓ Finished', added: 'Oct 27, 2026' },
-  { title: 'The Enchanted April', cover: ['The Enchanted', 'April'], author: 'Elizabeth von Arnim', genre: 'Fiction', art: 'sage', bg: '#9ebaa5', ink: '#304c3e', status: 'Unread', added: 'Oct 24, 2026' },
-  { title: 'Letters to a Young Poet', cover: ['Letters to a', 'Young Poet'], author: 'Rainer Maria Rilke', genre: 'Poetry', art: 'rose', bg: '#deb7bc', ink: '#623b43', status: '✓ Finished', added: 'Oct 22, 2026' },
-]
-
-export const IN_PROGRESS = [
-  { book: BOOKS[0], context: 'THE THIRD INTERLUDE', page: 'Page 125 of 297', pct: 42, last: 'Last read 2 hours ago' },
-  { book: BOOKS[1], context: 'CHAPTER TWO', page: 'Page 20 of 112', pct: 18, last: 'Last read yesterday' },
-]
-
-export function ContinueCard({ book, context, page, pct, last, className = 'flex-1' }) {
-  return (
-    <div className={`flex min-w-0 items-center gap-[24px] border-t border-folio-rule bg-folio-surface px-[20px] pb-[20px] pt-[19px] ${className}`}>
-      <Jacket book={book} width={94} />
-      <div className="flex min-w-0 flex-1 flex-col gap-[9px]">
-        <div className="flex items-start justify-between whitespace-nowrap">
-          <p className={`${LABEL} text-folio-muted`}>{context}</p>
-          <p className="text-[17px]">…</p>
-        </div>
-        <p className="text-[25px] font-bold tracking-[-0.7px]">{book.title}</p>
-        <p className="text-[11px] text-folio-muted">{book.author}</p>
-        <div className="flex justify-between text-[11px]">
-          <p className="text-folio-muted">{page}</p>
-          <p className="font-bold text-folio-green">{pct}%</p>
-        </div>
-        <div className="h-[4px] w-full bg-folio-rule"><div className="h-full bg-folio-green" style={{ width: `${pct}%` }} /></div>
-        <div className="flex items-center justify-between whitespace-nowrap">
-          <Link to="/mockups/reader" className="flex gap-[12px] rounded-[3px] bg-folio-mint px-[11px] py-[7px] text-folio-green">
-            <span className="text-[11px] font-semibold">Resume reading</span>
-            <span className="text-[12px]">→</span>
-          </Link>
-          <p className="text-[10px] text-folio-muted">{last}</p>
-        </div>
       </div>
     </div>
   )

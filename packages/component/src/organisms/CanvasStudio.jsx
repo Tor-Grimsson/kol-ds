@@ -136,7 +136,7 @@ export default function CanvasStudio({
         {vp.showFps && (
           <div className="absolute bottom-3 right-3 z-[3]">
             <Tooltip label="Framerate — press F to hide" asChild>
-              <span className="px-2 py-1 rounded border border-fg-08 bg-surface-secondary kol-mono-12 text-emphasis tabular-nums">{vp.fps} fps</span>
+              <span className="px-2 py-1 rounded border border-ui-line bg-surface-secondary kol-mono-12 text-emphasis tabular-nums">{vp.fps} fps</span>
             </Tooltip>
           </div>
         )}

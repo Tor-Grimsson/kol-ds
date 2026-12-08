@@ -12,7 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-branding/apps/brand-hub/src/App.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/hub/App.jsx` |
 | 3 | 1 | `kol-branding/fixtures/media-fixture/src/libraryTools.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/App.jsx` |
 
@@ -24,7 +24,7 @@ import { Notes } from '@kolkrabbi/kol-notes'
 
 ## Real usage
 
-From `kol-branding/apps/brand-hub/src/App.jsx`:
+From `kol-branding/apps/brand/src/hub/App.jsx`:
 
 ```jsx
 <Notes {...notes.props} open={open} onOpenChange={(s) => navigate(s === NEW_NOTE ? '/notes/new' : s ? `/notes/${encodeURIComponent(s)}` : '/notes')} />

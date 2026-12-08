@@ -73,8 +73,8 @@
  *               'tonal' (filled tiles, but the clicked cell marks itself by
  *               TONE — surface-tertiary fill, no ring; 2026-08-12).
  *               Every other variant renders at the SAME pinned button-ladder
- *               height (22/26/32/40) — icon or text, the box never moves.
- *   size      — mirrors Button exactly: 'sm' (26px, mono-12, 4/12 pad) |
+ *               height (22/24/32/40) — icon or text, the box never moves.
+ *   size      — mirrors Button exactly: 'sm' (24px, mono-12, 3/12 pad) |
  *               'md' (default, 32px, mono-14, 6/16 pad) | 'lg' (40px,
  *               mono-16, 8/20 pad). Same cell padding + mono type as the
  *               matching `.kol-btn-{sm,md,lg}`, so a segmented strip lines
@@ -95,9 +95,11 @@
  *   variant="kolbox" | "folio" — accepted (on the retirement ledger): without `value` they draw `icons`, with one `track`.
  *               Folio's own segmented row and frameless tool row went to `_tmp/2026-11-29-one-set-fold/ButtonGroup.pre-w3b.jsx`
  */
+import { Fragment } from 'react'
 import { toneClass } from '../utilities/tone.js'
 import { Tooltip } from '../utilities/Popover.jsx'
 import Button from '../atoms/Button.jsx'
+import { TabsTrack } from './TabsRow.jsx'
 
 const CONTAINER = {
   left: 'flex flex-col w-full',
@@ -149,32 +151,29 @@ export default function ButtonGroup({ layout = 'row', align = 'center', title, c
  * shows between them, radius 4 on the group's outer corners only. `tone="sunken"`: square cells the group's height side
  * by side on the fill, the pressed cell (aria-pressed only) the ground inside the group's line, the others bare. Chrome
  * in kol-theme `.kol-btn-group--icons`, its look `--kol-btn-group-*` (kolbox: the field fill, the one edge, the control
- * height). */
+ * height). `dividerBefore` on an option puts the group's rule before its cell (`.kol-btn-group-rule`: none unless a theme
+ * draws it; the media explorer's tools on Default, plan-2026-12-06-media-explorer-back 10.4). */
 function JoinedIcons({ options, tone, className }) {
   const sunken = tone === 'sunken'
   return (
-    <div className={`kol-btn-group--icons${sunken ? ' kol-btn-group--icons-sunken' : ' gap-px overflow-hidden'} inline-flex shrink-0 ${className}`}>
-      {options.map(({ icon, ariaLabel, pressed, onPress }) => (sunken
-        ? <Button key={ariaLabel} iconOnly={icon} aria-label={ariaLabel} aria-pressed={!!pressed} onClick={onPress} className="aspect-square h-full! w-auto!" />
-        : <Button key={ariaLabel} iconOnly={icon} aria-label={ariaLabel} pressed={pressed} onClick={onPress} className="flex-1 rounded-none" />))}
+    <div className={`kol-btn-group--icons${sunken ? ' kol-btn-group--icons-sunken' : ' overflow-hidden'} inline-flex shrink-0 ${className}`}>
+      {options.map(({ icon, ariaLabel, pressed, onPress, dividerBefore }) => (
+        <Fragment key={ariaLabel}>
+          {dividerBefore && <span aria-hidden="true" className="kol-btn-group-rule" />}
+          {sunken
+            ? <Button iconOnly={icon} aria-label={ariaLabel} aria-pressed={!!pressed} onClick={onPress} className="aspect-square h-full! w-auto!" />
+            : <Button iconOnly={icon} aria-label={ariaLabel} pressed={pressed} onClick={onPress} />}
+        </Fragment>))}
     </div>
   )
 }
 
-/* layout="joined" variant="track" (Folio on kolbox, 2026-11-22; a plain variant since W3 run 2): a choice that stays (Off
- * and On, Miter, Round and Bevel) on the tab track, TabsRow `variant="track"` sm's track and cells (`.kol-tabs-track`,
- * kol-components-molecules.css) as a group: `options` `[{ value, label }]`, the picked cell lit and aria-pressed,
- * `ariaLabel` names it. `kol-tabs--kolbox-sm` stays on the box as a hook for kol-fxr's touch height (retirement ledger). */
-function JoinedTrack({ value, onChange, options, ariaLabel, className }) {
-  return (
-    <div role="group" aria-label={ariaLabel} className={`kol-tabs-track kol-tabs-track--sm kol-tabs--kolbox-sm inline-flex items-center gap-px p-0.5 ${className}`.trim()}>
-      {options.map((opt) => (
-        <button key={opt.value} type="button" aria-pressed={opt.value === value} disabled={opt.disabled} onClick={() => onChange?.(opt.value)}
-          className={`kol-tabs-tab${opt.value === value ? ' is-active' : ''} flex h-full min-w-0 flex-1 items-center justify-center px-3 whitespace-nowrap outline-none focus-visible:outline-solid focus-visible:outline-1 disabled:opacity-40`}>{opt.label}</button>
-      ))}
-    </div>
-  )
-}
+/* layout="joined" variant="track": RETIRED into TabsRow `variant="track" choice` (2026-12-06, retirement ledger). A pick-one is
+ * a segmented control, not a button group, and this was a second copy of TabsRow's sm track that drifted (its cells ran to the
+ * edge). Until callers move, it draws through TabsRow's `TabsTrack`, so there is one cell in one place. */
+const JoinedTrack = ({ value, onChange, options, ariaLabel, className }) => (
+  <TabsTrack choice tabs={options} value={value} onChange={onChange} ariaLabel={ariaLabel} className={className} />
+)
 
 /* the old theme words: accepted, `icons` without a value, `track` with one (W3 run 2, on the retirement ledger) */
 const THEME_WORDS = ['kolbox', 'folio']

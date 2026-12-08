@@ -6,12 +6,16 @@ import figma from 'figma'
 // folded 2026-12-06 from RailHeaderKolbox.figma.js (its retired set 2403:21270): RailHeader variant="kolbox"; document=true is size="sm", the document header. (F4, 2026-11-19)
 const instance = figma.selectedInstance
 const title = instance.getString('title')
+// title node (2026-12-06, FigmaLibraryGapsSecondPass item 11): `title` is a ReactNode; the slot holds it (a ButtonSplit in kolbox)
+const titleNode = instance.getSlot('title node')
 const docked = instance.getEnum('docked', { "false": '', "true": ' docked' })
 const sm = instance.getEnum('sm', { "false": '', "true": ' size="sm"' })
 const sub = instance.getBoolean('showSubtitle') ? ` subtitle="${instance.getString('subtitle')}"` : ''
 
 export default {
-  example: figma.code`<RailHeader${docked}${sm} title="${title}"${sub} />`,
+  example: titleNode
+    ? figma.code`<RailHeader${docked}${sm} title={${titleNode}}${sub} />`
+    : figma.code`<RailHeader${docked}${sm} title="${title}"${sub} />`,
   imports: ["import { RailHeader } from \"@kolkrabbi/kol-component\""],
   id: 'RailHeader',
 }

@@ -23,7 +23,7 @@ import { glyphSize } from '../hooks/glyphLadders.js'
  *                                marks a field for words (a theme may set its type, kolbox the sans 11 / 16).
  *   tone="inverse"             — the dark chip (`fg-ab-24`) for a washed plane
  *                                (ControlToneInverse, 2026-08-27); same prop on ViewToggle · Dropdown
- *   size="xs"                  — the panel rung (ControlsXsRung, 2026-09-01):
+ *   size="xs"                  — the panel step (ControlsXsStep, 2026-09-01):
  *                                kol-mono-8 in a 22px shell; opt-in by prop
  *   onCommit                   — `(trimmed) => void` on blur / Enter (Escape
  *                                restores): the rack commits a module name or a
@@ -60,8 +60,8 @@ import { glyphSize } from '../hooks/glyphLadders.js'
  *   size="sm" / "md" (default) / "lg" — matched padding + type class
  *
  * Sizing:
- *   preset — `rail` (2026-10-25): the control in a rail's row — its rung's height, 8 at the sides instead of the
- *     rung's 12 (*"call it a variant or preset for input on rails"*); the Slider's readout passes it through
+ *   preset — `rail` (2026-10-25): the control in a rail's row — its step's height, 8 at the sides instead of the
+ *     step's 12 (*"call it a variant or preset for input on rails"*); the Slider's readout passes it through
  *   chars — HTML `size` attribute on the inner input. When set, the inner
  *     <input> sizes to N characters and the shell hugs (padding + prefix +
  *     N chars + suffix + padding). Use for known-format values (hex,
@@ -187,9 +187,9 @@ export default function Input({
   const size = sizeProp ?? (THEME_WORDS.includes(variant) ? 'sm' : 'md')
   const isNumber = type === 'number'
   const fixedChars = typeof chars === 'number'
-  // The text-adjacent ladder — an Input's icon sits in the rung's line box
+  // The text-adjacent ladder — an Input's icon sits in the step's line box
   // beside the value, exactly like a labelled Button's. `.kol-control-*` and
-  // `.kol-btn-*` carry identical padding + type per rung, so the glyph is the
+  // `.kol-btn-*` carry identical padding + type per step, so the glyph is the
   // same too. This was a local ICON_SIZE with `md: 14` until 0.20.1, the last
   // of the four transcriptions (sm and lg had always agreed).
   const resolvedIconSize = iconSize ?? glyphSize(size)
@@ -221,7 +221,7 @@ export default function Input({
    * `${len}ch` hugs the value with no probe element, and stays number-safe
    * where the HTML `size` attr is ignored (<input type="number">). +2px keeps
    * the caret from clipping at the end. Tracks `value` → controlled only. */
-  /* commit-on-blur/Enter (ControlsXsRung, 2026-09-01; the field's commit since W2): `useFieldCommit` keeps a draft
+  /* commit-on-blur/Enter (ControlsXsStep, 2026-09-01; the field's commit since W2): `useFieldCommit` keeps a draft
    * while editing and drops it after the commit, so the field shows `value` again and a commit the caller REJECTED falls
    * back to the last good value (kol-fxr's NumberField existed for that re-snap). `onChange` still fires live. */
   const field = useFieldCommit(value, onCommit)
@@ -239,7 +239,7 @@ export default function Input({
   /* the error: a mark inside, a message under (row 36) */
   const errorMark = error ? <span aria-hidden="true" className="kol-control-error flex items-center shrink-0 pl-2 text-[var(--ui-error)]"><IconLoader name="alert-triangle" size={14} /></span> : null
   const errorText = typeof error === 'string' && error ? (
-    <span role="alert" className={`flex items-center gap-1.5 kol-mono-10 text-fg-64`}>
+    <span role="alert" className={`flex items-center gap-1.5 kol-mono-10 text-body`}>
       <IconLoader name="info" size={12} />{error}
     </span>
   ) : null
@@ -250,7 +250,7 @@ export default function Input({
    * from the font's ascender+descender (font-metric), not strictly from
    * CSS line-height. Result: kol-control-sm ends up 26.5px instead of 26.
    * h-4 / h-[18px] / h-[22px] match the kol-mono-12 / -14 / -16 line-heights; on touch every size is
-   * the 16 / 22 rung (D5, 2026-09-29 — see SearchInput) — except inside a hardware panel
+   * the 16 / 22 step (D5, 2026-09-29 — see SearchInput) — except inside a hardware panel
    * (`.kol-hw-panel`, 2026-10-02): a module's field keeps its desk height on touch, as the rest of
    * the plate does (kol-components-controls.css). The type still goes to 16px there, so iOS does
    * not zoom into it. */

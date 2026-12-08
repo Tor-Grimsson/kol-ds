@@ -16,7 +16,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 2 | `kol-branding/packages/kol-styleguide/src/ComboLab.jsx` |
 | 3 | 2 | `kol-branding/packages/kol-styleguide/src/TypeLab.jsx` |
 | 3 | 2 | `kol-website/apps/media/src/App.jsx` |
-| 3 | 1 | `kol-branding/apps/brand-hub/src/App.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/hub/App.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/LockupLab.jsx` |
 | 3 | 1 | `kol-mirror/src/components/mirror/StudioRail.jsx` |
 

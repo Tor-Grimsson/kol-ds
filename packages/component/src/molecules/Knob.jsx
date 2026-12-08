@@ -172,10 +172,10 @@ export default function Knob({
             stroke="currentColor"
             strokeWidth={strokeWidth}
             strokeDasharray="4 4"
-            className="text-fg-24"
+            className="text-subtle"
           />
           {/* inner solid disc */}
-          <circle cx={outerRadius} cy={outerRadius} r={innerRadius} fill="currentColor" className="text-fg-96" />
+          <circle cx={outerRadius} cy={outerRadius} r={innerRadius} fill="currentColor" className="text-scream" />
           {/* pointer notch — reads as a cut into the disc */}
           <line
             x1={outerRadius}
@@ -188,9 +188,9 @@ export default function Knob({
           />
         </svg>
       </div>
-      {label && <div className="kol-helper-12 text-fg-64">{label}</div>}
+      {label && <div className="kol-helper-12 text-body">{label}</div>}
       {label && (
-        <div className="kol-helper-12 text-fg-96">
+        <div className="kol-helper-12 text-scream">
           {formatValue ? String(formatValue(value)) : `${value}%`}
         </div>
       )}

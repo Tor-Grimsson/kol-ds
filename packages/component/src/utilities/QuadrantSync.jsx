@@ -382,12 +382,12 @@ export default function QuadrantSync ({
     )
   }
 
-  const q = (n, title, value, sub, subClass = 'text-fg-48') => (
+  const q = (n, title, value, sub, subClass = 'text-meta') => (
     <div>
-      <div className="kol-helper-8 text-fg-40" style={{ marginBottom: 5, letterSpacing: '0.12em' }}>
+      <div className="kol-helper-8 text-meta" style={{ marginBottom: 5, letterSpacing: '0.12em' }}>
         <span style={{ color: handleColor }}>{n}</span>{'  '}{title.toUpperCase()}
       </div>
-      <div className="kol-mono-12 text-fg-96" style={{ overflowWrap: 'anywhere' }}>{value}</div>
+      <div className="kol-mono-12 text-scream" style={{ overflowWrap: 'anywhere' }}>{value}</div>
       {sub ? <div className={`kol-mono-10 ${subClass}`} style={{ marginTop: 3, overflowWrap: 'anywhere' }}>{sub}</div> : null}
     </div>
   )
@@ -402,7 +402,7 @@ export default function QuadrantSync ({
 
       {/* ── settings: preferences only, never a report on the view ── */}
       <aside
-        className="bg-surface-primary border border-fg-16"
+        className="bg-surface-primary border border-ui-line"
         style={{
           position: 'fixed', top: 14, right: 14, width: 250, borderRadius: 4,
           zIndex: 'var(--kol-z-tooltip, 300)'
@@ -412,10 +412,10 @@ export default function QuadrantSync ({
           className="flex items-center justify-between"
           style={{ gap: 8, padding: '8px 10px', borderBottom: settingsOpen ? '1px solid var(--kol-border-default)' : 'none' }}
         >
-          <span className="kol-helper-10 text-fg-40">GRID SETTINGS</span>
+          <span className="kol-helper-10 text-meta">GRID SETTINGS</span>
           <button
             type="button"
-            className="kol-helper-12 text-fg-64 border border-fg-16"
+            className="kol-helper-12 text-body border border-ui-line"
             aria-expanded={settingsOpen}
             aria-label={settingsOpen ? 'Close grid settings' : 'Open grid settings'}
             onClick={() => setSettingsOpen((v) => !v)}
@@ -428,25 +428,25 @@ export default function QuadrantSync ({
         {settingsOpen && (
           <div className="flex flex-col" style={{ gap: 12, padding: '11px 10px 12px' }}>
             <div>
-              <div className="kol-helper-8 text-fg-40" style={{ marginBottom: 6, letterSpacing: '0.11em' }}>DIVISIONS</div>
+              <div className="kol-helper-8 text-meta" style={{ marginBottom: 6, letterSpacing: '0.11em' }}>DIVISIONS</div>
               <div className="flex items-center" style={{ gap: 6 }}>
                 <input
                   type="number" min={1} max={MAX_COLS} value={cols} aria-label="Columns"
                   onChange={(e) => setCols(clamp(parseInt(e.target.value, 10) || 1, 1, MAX_COLS))}
-                  className="kol-mono-12 text-fg-96 bg-fg-04 border border-fg-16"
+                  className="kol-mono-12 text-scream bg-ui-field border border-ui-line"
                   style={{ width: 52, padding: '5px 6px', textAlign: 'center', borderRadius: 4 }}
                 />
-                <span className="kol-helper-10 text-fg-40">×</span>
+                <span className="kol-helper-10 text-meta">×</span>
                 <input
                   type="number" min={1} max={MAX_ROWS} value={rows} aria-label="Rows"
                   onChange={(e) => setRows(clamp(parseInt(e.target.value, 10) || 1, 1, MAX_ROWS))}
-                  className="kol-mono-12 text-fg-96 bg-fg-04 border border-fg-16"
+                  className="kol-mono-12 text-scream bg-ui-field border border-ui-line"
                   style={{ width: 52, padding: '5px 6px', textAlign: 'center', borderRadius: 4 }}
                 />
                 <Tooltip label="Set divisions so cells come out square at the current size" asChild>
                 <button
                   type="button" onClick={applySquare}
-                  className="kol-helper-10 text-fg-96 border border-fg-16"
+                  className="kol-helper-10 text-scream border border-ui-line"
                   style={{ marginLeft: 'auto', padding: '5px 9px', borderRadius: 4, background: 'transparent', cursor: 'pointer' }}
                 >
                   square
@@ -454,9 +454,9 @@ export default function QuadrantSync ({
                 </Tooltip>
               </div>
               {aspect && (
-                <div className="kol-mono-10 text-fg-48" style={{ marginTop: 6 }}>
+                <div className="kol-mono-10 text-meta" style={{ marginTop: 6 }}>
                   Cell{' '}
-                  <span className="text-fg-96">{Math.round(aspect.cw)}×{Math.round(aspect.ch)}</span>{' · '}
+                  <span className="text-scream">{Math.round(aspect.cw)}×{Math.round(aspect.ch)}</span>{' · '}
                   {aspect.isSquare
                     ? <span style={{ color: 'var(--ui-success)' }}>square</span>
                     : `${aspect.ratio.toFixed(2)}:1`}
@@ -465,7 +465,7 @@ export default function QuadrantSync ({
             </div>
 
             <div>
-              <label className="kol-helper-8 text-fg-40 block" htmlFor="kq-fade" style={{ marginBottom: 6, letterSpacing: '0.11em' }}>FADE</label>
+              <label className="kol-helper-8 text-meta block" htmlFor="kq-fade" style={{ marginBottom: 6, letterSpacing: '0.11em' }}>FADE</label>
               <input
                 id="kq-fade" type="range" min={15} max={100} value={Math.round(fade * 100)}
                 onChange={(e) => setFade(Number(e.target.value) / 100)}
@@ -478,19 +478,19 @@ export default function QuadrantSync ({
 
             {/* page sits above handle — the page is the parent */}
             <div className="flex flex-col" style={{ gap: 7 }}>
-              <label className="kol-mono-12 text-fg-96 flex items-center" style={{ gap: 7, cursor: 'pointer', userSelect: 'none' }}>
+              <label className="kol-mono-12 text-scream flex items-center" style={{ gap: 7, cursor: 'pointer', userSelect: 'none' }}>
                 <input type="checkbox" checked={showPage} onChange={(e) => setShowPage(e.target.checked)} style={{ accentColor: handleColor, width: 12, height: 12, margin: 0 }} />
                 <span style={{ width: 7, height: 7, borderRadius: 2, background: pageColor, flex: 'none' }} />
                 Page grid
               </label>
-              <label className="kol-mono-12 text-fg-96 flex items-center" style={{ gap: 7, cursor: 'pointer', userSelect: 'none' }}>
+              <label className="kol-mono-12 text-scream flex items-center" style={{ gap: 7, cursor: 'pointer', userSelect: 'none' }}>
                 <input type="checkbox" checked={showHandle} onChange={(e) => setShowHandle(e.target.checked)} style={{ accentColor: handleColor, width: 12, height: 12, margin: 0 }} />
                 <span style={{ width: 7, height: 7, borderRadius: 2, background: handleColor, flex: 'none' }} />
                 Handle grid
               </label>
               <div style={{ borderTop: '1px solid var(--kol-border-default)', margin: '2px 0 1px' }} />
               <label
-                className="kol-mono-12 text-fg-96 flex items-center"
+                className="kol-mono-12 text-scream flex items-center"
                 style={{ gap: 7, cursor: anyGrid ? 'pointer' : 'not-allowed', userSelect: 'none', opacity: anyGrid ? 1 : 0.38 }}
               >
                 <input type="checkbox" checked={showLabels} disabled={!anyGrid} onChange={(e) => setShowLabels(e.target.checked)} style={{ accentColor: handleColor, width: 12, height: 12, margin: 0 }} />
@@ -504,7 +504,7 @@ export default function QuadrantSync ({
       {/* ── report: what is in view. a banner, not a setting ── */}
       {reportOpen && (
         <div
-          className="bg-surface-secondary border-t border-fg-16"
+          className="bg-surface-secondary border-t border-ui-line"
           style={{
             position: 'fixed', left: 0, right: 0, bottom: BAR, padding: '14px 18px',
             display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 22,
@@ -512,10 +512,10 @@ export default function QuadrantSync ({
           }}
         >
           {q(1, 'Looking at', handle ? handle.getAttribute(attr) : '—',
-            <>{width}w · <span className="text-fg-96">{band.name}</span><br />Untreated: {untreated}</>)}
+            <>{width}w · <span className="text-scream">{band.name}</span><br />Untreated: {untreated}</>)}
           {q(2, 'Lives in',
             handle ? [...chainOf(handle, attr), handle.getAttribute(attr)].join(' › ') : '—',
-            handle && owner ? <>Spans <span className="text-fg-96">{owner.getAttribute(attr)}:{spanOf(handleBox, rectOf(owner), cols, rows)}</span></> : null)}
+            handle && owner ? <>Spans <span className="text-scream">{owner.getAttribute(attr)}:{spanOf(handleBox, rectOf(owner), cols, rows)}</span></> : null)}
           {q(3, 'Owned by',
             handle
               ? <span className="kol-helper-10" style={{ padding: '1px 6px', borderRadius: 4, background: handleSource === 'local' ? 'color-mix(in srgb, var(--ui-success) 20%, transparent)' : 'color-mix(in srgb, var(--ui-warning) 20%, transparent)', color: handleSource === 'local' ? 'var(--ui-success)' : 'var(--ui-warning)' }}>{handleSource}</span>
@@ -531,31 +531,31 @@ export default function QuadrantSync ({
 
       {/* ── the deliverable ── */}
       <div
-        className="bg-surface-primary border-t border-fg-16 flex items-center"
+        className="bg-surface-primary border-t border-ui-line flex items-center"
         style={{ position: 'fixed', left: 0, right: 0, bottom: 0, height: BAR, padding: '0 16px', gap: 13, zIndex: 'var(--kol-z-tooltip, 300)' }}
       >
-        <span className="kol-helper-8 text-fg-40" style={{ letterSpacing: '0.14em', flex: 'none' }}>SYNC LINE</span>
-        <div className="kol-mono-14 text-fg-96" style={{ flex: '1 1 auto', minWidth: 0, overflowX: 'auto', whiteSpace: 'nowrap' }}>
+        <span className="kol-helper-8 text-meta" style={{ letterSpacing: '0.14em', flex: 'none' }}>SYNC LINE</span>
+        <div className="kol-mono-14 text-scream" style={{ flex: '1 1 auto', minWidth: 0, overflowX: 'auto', whiteSpace: 'nowrap' }}>
           {handle ? (
             <>
               <span style={{ color: handleColor }}>{handle.getAttribute(attr)}</span>
-              <span className="text-fg-40"> @ </span>
-              <span className="text-fg-64">{width}w</span>
+              <span className="text-meta"> @ </span>
+              <span className="text-body">{width}w</span>
               {from ? (
                 <>
-                  <span className="text-fg-40"> · </span>{from}
+                  <span className="text-meta"> · </span>{from}
                   {to
-                    ? <><span className="text-fg-40"> → </span><span style={{ color: handleColor }}>{to}</span></>
-                    : <span className="text-fg-40"> → pick a destination</span>}
+                    ? <><span className="text-meta"> → </span><span style={{ color: handleColor }}>{to}</span></>
+                    : <span className="text-meta"> → pick a destination</span>}
                 </>
-              ) : showHandle ? <span className="text-fg-40"> · pick a cell</span> : null}
+              ) : showHandle ? <span className="text-meta"> · pick a cell</span> : null}
             </>
-          ) : <span className="text-fg-40">Click an element to name it.</span>}
+          ) : <span className="text-meta">Click an element to name it.</span>}
         </div>
         <div className="flex" style={{ gap: 6, flex: 'none' }}>
           <button
             type="button" aria-expanded={reportOpen} onClick={() => setReportOpen((v) => !v)}
-            className="kol-helper-12 border border-fg-16"
+            className="kol-helper-12 border border-ui-line"
             style={{ padding: '6px 12px', borderRadius: 4, background: 'transparent', cursor: 'pointer', color: reportOpen ? handleColor : 'var(--kol-surface-on-primary)' }}
           >
             Report
@@ -563,7 +563,7 @@ export default function QuadrantSync ({
           <button
             type="button"
             onClick={() => { setHandle(null); setFrom(null); setTo(null) }}
-            className="kol-helper-12 text-fg-96 border border-fg-16"
+            className="kol-helper-12 text-scream border border-ui-line"
             style={{ padding: '6px 12px', borderRadius: 4, background: 'transparent', cursor: 'pointer' }}
           >
             Clear

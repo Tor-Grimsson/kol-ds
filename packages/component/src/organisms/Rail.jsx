@@ -79,7 +79,7 @@ const FOCUSABLE =
  * @param {number|string} height    panel height (px number or CSS length); omit for a content-sized sheet — `bottom` only
  * @param {ReactNode}     header    header-row content beside the close button (replaces the source's baked-in wordmark)
  * @param {boolean}       backdrop  render the dimming scrim (default true); false = panel alone, no darken/blur, close via × / Esc
- * @param {'xs'|'sm'|'md'|'lg'} closeSize  the close control's rung (default 'sm' — match the controls in the panel)
+ * @param {'xs'|'sm'|'md'|'lg'} closeSize  the close control's step (default 'sm' — match the controls in the panel)
  * @param {boolean}       closeHover  the close's hover wash (default true); `false` keeps its box, drops the wash (CloseButton `hover`)
  * @param {ReactNode}     children  scrollable panel body
  * @param {string}        className extra classes on the panel
@@ -204,10 +204,10 @@ function RailShell({
   header,
   closeSide = 'end',
   backdrop = true,
-  /* THE CLOSE SITS ON THE ROW'S RUNG (user 2026-09-03, on the settings drawer:
+  /* THE CLOSE SITS ON THE ROW'S STEP (user 2026-09-03, on the settings drawer:
    * *"does this button follow the size ladder?"*). It was pinned `md` (32) while
    * every control in the panel below it — the switches, the dropdowns, the reset
-   * frame — is `sm` (26), so the one control that is not a setting was the
+   * frame — is `sm` (24), so the one control that is not a setting was the
    * largest thing on the surface. A size is a height and a row is one height;
    * `sm` is the default because a drawer header sits over its own controls.
    * Named `closeSize`, not `size` — `size` is already the panel's own box. */
@@ -354,6 +354,8 @@ function RailShell({
   const pad = { '--kol-pad-rail': variant ? `var(--kol-pad-rail-${variant})` : 'var(--kol-pad-overlay)' }
   /* the edge that faces the page carries the border, on every side */
   const edgeCls = edge ? ({ left: 'border-r', right: 'border-l', top: 'border-b', bottom: 'border-t' })[side] : ''
+  /* a theme's edge line on a rail drawn without `edge` (plan-2026-12-06-media-kolbox 5.1): 0 unless the theme sets `--kol-rail-line-w` */
+  const lineCls = ({ left: 'border-r-[length:var(--kol-rail-line-w,0px)]', right: 'border-l-[length:var(--kol-rail-line-w,0px)]', top: 'border-b-[length:var(--kol-rail-line-w,0px)]', bottom: 'border-t-[length:var(--kol-rail-line-w,0px)]' })[side]
 
   if (push) {
     /* in the layout: the rail's size animates between 0 and its extent; its parent owns the row/column */
@@ -363,15 +365,15 @@ function RailShell({
         ref={panelRef}
         data-rail-role={roleAttr}
         aria-hidden={!open || undefined}
-        className={`relative shrink-0 overflow-hidden bg-surface-primary border-oq-08 ${open ? edgeCls : ''} ${reduced ? '' : 'transition-[width,height] duration-200 ease-out'} ${className}`}
+        className={`relative shrink-0 overflow-hidden bg-surface-primary border-ui-line ${open ? edgeCls : ''} ${reduced ? '' : 'transition-[width,height] duration-200 ease-out'} ${className}`}
         style={{ ...sizeStyle, ...pad, ...style }}
       >
         {grab}
         <div className="flex h-full flex-col p-[var(--kol-pad-rail)]">
           {header != null && <div className="mb-3 min-w-0">{header}</div>}
-          {header != null && <Divider className="mb-6" />}
+          {header != null && <Divider className="mb-6" color="var(--kol-rail-rule, var(--kol-fg-08))" />}
           <div className="flex-1 overflow-auto" style={{ overflowAnchor: 'none' }}>{children}</div>
-          {footer != null && <div className="kol-rail-foot shrink-0 -mx-[var(--kol-pad-rail)] border-t border-oq-08 px-[var(--kol-pad-rail)] pt-4">{footer}</div>}
+          {footer != null && <div className="kol-rail-foot shrink-0 -mx-[var(--kol-pad-rail)] border-t border-[color:var(--kol-rail-rule,var(--kol-oq-08))] px-[var(--kol-pad-rail)] pt-4">{footer}</div>}
         </div>
       </div>
     )
@@ -411,7 +413,7 @@ function RailShell({
         <button
           type="button"
           aria-label="Close"
-          className={`fixed inset-0 z-[100] kol-overlay-scrim ${motionBackdrop}`}
+          className={`fixed inset-0 z-[100] kol-overlay-scrim [--kol-overlay-scrim:var(--kol-rail-scrim)] ${motionBackdrop}`}
           onClick={onClose}
         />
       )}
@@ -423,7 +425,7 @@ function RailShell({
         tabIndex={-1}
         /* `edge` / `shadow` (SettingsPanelApproved, 2026-08-27): the approved settings
          * drawer has neither — the sheet meets the page flat */
-        className={`fixed z-[200] flex ${nav != null ? 'flex-row' : 'flex-col p-[var(--kol-pad-rail)]'} bg-surface-primary outline-none ${backdrop && shadow ? 'shadow-2xl' : ''} ${place} border-oq-08 ${motionPanel} ${className}`}
+        className={`fixed z-[200] flex ${nav != null ? 'flex-row' : 'flex-col p-[var(--kol-pad-rail)]'} bg-[var(--kol-rail-fill,var(--kol-surface-primary))] outline-none ${backdrop && shadow ? 'shadow-2xl' : ''} ${place} ${edge ? '' : lineCls} border-[color:var(--kol-rail-line,var(--kol-oq-08))] ${motionPanel} ${className}`}
         style={{ ...size, ...pad, ...style }}
       >
         {grab}
@@ -446,8 +448,8 @@ function RailShell({
             * normal button with a close icon, its not new?"*). It carried
             * `iconSize={14}` — kept in 2026-08-01 to preserve the glyph size the
             * hand-rolled button before it happened to have — so the box sat at
-            * the md rung's 32px around a glyph six under it, and it read as an
-            * oversized empty square. No override: the rung sets both. */}
+            * the md step's 32px around a glyph six under it, and it read as an
+            * oversized empty square. No override: the step sets both. */}
           {closeSide !== 'start' && (
             <CloseButton onClick={onClose} size={closeSize} hover={closeHover} className="ml-auto shrink-0" />
           )}
@@ -455,7 +457,7 @@ function RailShell({
         {/* THE STANDARD HEADER's hairline (review 2, 2026-10-25): under the title line on every rail — the settings rail
           * drew its own until now and the page rails had none. 24 under it, the same air a section divider gets
           * (*"THEY SHOULD BOTH BE the same!"*) */}
-        {header != null && <Divider className="mb-6" />}
+        {header != null && <Divider className="mb-6" color="var(--kol-rail-rule, var(--kol-fg-08))" />}
         <div className="flex-1 overflow-y-auto pr-1" style={{ overflowAnchor: 'none' }}>
           {children}
         </div>
@@ -463,7 +465,7 @@ function RailShell({
           * below on right rail … that would also solve the fixed footer and scrolling would clip there"*): the hairline
           * runs the rail's full width, outside the scroller, so the content clips at the rule and the foot never moves —
           * the Rail draws it, as it draws the header's; `SettingsFooter` and `RailFoot` draw no rule of their own */}
-        {footer != null && <div className="kol-rail-foot shrink-0 -mx-[var(--kol-pad-rail)] border-t border-oq-08 px-[var(--kol-pad-rail)] pt-4">{footer}</div>}
+        {footer != null && <div className="kol-rail-foot shrink-0 -mx-[var(--kol-pad-rail)] border-t border-[color:var(--kol-rail-rule,var(--kol-oq-08))] px-[var(--kol-pad-rail)] pt-4">{footer}</div>}
         </div>
       </div>
     </>,

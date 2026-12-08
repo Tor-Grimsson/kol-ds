@@ -52,7 +52,7 @@ export default function SpectrumGrid({ ramps, stops = DEFAULT_STOPS, brandAnchor
       <div className="contents">
         <span aria-hidden="true" />
         {stops.map((s) => (
-          <span key={s} className="kol-helper-12 text-fg-48 self-end pb-1">{s}</span>
+          <span key={s} className="kol-helper-12 text-meta self-end pb-1">{s}</span>
         ))}
       </div>
       {ramps.map((ramp) => (

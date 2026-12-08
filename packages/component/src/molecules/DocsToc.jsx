@@ -144,7 +144,7 @@ export default function DocsToc({
                * Related rows directly beneath them in the same rail. */
               /* THE one row string (user ruling 2026-08-01). This carried
                * `block transition-colors focus-visible:ring-focus
-               * hover:text-emphasis text-body` as utilities, so the same rung
+               * hover:text-emphasis text-body` as utilities, so the same step
                * rendered a different className here than in the left tree.
                * Layout, color, hover and focus live in `.shell-nav-item` now;
                * active is the shared `is-active` marker, not `text-emphasis`
@@ -284,7 +284,7 @@ function TocRail({ toc, activeId, activeSection, onNavigate, minors, falloff, sn
               * tool for a mark on a ruler.
               *
               * It shipped as `kol-mono-14` in 0.188.0 because validate:rails
-              * R1 tested the class PREFIX rather than the rung's purpose and I
+              * R1 tested the class PREFIX rather than the step's purpose and I
               * took the gate's word over the type law. The filer had specified
               * helper-12 deliberately (user: *"its a bit big and tight and
               * bold"*, and then *"I just dont get the point of me desiging for

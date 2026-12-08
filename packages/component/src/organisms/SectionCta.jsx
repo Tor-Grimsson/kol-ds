@@ -70,14 +70,14 @@ export default function SectionCta({
     return (
       <section className={`${fullBleed ? FULL_BLEED : 'w-full'} flex flex-col justify-center py-24 ${surfaceClass(background, 'auto')} ${minHeightClass(height)} ${className}`.replace(/\s+/g, ' ').trim()}>
         <div className="w-full max-w-[var(--kol-container-max,var(--kol-content-shell,1800px))] mx-auto">
-          <div className="w-32 h-px bg-fg-24 mx-auto mb-8" />
+          <div className="w-32 h-px bg-ui-field-deep mx-auto mb-8" />
           <SectionText
             align="center"
             headline={headline}
             headlineSize="heading-02"
             headlineClass="kol-sans-heading-02 text-auto"
             body={body}
-            bodyClass="kol-mono-14 text-fg-64 max-w-[600px] mx-auto"
+            bodyClass="kol-mono-14 text-body max-w-[600px] mx-auto"
             actions={actions}
             actionsClass="pt-4 flex flex-col sm:flex-row gap-4 justify-center"
             gap="gap-8"

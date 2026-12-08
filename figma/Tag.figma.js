@@ -9,6 +9,8 @@ const size = instance.getEnum('size', { "xs": "xs", "sm": "sm", "md": "md" })
 const active = instance.getEnum('active', { "true": "true", "false": "false" })
 const label = instance.getString('label').replace(/^#/, '')
 const xa = active === 'true' ? ' active' : ''
+// row=true (2026-12-06, FigmaLibraryGapsSecondPass item 16): the Tag as a kolbox OptionRow draws it (24 high, ui-field,
+// corners 6); the row's CSS does it, the Tag has no prop for it, so the example is the same
 
 export default {
   example: figma.code`<Tag variant="${variant}" size="${size}"${xa}>${label}</Tag>`,

@@ -1,0 +1,5246 @@
+[
+ {
+  "id": "323:16755",
+  "set": "RailSwitcher",
+  "setKey": "f3c5609926f2c9d227bed3c5d8522ddc4c36eac9",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "mark": "wave"
+  },
+  "icon": null,
+  "box": [
+   0,
+   0,
+   49,
+   900
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I323:16755;3064:14527",
+  "set": "wave",
+  "setKey": "d5648c5021adf82141370b57ffb33eae9e75084c",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "wave",
+  "box": [
+   15,
+   15,
+   18,
+   18
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I323:16755;3064:14533",
+  "set": "RailSwitcher/row",
+  "setKey": "1c8d2c617efa39a12b70cd08da4ff5de546530a4",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "lit": "true"
+  },
+  "icon": null,
+  "box": [
+   0,
+   60,
+   48,
+   32
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I323:16755;3064:14533;3064:14519",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "file",
+   "size": "18",
+   "solid": "false"
+  },
+  "icon": "file",
+  "box": [
+   15,
+   67,
+   18,
+   18
+  ],
+  "fills": [
+   {
+    "hex": "#7cc4f8",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3064:14533;3064:14519;1234:21966",
+  "set": "file",
+  "setKey": "537ac398d46210481d9f6df73649ef9c02030bfc",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "solid": "false"
+  },
+  "icon": "file",
+  "box": [
+   15,
+   67,
+   18,
+   18
+  ],
+  "fills": [
+   {
+    "hex": "#7cc4f8",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I323:16755;3064:14538",
+  "set": "RailSwitcher/row",
+  "setKey": "1c8d2c617efa39a12b70cd08da4ff5de546530a4",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "lit": "false"
+  },
+  "icon": null,
+  "box": [
+   0,
+   100,
+   48,
+   32
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I323:16755;3064:14538;3064:14512",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "home",
+   "size": "18",
+   "solid": "false"
+  },
+  "icon": "home",
+  "box": [
+   15,
+   107,
+   18,
+   18
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3064:14538;3064:14512;1234:21966",
+  "set": "home",
+  "setKey": "1668e1c4908cf274e618c8d42fb12ac034804676",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "home",
+  "box": [
+   15,
+   107,
+   18,
+   18
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I323:16755;3064:14543",
+  "set": "RailSwitcher/row",
+  "setKey": "1c8d2c617efa39a12b70cd08da4ff5de546530a4",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "lit": "false"
+  },
+  "icon": null,
+  "box": [
+   0,
+   140,
+   48,
+   32
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I323:16755;3064:14543;3064:14512",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "plus-square",
+   "size": "18",
+   "solid": "false"
+  },
+  "icon": "plus-square",
+  "box": [
+   15,
+   147,
+   18,
+   18
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3064:14543;3064:14512;1234:21966",
+  "set": "plus-square",
+  "setKey": "5f9f8f5f2caccb1bfa61c78de6abb3d1901a732c",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "plus-square",
+  "box": [
+   15,
+   147,
+   18,
+   18
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I323:16755;3064:14554",
+  "set": "RailSwitcher/row",
+  "setKey": "1c8d2c617efa39a12b70cd08da4ff5de546530a4",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "lit": "false"
+  },
+  "icon": null,
+  "box": [
+   0,
+   860,
+   48,
+   32
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I323:16755;3064:14554;3064:14512",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "settings-sliders",
+   "size": "18",
+   "solid": "false"
+  },
+  "icon": "settings-sliders",
+  "box": [
+   15,
+   867,
+   18,
+   18
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3064:14554;3064:14512;1234:21966",
+  "set": "settings-sliders",
+  "setKey": "e7bcc33dc80d3dd8dafc7be9a977832c492c515e",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "settings-sliders",
+  "box": [
+   15,
+   867,
+   18,
+   18
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "323:17760",
+  "set": "EditorShell",
+  "setKey": "bb7a15c30bd571faf9c1254db8146836f70dd4c3",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "canvasFooter": "false",
+   "children": "false",
+   "right": "<node>",
+   "toolbar": "<node>",
+   "topbar": "false",
+   "left": "<node>",
+   "docked": "true"
+  },
+  "icon": null,
+  "box": [
+   49,
+   0,
+   1391,
+   900
+  ],
+  "fills": [
+   {
+    "hex": "#1d2021",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I323:17760;3131:224;323:17797",
+  "set": "Rail",
+  "setKey": "99f7bdb337588fa76f5277e994341cc625b5e2f5",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "footer": "false",
+   "children": "<node>",
+   "header": "<node>",
+   "role": "page",
+   "phone": "false",
+   "docked": "true",
+   "right": "false"
+  },
+  "icon": null,
+  "box": [
+   49,
+   0,
+   240,
+   900
+  ],
+  "fills": [
+   {
+    "hex": "#282828",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "323:17797;3130:31985;332:8325",
+  "set": "RailHeader",
+  "setKey": "420783cfb5b4b3932e26e82075aac2a3f4c21674",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "title": "Untitled",
+   "showSubtitle": true,
+   "actions": "<node>",
+   "title node": "<node>",
+   "subtitle": "Draft saved",
+   "docked": "true",
+   "sm": "true"
+  },
+  "icon": null,
+  "box": [
+   49,
+   0,
+   240,
+   64
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8325;3157:70189;323:17812",
+  "set": "ButtonSplit",
+  "setKey": "3201d9723fc808b3cc6824841a823cea99037cdd",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "size": "sm",
+   "iconOnly": "false",
+   "action": "false",
+   "filled": "false",
+   "menuOpen": "false",
+   "pressed": "false",
+   "ghost": "true"
+  },
+  "icon": null,
+  "box": [
+   65,
+   12,
+   79,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3157:70189;323:17812;3157:60818",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "chevron": false,
+   "iconRight": false,
+   "iconLeft": false,
+   "iconFrame": false,
+   "label": "Untitled",
+   "variant": "default",
+   "size": "sm",
+   "iconOnly": "false",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "ghost"
+  },
+  "icon": null,
+  "box": [
+   65,
+   12,
+   54,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3157:70189;323:17812;3157:60820",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "chevron": false,
+   "iconFrame": false,
+   "iconRight": false,
+   "iconLeft": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "sm",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "ghost"
+  },
+  "icon": null,
+  "box": [
+   120,
+   12,
+   24,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "323:17812;3157:60820;3157:34436",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "chevron-down",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "chevron-down",
+  "box": [
+   123.5,
+   16,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3157:60820;3157:34436;1234:21962",
+  "set": "chevron-down",
+  "setKey": "faea75f28a84b7ceb5cf79a7953f1905898d5870",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "chevron-down",
+  "box": [
+   123.5,
+   16,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8325;3130:34790;323:17832",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "chevron": false,
+   "iconFrame": false,
+   "iconRight": false,
+   "iconLeft": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "sm",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   249,
+   12,
+   24,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#000000",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3130:34790;323:17832;79:215",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "panel-left",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "panel-left",
+  "box": [
+   253,
+   16,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "323:17832;79:215;1234:21962",
+  "set": "panel-left",
+  "setKey": "7aac5c58b9bb24ed66d7f45a655a35ff687fa3d4",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "panel-left",
+  "box": [
+   253,
+   16,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "323:17797;3130:32167;332:8327",
+  "set": "LabeledControlSection",
+  "setKey": "87a2cdb2e6d1beeedbbaedd17eb2ef8124413a2a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "label": "<node>",
+   "end": "<node>",
+   "collapsible": true,
+   "endButton": true,
+   "settings": "false",
+   "divided": "false",
+   "open": "false",
+   "rail": "true"
+  },
+  "icon": null,
+  "box": [
+   49,
+   64,
+   240,
+   41
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3130:32167;332:8327;3172:10047",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "iconRight": false,
+   "chevron": false,
+   "iconLeft": false,
+   "iconFrame": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "md",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   257,
+   73,
+   24,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#000000",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8327;3172:10047;79:219",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "plus",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "plus",
+  "box": [
+   261,
+   77,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3172:10047;79:219;1234:21962",
+  "set": "plus",
+  "setKey": "c3217d1f1451ac3ac47041ae553345aa1a1c7b47",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "plus",
+  "box": [
+   261,
+   77,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "323:17797;3130:32167;332:8328",
+  "set": "LabeledControlSection",
+  "setKey": "87a2cdb2e6d1beeedbbaedd17eb2ef8124413a2a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "items": "<node>",
+   "label": "<node>",
+   "end": "<node>",
+   "collapsible": true,
+   "endButton": true,
+   "settings": "false",
+   "divided": "false",
+   "open": "true",
+   "rail": "true"
+  },
+  "icon": null,
+  "box": [
+   49,
+   105,
+   240,
+   121
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3130:32167;332:8328;3172:10041",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "iconRight": false,
+   "chevron": false,
+   "iconLeft": false,
+   "iconFrame": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "md",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   257,
+   114,
+   24,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#000000",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8328;3172:10041;79:219",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "collapse-layers",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "collapse-layers",
+  "box": [
+   261,
+   118,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3172:10041;79:219;1234:21962",
+  "set": "collapse-layers",
+  "setKey": "e354231e83dedfc3192fe2a418ab00ac7cdb4552",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "collapse-layers",
+  "box": [
+   261,
+   118,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8328;3158:16367;332:9143",
+  "set": "LayerRow",
+  "setKey": "f5ca55b78d89c625f9d7874da7fbe83fe4132720",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "selected": "true"
+  },
+  "icon": null,
+  "box": [
+   57,
+   154,
+   224,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3158:16367;332:9143;3131:11478",
+  "set": "TreeRow",
+  "setKey": "5ec010d532f95d48683c25fa4e6a93e54c82efed",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "trailing": "<node>",
+   "icon": true,
+   "label": "Frame",
+   "list": "true",
+   "xs": "true",
+   "tree": "true",
+   "expanded": "true",
+   "active": "true",
+   "disabled": "false"
+  },
+  "icon": null,
+  "box": [
+   57,
+   154,
+   224,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 0.06
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:9143;3131:11478;3170:23304",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "chevron-down",
+   "size": "12",
+   "solid": "false"
+  },
+  "icon": "chevron-down",
+  "box": [
+   63,
+   160,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3131:11478;3170:23304;1234:21954",
+  "set": "chevron-down",
+  "setKey": "faea75f28a84b7ceb5cf79a7953f1905898d5870",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "chevron-down",
+  "box": [
+   63,
+   160,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:9143;3131:11478;3170:23305",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "frame",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "frame",
+  "box": [
+   83,
+   158,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3131:11478;3170:23305;1234:21962",
+  "set": "frame",
+  "setKey": "85d08a125bdd46bdeb0dfb678cd1c81cae32cb41",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "frame",
+  "box": [
+   83,
+   158,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3131:11478;3170:23315;323:18355",
+  "set": "IconToggle",
+  "setKey": "7e9a1fdb8a48040dcb89b7c3a40e98f484f2bc80",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "size": "2xs",
+   "pressed": "false",
+   "tone": "accent"
+  },
+  "icon": null,
+  "box": [
+   235,
+   156,
+   20,
+   20
+  ],
+  "fills": [],
+  "opacity": 0,
+  "visible": true,
+  "opacityOwn": true
+ },
+ {
+  "id": "3170:23315;323:18355;2894:4239",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "eye-on",
+   "size": "12",
+   "solid": "false"
+  },
+  "icon": "eye-on",
+  "box": [
+   239,
+   160,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "323:18355;2894:4239;1234:21954",
+  "set": "eye-on",
+  "setKey": "927f074701732c53f48f84af8150efbd10c2eecd",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "eye-on",
+  "box": [
+   239,
+   160,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3131:11478;3170:23315;323:18362",
+  "set": "IconToggle",
+  "setKey": "7e9a1fdb8a48040dcb89b7c3a40e98f484f2bc80",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "size": "2xs",
+   "pressed": "false",
+   "tone": "accent"
+  },
+  "icon": null,
+  "box": [
+   255,
+   156,
+   20,
+   20
+  ],
+  "fills": [],
+  "opacity": 0,
+  "visible": true,
+  "opacityOwn": true
+ },
+ {
+  "id": "3170:23315;323:18362;2894:4239",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "unlock",
+   "size": "12",
+   "solid": "false"
+  },
+  "icon": "unlock",
+  "box": [
+   259,
+   160,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "323:18362;2894:4239;1234:21954",
+  "set": "unlock",
+  "setKey": "ba472b07784ee235861eae46daf6a2eefe58cc14",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "unlock",
+  "box": [
+   259,
+   160,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8328;3158:16367;332:9144",
+  "set": "LayerRow",
+  "setKey": "f5ca55b78d89c625f9d7874da7fbe83fe4132720",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "selected": "false"
+  },
+  "icon": null,
+  "box": [
+   57,
+   186,
+   224,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3158:16367;332:9144;3131:11447",
+  "set": "TreeRow",
+  "setKey": "5ec010d532f95d48683c25fa4e6a93e54c82efed",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "trailing": "<node>",
+   "icon": true,
+   "label": "Rectangle",
+   "list": "true",
+   "xs": "true",
+   "tree": "true",
+   "expanded": "false",
+   "active": "false",
+   "disabled": "false"
+  },
+  "icon": null,
+  "box": [
+   57,
+   186,
+   224,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:9144;3131:11447;3130:10213",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "square",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "square",
+  "box": [
+   107,
+   190,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3131:11447;3130:10213;1234:21962",
+  "set": "square",
+  "setKey": "5af429faa7b6fe21b9230f76459b0c0b92b35ab0",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "solid": "false"
+  },
+  "icon": "square",
+  "box": [
+   107,
+   190,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3131:11447;3130:10215;323:18377",
+  "set": "IconToggle",
+  "setKey": "7e9a1fdb8a48040dcb89b7c3a40e98f484f2bc80",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "size": "2xs",
+   "pressed": "false",
+   "tone": "accent"
+  },
+  "icon": null,
+  "box": [
+   235,
+   188,
+   20,
+   20
+  ],
+  "fills": [],
+  "opacity": 0,
+  "visible": true,
+  "opacityOwn": true
+ },
+ {
+  "id": "3130:10215;323:18377;2894:4239",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "eye-on",
+   "size": "12",
+   "solid": "false"
+  },
+  "icon": "eye-on",
+  "box": [
+   239,
+   192,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "323:18377;2894:4239;1234:21954",
+  "set": "eye-on",
+  "setKey": "927f074701732c53f48f84af8150efbd10c2eecd",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "eye-on",
+  "box": [
+   239,
+   192,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3131:11447;3130:10215;323:18384",
+  "set": "IconToggle",
+  "setKey": "7e9a1fdb8a48040dcb89b7c3a40e98f484f2bc80",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "size": "2xs",
+   "pressed": "false",
+   "tone": "accent"
+  },
+  "icon": null,
+  "box": [
+   255,
+   188,
+   20,
+   20
+  ],
+  "fills": [],
+  "opacity": 0,
+  "visible": true,
+  "opacityOwn": true
+ },
+ {
+  "id": "3130:10215;323:18384;2894:4239",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "unlock",
+   "size": "12",
+   "solid": "false"
+  },
+  "icon": "unlock",
+  "box": [
+   259,
+   192,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "323:18384;2894:4239;1234:21954",
+  "set": "unlock",
+  "setKey": "ba472b07784ee235861eae46daf6a2eefe58cc14",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "unlock",
+  "box": [
+   259,
+   192,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I323:17760;3131:227;327:6293",
+  "set": "ButtonSplit",
+  "setKey": "3201d9723fc808b3cc6824841a823cea99037cdd",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "size": "md",
+   "iconOnly": "true",
+   "action": "false",
+   "filled": "false",
+   "menuOpen": "false",
+   "pressed": "true",
+   "ghost": "false"
+  },
+  "icon": null,
+  "box": [
+   536.5,
+   848,
+   49,
+   32
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3131:227;327:6293;2905:7819",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "pointer",
+   "size": "22",
+   "solid": "false"
+  },
+  "icon": "pointer",
+  "box": [
+   541.5,
+   853,
+   22,
+   22
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:6293;2905:7819;2642:1606",
+  "set": "pointer",
+  "setKey": "0ebf86861aebb148b4bc31cc90e26609abd2d0cc",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "solid": "false"
+  },
+  "icon": "pointer",
+  "box": [
+   541.5,
+   853,
+   22,
+   22
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3131:227;327:6293;2905:7827",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "chevron-down",
+   "size": "12",
+   "solid": "false"
+  },
+  "icon": "chevron-down",
+  "box": [
+   571.5,
+   858,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:6293;2905:7827;1234:21954",
+  "set": "chevron-down",
+  "setKey": "faea75f28a84b7ceb5cf79a7953f1905898d5870",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "chevron-down",
+  "box": [
+   571.5,
+   858,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I323:17760;3131:227;327:6295",
+  "set": "ToolRailSlot",
+  "setKey": "00be57dba06b8ac29dd13cf777e94f9c698a0e55",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "action": "false",
+   "state": "rest",
+   "filled": "false",
+   "join": "none"
+  },
+  "icon": null,
+  "box": [
+   593.5,
+   848,
+   32,
+   32
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3131:227;327:6295;2919:8120",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "frame",
+   "size": "22",
+   "solid": "false"
+  },
+  "icon": "frame",
+  "box": [
+   598.5,
+   853,
+   22,
+   22
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:6295;2919:8120;2642:1606",
+  "set": "frame",
+  "setKey": "85d08a125bdd46bdeb0dfb678cd1c81cae32cb41",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "frame",
+  "box": [
+   598.5,
+   853,
+   22,
+   22
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I323:17760;3131:227;327:6298",
+  "set": "ButtonSplit",
+  "setKey": "3201d9723fc808b3cc6824841a823cea99037cdd",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "size": "md",
+   "iconOnly": "true",
+   "action": "false",
+   "filled": "false",
+   "menuOpen": "false",
+   "pressed": "false",
+   "ghost": "false"
+  },
+  "icon": null,
+  "box": [
+   633.5,
+   848,
+   49,
+   32
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3131:227;327:6298;2905:7755",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "pen-nib",
+   "size": "22",
+   "solid": "false"
+  },
+  "icon": "pen-nib",
+  "box": [
+   638.5,
+   853,
+   22,
+   22
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:6298;2905:7755;2642:1606",
+  "set": "pen-nib",
+  "setKey": "c27fa51bf20789135b36602ed7ba40bf6555ecb9",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "pen-nib",
+  "box": [
+   638.5,
+   853,
+   22,
+   22
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3131:227;327:6298;2905:7763",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "chevron-down",
+   "size": "12",
+   "solid": "false"
+  },
+  "icon": "chevron-down",
+  "box": [
+   668.5,
+   858,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:6298;2905:7763;1234:21954",
+  "set": "chevron-down",
+  "setKey": "faea75f28a84b7ceb5cf79a7953f1905898d5870",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "chevron-down",
+  "box": [
+   668.5,
+   858,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I323:17760;3131:227;327:6299",
+  "set": "ButtonSplit",
+  "setKey": "3201d9723fc808b3cc6824841a823cea99037cdd",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "size": "md",
+   "iconOnly": "true",
+   "action": "false",
+   "filled": "false",
+   "menuOpen": "false",
+   "pressed": "false",
+   "ghost": "false"
+  },
+  "icon": null,
+  "box": [
+   690.5,
+   848,
+   49,
+   32
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3131:227;327:6299;2905:7755",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "square",
+   "size": "22",
+   "solid": "false"
+  },
+  "icon": "square",
+  "box": [
+   695.5,
+   853,
+   22,
+   22
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:6299;2905:7755;2642:1606",
+  "set": "square",
+  "setKey": "5af429faa7b6fe21b9230f76459b0c0b92b35ab0",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "solid": "false"
+  },
+  "icon": "square",
+  "box": [
+   695.5,
+   853,
+   22,
+   22
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3131:227;327:6299;2905:7763",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "chevron-down",
+   "size": "12",
+   "solid": "false"
+  },
+  "icon": "chevron-down",
+  "box": [
+   725.5,
+   858,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:6299;2905:7763;1234:21954",
+  "set": "chevron-down",
+  "setKey": "faea75f28a84b7ceb5cf79a7953f1905898d5870",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "chevron-down",
+  "box": [
+   725.5,
+   858,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I323:17760;3131:227;327:6301",
+  "set": "ButtonSplit",
+  "setKey": "3201d9723fc808b3cc6824841a823cea99037cdd",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "size": "md",
+   "iconOnly": "true",
+   "action": "false",
+   "filled": "false",
+   "menuOpen": "false",
+   "pressed": "false",
+   "ghost": "false"
+  },
+  "icon": null,
+  "box": [
+   747.5,
+   848,
+   49,
+   32
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3131:227;327:6301;2905:7755",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "font",
+   "size": "22",
+   "solid": "false"
+  },
+  "icon": "font",
+  "box": [
+   752.5,
+   853,
+   22,
+   22
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:6301;2905:7755;2642:1606",
+  "set": "font",
+  "setKey": "466011a9eff63b01613952cffd23825fc1f52911",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "font",
+  "box": [
+   752.5,
+   853,
+   22,
+   22
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3131:227;327:6301;2905:7763",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "chevron-down",
+   "size": "12",
+   "solid": "false"
+  },
+  "icon": "chevron-down",
+  "box": [
+   782.5,
+   858,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:6301;2905:7763;1234:21954",
+  "set": "chevron-down",
+  "setKey": "faea75f28a84b7ceb5cf79a7953f1905898d5870",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "chevron-down",
+  "box": [
+   782.5,
+   858,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I323:17760;3131:227;327:6305",
+  "set": "Divider",
+  "setKey": "10bb7af219fa20e842b7faf3c47a7ddec3a89140",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "vertical": "true",
+   "oq": "false"
+  },
+  "icon": null,
+  "box": [
+   804.5,
+   856,
+   1,
+   16
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I323:17760;3131:227;327:6306",
+  "set": "ButtonSplit",
+  "setKey": "3201d9723fc808b3cc6824841a823cea99037cdd",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "size": "md",
+   "iconOnly": "true",
+   "action": "false",
+   "filled": "false",
+   "menuOpen": "false",
+   "pressed": "false",
+   "ghost": "false"
+  },
+  "icon": null,
+  "box": [
+   813.5,
+   848,
+   49,
+   32
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3131:227;327:6306;2905:7755",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "hand",
+   "size": "22",
+   "solid": "false"
+  },
+  "icon": "hand",
+  "box": [
+   818.5,
+   853,
+   22,
+   22
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:6306;2905:7755;2642:1606",
+  "set": "hand",
+  "setKey": "962593f18275f5091e7bf6c58aa6bf608ff02500",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "hand",
+  "box": [
+   818.5,
+   853,
+   22,
+   22
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3131:227;327:6306;2905:7763",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "chevron-down",
+   "size": "12",
+   "solid": "false"
+  },
+  "icon": "chevron-down",
+  "box": [
+   848.5,
+   858,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:6306;2905:7763;1234:21954",
+  "set": "chevron-down",
+  "setKey": "faea75f28a84b7ceb5cf79a7953f1905898d5870",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "chevron-down",
+  "box": [
+   848.5,
+   858,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I323:17760;3131:227;327:6311",
+  "set": "Divider",
+  "setKey": "10bb7af219fa20e842b7faf3c47a7ddec3a89140",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "vertical": "true",
+   "oq": "false"
+  },
+  "icon": null,
+  "box": [
+   870.5,
+   856,
+   1,
+   16
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I323:17760;3131:227;327:6312",
+  "set": "ToolRailSlot",
+  "setKey": "00be57dba06b8ac29dd13cf777e94f9c698a0e55",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "action": "false",
+   "state": "rest",
+   "filled": "false",
+   "join": "none"
+  },
+  "icon": null,
+  "box": [
+   879.5,
+   848,
+   32,
+   32
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3131:227;327:6312;2919:8120",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "image",
+   "size": "22",
+   "solid": "false"
+  },
+  "icon": "image",
+  "box": [
+   884.5,
+   853,
+   22,
+   22
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:6312;2919:8120;2642:1606",
+  "set": "image",
+  "setKey": "914056064b5d23b7e4b10849f8a9a293b14d25b3",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "image",
+  "box": [
+   884.5,
+   853,
+   22,
+   22
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I323:17760;3131:227;327:6315",
+  "set": "ToolRailSlot",
+  "setKey": "00be57dba06b8ac29dd13cf777e94f9c698a0e55",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "action": "false",
+   "state": "disabled",
+   "filled": "false",
+   "join": "none"
+  },
+  "icon": null,
+  "box": [
+   919.5,
+   848,
+   32,
+   32
+  ],
+  "fills": [],
+  "opacity": 0.4000000059604645,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3131:227;327:6315;3130:10153",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "crop",
+   "size": "22",
+   "solid": "false"
+  },
+  "icon": "crop",
+  "box": [
+   924.5,
+   853,
+   22,
+   22
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 0.4
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:6315;3130:10153;2642:1606",
+  "set": "crop",
+  "setKey": "d774087a654095882dbbaac58c889c7fb91c0f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "crop",
+  "box": [
+   924.5,
+   853,
+   22,
+   22
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 0.4
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "I323:17760;3131:229;327:4394",
+  "set": "Rail",
+  "setKey": "99f7bdb337588fa76f5277e994341cc625b5e2f5",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "footer": "false",
+   "children": "<node>",
+   "header": "<node>",
+   "role": "page",
+   "phone": "false",
+   "docked": "true",
+   "right": "true"
+  },
+  "icon": null,
+  "box": [
+   1200,
+   0,
+   240,
+   900
+  ],
+  "fills": [
+   {
+    "hex": "#282828",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:4394;3130:32352;332:8541",
+  "set": "AccountMenu",
+  "setKey": "bd39cfde08844e0dd09defe92d7d9a311a1f5fae",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "name": "Account",
+   "compact": "true",
+   "showName": "false"
+  },
+  "icon": null,
+  "box": [
+   1212,
+   12,
+   47,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3130:32352;332:8541;2910:7849",
+  "set": "Avatar",
+  "setKey": "4e1c980a85a957fcb6e8139c1425d16ee149bced",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "remove": false,
+   "label": "T",
+   "size": "xs",
+   "ring": "false",
+   "icon": "true"
+  },
+  "icon": null,
+  "box": [
+   1212,
+   12,
+   24,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 0.06
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8541;2910:7849;3123:32768",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "user",
+   "size": "12",
+   "solid": "false"
+  },
+  "icon": "user",
+  "box": [
+   1217,
+   17,
+   14,
+   14
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "2910:7849;3123:32768;1234:21954",
+  "set": "user",
+  "setKey": "2d6418e0741051e171aca0f2b7b1f583763dc748",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "user",
+  "box": [
+   1217,
+   17,
+   14,
+   14
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3130:32352;332:8541;2910:7857",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "chevron-down",
+   "size": "12",
+   "solid": "false"
+  },
+  "icon": "chevron-down",
+  "box": [
+   1241,
+   18,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8541;2910:7857;1234:21954",
+  "set": "chevron-down",
+  "setKey": "faea75f28a84b7ceb5cf79a7953f1905898d5870",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "chevron-down",
+  "box": [
+   1241,
+   18,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:4394;3130:32352;332:8542",
+  "set": "ButtonSplit",
+  "setKey": "3201d9723fc808b3cc6824841a823cea99037cdd",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "size": "md",
+   "iconOnly": "true",
+   "action": "true",
+   "filled": "false",
+   "menuOpen": "false",
+   "pressed": "false",
+   "ghost": "false"
+  },
+  "icon": null,
+  "box": [
+   1326.5,
+   8,
+   49,
+   32
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3130:32352;332:8542;2905:7883",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "play",
+   "size": "32",
+   "solid": "false"
+  },
+  "icon": "play",
+  "box": [
+   1326.5,
+   8,
+   32,
+   32
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8542;2905:7883;3144:52261",
+  "set": "play",
+  "setKey": "7a1852ddd1b768117f81feb2158aed00a818587d",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "solid": "false"
+  },
+  "icon": "play",
+  "box": [
+   1326.5,
+   8,
+   32,
+   32
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3130:32352;332:8542;2905:7888",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "chevron-down",
+   "size": "12",
+   "solid": "false"
+  },
+  "icon": "chevron-down",
+  "box": [
+   1361.5,
+   18,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8542;2905:7888;1234:21954",
+  "set": "chevron-down",
+  "setKey": "faea75f28a84b7ceb5cf79a7953f1905898d5870",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "chevron-down",
+  "box": [
+   1361.5,
+   18,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:4394;3130:32352;332:8543",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "iconFrame": false,
+   "chevron": false,
+   "iconRight": false,
+   "iconLeft": false,
+   "label": "Export",
+   "variant": "default",
+   "size": "lg",
+   "iconOnly": "false",
+   "state": "rest",
+   "round": "false",
+   "narrow": "true",
+   "muted": "false",
+   "tone": "primary"
+  },
+  "icon": null,
+  "box": [
+   1379.5,
+   8,
+   53,
+   32
+  ],
+  "fills": [
+   {
+    "hex": "#3b82f6",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:4394;3130:32352;332:8544",
+  "set": "TabsRow",
+  "setKey": "ade2c53814cc6574d94e94af9753aa3785ad4602",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "closable": false,
+   "tabs": "<node>",
+   "variant": "track",
+   "type": "sans",
+   "bare": "false",
+   "hover": "false",
+   "sm": "false",
+   "vertical": "false"
+  },
+  "icon": null,
+  "box": [
+   1204,
+   44,
+   136,
+   32
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8544;3102:13595;332:9604",
+  "set": "Tab",
+  "setKey": "1117c4cf23773919fdd45d72ef73d49dd5c082ea",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "show label": true,
+   "icon": false,
+   "label": "Design",
+   "text": "false",
+   "type": "sans",
+   "sm": "false",
+   "active": "true",
+   "track": "true"
+  },
+  "icon": null,
+  "box": [
+   1208,
+   48,
+   53,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 0.06
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8544;3102:13595;332:9605",
+  "set": "Tab",
+  "setKey": "1117c4cf23773919fdd45d72ef73d49dd5c082ea",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "show label": true,
+   "icon": false,
+   "label": "Prototype",
+   "text": "false",
+   "type": "sans",
+   "sm": "false",
+   "active": "false",
+   "track": "true"
+  },
+  "icon": null,
+  "box": [
+   1267,
+   48,
+   69,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:4394;3130:32352;332:8545",
+  "set": "Dropdown",
+  "setKey": "96fb03c6b74a73d1936f3d1d498fb19feddd26c6",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "outline": "false",
+   "size": "sm",
+   "open": "false"
+  },
+  "icon": null,
+  "box": [
+   1375.3,
+   48,
+   57,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3130:32352;332:8545;1412:13688",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "chevron": false,
+   "iconRight": true,
+   "iconLeft": false,
+   "iconFrame": false,
+   "label": "63%",
+   "variant": "default",
+   "size": "sm",
+   "iconOnly": "false",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   1375.3,
+   48,
+   57,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8545;1412:13688;255:549",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "chevron-down",
+   "size": "12",
+   "solid": "false"
+  },
+  "icon": "chevron-down",
+  "box": [
+   1415.3,
+   54,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "1412:13688;255:549;1234:21954",
+  "set": "chevron-down",
+  "setKey": "faea75f28a84b7ceb5cf79a7953f1905898d5870",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "chevron-down",
+  "box": [
+   1415.3,
+   54,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:4394;3130:32352;332:8546",
+  "set": "MenuTrigger",
+  "setKey": "0736e15409cc86f147ffcdf6626d5d3e8a638afe",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "chevron": true,
+   "icon": false,
+   "label": "Frame",
+   "size": "sm",
+   "open": "false",
+   "iconOnly": "false",
+   "leading": "false"
+  },
+  "icon": null,
+  "box": [
+   1208,
+   93,
+   73.3,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3130:32352;332:8546;3170:36091",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "chevron-down",
+   "size": "12",
+   "solid": "false"
+  },
+  "icon": "chevron-down",
+  "box": [
+   1262.3,
+   99,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 0.8
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8546;3170:36091;1234:21954",
+  "set": "chevron-down",
+  "setKey": "faea75f28a84b7ceb5cf79a7953f1905898d5870",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "chevron-down",
+  "box": [
+   1262.3,
+   99,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 0.8
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:4394;3130:32534;332:8532",
+  "set": "LabeledControlSection",
+  "setKey": "87a2cdb2e6d1beeedbbaedd17eb2ef8124413a2a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "collapsible": false,
+   "end": "false",
+   "label": "<node>",
+   "items": "<node>",
+   "endButton": false,
+   "settings": "false",
+   "divided": "false",
+   "open": "true",
+   "rail": "true"
+  },
+  "icon": null,
+  "box": [
+   1200,
+   129,
+   240,
+   117
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8532;3158:16367;332:9647",
+  "set": "FieldPair",
+  "setKey": "3bb6b8dde9fdf2b275e579ca413347184ba31540",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "first": "<node>",
+   "trailing": "false",
+   "second": "<node>",
+   "showTrailing": true,
+   "span": "false"
+  },
+  "icon": null,
+  "box": [
+   1216,
+   174,
+   216,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:9647;3060:51300;332:9831",
+  "set": "Input",
+  "setKey": "c54dd448ddeb45bc940a1ffce1fd04eee9be3cda",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "unit": "px",
+   "stepper": false,
+   "showLeading": false,
+   "showUnit": true,
+   "showTrailing": false,
+   "placeholder": "222",
+   "variant": "default",
+   "size": "sm",
+   "disabled": "false",
+   "unitQuiet": "false"
+  },
+  "icon": null,
+  "box": [
+   1216,
+   174,
+   88,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 0.06
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:9647;3060:51301;332:9828",
+  "set": "Input",
+  "setKey": "c54dd448ddeb45bc940a1ffce1fd04eee9be3cda",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "unit": "px",
+   "stepper": false,
+   "showLeading": false,
+   "showUnit": true,
+   "showTrailing": false,
+   "placeholder": "358",
+   "variant": "default",
+   "size": "sm",
+   "disabled": "false",
+   "unitQuiet": "false"
+  },
+  "icon": null,
+  "box": [
+   1312,
+   174,
+   88,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 0.06
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8532;3158:16367;332:9648",
+  "set": "FieldPair",
+  "setKey": "3bb6b8dde9fdf2b275e579ca413347184ba31540",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "first": "<node>",
+   "trailing": "false",
+   "second": "<node>",
+   "showTrailing": true,
+   "span": "false"
+  },
+  "icon": null,
+  "box": [
+   1216,
+   206,
+   216,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:9648;3060:51300;332:9849",
+  "set": "Input",
+  "setKey": "c54dd448ddeb45bc940a1ffce1fd04eee9be3cda",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "unit": "px",
+   "stepper": false,
+   "showLeading": true,
+   "leading": "<node>",
+   "showUnit": true,
+   "showTrailing": false,
+   "placeholder": "0°",
+   "variant": "default",
+   "size": "sm",
+   "disabled": "false",
+   "unitQuiet": "false"
+  },
+  "icon": null,
+  "box": [
+   1216,
+   206,
+   88,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 0.06
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:9849;1902:39672;334:4705",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "angle",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "angle",
+  "box": [
+   1224,
+   210,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "1902:39672;334:4705;1234:21962",
+  "set": "angle",
+  "setKey": "e07af1909d708a138a333210d3399e03e43d0a25",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "angle",
+  "box": [
+   1224,
+   210,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:9648;3060:51301;332:9846",
+  "set": "ButtonGroup",
+  "setKey": "198b121f81bab01a616b01f0afaabcc6887cf3aa",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "buttons": "<node>",
+   "layout": "joined",
+   "variant": "icons",
+   "size": "sm",
+   "iconOnly": "true",
+   "sunken": "false"
+  },
+  "icon": null,
+  "box": [
+   1312,
+   206,
+   88,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:9846;3060:51226;332:9929",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "chevron": false,
+   "iconFrame": false,
+   "iconRight": false,
+   "iconLeft": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "sm",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   1312,
+   206,
+   28.7,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#000000",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3060:51226;332:9929;79:215",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "rotate-object",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "rotate-object",
+  "box": [
+   1318.3,
+   210,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:9929;79:215;1234:21962",
+  "set": "rotate-object",
+  "setKey": "163d846cbd8ae9cb6d244dd2af125d2dcfd8f018",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "rotate-object",
+  "box": [
+   1318.3,
+   210,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:9846;3060:51226;332:9930",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "chevron": false,
+   "iconFrame": false,
+   "iconRight": false,
+   "iconLeft": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "sm",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   1341.7,
+   206,
+   28.7,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#000000",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3060:51226;332:9930;79:215",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "flip-horizontal",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "flip-horizontal",
+  "box": [
+   1348,
+   210,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:9930;79:215;1234:21962",
+  "set": "flip-horizontal",
+  "setKey": "f7453dcea1fc4bc5e3006fb90d0b06bf0d1d77f3",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "flip-horizontal",
+  "box": [
+   1348,
+   210,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:9846;3060:51226;332:9931",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "chevron": false,
+   "iconFrame": false,
+   "iconRight": false,
+   "iconLeft": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "sm",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   1371.3,
+   206,
+   28.7,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#000000",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3060:51226;332:9931;79:215",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "flip-vertical",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "flip-vertical",
+  "box": [
+   1377.7,
+   210,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:9931;79:215;1234:21962",
+  "set": "flip-vertical",
+  "setKey": "ed3057158119fb9b919eaf3aa8e7b937261b2493",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "flip-vertical",
+  "box": [
+   1377.7,
+   210,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:4394;3130:32534;332:8533",
+  "set": "LabeledControlSection",
+  "setKey": "87a2cdb2e6d1beeedbbaedd17eb2ef8124413a2a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "collapsible": false,
+   "end": "false",
+   "label": "<node>",
+   "items": "<node>",
+   "endButton": false,
+   "settings": "false",
+   "divided": "false",
+   "open": "true",
+   "rail": "true"
+  },
+  "icon": null,
+  "box": [
+   1200,
+   246,
+   240,
+   117
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8533;3158:16367;332:9716",
+  "set": "FieldPair",
+  "setKey": "3bb6b8dde9fdf2b275e579ca413347184ba31540",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "first": "<node>",
+   "trailing": "<node>",
+   "second": "<node>",
+   "showTrailing": true,
+   "span": "false"
+  },
+  "icon": null,
+  "box": [
+   1216,
+   291,
+   216,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:9716;3060:51300;332:9986",
+  "set": "Input",
+  "setKey": "c54dd448ddeb45bc940a1ffce1fd04eee9be3cda",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "unit": "px",
+   "stepper": false,
+   "showLeading": false,
+   "showUnit": true,
+   "showTrailing": false,
+   "placeholder": "634",
+   "variant": "default",
+   "size": "sm",
+   "disabled": "false",
+   "unitQuiet": "false"
+  },
+  "icon": null,
+  "box": [
+   1216,
+   291,
+   88,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 0.06
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:9716;3060:51301;332:9982",
+  "set": "Input",
+  "setKey": "c54dd448ddeb45bc940a1ffce1fd04eee9be3cda",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "unit": "px",
+   "stepper": false,
+   "showLeading": false,
+   "showUnit": true,
+   "showTrailing": false,
+   "placeholder": "634",
+   "variant": "default",
+   "size": "sm",
+   "disabled": "false",
+   "unitQuiet": "false"
+  },
+  "icon": null,
+  "box": [
+   1312,
+   291,
+   88,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 0.06
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:9716;3060:51302;332:9984",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "chevron": false,
+   "iconFrame": false,
+   "iconRight": false,
+   "iconLeft": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "sm",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   1412,
+   295,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#000000",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3060:51302;332:9984;79:215",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "expand",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "expand",
+  "box": [
+   1412,
+   295,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:9984;79:215;1234:21962",
+  "set": "expand",
+  "setKey": "c8e2ac2c789f807e62511d03fbf60b4bcd7f6130",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "expand",
+  "box": [
+   1412,
+   295,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8533;3158:16367;332:9717",
+  "set": "ToggleCheckbox",
+  "setKey": "0a52542bf60d7e277606429c150fa18b32abd042",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "hintText": "≤2560 px, ≤500 KB",
+   "hint": false,
+   "label": "ACCEPT",
+   "showLabel": false,
+   "media": "false",
+   "checked": "true"
+  },
+  "icon": null,
+  "box": [
+   1216,
+   323,
+   24,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3158:16367;332:9717;1196:3167",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "check",
+   "size": "12",
+   "solid": "false"
+  },
+  "icon": "check",
+  "box": [
+   1222,
+   329,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:9717;1196:3167;1234:21954",
+  "set": "check",
+  "setKey": "a423cd8f5f57b268c722688e52ceee48ed2ab319",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "check",
+  "box": [
+   1222,
+   329,
+   12,
+   12
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:4394;3130:32534;332:8534",
+  "set": "LabeledControlSection",
+  "setKey": "87a2cdb2e6d1beeedbbaedd17eb2ef8124413a2a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "label": "<node>",
+   "end": "<node>",
+   "collapsible": false,
+   "endButton": true,
+   "settings": "false",
+   "divided": "false",
+   "open": "false",
+   "rail": "true"
+  },
+  "icon": null,
+  "box": [
+   1200,
+   363,
+   240,
+   41
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3130:32534;332:8534;3172:10047",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "iconRight": false,
+   "chevron": false,
+   "iconLeft": false,
+   "iconFrame": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "md",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   1408,
+   372,
+   24,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#000000",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8534;3172:10047;79:219",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "layer-autolayout",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "layer-autolayout",
+  "box": [
+   1412,
+   376,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3172:10047;79:219;1234:21962",
+  "set": "layer-autolayout",
+  "setKey": "2d17430326d012fd768d6bdcc89a1e32df7f218a",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "layer-autolayout",
+  "box": [
+   1412,
+   376,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:4394;3130:32534;332:8535",
+  "set": "LabeledControlSection",
+  "setKey": "87a2cdb2e6d1beeedbbaedd17eb2ef8124413a2a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "collapsible": false,
+   "items": "<node>",
+   "label": "<node>",
+   "end": "<node>",
+   "endButton": true,
+   "settings": "false",
+   "divided": "false",
+   "open": "true",
+   "rail": "true"
+  },
+  "icon": null,
+  "box": [
+   1200,
+   404,
+   240,
+   85
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8535;3158:16185;332:10052",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "chevron": false,
+   "iconFrame": false,
+   "iconRight": false,
+   "iconLeft": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "sm",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   1384,
+   413,
+   24,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#000000",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3158:16185;332:10052;79:215",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "eye-on",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "eye-on",
+  "box": [
+   1388,
+   417,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:10052;79:215;1234:21962",
+  "set": "eye-on",
+  "setKey": "927f074701732c53f48f84af8150efbd10c2eecd",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "eye-on",
+  "box": [
+   1388,
+   417,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3130:32534;332:8535;3172:10041",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "iconRight": false,
+   "chevron": false,
+   "iconLeft": false,
+   "iconFrame": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "md",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   1408,
+   413,
+   24,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#000000",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8535;3172:10041;79:219",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "drop",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "drop",
+  "box": [
+   1412,
+   417,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3172:10041;79:219;1234:21962",
+  "set": "drop",
+  "setKey": "20333227585dbfb63327d12ec6a6f08f3c540de3",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "drop",
+  "box": [
+   1412,
+   417,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8535;3158:16367;332:10055",
+  "set": "FieldPair",
+  "setKey": "3bb6b8dde9fdf2b275e579ca413347184ba31540",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "first": "<node>",
+   "trailing": "<node>",
+   "second": "<node>",
+   "showTrailing": true,
+   "span": "false"
+  },
+  "icon": null,
+  "box": [
+   1216,
+   449,
+   216,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:10055;3060:51300;332:10134",
+  "set": "Input",
+  "setKey": "c54dd448ddeb45bc940a1ffce1fd04eee9be3cda",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "unit": "px",
+   "stepper": false,
+   "showLeading": true,
+   "leading": "<node>",
+   "showUnit": true,
+   "showTrailing": false,
+   "placeholder": "100%",
+   "variant": "default",
+   "size": "sm",
+   "disabled": "false",
+   "unitQuiet": "false"
+  },
+  "icon": null,
+  "box": [
+   1216,
+   449,
+   88,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 0.06
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:10134;1902:39672;334:4716",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "opacity",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "opacity",
+  "box": [
+   1224,
+   453,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "1902:39672;334:4716;1234:21962",
+  "set": "opacity",
+  "setKey": "2c0bc51dfa5c7b67670f1fac82e3b537c33e498b",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "opacity",
+  "box": [
+   1224,
+   453,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:10055;3060:51301;332:10130",
+  "set": "Input",
+  "setKey": "c54dd448ddeb45bc940a1ffce1fd04eee9be3cda",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "unit": "px",
+   "stepper": false,
+   "showLeading": true,
+   "leading": "<node>",
+   "showUnit": true,
+   "showTrailing": false,
+   "placeholder": "0",
+   "variant": "default",
+   "size": "sm",
+   "disabled": "false",
+   "unitQuiet": "false"
+  },
+  "icon": null,
+  "box": [
+   1312,
+   449,
+   88,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 0.06
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:10130;1902:39672;334:4724",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "corner-independent",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "corner-independent",
+  "box": [
+   1320,
+   453,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "1902:39672;334:4724;1234:21962",
+  "set": "corner-independent",
+  "setKey": "ec632fa8cc525820b5af3858d68869fbee194b0d",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "corner-independent",
+  "box": [
+   1320,
+   453,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:10055;3060:51302;332:10132",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "chevron": false,
+   "iconFrame": false,
+   "iconRight": false,
+   "iconLeft": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "sm",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   1412,
+   453,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#000000",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3060:51302;332:10132;79:215",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "corner-independent",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "corner-independent",
+  "box": [
+   1412,
+   453,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:10132;79:215;1234:21962",
+  "set": "corner-independent",
+  "setKey": "ec632fa8cc525820b5af3858d68869fbee194b0d",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "corner-independent",
+  "box": [
+   1412,
+   453,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:4394;3130:32534;332:8536",
+  "set": "LabeledControlSection",
+  "setKey": "87a2cdb2e6d1beeedbbaedd17eb2ef8124413a2a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "collapsible": false,
+   "items": "<node>",
+   "label": "<node>",
+   "end": "<node>",
+   "endButton": true,
+   "settings": "false",
+   "divided": "false",
+   "open": "true",
+   "rail": "true"
+  },
+  "icon": null,
+  "box": [
+   1200,
+   489,
+   240,
+   85
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8536;3158:16185;332:10172",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "chevron": false,
+   "iconFrame": false,
+   "iconRight": false,
+   "iconLeft": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "sm",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   1384,
+   498,
+   24,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#000000",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3158:16185;332:10172;79:215",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "circles-grid",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "circles-grid",
+  "box": [
+   1388,
+   502,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:10172;79:215;1234:21962",
+  "set": "circles-grid",
+  "setKey": "16f49e1a70db1189e7c4ca709687647a7cf43327",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "circles-grid",
+  "box": [
+   1388,
+   502,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3130:32534;332:8536;3172:10041",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "iconRight": false,
+   "chevron": false,
+   "iconLeft": false,
+   "iconFrame": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "md",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   1408,
+   498,
+   24,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#000000",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8536;3172:10041;79:219",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "plus",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "plus",
+  "box": [
+   1412,
+   502,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3172:10041;79:219;1234:21962",
+  "set": "plus",
+  "setKey": "c3217d1f1451ac3ac47041ae553345aa1a1c7b47",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "plus",
+  "box": [
+   1412,
+   502,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8536;3158:16367;332:10175",
+  "set": "ColorInputRow",
+  "setKey": "5ba352b59d4d0699fe5702559c53d8524b8281fa",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "showActions": true,
+   "showOpacity": true,
+   "actions": "<node>",
+   "opacity": "100",
+   "hex": "FFFFFF",
+   "joined": "true"
+  },
+  "icon": null,
+  "box": [
+   1216,
+   534,
+   216,
+   24
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:10175;3157:71116;332:10301",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "chevron": false,
+   "iconFrame": false,
+   "iconRight": false,
+   "iconLeft": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "sm",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   1392,
+   538,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#000000",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3157:71116;332:10301;79:215",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "eye-on",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "eye-on",
+  "box": [
+   1392,
+   538,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:10301;79:215;1234:21962",
+  "set": "eye-on",
+  "setKey": "927f074701732c53f48f84af8150efbd10c2eecd",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "eye-on",
+  "box": [
+   1392,
+   538,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:10175;3157:71116;332:10302",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "chevron": false,
+   "iconFrame": false,
+   "iconRight": false,
+   "iconLeft": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "sm",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   1416,
+   538,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#000000",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3157:71116;332:10302;79:215",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "minus",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "minus",
+  "box": [
+   1416,
+   538,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:10302;79:215;1234:21962",
+  "set": "minus",
+  "setKey": "9deac1c124f50907ca27b36cb4f39384785805d3",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "minus",
+  "box": [
+   1416,
+   538,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#b2b2b2",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:4394;3130:32534;332:8537",
+  "set": "LabeledControlSection",
+  "setKey": "87a2cdb2e6d1beeedbbaedd17eb2ef8124413a2a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "label": "<node>",
+   "end": "<node>",
+   "collapsible": false,
+   "endButton": true,
+   "settings": "false",
+   "divided": "false",
+   "open": "false",
+   "rail": "true"
+  },
+  "icon": null,
+  "box": [
+   1200,
+   574,
+   240,
+   41
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3130:32534;332:8537;3172:10047",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "iconRight": false,
+   "chevron": false,
+   "iconLeft": false,
+   "iconFrame": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "md",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   1408,
+   583,
+   24,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#000000",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8537;3172:10047;79:219",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "plus",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "plus",
+  "box": [
+   1412,
+   587,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3172:10047;79:219;1234:21962",
+  "set": "plus",
+  "setKey": "c3217d1f1451ac3ac47041ae553345aa1a1c7b47",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "plus",
+  "box": [
+   1412,
+   587,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:4394;3130:32534;332:8538",
+  "set": "LabeledControlSection",
+  "setKey": "87a2cdb2e6d1beeedbbaedd17eb2ef8124413a2a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "label": "<node>",
+   "end": "<node>",
+   "collapsible": false,
+   "endButton": true,
+   "settings": "false",
+   "divided": "false",
+   "open": "false",
+   "rail": "true"
+  },
+  "icon": null,
+  "box": [
+   1200,
+   615,
+   240,
+   41
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3130:32534;332:8538;3172:10047",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "iconRight": false,
+   "chevron": false,
+   "iconLeft": false,
+   "iconFrame": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "md",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   1408,
+   624,
+   24,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#000000",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8538;3172:10047;79:219",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "plus",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "plus",
+  "box": [
+   1412,
+   628,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3172:10047;79:219;1234:21962",
+  "set": "plus",
+  "setKey": "c3217d1f1451ac3ac47041ae553345aa1a1c7b47",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "plus",
+  "box": [
+   1412,
+   628,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "327:4394;3130:32534;332:8539",
+  "set": "LabeledControlSection",
+  "setKey": "87a2cdb2e6d1beeedbbaedd17eb2ef8124413a2a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "label": "<node>",
+   "end": "<node>",
+   "collapsible": false,
+   "endButton": true,
+   "settings": "false",
+   "divided": "false",
+   "open": "false",
+   "rail": "true"
+  },
+  "icon": null,
+  "box": [
+   1200,
+   656,
+   240,
+   41
+  ],
+  "fills": [],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3130:32534;332:8539;3172:10047",
+  "set": "Button",
+  "setKey": "fa2a50a0fd98ea2de65fa471478783cd7515ae0a",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "iconRight": false,
+   "chevron": false,
+   "iconLeft": false,
+   "iconFrame": false,
+   "label": "Button",
+   "variant": "default",
+   "size": "md",
+   "iconOnly": "true",
+   "state": "rest",
+   "round": "false",
+   "narrow": "false",
+   "muted": "false",
+   "tone": "default"
+  },
+  "icon": null,
+  "box": [
+   1408,
+   665,
+   24,
+   24
+  ],
+  "fills": [
+   {
+    "hex": "#000000",
+    "alpha": 0
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "332:8539;3172:10047;79:219",
+  "set": "IconLoader",
+  "setKey": "b90cc0ad71aef1a65cd4303b0d779ae4a6626f3e",
+  "published": true,
+  "onTrash": false,
+  "props": {
+   "glyph": "plus",
+   "size": "16",
+   "solid": "false"
+  },
+  "icon": "plus",
+  "box": [
+   1412,
+   669,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ },
+ {
+  "id": "3172:10047;79:219;1234:21962",
+  "set": "plus",
+  "setKey": "c3217d1f1451ac3ac47041ae553345aa1a1c7b47",
+  "published": true,
+  "onTrash": false,
+  "props": {},
+  "icon": "plus",
+  "box": [
+   1412,
+   669,
+   16,
+   16
+  ],
+  "fills": [
+   {
+    "hex": "#ffffff",
+    "alpha": 1
+   }
+  ],
+  "opacity": 1,
+  "visible": true,
+  "opacityOwn": false
+ }
+]

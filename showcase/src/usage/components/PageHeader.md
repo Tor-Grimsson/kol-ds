@@ -20,10 +20,10 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-atlas/apps/website/src/site/pages/Pricing.jsx` |
 | 3 | 1 | `kol-atlas/apps/website/src/site/pages/Product.jsx` |
 | 3 | 1 | `kol-atlas/apps/website/src/site/pages/SignUp.jsx` |
-| 3 | 1 | `kol-branding/apps/brand-hub/src/App.jsx` |
-| 3 | 1 | `kol-branding/apps/brand-lab/src/App.jsx` |
-| 3 | 1 | `kol-branding/apps/brand-sections/src/App.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/pages/accessibility.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/hub/App.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/lab/App.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/sections/App.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/pages/accessibility.jsx` |
 | … | | _24 more_ |
 
 ## Import
@@ -43,7 +43,7 @@ From `kol-atlas/apps/website/src/site/pages/About.jsx`:
       <SectionSplit layout="Media left" media={<div className="aspect-4/3 overflow-hidden rounded-md"><Photo src={img('people-landmannalaugar.jpg')} ramp="oxide" dot={4} width={1200} height={900} alt={ABOUT_BUILT.alt} />
 ```
 
-From `kol-branding/apps/brand-lab/src/App.jsx`:
+From `kol-branding/apps/brand/src/lab/App.jsx`:
 
 ```jsx
 <PageHeader

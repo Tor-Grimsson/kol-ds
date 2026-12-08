@@ -33,7 +33,7 @@ const hueOf = (tag) => { const c = getTagColor(tag); return c === 'dark' ? undef
  *
  * `LINKS`, after one turn as `TOOLS` (2026-08-01). The left rail already has a
  * `TOOLS` category — the routes the app serves — so the same word sat on the
- * same rung in both rails meaning two unrelated things. The right rail's is the
+ * same step in both rails meaning two unrelated things. The right rail's is the
  * one that moved: its contents ARE destinations plus the actions that reach
  * them, and the left rail's TOOLS is a fixed route list that cannot be renamed
  * without lying about what it holds.
@@ -49,7 +49,7 @@ const hueOf = (tag) => { const c = getTagColor(tag); return c === 'dark' ? undef
  *
  *   1. An L1 category ALWAYS wraps its groups in `.shell-rail-stack-inner`.
  *   2. An L2 group ALWAYS wraps its rows in `nav.shell-nav-items`.
- *   3. Nothing else wraps anything. No bare children at a rung, no conditional
+ *   3. Nothing else wraps anything. No bare children at a step, no conditional
  *      wrapper, no `<div>` added because one section happened to need spacing.
  *
  * Spacing therefore comes from exactly two classes, both theme-owned, and a

@@ -33,9 +33,9 @@ import { minHeightClass } from './sectionHeights.js'
  *
  * @param {'full'|'80'|'60'|'40'|string} [height='40']  min-height on the family's ladder — full = 100dvh,
  *   80 = 70svh / 80vh, 60 = 50svh / 60vh, 40 = 35svh / 40vh (default); content stays vertically centred inside it.
- *   DEFAULT DROPPED 60 → 40 (SectionNewsletterMobileMeasure, kol-website 2026-08-31): at rung 60 the band
+ *   DEFAULT DROPPED 60 → 40 (SectionNewsletterMobileMeasure, kol-website 2026-08-31): at step 60 the band
  *   reserved 422px around 308px of content on an 844-tall phone — ~114px of empty grey to scroll past. The
- *   LADDER is untouched; every other section still wants its rung. Pass `height="60"` to keep the old air.
+ *   LADDER is untouched; every other section still wants its step. Pass `height="60"` to keep the old air.
  * @param {'inverse'|'light'|'dark'} theme  the paired theme of whatever is live, or a pinned one — stamped on the section
  * @param {ReactNode} eyebrow      eyebrow above the headline (uppercase by role); `label` is its alias
  * @param {ReactNode} headline     heading (display-01 by default; `headlineSize` picks another role)
@@ -49,7 +49,7 @@ import { minHeightClass } from './sectionHeights.js'
  * @param {string}    id           anchor id on the section (e.g. "signup")
  * @param {string}    inputId      id override for the email input (default useId-generated)
  * @param {object}    slotClass · slotStyle   per-slot class / style on the SectionText (reveal seam)
- * @param {'sm'|'md'|'lg'} [controlSize='md']  size rung for BOTH the email Input and the submit
+ * @param {'sm'|'md'|'lg'} [controlSize='md']  size step for BOTH the email Input and the submit
  * @param {string} [submitVariant='primary']  the submit Button's variant (SectionNewsletterSubmitVariant,
  *   kol-website 2026-09-01): `primary` is the page's second surface, which on an inverse band is
  *   dark-on-dark and reads as disabled — a consumer on a dark band passes `secondary`, the
@@ -137,7 +137,7 @@ export default function SectionNewsletter({
         *
         * `py-16 md:py-24` (SectionNewsletterMobileFoot, 2026-09-01): the flat
         * `py-24` left 96px of empty band under the Subscribe button at 390 — a
-        * fifth of the card. 16/24 is the FAMILY's own mobile rung (SectionFaq,
+        * fifth of the card. 16/24 is the FAMILY's own mobile step (SectionFaq,
         * SectionSplit carry it already); this band was the outlier holding the
         * desktop constant. Desktop unmoved. */
         className={`kol-section-newsletter ${bleedClass(fullBleed)} flex flex-col justify-center px-5 sm:px-8 py-16 md:py-24 ${surfaceClass(background, theme ? 'primary' : 'none')} ${theme ? 'text-auto' : ''} ${minHeightClass(height)} ${className}`.replace(/\s+/g, ' ').trim()}

@@ -21,7 +21,7 @@ export default function Delta({ value, direction = 'up', from, fromLabel = 'from
         {ARROW[direction] && <IconLoader name={ARROW[direction]} size={12} className="text-oq-96" />}
         {value}
       </span>
-      {from != null && <span className="kol-app-hint text-fg-64">{fromLabel} {from}</span>}
+      {from != null && <span className="kol-app-hint text-body">{fromLabel} {from}</span>}
     </span>
   )
 }

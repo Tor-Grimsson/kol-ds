@@ -11,6 +11,7 @@ tags:
 related:
   - "[[INDEX|Phase log]]"
   - "[[2026-12-05-brand-side-leaves|Brand side leaves]]"
+  - "[[2026-12-06-tg-fonts-woff2|TG fonts woff2]]"
 ---
 
 # Validate green

@@ -2,8 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 14 across 3 files in 2 apps
-- **Weighted inbound:** 12★ across 3 edges — 3×4★
+- **Real-world usages found:** 9 across 2 files in 2 apps
+- **Weighted inbound:** 8★ across 2 edges — 2×4★
 - **Used in:** kol-branding, kol-foundry
 
 ## Who depends on this
@@ -12,8 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 5 | `kol-foundry/tools/kol-kerner/src/specimens/rot/RotDesignSystem.jsx` |
-| 4 | 5 | `kol-foundry/tools/kol-specimen/reference/kol-web-2025/specimens/rot/RotDesignSystem.jsx` |
+| 4 | 5 | `kol-foundry/tg-media/repos/kol-web-2025/specimens/rot/RotDesignSystem.jsx` |
 | 4 | 4 | `kol-branding/packages/kol-styleguide/src/LayoutType.jsx` |
 
 ## Import
@@ -31,7 +30,7 @@ From `kol-branding/packages/kol-styleguide/src/LayoutType.jsx`:
           <div className="flex flex-col">{DISPLAY.map(([k, text]) => <Styleholder key={k} k={k} text={text} large />
 ```
 
-From `kol-foundry/tools/kol-kerner/src/specimens/rot/RotDesignSystem.jsx`:
+From `kol-foundry/tg-media/repos/kol-web-2025/specimens/rot/RotDesignSystem.jsx`:
 
 ```jsx
 <SectionLabel text="Variable Axes" size="md" />

@@ -1,6 +1,6 @@
 {
   "name": "@kolkrabbi/kol-workshop",
-  "version": "0.52.0",
+  "version": "0.53.0",
   "private": false,
   "description": "Docs viewer, shell and tag system",
   "license": "MIT",

@@ -29,21 +29,21 @@ export default function CalendarDay({ allDay = [], events = [], from = 7, to = 1
   return (
     <div className={`overflow-hidden rounded-[var(--kol-app-menu-r)] bg-surface-primary pb-1 ${className}`.trim()}>
       <div className="flex min-h-[62px] items-center gap-4 pl-[18px] pr-[18px]">
-        <span className="kol-app-label w-[76px] shrink-0 text-fg-64">{allDayLabel}</span>
+        <span className="kol-app-label w-[76px] shrink-0 text-body">{allDayLabel}</span>
         <div className="flex min-w-0 flex-1 flex-col gap-1 py-[15px]">
           {allDay.map((a, i) => (
-            <span key={i} className="kol-app-hint flex h-8 items-center truncate rounded-[var(--kol-app-list-r)] bg-fg-16 px-4 text-fg-emphasis">{a.label}</span>
+            <span key={i} className="kol-app-hint flex h-8 items-center truncate rounded-[var(--kol-app-list-r)] bg-ui-field-strong px-4 text-fg-emphasis">{a.label}</span>
           ))}
         </div>
       </div>
       <div className="relative" style={{ height: hours.length * HOUR + 4 }}>
         {hours.map((h, i) => (
-          <span key={h} className="kol-app-ruler absolute left-[18px] tabular-nums text-fg-64" style={{ top: i * HOUR + 5 }}>
+          <span key={h} className="kol-app-ruler absolute left-[18px] tabular-nums text-body" style={{ top: i * HOUR + 5 }}>
             {String(h).padStart(2, '0')}:00
           </span>
         ))}
         {events.map((e, i) => (
-          <span key={i} className="kol-app-label absolute left-[110px] right-[18px] flex items-start overflow-hidden rounded-[var(--kol-app-list-r)] bg-fg-16 px-3 py-1 text-fg-emphasis"
+          <span key={i} className="kol-app-label absolute left-[110px] right-[18px] flex items-start overflow-hidden rounded-[var(--kol-app-list-r)] bg-ui-field-strong px-3 py-1 text-fg-emphasis"
             style={{ top: y(e.start), height: Math.max(HOUR - 2, y(e.end) - y(e.start) - 2) }}>
             <span className="truncate">{e.label}</span>
           </span>

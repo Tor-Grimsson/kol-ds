@@ -35,7 +35,7 @@
 
 import Tag from '../atoms/Tag.jsx'
 
-/* THE ROW INK LADDER — three rungs, and only three (2026-08-15).
+/* THE ROW INK LADDER — three steps, and only three (2026-08-15).
  *
  * A work row was rendering its small title, its big description AND its type
  * label all at full emphasis, with only the year stepped down: four fields
@@ -47,7 +47,7 @@ import Tag from '../atoms/Tag.jsx'
  *   body      what identifies it — the title, the type
  *   meta      metadata — the year, the count, the file size
  *
- * The ROLES, not raw `fg-*` opacities and not raw `oq-*` rungs. A role is the
+ * The ROLES, not raw `fg-*` opacities and not raw `oq-*` steps. A role is the
  * only thing that survives a theme flip and a consumer's own palette; the three
  * of them are exactly the three the family needs, which is why there are three
  * and not fourteen. */
@@ -74,7 +74,7 @@ const RAMP = {
     /* detail truncates (ShellHomeSystem, 2026-08-27): a wrapping blurb set three
      * cards' plates at three heights and misaligned the media */
     card: { title: 'kol-mono-14 text-emphasis', detail: 'kol-mono-10 text-meta truncate' },
-    /* ONE LINE, BOTH (2026-10-03): the row is a fixed 36px rung and neither slot truncated, so a
+    /* ONE LINE, BOTH (2026-10-03): the row is a fixed 36px step and neither slot truncated, so a
      * long detail took its full width and the title wrapped under it — "Slit-Scan Camera" on three
      * lines in a row twice the height of its neighbours. The title keeps its width and the detail
      * gives way (`lead` below). */
@@ -90,9 +90,9 @@ const RAMP = {
     /* THE OLD FEATURED CARD, VERBATIM — ListingCard size="hero" as Stack
      * rendered it (user 2026-08-27: "everything was correct in the old featured
      * card … the only thing you had to do was carry it through"): kicker
-     * `kol-card-kicker tracking-wide text-fg-64`, title display-section-sm →
+     * `kol-card-kicker tracking-wide text-body`, title display-section-sm →
      * display-03 uppercase, clamp 2, dim on hover; body mono-14 fg-48 clamp 2. */
-    hero: { eyebrow: 'kol-card-kicker tracking-wide text-fg-64', title: 'kol-sans-display-03 uppercase line-clamp-2 kol-content-title-dim', body: 'kol-mono-14 text-fg-48 line-clamp-2', date: 'kol-mono-12 text-meta', size: 'kol-mono-12 text-meta', tags: 'flex flex-wrap gap-2' },
+    hero: { eyebrow: 'kol-card-kicker tracking-wide text-body', title: 'kol-sans-display-03 uppercase line-clamp-2 kol-content-title-dim', body: 'kol-mono-14 text-meta line-clamp-2', date: 'kol-mono-12 text-meta', size: 'kol-mono-12 text-meta', tags: 'flex flex-wrap gap-2' },
   },
   showcase: {
     /* INVERSE ink — the card's plate is the drawer, `surface-inverse`. Leaving
@@ -108,17 +108,17 @@ const RAMP = {
     card: { title: 'kol-sans-display-03 text-fg-inverse truncate', meta: 'kol-helper-12 uppercase text-[color-mix(in_srgb,var(--kol-surface-on-inverse)_80%,transparent)]', body: 'kol-mono-14 text-[color-mix(in_srgb,var(--kol-surface-on-inverse)_64%,transparent)]', date: 'kol-mono-12 text-[color-mix(in_srgb,var(--kol-surface-on-inverse)_48%,transparent)]', tags: 'flex flex-wrap gap-2' },
     /* verbatim from WorkListItem: title `kol-mono-14` truncated · type
      * `kol-mono-12 md:kol-mono-14` at FULL ink, no opacity step · year
-     * `kol-mono-12 text-fg-64` · description `kol-sans-heading-03 text-auto`.
-     * Title and type are the pair — same rung, same full ink; only the year
+     * `kol-mono-12 text-body` · description `kol-sans-heading-03 text-auto`.
+     * Title and type are the pair — same step, same full ink; only the year
      * steps down. */
     /* RULED ON /work beside the local WorkListItem (WorkListingRowsAndFilters,
      * 2026-08-27): the typeface row's voices — title + type kol-mono-14 full
      * ink, the year kol-mono-12 fg-64. Body unchanged (the site passes its face). */
     /* tags go SINGLE-ROW below md (ContentRowShowcaseImageDrivenHeight,
-     * 2026-09-01): the row wears a fixed rung there, and a wrapping tag block
+     * 2026-09-01): the row wears a fixed step there, and a wrapping tag block
      * was what grew it past the floor — the cut lands on the chips' right
      * edge, not mid-row. */
-    row:  { title: 'kol-mono-14 uppercase text-emphasis truncate', body: 'kol-sans-heading-03 leading-tight text-emphasis truncate', meta: 'kol-mono-14 text-emphasis', date: 'kol-mono-12 text-fg-64', tags: 'flex flex-wrap items-center gap-1.5 max-md:flex-nowrap max-md:overflow-hidden' },
+    row:  { title: 'kol-mono-14 uppercase text-emphasis truncate', body: 'kol-sans-heading-03 leading-tight text-emphasis truncate', meta: 'kol-mono-14 text-emphasis', date: 'kol-mono-12 text-body', tags: 'flex flex-wrap items-center gap-1.5 max-md:flex-nowrap max-md:overflow-hidden' },
   },
   /* ROSTER — a pickable row's two lines, both TRUNCATED (ContentRowRosterVariant,
    * kol-chess 2026-08-31). Written out rather than derived from `showcase`: the
@@ -127,7 +127,7 @@ const RAMP = {
    * twice. Two literals beat a derive. Row form only — kol-chess wants no card,
    * and a card nobody asked for is a variant to keep in step for nothing. */
   roster: {
-    row: { title: 'kol-mono-14 text-fg-96 truncate', meta: 'kol-mono-12 text-fg-48 truncate' },
+    row: { title: 'kol-mono-14 text-scream truncate', meta: 'kol-mono-12 text-meta truncate' },
   },
   showcaseCanvas: {
     /* RULED ON SCREEN (TypefaceCardAndRow, kol-website 2026-08-27): name and
@@ -139,7 +139,7 @@ const RAMP = {
     /* the name steps DOWN to `body`: on a typeface row the SPECIMEN is the
      * thing you came for and it carries the one emphasis. Two full inks in one
      * block is the ladder broken, and the measurement caught it. */
-    row:  { title: 'kol-mono-14 uppercase text-emphasis', body: 'kol-mono-12 text-meta', detail: 'kol-mono-14 text-emphasis', date: 'kol-mono-12 text-fg-64' },
+    row:  { title: 'kol-mono-14 uppercase text-emphasis', body: 'kol-mono-12 text-meta', detail: 'kol-mono-14 text-emphasis', date: 'kol-mono-12 text-body' },
   },
 }
 
@@ -194,7 +194,7 @@ const ORDER = {
  * --kol-spacing-* tokens — ALL of them. article's row carried a raw `10px` off
  * the scale, inherited from the shipped card; once its title and body became a
  * `stack` this gap stopped separating lines and started separating blocks, so
- * it sits on the 12px rung the rest of the family uses for that. */
+ * it sits on the 12px step the rest of the family uses for that. */
 /* Variants whose ROW text column STRETCHES: the block fills the row's height
  * and pushes its last child to the floor, so the big line bottom-aligns with
  * the thumb beside it instead of floating under the header. WorkListItem's
@@ -314,7 +314,7 @@ export default function ContentText({
    *
    * The alternation is closed on purpose — `text-right` / `text-center` are
    * alignment, not ink, and must survive. `text-fg-NN` goes too: the hero ramps
-   * reach for stops (`text-fg-64`, `text-fg-48`) rather than roles, and leaving
+   * reach for stops (`text-body`, `text-meta`) rather than roles, and leaving
    * those behind would let two inks sit in one class string. */
   const INK = /\btext-(?:subtle|meta|body|lede|strong|shout|scream|emphasis|fg-\d+)\b/g
   const ink = (cls) =>

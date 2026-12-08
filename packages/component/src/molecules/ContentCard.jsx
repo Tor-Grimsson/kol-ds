@@ -110,7 +110,7 @@ const BOX = {
    * hover treatment are untouched and deliberately different.
    *
    * NOT derived with a spread. The row's version of this ask was resolved that
-   * way and it carried pad and rung along uninvited, then missed `FILL` because
+   * way and it carried pad and step along uninvited, then missed `FILL` because
    * it is keyed by variant NAME — a second ticket to undo. `RATIO`, `REVEAL_BG`
    * and `MEDIA` here are separate name-keyed maps too; a spread cannot reach
    * them either. Two values, set by hand. */
@@ -157,7 +157,7 @@ const MEDIA = {
    * ZOOM OFF (user 2026-10-24, site-hub W4: "an annoying habit of using article
    * contentcard with a stupid zoom on hover"): a page link is not image-led —
    * the thumb stays put, as the app card's hover fill went (2026-10-23). `zoom`
-   * stays an opt-in prop; the hero rung is hero's own. */
+   * stays an opt-in prop; the hero step is hero's own. */
   article: { frame: false, borderHover: true, zoom: false },
 }
 
@@ -269,7 +269,7 @@ function ContentCardDefault({
   /* HERO (2026-08-27 — the featured card riding a page's fold; ListingCard
    * size="hero" had no ContentCard equivalent, which is why Stack still
    * imported it): a header row above the media — `label` left, `meta` chips
-   * right — the media on the zoom's hero rung (1.02), the text on
+   * right — the media on the zoom's hero step (1.02), the text on
    * ContentText's `hero` form (display-03 title). article only; the row form
    * has no hero. */
   const isHero = hero && variant === 'article'
@@ -279,9 +279,9 @@ function ContentCardDefault({
   const metaChips = isHero && heroMeta != null ? (Array.isArray(heroMeta) ? heroMeta : [heroMeta]) : null
   const heroHeader = isHero && (label != null || metaChips?.length) ? (
     <div className="kol-card-hero-header flex items-center justify-between" style={{ marginBottom: 'var(--kol-spacing-4)' }}>
-      {label != null && <div className="kol-helper-14 text-fg-64">{label}</div>}
+      {label != null && <div className="kol-helper-14 text-body">{label}</div>}
       {metaChips?.length > 0 && (
-        <div className="flex gap-3 kol-helper-12 text-fg-48">
+        <div className="flex gap-3 kol-helper-12 text-meta">
           {metaChips.map((item, i) => <span key={i}>{item}</span>)}
         </div>
       )}
@@ -450,7 +450,7 @@ function ContentCardDefault({
       </>
     ) : box.layout === 'fill-card' ? (
       <>
-        {/* THE SPLIT HAS A NARROW RUNG (ContentCardExpandedSplitStacks, kol-mirror
+        {/* THE SPLIT HAS A NARROW STEP (ContentCardExpandedSplitStacks, kol-mirror
           * 2026-09-01): below `md` the expanded halves STACK — media on top at
           * its own ratio, content full width under it. Side by side, a 350px
           * card gave each half 174 and the prose 126, and one module's specs
@@ -686,7 +686,7 @@ function ContentCardRecord({ file, media, meta, onOpen, onDownload, onStar, onSe
 /* the old theme words: accepted and nothing; a `file` draws the record card, as `variant="kolbox"` did, else the default
    card (W5, on the retirement ledger). Folio's cover card went to `_tmp/2026-11-29-one-set-fold/ContentCard.pre-w5.jsx`;
    apps/folio draws it itself. */
-const THEME_WORDS = ['kolbox', 'folio']
+const THEME_WORDS = ['kolbox']
 
 export default function ContentCard({ variant, ...props }) {
   if (props.file) return <ContentCardRecord {...props} />

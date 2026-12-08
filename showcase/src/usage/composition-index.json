@@ -339,6 +339,13 @@
       "stars": 3
     }
   ],
+  "packages/component/src/atoms/Slot.jsx": [
+    {
+      "target": "Tag",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/component/src/atoms/SortHeader.jsx": [
     {
       "target": "IconLoader",
@@ -482,6 +489,18 @@
       "stars": 3
     }
   ],
+  "packages/component/src/molecules/BucketSplit.jsx": [
+    {
+      "target": "Menu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ButtonSplit",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/component/src/molecules/ButtonGroup.jsx": [
     {
       "target": "Button",
@@ -525,18 +544,13 @@
   ],
   "packages/component/src/molecules/CloseButton.jsx": [
     {
-      "target": "IconLoader",
+      "target": "Button",
       "uses": 2,
       "stars": 3
     },
     {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "IconFrame",
-      "uses": 1,
+      "target": "IconLoader",
+      "uses": 2,
       "stars": 3
     }
   ],
@@ -607,7 +621,7 @@
       "stars": 3
     },
     {
-      "target": "MenuRow",
+      "target": "MenuList",
       "uses": 1,
       "stars": 3
     }
@@ -967,12 +981,12 @@
       "stars": 4
     },
     {
-      "target": "Button",
-      "uses": 2,
-      "stars": 3
+      "target": "MenuList",
+      "uses": 3,
+      "stars": 4
     },
     {
-      "target": "MenuRow",
+      "target": "Button",
       "uses": 2,
       "stars": 3
     },
@@ -988,11 +1002,6 @@
     },
     {
       "target": "MenuScroll",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "MenuList",
       "uses": 1,
       "stars": 3
     },
@@ -1032,7 +1041,7 @@
   "packages/component/src/molecules/MenuItem.jsx": [
     {
       "target": "IconLoader",
-      "uses": 8,
+      "uses": 9,
       "stars": 4
     },
     {
@@ -1151,12 +1160,24 @@
   ],
   "packages/component/src/molecules/MultiSelect.jsx": [
     {
-      "target": "MenuRow",
+      "target": "MenuList",
       "uses": 1,
       "stars": 3
     },
     {
       "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/NavRow.jsx": [
+    {
+      "target": "IconLoader",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Tag",
       "uses": 1,
       "stars": 3
     }
@@ -1237,14 +1258,14 @@
   ],
   "packages/component/src/molecules/PlayTile.jsx": [
     {
-      "target": "IconFrame",
+      "target": "Button",
       "uses": 1,
       "stars": 3
     }
   ],
   "packages/component/src/molecules/PlaybackBar.jsx": [
     {
-      "target": "IconFrame",
+      "target": "Button",
       "uses": 5,
       "stars": 4
     },
@@ -1335,6 +1356,18 @@
     {
       "target": "IconLoader",
       "uses": 2,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/molecules/ReadingContinue.jsx": [
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ProgressBar",
+      "uses": 1,
       "stars": 3
     }
   ],
@@ -1459,7 +1492,7 @@
       "stars": 3
     },
     {
-      "target": "MenuRow",
+      "target": "MenuList",
       "uses": 1,
       "stars": 3
     },
@@ -1728,11 +1761,6 @@
   ],
   "packages/component/src/organisms/AppItemMenuProvider.jsx": [
     {
-      "target": "MenuRow",
-      "uses": 3,
-      "stars": 4
-    },
-    {
       "target": "Input",
       "uses": 2,
       "stars": 3
@@ -1748,12 +1776,12 @@
       "stars": 3
     },
     {
-      "target": "ActionButton",
+      "target": "Button",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "IconFrame",
+      "target": "ActionButton",
       "uses": 1,
       "stars": 3
     },
@@ -1763,12 +1791,12 @@
       "stars": 3
     },
     {
-      "target": "ContextMenu",
+      "target": "Textarea",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "Textarea",
+      "target": "MenuList",
       "uses": 1,
       "stars": 3
     },
@@ -1892,7 +1920,7 @@
     },
     {
       "target": "ResizeHandle",
-      "uses": 4,
+      "uses": 3,
       "stars": 4
     },
     {
@@ -1906,6 +1934,11 @@
       "stars": 3
     },
     {
+      "target": "MediaViewer",
+      "uses": 2,
+      "stars": 3
+    },
+    {
       "target": "OptionRow",
       "uses": 1,
       "stars": 3
@@ -1914,33 +1947,13 @@
       "target": "ContentText",
       "uses": 1,
       "stars": 3
-    },
-    {
-      "target": "KindPreview",
-      "uses": 1,
-      "stars": 3
     }
   ],
   "packages/component/src/organisms/CommandOverlay.jsx": [
     {
-      "target": "Kbd",
-      "uses": 3,
-      "stars": 4
-    },
-    {
       "target": "KbdKeys",
       "uses": 3,
       "stars": 4
-    },
-    {
-      "target": "TabsRow",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "IconLoader",
-      "uses": 2,
-      "stars": 3
     },
     {
       "target": "Input",
@@ -1948,12 +1961,17 @@
       "stars": 3
     },
     {
-      "target": "SearchInput",
+      "target": "Tag",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "OptionRow",
+      "target": "TabsRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
@@ -2079,22 +2097,7 @@
   ],
   "packages/component/src/organisms/FileQuickLook.jsx": [
     {
-      "target": "Button",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "FullscreenOverlay",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "KindPreview",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "QuickLookFrame",
+      "target": "MediaViewer",
       "uses": 1,
       "stars": 3
     }
@@ -2142,6 +2145,73 @@
       "stars": 3
     }
   ],
+  "packages/component/src/organisms/HomeRail.jsx": [
+    {
+      "target": "Avatar",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Tooltip",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Menu",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "NavRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "AccountMenu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuTrigger",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuHead",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SearchPopover",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Rail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RailHeader",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/component/src/organisms/Kanban.jsx": [
     {
       "target": "Button",
@@ -2178,7 +2248,7 @@
       "stars": 3
     },
     {
-      "target": "MenuRow",
+      "target": "MenuList",
       "uses": 2,
       "stars": 3
     },
@@ -2262,11 +2332,6 @@
       "stars": 3
     },
     {
-      "target": "MenuRow",
-      "uses": 2,
-      "stars": 3
-    },
-    {
       "target": "FullscreenOverlay",
       "uses": 1,
       "stars": 3
@@ -2292,7 +2357,7 @@
       "stars": 3
     },
     {
-      "target": "MenuDivider",
+      "target": "MenuList",
       "uses": 1,
       "stars": 3
     },
@@ -2330,26 +2395,16 @@
   "packages/component/src/organisms/MediaLibraryPages.jsx": [
     {
       "target": "IconLoader",
-      "uses": 34,
-      "stars": 4
-    },
-    {
-      "target": "MenuRow",
-      "uses": 27,
-      "stars": 4
-    },
-    {
-      "target": "MenuDivider",
-      "uses": 9,
-      "stars": 4
-    },
-    {
-      "target": "Tooltip",
-      "uses": 8,
+      "uses": 15,
       "stars": 4
     },
     {
       "target": "Button",
+      "uses": 10,
+      "stars": 4
+    },
+    {
+      "target": "Tooltip",
       "uses": 7,
       "stars": 4
     },
@@ -2369,21 +2424,6 @@
       "stars": 4
     },
     {
-      "target": "IconFrame",
-      "uses": 4,
-      "stars": 4
-    },
-    {
-      "target": "KindPreview",
-      "uses": 4,
-      "stars": 4
-    },
-    {
-      "target": "ViewToggle",
-      "uses": 3,
-      "stars": 4
-    },
-    {
       "target": "MediaTile",
       "uses": 3,
       "stars": 4
@@ -2394,12 +2434,22 @@
       "stars": 3
     },
     {
-      "target": "Input",
+      "target": "IconFrame",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ButtonGroup",
       "uses": 2,
       "stars": 3
     },
     {
       "target": "MenuItem",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "MenuList",
       "uses": 2,
       "stars": 3
     },
@@ -2424,12 +2474,7 @@
       "stars": 3
     },
     {
-      "target": "MediaPlayer",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "QuickLookFrame",
+      "target": "MediaViewer",
       "uses": 2,
       "stars": 3
     },
@@ -2454,6 +2499,11 @@
       "stars": 3
     },
     {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
       "target": "ContextMenu",
       "uses": 1,
       "stars": 3
@@ -2474,7 +2524,7 @@
       "stars": 3
     },
     {
-      "target": "Dropdown",
+      "target": "ViewToggle",
       "uses": 1,
       "stars": 3
     },
@@ -2485,6 +2535,11 @@
     },
     {
       "target": "ContentRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Combobox",
       "uses": 1,
       "stars": 3
     },
@@ -2517,6 +2572,43 @@
       "target": "SettingsSections",
       "uses": 1,
       "stars": 3
+    },
+    {
+      "target": "KindPreview",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MediaPlayer",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "QuickLookFrame",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/MediaPicker.jsx": [
+    {
+      "target": "Button",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "Slot",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Tooltip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ButtonGroup",
+      "uses": 1,
+      "stars": 3
     }
   ],
   "packages/component/src/organisms/MediaTileGallery.jsx": [
@@ -2528,8 +2620,28 @@
   ],
   "packages/component/src/organisms/MediaViewer.jsx": [
     {
+      "target": "QuickLookFrame",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "KindPreview",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "MediaPlayer",
+      "uses": 2,
+      "stars": 3
+    },
+    {
       "target": "IconLoader",
       "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Button",
+      "uses": 1,
       "stars": 3
     },
     {
@@ -2697,7 +2809,7 @@
       "stars": 3
     },
     {
-      "target": "IconFrame",
+      "target": "Button",
       "uses": 1,
       "stars": 3
     },
@@ -2723,6 +2835,43 @@
     },
     {
       "target": "Table",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/component/src/organisms/SearchPopover.jsx": [
+    {
+      "target": "OptionRow",
+      "uses": 3,
+      "stars": 4
+    },
+    {
+      "target": "IconFrame",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PopoverLayer",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Tag",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Menu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "IconLoader",
       "uses": 1,
       "stars": 3
     }
@@ -2821,17 +2970,17 @@
       "stars": 3
     },
     {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
       "target": "CloseButton",
       "uses": 1,
       "stars": 3
     },
     {
       "target": "Divider",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "IconFrame",
       "uses": 1,
       "stars": 3
     },
@@ -2875,6 +3024,16 @@
     {
       "target": "SettingsChoice",
       "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Kbd",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "KbdKeys",
+      "uses": 1,
       "stars": 3
     },
     {
@@ -2979,12 +3138,12 @@
   ],
   "packages/component/src/organisms/Table.jsx": [
     {
-      "target": "FileTable",
-      "uses": 1,
+      "target": "IconLoader",
+      "uses": 2,
       "stars": 3
     },
     {
-      "target": "IconLoader",
+      "target": "FileTable",
       "uses": 1,
       "stars": 3
     }
@@ -4579,6 +4738,11 @@
       "target": "MenuLabel",
       "uses": 1,
       "stars": 3
+    },
+    {
+      "target": "MenuList",
+      "uses": 1,
+      "stars": 3
     }
   ],
   "packages/shell/src/PropertyRail.jsx": [
@@ -4818,12 +4982,12 @@
       "stars": 3
     },
     {
-      "target": "MenuRow",
+      "target": "MenuPanel",
       "uses": 1,
       "stars": 3
     },
     {
-      "target": "MenuPanel",
+      "target": "MenuList",
       "uses": 1,
       "stars": 3
     },
@@ -6917,6 +7081,11 @@
       "target": "DocHeader",
       "uses": 1,
       "stars": 3
+    },
+    {
+      "target": "DocSection",
+      "uses": 1,
+      "stars": 3
     }
   ],
   "showcase/src/pages/FoundationsTones.jsx": [
@@ -7621,9 +7790,9 @@
   ],
   "showcase/src/previews/ContextMenu.jsx": [
     {
-      "target": "MenuRow",
-      "uses": 3,
-      "stars": 5
+      "target": "MenuList",
+      "uses": 1,
+      "stars": 3
     }
   ],
   "showcase/src/previews/CursorOverlay.jsx": [
@@ -8078,17 +8247,12 @@
   ],
   "showcase/src/previews/MenuItem.jsx": [
     {
-      "target": "MenuRow",
-      "uses": 4,
-      "stars": 4
-    },
-    {
       "target": "IconLoader",
       "uses": 4,
       "stars": 4
     },
     {
-      "target": "MenuDivider",
+      "target": "MenuList",
       "uses": 1,
       "stars": 3
     }
@@ -8494,6 +8658,13 @@
       "stars": 3
     }
   ],
+  "showcase/src/previews/SearchPopover.jsx": [
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "showcase/src/previews/SectionCards.jsx": [
     {
       "target": "Button",
@@ -8686,6 +8857,18 @@
   "showcase/src/previews/SiteHero.jsx": [
     {
       "target": "Button",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/Slot.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Breadcrumb",
       "uses": 1,
       "stars": 3
     }
@@ -9266,12 +9449,81 @@
       "stars": 3
     }
   ],
-  "showcase/src/sets/controls/pages/Menus.jsx": [
+  "showcase/src/sets/controls/pages/FxrParts.jsx": [
     {
-      "target": "MenuRow",
-      "uses": 5,
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Input",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SearchPopover",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "HomeRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ColorPickerPopover",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/sets/controls/pages/MenuMap.jsx": [
+    {
+      "target": "Menu",
+      "uses": 6,
       "stars": 4
     },
+    {
+      "target": "MenuHead",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Avatar",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ContextMenu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Dropdown",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuTrigger",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "MenuList",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ButtonSplit",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/sets/controls/pages/Menus.jsx": [
     {
       "target": "IconLoader",
       "uses": 3,
@@ -9288,17 +9540,17 @@
       "stars": 3
     },
     {
+      "target": "MenuList",
+      "uses": 2,
+      "stars": 3
+    },
+    {
       "target": "ContextMenu",
       "uses": 1,
       "stars": 3
     },
     {
       "target": "MenuItem",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "MenuDivider",
       "uses": 1,
       "stars": 3
     },

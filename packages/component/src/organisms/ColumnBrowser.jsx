@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import KindPreview, { KIND_GLYPH } from '../molecules/KindPreview.jsx'
+import { KIND_GLYPH } from '../molecules/KindPreview.jsx'
+import MediaViewer from './MediaViewer.jsx'
 import FileIcon from '../atoms/FileIcon.jsx'
 import RowMenuButton from '../molecules/RowMenuButton.jsx'
 import OptionRow from '../molecules/OptionRow.jsx'
@@ -122,7 +123,7 @@ const COL_ICON = { image: 'image', video: 'video', audio: 'file', playlist: 'vid
  * in kol-components-molecules.css with the fill, not as utilities racing it (ARCHITECTURE §5);
  * this supersedes the `only:` hairline half of the 08-28 corrections, by the same repo's ruling.
  * STATE CLASSES (ColumnBrowserSeams, kol-r2b2 2026-08-28): `is-selected` / `is-cursor` on the row,
- * and the fill LIVES IN THE THEME now (kol-components-molecules.css) instead of a `bg-fg-04`
+ * and the fill LIVES IN THE THEME now (kol-components-molecules.css) instead of a `bg-ui-field`
  * utility — the only hook a consumer had for "selected" was that utility, and a restyle that
  * changes it breaks every rule hanging off it silently (twice already in kol-r2b2). It also lets the
  * theme say the user's ruling — "ONLY one selected state can exist, not TWO": the selected row in
@@ -227,7 +228,7 @@ function Row({
       className={`kol-column-browser-row flex items-center gap-2 cursor-pointer transition-colors${
         zones ? ' kol-column-browser-row--zones px-4' : ' px-4 py-3'}${
         active ? ' is-selected' : ''}${cursor ? ' is-cursor' : ''} ${
-        active || cursor || !muted ? 'text-fg-default' : 'text-fg-48'
+        active || cursor || !muted ? 'text-fg-default' : 'text-meta'
       }`}
       onClick={onClick}
       /* the indent is a PADDING, not a nested list: one flat <ul> keeps the
@@ -259,8 +260,8 @@ function Row({
           squares, folder marks floating in the middle of theirs. The grid had
           it right already (tile-box 103, thumb 103); this is the list catching
           up, and it is what makes the column read as ONE RAIL.
-          Not a glyph-ladder rung and not a contradiction of one: SOLO pairs
-          12/16/20/24 with the CONTROL squares 22/26/32/40. This is not a
+          Not a glyph-ladder step and not a contradiction of one: SOLO pairs
+          12/16/20/24 with the CONTROL squares 22/24/32/40. This is not a
           control square — it is a MEDIA slot that a glyph stands in for when
           the consumer has no thumbnail, which is why an <img> fills it. */}
       {zones ? (
@@ -286,8 +287,8 @@ function Row({
         {...(typeof meta === 'object' && meta ? meta : { date: meta || null })}
         gap={2}
         titleClass="kol-mono-12 truncate"
-        dateClass="kol-helper-10 text-fg-48 truncate"
-        sizeClass="kol-helper-10 text-fg-48 truncate"
+        dateClass="kol-helper-10 text-meta truncate"
+        sizeClass="kol-helper-10 text-meta truncate"
         className="flex-1"
       />
 
@@ -319,26 +320,21 @@ function Preview({ o, urlOf, kindOf, kindLabel, formatSize, formatDate, renderPr
     ['Date', formatDate(o.uploaded) || '—'],
   ]
   return (
-    <div className="kol-column-browser-preview shrink-0 overflow-y-auto p-4 flex flex-col gap-4" style={{ width }}>
-      {/* the media frame: an image is the organism's own <img> (it reads the
-        * dimensions); anything else is `renderPreview(o)` or the DS KindPreview
+    <div className="kol-column-browser-preview shrink-0 overflow-y-auto p-[var(--kol-column-preview-pad,16px)] flex flex-col gap-[var(--kol-column-preview-gap,16px)]" style={{ width }}>
+      {/* the media frame: `renderPreview(o)`, else MediaViewer's inline variant (plan-2026-12-06-media-one-build 2.1;
+        * it was the organism's own <img> and the DS KindPreview)
         * (video · audio · code · text — SettingsPanelChromeAndColumnPreview,
         * 2026-08-27). Dimensions and Length also come off any <img> / <video> /
         * <audio> a custom node loads — captured on the frame, so consumer
         * `renderPreview` nodes count. */}
       {src && !renderPreview ? (
-        <div className="w-full aspect-square bg-fg-04 rounded flex items-center justify-center overflow-hidden">
-          <img
-            src={src}
-            alt=""
-            className="max-w-full max-h-full object-contain"
-            loading="lazy"
-            onLoad={(e) => setDims({ w: e.target.naturalWidth, h: e.target.naturalHeight })}
-          />
+        <div className="kol-column-browser-preview-media w-full aspect-[var(--kol-column-preview-aspect,1)] bg-[var(--kol-column-browser-preview-well,var(--kol-fg-04))] rounded flex items-center justify-center overflow-hidden"
+          onLoadCapture={(e) => { if (e.target?.tagName === 'IMG') setDims({ w: e.target.naturalWidth, h: e.target.naturalHeight }) }}>
+          <MediaViewer variant="inline" file={o} url={src} />
         </div>
       ) : (
         <div
-          className="kol-column-browser-media w-full min-h-[160px] max-h-[60vh] overflow-auto rounded bg-oq-04 flex items-center justify-center"
+          className="kol-column-browser-preview-media kol-column-browser-media w-full min-h-[var(--kol-column-preview-media-min,160px)] max-h-[var(--kol-column-preview-media-max,60vh)] overflow-auto rounded bg-[var(--kol-column-browser-preview-well,var(--kol-oq-04))] flex items-center justify-center"
           onLoadCapture={(e) => { if (e.target?.tagName === 'IMG') setDims({ w: e.target.naturalWidth, h: e.target.naturalHeight }) }}
           onLoadedMetadataCapture={(e) => {
             const t = e.target
@@ -346,15 +342,18 @@ function Preview({ o, urlOf, kindOf, kindLabel, formatSize, formatDate, renderPr
             else if (t?.tagName === 'AUDIO') setDims({ len: t.duration })
           }}
         >
-          {renderPreview ? renderPreview(o) : <KindPreview o={o} urlOf={urlOf} kindOf={kindOf} kindLabel={kindLabel} />}
+          {/* MediaViewer's inline variant, the file alone (plan-2026-12-06-media-one-build 2.1) */}
+          {renderPreview ? renderPreview(o) : <MediaViewer variant="inline" file={o} url={urlOf?.(o)} kindOf={kindOf} kindLabel={kindLabel} />}
         </div>
       )}
-      <p className="kol-mono-12 text-fg-default break-all">{o.displayKey ?? o.key}</p>
+      {/* the name, the facts and the details are one block: kolbox pins it to the column's foot, as Finder's (3.2) */}
+      <div className="kol-column-browser-preview-facts flex flex-col gap-4">
+      <p className="kol-preview-name kol-mono-12 break-all">{o.displayKey ?? o.key}</p>
       <dl className="flex flex-col gap-1">
         {facts.map(([k, v]) => (
           <div key={k} className="flex justify-between gap-4 kol-mono-12">
-            <dt className="text-fg-48">{k}</dt>
-            <dd className="text-fg-default text-right break-all">{v}</dd>
+            <dt className="kol-preview-label">{k}</dt>
+            <dd className="kol-preview-value text-right break-all">{v}</dd>
           </div>
         ))}
       </dl>
@@ -366,6 +365,7 @@ function Preview({ o, urlOf, kindOf, kindLabel, formatSize, formatDate, renderPr
           {renderDetails(o)}
         </div>
       )}
+      </div>
     </div>
   )
 }
@@ -458,6 +458,7 @@ const PREVIEW_W = 320
  * @param {Function} onPrefix     (prefix) => void
  * @param {{files: object[], index: number}|null} quickLook   the open Quick Look, or null
  * @param {Function} onQuickLook  (quickLook|null) => void — space opens / closes, ↑/↓ step while open
+ * @param {Function} onFolderLook  (prefix) => void — Space with no file picked: the open folder's Quick Look
  * @param {Function} onPick       (file|null) => void — the picked file whenever it changes (a folder pick or an outside prefix change → null)
  * @param {Function} urlOf        (o) => string — the object's public URL for the preview image
  * @param {Function} kindOf       (o) => 'image' | 'video' | 'audio' | string
@@ -465,7 +466,7 @@ const PREVIEW_W = 320
  * @param {Function} formatSize   (bytes) => string
  * @param {Function} formatDate   (isoString) => string — the row/preview date, ISO date-only by default
  * @param {Function} partition    (objects, level) => { folders: string[], files: object[] }
- * @param {Function} renderPreview  (file) => ReactNode — replaces the preview column's media frame (the facts stay — Dimensions and Length are read off whatever <img> / <video> / <audio> the node loads); without it images render the organism's <img>, everything else the DS KindPreview
+ * @param {Function} renderPreview  (file) => ReactNode — replaces the preview column's media frame (the facts stay — Dimensions and Length are read off whatever <img> / <video> / <audio> the node loads); without it the file draws through `MediaViewer variant="inline"` (an image, KOL's player for video and audio, KindPreview for the rest)
  * @param {Function} renderDetails  (file) => ReactNode — rows under the preview column's facts (tags, an Edit action); absent, nothing is added
  * @param {number|string} height    controlled height — px as a number, or ANY CSS length (`'100%'`, `'60vh'`,
  *                                  `'calc(100dvh - 240px)'`) so the browser can fill the space it is given
@@ -510,6 +511,8 @@ export default function ColumnBrowser({
   onPrefix = () => {},
   quickLook = null,
   onQuickLook,
+  /* `onFolderLook(prefix)`: Space with no file picked Quick-Looks the open folder, as Finder's (plan-2026-12-06-media-window-fold W4) */
+  onFolderLook,
   onPick,
   /* `picked` — the file the CALLER holds picked (a key or an object; kol-client-olina 2026-09-25:
    * a pick made in rows or grid was lost on the switch to columns, because this browser kept its
@@ -531,7 +534,8 @@ export default function ColumnBrowser({
    * as its rows draw them). Null for a level with nothing to say; absent, the column is empty. */
   renderFolderPreview,
   /* `previewPlacement` — where the preview column sits (ColumnPreviewDocked, kol-website 2026-10-30):
-   * `'inline'` the column after the last one, as ever; `'dock'` pinned at the right edge beside a
+   * `'inline'` the column after the last one, filling the rest of the width with its content capped and centred (Finder's,
+   * plan-2026-12-06-media-kolbox 9.1); `'dock'` pinned at the right edge beside a
    * self-scrolling strip of columns, the way the media page's Rows and Grid dock theirs. */
   previewPlacement = 'inline',
   height,
@@ -563,7 +567,7 @@ export default function ColumnBrowser({
   /* `folderIcon(path)` — the glyph a folder row wears (default `folder`). The media pages mark a
    * bucket — a SOURCE, not a prefix — with `database` (user 2026-09-23). */
   folderIcon,
-  /* `rowSize` — the desktop rows' step on the control ramp (xs · sm · md · lg = 22 · 26 · 32 · 40),
+  /* `rowSize` — the desktop rows' step on the control ramp (xs · sm · md · lg = 22 · 24 · 32 · 40),
    * height, glyph and type together (user 2026-09-30). md matches the search field. */
   rowSize = 'md',
   /* THE TWO SEAMS THE MOBILE TICKET'S RULINGS POINT AT (ColumnBrowserMobileViews,
@@ -601,7 +605,9 @@ export default function ColumnBrowser({
   const widthOf = (i) => columnWidths?.[i] ?? widths[i] ?? (i === 'preview' ? PREVIEW_W : columnWidth)
   const dragBase = useRef(null)
   const resizeCol = (i) => (dx) => {
-    if (dragBase.current == null) dragBase.current = widthOf(i)
+    /* a column with no stored width draws at the theme's `--kol-column-browser-col-w` (unset: `columnWidth`), so the drag
+     * starts from what it rendered at */
+    if (dragBase.current == null) dragBase.current = columnWidths?.[i] ?? widths[i] ?? (i === 'preview' ? PREVIEW_W : rootRef.current?.querySelectorAll('.kol-column-browser-column')[i]?.getBoundingClientRect().width ?? columnWidth)
     const w = Math.max(MIN_W, Math.round(dragBase.current + dx))
     setWidths((prev) => (prev[i] === w ? prev : { ...prev, [i]: w }))
     onColumnResize?.(i, w)
@@ -732,6 +738,7 @@ export default function ColumnBrowser({
       if (picked) return onKeyDown({ key: ' ', preventDefault() {} })
       return onKeyDown({ key: 'ArrowRight', preventDefault() {} })
     }
+    if (e.key === ' ' && !picked && onFolderLook) { e.preventDefault(); onFolderLook(prefix); return }
     // Space = Quick Look over the picked column's files, starting at the picked one.
     if (e.key === ' ' && picked) {
       e.preventDefault()
@@ -860,6 +867,15 @@ export default function ColumnBrowser({
     revealCol.current = null
     ul?.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' })
   }, [cursor]) // eslint-disable-line react-hooks/exhaustive-deps
+  /* FINDER'S WALK (plan-2026-12-06-media-window-fold 3.1, decided 2026-12-06, superseding the hold-still above for this one
+   * case): opening a folder or picking a file brings the new column, or the preview, into view by the least amount */
+  const walked = useRef(false)
+  useEffect(() => {
+    if (!walked.current) { walked.current = true; return }
+    const strip = marquee.ref.current
+    const end = strip?.querySelector(':scope > .kol-column-browser-preview-fill') ?? [...(strip?.querySelectorAll(':scope > .kol-column-browser-column') ?? [])].pop()
+    end?.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' })
+  }, [prefix, shown?.key]) // eslint-disable-line react-hooks/exhaustive-deps
 
   if (stack) {
     /* THE CURRENT LEVEL IS THE LIST (StackModeChromeAndAncestors, kol-r2b2
@@ -935,7 +951,7 @@ export default function ColumnBrowser({
                   </span>
                   <span className="kol-mono-12 truncate">{isFolder ? r.name.replace(/\/$/, '') : (o.displayKey ?? o.key)}</span>
                   {/* counts for a folder, size for a file — never dates (§2) */}
-                  <span className="kol-helper-10 text-fg-48 truncate">
+                  <span className="kol-helper-10 text-meta truncate">
                     {isFolder ? folderMeta?.(r.level + r.name, 'grid') : (o.size != null ? formatSize(o.size) : '')}
                   </span>
                 </button>
@@ -1010,7 +1026,9 @@ export default function ColumnBrowser({
     ? <SelectionPreview keys={[...selectedKeys]} objects={objects} urlOf={urlOf} kindOf={kindOf} formatSize={formatSize} formatDate={formatDate} width={widthOf('preview')} />
     : shown
       ? <Preview key={shown.key} o={shown} urlOf={urlOf} kindOf={kindOf} kindLabel={kindLabel} formatSize={formatSize} formatDate={formatDate} renderPreview={renderPreview} renderDetails={renderDetails} width={widthOf('preview')} />
-      : folderPane
+      /* FINDER'S WALK (plan-2026-12-06-media-window-fold 3.1, his Finder pictures): inline, a folder opens its column and
+       * draws no preview; the preview is a file's, or the stack's. The dock keeps the open folder's pane. */
+      : dock ? folderPane : null
   /* the scrolling strip of columns; inline, the pane rides at its end */
   const strip = (cls, after) => (
       <div ref={marquee.ref} {...marquee.props} className={`relative flex h-full overflow-x-auto${cls}`}
@@ -1026,7 +1044,9 @@ export default function ColumnBrowser({
           <Fragment key={level || '/'}>
           <ul
             className="kol-column-browser-column shrink-0 overflow-y-auto border-r"
-            style={{ borderColor: 'var(--kol-oq-08)', width: widthOf(k) }}
+            /* the line between columns and the start width are the theme's (`--kol-column-browser-line`, `-line-w`, `-col-w`;
+             * unset the oq-08 hairline and `columnWidth`) */
+            style={{ borderColor: 'var(--kol-column-browser-line, var(--kol-oq-08))', borderRightWidth: 'var(--kol-column-browser-line-w, 1px)', width: columnWidths?.[k] ?? widths[k] ?? `var(--kol-column-browser-col-w, ${columnWidth}px)` }}
             /* THE WHOLE COLUMN IS A TARGET, not just its rows and not just an empty column.
              *
              * RIGHT-CLICK: `openAt` stops propagation, so a row that was hit answers first and
@@ -1087,6 +1107,8 @@ export default function ColumnBrowser({
                 icon={COL_ICON[kindOf(o)] || 'file'}
                 label={o.displayKey ?? o.key}
                 markKey={o.key}
+                /* the file's size at the right, as the Media window's rows (plan-2026-12-06-media-window-fold 6.1) */
+                trailing={o.size != null ? <span className="kol-media-picker-meta kol-mono-12 shrink-0">{formatSize(o.size)}</span> : undefined}
                 active={shown?.key === o.key || isPicked(o.key)}
                 cursor={cursorActive && cursor.col === k && cursor.idx === folders.length + i}
                 onContextMenu={onRowContextMenu && ((e) => onRowContextMenu(e, { type: 'file', path: o.key, o }))}
@@ -1118,7 +1140,9 @@ export default function ColumnBrowser({
       // 12 rows of 44px by default (user ruling 2026-08-27), so the browser never jumps as columns change; each column scrolls.
       // The scroll box is the INNER flex row: the bottom handle is absolute on this root, so it spans the visible width, not the scrolled one.
       className={`kol-column-browser relative border rounded outline-none ${className}`.trim()}
-      style={{ borderColor: 'var(--kol-oq-08)', height: h }}
+      /* the frame's edge and ground are the theme's (`--kol-column-browser-edge`, `-edge-w`, `-ground`; unset the oq-08
+       * hairline on no fill) */
+      style={{ borderColor: 'var(--kol-column-browser-edge, var(--kol-oq-08))', borderWidth: 'var(--kol-column-browser-edge-w, 1px)', backgroundColor: 'var(--kol-column-browser-ground)', height: h }}
     >
       {/* A CLICK ON THE BACKGROUND DESELECTS (user 2026-09-22) — the band's own closing click is
           swallowed by the hook, so this only ever fires on a real click into empty space. */}
@@ -1129,15 +1153,16 @@ export default function ColumnBrowser({
           {strip(' kol-column-browser-strip--dock flex-1 min-w-0 -mr-px')}
           {/* the handle sits on the pane's LEFT edge, so a drag to the left widens it */}
           <ResizeHandle axis="x" onDrag={(dx) => resizeCol('preview')(-dx)} onEnd={endDrag} />
-          <div className="relative flex shrink-0 border-l" style={{ borderColor: 'var(--kol-oq-08)' }}>
+          <div className="relative flex shrink-0 border-l" style={{ borderColor: 'var(--kol-column-browser-line, var(--kol-oq-08))', borderLeftWidth: 'var(--kol-column-browser-line-w, 1px)' }}>
             {pane || <div className="kol-column-browser-preview shrink-0" style={{ width: widthOf('preview') }} />}
           </div>
         </div>
       ) : strip('', pane && (
-        <>
+        /* FINDER'S PREVIEW (plan-2026-12-06-media-kolbox 9.1): the column after the last one fills the rest of the width,
+         * its content capped at the preview's width and centred; once the columns overflow it is that width */
+        <div className="kol-column-browser-preview-fill flex flex-1 shrink-0 justify-center" style={{ minWidth: widthOf('preview') }}>
           {pane}
-          <ResizeHandle axis="x" onDrag={resizeCol('preview')} onEnd={endDrag} />
-        </>
+        </div>
       ))}
       {/* A FILL HEIGHT HAS NO GRABBER (user 2026-09-22). A CSS length says "take the room you
         * are given"; dragging would fight it. A px height keeps its handle. */}
@@ -1183,12 +1208,12 @@ function SelectionPreview({ keys, objects, urlOf, kindOf = dsKindOf, formatSize 
           <div key={k} className="kol-selection-stack-card" data-depth={i}>{face(k)}</div>
         ))}
       </div>
-      <p className="kol-mono-12 text-fg-default">{plural(keys.length, 'item')}</p>
+      <p className="kol-preview-name kol-mono-12">{plural(keys.length, 'item')}</p>
       <dl className="flex flex-col gap-1">
         {[['Kind', kinds], ['Size', formatSize(bytes)], ['Date', range]].map(([k, v]) => (
           <div key={k} className="flex justify-between gap-4 kol-mono-12">
-            <dt className="text-fg-48">{k}</dt>
-            <dd className="text-fg-default text-right break-all">{v}</dd>
+            <dt className="kol-preview-label">{k}</dt>
+            <dd className="kol-preview-value text-right break-all">{v}</dd>
           </div>
         ))}
       </dl>

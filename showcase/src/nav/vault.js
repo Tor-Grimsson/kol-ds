@@ -113,7 +113,7 @@ export const VAULT_TREE = (() => {
 
     /* A chapter's own subfolders (06-research/workflows/) fold INTO the
      * chapter — the taxonomy has three levels, so a nested folder is an
-     * authoring convenience, not a fourth rung.
+     * authoring convenience, not a fourth step.
      *
      * A loose file at the category root (`operations/SHIPPED-PACKAGES.md`) has
      * no chapter and gets its OWN key, so it renders as a direct row under the

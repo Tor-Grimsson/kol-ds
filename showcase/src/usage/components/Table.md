@@ -2,8 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
-- **Real-world usages found:** 37 across 30 files in 6 apps
-- **Weighted inbound:** 91★ across 30 edges — 1×4★ · 29×3★
+- **Real-world usages found:** 36 across 29 files in 6 apps
+- **Weighted inbound:** 88★ across 29 edges — 1×4★ · 28×3★
 - **Used in:** kol-atlas, kol-branding, kol-fxr, kol-hq, kol-mirror, kol-website
 
 ## Who depends on this
@@ -22,9 +22,9 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-atlas/apps/workspace/src/components/Sheet.jsx` |
 | 3 | 1 | `kol-atlas/apps/workspace/src/components/brandguide/AnotherCreation.jsx` |
 | 3 | 1 | `kol-atlas/apps/workspace/src/components/graphics/TypeScale.jsx` |
-| 3 | 1 | `kol-branding/apps/brand-sections/src/App.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/sections/App.jsx` |
 | 3 | 1 | `kol-branding/apps/lab/src/pages/n1-names.jsx` |
-| … | | _18 more_ |
+| … | | _17 more_ |
 
 ## Import
 

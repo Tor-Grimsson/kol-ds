@@ -8,7 +8,7 @@ import CloseButton from './CloseButton.jsx'
  * stacking; the consumer supplies the panel.
  *
  * The close control is the DS `Button` (icon-only, the `x` glyph) — the estate's
- * ONE close idiom, and therefore ONE SIZE: `sm` (26), matching `ShellDrawer`'s
+ * ONE close idiom, and therefore ONE SIZE: `sm` (24), matching `ShellDrawer`'s
  * (2026-09-03). It took Button's `md` default while the drawer's went to `sm`,
  * which is two sizes for one idiom — the thing the single-idiom ruling exists to
  * stop. It was a hand-rolled <button> printing a
@@ -77,6 +77,7 @@ export default function FullscreenOverlay({
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const prevFocus = document.activeElement
+    const prevRing = prevFocus?.matches?.(':focus-visible')
     const wanted = initialFocus?.current
     const target = wanted
       ? (typeof wanted.focus === 'function' && wanted.matches?.(FOCUSABLE)
@@ -88,7 +89,9 @@ export default function FullscreenOverlay({
       popLayer(layer)
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = prev
-      if (prevFocus instanceof HTMLElement) prevFocus.focus()
+      /* focus goes back only to an opener reached by the keyboard: a clicked opener handed focus back on Escape lit Chrome's ring
+       * (`focusVisible: false` is ignored there), his "focus ring should only appear on tab" (2026-12-07) */
+      if (prevRing && prevFocus instanceof HTMLElement) prevFocus.focus({ preventScroll: true })
     }
   }, [open, initialFocus])
 

@@ -39,7 +39,7 @@ import { TABBAR_H, TABBAR_PILL_H, TABBAR_PILL_INSET, MastheadContext, RAIL_PRESE
  * @param {Function} props.onNavigate  `(path) => void`
  * @param {ElementType} props.iconComponent  icon renderer seam (see Button)
  * NOTE (0.16.0): `settings` and `themeToggle` left with the SideNav-backed rail
- * — the flat rail carries neither. Settings is a `bottomItems` rung whose
+ * — the flat rail carries neither. Settings is a `bottomItems` step whose
  * open/close is the consumer's `onNavigate` (kol-mirror's model: navigating to
  * `/settings` while already there returns to the last page), and the theme
  * toggle lives on the settings page, not in the rail (user, 2026-08-28).
@@ -147,7 +147,7 @@ import { TABBAR_H, TABBAR_PILL_H, TABBAR_PILL_INSET, MastheadContext, RAIL_PRESE
  * @param {string}  props.pageWash      a CSS color painted by `PageShell` OVER the shell's primary back
  *                                        (ShellPageWash, kol-monitor 2026-08-27 — user: "the back of the back
  *                                        should be primary — then you can just add transparent on top to step
- *                                        up the lightness"): `'var(--kol-fg-12)'` steps the page a rung lighter
+ *                                        up the lightness"): `'var(--kol-fg-12)'` steps the page a step lighter
  *                                        without swapping the surface. Set as `--kol-shell-page-wash` on the
  *                                        content wrapper, so a page root that is not `PageShell` reads it too.
  *                                        Default none — unset renders exactly as before. A prop, not a token
@@ -298,11 +298,11 @@ export default function AppShell({
 
   /* the rail row for that path toggles too — one gesture, two ways to reach it.
    * THE TAP DECIDES THE DRAWER, not only the route change
-   * (ShellDrawerCloseOnSamePath, kol-monitor 2026-09-02): a rung whose path is
+   * (ShellDrawerCloseOnSamePath, kol-monitor 2026-09-02): a step whose path is
    * the one already shown — Create tapped on /create, "new case" — changes no
    * pathname, so the route effect below never fires and the drawer stayed open
    * over the page. The tap itself now sets the drawer to that path's rule;
-   * `drawerOpenOn` rungs stay open, every other rung closes it, same path or not. */
+   * `drawerOpenOn` steps stay open, every other step closes it, same path or not. */
   const navigate = useCallback(
     (path, ...rest) => {
       if (drawer) setDrawerOpen(opensOn(path))
@@ -363,7 +363,7 @@ export default function AppShell({
    * THE MARK IS ROW 1 (AppShellNavKeysHomeFirst, kol-monitor 2026-08-28 — user:
    * "alt 1 skips home and goes straight to 2"). 0.12.0 navigated to
    * `items[n - 1]`, but the rail's first row is the LOGOMARK, which `NavRail`
-   * renders above the items and wires to '/'. So ⌥1 landed on the second rung
+   * renders above the items and wires to '/'. So ⌥1 landed on the second step
    * and every key after it was off by one, with Home having no key at all —
    * against the sentence that asked for the feature, quoted in the prop's own
    * docblock above: "make command or alt 1234 go from HOME 1 2 3 4". Home was

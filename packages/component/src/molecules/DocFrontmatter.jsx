@@ -60,7 +60,7 @@ export default function DocFrontmatter({ metadata }) {
   const fields = metadata ? orderFields(metadata) : []
   if (fields.length === 0) return null
   return (
-    <div className="kol-doc-frontmatter border-b border-fg-08 pb-5 mb-6">
+    <div className="kol-doc-frontmatter border-b border-ui-line pb-5 mb-6">
       <div className="kol-doc-eyebrow mb-2">Frontmatter</div>
       {fields.map((key) => {
         const value = metadata[key]

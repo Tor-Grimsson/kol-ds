@@ -3,13 +3,14 @@ title: Color
 type: reference
 status: active
 created: 2026-07-09
-updated: 2026-12-05
+updated: 2026-12-08
 description: Four identity anchors and seven brand ramps
 aliases:
   - color
   - ramps
 sources:
   - packages/framework/kol-brand-color.css
+  - packages/theme/kol-color.css
   - packages/brand/src/index.js
 tags:
   - domain/tokens
@@ -78,6 +79,26 @@ The dashboards + chess chart classes consume a categorical `--kol-palette-<hue>`
 | 50 | 100 | 200 | 300 | 400 | 500 • | 600 | 700 | 800 | 900 |
 |---|---|---|---|---|---|---|---|---|---|
 | `#FCFBFB` | `#EBEBEB` | `#DBDBDB` | `#A3A3A4` | `#5B5B5D` | `#363639` | `#2E2E30` | `#242427` | `#1B1B1E` | `#131316` |
+
+## UI roles
+
+A component's ground or line names a role. The skin sets the value in `packages/theme/kol-color.css`.
+
+| Role | Utility | What it is |
+|---|---|---|
+| `--kol-ui-field` | `bg-ui-field` | a filled part at rest: a button, an input, a cell, a well |
+| `--kol-ui-field-hover` | `bg-ui-field-hover` | its hover |
+| `--kol-ui-field-strong` | `bg-ui-field-strong` | a stronger fill, or the picked cell in a track |
+| `--kol-ui-field-deep` | `bg-ui-field-deep` | a strong fill's own hover or press |
+| `--kol-ui-line` | `border-ui-line` | a divider or a part's edge |
+| `--kol-ui-line-strong` | `border-ui-line-strong` | an edge on hover or focus |
+| `--kol-ui-icon`, `--kol-ui-icon-hover` | none | a bare icon button's ink at rest and lit, opaque |
+| `--kol-ui-selected`, `--kol-ui-selected-ink` | none | a picked row, tile or cell, and the glyph on it: the blue in both skins since 2026-12-08 (light `#e5f4ff` and `#007be5`, dark `#394360` and `#7cc4f8`) |
+| `--kol-surface-secondary` | `bg-surface-secondary` | anything raised: a window, a menu, a rail |
+
+Each utility has `hover:` and `active:` forms. Text reads the ink roles in [[10-opacity|opacity]] (`text-meta`, `text-body` and on); an icon stays on the opaque ladder (`text-oq-*`).
+
+Every fill role is a wash of the ink, so a fill shows on the page and on a raised window alike. A ladder step typed as a ground, a line or a text ink (`bg-fg-08`, `border-oq-08`, `text-fg-64`, `var(--kol-oq-08)` in a base rule) fails `pnpm validate:colour-roles`; `pnpm measure:skins <showcase url> --colour` reads every part's fill against its ground, at rest and on hover, on both surfaces and in both skins. The script names the parts a skin still draws its own way.
 
 ## Known gap
 

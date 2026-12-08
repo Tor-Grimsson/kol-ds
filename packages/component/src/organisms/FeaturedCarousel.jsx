@@ -253,7 +253,7 @@ export default function FeaturedCarousel({
           <div className="flex items-center gap-4">
             {/* migrated off the deleted legacy kol-label-* family — label renders as authored */}
             <span className="kol-helper-12 text-auto">{sectionLabel}</span>
-            <span className="kol-mono-12 text-fg-64">{selectedIndex + 1} / {items.length}</span>
+            <span className="kol-mono-12 text-body">{selectedIndex + 1} / {items.length}</span>
           </div>
           {navPosition === 'header' && nav}
         </div>
@@ -262,7 +262,7 @@ export default function FeaturedCarousel({
       <div className="kol-embla is-slides">
         <div className="relative">
           {showProgress && (
-            <div className="absolute left-0 right-0 top-0 z-20 h-[2px] bg-fg-08">
+            <div className="absolute left-0 right-0 top-0 z-20 h-[2px] bg-ui-field">
               <div
                 className="h-full origin-left bg-fg-64"
                 style={{ transform: `scaleX(${progress})` }}
@@ -277,7 +277,7 @@ export default function FeaturedCarousel({
                 return (
                   <div key={i} className="kol-embla-slide">
                     <div
-                      className={`relative overflow-hidden bg-surface-secondary ${rounded ? 'rounded border border-fg-08' : ''} ${height}`.replace(/\s+/g, ' ')}
+                      className={`relative overflow-hidden bg-surface-secondary ${rounded ? 'rounded border border-ui-line' : ''} ${height}`.replace(/\s+/g, ' ')}
                     >
                       <SlideMedia
                         media={item.media}
@@ -289,7 +289,7 @@ export default function FeaturedCarousel({
                         <OverlayGlassPanel maxWidth="max-w-[600px]">
                           {(item.showTitle ?? showTitle) && renderTitleNode(item)}
                           {item.subtitle && (
-                            <span className="kol-mono-10 text-fg-64">{item.subtitle}</span>
+                            <span className="kol-mono-10 text-body">{item.subtitle}</span>
                           )}
                           {(item.showDescription ?? showDescription) && item.description && (
                             <p

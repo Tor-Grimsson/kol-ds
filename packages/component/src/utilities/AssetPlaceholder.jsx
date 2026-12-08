@@ -21,7 +21,7 @@ export default function AssetPlaceholder({
   const label = [category, name].filter(Boolean).join(' · ')
   return (
     <div
-      className={`kol-asset-placeholder flex flex-col items-center justify-center gap-[6px] w-full p-6 border border-dashed border-[var(--kol-fg-24)] ${radius ? 'rounded-[var(--kol-radius-4)]' : ''} bg-[var(--kol-fg-02)] text-fg-48 font-mono text-center box-border ${className}`.trim()}
+      className={`kol-asset-placeholder flex flex-col items-center justify-center gap-[6px] w-full p-6 border border-dashed border-[var(--kol-fg-24)] ${radius ? 'rounded-[var(--kol-radius-4)]' : ''} bg-[var(--kol-fg-02)] text-meta font-mono text-center box-border ${className}`.trim()}
       style={{ aspectRatio }}
       role="img"
       aria-label={`${label || 'asset'} — ${note}`}
@@ -29,8 +29,8 @@ export default function AssetPlaceholder({
       {/* note is single-line → helper scale; label can wrap (category · name
         * in a narrow tile) → line-height-bearing mono scale */}
       {/* no text-transform (casing law) — note is authored in-case */}
-      <span className="kol-asset-placeholder-note kol-helper-12 [letter-spacing:0.12em] text-fg-48">{note}</span>
-      {label && <span className="kol-asset-placeholder-label kol-mono-12 text-fg-40 [letter-spacing:0.04em]">{label}</span>}
+      <span className="kol-asset-placeholder-note kol-helper-12 [letter-spacing:0.12em] text-meta">{note}</span>
+      {label && <span className="kol-asset-placeholder-label kol-mono-12 text-meta [letter-spacing:0.04em]">{label}</span>}
     </div>
   )
 }

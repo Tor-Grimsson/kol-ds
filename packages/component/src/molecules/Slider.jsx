@@ -219,7 +219,7 @@ const Slider = ({
   const labelEl = label && (
     <label htmlFor={sliderId} style={fontSize ? { fontSize } : undefined}>{label}</label>
   )
-  const labelClass = `kol-helper-12 text-fg-80 ${disabled ? 'opacity-50' : ''}`.trim()
+  const labelClass = `kol-helper-12 text-strong ${disabled ? 'opacity-50' : ''}`.trim()
   const row = ({ className: cls, style: st, onClick, children }) => {
     if (!label) return <div data-accent={accent === 'secondary' ? accent : undefined} className={cls} style={st} onClick={onClick}>{children}</div>
     const outer = cls.split(/\s+/).filter((c) => !/^(control-slider|control-slider--input|shadow-none|h-7)$/.test(c)).join(' ')
@@ -244,7 +244,7 @@ const Slider = ({
         <div className="flex-1">
           {showLabels && (
             <div
-              className="kol-helper-12 text-fg-32 flex items-center justify-between"
+              className="kol-helper-12 text-meta flex items-center justify-between"
               style={{ marginBottom: '-2px' }}
             >
               <span>{label1 ?? fmt(v1)}</span>

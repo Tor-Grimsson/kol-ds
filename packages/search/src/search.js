@@ -71,7 +71,7 @@ function scoreTerm(r, raw) {
   if (keyword) reasons.push(['keywords', 'keyword', keyword])
   if (r.description.includes(t)) reasons.push(['description', 'description'])
   if (r.body.includes(t)) reasons.push(['body', 'body'])
-  return reasons.map(([field, rung, hit]) => ({ term: raw, field, rung, weight: WEIGHTS[rung], ...(hit ? { hit } : {}) }))
+  return reasons.map(([field, step, hit]) => ({ term: raw, field, step, weight: WEIGHTS[step], ...(hit ? { hit } : {}) }))
 }
 
 const passes = (r, filters, exclude, date, skip) => {

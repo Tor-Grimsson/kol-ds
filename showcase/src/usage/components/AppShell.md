@@ -2,9 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-shell`
 - **Category:** flat
-- **Real-world usages found:** 7 across 7 files in 4 apps
-- **Weighted inbound:** 21★ across 7 edges — 7×3★
-- **Used in:** kol-branding, kol-chess, kol-foundry, kol-website
+- **Real-world usages found:** 6 across 6 files in 3 apps
+- **Weighted inbound:** 18★ across 6 edges — 6×3★
+- **Used in:** kol-branding, kol-chess, kol-website
 
 ## Who depends on this
 
@@ -12,12 +12,11 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-branding/apps/document/src/App.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/layouts/studio.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/pages/not-found.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/document/App.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/layouts/studio.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/pages/not-found.jsx` |
 | 3 | 1 | `kol-branding/apps/workspace/src/components/Shell.jsx` |
 | 3 | 1 | `kol-chess/src/Shell.jsx` |
-| 3 | 1 | `kol-foundry/tools/kol-kerner/src/App.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/App.jsx` |
 
 ## Import
@@ -28,7 +27,7 @@ import { AppShell } from '@kolkrabbi/kol-shell'
 
 ## Real usage
 
-From `kol-branding/apps/document/src/App.jsx`:
+From `kol-branding/apps/brand/src/document/App.jsx`:
 
 ```jsx
 <AppShell items={APP_ITEMS} currentPath={current} onNavigate={navigate}>
@@ -53,25 +52,6 @@ From `kol-chess/src/Shell.jsx`:
       <Outlet />
 ```
 
-From `kol-foundry/tools/kol-kerner/src/App.jsx`:
-
-```jsx
-<AppShell
-      items={ITEMS}
-      bottomItems={SETTINGS}
-      logomark={{ svgUrl: foundryMark, title: 'Foundry' }}  // kol-icons identity/foundry (0.67.0), the app-icon pick
-      currentPath={pathname}
-      onNavigate={(to) => navigate(to)}
-      pageWash="var(--kol-fg-02)"
-      settingsPath="/settings"
-      settingsKey=","
-      navKeys
-      touch="bar"
-    >
-      <Routes>
-        <Route path="/" element={<Home />
-```
-
 From `kol-website/apps/record/src/App.jsx`:
 
 ```jsx
@@ -81,7 +61,7 @@ From `kol-website/apps/record/src/App.jsx`:
         <Outlet />
 ```
 
-From `kol-branding/apps/studio/src/pages/not-found.jsx`:
+From `kol-branding/apps/brand/src/studiolab/pages/not-found.jsx`:
 
 ```jsx
 <AppShell>
@@ -94,4 +74,20 @@ From `kol-branding/apps/studio/src/pages/not-found.jsx`:
         </Button>
       </section>
     </AppShell>
+```
+
+From `kol-branding/apps/workspace/src/components/Shell.jsx`:
+
+```jsx
+<AppShell
+      touch="drawer"
+      items={items}
+      logomark={{ svgUrl: '/favicon.svg', title: 'Workspace' }}
+      currentPath={current ? key(current) : ''}
+      onNavigate={navigate}
+      railFade={false}
+    >
+      {children}
+    </AppShell>
+    <ThemeAtFoot />
 ```

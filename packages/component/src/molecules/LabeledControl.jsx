@@ -84,7 +84,7 @@ export default function LabeledControl({
   if (variant === 'panel') {
     const isRow = labelPosition === 'left' || labelPosition === 'right'
     const labelEl = label && (
-      <span className={`${labelClass ?? 'kol-helper-8'} text-fg-32`} style={{ textTransform: 'uppercase', lineHeight: 1 }}>
+      <span className={`${labelClass ?? 'kol-helper-8'} text-meta`} style={{ textTransform: 'uppercase', lineHeight: 1 }}>
         {label}
       </span>
     )

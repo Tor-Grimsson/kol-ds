@@ -12,15 +12,15 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 13 | `kol-branding/apps/studio/src/components/layout/command-palette.jsx` |
-| 3 | 2 | `kol-branding/apps/studio/src/components/layout/sidebar-nav.jsx` |
+| 4 | 13 | `kol-branding/apps/brand/src/studiolab/components/layout/command-palette.jsx` |
+| 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/layout/sidebar-nav.jsx` |
 | 3 | 2 | `kol-fxr/src/docs/Rails.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/backgrounds/background-controls.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/colors/palette-toolbar.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/icons/icon-search.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/layout/search-trigger.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/layout/shortcuts-dialog.jsx` |
-| 3 | 1 | `kol-branding/apps/studio/src/components/typography/font-filters.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/backgrounds/background-controls.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/colors/palette-toolbar.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/icons/icon-search.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/layout/search-trigger.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/layout/shortcuts-dialog.jsx` |
+| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/typography/font-filters.jsx` |
 | 3 | 1 | `kol-hq/apps/site/src/card-blocks.jsx` |
 
 ## Import
@@ -31,7 +31,7 @@ import { Kbd } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-branding/apps/studio/src/components/colors/palette-toolbar.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/colors/palette-toolbar.jsx`:
 
 ```jsx
 <Kbd className="border-transparent bg-primary-foreground/15 text-primary-foreground">
@@ -71,7 +71,7 @@ From `kol-fxr/src/docs/Rails.jsx`:
 <Kbd size="sm">⌘K</Kbd>} className={className} />
 ```
 
-From `kol-branding/apps/studio/src/components/layout/command-palette.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/layout/command-palette.jsx`:
 
 ```jsx
 <Kbd>⌥</Kbd>
@@ -86,7 +86,7 @@ From `kol-branding/apps/studio/src/components/layout/command-palette.jsx`:
                   {collapsed ? <PanelLeftOpen />
 ```
 
-From `kol-branding/apps/studio/src/components/layout/command-palette.jsx`:
+From `kol-branding/apps/brand/src/studiolab/components/layout/command-palette.jsx`:
 
 ```jsx
 <Kbd>T</Kbd>

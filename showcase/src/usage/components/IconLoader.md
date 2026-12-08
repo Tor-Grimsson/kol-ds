@@ -13,7 +13,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 5 | 3 | `kol-website/apps/web/src/components/sections/blocks/SectionCardItem.jsx` |
-| 4 | 11 | `kol-foundry/tools/kol-typelab/src/pages/Home.jsx` |
+| 4 | 11 | `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx` |
 | 4 | 7 | `kol-fxr/src/docs/DocsPage.jsx` |
 | 4 | 5 | `kol-branding/packages/kol-styleguide/src/ColorLab.jsx` |
 | 4 | 5 | `kol-website/apps/web/src/components/workshop/docs/DocumentationReader.jsx` |
@@ -50,7 +50,7 @@ From `kol-branding/packages/kol-deck/src/DeckEditor.jsx`:
 <IconLoader name="drag-handle" size={size} className={orientation === 'horizontal' ? 'rotate-90' : undefined} />
 ```
 
-From `kol-foundry/tools/kol-typelab/src/pages/Home.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx`:
 
 ```jsx
 <IconLoader name={NAV.find(([id]) => id === section)[1]} size={40} />

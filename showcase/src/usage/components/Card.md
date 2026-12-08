@@ -2,8 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-dashboards`
 - **Category:** cards
-- **Real-world usages found:** 42 across 14 files in 6 apps
-- **Weighted inbound:** 50★ across 14 edges — 1×5★ · 6×4★ · 7×3★
+- **Real-world usages found:** 45 across 17 files in 6 apps
+- **Weighted inbound:** 59★ across 17 edges — 1×5★ · 6×4★ · 10×3★
 - **Used in:** kol-atlas, kol-branding, kol-chess, kol-foundry, kol-fxr, kol-website
 
 ## Who depends on this
@@ -20,11 +20,11 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 4 | 3 | `kol-chess/src/database/LearnTab.jsx` |
 | 4 | 3 | `kol-website/apps/metric/src/dashboard/Cards.jsx` |
 | 3 | 2 | `kol-atlas/apps/website/src/site/pages/Parts.jsx` |
-| 3 | 2 | `kol-foundry/tools/kol-typelab/src/pages/Home.jsx` |
+| 3 | 2 | `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx` |
 | 3 | 1 | `kol-atlas/apps/website/src/site/pages/About.jsx` |
 | 3 | 1 | `kol-atlas/apps/website/src/site/pages/LatestPosts.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-resume/src/pages/Portfolio.jsx` |
-| … | | _2 more_ |
+| … | | _5 more_ |
 
 ## Import
 
@@ -54,7 +54,7 @@ From `kol-branding/packages/kol-resume/src/pages/Portfolio.jsx`:
                   <img src={p.image} alt={p.title} className="w-full h-full object-cover" />
 ```
 
-From `kol-foundry/tools/kol-typelab/src/pages/Home.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx`:
 
 ```jsx
 <Card key={p.id} title={p.name} sub={section === 'trash' ? 'In trash, open to restore' : agoShort(p.updated)} star onClick={() => open(p)}>

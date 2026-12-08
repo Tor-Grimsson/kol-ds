@@ -4,12 +4,9 @@ import { MediaPicker, Button } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-/* The modal view — the same body as MediaBrowser inside FullscreenOverlay,
- * plus a pick contract: onPick(url, { contentType }) then closes.
- *
- * Escape steps back ONE level: while the lightbox is open the picker hands its
- * overlay a no-op close, so one keypress closes the preview rather than the
- * whole picker. */
+/* kol-fxr's editor Media window (plan-2026-12-06-media-kolbox 3.1): the bucket, the crumbs, Search, columns, rows and
+ * grid, the count line with the size Slider, Cancel and Use. onSelect(url, { key, bucket, contentType, kind }) then
+ * closes. Any file is taken here, so Use lights on every pick. */
 export const variants = ['default']
 
 export default function MediaPickerPreview({ variant = 'default' }) {
@@ -29,7 +26,8 @@ function ModalPicker() {
         open={open}
         client={client}
         onClose={() => setOpen(false)}
-        onPick={(url) => setPicked(url)}
+        accept={() => true}
+        onSelect={(url) => setPicked(url)}
       />
     </div>
   )

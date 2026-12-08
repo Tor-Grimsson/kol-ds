@@ -5,7 +5,7 @@ import { toneClass } from '../utilities/tone.js'
 /**
  * IconFrame — a STATIC square frame holding one icon.
  *
- * The visual weight of a button rung with none of its interactivity: a heading
+ * The visual weight of a button step with none of its interactivity: a heading
  * ornament, a label ornament, a legend swatch — anywhere an icon needs the
  * button's box and background but must not read or behave as a control.
  *
@@ -28,7 +28,7 @@ import { toneClass } from '../utilities/tone.js'
  * no per-theme props.
  *
  * `size` moves the square and the glyph together on the solo-glyph ladder
- * (16/20/24 against the pinned squares 22/26/32/40) — that pairing is the DEFAULT,
+ * (16/20/24 against the pinned squares 22/24/32/40) — that pairing is the DEFAULT,
  * and it is what every call site should take. `iconSize` unbinds the glyph for
  * the cases the ladder cannot serve, exactly as it does on `Button` and `Input`:
  * a `radius="full"` frame reads heavier than the square it was tuned against (a
@@ -61,8 +61,8 @@ import { toneClass } from '../utilities/tone.js'
  *
  * @param {string} name       icon name (kol-icons)
  * @param {string} variant    primary|secondary|accent|outline|ghost|nav|grey|danger — unset inherits the nearest `kol-tone-*` wrapper's tone, else secondary
- * @param {string} size       3xs|xs|sm|md|lg — square + glyph together (xs = 20px square, 12 glyph; the panel rung, 2026-09-01).
- *                            `3xs` (IconFramePaletteColorAnd16, kol-fxr 2026-12-03): the mark rung, 16 square at radius 2,
+ * @param {string} size       3xs|xs|sm|md|lg — square + glyph together (xs = 20px square, 12 glyph; the panel step, 2026-09-01).
+ *                            `3xs` (IconFramePaletteColorAnd16, kol-fxr 2026-12-03): the mark step, 16 square at radius 2,
  *                            12 glyph, off the control ladder (Figma's file-kind tile)
  * @param {string} color      a palette fill, as Tag's keys plus `neutral` (a slate): blue|teal|green|yellow|red|orange|
  *                            purple|neutral. Fills the frame with `--kol-palette-<key>` and draws the glyph in the ink that

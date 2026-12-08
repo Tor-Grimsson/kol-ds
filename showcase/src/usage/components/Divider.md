@@ -2,8 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 171 across 85 files in 7 apps
-- **Weighted inbound:** 276★ across 85 edges — 2×5★ · 17×4★ · 66×3★
+- **Real-world usages found:** 156 across 78 files in 7 apps
+- **Weighted inbound:** 252★ across 78 edges — 1×5★ · 16×4★ · 61×3★
 - **Used in:** kol-branding, kol-chess, kol-foundry, kol-fxr, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
@@ -12,8 +12,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 5 | 3 | `kol-foundry/tools/kol-kerner/src/specimens/malromur/cards/MalromurLegislative.jsx` |
-| 5 | 3 | `kol-foundry/tools/kol-specimen/reference/kol-web-2025/specimens/malromur/cards/MalromurLegislative.jsx` |
+| 5 | 3 | `kol-foundry/tg-media/repos/kol-web-2025/specimens/malromur/cards/MalromurLegislative.jsx` |
 | 4 | 10 | `kol-monitor/src/pages/dev/ModuleDesignPage.jsx` |
 | 4 | 8 | `kol-mirror/src/components/hall-of-mirrors/MasterModule.jsx` |
 | 4 | 4 | `kol-fxr/src/monitor/modules/display/ConsoleModule.jsx` |
@@ -21,10 +20,11 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 4 | 4 | `kol-monitor/src/modules/display/ConsoleModule.jsx` |
 | 4 | 4 | `kol-monitor/src/modules/generators/GenHifiModule.jsx` |
 | 4 | 4 | `kol-website/apps/web/src/routes/StackArticle.jsx` |
-| 4 | 3 | `kol-foundry/tools/kol-kerner/src/pages/Proof.jsx` |
 | 4 | 3 | `kol-fxr/src/monitor/modules/generators/DitherModule.jsx` |
 | 4 | 3 | `kol-fxr/src/monitor/modules/generators/GenLofiModule.jsx` |
-| … | | _73 more_ |
+| 4 | 3 | `kol-fxr/src/monitor/modules/math/SwitchModule.jsx` |
+| 4 | 3 | `kol-fxr/src/monitor/modules/math/VCAModule.jsx` |
+| … | | _66 more_ |
 
 ## Import
 
@@ -33,13 +33,6 @@ import { Divider } from '@kolkrabbi/kol-component'
 ```
 
 ## Real usage
-
-From `kol-foundry/tools/kol-kerner/src/pages/Proof.jsx`:
-
-```jsx
-<Divider part="I" title="The Family" n={next()}
-        review="The whole set at a glance — seven weights, roman and italic. Review the colour stepping evenly Light → Black, and the display character of the high contrast." />
-```
 
 From `kol-website/apps/web/src/routes/StackArticle.jsx`:
 
@@ -54,6 +47,12 @@ From `kol-website/apps/web/src/routes/StackArticle.jsx`:
           * off. The ruled owner, like every other block here. */}
         <div className="kol-page pt-0">
           <StackLatest />
+```
+
+From `kol-foundry/tg-media/repos/kol-web-2025/specimens/malromur/cards/MalromurTitlePage.jsx`:
+
+```jsx
+<Divider opacity="24" className="w-32 mx-auto mb-8" />
 ```
 
 From `kol-fxr/src/monitor/modules/control/LogicModule.jsx`:

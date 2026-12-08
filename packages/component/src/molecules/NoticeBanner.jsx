@@ -20,7 +20,7 @@ export default function NoticeBanner({ title, body, action, onAction, className 
     <div role="status" className={`flex w-full items-center gap-4 rounded-[var(--kol-app-menu-r)] bg-surface-secondary py-2.5 pl-4 pr-2.5 ${className}`.trim()}>
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="kol-app-hint truncate text-fg-emphasis">{title}</span>
-        {body && <span className="kol-app-label truncate text-fg-64">{body}</span>}
+        {body && <span className="kol-app-label truncate text-body">{body}</span>}
       </span>
       {action && <Button tone="secondary" size="md" className="shrink-0" onClick={onAction}>{action}</Button>}
     </div>

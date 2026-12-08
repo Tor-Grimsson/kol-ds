@@ -20,6 +20,8 @@ import { parseDocsMarkdown, splitFrontmatter } from '@kolkrabbi/kol-markdown'
  *                kol-content's PortableTextRenderer; no styling here):
  *                'research' (default) — the research reading above, `.kol-sheet`, today's look;
  *                'article' — the website article, `.kol-prose`'s element sheet;
+ *                'folio' · 'workshop' — the reader's and the workshop's sets on the article's page (`.kol-prose` structure);
+ *                every variant sets `data-markdown="<variant>"` on its root, so its Figma text-style set (kol-markdown.css) draws the type;
  *                'site' — the brand guide's voices without the brand guide: `PageHero` (title · frontmatter `label` ·
  *                `description`), a Chapters section of `IndexCard`s, then one `PageSection` per ## with its blocks in
  *                `.kol-prose` (2026-11-08, the user: "markdown-page/document/site … research … article — 3 different
@@ -241,6 +243,7 @@ export default function MarkdownPage({ variant = 'research', source = '', number
   const h1 = parsed.introBlocks.find((b) => b.type === 'heading1')
   const title = h1?.content ?? fm.title ?? ''
   const v = VARIANTS[variant] ?? VARIANTS.research
+  const mode = VARIANTS[variant] ? variant : 'research'   // the type set: kol-theme's `data-markdown` mode of the same name
   const proj = numbered && Boolean(v.proj)
   const notes = useMemo(() => collectNotes(parsed, linkNotes), [parsed, linkNotes])
   const ctx = { notes, proj, sheet: Boolean(v.sheet), linkNotes, fit, ratio, resolveLink, assetUrl }
@@ -264,7 +267,7 @@ export default function MarkdownPage({ variant = 'research', source = '', number
 
   if (variant === 'site') {
     return (
-      <div className={`${v.page}${rail ? ' xl:pr-32' : ''}`}>
+      <div className={`${v.page}${rail ? ' xl:pr-32' : ''}`} data-markdown={mode}>
         <PageHero label={fm.label} title={title} lede={fm.description} />
         {intro.length > 0 && <PageSection id="a-intro"><div className={v.root}><Blocks blocks={intro} sectionId="intro" ctx={ctx} /></div></PageSection>}
         {sections.length > 1 && (
@@ -284,7 +287,7 @@ export default function MarkdownPage({ variant = 'research', source = '', number
 
   return (
     /* the page's inset is `.kol-page`, as site-hub's Sheet wears it — the frame paints the plane, the page its margins */
-    <div className={`${v.page}${rail ? ' xl:pr-32' : ''}`}>
+    <div className={`${v.page}${rail ? ' xl:pr-32' : ''}`} data-markdown={mode}>
       <article className={`${v.root}${proj ? ` ${v.proj}` : ''}`} style={{ maxWidth: v.maxWidth }}>
         <h1>{title}</h1>
         <Blocks blocks={intro} sectionId="intro" ctx={ctx} />

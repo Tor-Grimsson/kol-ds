@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import IconFrame from '../atoms/IconFrame.jsx';
+import Button from '../atoms/Button.jsx';
 import { readCover } from '../utilities/id3.js';
 
-/* taxonomy-ok: molecule — nests IconFrame (atom). */
+/* taxonomy-ok: molecule — nests Button (atom). */
 
 /**
  * AudioTile · VideoTile — kol-r2b2's tiles, promoted verbatim (ColumnBrowserMediaFacts
@@ -36,10 +36,10 @@ export function useCover(src) {
 }
 
 /* One disc for both tiles — the ruled Finder play/pause. The theme's
- * `.kol-play-disc` paints it after the IconFrame variants, so nothing is restated here. */
+ * `.kol-play-disc` paints it after Button's tones, so nothing is restated here. */
 function PlayDisc({ playing, onClick }) {
   return (
-    <IconFrame name={playing ? 'pause-solid' : 'play-solid'} variant="secondary" size="lg" radius="full" onClick={onClick} aria-label={playing ? 'Pause' : 'Play'} className="relative kol-play-disc" />
+    <Button tone="secondary" size="lg" radius="full" iconOnly={playing ? 'pause-solid' : 'play-solid'} onClick={onClick} aria-label={playing ? 'Pause' : 'Play'} iconSize={24} className="relative kol-play-disc" />
   );
 }
 

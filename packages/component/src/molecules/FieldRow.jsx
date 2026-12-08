@@ -106,7 +106,7 @@ export function StatusChip({ value, options = [], onChange, variant = 'neutral',
         {/* the reference panel: current value as its chip, a hairline, then
           * the option rows — check column always reserved so labels align */}
         <div className="px-2 pt-2">{chip(false)}</div>
-        <div className="mt-2 border-t border-fg-08" />
+        <div className="mt-2 border-t border-ui-line" />
         <ul className="flex flex-col p-1 m-0 list-none">
           {norm.map(({ value: val, label }) => {
             return (
@@ -139,7 +139,7 @@ export function StatusChip({ value, options = [], onChange, variant = 'neutral',
 /* Media thumbnail — measured off the reference panel (2026-08-09): 136×72,
  * remove × riding the corner. Radius is the system's 4px — the repo ships
  * 4px or full, nothing between. */
-const THUMB_CLS = 'h-18 w-34 rounded object-cover bg-fg-04'
+const THUMB_CLS = 'h-18 w-34 rounded object-cover bg-ui-field'
 
 export default function FieldRow({
   label,
@@ -165,7 +165,7 @@ export default function FieldRow({
       onClick={onPick}
       /* reference empty tile: FILLED, no border — a plain grey slab with the
        * + centred (frame 2026-08-09) */
-      className="flex h-18 w-34 items-center justify-center rounded border-0 bg-fg-04 text-oq-64 transition-colors duration-150 enabled:cursor-pointer enabled:hover:text-emphasis disabled:opacity-60"
+      className="flex h-18 w-34 items-center justify-center rounded border-0 bg-ui-field text-oq-64 transition-colors duration-150 enabled:cursor-pointer enabled:hover:text-emphasis disabled:opacity-60"
     >
       <IconLoader name="plus" size={16} />
     </button>
@@ -185,7 +185,7 @@ export default function FieldRow({
   let control = null
   if (type === 'text') {
     control = (
-      /* sm — the repo's control rung, no special box for this component
+      /* sm — the repo's control step, no special box for this component
        * (user ruling 2026-08-09: "why would this component be different
        * than every other rule in the repo"). */
       <Input
@@ -246,10 +246,10 @@ export default function FieldRow({
   return (
     /* reference rhythm (2026-08-09): roomy rows on hairlines, narrow label
      * column, labels white; media rows top-align their label to the tile.
-     * Controls stay on the repo's sm rung — no special box here. */
+     * Controls stay on the repo's sm step — no special box here. */
     /* .kol-field-row carries the grid anatomy in kol-theme (package chrome
      * never rides arbitrary utilities — they can miss generation) */
-    <div className="kol-field-row items-center gap-x-6 py-3 border-b border-fg-08">
+    <div className="kol-field-row items-center gap-x-6 py-3 border-b border-ui-line">
       <div className={`kol-mono-12 text-emphasis${type === 'media' ? ' self-start pt-1' : ''}`}>{label}</div>
       <div className="min-w-0">{control}</div>
       {hint != null && (

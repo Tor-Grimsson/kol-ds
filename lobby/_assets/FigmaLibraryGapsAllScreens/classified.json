@@ -1,0 +1,2987 @@
+[
+ {
+  "s": "editor-frame",
+  "line": "props|Button.iconLeft=chevron-down: Figma false",
+  "g": "L-ButtonSplit"
+ },
+ {
+  "s": "editor-frame",
+  "line": "colours|chevron-down at 126.7,18: code rgb(255, 255, 255) x1, Figma #b2b2b2 x1",
+  "g": "L-ButtonSplit"
+ },
+ {
+  "s": "editor-frame",
+  "line": "colours|eye-on at 1384,417: code rgb(255, 255, 255) x1, Figma #b2b2b2 x1",
+  "g": "L-LabeledControlSection"
+ },
+ {
+  "s": "editor-frame",
+  "line": "colours|circles-grid at 1384,502: code rgb(255, 255, 255) x1, Figma #b2b2b2 x1",
+  "g": "L-LabeledControlSection"
+ },
+ {
+  "s": "editor-frame",
+  "line": "boxes|ButtonSplit code 59,12,85.7,24 Figma 65,12,79,24",
+  "g": "D1"
+ },
+ {
+  "s": "editor-frame",
+  "line": "boxes|Button code 59,12,60.7,24 Figma 65,12,54,24",
+  "g": "D1"
+ },
+ {
+  "s": "editor-frame",
+  "line": "boxes|Icon code 126.7,18,12,12 Figma 123.5,16,16,16",
+  "g": "L-ButtonSplit"
+ },
+ {
+  "s": "editor-frame",
+  "line": "boxes|Icon code 77,158,16,16 Figma 83,158,16,16",
+  "g": "L-TreeRow"
+ },
+ {
+  "s": "editor-frame",
+  "line": "boxes|IconToggle code 239,156,20,20 Figma 235,156,20,20",
+  "g": "L-LayerRow"
+ },
+ {
+  "s": "editor-frame",
+  "line": "boxes|IconToggle code 259,156,20,20 Figma 255,156,20,20",
+  "g": "L-LayerRow"
+ },
+ {
+  "s": "editor-frame",
+  "line": "boxes|IconToggle code 239,188,20,20 Figma 235,188,20,20",
+  "g": "L-LayerRow"
+ },
+ {
+  "s": "editor-frame",
+  "line": "boxes|IconToggle code 259,188,20,20 Figma 255,188,20,20",
+  "g": "L-LayerRow"
+ },
+ {
+  "s": "editor-frame",
+  "line": "boxes|Button code 1380,413,24,24 Figma 1384,413,24,24",
+  "g": "L-LabeledControlSection"
+ },
+ {
+  "s": "editor-frame",
+  "line": "boxes|Icon code 1384,417,16,16 Figma 1388,417,16,16",
+  "g": "L-LabeledControlSection"
+ },
+ {
+  "s": "editor-frame",
+  "line": "boxes|Button code 1380,498,24,24 Figma 1384,498,24,24",
+  "g": "L-LabeledControlSection"
+ },
+ {
+  "s": "editor-frame",
+  "line": "boxes|Icon code 1384,502,16,16 Figma 1388,502,16,16",
+  "g": "L-LabeledControlSection"
+ },
+ {
+  "s": "editor-frame",
+  "line": "boxes|Button code 1384,538,16,16 Figma 1392,538,16,16",
+  "g": "L-LayerRow"
+ },
+ {
+  "s": "editor-frame",
+  "line": "boxes|Icon code 1384,538,16,16 Figma 1392,538,16,16",
+  "g": "L-LayerRow"
+ },
+ {
+  "s": "editor-frame",
+  "line": "boxes|Button code 1412,538,16,16 Figma 1416,538,16,16",
+  "g": "L-LayerRow"
+ },
+ {
+  "s": "editor-frame",
+  "line": "boxes|Icon code 1412,538,16,16 Figma 1416,538,16,16",
+  "g": "L-LayerRow"
+ },
+ {
+  "s": "editor-frame",
+  "line": "missing|Button 1208,93,73.3,24",
+  "g": "L-MenuTrigger"
+ },
+ {
+  "s": "editor-frame",
+  "line": "missing|FieldPair 1216,534,216,24",
+  "g": "L-ColorInputRow"
+ },
+ {
+  "s": "editor-export",
+  "line": "props|Button.iconLeft=chevron-down: Figma false",
+  "g": "L-ButtonSplit"
+ },
+ {
+  "s": "editor-export",
+  "line": "colours|chevron-down at 126.7,18: code rgb(255, 255, 255) x1, Figma #b2b2b2 x1",
+  "g": "L-ButtonSplit"
+ },
+ {
+  "s": "editor-export",
+  "line": "colours|download at 1072.5,742: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-Button"
+ },
+ {
+  "s": "editor-export",
+  "line": "colours|eye-on at 1384,417: code rgb(255, 255, 255) x1, Figma #b2b2b2 x1",
+  "g": "L-LabeledControlSection"
+ },
+ {
+  "s": "editor-export",
+  "line": "colours|circles-grid at 1384,502: code rgb(255, 255, 255) x1, Figma #b2b2b2 x1",
+  "g": "L-LabeledControlSection"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|ButtonSplit code 59,12,85.7,24 Figma 65,12,79,24",
+  "g": "D1"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|Button code 59,12,60.7,24 Figma 65,12,54,24",
+  "g": "D1"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|Icon code 126.7,18,12,12 Figma 123.5,16,16,16",
+  "g": "L-ButtonSplit"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|Icon code 77,158,16,16 Figma 83,158,16,16",
+  "g": "L-TreeRow"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|IconToggle code 239,156,20,20 Figma 235,156,20,20",
+  "g": "L-LayerRow"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|IconToggle code 259,156,20,20 Figma 255,156,20,20",
+  "g": "L-LayerRow"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|IconToggle code 239,188,20,20 Figma 235,188,20,20",
+  "g": "L-LayerRow"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|IconToggle code 259,188,20,20 Figma 255,188,20,20",
+  "g": "L-LayerRow"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|Input code 304,299,528,24 Figma 304,295,528,24",
+  "g": "L-PanelShellHeader"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|TabsRow code 304,400,560,24 Figma 304,395,560,24",
+  "g": "F"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|LabeledControl code 304,440,560,44 Figma 304,435,560,42",
+  "g": "L-LabeledControl"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|Dropdown code 304,460,560,24 Figma 304,453,560,24",
+  "g": "F"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|LabeledControl code 304,500,560,24 Figma 304,493,560,24",
+  "g": "F"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|Button code 296,738,53.6,24 Figma 296,738,56,24",
+  "g": "L-Button"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|Button code 1380,413,24,24 Figma 1384,413,24,24",
+  "g": "L-LabeledControlSection"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|Icon code 1384,417,16,16 Figma 1388,417,16,16",
+  "g": "L-LabeledControlSection"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|Button code 1380,498,24,24 Figma 1384,498,24,24",
+  "g": "L-LabeledControlSection"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|Icon code 1384,502,16,16 Figma 1388,502,16,16",
+  "g": "L-LabeledControlSection"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|Button code 1384,538,16,16 Figma 1392,538,16,16",
+  "g": "L-LayerRow"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|Icon code 1384,538,16,16 Figma 1392,538,16,16",
+  "g": "L-LayerRow"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|Button code 1412,538,16,16 Figma 1416,538,16,16",
+  "g": "L-LayerRow"
+ },
+ {
+  "s": "editor-export",
+  "line": "boxes|Icon code 1412,538,16,16 Figma 1416,538,16,16",
+  "g": "L-LayerRow"
+ },
+ {
+  "s": "editor-export",
+  "line": "missing|Icon 843,245,12,12",
+  "g": "L-Dropdown"
+ },
+ {
+  "s": "editor-export",
+  "line": "missing|Icon 843,466,12,12",
+  "g": "L-Dropdown"
+ },
+ {
+  "s": "editor-export",
+  "line": "missing|ToggleSwitch 472,500,36,24",
+  "g": "L-ToggleSwitch"
+ },
+ {
+  "s": "editor-export",
+  "line": "missing|Button 1208,93,73.3,24",
+  "g": "L-MenuTrigger"
+ },
+ {
+  "s": "editor-export",
+  "line": "missing|FieldPair 1216,534,216,24",
+  "g": "L-ColorInputRow"
+ },
+ {
+  "s": "home",
+  "line": "props|Menu.head=<node>: Figma false",
+  "g": "L-Menu"
+ },
+ {
+  "s": "home",
+  "line": "props|MenuTrigger.leading=<node>: Figma true",
+  "g": "C1"
+ },
+ {
+  "s": "home",
+  "line": "colours|chevron-down at 85.1,18: code color(srgb 1 1 1 / 0.8) x1, Figma #ffffff x1",
+  "g": "L-MenuTrigger"
+ },
+ {
+  "s": "home",
+  "line": "colours|bell at 208,16: code rgb(178, 178, 178) x1, Figma #f6f6f6 x1",
+  "g": "L-Button"
+ },
+ {
+  "s": "home",
+  "line": "colours|clock at 15,95: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home",
+  "line": "colours|pen-nib at 15,127: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home",
+  "line": "colours|keyframe at 15,159: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home",
+  "line": "colours|rack-h at 15,191: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home",
+  "line": "colours|file-text at 15,223: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home",
+  "line": "colours|type at 15,255: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home",
+  "line": "colours|drafting-compass at 15,287: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home",
+  "line": "colours|presentation at 15,319: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home",
+  "line": "colours|file at 15,351: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home",
+  "line": "colours|grid-2x2 at 15,383: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "home",
+  "line": "colours|trash at 15,415: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home",
+  "line": "colours|settings-01 at 15,447: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home",
+  "line": "colours|chevron-down at 2,484: code oklab(0.999994 0.0000455678 0.0000200868 / 0.4) x1, Figma #f6f6f6 x0.4",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home",
+  "line": "colours|chevron-left at 266,18.5: code rgb(178, 178, 178) x0.4, Figma #b2b2b2 x0.5",
+  "g": "L-Button"
+ },
+ {
+  "s": "home",
+  "line": "colours|chevron-right at 290,18.5: code rgb(178, 178, 178) x0.4, Figma #b2b2b2 x0.5",
+  "g": "L-Button"
+ },
+ {
+  "s": "home",
+  "line": "colours|grid at 1362,73: code rgb(178, 178, 178) x1, Figma #f6f6f6 x1",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "home",
+  "line": "colours|list-bullet at 1386,73: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "home",
+  "line": "boxes|Icon code 85.1,18,12,12 Figma 79,18,12,12",
+  "g": "L-MenuTrigger"
+ },
+ {
+  "s": "home",
+  "line": "boxes|Icon code 16,52,24,24 Figma 16,56,16,16",
+  "g": "D2"
+ },
+ {
+  "s": "home",
+  "line": "boxes|AccountMenu code 12,864,216,24 Figma 12,866,216,20",
+  "g": "L-AccountMenu"
+ },
+ {
+  "s": "home",
+  "line": "boxes|Icon code 266,18.5,12,12 Figma 264,16.5,16,16",
+  "g": "L-Button"
+ },
+ {
+  "s": "home",
+  "line": "boxes|Icon code 290,18.5,12,12 Figma 288,16.5,16,16",
+  "g": "L-Button"
+ },
+ {
+  "s": "home",
+  "line": "boxes|Breadcrumb code 316,13.5,496.2,22 Figma 316,13.5,506,22",
+  "g": "L-Breadcrumb"
+ },
+ {
+  "s": "home",
+  "line": "boxes|Icon code 1380,18.5,12,12 Figma 1382,20.5,8,8",
+  "g": "L-Button"
+ },
+ {
+  "s": "home",
+  "line": "boxes|Dropdown code 1252.4,69,97.6,24 Figma 1205,69,145,24",
+  "g": "L-Dropdown"
+ },
+ {
+  "s": "home",
+  "line": "missing|Button 8,8,184,32",
+  "g": "L-MenuTrigger"
+ },
+ {
+  "s": "home",
+  "line": "missing|Dropdown 1172.6,69,71.9,24",
+  "g": "L-Dropdown"
+ },
+ {
+  "s": "home",
+  "line": "missing|Icon 1228.4,75,12,12",
+  "g": "F"
+ },
+ {
+  "s": "home",
+  "line": "missing|Icon 1334,75,12,12",
+  "g": "F"
+ },
+ {
+  "s": "home",
+  "line": "missing|Icon 936.6,126.5,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|IconFrame 281,168,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|Icon 283,170,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|IconFrame 281,216,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|Icon 283,218,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|IconFrame 281,264,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|Icon 283,266,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|IconFrame 281,312,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|Icon 283,314,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|IconFrame 281,360,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|Icon 283,362,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|IconFrame 281,408,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|Icon 283,410,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|IconFrame 281,456,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|Icon 283,458,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|IconFrame 281,504,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|Icon 283,506,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|IconFrame 281,552,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|Icon 283,554,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|IconFrame 281,600,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|Icon 283,602,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|IconFrame 281,648,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|Icon 283,650,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|IconFrame 281,696,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|Icon 283,698,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|IconFrame 281,744,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|Icon 283,746,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|IconFrame 281,792,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home",
+  "line": "missing|Icon 283,794,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "props|Menu.head=<node>: Figma true",
+  "g": "C1"
+ },
+ {
+  "s": "home-menu",
+  "line": "props|MenuTrigger.leading=<node>: Figma true",
+  "g": "C1"
+ },
+ {
+  "s": "home-menu",
+  "line": "icons|image at 28,156: Figma library",
+  "g": "D4"
+ },
+ {
+  "s": "home-menu",
+  "line": "icons|library at 28,180: Figma globe",
+  "g": "D4"
+ },
+ {
+  "s": "home-menu",
+  "line": "icons|globe at 28,204: Figma swap",
+  "g": "D4"
+ },
+ {
+  "s": "home-menu",
+  "line": "icons|swap at 28,228: Figma refresh",
+  "g": "D4"
+ },
+ {
+  "s": "home-menu",
+  "line": "icons|refresh at 28,252: Figma rows",
+  "g": "D4"
+ },
+ {
+  "s": "home-menu",
+  "line": "icons|book-open at 28,315: Figma home",
+  "g": "D4"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|image at 28,156: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|library at 28,180: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|globe at 28,204: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|swap at 28,228: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|refresh at 28,252: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|book-open at 28,315: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|bell at 208,16: code rgb(178, 178, 178) x1, Figma #f6f6f6 x1",
+  "g": "L-Button"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|clock at 15,95: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|pen-nib at 15,127: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|keyframe at 15,159: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|rack-h at 15,191: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|file-text at 15,223: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|type at 15,255: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|drafting-compass at 15,287: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|presentation at 15,319: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|file at 15,351: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|grid-2x2 at 15,383: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|trash at 15,415: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|settings-01 at 15,447: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|chevron-down at 2,484: code oklab(0.999994 0.0000455678 0.0000200868 / 0.4) x1, Figma #f6f6f6 x1",
+  "g": "D3"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|chevron-left at 266,18.5: code rgb(178, 178, 178) x0.4, Figma #b2b2b2 x0.5",
+  "g": "L-Button"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|chevron-right at 290,18.5: code rgb(178, 178, 178) x0.4, Figma #b2b2b2 x0.5",
+  "g": "L-Button"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|grid at 1362,73: code rgb(178, 178, 178) x1, Figma #f6f6f6 x1",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "home-menu",
+  "line": "colours|list-bullet at 1386,73: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|Menu code 8,8,224,398 Figma 8,8,184,370",
+  "g": "L-Menu"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|Icon code 85.1,18,12,12 Figma 79,18,12,12",
+  "g": "L-MenuTrigger"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|PopoverPanel code 8,44,224,362 Figma 8,44,224,334",
+  "g": "F"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|MenuHead code 16,60,208,84 Figma 12,48,216,80",
+  "g": "L-MenuHead"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|Avatar code 100,68,40,40 Figma 100,56,40,40",
+  "g": "F"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|MenuList code 8,152,224,246 Figma 12,128,216,246",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|MenuDropdownItem code 16,152,208,24 Figma 12,152,216,24",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|Icon code 28,156,16,16 Figma 24,156,16,16",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|MenuDropdownItem code 16,176,208,24 Figma 12,176,216,24",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|Icon code 28,180,16,16 Figma 24,180,16,16",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|MenuDropdownItem code 16,200,208,24 Figma 12,200,216,24",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|Icon code 28,204,16,16 Figma 24,204,16,16",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|MenuDropdownItem code 16,224,208,24 Figma 12,224,216,24",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|Icon code 28,228,16,16 Figma 24,228,16,16",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|MenuDropdownItem code 16,248,208,24 Figma 12,248,216,24",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|Icon code 28,252,16,16 Figma 24,252,16,16",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|MenuDropdownItem code 16,272,208,24 Figma 12,272,216,15",
+  "g": "D4"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|MenuDropdownItem code 16,311,208,24 Figma 12,311,216,24",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|Icon code 28,315,16,16 Figma 24,315,16,16",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|MenuDropdownItem code 16,335,208,24 Figma 12,335,216,15",
+  "g": "D4"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|Icon code 16,52,24,24 Figma 16,56,16,16",
+  "g": "D2"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|AccountMenu code 12,864,216,24 Figma 12,866,216,20",
+  "g": "L-AccountMenu"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|Icon code 266,18.5,12,12 Figma 264,16.5,16,16",
+  "g": "L-Button"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|Icon code 290,18.5,12,12 Figma 288,16.5,16,16",
+  "g": "L-Button"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|Breadcrumb code 316,13.5,496.2,22 Figma 316,13.5,506,22",
+  "g": "L-Breadcrumb"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|Icon code 1380,18.5,12,12 Figma 1382,20.5,8,8",
+  "g": "L-Button"
+ },
+ {
+  "s": "home-menu",
+  "line": "boxes|Dropdown code 1252.4,69,97.6,24 Figma 1205,69,145,24",
+  "g": "L-Dropdown"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Button 8,8,184,32",
+  "g": "L-MenuTrigger"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Icon 28,276,16,16",
+  "g": "D4"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Divider 8,303,224,1",
+  "g": "D4"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Icon 28,339,16,16",
+  "g": "D4"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Divider 8,366,224,1",
+  "g": "D4"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|MenuDropdownItem 16,374,208,24",
+  "g": "D4"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Dropdown 1172.6,69,71.9,24",
+  "g": "L-Dropdown"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Icon 1228.4,75,12,12",
+  "g": "F"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Icon 1334,75,12,12",
+  "g": "F"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Icon 936.6,126.5,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|IconFrame 281,168,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Icon 283,170,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|IconFrame 281,216,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Icon 283,218,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|IconFrame 281,264,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Icon 283,266,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|IconFrame 281,312,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Icon 283,314,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|IconFrame 281,360,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Icon 283,362,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|IconFrame 281,408,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Icon 283,410,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|IconFrame 281,456,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Icon 283,458,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|IconFrame 281,504,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Icon 283,506,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|IconFrame 281,552,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Icon 283,554,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|IconFrame 281,600,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Icon 283,602,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|IconFrame 281,648,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Icon 283,650,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|IconFrame 281,696,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Icon 283,698,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|IconFrame 281,744,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Icon 283,746,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|IconFrame 281,792,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-menu",
+  "line": "missing|Icon 283,794,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "wrongSet|IconFrame at 25,259: Figma IconLoader",
+  "g": "L-OptionRow"
+ },
+ {
+  "s": "home-search",
+  "line": "wrongSet|IconFrame at 25,307: Figma IconLoader",
+  "g": "L-OptionRow"
+ },
+ {
+  "s": "home-search",
+  "line": "wrongSet|IconFrame at 25,355: Figma IconLoader",
+  "g": "L-OptionRow"
+ },
+ {
+  "s": "home-search",
+  "line": "wrongSet|IconFrame at 25,403: Figma IconLoader",
+  "g": "L-OptionRow"
+ },
+ {
+  "s": "home-search",
+  "line": "wrongSet|IconFrame at 25,451: Figma IconLoader",
+  "g": "L-OptionRow"
+ },
+ {
+  "s": "home-search",
+  "line": "props|Menu.head=<node>: Figma false",
+  "g": "L-Menu"
+ },
+ {
+  "s": "home-search",
+  "line": "props|MenuTrigger.leading=<node>: Figma true",
+  "g": "C1"
+ },
+ {
+  "s": "home-search",
+  "line": "props|OptionRow.hint=Filter by resource type: Figma true",
+  "g": "L-OptionRow"
+ },
+ {
+  "s": "home-search",
+  "line": "props|OptionRow.hint=Filter by file creator: Figma true",
+  "g": "L-OptionRow"
+ },
+ {
+  "s": "home-search",
+  "line": "props|OptionRow.hint=Filter by folder: Figma true",
+  "g": "L-OptionRow"
+ },
+ {
+  "s": "home-search",
+  "line": "props|OptionRow.description=<node>: Figma true",
+  "g": "C1"
+ },
+ {
+  "s": "home-search",
+  "line": "props|IconFrame.size=3xs: Figma 18",
+  "g": "L-OptionRow"
+ },
+ {
+  "s": "home-search",
+  "line": "props|OptionRow.description=<node>: Figma true",
+  "g": "C1"
+ },
+ {
+  "s": "home-search",
+  "line": "props|IconFrame.size=3xs: Figma 18",
+  "g": "L-OptionRow"
+ },
+ {
+  "s": "home-search",
+  "line": "props|OptionRow.description=<node>: Figma true",
+  "g": "C1"
+ },
+ {
+  "s": "home-search",
+  "line": "props|IconFrame.size=3xs: Figma 18",
+  "g": "L-OptionRow"
+ },
+ {
+  "s": "home-search",
+  "line": "props|OptionRow.description=<node>: Figma true",
+  "g": "C1"
+ },
+ {
+  "s": "home-search",
+  "line": "props|IconFrame.size=3xs: Figma 18",
+  "g": "L-OptionRow"
+ },
+ {
+  "s": "home-search",
+  "line": "props|OptionRow.description=<node>: Figma true",
+  "g": "C1"
+ },
+ {
+  "s": "home-search",
+  "line": "props|IconFrame.size=3xs: Figma 18",
+  "g": "L-OptionRow"
+ },
+ {
+  "s": "home-search",
+  "line": "colours|chevron-down at 85.1,18: code color(srgb 1 1 1 / 0.8) x1, Figma #ffffff x1",
+  "g": "L-MenuTrigger"
+ },
+ {
+  "s": "home-search",
+  "line": "colours|bell at 208,16: code rgb(178, 178, 178) x1, Figma #f6f6f6 x1",
+  "g": "L-Button"
+ },
+ {
+  "s": "home-search",
+  "line": "colours|search at 16,52: code rgb(178, 178, 178) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-search",
+  "line": "colours|clock at 15,95: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-search",
+  "line": "colours|pen-nib at 15,127: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-search",
+  "line": "colours|keyframe at 15,159: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-search",
+  "line": "colours|rack-h at 15,191: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-search",
+  "line": "colours|file-text at 15,223: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-search",
+  "line": "colours|type at 15,255: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-search",
+  "line": "colours|drafting-compass at 15,287: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-search",
+  "line": "colours|presentation at 15,319: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-search",
+  "line": "colours|file at 15,351: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-search",
+  "line": "colours|grid-2x2 at 15,383: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "home-search",
+  "line": "colours|trash at 15,415: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-search",
+  "line": "colours|settings-01 at 15,447: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "home-search",
+  "line": "colours|chevron-down at 2,484: code oklab(0.999994 0.0000455678 0.0000200868 / 0.4) x1, Figma #f6f6f6 x1",
+  "g": "D3"
+ },
+ {
+  "s": "home-search",
+  "line": "colours|chevron-left at 266,18.5: code rgb(178, 178, 178) x0.4, Figma #b2b2b2 x0.5",
+  "g": "L-Button"
+ },
+ {
+  "s": "home-search",
+  "line": "colours|chevron-right at 290,18.5: code rgb(178, 178, 178) x0.4, Figma #b2b2b2 x0.5",
+  "g": "L-Button"
+ },
+ {
+  "s": "home-search",
+  "line": "colours|grid at 1362,73: code rgb(178, 178, 178) x1, Figma #f6f6f6 x1",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "home-search",
+  "line": "colours|list-bullet at 1386,73: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|Icon code 85.1,18,12,12 Figma 79,18,12,12",
+  "g": "L-MenuTrigger"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|Icon code 16,52,24,24 Figma 20,54,24,24",
+  "g": "D2"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|Input code 12,48,364,32 Figma 12,48,364,36",
+  "g": "L-Input"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|Icon code 20,52,24,24 Figma 16,56,16,16",
+  "g": "L-Input"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|OptionRow code 12,88,364,40 Figma 12,92,364,40",
+  "g": "F"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|OptionRow code 12,128,364,40 Figma 12,132,364,40",
+  "g": "F"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|OptionRow code 12,168,364,40 Figma 12,172,364,40",
+  "g": "F"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|OptionRow code 12,243,364,48 Figma 12,247,364,48",
+  "g": "F"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|IconFrame code 25,259,16,16 Figma 25,263,16,16",
+  "g": "F"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|OptionRow code 12,291,364,48 Figma 12,295,364,48",
+  "g": "F"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|IconFrame code 25,307,16,16 Figma 25,311,16,16",
+  "g": "F"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|OptionRow code 12,339,364,48 Figma 12,343,364,48",
+  "g": "F"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|IconFrame code 25,355,16,16 Figma 25,359,16,16",
+  "g": "F"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|OptionRow code 12,387,364,48 Figma 12,391,364,48",
+  "g": "F"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|IconFrame code 25,403,16,16 Figma 25,407,16,16",
+  "g": "F"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|OptionRow code 12,435,364,48 Figma 12,439,364,48",
+  "g": "F"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|IconFrame code 25,451,16,16 Figma 25,455,16,16",
+  "g": "F"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|AccountMenu code 12,864,216,24 Figma 12,866,216,20",
+  "g": "L-AccountMenu"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|Icon code 266,18.5,12,12 Figma 264,16.5,16,16",
+  "g": "L-Button"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|Icon code 290,18.5,12,12 Figma 288,16.5,16,16",
+  "g": "L-Button"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|Breadcrumb code 316,13.5,496.2,22 Figma 316,13.5,506,22",
+  "g": "L-Breadcrumb"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|Icon code 1380,18.5,12,12 Figma 1382,20.5,8,8",
+  "g": "L-Button"
+ },
+ {
+  "s": "home-search",
+  "line": "boxes|Dropdown code 1252.4,69,97.6,24 Figma 1205,69,145,24",
+  "g": "L-Dropdown"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Button 8,8,184,32",
+  "g": "L-MenuTrigger"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Tag 21,96,47.5,24",
+  "g": "L-OptionRow"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Tag 21,136,34.9,24",
+  "g": "L-OptionRow"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Tag 21,176,31,24",
+  "g": "L-OptionRow"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 27,261,12,12",
+  "g": "L-OptionRow"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 27,309,12,12",
+  "g": "L-OptionRow"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 27,357,12,12",
+  "g": "L-OptionRow"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 27,405,12,12",
+  "g": "L-OptionRow"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 27,453,12,12",
+  "g": "L-OptionRow"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Dropdown 1172.6,69,71.9,24",
+  "g": "L-Dropdown"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 1228.4,75,12,12",
+  "g": "F"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 1334,75,12,12",
+  "g": "F"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 936.6,126.5,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|IconFrame 281,168,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 283,170,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|IconFrame 281,216,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 283,218,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|IconFrame 281,264,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 283,266,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|IconFrame 281,312,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 283,314,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|IconFrame 281,360,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 283,362,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|IconFrame 281,408,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 283,410,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|IconFrame 281,456,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 283,458,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|IconFrame 281,504,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 283,506,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|IconFrame 281,552,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 283,554,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|IconFrame 281,600,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 283,602,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|IconFrame 281,648,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 283,650,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|IconFrame 281,696,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 283,698,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|IconFrame 281,744,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 283,746,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|IconFrame 281,792,16,16",
+  "g": "L-Table"
+ },
+ {
+  "s": "home-search",
+  "line": "missing|Icon 283,794,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "all-folders",
+  "line": "props|Menu.head=<node>: Figma true",
+  "g": "C1"
+ },
+ {
+  "s": "all-folders",
+  "line": "props|MenuTrigger.leading=<node>: Figma true",
+  "g": "C1"
+ },
+ {
+  "s": "all-folders",
+  "line": "props|SectionText.headline=<node>: Figma Home",
+  "g": "L-SectionText"
+ },
+ {
+  "s": "all-folders",
+  "line": "icons|image at 28,156: Figma library",
+  "g": "D4"
+ },
+ {
+  "s": "all-folders",
+  "line": "icons|library at 28,180: Figma globe",
+  "g": "D4"
+ },
+ {
+  "s": "all-folders",
+  "line": "icons|globe at 28,204: Figma swap",
+  "g": "D4"
+ },
+ {
+  "s": "all-folders",
+  "line": "icons|swap at 28,228: Figma refresh",
+  "g": "D4"
+ },
+ {
+  "s": "all-folders",
+  "line": "icons|refresh at 28,252: Figma rows",
+  "g": "D4"
+ },
+ {
+  "s": "all-folders",
+  "line": "icons|book-open at 28,315: Figma home",
+  "g": "D4"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|image at 28,156: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|library at 28,180: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|globe at 28,204: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|swap at 28,228: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|refresh at 28,252: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|book-open at 28,315: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|bell at 208,16: code rgb(178, 178, 178) x1, Figma #f6f6f6 x1",
+  "g": "L-Button"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|clock at 15,95: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|pen-nib at 15,127: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|keyframe at 15,159: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|rack-h at 15,191: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|file-text at 15,223: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|type at 15,255: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|drafting-compass at 15,287: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|presentation at 15,319: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|file at 15,351: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|grid-2x2 at 15,383: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|trash at 15,415: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|settings-01 at 15,447: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|chevron-down at 2,484: code oklab(0.999994 0.0000455678 0.0000200868 / 0.4) x1, Figma #f6f6f6 x1",
+  "g": "D3"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|chevron-right at 290,18.5: code rgb(178, 178, 178) x0.4, Figma #b2b2b2 x0.5",
+  "g": "L-Button"
+ },
+ {
+  "s": "all-folders",
+  "line": "colours|plus at 1273.3,16.5: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-Button"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|Menu code 8,8,224,398 Figma 8,8,184,370",
+  "g": "L-Menu"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|Icon code 85.1,18,12,12 Figma 79,18,12,12",
+  "g": "L-MenuTrigger"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|PopoverPanel code 8,44,224,362 Figma 8,44,224,334",
+  "g": "F"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|MenuHead code 16,60,208,84 Figma 12,48,216,80",
+  "g": "L-MenuHead"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|Avatar code 100,68,40,40 Figma 100,56,40,40",
+  "g": "F"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|MenuList code 8,152,224,246 Figma 12,128,216,246",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|MenuDropdownItem code 16,152,208,24 Figma 12,152,216,24",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|Icon code 28,156,16,16 Figma 24,156,16,16",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|MenuDropdownItem code 16,176,208,24 Figma 12,176,216,24",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|Icon code 28,180,16,16 Figma 24,180,16,16",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|MenuDropdownItem code 16,200,208,24 Figma 12,200,216,24",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|Icon code 28,204,16,16 Figma 24,204,16,16",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|MenuDropdownItem code 16,224,208,24 Figma 12,224,216,24",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|Icon code 28,228,16,16 Figma 24,228,16,16",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|MenuDropdownItem code 16,248,208,24 Figma 12,248,216,24",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|Icon code 28,252,16,16 Figma 24,252,16,16",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|MenuDropdownItem code 16,272,208,24 Figma 12,272,216,15",
+  "g": "D4"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|MenuDropdownItem code 16,311,208,24 Figma 12,311,216,24",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|Icon code 28,315,16,16 Figma 24,315,16,16",
+  "g": "L-MenuList"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|MenuDropdownItem code 16,335,208,24 Figma 12,335,216,15",
+  "g": "D4"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|Icon code 16,52,24,24 Figma 16,56,16,16",
+  "g": "D2"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|AccountMenu code 12,864,216,24 Figma 12,866,216,20",
+  "g": "L-AccountMenu"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|Icon code 266,18.5,12,12 Figma 264,16.5,16,16",
+  "g": "L-Button"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|Icon code 290,18.5,12,12 Figma 288,16.5,16,16",
+  "g": "L-Button"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|Button code 1260.3,8.5,83.2,32 Figma 1258,8.5,85,32",
+  "g": "L-Button"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|Icon code 1273.3,16.5,16,16 Figma 1271,15.5,18,18",
+  "g": "L-Button"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|SectionText (fxr copy) code 240,61,1200,64 Figma 240,49,1200,94",
+  "g": "L-SectionText"
+ },
+ {
+  "s": "all-folders",
+  "line": "boxes|Table (fxr copy) code 240,125,1200,775 Figma 240,143,1200,757",
+  "g": "F"
+ },
+ {
+  "s": "all-folders",
+  "line": "missing|Button 8,8,184,32",
+  "g": "L-MenuTrigger"
+ },
+ {
+  "s": "all-folders",
+  "line": "missing|Icon 28,276,16,16",
+  "g": "D4"
+ },
+ {
+  "s": "all-folders",
+  "line": "missing|Divider 8,303,224,1",
+  "g": "D4"
+ },
+ {
+  "s": "all-folders",
+  "line": "missing|Icon 28,339,16,16",
+  "g": "D4"
+ },
+ {
+  "s": "all-folders",
+  "line": "missing|Divider 8,366,224,1",
+  "g": "D4"
+ },
+ {
+  "s": "all-folders",
+  "line": "missing|MenuDropdownItem 16,374,208,24",
+  "g": "D4"
+ },
+ {
+  "s": "all-folders",
+  "line": "missing|Dropdown 1254.4,81,97.6,24",
+  "g": "F"
+ },
+ {
+  "s": "all-folders",
+  "line": "missing|Icon 1336,87,12,12",
+  "g": "F"
+ },
+ {
+  "s": "all-folders",
+  "line": "missing|ButtonGroup 1360,81,48,24",
+  "g": "F"
+ },
+ {
+  "s": "all-folders",
+  "line": "missing|Button 1360,81,24,24",
+  "g": "F"
+ },
+ {
+  "s": "all-folders",
+  "line": "missing|Icon 1364,85,16,16",
+  "g": "F"
+ },
+ {
+  "s": "all-folders",
+  "line": "missing|Button 1384,81,24,24",
+  "g": "F"
+ },
+ {
+  "s": "all-folders",
+  "line": "missing|Icon 1388,85,16,16",
+  "g": "F"
+ },
+ {
+  "s": "all-folders",
+  "line": "missing|Icon 936.6,158.5,12,12",
+  "g": "L-Table"
+ },
+ {
+  "s": "trash",
+  "line": "props|Menu.head=<node>: Figma false",
+  "g": "L-Menu"
+ },
+ {
+  "s": "trash",
+  "line": "props|MenuTrigger.leading=<node>: Figma true",
+  "g": "C1"
+ },
+ {
+  "s": "trash",
+  "line": "colours|chevron-down at 85.1,18: code color(srgb 1 1 1 / 0.8) x1, Figma #ffffff x1",
+  "g": "L-MenuTrigger"
+ },
+ {
+  "s": "trash",
+  "line": "colours|bell at 208,16: code rgb(178, 178, 178) x1, Figma #f6f6f6 x1",
+  "g": "L-Button"
+ },
+ {
+  "s": "trash",
+  "line": "colours|clock at 15,95: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "trash",
+  "line": "colours|pen-nib at 15,127: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "trash",
+  "line": "colours|keyframe at 15,159: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "trash",
+  "line": "colours|rack-h at 15,191: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "trash",
+  "line": "colours|file-text at 15,223: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "trash",
+  "line": "colours|type at 15,255: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "trash",
+  "line": "colours|drafting-compass at 15,287: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "trash",
+  "line": "colours|presentation at 15,319: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "trash",
+  "line": "colours|file at 15,351: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "trash",
+  "line": "colours|grid-2x2 at 15,383: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "trash",
+  "line": "colours|trash at 15,415: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "trash",
+  "line": "colours|settings-01 at 15,447: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "trash",
+  "line": "colours|chevron-down at 2,484: code oklab(0.999994 0.0000455678 0.0000200868 / 0.4) x1, Figma #f6f6f6 x1",
+  "g": "D3"
+ },
+ {
+  "s": "trash",
+  "line": "colours|chevron-right at 290,18.5: code rgb(178, 178, 178) x0.4, Figma #b2b2b2 x0.5",
+  "g": "L-Button"
+ },
+ {
+  "s": "trash",
+  "line": "colours|grid at 1362,73: code rgb(178, 178, 178) x1, Figma #f6f6f6 x1",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "trash",
+  "line": "colours|list-bullet at 1386,73: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "trash",
+  "line": "boxes|Icon code 85.1,18,12,12 Figma 79,18,12,12",
+  "g": "L-MenuTrigger"
+ },
+ {
+  "s": "trash",
+  "line": "boxes|Icon code 16,52,24,24 Figma 16,56,16,16",
+  "g": "D2"
+ },
+ {
+  "s": "trash",
+  "line": "boxes|AccountMenu code 12,864,216,24 Figma 12,866,216,20",
+  "g": "L-AccountMenu"
+ },
+ {
+  "s": "trash",
+  "line": "boxes|Icon code 266,18.5,12,12 Figma 264,16.5,16,16",
+  "g": "L-Button"
+ },
+ {
+  "s": "trash",
+  "line": "boxes|Icon code 290,18.5,12,12 Figma 288,16.5,16,16",
+  "g": "L-Button"
+ },
+ {
+  "s": "trash",
+  "line": "boxes|Breadcrumb code 316,13.5,1076,22 Figma 316,13.5,1092,22",
+  "g": "L-Breadcrumb"
+ },
+ {
+  "s": "trash",
+  "line": "boxes|TabsRow code 272,65,117.6,32 Figma 272,65,360,32",
+  "g": "L-TabsRow"
+ },
+ {
+  "s": "trash",
+  "line": "boxes|Dropdown code 1256.5,69,93.5,24 Figma 1205,69,145,24",
+  "g": "L-Dropdown"
+ },
+ {
+  "s": "trash",
+  "line": "missing|Button 8,8,184,32",
+  "g": "L-MenuTrigger"
+ },
+ {
+  "s": "trash",
+  "line": "missing|Dropdown 1176.6,69,71.9,24",
+  "g": "L-Dropdown"
+ },
+ {
+  "s": "trash",
+  "line": "missing|Icon 1232.5,75,12,12",
+  "g": "F"
+ },
+ {
+  "s": "trash",
+  "line": "missing|Icon 1334,75,12,12",
+  "g": "F"
+ },
+ {
+  "s": "deck",
+  "line": "props|Button.iconLeft=chevron-down: Figma false",
+  "g": "L-ButtonSplit"
+ },
+ {
+  "s": "deck",
+  "line": "props|Button.iconRight=chevron-down: Figma false",
+  "g": "L-Button"
+ },
+ {
+  "s": "deck",
+  "line": "props|Textarea.value=: Figma Add presenter notes...",
+  "g": "L-Textarea"
+ },
+ {
+  "s": "deck",
+  "line": "props|LabeledControlSection.end=<node>: Figma false",
+  "g": "D5"
+ },
+ {
+  "s": "deck",
+  "line": "icons|tool-text at 15,147: Figma plus-square",
+  "g": "L-RailSwitcher"
+ },
+ {
+  "s": "deck",
+  "line": "colours|chevron-down at 135.4,18: code rgb(255, 255, 255) x1, Figma #b2b2b2 x1",
+  "g": "L-ButtonSplit"
+ },
+ {
+  "s": "deck",
+  "line": "boxes|ButtonSplit code 59,12,94.4,24 Figma 65,12,87,24",
+  "g": "D1"
+ },
+ {
+  "s": "deck",
+  "line": "boxes|Button code 59,12,69.4,24 Figma 65,12,62,24",
+  "g": "D1"
+ },
+ {
+  "s": "deck",
+  "line": "boxes|Icon code 135.4,18,12,12 Figma 131.5,16,16,16",
+  "g": "L-ButtonSplit"
+ },
+ {
+  "s": "deck",
+  "line": "boxes|Icon code 180.3,86,12,12 Figma 182,89,8,8",
+  "g": "L-Button"
+ },
+ {
+  "s": "deck",
+  "line": "boxes|MediaTile code 85,128,188,105.8 Figma 85,130,188,92",
+  "g": "L-MediaTile"
+ },
+ {
+  "s": "deck",
+  "line": "boxes|ToolRailSlot code 626,848,32,32 Figma 623.5,848,32,32",
+  "g": "F"
+ },
+ {
+  "s": "deck",
+  "line": "boxes|Icon code 631,853,22,22 Figma 628.5,853,22,22",
+  "g": "F"
+ },
+ {
+  "s": "deck",
+  "line": "boxes|ToolRailSlot code 666,848,32,32 Figma 663.5,848,32,32",
+  "g": "F"
+ },
+ {
+  "s": "deck",
+  "line": "boxes|Icon code 671,853,22,22 Figma 668.5,853,22,22",
+  "g": "F"
+ },
+ {
+  "s": "deck",
+  "line": "boxes|ToolRailSlot code 706,848,32,32 Figma 703.5,848,32,32",
+  "g": "F"
+ },
+ {
+  "s": "deck",
+  "line": "boxes|Icon code 711,853,22,22 Figma 708.5,853,22,22",
+  "g": "F"
+ },
+ {
+  "s": "deck",
+  "line": "boxes|ToolRailSlot code 746,848,32,32 Figma 743.5,848,32,32",
+  "g": "F"
+ },
+ {
+  "s": "deck",
+  "line": "boxes|Icon code 751,853,22,22 Figma 748.5,853,22,22",
+  "g": "F"
+ },
+ {
+  "s": "deck",
+  "line": "boxes|ToolRailSlot code 795,848,32,32 Figma 792.5,848,32,32",
+  "g": "F"
+ },
+ {
+  "s": "deck",
+  "line": "boxes|Icon code 800,853,22,22 Figma 797.5,853,22,22",
+  "g": "F"
+ },
+ {
+  "s": "deck",
+  "line": "boxes|TabsRow code 1204,48,125.9,32 Figma 1204,44,136,32",
+  "g": "L-TabsRow"
+ },
+ {
+  "s": "deck",
+  "line": "boxes|Dropdown code 1382.6,52,49.4,24 Figma 1375.3,48,58,24",
+  "g": "L-Dropdown"
+ },
+ {
+  "s": "deck",
+  "line": "boxes|Icon code 1416,58,12,12 Figma 1416.3,54,12,12",
+  "g": "F"
+ },
+ {
+  "s": "deck",
+  "line": "boxes|LabeledControlSection (fxr copy) code 1200,137,240,109 Figma 1200,146,240,119",
+  "g": "L-Rail"
+ },
+ {
+  "s": "deck",
+  "line": "boxes|LabeledControlSection (fxr copy) code 1200,246,240,117 Figma 1200,265,240,85",
+  "g": "F"
+ },
+ {
+  "s": "deck",
+  "line": "missing|Icon 15,187,18,18",
+  "g": "L-RailSwitcher"
+ },
+ {
+  "s": "deck",
+  "line": "missing|Icon 15,227,18,18",
+  "g": "L-RailSwitcher"
+ },
+ {
+  "s": "deck",
+  "line": "missing|Button 1408,146,24,24",
+  "g": "D5"
+ },
+ {
+  "s": "deck",
+  "line": "missing|Icon 1412,150,16,16",
+  "g": "D5"
+ },
+ {
+  "s": "deck",
+  "line": "missing|ButtonGroup 1216,291,208,24",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "deck",
+  "line": "missing|Icon 1242.3,295,16,16",
+  "g": "F"
+ },
+ {
+  "s": "deck",
+  "line": "missing|Icon 1312,295,16,16",
+  "g": "F"
+ },
+ {
+  "s": "deck",
+  "line": "missing|Icon 1381.7,295,16,16",
+  "g": "F"
+ },
+ {
+  "s": "deck",
+  "line": "missing|Dropdown 1216,323,208,24",
+  "g": "F"
+ },
+ {
+  "s": "deck",
+  "line": "missing|Icon 1403,329,12,12",
+  "g": "F"
+ },
+ {
+  "s": "deck",
+  "line": "missing|LabeledControlSection (fxr copy) 1200,363,240,85",
+  "g": "F"
+ },
+ {
+  "s": "deck",
+  "line": "missing|ColorInputRow 1216,408,216,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "wrongSet|SectionSplit at 1200,88: Figma LabeledControlSection",
+  "g": "D6"
+ },
+ {
+  "s": "type",
+  "line": "wrongSet|Dropdown at 1282,294: Figma Input",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "props|Button.iconLeft=chevron-down: Figma false",
+  "g": "L-ButtonSplit"
+ },
+ {
+  "s": "type",
+  "line": "props|Input.disabled=true: Figma false",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "props|Input.placeholder=Mixed: Figma 62",
+  "g": "L-Input"
+ },
+ {
+  "s": "type",
+  "line": "props|Input.placeholder=Mixed: Figma 18.4",
+  "g": "L-Input"
+ },
+ {
+  "s": "type",
+  "line": "colours|chevron-down at 135.4,18: code rgb(255, 255, 255) x1, Figma #b2b2b2 x1",
+  "g": "L-ButtonSplit"
+ },
+ {
+  "s": "type",
+  "line": "colours|grid at 140.5,76: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "type",
+  "line": "colours|rows at 181.5,76: code rgb(178, 178, 178) x1, Figma #f6f6f6 x1",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "type",
+  "line": "colours|arrows-vertical at 866,793.5: code rgb(143, 143, 143) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "type",
+  "line": "colours|arrows-vertical at 864,807.5: code rgb(143, 143, 143) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "type",
+  "line": "colours|square at 939,793.5: code rgb(143, 143, 143) x1, Figma #f6f6f6 x1",
+  "g": "L-IconLoader"
+ },
+ {
+  "s": "type",
+  "line": "colours|cap-butt at 1291,688: code rgb(255, 255, 255) x1, Figma #f6f6f6 x1",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "type",
+  "line": "colours|cap-round at 1316,688: code rgb(178, 178, 178) x1, Figma #f6f6f6 x1",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "type",
+  "line": "colours|cap-square at 1341,688: code rgb(178, 178, 178) x1, Figma #f6f6f6 x1",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "type",
+  "line": "colours|join-miter at 1291,720: code rgb(255, 255, 255) x0.16, Figma #f6f6f6 x1",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "type",
+  "line": "colours|join-round at 1316,720: code rgb(178, 178, 178) x0.16, Figma #f6f6f6 x1",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "type",
+  "line": "colours|join-bevel at 1341,720: code rgb(178, 178, 178) x0.16, Figma #f6f6f6 x1",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "type",
+  "line": "boxes|ButtonSplit code 59,12,94.4,24 Figma 65,12,87,24",
+  "g": "D1"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Button code 59,12,69.4,24 Figma 65,12,62,24",
+  "g": "D1"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Icon code 135.4,18,12,12 Figma 131.5,16,16,16",
+  "g": "L-ButtonSplit"
+ },
+ {
+  "s": "type",
+  "line": "boxes|ButtonGroup code 126.5,72,85,24 Figma 145,72,48,24",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Icon code 140.5,76,16,16 Figma 149,76,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Icon code 181.5,76,16,16 Figma 173,76,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Input code 57,868,224,24 Figma 49,876,240,24",
+  "g": "D7"
+ },
+ {
+  "s": "type",
+  "line": "boxes|OriginPicker code 770,796.5,22,22 Figma 770,796.5,26,26",
+  "g": "L-OriginPicker"
+ },
+ {
+  "s": "type",
+  "line": "boxes|TabsRow code 1204,48,125.9,32 Figma 1204,44,136,32",
+  "g": "L-TabsRow"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Dropdown code 1382.9,52,49.1,24 Figma 1375.3,48,57,24",
+  "g": "L-Dropdown"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Icon code 1416,58,12,12 Figma 1415.3,54,12,12",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|SectionSplit (fxr copy) code 1200,88,240,812 Figma 1200,222,240,343",
+  "g": "D6"
+ },
+ {
+  "s": "type",
+  "line": "boxes|LabeledControlSection (fxr copy) code 1200,88,240,109 Figma 1200,105,240,117",
+  "g": "L-Rail"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Dropdown code 1282,294,150,24 Figma 1273.5,301,101,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Input code 1265,327,101,24 Figma 1291.5,333,101,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Input code 1265,355,101,24 Figma 1273.5,365,101,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Input code 1265,439,101,24 Figma 1273.5,429,101,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Button code 1280,471,24,24 Figma 1280,461,26,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Button code 1312,471,24,24 Figma 1312,461,26,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Button code 1344,471,24,24 Figma 1344,461,26,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Button code 1232,503,24,24 Figma 1232,493,26,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Button code 1264,503,24,24 Figma 1264,493,26,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Button code 1296,503,24,24 Figma 1296,493,26,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Button code 1328,503,24,24 Figma 1328,493,26,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Button code 1360,503,24,24 Figma 1360,493,26,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Button code 1392,503,24,24 Figma 1392,493,26,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Button code 1280,535,24,24 Figma 1280,525,24,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Button code 1312,535,24,24 Figma 1312,525,24,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Button code 1344,535,24,24 Figma 1344,525,24,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|LabeledControlSection (fxr copy) code 1200,575,240,181 Figma 1200,565,240,187",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Input code 1240,620,80,24 Figma 1240,610,80,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Input code 1352,620,80,24 Figma 1352,610,80,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|ButtonGroup code 1216,652,78,24 Figma 1216,642,134,26",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "type",
+  "line": "boxes|ButtonGroup code 1285,684,78,24 Figma 1288,676,72,26",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Icon code 1291,688,16,16 Figma 1292,681,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Icon code 1316,688,16,16 Figma 1316.5,681,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Icon code 1341,688,16,16 Figma 1340.5,681,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|ButtonGroup code 1285,716,78,24 Figma 1288,710,72,26",
+  "g": "L-ButtonGroup"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Icon code 1291,720,16,16 Figma 1292,715,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Icon code 1316,720,16,16 Figma 1316.5,715,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Icon code 1341,720,16,16 Figma 1340.5,715,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|LabeledControlSection (fxr copy) code 1200,756,240,213 Figma 1200,752,240,181",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|LabeledControl code 1216,801,216,24 Figma 1216,797,216,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Input code 1300,801,132,24 Figma 1302,797,130,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|LabeledControl code 1216,833,216,24 Figma 1216,829,216,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Input code 1300,833,132,24 Figma 1302,829,130,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|LabeledControl code 1216,865,216,24 Figma 1216,861,216,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Input code 1300,865,132,24 Figma 1302,861,130,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|FieldPair code 1216,897,216,24 Figma 1216,893,216,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "boxes|Button code 1216,897,184,24 Figma 1216,893,216,24",
+  "g": "D8"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon (fxr copy) 65,41,14,14",
+  "g": "L-RailHeader"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 65,41,14,14",
+  "g": "L-RailHeader"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 65,872,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Button 945.8,2,24,24",
+  "g": "L-TabsDocument"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 949.8,6,16,16",
+  "g": "L-TabsDocument"
+ },
+ {
+  "s": "type",
+  "line": "missing|Button 1168,2,24,24",
+  "g": "L-TabsDocument"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1172,6,16,16",
+  "g": "L-TabsDocument"
+ },
+ {
+  "s": "type",
+  "line": "missing|TreeRow 1208,133,232,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|IconToggle 1212,135,20,20",
+  "g": "L-TreeRow"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1216,139,12,12",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Button 1216,165,16,16",
+  "g": "L-Button"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1216,165,16,16",
+  "g": "L-Button"
+ },
+ {
+  "s": "type",
+  "line": "missing|Button 1240,165,16,16",
+  "g": "L-Button"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1240,165,16,16",
+  "g": "L-Button"
+ },
+ {
+  "s": "type",
+  "line": "missing|Button 1416,165,16,16",
+  "g": "L-Button"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1416,165,16,16",
+  "g": "L-Button"
+ },
+ {
+  "s": "type",
+  "line": "missing|LabeledControlSection (fxr copy) 1200,248,240,327",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|OriginPicker 1216,293,26,26",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Button 1250,294,24,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1254,298,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1411,300,12,12",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Button 1229,327,24,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1233,331,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1345,329,10,10",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1345,339,10,10",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Button 1376,327,24,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1380,331,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Button 1229,355,24,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1233,359,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1345,357,10,10",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1345,367,10,10",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Button 1229,383,24,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1233,387,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Input 1265,383,101,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1345,385,10,10",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1345,395,10,10",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Button 1376,383,24,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1380,387,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Button 1229,411,24,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1233,415,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Input 1265,411,101,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1345,413,10,10",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1345,423,10,10",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Button 1376,411,24,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1380,415,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Button 1229,439,24,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1233,443,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1345,441,10,10",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1345,451,10,10",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Button 1376,439,24,24",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1380,443,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1284,475,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1316,475,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1348,475,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1236,507,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1268,507,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1300,507,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1332,507,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1364,507,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1396,507,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1284,539,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1316,539,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1348,539,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1216,624,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1328,624,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1222,656,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1247,656,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Icon 1272,656,16,16",
+  "g": "F"
+ },
+ {
+  "s": "type",
+  "line": "missing|Input 1302,652,74,24",
+  "g": "F"
+ }
+]

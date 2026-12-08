@@ -409,8 +409,8 @@ export default function ShellChrome() {
        * 'design system' when you land … then it could change with the site's navigation") */
       brandLabel={({ activeRoute }) => activeRoute?.label ?? 'Design system'}
       /* GITHUB IS BACK IN THE HEADER (user ruling 2026-10-02): four glyphs — GitHub · search ·
-       * settings · theme. Round 3 had moved it into the drawer's Links section. Same rung and
-       * variant as the shell's own three (the row law: every header glyph on one rung). */
+       * settings · theme. Round 3 had moved it into the drawer's Links section. Same step and
+       * variant as the shell's own three (the row law: every header glyph on one step). */
       actions={(
         <Tooltip label="GitHub">
           <IconFrame name="social-github" variant="nav" size="md" href={REPO} target="_blank" rel="noreferrer" aria-label="GitHub" />

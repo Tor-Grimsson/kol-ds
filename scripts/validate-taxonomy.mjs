@@ -10,7 +10,7 @@
  *      atoms / molecules / organisms / utilities / graphics / hooks.
  *   2. Downward-only imports: atoms never import molecules/ or organisms/;
  *      molecules never import organisms/. Sideways (same-tier) imports are
- *      legal at every rung.
+ *      legal at every step.
  *   3. Utilities sit OUTSIDE the ladder (2026-08-09 "atoms paint" ruling):
  *      purpose-without-a-face files — layout wrappers, mechanisms worn by
  *      other components, guards, fallback states. Any tier may import

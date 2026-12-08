@@ -82,9 +82,9 @@ function TermsEditor({ def, commit }) {
         <Button tone="primary" size="sm" onClick={addTerm}>Add</Button>
       </div>
       <div className="grid grid-cols-[1fr_1fr_1fr_auto] gap-1.5 items-center min-w-0 [&>*]:min-w-0">
-        <span className="kol-helper-10 text-fg-48 text-center">amp</span>
-        <span className="kol-helper-10 text-fg-48 text-center">freq</span>
-        <span className="kol-helper-10 text-fg-48 text-center">phase</span>
+        <span className="kol-helper-10 text-meta text-center">amp</span>
+        <span className="kol-helper-10 text-meta text-center">freq</span>
+        <span className="kol-helper-10 text-meta text-center">phase</span>
         <span />
         {terms.map((tm, i) => (
           <TermRow key={i} term={tm} onSet={(k, v) => setTerm(i, k, v)} onRemove={() => removeTerm(i)} canRemove={terms.length > 1} />

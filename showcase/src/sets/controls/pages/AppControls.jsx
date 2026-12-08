@@ -5,7 +5,7 @@ import {
 } from '@kolkrabbi/kol-component'
 import Specimen from '../Specimen.jsx'
 
-/* The app rung — kol-component's controls and the section panels they sit in. The panel
+/* The app step — kol-component's controls and the section panels they sit in. The panel
  * formats are the standard the labs params rail, the deck inspector and Hub settings share. */
 
 const SORT = [

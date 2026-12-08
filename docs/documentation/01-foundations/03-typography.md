@@ -3,7 +3,7 @@ title: Type classes
 type: reference
 status: active
 created: 2026-07-31
-updated: 2026-12-05
+updated: 2026-12-06
 description: The two families, and when to use which
 aliases:
   - type-classes
@@ -46,6 +46,7 @@ Opt-in role families over the scales below — see [[07-doc-card-sets|the doc+ca
 Head roles are deliberately NOT twinned with prose — the editorial `.kol-prose-*` head family stays its own scale.
 **Prose on the ramp** (2026-11-14): every `.kol-prose` and `.kol-prose-*` size and line height is a `--kol-ramp-*` token, the step per role from [[17-type-sets|type sets]] on the [[15-type-ramp|type ramp]]. Body and list 16/24, lede 24/34, label 12/16, tagline 14/18, quote 24/32, cite 12/16; h2 32/36, h3 24/32, h4 20/30, h5 and h6 16/24. Responsive at 768: display 56/56 then 80/76, display-md 48/50 then 64/64, title 48/50 then 56/56. `h1` keeps heading-01's breakpoints: 48/50, 56/56 from 768, 64/64 from 1280. The `--kol-text-*` tokens are unchanged; the prose rules no longer read them.
 **Sheet** — `.kol-sheet` (2026-10-24, `kol-typography.css`): the DOCUMENT voice beside the editorial prose — kol-atlas's Research-Spec carried class for class: 16/24 body on a 724 edge, h1 36/40, h2 24/32 and h3 18/24 with hairlines (every size and line height a ramp token since 2026-11-14, per [[17-type-sets|type sets]]; the half-pixel sizes moved to their steps) and the `why` aside, `when` / `dw` meta lines with a `k` key, `note`, `tb` item text, footnotes, `term`s, the `media` figure grid, `tablewrap` plain and `kv`, `totalbar`, the `ol` outline and `proj`, the numbered margin. Its four tokens map onto KOL's (ink · fg-64 · fg-12 · fg-04 · accent-primary · ui-error), the sub-class names stay the spec's so an atlas document renders unchanged. Shown on itself at `apps/site-hub` › Research › Sheet.
+**Markdown modes** (kol-theme 0.262.0, `kol-markdown.css`; plan-2026-12-06-folio-home W3.1): the five markdown text-style sets as one element sheet and five modes. `data-markdown="article|site|research|folio|workshop"` on a container sets `--kol-md-<role>-{font,weight,size,lh,ls,tt}`; h1 to h6, p, li, blockquote, cite, code, pre, td, th, figcaption and the footnote read them, and every role is `.kol-md-<role>` inside the container. Values are Figma's `markdown-sets/<set>/<style>` (116 styles): ramp steps as `var(--kol-ramp-<step>)` (docs [[15-type-ramp|type ramp]], § Ramp tokens, § Reading styles), the stored value where a style is bound to nothing, families from the `--kol-font-family-*` tokens. `.kol-prose`, `.kol-sheet`'s type, `.kol-reader-*` and `.kol-doc-*` keep their own rules until their retirement ([[../../operations/01-release/04-retirements|retirements]]); where one root carries both, the mode is later in the cascade and wins on type. The folio mode's sizes and line heights are multiplied by `--kol-md-scale` (1 unless set; folio's text-size setting sets it as size / 16); `data-family="mono"` on the container sets the running text (body, li, quote, td) in mono; a link inside a mode takes the mode's `--kol-md-link-deco` (W3.2).
 
 
 ### Helper scale — mono, weight 500, `line-height: 1`, letter-spaced
@@ -160,6 +161,8 @@ The app's twelve voices, carried from the float exploration (style-float--kol-ds
 | `--kol-ui-<role>-weight` | the weight |
 | `--kol-ui-<role>-text-ls` | the letter spacing; unset leaves it inherited, as it always was, except section, label and row, which read `--kol-ui-text-ls` |
 
+**Control text (2026-12-08, plan-2026-12-08-default-on-roles 8.2).** A control's label reads `--kol-ctl-font`, `--kol-ctl-weight`, `--kol-ctl-ls` and, per size, `--kol-ctl-text-xs` to `-lg` with `--kol-ctl-text-lh-xs` to `-lg`. Default sets the mono face at 400 on its own ramp; Kolbox the sans at the label weight with `--kol-ui-text` at every size, and 13 on 18 under a coarse pointer. A part's own variable (`--kol-btn-size`) falls back to the role, so a skin sets a value once.
+
 **The rule (his ruling, 2026-12-05).** A ui role's values are variables. The base theme holds the defaults, the numbers in the first column. A theme may set its own value for any role; a role gets a theme value only from a measurement (Figma's own UI, read in its page), never by eye. A component never asks which theme it is in (ARCHITECTURE §8): it reads the role.
 
 **Kolbox's set.** The `value` role is Inter 11 / 16 at 450 under `data-theme-variant="kolbox"`, in both modes: Figma's X, Y and rotation fields measure that (his ruling 2026-12-05 on InputKolboxInterAndStepArrows row 1, "yes, for kolbox only"). Mono stays the value role in every other theme. The family is the theme's sans, Inter in kolbox, so a `data-font` mode switches it with the rest of the sans. The small and extra small kolbox `Input` draw their value in the role (`kol-components-atoms.css`). Kolbox's dark weights are in `kol-color.css`: title 550, label 450, and the components' list row weight `--kol-ui-list-row-weight` 450 (OptionRow, TreeRow `list`, Breadcrumb). The `row` role does not take it: `--kol-ui-row-weight` is the role's own, 400 in every theme, so FindBar's count stays 400 in kolbox dark (2026-12-05; until then `--kol-ui-row-weight` was the components' name).
@@ -205,6 +208,47 @@ The display ramp is **TG Rot Tight (width 64, drawn at weight 672 for the class'
 | `kol-display-subsection` | `kol-sans-display-03 uppercase` |
 
 `--kol-text-display-tight-01/02/03` and `--kol-font-family-sans-tight` stay as tokens. No `-xs/-sm/-md/-lg/-xl` type class is left in the theme.
+
+## Font files
+
+The TG fonts (TG Rot, TG Malromur) come from the Glyphs export, `~/dev/projects/kol-foundry/tg-collection/`. It is written by
+`tools/_scripts/collect.sh` and keeps its ledger in `CHANGELOG.md`. `web/` holds the woff2 an app serves; `desktop/` holds
+the otf and the variable ttf for installing. The theme ships no font files: an app copies the files from `web/` to its
+`public/fonts/tg-typefaces/`, and the theme loads the woff2 only (0.260.0; 0.259.0 kept the old ttf as a fallback).
+
+| File | Export path | Created | Ledger hash |
+|---|---|---|---|
+| `TGRotVF.woff2` | `web/tg-rot/` | 2026-11-12 | `47a1681a5fcd` |
+| `TGRotItalicVF.woff2` | `web/tg-rot/` | 2026-11-12 | `7490cc97afab` |
+| `TGMalromurRomanVF.woff2` | `web/tg-malromur/` | 2026-11-12 | `130159131671` |
+| `TGMalromurItalicVF.woff2` | `web/tg-malromur/` | 2026-11-12 | `b1fd1ec3e4c6` |
+
+The export has no version numbers. A file is known by its creation date and its ledger line (`added`, `updated` or
+`removed`, with the first 12 characters of the file's sha256). A newer date, or a newer `updated` line for one of the
+files above, means the copy here is stale.
+
+**When the export changes:**
+
+1. Copy the changed files from `tg-collection/web/` into this repo's `public/fonts/tg-typefaces/`.
+2. Change the date and hash in the table above.
+3. Publish kol-theme.
+4. File one ticket to each repo below, to copy the same files.
+
+**The repos that serve the fonts** (2026-12-06; kol-foundry is the source, and kol-ds-ui is this repo):
+
+| Repo | Folder |
+|---|---|
+| kol-website | `public/fonts/tg-typefaces/`, and `public/fonts/tg-foundry/` for its foundry pages |
+| kol-fxr | `public/fonts/TG/` |
+| kol-atlas | `apps/workspace/public/fonts/tg-typefaces/` and `fonts/TG/` |
+| kol-hq | `apps/site/public/fonts/` and `apps/rec-dash/public/fonts/`, each `tg-typefaces/` and `TG/` |
+| kol-branding | `public/fonts/tg-typefaces/` |
+
+Rebuild the list from disk before filing:
+
+```sh
+find ~/dev/projects/kol-*/ \( -name node_modules -o -name _local -o -name dist -o -name _tmp -o -name .git \) -prune -o -path '*/public/fonts/*' \( -name 'TGRot*' -o -name 'TGMalromur*' \) -print 2>/dev/null | sed "s#$HOME/dev/projects/##; s#/[^/]*\$##" | sort -u
+```
 
 ## Casing
 

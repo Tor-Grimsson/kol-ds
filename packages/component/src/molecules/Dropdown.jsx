@@ -39,7 +39,7 @@ import { glyphSize, indicatorSize } from '../hooks/glyphLadders.js'
  * An action menu (rows as data under a trigger) is `Menu` (the Menu* family, 2026-10-31), not this.
  */
 
-/* xs (ControlsXsRung, 2026-09-01): the panel rung, opt-in by prop — the default stays sm (2026-07-28 law) */
+/* xs (ControlsXsStep, 2026-09-01): the panel step, opt-in by prop — the default stays sm (2026-07-28 law) */
 const SIZE_TYPE = { xs: 'kol-mono-8', sm: 'kol-mono-12', md: 'kol-mono-14', lg: 'kol-mono-16' }
 /* THE LIST IS THE TRIGGER'S, CONTINUED (2026-10-02 — user: *"the list has different padding then the
  * button"*). Two things were off at every size but one. The rows were set in `kol-helper-12`
@@ -49,14 +49,14 @@ const SIZE_TYPE = { xs: 'kol-mono-8', sm: 'kol-mono-12', md: 'kol-mono-14', lg: 
  * padding is the trigger's (8 · 12 · 16 · 20) less the list's 4. */
 const ROW_PAD = { xs: 'px-1', sm: 'px-2', md: 'px-3', lg: 'px-4' }
 /* …AND THE TRIGGER'S HEIGHT (same day — user: *"is it always the same regardless of size?"*). It was:
- * 32px rows at sm · md · lg whatever the trigger stood (26 · 32 · 40), 20 at xs. A row is the
- * trigger's box now, on the control ramp (22 · 26 · 32 · 40 — `--kol-ctl-*`, so the touch rung and
+ * 32px rows at sm · md · lg whatever the trigger stood (24 · 32 · 40), 20 at xs. A row is the
+ * trigger's box now, on the control ramp (22 · 24 · 32 · 40 — `--kol-ctl-*`, so the touch step and
  * a hardware panel move rows and trigger together). */
 const ROW_H = { xs: 'h-[var(--kol-ctl-xs)]', sm: 'h-[var(--kol-ctl-sm)]', md: 'h-[var(--kol-ctl-md)]', lg: 'h-[var(--kol-ctl-lg)]' }
 const ROW = { xs: `kol-mono-8 ${ROW_PAD.xs} ${ROW_H.xs}`, sm: `kol-mono-12 ${ROW_PAD.sm} ${ROW_H.sm}`, md: `kol-mono-14 ${ROW_PAD.md} ${ROW_H.md}`, lg: `kol-mono-16 ${ROW_PAD.lg} ${ROW_H.lg}` }
 /* Caret size comes from the INDICATOR ladder (glyphLadders.js) — the private
  * map that lived here was a transcription of ADJACENT, which is the wrong
- * ladder for a decoration: it put a caret one rung HEAVIER than the label
+ * ladder for a decoration: it put a caret one step HEAVIER than the label
  * beside it (2026-08-09 user call). */
 
 const LEGACY_VARIANTS = { default: 'primary', subtle: 'primary', minimal: 'outline' }
@@ -158,7 +158,7 @@ const DropdownOn = ({
    *               the top of a tall page — and its inline maxHeight cannot be
    *               overridden from a consumer stylesheet, so the ceiling is ours.
    *   `rowHeight` the row pitch (number = px, or any CSS length) for a chrome
-   *               whose own rows are shorter than the h-8 rung. Inline on the
+   *               whose own rows are shorter than the h-8 step. Inline on the
    *               row, because `h-8` is a utility and a rule cannot out-rank it.
    * Both write variables on the panel that `.kol-dd-list` reads. */
   maxRows = 10,
@@ -230,7 +230,7 @@ const DropdownOn = ({
     const s = laid ? triggerRef.current.getBoundingClientRect().width / laid : 1
     setScale(Math.abs(s - 1) > 0.01 ? s : 1)
     /* and the panel it opened from: a hardware plate keeps its desk sizes on touch, and the
-     * portalled list would otherwise take the touch rung its trigger skipped */
+     * portalled list would otherwise take the touch step its trigger skipped */
     setInPanel(!!triggerRef.current.closest('.kol-hw-panel'))
   }, [isOpen])
 
@@ -298,7 +298,7 @@ const DropdownOn = ({
     SIZE_TYPE[resolvedSize],
     'kol-dd-trigger',
     /* ICON-ONLY: the pinned square from Button's own class, so a tool-rail
-     * dropdown is the same box as the icon button beside it at every rung
+     * dropdown is the same box as the icon button beside it at every step
      * (editor-set-is-behind-its-source, kol-fxr 2026-09-03 — its ToolPalette
      * hand-rolls a trigger out of PopoverPanel + usePopover precisely because
      * this mode did not exist). No label, no ghost widths, no caret. */
@@ -369,9 +369,12 @@ const DropdownOn = ({
       /* The current row's mark is the INDICATOR, always — • for the one pick, ✓ (the check icon) for each
        * row on in a `multiple` (plan-2026-10-31-menu-engine W2). An option's own `shortcut` shows on the
        * rows that are not current — the tool-palette idiom (editor-set-is-behind-its-source, 2026-09-03). */
-      indicator: isActive ? (multiple ? 'check' : 'dot') : undefined,
-      shortcut: isActive ? undefined : option.shortcut,
-      /* an option's leading glyph — the ADJACENT ladder, because it sits in a line box beside a label, never the solo rung */
+      /* a multi-select is MenuList's `choice`: each row's check in the lead column, no trailing mark (plan-2026-12-06-media-kolbox
+       * 8.2, P14: the ✓ sat at the row's far end) */
+      check: multiple ? isActive : undefined,
+      indicator: isActive && !multiple ? 'dot' : undefined,
+      shortcut: isActive && !multiple ? undefined : option.shortcut,
+      /* an option's leading glyph — the ADJACENT ladder, because it sits in a line box beside a label, never the solo step */
       label: option.icon ? (
         <>
           <span className="shrink-0 inline-flex items-center" style={{ marginRight: 'var(--kol-spacing-2)' }}>

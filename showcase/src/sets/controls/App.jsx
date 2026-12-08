@@ -5,6 +5,8 @@ import Parametric from './pages/Parametric.jsx'
 import AppControls from './pages/AppControls.jsx'
 import Compositions from './pages/Compositions.jsx'
 import Menus from './pages/Menus.jsx'
+import MenuMap from './pages/MenuMap.jsx'
+import FxrParts from './pages/FxrParts.jsx'
 
 /* THE CONTROLS REFERENCE (deconstruction roadmap §2, 2026-09-27) — every value changer the DS
  * ships and the compositions consumers build from them. Not wired to anything: it is the
@@ -19,6 +21,8 @@ const PAGES = [
   { value: 'parametric', label: 'Parametric', Page: Parametric },
   { value: 'app', label: 'App controls', Page: AppControls },
   { value: 'menus', label: 'Menus', Page: Menus },
+  { value: 'menu-map', label: 'Menu map', Page: MenuMap },
+  { value: 'fxr-parts', label: 'fxr parts', Page: FxrParts },
   { value: 'compositions', label: 'Compositions', Page: Compositions },
 ]
 const parse = () => PAGES.find((p) => `#${p.value}` === location.hash)?.value ?? 'parametric'

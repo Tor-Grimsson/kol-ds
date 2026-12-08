@@ -1,5 +1,10 @@
 # @kolkrabbi/kol-shell
 
+## Unreleased
+
+- MenuBar's and ToolRail's rows go through `MenuList` (plan-2026-12-06-media-kolbox 8.2); nothing drawn changes. Needs the kol-component release with MenuList's `iconLeft` and `tone`.
+- HubSettingsRail's Shortcuts tab draws each key as a `Kbd` (SettingsSections `type: 'key'`, plan-2026-12-06-media-kolbox 6.1). Needs the kol-component that ships with it.
+
 ## 0.143.0 — 2026-12-06
 
 **BREAKING: three aliases dropped, and a re-export** (the retirement ledger, R3: past 30 days, nobody in the estate imports them).

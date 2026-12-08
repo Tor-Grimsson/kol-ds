@@ -60,7 +60,7 @@ import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
  * @param {number|object} cols  OPT-IN column count, grid form. A number: 1 below
  *                           md, N from md (1–6). A map per breakpoint
  *                           (`{ md: 3, xl: 4 }` — sm · md · lg · xl · 2xl): 1
- *                           below the first rung, each rung's count from there
+ *                           below the first step, each step's count from there
  *                           (ContentCollectionColsResponsive, 2026-08-27 —
  *                           user: "can we make it 4 in the biggest breakpoint?").
  *                           Wins over `min`; the list form ignores it
@@ -74,14 +74,14 @@ import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
  *                           nine call sites. Pass a number only to differ
  * @param {boolean} stagger  enter animation on/off (reduced motion wins)
  */
-/* literal per rung × count — a class built at runtime is never emitted */
+/* literal per step × count — a class built at runtime is never emitted */
 /* THE COUNT IS A CEILING NOW, NOT A COMMAND (ContentCollectionMinColumnWidth,
  * kol-chess 2026-08-31). `cols` used to emit `grid-cols-N` and take N columns
  * whatever they measured, which is how a WIDER screen came to clip MORE text:
  * kol-chess's roster ran 1 column at 350 on a phone and 2 columns at 324 at
  * 768 — narrower tracks on a bigger viewport, 7 rows of 10 clipping at both.
  *
- * So the rungs publish a VARIABLE instead of a track list, and one static
+ * So the steps publish a VARIABLE instead of a track list, and one static
  * template below turns it into "at most N, and never narrower than the floor".
  * Literal class strings, as before — a class built at runtime is never emitted
  * by Tailwind's scanner, and arbitrary-property utilities are no exception. */
@@ -95,8 +95,8 @@ const COLS_AT = {
 const colsClasses = (cols) => {
   const map = typeof cols === 'number' ? { md: cols } : cols
   if (!map || typeof map !== 'object') return ''
-  const rungs = Object.keys(COLS_AT).map((bp) => COLS_AT[bp][map[bp]]).filter(Boolean)
-  return rungs.length ? ['[--kol-wall-cols:1]', ...rungs].join(' ') : ''
+  const steps = Object.keys(COLS_AT).map((bp) => COLS_AT[bp][map[bp]]).filter(Boolean)
+  return steps.length ? ['[--kol-wall-cols:1]', ...steps].join(' ') : ''
 }
 
 export default function ContentCollection({
