@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react'
 import { CanvasZoomContext } from '../hooks/canvasZoom.js'
 import { useCanvasViewport, CANVAS_GRID_CELL, CANVAS_GRID_IMAGE } from '../hooks/canvasViewport.js'
 import { Tooltip } from '../utilities/Popover.jsx'
+import { FpsReadout } from '../atoms/FpsChip.jsx'
 
 /**
  * CanvasStudio — An infinite dotted surface to arrange things on. The studio canvas: the background the rack's
@@ -136,7 +137,7 @@ export default function CanvasStudio({
         {vp.showFps && (
           <div className="absolute bottom-3 right-3 z-[3]">
             <Tooltip label="Framerate — press F to hide" asChild>
-              <span className="px-2 py-1 rounded border border-ui-line bg-surface-secondary kol-mono-12 text-emphasis tabular-nums">{vp.fps} fps</span>
+              <FpsReadout fps={vp.fps} />
             </Tooltip>
           </div>
         )}

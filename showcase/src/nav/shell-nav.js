@@ -306,5 +306,9 @@ export const componentTreeRoutes = (mode) =>
     label,
     /* the chapter header opens its home: a tier's own page, or a package's set (2026-09-30) */
     path: mode === 'atomic' ? `/components/tier/${key}` : `/components/function/${key}`,
-    children: items.map((c) => ({ id: c.slug, label: c.displayName, path: `/components/${c.slug}` })),
+    children: items.flatMap((c) => [
+      { id: c.slug, label: c.displayName, path: `/components/${c.slug}` },
+      /* kol-hardware's module faces have one page, listed beside the rack parts (plan-2026-12-09-folio-tickets-and-leftovers 2.1) */
+      ...(c.name === 'RackCase' ? [{ id: 'hardware-modules', label: 'Modules', path: '/components/modules' }] : []),
+    ]),
   }))

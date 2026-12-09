@@ -6,7 +6,7 @@ const PULSE_MS = 100
 
 /**
  * IconButton — An icon-only panel key. the icon-only panel key (kol-monitor's rack, lifted 2026-09-01):
- * 1px border, radius 3, `active` lights the LED-red border and a 15% fill;
+ * hairline border, radius 3, `active` lights the LED-red border and a 15% fill;
  * `momentary` flashes the active style for ~100ms on click — trigger-style
  * actions. Use with `PanelLabel` for a text label.
  *
@@ -46,7 +46,7 @@ export default function IconButton({ icon, active, onClick, title, momentary, di
         justifyContent: 'center',
         padding: 3,
         borderRadius: 3,
-        border: '1px solid',
+        border: 'var(--kol-hw-line) solid',
         borderColor: isActive ? 'var(--kol-ctl-led-red)' : 'var(--kol-fg-08)',
         backgroundColor: isActive ? 'color-mix(in srgb, var(--kol-ctl-led-red) 15%, transparent)' : 'transparent',
         cursor: disabled ? 'not-allowed' : 'pointer',

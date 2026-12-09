@@ -40,6 +40,7 @@ const COMPONENTS = {
 
 /* file → why the inverted Button is right there. A site hero's second CTA is the one case. */
 const ALLOWED_INVERTED = {
+  'packages/print/src/PrintStudio.jsx': 'PrintStudio moved from kol-styleguide verbatim (plan-2026-12-09-folio-tickets-and-leftovers 1.3): its PDF button is the studio\'s one filled action, as kol-studio drew it',
   'apps/media/src/KindOverview.jsx': 'a copy of kol-website apps/media (plan-2026-12-06-folio-in-kolbox 6.0): its back button stays as the website draws it, so the Default skin matches the website box for box',
   'packages/component/src/molecules/Modal.jsx': 'the dialog OK — primary is the dark ground since tone-is-the-ground-axis, so OK drew the same as Cancel',
   'apps/tools/src/catalog/App.jsx': 'the floating Variants button — Round 16 drew it inverted over the page',

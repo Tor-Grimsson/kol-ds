@@ -23,7 +23,8 @@ import { RAIL_ROW } from '../hooks/railRow.js'
  *   RailTabs     segmented tabs across the rail's width
  *   RailSection  = LabeledControlSection — an eyebrow over its rows, `divided` for the hairline above
  *   RailRow      = SettingsRow — label · control, the label column fixed (160) or `labelWidth="auto"` in a narrow rail
- *   RailHint     one quiet line under a row or a group (mono-10, meta ink — fxr's)
+ *   RailHint     one quiet line under a row or a group (mono-10, meta ink — fxr's); `variant="kolbox"` the editor kit's
+ *                help line, 11 on 15 in the row's family, oq-64 ink (kol-fxr's effect popover note, plan-2026-12-09-fxr-forks-home 3.17)
  *   RailActions  full-width buttons stacked, or `row` for a line of icon buttons
  *   RailFoot     the pinned foot — optional tabs, then the slot; passed to Rail's `footer` (the Rail draws the band's rule)
  *   RailNav      the collapsed nav rail's icon column INSIDE a rail (review 2, 2026-10-25 — the bottom rail over the nav
@@ -44,7 +45,8 @@ export function RailTabs({ tabs = [], value, onChange, ariaLabel = 'Tabs', class
 }
 
 /** RailHint — One quiet line of guidance. one quiet line of guidance under a row or a group; a sentence, never a label. */
-export function RailHint({ children, className = '' }) {
+export function RailHint({ variant, children, className = '' }) {
+  if (variant === 'kolbox') return <p className={`text-[11px] leading-[15px] text-oq-64 ${className}`.trim()}>{children}</p>
   return <p className={`kol-mono-10 text-meta ${className}`.trim()}>{children}</p>
 }
 

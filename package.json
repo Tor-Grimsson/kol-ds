@@ -13,6 +13,7 @@
     "figma:manifest": "node scripts/extract-figma-manifest.mjs",
     "validate:preview-files": "node scripts/validate-preview-files.mjs",
     "validate:placements": "node scripts/validate-placements.mjs",
+    "validate:open": "node scripts/validate-open.mjs",
     "validate:relative-imports": "node scripts/validate-relative-imports.mjs",
     "validate:homes": "node scripts/validate-homes.mjs",
     "validate:imports": "node scripts/validate-imports.mjs",

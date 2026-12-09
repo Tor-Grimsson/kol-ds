@@ -3,14 +3,13 @@ import ColorSwatch from '../molecules/ColorSwatch.jsx'
 import Input from '../atoms/Input.jsx'
 import Slider from '../molecules/Slider.jsx'
 import Dropdown from '../molecules/Dropdown.jsx'
-import Button from '../atoms/Button.jsx'
-import TabsRow from '../molecules/TabsRow.jsx'
 import SwatchGrid from '../molecules/SwatchGrid.jsx'
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import { usePopover, PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
+import { usePopover, PopoverPanel } from '../utilities/Popover.jsx'
 import { HueStrip, SBSquare, AlphaStrip } from './SpectrumControls.jsx'
 import { hexToHsva, hsvaToHex } from '../hooks/colorMath.js'
 import { resolveCssColor } from '../hooks/cssVar.js'
+import { PopoverSolid } from './PopoverPaint.jsx'
 
 /* taxonomy-ok: organism — composes the SpectrumControls family (an organism) with a swatch and the hex Input */
 
@@ -273,97 +272,9 @@ function ColorPickerPopoverDefault({ color, onChange, defaultValue, size = 'xs',
   )
 }
 
-/* ── `variant="panel"` (kolbox's PopoverColor, a variant since plan-2026-11-29-one-set-fold W5) ────────────────────────
- * kolbox's PopoverColor, carried from apps/kolbox/src/ui/PopoverColor.jsx (W13 state 4): beside the rail; tabs Custom
- * and Libraries with the plus; the paint type row; the square with its handle; the eyedropper, hue and opacity; the
- * format dropdown with the hex and the opacity; "On this page" and the page's swatches. It opens at an `anchor` it does
- * not own (PopoverPanel kolbox's words: `anchor`, `open`, `onClose`, `placement`). `color` a hex, `opacity` 0 to 100,
- * `paint`; `swatches` (default: the page's own colors, read from the tokens at run time); onChange({ value, opacity,
- * paint }). */
-
-/* the page's own colors, read from the theme's tokens when it opens, so no color is written here */
-const PAGE_TOKENS = ['--kol-surface-primary', '--kol-surface-secondary', '--kol-oq-08', '--kol-oq-16', '--kol-oq-24', '--kol-surface-on-primary', '--kol-oq-64', '--kol-accent-primary', '--ui-info', '--ui-success', '--ui-error', '--color-link']
-const pageColor = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim().toUpperCase()
-/* Paint types: Figma's row (guessed in kolbox); Gradient borrows contrast, Pattern ptrn-dot from your icons */
-const PAINTS = [
-  { value: 'Solid', icon: 'square' },
-  { value: 'Gradient', icon: 'contrast' },
-  { value: 'Pattern', icon: 'ptrn-dot' },
-  { value: 'Image', icon: 'image' },
-  { value: 'Video', icon: 'video' },
-]
-const toHsv = (hex) => hexToHsva(hex) ?? { hue: 0, sat: 0, val: 0 }
-
-function ColorPickerPopoverPanel({ anchor, open, onClose, placement, color, opacity: opacityIn = 100, paint: paintIn = 'Solid', swatches, onChange }) {
-  const [hsv, setHsv] = useState(() => toHsv(color ?? pageColor('--kol-accent-primary')))
-  const [opacity, setOpacity] = useState(opacityIn)
-  const [paint, setPaint] = useState(paintIn)
-  useEffect(() => setOpacity(opacityIn), [opacityIn])
-  useEffect(() => setPaint(paintIn), [paintIn])
-  const [tab, setTab] = useState('Custom')
-  const [format, setFormat] = useState('Hex')
-  const hex = hsvaToHex({ ...hsv, alpha: 1 })
-  useEffect(() => { if (color && color.toUpperCase() !== hsvaToHex({ ...hsv, alpha: 1 })) setHsv(toHsv(color)) }, [color]) // eslint-disable-line react-hooks/exhaustive-deps
-  const colors = swatches ?? PAGE_TOKENS.map(pageColor)
-
-  const set = (next = hsv, o = opacity, p = paint) => { setHsv(next); setOpacity(o); setPaint(p); onChange?.({ value: hsvaToHex({ ...next, alpha: 1 }), opacity: o, paint: p }) }
-  const eyedrop = async () => {
-    if (!window.EyeDropper) return
-    try { const { sRGBHex } = await new window.EyeDropper().open(); set(toHsv(sRGBHex)) } catch { /* cancelled */ }
-  }
-
-  return (
-    <PopoverPanel variant="kolbox"
-      anchor={anchor}
-      open={open}
-      onClose={onClose}
-      placement={placement}
-      aria-label="Color"
-      leading={<TabsRow variant="kolbox" tabs={['Custom', 'Libraries']} value={tab} onChange={setTab} className="mr-auto" />}
-      actions={<Tooltip variant="kolbox" label="No styles yet"><Button variant="kolbox" iconOnly="plus" aria-label="Add style" disabled /></Tooltip>}
-    >
-      <div className="flex flex-col gap-3 px-4 pb-4">
-        <div className="flex gap-1">
-          {PAINTS.map((p) => (
-            <Button variant="kolbox" key={p.value} iconOnly={p.icon} aria-label={p.value} pressed={p.value === paint} onClick={() => set(hsv, opacity, p.value)} />
-          ))}
-        </div>
-        <SBSquare variant="kolbox" hue={hsv.hue} sat={hsv.sat} val={hsv.val} onChange={(sat, val) => set({ ...hsv, sat, val })} className="aspect-square rounded-sm" />
-        <div className="flex items-center gap-2">
-          <Button variant="kolbox" iconOnly="eyedropper" aria-label="Eyedropper" onClick={eyedrop} />
-          <div className="flex flex-1 flex-col gap-2">
-            <HueStrip variant="kolbox" hue={hsv.hue} onChange={(h) => set({ ...hsv, hue: h })} />
-            <AlphaStrip variant="kolbox" alpha={opacity / 100} color={hex} onChange={(a) => set(hsv, Math.round(a * 100))} />
-          </div>
-        </div>
-        <div className="flex gap-1">
-          <Dropdown variant="kolbox" value={format} onChange={setFormat} options={['Hex', 'RGB', 'HSL', 'HSB']} className="w-16 shrink-0" />
-          <Input variant="kolbox"
-            key={hex}
-            aria-label="Hex"
-            defaultValue={hex.slice(1)}
-            onBlur={(e) => /^[0-9a-f]{6}$/i.test(e.target.value) && set(toHsv(e.target.value))}
-            onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-            className="flex-1"
-          />
-          <Input variant="kolbox"
-            key={`o${opacity}`}
-            aria-label="Opacity"
-            defaultValue={`${opacity}%`}
-            onBlur={(e) => { const o = parseInt(e.target.value, 10); if (o >= 0 && o <= 100) set(hsv, o) }}
-            onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-            className="w-16 shrink-0"
-          />
-        </div>
-      </div>
-      <div role="separator" className="kol-color-popover-rule h-px shrink-0" />
-      <div className="flex flex-col gap-3 px-4 py-3">
-        <Dropdown variant="kolbox" value="On this page" options={['On this page']} className="w-full" />
-        <SwatchGrid colors={colors} value={hex} onChange={(c) => set(toHsv(c))} />
-      </div>
-    </PopoverPanel>
-  )
-}
+/* ── `variant="panel"`: the picker beside an `anchor` it does not own is PopoverPaint's PopoverSolid (kol-fxr's, the newer
+ * of the two, plan-2026-12-09-fxr-forks-home 3.2); its own build (kolbox's PopoverColor) is in
+ * _local/retired/194-color-picker-panel/. onChange({ value, opacity }). ── */
 
 /* ── `variant="swatches"` (Folio's SwatchMenu, Folio batch C, carried class for class; a variant since W5). The 24 swatch (ColorSwatch folio)
  * opens, 6 under it, a panel padded 8 of the `swatches` ([name, hex]) as a row (SwatchGrid folio); a pick closes it.
@@ -397,7 +308,7 @@ function ColorPickerPopoverSwatches({ color, swatches = [], onChange, label }) {
 /* `variant`: unset the swatch that opens the picker; `panel` the picker beside an `anchor` it does not own; `swatches` a
    pick from a set. The old theme words draw their builds: `kolbox` the panel, `folio` the swatches (W5, on the
    retirement ledger) */
-const BUILDS = { panel: ColorPickerPopoverPanel, swatches: ColorPickerPopoverSwatches, kolbox: ColorPickerPopoverPanel, folio: ColorPickerPopoverSwatches }
+const BUILDS = { panel: PopoverSolid, swatches: ColorPickerPopoverSwatches, kolbox: PopoverSolid, folio: ColorPickerPopoverSwatches }
 
 export default function ColorPickerPopover(props) {
   const Build = BUILDS[props.variant] ?? ColorPickerPopoverDefault

@@ -28,6 +28,7 @@ import { MediaLibraryBrowse, SETTINGS_BASE } from './MediaLibraryPages.jsx'
  * @param {{ listMedia: Function, mediaUrl: Function, buckets?: Function }} client  the media client (as MediaLibrary's)
  * @param {string[]|Function} [accept=['image','video']]  the kinds Use takes, or a test of the file
  * @param {string}   [title='Media']
+ * @param {ReactNode} [note]  one line over the listing, the host's word on what it lists (kol-fxr: its sample library)
  * @param {'compact'|'explorer'} [layout='compact']  `compact` the window above; `explorer` the media explorer itself in a
  *   window (MediaLibrary's picker card: title, bucket Dropdown, crumb row with its tool wells, the bordered columns, the size
  *   Slider, Cancel and Use), the look media.kolkrabbi.io and monitor ship (his ruling 2026-12-07: one component, two layouts)
@@ -60,7 +61,7 @@ export default function MediaPicker({ layout = 'compact', ...props }) {
     settings={settings} onSettingsChange={onSettingsChange} onOpenSettings={onOpenSettings} /> : null
 }
 
-function CompactPicker({ open, onClose, onSelect, client, accept = ['image', 'video'], title = 'Media' }) {
+function CompactPicker({ open, onClose, onSelect, client, accept = ['image', 'video'], title = 'Media', note }) {
   const buckets = useMemo(() => client?.buckets?.() ?? [], [client])
   const [bucket, setBucket] = useState(buckets[0]?.id)
   const [prefix, setPrefix] = useState('')
@@ -90,7 +91,8 @@ function CompactPicker({ open, onClose, onSelect, client, accept = ['image', 'vi
 
   const takes = (o) => (typeof accept === 'function' ? accept(o) : accept.includes(kindOf(o)))
   const ok = !!file && takes(file)
-  const url = (o) => client?.mediaUrl?.(o.storageKey ?? o.key, bucket) ?? o.key
+  /* a row of a picture's sizes carries the largest as `fullKey` (MediaLibrary's collapse): the pick is the whole picture */
+  const url = (o) => client?.mediaUrl?.(o.storageKey ?? o.fullKey ?? o.key, bucket) ?? o.key
   const use = (o = file) => {
     if (!o) return
     onSelect?.(url(o), { key: o.key, bucket, contentType: o.contentType, kind: kindOf(o) })
@@ -148,6 +150,7 @@ function CompactPicker({ open, onClose, onSelect, client, accept = ['image', 'vi
       {/* THE BARS (plan-2026-12-06-media-window-fold 2.1, his slot): the header, the breadcrumb row and the foot are one bar each,
         * 40 tall, 16 in at the left and 8 at the right, a line between each, so they align by construction */}
       <div className="kol-media-library flex min-h-0 flex-1 flex-col" data-window="media-picker">
+        {note && <p className="kol-ui-help shrink-0 px-4 pb-2 text-oq-64" data-media-note>{note}</p>}
         <div ref={well} className="min-h-0 flex-1 overflow-hidden border-t border-b border-[var(--kol-ui-line)] bg-[var(--kol-media-picker-well,var(--kol-surface-primary))]" data-media-listing={phone ? 'phone' : view}>{listing()}</div>
         <Slot name="crumbs" bar className="border-b border-[var(--kol-ui-line)]">
           {/* the page's own crumb row and its size slider, drawn here by the page */}

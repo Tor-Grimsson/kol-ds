@@ -12,6 +12,8 @@ function token(name) {
 
 /* Shared jack animation loop — single rAF, throttled to ~15fps, dirty-checked */
 const jackCallbacks = new Set()
+/* labelSize 8 · 10 · 12 name the hardware type roles */
+const LABEL_ROLE = { 8: 'kol-hw-label', 10: 'kol-hw-tip', 12: 'kol-hw-head' }
 let jackRafId = null
 let jackFrame = 0
 function jackTick() {
@@ -40,7 +42,7 @@ function stopJackLoop() {
  *
  * @param {'in'|'out'} type
  * @param {'sm'|'md'}  size         12 · 16 (default md)
- * @param {string}     label · {string|number} labelSize  (`kol-helper-${labelSize}`: 8 · 10 · 12 …, default 8;
+ * @param {string}     label · {string|number} labelSize  (the hardware type role: 8 label, 10 tip, 12 head, default 8;
  *                      a retired t-shirt name — `xxs` — still resolves, to 8)
  * @param {boolean}    active       a cable is connected here
  * @param {boolean}    pending      this output is the pending cable's source
@@ -100,7 +102,7 @@ export default function JackSocket({
       if (ring) {
         const alpha = Math.round(norm * 255).toString(16).padStart(2, '0')
         ring.style.borderColor = norm > 0.01 ? `${catColor}${alpha}` : 'var(--kol-fg-24)'
-        ring.style.boxShadow = norm > 0.01 ? `0 0 ${2 + norm * 6}px ${catColor}${alpha}` : 'inset 0 1px 2px rgba(0,0,0,0.5)'
+        ring.style.boxShadow = norm > 0.01 ? `0 0 calc(var(--kol-hw-px) * ${2 + norm * 6}) ${catColor}${alpha}` : 'var(--kol-hw-shadow-well)'
       }
     }
     jackCallbacks.add(cb)
@@ -123,16 +125,16 @@ export default function JackSocket({
     >
       <div
         className={(bg ?? type === 'out') ? 'bg-fg-04' : ''}
-        style={{ width: `${s + 4}px`, height: `${s + 4}px`, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 3 }}
+        style={{ width: s + 4, height: s + 4, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 3 }}
       >
         <div
           ref={setRing}
           style={{
-            width: `${s}px`,
-            height: `${s}px`,
+            width: s,
+            height: s,
             borderRadius: '50%',
             backgroundColor: 'var(--kol-ctl-hw-well)',
-            border: `1.5px solid ${
+            border: `var(--kol-hw-line-ring) solid ${
               pending ? catColor
               : active ? catColor
               : dimPending && type === 'in' ? `${catColor}66`
@@ -141,21 +143,21 @@ export default function JackSocket({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.5)',
+            boxShadow: 'var(--kol-hw-shadow-well)',
             transition: 'border-color 0.1s',
           }}
         >
           <div style={{
-            width: `${hole}px`,
-            height: `${hole}px`,
+            width: hole,
+            height: hole,
             borderRadius: '50%',
             backgroundColor: cablesHidden && isConnected ? catColor : isConnected || pending ? `${catColor}66` : 'var(--kol-ctl-hw-well)',
-            border: type === 'in' ? '1px solid var(--kol-ctl-hw-cap-edge)' : '0.5px solid var(--kol-ctl-hw-shade)',
+            border: type === 'in' ? 'var(--kol-hw-line) solid var(--kol-ctl-hw-cap-edge)' : 'var(--kol-hw-line-fine) solid var(--kol-ctl-hw-shade)',
           }} />
         </div>
       </div>
       {label && (
-        <span className={`kol-helper-${/^\d+$/.test(String(labelSize)) ? labelSize : 8} text-fg-32`} style={{ textTransform: 'uppercase', lineHeight: 1 }}>
+        <span className={`${LABEL_ROLE[labelSize] ?? 'kol-hw-label'} text-fg-32`} style={{ textTransform: 'uppercase', lineHeight: 1 }}>
           {label}
         </span>
       )}

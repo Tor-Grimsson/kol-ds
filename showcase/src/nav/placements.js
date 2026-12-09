@@ -38,7 +38,7 @@ export const FRAMES = [
     runs: 'media, metric, layouts (the studio, media and notes hubs)',
     groups: [
       { id: 'hub', label: 'Hub', pages: ['HubHome', 'HubSettings', 'HubDev'] },
-      { id: 'studio', label: 'Studio', pages: ['StudioCreate', 'StudioDetail', 'CatalogPage'] },
+      { id: 'studio', label: 'Studio', pages: ['StudioCreate', 'StudioDetail', 'CatalogPage', 'CatalogFile', 'CatalogLibrary', 'CatalogHome'] },
       { id: 'pages', label: 'Pages', pages: ['SettingsScaffold', 'EditorShell'] },
       { id: 'media', label: 'Media', pages: ['MediaLibrary', 'Notes'] },
       { id: 'tools', label: 'Tools', pages: ['MetricsDashboard', 'ChessAnalysisLayout', 'TimeSet'] },
@@ -90,6 +90,9 @@ export const PAGE_INFO = {
   StudioCreate: { pkg: 'kol-shell', purpose: 'Create: a catalog of parts beside the case on the studio canvas.', runs: 'layouts (the studio hub), monitor' },
   StudioDetail: { pkg: 'kol-shell', purpose: "A part's or patch's page: prose, a preview and its actions.", runs: 'layouts (the studio hub)' },
   CatalogPage: { pkg: 'kol-shell', purpose: 'A catalog of items: filters, search, views, cards or rows.', runs: 'layouts (the studio and media hubs), tools (catalog)' },
+  CatalogFile: { pkg: 'kol-shell', purpose: "One file's own page in a catalog: its name, sections, actions and a preview.", runs: 'kol-fxr (the Library)' },
+  CatalogLibrary: { pkg: 'kol-shell', purpose: "A catalog's Library list: tabs, filters, search, group chips, the grid or a list.", runs: 'kol-fxr (the Library)' },
+  CatalogHome: { pkg: 'kol-shell', purpose: "An app's Home, the file browser: its rail, head, listing and the selection.", runs: 'kol-fxr (Home)' },
   SettingsScaffold: { pkg: 'kol-shell', purpose: 'The settings page: a masthead, tabs, then the app’s own rows.', runs: 'every hub in layouts' },
   EditorShell: { pkg: 'kol-component', purpose: 'An editor’s frame: the canvas between its two rails.', runs: 'editor, fxr' },
   MetricsDashboard: { pkg: 'kol-dashboards', purpose: 'A metrics dashboard: cards and charts on a grid.', runs: 'metric' },
@@ -112,6 +115,7 @@ export const PAGE_INFO = {
 
 /* page-shaped by classification, but not a page a frame holds — each with its reason */
 export const NOT_A_PAGE = {
+  AppLanding: "an app's signed-out page, drawn before the app is loaded and so outside every frame (kol-fxr's landing)",
   MarkdownBody: "a page's text alone, no head or contents; the app's own page sits around it (folio's reader)",
   DocumentHeader: "a document page's header — it sits on top of MarkdownPage / DocumentIndex, not a page itself",
   ShellLayout: 'a frame (ShellLayout) — the page list is under it',
@@ -120,6 +124,7 @@ export const NOT_A_PAGE = {
   ModuleFrame: 'a hardware panel part — sits on a rack, not in a frame',
   ChannelStrip: 'a hardware panel part — sits on a rack, not in a frame',
   RackCase: 'the rack itself — a part a tool page lays out, not a page',
+  ModuleLayout: 'a module face\'s rows — a part a module lays out, not a page',
   DeckScreenChrome: 'a slide deck app\'s whole screen (kol-fxr\'s #/deck), its own frame: EditorShell with its rails, not a page in one of the four',
   SpecimenSheet: 'a type specimen board (the Figma Sheet master), laid out on the styleguide Specimen set page, not a page in an app frame',
   /* kol-fxr's phone screens (plan-2026-12-08-ds-owns-the-ui 3.2): each fills a phone, its own frame, under none of the four */

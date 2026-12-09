@@ -44,6 +44,9 @@ importers:
       '@kolkrabbi/kol-icons':
         specifier: workspace:*
         version: link:../../packages/icons
+      '@kolkrabbi/kol-print':
+        specifier: workspace:*
+        version: link:../../packages/print
       '@kolkrabbi/kol-search':
         specifier: workspace:*
         version: link:../../packages/search
@@ -131,7 +134,7 @@ importers:
         version: link:../../packages/store
       '@kolkrabbi/kol-styleguide':
         specifier: 0.33.0
-        version: 0.33.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-framework@packages+framework)(@kolkrabbi/kol-icons@packages+icons)(@kolkrabbi/kol-print@0.1.1)(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        version: 0.33.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-framework@packages+framework)(@kolkrabbi/kol-icons@packages+icons)(@kolkrabbi/kol-print@0.2.0(@kolkrabbi/kol-component@packages+component)(react@19.2.7))(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@kolkrabbi/kol-theme':
         specifier: workspace:*
         version: link:../../packages/theme
@@ -559,6 +562,9 @@ importers:
       '@codemirror/view':
         specifier: 6.43.15
         version: 6.43.15
+      '@kolkrabbi/kol-resume':
+        specifier: ^0.2.2
+        version: 0.2.2(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-styleguide@0.35.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-framework@packages+framework)(@kolkrabbi/kol-icons@packages+icons)(@kolkrabbi/kol-markdown@packages+markdown)(@kolkrabbi/kol-print@packages+print)(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react-router-dom@7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)
       '@kolkrabbi/kol-search':
         specifier: workspace:^
         version: link:../search
@@ -580,6 +586,9 @@ importers:
       react-syntax-highlighter:
         specifier: 16.1.1
         version: 16.1.1(react@19.2.7)
+      yaml:
+        specifier: ^2.9.0
+        version: 2.9.1
     devDependencies:
       '@kolkrabbi/kol-component':
         specifier: workspace:^
@@ -590,9 +599,18 @@ importers:
       '@kolkrabbi/kol-icons':
         specifier: workspace:^
         version: link:../icons
+      '@kolkrabbi/kol-markdown':
+        specifier: workspace:^
+        version: link:../markdown
+      '@kolkrabbi/kol-print':
+        specifier: workspace:^
+        version: link:../print
       '@kolkrabbi/kol-shell':
         specifier: workspace:^
         version: link:../shell
+      '@kolkrabbi/kol-styleguide':
+        specifier: ^0.35.0
+        version: 0.35.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-framework@packages+framework)(@kolkrabbi/kol-icons@packages+icons)(@kolkrabbi/kol-markdown@packages+markdown)(@kolkrabbi/kol-print@packages+print)(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@kolkrabbi/kol-theme':
         specifier: workspace:^
         version: link:../theme
@@ -699,6 +717,25 @@ importers:
       '@kolkrabbi/kol-theme':
         specifier: workspace:^
         version: link:../theme
+
+  packages/print:
+    dependencies:
+      docx:
+        specifier: ^9.14.0
+        version: 9.15.0
+      marked:
+        specifier: ^16.0.0
+        version: 16.4.2
+      node-html-parser:
+        specifier: ^9.0.5
+        version: 9.0.5
+      react:
+        specifier: ^18.3.0 || ^19.0.0
+        version: 19.2.7
+    devDependencies:
+      '@kolkrabbi/kol-component':
+        specifier: workspace:^
+        version: link:../component
 
   packages/scrape: {}
 
@@ -1607,9 +1644,32 @@ packages:
     peerDependencies:
       react: ^18.3.0 || ^19.0.0
 
-  '@kolkrabbi/kol-print@0.1.1':
-    resolution: {integrity: sha512-yoE+V4QzDrA4pvtA9vMKPbvxy3Hz7KQAupJzOiZljb8qEfZsMsbvARiEeE2u6g6dNV9If+vPZSTsY8yewH7ThQ==}
+  '@kolkrabbi/kol-print@0.2.0':
+    resolution: {integrity: sha512-R7BsSdXC+w4LH8ONlBeLHb+72txl4jM/n+2YcCqaxgkcyWCcWWEB1RfgLaYhJB+RHz8kRkRc98kRlhGn+VqZpw==}
     hasBin: true
+    peerDependencies:
+      '@kolkrabbi/kol-component': '>=0.379.0'
+      react: ^18.3.0 || ^19.0.0
+    peerDependenciesMeta:
+      '@kolkrabbi/kol-component':
+        optional: true
+      react:
+        optional: true
+
+  '@kolkrabbi/kol-resume@0.2.2':
+    resolution: {integrity: sha512-j5ZmHpuENy/0xj9QHz17y+ksxJU4AbQVvt2E5/Kl/PvHhQHTeBJ653EEEzf7khhzgbHwtU51cHjoIUih+5NgXw==}
+    hasBin: true
+    peerDependencies:
+      '@kolkrabbi/kol-component': '>=0.345.0'
+      '@kolkrabbi/kol-styleguide': '>=0.14.0'
+      '@kolkrabbi/kol-theme': '>=0.226.0'
+      puppeteer-core: '>=22.0.0'
+      react: ^18.3.0 || ^19.0.0
+      react-dom: ^18.3.0 || ^19.0.0
+      react-router-dom: '>=6.20.0'
+    peerDependenciesMeta:
+      puppeteer-core:
+        optional: true
 
   '@kolkrabbi/kol-styleguide@0.33.0':
     resolution: {integrity: sha512-pU3NS+RZK0WopBkSy+Lv9t7HzZKpthLmJsHs7Zb2EURD1mzwyux+nTSxkCejP5EPHeCM9WdxNvqVJ5lryGd8uQ==}
@@ -1618,6 +1678,18 @@ packages:
       '@kolkrabbi/kol-framework': '>=0.66.0'
       '@kolkrabbi/kol-icons': '>=0.68.0'
       '@kolkrabbi/kol-print': '>=0.1.0'
+      '@kolkrabbi/kol-theme': '>=0.252.0'
+      react: ^18.3.0 || ^19.0.0
+      react-dom: ^18.3.0 || ^19.0.0
+
+  '@kolkrabbi/kol-styleguide@0.35.0':
+    resolution: {integrity: sha512-1BrigIRpqFpG4OIMu6qu1v2S+Plw+3MOlf9W6LxBaW2PY2i3IV4vZ+3ddUqOv3Xcwz1EvLLA72UcpscHrhiv0g==}
+    peerDependencies:
+      '@kolkrabbi/kol-component': '>=0.379.0'
+      '@kolkrabbi/kol-framework': '>=0.74.0'
+      '@kolkrabbi/kol-icons': '>=0.68.0'
+      '@kolkrabbi/kol-markdown': '>=0.2.0'
+      '@kolkrabbi/kol-print': '>=0.2.0'
       '@kolkrabbi/kol-theme': '>=0.252.0'
       react: ^18.3.0 || ^19.0.0
       react-dom: ^18.3.0 || ^19.0.0
@@ -5503,18 +5575,42 @@ snapshots:
     dependencies:
       react: 19.2.7
 
-  '@kolkrabbi/kol-print@0.1.1':
+  '@kolkrabbi/kol-print@0.2.0(@kolkrabbi/kol-component@packages+component)(react@19.2.7)':
     dependencies:
       docx: 9.15.0
       marked: 16.4.2
       node-html-parser: 9.0.5
+    optionalDependencies:
+      '@kolkrabbi/kol-component': link:packages/component
+      react: 19.2.7
 
-  '@kolkrabbi/kol-styleguide@0.33.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-framework@packages+framework)(@kolkrabbi/kol-icons@packages+icons)(@kolkrabbi/kol-print@0.1.1)(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+  '@kolkrabbi/kol-resume@0.2.2(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-styleguide@0.35.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-framework@packages+framework)(@kolkrabbi/kol-icons@packages+icons)(@kolkrabbi/kol-markdown@packages+markdown)(@kolkrabbi/kol-print@packages+print)(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react-router-dom@7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7))(react@19.2.7)':
+    dependencies:
+      '@kolkrabbi/kol-component': link:packages/component
+      '@kolkrabbi/kol-styleguide': 0.35.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-framework@packages+framework)(@kolkrabbi/kol-icons@packages+icons)(@kolkrabbi/kol-markdown@packages+markdown)(@kolkrabbi/kol-print@packages+print)(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@kolkrabbi/kol-theme': link:packages/theme
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
+      react-router-dom: 7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      yaml: 2.9.1
+
+  '@kolkrabbi/kol-styleguide@0.33.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-framework@packages+framework)(@kolkrabbi/kol-icons@packages+icons)(@kolkrabbi/kol-print@0.2.0(@kolkrabbi/kol-component@packages+component)(react@19.2.7))(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
     dependencies:
       '@kolkrabbi/kol-component': link:packages/component
       '@kolkrabbi/kol-framework': link:packages/framework
       '@kolkrabbi/kol-icons': link:packages/icons
-      '@kolkrabbi/kol-print': 0.1.1
+      '@kolkrabbi/kol-print': 0.2.0(@kolkrabbi/kol-component@packages+component)(react@19.2.7)
+      '@kolkrabbi/kol-theme': link:packages/theme
+      react: 19.2.7
+      react-dom: 19.2.7(react@19.2.7)
+
+  '@kolkrabbi/kol-styleguide@0.35.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-framework@packages+framework)(@kolkrabbi/kol-icons@packages+icons)(@kolkrabbi/kol-markdown@packages+markdown)(@kolkrabbi/kol-print@packages+print)(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+    dependencies:
+      '@kolkrabbi/kol-component': link:packages/component
+      '@kolkrabbi/kol-framework': link:packages/framework
+      '@kolkrabbi/kol-icons': link:packages/icons
+      '@kolkrabbi/kol-markdown': link:packages/markdown
+      '@kolkrabbi/kol-print': link:packages/print
       '@kolkrabbi/kol-theme': link:packages/theme
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)
@@ -6217,7 +6313,7 @@ snapshots:
 
   '@types/set-cookie-parser@2.4.10':
     dependencies:
-      '@types/node': 12.20.55
+      '@types/node': 26.6.6
 
   '@types/statuses@2.0.6': {}
 
@@ -8938,8 +9034,7 @@ snapshots:
 
   yallist@3.1.1: {}
 
-  yaml@2.9.1:
-    optional: true
+  yaml@2.9.1: {}
 
   yargs-parser@21.1.1: {}
 

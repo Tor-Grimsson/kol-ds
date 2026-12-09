@@ -12,8 +12,8 @@ import FoundationsTones from './pages/FoundationsTones'
 import IconsGallery from './pages/IconsGallery'
 import { lazy, Suspense } from 'react'
 /* dev only — the icon treatment viewer; the dead branch drops it (and its data) from the production build */
-const IconTreatment = import.meta.env.DEV ? lazy(() => import('./pages/IconTreatment.jsx')) : null
 import ComponentPage from './pages/ComponentPage'
+import HardwareModules from './pages/HardwareModules'
 import Components, { TierHome, FunctionHome } from './pages/Components'
 import Blocks from './pages/Blocks'
 import BlockPage from './pages/BlockPage'
@@ -145,6 +145,8 @@ export default function App() {
         <Route path="/components/group-by" element={<GroupBy />} />
         <Route path="/components/tier/:tier" element={<TierHome />} />
         <Route path="/components/function/:fn" element={<FunctionHome />} />
+        {/* kol-hardware's module faces, one page (plan-2026-12-09-folio-tickets-and-leftovers 2.1); a static segment outranks :slug */}
+        <Route path="/components/modules" element={<HardwareModules />} />
         <Route path="/components/:slug" element={<ComponentPage />} />
         <Route path="/modules" element={<Blocks />} />
         {/* the page layer (W6, 2026-10-17): templates and the blocks their bodies are made of */}
@@ -234,7 +236,6 @@ export default function App() {
           chess-consumer mirror (1:1 stand-in for the kol-chess app). */}
       {import.meta.env.DEV && <Route path="/demo" element={<Demo />} />}
       {/* the icon treatment viewer (2026-10-31) — bare, outside the shell: user "I dont want to be in some layout" */}
-      {import.meta.env.DEV && <Route path="/demo/icon-treatment" element={<Suspense fallback={null}><IconTreatment /></Suspense>} />}
     </Routes>
   )
 }

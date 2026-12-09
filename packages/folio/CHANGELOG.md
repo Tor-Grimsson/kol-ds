@@ -1,5 +1,13 @@
 # @kolkrabbi/kol-folio
 
+
+## 0.5.0 — 2026-12-09
+
+- **Features** (plan-2026-12-09-folio-tickets-and-leftovers W1): a place in the library's rail and a route under `base` each.
+- **`dashboard`**: the host's board as a Dashboard place, Folio's frame around it (kol-website's FolioDashboardSlot).
+- **Resume**: when the host's library has a `resume` shelf, its documents (bio, timeline, letters, projects) become kol-resume's Source, Library and treatments under `/resume`, Source and Library rows under it (FolioResumeFeature). New dependencies: kol-resume, yaml; peer kol-styleguide >=0.35.0.
+- **Print**: kol-print's PrintStudio as Folio's own Print place; every document has a Print action; `print` takes the studio's details. Peer kol-print >=0.2.0.
+- **Brand-book reader**: a document with `type: brand` or the `type/brand-book` tag draws ramp tables as swatches, embeds as an asset grid and the type tables as specimens (FolioBrandBookMode); `docs/03-embeds.md` ships with the package.
 ## 0.3.2 — 2026-12-09
 
 - Fix, found by kol-fxr: Size and Style set nothing on a selected word, from the tool row or the Format menu (Chrome drops the marked span `insertHTML` put in). The browser wraps the selection itself now and the spans it made take the style: one undo step, the selection kept, a selection across paragraphs wrapped per paragraph. Checked in Chromium on a bare page.

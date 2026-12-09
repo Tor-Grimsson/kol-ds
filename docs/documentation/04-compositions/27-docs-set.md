@@ -36,7 +36,8 @@ One page, three pieces. The showcase draws it at `/sets/docs`.
 | The page | `ReaderPage` | kol-shell |
 | The left rail | `DocsRail` | kol-shell |
 | The front page's cards | `DocsCards` | kol-shell |
-| Callouts | `MarkdownBody` | kol-framework |
+| The top rail, search field, front page, Copy page | `DocsTopRail`, `DocsSearchField`, `DocsHome`, `DocsCopyPage` | kol-shell |
+| Callouts, a ```feature line (`featureOf`), in-app links in place | `MarkdownBody` | kol-framework |
 | The text style | `data-markdown="docs"` (`variant="docs"`) | kol-theme, kol-framework |
 
 ## Use

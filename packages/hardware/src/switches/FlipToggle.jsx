@@ -42,7 +42,7 @@ export default function FlipToggle({ value, onChange, labelA, labelB, labelC, va
       style={{ display: 'flex', flexDirection: isHorizontal ? 'row' : 'column', alignItems: 'center', gap: 2, cursor: 'pointer', userSelect: 'none' }}
     >
       {labelA && (
-        <span className="kol-helper-8 text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>
+        <span className="kol-hw-label text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>
           {labelA}
         </span>
       )}
@@ -51,9 +51,9 @@ export default function FlipToggle({ value, onChange, labelA, labelB, labelC, va
         height: trackH,
         borderRadius: 4,
         backgroundColor: 'var(--kol-ctl-hw-cap)',
-        border: '1px solid var(--kol-ctl-hw-cap-edge)',
+        border: 'var(--kol-hw-line) solid var(--kol-ctl-hw-cap-edge)',
         position: 'relative',
-        boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.5)',
+        boxShadow: 'var(--kol-hw-shadow-well)',
       }}>
         <div style={{
           width: thumbW,
@@ -62,16 +62,16 @@ export default function FlipToggle({ value, onChange, labelA, labelB, labelC, va
           backgroundColor: 'var(--kol-ctl-hw-on-cap)',
           position: 'absolute',
           ...thumbPos,
-          boxShadow: '0 1px 2px rgba(0,0,0,0.3)',
+          boxShadow: 'var(--kol-hw-shadow-thumb)',
         }} />
       </div>
       {labelB && (
-        <span className="kol-helper-8 text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>
+        <span className="kol-hw-label text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>
           {labelB}
         </span>
       )}
       {labelC && (
-        <span className="kol-helper-8 text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>
+        <span className="kol-hw-label text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>
           {labelC}
         </span>
       )}

@@ -5,8 +5,9 @@
    `place`: the lit row ('all', 'reading', a shelf id); `crumbs`: the top bar's path; `actions`: the top bar's right;
    `rail`: a node in place of the places (the reader's contents); `bar`: false draws no top bar (the writer has its own).
    The search field filters the library in place (`?q=`, from any screen); ⌘K opens the search over every text. */
-import { useMemo, useRef, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { features } from './features.js'
+import { Fragment, useMemo, useRef, useState } from 'react'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { CatalogPage } from '@kolkrabbi/kol-shell'
 import { Avatar, Breadcrumb, Button, Input, Menu, MenuTrigger, NavRow, Rail, ShortcutsOverlay, Tooltip } from '@kolkrabbi/kol-component'
 import { SHELVES, VOLUMES } from './shelf.js'
@@ -65,6 +66,7 @@ export default function FolioBrowser({ place, crumbs = [], actions, rail, bar = 
   const s = useSettings()
   useKolboxScope(s.theme)
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const [params] = useSearchParams()
   const q = params.get('q') ?? ''
   const [searching, setSearching] = useState(false)
@@ -106,6 +108,13 @@ export default function FolioBrowser({ place, crumbs = [], actions, rail, bar = 
           {rail ?? (
             <>
               {places.map((p) => <NavRow key={p.id} icon={p.icon} label={p.label} count={p.count} selected={place === p.id} onClick={() => go(p.to)} />)}
+              {features().map((f) => (
+                <Fragment key={f.id}>
+                  <NavRow icon={f.icon} label={f.label} selected={place === f.id && !f.children} onClick={() => go(f.path)} />
+                  {/* a lit feature's own pages under it, as kol-studio's Resume had Source and Library */}
+                  {place === f.id && f.children?.map((c) => <NavRow key={c.path} size="xs" label={c.label} className="pl-7" selected={pathname === c.path} onClick={() => go(c.path)} />)}
+                </Fragment>
+              ))}
               <p className="kol-ui-help px-2 pb-1 pt-4 text-oq-64">Shelves</p>
               {SHELVES.map((sh) => <NavRow key={sh.id} icon="folder" label={sh.label} count={count(sh.id)} selected={place === sh.id} onClick={() => go(`/?shelf=${sh.id}`)} />)}
             </>

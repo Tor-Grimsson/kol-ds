@@ -20,6 +20,7 @@ export const CLASSES = [
   { n: 4, id: 'schooling', label: 'Schooling', note: 'Theses, Erasmus, coursework, catalogues', tone: 'var(--kol-palette-purple-light)', deep: 'var(--kol-palette-purple)' },
   { n: 5, id: 'work', label: 'Work', note: 'Artworks, music, posters, programmes, notes', tone: 'var(--kol-palette-green-light)', deep: 'var(--kol-palette-green)' },
   { n: 6, id: 'press', label: 'Press', note: 'Articles, reviews, interviews, replies', tone: 'var(--kol-palette-red-light)', deep: 'var(--kol-palette-red)' },
+  { n: 7, id: 'resume', label: 'Resume', note: 'Bio, timeline, letters and projects the resume is built from', tone: 'var(--kol-palette-yellow-light)', deep: 'var(--kol-palette-yellow)' },
 ]
 const BY_N = Object.fromEntries(CLASSES.map((c) => [c.n, c]))
 
@@ -35,6 +36,7 @@ const KIND = {
 /* no kind word → a known prefix, else the folder decides (class + spine code); the deepest matching folder wins */
 const PREFIX = { 'tsh-review': [6, 'REV'], 'tsh-bio': [5, 'BIO'], 'stef-': [3, 'REG'] }
 const FOLDER = {
+  resume: [7, 'RES'],
   'business/bio': [2, 'BIO'], business: [1, 'DOC'],
   'archive/docs-about': [2, 'ABT'], 'archive/docs-cv': [2, 'CV'], 'archive/docs-lhi': [4, 'CRS'],
   'archive/docs-lhi/lhi-ritgerdir': [4, 'ESS'], 'archive/docs-lhi/lhi-verkefni': [4, 'ASG'], 'archive/docs-lhi/lhi-rasmus': [4, 'ERA'],
@@ -63,6 +65,7 @@ const VAULT_SHELF = { studio: 1, self: 2, work: 5 }
 for (const [id, b] of Object.entries(VAULT_BOOKS)) FOLDER[`vault/${id}`] = [VAULT_SHELF[b.shelf] ?? 5, b.code ?? 'DOC']
 
 const TOOLS = ['letters', 'portfolio', 'studio', 'prints', 'opportunities'].map((name) => [name, plain(name)])
+const RESUME = documentLibrary(glob(/^data\/resume\/.+\.md$/), { base: 'resume', root: 'data/resume/' })
 
 /* DATES the file name does not carry (plan record-library W1.2, 2026-11-03) — each from a source, none guessed:
  * printed on the clipping (OCR text), or the Records row the article is (data/records/timeline.json). The Records row is
@@ -128,13 +131,14 @@ export const BOOKS = [
   ...archive.map((r) => shelve(r, 'founder')),
   ...BUSINESS.rows.map((r) => shelve(r, 'business')),
   ...TOOLS.flatMap(([name, lib]) => lib.rows.map((r) => shelve(r, name))),
+  ...RESUME.rows.map((r) => shelve(r, 'resume')),
   ...VAULT.rows.map((r) => shelve(r, 'vault')),
 ].sort((a, b) => a.sortKey.localeCompare(b.sortKey))
 
 /* the reference desk — the registry is the librarian's card index, not stock */
 export const REFERENCE = FOUNDER.rows.filter((r) => r.id.startsWith('registry/'))
 
-export const LIBRARIES = { documents: DOCUMENTS, founder: FOUNDER, business: BUSINESS, vault: VAULT, ...Object.fromEntries(TOOLS) }
+export const LIBRARIES = { documents: DOCUMENTS, founder: FOUNDER, business: BUSINESS, vault: VAULT, resume: RESUME, ...Object.fromEntries(TOOLS) }
 
 /* THE LIBRARY AS ONE documentLibrary (plan record-library W2.1, 2026-11-03): a "folder" is a shelf — the six classes, then
  * the reference desk — so kol-styleguide's DocumentLibrary draws a table per shelf and DocumentView opens a document, the

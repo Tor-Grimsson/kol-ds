@@ -33,7 +33,7 @@ Cause: not traced. Guess to confirm first: Default sets its controls in mono and
 His point: *"where is the blue? didnt we decide the blue was also accent in default? this is yellow."* (the selected card's ring, the tag links, the player's handle).
 - **Ruled 2026-12-09: *"blue everywhere."*** Default's accent token (kol-theme) becomes the blue Kolbox uses, for every app, not a folio override.
 - **Built:** kol-theme's root accent is #0d99ff light, #0c8ce9 dark (was the surface ink). Folio and the showcase load kol-brand-color.css, which sets the Kolkrabbi yellow over it; folio's frame now hands that back on Default as it already did on Kolbox. The showcase still wears the yellow brand: not touched.
-- **Missed, fixed 2026-12-09** (his: *"kolbox has blue. Ive already said default should take blue as well"*): the primary Button's fill (`--kol-btn-primary-*`) read the accent on Kolbox only; on Default it fell back to the subtle fill. The seven tokens are on `:root` now (`kol-components-atoms.css`). Not seen in a browser.
+- **Missed, fixed 2026-12-09** (his: *"kolbox has blue. Ive already said default should take blue as well"*): the primary Button's fill (`--kol-btn-primary-*`) read the accent on Kolbox only; on Default it fell back to the subtle fill. The seven tokens are on `:root` now (`kol-components-atoms.css`). Seen 2026-12-09: `_local/tmp/217-unseen-phases/folio-review-2-2.2.png`.
 - Acceptance: on Default, `--kol-accent-primary` computes to the same colour as on Kolbox; the selected card's ring, a tag link and the player's handle read it (3 of 3).
 
 ## W3 — Folio's rail and settings
@@ -100,7 +100,7 @@ Cause: the writer came from fxr with its own frame, a full-height strip holding 
 His points: *"media has theme in [the settings] and call it skin. is there no consistency?"*, then *"fxr doesnt draw setting rail. and neither will folio. … look at the … reference FXR"* (fxr.kolkrabbi.io/#/editor, Display settings).
 Reference, fxr's window: a centred window titled, a full-width segmented track (Settings, Shortcuts, About), sections split by a rule, each row a label at the left and its control in one right column, Display holding **Mode** and **Style** as Dropdowns, the reset key in the foot.
 
-- **Built:** read against fxr's source (`kol-fxr/src/editor/shell/windows/WindowSettings.jsx`): the track 8 over the body, each section padding itself so its rule runs the window's full width, a rule over the first section too (`HubSettingsRail.jsx` window branch, `kol-components-shell.css`). Words were already Mode and Style. Not looked at in a browser.
+- **Built:** read against fxr's source (`kol-fxr/src/editor/shell/windows/WindowSettings.jsx`): the track 8 over the body, each section padding itself so its rule runs the window's full width, a rule over the first section too (`HubSettingsRail.jsx` window branch, `kol-components-shell.css`). Words were already Mode and Style. Seen 2026-12-09: `_local/tmp/217-unseen-phases/folio-review-2-6.1.png`.
 - Folio's settings window matches fxr's anatomy above, words included (Mode, Style).
 - Acceptance: folio's window, read in the browser: title, track, first section heading and first row within 1px of fxr's screenshot at the same scale; Display reads Mode and Style.
 
@@ -160,7 +160,7 @@ Cause: `index.css:55-100` declares fxr's 12 colour names (`ground`, `panel`, `fi
 His word 2026-12-09: *"gates dont run."* These are proposed, each waiting on his yes.
 
 ### 8.1 — KOL's colours as Tailwind colours live in kol-theme — ✅ built 2026-12-09
-- **Built:** the 8 names are an `@theme inline` in `packages/theme/kol-color.css`, after the status colours; folio's copy is in `_local/retired/183-folio-fxr-names/kol-names-block.css.txt`. Not run in a browser.
+- **Built:** the 8 names are an `@theme inline` in `packages/theme/kol-color.css`, after the status colours; folio's copy is in `_local/retired/183-folio-fxr-names/kol-names-block.css.txt`. Seen 2026-12-09: `_local/tmp/217-unseen-phases/folio-review-2-8.1.png`.
 Cause: KOL's own colour classes take no variant (`hover:`, `before:`), so 7.7 left an 8-line `@theme inline` of KOL token names in `apps/folio/src/index.css`.
 - The block moves to kol-theme, beside its `--color-ui-error` in `kol-color.css`; folio's copy goes to `_local/retired/`.
 - Acceptance: 0 `@theme` colour entries in `apps/folio/src/index.css` outside folio's reader set; the 8 names declared once, in kol-theme.
@@ -184,7 +184,7 @@ Cause: W7 aligned names (class, token, part), not the size each call site passes
 - **Built 2026-12-09:** New document (`FolioShelf.jsx:79`) and the reader's three top bar buttons (`FolioDocument.jsx:154-160`) from `lg` to `sm`, as media's Use.
 - Left, 3 at `lg`: Export (`FolioWrite.jsx:864`), the Folio menu and the theme toggle in the rail head (`Browser.jsx:42`, `:48`).
 - Left, 4 at `md`: the format tabs (`FolioWrite.jsx:842`), and three search fields (`EditorChrome.jsx:73`, `Browser.jsx:104`, `Rich.jsx:176`).
-- **Built, all seven to `sm`:** read against media's Use (`MediaPicker.jsx:161`, `sm`), media's search field (`MediaLibraryPages.jsx:2671`, `SearchInput size="sm"`) and the tabs track's own default (`TabsRow.jsx:108`, `sm`). 0 `lg` and 0 `md` left in `apps/folio/src`. Not seen in a browser.
+- **Built, all seven to `sm`:** read against media's Use (`MediaPicker.jsx:161`, `sm`), media's search field (`MediaLibraryPages.jsx:2671`, `SearchInput size="sm"`) and the tabs track's own default (`TabsRow.jsx:108`, `sm`). 0 `lg` and 0 `md` left in `apps/folio/src`. Seen 2026-12-09: `_local/tmp/217-unseen-phases/folio-review-2-9.1.png`.
 - **Missed, fixed 2026-12-09** (his: the rail's Settings key and its ⌘, *"why is it soo big?"*): the count read only controls that pass a size. A Button, ButtonSplit or Dropdown that passes none is `md`, 24 on Kolbox and 32 on Default with the larger type; folio had 27 of them. All 27 pass `sm` now. 0 unsized Button, ButtonSplit or Dropdown in `apps/folio/src`.
 - Each goes to `sm`, unless media passes a bigger size to the same part for the same job; then folio passes media's. The media call it was read against is named beside each change.
 - Acceptance: 0 `size="lg"` in `apps/folio/src`; every `size="md"` left has the media call site that passes `md` for that job written beside it in this phase.
@@ -196,33 +196,33 @@ Cause: W7 aligned names (class, token, part), not the size each call site passes
 ### 10.1 — The primary button is blue on Default — ✅ built 2026-12-09
 His point: *"what controls the buttons color? kolbox has blue. Ive already said default should take blue as well. why is it not aligned?"*
 Cause: 2.2 changed what colour the accent is, and never checked which parts read it on Default. The primary Button's fill (`--kol-btn-primary-*`) was set to the accent inside Kolbox's block only.
-- **Built:** the seven tokens are on `:root` (`packages/theme/kol-components-atoms.css`). Every Default primary button takes it, media's Use included. Not seen in a browser.
+- **Built:** the seven tokens are on `:root` (`packages/theme/kol-components-atoms.css`). Every Default primary button takes it, media's Use included. Seen 2026-12-09: `_local/tmp/217-unseen-phases/folio-review-2-10.1.png`.
 - Acceptance: `--kol-btn-primary-bg` declared once, on `:root`, as the accent.
 
 ### 10.2 — A tooltip in folio's rail head stands at the left — ✅ built 2026-12-09
 His point: *"label on left … different label left … label below … what controls this?"*
 Cause: one part, KOL's `Tooltip` (`packages/component/src/utilities/Popover.jsx`). Its side is under by default and left inside a rail, a rail's head excepted; it knew a head by `data-rail-head`, and folio's head (and KOL's `HomeRail`) is marked `data-rail-header`. Its look is the skin's (Default the mono plate on a hairline, Kolbox the dark Inter tip).
-- **Built:** the Tooltip knows a head by either marker. Not seen in a browser.
+- **Built:** the Tooltip knows a head by either marker. Seen 2026-12-09: `_local/tmp/217-unseen-phases/folio-review-2-10.2.png`.
 - Acceptance: 1 selector in `Popover.jsx` naming both markers.
 
 ### 10.3 — A two-option choice is a dropdown in the settings window — ✅ built 2026-12-09
 His point: *"mode and style are dropdowns? why? while media has tabsrow, and some other binary choices have toggle?"*
 Cause: the shared window (`HubSettingsRail`) copies fxr's, where Mode and Style are Dropdowns; a `choice` row always draws `SettingsChoice`, a Dropdown, whatever its option count.
-- **Built:** in `HubSettingsRail`'s window, a `choice` row with two options draws `TabsRow variant="track" choice`; three or more keep the Dropdown. Folio's Mode (Light, Dark), Style, View and Order are tracks. Not seen in a browser.
+- **Built:** in `HubSettingsRail`'s window, a `choice` row with two options draws `TabsRow variant="track" choice`; three or more keep the Dropdown. Folio's Mode (Light, Dark), Style, View and Order are tracks. Seen 2026-12-09: `_local/tmp/217-unseen-phases/folio-review-2-10.3.png`.
 - Proposed: in the window, a `choice` row with two options draws the segmented track (`TabsRow variant="track"`), as media's old Default and Kolbox row did; three or more keep the Dropdown. In folio that is Mode, Style, View and Order; Sort by stays a Dropdown.
 - Acceptance: 0 Dropdowns in the window for a two-option row; the rule is in the shared part (1 place), not per app.
 
 ### 10.4 — Text size and Code zoom sit in settings — ✅ built 2026-12-09
 His point: *"why do we allow font base line to change in folio? and code zoom?"*
 Cause: Text size is the reader's old reading-size setting, carried into the window; Code zoom was added to the window in plan folio-cards, a second door to the zoom the writer's rail already holds.
-- **Built:** both rows and the reader's `--kol-md-scale` are in `_local/retired/184-folio-settings-size-zoom/`. 0 `QuantityInput` in `Chrome.jsx`. The `size` default stays in `settings.js`, read nowhere. Not seen in a browser.
+- **Built:** both rows and the reader's `--kol-md-scale` are in `_local/retired/184-folio-settings-size-zoom/`. 0 `QuantityInput` in `Chrome.jsx`. The `size` default stays in `settings.js`, read nowhere. Seen 2026-12-09: `_local/tmp/217-unseen-phases/folio-review-2-10.4.png`.
 - Proposed: both rows leave settings. Reading text is 16; the writer keeps its zoom in its rail. `size` and the row's code go to `_local/retired/`.
 - Acceptance: 0 `QuantityInput` in `Chrome.jsx`'s settings sections; `size` read nowhere in `apps/folio/src`.
 
 ### 10.5 — Folio asks for Dropdown's second build — ✅ built 2026-12-09
 His point: of the settings window's field and the home's Most recent: *"this is a type of dropdown outline … this is another? is it the same or different?"*
 Cause: KOL's `Dropdown` holds two builds. Unset, the one-piece select whose list continues its trigger (the settings window, media). With `fused={false}`, the field with a Menu under it, its own class and thinner chevron; folio passes it on all 10 of its Dropdowns, from fxr.
-- **Built:** 0 `fused={false}` in `apps/folio/src` (was 10). Not seen in a browser.
+- **Built:** 0 `fused={false}` in `apps/folio/src` (was 10). Reopened 2026-12-09: Most recent's open list cuts its own options to "Most re…" and "Call num…" (both skins), and `packages/folio/src/Writer.jsx` passes `fused={false}` 3 times.
 - **Broke, fixed 2026-12-09** (his: *"what the … is this?"*, the home's Most recent): four of those Dropdowns passed `size="xs"`, which the field build drew at its own type and the default build draws at the panel step's tiny type. All four are `sm` now, as W9's rule.
 - Proposed: folio drops `fused={false}` on all 10 and wears the default build, as media and the settings window do.
 - Acceptance: 0 `fused={false}` in `apps/folio/src`.
@@ -233,7 +233,7 @@ His points: *"again WHY does this keep happening? what is the acutal … issue??
 Cause: the two skins carry different size ladders (`packages/theme/kol-base-tokens.css`). Kolbox: xs, sm and md are 24, lg 32, one control text, one glyph size, 12 at the sides. Default: 22, 24, 32, 40, a text step, a glyph step and a padding step for each. An app built on Kolbox passes sizes that all look alike there; Default shows every one. W9 and its two misses fixed call sites, one screenshot at a time.
 
 ### 11.1 — Default's ladder is Kolbox's — ✅ built 2026-12-09
-- **Built:** `:root` holds 24, 24, 24, 32; glyphs 16, 16, 16, 20 and 16; 12 at the sides; one control text (the `l6` step). The glyph and padding lines left Kolbox's block. Kolbox keeps its own size line because a finger differs: on a coarse pointer Default goes back to the fixed ladder's touch steps (32, 32, 36, 40), Kolbox stays 24. Not seen in a browser.
+- **Built:** `:root` holds 24, 24, 24, 32; glyphs 16, 16, 16, 20 and 16; 12 at the sides; one control text (the `l6` step). The glyph and padding lines left Kolbox's block. Kolbox keeps its own size line because a finger differs: on a coarse pointer Default goes back to the fixed ladder's touch steps (32, 32, 36, 40), Kolbox stays 24. Seen 2026-12-09: `_local/tmp/217-unseen-phases/folio-review-2-11.1.png`.
 - In `kol-base-tokens.css`, Default's `--kol-size-*`, `--kol-glyph-solo-*`, `--kol-glyph-adj-*` and `--kol-ctl-px-*` take Kolbox's values (24, 24, 24, 32; glyphs 16, 16, 16, 20 and 16; 12 at the sides). The values are declared once, on `:root`; Kolbox's block keeps only what still differs.
 - Default's control text is one size at every step, the one its `sm` reads today (mono stays: the skins differ in font and colour, not size).
 - The coarse-pointer block (a finger's 32) stays as it is.
@@ -254,31 +254,31 @@ Cause: mine, twice. KOL's `md` Input is its search field, 32 in both skins by de
 ### 11.5 — Default has no face for the UI text roles — ✅ built 2026-12-09
 His point: of the reader rail's book title and "Chapter 1 of 13": *"why is this in inter in default?"*
 Cause: the same gap as 7.1's rows. `kol-ui-title`, `-section`, `-label`, `-help`, `-body` and `-document` read a font token Default never set, so each fell back to Inter.
-- **Built:** the six font tokens are mono on `:root` and Inter in Kolbox's block (`kol-base-tokens.css`). Not seen in a browser. Text a part sets with its own class (a card's caption) is not covered.
+- **Built:** the six font tokens are mono on `:root` and Inter in Kolbox's block (`kol-base-tokens.css`). Seen 2026-12-09: `_local/tmp/217-unseen-phases/folio-review-2-11.5.png`. Text a part sets with its own class (a card's caption) is not covered.
 - Acceptance: 6 `--kol-ui-*-font` tokens declared on `:root` as mono, 6 in Kolbox's block as sans.
 
 ### 11.6 — A long code block folds — ✅ built 2026-12-09
 His point: *"long codes in codeblock should fold or something."*
-- **Built:** KOL `CodeBlock`'s `header` build (the reader's fence, `packages/component/src/molecules/CodeBlock.jsx`) shows the first 12 lines of a longer block (24 at first; his "fold the code even futher"), with a key under it, "Show all N lines" and "Show less". Copy takes the whole text. Not seen in a browser.
+- **Built:** KOL `CodeBlock`'s `header` build (the reader's fence, `packages/component/src/molecules/CodeBlock.jsx`) shows the first 12 lines of a longer block (24 at first; his "fold the code even futher"), with a key under it, "Show all N lines" and "Show less". Copy takes the whole text. Seen 2026-12-09: `_local/tmp/217-unseen-phases/folio-review-2-11.6.png`.
 - Open: the reader's fence is the `header` build, carried from folio's old `Fence.jsx`; the showcase and the article page draw the default build. Two builds of one part (his *"where is this codeblock coming from"*).
 
 ### 11.7 — The reader's tags are KOL's Tag — ✅ built 2026-12-09
 His point: *"none of these are tags? yet they say tags? why are we not using tags?"*
-- **Built:** `FolioDocument.jsx`'s Tags row draws KOL `Tag` (`variant="secondary" size="sm"`, media's call), each pressing through to its search; was a blue text link. Not seen in a browser. Related stays links: those are books, not tags.
+- **Built:** `FolioDocument.jsx`'s Tags row draws KOL `Tag` (`variant="secondary" size="sm"`, media's call), each pressing through to its search; was a blue text link. Seen 2026-12-09: `_local/tmp/217-unseen-phases/folio-review-2-11.7.png`. Related stays links: those are books, not tags.
 
 ### 11.8 — Blue is for a few buttons and highlights, not links — ✅ built 2026-12-09
 His ruling: *"I accepted blue on a select few buttons, and highlights.. I never accepted it as a … global shorthand color on stuff like this.. use … white."*
-- **Built:** `FolioDocument.jsx`'s Related links and "Back to the library" draw in the text colour (`text-surface-on-primary`), not the accent. Not seen in a browser.
+- **Built:** `FolioDocument.jsx`'s Related links and "Back to the library" draw in the text colour (`text-surface-on-primary`), not the accent. Seen 2026-12-09: `_local/tmp/217-unseen-phases/folio-review-2-11.8.png`.
 - Left blue: links inside the body text (`LINK`, and the writer's page), the writer's syntax marks and the ruler's marker.
 
 ### 11.9 — The reader's text at four fifths — ✅ built 2026-12-09
 His point, twice: *"why is it so big?"*, *"why is this text … HUGE"*.
 Cause: the reader draws KOL's folio set at its Figma sizes (body 20, section 28, title 72) beside an interface at 11 to 13; 10.x removed the Text size setting, the one thing that scaled it.
-- **Built:** `apps/folio/src/index.css`: `[data-folio-browser] { --kol-md-scale: 0.8; }`. Body 16, section 22.4, title 57.6. kol-theme's styles untouched. Not seen in a browser.
+- **Built:** `apps/folio/src/index.css`: `[data-folio-browser] { --kol-md-scale: 0.8; }`. Body 16, section 22.4, title 57.6. kol-theme's styles untouched. Seen 2026-12-09: `_local/tmp/217-unseen-phases/folio-review-2-11.9.png`.
 
 ### 11.10 — The reader has a right rail — ✅ built 2026-12-09
 His point: *"look at all this space … why cant tags and related move to a right rail??? look at showcase"*, then fxr's docs (its On this page).
-- **Built:** `FolioDocument.jsx` draws KOL `Rail mode="docked" side="right"` beside the text: On this page (the headings, the left rail's `TreeRow`s moved over), Tags (KOL `Tag`), Related (`NavRow`). The left rail keeps the book and its chapters. No headings, tags or related: no rail. Old markup in `_local/retired/185-reader-tags-related-inline/`. Not seen in a browser.
+- **Built:** `FolioDocument.jsx` draws KOL `Rail mode="docked" side="right"` beside the text: On this page (the headings, the left rail's `TreeRow`s moved over), Tags (KOL `Tag`), Related (`NavRow`). The left rail keeps the book and its chapters. No headings, tags or related: no rail. Old markup in `_local/retired/185-reader-tags-related-inline/`. Seen 2026-12-09: `_local/tmp/217-unseen-phases/folio-review-2-11.10.png`.
 - Not used: the showcase's own `RightRail` (kol-workshop). It is a second rail family (`shell-rail-*`) with pins and quick actions; folio's rails are KOL `Rail` with `NavRow`.
 
 ### 11.3 — Who else changes
@@ -291,32 +291,32 @@ Four ideas put to him during the W11 review and not answered (his: *"what was un
 
 ### 12.1 — The reading column stays Inter on Default — ✅ built 2026-12-09
 Cause: 11.5 gave Default a mono face for the UI text roles on `:root`. The reader's date line and its previous and next titles are set in those roles (`kol-ui-help`, `kol-ui-title` in `FolioDocument.jsx`), so they went mono inside a column of Inter text.
-- **Built:** `apps/folio/src/index.css`: `[data-folio-text]` sets the six font tokens to the sans family. Not seen in a browser.
+- **Built:** `apps/folio/src/index.css`: `[data-folio-text]` sets the six font tokens to the sans family. Seen 2026-12-09: `_local/tmp/217-unseen-phases/folio-review-2-12.1.png`.
 - The six `--kol-ui-*-font` tokens are set back to Inter on the reading column (`[data-folio-text]`, in `apps/folio/src/index.css`), so the column is the document on both skins. The rails, the top bar and the controls keep mono.
 - Acceptance: under `[data-folio-text]` the six tokens resolve to the sans family on Default; 0 mono text in the column outside code.
 
 ### 12.2 — One code block — ✅ built 2026-12-09
 Cause: KOL `CodeBlock` has two builds (`packages/component/src/molecules/CodeBlock.jsx`). The showcase and the article page (`MarkdownPage.jsx:227`) draw the default; `MarkdownBody.jsx:101` and `FolioDocument.jsx` pass `header`, folio's old `Fence.jsx` carried in as an option.
-- **Built:** the fold is on the default build; `MarkdownBody` and `FolioDocument` dropped `header` and `dark`; the header build, its rules and the showcase preview's header variant are in `_local/retired/186-codeblock-header-build/`. `header`, `dark` and `variant="folio"` are still accepted and draw the one build, so kol-fxr's writer (it passes `header`) does not break; it changes look at the next publish. The code block follows the app's theme now, not the reader's own light or dark. The inventory row and the mdx prop row say so; the retirements ledger row is owed with 8.4's changelogs. Not seen in a browser.
+- **Built:** the fold is on the default build; `MarkdownBody` and `FolioDocument` dropped `header` and `dark`; the header build, its rules and the showcase preview's header variant are in `_local/retired/186-codeblock-header-build/`. `header`, `dark` and `variant="folio"` are still accepted and draw the one build, so kol-fxr's writer (it passes `header`) does not break; it changes look at the next publish. The code block follows the app's theme now, not the reader's own light or dark. The inventory row and the mdx prop row say so; the retirements ledger row is owed with 8.4's changelogs. Seen 2026-12-09: `_local/tmp/217-unseen-phases/folio-review-2-12.2.png`.
 - The fold (11.6) moves onto the default build. `MarkdownBody` and `FolioDocument` drop `header`. The `header` build and its `.kol-codeblock--header` rules go to `_local/retired/`.
 - Who else changes: every `MarkdownBody` reader, media's included.
 - Acceptance: 0 `header` on a `<CodeBlock` in `packages/` and `apps/`; 1 build in `CodeBlock.jsx`; a block over 12 lines folds in the default build.
 
 ### 12.3 — Links in the body text are not blue — ✅ built 2026-12-09
 Cause: his ruling in 11.8 (blue is for a few buttons and highlights). `FolioDocument.jsx:24`'s `LINK` and the writer's page (`Rich.jsx`, `[&_a]:text-accent-primary`) still draw a body link in the accent.
-- **Built:** `FolioDocument.jsx`'s `LINK` and `Rich.jsx`'s page links read `text-surface-on-primary`, underline kept. Not seen in a browser.
+- **Built:** `FolioDocument.jsx`'s `LINK` and `Rich.jsx`'s page links read `text-surface-on-primary`, underline kept. Reopened 2026-12-09: `packages/folio/src/Writer.jsx:843` draws its "In <bucket> ↗" link in `text-accent-primary` (came with the fxr writer).
 - Both draw in the text colour and keep the underline.
 - Acceptance: 0 `text-accent-primary` on a link in `apps/folio/src`; the writer's syntax marks and the ruler's marker keep it.
 
 ### 12.4 — The home's card captions on Default — ✅ built 2026-12-09
 Cause: not confirmed. 11.5 covers the UI text roles; a card's caption is set by the card part's own class, which may still fall back to Inter on Default.
-- **Built:** confirmed: `.kol-content-card-name` and `-meta` named no face. Both read `--kol-ui-row-font` (`kol-components-molecules.css`), mono on Default, Inter on Kolbox. Media's cards on Default move with it. Not seen in a browser.
+- **Built:** confirmed: `.kol-content-card-name` and `-meta` named no face. Both read `--kol-ui-row-font` (`kol-components-molecules.css`), mono on Default, Inter on Kolbox. Media's cards on Default move with it. Seen 2026-12-09: `_local/tmp/217-unseen-phases/folio-review-2-12.4.png`.
 - Read `ContentCard`'s caption rule in kol-theme. If it names no face for Default, it reads `--kol-ui-row-font`, as the rows do.
 - Acceptance: the caption's font resolves to mono under `:root` and to sans under Kolbox, read from the file. Nothing to build if it already does.
 
 ### 12.5 — On this page is KOL's DocsToc — ✅ built 2026-12-09
 Cause: 11.10 built the reader's On this page from `TreeRow`s, which do not mark the heading being read. KOL has the part: `DocsToc` (`packages/component/src/molecules/DocsToc.jsx`), the article page's, with the scroll spy.
-- **Built:** `FolioDocument.jsx` draws `DocsToc` on the headings, its spy rooted on `[data-folio-text]`, a press scrolling the column. 0 `TreeRow` left in the file. Not seen in a browser.
+- **Built:** `FolioDocument.jsx` draws `DocsToc` on the headings, its spy rooted on `[data-folio-text]`, a press scrolling the column. 0 `TreeRow` left in the file. Reopened 2026-12-09: scrolling the reader 7500px leaves On this page marked on its first heading, Pillars (`folio-review-2-12.5.png`).
 - `FolioDocument.jsx`'s On this page draws `DocsToc` on the reader's headings, its spy rooted on the reading column.
 - Acceptance: 0 `TreeRow` in the right rail; scrolling the text moves the marked heading.
 - fxr's docs page itself is not this plan's: plan-2026-12-08-ds-owns-the-ui W3.
@@ -327,7 +327,7 @@ His points: *"why is the codeblock black?"*; of inline code, *"why is the token 
 - **Inline code.** Cause: the folio set drew inline code at the body's size (t2); mono at the same size reads larger. **Built:** `--kol-md-code-size` is t4 in the folio set (16 in a 20 body; 12.8 in 16 at folio's four fifths), line height the paragraph's. It stays mono: it is code.
 - **The fold's key.** It was mono 12 (`kol-helper-12`) in both skins; it is the help role now (`kol-ui-help`), the skin's face.
 - **On this page in a rail.** Cause, mine: `DocsToc` rows are mono 14 by their class. **Built:** in a docked rail they wear the rail row's face, size and weight (`kol-components-molecules.css`).
-- Not seen in a browser.
+- Seen 2026-12-09: `_local/tmp/217-unseen-phases/folio-review-2-12.6.png`.
 
 ## W13 — The reader is out
 

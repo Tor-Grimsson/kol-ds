@@ -19,7 +19,7 @@ import useExpressionValue from './useExpressionValue.js'
  * The child gets `value` · `onChange` · `min` · `max` handed in. Under it, the readout: the label, then the value — click it
  * and type a number or an expression (`wave(t)`, `A * 0.5`), Enter commits, Escape cancels; alt-click clears a running one,
  * which reads in the accent. Right-click the control: None, then each source on the bus (`A`–`D` read as Expression A–D);
- * picking one runs it (the source's name IS the expression) and lights the 5px `--kol-ctl-led-red` dot.
+ * picking one runs it (the source's name IS the expression) and lights the `--kol-ctl-led-red` dot.
  *
  * @param {number}   value · {Function} onChange · {number} min · {number} max   the control's own
  * @param {string}   label        the readout's label
@@ -27,7 +27,7 @@ import useExpressionValue from './useExpressionValue.js'
  * @param {string[]} sources      the sources to offer, when not every bus key (defaults to the bus's keys)
  * @param {Object|Function} clock a transport (`createTransport()`) or `() => seconds` — what `t` is
  * @param {string|null} source    the assigned source, controlled; with `onSourceChange`. Uncontrolled, the wrapper keeps it
- * @param {'default'|'dense'} density  the readout's type: mirror's 10px mono, or `dense` at 8
+ * @param {'default'|'dense'} density  the readout's type: mirror's read role, or `dense` at the label role
  */
 const sourceLabel = (key) => (/^[A-D]$/.test(key) ? `Expression ${key}` : key)
 
@@ -45,17 +45,17 @@ function ModulationMenu({ x, y, sources, current, onSelect, onClose }) {
       ref={ref}
       role="menu"
       aria-label="Modulation"
-      className="flex flex-col bg-surface-secondary border border-fg-16 shadow-lg"
-      style={{ position: 'fixed', left: x, top: y, zIndex: 9999, borderRadius: '4px', minWidth: '100px', padding: '2px 0' }}
+      className="flex flex-col bg-surface-secondary border border-fg-16 py-0.5 shadow-lg"
+      style={{ position: 'fixed', left: x, top: y, zIndex: 9999, borderRadius: 'var(--kol-radius-4)', minWidth: 100 }}
     >
-      <div className="kol-helper-10 text-fg-32 px-2 py-1" style={{ borderBottom: '1px solid var(--kol-fg-08)' }}>Modulation</div>
+      <div className="kol-hw-tip text-fg-32 px-2 py-1" style={{ borderBottom: 'var(--kol-hw-line) solid var(--kol-fg-08)' }}>Modulation</div>
       {[{ id: null, label: 'None' }, ...sources.map((k) => ({ id: k, label: sourceLabel(k) }))].map((src) => (
         <button
           key={src.id ?? 'none'}
           type="button"
           role="menuitemradio"
           aria-checked={current === src.id}
-          className={`kol-helper-12 px-2 py-1 text-left cursor-pointer bg-transparent border-0 hover:bg-fg-08 ${current === src.id ? 'text-accent-primary' : 'text-fg-96'}`}
+          className={`kol-hw-head px-2 py-1 text-left cursor-pointer bg-transparent border-0 hover:bg-fg-08 ${current === src.id ? 'text-accent-primary' : 'text-fg-96'}`}
           onClick={() => { onSelect(src.id); onClose() }}
         >
           {src.label}
@@ -91,7 +91,7 @@ export default function Modulatable({ children, value = 0, onChange, min = 0, ma
         {mod && <span aria-label={`Modulated by ${sourceLabel(mod)}`} style={{ position: 'absolute', bottom: dense ? 2 : 4, right: 0, width: 5, height: 5, borderRadius: '50%', backgroundColor: 'var(--kol-ctl-led-red)' }} />}
       </div>
       {menu && createPortal(<ModulationMenu x={menu.x} y={menu.y} sources={sources} current={mod} onSelect={select} onClose={() => setMenu(null)} />, document.body)}
-      <div className={`flex items-center justify-center gap-1 w-full ${dense ? 'kol-helper-8' : ''}`} style={dense ? {} : { fontSize: '10px', fontFamily: 'var(--kol-font-family-mono)' }}>
+      <div className={`flex items-center justify-center gap-1 w-full ${dense ? 'kol-hw-label' : 'kol-hw-read'}`} style={dense ? undefined : { lineHeight: 'inherit' }}>
         {label && <span className="text-fg-64 uppercase">{label}</span>}
         <span className="text-fg-96" style={{ minWidth: 32, textAlign: 'right', display: 'inline-block', overflow: 'hidden' }}>
           {editing ? (
@@ -104,7 +104,7 @@ export default function Modulatable({ children, value = 0, onChange, min = 0, ma
               onKeyDown={(e) => { if (e.key === 'Enter') done(); if (e.key === 'Escape') setEditing(false) }}
               autoFocus
               className="bg-surface-tertiary"
-              style={{ width: '100%', height: 15, border: 'none', outline: 'none', color: 'inherit', fontSize: 'inherit', fontFamily: 'inherit', padding: 0, textAlign: 'right', borderRadius: 2, lineHeight: '15px' }}
+              style={{ width: '100%', height: 15, border: 'none', outline: 'none', color: 'inherit', fontSize: 'inherit', fontFamily: 'inherit', padding: 0, textAlign: 'right', borderRadius: 2, lineHeight: 'calc(var(--kol-hw-px) * 15)' }}
             />
           ) : (
             <button

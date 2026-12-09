@@ -103,6 +103,10 @@ Single-line chrome. Weight 500, no leading, letter-spaced. Each reads its Utilit
 | `.kol-card-excerpt` | `mono` | `14px` | 18px | 400 | — | — |
 | `.kol-card-value` | `mono` | `16px` | 22px | 500 | — | — |
 | `.kol-card-tag` | `mono` | `10px` | 1 | 500 | 0.1em | uppercase |
+| `.kol-hw-label` | `mono` (kolbox: the ui label font) | `8px` (kolbox 11) | 1 | 500 | — | — |
+| `.kol-hw-tip` | `mono` (kolbox: the ui label font) | `10px` (kolbox 11) | 1 | 500 | — | — |
+| `.kol-hw-head` | `mono` (kolbox: the ui section font) | `12px` (kolbox 11) | 1 | 500 | — | — |
+| `.kol-hw-read` | `mono` (kolbox: the ui value font) | `10px` | the mono step's | 400 | — | — |
 
 The `.kol-doc-*` values above are the doc half only. Their `.kol-prose` twins (code block, inline code, table, table head, caption, footer), every `.kol-prose` and `.kol-prose-*` class and the `.kol-sheet` rules take size and line height from the [[15-type-ramp|type ramp]], one step per role as listed in [[17-type-sets|type sets]] (since 2026-11-14).
 

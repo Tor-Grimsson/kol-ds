@@ -32,9 +32,17 @@ The maintenance home + npm host + showcase for the KOL design system. See `ARCHI
 
 KOL Figma pages follow `~/.claude/skills/kol-figma/PAGE-SETUP.md` (the kol-figma skill) by default: a guide since 2026-12-04, a departure is named in the report; util parts and `doc` colours hold without exception. Read it before any Figma brief; never restate it.
 
-## Current state (2026-12-09 evening — Figma img pages built)
+## Current state (2026-12-09 late night — Folio's features, kol-print home)
 
-plan-2026-12-09-figma-img-pages BUILT on his "go": 102 live screens on 13 img-* pages, the library's UI Views (media, folio, workshop, docs) and kol-fxr's Screens (home, editor, labs, monitor, write, type, phone, plus new Deck and Docs rows). Renders `_local/screenshots/095` to `107`; capture kit `_local/tmp/199-img-pages/tools/`. kol-folio 0.3.3 published (the writer crashed on a missing `Button` import); the lockfile fix for Vercel waits on his push. See `session-log/2026-12-09-figma-img-pages.md`.
+kol-folio 0.5.0 takes a dashboard, keeps a Resume over a `resume` shelf, prints through kol-print 0.2.0 (now published from here) and reads brand books; the module faces have `/components/modules`. Log: `session-log/2026-12-09-folio-tickets-and-leftovers.md`. Pushes due in kol-ds-ui, kol-branding and kol-fxr. The new views are on the Figma img-folio and img-workshop pages (renders `_local/screenshots/110`, `111`).
+
+## Current state (2026-12-09 night — fxr forks home, plan closed)
+
+Monitor's rack and all module faces are kol-hardware 0.13.1's; fxr keeps engines and wiring. Log: `session-log/2026-12-09-fxr-forks-w4.md`.
+
+## Current state (2026-12-09 night — fxr forks home, W3 closed)
+
+Every part kol-fxr drew itself in W3 is KOL's (kol-component 0.434.0, kol-shell 0.155.0, kol-theme 0.274.0, kol-framework 0.83.0, kol-hardware 0.12.0); fxr keeps engines and wiring. W4's rack and module faces are built, publish pending. Log: `session-log/2026-12-09-fxr-forks-w3.md`.
 
 ## 🏁 Current state (2026-12-09 night — DS-owns-the-UI closed, milestone)
 
@@ -45,14 +53,6 @@ plan-2026-12-08-ds-owns-the-ui is CLOSED and sealed. kol-fxr draws no part that 
 **Figma, his ruling 2026-12-09:** grab from fxr's Figma file `fxr--kol` (`uaSKxmR49yOgWg9c3fTwpi`), do not draw from scratch. The fxr parts the DS took over are drawn there; carry them into the library and correct against the code (plan-2026-12-09-figma-media-folio-workshop, last section).
 
 See `session-log/2026-12-09-figma-media-folio-workshop.md` and `plan-2026-12-09-figma-media-folio-workshop.md` (its foot logs what was not done and what was deleted). Library pages Media `3221:24459`, Folio `3382:6301`, Workshop `3384:45436` built from the live apps; retired masters on a new `_stash` page `3394:34551`. He is not satisfied with the result. Open: empty Media states, the Folio landing, the variable and component sync since 12-05, the audit on his yes. LAW from the session: dropping checks never drops a law; a brief holds only what was talked about.
-
-## Current state (2026-12-09 — showcase on the docs frame, kol-folio shipped)
-
-See `session-log/2026-12-09-showcase-on-docs-frame-and-kol-folio.md`. The showcase frame draws KOL's own rail rows, tabs and joined icon group on `--kol-page-ground`; ⌘, opens the settings window in the showcase, media and folio (`HubSettingsRail onOpen`). Published: theme 0.265.0, component 0.416.0, framework 0.81.0, shell 0.144.0, workshop 0.54.0, and the new `@kolkrabbi/kol-folio` 0.1.0 (Folio's screens out of `apps/folio`; the host passes `client` and `library`). **`apps/folio/src/lib` is record's catalogue and never goes in a package.** Gates 43 clean. All six are live on npm. Open: the type-classes plan; kol-website's `FolioFromPackage` ticket.
-
-## Current state (2026-12-08 late — W13 on his review, then published)
-
-His review found the Media window and the search wrong against the page and fxr; W13 (13.1 to 13.9 in `plan-2026-12-08-default-on-roles`) fixed them. The window draws the page's own listing, crumb row, count line, slider and search (`MediaLibraryBrowse` `chrome={false}` and `outlets`); the search is fxr's size, its type each skin's, its rows a date line from `created` and `modified`; a settings shortcut is the skin's key mark. PUBLISHED: kol-theme 0.264.0, kol-component 0.415.0, kol-search 0.4.0, kol-workshop 0.53.0; all 43 gates clean (three drop-ready aliases dropped, the publish gate allows no failing gate). A push is due; `kol-framework` 0.80.0 is unpublished and not this session's. LAW from the review: a part closes against his picture or its sibling on the page with one look, never on one skin measured against the other. See `session-log/2026-12-08-w13-window-search-published.md`.
 
 ## Repo standup (2026-06-15)
 

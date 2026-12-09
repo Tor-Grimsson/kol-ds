@@ -34,6 +34,18 @@
  *   value       12 / 400 / 16  mono   L6                                                    values in fields
  *   meta        10 / 400 / 14  mono                                                         metadata
  *
+ *
+ * HARDWARE TYPE (plan-2026-12-09-fxr-forks-home 4.2): four roles for a rack panel's own dense text, `.kol-hw-*`, set once
+ * per skin like the ui roles. Default's values are the helper and mono steps hardware used to name (u10 8, u8 10, u6 12,
+ * l8 10 mono), so Default does not move; Kolbox reads its own ui roles (the one 11 UI text, sans), single-line chrome at
+ * line height 1.
+ *
+ *   role   Default                  Kolbox                          use
+ *   label  mono 8 / 500 / .10em     ui label (sans 11)              a jack, toggle or switch's label, a silkscreen letter
+ *   tip    mono 10 / 500 / .10em    ui label (sans 11)              a module header, a handle, a tip, a menu head
+ *   head   mono 12 / 500 / .06em    ui section (sans 11)            a panel's heading, a menu item
+ *   read   mono 10 / 400 / 13       ui value (sans 11 / 16)         a readout, an empty line
+ *
  * Theme sets: kolbox, `value` (below). kolbox's title, label and list row weights are in kol-color.css (dark).
  */
 
@@ -46,6 +58,14 @@
   --kol-ui-help-text: 11px; --kol-ui-help-text-lh: 15px; --kol-ui-help-weight: 400;
   --kol-ui-value-weight: 400;
   --kol-ui-meta-text: 10px; --kol-ui-meta-text-lh: 14px; --kol-ui-meta-weight: 400;
+  /* the hardware roles' Default values: the steps hardware named before */
+  --kol-hw-label-font: var(--kol-font-family-mono); --kol-hw-label-text: var(--kol-ramp-size-u10); --kol-hw-label-text-lh: var(--kol-ramp-line-height-u10); --kol-hw-label-weight: 500; --kol-hw-label-text-ls: 0.10em;
+  --kol-hw-tip-font: var(--kol-font-family-mono); --kol-hw-tip-text: var(--kol-ramp-size-u8); --kol-hw-tip-text-lh: var(--kol-ramp-line-height-u8); --kol-hw-tip-weight: 500; --kol-hw-tip-text-ls: 0.10em;
+  --kol-hw-head-font: var(--kol-font-family-mono); --kol-hw-head-text: var(--kol-ramp-size-u6); --kol-hw-head-text-lh: var(--kol-ramp-line-height-u6); --kol-hw-head-weight: 500; --kol-hw-head-text-ls: 0.06em;
+  --kol-hw-read-font: var(--kol-font-family-mono); --kol-hw-read-text: var(--kol-ramp-size-l8); --kol-hw-read-text-lh: var(--kol-ramp-line-height-l8); --kol-hw-read-weight: 400; --kol-hw-read-text-ls: normal;
+  --kol-hw-micro-font: var(--kol-font-family-mono); --kol-hw-micro-text: var(--kol-ramp-size-u12); --kol-hw-micro-text-lh: 125%; --kol-hw-micro-weight: 500;
+  /* the scope's axis figures: a canvas font shorthand, read by SignalScope (a canvas cannot read var(); its old '9px var(--kol-font-family-mono)' never parsed and drew the canvas default, which Default keeps) */
+  --kol-hw-scope-font: 10px sans-serif;
 }
 
 /* kolbox's set. value: Figma's X, Y and rotation fields measure Inter 11 / 16 at 450 (his ruling 2026-12-05 on
@@ -66,6 +86,13 @@
   --kol-ui-header-dim-ink: color-mix(in srgb, var(--kol-surface-on-primary) 80%, transparent);
   --kol-ui-meta-font: var(--kol-font-family-sans); --kol-ui-meta-text: var(--kol-ui-text); --kol-ui-meta-text-lh: var(--kol-ui-text-lh);
   --kol-ui-meta-weight: 450; --kol-ui-meta-text-ls: var(--kol-ui-text-ls); --kol-ui-meta-ink: var(--kol-oq-64);
+  /* hardware's four roles on Kolbox's ui roles; its tiers meet at the one UI text, single-line chrome at line height 1 */
+  --kol-hw-label-font: var(--kol-ui-label-font); --kol-hw-label-text: var(--kol-ui-text); --kol-hw-label-text-lh: 1; --kol-hw-label-weight: var(--kol-ui-label-weight, 500); --kol-hw-label-text-ls: var(--kol-ui-text-ls);
+  --kol-hw-tip-font: var(--kol-ui-label-font); --kol-hw-tip-text: var(--kol-ui-text); --kol-hw-tip-text-lh: 1; --kol-hw-tip-weight: var(--kol-ui-label-weight, 500); --kol-hw-tip-text-ls: var(--kol-ui-text-ls);
+  --kol-hw-head-font: var(--kol-ui-section-font); --kol-hw-head-text: var(--kol-ui-text); --kol-hw-head-text-lh: 1; --kol-hw-head-weight: var(--kol-ui-title-weight); --kol-hw-head-text-ls: var(--kol-ui-text-ls);
+  --kol-hw-read-font: var(--kol-ui-value-font); --kol-hw-read-text: var(--kol-ui-value-text); --kol-hw-read-text-lh: var(--kol-ui-value-text-lh); --kol-hw-read-weight: var(--kol-ui-value-weight); --kol-hw-read-text-ls: var(--kol-ui-value-text-ls, normal);
+  --kol-hw-micro-font: var(--kol-ui-label-font); --kol-hw-micro-weight: var(--kol-ui-label-weight, 500); --kol-hw-micro-text-ls: var(--kol-ui-text-ls);
+  --kol-hw-scope-font: var(--kol-ui-text) var(--kol-ui-label-font);
 }
 
 .kol-ui-title, /* alias */ .kol-kolbox-title { font-family: var(--kol-ui-title-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-title-text); font-weight: var(--kol-ui-title-weight); line-height: var(--kol-ui-title-text-lh); letter-spacing: var(--kol-ui-title-text-ls); }
@@ -79,6 +106,12 @@
 .kol-ui-help, /* alias */ .kol-kolbox-help { font-family: var(--kol-ui-help-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-help-text); font-weight: var(--kol-ui-help-weight); line-height: var(--kol-ui-help-text-lh); letter-spacing: var(--kol-ui-help-text-ls); }
 .kol-ui-value, /* alias */ .kol-kolbox-value { font-family: var(--kol-ui-value-font, var(--kol-font-family-mono)); font-size: var(--kol-ui-value-text, var(--kol-ramp-size-l6)); font-weight: var(--kol-ui-value-weight); line-height: var(--kol-ui-value-text-lh, var(--kol-ramp-line-height-l6)); letter-spacing: var(--kol-ui-value-text-ls); }
 .kol-ui-meta, /* alias */ .kol-kolbox-meta { font-family: var(--kol-ui-meta-font, var(--kol-font-family-mono)); font-size: var(--kol-ui-meta-text); font-weight: var(--kol-ui-meta-weight); line-height: var(--kol-ui-meta-text-lh); letter-spacing: var(--kol-ui-meta-text-ls); }
+
+.kol-hw-label { font-family: var(--kol-hw-label-font); font-size: var(--kol-hw-label-text); font-weight: var(--kol-hw-label-weight); line-height: var(--kol-hw-label-text-lh); letter-spacing: var(--kol-hw-label-text-ls); }
+.kol-hw-tip { font-family: var(--kol-hw-tip-font); font-size: var(--kol-hw-tip-text); font-weight: var(--kol-hw-tip-weight); line-height: var(--kol-hw-tip-text-lh); letter-spacing: var(--kol-hw-tip-text-ls); }
+.kol-hw-head { font-family: var(--kol-hw-head-font); font-size: var(--kol-hw-head-text); font-weight: var(--kol-hw-head-weight); line-height: var(--kol-hw-head-text-lh); letter-spacing: var(--kol-hw-head-text-ls); }
+.kol-hw-read { font-family: var(--kol-hw-read-font); font-size: var(--kol-hw-read-text); font-weight: var(--kol-hw-read-weight); line-height: var(--kol-hw-read-text-lh); letter-spacing: var(--kol-hw-read-text-ls); }
+.kol-hw-micro { font-family: var(--kol-hw-micro-font); font-size: var(--kol-hw-micro-text); font-weight: var(--kol-hw-micro-weight); line-height: var(--kol-hw-micro-text-lh); letter-spacing: var(--kol-hw-micro-text-ls); }
 
 /* ROLE HOOKS (plan-2026-12-06-media-kolbox 6.1): a part's text that keeps its own look by default and reads a ui role under
    kolbox. Its default case and ink sit here, not in utilities, so a theme can reach them (a utility outranks the layer). */

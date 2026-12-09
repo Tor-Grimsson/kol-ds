@@ -6,8 +6,10 @@
  *   source       the markdown, frontmatter already taken off
  *   variant      the `data-markdown` set: docs | article (folio, research and site are on their way out,
  *                plan-2026-12-08-ds-owns-the-ui 3.5 and 3.6)
- *   renderLink   ({ href, children }) => a node for a link the app keeps in its own routes; nothing returned draws an
- *                outside link in a new tab
+ *   renderLink   ({ href, children }) => a node for a link the app keeps in its own routes; nothing returned draws the
+ *                link: one into the app (`/…`, `#…`) in place, any other in a new tab
+ *   featureOf    (id) => { label, icon, address } for a ```feature fence: the line drawn is the icon, the name, the
+ *                address and the icon's name (kol-fxr's Names and icons, plan-2026-12-09-fxr-forks-home 3.9); null draws nothing
  *   codeDark     no longer read (the code block is one build since 2026-12-09, on the app's theme); accepted
  *   className, style and any `data-*` go on the root (folio's `data-family`, its `--kol-md-scale`)
  *
@@ -102,7 +104,7 @@ function Quote({ children }) {
 const LINK = 'text-[color:var(--kol-md-link-ink,var(--kol-accent-primary))] decoration-[color:var(--kol-md-link-rule,currentColor)] underline decoration-1 underline-offset-2 hover:decoration-2'
 const HEAD = 'scroll-mt-6 [&_a]:text-inherit [&_a]:no-underline'
 const WIDE = 'w-full max-w-panel justify-self-center'
-const mapOf = ({ renderLink, codeDark }) => ({
+const mapOf = ({ renderLink, codeDark, featureOf }) => ({
   /* the page's own title is the app's; a `#` in the text is a section */
   h1: ({ children }) => <h2 id={headingId(textOf(children))} className={HEAD}>{children}</h2>,
   h2: ({ children }) => <h2 id={headingId(textOf(children))} className={HEAD}>{children}</h2>,
@@ -114,7 +116,8 @@ const mapOf = ({ renderLink, codeDark }) => ({
   li: ({ node, children, className }) => <li className={onlyPlayer(node) ? 'list-none' : /task-list-item/.test(className ?? '') ? 'list-none [&>input]:mr-2' : 'ml-4.5'}>{children}</li>,
   blockquote: Quote,
   a: ({ href = '', children }) => mediaKind(href) ? <Player href={href}>{children}</Player>
-    : renderLink?.({ href, children }) ?? <a href={href} target="_blank" rel="noreferrer" className={LINK}>{children}</a>,
+    : renderLink?.({ href, children }) ?? (/^[/#]/.test(href) ? <a href={href} className={LINK}>{children}</a>
+      : <a href={href} target="_blank" rel="noreferrer" className={LINK}>{children}</a>),
   strong: ({ children }) => <b className="font-bold">{children}</b>,
   hr: () => <hr className="border-[color:var(--kol-ui-line)]" />,
   img: (props) => <Figure {...figureOf(props)} />,
@@ -125,6 +128,7 @@ const mapOf = ({ renderLink, codeDark }) => ({
   table: MarkdownTable,
   pre: ({ children }) => {
     const code = Array.isArray(children) ? children[0] : children
+    if (featureOf && /language-feature\b/.test(code?.props?.className ?? '')) return <Feature f={featureOf([].concat(code.props.children ?? '').join('').trim())} />
     if (code?.props?.['data-fence'] === undefined) return <div data-wide className={`${WIDE} whitespace-pre-wrap break-words bg-[color:var(--kol-ui-field)] p-5`}>{children}</div>
     return <CodeBlock language={/language-([\w-]+)/.exec(code.props.className ?? '')?.[1] ?? 'text'} code={[].concat(code.props.children ?? '').join('').replace(/\n$/, '')} />
   },
@@ -132,10 +136,20 @@ const mapOf = ({ renderLink, codeDark }) => ({
      share, and its type the markdown set's */
 })
 
-export default function MarkdownBody({ source = '', variant = 'article', renderLink, codeDark = false, className = '', ...rest }) {
+/* a feature's identity line: the glyph, the name, the address and the icon's name */
+function Feature({ f }) {
+  if (!f) return null
+  return (
+    <p data-docs-feature={f.address} className="flex flex-wrap items-center gap-3">
+      <IconLoader name={f.icon} size={18} /><b className="font-bold">{f.label}</b><code>{f.address}</code><code>{f.icon}</code>
+    </p>
+  )
+}
+
+export default function MarkdownBody({ source = '', variant = 'article', renderLink, featureOf, codeDark = false, className = '', ...rest }) {
   return (
     <div data-markdown={markdownSet(variant)} className={`flex flex-col break-words ${className}`} {...rest}>
-      <Markdown remarkPlugins={[remarkGfm, markFences]} components={mapOf({ renderLink, codeDark })}>{source}</Markdown>
+      <Markdown remarkPlugins={[remarkGfm, markFences]} components={mapOf({ renderLink, codeDark, featureOf })}>{source}</Markdown>
     </div>
   )
 }

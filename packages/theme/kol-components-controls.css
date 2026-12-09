@@ -25,6 +25,18 @@
   --kol-ctl-hw-rail:     linear-gradient(180deg, #8a8680 0%, #7a7670 50%, #6a6660 100%);
   --kol-ctl-hw-case:     #141414;
   --kol-ctl-cable:       #f59e0b;
+  /* the panel's line and shadow geometry, once (plan-2026-12-09-fxr-forks-home 4.2): the same in both skins, a plate's
+     edges are not a skin's; --kol-hw-px is the unit a computed length is scaled by (a glow that follows a signal) */
+  --kol-hw-px: 1px;
+  --kol-hw-line: 1px; --kol-hw-line-2: 2px; --kol-hw-line-ring: 1.5px; --kol-hw-line-fine: 0.5px;
+  --kol-hw-shadow-well: inset 0 1px 2px rgba(0,0,0,0.5);
+  --kol-hw-shadow-thumb: 0 1px 2px rgba(0,0,0,0.3);
+  --kol-hw-shadow-rocker-well: inset 0 0 4px rgba(0,0,0,0.6);
+  --kol-hw-glow-rocker: 0 0 8px color-mix(in srgb, var(--kol-ctl-led-red) 50%, transparent);
+  --kol-hw-shadow-rack-rail: inset 0 1px 0 var(--kol-ctl-hw-cap-edge), inset 0 -1px 0 rgba(0,0,0,0.2);
+  --kol-hw-shadow-rack-hole: inset 0 1px 1px rgba(0,0,0,0.6);
+  --kol-hw-led-glow: 0 0 4px;
+  --kol-hw-title-ls: 0.5px;
   /* LEDs */
   --kol-ctl-led-red:    #e74c3c;
   --kol-ctl-led-green:  #2ecc71;
@@ -35,12 +47,24 @@
   --kol-ctl-cv-attenuate: #497DA2;
 }
 
+/* MONITOR'S MEDIA FRAMING (from kol-fxr's monitor.css, plan-2026-12-09-fxr-forks-home 3.19). Its palette and accent
+   are no longer put back here: the fence came out in 4.3, and Monitor wears the app's theme and skin. */
+:root [data-monitor] {
+  --kol-media-focus: top left;
+}
+
 /* A HARDWARE PANEL KEEPS ITS DESK SIZES ON TOUCH (2026-10-02). The touch step (kol-base-tokens.css)
  * grows every control box on a coarse pointer — xs 22 → 32 — so a finger can hit app chrome. A
  * module is not app chrome: it is drawn at the rack's zoom, which is how it is made reachable, and
  * its controls are sized to the plate. `.kol-hw-panel` is ModuleFrame's root, and Dropdown puts it
  * on a list it portals out of one. The type half of the step skips the same marker
  * (kol-components-atoms.css). */
+/* A HARDWARE PANEL KEEPS ITS 22 xs (plan-2026-12-09-folio-tickets-and-leftovers 3.2): one ladder made xs 24 in both skins
+ * (folio-review-2 11.1), but a module's plate is laid out for 22, and at 24 Patch's cable count ran 3.5px off its 1U plate.
+ * The panel's xs is the fixed ladder's 22, on every pointer and in every skin. */
+.kol-hw-panel { --kol-size-xs: var(--kol-ctl-22); }
+[data-theme-variant="kolbox"] .kol-hw-panel { --kol-size-xs: var(--kol-ctl-22); }
+
 @media (pointer: coarse) {
   .kol-hw-panel {
     --kol-ctl-xs: 22px;

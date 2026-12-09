@@ -122,17 +122,17 @@ export const TIERS = {
   VectorLoader: 'atoms',
   TabStrip: 'molecules', TouchDeviceOverlay: 'molecules',
   SettingsColophon: 'molecules', SettingsLinks: 'molecules', SettingsShortcuts: 'molecules',
-  NavRail: 'organisms', AppFloatNav: 'organisms', AccountForm: 'molecules', WalkthroughPanel: 'organisms',
+  NavRail: 'organisms', AppFloatNav: 'organisms', AccountForm: 'molecules', WindowSignIn: 'organisms', SettingsAccount: 'organisms', WalkthroughPanel: 'organisms',
   /* the float chrome (float-everything W5 · W9, 2026-11-04) */
   Timecode: 'atoms', ZoomReadout: 'atoms', SceneBreadcrumb: 'atoms', CanvasHint: 'atoms', SelectionMeasure: 'atoms', StatusStrip: 'atoms',
   ToolRail: 'molecules', ToolRailSlot: 'molecules', DocumentCapsule: 'molecules', GlobalActions: 'molecules', PanelsRestore: 'molecules', ReaderBar: 'molecules', ProgressDock: 'molecules',
   RailTrigger: 'molecules', RailFlyout: 'molecules', RailDisplayControls: 'molecules', AccountFooter: 'molecules', Breadcrumb: 'molecules', FooterStrip: 'molecules', PeriodNav: 'molecules', DataStatus: 'molecules',
-  PropertyRail: 'organisms', TopControlsBar: 'organisms', FloatActionMenu: 'molecules',
+  PropertyRail: 'organisms', TopControlsBar: 'organisms', FloatActionMenu: 'molecules', EditorRightRail: 'organisms', RightRailTop: 'organisms', RailPillRight: 'molecules', AppLanding: 'organisms', DemoBar: 'molecules', DocsTopRail: 'organisms', DocsSearchField: 'molecules', DocsHome: 'organisms', DocsCopyPage: 'atoms',
   /* the app's menu bar (plan-2026-11-05-float-editor W1.1) */
   MenuBar: 'organisms',
   SettingsScaffold: 'organisms', HubSettings: 'organisms', HubSettingsRail: 'organisms', ReaderPage: 'organisms', DocsRail: 'organisms', DocsCards: 'molecules', HubDev: 'organisms', HubHome: 'organisms',
   DeckScreenChrome: 'organisms',
-  CatalogPage: 'organisms', AppHub: 'modules', AppStudio: 'modules', StudioCreate: 'organisms', StudioDetail: 'organisms', StudioCreateAction: 'atoms', CatalogGrid: 'molecules',
+  CatalogPage: 'organisms', CatalogFile: 'organisms', CatalogLibrary: 'organisms', CatalogHome: 'organisms', AppHub: 'modules', AppStudio: 'modules', StudioCreate: 'organisms', StudioDetail: 'organisms', StudioCreateAction: 'atoms', CatalogGrid: 'molecules',
   PageShell: 'modules',
   /* kol-fxr's phone screens and their frame (plan-2026-12-08-ds-owns-the-ui 3.2) */
   MobileScreen: 'organisms', MobileNavBar: 'molecules', MobileSettingsRow: 'molecules', AppCarousel: 'organisms', ScreenLanding: 'organisms',
@@ -150,7 +150,7 @@ export const TIERS = {
   ParamSheet: 'organisms', ModuleFrame: 'organisms', ChannelStrip: 'organisms', EnvelopeGenerator: 'organisms',
   FlipCard: 'utilities',
   /* the rack (2026-10-01): the case is a region, a row paints its rails, a slot paints nothing */
-  RackCase: 'organisms', RackRow: 'molecules', RackSlot: 'utilities',
+  RackCase: 'organisms', RackRow: 'molecules', RackSlot: 'utilities', RackSlotArrows: 'molecules', KnobCv: 'molecules', SliderCv: 'molecules', IconButtonSelect: 'molecules', ModuleLayout: 'organisms', ModuleControls: 'molecules', ModuleRow: 'molecules', ModuleJacks: 'molecules', PatchCableOverlay: 'organisms', ModulePatch: 'organisms', ModuleAttenuator: 'organisms', ModuleClock: 'organisms', ModuleClockDivider: 'organisms', ModuleColorizer: 'organisms', ModuleComparator: 'organisms', ModuleConsole: 'organisms', ModuleConstant: 'organisms', ModuleDelay: 'organisms', ModuleDither: 'organisms', ModuleEnvelope: 'organisms', ModuleExpression: 'organisms', ModuleFilter: 'organisms', ModuleGenHifi: 'organisms', ModuleGenLofi: 'organisms', ModuleJoystick: 'organisms', ModuleKaleidoscope: 'organisms', ModuleLFO: 'organisms', ModuleLife: 'organisms', ModuleLineGen: 'organisms', ModuleLogic: 'organisms', ModuleMagneto: 'organisms', ModuleMaths: 'organisms', ModuleMixer: 'organisms', ModuleModulatorGen: 'organisms', ModuleMonitor: 'organisms', ModuleMult: 'organisms', ModuleNoise: 'organisms', ModuleOscilloscope: 'organisms', ModuleOutput: 'organisms', ModulePen: 'organisms', ModuleQuadVCA: 'organisms', ModuleQuantizer: 'organisms', ModuleRGBOscillator: 'organisms', ModuleRadialGen: 'organisms', ModuleRamp: 'organisms', ModuleRaster: 'organisms', ModuleRecorder: 'organisms', ModuleReverb: 'organisms', ModuleRingMod: 'organisms', ModuleRuttEtra: 'organisms', ModuleS2V: 'organisms', ModuleSMX3: 'organisms', ModuleSVG: 'organisms', ModuleSampleHold: 'organisms', ModuleScaleOffset: 'organisms', ModuleScope: 'organisms', ModuleSequencer: 'organisms', ModuleSlitEcho: 'organisms', ModuleSwitch: 'organisms', ModuleTransform: 'organisms', ModuleV2S: 'organisms', ModuleVCA: 'organisms', ModuleWaveform: 'organisms', ModuleWaveshaper: 'organisms', ModuleWindow: 'organisms', ModuleWireframe: 'organisms', ModulePerf: 'organisms', ModulePower: 'organisms',
   /* plan 19 of kol-mirror (2026-10-28): the transport's face and the patchable control */
   TimeStrip: 'organisms', Scrubber: 'molecules', Modulatable: 'utilities',
   /* kol-notes */
@@ -175,12 +175,12 @@ export const TIERS = {
 export const FUNCTIONS_BY_NAME = {
   CloseButton: 'action',
   /* the app tier, shipped once (ShellHomeSystem, 2026-08-27) */
-  SettingsMulti: 'input', CatalogPage: 'structure', SettingsShortcuts: 'display', SettingsLinks: 'wayfinding', SettingsColophon: 'display', TouchDeviceOverlay: 'overlay', useTouchPrimary: 'utility',
+  SettingsMulti: 'input', CatalogPage: 'structure', CatalogFile: 'structure', CatalogLibrary: 'structure', CatalogHome: 'structure', SettingsShortcuts: 'display', SettingsLinks: 'wayfinding', SettingsColophon: 'display', TouchDeviceOverlay: 'overlay', useTouchPrimary: 'utility',
   /* component + framework (migrated verbatim from registry.js FUNCTION_MAP) */
   Button: 'action', ButtonGrip: 'action', ThemeToggle: 'action',
   Input: 'input', Textarea: 'input', Slider: 'input', SliderStops: 'input', Stepper: 'input',
   QuantityInput: 'input', PropertyInput: 'input',
-  ToggleSwitch: 'input', ToggleCheckbox: 'input', ToggleBracket: 'input', IconToggle: 'input', IconPlate: 'display', CompareGrid: 'display',
+  ToggleSwitch: 'input', ToggleCheckbox: 'input', ToggleBracket: 'input', IconToggle: 'input', IconPlate: 'display', CompareGrid: 'display', ConstructionForm: 'display', FpsChip: 'display',
   SegmentedToggle: 'input', ViewToggle: 'input', Dropdown: 'input',
   LabeledControl: 'input', Label: 'input',
   /* kolbox's Link and GroupLabel, new 2026-11-18 (plan-2026-11-18-kolbox-system W31.2) */
@@ -267,10 +267,10 @@ export const FUNCTIONS_BY_NAME = {
    * hook was gated or invisible depending on its export shape. */
   useModal: 'utility', usePopover: 'utility', useEyedropper: 'utility',
   useMediaLibrary: 'utility', useChessControls: 'utility', useTheme: 'utility', useStyle: 'utility',
-  useNavHidden: 'utility', useRailSlot: 'utility', RailSlotProvider: 'utility', useMasthead: 'utility', AppFloatNav: 'navigation', AccountForm: 'input', useSettingsToggle: 'utility', useGrabEdge: 'utility', useTagMode: 'utility', usePageMeta: 'utility', usePageMetaValue: 'utility',
+  useNavHidden: 'utility', useRailSlot: 'utility', RailSlotProvider: 'utility', useMasthead: 'utility', AppFloatNav: 'navigation', AccountForm: 'input', WindowSignIn: 'overlay', SettingsAccount: 'input', useSettingsToggle: 'utility', useGrabEdge: 'utility', useTagMode: 'utility', usePageMeta: 'utility', usePageMetaValue: 'utility',
   /* the float chrome (float-everything W5 · W9, 2026-11-04) */
   Timecode: 'display', ZoomReadout: 'display', SceneBreadcrumb: 'wayfinding', CanvasHint: 'display', SelectionMeasure: 'display', StatusStrip: 'feedback',
-  ToolRail: 'input', ToolRailSlot: 'action', PropertyRail: 'input', DocumentCapsule: 'navigation', GlobalActions: 'action', TopControlsBar: 'navigation', PanelsRestore: 'action',
+  ToolRail: 'input', ToolRailSlot: 'action', PropertyRail: 'input', AppLanding: 'structure', DemoBar: 'feedback', DocsTopRail: 'navigation', DocsSearchField: 'input', DocsHome: 'display', DocsCopyPage: 'action', EditorRightRail: 'input', RightRailTop: 'action', RailPillRight: 'action', RailTop: 'utility', RAIL_ZOOM: 'utility', DocumentCapsule: 'navigation', GlobalActions: 'action', TopControlsBar: 'navigation', PanelsRestore: 'action',
   ReaderBar: 'navigation', ProgressDock: 'navigation', RailTrigger: 'navigation', RailFlyout: 'navigation', RailDisplayControls: 'action',
   AccountFooter: 'display', Breadcrumb: 'wayfinding', FooterStrip: 'display', PeriodNav: 'navigation', DataStatus: 'feedback',
   FloatActionMenu: 'overlay',
@@ -289,7 +289,7 @@ export const FUNCTIONS_BY_NAME = {
   ContentText: 'display', ContentMedia: 'media', ContentCard: 'display',
   ContentRow: 'display', ContentItem: 'display', ContentCollection: 'structure',
   /* the canvas viewport's zoom seam (editor-set-is-behind-its-source, 2026-09-03) */
-  PanZoomViewport: 'structure', CanvasZoomContext: 'utility', useFps: 'utility', useCanvasViewport: 'utility',
+  PanZoomViewport: 'structure', CanvasZoomContext: 'utility', useFps: 'utility', useCanvasViewport: 'utility', ConstructionScale: 'utility',
   CanvasRuler: 'display', CanvasGuides: 'display', useFrameGeom: 'utility', niceStep: 'utility', ticksFor: 'utility',
   /* editor-panels-the-held-specs A6 (2026-09-03) */
   XYPad: 'input', InspectorRail: 'structure',
@@ -297,7 +297,7 @@ export const FUNCTIONS_BY_NAME = {
   OriginPicker: 'input',
   /* lobby kol-fxr plan 51 4.4 (2026-10-31) */
   BezierPathEditor: 'input', FunctionPlot: 'display', ParamBindDot: 'input',
-  PathNodeOverlay: 'overlay', CropOverlay: 'overlay',
+  PathNodeOverlay: 'overlay', CropOverlay: 'overlay', OverlayShapeHandles: 'overlay', OverlayGradientHandles: 'overlay', OverlayLineSwell: 'overlay', OverlayKineticElement: 'overlay', OverlaySoftforms: 'overlay', OverlayLetterTool: 'overlay', OverlayCropChip: 'overlay',
   LayerStack: 'structure', AddLayerButton: 'action', BLEND_MODES: 'utility',
   StepList: 'structure',
   TimelineDock: 'input', sampleTrack: 'utility', TIMELINE_EASINGS: 'utility',
@@ -345,7 +345,7 @@ export const FUNCTIONS_BY_NAME = {
   EnvelopeModeToggle: 'input', useEnvelopeGenerator: 'utility',
   TimeStrip: 'display', Scrubber: 'input', Modulatable: 'input', useExpressionValue: 'utility', useFloating: 'utility', useTransport: 'utility', useTransportNow: 'utility', useTransportPlaying: 'utility',
   ModuleFrame: 'structure', ChannelStrip: 'structure', FlipCard: 'structure',
-  RackCase: 'structure', RackRow: 'structure', RackSlot: 'structure',
+  RackCase: 'structure', RackRow: 'structure', RackSlot: 'structure', RackSlotArrows: 'input', KnobCv: 'input', SliderCv: 'input', IconButtonSelect: 'input', ModuleLayout: 'structure', PatchCableOverlay: 'overlay', ModulePatch: 'display', ModuleAttenuator: 'display', ModuleClock: 'display', ModuleClockDivider: 'display', ModuleColorizer: 'display', ModuleComparator: 'display', ModuleConsole: 'display', ModuleConstant: 'display', ModuleDelay: 'display', ModuleDither: 'display', ModuleEnvelope: 'display', ModuleExpression: 'display', ModuleFilter: 'display', ModuleGenHifi: 'display', ModuleGenLofi: 'display', ModuleJoystick: 'display', ModuleKaleidoscope: 'display', ModuleLFO: 'display', ModuleLife: 'display', ModuleLineGen: 'display', ModuleLogic: 'display', ModuleMagneto: 'display', ModuleMaths: 'display', ModuleMixer: 'display', ModuleModulatorGen: 'display', ModuleMonitor: 'display', ModuleMult: 'display', ModuleNoise: 'display', ModuleOscilloscope: 'display', ModuleOutput: 'display', ModulePen: 'display', ModuleQuadVCA: 'display', ModuleQuantizer: 'display', ModuleRGBOscillator: 'display', ModuleRadialGen: 'display', ModuleRamp: 'display', ModuleRaster: 'display', ModuleRecorder: 'display', ModuleReverb: 'display', ModuleRingMod: 'display', ModuleRuttEtra: 'display', ModuleS2V: 'display', ModuleSMX3: 'display', ModuleSVG: 'display', ModuleSampleHold: 'display', ModuleScaleOffset: 'display', ModuleScope: 'display', ModuleSequencer: 'display', ModuleSlitEcho: 'display', ModuleSwitch: 'display', ModuleTransform: 'display', ModuleV2S: 'display', ModuleVCA: 'display', ModuleWaveform: 'display', ModuleWaveshaper: 'display', ModuleWindow: 'display', ModuleWireframe: 'display', ModulePerf: 'display', ModulePower: 'display',
   /* dashboards */
   DashMetricCard: 'display', DashStackedBarCard: 'display', DashChartCard: 'display',
   DashListCard: 'display', DashFeaturedCard: 'display', DashAlertCard: 'feedback',
@@ -380,7 +380,7 @@ export const FUNCTIONS_BY_NAME = {
   VectorLoader: 'display',
   /* notes — kol-notes (2026-09-27): notes as a tool */
   Notes: 'structure', NotesCatalog: 'wayfinding', NoteEditor: 'input', NoteThumb: 'display',
-  Folio: 'structure', Rich: 'input', ToolRow: 'action', CommandPalette: 'action',
+  Folio: 'structure', Rich: 'input', ToolRow: 'action', CommandPalette: 'action', useSKey: 'utility', useSettings: 'utility',
   SpecimenSample: 'display', SpecimenHeader: 'structure',
   SpecimenSheet: 'structure', SpecimenFooterGroup: 'structure', SpecimenDisplay: 'display', SpecimenFontCard: 'display',
   SpecimenFontSheet: 'display', SpecimenRamp: 'display', SpecimenRampSection: 'display', SpecimenRampRow: 'display',
@@ -389,17 +389,17 @@ export const FUNCTIONS_BY_NAME = {
   RailResize: 'utility', useRailResize: 'utility', RailResizeSplit: 'structure',
   EditBar: 'navigation', FontBar: 'navigation', narrowGlyphs: 'utility', glyphPickTitle: 'utility', GLYPH_FILTERS: 'utility',
   StrokePanel: 'input', STROKE_ENDS: 'utility', STROKE_JOINS: 'utility', TransformationsPanel: 'input',
-  FontWindow: 'overlay', TypeScreenChrome: 'structure', FONT_TAB: 'utility',
-  DeckScreenChrome: 'structure', DECK_TOOLS: 'utility', DECK_SWITCHER_TOOLS: 'utility', DeckSections: 'input', TemplateWindow: 'overlay', WindowNewSlide: 'overlay', PresentChrome: 'media',
+  FontWindow: 'overlay', TypeScreenChrome: 'structure', FONT_TAB: 'utility', TypeInfoLetter: 'input', TypeInfoSelection: 'input', RailRecipe: 'structure', RailForms: 'structure', RailCameraPoses: 'input', RailEffectRow: 'input', RailFind: 'structure', RailFile: 'structure', RailAct: 'input', RailHeadAct: 'input', RailHeadSplit: 'input', RailDim: 'utility', RailField: 'input', RailFieldMode: 'input', RailAlignment: 'input', RailPosition: 'structure', RailSizeRow: 'input', RailLayout: 'structure', RailAppearance: 'structure', RailHeaderActions: 'input', RailPaintField: 'input', RailStrokeLine: 'input',
+  DeckScreenChrome: 'structure', DECK_TOOLS: 'utility', DECK_SWITCHER_TOOLS: 'utility', DeckSections: 'input', TemplateWindow: 'overlay', WindowNewSlide: 'overlay', PresentChrome: 'media', PresentFrame: 'media',
   TunerScreenChrome: 'structure', WindowExportFrame: 'overlay',
   /* kol-fxr's editor windows, popovers and the randomiser, lifted (plan-2026-12-08-ds-owns-the-ui 3.2) */
   WindowHistory: 'navigation', WindowNavigator: 'navigation', WindowOutput: 'input', WindowStroke: 'input',
   ModalRollScopes: 'overlay', StepPicker: 'overlay', EntryScreen: 'overlay', CategoryScreen: 'overlay', EffectScreen: 'overlay',
   SourceScreen: 'overlay', useSheetFrame: 'utility', RailRandomiser: 'input', WindowLineSwell: 'overlay', LineSwellSettings: 'input',
-  PopoverStroke: 'overlay', EndPointSelect: 'input', PopoverEffect: 'overlay',
+  PopoverStroke: 'overlay', EndPointSelect: 'input', PopoverEffect: 'overlay', PopoverPaint: 'overlay', PopoverSolid: 'overlay', PopoverStyles: 'overlay', PopoverTypeSettings: 'overlay',
   /* kol-fxr's tool windows, lifted (plan-2026-12-08-ds-owns-the-ui 3.2): the frame, the pane, and the windows on them */
   WindowFrame: 'overlay', THIN_SCROLL: 'utility', WindowPane: 'overlay', WindowExport: 'overlay', MotionWindow: 'overlay',
-  WindowColorModes: 'overlay', ModalColorModes: 'overlay', PaletteBody: 'input', WindowFile: 'overlay', WindowSaveAs: 'overlay',
+  WindowColorModes: 'overlay', ModalColorModes: 'overlay', PaletteBody: 'input', WindowFile: 'overlay', WindowAssets: 'overlay', WindowColor: 'overlay', WindowSwatches: 'overlay', WindowVersions: 'overlay', WindowGenerator: 'overlay', WindowSaveAs: 'overlay',
   WindowBatchExport: 'overlay', WindowLayerEffects: 'overlay', WindowBaking: 'feedback',
   /* kol-fxr's rails, cards and panels, lifted (plan-2026-12-08-ds-owns-the-ui 3.2) */
   FolderCard: 'display', LeftRail: 'navigation', RailPill: 'navigation', RailTweaks: 'input', KineticPanel: 'input',
@@ -450,7 +450,7 @@ export const EXEMPT = {
    * roster under their own package) + contexts + single-parent sub-parts */
   AppShell: 'namesake:framework-site-shell vs shell-app-shell',
   GridCard: 'namesake:dashboards-grid-cell vs shell-A4-card',
-  NavHiddenContext: 'non-component',
+  NavHiddenContext: 'non-component', RailTop: 'non-component', RAIL_ZOOM: 'non-component',
   RailSlotProvider: 'non-component',
   MastheadContext: 'non-component',
   SettingsToggleContext: 'non-component',
@@ -469,6 +469,9 @@ export const EXEMPT = {
   HueStrip: 'member-of:SpectrumControls', SBSquare: 'member-of:SpectrumControls',
   WheelTriangle: 'member-of:SpectrumControls', AlphaStrip: 'member-of:SpectrumControls',
   KeylineGuide: 'member-of:IconPlate',
+  ModuleControls: 'member-of:ModuleLayout', ModuleRow: 'member-of:ModuleLayout', ModuleJacks: 'member-of:ModuleLayout',
+  ConstructionFrameLine: 'member-of:ConstructionForm', ConstructionGuide: 'member-of:ConstructionForm', ConstructionAnchor: 'member-of:ConstructionForm',
+  ConstructionDimension: 'member-of:ConstructionForm', ConstructionUnitBlock: 'member-of:ConstructionForm',
   KbdKeys: 'member-of:Kbd',
   MenuScroll: 'member-of:Menu', MenuHead: 'member-of:Menu', ToastHost: 'member-of:Toast', PopoverLayer: 'member-of:PopoverPanel',
   SwatchStack: 'member-of:SwatchControls', EyedropPick: 'member-of:SwatchControls',
@@ -558,6 +561,20 @@ export const DEPRECATED = [
   'SpecimenSpec', 'SpecimenSampleGroup', 'SpecimenNote', 'SpecimenFontFace',
 ]
 
+/* kol-hardware's module faces (plan-2026-12-09-fxr-forks-home 4.4): no page each; all of them are drawn on the Modules page
+ * (showcase/src/previews/Modules.jsx, plan-2026-12-09-folio-tickets-and-leftovers 2.1) and each face's page shows it (SHOWN_IN) */
+const MODULE_FACES = [
+  'ModuleAttenuator', 'ModuleClock', 'ModuleClockDivider', 'ModuleColorizer', 'ModuleComparator', 'ModuleConsole',
+  'ModuleConstant', 'ModuleDelay', 'ModuleDither', 'ModuleEnvelope', 'ModuleExpression', 'ModuleFilter',
+  'ModuleGenHifi', 'ModuleGenLofi', 'ModuleJoystick', 'ModuleKaleidoscope', 'ModuleLFO', 'ModuleLife', 'ModuleLineGen',
+  'ModuleLogic', 'ModuleMagneto', 'ModuleMaths', 'ModuleMixer', 'ModuleModulatorGen', 'ModuleMonitor', 'ModuleMult',
+  'ModuleNoise', 'ModuleOscilloscope', 'ModuleOutput', 'ModulePen', 'ModuleQuadVCA', 'ModuleQuantizer',
+  'ModuleRGBOscillator', 'ModuleRadialGen', 'ModuleRamp', 'ModuleRaster', 'ModuleRecorder', 'ModuleReverb',
+  'ModuleRingMod', 'ModuleRuttEtra', 'ModuleS2V', 'ModuleSMX3', 'ModuleSVG', 'ModuleSampleHold', 'ModuleScaleOffset',
+  'ModuleScope', 'ModuleSequencer', 'ModuleSlitEcho', 'ModuleSwitch', 'ModuleTransform', 'ModuleV2S', 'ModuleVCA',
+  'ModuleWaveform', 'ModuleWaveshaper', 'ModuleWindow', 'ModuleWireframe',
+]
+
 /* Components that ship without a preview file ON PURPOSE (pnpm validate:preview-files).
  * A reason is mandatory — the gate exists because "no preview yet" was never
  * written down anywhere, so nobody could tell debt from a ruling. Anything not
@@ -585,6 +602,13 @@ export const NO_PREVIEW = (() => {
       + 'tool\'s client, so it is shown inside the Notes preview (the apps/note entry on the fixture, 2026-10-01)'])),
     Folio: 'a whole app over a client: it runs as apps/folio on record\'s real corpus, which never goes on the showcase (2026-12-06)',
     ToolRow: 'the writer\'s tool row and its More menu, drawn around the tools Rich hands it; seen in apps/folio\'s Write and kol-fxr\'s Write',
+    RailTop: 'a context: what a screen puts over every EditorRightRail on it; shown inside EditorRightRail\'s preview',
+    RightRailTop: 'the rail\'s top, handed to EditorRightRail through RailTop; shown inside EditorRightRail\'s preview',
+    RailPillRight: 'the undocked editor\'s right pill over a canvas, the same account, zoom and Preview as RightRailTop; seen in kol-fxr\'s Editor',
+    DocsTopRail: 'a docs site\'s fixed top rail over the whole window; seen in kol-fxr\'s /docs',
+    DocsSearchField: 'shown inside the DocsHome preview',
+    DocsCopyPage: 'shown inside the DocsHome preview',
+    DemoBar: 'a bar over a running demo app, above its frame; seen in kol-fxr\'s Try the demo',
     CommandPalette: 'the writer\'s command list over its menus, a host of CommandOverlay (which has a preview); seen in apps/folio\'s Write',
     Rich: 'the writer\'s rich-text page, toolbar and ruler, handed to the writer\'s shell through `children`; seen in apps/folio\'s Write and kol-fxr\'s Write (2026-12-09)',
     useTouchPrimary: 'a hook — it draws nothing; TouchDeviceOverlay, which reads it, has the preview',
@@ -635,7 +659,6 @@ export const NO_PREVIEW = (() => {
     /* kol-fxr's rails and panels (plan-2026-12-08-ds-owns-the-ui 3.2): each draws what the app's engine hands it */
     LeftRail: 'the editor\'s Pages and Layers rail over the app\'s pages, layer tree, find and inserts; seen in kol-fxr\'s editor (2026-12-09)',
     RailPill: 'the collapsed rail\'s pill, over the editor\'s canvas at its top left; seen in kol-fxr\'s editor with the rail minimized (2026-12-09)',
-    KineticPanel: 'a kinetic type layer\'s controls over the app\'s comp, knobs, rolls and motion stack; seen in kol-fxr\'s editor rail (2026-12-09)',
     EffectBody: 'an effect layer\'s settings, called on the app\'s labs engine and its schema renderers; seen in kol-fxr\'s #/labs (2026-12-09)',
     StackCards: 'the added effects of the app\'s filter chain, drawn inside EffectBody; seen in kol-fxr\'s #/labs (2026-12-09)',
     EffectChips: 'the halftone family picker over the app\'s filter chain; seen in kol-fxr\'s #/labs (2026-12-09)',
@@ -685,6 +708,28 @@ export const NO_PREVIEW = (() => {
      * which the Canvas preview shows by zooming. */
     ...Object.fromEntries([
       ['CanvasZoomContext', 'a context object — nothing to render; the CanvasEditor preview exercises it by zooming (2026-09-03 ruling)'],
+      /* the module faces: drawn together, a rack per group, on the Modules page (plan-2026-12-09-folio-tickets-and-leftovers 2.1) */
+      ...MODULE_FACES.map((n) => [n, 'a module face; drawn with its group on the Modules page, its frame and rack, a stub jack handed in']),
+    ['ConstructionScale', 'a context object — nothing to render; the ConstructionForm preview draws at its default scale of 1'],
+      ['ModuleControls', 'a part of ModuleLayout; drawn on the ModuleLayout preview'],
+      ['ModuleRow', 'a part of ModuleLayout; drawn on the ModuleLayout preview'],
+      ['ModuleJacks', 'a part of ModuleLayout; drawn on the ModuleLayout preview'],
+      ['RailCameraPoses', 'one of a labs rail\'s sections; drawn together on the RailLabs preview'],
+      ['RailForms', 'one of a labs rail\'s sections; drawn together on the RailLabs preview'],
+      ['RailAct', 'one of the editor right rail\'s sections or their parts; drawn together on the RailSections preview'],
+      ['RailAlignment', 'one of the editor right rail\'s sections or their parts; drawn together on the RailSections preview'],
+      ['RailAppearance', 'one of the editor right rail\'s sections or their parts; drawn together on the RailSections preview'],
+      ['RailDim', 'one of the editor right rail\'s sections or their parts; drawn together on the RailSections preview'],
+      ['RailField', 'one of the editor right rail\'s sections or their parts; drawn together on the RailSections preview'],
+      ['RailFieldMode', 'one of the editor right rail\'s sections or their parts; drawn together on the RailSections preview'],
+      ['RailHeadAct', 'one of the editor right rail\'s sections or their parts; drawn together on the RailSections preview'],
+      ['RailHeadSplit', 'one of the editor right rail\'s sections or their parts; drawn together on the RailSections preview'],
+      ['RailHeaderActions', 'one of the editor right rail\'s sections or their parts; drawn together on the RailSections preview'],
+      ['RailLayout', 'one of the editor right rail\'s sections or their parts; drawn together on the RailSections preview'],
+      ['RailPaintField', 'one of the editor right rail\'s sections or their parts; drawn together on the RailSections preview'],
+      ['RailPosition', 'one of the editor right rail\'s sections or their parts; drawn together on the RailSections preview'],
+      ['RailSizeRow', 'one of the editor right rail\'s sections or their parts; drawn together on the RailSections preview'],
+      ['RailStrokeLine', 'one of the editor right rail\'s sections or their parts; drawn together on the RailSections preview'],
       ['useCanvasViewport', 'the engine under CanvasEditor and CanvasStudio — both previews ARE it (2026-10-23)'],
     ]),
     /* brand-book-mocks-two-consumers (2026-09-03) — a RULING, not debt: these
@@ -709,10 +754,12 @@ export const NO_PREVIEW = (() => {
  * only exists inside a host (NO_PREVIEW above says which, and why) still has a page — and that page
  * used to show nothing. It shows the HOST's preview now, with a line saying where to look. */
 export const SHOWN_IN = {
+  RailAct: 'RailSections', RailAlignment: 'RailSections', RailAppearance: 'RailSections', RailDim: 'RailSections', RailField: 'RailSections', RailFieldMode: 'RailSections', RailHeadAct: 'RailSections', RailHeadSplit: 'RailSections', RailHeaderActions: 'RailSections', RailLayout: 'RailSections', RailPaintField: 'RailSections', RailPosition: 'RailSections', RailSizeRow: 'RailSections', RailStrokeLine: 'RailSections',
   AddLayerButton: 'LayerStack',
   CanvasRuler: 'CanvasEditor',
   CanvasGuides: 'CanvasEditor',
   CanvasZoomContext: 'CanvasEditor',
+  ConstructionScale: 'ConstructionForm',
   useCanvasViewport: 'CanvasStudio',
   EnvelopeModeToggle: 'EnvelopeGenerator',
   /* the tools' parts, on their tool's framed preview (2026-10-01) */
@@ -720,6 +767,7 @@ export const SHOWN_IN = {
   MediaLibraryProvider: 'MediaLibrary', MediaLibraryExplorer: 'MediaLibrary',
   /* ruled 2026-09-04 to open from the MediaLibrary preview — which exists now */
   MediaInspector: 'MediaLibrary',
+  ...Object.fromEntries(MODULE_FACES.map((n) => [n, 'Modules'])),
 }
 
 /* R1 membership flags — the 2026-08-09 pass, ledger at

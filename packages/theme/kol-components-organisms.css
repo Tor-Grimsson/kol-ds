@@ -1363,6 +1363,16 @@
    closed, and the head's action glyphs in the same ink (closed is not empty, his "I thought text were white",
    plan-2026-11-19-kolbox-whats-left R3.2); a lit action keeps its accent. `--kolbox` are kol-fxr's hook classes */
 :is(.kol-section--rail, /* alias */ .kol-section--kolbox)::before { background-color: var(--kol-rail-line); }
+/* the right rail's property rows as Figma's (from kol-fxr's kolbox.css, plan 91 5.1; plan-2026-12-09-fxr-forks-home 3.19):
+   a row's icons (FieldPair's trailing cell) each 16 centred in its 24 column, 12 between two (Figma's centres at 192 and
+   220 of the 240 rail); a row with two icons takes a 52 column, two fields 74 wide or one field over both (Fill's colour
+   row, 156), in every skin (one build per control). Important: the cell's own utilities set the same two. */
+[data-rail] .kol-section--rail [data-property-row] > .col-start-3 { justify-content: center !important; gap: var(--kol-spacing-3) !important; }
+[data-rail] .kol-section--rail [data-property-row]:has(> .col-start-3 > :nth-child(2)) { --kol-field-pair-cols: minmax(0, 1fr) minmax(0, 1fr) 52px; }
+[data-rail] .kol-section--rail [data-property-row]:has(> .col-span-2):has(> .col-start-3 > :nth-child(2)) { --kol-field-pair-cols: minmax(0, 1fr) 0px 52px; }
+/* the left rail's Pages holds its 165 once it lists pages; closed (the one page a file starts with) it is its head and a
+   plus, like any closed section (his ruling 2026-11-19; from kol-fxr's kolbox.css, 3.19) */
+[data-rail="left"] [data-rail-section="Pages"]:has(.kol-tree-row--kolbox) { min-height: 165px; }
 :is(.kol-section-title--rail, /* alias */ .kol-section-title--kolbox) { font-size: var(--kol-rail-text, 11px); line-height: var(--kol-rail-text-lh, var(--kol-ui-text-lh)); letter-spacing: var(--kol-rail-text-ls, var(--kol-ui-text-ls)); font-weight: var(--kol-rail-title-weight, var(--kol-ui-title-weight, 500)); color: var(--kol-surface-on-primary); }
 :is(.kol-section--rail, /* alias */ .kol-section--kolbox) > header .kol-btn-icon:not(.kol-btn-pressed) { color: var(--kol-surface-on-primary); }
 /* the head's actions are 24 boxes whatever box a caller set (a 16 `size-4!`), as Figma's 24 header buttons
@@ -1493,6 +1503,188 @@
 .kol-editor-shell--docked .kol-editor-canvas--docked { background-color: var(--kol-editor-canvas-bg); }
 /* reads a role in every theme (plan-2026-12-08-one-build-per-control W3): was Kolbox's alone */
 .kol-editor-shell--docked { --kol-editor-canvas-bg: var(--kol-ui-canvas); }
+
+/* THE EDITOR'S ENGINE, from kol-fxr's sheets (index.lib.css, kolbox.css, kol-editor.css; kol-ds-ui
+   plan-2026-12-09-fxr-forks-home 3.19), rule for rule. `.kol-design-editor` is the engine's root (kol-fxr's canvas, its Labs
+   stage, its phone stage) and ModalColorModes'; `[data-canvas]` is EditorShell docked's canvas; `.kol-editor-canvas` the
+   engine's canvas cell inside it. What reads the theme is kolbox's, so a part in Default keeps its own. Where a part's
+   own utility sets the same property, the rule is important: unlayered in fxr it out-ranked the utility, here the
+   utilities layer would. */
+/* the engine root's preflight, the slices of Tailwind's it leans on, scoped to it; in a base layer nested in this one, so
+   every KOL rule and utility out-ranks it as they out-rank preflight */
+@layer base {
+  .kol-design-editor,
+  .kol-design-editor *,
+  .kol-design-editor *::before,
+  .kol-design-editor *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+
+  .kol-design-editor {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--kol-font-family-sans, ui-sans-serif, system-ui, sans-serif);
+    color: var(--kol-surface-on-primary);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .kol-design-editor h1,
+  .kol-design-editor h2,
+  .kol-design-editor h3,
+  .kol-design-editor h4,
+  .kol-design-editor h5,
+  .kol-design-editor h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  .kol-design-editor a {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  .kol-design-editor code,
+  .kol-design-editor kbd,
+  .kol-design-editor samp,
+  .kol-design-editor pre {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+    font-size: 1em;
+  }
+
+  .kol-design-editor ol,
+  .kol-design-editor ul,
+  .kol-design-editor menu {
+    list-style: none;
+  }
+
+  .kol-design-editor img,
+  .kol-design-editor svg,
+  .kol-design-editor video,
+  .kol-design-editor canvas,
+  .kol-design-editor audio,
+  .kol-design-editor iframe {
+    display: block;
+    vertical-align: middle;
+  }
+  .kol-design-editor img,
+  .kol-design-editor video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .kol-design-editor button,
+  .kol-design-editor input,
+  .kol-design-editor select,
+  .kol-design-editor optgroup,
+  .kol-design-editor textarea {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  .kol-design-editor button,
+  .kol-design-editor input:where([type="button"], [type="reset"], [type="submit"]) {
+    appearance: button;
+  }
+  .kol-design-editor textarea {
+    resize: vertical;
+  }
+  .kol-design-editor ::placeholder {
+    opacity: 1;
+  }
+}
+/* the engine's own accent (teal, #458488, the Gruvbox aqua) and its guides (magenta, #D3869B), so a guide never reads as a
+   selection (his ruling 2026-09-03, editor-chrome-review); the guide line falls back to the accent when unset */
+:root[data-theme-variant="kolbox"] .kol-design-editor {
+  --kol-accent-primary: #458488;
+  --kol-accent-primary-strong: #5A9DA1;
+  --kol-canvas-guide: #D3869B;
+}
+/* the canvas takes the page's accent, not the teal (plan-2026-11-18-kolbox-system 28.2): captured on :root, so it inherits
+   past the teal and past a fixed dark scope round the canvas; the frame's label ink and its quiet line too */
+:root[data-theme-variant="kolbox"] {
+  --kol-canvas-accent: var(--kol-accent-primary);
+  --kol-canvas-on-accent: var(--kol-accent-on-primary);
+  --kol-canvas-label: var(--kol-oq-64);
+  --kol-canvas-line: var(--kol-oq-16);
+}
+:root[data-theme-variant="kolbox"] .kol-design-editor [data-canvas-frame] {
+  --kol-accent-primary: var(--kol-canvas-accent);
+  --kol-accent-on-primary: var(--kol-canvas-on-accent);
+  --kol-accent-primary-strong: var(--kol-canvas-accent);
+}
+/* the canvas ground (round 2, 3.1): the engine paints round the artboard with its infinite fill, which defaults to
+   --kol-surface-secondary; inside the docked canvas that is the kolbox canvas colour, as Labs and Morph sit on it */
+[data-canvas] > .kol-design-editor {
+  --kol-surface-secondary: var(--kol-kolbox-canvas);
+}
+/* the canvas cell: a themed surface so the infinite backdrop flips with light and dark; the engine paints its own resolved
+   infinite colour on top (default this same token), this shows through when the fill is None */
+[data-canvas] > .kol-editor-canvas {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  background-color: var(--kol-surface-secondary);
+}
+/* the grid backdrop: ruled lines in two tiers (major and minor), tuned by --kol-grid-step and --kol-grid-major-every */
+.kol-grid-bg {
+  --kol-grid-step: 32px;
+  --kol-grid-major-every: 4;
+  --kol-grid-minor: color-mix(in srgb, var(--kol-surface-on-primary) 2%, transparent);
+  --kol-grid-major: color-mix(in srgb, var(--kol-surface-on-primary) 4%, transparent);
+  background-image:
+    linear-gradient(to right,  var(--kol-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--kol-grid-major) 1px, transparent 1px),
+    linear-gradient(to right,  var(--kol-grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--kol-grid-minor) 1px, transparent 1px);
+  background-size:
+    calc(var(--kol-grid-step) * var(--kol-grid-major-every)) calc(var(--kol-grid-step) * var(--kol-grid-major-every)),
+    calc(var(--kol-grid-step) * var(--kol-grid-major-every)) calc(var(--kol-grid-step) * var(--kol-grid-major-every)),
+    var(--kol-grid-step) var(--kol-grid-step),
+    var(--kol-grid-step) var(--kol-grid-step);
+}
+/* the ratio tag inside the frame ("4:5") is not in the design (W19.3): hidden, its box kept so a press on that corner still
+   selects the frame; the frame's name and size are on the host's own label above it */
+[data-canvas] .kol-design-editor [data-canvas-frame] > span {
+  visibility: hidden;
+}
+/* the engine's rulers take the UI's ground (his "rulers same color as UI in figma"), the numbers at 300 and 0.2 apart (his,
+   2026-11-18), the ticks and labels on the ink at the theme's ruler share (32 in dark, `--kol-ui-ruler-ink` in light,
+   W15.1); no ticks and each number centred on its position, as Figma's (his ruling 2026-11-18); the hairline and the
+   corner square the one edge (plan-2026-11-23-editor-measured-against-figma W4b) */
+[data-canvas] .kol-design-editor svg[height="18"][style*="row-resize"],
+[data-canvas] .kol-design-editor svg[width="18"][style*="col-resize"] {
+  background-color: var(--kol-ui-ruler-ground);
+  font-weight: 300;
+  letter-spacing: 0.2px;
+  --kol-fg-24: color-mix(in srgb, var(--kol-surface-on-primary) 12%, transparent);
+  --kol-fg-48: color-mix(in srgb, var(--kol-surface-on-primary) 24%, transparent);
+  --kol-fg-64: color-mix(in srgb, var(--kol-surface-on-primary) var(--kol-ui-ruler-ink, 32%), transparent);
+}
+[data-canvas] .kol-design-editor svg[height="18"][style*="row-resize"] g > line,
+[data-canvas] .kol-design-editor svg[width="18"][style*="col-resize"] g > line { display: none; }
+[data-canvas] .kol-design-editor svg[height="18"][style*="row-resize"] g > text,
+[data-canvas] .kol-design-editor svg[width="18"][style*="col-resize"] g > text { text-anchor: middle; }
+[data-canvas] .kol-design-editor svg[height="18"][style*="row-resize"] g { transform: translateX(-3px); }
+[data-canvas] .kol-design-editor svg[width="18"][style*="col-resize"] g { transform: translateY(3px); }
+[data-canvas] .kol-design-editor svg[height="18"][style*="row-resize"] > line[x2="100%"],
+[data-canvas] .kol-design-editor svg[width="18"][style*="col-resize"] > line[y2="100%"] {
+  stroke: var(--kol-kolbox-line);
+}
+[data-canvas] .kol-design-editor div[style*="width: 18px"][style*="height: 18px"][style*="border-right"] {
+  border-color: var(--kol-kolbox-line) !important;
+}
+/* Canvas's zoom chip is off in the docked canvas: it counts from "fit = 100%" while the top rail's zoom shows the real
+   scale (its reset lives in the zoom menu); the fps chip beside it stays */
+[data-canvas] .kol-design-editor .bottom-3.right-3 > button:first-of-type { display: none !important; }
 
 /* =============================================================================
  * FOLIO, batch C (Folio batch C, 2026-11-22). `variant="folio"`, carried class for class from

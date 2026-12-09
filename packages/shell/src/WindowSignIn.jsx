@@ -1,0 +1,76 @@
+import { useEffect, useState } from 'react'
+import { Button, Input, Link, ModalDialog } from '@kolkrabbi/kol-component'
+
+/* taxonomy-ok: organism — a ModalDialog holding Inputs, a Link and the footer Buttons */
+/**
+ * WindowSignIn — the sign-in window over the screen, from kol-fxr's `editor/app/WindowSignIn.jsx` (kol-ds-ui
+ * plan-2026-12-09-fxr-forks-home 3.16). AccountForm's job in a window: the same data (a side's title, fields, button,
+ * footer line, check and done line) in a movable dialog, the fields under its title, Cancel and the button in its
+ * footer. The host switches sides by handing in another side; what was typed in a field of the same id stays. A
+ * `notice` (no account server, say) draws the window with only that line and OK.
+ *
+ * @param {string}   title    the window's title ("Sign in", "Create account", "Request an invite")
+ * @param {Array}    fields   `[{ id, placeholder, type?, autoComplete? }]`; the placeholder is the field's name
+ * @param {string}   okLabel  the button
+ * @param {Object}   footer   `{ text, link, onPress }`: "Don't have an account? Sign up"
+ * @param {Function} onSubmit (values) => Promise; a throw shows its `message` under the fields
+ * @param {Function} check    (values) => string or null; a message stops the submit
+ * @param {string}   done     a line shown after success (Request sent.)
+ * @param {string}   side     the side shown, as `data-side`
+ * @param {string}   notice   draws the notice window in place of the form
+ * @param {Function} onClose
+ */
+export default function WindowSignIn({ title, fields = [], okLabel, footer, onSubmit, check, done, side, notice, onClose }) {
+  const [vals, setVals] = useState({})
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  useEffect(() => { setError('') }, [title])
+
+  if (notice) {
+    return (
+      <ModalDialog variant="kolbox" open movable="sign-in" onClose={onClose} title={title}
+        footer={<><span className="flex-1" /><Button variant="kolbox" tone="primary" onClick={onClose}>OK</Button></>}>
+        <div className="flex flex-col gap-3 px-4 pb-4" data-window="sign-in">
+          <p className="text-[11px] leading-[15px] text-oq-64">{notice}</p>
+        </div>
+      </ModalDialog>
+    )
+  }
+
+  const submit = async (e) => {
+    e.preventDefault()
+    const v = Object.fromEntries(fields.map((f) => [f.id, vals[f.id] ?? '']))
+    const bad = check?.(v)
+    if (bad) { setError(bad); return }
+    setBusy(true); setError('')
+    try { await onSubmit?.(v) } catch (err) { setError(err?.message ?? String(err)) } finally { setBusy(false) }
+  }
+
+  return (
+    <ModalDialog variant="kolbox" open movable="sign-in" onClose={onClose} title={title}
+      footer={(
+        <>
+          <span className="flex-1" />
+          <Button variant="kolbox" onClick={onClose}>Cancel</Button>
+          <Button variant="kolbox" tone="primary" type="submit" form="kolbox-sign-in" disabled={busy}>{okLabel}</Button>
+        </>
+      )}>
+      <form id="kolbox-sign-in" onSubmit={submit} className="flex flex-col gap-2 px-4 pb-4" data-window="sign-in" data-side={side}>
+        {fields.map((f, i) => (
+          /* md is the text field (sans; sm is the mono number field); the rail preset gives the 8 at the sides */
+          <Input variant="kolbox" size="md" preset="rail" key={`${side ?? title}-${f.id}`} aria-label={f.placeholder} placeholder={f.placeholder} type={f.type ?? 'text'}
+            autoComplete={f.autoComplete} autoFocus={i === 0} value={vals[f.id] ?? ''}
+            onChange={(e) => setVals((o) => ({ ...o, [f.id]: e.target.value }))} />
+        ))}
+        {error && <p className="text-[11px] leading-[15px] text-ui-error" role="alert">{error}</p>}
+        {done && <p className="text-[11px] leading-[15px] text-oq-64">{done}</p>}
+        {footer && (
+          <p className="text-[11px] leading-[15px] text-oq-64">
+            {footer.text}{' '}
+            <Link onClick={footer.onPress}>{footer.link}</Link>
+          </p>
+        )}
+      </form>
+    </ModalDialog>
+  )
+}

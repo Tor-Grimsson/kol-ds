@@ -6,17 +6,21 @@
    `{ label, items }`. fxr's `LibraryTree` is `RailLibrary` here: `LibraryTree` is the reader's (FolioDocument), kept as
    it was. Every format (Markdown, Text, Code) renders these same parts; only the writing surface and its toolbar change. */
 import { useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { Button, Input, LabeledControlSection, Rail, TreeRow } from '@kolkrabbi/kol-component'
-import { SHELVES, DOCS } from './shelf.js'
+import { writerHost } from './host.js'
 
 export { menuItems, barMenus, ToolRow, CommandPalette } from './ToolRow.jsx'
 
 /* ── the library rail (W17; plan 65 1.1 on fxr's parts): the Editor's left rail, `Rail` with the file's `header`, the
    Filter field, then the shelves (NavRow sm, 28, their press opens and closes them) with their documents under them
-   (TreeRow sm, 28, the open document the tree's chosen row). Folio's shelves and documents (shelf.js), its router ── */
+   (TreeRow sm, 28, the open document the tree's chosen row). The host's shelves and documents and its router (host.js:
+   folio's shelves, kol-fxr's folders); `useLibrary` keeps the lists live as documents are made, renamed or moved ── */
+const noHook = () => null
 export function RailLibrary({ current, onContext, header, onNew }) {
-  const navigate = useNavigate()
+  const { router, library } = writerHost()
+  const navigate = router.useNavigate()
+  const live = (library.useLibrary ?? noHook)()
+  const SHELVES = library.shelves()
   const pathOf = (d) => `/edit/${d.collection}/${d.id}`
   const [q, setQ] = useState('')
   /* the filter opens from the first section's head, as the Editor's find does from Pages, and closes empty */
@@ -24,8 +28,8 @@ export function RailLibrary({ current, onContext, header, onNew }) {
   const closeFind = () => { setFinding(false); setQ('') }
   const docs = useMemo(() => {
     const n = q.trim().toLowerCase()
-    return DOCS.filter((d) => !d.hidden && (!n || d.title.toLowerCase().includes(n)))
-  }, [q])
+    return library.docs().filter((d) => !d.hidden && (!n || d.title.toLowerCase().includes(n)))
+  }, [q, live])
   /* the section actions are bare 16 glyphs, as LeftRail's are */
   const action = (icon, label, onClick, pressed) => <Button size="sm" iconOnly={icon} aria-label={label} pressed={pressed} onClick={onClick} className="size-4!" />
   const shelves = SHELVES.map((s) => [s, docs.filter((d) => d.shelf === s.id)]).filter(([, list], i) => list.length || (i === 0 && !SHELVES.some((x) => docs.some((d) => d.shelf === x.id))))

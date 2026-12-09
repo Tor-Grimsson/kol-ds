@@ -11,6 +11,8 @@ import { VOLUMES, findDoc, bodyOf, urlOf, docByKey } from './shelf.js'
 import { fmtDate, relatedOf, tagsOfBook } from './library.js'
 import { Flags, LangToggle } from './Chrome.jsx'
 import FolioBrowser from './Browser.jsx'
+import MarkdownBrandBook from './MarkdownBrandBook.jsx'
+import { isBrandBook } from './brandBook.js'
 import { prismOf } from './Fence.jsx'
 import { useSettings, saveReading } from './settings.js'
 import { client } from './client.js'
@@ -146,6 +148,7 @@ export default function FolioDocument() {
       {book.originals.length > 0 && (signed === 'out'
         ? <Button tone="outline" size="sm" onClick={() => { location.href = `${SIGNIN()}?next=${encodeURIComponent(location.href)}` }}>Sign in for the originals</Button>
         : <Button tone="outline" size="sm" onClick={() => setOpen(0)}>Originals<span className="text-oq-64">{book.originals.length}</span></Button>)}
+      <Button tone="outline" size="sm" iconLeft="file-text" onClick={() => navigate(`/print?doc=${doc.collection}/${doc.id}`)}>Print</Button>
       {import.meta.env.DEV && <Button tone="primary" size="sm" onClick={() => navigate(`/edit/${doc.collection}/${doc.id}`)}>Edit</Button>}
     </>
   )
@@ -187,6 +190,9 @@ export default function FolioDocument() {
           <div data-markdown="docs" className="break-words" dangerouslySetInnerHTML={{ __html: doc.source }} />
         ) : doc.format === 'txt' ? (
           <div data-markdown="docs" data-family={family} className="break-words"><p className="whitespace-pre-wrap">{doc.source}</p></div>
+        ) : isBrandBook(shown.source) ? (
+          /* a brand book (FolioBrandBookMode): its ramps, images and type tables drawn as swatches, grids and specimens */
+          <MarkdownBrandBook source={bodyOf(shown)} data-family={family} renderLink={libraryLink} />
         ) : (
           <MarkdownBody variant="docs" source={bodyOf(shown)} data-family={family} renderLink={libraryLink} />
         )}

@@ -88,7 +88,7 @@ export default function SignalScope({
       const toY = (v) => pad + (h - pad * 2) * (1 - (v - lo) / span)
       const toX = (t) => ((t - a.ofs) / dur) * w
       const fmt = (v) => String(Math.round(v * 10) / 10)
-      ctx.font = '9px var(--kol-font-family-mono), monospace'
+      ctx.font = css(canvas, '--kol-hw-scope-font', 'sans-serif')
       // midline
       ctx.globalAlpha = 0.12
       ctx.strokeStyle = ink
@@ -178,7 +178,7 @@ export default function SignalScope({
     <canvas
       ref={ref}
       {...pan}
-      className={`block w-full rounded-[4px] bg-surface-primary ${fill ? 'h-full min-h-0' : ''} ${onPan ? 'cursor-grab touch-none active:cursor-grabbing' : ''} ${className}`}
+      className={`block w-full rounded-[var(--kol-radius-4)] bg-surface-primary ${fill ? 'h-full min-h-0' : ''} ${onPan ? 'cursor-grab touch-none active:cursor-grabbing' : ''} ${className}`}
       style={fill ? undefined : { height }}
     />
   )

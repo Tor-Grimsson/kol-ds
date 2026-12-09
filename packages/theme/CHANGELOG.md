@@ -1,5 +1,21 @@
 # @kolkrabbi/kol-theme
 
+## 0.275.0 — 2026-12-09
+
+- **A hardware panel keeps its 22 xs** (plan-2026-12-09-folio-tickets-and-leftovers 3.2): `.kol-hw-panel` sets `--kol-size-xs` to the fixed ladder's 22 in every skin; at the one ladder's 24, Patch's cable count ran 3.5px off its 1U plate.
+
+## 0.274.0 — 2026-12-09
+
+- **kol-fxr's sheets' rules on KOL classes are the theme's** (plan-2026-12-09-fxr-forks-home 3.19): the editor's engine, rulers, rail rows, drag and phone sizes, Type's input fonts under kolbox, Monitor's media framing. Rules nothing emits were dropped, not moved.
+- **`kol-color-handback.css`**, imported unlayered by a host that also loads kol-framework's brand colours: hands the accent and palette back to the theme variant.
+- **`.kol-hw-micro`**, the rack's 6px housing legends (RockerSwitch, the Patch module's count), mono on Default, the skin's label font at 6 on Kolbox.
+
+## 0.273.0 — 2026-12-09
+
+- **Hardware reads the skin.** Four roles for a rack panel's dense text, `.kol-hw-label`, `-tip`, `-head` and `-read`, with `--kol-hw-*` variables set once per skin in `kol-type-ui-classes.css`; Default keeps the steps kol-hardware used, Kolbox reads its ui label, section and value roles. Geometry tokens `--kol-hw-*` (border widths, shadows, glows) in `kol-components-controls.css`.
+- **`--kol-radius-10`**, Present's Restart button as drawn in kol-fxr.
+- **The construction marks' roles.** `kol-construction.css`, `--kol-construction-*` under kolbox, from kol-fxr.
+
 ## 0.272.1 — 2026-12-09
 
 - **The bar's lit row keeps its weight.** 0.272.0's selector outranked `.shell-nav-item.is-active`, so the lit row in the On this page bar drew at 400 against the right rail's 300. The selector is `.kol-reader-page .shell-nav-item`, the same rank as the Rail's.

@@ -14,7 +14,7 @@ const HIT_PAD = 5
 /**
  * LED — An indicator lamp. the indicator lamp (kol-monitor's rack, lifted 2026-09-01). Sizes sm 6 ·
  * md 8; colors red · yellow · green · white · blue, or any CSS color. With
- * `onClick` an invisible hit pad (+5px each side) overlays the lamp.
+ * `onClick` an invisible hit pad (HIT_PAD each side) overlays the lamp.
  *
  * @param {boolean}  active
  * @param {string}   color   a name above or a CSS color (default red)
@@ -31,7 +31,7 @@ export default function LED({ active = false, color = 'red', size = 'sm', onClic
         height: s,
         borderRadius: '50%',
         backgroundColor: active ? c : 'var(--kol-fg-16)',
-        boxShadow: active ? `0 0 4px color-mix(in srgb, ${c} 40%, transparent)` : 'none',
+        boxShadow: active ? `var(--kol-hw-led-glow) color-mix(in srgb, ${c} 40%, transparent)` : 'none',
         transition: 'background-color 0.1s, box-shadow 0.1s',
       }} />
       {onClick && (

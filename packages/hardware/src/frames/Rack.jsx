@@ -11,7 +11,7 @@ const Rail = memo(function Rail({ hp }) {
       background: 'var(--kol-ctl-hw-rail)',
       display: 'flex',
       alignItems: 'center',
-      boxShadow: 'inset 0 1px 0 var(--kol-ctl-hw-cap-edge), inset 0 -1px 0 rgba(0,0,0,0.2)',
+      boxShadow: 'var(--kol-hw-shadow-rack-rail)',
     }}>
       {Array.from({ length: hp }, (_, i) => (
         <div key={i} style={{ width: HP_PX, display: 'flex', justifyContent: 'center' }}>
@@ -20,7 +20,7 @@ const Rail = memo(function Rail({ hp }) {
             height: 4,
             borderRadius: '50%',
             backgroundColor: 'var(--kol-ctl-hw-shade)',
-            boxShadow: 'inset 0 1px 1px rgba(0,0,0,0.6)',
+            boxShadow: 'var(--kol-hw-shadow-rack-hole)',
           }} />
         </div>
       ))}
@@ -31,7 +31,7 @@ const Rail = memo(function Rail({ hp }) {
 /**
  * RackRow — One row of a rack. a 1U or 3U row: the case ground, a rail of mounting holes top and bottom, the
  * modules over them (kol-monitor's `Case.jsx` `RackRow`, lifted 2026-10-01 — user ruling: the rack
- * comes into the design system). A row is a definite pixel height — 3U 416, 1U 138.67 — and as
+ * comes into the design system). A row is a definite pixel height — 3U 416, 1U 139 — and as
  * wide as its case's HP. Lay `RackSlot`s in it.
  *
  * @param {'1u'|'3u'} height   (default 3u)
@@ -55,7 +55,7 @@ export const RackRow = memo(function RackRow({ height = '3u', children }) {
 })
 
 /**
- * RackSlot — A module's place in a rack row. the box a module sits in: `hp` wide (16px each), the row's height. It
+ * RackSlot — A module's place in a rack row. the box a module sits in: `hp` wide (one HP each), the row's height. It
  * paints nothing — the module inside is the panel. Monitor's `ModuleSlot` minus its edit arrows
  * and registry, which stay in the consumer.
  *
@@ -87,12 +87,12 @@ export function RackSlot({ hp = 8, u = 3, overflow = false, style, children, ...
 export default memo(function RackCase({ hp = TOTAL_HP, children }) {
   return (
     <RackHpContext.Provider value={hp}>
-      <div style={{ display: 'flex', flexDirection: 'row', padding: '3px 0' }}>
-        <div className="bg-oq-12" style={{ width: 24, flexShrink: 0, borderRadius: 4, margin: '-3px 0' }} />
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 2, padding: '0 2px' }}>
+      <div className="py-0.75" style={{ display: 'flex', flexDirection: 'row' }}>
+        <div className="bg-oq-12 -my-0.75" style={{ width: 24, flexShrink: 0, borderRadius: 4 }} />
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }} className="px-0.5">
           {children}
         </div>
-        <div className="bg-oq-12" style={{ width: 24, flexShrink: 0, borderRadius: 4, margin: '-3px 0' }} />
+        <div className="bg-oq-12 -my-0.75" style={{ width: 24, flexShrink: 0, borderRadius: 4 }} />
       </div>
     </RackHpContext.Provider>
   )

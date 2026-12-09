@@ -16,11 +16,11 @@ export default function RockerSwitch({ on, onToggle }) {
         height: 38,
         borderRadius: 3,
         backgroundColor: 'var(--kol-ctl-hw-cap)',
-        border: '2px solid var(--kol-ctl-hw-cap-edge)',
+        border: 'var(--kol-hw-line-2) solid var(--kol-ctl-hw-cap-edge)',
         cursor: 'pointer',
         position: 'relative',
         overflow: 'hidden',
-        boxShadow: 'inset 0 0 4px rgba(0,0,0,0.6)',
+        boxShadow: 'var(--kol-hw-shadow-rocker-well)',
       }}
     >
       {/* Rocker paddle */}
@@ -33,21 +33,21 @@ export default function RockerSwitch({ on, onToggle }) {
         borderRadius: 2,
         backgroundColor: on ? 'var(--kol-ctl-led-red)' : 'var(--kol-ctl-hw-cap-edge)',
         boxShadow: on
-          ? '0 0 8px color-mix(in srgb, var(--kol-ctl-led-red) 50%, transparent), inset 0 1px 0 var(--kol-ctl-hw-cap-edge)'
-          : 'inset 0 1px 0 var(--kol-ctl-hw-cap-edge)',
+          ? 'var(--kol-hw-glow-rocker), inset 0 var(--kol-hw-line) 0 var(--kol-ctl-hw-cap-edge)'
+          : 'inset 0 var(--kol-hw-line) 0 var(--kol-ctl-hw-cap-edge)',
         transition: 'top 0.1s, background-color 0.15s, box-shadow 0.15s',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
       }}>
-        <span className="kol-helper-8" style={{ color: on ? 'var(--kol-color-ab-white)' : 'var(--kol-ctl-hw-on-cap)', lineHeight: 1 }}>
+        <span className="kol-hw-label" style={{ color: on ? 'var(--kol-color-ab-white)' : 'var(--kol-ctl-hw-on-cap)', lineHeight: 1 }}>
           {on ? 'I' : 'O'}
         </span>
       </div>
 
-      {/* Static labels on housing */}
-      <span className="kol-helper-8" style={{ position: 'absolute', top: 3, left: 0, right: 0, textAlign: 'center', color: on ? 'transparent' : 'var(--kol-ctl-hw-cap-edge)', pointerEvents: 'none' }}>I</span>
-      <span className="kol-helper-8" style={{ position: 'absolute', bottom: 3, left: 0, right: 0, textAlign: 'center', color: on ? 'var(--kol-ctl-hw-cap-edge)' : 'transparent', pointerEvents: 'none' }}>O</span>
+      {/* Static labels on housing: the micro role, fxr's 6px legend (plan-2026-12-09-fxr-forks-home 4.3) */}
+      <span className="kol-hw-micro" style={{ position: 'absolute', top: 3, left: 0, right: 0, textAlign: 'center', color: on ? 'transparent' : 'var(--kol-ctl-hw-cap-edge)', pointerEvents: 'none' }}>I</span>
+      <span className="kol-hw-micro" style={{ position: 'absolute', bottom: 3, left: 0, right: 0, textAlign: 'center', color: on ? 'var(--kol-ctl-hw-cap-edge)' : 'transparent', pointerEvents: 'none' }}>O</span>
     </div>
   )
 }

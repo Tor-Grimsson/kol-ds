@@ -91,11 +91,11 @@ export function EnvelopeModeToggle({ generator, size = 'sm', className = '' }) {
 function Box({ title, className = '', bodyClass = '', bare = false, children }) {
   return (
     <div className={`flex min-h-0 flex-col ${className}`}>
-      <div className="kol-helper-12 flex h-6 shrink-0 items-start uppercase text-fg-48">{title}</div>
+      <div className="kol-hw-head flex h-6 shrink-0 items-start uppercase text-fg-48">{title}</div>
       {bare
         ? <div className="min-h-0 flex-1">{children}</div>
         : (
-          <div className={`kol-helper-12 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[4px] border border-oq-08 bg-surface-secondary p-4 ${bodyClass}`}>
+          <div className={`kol-hw-head flex min-h-0 flex-1 flex-col overflow-hidden rounded-[var(--kol-radius-4)] border border-oq-08 bg-surface-secondary p-4 ${bodyClass}`}>
             {children}
           </div>
         )}
@@ -118,7 +118,7 @@ function ZoomRow({ label, value, onChange }) {
   )
 }
 
-/* the handles sit on SignalScope's grid: 12px inner padding, the level across the rest */
+/* the handles sit on SignalScope's grid: the scope's inner padding, the level across the rest */
 const PAD = 12
 const top = (level) => `calc(${PAD}px + (100% - ${PAD * 2}px) * ${1 - level / 100})`
 
@@ -163,7 +163,7 @@ function EnvelopeHandles({ adsr, sec, onDragStart, onDrag, onDragEnd }) {
           style={{ left: `${Math.min(1, pt.t / sec) * 100}%`, top: top(pt.level) }}
         >
           <span className="block h-2.5 w-2.5 rounded-full border border-oq-64 bg-surface-primary" />
-          <span className="kol-helper-10 absolute -top-3 text-fg-48">{pt.label}</span>
+          <span className="kol-hw-tip absolute -top-3 text-fg-48">{pt.label}</span>
         </button>
       ))}
     </div>
@@ -176,9 +176,9 @@ function EnvelopeHandles({ adsr, sec, onDragStart, onDrag, onDragEnd }) {
  * Scope+ and Env modules and the design editor's Oscilloscope each built alone.
  *
  * MIRROR'S PAGE, CLASS FOR CLASS (app frame and curves, 2026-09-27): it fills its parent — the
- * OSCILLOSCOPE box takes every pixel the REFERENCE panel (320px) leaves, the scope takes every
+ * OSCILLOSCOPE box takes every pixel the REFERENCE panel (w-80) leaves, the scope takes every
  * pixel its controls leave. Each box is an eyebrow over `bg-surface-secondary border-oq-08
- * rounded-4`; the scope box is `kol-tone-sunken`, so its fields sit in mirror's dark wells. Collapse narrows the scope to 320px and the reference spreads into the rest as the
+ * rounded-4`; the scope box is `kol-tone-sunken`, so its fields sit in mirror's dark wells. Collapse narrows the scope to w-80 and the reference spreads into the rest as the
  * desk (every section at once) — mirror's Collapse.
  *
  * THE PARTS ARE THE HOST'S TO ARRANGE. `useEnvelopeGenerator()` holds the state; pass it as
@@ -248,7 +248,7 @@ export default function EnvelopeGenerator({ generator, reference = 'panel', clas
     <div className={`flex h-full min-h-0 flex-col gap-4 lg:flex-row ${className}`}>
       <Box
         title="Oscilloscope"
-        className={collapsed && panel ? 'shrink-0 lg:w-[320px]' : 'min-w-0 flex-1'}
+        className={collapsed && panel ? 'shrink-0 lg:w-80' : 'min-w-0 flex-1'}
         bodyClass="kol-tone-sunken gap-2"
       >
         {!generator && <EnvelopeModeToggle generator={g} className="self-start" />}
@@ -261,7 +261,7 @@ export default function EnvelopeGenerator({ generator, reference = 'panel', clas
             className={`shrink-0 ${g.compiled.ok ? '' : 'text-[var(--kol-ctl-led-red)]'}`}
           />
         )}
-        <div className="relative min-h-[160px] flex-1">
+        <div className="relative min-h-40 flex-1">
           <SignalScope
             sample={sample}
             height="fill"
@@ -323,7 +323,7 @@ export default function EnvelopeGenerator({ generator, reference = 'panel', clas
       {panel && (
         <Box
           title="Reference"
-          className={`hidden lg:flex ${collapsed ? 'min-w-0 flex-1' : 'w-[320px] shrink-0'}`}
+          className={`hidden lg:flex ${collapsed ? 'min-w-0 flex-1' : 'w-80 shrink-0'}`}
           bodyClass="overflow-y-auto"
           bare={!collapsed}
         >

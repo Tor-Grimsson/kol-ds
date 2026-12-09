@@ -17,13 +17,13 @@ export default function ModuleHeader({ label, enabled, onToggle, powered = true,
   const isOn = powered && enabled
 
   return (
-    <div onClick={() => onToggle?.()} style={{ display: 'flex', alignItems: 'center', gap: 6, width: '100%', padding: '0 2px', flexShrink: 0, cursor: 'pointer', userSelect: 'none' }}>
+    <div className="px-0.5" onClick={() => onToggle?.()} style={{ display: 'flex', alignItems: 'center', gap: 6, width: '100%', flexShrink: 0, cursor: 'pointer', userSelect: 'none' }}>
       <Toggle value={isOn} size="sm" onChange={() => {}} padding={0} />
-      <span className="kol-helper-10 text-fg-48" style={{ textTransform: 'uppercase', letterSpacing: '0.5px', flex: 1 }}>
+      <span className="kol-hw-tip text-fg-48" style={{ textTransform: 'uppercase', letterSpacing: 'var(--kol-hw-title-ls)', flex: 1 }}>
         {label}
       </span>
       {editMode && onRemove ? (
-        <Tooltip label="Send module to workbench" asChild>
+        <Tooltip label="Park module" asChild>
         <div
           onClick={(e) => { e.stopPropagation(); onRemove() }}
           style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: 'var(--kol-ctl-led-yellow)', cursor: 'pointer', flexShrink: 0 }}

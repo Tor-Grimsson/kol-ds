@@ -3736,6 +3736,9 @@ a.kol-tree-row--list-xs:hover { background-color: var(--kol-tree-row-field); }
 .kol-tree-row--list:not(.is-active) .kol-tree-row-type { color: var(--kol-oq-48); }
 .kol-tree-row--list .kol-tree-row-toggle { border-radius: var(--kol-radius-4); }
 .kol-tree-row--list .kol-tree-row-toggle:hover { color: var(--kol-surface-on-primary); }
+/* the Layers list's chevron centred 20 from the rail's edge (from kol-fxr's kolbox.css, plan 91 6.4;
+   plan-2026-12-09-fxr-forks-home 3.19); important, the toggle's own `-left-1` sets the same */
+[data-layers-list] .kol-tree-row-toggle { left: var(--kol-spacing-0-5) !important; }
 /* its theme values (W5): the UI text, the weights and the field fill, the kolbox theme's own */
 /* reads a role in every theme (plan-2026-12-08-one-build-per-control W3): was Kolbox's alone */
 .kol-tree-row--list { --kol-tree-row-field: var(--kol-ui-field); }

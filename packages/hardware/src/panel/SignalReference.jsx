@@ -25,7 +25,7 @@ function Code({ text, onPick, onAppend }) {
   return (
     <button
       type="button"
-      className="kol-helper-10 min-w-0 max-w-full truncate rounded-[2px] bg-surface-tertiary px-2 py-1 text-left text-fg-96"
+      className="kol-hw-tip min-w-0 max-w-full truncate rounded-[var(--kol-radius-2)] bg-surface-tertiary px-2 py-1 text-left text-fg-96"
       onClick={(e) => ((e.metaKey || e.ctrlKey) ? onAppend : onPick)?.(text)}
     >
       {text}
@@ -36,9 +36,9 @@ function Code({ text, onPick, onAppend }) {
 function Section({ section, onPick, onAppend, showTitle }) {
   return (
     <div className="flex shrink-0 flex-col">
-      {showTitle && <div className="kol-helper-12 flex h-6 shrink-0 items-center uppercase text-fg-48">{section.title}</div>}
+      {showTitle && <div className="kol-hw-head flex h-6 shrink-0 items-center uppercase text-fg-48">{section.title}</div>}
       {section.tips
-        ? section.tips.map((tip) => <div key={tip} className="kol-helper-10 text-fg-48" style={{ lineHeight: '150%' }}>{tip}</div>)
+        ? section.tips.map((tip) => <div key={tip} className="kol-hw-tip text-fg-48" style={{ lineHeight: '150%' }}>{tip}</div>)
         : (
           <div className={section.grid ? 'grid grid-cols-2 gap-x-4' : 'flex flex-col'}>
             {section.rows.map((row) => {
@@ -50,7 +50,7 @@ function Section({ section, onPick, onAppend, showTitle }) {
                   <span className={`flex items-center gap-2 ${section.grid ? 'shrink-0' : 'min-w-0'}`}>
                     {codes.map((c) => <Code key={c} text={c} onPick={onPick} onAppend={onAppend} />)}
                   </span>
-                  <span className={`kol-helper-10 text-fg-48 ${section.grid ? 'min-w-0 truncate' : 'shrink-0'}`}>{label}</span>
+                  <span className={`kol-hw-tip text-fg-48 ${section.grid ? 'min-w-0 truncate' : 'shrink-0'}`}>{label}</span>
                 </div>
               )
             })}
@@ -73,7 +73,7 @@ function Tabs({ sections, tabs, saved, onPick, onAppend }) {
       <TabsRow tabs={visible} value={current?.id} onChange={setTab} />
       <div className="flex min-h-0 flex-col gap-4 overflow-y-auto">
         {current?.id === 'saved' && !saved?.length
-          ? <div className="kol-mono-10 text-fg-48">Nothing saved yet.</div>
+          ? <div className="kol-hw-read text-fg-48">Nothing saved yet.</div>
           : list.map((s) => <Section key={s.title} section={s} onPick={onPick} onAppend={onAppend} showTitle={list.length > 1} />)}
       </div>
     </div>
@@ -87,13 +87,13 @@ function Panel({ sections, tabs, saved, onPick, onAppend }) {
   const current = visible.find((t) => t.id === tab) ?? visible[0]
   const list = current ? sectionsOf(current, sections, saved) : []
   return (
-    <div className="kol-helper-12 flex h-full min-h-0 flex-col overflow-hidden rounded-[4px] border border-oq-08 bg-surface-secondary">
+    <div className="kol-hw-head flex h-full min-h-0 flex-col overflow-hidden rounded-[var(--kol-radius-4)] border border-oq-08 bg-surface-secondary">
       <div className="shrink-0 border-b border-oq-08 px-4">
         <TabsRow tabs={visible} value={current?.id} onChange={setTab} />
       </div>
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4" style={{ scrollbarWidth: 'none' }}>
         {current?.id === 'saved' && !saved?.length
-          ? <div className="kol-mono-10 text-fg-48">Nothing saved yet.</div>
+          ? <div className="kol-hw-read text-fg-48">Nothing saved yet.</div>
           : list.map((s) => <Section key={s.title} section={s} onPick={onPick} onAppend={onAppend} showTitle={list.length > 1} />)}
       </div>
     </div>
@@ -141,7 +141,7 @@ export default function SignalReference({ sections, tabs, variant = 'tabs', save
   if (variant === 'sheet') {
     const all = tabs.filter((t) => t.id !== 'saved').flatMap((t) => sectionsOf(t, sections))
     return (
-      <div className={`grid content-start gap-x-6 gap-y-4 ${className}`} style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
+      <div className={`grid content-start gap-x-6 gap-y-4 ${className}`} style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(17.5rem, 1fr))' }}>
         {all.map((s) => <Section key={s.title} section={s} onPick={onPick} onAppend={onAppend} showTitle />)}
       </div>
     )

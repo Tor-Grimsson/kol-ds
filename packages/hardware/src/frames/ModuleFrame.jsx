@@ -27,16 +27,16 @@ export default function ModuleFrame({
       className={`kol-hw-panel ${className}`}
       style={{
         width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
-        padding: `${PAD}px 0 ${u === 1 ? 8 : PAD}px`, userSelect: 'none', ...style,
+        paddingTop: PAD, paddingBottom: u === 1 ? 8 : PAD, userSelect: 'none', ...style,
       }}
     >
       {label && (
-        <div style={{ flexShrink: 0, padding: `0 4px ${u === 1 ? 8 : 16}px` }}>
+        <div className="px-1" style={{ flexShrink: 0, paddingBottom: u === 1 ? 8 : 16 }}>
           <ModuleHeader label={label} enabled={enabled} onToggle={onToggle} powered={powered}
             editMode={editMode} onRemove={onRemove} bypass={bypass} onBypass={onBypass} />
         </div>
       )}
-      <div style={{ flex: 1, overflow: 'hidden', padding: '0 4px', minHeight: 0 }}>
+      <div className="px-1" style={{ flex: 1, overflow: 'hidden', minHeight: 0 }}>
         {children}
       </div>
     </div>

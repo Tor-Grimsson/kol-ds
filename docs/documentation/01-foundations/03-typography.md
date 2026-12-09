@@ -171,6 +171,17 @@ The app's twelve voices, carried from the float exploration (style-float--kol-ds
 
 The families are the theme's own, as kolbox reads them. Sizes are fixed. The classes are for text that is not a control; a control sets its type in its own rule, reading these variables where it draws a role.
 
+### Hardware roles — a rack panel's own dense text (plan-2026-12-09-fxr-forks-home 4.2, 2026-12-09, `kol-type-ui-classes.css`)
+
+| Class | Default: size / weight / LH | Family | kolbox | Use |
+|---|---|---|---|---|
+| `kol-hw-label` | 8 / 500 / 1 (helper step u10) | mono | the ui label role: sans 11, line height 1 | a control's label on a panel |
+| `kol-hw-tip` | 10 / 500 / 1 (helper step u8) | mono | the ui label role: sans 11, line height 1 | a panel's tips and menu rows |
+| `kol-hw-head` | 12 / 500 / 1 (helper step u6) | mono | the ui section role: sans 11, line height 1 | a module's header |
+| `kol-hw-read` | 10 / 400 (mono step l8) | mono | the ui value role | readouts |
+
+Each class reads `--kol-hw-<role>-font`, `-text`, `-text-lh`, `-weight` and `-text-ls`, set once per skin; Default's are the steps kol-hardware named by hand before, so Default did not move. `--kol-hw-scope-font` is the same for a canvas, as one font shorthand. Kolbox's sans 11 and line height 1 are not yet measured from Figma. The panel's colours (`--kol-ctl-hw-*`, `--kol-ctl-led-*`) are hardware's in both skins.
+
 ### Folio roles — the sans face, fixed sizes, a sized prose (Folio migration batch 0, 2026-11-22, `kol-type-reader-classes.css`)
 
 The folio look's fifteen voices and its reading text, carried value for value from apps/folio's own family (`src/folio/reader.css`, where they were `kol-reader-*`), as the kolbox roles were. The face is the sans, `--kol-font-family-sans` (the float style's Inter until 2026-12-04); the prose's mono switch is `--kol-font-family-mono`. Sizes are fixed except the prose, which the viewer sizes with `--kol-reader-prose-size` (16 when unset) and whose inner steps are in em. A `variant="folio"` control sets its type in its own rule at these values; the classes are for text that is not a control. apps/folio and apps/style import the file a second time unlayered, as the old copy was, until the part batches drop the font utilities it outranks there.

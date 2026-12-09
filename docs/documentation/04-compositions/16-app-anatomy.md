@@ -83,6 +83,9 @@ Every page that fits AppShell, from `showcase/src/nav/placements.js` (the list a
 | `StudioCreate` | runs here today |
 | `StudioDetail` | runs here today |
 | `CatalogPage` | runs here today |
+| `CatalogFile` | fits, placed for review |
+| `CatalogLibrary` | fits, placed for review |
+| `CatalogHome` | fits, placed for review |
 | `SettingsScaffold` | fits, placed for review |
 | `EditorShell` | fits, placed for review |
 | `MediaLibrary` | runs here today |

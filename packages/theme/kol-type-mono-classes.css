@@ -96,6 +96,10 @@
  * on the smallest two stops for sub-12px readability.
  * ============================================================================= */
 
+/* Monitor's one below-floor helper (its kol-typography-mono.css): the 6px labels on the module faces, on the Monitor screen
+   only (from kol-fxr's monitor.css, plan-2026-12-09-fxr-forks-home 3.19) */
+[data-monitor] .kol-helper-xxxxs { font-family: var(--kol-font-family-mono); font-size: 6px; line-height: 125%; font-weight: 500; }
+
 .kol-helper-8 {
   font-family: var(--kol-font-family-mono);
   font-size: var(--kol-ramp-size-u10);

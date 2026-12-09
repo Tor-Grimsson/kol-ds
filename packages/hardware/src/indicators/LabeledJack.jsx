@@ -2,7 +2,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import JackSocket from './JackSocket.jsx'
 
 /**
- * LabeledJack — A jack with a label. a `JackSocket` with an 8px label or a dim icon beside it
+ * LabeledJack — A jack with a label. a `JackSocket` with a label-role label or a dim icon beside it
  * (kol-monitor's rack, lifted 2026-09-01). Use instead of the socket's own
  * `label` when the label should sit left / right / above.
  *
@@ -20,7 +20,7 @@ export default function LabeledJack({ label, icon, iconSize = 8, labelPosition =
   const labelEl = icon
     ? <IconCmp name={icon} size={iconSize} style={{ opacity: 0.35 }} />
     : label && (
-      <span className="kol-helper-8 text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>
+      <span className="kol-hw-label text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>
         {label}
       </span>
     )

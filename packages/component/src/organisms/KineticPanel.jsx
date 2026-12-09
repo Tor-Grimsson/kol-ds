@@ -1,321 +1,311 @@
-import { Fragment } from 'react'
-import BezierPathEditor from '../atoms/BezierPathEditor.jsx'
+import { useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
+import Input from '../atoms/Input.jsx'
 import Textarea from '../atoms/Textarea.jsx'
 import ToggleCheckbox from '../atoms/ToggleCheckbox.jsx'
 import ButtonGroup from '../molecules/ButtonGroup.jsx'
+import ColorInputRow from '../molecules/ColorInputRow.jsx'
 import Dropdown from '../molecules/Dropdown.jsx'
+import DropdownStepper from '../molecules/DropdownStepper.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import { Menu } from '../molecules/Menu.jsx'
 import Slider from '../molecules/Slider.jsx'
-import { Tooltip } from '../utilities/Popover.jsx'
-import { SettingsRow } from './SettingsPanel.jsx'
+import TabsRow from '../molecules/TabsRow.jsx'
+import { LabeledControlSection } from './SettingsPanel.jsx'
 
 /**
- * KineticPanel — A kinetic type layer's controls. kol-fxr's kinetic panel (`editor/compose/inspectors/KineticPanel.jsx`),
- * lifted 2026-12-09 (plan-2026-12-08-ds-owns-the-ui 3.2). Drawn here; the comp, its presets, knobs, rolls, groups and
- * motion stack stay the app's and arrive as props.
+ * KineticPanel — A kinetic type layer's controls, from kol-fxr's `src/editor/labs/Kinetic.jsx` (kol-ds-ui
+ * plan-2026-12-09-fxr-forks-home 3.11): the panel Labs and the editor's rail show, drawn once. Replaces the panel lifted
+ * from fxr's `editor/compose/inspectors/KineticPanel.jsx` (plan-2026-12-08-ds-owns-the-ui 3.2), which no screen drew.
+ * The comp, its presets, knobs, rolls, groups and motion stack stay the app's and arrive as props, every write a callback.
  *
- *   tab           'generate' | 'labs-effect' | 'style' | 'anim'; tabStrip, picker: nodes drawn first (the app's strip
- *                 and its preset picker)
- *   size          the controls' size; labelWidth the rows' label column
+ *   tab           'generate' | 'labs-effect' | 'style' | 'anim'
+ *   presets       { tree: [{ label, subs }], list: [{ id, label, sub }], current, onPick(preset) }: Type, Category, Preset
  *   elements      the comp's instances [{ id, text, group }]; selected (index); marked (ids ticked for Group);
  *                 onSelect(i), onMark(id), onGroup(), onUngroup(), onAdd(), onDuplicate(i), onRemove(i), onMove(delta),
  *                 onEditOnCanvas(); onText(text) writes the selected element's text
  *   theme         { options, value, invert, onChange(id, invert) }
- *   textColor     { value, onChange }; renderColor({ label, value, onChange }) draws a colour row (the app's field)
- *   rolls         { onPreset, onRandomise(tabs | null), onReset, onColor, onAllElements }; seed: a node under them
+ *   textColor     { value, resolved, onChange }; picker: a colour row's popover (ColorInputRow's `picker`)
+ *   rolls         { onPreset, onRandomise(tabs | null), onReset, onColor, onAllElements }
+ *   seed          { value, onCommit(text) } (an empty box commits nothing)
+ *   mixed         { preset, text, theme, invert, textColor }: true where the layers it was opened on differ (reads Mixed)
  *   motion        { count (extra layers), selected, onSelect(i), onAdd(), onRemove() }
- *   knobs         the tab's knobs [{ key, label, section, type: 'color' | 'select' | 'range', value, options, min, max,
- *                 step, bound, onChange(v), animate (a node beside the slider) }]
+ *   knobs         the tab's knobs [{ key, label, section, type: 'color' | 'select' | 'range', value, resolved, options,
+ *                 min, max, step, bound, mixed, onChange(v) }]
  *   openType      { features: [{ tag, label }], value: { tag: on }, onToggle(tag, on) }, drawn before the `arrangement` knob
- *   path          { points: [[x, y]], aspect, onPoints(points) }, drawn after the `showPath` knob; null hides it
- *   morphBlend    { value, bound, onChange, animate } on the Motion tab; null hides it
+ *   path          { points: [[x, y]], onPoints(points) }, drawn after the `showPath` knob; null hides it
+ *   morphBlend    { value, bound, onChange } on the Animation tab; null hides it
  */
+const EDIT_TIP = 'Edit elements on the canvas (click to select, drag to move, corners to scale)'
+const OFF_ON = [{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }]
+/* kolbox's label and help steps (kol-fxr kolbox.css text-label, text-help, text-meta) */
+const LABEL = 'text-[length:var(--kol-kolbox-text)] leading-[var(--kol-kolbox-text-lh)] tracking-[var(--kol-kolbox-text-ls)] font-[var(--kol-kolbox-label-weight,500)]'
+const HELP = 'text-[11px] leading-[15px]'
+const META = 'font-mono text-[10px] leading-[14px]'
+const groupTag = (gid, groups) => (gid ? String.fromCharCode(97 + (groups.indexOf(gid) % 26)) : null)
+const decimals = (step) => (step && step < 1 ? (String(step).split('.')[1]?.length ?? 2) : 0)
+/* a control's name with Mixed beside it */
+const mixedLabel = (label, mixed) => (mixed ? <>{label}<span className="ml-2 text-oq-64">Mixed</span></> : label)
+
 export default function KineticPanel({
-  tab, tabStrip, picker, size, labelWidth,
+  tab, presets,
   elements = [], selected = 0, marked = [], onSelect, onMark, onGroup, onUngroup, onAdd, onDuplicate, onRemove, onMove, onEditOnCanvas, onText,
-  theme = {}, textColor = {}, renderColor, rolls = {}, seed, motion = {}, knobs = [], openType, path, morphBlend,
+  theme = {}, textColor = {}, picker, rolls = {}, seed = {}, mixed = {}, motion = {}, knobs = [], openType, path, morphBlend,
 }) {
   const idx = Math.min(selected, Math.max(0, elements.length - 1))
   const selInst = elements[idx]
   const generate = tab === 'generate' || tab === 'labs-effect'
+  const mIdx = motion.selected ?? 0
+  const count = motion.count ?? 0
+
+  /* the knobs in sections, as the rail's eyebrows split them; OpenType goes in before Arrangement and the custom path's
+     points after Show path */
+  const sections = []
+  const push = (title, node) => {
+    const last = sections[sections.length - 1]
+    if (last && last.title === title) last.rows.push(node)
+    else sections.push({ title, rows: [node] })
+  }
+  if (tab !== 'generate') {
+    for (const k of knobs) {
+      if (k.key === 'arrangement' && openType) push('OpenType', <OpenTypeMenu key="opentype" {...openType} />)
+      push(k.section, <KineticKnob key={k.key} knob={k} picker={picker} />)
+      if (k.key === 'showPath' && path) push(k.section, <CustomPathPoints key="points" {...path} />)
+    }
+  }
 
   return (
     <>
-      {/* the strip first */}
-      {tabStrip}
-
-      {picker}
-
-      {/* ELEMENTS ON GENERATE ONLY: Style and Animation act on the element picked here, and say which */}
-      {generate ? (
-      <div className="flex flex-col gap-1">
-        <span className="kol-eyebrow text-body">Elements</span>
-        <ElementList size={size} insts={elements} idx={idx} onSelect={onSelect} marked={marked} onMark={onMark} onGroup={onGroup} onUngroup={onUngroup}
-          onAdd={onAdd} onDuplicate={onDuplicate} onRemove={onRemove} onMove={onMove} />
-        <Button aria-label="Edit elements on the canvas (click to select, drag to move, corners to scale)"
-          tone="primary" size={size} className="w-full" onClick={() => onEditOnCanvas?.()}
-        >
-          Edit on canvas
-        </Button>
-      </div>
-      ) : elements.length > 1 && (
-        <span className="kol-helper-12 text-meta truncate">Element {idx + 1}, {selInst?.text || '—'}</span>
+      {presets && (
+        <LabeledControlSection variant="editor">
+          <KineticPicker {...presets} mixed={mixed.preset} />
+        </LabeledControlSection>
       )}
 
-      {generate && (
+      {generate ? (
         <>
-          {/* a textarea cannot share a line: label above, uppercased at render */}
-          <LabeledControl label={'Text'.toUpperCase()}>
-            <Textarea
-              variant="filled" size={size} rows={2} axis="y"
-              value={selInst?.text ?? ''}
-              onChange={(e) => onText?.(e.target.value)}
-            />
-          </LabeledControl>
-          <div className="flex flex-col gap-2">
-            <SettingsRow label="Theme" align="fill" labelWidth={labelWidth}>
-              <Dropdown
-                variant="subtle" size={size} className="w-full"
-                options={theme.options ?? []}
-                value={theme.value}
-                onChange={(id) => theme.onChange?.(id, !!theme.invert)}
-              />
-            </SettingsRow>
-            <SettingsRow label="Invert" align="fill" labelWidth={labelWidth}>
-              <ButtonGroup layout="joined" size={size} className="w-full"
-                options={[{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }]}
-                value={theme.invert ? 'on' : 'off'}
-                onChange={(v) => theme.onChange?.(theme.value, v === 'on')}
-              />
-            </SettingsRow>
-          </div>
-          {renderColor?.({ label: 'Text color', value: textColor.value, onChange: textColor.onChange })}
-          <Button tone="primary" size={size} className="w-full" onClick={rolls.onPreset}>Randomize preset</Button>
-          <div className="flex gap-2">
-            <Button tone="primary" size={size} className="flex-1 min-w-0" onClick={() => rolls.onRandomise?.(null)}>Randomize all</Button>
-            <Tooltip label="Reset to defaults"><Button tone="primary" size={size} iconOnly="refresh" aria-label="Reset to defaults" onClick={rolls.onReset} className="shrink-0" /></Tooltip>
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            <Button tone="primary" size={size} onClick={rolls.onColor}>Color</Button>
-            <Button tone="primary" size={size} onClick={() => rolls.onRandomise?.(['style'])}>Type</Button>
-            <Button tone="primary" size={size} onClick={() => rolls.onRandomise?.(['anim'])}>Motion</Button>
-            <Button tone="primary" size={size} onClick={rolls.onAllElements}>All elements</Button>
-          </div>
-          {seed}
+          <LabeledControlSection variant="editor" label="Elements">
+            <ElementList insts={elements} idx={idx} onSelect={onSelect} marked={marked} onMark={onMark} onGroup={onGroup} onUngroup={onUngroup}
+              onAdd={onAdd} onDuplicate={onDuplicate} onRemove={onRemove} onMove={onMove} />
+            <Button variant="kolbox" tone="primary" className="w-full" aria-label={EDIT_TIP} onClick={() => onEditOnCanvas?.()}>
+              Edit on canvas
+            </Button>
+          </LabeledControlSection>
+          <LabeledControlSection variant="editor">
+            <LabeledControl variant="kolbox" label={mixedLabel('Text', mixed.text)}>
+              <Textarea variant="kolbox" rows={2} aria-label="Text" value={selInst?.text ?? ''} onChange={(e) => onText?.(e.target.value)} />
+            </LabeledControl>
+            <LabeledControl variant="kolbox" horizontal label={mixedLabel('Theme', mixed.theme)}>
+              <Dropdown variant="kolbox" className="min-w-0 flex-1" options={theme.options ?? []} value={theme.value} onChange={(id) => theme.onChange?.(id, !!theme.invert)} />
+            </LabeledControl>
+            <LabeledControl variant="kolbox" horizontal label={mixedLabel('Invert', mixed.invert)}>
+              <TabsRow variant="kolbox" className="w-full" tabs={OFF_ON} value={theme.invert ? 'on' : 'off'} onChange={(v) => theme.onChange?.(theme.value, v === 'on')} />
+            </LabeledControl>
+            <LabeledControl variant="kolbox" horizontal label={mixedLabel('Text color', mixed.textColor)}>
+              <ColorInputRow variant="kolbox" picker={picker} label="Text color" value={textColor.value} resolved={textColor.resolved} onChange={textColor.onChange} />
+            </LabeledControl>
+          </LabeledControlSection>
+          <LabeledControlSection variant="editor">
+            <Button variant="kolbox" tone="secondary" className="w-full" onClick={rolls.onPreset}>Randomize preset</Button>
+            <div className="flex gap-2">
+              <Button variant="kolbox" tone="secondary" className="min-w-0 flex-1" onClick={() => rolls.onRandomise?.(null)}>Randomize all</Button>
+              <Button variant="kolbox" iconOnly="refresh" aria-label="Reset to defaults" onClick={rolls.onReset} />
+            </div>
+            <ButtonGroup layout="grid">
+              <Button variant="kolbox" tone="secondary" onClick={rolls.onColor}>Color</Button>
+              <Button variant="kolbox" tone="secondary" onClick={() => rolls.onRandomise?.(['style'])}>Type</Button>
+              <Button variant="kolbox" tone="secondary" onClick={() => rolls.onRandomise?.(['anim'])}>Motion</Button>
+              <Button variant="kolbox" tone="secondary" onClick={rolls.onAllElements}>All elements</Button>
+            </ButtonGroup>
+            <LabeledControl variant="kolbox" horizontal label="Seed">
+              <Input variant="kolbox" className="min-w-0 flex-1" aria-label="Seed" value={String(seed.value ?? '')}
+                onCommit={(text) => { if (text !== '') seed.onCommit?.(text) }} />
+            </LabeledControl>
+          </LabeledControlSection>
         </>
+      ) : elements.length > 1 && (
+        <p className={`truncate px-4 pb-2 ${HELP} text-oq-64`}>{`Element ${idx + 1}: ${selInst?.text || '—'}`}</p>
       )}
 
       {tab === 'anim' && (
-        <MotionStack size={size} count={motion.count ?? 0} mIdx={motion.selected ?? 0} onSelect={motion.onSelect} onAdd={motion.onAdd} onRemove={motion.onRemove} />
+        <LabeledControlSection variant="editor" label="Motion layers">
+          <div className="flex items-center gap-1">
+            <TabsRow variant="kolbox" className="min-w-0 flex-1" value={String(mIdx)} onChange={(v) => motion.onSelect?.(Number(v))}
+              tabs={[{ value: '0', label: '1' }, ...Array.from({ length: count }, (_, i) => ({ value: String(i + 1), label: String(i + 2) }))]} />
+            <Button variant="kolbox" iconOnly="plus" aria-label="Add motion layer" onClick={motion.onAdd} />
+            <span className={mIdx === 0 ? 'invisible pointer-events-none' : 'contents'} aria-hidden={mIdx === 0 || undefined}>
+              <Button variant="kolbox" iconOnly="x" aria-label="Delete motion layer" onClick={() => { if (mIdx !== 0) motion.onRemove?.() }} />
+            </span>
+          </div>
+        </LabeledControlSection>
       )}
 
-      {tab !== 'generate' && knobs.map((k, i) => (
-        <Fragment key={k.key}>
-          {/* OpenType features sit between the Axes and Arrangement sections, injected at the arrangement anchor */}
-          {k.key === 'arrangement' && openType && (
-            <>
-              <span className="kol-eyebrow text-body">OpenType</span>
-              <OpenTypeMenu size={size} features={openType.features} value={openType.value ?? {}} onToggle={openType.onToggle} />
-            </>
-          )}
-          {k.section && k.section !== knobs[i - 1]?.section && (
-            <span className="kol-eyebrow text-body">{k.section}</span>
-          )}
-          <KineticKnob knob={k} size={size} labelWidth={labelWidth} renderColor={renderColor} />
-          {/* the custom arrangement's point editor, anchored under the arrangement toggles */}
-          {k.key === 'showPath' && path && <CustomPathPoints size={size} {...path} />}
-        </Fragment>
-      ))}
+      {sections.map((s, i) => <LabeledControlSection variant="editor" key={`${s.title ?? ''}-${i}`} label={s.title}>{s.rows}</LabeledControlSection>)}
 
-      {tab === 'anim' && morphBlend && <MorphBlendKnob labelWidth={labelWidth} {...morphBlend} />}
+      {tab === 'anim' && morphBlend && (
+        <LabeledControlSection variant="editor">
+          <MorphBlend {...morphBlend} />
+        </LabeledControlSection>
+      )}
     </>
   )
 }
 
-/* short group tag (a, b, c) so grouped rows read as a set */
-const groupTag = (gid, groups) => (gid ? String.fromCharCode(97 + (groups.indexOf(gid) % 26)) : null)
+/* Type, Category, Preset over the catalog; each level steps round the ends */
+function KineticPicker({ tree = [], list = [], current, onPick, mixed }) {
+  if (!current || !tree.length) return null
+  const type = tree.find((t) => t.subs.includes(current.sub)) ?? tree[0]
+  const firstOf = (sub) => list.find((p) => p.sub === sub)
+  const next = (items, at, dir) => items[(items.indexOf(at) + dir + items.length) % items.length]
+  const toType = (t) => { if (t) onPick?.(firstOf(t.subs[0])) }
+  const inSub = list.filter((p) => p.sub === current.sub)
+  return (
+    <>
+      <LabeledControl variant="kolbox" horizontal label="Type">
+        <DropdownStepper variant="kolbox" value={type.label} options={tree.map((t) => t.label)} onChange={(l) => toType(tree.find((x) => x.label === l))}
+          onStep={(d) => toType(next(tree, type, d))} prevLabel="Previous type" nextLabel="Next type" />
+      </LabeledControl>
+      <LabeledControl variant="kolbox" horizontal label="Category">
+        <DropdownStepper variant="kolbox" value={current.sub} options={type.subs} onChange={(s) => onPick?.(firstOf(s))}
+          onStep={(d) => onPick?.(firstOf(next(type.subs, current.sub, d)))} prevLabel="Previous category" nextLabel="Next category" />
+      </LabeledControl>
+      <LabeledControl variant="kolbox" horizontal label={mixedLabel('Preset', mixed)}>
+        <DropdownStepper variant="kolbox" value={current.id} options={inSub.map((p) => ({ value: p.id, label: p.label }))} onChange={(id) => onPick?.(list.find((p) => p.id === id))}
+          onStep={(d) => onPick?.(next(inSub, inSub.find((p) => p.id === current.id) ?? inSub[0], d))} prevLabel="Previous preset" nextLabel="Next preset" />
+      </LabeledControl>
+    </>
+  )
+}
 
-/* the comp's instances as selectable rows: click selects, per-row duplicate and remove, footer Add and up and down move
-   the selection. The last element cannot be removed. Tick boxes mark rows for Group and Ungroup; grouped rows show a tag. */
-function ElementList({ size, insts, idx, onSelect, marked, onMark, onGroup, onUngroup, onAdd, onDuplicate, onRemove, onMove }) {
+/* the comp's elements: tick, number, text, group tag, duplicate, delete (never the last); Group and Ungroup for ticked
+   rows; Add element and move the selection up or down */
+function ElementList({ insts, idx, onSelect, marked, onMark, onGroup, onUngroup, onAdd, onDuplicate, onRemove, onMove }) {
   const groupIds = [...new Set(insts.map((x) => x.group).filter(Boolean))]
   return (
     <>
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col">
         {insts.map((ins, i) => {
           const tag = groupTag(ins.group, groupIds)
           return (
-            <div
-              key={ins.id ?? i}
-              onClick={() => onSelect?.(i)}
-              className={`flex items-center gap-2 pl-2 pr-1 py-1 rounded cursor-pointer kol-helper-12 ${
-                i === idx
-                  ? 'bg-(--kol-ui-field) text-emphasis'
-                  : 'text-body hover:bg-(--kol-ui-field) hover:text-emphasis'
-              }`}
-            >
-              <span onClick={(e) => e.stopPropagation()} className="shrink-0" style={{ lineHeight: 0 }}>
-                <ToggleCheckbox checked={marked.includes(ins.id)} onChange={() => onMark?.(ins.id)} />
+            <div key={ins.id ?? i} onClick={() => onSelect?.(i)}
+              className={`flex h-(--kol-kolbox-ctl) cursor-pointer items-center gap-1 rounded-[var(--kol-radius-4)] pr-1 ${LABEL} ${i === idx ? 'bg-ui-field text-surface-on-primary' : 'text-oq-64 hover:bg-(--kol-fg-04) hover:text-surface-on-primary'}`}>
+              <span onClick={(e) => e.stopPropagation()} className="contents"><ToggleCheckbox variant="kolbox" aria-label={`Mark element ${i + 1}`} checked={marked.includes(ins.id)} onChange={() => onMark?.(ins.id)} /></span>
+              <span className={`w-4 shrink-0 ${META} text-oq-64`}>{i + 1}</span>
+              <span className="min-w-0 flex-1 truncate">{ins.text || '—'}</span>
+              {tag && <span className={`shrink-0 ${META} text-oq-64`}>grp {tag}</span>}
+              <Button variant="kolbox" iconOnly="copy" aria-label="Duplicate element" onClick={(e) => { e.stopPropagation(); onDuplicate?.(i) }} />
+              <span className={insts.length <= 1 ? 'invisible pointer-events-none' : 'contents'} aria-hidden={insts.length <= 1 || undefined}>
+                <Button variant="kolbox" iconOnly="x" aria-label="Delete element" onClick={(e) => { e.stopPropagation(); onRemove?.(i) }} />
               </span>
-              <span className="kol-helper-10 text-meta shrink-0">{i + 1}</span>
-              <span className="truncate flex-1 min-w-0">{ins.text || '—'}</span>
-              {tag && <span className="shrink-0 kol-helper-10 text-meta">grp {tag}</span>}
-              <Tooltip label="Duplicate element"><Button
-                tone="ghost" size={size} quiet iconOnly="copy" iconSize={12}
-                aria-label="Duplicate element"
-                onClick={(e) => { e.stopPropagation(); onDuplicate?.(i) }}
-              /></Tooltip>
-              <span className={(insts.length <= 1) ? 'invisible pointer-events-none' : 'contents'} aria-hidden={(insts.length <= 1) || undefined}><Tooltip label="Delete element"><Button
-                tone="ghost" size={size} quiet iconOnly="x" iconSize={10}
-                aria-label="Delete element"
-                onClick={(e) => { e.stopPropagation(); onRemove?.(i) }}
-              /></Tooltip></span>
             </div>
           )
         })}
       </div>
-      {marked.length > 0 && ( /* not drawn when it cannot act */
-        <div className="grid grid-cols-2 gap-1">
-          {marked.length >= 2 && (
-            <Button tone="primary" size={size} onClick={onGroup}>
-              Group
-            </Button>
-          )}
-          <Button tone="primary" size={size} onClick={onUngroup}>
-            Ungroup
-          </Button>
-        </div>
+      {marked.length > 0 && (
+        <ButtonGroup layout="grid">
+          {marked.length >= 2 && <Button variant="kolbox" tone="secondary" onClick={onGroup}>Group</Button>}
+          <Button variant="kolbox" tone="secondary" onClick={onUngroup}>Ungroup</Button>
+        </ButtonGroup>
       )}
       <div className="flex items-center gap-1">
-        <Button tone="primary" size={size} className="flex-1" iconLeft="plus" iconSize={12} onClick={onAdd}>
-          Add element
-        </Button>
-        <span className={(idx <= 0) ? 'invisible pointer-events-none' : 'contents'} aria-hidden={(idx <= 0) || undefined}><Tooltip label="Move element up"><Button
-          tone="ghost" size={size} quiet iconOnly="chevron-down" className="rotate-180"
-          aria-label="Move element up"
-          onClick={() => onMove?.(-1)}
-        /></Tooltip></span>
-        <span className={(idx >= insts.length - 1) ? 'invisible pointer-events-none' : 'contents'} aria-hidden={(idx >= insts.length - 1) || undefined}><Tooltip label="Move element down"><Button
-          tone="ghost" size={size} quiet iconOnly="chevron-down"
-          aria-label="Move element down"
-          onClick={() => onMove?.(1)}
-        /></Tooltip></span>
+        <Button variant="kolbox" tone="secondary" className="min-w-0 flex-1" iconLeft="plus" onClick={onAdd}>Add element</Button>
+        <span className={idx <= 0 ? 'invisible pointer-events-none' : 'contents'} aria-hidden={idx <= 0 || undefined}>
+          <Button variant="kolbox" iconOnly="chevron-down" className="rotate-180" aria-label="Move element up" onClick={() => onMove?.(-1)} />
+        </span>
+        <span className={idx >= insts.length - 1 ? 'invisible pointer-events-none' : 'contents'} aria-hidden={idx >= insts.length - 1 || undefined}>
+          <Button variant="kolbox" iconOnly="chevron-down" aria-label="Move element down" onClick={() => onMove?.(1)} />
+        </span>
       </div>
     </>
   )
 }
 
-/* one knob as the matching control: a colour row, a dropdown, or a slider with the app's animate node beside it; a
-   bound knob reads "animated" */
-function KineticKnob({ knob: k, size, labelWidth, renderColor }) {
-  if (k.type === 'color') return renderColor?.({ label: k.label, value: k.value, onChange: k.onChange }) ?? null
-  if (k.type === 'select') {
-    return (
-      <SettingsRow label={k.label} align="fill" labelWidth={labelWidth}>
-        <Dropdown variant="subtle" size={size} className="w-full" options={k.options ?? []} value={k.value} onChange={k.onChange} />
-      </SettingsRow>
-    )
+/* one knob as its control: a colour row, a dropdown, a slider over the knob's range; a bound knob reads "animated" */
+function KineticKnob({ knob: k, picker }) {
+  const label = mixedLabel(k.label, k.mixed)
+  if (k.type === 'color') {
+    return <LabeledControl variant="kolbox" horizontal label={label}><ColorInputRow variant="kolbox" picker={picker} label={k.label} value={k.value} resolved={k.resolved} onChange={k.onChange} /></LabeledControl>
   }
+  if (k.type === 'select') {
+    return <LabeledControl variant="kolbox" horizontal label={label}><Dropdown variant="kolbox" className="min-w-0 flex-1" options={(k.options ?? []).map((o) => ({ value: String(o.value), label: String(o.label) }))} value={String(k.value ?? '')} onChange={k.onChange} /></LabeledControl>
+  }
+  const dec = decimals(k.step)
+  const num = typeof k.value === 'number' ? k.value : k.min
   return (
-    <SettingsRow label={k.label} align="fill" labelWidth={labelWidth}>
-      <div className="flex flex-1 items-center gap-2">
-        <div className="flex-1 min-w-0">
-          {k.bound
-            ? <div className="kol-helper-12 text-meta italic px-1">animated</div>
-            : <Slider min={k.min} max={k.max} step={k.step ?? 1} value={typeof k.value === 'number' ? k.value : k.min} onChange={k.onChange} displayWidth={String(k.max).length} className="flex-1" />}
-        </div>
-        {k.animate}
-      </div>
-    </SettingsRow>
+    <LabeledControl variant="kolbox" horizontal label={label}>
+      {k.bound
+        ? <span className={`flex-1 px-1 ${HELP} text-oq-64 italic`}>animated</span>
+        : <Slider variant="kolbox" readout="input" className="min-w-0 flex-1" min={k.min} max={k.max} step={k.step ?? 1} value={dec ? Number(num.toFixed(dec)) : num} aria-label={k.label} onChange={k.onChange} />}
+    </LabeledControl>
   )
 }
 
-/* the motion-layer selector: a segment per layer (1 the primary, 2 and on the extras), plus add and remove */
-function MotionStack({ size, count, mIdx, onSelect, onAdd, onRemove }) {
-  const options = [
-    { value: '0', label: '1' },
-    ...Array.from({ length: count }, (_, i) => ({ value: String(i + 1), label: String(i + 2) })),
-  ]
-  return (
-    <div className="flex flex-col gap-1">
-      <span className="kol-eyebrow text-body">Motion layers</span>
-      <div className="flex items-center gap-1">
-        <div className="flex-1 min-w-0">
-          <ButtonGroup layout="joined" size={size} value={String(mIdx)} onChange={(v) => onSelect?.(Number(v))} options={options} />
-        </div>
-        <Tooltip label="Add motion layer"><Button
-          tone="ghost" size={size} quiet iconOnly="plus" iconSize={12}
-          aria-label="Add motion layer" onClick={onAdd}
-        /></Tooltip>
-        <span className={(mIdx === 0) ? 'invisible pointer-events-none' : 'contents'} aria-hidden={(mIdx === 0) || undefined}><Tooltip label="Delete motion layer (the primary can only be set to None)"><Button
-          tone="ghost" size={size} quiet iconOnly="x" iconSize={10}
-          aria-label="Delete motion layer"
-          onClick={onRemove}
-        /></Tooltip></span>
-      </div>
-    </div>
-  )
-}
-
-/* a multi-select that stays open: KOL's Menu, fused to its trigger, one row per feature with a check when on; the
-   trigger shows the active count */
-function OpenTypeMenu({ size, features = [], value = {}, onToggle }) {
+/* OpenType: a multi pick that stays open; each row toggles its feature; the field shows the count */
+function OpenTypeMenu({ features = [], value = {}, onToggle }) {
+  const ref = useRef(null)
+  const [open, setOpen] = useState(false)
+  const picked = useRef(false)
   const count = features.filter((f) => value[f.tag]).length
   return (
-    <div className="relative w-full">
-      <Menu
-        fused closeOnSelect={false} role="listbox" className="w-full" panelClassName="max-h-[300px] overflow-y-auto"
-        items={features.map((f) => ({ key: f.tag, label: f.label, checked: !!value[f.tag], onClick: () => onToggle?.(f.tag, !value[f.tag]) }))}
-        trigger={({ open, props }) => (
-          <Button
-            {...props}
-            tone="primary" size={size} className="w-full justify-between" iconRight="chevron-down"
-            aria-haspopup="listbox" aria-expanded={open}
-          >
-            {count ? `${count} feature${count > 1 ? 's' : ''}` : 'None'}
-          </Button>
-        )}
+    <>
+      <Button variant="kolbox" ref={ref} tone="secondary" className="w-full justify-between" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {count ? `${count} feature${count > 1 ? 's' : ''}` : 'None'}
+      </Button>
+      <Menu variant="kolbox"
+        anchor={ref}
+        open={open}
+        aria-label="OpenType"
+        minWidth={ref.current?.offsetWidth}
+        groups={[features.map((f) => ({ label: f.label, value: f.tag, check: !!value[f.tag] }))]}
+        onSelect={(row) => { picked.current = true; onToggle?.(row.value, !value[row.value]) }}
+        onClose={() => { if (picked.current) { picked.current = false; return } setOpen(false) }}
       />
-    </div>
+    </>
   )
 }
 
-/* the custom arrangement's points as corner nodes in a box of the layer's aspect, with add and remove */
-function CustomPathPoints({ size, points = [], aspect = 1, onPoints }) {
+/* the custom arrangement's points: each a handle in the path's 0 to 1 box, dragged, the path written once on release;
+   Add and Remove point */
+function CustomPathPoints({ points = [], onPoints }) {
+  const [moving, setMoving] = useState(null)
+  const shown = moving ?? points
+  const box = useRef(null)
+  const down = (i) => (e) => {
+    if (e.button !== 0) return
+    e.preventDefault()
+    const r = box.current.getBoundingClientRect()
+    let live = shown
+    const at = (ev) => [Math.round(Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)) * 100) / 100, Math.round(Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height)) * 100) / 100]
+    const move = (ev) => { live = live.map((p, j) => (j === i ? at(ev) : p)); setMoving(live) }
+    const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); setMoving(null); if (live !== shown) onPoints?.(live) }
+    window.addEventListener('pointermove', move); window.addEventListener('pointerup', up)
+  }
   return (
     <div className="flex flex-col gap-2">
-      <BezierPathEditor
-        value={points.map(([x, y]) => ({ x, y }))}
-        onChange={(pts) => onPoints?.(pts.map((p) => [Number(p.x.toFixed(3)), Number(p.y.toFixed(3))]))}
-        aspect={aspect} size={size} minPoints={2} ariaLabel="Custom path points"
-      />
-      <div className="grid grid-cols-2 gap-2">
-        <Button tone="primary" size={size} onClick={() => onPoints?.([...points, [0.5, 0.5]])}>
-          Add point
-        </Button>
-        {points.length > 2 && ( /* not drawn when it cannot act */
-          <Button tone="primary" size={size} onClick={() => onPoints?.(points.slice(0, -1))}>
-            Remove point
-          </Button>
-        )}
+      <svg ref={box} viewBox="0 0 100 100" preserveAspectRatio="none" aria-label={`Path, ${shown.length} points`} className="h-24 w-full touch-none overflow-visible rounded-[var(--kol-radius-4)] bg-ui-field" data-path-points>
+        <polyline points={shown.map(([x, y]) => `${x * 100},${y * 100}`).join(' ')} fill="none" stroke="var(--kol-oq-64)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <div className="pointer-events-none relative -mt-26 h-24 w-full">
+        {shown.map(([x, y], i) => (
+          <span key={i} onPointerDown={down(i)} data-path-point={i} aria-label={`Point ${i + 1}`}
+            className="pointer-events-auto absolute size-2.5 -translate-1/2 cursor-grab rounded-full bg-accent-primary active:cursor-grabbing" style={{ left: `${x * 100}%`, top: `${y * 100}%` }} />
+        ))}
       </div>
+      <ButtonGroup layout="grid">
+        <Button variant="kolbox" tone="secondary" onClick={() => onPoints?.([...shown, [0.5, 0.5]])}>Add point</Button>
+        {shown.length > 2 && <Button variant="kolbox" tone="secondary" onClick={() => onPoints?.(shown.slice(0, -1))}>Remove point</Button>}
+      </ButtonGroup>
     </div>
   )
 }
 
-/* the one flat bindable prop: Morph blend, 0 to 1; bound, it reads "animated" */
-function MorphBlendKnob({ labelWidth, value, bound, onChange, animate }) {
-  const control = bound
-    ? <div className="kol-helper-12 text-meta italic px-1">animated</div>
-    : <Slider min={0} max={1} step={0.01} value={value} onChange={onChange} />
+/* the one flat bindable prop: every morph-on element's blend, 0 to 1 */
+function MorphBlend({ value = 0.5, bound, onChange }) {
   return (
-    <SettingsRow label="Morph blend" align="fill" labelWidth={labelWidth}>
-      <div className="flex flex-1 items-center gap-2">
-        <div className="flex-1 min-w-0">{control}</div>
-        {animate}
-      </div>
-    </SettingsRow>
+    <LabeledControl variant="kolbox" horizontal label="Morph blend">
+      {bound
+        ? <span className={`flex-1 px-1 ${HELP} text-oq-64 italic`}>animated</span>
+        : <Slider variant="kolbox" readout="input" className="min-w-0 flex-1" min={0} max={1} step={0.01} value={Number(value.toFixed(2))} aria-label="Morph blend" onChange={onChange} />}
+    </LabeledControl>
   )
 }

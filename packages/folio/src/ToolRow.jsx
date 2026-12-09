@@ -11,6 +11,18 @@ import { Button, CommandOverlay, Menu, Tooltip } from '@kolkrabbi/kol-component'
 /* a row that opens a list is `{ label, items }`, its items rows again (Format's Size and Style, plan-2026-12-09-writer-phone-tools 1.1) */
 export const menuItems = (items) => items.map((it) => (it === '-' ? { divider: true } : it.heading ? { heading: it.heading } : it.items ? { label: it.label, items: menuItems(it.items) } : { label: it[0], onClick: it[1], kbd: it[2] ?? '', checked: it.length < 4 ? undefined : !!it[3], disabled: !it[1] }))
 export const barMenus = (menus) => menus.map(([label, items]) => ({ label, items: menuItems(items) }))
+/* the same menus as a main menu takes them (kol-fxr's wave mark, MenuMain): `{ label, groups }`, a `{ heading }` starting
+   a titled group, a row that opens a list its submenu (fxr source: kol-fxr src/writer/EditorChrome.jsx, plan-2026-12-09-fxr-forks-home 2.2b) */
+const mainRow = (it) => (it.items
+  ? { label: it.label, submenu: [{ rows: it.items.filter((r) => r !== '-').map(mainRow) }] }
+  : { label: it[0], run: it[1] ?? undefined, shortcut: it[2] || undefined, check: it.length < 4 ? undefined : !!it[3], disabled: !it[1] })
+export const mainMenus = (menus) => menus.map(([label, items]) => ({
+  label,
+  groups: items.reduce((gs, it) => {
+    if (it === '-' || it.heading) gs.push({ title: it.heading, rows: [] }); else gs[gs.length - 1].rows.push(mainRow(it))
+    return gs
+  }, [{ rows: [] }]).filter((g) => g.rows.length),
+}))
 
 /* the toolbar's tools on one line. A tool that does not fit wraps under the row, out of sight (a zero-wide strut makes
    the first line the row's full 48, so the second starts below it), and a More button then opens the same commands as a

@@ -86,7 +86,7 @@ export default function Toggle({ value, onChange, label, horizontal = false, siz
         transition: 'opacity 0.1s, background-color 0.15s',
       }} />
       {label && (
-        <span className="kol-helper-8 text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>
+        <span className="kol-hw-label text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>
           {label}
         </span>
       )}

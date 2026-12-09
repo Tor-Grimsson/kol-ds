@@ -1,0 +1,30 @@
+/* THE CONSTRUCTION STYLE'S ROLES, from kol-fxr's `src/editor/kolbox.css` (kol-ds-ui plan-2026-12-09-fxr-forks-home
+   3.15; fxr plan 73 1.1): the Atlas lockup sheet's ground, form, grey line and rust accent, read by kol-component's
+   construction marks (`atoms/ConstructionForm.jsx`; the values read off Figma node 1182:45214). Light is the sheet
+   exactly; Dark takes the canvas and its ink, the line at the ruler label's 32%, the accent lifted to read. The guide
+   (and the anchor's line) is the form's ink at 64% in both. Kolbox only, as in fxr. */
+:root[data-theme-variant="kolbox"],
+[data-theme-variant="kolbox"][data-theme="dark"]:not(:root) {
+  --kol-construction-ground: var(--kol-ui-canvas);
+  --kol-construction-form: var(--kol-surface-on-primary);
+  --kol-construction-line: color-mix(in srgb, var(--kol-surface-on-primary) var(--kol-ui-ruler-ink, 32%), transparent);
+  --kol-construction-accent: #d98a5f;
+  --kol-construction-guide: color-mix(in srgb, var(--kol-construction-form) 64%, transparent);
+}
+:root[data-theme-variant="kolbox"][data-theme="light"],
+[data-theme-variant="kolbox"][data-theme="light"]:not(:root) {
+  --kol-construction-ground: #eeede8;
+  --kol-construction-form: #0b0d11;
+  --kol-construction-line: #bdbcb5;
+  --kol-construction-accent: #a9532e;
+  --kol-construction-guide: color-mix(in srgb, var(--kol-construction-form) 64%, transparent);
+}
+@media (prefers-color-scheme: light) {
+  :root[data-theme-variant="kolbox"]:not([data-theme]) {
+    --kol-construction-ground: #eeede8;
+    --kol-construction-form: #0b0d11;
+    --kol-construction-line: #bdbcb5;
+    --kol-construction-accent: #a9532e;
+    --kol-construction-guide: color-mix(in srgb, var(--kol-construction-form) 64%, transparent);
+  }
+}

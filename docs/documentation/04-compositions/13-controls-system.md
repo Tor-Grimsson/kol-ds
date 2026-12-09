@@ -47,6 +47,8 @@ The package is grouped (user ruling 2026-09-27), one folder per group under `src
 | **indicators** — lights, patching, traces | `LED` · `JackSocket` · `LabeledJack` · `SignalScope` |
 | **panel** — panel furniture | `PanelLabel` · `ModuleHeader` · `SignalReference` · `TimeStrip` · `Scrubber` · `useTransport` · `useTransportNow` · `useTransportPlaying` |
 | **frames** — the shells a module is built in | `ModuleFrame` · `ChannelStrip` · `FlipCard` · `useFloating` |
+| **rack** (2026-12-09, from kol-fxr) — the rack around the modules | `RackSlotArrows`, `ModuleLayout` (with `ModuleControls`, `ModuleRow`, `ModuleJacks`) and `PatchCableOverlay` |
+| **modules** (2026-12-09, from kol-fxr) — the module faces' bodies, the signal engine passed in | `ModulePatch`, `ModulePerf`, every module face of fxr's control, display, generators and math groups (`ModuleClock` to `ModuleWindow`) and `ModulePower`; the rest land group by group (plan-2026-12-09-fxr-forks-home 4.4) |
 
 | Export | What |
 |---|---|
@@ -70,6 +72,13 @@ The package is grouped (user ruling 2026-09-27), one folder per group under `src
 | `ModuleFrame` | a module's front panel — header pinned, body below (kol-monitor's `Module.jsx`) |
 | `ChannelStrip` | a mixer channel's face — power, control grid, action column, faders, footer, as slots (kol-mirror's strip) |
 | `FlipCard` | a face that turns over in place to its back (kol-mirror's channel flip) — kol-component's since 2026-10-29, re-exported here on the racks' path; `height` makes it a fixed tile whose faces scroll |
+| `RackSlotArrows` | the four move keys on a slot in edit mode (kol-fxr's RackView) |
+| `ModuleLayout` | a module face's rows: `ModuleControls`, `ModuleRow`, `ModuleJacks` (kol-fxr's `utility/ModuleLayout.jsx`) |
+| `PatchCableOverlay` | the cables drawn over the rack; the app keeps routing, jack measuring and the pointer (kol-fxr) |
+| `ModulePatch`, `ModulePerf`, `ModulePower` | the Patch, Perf and Power modules' bodies (kol-fxr's `utility/`) |
+| `ModuleAttenuator`, `ModuleClock`, `ModuleClockDivider`, `ModuleColorizer`, `ModuleComparator`, `ModuleConsole`, `ModuleConstant`, `ModuleDelay`, `ModuleDither`, `ModuleEnvelope`, `ModuleExpression`, `ModuleFilter`, `ModuleGenHifi`, `ModuleGenLofi`, `ModuleJoystick`, `ModuleKaleidoscope`, `ModuleLFO`, `ModuleLife`, `ModuleLineGen`, `ModuleLogic`, `ModuleMagneto`, `ModuleMaths`, `ModuleMixer`, `ModuleModulatorGen`, `ModuleMonitor`, `ModuleMult`, `ModuleNoise`, `ModuleOscilloscope`, `ModuleOutput`, `ModulePen`, `ModuleQuadVCA`, `ModuleQuantizer`, `ModuleRGBOscillator`, `ModuleRadialGen`, `ModuleRamp`, `ModuleRaster`, `ModuleRecorder`, `ModuleReverb`, `ModuleRingMod`, `ModuleRuttEtra`, `ModuleS2V`, `ModuleSMX3`, `ModuleSVG`, `ModuleSampleHold`, `ModuleScaleOffset`, `ModuleScope`, `ModuleSequencer`, `ModuleSlitEcho`, `ModuleSwitch`, `ModuleTransform`, `ModuleV2S`, `ModuleVCA`, `ModuleWaveform`, `ModuleWaveshaper`, `ModuleWindow`, `ModuleWireframe` | every other module's body, fxr's control, display, generators and math groups (4.4); fxr hands in its wired `jack`, the words and option lists, and keeps the engines |
+| `KnobCv`, `SliderCv` | a CV input jack beside its knob or slider, touch hold opens `ParamSheet`; the app's wired jack rides in through `jackComponent` (kol-fxr's `parametric/`) |
+| `IconButtonSelect` | a grid of `IconButton`s picking one value, the picked one lit (kol-fxr's `parametric/IconSelect.jsx`) |
 
 ## Frames
 

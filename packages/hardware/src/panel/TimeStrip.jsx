@@ -65,7 +65,7 @@ function Bar({ transport, t, now, span, origin = 0, height = 14, marker = false 
       />
       {marker && (
         <div className="absolute top-0 bottom-0" style={{ left: pct(a), width: 1, background: 'var(--kol-accent-primary)' }}>
-          <span className="absolute kol-helper-10" style={{ left: 3, top: 0, lineHeight: `${height}px`, color: 'var(--kol-accent-primary)' }}>1</span>
+          <span className="absolute kol-hw-tip" style={{ left: 3, top: 0, lineHeight: `${height}px`, color: 'var(--kol-accent-primary)' }}>1</span>
         </div>
       )}
       <div className="absolute top-0 bottom-0" style={{ left: pct(b), width: 1, background: 'var(--kol-fg-24)' }} />
@@ -118,8 +118,8 @@ export default function TimeStrip({ transport, onClose, children, framed = true,
   const readout = <span>{now.toFixed(2)} / {span.toFixed(2)} s</span>
   const loopLabel = <span className="text-fg-96">Loop {loopOn ? 'on' : 'off'}</span>
   const frame = framed
-    ? { className: 'absolute left-0 right-0 bottom-0 flex items-stretch gap-4 px-4 py-3 border-t border-fg-08 kol-helper-10 group', style: { background: 'var(--kol-surface-primary)', zIndex: 'var(--kol-z-overlay)' } }
-    : { className: 'relative flex items-stretch gap-4 kol-helper-10 group', style: undefined }
+    ? { className: 'absolute left-0 right-0 bottom-0 flex items-stretch gap-4 px-4 py-3 border-t border-fg-08 kol-hw-tip group', style: { background: 'var(--kol-surface-primary)', zIndex: 'var(--kol-z-overlay)' } }
+    : { className: 'relative flex items-stretch gap-4 kol-hw-tip group', style: undefined }
   const close = onClose && <button
     type="button"
     onClick={onClose}

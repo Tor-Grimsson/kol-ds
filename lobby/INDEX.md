@@ -31,13 +31,16 @@ lobby standard). Spec: `~/.dotfiles/docs/operations/systems/lobby/`.
 **Bar for 🟢 closed in this repo:** a shipped version / changeset cited in the
 resolution. `read` and `addressed` are never `closed`.
 
-## Queue — 161 entries
+## Queue — 164 entries
 The queue holds LIVE TASKS ONLY (user ruling 2026-07-30). Exception below:
 `ListGridCards` sits here as an **open collection** by the user's call — it
 accrues entries and never closes.
 
 | | Entry | About | Staged | State |
 |---|---|---|---|---|
+| 🟢 | [FolioDashboardSlot](done/FolioDashboardSlot.md) | **kol-website** — `Folio` takes an optional `dashboard` from its host: a sidebar entry and a route under `base`, Folio's frame around the host's board; none passed, nothing changes | 2026-12-09 | `closed` 2026-12-09, kol-folio 0.5.0 |
+| 🟢 | [FolioResumeFeature](done/FolioResumeFeature.md) | **kol-website** — `Folio` takes kol-resume as an optional feature: the host hands the provider's props, Folio routes Source, Library and Treatment under `base` and holds no resume data | 2026-12-09 | `closed` 2026-12-09, kol-folio 0.5.0 |
+| 🟢 | [FolioBrandBookMode](done/FolioBrandBookMode.md) | **kol-website** — `Folio`'s reader draws a markdown brand book: ramp tables as swatches, logo tables as a grid, type tables as specimens; kol-folio's docs ship the embeds page | 2026-12-09 | `closed` 2026-12-09, kol-folio 0.5.0 |
 | 🟢 | [EditorShellDockedPhone](done/EditorShellDockedPhone.md) | **kol-fxr** — `EditorShell docked` on a phone: the toolbar under the canvas, and the rails up to half the display | 2026-12-09 | `closed` 2026-12-09, kol-component 0.418.0 |
 | 🟢 | [ToolRailDockPhoneWrap](done/ToolRailDockPhoneWrap.md) | **kol-fxr** — `ToolRail variant="dock"`: the tools group wraps on a phone, as the end group does | 2026-12-09 | `closed` 2026-12-09, kol-shell 0.145.0 |
 | 🟢 | [AppFloatNavRewindLabel](done/AppFloatNavRewindLabel.md) | **kol-fxr** — `AppFloatNav variant="toolbar"`: the Rewind slot's name as a prop | 2026-12-09 | `closed` 2026-12-09, kol-shell 0.145.0 |
@@ -1641,3 +1644,6 @@ Verified from the published tarball, not the version doc: npm was serving 200 on
 | 2026-12-04 | 🔵 LibraryWebsitePagesOffLive filed from kol-website (website file ↳ 01 Pages, plan W2 2.5: five routes off the live height on library parts) |
 | 2026-12-05 | **`LibraryWebsitePagesOffLive` withdrawn by kol-website**: the website takes the blocks and cards local and asks nothing of the library; no work owed, the entry is kol-ds-ui's to move |
 | 2026-12-09 | 🔵 FolioFromPackage filed to kol-website (record takes `@kolkrabbi/kol-folio` 0.1.0 in place of its own folio folder) |
+| 2026-12-09 | 🔵 FolioDashboardSlot, FolioResumeFeature and FolioBrandBookMode filed from kol-website (plan record-into-folio W2) |
+| 2026-12-09 | 🟡 FolioDashboardSlot, FolioResumeFeature and FolioBrandBookMode read; plan-2026-12-09-folio-website-tickets |
+| 2026-12-09 | 🟢 FolioDashboardSlot, FolioResumeFeature and FolioBrandBookMode closed on kol-folio 0.5.0 (plan-2026-12-09-folio-tickets-and-leftovers W1); kol-website's remainders in each resolution |

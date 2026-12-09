@@ -1,0 +1,24 @@
+/* THE VARIANT'S ACCENT AND PALETTE, NOT THE BRAND'S — from kol-fxr's `src/editor/kolbox.css` (kol-ds-ui
+   plan-2026-12-09-fxr-forks-home 3.19), rule for rule.
+
+   IMPORT IT UNLAYERED, after the theme's layered files: `@import "@kolkrabbi/kol-theme/kol-color-handback.css";`.
+   kol-theme.css does not import it, and inside a layer it does nothing.
+
+   A host that also loads kol-framework's kol-brand-color.css unlayered (kol-fxr's engine sheet does) has the brand's
+   accent and palette rebound on :root, which out-ranks the layered theme variant: accent, on-accent and link came out
+   the brand's yellow, blue and teal under kolbox. `revert-layer` in this unlayered rule hands each back to the layered
+   cascade, the variant's value or KOL's default, wherever a variant is stamped on <html>. */
+:root[data-theme-variant] {
+  --kol-accent-primary: revert-layer;
+  --kol-accent-on-primary: revert-layer;
+  --kol-accent-primary-strong: revert-layer;
+  --kol-accent-secondary: revert-layer;
+  --kol-accent-on-secondary: revert-layer;
+  --kol-palette-blue: revert-layer;
+  --kol-palette-teal: revert-layer;
+  --kol-palette-green: revert-layer;
+  --kol-palette-yellow: revert-layer;
+  --kol-palette-red: revert-layer;
+  --kol-palette-orange: revert-layer;
+  --kol-palette-purple: revert-layer;
+}

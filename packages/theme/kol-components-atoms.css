@@ -2197,6 +2197,13 @@ a.kol-icon-frame {
 [data-theme-variant="kolbox"] .kol-input .kol-input-mode:focus-visible { outline-width: 1px; }
 .kol-input .kol-input-mode [stroke-width] { stroke-width: var(--kol-input-icon-stroke, 3.75); vector-effect: var(--kol-input-icon-vector, none); }
 .kol-input .kol-input-value--quiet { color: var(--kol-input-affix-color, var(--kol-fg-meta)); }
+/* no mono in the type screen (plan 91 12.10; from kol-fxr's kolbox.css, plan-2026-12-09-fxr-forks-home 3.19): the shell in
+   the UI sans, and the left bar's fields (search, the glyph's numbers) in the UI sans at the UI text, value and affix; kolbox only */
+[data-theme-variant="kolbox"] [data-type-screen] .kol-input { font-family: var(--kol-font-family-sans); }
+[data-theme-variant="kolbox"] [data-type-screen] [data-rail="left"] .kol-input {
+  --kol-input-font: var(--kol-font-family-sans); --kol-input-size: var(--kol-ui-text); --kol-input-lh: var(--kol-ui-text-lh); --kol-input-ls: var(--kol-ui-text-ls);
+  --kol-input-affix-font: var(--kol-font-family-sans); --kol-input-affix-size: var(--kol-ui-text);
+}
 
 /* kolbox: sm (and xs) the 24 field (`--kol-ctl`), 8 in, 4 between, the value JetBrains Mono 12 / 16, the one
    edge inside the box focused; md the rail's search, 32, 8 in, 8 between (10 after a glyph), the value the UI

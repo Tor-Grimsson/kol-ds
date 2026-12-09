@@ -144,6 +144,7 @@
   --kol-radius-5: 5px; /* Figma's tooltip, measured 2026-11-28 (KolboxTooltipDelayAndSize); kolbox only */
   --kol-radius-6: 6px;
   --kol-radius-8: 8px;
+  --kol-radius-10: 10px; /* Present's Restart button, as drawn in kol-fxr (plan-2026-12-09-fxr-forks-home 3.17) */
   --kol-radius-12: 12px;
   --kol-radius-13: 13px; /* Figma's file card and toolbar corner, measured (plan-2026-11-23-editor-measured-against-figma W6, W7); kolbox only */
   --kol-radius-14: 14px; /* the reader's quoted passage, as drawn (validate-chrome, 2026-12-06) */
@@ -481,6 +482,71 @@
 }
 :where(*) { --kol-ctl: var(--kol-kolbox-ctl); }
 /* retirement aliases END */
+
+/* KOLBOX'S DRAG SIZES, from kol-fxr's kolbox.css (plan-2026-12-09-fxr-forks-home 3.19), value for value. What a drag
+   (RailResize, RailResizeSplit, SectionSplit on useDragResize) starts from and goes back to, per token: each rail's width,
+   its floor (`-snap`: Figma's rails stop at 240, their default) and the keyboard step; the Pages list's height (plan-2026-11-20
+   W2.3); Decks' presenter notes under the canvas (plan 89 2.4; Figma Slides measured, the grab bar 4, 13 under it, the
+   block 96); Type's left bar, its sets over the selected glyph's fields, and the right rail's Layers panel over the panels
+   under it (plan 91 12.3, 12.9). Geometry, so the same in every skin (one build per control). */
+:root {
+  --kol-kolbox-rail-left-w: var(--kol-kolbox-rail-w);
+  --kol-kolbox-rail-left-snap: var(--kol-kolbox-rail-w);
+  --kol-kolbox-rail-left-step: var(--kol-spacing-4);
+  --kol-kolbox-rail-right-w: var(--kol-kolbox-rail-w);
+  --kol-kolbox-rail-right-snap: var(--kol-kolbox-rail-w);
+  --kol-kolbox-rail-right-step: var(--kol-spacing-4);
+  --kol-kolbox-rail-code-w: 448px;
+  --kol-kolbox-rail-code-snap: var(--kol-kolbox-rail-w);
+  --kol-kolbox-rail-code-step: var(--kol-spacing-4);
+  --kol-kolbox-pages-h: 165px;
+  --kol-kolbox-pages-snap: 96px;
+  --kol-kolbox-pages-step: var(--kol-spacing-4);
+  --kol-kolbox-notes-h: 113px;
+  --kol-kolbox-notes-snap: 64px;
+  --kol-kolbox-notes-step: var(--kol-spacing-4);
+  --kol-type-filters-h: 560px;
+  --kol-type-filters-snap: 76px;
+  --kol-type-filters-step: var(--kol-spacing-4);
+  --kol-type-layers-h: 160px;
+  --kol-type-layers-snap: 41px;
+  --kol-type-layers-step: var(--kol-spacing-4);
+}
+
+/* KOLBOX'S PHONE SIZE, from kol-fxr's kolbox.css (plan 59 W7.2, 79 1.2; plan-2026-12-09-fxr-forks-home 3.19), rule for
+   rule, in every skin (geometry: one build per control). Every kolbox control reads one height, `--kol-kolbox-ctl` (24, the desk's). On a
+   touch device or a window under 768 every screen but an editor's (`data-kolbox-screen="/editor"`) and a phone screen's
+   own (`data-mobile-screen`, drawn at the phone's sizes) takes the touch size, `--kol-ctl-44` (foundations 09-sizes), set on
+   body so the cards and menus portalled there take it too, and so does the Settings window over an editor, on its own
+   dialog. The text goes to 16 / 20 on the root, where `--kol-ui-text` resolves into every part's size. The parts that take
+   a fixed desk size are held at least at the touch size; important, as the host's unlayered rule out-ranked their
+   utilities. A host's own Tailwind sizes (kol-fxr's h-control, h-row) follow the height in its own sheet. */
+@media (max-width: 767px), (pointer: coarse) {
+  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])),
+  [data-kolbox-popover]:has([data-window="settings"]) {
+    --kol-kolbox-ctl: var(--kol-ctl-44);
+  }
+  :root:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) {
+    --kol-ui-text: 16px;
+    --kol-ui-text-lh: 20px;
+  }
+  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) .kol-tabs--kolbox-sm,
+  [data-kolbox-popover]:has([data-window="settings"]) .kol-tabs--kolbox-sm {
+    height: calc(var(--kol-kolbox-ctl) + 4px);
+  }
+  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) :is(.kol-tree-row--kolbox, .kol-menu-row--kolbox, .kol-btn--kolbox, .kol-dd--kolbox, .kol-kolbox-section, .kol-input--kolbox, [data-rail-account] button, .kol-table-head),
+  [data-kolbox-popover]:has([data-window="settings"]) :is(.kol-tree-row--kolbox, .kol-menu-row--kolbox, .kol-btn--kolbox, .kol-dd--kolbox, .kol-kolbox-section, .kol-input--kolbox, [data-rail-account] button, .kol-table-head) {
+    min-height: var(--kol-kolbox-ctl) !important;
+  }
+  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) :is(.kol-btn, [data-rail-top] button) {
+    min-height: var(--kol-kolbox-ctl) !important;
+  }
+  body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])) :is(.kol-tool-slot, .kol-icon-btn--kolbox),
+  [data-kolbox-popover]:has([data-window="settings"]) :is(.kol-tool-slot, .kol-icon-btn--kolbox) {
+    min-width: var(--kol-kolbox-ctl) !important;
+    min-height: var(--kol-kolbox-ctl) !important;
+  }
+}
 
 /* retirement aliases BEGIN (the float fold, plan-2026-12-03-util-off-kolbox W4.1, 2026-12-04; drop after 2027-01-03, one
    row on docs/operations/01-release/04-retirements.md): the float style's old size, radius and state names, read from the

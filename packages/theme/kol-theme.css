@@ -34,6 +34,7 @@
 @import "./kol-color.css" layer(components);
 @import "./kol-opacity.css" layer(components);
 @import "./kol-opaque.css" layer(components);
+@import "./kol-construction.css" layer(components); /* the construction marks' five roles, kolbox only (from kol-fxr, plan-2026-12-09-fxr-forks-home 3.15) */
 @import "./kol-inverse-aliases.css" layer(components); /* the four inverse ladders, retired 2026-12-03, aliases until 2027-01-02 */
 @import "./kol-type-ramp.css" layer(components); /* the type ramp, Figma's ramp/size and ramp/line-height (W3.0) */
 @import "./kol-typography.css" layer(components);

@@ -1,8 +1,9 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import ButtonGrip from '../atoms/ButtonGrip.jsx'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import usePointerSort from '../hooks/usePointerSort.js'
+import NavRow from './NavRow.jsx'
 
 /**
  * StepList — A numbered list of slots ordered by hand. the Morph rail's steps in kol-fxr (each row a
@@ -37,6 +38,13 @@ import usePointerSort from '../hooks/usePointerSort.js'
  * @param {() => void} onAdd  the dashed row
  * @param {import('react').ReactNode} addLabel  the dashed row's words — the consumer's copy
  * @param {string} className  on the list
+ * @param {'kolbox'|'labs'} variant  `kolbox`: the editor rail's steps, from kol-fxr's Morph (`editor/pages/Morph.jsx` StepRows, kol-ds-ui
+ *   plan-2026-12-09-fxr-forks-home 3.17): a NavRow per step, "N label", its minus ("Remove step"); the whole row drags
+ *   (it follows the pointer and lands on the nearest row) and Alt+Up / Alt+Down moves it. No add row, no grip.
+ *   `labs`: kol-fxr labs' lists (`editor/labs/Parts.jsx` StepRow, Soft Forms' forms and Penrose's layers, kol-ds-ui
+ *   plan-2026-12-09-fxr-forks-home 3.17), the kolbox kit's row: the grip and its drag (with `onMove`), the number, the
+ *   `swatch`, the label, the `actions` (`[{ icon, label, onClick }]`), the eye (`shown`, `onToggleShown`), then the item's
+ *   `below` node under the row; the active row takes the field fill. `className` spaces the rows (`gap-2`).
  */
 export default function StepList({
   items = [],
@@ -52,12 +60,15 @@ export default function StepList({
   addLabel = 'Add a step',
   className = '',
   accent,
+  variant,
 }) {
   const listRef = useRef(null)
   const { drag, startDrag } = usePointerSort(readOnly ? null : onMove)
   const grab = !readOnly && reorder === 'grab' && !!onMove
   const arrows = !readOnly && reorder === 'arrows' && !!onMove
   const rows = () => listRef.current?.querySelectorAll('.kol-step-list-item')
+  if (variant === 'kolbox') return <StepListKolbox items={items} activeIndex={activeIndex} onSelect={onSelect} onRemove={onRemove} onMove={onMove} />
+  if (variant === 'labs') return <StepListLabs items={items} activeIndex={activeIndex} onSelect={onSelect} onMove={onMove} onToggleShown={onToggleShown} className={className} />
 
   return (
     <ul data-accent={accent === 'secondary' ? accent : undefined} ref={listRef} className={`flex flex-col gap-1 ${className}`.trim()}>
@@ -127,5 +138,97 @@ export default function StepList({
         </li>
       )}
     </ul>
+  )
+}
+
+/* variant="kolbox": kol-fxr's Morph StepRows, word for word */
+function StepListKolbox({ items, activeIndex, onSelect, onRemove, onMove }) {
+  const rows = useRef([])
+  const [drag, setDrag] = useState(null)
+  const swallow = useRef(false)
+  const focusAt = useRef(null)
+  useEffect(() => {
+    if (focusAt.current == null) return
+    rows.current[focusAt.current]?.querySelector('button')?.focus()
+    focusAt.current = null
+  })
+  const down = (i) => (e) => {
+    if (e.button !== 0 || e.target.closest('[data-remove]')) return
+    const y0 = e.clientY
+    const mids = rows.current.slice(0, items.length).map((el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2 })
+    let moved = false
+    const move = (ev) => {
+      if (!moved && Math.abs(ev.clientY - y0) < 4) return
+      moved = true
+      setDrag({ i, dy: ev.clientY - y0 })
+    }
+    const up = (ev) => {
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', up)
+      setDrag(null)
+      if (!moved) return
+      swallow.current = true
+      setTimeout(() => { swallow.current = false }, 0)
+      const y = mids[i] + ev.clientY - y0
+      const to = mids.reduce((best, m, k) => (Math.abs(m - y) < Math.abs(mids[best] - y) ? k : best), 0)
+      onMove?.(i, to)
+    }
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', up)
+  }
+  const key = (i) => (e) => {
+    if (!e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return
+    const to = i + (e.key === 'ArrowUp' ? -1 : 1)
+    if (to < 0 || to >= items.length) return
+    e.preventDefault()
+    focusAt.current = to
+    onMove?.(i, to)
+  }
+  return items.map((it, i) => (
+    <div
+      key={i}
+      ref={(el) => { rows.current[i] = el }}
+      data-step-row={i}
+      onPointerDown={down(i)}
+      onKeyDown={key(i)}
+      className={`relative flex touch-none items-center gap-1 select-none ${drag?.i === i ? 'z-10 cursor-grabbing' : 'cursor-grab'}`}
+      style={drag?.i === i ? { transform: `translateY(${drag.dy}px)` } : undefined}
+    >
+      <span className="min-w-0 flex-1"><NavRow size="xs" label={`${i + 1} ${it.label}`} selected={activeIndex === i} onClick={() => !swallow.current && onSelect?.(i)} /></span>
+      <span data-remove><Button variant="kolbox" iconOnly="minus" aria-label="Remove step" onClick={() => onRemove?.(i)}/></span>
+    </div>
+  ))
+}
+
+/* variant="labs": kol-fxr labs' StepRow, word for word; one pointer sort for the list, the rows read off the column */
+const LABS_LABEL = 'text-[length:var(--kol-kolbox-text)] leading-[var(--kol-kolbox-text-lh)] tracking-[var(--kol-kolbox-text-ls)] font-[var(--kol-kolbox-label-weight,500)]'
+function StepListLabs({ items, activeIndex, onSelect, onMove, onToggleShown, className }) {
+  const { startDrag } = usePointerSort(onMove)
+  return (
+    <div className={`flex flex-col ${className}`.trim()}>
+      {items.map((it, i) => {
+        const selected = activeIndex === i
+        return (
+          <div key={it.id ?? i} className={`flex flex-col gap-1 rounded-sm ${selected ? 'bg-ui-field' : ''}`} data-step-row={i}>
+            <div className={`flex h-(--kol-kolbox-ctl) items-center gap-1 pr-1 ${LABS_LABEL} ${onSelect ? 'cursor-pointer' : ''} ${selected ? 'text-surface-on-primary' : 'text-oq-64 hover:text-surface-on-primary'}`} onClick={onSelect ? () => onSelect(i) : undefined}>
+              {onMove && (
+                <ButtonGrip label={`Reorder step ${i + 1}`} onMove={(d) => onMove(i, i + d)}
+                  onPointerDown={(e) => { const row = e.currentTarget.closest('[data-step-row]'); startDrag(e, i, row.parentElement.querySelectorAll(':scope > [data-step-row]')) }} />
+              )}
+              <span className="w-4 shrink-0 font-mono text-[10px] leading-[14px] text-oq-64">{i + 1}</span>
+              {it.swatch && <span className="size-3 shrink-0 rounded-sm" style={{ background: it.swatch }} />}
+              <span className="min-w-0 flex-1 truncate">{it.label}</span>
+              {it.actions?.map((a) => (
+                <Button key={a.label} variant="kolbox" iconOnly={a.icon} aria-label={a.label} onClick={(e) => { e.stopPropagation(); a.onClick?.() }}/>
+              ))}
+              {it.shown !== undefined && onToggleShown && (
+                <Button variant="kolbox" iconOnly={it.shown ? 'eye-on' : 'eye-off'} aria-label={`${it.shown ? 'Hide' : 'Show'} row ${i + 1}`} onClick={(e) => { e.stopPropagation(); onToggleShown(i) }}/>
+              )}
+            </div>
+            {it.below}
+          </div>
+        )
+      })}
+    </div>
   )
 }
