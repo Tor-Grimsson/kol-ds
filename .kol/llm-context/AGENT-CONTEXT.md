@@ -32,6 +32,10 @@ The maintenance home + npm host + showcase for the KOL design system. See `ARCHI
 
 KOL Figma pages follow `~/.claude/skills/kol-figma/PAGE-SETUP.md` (the kol-figma skill) by default: a guide since 2026-12-04, a departure is named in the report; util parts and `doc` colours hold without exception. Read it before any Figma brief; never restate it.
 
+## Current state (2026-12-09 evening — Figma img pages built)
+
+plan-2026-12-09-figma-img-pages BUILT on his "go": 102 live screens on 13 img-* pages, the library's UI Views (media, folio, workshop, docs) and kol-fxr's Screens (home, editor, labs, monitor, write, type, phone, plus new Deck and Docs rows). Renders `_local/screenshots/095` to `107`; capture kit `_local/tmp/199-img-pages/tools/`. kol-folio 0.3.3 published (the writer crashed on a missing `Button` import); the lockfile fix for Vercel waits on his push. See `session-log/2026-12-09-figma-img-pages.md`.
+
 ## 🏁 Current state (2026-12-09 night — DS-owns-the-UI closed, milestone)
 
 plan-2026-12-08-ds-owns-the-ui is CLOSED and sealed. kol-fxr draws no part that KOL has: the 48 parts and the three forks (`LayerRow`, `ColorInputRow`, the docs rail) are swapped, and fxr's docs page runs on `ReaderPage`. Two text styles, docs and article, each a set. Published: kol-theme 0.272.1, kol-component 0.429.0, kol-shell 0.150.0, kol-folio 0.3.2, kol-framework 0.82.0; `MarkdownPage` with research and site lives in kol-branding's kol-styleguide 0.34.0. Everything not built is parked in `plan-2026-12-09-ds-owns-the-ui-leftovers.md`. Logs: `session-log/2026-12-09-MILESTONE-ds-owns-the-ui.md`, `session-log/2026-12-09-ds-owns-the-ui-closed.md`.
@@ -49,10 +53,6 @@ See `session-log/2026-12-09-showcase-on-docs-frame-and-kol-folio.md`. The showca
 ## Current state (2026-12-08 late — W13 on his review, then published)
 
 His review found the Media window and the search wrong against the page and fxr; W13 (13.1 to 13.9 in `plan-2026-12-08-default-on-roles`) fixed them. The window draws the page's own listing, crumb row, count line, slider and search (`MediaLibraryBrowse` `chrome={false}` and `outlets`); the search is fxr's size, its type each skin's, its rows a date line from `created` and `modified`; a settings shortcut is the skin's key mark. PUBLISHED: kol-theme 0.264.0, kol-component 0.415.0, kol-search 0.4.0, kol-workshop 0.53.0; all 43 gates clean (three drop-ready aliases dropped, the publish gate allows no failing gate). A push is due; `kol-framework` 0.80.0 is unpublished and not this session's. LAW from the review: a part closes against his picture or its sibling on the page with one look, never on one skin measured against the other. See `session-log/2026-12-08-w13-window-search-published.md`.
-
-## Current state (2026-12-08 — size tokens renamed, Default on roles closed)
-
-One goal loop ran `plan-2026-12-08-rename-rung` and everything open in `plan-2026-12-08-default-on-roles` to the end; published the same night (entry above). The control size tokens are `--kol-size-*` (old names aliased one release) and the word is "step", with a gate. Both skins set control text roles and the selected roles (blue on Default too). One search window build; the media window draws the page's own views (`MediaLibraryBrowse chrome={false}`); one icon button hover; 12 icon frames used as buttons are Buttons; a Dropdown list row is a menu row; the tabs track's corner follows its tabs. `measure-skins.mjs` gained `--type`, `--touch`, `--nest`, `Name:variant` and the hover step. Geometry 0 on every preview, colour 0 on the five families, gates at the old 5. Owed to him: the 8.2 ruling (145 type reads that stay a skin's), his eye on the row band (12.6), the search window in the other apps and the media window. See `session-log/2026-12-08-size-tokens-and-default-on-roles-closed.md`.
 
 ## Repo standup (2026-06-15)
 

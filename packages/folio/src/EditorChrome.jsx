@@ -7,7 +7,7 @@
    it was. Every format (Markdown, Text, Code) renders these same parts; only the writing surface and its toolbar change. */
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Input, LabeledControlSection, Rail, TreeRow } from '@kolkrabbi/kol-component'
+import { Button, Input, LabeledControlSection, Rail, TreeRow } from '@kolkrabbi/kol-component'
 import { SHELVES, DOCS } from './shelf.js'
 
 export { menuItems, barMenus, ToolRow, CommandPalette } from './ToolRow.jsx'

@@ -603,8 +603,8 @@ importers:
         specifier: ^2.1.2
         version: 2.1.2(gsap@3.15.0)(react@19.2.7)
       '@kolkrabbi/kol-theme':
-        specifier: '>=0.265.0'
-        version: 0.265.0
+        specifier: '>=0.271.0'
+        version: 0.272.1
       react:
         specifier: ^18.3.0 || ^19.0.0
         version: 19.2.7
@@ -1625,8 +1625,8 @@ packages:
   '@kolkrabbi/kol-theme@0.142.0':
     resolution: {integrity: sha512-q5yT7y/b2aDgVwI8RqVP0fIe7jc+7J8QnjjtUnuAC1SUZpOxJBsh7ra0Mq2OZzTo6ztGyo/l2kMAJ9SxwK3Glw==}
 
-  '@kolkrabbi/kol-theme@0.265.0':
-    resolution: {integrity: sha512-ojM50EqU68uY65LLb60Wp7owR37a9RqDamSXKuJJu9H2mf2Bs3RFInhvfpOQxPSFsECalKCoaoi+KaOQowgrrA==}
+  '@kolkrabbi/kol-theme@0.272.1':
+    resolution: {integrity: sha512-k96N6796nKHDlVmm+klWroJjo893TnQxSRwVvKBEtLNSvWuiTWZq9Tv97j2y5yr9KlvjvHM4UYEb27tzw4/wJA==}
 
   '@ladle/react-context@1.0.1':
     resolution: {integrity: sha512-xVQ8siyOEQG6e4Knibes1uA3PTyXnqiMmfSmd5pIbkzeDty8NCBtYHhTXSlfmcDNEsw/G8OzNWo4VbyQAVDl2A==}
@@ -5521,7 +5521,7 @@ snapshots:
 
   '@kolkrabbi/kol-theme@0.142.0': {}
 
-  '@kolkrabbi/kol-theme@0.265.0': {}
+  '@kolkrabbi/kol-theme@0.272.1': {}
 
   '@ladle/react-context@1.0.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
     dependencies:

@@ -139,7 +139,7 @@ His words 2026-12-06, on folio's `/edit` beside fxr's `/#/write` (his screenshot
 
 His word: "I think we should use a fixture from record, grabbing a real sample data to use."
 - 5.1 — ticket filed: kol-website `FolioFixtureFromRecord` (2026-12-06), a sample covering every kind folio renders, nothing private.
-- 5.2 — on its return the sample replaces `apps/folio/src/fixture/data/`; the old files go to `_local/retired/`.
+- 5.2 — DONE 2026-12-06 (closed 2026-12-09). on its return the sample replaces `apps/folio/src/fixture/data/`; the old files go to `_local/retired/`.
 - Acceptance: one fixture file per kind (book with chapters, document, twin, code, image, audio, video, PDF, originals), each opens with 0 console errors.
 
 ## W6 — Figma follows the code
