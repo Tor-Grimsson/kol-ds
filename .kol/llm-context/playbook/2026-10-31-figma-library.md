@@ -338,3 +338,51 @@ File: https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH · status: `✓` done+
 - Screens e01, e02, e03 Default and Kolbox desktop rebuilt as PageShell › MediaLibrary › ColumnBrowser instances (builder `_local/tmp/175-media-page/compose/lib.js`), the loose-layer screens removed.
 - Default reached by 45 new kol-color variables (column-browser/*, column-preview/*, preview-fact/*, media/*, playback/*), bound on the masters; PlaybackBar is now a set, docked=true and docked=false (the floating bar over media).
 - Open: e04 grid and every phone screen (no grid or phone-stack master yet); the screenshot service draws the Kolbox header at its Default height.
+
+## 2026-12-09 05:55 — Explorer e01 (columns at the root), four screens
+
+- Screens in Specimen 3277:9438: Default desktop 3365:3020, Kolbox desktop 3365:4232, Default phone 3371:3535, Kolbox phone 3371:4564; each PageShell › MediaLibrary, clip on, 0 unbound text or vector paints, 0 renamed or unlinked instances.
+- New master members: ColumnBrowser stack=true (3370:26174, the code's back row and one column) and MediaLibrary phone=true (3370:29963: media crumbs line, search row with SearchInput and MenuTrigger, stacked browser, no count).
+- Kolbox type is variables now: column-browser/name-* and meta-* (item-name, ui-meta), search-input/text-*, breadcrumb/font; SearchInput fill is ui/field (kol-control's fallback), not tone/bg.
+- Phone comparer: 50 of 50 inks bound to the live variable in both skins; open: the split label box offset is the capture taking the button box.
+
+## 2026-12-09 06:04 — Folio page (W3) stopped before any write
+
+- The live app (apps/folio on its fixture) shows record's catalogue in all 12 ruled states: book titles on the grid, list and landing, client names in the writer's library rail, and the grid behind the settings and search windows.
+- No Figma write, no master built. Probe pictures and strings: `_local/tmp/191-figma-three-apps/folio/probe/`.
+- Needs a neutral fixture corpus in apps/folio (code work) before 3.1 and 3.2 can be captured.
+
+## 2026-12-09 06:34 — Workshop page (W4): 4.1 masters rebuilt, w04 Group by at 1440 only
+
+- Page `　　↳　Workshop` 3384:45436 after Media, sections and doc frames for all 9 states (w01 Home 3384:45437 to w09 Rails 3384:45569).
+- 4.1: RailRow 1258:4880 is a NavRow preset; RailSection 1258:4988 rebuilt (L1 rail label, L2 NavRow with count and 16 chevron, new `toc=true` right rail form); ShellNavColumn 370:10261 (264, filter Input, children slot); ShellLayout 1470:6292 (72 docs bar: mark slot with kol-branding wordmark, TabsRow text, joined icon ButtonGroup, menu Button on phone; grid 264 | page | 240 rightRail slot; header slot removed; ground binds media/page-ground).
+- w04 Group by screens 3391:30071 (Default) and 3391:31001 (Kolbox), 1440 only; compare `_local/tmp/191-figma-three-apps/workshop/w04-group-by/compare/w04-group-by-default-desktop.png`. Body text did not take (markdown-page masters drive text through nested instance props) and the space tabs do not show; not fixed.
+- Not built: w01, w02, w03, w05 to w09 and every phone screen.
+
+## 2026-12-09 06:41 — Workshop page (W4): all 9 states built
+
+- Every state built as ShellLayout instances in Default and Kolbox, 1440 and 390 (w08 has no phone, w09 no desktop), text from the live captures, text inks bound to the variable the capture resolved (46 texts left unbound where the live ink has no Figma variable: tag-ink, btn-tone-fg, label-color, ui-success).
+- Checks dropped on the user's word; no comparer run beyond the first w04 picture.
+- Known gaps: markdown-page masters have no docs variant (site used); the right rail shows the Group by table of contents on every page; overlays sit in the page slot; Taxonomy glyph atomic-atomic-01 is not in Iconset (atomic-atoms placed).
+
+## 2026-12-09 06:45 — Folio page (W3): f01–f11 built, f12 skipped
+
+- f01–f11 built in Default and Kolbox at 1440 and 390 on page `3382:6301`, every screen a CatalogPage browser or EditorShell instance with its parts in slots, text copied from the live captures.
+- New masters: FolioBrowser/head, foot, shelves-label, top-bar, FolioShelf/list-row, ReaderPage (`3391:49824`), Jacket, CatalogPage browser; ContentCardRecord became a set; NavRow labels and icons rebound (ui/row-font, surface/on-primary).
+- Checks dropped on the user's word after the first f01 compare (ink 45/122 off on Default 1440: Input fill, primary Button tone, card cover ink).
+- f12 landing skipped: no landing master, building one would have broken the no-loose-frames law in the time left.
+- The `screen()` helper removed my own earlier f01 Default 1440 draft (`3390:22677`) and failed partial overlays when rebuilding; no rebuild removes anything from here on.
+
+## 2026-12-09 06:53 — W5.1: `_stash` page, retired things out of `_trash`
+
+- New page `_stash` `3394:34551` after `_trash`, canvas #1E1E1E. 32 of `_trash`'s 127 top-level nodes reparented there (masters, brand, identity, signal, kolbox, Styleguide and Typography retired frames, old media sections, `_optic-reaction-f0`); the four stale e01 screens in section `3394:34552`. Inventory: `_local/tmp/191-figma-three-apps/trash.json`.
+- List, Favicon, TimelineRail, SpecimenFontCard, SpecimenDisplay stashed `_`-prefixed in section `3394:34553` (no drawing code, 0 instances outside `_trash`). The other 10 of the 13 are drawn by a live component or have instances; the other 11 Specimens have instances on Organisms, Molecules and Typography.
+- Nothing removed: every move a reparent.
+
+## 2026-12-09 07:21 — Media page: re-laid, empty states built from the live app
+
+- Page `3221:24459` re-laid: each doc frame holds its screens in one row (Default desktop, Kolbox desktop, Default phone, Kolbox phone), doc frames stack 200 apart, sections side by side 200 apart. No overlaps.
+- Built: e10 bucket menu (4), e07 settings window as PanelShell with LabeledControl rows (4), e08 and e06 phones (2 each), v01 Quick Look video and v02 Quick Look image desktop (2 each), h01 hub Browse desktop on AppShell (2).
+- Not built: e09, w01, v03 (no Get info master), h01 phones, h02, h03 (MediaLibrary/tags is loose text); v01 and v02 phones are keyboard-only, said in their headers.
+- Denied: `menu/row-h`, `row-px`, `pad` to the code's 24, 8, 8; bucket menu rows render 38 high until that lands.
+- Stale or failed screens moved to `_stash` section `3398:22924`, `_`-prefixed. Nothing removed apart from default slot children of instances made in the same call.

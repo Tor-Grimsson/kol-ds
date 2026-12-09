@@ -883,14 +883,14 @@
    * forced the pin). Same principle as .kol-btn-icon's pinned square:
    * the box never moves. */
   box-sizing: border-box;
-  height: var(--kol-ctl-md); /* md — .kol-btn-md */
+  height: var(--kol-size-md); /* md — .kol-btn-md; the step, as the button it mirrors (plan-2026-12-09-folio-review-2 11.2) */
 }
 
 /* Sizes mirror .kol-btn-{sm,md,lg} exactly: pinned height above + cell
  * padding per size (below) + mono type (12/14/16) applied in JSX. */
-.kol-seg--xs { height: var(--kol-ctl-xs); }
-.kol-seg--sm { height: var(--kol-ctl-sm); }
-.kol-seg--lg { height: var(--kol-ctl-lg); }
+.kol-seg--xs { height: var(--kol-size-xs); }
+.kol-seg--sm { height: var(--kol-size-sm); }
+.kol-seg--lg { height: var(--kol-size-lg); }
 .kol-seg--xs .kol-seg-cell { padding: 4px 8px; }
 .kol-seg--sm .kol-seg-cell { padding: 3px 12px; }
 .kol-seg--lg .kol-seg-cell { padding: 8px 20px; }
@@ -1079,8 +1079,10 @@
  * smaller block and nothing recorded that a choice had been made. */
 .kol-codeblock {
   /* verbatim from the reference build's rule (user DevTools, 2026-07-28) */
-  background: var(--kol-surface-tertiary);
-  border: 1px solid var(--kol-border-default);
+  /* the ground and the rule are tokens a skin sets (plan-2026-12-09-folio-review-2 12.6): the dark theme's tertiary is
+     black, right on Default's near-black page and a hole in Kolbox's grey one (his "why is the codeblock black?") */
+  background: var(--kol-codeblock-bg, var(--kol-surface-tertiary));
+  border: 1px solid var(--kol-codeblock-rule, var(--kol-border-default));
   font-family: var(--kol-font-family-mono);
   white-space: pre-wrap;
   overflow-wrap: break-word;
@@ -1139,6 +1141,18 @@
 .kol-codeblock:not(:has(.kol-codeblock-filename)) .kol-codeblock-line:first-child {
   padding-inline-end: calc(2rem + var(--kol-spacing-3));
 }
+
+/* CodeBlock's `header` build is retired (2026-12-09, `_local/retired/186-codeblock-header-build/`): the component draws
+   the one build and stamps none of these. Kept for the window so a host that wears the classes itself keeps its look. */
+/* @deprecated 2026-12-09 → kol-codeblock */
+.kol-codeblock--header { border-color: var(--kol-codeblock-rule, var(--kol-reader-rule)); background-color: var(--kol-codeblock-bg, color-mix(in oklab, var(--kol-reader-ink) 4%, var(--kol-reader-paper))); }
+/* @deprecated 2026-12-09 → kol-codeblock-filename */
+.kol-codeblock-head { border-color: var(--kol-codeblock-rule, var(--kol-reader-rule)); }
+/* @deprecated 2026-12-09 → kol-codeblock-filename */
+.kol-codeblock-language { font-family: var(--kol-font-family-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.72px; color: var(--kol-codeblock-muted, var(--kol-reader-muted)); }
+/* @deprecated 2026-12-09 → kol-frame-control */
+.kol-codeblock-action { color: var(--kol-codeblock-muted, var(--kol-reader-muted)); }
+.kol-codeblock-action:hover { background-color: var(--kol-codeblock-hover, var(--kol-reader-surface)); color: var(--kol-codeblock-ink, var(--kol-reader-ink)); }
 
 /* ─────────────────────────────────────────────────────────────────────
  * FRAME CONTROL — a control that floats in a host frame's corner
@@ -3359,6 +3373,8 @@ article[role="button"]:focus-visible {
 .kol-dd-field:not(.kol-dd-field--outlined):focus-visible { outline-color: var(--kol-accent-primary); }
 .kol-dd-field--filled { background-color: var(--kol-dd-field-fill, var(--kol-ui-field)); }
 .kol-dd-field .kol-dd-field-caret { color: var(--kol-oq-64); }
+/* open, the chevron flips, as the fused select's does (plan-2026-12-09-folio-review-2 5.1) */
+.kol-dd-field[aria-expanded="true"] .kol-dd-field-caret { rotate: 180deg; }
 /* the caret draws the 6 by 3 chevron on the 1px non-scaling line (KolboxCaretOnePxLine, kol-fxr 2026-11-28) */
 .kol-dd-field-caret *,
 .kol-btn-split--narrow .kol-btn-chevron [stroke-width] { stroke-width: 1px; vector-effect: non-scaling-stroke; }
@@ -3507,7 +3523,11 @@ article[role="button"]:focus-visible {
 /* the row whose child is open, while the pointer (or the keys) are in the child: dim, not lit (Figma: white at 5% on the panel) */
 [data-theme-variant="kolbox"] .kol-menu-panel:not(:hover):not(:focus-within) .kol-menu-row[aria-expanded="true"]:not(:disabled) { background-color: var(--kol-fg-06); color: var(--kol-menu-row-ink); }
 /* one build (plan-2026-12-08-one-build-per-control): was Kolbox's alone */
-.kol-menu-panel .kol-menu-check { order: -1; width: 16px; }
+/* THE CHECK COLUMN IS FIGMA'S (plan-2026-12-09-folio-cards 4.1, read from its sort menu in the browser): the 16 column 4 in
+   from the row's edge and the label 4 after it (12 and 32 from the menu's edge; was 16 and 40), and a section title in a
+   list that has the column starts where the labels do (was 16) */
+.kol-menu-panel .kol-menu-check { order: -1; width: 16px; margin-inline: -4px; }
+.kol-menu-panel:has(.kol-menu-check) .kol-menu-label { padding-left: 24px; }
 /* one build (plan-2026-12-08-one-build-per-control): was Kolbox's alone */
 .kol-menu-panel .kol-menu-check:empty { display: inline-flex; }
 /* MenuList `choice` holds its ✓ column on every row, an icon row too (check 18, icon 40, label 64): the rule that hid it on
@@ -3724,11 +3744,16 @@ a.kol-tree-row--list-xs:hover { background-color: var(--kol-tree-row-field); }
 /* NavRow: a Rail's places. The UI text in the ink, radius 4, the accent's focus line; hover the field fill; the place on
    screen the selected fill (`--kol-ui-selected`: kolbox sets Figma's selected tile, unset the strong field fill), never the
    hover's; the count mono 10 / 14 in the muted ink */
-.kol-nav-row { border-radius: var(--kol-radius-4); color: var(--kol-surface-on-primary); font-size: var(--kol-ui-text, 11px); line-height: var(--kol-ui-text-lh, 16px); letter-spacing: var(--kol-ui-text-ls, 0.005em); font-weight: var(--kol-ui-list-row-weight, 400); outline: none; }
-.kol-nav-row:focus-visible { outline: 1px solid var(--kol-accent-primary); }
-.kol-nav-row:not(.is-selected):is(a, :enabled):hover { background-color: var(--kol-ui-field, var(--kol-ui-field)); }
+.kol-nav-row { border-radius: var(--kol-radius-4); color: var(--kol-surface-on-primary); font-family: var(--kol-ui-row-font, inherit); font-size: var(--kol-ui-text, 11px); line-height: var(--kol-ui-text-lh, 16px); letter-spacing: var(--kol-ui-text-ls, 0.005em); font-weight: var(--kol-ui-list-row-weight, 400); outline: none; }
+.kol-nav-row:focus-visible { outline: 1px solid var(--kol-focus-ring); } /* the skin's ring (the accent on Default, as before; oq-64 on Kolbox), not the accent in every skin (ForksBackToKol, kol-fxr 2026-12-09) */
+.kol-nav-row:not(.is-selected):is(a, :enabled, [role="button"]):hover { background-color: var(--kol-ui-field, var(--kol-ui-field)); }
 .kol-nav-row.is-lit { background-color: var(--kol-ui-field, var(--kol-ui-field)); }
 .kol-nav-row.is-selected { background-color: var(--kol-ui-selected); }
+/* the contents list in a docked rail wears the rail row's type (12.6): `DocsToc` rows are mono 14 by their class, the
+   showcase's idiom, which sat large and mono beside a rail's own rows */
+/* the reading page's On this page bar under 1024 draws the same rows outside a Rail (kol-fxr's docs, 2026-12-09) */
+.kol-reader-page .shell-nav-item,
+.kol-rail--docked .shell-nav-item { font-family: var(--kol-ui-row-font, inherit); font-size: var(--kol-ui-text, 11px); line-height: var(--kol-ui-text-lh, 16px); font-weight: var(--kol-ui-row-weight, 400); padding-inline: 8px; }
 .kol-nav-row-count { font-family: var(--kol-font-family-mono); font-size: 10px; line-height: 14px; color: var(--kol-oq-64); }
 
 /* ColorInputRow joined (kolbox's FillRow; `joined` for everyone since plan-2026-11-29-one-set-fold W2 run 3, was
@@ -3762,6 +3787,10 @@ a.kol-tree-row--list-xs:hover { background-color: var(--kol-tree-row-field); }
 /* @deprecated 2026-12-04 → kol-content-card--record */
 .kol-content-card--kolbox { border-radius: var(--kol-radius-13); border-color: var(--kol-card-line); background-color: var(--kol-surface-secondary); }
 :is(.kol-content-card--record, /* alias */ .kol-content-card--kolbox):focus-visible { border-color: var(--kol-accent-primary); }
+/* selected: the accent ring, two wide with no shift (the border plus one ring); the star waits for hover, focus or selection */
+.kol-content-card--record[data-selected] { border-color: var(--kol-accent-primary); box-shadow: 0 0 0 1px var(--kol-accent-primary); }
+.kol-content-card--record [data-file-star]:not([aria-pressed="true"]) { opacity: 0; }
+.kol-content-card--record:is(:hover, :focus-within, [data-selected]) [data-file-star] { opacity: 1; }
 :is(.kol-content-card--record, /* alias */ .kol-content-card--kolbox) .kol-content-card-cover { background-color: var(--kol-card-cover); }
 :is(.kol-content-card--record, /* alias */ .kol-content-card--kolbox) .kol-content-card-on-panel { background-color: var(--kol-surface-secondary); }
 :is(.kol-content-card--record, /* alias */ .kol-content-card--kolbox) .kol-content-card-mark { border-radius: var(--kol-radius-4); color: var(--kol-oq-64); }
@@ -3774,8 +3803,8 @@ a.kol-tree-row--list-xs:hover { background-color: var(--kol-tree-row-field); }
 .kol-reading-continue { background-color: var(--kol-reader-surface); border-color: var(--kol-reader-rule); }
 .kol-reading-continue-muted { color: var(--kol-reader-muted); }
 .kol-reading-continue-share { color: var(--kol-reader-green); }
-:is(.kol-content-card--record, /* alias */ .kol-content-card--kolbox) .kol-content-card-name { font-size: 11px; line-height: 16px; font-weight: 550; letter-spacing: 0.005em; color: var(--kol-surface-on-primary); }
-:is(.kol-content-card--record, /* alias */ .kol-content-card--kolbox) .kol-content-card-meta { font-size: 11px; line-height: 16px; font-weight: 450; letter-spacing: 0.005em; color: var(--kol-oq-64); }
+:is(.kol-content-card--record, /* alias */ .kol-content-card--kolbox) .kol-content-card-name { font-family: var(--kol-ui-row-font, inherit); font-size: 11px; line-height: 16px; font-weight: 550; letter-spacing: 0.005em; color: var(--kol-surface-on-primary); }
+:is(.kol-content-card--record, /* alias */ .kol-content-card--kolbox) .kol-content-card-meta { font-family: var(--kol-ui-row-font, inherit); font-size: 11px; line-height: 16px; font-weight: 450; letter-spacing: 0.005em; color: var(--kol-oq-64); }
 :is(.kol-content-card--record, /* alias */ .kol-content-card--kolbox) .kol-content-card-edited { font-size: 11px; line-height: 16px; font-weight: 450; letter-spacing: 0.005em; color: var(--kol-oq-64); }
 /* reads a role in every theme (plan-2026-12-08-one-build-per-control W3): was Kolbox's alone */
 :is(.kol-content-card--record, .kol-content-card--kolbox) { --kol-card-line: var(--kol-ui-line); --kol-card-cover: var(--kol-ui-canvas); }
@@ -3784,18 +3813,9 @@ a.kol-tree-row--list-xs:hover { background-color: var(--kol-tree-row-field); }
 /* SectionText page header (kolbox's BrowserTitleRow, `pageHeader` since W5, was `.kol-section-text--kolbox`): the folder
    glyph muted, the title 24 / 32 at the heading weight (`--kol-section-text-title-weight`), tracked -0.017em, 4 in, as
    Figma's folder title (measured W7; was 22 / 28 regular, flush) */
-.kol-section-text--page-header .kol-section-text-glyph { color: var(--kol-oq-64); }
+.kol-section-text--page-header .kol-section-text-glyph { color: var(--kol-surface-on-primary); } /* the full ink, as kol-fxr's page header (its plan 77 2.3); was oq-64 */
 .kol-section-text--page-header .kol-section-text-title { padding-inline: 4px; font-size: 24px; line-height: 32px; letter-spacing: -0.017em; font-weight: var(--kol-section-text-title-weight, var(--kol-ui-title-weight, 500)); color: var(--kol-surface-on-primary); }
 
-/* CodeBlock header (Folio's fenced code, `header` since W5, was `.kol-codeblock--folio`): a hairline frame
-   (`--kol-codeblock-rule`) on its code ground (`--kol-codeblock-bg`, the ink at 4% on the paper); the language in mono
-   11 / 500 capitals, muted (`--kol-codeblock-muted`); Copy muted, `--kol-codeblock-hover` and `--kol-codeblock-ink`
-   under the pointer. The defaults are Folio's colors, which every theme carries (kol-color.css) */
-.kol-codeblock--header { border-color: var(--kol-codeblock-rule, var(--kol-reader-rule)); background-color: var(--kol-codeblock-bg, color-mix(in oklab, var(--kol-reader-ink) 4%, var(--kol-reader-paper))); }
-.kol-codeblock--header .kol-codeblock-head { border-color: var(--kol-codeblock-rule, var(--kol-reader-rule)); }
-.kol-codeblock--header .kol-codeblock-language { font-family: var(--kol-font-family-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.72px; color: var(--kol-codeblock-muted, var(--kol-reader-muted)); }
-.kol-codeblock--header .kol-codeblock-action { color: var(--kol-codeblock-muted, var(--kol-reader-muted)); }
-.kol-codeblock--header .kol-codeblock-action:hover { background-color: var(--kol-codeblock-hover, var(--kol-reader-surface)); color: var(--kol-codeblock-ink, var(--kol-reader-ink)); }
 
 /* ParamBindDot, one dot, its look the theme's (plan-2026-11-29-one-set-fold W2 run 4; `.kol-bind-dot--kolbox` is in
    _tmp/2026-11-29-one-set-fold/). The step sets the box and the dot (xs 16 by 22 and 6, sm 20 by 26 and 7, md 24 by 32 and
@@ -3847,16 +3867,6 @@ a.kol-tree-row--list-xs:hover { background-color: var(--kol-tree-row-field); }
 
 
 
-/* retirement aliases BEGIN (plan-2026-11-29-one-set-fold W6, 2026-11-29; drop after 2026-12-29, one row each on
-   docs/operations/01-release/04-retirements.md): CodeBlock `header` reads the reader's old names first, so a host that
-   still sets `--kol-folio-*` on its own element (kol-fxr's `.write-type`) reaches it; where none is set the old name is the
-   new one's value (kol-color.css). */
-.kol-codeblock--header { border-color: var(--kol-codeblock-rule, var(--kol-folio-rule, var(--kol-reader-rule))); background-color: var(--kol-codeblock-bg, color-mix(in oklab, var(--kol-folio-ink, var(--kol-reader-ink)) 4%, var(--kol-folio-paper, var(--kol-reader-paper)))); }
-.kol-codeblock--header .kol-codeblock-head { border-color: var(--kol-codeblock-rule, var(--kol-folio-rule, var(--kol-reader-rule))); }
-.kol-codeblock--header .kol-codeblock-language { color: var(--kol-codeblock-muted, var(--kol-folio-muted, var(--kol-reader-muted))); }
-.kol-codeblock--header .kol-codeblock-action { color: var(--kol-codeblock-muted, var(--kol-folio-muted, var(--kol-reader-muted))); }
-.kol-codeblock--header .kol-codeblock-action:hover { background-color: var(--kol-codeblock-hover, var(--kol-folio-surface, var(--kol-reader-surface))); color: var(--kol-codeblock-ink, var(--kol-folio-ink, var(--kol-reader-ink))); }
-/* retirement aliases END */
 
 /* kolbox: Finder's file preview (plan-2026-12-06-media-window-fold 3.2, his Finder pictures). The preview fills the space
    after the last column; the picture takes the column's width less 24 a side and the height the facts leave, on the column's

@@ -1,7 +1,43 @@
 # @kolkrabbi/kol-shell
 
-## Unreleased
+## 0.150.0 — 2026-12-09
 
+- **`ReaderPage` takes what kol-fxr's docs page has** (plan-2026-12-08-ds-owns-the-ui 3.3). `bare`: no reading column, `children` drawn as they are with the rails kept (a docs home of cards). `crumbs`: a node over the title, drawn as given (a breadcrumb `nav`). `aside` is now also in the opened On this page bar under 1024, under the headings, so a Copy page key is not lost when the right rail folds.
+
+## 0.149.0 — 2026-12-09
+
+- **The docs left rail opens over the page under 1024** (plan-2026-12-08-ds-owns-the-ui 3.3). `ReaderPage` takes `leftOpen` and `onLeftClose`: under 1024 the rail is hidden while false and lies over a scrim while true; a scrim click or Escape calls `onLeftClose`. Left out, the rail stays docked at every width.
+- **`DocsRail`:** `filterRef` (the host's ref on the filter field), a page with `isIndex` reads "Overview", and the open page's row scrolls into view.
+
+## 0.148.0 — 2026-12-09
+
+- The phone tab bar carries `.kol-phone-tabs`, which the theme reads to set `--kol-phone-nav-clear`.
+
+## 0.147.0 — 2026-12-09
+
+- plan-2026-12-08-ds-owns-the-ui 3.2: the parts kol-fxr drew itself, lifted here; fxr's engines arrive as props (`engine`, callbacks, slots). None run in a browser here; kol-fxr measures them on its swap. The prop contract per part: `_local/tmp/193-fxr-48-contracts/contracts.md`.
+- New: `DeckScreenChrome` (+ `DECK_TOOLS`, `DECK_SWITCHER_TOOLS`), `MobileScreen`, `MobileNavBar`, `MobileSettingsRow`, `AppCarousel`, `ScreenLanding`, and the phone screens `HomePhone`, `ScreenActivity`, `ScreenMirror`, `ScreenSearch`, `ScreenSettings`, `ScreenLogIn`, `ScreenFile`.
+- `AppFloatNav variant="phone"` takes `labels` (fxr's tab bar: a label under each glyph) and its `items` are data: up to five sit in the bar; with more, four sit in the bar and More lists the rest, so no place is dropped. The plain `phone` variant routes by `path` too (a row with only a `path` did nothing).
+
+## 0.146.0 — 2026-12-09
+
+- **BREAKING (look): `CatalogGrid browser`'s tracks are no narrower than 250** (was 240): four cards a row at 1680, as Figma's file browser (CatalogGridBrowserTracks, kol-fxr's plan 94 1.2).
+
+## 0.145.0 — 2026-12-09
+
+- `ToolRail variant="dock"`: the tools group wraps centred under 768, as the dock and its end do (Monitor's dock ran 400 wide in a 374 dock at 390). ToolRailDockPhoneWrap, kol-fxr.
+- `AppFloatNav variant="toolbar"` takes `rewindLabel` (default "Rewind"): the Rewind slot's tooltip and name. AppFloatNavRewindLabel, kol-fxr.
+
+## 0.144.0 — 2026-12-09
+
+- HubSettingsRail takes `onOpen`: given, the part binds ⌘, (Ctrl+, off a Mac) itself, opening and closing, in a text field too. An app passes it in place of its own key (plan-2026-12-08-ds-owns-the-ui 6.1). AppHub's rail keeps its bare `,`.
+- New: `ReaderPage`, a docs page from parts (plan-2026-12-08-ds-owns-the-ui 3.1): a left rail slot, a reading column in a text style (`variant`, default `docs`) with eyebrow, title, lede and prev and next, and a right rail with On this page (`toc`) and `aside`. Under `lg` the right rail is a bar above the text.
+- New: `DocsRail`, a docs page's left rail: a filter (`/` focuses it), sections, groups with a count and a chevron, pages. `--kol-docs-rail-w` wide.
+- New: `DocsCards`, a grid of link cards (icon, title with an arrow, one line) for a docs front page.
+
+- HubSettingsRail takes `frame="window"`: kol-fxr's settings window, lifted (plan-2026-12-08-ds-owns-the-ui 2.1). A centred `ModalDialog`, the tabs a full-width track, one height for every tab (`--kol-settings-window-h`, 656), the reset key in the foot and a `foot` slot before it. The rail stays the default.
+- The window's own Display section: Mode (Dark, Light, System) and Style (Default or Kolbox), `display={{ style: false }}` to leave Style out, `{ mode, onMode, modes }` and `{ style, onStyle }` for an app that keeps them (2.2).
+- New: `useStyle(fallback)`, with `applyStyle`, `readStyle`, `resetStyle`, `STYLE_KEY` and `STYLE_OPTIONS`. The window's Reset returns Style to the app's default. The app's skin as one saved word on `data-theme-variant`; the app names its default, the window follows.
 - MenuBar's and ToolRail's rows go through `MenuList` (plan-2026-12-06-media-kolbox 8.2); nothing drawn changes. Needs the kol-component release with MenuList's `iconLeft` and `tone`.
 - HubSettingsRail's Shortcuts tab draws each key as a `Kbd` (SettingsSections `type: 'key'`, plan-2026-12-06-media-kolbox 6.1). Needs the kol-component that ships with it.
 

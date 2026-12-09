@@ -83,9 +83,33 @@ function Frame({ label, children, height = 280 }) {
 
 export const variants = ['default', 'toolbar', 'phone']
 
+/* `labels` (kol-fxr's tab bar, plan-2026-12-08-ds-owns-the-ui 3.2): four places fit, so four sit in the bar; with seven,
+   the first four and More, which lists the rest (Labs, Randomiser and Settings are there, not dropped) */
+const TABS = [
+  { path: '/home', icon: 'clock', label: 'Recents' },
+  { path: '/home/search', icon: 'search', label: 'Search' },
+  { path: '/home/activity', icon: 'bell', label: 'Activity' },
+  { path: '/home/mirror', icon: 'cursor-click', size: 27, label: 'Mirror' },
+  { path: '/labs', icon: 'globe', label: 'Labs' },
+  { path: '/randomiser', icon: 'refresh', label: 'Randomiser' },
+  { path: '/settings', icon: 'nav-settings', label: 'Settings' },
+]
+function PhoneTabs() {
+  const [path, setPath] = useState('/home')
+  return (
+    <div className="grid gap-4 @container md:grid-cols-2">
+      <Frame label="labels · four places" height={120}><AppFloatNav variant="phone" labels items={TABS.slice(0, 4)} currentPath={path} onNavigate={setPath} /></Frame>
+      <Frame label="labels · seven places, More holds the rest" height={120}><AppFloatNav variant="phone" labels items={TABS} currentPath={path} onNavigate={setPath} /></Frame>
+    </div>
+  )
+}
+
 export default function AppFloatNavPreview({ variant = 'default' }) {
   if (variant === 'phone') return (
-    <AppFloatNav variant="phone" items={[...NAV, ...MORE].map((r) => ({ path: r.path ?? r.id, icon: r.icon, label: r.label, onPress: () => {} }))} currentPath="labs" />
+    <div className="flex w-full flex-col gap-8">
+      <AppFloatNav variant="phone" items={[...NAV, ...MORE].map((r) => ({ path: r.path ?? r.id, icon: r.icon, label: r.label, onPress: () => {} }))} currentPath="labs" />
+      <PhoneTabs />
+    </div>
   )
   /* toolbar (kolbox's transport, a plain variant since plan-2026-11-29-one-set-fold W4 run 2) */
   if (variant === 'toolbar') return <TransportToolbarPreview />

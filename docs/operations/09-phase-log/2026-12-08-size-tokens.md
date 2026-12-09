@@ -10,6 +10,7 @@ tags:
   - audience/agency-internal
 related:
   - "[[INDEX|Phase log]]"
+  - "[[2026-12-09-settings-window|Settings window]]"
   - "[[2026-12-08-default-on-roles|Default on roles]]"
 ---
 

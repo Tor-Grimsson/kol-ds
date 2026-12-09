@@ -27,6 +27,7 @@ tags:
   - audience/agency-internal
 related:
   - "[[INDEX|Compositions]]"
+  - "[[27-docs-set|Docs set]]"
   - "[[18-site-frame|Site frame]]"
   - "[[07-content-system|Content system]]"
   - "[[../01-foundations/15-type-ramp|Type ramp]]"
@@ -42,6 +43,7 @@ related:
 | Part | From | What it is |
 |---|---|---|
 | `MarkdownPage` | `@kolkrabbi/kol-framework` | The page. `source` in; headings with their numbers and marks, meta lines, notes under their passage, tables on `Table`, fences on `CodeBlock`, the figure grid, quotes with their cite |
+| `MarkdownBody` | `@kolkrabbi/kol-framework` | A text's blocks alone, no head or contents, for an app that draws its own page (folio's reader). Reads GFM (nested lists, task items, a fence in an item, bare addresses), where `MarkdownPage` reads kol-markdown's dialect. `variant` is the `data-markdown` set; a link to an audio, video or PDF file draws its player; `renderLink` keeps a link in the app's routes |
 | `parseDocsMarkdown`, `splitFrontmatter` | `@kolkrabbi/kol-markdown` | The one parser and the frontmatter split. `{ numbered: true }` lets a `###` carry a bare integer |
 | `markdownVariants.js` | kol-framework | The block to class map for the three variants. Shared with kol-content's `PortableTextRenderer` |
 | `PageHero`, `PageSection`, `Contents` | kol-framework | What the `site` variant draws: the hero, one section per `##`, and the Chapters cards (`Contents` is a list of `IndexCard`) |

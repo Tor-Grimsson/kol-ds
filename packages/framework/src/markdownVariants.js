@@ -15,11 +15,12 @@ const MARKDOWN_VARIANTS = {
   /* the brand guide's ground, the fg-02 wash SiteLayout's `pageWash` lays under brand pages — painted here so the page reads
    * without the frame, through `--kol-shell-page-wash` (what is left to paint): inside SiteLayout it is `transparent`, so
    * the plane's wash is the only one, never two translucent layers (2026-11-08) */
-  /* folio and workshop: the article's page, on the `.kol-prose` structure (its lists, quote and table furniture); the type is the
-   * mode's, `data-markdown` on the root (W3.1, kol-theme's kol-markdown.css) */
-  folio: { page: 'kol-page', root: 'kol-prose', maxWidth: 980 },
-  workshop: { page: 'kol-page', root: 'kol-prose', maxWidth: 980 },
+  /* fxr's docs at interface scale (plan-2026-12-08-ds-owns-the-ui 3.1): the reading column is 760 */
+  docs: { page: 'kol-page', root: '', maxWidth: 760 },
   site: { page: 'bg-[color:var(--kol-shell-page-wash,var(--kol-fg-02))]', root: 'kol-prose mt-12', chapters: { label: 'Overview', title: 'Chapters' } },
 }
+
+/* RETIRED NAMES, accepted one release: `workshop` (plan-2026-12-08-ds-owns-the-ui 4.4) and `folio` (3.5) draw docs, 2026-12-09 */
+export const markdownSet = (name) => (name === 'workshop' || name === 'folio' ? 'docs' : name)
 
 export default MARKDOWN_VARIANTS

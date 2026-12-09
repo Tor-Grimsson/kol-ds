@@ -165,6 +165,8 @@ export function Menu({
   const popover = usePopover({
     open,
     onOpenChange: setOpen,
+    clampHeight: true,
+    shiftCross: where === 'flyout',
     placement: PLACE[where] ?? where,
     offset: where === 'over' ? (({ rects, elements }) => {
       /* the list over its field: the chosen row's middle on the field's middle, or the list's top on the field's top */
@@ -195,6 +197,9 @@ export function Menu({
         const me = panel.current, t = e.target
         const hit = t?.closest?.(OVERLAY)
         if (me && hit && hit !== me && later(me, hit)) return false
+        /* a press on the anchor is the caller's toggle, never outside: a trigger inside the canvas (the writer's toolbar)
+           had its second press spent, so the list never closed (plan-2026-12-09-folio-review-2 5.1) */
+        if (a instanceof Element && a.contains(t)) return false
         if (t?.closest?.('[data-canvas]')) spend(e)
         return true
       },

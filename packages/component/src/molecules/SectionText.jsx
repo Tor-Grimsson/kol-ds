@@ -231,13 +231,13 @@ function SectionTextDefault({
 }
 
 /* `pageHeader` (kolbox's BrowserTitleRow, Figma `BrowserTitleRow`, carried from apps/kolbox/src/home/BrowserTitleRow.jsx;
- * a plain prop since plan-2026-11-29-one-set-fold W5): 64 high, 12 under the top bar, inset 32; the 40 folder glyph, the
+ * a plain prop since plan-2026-11-29-one-set-fold W5): 64 high, 12 under the top bar, inset 32; the 40 folder glyph (or `glyph`, a node drawn in its place: kol-fxr's workspace mark and colour button), the
  * `headline` (24 / 32) and its `menu` (the chevron node) at the left; `actions` (the filters and the view switch) at the
  * right. Under 768 it wraps. Chrome in kol-theme `.kol-section-text--page-header`. */
-function SectionTextPageHeader({ headline, menu, actions, className = '' }) {
+function SectionTextPageHeader({ headline, menu, actions, glyph, className = '' }) {
   return (
     <div className={`kol-section-text--page-header mt-3 flex h-16 shrink-0 items-center gap-4 px-8 max-md:h-auto max-md:flex-wrap max-md:gap-y-2 max-md:px-4 ${className}`.trim()} data-browser-title-row>
-      <IconGlyph name="folder" size={40} className="kol-section-text-glyph" />
+      {glyph ?? <IconGlyph name="folder" size={40} className="kol-section-text-glyph" />}
       <div className="flex min-w-0 flex-1 items-center gap-1 max-md:flex-wrap">
         <h1 className="kol-section-text-title truncate">{headline}</h1>
         {menu}

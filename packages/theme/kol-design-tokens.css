@@ -226,6 +226,7 @@
   /* the docked Rail's widths, every theme (plan-2026-11-29-one-set-fold W4 run 1; Rail `mode="docked"`, RailSwitcher):
    * the kolbox rail's 240 and its collapsed strip 49 (foundations 09-sizes.md) */
   --kol-rail-docked-w: 240px;
+  --kol-docs-rail-w: 264px; /* a docs page's left rail (kol-fxr's docs, plan-2026-12-08-ds-owns-the-ui 5.2): DocsRail and kol-workshop's frame */
   --kol-rail-docked-w-collapsed: 49px;
   /* sizes fxr draws that KOL had not named, every theme (plan-2026-12-06-media-kolbox 5.4, read off kol-fxr 2026-12-06):
    * a Rail's place row 28 on a 32 pitch (NavRow sm), a file list's row 48, a rail head 48 or 64 with a crumb under the
@@ -237,6 +238,11 @@
   --kol-rail-head-h-crumb: 64px;
   --kol-window-media-w: 820px;
   --kol-window-media-h: 656px;
+  /* fxr's tool window (WindowFrame, plan-2026-12-08-ds-owns-the-ui 3.2): the generator's 880 by 656 */
+  --kol-window-frame-w: 880px;
+  --kol-window-frame-h: 656px;
+  /* fxr's Layer Effects window (WindowLayerEffects): 820 wide, its effect list 280 */
+  --kol-window-effects-w: 820px;
   --kol-popover-w-lg: 320px;
   --kol-search-popover-w: 380px;
   /* the search modal's grouped panel (CommandOverlay `groups`), every theme: 576 (plan-2026-11-29-one-set-fold W6) */

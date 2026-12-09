@@ -189,14 +189,14 @@ function Rail({ side, header, footer, width, resizable, children }) {
  * shared. The rails are fixed, the canvas flexes. `canvasFooter` (the timeline) floats over the canvas's foot, the
  * canvas's width, under neither rail, out of the layout flow; `toolbar` (the tool dock or the transport) floats at the
  * canvas's bottom centre, 12 above (Figma's, W3) its foot, and an open canvasFooter covers it. Under 768: the canvas on
- * top, the canvasFooter under it (its lanes keep 768 and slide sideways), then both rails in one column at half the
- * display, the right rail first. Its look is the theme's (kol-theme `.kol-editor-shell--docked`). */
+ * top, the toolbar under it in the column (never over its foot), the canvasFooter (its lanes keep 768 and slide
+ * sideways), then both rails in one column, as tall as they hold up to half the display, the right rail first. Its look is the theme's (kol-theme `.kol-editor-shell--docked`). */
 function EditorShellDocked({ topbar, left, right, canvasFooter, toolbar, children, className = '' }) {
   const phone = useMediaQuery('(max-width: 767px)')
   const canvas = (
     <main className="kol-editor-canvas--docked relative min-w-0 flex-1 overflow-hidden" data-canvas>
       {children}
-      {toolbar && <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center pb-3 *:pointer-events-auto max-md:px-2" data-toolbar>{toolbar}</div>}
+      {toolbar && !phone && <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center pb-3 *:pointer-events-auto" data-toolbar>{toolbar}</div>}
       {canvasFooter && !phone && <div className="absolute inset-x-0 bottom-0 z-20" data-timeline>{canvasFooter}</div>}
     </main>
   )
@@ -206,8 +206,10 @@ function EditorShellDocked({ topbar, left, right, canvasFooter, toolbar, childre
       {phone ? (
         <>
           {canvas}
+          {/* the toolbar in the column, under the canvas on its fill, never over its foot (EditorShellDockedPhone, kol-fxr's plan 79 1.1) */}
+          {toolbar && <div className="kol-editor-canvas--docked flex shrink-0 justify-center px-2 pb-2" data-toolbar>{toolbar}</div>}
           {canvasFooter && <div className="shrink-0 overflow-x-auto" data-timeline><div className="w-[768px]">{canvasFooter}</div></div>}
-          {(left || right) && <div className="h-[50dvh] shrink-0 overflow-y-auto" data-shell-rails>{right}{left}</div>}
+          {(left || right) && <div className="max-h-[50dvh] shrink-0 overflow-y-auto" data-shell-rails>{right}{left}</div>}
         </>
       ) : (
         <div className="flex min-h-0 flex-1">

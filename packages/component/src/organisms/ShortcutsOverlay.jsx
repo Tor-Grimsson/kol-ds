@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import SettingsPanel, { LabeledControlSection, SettingsRow } from './SettingsPanel.jsx'
-import CommandOverlay, { isKeyCombo } from './CommandOverlay.jsx'
+import CommandOverlay from './CommandOverlay.jsx'
 
 /**
  * ShortcutsOverlay — The keyboard shortcut sheet. the keyboard-shortcut sheet: blurred scrim, centred
@@ -62,11 +62,11 @@ const isSectioned = (list) => Array.isArray(list?.[0]?.items)
 
 /* `variant="search"` (Folio on kolbox, 2026-11-22): the S sheet, which kolbox draws as the grouped `CommandOverlay
  * mode="shortcuts"` (its WindowShortcuts), from the same `shortcuts`: one group under `title`; a sectioned list's sections
- * are its folds, open. A combo that is one key chord is drawn as key caps, any other text (`S, or ⌥S while writing`) as
- * the row's hint. The sheet keeps its own lit row; Escape and the dim close it. */
+ * are its folds, open. Keys are caps (a run of chords a cap group each), words (`S, or ⌥S while writing`) the
+ * row's own type; the field searches the keys (plan-2026-12-08-shortcuts-search). The sheet keeps its own lit row; Escape and the dim close it. */
 function ShortcutsOverlaySearch({ shortcuts = [], onClose, currentPath, title }) {
   const [active, setActive] = useState(0)
-  const row = (it, i, at = '') => ({ id: `${at}${i}:${it.label}`, label: it.label, hint: it.combo ?? it.keys, kbd: isKeyCombo(it.combo ?? it.keys) })
+  const row = (it, i, at = '') => ({ id: `${at}${i}:${it.label}`, label: it.label, hint: it.combo ?? it.keys, kbd: true })
   const rows = isSectioned(shortcuts)
     ? shortcuts.filter((s) => shortcutInScope(s, currentPath)).map((s, n) => ({ id: `cat:${s.section ?? n}`, label: s.section, open: true, items: (s.items ?? []).map((it, i) => row(it, i, `${n}/`)) }))
     : shortcuts.map((it, i) => row(it, i))

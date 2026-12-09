@@ -2,7 +2,7 @@ import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } fro
 import { Tile } from '../lib/LandingWall.jsx'
 import { useNavigate, Link } from 'react-router-dom'
 import { ShellContentWidthContext, ShellNavCollapsedContext, ShellTocCollapsedContext } from '@kolkrabbi/kol-workshop'
-import { Button, Pill, SectionHero } from '@kolkrabbi/kol-component'
+import { Button, SectionHero, Tag } from '@kolkrabbi/kol-component'
 import { slugify, COMPONENTS } from '../nav/registry.js'
 import { labelFromSlug } from '../nav/labels.js'
 import PreviewStage from '../lib/PreviewStage.jsx'
@@ -388,9 +388,10 @@ export default function Home() {
          * buttons plus the install line stand taller than that — the hero clipped them and the wall
          * sat on the Source button. The same step from md, where the content fits. */
         height="min-h-[50svh] md:h-[60vh]"
-        background="primary"
+        /* no ground of its own (2026-12-09): the hero sits on the page ground; `primary` painted a second colour on Kolbox */
+        background="none"
         panelMaxWidth="max-w-none"
-        eyebrow={<Pill variant="subtle">{`Source-available · v${componentPkg.version}`}</Pill>}
+        eyebrow={<Tag hash={false} variant="secondary">{`Source-available, v${componentPkg.version}`}</Tag>}
         headline="The design system for KOL tools."
         /* the old block was `.kol-prose-display` (80px); `display-01` is that
          * size on the role ladder (80 desktop · 56 below), sentence case kept */
@@ -402,13 +403,13 @@ export default function Home() {
           <Button tone="primary" iconRight="arrow-right" onClick={() => navigate('/components')}>
             Browse components
           </Button>
-          <Button tone="primary" onClick={() => navigate('/modules')}>
+          <Button onClick={() => navigate('/modules')}>
             Modules
           </Button>
-          <Button tone="primary" onClick={() => navigate('/sets')}>
+          <Button onClick={() => navigate('/sets')}>
             Sets
           </Button>
-          <Button tone="primary" onClick={() => navigate('/apps')}>
+          <Button onClick={() => navigate('/apps')}>
             Apps
           </Button>
           <Button tone="outline" iconLeft="code" href="https://github.com/Tor-Grimsson/kol-ds">

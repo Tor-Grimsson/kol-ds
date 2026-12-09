@@ -124,6 +124,17 @@ His words 2026-12-06, on folio's `/edit` beside fxr's `/#/write` (his screenshot
 - The type flags (`_local/tmp/159-folio/type-flags.md`: wordmark, the 72 title, figure, chapter, section, book) and the mono `kol-ui-meta` on the chapters chip and dates come to him in the same list.
 - Acceptance: a list where every part has a verdict (swapped, or one line of difference); after the swaps, 0 local copies of a part fxr's KOL part covers.
 
+### 7.7 — Folio off the old theme words — ✅ built 2026-12-08
+- His word: "ok do it" (folio still read the one-set fold's aliases, which stop 2026-12-29).
+- 78 `variant="kolbox"`/`"folio"` props became the plain prop each part resolved them to (Dropdown `fused={false}`, QuantityInput `controls="field"`, TabsRow `track`, ShortcutsOverlay `search`, ButtonGroup `icons`, ColorInputRow `joined`, CodeBlock `header`, Input `size="sm"` where none was set; dropped where they drew nothing). `--kol-kolbox-*` became `--kol-ui-*` (22), `kol-dd-caret--kolbox` became `kol-dd-field-caret`. kol-component: CommandOverlay takes `active` beside `results` as the host keeping the row, which the search modal relied on the theme word for.
+- Kept: `data-theme-variant="kolbox"` (the theme itself), folio's own `--kol-folio-*` and `kol-tree-row--folio` (the app's names, not the theme's).
+- Measured: every visible element's box, type and colour on six routes, dark and light, before and after: 0 differences of 18,866. Search opened, typed and arrowed: 30 rows, the lit row moves.
+
+### 7.8 — The search window is fxr's size and opens on recent documents — ✅ built 2026-12-08
+- His screenshot: folio's ⌘K drew the large window and "Nothing to show" with nothing typed. 13.3 had moved only media's call to `size="md"`.
+- Built: kol-component CommandOverlay defaults to `md` (every caller; `lg` is asked for). Folio's search with nothing typed lists Recent: the documents last opened here, then the newest, eight at most.
+- Looked at once: panel 586 wide, field 32 at 13px, 8 Recent rows at 32; typed "the", 30 hits.
+
 ## W5 — Fixture from record's real data (P6)
 
 His word: "I think we should use a fixture from record, grabbing a real sample data to use."

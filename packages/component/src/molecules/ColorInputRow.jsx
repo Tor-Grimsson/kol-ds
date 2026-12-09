@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import ColorSwatch from './ColorSwatch.jsx'
+import Button from '../atoms/Button.jsx'
 import Input, { selectOnFirstPress, useFieldCommit } from '../atoms/Input.jsx'
 import FieldPair from './FieldPair.jsx'
 import { usePopover, PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
@@ -28,8 +29,20 @@ import { usePopover, PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
  *                   row from a flex row to the fixed 4-column grid
  *                   (24px / label / token / input).
  *
- * The hex input is normalized per SwatchRow: value renders as bare UPPER
- * digits behind the `#` prefix, and every keystroke emits
+ *   picker        — ColorPickerPopover, handed in (a molecule cannot import the
+ *                   organism): the swatch opens its square and hue, with the
+ *                   refs grid and Theme / None in its footer (kol-fxr's
+ *                   ColorField, plan-2026-12-08-ds-owns-the-ui 3.7). Wins over
+ *                   the refs popover and the lock toggle.
+ *   inline        — the Labs row: the 24 swatch, the label as an eyebrow, the
+ *                   hex at the end. With `hideLabel` it is the paint bar: the
+ *                   swatch inside the hex field (Input's slotLeft), bleeding the
+ *                   field's padding so it sits flush at the box edge.
+ *
+ * The hex value renders as bare UPPER digits behind the `#` prefix and
+ * commits on blur or Enter (kol-fxr's ColorField: a per-keystroke write pushed
+ * a partial hex into the store, one undo entry a character): a short hex grows
+ * (`expandHex`), anything else reverts, Escape restores, and the commit emits
  * onChange('#' + digits.toUpperCase()) — the `.toUpperCase()` is value
  * normalization, not copy casing. SwatchRow's dead `edited` prop is dropped;
  * `transparentTone` is an explicit prop, never inferred from the label.
@@ -38,8 +51,11 @@ import { usePopover, PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
  * Props:
  *   value           — current color: '#RRGGBB', a refs entry's `value`, or
  *                     null (renders the transparent "None" swatch)
- *   onChange        — (next: string) => void — '#'+UPPER hex on typing, or
- *                     entry.value on a palette pick
+ *   onChange        — (next: string | null) => void — '#'+UPPER hex on a hex
+ *                     commit or a picker drag, entry.value on a palette pick,
+ *                     autoValue on Theme, null on None
+ *   picker          — the ColorPickerPopover component (see Modes)
+ *   inline          — the Labs order, or with hideLabel the paint bar (see Modes)
  *   label           — row label (kol-helper-12); also prefixes aria-labels
  *   hideLabel       — suppress the visible label (aria keeps it)
  *   refs            — [{ value, label, hex? }] palette entries → popover mode.
@@ -82,14 +98,19 @@ function ColorInputRowDefault({
   disabled = false,
   unused = false,
   transparentTone = 'warning',
+  picker: Picker,
+  inline = false,
   className = '',
 }) {
   const hasRefs = Array.isArray(refs) && refs.length > 0
   /* The popover carries the ref grid AND the quick states, so a field with no
    * palette but an `autoValue` still gets one — that is the whole Theme/None
-   * affordance and it has nowhere else to live. */
-  const hasPopover = hasRefs || autoValue != null
-  const isLockToggle = !hasPopover && typeof onToggleLock === 'function'
+   * affordance and it has nowhere else to live. A handed-in `picker` carries
+   * them in its footer instead. */
+  const hasPopover = !Picker && (hasRefs || autoValue != null)
+  const isLockToggle = !Picker && !hasPopover && typeof onToggleLock === 'function'
+  /* the paint bar: the swatch inside the hex field */
+  const inBar = inline && hideLabel
   const isGrid = tokenName != null
   const labelVisible = label != null && !hideLabel
 
@@ -140,7 +161,44 @@ function ColorInputRowDefault({
   /* Swatch cell — popover trigger (refs), lock toggle (onToggleLock), or a
    * plain preview chip. The lock overlay is a SIBLING of the swatch: inside
    * it, ColorSwatch's overflow-hidden radius clip would cut the glyph off. */
-  const swatchCell = hasPopover ? (
+  const swatchCell = Picker ? (
+    /* KOL's picker: its square and hue, the refs and Theme / None in its footer (kol-fxr's ColorField). In the
+       bar the swatch takes the field's height and bleeds its padding, flush at the box edge */
+    <span className={`inline-flex items-center shrink-0${inBar ? ' -ml-[var(--kol-input-px,12px)] -my-[var(--kol-input-py,3px)]' : ''}`}>
+      <Picker
+        color={/^#[0-9a-f]{6}/i.test(displayHex ?? '') ? displayHex.slice(0, 7) : '#808080'}
+        onChange={(hex) => onChange?.(hex.slice(0, 7))}
+        alpha={false}
+        placement="bottom-start"
+        label={`${label ?? 'Color'}: ${subtitle}`}
+        trigger={chip(inBar ? 'control-sm' : 24)}
+        footer={({ close }) => (
+          <div className="flex flex-col gap-2">
+            {hasRefs && (
+              <div className="grid grid-cols-6 gap-1">
+                {refs.map((entry) => (
+                  <ColorSwatch
+                    key={entry.value}
+                    hex={entry.hex ?? resolveRef?.(entry.value) ?? '#000000'}
+                    size="fill"
+                    selected={value === entry.value}
+                    title={entry.label}
+                    onClick={() => { onChange?.(entry.value); close() }}
+                  />
+                ))}
+              </div>
+            )}
+            <div className="flex gap-2">
+              {autoValue != null && (
+                <Button tone="sunken" size="sm" className="flex-1 min-w-0" pressed={isVar} onClick={() => { onChange?.(autoValue); close() }}>Theme</Button>
+              )}
+              <Button tone="sunken" size="sm" className="flex-1 min-w-0" pressed={isNone} onClick={() => { onChange?.(null); close() }}>None</Button>
+            </div>
+          </div>
+        )}
+      />
+    </span>
+  ) : hasPopover ? (
     <button
       type="button"
       ref={popover.refs.setReference}
@@ -177,16 +235,26 @@ function ColorInputRowDefault({
    * kol-helper's 1-em line box (MenuItemDescenderClip sweep, 2026-08-12). */
   const labelCls = `kol-helper-12 truncate leading-normal ${unused ? 'text-meta' : 'text-emphasis'}`
 
+  /* the hex commits on blur or Enter: a short hex grows, anything else reverts to `digits` (no arrow step: a hex is
+     not a number) */
+  const hexField = useFieldCommit(digits, (text) => {
+    const d = expandHex(text)
+    if (d) onChange?.('#' + d.toUpperCase())
+  }, { step: false })
+
   const hexInput = (
     <Input
       variant="filled"
       size={size}
+      slotLeft={inBar ? swatchCell : undefined}
       prefix="#"
       chars={6}
       maxLength={6}
       placeholder={isVar ? 'auto' : '–'}
-      value={digits}
-      onChange={(e) => onChange?.('#' + e.target.value.replace(/^#/, '').toUpperCase())}
+      value={hexField.value}
+      onChange={hexField.onChange}
+      onBlur={hexField.onBlur}
+      onKeyDown={hexField.onKeyDown}
       disabled={disabled}
       aria-label={label ? `${label} hex` : 'Hex color'}
       className={unused ? 'opacity-50' : ''}
@@ -197,7 +265,16 @@ function ColorInputRowDefault({
 
   return (
     <>
-      {isGrid ? (
+      {inline ? (
+        /* the Labs row: [24 swatch] LABEL ……… #hex; the paint bar: [swatch|# hex] at the start */
+        <div className={`flex ${stateCls}${inBar ? '' : ' gap-3'}`} aria-disabled={disabled || undefined}>
+          {!inBar && swatchCell}
+          {labelVisible && <span className="kol-eyebrow text-meta whitespace-nowrap">{label}</span>}
+          {!inBar && <div className="flex-1" />}
+          {hexInput}
+          {inBar && <div className="flex-1" />}
+        </div>
+      ) : isGrid ? (
         <div
           className={`grid ${stateCls}`}
           style={{ gridTemplateColumns: '24px 1fr 1fr 1fr' }}

@@ -28,6 +28,17 @@ export { default as GlobalActions } from './GlobalActions.jsx'
 export { ZoomReadout, SceneBreadcrumb, CanvasHint, SelectionMeasure } from './CanvasReadouts.jsx'
 export { default as TopControlsBar, PanelsRestore } from './TopControlsBar.jsx'
 export { default as ReaderBar, ProgressDock } from './ReaderBar.jsx'
+// THE reading page (plan-2026-12-08-ds-owns-the-ui 3.1): one part for fxr's docs, folio's reader and the showcase's page
+export { default as ReaderPage } from './ReaderPage.jsx'
+export { default as DocsRail } from './DocsRail.jsx'
+export { default as DocsCards } from './DocsCards.jsx'
+// kol-fxr's phone screens and their frame (src/editor/mobile, plan-2026-12-08-ds-owns-the-ui 3.2): layouts, the engines as props
+export { default as MobileScreen, MobileNavBar } from './MobileScreen.jsx'
+export { default as AppCarousel } from './AppCarousel.jsx'
+export { default as ScreenLanding } from './ScreenLanding.jsx'
+export { HomePhone, ScreenActivity, ScreenMirror, ScreenSearch, ScreenSettings, ScreenLogIn, ScreenFile, MobileSettingsRow } from './PhoneScreens.jsx'
+/* kol-fxr's deck screen chrome (plan-2026-12-08-ds-owns-the-ui 3.2), its engine as props */
+export { default as DeckScreenChrome, DECK_TOOLS, DECK_SWITCHER_TOOLS } from './DeckScreenChrome.jsx'
 export { default as RailTrigger } from './RailTrigger.jsx'
 export { default as FloatActionMenu } from './FloatActionMenu.jsx'
 /* the float menu card and its rows live in kol-component since 2026-11-12 (ButtonSplit's float menu is the same one) */
@@ -63,6 +74,7 @@ export { default as HubHome } from './HubHome.jsx'
 export { default as AccountForm } from './AccountForm.jsx'
 export { default as HubSettings } from './HubSettings.jsx'
 export { default as HubSettingsRail, hubThemeToggle } from './HubSettingsRail.jsx'
+export { useStyle, applyStyle, readStyle, resetStyle, STYLE_KEY, STYLE_OPTIONS } from './style.js'
 export { default as HubDev } from './HubDev.jsx'
 // the Studio — the Hub + Home · Library · Create · Use · pages · Settings, the workstation (apps review §6c, 2026-09-29)
 export { default as AppStudio } from './AppStudio.jsx'

@@ -1,6 +1,6 @@
 {
   "name": "@kolkrabbi/kol-framework",
-  "version": "0.80.0",
+  "version": "0.82.0",
   "description": "Site shell and page layout",
   "license": "MIT",
   "type": "module",
@@ -14,10 +14,10 @@
     "./kol-brand-color.css": "./kol-brand-color.css"
   },
   "peerDependencies": {
-    "@kolkrabbi/kol-component": ">=0.339.0",
+    "@kolkrabbi/kol-component": ">=0.416.0",
     "@kolkrabbi/kol-icons": ">=0.68.0",
     "@kolkrabbi/kol-markdown": ">=0.2.0",
-    "@kolkrabbi/kol-theme": ">=0.186.0",
+    "@kolkrabbi/kol-theme": ">=0.271.0",
     "react": "^18.3.0 || ^19.0.0",
     "react-dom": "^18.3.0 || ^19.0.0",
     "react-router-dom": "^6.0.0 || ^7.0.0",
@@ -55,7 +55,9 @@
     "*.css"
   ],
   "dependencies": {
-    "@gsap/react": "^2.1.2"
+    "@gsap/react": "^2.1.2",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "4.0.1"
   },
   "scripts": {
     "prepublishOnly": "node ../../scripts/validate-all.mjs"

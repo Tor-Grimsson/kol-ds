@@ -100,81 +100,41 @@
   --kol-md-td-font:var(--kol-font-family-mono);--kol-md-td-weight:400;--kol-md-td-size:var(--kol-ramp-l6);--kol-md-td-lh:var(--kol-ramp-l6-lh);--kol-md-td-ls:0em;--kol-md-td-tt:none;
 }
 
-/* folio (34 Figma styles). Every size and line height is multiplied by --kol-md-scale (1 unless set): the reader's text-size
-   setting, one factor on the whole set (W3.2). */
-[data-markdown="folio"]{
-  --kol-md-title-font:var(--kol-font-family-sans);--kol-md-title-weight:700;--kol-md-title-size:calc(var(--kol-ramp-d5) * var(--kol-md-scale, 1));--kol-md-title-lh:calc(var(--kol-ramp-d5-lh) * var(--kol-md-scale, 1));--kol-md-title-ls:-3.4px;--kol-md-title-tt:none;
-  --kol-md-figure-font:var(--kol-font-family-sans);--kol-md-figure-weight:700;--kol-md-figure-size:calc(var(--kol-ramp-d6) * var(--kol-md-scale, 1));--kol-md-figure-lh:calc(var(--kol-ramp-d6-lh) * var(--kol-md-scale, 1));--kol-md-figure-ls:-0.047em;--kol-md-figure-tt:none;
-  --kol-md-chapter-font:var(--kol-font-family-sans);--kol-md-chapter-weight:700;--kol-md-chapter-size:calc(var(--kol-ramp-h1) * var(--kol-md-scale, 1));--kol-md-chapter-lh:calc(var(--kol-ramp-h1-lh) * var(--kol-md-scale, 1));--kol-md-chapter-ls:-2.4px;--kol-md-chapter-tt:none;
-  --kol-md-section-font:var(--kol-font-family-sans);--kol-md-section-weight:700;--kol-md-section-size:calc(var(--kol-ramp-h6) * var(--kol-md-scale, 1));--kol-md-section-lh:calc(var(--kol-ramp-h6-lh) * var(--kol-md-scale, 1));--kol-md-section-ls:-0.8px;--kol-md-section-tt:none;
-  --kol-md-book-font:var(--kol-font-family-sans);--kol-md-book-weight:700;--kol-md-book-size:calc(var(--kol-ramp-l1) * var(--kol-md-scale, 1));--kol-md-book-lh:calc(var(--kol-ramp-l1-lh) * var(--kol-md-scale, 1));--kol-md-book-ls:-0.7px;--kol-md-book-tt:none;
-  --kol-md-shelf-font:var(--kol-font-family-sans);--kol-md-shelf-weight:700;--kol-md-shelf-size:calc(var(--kol-ramp-l4) * var(--kol-md-scale, 1));--kol-md-shelf-lh:calc(var(--kol-ramp-l4-lh) * var(--kol-md-scale, 1));--kol-md-shelf-ls:-0.3px;--kol-md-shelf-tt:none;
-  --kol-md-lede-font:var(--kol-font-family-sans);--kol-md-lede-weight:400;--kol-md-lede-size:calc(var(--kol-ramp-t1) * var(--kol-md-scale, 1));--kol-md-lede-lh:calc(var(--kol-ramp-t1-lh) * var(--kol-md-scale, 1));--kol-md-lede-ls:-0.02em;--kol-md-lede-tt:none;
-  --kol-md-body-font:var(--kol-font-family-sans);--kol-md-body-weight:400;--kol-md-body-size:calc(var(--kol-ramp-t2) * var(--kol-md-scale, 1));--kol-md-body-lh:calc(var(--kol-ramp-t2-lh) * var(--kol-md-scale, 1));--kol-md-body-ls:0em;--kol-md-body-tt:none;
-  --kol-md-strong-font:var(--kol-font-family-sans);--kol-md-strong-weight:700;--kol-md-strong-size:calc(var(--kol-ramp-t2) * var(--kol-md-scale, 1));--kol-md-strong-lh:calc(var(--kol-ramp-t2-lh) * var(--kol-md-scale, 1));--kol-md-strong-ls:0em;--kol-md-strong-tt:none;
-  --kol-md-number-font:var(--kol-font-family-sans);--kol-md-number-weight:600;--kol-md-number-size:calc(var(--kol-ramp-t2) * var(--kol-md-scale, 1));--kol-md-number-lh:calc(var(--kol-ramp-t2-lh) * var(--kol-md-scale, 1));--kol-md-number-ls:0em;--kol-md-number-tt:none;
-  --kol-md-link-font:var(--kol-font-family-sans);--kol-md-link-weight:400;--kol-md-link-size:calc(var(--kol-ramp-t2) * var(--kol-md-scale, 1));--kol-md-link-lh:calc(var(--kol-ramp-t2-lh) * var(--kol-md-scale, 1));--kol-md-link-ls:0em;--kol-md-link-tt:none;--kol-md-link-deco:underline;
-  --kol-md-code-font:var(--kol-font-family-mono);--kol-md-code-weight:400;--kol-md-code-size:calc(var(--kol-ramp-t2) * var(--kol-md-scale, 1));--kol-md-code-lh:calc(var(--kol-ramp-t2-lh) * var(--kol-md-scale, 1));--kol-md-code-ls:0em;--kol-md-code-tt:none;
-  --kol-md-h2-font:var(--kol-font-family-sans);--kol-md-h2-weight:700;--kol-md-h2-size:calc(var(--kol-ramp-h6) * var(--kol-md-scale, 1));--kol-md-h2-lh:calc(var(--kol-ramp-h6-lh) * var(--kol-md-scale, 1));--kol-md-h2-ls:-0.03em;--kol-md-h2-tt:none;
-  --kol-md-h3-font:var(--kol-font-family-sans);--kol-md-h3-weight:700;--kol-md-h3-size:calc(var(--kol-ramp-l1) * var(--kol-md-scale, 1));--kol-md-h3-lh:calc(var(--kol-ramp-l1-lh) * var(--kol-md-scale, 1));--kol-md-h3-ls:0em;--kol-md-h3-tt:none;
-  --kol-md-h4-font:var(--kol-font-family-sans);--kol-md-h4-weight:600;--kol-md-h4-size:calc(var(--kol-ramp-l6) * var(--kol-md-scale, 1));--kol-md-h4-lh:calc(var(--kol-ramp-l6-lh) * var(--kol-md-scale, 1));--kol-md-h4-ls:1.1px;--kol-md-h4-tt:uppercase;
-  --kol-md-quote-font:var(--kol-font-family-sans);--kol-md-quote-weight:500;--kol-md-quote-size:calc(var(--kol-ramp-t1) * var(--kol-md-scale, 1));--kol-md-quote-lh:calc(var(--kol-ramp-t1-lh) * var(--kol-md-scale, 1));--kol-md-quote-ls:-0.02em;--kol-md-quote-tt:none;
-  --kol-md-td-font:var(--kol-font-family-sans);--kol-md-td-weight:400;--kol-md-td-size:calc(var(--kol-ramp-t3) * var(--kol-md-scale, 1));--kol-md-td-lh:calc(var(--kol-ramp-t3-lh) * var(--kol-md-scale, 1));--kol-md-td-ls:0em;--kol-md-td-tt:none;
-  --kol-md-th-font:var(--kol-font-family-sans);--kol-md-th-weight:600;--kol-md-th-size:calc(var(--kol-ramp-l8) * var(--kol-md-scale, 1));--kol-md-th-lh:calc(var(--kol-ramp-l8-lh) * var(--kol-md-scale, 1));--kol-md-th-ls:1.1px;--kol-md-th-tt:uppercase;
-  --kol-md-pre-font:var(--kol-font-family-mono);--kol-md-pre-weight:400;--kol-md-pre-size:calc(var(--kol-ramp-t5) * var(--kol-md-scale, 1));--kol-md-pre-lh:calc(var(--kol-ramp-t5-lh) * var(--kol-md-scale, 1));--kol-md-pre-ls:0em;--kol-md-pre-tt:none;
-  --kol-md-caption-font:var(--kol-font-family-sans);--kol-md-caption-weight:400;--kol-md-caption-size:calc(var(--kol-ramp-t6) * var(--kol-md-scale, 1));--kol-md-caption-lh:calc(var(--kol-ramp-t6-lh) * var(--kol-md-scale, 1));--kol-md-caption-ls:0em;--kol-md-caption-tt:none;
-  --kol-md-note-font:var(--kol-font-family-sans);--kol-md-note-weight:400;--kol-md-note-size:calc(var(--kol-ramp-t4) * var(--kol-md-scale, 1));--kol-md-note-lh:calc(var(--kol-ramp-t4-lh) * var(--kol-md-scale, 1));--kol-md-note-ls:0em;--kol-md-note-tt:none;
-  --kol-md-footnote-font:var(--kol-font-family-sans);--kol-md-footnote-weight:400;--kol-md-footnote-size:calc(var(--kol-ramp-t6) * var(--kol-md-scale, 1));--kol-md-footnote-lh:calc(var(--kol-ramp-t6-lh) * var(--kol-md-scale, 1));--kol-md-footnote-ls:0em;--kol-md-footnote-tt:none;
-  --kol-md-footnote-strong-font:var(--kol-font-family-sans);--kol-md-footnote-strong-weight:700;--kol-md-footnote-strong-size:calc(var(--kol-ramp-t6) * var(--kol-md-scale, 1));--kol-md-footnote-strong-lh:calc(var(--kol-ramp-t6-lh) * var(--kol-md-scale, 1));--kol-md-footnote-strong-ls:0em;--kol-md-footnote-strong-tt:none;
-  --kol-md-row-font:var(--kol-font-family-sans);--kol-md-row-weight:600;--kol-md-row-size:calc(var(--kol-ramp-l5) * var(--kol-md-scale, 1));--kol-md-row-lh:calc(var(--kol-ramp-l5-lh) * var(--kol-md-scale, 1));--kol-md-row-ls:0em;--kol-md-row-tt:none;
-  --kol-md-glyph-font:var(--kol-font-family-sans);--kol-md-glyph-weight:400;--kol-md-glyph-size:calc(var(--kol-ramp-u4) * var(--kol-md-scale, 1));--kol-md-glyph-lh:calc(var(--kol-ramp-u4-lh) * var(--kol-md-scale, 1));--kol-md-glyph-ls:0em;--kol-md-glyph-tt:none;
-  --kol-md-nav-font:var(--kol-font-family-sans);--kol-md-nav-weight:500;--kol-md-nav-size:calc(var(--kol-ramp-l5) * var(--kol-md-scale, 1));--kol-md-nav-lh:calc(var(--kol-ramp-l5-lh) * var(--kol-md-scale, 1));--kol-md-nav-ls:0em;--kol-md-nav-tt:none;
-  --kol-md-body-interface-font:var(--kol-font-family-sans);--kol-md-body-interface-weight:400;--kol-md-body-interface-size:calc(var(--kol-ramp-t5) * var(--kol-md-scale, 1));--kol-md-body-interface-lh:calc(var(--kol-ramp-t5-lh) * var(--kol-md-scale, 1));--kol-md-body-interface-ls:0em;--kol-md-body-interface-tt:none;
-  --kol-md-body-interface-strong-font:var(--kol-font-family-sans);--kol-md-body-interface-strong-weight:700;--kol-md-body-interface-strong-size:calc(var(--kol-ramp-t5) * var(--kol-md-scale, 1));--kol-md-body-interface-strong-lh:calc(var(--kol-ramp-t5-lh) * var(--kol-md-scale, 1));--kol-md-body-interface-strong-ls:0em;--kol-md-body-interface-strong-tt:none;
-  --kol-md-control-font:var(--kol-font-family-sans);--kol-md-control-weight:600;--kol-md-control-size:calc(var(--kol-ramp-u6) * var(--kol-md-scale, 1));--kol-md-control-lh:calc(var(--kol-ramp-u6-lh) * var(--kol-md-scale, 1));--kol-md-control-ls:0em;--kol-md-control-tt:none;
-  --kol-md-date-font:var(--kol-font-family-sans);--kol-md-date-weight:400;--kol-md-date-size:calc(var(--kol-ramp-l6) * var(--kol-md-scale, 1));--kol-md-date-lh:calc(var(--kol-ramp-l6-lh) * var(--kol-md-scale, 1));--kol-md-date-ls:0em;--kol-md-date-tt:none;
-  --kol-md-meta-font:var(--kol-font-family-sans);--kol-md-meta-weight:400;--kol-md-meta-size:calc(var(--kol-ramp-l7) * var(--kol-md-scale, 1));--kol-md-meta-lh:calc(var(--kol-ramp-l7-lh) * var(--kol-md-scale, 1));--kol-md-meta-ls:0em;--kol-md-meta-tt:none;
-  --kol-md-meta-strong-font:var(--kol-font-family-sans);--kol-md-meta-strong-weight:600;--kol-md-meta-strong-size:calc(var(--kol-ramp-l7) * var(--kol-md-scale, 1));--kol-md-meta-strong-lh:calc(var(--kol-ramp-l7-lh) * var(--kol-md-scale, 1));--kol-md-meta-strong-ls:0em;--kol-md-meta-strong-tt:none;
-  --kol-md-meta-small-font:var(--kol-font-family-sans);--kol-md-meta-small-weight:400;--kol-md-meta-small-size:calc(var(--kol-ramp-l8) * var(--kol-md-scale, 1));--kol-md-meta-small-lh:calc(var(--kol-ramp-l8-lh) * var(--kol-md-scale, 1));--kol-md-meta-small-ls:0em;--kol-md-meta-small-tt:none;
-  --kol-md-label-font:var(--kol-font-family-sans);--kol-md-label-weight:600;--kol-md-label-size:calc(var(--kol-ramp-l8) * var(--kol-md-scale, 1));--kol-md-label-lh:calc(var(--kol-ramp-l8-lh) * var(--kol-md-scale, 1));--kol-md-label-ls:1.1px;--kol-md-label-tt:uppercase;
-  --kol-md-h1-font:var(--kol-md-title-font);
-  --kol-md-h1-weight:var(--kol-md-title-weight);
-  --kol-md-h1-size:var(--kol-md-title-size);
-  --kol-md-h1-lh:var(--kol-md-title-lh);
-  --kol-md-h1-ls:var(--kol-md-title-ls);
-  --kol-md-h1-tt:var(--kol-md-title-tt);
-  --kol-md-li-font:var(--kol-md-body-font);
-  --kol-md-li-weight:var(--kol-md-body-weight);
-  --kol-md-li-size:var(--kol-md-body-size);
-  --kol-md-li-lh:var(--kol-md-body-lh);
-  --kol-md-li-ls:var(--kol-md-body-ls);
-  --kol-md-li-tt:var(--kol-md-body-tt);
-}
+/* folio retired 2026-12-09 (plan-2026-12-08-ds-owns-the-ui 3.5): its block is in _local/retired/191-folio-markdown-style/;
+   the name draws docs for one release (kol-framework `markdownSet`). */
 
 /* the reading text in mono (was .kol-reader-prose[data-family="mono"]): the running text takes the mono family, headings keep theirs */
 [data-markdown][data-family="mono"]{--kol-md-body-font:var(--kol-font-family-mono);--kol-md-li-font:var(--kol-font-family-mono);--kol-md-quote-font:var(--kol-font-family-mono);--kol-md-td-font:var(--kol-font-family-mono)}
 
-/* workshop (12 Figma styles) */
-[data-markdown="workshop"]{
-  --kol-md-h1-font:var(--kol-font-family-sans-compact);--kol-md-h1-weight:500;--kol-md-h1-size:32px;--kol-md-h1-lh:38.4px;--kol-md-h1-ls:0;--kol-md-h1-tt:none;
-  --kol-md-h2-font:var(--kol-font-family-sans-compact);--kol-md-h2-weight:500;--kol-md-h2-size:24px;--kol-md-h2-lh:24px;--kol-md-h2-ls:0;--kol-md-h2-tt:none;
-  --kol-md-lede-font:var(--kol-font-family-sans);--kol-md-lede-weight:400;--kol-md-lede-size:16px;--kol-md-lede-lh:25.6px;--kol-md-lede-ls:0.64px;--kol-md-lede-tt:none;
-  --kol-md-body-font:var(--kol-font-family-sans);--kol-md-body-weight:400;--kol-md-body-size:14px;--kol-md-body-lh:22.4px;--kol-md-body-ls:0.56px;--kol-md-body-tt:none;
-  --kol-md-eyebrow-font:var(--kol-font-family-mono);--kol-md-eyebrow-weight:500;--kol-md-eyebrow-size:10px;--kol-md-eyebrow-lh:10px;--kol-md-eyebrow-ls:1px;--kol-md-eyebrow-tt:uppercase;
-  --kol-md-caption-font:var(--kol-font-family-mono);--kol-md-caption-weight:400;--kol-md-caption-size:12px;--kol-md-caption-lh:16px;--kol-md-caption-ls:0.24px;--kol-md-caption-tt:none;
-  --kol-md-pre-font:var(--kol-font-family-mono);--kol-md-pre-weight:400;--kol-md-pre-size:14px;--kol-md-pre-lh:22.4px;--kol-md-pre-ls:0;--kol-md-pre-tt:none;
-  --kol-md-code-font:var(--kol-font-family-mono);--kol-md-code-weight:400;--kol-md-code-size:12px;--kol-md-code-lh:normal;--kol-md-code-ls:0;--kol-md-code-tt:none;
-  --kol-md-footnote-font:var(--kol-font-family-mono);--kol-md-footnote-weight:400;--kol-md-footnote-size:10px;--kol-md-footnote-lh:14px;--kol-md-footnote-ls:0.2px;--kol-md-footnote-tt:none;
-  --kol-md-th-font:var(--kol-font-family-mono);--kol-md-th-weight:400;--kol-md-th-size:10px;--kol-md-th-lh:10px;--kol-md-th-ls:1px;--kol-md-th-tt:uppercase;
-  --kol-md-table-token-font:var(--kol-font-family-mono);--kol-md-table-token-weight:400;--kol-md-table-token-size:12px;--kol-md-table-token-lh:12px;--kol-md-table-token-ls:0;--kol-md-table-token-tt:none;
-  --kol-md-td-font:var(--kol-font-family-mono);--kol-md-td-weight:400;--kol-md-td-size:12px;--kol-md-td-lh:18px;--kol-md-td-ls:0;--kol-md-td-tt:none;
-  --kol-md-li-font:var(--kol-md-body-font);
-  --kol-md-li-weight:var(--kol-md-body-weight);
-  --kol-md-li-size:var(--kol-md-body-size);
-  --kol-md-li-lh:var(--kol-md-body-lh);
-  --kol-md-li-ls:var(--kol-md-body-ls);
-  --kol-md-li-tt:var(--kol-md-body-tt);
+/* docs (plan-2026-12-08-ds-owns-the-ui 3.1; his naming 2026-12-09): the reading page at interface scale, lifted from
+   kol-fxr's docs (src/docs/docs.css, read 2026-12-09, itself taken from kol-atlas's docs reader). Not a Figma set. Every size is a ramp
+   step, the nearest to fxr's (W5.1, his yes 2026-12-09): 32 h5, 22 to t1 24, 17 to t3 18, 15 to t4 16, 13 to t5 14. Compact for titles, sans for text, mono for
+   code and labels. With folio and research retired and site gone to kol-branding, the sets are docs and article (workshop retired too, 4.4). */
+[data-markdown="docs"],[data-doc-roles="docs"]{
+  --kol-md-h1-font:var(--kol-font-family-sans-compact);--kol-md-h1-weight:500;--kol-md-h1-size:var(--kol-ramp-h5);--kol-md-h1-lh:var(--kol-ramp-h5-lh);--kol-md-h1-ls:0;--kol-md-h1-tt:none;
+  --kol-md-h2-font:var(--kol-font-family-sans-compact);--kol-md-h2-weight:500;--kol-md-h2-size:var(--kol-ramp-t1);--kol-md-h2-lh:var(--kol-ramp-t1-lh);--kol-md-h2-ls:0;--kol-md-h2-tt:none;
+  --kol-md-h3-font:var(--kol-font-family-sans-compact);--kol-md-h3-weight:500;--kol-md-h3-size:var(--kol-ramp-t3);--kol-md-h3-lh:var(--kol-ramp-t3-lh);--kol-md-h3-ls:0;--kol-md-h3-tt:none;
+  --kol-md-h4-font:var(--kol-font-family-sans);--kol-md-h4-weight:600;--kol-md-h4-size:var(--kol-ramp-t4);--kol-md-h4-lh:var(--kol-ramp-t4-lh);--kol-md-h4-ls:0;--kol-md-h4-tt:none;
+  --kol-md-h5-font:var(--kol-font-family-sans);--kol-md-h5-weight:600;--kol-md-h5-size:var(--kol-ramp-t4);--kol-md-h5-lh:var(--kol-ramp-t4-lh);--kol-md-h5-ls:0;--kol-md-h5-tt:none;
+  --kol-md-h6-font:var(--kol-font-family-sans);--kol-md-h6-weight:600;--kol-md-h6-size:var(--kol-ramp-t4);--kol-md-h6-lh:var(--kol-ramp-t4-lh);--kol-md-h6-ls:0;--kol-md-h6-tt:none;
+  --kol-md-lede-font:var(--kol-font-family-sans);--kol-md-lede-weight:400;--kol-md-lede-size:var(--kol-ramp-t3);--kol-md-lede-lh:var(--kol-ramp-t3-lh);--kol-md-lede-ls:0;--kol-md-lede-tt:none;
+  --kol-md-body-font:var(--kol-font-family-sans);--kol-md-body-weight:400;--kol-md-body-size:var(--kol-ramp-t4);--kol-md-body-lh:var(--kol-ramp-t4-lh);--kol-md-body-ls:0;--kol-md-body-tt:none;
+  --kol-md-quote-font:var(--kol-font-family-sans);--kol-md-quote-weight:400;--kol-md-quote-size:var(--kol-ramp-t4);--kol-md-quote-lh:var(--kol-ramp-t4-lh);--kol-md-quote-ls:0;--kol-md-quote-tt:none;
+  --kol-md-eyebrow-font:var(--kol-font-family-mono);--kol-md-eyebrow-weight:400;--kol-md-eyebrow-size:var(--kol-ramp-t7);--kol-md-eyebrow-lh:var(--kol-ramp-t7-lh);--kol-md-eyebrow-ls:0.05em;--kol-md-eyebrow-tt:uppercase;
+  --kol-md-caption-font:var(--kol-font-family-sans);--kol-md-caption-weight:400;--kol-md-caption-size:var(--kol-ramp-t5);--kol-md-caption-lh:var(--kol-ramp-t5-lh);--kol-md-caption-ls:0;--kol-md-caption-tt:none;
+  --kol-md-pre-font:var(--kol-font-family-mono);--kol-md-pre-weight:400;--kol-md-pre-size:var(--kol-ramp-t5);--kol-md-pre-lh:var(--kol-ramp-t5-lh);--kol-md-pre-ls:0;--kol-md-pre-tt:none;
+  --kol-md-code-font:var(--kol-font-family-mono);--kol-md-code-weight:400;--kol-md-code-size:var(--kol-ramp-t5);--kol-md-code-lh:var(--kol-ramp-t5-lh);--kol-md-code-ls:0;--kol-md-code-tt:none;
+  --kol-md-th-font:var(--kol-font-family-mono);--kol-md-th-weight:400;--kol-md-th-size:var(--kol-ramp-t6);--kol-md-th-lh:var(--kol-ramp-t6-lh);--kol-md-th-ls:0.04em;--kol-md-th-tt:uppercase;
+  --kol-md-td-font:var(--kol-font-family-sans);--kol-md-td-weight:400;--kol-md-td-size:var(--kol-ramp-t5);--kol-md-td-lh:var(--kol-ramp-t5-lh);--kol-md-td-ls:0;--kol-md-td-tt:none;
+  --kol-md-card-title-font:var(--kol-font-family-sans-compact);--kol-md-card-title-weight:500;--kol-md-card-title-size:var(--kol-ramp-t3);--kol-md-card-title-lh:var(--kol-ramp-t3-lh);--kol-md-card-title-ls:0;--kol-md-card-title-tt:none;
+  --kol-md-card-line-font:var(--kol-font-family-sans);--kol-md-card-line-weight:400;--kol-md-card-line-size:var(--kol-ramp-t5);--kol-md-card-line-lh:var(--kol-ramp-t5-lh);--kol-md-card-line-ls:0;--kol-md-card-line-tt:none;
+  --kol-md-li-font:var(--kol-md-body-font);--kol-md-li-weight:var(--kol-md-body-weight);--kol-md-li-size:var(--kol-md-body-size);--kol-md-li-lh:var(--kol-md-body-lh);--kol-md-li-ls:var(--kol-md-body-ls);--kol-md-li-tt:var(--kol-md-body-tt);
+  --kol-md-link-deco:underline;
+  --kol-md-link-ink:var(--kol-surface-on-primary);--kol-md-link-rule:var(--kol-accent-primary);--kol-md-marker:var(--kol-oq-64);--kol-md-quote-rule:var(--kol-ui-line);
 }
+
+/* workshop RETIRED 2026-12-09 (plan-2026-12-08-ds-owns-the-ui 4.4): nothing drew it; the showcase reads in docs. The
+   name is accepted one release by MarkdownPage and MarkdownBody and draws docs. */
 
 /* the steps: phone is the base above; 768 and 1280 take the next step (the ramp is the same in every font mode) */
 @media (min-width:768px){[data-markdown="article"],[data-markdown="site"]{--kol-md-display-size:var(--kol-ramp-d4);--kol-md-display-lh:var(--kol-ramp-d4-lh);--kol-md-display-md-size:var(--kol-ramp-d6);--kol-md-display-md-lh:var(--kol-ramp-d6-lh);--kol-md-title-size:var(--kol-ramp-h1);--kol-md-title-lh:var(--kol-ramp-h1-lh);--kol-md-h1-size:var(--kol-ramp-h1);--kol-md-h1-lh:var(--kol-ramp-h1-lh);--kol-md-display-upper-size:var(--kol-ramp-d4);--kol-md-display-upper-lh:var(--kol-ramp-d4-lh);}}
@@ -279,3 +239,41 @@
 :where([data-markdown]) :where(table){border-collapse:collapse;width:100%}
 :where([data-markdown]) :where(th,td){text-align:left;padding:.5em .75em;border-bottom:1px solid var(--kol-fg-12);vertical-align:top}
 :where([data-markdown]) :where(blockquote){padding-left:1.5em;border-left:2px solid var(--kol-fg-32)}
+
+/* docs: its rhythm and its ink (fxr's docs.css). Headings carry their own space above; text is the 80 ink, titles and
+   strong the full one, labels the 64. A link is the text's ink over an accent underline. */
+[data-markdown="docs"]{color:var(--kol-oq-80)}
+[data-markdown="docs"] :is(h1,h2,h3,h4,h5,h6){color:var(--kol-surface-on-primary);text-wrap:balance;scroll-margin-top:24px}
+[data-markdown="docs"] h1{margin:0}
+[data-markdown="docs"] h2{margin:40px 0 12px}
+[data-markdown="docs"] h3{margin:32px 0 8px}
+[data-markdown="docs"] :is(h4,h5,h6){margin:24px 0 6px}
+[data-markdown="docs"] :is(p,ul,ol){margin:0 0 16px}
+[data-markdown="docs"] :is(ul,ol){padding-left:20px}
+[data-markdown="docs"] li{margin:4px 0}
+[data-markdown="docs"] li::marker{color:var(--kol-oq-64)}
+[data-markdown="docs"] strong{font-weight:600;color:var(--kol-surface-on-primary)}
+[data-markdown="docs"] a{color:var(--kol-surface-on-primary);text-decoration-color:var(--kol-accent-primary);text-decoration-thickness:1px;text-underline-offset:3px}
+[data-markdown="docs"] a:hover{text-decoration-thickness:2px}
+[data-markdown="docs"] blockquote{margin:20px 0;padding-left:16px;border-left:2px solid var(--kol-ui-line)}
+[data-markdown="docs"] hr{margin:32px 0;border:0;border-top:1px solid var(--kol-ui-line)}
+[data-markdown="docs"] .kol-md-lede{margin:8px 0 0;color:var(--kol-oq-80)}
+[data-markdown="docs"] .kol-md-eyebrow{color:var(--kol-oq-64)}
+[data-markdown="docs"] .kol-md-card-title{font-family:var(--kol-md-card-title-font);font-weight:var(--kol-md-card-title-weight);font-size:var(--kol-md-card-title-size);line-height:var(--kol-md-card-title-lh);color:var(--kol-surface-on-primary)}
+[data-markdown="docs"] .kol-md-card-line{font-family:var(--kol-md-card-line-font);font-weight:var(--kol-md-card-line-weight);font-size:var(--kol-md-card-line-size);line-height:var(--kol-md-card-line-lh);color:var(--kol-oq-64)}
+[data-markdown="docs"] :is(.kol-codeblock-wrapper,[data-wide]){margin:20px 0}
+
+/* THE SHOWCASE'S ROLES IN A DOCS PAGE (plan-2026-12-08-ds-owns-the-ui 4.1): the `.kol-doc-*` classes (kol-type-roles.css,
+   the showcase's 70 files) read the docs set inside `[data-markdown="docs"]` or `[data-doc-roles="docs"]`. The second sets the docs values
+   and types ONLY these classes, never a bare tag, so it can sit on an app's root over component previews (the showcase's
+   `<html>`) with no file edited. Outside a docs page the classes keep their own values (kol-website, kol-branding and kol-atlas use them). */
+:is([data-markdown="docs"],[data-doc-roles="docs"]) .kol-doc-eyebrow{font-family:var(--kol-md-eyebrow-font);font-weight:var(--kol-md-eyebrow-weight);font-size:var(--kol-md-eyebrow-size);line-height:var(--kol-md-eyebrow-lh);letter-spacing:var(--kol-md-eyebrow-ls);text-transform:var(--kol-md-eyebrow-tt);color:var(--kol-oq-64);}
+:is([data-markdown="docs"],[data-doc-roles="docs"]) .kol-doc-heading{font-family:var(--kol-md-h1-font);font-weight:var(--kol-md-h1-weight);font-size:var(--kol-md-h1-size);line-height:var(--kol-md-h1-lh);letter-spacing:var(--kol-md-h1-ls);text-transform:var(--kol-md-h1-tt);color:var(--kol-surface-on-primary);}
+:is([data-markdown="docs"],[data-doc-roles="docs"]) .kol-doc-section-title{font-family:var(--kol-md-h2-font);font-weight:var(--kol-md-h2-weight);font-size:var(--kol-md-h2-size);line-height:var(--kol-md-h2-lh);letter-spacing:var(--kol-md-h2-ls);text-transform:var(--kol-md-h2-tt);color:var(--kol-surface-on-primary);}
+:is([data-markdown="docs"],[data-doc-roles="docs"]) .kol-doc-lede{font-family:var(--kol-md-lede-font);font-weight:var(--kol-md-lede-weight);font-size:var(--kol-md-lede-size);line-height:var(--kol-md-lede-lh);letter-spacing:var(--kol-md-lede-ls);text-transform:var(--kol-md-lede-tt);color:var(--kol-oq-80);}
+:is([data-markdown="docs"],[data-doc-roles="docs"]) .kol-doc-body{font-family:var(--kol-md-body-font);font-weight:var(--kol-md-body-weight);font-size:var(--kol-md-body-size);line-height:var(--kol-md-body-lh);letter-spacing:var(--kol-md-body-ls);text-transform:var(--kol-md-body-tt);color:var(--kol-oq-80);}
+:is([data-markdown="docs"],[data-doc-roles="docs"]) :is(.kol-doc-code-inline,.kol-doc-code,.kol-doc-code code){font-family:var(--kol-md-pre-font);font-weight:var(--kol-md-pre-weight);font-size:var(--kol-md-pre-size);line-height:var(--kol-md-pre-lh);letter-spacing:var(--kol-md-pre-ls);text-transform:var(--kol-md-pre-tt);}
+:is([data-markdown="docs"],[data-doc-roles="docs"]) :is(.kol-doc-table,.kol-doc-table td){font-family:var(--kol-md-td-font);font-weight:var(--kol-md-td-weight);font-size:var(--kol-md-td-size);line-height:var(--kol-md-td-lh);letter-spacing:var(--kol-md-td-ls);text-transform:var(--kol-md-td-tt);color:var(--kol-oq-80)}
+:is([data-markdown="docs"],[data-doc-roles="docs"]) .kol-doc-table th{font-family:var(--kol-md-th-font);font-weight:var(--kol-md-th-weight);font-size:var(--kol-md-th-size);line-height:var(--kol-md-th-lh);letter-spacing:var(--kol-md-th-ls);text-transform:var(--kol-md-th-tt);color:var(--kol-oq-64)}
+:is([data-markdown="docs"],[data-doc-roles="docs"]) .kol-doc-caption{font-family:var(--kol-md-caption-font);font-weight:var(--kol-md-caption-weight);font-size:var(--kol-md-caption-size);line-height:var(--kol-md-caption-lh);letter-spacing:var(--kol-md-caption-ls);text-transform:var(--kol-md-caption-tt);color:var(--kol-oq-64);}
+

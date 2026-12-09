@@ -105,7 +105,7 @@ function GroupedSearch({ size }) {
   return (
     <>
       <Button onClick={() => setOpen(true)}>{size ? 'Search md' : 'Search'}</Button>
-      <CommandOverlay size={size} open={open} onClose={() => setOpen(false)} query={query} onQueryChange={setQuery} groups={groups} active={active} onActive={setActive} onSelect={() => setOpen(false)}
+      <CommandOverlay size={size ?? 'lg'} open={open} onClose={() => setOpen(false)} query={query} onQueryChange={setQuery} groups={groups} active={active} onActive={setActive} onSelect={() => setOpen(false)}
         {...(size ? { tabs: [{ value: 'all', label: 'All' }, { value: 'tools', label: 'Tools' }], tab: 'all', onTab: () => {} } : {})} />
     </>
   )

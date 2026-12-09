@@ -2,12 +2,12 @@
  * (catalogue.js rules), what each book and chapter is called, which copies are the same text twice (duplicates.json,
  * from scripts/library-overlap.mjs) and his own edits (overrides.json, written by the Folio editor). One source for
  * /library and Folio (/demo-4); Folio adds only its looks (covers) on top. Nothing on disk moves or changes. */
-import { LIBRARY, CLASSES } from './library'
-import { bookOf, titleOf, chapterOf, fmtDate, subOf, SUBSHELVES } from './catalogue'
-import { client } from '../folio/client'
-import { glob } from './files'
-import { subjectsOf, tagSlug } from './subjects'
-import { TWINS } from './twins'
+import { LIBRARY, CLASSES } from './library.js'
+import { bookOf, titleOf, chapterOf, fmtDate, subOf, SUBSHELVES } from './catalogue.js'
+import { client } from './client.js'
+import { glob } from './files.js'
+import { subjectsOf, tagSlug } from './subjects.js'
+import { TWINS } from './twins.js'
 /* a twin hides under the version that opens, the way a duplicate hides under the copy that is kept */
 const TWIN_OF = Object.fromEntries(TWINS.map(([main, other]) => [other, main]))
 const DUPLICATES = client().read('duplicates')

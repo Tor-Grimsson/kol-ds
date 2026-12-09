@@ -1,13 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { PageShell } from '@kolkrabbi/kol-shell';
+import { HubSettingsRail, PageShell, useStyle } from '@kolkrabbi/kol-shell';
 import MediaLibrary from '@kolkrabbi/kol-component/organisms/MediaLibrary';
 import MediaPicker from '@kolkrabbi/kol-component/organisms/MediaPicker';
 import IconFrame from '@kolkrabbi/kol-component/atoms/IconFrame';
 import { Tooltip } from '@kolkrabbi/kol-component/utilities/Popover';
-import { useTheme } from '@kolkrabbi/kol-framework/src/theme.js';
 import { kindOf } from '@kolkrabbi/kol-component/utilities/mediaKinds';
 import { useModal } from '@kolkrabbi/kol-component/molecules/Modal';
-import { SettingsPanel, SettingsSections, SettingsFooter, TabsRow } from '@kolkrabbi/kol-component';
 import { mediaSettingsSections } from '@kolkrabbi/kol-component/organisms/MediaLibraryPages';
 import { isOptimisable, prepareUpload } from '@kolkrabbi/kol-media-client';
 import KindOverview from './KindOverview';
@@ -39,24 +37,6 @@ const formatDate = (iso) => {
   return Number.isNaN(+d) ? iso : `${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`;
 };
 
-/* THE THEME TOGGLE — in the settings drawer's footer, beside the reset icon, in the SAME chip
- * (user 2026-08-28), through the `settingsFooter` seam. Same `IconFrame variant="nav" size="sm"`
- * as reset, driven by the framework's own `useTheme`. */
-function ThemeChip() {
-  const { theme, cycle } = useTheme();
-  const dark = theme === 'dark';
-  return (
-    <IconFrame
-      name="mode-toggle-01"
-      variant="nav"
-      size="sm"
-      onClick={cycle}
-      title={dark ? 'Switch to light' : 'Switch to dark'}
-      aria-label={dark ? 'Switch to light' : 'Switch to dark'}
-    />
-  );
-}
-
 /* The Shortcuts tab of the settings rail — the explorer's keys. N is left out: this API has
  * no create-folder endpoint, so the explorer never binds it. */
 const SHORTCUTS = [
@@ -70,37 +50,15 @@ const SHORTCUTS = [
   { section: 'Tool', items: [
     { id: 'info', label: 'Get info', combo: '⌘I' },
     { id: 'k', label: 'What is in this bucket', combo: 'K' },
-    { id: 'comma', label: 'Settings', combo: ',' },
+    { id: 'comma', label: 'Settings', combo: '⌘,' },
     { id: 's', label: 'Shortcuts', combo: 'S' },
     { id: 'esc', label: 'Close', combo: 'Esc' },
   ] },
 ];
 
-/* THE SETTINGS RAIL — Settings · Shortcuts tabs, the hub rail's anatomy (kol-shell HubSettingsRail) from the same
- * kol-component parts. Not HubSettingsRail itself: its footer is theme + reset only, and media's footer carries the
- * sign-in, store and kinds icons. MediaLibrary hands its gear over through `onOpenSettings`. */
-const RAIL_TABS = [{ id: 'settings', label: 'Settings' }, { id: 'shortcuts', label: 'Shortcuts' }];
-
-function MediaSettingsRail({ open, onClose, tab, onTab, settings, onChange, onReset, footer }) {
-  if (!open) return null;
-  return (
-    <SettingsPanel variant="rail" title="Settings" onClose={onClose} footer={<SettingsFooter onReset={onReset} resetLabel="Reset preferences">{footer}</SettingsFooter>}>
-      <TabsRow look="text" size={12} tracked overflow="wrap" className="gap-x-6" tabs={RAIL_TABS} value={tab} onChange={onTab} ariaLabel="Settings tabs" />
-      {tab === 'settings'
-        ? <SettingsSections sections={[...mediaSettingsSections({ settings, onChange }), skinSection({ settings, onChange })]} divided />
-        : <SettingsSections divided sections={SHORTCUTS.map((s) => ({ label: s.section, rows: s.items.map((k) => ({ id: k.id, label: k.label, type: 'key', value: k.combo })) }))} />}
-    </SettingsPanel>
-  );
-}
-
-/* THE SKIN (plan-2026-12-06-folio-in-kolbox W6.0): a second look for the whole app, never a replacement. Kolbox stamps
- * `data-theme-variant="kolbox"` on <html> and the theme's variables do the rest; Default removes it. Light and dark stay
- * the footer's toggle. */
-const SKINS = [{ value: 'default', label: 'Default' }, { value: 'kolbox', label: 'Kolbox' }];
-const skinSection = ({ settings, onChange }) => ({ rows: [
-  { label: 'Skin', align: 'fill',
-    render: () => <TabsRow variant="track" choice tabs={SKINS} value={settings.skin} onChange={(v) => onChange({ ...settings, skin: v })} ariaLabel="Skin" /> },
-] });
+/* THE SETTINGS WINDOW (plan-2026-12-08-ds-owns-the-ui 2.3): kol-shell's, `HubSettingsRail frame="window"`, with the
+ * Settings and Shortcuts tabs and its Display section (Mode, and Style: Default or Kolbox). Media's own rail and Skin row
+ * went to `_local/retired/177-media-settings-rail/`. */
 
 // The last-used bucket survives a reload (localStorage; falls back to r2).
 const BUCKET_KEY = 'kol-r2b2:bucket';
@@ -160,21 +118,20 @@ export default function App() {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [railTab, setRailTab] = useState(null); // null = the rail is closed
   const bucket = BUCKETS[bucketId];
-  useEffect(() => {
-    if (settings.skin === 'kolbox') document.documentElement.setAttribute('data-theme-variant', 'kolbox');
-    else document.documentElement.removeAttribute('data-theme-variant');
-  }, [settings.skin]);
+  /* the skin the window's Style row sets; a Skin saved before it moved keeps its word */
+  useStyle(settings.skin === 'kolbox' ? 'kolbox' : 'default');
   useEffect(() => {
     if (visible.length && !visible.some((b) => b.id === bucketId)) switchBucket(visible[0].id);
   }, [visible]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  /* , — the settings rail; S — the same rail on its Shortcuts tab. Ignored while typing or with a modifier. */
+  /* S — the settings window on its Shortcuts tab. Ignored while typing or with a modifier. Settings itself is ⌘,, the
+     window's own key (`onOpen`) */
   useEffect(() => {
     const onKey = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
       const el = e.target;
       if (el?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el?.tagName ?? '')) return;
-      const want = e.key === ',' ? 'settings' : e.key === 's' ? 'shortcuts' : null;
+      const want = e.key === 's' ? 'shortcuts' : null;
       if (!want) return;
       e.preventDefault();
       setRailTab((cur) => (cur === want ? null : want));
@@ -306,7 +263,6 @@ export default function App() {
 
   const settingsFooter = (
     <>
-      <ThemeChip />
       <Tooltip label={signed ? 'Sign out' : 'Sign in'}>
         <IconFrame name={signed ? 'user' : 'lock'} variant="nav" size="sm" onClick={onLock} aria-label={signed ? 'Sign out' : 'Sign in'} />
       </Tooltip>
@@ -369,15 +325,17 @@ export default function App() {
         buckets={visible}
       />
 
-      <MediaSettingsRail
+      <HubSettingsRail
+        frame="window"
         open={railTab != null}
+        onOpen={() => setRailTab('settings')}
         onClose={() => setRailTab(null)}
         tab={railTab ?? 'settings'}
-        onTab={setRailTab}
-        settings={settings}
-        onChange={applySettings}
+        onTabChange={setRailTab}
+        sections={mediaSettingsSections({ settings, onChange: applySettings })}
+        shortcuts={SHORTCUTS}
         onReset={() => applySettings(null)}
-        footer={settingsFooter}
+        foot={settingsFooter}
       />
     </PageShell>
   );

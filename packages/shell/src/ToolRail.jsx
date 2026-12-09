@@ -109,7 +109,7 @@ function ToolMore({ items, surface, chevron = false, label = 'More tools', onPic
  * icon-only form (`iconOnly` and `onMenu`): the tool a tile, its chevron a separate 16 by 32 button 1 beside it,
  * `onVariants(tool, element)` its press (the host opens its own menu), `variantsOpen` the id of the tool whose menu is open
  * (its chevron keeps the quiet fill). `children` replace the tools (the transport's own cells).
- * Under 768 the dock and its end wrap onto a second row. Sizes are Figma's dock as measured 2026-11-20 (W16.3): 48 high,
+ * Under 768 the dock, its tools and its end wrap, centred. Sizes are Figma's dock as measured 2026-11-20 (W16.3): 48 high,
  * padding 8, a slot 32 square, 8 between a tool's chevron and the next tool. Glyphs are your icons by the set's names at
  * 22 in the full ink (his "bigger icons", R3.4): drawn 14 to 15, Figma's 16 to 17 inside its 24 box.
  * ToolRailSlot is the dock's slot (in kol-component since 2026-12-03, imported here). */
@@ -117,7 +117,7 @@ function ToolRailDock({ tools = [], value, onChange, onVariants, variantsOpen, e
   const rule = (key) => <span key={key} className="kol-tool-rail-rule h-6 w-px shrink-0" />
   return (
     <div data-kol-dock className={`kol-tool-rail--dock kol-overlay-surface inline-flex items-center gap-2 p-2 max-md:max-w-full max-md:flex-wrap max-md:justify-center ${className}`.trim()}>
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 max-md:flex-wrap max-md:justify-center">
         {children ??
           tools.map((t, i) => {
             if (t.divider) return rule(`d${i}`)

@@ -65,6 +65,11 @@ export const CANVAS_GRID_IMAGE = 'radial-gradient(var(--kol-fg-12) 1px, transpar
  * useless */
 const WHEEL_RATE = 0.0015
 const PINCH_RATE = 0.01
+/* the editor's wheel (kol-fxr's canvas, CanvasEditorFxrViewport 2026-12-09): one event may zoom by at most 25 px of
+ * deltaY, so a mouse notch (~100) zooms about 1.28x and a pinch event (1 to 10) is never cut */
+const WHEEL_ZOOM_STEP = 25
+/* wheel deltas in px whatever the deltaMode (Firefox gives a mouse wheel in lines once deltaMode is read) */
+const wheelPx = (e, d, page) => (e.deltaMode === 1 ? d * 16 : e.deltaMode === 2 ? d * page : d)
 const STEP = 1.2
 const TAP_MS = 350
 const TAP_PX = 12
@@ -138,6 +143,11 @@ const REST = { zoom: 1, x: 0, y: 0 }
  *   snapKeys       whether `1–9` snap the view to the nine positions (the studio does, the editor does not)
  *   content        () => DOMRect | null — the content box the snap positions place, in screen space
  *   snapPadding    the inset a snapped edge keeps from the surface's edge (default 48, monitor's)
+ *   fpsKey         the key that toggles the fps chip (default 'F'; 'Shift+F' asks for Shift); null binds none
+ *   cmdDragPan     whether ⌘-drag pans (default true; off where ⌘ held belongs to a tool)
+ *   wheel          'studio' (the rates above, an event at a time) or 'editor' (kol-fxr's: deltas in px, the ±25 step,
+ *                  ⌘-wheel and pinch on one rate, Safari's gesture events, one view update per animation frame)
+ *   pinchStrength  multiplies the editor wheel's pinch and ⌘-wheel rate (default 1)
  * Returns { view, setView, reset, zoomTo, spaceHeld, dragging, pinching, deaf, cursor, locked,
  * setLocked, grid, setGrid, showFps, fps, transform }. */
 export function useCanvasViewport({
@@ -162,6 +172,10 @@ export function useCanvasViewport({
   snapKeys = false,
   content,
   snapPadding = SNAP_PADDING,
+  fpsKey = 'F',
+  cmdDragPan = true,
+  wheel = 'studio',
+  pinchStrength = 1,
 }) {
   const [inner, setInner] = useState(defaultView ?? REST)
   const controlled = viewProp !== undefined
@@ -217,8 +231,9 @@ export function useCanvasViewport({
   const spaceRef = useRef(false)
   const overRef = useRef(!spaceWhenOver)
   const dragStart = useRef(null)
-  const optsRef = useRef({ gridKey, lockKey, spaceWhenOver, touch, ignore, snapKeys, snapPadding })
-  optsRef.current = { gridKey, lockKey, spaceWhenOver, touch, ignore, snapKeys, snapPadding }
+  const opts = { gridKey, lockKey, spaceWhenOver, touch, ignore, snapKeys, snapPadding, fpsKey, cmdDragPan, wheel, pinchStrength }
+  const optsRef = useRef(opts)
+  optsRef.current = opts
   const contentRef = useRef(content)
   contentRef.current = content
 
@@ -247,7 +262,10 @@ export function useCanvasViewport({
         return
       }
       if (e.altKey) return
-      if (e.key === 'f' || e.key === 'F') { setShowFps((v) => !v); return }
+      if (o.fpsKey) {
+        const shift = /^shift\+/i.test(o.fpsKey)
+        if (e.key.toLowerCase() === o.fpsKey.replace(/^shift\+/i, '').toLowerCase() && (!shift || e.shiftKey)) { setShowFps((v) => !v); return }
+      }
       if (o.gridKey && (e.key === 'g' || e.key === 'G')) { e.preventDefault(); setGridRef.current((v) => !v); return }
       if (o.lockKey && (e.key === 'l' || e.key === 'L')) { e.preventDefault(); setLockedRef.current((v) => !v); return }
       if (o.snapKeys && e.key.length === 1 && '123456789'.includes(e.key)) {
@@ -289,7 +307,7 @@ export function useCanvasViewport({
     const onDown = (e) => {
       if (e.pointerType === 'touch') return
       if (lockedRef.current) return
-      const wants = spaceRef.current || e.button === 1 || (e.metaKey && e.button === 0)
+      const wants = spaceRef.current || e.button === 1 || (optsRef.current.cmdDragPan && e.metaKey && e.button === 0)
       if (!wants) return
       e.preventDefault()
       if (spaceRef.current) spacePannedRef.current = true
@@ -328,19 +346,68 @@ export function useCanvasViewport({
   useEffect(() => {
     const el = ref.current
     if (!el) return undefined
+    /* the editor's: the steps of a frame queue here and fold into one setView on the next animation frame, in order,
+     * so the anchor maths is the same as applying them one by one (a pinch sends a wheel event or more per frame) */
+    const q = { fns: [], raf: 0 }
+    const queue = (fn) => {
+      q.fns.push(fn)
+      if (q.raf) return
+      q.raf = requestAnimationFrame(() => {
+        const fns = q.fns
+        q.fns = []
+        q.raf = 0
+        setViewRef.current((v) => fns.reduce((acc, f) => f(acc), v))
+      })
+    }
+    let gestureScale = 0 /* Safari: the last gesturechange scale while a pinch is on, 0 when none */
     const onWheel = (e) => {
-      const ig = optsRef.current.ignore
+      const o = optsRef.current
+      const ig = o.ignore
       if (ig && e.target.closest?.(ig)) return
       e.preventDefault()
       if (lockedRef.current) return
       const r = el.getBoundingClientRect()
       const sx = e.clientX - r.left, sy = e.clientY - r.top
+      if (o.wheel === 'editor') {
+        const dx = wheelPx(e, e.deltaX, r.width), dy = wheelPx(e, e.deltaY, r.height)
+        if (e.ctrlKey || e.metaKey) {
+          if (gestureScale) return
+          const d = Math.max(-WHEEL_ZOOM_STEP, Math.min(WHEEL_ZOOM_STEP, dy))
+          const factor = Math.exp(-d * PINCH_RATE * o.pinchStrength)
+          queue((v) => zoomAt(v, factor, sx, sy, clampRef.current))
+        } else {
+          queue((v) => ({ ...v, x: v.x - dx, y: v.y - dy }))
+        }
+        return
+      }
       if (e.ctrlKey) setViewRef.current((v) => zoomAt(v, Math.exp(-e.deltaY * PINCH_RATE), sx, sy, clampRef.current))
       else if (e.metaKey) setViewRef.current((v) => zoomAt(v, Math.exp(-e.deltaY * WHEEL_RATE), sx, sy, clampRef.current))
       else setViewRef.current((v) => ({ ...v, x: v.x - (e.shiftKey ? e.deltaY : e.deltaX), y: v.y - (e.shiftKey ? 0 : e.deltaY) }))
     }
+    /* Safari sends a pinch as gesture events with the pinch's own scale; the editor follows it at the same rate */
+    const editor = () => optsRef.current.wheel === 'editor'
+    const onGestureStart = (e) => { if (!editor()) return; e.preventDefault(); gestureScale = 1 }
+    const onGestureChange = (e) => {
+      if (!editor()) return
+      e.preventDefault()
+      if (!gestureScale || !e.scale || lockedRef.current) return
+      const r = el.getBoundingClientRect()
+      const factor = Math.pow(e.scale / gestureScale, PINCH_RATE * 100 * optsRef.current.pinchStrength)
+      gestureScale = e.scale
+      queue((v) => zoomAt(v, factor, e.clientX - r.left, e.clientY - r.top, clampRef.current))
+    }
+    const onGestureEnd = (e) => { if (!editor()) return; e.preventDefault(); gestureScale = 0 }
     el.addEventListener('wheel', onWheel, { passive: false })
-    return () => el.removeEventListener('wheel', onWheel)
+    el.addEventListener('gesturestart', onGestureStart)
+    el.addEventListener('gesturechange', onGestureChange)
+    el.addEventListener('gestureend', onGestureEnd)
+    return () => {
+      cancelAnimationFrame(q.raf)
+      el.removeEventListener('wheel', onWheel)
+      el.removeEventListener('gesturestart', onGestureStart)
+      el.removeEventListener('gesturechange', onGestureChange)
+      el.removeEventListener('gestureend', onGestureEnd)
+    }
   }, [ref])
 
   /* touch — two fingers pan at their midpoint and pinch-zoom anchored there, on both surfaces.

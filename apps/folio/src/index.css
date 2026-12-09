@@ -4,6 +4,7 @@
 @source "../node_modules/@kolkrabbi/kol-component/src";
 @source "../node_modules/@kolkrabbi/kol-framework/src";
 @source "../node_modules/@kolkrabbi/kol-icons/src";
+@source "../node_modules/@kolkrabbi/kol-folio/src";
 @source "../node_modules/@kolkrabbi/kol-shell/src/ToolRail.jsx";
 @source "../node_modules/@kolkrabbi/kol-shell/src/MenuBar.jsx";
 /* the home's grid of books (folio-all-kolbox) */
@@ -16,8 +17,10 @@
 /* Every route but /mockups wears kolbox (folio-all-kolbox): Chrome.jsx's Frame stamps data-theme-variant="kolbox" on
    <html> while it is up. kol-brand-color.css above is unlayered and rebinds the accent and palette on :root, out-ranking
    the layered variant; `revert-layer` hands each back to it, as kolbox's own sheet does (design-editor kolbox.css). The
-   /mockups copies never stamp a variant, so they keep the brand's. */
-:root[data-theme-variant] {
+   /mockups copies never stamp a variant, so they keep the brand's. Default stamps none either, so the frame's own routes
+   are named too: Default's accent is KOL's blue, not the brand's yellow (his ruling 2026-12-09, "blue everywhere"). */
+:root[data-theme-variant],
+:root:has([data-folio-browser], [data-folio-write]) {
   --kol-accent-primary: revert-layer;
   --kol-accent-on-primary: revert-layer;
   --kol-accent-primary-strong: revert-layer;
@@ -30,173 +33,9 @@
   --kol-palette-purple: revert-layer;
 }
 
-/* Folio's layout in kolbox's colors (plan-2026-11-23 W8.2): under the kolbox scope Folio's inks read kolbox's, on every
-   element that sets a Folio theme (the frame, and the editor's canvas that can flip it), so the page, its rules and its
-   accents match the kolbox parts on it; on the root too, for the windows and menus that portal to <body>. The rich
-   text's white sheet (--kol-reader-page) is content and stays. */
-:root[data-theme-variant="kolbox"],
-:root[data-theme-variant="kolbox"] [data-reader-theme] {
-  --kol-reader-paper: var(--kol-surface-secondary);
-  --kol-reader-surface: var(--kol-ui-field);
-  --kol-reader-ink: var(--kol-surface-on-primary);
-  --kol-reader-muted: var(--kol-oq-64);
-  --kol-reader-rule: var(--kol-ui-line);
-  --kol-reader-green: var(--kol-accent-primary);
-  --kol-reader-mint: var(--kol-accent-tint);
-}
+/* Folio is an app in a fixed frame: the page itself never bounces past its edges on a trackpad or a touch scroll (his
+   2026-12-09, "I dont like that you can scroll up and down past the 100vh"); the lists inside still scroll */
+html, body { overscroll-behavior: none; }
 
-/* THE WRITER'S SHEET (plan-2026-12-06-folio-home 4.2; fxr source: kol-fxr src/editor/kolbox.css, the names fxr's writer
-   draws with): the roles and type steps fxr's writer files are written in, each on the KOL token kolbox.css maps it to,
-   so the writer's files carry over class for class. Not `--text-meta` (kol-theme's `.text-meta` is a colour, read by
-   KOL's parts). Re-declared on every element that names a theme variant (the page's own ground names one), as
-   kolbox.css does, so a ground that flips its theme flips them. */
-@theme {
-  --color-ground: var(--kol-surface-primary);
-  --color-panel: var(--kol-surface-secondary);
-  --color-canvas: var(--kol-kolbox-canvas);
-  --color-field: var(--kol-kolbox-field);
-  --color-border: var(--kol-kolbox-line);
-  --color-text: var(--kol-surface-on-primary);
-  --color-muted: var(--kol-oq-64);
-  --color-accent: var(--kol-accent-primary);
-  --color-on-accent: var(--kol-accent-on-primary);
-  --color-error: var(--ui-error);
-  --color-accent-tint: var(--kol-accent-tint);
-  --color-hover: var(--kol-fg-04);
-  --text-title: 16px;
-  --text-title--line-height: 22px;
-  --text-title--font-weight: var(--kol-kolbox-title-weight, 500);
-  --text-section: var(--kol-kolbox-text);
-  --text-section--line-height: var(--kol-kolbox-text-lh);
-  --text-section--letter-spacing: var(--kol-kolbox-text-ls);
-  --text-section--font-weight: var(--kol-kolbox-title-weight, 500);
-  --text-label: var(--kol-kolbox-text);
-  --text-label--line-height: var(--kol-kolbox-text-lh);
-  --text-label--letter-spacing: var(--kol-kolbox-text-ls);
-  --text-label--font-weight: var(--kol-kolbox-label-weight, 500);
-  --text-help: 11px;
-  --text-help--line-height: 15px;
-  --text-value: 12px;
-  --text-value--line-height: 16px;
-  --text-document: 13px;
-  --text-document--line-height: 22px;
-  --text-document--font-weight: var(--kol-kolbox-title-weight, 500);
-}
-[data-theme-variant] {
-  --color-ground: var(--kol-surface-primary);
-  --color-panel: var(--kol-surface-secondary);
-  --color-canvas: var(--kol-kolbox-canvas);
-  --color-field: var(--kol-kolbox-field);
-  --color-border: var(--kol-kolbox-line);
-  --color-text: var(--kol-surface-on-primary);
-  --color-muted: var(--kol-oq-64);
-  --color-accent: var(--kol-accent-primary);
-  --color-on-accent: var(--kol-accent-on-primary);
-  --color-error: var(--ui-error);
-  --color-accent-tint: var(--kol-accent-tint);
-  --color-hover: var(--kol-fg-04);
-}
-/* fxr's values over KOL's kolbox while the writer is up (kolbox.css: "local stand-ins until KOL ships them"): the
-   control's corner Figma's 5, the accent Figma's blue (#0c8ce9 dark, #0d99ff light) and its selected tile and the glyph
-   on it. `:has` so the menus and windows portalled to <body> take them too */
-:root[data-theme-variant="kolbox"]:has([data-folio-write]) {
-  --kol-btn-r: var(--kol-radius-5);
-  --kol-input-r: var(--kol-radius-5);
-  --kol-accent-primary: #0c8ce9;
-  --kol-accent-on-primary: #ffffff;
-  --kol-folio-selected: #394360;
-  --kol-folio-on-selected: #7cc4f8;
-}
-:root[data-theme-variant="kolbox"][data-theme="light"]:has([data-folio-write]) {
-  --kol-accent-primary: #0d99ff;
-  --kol-folio-selected: #e5f4ff;
-  --kol-folio-on-selected: #007be5;
-}
-/* the rails' sizes a drag sets (FolioWrite's RailSize on KOL's useDragResize): each rail's width, its floor and its step */
-:root {
-  --kol-folio-rail-left-w: var(--kol-rail-docked-w);
-  --kol-folio-rail-left-snap: var(--kol-rail-docked-w);
-  --kol-folio-rail-left-step: var(--kol-spacing-4);
-  --kol-folio-rail-right-w: var(--kol-rail-docked-w);
-  --kol-folio-rail-right-snap: var(--kol-rail-docked-w);
-  --kol-folio-rail-right-step: var(--kol-spacing-4);
-}
-
-/* Folio's type roles again, UNLAYERED (Folio migration batch 0): kol-theme carries them in the components layer, but the
-   app's own copy (reader.css, now in _tmp) was unlayered, so a role outranked any font or leading utility on the same
-   element. Until the part batches drop those dead utilities, this keeps them dead and the look unmoved. */
-@import "@kolkrabbi/kol-theme/kol-type-reader-classes.css";
-
-/* Folio's colors are kol-theme's `--kol-reader-*` (kol-color.css: the day set at :root, and the data-reader-theme, -palette
-   and -accent switches). `inline`, so each utility reads the KOL variable at its own element and every switch reaches it.
-   The face is the DS's Inter (--kol-font-family-sans, Inter since 2026-11-14). */
-@theme inline {
-  --color-folio-paper: var(--kol-reader-paper);
-  --color-folio-ink: var(--kol-reader-ink);
-  --color-folio-muted: var(--kol-reader-muted);
-  --color-folio-rule: var(--kol-reader-rule);
-  --color-folio-surface: var(--kol-reader-surface);
-  --color-folio-mint: var(--kol-reader-mint);
-  --color-folio-green: var(--kol-reader-green);
-  --font-folio: var(--kol-font-family-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
-}
-/* the front page's Featured stories bottom Rail (folio/LibraryFront.jsx, carried from record's index.css) — the tokens KOL's useDragResize reads for token
-   'kol-library-featured', side 'bottom'. The open height (--kol-library-featured-h) is written by the page from the
-   jacket size; folded it is the bar alone. Height eases except while the grab drags. */
-:root {
-  /* the hook drags --…-h inline and clears it on release near the default — the default itself is the page's --…-open */
-  --kol-library-featured-h: var(--kol-library-featured-open, 260px);
-  --kol-library-featured-h-collapsed: calc(119px + 3vh);
-  --kol-library-featured-snap: 96px;
-  --kol-library-featured-step: 24px;
-  --kol-library-featured-snap-default: 16px;
-}
-.kol-library-featured { height: var(--kol-library-featured-h, 44px); transition: height 300ms ease; }
-:root[data-library-featured="collapsed"] .kol-library-featured { height: var(--kol-library-featured-h-collapsed); }
-:root[data-library-featured-dragging] .kol-library-featured { transition: none; }
-
-/* The library tree's rows (EditorChrome's LibraryTree, the reader's left rail and the editor's), drawn here since kol-theme
-   0.239.0 (plan-2026-11-29-one-set-fold W5). The table of books, the cover card and the section heads went to KOL in
-   plan-2026-12-06-folio-home W1.1 (Table catalog, ContentCard book, SectionText). */
-@layer components {
-  /* the type 11 / 400. A shelf takes the ink it sits in and the surface on hover, its count muted; a document the muted
-     ink, on hover the surface and the ink. `is-active` is the KOL list look, as the contents row beside it (TocRow
-     current): fg-12, no stroke, the ink (plan-2026-12-06-folio-home W1.2, one lit row in every rail) */
-  .kol-tree-row--folio { font-family: var(--kol-font-family-sans); font-size: 11px; font-weight: 400; line-height: 1.21; }
-  .kol-tree-row--folio .kol-tree-row-count,
-  .kol-tree-row--folio:not(.kol-tree-row--folio-shelf) { color: var(--kol-reader-muted); }
-  @media (hover: hover) {
-    .kol-tree-row--folio:not(.is-active):hover { background-color: var(--kol-reader-surface); }
-    .kol-tree-row--folio:not(.kol-tree-row--folio-shelf):not(.is-active):hover { color: var(--kol-reader-ink); }
-  }
-  .kol-tree-row--folio.is-active { background-color: var(--kol-fg-12); color: var(--kol-surface-on-primary); }
-}
-
-/* UNLAYERED, until W4 carries the editor (EditorChrome is W4's): the tree's rows set `rounded-[3px]` on the element, a
-   utility a layered rule cannot beat; every row in the rail takes the list radius (TocRow's, `--kol-app-list-r`). In the
-   reader's rail the filter field is drawn the same, fg-12 on the list radius, and draws its edge on Tab only. */
-.kol-tree-row--folio { border-radius: var(--kol-app-list-r); }
-[data-folio-rail] .kol-input { --kol-input-bg: var(--kol-fg-12); --kol-input-r: var(--kol-app-list-r); }
-[data-pointer-focus] [data-folio-rail] .kol-input.kol-control-md { --kol-input-focus-w: 0px; }
-
-/* THE WRITER'S PAGE (plan-2026-12-06-folio-home W4; fxr source: kol-fxr src/writer/writer.css `.write-type`, carried
-   verbatim). Text's page and the Markdown preview share one set (`.kol-folio-write`): its type matches the Rich style
-   menu's own sizes (Body 16, Heading 4 to 1 at 18, 21, 26, 34), the room above each block and the list marks by level.
-   Descendants a call site cannot class (the page is contentEditable, the preview react-markdown's). */
-.kol-folio-write { font-size: 16px; line-height: 1.5; }
-.kol-folio-write p { margin: 0 0 8px; font-size: 16px; font-weight: 400; line-height: 1.5; }
-.kol-folio-write li { font-size: 16px; font-weight: 400; line-height: 1.5; }
-.kol-folio-write h4 { margin: 16px 0 6px; font-size: 18px; font-weight: 500; line-height: 1.4; }
-.kol-folio-write h3 { margin: 24px 0 8px; font-size: 21px; font-weight: 600; line-height: 1.35; }
-.kol-folio-write h2 { margin: 32px 0 10px; font-size: 26px; font-weight: 700; line-height: 1.3; }
-.kol-folio-write h1 { margin: 40px 0 12px; font-size: 34px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
-.kol-folio-write > :first-child { margin-top: 0; }
-.kol-folio-write ul { list-style-type: disc; }
-.kol-folio-write ol { list-style-type: decimal; }
-.kol-folio-write :is(ul, ol) ul { list-style-type: circle; }
-.kol-folio-write :is(ul, ol) ol { list-style-type: lower-alpha; }
-.kol-folio-write :is(ul, ol) :is(ul, ol) ul { list-style-type: square; }
-.kol-folio-write :is(ul, ol) :is(ul, ol) ol { list-style-type: lower-roman; }
-/* THE TEXT COLOUR BUTTON (fxr plan 66 11.1): kol-icons' `text-color` glyph, its bar (the last line it draws) in the picked
-   colour. An SVG's own path cannot take a utility, so this one rule */
-[data-write-ink] svg path:last-child { stroke: var(--kol-folio-write-ink); }
+/* Folio's own rules: the package's sheet */
+@import "@kolkrabbi/kol-folio/kol-folio.css";

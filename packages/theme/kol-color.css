@@ -30,8 +30,10 @@
    * --brand-primary / --brand-on-primary / a brand-strong stop.
    * --------------------------------------------------------------------------- */
 
-  --kol-accent-primary:        var(--kol-surface-on-primary);
-  --kol-accent-on-primary:     var(--kol-surface-primary);
+  /* BLUE ON DEFAULT (his ruling 2026-12-09, "blue everywhere"): Default's accent is Kolbox's, Figma's brand blue, where it
+   * was the surface ink. Light here; dark below, on the root only, so a branded app's nested pane keeps its brand */
+  --kol-accent-primary:        #0d99ff;
+  --kol-accent-on-primary:     #ffffff;
   --kol-accent-primary-strong: color-mix(in srgb, var(--kol-accent-primary) 80%, var(--kol-surface-primary));
   --kol-accent-tint:           color-mix(in srgb, var(--kol-accent-primary) 25%, transparent);
   --kol-accent-tint-soft:      color-mix(in srgb, var(--kol-accent-primary) 15%, transparent);
@@ -180,6 +182,11 @@
   :root:not([data-theme]) { --kol-ui-selected: #394360; --kol-ui-selected-ink: #7cc4f8; }
 }
 
+:root[data-theme="dark"] { --kol-accent-primary: #0c8ce9; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { --kol-accent-primary: #0c8ce9; }
+}
+
 :root[data-theme="light"] {
   --ui-error:    #DC2626;
   --ui-warning:  #CA8A04;
@@ -265,6 +272,8 @@
   /* the rulers' numbers, the text ink at this share over the rail ground (W15.1): 54 reads 2.94 on the light ground, the
      32 dark keeps read 1.81 here */
   --kol-ui-ruler-ink:    54%;
+  /* the rulers' ground: the rail ground, captured here so a scope that repaints --kol-surface-secondary (an editor's canvas) does not repaint the rulers (SurfaceNamesFromKol, kol-fxr 2026-12-09) */
+  --kol-ui-ruler-ground: #f6f4ea; /* this block's --kol-surface-secondary as a value, not a var: the block also matches a nested themed element (an editor's canvas div), where a var would re-resolve to that scope's repainted panel (0.267.0) */
   /* the tooltip's ground, Figma's, the same in dark and light (KolboxTooltipDelayAndSize 2026-11-28; this block also
      holds on :root in dark) */
   --kol-ui-tooltip:      #1e1e1e;
@@ -353,6 +362,7 @@
   --kol-ui-canvas: #393939;
   --kol-ui-line: #444444; /* THE ONE EDGE, Figma's measured edge (W4b, 2026-11-23); was fg-12 */
   --kol-ui-ruler-ink: 32%;
+  --kol-ui-ruler-ground: #282828; /* this block's --kol-surface-secondary as a value, not a var: the block also matches a nested themed element (an editor's canvas div), where a var would re-resolve to that scope's repainted panel (0.267.0) */
   --kol-accent-tint: color-mix(in srgb, var(--kol-accent-primary) 16%, transparent);
   --kol-oq-24: #5c5c5c;
   --kol-oq-32: #6d6d6d;
@@ -418,6 +428,7 @@
     --kol-ui-canvas: #393939;
     --kol-ui-line: #444444; /* THE ONE EDGE, Figma's measured edge (W4b, 2026-11-23); was fg-12 */
     --kol-ui-ruler-ink: 32%;
+    --kol-ui-ruler-ground: #282828; /* this block's --kol-surface-secondary as a value, not a var: the block also matches a nested themed element (an editor's canvas div), where a var would re-resolve to that scope's repainted panel (0.267.0) */
     --kol-accent-tint: color-mix(in srgb, var(--kol-accent-primary) 16%, transparent);
     --kol-oq-24: #5c5c5c;
     --kol-oq-32: #6d6d6d;
@@ -937,4 +948,20 @@
   --color-ui-warning:           var(--ui-warning);
   --color-ui-info:              var(--ui-info);
   --color-ui-success:           var(--ui-success);
+}
+
+/* KOL'S TOKENS AS TAILWIND COLOURS (plan-2026-12-09-folio-review-2 8.1; from folio's sheet, 7.7): the surfaces, the ink,
+   the field, the line, the muted ink, the accent and its tint, by their own token names. KOL's hand-written classes of
+   these names (`.bg-ui-field`, `.text-oq-64`, `.bg-surface-primary`) take no variant; registered, `hover:bg-ui-field`,
+   `before:bg-ui-line` and `[&_a]:text-accent-primary` exist in every app. `inline`, so each reads the KOL variable at
+   its own element and a ground that flips its theme flips them. */
+@theme inline {
+  --color-surface-primary: var(--kol-surface-primary);
+  --color-surface-secondary: var(--kol-surface-secondary);
+  --color-surface-on-primary: var(--kol-surface-on-primary);
+  --color-ui-field: var(--kol-ui-field);
+  --color-ui-line: var(--kol-ui-line);
+  --color-oq-64: var(--kol-oq-64);
+  --color-accent-primary: var(--kol-accent-primary);
+  --color-accent-tint: var(--kol-accent-tint);
 }

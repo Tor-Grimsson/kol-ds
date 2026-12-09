@@ -70,9 +70,11 @@ Every page that fits SiteLayout, from `showcase/src/nav/placements.js` (the list
 | `PageSection` | runs here today |
 | `CategoryPage` | runs here today |
 | `MarkdownPage` | fits, placed for review |
+| `ReaderPage` | fits, placed for review |
 | `DocumentIndex` | runs here today |
 | `Notes` | runs here today |
 | `MediaLibrary` | runs here today |
+| `Folio` | fits, placed for review |
 | `TimeSet` | fits, placed for review |
 <!-- /placements: site -->
 

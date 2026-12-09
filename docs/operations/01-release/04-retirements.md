@@ -234,6 +234,10 @@ Type and chrome classes retire the same way — the marker line above the rule i
 | `kol-card-kicker` | theme | `kol-eyebrow` — the eyebrow has one name; the props `kicker` (ContentText) and `label` (SectionText + the sections) are aliases too, documented on the components (the gate cannot see props) | 2026-08-27 |
 | `kol-content-card--kolbox` | theme | `kol-content-card--record` — the same record card, every rule; restored as an alias 2026-12-04 because the W5 rename (2026-11-29) shipped the old name removed and kol-fxr's own file cards, which wear KOL's classes, lost their corners, line and type with no error (ContentCardClassRenameAnnounced) | 2026-12-04 |
 | `kol-color-popover-rule--kolbox` | theme | `kol-color-popover-rule` — the same rule between the picker and the swatches, its kolbox line too; restored as an alias 2026-12-05 because the W5 rename (2026-11-29) shipped the old name removed while kol-fxr's `PopoverPaint` still draws its rule with it (plan-2026-12-05-closing-type-float-tickets W4.1). The other six names that rename shipped with no alias (`kol-tree-row--kolbox-{xs,sm,md,lg}`, `kol-tree-row-count--kolbox`, `kol-table--kolbox`, `kol-section-text--kolbox`, `kol-codeblock--folio`, `kol-figure--folio`, `kol-color-picker--folio`) have 0 consumer uses and stay gone | 2026-12-05 |
+| `kol-codeblock--header` | theme | `kol-codeblock` — CodeBlock draws one build; the `header` build is retired and the component stamps this class no more | 2026-12-09 |
+| `kol-codeblock-head` | theme | `kol-codeblock-filename` — the one build's own head | 2026-12-09 |
+| `kol-codeblock-language` | theme | `kol-codeblock-filename` — the language is the head's text | 2026-12-09 |
+| `kol-codeblock-action` | theme | `kol-frame-control` — the copy key in the frame | 2026-12-09 |
 
 ## Theme names
 
@@ -352,7 +356,8 @@ plan-2026-12-06-folio-home W3.1 (kol-theme 0.262.0, kol-framework 0.80.0): the f
 | `.kol-prose h1` to `h6`, `p`, `li`, `blockquote`, `code`, `pre`, `table`, `figure`, `footer` (the element type; `.kol-prose-display`, `-title`, `-lede`, `-label`, `-tagline` too) | kol-typography.css, kol-type-roles.css | `data-markdown="article"` (or `site`), `.kol-md-<role>` | 2026-12-06 |
 | `.kol-sheet` element type (h1 to h4, p, li, th, td, footnotes); its layout (number gutter, notes, outline) stays its own | kol-typography.css | `data-markdown="research"` | 2026-12-06 |
 | `.kol-reader-prose` and its element rules, `.kol-reader-title`, `-chapter`, `-section` and the other reader roles (and their `.kol-folio-*` aliases) | kol-type-reader-classes.css | `data-markdown="folio"`, `.kol-md-<role>`; W3.2 moves folio | 2026-12-06 |
-| `.kol-doc-*` (eyebrow, heading, section-title, lede, body, code, code-inline, table, figure, caption, footer) | kol-type-roles.css | `data-markdown="workshop"`; kol-workshop's DocumentationReader moves | 2026-12-06 |
+| `.kol-doc-*` (eyebrow, heading, section-title, lede, body, code, code-inline, table, figure, caption, footer) | kol-type-roles.css | `data-markdown="docs"` (was `workshop` until 2026-12-09); `data-doc-roles="docs"` types the classes meanwhile | 2026-12-06 |
+| `data-markdown="workshop"` and `variant="workshop"` (the text style; plan-2026-12-08-ds-owns-the-ui 3.1) | kol-markdown.css, kol-framework `markdownVariants.js` | `docs`; `markdownSet` reads the old name as `docs`, the CSS block is in `_local/retired/188-workshop-text-style/` | 2026-12-09 |
 
 ## Incidents
 

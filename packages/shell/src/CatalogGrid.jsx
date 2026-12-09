@@ -57,12 +57,12 @@ function CatalogGridDefault({ layout = 'grid', minColumn = 160, maxColumns = 6, 
 }
 
 /* browser (kolbox's file grid, plan-2026-11-18-kolbox-system W31.2 batch 5; a plain prop since plan-2026-11-29-one-set-fold
-   W4 run 2): `browser`, the file browser's grid (CatalogPage `browser`): tracks no narrower than 240, gap 32, 34 in from the sides and 22 under the title row, so
+   W4 run 2): `browser`, the file browser's grid (CatalogPage `browser`): tracks no narrower than 250 (240 gave five a row at 1680; CatalogGridBrowserTracks, kol-fxr's plan 94 1.2), gap 32, 34 in from the sides and 22 under the title row, so
    Figma's file browser's 4 cards a row at its width (plan-2026-11-23 W6); one a row on a phone */
 function CatalogGridBrowser({ children, className }) {
     return (
       <div className={`min-h-0 flex-1 overflow-y-auto max-md:flex-none max-md:overflow-visible ${className ?? ''}`.trim()} data-file-grid>
-        <div role="list" className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-x-8 gap-y-8 px-[34px] pt-[22px] pb-8 max-md:grid-cols-1 max-md:px-4 max-md:pb-28">{children}</div>
+        <div role="list" className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-x-8 gap-y-8 px-[34px] pt-[22px] pb-8 max-md:grid-cols-1 max-md:px-4 max-md:pb-28">{children}</div>
       </div>
     )
 }

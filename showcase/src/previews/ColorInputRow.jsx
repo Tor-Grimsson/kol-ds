@@ -53,10 +53,13 @@ export default function ColorInputRowPreview({ size = 'sm', variant = 'default' 
   const [accent, setAccent] = useState('#FFCF33')
   const [slot, setSlot] = useState('#AD5038')
   const [locked, setLocked] = useState(true)
+  const [paint, setPaint] = useState('palette:primary')
+  const [labs, setLabs] = useState('#F5EBD8')
+  const [bar, setBar] = useState('#D65D0E')
 
   return (
     <div className="flex w-full max-w-sm flex-col gap-4">
-      {/* Core row: swatch + # hex input, emits #UPPER per keystroke */}
+      {/* Core row: swatch + # hex input; the hex commits on blur or Enter (abc grows to AABBCC, anything else reverts) */}
       <ColorInputRow size={size} label="Fill" value={fill} onChange={setFill} />
 
       {/* Palette-refs mode: swatch opens a grid of pre-resolved KOL ramp entries */}
@@ -79,6 +82,25 @@ export default function ColorInputRowPreview({ size = 'sm', variant = 'default' 
         autoValue="var(--kol-fg-96)"
         transparentTone="error"
       />
+
+      {/* `picker` (kol-fxr's ColorField): the swatch opens KOL's ColorPickerPopover, its square and hue, with the
+        * refs and Theme / None in its footer */}
+      <ColorInputRow
+        size={size}
+        label="Paint"
+        value={paint}
+        onChange={setPaint}
+        picker={ColorPickerPopover}
+        refs={PALETTE_REFS}
+        resolveRef={resolveRef}
+        autoValue="var(--kol-fg-96)"
+      />
+
+      {/* `inline`: the Labs order, the 24 swatch, the label as an eyebrow, the hex at the end */}
+      <ColorInputRow size={size} inline label="Background" value={labs} onChange={setLabs} picker={ColorPickerPopover} refs={PALETTE_REFS} resolveRef={resolveRef} />
+
+      {/* `inline` with `hideLabel`: the paint bar, the swatch inside the hex field, flush at its edge */}
+      <ColorInputRow size={size} inline hideLabel label="Fill" value={bar} onChange={setBar} picker={ColorPickerPopover} refs={PALETTE_REFS} resolveRef={resolveRef} />
 
       {/* Lock + token mode: 4-column grid, swatch is the lock toggle */}
       <ColorInputRow

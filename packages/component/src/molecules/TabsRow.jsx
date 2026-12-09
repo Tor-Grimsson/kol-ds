@@ -105,10 +105,13 @@ import { floatSurfaceClass } from '../utilities/tone.js'
 /* `choice` (2026-12-06): the same track as a setting, not tabs: a group of pressed buttons (`role="group"`, `aria-pressed`)
  * that names itself with `ariaLabel`. Sort by, Miter Round Bevel, Off and On. ButtonGroup's old `track` draws through here. */
 /* a `choice` track (a setting, not tabs) fills its cell and shares it equally (plan-2026-12-06-media-kolbox 7.3); tabs hug */
-export function TabsTrack({ tabs = [], value, onChange, size = 'sm', className = '', accent, choice = false, ariaLabel }) {
+/* `fill` (kol-fxr 2026-12-09): tabs that share a full-width track equally, 4 in, for a track as wide as its rail (four
+ * tabs in a 208 rail overran it hugging). Still tabs (`role="tab"`), unlike `choice`. */
+export function TabsTrack({ tabs = [], value, onChange, size = 'sm', className = '', accent, choice = false, fill = false, ariaLabel }) {
   const md = size === 'md'
+  const share = md || choice || fill
   return (
-    <div data-accent={accent === 'secondary' ? accent : undefined} role={choice ? 'group' : 'tablist'} aria-label={ariaLabel} className={`kol-tabs-track kol-tabs-track--${md ? 'md' : 'sm kol-tabs--kolbox-sm'} ${choice ? 'flex w-full' : 'inline-flex'} items-center ${md ? 'h-8' : 'gap-px'} p-[var(--kol-tabs-track-inset)] ${className}`}>
+    <div data-accent={accent === 'secondary' ? accent : undefined} role={choice ? 'group' : 'tablist'} aria-label={ariaLabel} className={`kol-tabs-track kol-tabs-track--${md ? 'md' : 'sm kol-tabs--kolbox-sm'} ${choice || fill ? 'flex w-full' : 'inline-flex'} items-center ${md ? 'h-8' : 'gap-px'} p-[var(--kol-tabs-track-inset)] ${className}`}>
       {tabs.map((t) => {
         const { value: v, label, disabled, tooltip } = typeof t === 'string' ? { value: t, label: t } : t
         const on = v === value
@@ -121,12 +124,12 @@ export function TabsTrack({ tabs = [], value, onChange, size = 'sm', className =
             aria-pressed={choice ? on : undefined}
             disabled={disabled}
             onClick={() => onChange?.(v)}
-            className={`kol-tabs-tab${on ? ' is-active' : ''} flex h-full ${md || choice ? 'min-w-0 flex-1' : 'flex-none'} items-center justify-center ${md ? 'px-2' : 'px-3'} whitespace-nowrap outline-none focus-visible:outline-solid focus-visible:outline-1 disabled:opacity-40`}
+            className={`kol-tabs-tab${on ? ' is-active' : ''} flex h-full ${share ? 'min-w-0 flex-1' : 'flex-none'} items-center justify-center ${md ? 'px-2' : fill ? 'px-1' : 'px-3'} whitespace-nowrap outline-none focus-visible:outline-solid focus-visible:outline-1 disabled:opacity-40`}
           >
             {label}
           </button>
         )
-        return tooltip ? <span key={v} className={`flex h-full ${md || choice ? 'min-w-0 flex-1' : 'flex-none'} [&>span]:h-full [&>span]:flex-1 [&_button]:w-full`}>{<Tooltip label={tooltip}>{tab}</Tooltip>}</span> : tab
+        return tooltip ? <span key={v} className={`flex h-full ${share ? 'min-w-0 flex-1' : 'flex-none'} [&>span]:h-full [&>span]:flex-1 [&_button]:w-full`}>{<Tooltip label={tooltip}>{tab}</Tooltip>}</span> : tab
       })}
     </div>
   )
@@ -159,9 +162,9 @@ export const tabbarPillSlot = (at, { count, labels = false, split = false } = {}
 /* the collapse's motion — one duration for the width and the glyph swap (300, user 2026-10-23: 180 read as abrupt) */
 const COLLAPSE_MS = 300
 
-export default function TabsRow({ tabs: raw = [], value, onChange, onClose, onMinimise, variant, look: lookLegacy, type, trailing, filled = false, placement = 'inline', shape = 'bar', collapsed = false, onExpand, edge, border, shadow, dock, active, foldable, folded, onFoldChange, foldSide, foldTone, surface, split, labels, size, tracked = false, overflow = 'scroll', orientation = 'horizontal', ariaLabel, className, style, accent, iconComponent, choice = false }) {
+export default function TabsRow({ tabs: raw = [], value, onChange, onClose, onMinimise, variant, look: lookLegacy, type, trailing, filled = false, placement = 'inline', shape = 'bar', collapsed = false, onExpand, edge, border, shadow, dock, active, foldable, folded, onFoldChange, foldSide, foldTone, surface, split, labels, size, tracked = false, overflow = 'scroll', orientation = 'horizontal', ariaLabel, className, style, accent, iconComponent, choice = false, fill = false }) {
   if (orientation === 'vertical') return <TabsVertical tabs={raw.map((t) => ({ ...t, id: t.id ?? t.value }))} value={value} onChange={onChange} ariaLabel={ariaLabel} className={className} />
-  if (variant === 'track' || THEME_WORDS.includes(variant)) return <TabsTrack tabs={raw} value={value} onChange={onChange} size={size} className={className} accent={accent} choice={choice} ariaLabel={ariaLabel} />
+  if (variant === 'track' || THEME_WORDS.includes(variant)) return <TabsTrack tabs={raw} value={value} onChange={onChange} size={size} className={className} accent={accent} choice={choice} fill={fill} ariaLabel={ariaLabel} />
   const tabs = raw.map((t) => ({ ...t, id: t.id ?? t.value }))
   const look = variant ?? lookLegacy ?? 'underline'
   const wrap = overflow === 'wrap'

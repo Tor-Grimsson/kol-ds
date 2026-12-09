@@ -20,7 +20,7 @@ import ErrorBoundary from './ErrorBoundary.jsx'
  */
 export function Tile({ label, to, className = '', style, children }) {
   return (
-    <div className={`mb-5 break-inside-avoid overflow-hidden rounded border border-fg-08 bg-surface-primary p-4 ${className}`.trim()} style={style}>
+    <div className={`mb-5 break-inside-avoid overflow-hidden rounded border border-fg-08 p-4 ${className}`.trim()} style={style}>
       {to ? (
         <Link to={to} className="kol-helper-10 text-meta uppercase mb-3 block hover:text-emphasis hover:underline">
           {label}

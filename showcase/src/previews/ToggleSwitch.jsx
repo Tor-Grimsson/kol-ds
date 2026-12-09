@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { LabeledControl, ToggleSwitch } from '@kolkrabbi/kol-component'
 
 export const variants = ['bare', 'primary', 'outline']
-export const sizes = ['md', 'xs', 'sm', 'lg']
+export const sizes = ['md', 'xs', 'sm', 'lg', 'touch']
 
 export default function ToggleSwitchPreview({ variant = 'bare', size = 'md' }) {
   const [on, setOn] = useState(true)

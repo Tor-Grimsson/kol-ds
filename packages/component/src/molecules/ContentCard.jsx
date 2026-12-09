@@ -619,7 +619,17 @@ function ContentCardDefault({
  * it), `onStar(file)` (the star, lit while `file.starred`), `onMenu(file, event)` (right click); each part drawn only when
  * given. `file.icon` names the foot's glyph (default `file`; a folder card passes `folder`). `media`, a node drawn
  * centred in the cover in place of `file.thumb`; `meta`, a node in place of the foot's second line. The look is kol-theme
- * `.kol-content-card--record`, read from `--kol-card-line` and `--kol-card-cover` (the kolbox theme sets them). */
+ * `.kol-content-card--record`, read from `--kol-card-line` and `--kol-card-cover` (the kolbox theme sets them).
+ *
+ * SELECT, THEN OPEN (his 2026-12-09, on folio's books: *"single click enters. thats wrong"*): `onSelect(file)` takes the
+ * single click and `selected` draws the accent ring; the double click and Enter stay `onOpen`. The star shows on hover,
+ * focus and selection, and stays while `file.starred`. `ratio` (`'3 / 4'`, a book's own) makes the CARD that shape: the
+ * cover fills it and the foot lies over its bottom edge, solid (his 2026-12-09: *"text part should just overlay the ratio
+ * not add to it"*). Without `ratio`: the 16:9 cover with the foot under it.
+ * ContentCardRecordCover (kol-fxr 2026-12-09): `file.coverSvg` (an SVG string) is the cover when given, before `file.thumb`;
+ * `fit="cover"` fills the cover with the art (default `contain`, the art whole); `file.icon` takes a drawn node (a kind's
+ * tile) as well as a glyph name; with `onMenu` (a right-press menu holds them) the foot's cog and bin draw on a coarse
+ * pointer only. */
 
 /* "2 hours ago" from a stored time, in the browser's own words; the ISO day */
 const RTF_KOLBOX = new Intl.RelativeTimeFormat('en', { numeric: 'always' })
@@ -632,22 +642,27 @@ export const fileAgo = (t) => {
 }
 export const fileDay = (t) => (t ? new Date(t).toISOString().slice(0, 10) : '')
 
-function ContentCardRecord({ file, media, meta, onOpen, onDownload, onStar, onSettings, onRemove, onMenu, accent }) {
+function ContentCardRecord({ file, media, meta, onOpen, onSelect, selected = false, ratio, fit = 'contain', onDownload, onStar, onSettings, onRemove, onMenu, accent }) {
   const stop = (fn) => (e) => { e.stopPropagation(); fn(file, e) }
+  /* the vector cover when the file has one (sharp at any size), else the saved raster */
+  const src = file.coverSvg ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(file.coverSvg)}` : file.thumb
   return (
     <div
       data-accent={accent === 'secondary' ? accent : undefined}
       role="listitem"
       tabIndex={0}
       aria-label={file.name}
+      onClick={onSelect ? (e) => onSelect(file, e) : undefined}
       onDoubleClick={() => onOpen?.(file)}
       onKeyDown={(e) => { if (e.key === 'Enter' && e.target === e.currentTarget) onOpen?.(file) }}
+      data-selected={selected || undefined}
       onContextMenu={onMenu ? (e) => { e.preventDefault(); onMenu(file, e) } : undefined}
-      className="kol-content-card--record flex cursor-default flex-col overflow-hidden border outline-none"
+      className={`kol-content-card--record flex cursor-default flex-col overflow-hidden border outline-none ${ratio ? 'relative' : ''}`}
+      style={ratio ? { aspectRatio: ratio } : undefined}
       data-file-card={file.id}
     >
-      <div className="kol-content-card-cover relative aspect-video min-h-0 shrink-0" data-file-cover>
-        {media != null ? <div className="flex size-full items-center justify-center">{media}</div> : file.thumb && <img src={file.thumb} alt="" className="size-full object-contain" />}
+      <div className={`kol-content-card-cover min-h-0 shrink-0 ${ratio ? 'absolute inset-0' : 'relative aspect-video'}`} data-file-cover>
+        {media != null ? <div className="flex size-full items-center justify-center">{media}</div> : src && <img src={src} alt="" className={`size-full ${fit === 'cover' ? 'object-cover' : 'object-contain'}`} />}
         {file.mark && (
           <span className="absolute top-4 left-4">
             <Tooltip label={file.mark.label}>
@@ -659,11 +674,11 @@ function ContentCardRecord({ file, media, meta, onOpen, onDownload, onStar, onSe
         )}
         <span className="absolute top-4 right-4 flex gap-1">
           {onDownload && <Tooltip label="Download"><Button iconOnly="download" aria-label="Download" onClick={stop(onDownload)} onDoubleClick={(e) => e.stopPropagation()} className="kol-content-card-on-panel size-6!" /></Tooltip>}
-          {onStar && <Tooltip label={file.starred ? 'Unstar' : 'Star'}><Button iconOnly="star" aria-label="Star" pressed={!!file.starred} onClick={stop(onStar)} onDoubleClick={(e) => e.stopPropagation()} className="kol-content-card-on-panel size-6!" /></Tooltip>}
+          {onStar && <Tooltip label={file.starred ? 'Unstar' : 'Star'}><Button iconOnly={file.starred ? 'star-solid' : 'star'} aria-label="Star" pressed={!!file.starred} onClick={stop(onStar)} onDoubleClick={(e) => e.stopPropagation()} className="kol-content-card-on-panel size-6!" data-file-star /></Tooltip>}
         </span>
       </div>
-      <div className="kol-content-card-foot flex h-[59px] shrink-0 items-center gap-3 border-t px-4 py-3">
-        <IconGlyph name={file.icon ?? 'file'} className="kol-content-card-icon" />
+      <div className={`kol-content-card-foot flex h-[59px] shrink-0 items-center gap-3 border-t px-4 py-3 ${ratio ? 'absolute inset-x-0 bottom-0 bg-inherit' : ''}`}>
+        {file.icon != null && typeof file.icon !== 'string' ? file.icon : <IconGlyph name={file.icon ?? 'file'} className="kol-content-card-icon" />}
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="kol-content-card-name truncate">{file.name}</span>
           {meta != null
@@ -673,7 +688,7 @@ function ContentCardRecord({ file, media, meta, onOpen, onDownload, onStar, onSe
             : <span className="kol-content-card-edited truncate">Edited {fileAgo(file.modified)}</span>}
         </div>
         {(onSettings || onRemove) && (
-          <span className="-mr-2 flex shrink-0 flex-col" onDoubleClick={(e) => e.stopPropagation()}>
+          <span className={`-mr-2 flex shrink-0 flex-col ${onMenu ? 'pointer-fine:hidden' : ''}`} onDoubleClick={(e) => e.stopPropagation()}>
             {onSettings && <Tooltip label="Settings"><Button iconOnly="settings-01" aria-label="Settings" onClick={stop(onSettings)} className="size-6!" /></Tooltip>}
             {onRemove && <Tooltip label="Delete"><Button iconOnly="trash" aria-label="Delete" onClick={stop(onRemove)} className="size-6!" /></Tooltip>}
           </span>

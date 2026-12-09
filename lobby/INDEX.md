@@ -31,13 +31,24 @@ lobby standard). Spec: `~/.dotfiles/docs/operations/systems/lobby/`.
 **Bar for 🟢 closed in this repo:** a shipped version / changeset cited in the
 resolution. `read` and `addressed` are never `closed`.
 
-## Queue — 150 entries
+## Queue — 161 entries
 The queue holds LIVE TASKS ONLY (user ruling 2026-07-30). Exception below:
 `ListGridCards` sits here as an **open collection** by the user's call — it
 accrues entries and never closes.
 
 | | Entry | About | Staged | State |
 |---|---|---|---|---|
+| 🟢 | [EditorShellDockedPhone](done/EditorShellDockedPhone.md) | **kol-fxr** — `EditorShell docked` on a phone: the toolbar under the canvas, and the rails up to half the display | 2026-12-09 | `closed` 2026-12-09, kol-component 0.418.0 |
+| 🟢 | [ToolRailDockPhoneWrap](done/ToolRailDockPhoneWrap.md) | **kol-fxr** — `ToolRail variant="dock"`: the tools group wraps on a phone, as the end group does | 2026-12-09 | `closed` 2026-12-09, kol-shell 0.145.0 |
+| 🟢 | [AppFloatNavRewindLabel](done/AppFloatNavRewindLabel.md) | **kol-fxr** — `AppFloatNav variant="toolbar"`: the Rewind slot's name as a prop | 2026-12-09 | `closed` 2026-12-09, kol-shell 0.145.0 |
+| 🟢 | [CatalogGridBrowserTracks](done/CatalogGridBrowserTracks.md) | **kol-fxr** — `CatalogGrid browser`: the cards' narrowest track, 240 in KOL, 250 in fxr (his call) 🔴 his call | 2026-12-09 | `closed` 2026-12-09, kol-shell 0.146.0 |
+| 🟢 | [SectionTextPageHeaderGlyph](done/SectionTextPageHeaderGlyph.md) | **kol-fxr** — `SectionText pageHeader`: a `glyph` slot for the 40 folder; and the folder's ink (his call) 🔴 his call | 2026-12-09 | `closed` 2026-12-09, kol-component 0.418.0; his call: the default folder's ink, oq-64 here against the full ink in fxr |
+| 🟢 | [LabeledControlSectionCollapsible](done/LabeledControlSectionCollapsible.md) | **kol-fxr** — `LabeledControlSection variant="editor"`: `collapsible` (the head's press folds it, `data-collapsed`), and the empty right-rail title dimmed | 2026-12-09 | `closed` 2026-12-09, kol-component 0.418.0; his call: an empty right-rail section's title, full ink here against oq-72 in fxr |
+| 🟢 | [RailSwitcherSlotsAndLit](done/RailSwitcherSlotsAndLit.md) | **kol-fxr** — `RailSwitcher`: the tools slot (`SwitcherTools`), the row's element in `onSelect`, tooltip placement and shortcut, the lit tile's colours | 2026-12-09 | `closed` 2026-12-09, kol-component 0.418.0 |
+| 🟢 | [TimelineDockLayersControls](done/TimelineDockLayersControls.md) | **kol-fxr** — `TimelineDock layers`: three controls drawn differently from fxr's (zoom button, eye and lock toggles, time cells), his call 🔴 his call | 2026-12-09 | `closed` 2026-12-09, kol-component 0.421.0 |
+| 🟢 | [ContentCardRecordCover](done/ContentCardRecordCover.md) | **kol-fxr** — `ContentCard` record card: an SVG cover, cover fit, the kind's tile, foot actions on coarse pointers only, `fileAgo` in the index | 2026-12-09 | `closed` 2026-12-09, kol-component 0.418.0; his call: the star's look, a pressed Button here against a ground-less IconToggle in fxr |
+| 🟢 | [PathNodeOverlayVectorTool](done/PathNodeOverlayVectorTool.md) | **kol-fxr** — `PathNodeOverlay`: fxr's vector-edit tool (plan 58) in place of the one-node editor | 2026-12-09 | `closed` 2026-12-09, kol-component 0.420.0 |
+| 🟢 | [CanvasEditorFxrViewport](done/CanvasEditorFxrViewport.md) | **kol-fxr** — `CanvasEditor`: what fxr's canvas does that KOL's lacks (offset, the real ratio, rulers that follow, the ruler origin, the view per tab, keys, wheel and pinch) | 2026-12-09 | `closed` 2026-12-09, kol-component 0.419.0; not measured: Safari pinch (fxr has only Chromium) and a frame moved by `offset` alone |
 | 🟢 | [FigmaLibraryAfterFinalPass](done/FigmaLibraryAfterFinalPass.md) | **kol-fxr** — four left after the published FinalPass on fxr's screens (TreeRow lead lost its auto-layout, RailHeader subtitle glyph 4 right, document-tab close 3 left, Input disabled 0.5 not 0.4); one library pass, one publish | 2026-12-06 | `addressed` |
 | 🟢 | [FigmaLibraryGapsFinalPass](done/FigmaLibraryGapsFinalPass.md) | **kol-fxr** — the last 17 library gaps on fxr's nine screens (Button disabled 0.4, MenuRow lead/kbd/ink, Dropdown xs border and sm padding/ink/swatch, OptionRow hint face, ButtonGroup kolbox, pressed and disabled, ghost iconRight ink, TabsDocumentTab glyph and layout, RailHeader subtitle glyph, OriginPicker xs, EditorShell canvasFooter, TreeRow xs leading, pressed Button glyph, ButtonSplit sm chevron 24); one library pass, one publish | 2026-12-06 | `addressed` |
 | 🟢 | [FigmaLibraryGapsAllScreens](done/FigmaLibraryGapsAllScreens.md) | **kol-fxr** — every library gap left on fxr's nine screens: 31 items, one per set, with the code's numbers and the checker; close only when each landed as asked; one publish | 2026-12-06 | 🟢 `closed` 2026-12-06, library published; 📌 fxr fixes its own drawing for 2, 3, 6, 12, 16, 17, 20, 27 to 30 and the Deck dock |
@@ -606,13 +617,22 @@ outstanding. Returned receipts with `Remainder here: none` graduate to
 
 | | Receipt | Destination | Last known | Remainder here |
 |---|---|---|---|---|
-| 🔵 | [MediaKolboxDrawFromKol](outbox/MediaKolboxDrawFromKol.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
-| 🔵 | [SurfaceNamesFromKol](outbox/SurfaceNamesFromKol.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
-| 🔵 | [EditorHeadBlueMark](outbox/EditorHeadBlueMark.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
-| 🔵 | [PlaySplitGlyphSize](outbox/PlaySplitGlyphSize.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
+| 🔵 | [MarkdownPageComesToBranding](outbox/MarkdownPageComesToBranding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 filed 2026-12-09 | 📌 retire `MarkdownPage` and the research and site styles here once both are closed |
+| 🔵 | [MarkdownPageFromStyleguide](outbox/MarkdownPageFromStyleguide.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🔵 filed 2026-12-09 (on hold until kol-branding publishes) | 📌 retire `MarkdownPage` and the research and site styles here once both are closed |
+| 🔵 | [FolioFromPackage](outbox/FolioFromPackage.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🔵 filed 2026-12-09 | none |
+| 🔵 | [ProseFromKolContent](outbox/ProseFromKolContent.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🔵 filed 2026-12-09 | none |
+| 🟢 | [FolioHomeFromKol](outbox/FolioHomeFromKol.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-09 | none |
+| 🟢 | [ForksBackToKol](outbox/ForksBackToKol.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-09 | none |
+| 📌 | [SettingsWindowFromKol](outbox/SettingsWindowFromKol.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-09 | his call: a DS place for a signed-in profile in the settings window |
+| 🟢 | [DsOwnsTheUi](outbox/DsOwnsTheUi.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-09 | none |
+| 🟢 | [ShortcutsSheetFromKol](outbox/ShortcutsSheetFromKol.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-09 | none |
+| 🟢 | [MediaKolboxDrawFromKol](outbox/MediaKolboxDrawFromKol.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-09 | none |
+| 🟢 | [SurfaceNamesFromKol](outbox/SurfaceNamesFromKol.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-09 | none |
+| 🟢 | [EditorHeadBlueMark](outbox/EditorHeadBlueMark.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-09 | none |
+| 🟢 | [PlaySplitGlyphSize](outbox/PlaySplitGlyphSize.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-09 | none |
 | 🔵 | [ColumnsPreviewDock](outbox/ColumnsPreviewDock.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
 | 🔵 | [TgFontsWoff2-fxr](outbox/TgFontsWoff2-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
-| 🔵 | [TgFontsWoff2-atlas](outbox/TgFontsWoff2-atlas.md) | **kol-atlas** — `~/dev/projects/kol-atlas/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
+| ⚫ | [TgFontsWoff2-atlas](outbox/TgFontsWoff2-atlas.md) | **kol-atlas** — `~/dev/projects/kol-atlas/lobby/INDEX.md` | ⚫ retired 2026-12-09 — brand app retired, no TG consumer left | none |
 | 🔵 | [TgFontsWoff2-hq](outbox/TgFontsWoff2-hq.md) | **kol-hq** — `~/dev/projects/kol-hq/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
 | 🔵 | [TgFontsWoff2-branding](outbox/TgFontsWoff2-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 filed 2026-12-06 | none |
 | 🟢 | [FoundryCssComesHome-website](outbox/FoundryCssComesHome-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 closed 2026-12-05 — the foundry CSS is apps/web's; kol-theme 0.257.0 drops its copy | **none** |
@@ -654,6 +674,11 @@ outstanding. Returned receipts with `Remainder here: none` graduate to
 
 | Date | Event |
 |---|---|
+| 2026-12-09 | 🔵 **`MarkdownPageComesToBranding` filed to kol-branding and `MarkdownPageFromStyleguide` to kol-website**: the markdown page with research and site moves into kol-styleguide (plan ds-owns-the-ui 3.6); the copies here retire when both close |
+| 2026-12-09 | 🟢 **`CatalogGridBrowserTracks` and `TimelineDockLayersControls` closed** on kol-shell 0.146.0 and kol-component 0.421.0, his go; all 11 of kol-fxr's are closed, and `ForksBackToKol` returned closed: all 23 forked parts are KOL's in fxr |
+| 2026-12-09 | 🟢 **`PathNodeOverlayVectorTool` and `CanvasEditorFxrViewport` closed** on kol-component 0.419.0 and 0.420.0, measured by fxr; Safari pinch not measured. Two of the 11 left, both his call |
+| 2026-12-09 | 🟢 **7 of kol-fxr's 11 closed** on kol-component 0.418.0 and kol-shell 0.145.0, measured by fxr: EditorShellDockedPhone, ToolRailDockPhoneWrap, AppFloatNavRewindLabel, SectionTextPageHeaderGlyph, LabeledControlSectionCollapsible, RailSwitcherSlotsAndLit, ContentCardRecordCover; three look differences left as his call |
+| 2026-12-09 | 🔵 **11 tickets filed from kol-fxr** (ForksBackToKol, what KOL's parts lack for fxr's copies): EditorShellDockedPhone, ToolRailDockPhoneWrap, AppFloatNavRewindLabel, CatalogGridBrowserTracks, SectionTextPageHeaderGlyph, LabeledControlSectionCollapsible, RailSwitcherSlotsAndLit, TimelineDockLayersControls, ContentCardRecordCover, PathNodeOverlayVectorTool, CanvasEditorFxrViewport |
 | 2026-12-06 | 🟢 **`FigmaLibraryAfterFinalPass` closed**, published by the user; remainder to kol-fxr: its TreeRow lead (6 in, gap 2) |
 | 2026-12-06 | 🟠 **`FigmaLibraryAfterFinalPass` addressed**, built in the library (TreeRow lead auto-layout, RailHeader subtitle row, Input disabled variable; the document tab already matched); 🟢 when he publishes it |
 | 2026-12-06 | 🔵 **`FigmaLibraryAfterFinalPass` filed from kol-fxr** — four left after the published pass |
@@ -1615,3 +1640,4 @@ Verified from the published tarball, not the version doc: npm was serving 200 on
 | 2026-12-03 | **`LibraryKolboxBehindCode` closed** → **library published 2026-12-03**. Closed on the user's ruling: the library no longer has kolbox masters. Since 2026-12-02 there is one component set and kolbox is theme values only, so the rows about kolbox masters no longer apply. The kolbox accent variables carry the code's blue with the yellow as accent/secondary, folder-solid has its master, and the library is published. Values that differ only in the kolbox theme as geometry or type are not in the library. |
 | 2026-12-04 | 🔵 LibraryWebsitePagesOffLive filed from kol-website (website file ↳ 01 Pages, plan W2 2.5: five routes off the live height on library parts) |
 | 2026-12-05 | **`LibraryWebsitePagesOffLive` withdrawn by kol-website**: the website takes the blocks and cards local and asks nothing of the library; no work owed, the entry is kol-ds-ui's to move |
+| 2026-12-09 | 🔵 FolioFromPackage filed to kol-website (record takes `@kolkrabbi/kol-folio` 0.1.0 in place of its own folio folder) |

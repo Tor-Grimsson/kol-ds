@@ -9,6 +9,11 @@
  * `colorMath.js` do — the taxonomy's one non-component folder — and
  * `@kolkrabbi/design-editor`'s own `path-math.js` is now a re-export of this
  * file, so the engine and the overlay compute the same curve.
+ *
+ * Brought up to kol-fxr's copy (`compose/vector/pathMath.js`, plan 58 and 59) on 2026-12-09 for the vector
+ * tool (PathNodeOverlayVectorTool): the drawn curve's bounds, closed-aware rings, a node's other fields kept
+ * (its handle `mode`, its corner `radius`) and the corner radius drawn in `pathD`; with `pointOnSegment`,
+ * `nearestSegment` and `pointInPolygon`. The tool's cut, erase and bend stay fxr's and arrive in its `engine`.
  */
 /**
  * path-math — pure geometry for the vector `path` layer type.
@@ -29,36 +34,139 @@
 export function pathD(nodes, closed = false) {
   if (!nodes || nodes.length === 0) return ''
   if (nodes.length === 1) return `M ${nodes[0].x} ${nodes[0].y}`
-  const seg = (p, c) => {
-    const c1 = p.out ?? p
-    const c2 = c.in ?? c
-    return `C ${c1.x} ${c1.y} ${c2.x} ${c2.y} ${c.x} ${c.y}`
+  const n = nodes.length
+  /* CORNER RADIUS ON A NODE (plan 59 W2.3, Figma's Vector section): a node's `radius` is a field; the rounding is
+     drawn here, so the stage, the export and everything else that reads `d` agree, and the node count never changes */
+  const round = nodes.map((p, i) => cornerArc(closed || (i > 0 && i < n - 1) ? nodes[(i - 1 + n) % n] : null, p, closed || (i > 0 && i < n - 1) ? nodes[(i + 1) % n] : null))
+  const from = (i) => round[i]?.p2 ?? nodes[i]
+  const to = (i) => round[i]?.p1 ?? nodes[i]
+  const seg = (i, j) => {
+    const p = nodes[i], c = nodes[j]
+    const a = from(i), b = to(j)
+    /* a straight side is the line between its ends; a curved side beside a rounding is the piece of its curve between
+       where the roundings leave it (plan 60 W3.2) */
+    let c1 = p.out ?? p, c2 = c.in ?? c
+    if (!p.out && !c.in) { c1 = a; c2 = b }
+    else if (round[i] || round[j]) [, c1, c2] = subCubic([p, c1, c2, c], round[i]?.t2 ?? 0, round[j]?.t1 ?? 1)
+    const arc = round[j] ? ` A ${round[j].r} ${round[j].r} 0 0 ${round[j].sweep} ${round[j].p2.x} ${round[j].p2.y}` : ''
+    return `C ${c1.x} ${c1.y} ${c2.x} ${c2.y} ${b.x} ${b.y}${arc}`
   }
-  let d = `M ${nodes[0].x} ${nodes[0].y}`
-  for (let i = 1; i < nodes.length; i++) d += ` ${seg(nodes[i - 1], nodes[i])}`
-  if (closed) d += ` ${seg(nodes[nodes.length - 1], nodes[0])} Z`
+  let d = `M ${from(0).x} ${from(0).y}`
+  for (let i = 1; i < n; i++) d += ` ${seg(i - 1, i)}`
+  if (closed) d += ` ${seg(n - 1, 0)} Z`
   return d
 }
 
-/* Anchor-only bounding box. Handles are intentionally excluded so the
- * selection wireframe doesn't jump when a handle is pulled far out.
- * ponytail: anchor bbox, not the true curve extent — a selection hint, not
- * a clip. Swap to a de Casteljau extent solve if tight bounds are needed. */
-export function pathBounds(nodes) {
-  if (!nodes || nodes.length === 0) return { minX: 0, minY: 0, w: 1, h: 1 }
-  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity
-  for (const n of nodes) {
-    if (n.x < minX) minX = n.x
-    if (n.y < minY) minY = n.y
-    if (n.x > maxX) maxX = n.x
-    if (n.y > maxY) maxY = n.y
+/* the rounding of corner `p` between `a` and `b`: where it leaves each side (p1 on the way in, p2 on the way out), its
+   radius and turn; null for no radius, an end, a curved side, or a straight run. The radius shrinks so the rounding
+   takes at most half of either side, as Figma's. Beside a curve (plan 60 W3.2) it is a fillet tangent to both sides,
+   with t1 / t2 the parameters on the incoming / outgoing segment where it leaves them. */
+export function cornerArc(a, p, b) {
+  const r0 = Number(p?.radius) || 0
+  if (r0 <= 0 || !a || !b) return null
+  if (p.in || p.out || a.out || b.in) return curveFillet(a, p, b, r0)
+  const l1 = Math.hypot(a.x - p.x, a.y - p.y), l2 = Math.hypot(b.x - p.x, b.y - p.y)
+  if (!l1 || !l2) return null
+  const u1 = { x: (a.x - p.x) / l1, y: (a.y - p.y) / l1 }, u2 = { x: (b.x - p.x) / l2, y: (b.y - p.y) / l2 }
+  const th = Math.acos(Math.max(-1, Math.min(1, u1.x * u2.x + u1.y * u2.y)))
+  if (th < 1e-3 || th > Math.PI - 1e-3) return null
+  const t = Math.min(r0 / Math.tan(th / 2), l1 / 2, l2 / 2)
+  const r = t * Math.tan(th / 2)
+  const cross = (p.x - a.x) * (b.y - p.y) - (p.y - a.y) * (b.x - p.x)
+  return { r, sweep: cross > 0 ? 1 : 0, p1: { x: p.x + u1.x * t, y: p.y + u1.y * t }, p2: { x: p.x + u2.x * t, y: p.y + u2.y * t } }
+}
+
+/* cubic helpers for the fillet: P is [start, control, control, end] */
+const bez = (P, t) => { const u = 1 - t; return { x: u * u * u * P[0].x + 3 * u * u * t * P[1].x + 3 * u * t * t * P[2].x + t * t * t * P[3].x, y: u * u * u * P[0].y + 3 * u * u * t * P[1].y + 3 * u * t * t * P[2].y + t * t * t * P[3].y } }
+const bezD = (P, t) => { const u = 1 - t, k = (c) => 3 * u * u * (P[1][c] - P[0][c]) + 6 * u * t * (P[2][c] - P[1][c]) + 3 * t * t * (P[3][c] - P[2][c]); return { x: k('x'), y: k('y') } }
+const lerpP = (p, q, t) => ({ x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t })
+/* the piece of cubic P between t0 and t1, as [start, control, control, end] (de Casteljau twice) */
+export function subCubic(P, t0, t1) {
+  const split = (Q, t) => { const a = lerpP(Q[0], Q[1], t), b = lerpP(Q[1], Q[2], t), c = lerpP(Q[2], Q[3], t), d = lerpP(a, b, t), e = lerpP(b, c, t), m = lerpP(d, e, t); return [[Q[0], a, d, m], [m, e, c, Q[3]]] }
+  const left = t1 < 1 ? split(P, t1)[0] : P
+  return t0 > 0 ? split(left, t0 / t1)[1] : left
+}
+/* the first direction that is not nothing among the vectors to `p` (or from it) */
+const firstDir = (vs) => { for (const v of vs) { const l = Math.hypot(v.x, v.y); if (l > 1e-9) return { x: v.x / l, y: v.y / l } } return null }
+
+/* THE FILLET BESIDE A CURVE (plan 60 W3.2): a circle of radius r whose centre is r from both sides, along each side's
+   normal on the inside of the turn, so it meets each side at a tangent. Solved by Newton on the two parameters (a
+   straight side is a cubic with its controls at its thirds, so its parameter runs with its length); the radius shrinks
+   until the fillet takes at most half of either side by parameter. */
+function curveFillet(a, p, b, r0) {
+  const side = (s, c1, c2, e) => (c1 || c2 ? [s, c1 ?? s, c2 ?? e, e] : [s, lerpP(s, e, 1 / 3), lerpP(s, e, 2 / 3), e])
+  const A = side(a, a.out, p.in, p), B = side(p, p.out, b.in, b)
+  const tA = firstDir([{ x: A[3].x - A[2].x, y: A[3].y - A[2].y }, { x: A[3].x - A[1].x, y: A[3].y - A[1].y }, { x: A[3].x - A[0].x, y: A[3].y - A[0].y }])
+  const tB = firstDir([{ x: B[1].x - B[0].x, y: B[1].y - B[0].y }, { x: B[2].x - B[0].x, y: B[2].y - B[0].y }, { x: B[3].x - B[0].x, y: B[3].y - B[0].y }])
+  if (!tA || !tB) return null
+  const th = Math.acos(Math.max(-1, Math.min(1, -(tA.x * tB.x + tA.y * tB.y))))
+  if (th < 1e-3 || th > Math.PI - 1e-3) return null
+  const cross = tA.x * tB.y - tA.y * tB.x, sg = cross > 0 ? 1 : -1
+  const lenOf = (P) => { let s = 0, q = P[0]; for (let i = 1; i <= 16; i++) { const n = bez(P, i / 16); s += Math.hypot(n.x - q.x, n.y - q.y); q = n } return s || 1 }
+  const la = lenOf(A), lb = lenOf(B)
+  const centre = (P, t, r) => { const q = bez(P, t), d = bezD(P, t), l = Math.hypot(d.x, d.y) || 1; return { x: q.x - (sg * r * d.y) / l, y: q.y + (sg * r * d.x) / l } }
+  const solve = (r) => {
+    const g = r / Math.tan(th / 2)
+    let t1 = Math.min(0.999, Math.max(0.5, 1 - g / la)), t2 = Math.max(0.001, Math.min(0.5, g / lb))
+    for (let k = 0; k < 40; k++) {
+      const F = (u, v) => { const c1 = centre(A, u, r), c2 = centre(B, v, r); return { x: c1.x - c2.x, y: c1.y - c2.y } }
+      const f = F(t1, t2)
+      if (Math.hypot(f.x, f.y) < 1e-7) break
+      const h = 1e-6, f1 = F(t1 - h, t2), f2 = F(t1, t2 + h)
+      const j11 = (f.x - f1.x) / h, j21 = (f.y - f1.y) / h, j12 = (f2.x - f.x) / h, j22 = (f2.y - f.y) / h
+      const det = j11 * j22 - j12 * j21
+      if (!det) return null
+      t1 = Math.min(1, Math.max(0, t1 - (j22 * f.x - j12 * f.y) / det)); t2 = Math.min(1, Math.max(0, t2 - (-j21 * f.x + j11 * f.y) / det))
+    }
+    const f = (() => { const c1 = centre(A, t1, r), c2 = centre(B, t2, r); return Math.hypot(c1.x - c2.x, c1.y - c2.y) })()
+    return f < 1e-4 && t1 >= 0.5 - 1e-9 && t2 <= 0.5 + 1e-9 && t1 < 1 && t2 > 0 ? { t1, t2 } : null
   }
-  return { minX, minY, w: Math.max(1, maxX - minX), h: Math.max(1, maxY - minY) }
+  let r = r0, hit = solve(r)
+  if (!hit) {
+    /* too big for its sides: the largest radius that fits */
+    let lo = 0, hi = r0
+    for (let k = 0; k < 24; k++) { const mid = (lo + hi) / 2, s = solve(mid); if (s) { lo = mid; hit = s } else hi = mid }
+    r = lo
+  }
+  if (!hit || r <= 0) return null
+  return { r, sweep: cross > 0 ? 1 : 0, p1: bez(A, hit.t1), p2: bez(B, hit.t2), t1: hit.t1, t2: hit.t2 }
+}
+
+/* The extremes of one cubic segment a→b on both axes: its two anchors plus every point where the curve turns
+ * (the derivative's roots in 0..1). A corner side uses its anchor as the control, as pathD does. */
+function segExtent(a, b, box) {
+  const p1 = a.out ?? a, p2 = b.in ?? b
+  const take = (x, y) => { if (x < box.minX) box.minX = x; if (x > box.maxX) box.maxX = x; if (y < box.minY) box.minY = y; if (y > box.maxY) box.maxY = y }
+  take(a.x, a.y); take(b.x, b.y)
+  if (!a.out && !b.in) return
+  const at = (t, k) => { const u = 1 - t; return u * u * u * a[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * b[k] }
+  for (const k of ['x', 'y']) {
+    /* B'(t)/3 = qa t² + qb t + qc */
+    const qa = -a[k] + 3 * p1[k] - 3 * p2[k] + b[k], qb = 2 * (a[k] - 2 * p1[k] + p2[k]), qc = p1[k] - a[k]
+    const roots = []
+    if (Math.abs(qa) < 1e-9) { if (Math.abs(qb) > 1e-9) roots.push(-qc / qb) }
+    else { const disc = qb * qb - 4 * qa * qc; if (disc >= 0) { const r = Math.sqrt(disc); roots.push((-qb + r) / (2 * qa), (-qb - r) / (2 * qa)) } }
+    for (const t of roots) if (t > 0 && t < 1) { const v = at(t, k); if (k === 'x') take(v, k === 'x' ? at(t, 'y') : 0); else take(at(t, 'x'), v) }
+  }
+}
+
+/* THE DRAWN CURVE'S BOUNDING BOX (plan 58 W1.2, 2026-11-28; the user's shot: a selection box smaller than its curve).
+ * It was the anchors' box, so a curve that bulged past its anchors stuck out of the selection. Now every segment's
+ * extremes count, the closing segment too when the path is `closed`. Handles themselves are still not counted: a
+ * handle pulled far out moves the box only as far as the curve really goes. */
+export function pathBounds(nodes, closed = false) {
+  if (!nodes || nodes.length === 0) return { minX: 0, minY: 0, w: 1, h: 1 }
+  const box = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity }
+  if (nodes.length === 1) segExtent(nodes[0], nodes[0], box)
+  for (let i = 1; i < nodes.length; i++) segExtent(nodes[i - 1], nodes[i], box)
+  if (closed && nodes.length > 1) segExtent(nodes[nodes.length - 1], nodes[0], box)
+  return { minX: box.minX, minY: box.minY, w: Math.max(1, box.maxX - box.minX), h: Math.max(1, box.maxY - box.minY) }
 }
 
 /* Translate a node (anchor + both handles) by (dx, dy). */
 export function shiftNode(n, dx, dy) {
   return {
+    ...n, /* a node's other fields ride along (its handle mode, plan 58 W4) */
     x: n.x + dx,
     y: n.y + dy,
     in:  n.in  ? { x: n.in.x  + dx, y: n.in.y  + dy } : null,
@@ -70,8 +178,8 @@ export function shiftNode(n, dx, dy) {
  * shifted nodes plus the (dx, dy) that must be ADDED to the layer's {x,y}
  * to keep the path visually fixed. Called after create + after any node
  * edit so nodes stay layer-local and {x,y,w,h} stay in sync. */
-export function normalizePath(nodes) {
-  const { minX, minY, w, h } = pathBounds(nodes)
+export function normalizePath(nodes, closed = false) {
+  const { minX, minY, w, h } = pathBounds(nodes, closed)
   return {
     nodes: nodes.map((n) => shiftNode(n, -minX, -minY)),
     dx: minX,
@@ -87,23 +195,19 @@ export function normalizePath(nodes) {
  * normalization: min stays 0, max becomes the new w/h. */
 export function scalePathNodes(nodes, sx, sy) {
   const s = (p) => (p ? { x: p.x * sx, y: p.y * sy } : null)
-  return nodes.map((n) => ({ x: n.x * sx, y: n.y * sy, in: s(n.in), out: s(n.out) }))
+  return nodes.map((n) => ({ ...n, x: n.x * sx, y: n.y * sy, in: s(n.in), out: s(n.out) }))
 }
 
 /* Re-origin a MULTI-RING path (outer nodes + optional hole rings, both
  * introduced by boolean ops) so the combined anchor bbox starts at (0,0).
  * Same contract as normalizePath, but bounds span every ring and holes
  * shift in lockstep with the outer ring. `holes` may be null/empty. */
-export function normalizePathRings(nodes, holes) {
-  const rings = [nodes, ...(holes ?? [])]
-  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity
-  for (const ring of rings) for (const n of ring) {
-    if (n.x < minX) minX = n.x
-    if (n.y < minY) minY = n.y
-    if (n.x > maxX) maxX = n.x
-    if (n.y > maxY) maxY = n.y
-  }
-  if (!Number.isFinite(minX)) return { nodes, holes: holes ?? null, dx: 0, dy: 0, w: 1, h: 1 }
+export function normalizePathRings(nodes, holes, closed = false) {
+  /* the drawn curve's box over every ring (pathBounds); a hole ring is always closed */
+  const boxes = [pathBounds(nodes, closed), ...(holes ?? []).map((ring) => pathBounds(ring, true))]
+  if (!nodes?.length) return { nodes, holes: holes ?? null, dx: 0, dy: 0, w: 1, h: 1 }
+  const minX = Math.min(...boxes.map((b) => b.minX)), minY = Math.min(...boxes.map((b) => b.minY))
+  const maxX = Math.max(...boxes.map((b) => b.minX + b.w)), maxY = Math.max(...boxes.map((b) => b.minY + b.h))
   return {
     nodes: nodes.map((n) => shiftNode(n, -minX, -minY)),
     holes: holes?.length ? holes.map((ring) => ring.map((n) => shiftNode(n, -minX, -minY))) : null,
@@ -126,7 +230,7 @@ export function rotatePathNodes(nodes, deg, cx, cy) {
     x: cx + (p.x - cx) * cos - (p.y - cy) * sin,
     y: cy + (p.x - cx) * sin + (p.y - cy) * cos,
   } : null)
-  return nodes.map((n) => ({ ...r(n), in: r(n.in), out: r(n.out) }))
+  return nodes.map((n) => ({ ...n, ...r(n), in: r(n.in), out: r(n.out) }))
 }
 
 export function dist(ax, ay, bx, by) {
@@ -222,6 +326,32 @@ export function smoothNode(nodes, i, closed) {
   }
 }
 
+/* ── the vector tool's hit tests (plan 58) ─────────────────────────────── */
+
+/* the point on segment a→b at t (the evaluator nearestSegmentT uses) */
+export const pointOnSegment = (a, b, t) => segPoint(a, b, t)
+
+/* even-odd point in polygon; `poly` is [{x, y}] (the Lasso's loop) */
+export function pointInPolygon(x, y, poly) {
+  let inside = false
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = poly[i], b = poly[j]
+    if ((a.y > y) !== (b.y > y) && x < ((b.x - a.x) * (y - a.y)) / (b.y - a.y) + a.x) inside = !inside
+  }
+  return inside
+}
+
+/* the segment nearest (px, py): { index, t, dist }, index the segment's first node */
+export function nearestSegment(nodes, closed, px, py) {
+  const count = nodes.length - 1 + (closed ? 1 : 0)
+  let best = null
+  for (let i = 0; i < count; i++) {
+    const hit = nearestSegmentT(nodes[i], nodes[(i + 1) % nodes.length], px, py)
+    if (!best || hit.dist < best.dist) best = { index: i, ...hit }
+  }
+  return best
+}
+
 /* ── dev self-check ─────────────────────────────────────────────────── */
 if (import.meta.env?.DEV) {
   const sq = [
@@ -239,4 +369,9 @@ if (import.meta.env?.DEV) {
   console.assert(sp.mid.x === 20 && sp.mid.y === 10 && sp.mid.in === null, 'splitSegment straight → corner mid')
   const sm = smoothNode(sq, 1, false)
   console.assert(sm.in && sm.out && sm.x === 30 && sm.y === 10, 'smoothNode handles, anchor fixed')
+  /* plan 58: a curve that bulges past its anchors is inside its bounds */
+  const arc = [{ x: 0, y: 0, in: null, out: { x: 0, y: -60 } }, { x: 100, y: 0, in: { x: 100, y: -60 }, out: null }]
+  const ab = pathBounds(arc)
+  console.assert(Math.abs(ab.minY + 45) < 0.01 && Math.abs(ab.h - 45) < 0.01 && ab.w === 100, 'pathBounds takes the curve, not the anchors')
+  console.assert(pointInPolygon(5, 5, [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 10, y: 10 }, { x: 0, y: 10 }]) && !pointInPolygon(15, 5, [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 10, y: 10 }, { x: 0, y: 10 }]), 'pointInPolygon')
 }

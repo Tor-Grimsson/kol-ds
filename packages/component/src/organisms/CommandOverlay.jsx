@@ -7,6 +7,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import Tag from '../atoms/Tag.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import { shortcutInScope } from './ShortcutsOverlay.jsx'
+import { createIndex, search } from '@kolkrabbi/kol-search'
 
 /* ONE COLUMN (2026-09-30): rows, headings and footer sit on the field's own
  * geometry — the p-2 inset, then the md control's 1px ring + 16px pad — so
@@ -66,18 +67,20 @@ export function HighlightMatch({ label, query, ranges }) {
  * the mode only sets the footer's words and, for `shortcuts`, where the rows come from. */
 /* `go` was `search` under another placeholder — folded into it (user 2026-10-18); still accepted as its old name */
 const MODE_LABEL = { search: 'Go to page', add: 'Add' }
-const MODE_PLACEHOLDER = { search: 'Search…', add: 'Add…' }
+const MODE_PLACEHOLDER = { search: 'Search…', add: 'Add…', shortcuts: 'Search shortcuts…' }
 
 /* THE KEYMAP AS FOLDS (user 2026-10-18: *"shortcuts doesnt make any sense in command overlay, it should just be
  * shortcuts fold"*): this page's sections (plus those with no `routes`) as fold rows under "Shortcuts", each opening
- * its keys in place — label left, combo right, never run. The index keeps two keys with one label apart. */
+ * its keys in place — label left, combo right, run only when the key brings a `run`. The index keeps two keys with one label apart. */
 function shortcutFolds(shortcuts, path) {
   return shortcuts.filter((s) => shortcutInScope(s, path)).map((s) => ({
     /* EVERY section starts OPEN (user 2026-10-23: *"you should see the shortcuts expanded, not choose navigate or
      * help, so expand all should be collapse all, with expanded the default"*) — the footer reads Collapse all on
      * open and folds them all in one press. Until then only a section with matching `routes` opened. */
     id: `cat:${s.section}`, label: s.section, group: 'Shortcuts', open: true,
-    items: (s.items ?? []).map((it, i) => ({ id: it.id ?? `${i}:${it.label}`, label: it.label, hint: it.combo ?? it.keys })),
+    /* a key that brings its own `run` keeps it: Enter on the row runs it (ShortcutsSheetFromKol, kol-fxr 2026-12-09; the
+     * grouped build already reads `r.run`, the fold dropped it). A key with none is read only, as before. */
+    items: (s.items ?? []).map((it, i) => ({ id: it.id ?? `${i}:${it.label}`, label: it.label, hint: it.combo ?? it.keys, ...(typeof it.run === 'function' ? { run: it.run } : {}) })),
   }))
 }
 
@@ -232,14 +235,41 @@ function MatchLabel({ label, query, ranges }) {
   if (at < 0) return label
   return <>{label.slice(0, at)}<span className="underline decoration-2 underline-offset-[3px]">{label.slice(at, at + query.length)}</span>{label.slice(at + query.length)}</>
 }
+/* A KEY ROW'S HINT (plan-2026-12-08-shortcuts-search 2.1): keys are caps, words are words. One combo, or a run of chords
+ * ("⌘B ⌘I ⌘K ⌘S", "⌘K, /"), draws a cap group per chord; anything with a word in it ("S, or ⌥S while writing", "right-click a
+ * selection") is set in the row's own type, never as code. */
+const CHORD = /^[⌘⇧⌥⌃]*(?:[^\s\w⌘⇧⌥⌃]|[A-Za-z0-9]|Esc|Enter|Return|Tab|Space|Delete|Backspace|Home|End|PgUp|PgDn|F\d{1,2})$/
+/* a modifier written apart from its key ("⌘ K", the workshop's) joins it; commas and spaces part the chords */
+const chordsOf = (s) => s.replace(/([⌘⇧⌥⌃])\s+/g, '$1').split(/[\s,]+/).filter(Boolean)
+export const isChordRun = (s) => typeof s === 'string' && (isKeyCombo(s) || chordsOf(s).every((t) => CHORD.test(t)))
+function KeyHint({ hint }) {
+  if (!isChordRun(hint)) return <span className="kol-command-hint kol-command-hint--words max-w-1/2 shrink-0 truncate pl-3">{hint}</span>
+  const runs = isKeyCombo(hint) ? [hint] : chordsOf(hint)
+  return <span className="flex shrink-0 items-center gap-1.5 pl-3">{runs.map((k, i) => <KbdKeys key={i} keys={k} size="md" />)}</span>
+}
+/* the keys that match a typed query, best first (kol-search over a key's label, its section and its combo) */
+function matchKeys(rows, query) {
+  /* a section's keys and a flat sheet's own rows alike */
+  const keys = rows.flatMap((f) => (Array.isArray(f.items) ? f.items.map((c) => ({ ...c, id: `${f.id}/${c.id}`, section: f.label })) : [f]))
+  const index = createIndex(keys.map((k, i) => ({ id: i, title: String(k.label ?? ''), keywords: [k.section, k.hint].filter(Boolean).map(String), key: k })), { smart: [] })
+  return search(index, query).results.map((r) => r.item.key)
+}
 const FootKey = ({ k, children }) => <span className="flex items-center gap-1"><KbdKeys size="sm" keys={k} />{children}</span>
 /* a fold's rows indented to its label: the row's 12 inset, the 20 icon and its 12 gap */
 const FOLD_INDENT = { paddingLeft: 'calc(var(--kol-spacing-3) * 2 + 20px)' }
 /* md: the row's 4 inset, the glyph's 24 box and its 8 gap */
 const FOLD_INDENT_MD = { paddingLeft: 36 }
 
-function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQueryChange, placeholder = 'Search tools, actions, pages…', tabs = [], tab, onTab, groups = [], active = -1, onActive, onSelect, empty, mark = '⌘K', size = 'lg', 'aria-label': ariaLabel , enterWord, emptyEnterWord, onEmptyEnter, onBack, backLabel = 'Back', more, head, body }) {
-  const field = mode !== 'shortcuts'
+function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQueryChange, placeholder = 'Search tools, actions, pages…', tabs = [], tab, onTab, groups = [], active = -1, onActive, onSelect, empty, mark = '⌘K', size = 'md', 'aria-label': ariaLabel , enterWord, emptyEnterWord, onEmptyEnter, onBack, backLabel = 'Back', more, head, body }) {
+  /* THE KEYMAP HAS THE FIELD (his, 2026-11-28 in kol-fxr: "didnt we have search available in shortcuts?"; into the DS
+   * 2026-12-08, plan-2026-12-08-shortcuts-search 1.1). Empty, the sheet is its folds; typed, the keys that match, best
+   * first, in one group. The host may keep the query (`query`, `onQueryChange`); without them the sheet keeps its own. */
+  const keymap = mode === 'shortcuts'
+  const field = true
+  const [ownQuery, setOwnQuery] = useState('')
+  if (keymap && !onQueryChange) query = ownQuery
+  const setQuery = keymap && !onQueryChange ? (v) => { setOwnQuery(v); onActive?.(0) } : onQueryChange
+  useEffect(() => { if (!open) setOwnQuery('') }, [open])
   const md = size === 'md'
   const input = useRef(null)
   const panel = useRef(null)
@@ -250,7 +280,8 @@ function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQ
   const toggle = (id, on) => setOpened((o) => { const n = new Set(o); (on ?? !n.has(id)) ? n.add(id) : n.delete(id); return n })
   const allOpen = folds.length > 0 && folds.every((r) => opened.has(r.id))
   const toggleAll = () => setOpened(allOpen ? new Set() : new Set(folds.map((r) => r.id)))
-  const shown = groups.map((g) => ({
+  const typedKeys = keymap && query.trim() !== ''
+  const shown = typedKeys ? [{ title: groups[0]?.title, rows: matchKeys(groups.flatMap((g) => g.rows), query) }] : groups.map((g) => ({
     ...g,
     rows: g.rows.flatMap((r) => (Array.isArray(r.items)
       ? [{ ...r, icon: opened.has(r.id) ? 'arrow-down' : 'arrow-right', fold: true }, ...(opened.has(r.id) ? r.items.map((c) => ({ ...c, id: `${r.id}/${c.id}`, of: r.id })) : [])]
@@ -277,7 +308,11 @@ function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQ
   const pick = (r) => {
     if (!r || r.disabled) return
     if (r.fold) return toggle(r.id)
-    if (!field) { if (r.of) { toggle(r.of, false); onActive?.(at(r.of)) } return }
+    if (keymap) {
+      /* a key that can run runs; one that is only shown folds its section back, as before */
+      if (typeof r.run === 'function') { onClose?.(); r.run() } else if (r.of && !typedKeys) { toggle(r.of, false); onActive?.(at(r.of)) }
+      return
+    }
     onSelect?.(r)
   }
   const key = (e) => {
@@ -308,7 +343,9 @@ function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQ
       if (field && tabs.length) onTab?.(tabs[(now + (e.shiftKey ? -1 : 1) + tabs.length) % tabs.length].value)
     }
   }
-  const enter = rows[active]?.fold ? (opened.has(rows[active].id) ? 'Collapse' : 'Expand') : field ? (enterWord ?? 'Run') : 'Collapse'
+  const enter = rows[active]?.fold ? (opened.has(rows[active].id) ? 'Collapse' : 'Expand')
+    : keymap ? (typeof rows[active]?.run === 'function' ? 'Run' : !typedKeys && rows[active]?.of ? 'Collapse' : null)
+    : (enterWord ?? 'Run')
 
   let n = -1
   return (
@@ -317,7 +354,7 @@ function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQ
         ref={panel}
         role="dialog"
         aria-modal="true"
-        aria-label={ariaLabel ?? (field ? 'Search' : 'Shortcuts')}
+        aria-label={ariaLabel ?? (keymap ? 'Shortcuts' : 'Search')}
         data-search-panel=""
         data-kolbox-search=""
         tabIndex={field ? undefined : -1}
@@ -337,16 +374,16 @@ function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQ
                   <IconLoader name="arrow-left" size={16} />
                 </button>
               )}
-              placeholder={placeholder}
+              placeholder={keymap ? (placeholder === 'Search tools, actions, pages…' ? 'Search shortcuts…' : placeholder) : placeholder}
               aria-label="Search"
               role="combobox"
               aria-expanded={rows.length > 0}
               aria-controls={listId}
               aria-activedescendant={active >= 0 && rows[active] ? `${listId}-${active}` : undefined}
               value={query}
-              onChange={(e) => onQueryChange?.(e.target.value)}
+              onChange={(e) => setQuery?.(e.target.value)}
               onKeyDown={key}
-              slotRight={!query && mark && <KbdKeys size="sm" keys={mark} />} />
+              slotRight={!query && !keymap && mark && <KbdKeys size="sm" keys={mark} />} />
             {tabs.length > 0 && <TabsRow variant="track" tabs={tabs} value={tab} onChange={(v) => { onTab?.(v); input.current?.focus() /* typing goes on in the field after a tab is pressed */ }} className={`${md ? '' : 'h-10! '}w-full overflow-x-auto [scrollbar-width:none] [&>button]:flex-1 [&>button]:shrink-0 [&>button]:px-4`} />}
           </div>
         )}
@@ -395,7 +432,7 @@ function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQ
                         onMouseDown={(e) => e.preventDefault()}
                         onMouseEnter={() => !r.disabled && onActive?.(i)}
                         onClick={() => pick(r)}
-                        trailing={hint && (r.kbd && hint === r.hint ? <KbdKeys keys={hint} size="md" className="pl-3" /> : <span className="kol-command-hint max-w-1/2 shrink-0 truncate pl-3">{hint}</span>)}
+                        trailing={hint && (r.kbd && hint === r.hint ? <KeyHint hint={hint} /> : <span className="kol-command-hint max-w-1/2 shrink-0 truncate pl-3">{hint}</span>)}
                         {...(r.of ? { style: md ? FOLD_INDENT_MD : FOLD_INDENT } : md ? { style: { paddingLeft: 4 } } : {})}
                       />
                     )
@@ -406,7 +443,7 @@ function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQ
             <div role="separator" className="kol-command-rule mt-2 h-px shrink-0" />
             <footer className="kol-command-foot flex h-10 shrink-0 items-center gap-4 px-4">
               {rows.length > 1 && <FootKey k="↑↓">Navigate</FootKey>}
-              {rows.length > 0 && <FootKey k="↵">{enter}</FootKey>}
+              {rows.length > 0 && enter && <FootKey k="↵">{enter}</FootKey>}
               {rows.length === 0 && query && emptyEnterWord && <FootKey k="↵">{emptyEnterWord}</FootKey>}
               <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={onClose} className="outline-none">
                 <FootKey k="Esc">Close</FootKey>
@@ -448,11 +485,11 @@ function CommandOverlayFromResults({ results, mode, ...props }) {
 }
 
 /* WHO KEEPS THE LIT ROW (one build since plan-2026-12-08-default-on-roles 9.1): with `groups`, or `mode="commands"` (the
- * command list from `results`), the host does (`active`, `tab`); without them it is kept here over `results` and
+ * command list from `results`), the host does (`active`, `tab`); or `active` beside `results`, the host keeps it too; without them it is kept here over `results` and
  * `suggestions` (`CommandOverlaySelf`). Either way the grouped build draws. The old theme words in `variant` are accepted
  * and mean the host keeps the row while passing `results` (on the retirement ledger); they pick no look. Folio's own search modal and command list went to _tmp/2026-11-29-one-set-fold/. */
 const THEME_WORDS = ['kolbox', 'folio']
 export default function CommandOverlay(props) {
-  if (props.groups == null && props.mode !== 'commands' && !THEME_WORDS.includes(props.variant)) return <CommandOverlaySelf {...props} />
+  if (props.groups == null && props.mode !== 'commands' && props.active === undefined && !THEME_WORDS.includes(props.variant)) return <CommandOverlaySelf {...props} />
   return props.results ? <CommandOverlayFromResults {...props} /> : <CommandOverlayGrouped {...props} />
 }

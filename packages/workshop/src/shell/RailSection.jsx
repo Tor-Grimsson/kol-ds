@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { IconLoader } from '@kolkrabbi/kol-component'
+import { IconLoader, NavRow } from '@kolkrabbi/kol-component'
 
 /**
  * RailSection — THE rail ladder. One component owns every rail header, at
@@ -83,23 +83,21 @@ export default function RailSection({
 
   /* The step decides the class. This is the single line that used to live at
    * four call sites in two rails, spelled differently at each. */
-  const headerClass = level === 1
-    ? 'shell-sidebar-toggle kol-doc-eyebrow'
-    : 'shell-nav-group-header kol-mono-14'
+  /* L1 is the rail's section label (5.2, 2026-12-09: KOL's label type, not the uppercase mono eyebrow); L2 is drawn
+   * by NavRow below and wears no class of its own */
+  const headerClass = 'shell-rail-label kol-ui-label'
 
   /* A static header is not a button and must not claim to be one. It still
    * wears the same box — `.shell-sidebar-label` shares L1's rule. */
-  const staticClass = level === 1
-    ? 'shell-sidebar-label kol-doc-eyebrow'
-    : 'shell-nav-group-header kol-mono-14'
+  const staticClass = 'shell-rail-label kol-ui-label'
 
   /* L2 only. At L1 the caret is not drawn (user ruling) — the row is still the
    * toggle, so the affordance exists, it just isn't a glyph. */
   const chevron = level === 2 && collapsible && IconComponent ? (
     <IconComponent
       name="chevron-right"
-      size={12}
-      className={`transition-transform ${isCollapsed ? '' : 'rotate-90'}`}
+      size={16}
+      className={`shrink-0 transition-transform ${isCollapsed ? '' : 'rotate-90'}`}
     />
   ) : null
 
@@ -109,13 +107,12 @@ export default function RailSection({
    * there is nothing else on screen to say the category holds anything. */
   const hasCount = count !== undefined && count !== null
   const countNode = level === 2 && hasCount
-    ? <span className="kol-mono-14 text-subtle">({count})</span>
+    ? count
     : level === 1 && collapsible && isCollapsed && hasCount
       ? <span className="text-subtle">({count})</span>
       : null
-  const l1State = level === 1 && collapsible && IconComponent ? (
-    <IconComponent name="chevron-right" size={12} className={`transition-transform text-subtle ${isCollapsed ? '' : 'rotate-90'}`} />
-  ) : null
+  /* L1 draws no chevron (fxr's docs rail): the label is the toggle */
+  const l1State = null
 
   /* L1 EYEBROW IS ONE GESTURE (user ruling 2026-08-09, repealing the
    * 2026-08-01 label-door at L1): the whole row toggles BOTH ways — a label
@@ -147,19 +144,36 @@ export default function RailSection({
     <>
       {/* the label truncates like a row does (W4, 2026-09-30: long set names wrapped to two lines) */}
       <span className="flex items-center gap-2 min-w-0">
-        {chevron}
-        {/* L2 rows without a caret keep the caret's width as space, so an
-          * expandable row and a childless one share a left edge. */}
-        {level === 2 && !chevron && <span aria-hidden="true" style={{ width: 12 }} />}
+        {/* THE CHEVRON TRAILS (plan-2026-12-08-ds-owns-the-ui 4.6, 2026-12-09: fxr's docs rail, his screenshot): the row
+          * opens with its glyph and label, and ends with a plain count and the chevron */}
         {glyph}
         {labelNode}
       </span>
       <span className="flex items-center gap-2 shrink-0">
         {countNode}
+        {chevron}
         {l1State}
       </span>
     </>
   )
+
+  /* L2 IS A NavRow (5.2): the glyph, the label (its own link), a plain count, the chevron at the right. A div, because
+   * the label may be a Link and an anchor inside a button is invalid markup */
+  if (level === 2) {
+    if (!collapsible && to) return <NavRow href={to} linkComponent={Link} icon={glyph} label={label} count={hasCount ? count : undefined} onClick={onNavigate} />
+    return (
+      <div>
+        {/* the wrapper is the hook a rail's stylesheet takes (the right rail draws no group rows) */}
+        <div className="shell-rail-group">
+          <NavRow as="div" role={collapsible ? 'button' : undefined} tabIndex={collapsible ? 0 : undefined} aria-expanded={collapsible ? !isCollapsed : undefined}
+            icon={glyph} label={labelNode} count={hasCount ? count : undefined} trailing={chevron} className={collapsible ? 'cursor-pointer' : ''}
+            onClick={collapsible ? toggle : undefined}
+            onKeyDown={collapsible ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (toggle) toggle() } } : undefined} />
+        </div>
+        {!isCollapsed && children}
+      </div>
+    )
+  }
 
   if (!collapsible) {
     /* A step with nothing to expand is not a section — it is a row that goes
@@ -172,7 +186,6 @@ export default function RailSection({
       return (
         <Link to={to} className={staticClass} onClick={onNavigate}>
           <span className="flex items-center gap-2">
-            {level === 2 && <span aria-hidden="true" style={{ width: 12 }} />}
             {label}
           </span>
           {countNode}

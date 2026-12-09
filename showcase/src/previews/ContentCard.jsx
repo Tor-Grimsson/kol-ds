@@ -86,6 +86,14 @@ const grid = 'grid w-full grid-cols-3 items-start gap-4'
 const kind = (v) => (v === 'canvas' ? { variant: 'showcase', layout: 'canvas' } : { variant: v })
 const caption = (t) => <span className="kol-mono-12 text-meta">{t}</span>
 
+/* the record card that is picked, not entered, on a press (`onSelect`, `selected`), in a book's own shape (`ratio`): the
+ * cover fills the card and the foot lies over its bottom edge; the star shows on hover, focus or selection */
+function PickedRecord() {
+  const [on, setOn] = useState(true)
+  const [starred, setStarred] = useState(false)
+  return <ContentCard file={{ id: 'b', name: 'Composition 02', modified: Date.now() - 26 * 36e5, size: '12 chapters', starred }} ratio="5 / 7" selected={on} onSelect={() => setOn((v) => !v)} onOpen={() => {}} onStar={() => setStarred((v) => !v)} />
+}
+
 function Specimens({ variant }) {
   if (variant === 'file') return (
     <div className={grid}>
@@ -176,6 +184,6 @@ export default function ContentCardPreview({ variant = 'file', state = 'specimen
   /* record (kolbox's FileCard, the card a `file` draws since plan-2026-11-29-one-set-fold W5) */
   /* book (apps/folio's cover card, plan-2026-12-06-folio-home W1.1): the cover over its title, meta and label; the card links */
   if (variant === 'folio') return <div className="flex w-[420px] gap-6">{['The Waves', 'A Room of One’s Own'].map((t, i) => <ContentCard key={t} variant="book" href="#" media={<div className="aspect-[201/282] w-full" style={{ background: ['#a9c3d9', '#d9806b'][i] }} />} title={t} meta="Virginia Woolf" label="Fiction" />)}</div>
-  if (variant === 'record') return <div className="w-[356px]"><ContentCard file={{ id: 'a', name: 'Composition 01', modified: Date.now() - 2 * 36e5, size: '1.2 MB', mark: { icon: 'desktop', label: 'Editor' } }} onDownload={() => {}} onSettings={() => {}} onRemove={() => {}} /></div>
+  if (variant === 'record') return <div className="flex items-start gap-4"><div className="w-[356px]"><ContentCard file={{ id: 'a', name: 'Composition 01', modified: Date.now() - 2 * 36e5, size: '1.2 MB', mark: { icon: 'desktop', label: 'Editor' } }} onDownload={() => {}} onSettings={() => {}} onRemove={() => {}} /></div><div className="w-[240px]"><PickedRecord /></div></div>
   return state === 'specimens' ? <Specimens variant={variant} /> : <PropState variant={variant} state={state} />
 }

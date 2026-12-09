@@ -60,6 +60,8 @@ export function usePopover({
   flipPadding = 8,
   shiftPadding = 8,
   matchReferenceWidth = false,
+  clampHeight = false,
+  shiftCross = false,
   click = true,
   hover = false,
   hoverDelay = { open: 400, close: 100 },
@@ -70,7 +72,13 @@ export function usePopover({
 } = {}) {
   const middleware = [offsetMw(offset)]
   if (flip) middleware.push(flipMw({ padding: flipPadding }))
-  middleware.push(shiftMw({ padding: shiftPadding }))
+  /* `shiftCross` (kol-fxr 2026-12-09): also back on screen across its side, for a child menu on a phone, where neither
+     side of its parent has room (it sat at x -71). It may then lie over its parent */
+  middleware.push(shiftMw({ padding: shiftPadding, crossAxis: shiftCross }))
+  /* `clampHeight` (kol-fxr 2026-12-09): the panel is never taller than the room it has where it opened; Menu's rows
+     scroll inside. The theme's cap was the window less 16 whatever the panel's top, so a menu opened at 50 on a phone ran
+     34 past the foot. */
+  if (clampHeight && !matchReferenceWidth) middleware.push(sizeMw({ padding: 8, apply({ elements, availableHeight }) { elements.floating.style.maxHeight = `${Math.max(0, Math.floor(availableHeight))}px` } }))
   if (matchReferenceWidth) {
     middleware.push(
       sizeMw({
@@ -421,7 +429,8 @@ function TooltipOn({ label, shortcut, placement, offset = 6, delay, children, tr
       }
     } else {
       const railEl = w0.closest('[data-rail]')
-      const inHead = !!w0.closest('[data-rail-head]')
+      /* a rail's head is marked either way (a section's `data-rail-head`, HomeRail's and folio's `data-rail-header`) */
+      const inHead = !!w0.closest('[data-rail-head], [data-rail-header]')
       const rail = railEl?.getBoundingClientRect()
       /* inside a rail the tip stands level with its trigger, at its left, so it never sits over a section's divider */
       if (rail && !inHead && r.left - offset - w >= rail.left + TIP_EDGE) { x = r.left - offset - w; y = r.top + r.height / 2 - h / 2; side = 'left' }

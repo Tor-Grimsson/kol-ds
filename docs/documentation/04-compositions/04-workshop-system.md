@@ -100,7 +100,7 @@ barrel and `./engine` re-export the same names so nothing breaks. Self-checks: `
   state and lives in the URL; the scope row and the facets (kind · category · tags) write `in:` ·
   `kind:` · `cat:` · `tag:` tokens back into it; "read as" chips remove a token. Without
   `searchPath`, Enter keeps the older in-place tag browser.
-- **`settings`** — sections the consumer adds to the Settings tab of the hub's rail (gear, `,`), under the
+- **`settings`** — sections the consumer adds to the Settings tab of the settings window (gear, `⌘,`; `HubSettingsRail frame="window"` since 2026-12-09), under the
   shell's own: the two bars, the rails, the search **Scope** (All · This · Pick, Pick a switch per space; 2026-10-29,
   `kol-workshop` 0.44.0) — quick search, `SearchPage` and the tab bar cover only the scoped spaces, the active space's
   tab always stays, an old `limitToSpace` reads as This. Remembered per viewer. The rail is
@@ -173,14 +173,18 @@ Lifted from `kol-monorepo/apps/web`: `components/shell/*`, `components/workshop/
 
 | Key | Does |
 |---|---|
-| `⌘K` · `/` | search |
+| `⌘K` | search |
+| `/` | the left rail's filter (search when the rail is hidden) |
 | `S` · `?` | the shortcuts sheet |
-| `,` | settings |
+| `⌘,` | the settings window (the bare `,` went 2026-12-09) |
 | `[` · `]` | hide or show the left · right rail (remembered) |
 | `C` | fold or open every chapter in every rail (`RAIL_FOLD_EVENT`) |
 | showcase: `F` | show or hide the frontmatter, remembered per kind of page |
 
 ## Rails
+
+In both skins (2026-12-09) the frame is kol-fxr's docs, and every rail row is KOL `NavRow` (`RailRow`, `RailSection`'s group row): the left rail at the page's edge, `--kol-docs-rail-w` (264) wide, rows 28 high with the glyph, a plain count and the chevron at the right; the right rail `--kol-rail-docked-w` (240), a list on a 1px line with the row in view on an accent line. `ShellLayout bar="docs"` draws one 72 bar (mark, the spaces as tabs, the tools as one joined icon group: search, the host's `barTools`, settings, the mode) in place of the two-row header. `/` focuses the filter; `⌘K` is search. The left rail opens with a Filter field that narrows the tree (`ShellRailFilterContext`, `pruneRoutes`). `ShellLayout` takes `display` for the window's Display section; `{ styleDefault: 'kolbox' }` names the skin the app opens in.
+
 
 The rails resize: a 6px grip on the edge facing the page (200–420px, remembered, double-click
 resets), through `--kol-shell-nav-w` / `--kol-shell-toc-w`. The right rail lists **the page's own

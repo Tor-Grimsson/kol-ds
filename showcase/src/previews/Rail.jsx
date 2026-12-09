@@ -21,10 +21,12 @@ export default function RailPreview({ variant = 'default' }) {
   const [open, setOpen] = useState(false)
   const [side, setSide] = useState('left')
   const [docked, setDocked] = useState(true)
+  const [grab, setGrab] = useState(false)
   return (
     <div className="flex w-full flex-col gap-6">
       <div className="flex flex-wrap items-center gap-3">
         {['left', 'right', 'top', 'bottom'].map((s) => <Button key={s} onClick={() => { setSide(s); setOpen(true) }}>Over · {s}</Button>)}
+        <Button onClick={() => setGrab(true)}>Over · bottom · grabber</Button>
         <Button tone="ghost" onClick={() => setDocked((v) => !v)}>{docked ? 'Collapse' : 'Expand'} the bottom rail</Button>
       </div>
       <div className="flex h-72 flex-col overflow-hidden rounded border border-fg-08">
@@ -37,6 +39,10 @@ export default function RailPreview({ variant = 'default' }) {
         <nav className="flex flex-col gap-1">
           {LINKS.map((label) => <a key={label} href="#" onClick={(e) => e.preventDefault()} className="kol-mono-14 rounded px-2 py-2 text-fg-64 no-underline transition-colors hover:bg-fg-04 hover:text-emphasis">{label}</a>)}
         </nav>
+      </Rail>
+      {/* `grabber` (kol-fxr's BottomRail): the handle and the centred title, a drag down past 80 closes it */}
+      <Rail side="bottom" grabber open={grab} onClose={() => setGrab(false)} header="Comments" height="calc(100% - 118px)" edge={false} shadow={false}>
+        <p className="mt-16 text-center text-[13px] leading-[26px] text-oq-64">Give feedback, ask a question, or just leave a note.</p>
       </Rail>
       <Kit />
     </div>

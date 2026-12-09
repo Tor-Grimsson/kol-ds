@@ -267,9 +267,13 @@
 /* THE STEP (plan-2026-12-08-one-build-per-control 2.3): what xs, sm, md and lg MEAN for a pressable control and a small
    field, with the glyph that sits in a cell of it (alone, and beside a label) and the inset at its sides. Button, the
    Dropdown's trigger, the icon button, the small control shell and Input read these; none reads a size from a skin.
-   `--kol-ctl-*` stays the fixed ladder for everything else, the same in every skin. */
+   `--kol-ctl-*` stays the fixed ladder for everything else, the same in every skin.
+   ONE LADDER FOR BOTH SKINS (plan-2026-12-09-folio-review-2 11.1; his "default can follow workbox"): 24, 24, 24 and 32,
+   one glyph step, 12 at the sides and one control text, Kolbox's. Default's were 22, 24, 32 and 40 with a glyph, a
+   padding and a text step each, so a size an app picked on Kolbox, where they all look alike, showed on Default. The
+   skins differ in font and colour, not size. A finger keeps Default's larger steps (the block after this one). */
 :root {
-  --kol-size-xs: var(--kol-ctl-xs); --kol-size-sm: var(--kol-ctl-sm); --kol-size-md: var(--kol-ctl-md); --kol-size-lg: var(--kol-ctl-lg);
+  --kol-size-xs: var(--kol-ctl-24); --kol-size-sm: var(--kol-ctl-24); --kol-size-md: var(--kol-ctl-24); --kol-size-lg: var(--kol-ctl-32);
   /* @deprecated 2026-12-08 → --kol-size-xs */
   --kol-rung-xs: var(--kol-size-xs);
   /* @deprecated 2026-12-08 → --kol-size-sm */
@@ -278,16 +282,29 @@
   --kol-rung-md: var(--kol-size-md);
   /* @deprecated 2026-12-08 → --kol-size-lg */
   --kol-rung-lg: var(--kol-size-lg);
-  --kol-glyph-solo-xs: 12px; --kol-glyph-solo-sm: 16px; --kol-glyph-solo-md: 20px; --kol-glyph-solo-lg: 24px;
-  --kol-glyph-adj-xs: 10px;  --kol-glyph-adj-sm: 16px;  --kol-glyph-adj-md: 16px;  --kol-glyph-adj-lg: 18px;
-  --kol-ctl-px-xs: 8px;      --kol-ctl-px-sm: 12px;     --kol-ctl-px-md: 16px;     --kol-ctl-px-lg: 20px;
+  --kol-glyph-solo-xs: 16px; --kol-glyph-solo-sm: 16px; --kol-glyph-solo-md: 16px; --kol-glyph-solo-lg: 20px;
+  --kol-glyph-adj-xs: 16px;  --kol-glyph-adj-sm: 16px;  --kol-glyph-adj-md: 16px;  --kol-glyph-adj-lg: 16px;
+  --kol-ctl-px-xs: 12px;     --kol-ctl-px-sm: 12px;     --kol-ctl-px-md: 12px;     --kol-ctl-px-lg: 12px;
   /* THE CONTROL TEXT (plan-2026-12-08-default-on-roles 8.1): the type a control of that size sets its label in. Button,
      the tabs, the Dropdown's field and an option row read these; a skin sets them here, beside its density. */
   --kol-ctl-font: var(--kol-font-family-mono); --kol-ctl-weight: 400; --kol-ctl-ls: normal;
-  --kol-ctl-text-xs: var(--kol-ramp-size-t10); --kol-ctl-text-lh-xs: var(--kol-ramp-line-height-t10);
+  /* THE ROW FONT (plan-2026-12-09-folio-review-2 7.1): a list row's face, the skin's as its control font is. Default had
+     none, so NavRow's rows read Inter beside mono controls; mono, as media's rows on Default */
+  --kol-ui-row-font: var(--kol-font-family-mono);
+  /* and the UI text roles' faces (plan-2026-12-09-folio-review-2 11.5; his "why is this in inter in default?"): a
+     title, a section head, a label, a caption and body text in app chrome had no face on Default, so each fell back to
+     Inter beside mono rows and controls */
+  --kol-ui-title-font: var(--kol-font-family-mono); --kol-ui-section-font: var(--kol-font-family-mono); --kol-ui-label-font: var(--kol-font-family-mono);
+  --kol-ui-help-font: var(--kol-font-family-mono); --kol-ui-body-font: var(--kol-font-family-mono); --kol-ui-document-font: var(--kol-font-family-mono);
+  /* one control text at every step, the one `sm` read (11.1) */
+  --kol-ctl-text-xs: var(--kol-ramp-size-l6);  --kol-ctl-text-lh-xs: var(--kol-ramp-line-height-l6);
   --kol-ctl-text-sm: var(--kol-ramp-size-l6);  --kol-ctl-text-lh-sm: var(--kol-ramp-line-height-l6);
-  --kol-ctl-text-md: var(--kol-ramp-size-l5);  --kol-ctl-text-lh-md: var(--kol-ramp-line-height-l5);
-  --kol-ctl-text-lg: var(--kol-ramp-size-l4);  --kol-ctl-text-lh-lg: var(--kol-ramp-line-height-l4);
+  --kol-ctl-text-md: var(--kol-ramp-size-l6);  --kol-ctl-text-lh-md: var(--kol-ramp-line-height-l6);
+  --kol-ctl-text-lg: var(--kol-ramp-size-l6);  --kol-ctl-text-lh-lg: var(--kol-ramp-line-height-l6);
+}
+/* a finger on Default keeps the fixed ladder's touch steps (32, 32, 36, 40); Kolbox's block below is 24 on every pointer */
+@media (pointer: coarse) {
+  :root { --kol-size-xs: var(--kol-ctl-xs); --kol-size-sm: var(--kol-ctl-sm); --kol-size-md: var(--kol-ctl-md); --kol-size-lg: var(--kol-ctl-lg); }
 }
 /* DENSITY IS THE SKIN'S, HERE AND ONLY HERE: Kolbox's steps are 24, 24, 24 and 32 (its one control height, and the 32 of
    ButtonControlSize32), on every pointer. A skin sets these and nothing else about a control's size. */
@@ -301,11 +318,14 @@
   --kol-rung-md: var(--kol-size-md);
   /* @deprecated 2026-12-08 → --kol-size-lg */
   --kol-rung-lg: var(--kol-size-lg);
-  --kol-glyph-solo-xs: 16px; --kol-glyph-solo-sm: 16px; --kol-glyph-solo-md: 16px; --kol-glyph-solo-lg: 20px;
-  --kol-glyph-adj-xs: 16px;  --kol-glyph-adj-sm: 16px;  --kol-glyph-adj-md: 16px;  --kol-glyph-adj-lg: 16px;
-  --kol-ctl-px-xs: 12px;     --kol-ctl-px-sm: 12px;     --kol-ctl-px-md: 12px;     --kol-ctl-px-lg: 12px;
+  /* the glyph and padding steps are `:root`'s, the same in both skins (11.1) */
   /* Kolbox's control text is the UI text at every size (11 on 16) */
   --kol-ctl-font: var(--kol-font-family-sans); --kol-ctl-weight: var(--kol-ui-label-weight, 500); --kol-ctl-ls: var(--kol-ui-text-ls);
+  --kol-ui-row-font: var(--kol-font-family-sans);
+  /* the code block on Kolbox's grey page: the field's fill and the line (12.6) */
+  --kol-codeblock-bg: var(--kol-ui-field); --kol-codeblock-rule: var(--kol-ui-line);
+  --kol-ui-title-font: var(--kol-font-family-sans); --kol-ui-section-font: var(--kol-font-family-sans); --kol-ui-label-font: var(--kol-font-family-sans);
+  --kol-ui-help-font: var(--kol-font-family-sans); --kol-ui-body-font: var(--kol-font-family-sans); --kol-ui-document-font: var(--kol-font-family-sans);
   --kol-ctl-text-xs: var(--kol-ui-text); --kol-ctl-text-lh-xs: var(--kol-ui-text-lh);
   --kol-ctl-text-sm: var(--kol-ui-text); --kol-ctl-text-lh-sm: var(--kol-ui-text-lh);
   --kol-ctl-text-md: var(--kol-ui-text); --kol-ctl-text-lh-md: var(--kol-ui-text-lh);

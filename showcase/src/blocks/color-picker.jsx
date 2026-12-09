@@ -93,7 +93,7 @@ export default function ColorPicker() {
       </Section>
       <Divider />
       <Section label="HEX">
-        {/* ColorInputRow emits #UPPER per keystroke — only fold complete hexes into HSV */}
+        {/* ColorInputRow emits #UPPER on blur or Enter; only fold complete hexes into HSV */}
         <ColorInputRow value={fillHex} onChange={(h) => { if (/^#[0-9A-F]{6}$/.test(h)) setFill(hexToHsv(h)) }} label="Fill" />
       </Section>
     </div>

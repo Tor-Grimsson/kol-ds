@@ -103,6 +103,8 @@ import { Input, Menu } from '@kolkrabbi/kol-component'
  * @param {'toolbar'|'phone'} variant  THE EDITOR'S TWO (kolbox's, plain variants since plan-2026-11-29-one-set-fold W4 run 2):
  *                              `toolbar` the transport on ToolRail's dock (play, pause, rewind, stop, the time, loop and its
  *                              length), `phone` the phone's page nav (four slots in a pill and More); see below
+ * @param {boolean} labels      with `phone`: kol-fxr's tab bar, the glyph over the label (PhoneNavTabs below); up to five in
+ *                              the bar, more than five the first four and More listing the rest. Items take `size` (the glyph)
  */
 export const APP_FLOAT_NAV_VARIANTS = {
   /* `mobile` was PhoneNav's `nav` (user ruling 2026-10-30: renamed so it is not reached for off mobile); there is no `nav` */
@@ -127,7 +129,7 @@ const THEME_WORDS = { kolbox: (p) => (p.transport ? 'toolbar' : 'phone'), folio:
 export default function AppFloatNav(props) {
   const v = Object.hasOwn(THEME_WORDS, props.variant ?? '') ? THEME_WORDS[props.variant](props) : props.variant
   if (v === 'toolbar') return <TransportToolbar {...props} />
-  if (v === 'phone') return <PhoneNavPhone {...props} />
+  if (v === 'phone') return props.labels ? <PhoneNavTabs {...props} /> : <PhoneNavPhone {...props} />
   return v === 'transport' ? <Transport {...props} /> : <FloatNav {...props} />
 }
 
@@ -457,7 +459,7 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
  * Timeline slot (`onTimeline`, lit while `timeline` is up) and `more` (further slots). The length commits on Enter or
  * blur; a unit is part of the value. kolbox's words, no twin in the default transport's props: playing, time, loop,
  * loopLength, timeline, onPlay(on), onRewind, onStop, onLoop(on), onLoopLength(seconds), onTimeline, more. */
-function TransportToolbar({ playing = false, time = 0, loop = false, loopLength = 4, timeline = false, onPlay, onRewind, onStop, onLoop, onLoopLength, onTimeline, more, className = '' }) {
+function TransportToolbar({ playing = false, time = 0, loop = false, loopLength = 4, timeline = false, onPlay, onRewind, onStop, onLoop, onLoopLength, onTimeline, more, rewindLabel = 'Rewind', className = '' }) {
   const length = `${loopLength} s`
   const commit = (e) => {
     const n = parseFloat(e.target.value)
@@ -488,7 +490,7 @@ function TransportToolbar({ playing = false, time = 0, loop = false, loopLength 
     >
       <ToolRailSlot icon="play" label="Play" lit={playing} onClick={() => onPlay?.(true)} />
       <ToolRailSlot icon="pause" label="Pause" lit={!playing} onClick={() => onPlay?.(false)} />
-      <ToolRailSlot icon="rewind" label="Rewind" onClick={onRewind} />
+      <ToolRailSlot icon="rewind" label={rewindLabel} onClick={onRewind} />
       <ToolRailSlot icon="stop" label="Stop" onClick={onStop} />
       <span className="kol-transport-time w-16 px-2 tabular-nums">{time.toFixed(2)} s</span>
     </ToolRail>
@@ -519,8 +521,10 @@ const SlotPhone = ({ icon, label, lit, onClick, round = false, refEl, Glyph = Ic
   </Tooltip>
 )
 
-function PhoneNavPhone({ items = [], currentPath = '/', iconComponent: Glyph }) {
+function PhoneNavPhone({ items = [], currentPath = '/', onNavigate, iconComponent: Glyph }) {
   const [open, setOpen] = useState(false)
+  /* a row runs its `onPress`, else routes to its `path` (2026-12-09: a path-only row did nothing) */
+  const go = (r) => (r.onPress ? r.onPress() : onNavigate?.(r.path))
   const moreRef = useRef(null)
   const active = items.find((r) => phoneAt(r, currentPath))
   const inBar = items.slice(0, PHONE_IN_BAR)
@@ -528,7 +532,7 @@ function PhoneNavPhone({ items = [], currentPath = '/', iconComponent: Glyph }) 
   return (
     <nav aria-label="Pages" className="kol-phone-nav pointer-events-none fixed inset-x-0 bottom-4 z-40 flex items-center justify-center gap-2 pb-[env(safe-area-inset-bottom)] *:pointer-events-auto" data-rail-phone>
       <div className={`kol-phone-nav-pill flex h-[66px] items-center gap-1 rounded-full p-[5px] ${open ? 'invisible' : ''}`} data-rail-phone-pill>
-        {inBar.map((r) => <SlotPhone key={r.path} icon={r.icon} label={r.label} lit={r === active} onClick={r.onPress} Glyph={Glyph} />)}
+        {inBar.map((r) => <SlotPhone key={r.path} icon={r.icon} label={r.label} lit={r === active} onClick={() => go(r)} Glyph={Glyph} />)}
       </div>
       <SlotPhone round icon={open ? 'x' : 'more'} label={open ? 'Close' : 'More'} lit={litMore} onClick={() => setOpen((o) => !o)} refEl={moreRef} />
       <Menu
@@ -538,8 +542,46 @@ function PhoneNavPhone({ items = [], currentPath = '/', iconComponent: Glyph }) 
         placement="left-start"
         onClose={() => setOpen(false)}
         onSelect={(row) => row.run?.()}
-        groups={[{ title: 'More', rows: items.map((r) => ({ label: r.label, icon: Glyph && r.icon ? <Glyph name={r.icon} size={16} /> : r.icon, highlighted: r === active, run: r.onPress })) }]}
+        groups={[{ title: 'More', rows: items.map((r) => ({ label: r.label, icon: Glyph && r.icon ? <Glyph name={r.icon} size={16} /> : r.icon, highlighted: r === active, run: () => go(r) })) }]}
       />
+    </nav>
+  )
+}
+
+/* THE PHONE TAB BAR (`variant="phone" labels`; kol-fxr's MobileTabBar and MobileTab, Figma 413:8603 and 413:8600, lifted
+ * 2026-12-09, plan-2026-12-08-ds-owns-the-ui 3.2): the glyph over the label in a 62 high pill on oq-16 with the fg-08
+ * hairline, 21 from each side and from the foot, 6 in; a tab 52 high and at most 91 wide, the lit one on the page's ground
+ * with the label in the accent. The glyph is the item's own `size` (28 unset) in a 28 box; the label Inter 10 / 12 medium.
+ * The destinations are DATA and none is dropped: up to five sit in the bar; more than five, the first four, then More,
+ * which lists the rest (lit while open, or when the page is one of them). A tab runs its `onPress`, else routes to its
+ * `path` through `onNavigate`; it is lit by `selected`, else by the route (the longest `path` that matches `currentPath`).
+ * fxr's bar held four fixed tabs and no More, so a fifth place had nowhere to go. */
+const TABS_MAX = 5
+function PhoneNavTabs({ items = [], currentPath = '/', onNavigate, iconComponent: Glyph = IconLoader, ariaLabel = 'Tabs' }) {
+  const [open, setOpen] = useState(false)
+  const moreRef = useRef(null)
+  const overflow = items.length > TABS_MAX
+  const inBar = overflow ? items.slice(0, TABS_MAX - 1) : items
+  const rest = overflow ? items.slice(TABS_MAX - 1) : []
+  const routed = activePath(items.filter((i) => i.path != null), currentPath)
+  const isLit = (i) => i.selected ?? (i.path != null && i.path === routed)
+  const go = (i) => { setOpen(false); if (i.onPress) i.onPress(); else onNavigate?.(i.path) }
+  const tab = ({ key, icon, size = 28, label, lit, onClick, refEl }) => (
+    <button key={key} ref={refEl} type="button" aria-label={label} aria-current={lit ? 'page' : undefined} onClick={onClick} data-mobile-tab={label}
+      className={`flex h-[52px] max-w-[91px] min-w-0 flex-1 flex-col items-center justify-center gap-[2px] rounded-full outline-none ${lit ? 'bg-surface-primary' : ''}`}>
+      <span className="flex size-7 items-center justify-center"><Glyph name={icon} size={size} /></span>
+      <span className={`text-[10px] leading-[12px] font-medium whitespace-nowrap ${lit ? 'text-accent-primary' : 'text-surface-on-primary'}`}>{label}</span>
+    </button>
+  )
+  return (
+    <nav aria-label={ariaLabel} data-mobile-tab-bar
+      className="kol-phone-tabs fixed inset-x-[21px] bottom-[21px] z-40 flex h-[62px] items-center justify-between overflow-hidden rounded-full border border-(--kol-fg-08) bg-(--kol-oq-16) px-[6px] font-[family-name:var(--kol-font-family-sans)] text-surface-on-primary">
+      {inBar.map((i) => tab({ key: i.path ?? i.id ?? i.label, icon: i.icon, size: i.size, label: i.label, lit: isLit(i), onClick: () => go(i) }))}
+      {overflow && tab({ key: MORE, icon: 'more', label: 'More', lit: open || rest.some(isLit), onClick: () => setOpen((o) => !o), refEl: moreRef })}
+      {overflow && (
+        <Menu aria-label="More" anchor={moreRef} open={open} placement="bottom-end" onClose={() => setOpen(false)} onSelect={(row) => row.run?.()}
+          groups={[{ title: 'More', rows: rest.map((i) => ({ label: i.label, icon: i.icon ? <Glyph name={i.icon} size={16} /> : undefined, highlighted: isLit(i), run: () => go(i) })) }]} />
+      )}
     </nav>
   )
 }

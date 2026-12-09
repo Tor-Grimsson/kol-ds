@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { ShellLayout, ShellRail, RightRail, useTagMode, usePageMetaValue, TagPath, SHELL_SCROLL_ROOT } from '@kolkrabbi/kol-workshop'
 import { buildTagCounts, cleanTitle } from '@kolkrabbi/kol-markdown'
-import { IconFrame, SegmentedToggle, SettingsChoice, Tooltip, useScrollSpy } from '@kolkrabbi/kol-component'
+import { IconFrame, SettingsChoice, TabsRow, Tooltip, useScrollSpy } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { useGrouping, GROUP_OPTIONS } from './grouping.jsx'
 import { useFrontmatterToggle } from './frontmatter.jsx'
@@ -289,13 +289,12 @@ function SpaceRail({ space, onNavigate, railMode }) {
         {anyComponentsAdmitted() && railMode !== 'icons' && railMode !== 'full' && (
           <div>
             {/* the category opens its page (2026-09-30) */}
-            <Link to="/components/group-by" className="shell-sidebar-label kol-doc-eyebrow block">Group by</Link>
-            <SegmentedToggle
-              options={GROUP_OPTIONS}
-              value={mode}
-              onChange={setMode}
-              size="sm"
-            />
+            <Link to="/components/group-by" className="shell-rail-label kol-ui-label block">Group by</Link>
+            {/* a TabsRow track, the settings window's two-option control (his 2026-12-09: "tabsrow", not a dropdown and
+              * not the joined mono buttons that ran the rail's full width), in the rail's 16 inset */}
+            <div className="px-4 pb-3">
+              <TabsRow variant="track" choice tabs={GROUP_OPTIONS} value={mode} onChange={setMode} ariaLabel="Group by" className="w-full" />
+            </div>
           </div>
         )}
         {/* LOOKUP leads the rail (2026-10-01): the names and values you check while building — one
@@ -363,6 +362,7 @@ function SpaceRail({ space, onNavigate, railMode }) {
 }
 
 const REPO = 'https://github.com/Tor-Grimsson/kol-ds'
+const SHOWCASE_DISPLAY = { styleDefault: 'kolbox' }
 
 export default function ShellChrome() {
   const { pathname } = useLocation()
@@ -393,6 +393,9 @@ export default function ShellChrome() {
 
   return (
     <ShellLayout
+      /* the showcase opens on Kolbox (4.6); the settings window's Style row switches it and remembers */
+      display={SHOWCASE_DISPLAY}
+      bar="docs"
       routes={routes}
       basePath="/"
       siteMark={<KolkrabbiWordmark />}
@@ -411,11 +414,7 @@ export default function ShellChrome() {
       /* GITHUB IS BACK IN THE HEADER (user ruling 2026-10-02): four glyphs — GitHub · search ·
        * settings · theme. Round 3 had moved it into the drawer's Links section. Same step and
        * variant as the shell's own three (the row law: every header glyph on one step). */
-      actions={(
-        <Tooltip label="GitHub">
-          <IconFrame name="social-github" variant="nav" size="md" href={REPO} target="_blank" rel="noreferrer" aria-label="GitHub" />
-        </Tooltip>
-      )}
+      barTools={[{ icon: 'social-github', ariaLabel: 'GitHub', onPress: () => window.open(REPO, '_blank', 'noopener,noreferrer') }]}
       settings={[{ label: 'Components', rows: [
         { id: 'group', label: 'Group by', render: () => (
           <SettingsChoice value={mode} onChange={setMode} options={GROUP_OPTIONS} />

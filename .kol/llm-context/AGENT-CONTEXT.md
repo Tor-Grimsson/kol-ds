@@ -32,6 +32,20 @@ The maintenance home + npm host + showcase for the KOL design system. See `ARCHI
 
 KOL Figma pages follow `~/.claude/skills/kol-figma/PAGE-SETUP.md` (the kol-figma skill) by default: a guide since 2026-12-04, a departure is named in the report; util parts and `doc` colours hold without exception. Read it before any Figma brief; never restate it.
 
+## 🏁 Current state (2026-12-09 night — DS-owns-the-UI closed, milestone)
+
+plan-2026-12-08-ds-owns-the-ui is CLOSED and sealed. kol-fxr draws no part that KOL has: the 48 parts and the three forks (`LayerRow`, `ColorInputRow`, the docs rail) are swapped, and fxr's docs page runs on `ReaderPage`. Two text styles, docs and article, each a set. Published: kol-theme 0.272.1, kol-component 0.429.0, kol-shell 0.150.0, kol-folio 0.3.2, kol-framework 0.82.0; `MarkdownPage` with research and site lives in kol-branding's kol-styleguide 0.34.0. Everything not built is parked in `plan-2026-12-09-ds-owns-the-ui-leftovers.md`. Logs: `session-log/2026-12-09-MILESTONE-ds-owns-the-ui.md`, `session-log/2026-12-09-ds-owns-the-ui-closed.md`.
+
+## Current state (2026-12-09 late — Figma: Media, Folio, Workshop pages)
+
+**Figma, his ruling 2026-12-09:** grab from fxr's Figma file `fxr--kol` (`uaSKxmR49yOgWg9c3fTwpi`), do not draw from scratch. The fxr parts the DS took over are drawn there; carry them into the library and correct against the code (plan-2026-12-09-figma-media-folio-workshop, last section).
+
+See `session-log/2026-12-09-figma-media-folio-workshop.md` and `plan-2026-12-09-figma-media-folio-workshop.md` (its foot logs what was not done and what was deleted). Library pages Media `3221:24459`, Folio `3382:6301`, Workshop `3384:45436` built from the live apps; retired masters on a new `_stash` page `3394:34551`. He is not satisfied with the result. Open: empty Media states, the Folio landing, the variable and component sync since 12-05, the audit on his yes. LAW from the session: dropping checks never drops a law; a brief holds only what was talked about.
+
+## Current state (2026-12-09 — showcase on the docs frame, kol-folio shipped)
+
+See `session-log/2026-12-09-showcase-on-docs-frame-and-kol-folio.md`. The showcase frame draws KOL's own rail rows, tabs and joined icon group on `--kol-page-ground`; ⌘, opens the settings window in the showcase, media and folio (`HubSettingsRail onOpen`). Published: theme 0.265.0, component 0.416.0, framework 0.81.0, shell 0.144.0, workshop 0.54.0, and the new `@kolkrabbi/kol-folio` 0.1.0 (Folio's screens out of `apps/folio`; the host passes `client` and `library`). **`apps/folio/src/lib` is record's catalogue and never goes in a package.** Gates 43 clean. All six are live on npm. Open: the type-classes plan; kol-website's `FolioFromPackage` ticket.
+
 ## Current state (2026-12-08 late — W13 on his review, then published)
 
 His review found the Media window and the search wrong against the page and fxr; W13 (13.1 to 13.9 in `plan-2026-12-08-default-on-roles`) fixed them. The window draws the page's own listing, crumb row, count line, slider and search (`MediaLibraryBrowse` `chrome={false}` and `outlets`); the search is fxr's size, its type each skin's, its rows a date line from `created` and `modified`; a settings shortcut is the skin's key mark. PUBLISHED: kol-theme 0.264.0, kol-component 0.415.0, kol-search 0.4.0, kol-workshop 0.53.0; all 43 gates clean (three drop-ready aliases dropped, the publish gate allows no failing gate). A push is due; `kol-framework` 0.80.0 is unpublished and not this session's. LAW from the review: a part closes against his picture or its sibling on the page with one look, never on one skin measured against the other. See `session-log/2026-12-08-w13-window-search-published.md`.
@@ -39,18 +53,6 @@ His review found the Media window and the search wrong against the page and fxr;
 ## Current state (2026-12-08 — size tokens renamed, Default on roles closed)
 
 One goal loop ran `plan-2026-12-08-rename-rung` and everything open in `plan-2026-12-08-default-on-roles` to the end; published the same night (entry above). The control size tokens are `--kol-size-*` (old names aliased one release) and the word is "step", with a gate. Both skins set control text roles and the selected roles (blue on Default too). One search window build; the media window draws the page's own views (`MediaLibraryBrowse chrome={false}`); one icon button hover; 12 icon frames used as buttons are Buttons; a Dropdown list row is a menu row; the tabs track's corner follows its tabs. `measure-skins.mjs` gained `--type`, `--touch`, `--nest`, `Name:variant` and the hover step. Geometry 0 on every preview, colour 0 on the five families, gates at the old 5. Owed to him: the 8.2 ruling (145 type reads that stay a skin's), his eye on the row band (12.6), the search window in the other apps and the media window. See `session-log/2026-12-08-size-tokens-and-default-on-roles-closed.md`.
-
-## Current state (2026-12-07 — Media explorer back to production, one set on both skins)
-
-`plan-2026-12-06-media-explorer-back.md` CLOSED (all W built, records done). Default's explorer and window are production's again; Kolbox is values over the same components. `MediaPicker layout="explorer"|"compact"` (the app picks by skin) shares the host's settings and rail; the explorer's tools and views are ButtonGroup icon groups, its bucket field `BucketSplit` (now a molecule). Returned focus never rings after Escape; Space never presses a clicked button. Nothing published. Open for another session: the Default tool icons look uneven to him (glyph fills differ, all 14 boxes). Log: `session-log/2026-12-07-media-explorer-back.md`.
-
-## Current state (2026-12-06 night — Media page rebuild stopped on his call)
-
-`plan-2026-12-06-media-page.md` is STOPPED: sections and doc frames on the library's Media page, about ten screens (e01 to e05), most states empty; its Status line has the exact point. The Figma half of media-one-build is reopened and its milestone retracted. Delegated Figma agents cost him about $100 for little; his support message is `docs/operations/10-figma/07-support-message-media-page.md`. Resume only on his word. Log: `session-log/2026-12-06-media-page-stopped.md`.
-
-## Current state (2026-12-06 late — Media one build: code done, Figma reopened)
-
-Media is one build: Default and Kolbox render the same components, `Slot` (new atom), `MediaViewer` (gallery, window, inline; FileQuickLook is its window alias) and `MediaPlayer`. The plans media-kolbox, media-window-fold and media-one-build are CLOSED; the Figma library has the masters and the Kolbox screens (section `3255:6003`) from the Default masters with the Kolbox mode. Surfaces: an app's page is `surface-secondary`, the ground under a canvas and a window's well `surface-primary` (fxr's own colour names retire through its ticket SurfaceNamesFromKol). Nothing published from this arc. The Figma half was reported done on false evidence and is REOPENED in `plan-2026-12-06-media-page.md` (structure, every state Default and Kolbox at desktop and phone, each screen copied from and checked against the live page, the split's menu inside the split); the milestone log is marked retracted.
 
 ## Repo standup (2026-06-15)
 

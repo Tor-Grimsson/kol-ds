@@ -3,7 +3,7 @@ export const stage = 'full'
 /* One sampler document under `data-markdown`: the toolbar's variant is the mode, nothing else on the page changes.
  * The five sets are kol-theme's kol-markdown.css (one Figma `markdown-sets/<set>` each). A mode that names no style for an
  * element leaves it on the inherited type (site's elements are article's). */
-export const variants = ['article', 'site', 'research', 'folio', 'workshop']
+export const variants = ['docs', 'article', 'site', 'research', 'folio']
 
 export default function MarkdownModesPreview({ variant = 'article' }) {
   return (

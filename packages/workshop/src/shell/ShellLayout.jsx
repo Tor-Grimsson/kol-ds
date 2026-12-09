@@ -1,8 +1,8 @@
 import { createContext, useContext, useMemo, useRef, useState, useEffect, Suspense } from 'react'
 import { Outlet, Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
-import { ShellHeader } from '@kolkrabbi/kol-framework'
-import ShellRail, { RAIL_FOLD_EVENT, ShellRailModeContext } from './ShellRail.jsx'
-import { FullscreenOverlay, IconFrame, Rail, CommandOverlay, Tooltip, useDragResize, useScrollFade } from '@kolkrabbi/kol-component'
+import { ShellHeader, useTheme } from '@kolkrabbi/kol-framework'
+import ShellRail, { RAIL_FOLD_EVENT, ShellRailFilterContext, ShellRailModeContext } from './ShellRail.jsx'
+import { Button, ButtonGroup, FullscreenOverlay, IconFrame, Input, Kbd, Rail, TabsRow, CommandOverlay, Tooltip, useDragResize, useScrollFade } from '@kolkrabbi/kol-component'
 import { HubSettingsRail } from '@kolkrabbi/kol-shell'
 import { createIndex, search } from '@kolkrabbi/kol-search'
 import { useTagMode } from '../tags/TagModeContext.jsx'
@@ -124,17 +124,27 @@ export function ShellNavColumn({ mode = 'open', children, grip, railRef }) {
   const [peek, setPeek] = useState(false)
   const icons = mode === 'icons'
   const shown = icons && !peek ? 'icons' : 'open'
+  const [q, setQ] = useState('')
   return (
     <aside
       ref={railRef}
       aria-label="Navigation"
-      className={`shell-rail shell-rail--nav kol-scroll-fade shell-sidebar-sticky hidden lg:block pt-6 md:pt-6 lg:pt-8 pb-14 ${icons ? `shell-rail--icons ${peek ? 'is-peek' : ''}` : ''}`.trim()}
+      className={`shell-rail shell-rail--nav kol-scroll-fade shell-sidebar-sticky hidden lg:block ${icons ? `shell-rail--icons ${peek ? 'is-peek' : ''}` : ''}`.trim()}
       onMouseEnter={icons ? () => setPeek(true) : undefined}
       onMouseLeave={icons ? () => setPeek(false) : undefined}
     >
-      <ShellRailModeContext.Provider value={shown}>
-        {typeof children === 'function' ? children(shown) : children}
-      </ShellRailModeContext.Provider>
+      {/* the docs rail's filter (4.6): it narrows the tree under it; Escape clears it */}
+      {shown === 'open' && (
+        <div className="shell-rail-filter">
+          <Input size="md" iconLeft="filter" aria-label="Filter" placeholder="Filter" value={q} onChange={(e) => setQ(e.target.value)}
+            onKeyDown={(e) => e.key === 'Escape' && (setQ(''), e.currentTarget.blur())} slotRight={<Kbd size="sm">/</Kbd>} className="w-full" />
+        </div>
+      )}
+      <ShellRailFilterContext.Provider value={q}>
+        <ShellRailModeContext.Provider value={shown}>
+          {typeof children === 'function' ? children(shown) : children}
+        </ShellRailModeContext.Provider>
+      </ShellRailFilterContext.Provider>
       {!icons && grip}
     </aside>
   )
@@ -174,7 +184,7 @@ const MainColumn = ({ children, fullHeight, width = 'canvas', padStart, padEnd }
  * below). The breakpoint here and the one in gridCols are one decision and
  * must not be stated twice differently. */
 const TocColumn = ({ children, grip, railRef }) => (
-  <aside ref={railRef} aria-label="Table of contents" className="shell-rail shell-rail--toc kol-scroll-fade shell-sidebar-sticky hidden xl:block pt-6 md:pt-6 lg:pt-8 pb-14">
+  <aside ref={railRef} aria-label="Table of contents" className="shell-rail shell-rail--toc kol-scroll-fade shell-sidebar-sticky hidden xl:block">
     {grip}
     {/* The width is the grid track (--kol-shell-toc-w). An empty rail still
       * holds its column (user ruling 2026-08-01): a rail that disappears
@@ -229,6 +239,8 @@ const toRow = ({ item, reasons, highlights }) => {
     group: item.within ?? item.category,
     hint: titleHit ? item.hint : (first?.hit ?? item.description ?? item.hint),
     href: item.href,
+    /* the search window's tab: the item's space */
+    tab: item.space,
     highlights: highlights.title,
     /* `action` survives the reshape — a row may run a closure instead of going somewhere */
     action: item.action,
@@ -273,12 +285,17 @@ const toSearchItem = (item, i) => ({
  *                               so it names the space you are in
  * @param {Array}  [shortcuts]   the consumer's own keys, `{ id, label, combo, key, run }` — listed
  *                               in the `S` sheet and bound by the same handler (2026-09-30)
+ * @param {'tabs'|'docs'} [bar]  `tabs` (default) the two-row ShellHeader; `docs` one bar as kol-fxr's docs draws it: the
+ *                              mark, the space's name as a tag, the spaces as tabs, the search field, the actions
+ * @param {Object}   [display]  the settings window's Display section (HubSettingsRail's): `{ styleDefault: 'kolbox' }` names
+ *                              the skin the app opens in
  * @param {Function} [renderSidebar]  `({ activeRoute, onNavigate, mode }) => node` — the space's
  *                               rail. `mode` is `open` or `icons` (the left rail's third state,
  *                               2026-10-02): every `ShellRail` reads it by itself, so `mode`
  *                               is only for what else the consumer puts in the rail
  */
-const ShellLayout = ({ routes = [], basePath = '/', brand: brandProp, siteMark, mark, brandLogoSrc, brandLogoAlt = '', renderSidebar, searchItems, searchPath, settings = [], app, brandLabel, defaultTocContent, isActive: isActiveProp, actions, shortcuts = [] }) => {
+const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand: brandProp, siteMark, mark, brandLogoSrc, brandLogoAlt = '', renderSidebar, searchItems, searchPath, settings = [], app, brandLabel, defaultTocContent, isActive: isActiveProp, actions, barTools = [], shortcuts = [] }) => {
+  const theme = useTheme()
   const [isNavDrawerOpen, setIsNavDrawerOpen] = useState(false)
   const [prefs, setPrefs] = useState(readSettings)
   /* the store is the truth — the rail keys write it directly, so a pref merges onto what is stored, never onto a stale copy */
@@ -383,12 +400,13 @@ const ShellLayout = ({ routes = [], basePath = '/', brand: brandProp, siteMark, 
    * a label names the thing the key does, nothing more. `\\` hides or shows both rails at once. */
   const SHORTCUTS = [
     { section: 'Search', items: [
-      { id: 'k', label: 'Search', combo: '⌘ K , /' },
+      { id: 'k', label: 'Search', combo: '⌘ K' },
+      { id: 'filter', label: 'Filter the left rail', combo: '/' },
       { id: 'enter', label: 'All results', combo: '↵' },
     ] },
     { section: 'Shell', items: [
       { id: 'sheet', label: 'Shortcuts', combo: 'S' },
-      { id: 'settings', label: 'Settings', combo: ',' },
+      { id: 'settings', label: 'Settings', combo: '⌘,' },
       { id: 'nav', label: 'Left rail', combo: '[' },
       { id: 'toc', label: 'Right rail', combo: ']' },
       { id: 'rails', label: 'Both rails', combo: '\\' },
@@ -416,17 +434,17 @@ const ShellLayout = ({ routes = [], basePath = '/', brand: brandProp, siteMark, 
         setIsSearchOpen(true)
         return
       }
+      /* settings is ⌘,: the window binds it itself (HubSettingsRail `onOpen`, 6.1) */
       if (e.metaKey || e.ctrlKey || e.altKey) return
-      /* `/` opens search — it used to fall through to the browser's find */
+      /* `/` is the left rail's filter (4.6, fxr's docs: "/" filters, ⌘K searches); with the rail away it is search */
       if (e.key === '/') {
         e.preventDefault()
-        setIsSearchOpen(true)
+        const filter = document.querySelector('.shell-rail-filter input')
+        if (filter) filter.focus()
+        else setIsSearchOpen(true)
       } else if (e.key === 's' || e.key === 'S' || e.key === '?') {
         e.preventDefault()
         setIsShortcutsOpen((v) => !v)
-      } else if (e.key === ',') {
-        e.preventDefault()
-        setIsSettingsOpen((v) => !v)
       } else if (e.key === '[') {
         e.preventDefault()
         setNavCollapsed((v) => { writeSettings({ ...readSettings(), navHidden: !v }); return !v })
@@ -600,6 +618,10 @@ const ShellLayout = ({ routes = [], basePath = '/', brand: brandProp, siteMark, 
     const ids = new Set(titled.map((r) => r.item.id))
     return quickRows([...titled, ...ranked.filter((r) => !ids.has(r.item.id))], q)
   })() : []
+  const searchTabs = useMemo(() => {
+    const used = new Set((searchItems ?? []).map((i) => i.space).filter(Boolean))
+    return [{ id: 'all', label: 'All' }, ...routes.filter((r) => used.has(r.id)).map((r) => ({ id: r.id, label: r.label }))]
+  }, [searchItems, routes])
   const openResultsPage = () => {
     const q = searchQuery.trim()
     closeSearch()
@@ -641,7 +663,35 @@ const ShellLayout = ({ routes = [], basePath = '/', brand: brandProp, siteMark, 
         <ShellContentWidthContext.Provider value={setContentWidth}>
         <ShellTocCollapsedContext.Provider value={setTocCollapsed}>
         <ShellNavCollapsedContext.Provider value={setNavCollapsed}>
-        <div className="fixed inset-0 flex flex-col bg-surface-primary text-auto">
+        <div className="fixed inset-0 flex flex-col bg-[var(--kol-page-ground,var(--kol-surface-primary))] text-auto">
+          {bar === 'docs' ? (!topHidden && (
+            /* THE DOCS BAR (plan-2026-12-08-ds-owns-the-ui 4.6, kol-fxr's docs TopRail, his screenshot 2026-12-09): one bar,
+             * 72 high. The mark, the space's name as a tag, the spaces as tabs, then the search field (it opens search,
+             * ⌘K) and the actions. The rail keys `[` `]` and the settings window's Layout rows fold the rails */
+            <header className="shell-docs-bar z-50 flex h-[72px] shrink-0 items-center gap-6 border-b border-[color:var(--kol-ui-line)] bg-[var(--kol-page-ground,var(--kol-surface-primary))] px-6 max-md:gap-3 max-md:px-4">
+              <Link to="/" aria-label="Home" className="flex shrink-0 items-center gap-3 text-emphasis no-underline">
+                {siteMark ?? mark}
+              </Link>
+              {!tabsHidden && (
+                <nav aria-label="Sections" className="min-w-0 max-lg:hidden">
+                  <TabsRow variant="text" tabs={navItems.map((n) => ({ id: n.href, label: n.label }))} value={navItems.find((n) => isActive?.(n.href))?.href ?? (activeRoute?.path ? joinPath(activeRoute.path) : undefined)}
+                    onChange={(href) => navigate(href)} />
+                </nav>
+              )}
+              <div className="ml-auto flex shrink-0 items-center gap-2">
+                {/* THE BAR'S TOOLS ARE ONE GROUP, media's (his 2026-12-09): search, the host's own (`barTools`), settings, the
+                  * mode. A joined icon ButtonGroup, each cell its own action; search opens the search window (⌘K) */}
+                <ButtonGroup layout="joined" variant="icons" options={[
+                  { icon: 'search', ariaLabel: 'Search', onPress: () => setIsSearchOpen(true) },
+                  ...barTools.map((t) => ({ dividerBefore: true, ...t })),
+                  { icon: 'settings-01', ariaLabel: 'Settings', dividerBefore: true, onPress: () => setIsSettingsOpen(true) },
+                  { icon: 'mode-toggle-01', ariaLabel: theme.theme === 'dark' ? 'Light mode' : 'Dark mode', dividerBefore: true, onPress: theme.cycle },
+                ]} />
+                {actions}
+                <Tooltip label="Open navigation menu"><Button variant="nav" size="sm" iconOnly="hamburger" className="lg:hidden" onClick={() => setIsNavDrawerOpen(true)} aria-label="Open navigation menu" /></Tooltip>
+              </div>
+            </header>
+          )) : (
           <ShellHeader
             brand={brand}
             nav={navItems}
@@ -668,6 +718,7 @@ const ShellLayout = ({ routes = [], basePath = '/', brand: brandProp, siteMark, 
             hideTop={topHidden}
             hideTabs={tabsHidden}
           />
+          )}
 
           {/* ONE scroll region, edge to edge (see SHELL_SCROLL_ROOT). The chrome
             * inset pads the grid INSIDE it, so the scrollbar sits at the window
@@ -676,7 +727,7 @@ const ShellLayout = ({ routes = [], basePath = '/', brand: brandProp, siteMark, 
             id="shell-scroll"
             className={`shell-scroll flex-1 min-h-0 ${isFullHeight ? 'overflow-hidden' : 'overflow-y-auto'}`}
           >
-              <div className={`shell-content-grid grid ${gridCols}`} data-layout={layoutType} style={{ paddingInline: 'var(--kol-pad-chrome-x)' }}>
+              <div className={`shell-content-grid grid ${gridCols}`} data-layout={layoutType}>
                   {showNav && (
                     <ShellNavColumn mode={navIcons ? 'icons' : 'open'} railRef={navGrab.ref} grip={navGrab.grab}>
                       {(mode) => (renderSidebar ? renderSidebar({ activeRoute, mode }) : <ShellRail routes={routes} basePath={basePath} />)}
@@ -725,6 +776,8 @@ const ShellLayout = ({ routes = [], basePath = '/', brand: brandProp, siteMark, 
             query={searchQuery}
             onQueryChange={setSearchQuery}
             results={searchResults}
+            /* All, then a tab a space, as media's search has its kinds (his 2026-12-09): a row files under its item's `space` */
+            tabs={searchTabs.length > 2 ? searchTabs : undefined}
             /* an empty search modal opens on the space table, not a blank box */
             suggestions={navItems.map((n) => ({ id: `space:${n.href}`, label: n.label, href: n.href, icon: 'arrow-right', group: 'Spaces' }))}
             /* THE EXPANDED BODY (user ruling 2026-08-01). The tag browser is
@@ -771,7 +824,7 @@ const ShellLayout = ({ routes = [], basePath = '/', brand: brandProp, siteMark, 
             * for that space (`renderSidebar`) drawn in the `full` rail mode, so it cannot list
             * anything the rails do not. A row closes the sheet and goes there. */}
           <FullscreenOverlay open={isTreeOpen} onClose={() => setIsTreeOpen(false)} scrim>
-            <div className="shell-tree bg-surface-primary">
+            <div className="shell-tree bg-[var(--kol-page-ground,var(--kol-surface-primary))]">
               {routes.map((route) => (
                 <section key={route.id ?? route.path} className="shell-tree-space">
                   <Link to={route.path?.startsWith('/') ? route.path : `${basePath}/${route.path ?? ''}`} className="kol-doc-eyebrow text-emphasis" onClick={() => setIsTreeOpen(false)}>{route.label}</Link>
@@ -791,11 +844,16 @@ const ShellLayout = ({ routes = [], basePath = '/', brand: brandProp, siteMark, 
             * kol-component's SettingsPanel with a Keys section of its own. */}
           <HubSettingsRail
             open={isSettingsOpen}
+            onOpen={() => setIsSettingsOpen(true)}
             onClose={() => setIsSettingsOpen(false)}
             sections={settingsSections}
             app={app}
             shortcuts={SHORTCUTS}
             onReset={resetSettings}
+            /* THE WINDOW, NOT THE RAIL (4.7, his 2026-12-09 on fxr's settings window: "not this but this"): the same tabs
+             * and rows in kol-fxr's window form, with its Display section (Mode, Style) */
+            frame="window"
+            display={display}
           />
         </div>
         </ShellNavCollapsedContext.Provider>

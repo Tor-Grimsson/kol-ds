@@ -71,8 +71,8 @@
 .kol-control:not(.kol-control--bare).kol-control-xs { height: var(--kol-size-xs); }
 .kol-control:not(.kol-control--bare).kol-control-sm { height: var(--kol-size-sm); }
 /* md and lg hold the ladder as a floor (a Textarea grows past it): lg was 39 from its padding and type, one short of every other family */
-.kol-control:not(.kol-control--bare).kol-control-md { min-height: var(--kol-ctl-md); }
-.kol-control:not(.kol-control--bare).kol-control-lg { min-height: var(--kol-ctl-lg); }
+.kol-control:not(.kol-control--bare).kol-control-md { min-height: var(--kol-size-md); } /* the step, not the fixed ladder (plan-2026-12-09-folio-review-2 11.2) */
+.kol-control:not(.kol-control--bare).kol-control-lg { min-height: var(--kol-size-lg); }
 [data-theme-variant="kolbox"] .kol-control:not(.kol-control--bare):is(.kol-control-xs, .kol-control-sm) { border-radius: var(--kol-radius-4); }
 [data-theme-variant="kolbox"] .kol-control.kol-control--outline { --kol-tone-border: var(--kol-ui-line); }
 [data-theme-variant="kolbox"] .kol-control:not(.kol-control--bare):is(.kol-control-xs, .kol-control-sm),
@@ -635,6 +635,10 @@
   --kol-switch-focus-w: 1px; --kol-switch-focus-color: var(--kol-focus-ring); --kol-switch-focus-offset: 0px;
   --kol-switch-disabled-opacity: 0.4;
 }
+
+/* size="touch" (kol-fxr's MobileSwitch, lifted 2026-12-09): the phone's switch, a 51 × 31 track with a 27 knob 2 in that
+   travels 20, pressed on a 44 high band; on, the accent (off is the theme's track). Set after the theme blocks so it holds in every skin. */
+.toggle-switch.toggle-switch--touch { --kol-switch-w: 51px; --kol-switch-h: 31px; --kol-switch-knob: 27px; --kol-switch-inset: 2px; --kol-switch-travel: 20px; --kol-switch-hit: 44px; --kol-switch-px: 0px; --kol-switch-track-on: var(--kol-accent-primary); --kol-switch-knob-color: var(--kol-surface-on-primary); --kol-switch-knob-on: var(--kol-surface-on-primary); }
 
 /* ═══════════════════════════════════════════════════════════════
  * Toggle Checkbox — atoms/ToggleCheckbox.jsx
@@ -1504,9 +1508,9 @@ a.kol-icon-frame {
 .kol-icon-toggle:focus:not(:focus-visible) { outline: none; }
 /* 2xs: 20, the layer row's toggle in its 24 row; no height token owns 20 (09-sizes), so it is a literal, as Avatar xs */
 .kol-icon-toggle-2xs { width: 20px; height: 20px; }
-.kol-icon-toggle-xs { width: var(--kol-ctl-xs); height: var(--kol-ctl-xs); }
-.kol-icon-toggle-sm { width: var(--kol-ctl-sm); height: var(--kol-ctl-sm); }
-.kol-icon-toggle-md { width: var(--kol-ctl-md); height: var(--kol-ctl-md); }
+.kol-icon-toggle-xs { width: var(--kol-size-xs); height: var(--kol-size-xs); } /* the step (11.2) */
+.kol-icon-toggle-sm { width: var(--kol-size-sm); height: var(--kol-size-sm); }
+.kol-icon-toggle-md { width: var(--kol-size-md); height: var(--kol-size-md); }
 
 /* PlayDisc — the Finder play/pause disc on a media tile (PlayDiscAndVideoBar,
  * kol-r2b2 2026-08-27): a round `IconFrame secondary lg radius="full"`, hidden
@@ -2046,6 +2050,17 @@ a.kol-icon-frame {
 :root { --kol-btn-field-bg: var(--kol-ui-field); --kol-btn-field-hover-bg: var(--kol-ui-field-strong); }
 /* reads a role in every theme (plan-2026-12-08-one-build-per-control W3): was Kolbox's alone */
 :root { --kol-btn-icon-bg: transparent; --kol-btn-icon-fg: var(--kol-ui-icon); --kol-btn-icon-hover-fg: var(--kol-ui-icon-hover); --kol-btn-layer-hover-bg: var(--kol-ui-field); --kol-btn-layer-pressed-bg: var(--kol-ui-field); }
+/* THE PRIMARY BUTTON IS THE ACCENT IN EVERY SKIN (his 2026-12-09, "kolbox has blue. Ive already said default should take
+   blue as well"): was Kolbox's alone, so Default's primary fell back to the subtle fg-04 fill */
+:root {
+  --kol-btn-primary-bg: var(--kol-accent-primary);
+  --kol-btn-primary-fg: var(--kol-accent-on-primary);
+  --kol-btn-primary-border: transparent;
+  --kol-btn-primary-hover-bg: var(--kol-accent-primary);
+  --kol-btn-primary-hover-fg: var(--kol-accent-on-primary);
+  --kol-btn-primary-hover-border: transparent;
+  --kol-btn-primary-hover-filter: brightness(1.1);
+}
 [data-theme-variant="kolbox"] { 
   --kol-btn-r: var(--kol-radius-5); /* Figma's control corner, read off fxr (plan-2026-12-06-media-kolbox 7.7; was 4) */
   --kol-btn-ls: var(--kol-ui-text-ls);
@@ -2072,13 +2087,6 @@ a.kol-icon-frame {
   --kol-btn-hover-fg: var(--kol-btn-secondary-hover-fg);
   --kol-btn-hover-border: var(--kol-btn-secondary-hover-border);
   --kol-btn-active-bg: var(--kol-btn-secondary-hover-bg);
-  --kol-btn-primary-bg: var(--kol-accent-primary);
-  --kol-btn-primary-fg: var(--kol-accent-on-primary);
-  --kol-btn-primary-border: transparent;
-  --kol-btn-primary-hover-bg: var(--kol-accent-primary);
-  --kol-btn-primary-hover-fg: var(--kol-accent-on-primary);
-  --kol-btn-primary-hover-border: transparent;
-  --kol-btn-primary-hover-filter: brightness(1.1);
   /* inverted draws what primary draws: the action (the default theme's inverted is its emphasised fill) */
   --kol-btn-inverted-bg: var(--kol-btn-primary-bg);
   --kol-btn-inverted-fg: var(--kol-btn-primary-fg);

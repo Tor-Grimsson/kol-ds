@@ -31,6 +31,8 @@ here in the same pass that closes it.
 | 2026-12-06 | [[2026-12-06-folio-in-kolbox\|Folio in kolbox]] | folio in kolbox's browser frame: library, reader and writer; media parts take a kolbox skin, viewed in `apps/media`; the folio variants, mockups and masthead retired | built, nothing published; W7 waits on his review and publish |
 | 2026-12-06 | [[2026-12-06-tg-fonts-woff2\|TG fonts woff2]] | the TG fonts load woff2 from the Glyphs export, TG Rot italic, the font users list | built and published |
 | 2026-12-06 | [[2026-12-06-validate-green\|Validate green]] | every gate clean: header comments, vault docs, 19 aliases dropped, the code gates, previews; validate runs before a publish | built and published |
+| 2026-12-09 | [[2026-12-09-folio-home\|Folio home]] | the book card, the rail, the sort menu and the menu's check column, folio's settings, the reader on kol-framework's `MarkdownBody` | built |
+| 2026-12-09 | [[2026-12-09-settings-window\|Settings window]] | the shortcuts search lifted; the DS-owns-the-UI law; fxr's settings window in kol-shell with Mode and Style; media and folio on it | built |
 | 2026-12-08 | [[2026-12-08-size-tokens\|Size tokens]] | the control size tokens are `--kol-size-*`, the old names aliases for one release; the word is "step"; a gate | published 2026-12-08 |
 | 2026-12-08 | [[2026-12-08-default-on-roles\|Default on roles]] | grounds, lines and text inks name a role in both skins; a colour measure and a gate | published 2026-12-08 |
 | 2026-12-08 | [[2026-12-08-one-build-per-control\|One control build]] | Default and Kolbox draw one control build: Kolbox's geometry in the components, the skin's density as one ladder, the colour roles on Default, a measure and a gate | published 2026-12-08 |

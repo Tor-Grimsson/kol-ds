@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
-import { oneDark, oneLight } from 'react-syntax-highlighter/dist/esm/styles/prism'
+import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism'
 import CopyButton from './CopyButton.jsx'
 
 /**
@@ -23,7 +23,7 @@ import CopyButton from './CopyButton.jsx'
  *
  * @param {string} [size='md']  'sm' | 'md' — the box and the type step together.
  * @param {boolean} [bare]      drop the FRAME; the host owns it. Not a size.
- * @param {boolean} [header]    the 36 header with the language and Copy over the code (below)
+ * @param {boolean} [header]    retired 2026-12-09: accepted, draws this build (the foot of this file)
  */
 
 const syntaxTheme = (foregroundToken = 80) => ({
@@ -79,10 +79,18 @@ const syntaxTheme = (foregroundToken = 80) => ({
  * for anything else. `md` is those exact values, named; `sm` is one step down
  * on both axes. Size is INDEPENDENT of `bare`: bare removes the frame, size
  * sets the box, and a bare block still has one. */
+const FOLD = 12
+
 function CodeBlockDefault({ children, code: codeProp, language: languageProp, filename: filenameProp, value, bare = false, size = 'md', copy = true }) {
   const code = String(value?.code ?? codeProp ?? children ?? '')
   const language = value?.language ?? languageProp ?? 'text'
   const filename = value?.filename ?? filenameProp
+  /* A LONG BLOCK FOLDS (his 2026-12-09, "long codes in codeblock should fold", then "fold the code even futher"): past FOLD
+   * lines it shows the first FOLD over a key that opens the rest; Copy still takes all of it */
+  const lines = code.split('\n')
+  const long = lines.length > FOLD
+  const [open, setOpen] = useState(false)
+  const shown = long && !open ? lines.slice(0, FOLD).join('\n') : code
 
   return (
     <div className={bare ? '' : 'kol-codeblock-wrapper'}>
@@ -118,8 +126,14 @@ function CodeBlockDefault({ children, code: codeProp, language: languageProp, fi
             }
           }}
         >
-          {code}
+          {shown}
         </SyntaxHighlighter>
+        {long && (
+          <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}
+            className="kol-ui-help text-oq-64 mt-3 flex w-full items-center justify-center border-t border-[color:var(--kol-border-default)] pt-3 hover:text-[color:var(--kol-surface-on-primary)]">
+            {open ? 'Show less' : `Show all ${lines.length} lines`}
+          </button>
+        )}
         {/* `copy={false}` (2026-09-23): a PREVIEW of a file is not a snippet to lift — the file's
           * own copy action lives on its card (user: *"thats a feature in grid mode"*). */}
         {copy && <CopyButton text={code} className="kol-frame-control" />}
@@ -128,42 +142,10 @@ function CodeBlockDefault({ children, code: codeProp, language: languageProp, fi
   )
 }
 
-/* ── `header` (Folio's fenced code, carried from apps/folio's Fence.jsx; a plain prop since plan-2026-11-29-one-set-fold
- * W5, was `variant="folio"`) ─────────────────────────────────────────────────────────────────────────────────────────
- * A 36 header naming the language (the long names, mono 11 capitals, muted) with Copy (Copied for 1.4s), over the code
- * coloured by Prism, oneLight or oneDark flattened onto the code ground (`--kol-codeblock-bg`), in mono 13 / 1.7, long
- * lines wrapped; a hairline frame at radius 3. `code` (or children) and `language`; `dark` (oneDark; the theme is the
- * caller's, which reads its own reader or canvas). `data-wide` stays on the root: a prose grid can run it full width.
- * Chrome in kol-theme `.kol-codeblock--header`. */
-const flatHeader = (theme) => ({
-  ...theme,
-  'pre[class*="language-"]': { ...theme['pre[class*="language-"]'], background: 'transparent', margin: 0, padding: 0, textShadow: 'none', fontSize: '13px', lineHeight: '1.7' },
-  'code[class*="language-"]': { ...theme['code[class*="language-"]'], background: 'transparent', textShadow: 'none', fontFamily: 'var(--kol-font-family-mono), ui-monospace, monospace', fontSize: '13px' },
-})
-const HEADER_LIGHT = flatHeader(oneLight)
-const HEADER_DARK = flatHeader(oneDark)
-const LANGUAGE_NAME = { js: 'JavaScript', javascript: 'JavaScript', jsx: 'JSX', ts: 'TypeScript', typescript: 'TypeScript', json: 'JSON', css: 'CSS', html: 'HTML', markup: 'HTML', md: 'Markdown', sh: 'Shell', bash: 'Shell', yaml: 'YAML', yml: 'YAML', py: 'Python', python: 'Python' }
-
-function CodeBlockHeader({ code: codeProp, children, language, dark = false }) {
-  const text = String(codeProp ?? children ?? '')
-  const [copied, setCopied] = useState(false)
-  const copy = () => navigator.clipboard?.writeText(text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1400) }).catch(() => {})
-  return (
-    <div data-wide className="kol-codeblock--header overflow-hidden rounded-[var(--kol-radius-3)] border">
-      <div className="kol-codeblock-head flex h-[36px] items-center justify-between border-b px-[14px]">
-        <span className="kol-codeblock-language uppercase">{LANGUAGE_NAME[language] ?? language}</span>
-        <button type="button" onClick={copy} className="kol-reader-meta kol-codeblock-action rounded-[var(--kol-radius-3)] px-[8px] py-[4px]">{copied ? 'Copied' : 'Copy'}</button>
-      </div>
-      <div className="overflow-x-auto px-[16px] py-[14px]">
-        <SyntaxHighlighter language={language} style={dark ? HEADER_DARK : HEADER_LIGHT} wrapLongLines>{text}</SyntaxHighlighter>
-      </div>
-    </div>
-  )
-}
-
-/* the old theme word: `variant="folio"` draws `header` (W5, on the retirement ledger) */
-const THEME_WORDS = ['folio']
-
-export default function CodeBlock({ header = false, ...props }) {
-  return header || THEME_WORDS.includes(props.variant) ? <CodeBlockHeader {...props} /> : <CodeBlockDefault {...props} />
+/* ONE BUILD (plan-2026-12-09-folio-review-2 12.2; his "where is this codeblock coming from.. its not from showcase and its
+ * not from article"). `header` was a second build, folio's old Fence carried in as an option, so the reader's fence and
+ * the showcase's were two code blocks under one name. It is retired (`_local/retired/186-codeblock-header-build/`);
+ * `header`, `dark` and `variant="folio"` are still accepted and draw this build, so no caller breaks. */
+export default function CodeBlock({ header, dark, variant, ...props }) {
+  return <CodeBlockDefault {...props} />
 }

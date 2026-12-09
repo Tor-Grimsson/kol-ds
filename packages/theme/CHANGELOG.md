@@ -1,5 +1,54 @@
 # @kolkrabbi/kol-theme
 
+## 0.272.1 — 2026-12-09
+
+- **The bar's lit row keeps its weight.** 0.272.0's selector outranked `.shell-nav-item.is-active`, so the lit row in the On this page bar drew at 400 against the right rail's 300. The selector is `.kol-reader-page .shell-nav-item`, the same rank as the Rail's.
+
+## 0.272.0 — 2026-12-09
+
+- **The reading page's On this page bar draws its rows in the interface type.** Under 1024 the contents rows sit in the bar, outside a Rail, and drew in 14 mono; they now take the same type as in the right rail (`.kol-reader-page [data-reader-text] .shell-nav-item`). Found in kol-fxr's docs.
+
+## 0.271.0 — 2026-12-09
+
+- **BREAKING (a text style leaves):** `[data-markdown="folio"]` and its `--kol-md-scale` are retired (plan-2026-12-08-ds-owns-the-ui 3.5; `_local/retired/191-folio-markdown-style/`). Folio reads in `docs`. A page still marked `data-markdown="folio"` by hand gets no type; through kol-framework 0.82.0 the name draws docs.
+
+## 0.270.0 — 2026-12-09
+
+- New: `--kol-phone-nav-clear` (91px) is set on the root while AppFloatNav's phone tab bar (`.kol-phone-tabs`) is on screen; a bottom sheet reads it as its bottom offset so the bar stays tappable. From kol-fxr's phone walk.
+
+## 0.269.0 — 2026-12-09
+
+- New tokens for the lifted windows: `--kol-window-frame-w` (880), `--kol-window-frame-h` (656), `--kol-window-effects-w` (820). ToggleSwitch `size="touch"` (51 by 31, a 27 knob, a 44 band), the phone kit's switch. plan-2026-12-08-ds-owns-the-ui 3.2: the parts kol-fxr drew itself, lifted here; fxr's engines arrive as props (`engine`, callbacks, slots). None run in a browser here; kol-fxr measures them on its swap. The prop contract per part: `_local/tmp/193-fxr-48-contracts/contracts.md`.
+
+## 0.268.0 — 2026-12-09
+
+- **BREAKING (look): `SectionText pageHeader`'s folder glyph is the full ink** (`--kol-surface-on-primary`); it was `--kol-oq-64`. As kol-fxr's page header (SectionTextPageHeaderGlyph).
+
+## 0.267.0 — 2026-12-09
+
+- Fix: `--kol-ui-ruler-ground` is the panel ground as a value in each Kolbox block (#282828 dark, #f6f4ea light). 0.266.0 wrote it `var(--kol-surface-secondary)`, and the Kolbox blocks also match a nested element carrying `data-theme`, so on an editor's canvas div it re-resolved to the canvas's repainted panel and the rulers drew #393939. Found by kol-fxr.
+
+## 0.266.0 — 2026-12-09
+
+- New token `--kol-ui-ruler-ground` (Kolbox, dark and light): the rulers' ground, the rail ground captured where the skin sets it, so a scope that repaints `--kol-surface-secondary` (an editor's canvas) leaves the rulers alone. `.kol-canvas-ruler--plain` reads it, falling back to `--kol-surface-secondary`. Additive; from kol-fxr's SurfaceNamesFromKol.
+- `.kol-search-field` (HomeRail's and SearchPopover's field) is written `.kol-input.kol-search-field`, so its 24 search glyph beats Input's md rule; it drew 18. Fix; from kol-fxr's MediaKolboxDrawFromKol.
+- `.kol-nav-row:focus-visible` reads `--kol-focus-ring` (the accent on Default, unchanged; `--kol-oq-64` on Kolbox, where it drew the accent). Fix (look, Kolbox); from kol-fxr's ForksBackToKol.
+
+## 0.265.0 — 2026-12-09
+
+- `.kol-full-bleed-hero` sits on `--kol-page-ground`, and `.kol-section-text-body` is the skin's body face (`--kol-ui-body-font`: mono on Default, the sans on Kolbox; it was mono in both).
+- New token `--kol-page-ground`: the ground an app's page sits on. Default the primary surface, Kolbox the secondary (the panel). `--kol-media-page-ground` reads it, and kol-workshop's frame paints it: **BREAKING (look)**, the frame on Kolbox is the neutral panel ground where it was the primary surface.
+- New text style `docs` (`data-markdown="docs"`, plan-2026-12-08-ds-owns-the-ui 3.1 and 5.1): kol-fxr's docs page on the ramp (h1 `h5` 32, h2 `t1` 24, h3 and lede `t3` 18, body `t4` 16, code and cells `t5` 14, table head `t6` 12, eyebrow `t7` 11), a 760 column, links in the text's ink over an accent rule. `data-doc-roles="docs"` gives the same values to `.kol-doc-*` alone.
+- **BREAKING: the text style `workshop` is gone.** `data-markdown="workshop"` draws nothing; kol-framework's `MarkdownBody` and `MarkdownPage` read `variant="workshop"` as `docs`. Write `docs`.
+- A set may name its link ink, link rule, list marker and quote rule: `--kol-md-link-ink`, `--kol-md-link-rule`, `--kol-md-marker`, `--kol-md-quote-rule` (unset, the accent as before).
+- New token `--kol-docs-rail-w` (264): a docs page's left rail.
+- **BREAKING (look): kol-workshop's frame is the docs frame in both skins** (4.6 and 5.2). The rails' rows are `NavRow`; the left rail sits at the page's edge with a rule between sections, the right rail is a mono label over a list on a 1px line. Classes `.shell-nav-item`, `.shell-nav-group-header`, `.shell-sidebar-label` and `.shell-sidebar-toggle` are no longer written by the rail; `.shell-rail-label`, `.shell-rail-row`, `.shell-rail-group` and `.shell-rail-filter` are.
+- `.kol-nav-row` takes its hover on a `role="button"` row as on a link or a button.
+
+- **BREAKING (look): the menu's check column is Figma's** (plan-2026-12-09-folio-cards 4.1): the column sits 4 in from the row's edge and the label 4 after it (12 and 32 from the menu's edge; was 16 and 40), and a section title in a list with the column starts where the labels do.
+- The record card (`.kol-content-card--record`): `[data-selected]` draws the accent ring; the star waits for hover, focus or selection.
+- The search window: a word hint keeps the row's font (`.kol-command-hint--words`).
+
 ## 0.264.0 — 2026-12-08
 
 - **BREAKING (look): the search window's type is each skin's** (plan-2026-12-08-default-on-roles 13.6). New `--kol-command-font`, `-label-text`, `-label-lh`, `-label-weight`, `-foot-lh`, `-foot-weight`, `-row-text`, `-row-lh`, `-row-weight`; on Default the field, group labels, rows and foot read the mono, where they drew Kolbox's sans. Kolbox is unchanged. On Default the group label is the settings section heading's rule, and the date and foot are a row's meta text (13.8).

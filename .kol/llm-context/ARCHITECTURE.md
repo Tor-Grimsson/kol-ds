@@ -204,6 +204,26 @@ by theme is a theme variable, not a component property.
 
 *"ATOMS in the RULE we are setting for figma structure GOING FORWARD"*. How every KOL Figma file and page is set up — the library's Atoms page copied whole, util holding the doc styles — is written once, in `~/.claude/skills/kol-figma/PAGE-SETUP.md` (the kol-figma skill). The skill, its LAW, the agent, AGENT-CONTEXT and memory point there and never restate it. **Do not** write the setup anywhere else.
 
+## §10 — The DS owns the UI; an app owns its engines (2026-12-08 user ruling)
+
+*"I thought DS owned the chrome fxr ownedd the engine?"* — *"that is fucked up, yes it needs to be documented!"*. Every part an
+app draws — a window, a rail, a menu, a control, its frame — is the DS's. An app keeps its engines (state, stores, render
+loops, its data) and the wiring that hands them to DS parts. A part an app needs and the DS lacks is a ticket to the DS,
+built here, then consumed; an app's own copy of a DS part, or its own window built from DS atoms, is a defect. It held in
+practice through tickets and broke where nothing was ticketed: kol-fxr's settings window and its shortcuts search were
+fxr's own builds while every other app lacked them (plan-2026-12-08-ds-owns-the-ui).
+
+**Do not** build a window or chrome inside an app; file it here.
+
+## §11 — Gates and checks run last, and only on his yes (2026-12-09 user ruling)
+
+His words: *"I need you to also ASK ME before you … decide to run 100 million gates and checks... because it should be saved for THE LAST … THING on the list"*; *"thats not a … 'per plan' log, THATS A … REPO LAW."*
+
+- `pnpm validate`, any single gate, and any wide check (a walk of many pages, a whole-vault run, a showcase sweep) are the last thing on the list. They do not run per phase or mid-build.
+- Ask him before running them, every time. A plan, a goal loop or a skill that says "gates green" does not stand in for his yes.
+- Phase logs, docs, showcase examples and tickets written to satisfy a gate wait for the same yes.
+- What caused it: plan-2026-12-09-folio-cards ran the gates about ten times and a 200-chapter browser walk inside one 40-minute turn, to fix two rich-text defects.
+
 ## §N — Non-goals (do not reopen without an explicit ask)
 
 - No build/transpile pipeline for packages (§4) — no exception since 2026-11-29, when design-editor left.

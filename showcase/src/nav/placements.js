@@ -27,8 +27,8 @@ export const FRAMES = [
       { id: 'home', label: 'Home', pages: ['SiteHero'] },
       { id: 'pages', label: 'Pages', pages: ['PageHero', 'SectionText', 'PageSection'] },
       /* a FOLDERNOTE: CategoryPage is the group's own overview, its pages the cards */
-      { id: 'documents', label: 'Documents', pages: ['CategoryPage', 'MarkdownPage', 'DocumentIndex'] },
-      { id: 'tools', label: 'Tools', pages: ['Notes', 'MediaLibrary', 'TimeSet'] },
+      { id: 'documents', label: 'Documents', pages: ['CategoryPage', 'MarkdownPage', 'ReaderPage', 'DocumentIndex'] },
+      { id: 'tools', label: 'Tools', pages: ['Notes', 'MediaLibrary', 'Folio', 'TimeSet'] },
     ],
     evidence: ['SiteHero', 'CategoryPage', 'SectionText', 'PageSection', 'DocumentIndex', 'Notes', 'MediaLibrary'],
   }),
@@ -78,7 +78,9 @@ export const PAGE_INFO = {
   SectionText: { pkg: 'kol-component', purpose: 'The page header: eyebrow, headline, body at the page, app, section or content level.', runs: 'brand, record, kolkrabbi.io, every hub' },
   PageSection: { pkg: 'kol-framework', purpose: 'A section of a page: its title and lede over the section’s content.', runs: 'brand, record, kolkrabbi.io' },
   MarkdownPage: { pkg: 'kol-framework', purpose: 'A markdown file as a document page, its links with hover cards.', runs: 'record, brand' },
+  ReaderPage: { pkg: 'kol-shell', purpose: 'A text to read, its contents beside it.', runs: 'folio' },
   DocumentIndex: { pkg: 'kol-framework', purpose: "A folder's documents as the brand book's contents cards.", runs: 'record, brand' },
+  Folio: { pkg: 'kol-folio', purpose: 'A library of texts, its reader and its writer.', runs: 'folio' },
   Notes: { pkg: 'kol-notes', purpose: 'The notes tool: the list, the editor and a note’s thumb.', runs: 'notes, brand' },
   MediaLibrary: { pkg: 'kol-component', purpose: 'A bucket of files: browse, preview, upload, trash.', runs: 'media, every hub, brand' },
   TimeSet: { pkg: 'kol-component', purpose: 'A project in time: Timeline, Month, Week and Day over one model, the Today line, a phase’s detail.', runs: 'kol-atlas (its source), record’s dashboard (next)' },
@@ -110,6 +112,7 @@ export const PAGE_INFO = {
 
 /* page-shaped by classification, but not a page a frame holds — each with its reason */
 export const NOT_A_PAGE = {
+  MarkdownBody: "a page's text alone, no head or contents; the app's own page sits around it (folio's reader)",
   DocumentHeader: "a document page's header — it sits on top of MarkdownPage / DocumentIndex, not a page itself",
   ShellLayout: 'a frame (ShellLayout) — the page list is under it',
   AppHub: 'a page set of AppShell (Hub), not a page',
@@ -117,5 +120,9 @@ export const NOT_A_PAGE = {
   ModuleFrame: 'a hardware panel part — sits on a rack, not in a frame',
   ChannelStrip: 'a hardware panel part — sits on a rack, not in a frame',
   RackCase: 'the rack itself — a part a tool page lays out, not a page',
+  DeckScreenChrome: 'a slide deck app\'s whole screen (kol-fxr\'s #/deck), its own frame: EditorShell with its rails, not a page in one of the four',
   SpecimenSheet: 'a type specimen board (the Figma Sheet master), laid out on the styleguide Specimen set page, not a page in an app frame',
+  /* kol-fxr's phone screens (plan-2026-12-08-ds-owns-the-ui 3.2): each fills a phone, its own frame, under none of the four */
+  MobileScreen: 'the phone\'s whole screen (kol-fxr\'s), its own frame: the screens below stand in it, not a page in one of the four',
+  ...Object.fromEntries(['HomePhone', 'ScreenActivity', 'ScreenMirror', 'ScreenSearch', 'ScreenSettings', 'ScreenLogIn', 'ScreenFile'].map((n) => [n, 'a phone screen (kol-fxr\'s), drawn in MobileScreen over the whole window, not a page in one of the four'])),
 }

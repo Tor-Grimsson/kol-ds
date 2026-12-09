@@ -117,7 +117,7 @@ export const TIERS = {
   SideNav: 'organisms', ShellHeader: 'organisms', PortalFooter: 'organisms', CategoryPage: 'organisms',
   PageHero: 'organisms', PageSection: 'organisms',
   /* the document page (plan-2026-10-28-document W5.2) */
-  MarkdownPage: 'organisms', LinkPreview: 'molecules', IndexCard: 'molecules',
+  MarkdownPage: 'organisms', MarkdownBody: 'organisms', LinkPreview: 'molecules', IndexCard: 'molecules',
   /* kol-shell */
   VectorLoader: 'atoms',
   TabStrip: 'molecules', TouchDeviceOverlay: 'molecules',
@@ -130,9 +130,13 @@ export const TIERS = {
   PropertyRail: 'organisms', TopControlsBar: 'organisms', FloatActionMenu: 'molecules',
   /* the app's menu bar (plan-2026-11-05-float-editor W1.1) */
   MenuBar: 'organisms',
-  SettingsScaffold: 'organisms', HubSettings: 'organisms', HubSettingsRail: 'organisms', HubDev: 'organisms', HubHome: 'organisms',
+  SettingsScaffold: 'organisms', HubSettings: 'organisms', HubSettingsRail: 'organisms', ReaderPage: 'organisms', DocsRail: 'organisms', DocsCards: 'molecules', HubDev: 'organisms', HubHome: 'organisms',
+  DeckScreenChrome: 'organisms',
   CatalogPage: 'organisms', AppHub: 'modules', AppStudio: 'modules', StudioCreate: 'organisms', StudioDetail: 'organisms', StudioCreateAction: 'atoms', CatalogGrid: 'molecules',
   PageShell: 'modules',
+  /* kol-fxr's phone screens and their frame (plan-2026-12-08-ds-owns-the-ui 3.2) */
+  MobileScreen: 'organisms', MobileNavBar: 'molecules', MobileSettingsRow: 'molecules', AppCarousel: 'organisms', ScreenLanding: 'organisms',
+  HomePhone: 'organisms', ScreenActivity: 'organisms', ScreenMirror: 'organisms', ScreenSearch: 'organisms', ScreenSettings: 'organisms', ScreenLogIn: 'organisms', ScreenFile: 'organisms',
   /* the page frames, Modules on the ladder (user ruling 2026-11-03, taxonomy § The ladder) */
   SiteLayout: 'modules', WebsiteLayout: 'modules',
   /* kol-hardware — the panel tier: a rack control is an atom of ITS ladder */
@@ -152,6 +156,9 @@ export const TIERS = {
   /* kol-notes */
   NoteThumb: 'molecules',
   NoteEditor: 'organisms', Notes: 'organisms', NotesCatalog: 'organisms',
+  /* kol-folio */
+  Folio: 'organisms',
+  Rich: 'organisms', ToolRow: 'organisms', CommandPalette: 'organisms',
   /* kol-framework's website frame (LayoutsAndWebsiteLayout, 2026-10-28) — the bar, its takeover, the footer; the cursor layer */
   WebsiteNavbar: 'organisms', TakeoverMenu: 'organisms', WebsiteFooter: 'organisms',
   /* the time set (2026-10-29) — kol-component organisms, by folder; listed for the function below */
@@ -259,7 +266,7 @@ export const FUNCTIONS_BY_NAME = {
    * `export { default as useX }` but dropped `export { useX }`, so the same
    * hook was gated or invisible depending on its export shape. */
   useModal: 'utility', usePopover: 'utility', useEyedropper: 'utility',
-  useMediaLibrary: 'utility', useChessControls: 'utility', useTheme: 'utility',
+  useMediaLibrary: 'utility', useChessControls: 'utility', useTheme: 'utility', useStyle: 'utility',
   useNavHidden: 'utility', useRailSlot: 'utility', RailSlotProvider: 'utility', useMasthead: 'utility', AppFloatNav: 'navigation', AccountForm: 'input', useSettingsToggle: 'utility', useGrabEdge: 'utility', useTagMode: 'utility', usePageMeta: 'utility', usePageMetaValue: 'utility',
   /* the float chrome (float-everything W5 · W9, 2026-11-04) */
   Timecode: 'display', ZoomReadout: 'display', SceneBreadcrumb: 'wayfinding', CanvasHint: 'display', SelectionMeasure: 'display', StatusStrip: 'feedback',
@@ -270,8 +277,9 @@ export const FUNCTIONS_BY_NAME = {
   /* the one float Rail shell (plan-2026-11-12-float-system W4.1) — kol-component, re-exported by kol-shell */
   RailFloat: 'structure', RailHeader: 'structure', // its header (plan-2026-11-12-float-rails-figma W4.1)
   RailSwitcher: 'navigation', // the narrow rail that switches spaces (plan-2026-11-20-kolbox-everything-left W1.1)
+  SwitcherTools: 'navigation', // a screen's own tools drawn in the RailSwitcher's slot (RailSwitcherSlotsAndLit 2026-12-09)
   Header: 'structure', ButtonSplit: 'action', MenuFloat: 'overlay', MenuFloatRows: 'navigation', // the one header · the split action (plan-2026-11-12-one-header W1.1 · W4.1)
-  MenuBar: 'navigation',
+  MenuBar: 'navigation', ReaderPage: 'structure', DocsRail: 'navigation', DocsCards: 'navigation',
 
   /* component gaps closed 2026-07-15 (Modal/Popover keys removed — they were
    * never barrel exports; the real system parts are rostered instead) */
@@ -305,7 +313,7 @@ export const FUNCTIONS_BY_NAME = {
   useMediaQuery: 'utility', useRailKey: 'utility', useRailKeys: 'utility', useFloatPresence: 'utility',
   /* framework */
   AppShell: 'structure', PageLayout: 'structure', SiteLayout: 'structure', WebsiteLayout: 'structure', CategoryPage: 'structure',
-  MarkdownPage: 'structure', LinkPreview: 'overlay', IndexCard: 'navigation', documentTabs: 'utility', documentFiles: 'utility',
+  MarkdownPage: 'structure', MarkdownBody: 'structure', mediaKind: 'utility', figureOf: 'utility', headingId: 'utility', LinkPreview: 'overlay', IndexCard: 'navigation', documentTabs: 'utility', documentFiles: 'utility',
   DocumentIndex: 'structure',
   /* DocumentLibraryAndBoardParts (2026-10-29) */
   FileQuickLook: 'overlay', Kanban: 'display', SortableGrid: 'display', ProgressBar: 'feedback',
@@ -372,9 +380,37 @@ export const FUNCTIONS_BY_NAME = {
   VectorLoader: 'display',
   /* notes — kol-notes (2026-09-27): notes as a tool */
   Notes: 'structure', NotesCatalog: 'wayfinding', NoteEditor: 'input', NoteThumb: 'display',
+  Folio: 'structure', Rich: 'input', ToolRow: 'action', CommandPalette: 'action',
   SpecimenSample: 'display', SpecimenHeader: 'structure',
   SpecimenSheet: 'structure', SpecimenFooterGroup: 'structure', SpecimenDisplay: 'display', SpecimenFontCard: 'display',
   SpecimenFontSheet: 'display', SpecimenRamp: 'display', SpecimenRampSection: 'display', SpecimenRampRow: 'display',
+  /* kol-fxr's type lab, lifted (plan-2026-12-08-ds-owns-the-ui 3.2) */
+  GlyphCell: 'input', GlyphArt: 'display', GLYPH_LABELS: 'utility', labelFill: 'utility', midCut: 'utility',
+  RailResize: 'utility', useRailResize: 'utility', RailResizeSplit: 'structure',
+  EditBar: 'navigation', FontBar: 'navigation', narrowGlyphs: 'utility', glyphPickTitle: 'utility', GLYPH_FILTERS: 'utility',
+  StrokePanel: 'input', STROKE_ENDS: 'utility', STROKE_JOINS: 'utility', TransformationsPanel: 'input',
+  FontWindow: 'overlay', TypeScreenChrome: 'structure', FONT_TAB: 'utility',
+  DeckScreenChrome: 'structure', DECK_TOOLS: 'utility', DECK_SWITCHER_TOOLS: 'utility', DeckSections: 'input', TemplateWindow: 'overlay', WindowNewSlide: 'overlay', PresentChrome: 'media',
+  TunerScreenChrome: 'structure', WindowExportFrame: 'overlay',
+  /* kol-fxr's editor windows, popovers and the randomiser, lifted (plan-2026-12-08-ds-owns-the-ui 3.2) */
+  WindowHistory: 'navigation', WindowNavigator: 'navigation', WindowOutput: 'input', WindowStroke: 'input',
+  ModalRollScopes: 'overlay', StepPicker: 'overlay', EntryScreen: 'overlay', CategoryScreen: 'overlay', EffectScreen: 'overlay',
+  SourceScreen: 'overlay', useSheetFrame: 'utility', RailRandomiser: 'input', WindowLineSwell: 'overlay', LineSwellSettings: 'input',
+  PopoverStroke: 'overlay', EndPointSelect: 'input', PopoverEffect: 'overlay',
+  /* kol-fxr's tool windows, lifted (plan-2026-12-08-ds-owns-the-ui 3.2): the frame, the pane, and the windows on them */
+  WindowFrame: 'overlay', THIN_SCROLL: 'utility', WindowPane: 'overlay', WindowExport: 'overlay', MotionWindow: 'overlay',
+  WindowColorModes: 'overlay', ModalColorModes: 'overlay', PaletteBody: 'input', WindowFile: 'overlay', WindowSaveAs: 'overlay',
+  WindowBatchExport: 'overlay', WindowLayerEffects: 'overlay', WindowBaking: 'feedback',
+  /* kol-fxr's rails, cards and panels, lifted (plan-2026-12-08-ds-owns-the-ui 3.2) */
+  FolderCard: 'display', LeftRail: 'navigation', RailPill: 'navigation', RailTweaks: 'input', KineticPanel: 'input',
+  EffectBody: 'input', EFFECT_TABS: 'utility', StackCards: 'input', EffectChips: 'input', EffectSourceCard: 'media',
+  RailModules: 'navigation', RailRack: 'input',
+  /* kol-fxr's phone kit and screens (plan-2026-12-08-ds-owns-the-ui 3.2) */
+  MobileLargeTitle: 'display', MobileThumbnail: 'media', MobileSectionHeader: 'wayfinding', MobileEmptyState: 'feedback', MobileTitlePill: 'action',
+  TooltipMobile: 'feedback', MobileFileRow: 'navigation', MobileFileCard: 'navigation', MobileNotification: 'display', MobileAnnouncementCard: 'feedback',
+  MobileActionsPill: 'action', MobileScreen: 'structure', MobileNavBar: 'navigation', MobileSettingsRow: 'input', AppCarousel: 'navigation',
+  ScreenLanding: 'navigation', HomePhone: 'structure', ScreenActivity: 'structure', ScreenMirror: 'structure', ScreenSearch: 'structure',
+  ScreenSettings: 'structure', ScreenLogIn: 'structure', ScreenFile: 'structure',
 }
 
 /* ── Exempt: exports that are deliberately NOT roster rows ─────────────────
@@ -547,8 +583,65 @@ export const NO_PREVIEW = (() => {
       'born 2026-08-15, shipped straight to consumers without a showcase surface'),
     ...Object.fromEntries(['NotesCatalog', 'NoteEditor', 'NoteThumb'].map((n) => [n, 'a part of the notes tool — it reads the '
       + 'tool\'s client, so it is shown inside the Notes preview (the apps/note entry on the fixture, 2026-10-01)'])),
+    Folio: 'a whole app over a client: it runs as apps/folio on record\'s real corpus, which never goes on the showcase (2026-12-06)',
+    ToolRow: 'the writer\'s tool row and its More menu, drawn around the tools Rich hands it; seen in apps/folio\'s Write and kol-fxr\'s Write',
+    CommandPalette: 'the writer\'s command list over its menus, a host of CommandOverlay (which has a preview); seen in apps/folio\'s Write',
+    Rich: 'the writer\'s rich-text page, toolbar and ruler, handed to the writer\'s shell through `children`; seen in apps/folio\'s Write and kol-fxr\'s Write (2026-12-09)',
     useTouchPrimary: 'a hook — it draws nothing; TouchDeviceOverlay, which reads it, has the preview',
     RailSlotProvider: 'a context — it draws nothing; NavRail renders the slot it publishes',
+    SwitcherTools: 'a portal into the RailSwitcher\'s tools slot: it draws only inside a switcher, in the switcher\'s own row (2026-12-09)',
+    /* kol-fxr's type lab (plan-2026-12-08-ds-owns-the-ui 3.2): each draws what the app's font engine hands it */
+    GlyphCell: 'draws a glyph\'s path from the app\'s font engine (`tile.d`); seen in kol-fxr\'s Type screen (2026-12-09)',
+    GlyphArt: 'GlyphCell\'s drawing, a font engine\'s path at a cap height; drawn inside GlyphCell and EditBar (2026-12-09)',
+    RailResize: 'a drag on a rail\'s edge: it draws no face of its own, and its sizes are the app\'s `--<token>-*` (2026-12-09)',
+    RailResizeSplit: 'the drag between two rail sections: its sizes are the app\'s `--<token>-*`; drawn inside FontBar (2026-12-09)',
+    EditBar: 'the type lab\'s left bar in an edit tab: a font engine\'s glyphs and tiles; seen in kol-fxr\'s Type screen (2026-12-09)',
+    FontBar: 'the type lab\'s left bar in the Font tab: a font engine\'s glyph set and its numbers; seen in kol-fxr\'s Type screen (2026-12-09)',
+    FontWindow: 'a window over the page whose rows are the app\'s parameter rows; seen in kol-fxr\'s Type screen, File, Font settings (2026-12-09)',
+    TypeScreenChrome: 'the type lab\'s whole screen, its canvas, rails and timeline the app\'s engines; seen as kol-fxr\'s #/type (2026-12-09)',
+    DeckScreenChrome: 'a slide deck\'s whole screen, its slides, stage, history and saving the app\'s engines; seen as kol-fxr\'s #/deck (2026-12-09)',
+    DeckSections: 'a deck\'s right rail sections over the app\'s slide model and its colour and font helpers; seen in kol-fxr\'s #/deck (2026-12-09)',
+    TemplateWindow: 'the deck\'s Template style window over the app\'s slide model; opened from DeckSections in kol-fxr\'s #/deck (2026-12-09)',
+    WindowNewSlide: 'the deck\'s New slide window over the app\'s set store and slide renderer; opened in kol-fxr\'s #/deck (2026-12-09)',
+    PresentChrome: 'takes the whole screen through the Fullscreen API over the app\'s slide renderer; seen from Present in kol-fxr\'s #/deck (2026-12-09)',
+    TunerScreenChrome: 'the tuner\'s whole screen, its board, rolls and panels the app\'s engines; seen as kol-fxr\'s #/tune (2026-12-09)',
+    WindowExportFrame: 'the tuner\'s Export window over the app\'s export frame engine; opened from File, Export in kol-fxr\'s #/tune (2026-12-09)',
+    /* kol-fxr's tool windows (plan-2026-12-08-ds-owns-the-ui 3.2): each draws what the app's engine hands it */
+    WindowPane: 'opens beside an editor\'s left rail (`[data-rail="left"]`, else its canvas); seen as kol-fxr\'s File, Stroke and History windows (2026-12-09)',
+    WindowExport: 'the Export window over the app\'s render, mark and native-sink engines; opened from Export in kol-fxr\'s editor (2026-12-09)',
+    MotionWindow: 'the Motion window over the app\'s loop registry, its loops drawn by the engine; opened from Effects, Generate, Motion in kol-fxr\'s editor (2026-12-09)',
+    WindowColorModes: 'the Color Modes window over the app\'s palette generator, layers and library; opened from Window, Color Modes in kol-fxr\'s editor (2026-12-09)',
+    ModalColorModes: 'the Color Modes modal over the app\'s palette generator, layers and library; its body is PaletteBody (2026-12-09)',
+    PaletteBody: 'the Color Modes modal\'s body over the app\'s palette generator, layers and library; drawn inside ModalColorModes (2026-12-09)',
+    WindowFile: 'the File window over the app\'s layer, file and audio engines; opened from the File tab in kol-fxr\'s editor (2026-12-09)',
+    WindowSaveAs: 'the Save as window over the app\'s file places and save; opened from File, Save as in kol-fxr\'s editor (2026-12-09)',
+    WindowBatchExport: 'the Batch export window over the app\'s aspects and batch render; opened from File in kol-fxr\'s editor (2026-12-09)',
+    WindowLayerEffects: 'the Layer Effects window over the app\'s layer model and its parameter rows; opened on a selected layer in kol-fxr\'s editor (2026-12-09)',
+    /* kol-fxr's editor windows and the randomiser (plan-2026-12-08-ds-owns-the-ui 3.2): each opens beside the editor's rail or over its stage */
+    WindowHistory: 'the editor\'s History window, beside its left rail, over the app\'s undo stack; seen in kol-fxr\'s editor (2026-12-09)',
+    WindowNavigator: 'the editor\'s Navigator window, beside its left rail, over the app\'s canvas thumbnail and viewport; seen in kol-fxr\'s editor (2026-12-09)',
+    WindowOutput: 'the editor\'s Output window, beside its left rail, over the app\'s export and recording; seen in kol-fxr\'s editor (2026-12-09)',
+    WindowStroke: 'the editor\'s Stroke window, beside its left rail, over the selected layer; seen in kol-fxr\'s editor (2026-12-09)',
+    ModalRollScopes: 'the roll scopes of the app\'s generator schema; opened from Labs\' and the randomiser\'s gear in kol-fxr (2026-12-09)',
+    StepPicker: 'Morph\'s add-step window over the app\'s presets and saved files; opened from Steps in kol-fxr\'s #/morph (2026-12-09)',
+    CategoryScreen: 'a randomiser card, opened from Generate in the EntryScreen preview (2026-12-09)',
+    EffectScreen: 'a randomiser card, opened from the source card\'s From library in the EntryScreen preview (2026-12-09)',
+    SourceScreen: 'a randomiser card, opened from Effects in the EntryScreen preview (2026-12-09)',
+    useSheetFrame: 'a hook, it draws nothing: the randomiser cards read it to take the bottom rail on a phone (2026-12-09)',
+    RailRandomiser: 'the randomiser\'s panel, every row a roll of the app\'s generator engine; seen in kol-fxr\'s #/randomiser (2026-12-09)',
+    WindowLineSwell: 'the Line Swell picker, each tile drawn by the app\'s board engine; opened from Effects in kol-fxr\'s editor (2026-12-09)',
+    LineSwellSettings: 'a Line Swell form\'s settings, its presets drawn by the app\'s board engine; seen in kol-fxr\'s editor rail (2026-12-09)',
+    EndPointSelect: 'a member of PopoverStroke, shown in its preview (2026-12-09)',
+    /* kol-fxr's rails and panels (plan-2026-12-08-ds-owns-the-ui 3.2): each draws what the app's engine hands it */
+    LeftRail: 'the editor\'s Pages and Layers rail over the app\'s pages, layer tree, find and inserts; seen in kol-fxr\'s editor (2026-12-09)',
+    RailPill: 'the collapsed rail\'s pill, over the editor\'s canvas at its top left; seen in kol-fxr\'s editor with the rail minimized (2026-12-09)',
+    KineticPanel: 'a kinetic type layer\'s controls over the app\'s comp, knobs, rolls and motion stack; seen in kol-fxr\'s editor rail (2026-12-09)',
+    EffectBody: 'an effect layer\'s settings, called on the app\'s labs engine and its schema renderers; seen in kol-fxr\'s #/labs (2026-12-09)',
+    StackCards: 'the added effects of the app\'s filter chain, drawn inside EffectBody; seen in kol-fxr\'s #/labs (2026-12-09)',
+    EffectChips: 'the halftone family picker over the app\'s filter chain; seen in kol-fxr\'s #/labs (2026-12-09)',
+    EffectSourceCard: 'over the canvas of an effect with no media, writing the app\'s layer source; seen in kol-fxr\'s #/labs (2026-12-09)',
+    RailModules: 'Monitor\'s module browser over the app\'s module registry and rack, its parked modules drawn by the app; seen in kol-fxr\'s Monitor (2026-12-09)',
+    RailRack: 'Monitor\'s rack rail over the app\'s patch routing, module registry and saved patches; seen in kol-fxr\'s Monitor (2026-12-09)',
     AppItemMenuProvider: 'a context — it draws nothing; the `app` card and row open its menu, shown in the CatalogPage preview (`app` variant, 2026-10-23)',
     CatalogGrid: 'rendered in the CatalogPage and StudioCreate previews — the grid both pages draw their cards and rows on (2026-10-23)',
     ShellNavColumn: 'the left rail\'s column — a frame around a rail, sticky inside the shell\'s scroll region. The Module '

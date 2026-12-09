@@ -1,5 +1,12 @@
 # @kolkrabbi/kol-workshop
 
+## 0.54.0 — 2026-12-09
+
+- **BREAKING (look): the rails' rows are KOL `NavRow`** (plan-2026-12-08-ds-owns-the-ui 5.2): `RailRow` and `RailSection`'s group row draw it, a section label is `kol-ui-label`, a group's count is a plain number before a chevron at the right. Needs the kol-component release with NavRow's `as` and the kol-theme release with the docs frame.
+- `ShellLayout bar="docs"`: one 72 bar (wordmark, the spaces as text tabs, the tools as one joined icon group: search, the host's `barTools`, settings, the mode) in place of the header and tab row. `ShellLayout display`: passed to the settings window (`{ styleDefault }` names the app's skin).
+- Settings open as a window on ⌘, (was a side rail on `,`). The left rail has a filter; `/` focuses it.
+- The grid no longer pads its sides; `main` does where no rail sits.
+
 ## 0.53.0 — 2026-12-08
 
 **BREAKING: the aliases `WorkshopSidebar` and `WorkshopDefaultSidebar` are dropped.** They were `WorkshopRail` and `WorkshopDefaultRail` under their old names, 30 days on the retirement ledger with no importer in the estate. Import the Rail names.

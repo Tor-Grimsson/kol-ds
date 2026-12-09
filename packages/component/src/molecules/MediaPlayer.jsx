@@ -31,9 +31,11 @@ import { useCover } from './PlayTile.jsx'
  * @param {Function} onMeta    ({ w, h, len }) => void once metadata lands (audio reports `len` only)
  * @param {Object}   frame     the window's header — `QuickLookFrame`'s title · meta · actions · onClose · nav · size
  * @param {'none'|'metadata'|'auto'} preload  the native preload hint (default `metadata`)
+ * @param {boolean}  docked    inline only: the bar under the picture, the window's docked bar, not floating over it (a
+ *                             document's video, folio's reader, plan-2026-12-09-folio-review-2 4.1). Audio is always docked
  * @param {string}   className inline only — the player's box (its width is the caller's)
  */
-export default function MediaPlayer({ variant = 'video', src, poster, ext, onMeta, frame, preload = 'metadata', className = '' }) {
+export default function MediaPlayer({ variant = 'video', src, poster, ext, onMeta, frame, preload = 'metadata', docked, className = '' }) {
   const audio = variant === 'audio'
   const { ref, handlers, bar } = usePlayback((el) => onMeta?.(audio ? { len: el.duration } : { w: el.videoWidth, h: el.videoHeight, len: el.duration }))
   const cover = useCover(audio && frame ? src : null)
@@ -62,7 +64,7 @@ export default function MediaPlayer({ variant = 'video', src, poster, ext, onMet
   return (
     <div className={`relative ${className}`.trim()}>
       {media}
-      <PlaybackBar {...bar} docked={audio} />
+      <PlaybackBar {...bar} docked={docked ?? audio} />
     </div>
   )
 }

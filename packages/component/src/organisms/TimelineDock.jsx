@@ -3,6 +3,7 @@ import Input from '../atoms/Input.jsx'
 import Dropdown from '../molecules/Dropdown.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import Button from '../atoms/Button.jsx'
+import IconToggle from '../atoms/IconToggle.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
 
 /* The six easings the key editor offers. The CURVES stay the consumer's
@@ -280,40 +281,21 @@ const clampK = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
 /* the real Timeline's zoom steps: the loop at 100 %, a span of it at 200 and 400 % that follows the head */
 const ZOOMS_KOLBOX = [1, 2, 4]
 
-/* a segment of the joined time field: the value mono 12, its unit muted, 2 apart, padding 8; commits on Enter or blur */
+/* a segment of the joined time field: the bare Input, one character wide at least, the value mono 12, its unit muted 2
+   after it (`unitQuiet`), padding 8; commits on Enter or blur, Escape restores, a value that is no number is dropped
+   (TimelineDockLayersControls, kol-fxr 2026-12-09: the base parts, as fxr's copy drew them) */
 function TimelineTimeCell({ value, unit, label, onCommit }) {
   return (
-    <label className="kol-timeline-time-cell flex shrink-0 items-center gap-0.5 px-2" data-time-segment={unit}>
-      <input
-        key={value}
-        aria-label={label}
-        defaultValue={value}
-        className="field-sizing-content min-w-0 bg-transparent outline-none"
-        onBlur={(e) => {
-          const n = parseFloat(e.target.value)
-          if (Number.isFinite(n)) onCommit(n)
-          else e.target.value = value
-        }}
-        onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-      />
-      <span>{unit}</span>
-    </label>
+    <span className="kol-timeline-time-cell flex shrink-0 items-center px-2" data-time-segment={unit}>
+      <Input variant="bare" minChars={1} aria-label={label} value={value} unit={unit} unitQuiet
+        onCommit={(t) => { const n = parseFloat(t); if (Number.isFinite(n)) onCommit(n) }} />
+    </span>
   )
 }
 
-/* a row's eye or lock: 20 square, a 12 glyph; always drawn, as the real ones */
+/* a row's eye or lock: IconToggle at 20 with a 12 glyph and its tooltip, muted (on: the accent); always drawn */
 function TimelineRowToggle({ icon, label, on, onClick }) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      aria-pressed={on}
-      onClick={(e) => { e.stopPropagation(); onClick?.() }}
-      className={`kol-timeline-toggle${on ? ' is-on' : ''} flex size-5 shrink-0 items-center justify-center outline-none focus-visible:outline-solid focus-visible:outline-1`}
-    >
-      <IconGlyph name={icon} size={12} />
-    </button>
-  )
+  return <IconToggle size="2xs" tone="accent" icon={icon} label={label} pressed={!!on} onClick={(e) => { e.stopPropagation(); onClick?.() }} />
 }
 
 function TimelineLayers({
@@ -375,14 +357,10 @@ function TimelineLayers({
           <span className="kol-timeline-label ml-auto">Keyframes</span>
           {zoom !== 1 ? <Button iconOnly="cap-round" aria-label="Fit the loop" onClick={() => setZoom(1)} />
             : <Tooltip label="The whole loop is in view"><Button iconOnly="cap-round" aria-label="Fit the loop" disabled /></Tooltip>}
-          <button
-            type="button"
-            aria-label="Zoom the lanes"
-            onClick={() => setZoom(ZOOMS_KOLBOX[(ZOOMS_KOLBOX.indexOf(zoom) + 1) % ZOOMS_KOLBOX.length])}
-            className="kol-timeline-zoom h-(--kol-ctl-24) shrink-0 px-1 tabular-nums outline-none focus-visible:outline-solid focus-visible:outline-1"
-          >
+          <Button tone="ghost" aria-label="Zoom the lanes" className="shrink-0 tabular-nums"
+            onClick={() => setZoom(ZOOMS_KOLBOX[(ZOOMS_KOLBOX.indexOf(zoom) + 1) % ZOOMS_KOLBOX.length])}>
             {zoom * 100}%
-          </button>
+          </Button>
           <Button iconOnly="nav-create" aria-label={expanded ? 'Fit the timeline to its lanes' : 'Expand the timeline'} pressed={expanded} onClick={() => setExpanded(!expanded)} />
         </div>
         <div className="kol-timeline-line flex w-11 shrink-0 items-center justify-center border-l">

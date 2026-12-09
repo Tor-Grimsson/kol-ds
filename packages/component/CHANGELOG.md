@@ -1,5 +1,84 @@
 # @kolkrabbi/kol-component
 
+## 0.429.0 — 2026-12-09
+
+- **`LayerRow` takes kol-fxr's layer row whole** (plan-2026-12-08-ds-owns-the-ui 3.3). The default row is `TreeRow list tree`, 24 high, on `--kol-ui-selected`. New props: `placeholder`, `glyph`, `depth`, `expanded` and `onToggle` (the chevron), `tinted`, `onRename(value)` (double-click, Enter or blur commits, Escape cancels), `hovered` and `onHover`, `drop` ('above', 'below', 'into'), `dragging`, `onPointerDown`, `onContextMenu`; `onClick` gets the event. Eye and lock hide until hover and stay pinned when hidden or locked; their labels are "Hide", "Show", "Lock", "Unlock". The `head` variant is unchanged.
+- **`ColorInputRow` takes kol-fxr's colour field whole.** `picker` (hand in `ColorPickerPopover`) opens the square and hue with the palette refs and Theme and None in its footer; `inline` with `hideLabel` puts the swatch inside the hex field; `inline` alone is the swatch, label, hex order; `transparentTone`. **Changed for every default row:** the hex commits on blur or Enter, not per keystroke; invalid text reverts, Escape restores.
+
+## 0.428.0 — 2026-12-09
+
+- Fix, found by kol-fxr on a phone: a child `Menu` shifts back on screen across its side when neither side of its parent has room (`usePopover` `shiftCross`, set for a flyout); it sat at x -71 at 390 wide. It may then lie over its parent.
+
+## 0.427.0 — 2026-12-09
+
+- Fix, found by kol-fxr on a phone: a `Menu` is never taller than the room it has where it opened (`usePopover` takes `clampHeight`, which Menu sets); its rows scroll inside. The cap was the window less 16 whatever the panel's top, so a menu opened at 50 on an 844 screen ran 34 past the foot.
+
+## 0.426.0 — 2026-12-09
+
+- Fix, found by kol-fxr: TypeScreenChrome's ruler is `CanvasRuler variant="plain"` (bare centred numbers, no ticks), as fxr's type lab and Editor draw it; it drew the graduated ruler.
+
+## 0.425.0 — 2026-12-09
+
+- Fix, found by kol-fxr on the lifted parts: their fields drew at md (32) where fxr's drew 24, since the old `variant="kolbox"` had meant sm. Every `Input` in the lifted rails and windows is `size="sm"` (RailTweaks, RailModules, RailRack, EffectBody, WindowExport, MotionWindow, WindowColorModes, WindowSaveAs, WindowLayerEffects), and RailRack's buttons are `sm`.
+
+## 0.424.0 — 2026-12-09
+
+- `TabsRow variant="track"` takes `fill`: tabs that share a full-width track equally, 4 in (still tabs; `choice` is the setting). Fix, found by kol-fxr on the lifted parts: their tracks hugged their text, so RailRandomiser's four tabs overran its 208 rail. The rail-wide tab tracks are `fill` (RailRandomiser, RailModules, PopoverStroke, PopoverEffect, FontWindow) and the settings are `choice` (the loop and aspect rows, WindowStroke's Style, Cap and Join, WindowExportFrame's format, RailTweaks' two-value enum, EffectBody's Off and On).
+
+## 0.423.0 — 2026-12-09
+
+- Fix: the randomiser's phone sheet and its scrim end above a phone tab bar (`--kol-phone-nav-clear`), so Home stays tappable from Randomiser. Fix: `bg-ui-line`, a utility KOL does not define, is `bg-(--kol-ui-line)` in the lifted parts (five files), so their rules and grabbers draw.
+
+## 0.422.0 — 2026-12-09
+
+- plan-2026-12-08-ds-owns-the-ui 3.2: the parts kol-fxr drew itself, lifted here; fxr's engines arrive as props (`engine`, callbacks, slots). None run in a browser here; kol-fxr measures them on its swap. The prop contract per part: `_local/tmp/193-fxr-48-contracts/contracts.md`.
+- New, windows: `WindowFrame` (+ `THIN_SCROLL`), `WindowPane`, `WindowExport`, `MotionWindow`, `WindowColorModes`, `PaletteBody`, `ModalColorModes`, `WindowFile`, `WindowSaveAs`, `WindowBatchExport`, `WindowLayerEffects`, `WindowBaking`, `WindowHistory`, `WindowNavigator`, `WindowOutput`, `WindowStroke`, `ModalRollScopes`, `StepPicker`, `WindowLineSwell`, `LineSwellSettings`, `PopoverStroke` (+ `EndPointSelect`), `PopoverEffect`, `WindowNewSlide`, `WindowExportFrame`, `FontWindow`.
+- New, rails and panels: `LeftRail`, `RailPill`, `RailTweaks`, `KineticPanel`, `EffectBody` (+ `StackCards`, `EffectChips`, `EffectSourceCard`, `EFFECT_TABS`), `RailModules`, `RailRack`, `RailRandomiser`, the randomiser's `EntryScreen`, `CategoryScreen`, `EffectScreen`, `SourceScreen` (+ `useSheetFrame`), `FolderCard`, `DeckSections`, `TemplateWindow`, `PresentChrome`, `TunerScreenChrome`.
+- New, type lab: `TypeScreenChrome` (+ `FONT_TAB`), `EditBar`, `FontBar`, `GlyphCell` (+ `GlyphArt`, `GLYPH_LABELS`), `StrokePanel`, `TransformationsPanel`, `RailResize` (+ `useRailResize`, `RailResizeSplit`, fxr's SectionSplit).
+- New, phone kit: `MobileLargeTitle`, `MobileThumbnail`, `MobileSectionHeader`, `MobileEmptyState`, `MobileTitlePill`, `TooltipMobile`, `MobileFileRow`, `MobileFileCard`, `MobileNotification`, `MobileAnnouncementCard`, `MobileActionsPill`. `Rail side="bottom"` takes `grabber` (the handle, a centred title, drag down past 80 to close); `ToggleSwitch` takes `size="touch"`.
+- **BREAKING (look): FileTable** is fxr's file list: the star's column 25 and the row 8 in from the left with a rounded row (was 33 and flush); `file.icon` takes a drawn node and `file.iconColor` inks a glyph; the Size column shows with either action; with `onMenu` the cog and bin draw on a coarse pointer only.
+
+## 0.421.0 — 2026-12-09
+
+- **BREAKING (look): TimelineDock `layers` draws three controls with the base parts**, as kol-fxr's copy did (TimelineDockLayersControls): the zoom is `Button tone="ghost"` (it was a mono 12 button), the eye and lock are `IconToggle size="2xs" tone="accent"` with their tooltips and no hover ground, the time cells are `Input variant="bare" unitQuiet`, where Escape restores the value.
+
+## 0.420.0 — 2026-12-09
+
+- Fix: PathNodeOverlay's vector strip has a ground (`--kol-surface-secondary`, the dock's). It had the overlay's shadow and line only, so its labels read over the artwork. Found by kol-fxr.
+
+## 0.419.0 — 2026-12-09
+
+- From kol-fxr's ForksBackToKol: the canvas and the vector tool. Neither was run in a browser here; kol-fxr measures them on its bump.
+- **PathNodeOverlay is the vector-edit tool when it is given `engine`** (PathNodeOverlayVectorTool): Move, Lasso, Bend, Cut, Erase, Paint and Width, several nodes selected, handle modes, nudge, with its strip, paint layer and width layer drawn here. `engine` is the app's own: the edit store (`getVectorEdit`, `setVectorEdit`, `resetVectorEdit`, `useVectorEdit`, `modeOf`, `otherHandle`), `bendSegment`, `cutPath`, `eraseSegment`, `shiftRegions`, `loopsOf`, `toggleRegion`, `segCount`, `widthAtPlace`. Also takes `addLayer` and `select`. With no `engine` it is the one-node editor as before. The file moved from `utilities/` to `organisms/` (the index export is unchanged).
+- `hooks/pathMath.js` is kol-fxr's: `shiftNode` keeps a node's `mode` and `radius`, and `pathBounds` measures the drawn curve, not the anchors.
+- CanvasEditor (CanvasEditorFxrViewport): new props `offset` (the frame's translate, virtual px), `view` and `onViewChange` (the view, controlled), `fpsKey` (default `'F'`), `cmdDragPan` (default `true`), `pinchStrength` (default 1). `customRatio` wins over a named aspect whenever given. The rulers and guides re-measure on pan, zoom and a frame moved by style, and take `[data-ruler-origin]` as their zero; `kol:zoom-fit` with `to: 'frame'` fits that element. The editor's wheel and pinch are kol-fxr's: Safari gesture events, deltaMode in px, a 25 step clamp, one update a frame.
+- **BREAKING (look): CanvasEditor.** A frame with no `bgColor` draws no border (the border reads `--kol-canvas-line`, falling back to `--kol-oq-24`); the ruler corner is empty (it read "px"); the zoom chip is `Button tone="secondary" size="xs"`; a custom aspect's label reads "Custom, N"; ⌘-scroll zooms about 1.28x a notch (was about 1.16x).
+
+## 0.418.0 — 2026-12-09
+
+- From kol-fxr's ForksBackToKol, what KOL's parts lacked against fxr's copies.
+- **BREAKING (look, phone): `EditorShell docked` under 768** draws the `toolbar` in the column under the canvas, on the canvas fill, never over its foot; the rails' block is as tall as it holds, up to half the display (it was always half). EditorShellDockedPhone.
+- **BREAKING (look): RailSwitcher's lit tile is the selected fill** (`--kol-ui-selected` and `--kol-ui-selected-ink`); it was the field wash with the plain ink. The mark wears it while its menu is open. Its tooltips open to the right and show a row's `shortcut`; `onSelect(row, element)` hands over the pressed button; new export `SwitcherTools`, a screen's own tools drawn in the switcher's `[data-switcher-tools]` slot. RailSwitcherSlotsAndLit.
+- `SectionText pageHeader` takes `glyph`, a node drawn in place of the 40 folder. SectionTextPageHeaderGlyph.
+- `LabeledControlSection` `variant="rail"` and `"editor"` take `collapsible`: a press on the head folds the section to its head (`data-collapsed`), a chevron shows on the head's hover. LabeledControlSectionCollapsible.
+- ContentCard's record card: `file.coverSvg` is the cover when given; `fit="cover"` fills the cover (default `contain`); `file.icon` takes a drawn node; with `onMenu` the foot's cog and bin draw on a coarse pointer only. `fileAgo` and `fileDay` are in the index. ContentCardRecordCover.
+
+## 0.417.0 — 2026-12-09
+
+- CommandOverlay `mode="shortcuts"`: a key in `shortcuts` that carries `run` keeps it, so Enter on its row runs it (the fold dropped `run`, so the sheet could only be read). `combo` is the drawn caps ("⌘Z"), not keymap grammar. Fix; from kol-fxr's ShortcutsSheetFromKol.
+- SettingsSections keys a section by its place and label (or its `id`), so two sections with one label no longer collide (kol-fxr's two "Canvas" sections, SettingsWindowFromKol). Fix.
+- RailSwitcher reads KOL's variables (`--kol-surface-secondary`, `--kol-ui-field`, `--kol-surface-on-primary`, `--kol-accent-primary`). It was written with kol-fxr's own utility names (`bg-panel`, `bg-field`, `text-text`, `outline-accent`), which no KOL sheet defines, so outside fxr the strip drew unfilled. Fix; found by kol-fxr's ForksBackToKol.
+
+## 0.416.0 — 2026-12-09
+
+- NavRow: `icon` takes a drawn node as well as an icon name, and `as` names the row's element when it is neither a link nor a button (kol-workshop's rail).
+- ContentCard's record card (`file`) selects before it opens: `onSelect(file)` takes the single click and `selected` draws the accent ring; the double click and Enter stay `onOpen`. The star shows on hover, focus and selection and stays lit while `file.starred`. `ratio` makes the card that shape, the cover filling it and the foot over its bottom edge. Needs kol-theme with the ring.
+- **BREAKING (look): CommandOverlay draws `size="md"` by default** (fxr's search: field and rows 32, type 13 / 22); it was `lg`, which only media's search had been moved off. Pass `size="lg"` for the large window.
+
+- CommandOverlay: `active` beside `results` means the host keeps the lit row (the grouped build), as `variant="kolbox"` did; folio passes it and no longer needs the theme word.
+
+- MediaLibraryBrowse: the row size slider's button shows at every level in the row and column views, as the tile size slider does in the grid (it showed only at the top on the page, everywhere in the window). Not on a phone.
+
 ## 0.415.0 — 2026-12-08
 
 - **BREAKING: the alias `QuickLookHeader` is dropped.** It was `ModalHeader` under its old name, 30 days on the retirement ledger with no importer in the estate. Import `ModalHeader`.

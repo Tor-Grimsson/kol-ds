@@ -364,7 +364,8 @@
 
 .kol-section-text-body {
   margin: 0;
-  font-family: var(--kol-font-family-mono);
+  /* the skin's body face (2026-12-09): mono on Default, the sans on Kolbox; it was mono in both */
+  font-family: var(--kol-ui-body-font, var(--kol-font-family-mono));
   font-weight: 400;
   font-size: 16px;
   line-height: 22px;
@@ -454,7 +455,8 @@
  * ============================================================================= */
 
 .kol-full-bleed-hero {
-  background: var(--kol-surface-primary);
+  /* the page's ground under the media (2026-12-09): was the primary surface, a second colour on a Kolbox page */
+  background: var(--kol-page-ground, var(--kol-surface-primary));
 }
 
 .kol-full-bleed-hero-media {
@@ -730,7 +732,11 @@
    crumbs Breadcrumb lg (13 / 22 at 450, 16 apart, oq-64, the page the ink, as written); Filter and Search plain 24 squares
    8 apart in oq-64, the views a joined group (cells on the field 1 apart, the pressed one in the ink); the count
    line mono meta in oq-64 */
-[data-theme-variant="kolbox"] { --kol-media-page-ground: var(--kol-surface-secondary); }
+/* THE PAGE GROUND (2026-12-09): the ground an app's page sits on. Default the primary surface; Kolbox the panel, the
+   neutral secondary surface, as media's page and folio's paper already were. Media's own token reads it; kol-workshop's
+   frame paints it. One name so "on Kolbox" means the same ground in every app. */
+:root { --kol-page-ground: var(--kol-surface-primary); }
+[data-theme-variant="kolbox"] { --kol-page-ground: var(--kol-surface-secondary); --kol-media-page-ground: var(--kol-page-ground); }
 /* one build (plan-2026-12-08-one-build-per-control): was Kolbox's alone */
 .kol-media-library { --kol-media-crumb-gap: 12px; --kol-media-tools-gap: 4px; --kol-option-row-px: 7px; --kol-option-row-py-md: 3px; --kol-column-browser-edge-w: 1px; --kol-column-browser-col-w: 224px; --kol-column-browser-col-pad: 8px; --kol-column-browser-row-mx: 0px; --kol-column-browser-row-gap: 4px; --kol-view-toggle-pad: 0px; --kol-view-toggle-btn-pad: 4px; --kol-view-toggle-glyph: 16px; }
 /* one build (plan-2026-12-08-one-build-per-control): was Kolbox's alone */
@@ -1439,6 +1445,8 @@
 .kol-command-panel .kol-command-foot button:hover { color: var(--kol-surface-on-primary); }
 .kol-command-panel .kol-command-hint { font-family: var(--kol-font-family-mono); font-size: var(--kol-ramp-size-l6); line-height: var(--kol-ramp-line-height-l6); color: var(--kol-fg-meta); }
 [data-theme-variant="kolbox"] .kol-command-panel .kol-command-hint { font-size: 10px; line-height: 14px; color: var(--kol-oq-64); }
+/* a key row's hint in words ("right-click a selection") is the row's own type, never code (plan-2026-12-08-shortcuts-search 2.1) */
+.kol-command-panel .kol-command-hint--words { font-family: inherit; }
 .kol-command-panel .kol-command-body { font-family: var(--kol-command-font, var(--kol-ctl-font)); font-size: var(--kol-command-label-text, var(--kol-ramp-size-l6)); font-weight: 400; line-height: var(--kol-command-foot-lh, var(--kol-ramp-line-height-l6)); color: var(--kol-fg-meta); }
 [data-theme-variant="kolbox"] .kol-command-panel .kol-command-body { font-family: var(--kol-font-family-sans); }
 /* `size="md"`, Figma's quick actions window (CommandOverlayKolboxSizes, kol-fxr 2026-12-03, read from the live editor's DOM):
@@ -1520,7 +1528,7 @@
 /* CanvasRuler variant="plain" (kol-fxr's rulers, plan-2026-12-06-folio-home 4.2): the bar on the rail ground, the numbers
    in the ink at the theme's ruler share (`--kol-ui-ruler-ink`, 32 in dark), weight 300, 0.2 apart, each centred on its
    position (the ticks are not drawn), the hairline the one edge */
-.kol-canvas-ruler--plain { background-color: var(--kol-surface-secondary); font-weight: 300; letter-spacing: 0.2px; }
+.kol-canvas-ruler--plain { background-color: var(--kol-ui-ruler-ground, var(--kol-surface-secondary)); font-weight: 300; letter-spacing: 0.2px; }
 .kol-canvas-ruler--plain text { text-anchor: middle; fill: color-mix(in srgb, var(--kol-surface-on-primary) var(--kol-ui-ruler-ink, 32%), transparent); }
 .kol-canvas-ruler--plain [data-ruler-edge] { stroke: var(--kol-ui-line); }
 
@@ -1533,7 +1541,9 @@
 
 /* SearchPopover (plan-2026-12-06-media-kolbox 10.1, Figma's file-browser search as kol-fxr's Home draws it): the field's
    corners 8 and its 24 search glyph; a chip's value and the Recent label in the help ink */
-.kol-search-field { --kol-input-r: var(--kol-radius-8); --kol-input-icon: 24px; }
+/* with `.kol-input`, so it outweighs Input's own md rule (`.kol-input.kol-control-md` sets the glyph 18): alone it lost,
+   and the field drew an 18 glyph (MediaKolboxDrawFromKol, kol-fxr 2026-12-09) */
+.kol-input.kol-search-field { --kol-input-r: var(--kol-radius-8); --kol-input-icon: 24px; }
 .kol-search-popover { background-color: var(--kol-surface-secondary); }
 .kol-search-popover-value { color: var(--kol-ui-help-ink, var(--kol-oq-64)); }
 .kol-search-popover-label { color: var(--kol-ui-help-ink, var(--kol-oq-64)); }

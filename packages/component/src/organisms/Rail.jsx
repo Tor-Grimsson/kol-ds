@@ -78,6 +78,13 @@ const FOCUSABLE =
  * @param {number|string} width     panel width (px number or CSS length); omit for full-width sheet — sides only
  * @param {number|string} height    panel height (px number or CSS length); omit for a content-sized sheet — `bottom` only
  * @param {ReactNode}     header    header-row content beside the close button (replaces the source's baked-in wordmark)
+ * @param {boolean}       grabber   THE PHONE'S BOTTOM RAIL (kol-fxr's BottomRail, RailGrabber and RailTitle, lifted 2026-12-09):
+ *                                  with `side="bottom"`, the header is the 36 by 6 handle on oq-64 and, 32 under it, `header`
+ *                                  as the title (17 / 21 semibold), centred, 8 from the top, with no close and no hairline;
+ *                                  the panel is the page's secondary ground with its top corners at 38 and no padding, the
+ *                                  body scrolls under the pinned header, and a drag down on the header by more than 80 closes
+ *                                  it (`onClose`), as a tap on the scrim does. fxr stood it 118 from the screen's top:
+ *                                  `height="calc(100% - 118px)"`
  * @param {boolean}       backdrop  render the dimming scrim (default true); false = panel alone, no darken/blur, close via × / Esc
  * @param {'xs'|'sm'|'md'|'lg'} closeSize  the close control's step (default 'sm' — match the controls in the panel)
  * @param {boolean}       closeHover  the close's hover wash (default true); `false` keeps its box, drops the wash (CloseButton `hover`)
@@ -213,6 +220,7 @@ function RailShell({
    * Named `closeSize`, not `size` — `size` is already the panel's own box. */
   closeSize = 'sm',
   closeHover = true,
+  grabber = false,
   children,
   className = '',
   /* SettingsPanelApproved (2026-08-27): the settings drawer has neither */
@@ -220,6 +228,9 @@ function RailShell({
   shadow = true,
 }) {
   const reduced = usePrefersReducedMotion()
+  /* the grabber header's drag (`grabber`): where the press started and how far down it has pulled */
+  const pull = useRef(null)
+  const [dy, setDy] = useState(0)
   const panelRef = useRef(null)
   const vertical = side === 'top' || side === 'bottom'
   /* the rail's own size once dragged; null = the `width` / `height` given */
@@ -397,7 +408,7 @@ function RailShell({
   /* with a `nav` the safe-area padding belongs to the padded stack, not the panel — else the nav column stops short of
    * the rail's bottom edge (his review 2026-10-25: *"bottom rail sidebar border stop at padding? should go all the way down"*) */
   const size = vertical
-    ? { ...(extent != null ? { height: px(extent) } : {}), ...(nav != null ? {} : safe) }
+    ? { ...(extent != null ? { height: px(extent) } : {}), ...(nav != null || grabber ? {} : safe) }
     : extent != null ? { width: px(extent) } : undefined
   const motionBackdrop = reduced
     ? ''
@@ -425,11 +436,24 @@ function RailShell({
         tabIndex={-1}
         /* `edge` / `shadow` (SettingsPanelApproved, 2026-08-27): the approved settings
          * drawer has neither — the sheet meets the page flat */
-        className={`fixed z-[200] flex ${nav != null ? 'flex-row' : 'flex-col p-[var(--kol-pad-rail)]'} bg-[var(--kol-rail-fill,var(--kol-surface-primary))] outline-none ${backdrop && shadow ? 'shadow-2xl' : ''} ${place} ${edge ? '' : lineCls} border-[color:var(--kol-rail-line,var(--kol-oq-08))] ${motionPanel} ${className}`}
-        style={{ ...size, ...pad, ...style }}
+        className={`fixed z-[200] flex ${grabber ? 'flex-col overflow-hidden rounded-t-[38px] bg-surface-secondary font-[family-name:var(--kol-font-family-sans)]' : `${nav != null ? 'flex-row' : 'flex-col p-[var(--kol-pad-rail)]'} bg-[var(--kol-rail-fill,var(--kol-surface-primary))]`} outline-none ${backdrop && shadow ? 'shadow-2xl' : ''} ${place} ${edge ? '' : lineCls} border-[color:var(--kol-rail-line,var(--kol-oq-08))] ${motionPanel} ${className}`}
+        style={{ ...size, ...pad, ...(grabber && dy ? { transform: `translateY(${dy}px)` } : {}), ...style }}
+        data-bottom-rail={grabber || undefined}
       >
         {grab}
         {nav}
+        {grabber && (
+          <header className="flex shrink-0 touch-none flex-col items-center gap-8 pt-2"
+            onPointerDown={(e) => { pull.current = e.clientY; e.currentTarget.setPointerCapture(e.pointerId) }}
+            onPointerMove={(e) => { if (pull.current != null) setDy(Math.max(0, e.clientY - pull.current)) }}
+            onPointerUp={() => { const d = dy; pull.current = null; setDy(0); if (d > 80) onClose?.() }}
+            onPointerCancel={() => { const d = dy; pull.current = null; setDy(0); if (d > 80) onClose?.() }}>
+            <span aria-hidden className="block h-[6px] w-9 shrink-0 rounded-full bg-(--kol-oq-64)" data-rail-grabber />
+            {header != null && <p className="m-0 text-[17px] leading-[21px] font-semibold whitespace-nowrap text-surface-on-primary" data-rail-title>{header}</p>}
+          </header>
+        )}
+        {grabber && <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>}
+        {!grabber && (
         <div className={nav != null ? 'flex min-h-0 min-w-0 flex-1 flex-col p-[var(--kol-pad-rail)]' : 'contents'} style={nav != null ? safe : undefined}>
         {/* closeSide="start": the reference sets the × glyph ~9px deeper than
           * the label column's edge, with extra top air (both reference frames
@@ -467,6 +491,7 @@ function RailShell({
           * the Rail draws it, as it draws the header's; `SettingsFooter` and `RailFoot` draw no rule of their own */}
         {footer != null && <div className="kol-rail-foot shrink-0 -mx-[var(--kol-pad-rail)] border-t border-[color:var(--kol-rail-rule,var(--kol-oq-08))] px-[var(--kol-pad-rail)] pt-4">{footer}</div>}
         </div>
+        )}
       </div>
     </>,
     document.body,

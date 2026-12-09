@@ -3,8 +3,8 @@
  * date, language and the originals in kol-private (the bucket manifest). Was record's own `library()` — in
  * `_tmp/2026-10-29-record-library/`. */
 import { documentLibrary } from '@kolkrabbi/kol-framework'
-import { client } from '../folio/client'
-import { glob } from './files'
+import { client } from './client.js'
+import { glob } from './files.js'
 
 const BUCKET = client().read('bucket')
 const FILES = BUCKET.folders.flatMap((d) => d.files)

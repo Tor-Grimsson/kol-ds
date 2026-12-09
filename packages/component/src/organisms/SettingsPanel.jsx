@@ -205,19 +205,34 @@ const SETTINGS_GAP = { 3: 'gap-3', 4: 'gap-4', settings: 'gap-[7px]' }
  * writer, plan-2026-12-06-folio-home 4.2): the rail section with the rows 16 in and 8 from the right edge (Figma's 88, 88
  * and one 24 icon column in the 240 rail, set as `--kol-field-pair-cols`), and a section with no head 16 over its rows,
  * as under them. Everything else is `rail`'s. */
-function LabeledControlSectionRail({ label, end, editor = false, className = '', children }) {
+/* `collapsible` (kol-fxr's plan 91 6.2, Figma's Pages and Layers heads; LabeledControlSectionCollapsible 2026-12-09): a
+ * press on the head folds the section to its head and a second opens it. Pointing at the head shows a chevron in the 16
+ * gutter left of the title (a 6 glyph, none at rest, so the title never moves). The folded section carries
+ * `data-collapsed`, for a host that lets it shrink to its head. A section with no rows has nothing to fold. */
+function LabeledControlSectionRail({ label, end, editor = false, collapsible = false, className = '', children }) {
   const rows = Children.toArray(children)
-  const open = rows.length > 0
+  const [collapsed, setCollapsed] = useState(false)
+  const folds = collapsible && rows.length > 0
+  const open = rows.length > 0 && !(folds && collapsed)
   const head = Boolean(label || end)
+  const toggle = () => setCollapsed((c) => !c)
   return (
     <section
       className={`kol-section--rail relative flex flex-col gap-1 ${editor && !head && open ? 'pt-4' : 'pt-px'} ${open ? 'pb-4' : ''} before:absolute before:inset-x-0 before:top-0 before:h-px ${className}`}
       data-rail-section={label ?? ''}
+      data-collapsed={(folds && collapsed) || undefined}
     >
       {head && (
-        <header className="flex h-10 items-center pr-2 pl-4" data-rail-head>
+        <header className={`group/head relative flex h-10 items-center pr-2 pl-4 ${folds ? 'cursor-default' : ''}`} data-rail-head onClick={folds ? toggle : undefined}>
+          {folds && (
+            <button type="button" aria-label={label} aria-expanded={open} onClick={(e) => { e.stopPropagation(); toggle() }}
+              className="absolute top-1/2 left-0.5 flex size-3 -translate-y-1/2 items-center justify-center text-(--kol-oq-48) opacity-0 outline-none group-hover/head:opacity-100 focus-visible:opacity-100"
+              data-section-chevron>
+              <span className={`flex ${open ? '' : '-rotate-90'}`}><IconLoader name="chevron-down" size={6} /></span>
+            </button>
+          )}
           <h3 className="kol-section-title--rail min-w-0 flex-1 truncate">{label}</h3>
-          {end && <span className="flex shrink-0 items-center gap-1">{end}</span>}
+          {end && <span className="flex shrink-0 items-center gap-1" onClick={folds ? (e) => e.stopPropagation() : undefined}>{end}</span>}
         </header>
       )}
       {open && <div className={`flex flex-col gap-2 ${editor ? 'pr-2 pl-4 in-data-rail:[--kol-field-pair-cols:minmax(0,1fr)_minmax(0,1fr)_var(--kol-spacing-6)]' : 'px-4 in-data-rail:[--kol-field-pair-cols:minmax(0,1fr)_minmax(0,1fr)_var(--kol-spacing-4)_var(--kol-spacing-4)]'}`}>{rows}</div>}

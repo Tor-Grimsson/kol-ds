@@ -410,24 +410,28 @@
 /* reads a role in every theme (plan-2026-12-08-one-build-per-control W3): was Kolbox's alone */
 .kol-menubar--rail { --kol-menubar-line: var(--kol-ui-line); --kol-menubar-fill: var(--kol-ui-field); }
 
-/* Breadcrumb (kol-shell; its look the theme's since BreadcrumbPart, kol-fxr 2026-12-03): the type and the gap its own rule
-   (was the `kol-app-hint` utility on the nav), unset the float hint and its inks: the crumbs and slashes oq-48, the
-   root the emphasis ink, a step oq-96 on hover, the page as its crumb. kolbox: the UI text, 4 apart, every crumb oq-64,
-   the page and the hover the ink. */
+/* Breadcrumb (kol-shell; its look the theme's since BreadcrumbPart, kol-fxr 2026-12-03). ONE BREADCRUMB (his review
+   2026-12-09, "why are we using a different breadcrumb then in media? isnt it already solved there?"; plan-2026-12-09-
+   folio-review-2 3.3): its look is media's path line, which MediaLibraryPages drew by hand until it drew this. Uppercase,
+   12 apart, the steps the body ink and oq-64 on hover, the page oq-96, the slash oq-32; Default sets it mono 12, Kolbox the meta
+   type at 10 (the Media window's, 6.5). Was the top bar's sans path, 4 apart, root and page at the ink. */
 .kol-breadcrumb {
-  gap: var(--kol-breadcrumb-gap, 8px);
-  font-family: var(--kol-breadcrumb-font, var(--kol-font-family-sans));
+  gap: var(--kol-breadcrumb-gap, 12px);
+  font-family: var(--kol-breadcrumb-font, var(--kol-font-family-mono));
   font-size: var(--kol-breadcrumb-size, 12px);
   line-height: var(--kol-breadcrumb-lh, 18px);
   letter-spacing: var(--kol-breadcrumb-ls, normal);
   font-weight: var(--kol-breadcrumb-weight, 400);
-  color: var(--kol-breadcrumb-ink, var(--kol-oq-48));
+  text-transform: var(--kol-breadcrumb-case, uppercase);
+  color: var(--kol-breadcrumb-ink, var(--kol-fg-body));
 }
-.kol-breadcrumb .kol-breadcrumb-crumb { gap: var(--kol-breadcrumb-gap, 8px); }
-.kol-breadcrumb .kol-breadcrumb-root { color: var(--kol-breadcrumb-root-ink, var(--kol-fg-emphasis)); }
-.kol-breadcrumb .kol-breadcrumb-page { color: var(--kol-breadcrumb-page-ink, inherit); }
-.kol-breadcrumb .kol-breadcrumb-root.kol-breadcrumb-page { color: var(--kol-breadcrumb-page-ink, var(--kol-breadcrumb-root-ink, var(--kol-fg-emphasis))); }
-.kol-breadcrumb .kol-breadcrumb-step:hover { color: var(--kol-breadcrumb-hover-ink, var(--kol-oq-96)); }
+.kol-breadcrumb button { text-transform: inherit; } /* preflight unsets a button's */
+.kol-breadcrumb .kol-breadcrumb-crumb { gap: var(--kol-breadcrumb-gap, 12px); }
+.kol-breadcrumb .kol-breadcrumb-slash { color: var(--kol-breadcrumb-slash-ink, var(--kol-oq-32)); user-select: none; }
+.kol-breadcrumb .kol-breadcrumb-root { color: var(--kol-breadcrumb-root-ink, var(--kol-fg-body)); }
+.kol-breadcrumb .kol-breadcrumb-page { color: var(--kol-breadcrumb-page-ink, var(--kol-oq-96)); }
+.kol-breadcrumb .kol-breadcrumb-root.kol-breadcrumb-page { color: var(--kol-breadcrumb-page-ink, var(--kol-oq-96)); }
+.kol-breadcrumb .kol-breadcrumb-step:hover { color: var(--kol-breadcrumb-hover-ink, var(--kol-oq-64)); }
 /* `size="lg"`, the browser top bar's path (BreadcrumbTopBarSize, kol-fxr 2026-12-03): its own type and gap, falling back to
    the base step's where a theme sets none; kolbox 13 / 22 at 450, 16 apart */
 .kol-breadcrumb.kol-breadcrumb--lg {
@@ -436,23 +440,32 @@
   --kol-breadcrumb-lh: var(--kol-breadcrumb-lg-lh, 18px);
   --kol-breadcrumb-weight: var(--kol-breadcrumb-lg-weight, 400);
 }
-/* one build (plan-2026-12-08-one-build-per-control): was Kolbox's alone */
-:root { --kol-breadcrumb-gap: 4px; --kol-breadcrumb-lg-gap: 16px; }
-/* reads a role in every theme (plan-2026-12-08-one-build-per-control W3): was Kolbox's alone */
-:root { --kol-breadcrumb-ink: var(--kol-fg-body); --kol-breadcrumb-root-ink: var(--kol-fg-body); --kol-breadcrumb-page-ink: var(--kol-fg-emphasis); --kol-breadcrumb-hover-ink: var(--kol-fg-emphasis); }
+/* the inks are the defaults above, in every theme; `lg` keeps its 16 */
+:root { --kol-breadcrumb-lg-gap: 16px; --kol-breadcrumb-ink: var(--kol-fg-body); --kol-breadcrumb-slash-ink: var(--kol-oq-32); --kol-breadcrumb-page-ink: var(--kol-oq-96); --kol-breadcrumb-hover-ink: var(--kol-oq-64); --kol-breadcrumb-font: var(--kol-font-family-mono); --kol-breadcrumb-case: uppercase; }
 [data-theme-variant="kolbox"] {
-  
-  
+  --kol-breadcrumb-font: var(--kol-ui-meta-font, var(--kol-font-family-mono));
+  --kol-breadcrumb-size: 10px;
+  --kol-breadcrumb-lh: var(--kol-ui-meta-text-lh);
+  --kol-breadcrumb-weight: var(--kol-ui-meta-weight);
+  --kol-breadcrumb-ls: var(--kol-ui-text-ls);
+  /* media's Kolbox path: as written, the crumbs and slashes the body ink, the page and the hover the ink */
+  --kol-breadcrumb-case: none;
+  --kol-breadcrumb-ink: var(--kol-fg-body);
+  --kol-breadcrumb-root-ink: var(--kol-fg-body);
+  --kol-breadcrumb-slash-ink: var(--kol-fg-body);
+  --kol-breadcrumb-page-ink: var(--kol-surface-on-primary);
+  --kol-breadcrumb-hover-ink: var(--kol-surface-on-primary);
   --kol-breadcrumb-lg-size: 13px;
   --kol-breadcrumb-lg-lh: 22px;
   --kol-breadcrumb-lg-weight: 450;
-  --kol-breadcrumb-font: var(--kol-font-family-sans);
-  --kol-breadcrumb-size: var(--kol-ui-text);
-  --kol-breadcrumb-lh: var(--kol-ui-text-lh);
-  --kol-breadcrumb-ls: var(--kol-ui-text-ls);
-  --kol-breadcrumb-weight: var(--kol-ui-list-row-weight, 400);
-  
-  
-  
-  
 }
+
+/* The settings window's sections (HubSettingsRail `frame="window"`, as kol-fxr's WindowSettings draws them; plan-2026-12-09-
+   folio-review-2 6.1): each section pads itself 16 in, so its rule runs the window's full width, and the first section is
+   ruled off from the tabs as every next one is from the last. Was the body padded, the rules inset and none under the tabs. */
+[data-settings-window="settings"] .kol-settings-sections > * { padding-inline: 16px; }
+[data-settings-window="settings"] .kol-settings-sections > :first-child { border-top: 1px solid var(--kol-section-rule, var(--kol-ui-line)); padding-top: 20px; }
+
+/* THE PHONE TAB BAR'S CLEARANCE (kol-fxr 2026-12-09): while AppFloatNav's phone tab bar is on screen, a bottom sheet ends
+   above it (the bar 62 high, 21 off the bottom, 8 of air), so the bar stays tappable. Read by a sheet as its bottom offset. */
+:root:has(.kol-phone-tabs) { --kol-phone-nav-clear: 91px; }

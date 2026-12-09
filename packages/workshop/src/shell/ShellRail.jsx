@@ -34,10 +34,21 @@ export const RAIL_FOLD_EVENT = 'kol-rail-fold'
  * `full`, is the whole-tree sheet's: an open rail with every fold open. */
 export const ShellRailModeContext = (globalThis[Symbol.for('@kolkrabbi/kol-workshop/ShellRailModeContext')] ??= createContext('open'))
 
-const ShellRail = ({ routes = [], basePath = '/', onNavigate, label = 'Navigation', labelTo, collapsed, onToggle, defaultCollapsed = false, iconComponent: Glyph = IconLoader }) => {
+/* THE LEFT RAIL'S FILTER (plan-2026-12-08-ds-owns-the-ui 4.6, the docs rail's): the word typed in the rail's field. A
+ * rail under it draws only the rows whose label holds the word, with the groups that lead to them, every group open */
+export const ShellRailFilterContext = (globalThis[Symbol.for('@kolkrabbi/kol-workshop/ShellRailFilterContext')] ??= createContext(''))
+export const pruneRoutes = (list, term) => list.flatMap((r) => {
+  if (r.label?.toLowerCase().includes(term)) return [r]
+  const kids = r.children?.length ? pruneRoutes(r.children, term) : []
+  return kids.length ? [{ ...r, children: kids }] : []
+})
+
+const ShellRail = ({ routes: allRoutes = [], basePath = '/', onNavigate, label = 'Navigation', labelTo, collapsed, onToggle, defaultCollapsed = false, iconComponent: Glyph = IconLoader }) => {
   const location = useLocation()
   const navigate = useNavigate()
   const mode = useContext(ShellRailModeContext)
+  const term = useContext(ShellRailFilterContext).trim().toLowerCase()
+  const routes = term ? pruneRoutes(allRoutes, term) : allRoutes
   const normalizedPath = location.pathname.replace(/\/$/, '')
 
   // Controlled mode: collapsed + onToggle from parent
@@ -98,7 +109,7 @@ const ShellRail = ({ routes = [], basePath = '/', onNavigate, label = 'Navigatio
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [normalizedPath, routes, basePath])
   /* `full` — the whole-tree sheet (`T`, 2026-10-02): every fold open, nothing to follow */
-  const isFolded = (route) => (mode === 'full' ? false : collapsedSections[route.id] ?? true)
+  const isFolded = (route) => (mode === 'full' || term ? false : collapsedSections[route.id] ?? true)
 
   /* FOLD ALL (2026-09-30, the names audit: *"shortcut collapse/expand the categories"*). The
    * shell's `C` key broadcasts one target state; every rail's chapters take it. */
@@ -117,6 +128,7 @@ const ShellRail = ({ routes = [], basePath = '/', onNavigate, label = 'Navigatio
   /* A PAGE THAT LISTS ITS SECTIONS IS STILL ONE PAGE (2026-10-01): `section: true` children are
    * `#` anchors on their parent's page, not leaves of the tree. */
   const isPage = (r) => !r.children?.length || r.children.every((c) => c.section)
+  if (term && !routes.length) return null
   const leavesOf = (list) => list.reduce((n, r) => n + (isPage(r) ? 1 : leavesOf(r.children)), 0)
   const leafCount = leavesOf(routes)
 
@@ -127,7 +139,7 @@ const ShellRail = ({ routes = [], basePath = '/', onNavigate, label = 'Navigatio
    * icon name, drawn on the row or beside the group's label. The consumer decides which routes. `iconComponent` draws
    * it (default kol-icons `IconLoader`), AppHub's seam and contract: `{ name, size, className }`, so a consumer's own mark
    * (kol-identity) is its renderer's, never a name the rail looks up (2026-12-05). */
-  const glyphOf = (route) => (route.icon ? <Glyph name={route.icon} size={14} className="shrink-0" /> : undefined)
+  const glyphOf = (route) => (route.icon ? <Glyph name={route.icon} size={18} className="shrink-0" /> : undefined)
   const renderGroup = (route) => (
     <RailSection
       level={2}
@@ -144,7 +156,7 @@ const ShellRail = ({ routes = [], basePath = '/', onNavigate, label = 'Navigatio
     >
       {/* a group that wears a glyph steps its children in by the glyph (14 + the 8 gap), so they
         * still hang under its LABEL — without it they sat left of the word they belong to */}
-      <nav className={`shell-nav-items ${route.icon ? 'pl-[22px]' : ''}`.trim()}>
+      <nav className={`shell-nav-items ${route.icon ? 'pl-6' : ''}`.trim()}>
         {route.children.map((child) => (child.children?.length ? (
           <div key={child.id} className="shell-nav-nest">{renderGroup(child)}</div>
         ) : (

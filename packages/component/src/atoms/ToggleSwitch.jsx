@@ -14,6 +14,7 @@ import React from 'react'
  *                              size). `variant="kolbox"` and `"folio"` are accepted and draw the bare switch (their branches
  *                              are in `_tmp/2026-11-29-one-set-fold/`). Every switch is role="switch" with aria-checked.
 
+ *   size="touch" — the phone's switch (kol-fxr's MobileSwitch, 2026-12-09): 51 × 31, a 27 knob, a 44 hit band, on the accent; bare only
  *   size="xs" / "sm" / "md" (default) / "lg" — shells match button heights
  *     (22/24/32/40); the track scales with size in all variants. xs is the
  *     panel step (2026-09-01).

@@ -26,6 +26,8 @@ Three tiers, opt-in, the first one studio-hub's (his ruling 2026-10-23: *"most o
 | 2 · the page | Settings at a route, two columns from `lg`: sections left, shortcuts, About and Repo right, no filter bar; its gear opens tier 1 | `HubSettings` (`SettingsScaffold` underneath) | `settings.page: true` |
 | 3 · the filtered page | the page with its filter bar, tabs (SETTINGS · the app's · ABOUT · REPO) and search | `HubSettings filters` | `settings.filters: true` with `page` |
 
+**The window** (2026-12-09, plan-2026-12-08-ds-owns-the-ui 2.1): `HubSettingsRail frame="window"` draws tier 1's tabs and rows in kol-fxr's settings window, centred, 480 by 656, the tabs a full-width track, the reset key in the foot. It adds a Display section of its own, Mode and Style (Default or Kolbox, saved as `kol-style` through kol-shell's `useStyle`). Media and folio open it.
+
 **Which tier.** The rail, until the content outgrows one column; then tabs in the rail; a page only when a settings surface is itself a destination (fxr's settings page with its chrome picker was one). Three tiers, not a fourth.
 
 **The toggle is the Hub's** (2026-10-24, his review: *"wrong themetoggle"*, two apps had written `tone="sunken"`). `AppHub` draws kol-framework's `ThemeToggle` itself, `fill="none" label={false} size="sm"`, on every rail — kol-framework is kol-shell's peer for it; the `themeToggle` prop is retired. No app passes or styles it.

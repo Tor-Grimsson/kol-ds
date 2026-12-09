@@ -37,7 +37,7 @@
 
 /* Shell Page Header */
 .shell-page-header {
-  background: var(--kol-surface-primary);
+  background: var(--kol-page-ground, var(--kol-surface-primary));
 }
 
 /* Shell Tab Row */
@@ -146,7 +146,7 @@
 .shell-rail--icons.is-peek {
   width: var(--kol-shell-nav-w);
   z-index: var(--kol-z-sticky);
-  background: var(--kol-surface-primary);
+  background: var(--kol-page-ground, var(--kol-surface-primary));
   padding-inline-end: var(--kol-pad-chrome-x);
 }
 .shell-rail-icons {
@@ -738,7 +738,7 @@
   inset-inline: 0;
   bottom: 0;
   height: 4rem;
-  background: linear-gradient(to bottom, transparent, var(--kol-surface-primary));
+  background: linear-gradient(to bottom, transparent, var(--kol-page-ground, var(--kol-surface-primary)));
   pointer-events: none;
 }
 /* Toggle layout only — type/color ride kol-helper-12 text-meta in JSX. */
@@ -917,3 +917,30 @@
 .tag-graph-sidebar-wrapper {
   margin-top: 4px;
 }
+
+/* THE FRAME IS THE DOCS FRAME (plan-2026-12-08-ds-owns-the-ui 4.6 and 5.2, 2026-12-09; kol-fxr's `src/docs/Rails.jsx`).
+ * The rows are KOL's NavRow (RailRow, RailSection), so nothing here draws a row: this is where the rails sit and what
+ * the right rail's list looks like. One look for both skins; the row's font, size and fills are the skin's tokens.
+ * LEFT: at the page's edge, `--kol-docs-rail-w`, a rule at its right; the filter in a 16 inset with a rule under it;
+ * a rule between sections; pages step in 24. RIGHT: `--kol-rail-docked-w`, no rule: the same section label, the list on
+ * a 1px line, the row in view on a 2px accent line, its group rows not drawn. */
+.shell-main { padding-inline: var(--kol-pad-chrome-x); }
+.shell-rail--nav { padding: 0 0 40px; }
+.shell-rail--toc { border-left: 0; padding: 24px 8px 40px; }
+.shell-rail :is(.shell-rail-stack, .shell-rail-stack-inner) { gap: 0; }
+.shell-rail .shell-nav-items { margin-top: 0; }
+.shell-rail .shell-nav-nest { padding-left: 24px; }
+.shell-rail-filter { position: sticky; top: 0; z-index: 1; padding: 16px 16px 12px; background-color: var(--kol-page-ground, var(--kol-surface-primary)); border-bottom: 1px solid var(--kol-ui-line); }
+.shell-rail-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; color: var(--kol-surface-on-primary); cursor: pointer; }
+.shell-rail--nav .shell-rail-label { padding: 16px 16px 8px; }
+.shell-rail--nav .shell-rail-stack-inner { padding: 0 8px 12px; }
+.shell-rail--nav .shell-rail-stack-inner .shell-rail-label { margin-inline: -8px; width: calc(100% + 16px); }
+.shell-rail--nav .shell-rail-stack > * + * { border-top: 1px solid var(--kol-ui-line); }
+/* one section label in both rails (his 2026-12-09): the right rail's was a mono uppercase eyebrow */
+.shell-rail--toc .shell-rail-label { padding: 0 8px 8px; }
+.shell-rail--toc :is(.shell-rail-stack-inner + .shell-rail-stack-inner, .shell-rail-stack > * + *) { margin-top: 24px; }
+.shell-rail--toc .shell-rail-group { display: none; }
+.shell-rail--toc .shell-nav-items { margin-inline: 8px; padding: 0; border-left: 1px solid var(--kol-ui-line); }
+.shell-rail--toc .shell-rail-row { margin-left: -1px; border-radius: 0; }
+.shell-rail--toc .shell-rail-row:hover { background-color: transparent; }
+.shell-rail--toc .shell-rail-row.is-selected { background-color: transparent; box-shadow: inset 2px 0 0 var(--kol-accent-primary); }

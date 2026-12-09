@@ -20,6 +20,7 @@ import ContentCard from '../molecules/ContentCard.jsx'
 import MediaTile from '../molecules/MediaTile.jsx'
 import RowMenuButton from '../molecules/RowMenuButton.jsx'
 import ContentRow from '../molecules/ContentRow.jsx'
+import Breadcrumb from '../molecules/Breadcrumb.jsx'
 import SortControls from '../molecules/SortControls.jsx'
 import SearchInput from '../molecules/SearchInput.jsx'
 import Combobox from '../molecules/Combobox.jsx'
@@ -2637,51 +2638,26 @@ export function MediaLibraryBrowse({
             * ONE SWITCH FOR FOUR VIEWS (the merge, 2026-09-22). Two views were a pair of words;
             * four are an icon strip — the same reason Finder draws four glyphs and no labels.
             * Beside it: the filter bar's funnel and search, which belong to every view now. */}
-          {/* the full crumb, desktop (back above the listing, production's place) */}
-          <div className="kol-media-crumbs hidden md:flex items-center gap-[var(--kol-media-crumb-gap,0.5rem)] kol-mono-12">
-            <button className={crumbCls(atTitleRoot && (!atTop || pickedBucket === ROOT_KEY))} onClick={single ? goTitleRoot : goTop}>{ROOT}</button>
-            {/* A PICKED BUCKET ENDS THE CRUMB at the title level (user 2026-09-24: a selected folder
-              * must show in the crumb, as a selected file does — a bucket is a folder) */}
-            {titleLevel && !atTop && pickedBucket && rootItems.some((it) => it.key === pickedBucket) && (
-              <span className="flex items-center gap-[var(--kol-media-crumb-gap,0.5rem)]"><span className="text-meta select-none">/</span>
-                <span className={crumbCls(true)}>{rootItems.find((it) => it.key === pickedBucket).name}</span>
-              </span>
-            )}
-            {!atTitleRoot && bucketMeta.id && (
-              <span className="flex items-center gap-[var(--kol-media-crumb-gap,0.5rem)]">
-                <span className="text-oq-32 select-none">/</span>
-                {crumbs.length === 0 && !pickedFile && !pickedFolder
-                  ? <CopyCrumb className={crumbCls(true)} label={label} path={fullPath()} />
-                  : <button className={crumbCls(false)} onClick={() => goFolder('')}>{label}</button>}
-              </span>
-            )}
-            {!atTitleRoot && crumbs.map((seg, i) => {
+          {/* the full crumb, desktop: KOL's Breadcrumb, the one folio's top bar draws (plan-2026-12-09-folio-review-2 3.3;
+            * the hand-built line is in _local/retired/179-media-crumb/) */}
+          <div className="hidden min-w-0 md:block"><Breadcrumb items={[
+            { label: ROOT, onPress: single ? goTitleRoot : goTop },
+            /* A PICKED BUCKET ENDS THE CRUMB at the title level (user 2026-09-24: a selected folder must show in the crumb, as a
+               selected file does — a bucket is a folder) */
+            ...(titleLevel && !atTop && pickedBucket && rootItems.some((it) => it.key === pickedBucket) ? [{ label: rootItems.find((it) => it.key === pickedBucket).name }] : []),
+            ...(!atTitleRoot && bucketMeta.id ? [crumbs.length === 0 && !pickedFile && !pickedFolder
+              ? { label: <CopyCrumb label={label} path={fullPath()} /> }
+              : { label, onPress: () => goFolder('') }] : []),
+            ...(!atTitleRoot ? crumbs.map((seg, i) => {
               const to = crumbs.slice(0, i + 1).join('/') + '/'
-              const last = i === crumbs.length - 1
-              const current = last && !pickedFile && !pickedFolder
-              return (
-                <span key={to} className="flex items-center gap-[var(--kol-media-crumb-gap,0.5rem)]">
-                  <span className="text-oq-32 select-none">/</span>
-                  {current
-                    ? <CopyCrumb className={crumbCls(true)} label={seg} path={fullPath()} />
-                    : <button className={crumbCls(false)} onClick={() => goFolder(to)}>{seg}</button>}
-                </span>
-              )
-            })}
-            {/* THE PICKED FILE ENDS THE CRUMB IN EVERY VIEW (kol-client-olina 2026-09-23 — it was the
-              * columns' alone, so a file picked in rows showed its folder and never itself) */}
-            {pickedFile && pickedFile.key.startsWith(prefix) && (
-              <span className="flex items-center gap-[var(--kol-media-crumb-gap,0.5rem)]"><span className="text-meta select-none">/</span>
-                <CopyCrumb className={crumbCls(true)} label={pickedFile.key.slice(prefix.length)} path={fullPath(pickedFile.key.slice(prefix.length))} />
-              </span>
-            )}
-            {/* …and so does a picked folder */}
-            {!pickedFile && pickedFolder && pickedFolder !== prefix && pickedFolder.startsWith(prefix) && (
-              <span className="flex items-center gap-[var(--kol-media-crumb-gap,0.5rem)]"><span className="text-meta select-none">/</span>
-                <CopyCrumb className={crumbCls(true)} label={pickedFolder.slice(prefix.length).replace(/\/$/, '')} path={fullPath(pickedFolder.slice(prefix.length).replace(/\/$/, ''))} />
-              </span>
-            )}
-          </div>
+              return i === crumbs.length - 1 && !pickedFile && !pickedFolder
+                ? { label: <CopyCrumb label={seg} path={fullPath()} /> }
+                : { label: seg, onPress: () => goFolder(to) }
+            }) : []),
+            /* THE PICKED FILE ENDS THE CRUMB IN EVERY VIEW (kol-client-olina 2026-09-23), and so does a picked folder */
+            ...(pickedFile && pickedFile.key.startsWith(prefix) ? [{ label: <CopyCrumb label={pickedFile.key.slice(prefix.length)} path={fullPath(pickedFile.key.slice(prefix.length))} /> }] : []),
+            ...(!pickedFile && pickedFolder && pickedFolder !== prefix && pickedFolder.startsWith(prefix) ? [{ label: <CopyCrumb label={pickedFolder.slice(prefix.length).replace(/\/$/, '')} path={fullPath(pickedFolder.slice(prefix.length).replace(/\/$/, ''))} /> }] : []),
+          ]} /></div>
           {chrome && tools}
         </div>
         )}
@@ -2852,7 +2828,7 @@ export function MediaLibraryBrowse({
             {systemCount > 0 && <span className="text-meta">{', '}{systemCount} system files hidden</span>}
             </Slot>
           ) : null
-          const size = isWall ? <SizeFold label="Tile size">{sizeSlider}</SizeFold> : (titleRoot || !chrome) && !phone ? <SizeFold>{rowSlider}</SizeFold> : null
+          const size = isWall ? <SizeFold label="Tile size">{sizeSlider}</SizeFold> : !phone ? <SizeFold>{rowSlider}</SizeFold> : null
           if (!chrome) return (
             <>
               {outlets?.count && createPortal(count, outlets.count)}

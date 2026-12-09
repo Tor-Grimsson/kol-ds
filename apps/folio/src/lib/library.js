@@ -3,9 +3,9 @@
  * language. The folders stay on disk; they become ORIGIN, a filter. The founder registry is the reference desk, not stock.
  * Brief: https://claude.ai/artifact/JrePi2nY96ftSTDn6ZSm1L · playbook .kol/llm-context/playbook/2026-11-01-library.md */
 import { documentLibrary, matchOriginals } from '@kolkrabbi/kol-framework'
-import { client } from '../folio/client'
-import { glob } from './files'
-import { DOCUMENTS, FOUNDER } from './documents'
+import { client } from './client.js'
+import { glob } from './files.js'
+import { DOCUMENTS, FOUNDER } from './documents.js'
 
 const ORIGINALS = client().read('originals')
 const VAULT_BOOKS = client().read('vault-books')

@@ -137,7 +137,7 @@
   "FunctionPlot": "packages/component/src/atoms/FunctionPlot.jsx",
   "ParamBindDot": "packages/component/src/molecules/ParamBindDot.jsx",
   "InspectorRail": "packages/component/src/molecules/InspectorRail.jsx",
-  "PathNodeOverlay": "packages/component/src/utilities/PathNodeOverlay.jsx",
+  "PathNodeOverlay": "packages/component/src/organisms/PathNodeOverlay.jsx",
   "CropOverlay": "packages/component/src/utilities/CropOverlay.jsx",
   "LayerStack": "packages/component/src/organisms/LayerStack.jsx",
   "AddLayerButton": "packages/component/src/organisms/LayerStack.jsx",

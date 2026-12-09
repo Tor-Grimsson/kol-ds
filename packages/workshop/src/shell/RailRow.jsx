@@ -1,4 +1,5 @@
-import { Link, NavLink } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import { NavRow } from '@kolkrabbi/kol-component'
 
 /**
  * RailRow — THE L3 rail row. The ladder's bottom step, owned like the other two.
@@ -38,60 +39,21 @@ import { Link, NavLink } from 'react-router-dom'
  * @param {node}     [trailing] pushed right — a count, a doc number
  * @param {boolean}  [sub]      nested depth (h3 under h2)
  */
-export default function RailRow({
-  to,
-  href,
-  onClick,
-  active = false,
-  icon,
-  trailing,
-  sub = false,
-  onNavigate,
-  children,
-  className = '',
-}) {
-  /* ONE string. It is assembled here and nowhere else — that is the entire
-   * point of the component. `kol-mono-14` is the rail's row ramp (R1). */
-  const cls = (isActive) =>
-    ['shell-nav-item', 'kol-mono-14', sub ? 'shell-nav-item-sub' : '', isActive ? 'is-active' : '', className]
-      .filter(Boolean)
-      .join(' ')
 
-  const inner = (
-    <>
-      {icon}
-      <span className="truncate">{children}</span>
-      {trailing != null && <span className="shell-nav-item-trailing kol-mono-14">{trailing}</span>}
-    </>
-  )
-
-  if (to && to.includes('#')) {
-    return (
-      <Link to={to} className={cls(active)} onClick={onNavigate}>
-        {inner}
-      </Link>
-    )
-  }
-  if (to) {
-    return (
-      <NavLink to={to} end className={({ isActive }) => cls(isActive || active)} onClick={onNavigate}>
-        {inner}
-      </NavLink>
-    )
-  }
+/* THE ROW IS KOL'S NavRow (plan-2026-12-08-ds-owns-the-ui 5.2, 2026-12-09). It used to assemble its own class string
+ * (`shell-nav-item kol-mono-14`), so the rail's look was painted on per skin. This part keeps what is its own: which
+ * element the row is, and which row is the open page (`NavLink`'s exact match, read here from the location). */
+export default function RailRow({ to, href, onClick, active = false, icon, trailing, sub = false, onNavigate, children, className = '' }) {
+  const { pathname } = useLocation()
+  const clean = (p) => p.replace(/\/$/, '') || '/'
+  const selected = active || (!!to && !to.includes('#') && clean(pathname) === clean(to.split('?')[0]))
+  const cls = `shell-rail-row ${sub ? 'pl-6!' : ''} ${className}`.trim()
+  if (to) return <NavRow href={to} linkComponent={Link} icon={icon} label={children} count={trailing} selected={selected} onClick={onNavigate} className={cls} />
   if (href) {
     /* a link that leaves the site opens a new tab, as the body's do (render-tokens, 2026-10-02);
        hash and same-site links stay in it (2026-10-05, kol-website) */
     const external = /^https?:\/\//.test(href) ? { target: '_blank', rel: 'noreferrer' } : null
-    return (
-      <a href={href} className={cls(active)} onClick={onNavigate} {...external}>
-        {inner}
-      </a>
-    )
+    return <NavRow href={href} icon={icon} label={children} count={trailing} selected={active} onClick={onNavigate} className={cls} {...external} />
   }
-  return (
-    <button type="button" className={cls(active)} onClick={onClick}>
-      {inner}
-    </button>
-  )
+  return <NavRow icon={icon} label={children} count={trailing} selected={active} onClick={onClick} className={cls} />
 }

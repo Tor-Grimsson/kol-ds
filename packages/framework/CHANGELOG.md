@@ -1,6 +1,16 @@
 # @kolkrabbi/kol-framework
 
-## Unreleased
+## 0.82.0 — 2026-12-09
+
+- The `folio` text style is retired with kol-theme 0.271.0 (plan-2026-12-08-ds-owns-the-ui 3.5): its row leaves `markdownVariants.js`, and `variant="folio"` on MarkdownBody or MarkdownPage is accepted one release and draws `docs` (`markdownSet`, beside `workshop`).
+
+## 0.81.0 — 2026-12-09
+
+- `MarkdownBody` and `MarkdownPage` take `variant="docs"` (a 760 column); `workshop` is read as `docs`. New export `markdownSet(name)`.
+- `MarkdownBody` draws `> [!NOTE]`, `> [!TIP]` and `> [!WARNING]` as a callout (`<aside data-callout>`), and reads a set's own link, marker and quote colours.
+- **BREAKING (look): the workshop frame's rails are `--kol-docs-rail-w` (264, was 256) and `--kol-rail-docked-w` (240, was 256)**: `--kol-shell-nav-w`, `--kol-shell-toc-w`. Needs the kol-theme release with `--kol-docs-rail-w`; below it the values are the same by fallback.
+
+- New: `MarkdownBody`, a GFM text drawn in one of the markdown sets (`variant`), the blocks alone (plan-2026-12-09-folio-cards 5.2). Was folio's own map. A fence with or without a language is a CodeBlock; a link to an audio, video or PDF file draws its player; a list item holding only a player stands on the column with no marker. With `mediaKind`, `figureOf`, `headingId`. New dependencies: `react-markdown`, `remark-gfm`.
 
 
 ## 0.80.0 — 2026-12-06

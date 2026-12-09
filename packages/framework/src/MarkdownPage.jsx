@@ -4,7 +4,7 @@ import { ShellTocContext } from './SiteLayout.jsx'
 import PageHero from './PageHero.jsx'
 import PageSection from './PageSection.jsx'
 import { Contents } from './DocumentIndex.jsx'
-import VARIANTS from './markdownVariants.js'
+import VARIANTS, { markdownSet } from './markdownVariants.js'
 import { parseDocsMarkdown, splitFrontmatter } from '@kolkrabbi/kol-markdown'
 
 /* MARKDOWN PAGE — a markdown file as a document page (plan-2026-10-28-document W3.2, born in apps/document, home here
@@ -242,8 +242,9 @@ export default function MarkdownPage({ variant = 'research', source = '', number
   const parsed = useMemo(() => parseDocsMarkdown(body, { numbered }), [body, numbered])
   const h1 = parsed.introBlocks.find((b) => b.type === 'heading1')
   const title = h1?.content ?? fm.title ?? ''
-  const v = VARIANTS[variant] ?? VARIANTS.research
-  const mode = VARIANTS[variant] ? variant : 'research'   // the type set: kol-theme's `data-markdown` mode of the same name
+  const set = markdownSet(variant)
+  const v = VARIANTS[set] ?? VARIANTS.research
+  const mode = VARIANTS[set] ? set : 'research'   // the type set: kol-theme's `data-markdown` mode of the same name
   const proj = numbered && Boolean(v.proj)
   const notes = useMemo(() => collectNotes(parsed, linkNotes), [parsed, linkNotes])
   const ctx = { notes, proj, sheet: Boolean(v.sheet), linkNotes, fit, ratio, resolveLink, assetUrl }

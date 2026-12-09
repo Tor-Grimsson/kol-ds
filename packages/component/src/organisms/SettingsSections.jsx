@@ -80,7 +80,7 @@ export default function SettingsSections({ sections = [], divided = false, label
   return (
     <div className={`kol-settings-sections flex flex-col gap-6 ${className}`.trim()}>
       {sections.map((sec, i) => (
-        <LabeledControlSection key={sec.label ?? i} label={sec.label} divided={divided} rowGap={sec.rowGap ?? (sec.rows?.length && sec.rows.every((r) => r.type === 'switch') ? 1 : undefined)}>
+        <LabeledControlSection key={sec.id ?? `${i}:${sec.label ?? ''}`} label={sec.label} divided={divided} rowGap={sec.rowGap ?? (sec.rows?.length && sec.rows.every((r) => r.type === 'switch') ? 1 : undefined)}>
           {sec.note != null && notes(sec.note)}
           {(sec.rows ?? []).map((row, j) => (
             <SettingsRow

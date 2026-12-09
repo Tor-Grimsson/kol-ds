@@ -10,7 +10,7 @@
  *   Work      — grouped into books (lyrics, notes, artwork texts, portfolio, prints …) on the shelf; the shelf split
  *               (art texts · lyrics & poems · writing) is his call, W6.2 TALK. */
 
-import { client } from '../folio/client'
+import { client } from './client.js'
 
 const VAULT_BOOKS = client().read('vault-books')
 

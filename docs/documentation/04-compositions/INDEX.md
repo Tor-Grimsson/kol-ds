@@ -36,3 +36,5 @@ Everything assembled FROM components — blocks, sets, shells, and the seven dom
 | [[19-rails\|Rails]] | The rail kit (RailHeader · RailTabs · RailSection · RailRow · RailHint · RailActions · RailFoot), the two tiers' widths and paddings, and the whole rails — settings, inspector, list, bottom — with the rails page of `apps/layouts` (`/rails`) as the reference |
 | [[26-kolbox-system\|Kolbox system]] | The kolbox look — docked rails 240 wide, 28 controls, a solid accent, one floating surface — every part by family, the package it joined and the props it maps; `apps/kolbox` is its app |
 | [[20-markdown-page\|Markdown page]] | `MarkdownPage` and what it composes: the parts, its nine props, the three variants, `DocumentIndex`, how a folder is wired, and where it is shown |
+| [[27-docs-set\|Docs set]] | `ReaderPage`, `DocsRail` and the `docs` text style: the props, the type table, and where it came from. |
+| [[28-article-set\|Article set]] | `ReaderPage` on the `article` text style: the long-reading page, its measured sizes. |
