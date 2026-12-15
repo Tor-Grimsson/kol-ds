@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import { RailFind } from '@kolkrabbi/kol-component'
 
-/* The editor's find and replace in the left rail (kol-fxr's, plan-2026-12-09-fxr-forks-home 3.17): three layers on two
-   pages; type to filter them, open the options for Replace */
 export const stage = 'md'
 const PAGES = [{ id: 'p1', name: 'Page 1' }, { id: 'p2', name: 'Page 2' }]
 const LAYERS = [{ key: 'a', pageId: 'p1', label: 'Hello box' }, { key: 'b', pageId: 'p1', label: 'Title' }, { key: 'c', pageId: 'p2', label: 'Hello again' }]

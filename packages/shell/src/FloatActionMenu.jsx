@@ -24,16 +24,12 @@ import { MenuFloatRows } from '@kolkrabbi/kol-component'
  */
 export default function FloatActionMenu({ actions, icon = 'more', iconMotion = 'rotate', motion = true, className = '' }) {
   const [open, setOpen] = useState(false)
-  /* the sheet opens to the LEFT of the button, top edges on one line (user 2026-10-23) — as the phone's sits beside its × */
   const popover = usePopover({ open, onOpenChange: setOpen, placement: 'left-start', offset: 12 })
   const turn = icon !== 'more' && iconMotion === 'rotate'
   const glyph = icon === 'more' ? 'more' : open && !turn ? 'x' : icon
   return (
     <div className={className} style={floatMotion(motion).style}>
       <span ref={popover.refs.setReference} {...popover.getReferenceProps()} className="inline-flex">
-        {/* `icon` — `more` on Home, `plus` signed out (frame B2), the × while its sheet is open */}
-        {/* always the inverted round button — `surface` dresses its menu only (HomeDockRound4, kol-fxr 2026-10-31 — user: *"this
-          * also changed the action button, but it is not supposed to change"*) */}
         <Button iconOnly={glyph} size="lg" radius="full" aria-label={open ? 'Close' : 'Actions'} pressed={open}
           className={`kol-float-action${turn ? ` kol-float-turn${open ? ' is-open' : ''}` : ''}`} />
       </span>

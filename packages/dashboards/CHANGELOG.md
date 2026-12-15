@@ -1,5 +1,38 @@
 # @kolkrabbi/kol-dashboards
 
+## 0.24.0 — 2026-12-14
+
+- `GridCard` takes an `id`, for a rail that scrolls to the card (plan-2026-12-14-database-on-fxr W7).
+
+## 0.23.3 — 2026-12-13
+
+- ProjectCard names `tone="primary"` where it wrote its alias `grey`; the same paint (plan-2026-12-13-checks-that-see W3).
+
+## 0.23.2 — 2026-12-13
+
+- TrendChart's and WorldMap's hover cards read `--kol-shadow-float` instead of `shadow-lg` (plan-2026-12-13-shadows-and-effects W2).
+
+## 0.23.1 — 2026-12-13
+
+- Comments out: every comment the no-comments rule does not allow is gone (`docs/operations/11-development-rules/01-no-comments.md`); the code is unchanged.
+
+## 0.23.0 — 2026-12-13
+
+- **ProgressLine off float** (plan-2026-12-13-component-families 6.1): its label, percentage and note are `kol-mono-12`, which follows the Style, and the track has square ends. ProjectCard, ContinueCard and PositionBlock draw it.
+
+## 0.22.0 — 2026-12-13
+
+- **The card ground on KOL's tokens** (plan-2026-12-13-component-families 6.1): `SHEET` is radius 4, `WELL` the field fill, `PRESS` the focus ring; KanbanColumn, TaskCard and ProjectCard redrawn (chips are `Tag`, type `kol-mono-*`). SourceCard, ContinueCard, CaptureCard and LiveCard take the new ground too.
+
+## 0.21.0 — 2026-12-13
+
+- **BREAKING: 6 unused cards removed** (plan-2026-12-13-component-families W4): AssetRow, CoverTile, FoldedHead, LinkCard, NoteCard, PositionBlock. Nothing in the estate imported them.
+- **LiveCard draws LiveDot** for its count and unit (it drew its own copy of LiveDot's row); same words, LiveDot's type (needs kol-component 0.438.0).
+
+## 0.20.0 — 2026-12-12
+
+- **Mono follows the Style (look, Kolbox only).** Every place that wrote JetBrains Mono itself (Tailwind `font-mono`, `font-family: var(--kol-font-family-mono)`) reads `var(--kol-type-text-font, var(--kol-font-family-mono))`: mono on Default as before, Kolbox's sans on Kolbox (needs kol-theme 0.277.0). AsciiCursor and Folio's Writer keep mono, their layout is fixed-width.
+
 ## 0.19.1 — 2026-12-06
 
 - `Card`'s tab label carries its type on its own element inside the Button, where a type class on the Button fought the size's own. Drawn the same.

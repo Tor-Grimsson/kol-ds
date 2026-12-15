@@ -2,7 +2,7 @@ import { Button, useMediaQuery } from '@kolkrabbi/kol-component'
 
 /* taxonomy-ok: organism — a whole signed-out page: a header, the hero with its actions, a figure grid and a footer */
 /**
- * AppLanding — an app's signed-out page on a desk and a phone, from kol-fxr's `landing/Landing.jsx` (kol-ds-ui
+ * AppLanding — An app's signed-out page. an app's signed-out page on a desk and a phone, from kol-fxr's `landing/Landing.jsx` (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.5): the header (the `mark`, the `name`, the header's action), the hero (`title`,
  * `lede`, the `actions`, the `note`), the `stills` as a grid (three across and two down, six across from 1024; a phone
  * keeps the labels only), the `footer`. Every word and picture is the host's. A button takes the place's size: the desk's
@@ -19,8 +19,8 @@ import { Button, useMediaQuery } from '@kolkrabbi/kol-component'
  * @param {ReactNode} [footer]
  */
 const Act = ({ phone, primary, ...p }) => (phone
-  ? <Button size="lg" {...(primary ? { variant: 'accent' } : { tone: 'grey' })} className="px-5" {...p} />
-  : <Button variant="kolbox" tone={primary ? 'primary' : undefined} {...p} />)
+  ? <Button size="lg" {...(primary ? { variant: 'accent' } : { tone: 'primary' })} className="px-5" {...p} />
+  : <Button tone={primary ? 'primary' : undefined} {...p} />)
 
 export default function AppLanding({ mark, name, headerAction, title, lede, actions = [], note, stills = [], footer, children }) {
   const phone = useMediaQuery('(max-width: 767px)')
@@ -48,7 +48,7 @@ export default function AppLanding({ mark, name, headerAction, title, lede, acti
               <figure key={s.label} className="flex min-h-0 flex-col gap-3">
                 <img src={s.still} alt={`${s.label} in ${name}`} loading="lazy" className="min-h-0 w-full flex-1 rounded-[var(--kol-radius-12)] bg-surface-secondary object-cover" />
                 <figcaption className="flex shrink-0 flex-col gap-1">
-                  <span className="font-mono text-[11px] leading-4 text-surface-on-primary uppercase">{s.label}</span>
+                  <span className="font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[11px] leading-4 text-surface-on-primary uppercase">{s.label}</span>
                   {s.text && <span className="text-[length:var(--kol-kolbox-text)] leading-[var(--kol-kolbox-text-lh)] tracking-[var(--kol-kolbox-text-ls)] font-[var(--kol-kolbox-label-weight,500)] text-oq-64 max-md:hidden">{s.text}</span>}
                 </figcaption>
               </figure>
@@ -62,8 +62,6 @@ export default function AppLanding({ mark, name, headerAction, title, lede, acti
   )
 }
 
-/* DemoBar — over every screen of a demo, saying so with its one action (Sign in). On a desk it stands above the frame,
-   32 high; on a phone in the top 47 the phone's screens leave empty (MobileScreen). `text` and `phoneText` the words */
 export function DemoBar({ phone, text, phoneText = text, action, onAction }) {
   if (phone) return (
     <div className="fixed inset-x-0 top-0 z-[60] flex h-[47px] items-center justify-between gap-3 bg-accent-tint px-4 font-sans text-[15px] leading-5 text-surface-on-primary" data-demo-bar>
@@ -74,7 +72,7 @@ export function DemoBar({ phone, text, phoneText = text, action, onAction }) {
   return (
     <div className="text-[length:var(--kol-kolbox-text)] leading-[var(--kol-kolbox-text-lh)] tracking-[var(--kol-kolbox-text-ls)] font-[var(--kol-kolbox-label-weight,500)] relative z-[60] flex h-8 shrink-0 items-center gap-3 bg-accent-tint px-3 font-sans text-surface-on-primary" data-demo-bar>
       <span className="min-w-0 flex-1 truncate">{text}</span>
-      <Button variant="kolbox" tone="primary" onClick={onAction}>{action}</Button>
+      <Button tone="accent" onClick={onAction}>{action}</Button>
     </div>
   )
 }

@@ -19,9 +19,6 @@ const SHAPES = [
   { id: 'polygon', label: 'Polygon', icon: 'polygon' },
 ]
 
-/* Color LEADS (user ruling 2026-08-09 — the tabbed form read as a Tabs demo,
- * not color tools): every paint property is a visible labeled color row; the
- * shape scope rides the footer. */
 export default function ColorTools() {
   const [colors, setColors] = useState({ Fill: '#AD5038', Stroke: '#222D3D', Effects: '#FFCF33' })
   const [shape, setShape] = useState('rectangle')

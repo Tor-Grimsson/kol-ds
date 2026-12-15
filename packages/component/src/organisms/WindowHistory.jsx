@@ -2,7 +2,7 @@ import NavRow from '../molecules/NavRow.jsx'
 import WindowPane from './WindowPane.jsx'
 
 /**
- * WindowHistory — the editor's History window (from kol-fxr's `shell/windows/WindowHistory.jsx`, plan-2026-12-08-ds-owns-the-ui
+ * WindowHistory — The editor's History window. the editor's History window (from kol-fxr's `shell/windows/WindowHistory.jsx`, plan-2026-12-08-ds-owns-the-ui
  * 3.2): the undo stack as rows, oldest at the top, the current state lit, undone steps dimmed below it; a press goes to
  * that row. "No history yet." while there is only the open state.
  *

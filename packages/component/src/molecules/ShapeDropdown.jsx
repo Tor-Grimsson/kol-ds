@@ -59,9 +59,6 @@ const ShapeDropdown = ({ options = [], value, onChange, onAction, className = ''
           {current?.label}
         </Button>
       )}
-      {/* Button doesn't forward refs — anchor the popover on a span wrapper,
-       * same pattern as Tooltip in atoms/Popover.jsx. Clicks on the inner
-       * button bubble to the span, where useClick toggles the menu. */}
       <span
         ref={popover.refs.setReference}
         {...popover.getReferenceProps()}
@@ -69,15 +66,11 @@ const ShapeDropdown = ({ options = [], value, onChange, onAction, className = ''
       >
         <Button tone="ghost" size="sm" quiet iconOnly="chevron-down" iconSize={10} aria-label="Variants" />
       </span>
-      {/* w-max: a float sizes to its CONTENT (floating-ui contract) — without
-        * it the absolutely-positioned panel can stretch against its containing
-        * block and ignore both its rows and its trigger (2026-08-09 review,
-        * the shape menu spanning the whole card). */}
       <PopoverPanel
         popover={popover}
         panel={false}
         focus={false}
-        className="w-max bg-surface-secondary border border-ui-line rounded shadow-lg"
+        className="w-max bg-surface-secondary border border-ui-line rounded shadow-[var(--kol-menu-shadow)]"
       >
         <MenuList items={options.map((option) => ({ key: option.id, rowClass: null, onClick: () => handleSelect(option),
           iconLeft: option.icon ? <IconLoader name={option.icon} size={14} /> : undefined,

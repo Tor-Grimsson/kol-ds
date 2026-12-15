@@ -14,8 +14,6 @@
  *     "randomize" clicks produce related-but-different variants around a seed.
  */
 
-/* ── HSL / hex conversion ─────────────────────────────────────────────── */
-
 /** '#RRGGBB' → { h: 0–360, s: 0–100, l: 0–100 }. */
 export function hexToHsl(hex) {
   const r = parseInt(hex.slice(1, 3), 16) / 255
@@ -65,8 +63,6 @@ export function rgbToHex(r, g, b) {
     .toUpperCase()
 }
 
-/* ── HSVA / hex — the picker's model (ColorPickerPopover, kol-monitor 2026-10-17) ── */
-
 /** '#RRGGBB' | '#RRGGBBAA' → { hue 0–360, sat 0–100, val 0–100, alpha 0–1 }; null when unparsable. */
 export function hexToHsva(hex) {
   const m = /^#?([0-9a-f]{6})([0-9a-f]{2})?$/i.exec(hex ?? '')
@@ -92,8 +88,6 @@ export function hsvaToHex({ hue, sat, val, alpha = 1 }) {
 
 /** Wrap any hue into [0, 360). */
 export const normHue = (h) => ((h % 360) + 360) % 360
-
-/* ── Harmony schemes ──────────────────────────────────────────────────── */
 
 /**
  * Hue offsets for the five palette roles (Primary / Secondary / Light /
@@ -169,8 +163,6 @@ export function generateHarmony(baseHex, harmony) {
   const { h, s, l } = hexToHsl(baseHex)
   return harmonyColors(h, harmony, { saturation: s, lightness: l })
 }
-
-/* ── Seeded (jittered) modes ──────────────────────────────────────────── */
 
 const jitter = (range) => (Math.random() - 0.5) * 2 * range
 

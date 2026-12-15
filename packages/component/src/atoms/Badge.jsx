@@ -7,9 +7,6 @@
 
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
-/* Tone names mirror StatusChip's --ui-* ladder (error/warning/info/success —
- * siblings, one language). `destructive` and `critical` are legacy aliases
- * of `error`; canonical name in new call sites is `error`. */
 const VARIANT_MAP = {
   default: 'kol-badge-default',
   secondary: 'kol-badge-secondary',

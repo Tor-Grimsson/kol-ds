@@ -1,4 +1,4 @@
-import { LabeledControlSection, SettingsRow } from '@kolkrabbi/kol-component'
+import {LabeledControlSection, SettingsRow } from '@kolkrabbi/kol-component'
 import { HubSettings } from '@kolkrabbi/kol-shell'
 
 export const stage = 'full'
@@ -8,9 +8,7 @@ const SHORTCUTS = [
   { section: 'Help', items: [{ id: 'sheet', label: 'Shortcuts sheet', combo: 'S' }] },
 ]
 
-/* the Hub's Settings: SETTINGS · ABOUT · REPO, the app's own sections over the shortcuts —
- * the one array the S sheet shows — and the search reads the shortcuts */
-export const tones = ['sunken', 'default', 'primary', 'secondary', 'inverted', 'outline', 'ghost', 'grey']
+export const tones = ['sunken', 'default', 'primary', 'secondary', 'inverted', 'outline', 'ghost']
 
 export default function HubSettingsPreview({ tone = 'sunken' }) {
   return (

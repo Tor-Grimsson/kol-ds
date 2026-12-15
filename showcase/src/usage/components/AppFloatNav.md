@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-shell`
 - **Category:** flat
-- **Real-world usages found:** 4 across 4 files in 2 apps
-- **Weighted inbound:** 12★ across 4 edges — 4×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-foundry` `used-by/kol-fxr`
+- **Origin:** `kol-fxr/src/editor/nav/Transport.jsx`
+- **Real-world usages found:** 6 across 6 files in 2 apps
+- **Weighted inbound:** 18★ across 6 edges — 6×3★
 - **Used in:** kol-foundry, kol-fxr
+- **Drawn by:** AppShell, HubHome, which reach kol-atlas, kol-branding, kol-chess, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -13,7 +17,9 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/app/PhoneNav.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/labs/Transport.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/mobile/screens/DevMobile.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Editor.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Morph.jsx` |
 
@@ -25,20 +31,11 @@ import { AppFloatNav } from '@kolkrabbi/kol-shell'
 
 ## Real usage
 
-From `kol-fxr/src/editor/pages/Editor.jsx`:
+From `kol-fxr/src/editor/app/PhoneNav.jsx`:
 
 ```jsx
-<AppFloatNav variant="kolbox" transport
-            playing={c.playing}
-            time={c.t * c.loopSeconds}
-            loop={loop}
-            loopLength={Math.round(c.loopSeconds * 100) / 100}
-            onPlay={(on) => (on ? c.play() : c.pause())}
-            onRewind={c.rewind}
-            onStop={c.stop}
-            onLoop={(on) => transport.clock.set({ looping: on })}
-            onLoopLength={c.setLoopSeconds}
-          />
+<AppFloatNav variant="phone" labels currentPath={shown} onNavigate={(p) => { window.location.hash = `#${p}` }}
+        items={withMenu ? [...ITEMS, { id: 'main-menu', label: 'Main menu', icon: 'wave', onPress: () => setOpen(true) }] : ITEMS} />
 ```
 
 From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
@@ -53,10 +50,26 @@ From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
         ]} />
 ```
 
+From `kol-fxr/src/editor/pages/Editor.jsx`:
+
+```jsx
+<AppFloatNav variant="toolbar"
+            playing={c.playing}
+            time={c.t * c.loopSeconds}
+            loop={loop}
+            loopLength={Math.round(c.loopSeconds * 100) / 100}
+            onPlay={(on) => (on ? c.play() : c.pause())}
+            onRewind={c.rewind}
+            onStop={c.stop}
+            onLoop={(on) => transport.clock.set({ looping: on })}
+            onLoopLength={c.setLoopSeconds}
+          />
+```
+
 From `kol-fxr/src/editor/pages/Morph.jsx`:
 
 ```jsx
-<AppFloatNav variant="kolbox" transport
+<AppFloatNav variant="toolbar"
       playing={c.playing}
       time={c.time}
       loop={c.loop}
@@ -70,20 +83,8 @@ From `kol-fxr/src/editor/pages/Morph.jsx`:
     />
 ```
 
-From `kol-fxr/src/editor/labs/Transport.jsx`:
+From `kol-fxr/src/editor/mobile/screens/DevMobile.jsx`:
 
 ```jsx
-<AppFloatNav variant="kolbox" transport
-      playing={c.playing}
-      time={c.time}
-      loop={c.loop}
-      loopLength={Math.round(c.loopSeconds * 100) / 100}
-      onPlay={(on) => (on ? c.play() : c.pause())}
-      onRewind={c.rewind}
-      onStop={c.stop}
-      onLoop={c.setLoop}
-      onLoopLength={c.setLoopSeconds}
-      more={(
-        <>
-          <ToolRailSlot icon="undo" label="Undo" kbd="⌘Z" disabled={!canUndo} className="disabled:opacity-50" onClick={labsAction('undo')} />
+<AppFloatNav variant="phone" labels items={TABS} currentPath="/home" onNavigate={noop} />
 ```

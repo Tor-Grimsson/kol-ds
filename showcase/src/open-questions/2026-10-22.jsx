@@ -2,11 +2,6 @@ import { useState } from 'react'
 import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
 import { Button, Dropdown, PageHeader, PopoverPanel, usePopover } from '@kolkrabbi/kol-component'
 
-/* Round 16 — the variants button on a reference app (user 2026-10-22, on /apps/catalog: "there is usually
- * empty space top right … load it like a unique button to indicate its not part of the layout, like f..e
- * fully rounded with slight shadow? like create new button is often in apps? … would be cool to see
- * something?"). Built from what ships: `Button iconOnly radius="full"` and a `--kol-shadow-*` token, inset
- * by the page's own padding so its right edge is the content's. Plan: plan-2026-10-22-catalog-variants-and-no-cover.md 2.0. */
 export const meta = {
   round: 16,
   date: '2026-10-22',
@@ -17,7 +12,6 @@ export const meta = {
 const cell = 'flex flex-col gap-3 rounded border border-fg-08 p-4'
 const label = 'kol-doc-eyebrow'
 
-/* the agent's pick — every axis below varies ONE of these and holds the rest */
 const PICK = { icon: 'slider-01', size: 'lg', tone: 'inverted', shadow: 'lg' }
 
 const AXES = [
@@ -33,8 +27,6 @@ const axis = (name, values, value, onChange) => (
     options={[{ heading: name }, { divider: true }, ...values.map((v) => ({ value: v, label: cap(v) }))]} />
 )
 
-/* the button and its panel — the dropdowns inside portal to <body> too, so a click on one is not an
- * outside press of the panel */
 function VariantsButton({ icon, size, tone, shadow, theme }) {
   const [open, setOpen] = useState(false)
   const [card, setCard] = useState('catalog')
@@ -46,8 +38,6 @@ function VariantsButton({ icon, size, tone, shadow, theme }) {
       <span ref={popover.refs.setReference} {...popover.getReferenceProps()} className="inline-flex">
         <Button iconOnly={icon} size={size} tone={tone} radius="full" aria-label="Variants" style={{ boxShadow: `var(--kol-shadow-${shadow})` }} pressed={open} />
       </span>
-      {/* each dropdown NAMED beside it — closed, three of them read "Catalog · Catalog · Grid" */}
-      {/* the panel portals to <body>, out of the pane's theme — the chrome is drawn inside, in the pane's */}
       <PopoverPanel popover={popover} panel={false}>
         <div data-theme={theme} className="kol-popover grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2 p-3">
         <span className="kol-mono-12 text-fg-64">Card</span>{axis('Card', ['catalog', 'file', 'slide', 'article', 'showcase'], card, setCard)}
@@ -59,7 +49,6 @@ function VariantsButton({ icon, size, tone, shadow, theme }) {
   )
 }
 
-/* the catalog's top-left as it renders, the button in its empty top-right */
 function Stage({ theme, spec }) {
   return (
     <div data-theme={theme} className="relative overflow-hidden rounded border border-fg-08 bg-surface-primary" style={{ padding: 'var(--kol-shell-page-pad)' }}>

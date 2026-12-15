@@ -1,6 +1,3 @@
-/* ---------------------------------------------------------------------------
- * Dashboard Grid — responsive via container queries
- * --------------------------------------------------------------------------- */
 
 .dash-grid {
   display: grid;
@@ -19,10 +16,6 @@
   .dash-grid { gap: 1.5rem; }
 }
 
-/* On 2-col mobile grid, clamp oversized spans via data attribute + !important
-   to override inline styles. At 540px+ the grid is 4-col so no clamping needed. */
-/* A PHONE READS CONTENT HEIGHT (kol-website 2026-10-09): the 240 floor is the desk's
-   viewport-fit grid; below md it left a three-line stat card two-thirds empty. */
 @container (max-width: 767px) {
   .dash-grid { grid-auto-rows: auto; }
 }
@@ -34,9 +27,6 @@
   }
 }
 
-/* Hide the scrollbar on the dashboard's horizontal strips (timeline, host
-   pills) while keeping them scrollable. Firefox uses scrollbar-width; WebKit
-   the pseudo-element. */
 .scrollbar-none {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -44,10 +34,6 @@
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
-
-/* ---------------------------------------------------------------------------
- * Dashboard Card Base
- * --------------------------------------------------------------------------- */
 
 .dash-card {
   display: flex;
@@ -79,13 +65,8 @@
   border-top: 1px solid color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 8%, transparent);
 }
 
-/* ---------------------------------------------------------------------------
- * Dashboard Typography (JetBrains Mono)
- * --------------------------------------------------------------------------- */
-
-/* Card titles — 16px → 20px, medium weight */
 .dash-title {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-weight: 500;
   font-size: 16px;
   line-height: 120%;
@@ -98,9 +79,8 @@
   }
 }
 
-/* Big metric values — 24px → 32px, medium weight */
 .dash-value {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-weight: 500;
   font-size: 24px;
   line-height: 1;
@@ -119,9 +99,8 @@
   }
 }
 
-/* Sub-headings — 16px → 22px, medium weight */
 .dash-subtitle {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-weight: 500;
   font-size: 16px;
   line-height: 125%;
@@ -134,9 +113,8 @@
   }
 }
 
-/* List items, descriptions — 12px → 14px, regular weight */
 .dash-body {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-weight: 400;
   font-size: 12px;
   line-height: 125%;
@@ -149,9 +127,8 @@
   }
 }
 
-/* Footers, secondary text — 10px → 12px, regular weight */
 .dash-detail {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-weight: 400;
   font-size: 10px;
   line-height: 1;
@@ -164,17 +141,8 @@
   }
 }
 
-/* Card LEDES — the WRAPPING secondary line under a card title
- * (DashDetailWrapsWithoutLeading, kol-chess 2026-09-01). `.dash-detail` is
- * line-height 1 — single-line chrome by the type protocol's fault line — and
- * CardHeader was handing it full sentences that wrapped to three leading-less
- * lines at 390. dash-detail's ramp and step, real leading; footers and labels
- * keep `.dash-detail`.
- * NOT `.dash-subtitle` — that name was already the 16 → 22 medium sub-heading
- * above (0.120.0 shipped a same-named duplicate here for a few minutes and
- * downgraded three live call sites; 0.120.1 is the rename). */
 .dash-lede {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-weight: 400;
   font-size: 10px;
   line-height: 1.5;
@@ -187,9 +155,8 @@
   }
 }
 
-/* Chart axes, compact items, legends — 8px → 11px, regular weight */
 .dash-caption {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-weight: 400;
   font-size: 8px;
   line-height: 1;
@@ -208,71 +175,18 @@
   }
 }
 
-/* ---------------------------------------------------------------------------
- * Chart Utilities
- * --------------------------------------------------------------------------- */
-
-.chart__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background-color: var(--chart-color-value, var(--kol-accent-primary));
-  transition: opacity 0.2s ease;
-}
-
-.chart__segment {
-  stroke: var(--chart-color-value, var(--kol-accent-primary));
-  fill: none;
-  transition: opacity 0.2s ease;
-}
-
-.chart__bar-fill {
-  height: 100%;
-  border-radius: 999px;
-  background-color: var(--chart-color-value, var(--kol-accent-primary));
-  transition: width 0.3s ease, opacity 0.2s ease;
-}
-
-.chart__dot.is-muted,
-.chart__segment.is-muted,
-.chart__bar-fill.is-muted {
-  opacity: 0.35;
-}
-
-/* ---------------------------------------------------------------------------
- * Chart Color Classes (palette-based)
- * --------------------------------------------------------------------------- */
-
-.chart-color-blue    { --chart-color-value: var(--kol-palette-blue); }
-.chart-color-green   { --chart-color-value: var(--kol-palette-green); }
-.chart-color-yellow  { --chart-color-value: var(--kol-palette-yellow); }
-.chart-color-red     { --chart-color-value: var(--kol-palette-red); }
-.chart-color-orange  { --chart-color-value: var(--kol-palette-orange); }
-.chart-color-purple  { --chart-color-value: var(--kol-palette-purple); }
-.chart-color-teal    { --chart-color-value: var(--kol-palette-teal); }
-
-/* ---------------------------------------------------------------------------
- * Chart Tooltips
- * --------------------------------------------------------------------------- */
-
 .dash-tooltip {
   position: absolute;
   left: var(--tx);
   top: var(--ty);
   transform: translate(-50%, -110%);
   z-index: 10;
-  /* only the PLACE is the chart's: the box is KOL's one tooltip (DashTooltip renders `.kol-tooltip` — user 2026-10-31,
-   * on the heatmap's hover: *"what is this tooltip/popover? not ours?"*); its caption takes the tooltip's type */
 }
 .dash-tooltip .dash-caption { font: inherit; color: inherit; }
 
 .dash-chart-element--active {
   filter: brightness(1.2);
 }
-
-/* ---------------------------------------------------------------------------
- * Scatter Plot Hit Area
- * --------------------------------------------------------------------------- */
 
 .dash-scatter-point {
   width: 10px;
@@ -289,10 +203,6 @@
   height: 12px;
   transform: translate(-50%, -50%);
 }
-
-/* ---------------------------------------------------------------------------
- * List Item Hover
- * --------------------------------------------------------------------------- */
 
 .dash-list-item {
   padding: 0.375rem 0.5rem;
@@ -316,10 +226,6 @@
   max-height: 2rem;
   opacity: 1;
 }
-
-/* ---------------------------------------------------------------------------
- * Metric Card Cycling
- * --------------------------------------------------------------------------- */
 
 .dash-metric--interactive {
   cursor: pointer;
@@ -351,10 +257,6 @@
   opacity: 0;
 }
 
-/* ---------------------------------------------------------------------------
- * Line Chart
- * --------------------------------------------------------------------------- */
-
 .dash-line-path {
   stroke-width: 2;
   fill: none;
@@ -364,17 +266,9 @@
   stroke: none;
 }
 
-/* ---------------------------------------------------------------------------
- * Donut Chart
- * --------------------------------------------------------------------------- */
-
 .dash-donut-segment {
   transition: opacity 0.2s ease;
 }
-
-/* ---------------------------------------------------------------------------
- * Heatmap
- * --------------------------------------------------------------------------- */
 
 .dash-heatmap-cell {
   border-radius: 2px;

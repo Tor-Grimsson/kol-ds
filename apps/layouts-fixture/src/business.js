@@ -1,8 +1,3 @@
-/* VOYAGER's business data — INVENTED, in the exact shape the client sites hand-carry (kol-system's
- * kol-client `brand/data/{info,business-data}.js`, the ACYR registry): identity, bio, a timeline by
- * kind, companies, collaborations, social, vendors, stack, the live-site map, the marketing playbook
- * and the open questions. The apps render it as data; nothing here is a real person, company or
- * address — every URL is on `.example`. */
 
 export const BRAND_INFO = {
   identity: {

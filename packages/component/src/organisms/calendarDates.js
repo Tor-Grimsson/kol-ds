@@ -1,5 +1,3 @@
-/* calendarDates — the four Calendar views' date arithmetic (float-everything W11, 2026-11-04). Dates are local
- * `YYYY-MM-DD` strings or Date objects; weeks start on Monday. Not exported from the package. */
 
 export const toDate = (d) => {
   if (d instanceof Date) return new Date(d.getFullYear(), d.getMonth(), d.getDate())

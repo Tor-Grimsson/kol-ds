@@ -20,30 +20,23 @@ import IconGlyph from '../utilities/IconGlyph.jsx'
  *   plan-2026-11-29-one-set-fold W3 run 2), the trigger only: the xs Avatar (20) on the chip's fill then the 12 chevron in
  *   oq-64, 4 apart, the accent's focus line. No menu (its host has none to open); `items` and `align` are not read. Other
  *   props land on the button. Chrome in kol-theme `.kol-account-chip`, the fill `--kol-account-chip-fill` (kolbox the field).
- *   kolbox draws Figma's chip, 47 by 24 (AvatarRingInsideAndAccountChip, kol-fxr 2026-12-04; was 51 by 24): the picture at
+ *   kolbox draws a chip, 47 by 24 (AvatarRingInsideAndAccountChip, kol-fxr 2026-12-04; was 51 by 24): the picture at
  *   24 on top, in a 2 cut of the ground, its 1px ring inside; the chevron on its own flat 24 disc in the field, 5 under the
  *   picture's edge (`--kol-account-chip-avatar`, `-avatar-cut`, `-cut-color`, `-avatar-ring`, `-caret-*`, `-pr`)
  * @param {boolean} [showName=false]  draws `name` inside the one trigger (kol-fxr's Home rail foot, 2026-12-03), the UI
  *   text in the ink, truncating; compact: after the chip (picture, caret, then the name 8 after), full form: 8 after the circle; the trigger then fills its row. Both forms; the full form's
  *   trigger is `MenuTrigger` with the circle as its `leading`
- * @param {'kolbox'|'folio'} [variant]  accepted (on the retirement ledger): `kolbox` draws `compact`
  */
-/* the old theme word: `kolbox` draws the chip (W3 run 2, on the retirement ledger) */
-const THEME_WORDS = ['kolbox']
-
-export default function AccountMenu({ initial, src, name = 'Account', items = [], align = 'end', size = 'md', className = '', variant, compact, accent, showName = false, ...rest }) {
+export default function AccountMenu({ initial, src, name = 'Account', items = [], align = 'end', size = 'md', className = '', compact, accent, showName = false, ...rest }) {
   if (accent === 'secondary') rest['data-accent'] = accent
-  if (compact ?? THEME_WORDS.includes(variant)) {
+  if (compact) {
     return (
       <button type="button" aria-label={name} aria-haspopup="menu" data-account-chip
         className={`kol-account-chip inline-flex ${showName ? 'min-w-0 flex-1' : 'shrink-0'} items-center gap-1 rounded-full outline-none focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-1 ${className}`.trim()} {...rest}>
         <Avatar initial={initial} src={src} size="xs" />
-        {/* the caret's own box: a theme may draw it as a disc over the picture's edge (kolbox, 2026-12-03) */}
         <span className="kol-account-chip-caret inline-flex shrink-0 items-center justify-center rounded-full">
           <IconGlyph name="chevron-down" size={12} />
         </span>
-        {/* the name follows the chip, 8 after the caret (AccountMenuCompactShowNameCaret, kol-fxr 2026-12-03: after the
-          * name the disc lay over its last letters) */}
         {showName && <span className="kol-account-name ml-1 min-w-0 truncate">{name}</span>}
       </button>
     )

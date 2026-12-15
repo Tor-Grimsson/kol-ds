@@ -27,17 +27,13 @@ const ATTR = 'data-kol-placeholders'
 
 const root = () => document.documentElement
 
-/* Module-level subscribers: a settings checkbox and a keybind are usually two
- * different components calling this hook, and per-component useState would let
- * them disagree about a preference there is only one of. The CSS never
- * desyncs (it reads the attribute), but the reported `shown` would. */
 const listeners = new Set()
 
 function read() {
   try {
     return localStorage.getItem(STORAGE_KEY) === 'on'
   } catch {
-    return false // storage blocked → stay off, which is the default anyway
+    return false
   }
 }
 
@@ -46,15 +42,13 @@ function write(on) {
   else root().removeAttribute(ATTR)
   try {
     localStorage.setItem(STORAGE_KEY, on ? 'on' : 'off')
-  } catch { /* storage blocked — the attribute still holds for this session */ }
+  } catch {   }
   listeners.forEach((fn) => fn(on))
 }
 
 export default function usePlaceholders() {
   const [shown, setShown] = useState(false)
 
-  /* Boot from storage and stamp the attribute. Default OFF is the ruling, so
-   * an absent key and a blocked localStorage both land on the same answer. */
   useEffect(() => {
     const on = read()
     if (on) root().setAttribute(ATTR, '')
@@ -63,8 +57,6 @@ export default function usePlaceholders() {
     return () => listeners.delete(setShown)
   }, [])
 
-  /* Read-then-flip off storage rather than state: a keybind handler bound once
-   * would otherwise close over the first render's value and toggle from stale. */
   const toggle = useCallback(() => write(!read()), [])
   const set = useCallback((on) => write(!!on), [])
 

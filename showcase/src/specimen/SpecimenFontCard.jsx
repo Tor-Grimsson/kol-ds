@@ -17,7 +17,8 @@ const STEPS = [
  * alphabet and figures (bold 76/88, centred) in the middle, its role at the foot (bold 22/28), all in the font. `ramp`
  * true: left (392) the mark ("Aa" bold 96, -2%) beside the role (semibold 36/44) and the family (regular 18/28) in the
  * KOL sans, the cuts (one `Chip` per weight, "Aa" in the slot, two to a row, 8 apart) and the alphabet (bold 16/28,
- * 2%); right (560) the font's own ramp, step beside sample, each at its size.
+ * 2%); right (560) the font's own ramp, step beside sample, each at its size. The card is white in both themes, so its
+ * ink is black in both (plan-2026-12-13-component-families 6.4: on the dark theme `text-auto` drew light on white).
  *
  * @param {boolean} [ramp]   default false (Figma `ramp`)
  * @param {Object}  [font]   `{ family, role, weights: [{ name, value }] }`
@@ -28,7 +29,7 @@ export default function SpecimenFontCard({ ramp = false, font, steps = STEPS }) 
   const faceCls = fontClass(font)
   if (!ramp) {
     return (
-      <div className={`flex h-200 w-320 flex-col items-center justify-between bg-[var(--kol-color-white)] px-16 py-24 font-bold text-auto ${faceCls}`} style={face}>
+      <div className={`flex h-200 w-320 flex-col items-center justify-between bg-[var(--kol-color-white)] px-16 py-24 font-bold text-[var(--kol-color-black)] ${faceCls}`} style={face}>
         <p className="m-0 text-[22px] leading-7">{font?.family}</p>
         <div className="flex flex-col items-center text-center text-[76px] leading-22">
           <p className="m-0 whitespace-pre-line">{'Aa Bb Cc Dd Ee\nFf Gg Hh Ii Jj Kk Ll Mm\nNn Oo Pp Qq Rr Ss\nTt Uu Vv Ww Xx Yy Zz'}</p>
@@ -39,7 +40,7 @@ export default function SpecimenFontCard({ ramp = false, font, steps = STEPS }) 
     )
   }
   return (
-    <div className="flex h-200 w-320 justify-between overflow-hidden bg-[var(--kol-color-white)] px-16 py-24 text-auto">
+    <div className="flex h-200 w-320 justify-between overflow-hidden bg-[var(--kol-color-white)] px-16 py-24 text-[var(--kol-color-black)]">
       <div className="flex w-98 flex-col justify-between overflow-hidden">
         <div className="flex flex-col gap-24">
           <div className="flex w-90 items-end justify-between p-1">

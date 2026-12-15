@@ -8,7 +8,7 @@ import { Tooltip } from '../utilities/Popover.jsx'
 import { RailResizeSplit } from '../utilities/RailResize.jsx'
 import Rail from './Rail.jsx'
 import { SwitcherTools } from './RailSwitcher.jsx'
-import { LabeledControlSection } from './SettingsPanel.jsx'
+import {LabeledControlSection } from './SettingsPanel.jsx'
 
 /**
  * LeftRail — The Pages and Layers rail. kol-fxr's editor left rail (its Figma plan 7.1, 16.1), lifted 2026-12-09
@@ -25,8 +25,13 @@ import { LabeledControlSection } from './SettingsPanel.jsx'
  *   piece); Pages' search icon calls `onFind`. onCollapseAll: the Layers header's collapse-all button, drawn only while
  *   `layersOpen` (or, with no `list`, while a layer row is open). Docked with two pages or more, Pages and Layers share
  *   the rail's height through RailResizeSplit under `splitToken`.
- *   tool, onTool(value | null), inserts (a node): the switcher's Inserts button swaps the body for `inserts`.
+ *   tool, onTool(value | null), inserts (a node): the switcher's Inserts button swaps the body for `inserts`; no
+ *   `inserts`, no button.
  *   shortcuts { minimize, collapseLayers, inserts }: the key labels the tooltips and the switcher show.
+ *   listLabel: the Layers section's heading (default `Layers`); pagesLabel: the Pages section's (default `Pages`); Pages'
+ *   search icon is drawn only with `onFind`. With no `onAddPage` and one page or none, no Pages section.
+ *   sections [{ id, label, end, children }]: a screen whose own things are not Pages and Layers (a game's Moves,
+ *   Variations and Games; a dashboard's sections) draws these `LabeledControlSection`s in their place, each foldable.
  * variant labs: the lab picker alone. rows: the catalog [{ key, icon, label, run, active, sub? }], a row with `sub`
  *   opens its list; onPick(row).
  */
@@ -34,26 +39,24 @@ export default function LeftRail({ variant = 'editor', ...props }) {
   return variant === 'labs' ? <LabsPicker {...props} /> : <Document {...props} />
 }
 
-/* the header's collapse and the section actions are bare glyphs: 16 glyphs in 24 boxes 4 apart (the section sets the 24) */
 const action = (icon, label, onClick) => <Button iconOnly={icon} aria-label={label} onClick={onClick} className="size-4!" />
 
 function Document({
   file, place, onCollapse, collapsed = false, float, pages = [], onAddPage, onMovePage, layers = [], list, onCollapseAll,
-  layersOpen, finding = false, find, onFind, tool = null, onTool, inserts, shortcuts = {}, splitToken = 'kol-kolbox-pages',
+  layersOpen, finding = false, find, onFind, tool = null, onTool, inserts, shortcuts = {}, splitToken = 'kol-kolbox-pages', listLabel = 'Layers', pagesLabel = 'Pages', sections,
 }) {
   if (collapsed) return null
   const anyOpen = list ? !!layersOpen : layers.some((l) => l.open)
   const tools = [{ value: 'inserts', icon: 'plus-square', label: 'Inserts', shortcut: shortcuts.inserts }]
   const findSection = finding && find
-  const pagesSection = pages.length > 1 ? <Pages pages={pages} onAddPage={onAddPage} onMovePage={onMovePage} onFind={onFind} /> : (
-    <LabeledControlSection variant="editor" label="Pages" collapsible end={action('plus', 'Add page', onAddPage)} />
+  const pagesSection = pages.length > 1 ? <Pages label={pagesLabel} pages={pages} onAddPage={onAddPage} onMovePage={onMovePage} onFind={onFind} /> : onAddPage && (
+    <LabeledControlSection variant="editor" label={pagesLabel} collapsible end={action('plus', 'Add page', onAddPage)} />
   )
   const layersSection = (
-    <LabeledControlSection variant="editor" label="Layers" collapsible end={onCollapseAll && anyOpen && <Tooltip label="Collapse layers" shortcut={shortcuts.collapseLayers} triggerClassName="inline-flex">{action('collapse-layers', 'Collapse layers', onCollapseAll)}</Tooltip>}>
+    <LabeledControlSection variant="editor" label={listLabel} collapsible end={onCollapseAll && anyOpen && <Tooltip label="Collapse layers" shortcut={shortcuts.collapseLayers} triggerClassName="inline-flex">{action('collapse-layers', 'Collapse layers', onCollapseAll)}</Tooltip>}>
       {list ?? layers.map((l) => <TreeRow list key={l.id} tree icon={l.icon} label={l.label} depth={l.depth} expanded={l.open} active={l.selected} onClick={l.onClick} />)}
     </LabeledControlSection>
   )
-  /* undocked: each chosen section a floating piece on the one floating surface, stacked under the pill */
   if (float) {
     const piece = (key, node) => <div key={key} className="kol-overlay-surface flex max-h-full min-h-0 w-(--kol-rail-docked-w) flex-col overflow-y-auto rounded-[var(--kol-radius-12)] bg-surface-secondary" data-rail="left" data-float-piece={key}>{node}</div>
     if (finding) return piece('find', findSection)
@@ -65,24 +68,20 @@ function Document({
       aria-label="Layers"
       header={<RailHeader docked size="sm" title={file} subtitle={<span data-file-place>{place}</span>} actions={onCollapse && <Tooltip label="Minimize UI" shortcut={shortcuts.minimize} triggerClassName="mt-1 mr-2 inline-flex"><Button iconOnly="panel-left" aria-label="Minimize UI" onClick={onCollapse} iconSize={16} /></Tooltip>} />}
     >
-      {/* Pages opens closed: with the one page a file starts with, the section is its title and a plus and nothing
-          else. The plus adds a page, and from then on the list and the search are there. */}
-      <SwitcherTools items={tools} value={tool} onSelect={(r) => onTool?.(tool === r.value ? null : r.value)} />
-      {tool === 'inserts' ? inserts : <>
+      <SwitcherTools items={inserts ? tools : []} value={tool} onSelect={(r) => onTool?.(tool === r.value ? null : r.value)} />
+      {tool === 'inserts' ? inserts : sections ? sections.map((sec) => (
+        <LabeledControlSection key={sec.id ?? sec.label} variant="editor" label={sec.label} collapsible end={sec.end}>{sec.children}</LabeledControlSection>
+      )) : <>
       {finding ? findSection : pages.length > 1 ? <RailResizeSplit token={splitToken}>{pagesSection}{layersSection}</RailResizeSplit> : <>{pagesSection}{layersSection}</>}
       </>}
     </Rail>
   )
 }
 
-/* PAGES: the search icon calls `onFind`. A page row's right click is the screen's (`onContextMenu` on the row). THE
-   DRAG: a press on a row and 4 px of travel lift it, by mouse or by a finger held still; the line between rows is the
-   one Layers draws; release moves the page there through `onMovePage(id, delta)`, Escape cancels. */
-function Pages({ pages, onAddPage, onMovePage, onFind }) {
+function Pages({ label = 'Pages', pages, onAddPage, onMovePage, onFind }) {
   const [drag, setDrag] = useState(null)
   const listRef = useRef(null)
   const swallow = useRef(false)
-  /* the drop under a client y: { id, pos } of the row and its half, or null on the dragged row itself */
   const placeAt = (dragId, y) => {
     const rows = [...(listRef.current?.querySelectorAll('[data-page-row]') ?? [])]
     if (!rows.length) return null
@@ -132,9 +131,8 @@ function Pages({ pages, onAddPage, onMovePage, onFind }) {
     document.addEventListener('pointercancel', cancel)
     document.addEventListener('keydown', esc, true)
   }
-  /* docked, the line under the list drags to share the rail's height with Layers (RailResizeSplit); undocked, Pages holds its 165 */
   return (
-    <LabeledControlSection variant="editor" label="Pages" collapsible className="in-data-float-piece:min-h-[165px]" end={<span className="flex items-center gap-1">{action('search', 'Find', onFind)}{action('plus', 'Add page', onAddPage)}</span>}>
+    <LabeledControlSection variant="editor" label={label} collapsible className="in-data-float-piece:min-h-[165px]" end={<span className="flex items-center gap-1">{onFind && action('search', 'Find', onFind)}{onAddPage && action('plus', 'Add page', onAddPage)}</span>}>
       <div ref={listRef} className="flex flex-col gap-2">
         {pages.map((p) => {
           const pos = drag?.over?.id === p.id ? drag.over.pos : null
@@ -164,7 +162,7 @@ export function RailPill({ name, onExpand, onMark, markRef, children }) {
   return (
     <div className="pointer-events-none absolute top-3 bottom-3 left-3 z-10 flex flex-col items-start gap-2 *:pointer-events-auto" data-rail-pill-stack>
       <div className="kol-overlay-surface flex h-8 max-w-60 shrink-0 items-center gap-2 rounded-[var(--kol-radius-12)] bg-surface-secondary pr-2 pl-1" data-rail-pill>
-        {onMark ? <Button ref={markRef} variant="accent" iconOnly="wave" aria-label="Main menu" aria-haspopup="menu" onClick={onMark} data-mark /> : <span className="flex" data-mark>{mark}</span>}
+        {onMark ? <Button ref={markRef} tone="accent" iconOnly="wave" aria-label="Main menu" aria-haspopup="menu" onClick={onMark} data-mark /> : <span className="flex" data-mark>{mark}</span>}
         <span className="kol-ui-row min-w-0 truncate text-surface-on-primary">{name}</span>
         <Button iconOnly="panel-left" aria-label="Expand" onClick={onExpand} className="size-4! shrink-0" />
       </div>
@@ -174,7 +172,6 @@ export function RailPill({ name, onExpand, onMark, markRef, children }) {
 }
 
 function LabsPicker({ rows = [], onPick }) {
-  /* a category opens its list in place; the list holding the open lab is open */
   const [expanded, setExpanded] = useState(() => new Set())
   const activeSection = rows.find((r) => r.sub?.some((s) => s.active))?.key
   useEffect(() => { if (activeSection) setExpanded((cur) => new Set(cur).add(activeSection)) }, [activeSection])

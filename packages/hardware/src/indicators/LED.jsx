@@ -1,5 +1,3 @@
-/* The set's own LED colors (`--kol-ctl-led-*`) — a module that needs a
- * red/green/yellow uses <LED color="…"> or the same token, never a hex. */
 const COLORS = {
   red: 'var(--kol-ctl-led-red)',
   yellow: 'var(--kol-ctl-led-yellow)',

@@ -2,7 +2,7 @@
 // source=packages/component/src/molecules/ContentCard.jsx
 // component=ContentCard
 import figma from 'figma'
-// kolbox: the `kolbox dark` and `kolbox light` modes of the library's kol-color collection on this set; in code the kolbox theme (`data-theme-variant="kolbox"`), where `variant="kolbox"` is a no-op alias. Code Connect cannot read a mode, so one example serves both themes.
+// kolbox: the `kolbox dark` and `kolbox light` modes of the library's kol-color collection on this set; in code the kolbox theme (`data-theme-variant="kolbox"`) (`variant="kolbox"` left in kol-component 0.442.0). Code Connect cannot read a mode, so one example serves both themes.
 // folded 2026-12-06 from ContentCardKolbox.figma.js (its retired set 2323:12558): ContentCard variant="kolbox" (kolbox's FileCard). (F4, 2026-11-19)
 // rebuilt 2026-11-07: ContentMedia (cover) + ContentText (the plate's type ramp); overlays and verbs are the call site's
 const instance = figma.selectedInstance

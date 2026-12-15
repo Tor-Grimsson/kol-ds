@@ -3,7 +3,6 @@ import Input from '../atoms/Input.jsx'
 import Dropdown from '../molecules/Dropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 
-/* The six curve kinds the picker offers. A consumer with more passes `kinds`. */
 export const CURVE_KINDS = [
   { value: 'epicycle', label: 'Epicycle' },
   { value: 'polar',    label: 'Polar' },
@@ -15,8 +14,6 @@ export const CURVE_KINDS = [
 
 const TAU = Math.PI * 2
 
-/* Fresh per-kind defaults — the engine's `defaultCustomFor`, kept as the
- * default so a kind switch has somewhere to land. Injectable via `defaultFor`. */
 export function defaultCurveFor(kind) {
   switch (kind) {
     case 'epicycle': return { kind, turns: 2, terms: [{ amp: 1, freq: 1, phase: 0 }] }
@@ -30,22 +27,17 @@ export function defaultCurveFor(kind) {
 
 const num = (v, fb) => { const n = Number(v); return Number.isFinite(n) ? n : fb }
 
-/* Draft/commit number — `Input onCommit` IS the idiom since 0.196.0. */
 function NumberField({ value, onCommit, ...rest }) {
   return <Input type="number" variant="filled" size="sm" {...rest} value={String(value)} onCommit={onCommit} />
 }
 
-/* Draft/commit text input for an expression, mono. A string that does not
- * validate is STILL committed — the renderer keeps its last good function —
- * and the field shows the hint until it is fixed. That is what makes live
- * expression editing bearable; keep it. */
 function ExprField({ label, value, args, validate, onCommit }) {
   const bad = validate && String(value ?? '').trim() !== '' && !validate(value, args)
   return (
     <LabeledControl label={label} hint={bad ? 'doesn’t compile — last good kept' : undefined}>
       <Input
         variant="filled" size="sm" className="w-full"
-        style={{ fontFamily: 'var(--kol-font-family-mono, monospace)', fontVariantLigatures: 'none' }}
+        style={{ fontFamily: 'var(--kol-type-text-font, var(--kol-font-family-mono))', fontVariantLigatures: 'none' }}
         value={value ?? ''}
         onCommit={(v) => { if (v !== value) onCommit(v) }}
       />
@@ -53,7 +45,6 @@ function ExprField({ label, value, args, validate, onCommit }) {
   )
 }
 
-/* Start/end of the curve's parameter range. */
 function RangeFields({ def, commit }) {
   const [a, b] = def.range || [0, 1]
   return (
@@ -68,8 +59,6 @@ function RangeFields({ def, commit }) {
   )
 }
 
-/* Epicycle = a sum of rotating vectors; each term {amp, freq, phase} is one
- * vector (add/remove terms = the vector array). */
 function TermsEditor({ def, commit }) {
   const terms = def.terms || []
   const setTerm = (i, key, v) => commit({ terms: terms.map((tm, j) => (j === i ? { ...tm, [key]: v } : tm)) })
@@ -79,7 +68,7 @@ function TermsEditor({ def, commit }) {
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between">
         <span className="kol-helper-10 text-meta">Vectors</span>
-        <Button tone="primary" size="sm" onClick={addTerm}>Add</Button>
+        <Button tone="accent" size="sm" onClick={addTerm}>Add</Button>
       </div>
       <div className="grid grid-cols-[1fr_1fr_1fr_auto] gap-1.5 items-center min-w-0 [&>*]:min-w-0">
         <span className="kol-helper-10 text-meta text-center">amp</span>
@@ -138,8 +127,6 @@ export default function CurveEditor({ value, onChange, stock = null, validate, k
   const kind = def.kind || 'polar'
   const isCustom = stock == null
 
-  /* Any commit forks a stock clip — and seeds the copies/spiral the stock
-   * clip authored, unless the layer already moved them. */
   const commit = (defPatch) => {
     const extras = {}
     if (!isCustom) {

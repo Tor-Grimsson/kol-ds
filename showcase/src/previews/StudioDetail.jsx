@@ -3,8 +3,6 @@ import { VOYAGER } from 'layouts-fixture'
 
 export const stage = 'full'
 
-/* the Studio's detail page — ‹ Back as a text link, the prose column, the preview, the actions as data (studio-hub's
- * module and patch pages are read against it) */
 export default function StudioDetailPreview() {
   return (
     <StudioDetail

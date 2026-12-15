@@ -2,6 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-shell`
 - **Category:** flat
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-mirror` `used-by/kol-monitor`
 - **Real-world usages found:** 6 across 2 files in 2 apps
 - **Weighted inbound:** 8★ across 2 edges — 2×4★
 - **Used in:** kol-mirror, kol-monitor

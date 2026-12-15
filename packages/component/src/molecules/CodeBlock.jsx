@@ -45,7 +45,7 @@ const syntaxTheme = (foregroundToken = 80) => ({
   'code[class*="language-"]': {
     ...oneDark['code[class*="language-"]'],
     background: 'transparent',
-    fontFamily: 'var(--kol-font-family-mono)',
+    fontFamily: 'var(--kol-type-text-font, var(--kol-font-family-mono))',
     fontSize: '14px',
     textShadow: 'none',
     letterSpacing: '0',
@@ -53,14 +53,6 @@ const syntaxTheme = (foregroundToken = 80) => ({
     display: 'block',
     borderRadius: 0,
     border: 'none',
-    /* THE BLOCK WRAPS (06-code-surface.md: Block · pre-wrap + overflow-x auto)
-     * and this is the one place that decides it. oneDark's code style carries
-     * `whiteSpace: 'pre'`, and react-syntax-highlighter spreads the theme's
-     * code style AFTER its own `wrapLongLines` pre-wrap — so the prop, the
-     * .kol-codeblock rule and customStyle all said wrap while the <code>
-     * computed `pre`, and every long line scrolled instead (measured on
-     * /stack/vcap at 393: block 359 wide, content 465–759, CodeBlockMobile-
-     * Overflow, kol-website 2026-08-25). */
     whiteSpace: 'pre-wrap',
     color: `color-mix(in srgb, var(--kol-surface-on-primary) ${foregroundToken}%, transparent)`
   },
@@ -70,23 +62,12 @@ const syntaxTheme = (foregroundToken = 80) => ({
   }
 })
 
-/* `bare` (2026-07-30): highlight + chip + copy WITHOUT the framed chrome — for
- * hosts that already own the frame (PreviewCard's Code tab sat a full
- * CodeBlock frame inside the kol-doc-figure border: frame-in-frame). */
-/* `size` (2026-08-01, user ruling). The block had no size at all — its padding
- * and type size sat in `.kol-codeblock` as unnamed constants, so *"its just
- * whatever its defaulting to"* was literally true and no call site could ask
- * for anything else. `md` is those exact values, named; `sm` is one step down
- * on both axes. Size is INDEPENDENT of `bare`: bare removes the frame, size
- * sets the box, and a bare block still has one. */
 const FOLD = 12
 
 function CodeBlockDefault({ children, code: codeProp, language: languageProp, filename: filenameProp, value, bare = false, size = 'md', copy = true }) {
   const code = String(value?.code ?? codeProp ?? children ?? '')
   const language = value?.language ?? languageProp ?? 'text'
   const filename = value?.filename ?? filenameProp
-  /* A LONG BLOCK FOLDS (his 2026-12-09, "long codes in codeblock should fold", then "fold the code even futher"): past FOLD
-   * lines it shows the first FOLD over a key that opens the rest; Copy still takes all of it */
   const lines = code.split('\n')
   const long = lines.length > FOLD
   const [open, setOpen] = useState(false)
@@ -114,9 +95,6 @@ function CodeBlockDefault({ children, code: codeProp, language: languageProp, fi
           wrapLines={true}
           wrapLongLines={true}
           PreTag="div"
-          /* `kol-codeblock-line` names each wrapped line so the theme can
-           * reserve the copy control's lane on the FIRST one when no chip row
-           * exists (kol-components-molecules.css). */
           lineProps={{
             className: 'kol-codeblock-line',
             style: {
@@ -134,18 +112,12 @@ function CodeBlockDefault({ children, code: codeProp, language: languageProp, fi
             {open ? 'Show less' : `Show all ${lines.length} lines`}
           </button>
         )}
-        {/* `copy={false}` (2026-09-23): a PREVIEW of a file is not a snippet to lift — the file's
-          * own copy action lives on its card (user: *"thats a feature in grid mode"*). */}
         {copy && <CopyButton text={code} className="kol-frame-control" />}
       </div>
     </div>
   )
 }
 
-/* ONE BUILD (plan-2026-12-09-folio-review-2 12.2; his "where is this codeblock coming from.. its not from showcase and its
- * not from article"). `header` was a second build, folio's old Fence carried in as an option, so the reader's fence and
- * the showcase's were two code blocks under one name. It is retired (`_local/retired/186-codeblock-header-build/`);
- * `header`, `dark` and `variant="folio"` are still accepted and draw this build, so no caller breaks. */
 export default function CodeBlock({ header, dark, variant, ...props }) {
   return <CodeBlockDefault {...props} />
 }

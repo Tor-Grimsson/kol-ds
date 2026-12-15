@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 31 across 23 files in 4 apps
-- **Weighted inbound:** 70★ across 23 edges — 1×4★ · 22×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-website`
+- **Origin:** `kol-fxr/src/editor/layout/SectionText.jsx`
+- **Real-world usages found:** 41 across 30 files in 4 apps
+- **Weighted inbound:** 91★ across 30 edges — 1×4★ · 29×3★
 - **Used in:** kol-branding, kol-chess, kol-fxr, kol-website
+- **Drawn by:** CatalogHome, CatalogLibrary, CtaGlobal, DocumentHeader, DocumentIndex, FullBleedHero, PageHeader, PageHero, PageSection, SectionCards, SectionCta, SectionFaq and 5 more, which reach kol-atlas, kol-foundry, kol-hq, kol-mirror, kol-monitor
 
 ## Who depends on this
 
@@ -15,16 +19,16 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 4 | 3 | `kol-chess/src/insights/InsightsPage.jsx` |
 | 3 | 2 | `kol-chess/src/LandingPage.jsx` |
 | 3 | 2 | `kol-chess/src/database/LearnTab.jsx` |
-| 3 | 2 | `kol-fxr/src/editor/pages/Library.jsx` |
+| 3 | 2 | `kol-website/apps/foundry/src-c/components/sections/blocks/SectionCta.jsx` |
+| 3 | 2 | `kol-website/apps/foundry/src-c/components/sections/blocks/SectionHero.jsx` |
+| 3 | 2 | `kol-website/apps/foundry/src-c/components/sections/blocks/SectionSplit.jsx` |
 | 3 | 2 | `kol-website/apps/record/src/components/DashboardCapture.jsx` |
 | 3 | 2 | `kol-website/apps/web/src/components/sections/blocks/SectionCta.jsx` |
 | 3 | 2 | `kol-website/apps/web/src/components/sections/blocks/SectionHero.jsx` |
+| 3 | 2 | `kol-website/apps/web/src/components/sections/blocks/SectionSplit.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-resume/src/pages/ResumeLibrary.jsx` |
 | 3 | 1 | `kol-chess/src/PageHeader.jsx` |
-| 3 | 1 | `kol-chess/src/insights/EngineSample.jsx` |
-| 3 | 1 | `kol-chess/src/insights/OpeningAutopsy.jsx` |
-| 3 | 1 | `kol-chess/src/insights/Suggestions.jsx` |
-| … | | _11 more_ |
+| … | | _18 more_ |
 
 ## Import
 
@@ -58,16 +62,7 @@ From `kol-chess/src/LandingPage.jsx`:
         />
 ```
 
-From `kol-fxr/src/editor/pages/Library.jsx`:
-
-```jsx
-<SectionText variant="kolbox"
-            headline="Library"
-            menu={<span className="ml-3 truncate text-value text-muted max-md:ml-0 max-md:basis-full max-md:whitespace-normal">Everything the app ships with, by chrome.</span>}
-            actions={<TabsRow variant="kolbox" tabs={VIEWS} value={tab} onChange={setTab} className="w-136 max-md:w-full max-md:overflow-x-auto [&>.kol-tabs-tab]:flex-auto max-md:[&>.kol-tabs-tab]:shrink-0" />
-```
-
-From `kol-website/apps/web/src/components/sections/blocks/SectionCta.jsx`:
+From `kol-website/apps/foundry/src-c/components/sections/blocks/SectionCta.jsx`:
 
 ```jsx
 <SectionText
@@ -83,6 +78,12 @@ From `kol-website/apps/web/src/components/sections/blocks/SectionCta.jsx`:
             slotClass={slotClass}
             slotStyle={slotStyle}
           />
+```
+
+From `kol-fxr/src/pages/DevCards.jsx`:
+
+```jsx
+<SectionText level="content" eyebrow={eyebrow} headline={title} body={note} />
 ```
 
 From `kol-chess/src/LandingPage.jsx`:

@@ -10,7 +10,6 @@ const THEMES = [
   { id: 'sepia', label: 'Sepia', bg: '#cbb99c', ink: '#242320' },
 ]
 
-/* how the text is set — the Reading side of ReadingPanel */
 export default function ReadingSettingsPreview() {
   const [s, setS] = useState({ theme: 'night', font: 'literata', size: 22, leading: '1.6', width: '760', flow: 'scroll' })
   const set = (k) => (v) => setS((o) => ({ ...o, [k]: v }))

@@ -36,7 +36,6 @@ function usePdf(src, credentials) {
     let cancelled = false
     let loading = null
     loadPdfjs()
-      /* the sign-in cookie for a registered origin (utilities/credentials.js) — a private file answers 401 without it */
       .then((lib) => { loading = lib.getDocument({ url: src, withCredentials: credentialsFor(src, credentials) === 'include' }); return loading.promise })
       .then((doc) => { if (!cancelled) setState({ src, doc, failed: false }) })
       .catch(() => { if (!cancelled) setState({ src, doc: null, failed: true }) })
@@ -81,7 +80,6 @@ export function PdfDocument({ src, fallback = null, credentials }) {
   const [current, setCurrent] = useState(1)
   const mainRef = useRef(null)
   const pages = doc ? Array.from({ length: doc.numPages }, (_, i) => i + 1) : []
-  /* the rail follows the scroller: whichever page holds the middle of the view is current */
   useEffect(() => {
     const main = mainRef.current
     if (!main || !doc) return undefined

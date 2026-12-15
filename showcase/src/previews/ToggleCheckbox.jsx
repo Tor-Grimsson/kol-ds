@@ -3,8 +3,6 @@ import { ToggleCheckbox } from '@kolkrabbi/kol-component'
 
 export const variants = ['default', 'media']
 
-/* `media`: the unchecked box carries the media control's solid plate so it
- * reads over a photo — shown here over a dark gradient. */
 export default function ToggleCheckboxPreview({ variant = 'default' }) {
   const [on, setOn] = useState(false)
   if (variant === 'media') {

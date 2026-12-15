@@ -1,0 +1,66 @@
+---
+title: Resume
+type: reference
+status: active
+created: 2026-12-15
+updated: 2026-12-15
+description: The resume, built from its records
+sources:
+  - packages/folio/src/FolioResume.jsx
+  - packages/folio/src/resume.js
+tags:
+  - domain/compositions
+  - domain/app-shell
+  - domain/markdown
+related:
+  - "[[INDEX|Folio]]"
+  - "[[../../04-compositions/29-chassis|Chassis]]"
+  - "[[01-library|Library]]"
+  - "[[02-landing|Landing]]"
+  - "[[03-reader|Reader]]"
+---
+
+# Resume
+
+The resume built from the records on the `resume` shelf, and its printed forms.
+
+![[../_assets/folio/resume.png]]
+
+## Address
+
+`/resume` the source, `/resume/library` the treatments, `/resume/t/<slug>` one of them, with `?lang=`.
+
+## Regions
+
+The frame's own rules are on [[../../04-compositions/29-chassis|Chassis]].
+
+| Region | Here it holds |
+|---|---|
+| Switcher | Resume lit |
+| Left rail | Source and Library |
+| Top bar | the path |
+| Canvas | the source, the list of treatments, or one treatment with its options above |
+
+## Host
+
+A shelf called `resume` in `library`; without one there is no Resume. `'resume'` in `pages` sets where it stands.
+
+## Parts
+
+kol-resume's parts. How a resume is drawn is written in kol-branding: `docs/documentation/04-brand-compositions/04-resume.md`.
+
+## Keys
+
+⌘K search, `S` shortcuts, ⌘, settings, `\` hides the switcher, Esc closes.
+
+## Search
+
+None of its own. ⌘K searches the library from here, as on every Folio screen.
+
+## Phone
+
+The library's rail stands over the page in place of the switcher, so every page is reached from every page. A treatment wider than the screen scrolls sideways in its own box.
+
+## States
+
+A treatment that does not exist goes to the Library. It does not fetch.

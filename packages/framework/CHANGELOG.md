@@ -1,5 +1,17 @@
 # @kolkrabbi/kol-framework
 
+## 0.85.1 — 2026-12-13
+
+- Comments out: every comment the no-comments rule does not allow is gone (`docs/operations/11-development-rules/01-no-comments.md`); the code is unchanged.
+
+## 0.85.0 — 2026-12-13
+
+- **The brand file keeps the brand only** (plan-2026-12-13-family-pages 1.1b): the palette ramps, `--kol-status-danger` and their Tailwind exposures moved to kol-theme 0.280.0 (`kol-color-ramps.css`). `kol-brand-color.css` keeps the accent and palette rebinds and the heading face. Needs `@kolkrabbi/kol-theme` >=0.280.0 (the floor is raised).
+
+## 0.84.0 — 2026-12-12
+
+- **Mono follows the Style (look, Kolbox only).** Every place that wrote JetBrains Mono itself (Tailwind `font-mono`, `font-family: var(--kol-font-family-mono)`) reads `var(--kol-type-text-font, var(--kol-font-family-mono))`: mono on Default as before, Kolbox's sans on Kolbox (needs kol-theme 0.277.0). AsciiCursor and Folio's Writer keep mono, their layout is fixed-width.
+
 ## 0.82.0 — 2026-12-09
 
 - The `folio` text style is retired with kol-theme 0.271.0 (plan-2026-12-08-ds-owns-the-ui 3.5): its row leaves `markdownVariants.js`, and `variant="folio"` on MarkdownBody or MarkdownPage is accepted one release and draws `docs` (`markdownSet`, beside `workshop`).

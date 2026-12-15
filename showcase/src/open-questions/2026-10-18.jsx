@@ -4,13 +4,6 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import { IconPlate } from '@kolkrabbi/kol-component'
 import { SegGroup } from '../lib/icon-controls.jsx'
 
-/* Round 12 — monitor's icons into the signal set (ticket SignalIconsFromMonitor, kol-monitor 2026-10-18 — user:
- * "those that arent shipped send them to DS for treatment and they will be added to signal"). All 25 already had a
- * kol-icons name — a DS redraw that drifted from monitor's — so each is corrected IN PLACE under its own name
- * (apps/rack's modules use the same names for the same controls), plus `grid-3x3`. Three per tile: monitor's source,
- * the package today, the proposal (the treatment: 1.5 round strokes, the 3.5–20.5 live area, rings at the keyline
- * circle, solid dots). Approved round 2 (2026-10-18) and shipped — kol-icons 0.40.0. Proposals:
- * _tmp/2026-10-18-signal-icons/proposed/. */
 export const meta = {
   round: 12,
   date: '2026-10-18',
@@ -18,7 +11,6 @@ export const meta = {
   status: 'answered',
 }
 
-/* monitor's SVGs, verbatim (src/icons/svg/00-rack/, grid-03 from 09-layout-ui/) */
 const MONITOR = {
 "ascii-back": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <line x1=\"6\" y1=\"4\" x2=\"18\" y2=\"20\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\"/> </svg>",
 "ascii-dot": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <circle cx=\"12\" cy=\"12\" r=\"3\" fill=\"currentColor\"/> </svg>",
@@ -46,7 +38,6 @@ const MONITOR = {
 "tr-carets": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <path d=\"M10 4L2 12L10 20V4Z\" fill=\"currentColor\"/> <path d=\"M14 4L22 12L14 20V4Z\" fill=\"currentColor\"/> </svg>",
 "grid-3x3": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"> <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M20.1816 2.25C21.0477 2.25 21.75 2.95228 21.75 3.81836V20.1816C21.75 21.0477 21.0477 21.75 20.1816 21.75H3.81836C2.95228 21.75 2.25 21.0477 2.25 20.1816V3.81836C2.25 2.95228 2.95228 2.25 3.81836 2.25H20.1816ZM3.75 15.75V20.1816C3.75 20.2193 3.7807 20.25 3.81836 20.25H8.25V15.75H3.75ZM9.75 15.75V20.25H14.25V15.75H9.75ZM15.75 15.75V20.25H20.1816C20.2193 20.25 20.25 20.2193 20.25 20.1816V15.75H15.75ZM3.75 14.25H8.25V9.75H3.75V14.25ZM9.75 14.25H14.25V9.75H9.75V14.25ZM15.75 14.25H20.25V9.75H15.75V14.25ZM3.81836 3.75C3.7807 3.75 3.75 3.7807 3.75 3.81836V8.25H8.25V3.75H3.81836ZM9.75 8.25H14.25V3.75H9.75V8.25ZM15.75 8.25H20.25V3.81836C20.25 3.7807 20.2193 3.75 20.1816 3.75H15.75V8.25Z\" fill=\"currentColor\"/> </svg>"
 }
-/* the treated drawings, as they would land in kol-icons */
 const PROPOSED = {
 "ascii-back": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8.5 4.5 L15.5 19.5\" /></svg>",
 "ascii-dot": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"2.25\" fill=\"currentColor\" stroke=\"none\" /></svg>",
@@ -74,12 +65,7 @@ const PROPOSED = {
 "tr-carets": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10.5 5 L3.5 12 L10.5 19 Z\" fill=\"currentColor\" /><path d=\"M13.5 5 L20.5 12 L13.5 19 Z\" fill=\"currentColor\" /></svg>",
 "grid-3x3": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"2\" /><path d=\"M9.17 3.5 V20.5\" /><path d=\"M14.83 3.5 V20.5\" /><path d=\"M3.5 9.17 H20.5\" /><path d=\"M3.5 14.83 H20.5\" /></svg>"
 }
-/* what the package draws under the name today — grid-3x3 is new, so it shows `grid` */
 const NOW = { 'grid-3x3': 'grid' }
-/* THE BOXED ONES ARE ALTERNATIVES, NOT LOSERS (user 2026-10-18: *"can we not just make a nr 2 instead of it being an
- * either or?"*): monitor's treated drawing takes the name, today's boxed drawing stays as `<name>-02` (home-01 · home-02) */
-/* only where the boxed one is the SAME glyph in a box (round 2 — user: *"none of these are the same?"*); everywhere
- * else today's drawing is a different picture and is simply replaced */
 const ALT = new Set(['ascii-back', 'ascii-dot', 'ascii-pipe'])
 const SECTIONS = [["Color — the wheel family, on clr-anl's idiom: one ring at the keyline circle, dots on the ring", ["clr-mono", "clr-comp", "clr-tri"]], ["ASCII — the bare glyph, no box, as monitor draws the dither characters", ["ascii-back", "ascii-dot", "ascii-pipe"]], ["Dither — the element itself: the plus outline, the hex dots, three drips clear of their balls, a crosshatch", ["dith-cross", "dith-hex", "dith-melt", "dith-xhatch"]], ["Generator — color is a square in a square, pattern five rings", ["gen-color", "gen-pattern"]], ["Gradient — radial is two rings, the outer on the keyline circle", ["grad-rad"]], ["Line — grid is a box in four, lissa a ring with one true arc, spiral a true spiral", ["line-grid", "line-lissa", "line-spiral"]], ["Radial — smooth outlines: default four even lobes, random an irregular curve", ["radial-default", "radial-random"]], ["Ramp — down is one period: the rise, then the fall", ["ramp-down"]], ["Sequence — the page letters A · B · C · D", ["seq-a", "seq-b", "seq-c", "seq-d"]], ["Transport — two filled carets, apart", ["tr-carets"]], ["Layout — a 3×3 grid as its own icon; grid stays 2×2", ["grid-3x3"]]]
 
@@ -92,9 +78,6 @@ function Raw({ markup, size }) {
   return <span className="relative inline-flex" style={{ width: size, height: size }} dangerouslySetInnerHTML={{ __html: sized(markup, size) }} />
 }
 
-/* WHAT GOES IN (user 2026-10-18: *"I wanna see what you are propising goes IN"*): each plate is an icon as kol-icons
- * would ship it, its name under it — the new drawing under the name, and for a boxed one today's drawing beside it as
- * `-02`. COMPARE adds monitor's source in front, for checking the treatment. */
 function Plate({ label, size, light, guide, draw }) {
   return (
     <span className="inline-flex flex-col items-center gap-1">

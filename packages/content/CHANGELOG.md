@@ -1,5 +1,13 @@
 # @kolkrabbi/kol-content
 
+## 0.19.1 — 2026-12-13
+
+- Comments out: every comment the no-comments rule does not allow is gone (`docs/operations/11-development-rules/01-no-comments.md`); the code is unchanged.
+
+## 0.19.0 — 2026-12-13
+
+- **BREAKING: ScrollDriftGallery removed** (plan-2026-12-13-component-families W4); nothing in the estate imported it. The `gsap` peer goes with it.
+
 ## 0.18.0 — 2026-11-12
 
 plan-2026-11-12-float-rails-figma W12.1 — needs kol-component ≥0.370.0:

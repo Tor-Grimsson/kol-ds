@@ -27,7 +27,7 @@ for (const d of drawings().values()) {
 }
 
 let file = { allowed: {}, baseline: [] }
-try { file = JSON.parse(readFileSync(BASELINE, 'utf8')) } catch { /* none yet */ }
+try { file = JSON.parse(readFileSync(BASELINE, 'utf8')) } catch {   }
 
 if (process.argv.includes('--write-baseline')) {
   file.baseline = offenders.map((o) => o.name).filter((n) => !file.allowed[n]).sort()

@@ -4,7 +4,7 @@ import NavRow from '../molecules/NavRow.jsx'
 import { ModalDialog } from '../molecules/Modal.jsx'
 
 /**
- * StepPicker — Morph's add-step picker (from kol-fxr's `morphScreen/StepPicker.jsx`, plan-2026-12-08-ds-owns-the-ui 3.2): a
+ * StepPicker — Morph's add-step picker. Morph's add-step picker (from kol-fxr's `morphScreen/StepPicker.jsx`, plan-2026-12-08-ds-owns-the-ui 3.2): a
  * window titled "Add step", a search field, the rows under their group's heading. The empty field lists the rows that are
  * not in a category, then one row per category (its count at the right); a category opens its rows, All categories goes
  * back; a query searches every row. Up, Down and Enter move and pick. The query and the open category reset on close.
@@ -31,7 +31,6 @@ export default function StepPicker({ open = false, onClose, rows = [], onPick })
   const list = needle ? rows.filter((r) => [r.label, r.group, r.hint].some((s) => s && s.toLowerCase().includes(needle))) : suggestions
   const [hi, setHi] = useState(0)
   useEffect(() => { setHi(0) }, [needle, cat, open])
-  /* the field takes the focus once the Modal has taken it for its shell */
   const field = useRef(null)
   useEffect(() => { if (open) setTimeout(() => field.current?.focus(), 0) }, [open])
 
@@ -46,7 +45,6 @@ export default function StepPicker({ open = false, onClose, rows = [], onPick })
     else if (e.key === 'Enter') { e.preventDefault(); onSelect(list[hi]) }
   }
 
-  /* rows under their group's heading, in list order */
   const groups = []
   list.forEach((r, i) => {
     if (groups[groups.length - 1]?.name !== r.group) groups.push({ name: r.group, rows: [] })
@@ -68,7 +66,7 @@ export default function StepPicker({ open = false, onClose, rows = [], onPick })
                   label={r.label}
                   selected={i === hi}
                   onClick={() => onSelect(r)}
-                  trailing={r.hint && <span className="kol-ui-meta shrink-0 truncate font-mono text-oq-64">{r.hint}</span>}
+                  trailing={r.hint && <span className="kol-ui-meta shrink-0 truncate font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-oq-64">{r.hint}</span>}
                 />
               ))}
             </div>

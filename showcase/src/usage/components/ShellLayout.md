@@ -2,6 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-workshop`
 - **Category:** shell
+- **Family:** Docs
+- **Tags:** `family/docs` `used-by/kol-hq` `used-by/kol-website`
+- **Origin:** `kol-monorepo/apps/web/src/components/shell/ShellLayout.jsx#L1-L163`
 - **Real-world usages found:** 2 across 2 files in 2 apps
 - **Weighted inbound:** 6★ across 2 edges — 2×3★
 - **Used in:** kol-hq, kol-website

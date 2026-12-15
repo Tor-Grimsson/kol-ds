@@ -1,10 +1,6 @@
 import FlipToggle from '../switches/FlipToggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 
-/* THE MONITOR MODULE'S FACE, from kol-fxr's `src/monitor/modules/display/MonitorModule.jsx` (`MonitorPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and draws the screen
- * through `canvasRef` (`data-monitor-canvas` marks it for the patch cover). */
-
 /**
  * ModuleMonitor — The body of the Monitor module. The screen, then the A, B and pen inputs, overlay or split, and the
  * A and B pass-through outputs.

@@ -3,16 +3,9 @@ import { MetricsDashboard } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'full'
 
-/* The full analytics apparatus — presentation only, so the preview plays the
- * consumer's data adapter: one inline payload feeds all four tabs (Site /
- * Project / Infrastructure / Sessions). Range + host state live out here;
- * the fixture is static, so toggling them re-labels rather than re-fetches. */
-
 const now = Date.now()
 const H = 3600000
 const D = 86400000
-
-// --- Site ---------------------------------------------------------------
 
 const dailyVisits = [
   { win: 42, draw: 31, loss: 12, total: 85 },
@@ -87,8 +80,6 @@ const HOST_SUMMARIES = {
   'metric.kolkrabbi.io': { visitors: '189', visitorsDelta: '+4%', trend: [6, 8, 7, 9, 8, 11, 10] },
 }
 
-// --- Project + CMS --------------------------------------------------------
-
 const PROJECT = {
   components: '128',
   routes: '24',
@@ -113,8 +104,6 @@ const SANITY = {
     { type: 'tag', title: 'giclée', updated: now - 6 * D },
   ],
 }
-
-// --- Infrastructure --------------------------------------------------------
 
 const DEPLOYS = [
   { id: 'dp-16', state: 'READY', created: now - 2 * H, duration: 42, source: 'kol-ds-0009', branch: 'main' },
@@ -171,8 +160,6 @@ const B2 = {
     },
   ],
 }
-
-// --- Timeline milestones (consumer content) --------------------------------
 
 const MILESTONES = [
   { type: 'launch', date: '2026-06-02', text: 'v2 storefront live' },

@@ -1,9 +1,7 @@
 import { useState } from 'react'
-import { IconPlate, IconToggle, SegmentedToggle } from '@kolkrabbi/kol-component'
+import { IconPlate, IconToggle, TabsRow } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
-/* GALLERY — a wall of specimens with the controls that change how they are seen (the icons page): size,
- * guide; the plate is the size and the column follows it */
 export const stage = 'full'
 const NAMES = ['chevron-down', 'arrow-right', 'grid', 'search', 'settings-01', 'trash', 'play-solid', 'pause-solid', 'layers', 'code', 'image', 'folder']
 
@@ -15,7 +13,7 @@ export default function GalleryTemplate() {
       <div className="flex items-center justify-between border-b border-fg-08 pb-4">
         <span className="kol-helper-14 text-emphasis">ICONS</span>
         <span className="flex items-center gap-4">
-          <SegmentedToggle ariaLabel="Size" size="sm" value={size} onChange={setSize} options={[24, 48, 96].map((v) => ({ value: v, label: String(v) }))} />
+          <TabsRow variant="track" choice fill={false} ariaLabel="Size" value={size} onChange={setSize} tabs={[24, 48, 96].map((v) => ({ value: v, label: String(v) }))} />
           <IconToggle icon="grid" label="Guide" pressed={guide} onChange={setGuide} />
         </span>
       </div>

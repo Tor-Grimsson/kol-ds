@@ -162,37 +162,15 @@ import useScrollFade from '../hooks/useScrollFade.js'
 const pageBase =
   'kol-sidenav-link kol-helper-10 block relative py-[4px] pr-6 no-underline transition-colors duration-150'
 
-/* The active-dot pseudo-element is positioned by `--kol-sidenav-dot-left`
- * (kol-components-atoms.css). The page row indents one step past the chrome inset
- * (`--kol-pad-chrome-x` + the icon column + the gap, 2026-10-24 — it was a literal
- * 3.5rem); the dot sits 0.875rem inside that, in the gutter the icon column leaves. */
-/* ON THE TITLE COLUMN (user 2026-10-27: "that line doesnt align with the page titles"): a section's own pages start where
- * its title starts, the rail's gutter + the icon column + the gap (52), and 2px in, as a group's pages sit (user: "I would
- * have left it at 2px to the right") — they sat on --kol-pad-chrome-x, 4 right of the title.
- * A group's pages keep their step under the group label (below), as ruled 2026-10-24. */
-/* inline, as the group's pages are: a new arbitrary utility in package source is never generated in a consumer */
 const pageStyle = { paddingLeft: 'calc(var(--kol-sidenav-pad-x) + 2rem + 2px)', '--kol-sidenav-dot-left': 'calc(var(--kol-sidenav-pad-x) + 1.125rem + 2px)' }
-/* Category and page must not share a stop: category `emphasis`, page `strong`
- * — two steps of one ladder, so the tree reads as hierarchy (elder ruling). */
 const pageCls = `${pageBase} text-strong hover:text-emphasis`
 const pageActiveCls = `${pageBase} is-active`
 
-/* A category's rows: route leaves (`to`) and route groups (`children`).
- * `#anchor` leaves (`id` only) are dropped — that layer died with the brand
- * app's 2026-08-01 ruling and is not reopened here. */
 const rowsOf = (nodes) => nodes.filter((c) => c.to || c.children || c.onSelect)
 const pagesOf = (cat) => rowsOf(cat.pages ?? cat.children ?? [])
-/* Every route leaf under a set of rows, through any depth of groups. */
 const leavesOf = (rows) => rows.flatMap((r) => (r.children ? leavesOf(rowsOf(r.children)) : [r]))
-/* A nested row sits one --kol-spacing-3 step further in per depth. Inline,
- * not a rule: `pl-14` rides the leaf as a utility and outranks anything in
- * this layer. Depth 0 carries no indent so a flat tree renders unchanged. */
 const indentOf = (depth) => `calc(var(--kol-pad-chrome-x) + 2rem + ${depth} * var(--kol-spacing-3))`
 
-/* the route leaf is always an `<a href>` handing the route to `onNavigate(event, to)` — the
- * router lives in the consumer (kol-framework's `SideNav` wraps this with react-router). A
- * modified click (cmd, ctrl, shift, middle) is left to the browser, as a NavLink left it.
- * Hoisted out of the component so its identity is stable across renders (see `leafProps`). */
 function RouteLeaf({ to, href, active, onNavigate, className, style, children, onPress }) {
   return (
     <a href={href} style={style} className={className(active)} aria-current={active ? 'page' : undefined}
@@ -200,25 +178,17 @@ function RouteLeaf({ to, href, active, onNavigate, className, style, children, o
   )
 }
 
-/* THE ROW PROPS (NavRailRowProps): a case resolves node → level → rail → the level's own look; the level's own look emits
- * NO class, so a rail without the props carries the classes it always did. Tailwind's case utilities — they outrank the
- * hop's `text-transform: uppercase` (kol-theme) from the utilities layer. */
 const CASE_CLS = { 'as-written': 'normal-case', upper: 'uppercase', lower: 'lowercase', title: 'capitalize', sentence: 'lowercase first-letter:uppercase' }
 const LEVEL_CASE = { category: 'upper', group: 'upper', page: 'as-written' }
 const ICON_SIZE = { category: 16, group: 12, page: 12 }
 const withCls = (...parts) => parts.filter(Boolean).join(' ')
-/* `external`: a plain new-tab link, never the router's */
 const ExternalLeaf = ({ to, className, style, children }) => (
   <a href={to} target="_blank" rel="noopener noreferrer" style={style} className={className}>{children}</a>
 )
-/* a node's `title` is its tip: the KOL Tooltip, never the browser's (validate-native-title, 2026-12-06). A row with no
- * `title` is drawn exactly as before, with no wrapper. */
 const tip = (row, node) => (row.title ? <Tooltip label={row.title} placement="right" triggerClassName="block">{node}</Tooltip> : node)
 
 export default function NavRailSite({
   currentPath: pathname = '',
-  /* `(to) => href` — the router's basename on the link a modified click opens (kol-framework's
-   * SideNav passes it); the click itself still goes to `onNavigate` with the bare route */
   hrefFor,
   drawerOpen = false,
   onCloseDrawer,
@@ -226,11 +196,6 @@ export default function NavRailSite({
   onNavigate,
   isActive,
   background = true,
-  /* the right-edge hairline is OPT-IN (sidenav-rail-hairline, kol-studio
-   * 2026-08-26 — user: the footer's border-t is right, the border-r is wrong
-   * as a default). It used to ride `background` — two decisions under one
-   * name; a rail floating over media and a rail without a line are different
-   * choices. */
   hairline = false,
   header,
   bottomItems = [],
@@ -253,57 +218,39 @@ export default function NavRailSite({
   collapsedIcons = 'category',
   toggleRef,
 }) {
-  /* the row props' resolvers (NavRailRowProps) — '' at a level's own look, so the classes stay as they were */
   const caseCls = (node, level) => {
     const c = node.case ?? { category: caseCategory, group: caseGroup, page: casePage }[level] ?? railCase ?? LEVEL_CASE[level]
     return c === LEVEL_CASE[level] ? '' : (CASE_CLS[c] ?? '')
   }
   const sizeOf = (node, level) => node.iconSize ?? iconSizes?.[level] ?? ICON_SIZE[level]
-  /* what rides a row's right end: its `trailing`, then the external glyph */
   const tailOf = (node) => (node.trailing != null || node.external) && (
     <>
       {node.trailing != null && <span className="shrink-0 text-subtle">{node.trailing}</span>}
       {node.external && <span className="shrink-0 inline-flex" aria-hidden="true"><IconLoader name="external-link" size={10} className="text-oq-24" /></span>}
     </>
   )
-  /* the tree fades where it clips — the head once scrolled, the foot while more lies below (kol-theme `.kol-scroll-fade`;
-   * TimeSetAndSiteRailFade, 2026-10-29) */
   const scrollRef = useRef(null)
   useScrollFade(scrollRef, fade)
   const Glyph = iconComponent ?? IconLoader
   const isPageActive = (to) => (isActive ? isActive(to) : pathname === to)
-  /* a leaf is lit by its route, or — an action leaf — by its own `active` */
   const isLeafActive = (leaf) => (leaf.onSelect ? !!leaf.active : isPageActive(leaf.to))
   const isActiveCat = (cat) => (cat.onSelect ? !!cat.active : leavesOf(pagesOf(cat)).some(isLeafActive))
 
-  /* Every navigation closes the mobile drawer — the prop sat accepted-but-
-   * unread until the kol-website session flagged it (2026-08-09) — and, from
-   * the collapsed rail, expands the sidebar ("pressing any icon would expand
-   * the sidebar", same ruling as the chip removal). */
   const handleNavigate = (e, to) => {
     onNavigate?.(e, to)
     onCloseDrawer?.()
     setOpenPanel(null)
     if (collapsed && expandOnSelect) toggleCollapsed()
   }
-  /* an action leaf dispatches — same drawer / rail behaviour as a navigation */
   const handleSelect = (e, row) => {
     row.onSelect(e)
     onCloseDrawer?.()
     setOpenPanel(null)
     if (collapsed && expandOnSelect) toggleCollapsed()
   }
-  /* what a route leaf needs from this render — `RouteLeaf` itself is hoisted above the component
-   * (2026-10-24): declared in here it was a NEW component type every render, so React threw every
-   * row's DOM away and rebuilt it on each toggle, disclosure or route — the rail flashed and lost
-   * hover and focus on the collapse. */
   const leafProps = (to) => ({ to, href: hrefFor ? hrefFor(to) : to, active: isPageActive(to), onNavigate: handleNavigate })
 
-  /* Which categories are disclosed. INDEPENDENT per category (elder ruling
-   * 2026-08-01) — arriving somewhere must not silently close wherever you
-   * were. Loads closed, in-memory only (elder ruling 2026-08-06). */
   const [openCats, setOpenCats] = useState(() => new Set(defaultOpen))
-  /* the ONE open panel leaf (by id) and where its panel sits */
   const [openPanel, setOpenPanel] = useState(null)
   const [panelBox, setPanelBox] = useState(null)
   const toggleCat = (id) => setOpenCats((prev) => {
@@ -312,7 +259,6 @@ export default function NavRailSite({
     return next
   })
   const discloseCat = (id) => setOpenCats((prev) => new Set(prev).add(id))
-  /* `openOnRoute`: the category holding the route opens on arrival, adding to what is open */
   useEffect(() => {
     if (!openOnRoute) return
     const here = [...navTree, ...bottomItems].find((c) => c.id != null && (isActiveCat(c) || (c.to && isPageActive(c.to))))
@@ -320,16 +266,10 @@ export default function NavRailSite({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openOnRoute, pathname])
 
-  /* One collapse contract, two gestures — the hook owns the stamp, the
-   * storage schema and the state; the chip Button and the grab edge both
-   * drive it. */
   const asideRef = useRef(null)
   const { collapsed, toggleCollapsed, grabProps } = useDragResize(asideRef, { defaultCollapsed })
-  /* the frame's `\` key (useRailKeys) reaches the collapse through this — the same toggle the grab edge presses */
   if (toggleRef) toggleRef.current = toggleCollapsed
 
-  /* the panel's anchor: its row — the panel's bottom edge meets the row's top
-   * edge, its width is the rail's; re-placed on resize and on collapse */
   useLayoutEffect(() => {
     if (!openPanel) { setPanelBox(null); return undefined }
     const place = () => {
@@ -351,26 +291,16 @@ export default function NavRailSite({
   }, [openPanel])
   const panelNode = openPanel != null ? [...navTree, ...bottomItems].find((c) => c.id === openPanel) : null
 
-  /* Rows under a category: a leaf is a route link; a group is a non-routing
-   * header over its own rows, one step further in (recursive). A group lights
-   * up the way a category does — when one of its leaves is the current route. */
   const renderRows = (rows, depth) => {
-    /* THE ICON COLUMN (NavRailRowProps): with `alignIcons`, a level where any row has an icon reserves the column for all
-     * its rows, as wide as its widest glyph; a level with no icon draws exactly as before */
     const levelOf = (r) => (r.children ? 'group' : 'page')
-    /* `pageIcons="gutter"`: a page row's glyph hangs in the gutter under the category's glyph, so its label stays where a
-     * plain page label sits — no column, no shift (kol-kerner via kol-hq 2026-11-08: "app rail has it") */
     const hangs = (r) => pageIcons === 'gutter' && !r.children
     const iconW = rows.reduce((w, r) => (r.icon && !hangs(r) ? Math.max(w, sizeOf(r, levelOf(r))) : w), 0)
     const aligned = alignIcons && iconW > 0
-    /* a row with an icon, a reserved column or a tail lays out as glyph · label · tail; its case rides the label span
-     * (a flex item, so `::first-letter` applies). A plain row keeps its text bare and the case rides the row. */
     const body = (row, cc) => {
       const tail = tailOf(row)
       if (hangs(row) && row.icon) {
         const size = sizeOf(row, 'page')
         const glyph = (
-          /* centred under the category glyph's 16px column, left of the active dot */
           <span className="kol-sidenav-hop-icon absolute top-1/2 -translate-y-1/2 inline-flex items-center justify-center" style={{ left: `calc(var(--kol-sidenav-pad-x) + ${depth} * var(--kol-spacing-3))`, width: 16 }} aria-hidden="true">
             <Glyph name={row.icon} size={size} />
           </span>
@@ -386,7 +316,6 @@ export default function NavRailSite({
         content: (
           <span className="flex items-center gap-2 min-w-0">
             {(row.icon || aligned) && (
-              /* zero-height slot: the 12px glyph centres on the 10px line without growing the row */
               <span className="kol-sidenav-hop-icon inline-flex items-center justify-center shrink-0" style={{ width: aligned ? iconW : size, height: 0 }} aria-hidden="true">
                 {row.icon && <Glyph name={row.icon} size={size} />}
               </span>
@@ -403,11 +332,6 @@ export default function NavRailSite({
       return (
         <li key={row.id ?? `${row.label}-${i}`}>
           {tip(row, <div
-            /* UPPERCASE (user 2026-10-24, the another-creation reference: "look at uppercase sections") — the fork's
-             * `uppercase` utility returns, as the reference carries it; the group is a section label in the rows' voice.
-             * ONE INK (user 2026-10-24: "just keep them same opacity"): the label never lights — the row's dot says
-             * which row is active, and a label that brightened said it twice. `caseGroup` / a node's `case` swap the
-             * utility (NavRailRowProps). */
             className={withCls('kol-sidenav-group kol-helper-10', rowCase || 'uppercase', 'text-subtle', row.className)}
             style={depth ? { paddingLeft: indentOf(depth) } : undefined}
           >
@@ -417,9 +341,6 @@ export default function NavRailSite({
         </li>
       )
     }
-    /* the dot keeps its 0.875rem lead on the text at every depth */
-    /* a row under a group sits 2px further in than the step, dot and text together, so the dot's edge lines up under
-     * the group label's first letter (user 2026-10-24: "just indent the dot+text by 2px to right") */
     const leafStyle = depth ? { paddingLeft: `calc(${indentOf(depth)} + 2px)`, '--kol-sidenav-dot-left': `calc(var(--kol-pad-chrome-x) + 1.125rem + 2px + ${depth} * var(--kol-spacing-3))` } : pageStyle
     const { rowCase, content } = body(row, caseCls(row, 'page'))
     if (row.onSelect) {
@@ -454,7 +375,6 @@ export default function NavRailSite({
     })
   }
 
-  /* a page as a collapsed glyph row (`collapsedIcons="all"`) — the hop's own classes, so the collapse geometry centres it */
   const renderIconLeaf = (leaf, i) => {
     const cls = 'kol-sidenav-hop kol-helper-12 text-emphasis no-underline'
     const inner = (
@@ -480,18 +400,13 @@ export default function NavRailSite({
     )
   }
 
-  /* one renderer for the tree and the pinned rows (RailSideNavPixelParity) */
   const renderCat = (cat, ci) => {
               const pages = pagesOf(cat)
               const isOpen = openCats.has(cat.id)
               const isLink = !pages.length && cat.to
-              /* the FOLDERNOTE: a category that is a page of its own (`to` with `pages`) */
               const isFolder = pages.length > 0 && !!cat.to
               const isPanel = !pages.length && !cat.to && !!cat.panel
               const isAction = !pages.length && !cat.to && !isPanel && cat.onSelect
-              /* THE COLLAPSE RULE: no icon, no route, no action = a LABEL over
-               * its rows, not a row — `.kol-sidenav-section` hides on collapse
-               * and the icon rows beneath it stay */
               if (!cat.icon && !cat.to && !cat.onSelect && !cat.panel) {
                 return (
                   <li key={cat.id ?? `${cat.label}-${ci}`} className="relative">
@@ -500,17 +415,12 @@ export default function NavRailSite({
                   </li>
                 )
               }
-              /* Box utilities deliberately absent — the hop's layout lives in
-               * .kol-sidenav-hop (kol-framework.css): a utility here would
-               * outrank the collapsed-state overrides (2026-08-09 defect). */
               const rowCls = withCls('kol-sidenav-hop kol-helper-12 text-emphasis no-underline', cat.className)
               const glyph = (
                 <span className="kol-sidenav-hop-icon inline-flex items-center justify-center w-5 h-5 shrink-0" aria-hidden="true">
                   <Glyph name={cat.icon} size={sizeOf(cat, 'category')} />
                 </span>
               )
-              /* the label slot: the case on it (the hop's uppercase is inherited, so a class here wins); with a tail it
-               * lays out label · tail, the case moving onto the label's own span (NavRailRowProps) */
               const cc = caseCls(cat, 'category')
               const tail = tailOf(cat)
               const label = (inner) => (tail ? (
@@ -518,21 +428,10 @@ export default function NavRailSite({
                   <span className={withCls('flex-1 min-w-0 truncate', cc)}>{inner}</span>{tail}
                 </span>
               ) : <span className={withCls('kol-sidenav-hop-label flex-1 min-w-0', cc)}>{inner}</span>)
-              /* A category is a <button>, not a link — it has no route by
-                 definition, and an <a href> would promise a page that does
-                 not exist. Clicking it discloses its pages. */
               const head = isFolder ? (
-                /* THE TITLE NAVIGATES, THE REST OF THE ROW EXPANDS (user 2026-10-28: *"it should expand anywhere except the
-                 * title, so press title > get overview, press the row f.e. on right of the title, expand category"* — the
-                 * 12px chevron was the only target). The link keeps the row's full box and wash but only its glyph and title
-                 * take the pointer (`.kol-sidenav-hop--split`); the caret is a button under it filling the whole row
-                 * (`.kol-sidenav-hop-caret--row`), the chevron at its end, so a press anywhere else on the row lands on it.
-                 * `discloseOnTitle` still lets the title open its pages too. Collapsed, the link takes the whole row again. */
                 <>
                   <button
                     type="button"
-                    /* no display utility on the caret — it would outrank the collapsed rule's display:none (the 2026-08-09 defect; the
-                     * box lives in .kol-sidenav-hop-caret, kol-framework.css) */
                     className="kol-sidenav-hop-caret kol-sidenav-hop-caret--row bg-transparent border-0 cursor-pointer pt-3 pr-4 pb-0 pl-0 text-emphasis"
                     aria-expanded={isOpen}
                     aria-label={isOpen ? `Collapse ${cat.label}` : `Expand ${cat.label}`}
@@ -581,9 +480,6 @@ export default function NavRailSite({
                   type="button"
                   className={`${rowCls} bg-transparent border-0 cursor-pointer text-left${isActiveCat(cat) ? ' is-active' : ''}`}
                   aria-expanded={isOpen}
-                  /* Collapsed rail: the click meant "open this" — expand the
-                   * rail AND disclose the category, or the tap is wasted on
-                   * an expand that lands on a closed tree. */
                   onClick={() => {
                     if (collapsed) {
                       if (expandOnSelect) toggleCollapsed()
@@ -595,8 +491,6 @@ export default function NavRailSite({
                 >
                   {glyph}
                   {label(cat.label)}
-                  {/* plain wrapper span — Icon stamps inline-flex on its own
-                    * element, which would outrank the rail's display:none */}
                   <span
                     className={`kol-sidenav-hop-caret${isOpen ? '' : ' -rotate-90'}`}
                     aria-hidden="true"
@@ -607,11 +501,6 @@ export default function NavRailSite({
               )
               return (
                 <li key={cat.id} className="relative">
-                  {/* Collapsed rail hides the label — the tooltip is the only
-                      thing naming the row. Portalled, so overflow can't clip it. */}
-                  {/* ONE TREE IN BOTH STATES (2026-10-24, the clip model): the Tooltip wraps the row expanded too,
-                      disabled — wrapping only when collapsed rebuilt every row on the toggle, losing hover and
-                      focus and flashing the rail. Portalled, so overflow can't clip it. */}
                   <Tooltip label={collapsed ? cat.label : (cat.title ?? cat.label)} placement="right" triggerClassName={isFolder ? 'block relative kol-sidenav-hop-split' : 'block'} disabled={!collapsed && !cat.title}>
                     {head}
                   </Tooltip>
@@ -619,9 +508,6 @@ export default function NavRailSite({
                   {!isLink && !isAction && !isPanel && isOpen && (
                     <ul className="kol-sidenav-list">{renderRows(pages, 0)}</ul>
                   )}
-                  {/* `collapsedIcons="all"` (NavRailRowProps): collapsed, an open category's icon-bearing pages show
-                    * under it as glyph rows in the hop's geometry, each named by its tooltip; expanded they are the
-                    * list's rows above. Only mounted collapsed, so the expanded tree is untouched. */}
                   {collapsed && collapsedIcons === 'all' && isOpen && pages.length > 0 && (
                     <ul className="kol-sidenav-tree flex flex-col gap-[2px]">{leavesOf(pages).filter((l) => l.icon).map(renderIconLeaf)}</ul>
                   )}
@@ -632,25 +518,11 @@ export default function NavRailSite({
   return (
     <aside
       ref={asideRef}
-      /* Box utilities deliberately absent (SideNavMobilePosition, 2026-08-25):
-       * the aside's position/height/stack live in .kol-sidenav
-       * (kol-framework.css). `sticky … h-dvh z-20` here outranked the 767px
-       * drawer rule's `position: fixed`, so every consumer page opened one
-       * viewport down on phones. Only color utilities ride the element. */
       className={`kol-sidenav${background ? ' bg-surface-primary' : ''}${hairline ? ' border-r border-ui-line' : ''}${collapsed ? ' is-collapsed' : ''}${drawerOpen ? ' is-drawer-open' : ''}`}
     >
-      {/* NO chip Button in either state (user build order 2026-08-09 — "MAKE
-        * IT"; supersedes the elder A/B): the pill-marked grab edge below is
-        * THE single collapse/resize control — click toggles, drag resizes,
-        * snap-to-default on release, Home/Enter/Space on the keyboard. */}
 
       {header && <div className="kol-sidenav-header">{header}</div>}
 
-      {/* ONLY the tree scrolls (fxr's re-measure, 2026-08-28): the theme slot
-        * and the pinned rows used to sit inside this region, so on a 26-row
-        * collapsed tree they scrolled off below the footer — "pinned" only
-        * held while the tree was shorter than the rail. They are the block
-        * after it now, above the footer, the tree scrolling underneath. */}
       <div ref={scrollRef} className={`kol-sidenav-scroll flex-1 overflow-y-auto pt-4 [scrollbar-width:thin] ${fade ? 'pb-12 kol-scroll-fade' : 'pb-4'}`}>
         <nav aria-label="Sections">
           <ul className="kol-sidenav-tree flex flex-col gap-[2px]">
@@ -659,19 +531,12 @@ export default function NavRailSite({
         </nav>
       </div>
 
-      {/* the theme slot holds a TREE ROW (kol-framework's SideNav passes `ThemeToggle variant="row"`,
-          2026-10-24): it wears .kol-sidenav-hop and follows the collapse as the rows do. */}
       <div className="pb-4">
-          {/* the theme slot is the consumer's: kol-component cannot import kol-framework's
-            * toggle, so `themeToggle` is a render function `({ collapsed }) => node` (kol-framework's
-            * SideNav passes its own); anything else renders no slot */}
           {typeof themeToggle === 'function' && (
             <div className="kol-sidenav-theme-slot flex">
               {themeToggle({ collapsed })}
             </div>
           )}
-          {/* pinned rows — BELOW the theme, above the footer: the shell's bottom
-            * pair (theme → Settings), specified once */}
           {bottomItems.length > 0 && (
             <nav aria-label="Pinned">
               <ul className="kol-sidenav-tree flex flex-col gap-[2px]">{bottomItems.map(renderCat)}</ul>
@@ -688,9 +553,6 @@ export default function NavRailSite({
               rel="noopener"
               className="kol-helper-10 !font-normal no-underline group whitespace-nowrap overflow-hidden text-ellipsis min-w-0"
             >
-              {/* Collapsed rail shows the initial alone; the full wordmark
-                  overflows it. Both live in one <a> so the link survives either
-                  state (CSS swaps them on the data-sidenav stamp). */}
               <span className="kol-sidenav-footer-mark text-body group-hover:text-emphasis">K</span>
               <span className="kol-sidenav-footer-full">
                 <span className="text-body group-hover:text-emphasis">Kolkrabbi Vinnustofa</span>
@@ -701,7 +563,6 @@ export default function NavRailSite({
         </div>
       )}
 
-      {/* the open panel leaf's panel — a portal above its row, the rail's width */}
       {panelNode && panelBox && createPortal(
         <div
           className="kol-sidenav-panel fixed flex flex-col gap-[2px] py-2 bg-surface-primary border-t border-r border-ui-line"
@@ -712,8 +573,6 @@ export default function NavRailSite({
         document.body,
       )}
 
-      {/* Grab edge — width/cursor/focus chrome in kol-framework.css
-        * (.kol-sidenav-grab); hidden below lg by the narrow-mode block. */}
       <div className="kol-sidenav-grab absolute top-0 right-0 bottom-0 z-[1]" {...grabProps} />
     </aside>
   )

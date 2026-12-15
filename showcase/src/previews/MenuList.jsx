@@ -3,7 +3,6 @@ import { MenuList } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-/* the rows only, no panel: a heading, a pick list, a divider and an action */
 export default function MenuListPreview() {
   const [unit, setUnit] = useState('day')
   return (

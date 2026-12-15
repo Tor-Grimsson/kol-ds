@@ -30,8 +30,6 @@ import { parseBarrelExports } from './lib/parse-barrel.mjs'
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SRC = join(REPO, 'showcase/src')
 
-/* every published package, derived — a new package can't silently fall out
- * of the walk (2026-07-15 audit P2-3: the hand list was missing styleguide) */
 const KOL_PKGS = readdirSync(join(REPO, 'packages'))
   .map((d) => {
     try { return JSON.parse(readFileSync(join(REPO, 'packages', d, 'package.json'), 'utf8')).name }
@@ -39,7 +37,6 @@ const KOL_PKGS = readdirSync(join(REPO, 'packages'))
   })
   .filter(Boolean)
 
-/* Resolve a relative import to a real file (mirrors Vite's resolution). */
 function resolveImport(fromFile, spec) {
   const base = resolve(dirname(fromFile), spec)
   for (const candidate of [base, `${base}.jsx`, `${base}.js`, join(base, 'index.js'), join(base, 'index.jsx')]) {
@@ -48,7 +45,6 @@ function resolveImport(fromFile, spec) {
   return null
 }
 
-/* All import + re-export statements of a module: [{ spec, names }]. */
 function importsOf(file) {
   const txt = readFileSync(file, 'utf8')
   const out = []
@@ -62,9 +58,7 @@ function importsOf(file) {
     }
     out.push({ spec: m[3], names })
   }
-  // side-effect imports (css etc.)
   for (const m of txt.matchAll(/import\s*['"]([^'"]+)['"]/g)) out.push({ spec: m[1], names: [] })
-  // re-export barrels: export { default as X, Y } from './mod' / export * from './mod'
   for (const m of txt.matchAll(/export\s+(?:\*|\{([^}]*)\})\s*from\s*['"]([^'"]+)['"]/g)) {
     const names = []
     if (m[1]) for (const n of m[1].split(',')) {
@@ -76,14 +70,7 @@ function importsOf(file) {
   return out
 }
 
-/* name -> package source file, built from EVERY package barrel via the shared
- * parser (scripts/lib/parse-barrel.mjs — same enumeration as the roster and
- * the validate:roster gate). Lets a `@kolkrabbi/*` import be walked
- * transitively into the real component. Replaces the 4-barrel hand list that
- * silently skipped the domain packages (2026-07-15 audit P2-3). */
 const EXPORT_MAP = {}
-/* the showcase's Specimen copy (2026-12-05, kol-styleguide left for kol-branding) reads as a package: its barrel's
- * names are KOL components, as they were when the showcase imported @kolkrabbi/kol-styleguide */
 const SPECIMEN_DIR = join(REPO, 'showcase/src/specimen')
 const SPECIMEN = join(SPECIMEN_DIR, 'index.js')
 for (const src of [...readdirSync(join(REPO, 'packages')).map((dir) => join(REPO, 'packages', dir, 'src')), SPECIMEN_DIR]) {
@@ -104,10 +91,9 @@ for (const src of [...readdirSync(join(REPO, 'packages')).map((dir) => join(REPO
   }
 }
 
-const isConst = (n) => /^[A-Z0-9_]+$/.test(n)       // GRAPHICS, CANVAS_VIRTUAL_W → data, not a component
+const isConst = (n) => /^[A-Z0-9_]+$/.test(n)
 const isComponent = (n) => /^[A-Z]/.test(n) && !isConst(n)
 
-/* Area label for a showcase-local file — the composition groups by this. */
 function areaOf(file) {
   const rel = relative(SRC, file).replace(/\\/g, '/')
   const parts = rel.split('/')
@@ -117,12 +103,11 @@ function areaOf(file) {
 
 const inPkg = (f) => f.replace(/\\/g, '/').includes('/packages/') || f.startsWith(SPECIMEN_DIR)
 
-/* Walk one entry transitively — INTO the package sources — and collect the manifest. */
 function scan(entry) {
   const kol = new Set()
   const external = new Set()
-  const localParts = {} // area -> Set of showcase-local component names (.jsx)
-  const support = new Set() // hooks/utils (local .js modules + lowercase package exports)
+  const localParts = {}
+  const support = new Set()
   const visited = new Set()
   const queue = [entry]
 
@@ -134,10 +119,9 @@ function scan(entry) {
 
     for (const { spec, names } of importsOf(file)) {
       if (KOL_PKGS.includes(spec) || (spec.startsWith('.') && resolveImport(file, spec) === SPECIMEN)) {
-        // published KOL import — record every name, then walk into its source
         for (const n of names) {
           if (isComponent(n)) kol.add(n)
-          else if (!isConst(n)) support.add(n) // useTilt, resolveCssVar, getEmbedUrl…
+          else if (!isConst(n)) support.add(n)
           const target = EXPORT_MAP[n]
           if (target) queue.push(target)
         }
@@ -148,7 +132,6 @@ function scan(entry) {
         const name = (target.split('/').pop() || '').replace(/\.(jsx|js)$/, '')
         if (target !== entry) {
           if (fromPkg) {
-            // inside the package: relative imports ARE nested KOL components/utils
             if (target.endsWith('.jsx') && isComponent(name)) kol.add(name)
             else if (!/^index$/.test(name) && !isConst(name)) support.add(name)
           } else if (target.endsWith('.jsx')) {

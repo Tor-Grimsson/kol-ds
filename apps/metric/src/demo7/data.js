@@ -1,14 +1,9 @@
-/* /demo-7's data layer (plan 2026-10-30-metric-style, W8): periods, the Umami calls through api/demo7.js, and the
- * small formatters. Plausible's dashboard is the spec for what each range, interval and comparison means. */
 import { useEffect, useState } from 'react'
-
 
 export const TZ = 'Atlantic/Reykjavik'
 const DAY = 86400000
-/* the Umami website was created 2026-03-05 — "All time" starts there */
 const SITE_START = new Date('2026-03-05T00:00:00Z').getTime()
 
-/* ── fetching ─────────────────────────────────────────────────────────── */
 const cache = new Map()
 export const getJson = (url, init) => {
   const key = init ? `${url}::${init.body}` : url
@@ -20,9 +15,6 @@ export const getJson = (url, init) => {
 }
 const one = (p, params) => getJson(`/api/demo7?${new URLSearchParams({ p, ...params })}`)
 
-/* SEVERAL HOSTS (/demo-9's Site toggle list, 12.4): Umami takes one value per filter key — repeated keys keep the last
- * (checked 2026-10-31) — so a hostname array is asked once per host and the answers are added up.
- * ponytail: visitors are summed per host, so someone on two subdomains counts twice; exact only per single host. */
 const add = (a, b) => {
   if (a == null) return b
   if (b == null) return a
@@ -51,8 +43,6 @@ export const umami = (p, params = {}) => {
 export const report = (type, parameters) =>
   getJson(`/api/demo7?report=${type}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ parameters }) })
 
-/* `run` returns a promise; the hook re-runs when `key` changes. A new key clears the old value, so nothing shows
- * last period's numbers under this period's dates while it loads. `keep` holds it instead (the 30 s refreshes). */
 export function useAsync(run, key, keep = false) {
   const [state, setState] = useState({ data: null, loading: true })
   useEffect(() => {
@@ -64,7 +54,6 @@ export function useAsync(run, key, keep = false) {
   return state
 }
 
-/* ── ranges, as Plausible's date picker groups them ───────────────────── */
 export const RANGE_GROUPS = [
   [{ key: 'day', label: 'Today', k: 'D' }, { key: 'yesterday', label: 'Yesterday', k: 'E' }, { key: 'realtime', label: 'Realtime', k: 'R' }],
   [{ key: '24h', label: 'Last 24 Hours', k: 'H' }, { key: '7d', label: 'Last 7 Days', k: 'W' }, { key: '28d', label: 'Last 28 Days', k: 'F' }, { key: '91d', label: 'Last 91 Days', k: 'N' }],
@@ -78,7 +67,6 @@ const sod = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.get
 const som = (t, back = 0) => { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(1); d.setMonth(d.getMonth() - back); return d.getTime() }
 const soy = (t) => { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setMonth(0, 1); return d.getTime() }
 
-/* intervals each range allows, first = default (Plausible: minute/hour for a day, day/week for 28 days …) */
 const INTERVALS = {
   day: ['hour', 'minute'], yesterday: ['hour', 'minute'], '24h': ['hour'], '7d': ['day', 'hour'],
   '28d': ['day', 'week'], '91d': ['day', 'week', 'month'], month: ['day', 'week'], lastmonth: ['day', 'week'],
@@ -111,7 +99,6 @@ export function intervalsOf(range, period) {
   return days <= 1 ? ['hour', 'minute'] : days <= 31 ? ['day', 'week'] : ['day', 'week', 'month']
 }
 
-/* the comparison period: previous = the same length just before; year = a year earlier; custom = his dates */
 export function comparisonOf(mode, period, customCompare) {
   if (mode === 'previous') { const len = period.end - period.start + 1; return { start: period.start - len, end: period.start - 1 } }
   if (mode === 'year') {
@@ -122,7 +109,6 @@ export function comparisonOf(mode, period, customCompare) {
   return null
 }
 
-/* bucket starts for a period + interval, so the chart and the per-bucket stats line up */
 export function bucketsOf(period, unit, weekStart = 1) {
   const out = []
   const d = new Date(period.start)
@@ -142,7 +128,6 @@ export function bucketsOf(period, unit, weekStart = 1) {
   return out
 }
 
-/* ── filters: Plausible's operators onto Umami's prefixes ────────────── */
 export const OPS = [
   { value: 'eq', label: 'is' },
   { value: 'neq', label: 'is not' },
@@ -156,7 +141,6 @@ export const FILTER_LABEL = {
 export const filterParams = (filters) =>
   Object.fromEntries(filters.map((f) => [f.key, Array.isArray(f.value) ? f.value.map((v) => `${f.op}.${v}`) : `${f.op}.${f.value}`]))
 
-/* ── formatting ───────────────────────────────────────────────────────── */
 export { formatCount as fmtNum, formatDuration as fmtDuration, formatRange as fmtRange, formatBucket as fmtBucket, formatTick as fmtTick } from '@kolkrabbi/kol-dashboards'
 const dayFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' })
 export const fmtDay = (t) => dayFmt.format(t)
@@ -164,5 +148,4 @@ export const fmtDay = (t) => dayFmt.format(t)
 const regionNames = new Intl.DisplayNames(['en'], { type: 'region' })
 export const countryName = (cc) => { try { return regionNames.of(cc) } catch { return cc } }
 
-/* the four sites' own hosts and the dev ones never count as sites */
 export const isDevHost = (h) => !h || /^(localhost|127\.|192\.168\.|10\.)/.test(h)

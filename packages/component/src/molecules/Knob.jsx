@@ -59,13 +59,12 @@ export default function Knob({
   onHold,
 }) {
   const [isDragging, setIsDragging] = useState(false)
-  const [localValue, setLocalValue] = useState(value) // visual buffer — updates every move
+  const [localValue, setLocalValue] = useState(value)
   const dragRef = useRef({ startY: 0, startValue: 0 })
   const rafRef = useRef(null)
   const onChangeRef = useRef(onChange)
   onChangeRef.current = onChange
 
-  // External updates land whenever a drag isn't in progress
   useEffect(() => {
     if (!isDragging) setLocalValue(value)
   }, [value, isDragging])
@@ -74,7 +73,6 @@ export default function Knob({
     if (!isDragging) return
     let current = dragRef.current.startValue
     const handleMove = (e) => {
-      // absolute delta from drag start; full min→max sweep ≈ 200px
       const deltaY = dragRef.current.startY - e.clientY
       current = snapTo(dragRef.current.startValue + deltaY * ((max - min) / 200), min, max, step)
       setLocalValue(current)
@@ -118,10 +116,6 @@ export default function Knob({
     onChange?.(next)
   }
 
-  /* alt-click resets — the same gesture Slider carries (SliderDualThumbAndPlayhead,
-   * 2026-08-30). The two components share one value-control contract, and a
-   * reset that worked on the fader but not the knob would split it. Handled on
-   * pointer-down BEFORE the drag starts, so an alt-click never also nudges. */
   const handlePointerDownOrReset = (e) => {
     if (e.altKey) {
       e.preventDefault()
@@ -163,7 +157,6 @@ export default function Knob({
         onKeyDown={disabled ? undefined : handleKeyDown}
       >
         <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ overflow: 'visible' }}>
-          {/* outer dashed tick ring */}
           <circle
             cx={outerRadius}
             cy={outerRadius}
@@ -174,9 +167,7 @@ export default function Knob({
             strokeDasharray="4 4"
             className="text-subtle"
           />
-          {/* inner solid disc */}
           <circle cx={outerRadius} cy={outerRadius} r={innerRadius} fill="currentColor" className="text-scream" />
-          {/* pointer notch — reads as a cut into the disc */}
           <line
             x1={outerRadius}
             y1={outerRadius}

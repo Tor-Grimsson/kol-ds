@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 41 across 23 files in 2 apps
-- **Weighted inbound:** 74★ across 23 edges — 1×5★ · 3×4★ · 19×3★
-- **Used in:** kol-branding, kol-fxr
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding`
+- **Origin:** `kol-monorepo/apps/brand/src/editor/compose/inspectors/LayerInspector.jsx#L704-L775`
+- **Real-world usages found:** 39 across 22 files in 1 apps
+- **Weighted inbound:** 71★ across 22 edges — 1×5★ · 3×4★ · 18×3★
+- **Used in:** kol-branding
 
 ## Who depends on this
 
@@ -24,7 +27,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/effects/scrim-controls.jsx` |
 | 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/effects/scroll-shadow-controls.jsx` |
 | 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/effects/skeleton-controls.jsx` |
-| … | | _11 more_ |
+| … | | _10 more_ |
 
 ## Import
 
@@ -43,18 +46,6 @@ From `kol-branding/apps/brand/src/studiolab/components/accessibility/a11y-colors
           value={colors[field]}
           onChange={(value) => setColors({ [field]: value })}
         />
-```
-
-From `kol-fxr/src/editor/compose/inspectors/KineticPanel.jsx`:
-
-```jsx
-<ColorField
-            inline
-            label="Text color"
-            value={insts[0]?.fill}
-            onChange={(v) => onAllFill(resolveColor(v, palette) ?? v)}
-            palette={palette}
-          />
 ```
 
 From `kol-branding/apps/brand/src/studiolab/components/effects/focus-ring-controls.jsx`:
@@ -84,5 +75,15 @@ From `kol-branding/apps/brand/src/studiolab/components/effects/gradient-text-con
         label={s.fallback ? "Fallback color" : "Fallback color (auto)"}
         value={s.fallback ?? gradient.first}
         onChange={(fallback) => set({ fallback })}
+      />
+```
+
+From `kol-branding/apps/brand/src/studiolab/components/effects/scrollbar-controls.jsx`:
+
+```jsx
+<ColorField
+        label={t("effects.scrollbar.thumbHover")}
+        value={s.thumbHover}
+        onChange={(thumbHover) => set({ thumbHover })}
       />
 ```

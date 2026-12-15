@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 30 across 14 files in 4 apps
-- **Weighted inbound:** 45★ across 14 edges — 3×4★ · 11×3★
+- **Family:** Editor
+- **Tags:** `family/editor` `used-by/kol-branding` `used-by/kol-fxr` `used-by/kol-monitor` `used-by/kol-website`
+- **Origin:** `kol-fxr/src/editor/layout/Table.jsx#L66`
+- **Real-world usages found:** 32 across 15 files in 4 apps
+- **Weighted inbound:** 48★ across 15 edges — 3×4★ · 12×3★
 - **Used in:** kol-branding, kol-fxr, kol-monitor, kol-website
+- **Drawn by:** ContentFilters, MediaInspector, ProfileCard, SearchPopover, SettingsScaffold, ShellContentWidthContext, ShellFullHeightContext, ShellHeader, ShellLayout, ShellNavCollapsedContext, ShellNavColumn, ShellSearchScopeContext and 3 more, which reach kol-atlas, kol-chess, kol-hq, kol-mirror
 
 ## Who depends on this
 
@@ -12,7 +16,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 9 | `kol-fxr/src/editor/pages/Home.jsx` |
+| 4 | 10 | `kol-fxr/src/editor/pages/Home.jsx` |
 | 4 | 4 | `kol-website/apps/media/src/App.jsx` |
 | 4 | 3 | `kol-branding/fixtures/media-fixture/src/tool.jsx` |
 | 3 | 2 | `kol-branding/packages/kol-styleguide/src/ColorLab.jsx` |
@@ -21,10 +25,10 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/SpecimenHeader.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/files/kindIcon.js` |
 | 3 | 1 | `kol-fxr/src/editor/layout/Table.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/ui/FileCard.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/ui/HomeRail.jsx` |
-| 3 | 1 | `kol-website/apps/metric/src/dashboard/Dashboard.jsx` |
-| … | | _2 more_ |
+| 3 | 1 | `kol-fxr/src/editor/pages/Library.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src/pages/FontsInUse.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src-c/components/foundry/SpecimenSectionHeader.jsx` |
+| … | | _3 more_ |
 
 ## Import
 

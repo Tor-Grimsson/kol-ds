@@ -17,12 +17,14 @@ import React from 'react'
  * @param {string} className - Additional CSS classes
  * @param {React.ReactNode} children - Component to display
  * @param {boolean} asCard - Wrap in card styling (for non-component content)
+ * @param {string} id - the card's id, for a rail that scrolls to it
  */
 const GridCard = ({
   span = '1x1',
   className = '',
   children,
-  asCard = false
+  asCard = false,
+  id
 }) => {
   const [cols, rows] = (span || '1x1').split('x').map(Number)
 
@@ -31,11 +33,10 @@ const GridCard = ({
     gridRow: `span ${rows || 1}`
   }
 
-  // If asCard, add card styling; otherwise just grid positioning
   const cardClass = asCard ? 'dash-card' : ''
 
   return (
-    <div data-cols={cols || 1} style={style} className={`h-full ${cardClass} ${className}`.trim()}>
+    <div id={id} data-cols={cols || 1} style={style} className={`h-full ${cardClass} ${className}`.trim()}>
       {children}
     </div>
   )

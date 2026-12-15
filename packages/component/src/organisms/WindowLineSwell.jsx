@@ -5,7 +5,7 @@ import MediaTile from '../molecules/MediaTile.jsx'
 import { PopoverPanel } from '../utilities/Popover.jsx'
 
 /**
- * WindowLineSwell — Effects' Line Swell picker (from kol-fxr's `shell/lineSwell/WindowLineSwell.jsx`,
+ * WindowLineSwell — Effects' Line Swell picker. Effects' Line Swell picker (from kol-fxr's `shell/lineSwell/WindowLineSwell.jsx`,
  * plan-2026-12-08-ds-owns-the-ui 3.2): docked beside the rail, its top on `anchor`; title and close, a search that filters
  * by name, a rule per group, the tiles two across with the name under each.
  *

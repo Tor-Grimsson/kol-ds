@@ -11,9 +11,6 @@ import ErrorBoundary from '../lib/ErrorBoundary.jsx'
 import { PREVIEWS } from '../lib/previews-registry.js'
 import { BLOCKS } from '../lib/blocks-registry.js'
 import useMetricsData, { timeAgo } from '../data/metrics/useMetricsData.js'
-/* Workspace-relative on purpose: the component package's exports map doesn't
- * expose package.json, and the badge must track the real installed version
- * instead of a hand-typed string that goes stale (it read v0.1.1 at v0.4.0). */
 import componentPkg from '../../../packages/component/package.json'
 import {
   DashMetricCard,
@@ -40,7 +37,6 @@ import {
  * error-boundaried — the page is the proof.
  */
 
-// ── Metrics transformers (ported from kol-dashboards' MetricsDashboard) ──────
 const PALETTE = [
   'var(--kol-palette-blue)',
   'var(--kol-palette-green)',
@@ -75,7 +71,6 @@ const DEPLOY_COLUMNS = [
   { header: 'Branch', accessor: 'branch' },
 ]
 
-// ── Skeleton ghost card — fills the edges to full-bleed (shadcn model) ────────
 function Ghost({ h }) {
   return (
     <div
@@ -94,12 +89,6 @@ function Ghost({ h }) {
 
 const GHOST_HEIGHTS = [148, 210, 120, 268, 160, 184, 128, 232, 152, 200]
 
-// One flank of abstract skeleton blocks, filling the gutter between the capped
-// content (the shell frame) and the viewport edge — only on wide screens, and
-// kept SUPER subtle: very faint, fading out fast toward the edge.
-// The width MUST track --kol-content-shell: the 2026-07-28 re-cap to 1800 left
-// a hardcoded 1600 here, which drove the flank width to ~0 and buried the
-// ghosts under the wall — the "disappeared ghost-divs" regression.
 function GhostFlank({ side }) {
   return (
     <div
@@ -119,9 +108,6 @@ function GhostFlank({ side }) {
   )
 }
 
-// The tile frame is the shared one (lib/LandingWall.jsx) — the same card every kind's wall wears.
-// Render a registry block (or preview) through the shared PreviewStage contract so it
-// picks up its own stage sizing; centre the capped ones inside the tile.
 const MORE_BATCH = 12
 
 const stageNode = (Component, stage) => (
@@ -132,19 +118,11 @@ const stageNode = (Component, stage) => (
 
 export default function Home() {
   const navigate = useNavigate()
-  /* This page spans the main track (workshop 0.24.0): a centred hero and a
-   * bento wall want the room the rails leave, not the doc pages' canvas cap
-   * left against the nav — inside that cap the hero centred on the cap, so
-   * collapsing the TOC moved nothing and collapsing the nav moved everything. */
   const setContentWidth = useContext(ShellContentWidthContext)
   const setNavCollapsed = useContext(ShellNavCollapsedContext)
   const setTocCollapsed = useContext(ShellTocCollapsedContext)
   useLayoutEffect(() => {
     setContentWidth?.('none')
-    /* THE FRONT DOOR HAS NO RAILS (user, 2026-09-01: "it just jumps straight
-     * into the sidebars"). Both collapse on mount and come back on unmount, so
-     * every other route lands with the furniture it had. The header's own
-     * toggles still work here — a reader who wants the tree can pull it in. */
     setNavCollapsed?.(true)
     setTocCollapsed?.(true)
     return () => {
@@ -154,11 +132,6 @@ export default function Home() {
     }
   }, [setContentWidth, setNavCollapsed, setTocCollapsed])
 
-  /* FIRST ARRIVAL ONLY. The wall's tiles wear the theme's `.kol-reveal-group`
-   * and stagger in as they enter the viewport — the motion sheet's own
-   * scroll-entrance family, `.is-visible` stamped by the observer below, which
-   * is the whole API. Once per session: on the way back from a component page
-   * the wall is already known, so it renders plain. */
   const [revealed] = useState(() => {
     try { return sessionStorage.getItem('kol-home-revealed') === '1' } catch { return false }
   })
@@ -169,11 +142,10 @@ export default function Home() {
       for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target) }
     }, { rootMargin: '0px 0px -10% 0px' })
     wallRef.current.querySelectorAll('.kol-reveal-group').forEach((el) => io.observe(el))
-    try { sessionStorage.setItem('kol-home-revealed', '1') } catch { /* private mode — plays every time, fine */ }
+    try { sessionStorage.setItem('kol-home-revealed', '1') } catch {   }
     return () => io.disconnect()
   }, [revealed])
 
-  // Offline/mock metrics (useMetricsData short-circuits every fetch via MOCK).
   const { siteData, deploys, b2Data } = useMetricsData()
   const {
     dailyVisits = [],
@@ -192,17 +164,12 @@ export default function Home() {
     return b ? { label: b.title, to: `/modules/${key}`, node: stageNode(b.Component, b.stage) } : null
   }
   const preview = (name) => ({ label: labelFromSlug(name), to: `/components/${slugify(name)}`, node: stageNode(PREVIEWS[name]?.Component, PREVIEWS[name]?.stage) })
-  /* Analytics/infra tiles link to the dashboards component they render. */
   const compTo = (name) => `/components/${slugify(name)}`
 
   const hasDaily = dailyVisits.length > 2
 
-  /* the rest of the library for Load more — previews that fit a tile (a slim Card, or a hug/sm/md stage),
-   * skipping what the curated wall already shows (`more`, after `tiles`) */
   const [extra, setExtra] = useState(0)
 
-  // Curated, interleaved wall — short stat cards between tall chart/table cards
-  // so the columns-masonry packs with rhythm.
   const tiles = useMemo(() => [
     {
       label: 'Analytics · visitors',
@@ -298,7 +265,7 @@ export default function Home() {
         </DashChartCard>
       ),
     },
-    preview('SegmentedToggle'),
+    preview('TabsRow'),
     {
       label: 'Analytics · traffic mix',
       to: compTo('DashStackedBarCard'),
@@ -376,31 +343,17 @@ export default function Home() {
   return (
     <>
 
-      {/* ── Hero — the arrival: one screen, nothing else above the fold ──
-        * SectionHero's text-only route (no media → composed text on the
-        * surface, no glass). `80` is the tallest step that fits under the
-        * header without arithmetic; `full` is 100dvh and would push the wall
-        * a header-height below the fold. Copy verbatim from the old block. */}
       <SectionHero
-        /* 60, not 80 (2026-09-30, the names audit: *"we could see this above the fold"*) — the
-         * live wall now starts on the first screen */
-        /* A MINIMUM ON A PHONE (2026-10-02, the phone pass): `60` is a fixed 50svh there, and five
-         * buttons plus the install line stand taller than that — the hero clipped them and the wall
-         * sat on the Source button. The same step from md, where the content fits. */
         height="min-h-[50svh] md:h-[60vh]"
-        /* no ground of its own (2026-12-09): the hero sits on the page ground; `primary` painted a second colour on Kolbox */
         background="none"
         panelMaxWidth="max-w-none"
         eyebrow={<Tag hash={false} variant="secondary">{`Source-available, v${componentPkg.version}`}</Tag>}
         headline="The design system for KOL tools."
-        /* the old block was `.kol-prose-display` (80px); `display-01` is that
-         * size on the role ladder (80 desktop · 56 below), sentence case kept */
         headlineSize="display-01"
         body="A set of source-available React components — inspectors, color and transparency controls, an icon loader, and an opacity token scale. Installed from npm, rendered live on this page."
-        /* the buttons centre with the text (2026-09-30 — they sat left of the headline) */
         slotClass={{ body: 'max-w-[var(--kol-content-measure)]', actions: 'justify-center' }}
         actions={<>
-          <Button tone="primary" iconRight="arrow-right" onClick={() => navigate('/components')}>
+          <Button tone="accent" iconRight="arrow-right" onClick={() => navigate('/components')}>
             Browse components
           </Button>
           <Button onClick={() => navigate('/modules')}>
@@ -415,34 +368,17 @@ export default function Home() {
           <Button tone="outline" iconLeft="code" href="https://github.com/Tor-Grimsson/kol-ds">
             Source
           </Button>
-          {/* THE INSTALL LINE LIVES IN THE HERO (showcase refinement 2026-09-28 — user: "theres a
-            * rouge dollar sign $"). It sat after the hero with `-mt-10`, pulled up UNDER the
-            * hero's painted ground: the command text was covered, and only the `$` showed because
-            * its `opacity-50` gave it a stacking context of its own. Here it is part of the call
-            * to action, on its own line under the buttons. */}
           <p className="w-full kol-mono-12 text-meta text-center">
             <span className="text-subtle">$</span> npm i @kolkrabbi/kol-component
           </p>
         </>}
-        /* the hero's own 24px inset stacks on the page's on a phone (text sat 44px in, where every
-         * other page stands on 20) — the page's inset alone there */
         className="text-center max-md:[&>div]:px-0"
       />
 
-      {/* ── Bento wall — full-bleed: capped live content, skeleton edges (shadcn model) ── */}
       <section className="relative overflow-hidden pb-24">
-        {/* the "Rendered live from the packages" line went (2026-09-30, the user: "move it below the
-          * fold? or just remove it?") — the hero's body already says it */}
         <GhostFlank side="left" />
         <GhostFlank side="right" />
-        {/* no x padding here (2026-10-01): the shell pads the page — the wall padding itself again
-          * was the landing's double inset. Pages never pad themselves on x. */}
-        {/* Column count derives from the wall's OWN width (min card 20rem, cap 4)
-          * — viewport breakpoints can't see the rails (05-layout-systems § walls). */}
         <div ref={wallRef} className="relative z-10 mx-auto max-w-[var(--kol-content-shell)] gap-5 [columns:4_20rem]">
-          {/* the stagger is a delay per tile, not a rule per tile — the
-            * family's `--kol-reveal-delay` seam; 4 beats then repeat, so a
-            * row arrives together and the next row follows */}
           {tiles.map((t, i) => (
             <Tile
               key={`${t.label}-${i}`}
@@ -455,10 +391,6 @@ export default function Home() {
             </Tile>
           ))}
         </div>
-        {/* LOAD MORE (the showcase review W20, 2026-09-30 — user: "landing page needs load more"): the
-          * curated wall, then every other live component preview, most used first, a batch at a time */}
-        {/* ONE COLUMN BLOCK PER BATCH: CSS columns fill top-down, so a batch poured into the wall above
-          * reshuffled every tile on each click; a batch of its own lands under what is already read */}
         {Array.from({ length: extra / MORE_BATCH }, (_, b) => (
           <div key={b} className="relative z-10 mx-auto max-w-[var(--kol-content-shell)] gap-5 [columns:4_20rem]">
             {more.slice(b * MORE_BATCH, (b + 1) * MORE_BATCH).map((t) => (

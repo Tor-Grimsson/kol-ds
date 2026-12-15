@@ -4,7 +4,7 @@ import Slider from '../molecules/Slider.jsx'
 import WindowPane from './WindowPane.jsx'
 
 /**
- * WindowNavigator — the editor's Navigator window (from kol-fxr's `shell/windows/WindowNavigator.jsx`,
+ * WindowNavigator — The editor's Navigator window. the editor's Navigator window (from kol-fxr's `shell/windows/WindowNavigator.jsx`,
  * plan-2026-12-08-ds-owns-the-ui 3.2): the zoom row (out, the zoom 10 to 800 %, in) over the whole frame as a thumbnail in
  * a 200 stage, the canvas fill behind it, the visible viewport as a rectangle in the accent; dragging the rectangle pans.
  *

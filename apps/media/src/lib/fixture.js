@@ -1,6 +1,3 @@
-/* THE DATA SEAM (plan-2026-12-06-folio-in-kolbox W6.0): kol-website's `lib/api.js` and `lib/client.js`, with the same
- * exports App reads, over apps/media-fixture's in-memory bucket. No fetch behind any of them. The verbs resolve the bucket
- * from module state, as api.js does (one admin, one active bucket); App keeps it in step on every switch. */
 import { createFixtureClient } from 'media-fixture';
 
 export const mediaClient = createFixtureClient();

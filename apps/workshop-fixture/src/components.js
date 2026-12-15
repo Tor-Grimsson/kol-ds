@@ -1,5 +1,3 @@
-/* The fixture's component roster — invented, but shaped like the showcase's: a tier (category), a
- * function, the package it ships from, a description, tags and a few props. */
 const c = (name, category, fn, description, tags = [], props = []) => ({
   name,
   slug: name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase(),

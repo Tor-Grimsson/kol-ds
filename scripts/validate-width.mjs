@@ -49,37 +49,16 @@ const walk = (dir, out = []) => {
 }
 
 const rel = (p) => relative(REPO, p)
-/* `{/*` too — a JSX comment naming the value it replaced is documentation,
- * not a call site, and must not be flagged as one. */
 const isComment = (l) => {
   const t = l.trim()
   return t.startsWith('*') || t.startsWith('//') || t.startsWith('/*') || t.startsWith('{/*')
 }
 
-/* ── W1 · the shell frame ──────────────────────────────────────────────────
- * ShellLayout owns the main column for every consumer. If it does not cap,
- * nothing downstream can — a page cap inside an uncapped frame just moves the
- * ragged edge inward.
- *
- * TWO halves, because a file-wide regex passed BOTH failures (2026-07-31): the
- * cap must be ON MainColumn's content and OFF everything else in the file. Put
- * it on the wrapper that holds the grid and all three columns centre together,
- * dragging the rails inward off the viewport edge — the rails are chrome, and
- * the theme's law is written about a page. An uncapped main and a capped frame
- * are opposite defects that read identically to `test(shell)`. */
 const SHELL = join(REPO, 'packages/workshop/src/shell/ShellLayout.jsx')
 const shell = readFileSync(SHELL, 'utf8')
-/* CANVAS specifically, not any --kol-content-* (2026-07-31). `shell` here was
- * real code that could never fire: the middle grid track is the viewport minus
- * both rails, both gutters and the chrome inset, so it never reaches the frame
- * value and every page inherited the raw window. The step that binds the main
- * column is canvas. */
 const CAP = /max-w-\[var\(--kol-content-canvas\)\]/
 const ANY_CONTENT_CAP = /max-w-\[var\(--kol-content-/
 
-/* Slice MainColumn's own block: from its declaration to the next top-level
- * `const`. Comments are stripped so a comment NAMING the token can neither
- * satisfy W1a nor trip W1b. */
 const stripComments = (s) =>
   s.split('\n').filter((l) => !isComment(l)).join('\n')
 const mcStart = shell.indexOf('const MainColumn')
@@ -102,15 +81,6 @@ if (ANY_CONTENT_CAP.test(outsideMain)) {
   )
 }
 
-/* ── W2 · hardcoded pixel max-widths ───────────────────────────────────────
- * Scoped to chrome and pages. `previews/`, `blocks/` and `sets/` are component
- * SPECIMENS — a 420px glass panel or a 520px card is that component's own
- * size, not a content frame, and forcing those onto the content scale would
- * be the improvisation this gate exists to stop, pointed the other way. */
-/* packages/framework/src/website/ is kolkrabbi.io's frame CARRIED VERBATIM (LayoutsAndWebsiteLayout, 2026-10-28): a port keeps
- * its values class for class — the takeover's 520px column is the site's, not a page cap this law governs */
-/* showcase/src/open-questions/ are dated specimen sheets (a part, its measure and its question side by side): a 380px lede
- * under a specimen is the sheet's own size, as a preview's is (2026-12-06) */
 const SKIP = /showcase\/src\/(previews|blocks|sets|open-questions)\/|packages\/framework\/src\/website\//
 const SCOPES = ['showcase/src', 'packages/workshop/src', 'packages/framework/src']
 for (const scope of SCOPES) {
@@ -119,8 +89,6 @@ for (const scope of SCOPES) {
     const lines = readFileSync(file, 'utf8').split('\n')
     for (const [i, line] of lines.entries()) {
       if (isComment(line)) continue
-      /* `(max-width: 767px)` in brackets is a media query, the phone breakpoint, not a cap on content (SiteLayout's NARROW,
-       * 2026-12-06) */
       const m = line.match(/max-w-\[(\d+)px\]|(?<!\()max-width:\s*(\d+)px/)
       if (m) {
         errors.push(
@@ -132,25 +100,6 @@ for (const scope of SCOPES) {
   }
 }
 
-/* ── W3 · panel-bound content on uncapped pages ────────────────────────────
- * Scoped BACK to panel-bound content 2026-07-31, after a day spent widening it
- * the wrong way. The reasoning matters, because the wide version looked more
- * rigorous and was worse:
- *
- * The page body is capped ONCE, by W1, at the main column — so requiring every
- * page to carry its own cap flagged 14 files that were already correct and
- * pushed the same number into 14 call sites, which is the improvisation the
- * width law exists to stop. A page needs its own token only when its content
- * is NARROWER than the body: a table, a code block, a reading column.
- *
- * TABLES LEFT THIS RULE 2026-08-01. `Table` now declares its own width
- * (`width="panel"` default | `"column"`) and applies the cap itself, so every
- * Table is correct by construction and there is nothing for a page-level grep
- * to find. The rule that replaced it: a Table may not be hand-wrapped in a cap
- * div, because that is the improvisation the prop exists to retire — and the
- * `width-ok:` comment exemption is DELETED rather than kept, so it never
- * becomes precedent. CodeBlock keeps the original rule; it has no width prop.
- */
 const PANEL_BOUND = /<CodeBlock\b/
 const PAGES = join(REPO, 'showcase/src/pages')
 for (const file of walk(PAGES)) {
@@ -158,7 +107,6 @@ for (const file of walk(PAGES)) {
   const lines = src.split('\n')
   const body = lines.filter((l) => !isComment(l)).join('\n')
 
-  /* a Table wrapped in a hand-written panel cap — the prop is the seam now */
   lines.forEach((l, i) => {
     if (isComment(l)) return
     if (!/--kol-content-panel/.test(l)) return
@@ -180,22 +128,6 @@ for (const file of walk(PAGES)) {
   )
 }
 
-/* ── W4 · capped content is left-anchored ──────────────────────────────────
- * "One frame, content LEFT-ANCHORED inside" (kol-theme.css, "Content widths";
- * docs/documentation/01-foundations/05-layout-systems.md). A `mx-auto` on the
- * same element as a `--kol-content-*` cap centres that content inside its
- * track — which is only correct for the FRAME.
- *
- * The exemption is the TOKEN, not a file or a magic comment, because the law
- * already draws the line in its own vocabulary. kol-theme.css calls `shell`
- * "the frame token" and spells the sanctioned pattern out verbatim:
- *
- *     "Every page: mx-auto max-w-shell + the one padding rhythm,
- *      content LEFT-ANCHORED inside."
- *
- * So `mx-auto` on `--kol-content-shell` IS the law — that is the frame
- * centring in the viewport. Every other cap (canvas · panel · column ·
- * measure) is content living inside that frame, and content does not centre. */
 const FRAME_TOKEN = '--kol-content-shell'
 
 for (const file of walk(join(REPO, 'packages')).concat(walk(join(REPO, 'showcase/src')))) {

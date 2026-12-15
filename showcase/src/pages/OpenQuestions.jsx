@@ -27,8 +27,6 @@ export function OpenQuestionsRound() {
   const showFrontmatter = useFrontmatter('page')
   const r = ROUNDS.find((x) => x.slug === round)
   if (!r) return <Navigate to="/development/open-questions" replace />
-  /* EVERY ROUND CARRIES FRONTMATTER (2026-10-01 — user: "open questions dont have frontmatter, only
-   * open questions home has, not the actual entries"), from the `meta` the round already exports */
   return (
     <>
       {showFrontmatter && (

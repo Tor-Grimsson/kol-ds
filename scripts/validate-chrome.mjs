@@ -48,15 +48,12 @@ const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const errors = []
 const skipped = []
 
-/* Every theme stylesheet, concatenated — a class may be defined in any of
- * them, and which file is not the gate's business. */
 const themeDir = join(REPO, 'packages/theme')
 const CSS = readdirSync(themeDir)
   .filter((f) => f.endsWith('.css'))
   .map((f) => readFileSync(join(themeDir, f), 'utf8'))
   .join('\n')
 
-/* the class is escaped: a token in it (`rounded-[var(--kol-radius-4)]`) is not regex syntax */
 const esc = (cls) => cls.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const definesClass = (cls) => new RegExp(`\\.${esc(cls)}(?![\\w-])`).test(CSS)
 const hasHover = (cls) => new RegExp(`\\.${esc(cls)}(?![\\w-])[^{,]*:hover`).test(CSS)
@@ -71,8 +68,6 @@ const walk = (dir, out = []) => {
   return out
 }
 
-/* A variant map: `const VARIANTS = { primary: 'kol-tag--primary', … }` or the
- * `variantClasses` spelling. Only object literals of string values. */
 const MAP_RE = /const\s+(VARIANTS|variantClasses)\s*=\s*\{([^}]*)\}/s
 const ENTRY_RE = /(\w+)\s*:\s*'([^']+)'/g
 
@@ -90,22 +85,11 @@ for (const dir of componentDirs) {
     const src = readFileSync(file, 'utf8')
     if (!/variant\s*=/.test(src)) continue
 
-    /* Interactive = it can be clicked. A static component's variants are
-     * looks, not states, and demanding :hover of them is a false positive.
-     *
-     * Read from CODE, never from prose: Pill's own docstring explains Tag's
-     * `onClick`/`onRemove`, so testing the raw source marked the one component
-     * that is static by contract as interactive. Comments are stripped first. */
     const code = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
     const isInteractive = /\bonClick\b|\bonRemove\b|'button'/.test(code)
 
-    /* a map of OBJECTS (`lift: { className, style }`, ModalShell) is not the name-to-class literal this gate reads: its
-     * `[^}]*` stops at the first inner brace and reads a prop name as a variant (2026-12-06). Skipped out loud, like the rest. */
     const map = code.match(MAP_RE)
     if (!map || map[2].includes('{')) {
-      /* Declares a `variant` prop but its class map is not a plain literal —
-       * computed, inlined in the className, or absent. Named out loud rather
-       * than passed silently: a skip nobody can see is a false green. */
       skipped.push(rel)
       continue
     }
@@ -133,9 +117,6 @@ for (const dir of componentDirs) {
   }
 }
 
-/* ── C3 · arbitrary chrome values ──────────────────────────────────────────
- * Square-bracket Tailwind for radius/shadow, plus the scrim pair. Scoped to
- * PACKAGE source: the showcase is a consumer and may prototype. */
 const ARBITRARY = [
   [/\brounded-\[[^\]]+\]/g, 'radius', 'use --kol-radius-* via a chrome class'],
   [/\bshadow-\[[^\]]+\]/g, 'shadow', 'use --kol-shadow-* via a chrome class'],
@@ -155,10 +136,6 @@ for (const pkgDir of ['packages/component/src', 'packages/framework/src', 'packa
         re.lastIndex = 0
         const m = re.exec(line)
         if (!m) continue
-        /* A bracket that REFERENCES the scale is the scale — `rounded-[var(
-         * --kol-radius-sm)]` is compliant, just verbose. `inherit` is not a
-         * value either: it defers to the parent's radius, which is exactly
-         * what a nested overlay layer should do. */
         if (/var\(--kol-/.test(m[0]) || /\[inherit\]/.test(m[0])) continue
         errors.push(`${rel}:${i + 1}  arbitrary ${kind} '${m[0]}' — ${fix}`)
       }
@@ -166,31 +143,8 @@ for (const pkgDir of ['packages/component/src', 'packages/framework/src', 'packa
   }
 }
 
-/* ── C4 · hand-rolled icon-button box ──────────────────────────────────────
- * Added 2026-08-01. The shell header ran SIX icon controls on FOUR different
- * containers: `Button`, `kol-theme-toggle`, a private `iconBtnCls` const in
- * ShellHeader.jsx with three call sites, and a near-copy of that string
- * hand-written on the showcase's GitHub link. Nobody owned the box, so the two
- * strings drifted apart and the glyphs inside them drifted too (18 against 24
- * under an exported constant that said 24).
- *
- * The signature of the re-implementation is stable: a SQUARE sizing pair plus a
- * hover wash on the same class string — that is `.kol-btn-icon` + a variant,
- * spelled by hand. `Button variant="nav" size="lg" iconOnly` is the owner.
- *
- * Scoped to package source PLUS `showcase/src/lib` — unlike C3, which lets the
- * showcase prototype freely. `lib/` is the showcase's own chrome layer, not a
- * page: the worst instance of this defect lived there, and excluding it would
- * gate everywhere except where it actually happened. */
 const ICON_BOX_SQUARE = /\b(?:h-(\d+)\s+w-\1|w-(\d+)\s+h-\2)\b/
 const ICON_BOX_HOVER = /\bhover:bg-/
-/* A box carrying its OWN background plate is not this idiom. An overlay
- * affordance sitting on a photo (MediaCard's download) needs an opaque plate
- * plus a backdrop blur to stay legible over arbitrary pixels — that is a scrim
- * control, and Button has no variant for it. The transparent chrome box is what
- * Button owns, so the plate is the discriminator, not an exception list. */
-/* `bg-fg-ab-*` since the absolute→ab rename (2026-08-28); the old spelling
- * still resolves as an alias, so both are accepted here. */
 const ICON_BOX_PLATE = /\bbg-fg-ab(?:solute)?-|background:|backdropFilter/
 
 for (const srcDir of [

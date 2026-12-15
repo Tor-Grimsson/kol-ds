@@ -1,10 +1,6 @@
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 
-/* THE SAMPLE AND HOLD MODULE'S FACE, from kol-fxr's `src/monitor/modules/control/SampleHoldModule.jsx`
- * (`SampleHoldPanel`; kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its
- * `ModuleFrame` and samples. */
-
 /**
  * ModuleSampleHold — The body of the Sample and Hold module. The slew knob, the input and trigger, a hairline, the
  * output.

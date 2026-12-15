@@ -11,10 +11,6 @@ const SEED = [
   { id: 'f3', name: 'Loop study', updatedAt: Date.parse('2026-10-18'), bytes: 41000, cover: IMG(200), kind: 'draft', tags: ['loop', 'social'], details: [{ label: 'Layers', value: 5 }, { label: 'Aspect', value: '4:5' }] },
 ]
 
-/* the Hub's Home: the app's masthead over a Catalog, RECENT · SAVED, and a walkthrough that opens only
- * from its button — the X inside the card closes it. HOME IS A DATA CONTRACT (HubHomeContract,
- * 2026-10-23): the consumer hands files and handlers; the Hub draws every card — title, date, size —
- * and the cog opens the file's rail: name, tags, details, the verbs. New is the action button. */
 export default function HubHomePreview() {
   const [files, setFiles] = useState(SEED)
   return (
@@ -31,7 +27,7 @@ export default function HubHomePreview() {
       action={{ label: 'New', onClick: () => {} }}
       walkthrough={[
         { title: '1. Home', text: ['What you opened last and what you saved.'] },
-        { title: 'Get started', actions: (close) => <Button tone="grey" size="md" onClick={close}>Start</Button> },
+        { title: 'Get started', actions: (close) => <Button tone="primary" size="md" onClick={close}>Start</Button> },
       ]}
     />
   )

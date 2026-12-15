@@ -1,11 +1,3 @@
-/* DetailsOverlay — a card's expanded view (DashboardCardSet, 2026-11-03; metric's Report Details, carried verbatim).
- *
- * KOL's own overlay: FullscreenOverlay's scrim (dims and locks the page, traps focus) and ModalShell's lift panel
- * (plan-2026-11-08-modal-system 1.1 — the one modal panel and its 4px radius, where it drew `kol-overlay-panel` itself).
- * The title, a search beside it, the × alone at the right, a Divider; then every row as a table — the first column the
- * row's `icon` + `label`, the rest `columns[i].key` read off the row (`fmt` formats one), each sortable from its head.
- * `columns` is `[{ key, label, fmt? }]`, the first one the label column; it opens sorted by the second, descending.
- * `rows` are `{ key?, label, icon?, ...values }`; `loading` with no rows says so. Renders nothing while `open` is false. */
 import { useEffect, useMemo, useState } from 'react'
 import { Button, SearchInput, FullscreenOverlay, CloseButton, Divider, ModalShell } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'

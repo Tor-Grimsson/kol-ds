@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { RailTrigger } from '@kolkrabbi/kol-shell'
 
-/* the rail's hidden state (the gap map's row 129): the 44 button, the breadcrumb, the nav as a card on a press */
 const NAV = [
   { path: '/', label: 'Home', icon: 'home-01' },
   { path: '/dashboard', label: 'Dashboard', icon: 'grid', sub: [

@@ -52,8 +52,6 @@ import { MediaInspector } from './MediaLibraryPages.jsx'
  * THE PENCIL IS A FOOT VERB (same ticket: *"the edit icon should move to the bottom row next to download duplicate and
  * trash icons"*): it leads the foot row's verbs; the header keeps only the ×.
  */
-/* the quicklook's file shape over an image: a key with the right extension (the inspector reads the kind off it),
- * the label as its name, the mime from a data URL when there is one */
 const extOfSrc = (src = '') => {
   const m = /^data:image\/([a-z0-9+.-]+)/i.exec(src)
   if (m) return m[1] === 'svg+xml' ? 'svg' : m[1]
@@ -63,11 +61,8 @@ const extOfSrc = (src = '') => {
 }
 const EMPTY_KEYS = new Set()
 
-/* the FILES section — thumbnails, quicklook, and in edit mode remove · upload · the Cover and Back picks */
 function FileImages({ images, cover, back, editing, onImages, onCover, onBack }) {
   const [look, setLook] = useState(null)
-  /* DRAFTS, as the tags and the note keep theirs: the item is a snapshot taken when the rail opened, so the list, the
-   * cover and the back the rail shows are its own until the next open; every change is written out the same moment */
   const [draft, setDraft] = useState(images)
   const [dCover, setDCover] = useState(cover)
   const [dBack, setDBack] = useState(back)
@@ -79,7 +74,6 @@ function FileImages({ images, cover, back, editing, onImages, onCover, onBack })
   const setImages = (next) => { setDraft(next); onImages(next) }
   const pickCover = (src) => { setDCover(src); onCover?.(src) }
   const pickBack = (src) => { setDBack(src); onBack?.(src) }
-  /* a removed image that was the cover or the back clears it — `null` to the consumer, the placeholder on the card */
   const remove = (img) => {
     setImages(draft.filter((x) => x.id !== img.id))
     if (dCover === img.src) pickCover(null)
@@ -100,8 +94,6 @@ function FileImages({ images, cover, back, editing, onImages, onCover, onBack })
                 <button type="button" className="block aspect-square w-full overflow-hidden rounded-[var(--kol-radius-4)] bg-ui-field" onClick={() => setLook(i)} aria-label={`Open ${label}`}>
                   <img src={img.src} alt="" className="size-full object-cover" style={{ objectPosition: 'var(--kol-media-focus, center)' }} />
                 </button>
-                {/* the × in the card's own media-corner chrome (the download's plate), so it reads on a dark picture —
-                  * a bare xs glyph vanished on the rack screenshots */}
                 {canEdit && (
                   <div className="kol-frame-control">
                     <ActionButton chrome="media" icon="x" confirmIcon="x" label={`Remove ${label}`} onAction={() => remove(img)} />
@@ -112,8 +104,8 @@ function FileImages({ images, cover, back, editing, onImages, onCover, onBack })
                 <span className="truncate text-body">{label}</span>
                 {editing && (onCover || onBack) ? (
                   <span className="flex shrink-0 gap-1">
-                    {onCover && <Button size="xs" tone="grey" pressed={isCover} onClick={() => pickCover(img.src)} aria-label={`Use ${label} as cover`}>Cover</Button>}
-                    {onBack && <Button size="xs" tone="grey" pressed={isBack} onClick={() => pickBack(img.src)} aria-label={`Use ${label} as back`}>Back</Button>}
+                    {onCover && <Button size="xs" tone="primary" pressed={isCover} onClick={() => pickCover(img.src)} aria-label={`Use ${label} as cover`}>Cover</Button>}
+                    {onBack && <Button size="xs" tone="primary" pressed={isBack} onClick={() => pickBack(img.src)} aria-label={`Use ${label} as back`}>Back</Button>}
                   </span>
                 ) : role ? <span className="shrink-0 text-meta">{role}</span> : null}
               </figcaption>
@@ -130,8 +122,6 @@ function FileImages({ images, cover, back, editing, onImages, onCover, onBack })
           </figure>
         )}
       </div>
-      {/* PORTALLED to the body: the rail slides in on a transform, which makes it the containing block of any fixed
-        * descendant — rendered in place, the quicklook's full-screen overlay was clipped to the rail's 380 column */}
       {look != null && draft[look] && createPortal(
         <MediaInspector files={files} index={look} onClose={() => setLook(null)} onPrev={() => step(-1)} onNext={() => step(1)}
           mediaUrl={(k) => srcOf[k]} downloadUrl={(k) => srcOf[k]} keySet={EMPTY_KEYS} showNav={draft.length > 1} />,
@@ -141,11 +131,6 @@ function FileImages({ images, cover, back, editing, onImages, onCover, onBack })
   )
 }
 
-/* the rail's body — READ MODE by default, the header's pencil opens EDIT MODE (user 2026-10-23: *"use the same edit icon
- * from create? to edit mode or read mode?"*): read shows the name, the tag chips and the note as text; edit swaps in the
- * Input, the chips with × over the add-a-tag Input, and the note's Textarea. Drafts are the rail's own, so what you typed
- * stays while the consumer's state catches up. ONE row per field, no section label over a lone row of the same name
- * (user 2026-10-23: the rail read NAME / NAME, TAGS / TAGS / ADD). */
 function FileRailBody({ item, editing, onRenamed }) {
   const { name, verbs, tags, details, note, onTags, onNote, mark, date, size, onCover, images, cover, back, onImages, onBack } = item
   const hasImages = Array.isArray(images)
@@ -168,8 +153,6 @@ function FileRailBody({ item, editing, onRenamed }) {
   const editTags = editing && !!onTags
   const editNote = editing && !!onNote
   const text = (v, cls = '') => <span className={`kol-mono-12 text-body ${cls}`.trim()}>{v}</span>
-  /* READ MODE RIGHT-ALIGNS (user 2026-10-24: *"why is tags in the middle"*): every value — the name, the tag chips, the
-   * note — sits on the value column's right edge, as a text row does; in edit mode the rows fill with their controls */
   const rows = [
     editName
       ? { label: 'Name', align: 'fill', render: () => <Input size="sm" className="w-full" value={draftName} onChange={(e) => setDraftName(e.target.value)} onCommit={commitName} aria-label="Name" /> }
@@ -190,27 +173,21 @@ function FileRailBody({ item, editing, onRenamed }) {
           {draftTags.map((t) => <Tag key={t} size="sm" hash={false}>{t}</Tag>)}
         </span>
       ) }] : []),
-    /* read mode shows the DRAFT, as the tags do — the item is a snapshot, so a note just committed would read stale */
     ...((editNote || draftNote.trim()) ? [editNote
       ? { label: 'Note', align: 'fill', render: () => <Textarea size="sm" rows={3} value={draftNote} onChange={(e) => setDraftNote(e.target.value)} onBlur={commitNote} placeholder="Add a note" aria-label="Note" /> }
       : { label: 'Note', text: true, value: text(draftNote.trim(), 'text-right') }] : []),
-    /* edit mode, a file with no `images`: the cover — Upload image hands the DS picker's data URL to `onCover`
-     * (2026-10-24); with `images` the Files section's tile is the upload and the cover is a pick */
     ...((editing && onCover && !hasImages) ? [{ label: 'Cover', align: 'fill', render: () => (
-      <Button size="sm" tone="grey" onClick={async () => { const src = await pickImage(); if (src) onCover(src) }}>Upload image</Button>
+      <Button size="sm" tone="primary" onClick={async () => { const src = await pickImage(); if (src) onCover(src) }}>Upload image</Button>
     ) }] : []),
   ]
   const detailSections = [
     ...((date || size || mark || details?.length) ? [{ label: 'Details', rows: [
-      /* the card's own date and size first (user 2026-10-24) */
       ...(date ? [{ label: 'Date', text: true, value: text(date) }] : []),
       ...(size ? [{ label: 'Size', text: true, value: text(size) }] : []),
-      /* then the mark — FXR's chrome: Chrome, Editor (`of` names the axis; `label` the value) */
       ...(mark ? [{ label: mark.of ?? 'Kind', text: true, value: text(mark.label) }] : []),
       ...(details ?? []).map(({ label, value }) => ({ label, text: true, value: text(value) })),
     ] }] : []),
   ]
-  /* the fields, then FILES (a file with `images`), then Details — one stack, the sections' gap and hairlines */
   const filesNode = hasImages ? <FileImages images={images} cover={cover} back={back} editing={editing} onImages={onImages} onCover={onCover} onBack={onBack} /> : null
   return (
     <div className="flex flex-col gap-6">
@@ -221,8 +198,6 @@ function FileRailBody({ item, editing, onRenamed }) {
   )
 }
 
-/* the foot: SettingsFooter's row — the pencil (edit · done) leading download, duplicate and delete, four icon buttons in
- * reset's control (the pencil moved here from the header line, FileRailImages 2026-10-24) */
 function fileRailFoot(item, ask, onClose, edit) {
   const { name, verbs, download } = item
   if (!(edit || download || verbs?.duplicate || verbs?.remove)) return undefined
@@ -242,20 +217,16 @@ function fileRailFoot(item, ask, onClose, edit) {
 export default function AppItemMenuProvider({ children }) {
   const menu = useContextMenu()
   const ask = useAsk()
-  /* the file whose rail is open — a snapshot of its handlers; the rail keeps its own drafts */
   const [info, setInfo] = useState(null)
   const [editing, setEditing] = useState(false)
   const close = () => setInfo(null)
   const editable = !!(info?.verbs?.rename || info?.onTags || info?.onNote || info?.onCover || info?.onImages || info?.onBack)
   return (
-    /* each open is stamped, so the rail keeps its drafts across a rename (the key no longer follows the name) and the
-     * foot's Delete confirm names the file as renamed, not as opened */
     <MenuCtx.Provider value={{ menu, openInfo: (item) => { setEditing(false); setInfo(item && { ...item, openId: Date.now() }) } }}>
       {children}
       <ContextMenu menu={menu}>
         {(item) => item && (
           <>
-            {/* the rows are MenuList's (plan-2026-12-06-media-kolbox 8.2), each MenuRow's own */}
             <MenuList items={[
               ...(item.verbs?.rename ? [{ key: 'rename', rowClass: null, iconLeft: glyph('edit'), label: 'Rename', onClick: () => ask.rename(item.name, item.verbs) }] : []),
               ...(item.verbs?.duplicate ? [{ key: 'duplicate', rowClass: null, iconLeft: glyph('copy'), label: 'Duplicate', onClick: item.verbs.duplicate }] : []),
@@ -267,11 +238,8 @@ export default function AppItemMenuProvider({ children }) {
       </ContextMenu>
       <SettingsPanel
         open={!!info} variant="rail" title="File" onClose={close}
-        /* the pencil leads the foot row (FileRailImages 2026-10-24) — bare, the rows' `sm` frame (26), as the other verbs;
-         * the header keeps only the × */
         footer={info ? fileRailFoot(info, ask, close, editable ? { editing, toggle: () => setEditing((v) => !v) } : null) : undefined}
       >
-        {/* `key` resets the drafts per file */}
         {info && <FileRailBody key={info.openId} item={info} editing={editing} onRenamed={(name) => setInfo((i) => i && { ...i, name })} />}
       </SettingsPanel>
     </MenuCtx.Provider>

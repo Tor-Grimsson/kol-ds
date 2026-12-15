@@ -17,16 +17,11 @@ const FOLDER_VIEW_OPTIONS = [
   { value: 'rows', label: 'Rows', icon: 'view-list' },
   { value: 'columns', label: 'Columns', icon: 'columns' },
 ]
-/* `previewPlacement` — the preview column after the last one, or docked at the right edge */
 const PLACEMENT_OPTIONS = [
   { value: 'inline', label: 'Inline' },
   { value: 'dock', label: 'Dock' },
 ]
 
-/* Finder-style Miller columns — click a folder to open its column, a file to
- * preview it; ↑/↓ → ← walk the tree, space opens Quick Look. The folder-view
- * toggle is the consumer's ViewToggle (rows · columns — the `columns` glyph
- * shipped with kol-icons 0.19.0). */
 export default function ColumnBrowserPreview() {
   const [prefix, setPrefix] = useState('type/specimen/')
   const [calls, setCalls] = useState(0)
@@ -42,7 +37,6 @@ export default function ColumnBrowserPreview() {
         <ViewToggle viewMode={placement} onViewChange={setPlacement} variant="text" options={PLACEMENT_OPTIONS} />
       </div>
       <ColumnBrowser previewPlacement={placement} objects={OBJECTS} prefix={prefix} onPrefix={(p) => { setPrefix(p); setCalls((c) => c + 1) }} quickLook={quickLook} onQuickLook={setQuickLook} onPick={setPicked} urlOf={(o) => o.url} onHeightChange={(height) => setSize((s) => ({ ...s, height }))} onColumnResize={(i, px) => setSize((s) => ({ ...s, cols: { ...s.cols, [i]: px } }))} />
-      {/* drag the bottom edge (height) and any column's right edge (width) — Finder's handles */}
       <p className="kol-mono-12 text-fg-48">height {size.height}px{Object.entries(size.cols).map(([i, px]) => ` · col ${i} ${px}px`).join('')}</p>
       <p className="kol-mono-12 text-fg-48" data-crumb>{prefix}{picked ? picked.key.slice(prefix.length) : '—'} <span data-calls>{calls}</span></p>
       {quickLook && <p className="kol-mono-12 text-fg-48">Quick Look: {quickLook.files[quickLook.index]?.key} · {quickLook.index + 1} / {quickLook.files.length} (space closes)</p>}

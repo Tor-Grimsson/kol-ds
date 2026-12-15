@@ -1,15 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { RANGES } from '@kolkrabbi/kol-dashboards'
 
-/* The live adapter for @kolkrabbi/kol-dashboards' MetricsDashboard: it fetches
- * the six functions in api/ and hands the component its `data`. Moved from
- * apps/web/src/hooks/useMetricsData.js (2026-10-05); the view constants that
- * lived beside it are the package's now. */
-
-// =============================================================================
-// Fallbacks
-// =============================================================================
-
 export const SITE_FALLBACK = {
   visitors: { today: '—', delta: 'loading...' },
   pageviews: { today: '—', delta: '' },
@@ -48,10 +39,6 @@ export const B2_FALLBACK = {
   buckets: [],
 }
 
-// =============================================================================
-// Hook
-// =============================================================================
-
 function playDing() {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)()
@@ -87,13 +74,13 @@ const rangeMs = (range) => RANGES.find(r => r.id === range)?.ms
 
 export default function useMetricsData({ mainHost, initialRange = '30d' } = {}) {
   const [range, setRange] = useState(initialRange)
-  const [host, setHostState] = useState(readHostFromUrl) // null = All hosts; init from URL
+  const [host, setHostState] = useState(readHostFromUrl)
   const setHost = useCallback((next) => {
     setHostState(next)
     writeHostToUrl(next)
   }, [])
-  const [allData, setAllData] = useState(SITE_FALLBACK)   // unfiltered — source of truth for host pills
-  const [filteredData, setFilteredData] = useState(null)  // null when host === null; else scoped to host
+  const [allData, setAllData] = useState(SITE_FALLBACK)
+  const [filteredData, setFilteredData] = useState(null)
   const [projectData, setProjectData] = useState(PROJECT_FALLBACK)
   const [sanityData, setSanityData] = useState(SANITY_FALLBACK)
   const [deploys, setDeploys] = useState([])
@@ -103,7 +90,6 @@ export default function useMetricsData({ mainHost, initialRange = '30d' } = {}) 
   const prevLatestDeployId = useRef(null)
   const prevLatestDeployState = useRef(null)
 
-  // Unfiltered /api/metrics — refetches on range change. Populates allData.
   useEffect(() => {
     const ms = rangeMs(range)
     const rangeParam = ms ? `?range=${ms}` : ''
@@ -114,7 +100,6 @@ export default function useMetricsData({ mainHost, initialRange = '30d' } = {}) 
       .catch(e => setError(e.message))
   }, [range])
 
-  // Filtered /api/metrics?host=X — only runs when a specific host is selected.
   useEffect(() => {
     if (!host) { setFilteredData(null); return }
     const ms = rangeMs(range)
@@ -128,8 +113,6 @@ export default function useMetricsData({ mainHost, initialRange = '30d' } = {}) 
   const siteData = host ? (filteredData ?? SITE_FALLBACK) : allData
 
   useEffect(() => {
-    // Each endpoint names itself in the error so the status line says which one
-    // died — the two ranged fetches above already surface theirs this way.
     const report = (name) => (e) => setError(`${name}: ${e.message}`)
 
     fetch('/api/metrics-repo')
@@ -167,20 +150,13 @@ export default function useMetricsData({ mainHost, initialRange = '30d' } = {}) 
           }
           setDeploys(d.deploys || [])
         })
-        // ponytail: the 5s poll stays silent on purpose — a transient failure
-        // would flash the status line every tick. The one-shot fetch above reports.
         .catch(() => {})
     }, 5000)
     return () => clearInterval(interval)
   }, [])
 
-  // Host filter pills are always derived from the unfiltered fetch, so they
-  // remain stable regardless of the currently-selected host.
   const allHosts = allData.topHosts || []
 
-  // Per-host visitor summaries, keyed by host — the dashboard shows two cards:
-  // the main site, and the selected host or else the busiest other one. Each
-  // was fetched inside its own card while the page lived in apps/web.
   const summaryHosts = [...new Set([mainHost, host, allHosts.find(h => h.label !== mainHost)?.label].filter(Boolean))].join(',')
   useEffect(() => {
     setHostSummaries({})

@@ -1,15 +1,6 @@
 import { useMemo, useState } from 'react'
 import { ContentCard, ContentFilters } from '@kolkrabbi/kol-component'
 
-/* PrintGridCard was DROPPED 2026-08-30 (ContentSetRetirement step 3) and this
- * grid moved onto the content-card system. `variant="catalog"` carries the same
- * A4 frame; the two behaviours that were the print variant's — the 3D turn on
- * select and the image fade-in — are now the `flip` and `fade` PROPS, because a
- * turn and a fade are things a card does, not a kind of content it holds.
- * No text slot is passed, so no plate renders: the wall stays image-only.
- * `isFlipped` was already `selected` in everything but name.
- * The random artwork-or-mockup roll was the old card's own state; it lives here
- * now, keyed by slug so it holds across re-renders rather than re-rolling. */
 const cardImage = (print, rolls) => {
   const shot = rolls[print.slug] ?? 'artwork'
   return (shot === 'mockup' ? print.detailImages?.[0] : print.image) ?? print.image
@@ -48,14 +39,11 @@ export default function PrintsGrid({
   shuffle = true,
   className = '',
 }) {
-  // Shuffle once on mount so order is random on each page load/reload.
   const [items] = useState(() => (shuffle ? [...prints].sort(() => Math.random() - 0.5) : prints))
-  /* rolled ONCE, keyed by slug — a re-render must not re-deal the wall */
   const [rolls] = useState(() =>
     Object.fromEntries(prints.map((p) => [p.slug, Math.random() < 0.5 && p.detailImages?.[0] ? 'mockup' : 'artwork'])),
   )
 
-  // Derive filter groups from the injected catalog when none are supplied.
   const resolvedGroups = useMemo(() => {
     if (filterGroups) return filterGroups
     const categories = [...new Set(prints.map((p) => p.category).filter(Boolean))].sort()

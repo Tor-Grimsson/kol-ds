@@ -1,5 +1,3 @@
-// Sample games are consumer-provided via the `chessData` prop (no bundled dataset).
-// Required: chessData.getSampleGames() → array of games (each with a .pgn).
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { Chess } from 'chess.js'
 import buildMoveTree from '../utils/parsePgnTree.js'
@@ -20,7 +18,6 @@ const calculateCapturedPieces = (fen) => {
 
   const currentPieces = { w: { p: 0, r: 0, n: 0, b: 0, q: 0, k: 0 }, b: { p: 0, r: 0, n: 0, b: 0, q: 0, k: 0 } }
 
-  // Parse FEN board portion
   const boardPortion = fen.split(' ')[0]
   for (const char of boardPortion) {
     if (char === '/') continue
@@ -33,10 +30,8 @@ const calculateCapturedPieces = (fen) => {
     }
   }
 
-  // Calculate captured pieces (what's missing from starting position)
   const captured = { white: [], black: [] }
 
-  // Black captured white pieces (white pieces missing)
   for (const [piece, count] of Object.entries(startingPieces)) {
     const missing = count - currentPieces.w[piece]
     for (let i = 0; i < missing; i++) {
@@ -44,7 +39,6 @@ const calculateCapturedPieces = (fen) => {
     }
   }
 
-  // White captured black pieces (black pieces missing)
   for (const [piece, count] of Object.entries(startingPieces)) {
     const missing = count - currentPieces.b[piece]
     for (let i = 0; i < missing; i++) {
@@ -98,7 +92,6 @@ const createSnapshotsFromPgn = (pgn) => {
   return positions
 }
 
-/* SAN run with PGN move numbers — `3. Nc3 Nf6 4. Bb5` / `3... Nf6 4. Bb5` */
 const formatSanLine = (moves, startPly) => {
   const parts = []
   moves.forEach((move, index) => {
@@ -158,9 +151,6 @@ export const ChessControlsProvider = ({ children, externalGame = null, chessData
     })
   }, [filteredGames])
 
-  /* A newly injected externalGame ACTIVATES (brief 2.0 §2.3): the archive
-   * table / paste flow hands a game in expecting the BOARD to switch — the
-   * old keep-prev rule above left it as just another dropdown row. */
   useEffect(() => {
     if (externalGame?.id) setSelectedGameId(externalGame.id)
   }, [externalGame])
@@ -183,17 +173,11 @@ export const ChessControlsProvider = ({ children, externalGame = null, chessData
     selectedGame?.playerColor === 'black' ? 'black' : 'white'
   )
   const [isEditMode, setIsEditMode] = useState(false)
-  /* Sidelines (brief 3.0): board moves off the mainline branch here.
-   * ponytail: flat, one level — each sideline hangs off a mainline ply and
-   * carries its own prefix; a nested variation tree when analysis needs it.
-   *   [{ id, parentPly, moves: [{ san, from, to, fen }] }]
-   * The cursor is either the mainline (activeSideline null, snapshots[moveIndex])
-   * or a sideline move (activeSideline = { id, index }). */
   const [sidelines, setSidelines] = useState([])
   const [activeSideline, setActiveSideline] = useState(null)
   const [editPlacement, setEditPlacement] = useState(null)
   const [pieceSet, setPieceSet] = useState('default')
-  const [boardTheme, setBoardTheme] = useState('green-white') // Current default
+  const [boardTheme, setBoardTheme] = useState('green-white')
 
   useEffect(() => {
     setOrientation(selectedGame?.playerColor === 'black' ? 'black' : 'white')
@@ -265,7 +249,7 @@ export const ChessControlsProvider = ({ children, externalGame = null, chessData
     const timer = setTimeout(() => stepForward(), 900)
 
     return () => clearTimeout(timer)
-  }, [isPlaying, atLineEnd, stepForward])
+  }, [isPlaying, atLineEnd, stepForward, moveIndex, activeSideline])
 
   const togglePlayback = useCallback(() => {
     if (atLineEnd) {
@@ -291,7 +275,6 @@ export const ChessControlsProvider = ({ children, externalGame = null, chessData
     setSelectedGameId(gameId || null)
   }, [])
 
-  /* Mainline notation click — always lands back on the mainline. */
   const selectPly = useCallback((ply) => {
     setActiveSideline(null)
     setIsPlaying(false)
@@ -311,9 +294,6 @@ export const ChessControlsProvider = ({ children, externalGame = null, chessData
     setSidelines((prev) => prev.filter((line) => line.id !== id))
   }, [])
 
-  /* Board input (brief 3.0): validate against the current position, then
-   * either follow the line we're on or branch a sideline. Returns whether
-   * the move landed — an illegal pair is a no-op. */
   const playMove = useCallback(({ from, to, promotion = 'q' }) => {
     if (!activeFen) return false
     const chess = buildChessFromFen(activeFen)
@@ -362,8 +342,6 @@ export const ChessControlsProvider = ({ children, externalGame = null, chessData
       setActiveSideline({ id: activeLine.id, index: cursorIndex + 1 })
       return true
     }
-    /* Deviating mid-sideline: the flat model copies the shared prefix into a
-     * fresh sideline instead of nesting. */
     const id = crypto.randomUUID()
     const prefix = activeLine.moves.slice(0, cursorIndex + 1)
     setSidelines((prev) => [...prev, { id, parentPly: activeLine.parentPly, moves: [...prefix, played] }])
@@ -389,10 +367,6 @@ export const ChessControlsProvider = ({ children, externalGame = null, chessData
     setActiveSideline(null)
   }, [])
 
-  /* Edit mode (brief 3.0): palette piece selected → place it (replacing any
-   * occupant); nothing selected → clear the square. Editing collapses the
-   * position to a single setup snapshot — it's a position editor, not a
-   * game move. */
   const placePiece = useCallback((square) => {
     if (!activeFen) return
     const chess = buildChessFromFen(activeFen)
@@ -413,8 +387,6 @@ export const ChessControlsProvider = ({ children, externalGame = null, chessData
     setActiveSideline(null)
   }, [activeFen, editPlacement])
 
-  /* Movetext rebuilt from state — sidelines land inline as PGN variations
-   * after the mainline move they replace. */
   const getPgnWithVariations = useCallback(() => {
     const source = selectedGame?.pgn ?? ''
     if (!sidelines.length) return source
@@ -465,8 +437,6 @@ export const ChessControlsProvider = ({ children, externalGame = null, chessData
     return parts[1] === 'b' ? 'black' : 'white'
   }, [activeFen])
 
-  /* from/to ride each move at creation (snapshots + sideline moves), so the
-   * old replay-the-whole-game memo is gone. */
   const lastMove = useMemo(() => {
     if (activeLine) {
       const move = activeLine.moves[activeSideline.index]

@@ -1,7 +1,3 @@
-/* THE MODULE FACES ON THE MODULES PAGE (plan-2026-12-09-folio-tickets-and-leftovers 2.1): kol-hardware's 59 faces by kol-fxr's
- * module groups, each with its frame label, HP and U from fxr's `src/monitor/modules/registry.js` and the props fxr's own
- * `preview` branch hands it, its word and option lists carried from the wrapper as they are. The handlers do nothing and
- * the signal refs stay empty: the page draws the faces, it runs no engine. */
 import {
   ModuleAttenuator, ModuleClock, ModuleClockDivider, ModuleColorizer, ModuleComparator, ModuleConsole, ModuleConstant, ModuleDelay, ModuleDither, ModuleEnvelope, ModuleExpression, ModuleFilter, ModuleGenHifi, ModuleGenLofi, ModuleJoystick, ModuleKaleidoscope, ModuleLFO, ModuleLife, ModuleLineGen, ModuleLogic, ModuleMagneto, ModuleMaths, ModuleMixer, ModuleModulatorGen, ModuleMonitor, ModuleMult, ModuleNoise, ModuleOscilloscope, ModuleOutput, ModulePatch, ModulePen, ModulePerf, ModulePower, ModuleQuadVCA, ModuleQuantizer, ModuleRGBOscillator, ModuleRadialGen, ModuleRamp, ModuleRaster, ModuleRecorder, ModuleReverb, ModuleRingMod, ModuleRuttEtra, ModuleS2V, ModuleSMX3, ModuleSVG, ModuleSampleHold, ModuleScaleOffset, ModuleScope, ModuleSequencer, ModuleSlitEcho, ModuleSwitch, ModuleTransform, ModuleV2S, ModuleVCA, ModuleWaveform, ModuleWaveshaper, ModuleWindow, ModuleWireframe,
 } from '@kolkrabbi/kol-hardware'
@@ -9,7 +5,6 @@ import {
 const noop = () => {}
 const divRefs = () => Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map((d) => [d, { current: null }]))
 
-/* the groups in the order of fxr's module picker (`CATEGORIES`) */
 export const MODULE_FACES = {
   control: [
     { Face: ModuleClock, label: 'Clock', hp: 4, u: 3, props: { bpm: 120, running: true, clockPulse: false, onBpmChange: noop, onRunningChange: noop, id: 'clock', outRefs: divRefs() } },
@@ -245,7 +240,6 @@ export const MODULE_FACES = {
   ['tri(t)*pulse(t*4)', 'Gated bounce'],
   ['step(t, 6)*0.8+10', 'Steps 10–90'],
   ['ease(t*0.3, 3)*0.6+20', 'Slow dramatic'],
-  // --- with inputs ---
   ['a', 'A passthrough'],
   ['(a + b) / 2', 'A+B average'],
   ['wave(t*2) + a/100', 'Wave + A offset'],

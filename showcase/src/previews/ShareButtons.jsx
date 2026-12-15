@@ -10,11 +10,16 @@ export const stage = 'hug'
  */
 export default function ShareButtonsPreview() {
   return (
+    <ShareButtons
+      url="https://kolkrabbi.is/journal/measure-of-a-page"
+      title="The measure of a page"
+    />
+  )
+}
+
+export function examples() {
+  return (
     <div className="flex flex-col items-start gap-6">
-      <ShareButtons
-        url="https://kolkrabbi.is/journal/measure-of-a-page"
-        title="The measure of a page"
-      />
       <ShareButtons
         url="https://kolkrabbi.is/work/hverfjall-series"
         title="Hverfjall Series"

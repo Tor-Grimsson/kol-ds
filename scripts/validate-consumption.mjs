@@ -13,7 +13,8 @@
  * this gate keeps it fixed.
  *
  * SCOPE — the showcase's OWN pages and chrome: `src/pages`, `src/lib`,
- * `src/nav`. NOT `previews/`, `sets/`, `blocks/`, `usage/`: those exist to show
+ * `src/nav`, `apps/chess/src` (plan-2026-12-13-effects-page-and-rails 5.3) and `packages/chess/src`
+ * (plan-2026-12-13-chess-ui-match 6.1). NOT `previews/`, `sets/`, `blocks/`, `usage/`: those exist to show
  * raw code and copy-paste sources, and the raw code is the point.
  *
  * Three of the six checks apply here (1 is package deps — the showcase renders
@@ -24,7 +25,7 @@
  *       surface tokens (`--kol-fg-*`, `--kol-oq-*`, `--kol-surface-*`,
  *       `--kol-auto*`). The layout law's own idiom is exempt: `--kol-content-*`,
  *       `--kol-pad-*`, `--kol-radius-*`, `--kol-z-*`, `--kol-spacing-*`,
- *       `--kol-font-family-*` (no family class exists), gradients, and
+ *       `--kol-font-family-*` (no family class exists), the shadow set (no class exists), gradients, and
  *       `--kol-palette-*` (data colours handed to chart props, not styling).
  *   C5  hand-rolled chrome: raw `z-[N]`, `rgba(0,0,0`, `bg-black/` scrims.
  *   C6  freestyle type: Tailwind `text-xs…2xl` / `text-[Npx]` / `font-sans|mono`.
@@ -35,7 +36,7 @@ import { fileURLToPath } from 'node:url'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const SRC = join(REPO, 'showcase/src')
-const SCOPE = ['pages', 'lib', 'nav'].map((d) => join(SRC, d))
+const SCOPE = [...['pages', 'lib', 'nav'].map((d) => join(SRC, d)), join(REPO, 'apps/chess/src'), join(REPO, 'packages/chess/src')]
 
 const walk = (dir, out = []) => {
   for (const f of readdirSync(dir)) {
@@ -46,10 +47,7 @@ const walk = (dir, out = []) => {
   return out
 }
 
-/* `app-focus` (2026-12-05): the focus ring is a box-shadow token, and no class draws it (kol-component's rows set it the same way) */
-const EXEMPT_TOKEN = /var\(--kol-(content|pad|radius|z|spacing|font-family|palette|reveal|card-|dd-|shell-|app-focus)/
-/* comments carry no chrome — a line that is a comment, or the comment segments
- * inside a line (`{/* … *\/}` in JSX), are stripped before the checks run */
+const EXEMPT_TOKEN = /var\(--kol-(content|pad|radius|z|spacing|font-family|palette|reveal|card-|dd-|shell-|app-focus|menu-shadow|modal-shadow|tooltip-shadow|shadow-float|shadow-rail-up)/
 const stripComments = (line) => line.replace(/\{\/\*[\s\S]*?\*\/\}/g, '').replace(/\/\*[\s\S]*?\*\//g, '')
 const errors = []
 let files = 0
@@ -73,8 +71,8 @@ for (const dir of SCOPE) for (const file of walk(dir)) {
 }
 
 if (errors.length) {
-  console.error(`consumption: ${errors.length} violation(s) across ${files} showcase files\n`)
+  console.error(`consumption: ${errors.length} violation(s) across ${files} files\n`)
   for (const e of errors) console.error('  ' + e)
   process.exit(1)
 }
-console.log(`consumption: clean (${files} showcase files — pages · lib · nav — pass checks 2, 5 and 6)`)
+console.log(`consumption: clean (${files} files: showcase pages, lib and nav, apps/chess and packages/chess, pass checks 2, 5 and 6)`)

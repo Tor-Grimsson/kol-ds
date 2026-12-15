@@ -3,8 +3,6 @@ import { SectionNewsletter } from '@kolkrabbi/kol-component'
 export const stage = 'full'
 
 export default function SectionNewsletterPreview() {
-  // Mock handler: resolves after 600ms; addresses starting with "fail"
-  // reject so the error status line can be exercised.
   const subscribe = (email) =>
     new Promise((resolve, reject) =>
       setTimeout(() => (email.startsWith('fail') ? reject(new Error('preview rejection')) : resolve()), 600)

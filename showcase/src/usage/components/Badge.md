@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 23 across 19 files in 2 apps
-- **Weighted inbound:** 57★ across 19 edges — 19×3★
-- **Used in:** kol-branding, kol-chess
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-website`
+- **Real-world usages found:** 37 across 25 files in 3 apps
+- **Weighted inbound:** 77★ across 25 edges — 2×4★ · 23×3★
+- **Used in:** kol-branding, kol-chess, kol-website
+- **Drawn by:** ChessReviewSummary, DashAlertCard, DashChartCard, DashFeaturedCard, DashListCard, DashTableCard, DocsFrontmatter, LiveCard, which reach kol-hq
 
 ## Who depends on this
 
@@ -12,19 +15,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 4 | 4 | `kol-branding/apps/brand/src/studiolab/components/brand-dna/brand-dna-workspace.jsx` |
+| 4 | 3 | `kol-chess/src/play/BotPage.jsx` |
+| 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/accessibility/contrast-results.jsx` |
 | 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/accessibility/gradient-contrast-results.jsx` |
 | 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/colors/oklch-editor.jsx` |
 | 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/logo/print-check.jsx` |
 | 3 | 2 | `kol-chess/src/engine/ReviewPanel.jsx` |
-| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/accessibility/contrast-results.jsx` |
+| 3 | 2 | `kol-chess/src/insights/OpeningAutopsy.jsx` |
+| 3 | 2 | `kol-chess/src/play/PlayPage.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/accessibility/focus-indicator-results.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/accessibility/headings-results.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/accessibility/motion-results.jsx` |
-| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/colors/contrast-checker.jsx` |
-| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/effects/focus-ring-controls.jsx` |
-| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/effects/highlighter-controls.jsx` |
-| 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/effects/link-underline-controls.jsx` |
-| … | | _7 more_ |
+| … | | _13 more_ |
 
 ## Import
 
@@ -61,6 +64,12 @@ From `kol-chess/src/engine/ReviewPanel.jsx`:
           />
 ```
 
+From `kol-website/apps/web/src/components/workshop/docs/DocsFrontmatter.jsx`:
+
+```jsx
+<Badge variant={STATUS_TONE[String(value).toLowerCase()]} size="sm">
+```
+
 From `kol-branding/apps/brand/src/studiolab/components/accessibility/headings-results.jsx`:
 
 ```jsx
@@ -73,12 +82,4 @@ From `kol-branding/apps/brand/src/studiolab/components/accessibility/motion-resu
 ```jsx
 <Badge variant={row.pass ? "success" : "destructive"}>
                 {row.pass ? <Check aria-hidden />
-```
-
-From `kol-branding/apps/brand/src/studiolab/components/colors/contrast-checker.jsx`:
-
-```jsx
-<Badge variant="outline" className="ml-auto">
-                    {fix.label} · {formatRatio(contrastRatio(fix.color, bg))}
-                  </Badge>
 ```

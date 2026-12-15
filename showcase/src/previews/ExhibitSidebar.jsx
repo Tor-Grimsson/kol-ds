@@ -2,7 +2,6 @@ import { ExhibitSidebar } from '@kolkrabbi/kol-workshop'
 
 export const stage = 'sm'
 
-/* The rail block an exhibit page registers: on this page, its documentation links, quick actions. */
 export default function ExhibitSidebarPreview() {
   return (
     <ExhibitSidebar

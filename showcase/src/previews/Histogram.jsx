@@ -2,7 +2,6 @@ import { Histogram } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'md'
 
-// Inline fixture — session-duration distribution buckets.
 const data = [
   { range: '0–10s', count: 182 },
   { range: '10–30s', count: 341 },
@@ -14,7 +13,6 @@ const data = [
 ]
 
 export default function HistogramPreview() {
-  // Histogram fills its flex parent — give it a bounded height.
   return (
     <div className="flex" style={{ height: 220 }}>
       <Histogram data={data} barColor="var(--kol-palette-teal)" />

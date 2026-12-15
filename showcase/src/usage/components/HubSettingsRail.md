@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-shell`
 - **Category:** flat
-- **Real-world usages found:** 2 across 2 files in 1 apps
-- **Weighted inbound:** 6★ across 2 edges — 2×3★
-- **Used in:** kol-website
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-fxr` `used-by/kol-website`
+- **Real-world usages found:** 3 across 3 files in 2 apps
+- **Weighted inbound:** 9★ across 3 edges — 3×3★
+- **Used in:** kol-fxr, kol-website
+- **Drawn by:** AppHub, ShellContentWidthContext, ShellFullHeightContext, ShellLayout, ShellNavCollapsedContext, ShellNavColumn, ShellSearchScopeContext, which reach kol-atlas, kol-branding, kol-hq, kol-mirror, kol-monitor
 
 ## Who depends on this
 
@@ -12,6 +15,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 3 | 1 | `kol-fxr/src/editor/shell/windows/WindowSettings.jsx` |
 | 3 | 1 | `kol-website/apps/metric/src/dashboard/Dashboard.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/components/workshop/shell/ShellLayout.jsx` |
 
@@ -22,6 +26,13 @@ import { HubSettingsRail } from '@kolkrabbi/kol-shell'
 ```
 
 ## Real usage
+
+From `kol-fxr/src/editor/shell/windows/WindowSettings.jsx`:
+
+```jsx
+<HubSettingsRail frame="window" open onClose={onClose} title={title} tab={tab} onTabChange={setTab}
+      sections={[...(user ? [PROFILE] : []), ...data]} shortcuts={shortcuts} app={APP} onReset={resetTo(defaults)} />
+```
 
 From `kol-website/apps/web/src/components/workshop/shell/ShellLayout.jsx`:
 

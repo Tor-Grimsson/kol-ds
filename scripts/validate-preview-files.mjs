@@ -17,14 +17,16 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join, dirname, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseBarrelExports, isComponentName, folderOf } from './lib/parse-barrel.mjs'
-import { EXEMPT, DOCS_ONLY, DEPRECATED, NO_PREVIEW } from '../showcase/src/nav/classification.js'
+import { EXEMPT, DOCS_ONLY, DEPRECATED, NO_PREVIEW, SHOWN_IN } from '../showcase/src/nav/classification.js'
+import { FAMILY_BY_NAME } from '../showcase/src/nav/families.js'
+import { kindOf } from '../showcase/src/nav/kinds.js'
+import { stackedReturns } from './lib/preview-stack.mjs'
 import { MEMBER_OF } from '../showcase/src/lib/component-groups.js'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const PKGS = join(REPO, 'packages')
 const PREVIEWS = join(REPO, 'showcase/src/previews')
 
-/* same barrel walk as validate-roster.mjs */
 function collectBarrels(pkgDir) {
   const src = join(PKGS, pkgDir, 'src')
   if (!existsSync(join(src, 'index.js'))) return null
@@ -55,11 +57,7 @@ for (const dir of readdirSync(PKGS)) {
     if (!isComponentName(name) && !/^use[A-Z]/.test(name)) continue
     liveNames.add(name)
     if (EXEMPT[name] || DOCS_ONLY.includes(name) || DEPRECATED.includes(name) || MEMBER_OF[name]) continue
-    /* graphics are drawings, not components — roster tiers them, but a preview
-     * page for one glyph is noise; the icon galleries render the whole set. */
     if (dir === 'component' && folderOf(src) === 'graphics') continue
-    /* Hooks render nothing — a preview is welcome (useModal has one) but can't be
-     * required, so they are exempt by shape rather than by 18 listed names. */
     if (/^use[A-Z]/.test(name)) continue
     if (NO_PREVIEW[name]) continue
 
@@ -69,12 +67,37 @@ for (const dir of readdirSync(PKGS)) {
   }
 }
 
-/* No dead-preview check: the folder legitimately holds EXTRA previews per component
- * (BadgeSizes, BadgeWithIcon, ButtonPressed), so "filename isn't an export" is
- * not evidence of rot. A genuinely deleted component fails roster's DEAD KEY
- * check anyway, and its leftover preview file renders on no page. */
+for (const name of Object.keys(FAMILY_BY_NAME)) {
+  if (kindOf(name) !== 'component' || previewFiles.has(name) || NO_PREVIEW[name]) continue
+  const host = SHOWN_IN[name]
+  if (!host) errors.push(`UNDRAWN         ${'family'.padEnd(14)} ${name}  (a preview, a SHOWN_IN host, or a NO_PREVIEW reason)`)
+  else if (!previewFiles.has(host)) errors.push(`HOST UNDRAWN    ${'SHOWN_IN'.padEnd(14)} ${name}  (its host ${host} has no preview)`)
+}
 
-/* reverse rot: a NO_PREVIEW reason for a component that now HAS a preview, or is gone */
+const CONTENT_COLOUR = {
+  picked: ['Button', 'ColorField', 'ColorInputRow', 'ColorPickerPopover', 'ColorRamp', 'ColorSwatch', 'JackSocket',
+    'KineticPanel', 'LabeledJack', 'MediaTile', 'OverlayGradientHandles', 'PageControls', 'PopoverPaint', 'PopoverSolid',
+    'PopoverStyles', 'RailTweaks', 'ReadingSettings', 'SearchPopover', 'SliderStops', 'SpectrumControls', 'StepList',
+    'SwatchCaption', 'SwatchControls', 'SwatchGrid', 'SwatchTile', 'Table', 'WindowColor', 'WindowSwatches'],
+  picture: ['AppFloatNav', 'ArticleHeader', 'BackgroundVideo', 'BentoCard', 'CaptureCard', 'CardFeatureItem', 'CatalogPage',
+    'CategoryPage', 'CloseButton', 'ColumnBrowser', 'ContentCard', 'ContinueCard', 'DiagonalMarqueeRiver', 'FeaturedCarousel',
+    'FeaturesCardSection', 'FieldRow', 'Figure', 'FullBleedHero', 'GalleryCarousel', 'HubHome', 'ImageBlock', 'KanbanColumn',
+    'MediaPlayer', 'ParallaxShelf', 'PlaybackBar', 'SectionCardItem', 'SectionCards', 'SectionHero', 'SiteHero', 'StackHero',
+    'TiltBento', 'TiltCard', 'ToggleCheckbox', 'VideoBlock', 'WindowAssets', 'WindowVersions'],
+}
+const contentColour = new Set(Object.values(CONTENT_COLOUR).flat())
+const TYPED_COLOUR = /#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/
+const TYPED_MONO = /\bfont-mono\b|--kol-font-family-mono|fontFamily[=:]\s*['"{][^'"}]*mono/i
+for (const file of previewFiles) {
+  const code = readFileSync(join(PREVIEWS, `${file}.jsx`), 'utf8').replace(/\/\*[\s\S]*?\*\/|(?<![:\w])\/\/[^\n]*/g, '')
+  if (TYPED_MONO.test(code)) errors.push(`TYPED MONO      ${'preview'.padEnd(14)} ${file}  (a KOL type class that follows the Style)`)
+  if (stackedReturns(file, readFileSync(join(PREVIEWS, `${file}.jsx`), 'utf8')).length)
+    errors.push(`STACKED         ${'preview'.padEnd(14)} ${file}  (default draws it more than once: one in default, the rest in examples)`)
+  const typed = TYPED_COLOUR.test(code)
+  if (typed && !contentColour.has(file)) errors.push(`TYPED COLOUR    ${'preview'.padEnd(14)} ${file}  (a token, or list it in CONTENT_COLOUR with its kind)`)
+  if (!typed && contentColour.has(file)) errors.push(`STALE CONTENT   ${'preview'.padEnd(14)} ${file}  (types no colour now: drop it from CONTENT_COLOUR)`)
+}
+
 for (const name of Object.keys(NO_PREVIEW)) {
   if (!liveNames.has(name)) errors.push(`DEAD KEY     ${'NO_PREVIEW'.padEnd(14)} ${name}  (no barrel exports it)`)
   else if (previewFiles.has(name)) errors.push(`STALE EXEMPT ${'NO_PREVIEW'.padEnd(14)} ${name}  (it has a preview now — drop the exemption)`)

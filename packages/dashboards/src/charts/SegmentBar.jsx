@@ -1,5 +1,3 @@
-/* One 8px rounded bar split into `segments` `{ key?, label, value, color }` by their share of `total` (default their
- * sum). For a store's file types; ProportionBar is the ink-ladder version. */
 export default function SegmentBar({ segments, total }) {
   const sum = total ?? segments.reduce((a, s) => a + s.value, 0)
   return (

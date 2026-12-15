@@ -12,7 +12,6 @@
 import { norm, singular, highlightRanges } from './text.js'
 import { parseQuery } from './query.js'
 
-/* the field ladder — a title hit outranks a tag hit outranks a body hit */
 export const WEIGHTS = {
   titleExact: 100,
   titlePrefix: 60,
@@ -28,14 +27,14 @@ export const WEIGHTS = {
 
 const DEFAULT_FACETS = ['space', 'kind', 'category', 'tags']
 const DEFAULT_SMART = ['category', 'kind', 'space']
+const order = new Intl.Collator()
 const list = (v) => (Array.isArray(v) ? v : v == null || v === '' ? [] : [v])
 
-export function createIndex(items = [], { facets = DEFAULT_FACETS, smart = DEFAULT_SMART, aliases = {} } = {}) {
+export function createIndex(items = [], { facets = DEFAULT_FACETS, smart = DEFAULT_SMART, aliases = {}, fields = {} } = {}) {
   const records = items.map((item) => ({
     item,
     title: norm(item.title),
     words: norm(item.title).split(/[^a-z0-9]+/).filter(Boolean),
-    /* camelCase names split too, so `Anatomy` in ColorAnatomy is a word start */
     camelWords: String(item.title ?? '').split(/(?=[A-Z][a-z])|[^A-Za-z0-9]+/).map(norm).filter(Boolean),
     tags: list(item.tags).map(norm),
     headings: list(item.headings).map(norm),
@@ -45,15 +44,13 @@ export function createIndex(items = [], { facets = DEFAULT_FACETS, smart = DEFAU
     facets: Object.fromEntries(facets.map((f) => [f, list(item[f]).map(String)])),
   }))
 
-  /* smart terms: a facet value, singularised, names its filter. Earlier facets in `smart` win a
-   * clash — `components` as a space and a kind reads as the first listed. Explicit aliases win all. */
   const vocabulary = new Map()
   for (const field of [...smart].reverse()) {
     for (const r of records) for (const v of r.facets[field] ?? []) vocabulary.set(singular(norm(v)), { field, value: v })
   }
   for (const [word, target] of Object.entries(aliases)) vocabulary.set(singular(norm(word)), target)
 
-  return { records, facets, vocabulary }
+  return { records, facets, vocabulary, fields }
 }
 
 function scoreTerm(r, raw) {
@@ -99,10 +96,11 @@ const merge = (...bags) => {
 /**
  * @param index   createIndex(...)
  * @param query   a string (parsed here, with smart terms) or a parseQuery() result
- * @param opts    { scope: { field: values } — the UI's hard scope, filters: { … } — chips, limit }
+ * @param opts    { scope: { field: values } — the UI's hard scope, filters: { … } — chips, limit, given: no word typed keeps
+ *                  the items' own order in place of their titles' }
  * @returns { query, results: [{ item, score, reasons, highlights }], facets: { field: [{ value, count, selected }] }, total }
  */
-export function search(index, query = '', { scope = {}, filters = {}, limit = Infinity } = {}) {
+export function search(index, query = '', { scope = {}, filters = {}, limit = Infinity, given = false } = {}) {
   const q = typeof query === 'string' ? parseQuery(query, index) : query
   const allFilters = merge(scope, q.filters, filters)
   const positive = q.terms.filter((t) => !t.negate)
@@ -125,16 +123,14 @@ export function search(index, query = '', { scope = {}, filters = {}, limit = In
 
   const results = textHits
     .filter(({ r }) => passes(r, allFilters, q.exclude, q.date))
-    .sort((a, b) => b.score - a.score || String(a.r.item.title).localeCompare(String(b.r.item.title)))
+    .sort((a, b) => (given && !positive.length ? 0 : b.score - a.score || order.compare(String(a.r.item.title), String(b.r.item.title))))
     .map(({ r, score, reasons }) => ({
       item: r.item,
       score,
       reasons,
-      highlights: { title: highlightRanges(r.item.title, positive.map((t) => t.value)) },
+      get highlights() { return { title: highlightRanges(r.item.title, positive.map((t) => t.value)) } },
     }))
 
-  /* disjunctive facets: each field is counted with every OTHER filter applied, so picking one
-   * value never hides its siblings */
   const facets = {}
   for (const field of index.facets) {
     const counts = new Map()

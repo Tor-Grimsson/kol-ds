@@ -16,8 +16,7 @@ import { glyphSize } from '../hooks/glyphLadders.js'
  *                                `--kol-input-*` (kol-theme kol-components-atoms.css, Input); the default theme leaves them
  *                                unset and draws what the default path always drew, `data-theme-variant="kolbox"` sets
  *                                kolbox's per size (sm the 24 field, md the rail's search 32, lg the search modal's 44).
- *                                `variant="kolbox"` and `variant="folio"` are accepted and do nothing but keep their old
- *                                default size, sm (their branches are in `_tmp/2026-11-29-one-set-fold/`).
+ *                                Their old theme branches are in `_tmp/2026-11-29-one-set-fold/`.
  *                                Every field: the press that focuses it selects its whole value, a second press places the
  *                                caret; `hug` sizes the value to its text (a number field, its unit right after it); `text`
  *                                marks a field for words (a theme may set its type, kolbox the sans 11 / 16).
@@ -82,6 +81,8 @@ import { glyphSize } from '../hooks/glyphLadders.js'
  *   slotRight — its trailing mirror: an interactive node inside the shell, after the unit /
  *     suffix — a combo field's chevron (the design editor's type size, 2026-09-27: the chevron
  *     sat OUTSIDE the field as a second control). Not aria-hidden: it is a control.
+ *   onClear — the clear x at the field's end, drawn while there is text (SearchInput's); a press calls it and keeps the
+ *     focus in the field. `type="search"` never draws the browser's own clear button.
  *   stepper — the step arrows (InputKolboxInterAndStepArrows, kol-fxr 2026-12-04, after Glyphs): an up and a down arrow
  *     at the field's right end, each a press of ArrowUp or ArrowDown (by 1, Shift 10, then commit). Needs `onCommit`; a
  *     value that is not a number does not step. Out of the tab order (the keys already step). `.kol-input-step` in kol-theme.
@@ -93,13 +94,6 @@ import { glyphSize } from '../hooks/glyphLadders.js'
  * Input owns prefix/suffix/icon layout + the inner <input> styling.
  */
 
-/* the old theme words in `variant`: accepted, nothing but their old default size (W2, on the retirement ledger) */
-const THEME_WORDS = ['kolbox', 'folio']
-
-const SIZE_TYPE = { xs: 'kol-mono-8', sm: 'kol-mono-12', md: 'kol-mono-14', lg: 'kol-mono-16' }
-
-/* a field's first press: the press that focuses a field selects its whole value; a press in a focused field places the
-   caret. A mousedown handler for any field <input> (ColorInputRow's hex and opacity take it too). */
 export function selectOnFirstPress(e) {
   const el = e.currentTarget
   if (e.button !== 0 || document.activeElement === el || el.disabled || el.readOnly) return
@@ -108,8 +102,6 @@ export function selectOnFirstPress(e) {
   el.select()
 }
 
-/* the field's arrow step: a number, alone or with a unit after it (12, -4.5, 45°, 50%), moves by `by`; anything else
-   (a hex, a word, empty) does not step and gives null */
 const STEPPABLE = /^\s*(-?\d*\.?\d+)\s*(°|%|px|pt|ms|s|x)?\s*$/
 export function stepText(text, by) {
   const m = STEPPABLE.exec(String(text ?? ''))
@@ -118,10 +110,6 @@ export function stepText(text, by) {
   return `${Number((parseFloat(m[1]) + by).toFixed(places))}${m[2] ?? ''}`
 }
 
-/* the field's commit, one place for every field (Input's own, ColorInputRow's hex and opacity, Slider's readout): a draft
-   while editing; Enter or leaving commits it, when it differs; Escape puts back the value from before the edit and
-   leaves the field; ArrowUp and ArrowDown step a number by 1, with Shift by 10, and commit at once (`step: false`
-   for a value that is not a number). `commit(text)` gets the trimmed text. Returns the <input>'s props. */
 export function useFieldCommit(value, commit, { step = true } = {}) {
   const shown = value == null ? '' : String(value)
   const [draft, setDraft] = useState(null)
@@ -134,7 +122,6 @@ export function useFieldCommit(value, commit, { step = true } = {}) {
     onKeyDown: (e) => {
       if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur() }
       else if (e.key === 'Escape') {
-        /* the field takes this Escape: a window or the editor hears the next one */
         e.preventDefault(); e.stopPropagation()
         live.current = null; setDraft(null); e.currentTarget.blur()
       } else if (step && (e.key === 'ArrowUp' || e.key === 'ArrowDown') && !e.metaKey && !e.ctrlKey && !e.altKey) {
@@ -166,6 +153,8 @@ export default function Input({
   suffix,
   slotLeft,
   slotRight,
+  onClear,
+  clearLabel = 'Clear',
   affordance,
   unit,
   minChars = 6,
@@ -183,60 +172,39 @@ export default function Input({
   stepper = false,
   ...inputProps
 }) {
-  /* md, or sm for a caller still passing an old theme word (its field was sm) */
-  const size = sizeProp ?? (THEME_WORDS.includes(variant) ? 'sm' : 'md')
+  const size = sizeProp ?? 'md'
   const isNumber = type === 'number'
   const fixedChars = typeof chars === 'number'
-  // The text-adjacent ladder — an Input's icon sits in the step's line box
-  // beside the value, exactly like a labelled Button's. `.kol-control-*` and
-  // `.kol-btn-*` carry identical padding + type per step, so the glyph is the
-  // same too. This was a local ICON_SIZE with `md: 14` until 0.20.1, the last
-  // of the four transcriptions (sm and lg had always agreed).
   const resolvedIconSize = iconSize ?? glyphSize(size)
 
-  // ghost folds into outline (2026-07-08 chrome law): one secondary treatment.
-  // property rides the filled chrome — it is a behaviour variant, not new paint.
   const isProperty = variant === 'property'
   const isBare = variant === 'bare'
-  const resolvedVariant = variant === 'ghost' ? 'outline' : isProperty ? 'filled' : THEME_WORDS.includes(variant) || isBare ? undefined : variant
+  const resolvedVariant = variant === 'ghost' ? 'outline' : isProperty ? 'filled' : isBare ? undefined : variant
 
   const shellCls = isBare ? `inline-flex min-w-0 items-center cursor-text ${className}`.trim() : [
     'kol-control',
     'kol-input',
-    /* no variant → no modifier: the shell inherits a wrapper's tone, else filled (2026-09-03) */
     resolvedVariant && `kol-control--${resolvedVariant}`,
     `kol-control-${size}`,
-    /* the rail preset (2026-10-25): 8 at the sides for a rail row's chip — `.kol-control--rail` */
     preset && `kol-control--${preset}`,
-    SIZE_TYPE[size],
     'cursor-text',
-    /* the dark chip on a washed plane (ControlToneInverse, kol-website 2026-08-27) */
     toneClass(tone),
     text && 'kol-input--text',
     isProperty && 'w-full',
     className,
   ].filter(Boolean).join(' ')
 
-  /* Property width: the shell type is mono, so every glyph is exactly 1ch —
-   * `${len}ch` hugs the value with no probe element, and stays number-safe
-   * where the HTML `size` attr is ignored (<input type="number">). +2px keeps
-   * the caret from clipping at the end. Tracks `value` → controlled only. */
-  /* commit-on-blur/Enter (ControlsXsStep, 2026-09-01; the field's commit since W2): `useFieldCommit` keeps a draft
-   * while editing and drops it after the commit, so the field shows `value` again and a commit the caller REJECTED falls
-   * back to the last good value (kol-fxr's NumberField existed for that re-snap). `onChange` still fires live. */
   const field = useFieldCommit(value, onCommit)
   const commitProps = onCommit
     ? { ...field, onChange: (e) => { field.onChange(e); onChange?.(e) } }
     : null
 
-  /* the step arrows press the field's own arrow keys, so a draft, the commit and the selection behave as the keys do */
   const inputRef = useRef(null)
   const stepKey = (key) => (e) => commitProps?.onKeyDown({ key, shiftKey: e.shiftKey, metaKey: false, ctrlKey: false, altKey: false, preventDefault() {}, stopPropagation() {}, currentTarget: inputRef.current })
   const keepFocus = (e) => e.preventDefault()
 
   const propertyLen = Math.max(String(value ?? placeholder ?? '').length, 1)
 
-  /* the error: a mark inside, a message under (row 36) */
   const errorMark = error ? <span aria-hidden="true" className="kol-control-error flex items-center shrink-0 pl-2 text-[var(--ui-error)]"><IconLoader name="alert-triangle" size={14} /></span> : null
   const errorText = typeof error === 'string' && error ? (
     <span role="alert" className={`flex items-center gap-1.5 kol-mono-10 text-body`}>
@@ -244,28 +212,16 @@ export default function Input({
     </span>
   ) : null
 
-  /* Pin inner input height to the typography token's line-height. Without
-   * this the `<input>` renders ~0.5px taller than the equivalent <button>
-   * or <label> at the same kol-mono-N — Chromium computes input height
-   * from the font's ascender+descender (font-metric), not strictly from
-   * CSS line-height. Result: kol-control-sm ends up 26.5px instead of 26.
-   * h-4 / h-[18px] / h-[22px] match the kol-mono-12 / -14 / -16 line-heights; on touch every size is
-   * the 16 / 22 step (D5, 2026-09-29 — see SearchInput) — except inside a hardware panel
-   * (`.kol-hw-panel`, 2026-10-02): a module's field keeps its desk height on touch, as the rest of
-   * the plate does (kol-components-controls.css). The type still goes to 16px there, so iOS does
-   * not zoom into it. */
-  const heightCls = `${size === 'xs' ? 'h-3' : size === 'sm' ? 'h-4' : size === 'md' ? 'h-[18px]' : 'h-[22px]'} pointer-coarse:not-[.kol-hw-panel_*]:h-[22px]`
+  const heightCls = 'h-lh'
 
   const inputCls = isBare ? `p-0 bg-transparent border-none outline-none field-sizing-content ${inputClassName}`.trim() : [
     'kol-input-value min-w-0 bg-transparent border-none outline-none text-auto',
     heightCls,
     hug ? 'field-sizing-content' : !fixedChars && !isProperty && 'flex-1',
-    /* Balance the dim prefix/suffix visual weight with extra inner padding
-     * on the opposite side. Without this the bright value sits closer to
-     * the affordance than to the empty edge, reads off-balance (`.kol-input-value--lead` / `--suffix`, the theme's). */
     prefix !== undefined && 'kol-input-value--lead',
     suffix !== undefined && 'kol-input-value--suffix',
     isNumber && 'hide-number-spinners',
+    type === 'search' && 'appearance-none [&::-webkit-search-cancel-button]:hidden',
     inputClassName,
   ].filter(Boolean).join(' ')
 
@@ -290,10 +246,6 @@ export default function Input({
       {affordance !== undefined && (
         <span aria-hidden="true" className="text-meta pr-1.5 shrink-0 inline-flex items-center">{affordance}</span>
       )}
-      {/* Controlled only when a `value` prop is passed — otherwise stay
-        * uncontrolled so prop-less usages (search stubs, quick demos) type
-        * normally instead of freezing on a value-without-onChange input.
-        * Controlled + no onChange = deliberate display-only → readOnly. */}
       <input
         type={type}
         {...(commitProps
@@ -308,7 +260,6 @@ export default function Input({
         className={inputCls}
         style={isProperty ? { width: `calc(${propertyLen}ch + 2px)` } : isBare ? { minWidth: `${minChars}ch` } : undefined}
         {...inputProps}
-        /* the commit pair LAST, so nothing spread above it can shadow onBlur / onKeyDown */
         {...(commitProps || {})}
         onMouseDown={(e) => { inputProps.onMouseDown?.(e); selectOnFirstPress(e) }}
         ref={(el) => { inputRef.current = el; const r = inputProps.ref; if (typeof r === 'function') r(el); else if (r) r.current = el }}
@@ -318,6 +269,12 @@ export default function Input({
       )}
       {suffix !== undefined && (
         <span aria-hidden="true" className="kol-input-suffix shrink-0">{suffix}</span>
+      )}
+      {onClear && value && (
+        <button type="button" aria-label={clearLabel} onMouseDown={keepFocus} onClick={() => { onClear(); inputRef.current?.focus() }}
+          className="ml-auto inline-flex size-4 shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-oq-64 hover:text-oq-96">
+          <IconLoader name="x" size={12} />
+        </button>
       )}
       {slotRight && (
         <span className="kol-input-trail flex items-center shrink-0 ml-auto">{slotRight}</span>
@@ -331,6 +288,5 @@ export default function Input({
       {errorMark}
     </label>
   )
-  /* a message under the field wraps the shell; without one the shell is the whole atom, as before */
   return errorText ? <span className="inline-flex flex-col gap-1.5" style={width ? { width: typeof width === 'number' ? `${width}px` : width } : undefined}>{shell}{errorText}</span> : shell
 }

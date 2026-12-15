@@ -54,34 +54,15 @@ function walk(dir, out = []) {
   return out
 }
 
-/* EACH docblock paired with the signature it actually documents. The first cut
- * of this gate read only the first signature in a file and checked every
- * `@param` in the file against it — so `SettingsPanel.jsx`, which exports eight
- * components, produced eleven false positives on its first run. A gate that
- * cries wolf gets muted, which is worse than not having one. */
-/* EXPORTED components only. An internal helper is not a public contract, and
- * pairing a component's docblock with the little `FadeImg` defined under it was
- * the second wave of false positives this gate produced on itself. */
-/* ONE docblock, never two: the lazy `[\s\S]*?` ran past a block's own closing mark to the next exported signature, so
- * ColumnBrowser's file-top docblock and `stackRows`' were both read against `ResizeHandle` (30 false P1s, 2026-12-06). */
 const DEFS = /\/\*\*((?:(?!\*\/)[\s\S])*?)\*\/\s*export\s+(?:default\s+)?(?:function\s+(\w+)\s*\(\{([\s\S]*?)\}\)|const\s+(\w+)\s*=\s*\(\{([\s\S]*?)\}\)\s*=>)/g
 
 const IDENT = /^[A-Za-z_$][\w$]*$/
 
-/* the destructured names of one signature. Deliberately not a parser — these
- * files are house-styled and one shape. Comments come off the WHOLE block
- * first: a comma inside one would otherwise split a sentence into two "props"
- * (this gate's own first run built a RegExp out of a user quote and threw). */
 const propNames = (raw) => {
   const block = raw.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '')
   const names = []
   let depth = 0
   let cur = ''
-  /* STRINGS ARE OPAQUE. A default like `sizes = '(max-width: 1400px) 100vw,
-   * 1400px'` carries both brackets and a comma inside a literal; counting them
-   * split one prop into two halves that matched no identifier, so the gate
-   * reported the prop as undeclared. It found four of those in its own first
-   * honest run — every one a false positive on a component that was fine. */
   let quote = null
   for (const ch of block) {
     if (quote) { cur += ch; if (ch === quote) quote = null; continue }
@@ -96,11 +77,6 @@ const propNames = (raw) => {
     .filter(Boolean)
     .map((n) => {
       if (n.startsWith('...')) return { rest: true, name: n.slice(3) }
-      /* THE DEFAULT COMES OFF FIRST. `variant: variantProp = 'file'` renames, and
-       * the LOCAL name is what the body reads — but a default value can contain
-       * its own colon (`sizes = '(max-width: 1400px) …'`), and splitting on `:`
-       * before `=` read that as a rename and threw the prop away. Three of this
-       * gate's four remaining false positives were this one line. */
       const head = n.split('=')[0]
       const outer = head.split(':')[0].trim()
       const local = (head.includes(':') ? head.split(':')[1] : head).trim()
@@ -109,10 +85,6 @@ const propNames = (raw) => {
     .filter((p) => p.rest || (IDENT.test(p.name) && IDENT.test(p.local)))
 }
 
-/* SELF-TEST (`node scripts/validate-props.mjs --self-test`). A green gate that
- * was never seen to fire proves nothing — and this one produced 66, then 6,
- * then 4 false positives before it produced 0. Every shape that fooled it is a
- * case below, alongside the two real defects it was built for. */
 if (process.argv.includes('--self-test')) {
   const cases = [
     ['P1 fires — Slider: documented `style`, no such prop, no rest spread',
@@ -179,8 +151,6 @@ for (const file of walk(PKGS)) {
     const declared = new Set(props.filter((p) => !p.rest).map((p) => p.name))
     const where = `${rel} · ${name}`
 
-    /* P1 — documented but not accepted. A rest spread IS the seam, so a
-     * component that carries one is exempt: the prop reaches the element. */
     if (!hasRest) {
       for (const m of doc.matchAll(/@param\s+\{[^}]*\}\s+(?:props\.)?([A-Za-z_$][\w$]*)/g)) {
         const p = m[1]
@@ -189,14 +159,9 @@ for (const file of walk(PKGS)) {
       }
     }
 
-    /* P2 — accepted but never read. The body runs to the NEXT definition. */
     const body = src.slice(end, defs[i + 1]?.index ?? src.length)
     for (const p of props) {
       if (p.rest || p.local === 'children') continue
-      /* SPREAD IS A READ. `{...panelProps}` and `...secondaryRows` are how half
-       * the organisms forward a prop, and a plain `(?<![\w$.])` lookbehind reads
-       * the third dot as property access and calls them dead — which is what
-       * this gate did to SectionHero and SectionCta on its first honest run. */
       const n = p.local.replace(/\$/g, '\\$')
       const used = new RegExp(`(?<![\\w$.])${n}(?![\\w$])|\\.\\.\\.${n}(?![\\w$])`).test(body)
       if (!used) violations.push({ where, rule: 'P2', msg: `\`${p.local}\` is destructured and never read — a prop that silently does nothing` })

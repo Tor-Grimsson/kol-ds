@@ -14,6 +14,8 @@ related:
   - "[[04-stationery-desk|Stationery desk]]"
   - "[[10-save-to-home-screen|Save to home screen]]"
   - "[[11-kolbox-audit|Kolbox audit]]"
+  - "[[12-chess-sitemap|Chess sitemap]]"
+  - "[[13-chess-review|Chess review]]"
 ---
 
 # Apps tier
@@ -34,6 +36,8 @@ What lives here is this repo's depth: which app is being built, in what order, a
 | [[09-app-adoption\|App adoption]] | The playbook a tool on the app rail runs to take the frame as shipped — AppShell for its hand-rolled layout, the rows and the enter/expand rule, the pages on PageShell, `apps/shell` as the walk's reference. A consumer picks a frame, never a rail |
 | [[10-save-to-home-screen\|Save to home screen]] | What an app ships to open from the iPhone home screen — head tags, manifest, icon — and what kol-theme does for it (the ground and the top inset, 0.191.0) |
 | [[11-kolbox-audit\|Kolbox audit]] | Every control of `pnpm editor` in the kolbox style driven once (2026-11-19): what it should do, where that comes from, its state; the effects by seven steps, the tools by six, the behaviour set |
+| [[12-chess-sitemap\|Chess sitemap]] | Every chess screen, A and B: its address, how you reach it, what its left rail, canvas, right rail and dock hold, Settings as the window, the keys (2026-12-14) |
+| [[13-chess-review\|Chess review]] | His review of the chess rebuild and his walk of chess.kolkrabbi.io, in his words with his pictures (2026-12-14) |
 | [[02-media-app-plan\|Media app plan]] | The first app — phases, acceptance, and the one decision still held |
 | [[03-candidate-apps\|Candidate apps]] | The roster the tier will absorb, one at a time. Only media is committed |
 | [[04-stationery-desk\|Stationery desk]] | the stationery desk (kol-branding's since 2026-12-05) — every kol-branding stationery layout on a pan-and-zoom desk, on VOYAGER (2026-10-27): documents, quote, header, letterhead set, letter styles, cards, invoices and agreements, the research template, and the Brand comparison paper as the long document |

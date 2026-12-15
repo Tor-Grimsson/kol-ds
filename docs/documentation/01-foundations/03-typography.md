@@ -3,7 +3,7 @@ title: Type classes
 type: reference
 status: active
 created: 2026-07-31
-updated: 2026-12-06
+updated: 2026-12-13
 description: The two families, and when to use which
 aliases:
   - type-classes
@@ -16,12 +16,15 @@ tags:
   - domain/typography
   - domain/tokens
 related:
+  - "[[19-styles|The two Styles]]"
   - "[[04-layout-breakpoints|layout & breakpoints]]"
   - "[[../03-components/02-placement|component placement]]"
-  - "[[../04-compositions/26-kolbox-system|kolbox system]]"
+  - "[[../04-compositions/26-kolbox-system|Kolbox style]]"
 ---
 
 # Type classes — the two families and when to use which
+
+Both Styles side by side, every value computed: [[19-styles|The two Styles]].
 
 Every piece of text in a KOL component uses a `kol-*` type class — never freestyle Tailwind sizing (`text-sm`, `text-[13px]`). The inventory splits on one fault line: **does the class carry a line-height?**
 
@@ -36,6 +39,27 @@ The quick test: *can this string ever wrap?* Yes → line-height set. No (struct
 
 The gate: `pnpm validate:helper-text` (in `pnpm validate`, 2026-10-23) fails on an element whose literal `className` carries `kol-helper-*` and whose own literal text has five or more words, holds a `. ` or ends with a period (H1), or a helper beside `whitespace-normal`, `line-clamp-*` or `text-wrap` (H2). A `SettingsRow` label never wraps by construction (`whitespace-nowrap truncate`).
 
+## Style-aware sets
+
+The Style is Default or Kolbox (`data-theme-variant="kolbox"`). A set that follows it draws in the Style's face; a set that does not draws the same face in both. Measured 2026-12-12, the computed font of one class per set in each Style. Since kol-theme 0.277.0 `kol-helper-*` and `kol-mono-*` read the face from the Style (`--kol-type-label-font`, `--kol-type-text-font`), keeping their sizes.
+
+| Set | Follows the Style | Default | Kolbox |
+|---|---|---|---|
+| `kol-helper-*` | **yes** | JetBrains Mono | Inter, the UI tracking |
+| `kol-mono-*`, `kol-mono-heading-*`, `kol-mono-display-*` | **yes** | JetBrains Mono | Inter |
+| `kol-sans-display-*`, `-heading-*`, `-body-*` | no | the font mode's face | the font mode's face |
+| `kol-sans-*` (the library's set: d, h, s, t, u, l) | no | the font mode's face (TG Rot) | the font mode's face (TG Rot) |
+| `kol-doc-*`, `kol-card-*` | **yes** for their mono roles; the sans ones (card title, doc heading) follow the font mode | JetBrains Mono | Inter |
+| `kol-app-*` | timecode and ruler **yes**, the rest Inter in both | Inter, mono for timecode and ruler | Inter |
+| `kol-reader-*` | no | Inter | Inter |
+| `kol-ui-title`, `-section`, `-label`, `-row`, `-help`, `-body`, `-document`, `-value`, `-meta` | **yes** | JetBrains Mono | Inter |
+| `kol-ui-rail-title`, `kol-ui-brand` | no | Inter | Inter |
+| `kol-hw-*` | **yes** | JetBrains Mono | Inter |
+
+The sans sets follow the font mode (`data-font`, see the library's sans set below), not the Style.
+
+**Every mono in KOL follows the Style**: mono on Default, Inter on Kolbox, through `--kol-type-text-font`. Two exceptions keep mono on purpose: the reader's mono setting (`data-family="mono"`) and AsciiCursor, whose layout is fixed-width.
+
 ## Inventory
 
 ### Role sets — `kol-doc-*` + `kol-card-*` (2026-07-28, `kol-type-roles.css`)
@@ -49,7 +73,7 @@ Head roles are deliberately NOT twinned with prose — the editorial `.kol-prose
 **Markdown modes** (kol-theme 0.262.0, `kol-markdown.css`; plan-2026-12-06-folio-home W3.1): the five markdown text-style sets as one element sheet and five modes. `data-markdown="article|site|research|folio|workshop"` on a container sets `--kol-md-<role>-{font,weight,size,lh,ls,tt}`; h1 to h6, p, li, blockquote, cite, code, pre, td, th, figcaption and the footnote read them, and every role is `.kol-md-<role>` inside the container. Values are Figma's `markdown-sets/<set>/<style>` (116 styles): ramp steps as `var(--kol-ramp-<step>)` (docs [[15-type-ramp|type ramp]], § Ramp tokens, § Reading styles), the stored value where a style is bound to nothing, families from the `--kol-font-family-*` tokens. `.kol-prose`, `.kol-sheet`'s type, `.kol-reader-*` and `.kol-doc-*` keep their own rules until their retirement ([[../../operations/01-release/04-retirements|retirements]]); where one root carries both, the mode is later in the cascade and wins on type. The folio mode's sizes and line heights are multiplied by `--kol-md-scale` (1 unless set; folio's text-size setting sets it as size / 16); `data-family="mono"` on the container sets the running text (body, li, quote, td) in mono; a link inside a mode takes the mode's `--kol-md-link-deco` (W3.2).
 
 
-### Helper scale — mono, weight 500, `line-height: 1`, letter-spaced
+### Helper scale — the Style's label face (mono on Default), weight 500, `line-height: 1`, letter-spaced
 
 | Class | Size | Letter-spacing |
 |---|---|---|
@@ -82,7 +106,7 @@ JetBrains Mono ships as **two** `@font-face` rules — roman and italic, each `f
 
 **The pair that reads** (user ruling, after five attempts): `100` = 0.70 against `700` = 1.75 — **150%**, both ends of the usable axis. Everything narrower failed: 400/500, 300/500 and 200/500 all applied correctly and none of them looked like hierarchy.
 
-### Mono scale — mono, weight 400, with leading
+### Mono scale — the Style's text face (mono on Default), weight 400, with leading
 
 | Class | Size / LH |
 |---|---|
@@ -163,9 +187,9 @@ The app's twelve voices, carried from the float exploration (style-float--kol-ds
 
 **Control text (2026-12-08, plan-2026-12-08-default-on-roles 8.2).** A control's label reads `--kol-ctl-font`, `--kol-ctl-weight`, `--kol-ctl-ls` and, per size, `--kol-ctl-text-xs` to `-lg` with `--kol-ctl-text-lh-xs` to `-lg`. Default sets the mono face at 400 on its own ramp; Kolbox the sans at the label weight with `--kol-ui-text` at every size, and 13 on 18 under a coarse pointer. A part's own variable (`--kol-btn-size`) falls back to the role, so a skin sets a value once.
 
-**The rule (his ruling, 2026-12-05).** A ui role's values are variables. The base theme holds the defaults, the numbers in the first column. A theme may set its own value for any role; a role gets a theme value only from a measurement (Figma's own UI, read in its page), never by eye. A component never asks which theme it is in (ARCHITECTURE §8): it reads the role.
+**The rule (his ruling, 2026-12-05).** A ui role's values are variables. The base theme holds the defaults, the numbers in the first column. A theme may set its own value for any role; a role gets a theme value only from a measurement (the reference UI, read in its page), never by eye. A component never asks which theme it is in (ARCHITECTURE §8): it reads the role.
 
-**Kolbox's set.** The `value` role is Inter 11 / 16 at 450 under `data-theme-variant="kolbox"`, in both modes: Figma's X, Y and rotation fields measure that (his ruling 2026-12-05 on InputKolboxInterAndStepArrows row 1, "yes, for kolbox only"). Mono stays the value role in every other theme. The family is the theme's sans, Inter in kolbox, so a `data-font` mode switches it with the rest of the sans. The small and extra small kolbox `Input` draw their value in the role (`kol-components-atoms.css`). Kolbox's dark weights are in `kol-color.css`: title 550, label 450, and the components' list row weight `--kol-ui-list-row-weight` 450 (OptionRow, TreeRow `list`, Breadcrumb). The `row` role does not take it: `--kol-ui-row-weight` is the role's own, 400 in every theme, so FindBar's count stays 400 in kolbox dark (2026-12-05; until then `--kol-ui-row-weight` was the components' name).
+**Kolbox's set.** The `value` role is Inter 11 / 16 at 450 under `data-theme-variant="kolbox"`, in both modes: the X, Y and rotation fields measure that (his ruling 2026-12-05 on InputKolboxInterAndStepArrows row 1, "yes, for kolbox only"). Mono stays the value role in every other theme. The family is the theme's sans, Inter in kolbox, so a `data-font` mode switches it with the rest of the sans. The small and extra small kolbox `Input` draw their value in the role (`kol-components-atoms.css`). Kolbox's dark weights are in `kol-color.css`: title 550, label 450, and the components' list row weight `--kol-ui-list-row-weight` 450 (OptionRow, TreeRow `list`, Breadcrumb). The `row` role does not take it: `--kol-ui-row-weight` is the role's own, 400 in every theme, so FindBar's count stays 400 in kolbox dark (2026-12-05; until then `--kol-ui-row-weight` was the components' name).
 
 **Where the base value lives.** A default that is a number is a `:root` value in `kol-type-ui-classes.css`. A default that is another variable (the theme's family, a ramp step, `--kol-ui-text`, the title weight) is the fallback inside the class, so it resolves where the class is used: a nested theme part or a font mode reaches the role. `--kol-ui-label-weight` has no base value because components read it with fallbacks of their own (450 in the menu, 400 in the dropdown field); the label class's fallback is 500.
 
@@ -180,7 +204,7 @@ The families are the theme's own, as kolbox reads them. Sizes are fixed. The cla
 | `kol-hw-head` | 12 / 500 / 1 (helper step u6) | mono | the ui section role: sans 11, line height 1 | a module's header |
 | `kol-hw-read` | 10 / 400 (mono step l8) | mono | the ui value role | readouts |
 
-Each class reads `--kol-hw-<role>-font`, `-text`, `-text-lh`, `-weight` and `-text-ls`, set once per skin; Default's are the steps kol-hardware named by hand before, so Default did not move. `--kol-hw-scope-font` is the same for a canvas, as one font shorthand. Kolbox's sans 11 and line height 1 are not yet measured from Figma. The panel's colours (`--kol-ctl-hw-*`, `--kol-ctl-led-*`) are hardware's in both skins.
+Each class reads `--kol-hw-<role>-font`, `-text`, `-text-lh`, `-weight` and `-text-ls`, set once per skin; Default's are the steps kol-hardware named by hand before, so Default did not move. `--kol-hw-scope-font` is the same for a canvas, as one font shorthand. Kolbox's sans 11 and line height 1 are not yet measured. The panel's colours (`--kol-ctl-hw-*`, `--kol-ctl-led-*`) are hardware's in both skins.
 
 ### Folio roles — the sans face, fixed sizes, a sized prose (Folio migration batch 0, 2026-11-22, `kol-type-reader-classes.css`)
 
@@ -218,19 +242,21 @@ The display ramp is **TG Rot Tight (width 64, drawn at weight 672 for the class'
 | `kol-display-section-sm` | `kol-sans-display-03 uppercase` |
 | `kol-display-subsection` | `kol-sans-display-03 uppercase` |
 
-`--kol-text-display-tight-01/02/03` and `--kol-font-family-sans-tight` stay as tokens. No `-xs/-sm/-md/-lg/-xl` type class is left in the theme.
+`--kol-font-family-sans-tight` stays as a token. No `-xs/-sm/-md/-lg/-xl` type class is left in the theme.
 
 ## Font files
 
-The TG fonts (TG Rot, TG Malromur) come from the Glyphs export, `~/dev/projects/kol-foundry/tg-collection/`. It is written by
+The TG fonts (TG Rot, TG Rot Mono, TG Malromur) come from the Glyphs export, `~/dev/projects/kol-foundry/tg-typefaces/typefaces-exports/`. It is written by
 `tools/_scripts/collect.sh` and keeps its ledger in `CHANGELOG.md`. `web/` holds the woff2 an app serves; `desktop/` holds
 the otf and the variable ttf for installing. The theme ships no font files: an app copies the files from `web/` to its
 `public/fonts/tg-typefaces/`, and the theme loads the woff2 only (0.260.0; 0.259.0 kept the old ttf as a fallback).
 
 | File | Export path | Created | Ledger hash |
 |---|---|---|---|
-| `TGRotVF.woff2` | `web/tg-rot/` | 2026-11-12 | `47a1681a5fcd` |
-| `TGRotItalicVF.woff2` | `web/tg-rot/` | 2026-11-12 | `7490cc97afab` |
+| `TGRotVF.woff2` | `web/tg-rot/` | 2026-12-13 | `c074e3b22c00` |
+| `TGRotItalicVF.woff2` | `web/tg-rot/` | 2026-12-14 | `f0bc211176e9` (file hash; the export's ledger has no line for it yet) |
+| `TGRotMonoVF.woff2` | `web/tg-rot-mono/` | 2026-12-12 | `bda905155fd0` |
+| `TGRotMonoItalicVF.woff2` | `web/tg-rot-mono/` | 2026-12-12 | `fcbcf8627581` |
 | `TGMalromurRomanVF.woff2` | `web/tg-malromur/` | 2026-11-12 | `130159131671` |
 | `TGMalromurItalicVF.woff2` | `web/tg-malromur/` | 2026-11-12 | `b1fd1ec3e4c6` |
 
@@ -240,9 +266,11 @@ files above, means the copy here is stale.
 
 **When the export changes:**
 
-1. Copy the changed files from `tg-collection/web/` into this repo's `public/fonts/tg-typefaces/`.
+1. Copy the changed files from `typefaces-exports/web/` into this repo's `public/fonts/tg-typefaces/`.
 2. Change the date and hash in the table above.
 3. Publish kol-theme.
+
+TG Rot Mono is the mono: `--kol-font-family-mono` is `'TG Rot Mono', 'JetBrains Mono', monospace` on `:root`, with no attribute and no switch (kol-theme 0.287.0, ticket MonoToggleNotWanted). The opt-in `data-mono` and kol-shell's Mono row (0.285.0 to 0.286.0, kol-shell 0.166.0) are retired.
 4. File one ticket to each repo below, to copy the same files.
 
 **The repos that serve the fonts** (2026-12-06; kol-foundry is the source, and kol-ds-ui is this repo):

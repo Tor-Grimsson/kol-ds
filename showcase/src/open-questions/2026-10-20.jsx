@@ -1,19 +1,12 @@
 import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
 import { IconLoader, KOL_ICON_SET_INTERFACE, KOL_ICON_SET_SIGNAL } from '@kolkrabbi/kol-icons'
 
-/* Round 15 — a category level above the icon groups (user 2026-10-20: "should we not make sub categories? like
- * arrows … these are all arrows. or tools?"). The groups stay as they are; each category gathers several of them,
- * gets its own page and a ⌘K row, and folds its groups in the rail. Names and membership are the agent's proposal. */
 export const meta = {
   round: 15,
   date: '2026-10-20',
   title: 'Icon categories',
   status: 'decided, review',
 }
-/* DECIDED ON THE RECOMMENDATION, for review (2026-10-20 — user: "icons sure whatever you want, you
- * choose"). Built as drawn here, with three names changed so a category's URL slug never collides with
- * a group folder in its set: Editing → Design tools, Misc → Other, Color → Color & gradient. The live
- * data is `nav/icon-categories.js`; the rail, the gallery and ⌘K read it. */
 
 const SETS = [
   {

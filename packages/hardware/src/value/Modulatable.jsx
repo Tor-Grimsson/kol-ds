@@ -45,7 +45,7 @@ function ModulationMenu({ x, y, sources, current, onSelect, onClose }) {
       ref={ref}
       role="menu"
       aria-label="Modulation"
-      className="flex flex-col bg-surface-secondary border border-fg-16 py-0.5 shadow-lg"
+      className="flex flex-col bg-surface-secondary border border-fg-16 py-0.5 shadow-[var(--kol-menu-shadow)]"
       style={{ position: 'fixed', left: x, top: y, zIndex: 9999, borderRadius: 'var(--kol-radius-4)', minWidth: 100 }}
     >
       <div className="kol-hw-tip text-fg-32 px-2 py-1" style={{ borderBottom: 'var(--kol-hw-line) solid var(--kol-fg-08)' }}>Modulation</div>

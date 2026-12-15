@@ -2,11 +2,6 @@ import { useState } from 'react'
 import { TabsRow } from '@kolkrabbi/kol-component'
 import { AccountForm } from '@kolkrabbi/kol-shell'
 
-/* SIGN IN AND SIGN UP, EVERY WAY THEY APPEAR (FloatingStyleAndSignInDemos, kol-fxr 2026-10-30, canvas Round 3 — user: *"sign in /
- * sign up as rail or overlay, desktop and mobile"*). One stage, three switches: style A / B, desktop / phone, and the
- * presentation — on a desk the column over Home (HubHome's) or a centred overlay; on a phone the box (his layout) or the
- * column. Every form is kol-shell's AccountForm on fxr's data; B is `variant="float"`, nothing hand-rounded. */
-
 const FORMS = {
   in: {
     title: 'Sign in',
@@ -42,9 +37,7 @@ export default function SignIn({ Group }) {
   const b = style === 'B'
   const data = { ...FORMS[form], footer: { ...FORMS[form].footer, onPress: () => setForm(form === 'in' ? 'up' : 'in') }, onSubmit: async () => {} }
   const pickDevice = (d) => { setDevice(d); setWay(WAYS[d][0].id) }
-  /* a column is the same form in A and B — the FloatingStyle wrapper retired for `variant="float"`, which AccountForm's column does not take */
   const column = <AccountForm key={form} {...data} />
-  /* a box: B is the user's phone box; A is the same form on a square surface-secondary box */
   const box = b
     ? <AccountForm key={form} {...data} variant="box" />
     : <div className="rounded-[var(--kol-radius-sm)] bg-surface-secondary p-4"><AccountForm key={form} {...data} /></div>
@@ -59,7 +52,6 @@ export default function SignIn({ Group }) {
           <TabsRow variant="text" tabs={WAYS[device]} value={way} onChange={setWay} />
           <TabsRow variant="text" tabs={[{ id: 'in', label: 'Sign in' }, { id: 'up', label: 'Sign up' }]} value={form} onChange={setForm} />
         </div>
-        {/* the stage: Home's ground and a picture for the stage; 1440 × 900 at half, or a 390 phone */}
         <div className={`relative overflow-hidden bg-surface-primary ${phone ? 'w-[390px] h-[760px]' : 'w-full h-[640px]'}`}>
           {way === 'rail' && <div className="absolute inset-0 bg-surface-secondary" aria-hidden="true" />}
           <img src="/samples/photos/tt-01.jpg" alt="" aria-hidden="true" className={`absolute inset-y-0 right-0 h-full object-cover opacity-55 ${way === 'rail' ? 'left-[min(672px,50%)] w-[calc(100%-min(672px,50%))]' : 'left-0 w-full'}`} />

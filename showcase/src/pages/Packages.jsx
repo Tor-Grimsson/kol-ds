@@ -25,7 +25,6 @@ const APP_NAMES = new Set(APPS.map((a) => a.name))
 const PKG_JSON = import.meta.glob('../../../packages/*/package.json', { eager: true, import: 'default' })
 const CHANGELOGS = import.meta.glob('../../../packages/*/CHANGELOG.md', { eager: true, query: '?raw', import: 'default' })
 
-/* The tiers — ARCHITECTURE §3 */
 const TIER = {
   markdown: 'engine', search: 'engine',
   'media-client': 'client',
@@ -42,22 +41,16 @@ export const PACKAGES = Object.entries(PKG_JSON)
   .sort((a, b) => a.pkg.name.localeCompare(b.pkg.name))
 
 const deps = (pkg) => Object.keys({ ...pkg.dependencies, ...pkg.peerDependencies }).filter((d) => d.startsWith('@kolkrabbi/'))
-/* a package's page from its npm name — null when it is not one of ours */
 const hrefOfName = (name) => { const d = PACKAGES.find((x) => x.pkg.name === name)?.dir; return d ? packageHref(d) : null }
 const usedBy = (name) => PACKAGES.filter((p) => deps(p.pkg).includes(name)).map((p) => p.pkg.name)
 export const packageHref = (dir) => `/packages/${dir}`
-/* a tier is a group in the rail, so it has a page of its own (W3, 2026-09-30) */
 export const tierSlug = (tier) => tier.replace(/\s+/g, '-').toLowerCase()
 export const tierHref = (tier) => `/packages/tier/${tierSlug(tier)}`
 export const tierLabel = (tier) => tier.charAt(0).toUpperCase() + tier.slice(1)
 
-/* WHAT IT IS, in plain English (the showcase review W7, 2026-09-30 — user: *"its like you dont get the
- * point of documentation, you think a version log is documentation, NO its WHAT THE FUCK IS THIS THING
- * and CAN I READ IT IN ENGLISH"*). One authored file per package, `src/package-about/<dir>.md`. */
 const ABOUT = Object.fromEntries(Object.entries(import.meta.glob('../package-about/*.md', { eager: true, query: '?raw', import: 'default' }))
   .map(([path, raw]) => [path.match(/([^/]+)\.md$/)[1], raw.trim()]))
 
-/* the apps that install a package — read off each app's own package.json, so it cannot drift */
 const APP_PKGS = import.meta.glob('../../../apps/*/package.json', { eager: true, import: 'default' })
 const APP_DEPS = Object.entries(APP_PKGS).map(([path, pkg]) => ({
   name: path.match(/apps\/([^/]+)\//)[1],
@@ -67,7 +60,6 @@ export const appsUsing = (name) => APP_DEPS.filter((a) => a.deps.includes(name))
 
 const latestOf = (changelog) => changelog.match(/^##\s+(\d+\.\d+\.\d+)\s*[—-]\s*(\d{4}-\d{2}-\d{2})/m)
 
-/* the package page's document — frontmatter from package.json, the body is what it IS */
 const docOf = ({ dir, pkg, changelog, tier }) => {
   const latest = latestOf(changelog)
   return `---
@@ -87,9 +79,7 @@ tags:
 ${ABOUT[dir] ?? pkg.description ?? ''}
 `
 }
-/* the changelog is its own page now — a version log is a record, not what the package is */
 const changelogOf = ({ pkg, changelog }) => {
-  /* a version heading keeps its `v` — the rail strips a leading number as if it were an order prefix */
   const body = changelog.replace(/^#\s+.*\n/, '').replace(/^## (\d)/gm, '## v$1')
   return `---
 title: ${pkg.name.replace('@kolkrabbi/', '')} changelog
@@ -131,10 +121,7 @@ export function PackagePage() {
   const show = useFrontmatter('page')
   const p = PACKAGES.find((x) => x.dir === dir)
   if (!p) return <Navigate to="/packages" replace />
-  /* THE FAMILY (2026-09-30, the library taxonomy): what the package ships, on the atomic ladder,
-   * and the sets built from it — this was SetFamily at /sets/family/<dir>, a set that was only
-   * one package's components, now the package's own page */
-  const members = TOP_LEVEL.filter((c) => c.family === dir)
+  const members = TOP_LEVEL.filter((c) => c.pkgDir === dir)
   const tiers = CATEGORY_ORDER.map((k) => [k, members.filter((c) => c.category === k)]).filter(([, l]) => l.length)
   const composed = setsOfFamily(dir)
   return (
@@ -149,11 +136,9 @@ export function PackagePage() {
         routes={{ docsIndex: '/packages', components: '/components', docFilePath: () => `packages/${dir}/CHANGELOG.md` }}
       />
       <div className="flex flex-col gap-10 mt-10">
-      {/* INSTALL — the one install idiom (pm tabs over a CodeBlock), copyable (W7) */}
       <DocSection id="install" title="Install">
         <InstallBlock pkg={p.pkg.name} />
       </DocSection>
-      {/* WHO USES IT — the apps and packages that install it, and what it needs (W7) */}
       <DocSection id="used-by" title="Used by">
         <Table width="column" columns={USE_COLUMNS} rows={[
           { id: 'apps', label: 'Apps', items: appsUsing(p.pkg.name).map((n) => ({ label: n, to: APP_NAMES.has(n) ? `/app/${n}` : null })) },
@@ -191,7 +176,6 @@ export function PackagePage() {
 
 const linkCls = 'kol-doc-body underline decoration-fg-16 underline-offset-4 hover:decoration-fg-64'
 
-/* Used by — one row per relation, its members as links (W7) */
 const USE_COLUMNS = [
   { accessor: 'label', header: 'Who', className: 'kol-table-cell-meta-strong' },
   { accessor: 'items', header: 'Names', render: (r) => (r.items.length ? r.items.map((it, i) => (
@@ -199,13 +183,11 @@ const USE_COLUMNS = [
   )) : <span className="text-subtle">none</span>) },
 ]
 
-/* the family table — carried from SetFamily verbatim */
 const FAMILY_COLUMNS = [
   { accessor: 'displayName', header: 'Component', render: (c) => <Link className={linkCls} to={`/components/${c.slug}`}>{c.displayName}</Link> },
   { accessor: 'description', header: 'What it is', className: 'kol-table-cell-meta-strong' },
 ]
 
-/* the DS Table, not a hand-built list (2026-09-30) */
 const PKG_COLUMNS = [
   { accessor: 'name', header: 'Package', render: (p) => <Link className={linkCls} to={packageHref(p.dir)}>{p.pkg.name.replace('@kolkrabbi/', '')}</Link> },
   { accessor: 'version', header: 'Version', render: (p) => <code>{p.pkg.version}</code> },
@@ -216,7 +198,6 @@ export default function Packages() {
   return (
     <div className="flex flex-col gap-10 pb-24">
       <HomeDoc id="packages" />
-      {/* THE WALL (2026-10-01): every package as a card, the landing's format; the tables follow */}
       <DocSection id="wall" title="Every package">
         <LandingWall items={PACKAGES.map((p) => ({ key: p.dir, label: `${p.pkg.name.replace('@kolkrabbi/', '')} · ${p.pkg.version}`, to: packageHref(p.dir), node: (
           <div className="flex flex-col gap-3">

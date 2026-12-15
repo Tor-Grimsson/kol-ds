@@ -5,7 +5,6 @@ import ModalHeader from './ModalHeader.jsx'
 import { usePopover, PopoverPanel } from '../utilities/Popover.jsx'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
-/* the open level a row sits in (MenuFloat); null outside one, where a row's `sub` is ignored as before */
 const Level = (globalThis[Symbol.for('@kolkrabbi/kol-shell/FloatMenuLevel')] ??= createContext(null))
 const FLOAT_ROW = 'w-full justify-start kol-btn-float'
 
@@ -37,12 +36,9 @@ export default function MenuFloatRows({ actions = [], items = [], active, onPick
   const acts = (
     <>
       {actions.map((a) => {
-        /* a row with `sub` inside a MenuFloat opens its level instead of picking — the chevron at the row's end */
         const nests = level && a.sub?.length > 0
-        /* the account row is the ModalHeader (menu-system W4.1) — avatar · title, pressable */
         if (a.avatar && !nests) return <ModalHeader key={a.label} avatar={a.avatar} title={a.label} onClick={() => { onPick?.(a); a.onPress?.() }} />
         return (
-          /* a nesting row draws its own glyph so the label can take the room between it and the chevron; 8 apart, as Button's */
           <Button key={a.label} variant="nav" size="lg" iconLeft={a.checked === undefined && !nests ? a.icon : undefined} iconSize={glyph} iconComponent={iconComponent} disabled={a.disabled}
             className={rowCls} style={nests ? { gap: 8 } : undefined}
             aria-haspopup={nests ? 'menu' : undefined} aria-expanded={nests ? level.isOpen(a) : undefined}
@@ -99,8 +95,6 @@ const rowKey = (r) => r.id ?? r.path ?? r.label
  * @param {ReactNode} [titleActions]  the header's actions slot (RailTrigger's ×)
  */
 export function MenuFloat({ beside = false, cardClass = '', onLeaf, title, titleActions, children }) {
-  /* the open rows, outermost first — `{ row, el }`, `el` the row a beside level hangs off.
-   * ponytail: the row object is kept as opened; a consumer that rebuilds its rows mid-open sees the old `sub` until reopened */
   const [trail, setTrail] = useState([])
   const at = (depth) => ({
     open: (row, el) => setTrail((t) => (t[depth] && rowKey(t[depth].row) === rowKey(row) ? t.slice(0, depth) : [...t.slice(0, depth), { row, el }])),
@@ -126,7 +120,6 @@ export function MenuFloat({ beside = false, cardClass = '', onLeaf, title, title
     </Level.Provider>
   )
 
-  /* the header stays on top while a level replaces the rows; title 12 in, as the rows' labels */
   const head = title != null && title !== false && (
     <Header variant="property" title={title} end={titleActions} className={`pl-3 ${titleActions ? 'pr-1' : 'pr-3'} pt-1 pb-2`} />
   )
@@ -147,15 +140,12 @@ export function MenuFloat({ beside = false, cardClass = '', onLeaf, title, title
   )
 }
 
-/* a nested level's rows — its first row takes the focus when it opens, so the keys carry on in it */
 function LevelRows({ onKeyDown, children }) {
   const ref = useRef(null)
   useEffect(() => { ref.current?.querySelector('button')?.focus({ preventScroll: true }) }, [])
   return <div ref={ref} className="contents" onKeyDown={onKeyDown}>{children}</div>
 }
 
-/* a level beside its row — the + menu's popover: right of the row, 12 off the card (the row sits 6 in), the bottom edges on
- * one line. `kol-float-level` marks it so a parent popover's outside press lets it be */
 function Beside({ anchor, cardClass, children }) {
   const pop = usePopover({ open: true, placement: 'right-end', offset: { mainAxis: 18, crossAxis: 6 }, click: false, dismiss: false, role: 'menu', referenceElement: anchor })
   return <PopoverPanel popover={pop} panel={false} focus={false} className={`kol-float-level ${cardClass}`} style={{ minWidth: 220, maxWidth: 'calc(100vw - 24px)' }}>{children}</PopoverPanel>

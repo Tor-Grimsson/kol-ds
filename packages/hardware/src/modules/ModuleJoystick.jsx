@@ -2,10 +2,6 @@ import { useRef, useCallback } from 'react'
 import Toggle from '../switches/Toggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 
-/* THE JOYSTICK MODULE'S FACE, from kol-fxr's `src/monitor/modules/control/JoystickModule.jsx` (`JoystickPanel`;
- * kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4). The body only, with its pad and slider's pointer handling: the
- * consumer lays it in its `ModuleFrame` (1U) and turns the position into signals. */
-
 /**
  * ModuleJoystick — The body of the Joystick module. Snap and the three outputs, the XY pad (shift locks to one axis)
  * and the Z slider. With snap on, letting go returns the stick to the centre.
@@ -74,14 +70,12 @@ export default function ModuleJoystick({ jack, id, x, y, z, snap, onMove, onZCha
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '100%', padding: '0 4px' }}>
-      {/* XYZ outputs + snap */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
         <Toggle value={snap} onChange={onSnapChange} label="snap" size="sm" horizontal />
         <LabeledJack jackComponent={jack} type="out" port="y" moduleId={id} signalRef={yOutRef} label="a" labelPosition="right" />
         <LabeledJack jackComponent={jack} type="out" port="x" moduleId={id} signalRef={xOutRef} label="b" labelPosition="right" />
         <LabeledJack jackComponent={jack} type="out" port="z" moduleId={id} signalRef={zOutRef} label="c" labelPosition="right" />
       </div>
-      {/* XY pad */}
       <div
         ref={padRef}
         onPointerDown={handleDown}
@@ -104,7 +98,6 @@ export default function ModuleJoystick({ jack, id, x, y, z, snap, onMove, onZCha
           pointerEvents: 'none',
         }} />
       </div>
-      {/* Z slider */}
       <div
         ref={sliderRef}
         onPointerDown={handleSliderDown}

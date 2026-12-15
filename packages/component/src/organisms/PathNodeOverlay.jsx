@@ -56,10 +56,8 @@ export default function PathNodeOverlay(props) {
   return props.engine ? <VectorEdit {...props} /> : <NodeEdit {...props} />
 }
 
-/* ── the vector-edit tool (with an engine) ─────────────────────────── */
-
 /**
- * VectorEdit — editing inside a path, after Figma's vector edit (plan 58, 2026-11-28; the user's shots).
+ * VectorEdit — editing inside a path (plan 58, 2026-11-28; the user's shots).
  *
  * fxr's own from plan 58 W1.1 to 2026-12-09, KOL's again since (PathNodeOverlayVectorTool): anchors and
  * handles over the stage in the 1080-virtual space, screen-constant under zoom, every drag ONE undo entry through
@@ -95,8 +93,8 @@ export default function PathNodeOverlay(props) {
  * @param {Function} select `(id) => void`, to keep this path selected after a cut made another
  * @param {Function} onExit leave node editing
  */
-const VECTOR_ANCHOR = 9   /* screen px, the anchor's diameter */
-const VECTOR_KNOB = 7     /* screen px, a handle end's diamond */
+const VECTOR_ANCHOR = 9
+const VECTOR_KNOB = 7
 
 function VectorEdit({
   layer, viewW, viewH, toVirtual,
@@ -106,16 +104,15 @@ function VectorEdit({
   const edit = useVectorEdit()
   const [drag, setDrag] = useState(null)
   const [cmd, setCmd] = useState(false)
-  const [lasso, setLasso] = useState(null) /* [{x, y}] in layer-local units while a loop is drawn */
+  const [lasso, setLasso] = useState(null)
   const movedRef = useRef(false)
-  const lassoRef = useRef([]) /* the loop's points, read by the mouse-up outside React's render */
-  const nudgeTimer = useRef(null) /* the open arrow-nudge run's commit timer */
+  const lassoRef = useRef([])
+  const nudgeTimer = useRef(null)
 
   const zoom = useContext(CanvasZoomContext)
   const anchor = VECTOR_ANCHOR / zoom
   const knob = VECTOR_KNOB / zoom
 
-  /* latest geometry for the window listeners */
   const nodesRef = useRef(layer.nodes)
   const holesRef = useRef(layer.holes)
   const posRef = useRef({ x: layer.x, y: layer.y })
@@ -126,13 +123,11 @@ function VectorEdit({
   const closed = !!layer.closed
   const nodes = layer.nodes ?? []
 
-  /* the store names this path while it is edited; leaving clears it */
   useEffect(() => {
     setVectorEdit({ layerId: layer.id, tool: 'move', sel: [], handle: null })
     return resetVectorEdit
   }, [layer.id])
 
-  /* Cmd held in Move is Bend (Figma) */
   useEffect(() => {
     const on = (e) => setCmd(e.metaKey || e.ctrlKey)
     const off = () => setCmd(false)
@@ -145,22 +140,18 @@ function VectorEdit({
 
   const local = (e) => { const { vx, vy } = toVirtual(e.clientX, e.clientY); return { x: vx - posRef.current.x, y: vy - posRef.current.y } }
 
-  /* re-origin and write: the box follows the drawn curve */
   const writeNodes = (nextNodes, extra = {}) => {
     const isClosed = 'closed' in extra ? extra.closed : closed
     const norm = normalizePathRings(nextNodes, holesRef.current, isClosed)
     updateLayer(layer.id, {
       nodes: norm.nodes, holes: norm.holes,
       x: posRef.current.x + norm.dx, y: posRef.current.y + norm.dy, w: norm.w, h: norm.h,
-      /* the painted regions' seeds are layer-local too: they move with the re-origin */
       ...(regionsRef.current?.length ? { regions: shiftRegions(regionsRef.current, -norm.dx, -norm.dy) } : {}),
       ...extra,
     })
   }
-  /* one change, one undo entry */
   const commitNodes = (nextNodes, extra) => { beginTransaction(); writeNodes(nextNodes, extra); commitTransaction() }
 
-  /* a cut or an erase left one piece or two: this layer takes the first, a new path the second */
   const commitPieces = (pieces) => {
     if (!pieces.length) return
     beginTransaction()
@@ -176,13 +167,12 @@ function VectorEdit({
     setSel([])
   }
 
-  /* ── drags ─────────────────────────────────────────────────────────── */
   useEffect(() => {
     if (!drag) return undefined
     const onMove = (e) => {
       movedRef.current = true
       const p = local(e)
-      const from = drag.nodes /* the nodes as the drag began */
+      const from = drag.nodes
       let next = from
       if (drag.type === 'anchors') {
         const dx = p.x - drag.at.x, dy = p.y - drag.at.y
@@ -192,7 +182,6 @@ function VectorEdit({
           out: n.out ? { x: n.out.x + dx, y: n.out.y + dy } : null,
         } : n))
       } else if (drag.type === 'pull') {
-        /* handles pulled out of an anchor, symmetric; the anchor stays */
         next = from.map((n, i) => (i === drag.index ? { ...n, out: { x: p.x, y: p.y }, in: { x: 2 * n.x - p.x, y: 2 * n.y - p.y } } : n))
       } else if (drag.type === 'in' || drag.type === 'out') {
         next = from.map((n, i) => {
@@ -211,12 +200,10 @@ function VectorEdit({
       if (movedRef.current) {
         writeNodes(nodesRef.current)
       } else if (drag.type === 'pull') {
-        /* a click with Bend on an anchor: corner or smooth */
         const cur = nodesRef.current, n = cur[drag.index]
         const toggled = (n.in || n.out) ? { ...n, in: null, out: null } : smoothNode(cur, drag.index, closed)
         if (toggled !== n) writeNodes(cur.map((m, i) => (i === drag.index ? toggled : m)))
       } else if (drag.type === 'anchors' && drag.index === 0 && drag.set.size === 1 && !closed && nodesRef.current.length >= 2 && !drag.shift) {
-        /* a plain click on the first anchor of an open path closes it (the pen's gesture) */
         writeNodes(nodesRef.current, { closed: true })
       }
       commitTransaction()
@@ -229,28 +216,23 @@ function VectorEdit({
 
   const begin = (d) => { movedRef.current = false; beginTransaction(); setDrag({ ...d, nodes: nodesRef.current }) }
 
-  /* ── removing ──────────────────────────────────────────────────────── */
   const removeNodes = (set) => {
     const cur = nodesRef.current
     const kept = cur.filter((_, i) => !set.has(i))
-    if (kept.length < 2) return /* a drawable minimum */
+    if (kept.length < 2) return
     commitNodes(kept)
     setSel([])
   }
-  /* one handle goes; the node's mode becomes 'none' so the other side is left as it is */
   const removeHandle = ({ index, side }) => {
     commitNodes(nodesRef.current.map((n, i) => (i === index ? { ...n, [side]: null, mode: 'none' } : n)))
     setSel([index])
   }
 
-  /* Delete and Escape, capture phase: before the editor's delete-layer and deselect */
   useEffect(() => {
     const onKey = (e) => {
       if (e.target?.closest?.('input, textarea, select, [contenteditable]')) return
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); onExit(); return }
-      /* ⇧W: Variable width (Figma's key) */
       if (e.shiftKey && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === 'w') { e.preventDefault(); e.stopPropagation(); setVectorEdit({ tool: 'width', handle: null }); return }
-      /* arrows nudge the selected nodes, 1 unit (10 with Shift); a run within 600 ms is one undo entry (plan 59 4.1) */
       const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]
       if (dir && !e.metaKey && !e.ctrlKey && !e.altKey) {
         const { sel: s } = getVectorEdit()
@@ -278,7 +260,6 @@ function VectorEdit({
     }
   }, [layer.id, closed]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  /* ── presses ───────────────────────────────────────────────────────── */
   const stop = (e) => { e.preventDefault(); e.stopPropagation() }
 
   const onAnchorDown = (i) => (e) => {
@@ -289,7 +270,6 @@ function VectorEdit({
     if (e.shiftKey) { setSel(sel.includes(i) ? sel.filter((x) => x !== i) : [...sel, i]); return }
     const set = sel.includes(i) ? sel : [i]
     setSel(set)
-    /* Alt-drag pulls fresh handles out instead of moving */
     if (e.altKey) { begin({ type: 'pull', index: i }); return }
     begin({ type: 'anchors', index: i, set: new Set(set), at: local(e), shift: e.shiftKey })
   }
@@ -313,7 +293,6 @@ function VectorEdit({
     if (tool === 'erase') { commitPieces(eraseSegment(cur, closed, hit.index)) }
   }
 
-  /* double click a segment in Move: a new node there, shape kept (de Casteljau) */
   const onSegmentDoubleClick = (e) => {
     stop(e)
     if (tool !== 'move') return
@@ -330,7 +309,6 @@ function VectorEdit({
     setSel([hit.index + 1])
   }
 
-  /* double click an anchor in Move: corner or smooth; the anchor never moves */
   const onAnchorDoubleClick = (i) => (e) => {
     stop(e)
     if (tool !== 'move') return
@@ -339,7 +317,6 @@ function VectorEdit({
     if (toggled !== n) commitNodes(cur.map((m, j) => (j === i ? toggled : m)))
   }
 
-  /* ── lasso: a freehand loop over the whole stage ───────────────────── */
   useEffect(() => {
     if (!lasso) return undefined
     const onMove = (e) => { const p = local(e); lassoRef.current = [...lassoRef.current, p]; setLasso(lassoRef.current) }
@@ -357,7 +334,6 @@ function VectorEdit({
     return () => { window.removeEventListener('mousemove', onMove); window.removeEventListener('mouseup', onUp) }
   }, [!!lasso]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  /* a press on the empty stage: Lasso starts its loop, Move clears the selection */
   const onStageDown = (e) => {
     stop(e)
     if (tool === 'lasso') { lassoRef.current = [local(e)]; setLasso(lassoRef.current); return }
@@ -368,7 +344,6 @@ function VectorEdit({
   const cursor = { move: 'default', bend: 'crosshair', cut: 'crosshair', erase: 'crosshair', lasso: 'crosshair', paint: 'crosshair', width: 'crosshair' }[tool]
   const diamond = (x, y) => `${x},${y - knob / 2} ${x + knob / 2},${y} ${x},${y + knob / 2} ${x - knob / 2},${y}`
   const picked = (i, side) => edit.handle?.index === i && edit.handle?.side === side
-  /* the tools that act on the path's own geometry draw the anchors; Paint and Width draw their own marks */
   const nodeTools = tool !== 'paint' && tool !== 'width'
 
   return (
@@ -380,12 +355,9 @@ function VectorEdit({
         style={{ position: 'absolute', inset: 0, zIndex: 120, pointerEvents: 'none' }}
         data-vector-overlay data-vector-tool={tool}
       >
-        {/* a press on the empty stage stays in node editing (Figma): the Lasso starts its loop there, the other tools
-            clear the node selection. Under the path's own marks, so they take their presses first. */}
         <rect x={0} y={0} width={viewW} height={viewH} fill="transparent" style={{ pointerEvents: 'all', cursor }} onMouseDown={onStageDown} data-vector-stage />
         <g transform={`translate(${layer.x} ${layer.y})`}>
           {tool === 'paint' && <PaintLayer engine={engine} layer={layer} zoom={zoom} local={local} updateLayer={updateLayer} beginTransaction={beginTransaction} commitTransaction={commitTransaction} />}
-          {/* an invisible fat stroke is the segment's hit area (~12 screen px) */}
           {nodeTools && (
             <path
               d={pathD(nodes, closed)}
@@ -397,7 +369,6 @@ function VectorEdit({
             />
           )}
           {tool === 'width' && <WidthLayer engine={engine} layer={layer} zoom={zoom} local={local} updateLayer={updateLayer} beginTransaction={beginTransaction} commitTransaction={commitTransaction} />}
-          {/* handle leashes and their ends (Figma's diamonds) */}
           {nodeTools && nodes.map((n, i) => (
             <g key={`h${i}`}>
               {['in', 'out'].map((side) => n[side] && (
@@ -412,7 +383,6 @@ function VectorEdit({
               ))}
             </g>
           ))}
-          {/* anchors (Figma's round ones) */}
           {nodeTools && nodes.map((n, i) => (
             <circle key={`a${i}`}
               cx={n.x} cy={n.y} r={anchor / 2}
@@ -434,18 +404,11 @@ function VectorEdit({
   )
 }
 
-/* THE VECTOR TOOL STRIP (plan 58 W2.1; the user's Figma shot, 2026-11-28): while a path's nodes are edited it floats
-   just above the main toolbar: Move, Lasso, then Paint, Bend, Cut, Erase, then More (Shape builder, Variable width),
-   then X; the active tool is filled. Held Cmd in Move lights Bend for as long as it is held. Drawn through a portal:
-   the overlay that owns it lives inside the zoomed canvas, the strip does not zoom or pan.
-   Shape builder works on several selected shapes, not inside one path: its row leaves node editing and opens it
-   (`kol:shape-builder`, compose/vector/ShapeBuilder.jsx). */
 const GROUPS = [
   [{ id: 'move', icon: 'pointer-node', label: 'Move' }, { id: 'lasso', icon: 'lasso', label: 'Lasso' }],
   [{ id: 'paint', icon: 'paint-bucket', label: 'Paint' }, { id: 'bend', icon: 'bezier', label: 'Bend' }, { id: 'cut', icon: 'scissors', label: 'Cut' }, { id: 'erase', icon: 'eraser', label: 'Erase' }],
 ]
 
-/* the main toolbar's box on screen: the strip sits centred 8 above it */
 function dockRect() {
   let el = document.querySelector('button[aria-label="Select"]')
   while (el && el.getBoundingClientRect().width < 300) el = el.parentElement
@@ -495,9 +458,6 @@ function VectorStrip({ tool, bending, onTool, onExit }) {
   )
 }
 
-/* PAINT (plan 58 W5.1), the overlay's part: with the Paint tool every area the path's line encloses can be pressed.
-   A press fills it with the path's fill colour (a path with no fill takes a light grey); a press on a filled area
-   clears it. One press, one undo entry. Drawn inside the overlay's layer-local group. */
 const FALLBACK = '#D9D9D9'
 
 function PaintLayer({ engine, layer, local, updateLayer, beginTransaction, commitTransaction }) {
@@ -513,7 +473,6 @@ function PaintLayer({ engine, layer, local, updateLayer, beginTransaction, commi
     updateLayer(layer.id, { regions: next })
     commitTransaction()
   }
-  /* largest first, so a small area inside a big one is on top and takes its own press */
   return [...loops].reverse().map((l, i) => (
     <path key={i} d={l.d}
       fill={over === i ? 'color-mix(in srgb, var(--kol-accent-primary) 24%, transparent)' : 'transparent'}
@@ -523,15 +482,11 @@ function PaintLayer({ engine, layer, local, updateLayer, beginTransaction, commi
   ))
 }
 
-/* VARIABLE WIDTH (plan 58 W5.3), the overlay's part: with the tool, drag out from the stroke to set its width at that
-   place (the width is twice the pointer's distance from the line). A width point shows a dot on the line and one on
-   each edge: drag an edge dot to change the width, the middle dot to slide the point along the path, Alt-click any of
-   them to remove the point. Each gesture is one undo entry. Drawn inside the overlay's layer-local group. */
-const DOT = 7 /* screen px */
+const DOT = 7
 
 function WidthLayer({ engine, layer, zoom, local, updateLayer, beginTransaction, commitTransaction }) {
   const { segCount, widthAtPlace } = engine
-  const [drag, setDrag] = useState(null) /* { index, mode: 'width' | 'slide' } into the widths list */
+  const [drag, setDrag] = useState(null)
   const ref = useRef(layer); ref.current = layer
   const closed = !!layer.closed
   const nodes = layer.nodes ?? []
@@ -563,7 +518,6 @@ function WidthLayer({ engine, layer, zoom, local, updateLayer, beginTransaction,
   }, [drag]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const stop = (e) => { e.preventDefault(); e.stopPropagation() }
-  /* a press on the stroke: a new point there, then the drag sets its width */
   const onStroke = (e) => {
     stop(e)
     const p = local(e)
@@ -608,28 +562,21 @@ function WidthLayer({ engine, layer, zoom, local, updateLayer, beginTransaction,
   )
 }
 
-/* ── the one-node editor (no engine): KOL's since 2026-09-03, unchanged ── */
-
-const ANCHOR = 10  /* virtual px */
-const KNOB   = 5    /* virtual px radius */
+const ANCHOR = 10
+const KNOB   = 5
 
 function NodeEdit({
   layer, viewW, viewH, toVirtual,
   updateLayer, beginTransaction, commitTransaction, onExit,
 }) {
   const [selNode, setSelNode] = useState(null)
-  const [drag, setDrag]       = useState(null) /* { type:'anchor'|'in'|'out', index } */
-  const movedRef              = useRef(false)  /* did this drag actually move? */
+  const [drag, setDrag]       = useState(null)
+  const movedRef              = useRef(false)
 
-  /* Chrome renders in virtual px inside the zoomed transform — divide by
-   * zoom so anchors/knobs stay screen-constant instead of vanishing at 25%
-   * and ballooning at 400%. */
   const zoom   = useContext(CanvasZoomContext)
   const anchor = ANCHOR / zoom
   const knob   = KNOB / zoom
 
-  /* Latest layer geometry for the window drag listeners (which close over a
-   * render snapshot otherwise). */
   const nodesRef = useRef(layer.nodes)
   const holesRef = useRef(layer.holes)
   const posRef   = useRef({ x: layer.x, y: layer.y })
@@ -658,13 +605,9 @@ function NodeEdit({
             out: n.out ? { x: n.out.x + dx, y: n.out.y + dy } : null,
           }
         }
-        /* extract — pull symmetric handles out of a corner anchor (the anchor
-         * itself stays put). Gives endpoints / corners bezier handles. */
         if (drag.type === 'extract') {
           return { ...n, out: { x: lx, y: ly }, in: { x: 2 * n.x - lx, y: 2 * n.y - ly } }
         }
-        /* handle drag — set the dragged side; mirror the other around the
-         * anchor unless Alt breaks the tangent. */
         const mirror = { x: 2 * n.x - lx, y: 2 * n.y - ly }
         if (drag.type === 'out') {
           return { ...n, out: { x: lx, y: ly }, in: e.altKey ? n.in : mirror }
@@ -674,9 +617,6 @@ function NodeEdit({
       updateLayer(layer.id, { nodes: next })
     }
     const onUp = () => {
-      /* Only renormalize if the drag actually moved — a bare click (select)
-       * must not write, or the commit's reference-diff sees a "change" and
-       * pushes a junk undo entry. */
       if (movedRef.current) {
         const norm = normalizePathRings(nodesRef.current, holesRef.current)
         updateLayer(layer.id, {
@@ -686,10 +626,6 @@ function NodeEdit({
           w: norm.w, h: norm.h,
         })
       } else if (drag.type === 'anchor' && drag.index === 0 && !layer.closed && nodesRef.current.length >= 2) {
-        /* Plain click on the FIRST anchor of an open path closes it — the
-         * same gesture that closes a draft under the pen tool (≥2 nodes,
-         * matching the pen's close threshold). A real write, so the open
-         * transaction commits it as one history entry. */
         updateLayer(layer.id, { closed: true })
       }
       commitTransaction()
@@ -703,8 +639,6 @@ function NodeEdit({
     }
   }, [drag, layer.id, layer.closed, toVirtual, updateLayer, commitTransaction])
 
-  /* Delete removes the selected node; Escape exits. Capture phase so we beat
-   * the compose-level delete-layer / deselect handlers. */
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape') {
@@ -715,7 +649,7 @@ function NodeEdit({
       if ((e.key === 'Delete' || e.key === 'Backspace') && selNode != null) {
         e.preventDefault(); e.stopPropagation()
         const cur = nodesRef.current
-        if (cur.length <= 2) return  /* keep a drawable minimum */
+        if (cur.length <= 2) return
         const kept = cur.filter((_, i) => i !== selNode)
         const norm = normalizePathRings(kept, holesRef.current)
         beginTransaction()
@@ -738,12 +672,10 @@ function NodeEdit({
     setSelNode(index)
     movedRef.current = false
     beginTransaction()
-    /* Alt-drag on an anchor extracts fresh handles instead of moving it. */
     const t = type === 'anchor' && e.altKey ? 'extract' : type
     setDrag({ type: t, index })
   }
 
-  /* Renormalize + write a node-list change as ONE history entry. */
   const commitNodes = (nextNodes) => {
     const norm = normalizePathRings(nextNodes, holesRef.current)
     beginTransaction()
@@ -756,10 +688,6 @@ function NodeEdit({
     commitTransaction()
   }
 
-  /* Double-click a segment → insert an anchor at the clicked curve point
-   * via de Casteljau split (shape-preserving: the new node takes the split
-   * handles, neighbors' handles trim to the half-curves). Straight segments
-   * insert a handle-less corner node. */
   const onSegmentDoubleClick = (e) => {
     e.preventDefault(); e.stopPropagation()
     const { vx, vy } = toVirtual(e.clientX, e.clientY)
@@ -782,10 +710,6 @@ function NodeEdit({
     setSelNode(best.index + 1)
   }
 
-  /* Double-click an anchor → corner ↔ smooth. Corner drops both handles;
-   * smooth derives mirrored handles from the neighbor chord (~1/3 of each
-   * adjacent segment — same tangent model the mirror-by-default handle drag
-   * maintains). Anchors never move, so bounds are untouched (anchor-only). */
   const onAnchorDoubleClick = (i) => (e) => {
     e.preventDefault(); e.stopPropagation()
     const cur = nodesRef.current
@@ -809,10 +733,6 @@ function NodeEdit({
       style={{ position: 'absolute', inset: 0, zIndex: 120, pointerEvents: 'none' }}
     >
       <g transform={`translate(${layer.x} ${layer.y})`}>
-        {/* invisible fat stroke = segment hit area (~12 screen px, on par
-          * with the anchor hit size). Rendered first so anchors/knobs win
-          * overlapping hits; mousedown swallowed so the stage router doesn't
-          * treat the click as empty-stage (deselect). */}
         <path
           d={pathD(nodes, !!layer.closed)}
           fill="none"
@@ -822,7 +742,6 @@ function NodeEdit({
           onMouseDown={(e) => { e.preventDefault(); e.stopPropagation() }}
           onDoubleClick={onSegmentDoubleClick}
         />
-        {/* handle leashes + knobs */}
         {nodes.map((n, i) => (
           <g key={`h${i}`}>
             {n.in && (
@@ -847,7 +766,6 @@ function NodeEdit({
             )}
           </g>
         ))}
-        {/* anchors */}
         {nodes.map((n, i) => (
           <rect key={`a${i}`}
             x={n.x - anchor / 2} y={n.y - anchor / 2}

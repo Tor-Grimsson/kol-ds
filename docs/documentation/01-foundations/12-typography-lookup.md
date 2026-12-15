@@ -3,7 +3,7 @@ title: Typography lookup
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-12-08
+updated: 2026-12-13
 verified: 2026-09-03
 description: Every type class, with its real values
 aliases:
@@ -31,16 +31,18 @@ The fault line decides which family you want: **`kol-helper-*` is
 `line-height: 1`** and takes single-line chrome only; everything else carries
 leading and takes anything that can wrap. See [[03-typography|type classes]].
 
+**Which sets follow the Style** (Default or Kolbox): `kol-helper-*`, `kol-mono-*`, `kol-ui-*` (but rail-title and brand) and `kol-hw-*` do, drawing mono on Default and Inter on Kolbox at the same sizes; the sans sets follow the font mode, not the Style. The measured table is in [[03-typography|type classes]].
+
 ## Mono
 
 | Class | Family | Size | Line height | Weight | Tracking | Transform |
 |---|---|---|---|---|---|---|
-| `.kol-mono-8` | `mono` | `8px` | 12px | 400 | — | — |
-| `.kol-mono-10` | `mono` | `10px` | 13px | 400 | — | — |
-| `.kol-mono-12` | `mono` | `12px` | 16px | 400 | — | — |
-| `.kol-mono-14` | `mono` | `14px` | 18px | 400 | — | — |
-| `.kol-mono-16` | `mono` | `16px` | 21px | 400 | — | — |
-| `.kol-mono-20` | `mono` | `20px` | 26px | 400 | — | — |
+| `.kol-mono-8` | `var(--kol-type-text-font, mono)` | `8px` | 12px | 400 | — | — |
+| `.kol-mono-10` | `var(--kol-type-text-font, mono)` | `10px` | 13px | 400 | — | — |
+| `.kol-mono-12` | `var(--kol-type-text-font, mono)` | `12px` | 16px | 400 | — | — |
+| `.kol-mono-14` | `var(--kol-type-text-font, mono)` | `14px` | 18px | 400 | — | — |
+| `.kol-mono-16` | `var(--kol-type-text-font, mono)` | `16px` | 21px | 400 | — | — |
+| `.kol-mono-20` | `var(--kol-type-text-font, mono)` | `20px` | 26px | 400 | — | — |
 
 Each reads its [[15-type-ramp|type ramp]] step: 8 T10, 10 L8, 12 L6, 14 L5, 16 L4, 20 L2.
 
@@ -50,20 +52,20 @@ Single-line chrome. Weight 500, no leading, letter-spaced. Each reads its Utilit
 
 | Class | Family | Size | Line height | Weight | Tracking | Transform |
 |---|---|---|---|---|---|---|
-| `.kol-helper-8` | `mono` | `8px` | 1 | 500 | 0.10em | — |
-| `.kol-helper-10` | `mono` | `10px` | 1 | 500 | 0.10em | — |
-| `.kol-helper-12` | `mono` | `12px` | 1 | 500 | 0.06em | — |
-| `.kol-helper-14` | `mono` | `14px` | 1 | 500 | 0.06em | — |
-| `.kol-helper-16` | `mono` | `16px` | 1 | 500 | 0.06em | — |
-| `.kol-helper-20` | `mono` | `20px` | 1 | 500 | 0.06em | — |
+| `.kol-helper-8` | `var(--kol-type-label-font, mono)` | `8px` | 1 | 500 | var(--kol-type-label-ls, 0.10em) | — |
+| `.kol-helper-10` | `var(--kol-type-label-font, mono)` | `10px` | 1 | 500 | var(--kol-type-label-ls, 0.10em) | — |
+| `.kol-helper-12` | `var(--kol-type-label-font, mono)` | `12px` | 1 | 500 | var(--kol-type-label-ls, 0.06em) | — |
+| `.kol-helper-14` | `var(--kol-type-label-font, mono)` | `14px` | 1 | 500 | var(--kol-type-label-ls, 0.06em) | — |
+| `.kol-helper-16` | `var(--kol-type-label-font, mono)` | `16px` | 1 | 500 | var(--kol-type-label-ls, 0.06em) | — |
+| `.kol-helper-20` | `var(--kol-type-label-font, mono)` | `20px` | 1 | 500 | var(--kol-type-label-ls, 0.06em) | — |
 
 ## Mono roles
 
 | Class | Family | Size | Line height | Weight | Tracking | Transform |
 |---|---|---|---|---|---|---|
-| `.kol-mono-heading-03` | `mono` | `heading-03` | 110% | 500 | — | — |
-| `.kol-mono-display-03` | `mono` | `display-03` | 100% | 500 | — | — |
-| `.kol-mono-display-02` | `mono` | `display-02` | 100% | 500 | — | — |
+| `.kol-mono-heading-03` | `var(--kol-type-text-font, mono)` | `heading-03` | 110% | 500 | — | — |
+| `.kol-mono-display-03` | `var(--kol-type-text-font, mono)` | `display-03` | 100% | 500 | — | — |
+| `.kol-mono-display-02` | `var(--kol-type-text-font, mono)` | `display-02` | 100% | 500 | — | — |
 
 ## Sans
 
@@ -86,23 +88,23 @@ Single-line chrome. Weight 500, no leading, letter-spaced. Each reads its Utilit
 
 | Class | Family | Size | Line height | Weight | Tracking | Transform |
 |---|---|---|---|---|---|---|
-| `.kol-doc-eyebrow` | `mono` | `10px` | 1 | 500 | 0.1em | uppercase |
+| `.kol-doc-eyebrow` | `var(--kol-type-text-font, mono)` | `10px` | 1 | 500 | 0.1em | uppercase |
 | `.kol-doc-heading` | `sans-compact` | `heading-03` | 120% | 500 | — | — |
 | `.kol-doc-section-title` | `sans-compact` | `heading-04` | 100% | 500 | — | — |
 | `.kol-doc-lede` | `sans` | `body-01` | 160% | 400 | 0.04em | — |
 | `.kol-doc-body` | `sans` | `body-02` | 160% | 400 | 0.04em | — |
-| `.kol-doc-code` | `mono` | `14px` | 1.6 | 400 | — | — |
+| `.kol-doc-code` | `var(--kol-type-text-font, mono)` | `14px` | 1.6 | 400 | — | — |
 | `.kol-doc-table` | `sans` | `body-02` | 160% | 400 | — | — |
 | `.kol-doc-figure` | `inherit` | — | — | — | — | — |
-| `.kol-doc-caption` | `mono` | `12px` | 16px | 400 | 0.02em | — |
-| `.kol-doc-footer` | `mono` | `10px` | 14px | 400 | 0.02em | — |
+| `.kol-doc-caption` | `var(--kol-type-text-font, mono)` | `12px` | 16px | 400 | 0.02em | — |
+| `.kol-doc-footer` | `var(--kol-type-text-font, mono)` | `10px` | 14px | 400 | 0.02em | — |
 | `.kol-card-title` | `sans-compact` | `heading-05` | 125% | 500 | — | — |
-| `.kol-eyebrow` | `mono` | `12px` | 1 | 500 | 0.06em | uppercase |
-| `.kol-card-kicker` | `mono` | `12px` | 1 | 500 | 0.06em | uppercase |
-| `.kol-card-meta` | `mono` | `12px` | 1 | 500 | 0.06em | — |
-| `.kol-card-excerpt` | `mono` | `14px` | 18px | 400 | — | — |
-| `.kol-card-value` | `mono` | `16px` | 22px | 500 | — | — |
-| `.kol-card-tag` | `mono` | `10px` | 1 | 500 | 0.1em | uppercase |
+| `.kol-eyebrow` | `var(--kol-type-text-font, mono)` | `12px` | 1 | 500 | 0.06em | uppercase |
+| `.kol-card-kicker` | `var(--kol-type-text-font, mono)` | `12px` | 1 | 500 | 0.06em | uppercase |
+| `.kol-card-meta` | `var(--kol-type-text-font, mono)` | `12px` | 1 | 500 | 0.06em | — |
+| `.kol-card-excerpt` | `var(--kol-type-text-font, mono)` | `14px` | 18px | 400 | — | — |
+| `.kol-card-value` | `var(--kol-type-text-font, mono)` | `16px` | 22px | 500 | — | — |
+| `.kol-card-tag` | `var(--kol-type-text-font, mono)` | `10px` | 1 | 500 | 0.1em | uppercase |
 | `.kol-hw-label` | `mono` (kolbox: the ui label font) | `8px` (kolbox 11) | 1 | 500 | — | — |
 | `.kol-hw-tip` | `mono` (kolbox: the ui label font) | `10px` (kolbox 11) | 1 | 500 | — | — |
 | `.kol-hw-head` | `mono` (kolbox: the ui section font) | `12px` (kolbox 11) | 1 | 500 | — | — |
@@ -130,6 +132,3 @@ Mobile values. Display and `heading-01` step up at 768 and 1280 — see
 | `--kol-text-body-01` | `16px` |
 | `--kol-text-body-02` | `14px` |
 | `--kol-text-body-03` | `12px` |
-| `--kol-text-display-tight-01` | `96px` |
-| `--kol-text-display-tight-02` | `64px` |
-| `--kol-text-display-tight-03` | `48px` |

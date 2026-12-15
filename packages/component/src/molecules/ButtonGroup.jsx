@@ -28,9 +28,9 @@
  *   16 as a row) rather than reachable, so there is nothing to reach for.
  * @param {ReactNode} children  the Buttons
  *
- * layout="joined" — N-way segmented control. Joined cells sharing one outer stroke; thin dividers
- * between cells; no gap. Active cell fills with surface-secondary + text-emphasis, inactive is
- * text-meta with hover lifting. Chrome comes from .kol-seg* in kol-theme (NOT Tailwind utilities —
+ * layout="joined" — N-way segmented control. A horizontal pick-one with no `variant` and no `tone` draws TabsRow's
+ * track (2026-12-15); new code uses `TabsRow variant="track" choice`. The rest (vertical, an action strip, a set tone)
+ * is joined cells sharing one outer stroke, thin dividers between them, the active cell on the strong field. Chrome comes from .kol-seg* in kol-theme (NOT Tailwind utilities —
  * those never generate from package sources).
  *
  *   <ButtonGroup layout="joined"
@@ -85,6 +85,8 @@
  *               selected cell on `--kol-surface-sunken` / `fg-96`, rest cells as the default paints
  *               them; `filled` and `tonal` keep their own selected law. Through `toneClass`, so a
  *               `kol-tone-sunken` wrapper reaches it too. Unset = inherit.
+ *   vertical  — the cells stack in a column, each at the size's height, a rule between them (apps/chess's time
+ *               control, plan-2026-12-13-chess-ui-match 3.5); ↑/↓ move as ←/→ do
  *   ariaLabel — accessible name for the group
  *   className — additional classes on the outer shell
  *   variant="icons" — the icon group (kolbox's IconGroup, a plain variant since plan-2026-11-29-one-set-fold W3 run 2):
@@ -92,8 +94,7 @@
  *               (the track). Chrome in kol-theme `.kol-btn-group--icons`, its look `--kol-btn-group-*`
  *   variant="track" — a choice that stays, drawn on the tab track (TabsRow `variant="track"`'s sm track and cells):
  *               `options` `[{ value, label, disabled? }]`, the picked cell lit and aria-pressed, `ariaLabel` names it
- *   variant="kolbox" | "folio" — accepted (on the retirement ledger): without `value` they draw `icons`, with one `track`.
- *               Folio's own segmented row and frameless tool row went to `_tmp/2026-11-29-one-set-fold/ButtonGroup.pre-w3b.jsx`
+ *   Folio's own segmented row and frameless tool row went to `_tmp/2026-11-29-one-set-fold/ButtonGroup.pre-w3b.jsx`
  */
 import { Fragment } from 'react'
 import { toneClass } from '../utilities/tone.js'
@@ -125,16 +126,6 @@ export default function ButtonGroup({ layout = 'row', align = 'center', title, c
       {title && <h3 className="kol-sans-heading-05 text-emphasis mb-6">{title}</h3>}
       <div
         className={[
-          /* THE GAP IS TWO JOBS, NOT ONE (ButtonGroupResponsiveGap, kol-website
-           * 2026-08-31). The group changes axis at `sm`, so a single `gap-4` was
-           * doing horizontal separation between two side-by-side buttons AND
-           * vertical separation between two full-width stacked ones. Those do not
-           * want the same number: 16 reads too open stacked (user: "16 is way too
-           * big, at least lets see 8 or 12"), and 8 is what looks right on device.
-           * A responsive default rather than a prop — the stacked case IS the
-           * narrow viewport, so the value is pickable once instead of per
-           * consumer. The row keeps today's 16 and nothing moves at `sm` and up.
-           * `stack` keeps the stacked half at every width. */
           layout === 'stack' ? 'flex flex-col gap-2' : 'flex flex-col gap-2 sm:flex-row sm:gap-4 sm:items-center',
           layout === 'stack' ? '' : JUSTIFY[align] || JUSTIFY.center,
         ].filter(Boolean).join(' ')}
@@ -145,14 +136,6 @@ export default function ButtonGroup({ layout = 'row', align = 'center', title, c
   )
 }
 
-/* layout="joined" variant="icons" (kolbox's IconGroup, W31.2 batch 3, 2026-11-18; a plain variant since plan-2026-11-29-one-set-fold
- * W3 run 2). Each option is its own action, an icon Button (`{ icon, ariaLabel, pressed, onPress }`): no `value`, every
- * option lights by its own `pressed`. Unset tone: each glyph in its own cell on the group's fill, 1px apart so the ground
- * shows between them, radius 4 on the group's outer corners only. `tone="sunken"`: square cells the group's height side
- * by side on the fill, the pressed cell (aria-pressed only) the ground inside the group's line, the others bare. Chrome
- * in kol-theme `.kol-btn-group--icons`, its look `--kol-btn-group-*` (kolbox: the field fill, the one edge, the control
- * height). `dividerBefore` on an option puts the group's rule before its cell (`.kol-btn-group-rule`: none unless a theme
- * draws it; the media explorer's tools on Default, plan-2026-12-06-media-explorer-back 10.4). */
 function JoinedIcons({ options, tone, className }) {
   const sunken = tone === 'sunken'
   return (
@@ -168,27 +151,23 @@ function JoinedIcons({ options, tone, className }) {
   )
 }
 
-/* layout="joined" variant="track": RETIRED into TabsRow `variant="track" choice` (2026-12-06, retirement ledger). A pick-one is
- * a segmented control, not a button group, and this was a second copy of TabsRow's sm track that drifted (its cells ran to the
- * edge). Until callers move, it draws through TabsRow's `TabsTrack`, so there is one cell in one place. */
-const JoinedTrack = ({ value, onChange, options, ariaLabel, className }) => (
-  <TabsTrack choice tabs={options} value={value} onChange={onChange} ariaLabel={ariaLabel} className={className} />
+const JoinedTrack = ({ value, onChange, options, size, fill, ariaLabel, className }) => (
+  <TabsTrack choice fill={fill} size={size} tabs={options} value={value} onChange={onChange} ariaLabel={ariaLabel} className={className} />
 )
 
-/* the old theme words: accepted, `icons` without a value, `track` with one (W3 run 2, on the retirement ledger) */
-const THEME_WORDS = ['kolbox', 'folio']
-
-/* layout="joined" — the segmented control (SegmentedToggle's implementation, moved here 2026-11-06) */
-function Joined({ value, onChange, options = [], variant: variantProp = 'default', size = 'md', tone = 'default', ariaLabel, className = '' }) {
-  const variant = THEME_WORDS.includes(variantProp) ? (value == null ? 'icons' : 'track') : variantProp
+function Joined({ value, onChange, options = [], variant: variantProp = 'default', size = 'md', tone = 'default', vertical = false, ariaLabel, className = '' }) {
+  const variant = variantProp
   if (variant === 'icons') return <JoinedIcons options={options} tone={tone} className={className} />
   if (variant === 'track') return <JoinedTrack value={value} onChange={onChange} options={options} ariaLabel={ariaLabel} className={className} />
-  const cellType = { xs: 'kol-mono-8', sm: 'kol-mono-12', md: 'kol-mono-14', lg: 'kol-mono-16' }[size]
+  const cellType = `kol-control-${size}`
   const stateless = value == null
+  if (variant === 'default' && tone === 'default' && !vertical && !stateless) {
+    return <JoinedTrack value={value} onChange={onChange} options={options} size={size === 'lg' ? 'md' : 'sm'} fill={/(^|\s)w-full(\s|$)/.test(className) ? undefined : false} ariaLabel={ariaLabel} className={className} />
+  }
   const focusIdx = Math.max(0, options.findIndex((opt) => opt.value === value))
 
   const handleKeyDown = (e) => {
-    if (stateless) return // plain button row — Tab moves focus, arrows do nothing
+    if (stateless) return
     const dir = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key]
     if (!dir || !options.length) return
     e.preventDefault()
@@ -202,19 +181,19 @@ function Joined({ value, onChange, options = [], variant: variantProp = 'default
     e.currentTarget.children[next]?.focus()
   }
 
-  /* the default draws borderless — the sunken tone — unless a tone is asked for; `outlined` keeps the stroke */
-  const resolvedTone = variant === 'default' && tone === 'default' ? 'sunken' : tone
   return (
     <div
       role={stateless ? 'group' : 'radiogroup'}
       aria-label={ariaLabel}
+      aria-orientation={vertical ? 'vertical' : undefined}
       onKeyDown={handleKeyDown}
       className={[
         'kol-seg',
         (variant === 'filled' || variant === 'tonal') && 'kol-seg--filled',
         variant === 'tonal' && 'kol-seg--tonal',
         size !== 'md' && `kol-seg--${size}`,
-        toneClass(resolvedTone),
+        vertical && 'kol-seg--vertical',
+        toneClass(tone),
         className,
       ].filter(Boolean).join(' ')}
     >

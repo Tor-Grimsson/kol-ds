@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 22 across 14 files in 5 apps
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-website`
+- **Real-world usages found:** 22 across 14 files in 4 apps
 - **Weighted inbound:** 44★ across 14 edges — 2×4★ · 12×3★
-- **Used in:** kol-atlas, kol-branding, kol-chess, kol-fxr, kol-website
+- **Used in:** kol-atlas, kol-branding, kol-chess, kol-website
+- **Drawn by:** DocumentationReader, KindPreview, MarkdownBody, MarkdownPage, PortableTextRenderer, which reach kol-fxr, kol-hq, kol-mirror, kol-monitor
 
 ## Who depends on this
 
@@ -22,8 +25,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/export/export-panel.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/icons/favicon-generator.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/logo/logo-export-panel.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-styleguide/src/MarkdownPage.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/lab/ModalLab.jsx` |
-| 3 | 1 | `kol-chess/src/database/LearnTab.jsx` |
 | … | | _2 more_ |
 
 ## Import
@@ -53,14 +56,15 @@ From `kol-branding/apps/brand/src/lab/App.jsx`:
 <CodeBlock filename="drafts/kolkrabbi.js" language="javascript" code={`export default ${JSON.stringify(draft, null, 2)}\n`} />
 ```
 
-From `kol-fxr/src/writer/Writer.jsx`:
-
-```jsx
-<CodeBlock variant="folio" {...fence} dark={dark} />
-```
-
 From `kol-website/apps/web/src/components/workshop/docs/DocumentationReader.jsx`:
 
 ```jsx
 <CodeBlock code={block.lines.join('\n')} language={block.lang} />
+```
+
+From `kol-chess/src/play/BotPage.jsx`:
+
+```jsx
+<CodeBlock language="python" filename="train/prepare.py" size="sm"
+          code={excerpt(prepareSrc, 'samples_from')} />
 ```

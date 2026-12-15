@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { DocsRail } from '@kolkrabbi/kol-shell'
 
-/* a docs page's left rail: the filter, a section, two groups */
 const SECTIONS = [
   { label: 'Guide', groups: [
     { slug: 'start', title: 'Getting started', icon: 'play', pages: [

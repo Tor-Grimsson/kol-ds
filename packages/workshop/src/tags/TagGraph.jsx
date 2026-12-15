@@ -47,9 +47,7 @@ const defaultTagHref = (tag) => `/workshop/design-system/documentation?tag=${enc
 
 const radiusOf = (d) => Math.max(5, Math.min(14, 4 + Math.sqrt(d.count) * 2.2))
 const fillOf = (d) => {
-  /* a doc is not a tag: one neutral ink, an orphan fainter still */
   if (d.type === 'file') return d.orphan ? 'var(--kol-oq-24)' : 'var(--kol-oq-48)'
-  /* palette tokens, not copies; `dark` is a surface role with no palette entry */
   const key = getTagColor(d.id)
   return key === 'dark' ? 'var(--kol-surface-on-primary)' : `var(--kol-palette-${key}, var(--kol-palette-teal))`
 }
@@ -67,7 +65,6 @@ const TagGraph = ({ docs, activeTag, onTagClick, allDocs, tagHref = defaultTagHr
   activeRef.current = activeTag
 
   const sourceDocs = allDocs || docs
-  /* the engine's graph (kol-search `tagGraph`, 2026-09-29) over the docs' tags */
   const graphData = useMemo(() => indexGraph(
     sourceDocs.map((d) => ({ id: d.id, tags: d.metadata?.tags ?? [], title: d.metadata?.title ?? d.title, href: d.href })),
     { files, orphans, filter },
@@ -86,7 +83,6 @@ const TagGraph = ({ docs, activeTag, onTagClick, allDocs, tagHref = defaultTagHr
     return () => ro.disconnect()
   }, [])
 
-  /* ── THE LAYOUT — once per data and size ─────────────────────────────────── */
   useEffect(() => {
     if (!svgRef.current || graphData.nodes.length === 0) return
     const { width, height } = dimensions
@@ -99,20 +95,16 @@ const TagGraph = ({ docs, activeTag, onTagClick, allDocs, tagHref = defaultTagHr
     const zoom = d3.zoom().scaleExtent([0.3, 4]).on('zoom', (e) => g.attr('transform', e.transform))
     svg.call(zoom).on('dblclick.zoom', null)
 
-    /* the drawn radius: a tag by its count, a doc small and fixed, both by the display scale */
     const R = (d) => (d.type === 'file' ? 4 : radiusOf(d)) * nodeScale
     const nodes = graphData.nodes.map((d) => ({ ...d }))
     const links = graphData.edges.map((d) => ({ ...d }))
     const maxW = d3.max(links, (l) => l.weight) || 1
     const counts = nodes.filter((d) => d.type !== 'file').map((d) => d.count).sort((a, b) => b - a)
-    /* the eight biggest tags keep their label at rest; the rest show on focus */
     const labelFloor = counts[Math.min(7, counts.length - 1)] ?? 0
 
-    /* neighbours, for focus */
     const near = new Map(nodes.map((d) => [d.id, new Set([d.id])]))
     for (const l of graphData.edges) { near.get(l.source)?.add(l.target); near.get(l.target)?.add(l.source) }
 
-    /* seed on a phyllotaxis spiral, biggest first — deterministic, and already roughly in place */
     const cx = width / 2
     const cy = height / 2
     ;[...nodes].sort((a, b) => b.count - a.count).forEach((d, i) => {
@@ -134,7 +126,6 @@ const TagGraph = ({ docs, activeTag, onTagClick, allDocs, tagHref = defaultTagHr
       .velocityDecay(0.38)
       .alphaDecay(0.035)
       .stop()
-    /* settle before the first frame — it opens composed, not exploding */
     for (let i = 0; i < 260; i++) sim.tick()
 
     const link = g.append('g').attr('class', 'links').selectAll('line').data(links).enter().append('line')
@@ -158,7 +149,7 @@ const TagGraph = ({ docs, activeTag, onTagClick, allDocs, tagHref = defaultTagHr
       .attr('dy', (d) => R(d) + 12)
       .attr('text-anchor', 'middle')
       .attr('fill', 'var(--kol-fg-72)')
-      .attr('font-family', 'var(--kol-font-family-mono)')
+      .attr('font-family', 'var(--kol-type-text-font, var(--kol-font-family-mono))')
       .attr('font-size', '9px')
       .attr('pointer-events', 'none')
       .attr('opacity', 0)
@@ -170,7 +161,6 @@ const TagGraph = ({ docs, activeTag, onTagClick, allDocs, tagHref = defaultTagHr
     place()
     sim.on('tick', place)
 
-    /* ── the resting look, and a focus — both tweened ── */
     const restLabel = (d) => (labels === 'all' ? 1 : labels === 'none' ? 0 : d.type !== 'file' && d.count >= labelFloor ? 1 : 0)
     const paint = (focusId) => {
       const lit = focusId ? near.get(focusId) : null
@@ -200,7 +190,6 @@ const TagGraph = ({ docs, activeTag, onTagClick, allDocs, tagHref = defaultTagHr
         },
         overwrite: 'auto',
       })
-      /* the stroke is SET, not tweened — two color-mix()/var() strings do not interpolate */
       link.attr('stroke', (l) => {
         const id = focusId ?? act
         return id && (l.source.id === id || l.target.id === id) ? ACCENT : EDGE
@@ -208,7 +197,6 @@ const TagGraph = ({ docs, activeTag, onTagClick, allDocs, tagHref = defaultTagHr
       circle.attr('stroke', (d) => (d.id === act ? ACCENT : 'var(--kol-surface-primary)'))
     }
 
-    /* ── the entrance: edges fade, nodes grow from the centre outward, the view eases to fit ── */
     const dist = (d) => Math.hypot(d.x - cx, d.y - cy)
     const maxDist = d3.max(nodes, dist) || 1
     gsap.to(link.nodes(), { duration: t(DURATION.zoom), ease: EASE.houseGsap, opacity: 0.35 })
@@ -229,7 +217,6 @@ const TagGraph = ({ docs, activeTag, onTagClick, allDocs, tagHref = defaultTagHr
     const fit = d3.zoomIdentity.translate(width / 2, height / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2)
     svg.transition().duration(reduced ? 0 : DURATION.zoom).ease(d3.easeCubicInOut).call(zoom.transform, fit)
 
-    /* ── interaction ── */
     node
       .on('click', (event, d) => {
         event.stopPropagation()
@@ -253,7 +240,6 @@ const TagGraph = ({ docs, activeTag, onTagClick, allDocs, tagHref = defaultTagHr
     }
   }, [graphData, dimensions, navigate, onTagClick, onFileClick, tagHref, labels, nodeScale, linkScale])
 
-  /* ── an active-tag change re-paints; it never rebuilds the layout ── */
   useEffect(() => { sceneRef.current?.paint(null) }, [activeTag])
 
   if (graphData.nodes.length === 0) {

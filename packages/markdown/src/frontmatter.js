@@ -65,7 +65,6 @@ export function splitFrontmatter(raw = '') {
   return { has: true, fields, body: raw.slice(match[0].length) }
 }
 
-/* bare when YAML reads it back as the same string; quoted otherwise (a colon, a leading #, quotes) */
 const yamlScalar = (v) => (/^[\w./@+-][\w ./@+,-]*$/.test(v) || v === '' ? v : JSON.stringify(v))
 
 export function joinFrontmatter(fields, body = '') {

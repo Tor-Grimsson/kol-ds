@@ -23,8 +23,6 @@ const Notes = () => (
   <SpecimenFooterGroup title="Notes" showTitle={false} notes={[{ label: 'NOTE 1', text: NOTE }, { label: 'NOTE 2', text: NOTE }]} />
 )
 
-/* the six views of Figma Previews (2153:1973): the table alone, the font card, the mono card, the font sheet with its
- * footer, the display and ramp with the footer, and the same with the weights hanging outside the frame */
 export default function SpecimenSet() {
   const inter = useMemo(() => ({ ...INTER, tracking: interTracking() }), [])
   const rampRows = useMemo(rampTableRows, [])
@@ -44,7 +42,6 @@ export default function SpecimenSet() {
   )
 
   return (
-    /* laid out as the Figma section is: the table, the card column, the ramp, the ramp with weights */
     <div className="flex items-start gap-20 overflow-x-auto p-20">
       <SpecimenSheet showContent={false} footer={rampFooter} />
       <div className="flex flex-col gap-20">
@@ -64,8 +61,6 @@ export default function SpecimenSet() {
       </div>
       <SpecimenSheet content={rampContent} footer={rampFooter} />
       <SpecimenSheet content={rampContent} footer={rampFooter} showAside aside={<SpecimenRamp weights font={inter} />} />
-      {/* the library's sans set (node 2261:37816, its 1832 wide frame, light): Special Gothic on the ramp, from the
-        * kol-sans-<step> classes */}
       <div data-theme="light" className="w-[1832px] shrink-0 bg-surface-primary">
         <SpecimenRamp font={SPECIAL_GOTHIC} />
       </div>

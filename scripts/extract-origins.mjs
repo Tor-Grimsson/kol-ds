@@ -4,7 +4,7 @@
  * processed specs (wave-4 imported-from history, 2026-07-30).
  *
  * Every component that entered the DS through the lobby flow has a spec in
- * lobby/done/ whose frontmatter records where it came from and when:
+ * .kol/llm-context/lobby-history/done/ whose frontmatter records where it came from and when:
  *
  *   component: ArticleCard
  *   source: kol-monorepo/apps/web/src/components/prose/cards/ArticleCard.jsx#L1-L53
@@ -24,7 +24,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
-const DONE = join(REPO, 'lobby/done')
+const DONE = join(REPO, '.kol/llm-context/lobby-history/done')
 const OUT = join(REPO, 'showcase/src/usage/component-origins.json')
 
 const fm = (raw, key) => {
@@ -39,7 +39,6 @@ if (existsSync(DONE)) {
     const component = fm(raw, 'component')
     const source = fm(raw, 'source')
     if (!component || !source) continue
-    /* repo = first segment, split on path OR space ("kol-website apps/…") */
     const repo = source.split(/[/\s]/)[0]
     origins[component] = { repo, source, date: fm(raw, 'date') }
   }

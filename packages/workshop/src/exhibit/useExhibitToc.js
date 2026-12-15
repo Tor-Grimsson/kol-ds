@@ -18,12 +18,9 @@ import ExhibitSidebar from './ExhibitSidebar.jsx'
 export default function useExhibitToc(props = {}) {
   const setTocContent = useContext(ShellTocContext)
 
-  /* Content, not identity — see the note above. */
   const key = JSON.stringify([props.sections ?? [], props.links ?? [], props.basePath, props.actions])
 
   useLayoutEffect(() => {
-    /* Outside a ShellLayout the context defaults to null; a page rendered
-     * standalone (a test, a preview route) must not throw over its rail. */
     if (!setTocContent) return undefined
     setTocContent(createElement(ExhibitSidebar, props))
     return () => setTocContent(null)

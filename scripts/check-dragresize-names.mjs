@@ -16,8 +16,6 @@
 import assert from 'node:assert/strict'
 import { buildNames } from '../packages/framework/src/useDragResize.js'
 
-/* The literal 0.17.0 contract, transcribed from the pre-generalisation source
- * — NOT re-derived from buildNames, or the check would pass by construction. */
 const SHIPPED = {
   stateKey: 'kol-sidenav',
   widthKey: 'kol-sidenav-w',
@@ -33,8 +31,6 @@ const SHIPPED = {
 assert.deepEqual(buildNames('kol-sidenav'), SHIPPED,
   'DEFAULT TOKEN DRIFTED — SideNav would go inert on every consumer')
 
-/* The inspector rail the ticket asked for, so a typo in the derivation
- * surfaces here rather than as a dead gesture in an editor. */
 const rail = buildNames('kol-rail')
 assert.equal(rail.wVar, '--kol-rail-w')
 assert.equal(rail.collapsedAttr, 'data-rail')
@@ -42,8 +38,6 @@ assert.equal(rail.draggingAttr, 'data-rail-dragging')
 assert.equal(rail.stateKey, 'kol-rail')
 assert.equal(rail.widthKey, 'kol-rail-w')
 
-/* A token without the kol- prefix must not produce `data-` with nothing after
- * it — the attribute would be unselectable. */
 assert.equal(buildNames('inspector').collapsedAttr, 'data-inspector')
 
 console.log('check-dragresize-names: clean — default token byte-identical to 0.17.0')

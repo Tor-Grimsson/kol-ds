@@ -25,10 +25,8 @@
 const LEDE = 'Section lede — a larger paragraph used to introduce a section and establish tone before the body copy begins.'
 const INDENT = 'Indented passage. Used for tangential copy, contextual notes, or nested argument that supports the main line.'
 
-/* block → the collection's own class. `null` = the collection styles the bare element (prose's element sheet). */
 const COLLECTIONS = {
   prose: {
-    /* carried through verbatim from the one-block version, so `prose` renders exactly as before */
     root: 'kol-prose', h1: null, h2: null, h3: null, h4: null, lede: 'kol-sans-body-01 text-strong mb-6', body: null,
     quote: null, indent: 'kol-prose-indented', code: 'bg-ui-field border border-ui-line',
     pullout: 'kol-prose-pullout kol-helper-12 tracking-widest text-body', list: null,
@@ -57,12 +55,22 @@ export default function ProsePreview({ collection = 'prose', h1, paragraph, code
       <p className={k('pullout')}>Pullout — {pullout}</p>
       <ul className={k('list')}>
         <li>Unordered list — item one</li>
-        <li>Item two</li>
+        <li>Item two
+          <ul>
+            <li>Nested item</li>
+            <li>Nested item</li>
+          </ul>
+        </li>
         <li>Item three</li>
       </ul>
       <ol className={k('list')}>
         <li>Ordered list — item one</li>
-        <li>Item two</li>
+        <li>Item two
+          <ol>
+            <li>Nested item</li>
+            <li>Nested item</li>
+          </ol>
+        </li>
         <li>Item three</li>
       </ol>
     </div>

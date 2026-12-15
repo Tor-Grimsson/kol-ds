@@ -6,7 +6,6 @@ export const variants = ['nav', 'property', 'modal', 'settings']
 
 const noop = () => {}
 
-/* the one header, each variant with the toggles it wears in place */
 export default function HeaderPreview({ variant = 'property' }) {
   const props = {
     nav: { icon: 'grid', title: 'Workspace', onSwitch: noop, onCollapseV: noop },

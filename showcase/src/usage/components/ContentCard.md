@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 13 across 12 files in 4 apps
-- **Weighted inbound:** 36★ across 12 edges — 12×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-fxr` `used-by/kol-monitor` `used-by/kol-website`
+- **Origin:** `kol-client-hrafn/apps/web/src/components/site/ProjectCard.jsx#L38-L52`
+- **Real-world usages found:** 17 across 16 files in 4 apps
+- **Weighted inbound:** 48★ across 16 edges — 16×3★
 - **Used in:** kol-branding, kol-fxr, kol-monitor, kol-website
+- **Drawn by:** CatalogHome, CatalogLibrary, CatalogPage, CatalogSearch, CategoryPage, ContentItem, MediaInspector, ParallaxShelf, PrintsGrid, StudioCreate, StudioCreateAction, which reach kol-atlas, kol-hq, kol-mirror
 
 ## Who depends on this
 
@@ -15,15 +19,16 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 2 | `kol-monitor/src/pages/dev/CardFlipPage.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/App.jsx` |
 | 3 | 1 | `kol-branding/apps/site/src/pages/BrandGuide.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-resume/src/pages/ResumeLibrary.jsx` |
 | 3 | 1 | `kol-fxr/src/pages/DevCards.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src-c/components/foundry/TypefaceLibraryGridWithVariables.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src-c/routes/foundry/FoundryInfo.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/brand/pages/IconsGallery.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/pages/Prints.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/components/content/ParallaxShelf.jsx` |
+| 3 | 1 | `kol-website/apps/web/src/components/foundry/TypefaceLibraryGridWithVariables.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/components/sections/shared/StackLatest.jsx` |
-| 3 | 1 | `kol-website/apps/web/src/routes/Stack.jsx` |
-| 3 | 1 | `kol-website/apps/web/src/routes/Work.jsx` |
-| 3 | 1 | `kol-website/apps/web/src/routes/WorkDetail.jsx` |
-| 3 | 1 | `kol-website/apps/web/src/routes/prints/PrintsGrid.jsx` |
+| … | | _4 more_ |
 
 ## Import
 
@@ -56,17 +61,18 @@ From `kol-monitor/src/pages/dev/CardFlipPage.jsx`:
                 />
 ```
 
-From `kol-website/apps/record/src/brand/pages/IconsGallery.jsx`:
+From `kol-website/apps/foundry/src-c/components/foundry/TypefaceLibraryGridWithVariables.jsx`:
 
 ```jsx
 <ContentCard
-                  key={item.name}
-                  variant="catalog"
-                  ratio="auto"
-                  plateRule={false}
-                  title={copied === item.name ? 'copied!' : item.name}
-                  detail={item.group}
-                  media={<Glyph name={item.name} size={size} bgLight={bgLight} guide={guide} />
+                key={typeface.link}
+                variant="typeface"
+                title={typeface.name}
+                body={typeface.styles}
+                href={base + typeface.link}
+                onNavigate={go(typeface.link)}
+                media={
+                  <div className="w-
 ```
 
 From `kol-fxr/src/pages/DevCards.jsx`:

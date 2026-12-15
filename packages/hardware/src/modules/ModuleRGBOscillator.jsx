@@ -2,12 +2,8 @@ import Toggle from '../switches/Toggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 
-/* THE RGB OSCILLATOR MODULE'S FACE, from kol-fxr's `src/monitor/modules/generators/RGBOscillatorModule.jsx`
- * (`RGBOscillatorPanel`; kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its
- * `ModuleFrame` and keeps the oscillators, their state and the patch wiring (`jack`, its wired jack). */
-
 /**
- * ModuleRGBOscillator — The body of the RGB module: per channel the osc and scl toggles, an input jack, the rate knob
+ * ModuleRGBOscillator — The RGB module's body. The body of the RGB module: per channel the osc and scl toggles, an input jack, the rate knob
  * and an output jack; then the clock and colour jacks.
  *
  * @param {ElementType} jack  the consumer's wired jack

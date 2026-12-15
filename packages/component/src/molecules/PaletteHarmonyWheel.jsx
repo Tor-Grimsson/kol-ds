@@ -6,48 +6,6 @@ import { HARMONIES, harmonyById, harmonyColors, normHue, reHueSlots } from '../h
  * colorMath support module in hooks/ — but belongs beside its siblings
  * SpectrumControls / SwatchControls, not down in atoms. */
 
-/*
- * PaletteHarmonyWheel — a hue ring with a draggable base-hue handle and
- * satellite markers at the active harmony's scheme hues. Dragging (or the
- * arrow keys) rotates the base hue; every change emits the full set of
- * harmony colors so the caller never re-derives them.
- *
- * The scheme table is DATA-INJECTED (`harmonies`, defaulting to the shared
- * HARMONIES); saturation/lightness of the generated colors are injected too,
- * so this stays a pure hue picker — the caller owns S/L.
- *
- * Controlled on `hue`; `onChange({ hue, colors })` fires on press, drag, and
- * arrow keys. `colors` is one hex per role offset of the active harmony
- * (see colorMath.harmonyColors), matching the satellite markers 1:1.
- *
- * PASS `slots` IF YOU ALREADY HAVE A PALETTE (2026-09-03,
- * `editor-set-is-behind-its-source`). Without it, `colors` is built at ONE
- * flat `saturation`/`lightness`, so a Light role and a Dark role both come
- * back at 50% — the palette flattens on the first drag, and kol-fxr's editor
- * had to ignore half the payload because its own wheel re-hues slot by slot.
- * With `slots`, every entry keeps its own S/L and only its hue moves, and a
- * `locked` or empty slot is passed through untouched. `onHueChange(hue)` is
- * the same seam with no payload at all, for a caller that owns the derivation
- * outright — which is what fxr's wheel emits.
- *
- * The ring hues, marker outlines and handle halo are literal color math
- * (hsl / #FFFFFF / rgba) on purpose — a spectrum is not themeable, and the
- * markers sit on fully-saturated ring hues, not on the surface (same
- * rationale as SpectrumControls). No token belongs here.
- *
- * @param {number}        size        px, square (default 248)
- * @param {number}        hue         controlled base hue, 0–360
- * @param {string|object} harmony     active harmony id or object (default 'analogous')
- * @param {number}        saturation  base saturation for emitted colors, 0–100 (default 100)
- * @param {number}        lightness   base lightness for emitted colors, 0–100 (default 50)
- * @param {Array}         harmonies   injectable scheme table (default HARMONIES)
- * @param {Array}         slots       the CURRENT palette in role order (`{hex, locked}` objects or plain hex strings). Given, `colors` re-hues these — each slot keeps its own S/L, locked and empty entries pass through — instead of generating flat ones
- * @param {Function}      onChange    ({ hue, colors }) => void
- * @param {Function}      onHueChange (hue) => void — the payload-free seam, for a caller that derives its own colors
- */
-
-/* Marker outline — white for contrast against the fully-saturated ring hues
- * (theme-independent: the wheel's colors, not the surface, sit behind it). */
 const MARKER_STROKE = '#FFFFFF'
 
 export default function PaletteHarmonyWheel({
@@ -71,12 +29,6 @@ export default function PaletteHarmonyWheel({
       : harmony,
   )
 
-  /* Emit next hue + its harmony colors. Held in a ref so the pointer/key
-   * handlers stay stable while always seeing the latest props.
-   *
-   * With `slots`, the colors are the CALLER'S palette re-hued — each slot
-   * keeping its own saturation and lightness — rather than a fresh flat set.
-   * Both fire, so a caller can take the hue and ignore the colors. */
   emitRef.current = (nextHue) => {
     const h = normHue(nextHue)
     const colors = slots?.length
@@ -86,8 +38,6 @@ export default function PaletteHarmonyWheel({
     onHueChange?.(h)
   }
 
-  /* the ring, its margin and the dots were pixels tuned at the 248 default; they scale with `size` so a small wheel (the lab's
-   * harmony tiles, 2026-10-29) draws the same wheel instead of a negative radius. 248 is unchanged */
   const k = size / 248
   const outerR = size / 2 - 8 * k
   const innerR = outerR - 22 * k
@@ -105,10 +55,8 @@ export default function PaletteHarmonyWheel({
     const cx = size / 2
     const cy = size / 2
 
-    /* Angle mapping: hue 0 at 12 o'clock, clockwise. */
     const angleFor = (h) => ((h - 90) * Math.PI) / 180
 
-    /* Hue ring — 360 thin annulus wedges (1.5° overlap hides seams). */
     for (let a = 0; a < 360; a++) {
       const a0 = angleFor(a)
       const a1 = angleFor(a + 1.5)
@@ -123,7 +71,6 @@ export default function PaletteHarmonyWheel({
     const baseHue = normHue(hue)
     const offsets = [...new Set((active?.roleOffsets ?? [0]).map(normHue))]
 
-    /* Spokes + satellite markers at the scheme hues. */
     for (const off of offsets) {
       const h = normHue(baseHue + off)
       const a = angleFor(h)
@@ -133,7 +80,7 @@ export default function PaletteHarmonyWheel({
       ctx.strokeStyle = 'rgba(128, 128, 128, 0.4)'
       ctx.lineWidth = 1
       ctx.stroke()
-      if (off === 0) continue /* base hue gets the big handle below */
+      if (off === 0) continue
       const x = cx + Math.cos(a) * midR
       const y = cy + Math.sin(a) * midR
       ctx.beginPath()
@@ -145,7 +92,6 @@ export default function PaletteHarmonyWheel({
       ctx.stroke()
     }
 
-    /* Base-hue handle. */
     const ba = angleFor(baseHue)
     const bx = cx + Math.cos(ba) * midR
     const by = cy + Math.sin(ba) * midR

@@ -17,9 +17,6 @@ import {
  * read LIVE from the installed theme so the page can't drift.
  */
 
-
-// Read live CSS-var values off <html>; re-read on theme change. Chip *fills*
-// use var() directly and re-color on their own — this is only for the text.
 function useResolved(tokens) {
   const [vals, setVals] = useState({})
   useEffect(() => {
@@ -37,15 +34,11 @@ function useResolved(tokens) {
   return vals
 }
 
-/* Every token chip is kol-component's SwatchTile (lib/Swatch.jsx retired 2026-11-07) — token name
- * meta-left, resolved value strong-right. Long values (color-mix strings) don't fit the meta row — the
- * label carries the meaning there; hex values render uppercased. */
 const shown = (r) => (r && r.length <= 9 ? (r.startsWith('#') ? r.toUpperCase() : r) : '')
 const Tile = ({ t, resolved }) => (
   <SwatchTile hex={`var(${t.token})`} name={t.label} value={shown(resolved)} chipClassName="border border-fg-08" />
 )
 
-/* the law behind what this page shows — the right rail's Related rows (2026-10-01) */
 const RELATED = relatedDocs(['01-foundations/01-tokens.md', '01-foundations/10-opacity.md', '01-foundations/09-sizes.md'])
 
 export default function Foundations() {
@@ -54,7 +47,6 @@ export default function Foundations() {
 
   return (
     <>
-      {/* this page's own home (W3, 2026-09-30) — Foundations is the chapter over it */}
       <HomeDoc id="tokens" related={RELATED} />
 
       <DocSection
@@ -110,7 +102,6 @@ export default function Foundations() {
       <DocSection id="radius" title="Corner radius">
         <div className="kol-grid">
           {RADII.map((t) => (
-            /* a radius specimen, not a color — drawn inline like the shadow row below */
             <div key={t.token} className="kol-swatch">
               <div className="kol-swatch-chip relative border border-fg-08 bg-fg-08" style={{ borderRadius: `var(${t.token})` }} />
               <div className="kol-swatch-meta kol-helper-10">

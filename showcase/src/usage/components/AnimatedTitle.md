@@ -2,6 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-website`
+- **Origin:** `kol-monorepo/apps/web/src/components/animation/AnimatedTitle.jsx#L1-L75`
 - **Real-world usages found:** 1 across 1 files in 1 apps
 - **Weighted inbound:** 3★ across 1 edges — 1×3★
 - **Used in:** kol-website

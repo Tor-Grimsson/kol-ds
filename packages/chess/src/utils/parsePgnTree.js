@@ -1,8 +1,8 @@
 const cleanPgn = (pgn = '') => {
   return pgn
-    .replace(/\[[^\]]*\]/g, '') // remove headers
-    .replace(/\{[^}]*\}/g, '') // remove comments
-    .replace(/\$[0-9]+/g, '') // remove NAGs
+    .replace(/\[[^\]]*\]/g, '')
+    .replace(/\{[^}]*\}/g, '')
+    .replace(/\$[0-9]+/g, '')
     .replace(/\n/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()

@@ -3,10 +3,6 @@ import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import PanelKnob from '../value/Knob.jsx'
 
-/* THE TRANSFORM MODULE'S FACE, from kol-fxr's `src/monitor/modules/math/TransformModule.jsx` (`TransformPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the engine,
- * the state and the patching. */
-
 /**
  * ModuleTransform — The body of the Transform module. 2D/3D transform on points signals 8HP — translate, scale, rotate XYZ with CV inputs X/Y rotation simulates 3D via projection
  *

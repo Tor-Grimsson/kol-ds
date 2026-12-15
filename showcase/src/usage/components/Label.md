@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 102 across 57 files in 2 apps
-- **Weighted inbound:** 183★ across 57 edges — 2×5★ · 8×4★ · 47×3★
-- **Used in:** kol-atlas, kol-branding
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-website`
+- **Real-world usages found:** 130 across 64 files in 3 apps
+- **Weighted inbound:** 209★ across 64 edges — 3×5★ · 11×4★ · 50×3★
+- **Used in:** kol-atlas, kol-branding, kol-website
+- **Drawn by:** PropertyInput
 
 ## Who depends on this
 
@@ -12,19 +15,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 5 | 5 | `kol-atlas/apps/manual/src/sections/Typography.jsx` |
 | 5 | 4 | `kol-atlas/apps/manual/src/sections/Photography.jsx` |
 | 5 | 3 | `kol-branding/apps/brand/src/studiolab/components/brand/fields/brand-type-fields.jsx` |
+| 4 | 6 | `kol-atlas/apps/manual/src/sections/Logo.jsx` |
 | 4 | 6 | `kol-branding/apps/brand/src/studiolab/components/social/social-content-panel.jsx` |
-| 4 | 5 | `kol-atlas/apps/manual/src/sections/Logo.jsx` |
+| 4 | 5 | `kol-website/apps/web-cli/src/versions/c/index.jsx` |
+| 4 | 4 | `kol-branding/apps/brand/src/studiolab/components/backgrounds/background-controls.jsx` |
 | 4 | 4 | `kol-branding/apps/brand/src/studiolab/components/brand-dna/ai-key-panel.jsx` |
 | 4 | 4 | `kol-branding/apps/brand/src/studiolab/components/brand-dna/dna-result-editor.jsx` |
-| 4 | 3 | `kol-branding/apps/brand/src/studiolab/components/backgrounds/background-controls.jsx` |
-| 4 | 3 | `kol-branding/apps/brand/src/studiolab/components/effects/fields.jsx` |
-| 4 | 3 | `kol-branding/apps/brand/src/studiolab/components/export/token-settings.jsx` |
-| 4 | 3 | `kol-branding/apps/brand/src/studiolab/components/guidelines/guideline-mission-panel.jsx` |
-| 3 | 2 | `kol-atlas/apps/manual/src/sections/Elements.jsx` |
-| 3 | 2 | `kol-atlas/apps/manual/src/sections/Kit.jsx` |
-| … | | _45 more_ |
+| 4 | 4 | `kol-branding/apps/brand/src/studiolab/components/export/token-settings.jsx` |
+| 4 | 4 | `kol-branding/apps/brand/src/studiolab/components/icons/icon-controls.jsx` |
+| 4 | 3 | `kol-branding/apps/brand/src/studiolab/components/effects/dither-controls.jsx` |
+| … | | _52 more_ |
 
 ## Import
 
@@ -55,6 +58,13 @@ From `kol-branding/apps/brand/src/studiolab/components/accessibility/a11y-type-p
             <SelectValue />
 ```
 
+From `kol-website/apps/web-cli/src/versions/c/index.jsx`:
+
+```jsx
+<Label n="01" to={`${P}/work`}>Sequencer</Label>
+        {projects ? <Sequencer projects={projects} />
+```
+
 From `kol-atlas/apps/manual/src/sections/Elements.jsx`:
 
 ```jsx
@@ -71,13 +81,4 @@ From `kol-atlas/apps/manual/src/sections/Kit.jsx`:
 ```jsx
 <Label>Pinned: progress</Label>
           <span className="block h-3 origin-left bg-accent-default" style={{ transform: 'scaleX(var(--p, 0))' }} />
-```
-
-From `kol-atlas/apps/manual/src/sections/Logo.jsx`:
-
-```jsx
-<Label className="absolute -right-2 top-1/2 hidden -translate-y-1/2 translate-x-full md:block">{k}</Label>
-        </span>
-      ))}
-      <span className="absolute inset-y-[-8%] left-1/2 border-l border-dashed border-line-default" />
 ```

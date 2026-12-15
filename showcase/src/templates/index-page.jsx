@@ -2,8 +2,6 @@ import { Link } from 'react-router-dom'
 import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
 import { Table } from '@kolkrabbi/kol-component'
 
-/* INDEX — a page about its pages: a header, a table of what the sections hold, then each section's pages as
- * links with one line each (the Development home) */
 export const stage = 'full'
 const link = 'kol-doc-body underline decoration-fg-16 underline-offset-4 hover:decoration-fg-64'
 

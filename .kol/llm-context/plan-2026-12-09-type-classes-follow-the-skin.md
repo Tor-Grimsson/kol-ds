@@ -1,7 +1,7 @@
 # Plan — The mono and helper type classes follow the skin
 
 **Raised:** 2026-12-09, his review of the showcase's home page on Kolbox. Point verbatim: P1 "all these use mono, but we are in workbox. so ??" (the dashboard cards, the inspector, the colour picker, the wall's labels).
-**Status:** planned 2026-12-09. Nothing built. 1.2, 1.3 and 2.1 are TALK.
+**Status:** W1 built 2026-12-12 (kol-theme 0.277.0, unpublished), and on his "yes" the same token on every other mono: 87 CSS rules and 44 JSX uses (kol-component 0.437.0, kol-shell 0.157.0, kol-dashboards 0.20.0, kol-workshop 0.55.0, kol-framework 0.84.0, unpublished); AsciiCursor, Folio's Writer and the reader's mono setting keep mono. W2 dropped on his word 2026-12-12: "nothing says something has to stay mono, its just depending on the styleset right?". Open: W3, the publish and the estate.
 **Shape:** W › phase › list.
 **Laws carried:** themes are values only (ARCHITECTURE 8); one build per control; Tailwind first; never touch copy; nothing removed, the loser goes to `_local/retired/`; a catalog doc moves with its file; another repo's code changes only by ticket; REPO LAW (ARCHITECTURE 11): gates run last, on his yes.
 **How a phase closes:** measurable acceptance line first, gates green on his yes, then the browser against his own words.
@@ -17,18 +17,18 @@
 
 ## W1 — The families read the skin
 
-### 1.1 — Two faces a skin sets
+### 1.1 — Two faces a skin sets — ✅ built 2026-12-12: the classes read the tokens with the mono and their own tracking as fallback, so Default is unchanged (measured: helper-8 0.8px, helper-12 0.72px, mono JetBrains); Kolbox draws Inter at the same sizes
 - New tokens beside the others: `--kol-type-text-font` (the `kol-mono-*` family) and `--kol-type-label-font`, `--kol-type-label-ls` (the `kol-helper-*` family). Default: mono, mono, 0.10em. Kolbox: the sans, the sans, `--kol-ui-text-ls`.
 - The fifteen classes read them in place of the fixed font and tracking. Sizes, line heights and weights stay each class's own.
 - Acceptance: `grep -c "font-family: var(--kol-font-family-mono)" packages/theme/kol-type-mono-classes.css` is 0; on `localhost:5170/` on Kolbox a `kol-mono-12` and a `kol-helper-10` element compute Inter, and on Default JetBrains Mono.
 
-### 1.2 — Sizes on Kolbox — TALK
+### 1.2 — Sizes on Kolbox — ruled 2026-12-12 as recommended (his "lets fucking finish it")
 - Kolbox's UI text is 11 on 16; `kol-mono-12` is 12 and `kol-mono-14` is 14. Recommendation: the classes keep their sizes, only the face and tracking move. A part that should be the 11 UI text is moved to its role class when it is touched, not here.
 
-### 1.3 — The uppercase labels on Kolbox — TALK
+### 1.3 — The uppercase labels on Kolbox — ruled 2026-12-12 as recommended
 - The helpers are read as uppercase eyebrows (ANALYTICS, POSITION, SPECTRUM). Kolbox's own labels are sentence case at weight 500. Recommendation: on Kolbox a helper keeps its uppercase and loses the wide tracking, so the words stay as written and nothing in a part changes case by skin.
 
-## W2 — What means mono stays mono
+## W2 — What means mono stays mono — DROPPED 2026-12-12 on his word: the Style decides, nothing is marked
 
 ### 2.1 — One class says "this is mono" — TALK
 - Cause: a use that means mono has no name, so 1.1 would turn code, paths, hex values and number columns into Inter.

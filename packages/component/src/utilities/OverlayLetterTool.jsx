@@ -1,6 +1,6 @@
 /* taxonomy-ok: canvas chrome beside PathNodeOverlay — svg marks inside the host's own svg, no KOL part nested */
 /**
- * OverlayLetterTool — what the letter editor's dock tools draw on the letter's canvas, from kol-fxr's
+ * OverlayLetterTool — The letter editor's tools on its canvas. what the letter editor's dock tools draw on the letter's canvas, from kol-fxr's
  * `typelab/letterTool.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.14): Lasso's loop (dashed, on the accent at 8),
  * Pencil's trail, Knife's cut, Measurement's line with a dot at each ink crossing and each gap's width above it, and
  * the origin placed by hand (a cross and a ring). Svg marks for the host's own `<svg>`, in its pixels, every one deaf to

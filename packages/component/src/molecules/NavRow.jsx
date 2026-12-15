@@ -2,10 +2,10 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /* taxonomy-ok: molecule — nests kol-icons's Icon. */
 /**
- * NavRow — a row you go somewhere from: a Rail's places (a library's All books, its shelves; an app's Recents). Not a
- * tree's row (TreeRow): the place on screen is lit in the selected fill (`--kol-ui-selected`, Figma's selected tile under
+ * NavRow — A row that takes you somewhere. a row you go somewhere from: a Rail's places (a library's All books, its shelves; an app's Recents). Not a
+ * tree's row (TreeRow): the place on screen is lit in the selected fill (`--kol-ui-selected`, the selected tile under
  * kolbox), never the hover's field fill, so where you are never reads as a hover that stuck. From kol-fxr's own NavRow
- * (Home's rail, measured on Figma's file browser): a 28 row, radius 4, the 18 glyph 7 in and 11 to the label, the glyph
+ * (Home's rail): a 28 row, radius 4, the 18 glyph 7 in and 11 to the label, the glyph
  * and label in the full ink, the UI text, a count in the meta role at the right. The look is `.kol-nav-row`.
  *
  * @param {'sm'|'xs'} [size]     sm (default) the place row above; xs a list's row (fxr's xs, 2026-12-06): 24 high, the 16 glyph
@@ -34,9 +34,6 @@ export default function NavRow({ as, size = 'sm', icon, iconColor, label, select
   return (
     <Tag {...own} {...rest} aria-current={selected ? 'page' : undefined} onClick={onClick}
       className={`kol-nav-row flex ${v.row} w-full min-w-0 shrink-0 items-center pr-2 text-left antialiased disabled:opacity-40 ${selected ? 'is-selected' : ''} ${lit && !selected ? 'is-lit' : ''} ${className}`.trim()}>
-      {/* a chevron fills its whole 24 box where the other row glyphs sit inside it, so at the row's size it read twice
-        * as big (his review 2026-12-09, folio's back row: "chevron is huge??"). It draws at the app's small chevron,
-        * centred in the row's icon column, so the label stays where every row's does */}
       {icon && typeof icon !== 'string' ? icon : icon && /^chevrons?-/.test(icon) ? <span className="flex shrink-0 items-center justify-center" style={{ width: v.icon, height: v.icon, color: iconColor }}><IconLoader name={icon} size="var(--kol-app-chev-sm)" /></span>
         : icon && (iconColor ? <span className="flex" style={{ color: iconColor }}><IconLoader name={icon} size={v.icon} /></span> : <IconLoader name={icon} size={v.icon} />)}
       <span className="min-w-0 flex-1 truncate">{label}</span>

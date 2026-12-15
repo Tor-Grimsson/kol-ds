@@ -12,10 +12,6 @@ export const meta = {
 }
 export const stage = 'full'
 
-/* The monorepo workshop shell's sidebar, recreated presentationally with KOL
- * primitives (kol-helper-* type, text-* roles, Icon) — no foreign shell-* chrome.
- * Router links become local state so it renders anywhere. */
-
 const GROUPS = [
   { id: 'guides', label: 'Guides', items: ['Getting started', 'Theming', 'Publishing'] },
   { id: 'reference', label: 'Reference', items: ['Components', 'Tokens', 'Icons', 'CLI'] },
@@ -50,7 +46,6 @@ export default function SidebarWorkshop() {
 
   return (
     <div className="flex h-full min-h-0 w-full bg-surface-primary">
-      {/* ── Sidebar ─────────────────────────────────────────── */}
       <aside className="w-64 shrink-0 overflow-y-auto border-r border-fg-08 px-4 py-5 [scrollbar-width:thin]">
         <div className="space-y-10">
           <Section label="DOCUMENTATION">
@@ -109,7 +104,6 @@ export default function SidebarWorkshop() {
         </div>
       </aside>
 
-      {/* ── Content ─────────────────────────────────────────── */}
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex h-14 items-center gap-3 border-b border-fg-08 px-5">
           <span className="kol-helper-12 text-meta">Reference</span>

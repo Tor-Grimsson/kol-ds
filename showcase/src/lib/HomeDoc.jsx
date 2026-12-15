@@ -17,14 +17,12 @@ export const HOMES = buildInventory(HOME_MODULES)
 
 export default function HomeDoc({ id, frontmatter, related = [] }) {
   const show = useFrontmatter('home')
-  /* the page's rail lists the page's headings; the home hands it its frontmatter tags */
   usePageMeta({ tags: HOMES.find((d) => d.id === id)?.metadata?.tags ?? [], related })
   return (
     <DocumentationReader
       inventory={HOMES}
       modules={HOME_MODULES}
       docId={id}
-      /* `frontmatter={false}` — the page draws the panel itself (the search page, W12) */
       showFrontmatter={frontmatter ?? show}
       rail={false}
       docHref={vaultDocHref}

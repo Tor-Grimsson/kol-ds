@@ -1,9 +1,6 @@
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob, ModuleIconSelect } from './ModuleGeneratorsParts.jsx'
 
-/* THE LFO MODULE'S FACE, from kol-fxr's `src/monitor/modules/control/LFOModule.jsx` (`LFOPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and runs the wave. */
-
 /**
  * ModuleLFO — The body of the LFO module. The four wave shapes, the rate, depth and offset knobs, the clock input and
  * the output.

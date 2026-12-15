@@ -6,10 +6,6 @@ import LED from '../indicators/LED.jsx'
 import PanelKnob from '../value/Knob.jsx'
 import Toggle from '../switches/Toggle.jsx'
 
-/* THE MATHS MODULE'S FACE, from kol-fxr's `src/monitor/modules/math/MathsModule.jsx` (`MathsPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the engine,
- * the state and the patching. */
-
 /**
  * ModuleMaths — The body of the Maths module. Dual function generator + dual attenuverter + utility bus 8HP. Ch1+Ch4: rise/fall/cycle/vari-response with CV. Ch2+Ch3: attenuverters. SUM/OR/INV outputs.
  *
@@ -94,7 +90,6 @@ export default function ModuleMaths({ rise1, fall1, cycle1, vari1, rise2, fall2,
   return (
     <div style={{ display: 'flex', height: '100%', paddingBlock: 4, paddingInline: 2 }}>
 
-      {/* Left: Ch1 function generator */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', gap: 3, flex: 1 }}>
         <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
           <Toggle value={cycle1} onChange={onCycle1} label="cyc" size="sm" />
@@ -122,7 +117,6 @@ export default function ModuleMaths({ rise1, fall1, cycle1, vari1, rise2, fall2,
         </div>
       </div>
 
-      {/* Center: ch1-4 attenuverters + bus outputs */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', gap: 3, paddingBlock: 0, paddingInline: 6 }}>
         <Knob value={atten1} onChange={onAtten1} label="1" bipolar />
         <div style={{ display: 'flex', alignItems: 'center', gap: 3 }}>
@@ -150,7 +144,6 @@ export default function ModuleMaths({ rise1, fall1, cycle1, vari1, rise2, fall2,
         </div>
       </div>
 
-      {/* Right: Ch4 function generator */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', gap: 3, flex: 1 }}>
         <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
           <LabeledJack {...kit} type="in" port="trig2" moduleId={id} active={trig2Conn} signalRef={trig2Ref} label="trig" />

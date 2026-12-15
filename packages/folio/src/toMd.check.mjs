@@ -1,7 +1,3 @@
-// fxr source: kol-fxr src/writer/toMd.check.mjs (plan-2026-12-06-folio-home W4), carried as it is.
-// Text to Markdown (plan 77 1.27, 1.34): run with `node packages/folio/src/toMd.check.mjs`. Headings keep their marks,
-// paragraphs stand a blank line apart, lists, bold, italic, code, links and images take their marks.
-// The page's HTML is read by a small stand-in for the DOM: the few node fields mdOf reads.
 import assert from 'node:assert/strict'
 import { mdOf } from './toMd.js'
 

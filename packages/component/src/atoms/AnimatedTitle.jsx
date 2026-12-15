@@ -102,9 +102,6 @@ export default function AnimatedTitle({
           {line.split(' ').map((word, i) => (
             <span
               key={i}
-              /* both names: the prefixed one the DS styles (kol-animation.css,
-                * 2026-08-28) and the bare one kol-website's own sheet still selects
-                * until it deletes it */
               className="kol-animated-word animatedWord"
               dangerouslySetInnerHTML={{ __html: word }}
             />

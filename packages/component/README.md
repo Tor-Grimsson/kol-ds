@@ -41,4 +41,8 @@ import Modal from '@kolkrabbi/kol-component/molecules/Modal'
 import useReveal from '@kolkrabbi/kol-component/hooks/useReveal'
 ```
 
+**Search.** `useSearch(model, { address, keep, recent, row })` wires kol-search's `createSearch` to the surfaces: spread
+`field` on `HomeRail`, `bar` on an `Input`, `results` on kol-shell's `CatalogSearch`, and use `top` and `allRow` for
+`CommandOverlay`.
+
 Subpaths: `./atoms/*`, `./molecules/*`, `./organisms/*`, `./utilities/*` (`.jsx`) and `./hooks/*` (`.js`). Most files default-export their component; multi-part families (`Modal`, `MenuItem`, `Accordion`) export named — mirror whatever the barrel re-exports. The barrel stays for showcase-style consumers that want everything.

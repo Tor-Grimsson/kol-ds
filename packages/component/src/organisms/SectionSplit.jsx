@@ -116,21 +116,14 @@ export default function SectionSplit({
   innerClassName = '',
   columnClassName = '',
 }) {
-  /* `label` = alias of `eyebrow` (2026-08-27) */
   const eb = eyebrow ?? label
   const [themeRef, themeStamp] = useSectionTheme(theme)
   const sectionStyle = bgImage
     ? { backgroundImage: `url(${bgImage})`, backgroundSize: 'cover', backgroundPosition: 'center' }
     : undefined
   const bleed = fullBleed ? FULL_BLEED : ''
-  /* the three single-column forms — `center` and `bottom` are one layout under
-   * two names, `top` reverses the order */
   const centred = align === 'center' || align === 'top' || align === 'bottom'
-  /* `order-*` and not DOM order: the grid is one column in every centred form
-   * and below 901px, and the order utilities are what lift the media above the
-   * text for `left` and `top` alike. */
   const mediaFirst = align === 'left' || align === 'top'
-  /* unset = each form's own prior behaviour, so nothing existing moves */
   const fillText = textAlign ?? 'center'
   const boundedText = textAlign ?? (centred ? 'center' : 'start')
   const justify = (a) => (a === 'center' ? 'justify-center' : 'justify-start')
@@ -138,14 +131,6 @@ export default function SectionSplit({
     ? 'grid grid-cols-1 justify-items-center gap-[clamp(48px,6vw,96px)]'
     : 'grid grid-cols-1 min-[901px]:grid-cols-2 items-center gap-[clamp(48px,6vw,96px)]'
 
-  /* THE FILL FORM — two halves, no frame. Deliberately its own return rather
-   * than conditionals threaded through the bounded one: every bounded rule
-   * (the container cap, the section padding, the ratio box, the step-minus-
-   * padding height) is a rule this form does not have, so sharing the JSX would
-   * mean negating each of them at its own site. `.kol-section-split-visual`
-   * stays on the media half because its `img { object-fit: cover }` rule is
-   * exactly what a filling half wants — the class earns its keep here without a
-   * line of new CSS. `centred` has no meaning with two halves and is ignored. */
   if (fill && media) {
     return (
       <section
@@ -198,17 +183,7 @@ export default function SectionSplit({
       className={`kol-section-split flex flex-col justify-center py-16 md:py-24 lg:py-32 [--kol-section-py:4rem] md:[--kol-section-py:6rem] lg:[--kol-section-py:8rem] ${minHeightClass(height)} ${surfaceClass(background, 'none')} ${bleed} ${className}`.replace(/\s+/g, ' ').trim()}
       style={sectionStyle}
     >
-      {/* ONE cap for the whole section family (user ruling 2026-08-26): the shell's
-        * --kol-container-max ladder — 100% → 1400 → 1600 → 1800. Split ran 1200,
-        * cards 1400, the CTA 1600: three numbers for one job, unflagged. */}
-      {/* …AND THE RULED GUTTER IS INSIDE THAT CAP (section-split-content-media-and-ruled-gutter,
-        * kol-website 2026-10-06): the section padded itself px-5/8/14 OUTSIDE the cap, so its text
-        * started 56 at 1440 against 48 for every `.kol-page` band below it, and at 1920 the padding
-        * fell outside the cap and did nothing. Now the inner box is `.kol-page`'s own measure —
-        * the cap, then `--kol-pad-section-x` inside it. `fill` keeps its edge-to-edge halves. */}
       <div className={`w-full max-w-[var(--kol-container-max,var(--kol-content-shell,1800px))] mx-auto px-[var(--kol-pad-section-x,20px)] ${grid} ${innerClassName}`.replace(/\s+/g, ' ').trim()}>
-        {/* `order` rather than `flex-row-reverse`: the grid is one column below
-          * 901px, and DOM order is what decides the stack there. */}
         <SectionText
           eyebrow={eb}
           headline={headline}
@@ -234,44 +209,7 @@ export default function SectionSplit({
           )}
         </SectionText>
         {(media || placeholder) && (
-          /* height = the step minus the padding; width follows the ratio and
-           * caps at the column — the media takes its size from the section,
-           * never gives it */
           <div
-            /* THE MEDIA FILLS ITS COLUMN (SectionSplitVisualWidth, kol-website
-             * 2026-08-31). It was `w-auto`, so the width was derived from the
-             * image's aspect against whatever height the box was given — tall
-             * enough and it clamped to max-w-full and filled; short and it
-             * resolved NARROWER than the column and `justify-self-center` then
-             * centred it, so the media sat visibly inset while the copy beneath
-             * stayed at the page gutter. It is VIEWPORT HEIGHT that decides:
-             * 390×844 passes, 390×700 renders at left 56 · width 278. A real
-             * phone with browser chrome sits in the 660–720 band, which is why
-             * this was reported from a device four times and never reproduced
-             * against a nominal 844-tall test. `max-w-full` alone only caps. */
-            /* THE STEP STOPS AT THE STACK (SectionSplitVisualHeightRemainder,
-             * kol-website 2026-09-01). The bounded-frame height (step − 2×py,
-             * SectionSplitMediaBounded) is a two-column ruling: it holds where
-             * the text sits BESIDE the media. Stacked below 901px the text sits
-             * ABOVE it, the same calc handed the frame whatever the step's
-             * arithmetic left (step 40 at a 700-tall phone = 117px), and
-             * `overflow-hidden` clipped a 350px card to a letterbox strip —
-             * silently, which is why it was reported as a ProfileCard crop.
-             * Below 901 the frame is `w-full` + ratio: width decides, height
-             * follows, media never clips. ≥901 nothing moves. */
-            /* …AND THE WIDTH FOLLOWS AGAIN FROM 901 (section-split-frame-ratio-holds-at-desktop,
-             * kol-website 2026-10-02; user: *"why is this no longer its original ratio? its
-             * squished?"*). `w-full` was written for the stack and applied at every width, so
-             * beside the text the frame had BOTH dimensions fixed — the column's width and the
-             * step's height — and `aspect-ratio` had nothing left to decide: a `5/4` frame
-             * rendered 2.22 at 1600 and cropped its image. From 901 the width is `auto` again:
-             * the step sets the height, the ratio sets the width, the column caps it — the
-             * 2026-08-27 rule written on the `ratio` prop. */
-            /* `ratio="auto"` IS CONTENT, NOT A FRAME (section-split-content-media-and-ruled-gutter,
-             * kol-website 2026-10-06): with no ratio there is nothing for the width to follow, so
-             * the step-minus-padding height made a fixed window over a card with its own height —
-             * /studio's 621px ProfileCard showed as a 104px strip at 1440. Auto media takes the
-             * column's width and its own height, at every width; a ratio keeps the bounded rule. */
             className={`kol-section-split-visual relative w-full max-w-full justify-self-center rounded-[var(--kol-radius-4)] ${ratio === 'auto' ? '' : 'min-[901px]:w-auto min-[901px]:h-[calc(var(--kol-section-h,60vh)_-_2*var(--kol-section-py,4rem))]'} ${mediaClip ? 'overflow-hidden' : ''} ${mediaHover ? 'is-hoverable' : ''} ${mediaFirst ? 'order-1' : ''} ${centred ? 'max-w-[640px]' : ''}`.replace(/\s+/g, ' ').trim()}
             style={ratio === 'auto' ? undefined : { aspectRatio: ratio }}
           >

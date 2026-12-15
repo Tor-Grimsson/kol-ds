@@ -36,13 +36,10 @@ export const labelFromSlug = (seg) => {
   if (!seg) return ''
 
   const stem = String(seg)
-    .replace(/\.(jsx?|tsx?|mdx?|css|md)$/i, '')   // a label is not a filename
-    .replace(/^\d+-/, '')                          // the numeric sort prefix
+    .replace(/\.(jsx?|tsx?|mdx?|css|md)$/i, '')
+    .replace(/^\d+-/, '')
     .trim()
 
-  /* PascalCase / camelCase → spaced, capitals preserved. The lookahead pair
-   * handles `KOLButton` (capital run then a word) and `MediaCard` (word then a
-   * capital) without splitting the run itself. */
   const isCompound = /^[A-Za-z]+$/.test(stem) &&
     (/[a-z][A-Z]/.test(stem) || /[A-Z]{2}[a-z]/.test(stem))
   if (isCompound) {

@@ -55,10 +55,6 @@ export default function SectionCta({
   slotStyle,
   className = '',
 }) {
-  /* `connect` (SectionCtaConnectVariant, kol-website 2026-08-27 — user: "it's stupid
-   * to make a prefix family that we opt out of at the first opportunity"): the
-   * editorial layout with the site's contact copy as defaults — every one still
-   * overridable by the props. Pages speak SectionCta directly; ConnectCta retires. */
   if (variant === 'connect') {
     eyebrow = eyebrow ?? '/ CONNECT'
     promptLabel = promptLabel ?? 'WORKING ON A PROJECT?'
@@ -96,10 +92,6 @@ export default function SectionCta({
   ]
   return (
     <section className={`${fullBleed ? FULL_BLEED : 'w-full'} ${surfaceClass(background, 'auto')} flex flex-col justify-center ${minHeightClass(height)} ${className}`.replace(/\s+/g, ' ').trim()}>
-      {/* the family's ONE cap — the shell's --kol-container-max ladder (user
-        * ruling 2026-08-26; the 1600 SectionCtaEditorial asked for was a third
-        * number beside split's 1200 and cards' 1400) — the surface stays full
-        * width, the columns stop hugging the viewport edges */}
       <div className="w-full max-w-[var(--kol-container-max,var(--kol-content-shell,1800px))] mx-auto py-10 flex flex-col md:flex-row items-start gap-12 overflow-hidden">
         <div className="flex-1 self-stretch text-auto kol-sans-display-01">{eyebrow}</div>
         <div className="flex-1 self-stretch pb-6 md:pt-32 flex flex-col justify-end items-start gap-12">
@@ -107,8 +99,6 @@ export default function SectionCta({
             <SectionText
               key={i}
               eyebrow={row.label}
-              /* the set's eyebrow voice (helper-12 · meta · uppercase by role),
-               * not the shipped helper-16 — one eyebrow across the set */
               headline={row.href ? <a href={row.href} className="hover:opacity-70 transition-opacity">{row.value}</a> : row.value}
               headlineAs="div"
               headlineClass="text-auto kol-sans-heading-01"

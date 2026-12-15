@@ -9,8 +9,8 @@ import { PopoverPanel } from '../utilities/Popover.jsx'
 
 /* taxonomy-ok: organism — composes PopoverPanel, OptionRow, Input, Dropdown, FieldPair and ColorInputRow */
 /**
- * PopoverStyles — the style picker beside a rail, from kol-fxr's `editor/shell/properties/Styles.jsx` (kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 3.12): Figma's style picker. The file's color styles (a swatch and the name) or text
+ * PopoverStyles — The style picker beside a rail. the style picker beside a rail, from kol-fxr's `editor/shell/properties/Styles.jsx` (kol-ds-ui
+ * plan-2026-12-09-fxr-forks-home 3.12): the style picker. The file's color styles (a swatch and the name) or text
  * styles ("Ag" in the style's font, the name, its size and line height), the one in use checked; a press applies it,
  * the plus saves the section's current value as a new style, a row's edit button opens it here (its name, its value,
  * Delete style). It holds no style: every change is the host's (kol-fxr writes its file's styles).
@@ -31,14 +31,12 @@ const swatch = (s) => <span aria-hidden className="size-4 shrink-0 rounded-xs ri
 const textMeta = (v) => `${Math.round(v.size ?? 0)}/${Math.round((v.lineHeight ?? 1) * 100)}%`
 const num = (raw) => { const n = parseFloat(raw); return Number.isFinite(n) ? n : null }
 
-/* a number cell: its value with the unit written onto it; Enter or leaving commits, text that is not a number is dropped */
 function Field({ value, onCommit, lead, icon, trailing, ...rest }) {
   const glued = trailing && value !== '' && value != null
-  return <Input variant="kolbox" prefix={lead} iconLeft={icon} {...(glued ? {} : trailing ? { suffix: trailing } : {})}
+  return <Input size="sm" prefix={lead} iconLeft={icon} {...(glued ? {} : trailing ? { suffix: trailing } : {})}
     value={glued ? `${value}${trailing}` : value} onCommit={(text) => { const n = num(text); if (n != null) onCommit?.(n) }} className="w-full" hug {...rest} />
 }
 
-/* one style row: the press applies (the one in use selected), the edit button opens it */
 function StyleRow({ kind, style, on, onApply, onEdit }) {
   return (
     <div className="flex items-center gap-1 pr-2" data-style-row={style.name}>
@@ -47,38 +45,37 @@ function StyleRow({ kind, style, on, onApply, onEdit }) {
           ? <span className="w-4 shrink-0 text-center" style={style.font}>Ag</span>
           : swatch(style)}
         label={style.name} hint={kind === 'text' ? textMeta(style.value) : undefined} />
-      <Button variant="kolbox" iconOnly="sliders-rows" aria-label={`Edit ${style.name}`} onClick={onEdit} className="size-4! rounded-xs" />
+      <Button iconOnly="sliders-rows" aria-label={`Edit ${style.name}`} onClick={onEdit} className="size-4! rounded-xs" />
     </div>
   )
 }
 
-/* a style's own settings: its name, its value, Delete style */
 function StyleEdit({ kind, style, families, picker, onChange, onDelete, onBack }) {
   const v = style.value ?? {}
   const setText = (patch) => onChange(style.id, { value: { ...v, ...patch } })
   return (
     <div className="flex flex-col gap-2 px-4 pb-4" data-style-edit={style.name}>
-      <Input variant="kolbox" aria-label="Style name" value={style.name} className="w-full" onCommit={(t) => { const n = String(t).trim(); if (n) onChange(style.id, { name: n }) }} />
+      <Input size="sm" aria-label="Style name" value={style.name} className="w-full" onCommit={(t) => { const n = String(t).trim(); if (n) onChange(style.id, { name: n }) }} />
       {kind === 'color' && (
-        <ColorInputRow variant="kolbox" picker={picker} label="Style color"
+        <ColorInputRow variant="joined" picker={picker} label="Style color"
           value={style.shown ?? style.color} resolved={style.shown}
           onChange={(c) => onChange(style.id, { color: c })}
           opacity={(style.opacity ?? 1) * 100} onOpacity={(n) => onChange(style.id, { opacity: n / 100 })} />
       )}
       {kind === 'text' && (
         <>
-          <Dropdown variant="kolbox" ariaLabel="Style font" className="w-full" value={v.family} options={families} onChange={(id) => setText({ family: id })} />
-          <FieldPair variant="kolbox"
+          <Dropdown fused={false} ariaLabel="Style font" className="w-full" value={v.family} options={families} onChange={(id) => setText({ family: id })} />
+          <FieldPair size="sm"
             first={<Field aria-label="Style size" lead="S" value={Math.round(v.size ?? 0)} onCommit={(n) => setText({ size: Math.max(1, Math.round(n)) })} />}
             second={<Field aria-label="Style weight" lead="W" value={Math.round(v.weight ?? 400)} onCommit={(n) => setText({ weight: Math.round(n) })} />} />
-          <FieldPair variant="kolbox"
+          <FieldPair size="sm"
             first={<Field aria-label="Style line height" icon="line-height" trailing="%" value={Math.round((v.lineHeight ?? 1) * 100)} onCommit={(n) => setText({ lineHeight: Math.round(n) / 100 })} />}
             second={<Field aria-label="Style letter spacing" icon="letter-spacing" trailing="%" value={Math.round((v.tracking ?? 0) * 1000) / 10} onCommit={(n) => setText({ tracking: Math.round(n / 100 / 0.005) * 0.005 })} />} />
         </>
       )}
       <span className="flex items-center justify-between gap-2">
-        <Button variant="kolbox" onClick={onBack}>Done</Button>
-        <Button variant="kolbox" onClick={() => { onDelete(style.id); onBack() }}>Delete style</Button>
+        <Button onClick={onBack}>Done</Button>
+        <Button onClick={() => { onDelete(style.id); onBack() }}>Delete style</Button>
       </span>
     </div>
   )
@@ -90,10 +87,10 @@ export default function PopoverStyles({ kind, anchor, open, onClose, styles = []
   const edited = styles.find((s) => s.id === editing)
   const close = () => { setEditing(null); onClose() }
   return (
-    <PopoverPanel variant="kolbox" anchor={anchor} open={open} onClose={close} width="var(--spacing-pane, 240px)"
+    <PopoverPanel anchor={anchor} open={open} onClose={close} width="var(--spacing-pane, 240px)"
       title={edited ? edited.name : kind === 'text' ? 'Text styles' : 'Color styles'}
-      leading={edited ? <Button variant="kolbox" iconOnly="arrow-left" aria-label="Back to styles" onClick={() => setEditing(null)} /> : undefined}
-      actions={!edited && onCreate ? <Button variant="kolbox" iconOnly="plus" aria-label="Create style" onClick={() => setEditing(onCreate())} /> : undefined}>
+      leading={edited ? <Button iconOnly="arrow-left" aria-label="Back to styles" onClick={() => setEditing(null)} /> : undefined}
+      actions={!edited && onCreate ? <Button iconOnly="plus" aria-label="Create style" onClick={() => setEditing(onCreate())} /> : undefined}>
       {edited
         ? <StyleEdit kind={kind} style={edited} families={families} picker={picker} onChange={onChange} onDelete={onDelete} onBack={() => setEditing(null)} />
         : (

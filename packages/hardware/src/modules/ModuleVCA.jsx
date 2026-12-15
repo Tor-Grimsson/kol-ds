@@ -3,10 +3,6 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 
-/* THE VCA MODULE'S FACE, from kol-fxr's `src/monitor/modules/math/VCAModule.jsx` (`VCAPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the engine,
- * the state and the patching. */
-
 /**
  * ModuleVCA — The body of the VCA module. Dual voltage-controlled amplifier 8HP 1U. Two independent VCAs.
  *

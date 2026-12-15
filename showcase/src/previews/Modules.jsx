@@ -5,7 +5,6 @@ import { MODULE_FACES } from '../demo-data/module-faces.js'
 
 export const stage = 'full'
 
-/* The jack every face is handed: KOL's JackSocket drawn unwired, no cable and no signal (the app hands its patching jack). */
 function StubJack({ type = 'out', size = 'md', label, labelSize = 'xxs', bg }) {
   return <JackSocket type={type} size={size} label={label} labelSize={labelSize} bg={bg} title={label} />
 }
@@ -13,7 +12,6 @@ function StubJack({ type = 'out', size = 'md', label, labelSize = 'xxs', bg }) {
 const GAP = 2
 const TABS = Object.keys(MODULE_FACES).map((id) => ({ id, label: id[0].toUpperCase() + id.slice(1) }))
 
-/* a group's faces in rows of one height, in the group's order, a new row when the next face would pass the case's width */
 function rowsOf(faces) {
   const rows = []
   for (const u of [...new Set(faces.map((f) => f.u))]) {
@@ -28,8 +26,6 @@ function rowsOf(faces) {
   return rows
 }
 
-/* kol-hardware's module faces, one tab per group of kol-fxr's module picker, each group a rack: every face in its frame at
-   its HP and U (fxr's registry), a stub jack handed in */
 export default function ModulesPreview() {
   const [tab, setTab] = useState(TABS[0].id)
   return (

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-doc-roles="docs" data-theme-variant="kolbox">
+<html lang="en" data-doc-roles="docs">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/identity/kol-ds/kol-ds-favicon.svg" />
@@ -42,6 +42,10 @@
         var t = localStorage.getItem('kol-theme')
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
         /* the font mode (kol-theme kol-typography-modes.css), from the settings' Font row; none = the default */
+        /* the Style (Settings, ⌘ + ,): the saved word, else the showcase's default, Kolbox; stamped before first paint on
+           every route, the preview frames included (plan-2026-12-13-family-pages 1.1; it was a fixed attribute on <html>) */
+        var s = localStorage.getItem('kol-style') || 'kolbox'
+        if (s !== 'default') document.documentElement.setAttribute('data-theme-variant', s)
         var f = localStorage.getItem('kol-font')
         if (f) document.documentElement.dataset.font = f
       } catch (e) {}

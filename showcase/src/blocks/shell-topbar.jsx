@@ -14,10 +14,6 @@ export const meta = {
 }
 export const stage = 'full'
 
-/* Self-contained shell chrome: local active-tab + query state, no-op nav so
- * nothing routes. The bar is stateless — every interaction is delegated up via
- * the callbacks below, which we resolve against component state here. Renders
- * over a product surface so the header reads in context, not as a floating strip. */
 const NAV = [
   { label: 'Overview', href: '#overview' },
   { label: 'Prints', href: '#prints' },
@@ -59,12 +55,11 @@ export default function ShellTopbar() {
           <>
             <Button tone="ghost" size="sm" iconOnly="bell" aria-label="Notifications" onClick={() => {}} />
             <Button tone="ghost" size="sm" iconOnly="user" aria-label="Account" onClick={() => {}} />
-            <Button tone="primary" size="sm" onClick={() => {}}>Sign in</Button>
+            <Button tone="accent" size="sm" onClick={() => {}}>Sign in</Button>
           </>
         }
       />
 
-      {/* Product surface beneath the chrome. */}
       <div className="flex-1 overflow-y-auto p-6">
         <div className="mx-auto grid max-w-[var(--kol-content-shell)] grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {Array.from({ length: 8 }, (_, i) => (

@@ -25,15 +25,12 @@
  */
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
-/* the box per size; the plate, ink, gap and type in the theme rule (`.kol-kbd`, `.kol-kbd-sm`, `.kol-kbd-md`) */
 const SIZE = {
-  /* its height, least width and padding in the size class (h-4 min-w-4 px-1, h-5 min-w-5 px-1.5), so a theme reaches them */
   sm: 'kol-kbd-sm',
   md: 'kol-kbd-md',
 }
 const GLYPH = { sm: 10, md: 12 }
 
-/* `variant` is read by nobody: the old `kolbox` is accepted and does nothing (W2, on the retirement ledger) */
 export default function Kbd({ size = 'md', icon, variant, onAccent = false, className = '', children, accent, ...rest }) {
   if (accent === 'secondary') rest['data-accent'] = accent
   return (
@@ -48,14 +45,12 @@ export default function Kbd({ size = 'md', icon, variant, onAccent = false, clas
   )
 }
 
-/* '⌘⇧S' → ['⌘', '⇧', 'S'] */
 const keysOf = (s) => {
   const m = String(s).match(/^[⌘⇧⌥⌃]*/)[0]
   const rest = String(s).slice(m.length)
   return [...m, ...(rest ? [rest] : [])]
 }
 
-/* the keys the icon set draws; ⇧ ⌥ ⌃ have no glyph in it and stay a character in their own cap */
 const KEY_ICON = { '⌘': 'command', '↵': 'corner-down-left' }
 
 export function KbdKeys({ keys, size, onAccent, variant, className = '' }) {

@@ -1,13 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Button, SettingsRow, SettingsChoice, useModal, listDrafts, clearDraft, mediaSettingsSections } from '@kolkrabbi/kol-component'
 
-/* SETTINGS ON THE HUB — ONE SETTINGS SYSTEM (user, 2026-09-26: "are we saying the shell has
- * settings different from media?"). kol-shell's HubSettings draws the page and its drawer; the rows
- * are this app's (Browse · Data) followed by the DS's own media display rows
- * (`mediaSettingsSections`) — the browse page's gear hands over to this page (2026-09-29), over the same per-bucket
- * settings object the app holds and saves through the client (the fake D1 here, olina's D1 live).
- * Whichever surface changes a row, the others read it. A hook: AppHub renders the page. */
-
 const VIEWS = [
   { value: 'columns', label: 'Columns' },
   { value: 'rows', label: 'Rows' },
@@ -29,7 +22,6 @@ export function useSettings({ client, media, view, setView, resetView }) {
 
   const setDefaultView = (v) => setView({ ...view, ...viewPatch(v) })
 
-  /* TAGS: counted across files and folders; a rename rewrites every row that carries it */
   const counts = {}
   for (const o of data.objects) for (const t of o.tags ?? []) counts[t] = (counts[t] ?? 0) + 1
   for (const f of Object.values(data.folders)) for (const t of f.tags ?? []) counts[t] = (counts[t] ?? 0) + 1
@@ -68,7 +60,6 @@ export function useSettings({ client, media, view, setView, resetView }) {
         render: () => <Button size="sm" onClick={clearDrafts}>Throw away drafts</Button> },
       { label: 'Clear changes', hint: "the fixture's files, tags and favourites back to the seed",
         render: () => <Button size="sm" onClick={() => { media.clearChanges(); setNonce((n) => n + 1) }}>Clear changes</Button> },
-      /* the drawer's reset, now that the page is the only settings place (apps review 2026-09-29) */
       { label: 'Reset preferences', hint: "this bucket's display rows back to the defaults",
         render: () => <Button size="sm" onClick={resetView}>Reset preferences</Button> },
     ] },
@@ -92,8 +83,5 @@ export function useSettings({ client, media, view, setView, resetView }) {
     ),
   }
 
-  /* NO DRAWER (apps review 2026-09-29): a gear on the settings page opened the same rows again —
-   * one of three settings surfaces. The page is the one place; the theme sits in its masthead. */
-  /* the page tier with its filters — the page as it was (settings tiers, 2026-10-23) */
   return { sections, tabs: [tagsTab], themeIn: 'masthead', page: true, filters: true }
 }

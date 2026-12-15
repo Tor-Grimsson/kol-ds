@@ -67,7 +67,6 @@ export default function TypeTester({
         </div>
       </div>
 
-      {/* no overflow clip on the wrapper — the clamped element clips itself */}
       <div className="self-stretch rounded flex justify-start items-start">
         <div
           ref={editableRef}

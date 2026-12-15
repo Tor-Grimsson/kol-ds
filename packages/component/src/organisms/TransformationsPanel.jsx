@@ -1,32 +1,17 @@
-/* TransformationsPanel — Glyphs' Transformations panel, group for group and in its order: the origin, Scale, Rotate,
-   Slant, Flip and turn, Align, Combine. Lifted from kol-fxr src/typelab/TransformationsPanel.jsx
-   (plan-2026-12-08-ds-owns-the-ui 3.2). The values are amounts a button applies, not a state the letter sits in; the
-   field keeps its amount for the next press. The maths and the origin's store stay in the app:
-   origin { pick, at, line } and placing: the viewer's origin; onView(patch) sets them ({ origin }, { placing }).
-   onTransform(kind, ...args): a press, kind one of scale (sx, sy), rotate (deg, counter clockwise positive), slantX
-     (deg), slantY (deg), flipX (), flipY (); the app moves the selection (else the whole line) round the origin.
-   canAlign, onAlign(how): left, centre, right, top, middle, bottom.
-   stroke: a stroke letter (Combine is dimmed with its reason); canCombine, onCombine(op): union, subtract, intersect.
-   A value's steps are KOL's Input `stepper` (the arrows press the field's own arrow keys: 1, Shift 10). */
 import { useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
 import OriginPicker from '../atoms/OriginPicker.jsx'
 import Dropdown from '../molecules/Dropdown.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
-import { LabeledControlSection } from './SettingsPanel.jsx'
+import {LabeledControlSection } from './SettingsPanel.jsx'
 
-/* a 24 icon button, the rail's trailing column */
 const Btn = ({ icon, label, ...rest }) => <Tooltip label={label} triggerClassName="relative inline-flex shrink-0"><Button iconOnly={icon} aria-label={label} iconSize={16} className="size-6! shrink-0" {...rest} /></Tooltip>
 
-/* a number with its unit, KOL's step arrows inside it at the right */
 function StepField({ label, value, unit, onChange, ...rest }) {
   const set = (n) => Number.isFinite(n) && onChange(Math.round(n * 100) / 100)
   return <Input size="sm" stepper aria-label={label} value={`${value}${unit}`} className="ml-3 w-[101px]! shrink-0" inputClassName="text-right" onCommit={(t) => set(parseFloat(t))} {...rest} />
 }
-/* A VALUE ROW, MEASURED (Glyphs, halved, the panel 229 wide scaled to the rail's 240, x 1.048): the button either side
-   centred at 41 and 188 of the rail, the field 85 wide with its steps 16 more (101, 65 to 166), the value set right,
-   the rows 28 apart (Glyphs' 26 to 29). The 24 field and button, KOL's */
 const ROW = 'ml-[13px] flex items-center [&>:last-child]:ml-2.5'
 
 const LINES = [['box', 'Metrics'], ['baseline', 'Baseline'], ['xHeight', 'x-height'], ['capHeight', 'Cap height'], ['ascender', 'Ascender'], ['descender', 'Descender']]
@@ -41,7 +26,6 @@ export default function TransformationsPanel({ origin = {}, placing = false, onV
   return (
     <LabeledControlSection variant="editor" label="Transformations">
       <div className="flex flex-col gap-2" data-transformations>
-        {/* THE ORIGIN: a point of the box, placed by hand on the canvas, or the box's x on a metric line */}
         <div className="flex items-center gap-2" data-transform-group="origin">
           <OriginPicker size="sm" ariaLabel="Transform origin" value={origin.pick} onChange={(pick) => onView?.({ origin: { ...origin, pick, at: null } })} />
           <Btn icon="crosshair" label="Place the origin on the canvas" pressed={placing || !!origin.at} aria-pressed={placing || !!origin.at}

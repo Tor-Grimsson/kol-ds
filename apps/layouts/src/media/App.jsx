@@ -10,24 +10,6 @@ import { useSettings } from './Settings.jsx'
 import { SHORTCUTS } from './lib/shortcuts.js'
 import { useSubPath } from '../subpath.js'
 
-/* MEDIA ON THE HUB — Shell + Hub + the media tool, and nothing else (apps review 2026-09-29: the
- * rail had grown Library · Notes · Decks · Brand, four other tools and a Home, in an app named for
- * one). The tool is the same MediaLibrary apps/media shows alone, and it is what LOADS:
- *
- *   Browse   /  (and /browse/<folder>)   the column browser
- *   Settings /settings                   the Hub's — the ONE settings place
- *
- * NO HOME (AppHub `home` is opt-in): the mark goes to the tool. The Library catalog and its
- * walkthrough are quarantined to _tmp/2026-09-29-media-hub-library/; notes, decks and brand run
- * in their own apps and come back here as opt-ins once they are ready to (creating and editing
- * text files is developed in notes first).
- *
- * ONE SETTINGS: the tool's gear hands over to the Hub's page (`onOpenSettings`), and that page has
- * no gear of its own — it was three surfaces for one settings object.
- *
- * ON A PHONE the rail is the Shell's bottom bar (AppHub's default since 2026-09-29) — no hamburger.
- * Routing: the hash's segments under /app/media (in apps/layouts since 2026-12-05). */
-
 const client = createFixtureClient()
 const TITLE = 'MEDIA'
 
@@ -35,7 +17,6 @@ const ITEMS = [
   { icon: 'folder', path: '/browse', label: 'Browse' },
 ]
 
-/* the DS dialogs for every prompt/confirm the media pages ask (media-hub's main.jsx) — without it they fall back to native */
 export default function MediaHub() {
   return <ModalProvider><App /></ModalProvider>
 }
@@ -46,8 +27,6 @@ function App() {
   const media = useFixtureMedia({ client, title: TITLE, setPrefix })
   const bucket = media.bucketId
 
-  /* the per-bucket display settings — the fixture's defaults (the SAME ones apps/media opens on),
-   * then what was saved; loaded on a bucket switch, saved on every change */
   const defaultsFor = (b) => ({ ...MEDIA_SETTINGS_BASE, ...(DEFAULTS[b] ?? {}) })
   const [viewSettings, setViewSettings] = useState(() => defaultsFor(bucket))
   useEffect(() => {
@@ -59,11 +38,8 @@ function App() {
   const resetView = () => { setViewSettings(defaultsFor(bucket)); client.saveSettings(bucket, null) }
 
   const settings = useSettings({ client, media, view: viewSettings, setView, resetView })
-  /* THE SAME TOOL as apps/media (media-fixture's `useMediaTool`): keys, the drawer footer, file
-   * formats — and its theme chip is the Settings masthead's toggle */
   const tool = useMediaTool({ client, media })
 
-  /* `/` IS Browse — the rail lights Browse there, and the mark goes there */
   const currentPath = path === '/' ? '/browse' : path
   const prefix = path.startsWith('/browse') ? path.slice('/browse'.length).replace(/^\//, '') : ''
 
@@ -84,15 +60,9 @@ function App() {
       onNavigate={navigate}
       shortcuts={SHORTCUTS}
       settings={settings}
-      /* the tool's MEDIA voice on every page — Settings wore the mono title beside it (review #4) */
       masthead="display"
-      /* NO WASH ON THE TOOL, only there (user, 2026-09-26: "I was just talking about browser"): the
-       * browser was designed and ruled on bare surface-primary (apps/media), its controls toned for
-       * that ground — a washed plane wants sunken controls (ControlToneSunken). The Hub's pages keep
-       * the fg-02 wash every Hub app has. The shell follows the tool, and only where the tool is. */
       shell={{ pageWash: currentPath.startsWith('/browse') ? null : 'var(--kol-fg-02)' }}
     >
-      {/* the tool sits in the Hub's page padding like every other page (user: "why different padding?") */}
       <PageShell mode="fixed">
         <MediaLibrary
           variant="explorer"

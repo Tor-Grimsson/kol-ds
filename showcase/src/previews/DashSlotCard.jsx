@@ -2,7 +2,6 @@ import { DashSlotCard, LineChart } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'lg'
 
-// Inline fixture — a build-time trend plus summary stat tiles.
 const series = [
   { data: [42, 39, 44, 41, 46, 38, 40, 45, 43, 47].map((y) => ({ y })), color: 'var(--kol-palette-purple)', fill: true },
 ]

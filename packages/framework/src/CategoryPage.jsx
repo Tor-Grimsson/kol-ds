@@ -7,7 +7,6 @@ import PageSection from './PageSection.jsx'
 const isGroup = (p) => Array.isArray(p.children)
 const ledeOf = (p) => p.lede ?? p.card?.body
 
-/* the tree's rows, groups pruned to what passes */
 const prune = (rows, keep) => rows.flatMap((p) => {
   if (!isGroup(p)) return keep(p) ? [p] : []
   const children = prune(p.children, keep)
@@ -86,11 +85,7 @@ export default function CategoryPage({ navTree = [], id, min = '280px', ratio = 
   const keep = (p) => (filter ? filter(p) : true)
 
   const heads = {
-    /* the hero sits in `.kol-page`, which already pads the column — its own pad, auto margins (a flex item that shrinks and centres) and 72dvh would indent the header off
-      * the cards' left edge and push them below the fold (LayoutsAppPages, 2026-10-29: "the title, the lede and the cards
-      * share one left edge") */
     hero: () => <PageHero label={cat.eyebrow} title={cat.label} lede={cat.lede} className="mx-0 min-h-0 px-0 py-0" />,
-    /* the brand-chapter head as the page's one h1; its own `.kol-page` pad is the outer page's already */
     section: () => <PageSection level="page" label={cat.eyebrow} title={cat.label} body={cat.lede} className="mx-0 max-w-none p-0" />,
     none: () => null,
   }

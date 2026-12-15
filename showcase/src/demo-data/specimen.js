@@ -1,6 +1,3 @@
-/* The Specimen kit's preview data (the showcase's copy in ../specimen, type-ramp plan 7.5): the three fonts the Figma Previews section
- * (library Styleguide page, 2153:1973) sets, the footer tables and notes. Data only; the components name no font.
- * Sizes and line heights are READ from kol-theme's --kol-ramp-* tokens, never typed here. */
 import { RAMP } from '../specimen/index.js'
 
 const W = (pairs) => pairs.map(([name, value]) => ({ name, value }))
@@ -20,9 +17,7 @@ export const SPECIAL_GOTHIC = {
   link: 'fonts.google.com/specimen/Special+Gothic',
   description: 'Special Gothic is the display face, used for display and headings.',
   detail: 'Weights 400 to 700.',
-  /* the font sheet lists them heaviest first, as the Figma sheet does */
   weights: W([['Bold', 700], ['Semi Bold', 600], ['Medium', 500], ['Regular', 400]]),
-  /* set by kol-theme's classes, not inline: the family token, and the library's sans set one class per step */
   className: 'font-[family-name:var(--kol-font-family-sans-set)]',
   stepClass: 'kol-sans-',
 }
@@ -33,18 +28,15 @@ export const MONO = {
   weights: W([['Regular', 400], ['Medium', 500], ['Semi Bold', 600], ['Bold', 700]]),
 }
 
-/* a step's px value off the live token */
 const px = (name) =>
   typeof document === 'undefined' ? NaN : parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name))
 
-/* Inter's tracking per step: its published dynamic-metrics curve (15-type-ramp.md, Formulas), em */
 export const interTracking = () =>
   Object.fromEntries(RAMP.flatMap(({ steps }) => steps).map((s) => {
     const size = px(`--kol-ramp-size-${s}`)
     return [s, +(-0.0223 + 0.185 * Math.exp(-0.1745 * size)).toFixed(4)]
   }))
 
-/* the Size ramp footer table, every step off the tokens */
 export const RAMP_TABLE_COLUMNS = [
   { accessor: 'row', header: 'Row' },
   { accessor: 'step', header: 'Step' },
@@ -60,7 +52,6 @@ export const rampTableRows = () =>
     return { row, step: s.toUpperCase(), size, rem: +(size / 16).toFixed(3), lh, pct: `${Math.round((lh / size) * 100)}%` }
   }))
 
-/* the Parts footer table (the font sheet view) */
 export const PARTS_COLUMNS = [
   { accessor: 'part', header: 'Part' },
   { accessor: 'setAs', header: 'Set as' },

@@ -15,7 +15,6 @@ import { homedir } from 'node:os'
 
 export const DEV = join(homedir(), 'dev/projects')
 
-/* folders a miner never walks: builds, dependencies, and what a repo has taken out of its tree */
 export const SKIP_DIRS = new Set(['node_modules', 'dist', '.git', '.vite', 'build', '.next', 'coverage', '_local', '_tmp', '_parked', 'src-tauri'])
 
 export function consumerRoots(who) {

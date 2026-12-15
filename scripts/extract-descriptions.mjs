@@ -20,10 +20,7 @@ import { parseBarrelExports, isComponentName } from './lib/parse-barrel.mjs'
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const PKGS = join(REPO, 'packages')
 
-/* first sentence of the JSDoc block that introduces `name` in `txt` */
 function extractSentence(txt, name) {
-  /* accept `ThemeToggle —`, `Theme toggle —`, `theme-toggle —` — authors
-   * write the display form of the name, not always the export identifier */
   const spaced = name.replace(/([a-z0-9])([A-Z])/g, '$1[ -]?$2')
   for (const m of txt.matchAll(/\/\*\*([\s\S]*?)\*\//g)) {
     const body = m[1].split('\n').map((l) => l.replace(/^\s*\*? ?/, '')).join('\n').trim()
@@ -38,7 +35,6 @@ function extractSentence(txt, name) {
 }
 
 const out = {}
-/* the packages, then the showcase's Specimen copy (2026-12-05, kol-styleguide left for kol-branding) */
 for (const src of [...readdirSync(PKGS).map((dir) => join(PKGS, dir, 'src')), join(REPO, 'showcase/src/specimen')]) {
   if (!existsSync(join(src, 'index.js'))) continue
   const files = {}

@@ -3,10 +3,19 @@ import { TocRow } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-/* a numbered contents list — the current entry lifted */
 const CH = ['First interlude', 'The sun rises', 'Second interlude', 'Bernard']
 
+export const showAll = 'replace'
+
 export default function TocRowPreview() {
+  return (
+    <div className="flex w-full max-w-[816px] flex-col gap-0.5">
+      <TocRow number={1} label={CH[0]} current onClick={() => {}} />
+    </div>
+  )
+}
+
+export function examples() {
   const [at, setAt] = useState(0)
   return (
     <div className="flex w-full max-w-[816px] flex-col gap-0.5">

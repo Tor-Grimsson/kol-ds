@@ -45,11 +45,7 @@ export const renderInlineTokens = (
         return <code key={tokenKey} className="kol-doc-code-inline">{token.content}</code>
 
       case 'link': {
-        /* One link idiom across doc surfaces (wave-4 retype): the anchor
-         * treatment from showcase mdx-components.jsx — colorless per the
-         * link law, emphasis + quiet underline. */
         const linkCls = 'text-emphasis underline decoration-fg-16 underline-offset-2 hover:decoration-current'
-        // For .md links, try to resolve to an app route
         if (resolveDocLink && token.url.includes('.md')) {
           const route = resolveDocLink(token.url)
           if (route) {
@@ -59,11 +55,9 @@ export const renderInlineTokens = (
               </Link>
             )
           }
-          // Dead .md link — render as plain text
           return token.text
         }
         return (
-          /* a link that leaves the site opens a new tab (2026-10-02); a relative or `#` link stays */
           <a key={tokenKey} href={token.url} className={linkCls} {...(/^https?:/.test(token.url) ? { target: '_blank', rel: 'noreferrer' } : null)}>
             {token.text}
           </a>

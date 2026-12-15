@@ -3,7 +3,7 @@ title: Rollout of the development rules
 type: plan
 status: draft
 created: 2026-11-20
-updated: 2026-11-20
+updated: 2026-12-13
 description: Putting the two rules in force
 aliases:
   - development rules rollout
@@ -23,13 +23,13 @@ related:
 
 # Rollout of the development rules
 
-Not started. It gets a session of its own once `apps/*` is reduced. Every phase is a proposal until that session; none has his go.
+Phase 3 done 2026-12-13 for `packages/` and `scripts/`, then the same day for `showcase/src` and `apps/*/src` (plan-2026-12-13-shadows-and-effects W5, 2,722 comments, every changed file parsing to the same code), ahead of 1 and 2 on his word. Phases 1, 2 and 4 are proposals, none with his go.
 
 | Phase | Closes when |
 |---|---|
 | 1. Reduce `apps/*` | the folders that are development only are in `_tmp/` |
 | 2. ESLint in | the lint run reads 0 errors and a planted mistake fails it |
-| 3. Comments out | 0 comments outside the allowed kinds, per package |
+| 3. Comments out ✅ 2026-12-13 | 0 comments outside the allowed kinds, per package |
 | 4. The crawl, widened and timed | dead 0 and wrong 0 per app, on a weekly run |
 
 ## Why
@@ -54,5 +54,10 @@ Read 2026-11-20.
 
 ## Open calls
 
-- CSS files: the theme's section banners are comments too. Whether they go or count as structure.
-- The lazy-developer mode loaded in sessions tells the agent to mark a shortcut with a comment, which the no-comments rule forbids. Which one gives way.
+Both closed 2026-12-13:
+- The theme's section banners go; they are banners (his "agreed").
+- The no-comments rule wins over the lazy-developer mode's shortcut comment; a shortcut goes in the report to him.
+
+## Comments out
+
+`scripts/count-comments.mjs` parses every file (Babel for JS, PostCSS for CSS) and sorts each comment into a kind; `--strip` removed the not-allowed ones, and every changed file was proven to parse to the same code as before. Comments per package, before and after: component 3101 to 589, theme 1581 to 17, scripts 660 to 88, shell 468 to 108, hardware 449 to 112, folio 393 to 6, workshop 302 to 33, framework 293 to 26, chess 125 to 6, dashboards 111 to 16; what is left is public API docs and gate markers. The "do not change" guards became checks first: `validate:mirrors` holds every system-follow dark block to its stamped dark block. Not yet covered: `showcase/` and `apps/`. ESLint is still not set up, so the rule is a validate gate, not a lint rule.

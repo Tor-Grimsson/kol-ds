@@ -2,7 +2,6 @@ import { MenuFloatRows } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-/* the More sheet's rows on its card: the page's actions, then the destinations */
 export default function MenuFloatRowsPreview() {
   return (
     <div className="kol-more-sheet w-fit" style={{ minWidth: 220 }}>

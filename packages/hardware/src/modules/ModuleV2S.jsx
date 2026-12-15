@@ -3,10 +3,6 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 
-/* THE V2S MODULE'S FACE, from kol-fxr's `src/monitor/modules/math/V2SModule.jsx` (`V2SPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the engine,
- * the state and the patching. */
-
 /**
  * ModuleV2S — The body of the V2S module. Visual to Scalar converter 4HP 1U. Takes points input, outputs scalar analysis values. Outputs: CNT (point count), X (center of mass X), Y (center of mass Y), AREA (bounding box area).
  *

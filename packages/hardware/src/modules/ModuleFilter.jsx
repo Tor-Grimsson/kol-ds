@@ -11,7 +11,6 @@ const FILTER_ITEMS = [
   { value: 'notch', icon: 'filter-notch' },
 ]
 
-/* fxr's `parametric/IconSelect.jsx`: a grid of icon buttons, one per mode */
 function IconSelect({ value, onChange, items, columns = 2, iconComponent }) {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: `repeat(${columns}, 1fr)`, gap: 6 }}>
@@ -28,10 +27,6 @@ function IconSelect({ value, onChange, items, columns = 2, iconComponent }) {
     </div>
   )
 }
-
-/* THE FILTER MODULE'S FACE, from kol-fxr's `src/monitor/modules/math/FilterModule.jsx` (`FilterPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the engine,
- * the state and the patching. */
 
 /**
  * ModuleFilter — The body of the Filter module. Video signal filter (LP/HP/BP/Notch) 6HP 3U. Cutoff + resonance with CV, type selector.

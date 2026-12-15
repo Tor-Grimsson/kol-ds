@@ -9,8 +9,6 @@ import { SegGroup } from '../lib/icon-controls.jsx'
  * sets and the components that ride them (2026-07-28 epic).
  */
 
-
-/* Specimen row — small meta label above the thing rendered as itself. */
 function Spec({ label, children }) {
   return (
     <div className="flex flex-col gap-1.5 border-b border-fg-04 pb-5">
@@ -19,8 +17,6 @@ function Spec({ label, children }) {
     </div>
   )
 }
-
-/* ── Preview samples ─────────────────────────────────────────────────────── */
 
 const CODE_SAMPLES = {
   jsx: `import { DocHeader } from '@kolkrabbi/kol-workshop'\n\n// the one page-header contract\nexport default function Page() {\n  return <DocHeader eyebrow="KOL · Docs" title="Type roles" />\n}`,
@@ -52,8 +48,6 @@ export default function DocsTypeRoles() {
         lede="Preview first — components live, variants and options exposed. Specs below — the full recipe per role. kol-doc-* and kol-card-* ship in kol-theme; DocKit and CodeBlock ride them."
       />
 
-      {/* ════ PREVIEW ════ */}
-
       <DocSection
         id="preview-code"
         title="Preview — CodeBlock"
@@ -62,7 +56,6 @@ export default function DocsTypeRoles() {
         <div className="flex items-center flex-wrap gap-6">
           <SegGroup label="LANG" options={['jsx', 'css', 'bash', 'json'].map((v) => ({ value: v, label: v.toUpperCase() }))} value={lang} onChange={setLang} />
         </div>
-        {/* panel caps code — see kol-theme "Content widths" */}
         <div className="max-w-[var(--kol-content-panel)]">
           <CodeBlock language={lang} code={CODE_SAMPLES[lang]} />
         </div>
@@ -200,8 +193,6 @@ export default function DocsTypeRoles() {
           </div>
         </Spec>
       </DocSection>
-
-      {/* ════ SPECS ════ */}
 
       <DocSection
         id="specs-doc"

@@ -53,10 +53,8 @@ const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const VAULT = join(REPO, 'docs')
 const MDX_DIR = join(REPO, 'showcase/src/docs/components')
 const MAX_WORDS = 8
-/* M6 — a list wears one of these, or two commas */
 const isList = (d) => /[·;—–(]/.test(d) || (d.match(/,/g) || []).length >= 2
 
-/* Lowercase by design, not by sloppiness — a brand spells its own name. */
 const LOWERCASE_PROPER = /^(shadcn|npm|pnpm|gsap|opentype|embla|chess\.js|kol-|@kolkrabbi)/
 
 const walk = (dir, out = []) => {
@@ -87,8 +85,6 @@ for (const file of walk(VAULT)) {
 
   if (title) {
     const t = unquote(title)
-    /* An en/em dash with spaces around it is a clause. A hyphenated word
-     * (`design-system`, `shadcn ⇄ KOL`) is not — hence the spacing. */
     if (/\s[—–]\s/.test(t)) {
       errors.push(`${rel}  M1 title carries a clause — the part after the dash is the description\n      title: ${t}`)
     }
@@ -120,7 +116,6 @@ for (const file of walk(VAULT)) {
   }
 }
 
-/* EVERY OTHER SURFACE — M2 and M6 (W5, 2026-09-30) */
 const described = []
 const fmDescription = (src) => {
   const fm = src.match(/^---\n([\s\S]*?)\n---/)
@@ -139,8 +134,6 @@ for (const d of readdirSync(join(REPO, 'packages'))) {
   const rel = `packages/${d}/package.json`
   if (existsSync(join(REPO, rel))) described.push([rel, JSON.parse(readFileSync(join(REPO, rel), 'utf8')).description ?? null])
 }
-/* the component descriptions generated from each component's own header comment (extract-descriptions)
- * — the first sentence after `Name —` is the summary, so it answers to the same two rules */
 const GEN = join(REPO, 'showcase/src/usage/descriptions.json')
 if (existsSync(GEN)) {
   for (const [name, v] of Object.entries(JSON.parse(readFileSync(GEN, 'utf8')))) {

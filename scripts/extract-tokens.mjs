@@ -38,17 +38,12 @@ import { DEV, consumerRoots, SKIP_DIRS } from './lib/consumer-roots.mjs'
 
 const ROOT_DEFS = consumerRoots('extract-tokens')
 
-
 const SCAN_RE = /\.(jsx|tsx|js|ts|css|scss|mdx)$/
 const VAR = /--kol-[a-z0-9]+(?:-[a-z0-9]+)*/g
 const CLS = /\bkol-[a-z0-9]+(?:-[a-z0-9]+)*\b/g
 const DEFINE_VAR = /^\s*(--kol-[a-z0-9-]+)\s*:/gm
 const DEFINE_CLS = /^\s*\.(kol-[a-z0-9-]+)/gm
 
-// Concern is read from the NAME first, then the defining file — no new taxonomy for
-// anyone to maintain. The name wins because `--kol-surface-primary` is chrome no
-// matter which file happens to declare it, and a file-only rule put 287 of 460 nodes
-// into "other" on the first run.
 const NAME_CONCERNS = [
   [/^(fg|bg|color|accent|brand|swatch|palette|hue|tint|shade|ink)\b/, 'color'],
   [/^(font|type|text|prose|mono|sans|serif|helper|leading|tracking|weight)\b/, 'type'],
@@ -69,7 +64,7 @@ const concernOf = (name, file) => {
   const stem = name.replace(/^--kol-|^kol-/, '')
   return NAME_CONCERNS.find(([rx]) => rx.test(stem))?.[1]
     || FILE_CONCERNS.find(([rx]) => rx.test(basename(file)))?.[1]
-    || 'component'   // component-scoped styling: a real category, not a failure to classify
+    || 'component'
 }
 
 function* walk(dir) {
@@ -85,8 +80,7 @@ function* walk(dir) {
   }
 }
 
-// --- 1 · the definitions: what the graph can point AT --------------------------
-const defs = new Map()   // name -> { file, concern, kind }
+const defs = new Map()
 for (const dir of ['packages/theme', 'packages/framework']) {
   const abs = join(REPO, dir)
   if (!existsSync(abs)) continue
@@ -103,7 +97,6 @@ for (const dir of ['packages/theme', 'packages/framework']) {
   }
 }
 
-// --- 2 · the usages: who derives from them -------------------------------------
 const sources = [
   ...ROOT_DEFS.map((r) => ({ abs: r.abs, kind: r.kind, base: DEV })),
   { abs: join(REPO, 'packages'), kind: 'app', base: DEV },
@@ -143,8 +136,8 @@ for (const src of sources) {
     for (const rx of [VAR, CLS]) {
       for (const m of text.matchAll(rx)) {
         const name = m[0]
-        if (!defs.has(name)) continue                 // unknown: not a node
-        if (defs.get(name).file === relative(REPO, file)) continue   // self-definition
+        if (!defs.has(name)) continue
+        if (defs.get(name).file === relative(REPO, file)) continue
         counts.set(name, (counts.get(name) || 0) + 1)
       }
     }
@@ -160,7 +153,6 @@ for (const src of sources) {
 }
 for (const r of results.values()) r.edges.sort((a, b) => b.stars - a.stars || b.uses - a.uses)
 
-// --- 3 · emit ------------------------------------------------------------------
 const showcaseUsage = join(REPO, 'showcase/src/usage')
 const usageDocs = join(REPO, 'showcase/src/usage/components')
 mkdirSync(showcaseUsage, { recursive: true })

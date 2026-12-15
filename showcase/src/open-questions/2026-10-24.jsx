@@ -3,11 +3,6 @@ import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
 import { AppItemMenuProvider, ContentCard } from '@kolkrabbi/kol-component'
 import { SegGroup } from '../lib/icon-controls.jsx'
 
-/* Round 17 — the card's back (ticket AppCardBackCover, kol-monitor 2026-10-24). Monitor's patch covers are the patch's
- * OUTPUT now; the rack screenshots they replaced are still worth seeing, and the user wants both on one card: the output
- * in front, the rack revealed on hover. The card's `flip` rode `selected`, so hover could not have it without the card
- * reading as selected. Built: `back` (the second cover) + `backReveal` (how it shows), three treatments, on monitor's
- * real pairs (/previews/patches · /previews/racks). Hover or Tab onto a card. The pick is his; the losers go after. */
 export const meta = {
   round: 17,
   date: '2026-10-24',

@@ -3,7 +3,7 @@ title: Motion
 type: reference
 status: active
 created: 2026-08-28
-updated: 2026-11-04
+updated: 2026-12-13
 description: One sheet for every keyframe and motion class
 sources:
   - packages/theme/kol-animation.css
@@ -34,7 +34,7 @@ beside the component it was building. Gate 23 is what makes it stick.
 | Named motion classes | a class whose whole job is to move something — `.kol-link-underline` · `.kol-media-zoom` · `.kol-media-fade` · `.kol-card.has-reveal` · `.kol-roll*` · `.kol-content-title-dim` · `.kol-collection-item` · the feature/split hover zooms · `.kol-rail-grab` |
 | Reduced motion | every `prefers-reduced-motion` block. They were the tell that this file was missing: five of them, four sheets, each written by whoever was in that file |
 | The float family | `.kol-float-motion` (a card in and out) · `.kol-float-turn` (the + into the ×) · the float rows' hover. Every number is a `--kol-float-*` token: `-duration` 200ms, `-duration-rail` 300ms, `-ease` the house curve, `-enter-scale` 0.96, `-enter-shift` 4px, `-hover-opacity` 0.88, `-press-scale` 0.96 (FloatActionStatesAndMotion, kol-theme 0.212.0). |
-| Scroll entrance | the reveal family — `.kol-reveal` · `-group` · `-from-left` · `-from-right`, revealed by a consumer's `.is-visible`, staggered by `--kol-reveal-delay`. Promoted from kol-website 2026-08-28; the bare `.reveal*` names stay as aliases for its live call sites |
+| Scroll entrance | the reveal family — `.kol-reveal-group`, revealed by a consumer's `.is-visible`, staggered by `--kol-reveal-delay`. Promoted from kol-website 2026-08-28; the bare `.reveal*` names stay as aliases for its live call sites |
 
 ## Excluded
 

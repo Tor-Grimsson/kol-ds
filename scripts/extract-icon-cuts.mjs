@@ -21,8 +21,6 @@ import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const ICONS_SRC = join(HERE, '..', 'packages', 'icons', 'src')
-/* both sets — a glyph classifies itself wherever it lives (2026-08-28); external (2026-10-31) too, where a glyph that
- * keeps its own fills is COLOR, never recoloured */
 const SETS = ['kol-icon-set-interface', 'kol-icon-set-editor', 'kol-icon-set-signal', 'kol-icon-set-external'].map((s) => join(ICONS_SRC, s))
 const EXTERNAL = join(ICONS_SRC, 'kol-icon-set-external')
 const OUT = join(HERE, '..', 'packages', 'icons', 'src', 'cuts.json')
@@ -41,7 +39,7 @@ const json = JSON.stringify(sorted, null, 2) + '\n'
 
 if (CHECK) {
   let current = ''
-  try { current = readFileSync(OUT, 'utf8') } catch { /* missing = stale */ }
+  try { current = readFileSync(OUT, 'utf8') } catch {   }
   if (current === json) { console.log(`icon-cuts: clean (${Object.keys(sorted).length} glyphs)`); process.exit(0) }
   const cur = current ? JSON.parse(current) : {}
   const diff = Object.keys({ ...cur, ...sorted }).filter((k) => cur[k] !== sorted[k])

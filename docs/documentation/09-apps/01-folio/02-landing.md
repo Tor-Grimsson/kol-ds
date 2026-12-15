@@ -1,0 +1,64 @@
+---
+title: Landing
+type: reference
+status: active
+created: 2026-12-15
+updated: 2026-12-15
+description: A front page for the library
+sources:
+  - packages/folio/src/LibraryFront.jsx
+tags:
+  - domain/compositions
+  - domain/app-shell
+  - domain/markdown
+related:
+  - "[[INDEX|Folio]]"
+  - "[[../../04-compositions/29-chassis|Chassis]]"
+  - "[[01-library|Library]]"
+  - "[[03-reader|Reader]]"
+  - "[[04-writer|Writer]]"
+---
+
+# Landing
+
+A front page for the library: a headline, a picture and the featured books.
+
+![[../_assets/folio/landing.png]]
+
+## Address
+
+`/landing`
+
+## Regions
+
+The frame's own rules are on [[../../04-compositions/29-chassis|Chassis]].
+
+| Region | Here it holds |
+|---|---|
+| Canvas | the headline, the picture, then Featured stories, a Rail that opens from the foot |
+| Switcher | none |
+| Home rail | none |
+
+## Host
+
+`library`. A document is featured by `featured` in its own data; the rest are the newest, twelve in all.
+
+## Parts
+
+`useDragResize`, the jackets in `parts.jsx`.
+
+## Keys
+
+⌘K search, `S` shortcuts, ⌘, settings, `\` hides the switcher, Esc closes.
+
+## Search
+
+None of its own. ⌘K searches the library from here, as on every Folio screen.
+
+## Phone
+
+The same page, its type scaled to the screen.
+
+## States
+
+Empty: with no books the Featured row has no jackets. It does not fetch.

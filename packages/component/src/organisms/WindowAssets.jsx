@@ -5,7 +5,7 @@ import NavRow from '../molecules/NavRow.jsx'
 import WindowPane from './WindowPane.jsx'
 
 /**
- * WindowAssets — the editor's Assets window, from kol-fxr's `editor/shell/windows/WindowAssets.jsx` (kol-ds-ui
+ * WindowAssets — The editor's Assets window. the editor's Assets window, from kol-fxr's `editor/shell/windows/WindowAssets.jsx` (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.7): Logos with the list and grid views (list by default), a press hands the logo to
  * the host; then Images, the host's first images as tiles, a press hands the image to the host. Images is not drawn
  * while it loads empty or fails.
@@ -54,7 +54,7 @@ export default function WindowAssets({ logos = [], onLogo, loadImages, onImage, 
   return (
     <WindowPane title="Assets" name="assets" onClose={onClose}>
       <section className="flex flex-col gap-2" data-assets-logos>
-        <Title actions={<ButtonGroup layout="joined" variant="kolbox" options={VIEWS.map(([v, icon, label]) => ({ icon, ariaLabel: label, pressed: view === v, onPress: () => setView(v) }))}/>}>Logos</Title>
+        <Title actions={<ButtonGroup layout="joined" variant="icons" options={VIEWS.map(([v, icon, label]) => ({ icon, ariaLabel: label, pressed: view === v, onPress: () => setView(v) }))}/>}>Logos</Title>
         {view === 'grid' ? (
           <div className="grid grid-cols-2 gap-2">
             {logos.map((l) => (
@@ -66,7 +66,7 @@ export default function WindowAssets({ logos = [], onLogo, loadImages, onImage, 
           <div className="-mx-2 flex flex-col">
             {logos.map((l) => (
               <NavRow size="xs" key={l.name} onClick={() => onLogo?.(l.name)} data-logo={l.name}
-                label={<span className="flex items-center gap-2">{logo(l.logo, 'h-4 w-6 shrink-0')}<span className="truncate font-mono text-[12px] leading-[16px]">{l.name}</span></span>} />
+                label={<span className="flex items-center gap-2">{logo(l.logo, 'h-4 w-6 shrink-0')}<span className="truncate font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[12px] leading-[16px]">{l.name}</span></span>} />
             ))}
           </div>
         )}

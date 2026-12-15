@@ -2,9 +2,6 @@ import { MarkdownBody } from '@kolkrabbi/kol-framework'
 
 export const stage = 'full'
 
-/* The reader's body on one text that holds each kind a GFM vault writes and kol-markdown's line parser does not read
- * (plan-2026-12-09-folio-cards 5.1): a nested list, task items, a fence inside an item, a fence without a language, an
- * indented passage, a bare address, a table with alignment, strikethrough. */
 const SOURCE = `## Lists
 
 - First

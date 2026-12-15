@@ -13,8 +13,6 @@ import RampTuner from '../lib/RampTuner.jsx'
  * faithfully. Hex values resolve live from the installed theme CSS.
  */
 
-// ─── Ported cell primitives (Reference.jsx) ──────────────────────
-
 const Chip = ({ value }) => (
   <span
     className="inline-block w-6 h-6 rounded-sm border border-fg-08 align-middle"
@@ -47,9 +45,6 @@ function ThemedHex({ token, theme, chip = true }) {
     </span>
   )
 }
-
-// ─── Color column factories ─────────────────────────────────────
-// Bridge from string keys in src/data/color.js to JSX render funcs.
 
 const COLOR_COLUMNS = {
   alias: [
@@ -94,11 +89,6 @@ const COLOR_COLUMNS = {
   ],
 }
 
-// ─── Section renderer ────────────────────────────────────────────
-// Ported from Reference.jsx's SystemSection; PageSection (brand chapter
-// chrome) becomes DocSection (the docs-shell section contract). DocSection's
-// column gap replaces the brand mt-8 spacing.
-
 function SystemSection({ section, columnsDict }) {
   return (
     <DocSection id={section.id} title={section.title} lede={section.intro}>
@@ -107,9 +97,6 @@ function SystemSection({ section, columnsDict }) {
           <p className="text-meta">{section.reasoning}</p>
         </div>
       )}
-      {/* panel caps tables (kol-theme "Content widths"). Uncapped, these ran
-        * the full shell — a 24-row color table stretched to 1800px with the
-        * value column marooned at the far edge. */}
       {section.tables.map((t, i) => (
         <Table
           key={`${section.id}-${i}`}
@@ -123,13 +110,6 @@ function SystemSection({ section, columnsDict }) {
   )
 }
 
-// ─── Page ────────────────────────────────────────────────────────
-
-
-/* The ramp the tuner starts from is READ FROM THE THEME, never transcribed —
- * same rule as every other value on this page, and the reason
- * `pnpm validate:foundations` exists. A hardcoded starting ramp would be a
- * copy that silently stops matching kol-brand-color.css. */
 const RED_STOPS = [100, 200, 300, 400, 500]
 
 function useRedRamp() {
@@ -151,7 +131,6 @@ function useRedRamp() {
   return ramp
 }
 
-/* the law behind what this page shows — the right rail's Related rows (2026-10-01) */
 const RELATED = relatedDocs(['01-foundations/02-color.md', '01-foundations/11-color-lookup.md', '01-foundations/10-opacity.md'])
 
 export default function FoundationsColor() {
@@ -165,7 +144,6 @@ export default function FoundationsColor() {
         lede="Two layers: brand identity (aliases · hue ramps · cream · greyscale) and UI chrome (surface · state · absolute · fg-* opacity). Hex values resolve live from kol-color.css — edit a token there, this page updates on next render."
       />
 
-      {/* Brand colors — identity layer (aliases · hue ramps · cream · grey) */}
       {BRAND_COLORS_SECTIONS.map((section) => (
         <SystemSection key={section.id} section={section} columnsDict={COLOR_COLUMNS} />
       ))}
@@ -205,7 +183,6 @@ export default function FoundationsColor() {
         </div>
       </DocSection>
 
-      {/* UI colors — chrome layer (surface · state · absolute · fg-* opacity) */}
       {UI_COLORS_SECTIONS.map((section) => (
         <SystemSection key={section.id} section={section} columnsDict={COLOR_COLUMNS} />
       ))}

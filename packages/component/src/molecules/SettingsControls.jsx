@@ -1,9 +1,6 @@
 import Input from '../atoms/Input.jsx'
 import Button from '../atoms/Button.jsx'
-import ToggleSwitch from '../atoms/ToggleSwitch.jsx'
 import Dropdown from './Dropdown.jsx'
-import Slider from './Slider.jsx'
-import TabsRow from './TabsRow.jsx'
 import LabeledControl from './LabeledControl.jsx'
 
 /* taxonomy-ok: molecule — the settings window's composite parts, each built from shipped float atoms */
@@ -23,21 +20,16 @@ import LabeledControl from './LabeledControl.jsx'
  *   SettingsFieldMap  the field's gradient strip: FIELD MAP over a 26 strip (`background`) and two captions
  *   (SettingsDisclosure lives beside LabeledControlSection in organisms/SettingsPanel.jsx)
  *
- * Retired 2026-11-12 (deprecated aliases on the retirement ledger, each now rendering its base): SettingsCell →
- * LabeledControl · SettingsSlider → Slider float `readout="input"` · SettingsRange → Slider `dual` · SettingsSelect →
- * Dropdown float · SettingsSegmented → TabsRow float · SettingsToggle → LabeledControl `horizontal` + ToggleSwitch ·
- * SettingsText → Input float. Their originals: `_tmp/2026-11-12-one-header/SettingsControls.before.jsx`.
+ * Retired 2026-11-12, dropped 2026-12-12 (nobody imported them past 30 days): SettingsCell, SettingsSlider, SettingsRange,
+ * SettingsSelect, SettingsSegmented, SettingsToggle and SettingsText, now `_local/retired/200-nine-aliases-dropped/`.
  *
  * `disabled` on a part dims it to 40% and takes it out of the tab order (a control whose engine param does not exist yet).
  */
 
 const LABEL = 'text-[10px] leading-[12px] text-oq-64 font-(family-name:--kol-font-family-sans)'
 const INK = 'text-[11px] leading-[13px] text-scream font-(family-name:--kol-font-family-sans)'
-/* a float Dropdown filling its cell */
-const FILL = 'w-full [&_.kol-dd-trigger]:w-full [&_.kol-dd-trigger]:justify-between'
 const num = (s, fallback) => { const n = parseFloat(String(s).replace(',', '.')); return Number.isFinite(n) ? n : fallback }
 
-/* a disabled part: a fieldset disables every input and button inside it natively */
 const Dim = ({ disabled, className = '', children, ...rest }) => (
   <fieldset disabled={disabled || undefined} aria-disabled={disabled || undefined} {...rest}
     className={`min-w-0 m-0 p-0 border-0 ${disabled ? 'opacity-40' : ''} ${className}`.trim()}>
@@ -62,13 +54,14 @@ export function SettingsPoint({ value = [0.5, 0.5], onChange, min, max, disabled
   )
 }
 
-/* the head over a ramp table: an empty label column (the float label width), then the three columns */
 export const SettingsRampHead = () => (
   <div className="grid grid-cols-[var(--kol-app-label-w)_minmax(0,87fr)_minmax(0,122fr)_minmax(0,87fr)] gap-x-2 pb-0.5" aria-hidden="true">
     <span />
     {['Value A', 'Curve', 'Value B'].map((t) => <span key={t} className={`${LABEL} uppercase text-center`}>{t}</span>)}
   </div>
 )
+
+const FILL = 'w-full [&_.kol-dd-trigger]:w-full [&_.kol-dd-trigger]:justify-between'
 
 export function SettingsRamp({ label, value = { a: 0, b: 1, curve: 'linear' }, onChange, curves = [], disabled, partial, ...rest }) {
   const set = (k) => (v) => onChange?.({ ...value, [k]: v })
@@ -124,57 +117,5 @@ export function SettingsFieldMap({ background, left, right, label = 'Field map' 
         <span className={`${LABEL} !text-(--kol-fg-64)`}>{right}</span>
       </div>
     </div>
-  )
-}
-
-/* ── retired 2026-11-12: each renders its base; on the retirement ledger until no repo imports it ─────────────────── */
-
-/** @deprecated 2026-11-12 — `LabeledControl` around the control (`col-span-2` for a wide cell) */
-export function SettingsCell({ label, span = 1, disabled, className = '', children, ...rest }) {
-  return (
-    <Dim disabled={disabled} className={`${span === 2 ? 'col-span-2' : ''} ${className}`.trim()} {...rest}>
-      <LabeledControl label={label}>{children}</LabeledControl>
-    </Dim>
-  )
-}
-
-/** @deprecated 2026-11-12 — `Slider readout="input"` (`format` → `formatValue`) */
-export function SettingsSlider({ value, onChange, min = 0, max = 1, step = 0.01, format, disabled, 'aria-label': ariaLabel }) {
-  return <Slider readout="input" value={value} onChange={onChange} min={min} max={max} step={step} formatValue={format} disabled={disabled} aria-label={ariaLabel} />
-}
-
-/** @deprecated 2026-11-12 — `Slider variant="dual"` (`value` / `value2`, the formatted values as `label1` / `label2`) */
-export function SettingsRange({ value = [0, 1], onChange, min = 0, max = 1, step = 0.01, format = (v) => String(v), disabled, 'aria-label': ariaLabel }) {
-  const [a, b] = value
-  return (
-    <Slider variant="dual" value={a} value2={b} min={min} max={max} step={step} disabled={disabled} aria-label={ariaLabel} label1={format(a)} label2={format(b)}
-      onChange={(v) => onChange?.([Math.min(v, b), b])} onChange2={(v) => onChange?.([a, Math.max(v, a)])} />
-  )
-}
-
-/** @deprecated 2026-11-12 — `Dropdown` */
-export function SettingsSelect({ value, onChange, options = [], disabled, ariaLabel, className = '' }) {
-  return <Dropdown size="sm" value={value} onChange={onChange} options={options} ariaLabel={ariaLabel} disabled={disabled} className={`${FILL} ${className}`.trim()} />
-}
-
-/** @deprecated 2026-11-12 — `TabsRow` */
-export function SettingsSegmented({ value, onChange, options = [], ariaLabel }) {
-  return <TabsRow size="xs" tabs={options} value={value} onChange={onChange} ariaLabel={ariaLabel} className="w-full [&>*]:flex-1" />
-}
-
-/** @deprecated 2026-11-12 — `LabeledControl horizontal` around a bare `ToggleSwitch` */
-export function SettingsToggle({ label, checked, onChange, disabled }) {
-  return (
-    <LabeledControl horizontal label={label} labelWidth="fit-content" className={disabled ? 'opacity-40' : ''}>
-      <ToggleSwitch checked={!!checked} onChange={onChange} aria-label={label} disabled={disabled} />
-    </LabeledControl>
-  )
-}
-
-/** @deprecated 2026-11-12 — `Input` */
-export function SettingsText({ value, onChange, onCommit, type = 'text', placeholder, disabled, 'aria-label': ariaLabel, className = '' }) {
-  return (
-    <Input size="sm" type={type} value={value ?? ''} placeholder={placeholder} aria-label={ariaLabel} disabled={disabled} width="100%" className={className}
-      onChange={onChange ? (e) => onChange(type === 'number' ? Number(e.target.value) : e.target.value) : undefined} onCommit={onCommit} />
   )
 }

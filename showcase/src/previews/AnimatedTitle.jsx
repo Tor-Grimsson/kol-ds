@@ -3,11 +3,6 @@ import { AnimatedTitle, Button } from '@kolkrabbi/kol-component'
 
 export const stage = 'lg'
 
-/* The preview stage centers content with no scroll runway, so the preview
- * mounts the title with `immediate` — the same word-by-word tween plays
- * on mount instead of on scroll (no ScrollTrigger). Replay remounts via
- * key. In a real page, omit `immediate` for the scroll-driven reveal.
- * overflow-hidden clips the 150vw off-screen start positions. */
 export default function AnimatedTitlePreview() {
   const [run, setRun] = useState(0)
 

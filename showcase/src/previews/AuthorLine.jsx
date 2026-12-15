@@ -11,13 +11,18 @@ export const sizes = ['lg', 'md', 'sm']
 
 export default function AuthorLinePreview({ size = 'lg' }) {
   return (
+    <AuthorLine
+      name="Thordur Grimsson"
+      title="Principal design engineer"
+      initial="TG"
+      size={size}
+    />
+  )
+}
+
+export function examples({ size = 'lg' }) {
+  return (
     <div className="flex flex-col items-start gap-6">
-      <AuthorLine
-        name="Thordur Grimsson"
-        title="Principal design engineer"
-        initial="TG"
-        size={size}
-      />
       <AuthorLine name="Anna Sigridardottir" title="Photography" size={size} />
       <AuthorLine name="Kolkrabbi Studio" size={size} />
     </div>

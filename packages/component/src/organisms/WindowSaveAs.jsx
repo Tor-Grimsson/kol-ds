@@ -6,14 +6,6 @@ import Dropdown from '../molecules/Dropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import { ModalDialog, useModal } from '../molecules/Modal.jsx'
 
-/* WindowSaveAs — the save-as window, lifted from kol-fxr (editor/shell/windows/WindowSaveAs.jsx,
-   plan-2026-12-08-ds-owns-the-ui 3.2): movable by its header, Cancel and Save at its foot. The name; where it goes (a
-   folder, Drafts by default, or a new folder made here, asked through useModal's prompt, so a ModalProvider is above it);
-   what is kept with it: its media and its theme; the fonts as a line.
-   engine (the app's): `layers` the file's layers, `currentPresetId`, `currentPresetName`, `layerFamily(layer)` a text
-   layer's font family, `saveAs({ name, folder, keep })` → Promise<boolean>, `listFolders()` → [{ id, name }],
-   `createFolder(name)` → id, `placeOf(fileId)` → folder id, `keepOf(fileId)` → { media, theme }, `DRAFTS` { id },
-   `KEEP_DEFAULT` { media, theme }. The caller re-renders it when the folders change. */
 const NEW = '__new'
 
 function Keep({ label, hint, checked, onChange }) {
@@ -66,7 +58,7 @@ export default function WindowSaveAs({ onClose, engine }) {
         <>
           <span className="flex-1" />
           <Button onClick={onClose}>Cancel</Button>
-          <Button tone="primary" disabled={busy} onClick={submit}>Save</Button>
+          <Button tone="accent" disabled={busy} onClick={submit}>Save</Button>
         </>
       )}
     >

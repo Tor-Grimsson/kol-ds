@@ -16,7 +16,7 @@ export default function CarouselPreview() {
       {SLIDES.map((slide) => (
         <div
           key={slide.label}
-          className="flex items-center justify-center rounded-[4px] border border-fg-12 font-mono text-emphasis"
+          className="flex items-center justify-center rounded-[4px] border border-fg-12 kol-mono-12 text-emphasis"
           style={{ aspectRatio: '16 / 9', background: slide.tint }}
         >
           {slide.label}

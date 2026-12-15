@@ -1,7 +1,3 @@
-/* /demo-11 (plan 2026-10-30-metric-style, W15): one card system. Every card is the Report card with ONE anatomy —
- * header: title (or tabs) on the rule, controls only on the right; body: fills the card's height; foot: legend /
- * scale on the left, totals / source on the right. Records are KOL `Table variant="simple"`, related cards share
- * tabs, deploy activity is a year of days, and no `·` separates anything (two facts are two columns or two spans). */
 import { useState } from 'react'
 import REPO from '../data/repo-metrics.json'
 import { DEPLOY_STATE_LABELS, PALETTE, formatB2Size, timeAgo } from '@kolkrabbi/kol-dashboards'
@@ -17,7 +13,6 @@ const HOURS = Array.from({ length: 24 }, (_, i) => `${i}h`)
 const right = { style: { textAlign: 'right' } }
 const when = (t) => timeAgo(typeof t === 'number' ? t : new Date(t).getTime())
 
-/* ── the weekday grid (15.6, 15.7): no note; follows the picker and the Settings time zone; Less → More in the foot ── */
 export function WeekdayGrid11({ period, filters, timezone }) {
   const weekly = useAsync(() => umami('/sessions/weekly', { startAt: period.start, endAt: period.end, timezone, ...filterParams(filters) }), JSON.stringify([period, filters, timezone]))
   return (
@@ -31,7 +26,6 @@ export function WeekdayGrid11({ period, filters, timezone }) {
   )
 }
 
-/* ── Code ── */
 export function CodeSection11({ sanity }) {
   const [rank, setRank] = useState('components')
   const [content, setContent] = useState('numbers')
@@ -83,7 +77,6 @@ export function CodeSection11({ sanity }) {
   )
 }
 
-/* ── Deploys ── */
 export function DeploysSection11() {
   const [tab, setTab] = useState('recent')
   const d = useAsync(() => getJson(`/api/demo5-deploys?range=${365 * 86400000}`), 'deploys-365d')
@@ -145,7 +138,6 @@ export function DeploysSection11() {
   )
 }
 
-/* ── Storage ── */
 export function StorageSection11() {
   const s = useAsync(() => getJson('/api/demo5-storage'), 'storage')
   const d = s.data

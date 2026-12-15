@@ -2,7 +2,6 @@ import { SegmentBar } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'md'
 
-// Inline fixture — a store's file types by bytes.
 export default function SegmentBarPreview() {
   return (
     <div className="w-full max-w-[400px]">

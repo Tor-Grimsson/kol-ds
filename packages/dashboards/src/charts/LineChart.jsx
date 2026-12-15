@@ -1,6 +1,3 @@
-/* LineChart — one or more series as lines over a plot, hover tooltips, optional area and dots, y labels left and x
- * labels under.
- */
 import { useMemo } from 'react'
 import useChartTooltip from '../shared/useChartTooltip.js'
 import DashTooltip from '../shared/DashTooltip.jsx'

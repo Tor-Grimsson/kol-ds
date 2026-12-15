@@ -11,30 +11,9 @@ export const meta = {
 }
 export const stage = 'full'
 
-/* RowVariantNamesAndSpecs §1 + §3, 2026-08-29.
- *
- * The old `content-card-comparison` set answered "how does the new component
- * differ from the shipped one it absorbs" — a question that closed when those
- * components retired. Nothing then answered "what is in the system and what is
- * each piece called", which is how `catalog` and `print` sat byte-identical as
- * rows for a month, and how nobody noticed that `/prints` does not render the
- * `print` variant at all.
- *
- * That last fact is what killed the old naming. USER RULING: variants are named
- * by WHAT THE CONTENT IS, never by the page that first needed one. Six page
- * names became four kinds.
- *
- * Nothing here is a mockup. The specimens are the real ContentCard/ContentRow
- * out of @kolkrabbi/kol-component, rendered with the chrome their consumers
- * actually pass; the FACTS tables are transcribed from the box maps in source.
- * A drift between this page and the components is a real defect, not a stale doc. */
-
 const IMGS = ['01', '02', '03', '04', '05', '06'].map((n) => `/samples/photos/tt-${n}.jpg`)
 const Shot = ({ i = 0 }) => <img src={IMGS[i % IMGS.length]} alt="" />
 
-/* THE FOUR KINDS. `showcase` appears twice because one kind carries two
- * shapes — the drawer and the full-overlay specimen — split by `layout`,
- * not by a second variant name. */
 const VARIANTS = [
   { key: 'file', variant: 'file', label: 'file' },
   { key: 'catalog', variant: 'catalog', label: 'catalog' },
@@ -70,15 +49,8 @@ const TEXT = {
   showcaseCanvas: { title: 'Hrafn Grotesk', body: '14 styles · 2 variable axes', detail: 'Grotesque', date: '2024' },
 }
 
-/* A catalog CARD renders no plate when it is passed no text — which is exactly
- * how /prints uses it, and why folding `print` away cost that page nothing. */
 const cardText = (key) => TEXT[key]
 
-/* THE CHROME EACH KIND ACTUALLY SHIPS WITH. A bare title+date specimen made
- * `file` look like a stale copy of itself: in production (MediaLibrary, which
- * is r2b2's whole file browser) it carries a frame-corner download `control`,
- * inline controls in `actions`, and its size wrapped in SizeOrDownload.
- * Transcribed from MediaLibrary.jsx. */
 const inline = (icon, label, confirmLabel) => (
   <ActionButton chrome="inline" size="sm" icon={icon} confirmIcon="check" label={label} confirmLabel={confirmLabel} onAction={() => {}} />
 )
@@ -101,9 +73,6 @@ const EXTRAS = {
 }
 const extras = (key, form) => EXTRAS[key]?.[form] ?? {}
 
-/* HOVER only fires on an INTERACTIVE root — both components gate every hover
- * class behind `href || onClick`. A specimen with neither is inert, which is
- * the other half of why this page read as a dead copy. */
 const noop = () => {}
 
 const Alphabet = () => (
@@ -112,7 +81,6 @@ const Alphabet = () => (
   </div>
 )
 
-/* Box values, transcribed from ContentCard.jsx and ContentRow.jsx. */
 const FACTS = {
   file: {
     card: [['Ratio', '1 / 1'], ['Layout', 'stack'], ['Frame', 'none'], ['Surface', 'fg-02'], ['Hover', 'oq-04']],
@@ -136,10 +104,6 @@ const FACTS = {
   },
 }
 
-/* WHERE EACH KIND ACTUALLY RENDERS — scanned across the estate 2026-08-29, not
- * guessed. Both call shapes are listed, because naming only the direct ones
- * hides the biggest consumers: an app can render a kind WITHOUT ever typing it,
- * by using a DS organism that does. */
 const USES = {
   file: [
     ['kol-r2b2', 'the whole file browser — via MediaLibrary'],
@@ -242,10 +206,6 @@ export default function ContentSetReferenceSet() {
         </p>
       </header>
 
-      {/* THE RULING, on the page rather than in a changelog nobody opens. The
-        * old set was named after the pages that first needed each variant, and
-        * the names stopped predicting anything the moment /prints rendered
-        * `work`. Kinds survive that; locations do not. */}
       <section className="flex flex-col gap-4 rounded-[var(--kol-radius-sm)] border border-fg-16 p-6">
         <header className="flex flex-col gap-1">
           <h2 className="kol-sans-heading-05 text-emphasis">Six page names → four content kinds</h2>
@@ -269,10 +229,6 @@ export default function ContentSetReferenceSet() {
         <Variant key={spec.key} spec={spec} i={i} />
       ))}
 
-      {/* ROSTER — a ROW-ONLY kind, so it is not in VARIANTS: that map renders
-        * both forms, and a card here would be ContentCard silently falling back
-        * to `file`'s box and the page telling a lie about a shape that does not
-        * exist. kol-chess wanted no card and none was minted. */}
       <section className="flex flex-col gap-6 border-t border-fg-08 pt-8">
         <header className="flex flex-col gap-1">
           <h2 className="kol-sans-heading-05 text-emphasis">roster — the pickable row</h2>
@@ -304,8 +260,6 @@ export default function ContentSetReferenceSet() {
         </dl>
       </section>
 
-      {/* `specs` — built the same day for §2 of the same ticket. A slot that
-        * rides every kind is exactly what a per-variant reference would hide. */}
       <section className="flex flex-col gap-6 border-t border-fg-08 pt-8">
         <header className="flex flex-col gap-1">
           <h2 className="kol-sans-heading-05 text-emphasis">specs — the kind-independent slot</h2>

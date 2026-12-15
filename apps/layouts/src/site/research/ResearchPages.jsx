@@ -1,21 +1,13 @@
 import { useContext, useLayoutEffect, useState } from 'react'
 import { PageHero, ShellTocContext } from '@kolkrabbi/kol-framework'
 import { ContentCollection, DocsToc, PageControls } from '@kolkrabbi/kol-component'
-/* the two styleguide parts these pages draw, from the published kol-styleguide (kol-branding's since 2026-12-05), by file:
-   the package index would load its print half too */
 import AssetCard from '@kolkrabbi/kol-styleguide/src/AssetCard.jsx'
 import BlockSwatch from '@kolkrabbi/kol-styleguide/src/BlockSwatch.jsx'
 import { VOYAGER } from 'layouts-fixture'
 import sheetHtml from './sheet.html?raw'
 
-/* THE RESEARCH CATEGORY — three shapes of a research page on the site rail (plan-2026-10-24-site-hub W4, the
- * shapes kol-branding carries): COMPARE — the page's controls strip over columns; SHEET — the document voice,
- * the Research-Spec shown on itself with its headings on the TOC rail; BOARDS — a board gallery by set. Real
- * data only: VOYAGER's ramps and boards, the spec's own text. The shape is the product. */
-
 const { brand, assets } = VOYAGER
 
-/* ── Compare: VOYAGER's ramps side by side ──────────────────────────────────────────────── */
 const RAMPS = brand.ramps
 const anchorOf = (r) => r.stops.find((s) => s.stop === r.anchor)?.value
 const SECTIONS = [
@@ -80,7 +72,6 @@ export function Compare() {
   )
 }
 
-/* ── Sheet: the Research-Spec on itself, its headings on the TOC rail ───────────────────── */
 const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const SHEET = (() => {
   const toc = []
@@ -107,13 +98,11 @@ export function Sheet() {
   }, [setToc])
   return (
     <div className="kol-page">
-      {/* the spec's own markup, under the sheet voice; its inline styles are the spec's */}
       <article className="kol-sheet" style={{ maxWidth: 980 }} dangerouslySetInnerHTML={{ __html: SHEET.html }} />
     </div>
   )
 }
 
-/* ── Boards: VOYAGER's boards by set ───────────────────────────────────────────────────── */
 const SETS = [
   { id: 'mood', label: 'Mood', files: assets.MOOD },
   { id: 'stationery', label: 'Stationery', files: assets.STATIONERY },
@@ -150,7 +139,6 @@ export function Boards() {
   )
 }
 
-/* the category's cards on its overview (CategoryPage reads them from the nav tree) */
 const ramp = RAMPS[0]
 export const RESEARCH_CARDS = {
   compare: {

@@ -2,10 +2,6 @@ import Toggle from '../switches/Toggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 
-/* THE ENVELOPE MODULE'S FACE, from kol-fxr's `src/monitor/modules/control/EnvelopeModule.jsx` (`EnvelopePanel`;
- * kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and runs the
- * envelope (kol-hardware/signal's `createEnvelope()`). */
-
 /**
  * ModuleEnvelope — The body of the Envelope module. Cycle and trigger on top, the A, D, S and R knobs, the gate input
  * and the output.
@@ -23,7 +19,6 @@ export default function ModuleEnvelope({ jack, id, attack, decay, sustain, relea
       display: 'flex', flexDirection: 'column', alignItems: 'center',
       justifyContent: 'space-between', height: '100%', padding: '4px 0',
     }}>
-      {/* Top row: CYC toggle + TRIG jack — children top-aligned */}
       <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 12 }}>
         <Toggle value={cycle} onChange={onCycleChange} label="cyc" padding={0} />
         <LabeledJack jackComponent={jack} type="in" port="trig" moduleId={id} active={clkConnected} signalRef={clkInRef} label="trig" size="sm" />

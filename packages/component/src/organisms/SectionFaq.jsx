@@ -44,11 +44,8 @@ export default function SectionFaq({
   slotClass,
   slotStyle,
   className = '',
-  /* the section sits on the family's cap; the list itself is a READING
-   * column inside it — a measure is a content decision, not the frame */
   innerClassName = 'max-w-[var(--kol-content-column)] flex flex-col gap-8',
 }) {
-  /* `label` = alias of `eyebrow` (2026-08-27) */
   const eb = eyebrow ?? label
   const [open, setOpen] = useState(defaultOpen ?? null)
   return (

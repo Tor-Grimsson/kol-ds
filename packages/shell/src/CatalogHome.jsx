@@ -5,13 +5,13 @@ import CatalogPage from './CatalogPage.jsx'
 
 /* taxonomy-ok: organism — a whole page: the file browser beside its rail, its head, and the listing with its selection */
 /**
- * CatalogHome — an app's Home, the file browser (Figma's), from kol-fxr's `editor/pages/Home.jsx` (kol-ds-ui
+ * CatalogHome — An app's Home file browser. an app's Home, the file browser, from kol-fxr's `editor/pages/Home.jsx` (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.13): `CatalogPage browser` with the host's `sidebar` and `topBar`; then the head,
  * a list's 24 row (`listTop`: the `lead` at its left, the `filters` at its right) or the title row (`title`, the host's
  * `glyph`, or the `mark` in its 40 square with a `tag` after the name; `titleMenu`; the `filters` at the right); then the
  * listing, the `cards` on the grid (a `folder` card is a FolderCard) or the host's `list`.
  *
- * SEVERAL FILES, as Figma's file browser: a press selects one, shift a range from the last pressed, cmd adds or takes
+ * SEVERAL FILES: a press selects one, shift a range from the last pressed, cmd adds or takes
  * one away, a drag over the empty ground selects what it crosses (the band), a press on the ground clears. The page
  * draws the selection; the host holds it (`selected`, a Set of ids, and `onSelect(next)`), and a new `scope` (the
  * place on screen) forgets the range's start. A right-click on a file not selected selects it first. `draggable`: a card
@@ -62,15 +62,12 @@ export default function CatalogHome({
     cardProps.onMenu(f, e)
   })
   const verbs = { ...cardProps, ...(onMenu ? { onMenu } : {}) }
-  /* a press on a card or row picks it; on the ground it clears (a band drag has already chosen) */
   const onBoxClick = (e) => {
     if (e.target.closest('button, input')) return
     const el = itemOf(e.target)
-    /* a file card picks itself (ContentCard's onSelect); a folder card and a row are picked here */
     if (el) { const id = idOf(el); if (el.hasAttribute('data-file-row') || cards.find((f) => f.id === id)?.folder) pick(id, e) }
     else if (!band?.moved) setSel(new Set())
   }
-  /* the band over the empty ground: what it crosses is selected (cmd or shift adds to the selection there was) */
   const onBoxDown = (e) => {
     if (e.button !== 0 || itemOf(e.target) || e.target.closest('button, input')) return
     const x0 = e.clientX, y0 = e.clientY
@@ -88,7 +85,6 @@ export default function CatalogHome({
     window.addEventListener('pointermove', move)
     window.addEventListener('pointerup', up)
   }
-  /* a card or row drags the selection (or itself) out; a folder card takes it */
   const onBoxDragStart = (e) => {
     const el = itemOf(e.target)
     if (!el || !dragType) return
@@ -101,7 +97,6 @@ export default function CatalogHome({
   const folderCardOf = (e) => { const el = onDropFolder && dragType && e.dataTransfer.types.includes(dragType) && itemOf(e.target); return el ? idOf(el) : null }
   const onBoxDragOver = (e) => { const id = folderCardOf(e); if (!id) return; e.preventDefault(); e.dataTransfer.dropEffect = 'move'; setDropOver(id) }
   const onBoxDrop = (e) => { const id = folderCardOf(e); setDropOver(null); if (!id) return; e.preventDefault(); onDropFolder(JSON.parse(e.dataTransfer.getData(dragType)), id) }
-  /* the selection's marks on the cards and rows, which take none of their own: selected, lit as a drop target, draggable */
   useEffect(() => {
     boxRef.current?.querySelectorAll('[data-file-card], [data-file-row]').forEach((el) => {
       const id = idOf(el)
@@ -110,7 +105,6 @@ export default function CatalogHome({
       el.draggable = draggable
     })
   })
-  /* Delete and Backspace hand the selection over, never while typing */
   useEffect(() => {
     const on = (e) => {
       if (!['Delete', 'Backspace'].includes(e.key) || !sel.size || !onDelete || e.target.closest?.('input, textarea, [contenteditable]')) return
@@ -124,7 +118,6 @@ export default function CatalogHome({
   return (
     <CatalogPage browser sidebar={sidebar}>
       {topBar}
-      {/* a list's top: no folder glyph, no large title; one 24 row 20 under the bar, the filters at its right */}
       {listTop ? (
         <div className="mt-5 flex h-6 shrink-0 items-center justify-end gap-2 pl-8 pr-[34px] max-md:h-auto max-md:flex-wrap max-md:px-4" data-browser-list-row>
           {lead && <div className="mr-auto flex" data-trash-tabs>{lead}</div>}
@@ -132,7 +125,6 @@ export default function CatalogHome({
         </div>
       ) : (
         <SectionText pageHeader
-          /* the mark's page (Figma's All folders): the mark in a 40 square with corners 4, the name large, the tag 12 after it */
           headline={mark ? <span className="flex items-center gap-3">{title}{tag}</span> : title}
           glyph={mark ? <span className="flex size-10 shrink-0 items-center justify-center rounded-[var(--kol-radius-4)] border border-ui-line bg-ui-field text-surface-on-primary" data-home-mark>{mark}</span> : glyph}
           menu={titleMenu}

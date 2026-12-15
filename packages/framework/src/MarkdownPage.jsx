@@ -7,34 +7,6 @@ import { Contents } from './DocumentIndex.jsx'
 import VARIANTS, { markdownSet } from './markdownVariants.js'
 import { parseDocsMarkdown, splitFrontmatter } from '@kolkrabbi/kol-markdown'
 
-/* MARKDOWN PAGE — a markdown file as a document page (plan-2026-10-28-document W3.2, born in apps/document, home here
- * since W5.2 after his review, 2026-10-28; kol-website's MarkdownPage ticket). kol-markdown's blocks written as the
- * markup `.kol-sheet` already styles (kol-theme's port of kol-atlas's workspace.css, class for
- * class): the head, `.proj` with the `num` gutter when the document is numbered, `p.when` meta lines with their `k`,
- * `.mk` marks and `.why` reasons, `sup.fn` + `ol.fns` notes under the passage that cites them (kol-atlas's rule: a
- * note sits at the end of its phase, not the page), `ol.fns.src` for Sources, tables on the DS `Table` inside
- * `.tablewrap` (a key–value table plain), `CodeBlock` for fences, the `.media` figure grid, blockquote with `cite`,
- * `.tb` item text. No class of its own.
- *
- *   variant      the render style, a map of block → the theme's existing classes (markdownVariants.js, shared with
- *                kol-content's PortableTextRenderer; no styling here):
- *                'research' (default) — the research reading above, `.kol-sheet`, today's look;
- *                'article' — the website article, `.kol-prose`'s element sheet;
- *                'folio' · 'workshop' — the reader's and the workshop's sets on the article's page (`.kol-prose` structure);
- *                every variant sets `data-markdown="<variant>"` on its root, so its Figma text-style set (kol-markdown.css) draws the type;
- *                'site' — the brand guide's voices without the brand guide: `PageHero` (title · frontmatter `label` ·
- *                `description`), a Chapters section of `IndexCard`s, then one `PageSection` per ## with its blocks in
- *                `.kol-prose` (2026-11-08, the user: "markdown-page/document/site … research … article — 3 different
- *                markdown render styles")
- *   source       the file's text, frontmatter included
- *   numbered     a numbered document (kol-atlas's `proj`): `.proj`, the number gutter, `data-ms` levels, `.tb` items
- *   toc          'frame' (default): the headings go to the frame's TOC rail through ShellTocContext, nothing drawn here;
- *                without a frame, or with 'rail', the DS rail (DocsToc variant="rail"); false: none
- *   linkNotes    every external link becomes a numbered note too (kol-atlas's `footnotes` tabs: Project, SEO + GEO)
- *   fit          'cover' (default): a figure fills its frame; 'contain': the whole image on the plate
- *   ratio        the figure frame's aspect ratio ('4/3' by default, from the theme)
- *   resolveLink  (url) => href — the app maps `#page`, `#page--section` and `.md` links to its routes
- *   assetUrl     (file) => url for `![[file]]` embeds; null draws the file's name on a plate */
 const jumpTo = (e) => {
   e.preventDefault()
   const id = e.currentTarget.getAttribute('href')?.slice(1)
@@ -45,16 +17,10 @@ const isGraphic = (file) => /\.(svg|png)$/i.test(file)
 const isExternal = (url) => /^https?:\/\//.test(url)
 const shortUrl = (url) => { const s = url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''); try { return decodeURIComponent(s) } catch { return s } }
 
-/* THE NOTES — kol-atlas's engine rule (apps/workspace/src/engine/render.js, 2026-10-20): one sequence through the page in
- * reading order, headings included. A `[^key]` takes its number at its first reference, or when its definition line is
- * listed; with linkNotes every external link takes a new number where it stands (the same address twice in one passage
- * shares one). The pending notes are listed before the next ## or ### and at the end, under the passage they belong to;
- * a note's own text can carry links, which join that list. Every link and footnote token is given its number (`t.note`)
- * so the text and the list agree. */
 function collectNotes(parsed, linkNotes) {
-  const at = {}                 // passage id → [{ key, n, def }]
-  const defs = {}               // key → { tokens } (a footnote's text) | { text, url } (a link's)
-  const num = {}                // key → number
+  const at = {}
+  const defs = {}
+  const num = {}
   let n = 0, pend = [], passage = 'intro'
   const scan = (tokens = []) => tokens.forEach((t) => {
     if (t.type === 'footnote') { if (!(t.key in num)) num[t.key] = ++n; t.note = num[t.key] }
@@ -92,7 +58,6 @@ function collectNotes(parsed, linkNotes) {
   return { at, defs }
 }
 
-/* inline tokens → elements */
 function Inline({ tokens = [], ctx }) {
   return tokens.map((t, i) => {
     switch (t.type) {
@@ -105,7 +70,6 @@ function Inline({ tokens = [], ctx }) {
         return <span key={i}><a href={ctx.resolveLink(t.url)} target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}>{t.text}</a>{t.note && <sup className="fn"><a href={`#fn-${t.note}`}>{t.note}</a></sup>}</span>
       }
       case 'image': {
-        /* a markdown image names a file beside the document (`_assets/x.png`, `./x.png`) — the fixture's url for it; a web image as written */
         const local = !/^(https?:|data:|\/)/.test(t.src)
         return <img key={i} src={(local && ctx.assetUrl(t.src.split('/').pop())) || t.src} alt={t.alt} loading="lazy" />
       }
@@ -117,7 +81,6 @@ function Inline({ tokens = [], ctx }) {
   })
 }
 
-/* a mark with a reason follows the title (`.mk` + `.why`); a bare mark (📍 Sync) leads it, as kol-atlas prints it */
 const Marks = ({ marks = [], lead }) => marks.filter((m) => m.kind !== 'done' && Boolean(m.reason) !== Boolean(lead)).map((m, i) => (
   lead ? <span key={i}>{MARK[m.kind]} </span> : <span key={i}><span className="mk">{MARK[m.kind]}</span>{m.reason && <span className="why">{m.reason}</span>}</span>
 ))
@@ -134,7 +97,6 @@ function Heading({ as: Tag, block, ctx }) {
   )
 }
 
-/* the notes of one passage: a footnote's text, or a link's text and short address */
 function Notes({ list = [], ms, ctx }) {
   if (!list.length) return null
   return (
@@ -149,9 +111,6 @@ function Notes({ list = [], ms, ctx }) {
   )
 }
 
-/* the figure grid: a workspace image by its file, or a web link card (`![caption](https://…)`) — its stored screenshot,
- * the figure a link to the site, the site's name on the plate when there is no shot. A figure fills its frame (`fit`
- * 'cover', the theme's default); `fit="contain"` shows the whole image on the plate; `ratio` sets the frame ('4/3') */
 function MediaGrid({ items, ctx }) {
   const cols = items.length <= 2 ? 2 : items.length === 3 ? 3 : 4
   return (
@@ -185,14 +144,11 @@ function TableBlock({ block, ms, ctx }) {
   return <div className="tablewrap" data-ms={ms ? '' : undefined}><Table variant="simple" columns={columns} rows={rows} /></div>
 }
 
-/* a section's blocks in order; each passage's notes close it. In a numbered document (`.proj`) the text has three
- * levels, kol-atlas's: MILESTONE text (the intro, and under a ## before any ###) hangs back into the gutter with
- * `data-ms`; PHASE text (under a ###) sits at the padded edge; ITEM text (under a ####) is `.tb`, one gutter further. */
 function Blocks({ blocks, sectionId, sources, ctx }) {
   const out = []
   let passage = sectionId
-  let level = 'ms'      // 'ms' · 'phase' · 'item'
-  let skipList = false  // the list under a pop-out definition is the pop-out's, not the page's
+  let level = 'ms'
+  let skipList = false
   const ms = () => (ctx.proj && level === 'ms' ? '' : undefined)
   const tb = () => (ctx.proj && level === 'item' ? 'tb' : undefined)
   const close = (key) => out.push(<Notes key={`notes-${key}`} list={ctx.notes.at[passage]} ms={ms() !== undefined} ctx={ctx} />)
@@ -201,7 +157,6 @@ function Blocks({ blocks, sectionId, sources, ctx }) {
       case 'heading3': close(i); passage = `${sectionId}/${b.id}`; level = 'phase'; out.push(<Heading key={i} as="h3" block={b} ctx={ctx} />); break
       case 'heading4': level = 'item'; out.push(<Heading key={i} as="h4" block={b} ctx={ctx} />); break
       case 'meta': {
-        /* one `p.when` per run of meta lines, the lines on <br>; an Acceptance line is its own `p.dw` (the engine's rule) */
         const runs = []
         b.rows.forEach((r) => { const dw = r.key === 'Acceptance'; const last = runs[runs.length - 1]; if (!dw && last && !last.dw) last.rows.push(r); else runs.push({ dw, rows: [r] }) })
         runs.forEach((run, j) => out.push(
@@ -214,10 +169,8 @@ function Blocks({ blocks, sectionId, sources, ctx }) {
       case 'paragraph': out.push(<p key={i} className={b.tokens.length === 1 && b.tokens[0].type === 'italic' ? 'note' : tb()} data-ms={ms()}><Inline tokens={b.tokens} ctx={ctx} /></p>); break
       case 'list': {
         if (skipList) { skipList = false; break }
-        /* a Sources list is numbered notes whatever its bullet (kol-atlas's rule) */
         const L = b.ordered || sources ? 'ol' : 'ul'
         out.push(<L key={i} className={sources ? 'fns src' : tb()} data-ms={ms()}>{b.items.map((it, j) => {
-          /* a Sources item: number, text, and the short address of its first link (the engine's rule) */
           const u = sources && it.tokens.find((t) => t.type === 'link' && isExternal(t.url))?.url
           return <li key={j}>{sources && ctx.sheet && <span className="fnn">{j + 1}.</span>}<Inline tokens={it.tokens} ctx={ctx} />{u && <> <span className="url">{shortUrl(u)}</span></>}</li>
         })}</L>)
@@ -229,7 +182,7 @@ function Blocks({ blocks, sectionId, sources, ctx }) {
       case 'table': out.push(<TableBlock key={i} block={b} ms={ms() !== undefined} ctx={ctx} />); break
       case 'media': out.push(<MediaGrid key={i} items={b.items} ctx={ctx} />); break
       case 'popout-def': skipList = true; break
-      default: break   // footnote-def: its text is read by the notes
+      default: break
     }
   })
   close('end')
@@ -244,12 +197,11 @@ export default function MarkdownPage({ variant = 'research', source = '', number
   const title = h1?.content ?? fm.title ?? ''
   const set = markdownSet(variant)
   const v = VARIANTS[set] ?? VARIANTS.research
-  const mode = VARIANTS[set] ? set : 'research'   // the type set: kol-theme's `data-markdown` mode of the same name
+  const mode = VARIANTS[set] ? set : 'research'
   const proj = numbered && Boolean(v.proj)
   const notes = useMemo(() => collectNotes(parsed, linkNotes), [parsed, linkNotes])
   const ctx = { notes, proj, sheet: Boolean(v.sheet), linkNotes, fit, ratio, resolveLink, assetUrl }
 
-  /* two sections with one heading (a research paper repeats its brand names) get one anchor each */
   const seen = {}
   const sections = parsed.sections.map((s) => { seen[s.id] = (seen[s.id] ?? 0) + 1; return seen[s.id] > 1 ? { ...s, id: `${s.id}-${seen[s.id]}` } : s })
   const tocItems = sections.map((s) => ({ id: `a-${s.id}`, label: s.heading }))
@@ -287,7 +239,6 @@ export default function MarkdownPage({ variant = 'research', source = '', number
   }
 
   return (
-    /* the page's inset is `.kol-page`, as site-hub's Sheet wears it — the frame paints the plane, the page its margins */
     <div className={`${v.page}${rail ? ' xl:pr-32' : ''}`} data-markdown={mode}>
       <article className={`${v.root}${proj ? ` ${v.proj}` : ''}`} style={{ maxWidth: v.maxWidth }}>
         <h1>{title}</h1>

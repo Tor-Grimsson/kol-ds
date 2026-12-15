@@ -1,16 +1,4 @@
-/**
- * kol-client — site-local structural rules only.
- *
- * This file holds layout / positioning / sizing that the Kolkrabbi DS doesn't
- * cover. Color, typography, borders, and state come from DS utilities
- * (bg-fg-*, border-fg-*, text-fg-*, bg-surface-*, kol-display-*, kol-heading-*,
- * kol-text-*, kol-helper-*) on JSX. No `__` BEM, no `color-mix()` for chrome.
- *
- * Global rule: border-radius never exceeds 4px.
- */
 
-/* All KOL-shipped rule CSS lives in the `components` cascade layer so consumer
- * Tailwind utilities (the `utilities` layer) can always override it. */
 @layer components {
 
 html,
@@ -19,22 +7,10 @@ body {
   color: var(--kol-surface-on-primary);
 }
 
-/* Reserve the scrollbar gutter so a full-bleed surface cannot induce a
-   horizontal scroll when a vertical scrollbar appears (2026-08-15, promoted
-   from kol-fxr's index.css — a consumer's entry stylesheet is for IMPORTS,
-   and this is chrome every app on this framework wants). Consumers on an
-   overlay-scrollbar platform pay nothing; the property is inert there. */
 :root {
   scrollbar-gutter: stable;
 }
 
-/* The global user-select:none gate + allowlist was REMOVED 2026-07-29 (user
- * law, brand-app ruling): text is selectable everywhere — copyability beats
- * chrome purity. */
-
-/* SELECTED TEXT IS NEUTRAL BY DEFAULT (ArticleRendererHomeHeroSelection, kol-website 2026-10-28 — user: accents are opt-in,
- * not default; brand's selections were yellow): the page's own ink pair, inverted — a white highlight with dark ink in dark
- * mode, its inverse in light. An app (or any subtree) opts into the accent with `.kol-select-accent`. */
 ::selection {
   background-color: var(--kol-surface-on-primary);
   color: var(--kol-surface-primary);
@@ -47,49 +23,16 @@ body {
 
 :root {
   --kol-topnav-h: 0px;
-  /* WebsiteLayout's top bar (LayoutsAndWebsiteLayout, 2026-10-28; kolkrabbi.io's `--kol-nav-h`): the bar is fixed and floats
-     over the page, so a full-bleed hero reserves this. Measured 68px at 390 and 1280 — one value everywhere. */
   --kol-nav-h: 68px;
-  /* 16rem — the rail width, one number (2026-07-31). It read 260 while every
-     grid track that had to line up with it read 256, so the shell header's
-     brand block sat 4 off the sidebar column it exists to align to. */
   --kol-sidenav-w: 264px;
-  /* A LADDER, not one number (SideNavWidthLadder, kol-website 2026-08-28 —
-     user ruling on the brand book: 320 desktop · 264 laptop · collapsed
-     tablet · hamburger mobile; the footer wordmark truncated at 16rem on a
-     desktop). 264 here, 320 from 1536 (Tailwind's `2xl`, the site's desktop
-     step — the framework carries no named desktop breakpoint) in the media
-     rule below the grid; ≤1024 and <768 were already the collapse and the
-     drawer. useDragResize snaps to whichever step the window is on; a stored
-     drag still wins on load. Anything that must line up with the rail reads
-     this token — a literal 256 is now wrong at every width. */
-  /* Grab-edge gesture (lobby: SideNavGrabResize, 2026-08-09). Minted HERE —
-     no --kol-* token carried these before (checked: only -w, -w-collapsed,
-     -dot-left shipped). kol-mirror carried them as bare literals, the
-     consumer-app slack the brief bans copying; both widths reference the
-     spacing ladder (the mirror strip's width lands on the ladder's first step). */
-  --kol-sidenav-grab-w: var(--kol-spacing-2);  /* the strip's hit width (doubled 2026-08-09 — the pill made it a click target) */
-  --kol-sidenav-snap: 12rem;                   /* drag under this snaps to -w-collapsed */
-  --kol-sidenav-step: var(--kol-spacing-4);    /* keyboard resize increment */
-  --kol-sidenav-snap-default: var(--kol-sidenav-step); /* release within this of the default clears the override */
-  /* THE RAIL'S OWN GUTTER (user 2026-10-24): 20 open and collapsed, the 20px glyph centred in a 60 rail so it never moves
-     on collapse. Not the chrome inset — 24 read too padded against the glyph, the old collapsed 18 too tight */
+  --kol-sidenav-grab-w: var(--kol-spacing-2);
+  --kol-sidenav-snap: 12rem;
+  --kol-sidenav-step: var(--kol-spacing-4);
+  --kol-sidenav-snap-default: var(--kol-sidenav-step);
   --kol-sidenav-pad-x: 1.25rem;
   --kol-sidenav-w-collapsed: calc(var(--kol-sidenav-pad-x) * 2 + 1.25rem);
-  /* THE WORKSHOP SHELL'S RAILS — their own pair, 256px each (showcase
-     refinement 2026-09-28, user: "should they both be the same width? layout
-     feels asymmetrical"). The left rail used to read --kol-sidenav-w, which is
-     the DRAGGABLE app sidenav's ladder (264, 320 from 1536 — useDragResize,
-     NavRail, the labs rail, the deck editor), so the docs shell rendered
-     320 | main | 256: one token, two shells. The workshop rails are not
-     draggable and frame the same content, so they are equal and fixed, in px
-     like every other layout width. Distinct from --kol-toc-w further down,
-     which is the BRAND layout's rail. */
-  --kol-shell-nav-w: var(--kol-docs-rail-w, 264px); /* was 256 until 2026-12-09: the docs rail's width */
+  --kol-shell-nav-w: var(--kol-docs-rail-w, 264px);
   --kol-shell-toc-w: var(--kol-rail-docked-w, 240px);
-  /* the rails' grab gesture (useDragResize, 2026-09-30) — the same four tokens SideNav's carries;
-     a drag under -snap hides the rail (the shell's own collapse), arrows step, release within
-     -snap-default of 256 lands on it */
   --kol-shell-nav-snap: 12rem;
   --kol-shell-nav-step: var(--kol-spacing-4);
   --kol-shell-nav-snap-default: var(--kol-shell-nav-step);
@@ -100,30 +43,10 @@ body {
   --kol-shell-toc-w-collapsed: 0px;
   --kol-container-max: 100%;
 
-  /* Opacity tokens (--kol-fg-*) + text-role tokens (--kol-text-*) live in
-     kol-opacity.css — see that file for the full 14-stop scale + inverse tier
-     + hover variants + role utility classes. */
-
-  /* CTA / button transition shortcut (matches prevailing ease curve in site CSS).
-     Distinct from DS --kol-transition-base (which uses a Material cubic-bezier).
-     Intentional: site chrome uses browser-ease for a softer feel. */
   --kol-t-btn: background 200ms ease, color 200ms ease, border-color 200ms ease;
 
-  /* Shell CHROME inset (2026-07-31, user ruling: "24, it's what lives in
-     kolkrabbi") — a separate concern from the page ladder below, and
-     deliberately tighter: chrome is not page content. The shell header and the
-     shell content frame both read this, so they cannot disagree; before it,
-     the header carried bare Tailwind steps and the frame carried the page ramp.
-     ONE STEP (user ruling 2026-10-02, the phone pass): on a phone it is the
-     page ladder's 20, so the header, the frame and a page all stand on one
-     edge — it was 24 at every width, which put a phone page 4px off the
-     ladder. 24 returns at 768, where the 2026-07-31 ruling was made.
-     Do NOT reach for this on page containers — that is --kol-pad-section-x. */
   --kol-pad-chrome-x: var(--kol-spacing-5);
 
-  /* Stepped page / section / band padding tokens.
-     Used by chrome (topnav, sidenav) and landing bands. Scaled at 768 / 1024
-     breakpoints so one set of rules covers mobile → desktop without clamp(). */
   --kol-pad-page-x:    20px;
   --kol-pad-page-y:    64px;
   --kol-pad-section-x: 20px;
@@ -154,31 +77,15 @@ body {
 }
 
 @media (min-width: 1280px) { :root { --kol-container-max: 1600px; } }
-/* The ladder's last step is the law's frame itself: --kol-container-max is the
- * responsive RESOLUTION of --kol-content-shell (kol-theme), not a second width
- * family. Before 2026-07-30 the ladder stopped at 1600 while the stated law
- * said 1800 — same element, two answers (lobby/WidthSystemContradictions). */
 @media (min-width: 1920px) { :root { --kol-container-max: var(--kol-content-shell, 1800px); } }
 
-/* SideNav's own box — IN RULES, not utilities (2026-08-09, defect found by
- * the kol-website session during 0.15.1 verify): this whole file lives in
- * @layer components, so a Tailwind utility the JSX stamps on the same element
- * outranks every rule here — the collapsed overrides below silently lost to
- * py-2 / pl-6 / Icon's own inline-flex. Same law as type: a component's box
- * lives in its own rule, never a utility racing it. The JSX keeps only
- * type/color utilities on these elements. */
 .kol-sidenav-hop {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   width: 100%;
   position: relative;
-  /* the gutter is the rail's own, `--kol-sidenav-pad-x` (20, every width and the phone drawer) */
   padding: 0.5rem 2.5rem 0.5rem var(--kol-sidenav-pad-x);
-  /* THE CLIP MODEL (user 2026-10-24: "some shifting and not very smooth animation between collapsed and
-   * expanded"): the collapsed row is the same row with its padding and gap eased on the grid's own 180ms
-   * clock, the label fading under the rail's edge — not a second layout that snaps in while the column is
-   * still moving. The glyph slides from the gutter to the narrow column's centre; nothing jumps. */
   white-space: nowrap;
   overflow: hidden;
   transition: padding 180ms ease, gap 180ms ease;
@@ -187,14 +94,6 @@ body {
   overflow: hidden;
   transition: opacity 120ms ease;
 }
-/* THE HEADER SLOT (RailLogomarkAtTop, kol-fxr 2026-08-28 — user, on the
- * raven in the footer: "why did you move the logo from top to bottom?"): the
- * `header` node sits ABOVE the tree, outside the scroll region, in the hop's
- * own horizontal geometry — its `.kol-sidenav-hop-icon` centres on the icon
- * column collapsed and left-aligns to it expanded, its `.kol-sidenav-hop-label`
- * hides with the labels. 1rem above it; the scroll region's own top pad is the
- * gap to the first row, so the first tree glyph's y is one number in every
- * consumer that passes the same header. */
 .kol-sidenav-header {
   display: flex;
   align-items: center;
@@ -205,15 +104,9 @@ body {
   overflow: hidden;
   transition: padding 180ms ease, gap 180ms ease;
 }
-/* the caret rides a PLAIN span (Icon stamps inline-flex on its own element,
- * which would outrank the collapsed display:none) */
-/* the caret's box lives HERE, not as a utility on the element (2026-10-24: the foldernote's caret is a <button>, and
- * an `inline-flex` utility on it outranked the collapsed rule's display:none, so the chevron showed on the narrow
- * rail) — a 12px line box for the span and the button alike */
 .kol-sidenav-hop-caret {
   position: absolute;
   top: 0.75rem;
-  /* 16 from the edge, where the app rail's chevron glyph ends (user 2026-10-27: "a bit padding right missing" — it was 12) */
   right: 1rem;
   display: inline-flex;
   align-items: center;
@@ -221,10 +114,6 @@ body {
   line-height: 1;
   transition: transform 150ms ease, opacity 120ms ease, visibility 0s linear 120ms;
 }
-/* THE SPLIT ROW (user 2026-10-28: "expand anywhere except the title"): a foldernote's row is two targets on one box.
- * The caret button fills the row under the link (the Tooltip wrapper is the positioned box, so it covers the head and
- * not the open list below), its chevron where the floated caret sat; the link above passes the pointer through except
- * on its glyph and title. The row still brightens as one when either half is hovered. */
 .kol-sidenav-hop-caret--row {
   top: 0;
   right: 0;
@@ -232,8 +121,6 @@ body {
   left: 0;
   justify-content: flex-end;
   align-items: flex-start;
-  /* the chevron's 12 from the top and 16 from the edge ride the element as utilities (`pt-3 pr-4`) — a padding here
-   * would lose to the utility layer, which is how the first cut put the chevron 12px high */
 }
 .kol-sidenav-hop-chevron {
   display: inline-flex;
@@ -253,13 +140,6 @@ body {
   color: var(--kol-surface-on-primary);
 }
 :root[data-sidenav="collapsed"] .kol-sidenav-hop--split { pointer-events: auto; }
-/* THE TREE FADES AT ITS CLIP (user 2026-10-28: "we also are missing a fade when list clips in navrail") — the app rail's
- * `.kol-shell-rail-list--fade` and the workshop rail's `.shell-rail`, the same 3rem ramp; the element's `pb-12` (a utility,
- * which a components-layer padding here could not outrank) lets the last row scroll clear of it, so at the end of the list nothing stays faded. `NavRail variant="site" fade={false}` drops it. */
-/* the site rail's fade is kol-theme's `.kol-scroll-fade` now (head and foot, by scroll state — TimeSetAndSiteRailFade) */
-/* THE SITE HERO'S WASH (SiteHero, 2026-10-28) — kol-website's `.landing-hero-overlay` and `.stack-hero-overlay`, one rule:
- * the inverse ink mixed over the image, 32 % light · 80 % dark, the theme law's selectors (explicit > system > light).
- * SiteHero's `overlay` prop sets the two variables. */
 .kol-site-hero-overlay {
   background-color: color-mix(in srgb, var(--kol-surface-on-inverse, currentColor) var(--kol-site-hero-mix, 32%), transparent);
 }
@@ -277,39 +157,16 @@ body {
   gap: 0.125rem;
   margin-bottom: 0.5rem;
 }
-/* A nested route GROUP's header (sidenav-nested-groups, kol-studio
- * 2026-08-26): a non-routing label sitting where a leaf sits, its rows one
- * step further in. Type and color ride the element as utilities
- * (kol-helper-10; text-subtle, text-emphasis when a leaf beneath it is the
- * route); the box lives here. The `uppercase` rides the element as a utility
- * too (user ruling 2026-10-24 on the another-creation reference, reversing the
- * 2026-08-26 line that kept it out). */
 .kol-sidenav-group {
   display: block;
-  /* one step in from the gutter: the inset + the icon column (20) + the gap (12) */
   padding: 0.25rem var(--kol-sidenav-pad-x) 0.25rem calc(var(--kol-sidenav-pad-x) + 2rem);
 }
-/* THE COLLAPSE RULE (WorkspaceSidebarGeometry, kol-fxr 2026-08-27 — user: "I
- * would rather all use the same geometry layout"): a row that can survive
- * collapse has an icon; one that cannot is not a row, it is a LABEL. A
- * top-level node with no icon renders this — the eyebrow over its rows — and
- * it is hidden with the labels when the rail narrows, so the rail reads as one
- * thing narrowing (the brand sidebar's model) instead of rows vanishing. */
 .kol-sidenav-section {
   display: block;
   padding: 0.5rem var(--kol-sidenav-pad-x) 0.25rem var(--kol-sidenav-pad-x);
 }
 .kol-sidenav-footer { padding-inline: var(--kol-sidenav-pad-x) 1rem; }
 
-/* The aside's OWN box (SideNavMobilePosition, kol-website 2026-08-25) — the
- * hop's law above, one element up. `sticky top-0 self-start h-dvh flex
- * flex-col z-20` rode the className, and a utility outranks every rule in
- * this layer — so the 767px drawer block below (`position: fixed`) never won:
- * the aside stayed IN FLOW, the one-column grid handed it an 852px row, and
- * every consumer page opened one viewport down on phones (probe: aside
- * `sticky`, content top=852 at 393; the consumer's stopgap was one media rule
- * re-stating `fixed`). Declared here, the drawer rule beats it by source
- * order — which is how it was written to work. */
 .kol-sidenav {
   position: sticky;
   top: 0;
@@ -320,25 +177,14 @@ body {
   z-index: var(--kol-z-sticky);
 }
 
-/* :root[data-sidenav="collapsed"] — the manual collapse, rebuilt DELIBERATELY
- * 2026-08-09 (lobby: SideNavGrabResize) after the 2026-07-29 removal of the
- * renderer-less stamp. SideNav's grab edge (useDragResize.js) owns the state
- * now; these rules mirror the narrow mode below, so "collapsed" is that same
- * rail — one look, two triggers. */
 :root[data-sidenav="collapsed"] .kol-brand-layout { grid-template-columns: var(--kol-sidenav-w-collapsed) minmax(0, 1fr); }
 :root[data-sidenav="collapsed"] .kol-sidenav-hops { padding: 0 0 var(--kol-spacing-4); margin-bottom: var(--kol-spacing-4); }
-/* the narrow row is the wide row with its gutter eased to the column's centre — (56 − 20) / 2 — and its label
- * faded, so the toggle animates as one motion (the clip model, above) */
 :root[data-sidenav="collapsed"] .kol-sidenav-hop { padding: var(--kol-spacing-2) 0 var(--kol-spacing-2) calc((var(--kol-sidenav-w-collapsed) - 1.25rem) / 2); gap: 0; }
 :root[data-sidenav="collapsed"] .kol-sidenav-header { padding: 1rem 0 0 calc((var(--kol-sidenav-w-collapsed) - 1.25rem) / 2); gap: 0; }
 :root[data-sidenav="collapsed"] .kol-sidenav-hop-label { opacity: 0; }
 :root[data-sidenav="collapsed"] .kol-sidenav-body { display: none; }
 :root[data-sidenav="collapsed"] .kol-sidenav-hop-count,
 :root[data-sidenav="collapsed"] .kol-sidenav-section-toggle { display: none; }
-/* Folded back from the elder's brand-local sidenav-collapse.css (2026-08-09
- * port): the disclosure caret and the disclosed list are noise in a rail with
- * no labels; the theme slot and footer centre; the footer wordmark swaps for
- * its initial — both spans live in one <a>, so the link survives either state. */
 :root[data-sidenav="collapsed"] .kol-sidenav-hop-caret { opacity: 0; visibility: hidden; pointer-events: none; }
 :root[data-sidenav="collapsed"] .kol-sidenav-section,
 :root[data-sidenav="collapsed"] .kol-sidenav-list { display: none; }
@@ -351,18 +197,10 @@ body {
 :root[data-sidenav="collapsed"] .kol-sidenav-footer-mark { display: inline; }
 :root[data-sidenav="collapsed"] .kol-sidenav-footer-full { display: none; }
 
-/* The grab edge itself — invisible by spec (col-resize cursor is the pointer
- * affordance, the focus ring the keyboard one — recipe from
- * .kol-btn:focus-visible, offset pulled inside because the strip hugs the
- * layout edge). Positioning utilities ride inline in SideNav.jsx; the narrow
- * mode hides the strip in its own block further down. */
 .kol-sidenav-grab {
   width: var(--kol-sidenav-grab-w);
   cursor: col-resize;
 }
-/* THE PILL (user build order 2026-08-09): the edge's rest-visible indicator —
- * a vertical rounded bar centred mid-height, dim at rest, full ink on
- * hover/focus. Same law as the record grip: affordances visible at rest. */
 .kol-sidenav-grab::before {
   content: '';
   position: absolute;
@@ -383,16 +221,9 @@ body {
   outline: 2px solid var(--kol-focus-ring);
   outline-offset: -2px;
 }
-/* Live drag writes --kol-sidenav-w per pointermove — the grid's ease below
- * would render the rail a frame behind the pointer, so the drag suspends it
- * (useDragResize stamps the attribute for the drag's duration). */
 :root[data-sidenav-dragging] .kol-brand-layout { transition: none; }
 
-/* the desktop step of the ladder (SideNavWidthLadder) */
 @media (min-width: 1536px) { :root { --kol-sidenav-w: 320px; } }
-
-/* ───── Brand doc layout (sidebar + content) ─────
-   The grid lives in CSS for its dynamic --kol-sidenav-w + transition. */
 
 .kol-brand-layout {
   display: grid;
@@ -401,9 +232,6 @@ body {
 }
 
 @media (max-width: 1024px) {
-  /* Force rail mode below lg — keep nav accessible, hide panels + labels.
-     User's localStorage expand preference is overridden while viewport is narrow;
-     restored once they cross back over the threshold. */
   .kol-brand-layout { grid-template-columns: var(--kol-sidenav-w-collapsed) minmax(0, 1fr); }
   .kol-sidenav-hops { padding: 0 0 var(--kol-spacing-4); margin-bottom: var(--kol-spacing-4); }
   .kol-sidenav-hop { padding: var(--kol-spacing-2) 0; justify-content: center; gap: 0; }
@@ -411,16 +239,10 @@ body {
   .kol-sidenav-hop-label { display: none; }
   .kol-sidenav-section { display: none; }
   .kol-sidenav-body { display: none; }
-  /* forced narrow / drawer modes own the rail below lg — no resize here */
   .kol-sidenav-grab { display: none; }
 }
 
 @media (max-width: 767px) {
-  /* THE PHONE MODE IS THE APP RAIL'S DRAWER (user 2026-10-24): the rail leaves the grid and slides in from
-     the left on the shell's curve; SiteLayout stamps `data-rail-drawer` on the root and renders the shell's
-     trigger (`.kol-shell-drawer-trigger`, top-right, hamburger/×) and scrim (`.kol-shell-drawer-scrim`) —
-     both kol-theme's, shared with AppShell. The round top-left hamburger and the opacity backdrop are in
-     `_tmp/2026-10-24-site-drawer/`. */
   .kol-brand-layout { grid-template-columns: minmax(0, 1fr); }
   .kol-sidenav {
     position: fixed;
@@ -431,22 +253,12 @@ body {
   }
   .kol-sidenav.is-drawer-open { transform: translateX(0); }
   @media (prefers-reduced-motion: reduce) { .kol-sidenav { transition: none; } }
-  /* Restore expanded labels + body inside the open drawer (override the rail rules above). */
-  /* the open drawer's row is the WIDE row — the gutter at 1.5rem as on the desk (user 2026-10-24: "mobile is missing
-     padding left?"; this line restored `padding: 8px 0`, the narrow row's zero gutter, so the rows hugged the edge) */
   .kol-sidenav.is-drawer-open .kol-sidenav-hop { padding: 0.5rem 2.5rem 0.5rem var(--kol-sidenav-pad-x); justify-content: flex-start; gap: 0.75rem; }
   .kol-sidenav.is-drawer-open .kol-sidenav-header { padding: 1rem 2.5rem 0 var(--kol-sidenav-pad-x); justify-content: flex-start; gap: 0.75rem; }
   .kol-sidenav.is-drawer-open .kol-sidenav-hop-label { display: inline; }
   .kol-sidenav.is-drawer-open .kol-sidenav-section { display: block; }
   .kol-sidenav.is-drawer-open .kol-sidenav-body { display: block; }
 }
-
-/* SideNav primitives (.kol-sidenav-hop, -hop-icon, -hop-label, -link,
- * -group) promoted to kol-components-atoms.css 2026-04-30. The manual
- * collapse (.is-collapsed rail mode) was removed 2026-07-29 with the
- * editor's exit — the ≤1024px responsive rail above is the survivor. */
-
-/* ───── Page scaffold ───── */
 
 .kol-page {
   width: 100%;
@@ -467,8 +279,6 @@ body {
   margin: 0 auto;
 }
 
-/* .kol-page-section-divider promoted to kol-components-atoms.css 2026-04-30. */
-
 .kol-page--fullbleed {
   max-width: none !important;
   min-height: 100vh;
@@ -477,39 +287,10 @@ body {
   flex-direction: column;
 }
 
-/* ───── Full-bleed (THE one mechanism, 2026-07-30) ─────
- * Cancels the page inset with a negative margin — container-relative, so it is
- * correct inside any layout, including .kol-brand-layout's sidenav grid.
- * Promoted from kol-website's local `@utility full-bleed`.
- *
- * THE INSET IS A PARAMETER (2026-07-30, second pass). v1 hardwired
- * --kol-pad-section-x, which silently assumed every consumer pads its pages
- * with the DS ladder. kol-website's apps/web does not — it pads with
- * `.breakpoint-padding` (1 / 1.25 / 1.5rem) and uses zero .kol-page classes,
- * so adopting the hardwired rule over-pulled by 4–24px and every hero
- * overhung the viewport. A cancellation utility must cancel the inset that is
- * ACTUALLY THERE; the DS cannot know that from inside the package.
- *
- * So: --kol-full-bleed-inset defaults to the DS ladder (zero change for
- * consumers on .kol-page) and is overridable by any consumer running its own
- * inset — scope it on the padded wrapper, or on :root for a whole app:
- *
- *   :root { --kol-full-bleed-inset: 1rem; }
- *   @media (min-width: 768px)  { :root { --kol-full-bleed-inset: 1.25rem; } }
- *   @media (min-width: 1024px) { :root { --kol-full-bleed-inset: 1.5rem; } }
- *
- * NEVER use the viewport trick (`width:100vw; margin-left: calc(50% - 50vw)`):
- * 50vw measures the VIEWPORT, and inside a sidenav grid the content track is
- * not viewport-centred — the element overhangs left by ~half the sidenav width
- * and any `overflow:hidden` ancestor clips it (the /review slice bug). */
 .kol-full-bleed {
   margin-inline: calc(-1 * var(--kol-full-bleed-inset, var(--kol-pad-section-x)));
 }
 
-/* ───── Standard 4-col content grid ─────
-   The page-wide grid all chapter content lays out against. Always 4 cols.
-   Rows size to content; children control their own height via aspect-ratio
-   or explicit sizing. Use col-span-N / row-span-N utilities for spans. */
 .kol-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -518,17 +299,8 @@ body {
 
 .kol-grid--tight-y { row-gap: 0.75rem; }
 
-/* Editor + compose rail rules moved to src/editor/styles/kol-editor.css.
-   Canvas patterns (.kol-grid-bg, .kol-checker) moved with them. */
-
 @media (max-width: 768px) { .kol-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .kol-grid { grid-template-columns: 1fr; } }
-
-
-/* ───── Asset figure / grid ─────
-   Wrappers (figure margin via Preflight, frame radius/overflow, grid base
-   display+gap+margin) inlined in AssetFigure.jsx + AssetGrid.jsx. CSS retains
-   the responsive column-count variants and the descendant img sizing. */
 
 .kol-asset-figure-frame img {
   width: 100%;
@@ -550,10 +322,6 @@ body {
   .kol-asset-grid-3col,
   .kol-asset-grid-4col { grid-template-columns: 1fr; }
 }
-
-/* .kol-mood-tile-* relocated to kol-theme/kol-components-styleguide.css 2026-07-10 */
-
-/* ───── Swatch / Ramp (color specimens) ───── */
 
 .kol-swatch {
   display: flex;
@@ -582,29 +350,6 @@ body {
   gap: 4px;
 }
 
-/* Type-sample rule removed 2026-07-09 — was drift-flagged duplicate of the
-   theme-owned rule (now packages/theme/kol-components-foundry.css). */
-
-/* Prose chrome lives in kol-theme, ONE home (task 8, 2026-07-30). The copies
-   that stood here (.kol-prose-indented, .kol-prose-pullout, .kol-prose
-   pre/code) duplicated theme selectors exactly, so whichever sheet loaded last
-   won — and the `pre` copy hardcoded 'Right Grotesk Mono' instead of the mono
-   token, so when framework won, prose code rendered in the wrong family.
-   Owners: kol-type-roles.css (pre/code) · kol-components-atoms.css
-   (-indented / -pullout). Do not re-add them here. */
-
-/* ───── Fullscreen overlay — RETIRED 2026-08-27 (DocPageAndKindShowcase, kol-r2b2)
- * The framework shipped its own `.kol-overlay` / `.kol-overlay-sheet` /
- * `.kol-overlay-close` (an inverse 88 % scrim, a 100 %-wide sheet, a hand-drawn
- * close) that beat the theme's FullscreenOverlay rules whenever a consumer
- * imported the framework after the theme — a light wash in dark mode and a sheet
- * that swallowed every click, so click-away died; kol-r2b2 overrode both. No
- * framework component renders these classes. The theme's rules
- * (kol-components-atoms.css: flat `surface-primary` scrim, a sheet that hugs its
- * panel, the DS Button close) are the one definition. */
-
-/* ───── Carousel (embla) ───── */
-
 .kol-embla { overflow: hidden; }
 .kol-embla-viewport { overflow: hidden; }
 .kol-embla-container {
@@ -620,11 +365,6 @@ body {
   width: clamp(320px, 72vw, 900px);
 }
 
-/* fullWidth (FeaturedCarouselFullWidth, kol-website 2026-08-26): the slide
- * fills its container. The prop only ever dropped the section's own padding —
- * the slide stayed the 72vw peek width, so a 1440 viewport showed 270px of
- * the neighbours on both sides and every neighbour's video autoplayed. Peek
- * is still the default; nothing existing moves. */
 .kol-featured-carousel.is-full .kol-embla-slide {
   width: 100%;
 }
@@ -636,10 +376,6 @@ body {
   margin-top: 16px;
 }
 
-/* Inline — the pair sits in a header row beside the label/counter instead of
- * under the viewport, so it owns neither the top gap nor the end-alignment.
- * kol-website's FeaturedCarousel fork put its nav in the header; that is the
- * one thing the fork did that the position needed a name for (2026-08-15). */
 .kol-embla-controls.is-inline {
   margin-top: 0;
   justify-content: flex-start;
@@ -652,8 +388,6 @@ body {
   background: transparent;
   cursor: pointer;
   font-size: 16px;
-  /* Centres the chevron glyph. The buttons carried literal ‹ › text until
-   * 2026-08-15 and centred on line-height alone; EmblaNav draws real icons. */
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -663,12 +397,6 @@ body {
   opacity: 0.3;
   cursor: not-allowed;
 }
-
-/* ───── Asset carousel + card tiles ─────
-   Section owns the height: the carousel viewport is a fixed box, and cards
-   flex to fill it. Frame holds the image, caption sits under it at natural
-   height. Image mode: default `contain` (artwork/diagrams), opt-in `.is-cover`
-   (photos, screenshots) crops to the top. */
 
 .kol-embla.kol-asset-carousel .kol-embla-viewport {
   height: 440px;
@@ -741,14 +469,10 @@ body {
 
 .kol-asset-card-overlay .kol-brand-logo { width: 24%; }
 
-/* ───── Website preview ───── */
-
 .kol-website-preview { margin-bottom: 32px; }
 .kol-website-preview .kol-asset-figure-frame {
   background: var(--kol-fg-02);
 }
-
-/* ───── Brand logo base ───── */
 
 .kol-brand-logo {
   display: inline-flex;
@@ -761,8 +485,6 @@ body {
   height: auto;
 }
 
-/* ───── Kolkrabbi DS logo base ───── */
-
 .kol-logomark {
   display: inline-flex;
   line-height: 0;
@@ -774,11 +496,6 @@ body {
   width: auto;
   max-width: 100%;
 }
-
-/* Type-spec-card rules removed 2026-07-09 — were drift-flagged duplicates of
-   the theme-owned rules (now packages/theme/kol-components-foundry.css). */
-
-/* ───── Exit preview (floating × button on client surfaces) ───── */
 
 .kol-exit-preview {
   position: fixed;
@@ -797,9 +514,6 @@ body {
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.12em;
-  /* text-transform REMOVED 2026-07-30 — casing is a content-layer concern and
-   * components never auto-case (standing law). The label is authored as "Exit"
-   * at the call site; if a consumer wants EXIT they type EXIT. */
   text-decoration: none;
   cursor: pointer;
   transition: background 200ms ease, border-color 200ms ease;
@@ -832,8 +546,6 @@ body {
   padding-right: 20px;
 }
 
-/* ───── Portal footer (simple — Kolkrabbi wordmark + year) ───── */
-
 .kol-portal-footer {
   display: flex;
   flex-direction: column;
@@ -849,8 +561,6 @@ body {
 .kol-portal-footer a { text-decoration: none; transition: opacity 150ms ease; }
 .kol-portal-footer a:hover { opacity: 0.8; }
 
-/* ───── Back link (structural only; PageHero sets its type: kol-helper-12 tracking-widest text-body) ───── */
-
 .kol-back-link {
   display: inline-flex;
   align-items: center;
@@ -858,11 +568,6 @@ body {
   margin-bottom: 32px;
   text-decoration: none;
 }
-
-/* Code block chrome moved to kol-theme kol-components-molecules.css (2026-07-28 —
- * theme is chrome's home; the elder-reference replication lives there). */
-
-/* ───── Reveal utility ───── */
 
 [data-reveal] {
   opacity: 0;
@@ -875,39 +580,6 @@ body {
   transform: none;
 }
 
-/* Text-role utility classes (.text-emphasis/.text-lede/.text-body/.text-meta/.text-subtle
-   + hover variants) and .hover:border-fg-* variants live in kol-opacity.css. */
-/**
- * foundations.css — /foundations page specific styles.
- *
- * Color anatomy spectrum, color tokens table, and combo lab rules.
- * Portal chrome (sidebar, topnav, page scaffold) stays in app.css.
- */
-
-/* ───── Foundations · typography specimens ─────
-   Wrappers fully inlined in TypographySections.jsx. */
-
-/* .kol-combo-* (+ @keyframes kol-combo-fade) relocated to kol-theme/kol-components-styleguide.css 2026-07-10 */
-
-/* SpectrumGrid chrome moved to kol-theme/kol-components-molecules.css
-   2026-07-30 (task 8): it was defined in BOTH packages, so the cascade picked
-   a winner by load order and a consumer editing the theme copy saw nothing.
-   Theme owns component chrome. */
-
-
-
-/* .kol-anatomy-sample-* relocated to kol-theme/kol-components-styleguide.css 2026-07-10 */
-
-
-/* ═════════════════════════════════════════════════════════════════════
-   Accordion — collapsible panel group
-
-   Wrapper, panel borders, trigger button reset, title/meta/chevron typography
-   all inlined in Accordion.jsx. CSS retains the two state cascades:
-   - .is-open chevron color flip
-   - :has(meta) chevron margin reset (so meta + chevron sit together)
-   ═════════════════════════════════════════════════════════════════════ */
-
 .kol-accordion-panel.is-open .kol-accordion-chevron {
   color: var(--kol-surface-on-primary);
 }
@@ -915,21 +587,6 @@ body {
 .kol-accordion-trigger:has(.kol-accordion-meta) .kol-accordion-chevron {
   margin-left: 0;
 }
-
-/* ═════════════════════════════════════════════════════════════════════
-   AssetPlaceholder — deliberate missing/pending fallback frame
-   Wrappers + label typography inlined in AssetPlaceholder.jsx.
-   ═════════════════════════════════════════════════════════════════════ */
-
-/* ═════════════════════════════════════════════════════════════════════
-   Graphic wrapper
-
-   Base wrapper inlined in Graphic.jsx. CSS retains:
-   - descendant SVG sizing (svg comes from dangerouslySetInnerHTML — no
-     way to apply utility classes inside the raw markup)
-   - .kol-graphic--native modifier (opt-in: respect SVG's intrinsic
-     width/height attributes instead of the default fluid 100%)
-   ═════════════════════════════════════════════════════════════════════ */
 
 .kol-graphic svg {
   width: 100%;
@@ -940,19 +597,8 @@ body {
 .kol-graphic--native { width: auto; }
 .kol-graphic--native svg { width: auto; height: auto; }
 
-/* Image wrapper inlined in Image.jsx. Graphics registry tiles
-   (.kol-graphic-tile) deleted — zero JSX consumers. */
-
-/* ═════════════════════════════════════════════════════════════════════
-   Logo subsections — consistent rhythm inside sections
-
-   Wrappers + subhead title typography inlined in Logo.jsx (SubSection fn).
-   CSS retains the descendant <p> rule for body prose (Preflight zeros <p>
-   margin; logo-section paragraphs need explicit typography + measure cap).
-   ═════════════════════════════════════════════════════════════════════ */
-
 .kol-logo-subsection-body p {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: var(--kol-text-body-03);
   line-height: 1.6;
   color: var(--kol-fg-64);
@@ -960,50 +606,27 @@ body {
   margin: 0;
 }
 
-/* .kol-checker + .kol-grid-bg — moved to src/editor/styles/kol-editor.css */
-
-/* ───── AppShell TOC rail + SideNav collapsible-sections (monorepo shell merge, 2026-07-03) ───── */
-
 :root {
   --kol-toc-w: 160px;
 }
 
-/* Opt-in third grid column: AppShell sets data-toc="true" on .kol-brand-layout
-   only when a page registers TOC content (ShellTocContext) or the app passes
-   defaultTocContent. Without the attribute the base 2-col template applies. */
 @media (min-width: 1280px) {
   .kol-brand-layout[data-toc="true"] {
     grid-template-columns: var(--kol-sidenav-w) minmax(0, 1fr) var(--kol-toc-w);
   }
-  /* collapsed + TOC: the third column survives; only the rail track narrows */
   :root[data-sidenav="collapsed"] .kol-brand-layout[data-toc="true"] {
     grid-template-columns: var(--kol-sidenav-w-collapsed) minmax(0, 1fr) var(--kol-toc-w);
   }
 }
 
-/* ───── Inspector rail — the OTHER third column (ThreeColumnEditorShell, kol-fxr 2026-08-15) ───── */
-
-/* --kol-toc-w is a 160px docs table-of-contents and was the only third column
-   the shipped grid knew, so every editor-shaped app restated the whole
-   template locally to get an inspector. This is that column, sized and named
-   as what it is. Deliberately NOT behind the TOC's min-width:1280px gate — an
-   editor's inspector is the surface, not an enhancement that may drop away.
-
-   NOTE ON THE ATTRIBUTE, because the word does double duty exactly as
-   `sidenav` already does: `data-rail="true"` on .kol-brand-layout is the
-   layout OPT-IN, while `data-rail="collapsed"` on :root is the GESTURE STATE
-   written by useDragResize({ token: 'kol-rail' }). Different elements, same
-   precedent as data-toc / data-sidenav above. */
 :root {
-  --kol-rail-w: 256px;                              /* the same standard --kol-sidenav-w resolves to */
-  --kol-rail-snap: 192px;                           /* drag under this snaps to -w-collapsed */
-  --kol-rail-step: 16px;                            /* keyboard resize increment */
-  --kol-rail-snap-default: var(--kol-rail-step);    /* release within this of the default clears the override */
+  --kol-rail-w: 256px;
+  --kol-rail-snap: 192px;
+  --kol-rail-step: 16px;
+  --kol-rail-snap-default: var(--kol-rail-step);
   --kol-rail-w-collapsed: 56px;
 }
 
-/* Each rail's track is its own private var, so the two collapse INDEPENDENTLY
-   off one rule each — not the four rules a 2×2 of collapsed states would cost. */
 .kol-brand-layout[data-rail="true"] {
   --_kol-nav-track: var(--kol-sidenav-w);
   --_kol-rail-track: var(--kol-rail-w);
@@ -1016,13 +639,8 @@ body {
   --_kol-rail-track: var(--kol-rail-w-collapsed);
 }
 
-/* Same reason as the sidenav's: the grid ease would trail the pointer. */
 :root[data-rail-dragging] .kol-brand-layout { transition: none; }
 
-/* SideNav collapsibleSections chrome — inert unless that mode renders.
-   The forced rail (≤1024px) hides count/toggle with the labels; the open
-   ≤767px drawer restores them, mirroring -hop-label. (Manual .is-collapsed
-   removed 2026-07-29.) */
 @media (max-width: 1024px) {
   .kol-sidenav-hop-count,
   .kol-sidenav-section-toggle {
@@ -1035,29 +653,12 @@ body {
   .kol-sidenav.is-drawer-open .kol-sidenav-section-toggle { display: inline-flex; }
 }
 
-/* ── ShellHeader — kol-shell-header-* ─────────────────────────────────────
-   Chrome the JSX utilities can't express: hidden scrollbar on the tab strip,
-   the tab type/underline recipe with its active state, and the wide-viewport
-   (1600px) bumps. Colors are --kol-fg-* tokens; no raw color-mix() here.
-   Target: packages/framework/kol-framework.css */
-
-/* Brand block — reserves the nav-column width at lg+ so Row-2 tabs align to
-   the shell grid (keyed to the live sidenav token; source used lg:w-[256px]). */
 @media (min-width: 1024px) {
   .kol-shell-header-brand {
     width: var(--kol-sidenav-w, 256px);
   }
 }
 
-/* Tab strip — horizontally scrollable, scrollbar hidden.
- * Snaps to a tab's start on a flick (WorkshopShellMobile, kol-website
- * 2026-08-25): the strip measured 613px of tabs in a 345px viewport and did
- * scroll, but a swipe could settle on half a label. `proximity`, not
- * `mandatory` — the last tabs can never reach a start position, and mandatory
- * would refuse to show them. ShellHeader.jsx scrolls the active tab into view
- * on load, to the same start edge, so the two never fight. NO edge fade: the
- * 2026-07-28 ruling bans scroll-edge paint (the table wrapper's cover
- * gradients died for it 2026-08-09). */
 .kol-shell-header-tabs {
   display: flex;
   flex-wrap: nowrap;
@@ -1073,17 +674,11 @@ body {
   display: none;
 }
 
-/* Section tab — mono type, muted rest, underline on active (aria-current). */
 .kol-shell-header-tab {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-family: var(--kol-font-family-mono, monospace);
-  /* The tab IS kol-mono-14 (14/18). Stated here, not as a utility class on the
-     element: this rule and the utility have equal specificity, so whichever
-     stylesheet loads last wins — and that flipped per consumer depending on
-     whether kol-framework.css was imported into a layer. Type lives in the
-     rule; do not re-add a kol-mono-* class to the tab. */
   font-size: 14px;
   line-height: 18px;
   font-weight: 500;
@@ -1107,15 +702,12 @@ body {
   border-bottom-color: var(--kol-surface-on-primary);
 }
 
-/* Wide-viewport bumps (matches the shell's 1600px nav font step). */
 @media (min-width: 1600px) {
   .kol-shell-header-tabs {
     gap: 32px;
   }
 
   .kol-shell-header-tab {
-    /* No type bump — 14/18 is the tab size at every viewport (user ruling
-       2026-07-30). Only the spacing breathes at wide widths. */
     gap: 8px;
     padding-top: 10px;
     padding-bottom: 14px;

@@ -2,7 +2,6 @@ import { DocFigure } from '@kolkrabbi/kol-workshop'
 
 export const stage = 'md'
 
-/* The framed container a preview or an image sits in, with its caption. */
 export default function DocFigurePreview() {
   return (
     <DocFigure caption="A figure with a caption.">

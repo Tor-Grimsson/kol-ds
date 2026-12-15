@@ -1,13 +1,3 @@
-/* TunerScreenChrome — the Tuner screen's chrome, lifted from kol-fxr (src/tune/TunerScreen.jsx, plan-2026-12-08-ds-owns-the-ui
-   3.2). On the editor's frame (EditorShell, docked): the left rail's head (the form's name as a split button with its
-   menu, the saved line, the rail's hide button), in Generate the rolls (`rolls`), in Modify the file the form is read
-   from (Source: its name or a line asking for one, Replace…, From the library…); the right rail with Generate and Modify
-   as its tabs and the panels under it (`panels`); the stage the tuner's board (`board`).
-   The app keeps the engine and hands in: `name`; `failed`, `savedAgo` (the saved line: null is "Not saved yet");
-   `formMenuRef` (the split button's box, where the app opens its File menu), `formMenuOpen`, `onFormMenu`; `left`, `right`,
-   `onHideLeft`; `tab` (null while the board has no visit: the left rail stays empty), `tabs`, `onTab`; `source` (`{ name }` or null), `onReplace`, `onLibrary`; `rightHeader(row)` the
-   right rail's header around the tabs row; `wrapLeft(rail)` and `wrapRight(rail)` (a rail's resize wrapper); `children`
-   the screen's windows and menus. */
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
 import ButtonSplit from '../molecules/ButtonSplit.jsx'
@@ -17,7 +7,7 @@ import TabsRow from '../molecules/TabsRow.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import EditorShell from '../utilities/EditorShell.jsx'
 import Rail from './Rail.jsx'
-import { LabeledControlSection } from './SettingsPanel.jsx'
+import {LabeledControlSection } from './SettingsPanel.jsx'
 
 const same = (n) => n
 
@@ -39,10 +29,8 @@ export default function TunerScreenChrome({
         </span>
       )}
       subtitle={<span role="status" className="flex items-center gap-1">{failed ? 'Not saved' : savedAgo != null ? <><IconLoader name="check" size={14} />Saved {savedAgo}</> : 'Not saved yet'}</span>}
-      /* KOL's 24 button 12 down and 16 in, its tooltip under it with its key */
       actions={<Tooltip label="Hide the left rail" shortcut="[" triggerClassName="mt-1 mr-2 inline-flex"><Button iconOnly="panel-left" aria-label="Hide the left rail" onClick={onHideLeft} iconSize={16} /></Tooltip>} />
   )
-  /* the section actions are bare 16 glyphs */
   const action = (icon, label, onClick) => <Button iconOnly={icon} aria-label={label} onClick={onClick} className="size-4!" />
 
   return (
@@ -52,9 +40,7 @@ export default function TunerScreenChrome({
         left={left && wrapLeft(
           <Rail mode="docked" side="left" aria-label="Form" header={header}>
             {tab === 'generate'
-              /* Generate: the rolls to pick from */
               ? rolls
-              /* Modify: the file the form is read from, Replace… beside it; with none, the board is the drop target */
               : tab != null && (
                 <LabeledControlSection variant="editor" label="Source" end={action('upload', 'Replace…', onReplace)}>
                   {source

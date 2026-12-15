@@ -1,5 +1,3 @@
-/* A tile's change as the canvas wrote it: % for counts, seconds for `kind="duration"`, points for `kind="rate"`
- * (a bounce rate, lower is better). `variant="canvas"` is the 12px line with an arrow glyph instead of an icon. */
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { formatDuration } from '../shared/formatSeries.js'
 

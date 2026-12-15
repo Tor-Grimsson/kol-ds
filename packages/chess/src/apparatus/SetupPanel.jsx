@@ -73,7 +73,6 @@ export default function SetupPanel({ className = '', actions = null }) {
         />
       )}
 
-      {/* Piece Set Selector */}
       <div className="flex items-center gap-2">
         <span className="kol-helper-10 text-fg-64">PIECE SET</span>
         <Dropdown
@@ -90,7 +89,6 @@ export default function SetupPanel({ className = '', actions = null }) {
         />
       </div>
 
-      {/* Board Theme Selector */}
       <div className="flex items-center gap-2">
         <span className="kol-helper-10 text-fg-64">BOARD THEME</span>
         <Dropdown

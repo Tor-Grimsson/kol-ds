@@ -11,34 +11,14 @@ import { Tooltip } from '../utilities/Popover.jsx'
 import ColorPickerPopover from './ColorPickerPopover.jsx'
 import WindowFrame from './WindowFrame.jsx'
 
-/* WindowExport — the Export window, lifted from kol-fxr (editor/shell/export/WindowExport.jsx,
-   plan-2026-12-08-ds-owns-the-ui 3.2), on the window frame. What is exported (the frame, the selection, every frame, a
-   Line Swell mark), the format (PNG, JPG, SVG, PDF, and Video when something in it moves and the browser can encode
-   one), the scale with the size it gives, the frame's fill, the file's name, and a preview of the result. Video: Length,
-   Rate, Warm up; in the Mac app also Codec, Folder and a Renders list. A mark: Ratio, Fit, Foreground, Surface,
-   Transparent. The settings are remembered while the app is open. A choice that does not apply is not drawn.
-   engine (the app's, by the names fxr imports them under):
-     state                 the compose state (palette, aspect, layers, pages, selectedIds, currentPresetName)
-     render.js             FORMATS, LENGTH_MAX, LENGTH_MIN, moves, RATES, regionFile, regionsOf, regionSvg, render,
-                           renderFrames, safeName, SCALES, targetsOf, webmSink, writeFiles
-     previewScale.js       atFullRes
-     nativeSink.js         hasFfmpeg, isMacApp, pickFolder, showInFinder
-     renderQueue.jsx       cancelRender, leftLabel, queueRender, and `renders` (the value of useRenders())
-     lineSwellMarks.js     MARK_RATIOS, drawnMark, framedMark, markFile, marksOf
-     the folder's storage  storedFolder() → path or null, storeFolder(path)
-   `picker` the colour rows' picker (ColorPickerPopover unset). */
 const last = { target: 'frame', format: 'png', scale: 1, fill: true, pages: 'all', length: '', rate: 30, warm: '0', codec: 'png', ratio: '1:1', fit: 0.7, foreground: null, surface: null, transparent: false }
 const MARK_FORMATS = [{ value: 'png', label: 'PNG' }, { value: 'svg', label: 'SVG' }]
-/* a typed number held to its range; empty or not a number is `empty` */
 const held = (v, lo, hi, empty) => { const n = Number(v); return v === '' || !Number.isFinite(n) ? empty : Math.min(hi, Math.max(lo, n)) }
 const VIDEO_SCALES = [1, 2, 3]
 const canVideo = () => typeof VideoEncoder !== 'undefined'
-/* the Mac app's: what a render is written as, and the scales a render may take */
 const CODECS = [{ value: 'png', label: 'PNG sequence' }, { value: 'prores', label: 'ProRes 4444', film: true }, { value: 'h264', label: 'H.264', film: true }, { value: 'webm', label: 'WebM' }]
 const MAC_SCALES = [1, 2, 3, 4, 5, 6, 7, 8]
-/* a long path cut in the middle, so its start and its last folders both show */
 const middle = (p, n = 34) => (p.length <= n ? p : `${p.slice(0, Math.floor(n * 0.4))}…${p.slice(p.length - Math.ceil(n * 0.6) + 1)}`)
-/* the transparency checker behind the preview */
 const CHECKER = '[background:repeating-conic-gradient(var(--kol-ui-line)_0_25%,var(--kol-ui-field)_0_50%)_0_0/8px_8px]'
 
 function Group({ title, children }) {
@@ -61,7 +41,6 @@ export default function WindowExport({ onClose, engine, picker = ColorPickerPopo
   const targets = [...targetsOf(state), ...marks.map(({ value, label }) => ({ value, label }))]
   const [target, setTarget] = useState(targets.some((t) => t.value === last.target) ? last.target : 'frame')
   const mark = marks.find((m) => m.value === target) ?? null
-  /* every frame: this page's or every page's, asked only when the file has more than one page */
   const [pages, setPages] = useState(last.pages)
   const manyPages = (state.pages?.length ?? 1) > 1
   const scoped = (t) => (t === 'frames' && (!manyPages || pages === 'all') ? 'frames:all' : t)
@@ -74,7 +53,6 @@ export default function WindowExport({ onClose, engine, picker = ColorPickerPopo
   const first = regions[0]
   const many = regions.length > 1
   const [name, setName] = useState(() => (mark ? mark.label.replace(/^Mark: /, '') : many ? currentPresetName || 'Frames' : first?.name ?? 'Untitled'))
-  /* the mark's frame; its colours start as the mark's own */
   const [ratio, setRatio] = useState(last.ratio)
   const [fit, setFit] = useState(last.fit)
   const [drawn, setDrawn] = useState(null)
@@ -90,14 +68,12 @@ export default function WindowExport({ onClose, engine, picker = ColorPickerPopo
   const [busy, setBusy] = useState(false)
   const [progress, setProgress] = useState(null)
   const stop = useRef(null)
-  /* the Mac app's: the codec, the folder, the ffmpeg the films need (undefined while asked, null when there is none) */
   const app = isMacApp()
   const [codecPick, setCodec] = useState(last.codec)
   const [folder, setFolder] = useState(storedFolder)
   const [ffmpeg, setFfmpeg] = useState(undefined)
   useEffect(() => { if (app) hasFfmpeg().then(setFfmpeg, () => setFfmpeg(null)) }, [app]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { Object.assign(last, { target, format, scale, fill, pages, length, rate, warm, codec: codecPick, ratio, fit, foreground, surface, transparent }) }, [target, format, scale, fill, pages, length, rate, warm, codecPick, ratio, fit, foreground, surface, transparent])
-  /* a format the target no longer offers falls back to PNG; video scales are 1 to 3 (to 8 in the app) */
   const fmt = formats.some((f) => f.value === format) ? format : 'png'
   const codec = !app ? 'webm' : CODECS.find((c) => c.value === codecPick)?.film && !ffmpeg ? 'png' : codecPick
   const native = fmt === 'webm' && codec !== 'webm'
@@ -105,12 +81,10 @@ export default function WindowExport({ onClose, engine, picker = ColorPickerPopo
   const k = fmt === 'webm' ? (videoScales.includes(scale) ? scale : 1) : scale
   const scales = (fmt === 'webm' ? videoScales : SCALES).map((s) => ({ value: s, label: first ? `@${s}x / ${Math.round(first.w * s)} × ${Math.round(first.h * s)}` : `@${s}x` }))
   const fillShown = (fmt !== 'webm' || native) && regions.some((r) => r.framed)
-  /* H.264 takes even sides only: the frame is written one pixel short where a side is odd */
   const outW = first ? Math.round(first.w * k) : 0, outH = first ? Math.round(first.h * k) : 0
   const even = (n) => n - (n % 2)
   const evened = native && codec === 'h264' && first && (outW % 2 || outH % 2)
 
-  /* the preview: the first file's SVG, as it will be written */
   const [preview, setPreview] = useState(null)
   const key = useMemo(() => JSON.stringify([target, pages, fill, fmt, native, regions.length, first?.w, first?.h]), [target, pages, fill, fmt, native, regions.length, first?.w, first?.h])
   const markSvg = framed?.ok ? framed.svg : null
@@ -131,7 +105,6 @@ export default function WindowExport({ onClose, engine, picker = ColorPickerPopo
     return () => { alive = false; if (url) URL.revokeObjectURL(url) }
   }, [key, layers, mark, markSvg]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  /* what a video writes, said from the settings: one loop, or the seconds typed at the rate */
   const seconds = held(length, LENGTH_MIN, LENGTH_MAX, 'loop')
   const videoLine = seconds === 'loop' ? 'One loop of the timeline, rendered frame by frame.'
     : `${seconds} s at ${rate} fps, ${renderFrames(seconds, rate).toLocaleString('en-US')} frames, rendered frame by frame.`
@@ -144,7 +117,6 @@ export default function WindowExport({ onClose, engine, picker = ColorPickerPopo
       return
     }
     if (!regions.length || busy) return
-    /* the app: one line per file on the queue, the window stays open on it */
     if (native) {
       if (!folder) return
       regions.forEach((region, i) => queueRender({
@@ -162,7 +134,6 @@ export default function WindowExport({ onClose, engine, picker = ColorPickerPopo
           regions, fps: rate, seconds, warmUp: held(warm, 0, LENGTH_MAX, 0), scale: k,
           palette, aspect, names, sink: webmSink(), signal: stop.current.signal, onProgress: (done, total) => setProgress({ done, total }),
         })
-        /* stills at full resolution too, as video is: the live canvases they read are lifted first */
         : await atFullRes(() => Promise.all(regions.map((r, i) => regionFile(r, { format: fmt, scale: k, fill, palette, aspect, name: names[i] }))))
       await writeFiles(files ?? [], name)
       onClose()
@@ -231,7 +202,7 @@ export default function WindowExport({ onClose, engine, picker = ColorPickerPopo
           {app && shown && <Button data-control="Show in Finder" onClick={() => showInFinder(shown.path)}>Show in Finder</Button>}
           <Button data-control="Cancel" onClick={() => (stop.current ? stop.current.abort() : onClose())}>Cancel</Button>
           <Tooltip label={regions.length ? (native && !folder ? 'Choose a folder first.' : null) : 'Nothing to export: draw a frame or add a layer first.'}>
-            <Button tone="primary" iconLeft="download" disabled={mark ? !framed?.ok || busy : !regions.length || busy || (native && !folder)} onClick={run}>Export</Button>
+            <Button tone="accent" iconLeft="download" disabled={mark ? !framed?.ok || busy : !regions.length || busy || (native && !folder)} onClick={run}>Export</Button>
           </Tooltip>
         </>
       )}

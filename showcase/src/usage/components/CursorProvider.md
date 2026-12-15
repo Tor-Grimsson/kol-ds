@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-framework`
 - **Category:** website
-- **Real-world usages found:** 2 across 2 files in 1 apps
-- **Weighted inbound:** 6★ across 2 edges — 2×3★
+- **Family:** Website
+- **Tags:** `family/website` `used-by/kol-website`
+- **Real-world usages found:** 3 across 3 files in 1 apps
+- **Weighted inbound:** 9★ across 3 edges — 3×3★
 - **Used in:** kol-website
+- **Drawn by:** WebsiteLayout, which reach kol-atlas
 
 ## Who depends on this
 
@@ -12,8 +15,9 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 3 | 1 | `kol-website/apps/foundry/src-c/components/foundry/WebsiteIntroLoader.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src-c/components/layout/website/WebsiteLayout.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/components/foundry/WebsiteIntroLoader.jsx` |
-| 3 | 1 | `kol-website/apps/web/src/components/layout/website/WebsiteLayout.jsx` |
 
 ## Import
 
@@ -23,7 +27,7 @@ import { CursorProvider } from '@kolkrabbi/kol-framework'
 
 ## Real usage
 
-From `kol-website/apps/web/src/components/foundry/WebsiteIntroLoader.jsx`:
+From `kol-website/apps/foundry/src-c/components/foundry/WebsiteIntroLoader.jsx`:
 
 ```jsx
 <CursorProvider>
@@ -31,7 +35,7 @@ From `kol-website/apps/web/src/components/foundry/WebsiteIntroLoader.jsx`:
       <CursorTrail />
 ```
 
-From `kol-website/apps/web/src/components/layout/website/WebsiteLayout.jsx`:
+From `kol-website/apps/foundry/src-c/components/layout/website/WebsiteLayout.jsx`:
 
 ```jsx
 <CursorProvider>

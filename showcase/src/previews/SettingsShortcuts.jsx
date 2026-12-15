@@ -9,7 +9,6 @@ const SECTIONS = [
   { section: 'File', items: [{ id: 'save', label: 'Save', combo: '⌘ S' }, { id: 'export', label: 'Export', combo: '⌘ E' }] },
 ]
 
-/* six columns, two sections per column, column-first */
 export default function SettingsShortcutsPreview() {
   return <SettingsShortcuts sections={SECTIONS} />
 }

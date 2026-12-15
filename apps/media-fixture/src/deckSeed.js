@@ -1,12 +1,7 @@
-/* THE SEED DECK — fourteen slide documents (the layouts are kol-olina's credentials deck, drawn in brand's
- * `slideDoc.js`), so apps/presentation opens on a real deck. THE WORDS ARE VOYAGER'S (LayoutsAppPages, 2026-10-29):
- * the deck carried another client's name, people and brands; a fixture carries the fixture's. The model is kol-deck's.
- * The fourteen are also the LAYOUTS a new slide is picked from. */
 import { text, rule, CHROME, DISPLAY, ROLE, newId } from '@kolkrabbi/kol-deck/model'
 
 const BG = 'var(--kol-color-absolute-black)'
 const G = (n) => `var(--grey-${n})`
-/* .eyebrow — top 60, 80 in, grey-300 · .foot — bottom 50, 80 in, grey-500 */
 const eyebrow = (l, r) => [
   text({ ...CHROME, text: l, x: 80, y: 60, w: 900, h: 16, color: G(300) }),
   text({ ...CHROME, text: r, x: 940, y: 60, w: 900, h: 16, color: G(300), align: 'right' }),
@@ -22,16 +17,6 @@ export const COVER_DOC = { bg: BG, layers: [
   text({ ...CHROME, role: ROLE.NAME, text: 'Voyager Expeditions', x: 80, y: 80, w: 400, h: 40, valign: 'center' }),
   text({ ...CHROME, text: 'V', x: 940, y: 80, w: 40, h: 40, tracking: '0', align: 'center', valign: 'center', color: G(200), stroke: G(500) }),
   text({ ...CHROME, role: ROLE.DATE, text: 'Reykjavík · 2026', x: 1440, y: 80, w: 400, h: 40, align: 'right', valign: 'center' }),
-  /* THE STACK — the CSS deck's `.s-cover .stack`, which grid-centres three
-     display lines with -10 / -20 margins between them. Frozen to numbers here.
-     `Productions` is 316, not the CSS's 380: 380 measures 2292px in Bricolage
-     Grotesque and the 1920 stage clipped 372px of it (the CSS original was
-     drawn against Right Grotesk TIGHT, a condensed face). 316 lands at 1906 —
-     the full bleed the `x:0 w:1920` box encodes, with a hair of margin.
-     The three `y` follow from that: the smaller line is 54px shorter, so the
-     tops re-derive to hold the same two overlaps AND keep the block centred
-     (stack 605.8 tall → top (1080-605.8)/2 = 237). Change the size and these
-     move with it — 237 · +175 · +246. */
   text({ ...DISPLAY, text: 'Voyager', x: 360, y: 237, w: 1200, h: 185, size: 220, align: 'center', color: G(100) }),
   text({ ...DISPLAY, text: 'Expeditions', x: 0, y: 412, w: 1920, h: 266, size: 316, align: 'center' }),
   text({ ...DISPLAY, text: 'credentials', x: 260, y: 658, w: 1400, h: 185, size: 220, italic: true, weight: 500, align: 'center', color: G(300) }),
@@ -241,7 +226,6 @@ export const SEED_LAYOUTS = [
   { slug: 'end',        name: 'End',        doc: END_DOC },
 ]
 
-/* the decks at rest: the credentials deck whole, and a short one built from three of its layouts */
 export const seedDecks = () => [
   { slug: 'voyager-credentials', name: 'Voyager Expeditions — credentials', favourite: true, minutesAgo: 60 * 26,
     slides: SEED_LAYOUTS.map((l) => ({ id: newId('slide'), doc: l.doc })) },

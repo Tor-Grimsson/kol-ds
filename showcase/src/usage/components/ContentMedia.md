@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 8 across 2 files in 1 apps
-- **Weighted inbound:** 7★ across 2 edges — 1×4★ · 1×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-website`
+- **Real-world usages found:** 20 across 6 files in 1 apps
+- **Weighted inbound:** 20★ across 6 edges — 2×4★ · 4×3★
 - **Used in:** kol-website
+- **Drawn by:** ContentCard, ContentRow, FullBleedHero, LinkPreview, SectionHero, which reach kol-atlas, kol-branding, kol-chess, kol-fxr, kol-hq, kol-mirror, kol-monitor
 
 ## Who depends on this
 
@@ -12,7 +15,11 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 7 | `kol-website/apps/web/src/components/content/ContentCard.jsx` |
+| 4 | 8 | `kol-website/apps/foundry/src-c/components/content/ContentCard.jsx` |
+| 4 | 8 | `kol-website/apps/web/src/components/content/ContentCard.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src-c/components/content/ContentRow.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src-c/components/sections/blocks/SectionHero.jsx` |
+| 3 | 1 | `kol-website/apps/web/src/components/content/ContentRow.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/components/sections/blocks/SectionHero.jsx` |
 
 ## Import
@@ -23,7 +30,7 @@ import { ContentMedia } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-website/apps/web/src/components/content/ContentCard.jsx`:
+From `kol-website/apps/foundry/src-c/components/content/ContentCard.jsx`:
 
 ```jsx
 <ContentMedia ratio={r} {...mediaProps}>{media}</ContentMedia></div>
@@ -41,7 +48,7 @@ From `kol-website/apps/web/src/components/content/ContentCard.jsx`:
       </>
 ```
 
-From `kol-website/apps/web/src/components/content/ContentCard.jsx`:
+From `kol-website/apps/foundry/src-c/components/content/ContentCard.jsx`:
 
 ```jsx
 <ContentMedia ratio={r} {...mediaProps}>{media}</ContentMedia>
@@ -54,7 +61,7 @@ From `kol-website/apps/web/src/components/content/ContentCard.jsx`:
       </>
 ```
 
-From `kol-website/apps/web/src/components/content/ContentCard.jsx`:
+From `kol-website/apps/foundry/src-c/components/content/ContentCard.jsx`:
 
 ```jsx
 <ContentMedia ratio={null} {...mediaProps}>{media}</ContentMedia>
@@ -74,7 +81,7 @@ From `kol-website/apps/web/src/components/content/ContentCard.jsx`:
       </>
 ```
 
-From `kol-website/apps/web/src/components/content/ContentCard.jsx`:
+From `kol-website/apps/foundry/src-c/components/content/ContentCard.jsx`:
 
 ```jsx
 <ContentMedia ratio={null} {...mediaProps}>{media}</ContentMedia>
@@ -88,7 +95,7 @@ From `kol-website/apps/web/src/components/content/ContentCard.jsx`:
       </>
 ```
 
-From `kol-website/apps/web/src/components/content/ContentCard.jsx`:
+From `kol-website/apps/foundry/src-c/components/content/ContentCard.jsx`:
 
 ```jsx
 <ContentMedia ratio={null} {...mediaProps}>{media}</ContentMedia>

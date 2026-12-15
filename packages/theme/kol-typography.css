@@ -1,33 +1,5 @@
-/**
- * KOL Typography — TG Rot, Inter and the type scale
- *
- * TG Rot is the display and heading face, in the place Right Grotesk held (plan-2026-12-03-font-modes-tg-rot-default
- * W1; Right Grotesk's faces and old token values are in the opt-in alias file kol-typography-right-grotesk.css until
- * 2027-01-02). Special Gothic stays declared for the `special-gothic` mode. Inter is the sans. Mono loads in
- * kol-typography-mono.css.
- *
- * Files at /fonts/tg-typefaces/, /fonts/special-gothic/ and /fonts/inter/, served by the consumer.
- *
- * Type-scale tokens at :root below; consumed by display/heading/text/helper
- * classes. Retune sizes in one place.
- */
 
-/* =============================================================================
- * FONT FACE DECLARATIONS — TG Rot
- *
- * One variable file, ranges read from its own fvar axes (wdth 64 to 172, wght 100 to 900). The three slot faces are the
- * same file pinned to one width each: the TG Rot width whose lines set as wide as the Right Grotesk cut they replace,
- * measured on real lines (15-type-ramp.md, TG Rot in Right Grotesk's place). A face's weight range clamps the weight a
- * class asks for, and that carries the stem match: Tight is drawn at 672 or heavier, so its 500 has Right Grotesk Tight
- * Medium's stem; Narrow draws 400 and 500 as asked and lifts a 600 to 700. Every face of one family shares one width,
- * because the browser matches width before weight.
- * ============================================================================= */
 
-/* the whole font, every width */
-/* The files are the Glyphs export, `~/dev/projects/kol-foundry/tg-collection/web/tg-rot/` (created 2026-11-12, ledger
- * hashes TGRotVF 47a1681a5fcd, TGRotItalicVF 7490cc97afab), served by the app at /fonts/tg-typefaces/ as woff2 only (0.260.0).
- * Each face has its italic twin from TGRotItalicVF, so an
- * italic is the drawn italic, not the browser's slant (plan-2026-12-06-tg-fonts-woff2). */
 @font-face {
   font-family: "TG Rot";
   src: url("/fonts/tg-typefaces/TGRotVF.woff2") format("woff2");
@@ -109,14 +81,6 @@
   font-display: swap;
 }
 
-/* =============================================================================
- * FONT FACE DECLARATIONS — Special Gothic (the Special Gothic mode, and the sans set in it)
- *
- * One variable file, ranges read from its own fvar axes (wght 400 to 700, wdth 75 to 125). A weight outside falls to
- * the nearer end. Inter's faces are at the end of this file; mono's in kol-typography-mono.css.
- * ============================================================================= */
-
-/* the whole font, every width */
 @font-face {
   font-family: "Special Gothic";
   src: url("/fonts/special-gothic/SpecialGothic-Variable.woff2") format("woff2");
@@ -126,10 +90,6 @@
   font-display: swap;
 }
 
-/* the three cuts, each the same file pinned to one width: the Special Gothic width measured nearest to the Right
- * Grotesk cut (15-type-ramp.md, the Special Gothic test). Narrow and Tight sit on the font's 75 end. Read by the
- * `special-gothic` mode (kol-typography-modes.css). Tight is his setting, width 75 at weight 400: its face declares
- * 400 alone, so the 500 the display classes ask for draws at 400, the way the TG Rot faces map weight. */
 @font-face {
   font-family: "Special Gothic Narrow";
   src: url("/fonts/special-gothic/SpecialGothic-Variable.woff2") format("woff2");
@@ -155,41 +115,22 @@
   font-display: swap;
 }
 
-/* =============================================================================
- * ROOT VARIABLES
- * ============================================================================= */
-
 :root {
-  /* Sans family tokens — TG Rot in Right Grotesk's place (plan-2026-12-03-font-modes-tg-rot-default W1.2). Editor
-   * convention used in prose: Narrow for top-of-scale (display, large headings), Compact for mid (smaller
-   * headings, lede), base for body, Tight for display 01–04 (since 0.59.0).
-   * The token names keep the cut's role; each is a TG Rot face pinned to its width (above).
-   * Atomic classes follow the same convention. */
-  --kol-font-family-sans:         'Inter', sans-serif; /* the default style's sans is Inter (user 2026-11-14, plan-2026-11-14-ds-pass W3.1) */
-  /* retirement alias (the float fold, plan-2026-12-03-util-off-kolbox W4.1, 2026-12-04; drop after 2027-01-03): float's
-   * own Inter is the sans; a consumer still reading the old name gets the sans */
+  --kol-font-family-sans:         'Inter', sans-serif;
   --kol-font-family-float:        var(--kol-font-family-sans);
-  --kol-font-family-sans-neutral: 'Inter', sans-serif; /* TabsRow type="sans" (2026-10-29); Public Sans until 0.250.0 */
+  --kol-font-family-sans-neutral: 'Inter', sans-serif;
   --kol-font-family-sans-narrow:  'TG Rot Narrow', 'TG Rot', sans-serif;
   --kol-font-family-sans-compact: 'TG Rot Compact', 'TG Rot', sans-serif;
   --kol-font-family-sans-tight:   'TG Rot Tight', 'TG Rot', sans-serif;
-  --kol-font-family-sans-set:     'TG Rot', sans-serif; /* the library's sans set (kol-type-sans-classes.css): the mode's whole font at its default width; each mode sets its own (kol-typography-modes.css, ruled 2026-12-04) */
-  /* retirement alias (plan-2026-12-05-closing-type-float-tickets W1.2, 2026-12-05; drop after 2027-01-04): the set's old
-   * name, for Special Gothic; a consumer still reading it gets the set */
+  --kol-font-family-sans-set:     'TG Rot', sans-serif;
   /* @deprecated 2026-12-05 → --kol-font-family-sans-set */
   --kol-font-family-sans-gothic:  var(--kol-font-family-sans-set);
 
-  /* Type size tokens — numbered scale, 01 = largest, ascending = smaller.
-   * Mobile-first; @media overrides below scale display + heading-01 up on
-   * wider viewports. All other sizes stay fixed. */
-
-  /* Display — hero typography (3 stops) */
   --kol-text-display-01: 56px;
   --kol-text-display-02: 44px;
   --kol-text-display-03: 36px;
   --kol-text-display-04: 32px;
 
-  /* Heading — H1 → H6 (6 stops) */
   --kol-text-heading-01: 48px;
   --kol-text-heading-02: 40px;
   --kol-text-heading-03: 32px;
@@ -197,39 +138,22 @@
   --kol-text-heading-05: 20px;
   --kol-text-heading-06: 16px;
 
-  /* Body — reading copy (3 stops) */
   --kol-text-body-01: 16px;
   --kol-text-body-02: 14px;
   --kol-text-body-03: 12px;
 
-  /* Display Tight — the ELDER display ladder (lobbied 2026-07-16, 1024px
-   * step). Retired as classes 2026-08-27 (DisplayTightRamp); the tokens stay,
-   * nothing in the theme reads them since 0.59.0. */
-  --kol-text-display-tight-01: 48px;
-  --kol-text-display-tight-02: 40px;
-  --kol-text-display-tight-03: 32px;
-
-  /* THE TYPE RAMP (plan-2026-11-14-type-ramp W7.1, docs/documentation/01-foundations/15-type-ramp.md) — 48 steps, each a
-   * size and a line height and nothing else: tracking and weights belong to the font, a style is a step + a weight + a
-   * font. One-to-one with the Figma library's `type` collection (`ramp/size/*`, `ramp/line-height/*`). Display and Heading
-   * fall toward and below 100% line height as they grow; Text reads (about 150%), Utility is 100% (one line, trimmed cap to
-   * baseline), Label about 130%. Text, Utility and Label share one list of 12 sizes. Read by the mono classes
-   * (kol-type-mono-classes.css), the prose headings and the library's sans set (kol-type-sans-classes.css). */
-  /* Display */
   --kol-ramp-size-d1: 128px;      --kol-ramp-line-height-d1: 116px;
   --kol-ramp-size-d2: 112px;      --kol-ramp-line-height-d2: 104px;
   --kol-ramp-size-d3: 96px;       --kol-ramp-line-height-d3: 90px;
   --kol-ramp-size-d4: 80px;       --kol-ramp-line-height-d4: 76px;
   --kol-ramp-size-d5: 72px;       --kol-ramp-line-height-d5: 70px;
   --kol-ramp-size-d6: 64px;       --kol-ramp-line-height-d6: 64px;
-  /* Heading */
   --kol-ramp-size-h1: 56px;       --kol-ramp-line-height-h1: 56px;
   --kol-ramp-size-h2: 48px;       --kol-ramp-line-height-h2: 50px;
   --kol-ramp-size-h3: 40px;       --kol-ramp-line-height-h3: 44px;
   --kol-ramp-size-h4: 36px;       --kol-ramp-line-height-h4: 40px;
   --kol-ramp-size-h5: 32px;       --kol-ramp-line-height-h5: 36px;
   --kol-ramp-size-h6: 28px;       --kol-ramp-line-height-h6: 32px;
-  /* Text */
   --kol-ramp-size-t1: 24px;       --kol-ramp-line-height-t1: 34px;
   --kol-ramp-size-t2: 20px;       --kol-ramp-line-height-t2: 30px;
   --kol-ramp-size-t3: 18px;       --kol-ramp-line-height-t3: 27px;
@@ -242,7 +166,6 @@
   --kol-ramp-size-t10: 8px;       --kol-ramp-line-height-t10: 12px;
   --kol-ramp-size-t11: 7px;       --kol-ramp-line-height-t11: 11px;
   --kol-ramp-size-t12: 6px;       --kol-ramp-line-height-t12: 9px;
-  /* Utility */
   --kol-ramp-size-u1: 24px;       --kol-ramp-line-height-u1: 24px;
   --kol-ramp-size-u2: 20px;       --kol-ramp-line-height-u2: 20px;
   --kol-ramp-size-u3: 18px;       --kol-ramp-line-height-u3: 18px;
@@ -255,7 +178,6 @@
   --kol-ramp-size-u10: 8px;       --kol-ramp-line-height-u10: 8px;
   --kol-ramp-size-u11: 7px;       --kol-ramp-line-height-u11: 7px;
   --kol-ramp-size-u12: 6px;       --kol-ramp-line-height-u12: 6px;
-  /* Label */
   --kol-ramp-size-l1: 24px;       --kol-ramp-line-height-l1: 32px;
   --kol-ramp-size-l2: 20px;       --kol-ramp-line-height-l2: 26px;
   --kol-ramp-size-l3: 18px;       --kol-ramp-line-height-l3: 24px;
@@ -277,18 +199,6 @@
     --kol-text-display-03: 42px;
     --kol-text-display-04: 36px;
     --kol-text-heading-01: 56px;
-    --kol-text-display-tight-01: 64px;
-    --kol-text-display-tight-02: 48px;
-    --kol-text-display-tight-03: 40px;
-  }
-}
-
-/* Display Tight tops out at 1024, not 1280 — the lobbied ladder's own step. */
-@media (min-width: 1024px) {
-  :root {
-    --kol-text-display-tight-01: 96px;
-    --kol-text-display-tight-02: 64px;
-    --kol-text-display-tight-03: 48px;
   }
 }
 
@@ -301,34 +211,6 @@
     --kol-text-heading-01: 64px;
   }
 }
-
-/* =============================================================================
- * DISPLAY — TG Rot TIGHT (width 64), weight 500 (drawn at 672, the face's floor). Numbered 01 (largest) → 04.
- * ONE face for the whole ramp (DisplayTightRamp, user ruling 2026-08-27: "the
- * lg is correct, MORE correct than the numbered ramp … make 01 and 02 tight
- * 500, replace the lg and retire lg … so we only have one system"). Until
- * 0.59.0 this ramp was Narrow and the Tight cut lived in a second, size-named
- * system lobbied from the website's elder type (`kol-display-lg` + section /
- * section-sm / subsection) — those four are aliases below, on the retirement
- * clock.
- *
- * The Tight cut by NAME (--kol-font-family-sans-tight): the loaded faces are
- * static and carry no stretch descriptors, so font-stretch selection silently
- * renders the wide base cut (bug found 2026-07-28).
- *
- * 500, NOT 600 (user ruling 2026-08-15): 600 clogs at display size, and 500 is
- * every `kol-sans-heading-*` weight, so the two families read as one voice at
- * two volumes. NO tracking: the 0.04em added 2026-08-15 was the Narrow cut's
- * sidebearing fix; the Tight cut is the elder `kol-display-lg` rendering the
- * user called correct, and that carried none.
- *
- * Case is a ROLE, not a transform on the class — `uppercase` at the call site,
- * `headlineCase="upper"` on SectionText.
- *
- * display-04 shipped 2026-08-27: SectionHero's media headline has defaulted to
- * the role since component 0.80.0 with NO rule behind it (browser default h2).
- * 32 → 36 → 40 lands at desktop where the pre-0.80 remap to heading-02 sat.
- * ============================================================================= */
 
 .kol-sans-display-01 {
   font-family: var(--kol-font-family-sans-tight);
@@ -358,15 +240,6 @@
   font-weight: 500;
 }
 
-/* =============================================================================
- * HEADINGS — H1+H2 sans Narrow, H3-H5 sans Compact, weight 500.
- * 01 = H1 anchor (matches prose H1). The narrow/compact boundary moved down
- * one step 2026-08-12 (HeadingTwoNarrow, user ruling: "make heading-02 narrow
- * not compact"). 03-06 use Compact for visual rhythm. The PROSE ramp is
- * untouched — it deliberately skips heading-02. 06 token defined; class
- * deferred until consumer.
- * ============================================================================= */
-
 .kol-sans-heading-01 {
   font-family: var(--kol-font-family-sans-narrow);
   font-size: var(--kol-text-heading-01);
@@ -391,8 +264,6 @@
 .kol-sans-heading-04 {
   font-family: var(--kol-font-family-sans-compact);
   font-size: var(--kol-text-heading-04);
-  /* 120% — was 100%, the one dip in the 110/110/120/x/125 ramp; 24px H4
-   * set solid, tighter than the 64px H1 (user ruling 2026-08-12). */
   line-height: 120%;
   font-weight: 500;
 }
@@ -403,11 +274,6 @@
   line-height: 125%;
   font-weight: 500;
 }
-
-/* =============================================================================
- * BODY — sans base, weight 400. Atomic body copy for chrome / cards / descriptions.
- * Distinct from .kol-prose body (300, lighter, for editorial long-form copy).
- * ============================================================================= */
 
 .kol-sans-body-01 {
   font-family: var(--kol-font-family-sans);
@@ -430,16 +296,6 @@
   font-weight: 400;
 }
 
-/* `.kol-mono-text` retired — consumers use Tailwind `font-mono` (single-class
- * family marker). `.kol-helper-{xl..xxxxs}` t-shirt scale retired — consumers
- * migrated to `.kol-helper-{8,10,12,14,16,20}` defined in kol-typography-mono.css. */
-
-
-/* =============================================================================
- * PROSE (rich-text running copy container) — editorial typography
- * TG Rot and Inter. 4-pt grid sizes, absolute px line-heights.
- * ============================================================================= */
-
 .kol-prose {
   max-width: 720px;
   font-family: var(--kol-font-family-sans);
@@ -447,29 +303,17 @@
   font-weight: 300;
   line-height: var(--kol-ramp-line-height-t4);
   letter-spacing: calc(0.02em + var(--kol-tracking-16, 0px));
-  /* Text-role contract (kol-opacity roles): body copy sits at the body role;
-   * emphasis/strong/headings climb the ladder from there. */
   color: var(--kol-fg-body);
 }
 
 .kol-prose > :first-child { margin-top: 0; }
 .kol-prose > :last-child  { margin-bottom: 0; }
 
-/* Every prose class — .kol-prose and each .kol-prose-* (present and future) —
- * breaks an unbroken path or URL at the column's edge instead of widening the
- * page (ProseWrapsLongStrings, kol-website 2026-11-03). `anywhere`, not
- * `break-word`: break-word keeps the string's full min-content width, so a
- * lede inside a flex row (PageHero's head) still pushed the page 332px wide at
- * 390. Only a word that cannot fit breaks; ordinary text breaks as before. */
 [class^="kol-prose"],
 [class*=" kol-prose"] { overflow-wrap: anywhere; }
 
-/* ─── Section head — label + title + lede.
-       Self-contained: do NOT nest inside .kol-prose, the descendant
-       p/h2 rules below would override these. Render as flat siblings. ─── */
-
 .kol-prose-label {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: var(--kol-ramp-size-l6);
   font-weight: 500;
   line-height: var(--kol-ramp-line-height-l6);
@@ -478,21 +322,6 @@
   color: var(--kol-fg-48);
   margin: 0 0 16px;
 }
-
-/* Display scale — D1 (hero), D2 (sub-hero), D3 (chapter title / .kol-prose-title alias).
- *
- * ON THE LADDER, NOT FIXED (ProseTitleFixedSize, kol-website 2026-09-01): these
- * three were the only display steps with no responsive step — `.kol-prose-title`
- * set a real article title to four lines of 56px at 390 and spent the fold
- * before the first word of body. Each now reads the display token whose DESKTOP
- * value it already was (80 → display-01, 64 → display-tight-01, 56 → display-02),
- * CAPPED at that value with `min()`: below 768 they take the ladder's mobile step
- * (56 · 48 · 44), and from 768 up they are pixel-identical to before — the
- * ladder's third step (96 · 72 · 64 at 1280) is deliberately not taken, a prose
- * title at 64 was never the design. Line-heights became the same ratios
- * (1 · 1.0625 · 1.07) so the leading follows the size. The ramp lives in the
- * token, as the ticket asked; the ceiling stays where the design was.
- * Since W7.2 (2026-11-14) each reads its type-ramp step per 17-type-sets.md, phone then 768 up. */
 
 .kol-prose-display {
   font-family: var(--kol-font-family-sans-narrow);
@@ -524,7 +353,6 @@
   margin: 0 0 24px;
 }
 
-/* From 768 the head classes take their desktop step (W7.2, 17-type-sets.md): display D4, display-md D6, title H1. */
 @media (min-width: 768px) {
   .kol-prose-display    { font-size: var(--kol-ramp-size-d4); line-height: var(--kol-ramp-line-height-d4); letter-spacing: calc(-0.01em + var(--kol-tracking-80, 0px)); }
   .kol-prose-display-md { font-size: var(--kol-ramp-size-d6); line-height: var(--kol-ramp-line-height-d6); letter-spacing: calc(-0.01em + var(--kol-tracking-64, 0px)); }
@@ -541,9 +369,6 @@
   margin: 0 0 40px;
 }
 
-/* Editorial subtitle — sits under a display/title as the tagline. Narrow
- * family at 13px uppercase, dimmed via fg-64. Distinct from .kol-prose-label
- * which is Mono and used for section eyebrows / kickers. */
 .kol-prose-tagline {
   font-family: var(--kol-font-family-sans-narrow);
   font-size: var(--kol-ramp-size-l5);
@@ -555,12 +380,6 @@
   margin: 0;
 }
 
-/* ─── Headings ─── */
-
-/* H1 uses sans-narrow + heading-01. H2-H6 use sans-compact + heading-{03,04,05,06}.
- * H2 intentionally skips heading-02 (40px) — visual hierarchy works better with
- * a bigger jump from H1 (48 → 32 vs 48 → 40). Convention preserved from prior
- * prose. Sizes resolve through tokens — edit token, every consumer follows. */
 .kol-prose h1,
 .kol-prose h2,
 .kol-prose h3,
@@ -577,11 +396,8 @@
 .kol-prose h4 { font-family: var(--kol-font-family-sans-compact); font-weight: 400; font-size: var(--kol-ramp-size-t2); line-height: var(--kol-ramp-line-height-t2); margin: 32px 0  8px; }
 .kol-prose h5 { font-family: var(--kol-font-family-sans-compact); font-weight: 500; font-size: var(--kol-ramp-size-t4); line-height: var(--kol-ramp-line-height-t4); margin: 24px 0  6px; }
 .kol-prose h6 { font-family: var(--kol-font-family-sans-compact); font-weight: 500; font-size: var(--kol-ramp-size-t4); line-height: var(--kol-ramp-line-height-t4); margin: 24px 0  6px; text-transform: uppercase; letter-spacing: calc(0.04em + var(--kol-tracking-16, 0px)); }
-/* h1 steps with heading-01's breakpoints (768, 1280): H2, H1, D6 (W7.2, 17-type-sets.md). */
 @media (min-width: 768px)  { .kol-prose h1 { font-size: var(--kol-ramp-size-h1); line-height: var(--kol-ramp-line-height-h1); } }
 @media (min-width: 1280px) { .kol-prose h1 { font-size: var(--kol-ramp-size-d6); line-height: var(--kol-ramp-line-height-d6); } }
-
-/* ─── Body + lists ─── */
 
 .kol-prose p     { margin: 0 0 24px; letter-spacing: calc(0.02em + var(--kol-tracking-16, 0px)); }
 .kol-prose p + p { margin-top: 0; }
@@ -592,19 +408,8 @@
 .kol-prose ol { list-style-type: decimal; }
 .kol-prose li { margin: 0 0 8px; line-height: var(--kol-ramp-line-height-t4); }
 
-/* ─── Inline ─── */
-
-/* Inline emphasis climbs the role ladder out of the body color:
- * em stresses at the strong role, strong lands on full-ink emphasis. */
 .kol-prose em     { font-style: italic; color: var(--kol-fg-strong); }
 .kol-prose strong { font-weight: 700; color: var(--kol-fg-emphasis); }
-
-/* ─── Code (inline + block) — rules live in kol-type-roles.css as the
- *     prose/doc twin selectors (.kol-prose pre, .kol-doc-code etc.), one
- *     definition for both entry points. Only prose's block margin stays
- *     prose-specific, declared there. ─── */
-
-/* ─── Blockquote ─── */
 
 .kol-prose blockquote {
   margin: 40px 0;
@@ -617,7 +422,7 @@
   margin: 0 0 8px;
   font-size: var(--kol-ramp-size-l1);
   line-height: var(--kol-ramp-line-height-l1);
-  letter-spacing: calc(0.02em + var(--kol-tracking-24, 0px)); /* .kol-prose p's own, at this size */
+  letter-spacing: calc(0.02em + var(--kol-tracking-24, 0px));
   color: var(--kol-fg-emphasis);
 }
 
@@ -634,39 +439,11 @@
 
 .kol-prose blockquote cite::before { content: '— '; opacity: 0.6; }
 
-
-
-/* PUBLIC SANS — the document body (kol-atlas's workspace face; his ruling 2026-10-28) — NOT declared here (PublicSansByLink,
-   kol-fxr 2026-10-28 — user: *"its only used in apps/document … we should just import it via link, not via. actual fonts"*).
-   Only the document sheet sets it, so the app that renders one loads it by link, Google Fonts css2, variable weight, italic:
-   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap">
-   Without the link the body falls back to the sans below it. */
-
-/* =============================================================================
- * SHEET (the document voice) — kol-atlas's Research-Spec, class for class
- * (site-hub W4, user 2026-10-24: "I would like to use kol-atlas styles at least in part").
- * One rule per thing, the same on every page: h1–h4 with hairlines and the quiet `why` aside,
- * `when` / `dw` meta lines with their `k` key, `note`, `tb` item text, footnotes (`sup.fn`,
- * `ol.fns`), `term` and `term.missing`, the `media` figure grid, `tablewrap` plain and `kv`,
- * `totalbar`, the `ol` outline (details/summary, `mk`, `cnt`, `meta`) and `proj` — the numbered
- * margin with its gutter. The spec's own values; its four tokens map onto KOL's and nothing is
- * invented: ink → surface-on-primary · muted → fg-64 · line → fg-12 · soft → fg-04 · accent →
- * accent-primary · note → ui-error · display and body → the sans · mono → the mono. The sub-class
- * names stay the spec's (`.proj`, `.ol`, `.ms` …), scoped under .kol-sheet, so a document written
- * for kol-atlas renders here unchanged. Beside .kol-prose, not instead: prose is the article voice
- * (16/24, weight 300); the sheet is the research document (15/1.6, the outline, the numbers).
- * Source: kol-branding src/canvas/source/Research-Spec.dc.html (kol-atlas workspace.css).
- * ============================================================================= */
 .kol-sheet {
   --bg: var(--kol-surface-primary); --surface: var(--kol-surface-primary); --ink: var(--kol-surface-on-primary);
   --muted: var(--kol-fg-64); --line: var(--kol-fg-12); --soft: var(--kol-fg-04);
-  /* the accent is kol-atlas's own (apps/workspace/src/index.css, 2026-10-28): orange-300, yellow-300 in the dark — the ramps
-     in kol-framework's kol-brand-color.css, which every sheet consumer loads (ARCHITECTURE §5's cascade); not the DS accent,
-     which is the ink and left every number and quote mark unmarked */
   --accent: var(--kol-color-orange-300); --note: var(--ui-error);
   --edge: 724px;
-  /* the body is Public Sans, like the reference (his ruling, Round 23, 2026-10-28: "I already said Public Sans!!! like the
-     reference"); the headings stay on the display face. The face comes by the app's Google Fonts link (see PUBLIC SANS above) */
   --display: var(--kol-font-family-sans); --body: 'Public Sans', var(--kol-font-family-sans); --mono: var(--kol-font-family-mono);
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kol-sheet { --accent: var(--kol-color-yellow-300); } }
@@ -710,8 +487,6 @@
 .kol-sheet .term.missing{border:0;color:var(--note);background:var(--soft);padding:0 4px;border-radius:3px}
 .kol-sheet .media{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:16px 0}
 .kol-sheet .media figure{margin:0}
-/* a figure fills its frame (user 2026-10-28: "should SHIP scale to fill, no margins, empty space"); `data-fit="contain"` on the grid
-   shows the whole image on the plate instead, `--media-ratio` sets the frame (4/3 by default) — both are the page's props */
 .kol-sheet .media img,.kol-sheet .media video{display:block;width:100%;aspect-ratio:var(--media-ratio,4/3);object-fit:cover;background:var(--soft);border:1px solid var(--line);border-radius:4px}
 .kol-sheet .media[data-fit="contain"] img,.kol-sheet .media[data-fit="contain"] video{object-fit:contain}
 .kol-sheet .media .doc{display:flex;align-items:center;justify-content:center;aspect-ratio:var(--media-ratio,4/3);background:var(--soft);border:1px solid var(--line);border-radius:4px;font-family:var(--mono);font-size:var(--kol-ramp-size-l6);line-height:var(--kol-ramp-line-height-l6);text-decoration:none}
@@ -729,8 +504,6 @@
 .kol-sheet ol.fns li{margin:2px 0}
 .kol-sheet ol.fns .fnn{margin-right:.4em}
 .kol-sheet ol.fns .url{color:color-mix(in srgb,var(--ink) 36%,transparent);overflow-wrap:anywhere}
-/* a link in the note list is a plain source: the list's ink, no underline; the Sources list stands a step larger (kol-atlas
-   workspace.css, carried 2026-10-28 for apps/document — the port had missed these two) */
 .kol-sheet ol.fns a{color:inherit;text-decoration:none}
 .kol-sheet ol.fns.src{font-size:var(--kol-ramp-size-t6);line-height:var(--kol-ramp-line-height-t6);margin-top:8px}
 .kol-sheet .ol .ms{margin-top:20px}
@@ -800,7 +573,6 @@
 .kol-sheet .tablewrap:not(.kv) td a{color:var(--ink);text-decoration:none}
 .kol-sheet .tablewrap:not(.kv) td a:hover{text-decoration:underline}
 
-/* Inter — the Avatar initial (his ruling 2026-11-04). Variable woff2 from /fonts/inter, served like Special Gothic. */
 @font-face {
   font-family: 'Inter';
   src: url('/fonts/inter/InterVariable.woff2') format('woff2-variations'),
@@ -819,55 +591,33 @@
   font-display: swap;
 }
 
-/* =============================================================================
- * TAILWIND CONTRACT — font-family exposures
- * Lets JSX use font-display / font-narrow / etc. instead of arbitrary value
- * syntax. Family strings include sans-serif fallbacks for graceful degradation
- * before TG Rot loads. The Figma column's rows: display and text are
- * `font/pair/display` and `font/pair/text`, narrow is `font/sans-narrow`; serif
- * named the same face as display and still does.
- * ============================================================================= */
-
 @theme {
-  --font-display: 'TG Rot', sans-serif;
-  --font-text:    'TG Rot', sans-serif;
-  --font-serif:   'TG Rot', sans-serif;
-  --font-narrow:  'TG Rot Narrow', 'TG Rot', sans-serif;
-  --font-inter:   'Inter', system-ui, sans-serif; /* Avatar initial (his ruling 2026-11-04); @font-face above */
-  /* --font-mono lives in kol-typography-mono.css — keeps mono concerns in one file. */
+  --font-inter:   'Inter', system-ui, sans-serif;
 }
 
-/* TARGET: packages/theme/kol-typography.css — append to the `.kol-prose` section
- * ---------------------------------------------------------------------------
- * PortableTextRenderer (organism) leans on three prose hooks this repo's prose
- * sheet is missing. Figure's `.kol-prose-figure` / `.kol-caption-label` /
- * `.kol-caption-text` already exist; these three do not. The renderer degrades
- * gracefully without them (segmentTitle → plain inline text, caption → normal
- * paragraph, links → inherited color), so this is polish, not a hard dep.
- *
- * NOTE ON PLACEMENT: these are prose *typography* classes, so their home is
- * kol-typography.css, NOT the kol-components-{atoms,molecules,organisms}.css
- * component-chrome sheets. Flagged so it lands in the right file.
- */
+@theme inline {
+  --font-sans:    var(--kol-font-family-sans);
+  --font-display: var(--kol-font-family-sans-set);
+  --font-text:    var(--kol-font-family-sans-set);
+  --font-serif:   var(--kol-font-family-sans-set);
+  --font-narrow:  var(--kol-font-family-sans-narrow);
+}
 
-/* inline mark — emphasised run inside a paragraph */
 .kol-segment-title {
   font-family: var(--kol-font-family-sans-compact);
   font-weight: 500;
   color: var(--kol-fg-emphasis);
 }
 
-/* standalone caption block (the `caption` block type) */
 .kol-prose .caption {
   margin: -12px 0 24px;
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: 12px;
   line-height: 16px;
   letter-spacing: 0.02em;
   color: var(--kol-fg-meta);
 }
 
-/* inline links (the `link` mark) */
 .kol-prose a {
   color: inherit;
   text-decoration: underline;

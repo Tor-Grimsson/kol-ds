@@ -28,23 +28,16 @@
  * gesture every other positioned layer already uses — with no per-node math.
  */
 
-/* Build an SVG path `d`. Every segment is emitted as a cubic `C`; a corner
- * node (null handle) uses its anchor as the control, degenerating the cubic
- * into the straight line we want. Uniform command stream = one code path. */
 export function pathD(nodes, closed = false) {
   if (!nodes || nodes.length === 0) return ''
   if (nodes.length === 1) return `M ${nodes[0].x} ${nodes[0].y}`
   const n = nodes.length
-  /* CORNER RADIUS ON A NODE (plan 59 W2.3, Figma's Vector section): a node's `radius` is a field; the rounding is
-     drawn here, so the stage, the export and everything else that reads `d` agree, and the node count never changes */
   const round = nodes.map((p, i) => cornerArc(closed || (i > 0 && i < n - 1) ? nodes[(i - 1 + n) % n] : null, p, closed || (i > 0 && i < n - 1) ? nodes[(i + 1) % n] : null))
   const from = (i) => round[i]?.p2 ?? nodes[i]
   const to = (i) => round[i]?.p1 ?? nodes[i]
   const seg = (i, j) => {
     const p = nodes[i], c = nodes[j]
     const a = from(i), b = to(j)
-    /* a straight side is the line between its ends; a curved side beside a rounding is the piece of its curve between
-       where the roundings leave it (plan 60 W3.2) */
     let c1 = p.out ?? p, c2 = c.in ?? c
     if (!p.out && !c.in) { c1 = a; c2 = b }
     else if (round[i] || round[j]) [, c1, c2] = subCubic([p, c1, c2, c], round[i]?.t2 ?? 0, round[j]?.t1 ?? 1)
@@ -57,10 +50,6 @@ export function pathD(nodes, closed = false) {
   return d
 }
 
-/* the rounding of corner `p` between `a` and `b`: where it leaves each side (p1 on the way in, p2 on the way out), its
-   radius and turn; null for no radius, an end, a curved side, or a straight run. The radius shrinks so the rounding
-   takes at most half of either side, as Figma's. Beside a curve (plan 60 W3.2) it is a fillet tangent to both sides,
-   with t1 / t2 the parameters on the incoming / outgoing segment where it leaves them. */
 export function cornerArc(a, p, b) {
   const r0 = Number(p?.radius) || 0
   if (r0 <= 0 || !a || !b) return null
@@ -76,23 +65,16 @@ export function cornerArc(a, p, b) {
   return { r, sweep: cross > 0 ? 1 : 0, p1: { x: p.x + u1.x * t, y: p.y + u1.y * t }, p2: { x: p.x + u2.x * t, y: p.y + u2.y * t } }
 }
 
-/* cubic helpers for the fillet: P is [start, control, control, end] */
 const bez = (P, t) => { const u = 1 - t; return { x: u * u * u * P[0].x + 3 * u * u * t * P[1].x + 3 * u * t * t * P[2].x + t * t * t * P[3].x, y: u * u * u * P[0].y + 3 * u * u * t * P[1].y + 3 * u * t * t * P[2].y + t * t * t * P[3].y } }
 const bezD = (P, t) => { const u = 1 - t, k = (c) => 3 * u * u * (P[1][c] - P[0][c]) + 6 * u * t * (P[2][c] - P[1][c]) + 3 * t * t * (P[3][c] - P[2][c]); return { x: k('x'), y: k('y') } }
 const lerpP = (p, q, t) => ({ x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t })
-/* the piece of cubic P between t0 and t1, as [start, control, control, end] (de Casteljau twice) */
 export function subCubic(P, t0, t1) {
   const split = (Q, t) => { const a = lerpP(Q[0], Q[1], t), b = lerpP(Q[1], Q[2], t), c = lerpP(Q[2], Q[3], t), d = lerpP(a, b, t), e = lerpP(b, c, t), m = lerpP(d, e, t); return [[Q[0], a, d, m], [m, e, c, Q[3]]] }
   const left = t1 < 1 ? split(P, t1)[0] : P
   return t0 > 0 ? split(left, t0 / t1)[1] : left
 }
-/* the first direction that is not nothing among the vectors to `p` (or from it) */
 const firstDir = (vs) => { for (const v of vs) { const l = Math.hypot(v.x, v.y); if (l > 1e-9) return { x: v.x / l, y: v.y / l } } return null }
 
-/* THE FILLET BESIDE A CURVE (plan 60 W3.2): a circle of radius r whose centre is r from both sides, along each side's
-   normal on the inside of the turn, so it meets each side at a tangent. Solved by Newton on the two parameters (a
-   straight side is a cubic with its controls at its thirds, so its parameter runs with its length); the radius shrinks
-   until the fillet takes at most half of either side by parameter. */
 function curveFillet(a, p, b, r0) {
   const side = (s, c1, c2, e) => (c1 || c2 ? [s, c1 ?? s, c2 ?? e, e] : [s, lerpP(s, e, 1 / 3), lerpP(s, e, 2 / 3), e])
   const A = side(a, a.out, p.in, p), B = side(p, p.out, b.in, b)
@@ -123,7 +105,6 @@ function curveFillet(a, p, b, r0) {
   }
   let r = r0, hit = solve(r)
   if (!hit) {
-    /* too big for its sides: the largest radius that fits */
     let lo = 0, hi = r0
     for (let k = 0; k < 24; k++) { const mid = (lo + hi) / 2, s = solve(mid); if (s) { lo = mid; hit = s } else hi = mid }
     r = lo
@@ -132,8 +113,6 @@ function curveFillet(a, p, b, r0) {
   return { r, sweep: cross > 0 ? 1 : 0, p1: bez(A, hit.t1), p2: bez(B, hit.t2), t1: hit.t1, t2: hit.t2 }
 }
 
-/* The extremes of one cubic segment a→b on both axes: its two anchors plus every point where the curve turns
- * (the derivative's roots in 0..1). A corner side uses its anchor as the control, as pathD does. */
 function segExtent(a, b, box) {
   const p1 = a.out ?? a, p2 = b.in ?? b
   const take = (x, y) => { if (x < box.minX) box.minX = x; if (x > box.maxX) box.maxX = x; if (y < box.minY) box.minY = y; if (y > box.maxY) box.maxY = y }
@@ -141,7 +120,6 @@ function segExtent(a, b, box) {
   if (!a.out && !b.in) return
   const at = (t, k) => { const u = 1 - t; return u * u * u * a[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * b[k] }
   for (const k of ['x', 'y']) {
-    /* B'(t)/3 = qa t² + qb t + qc */
     const qa = -a[k] + 3 * p1[k] - 3 * p2[k] + b[k], qb = 2 * (a[k] - 2 * p1[k] + p2[k]), qc = p1[k] - a[k]
     const roots = []
     if (Math.abs(qa) < 1e-9) { if (Math.abs(qb) > 1e-9) roots.push(-qc / qb) }
@@ -150,10 +128,6 @@ function segExtent(a, b, box) {
   }
 }
 
-/* THE DRAWN CURVE'S BOUNDING BOX (plan 58 W1.2, 2026-11-28; the user's shot: a selection box smaller than its curve).
- * It was the anchors' box, so a curve that bulged past its anchors stuck out of the selection. Now every segment's
- * extremes count, the closing segment too when the path is `closed`. Handles themselves are still not counted: a
- * handle pulled far out moves the box only as far as the curve really goes. */
 export function pathBounds(nodes, closed = false) {
   if (!nodes || nodes.length === 0) return { minX: 0, minY: 0, w: 1, h: 1 }
   const box = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity }
@@ -163,10 +137,9 @@ export function pathBounds(nodes, closed = false) {
   return { minX: box.minX, minY: box.minY, w: Math.max(1, box.maxX - box.minX), h: Math.max(1, box.maxY - box.minY) }
 }
 
-/* Translate a node (anchor + both handles) by (dx, dy). */
 export function shiftNode(n, dx, dy) {
   return {
-    ...n, /* a node's other fields ride along (its handle mode, plan 58 W4) */
+    ...n,
     x: n.x + dx,
     y: n.y + dy,
     in:  n.in  ? { x: n.in.x  + dx, y: n.in.y  + dy } : null,
@@ -174,10 +147,6 @@ export function shiftNode(n, dx, dy) {
   }
 }
 
-/* Re-origin a node list so its anchor bbox starts at (0,0). Returns the
- * shifted nodes plus the (dx, dy) that must be ADDED to the layer's {x,y}
- * to keep the path visually fixed. Called after create + after any node
- * edit so nodes stay layer-local and {x,y,w,h} stay in sync. */
 export function normalizePath(nodes, closed = false) {
   const { minX, minY, w, h } = pathBounds(nodes, closed)
   return {
@@ -189,21 +158,12 @@ export function normalizePath(nodes, closed = false) {
   }
 }
 
-/* Scale a node list (anchors + handles) around the local origin. Used when
- * the layer's {w,h} bbox is resized so the geometry tracks the box. Nodes
- * are normalized (bbox origin at 0,0), so plain multiplication preserves
- * normalization: min stays 0, max becomes the new w/h. */
 export function scalePathNodes(nodes, sx, sy) {
   const s = (p) => (p ? { x: p.x * sx, y: p.y * sy } : null)
   return nodes.map((n) => ({ ...n, x: n.x * sx, y: n.y * sy, in: s(n.in), out: s(n.out) }))
 }
 
-/* Re-origin a MULTI-RING path (outer nodes + optional hole rings, both
- * introduced by boolean ops) so the combined anchor bbox starts at (0,0).
- * Same contract as normalizePath, but bounds span every ring and holes
- * shift in lockstep with the outer ring. `holes` may be null/empty. */
 export function normalizePathRings(nodes, holes, closed = false) {
-  /* the drawn curve's box over every ring (pathBounds); a hole ring is always closed */
   const boxes = [pathBounds(nodes, closed), ...(holes ?? []).map((ring) => pathBounds(ring, true))]
   if (!nodes?.length) return { nodes, holes: holes ?? null, dx: 0, dy: 0, w: 1, h: 1 }
   const minX = Math.min(...boxes.map((b) => b.minX)), minY = Math.min(...boxes.map((b) => b.minY))
@@ -218,10 +178,6 @@ export function normalizePathRings(nodes, holes, closed = false) {
   }
 }
 
-/* Rotate a node list by `deg` (clockwise, y-down) about (cx, cy). Used to
- * BAKE a layer's live `rotation` into path geometry when entering node-edit
- * mode — node editing always operates on rotation-free geometry, mirroring
- * how flips are baked. */
 export function rotatePathNodes(nodes, deg, cx, cy) {
   const rad = (deg * Math.PI) / 180
   const cos = Math.cos(rad)
@@ -237,9 +193,6 @@ export function dist(ax, ay, bx, by) {
   return Math.hypot(ax - bx, ay - by)
 }
 
-/* Point on the segment a→b at parameter t. Corner nodes collapse their
- * control to the anchor — same degenerate-cubic convention as pathD, so
- * this evaluates straight segments correctly too. */
 function segPoint(a, b, t) {
   const p1 = a.out ?? a
   const p2 = b.in ?? b
@@ -250,10 +203,6 @@ function segPoint(a, b, t) {
   }
 }
 
-/* Nearest parameter on the segment a→b to (px, py): coarse 32-step scan +
- * a fine pass around the winner. Click-time hit-testing only, not a hot
- * path — and the split lands wherever the user perceived the click, so
- * sub-pixel exactness buys nothing. */
 export function nearestSegmentT(a, b, px, py) {
   let bestT = 0
   let bestD = Infinity
@@ -270,11 +219,6 @@ export function nearestSegmentT(a, b, px, py) {
   return { t: bestT, dist: Math.sqrt(bestD) }
 }
 
-/* de Casteljau split of the segment a→b at t. Returns replacement nodes
- * { a, mid, b } — shape-preserving: the two half-cubics retrace the original
- * curve exactly (the new node takes the interior split handles; a/b keep
- * their far handles and get their near handles trimmed). A straight segment
- * (both controls null) yields a handle-less mid so corners stay corners. */
 export function splitSegment(a, b, t) {
   if (!a.out && !b.in) {
     return {
@@ -291,9 +235,6 @@ export function splitSegment(a, b, t) {
   const r0 = lerp(q0, q1)
   const r1 = lerp(q1, q2)
   const s  = lerp(r0, r1)
-  /* A null (corner) side stays null: its split control degenerates to the
-   * anchor anyway, and a zero-length handle would just put a dead knob on
-   * top of the anchor square. */
   return {
     a:   { ...a, out: a.out ? q0 : null },
     mid: { x: s.x, y: s.y, in: r0, out: r1 },
@@ -301,11 +242,6 @@ export function splitSegment(a, b, t) {
   }
 }
 
-/* Smooth a corner anchor: mirrored handles along the neighbor chord
- * (Illustrator convention), each sized to ~1/3 of its adjacent segment
- * length. Open-path endpoints get a single handle toward their only
- * neighbor. The anchor itself never moves. Returns a new node (or the
- * original when there are no neighbors to derive a tangent from). */
 export function smoothNode(nodes, i, closed) {
   const n = nodes[i]
   const len = nodes.length
@@ -326,12 +262,8 @@ export function smoothNode(nodes, i, closed) {
   }
 }
 
-/* ── the vector tool's hit tests (plan 58) ─────────────────────────────── */
-
-/* the point on segment a→b at t (the evaluator nearestSegmentT uses) */
 export const pointOnSegment = (a, b, t) => segPoint(a, b, t)
 
-/* even-odd point in polygon; `poly` is [{x, y}] (the Lasso's loop) */
 export function pointInPolygon(x, y, poly) {
   let inside = false
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
@@ -341,7 +273,6 @@ export function pointInPolygon(x, y, poly) {
   return inside
 }
 
-/* the segment nearest (px, py): { index, t, dist }, index the segment's first node */
 export function nearestSegment(nodes, closed, px, py) {
   const count = nodes.length - 1 + (closed ? 1 : 0)
   let best = null
@@ -352,7 +283,6 @@ export function nearestSegment(nodes, closed, px, py) {
   return best
 }
 
-/* ── dev self-check ─────────────────────────────────────────────────── */
 if (import.meta.env?.DEV) {
   const sq = [
     { x: 10, y: 10, in: null, out: null },
@@ -369,7 +299,6 @@ if (import.meta.env?.DEV) {
   console.assert(sp.mid.x === 20 && sp.mid.y === 10 && sp.mid.in === null, 'splitSegment straight → corner mid')
   const sm = smoothNode(sq, 1, false)
   console.assert(sm.in && sm.out && sm.x === 30 && sm.y === 10, 'smoothNode handles, anchor fixed')
-  /* plan 58: a curve that bulges past its anchors is inside its bounds */
   const arc = [{ x: 0, y: 0, in: null, out: { x: 0, y: -60 } }, { x: 100, y: 0, in: { x: 100, y: -60 }, out: null }]
   const ab = pathBounds(arc)
   console.assert(Math.abs(ab.minY + 45) < 0.01 && Math.abs(ab.h - 45) < 0.01 && ab.w === 100, 'pathBounds takes the curve, not the anchors')

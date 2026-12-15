@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { DetailsOverlay } from '@kolkrabbi/kol-dashboards'
 import { Button } from '@kolkrabbi/kol-component'
 
-// Inline fixture — every project, sortable by its counts.
 const columns = [
   { key: 'label', label: 'Project' },
   { key: 'open', label: 'Open' },

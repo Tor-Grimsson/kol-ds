@@ -1,15 +1,6 @@
-/* @kolkrabbi/kol-folio: Folio's own rules. The host imports this file after kol-theme, in the sheet its Tailwind reads
-   (`@theme inline` below is Tailwind's), and points an `@source` at this package's src. Carried from apps/folio's index.css. */
 
-/* Folio's type roles again, UNLAYERED (Folio migration batch 0): kol-theme carries them in the components layer, but the
-   app's own copy (reader.css, now in _tmp) was unlayered, so a role outranked any font or leading utility on the same
-   element. Until the part batches drop those dead utilities, this keeps them dead and the look unmoved. */
 @import "@kolkrabbi/kol-theme/kol-type-reader-classes.css";
 
-/* Folio's layout in kolbox's colors (plan-2026-11-23 W8.2): under the kolbox scope Folio's inks read kolbox's, on every
-   element that sets a Folio theme (the frame, and the editor's canvas that can flip it), so the page, its rules and its
-   accents match the kolbox parts on it; on the root too, for the windows and menus that portal to <body>. The rich
-   text's white sheet (--kol-reader-page) is content and stays. */
 :root[data-theme-variant="kolbox"],
 :root[data-theme-variant="kolbox"] [data-reader-theme] {
   --kol-reader-paper: var(--kol-surface-secondary);
@@ -21,14 +12,11 @@
   --kol-reader-mint: var(--kol-accent-tint);
 }
 
-/* THE READING COLUMN IS THE DOCUMENT (plan-2026-12-09-folio-review-2 12.1): Default's mono is for the rails, the bar and the
-   controls; the date line and the previous and next titles sit in a column of Inter text and stay Inter on both skins */
 [data-folio-browser] [data-reader-text] {
   --kol-ui-title-font: var(--kol-font-family-sans); --kol-ui-section-font: var(--kol-font-family-sans); --kol-ui-label-font: var(--kol-font-family-sans);
   --kol-ui-help-font: var(--kol-font-family-sans); --kol-ui-body-font: var(--kol-font-family-sans); --kol-ui-document-font: var(--kol-font-family-sans);
 }
 
-/* the rails' sizes a drag sets (FolioWrite's RailSize on KOL's useDragResize): each rail's width, its floor and its step */
 :root {
   --kol-folio-rail-left-w: var(--kol-rail-docked-w);
   --kol-folio-rail-left-snap: var(--kol-rail-docked-w);
@@ -38,9 +26,6 @@
   --kol-folio-rail-right-step: var(--kol-spacing-4);
 }
 
-/* Folio's colors are kol-theme's `--kol-reader-*` (kol-color.css: the day set at :root, and the data-reader-theme, -palette
-   and -accent switches). `inline`, so each utility reads the KOL variable at its own element and every switch reaches it.
-   The face is the DS's Inter (--kol-font-family-sans, Inter since 2026-11-14). */
 @theme inline {
   --color-folio-paper: var(--kol-reader-paper);
   --color-folio-ink: var(--kol-reader-ink);
@@ -51,11 +36,7 @@
   --color-folio-green: var(--kol-reader-green);
   --font-folio: var(--kol-font-family-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
 }
-/* the front page's Featured stories bottom Rail (folio/LibraryFront.jsx, carried from record's index.css) — the tokens KOL's useDragResize reads for token
-   'kol-library-featured', side 'bottom'. The open height (--kol-library-featured-h) is written by the page from the
-   jacket size; folded it is the bar alone. Height eases except while the grab drags. */
 :root {
-  /* the hook drags --…-h inline and clears it on release near the default — the default itself is the page's --…-open */
   --kol-library-featured-h: var(--kol-library-featured-open, 260px);
   --kol-library-featured-h-collapsed: calc(119px + 3vh);
   --kol-library-featured-snap: 96px;
@@ -66,10 +47,6 @@
 :root[data-library-featured="collapsed"] .kol-library-featured { height: var(--kol-library-featured-h-collapsed); }
 :root[data-library-featured-dragging] .kol-library-featured { transition: none; }
 
-/* THE WRITER'S PAGE (plan-2026-12-06-folio-home W4; fxr source: kol-fxr src/writer/writer.css `.write-type`, carried
-   verbatim). Text's page and the Markdown preview share one set (`.kol-folio-write`): its type matches the Rich style
-   menu's own sizes (Body 16, Heading 4 to 1 at 18, 21, 26, 34), the room above each block and the list marks by level.
-   Descendants a call site cannot class (the page is contentEditable, the preview react-markdown's). */
 .kol-folio-write { font-size: 16px; line-height: 1.5; }
 .kol-folio-write p { margin: 0 0 8px; font-size: 16px; font-weight: 400; line-height: 1.5; }
 .kol-folio-write li { font-size: 16px; font-weight: 400; line-height: 1.5; }
@@ -84,6 +61,4 @@
 .kol-folio-write :is(ul, ol) ol { list-style-type: lower-alpha; }
 .kol-folio-write :is(ul, ol) :is(ul, ol) ul { list-style-type: square; }
 .kol-folio-write :is(ul, ol) :is(ul, ol) ol { list-style-type: lower-roman; }
-/* THE TEXT COLOUR BUTTON (fxr plan 66 11.1): kol-icons' `text-color` glyph, its bar (the last line it draws) in the picked
-   colour. An SVG's own path cannot take a utility, so this one rule */
 [data-write-ink] svg path:last-child { stroke: var(--kol-folio-write-ink); }

@@ -4,7 +4,7 @@ import StatusBar from './StatusBar.jsx'
 
 /* taxonomy-ok: organism — a docked Rail with its header, body and StatusBar foot */
 /**
- * RailRecipe — the type lab's Code rail, from kol-fxr's `typelab/views/CodeEditor.jsx` (kol-ds-ui
+ * RailRecipe — The type lab's Code rail. the type lab's Code rail, from kol-fxr's `typelab/views/CodeEditor.jsx` (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.10): beside the canvas at its right edge, full height, the letter's recipe with its
  * line numbers. The header is Write's Code header (the file's name, Live or Edited at the right), the foot Write's status
  * bar. Edits are kept as a draft here and not parsed; a new `name` drops the draft. It holds no recipe: the app hands in
@@ -12,7 +12,6 @@ import StatusBar from './StatusBar.jsx'
  * scrolls sideways.
  */
 
-/* number, string, key: enough colour to read the shape of the recipe */
 const TOKEN = /("[^"]*")|(-?\d+(?:\.\d+)?)|([A-Za-z_][\w.]*)(?=\s*[:(])/g
 
 function highlight(line) {
@@ -31,17 +30,16 @@ function highlight(line) {
 export default function RailRecipe({ name, recipe }) {
   const [draft, setDraft] = useState(null)
   const [base, setBase] = useState(name)
-  /* a new letter drops the draft */
   if (base !== name) { setBase(name); setDraft(null) }
   const text = draft ?? recipe
   const lines = text.split('\n')
-  const font = 'font-mono text-[14px] leading-[22px] whitespace-pre'
+  const font = 'font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[14px] leading-[22px] whitespace-pre'
 
   return (
     <Rail mode="docked" side="right" aria-label="Code" className="max-w-full pt-6 text-surface-on-primary"
       header={(
         <header data-code-editor-head className="flex items-baseline justify-between px-14 pb-4.5">
-          <p className="font-mono text-[12px] leading-3 font-medium uppercase tracking-wider text-oq-64">{name}.recipe</p>
+          <p className="font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[12px] leading-3 font-medium uppercase tracking-wider text-oq-64">{name}.recipe</p>
           <p className="text-[11px] leading-[15px] text-oq-64">{draft == null ? 'Live' : 'Edited'}</p>
         </header>
       )}

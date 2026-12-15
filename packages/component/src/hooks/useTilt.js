@@ -37,8 +37,6 @@ export default function useTilt({
   const springX = useSpring(useTransform(mouseY, [0, 1], [magnitude, -magnitude]), { stiffness, damping })
   const springY = useSpring(useTransform(mouseX, [0, 1], [-magnitude, magnitude]), { stiffness, damping })
 
-  /* the grounded springs always exist (hooks are unconditional) and are only
-   * SELECTED when asked for — a free tilt pays two idle springs, nothing more */
   const zones = 3
   const snap = (v) => Math.round(v * zones) / zones
   const lazy = SPRING.lazy
@@ -66,10 +64,6 @@ export default function useTilt({
       rotateY,
       transformStyle: 'preserve-3d',
       transformPerspective: perspective,
-      /* THE EDGE STAYS SMOOTH (TiltCardEdgeBanding, kol-website 2026-10-29 — kolkrabbi.io's 2026-08-27 fix, lost when the
-       * site moved onto this hook): a 1px transparent outline makes the browser anti-alias the rotated edge, and a hidden
-       * backface plus `will-change` keep the tilted box on its own layer — no stair-stepped edge, no shimmering text.
-       * Here, so every tilting card (TiltCard, TiltBento's tiles, the shelf's cards) gets it */
       backfaceVisibility: 'hidden',
       willChange: 'transform',
       outline: '1px solid transparent',

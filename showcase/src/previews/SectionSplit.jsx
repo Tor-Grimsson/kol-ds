@@ -1,12 +1,5 @@
 import { Button, SectionSplit } from '@kolkrabbi/kol-component'
 
-/* `align` is the one prop, and it carries all four placements: right = media on
- * the right (default), left = media first, top = media ABOVE the text, and
- * center / bottom = one column with the media below it — two names for the
- * layout `center` always rendered, since "centred" says where the column sits
- * and nothing about the order (section-split-vertical-align, 2026-09-03).
- * `fill` releases the bounded frame — the media covers its half edge to edge and
- * the text centres beside it (section-split-fill-variant, 2026-09-03). */
 export const variants = ['right', 'left', 'center', 'top', 'bottom', 'fill']
 export const stage = 'full'
 

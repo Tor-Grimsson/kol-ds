@@ -39,17 +39,12 @@ const walk = (dir, out = []) => {
   return out
 }
 
-/* Every theme stylesheet as one string — which file defines a rule is not this
- * script's business, only what the rule reads. */
 const themeDir = join(REPO, 'packages/theme')
 const CSS = readdirSync(themeDir)
   .filter((f) => f.endsWith('.css'))
   .map((f) => readFileSync(join(themeDir, f), 'utf8'))
   .join('\n')
 
-/* The tokens a class's own rules read. Walks each rule block that mentions the
- * class and collects its `var(--kol-*)` references — so the doc shows what the
- * component actually consumes rather than the whole palette. */
 const tokensForClass = (cls) => {
   const found = new Set()
   const re = new RegExp(`\\.${cls}(?![\\w-])[^{]*\\{([^}]*)\\}`, 'g')
@@ -74,13 +69,9 @@ for (const dir of SRC_DIRS) {
   for (const file of walk(join(REPO, dir))) {
     const name = basename(file, '.jsx')
     const src = readFileSync(file, 'utf8')
-    /* Comments stripped: a docstring naming another component's classes is
-     * prose, not emitted markup. Same trap validate-chrome hit with Pill. */
     const code = src
       .replace(/\/\*[\s\S]*?\*\//g, '')
       .replace(/^\s*\/\/.*$/gm, '')
-      /* Import specifiers are not markup — `@kolkrabbi/kol-icons` matched the
-       * class pattern and every consumer listed `kol-icons` as a class. */
       .replace(/^\s*import[\s\S]*?from\s*'[^']*'/gm, '')
 
     const type = [...new Set([...code.matchAll(TYPE_RE)].map((m) => m[1]))].sort()
@@ -89,10 +80,6 @@ for (const dir of SRC_DIRS) {
       .sort()
     if (!classes.length && !type.length) continue
 
-    /* Classes built from a template (`kol-tag--${size}`) cannot be read
-     * literally. Recorded as a PREFIX so the doc says the family exists rather
-     * than silently omitting it — an incomplete list that looks complete is
-     * the failure this file is meant to end. */
     const dynamic = [...new Set(
       [...code.matchAll(/`((?:kol-|shell-|tag-|pill-)[\w-]*)\$\{/g)].map((m) => m[1] + '*')
     )].sort()

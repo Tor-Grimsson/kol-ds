@@ -2,11 +2,6 @@ import Toggle from '../switches/Toggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleCvKnob } from './ModuleGeneratorsParts.jsx'
 
-/* THE LIFE MODULE'S FACE, from kol-fxr's `src/monitor/modules/generators/LifeModule.jsx` (`LifePanel`;
- * kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4), carried as it is. The body only: the consumer lays it in its
- * `ModuleFrame` and keeps the engine, its state and the patch wiring.
- * The canvas is drawn here and handed to the engine through `canvasRef`; the rule name is a readout, the read role (fxr set its size and monospace by hand). */
-
 /**
  * ModuleLife — The body of the Life module. The canvas the consumer's engine draws the grid into (a click seeds it), the rule's name, five CV knobs, the wrap, seed and show toggles, the clock, reset and colour inputs and the out jack.
  *
@@ -22,7 +17,6 @@ export default function ModuleLife({ jack: Jack, words = {}, canvasRef, wrap, sh
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', gap: 4, paddingBlock: 2, paddingInline: 4 }}>
 
-      {/* Canvas preview */}
       <canvas
         ref={canvasRef}
         width={160}
@@ -37,12 +31,10 @@ export default function ModuleLife({ jack: Jack, words = {}, canvasRef, wrap, sh
         }}
       />
 
-      {/* Rule label */}
       <div className="kol-hw-read" style={{ textAlign: 'center', opacity: 0.5, lineHeight: 1 }}>
         {ruleName}
       </div>
 
-      {/* Knobs */}
       <div style={{ display: 'flex', justifyContent: 'center', gap: 8 }}>
         <ModuleCvKnob jack={Jack} port="zoom" moduleId={id} active={zoomConn} signalRef={zoomRef} value={zoom} onChange={onZoomChange} label={words.zoom} direction="vertical" />
         <ModuleCvKnob jack={Jack} port="dns" moduleId={id} active={dnsConn} signalRef={dnsRef} value={density} onChange={onDensityChange} label={words.dns} direction="vertical" />
@@ -51,7 +43,6 @@ export default function ModuleLife({ jack: Jack, words = {}, canvasRef, wrap, sh
         <ModuleCvKnob jack={Jack} port="rule" moduleId={id} active={ruleConn} signalRef={ruleRef} value={ruleVal} onChange={onRuleChange} label={words.rule} direction="vertical" />
       </div>
 
-      {/* Toggles */}
       <div style={{ display: 'flex', justifyContent: 'center', gap: 8 }}>
         <Toggle value={wrap} onChange={onWrapChange} label={words.wrap} size="sm" horizontal />
         <Toggle momentary onChange={onSeedA} label={words.seda} size="sm" horizontal />
@@ -59,7 +50,6 @@ export default function ModuleLife({ jack: Jack, words = {}, canvasRef, wrap, sh
         <Toggle value={show} onChange={onShowChange} label={words.show} size="sm" horizontal />
       </div>
 
-      {/* I/O */}
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 6 }}>
         <LabeledJack jackComponent={Jack} type="in" port="clk" moduleId={id} active={clkConn} signalRef={clkRef} label={words.clk} />
         <LabeledJack jackComponent={Jack} type="in" port="rst" moduleId={id} active={rstConn} signalRef={rstRef} label={words.rst} />

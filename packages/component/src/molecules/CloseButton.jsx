@@ -65,7 +65,6 @@ import { glyphSize } from '../hooks/glyphLadders.js'
 export default function CloseButton({ onClick, size = 'sm', label = 'Close', hover, frame = true, states = true, variant, className = '', ...rest }) {
   const washes = hover ?? states
   if (variant === 'media') {
-    /* the scrim and white ink stay the same in every theme: it sits on a picture (FieldRow's remove badge does the same) */
     return (
       <button type="button" onClick={onClick} aria-label={label}
         className={`kol-overlay-scrim inline-flex size-[var(--kol-ctl-44)] shrink-0 cursor-pointer items-center justify-center rounded-full border-0 p-0 text-white outline-none hover:bg-[color-mix(in_srgb,var(--kol-color-ab-black)_64%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--kol-color-ab-white)] ${className}`.trim()} {...rest}>
@@ -81,7 +80,6 @@ export default function CloseButton({ onClick, size = 'sm', label = 'Close', hov
     )
   }
   if (!washes) {
-    /* no wash: the INK steps instead — oq-80 at rest, oq-96 on hover (`.kol-ink-step`, kol-theme) */
     return (
       <Button
         variant="nav"

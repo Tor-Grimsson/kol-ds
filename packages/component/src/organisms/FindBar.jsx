@@ -31,14 +31,11 @@ import Button from '../atoms/Button.jsx'
  */
 export default function FindBar({ query,
    onQueryChange, replacement, onReplacementChange, count, onPrev, onNext, onReplace, onReplaceAll, matchCase, onMatchCase, onClose, className = '' }) {
-  /* Enter steps only from a field, so a focused button still presses on Enter */
   const onKeyDown = (e) => {
     if (e.key === 'Escape') { e.preventDefault(); onClose?.() }
     if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); e.shiftKey ? onPrev?.() : onNext?.() }
   }
 
-  /* the rail header's 48 and its insets (12 in, 8 at the end), the rail's search field (Input md) and kolbox's own find's
-     buttons; Folio's order and words */
   return (
     <div className={`kol-find-bar flex h-12 shrink-0 items-center gap-2 border-b pr-2 pl-3 ${className}`.trim()} onKeyDown={onKeyDown}>
       <Input size="md" iconLeft="search" autoFocus aria-label="Find" placeholder="Find" value={query} onChange={(e) => onQueryChange(e.target.value)} className="w-60" />

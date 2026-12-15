@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import { RecordManager, SearchInput } from '@kolkrabbi/kol-component'
+import { CollectionTable, SearchInput } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 export const meta = {
   title: 'Record manager CMS',
-  description: 'The full CMS around RecordManager',
+  description: 'The full CMS around CollectionTable',
   category: 'editor',
   featured: true,
   type: 'reference',
@@ -14,15 +14,6 @@ export const meta = {
 }
 export const stage = 'full'
 
-/* RecordManager in CONTEXT (user ask 2026-08-09: "how can I view it in
- * context without"): the reference's whole surface — a collections rail
- * beside the record table, the toolbar cluster, and the slide-over panel —
- * so the organism is judged the way a consumer meets it, not as a lone
- * preview. Data is local state; no client injected (§3 — the media field
- * shows its pick affordance without a picker). */
-
-/* cover art — REAL photos from the root public/ (the SVG mock read as a grey
- * blob, nothing like the reference's photo tiles — user frame 2026-08-09) */
 const thumb = (n) => `/samples/photos/tt-0${n}.jpg`
 
 const COLLECTIONS = [
@@ -44,8 +35,6 @@ const FOCUS = [
   { value: 'bottom', label: 'Bottom' },
 ]
 
-/* the reference record's full field set — thumbnail/loop/gallery for every
- * row so any opened record fills the panel like the reference does */
 const gallery = (slug, o) => ({
   thumbnail: { thumb: thumb(((o + 1) % 7) + 1), name: `${slug}-thumb.jpg` },
   thumbnailFocus: 'center',
@@ -77,12 +66,7 @@ export default function RecordManagerCmsSet() {
   const shown = query ? rows.filter((r) => r.title.toLowerCase().includes(query.toLowerCase())) : rows
 
   return (
-    /* NARROW WIDTHS ARE PART OF THE COMPOSITION (user call 2026-08-09: the
-     * fixed 15rem rail ate the phone). Below md the rail becomes a top strip
-     * — collections as a horizontal chip row — and the table pane keeps
-     * min-w-0 so Table's own overflow-x wrapper does the horizontal work. */
     <div className="grid h-full min-h-0 w-full grid-rows-[auto_minmax(0,1fr)] md:grid-rows-1 md:grid-cols-[15rem_minmax(0,1fr)]">
-      {/* ── collections rail (top strip below md) ────────────────────── */}
       <aside className="flex min-w-0 flex-col gap-3 border-b border-fg-08 p-3 md:min-h-0 md:border-b-0 md:border-r">
         <SearchInput size="sm" value={railQuery} onChange={(e) => setRailQuery(e.target.value)} onClear={() => setRailQuery('')} placeholder="Search" />
         <nav aria-label="Collections" className="min-w-0">
@@ -110,9 +94,8 @@ export default function RecordManagerCmsSet() {
         </nav>
       </aside>
 
-      {/* ── the record surface ───────────────────────────────────────── */}
       <div className="min-h-0 min-w-0 overflow-y-auto p-4">
-        <RecordManager
+        <CollectionTable
           columns={[
             { accessor: 'title', header: 'Title', type: 'title', sortable: true },
             { accessor: 'status', header: 'Status', type: 'status', options: STATUS, onStatusChange: (row, v) => patch(row.id, { status: v }) },

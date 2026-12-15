@@ -33,7 +33,6 @@ const matches = (e, spec) => {
 
 const resolve = (keys) => (keys === false ? null : { ...RAIL_KEYS, ...(keys ?? {}) })
 
-/* the two keys as a shortcuts section (`[{ section, items }]`), for a frame that draws a keymap — empty when off */
 export const railShortcuts = (keys) => {
   const k = resolve(keys)
   if (!k) return []

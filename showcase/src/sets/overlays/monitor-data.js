@@ -1,6 +1,3 @@
-/* MONITOR'S REAL CONTENT, copied 2026-10-18 from kol-monitor (user: *"loook at monitor search content ANND USE THAT AS A
- * FUCKING DEMO CONTENT"*) — `src/modules/registry.js` (label · hp · u · category) and `src/data/shortcuts.js`.
- * A snapshot: re-copy when monitor's lists change. */
 
 export const CATEGORIES = ['control', 'math', 'generators', 'display', 'utility']
 

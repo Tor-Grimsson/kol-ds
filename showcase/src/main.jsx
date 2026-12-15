@@ -7,7 +7,6 @@ import { GroupingProvider } from './lib/grouping.jsx'
 import { FrontmatterProvider } from './lib/frontmatter.jsx'
 import './index.css'
 
-/* no ring on a control the pointer pressed, under kolbox; Tab rings */
 installPointerFocus()
 
 createRoot(document.getElementById('root')).render(
@@ -22,5 +21,4 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>,
 )
 
-/* the app loader (written into index.html by `loaderApp()`) leaves once React has painted */
 hideLoaderApp()

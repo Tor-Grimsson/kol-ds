@@ -3,7 +3,7 @@ import { CanvasZoomContext } from '../hooks/canvasZoom.js'
 
 /* taxonomy-ok: canvas chrome beside SelectionOverlay — inline-styled outline, frame and corners, no KOL part nested */
 /**
- * OverlayKineticElement — element-edit chrome over a kinetic type layer, from kol-fxr's
+ * OverlayKineticElement — Edit chrome over a kinetic type layer. element-edit chrome over a kinetic type layer, from kol-fxr's
  * `editor/compose/KineticElementOverlay.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.14): a dashed accent outline
  * round the layer (the press surface: select an element, drag to move it), and the selected element's frame, a 1 px
  * accent line with four 10 px white corner squares that scale it. Lines and squares divide by the canvas zoom
@@ -16,7 +16,7 @@ import { CanvasZoomContext } from '../hooks/canvasZoom.js'
  * @param {Function} onSurfaceDown  (event) a press inside the outline
  * @param {Function} onCornerDown  (event) a press on a corner square
  */
-const HANDLE = 10 /* stage px at zoom 1 */
+const HANDLE = 10
 
 const CORNERS = [
   { key: 'nw', hx: 0, hy: 0, cursor: 'nwse-resize' },
@@ -41,7 +41,6 @@ export default function OverlayKineticElement({ box, frameRef, moving, onSurface
         zIndex: 'var(--kol-z-overlay)',
       }}
     >
-      {/* mode outline + hit-test/move surface */}
       <div
         onMouseDown={onSurfaceDown}
         style={{
@@ -51,7 +50,6 @@ export default function OverlayKineticElement({ box, frameRef, moving, onSurface
           pointerEvents: 'auto',
         }}
       />
-      {/* the selected element's frame (placed by the host) + corner scale handles */}
       <div
         ref={frameRef}
         style={{

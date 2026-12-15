@@ -31,12 +31,10 @@ export const fileLabel = (file = '') => {
   return capitalise(named.replace(/[-_]+/g, ' ').trim())
 }
 
-// Index.md files (e.g. "00-metadata-index", "foundry-index") have no version dots
 export const isIndexFile = (id) => id.endsWith('-index') && !id.includes('.')
 
 export const extractDocNumber = (id) => {
   if (isIndexFile(id)) {
-    // Main section index: "04-pages-index" → "4.0.0"
     const folderMatch = id.match(/^(\d+)-[a-z-]+-index$/)
     if (folderMatch) {
       const major = folderMatch[1].replace(/^0/, '')
@@ -44,15 +42,12 @@ export const extractDocNumber = (id) => {
     }
     return 'Index'
   }
-  // "0.0.1-writing-guidelines" → "0.0.1"
   const match = id.match(/^(\d+\.\d+\.\d+)/)
   return match ? match[1] : id
 }
 
-// Main site pages that should have "Kolkrabbi" prefix
 export const kolkrabbiPages = ['4.1.0', '4.2.0', '4.3.0', '4.4.0']
 
-// Subsection prefixes based on version range
 export const subsectionPrefixes = {
   '4.6': 'Collections',
 }
@@ -82,14 +77,6 @@ export const cleanTitle = (title, id) => {
 
   let cleaned = title.replace(/^\d+\.\d+\.\d+\s*/, '')
   cleaned = cleaned.replace(/^[A-Za-z\s]+:\s*/, '')
-  /* SUBTITLE OFF (user ruling 2026-08-01): "dont Foundtation - the token
-   * system, just 'foundation'". A doc's `title` is written for the document —
-   * "Type classes — the two families and when to use which" — and a rail row
-   * is not the place to read a sentence: three of eight rows wrapped to two
-   * and three lines. Everything from the em/en dash on is the subtitle, so the
-   * row keeps the name and drops the explanation. The DOC's own title is
-   * untouched; this is the rail's label only.
-   * Spaced dash only — an unspaced one is a compound word, not a separator. */
   cleaned = cleaned.replace(/\s+[—–]\s+.*$/, '')
   cleaned = cleaned.trim() || title
 
@@ -116,15 +103,6 @@ export const cleanTitle = (title, id) => {
 
 const TAG_COLORS = ['blue', 'teal', 'green', 'yellow', 'red', 'orange', 'purple', 'dark']
 
-/* Color BY NAMESPACE, from the closed taxonomy in `.kol/docs-framework/
- * 03-tag-taxonomy.md`. Ten top-level namespaces, ten stable assignments —
- * so `domain/*` is always one color and the eye can group by prefix.
- *
- * This used to hash the whole tag string into TAG_COLORS. That made the color
- * a function of spelling rather than meaning: `#domain/design-system` and
- * `#domain/iconography` landed on different hues for no reason a reader could
- * see, and renaming a tag silently recoloured it. The taxonomy existed the
- * whole time and nothing consulted it. */
 const NAMESPACE_COLORS = {
   domain: 'blue',
   pattern: 'purple',

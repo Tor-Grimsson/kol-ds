@@ -2,10 +2,6 @@ import FlipToggle from '../switches/FlipToggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob, ModuleCvKnob } from './ModuleGeneratorsParts.jsx'
 
-/* THE SLIT-ECHO MODULE'S FACE, from kol-fxr's `src/monitor/modules/display/SlitEchoModule.jsx` (`SlitEchoPanel`;
- * kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame`, keeps the
- * analog TV and draws the screen through `canvasRef`. */
-
 /**
  * ModuleSlitEcho — The body of the Slit-Echo module. The screen, then two rows: trail, echo, space, fade, slit (with
  * its CV jack), bands and the axis; skew, wob, roll and split (each with its CV jack), spin, crt, vhs, and the tear,

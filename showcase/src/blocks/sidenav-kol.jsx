@@ -13,11 +13,6 @@ export const meta = {
 }
 export const stage = 'full'
 
-/* The original kol-framework SideNav, recreated presentationally on the same
- * .kol-sidenav* chrome (ships in kol-framework.css). The real component is
- * router-coupled app chrome; this block swaps NavLink/scroll-spy for local
- * state so it renders anywhere. Collapse toggle + hop tree + footer intact. */
-
 const HOPS = [
   { id: 'home', icon: 'book-open', label: 'Home' },
   {
@@ -41,7 +36,6 @@ export default function SidebarNav() {
 
   return (
     <div className="flex h-full min-h-0 w-full bg-surface-primary">
-      {/* ── The sidenav ─────────────────────────────────────── */}
       <aside className={`kol-sidenav relative flex h-full flex-col border-r border-fg-08 bg-surface-primary px-3${collapsed ? ' is-collapsed' : ''}`}>
         <button
           type="button"
@@ -105,7 +99,6 @@ export default function SidebarNav() {
         </div>
       </aside>
 
-      {/* ── Content ─────────────────────────────────────────── */}
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex h-14 items-center gap-3 border-b border-fg-08 px-5">
           <span className="kol-helper-12 text-meta">Library</span>

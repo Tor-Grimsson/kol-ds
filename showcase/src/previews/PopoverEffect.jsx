@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import { Button, PopoverEffect } from '@kolkrabbi/kol-component'
 
-/* An effect's settings popover beside its button (kol-fxr's, plan-2026-12-08-ds-owns-the-ui 3.2): one row per parameter,
-   drawn from its type; Offset X and Offset Y share a row */
 const PARAMS = [
   { key: 'amount', label: 'Amount', type: 'range', min: 0, max: 100, step: 1, default: 40 },
   { key: 'mode', label: 'Mode', type: 'select', options: ['Soft', 'Hard'], default: 'Soft' },

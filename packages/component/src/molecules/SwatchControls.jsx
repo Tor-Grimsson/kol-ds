@@ -3,46 +3,9 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import ColorSwatch from './ColorSwatch.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 
-/*
- * SwatchControls — the Photoshop-style top row of the color panel, in two
- * hand-tuned pieces plus the composed row. Hand-tuned visuals (fixed pixel
- * slots, the overlap-by-DOM-order trick, the double-ring halo, the red-slash
- * "none" marker). DO NOT refactor pieces to atoms — the look is intentional
- * and matches the Ref design; promote each piece WHOLE.
- *
- *   <SwatchControls ... />                                     (default export)
- *     — SwatchStack + EyedropPick laid out in a row.
- *
- *   <SwatchStack fillColor strokeColor activePaint onSwap onClear />
- *     — overlapping fill + stroke paint chips (fill upper-left, stroke
- *       lower-right) with a swap arrow and a "set to none" marker. `activePaint`
- *       flips which chip renders SECOND, so the active paint wins the overlap.
- *       No z-index, no transform — DOM order alone stacks them.
- *
- *   <EyedropPick sampleColor onPick disabled />
- *     — eyedropper icon button + a small sample chip of the sampled color.
- *       The button is feature-gated: it is hidden entirely when the browser
- *       EyeDropper API is unavailable, and `disabled` dims it when supported
- *       but unusable. The actual EyeDropper call + canvas sampling live at the
- *       call site behind `onPick`.
- *
- * The paint chips and the sample chip collapse onto ColorSwatch's `halo`
- * variant (`variant="halo"` supplies the exact tuned `0 0 0 1px #000,
- * 0 0 0 2px #505050` double-ring); the source's redundant FramedSwatch is
- * dropped. The swap / eyedrop glyphs route through the DS Icon.
- */
-
-/* Fixed chip slots inside the 44×44 stack — identical in both variants; only
- * the render order changes. Positions live on absolutely-placed wrappers so
- * ColorSwatch keeps its own `relative` root (its box-shadow halo needs it). */
-/* theme words a caller may still pass; they draw `compact`, the build they named (W2 run 3) */
-const THEME_WORDS = ['kolbox', 'folio']
-
 const FILL_SLOT   = 'left-[5px] top-[6px]'
 const STROKE_SLOT = 'left-[15px] top-[16px]'
 
-/* One 22px paint chip: a halo ColorSwatch pinned to its slot. Click → onSwap
- * (either chip signals swap intent; the app decides fill↔active). */
 function PaintChip({ id, label, color, slot, onSwap, onPick, active }) {
   return (
     <span className={`absolute ${slot}`}>
@@ -80,8 +43,8 @@ function PaintChip({ id, label, color, slot, onSwap, onPick, active }) {
  *   32 dock cell, 16 chips at 4 / 4 and 12 / 11, each with a halo of the ground then the theme's line
  *   (`--kol-swatch-stack-line`; unset fg-32, kolbox its line); the swap arrow (your icons' `swap`, 12) top right in oq-64,
  *   the ink on hover; the none marker an 8 disc of the ink with the error slash. Chrome in kol-theme
- *   `.kol-swatch-stack--compact`. `variant="kolbox"` and `"folio"` are accepted and draw `compact`.
- * @param {'square'} variant  also `square` (SwatchStackLabelsAndSquareChips, kol-fxr 2026-12-03, Figma's colour window): the
+ *   `.kol-swatch-stack--compact`. 
+ * @param {'square'} variant  also `square` (SwatchStackLabelsAndSquareChips, kol-fxr 2026-12-03, the colour window): the
  *   same 32 cell with 20 square chips at 0 / 0 and 12 / 12, the stroke drawn as a 4 px ring of its colour, a paint with no
  *   colour (`null`, 'none', 'transparent') drawn as a checker. Chrome in kol-theme `.kol-swatch-stack--square`
  * @param {string}   [fillLabel='Fill color'] · [strokeLabel='Stroke color'] · [swapLabel='Swap colors'] · [clearLabel='Clear color']
@@ -127,7 +90,7 @@ export function SwatchStack({
       </div>
     )
   }
-  if (variant === 'compact' || THEME_WORDS.includes(variant)) {
+  if (variant === 'compact') {
     const chip = (key, label, pos) => (
       <button key={key} type="button" aria-label={label} onClick={onPick ? () => onPick(key) : onSwap} aria-pressed={onPick ? activePaint === key : undefined} data-paint={label}
         className={`kol-swatch-stack-chip absolute size-4 rounded-full outline-none focus-visible:outline-solid focus-visible:outline-1 ${pos}`}
@@ -151,7 +114,6 @@ export function SwatchStack({
   const fill   = <PaintChip key="fill"   id="fill"   label={fillLabel}   color={fillColor}   slot={FILL_SLOT}   onSwap={onSwap} onPick={onPick} active={activePaint === 'fill'} />
   const stroke = <PaintChip key="stroke" id="stroke" label={strokeLabel} color={strokeColor} slot={STROKE_SLOT} onSwap={onSwap} onPick={onPick} active={activePaint === 'stroke'} />
 
-  /* Active paint is rendered SECOND so it paints on top in the overlap. */
   const chips = activePaint === 'fill' ? [stroke, fill] : [fill, stroke]
 
   return (
@@ -204,10 +166,6 @@ export function EyedropPick({ sampleColor, onPick, disabled = false }) {
   )
 }
 
-/* ────────── Internal helpers (not exported) ────────── */
-
-/* EyeDropper support, resolved after mount so SSR / first paint stays stable
- * (starts false, flips true only where the API exists). */
 function useEyeDropperSupported() {
   const [supported, setSupported] = useState(false)
   useEffect(() => {
@@ -216,7 +174,6 @@ function useEyeDropperSupported() {
   return supported
 }
 
-/* Swap arrow, pinned top-right of the stack. Same intent as clicking a chip. */
 function SwapButton({ onSwap, label = 'Swap colors' }) {
   return (
     <button
@@ -230,9 +187,6 @@ function SwapButton({ onSwap, label = 'Swap colors' }) {
   )
 }
 
-/* "Set to none" marker, pinned bottom-left of the stack. The red diagonal
- * slash + token ring live in `.kol-swatch-none-marker` (chrome the JSX can't
- * express — a two-stop gradient over a themed box-shadow ring). */
 function NoneMarker({ onClear, label = 'Clear color' }) {
   return (
     <button

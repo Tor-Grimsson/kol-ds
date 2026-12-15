@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** utilities
-- **Real-world usages found:** 107 across 57 files in 6 apps
-- **Weighted inbound:** 182★ across 57 edges — 11×4★ · 46×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
+- **Real-world usages found:** 58 across 33 files in 6 apps
+- **Weighted inbound:** 105★ across 33 edges — 6×4★ · 27×3★
 - **Used in:** kol-branding, kol-foundry, kol-fxr, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** ActionButton, AddLayerButton, AppFloatNav, AppItemMenuProvider, Button, ButtonGroup, ButtonSplit, Canvas, CanvasEditor, CanvasFrame, CanvasGuides, CanvasRuler and 127 more, which reach kol-atlas, kol-chess, kol-hq
 
 ## Who depends on this
 
@@ -13,18 +16,18 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 4 | 7 | `kol-branding/packages/kol-styleguide/src/ColorLab.jsx` |
-| 4 | 7 | `kol-fxr/src/editor/compose/inspectors/KineticPanel.jsx` |
-| 4 | 4 | `kol-fxr/src/editor/shell/windows/WindowLayerEffects.jsx` |
-| 4 | 4 | `kol-fxr/src/editor/ui/FileCard.jsx` |
 | 4 | 3 | `kol-branding/fixtures/media-fixture/src/tool.jsx` |
-| 4 | 3 | `kol-fxr/src/editor/play/Present.jsx` |
-| 4 | 3 | `kol-fxr/src/editor/shell/generate/GeneratorWindow.jsx` |
-| 4 | 3 | `kol-fxr/src/writer/Writer.jsx` |
+| 4 | 3 | `kol-fxr/src/editor/modes/pattern/RuleRow.jsx` |
 | 4 | 3 | `kol-monitor/src/modules/math/MagnetoModule.jsx` |
 | 4 | 3 | `kol-website/apps/media/src/App.jsx` |
 | 4 | 3 | `kol-website/apps/web/src/components/ui/ImageLightbox.jsx` |
 | 3 | 2 | `kol-branding/apps/brand/src/studiolab/components/colors/palette-toolbar.jsx` |
-| … | | _45 more_ |
+| 3 | 2 | `kol-branding/packages/kol-styleguide/src/IconBrowser.jsx` |
+| 3 | 2 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/library/FilesDialog.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/pages/Home.jsx` |
+| 3 | 2 | `kol-monitor/src/modules/parametric/ModuleHeader.jsx` |
+| … | | _21 more_ |
 
 ## Import
 
@@ -43,14 +46,11 @@ From `kol-branding/apps/brand/src/studiolab/components/colors/palette-toolbar.js
             <Undo2 />
 ```
 
-From `kol-fxr/src/editor/compose/inspectors/KineticPanel.jsx`:
+From `kol-fxr/src/editor/library/FilesDialog.jsx`:
 
 ```jsx
-<Tooltip label="Duplicate element"><Button
-                tone="ghost" size={cs} quiet iconOnly="copy" iconSize={12}
-                aria-label="Duplicate element"
-                onClick={(e) => { e.stopPropagation(); duplicate(i) }}
-              />
+<Tooltip label={saveName.trim() ? null : 'Name it first'}><Button tone="primary" size="sm" disabled={!saveName.trim()} onClick={save}>Save current</Button></Tooltip>
+            </>
 ```
 
 From `kol-mirror/src/components/mirror/Console.jsx`:

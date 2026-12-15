@@ -18,8 +18,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { rgbToHex } from './colorMath.js'
 
-/* Native support probe — read at call time so it is correct even before the
- * post-mount state (below) has settled. */
 function hasNativeEyeDropper() {
   return typeof window !== 'undefined' && 'EyeDropper' in window
 }
@@ -67,7 +65,7 @@ export async function pickFromCanvasElement(canvas, { signal } = {}) {
       }
       let data
       try { data = ctx.getImageData(vx, vy, 1, 1).data }
-      catch { cleanup(); resolve(null); return }   /* tainted canvas */
+      catch { cleanup(); resolve(null); return }
       cleanup()
       resolve(rgbToHex(data[0], data[1], data[2]))
     }
@@ -78,7 +76,6 @@ export async function pickFromCanvasElement(canvas, { signal } = {}) {
 
     const onAbort = () => { cleanup(); resolve(null) }
 
-    /* Capture phase so we beat the consumer's own canvas handlers. */
     canvas.addEventListener('pointerdown', onDown, true)
     document.addEventListener('keydown', onKey, true)
     signal?.addEventListener('abort', onAbort)
@@ -94,8 +91,6 @@ export async function pickFromCanvasElement(canvas, { signal } = {}) {
  *            pick: (opts?: {signal?: AbortSignal}) => Promise<string|null>}}
  */
 export function useEyedropper({ fallback } = {}) {
-  /* Resolved after mount so SSR / first paint stays stable (starts false,
-   * flips true only where the native API exists). */
   const [nativeSupported, setNativeSupported] = useState(false)
   useEffect(() => { setNativeSupported(hasNativeEyeDropper()) }, [])
 
@@ -110,7 +105,7 @@ export function useEyedropper({ fallback } = {}) {
         const res = await new window.EyeDropper().open(signal ? { signal } : undefined)
         return res?.sRGBHex ? res.sRGBHex.toUpperCase() : null
       } catch {
-        return null   /* user cancelled (Escape) rejects the promise */
+        return null
       }
     }
     if (fallbackRef.current) return (await fallbackRef.current({ signal })) ?? null

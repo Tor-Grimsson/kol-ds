@@ -1,10 +1,6 @@
 import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
-/* Round 4 — the ten align / rotate / flip glyphs, redrawn (editor-chrome-review #14, 2026-09-30).
- * The agent redrew them while the user slept; the OLD drawings are inlined below so the two read
- * side by side at the size the inspector uses (16) and at 32. The old files are also kept at
- * `_tmp/2026-09-30-glyph-redraw-before/`. */
 export const meta = {
   round: 4,
   date: '2026-09-30',

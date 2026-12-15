@@ -1,9 +1,5 @@
 @import "tailwindcss";
 
-/* KOL packages ship raw JSX, and Tailwind's auto-detection skips node_modules —
-   so utility classes used inside KOL components (SideNav, atoms, loaders) never
-   get generated unless scanned explicitly. This is the recipe EVERY consumer
-   needs, not a workspace shortcut: point @source at the installed package source. */
 @source "../node_modules/@kolkrabbi/kol-framework/src";
 @source "../node_modules/@kolkrabbi/kol-chess/src";
 @source "../node_modules/@kolkrabbi/kol-component/src";
@@ -14,31 +10,13 @@
 @source "../node_modules/@kolkrabbi/kol-shell/src";
 @source "../node_modules/@kolkrabbi/kol-store/src";
 @source "../node_modules/@kolkrabbi/kol-workshop/src";
-/* THE TOOLS' PREVIEWS MOUNT THE APPS' OWN ENTRY FILES (2026-10-01, the rack and mixer sets), so their classes,
-   and kol-notes', which the showcase does not otherwise import, are scanned where they live. Notes, MediaLibrary,
-   AppHub, AppStudio and the Controls and Overlays sets moved their apps' code into showcase/src on 2026-11-27, which
-   the showcase scans as its own. kol-styleguide, kol-resume and kol-deck left for kol-branding on 2026-12-05; the
-   showcase's Specimen copy sits in showcase/src/specimen. */
 @source "../../packages/notes/src";
 @source "../../apps/media-fixture/src";
 
 @import "@kolkrabbi/kol-theme";
-/* Dogfoods the shipped @source manifest (DS-CHANGES #9). In the workspace the
-   symlinked theme's sibling paths resolve to nothing — which is exactly the
-   not-installed case the manifest must tolerate; the explicit @source lines
-   above do the real scanning here. */
 @import "@kolkrabbi/kol-theme/kol-sources.css";
-@import "@kolkrabbi/kol-framework/kol-brand-color.css";
-/* layer(components) is REQUIRED, not decoration: unlayered rules outrank every
-   layered one regardless of specificity, so importing this bare promoted all
-   framework chrome above the theme's type/utility layer and silently changed
-   how components render — the same package looked different per consumer
-   (kol-website layered it, we didn't; header tabs came out 16px here, 14 there).
-   Every consumer imports framework chrome INTO the components layer. */
 @import "@kolkrabbi/kol-framework/kol-framework.css" layer(components);
 
-/* The Specimen copy's three rules (src/specimen/SpecimenSample.jsx), carried verbatim from kol-theme's
-   kol-components-foundry.css on 2026-12-05, in the same layer, so that file is kol-website's alone (FoundryCssComesHome). */
 @layer components {
   .kol-type-sample + .kol-type-sample {
     border-top: 1px solid var(--kol-fg-08);
@@ -47,70 +25,13 @@
   .kol-type-spec-sample p:last-child { margin-bottom: 0; }
 }
 
-/* Showcase-local safety net: the brand app gives every text node an explicit
-   kol-sans / kol-mono class, so it never needs a base body font. This docs site
-   has more incidental text — default the body to the KOL sans so anything
-   unclassed still renders on-brand instead of system-ui. Lives here, NOT in
-   kol-theme: the canonical packages stay class-driven. */
 body {
   font-family: var(--kol-font-family-sans);
 }
 
-/* kol-framework.css disables selection globally (editor-app decision — chrome
-   isn't selectable there). This is a DOCS site: everything is reading
-   material. Opt back in. */
 html,
 body {
   -webkit-user-select: text;
   user-select: text;
 }
 
-/* Chart palette for the ported workshop dashboards (Sparkline, LineChart,
-   DashStackedBarCard, borderColors). Ported verbatim from the monorepo's
-   packages/ui/theme.css — these vars were used by the ported apparatus but
-   never defined here, so every chart color silently resolved transparent.
-   Global (not dashboard.css) because the Home wall renders the cards too. */
-:root {
-  --kol-palette-blue: #3740D3;
-  --kol-palette-teal: #49a0a2;
-  --kol-palette-green: #66a44c;
-  --kol-palette-yellow: #ffe32e;
-  --kol-palette-red: #ce4646;
-  --kol-palette-orange: #db8000;
-  --kol-palette-purple: #9437FF;
-
-  --kol-palette-blue-light: #c8caf4;
-  --kol-palette-teal-light: #d0e8e9;
-  --kol-palette-green-light: #d4e6cb;
-  --kol-palette-yellow-light: #d0d79d;
-  --kol-palette-red-light: #f0caca;
-  --kol-palette-orange-light: #f5ddb3;
-  --kol-palette-purple-light: #e0c8ff;
-}
-
-/* THE ACCENT IS KOL-THEME'S OWN, NOT THE BRAND YELLOW (2026-09-30, open questions Round 1 Q1 —
-   the user: "accent should be white, not yellow"). kol-brand-color.css rebinds the accent to the
-   Kolkrabbi yellow for the SITE; the design system's own showcase takes the theme's neutral pair
-   back — ink on surface, white in dark — the same accent the apps already wear. Selection, focus
-   rings and the editing overlays all read it. */
-:root:not([data-theme-variant]) {
-  --kol-accent-primary:        var(--kol-surface-on-primary);
-  --kol-accent-on-primary:     var(--kol-surface-primary);
-  --kol-accent-primary-strong: var(--kol-surface-on-primary);
-}
-/* A THEME VARIANT WEARS ITS OWN ACCENT (2026-12-03: kolbox's blue read as the ink in every preview, so the accent icon
-   button measured the ink). This file and kol-brand-color.css are unlayered and beat kol-theme's layered theme blocks;
-   under a theme variant the accent falls back to the theme's (`revert-layer`). */
-:root[data-theme-variant] {
-  --kol-accent-primary:        revert-layer;
-  --kol-accent-on-primary:     revert-layer;
-  --kol-accent-primary-strong: revert-layer;
-  /* and its own palette (PaletteKolboxTrueBlue 2026-12-04: the chart palette above hid kolbox's in every preview) */
-  --kol-palette-blue:   revert-layer;
-  --kol-palette-teal:   revert-layer;
-  --kol-palette-green:  revert-layer;
-  --kol-palette-yellow: revert-layer;
-  --kol-palette-red:    revert-layer;
-  --kol-palette-orange: revert-layer;
-  --kol-palette-purple: revert-layer;
-}

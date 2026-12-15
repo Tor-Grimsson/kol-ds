@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 15 across 13 files in 2 apps
-- **Weighted inbound:** 39★ across 13 edges — 13×3★
-- **Used in:** kol-foundry, kol-fxr
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-foundry`
+- **Real-world usages found:** 4 across 1 files in 1 apps
+- **Weighted inbound:** 4★ across 1 edges — 1×4★
+- **Used in:** kol-foundry
+- **Drawn by:** DeckSections, Dialog, FontWindow, HubSettingsRail, MediaPicker, ModalProvider, ModalRollScopes, StepPicker, TemplateWindow, WindowBaking, WindowBatchExport, WindowFrame and 4 more, which reach kol-atlas, kol-branding, kol-fxr, kol-hq, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -12,19 +15,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 2 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
-| 3 | 2 | `kol-fxr/src/editor/app/WindowSignIn.jsx` |
-| 3 | 1 | `kol-fxr/src/deck/DeckSections.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/files/Autosave.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/labs/ModalRollScopes.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/morphScreen/StepPicker.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/shell/windows/WindowBaking.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/shell/windows/WindowBatchExport.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/shell/windows/WindowLayerEffects.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/shell/windows/WindowMediaPicker.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/shell/windows/WindowSaveAs.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/shell/windows/WindowSettings.jsx` |
-| … | | _1 more_ |
+| 4 | 4 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 
 ## Import
 
@@ -43,13 +34,6 @@ From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
             tabs={[{ value: 'project', label: 'Project' }, { value: 'view', label: 'View' }, { value: 'metrics', label: 'Metrics' }, { value: 'motion', label: 'Motion' }]} />
 ```
 
-From `kol-fxr/src/editor/app/WindowSignIn.jsx`:
-
-```jsx
-<ModalDialog variant="kolbox" open movable="sign-in" onClose={onClose} title="Sign in"
-        footer={<><span className="flex-1" />
-```
-
 From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
@@ -60,18 +44,14 @@ From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
       </ModalDialog>
 ```
 
-From `kol-fxr/src/editor/app/WindowSignIn.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
-<ModalDialog variant="kolbox" open movable="sign-in" onClose={onClose} title={s.title}
-      footer={(
-        <>
-          <span className="flex-1" />
+<ModalDialog open={overlay === 'trash'} onClose={() =>
 ```
 
-From `kol-fxr/src/editor/files/Autosave.jsx`:
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 
 ```jsx
-<ModalDialog variant="kolbox" open movable="versions" onClose={onClose} title="Version history"
-      footer={<><span className="flex-1" />
+<ModalDialog open={!!confirm} onClose={() =>
 ```

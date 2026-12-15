@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-website`
 - **Real-world usages found:** 2 across 2 files in 1 apps
 - **Weighted inbound:** 6★ across 2 edges — 2×3★
 - **Used in:** kol-website
+- **Drawn by:** CollectionTable, FieldRow, RecordManager
 
 ## Who depends on this
 

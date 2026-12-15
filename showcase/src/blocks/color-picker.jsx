@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import {
-  Section, Divider, SpectrumControls, SwatchControls, ColorInputRow,
+  LabeledControlSection, Divider, SpectrumControls, SwatchControls, ColorInputRow,
 } from '@kolkrabbi/kol-component'
 
 export const meta = {
@@ -15,8 +15,6 @@ export const meta = {
 }
 export const stage = 'sm'
 
-/* HSV ⇄ hex lives at the call site — the picker family is color-math-only and
- * never renders a preview. { hue: 0–360, sat/val: 0–100 } ⇄ '#RRGGBB'. */
 function hsvToHex({ hue, sat, val }) {
   const s = sat / 100
   const v = val / 100
@@ -52,8 +50,6 @@ function hexToHsv(hex) {
 }
 
 export default function ColorPicker() {
-  /* One record of the panel's two paints — picker + hex both edit `fill`, the
-   * swatch stack shows both; swap exchanges them, clear resets fill to white. */
   const [fill, setFill] = useState({ hue: 14, sat: 66, val: 68 })
   const [stroke, setStroke] = useState({ hue: 220, sat: 34, val: 14 })
 
@@ -63,24 +59,23 @@ export default function ColorPicker() {
   const swap = () => { setFill(stroke); setStroke(fill) }
   const clear = () => setFill({ hue: 0, sat: 0, val: 100 })
 
-  /* Real browser eyedropper where supported — feeds the same shared state. */
   const pick = async () => {
     if (!('EyeDropper' in window)) return
     try {
       const { sRGBHex } = await new window.EyeDropper().open()
       setFill(hexToHsv(sRGBHex))
-    } catch { /* dismissed */ }
+    } catch {   }
   }
 
   return (
     <div className="flex flex-col gap-4 rounded border border-fg-12 bg-surface-primary p-4">
-      <Section label="SPECTRUM">
+      <LabeledControlSection variant="inspector" label="SPECTRUM">
         <div className="h-[200px]">
           <SpectrumControls value={fill} onChange={setFill} />
         </div>
-      </Section>
+      </LabeledControlSection>
       <Divider />
-      <Section label="SWATCHES">
+      <LabeledControlSection variant="inspector" label="SWATCHES">
         <SwatchControls
           fillColor={fillHex}
           strokeColor={strokeHex}
@@ -90,12 +85,11 @@ export default function ColorPicker() {
           sampleColor={fillHex}
           onPick={pick}
         />
-      </Section>
+      </LabeledControlSection>
       <Divider />
-      <Section label="HEX">
-        {/* ColorInputRow emits #UPPER on blur or Enter; only fold complete hexes into HSV */}
+      <LabeledControlSection variant="inspector" label="HEX">
         <ColorInputRow value={fillHex} onChange={(h) => { if (/^#[0-9A-F]{6}$/.test(h)) setFill(hexToHsv(h)) }} label="Fill" />
-      </Section>
+      </LabeledControlSection>
     </div>
   )
 }

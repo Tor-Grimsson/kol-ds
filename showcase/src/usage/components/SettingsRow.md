@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
-- **Real-world usages found:** 18 across 6 files in 3 apps
-- **Weighted inbound:** 20★ across 6 edges — 2×4★ · 4×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-monitor`
+- **Real-world usages found:** 11 across 4 files in 3 apps
+- **Weighted inbound:** 13★ across 4 edges — 1×4★ · 3×3★
 - **Used in:** kol-chess, kol-fxr, kol-monitor
+- **Drawn by:** SettingsSections, SettingsShortcuts, ShortcutsOverlay, which reach kol-atlas, kol-branding, kol-hq, kol-mirror, kol-website
 
 ## Who depends on this
 
@@ -13,8 +16,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 4 | 8 | `kol-monitor/src/pages/StagePage.jsx` |
-| 4 | 5 | `kol-fxr/src/editor/compose/inspectors/KineticPanel.jsx` |
-| 3 | 2 | `kol-fxr/src/editor/params/RollScopesDialog.jsx` |
 | 3 | 1 | `kol-chess/src/SettingsPage.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/params/rolls.jsx` |
 | 3 | 1 | `kol-monitor/src/stage/StageParams.jsx` |
@@ -43,18 +44,6 @@ From `kol-chess/src/SettingsPage.jsx`:
     />
 ```
 
-From `kol-fxr/src/editor/compose/inspectors/KineticPanel.jsx`:
-
-```jsx
-<SettingsRow label="Theme" align="fill" labelWidth={RAIL_LABEL_W}>
-              <Dropdown
-                variant="subtle" size={cs} className="w-full"
-                options={THEME_OPTIONS}
-                value={layer.themeId ?? DEFAULT_THEME}
-                onChange={(id) => applyTheme(id, !!layer.themeInvert)}
-              />
-```
-
 From `kol-monitor/src/pages/StagePage.jsx`:
 
 ```jsx
@@ -67,20 +56,25 @@ From `kol-monitor/src/pages/StagePage.jsx`:
             />
 ```
 
-From `kol-fxr/src/editor/compose/inspectors/KineticPanel.jsx`:
+From `kol-fxr/src/editor/params/rolls.jsx`:
 
 ```jsx
-<SettingsRow label="Invert" align="fill" labelWidth={RAIL_LABEL_W}>
-              <ButtonGroup layout="joined" size={cs} className="w-full"
-                options={[{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }]}
-                value={layer.themeInvert ? 'on' : 'off'}
-                onChange={(v) => applyTheme(layer.themeId ?? DEFAULT_THEME, v === 'on')}
-              />
+<SettingsRow label="Seed" align="fill" labelWidth={RAIL_LABEL_W}>{field}</SettingsRow>
 ```
 
-From `kol-fxr/src/editor/compose/inspectors/KineticPanel.jsx`:
+From `kol-monitor/src/pages/StagePage.jsx`:
 
 ```jsx
-<SettingsRow label={k.label} align="fill" labelWidth={RAIL_LABEL_W}>
-        <Dropdown variant="subtle" size={cs} className="w-full" options={knobOptions(k, comp, idx)} value={value} onChange={write} />
+<SettingsRow label="Save">
+            <Button tone="grey" size="sm" onClick={saveStage}>Save to library</Button>
+          </SettingsRow>
+          <SettingsRow label="Running" hint="Space">
+            <SettingsSwitch on={allEnabled} onChange={toggleAll} label="Running" />
+```
+
+From `kol-monitor/src/pages/StagePage.jsx`:
+
+```jsx
+<SettingsRow label="Running" hint="Space">
+            <SettingsSwitch on={allEnabled} onChange={toggleAll} label="Running" />
 ```

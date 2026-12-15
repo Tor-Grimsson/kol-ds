@@ -2,12 +2,8 @@ import { ModuleRow } from '../frames/ModuleLayout.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob, ModuleIconSelect } from './ModuleGeneratorsParts.jsx'
 
-/* THE RAMP MODULE'S FACE, from kol-fxr's `src/monitor/modules/generators/RampModule.jsx` (`RampPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the ramp's
- * engine, its state and the patch wiring (`jack`, its wired jack). */
-
 /**
- * ModuleRamp — The body of the Ramp module: the shape keys, the rate knob with its CV jack, the reset and out jacks.
+ * ModuleRamp — The Ramp module's body. The body of the Ramp module: the shape keys, the rate knob with its CV jack, the reset and out jacks.
  *
  * @param {ElementType} jack  the consumer's wired jack
  * @param {object} words  { rate, rst, out }

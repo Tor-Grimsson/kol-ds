@@ -29,23 +29,24 @@ import { Menu } from './Menu.jsx'
  *     are two Buttons of one tone 1px apart, square where they meet, the hovered half the fg-04 hover over its fill, the
  *     ghost tone filling both halves on hover or `is-open` (kol-theme `.kol-btn-split--narrow`, its fill
  *     `--kol-btn-split-fill`). A hover on either half lights BOTH, the half under the pointer one step more (his
- *     2026-12-08, Figma's file title); `menuOpen` draws the ⌄ in the accent tint while the host's menu is open;
+ *     2026-12-08, the file title); `menuOpen` draws the ⌄ in the accent tint while the host's menu is open;
  *     `onRename` makes the main half's press a rename: the split becomes one field in the accent line, Enter or a
  *     press outside commits, Escape leaves it
  *   - `iconOnly` (a glyph name, the tool dock's slot): a 32 tile and a 16 by 32 ⌄, 1 apart; `pressed` the armed look,
  *     `tooltip` the main half's tooltip label, `aria-label` the main half's name, `menuOpen` the ⌄'s menu is open (its
  *     quiet fill); the ⌄ is `onMenu`, else it opens `items` as above (`.kol-btn-split--icon`). `size="sm"` the 24 step: a
- *     24 tile and a 16 by 24 ⌄, the 16 glyph (SelectionHeadSplitAndFigmaGaps, kol-fxr 2026-12-05; any other size the 32).
+ *     24 tile and a 16 by 24 ⌄, the 16 glyph (kol-fxr 2026-12-05; any other size the 32).
  *     `tooltipPlacement` both halves' tooltip side (Tooltip's `placement`, its values; unset the Tooltip's own, and kolbox
  *     sets bottom with `--kol-tooltip-placement`). `iconSize` the main glyph's box (22, 16 at sm); `filled` the split's fill at rest on both halves, one step stronger on hover (over a picture;
  *     ButtonControlSize32 amendment, kol-fxr 2026-12-03). Two hovers, both in use (his ruling 2026-12-03), as `variant`:
- *     `tool` (the default) Figma's dock, the hovered half fills alone; `action` fxr's SplitButton (Figma's Present), a
+ *     `tool` (the default) the dock, the hovered half fills alone; `action` fxr's SplitButton (Present), a
  *     hover on either half fills both, outer corners 5 and square where they meet, open the ⌄ in the accent tint and the
  *     main half unfilled (`.kol-btn-split--action`)
  * @param {Function}  [onMenu]       the ⌄'s press when the host opens its menu
  * @param {Function}  [onRename]     `(name) => void`, with `onMenu`: the main half's press renames instead of `onClick`
  * @param {string}    [renameValue]  the name the field starts on (unset: `children` when it is a string)
- * @param {'tool'|'action'|'kolbox'|'folio'} [variant]  with `iconOnly`: `tool` (default) or `action`, above. The old
+ * @param {'tool'|'action'|'joined'|'kolbox'|'folio'} [variant]  with `iconOnly`: `tool` (default) or `action`, above.
+ *                                  `joined`: the action and its ⌄ as two Buttons, the `onMenu` shape, without `onMenu` (plan-2026-12-13-no-variant-names-a-style 1.2). The old
  *                                  theme words, accepted (on the retirement ledger): `kolbox` draws the `onMenu` shape,
  *                                  `folio` the default; with `iconOnly` both draw `tool`. Folio's own split (its line, its green) is in `_tmp/2026-11-29-one-set-fold/`
  * @param {string}    [tone]         · {'xs'|'sm'|'md'|'lg'} [size='md']  (the host-menu shape reads `size` too, since 2026-12-08)
@@ -54,27 +55,21 @@ import { Menu } from './Menu.jsx'
  * @param {string}    [placement='bottom-end'] · {string} [className]
  * @param {'primary'|'secondary'} [accent='primary']  the theme's accent the split draws (data-accent, kol-color.css)
  */
-/* the old theme words: `kolbox` the host-menu shape, `folio` the default (W3 run 2, on the retirement ledger) */
-const THEME_WORDS = ['kolbox', 'folio']
-
 export default function ButtonSplit({ children, icon, onClick, items = [], menu, groups, onSelect, variant, tone, size = 'md', disabled = false, menuLabel = 'More actions', placement = 'bottom-end', className = '', accent, onMenu, menuOpen, onRename, renameValue, iconOnly, iconSize, filled = false, pressed, tooltip, tooltipPlacement, 'aria-label': ariaLabel }) {
   const [open, setOpen] = useState(false)
-  /* the rename field (`onRename`): `renamed` keeps Enter and the blur it causes from committing twice */
   const [renaming, setRenaming] = useState(false)
   const renamed = useRef(false)
   const popover = usePopover({ open: open && !groups, onOpenChange: setOpen, placement, offset: 6, role: 'menu' })
   const dataAccent = accent === 'secondary' ? accent : undefined
   const close = () => setOpen(false)
   const pick = (it) => () => { if (it.disabled) return; it.onPress?.(); close() }
-  /* `groups`: the one Menu, anchored under the ⌄; the ⌄'s press toggles it */
   const anchor = useRef(null)
   const menuOfGroups = groups ? (
     <Menu aria-label={menuLabel} anchor={anchor} placement={placement} open={open} onOpenChange={setOpen} onSelect={onSelect} groups={groups} />
   ) : null
-  /* the menu its own: the rows of `items` (or `menu`) in a PopoverPanel under the ⌄ */
   const panel = (
     <PopoverPanel popover={popover} panel={false} focus={false}
-      className="w-max bg-surface-secondary border border-ui-line rounded shadow-lg">
+      className="w-max bg-surface-secondary border border-ui-line rounded shadow-[var(--kol-menu-shadow)]">
       {menu ? menu(close) : items.map((it) => (
           <button key={it.label} type="button" disabled={it.disabled} onClick={pick(it)}
             className="w-full kol-helper-12 px-3 h-8 flex items-center gap-2 text-body hover:text-emphasis disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-body text-left">
@@ -83,12 +78,7 @@ export default function ButtonSplit({ children, icon, onClick, items = [], menu,
         ))}
     </PopoverPanel>
   )
-  /* the icon-only form (the tool dock's slot with a fold), Figma's dock as measured 2026-11-20 (W16.3): two boxes 1
-   * apart, no divider and no joined half. The tool a 32 tile with the 22 glyph (Figma's draw 16 to 18, W2), rounded on all
-   * four corners, solid accent while `pressed`; the ⌄ its own 16 by 32 button, no fill at rest (pressed or not), the quiet
-   * fill on hover and while its menu is open (`menuOpen`); `tooltip` names the main half */
   if (iconOnly) {
-    /* the 24 step (`size="sm"`, Figma's selection head): a 24 tile with the 16 glyph and a 16 by 24 ⌄; else the 32 */
     const sm = size === 'sm'
     const main = (
       <button type="button" aria-label={ariaLabel} aria-pressed={!!pressed} disabled={disabled} onClick={onClick}
@@ -116,11 +106,7 @@ export default function ButtonSplit({ children, icon, onClick, items = [], menu,
       </div>
     )
   }
-  /* the host opens its menu (kolbox's SplitButton, W31.2 batch 3, 2026-11-18; the ⌄ the icon button's square since
-   * plan-2026-12-06-media-window-fold 1.4, fxr's "Untitled" split, was a 20 wide label button): the action and its ⌄ as two Buttons of one
-   * tone, 1px apart, square where they meet; the hovered half takes the fg-04 hover over its own fill (kol-theme
-   * `.kol-btn-split--narrow`). `onMenu` is the ⌄'s press. */
-  if (onMenu || variant === THEME_WORDS[0]) {
+  if (onMenu || variant === 'joined') {
     const name = renameValue ?? (typeof children === 'string' ? children : '')
     const finish = (next) => {
       if (renamed.current) return
@@ -128,7 +114,6 @@ export default function ButtonSplit({ children, icon, onClick, items = [], menu,
       setRenaming(false)
       if (next != null && next.trim() && next.trim() !== name) onRename(next.trim())
     }
-    /* renaming, the halves keep their box (invisible) and the field lies over them, so the split never changes size */
     const hide = renaming ? ' invisible' : ''
     return (
       <div data-accent={dataAccent} className={`kol-btn-split--narrow${menuOpen ? ' is-open' : ''} relative inline-flex shrink-0 ${className}`}>

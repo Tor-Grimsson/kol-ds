@@ -5,7 +5,6 @@ export const stage = 'md'
 
 export const variants = ['filled']
 
-/* masked by default; the eye reveals, the field keeps focus */
 export default function PasswordInputPreview({ variant = 'filled' }) {
   const [pw, setPw] = useState('correct horse')
   return (

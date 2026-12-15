@@ -9,8 +9,6 @@
  */
 import { KeylineGuide } from '@kolkrabbi/kol-component'
 
-/* the guide is the DS's now (kol-component `KeylineGuide`, 2026-10-17) — this name stays for the
- * pages that import it */
 export const KeylineBg = ({ bgLight }) => <KeylineGuide light={bgLight} />
 
 const SegBtn = ({ active, onClick, children }) => (

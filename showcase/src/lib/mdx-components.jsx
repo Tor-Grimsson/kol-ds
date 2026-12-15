@@ -56,8 +56,6 @@ export function Api({ name, rows: authored }) {
   if (!rows.length) {
     return <p className="kol-mono-12 text-meta">No extracted props for “{name}”.</p>
   }
-  /* panel cap — furniture law (2026-07-30): tables/code cap at
-   * --kol-content-panel; only previews (stages) run the full column. */
   return <div className="max-w-[var(--kol-content-panel)]"><DocTable rows={rows} /></div>
 }
 
@@ -100,29 +98,17 @@ export const mdxComponents = {
   Parts,
   DocSection,
   DocTable,
-  /* Section rhythm: a heading opens a section, so it carries extra AIR ABOVE
-   * (gap-6 alone made heading-to-previous-block equal heading-to-own-content —
-   * the cramped read, user 2026-07-30). first:mt-0 keeps the page top tight. */
   h2: ({ children, ...p }) => (
     <h2 id={slug(children)} className="kol-doc-section-title scroll-mt-20 mt-6 first:mt-0" {...p}>{children}</h2>
   ),
   h3: ({ children, ...p }) => (
     <h3 id={slug(children)} className="kol-sans-heading-05 text-emphasis scroll-mt-20 mt-2 first:mt-0" {...p}>{children}</h3>
   ),
-  /* Body tags typed through the doc roles (NOT .kol-prose — the blog system).
-   * kol-doc-body self-caps at --kol-content-measure, so text keeps its
-   * reading measure while Preview/Api/Install run the full column. List and
-   * link treatments mirror the generated pages (DocsMenus / MetaRows). */
   p: (props) => <p className="kol-doc-body" {...props} />,
-  /* GFM tables: kol-component's Table through kol-framework's MarkdownTable, the one table every rich style draws
-   * (plan-2026-12-09-folio-review-2 1.1; was a bare `.kol-doc-table`), capped at the panel like every other piece of
-   * doc furniture */
   table: ({ children }) => <div className="max-w-[var(--kol-content-panel)]"><MarkdownTable>{children}</MarkdownTable></div>,
   ul: (props) => <ul className="flex list-disc flex-col gap-2 pl-5 kol-doc-body" {...props} />,
   ol: (props) => <ol className="flex list-decimal flex-col gap-2 pl-5 kol-doc-body" {...props} />,
   code: (props) => <code className="kol-doc-code-inline" {...props} />,
-  /* Fences render through THE CodeBlock (user ruling 2026-07-30: one code
-   * idiom — the component we built for exactly this, not a bespoke pre). */
   pre: ({ children }) => {
     const child = children?.props ?? {}
     const lang = /language-([\w-]+)/.exec(child.className || '')?.[1] ?? 'text'
@@ -133,12 +119,10 @@ export const mdxComponents = {
       </div>
     )
   },
-  /* Internal links stay SPA-routed; external ones stay plain anchors. */
   a: ({ href, children, ...p }) => {
     const cls = 'text-emphasis underline decoration-fg-16 underline-offset-2 hover:decoration-current'
     return href?.startsWith('/')
       ? <Link to={href} className={cls} {...p}>{children}</Link>
-      /* a link that leaves the site opens a new tab (user 2026-10-02); an in-page `#` stays */
       : <a href={href} className={cls} {...(/^https?:/.test(href ?? '') ? { target: '_blank', rel: 'noreferrer' } : null)} {...p}>{children}</a>
   },
 }

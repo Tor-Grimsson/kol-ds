@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
+- **Family:** Editor
+- **Tags:** `family/editor` `used-by/kol-fxr`
+- **Origin:** `kol-fxr/src/editor/tabs/TabsDocument.jsx#L117`
 - **Real-world usages found:** 2 across 2 files in 1 apps
 - **Weighted inbound:** 6★ across 2 edges — 2×3★
 - **Used in:** kol-fxr
+- **Drawn by:** TypeScreenChrome
 
 ## Who depends on this
 

@@ -1,5 +1,42 @@
 # @kolkrabbi/kol-folio
 
+## 0.10.0 — 2026-12-15
+
+- **BREAKING in look: the switcher** (plan-2026-12-15-folio-switcher). Every screen but Home has kol-component's `RailSwitcher` at the far left: the main menu's mark, Home, the host's `pages` in their order, Folio's own places, Settings. No prop changes; a page's `icon` is its tile. `\` hides and shows it.
+- A page's left rail holds that page's children only; a page without children has none. The library's list is on Home only, and under 768.
+- The reader and the writer lose the Folio title from their rails; its menu and light and dark are in the main menu, with Search.
+- The writer's File, Edit, Insert, Format, View, Tools and Help are in the main menu, as in fxr, so they stay reachable with both rails hidden. The file name's menu holds File only; under 768 it holds them all.
+- The library's sort is TabsRow's track. Needs kol-component 0.450.0 and kol-theme 0.288.0.
+- **Search** (plan-2026-12-15-one-search): the field on Home opens a panel with filters, kept searches and the best matches, and Enter opens the results: Books and Chapters, filtered by shelf, tag and date. A shelf has its own field. ⌘K finds the same, and its last row opens the results. Old `?q=` addresses still open. Needs kol-shell 0.168.0 and kol-search 0.5.0.
+
+## 0.9.0 — 2026-12-15
+
+- **`pages`** (FolioHostPages): the host's own pages inside Folio, a list under Shelves in the order given. A page is `{ id, icon, label, path, element, children }`, two levels of children; its element is drawn in Folio's frame at `${path}/*` and keeps its own nested `<Routes>`. A string moves one of Folio's own places into the list (`'resume'`, `'print'`, `'workbox'`) or a shelf, by id. A document's address wins over a page's.
+- The sidebar is kol-component's `HomeRail`, as fxr's and chess's Home. Light and dark keep their button in the head; Settings and Shortcuts are in the title's menu, and Settings is a row. Needs kol-component 0.449.0.
+- **`account`** `{ name, initial, picture }`: the chip at the rail's foot; without it the rail has no foot.
+- `/dashboard` goes to `/workbox` only when no page of the host's is at `/dashboard`.
+- A place's page scrolls in its own box and opens at its top. A document under `/resume` or `/print` opens as a document.
+
+## 0.8.2 — 2026-12-13
+
+- The Rich and Writer dropdowns name `tone="primary"` where they wrote its alias `grey`; the same paint (plan-2026-12-13-checks-that-see W3). Needs kol-component 0.446.0 for the field dropdowns to stay filled.
+
+## 0.8.1 — 2026-12-13
+
+- Comments out: every comment the no-comments rule does not allow is gone (`docs/operations/11-development-rules/01-no-comments.md`); the code is unchanged.
+
+## 0.8.0 — 2026-12-13
+
+- The View menu's Light and Dark canvas pairs follow Kolbox's new grounds (plan-2026-12-13-kolbox-light-is-figma-light): light paper `#FFFFFF` with ink `#000000`, dark paper `#212121`. Documents saved with the old pairs keep their colours.
+
+## 0.7.0 — 2026-12-13
+
+- **The Workbox** (plan-2026-12-13-component-families 5.3): `<Folio workbox>` puts the to-do and planning place in the rail as Workbox at `/workbox`. `dashboard` still mounts it (an alias on the ledger) and `/dashboard` redirects to `/workbox`.
+- The writer's sections use `ControlSection` (needs kol-component 0.439.0).
+
+## 0.6.0 — 2026-12-13
+
+- **Look:** New document, Done, Apply, Export and the document's open button: the one action of its surface asks for the colour with `tone="accent"`, as `tone="primary"` is the grey fill again (kol-theme 0.277.0, plan-2026-12-13-tones-mean-one-thing W2.1).
 
 ## 0.5.0 — 2026-12-09
 

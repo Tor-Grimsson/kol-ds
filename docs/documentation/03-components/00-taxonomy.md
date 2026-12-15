@@ -3,9 +3,9 @@ title: Component taxonomy
 type: reference
 status: canonical
 created: 2026-07-15
-updated: 2026-12-06
+updated: 2026-12-13
 verified: 2026-07-04
-description: The tier axis and the function axis
+description: The tier, function and family axes
 aliases:
   - taxonomy
   - categories
@@ -18,6 +18,7 @@ tags:
   - domain/components
   - domain/taxonomy
 related:
+  - "[[families/INDEX|component families]]"
   - "[[../00-overview/05-names|names]]"
   - "[[02-placement|component placement]]"
   - "[[01-inventory|component inventory]]"
@@ -26,16 +27,17 @@ related:
   - "[[03-taxonomy-audit-and-plan|taxonomy audit & plan]]"
 ---
 
-# Component taxonomy — the two axes
+# Component taxonomy — the three axes
 
-Every KOL component is classified on **two independent axes**. They answer different questions and neither replaces the other:
+Every KOL component is classified on **three independent axes**. They answer different questions and neither replaces the other:
 
 | Axis | Answers | Used for |
 |---|---|---|
 | **Tier** | *How is this built?* — does it nest other KOL components? | Code placement (`src/<folder>/`), import discipline, the validator. |
 | **Function** | *What does it do for a user?* | Finding a component ("I need an input"). |
+| **Family** | *What does it belong to?* | Keeping a tool's parts together ("everything the Workbox draws"). |
 
-A component has exactly one Tier **and** exactly one Function. `Slider` is a *molecule* (Tier) and an *input* (Function) at the same time. When you're browsing to find something, Function is what you want; when you're placing a new file or reasoning about composition, Tier is what you want.
+A component has exactly one Tier, one Function **and** one Family. `Slider` is a *molecule* (Tier) and an *input* (Function) at the same time. When you're browsing to find something, Function is what you want; when you're placing a new file or reasoning about composition, Tier is what you want.
 
 ---
 
@@ -155,6 +157,31 @@ A **closed, Material-style set**. Every current and future component maps to exa
 Closed means **new components slot into an existing Function** — you don't invent a new one. If nothing fits, that's a signal to reconsider the component, not to grow the set.
 
 *Amended 2026-07-09:* **Wayfinding** joined the set — the deliberate-amendment path, not an exception to closedness. Members: ContentFilters, DropdownTagFilter, CommandOverlay, Rail, DocsToc, and AsciiCursor (site-chrome delight), plus the cross-package members WorkViewToggle (kol-content) and ShellHeader + PortalFooter (kol-framework) — the registry's `FUNCTION_MAP` carries all of them, cross-package included.
+
+---
+
+## Family
+
+A **closed set**, added 2026-12-13 (plan-2026-12-13-component-families), because parts lost their context without it: a planner card read as a dashboard card, a timeline part as an orphan. One family per component, in `FAMILY_BY_NAME` (`showcase/src/nav/classification.js`); the roster gate fails on a component with none or a family not in this table.
+
+| Family | Belongs | Alias | Page |
+|---|---|---|---|
+| **Core** | The basics every family uses: buttons, fields, menus, rails, windows, layout. A part two families share is Core. | | [[families/01-core\|Core page]] |
+| **Editor** | kol-fxr's canvas editor: tools, layers, inspector, overlays, export. | fxr | [[families/02-editor\|Editor page]] |
+| **Type lab** | Font tools: glyph and kerning views, specimens drawn in a tool, the type tester. | fontlab | [[families/03-type-lab\|Type lab page]] |
+| **Media** | Pictures and video: viewers, galleries, the media window and library. | | [[families/04-media\|Media page]] |
+| **Timeline** | Time-based parts: curves, keyframes, scrubbers, function plots, selection measures. | | [[families/05-timeline\|Timeline page]] |
+| **Dashboard** | Metrics only: charts, live cards, legends (kol-dashboards). | metrics | [[families/06-dashboard\|Dashboard page]] |
+| **Workbox** | Tasks, planning and the overview of them: kanban, task and project cards, calendars. | planner | [[families/07-workbox\|Workbox page]] |
+| **Reader** | Folio's reading and writing parts (kol-folio). | folio | [[families/08-reader\|Reader page]] |
+| **Website** | A public site: navbar, footers, Section parts, content cards. | site | [[families/09-website\|Website page]] |
+| **Docs** | Documentation: the docs shell, search, the workshop's exhibit parts. | workshop | [[families/10-docs\|Docs page]] |
+| **Chess** | The chess apparatus (kol-chess). | | [[families/11-chess\|Chess page]] |
+| **Store** | Commerce: prints, prices, buy buttons (kol-store). | prints | [[families/12-store\|Store page]] |
+| **Hardware** | Hardware panels and instruments (kol-hardware). | mirror | [[families/13-hardware\|Hardware page]] |
+| **Showcase** | Parts only the showcase draws: its Specimen set and its own pages. | | [[families/14-showcase\|Showcase page]] |
+
+An alias finds the family in search and in tags (`family/workbox` is the tag; `planner` maps to it). Placement order, first match wins: his rulings on [[../00-overview/07-unused-components|the unused components page]], the package, the name when a subject word leads it (Media, Doc, Glyph, Curve, Calendar, Chess), the origin in `component-origins.json`, `SHOWN_IN`'s parent, then who renders it, the apps and the KOL parts (the usage index's `via`, since plan-2026-12-13-system-tracker 4.1): a basic part of kol-component with a user is Core by decision (rule 9), two families make it Core (6), one makes it that family's (7). A part nothing renders is Core under rule 8 until the unused audit rules on it. Each entry carries the rule that placed it.
 
 ---
 

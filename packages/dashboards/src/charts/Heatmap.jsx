@@ -1,18 +1,10 @@
 import useChartTooltip from '../shared/useChartTooltip.js'
 import DashTooltip from '../shared/DashTooltip.jsx'
 
-/* `variant="dots"` (MetricDashboardUpstream, kol-website 2026-10-31 — metric's weekday × hour card): each cell is a dot
- * whose AREA follows the value ("bigger dot, more visitors"), in the scale's first colour; an empty cell keeps a 2px
- * speck so the grid still reads. Its labels are kol-helper-10 at fg-48, the hours sit on the grid's own columns, and
- * the day labels stop where the dots stop. Default stays the cells.
- * `fill`: a flex share of its column, not `h-full` — a percentage height inside a flex item resolves differently in
- * Firefox and pushed a card's foot into its bottom padding. */
 const Heatmap = ({
   data = [],
   rows = [],
   cols = [],
-  /* every Nth column label on the axis (the rest stay blank there); the tooltip always names the full label —
-   * so a sparse axis never turns a hover into "C10" (user 2026-10-31) */
   colTick = 1,
   colorScale = ['var(--kol-palette-blue)', 'var(--kol-palette-yellow)'],
   cellSize = 32,
@@ -104,9 +96,6 @@ const Heatmap = ({
 
 export default Heatmap
 
-/* CALENDAR (MetricDashboardUpstream, kol-website 2026-10-31 — metric's Deploy activity card): a year of days as GitHub
- * draws contributions — weeks across, Mon–Sun down, month labels over their first week, a square per day in five steps
- * (empty, then four of `color`), `CalendarScale` the Less → More key beside it. */
 const STEP = (v, max) => (!v ? 0 : Math.min(4, 1 + Math.floor((v / max) * 3.999)))
 const STEP_BG = (k, color) => (k ? `color-mix(in srgb, ${color} ${[0, 30, 55, 78, 100][k]}%, var(--kol-surface-secondary))` : 'var(--kol-oq-08)')
 
@@ -118,8 +107,6 @@ export function CalendarScale({ color = 'var(--kol-palette-blue)' }) {
   )
 }
 
-/* `days` — Map of 'YYYY-MM-DD' → count; `end` — the last day shown (default today); `weeks` columns back (default 53),
- * the last one `end`'s week, weeks start Monday; `label` names the count in the tooltip */
 export function CalendarHeatmap({ days = new Map(), end = new Date(), weeks = 53, color = 'var(--kol-palette-blue)', label = 'deploys' }) {
   const { activeIndex, handlers, containerHandlers, containerRef } = useChartTooltip()
   const last = new Date(end.getFullYear(), end.getMonth(), end.getDate())
@@ -132,7 +119,6 @@ export function CalendarHeatmap({ days = new Map(), end = new Date(), weeks = 53
   }
   const max = Math.max(1, ...cols.flat().filter(Boolean).map((c) => c.value))
   const fmt = new Intl.DateTimeFormat('en-GB', { month: 'short' })
-  /* the week columns where a month starts; a label within two columns of the next one is skipped, so a one-week month never prints "OctNov" */
   const starts = cols.flatMap((w, i) => {
     const first = w.find(Boolean)
     const prev = cols[i - 1]?.find(Boolean)

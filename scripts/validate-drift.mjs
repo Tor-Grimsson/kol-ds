@@ -48,9 +48,6 @@ const norm = (v) =>
   String(v ?? '').trim().replace(/^['"`]|['"`]$/g, '').replace(/\s+/g, ' ')
 const isEmpty = (v) => !v || norm(v) === '' || norm(v) === '—'
 
-/* Pull the `rows={[ … ]}` array out of an <Api …/> tag. The rows are JSON
- * object literals with double-quoted keys (that is how the generator wrote
- * them), so each `{...}` can be JSON.parsed on its own. */
 function authoredRows(src) {
   const tag = src.match(/<Api\b[^>]*rows=\{(\[[\s\S]*?\])\}\s*\/>/)
   if (!tag) return []
@@ -71,11 +68,10 @@ for (const file of readdirSync(MDX_DIR).filter((f) => f.endsWith('.mdx')).sort()
   const src = readFileSync(join(MDX_DIR, file), 'utf8')
   const rel = `showcase/src/docs/components/${file}`
 
-  /* ── D1 · Api rows ── */
   const gen = new Map((API[name] ?? []).map((r) => [r.prop, r]))
   for (const row of authoredRows(src)) {
     const g = gen.get(row.prop)
-    if (!g) continue // docgen can't see it — authored layer's job, not drift
+    if (!g) continue
     for (const field of ['def', 'type']) {
       if (isEmpty(row[field]) || isEmpty(g[field])) continue
       if (norm(row[field]) !== norm(g[field])) {
@@ -87,7 +83,6 @@ for (const file of readdirSync(MDX_DIR).filter((f) => f.endsWith('.mdx')).sort()
     }
   }
 
-  /* ── D2 · description ── */
   const authored = authoredDescription(src)
   const generated = typeof DESCRIPTIONS[name] === 'string'
     ? DESCRIPTIONS[name]

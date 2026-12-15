@@ -69,17 +69,11 @@ export const HEADLINE_ROLE = {
   'heading-05': 'kol-sans-heading-05',
 }
 
-/* ONE HEADER, FIVE LEVELS (Round 11 + PageHeaderAppLevel, carried from PageHeader whole). `title` is the
- * headline's type, `lede` the body's; the rest default the block for that level. */
 export const SECTION_TEXT_LEVELS = {
   page: { title: 'kol-sans-display-01', lede: 'kol-header-lede' },
   app: { title: 'kol-sans-display-01 text-[46px] md:text-[60px]', lede: 'kol-header-lede-app' },
   section: { title: 'kol-sans-display-03', lede: 'kol-header-lede-section', as: 'h2' },
-  /* content (DevSectionHeader, kol-fxr 2026-10-22 — the user's approved look: *"maybe title and description is
-   * one step bigger?"*; never `kol-helper-*` for a paragraph) */
   content: { title: 'kol-sans-heading-04', lede: 'kol-sans-body-01 text-body', eyebrow: 'kol-eyebrow text-meta', as: 'h3', gap: 'gap-2', mb: '16px', measure: '64ch' },
-  /* document (DocumentIndexFigma, kol-atlas 2026-10-31) — the Research page header, the workspace sheet's: 36/1.2 bold
-   * display face at −0.005em, 12 under it; the lede 15/1.6 in the body face to a 724 edge */
   document: { title: 'font-[family-name:var(--kol-font-family-sans)] text-[36px] font-bold leading-[1.2] tracking-[-0.005em]', lede: 'm-0 font-[family-name:var(--kol-font-family-sans-neutral)] text-[15px] leading-[1.6] text-scream', measure: '724px' },
 }
 
@@ -96,46 +90,22 @@ function SectionTextDefault({
   align = 'start',
   gap,
   children,
-  /* ONE eyebrow voice across the set (SectionTextLabelVoice, user 2026-08-26:
-   * "closer to the hero eyebrow") — the hero's helper-12 / meta, small and
-   * quiet, not the split's mono-18 accent kicker. Uppercase stays: that is
-   * the eyebrow ROLE (ruled the same day), on `.kol-section-text-eyebrow`. */
   eyebrowClass,
   labelClass,
   bodyClass,
   actionsClass,
-  /* ACTIONS ON THE BODY'S BASELINE (page-header-one-masthead, 2026-09-03).
-   * Default `below` is the section stack every organism renders. `inline` puts
-   * the cluster in ONE flex row with the body, which is the only way to land it
-   * on the body's first baseline rather than the headline's — flexbox exposes a
-   * flex item's first baseline, so they have to share a row.
-   *
-   * The cluster contributes NO HEIGHT there: a flex row takes its tallest
-   * child, so `sm` controls (26px) against a one-line `kol-mono-14` (18px) made
-   * the block 10px taller — measured across two apps, and the masthead is the
-   * one block every page shares, so a page with a control cluster sat lower
-   * than one without. `h-0 self-center` makes the children overflow a
-   * zero-height box symmetrically; the row's height is the TEXT's, at any step.
-   * Horizontal layout is untouched, so a long body cannot run under the
-   * controls (PageHeaderTrailingSlot / PageHeaderActionsGrowsBlock, carried in
-   * from `PageHeader` when it became a composition of this base). */
   actionsPlacement,
   slotClass = {},
   slotStyle = {},
   className = '',
-  /* the ROOT's own style — a composition that owns its rhythm needs it
-     (PageHeader's `--kol-page-header-mb`). `slotStyle` reaches the slots; this
-     was the one box it could not reach. */
   style,
   variant: variantProp,
-  /* deprecated alias of `variant` (2026-10-31) */
   level,
   media,
   meta,
   metaClass = 'kol-mono-12 text-meta',
   inline = false,
 }) {
-  /* a LEVEL fills the header defaults; an explicit prop always wins */
   const variant = variantProp ?? level
   const L = variant ? SECTION_TEXT_LEVELS[variant] ?? SECTION_TEXT_LEVELS.page : null
   const Headline = headlineAs ?? L?.as ?? (L ? 'h1' : 'h2')
@@ -151,16 +121,11 @@ function SectionTextDefault({
   bodyClass ??= 'kol-section-text-body'
   actionsClass ??= 'flex flex-wrap gap-4'
   actionsPlacement ??= 'below'
-  /* `label` / `labelClass` / slot key `label` = aliases of `eyebrow` (2026-08-27) */
   const eb = eyebrow ?? label
-  /* a level's eyebrow is HELPER, not mono (PageHeader's ruling 2026-08-15), off `oq-64`; content's is the
-   * `kol-eyebrow` role */
   const ebClass = eyebrowClass ?? labelClass ?? (L ? L.eyebrow ?? 'kol-helper-12 text-oq-64' : 'kol-helper-12 text-meta')
   const cls = (base, slot) => `${base} ${slotClass[slot] ?? (slot === 'eyebrow' ? slotClass.label : undefined) ?? ''}`.trim()
   const alignCls = align === 'center' ? 'items-center text-center' : 'items-start text-left'
   const inlineActions = actionsPlacement === 'inline' && !!actions && !!body
-  /* `head` — the cluster shares the HEADLINE's row whatever the body (the Hub's masthead button, user 2026-10-23:
-   * *"more aligned like 'Studio'"* — it sat on the subtitle's line); centred on the title, not on its baseline */
   const headRow = actionsPlacement === 'head' && !!actions && !!headline
   const inlineHead = (actionsPlacement === 'inline' && !!actions && !body && !!headline) || headRow
   if (inline) {
@@ -174,7 +139,6 @@ function SectionTextDefault({
     )
   }
   const titleNode = headline && <Headline className={cls(`kol-section-text-headline ${headlineClass ?? (HEADLINE_ROLE[headlineSize] ?? HEADLINE_ROLE['heading-02'])}${headlineCase === 'upper' ? ' kol-section-text-caps' : ''}`, 'headline')} style={slotStyle.headline}>{headline}</Headline>
-  /* `meta` rides the headline's row, at its far end */
   const headlineNode = titleNode && meta
     ? <div className="flex self-stretch items-baseline justify-between gap-6">{titleNode}<span className={`${metaClass} shrink-0`}>{meta}</span></div>
     : titleNode
@@ -186,16 +150,9 @@ function SectionTextDefault({
   )
   const block = (
     <div className={`kol-section-text flex flex-col ${gap} ${alignCls} ${className}`.replace(/\s+/g, ' ').trim()} style={style}>
-      {/* `kol-section-text-eyebrow` = uppercase by ROLE (kol-theme ≥0.55.0);
-        * `labelClass` is the voice riding beside it */}
       {eb && <span className={cls(`kol-section-text-eyebrow ${ebClass}`, 'eyebrow')} style={slotStyle.eyebrow ?? slotStyle.label}>{eb}</span>}
       {headlineNode && (inlineHead
         ? (
-          /* INLINE WITH NO BODY → the cluster shares the HEADLINE's row (the tool frame, 2026-09-27 —
-           * a tool's masthead is its title with its controls on the right, apps/media's). This
-           * comment used to sit on the fallthrough below, which stacked the cluster under the
-           * headline instead: the docstring promised a row the code never drew. It WRAPS: on a
-           * phone a wide cluster drops under the title rather than pushing the page sideways. */
           <div className={`flex flex-wrap self-stretch ${headRow ? 'items-center' : 'items-baseline'} justify-between gap-x-6 gap-y-3`}>
             {headlineNode}
             <div className={cls(`${actionsClass} shrink-0`, 'actions')} style={slotStyle.actions}>{actions}</div>
@@ -204,13 +161,6 @@ function SectionTextDefault({
         : headlineNode)}
       {bodyNode && (inlineActions
         ? (
-          /* SELF-STRETCH (the Hub review, 2026-09-26 — user, on fxr's /settings: "there should
-           * have been space between … on the right edge"). The column is `items-start`, so this
-           * row shrank to its content and `justify-between` had no room to act: the cluster sat
-           * against the subtitle on every PageHeader with actions. */
-          /* BELOW `md` THE CLUSTER DROPS UNDER THE BODY (kol-fxr 2026-10-09, HubSettingsHeaderAt390:
-           * at 390 the cluster kept its natural width and left the lede ~110px, three lines). It
-           * takes its own row there, with its real height; the zero-height trick is a desk rule. */
           <div className="flex flex-col md:flex-row self-stretch md:items-baseline md:justify-between gap-3 md:gap-6">
             {bodyNode}
             {cluster}
@@ -230,10 +180,6 @@ function SectionTextDefault({
   )
 }
 
-/* `pageHeader` (kolbox's BrowserTitleRow, Figma `BrowserTitleRow`, carried from apps/kolbox/src/home/BrowserTitleRow.jsx;
- * a plain prop since plan-2026-11-29-one-set-fold W5): 64 high, 12 under the top bar, inset 32; the 40 folder glyph (or `glyph`, a node drawn in its place: kol-fxr's workspace mark and colour button), the
- * `headline` (24 / 32) and its `menu` (the chevron node) at the left; `actions` (the filters and the view switch) at the
- * right. Under 768 it wraps. Chrome in kol-theme `.kol-section-text--page-header`. */
 function SectionTextPageHeader({ headline, menu, actions, glyph, className = '' }) {
   return (
     <div className={`kol-section-text--page-header mt-3 flex h-16 shrink-0 items-center gap-4 px-8 max-md:h-auto max-md:flex-wrap max-md:gap-y-2 max-md:px-4 ${className}`.trim()} data-browser-title-row>
@@ -247,12 +193,7 @@ function SectionTextPageHeader({ headline, menu, actions, glyph, className = '' 
   )
 }
 
-/* the old theme words: `kolbox` draws `pageHeader`, `folio` the default block (W5, on the retirement ledger). Folio's
- * titles and section heads went to `_tmp/2026-11-29-one-set-fold/SectionText.pre-w5.jsx`; apps/folio draws them itself. */
-const THEME_WORDS = { kolbox: 'pageHeader', folio: 'default' }
-
 export default function SectionText({ pageHeader = false, ...props }) {
-  const word = THEME_WORDS[props.variant]
-  if (pageHeader || word === 'pageHeader') return <SectionTextPageHeader {...props} />
-  return <SectionTextDefault {...props} variant={word ? undefined : props.variant} />
+  if (pageHeader) return <SectionTextPageHeader {...props} />
+  return <SectionTextDefault {...props} />
 }

@@ -14,8 +14,6 @@ import ErrorBoundary from './ErrorBoundary.jsx'
  *   full — stretches to the canvas (tables, heroes, footers)
  */
 
-/* mx-auto: capped stages centre themselves so they behave in any w-full
- * parent (CollectionPreview) as well as in parents that centre for them. */
 const STAGE = {
   hug: 'flex flex-wrap items-center justify-center gap-4',
   sm: 'w-full max-w-[20rem] mx-auto flex flex-col gap-4',
@@ -24,16 +22,12 @@ const STAGE = {
   full: 'w-full',
 }
 
-/* `variant` / `size` are threaded straight through to the preview component. A
- * preview opts in by exporting `variants` / `sizes` (see PreviewCard's toolbar
- * pickers); previews that don't simply ignore the props, so this is additive for
- * all ~180 of them. */
-export default function PreviewStage({ entry, variant, tone, size, align, state }) {
+export default function PreviewStage({ entry, variant, tone, size, align, state, look }) {
   const C = entry?.Component
   if (!C) return null
   return (
     <div className={STAGE[entry.stage] ?? STAGE.hug}>
-      <ErrorBoundary><C variant={variant} tone={tone} size={size} align={align} state={state} /></ErrorBoundary>
+      <ErrorBoundary><C variant={variant} tone={tone} size={size} align={align} state={state} {...look} /></ErrorBoundary>
     </div>
   )
 }

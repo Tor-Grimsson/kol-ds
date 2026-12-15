@@ -16,8 +16,6 @@ import Button from '../atoms/Button.jsx'
  * The value is typed in every layout (kolbox's, adopted in W2 run 2): Enter or leaving commits it, held to
  * [min, max] and snapped to `step`; Escape restores; ArrowUp and ArrowDown step it. Size auto-adapts to the
  * viewport (sm < 768 ≤ md < 1024 ≤ lg) unless `size` pins it. Controlled: `value` + `(next) => onChange`.
- * `variant="kolbox"` and `"folio"` are accepted and draw `controls="field"` (plan-2026-11-29-one-set-fold W2 run 2;
- * the old branches are in `_tmp/2026-11-29-one-set-fold/`).
  *
  * @param {number}   value     current quantity (default 1)
  * @param {Function} onChange  (next) => void
@@ -39,8 +37,6 @@ const SIZE_MAP = {
   md: { fontSize: 12, paddingY: 14, paddingX: 24, radius: 22, icon: 12 },
   lg: { fontSize: 14, paddingY: 16, paddingX: 24, radius: 24, icon: 14 },
 }
-
-const THEME_WORDS = ['kolbox', 'folio']
 
 const QuantityInput = ({
   value = 1,
@@ -87,13 +83,11 @@ const QuantityInput = ({
     return () => window.removeEventListener('resize', updateWidth)
   }, [])
 
-  /* the old theme words: accepted, they draw the field stepper they drew (on the retirement ledger) */
-  const controls = THEME_WORDS.includes(variant) ? 'field' : controlsProp
+  const controls = controlsProp
   const metrics = SIZE_MAP[resolvedSize] || SIZE_MAP.md
   const increment = () => { if (value < max) onChange?.(value + 1) }
   const decrement = () => { if (value > min) onChange?.(value - 1) }
 
-  /* a typed value, held to the range and snapped to the step (kolbox's, every layout's since W2 run 2) */
   const to = (n) => Math.min(max, Math.max(min, min + Math.round((n - min) / step) * step))
   const commit = (text) => { const n = parseFloat(text); if (Number.isFinite(n) && to(n) !== value) onChange?.(to(n)) }
   const field = useFieldCommit(value, commit)
@@ -102,7 +96,6 @@ const QuantityInput = ({
       style={{ fieldSizing: 'content', padding: 0, border: 'none', outline: 'none', background: 'transparent', ...style }} />
   )
 
-  /* controls="field" (kolbox's stepper, Folio on kolbox 2026-11-22): the field between its two icon buttons */
   if (controls === 'field') {
     return (
       <div className={`flex min-w-0 items-center gap-1 ${className}`.trim()}>
@@ -113,7 +106,6 @@ const QuantityInput = ({
     )
   }
 
-  /* controls="split" — the − value + pill (formerly QuantityStepper). */
   if (controls === 'split') {
     const btn = (disabled) => ({
       padding: `${metrics.paddingY}px 12px`,
@@ -123,7 +115,7 @@ const QuantityInput = ({
       cursor: disabled ? 'not-allowed' : 'pointer',
       opacity: disabled ? 0.3 : 1,
       transition: 'opacity 0.15s',
-      fontFamily: 'var(--kol-font-family-mono)',
+      fontFamily: 'var(--kol-type-text-font, var(--kol-font-family-mono))',
       fontSize: `${metrics.fontSize}px`, lineHeight: '120%',
     })
     return (
@@ -137,13 +129,12 @@ const QuantityInput = ({
         }}
       >
         <button type="button" onClick={decrement} disabled={value <= min} style={btn(value <= min)} aria-label="Decrease quantity">−</button>
-        {typed({ minWidth: '24px', textAlign: 'center', color: 'var(--kol-surface-on-primary)', fontFamily: 'var(--kol-font-family-mono)', fontSize: `${metrics.fontSize}px`, lineHeight: '120%' })}
+        {typed({ minWidth: '24px', textAlign: 'center', color: 'var(--kol-surface-on-primary)', fontFamily: 'var(--kol-type-text-font, var(--kol-font-family-mono))', fontSize: `${metrics.fontSize}px`, lineHeight: '120%' })}
         <button type="button" onClick={increment} disabled={value >= max} style={btn(value >= max)} aria-label="Increase quantity">+</button>
       </div>
     )
   }
 
-  /* controls="chevron" (default) — value + stacked chevron pair on the right. */
   return (
     <div className={`relative block ${className}`}>
       <div
@@ -156,7 +147,7 @@ const QuantityInput = ({
           color: 'var(--kol-surface-on-primary)',
           paddingLeft: `${metrics.paddingX}px`, paddingRight: `${metrics.paddingX}px`,
           fontSize: `${metrics.fontSize}px`, lineHeight: '120%',
-          fontFamily: 'var(--kol-font-family-mono)', boxSizing: 'border-box',
+          fontFamily: 'var(--kol-type-text-font, var(--kol-font-family-mono))', boxSizing: 'border-box',
         }}
       >
         {typed({ color: 'inherit', font: 'inherit', lineHeight: 'inherit' })}

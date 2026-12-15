@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ContentCollection, ContentItem, SegmentedToggle } from '@kolkrabbi/kol-component'
+import { ContentCollection, ContentItem, TabsRow } from '@kolkrabbi/kol-component'
 
 export const variants = ['fluid', 'cols']
 export const stage = 'lg'
@@ -13,18 +13,13 @@ const ITEMS = [
   { title: 'mood-05.jpg', date: '28 Jul 2026', size: '860 KB' },
 ]
 
-/* the collection owns the switch AND the motion — enter stagger on the house
- * curve, re-run on every form flip. `fluid` = the default auto-fill wall
- * (count from the wall's own width); `cols` = the page says the count —
- * `cols={{ md: 3, xl: 4 }}`, one column below md, three from md, four from xl. */
 export default function ContentCollectionPreview({ variant = 'fluid' }) {
   const [form, setForm] = useState('grid')
   const cols = variant === 'cols' ? { md: 3, xl: 4 } : undefined
   return (
     <div className={`flex w-full flex-col gap-4 ${cols ? '' : 'max-w-[40rem]'}`}>
-      <SegmentedToggle
-        size="sm"
-        options={[{ value: 'grid', label: 'GRID' }, { value: 'list', label: 'LIST' }]}
+      <TabsRow variant="track" choice fill={false}
+        tabs={[{ value: 'grid', label: 'GRID' }, { value: 'list', label: 'LIST' }]}
         value={form}
         onChange={setForm}
       />

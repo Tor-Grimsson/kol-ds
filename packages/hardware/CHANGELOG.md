@@ -1,5 +1,17 @@
 # @kolkrabbi/kol-hardware
 
+## 0.13.4 — 2026-12-13
+
+- ModuleRecorder and SignalReference name `tone="primary"` where they wrote its alias `grey`; the same paint (plan-2026-12-13-checks-that-see W3).
+
+## 0.13.3 — 2026-12-13
+
+- Modulatable's menu reads `--kol-menu-shadow`; ModuleSequencer's slider well and cap read `--kol-hw-shadow-well` and `--kol-hw-shadow-thumb` (plan-2026-12-13-shadows-and-effects W2).
+
+## 0.13.2 — 2026-12-13
+
+- Comments out: every comment the no-comments rule does not allow is gone (`docs/operations/11-development-rules/01-no-comments.md`); the code is unchanged.
+
 ## 0.11.1 — 2026-11-12
 
 - `EnvelopeGenerator`'s own-clock button names `play-solid` / `pause-solid`, so it keeps the filled glyph (kol-icons 0.69.0). Peer `@kolkrabbi/kol-icons` >=0.69.0.

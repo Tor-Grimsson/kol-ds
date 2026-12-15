@@ -2,15 +2,11 @@ import { useState } from 'react'
 import { CommandOverlay } from '@kolkrabbi/kol-component'
 import { CATEGORIES, MODULES, KEYMAP } from './monitor-data.js'
 
-/* CommandOverlay's modes on monitor's real content (monitor-data.js). `add` is monitor's ModuleSearch's content
- * (src/rack/ModuleSearch.jsx) as fold rows: All, the categories and sizes open in place; typing searches every module. */
-
 export { KEYMAP }
 
 const title = (s) => s[0].toUpperCase() + s.slice(1)
 
 const MODULE_ROWS = MODULES.map((m) => ({ id: m.id, label: m.label, hint: `${m.hp}HP ${m.u}U`, group: title(m.category), u: m.u, category: m.category }))
-/* ADD AS FOLDS: All first (every module), then monitor's categories and sizes — each opens its modules in place */
 const fold = (id, label, group, pick) => ({ id, label, group, hint: `${MODULE_ROWS.filter(pick).length} modules`, items: MODULE_ROWS.filter(pick) })
 const FOLDS = [
   fold('all', 'All', 'Categories', () => true),
@@ -19,7 +15,6 @@ const FOLDS = [
   fold('u:3', '3U', 'Size', (m) => m.u !== 1),
 ]
 
-/* monitor's rail (src/App.jsx) */
 const PAGES = ['Home', 'Rack', 'Stage', 'Media', 'Settings'].map((label) => ({ id: label, label, icon: 'arrow-right', group: 'Spaces' }))
 
 export default function CommandModes({ Group, Open }) {

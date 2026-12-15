@@ -10,7 +10,6 @@ import {
  * machine; full-apparatus compositions live on /sets, same machine.
  */
 export default function Blocks() {
-  /* a category's home (`/blocks/category/:cat`, 2026-09-30) — its markdown over its own items */
   const { cat } = useParams()
   const list = cat ? BLOCKS.filter((x) => x.category === cat) : BLOCKS
   return (

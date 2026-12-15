@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 796 across 305 files in 9 apps
-- **Weighted inbound:** 1024★ across 305 edges — 12×5★ · 85×4★ · 208×3★
+- **Family:** Editor
+- **Tags:** `family/editor` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-hq` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
+- **Origin:** `packages/component/src/atoms/Button.jsx#L47-L60 · packages/theme/kol-components-atoms.css#L205-L241`
+- **Real-world usages found:** 676 across 271 files in 9 apps
+- **Weighted inbound:** 910★ across 271 edges — 13×5★ · 71×4★ · 187×3★
 - **Used in:** kol-atlas, kol-branding, kol-chess, kol-foundry, kol-fxr, kol-hq, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** AccountForm, AddLayerButton, AlternativeControlsMock, AppFloatNav, AppItemMenuProvider, AppLanding, AppShell, AudioTile, BentoCard, ButtonGroup, ButtonSplit, Canvas and 254 more
 
 ## Who depends on this
 
@@ -18,13 +22,13 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 5 | 4 | `kol-branding/apps/brand/src/studiolab/components/export/token-output.jsx` |
 | 5 | 4 | `kol-branding/apps/brand/src/studiolab/components/guidelines/guideline-export-panel.jsx` |
 | 5 | 3 | `kol-branding/apps/brand/src/studiolab/components/canvas/svg-preview-canvas.jsx` |
+| 5 | 3 | `kol-branding/apps/brand/src/studiolab/components/social/social-pack-picker.jsx` |
 | 5 | 3 | `kol-branding/apps/brand/src/studiolab/components/typography/specimen-preview.jsx` |
 | 5 | 3 | `kol-foundry/tg-media/repos/typelab-ref/prototypo/app/scripts/components/account/account-subscription.components.jsx` |
 | 5 | 3 | `kol-foundry/tg-media/repos/typelab-ref/prototypo/app/scripts/components/oauth-buttons.components.jsx` |
 | 5 | 3 | `kol-foundry/tg-tools/kol-typelab/_ref/prototypo/app/scripts/components/account/account-subscription.components.jsx` |
 | 5 | 3 | `kol-foundry/tg-tools/kol-typelab/_ref/prototypo/app/scripts/components/oauth-buttons.components.jsx` |
-| 5 | 3 | `kol-website/apps/web/src/components/prints/PrintBuyButton.jsx` |
-| … | | _293 more_ |
+| … | | _259 more_ |
 
 ## Import
 
@@ -73,7 +77,7 @@ From `kol-atlas/apps/website/src/site/dashboard/parts.jsx`:
 export function Fault({ text, children }) {
   return (
     <div role="alert" className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-sm bg-fg-08 px-4 py-3">
-      <Icon name="alert-triangle" size={16} className="shrink-0 text-brand-oxide" />
+      <Icon name="alert-triangle" size={16} className="shrink-0 text-accent-default" />
 ```
 
 From `kol-atlas/apps/website/src/site/pages/About.jsx`:

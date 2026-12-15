@@ -2,14 +2,6 @@ import { useState } from 'react'
 import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
 import { Button, SettingsFooter, SettingsPanel, SettingsSections } from '@kolkrabbi/kol-component'
 
-/* Round 18 — the app tier's rail width (ticket RailKit, kol-monitor 2026-10-24: *"currently settings is showing 380 wide and
- * padding is totally different in the rail and the settings"*). One width per tier is now a token (`--kol-rail-w-app`,
- * `--kol-rail-w-site`) that the settings rail and every page rail read. The site tier keeps the 380 locked 2026-08-27. The
- * app tier is 320 in the tree — the shell rail's open width on a wide screen, and the narrowest that keeps a 160 label
- * column beside a usable control; fxr's inspector rides the shell rail's 264 · 320 ramp, monitor's patch table had 440.
- * The same settings rail at the three candidates, for his pick.
- * ANSWERED 2026-10-25 — 380 (*"why is settings now less wide? it was fine before?"*): `--kol-rail-w-app` is 380, the settings
- * rail as it was on 2026-08-27; the site tier was 380 already. kol-theme Unreleased. */
 export const meta = {
   round: 18,
   date: '2026-10-24',

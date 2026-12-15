@@ -38,7 +38,7 @@ import NavRow from './NavRow.jsx'
  * @param {() => void} onAdd  the dashed row
  * @param {import('react').ReactNode} addLabel  the dashed row's words — the consumer's copy
  * @param {string} className  on the list
- * @param {'kolbox'|'labs'} variant  `kolbox`: the editor rail's steps, from kol-fxr's Morph (`editor/pages/Morph.jsx` StepRows, kol-ds-ui
+ * @param {'rail'|'labs'} variant  `rail` (`kolbox` until plan-2026-12-13-no-variant-names-a-style 1.2, still accepted): the editor rail's steps, from kol-fxr's Morph (`editor/pages/Morph.jsx` StepRows, kol-ds-ui
  *   plan-2026-12-09-fxr-forks-home 3.17): a NavRow per step, "N label", its minus ("Remove step"); the whole row drags
  *   (it follows the pointer and lands on the nearest row) and Alt+Up / Alt+Down moves it. No add row, no grip.
  *   `labs`: kol-fxr labs' lists (`editor/labs/Parts.jsx` StepRow, Soft Forms' forms and Penrose's layers, kol-ds-ui
@@ -67,7 +67,7 @@ export default function StepList({
   const grab = !readOnly && reorder === 'grab' && !!onMove
   const arrows = !readOnly && reorder === 'arrows' && !!onMove
   const rows = () => listRef.current?.querySelectorAll('.kol-step-list-item')
-  if (variant === 'kolbox') return <StepListKolbox items={items} activeIndex={activeIndex} onSelect={onSelect} onRemove={onRemove} onMove={onMove} />
+  if (variant === 'rail') return <StepListKolbox items={items} activeIndex={activeIndex} onSelect={onSelect} onRemove={onRemove} onMove={onMove} />
   if (variant === 'labs') return <StepListLabs items={items} activeIndex={activeIndex} onSelect={onSelect} onMove={onMove} onToggleShown={onToggleShown} className={className} />
 
   return (
@@ -83,9 +83,7 @@ export default function StepList({
             className={`kol-step-list-item relative flex items-center gap-2 rounded px-2 py-1${readOnly ? '' : ' cursor-pointer'}${active ? ' bg-ui-field' : ''}${dragging ? ' opacity-40' : ''}`}
             onClick={readOnly ? undefined : () => onSelect?.(i)}
           >
-            {/* the drop mark: a 1px accent line above or below the row under the pointer */}
             {mark && <span aria-hidden="true" className={`absolute left-2 right-2 h-px ${mark}`} style={{ background: 'var(--kol-accent-primary)' }} />}
-            {/* the one grip (ButtonGrip, 2026-12-03): the pointer drag, and ArrowUp / ArrowDown move the row by one */}
             {grab && (
               <ButtonGrip label={`Reorder step ${i + 1}`} onPointerDown={(e) => startDrag(e, i, rows())}
                 onMove={(d) => { const to = i + d; if (to >= 0 && to < items.length) onMove(i, to) }} />
@@ -141,7 +139,6 @@ export default function StepList({
   )
 }
 
-/* variant="kolbox": kol-fxr's Morph StepRows, word for word */
 function StepListKolbox({ items, activeIndex, onSelect, onRemove, onMove }) {
   const rows = useRef([])
   const [drag, setDrag] = useState(null)
@@ -195,12 +192,11 @@ function StepListKolbox({ items, activeIndex, onSelect, onRemove, onMove }) {
       style={drag?.i === i ? { transform: `translateY(${drag.dy}px)` } : undefined}
     >
       <span className="min-w-0 flex-1"><NavRow size="xs" label={`${i + 1} ${it.label}`} selected={activeIndex === i} onClick={() => !swallow.current && onSelect?.(i)} /></span>
-      <span data-remove><Button variant="kolbox" iconOnly="minus" aria-label="Remove step" onClick={() => onRemove?.(i)}/></span>
+      <span data-remove><Button iconOnly="minus" aria-label="Remove step" onClick={() => onRemove?.(i)}/></span>
     </div>
   ))
 }
 
-/* variant="labs": kol-fxr labs' StepRow, word for word; one pointer sort for the list, the rows read off the column */
 const LABS_LABEL = 'text-[length:var(--kol-kolbox-text)] leading-[var(--kol-kolbox-text-lh)] tracking-[var(--kol-kolbox-text-ls)] font-[var(--kol-kolbox-label-weight,500)]'
 function StepListLabs({ items, activeIndex, onSelect, onMove, onToggleShown, className }) {
   const { startDrag } = usePointerSort(onMove)
@@ -215,14 +211,14 @@ function StepListLabs({ items, activeIndex, onSelect, onMove, onToggleShown, cla
                 <ButtonGrip label={`Reorder step ${i + 1}`} onMove={(d) => onMove(i, i + d)}
                   onPointerDown={(e) => { const row = e.currentTarget.closest('[data-step-row]'); startDrag(e, i, row.parentElement.querySelectorAll(':scope > [data-step-row]')) }} />
               )}
-              <span className="w-4 shrink-0 font-mono text-[10px] leading-[14px] text-oq-64">{i + 1}</span>
+              <span className="w-4 shrink-0 font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[10px] leading-[14px] text-oq-64">{i + 1}</span>
               {it.swatch && <span className="size-3 shrink-0 rounded-sm" style={{ background: it.swatch }} />}
               <span className="min-w-0 flex-1 truncate">{it.label}</span>
               {it.actions?.map((a) => (
-                <Button key={a.label} variant="kolbox" iconOnly={a.icon} aria-label={a.label} onClick={(e) => { e.stopPropagation(); a.onClick?.() }}/>
+                <Button key={a.label} iconOnly={a.icon} aria-label={a.label} onClick={(e) => { e.stopPropagation(); a.onClick?.() }}/>
               ))}
               {it.shown !== undefined && onToggleShown && (
-                <Button variant="kolbox" iconOnly={it.shown ? 'eye-on' : 'eye-off'} aria-label={`${it.shown ? 'Hide' : 'Show'} row ${i + 1}`} onClick={(e) => { e.stopPropagation(); onToggleShown(i) }}/>
+                <Button iconOnly={it.shown ? 'eye-on' : 'eye-off'} aria-label={`${it.shown ? 'Hide' : 'Show'} row ${i + 1}`} onClick={(e) => { e.stopPropagation(); onToggleShown(i) }}/>
               )}
             </div>
             {it.below}

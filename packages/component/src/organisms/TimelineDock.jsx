@@ -6,8 +6,6 @@ import Button from '../atoms/Button.jsx'
 import IconToggle from '../atoms/IconToggle.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
 
-/* The six easings the key editor offers. The CURVES stay the consumer's
- * (its interpolator resolves the name); this is the menu, not the math. */
 export const TIMELINE_EASINGS = [
   { value: 'linear', label: 'Linear' },
   { value: 'ease',   label: 'Ease' },
@@ -17,9 +15,6 @@ export const TIMELINE_EASINGS = [
   { value: 'hold',   label: 'Hold' },
 ]
 
-/* Sample a track's value at t (linear across the segment — good enough for
- * the "add key without a jump" affordance). Exported: a consumer's renderer
- * wants the same answer the dock used when it placed the key. */
 export function sampleTrack(keys, t) {
   if (keys.length === 0) return 0
   if (t <= keys[0].t) return keys[0].v
@@ -33,7 +28,6 @@ export function sampleTrack(keys, t) {
   return a.v + (b.v - a.v) * ((t - a.t) / span)
 }
 
-/* Click/drag to seek. */
 function ScrubRuler({ t, onSeek }) {
   const ref = useRef(null)
   const fracFromEvent = (e) => {
@@ -75,7 +69,6 @@ function Playhead({ t }) {
 
 function TrackRow({ track, t, selected, setSelected, writeKeys }) {
   const laneRef = useRef(null)
-  /* Local drag state — committed once on pointer-up. */
   const drag = useRef(null)
   const [, force] = useState(0)
 
@@ -88,8 +81,6 @@ function TrackRow({ track, t, selected, setSelected, writeKeys }) {
 
   const onLanePointerDown = (e) => {
     if (e.target.dataset.diamond !== undefined) return
-    /* Add a key at the click position, valued at the track's current value
-     * there (no visual jump), then select it. */
     const clickT = fracFromEvent(e)
     const v = sampleTrack(track.keys, clickT)
     const next = [...track.keys, { t: clickT, v, easing: 'linear' }].sort((a, b) => a.t - b.t)
@@ -100,7 +91,6 @@ function TrackRow({ track, t, selected, setSelected, writeKeys }) {
   const onDiamondPointerDown = (i) => (e) => {
     e.stopPropagation()
     if (e.altKey) {
-      /* alt-click deletes (min 1 key stays — an empty track is a broken binding) */
       if (track.keys.length > 1) {
         writeKeys(track, track.keys.filter((_, j) => j !== i))
         setSelected(null)
@@ -244,7 +234,7 @@ function SelectedKeyEditor({ tracks, selected, setSelected, writeKeys, easingOpt
  * @param {boolean} [layers] - The layer timeline below: a row per layer with its eye and lock, keys in seconds (`time`, `duration`)
  */
 function TimelineDockDefault({ tracks = [], t = 0, onSeek, onChange, easingOptions = TIMELINE_EASINGS, className = '' }) {
-  const [selected, setSelected] = useState(null)   /* { trackId, index } */
+  const [selected, setSelected] = useState(null)
 
   if (tracks.length === 0) return null
 
@@ -264,26 +254,9 @@ function TimelineDockDefault({ tracks = [], t = 0, onSeek, onChange, easingOptio
   )
 }
 
-/* ── layers (kolbox's MotionTimeline, plan-2026-11-18-kolbox-system W31.2 batch 5; a plain prop since
- * plan-2026-11-29-one-set-fold W4 run 2) ─────────────────────────────────────────────────────────────────────────────
- * `layers`: kolbox's MotionTimeline (Figma plan W15; the real Timeline's parts), carried from apps/kolbox/src/ui/MotionTimeline.jsx.
- * Draws itself only, the full width of its container, 200 high (480 expanded: `--kol-timeline-h`, `-expanded`). Its look
- * is the theme's (kol-theme `.kol-timeline--layers`).
- * Header: play, Add a key at the head, the time as seconds and milliseconds, loop; the document's `title` and its layer
- * `count`; at the right Keyframes, Fit the loop, the zoom (100, 200, 400 %), Expand; the panel toggle (`onClose`).
- * Under it the ruler, "Layers" over the names. Body: a row per track, its name column and its lane (the clip, the keys).
- * Its data is kolbox's, in seconds, not the default look's 0..1 keys (the batch file's table): `tracks` [{ id, name,
- * keyframes: [t | { t, label }], icon, visible, locked, selected, sub, under, clip }], `time`, `duration`. The ruler's
- * press or drag is `onSeek(time)`; the rest of kolbox's callbacks are kept (onPlay, onLoop, onAddKeyframe, onKeyframe,
- * onSelect, onToggleVisible, onToggleLock, onClose, onLaneAdd, onKeyMove, onKeyDelete). A track's `icon` is the set's
- * name. */
 const clampK = (v, lo, hi) => Math.min(hi, Math.max(lo, v))
-/* the real Timeline's zoom steps: the loop at 100 %, a span of it at 200 and 400 % that follows the head */
 const ZOOMS_KOLBOX = [1, 2, 4]
 
-/* a segment of the joined time field: the bare Input, one character wide at least, the value mono 12, its unit muted 2
-   after it (`unitQuiet`), padding 8; commits on Enter or blur, Escape restores, a value that is no number is dropped
-   (TimelineDockLayersControls, kol-fxr 2026-12-09: the base parts, as fxr's copy drew them) */
 function TimelineTimeCell({ value, unit, label, onCommit }) {
   return (
     <span className="kol-timeline-time-cell flex shrink-0 items-center px-2" data-time-segment={unit}>
@@ -293,7 +266,6 @@ function TimelineTimeCell({ value, unit, label, onCommit }) {
   )
 }
 
-/* a row's eye or lock: IconToggle at 20 with a 12 glyph and its tooltip, muted (on: the accent); always drawn */
 function TimelineRowToggle({ icon, label, on, onClick }) {
   return <IconToggle size="2xs" tone="accent" icon={icon} label={label} pressed={!!on} onClick={(e) => { e.stopPropagation(); onClick?.() }} />
 }
@@ -305,13 +277,11 @@ function TimelineLayers({
 }) {
   const ruler = useRef(null)
   const lanes = useRef(null)
-  /* a key's drag, held here and committed once on release: { track, index, t } */
   const [drag, setDrag] = useState(null)
   const [zoom, setZoom] = useState(1)
   const [expanded, setExpanded] = useState(false)
   const [folded, setFolded] = useState(() => new Set())
 
-  /* the window over the loop: the whole loop at 100 %, else a span that follows the head */
   const span = duration / zoom
   const origin = zoom === 1 ? 0 : clampK(time - span / 2, 0, duration - span)
   const X = (t) => (t - origin) / span
@@ -367,7 +337,6 @@ function TimelineLayers({
           <Button iconOnly="panel-bottom" aria-label="Timeline" onClick={onClose} />
         </div>
       </div>
-      {/* the ruler: Layers over the names, the seconds over the lanes; a press or a drag on it moves the head */}
       <div className="kol-timeline-line flex h-6 shrink-0 border-b">
         <div className="kol-timeline-names kol-timeline-line kol-timeline-meta flex shrink-0 items-center border-r px-4">Layers</div>
         <div
@@ -429,7 +398,6 @@ function TimelineLayers({
                 return (
                   <div key={t.id} className={`relative h-7 ${onLaneAdd && !empty ? 'cursor-copy' : ''}`}
                     onPointerDown={onLaneAdd && !empty ? (e) => { if (!e.target.closest('[data-keyframe],[data-keyframe-label]')) onLaneAdd(t, timeAt(e)) } : undefined}>
-                    {/* the clip: the loop's length on the lane, its name at its left; lit with the row */}
                     <div
                       data-clip
                       className={`kol-timeline-clip${t.selected ? ' is-selected' : ''} absolute inset-y-0.5 rounded-sm`}
@@ -453,7 +421,6 @@ function TimelineLayers({
                             } : undefined}
                             onPointerMove={drag?.track === t.id && drag.index === i ? (e) => setDrag({ ...drag, t: timeAt(e) }) : undefined}
                             onPointerUp={drag?.track === t.id && drag.index === i ? () => { if (drag.t !== drag.from) onKeyMove(t, i, drag.t); setDrag(null) } : undefined} />
-                          {/* a key's label after its diamond (the last one before it); pressing it calls onKeyframe */}
                           {k.label && (
                             <button
                               type="button"
@@ -484,10 +451,6 @@ function TimelineLayers({
   )
 }
 
-/* the old theme words: accepted, they draw `layers` (W4 run 2, on the retirement ledger). Folio's display-only timeline
- * went to `_tmp/2026-11-29-one-set-fold/TimelineDock.pre-w4b.jsx`. */
-const THEME_WORDS = ['kolbox', 'folio']
-
 export default function TimelineDock(props) {
-  return props.layers || THEME_WORDS.includes(props.variant) ? <TimelineLayers {...props} /> : <TimelineDockDefault {...props} />
+  return props.layers ? <TimelineLayers {...props} /> : <TimelineDockDefault {...props} />
 }

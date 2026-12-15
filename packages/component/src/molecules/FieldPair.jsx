@@ -13,8 +13,8 @@ import Input from '../atoms/Input.jsx'
  * row of one field), `second` column 2, `trailing` the icon columns from the right, so a lone icon sits on the last and
  * a pair on both. Outside a section the tracks are the theme's `--kol-field-pair-cols` (unset: two equal columns, and
  * the trailing's own width after them when there is one; kolbox always keeps that third column). Each control fills its
- * cell. It draws nothing of its own; the wrapper carries `data-property-row`. `variant="kolbox"` and `variant="folio"`
- * are accepted and do nothing (their branches are in `_tmp/2026-11-29-one-set-fold/`; folio's own fields are two Inputs).
+ * cell. It draws nothing of its own; the wrapper carries `data-property-row`.
+ * Their old theme branches are in `_tmp/2026-11-29-one-set-fold/`.
  *
  * @param {Array}  fields   two Input prop sets — `[{ prefix: 'X', value, onChange, ... }, { prefix: 'Y', ... }]`
  * @param {'filled'|'outline'} [variant]  passed to both `fields` Inputs
@@ -25,8 +25,6 @@ import Input from '../atoms/Input.jsx'
  * @param {boolean} [span]  `first` spans both field columns
  * @param {string} [className]
  */
-/* retirement alias (plan-2026-11-29-one-set-fold W6; drop `--kol-kolbox-row-cols` after 2026-12-29): a host that still sets
-   the old row-columns name on its own element (kol-fxr's LabeledControlSection) is read first, as before */
 export default function FieldPair({ fields = [], variant, size, first, second, trailing, span = false, className = '', ...rest }) {
   const field = (f, i) => f && <Input key={f.key ?? f.prefix ?? i} variant={variant} size={size} width="100%" className="flex-1 min-w-0" {...f} />
   const one = first ?? field(fields[0], 0)

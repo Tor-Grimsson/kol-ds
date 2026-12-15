@@ -1,15 +1,3 @@
-/**
- * KOL Utilities — generic helper classes.
- *
- * Curated from kol-theme/_new-css/utilities.css during Phase 5 sync. Dropped:
- *  - bg-opacity-hex-* / hover:bg-opacity-hex-* / inverse-* family (~600 lines)
- *    The --kol-opacity-hex-* tokens were retired in kol-client Phase 4a and
- *    consolidated into the color-mix-based --kol-fg-* family in kol-opacity.css.
- *  - .reveal* family ([data-reveal] is the canonical reveal pattern in
- *    kol-client; shipping a parallel .reveal API would create drift)
- *  - wordmarkBrand / logomarkBrand filter utilities (proposal-specific
- *    brand chrome, not DS scope)
- */
 
 .flex-center {
   display: flex;
@@ -17,18 +5,10 @@
   align-items: center;
 }
 
-.absolute-center {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
 .text-balance {
   text-wrap: balance;
 }
 
-/* Responsive page padding — standard horizontal inset for route pages. */
 .breakpoint-padding {
   padding-left: 1rem;
   padding-right: 1rem;
@@ -46,7 +26,6 @@
   }
 }
 
-/* Screen-reader-only — hide visually but keep accessible. */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -59,28 +38,16 @@
   border-width: 0;
 }
 
-/* Fullbleed — escape parent container to span viewport edge-to-edge.
-   Extracted from kol-site.css during Phase 4b unwind.
-   Used by landing-tier sections that span 100vw regardless of column shell. */
 .fullbleed {
   width: 100vw;
   margin-left: calc(50% - 50vw);
 }
 
-/* Cap-baseline trim — crops the line box to cap-height top + alphabetic
- * baseline bottom. Modern primitive for tight UI labels (Button, Toggle,
- * Dropdown text) where vertical centering matters more than ascender /
- * descender room. Replaces the `line-height: 100%` hack with explicit metrics.
- *
- * Browser support: Chrome 133+, Safari 18.2+. Firefox not yet — falls back to
- * default line-box behavior, no visual break. Opt-in only; do not blanket-apply. */
 .text-trim {
   text-box-trim: trim-start trim-end;
   text-box-edge: cap alphabetic;
 }
 
-/* Suppress native number-input spinner arrows. Apply to <input type="number">
- * when a custom Stepper renders chevron buttons instead. */
 .hide-number-spinners::-webkit-inner-spin-button,
 .hide-number-spinners::-webkit-outer-spin-button {
   -webkit-appearance: none;
@@ -91,30 +58,10 @@
   -moz-appearance: textfield;
 }
 
-
-/* Placeholder prose — the ONE gate (GatedEmptyState, kol-fxr 2026-08-15).
- *
- * "Select a layer", "No effects yet", "This layer has no parameters" — prose
- * that narrates a surface the user already understands. The ruling is that it
- * is OFF unless asked for, so the suppression is the DEFAULT and the attribute
- * is the opt-IN; a consumer that never wires the toggle simply never sees it.
- *
- * Written as :not() on the root rather than a display:none + revert pair, so
- * the element keeps whatever display it had — flex, grid, inline — instead of
- * being forced back to block on reveal.
- *
- * The attribute is stamped by usePlaceholders() in kol-component. The class is
- * here, in utilities, because it is not EmptyState's chrome: a consumer puts
- * it on its OWN prose and gets the same switch. That is the whole point — one
- * concept, one gate, not a per-component prop each app re-invents. */
 :root:not([data-kol-placeholders]) .kol-placeholder {
   display: none;
 }
 
-
-/* UI ROLE utilities (plan-2026-12-08-default-on-roles 4.1). A component's ground or line names a ROLE, and each skin
- * supplies the value (kol-color.css); a ladder step typed as a ground (`bg-fg-08`, `bg-oq-04`) is what made Default
- * and Kolbox drift. Grounds: bg-ui-field, -field-hover, -field-strong, -field-deep. Lines: border-ui-line, -line-strong. */
 .bg-ui-field { background-color: var(--kol-ui-field); }
 .hover\:bg-ui-field:hover { background-color: var(--kol-ui-field); }
 .active\:bg-ui-field:active { background-color: var(--kol-ui-field); }

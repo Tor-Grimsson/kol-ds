@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 1 across 1 files in 1 apps
-- **Weighted inbound:** 3★ across 1 edges — 1×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding`
+- **Real-world usages found:** 2 across 2 files in 1 apps
+- **Weighted inbound:** 6★ across 2 edges — 2×3★
 - **Used in:** kol-branding
+- **Drawn by:** DocumentEditor, MediaInspector, MediaPlayer, MediaViewer, which reach kol-atlas, kol-fxr, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -13,6 +16,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/A4Pages.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-styleguide/src/lab/ModalLab.jsx` |
 
 ## Import
 
@@ -33,4 +37,10 @@ From `kol-branding/packages/kol-styleguide/src/A4Pages.jsx`:
           </QuickLookFrame>
         </div>
       </>
+```
+
+From `kol-branding/packages/kol-styleguide/src/lab/ModalLab.jsx`:
+
+```jsx
+<QuickLookFrame title={<span className="kol-eyebrow">
 ```

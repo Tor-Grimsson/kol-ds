@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-dashboards`
 - **Category:** cards
-- **Real-world usages found:** 45 across 17 files in 6 apps
-- **Weighted inbound:** 59★ across 17 edges — 1×5★ · 6×4★ · 10×3★
-- **Used in:** kol-atlas, kol-branding, kol-chess, kol-foundry, kol-fxr, kol-website
+- **Family:** Dashboard
+- **Tags:** `family/dashboard` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-website`
+- **Real-world usages found:** 53 across 19 files in 5 apps
+- **Weighted inbound:** 64★ across 19 edges — 7×4★ · 12×3★
+- **Used in:** kol-atlas, kol-branding, kol-chess, kol-foundry, kol-website
+- **Drawn by:** Behaviours, ChartHead
 
 ## Who depends on this
 
@@ -12,19 +15,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 5 | 3 | `kol-fxr/src/typelab/canvas/Cards.jsx` |
-| 4 | 9 | `kol-website/apps/metric/src/dashboard/Sections11.jsx` |
-| 4 | 8 | `kol-atlas/apps/website/src/site/dashboard/screens.jsx` |
+| 4 | 10 | `kol-website/apps/metric/src/dashboard/Sections11.jsx` |
+| 4 | 9 | `kol-atlas/apps/website/src/site/dashboard/screens.jsx` |
+| 4 | 5 | `kol-website/apps/foundry/src-c/routes/foundry/FoundryInfo.jsx` |
+| 4 | 4 | `kol-atlas/apps/website/src/site/dashboard/Overview.jsx` |
 | 4 | 4 | `kol-atlas/apps/website/src/site/dashboard/layouts.jsx` |
-| 4 | 3 | `kol-atlas/apps/website/src/site/dashboard/Overview.jsx` |
+| 4 | 4 | `kol-website/apps/metric/src/dashboard/Cards.jsx` |
 | 4 | 3 | `kol-chess/src/database/LearnTab.jsx` |
-| 4 | 3 | `kol-website/apps/metric/src/dashboard/Cards.jsx` |
 | 3 | 2 | `kol-atlas/apps/website/src/site/pages/Parts.jsx` |
 | 3 | 2 | `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx` |
 | 3 | 1 | `kol-atlas/apps/website/src/site/pages/About.jsx` |
 | 3 | 1 | `kol-atlas/apps/website/src/site/pages/LatestPosts.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-resume/src/pages/Portfolio.jsx` |
-| … | | _5 more_ |
+| … | | _7 more_ |
 
 ## Import
 
@@ -61,17 +64,16 @@ From `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx`:
                   <Specimen data-project={p.id} text={specimenText(p)} params={p.params} locks={p.locks} overrides={p.overrides} className="h-[100px] max-w-[270px] text-oq-96" data-card-specimen={specimenText(p)} />
 ```
 
-From `kol-fxr/src/typelab/canvas/Cards.jsx`:
+From `kol-website/apps/foundry/src-c/routes/foundry/FoundryInfo.jsx`:
 
 ```jsx
-<Card data-letter-card={ch}>
-      <span className="flex gap-2"><span data-v="name">{ch}</span><span className="text-muted" data-v="code">{codeOf(ch)}</span></span>
-      <span className="flex gap-3"><Cell k="LSB" v={n(lsb)} />
+<Card>
+        <Row label="Typeface">
+          <Dropdown ariaLabel="Typeface" value={face} onChange={setFace} options={FACES.map((t) => ({ value: t.id, label: t.displayName }))} className="w-full" />
 ```
 
-From `kol-website/apps/metric/src/dashboard/Sections11.jsx`:
+From `kol-chess/src/database/LearnTab.jsx`:
 
 ```jsx
-<Card className="h-full" tabs={[{ key: 'recent', label: 'Recent' }, { key: 'projects', label: 'By project' }, { key: 'failed', label: 'Failed' }]} tab={tab} onTab={setTab}
-          footRight={<><span>Vercel</span><span>30 days</span></>
+<Card key={lesson.n} item={lesson} onTry={onTry} />
 ```

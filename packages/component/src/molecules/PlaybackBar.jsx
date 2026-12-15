@@ -6,7 +6,6 @@ import Button from '../atoms/Button.jsx'
 
 /* taxonomy-ok: molecule — nests Button (atom) + Slider / PopoverPanel (relative). */
 
-/* mm:ss — the reference bar shows two-digit minutes (00:12 · 00:25) */
 export const clock = (s) => `${String(Math.floor((s || 0) / 60)).padStart(2, '0')}:${String(Math.floor((s || 0) % 60)).padStart(2, '0')}`
 
 const RATES = [1, 1.5, 2]
@@ -14,7 +13,7 @@ const RATES = [1, 1.5, 2]
 /**
  * PlaybackBar — Play and scrub media. the QuickTime bar, ruled against the reference (PlaybackBarAndAudioSheet,
  * kol-r2b2 2026-08-27; supersedes 0.107.0's strip): a frosted strip over media —
- * `bg-fg-ab-48 backdrop-blur-xl`, **radius 12** (`rounded-xl`, the user's
+ * `bg-fg-ab-48` blurred by media glass's `--kol-glass-dark-blur-m`, **radius 12** (`rounded-xl`, the user's
  * ruling on this surface — the 4px container law stands elsewhere), `h-16 px-8
  * gap-7` — white glyphs whatever the theme (`.kol-playback-bar`, kol-theme ≥0.75.0:
  * opacity .8, 1 on hover / focus-visible), the transport cluster (`skip-back-15` ·
@@ -54,10 +53,7 @@ export default function PlaybackBar({ playing, time, duration, rate = 1, onToggl
   const pop = usePopover({ open, onOpenChange: setOpen, placement: 'top' })
   const nextRate = RATES[(RATES.indexOf(rate) + 1) % RATES.length]
   return (
-    <div className={`kol-playback-bar flex items-center ${docked ? 'kol-playback-bar--docked relative w-full h-12 px-4 gap-5' : `h-16 px-8 gap-7 text-ab-white absolute backdrop-blur-xl ${place}`}`}>
-      {/* TARGETS YOU CAN HIT (user 2026-09-23: *"the click range around the icons is very small …
-        * it should be easy to press pause and play"*). Play/pause is the big one (40px), the skips
-        * 32px, and each glyph grows with its frame — at 16px the 15s numerals clogged. */}
+    <div className={`kol-playback-bar flex items-center ${docked ? 'kol-playback-bar--docked relative w-full h-12 px-4 gap-5' : `h-16 px-8 gap-7 text-ab-white absolute [backdrop-filter:blur(var(--kol-glass-dark-blur-m))] ${place}`}`}>
       <div className="flex items-center gap-3">
         <Button tone="ghost" size="md" iconOnly="skip-back-15" iconSize="var(--kol-playback-icon, 22px)" onClick={() => onSeek(time - 15)} aria-label="Back 15 seconds" />
         <Button tone="ghost" size="lg" iconOnly={playing ? 'pause' : 'play'} iconSize="var(--kol-playback-icon, 24px)" onClick={onToggle} aria-label={playing ? 'Pause' : 'Play'} />

@@ -54,7 +54,6 @@ const APPS = {
   },
 }
 
-/* a route pattern as a test on a pathname; its static form, or null when it takes a parameter */
 const toTest = (p) => new RegExp('^' + p.replace(/\/\*$/, '(/.*)?').replace(/\/:\w+\?/g, '(/[^/]+)?').replace(/:\w+/g, '[^/]+') + '/?$')
 const staticOf = (p) => (p === '*' ? null : (p = p.replace(/\/\*$/, '').replace(/\/:\w+\?/g, '')).includes(':') ? null : p || '/')
 
@@ -63,7 +62,6 @@ const freePort = (port) => new Promise((ok) => {
   s.listen(port, '127.0.0.1', () => s.close(() => ok(port)))
 })
 
-/* the self-test: kol-folio's EditorChrome without Button's import, as 0.3.2 shipped it */
 const probe = {
   name: 'open-probe',
   enforce: 'pre',
@@ -78,7 +76,6 @@ const failures = []
 const unopened = []
 let opened = 0
 const started = Date.now()
-/* Playwright's own build where it is installed, else the machine's Chrome (this Mac has no Playwright download) */
 const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }))
 
 try {
@@ -100,12 +97,11 @@ try {
       for (const skin of SKINS) {
         const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
         await ctx.addInitScript((s) => {
-          try { localStorage.setItem('kol-style', s) } catch { /* about:blank */ }
+          try { localStorage.setItem('kol-style', s) } catch {   }
           const stamp = () => { const html = document.documentElement; if (html) s === 'default' ? html.removeAttribute('data-theme-variant') : html.setAttribute('data-theme-variant', s) }
           stamp()
           document.addEventListener('DOMContentLoaded', stamp)
         }, skin)
-        /* the first load pre-bundles the app's dependencies and may reload: warm it, uncounted */
         const warm = await ctx.newPage()
         await warm.goto(base + '/', { waitUntil: 'networkidle', timeout: 120000 }).catch(() => {})
         await warm.close()
@@ -133,7 +129,6 @@ try {
               await page.goto(base + path, { waitUntil: 'load', timeout: 60000 })
               await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {})
               await page.waitForTimeout(300)
-              /* a page that draws its links from data it fetches may have none yet: one more look */
               let links = await page.$$eval('a[href]', (as) => as.map((a) => a.href))
               if (!links.length) links = await page.waitForTimeout(1500).then(() => page.$$eval('a[href]', (as) => as.map((a) => a.href)))
               for (const h of links) {
@@ -149,7 +144,6 @@ try {
           }
           await page.close()
         }
-        /* a worker that finds its queue empty while another still adds links stops early; the pool refills until done */
         while (queue.length) await Promise.all(Array.from({ length: Math.min(POOL, queue.length) }, worker))
         if (skin === SKINS[0]) for (const t of tests) if (t.param && !filled.has(t.p)) unopened.push(`${app} ${t.p}`)
         await ctx.close()

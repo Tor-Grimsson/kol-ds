@@ -2,7 +2,6 @@ import { ReadingChapterNav } from '@kolkrabbi/kol-component'
 
 export const stage = 'lg'
 
-/* the chapters either side */
 export default function ReadingChapterNavPreview() {
   return (
     <div className="w-full max-w-[760px]">

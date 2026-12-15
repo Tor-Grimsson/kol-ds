@@ -1,5 +1,3 @@
-/* Neutral stand-ins for photography — data URIs, so a website card renders offline and in an
- * iframe with no network (2026-09-30). One place, so the cards agree. */
 const svg = (s) => `data:image/svg+xml,${encodeURIComponent(s)}`
 
 export const heroBg = svg(
@@ -16,5 +14,4 @@ export const gradient = (from, to) =>
     `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs><rect width="320" height="200" fill="url(#g)"/></svg>`,
   )
 
-/* the fill a SectionSplit media slot takes */
 export const splitFill = { background: 'linear-gradient(160deg, var(--kol-fg-08) 0%, var(--kol-fg-32) 100%)' }

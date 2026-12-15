@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, ButtonGroup, ModalDialog, LabeledControl, Slider, TabsRow, SummaryLine, LabeledControlSection, SettingsGrid } from '@kolkrabbi/kol-component'
+import {Button, ButtonGroup, ModalDialog, LabeledControl, Slider, TabsRow, LabeledControlSection, SettingsGrid } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
@@ -25,7 +25,6 @@ function DefaultDialog() {
   )
 }
 
-/* settings (plan-2026-11-05-float-editor W7.1, his 12:2282): the generator settings window — sections left, the body, the preview column */
 function SettingsWindow() {
   const [open, setOpen] = useState(false)
   const [section, setSection] = useState('stripe')

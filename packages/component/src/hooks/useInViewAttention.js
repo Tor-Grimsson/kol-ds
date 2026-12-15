@@ -48,7 +48,5 @@ export default function useInViewAttention(enabled, band = '-45% 0px -45% 0px') 
     return () => io.disconnect()
   }, [enabled, band])
 
-  /* never leaks a stale `true` when the flag goes off (a pointer change, or a
-   * consumer switching the escape on) */
   return [ref, enabled && active]
 }

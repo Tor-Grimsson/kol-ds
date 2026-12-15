@@ -1,18 +1,4 @@
-/* =============================================================================
- * KOL INVERSE LADDERS — RETIRED ALIASES (plan-2026-12-03-color-styles-and-ladders W1.3)
- *
- * `fg-inverse`, `oq-inverse`, `fg-ab-inverse` and `oq-ab-inverse`: the four ladders, their 64 tokens and their
- * `text-`, `bg-`, `border-` and hover classes, moved here verbatim from kol-opacity.css and kol-opaque.css, under the
- * selectors they had. On the 30-day retirement ledger (docs/operations/01-release/04-retirements.md), 2026-12-03 to
- * 2027-01-02. kol-theme still loads this file, so every name keeps resolving.
- *
- * What replaces them (his ruling 2026-12-03): a part that must read against the page sets its MODE on itself
- * (`.light`, `.dark` or `data-theme`, which inherit the page's theme variant) and takes the plain `fg` and `oq` steps.
- * The inverse SURFACE (`--kol-surface-inverse`, `--kol-surface-on-inverse`, `.bg-surface-inverse`) stays, as the
- * backup for a part that has to flip by itself.
- * ============================================================================= */
 
-/* ---- from kol-opacity.css: fg-inverse, fg-ab-inverse ---- */
 
 :root,
 :is([data-theme="light"], .light),
@@ -235,8 +221,6 @@
 .border-fg-ab-inverse-80 { border-color: var(--kol-fg-ab-inverse-80); }
 .border-fg-ab-inverse-88 { border-color: var(--kol-fg-ab-inverse-88); }
 .border-fg-ab-inverse-96 { border-color: var(--kol-fg-ab-inverse-96); }
-
-/* ---- from kol-opaque.css: oq-inverse, oq-ab-inverse ---- */
 
 :root,
 :is([data-theme="light"], .light),

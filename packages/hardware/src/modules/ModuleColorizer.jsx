@@ -4,10 +4,6 @@ import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import PanelKnob from '../value/Knob.jsx'
 
-/* THE COLORIZER MODULE'S FACE, from kol-fxr's `src/monitor/modules/math/ColorizerModule.jsx` (`ColorizerPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the engine,
- * the state and the patching. */
-
 /**
  * ModuleColorizer — The body of the Colorizer module. Sandin-IP-style colorizer: grayscale scalar in, palette gradient color out. The luma-keyer half of the Sandin pair is deliberately NOT a module — Comparator + Switch already compose it (see 08-slit-echo-dev). 8HP 1U.
  *

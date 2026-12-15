@@ -1,4 +1,3 @@
-/* Records for a card body: KOL's simple Table in real columns, or `empty` text when there are no rows. */
 import { Table } from '@kolkrabbi/kol-component'
 
 export default function RecordsTable({ columns, rows, empty = 'No data yet' }) {

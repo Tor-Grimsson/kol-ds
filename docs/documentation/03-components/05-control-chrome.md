@@ -313,17 +313,19 @@ Three deliberately distinct dropdown-ish triggers — do not merge, pick by cont
 
 ## Tone
 
+**Since 2026-12-13 a tone means one thing in both Styles** (plan-2026-12-13-tones-mean-one-thing; his *"why wouldnt color be 'accent' with primary as it always has been?"*). `primary` is the grey field fill on every control, the Button included, and is what a control with no tone draws; the colour is `tone="accent"` on a Button and a ButtonSplit (`variant="accent"` is the old spelling, and `tone="danger"` sits beside it; the reading behind this is [[../06-research/06-button-props|button props research]]). `secondary` is the page colour and `inverted` the ink on Kolbox as on Default. `grey` and `faint` are aliases of `primary`, `inverse` of `sunken`. The table below is the current set; the older paragraphs keep their history.
+
 **Seven tones, one mechanism** (tone-is-the-ground-axis, kol-client-olina 2026-09-03; the list is the user's — *"that is 6 tones right?"* — plus the line the first ticket dropped: *"I would like a tone for the primary surface, that could actually be called secondary"* (tone-secondary-is-inverse, theme 0.138.0: `secondary` paints the page surface, `inverted` is the text-colour fill Button's `secondary` variant always was; the variant's pixels did not move). `inverse` is not `inverted` — it is sunken's alias from 0.117.0, kept while one kol-website call passes it. Until theme 0.134.0 `toneClass` returned a class for `sunken` and nothing else, so `tone` had one value and the real ground vocabulary lived on Button's `variant` alone, re-invented by the control shell and the dropdown panel with paints that drifted.
 
 **Listed by depth** (user, 2026-09-26) — how far the fill sits from the page: `sunken` below it, `secondary` the page itself, then up to `inverted`. Dark theme reads darkest → brightest, light the same list the other way; `outline` and `ghost` paint no fill and sit apart. The names cross: tone `primary` paints `surface-secondary`, tone `secondary` paints `surface-primary`. Values: [[../01-foundations/13-tone-lookup|tone lookup]]; live: the showcase's `/foundations/tones` (surface × wash × tone).
 
 | tone | background | ink | hover · press |
 |---|---|---|---|
-| `sunken` | `surface-sunken` — below the page | `fg-96` | + `fg-04` · + `fg-08` (layered over the well) |
-| `secondary` | **`surface-primary`** — the page's own color | `surface-on-primary` | `oq-08` · `oq-16` |
-| `primary` | `surface-secondary` | `surface-on-primary` | `oq-08` · `oq-16` |
-| `grey` | `oq-12` | `surface-on-primary` | `oq-16` · `oq-24` |
-| `inverted` | `surface-on-primary` — the text color as fill | `surface-primary` (weight 500 on a Button) | `oq-inverse-40` · `oq-inverse-48`; on `variant="float"` the same fill at `--kol-app-hover-opacity`, pressed at `--kol-app-press-scale` |
+| `sunken` | `surface-sunken`, solid — below the page | `fg-96` | + `fg-04` · + `fg-08` (layered over the well) |
+| `secondary` | **`surface-primary`**, solid — the page's own color (not `surface-secondary`) | `surface-on-primary` | `oq-08` · `oq-16` |
+| `primary` | the field fill (`--kol-ui-field`), see-through: the ink at 4 to 8 % — the default's look (not `surface-primary`) | `surface-on-primary` | `ui-field-hover` · `ui-field-strong` |
+| `inverted` | `surface-on-primary`, solid — the text color as fill, in Kolbox too | `surface-primary` (weight 500 on a Button) | `oq-inverse-40` · `oq-inverse-48`; on `variant="float"` the same fill at `--kol-app-hover-opacity`, pressed at `--kol-app-press-scale` |
+| `accent` (Button, ButtonSplit) | `accent-primary`, solid — the theme's colour | `accent-on-primary` | `accent-primary-strong` |
 | `outline` | transparent, + 1px `oq-08` | `surface-on-primary` | `oq-02` (border to 25 % ink) · `oq-08` |
 | `ghost` | transparent | `oq-48` | `oq-04` · `oq-08` |
 

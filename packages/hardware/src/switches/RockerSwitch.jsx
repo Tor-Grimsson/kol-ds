@@ -23,7 +23,6 @@ export default function RockerSwitch({ on, onToggle }) {
         boxShadow: 'var(--kol-hw-shadow-rocker-well)',
       }}
     >
-      {/* Rocker paddle */}
       <div style={{
         position: 'absolute',
         left: 2,
@@ -45,7 +44,6 @@ export default function RockerSwitch({ on, onToggle }) {
         </span>
       </div>
 
-      {/* Static labels on housing: the micro role, fxr's 6px legend (plan-2026-12-09-fxr-forks-home 4.3) */}
       <span className="kol-hw-micro" style={{ position: 'absolute', top: 3, left: 0, right: 0, textAlign: 'center', color: on ? 'transparent' : 'var(--kol-ctl-hw-cap-edge)', pointerEvents: 'none' }}>I</span>
       <span className="kol-hw-micro" style={{ position: 'absolute', bottom: 3, left: 0, right: 0, textAlign: 'center', color: on ? 'var(--kol-ctl-hw-cap-edge)' : 'transparent', pointerEvents: 'none' }}>O</span>
     </div>

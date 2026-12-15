@@ -3,7 +3,6 @@ import { FindBar } from '@kolkrabbi/kol-component'
 
 export const stage = 'full'
 
-/* a document's find and replace (Folio on kolbox, 2026-11-22): a query with its count, replace beside it */
 export default function FindBarPreview() {
   const [query, setQuery] = useState('stratagem')
   const [replacement, setReplacement] = useState('plan')

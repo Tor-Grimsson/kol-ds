@@ -2,8 +2,6 @@ import { ChessPiece } from '@kolkrabbi/kol-chess'
 
 export const stage = 'hug'
 
-/* A handful of vector pieces from the default set — pure presentational,
- * driven only by `piece` / `color` props. */
 const PIECES = [
   { piece: 'king', color: 'white' },
   { piece: 'queen', color: 'black' },
@@ -13,9 +11,14 @@ const PIECES = [
 ]
 
 export default function ChessPiecePreview() {
+  const { piece, color } = PIECES[0]
+  return <ChessPiece piece={piece} color={color} size={72} />
+}
+
+export function examples() {
   return (
     <>
-      {PIECES.map(({ piece, color }) => (
+      {PIECES.slice(1).map(({ piece, color }) => (
         <ChessPiece key={`${color}-${piece}`} piece={piece} color={color} size={72} />
       ))}
     </>

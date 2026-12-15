@@ -3,7 +3,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import MobileThumbnail from '../atoms/MobileThumbnail.jsx'
 
 /**
- * MobileFileRow — A file or folder as a row on a phone. kol-fxr's MobileFileRow (lifted 2026-12-09): the cover
+ * MobileFileRow — A file or folder as a phone row. A file or folder as a row on a phone. kol-fxr's MobileFileRow (lifted 2026-12-09): the cover
  * (MobileThumbnail), the name (17 / 21) over its folder (15 / 18, muted), the star when starred; 64 tall, 16 apart. A tap
  * opens; a press held 500 ms asks for the row's menu (`onLongPress(rect)`, the row's box) and the tap that ends it opens
  * nothing.

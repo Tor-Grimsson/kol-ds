@@ -27,7 +27,6 @@
  *   variant         — 'default' (border-based chrome) |
  *                     'halo' (macOS-port double box-shadow halo). Halo
  *                     overrides `frame` since it provides its own ring.
- *                     'kolbox' and 'folio' are accepted and draw the default:
  *                     ONE SWATCH, ITS LOOK THE THEME'S (plan-2026-11-29-one-set-fold
  *                     W2 run 3; their branches are in _tmp/2026-11-29-one-set-fold/).
  *                     The selected chrome is the theme's too (`--kol-swatch-sel-border`,
@@ -54,13 +53,10 @@ const SIZE_CLASSES = {
   stretch: 'w-full h-full',
 }
 
-/* Named px sizes that track the control ladder — inline style, not a
- * utility class (package chrome never rides arbitrary utilities). */
 const NAMED_PX = {
-  'control-sm': 24, // kol-control-sm outer height — paint-bar swatch flush with sm input chrome
+  'control-sm': 24,
 }
 
-/* unset: no class, the theme's `--kol-swatch-r` (kol-theme `.kol-color-swatch`) */
 const RADIUS_CLASSES = {
   none:  'rounded-none',
   tight: 'rounded-[var(--kol-radius-2)]',
@@ -68,13 +64,6 @@ const RADIUS_CLASSES = {
   full:  'rounded-full',
 }
 
-/* The halo ring is THEME-AWARE. It was the literal `0 0 0 1px #000, 0 0 0 2px
- * #505050` carried in from the macOS port, which put a pure-black ring on a
- * rgb(250,250,250) page in light theme — measured by kol-fxr on the swatch
- * chips (`editor-set-is-behind-its-source`, 2026-09-03). These are the two
- * tokens its own SwatchControls draws, and in dark they resolve to ≈ the
- * port's original values, so the look the variant was named for is unchanged
- * where it was correct. */
 const HALO_SHADOW = '0 0 0 1px var(--kol-surface-primary), 0 0 0 2px var(--kol-fg-32)'
 
 export default function ColorSwatch({
@@ -101,17 +90,8 @@ export default function ColorSwatch({
   const isHalo  = variant === 'halo'
   const radiusCls = RADIUS_CLASSES[radius] ?? ''
 
-  /* Halo provides its own ring via box-shadow → no border classes.
-   * frame=false → consumer wants a borderless chip (e.g. swatch grids
-   * that tile edge-to-edge). */
   const showBorder = !isHalo && frame
 
-  /* Border policy:
-   *   default state (not selected) — no border, clean chip
-   *   selected                     — 2px border-fg-64 (the selection chrome)
-   *   halo variant                 — handled separately via box-shadow
-   * `frame` and `hoverable` are kept on the API but no longer drive a
-   * default-state border; they're advisory for future variants. */
   const cls = [
     'kol-color-swatch relative shrink-0 inline-flex overflow-hidden',
     radiusCls,

@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 10 across 7 files in 1 apps
-- **Weighted inbound:** 22★ across 7 edges — 1×4★ · 6×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-fxr`
+- **Real-world usages found:** 3 across 3 files in 1 apps
+- **Weighted inbound:** 9★ across 3 edges — 3×3★
 - **Used in:** kol-fxr
+- **Drawn by:** CommandOverlay, LayerRow, LeftRail, RailFind, RailPill, RailSchema, Rich, which reach kol-atlas, kol-branding, kol-foundry, kol-hq, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -12,13 +15,9 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 3 | `kol-fxr/src/editor/ui/LeftRail.jsx` |
-| 3 | 2 | `kol-fxr/src/writer/Rich.jsx` |
 | 3 | 1 | `kol-fxr/src/deck/RailDeckInserts.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/ui/Find.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/ui/RailInserts.jsx` |
 | 3 | 1 | `kol-fxr/src/typelab/LayersPanel.jsx` |
-| 3 | 1 | `kol-fxr/src/writer/EditorChrome.jsx` |
 
 ## Import
 
@@ -45,21 +44,8 @@ From `kol-fxr/src/typelab/LayersPanel.jsx`:
                   onClick={() => (l.active ? toggleHidden(ch) : ops.ghost(l.id))} data-layer-eye={l.name} />
 ```
 
-From `kol-fxr/src/writer/Rich.jsx`:
+From `kol-fxr/src/editor/ui/RailInserts.jsx`:
 
 ```jsx
-<TreeRow list key={s} size="sm" active={s === v} onClick={() => setV(s)} className="w-full"
-              label={<span style={{ fontFamily: `"${f}"`, fontWeight: parseInt(s, 10), fontStyle: s.endsWith('i') ? 'italic' : 'normal' }}>{styleName(s)}</span>} />
-```
-
-From `kol-fxr/src/editor/ui/Find.jsx`:
-
-```jsx
-<TreeRow list key={p.id} tree label={p.name} count={rows.length} expanded={open(p.id)} onClick={() => toggle(p.id)} onToggle={() => toggle(p.id)} data-find-page />
-```
-
-From `kol-fxr/src/editor/ui/LeftRail.jsx`:
-
-```jsx
-<TreeRow list key={l.id} tree icon={l.icon} label={l.label} depth={l.depth} expanded={l.open} active={l.selected} onClick={l.onClick} />
+<TreeRow list key={r.id} icon={r.icon} label={r.label} onClick={r.run} data-insert={r.id} className="h-6! [--kol-tree-row-title-weight:var(--kol-ui-list-row-weight)]" />
 ```

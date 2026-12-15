@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { pathD, nearestSegmentT, splitSegment } from '../hooks/pathMath.js'
 
-/* anchor · handle radius (px) per control step; the hit target rides a wider transparent ring */
 const RADII = { xs: [3.5, 2.5], sm: [4.5, 3], md: [5.5, 3.5] }
 const HIT = 6
 
@@ -52,7 +51,7 @@ export default function BezierPathEditor({
   accent,
 }) {
   const ref = useRef(null)
-  const drag = useRef(null) /* { i, part: 'anchor'|'hl'|'hr' } */
+  const drag = useRef(null)
   const [box, setBox] = useState({ w: 0, h: 0 })
   const [rA, rH] = RADII[size] ?? RADII.sm
 
@@ -64,11 +63,9 @@ export default function BezierPathEditor({
     return () => ro.disconnect()
   }, [])
 
-  /* the 0–1 square is inset by an anchor's reach, so a node on an edge draws whole */
   const pad = rA + 2
   const w = Math.max(1, box.w - pad * 2), h = Math.max(1, box.h - pad * 2)
   const pts = Array.isArray(value) ? value : []
-  /* normalised value → pathMath's absolute pixel nodes ({ x, y, in, out }) */
   const abs = pts.map((p) => ({
     x: pad + p.x * w, y: pad + p.y * h,
     in: p.hl ? { x: pad + (p.x + p.hl.x) * w, y: pad + (p.y + p.hl.y) * h } : null,
@@ -94,7 +91,7 @@ export default function BezierPathEditor({
     }
     e.preventDefault()
     drag.current = { i, part }
-    try { ref.current.setPointerCapture(e.pointerId) } catch { /* */ }
+    try { ref.current.setPointerCapture(e.pointerId) } catch {   }
   }
 
   const onMove = (e) => {
@@ -110,7 +107,7 @@ export default function BezierPathEditor({
 
   const onUp = (e) => {
     drag.current = null
-    try { ref.current.releasePointerCapture(e.pointerId) } catch { /* */ }
+    try { ref.current.releasePointerCapture(e.pointerId) } catch {   }
   }
 
   const onDoubleClick = (e) => {

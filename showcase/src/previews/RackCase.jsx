@@ -17,7 +17,6 @@ function Lfo({ label }) {
   )
 }
 
-/* A 40hp case: a 3U row with two modules and open rail beside them, and a 1U row under it. */
 export default function RackCasePreview() {
   return (
     <div className="overflow-x-auto">

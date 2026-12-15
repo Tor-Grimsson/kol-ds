@@ -29,13 +29,12 @@ const OWNED = /^\/(styles|foundations|icons|search|development|references$|quara
 async function waitFor(url, ms = 90000) {
   const end = Date.now() + ms
   while (Date.now() < end) {
-    try { if ((await fetch(url)).ok) return true } catch { /* not up yet */ }
+    try { if ((await fetch(url)).ok) return true } catch {   }
     await new Promise((r) => setTimeout(r, 300))
   }
   return false
 }
 
-/* runs IN the page — the right rail's own rule (ShellChrome useHeadings), h2 only */
 function read() {
   const main = document.getElementById('main') ?? document.querySelector('main')
   const links = [...new Set([...document.querySelectorAll('a[href^="/"]')].map((a) => a.getAttribute('href').split(/[?#]/)[0]))]
@@ -47,7 +46,7 @@ function read() {
   return { links, sections }
 }
 
-for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { try { process.kill(-server.pid, 'SIGTERM') } catch { /* gone */ } process.exit(1) })
+for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { try { process.kill(-server.pid, 'SIGTERM') } catch {   } process.exit(1) })
 const server = spawn('pnpm', ['--filter', 'showcase', 'exec', 'vite', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], { cwd: ROOT, detached: true, stdio: 'ignore' })
 const out = {}
 try {
@@ -69,7 +68,6 @@ try {
         await p.waitForTimeout(900)
         const once = () => p.evaluate(read)
         const { links, sections } = await once().catch(async () => { await p.waitForTimeout(1500); return once() })
-        /* the page that answered, in case the route redirected */
         const at = new URL(p.url()).pathname
         if (at === href && sections.length > 1) out[href] = sections
         for (const l of links) if (!seen.has(l) && OWNED.test(l) && !/^\/references\/./.test(l)) { seen.add(l); queue.push(l) }
@@ -87,5 +85,5 @@ try {
   console.error(`sections: failed — ${e.message.split('\n')[0]}`)
   process.exitCode = 1
 } finally {
-  try { process.kill(-server.pid, 'SIGTERM') } catch { /* already gone */ }
+  try { process.kill(-server.pid, 'SIGTERM') } catch {   }
 }

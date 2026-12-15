@@ -80,6 +80,7 @@ The bound is a `max-height`, never an `aspect-ratio`. The two are not the same f
 
 ## Gotchas
 
+- **A page for every place.** A new place in an app's switcher gets a page in [[../../documentation/09-apps/INDEX|Apps]]; `pnpm validate:app-pages` fails without it.
 - **`publicDir`.** ARCHITECTURE §7 gives this repo exactly one `public/`, at the root, reached by each app's Vite config. An app at `apps/x/` is one level deeper than the two workspaces that predate the tier — the relative path is not the same one they use.
 - **The workspace glob.** `apps/*` must be in `pnpm-workspace.yaml` or the app is invisible to the workspace and its `@kolkrabbi/*` deps resolve from the registry instead of the source — silently, and it will look like it works.
 - **Repo gates.** The validators in `pnpm validate` were written when this repo had two tiers. Check whether a new one needs teaching about `apps/` rather than assuming it passes.

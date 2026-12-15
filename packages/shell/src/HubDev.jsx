@@ -5,7 +5,7 @@ import PageShell from './PageShell.jsx'
 /* taxonomy-ok: organism — nests PageShell (relative) + kol-component's PageHeader / TabsRow */
 
 const read = (key, fallback) => { try { return localStorage.getItem(key) ?? fallback } catch { return fallback } }
-const write = (key, value) => { try { localStorage.setItem(key, value) } catch { /* private mode: the tab just resets */ } }
+const write = (key, value) => { try { localStorage.setItem(key, value) } catch {   } }
 
 /**
  * HubDev — A hub's development page. The one rail row for everything that is not the app yet: experiments,
@@ -34,8 +34,6 @@ export default function HubDev({ tabs = [], title = 'Dev', subtitle = 'Experimen
     <PageShell className="gap-6">
       <PageHeader level="app" title={title} subtitle={subtitle} />
       {tabs.length > 1 && (
-        /* chip tabs — the ones ui.kolkrabbi.io's component pages use — and nothing between them and the
-         * content (HubDevChrome, kol-monitor 2026-10-18 — user: *"why are we puttin sub description below the tabs?"*) */
         <TabsRow variant="chip" tabs={tabs.map(({ value, label }) => ({ value, label }))} value={active?.value} onChange={pick} ariaLabel={title} />
       )}
       {active && <div className="min-w-0">{active.content}</div>}

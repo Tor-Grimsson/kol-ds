@@ -84,7 +84,6 @@ export default function StudioCreate({
   const gridRef = useRef(null)
   const editable = !!(header.onTitleChange || header.onSubtitleChange)
 
-  /* the canvas view: the consumer's when passed, else this page's — the zoom readout reads and writes it either way */
   const [ownView, setOwnView] = useState(defaultView ?? { zoom: 1, x: 0, y: 0 })
   const v = view ?? ownView
   const setV = useCallback((next) => {
@@ -97,14 +96,9 @@ export default function StudioCreate({
   const zoomEditing = useRef(false)
   useEffect(() => { if (!zoomEditing.current) setZoomInput(String(Math.round(v.zoom * 100))) }, [v.zoom])
 
-  /* the exclusive groups, by key; the flag stays here */
   const exclusive = partGroups.filter((g) => g.exclusive).map((g) => g.key)
   const groups = partGroups.map(({ exclusive: _x, ...g }) => g)
 
-  /* THE PAGE MASTHEAD, EDITABLE (review 2, § 7.3 — *"create page both desktop and mobile is using a different header than all
-   * other pages?"*): both fields wear `SECTION_TEXT_LEVELS.app`'s own classes — the title's and the lede's — with no
-   * height or line-height of their own, inside `PageHeader level="app"`, so an uneditable Create and Library's masthead
-   * are the same header; editing shows only the caret and the underline */
   const titleCls = SECTION_TEXT_LEVELS.app.title
   const ledeCls = SECTION_TEXT_LEVELS.app.lede
   const field = (value, onChange, cls) => (
@@ -117,28 +111,19 @@ export default function StudioCreate({
       onKeyDown={(e) => { if (e.key === 'Enter') setEditing(false) }}
       readOnly={!editing}
       className={`block p-0 bg-transparent text-inherit outline-none border-none ${cls}`}
-      /* `1lh` — the class's own line-height: an input otherwise sizes to the font's metrics (69 for the 60 title) */
       style={{ width: `${String(value ?? '').length + 1}ch`, height: '1lh', cursor: editing ? 'text' : 'default', boxShadow: editing ? 'inset 0 -1px 0 var(--kol-fg-12)' : 'none', caretColor: editing ? 'auto' : 'transparent', pointerEvents: editing ? 'auto' : 'none' }}
     />
   )
 
-  /* INSERT is its own control, never the card's click (monitor, user 2026-09-02): the card opens the part's page. It is
-   * the card's and the row's `actions` slot — the plate, where an app card carries its cog and trash (review 2, § 3.1:
-   * *"someone attached an insert to the end of a random card"*) */
   const insert = (part) => onPlace ? (
     <ActionButton chrome="inline" size="sm" icon="plus" label="Insert" onAction={(e) => { e?.stopPropagation(); onPlace(part) }} />
   ) : undefined
   const [cols, setCols] = useState(null)
-  /* a phone gets the rows alone, no LIST GRID line — CatalogPage's `phoneLayout` rule, the same step (768) */
   const phoneRows = useMediaQuery('(max-width: 767px)')
 
   return (
-    /* Create sits on the app tier's fg-02 wash and holds still on both views: the case is a fixed canvas, the parts scroll in their own region */
     <PageShell mode="fixed" className={className} style={{ '--kol-shell-page-wash': 'var(--kol-fg-02)', '--kol-catalog-n': cols ?? undefined, position: 'relative', isolation: 'isolate', ...style }}>
-      {/* the dot grid on the WHOLE page — over the wash, under the chrome, the padding ignored; CanvasStudio drives it
-        * through gridRef so it rides the zoom and the pan (monitor, user 2026-08-27) */}
       {page === 'case' && showCase && <div ref={gridRef} aria-hidden style={{ position: 'absolute', inset: 0, zIndex: -1, pointerEvents: 'none' }} />}
-      {/* the chrome floats ABOVE the canvas: the case runs under the masthead and the filter row (monitor, 2026-09-02) */}
       <div style={{ position: 'relative', zIndex: 'var(--kol-z-sticky)' }}>
         <PageHeader
           level="app"
@@ -157,8 +142,6 @@ export default function StudioCreate({
           mutuallyExclusiveFilters={exclusive}
           showCountOnlyWhenFiltering
           headerActions={editable ? (
-            /* BARE, as the filter and the search beside it (user 2026-10-23: *"icon frame with background color? breaks
-             * consistency"*) — IconFrame nav, 16 in the 32 box; the press keeps the title's focus, the click toggles */
             <IconFrame
               name="edit"
               variant="nav"
@@ -188,7 +171,6 @@ export default function StudioCreate({
                   {caseControls}
                   {caseControls && <Divider className="mb-4" />}
                   {showCase && (canvas ? canvas({ gridRef, view: v, onViewChange: setV }) : (
-                    /* the canvas is the whole page: the case is never cut by the viewport's box (monitor, 2026-09-02) */
                     <CanvasStudio gridRef={gridRef} view={v} onViewChange={setV} style={{ flex: 1, margin: '0 calc(var(--kol-shell-page-pad) * -1)', overflow: 'visible' }}>
                       {children}
                     </CanvasStudio>
@@ -196,22 +178,13 @@ export default function StudioCreate({
                 </div>
               )
             }
-            /* ONE CARD FOR THE SET (user 2026-10-23: *"why are we using a different card for PARTS? when file has so many
-             * props"*): a part is the `app` card and row, the files' own — no verbs, so no cog or trash; INSERT is the
-             * plate's action. On `CatalogGrid`, the Catalog's own grid, six at most, the list three across */
             return (
-              /* the parts scroll in their own region — the page holds still on both views (user 2026-10-23). ONE MENU AND
-               * ONE RAIL for the parts too (0.78.1): a part is the Library's card — every field and icon — so its cog opens
-               * the same file rail and its right-click the same menu CatalogPage mounts */
               <AppItemMenuProvider>
               <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', paddingBottom: 'calc(var(--kol-spacing-6) + var(--kol-shell-bar-clear, 0px))' }}>
               <CatalogGrid layout={layout} onColumns={setCols} listColumns={3}>
                 {items.map((part) => {
                   const { key, ...props } = toCard ? toCard(part, { layout }) : { title: part.title ?? part.name }
                   const k = key ?? part.id ?? part.name
-                  /* INSERT rides the one card (2026-10-24): the cover's other corner on a card, before the plate on a row —
-                   * the part keeps every field and icon the Library's card has; `insert` (the plate action) is the shape a
-                   * card without a plate still takes */
                   const place = onPlace ? { onInsert: () => onPlace(part) } : {}
                   const item = layout === 'grid'
                     ? <ContentCard key={onPartPointerDown ? undefined : k} variant="app" {...props} {...place} actions={props.verbs || props.onTags ? undefined : insert(part)} />
@@ -225,9 +198,7 @@ export default function StudioCreate({
           }}
         />
 
-        {/* the bottom bar — the zoom readout is the canvas's; the right side is the consumer's (monitor: rows, HP, the case preview) */}
         {page === 'case' && (
-          /* above the phone bar or pill when the shell draws one (`--kol-shell-bar-h`, 2026-10-23: it sat under the bar) */
           <div className="fixed flex items-center justify-between" style={{ bottom: 'calc(var(--kol-shell-bar-h, 0px) + var(--kol-shell-bar-clear, 0px) + 24px)', left: 'calc(var(--kol-shell-rail-width, 0px) + 24px)', right: 24, zIndex: 'var(--kol-z-sticky)' }}>
             <div className="flex items-center gap-2">
               <span onClick={() => applyZoom((z) => z - 0.1)} className="kol-helper-12 text-fg-48 hover:text-fg-96 cursor-pointer select-none">−</span>
@@ -266,8 +237,6 @@ export default function StudioCreate({
   )
 }
 
-/* a bar button for `caseActions` — monitor's rows / HP / case-preview toggles wear this; exported so a consumer
- * writes the three in one line each */
 export function StudioCreateAction({ icon, label, onClick, pressed }) {
   return (
     <button

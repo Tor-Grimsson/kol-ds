@@ -1,5 +1,3 @@
-/* A chart (`children`) over a legend row of `items` `{ key, label, color, value? }`, 24 apart. Without items the row
- * is kept, empty and invisible, so switching a card between a legended and a plain chart never changes its height. */
 export default function ChartWithLegend({ items, children }) {
   return (
     <div className="flex flex-col gap-5 flex-1 min-h-0">

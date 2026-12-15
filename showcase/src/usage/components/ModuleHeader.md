@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-hardware`
 - **Category:** panel
-- **Real-world usages found:** 2 across 2 files in 2 apps
-- **Weighted inbound:** 6★ across 2 edges — 2×3★
-- **Used in:** kol-fxr, kol-monitor
+- **Family:** Hardware
+- **Tags:** `family/hardware` `used-by/kol-monitor`
+- **Real-world usages found:** 1 across 1 files in 1 apps
+- **Weighted inbound:** 3★ across 1 edges — 1×3★
+- **Used in:** kol-monitor
+- **Drawn by:** ModuleFrame, which reach kol-fxr
 
 ## Who depends on this
 
@@ -12,7 +15,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-fxr/src/monitor/modules/utility/ModuleFrame.jsx` |
 | 3 | 1 | `kol-monitor/src/modules/utility/ModuleFrame.jsx` |
 
 ## Import
@@ -23,7 +25,7 @@ import { ModuleHeader } from '@kolkrabbi/kol-hardware'
 
 ## Real usage
 
-From `kol-fxr/src/monitor/modules/utility/ModuleFrame.jsx`:
+From `kol-monitor/src/modules/utility/ModuleFrame.jsx`:
 
 ```jsx
 <ModuleHeader label={label} enabled={enabled} onToggle={onToggle} powered={powered}

@@ -48,8 +48,6 @@ A link is the text's own, and \`inline code\` sits in the line.
 `
 const TOC = [...SOURCE.matchAll(/^#{2,3} (.+)$/gm)].map((m) => ({ id: headingId(m[1]), label: m[1] }))
 
-/* the page as an app draws it: the one reading page (ReaderPage) on the `article` style, no left rail; 720 high so the
-   column scrolls inside the stage (plan-2026-12-08-ds-owns-the-ui 3.4) */
 export default function ArticleSet() {
   return (
     <div className="flex h-[720px] w-full bg-surface-primary">

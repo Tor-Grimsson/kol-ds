@@ -95,7 +95,7 @@ export function compileExpression(expr, { bus = [] } = {}) {
         } catch { return last }
       },
     }
-  } catch { /* FAIL */ }
+  } catch {   }
   cache.set(key, entry)
   return entry
 }

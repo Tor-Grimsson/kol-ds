@@ -2,6 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-content`
 - **Category:** flat
+- **Family:** Website
+- **Tags:** `family/website` `used-by/kol-website`
+- **Origin:** `kol-monorepo/apps/web/src/components/layout/Navbar.jsx#L10-L147`
 - **Real-world usages found:** 2 across 2 files in 1 apps
 - **Weighted inbound:** 6★ across 2 edges — 2×3★
 - **Used in:** kol-website
@@ -12,7 +15,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-website/apps/web/src/components/layout/website/Navbar.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src-c/components/layout/website/Navbar.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/site.jsx` |
 
 ## Import
@@ -36,7 +39,7 @@ From `kol-website/apps/web/src/site.jsx`:
     />
 ```
 
-From `kol-website/apps/web/src/components/layout/website/Navbar.jsx`:
+From `kol-website/apps/foundry/src-c/components/layout/website/Navbar.jsx`:
 
 ```jsx
 <WorkViewToggle />

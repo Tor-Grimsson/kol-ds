@@ -1,5 +1,3 @@
-/* The change between two numbers as a percent with an arrow, green when it is the good way (`lowerIsBetter` flips it).
- * Renders nothing without `then`. */
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 export default function ChangeBadge({ now, then, lowerIsBetter }) {

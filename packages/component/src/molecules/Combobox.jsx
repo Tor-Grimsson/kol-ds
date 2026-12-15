@@ -16,7 +16,6 @@ import { PopoverPanel, usePopover } from '../utilities/Popover.jsx'
  * `value` instead of setting the field; the caller clears the field. Without it, Enter does nothing, as before.
  */
 
-/* the row Dropdown sets at sm (Dropdown.jsx ROW.sm) */
 const ROW_SM = 'kol-mono-12 px-2 h-[var(--kol-ctl-sm)]'
 
 export default function Combobox({ value, onChange, onCommit, options = [], placeholder, ariaLabel, className = '', size = 'sm' }) {
@@ -34,7 +33,7 @@ export default function Combobox({ value, onChange, onCommit, options = [], plac
   const q = value.toLowerCase()
   const shown = options.filter((o) => o.label.toLowerCase().includes(q) || o.value.toLowerCase().includes(q)).slice(0, 50)
   return (
-    <div ref={popover.refs.setReference} className={`kol-combobox relative ${className}`}>
+    <div ref={popover.refs.setReference} className={`kol-combobox relative flex ${className}`}>
       <SearchInput
         className="w-full"
         variant="outline"
@@ -50,7 +49,6 @@ export default function Combobox({ value, onChange, onCommit, options = [], plac
       <PopoverPanel popover={popover} panel={false} focus={false} className="kol-menu-panel kol-menu-panel--fused" style={{ '--kol-dd-max-rows': 8, '--kol-dd-row-h': 'var(--kol-ctl-sm)' }}>
         <div className="kol-dd-div" />
         <div className="kol-dd-list" role="listbox">
-          {/* the rows are MenuList's, as every menu's (plan-2026-12-06-media-kolbox 8.2) */}
           <MenuList items={shown.map((o) => ({ key: o.value, label: o.label, hover: false, size: 'sm', rowClass: ROW_SM, onClick: () => { if (onCommit) onCommit(o.value); else onChange(o.value); setOpen(false) } }))} />
           {!shown.length && <div className={`${ROW_SM} flex items-center text-meta`}>No matches</div>}
         </div>

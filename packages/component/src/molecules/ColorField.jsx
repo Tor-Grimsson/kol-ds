@@ -24,7 +24,7 @@ export default function ColorField({ label, value, onClick, swatchFrame = true, 
     >
       <ColorSwatch hex={value} size={24} radius="sm" frame={swatchFrame} />
       <span className="flex-1 min-w-0 truncate font-[family-name:var(--kol-font-family-sans)] text-[13px] leading-none text-fg-emphasis">{label}</span>
-      <span className="shrink-0 font-mono text-[11px] leading-none uppercase text-body">{value}</span>
+      <span className="shrink-0 font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[11px] leading-none uppercase text-body">{value}</span>
     </El>
   )
 }

@@ -3,10 +3,6 @@ import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import PanelKnob from '../value/Knob.jsx'
 
-/* THE MIXER MODULE'S FACE, from kol-fxr's `src/monitor/modules/math/MixerModule.jsx` (`MixerPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the engine,
- * the state and the patching. */
-
 /**
  * ModuleMixer — The body of the Mixer module. 4-channel signal mixer 8HP
  *
@@ -41,7 +37,6 @@ export default function ModuleMixer({ la, lb, lc, ld, onLaChange, onLbChange, on
       justifyContent: 'space-between', height: '100%', paddingBlock: 4, paddingInline: 0,
     }}>
 
-      {/* 4 rows: input jack + level knob */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
         <LabeledJack {...kit} type="in" port="a" moduleId={id} active={aConnected} signalRef={aRef} label="a" />
         <Knob value={la} onChange={onLaChange} label="a" />
@@ -59,7 +54,6 @@ export default function ModuleMixer({ la, lb, lc, ld, onLaChange, onLbChange, on
         <Knob value={ld} onChange={onLdChange} label="d" />
       </div>
 
-      {/* Output */}
       <LabeledJack {...kit} type="out" port="out" moduleId={id} signalRef={outRef} label="out" />
     </div>
   )

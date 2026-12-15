@@ -3,7 +3,7 @@ title: Foundations
 type: index
 status: active
 created: 2026-08-01
-updated: 2026-09-03
+updated: 2026-12-13
 description: The values every component is built from
 tags:
   - domain/tokens
@@ -38,3 +38,5 @@ CSS (`pnpm lookups`) — never hand-edit one.
 | [[15-type-ramp\|Type ramp]] | — | Draft: the size ramp every text style picks a step from |
 | [[16-type-references\|Type references]] | — | Draft: how Material, Atlassian, Tailwind and Carbon build their type scales |
 | [[17-type-sets\|Type sets]] | — | Draft: the article, site and research sets, each role mapped to its ramp step |
+| [[19-styles\|The two Styles]] | — | Default and Kolbox side by side: colour in use, corners, control sizes, UI type and rich text, generated |
+| [[20-effects\|Effects]] | — | Every shadow and the glass in both Styles and both modes, and the shadows still typed in parts, generated |

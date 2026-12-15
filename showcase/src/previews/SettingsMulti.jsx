@@ -4,7 +4,6 @@ import { CONTROL_TONES, ALIGNS, toneWrap } from '../lib/controls.js'
 
 export const stage = 'sm'
 
-/* one Dropdown of toggling entries — the trigger reads N of M, the check icon marks the on ones */
 export const tones = CONTROL_TONES
 export const sizes = ['sm', 'md', 'lg', 'xs']
 

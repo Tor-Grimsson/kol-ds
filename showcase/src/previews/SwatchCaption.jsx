@@ -2,8 +2,6 @@ import { SwatchCaption } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-/* The text block under a swatch — name, value, meta. 'inline' is the tile's baseline row, 'stacked' the
- * lines one under the other; tone 'strong' is the grid cell's (name emphasised, truncating). */
 export const layouts = ['inline', 'stacked']
 
 export default function SwatchCaptionPreview({ layout = 'stacked' }) {

@@ -3,10 +3,6 @@ import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import PanelKnob from '../value/Knob.jsx'
 
-/* THE SCALEOFFSET MODULE'S FACE, from kol-fxr's `src/monitor/modules/math/ScaleOffsetModule.jsx` (`ScaleOffsetPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the engine,
- * the state and the patching. */
-
 /**
  * ModuleScaleOffset — The body of the ScaleOffset module. Multiply and offset a signal 4HP
  *

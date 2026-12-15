@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding`
 - **Real-world usages found:** 3 across 2 files in 1 apps
 - **Weighted inbound:** 6★ across 2 edges — 2×3★
 - **Used in:** kol-branding
+- **Drawn by:** IconPlate
 
 ## Who depends on this
 

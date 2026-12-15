@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 3 across 3 files in 3 apps
-- **Weighted inbound:** 9★ across 3 edges — 3×3★
-- **Used in:** kol-fxr, kol-monitor, kol-website
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-monitor`
+- **Real-world usages found:** 1 across 1 files in 1 apps
+- **Weighted inbound:** 3★ across 1 edges — 1×3★
+- **Used in:** kol-monitor
+- **Drawn by:** AppItemMenuProvider, MediaInspector, which reach kol-atlas, kol-branding, kol-fxr, kol-mirror, kol-website
 
 ## Who depends on this
 
@@ -12,9 +15,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 1 | `kol-fxr/src/editor/compose/CanvasArea.jsx` |
 | 3 | 1 | `kol-monitor/src/rack/ModuleMenu.jsx` |
-| 3 | 1 | `kol-website/apps/record/src/folio/FolioWrite.jsx` |
 
 ## Import
 
@@ -23,29 +24,6 @@ import { ContextMenu } from '@kolkrabbi/kol-component'
 ```
 
 ## Real usage
-
-From `kol-website/apps/record/src/folio/FolioWrite.jsx`:
-
-```jsx
-<ContextMenu at={ctx} items={ctx.items} onClose={closeCtx} />
-```
-
-From `kol-fxr/src/editor/compose/CanvasArea.jsx`:
-
-```jsx
-<ContextMenu menu={ctxMenu}>
-        {(layerId) => (
-          <CanvasMenuItems
-            layer={layerId ? findLayerDeep(layers, layerId) : null}
-            onClose={ctxMenu.close}
-            ops={{
-              select, duplicateLayer, removeLayer, toggleLayer, toggleLayerLock, updateLayer,
-              flattenSelected, releaseBoolean, flattenText, enterCrop, convertShapeToPath,
-              useAsMask, releaseMask, layerBelow,
-              undo, redo, canUndo, canRedo,
-            }}
-          />
-```
 
 From `kol-monitor/src/rack/ModuleMenu.jsx`:
 

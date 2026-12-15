@@ -32,7 +32,7 @@ export default function SettingsForm() {
       <Divider />
       <div className="flex items-center justify-end gap-2">
         <Button tone="ghost">Cancel</Button>
-        <Button tone="primary">Save changes</Button>
+        <Button tone="accent">Save changes</Button>
       </div>
     </div>
   )

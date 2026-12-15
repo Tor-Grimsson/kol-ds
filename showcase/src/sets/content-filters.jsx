@@ -11,15 +11,6 @@ export const meta = {
 }
 export const stage = 'full'
 
-/* The composition the content-card system exists for: nine cards in the
- * estate render under a content filter, each with its own hand-written
- * `layout === 'list' ? row : card` switch. Here the whole apparatus is
- * ContentFilters (filtering + the LIST/GRID strip) handing its layout to
- * ContentCollection, which renders ContentItems flipped by one prop.
- *
- * Per 06-content-card-system.md §7: the collection is passed TO renderItem —
- * ContentFilters builds no cards in. */
-
 const ITEMS = [
   { title: 'Kolkrabbi Identity', date: '15 Aug 2026', size: '2.4 MB', kind: 'image' },
   { title: 'poster-spread.png', date: '19 Jun 2026', size: '1.2 MB', kind: 'image' },

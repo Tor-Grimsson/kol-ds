@@ -1,15 +1,10 @@
 import { useState } from 'react'
 import { ActionButton, Button, ContentCard } from '@kolkrabbi/kol-component'
-/* a flat placeholder so the media (and its zoom step) has something to render */
 const bg = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><rect width="1600" height="900" fill="#6b7280"/></svg>')
 const img = <img src={bg} alt="" />
 
-/* the preview spans the panel (user 2026-10-22: "wrong width") — each variant keeps its own column count */
 export const stage = 'full'
 
-/* catalog's 2×2 expand — the GridCard behaviour the three catalog repos
- * (monitor · mirror · fxr) run on: click toggles, the info field + button are
- * the consumer's `expandedContent`. */
 function CatalogExpand() {
   const [open, setOpen] = useState(true)
   return (
@@ -36,7 +31,6 @@ function CatalogExpand() {
   )
 }
 
-/* `flip` (the print fold): `selected` turns the card, PrintGridCard's 3D turn */
 function CatalogFlip() {
   const [on, setOn] = useState(false)
   return <ContentCard variant="catalog" flip title="Poster 04" detail="A2 · click to turn" selected={on} onClick={() => setOn((v) => !v)} media={img} />
@@ -51,9 +45,6 @@ const S = {
 }
 
 const stop = (e) => { e.preventDefault(); e.stopPropagation() }
-/* the SLIDE card as CatalogPage's `shelf` preset builds it (toSlideCard) — download is the control ON
- * the cover, star (toggle) and trash (confirm) stand in the plate. The card the user went looking for
- * (2026-10-22: "the card that had the download gsap animation hover and icons for favorite, trash and download"). */
 const slide = (title, i) => (
   <ContentCard
     key={title}
@@ -73,21 +64,17 @@ const slide = (title, i) => (
   />
 )
 
-/* ONE VARIANT AT A TIME, IN THE PICKER (2026-10-09 — user: "just show default and give options to
- * variants, thats the rule"). The five content KINDS plus canvas (2026-10-22 — the picker listed the old
- * alias names, default · print · work · typeface, and had no slide). */
 export const variants = ['file', 'catalog', 'slide', 'article', 'showcase', 'canvas', 'record', 'folio']
 
-/* THE PROPS NO SPECIMEN SHOWED (2026-10-22, "missing properties"), as the third axis: `specimens` is the
- * variant's own set; every other state draws that prop on the picked variant */
 export const states = ['specimens', 'no cover', 'corner controls', 'fit', 'ratio', 'fade', 'back']
+
+const showcaseCard = <ContentCard variant="showcase" pad="sm" title={S.title} body={S.body} meta={S.date} media={img} />
+const canvasCard = <ContentCard variant="showcase" layout="canvas" title="Right Grotesk" body="6 styles" date="2024" href="#" onNavigate={(e) => e.preventDefault()} media={<div className="flex h-full w-full items-center justify-center kol-sans-display-01">Ðð</div>} reveal={<p className="text-auto-inverse kol-sans-heading-03 text-center">The quick brown fox jumps over the lazy dog</p>} />
 
 const grid = 'grid w-full grid-cols-3 items-start gap-4'
 const kind = (v) => (v === 'canvas' ? { variant: 'showcase', layout: 'canvas' } : { variant: v })
 const caption = (t) => <span className="kol-mono-12 text-meta">{t}</span>
 
-/* the record card that is picked, not entered, on a press (`onSelect`, `selected`), in a book's own shape (`ratio`): the
- * cover fills the card and the foot lies over its bottom edge; the star shows on hover, focus or selection */
 function PickedRecord() {
   const [on, setOn] = useState(true)
   const [starred, setStarred] = useState(false)
@@ -99,13 +86,9 @@ function Specimens({ variant }) {
     <div className={grid}>
       <ContentCard variant="file" title={S.title} date={S.date} size={S.size} />
       <ContentCard variant="file" selected title={S.title} date={S.date} size={S.size} />
-      {/* `bg` + `text` (contentcard-bg-and-text-props, 2026-09-03): `bg` writes `--kol-card-bg`,
-        * NOT a background — a `bg-*` utility loses to the property the hover step needs */}
       <ContentCard variant="file" bg="var(--kol-oq-48)" title={S.title} date={S.date} size={S.size} />
-      {/* `tone` (ContentCardRowTone, kol-fxr 2026-10-22): rest + hover from one tone bundle */}
-      <ContentCard variant="file" tone="grey" onClick={() => {}} title={S.title} date={S.date} size={S.size} />
+      <ContentCard variant="file" tone="primary" onClick={() => {}} title={S.title} date={S.date} size={S.size} />
       <ContentCard variant="file" tone="sunken" onClick={() => {}} title={S.title} date={S.date} size={S.size} />
-      {/* a long title truncates LEFT of the actions (FileCardTitleClearsActions, kol-fxr 2026-10-22) */}
       <ContentCard variant="file" title="Morph W 1791484577796 - a name far longer than the card" date={S.date} size={S.size}
         actions={<div className="flex flex-col justify-between"><ActionButton chrome="inline" size="sm" icon="settings" label="Settings" onAction={() => {}} /><ActionButton chrome="inline" size="sm" icon="trash" label="Delete" onAction={() => {}} /></div>} />
     </div>
@@ -113,7 +96,6 @@ function Specimens({ variant }) {
   if (variant === 'catalog') return (
     <div className="flex w-full flex-col gap-8">
       <div className={grid}>
-        {/* catalog + actions: the slot sits bottom-right of the plate on the two-value pad (ContentCardActionsInsetShorthand) */}
         <ContentCard variant="catalog" title={S.title} detail={S.body} actions={<span className="kol-helper-10 text-meta" data-card-action>INSERT ●</span>} />
         <CatalogFlip />
       </div>
@@ -123,34 +105,24 @@ function Specimens({ variant }) {
   if (variant === 'slide') return <div className={grid}>{['Kolkrabbi Identity', 'Brand Review', 'Q4 Plan'].map(slide)}</div>
   if (variant === 'article') return (
     <div className="flex w-full flex-col gap-8">
-      {/* the HERO — the featured card riding a page's fold: header row (label · meta chips), media
-        * on the 1.02 zoom step, display-03 title */}
       <ContentCard variant="article" hero label="Featured" meta={['15 Aug 2026', '5 min read']} kicker={S.kicker} title={S.title} body={S.body} tags={['design-system', 'type']} media={img} href="#" onNavigate={(e) => e.preventDefault()} />
       <div className={grid}>
-        {/* a titleClass override keeps the hover dim — the hook is behaviour, not voice; tags on a
-          * plain-surface card draw the `primary` chip (CardTagsNoVisibleFill) */}
         <ContentCard variant="article" title={S.title} kicker={S.kicker} body={S.body} date={S.date} size={S.size} tags={['design-system', 'type']} titleClass="kol-sans-display-03 uppercase truncate" href="#" onNavigate={(e) => e.preventDefault()} />
-        {/* article + bg + media: a grounded card must CLIP, so the still squares off with the plate (fixed 0.183.1) */}
         <ContentCard variant="article" bg="var(--kol-fg-04)" title={S.title} kicker={S.kicker} media={img} />
-        {/* `text` re-inks every slot, INCLUDING a `<slot>Class` override */}
         <ContentCard variant="article" text="meta" kickerClass="kol-sans-body-01" title={S.title} kicker={S.kicker} body={S.body} date={S.date} />
       </div>
     </div>
   )
-  if (variant === 'showcase') return <div className={grid}><ContentCard variant="showcase" pad="sm" title={S.title} body={S.body} meta={S.date} media={img} /></div>
-  /* canvas: `reveal` — on hover the plate + glyph fade out and the pangram fades in */
+  if (variant === 'showcase') return <div className={grid}>{showcaseCard}</div>
   return (
     <div className={grid}>
-      <ContentCard variant="showcase" layout="canvas" title="Right Grotesk" body="6 styles" date="2024" href="#" onNavigate={(e) => e.preventDefault()} media={<div className="flex h-full w-full items-center justify-center kol-sans-display-01">Ðð</div>} reveal={<p className="text-auto-inverse kol-sans-heading-03 text-center">The quick brown fox jumps over the lazy dog</p>} />
+      {canvasCard}
     </div>
   )
 }
 
-/* one prop on the picked variant, a cell per value */
-function PropState({ variant, state }) {
-  const k = kind(variant)
-  const text = { title: S.title, date: S.date, size: S.size }
-  const cells =
+const TEXT = { title: S.title, date: S.date, size: S.size }
+const cellsOf = (state) =>
     state === 'no cover' ? [
       ['media={false} · no cover', { media: false }],
       ['media omitted · placeholder', {}],
@@ -163,27 +135,42 @@ function PropState({ variant, state }) {
     ]
     : state === 'fit' ? ['cover', 'natural', 'compact'].map((f) => [`fit="${f}"`, { media: <img src={TALL} alt="" />, fit: f }])
     : state === 'ratio' ? ['1 / 1', '4 / 5', '16 / 9'].map((r) => [`ratio="${r}"`, { media: img, ratio: r }])
-    /* `back` (AppCardBackCover, 2026-10-24): the second cover on hover or focus; the three treatments are round 17's */
     : state === 'back' ? ['flip-image', 'flip-card', 'hover'].map((m) => [`back · backReveal="${m}"`, { media: img, back: TALL, backReveal: m, onClick: () => {} }])
     : [['fade · cover fades in', { media: img, fade: true }], ['no fade', { media: img }]]
+
+function FirstState({ variant, state }) {
+  return <ContentCard {...kind(variant)} {...TEXT} {...cellsOf(state)[0][1]} />
+}
+
+function PropState({ variant, state }) {
   return (
     <div className={grid}>
-      {cells.map(([label, props]) => (
+      {cellsOf(state).map(([label, props]) => (
         <div key={label} className="flex flex-col gap-2">
           {caption(label)}
-          <ContentCard {...k} {...text} {...props} />
+          <ContentCard {...kind(variant)} {...TEXT} {...props} />
         </div>
       ))}
     </div>
   )
 }
-/* a portrait cover, so `fit` has something to crop or letterbox */
 const TALL = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1000"><rect width="600" height="1000" fill="#6b7280"/><circle cx="300" cy="500" r="240" fill="#9ca3af"/></svg>')
 
+const one = (node) => <div className="mx-auto w-full max-w-xs">{node}</div>
 export default function ContentCardPreview({ variant = 'file', state = 'specimens' }) {
-  /* record (kolbox's FileCard, the card a `file` draws since plan-2026-11-29-one-set-fold W5) */
-  /* book (apps/folio's cover card, plan-2026-12-06-folio-home W1.1): the cover over its title, meta and label; the card links */
+  if (state !== 'specimens' && variant !== 'folio' && variant !== 'record') return one(<FirstState variant={variant} state={state} />)
+  if (variant === 'folio') return <div className="w-[198px]"><ContentCard variant="book" href="#" media={<div className="aspect-[201/282] w-full" style={{ background: '#a9c3d9' }} />} title="The Waves" meta="Virginia Woolf" label="Fiction" /></div>
+  if (variant === 'record') return <div className="w-[356px]"><ContentCard file={{ id: 'a', name: 'Composition 01', modified: Date.now() - 2 * 36e5, size: '1.2 MB', mark: { icon: 'desktop', label: 'Editor' } }} onDownload={() => {}} onSettings={() => {}} onRemove={() => {}} /></div>
+  if (variant === 'file') return one(<ContentCard variant="file" title={S.title} date={S.date} size={S.size} />)
+  if (variant === 'catalog') return one(<ContentCard variant="catalog" title={S.title} detail={S.body} />)
+  if (variant === 'slide') return one(slide('Kolkrabbi Identity', 0))
+  if (variant === 'article') return one(<ContentCard variant="article" title={S.title} kicker={S.kicker} body={S.body} date={S.date} size={S.size} media={img} href="#" onNavigate={(e) => e.preventDefault()} />)
+  return one(variant === 'canvas' ? canvasCard : showcaseCard)
+}
+
+export function examples({ variant = 'file', state = 'specimens' }) {
   if (variant === 'folio') return <div className="flex w-[420px] gap-6">{['The Waves', 'A Room of One’s Own'].map((t, i) => <ContentCard key={t} variant="book" href="#" media={<div className="aspect-[201/282] w-full" style={{ background: ['#a9c3d9', '#d9806b'][i] }} />} title={t} meta="Virginia Woolf" label="Fiction" />)}</div>
   if (variant === 'record') return <div className="flex items-start gap-4"><div className="w-[356px]"><ContentCard file={{ id: 'a', name: 'Composition 01', modified: Date.now() - 2 * 36e5, size: '1.2 MB', mark: { icon: 'desktop', label: 'Editor' } }} onDownload={() => {}} onSettings={() => {}} onRemove={() => {}} /></div><div className="w-[240px]"><PickedRecord /></div></div>
+  if (state === 'specimens' && (variant === 'showcase' || variant === 'canvas')) return null
   return state === 'specimens' ? <Specimens variant={variant} /> : <PropState variant={variant} state={state} />
 }

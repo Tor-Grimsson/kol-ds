@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 48 across 30 files in 4 apps
-- **Weighted inbound:** 93★ across 30 edges — 3×4★ · 27×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-website`
+- **Origin:** `kol-monorepo/packages/ui/src/molecules/ButtonGroup.jsx#L1-L51`
+- **Real-world usages found:** 36 across 21 files in 4 apps
+- **Weighted inbound:** 65★ across 21 edges — 2×4★ · 19×3★
 - **Used in:** kol-branding, kol-foundry, kol-fxr, kol-website
+- **Drawn by:** AlignmentGrid, CatalogLibrary, CatalogSearch, CompareGrid, EditBar, EffectBody, EffectChips, EffectSourceCard, EndPointSelect, EnvelopeGenerator, EnvelopeModeToggle, FontBar and 41 more, which reach kol-atlas, kol-hq, kol-mirror, kol-monitor
 
 ## Who depends on this
 
@@ -12,19 +16,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 5 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
-| 4 | 3 | `kol-fxr/src/deck/DeckSections.jsx` |
-| 4 | 3 | `kol-fxr/src/editor/shell/properties/Typography.jsx` |
+| 4 | 9 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
+| 4 | 3 | `kol-fxr/src/editor/labs/Generative.jsx` |
 | 3 | 2 | `kol-branding/packages/kol-deck/src/SlideInspector.jsx` |
-| 3 | 2 | `kol-fxr/src/editor/compose/inspectors/KineticPanel.jsx` |
-| 3 | 2 | `kol-fxr/src/editor/labs/Generative.jsx` |
-| 3 | 2 | `kol-fxr/src/editor/pages/Library.jsx` |
-| 3 | 2 | `kol-fxr/src/editor/randomiser/RailRandomiser.jsx` |
 | 3 | 2 | `kol-fxr/src/editor/shell/Properties.jsx` |
-| 3 | 2 | `kol-fxr/src/editor/shell/properties/Sections.jsx` |
-| 3 | 2 | `kol-fxr/src/editor/ui/PopoverStroke.jsx` |
-| 3 | 2 | `kol-fxr/src/typelab/LeftBar.jsx` |
-| … | | _18 more_ |
+| 3 | 2 | `kol-fxr/src/editor/shell/properties/Effects.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/shell/properties/Typography.jsx` |
+| 3 | 2 | `kol-website/apps/web/src/components/sections/foundry/FoundryNextKolbox.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-resume/src/components/LangToggle.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-resume/src/pages/CoverLetter.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/labs/Generate.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/labs/Params.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/pages/Home.jsx` |
+| … | | _9 more_ |
 
 ## Import
 
@@ -58,28 +62,22 @@ From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
                 </ButtonGroup>
 ```
 
-From `kol-fxr/src/editor/compose/inspectors/KineticPanel.jsx`:
+From `kol-fxr/src/editor/labs/Generate.jsx`:
 
 ```jsx
-<ButtonGroup layout="joined" size={cs} className="w-full"
-                options={[{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }]}
-                value={layer.themeInvert ? 'on' : 'off'}
-                onChange={(v) => applyTheme(layer.themeId ?? DEFAULT_THEME, v === 'on')}
-              />
+<ButtonGroup layout="wrap">
+          <Button tone="accent" className="flex-1" onClick={roll}>Randomize</Button>
+          <Button onClick={reset}>Reset</Button>
+        </ButtonGroup>
+      </ControlSection>
+    </>
 ```
 
-From `kol-website/apps/web/src/components/foundry/FoundryTypefaceDetails.jsx`:
+From `kol-website/apps/foundry/src/TypefacePageNext.jsx`:
 
 ```jsx
-<ButtonGroup align="center">
-      <Button tone="primary">Download Font</Button>
-      <Button tone="outline">View Specimen</Button>
-    </ButtonGroup>
-  ) : actions
-  return (
-    <section className={`w-full py-12 lg:py-16 ${className}`.trim()}>
-      <div className="max-w-[var(--kol-container-max)] mx-auto flex flex-col gap-8">
-        <SpecimenSectionHeader label={label} icon={icon} size="md" showDropdown={false} />
+<ButtonGroup layout="joined" variant="icons" tone="sunken"
+                      options={['left', 'center', 'right'].map((a) => ({ icon: `text-align-${a}`, ariaLabel: `Align ${a}`, pressed: align === a, onPress: () => setAlign(a) }))} />
 ```
 
 From `kol-branding/packages/kol-resume/src/pages/CoverLetter.jsx`:

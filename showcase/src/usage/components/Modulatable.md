@@ -2,6 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-hardware`
 - **Category:** value
+- **Family:** Hardware
+- **Tags:** `family/hardware` `used-by/kol-mirror`
 - **Real-world usages found:** 35 across 9 files in 1 apps
 - **Weighted inbound:** 32★ across 9 edges — 5×4★ · 4×3★
 - **Used in:** kol-mirror

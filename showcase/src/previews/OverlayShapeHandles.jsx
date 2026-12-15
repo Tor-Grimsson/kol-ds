@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import { OverlayShapeHandles } from '@kolkrabbi/kol-component'
 
-/* A star's three dots (kol-fxr's, plan-2026-12-09-fxr-forks-home 3.14): radius, ratio and count; a pressed dot shows
-   its tag. Plain px in a relative stage, scale 1; the host owns the geometry and the drag */
 export default function OverlayShapeHandlesPreview() {
   const [held, setHeld] = useState('count')
   const dots = [

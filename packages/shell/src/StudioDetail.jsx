@@ -34,7 +34,7 @@ import PageShell from './PageShell.jsx'
  *                             overlay with the whole file and its download
  * @param {ReactNode|{ src: string, alt?: string, contain?: boolean }} [preview]  the right column — an image (click
  *                             to expand) or the consumer's node (a rendered module front)
- * @param {Array}  [actions]   `[{ label, onClick, icon? }]` — the bottom row, DS `Button tone="grey" size="md"`
+ * @param {Array}  [actions]   `[{ label, onClick, icon? }]` — the bottom row, DS `Button tone="primary" size="md"`
  * @param {{ title: string, subtitle?: string }} [notFound]  draw the not-found masthead instead of the page
  * @param {string} [className] on the shell
  */
@@ -45,7 +45,6 @@ export default function StudioDetail({ back, title, subtitle, description, secti
   if (notFound) {
     return (
       <PageShell className={className}>
-        {/* the subtitle keeps the masthead on every other page's step; the requested id is the one fact the reader is missing */}
         <SectionText level="app" headline={notFound.title} body={notFound.subtitle} />
       </PageShell>
     )
@@ -67,8 +66,6 @@ export default function StudioDetail({ back, title, subtitle, description, secti
     <PageShell mode={narrow ? 'scroll' : 'fixed'} className={className}>
       <SectionText
         level="app"
-        /* Back — a text link in the eyebrow, history back; from Create it returns there, from Library to Library.
-         * The chevron is an Icon at the text's size, never a glyph character */
         eyebrow={<span onClick={goBack} className="kol-helper-12 text-fg-48 hover:text-fg-96 cursor-pointer select-none inline-flex items-center gap-1"><IconLoader name="chevron-left" size="1em" />{back?.label ?? 'Back'}</span>}
         headline={title}
         body={subtitle}
@@ -76,7 +73,6 @@ export default function StudioDetail({ back, title, subtitle, description, secti
       <Divider className="mb-6" />
 
       <div className="flex" style={{ flexDirection: narrow ? 'column' : 'row', gap: narrow ? 24 : 48, flex: 1, minHeight: 0 }}>
-        {/* the prose column */}
         <div className="flex flex-col justify-between" style={{ flex: 1, overflow: narrow ? 'visible' : 'auto', paddingTop: 4, paddingBottom: 4 }}>
           <div className="flex flex-col" style={{ gap: 32 }}>
             {sentences.length > 0 && (
@@ -94,7 +90,6 @@ export default function StudioDetail({ back, title, subtitle, description, secti
                   {sec.text != null
                     ? (Array.isArray(sec.text) ? sec.text : [sec.text]).map((t, i) => <div key={i} className="kol-mono-12 text-fg-48">{t}</div>)
                     : (sec.rows ?? []).map((row, i) => (
-                      /* kind · label · value · hint — below 768 the value takes its own line so the row never clips sideways */
                       <div key={i} className="flex" style={{ gap: 12, alignItems: 'baseline', flexWrap: narrow ? 'wrap' : 'nowrap' }}>
                         {row.kind != null && <span className="kol-mono-12 text-fg-32" style={{ width: 56, flexShrink: 0 }}>{row.kind}</span>}
                         <span className="kol-mono-12 text-fg-64" style={row.value != null ? { width: 72, flexShrink: 0 } : undefined}>{row.label}</span>
@@ -115,17 +110,15 @@ export default function StudioDetail({ back, title, subtitle, description, secti
           </div>
 
           {actions.length > 0 && (
-            /* the row clears the phone bar or pill when the shell draws one (`--kol-shell-bar-clear`, StudioCreate's rule) */
             <div className="flex flex-col" style={{ gap: 16, marginTop: 32, paddingBottom: 'var(--kol-shell-bar-clear, 0px)' }}>
               <Divider />
               <div className="flex" style={{ gap: 12 }}>
-                {actions.map((a) => <Button key={a.label} tone="grey" size="md" iconLeft={a.icon} onClick={a.onClick}>{a.label}</Button>)}
+                {actions.map((a) => <Button key={a.label} tone="primary" size="md" iconLeft={a.icon} onClick={a.onClick}>{a.label}</Button>)}
               </div>
             </div>
           )}
         </div>
 
-        {/* the preview column */}
         {preview && (
           image ? (
             <div
@@ -134,7 +127,7 @@ export default function StudioDetail({ back, title, subtitle, description, secti
               style={{ flex: narrow ? '0 0 auto' : '0 0 50%', order: narrow ? -1 : 0, height: narrow ? 160 : undefined, borderRadius: 4, padding: narrow ? 12 : 24 }}
             >
               <img src={image.src} alt={image.alt ?? ''} className="size-full" style={{ objectFit: image.contain ? 'contain' : 'cover' }} />
-              <div className="kol-detail-preview-overlay absolute inset-0 flex items-center justify-center" style={{ background: 'rgba(0,0,0,0.6)', opacity: 0, transition: 'opacity 0.2s' }}>
+              <div className="kol-detail-preview-overlay absolute inset-0 flex items-center justify-center" style={{ background: 'color-mix(in srgb, var(--kol-color-ab-black) 60%, transparent)', opacity: 0, transition: 'opacity 0.2s' }}>
                 <span className="kol-helper-12 text-fg-64">{narrow ? 'Tap to expand' : 'Click to expand'}</span>
               </div>
             </div>
@@ -145,13 +138,13 @@ export default function StudioDetail({ back, title, subtitle, description, secti
       </div>
 
       {fullView && image && (
-        <div onClick={() => setFullView(false)} className="fixed inset-0 flex items-center justify-center cursor-pointer" style={{ zIndex: 'var(--kol-z-modal)', background: 'rgba(0,0,0,0.9)' }}>
+        <div onClick={() => setFullView(false)} className="fixed inset-0 flex items-center justify-center cursor-pointer" style={{ zIndex: 'var(--kol-z-modal)', background: 'color-mix(in srgb, var(--kol-color-ab-black) 90%, transparent)' }}>
           <span onClick={(e) => { e.stopPropagation(); setFullView(false) }} className="kol-helper-12 text-fg-48 hover:text-fg-96 absolute cursor-pointer" style={{ top: 24, right: 24 }}>Close</span>
           <img src={image.src} alt={image.alt ?? ''} style={{ maxWidth: '90vw', maxHeight: '90vh', objectFit: 'contain' }} />
         </div>
       )}
       {codeView && code?.source && (
-        <div onClick={() => setCodeView(false)} className="fixed inset-0 flex items-center justify-center cursor-pointer" style={{ zIndex: 'var(--kol-z-modal)', background: 'rgba(0,0,0,0.9)' }}>
+        <div onClick={() => setCodeView(false)} className="fixed inset-0 flex items-center justify-center cursor-pointer" style={{ zIndex: 'var(--kol-z-modal)', background: 'color-mix(in srgb, var(--kol-color-ab-black) 90%, transparent)' }}>
           <div className="absolute flex items-center" style={{ top: 24, right: 24, gap: 16 }}>
             <span onClick={(e) => { e.stopPropagation(); downloadSource() }} className="kol-helper-12 text-fg-48 hover:text-fg-96 cursor-pointer">Download</span>
             <span onClick={(e) => { e.stopPropagation(); setCodeView(false) }} className="kol-helper-12 text-fg-48 hover:text-fg-96 cursor-pointer">Close</span>

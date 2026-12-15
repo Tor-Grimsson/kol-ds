@@ -4,14 +4,12 @@ import DocsCards from './DocsCards.jsx'
 
 /* taxonomy-ok: organism — a docs site's top rail, search field, front page and Copy page key, on KOL's Input, Button,
    TabsRow, Kbd and DocsCards */
-/* DocsSite: the parts of a docs site around ReaderPage and DocsRail, from kol-fxr's `src/docs/` (Rails.jsx and the front
-   page in DocsPage.jsx; kol-ds-ui plan-2026-12-09-fxr-forks-home 3.9). */
 
 /** DocsSearchField: the read-only field that opens the left rail's filter, ⌘K at its end.
  * @param {Function} onSearch  @param {string} [className] */
 export function DocsSearchField({ onSearch, className = '' }) {
   return (
-    <Input variant="kolbox" size="md" iconLeft="search" readOnly placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="Meta+K"
+    <Input size="md" iconLeft="search" readOnly placeholder="Search the docs" aria-label="Search the docs" aria-keyshortcuts="Meta+K"
       onClick={onSearch} onKeyDown={(e) => e.key === 'Enter' && onSearch()} slotRight={<Kbd size="sm">⌘K</Kbd>} className={className} />
   )
 }
@@ -27,10 +25,10 @@ export function DocsTopRail({ markSvg, name, home = '/docs', sections = [], curr
       <a href={home} aria-label={`${name} docs, home`} className="flex shrink-0 items-center gap-3 text-surface-on-primary no-underline">
         {markSvg && <span aria-hidden="true" className="size-8 [&>svg]:size-full" dangerouslySetInnerHTML={{ __html: markSvg }} />}
         <span className="font-[var(--kol-font-family-sans-compact)] text-xl leading-none font-medium">{name}</span>
-        <span className="rounded-[var(--kol-radius-2)] border border-(--kol-ui-line) px-1.5 py-0.5 font-mono text-[11px] text-oq-64 max-sm:hidden">Docs</span>
+        <span className="rounded-[var(--kol-radius-2)] border border-(--kol-ui-line) px-1.5 py-0.5 font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[11px] text-oq-64 max-sm:hidden">Docs</span>
       </a>
       <nav aria-label="Sections" className="max-lg:hidden">
-        <TabsRow variant="kolbox" size="md" tabs={sections.map(([label]) => ({ value: label, label }))} value={current}
+        <TabsRow variant="track" size="md" tabs={sections.map(([label]) => ({ value: label, label }))} value={current}
           onChange={(v) => onGo?.(sections.find(([label]) => label === v)[1])} className="bg-transparent!" />
       </nav>
       <div className="ml-auto flex items-center gap-4 max-md:gap-2">
@@ -50,7 +48,7 @@ export function DocsHome({ eyebrow = 'Docs', title, line, onSearch, sections = [
   return (
     <div data-markdown="docs">
       <section className="flex flex-col gap-5 py-12">
-        <p className="m-0 font-mono text-[11px] tracking-wider text-oq-64 uppercase">{eyebrow}</p>
+        <p className="m-0 font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[11px] tracking-wider text-oq-64 uppercase">{eyebrow}</p>
         <h1 id="page-top" className="m-0 font-[var(--kol-font-family-sans-compact)] text-5xl leading-none font-medium text-balance">{title}</h1>
         {line && <p className="m-0 max-w-120 text-base text-oq-64">{line}</p>}
         {onSearch && <DocsSearchField onSearch={onSearch} className="w-full max-w-90" />}

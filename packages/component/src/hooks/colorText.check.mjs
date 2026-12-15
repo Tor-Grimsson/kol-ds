@@ -1,4 +1,3 @@
-/* node colorText.check.mjs — PopoverPaint's format field: each format's text reads back as the colour */
 import assert from 'node:assert/strict'
 import { colorText, parseColor } from './colorText.js'
 import { hexToHsva, hsvaToHex } from './colorMath.js'

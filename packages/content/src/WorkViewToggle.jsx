@@ -7,7 +7,6 @@ import { SearchInput } from '@kolkrabbi/kol-component'
  * space-trading choreography. */
 
 const CUBIC_EASE = 'var(--kol-ease-house)'
-/* The pill uses a springier overshoot ease, distinct from CUBIC_EASE. */
 const PILL_EASE = 'cubic-bezier(0.34, 1.2, 0.64, 1)'
 
 /**
@@ -57,7 +56,6 @@ export default function WorkViewToggle({
 }) {
   const [open, setOpen] = useState(false)
 
-  /* SearchInput owns focus + Escape; clearing on close is this parent's call */
   const handleOpenChange = (next) => {
     setOpen(next)
     if (!next) onQuery?.('')
@@ -82,7 +80,6 @@ export default function WorkViewToggle({
 
   return (
     <div className={`flex items-center ${className}`.trim()}>
-      {/* Close button — appears when search is open */}
       <span
         className="inline-flex overflow-hidden flex-shrink-0"
         style={{ width: open ? 36 : 0, marginRight: open ? 12 : 0, opacity: open ? 1 : 0, transition: collapse }}
@@ -98,7 +95,6 @@ export default function WorkViewToggle({
         </button>
       </span>
 
-      {/* Toggle — collapses when search is open */}
       <div
         className="relative flex items-center rounded-full bg-fg-04 h-9 overflow-hidden"
         style={{ width: open ? 0 : 176, marginRight: open ? 0 : 12, opacity: open ? 0 : 1, transition: collapse }}
@@ -140,13 +136,6 @@ export default function WorkViewToggle({
         </button>
       </div>
 
-      {/* Search — the DS SearchInput in its expanding body plan */}
-      {/* 36 SQUARE, 16 GLYPH — measured off the live kolkrabbi.io/work, not
-        * inferred. The square matches its `h-9` siblings; the glyph does NOT
-        * match the 20px option icons, and that is deliberate on the shipped
-        * page: the search is a quieter affordance than the view it sits beside.
-        * I first reproduced this as 36/20 by taking the glyph size from the
-        * option icons instead of from the search itself. */}
       <SearchInput
         expanding
         size="lg"

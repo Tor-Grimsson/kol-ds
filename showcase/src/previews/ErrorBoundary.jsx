@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import { ErrorBoundary, Button } from '@kolkrabbi/kol-component'
 
-/* Bomb — throws during render once armed, so the boundary's fallback shows.
- * Reset unmounts/remounts it, so "Try again" genuinely recovers. */
 function Bomb() {
   const [armed, setArmed] = useState(false)
   if (armed) throw new Error('Preview crash: the bomb went off')

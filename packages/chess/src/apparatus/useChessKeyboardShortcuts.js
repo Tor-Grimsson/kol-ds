@@ -20,7 +20,6 @@ export default function useChessKeyboardShortcuts() {
 
   useEffect(() => {
     const handleKeyDown = (event) => {
-      // Don't intercept if user is typing in an input
       if (event.target.tagName === 'INPUT' || event.target.tagName === 'TEXTAREA') {
         return
       }

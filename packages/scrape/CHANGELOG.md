@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-scrape
 
+## 0.1.1 — 2026-12-13
+
+- Comments out: every comment the no-comments rule does not allow is gone (`docs/operations/11-development-rules/01-no-comments.md`); the code is unchanged.
+
 ## 0.1.0
 
 ### Minor Changes

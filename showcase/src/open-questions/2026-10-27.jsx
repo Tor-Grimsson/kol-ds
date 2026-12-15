@@ -2,16 +2,6 @@ import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
 import { Button } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
-/* Round 20 — one row geometry for both nav rails (user 2026-10-27, on the app and site presets side by side: *"Im just
- * wondering why the div structure and padding is so wildly different in setup?"*). `NavRail preset="site"` is kol-framework's
- * `SideNav` carried class-for-class (2026-10-22), so the two presets are two rails under one name: the app row is 32px
- * Buttons in the rail's 8px pad, the chevron its own 32 button with a 16 glyph; the site row is CSS padding (20 left, 40
- * right), a 16 glyph in a 20 span, the chevron a bare 12 glyph pinned 12 from the edge, its pages on --kol-pad-chrome-x.
- * The recommendation: the site rail's tree on the app rail's row. Specimens are the rails' own markup and classes, drawn
- * static so neither rail's root-level state (the grab, `data-sidenav`) touches this page.
- * ANSWERED 2026-10-27 — REJECTED (user: *"whats the point of having SITE if it looks exactly like app??? also children are super
- * spaced"*, *"my original point was just that there was a bit padding right missing"*). The site rail keeps its own look; the
- * ask was the chevron's right inset alone. */
 export const meta = {
   round: 20,
   date: '2026-10-27',
@@ -21,7 +11,6 @@ export const meta = {
 
 const ink = { color: 'var(--kol-oq-96)' }
 
-/* the app rail's row, as NavRail's RailItem draws it */
 function AppRow({ icon, label, chevron, depth = 0, children }) {
   return (
     <div className="flex items-center gap-3 w-full overflow-hidden shrink-0" style={depth ? { paddingLeft: depth * 38 } : undefined}>
@@ -52,7 +41,6 @@ function AppCurrent() {
   )
 }
 
-/* the site rail's tree, in NavRailSite's classes */
 function SiteCurrent() {
   const glyph = (name) => (
     <span className="kol-sidenav-hop-icon inline-flex items-center justify-center w-5 h-5 shrink-0" aria-hidden="true"><IconLoader name={name} size={16} /></span>
@@ -85,8 +73,6 @@ function SiteCurrent() {
   )
 }
 
-/* the same tree on the app rail's row: glyph step, label column, chevron button; the pages and the group on the label
- * column (the 8 pad + the 32 step + the 12 gap = 52), on the expanded group's sm step and 4 gap */
 function SiteProposed() {
   const page = (l) => (
     <div key={l} className="flex h-[26px] items-center w-full" style={{ paddingLeft: 44 }}>

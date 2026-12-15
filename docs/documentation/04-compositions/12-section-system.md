@@ -51,7 +51,7 @@ Every section takes **`background`** — a named surface (`primary` · `secondar
 | `SectionCta` | `CtaGlobal` | `editorial`: display wordmark beside stacked label-over-value rows, each a `SectionText` · `centered`: rule · heading · mono line · Buttons (was FoundryCTA) |
 | `SectionFaq` | new | `SectionText` header over `Accordion` `{ q, a }` items; `singleOpen` optional |
 | `SectionNewsletter` | `NewsletterBand` | `SectionText` (centred) over the email form — Input + Button + aria-live status line — in its children slot; `title` → `headline`, `description` → `body` (2026-08-27) |
-| `InspectorSection` | `Section` | the inspector's label + stack (+ `divided`); renamed so it stops sitting inside this family's rail |
+| `LabeledControlSection variant="inspector"` | `Section`, `InspectorSection` | the inspector's label + stack (+ `divided`); renamed so it stops sitting inside this family's rail, folded into LabeledControlSection 2026-12-13 |
 
 Every old name stays exported as an **alias** — same render, old prop names mapped (`kicker` → `eyebrow`, `title` → `headline`, `titleSize` → `headlineSize`, `ctas` → `actions`, `mediaAspect` → `ratio`, `headerLabel` / `headerDescription` → `headline` / `body`) — with `@deprecated` in source and removal at the next major. The four existing organisms were rebuilt for parity, not redesigned.
 

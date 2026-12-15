@@ -23,9 +23,6 @@ function useCoarsePointer() {
   return coarse
 }
 
-// ── Firework ────────────────────────────────────────────────────────
-
-// Type A — cross burst (original)
 const framesA = [
   [
     '    *    ',
@@ -64,7 +61,6 @@ const framesA = [
   ],
 ]
 
-// Type B — ring burst
 const framesB = [
   [
     '  ░░░░░  ',
@@ -103,7 +99,6 @@ const framesB = [
   ],
 ]
 
-// Type C — diamond scatter
 const framesC = [
   [
     '    ◆    ',
@@ -149,14 +144,6 @@ function Firework({ x, y, type, onDone }) {
   const frames = allFrameSets[type]
 
   useEffect(() => {
-    // Advance frames on a clock; report completion from an effect. `onDone` used
-    // to be called inside the setFrame updater — React runs updaters during the
-    // child's render, so the parent's setFireworks fired mid-render ("Cannot
-    // update a component (AsciiCursorOverlay) while rendering Firework") on every
-    // burst. The updater also restarted the interval on each parent re-render
-    // (onDone is a fresh closure per render), stalling the burst while the
-    // cursor moved. (kolkrabbi.io's mobile audit 2026-08-25, lost in the DS copy —
-    // AsciiCursorFireworkSetStateInRender 2026-10-29)
     const interval = setInterval(() => setFrame((f) => Math.min(f + 1, frames.length - 1)), 130)
     return () => clearInterval(interval)
   }, [frames])
@@ -186,8 +173,6 @@ function Firework({ x, y, type, onDone }) {
     </div>
   )
 }
-
-// ── Space Invader ───────────────────────────────────────────────────
 
 const invaderSprite = [
   '    ████████    ',
@@ -227,20 +212,16 @@ function Invader({ x, y, onDone }) {
   const posY = useMotionValue(y - 60)
 
   useEffect(() => {
-    // Drop in
     animate(posY, y, { duration: 0.3, ease: 'easeOut' })
 
-    // Shoot 3 bullets
     const shot1 = setTimeout(() => setBullets((prev) => [...prev, { id: 1, x }]), 250)
     const shot2 = setTimeout(() => setBullets((prev) => [...prev, { id: 2, x }]), 450)
     const shot3 = setTimeout(() => setBullets((prev) => [...prev, { id: 3, x }]), 650)
 
-    // Exit right
     const exit = setTimeout(() => {
       animate(posX, x + window.innerWidth * 0.6, { duration: 0.7, ease: 'easeIn' })
     }, 800)
 
-    // Cleanup
     const done = setTimeout(onDone, 1800)
 
     return () => {
@@ -269,8 +250,6 @@ function Invader({ x, y, onDone }) {
   )
 }
 
-// ── Cursor Stars ────────────────────────────────────────────────────
-
 const starChars = ['·', '+', '*', '+', '·', '-', '·']
 
 function CursorStars() {
@@ -284,7 +263,6 @@ function CursorStars() {
     return () => window.removeEventListener('mousemove', handleMove)
   }, [])
 
-  // Spawn a star at a random offset from cursor every 400–1200ms
   useEffect(() => {
     const spawn = () => {
       const angle = Math.random() * Math.PI * 2
@@ -296,9 +274,7 @@ function CursorStars() {
         y: mouseRef.current.y + Math.sin(angle) * dist,
         char: starChars[Math.floor(Math.random() * starChars.length)],
       }])
-      // Self-remove after fade completes
       setTimeout(() => setStars((prev) => prev.filter((s) => s.id !== id)), 1200)
-      // Schedule next spawn
       timeout = setTimeout(spawn, 400 + Math.random() * 800)
     }
     let timeout = setTimeout(spawn, 500)
@@ -328,16 +304,12 @@ function CursorStars() {
   )
 }
 
-// ── ASCII Crosshair ─────────────────────────────────────────────────
-
-// Default crosshair — heavy ticks
 const defaultCrosshair = [
   '  ╻  ',
   '╺ · ╸',
   '  ╹  ',
 ]
 
-// Hover crosshair — diamond
 const hoverCrosshair = [
   '  ◇  ',
   '◇ · ◇',
@@ -351,7 +323,6 @@ function AsciiCrosshair({ overlayRef }) {
   useEffect(() => {
     const handleMove = (e) => {
       setMousePos({ x: e.clientX, y: e.clientY })
-      // Temporarily hide overlay so elementFromPoint sees through it
       const overlay = overlayRef.current
       if (overlay) overlay.style.pointerEvents = 'none'
       const el = document.elementFromPoint(e.clientX, e.clientY)
@@ -375,7 +346,6 @@ function AsciiCrosshair({ overlayRef }) {
         textAlign: 'center',
       }}
     >
-      {/* Dark backing layer — offset by 1px in each direction */}
       {[-1, 1].map((dx) =>
         [-1, 1].map((dy) => (
           <div
@@ -393,8 +363,6 @@ function AsciiCrosshair({ overlayRef }) {
           </div>
         ))
       )}
-      {/* Foreground layer — 0.9 in light, 0.5 in dark (kolkrabbi.io's `.ascii-cursor-fg`, carried 2026-10-29): at one 0.5
-        * the glyphs washed out on light surfaces */}
       <div className="opacity-90 [:is([data-theme=dark],.dark)_&]:opacity-50" style={{ color: 'var(--kol-surface-on-primary)', position: 'relative' }}>
         {crosshair.map((line, i) => (
           <div key={i}>{line}</div>
@@ -403,8 +371,6 @@ function AsciiCrosshair({ overlayRef }) {
     </div>
   )
 }
-
-// ── Main overlay ────────────────────────────────────────────────────
 
 let nextId = 0
 
@@ -427,8 +393,6 @@ function AsciiCursorOverlay({ hideCursor }) {
     setInvaders((prev) => prev.filter((inv) => inv.id !== id))
   }, [])
 
-  // Opt-in: hide the native cursor everywhere — restore on mouseleave or
-  // window blur (dev tools), remove the injected style on unmount.
   useEffect(() => {
     if (!hideCursor) return
 

@@ -31,12 +31,10 @@ export function AccordionPanel({
     <div className={`kol-accordion-panel border-t border-[var(--kol-fg-08)] last:border-b${open ? ' is-open' : ''}`}>
       <button
         type="button"
-        className="kol-accordion-trigger flex items-center gap-4 w-full py-4 bg-transparent border-0 cursor-pointer text-left font-mono text-emphasis transition-colors duration-[120ms] hover:text-shout"
+        className="kol-accordion-trigger flex items-center gap-4 w-full py-4 bg-transparent border-0 cursor-pointer text-left font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-emphasis transition-colors duration-[120ms] hover:text-shout"
         onClick={toggle}
         aria-expanded={open}
       >
-        {/* no text-transform (casing law 2026-07-15): titles render as authored —
-          * kol-helper-12 already carries the tracked-caps letterspacing */}
         <span className="kol-accordion-title kol-helper-12">{title}</span>
         {meta && <span className="kol-accordion-meta kol-helper-12 text-meta ml-auto mr-3">{meta}</span>}
         <span className="kol-accordion-chevron kol-helper-16 text-meta min-w-3 transition-colors duration-[120ms] ml-auto" aria-hidden="true">{open ? '−' : '+'}</span>

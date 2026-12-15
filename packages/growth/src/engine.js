@@ -1,43 +1,9 @@
-// The growing line (plan 43 W4) — differential growth: ONE closed line that grows, folds and never crosses itself,
-// packing tighter where a density field is darker. The reference is algorigraph's plotted portraits (user 2026-10-28:
-// *"a single elastic loop morphs into the shapes of a…"*). The generator (growthLine.js) feeds it a built-in image;
-// the effect (filters/fxGrowth.js) feeds it the layer's own photo. Both draw it the same way: one path, ink on paper.
-//
-// A step: every node is pulled toward its neighbours' midpoint (smooth), pushed off every non-adjacent node closer than
-// the local spacing (no crossings, even gaps), held inside the frame; edges longer than half the spacing split, shorter
-// than a fifth merge, and `growth` random edges split per step so the line keeps lengthening until the node cap.
-// Spacing is local: `minGap` where the density is 1, `maxGap` where it is 0. Units are sim px — the sim is 1000 wide
-// and as tall as the frame's aspect, scaled to the frame at draw.
-//
-// THE EDGE (plan 44 6.1, user 2026-10-30: *"allow growth outside of viewport and limit it in some other way so it just
-// sits still, not this jittering"*). By default the line is held 2 units inside the frame — the effect and the generator
-// draw on framed paper. `bleed` lets it run that far past every edge instead, and a node outside the frame FREEZES: no
-// force, no split, no merge, no growth. The wall the line piled into is gone; what leaves the frame sits still.
-//
-// THE LINE SETTLES (plan 45 W1, user 2026-10-30: *"it still jitters to helll at the edges, its like a rubber string...
-// until a timer is done thhen its just dead. AND the mouse is like just vibratiing EVERYTHING"*). Plan 44's version froze
-// nodes by flag and kept a "front" live forever — on a finished orb the whole rim was front: it sprang while growing, every
-// mouse move woke the whole rim, and the only stop was a hard cap flag. With `settle` > 0 every node carries a HEAT, 1 → 0:
-// it fades by 1/settle a step; its own motion, a split beside it, the pointer (`poke`), or a warm neighbour pressing a
-// fifth into its gap raise it. A cold node takes no force and is not resampled; a node's last quarter of heat tapers its
-// motion out instead of stopping it; growth eases to nothing over the last 15 % before the cap and ends there, and a
-// split's sideways nudge is capped at 0.15 · minGap so the wide-gapped rim is not kicked. Nothing is live forever, nothing
-// snaps: the line goes still as its heat fades (`hot` counts the nodes still warm). `settle` 0 is the framed, always-live
-// engine the effect and the generator draw with — unchanged.
 
 export const SIM_W = 1000
-/* heat below this is cold: no force, no resample, no growth, and it does not count as hot */
 const COLD = 0.02
-/* fewer strands than this within 1.5 gaps, and a node is on the open front (measured: front ~10, packed interior ~20) */
 const FRONT = 14
-/* THE STEP IS HALVED when settling (plan 45 1.1, measured 2026-10-31): the relaxation as written overshoots — every node
- * reversed direction EVERY step (direction correlation −1.00 over the whole line, 0.9 px in the tight gaps, 2.5 px at
- * the rim), a two-step oscillation that never dies and was every jitter the user saw, the mouse's included. Half the
- * move lands on the balance point instead of past it. The framed engine (settle 0) keeps its full step — the effect and
- * the generator are drawn with it, and their look is not this plan's to change */
 const GAIN = 0.5
 
-/* density from any canvas: 1 − luma, on a grid `cols` wide, lightly blurred so the spacing changes smoothly */
 export function densityFrom(canvas, cols = 160, invert = false) {
   const rows = Math.max(1, Math.round(cols * canvas.height / canvas.width))
   const c = document.createElement('canvas')
@@ -50,20 +16,15 @@ export function densityFrom(canvas, cols = 160, invert = false) {
   for (let i = 0; i < out.length; i++) {
     const j = i * 4
     const a = d[j + 3] / 255
-    /* transparent reads as paper */
     const lum = ((0.2126 * d[j] + 0.7152 * d[j + 1] + 0.0722 * d[j + 2]) / 255) * a + (1 - a)
     out[i] = invert ? lum : 1 - lum
   }
   return { cols, rows, data: out }
 }
 
-/* THE OUTLINE (GrowthLineSeedOutline, kol-atlas 2026-11-01): the density's `level` iso-line, by marching squares on
- * its grid (padded with paper, so every contour closes), as the longest closed ring in 0..1 — `seed({ points })` takes
- * it. A saddle cell keeps its dark corners apart. Null when nothing crosses the level */
 export function outline(density, level = 0.5) {
   const { cols, rows, data } = density, W = cols + 2, H = rows + 2
   const v = (i, j) => (i < 1 || j < 1 || i > cols || j > rows ? 0 : data[(j - 1) * cols + i - 1])
-  /* an edge's key: 2 · its start corner, + 1 when it runs down */
   const pt = new Map(), link = new Map()
   const at = (k) => {
     if (!pt.has(k)) {
@@ -98,7 +59,6 @@ export function outline(density, level = 0.5) {
     for (let k = 0; k < loop.length; k++) { const a = loop[k], b = loop[(k + 1) % loop.length]; len += Math.hypot(a[0] - b[0], a[1] - b[1]) }
     if (len > bestLen) { bestLen = len; best = loop }
   }
-  /* padded grid corner (i, j) is the centre of data cell (i − 1, j − 1) */
   return best && best.map(([i, j]) => [(i - 0.5) / cols, (j - 0.5) / rows])
 }
 
@@ -110,9 +70,7 @@ export class Growth {
     this.cap = cap
     this.minGap = 5; this.maxGap = 22; this.contrast = 1.4; this.growth = 4; this.bleed = 0; this.settle = 0
     this.x = []; this.y = []; this.heat = []
-    /* settling: a stable id per node, kept through splits and merges, so a node can be followed frame to frame */
     this.id = []; this.nid = 0
-    /* nodes still warm (settle > 0) — the loop can sleep at 0 */
     this.hot = 0
     this.acc = 0; this.full = false
   }
@@ -127,14 +85,10 @@ export class Growth {
     if (settle != null) this.settle = settle
   }
 
-  /* off the frame, with a bleed: frozen */
   out(x, y) {
     return this.bleed > 0 && (x < 0 || y < 0 || x > this.w || y > this.h)
   }
 
-  /* a small ring of nodes — at (cx, cy) in 0..1, or at the field's centre of darkness. Or any closed ring
-   * (GrowthLineSeedOutline, kol-atlas 2026-11-01): `seed({ points: [[x, y], …], inset })` in 0..1 (no value past
-   * ±2) or sim px, resampled to the engine's split length (half the local gap) and moved `inset` sim px inward */
   seed(cx, cy, r = 14) {
     if (cx && cx.points) return this.ring(cx.points, cx.inset)
     if (cx == null && this.density) {
@@ -155,11 +109,9 @@ export class Growth {
   }
 
   ring(points, inset = 0) {
-    /* 0..1 when no value passes ±2 — a ring a touch off the frame is still a unit ring; a sim px ring spans hundreds */
     const unit = points.every(([px, py]) => Math.abs(px) <= 2 && Math.abs(py) <= 2)
     const P = points.map(([px, py]) => (unit ? [px * this.w, py * this.h] : [px, py]))
     const x = [], y = []
-    /* walk the closed polyline, a node every half gap */
     let [ax, ay] = P[P.length - 1], due = 0
     for (const [bx, by] of P) {
       const len = Math.hypot(bx - ax, by - ay)
@@ -174,7 +126,6 @@ export class Growth {
     const n = x.length
     if (n < 3) return this.seed()
     if (inset) {
-      /* the inward normal is the left one when the signed area is positive, the right one when negative */
       let A = 0
       for (let i = 0; i < n; i++) { const j = (i + 1) % n; A += x[i] * y[j] - x[j] * y[i] }
       const sx = x.slice(), sy = y.slice(), s = Math.sign(A) * inset
@@ -208,29 +159,23 @@ export class Growth {
     const R = this.maxGap, b = this.bleed
     const S = this.settle, K = S > 0 ? 1 - 1 / S : 1
     const heat = S > 0 ? (this.heat.length === n ? this.heat : (this.heat = new Array(n).fill(1))) : null
-    /* spatial hash on the largest gap, over the frame and its bleed */
     const cols = Math.ceil((w + 2 * b) / R) + 1, rows = Math.ceil((h + 2 * b) / R) + 1
     const head = new Int32Array(cols * rows).fill(-1)
     const next = new Int32Array(n)
     const cell = (px, py) => Math.min(rows - 1, Math.max(0, Math.floor((py + b) / R))) * cols + Math.min(cols - 1, Math.max(0, Math.floor((px + b) / R)))
-    /* a node takes force when it is on the frame and (settling) warm */
     const live = new Uint8Array(n)
     for (let i = 0; i < n; i++) live[i] = this.out(x[i], y[i]) || (heat && heat[i] <= COLD) ? 0 : 1
     for (let i = 0; i < n; i++) { const c = cell(x[i], y[i]); next[i] = head[c]; head[c] = i }
     const gaps = new Float32Array(n)
     for (let i = 0; i < n; i++) gaps[i] = this.gap(x[i], y[i])
     const fx = new Float32Array(n), fy = new Float32Array(n)
-    /* a warm node pressing into a neighbour's gap wakes it, by how far it presses (settling only) */
     const wake = heat ? new Float32Array(n) : null
-    /* settling: strands within 1.5 gaps of each node — the open front has few, the packed interior ~20 */
     const crowd = heat ? new Uint8Array(n) : null
     for (let i = 0; i < n; i++) {
       if (!live[i]) continue
       const ip = (i - 1 + n) % n, inx = (i + 1) % n
-      /* smooth: toward the neighbours' midpoint */
       fx[i] += ((x[ip] + x[inx]) / 2 - x[i]) * 0.35
       fy[i] += ((y[ip] + y[inx]) / 2 - y[i]) * 0.35
-      /* repel: every non-adjacent node inside the local gap */
       const gi = gaps[i]
       const cx = Math.floor((x[i] + b) / R), cy = Math.floor((y[i] + b) / R)
       for (let oy = -1; oy <= 1; oy++) {
@@ -250,8 +195,6 @@ export class Growth {
             const push = ((g - d) / g) * 0.5
             fx[i] += (dx / d) * push * g * 0.5
             fy[i] += (dy / d) * push * g * 0.5
-            /* a press of a fifth of the gap or more carries heat across, less 0.15 a hop — so a push dies out within six
-             * strands instead of travelling the packed line as a pressure wave (the mouse moved nodes 511 px away, 2026-10-31) */
             if (wake) { const v = Math.min(heat[i] - 0.15, heat[i] * ((g - d) / g - 0.2) / 0.8); if (v > 0.1 && v > wake[j]) wake[j] = v }
           }
         }
@@ -260,16 +203,13 @@ export class Growth {
     const m = b > 0 ? -b : 2
     for (let i = 0; i < n; i++) {
       if (!live[i]) continue
-      /* full force while warm; the last quarter of a node's heat tapers its motion out, so nothing stops mid-move */
       const lim = gaps[i] * 0.25, k = heat ? Math.min(1, heat[i] * 4) * GAIN : 1
       const mx = Math.max(-lim, Math.min(lim, fx[i])) * k, my = Math.max(-lim, Math.min(lim, fy[i])) * k
       x[i] = Math.min(w - m, Math.max(m, x[i] + mx))
       y[i] = Math.min(h - m, Math.max(m, y[i] + my))
-      /* a node that still moves a tenth of its gap a step is still hot — heat is recent motion */
       if (heat) { const v = Math.min(1, Math.hypot(mx, my) / (0.1 * gaps[i])); if (v > wake[i]) wake[i] = v }
     }
     if (heat) for (let i = 0; i < n; i++) { const v = heat[i] * K; heat[i] = wake[i] > v ? wake[i] : v }
-    /* resample: split long edges, merge short ones, then grow */
     const nx = [], ny = [], nh = [], ni = [], nc = []
     const id = heat ? (this.id.length === n ? this.id : (this.id = Array.from({ length: n }, () => this.nid++))) : null
     let budget = this.cap - n
@@ -278,10 +218,7 @@ export class Growth {
       const g = this.gap(x[i], y[i])
       const dx = x[j] - x[i], dy = y[j] - y[i]
       const len = Math.hypot(dx, dy)
-      /* an edge with a frozen or cold end keeps its nodes as they are */
       if (!live[i] || !live[j]) { nx.push(x[i]); ny.push(y[i]); if (heat) { nh.push(heat[i]); ni.push(id[i]); nc.push(255) } continue }
-      /* settling, a merge must not leave an edge long enough to split again — a merge/split loop at one spot was the
-       * last thing moving on a finished line (10 nodes, 1.5 px, forever; measured 2026-10-31) */
       if (len < g * 0.2 && n > 8 && (!heat || Math.hypot(x[j] - x[(i - 1 + n) % n], y[j] - y[(i - 1 + n) % n]) < g * 0.45)) continue
       nx.push(x[i]); ny.push(y[i]); if (heat) { nh.push(heat[i]); ni.push(id[i]); nc.push(crowd[i]) }
       if (len > g * 0.5 && budget > 0) { nx.push(x[i] + dx / 2); ny.push(y[i] + dy / 2); if (heat) { nh.push(Math.max(heat[i], heat[j])); ni.push(this.nid++); nc.push(crowd[i]) } budget-- }
@@ -290,7 +227,6 @@ export class Growth {
       for (let k = 0; k < this.growth && nx.length < this.cap; k++) {
         const i = Math.floor(this.rand() * nx.length), j = (i + 1) % nx.length
         if (this.out(nx[i], ny[i]) || this.out(nx[j], ny[j])) continue
-        /* a split nudged sideways starts a new fold */
         const dx = nx[j] - nx[i], dy = ny[j] - ny[i]
         const s = (this.rand() - 0.5) * 0.6
         nx.splice(i + 1, 0, nx[i] + dx / 2 - dy * s)
@@ -299,13 +235,6 @@ export class Growth {
       this.x = nx; this.y = ny
       return
     }
-    /* SETTLING GROWTH — the differential-growth rule (plan 45, user 2026-10-31: *"the growth starts well but plateaus early
-     * at a small size … then 4 minutes later it reaches the edges"*): every edge on the open FRONT (both ends warm, fewer than
-     * FRONT strands within 1.5 gaps) splits with chance `growth`/100 a step. Random splits anywhere wasted most of the budget
-     * on the cooled interior, where nothing can move — the rim crawled and the nodes ran out before the edges. The front's
-     * length grows with the line, so the rim advances at a steady pace instead of stalling. Once the cap is reached the
-     * splits stop for good (merges may drop the count under it; refilling it forever was the churn). The sideways nudge is
-     * capped so a wide-gapped edge (the rim) is not kicked */
     if (nx.length >= this.cap) this.full = true
     if (!this.full) {
       const p = this.growth / 100, kick = 0.15 * this.minGap
@@ -314,9 +243,7 @@ export class Growth {
         const j = (i + 1) % nx.length
         if (nh[i] > COLD && nh[j] > COLD && nc[i] < FRONT && nc[j] < FRONT && !this.out(nx[i], ny[i]) && !this.out(nx[j], ny[j])) { open++; if (this.rand() < p) front.push(i) }
       }
-      /* the front has run off the frame: the line has filled what it can reach — done, cap or not */
       if (open === 0 && nx.length > 200) this.full = true
-      /* back to front, so an insert never shifts an index still to come */
       for (let q = front.length - 1; q >= 0 && nx.length < this.cap; q--) {
         const i = front[q], j = (i + 1) % nx.length
         const dx = nx[j] - nx[i], dy = ny[j] - ny[i]
@@ -333,26 +260,17 @@ export class Growth {
     this.x = nx; this.y = ny; this.heat = nh; this.hot = hot; this.id = ni
   }
 
-  /* THE POINTER AS A FORCE (sim units) — penrose/common.js's verbs on this line: a move pushes the nodes out of a ring
-   * around (px, py), a press blasts (3× reach, 6× strength, capped at 3% of the frame a step so it reads as a shove, not
-   * a teleport). The line's own smoothing and spacing refold the crater; `amount` 0 turns it off. Settling, a push is
-   * capped under half the tightest gap, so it can never carry a node across a strand, and it heats what it moves. */
   poke(px, py, down = false, amount = 1) {
     if (!amount) return
     const { x, y, w, h } = this, s = Math.min(w, h), m = this.bleed > 0 ? -this.bleed : 2
     const heat = this.settle > 0 && this.heat.length === x.length ? this.heat : null
-    /* settling, a hover reaches as far as a press, three times the old brush, and fades out soft (plan 45 1.4, user
-     * 2026-10-31: *"the mouse radius is so small it should be bigger and more blurry"*) */
     const reach = s * (heat && !down ? 0.24 : 0.08) * (down ? 3 : 1), r2 = reach * reach
     let strength = Math.min(s * 0.03, s * 0.006 * amount * (down ? 6 : 1))
-    /* settling, a hover is a nudge (under a third of the tightest gap a frame, user 2026-10-31: *"mouse hover applies too much
-     * affect?"*) — at half a gap it crammed strands into each other; a press may shove up to half a gap */
     if (heat) strength = Math.min(strength, (down ? 0.45 : 0.3) * this.minGap)
     let hot = this.hot
     for (let i = 0; i < x.length; i++) {
       const dx = x[i] - px, dy = y[i] - py, d2 = dx * dx + dy * dy
       if (d2 >= r2 || d2 < 1e-6 || this.out(x[i], y[i])) continue
-      /* settling, the falloff is a bell — (1 − d²/r²)², no edge at the rim — instead of the linear cone */
       const d = Math.sqrt(d2), q = 1 - d2 / r2, fall = heat ? q * q : 1 - d / reach, f = fall * strength
       x[i] = Math.min(w - m, Math.max(m, x[i] + (dx / d) * f))
       y[i] = Math.min(h - m, Math.max(m, y[i] + (dy / d) * f))
@@ -361,13 +279,10 @@ export class Growth {
     this.hot = hot
   }
 
-  /* the one path, scaled onto a w × h frame */
   draw(ctx, fw, fh, { ink = '#111', paper = null, width = 1.2, wave = null } = {}) {
     if (paper) { ctx.fillStyle = paper; ctx.fillRect(0, 0, fw, fh) }
     let { x, y } = this
     const n = x.length
-    /* a slow wave (plan 45 4.3): the drawn line is displaced by two crossed sines — `a` px, `k` rad/px, phase `p` — and
-     * the sim itself never moves, so a resting line still drifts at no cost to the step */
     if (wave && n) {
       const { a, k, p } = wave, wx = new Float32Array(n), wy = new Float32Array(n)
       for (let i = 0; i < n; i++) { wx[i] = x[i] + a * Math.sin(k * y[i] + p); wy[i] = y[i] + a * Math.sin(k * x[i] + p * 1.3 + 1) }
@@ -376,7 +291,6 @@ export class Growth {
     if (n < 3) return
     const sx = fw / this.w, sy = fh / this.h
     ctx.beginPath()
-    /* through the edge midpoints with the nodes as control points — a smooth closed curve */
     const mx = (i) => ((x[i] + x[(i + 1) % n]) / 2) * sx, my = (i) => ((y[i] + y[(i + 1) % n]) / 2) * sy
     ctx.moveTo(mx(n - 1), my(n - 1))
     for (let i = 0; i < n; i++) ctx.quadraticCurveTo(x[i] * sx, y[i] * sy, mx(i), my(i))
@@ -387,7 +301,6 @@ export class Growth {
     ctx.stroke()
   }
 
-  /* the same path as one SVG `d`, in frame units */
   pathD(fw, fh) {
     const { x, y } = this
     const n = x.length

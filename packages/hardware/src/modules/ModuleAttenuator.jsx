@@ -5,10 +5,6 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import PanelKnob from '../value/Knob.jsx'
 import FlipToggle from '../switches/FlipToggle.jsx'
 
-/* THE ATTENUATOR MODULE'S FACE, from kol-fxr's `src/monitor/modules/math/AttenuatorModule.jsx` (`AttenPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the engine,
- * the state and the patching. */
-
 /**
  * ModuleAttenuator — The body of the Attenuator module. 4-channel attenuverter with cascading outputs 26HP 1U. UNI/-/+ toggle per channel, normalled cascade between outputs.
  *

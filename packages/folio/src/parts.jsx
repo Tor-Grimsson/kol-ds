@@ -1,5 +1,3 @@
-/* Folio — its own small parts: the frame's paper, the mark and the generated book jacket. The /mockups screens and
-   their type constants left with plan-2026-12-06-folio-in-kolbox W5.2 (_local/retired/162-folio-in-kolbox/w5/). */
 import { useLayoutEffect, useRef, useState } from 'react'
 import { IconLoader as KolIcon } from '@kolkrabbi/kol-icons'
 import markSrc from './assets/mark.svg'
@@ -9,7 +7,6 @@ import fieldViolet from './assets/field-violet.svg'
 import fieldSage from './assets/field-sage.svg'
 import fieldRose from './assets/field-rose.svg'
 
-/* the face is the DS's Inter (kol-theme ≥ 0.211, /fonts/inter); `attrs` carries /demo-4's theme, palette, accent */
 export function FolioFrame({ className = 'max-w-[1440px]', attrs, children }) {
   return (
     <div {...attrs} className="min-h-screen bg-folio-paper font-folio leading-[1.21] text-folio-ink">
@@ -18,16 +15,11 @@ export function FolioFrame({ className = 'max-w-[1440px]', attrs, children }) {
   )
 }
 
-/* the editor's (FolioWrite, EditorChrome) until W4 carries fxr's writer; every other folio file draws IconLoader itself */
 export const Icon = ({ name, size = 16 }) => <KolIcon name={name} size={size} />
 
 export function Mark({ src = markSrc, size = 24 }) {
-  /* the mark is drawn in ink; on Folio's night paper it turns with the ink (the page's theme: the reader's frame and the
-     rail head both read it, where each inverted it once and the writer's head twice, plan-2026-12-09-folio-review-2 5.3) */
   return <img alt="" src={src} width={size} height={size} className="block shrink-0 [[data-theme=dark]_&]:invert" />
 }
-
-/* ── the abstract jacket: drawn once at the shelf size, scaled to any width ── */
 
 const J = { w: 201.33, h: 281.862 }
 
@@ -70,8 +62,6 @@ const ART = {
   </>,
 }
 
-/* the same six patterns, drawn in any colourway (/demo-4's generated covers): the soft field is a blurred ellipse in the
-   colourway's field colour — the blur each edition's SVG carries — so a pattern can wear another edition's colours */
 const Glow = ({ box: [left, top, width, height], blur, color, rect }) => (
   <div className="absolute" style={{ left, top, width, height, background: color, filter: `blur(${blur}px)`, borderRadius: rect ? 0 : '50%' }} />
 )
@@ -104,10 +94,8 @@ const PATTERN = {
 }
 export const PATTERNS = Object.keys(PATTERN)
 
-/* the jacket's own ratio, for a frame that wants the book's shape (the home's cards) */
 export const JACKET_RATIO = `${J.w} / ${J.h}`
 
-/* `width="fill"`: as wide as its parent, measured, so a card's cover is the book edge to edge */
 export function Jacket({ book, width }) {
   const box = useRef(null)
   const [w, setW] = useState(typeof width === 'number' ? width : 0)

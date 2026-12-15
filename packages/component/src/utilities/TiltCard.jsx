@@ -65,9 +65,6 @@ export default function TiltCard({
 }
 
 function TiltCardInner({ src, alt, className, variant, magnitude, perspective, children }) {
-  /* the grounded feel — zones, ±2.5°, the lazy spring, the bottom pivot — lives
-   * in useTilt now (ShelfCardTiltWrapsCard, 2026-08-27), so the shelf's card
-   * wrapper and this frame are one motion, not two copies of eight lines */
   const tilt = useTilt({ magnitude, perspective, grounded: variant === 'grounded' })
 
   return (

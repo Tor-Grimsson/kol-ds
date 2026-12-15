@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Button, Input, Link, ModalDialog } from '@kolkrabbi/kol-component'
+import { Button, Input, Link, ModalDialog, PasswordInput } from '@kolkrabbi/kol-component'
 
 /* taxonomy-ok: organism — a ModalDialog holding Inputs, a Link and the footer Buttons */
 /**
- * WindowSignIn — the sign-in window over the screen, from kol-fxr's `editor/app/WindowSignIn.jsx` (kol-ds-ui
+ * WindowSignIn — The sign-in window. the sign-in window over the screen, from kol-fxr's `editor/app/WindowSignIn.jsx` (kol-ds-ui
  * plan-2026-12-09-fxr-forks-home 3.16). AccountForm's job in a window: the same data (a side's title, fields, button,
  * footer line, check and done line) in a movable dialog, the fields under its title, Cancel and the button in its
  * footer. The host switches sides by handing in another side; what was typed in a field of the same id stays. A
@@ -28,8 +28,8 @@ export default function WindowSignIn({ title, fields = [], okLabel, footer, onSu
 
   if (notice) {
     return (
-      <ModalDialog variant="kolbox" open movable="sign-in" onClose={onClose} title={title}
-        footer={<><span className="flex-1" /><Button variant="kolbox" tone="primary" onClick={onClose}>OK</Button></>}>
+      <ModalDialog open movable="sign-in" onClose={onClose} title={title}
+        footer={<><span className="flex-1" /><Button tone="accent" onClick={onClose}>OK</Button></>}>
         <div className="flex flex-col gap-3 px-4 pb-4" data-window="sign-in">
           <p className="text-[11px] leading-[15px] text-oq-64">{notice}</p>
         </div>
@@ -47,21 +47,24 @@ export default function WindowSignIn({ title, fields = [], okLabel, footer, onSu
   }
 
   return (
-    <ModalDialog variant="kolbox" open movable="sign-in" onClose={onClose} title={title}
+    <ModalDialog open movable="sign-in" onClose={onClose} title={title}
       footer={(
         <>
           <span className="flex-1" />
-          <Button variant="kolbox" onClick={onClose}>Cancel</Button>
-          <Button variant="kolbox" tone="primary" type="submit" form="kolbox-sign-in" disabled={busy}>{okLabel}</Button>
+          <Button onClick={onClose}>Cancel</Button>
+          <Button tone="accent" type="submit" form="kolbox-sign-in" disabled={busy}>{okLabel}</Button>
         </>
       )}>
       <form id="kolbox-sign-in" onSubmit={submit} className="flex flex-col gap-2 px-4 pb-4" data-window="sign-in" data-side={side}>
-        {fields.map((f, i) => (
-          /* md is the text field (sans; sm is the mono number field); the rail preset gives the 8 at the sides */
-          <Input variant="kolbox" size="md" preset="rail" key={`${side ?? title}-${f.id}`} aria-label={f.placeholder} placeholder={f.placeholder} type={f.type ?? 'text'}
-            autoComplete={f.autoComplete} autoFocus={i === 0} value={vals[f.id] ?? ''}
-            onChange={(e) => setVals((o) => ({ ...o, [f.id]: e.target.value }))} />
-        ))}
+        {fields.map((f, i) => {
+          const Field = f.type === 'password' ? PasswordInput : Input
+          return (
+            <Field size="md" preset="rail" key={`${side ?? title}-${f.id}`} aria-label={f.placeholder} placeholder={f.placeholder}
+              {...(f.type === 'password' ? {} : { type: f.type ?? 'text' })}
+              autoComplete={f.autoComplete} autoFocus={i === 0} value={vals[f.id] ?? ''}
+              onChange={(e) => setVals((o) => ({ ...o, [f.id]: e.target.value }))} />
+          )
+        })}
         {error && <p className="text-[11px] leading-[15px] text-ui-error" role="alert">{error}</p>}
         {done && <p className="text-[11px] leading-[15px] text-oq-64">{done}</p>}
         {footer && (

@@ -40,7 +40,7 @@ import { Tooltip } from '../utilities/Popover.jsx'
  * THE LABEL DOES NOT ROTATE (SelectionOverlayLabelUpright, kol-fxr 2026-10-13 —
  * user: *"the size here glued to the side is so small it can't be read"*). It
  * sits outside the rotated chrome, upright and centred under the rotated box's
- * BOUNDS — Figma's chip — so at −90° it reads below the box instead of standing
+ * BOUNDS, so at −90° it reads below the box instead of standing
  * on end against its side. 12px.
  *
  * @param {{x:number,y:number,w:number,h:number,rotation?:number}} box  virtual-coord position + size; null/x==null → renders nothing. `rotation` in degrees turns the chrome with the box about its centre
@@ -51,8 +51,7 @@ import { Tooltip } from '../utilities/Popover.jsx'
  * @param {string}   accentColor  outline + handle + label color (default var(--kol-accent-primary))
  * @param {Function} labelFormatter (box) => string — dimension readout (default `${round(w)} × ${round(h)}`)
  * @param {string}   rotateTitle  tooltip on the rotate handle (default 'Rotate')
- * @param {'corners'} variant  the corner build (see CORNERS below); unset, the default build. The old theme words
- *                              `kolbox` and `folio` are accepted and ask for `corners` (plan-2026-11-29-one-set-fold W3, on the ledger)
+ * @param {'corners'} variant  the corner build (see CORNERS below); unset, the default build.
  * @param {number}   scale        screen px per virtual px (default: the zoom); a host whose stage is also fitted passes
  *                                fit × zoom so 1 screen px stays 1
  *
@@ -75,12 +74,7 @@ const HANDLE_DIRS = [
   { dir: 'W',  cursor: 'ew-resize',   x: 0,    y: 0.5  },
 ]
 
-/* The rotate handle's float above the top edge, in virtual px before zoom
- * compensation — fxr's number. */
 const ROTATE_OFFSET = 22
-
-/* the old theme words in `variant`: accepted, they ask for `corners` (W3, on the retirement ledger) */
-const THEME_WORDS = ['kolbox', 'folio']
 
 export default function SelectionOverlay({
   box,
@@ -94,29 +88,18 @@ export default function SelectionOverlay({
   variant,
   scale,
 }) {
-  /* Chrome renders in virtual px inside the zoomed transform — divide by zoom
-   * so handles / outline / label stay screen-constant at any zoom. 1 outside a
-   * PanZoomViewport, which makes every division below a no-op. */
   const zoom = useContext(CanvasZoomContext)
 
-  if (!box || box.x == null) return null  /* no positional box → no chrome */
-  if (variant === 'corners' || THEME_WORDS.includes(variant)) return <SelectionCorners box={box} s={scale || zoom || 1} showHandles={showHandles} showRotate={showRotate} showLabel={showLabel} labelFormatter={labelFormatter} />
+  if (!box || box.x == null) return null
+  if (variant === 'corners') return <SelectionCorners box={box} s={scale || zoom || 1} showHandles={showHandles} showRotate={showRotate} showLabel={showLabel} labelFormatter={labelFormatter} />
 
   const { x, y, w, h } = box
   const size = handleSize / zoom
   const hairline = 1 / zoom
   const rotate = showRotate ?? showHandles
-  /* `rotation` may arrive as a BINDING OBJECT on an animated prop; chrome uses
-   * the base 0 rather than throwing on `${{…}}deg` — editing chrome over
-   * animated transforms is a consumer-side v1 limitation, and fxr's guard. */
   const rot = typeof box.rotation === 'number' ? box.rotation : 0
-  /* half the rotated box's axis-aligned height — the label hangs below that, centred */
   const rad = (rot * Math.PI) / 180
   const halfBoundsH = (Math.abs(w * Math.sin(rad)) + Math.abs(h * Math.cos(rad))) / 2
-  /* …and clear the rotate handle when the box points down (SelectionOverlayLabelClearsRotateHandle,
-   * kol-fxr 2026-10-13: at 180° the handle sat on the label's ×). The handle's centre, from the box
-   * centre, after the chrome's rotation; if it falls in the label's column below the box, the label
-   * hangs under the handle instead. Label width estimated from its text — mono, 12px. */
   const labelText = showLabel ? labelFormatter(box) : ''
   const handleDy = -(h / 2) - ROTATE_OFFSET / zoom + size / 2
   const handleX = -handleDy * Math.sin(rad)
@@ -132,8 +115,6 @@ export default function SelectionOverlay({
         position: 'absolute',
         left: x, top: y,
         width: w, height: h,
-        /* the chrome rotates WITH the box (centre origin) so the wireframe and
-         * the handles hug the actually-rendered box, not its unrotated slot */
         transform: rot ? `rotate(${rot}deg)` : undefined,
         pointerEvents: 'none',
         zIndex: 100,
@@ -146,9 +127,6 @@ export default function SelectionOverlay({
           outlineOffset: 0,
         }}
       />
-      {/* rotate handle — a circle floating above the top edge; a drag rotates
-        * the box about its centre. Independent of the resize handles: a path
-        * hides those (node-edit owns their geometry) and still rotates. */}
       {rotate && (
         <Tooltip label={rotateTitle} asChild>
         <div
@@ -192,15 +170,13 @@ export default function SelectionOverlay({
             position: 'absolute',
             left: x + w / 2,
             top: y + h / 2 + labelBelow + 6 / zoom,
-            /* counter-scale, not just a smaller font: padding, radius and
-             * tracking have to stay screen-constant too */
             transform: `translateX(-50%) scale(${1 / zoom})`,
             transformOrigin: 'top center',
-            fontFamily: 'var(--kol-font-family-mono)',
+            fontFamily: 'var(--kol-type-text-font, var(--kol-font-family-mono))',
             fontSize: 12,
             letterSpacing: '0.04em',
             color: accentColor,
-            background: 'rgba(0,0,0,0.6)', /* a label chip on a canvas, not a scrim (sweep 2026-09-03) */
+            background: 'rgba(0,0,0,0.6)',
             padding: '2px 6px',
             borderRadius: 2,
             whiteSpace: 'nowrap',
@@ -215,7 +191,6 @@ export default function SelectionOverlay({
   )
 }
 
-/* the corner build (see the header): every screen-constant size is `n * px`, px being one screen px in virtual px */
 const CORNERS = [
   { dir: 'NW', cursor: 'nwse-resize', x: 0, y: 0 },
   { dir: 'NE', cursor: 'nesw-resize', x: 1, y: 0 },
@@ -235,7 +210,6 @@ function SelectionCorners({ box, s, showHandles = true, showRotate, showLabel = 
   return (
     <>
       <div data-selection="corners" style={{ position: 'absolute', left: x, top: y, width: w, height: h, transform: rot ? `rotate(${rot}deg)` : undefined, pointerEvents: 'none', zIndex: 100 }}>
-        {/* a spread shadow, not an outline: an outline's width is rounded to whole layout px before the zoom scales it */}
         <div data-selection-line style={{ position: 'absolute', inset: 0, boxShadow: `0 0 0 ${px}px ${accent}` }} />
         {rotate && CORNERS.map(({ dir, x: cx, y: cy }) => (
           <div key={`r${dir}`} data-handle="ROT" style={{ ...zone, left: cx ? '100%' : -rz, top: cy ? '100%' : -rz, width: rz, height: rz, cursor: 'var(--kol-cursor-rotate, grab)' }} />

@@ -3,7 +3,6 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 
 export const stage = 'sm'
 
-/* The right rail: this page's outline, its links, its tags. */
 export default function RightRailPreview() {
   return (
     <RightRail

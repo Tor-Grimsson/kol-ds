@@ -2,12 +2,11 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /* taxonomy-ok: atom — one control, the grip glyph */
 
-/* the box's least height on the control ladder; the grip stretches to its row */
 const MIN_H = {
-  xs: 'min-h-[var(--kol-ctl-xs)]',
-  sm: 'min-h-[var(--kol-ctl-sm)]',
-  md: 'min-h-[var(--kol-ctl-md)]',
-  lg: 'min-h-[var(--kol-ctl-lg)]',
+  xs: 'min-h-[var(--kol-size-xs)]',
+  sm: 'min-h-[var(--kol-size-sm)]',
+  md: 'min-h-[var(--kol-size-md)]',
+  lg: 'min-h-[var(--kol-size-lg)]',
 }
 
 /**

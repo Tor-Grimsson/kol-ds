@@ -24,7 +24,6 @@ export default function NoteEditor({ note, onSave, onClose, assets }) {
   return (
     <PageShell mode="fixed">
       <div className="flex-1 min-h-0">
-        {/* mounted once the row is here — the editor takes its name and draft key on mount */}
         {!note ? <p className="kol-mono-12 text-fg-48 pt-6">Loading…</p> : <DocumentEditor
           key={note.slug}
           inline

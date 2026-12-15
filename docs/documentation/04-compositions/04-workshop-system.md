@@ -3,7 +3,7 @@ title: Workshop system
 type: reference
 status: active
 created: 2026-08-01
-updated: 2026-12-05
+updated: 2026-12-13
 description: The handrolled docs subsystem in kol-workshop
 aliases:
   - workshop system
@@ -18,6 +18,7 @@ tags:
   - domain/compositions
   - pattern/app-shell
 related:
+  - "[[../03-components/families/10-docs|Docs family]]"
   - "[[01-blocks-and-sets|blocks & sets]]"
   - "[[02-shells|shells]]"
   - "[[23-website-frame|Website frame]]"
@@ -25,6 +26,8 @@ related:
 ---
 
 # The workshop docs system
+
+The parts, pictured in both Styles: [[../03-components/families/10-docs|Docs family]].
 
 **The "workshop navbar set" is not one component — it is a whole docs subsystem.** It powers the monorepo's `/workshop` docs experience: markdown parsing, full-text + tag search, a d3 tag graph, the app shell, and the docs viewer. It was lifted out of `kol-monorepo/apps/web` into a new fifth UI package, **`@kolkrabbi/kol-workshop`**, on 2026-07-09.
 
@@ -51,8 +54,6 @@ Every page that fits ShellLayout, from `showcase/src/nav/placements.js` (the lis
 | `MarkdownPage` | fits, placed for review |
 | `DocumentIndex` | fits, placed for review |
 | `SearchPage` | runs here today |
-| `ExhibitOverview` | runs here today |
-| `ExhibitPage` | runs here today |
 <!-- /placements: shell -->
 
 ## Package law
@@ -137,9 +138,9 @@ Conformed on lift (verified by grep + esbuild parse across 25 files):
 - **`RailSection` owns the rail ladder (user ruling 2026-08-01).** Three steps — L1 section (`.shell-sidebar-toggle`, no chevron, **no count**), L2 group (`.shell-nav-group-header`, chevron, **count**), L3 row (`.shell-nav-item`) — and **one component owns L1 and L2 in both rails**, including where the count sits. The classes existed all along; what was missing is that nothing declared them a ladder, so each call site hand-typed its own count and the two rails printed theirs on different rows. L3 was the proof: the only step a component (`DocsToc`) already owned, and the only one that never drifted. `validate:rails` **R4** fails a hand-written step class, a hand-placed `({n})`, or the section order out of sequence. Full law: [[02-shells|reference shells]].
 - **The count is an L2 affordance, and rail rows show the NAME (user rulings 2026-08-01).** An eyebrow names a body of material and never tallies it — `RailSection` drops a `count` passed at L1. And `cleanTitle` now strips everything after a spaced em/en dash, so `Type classes — the two families and when to use which` renders as `Type classes`; **search still reads the full title**, and the doc's own title is untouched.
 - **ONE RAIL STACK (user ruling 2026-08-01, said in anger and said before).** *"I HAVE TOLD YOU LEFT AND RIGHT = THE SAME LAYOUT MARGINPADDING."* The row gap was given one owner earlier that day and the stack above it was not, so a single layout shipped as **four** idioms — `flex flex-col gap-6` (left rail), `space-y-6` (right rail), `space-y-4` (shell sidebars), `space-y-0` (rows). `.shell-rail-stack` / `.shell-rail-stack-inner` own it now, and they are flex `gap` rather than `space-y-*` on purpose: `space-y` is a margin on every child but the first, so it fights the eyebrow box, which owns its own margin. Full law: [[../01-foundations/05-layout-systems|layout systems registry]].
+- **The right rail wears the left rail's box (2026-12-13, plan-2026-12-13-effects-page-and-rails W3 and W4).** His words: *"not the same style on left and right, missing padding and icons and consistency"*. Both rails share one label padding, a 16 inset to the row, a rule between categories, 18 icons and the `--kol-app-chev-sm` chevron (12, the Workbox size). Every row under Links carries an icon, a related doc the page icon. `THIS PAGE` is the one deliberate difference: a text list on a line (`.shell-rail-toc-list`), the selected heading marked on the line. A hand-written left-rail row names its own icon (`RAIL_ICONS` or a vault rule in `showcase/src/lib/ShellChrome.jsx`); the generic folder and page icons are only for rows nothing names.
 - **BOTH right rails carry the same three categories, in the same order.** `AutoToc` (every non-vault page) and `DocReaderSidebar` (the vault) had drifted into different structures again — Quick actions and Tags hanging inside "This page", which claims they describe the document. Order is `THIS PAGE` → `LINKS` → `TAGS`: contents, then exits, then filing.
 - **Every category keeps its CHAPTER step.** Collapsing `This page` straight onto `DocsToc` deleted the middle step on the one side of the page that had just been given it — *"why did you remove the 'this page' collapsable chapter? when you do YOU BREAK THE RULE"*. `Contents` is a group and stays one.
-- **The tag shelf is indented to the ROW text edge** — `.shell-rail-tags` reads `--kol-pad-rail-row-x`. It used to sit flush left, the only block in the rail setting its own left margin.
 - **The scroll spy activates the FIRST heading at rest (user ruling 2026-08-01).** The top edge-lock cleared the active id, so the rail highlighted nothing — and a page *opens* at rest, which made "no active row" the state the reader saw first and most. The bottom lock had always activated the last id; this is that rule at both ends.
 - **The right rail is THREE eyebrow categories (user ruling 2026-08-01, the fourth asking).** `THIS PAGE` · `TAGS` · `LINKS`. It was one category — "This page" — with four L2 groups under it, so `Tags` rendered as a nav row in `kol-mono-14` beside a category rendered as an eyebrow: *"for the 4th time Tags, change it from this style to EYEBROW"*. A category is a **body of material**, and contents / filing / where-you-can-go are three of them — which is why `Tags` could never be a peer of `Contents`, and why `Related` and `Quick actions` now sit inside `LINKS` rather than under "This page", a category making the opposite claim. The count rule is unchanged: `TAGS` carries none, because a count sits inside a category and never beside its label.
 - **CHAPTER is Medium + `shout`, PAGE is Thin (user rulings 2026-08-01, settled after six attempts).** `.shell-nav-group-header` **500 + `--kol-fg-shout` (88)** against `.shell-nav-item` **100 + `fg-64`**. Every weight-only attempt failed on arithmetic, not cascade: 400→500, 300→500 and 200→500 all applied correctly and none read as hierarchy — measured on the H stem, 300 against 500 is a **0.28 device-pixel** difference in stroke. 700/100 was tried for one turn and reverted: once the rows sit at Thin the weight gap already carries, so the chapter buys its prominence from **ink** instead and stays inside the ramp's normal range. **Weight and color each do half the work.** Thin is renderable only because the family went **variable** the same day (`wght 100 800`, two faces, 151 kb replacing 1024 kb of statics) — see [[../01-foundations/03-typography|type classes]]. L2 carries **no color class**: the rule owns weight and ink together, and `text-body` was removed from the step string rather than left to fight it.

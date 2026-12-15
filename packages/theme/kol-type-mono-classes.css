@@ -1,149 +1,114 @@
-/**
- * kol-type-mono-classes.css — Mono typography CLASSES (class-only).
- *
- * Split out of kol-typography-mono.css so a consumer can adopt the mono type
- * SCALE (.kol-mono-N / .kol-helper-N) WITHOUT inheriting the JetBrains Mono
- * @font-face / :root token / @theme contract. Each consumer's own
- * --kol-font-family-mono supplies the actual font — fonts are per-app:
- * apps/brand = JetBrains Mono, apps/web = RightGroteskMono.
- *
- * Classes reference --kol-font-family-mono and the --kol-ramp-* step tokens
- * (kol-typography.css, since 2026-11-15); nothing else from the canonical
- * typography files.
- *
- * Architecture: docs/kol-migration/locked/typography-system.md
- */
 
-/* =============================================================================
- * BASE SCALE — multi-line mono body / values. Weight 400 (regular), with leading.
- * ============================================================================= */
 
 .kol-mono-8 {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: var(--kol-ramp-size-t10);
   line-height: var(--kol-ramp-line-height-t10);
   font-weight: 400;
 }
 
 .kol-mono-10 {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: var(--kol-ramp-size-l8);
   line-height: var(--kol-ramp-line-height-l8);
   font-weight: 400;
 }
 
 .kol-mono-12 {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: var(--kol-ramp-size-l6);
   line-height: var(--kol-ramp-line-height-l6);
   font-weight: 400;
 }
 
 .kol-mono-14 {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: var(--kol-ramp-size-l5);
   line-height: var(--kol-ramp-line-height-l5);
   font-weight: 400;
 }
 
 .kol-mono-16 {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: var(--kol-ramp-size-l4);
   line-height: var(--kol-ramp-line-height-l4);
   font-weight: 400;
 }
 
 .kol-mono-20 {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: var(--kol-ramp-size-l2);
   line-height: var(--kol-ramp-line-height-l2);
   font-weight: 400;
 }
 
-/* =============================================================================
- * MONO HEADING ROLES — the app tier's masthead voice (PageHeaderMonoTitle,
- * kol-fxr 2026-08-27; user ruling: kol-monitor's deployed masthead — JetBrains
- * Mono 32 / 500 — is the look for the app tier). Three steps mirroring the
- * sans roles PageHeader's sizes ride: heading-03 (32), display-03, display-02,
- * mono at weight 500. `PageHeader voice="mono"` wears them.
- * ============================================================================= */
-
 .kol-mono-heading-03 {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: var(--kol-text-heading-03);
   line-height: 110%;
   font-weight: 500;
 }
 
 .kol-mono-display-03 {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: var(--kol-text-display-03);
   line-height: 100%;
   font-weight: 500;
 }
 
 .kol-mono-display-02 {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: var(--kol-text-display-02);
   line-height: 100%;
   font-weight: 500;
 }
 
-/* =============================================================================
- * LABEL SCALE — single-line labels. Weight 500 (medium), no leading,
- * letter-spaced. For label/value pairs at the same size where the label needs
- * visual prominence (heavier weight) without size-jumping. Wider letter-spacing
- * on the smallest two stops for sub-12px readability.
- * ============================================================================= */
-
-/* Monitor's one below-floor helper (its kol-typography-mono.css): the 6px labels on the module faces, on the Monitor screen
-   only (from kol-fxr's monitor.css, plan-2026-12-09-fxr-forks-home 3.19) */
-[data-monitor] .kol-helper-xxxxs { font-family: var(--kol-font-family-mono); font-size: 6px; line-height: 125%; font-weight: 500; }
+[data-monitor] .kol-helper-xxxxs { font-family: var(--kol-type-label-font, var(--kol-font-family-mono)); font-size: 6px; line-height: 125%; font-weight: 500; }
 
 .kol-helper-8 {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-label-font, var(--kol-font-family-mono));
   font-size: var(--kol-ramp-size-u10);
   line-height: var(--kol-ramp-line-height-u10);
   font-weight: 500;
-  letter-spacing: 0.10em;
+  letter-spacing: var(--kol-type-label-ls, 0.10em);
 }
 
 .kol-helper-10 {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-label-font, var(--kol-font-family-mono));
   font-size: var(--kol-ramp-size-u8);
   line-height: var(--kol-ramp-line-height-u8);
   font-weight: 500;
-  letter-spacing: 0.10em;
+  letter-spacing: var(--kol-type-label-ls, 0.10em);
 }
 
 .kol-helper-12 {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-label-font, var(--kol-font-family-mono));
   font-size: var(--kol-ramp-size-u6);
   line-height: var(--kol-ramp-line-height-u6);
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--kol-type-label-ls, 0.06em);
 }
 
 .kol-helper-14 {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-label-font, var(--kol-font-family-mono));
   font-size: var(--kol-ramp-size-u5);
   line-height: var(--kol-ramp-line-height-u5);
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--kol-type-label-ls, 0.06em);
 }
 
 .kol-helper-16 {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-label-font, var(--kol-font-family-mono));
   font-size: var(--kol-ramp-size-u4);
   line-height: var(--kol-ramp-line-height-u4);
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--kol-type-label-ls, 0.06em);
 }
 
 .kol-helper-20 {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-label-font, var(--kol-font-family-mono));
   font-size: var(--kol-ramp-size-u2);
   line-height: var(--kol-ramp-line-height-u2);
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--kol-type-label-ls, 0.06em);
 }

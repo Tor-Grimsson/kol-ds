@@ -14,9 +14,6 @@ import OverlayGlassPanel from '../utilities/OverlayGlassPanel.jsx'
  * `onTimeUpdate` attach to video elements only — they drive the active slide's
  * auto-advance and the progress bar; images ignore them.
  */
-/* The plain (non-HLS) video plays only while its slide is on stage
- * (FeaturedCarouselFullWidth, 2026-08-26): every slide's video used to
- * autoplay, so the peeking neighbours ran beside the active one. */
 function InertVideo({ active, ...props }) {
   const ref = useRef(null)
   useEffect(() => {
@@ -35,10 +32,6 @@ function SlideMedia({ media, active = true, onEnded, onTimeUpdate }) {
   const { src, kind = 'image', poster, srcSet, alt = '' } = media
 
   if (kind === 'video') {
-    // Non-HLS file (mp4/webm): a plain inert video. HLS manifests and the
-    // poster-only case go through BackgroundVideo, which owns hls.js attachment and
-    // the non-interactive hardening set. `loop` is dropped once `onEnded` is
-    // wired so the active slide plays once, then advances.
     if (src && !src.endsWith('.m3u8')) {
       return (
         <InertVideo
@@ -191,12 +184,8 @@ export default function FeaturedCarousel({
 
   const currentHasVideo = items[selectedIndex]?.media?.kind === 'video'
 
-  // Reset the progress bar whenever the active slide changes.
   useEffect(() => setProgress(0), [selectedIndex])
 
-  // Image slides: one rAF loop is the source of truth for both the progress
-  // bar and the auto-advance (video slides drive their own via 'ended' /
-  // 'timeupdate', so this bails when the active slide is a video or paused).
   useEffect(() => {
     if (!autoPlay || items.length <= 1 || currentHasVideo || paused) return
     let raf
@@ -251,7 +240,6 @@ export default function FeaturedCarousel({
       {showHeader && (
         <div className="mb-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            {/* migrated off the deleted legacy kol-label-* family — label renders as authored */}
             <span className="kol-helper-12 text-auto">{sectionLabel}</span>
             <span className="kol-mono-12 text-body">{selectedIndex + 1} / {items.length}</span>
           </div>
@@ -316,9 +304,6 @@ export default function FeaturedCarousel({
             </div>
           </div>
 
-          {/* Pinned over the stage, OUTSIDE the viewport — a caption or badge
-            * that must not travel with the slides. Clicks pass through except
-            * on the child itself. */}
           {children && (
             <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
               <div className="pointer-events-auto w-full">{children}</div>

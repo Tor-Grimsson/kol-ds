@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 217 across 50 files in 3 apps
-- **Weighted inbound:** 173★ across 50 edges — 23×4★ · 27×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-foundry` `used-by/kol-fxr`
+- **Real-world usages found:** 103 across 17 files in 3 apps
+- **Weighted inbound:** 60★ across 17 edges — 9×4★ · 8×3★
 - **Used in:** kol-branding, kol-foundry, kol-fxr
+- **Drawn by:** ControlSection, CurveEditor, DeckSections, EffectBody, EffectChips, EffectSourceCard, FontWindow, HomePhone, InspectorSection, KineticPanel, LabeledControlSection, LineSwellSettings and 51 more, which reach kol-atlas, kol-chess, kol-hq, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -13,18 +16,18 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 4 | 23 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
-| 4 | 14 | `kol-fxr/src/editor/shell/export/WindowExport.jsx` |
-| 4 | 13 | `kol-fxr/src/editor/labs/Generative.jsx` |
-| 4 | 13 | `kol-fxr/src/editor/labs/Params.jsx` |
-| 4 | 12 | `kol-fxr/src/editor/labs/Kinetic.jsx` |
+| 4 | 14 | `kol-fxr/src/editor/labs/Generative.jsx` |
+| 4 | 14 | `kol-fxr/src/editor/labs/Params.jsx` |
 | 4 | 11 | `kol-fxr/src/typelab/RailSections.jsx` |
-| 4 | 10 | `kol-fxr/src/deck/DeckSections.jsx` |
-| 4 | 9 | `kol-fxr/src/writer/Writer.jsx` |
 | 4 | 8 | `kol-fxr/src/editor/shell/properties/Parameters.jsx` |
+| 4 | 7 | `kol-branding/packages/kol-deck/src/SlideInspector.jsx` |
 | 4 | 7 | `kol-fxr/src/editor/pages/Morph.jsx` |
-| 4 | 6 | `kol-branding/packages/kol-deck/src/SlideInspector.jsx` |
-| 4 | 6 | `kol-fxr/src/editor/shell/windows/Profile.jsx` |
-| … | | _38 more_ |
+| 4 | 3 | `kol-fxr/src/editor/labs/Parts.jsx` |
+| 4 | 3 | `kol-fxr/src/editor/shell/properties/Effects.jsx` |
+| 3 | 2 | `kol-branding/packages/kol-deck/src/DeckSettings.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/labs/Generate.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/shell/properties/Pattern.jsx` |
+| … | | _5 more_ |
 
 ## Import
 
@@ -48,11 +51,11 @@ From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
         <Slider variant="float" min={d.min} max={d.max} step={d.step || 1} value={params[k]} onChange={(x) => setParam(k, x)} data-param={k} />
 ```
 
-From `kol-fxr/src/deck/DeckSections.jsx`:
+From `kol-fxr/src/editor/labs/Generate.jsx`:
 
 ```jsx
-<LabeledControl variant="kolbox" horizontal label="Font">
-            <Dropdown variant="kolbox" ariaLabel="Font" className="min-w-0 flex-1" options={FONT_OPTIONS} value={one.font ?? 'sans'} onChange={set('font')} data-text-font />
+<LabeledControl horizontal label="Style">
+          <Dropdown fused={false} className="min-w-0 flex-1" value={style.id} options={LISTED_STYLES.map((s) => ({ value: s.id, label: s.label }))} onChange={pickStyle} />
 ```
 
 From `kol-branding/packages/kol-deck/src/DeckSettings.jsx`:

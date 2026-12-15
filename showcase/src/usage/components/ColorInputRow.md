@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 22 across 17 files in 2 apps
-- **Weighted inbound:** 51★ across 17 edges — 17×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-fxr`
+- **Real-world usages found:** 9 across 7 files in 2 apps
+- **Weighted inbound:** 21★ across 7 edges — 7×3★
 - **Used in:** kol-branding, kol-fxr
+- **Drawn by:** DeckSections, KineticPanel, MotionWindow, PopoverEffect, PopoverStyles, PopoverTypeSettings, RailTweaks, TemplateWindow, WindowColorModes, WindowExport, WindowGenerator
 
 ## Who depends on this
 
@@ -12,19 +15,13 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 2 | `kol-fxr/src/editor/labs/Kinetic.jsx` |
-| 3 | 2 | `kol-fxr/src/editor/shell/export/WindowExport.jsx` |
+| 3 | 2 | `kol-fxr/src/editor/shell/Properties.jsx` |
 | 3 | 2 | `kol-fxr/src/editor/shell/properties/Canvas.jsx` |
-| 3 | 2 | `kol-fxr/src/editor/shell/windows/WindowColorModes.jsx` |
-| 3 | 2 | `kol-fxr/src/editor/ui/RailTweaks.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-deck/src/SlideInspector.jsx` |
-| 3 | 1 | `kol-fxr/src/deck/DeckSections.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/labs/Params.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/shell/generate/GeneratorWindow.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/shell/generate/MotionWindow.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/shell/properties/Pattern.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/shell/properties/Sections.jsx` |
-| … | | _5 more_ |
+| 3 | 1 | `kol-fxr/src/editor/shell/windows/WindowSettings.jsx` |
 
 ## Import
 
@@ -34,11 +31,14 @@ import { ColorInputRow } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-fxr/src/deck/DeckSections.jsx`:
+From `kol-fxr/src/editor/shell/Properties.jsx`:
 
 ```jsx
-<ColorInputRow variant="kolbox" picker={PopoverSolid} clearable={clearable} label={label} value={hex(value)} resolved={hex(value)} opacity={null}
-        onChange={(v) => onChange(v ? `#${String(v).replace('#', '').slice(0, 6).toUpperCase()}` : undefined)} />
+<ColorInputRow variant="joined" picker={PopoverSolid}
+                label="Fill"
+                value={shown(layer.color, palette) ?? layer.color}
+                resolved={shown(layer.color, palette)}
+                onChange={(v) =>
 ```
 
 From `kol-branding/packages/kol-deck/src/SlideInspector.jsx`:
@@ -47,26 +47,26 @@ From `kol-branding/packages/kol-deck/src/SlideInspector.jsx`:
 <ColorInputRow hideLabel label="Colour" value={resolveColor(layer.color) ?? '#FFFFFF'} onChange={set('color')} />
 ```
 
-From `kol-fxr/src/editor/labs/Kinetic.jsx`:
+From `kol-fxr/src/editor/shell/Properties.jsx`:
 
 ```jsx
-<ColorInputRow variant="kolbox" picker={PopoverSolid} label="Text color" value={insts[0]?.fill} resolved={resolveColor(insts[0]?.fill, palette) ?? undefined}
-                onChange={(v) => writeComp({ ...comp, instances: insts.map((x) => ({ ...x, fill: resolveColor(v, palette) ?? v })) })} />
+<ColorInputRow variant="joined" picker={PopoverSolid}
+                label="Stroke"
+                value={shown(layer.stroke, palette) ?? layer.stroke}
+                resolved={shown(layer.stroke, palette)}
+                onChange={(v) =>
 ```
 
 From `kol-fxr/src/editor/shell/properties/Sections.jsx`:
 
 ```jsx
-<ColorInputRow variant="kolbox" label={kind} value={hex ?? color} resolved={hex} hidden={hidden}
+<ColorInputRow variant="joined" label={kind} value={hex ?? color} resolved={hex} hidden={hidden}
             onChange={onColor} onSwatch={() => setOpen((o) => !o)} lit={open}
             opacity={opacity} onOpacity={onOpacity} actions={actions} />
 ```
 
-From `kol-fxr/src/editor/shell/properties/Styles.jsx`:
+From `kol-fxr/src/editor/labs/Params.jsx`:
 
 ```jsx
-<ColorInputRow variant="kolbox" picker={PopoverSolid} label="Style color"
-          value={shown(style.color, palette) ?? style.color} resolved={shown(style.color, palette)}
-          onChange={(c) => updateStyle(style.id, { color: c })}
-          opacity={(style.opacity ?? 1) * 100} onOpacity={(n) => updateStyle(style.id, { opacity: n / 100 })} />
+<ColorInputRow variant="joined" picker={PopoverSolid} label={p.label} value={value} resolved={resolveColor(value, palette) ?? undefined} onChange={(v) => setProp(p.key, v)} />
 ```

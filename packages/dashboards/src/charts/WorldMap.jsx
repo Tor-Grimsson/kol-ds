@@ -1,6 +1,3 @@
-/* A world map shaded by `rows` (countries by visitors): a tooltip "Country N visitors", a click hands the row's
- * `filter` to `onFilter`. Shapes: Natural Earth 1:110m (public domain), Equal Earth projection, baked to SVG paths in
- * world.json; `shapes` swaps them (`{ w, h, countries: [{ id, name, d }] }`). */
 import { useRef, useState } from 'react'
 import WORLD from './world.json'
 import { formatCount } from '../shared/formatSeries.js'
@@ -37,7 +34,7 @@ export default function WorldMap({ rows, loading, onFilter, shapes = WORLD, unit
       {loading && !rows && <div className="absolute inset-0 flex items-center justify-center kol-helper-12 text-fg-48">Loading…</div>}
       {hover && (
         <div
-          className="absolute pointer-events-none bg-surface-primary border border-fg-08 rounded px-3 py-2 shadow-lg kol-helper-12 whitespace-nowrap"
+          className="absolute pointer-events-none bg-surface-primary border border-fg-08 rounded px-3 py-2 shadow-[var(--kol-shadow-float)] kol-helper-12 whitespace-nowrap"
           style={{ left: Math.min(hover.x + 14, (wrap.current?.clientWidth || 0) - 160), top: hover.y + 14 }}
         >
           <div className="text-fg-96">{hover.name}</div>

@@ -1,18 +1,5 @@
 import { splitFrontmatter } from '@kolkrabbi/kol-markdown'
 
-/* DOCUMENT TABS — a folder of markdown files as page rows (plan-2026-10-28-document W5.2; kol-website's MarkdownPage
- * ticket: *"a folder of .md files rendered as pages"*). The consumer globs its folder and hands the modules over:
- *
- *   documentTabs(import.meta.glob('./brand/foundation/**\/*.md', { query: '?raw', import: 'default', eager: true }))
- *   → [{ id, title, group, file, source }]   in the glob's (path) order
- *
- *   id      the file's stem without a `NN-` prefix (`01-strategy.md` → `strategy`)
- *   title   the frontmatter `title`, else the first `# heading`, else the stem
- *   group   the file's parent folder, titlecased and unprefixed (`02-identity/` → `Identity`); '' at the root
- *   file    the path as globbed; source the markdown
- *
- * A row is what `MarkdownPage` takes (`source`) and what a rail row or a `DocumentIndex` card is made from; `numbered`,
- * `notes` and the rest are the consumer's to add per row, as kol-atlas's tab table does. */
 const unprefix = (s) => s.replace(/^\d+[-_.]\s*/, '')
 const titleCase = (s) => s.replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
 

@@ -2,8 +2,10 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 2 across 1 files in 1 apps
-- **Weighted inbound:** 3★ across 1 edges — 1×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-foundry`
+- **Real-world usages found:** 3 across 1 files in 1 apps
+- **Weighted inbound:** 4★ across 1 edges — 1×4★
 - **Used in:** kol-foundry
 
 ## Who depends on this
@@ -12,7 +14,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 2 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
+| 4 | 3 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
 
 ## Import
 
@@ -21,6 +23,14 @@ import { RailFloat } from '@kolkrabbi/kol-component'
 ```
 
 ## Real usage
+
+From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
+
+```jsx
+<RailFloat wide={wideRail} title={inMotion ? 'Properties' : inEditor ? 'Glyph' : 'Parameters'} kind={target ? `${target} ${unicode(target)}` : '1000 UPM'}
+        className={`${inMotion && !docked ? 'max-h-full' : 'h-full'} ${docked ? '!rounded-none !shadow-none' : ''}`}
+        footer={!inMotion && !inEditor
+```
 
 From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
 

@@ -54,7 +54,6 @@ export default function Header({ variant = 'property', icon, title, kind, onSwit
     <header className={`flex items-center gap-4 h-[60px] shrink-0 pl-6 pr-[15px] border-b border-ui-line ${className}`.trim()}>
       <h2 className="text-[14px] font-semibold leading-none">{title}</h2>
       {kind && <span className="text-[11px] text-oq-64 leading-none mt-px">{kind}</span>}
-      {/* `end`: the header's right side pushed by its own margin, no spacer (LAW 10) */}
       <div className="ml-auto flex items-center gap-4">
         {end}{toggles}
         {onClose && <button type="button" aria-label="Close" onClick={onClose}
@@ -73,7 +72,6 @@ export default function Header({ variant = 'property', icon, title, kind, onSwit
     </div>
   )
 
-  /* nav · property: the Rail's row */
   const slot = variant === 'nav' && !isValidElement(title) && title != null && title !== false
     ? (
       <button type="button" onClick={onSwitch} className="flex h-10 w-full items-center gap-2.5 rounded-[var(--kol-app-list-r)] px-2.5 text-left cursor-pointer hover:bg-ui-field-hover focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)]">
@@ -88,7 +86,6 @@ export default function Header({ variant = 'property', icon, title, kind, onSwit
       {slot != null && slot !== false && (isValidElement(slot)
         ? <div data-rail-header-title="" className="flex min-w-0 flex-1">{slot}</div>
         : kind != null && kind !== ''
-          /* `kind` — the quiet second text beside the title (W10.1: "Drift" + "Storm", never "Drift · Storm") */
           ? <span className="flex min-w-0 flex-1 items-baseline gap-2"><span className="kol-app-panel text-emphasis min-w-0 shrink truncate">{slot}</span><span className="kol-app-panel text-oq-64 min-w-0 truncate">{kind}</span></span>
           : <span className="kol-app-panel text-emphasis min-w-0 flex-1 truncate">{slot}</span>)}
       {(any || onClose) && <span className="ml-auto flex shrink-0 items-center gap-1">

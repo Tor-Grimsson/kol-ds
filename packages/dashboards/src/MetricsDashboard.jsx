@@ -36,20 +36,12 @@ import {
  * }
  */
 
-// =============================================================================
-// Tabs
-// =============================================================================
-
 const TABS = [
   { id: 'site', label: 'Site' },
   { id: 'project', label: 'Project' },
   { id: 'infra', label: 'Infrastructure' },
   { id: 'sessions', label: 'Sessions' },
 ]
-
-// =============================================================================
-// Data transformers
-// =============================================================================
 
 const dailyToSeries = (visits) => [
   { data: visits.map(d => ({ y: d.win })), color: 'var(--kol-palette-green)', fill: true },
@@ -95,10 +87,6 @@ const recentUploadsToRows = (buckets) =>
       date: new Date(f.uploaded).toLocaleDateString(),
     }))
 
-// =============================================================================
-// Table columns
-// =============================================================================
-
 const DEPLOY_COLUMNS = [
   { header: 'Status', accessor: 'state' },
   { header: 'Time', accessor: 'time' },
@@ -118,10 +106,6 @@ const UPLOAD_COLUMNS = [
   { header: 'Size', accessor: 'size' },
   { header: 'Date', accessor: 'date' },
 ]
-
-// =============================================================================
-// Deploy status bar
-// =============================================================================
 
 const DeployBar = ({ deploys }) => {
   if (!deploys || deploys.length === 0) return null
@@ -157,10 +141,6 @@ const DeployBar = ({ deploys }) => {
   )
 }
 
-// =============================================================================
-// Timeline bar — milestones are consumer content (injected)
-// =============================================================================
-
 const TimelineBar = ({ range, onRangeChange, milestones }) => {
   return (
     <div className="flex flex-wrap md:flex-nowrap items-center gap-x-3 gap-y-1.5 py-1.5 border-b border-fg-08">
@@ -188,10 +168,6 @@ const TimelineBar = ({ range, onRangeChange, milestones }) => {
   )
 }
 
-// =============================================================================
-// Host summary card — summary object injected (no self-fetch)
-// =============================================================================
-
 const HostSummaryCard = ({ host, label, summary, borderColor }) => {
   if (!host) return null
   const visitors = summary?.visitors ?? '—'
@@ -207,10 +183,6 @@ const HostSummaryCard = ({ host, label, summary, borderColor }) => {
     />
   )
 }
-
-// =============================================================================
-// Host filter pills
-// =============================================================================
 
 const HostFilterPills = ({ host, setHost, allHosts }) => {
   if (!allHosts || allHosts.length <= 1) return null
@@ -229,18 +201,12 @@ const HostFilterPills = ({ host, setHost, allHosts }) => {
   )
 }
 
-// =============================================================================
-// Site tab
-// =============================================================================
-
 const SiteTab = ({ data, range, host, setHost, allHosts, hostSummaries, mainHost }) => {
   const { visitors, pageviews, session, bounce, dailyVisits, totalVisitsMonth, topPages, topCountries, topHosts, blogPosts, referrers, weeklyTraffic, devices, totalSessions } = data
   const rangeLabel = RANGES.find(r => r.id === range)?.label ?? range
   const visitorsLabel = range === 'today' ? 'Visitors today' : `Visitors (${rangeLabel})`
   const isFiltered = Boolean(host)
 
-  // Right summary card: when a non-main host is filtered, show that host.
-  // Otherwise, show the top-traffic non-main subdomain for comparison.
   const topCompareHost = allHosts.find(h => h.label !== mainHost)?.label
   const rightHost = isFiltered && host !== mainHost ? host : topCompareHost
   const rightLabel = isFiltered && host !== mainHost ? 'Viewing' : 'Top subdomain'
@@ -364,10 +330,6 @@ const SiteTab = ({ data, range, host, setHost, allHosts, hostSummaries, mainHost
   )
 }
 
-// =============================================================================
-// Project tab
-// =============================================================================
-
 const ProjectTab = ({ data, sanity }) => {
   const t = sanity.types
 
@@ -403,10 +365,6 @@ const ProjectTab = ({ data, sanity }) => {
     </div></div>
   )
 }
-
-// =============================================================================
-// Infrastructure tab
-// =============================================================================
 
 const InfraTab = ({ deploys, b2 }) => {
   const totalDeploys = deploys.length
@@ -495,10 +453,6 @@ const InfraTab = ({ deploys, b2 }) => {
   )
 }
 
-// =============================================================================
-// Sessions tab
-// =============================================================================
-
 const SessionsTab = ({ data }) => {
   return (
     <div style={{ containerType: 'inline-size' }}><div className="dash-grid">
@@ -509,10 +463,6 @@ const SessionsTab = ({ data }) => {
     </div></div>
   )
 }
-
-// =============================================================================
-// Main
-// =============================================================================
 
 export default function MetricsDashboard({ data, milestones = [], mainHost }) {
   const [tab, setTab] = useState('site')

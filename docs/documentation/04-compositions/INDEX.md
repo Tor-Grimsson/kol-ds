@@ -34,7 +34,9 @@ Everything assembled FROM components — blocks, sets, shells, and the seven dom
 | [[18-site-frame\|Site frame]] | `SiteLayout` plus a nav tree and routes — the frame every site on the site rail stands in, its tree contract and its parts |
 | [[23-website-frame\|Website frame]] | kolkrabbi.io's frame as `WebsiteLayout` — the bar, takeover, footer, intro and cursor layer, content as props; the pages it holds; apps/layouts shows all four frames |
 | [[19-rails\|Rails]] | The rail kit (RailHeader · RailTabs · RailSection · RailRow · RailHint · RailActions · RailFoot), the two tiers' widths and paddings, and the whole rails — settings, inspector, list, bottom — with the rails page of `apps/layouts` (`/rails`) as the reference |
-| [[26-kolbox-system\|Kolbox system]] | The kolbox look — docked rails 240 wide, 28 controls, a solid accent, one floating surface — every part by family, the package it joined and the props it maps; `apps/kolbox` is its app |
+| [[29-chassis\|Chassis]] | The frame fxr, Folio, chess and record stand in: Home, its rail, the switcher, the two rails, the dock and the windows; the map, the rules, how to build one |
+| [[30-search-system\|Search system]] | One search model and every place it shows: the field, the panel, the results, a place's own field, ⌘K; the address and the extreme cases |
+| [[26-kolbox-system\|Kolbox style]] | The Kolbox Style, values only — docked rails 240 wide, 28 controls, a solid accent, one floating surface — every part by family, the package it joined and the props it maps; `apps/kolbox` is its app |
 | [[20-markdown-page\|Markdown page]] | `MarkdownPage` and what it composes: the parts, its nine props, the three variants, `DocumentIndex`, how a folder is wired, and where it is shown |
 | [[27-docs-set\|Docs set]] | `ReaderPage`, `DocsRail` and the `docs` text style: the props, the type table, and where it came from. |
 | [[28-article-set\|Article set]] | `ReaderPage` on the `article` text style: the long-reading page, its measured sizes. |

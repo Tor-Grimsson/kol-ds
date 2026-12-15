@@ -25,7 +25,7 @@ Nothing in the showcase is hand-maintained twice. Every surface is derived from 
 | # | Root | Files | Authored by | Read by | Feeds |
 |---|---|---|---|---|---|
 | 1 | `docs/**/*.md` | 54 | **human** | `showcase/src/lib/vault.js` (eager glob) | Documentation surface, vault tree, ⌘K, tag graph |
-| 2 | `showcase/src/previews/` | 179 | human | `previews-registry.js` | live previews on component pages |
+| 2 | `showcase/src/previews/` | 494 | human | `previews-registry.js` | live previews on component pages; the file rules are [[../03-showcase/07-component-pages\|Component pages]] |
 | 3 | `showcase/src/docs/*.mdx` | 70 | human | `@mdx-js/rollup` + `MdxDoc.jsx` | component doc pages, the four standalone doc pages |
 | 4 | `showcase/src/blocks/` | 22 | human | `shell-nav.js` | Blocks surface |
 | 5 | `packages/*/src/**/index.js` | 19 barrels | human (as code) | `scripts/lib/parse-barrel.mjs` → `roster.js` | the component roster — every component that exists |

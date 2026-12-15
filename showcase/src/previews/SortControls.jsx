@@ -8,8 +8,6 @@ const OPTIONS = [
   { value: 'kind', label: 'Kind' },
 ]
 
-/* one state write per click: an inactive field becomes the sort, ascending;
- * the active field flips its direction */
 export default function SortControlsPreview() {
   const [sort, setSort] = useState({ sortBy: 'date', sortDir: 'desc' })
   const onSort = (field) =>

@@ -41,7 +41,7 @@ export default function ExhibitLinkCard({
     >
       <div className="flex items-start justify-between">
         <div>
-          <h3 className="kol-card-kicker">{label}</h3>
+          <h3 className="kol-eyebrow text-fg-64">{label}</h3>
           {subtitle && <p className="kol-mono-10 mt-1 italic text-fg-64">{subtitle}</p>}
         </div>
         <IconLoader name={icon} size={16} />

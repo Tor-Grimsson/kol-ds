@@ -1,40 +1,7 @@
-/**
- * kol-type-roles.css — the DOC + CARD role sets (2026-07-28 epic).
- *
- * Two opt-in role families that end per-repo re-derivation of the same stacks:
- *
- *   .kol-doc-*  — content/doc chrome roles (eyebrow → footer). The docs-scale
- *                 ramp: quieter than the editorial .kol-prose-* head family
- *                 (label/display/title/lede), which stays the long-form voice.
- *   .kol-card-* — card text roles (title/kicker/meta/excerpt/value/tag),
- *                 grounded in the shipped card families (ArticleCard et al).
- *
- * ONE RULE, TWO ENTRY POINTS (the epic's law): content-furniture roles carry a
- * `.kol-prose <tag>` twin selector so generated markdown/CMS markup and
- * authored divs resolve to the SAME rule. Head roles (eyebrow/heading/lede/…)
- * are deliberately NOT twinned — prose's editorial head sizes differ by
- * design, and prose h1-h6 stay pixel-frozen in kol-typography.css.
- * Prose gains table/figure styling here for the first time (pure addition).
- *
- * Everything is opt-in: inert until markup references a class.
- */
 
-/* =============================================================================
- * DOC SET — 11 roles
- * ============================================================================= */
 
-/* eyebrow — the overline label above a title ("KOL · ICONS"). Single-line
- * chrome → helper ramp (line-height 1); never carries paragraphs.
- *
- * Ink: --kol-fg-strong (80%), raised from --kol-fg-meta (48%) on 2026-08-01 by
- * user ruling. An eyebrow is a SECTION HEADER, not a caption: it names the
- * material below it and is what the eye lands on when scanning a rail. At the
- * meta stop it sat at the same weight as the captions and disabled hints it is
- * supposed to outrank, so the rail read as one flat field. Uppercase mono at
- * the smallest step with wide tracking is already a quiet treatment — the ink
- * does not also need to whisper. */
 .kol-doc-eyebrow {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: 10px;
   line-height: 1;
   font-weight: 500;
@@ -43,7 +10,6 @@
   color: var(--kol-fg-strong);
 }
 
-/* heading — the page H1 of doc chrome (matches the DocHeader contract). */
 .kol-doc-heading {
   font-family: var(--kol-font-family-sans-compact);
   font-size: var(--kol-text-heading-03);
@@ -52,7 +18,6 @@
   color: var(--kol-fg-emphasis);
 }
 
-/* section title — the anchored section H2 (DocSection contract). */
 .kol-doc-section-title {
   font-family: var(--kol-font-family-sans-compact);
   font-size: var(--kol-text-heading-04);
@@ -61,7 +26,6 @@
   color: var(--kol-fg-emphasis);
 }
 
-/* lede — the descriptive paragraph under a heading. +0.04em tracking (user-tuned up from the prose 0.02em). */
 .kol-doc-lede {
   font-family: var(--kol-font-family-sans);
   font-size: var(--kol-text-body-01);
@@ -72,8 +36,6 @@
   max-width: var(--kol-content-measure);
 }
 
-/* body — doc running copy one step under the lede. Running text self-caps
- * at the measure (one-frame law: text never runs the full shell). */
 .kol-doc-body {
   font-family: var(--kol-font-family-sans);
   font-size: var(--kol-text-body-02);
@@ -82,57 +44,27 @@
   letter-spacing: calc(0.04em + var(--kol-tracking-14, 0px));
   color: var(--kol-fg-default);
   max-width: var(--kol-content-measure);
-  /* a run with no space in it — `A`/`B`/`C` code chips, a long path — breaks instead of pushing
-   * the page sideways (the phone pass, 2026-10-02: 83 pages scrolled on x). A last resort only:
-   * a line that fits is left alone. */
   overflow-wrap: anywhere;
 }
 
-/* ── Content furniture — twinned with prose (one rule, two entry points) ── */
-
-/* code block */
 .kol-prose pre,
 .kol-doc-code {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-weight: 400;
   padding: 16px 20px;
   background: var(--kol-fg-04);
   border-radius: var(--kol-radius-4);
   overflow-x: auto;
 }
-.kol-doc-code { margin: 0; font-size: 14px; line-height: 1.6; }   /* matches CodeBlock's reference voice (14/1.6) */
-/* the prose half reads the type ramp (W7.2, 17-type-sets.md); the doc half keeps its values */
-.kol-prose pre { margin: 24px 0; font-size: var(--kol-ramp-size-t5); line-height: var(--kol-ramp-line-height-t5); }   /* prose keeps its editorial block rhythm */
+.kol-doc-code { margin: 0; font-size: 14px; line-height: 1.6; }
+.kol-prose pre { margin: 24px 0; font-size: var(--kol-ramp-size-t5); line-height: var(--kol-ramp-line-height-t5); }
 
-/* INLINE CODE — the chip look, shared with `.kol-table-token` (user question
- * 2026-08-01: *"list all the inline code classes, why do we have more then
- * one?"*). There are three, and only two of them are one concept:
- *
- *   .kol-doc-code-inline   prose inline code. Size is RELATIVE (0.875em) so it
- *                          tracks whatever text it sits in. Wraps.
- *   .kol-table-token       the same chip as fixed-size chrome inside a Table.
- *                          Never wraps. Defined in kol-components-organisms.css
- *                          because it belongs to that component.
- *   .kol-doc-table-token   NOT a chip — a `td` SLOT (no fill, no padding, no
- *                          radius) that types a whole cell as one token. It
- *                          only shares the word "token".
- *
- * The two chips had drifted on every value that makes them look alike: fg-04
- * against fg-08, radius-sm against a bare literal, no color against fg-80.
- * Same concept, two spellings — the `.text-fg-*` vs `--kol-fg-*` lesson again.
- * ONE RECIPE NOW, size and padding included (user ruling 2026-08-09: "it's
- * basically the same style, so why are they so different"). The earlier
- * size-and-padding-stay-per-role line — relative-in-prose vs fixed-in-chrome
- * — is reversed: the chip is CHROME wherever it appears, and it takes the
- * chrome numbers (the table token's shipped values, not the prose em). Only
- * wrap behaviour stays per context: prose chips wrap mid-phrase, the table
- * token stays single-line — that lives in the organisms sheet. */
 .kol-prose code,
 .kol-doc-code-inline,
 .kol-table-token,
 .kol-table code,
 [data-markdown] :not(pre) > code {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-weight: 400;
   color: var(--kol-fg-80);
   background: var(--kol-fg-08);
@@ -142,9 +74,7 @@
 .kol-doc-code-inline,
 .kol-table-token,
 .kol-table code { font-size: 0.75rem; }
-/* the prose half reads the type ramp (W7.2, 17-type-sets.md); the doc half keeps its values */
-.kol-prose code { font-size: var(--kol-ramp-size-t6); }   /* line height is the paragraph's */
-/* code inside pre stays stripped (rule preserved from the prose sheet) */
+.kol-prose code { font-size: var(--kol-ramp-size-t6); }
 .kol-prose pre code,
 .kol-doc-code code,
 [data-markdown] pre code {
@@ -154,8 +84,6 @@
   border-radius: 0;
 }
 
-/* table — the ApiTable contract generalised: body-02 cells, helper-10 header
- * row, mono for value-ish cells via .kol-doc-table-value on the td. */
 .kol-prose table,
 .kol-doc-table {
   width: 100%;
@@ -165,7 +93,6 @@
   font-weight: 400;
 }
 .kol-doc-table { font-size: var(--kol-text-body-02); line-height: 160%; }
-/* the prose half reads the type ramp (W7.2, 17-type-sets.md); the doc half keeps its values */
 .kol-prose table { font-size: var(--kol-ramp-size-t5); line-height: var(--kol-ramp-line-height-t5); }
 .kol-prose thead tr,
 .kol-doc-table thead tr {
@@ -173,18 +100,15 @@
 }
 .kol-prose th,
 .kol-doc-table th {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--kol-fg-meta);
   padding: 10px 16px;
-  /* Task 1: td sets this but th didn't, so a label centred itself against a
-     4-line value and the label↔value pairing broke. Both cell types agree. */
   vertical-align: top;
 }
 .kol-doc-table th { font-size: 10px; line-height: 1; }
-/* the prose half reads the type ramp (W7.2, 17-type-sets.md); the doc half keeps its values */
 .kol-prose th { font-size: var(--kol-ramp-size-u8); line-height: var(--kol-ramp-line-height-u8); }
 .kol-prose td,
 .kol-doc-table td {
@@ -195,35 +119,23 @@
 }
 .kol-prose tbody tr:last-child td,
 .kol-doc-table tbody tr:last-child td { border-bottom: 0; }
-/* Cell roles — named by ROLE + TIER, split on the ONE mono fault line
- * (kol-type-conform law): line-height-1 helper tier for single-line chrome,
- * line-height-bearing mono tier for anything that can wrap. The old
- * `kol-doc-table-value` was a slot name doing both jobs — a nowrap 12/16 role
- * that every wrapping cell inherited, so a 4-line cell read as one block
- * (tasks 2-4, 2026-07-30). */
 
-/* Single-line: one token — a hex, a class name, a count. Never wraps. */
 .kol-doc-table td.kol-doc-table-token {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: 12px;
   line-height: 1;
   white-space: nowrap;
 }
 
-/* Multi-line: prose-ish cell content. Wraps, and carries real leading. */
 .kol-doc-table td.kol-doc-table-copy {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: 12px;
   line-height: 18px;
   white-space: normal;
 }
 
-/* DEPRECATED (2026-07-30) — `-value` is a slot name, and `--wrap` flipped
- * wrapping while leaving single-line leading in place, which was the actual
- * defect. Aliased so existing consumers keep rendering; use the two roles
- * above. Remove once no consumer references them. */
 .kol-doc-table td.kol-doc-table-value {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: 12px;
   line-height: 1;
   white-space: nowrap;
@@ -233,47 +145,33 @@
   line-height: 18px;
 }
 
-/* figure — the framed content container (preview cards, embedded media). */
 .kol-prose figure,
 .kol-doc-figure {
   margin: 0;
-  /* oq, not fg (2026-07-30) — the seam law: chrome borders are opaque so they
-   * never brighten over tinted fills; weight 08 matches the table wrapper. */
   border: 1px solid var(--kol-oq-08);
-  border-radius: var(--kol-radius-4);   /* 4px — THE radius law */
+  border-radius: var(--kol-radius-4);
   overflow: hidden;
 }
 
-/* caption */
 .kol-prose figcaption,
 .kol-doc-caption {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-weight: 400;
   letter-spacing: 0.02em;
   color: var(--kol-fg-meta);
 }
 .kol-doc-caption { font-size: 12px; line-height: 16px; }
-/* the prose half reads the type ramp (W7.2, 17-type-sets.md); the doc half keeps its values */
 .kol-prose figcaption { font-size: var(--kol-ramp-size-l6); line-height: var(--kol-ramp-line-height-l6); }
 
-/* footer — wrappable closing chrome (attributions, notes, updated-lines).
- * Mono ramp BY LAW: helper is line-height-1 single-line chrome and never
- * carries wrapping text. */
 .kol-prose footer,
 .kol-doc-footer {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-weight: 400;
   letter-spacing: 0.02em;
   color: var(--kol-fg-meta);
 }
 .kol-doc-footer { font-size: 10px; line-height: 14px; }
-/* the prose half reads the type ramp (W7.2, 17-type-sets.md); the doc half keeps its values */
 .kol-prose footer { font-size: var(--kol-ramp-size-l8); line-height: var(--kol-ramp-line-height-l8); }
-
-/* =============================================================================
- * CARD SET — 6 roles. Grounded in the shipped card families: mono body voice,
- * helper kickers/meta, compact sans titles.
- * ============================================================================= */
 
 .kol-card-title {
   font-family: var(--kol-font-family-sans-compact);
@@ -283,16 +181,8 @@
   color: var(--kol-fg-emphasis);
 }
 
-/* THE EYEBROW HAS ONE NAME (ContentRowsAndPrintCard, user 2026-08-27: "you have
- * a class for eyebrow that's not called eyebrow but kicker? you think that's
- * good practice?"). `kol-eyebrow` is the role — mono 12 · 500 · 0.06em ·
- * uppercase · fg-64; the slot is `eyebrow` on ContentText and SectionText.
- * `kol-card-kicker` is the alias below, on the retirement ledger. */
-/* NO ink on the role (ShellHomeSystem, 2026-08-27): type roles set type, not
- * color — a baked fg-64 outranked every ink utility beside it. Consumers that
- * relied on the 64 pass `text-body`; the `kol-card-kicker` alias keeps it. */
 .kol-eyebrow {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: 12px;
   line-height: 1;
   font-weight: 500;
@@ -302,7 +192,7 @@
 
 /* @deprecated 2026-08-27 → kol-eyebrow */
 .kol-card-kicker {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: 12px;
   line-height: 1;
   font-weight: 500;
@@ -312,7 +202,7 @@
 }
 
 .kol-card-meta {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: 12px;
   line-height: 1;
   font-weight: 500;
@@ -320,9 +210,8 @@
   color: var(--kol-fg-48);
 }
 
-/* excerpt — clamped card copy; lines via --kol-card-excerpt-lines (default 3) */
 .kol-card-excerpt {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: 14px;
   line-height: 18px;
   font-weight: 400;
@@ -334,7 +223,7 @@
 }
 
 .kol-card-value {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: 16px;
   line-height: 22px;
   font-weight: 500;
@@ -342,7 +231,7 @@
 }
 
 .kol-card-tag {
-  font-family: var(--kol-font-family-mono);
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-size: 10px;
   line-height: 1;
   font-weight: 500;
@@ -351,19 +240,10 @@
   color: var(--kol-fg-48);
 }
 
-/* =============================================================================
- * ITEM — 1 role
- * ============================================================================= */
-
-/* item-name — a file or folder's name in a browser, the SAME in every view: the columns, the rows
- * and the grid's caption (user 2026-09-30: *"in finder there is set to the same font style and size
- * regardless of mode"*). A size setting scales the row and the glyph, never this. Mono because a
- * truncated row on the helper ramp's line-height 1 clips its descenders. */
 .kol-item-name {
   font-family: var(--kol-item-name-font, var(--kol-font-family-mono));
   font-size: var(--kol-item-name-size, 12px);
   line-height: var(--kol-item-name-lh, 16px);
-  /* a theme's values (plan-2026-12-06-folio-in-kolbox W6.3): unset, the weight and spacing are the parent's, as before */
   font-weight: var(--kol-item-name-weight, inherit);
   letter-spacing: var(--kol-item-name-ls, inherit);
 }

@@ -3,10 +3,6 @@ import FlipToggle from '../switches/FlipToggle.jsx'
 import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 
-/* THE SCOPE MODULE'S FACE, from kol-fxr's `src/monitor/modules/display/ScopeModule.jsx` (`ScopePanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` (1U) and draws the
- * trace through `canvasRef`. */
-
 /**
  * ModuleScope — The body of the Scope module. The A and B inputs over their pass-through outputs, the screen, then the
  * pen input, split or overlay, and unipolar or bipolar.

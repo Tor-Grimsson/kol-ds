@@ -32,13 +32,11 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 
-/* component → its source; add a row to cover another component */
 const COMPONENTS = {
   ButtonGroup: 'packages/component/src/molecules/ButtonGroup.jsx',
   Button: 'packages/component/src/atoms/Button.jsx',
 }
 
-/* file → why the inverted Button is right there. A site hero's second CTA is the one case. */
 const ALLOWED_INVERTED = {
   'packages/print/src/PrintStudio.jsx': 'PrintStudio moved from kol-styleguide verbatim (plan-2026-12-09-folio-tickets-and-leftovers 1.3): its PDF button is the studio\'s one filled action, as kol-studio drew it',
   'apps/media/src/KindOverview.jsx': 'a copy of kol-website apps/media (plan-2026-12-06-folio-in-kolbox 6.0): its back button stays as the website draws it, so the Default skin matches the website box for box',
@@ -55,20 +53,14 @@ const ALLOWED_INVERTED = {
   'showcase/src/sets/section-set.jsx': 'site section — the second CTA of a pair',
   'showcase/src/previews/FeatureSplit.jsx': 'site section — the second CTA of a pair',
   'showcase/src/previews/SectionSplit.jsx': 'site section — the second CTA of a pair',
-  'packages/component/src/molecules/PanelsMenu.jsx': 'the row\'s primary action (Show) is the float primary role, inverted (float-everything W4 row 57, 2026-11-04)',
 }
 
-/* V3 (2026-10-01): the six Button variants that were tones under a second name — deprecated
- * aliases, so nothing in this repo passes them any more */
 const TONE_VARIANTS = ['primary', 'secondary', 'outline', 'ghost', 'grey', 'control']
 
 function allowed(file) {
   const src = readFileSync(join(ROOT, file), 'utf8')
   const known = src.match(/const KNOWN = \[([^\]]*)\]/)
-  /* KNOWN plus any early-return branch (`variant === 'bare'` returns before KNOWN is read) */
   const set = new Set([...src.matchAll(/variant === '([\w-]+)'/g)].map((m) => m[1]))
-  /* the old theme words a folded component still accepts and ignores (plan-2026-11-29-one-set-fold 1.4: Button's
-   * `THEME_WORDS`, on the retirement ledger), legal until the ledger ages them out */
   const words = src.match(/const THEME_WORDS = \[([^\]]*)\]/)
   if (words) for (const m of words[1].matchAll(/'([\w-]+)'/g)) set.add(m[1])
   if (known) return new Set([...known[1].matchAll(/'([\w-]+)'/g)].map((m) => m[1]).concat('control', ...set))
@@ -87,10 +79,8 @@ function walk(dir, out = []) {
   return out
 }
 
-/* the float law: a float control's primary is the inverted tone (V2 exempt) */
 const floatPrimary = (attrs) => /\bvariant="float"/.test(attrs)
 
-/* SELF-CHECK (W3 acceptance): the rule passes a float primary and still fails a non-float inverted — runs every time */
 const V2 = (attrs) => /\btone="inverted"/.test(attrs) && !floatPrimary(attrs)
 if (V2(' variant="float" tone="inverted" size="md"') || !V2(' tone="inverted" size="sm"') || !V2(' variant="accent" tone="inverted"')) {
   console.error('variants: self-check failed — the float-law exemption is wrong'); process.exit(1)
@@ -105,7 +95,6 @@ for (const [name, file] of Object.entries(COMPONENTS)) {
   for (const f of files) {
     const src = readFileSync(f, 'utf8')
     for (const m of src.matchAll(tag)) {
-      /* V2 follows the ground to where it lives now: `tone="inverted"` is the same fill */
       if (name === 'Button' && V2(m[1]) && !ALLOWED_INVERTED[relative(ROOT, f)]) {
         errors.push(`${relative(ROOT, f)}:${src.slice(0, m.index).split('\n').length}  <Button tone="inverted"> — the inverted fill; drop it (inherits the tone, else primary) or allowlist the file with a reason (V2)`)
       }

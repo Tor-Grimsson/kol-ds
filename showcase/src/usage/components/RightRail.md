@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-workshop`
 - **Category:** shell
-- **Real-world usages found:** 16 across 11 files in 4 apps
-- **Weighted inbound:** 35★ across 11 edges — 2×4★ · 9×3★
+- **Family:** Docs
+- **Tags:** `family/docs` `used-by/kol-atlas` `used-by/kol-fxr` `used-by/kol-hq` `used-by/kol-website`
+- **Real-world usages found:** 15 across 10 files in 4 apps
+- **Weighted inbound:** 32★ across 10 edges — 2×4★ · 8×3★
 - **Used in:** kol-atlas, kol-fxr, kol-hq, kol-website
+- **Drawn by:** DocumentationReader
 
 ## Who depends on this
 
@@ -17,7 +20,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 2 | `kol-fxr/src/editor/pages/Morph.jsx` |
 | 3 | 1 | `kol-atlas/apps/website/src/site/pages/Docs.jsx` |
 | 3 | 1 | `kol-fxr/src/deck/DeckScreen.jsx` |
-| 3 | 1 | `kol-fxr/src/docs/DocsPage.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Labs.jsx` |
 | 3 | 1 | `kol-fxr/src/tune/TuneMode.jsx` |
 | 3 | 1 | `kol-hq/apps/site/src/App.jsx` |
@@ -36,7 +38,7 @@ From `kol-fxr/src/deck/DeckScreen.jsx`:
 
 ```jsx
 <RightRail title={<span onDoubleClick={renameSlide} data-slide-title>{slide.name || `Slide ${active + 1}`}</span>}>
-                <DeckSections ed={ed} />
+            <DeckSections ed={ed} />
 ```
 
 From `kol-hq/apps/site/src/App.jsx`:
@@ -60,7 +62,7 @@ From `kol-website/apps/web/src/components/workshop/WorkshopChrome.jsx`:
       activeId={activeId}
       related={related}
       actions={actions}
-      icon={Icon}
+      icon={IconLoader}
     />
 ```
 

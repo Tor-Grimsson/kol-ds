@@ -1,6 +1,6 @@
 {
   "name": "@kolkrabbi/kol-component",
-  "version": "0.435.0",
+  "version": "0.450.0",
   "description": "The core component library",
   "license": "MIT",
   "type": "module",
@@ -27,10 +27,16 @@
     "./hooks/*": "./src/hooks/*.js"
   },
   "dependencies": {
+    "@codemirror/commands": "^6.11.1",
+    "@codemirror/lang-sql": "^6.10.0",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.43.15",
     "@floating-ui/react": "^0.27.19",
     "@kolkrabbi/kol-growth": "workspace:^",
     "@kolkrabbi/kol-markdown": "workspace:^",
     "@kolkrabbi/kol-search": "workspace:^",
+    "@lezer/highlight": "^1.2.5",
     "embla-carousel-react": "^8.6.0",
     "pdfjs-dist": "^6.3.289",
     "react-syntax-highlighter": "^16.1.1"

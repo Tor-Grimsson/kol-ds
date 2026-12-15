@@ -3,8 +3,16 @@ import { HomeRail, SearchPopover, ColorPickerPopover, Input, Button } from '@kol
 import { IconIdentity } from '@kolkrabbi/kol-identity'
 import Specimen from '../Specimen.jsx'
 
-/* FXR'S PARTS IN KOL (plan-2026-12-06-media-kolbox 10.1): each part kol-fxr built on its own, now KOL's, beside fxr's
- * picture (`public/fxr-parts/`). The page wears kolbox while it is open, as fxr does. */
+function useSiteStyle() {
+  const read = () => document.documentElement.getAttribute('data-theme-variant') || 'default'
+  const [style, set] = useState(read)
+  useEffect(() => {
+    const mo = new MutationObserver(() => set(read()))
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme-variant'] })
+    return () => mo.disconnect()
+  }, [])
+  return style
+}
 
 const DAY = 86400000
 const FILTERS = [
@@ -45,14 +53,10 @@ function Picker() {
 }
 
 export default function FxrParts() {
-  useEffect(() => {
-    const el = document.documentElement
-    const was = el.getAttribute('data-theme-variant')
-    el.setAttribute('data-theme-variant', 'kolbox')
-    return () => (was == null ? el.removeAttribute('data-theme-variant') : el.setAttribute('data-theme-variant', was))
-  }, [])
+  const style = useSiteStyle()
   return (
     <div className="flex flex-col">
+      {style !== 'kolbox' && <p className="kol-doc-body text-meta">fxr draws in Kolbox: set Style to Kolbox in Settings (⌘ + ,) to compare.</p>}
       <Specimen bare title="Home rail" ships="kol-component · HomeRail"
         does={['fxr’s Home rail on the left; KOL’s HomeRail on the right, the data as props.']}>
         <img src="/fxr-parts/home-rail.png" alt="fxr: Home rail" className="h-[900px] w-auto" />

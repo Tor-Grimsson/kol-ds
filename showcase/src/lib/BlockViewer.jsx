@@ -28,12 +28,7 @@ const DEVICES = [
 ]
 
 const MIN_W = 340
-/* Real-device frame height — 620 starved every dvh-budgeted layout (the chess
- * board sizes itself off 100dvh; at 620 it collapsed). ~real iPhone height. */
 const FRAME_H = 800
-/* Desktop preset must actually BE desktop: when the card is narrower than the
- * lg breakpoint the frame renders at a true desktop width and scales down to
- * fit, so the iframe's media queries fire at 1280, not at the card width. */
 const DESKTOP_W = 1280
 const LG = 1024
 
@@ -43,12 +38,7 @@ const DOT_GRID = {
 }
 
 function IconBtn({ icon, label, active, onClick, href }) {
-  /* The box has an owner (2026-08-01): `Button variant="nav" size="sm"` is this
-   * square and this hover wash, and `pressed` is the active fill. iconSize holds
-   * the glyph exactly where it was. */
   const btn = { variant: 'nav', size: 'sm', iconOnly: icon, iconSize: 15, pressed: Boolean(active), 'aria-label': label, title: label }
-  /* Button renders an <a> for href and a <button> for onClick, so the fork that
-   * used to duplicate the whole element is now one prop. */
   if (href) return <Button {...btn} href={href} target="_blank" rel="noreferrer" />
   return <Button {...btn} onClick={onClick} aria-pressed={active} />
 }
@@ -62,8 +52,6 @@ export default function BlockViewer({ entry, previewBase = '/modules/preview', s
   const [bodyW, setBodyW] = useState(0)
   const bodyRef = useRef(null)
 
-  /* Track the card width so presets can scale-to-fit instead of lying:
-   * a 768 tablet frame in a 700px card renders at 768 and shrinks visually. */
   useEffect(() => {
     if (!bodyRef.current) return
     const ro = new ResizeObserver(([e]) => setBodyW(e.contentRect.width))
@@ -74,10 +62,6 @@ export default function BlockViewer({ entry, previewBase = '/modules/preview', s
   const previewPath = `${previewBase}/${entry.key}`
   const isDesktop = width === '100%'
 
-  /* The frame's TRUE width — what the iframe's media queries key on.
-   * Desktop: the card itself when it's already ≥ lg, else a real desktop
-   * width (scaled down). Presets/custom: their pixel width.
-   * 16 = the rendered w-4 handle (was 24 — an 8px scale-math drift). */
   const handleW = isDesktop ? 0 : 16
   const availW = Math.max(bodyW - handleW, 0)
   const frameW = isDesktop
@@ -90,8 +74,6 @@ export default function BlockViewer({ entry, previewBase = '/modules/preview', s
     setWidth(d.width)
   }
 
-  /* shadcn's resize handle: drag sets a free width; the active device chip
-   * clears since the width no longer matches a preset. */
   const startDrag = (e) => {
     e.preventDefault()
     setDragging(true)
@@ -114,10 +96,9 @@ export default function BlockViewer({ entry, previewBase = '/modules/preview', s
       await navigator.clipboard.writeText(entry.source || '')
       setCopied(true)
       setTimeout(() => setCopied(false), 1400)
-    } catch { /* clipboard blocked — no-op */ }
+    } catch {   }
   }
 
-  /* Preview-only controls collapse on the Code tab; the source button stays. */
   const actions = (tab) => (
     <>
       {tab === 'preview' && (
@@ -128,13 +109,11 @@ export default function BlockViewer({ entry, previewBase = '/modules/preview', s
             ))}
           </div>
           <ToolbarDivider />
-          {/* the standalone, chrome-less view */}
           <IconBtn icon="maximize" label="Open standalone view" href={previewPath} />
           <IconBtn icon="refresh" label="Refresh preview" onClick={() => setReloadKey((k) => k + 1)} />
           <ToolbarDivider />
         </>
       )}
-      {/* Copy source — KOL blocks are copy-paste, not npx-installable */}
       <Button
         tone="primary"
         size="sm"
@@ -147,11 +126,6 @@ export default function BlockViewer({ entry, previewBase = '/modules/preview', s
     </>
   )
 
-  /* ONE persistent iframe: device switches and Preview/Code flips only change
-   * wrapper classes/width, never remount it — remounting reboots the whole app
-   * inside the frame (the original slow-switch bug). PreviewCard hides rather
-   * than unmounts this body for the same reason. loading="lazy" keeps
-   * off-screen stages (browse-all stacks six) from loading until scrolled to. */
   const renderBody = () => (
     <div
       ref={bodyRef}
@@ -166,8 +140,6 @@ export default function BlockViewer({ entry, previewBase = '/modules/preview', s
             : { width: '100%', height: FRAME_H }),
         }}
       >
-        {/* The iframe holds its TRUE device dimensions (media queries fire
-          * there) and scales down visually when the card is narrower. */}
         <iframe
           key={reloadKey}
           src={previewPath}

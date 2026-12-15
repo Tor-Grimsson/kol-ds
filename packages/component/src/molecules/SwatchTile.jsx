@@ -69,9 +69,7 @@ export default function SwatchTile({
   )
 
   return (
-    /* gap 6 — .kol-swatch */
     <div className={`flex flex-col ${className}`.trim()} style={{ gap: 6 }}>
-      {/* .kol-swatch-chip: full column width, `height` tall, radius 4 — ColorSwatch 'stretch' fills the box */}
       <div className="relative w-full" style={{ height }}>
         <ColorSwatch {...chip} size="stretch" />
         {anchor && (
@@ -79,7 +77,6 @@ export default function SwatchTile({
             aria-label="Canonical anchor"
             className="absolute inset-0 flex items-center justify-center pointer-events-none"
           >
-            {/* difference blend so the dot reads on any stop, light or dark */}
             <span
               className="block rounded-full"
               style={{ width: 10, height: 10, background: 'white', mixBlendMode: 'difference' }}

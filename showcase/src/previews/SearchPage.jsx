@@ -9,8 +9,6 @@ const ITEMS = [
   { id: 'install', title: 'Installing KOL', kind: 'doc', space: 'docs', category: 'Overview', description: 'What a consumer app must provide.', href: '/library/start' },
 ]
 
-/* The search results page over four items — type in the box (try "b"). The query lives in this
- * frame's own URL. */
 export default function SearchPagePreview() {
   return (
     <div className="p-6">

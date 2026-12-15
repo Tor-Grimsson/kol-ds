@@ -2,6 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-shell`
 - **Category:** flat
+- **Family:** Editor
+- **Tags:** `family/editor` `used-by/kol-foundry`
 - **Real-world usages found:** 2 across 2 files in 1 apps
 - **Weighted inbound:** 6★ across 2 edges — 2×3★
 - **Used in:** kol-foundry

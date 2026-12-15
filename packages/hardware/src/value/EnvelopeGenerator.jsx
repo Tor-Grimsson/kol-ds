@@ -13,16 +13,13 @@ const VIEW = { min: 0, max: 100, sec: 5, ofs: 0, zoomX: 1, zoomY: 1, panY: 0 }
 const num = (s, fallback) => { const n = parseFloat(s); return Number.isFinite(n) ? n : fallback }
 const r2 = (v) => Math.round(v * 100) / 100
 
-/* an envelope as text and back — what the Saved rows carry */
 export const adsrCode = (p) =>
   `a${Math.round(p.attack)} d${Math.round(p.decay)} s${Math.round(p.sustain)} r${Math.round(p.release)} h${r2(p.hold ?? ADSR_DEFAULTS.hold)}`
 const parseAdsr = (code) => {
   const m = /^a(\d+) d(\d+) s(\d+) r(\d+)(?: h([\d.]+))?$/.exec(String(code))
   return m ? { attack: +m[1], decay: +m[2], sustain: +m[3], release: +m[4], hold: m[5] ? +m[5] : ADSR_DEFAULTS.hold } : null
 }
-/* seconds → the knob value that gives them (inverse of stageSeconds) */
 const knobFor = (seconds) => Math.max(0, Math.min(100, ((seconds - 0.005) / 1.995) * 100))
-/* the ADSR window: one pass, and room past it to drag R into */
 const adsrWindow = (adsr) => envelopeLength(adsr) * 1.15
 
 /**
@@ -41,7 +38,7 @@ export function useEnvelopeGenerator({
   const [playing, setPlaying] = useState(true)
   const [bpm, setBpm] = useState(60)
   const [trigger, setTrigger] = useState(0)
-  const [heldSec, setHeldSec] = useState(null)   // the ADSR window, frozen while a handle drags
+  const [heldSec, setHeldSec] = useState(null)
 
   const compiled = useMemo(() => compileExpression(expr), [expr])
   const emit = (patch) => onChange?.({ mode, expr, adsr, min: view.min, max: view.max, sec: view.sec, ofs: view.ofs, ...patch })
@@ -52,7 +49,6 @@ export function useEnvelopeGenerator({
 
   const fit = () => { const r = fitRange(expr, { sec: view.sec, ofs: view.ofs }); if (r) setView({ ...r, zoomY: 1, panY: 0 }) }
   const reset = () => setView(VIEW)
-  /* a load replaces the expression and fits the scope to it — mirror's */
   const pick = (code) => {
     if (mode === 'equation') {
       setExpr(code)
@@ -70,8 +66,6 @@ export function useEnvelopeGenerator({
     mode, setMode, expr, setExpr, compiled, adsr, setAdsr, view, setView, fit, reset,
     cycle, setCycle, playing, setPlaying, bpm, setBpm, trigger, fire: () => setTrigger((n) => n + 1),
     heldSec, setHeldSec, save, now,
-    /* spread into <SignalReference> — the current mode's data, whichever shape it takes. Key the
-     * element on `mode` so its open tab resets when the data changes under it. */
     reference: {
       sections: mode === 'equation' ? EXPRESSION_SECTIONS : ADSR_SECTIONS,
       tabs: mode === 'equation' ? EXPRESSION_TABS : ADSR_TABS,
@@ -87,7 +81,6 @@ export function EnvelopeModeToggle({ generator, size = 'sm', className = '' }) {
   return <ButtonGroup layout="joined" value={generator.mode} onChange={generator.setMode} options={MODES} size={size} ariaLabel="Mode" className={className} />
 }
 
-/* mirror's Eyebrow — the box's name above it. `bare` when the child draws its own box. */
 function Box({ title, className = '', bodyClass = '', bare = false, children }) {
   return (
     <div className={`flex min-h-0 flex-col ${className}`}>
@@ -118,7 +111,6 @@ function ZoomRow({ label, value, onChange }) {
   )
 }
 
-/* the handles sit on SignalScope's grid: the scope's inner padding, the level across the rest */
 const PAD = 12
 const top = (level) => `calc(${PAD}px + (100% - ${PAD * 2}px) * ${1 - level / 100})`
 
@@ -215,7 +207,6 @@ export default function EnvelopeGenerator({ generator, reference = 'panel', clas
   const own = useEnvelopeGenerator(options)
   const g = generator ?? own
   const [collapsed, setCollapsed] = useState(false)
-  /* the holder opens the touch sheet, not the knob (2026-10-01): which ADSR stage is held */
   const [sheet, setSheet] = useState(null)
   const { mode, adsr, view } = g
 
@@ -226,9 +217,6 @@ export default function EnvelopeGenerator({ generator, reference = 'panel', clas
   const passSec = mode === 'equation' ? sec : envelopeLength(adsr)
   const panel = reference === true || reference === 'panel'
 
-  /* a host clock (`now`) owns play, speed and restart — the controls for them would do nothing, so
-   * they are not drawn (EnvelopeGeneratorHostClockControls, kol-mirror 2026-10-22). Cycle still
-   * acts: it decides whether the host's time wraps over the pass or holds at its end. */
   const ownClock = !g.now
   const transport = (
     <div className="flex h-6 shrink-0 items-center gap-3">

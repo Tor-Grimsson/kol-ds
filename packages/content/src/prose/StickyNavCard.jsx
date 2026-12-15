@@ -15,7 +15,6 @@ const StickyNavCard = ({
 }) => {
   const effectiveCollapsed = collapsed || variant === 'collapsed';
 
-  // Unified component with smooth transitions
   return (
     <button
       type="button"
@@ -36,12 +35,7 @@ const StickyNavCard = ({
       >
         <div className="sticky-nav-card-content">
 
-        {/* HEADING ROW */}
-
         <div className="flex items-start justify-between gap-3">
-
-
-          {/* TITLE - WRAPPED */}
 
           <div className="pb-2">
             <h3
@@ -55,9 +49,6 @@ const StickyNavCard = ({
             </h3>
           </div>
 
-
-          {/* SUBTITLE --- INDEX NUMBER - WRAPPED */}
-
           <div className="pt-1">
             <span className={`kol-mono-10 uppercase ${isActive ? 'text-fg-80' : 'text-fg-48'}`}>
               #{index + 1}
@@ -65,18 +56,12 @@ const StickyNavCard = ({
           </div>
         </div>
 
-
-        {/* BODY & BULLETS */}
-
         <div
           className={`transition-all duration-300 ease-in-out ${
             isActive || !effectiveCollapsed ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
           }`}
           style={{ overflow: 'hidden' }}
         >
-
-
-          {/* BODY TEXT - WRAPPED */}
 
           <div>
             {body && (
@@ -90,7 +75,6 @@ const StickyNavCard = ({
             )}
           </div>
 
-          {/* BULLETS LIST - WRAPPED */}
           <div className="pt-4">
             {Array.isArray(bullets) && bullets.length > 0 && (
               <ul className="space-y-2">

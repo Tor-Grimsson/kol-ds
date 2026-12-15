@@ -1,8 +1,10 @@
 # FlipCard
 
-- **Package:** `@kolkrabbi/kol-hardware`
-- **Category:** frames
-- **Real-world usages found:** 4 across 2 files in 2 apps
+- **Package:** `@kolkrabbi/kol-component`
+- **Category:** utilities
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-monitor` `used-by/kol-website`
+- **Real-world usages found:** 2 across 2 files in 2 apps
 - **Weighted inbound:** 6★ across 2 edges — 2×3★
 - **Used in:** kol-monitor, kol-website
 
@@ -18,7 +20,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 ## Import
 
 ```jsx
-import { FlipCard } from '@kolkrabbi/kol-hardware'
+import { FlipCard } from '@kolkrabbi/kol-component'
 ```
 
 ## Real usage

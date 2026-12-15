@@ -2,7 +2,6 @@ import { Candlestick } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'md'
 
-// Inline fixture — OHLC bars; variant 'accent' (up) vs 'neutral' (down).
 const data = [
   { open: 42, high: 58, low: 38, close: 55, variant: 'accent' },
   { open: 55, high: 62, low: 51, close: 49, variant: 'neutral' },

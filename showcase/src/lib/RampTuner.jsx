@@ -28,7 +28,6 @@ export default function RampTuner({ name, cssVarPrefix, stops, anchor, notes = {
     [stops],
   )
 
-  /* measured once per ramp — the tuning that already exists */
   const offsets = useMemo(() => {
     const a = hexToHsl(stops[anchor])
     return Object.fromEntries(keys.map((k) => {
@@ -58,7 +57,7 @@ export default function RampTuner({ name, cssVarPrefix, stops, anchor, notes = {
       await navigator.clipboard.writeText(css)
       setCopied(true)
       setTimeout(() => setCopied(false), 1400)
-    } catch { /* clipboard blocked — the block is selectable */ }
+    } catch {   }
   }
 
   const pairs = [

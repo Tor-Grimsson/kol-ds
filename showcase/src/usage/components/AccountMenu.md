@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 4 across 3 files in 1 apps
-- **Weighted inbound:** 9★ across 3 edges — 3×3★
+- **Family:** Editor
+- **Tags:** `family/editor` `used-by/kol-fxr`
+- **Origin:** `kol-fxr/src/editor/ui/HomeRail.jsx#L160-L169`
+- **Real-world usages found:** 1 across 1 files in 1 apps
+- **Weighted inbound:** 3★ across 1 edges — 1×3★
 - **Used in:** kol-fxr
+- **Drawn by:** HomeRail, PresentFrame
 
 ## Who depends on this
 
@@ -12,9 +16,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 2 | `kol-fxr/src/editor/ui/RightRail.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/play/Present.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/ui/HomeRail.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/ui/RightRail.jsx` |
 
 ## Import
 
@@ -24,14 +26,8 @@ import { AccountMenu } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-fxr/src/editor/play/Present.jsx`:
+From `kol-fxr/src/editor/ui/RightRail.jsx`:
 
 ```jsx
 <AccountMenu compact initial={(user?.name || user?.email)?.[0]?.toUpperCase() ?? <Icon name="user" size={14} />
-```
-
-From `kol-fxr/src/editor/ui/HomeRail.jsx`:
-
-```jsx
-<AccountMenu compact showName initial={initial} src={account?.picture} name={account?.name} aria-expanded={menu} onClick={() => setMenu((o) => !o)} data-account />
 ```

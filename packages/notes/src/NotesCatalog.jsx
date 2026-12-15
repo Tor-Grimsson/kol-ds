@@ -47,8 +47,6 @@ export default function NotesCatalog({ notes, onOpen, onNew, onFavourite, onDele
         key: n.slug,
         title: n.title || 'Untitled',
         kicker: n.favourite ? 'Favourite' : 'Note',
-        /* `body`, NOT `summary` — ContentText's slots are title · body · eyebrow · detail · date ·
-           size · meta · tags, and an unknown prop is silently dropped */
         body: previewOf(n.preview),
         media: n.preview ? <NoteThumb note={n} /> : false,
         date: n.updated_at ? new Date(n.updated_at).toISOString().slice(0, 10) : undefined,

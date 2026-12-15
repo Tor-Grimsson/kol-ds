@@ -23,7 +23,6 @@ import { readCover } from '../utilities/id3.js';
  */
 export const formatLength = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
-/* the file's embedded cover, or null — shared with MediaPlayer's audio window */
 export function useCover(src) {
   const [cover, setCover] = useState(null);
   useEffect(() => {
@@ -35,11 +34,9 @@ export function useCover(src) {
   return cover;
 }
 
-/* One disc for both tiles — the ruled Finder play/pause. The theme's
- * `.kol-play-disc` paints it after Button's tones, so nothing is restated here. */
 function PlayDisc({ playing, onClick }) {
   return (
-    <Button tone="secondary" size="lg" radius="full" iconOnly={playing ? 'pause-solid' : 'play-solid'} onClick={onClick} aria-label={playing ? 'Pause' : 'Play'} iconSize={24} className="relative kol-play-disc" />
+    <Button tone="primary" size="lg" radius="full" iconOnly={playing ? 'pause-solid' : 'play-solid'} onClick={onClick} aria-label={playing ? 'Pause' : 'Play'} iconSize={24} className="relative kol-play-disc" />
   );
 }
 
@@ -61,7 +58,6 @@ export function VideoTile({ src, poster }) {
   const [playing, setPlaying] = useState(false);
   return (
     <div className="kol-media-tile relative w-full aspect-square rounded overflow-hidden flex items-center justify-center">
-      {/* Same as audio: the media element is hidden, the artwork (the poster) is the tile. */}
       <video ref={ref} src={src} playsInline preload="metadata" className={poster ? 'hidden' : 'absolute inset-0 w-full h-full object-cover'} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} />
       {poster && <img src={poster} alt="" className="absolute inset-0 w-full h-full object-cover" />}
       <PlayDisc playing={playing} onClick={() => (playing ? ref.current.pause() : ref.current.play())} />

@@ -26,7 +26,6 @@ Data is **consumer-injected** (portable text / project docs). The shared primiti
 | `WorkCard` | project card (3D-tilt hover), 3 sizes |
 | `WorkListItem` | conservative list row |
 | `ParallaxShelf` | embla-driven horizontal shelf |
-| `ScrollDriftGallery` | gsap scroll-triggered outside-in drift gallery |
 
 ## Injection + requirements
 
@@ -34,5 +33,5 @@ Components take flat prop bags / adapters — they never fetch. Portable-text bo
 
 - **CSS** ships in `@kolkrabbi/kol-theme` (`.kol-prose` in `kol-typography.css` + the component sheets, all in the theme aggregate) — this package ships JS only.
 - **Vite** consumer; **Tailwind v4** `@source "…/node_modules/@kolkrabbi/kol-content/src"` — Tailwind skips `node_modules` when scanning, so without this line the components' utility classes never generate.
-- Peer: `gsap` (ScrollDriftGallery); dep: `embla-carousel-react` (ParallaxShelf).
+- Dep: `embla-carousel-react` (ParallaxShelf).
 - No auto text-transform — every string renders in its authored case (KOL rule).

@@ -4,12 +4,8 @@ import LED from '../indicators/LED.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 
-/* THE NOISE MODULE'S FACE, from kol-fxr's `src/monitor/modules/generators/NoiseModule.jsx` (`NoisePanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its 1U `ModuleFrame` and keeps the noise,
- * clock, sample-and-hold and slew engine, its state and the patch wiring (`jack`, its wired jack). */
-
 /**
- * ModuleNoise — The body of the Noise module: the pulse rate knob; clock or random with its LED, the clock in and the
+ * ModuleNoise — The Noise module's body. The body of the Noise module: the pulse rate knob; clock or random with its LED, the clock in and the
  * pink, pulse and white outs; sample or track with its LED, trigger and input, the hold out; the slew in and out and
  * the slew time knob.
  *
@@ -30,10 +26,8 @@ export default function ModuleNoise({
   return (
     <div style={{ display: 'flex', height: '100%', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
 
-      {/* Pulse Rate knob */}
       <ModuleKnob value={rate} onChange={onRateChange} label={words.pulseRate} />
 
-      {/* Clock/Random + Noise outputs — bottom-aligned pair */}
       <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center' }}>
           <div style={{ position: 'relative', height: 30, display: 'flex', alignItems: 'flex-end', justifyContent: 'center', overflow: 'visible' }}>
@@ -53,7 +47,6 @@ export default function ModuleNoise({
 
       <Divider variant="vertical" height="fill" />
 
-      {/* S&H — bottom-aligned pair */}
       <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center' }}>
           <LabeledJack jackComponent={Jack} type="in" port="trigIn" moduleId={id} active={trigInConn} signalRef={trigInRef} label={words.trig} />
@@ -72,13 +65,11 @@ export default function ModuleNoise({
 
       <Divider variant="vertical" height="fill" />
 
-      {/* Slew in + out stacked */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'center' }}>
         <LabeledJack jackComponent={Jack} type="in" port="slewIn" moduleId={id} active={slewInConn} signalRef={slewInRef} label={words.in} />
         <LabeledJack jackComponent={Jack} type="out" port="slew" moduleId={id} signalRef={slewRef} label={words.slew} />
       </div>
 
-      {/* Slew Time knob */}
       <ModuleKnob value={slewTime} onChange={onSlewTimeChange} label={words.slewTime} />
 
     </div>

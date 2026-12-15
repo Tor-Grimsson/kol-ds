@@ -2,8 +2,10 @@
 
 - **Package:** `@kolkrabbi/kol-dashboards`
 - **Category:** cards
-- **Real-world usages found:** 7 across 2 files in 1 apps
-- **Weighted inbound:** 8★ across 2 edges — 2×4★
+- **Family:** Dashboard
+- **Tags:** `family/dashboard` `used-by/kol-website`
+- **Real-world usages found:** 3 across 1 files in 1 apps
+- **Weighted inbound:** 4★ across 1 edges — 1×4★
 - **Used in:** kol-website
 
 ## Who depends on this
@@ -12,7 +14,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 4 | `kol-website/apps/record/src/folio/FolioIdentity.jsx` |
 | 4 | 3 | `kol-website/apps/record/src/components/DashboardTasks.jsx` |
 
 ## Import
@@ -35,20 +36,8 @@ From `kol-website/apps/record/src/components/DashboardTasks.jsx`:
 <SectionHead title="Todos" hint="small, medium, big" />
 ```
 
-From `kol-website/apps/record/src/folio/FolioIdentity.jsx`:
+From `kol-website/apps/record/src/components/DashboardTasks.jsx`:
 
 ```jsx
-<SectionHead title="01 / A RHYTHM OF OTHER WORLDS" note="Broad stripes. Soft fields. No literal illustrations." />
-```
-
-From `kol-website/apps/record/src/folio/FolioIdentity.jsx`:
-
-```jsx
-<SectionHead title="02 / PAPER & INK" note="A warm foundation. Green belongs to reading and action." />
-```
-
-From `kol-website/apps/record/src/folio/FolioIdentity.jsx`:
-
-```jsx
-<SectionHead title="03 / ONE FAMILY. A CLEAR HIERARCHY." note="Inter, 400 Regular / 500 Medium / 600 Semi Bold / 700 Bold / 800 Extra Bold" />
+<SectionHead title="Other" hint="misc" />
 ```

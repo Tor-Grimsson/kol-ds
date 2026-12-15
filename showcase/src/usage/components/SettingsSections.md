@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
-- **Real-world usages found:** 12 across 7 files in 3 apps
-- **Weighted inbound:** 22★ across 7 edges — 1×4★ · 6×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-mirror` `used-by/kol-website`
+- **Real-world usages found:** 16 across 8 files in 3 apps
+- **Weighted inbound:** 28★ across 8 edges — 1×5★ · 2×4★ · 5×3★
 - **Used in:** kol-branding, kol-mirror, kol-website
+- **Drawn by:** AppItemMenuProvider, HubSettings, HubSettingsRail, MediaInspector, which reach kol-atlas, kol-fxr, kol-hq, kol-monitor
 
 ## Who depends on this
 
@@ -12,13 +15,14 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 5 | 3 | `kol-branding/packages/kol-styleguide/src/TypeLab.jsx` |
 | 4 | 3 | `kol-branding/packages/kol-styleguide/src/ColorLab.jsx` |
+| 4 | 3 | `kol-branding/packages/kol-styleguide/src/LockupLab.jsx` |
 | 3 | 2 | `kol-branding/packages/kol-styleguide/src/ComboLab.jsx` |
-| 3 | 2 | `kol-branding/packages/kol-styleguide/src/TypeLab.jsx` |
 | 3 | 2 | `kol-website/apps/media/src/App.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/hub/App.jsx` |
-| 3 | 1 | `kol-branding/packages/kol-styleguide/src/LockupLab.jsx` |
 | 3 | 1 | `kol-mirror/src/components/mirror/StudioRail.jsx` |
+| 3 | 1 | `kol-website/apps/metric/src/dashboard/Dashboard.jsx` |
 
 ## Import
 
@@ -36,16 +40,18 @@ From `kol-branding/packages/kol-styleguide/src/ColorLab.jsx`:
       ] }]} />
 ```
 
+From `kol-website/apps/metric/src/dashboard/Dashboard.jsx`:
+
+```jsx
+<SettingsSections divided sections={[
+      ...(latest ? [{ label: 'Latest deploy', rows: [{ id: 'latest', label: DEPLOY_STATE_LABELS[latest.state] || latest.state, value: timeAgo(latest.created) }] }] : []),
+      /* Round 3 (user 2026-10-31): the Vercel deploys, each a link to its deployment — project left, state
+```
+
 From `kol-mirror/src/components/mirror/StudioRail.jsx`:
 
 ```jsx
 <SettingsSections divided sections={tab === 'studio' ? studio : halls} />
-```
-
-From `kol-website/apps/media/src/App.jsx`:
-
-```jsx
-<SettingsSections sections={mediaSettingsSections({ settings, onChange })} divided />
 ```
 
 From `kol-branding/packages/kol-styleguide/src/ColorLab.jsx`:

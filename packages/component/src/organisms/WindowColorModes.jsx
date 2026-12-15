@@ -8,15 +8,6 @@ import LabeledControl from '../molecules/LabeledControl.jsx'
 import ColorPickerPopover from './ColorPickerPopover.jsx'
 import WindowFrame from './WindowFrame.jsx'
 
-/* WindowColorModes — Color Modes on the window frame, lifted from kol-fxr (editor/shell/windows/WindowColorModes.jsx,
-   plan-2026-12-08-ds-owns-the-ui 3.2): one base color, a relationship and a count make the list; Roll re-rolls around the
-   same base; per color its swatch edits it, lock keeps it on Roll, delete drops it; Load palette, Save; Apply to layer
-   with a loop selected, Apply to document. Steps Base, Colors, Palettes at the left, the palette's preview at the right.
-   engine (the app's, every write is its own): `layers`, `selectedId`, `updateLayer(id, patch)`, `setColorAt(slot, hex)`,
-   `library`, `addItem(kind, item)`, `allPalettes(library)`, `assignRoles(colors)`, `contrast(a, b)`,
-   `findLayerDeep(layers, id)`, `generatePalette(rng, { base, relation, count })`, `mulberry32(seed)`,
-   `oklchToHex(l, c, h)`, `randomSeed()`, `RELATIONS` [{ id, label }], `resolvePalette(layer, schema, palette, opts)`,
-   `ROLES`, `loopById(id)` → { params }. `picker` the color picker (ColorPickerPopover unset). */
 const ROLE_LABELS = { bg: 'Background', fg: 'Ink', accent: 'Accent', dim: 'Dim', warm: 'Warm' }
 const DOC_SLOT_ROLE = { 0: 'fg', 1: 'warm', 3: 'dim', 4: 'accent', 5: 'bg' }
 const hex6 = (h) => h.slice(0, 7).toLowerCase()
@@ -38,7 +29,6 @@ function Section({ title, note, children }) {
   )
 }
 
-/* the right column: the palette on a piece (Background under Ink, Dim and Warm, the Accent), then every color with its roles */
 function Preview({ colors, roles, rolesOf, contrast }) {
   return (
     <div className="flex flex-col" data-preview-column>
@@ -90,7 +80,6 @@ export default function WindowColorModes({ onClose, engine, picker: Picker = Col
   const [loaded, setLoaded] = useState(null)
   const [step, setStep] = useState('base')
   const saved = useMemo(() => allPalettes(library), [library]) // eslint-disable-line react-hooks/exhaustive-deps
-  /* the color being edited in the picker: 'base' or a row's index, with its swatch as the anchor */
   const [picking, setPicking] = useState(null)
 
   const regen = ({ b = base, rel = relation, n = items.length, s = seed } = {}) => {
@@ -112,7 +101,6 @@ export default function WindowColorModes({ onClose, engine, picker: Picker = Col
     setItems((colors.length >= 2 ? colors : [...colors, ...colors]).map((hex) => ({ hex: hex6(hex), locked: false })))
     setLoaded({ name: p.name, roles: p.colors.length <= 8 ? p.roles : null })
   }
-  /* Reset: the window as it opened */
   const reset = () => { const f = first.current; setRelation(f.relation); setSeed(f.seed); setBase(f.base); setItems(f.items); setLoaded(null) }
 
   const colors = items.map((x) => x.hex)
@@ -160,7 +148,7 @@ export default function WindowColorModes({ onClose, engine, picker: Picker = Col
           <span className="flex-1" />
           <Button onClick={onClose}>Cancel</Button>
           {schema && <Button onClick={apply}>Apply to layer</Button>}
-          <Button tone="primary" onClick={applyDocument}>Apply to document</Button>
+          <Button tone="accent" onClick={applyDocument}>Apply to document</Button>
         </>
       )}
     >

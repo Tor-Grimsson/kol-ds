@@ -1,5 +1,16 @@
 # @kolkrabbi/kol-search
 
+## 0.5.0 — 2026-12-15
+
+- **`createSearch`**: an app's search described once (`types`, `filters`, `sorts`, `scopes`, `given`), with what every surface asks of it: `run`, `top`, `values`, `available`, `marks`, `readings` (plan-2026-12-15-one-search). kol-component's `useSearch` wires it.
+- `readAddress` and `writeAddress`: the whole search in an address and back. `dateFilter`: past week, month or year.
+- A filter typed in the field (`in:work`, `type:files`, `#tag`) becomes the same filter a press makes.
+- `search` takes `filters` and `given`, which keeps the items' own order while no word is typed. Titles sort with their numbers read as numbers.
+
+## 0.4.1 — 2026-12-13
+
+- Comments out: every comment the no-comments rule does not allow is gone (`docs/operations/11-development-rules/01-no-comments.md`); the code is unchanged.
+
 ## 0.4.0 — 2026-12-08
 
 - **BREAKING: a reason's `rung` field is `step`** (`{ term, field, step, weight }`): which step of the match ladder a hit landed on. Same values.

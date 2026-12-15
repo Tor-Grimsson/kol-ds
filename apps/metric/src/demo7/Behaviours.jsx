@@ -1,5 +1,3 @@
-/* The Goals card (8.11): Goals · Properties ⌄ · Funnels ⌄ · Explore, as plausible.io. Goals are the three events the
- * sites send since 7.1; Properties are Umami's event data; Funnels and Explore are Umami's funnel and journey reports. */
 import { Behaviours, GoalsTable, RankedList, FunnelChart, JourneyExplorer } from '@kolkrabbi/kol-dashboards'
 import { umami, report, useAsync, filterParams } from './data.js'
 
@@ -8,7 +6,6 @@ const GOALS = [
   { event: 'file-download', label: 'File Download' },
   { event: 'contact', label: 'Contact' },
 ]
-/* our funnels, step for step; a `path` step takes Umami's * wildcard */
 const FUNNELS = [
   { key: 'work', label: 'Home to Work', steps: [{ type: 'path', value: '/', label: 'Visit /' }, { type: 'path', value: '/work', label: 'Visit /work' }] },
   { key: 'project', label: 'Home to a project', steps: [{ type: 'path', value: '/', label: 'Visit /' }, { type: 'path', value: '/work', label: 'Visit /work' }, { type: 'path', value: '/work/*', label: 'Visit /work/*' }] },
@@ -34,7 +31,6 @@ export default function BehavioursCard({ period, filters, total, onFilter }) {
   )
 }
 
-/* ── the data for each tab: Umami's calls, handed to the package's bodies ── */
 function Goals({ period, filters, total, onFilter }) {
   const { data, loading } = useAsync(async () => {
     const f = filterParams(filters)
@@ -48,7 +44,6 @@ function Goals({ period, filters, total, onFilter }) {
   return <GoalsTable goals={data || []} visitors={total} loading={loading && !data} onPick={(g) => onFilter({ key: 'event', op: 'eq', value: g.key })} />
 }
 
-/* ── Properties: values of one property, Visitors · Events · % ───────── */
 function Properties({ period, name, total }) {
   const { data, loading } = useAsync(
     () => (name ? umami('/event-data/values', { startAt: period.start, endAt: period.end, propertyName: name }) : null),

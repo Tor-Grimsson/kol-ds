@@ -24,7 +24,6 @@ const walk = (dir, out = []) => {
   return out
 }
 
-/* blank comments out, keeping newlines so line numbers hold; `://` is a URL, not a comment */
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' ')).replace(/(?<!:)\/\/.*$/gm, '')
 
 const errors = []

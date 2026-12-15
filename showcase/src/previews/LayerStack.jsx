@@ -3,10 +3,6 @@ import { LayerStack, AddLayerButton, findLayerDeep } from '@kolkrabbi/kol-compon
 
 export const stage = 'md'
 
-/* A real tree in state so every gesture works: click / shift-click select,
- * drag a row onto another to reorder, drag INTO a group's children to
- * reparent, double-click a name to rename, hover for the eye and lock.
- * The stack emits intent; this preview is the store (editor-panels-the-held-specs A1). */
 const SEED = [
   { id: 'bg', type: 'background', visible: true },
   { id: 'g1', type: 'group', visible: true, children: [
@@ -17,7 +13,6 @@ const SEED = [
   { id: 'l1', type: 'loop', presetLabel: 'Penrose', visible: false },
 ]
 
-/* remove a layer from wherever it sits, return [tree, layer] */
 const pluck = (tree, id) => {
   let hit = null
   const walk = (list) => list.flatMap((l) => {

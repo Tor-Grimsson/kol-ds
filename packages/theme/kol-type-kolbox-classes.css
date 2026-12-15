@@ -1,5 +1,1 @@
-/* retirement aliases BEGIN (plan-2026-11-29-one-set-fold W6, 2026-11-29; drop after 2026-12-29,
-   docs/operations/01-release/04-retirements.md): the old path of the tool UI's type roles. The roles are
-   kol-type-ui-classes.css, `.kol-ui-*`, which still answers to the old `.kol-kolbox-*` classes for the window. */
 @import "./kol-type-ui-classes.css";
-/* retirement aliases END */

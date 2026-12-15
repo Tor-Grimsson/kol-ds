@@ -14,11 +14,6 @@ export const meta = {
 }
 export const stage = 'full'
 
-/* Self-contained: local active state, no router — so it renders anywhere (the
- * real SideNav is router-coupled app chrome and can't stand alone). Uses KOL
- * type + surface tokens throughout. No self-frame: the block fills its
- * container (the viewer iframe, or the viewport on /blocks/preview/:slug),
- * so standalone it reads as product UI, not a boxed preview. */
 const NAV = [
   { group: 'Getting Started', items: ['Installation', 'Project Structure'] },
   { group: 'Build Your Application', items: ['Routing', 'Data Fetching', 'Rendering', 'Caching', 'Styling', 'Optimizing', 'Configuring'] },
@@ -34,7 +29,6 @@ export default function SidebarDocs() {
 
   return (
     <div className="flex h-full min-h-0 w-full bg-surface-primary">
-      {/* ── Sidebar ─────────────────────────────────────────── */}
       <aside className="flex w-64 shrink-0 flex-col border-r border-fg-08">
         <div className="flex items-center gap-3 px-4 py-4">
           <span className="inline-flex h-8 w-8 items-center justify-center rounded bg-fg-08 text-emphasis">
@@ -68,7 +62,6 @@ export default function SidebarDocs() {
         </nav>
       </aside>
 
-      {/* ── Content ─────────────────────────────────────────── */}
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex h-14 items-center gap-3 border-b border-fg-08 px-5">
           <IconLoader name="panel-left" size={16} className="text-oq-48" />

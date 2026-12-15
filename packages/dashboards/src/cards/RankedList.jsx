@@ -1,17 +1,6 @@
-/* RankedList — ranked rows (DashboardCardSet, 2026-11-03; metric's Report List / Row / Trend, carried verbatim).
- *
- * A column head (`column` left, `valueLabel` right), then up to `limit` rows: a bar behind the label sized by the row's
- * share of the largest, the value right (`display` or `format(value)`), the share of `total` beside it on hover, and a
- * trend arrow when the row carries `prev`. Rows are any `{ key?, label, value, icon?, display?, prev?, disabled? }`.
- * `onPick(row)` makes rows clickable (a `disabled` row is not). `loading` (with no rows yet) and `empty` fill the body.
- *
- * Phone (plausible.io's, kol-website metric 2026-11-03): labels 14 under md, 12 from md; rows 36 apart under md; a
- * long label wraps to two lines instead of cutting.
- */
 import { Button, useMediaQuery } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
-/* the compact count: 1.2k · 120k · 1.2M */
 const fmtNum = (n) => {
   if (n == null || Number.isNaN(n)) return '0'
   const a = Math.abs(n)

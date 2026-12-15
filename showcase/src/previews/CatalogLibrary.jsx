@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { CatalogLibrary, CatalogPage } from '@kolkrabbi/kol-shell'
 
-/* A catalog's Library list (kol-fxr's Library, plan-2026-12-09-fxr-forks-home 3.13): every word and file is the host's */
 const TABS = [{ id: 'editor', label: 'EDITOR' }, { id: 'labs', label: 'LABS' }, { id: 'morph', label: 'MORPH' }]
 const FILES = ['Circle morph', 'Circle morph ember', 'Square ↔ circle', 'Star morph', 'Heptagram', 'Blob'].map((name, i) => ({
   id: String(i), name, group: i < 3 ? 'Simple' : 'Pattern', modified: Date.parse('2026-10-19'), size: `${550 + i} B`,

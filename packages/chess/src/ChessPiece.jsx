@@ -1,11 +1,9 @@
-// Load default chess vector set
 const svgModules = import.meta.glob('./assets/chess-vector-set/*.svg', {
   eager: true,
   query: '?raw',
   import: 'default'
 })
 
-// Load extra chess sets (set-1, set-2, set-3)
 const extraSet1Modules = import.meta.glob('./assets/chess-extra-set/set-1/*.svg', {
   eager: true,
   query: '?raw',
@@ -43,7 +41,6 @@ const PIECE_KEY_MAP = {
   }
 }
 
-// Map for extra sets (use simpler naming convention)
 const EXTRA_SET_PIECE_MAP = {
   white: {
     king: 'king-1',
@@ -70,7 +67,6 @@ const PIECE_CACHE = Object.entries(svgModules).reduce((acc, [path, svgContent]) 
   return acc
 }, {})
 
-// Cache for extra sets
 const EXTRA_SET_1_CACHE = Object.entries(extraSet1Modules).reduce((acc, [path, svgContent]) => {
   const fileName = path.split('/').pop() || ''
   const key = fileName.replace('.svg', '')
@@ -144,7 +140,6 @@ const ChessPiece = ({
   let pieceKey
   let cache
 
-  // Select piece set and cache
   if (pieceSet === 'set-1') {
     pieceKey = EXTRA_SET_PIECE_MAP[normalizedColor]?.[piece]
     cache = EXTRA_SET_1_CACHE
@@ -155,7 +150,6 @@ const ChessPiece = ({
     pieceKey = EXTRA_SET_PIECE_MAP[normalizedColor]?.[piece]
     cache = EXTRA_SET_3_CACHE
   } else {
-    // Default set
     pieceKey = PIECE_KEY_MAP[normalizedColor]?.[piece]
     cache = PIECE_CACHE
   }

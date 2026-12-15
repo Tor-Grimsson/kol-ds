@@ -4,14 +4,14 @@ import Input from '../atoms/Input.jsx'
 import Link from '../atoms/Link.jsx'
 import ButtonGroup from '../molecules/ButtonGroup.jsx'
 import Dropdown from '../molecules/Dropdown.jsx'
-import { LabeledControlSection } from './SettingsPanel.jsx'
+import {LabeledControlSection } from './SettingsPanel.jsx'
 import { Menu } from '../molecules/Menu.jsx'
 import NavRow from '../molecules/NavRow.jsx'
 import TreeRow from '../molecules/TreeRow.jsx'
 
 /* taxonomy-ok: organism — a left rail's find and replace: fields, options Menu, the count row and the hits */
 /**
- * RailFind — the editor's find and replace in the left rail, in the place of Pages and Layers, from kol-fxr's
+ * RailFind — The editor's find and replace. the editor's find and replace in the left rail, in the place of Pages and Layers, from kol-fxr's
  * `editor/ui/Find.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.17). The top row is the field, the options button
  * and the close; the options Menu is Find or Replace, the layer kinds with their counts, Match case and Whole words.
  * Replace adds the "Replace with…" field and Replace and Replace all. Then the count, the scope (This page or All
@@ -65,31 +65,31 @@ export default function RailFind({
     <>
       <LabeledControlSection variant="editor">
         <div className="flex items-center gap-2">
-          <Input variant="kolbox" size="md" iconLeft="search" autoFocus aria-label="Find" placeholder="Find" className="min-w-0 flex-1"
+          <Input size="md" iconLeft="search" autoFocus aria-label="Find" placeholder="Find" className="min-w-0 flex-1"
             value={query} onChange={(e) => onChange?.({ query: e.target.value })} onKeyDown={onKeyDown} />
-          <span ref={optsRef} className="flex"><Button variant="kolbox" iconOnly="sliders-rows" aria-label="Find options" aria-expanded={menu} onClick={() => setMenu((o) => !o)} className="size-4!"/></span>
-          <Button variant="kolbox" iconOnly="x" aria-label="Close find" onClick={onClose} className="size-4!"/>
+          <span ref={optsRef} className="flex"><Button iconOnly="sliders-rows" aria-label="Find options" aria-expanded={menu} onClick={() => setMenu((o) => !o)} className="size-4!"/></span>
+          <Button iconOnly="x" aria-label="Close find" onClick={onClose} className="size-4!"/>
         </div>
         {replacing && (
           <>
-            <Input variant="kolbox" size="md" iconLeft="arrow-right" aria-label="Replace" placeholder="Replace with…"
+            <Input size="md" iconLeft="arrow-right" aria-label="Replace" placeholder="Replace with…"
               value={replace} onChange={(e) => onChange?.({ replace: e.target.value })} onKeyDown={onKeyDown} />
             <ButtonGroup align="right">
-              <Button variant="kolbox" disabled={!canReplace} onClick={onReplace}>Replace</Button>
-              <Button variant="kolbox" disabled={!canReplaceAll} onClick={onReplaceAll}>Replace all</Button>
+              <Button disabled={!canReplace} onClick={onReplace}>Replace</Button>
+              <Button disabled={!canReplaceAll} onClick={onReplaceAll}>Replace all</Button>
             </ButtonGroup>
           </>
         )}
-        <Menu variant="kolbox" aria-label="Find options" anchor={optsRef} open={menu} onClose={() => setMenu(false)} onSelect={pick} groups={menuGroups} />
+        <Menu aria-label="Find options" anchor={optsRef} open={menu} onClose={() => setMenu(false)} onSelect={pick} groups={menuGroups} />
       </LabeledControlSection>
       {query.trim() && (
         <LabeledControlSection variant="editor">
           <div className={`flex items-center gap-1 ${ROW} text-oq-64`} data-find-count>
             <span className="shrink-0">{hits.length} result{hits.length === 1 ? '' : 's'},</span>
-            <Dropdown variant="kolbox" tone="grey" size="xs" ariaLabel="Find in" options={['This page', 'All pages']} value={all ? 'All pages' : 'This page'} onChange={(v) => { onChange?.({ all: v === 'All pages' }); setShut(new Set()) }} />
+            <Dropdown fused={false} tone="primary" size="xs" ariaLabel="Find in" options={['This page', 'All pages']} value={all ? 'All pages' : 'This page'} onChange={(v) => { onChange?.({ all: v === 'All pages' }); setShut(new Set()) }} />
             <span className="ml-auto flex items-center gap-2">
-              <Button variant="kolbox" iconOnly="chevron-up" aria-label="Previous result" disabled={!hits.length} onClick={onPrevious} className="size-4!"/>
-              <Button variant="kolbox" iconOnly="chevron-down" aria-label="Next result" disabled={!hits.length} onClick={onNext} className="size-4!"/>
+              <Button iconOnly="chevron-up" aria-label="Previous result" disabled={!hits.length} onClick={onPrevious} className="size-4!"/>
+              <Button iconOnly="chevron-down" aria-label="Next result" disabled={!hits.length} onClick={onNext} className="size-4!"/>
             </span>
           </div>
           {groups

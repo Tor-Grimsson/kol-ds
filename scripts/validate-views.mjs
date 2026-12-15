@@ -24,13 +24,8 @@ import { fileURLToPath } from 'node:url'
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const VIEW = /^[A-Z][A-Za-z0-9]*(View|Page|Screen|Layout|Editor|Library|Explorer|Dashboard|Book|Hub|Shell|Studio)$/
 
-/* ONE COMPONENT UNDER TWO NAMES (2026-10-24): `export { default as PageLayout, default as AppShell } from
- * './PageLayout.jsx'` is one view with an alias, and reaching either name reaches the view. Until now the alias was
- * reached by accident — a hub's `<AppShell` (kol-shell's) matched the name — and failed the day the hubs stopped
- * importing kol-framework. Aliases from one statement count as each other. */
 const ALIASES = new Map()
 
-/* the names an entry file exports */
 function exportsOf(file) {
   const src = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
   const names = new Set()
@@ -40,8 +35,6 @@ function exportsOf(file) {
       const name = part.trim().split(/\s+as\s+/).pop()?.trim()
       if (name) names.add(name)
       if (/^default\s+as\s+/.test(part.trim()) && name) defaults.push(name)
-      /* a NAMED export under a second name (`PanelShell, PanelShell as KolboxShell`, 2026-12-06) is the same one view:
-       * the old name is reached when the name it stands for is */
       const [from, to] = part.trim().split(/\s+as\s+/).map((x) => x.trim())
       if (to && from !== 'default' && from !== to) ALIASES.set(to, [...(ALIASES.get(to) ?? []), from])
     }
@@ -62,15 +55,9 @@ const walk = (dir, out = []) => {
   return out
 }
 
-/* every file a person can reach: each app's src, and the showcase */
 const appDirs = readdirSync(join(REPO, 'apps')).map((a) => join(REPO, 'apps', a, 'src'))
 const files = [...appDirs, join(REPO, 'showcase', 'src')].flatMap((d) => walk(d)).map((f) => ({ f, src: readFileSync(f, 'utf8') }))
 
-/* REACHED = rendered where a person can open it, directly or through a parent. The seeds are every
- * capitalised name an app or showcase file renders (`<Name` or `m.Name`); then, to a fixpoint, a
- * package file whose component is reached (its basename) reaches everything IT renders — NoteEditor
- * is opened by Notes, BrandBook by Brand. */
-/* `<Name`, `m.Name`, and a component SWAP — `const Page = view === 'assets' ? BrandAssets : BrandBook` */
 const rendered = (src) => new Set([...src.matchAll(/<([A-Z][A-Za-z0-9]*)[\s/>.]|\.([A-Z][A-Za-z0-9]*)\b|[?:]\s*([A-Z][A-Za-z0-9]*)\b(?!\s*[:(])/g)].map((m) => m[1] ?? m[2] ?? m[3]))
 const pkgFiles = readdirSync(join(REPO, 'packages')).flatMap((d) => walk(join(REPO, 'packages', d, 'src')))
   .map((f) => ({ name: f.split('/').pop().replace(/\.(jsx?|mjs)$/, ''), renders: rendered(readFileSync(f, 'utf8')) }))
@@ -86,9 +73,8 @@ for (const dir of readdirSync(join(REPO, 'packages'))) {
   if (!views.length) continue
   const esc = pkg.replace(/[/.]/g, '\\$&')
   const importsPkg = new RegExp(`['"]${esc}(/[^'"]*)?['"]`)
-  /* seeds: what files importing THIS package render */
   const reached = new Set(files.filter(({ src }) => importsPkg.test(src)).flatMap(({ src }) => [...rendered(src)]))
-  const own = pkgFiles.filter((f) => f.name) // all package files; a parent may sit in another package
+  const own = pkgFiles.filter((f) => f.name)
   for (let grew = true; grew;) {
     grew = false
     for (const f of own) {

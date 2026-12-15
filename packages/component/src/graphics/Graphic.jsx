@@ -14,7 +14,7 @@
 import { useEffect, useState } from 'react'
 import AssetPlaceholder from '../utilities/AssetPlaceholder.jsx'
 
-let RAW = null              // category → name → raw svg, once the chunk resolves
+let RAW = null
 let loadPromise = null
 const subscribers = new Set()
 
@@ -29,7 +29,6 @@ const loadGraphics = () => {
   return loadPromise
 }
 
-// Start fetching at module eval — in flight alongside the rest of boot.
 loadGraphics()
 
 const useGraphicsReady = () => {
@@ -44,8 +43,6 @@ const useGraphicsReady = () => {
   return ready
 }
 
-/* Inventory (category → sorted names) from a keys-only glob — paths resolve at
- * build time without pulling any SVG content into the chunk. */
 export const GRAPHICS = Object.keys(import.meta.glob('./svg/**/*.svg')).reduce((acc, path) => {
   const [category, file] = path.replace('./svg/', '').split('/')
   ;(acc[category] ||= []).push(file.replace('.svg', ''))
@@ -63,7 +60,6 @@ export default function Graphic({
 }) {
   const ready = useGraphicsReady()
 
-  // Chunk still streaming — hold a same-sized box so layout doesn't shift.
   if (!ready) {
     return (
       <span

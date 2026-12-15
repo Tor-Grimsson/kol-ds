@@ -11,6 +11,7 @@ tags:
 related:
   - "[[INDEX|Showcase]]"
   - "[[04-surface-rules|Surface rules]]"
+  - "[[06-audit-component-pages|Component pages audit]]"
   - "[[../09-phase-log/2026-09-30-phase-log-and-audit|Phase log entry]]"
 ---
 

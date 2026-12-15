@@ -1,9 +1,5 @@
 import LabeledJack from '../indicators/LabeledJack.jsx'
 
-/* THE CLOCK DIVIDER MODULE'S FACE, from kol-fxr's `src/monitor/modules/control/ClockDividerModule.jsx`
- * (`ClockDividerPanel`; kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its
- * `ModuleFrame` and keeps the dividing. */
-
 const DIVS = [1, 2, 3, 4, 5, 6, 7, 8]
 
 /**

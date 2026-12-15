@@ -30,13 +30,12 @@ export default function SliderPanel({ value, onChange, min = 0, max = 100, step 
 
     update(e)
     const id = e.pointerId
-    const onMove = (e) => { if (e.pointerId === id) { hold.move(e); update(e) } }  // a second finger is a pan
+    const onMove = (e) => { if (e.pointerId === id) { hold.move(e); update(e) } }
     const onUp = () => {
       hold.cancel()
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerup', onUp)
     }
-    // Touch: hold still 500ms → the holder's sheet instead of the drag
     const hold = onHold ? armLongPress(e, () => { onUp(); onHold({ label, value, min, max, step }) }) : NO_HOLD
     window.addEventListener('pointermove', onMove)
     window.addEventListener('pointerup', onUp)

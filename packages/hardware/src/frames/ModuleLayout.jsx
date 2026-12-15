@@ -1,5 +1,3 @@
-/* THE MODULE BODY'S LAYOUTS, from kol-fxr's `src/monitor/modules/utility/ModuleLayout.jsx` (kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.3), unchanged: the stacks a module's controls are laid in inside its `ModuleFrame`. */
 
 const LAYOUT = {
   '3u': { display: 'flex', flexDirection: 'column', height: '100%', gap: 4 },
@@ -8,7 +6,7 @@ const LAYOUT = {
 }
 
 /**
- * ModuleLayout — The body of a module, laid for its row. 3U stacks its parts top to bottom, 1U sets them in a
+ * ModuleLayout — The body of a module. The body of a module, laid for its row. 3U stacks its parts top to bottom, 1U sets them in a
  * centred line, 1U stacked centres a column of rows.
  *
  * @param {'3u'|'1u'|'1u-stacked'} variant  the layout (default 3u)
@@ -45,7 +43,7 @@ export function ModuleRow({ children }) {
 }
 
 /**
- * ModuleJacks — The module's jacks, in a row or a column, centred and never shrunk.
+ * ModuleJacks — A module's jacks in a row or column. The module's jacks, in a row or a column, centred and never shrunk.
  *
  * @param {'row'|'column'} variant  the direction (default row)
  * @param {ReactNode} children the jacks

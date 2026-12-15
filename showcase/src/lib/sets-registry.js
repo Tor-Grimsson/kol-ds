@@ -23,16 +23,11 @@ export const SETS = Object.entries(modules)
     description: mod.meta?.description || '',
     category: mod.meta?.category || 'other',
     featured: mod.meta?.featured || false,
-    /* the kol-docs contract, carried through so set/block pages render THE
-     * frontmatter panel the vault and MDX pages render (2026-07-30 converge —
-     * these modules were the third of three unrelated metadata dialects) */
     meta: mod.meta ?? {},
-    /* Scanner-derived manifest (scripts/extract-composition.mjs → pnpm extract:docs) */
     composition: COMPOSITION.sets?.[keyOf(path)] ?? null,
   }))
   .sort((a, b) => a.title.localeCompare(b.title))
 
-// Human labels for the category tab strip; unlisted keys fall back to the key.
 export const SET_CATEGORY_LABELS = {
   game: 'Games',
   dashboard: 'Dashboards',
@@ -54,10 +49,6 @@ export const FEATURED_SETS = SETS.filter((s) => s.featured)
 
 export const getSet = (slug) => SETS.find((s) => s.key === slug)
 
-/* WHICH PACKAGE PAGE LISTS A SET (2026-09-30, the library taxonomy): a set is a family grouped by
- * purpose and may cross packages; a package's own family is its page under Packages, and that
- * page lists the sets built mainly from it — the key is the set file, the value the package dir.
- * A set built from kol-component's own parts lists under `component`. */
 export const SET_FAMILY = {
   'app-shell': 'shell',
   'chess-apparatus': 'chess',

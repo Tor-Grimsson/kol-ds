@@ -2,17 +2,12 @@ import { useState } from 'react'
 import KOL_DS_FAVICON from '@kolkrabbi/kol-identity/svg/kol-ds/kol-ds-favicon.svg?url'
 import { NavRail, Menu, MenuTrigger } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
-/* importing kol-workshop registers the `workshop` preset (ShellRail) under NavRail */
 import '@kolkrabbi/kol-workshop'
 
 export const frame = 520
 
-/* THE THREE PRESETS (2026-10-24, user: *"app = studio, site = brand, workshop"*): `app` the studio rail — the hubs;
- * `site` the brand rail — brand.kolkrabbi.io; `workshop` the workshop rail — ui.kolkrabbi.io. One rail, three names;
- * the picker here is the preset. The words: a section ENTERS and EXITS, or EXPANDS and COLLAPSES. */
 export const variants = ['app', 'site', 'workshop', 'top']
 
-/* top: the Atlas /lab bar rebuilt from the rail's parts — the mark, the app name, the open entry's views on the right */
 function TopPreview() {
   const [view, setView] = useState('Specimen')
   const views = ['Specimen', 'Grid', 'Sheet']
@@ -23,7 +18,6 @@ function TopPreview() {
   )
 }
 
-/* the studio rail's rows: Chrome ENTERS (its rows hold sections), Labs ENTERS, Effects EXPANDS (leaves) — the one rule */
 const ITEMS = [
   { icon: 'layers', path: '/library', label: 'Library' },
   { icon: 'desktop', path: '/chrome', label: 'Chrome', sub: [
@@ -44,8 +38,6 @@ const WORKSHOP_ROUTES = [
   { path: 'docs', label: 'Docs', icon: 'file' },
 ]
 
-/* site: a category with `pages` is a disclosure button; a row with `to` and no pages is a plain
- * link; a `{ label, children }` page is a group header; no icon = a section label over action rows */
 const NAV_TREE = [
   { id: 'home', label: 'Home', to: '/', icon: 'home-01' },
   {
@@ -69,7 +61,6 @@ export default function NavRailPreview({ variant = 'app' }) {
   const [path, setPath] = useState(variant === 'site' ? '/components/nav-rail' : '/')
   if (variant === 'top') return <TopPreview />
   if (variant === 'workshop') {
-    /* the workshop rail — kol-workshop's ShellRail, registered as the preset; its routes, its own chrome */
     return (
       <div className="relative h-80 w-60 overflow-hidden rounded-[var(--kol-radius-sm)] border border-fg-12">
         <NavRail preset="workshop" routes={WORKSHOP_ROUTES} basePath="/workshop" label="Workshop" onNavigate={() => {}} />
@@ -77,7 +68,6 @@ export default function NavRailPreview({ variant = 'app' }) {
     )
   }
   if (variant === 'site') {
-    /* the real site rail is sticky, full-height chrome — framed and made static for the preview */
     return (
       <div className="relative h-80 w-60 overflow-hidden rounded-[var(--kol-radius-sm)] border border-fg-12 [&_.kol-sidenav]:static [&_.kol-sidenav]:h-full">
         <NavRail preset="site" navTree={NAV_TREE} currentPath={path} onNavigate={(e, to) => setPath(to)} />

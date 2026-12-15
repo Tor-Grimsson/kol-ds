@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import { RailAppearance, RailLayout, RailPosition, RailStrokeLine } from '@kolkrabbi/kol-component'
 
-/* An editor right rail's sections for a selected rectangle (kol-fxr's, plan-2026-12-09-fxr-forks-home 3.17): Position,
-   Layout, Appearance and the stroke's line; the values and the writes are the host's, here one local layer */
 export const stage = 'md'
 
 export default function RailSectionsPreview() {

@@ -39,25 +39,22 @@ const walk = (dir, out = []) => {
   return out
 }
 
-/* the loaders: code in the four trees, plus public's own text files (a manifest names its icons) */
 const sources = ['apps', 'packages', 'showcase', 'scripts', 'public'].flatMap((d) => walk(join(ROOT, d)))
   .filter((p) => CODE_EXT.has(extname(p)) && relative(ROOT, p) !== SELF)
 const corpus = sources.map((p) => ({ p: relative(ROOT, p), text: readFileSync(p, 'utf8') }))
 
-/* template paths: every `…${x}…` literal that holds a slash becomes a pattern */
 const templates = []
 for (const { text } of corpus) {
   for (const m of text.matchAll(/`([^`\n]*\$\{[^`\n]*)`/g)) {
     if (!m[1].includes('/')) continue
     const parts = m[1].split(/\$\{[^}]*\}/)
-    if (!parts.some((s) => /\/[A-Za-z][\w.-]+/.test(s))) continue // no named folder or file: too loose to mean one
+    if (!parts.some((s) => /\/[A-Za-z][\w.-]+/.test(s))) continue
     templates.push(new RegExp(parts.map((s) => s.replace(/[.*+?^$()|[\]\\{}]/g, '\\$&')).join('[^/]*?') + '$'))
   }
 }
 
 const isLoaded = (rel, files) => {
   const served = `/${rel}`
-  /* the path must end where the name ends: `/x.woff` is not loaded by a line naming `/x.woff2` */
   const needle = new RegExp(`(?:${[served, encodeURI(served)].map((n) => n.replace(/[.*+?^$()|[\]\\{}]/g, '\\$&')).join('|')})(?![\\w.-])`)
   if (corpus.some(({ p, text }) => p !== `public/${rel}` && needle.test(text))) return true
   return templates.some((re) => re.test(served))
@@ -82,7 +79,6 @@ const scan = (files) => {
 const files = walk(PUBLIC).map((p) => relative(PUBLIC, p))
 
 if (process.argv.includes('--self-check')) {
-  /* a stray path no code names, scanned as if it sat in public/ (only the load check reads its name) */
   const stray = 'stray-self-check-0000.png'
   const hit = !isLoaded(stray, files)
   console.log(hit ? 'validate-public self-check: a stray file is caught' : 'validate-public self-check: FAILED, a stray file passed')

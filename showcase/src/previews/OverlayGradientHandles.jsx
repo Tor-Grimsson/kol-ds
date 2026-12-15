@@ -1,7 +1,5 @@
 import { OverlayGradientHandles } from '@kolkrabbi/kol-component'
 
-/* A radial gradient's three handles over its layer (kol-fxr's, plan-2026-12-09-fxr-forks-home 3.14): the start filled,
-   each end on a line from it. Plain px in a relative stage, scale 1 */
 export default function OverlayGradientHandlesPreview() {
   const box = { x: 80, y: 40, w: 320, h: 220 }
   const c = { x: box.x + box.w / 2, y: box.y + box.h / 2 }

@@ -11,6 +11,8 @@
  *   atom                   a SMART term: a bare word that names a facet value in the index
  *                          (`atom` → category: Atoms) becomes that filter; quote it to search the text
  *
+ * An index made with `fields` (`{ shelf: 'shelf' }`) adds its own prefixes: `shelf:knowledge`.
+ *
  * Every token is kept with how it was read (`tokens`), so a UI can show the reading back as chips.
  */
 import { norm, singular } from './text.js'
@@ -22,7 +24,7 @@ export const FIELD_ALIASES = {
   category: 'category', cat: 'category',
 }
 
-const TOKEN = /(-?)(?:([a-z]+):)?(?:"([^"]*)"|(#?[^\s"]+))/gi
+const TOKEN = /(-?)(?:([a-z][a-z-]*):)?(?:"([^"]*)"|(#?[^\s"]+))/gi
 
 export function parseQuery(input = '', index = null) {
   const out = { input, terms: [], filters: {}, exclude: {}, date: {}, tokens: [] }
@@ -47,7 +49,7 @@ export function parseQuery(input = '', index = null) {
       continue
     }
 
-    const field = key ? FIELD_ALIASES[key] : null
+    const field = key ? index?.fields?.[key] ?? FIELD_ALIASES[key] : null
     if (field) {
       const value = quoted ?? bare
       add(negate ? out.exclude : out.filters, field, value)
@@ -55,7 +57,6 @@ export function parseQuery(input = '', index = null) {
       continue
     }
 
-    /* an unknown `word:` prefix is text — `http://…` or `a:b` must not vanish */
     const value = key ? raw.replace(/^-/, '') : (quoted ?? bare)
     if (!value) continue
 

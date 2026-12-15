@@ -52,7 +52,6 @@ const DropdownTagFilter = ({
 
   const metrics = SIZE_MAP[resolvedSize] || SIZE_MAP.md
 
-  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
@@ -69,7 +68,6 @@ const DropdownTagFilter = ({
     }
   }, [isOpen])
 
-  // Handle keyboard navigation
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (!isOpen) return
@@ -92,7 +90,7 @@ const DropdownTagFilter = ({
   }
 
   const handleDeselectAll = () => {
-    onChange?.(null) // Pass null to signal "deselect all"
+    onChange?.(null)
   }
 
   const selectedCount = selectedValues.size
@@ -131,7 +129,7 @@ const DropdownTagFilter = ({
             padding: `${metrics.paddingY}px ${metrics.paddingX}px`,
             fontSize: `${metrics.fontSize}px`,
             lineHeight: '120%',
-            fontFamily: 'var(--kol-font-family-mono)'
+            fontFamily: 'var(--kol-type-text-font, var(--kol-font-family-mono))'
           }}
           aria-haspopup="listbox"
           aria-expanded={isOpen}
@@ -194,7 +192,7 @@ const DropdownTagFilter = ({
                 padding: `8px ${metrics.paddingX}px`,
                 fontSize: `${metrics.fontSize}px`,
                 lineHeight: '120%',
-                fontFamily: 'var(--kol-font-family-mono)'
+                fontFamily: 'var(--kol-type-text-font, var(--kol-font-family-mono))'
               }}
             >
               Deselect all
@@ -214,7 +212,7 @@ const DropdownTagFilter = ({
                     padding: `8px ${metrics.paddingX}px`,
                     fontSize: `${metrics.fontSize}px`,
                     lineHeight: '120%',
-                    fontFamily: 'var(--kol-font-family-mono)'
+                    fontFamily: 'var(--kol-type-text-font, var(--kol-font-family-mono))'
                   }}
                   role="option"
                   aria-selected={isSelected}

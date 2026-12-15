@@ -2,7 +2,6 @@ import { DashFeaturedCard, LineChart } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'full'
 
-// Inline fixture — 14 days of traffic (win = new, draw = returning, loss = bounced).
 const dailyVisits = [
   { win: 52, draw: 34, loss: 19 }, { win: 61, draw: 39, loss: 22 },
   { win: 58, draw: 37, loss: 20 }, { win: 47, draw: 31, loss: 17 },

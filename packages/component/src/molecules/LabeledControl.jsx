@@ -53,7 +53,6 @@
  *            the wrapper's `flex`, so a caller's `hidden md:flex` holds; a `gap-*` replaces the variant's gap. Any other prop (`style`, `onClick`, `data-*`)
  *            lands on the wrapper.
  */
-/* the settings window's label (Dialog variant="settings"): Inter 10 on a 12 line at oq-64 */
 const SETTINGS_LABEL = 'text-[10px] leading-[12px] text-oq-64 font-(family-name:--kol-font-family-sans)'
 const DISPLAY = /(^|\s)(hidden|block|inline-block|flex|inline-flex|grid|inline-grid|contents)(?=\s|$)/
 
@@ -98,15 +97,11 @@ export default function LabeledControl({
   }
   const showLabel  = !!label
   const settings = variant === 'settings'
-  /* the column: the caller's, the settings row's hug, else the theme's (unset 48) */
   const lw = labelWidth ?? (settings ? 'fit-content' : 'var(--kol-label-w, 48px)')
   const gapClass = settings ? (horizontal ?? inline ? 'gap-2' : 'gap-1.5') : null
   const mark = { 'data-labeled-control': '', ...rest }
-  /* the label's own type is the theme's (`.kol-labeled-control-label`, unset kol-helper-10 tracked in the meta ink) */
   const labelType = labelClass ?? (settings ? SETTINGS_LABEL : 'kol-labeled-control-label')
-  /* a display class from the caller replaces the wrapper's own (`hidden md:flex` must hold) */
   const display = DISPLAY.test(className) ? '' : 'flex'
-  /* …and so does a gap class: the caller's spacing, not two utilities racing */
   const ownGap = /(^|\s)gap-/.test(className)
   const labelInner = (
     <>
@@ -118,20 +113,11 @@ export default function LabeledControl({
   )
 
   if (horizontal ?? inline ?? false) {
-    /* `'auto'`: the label is the yielding cell — flex-1, truncating — and the
-     * control hugs. The control still carries min-w-0 + overflow-hidden so a
-     * combo wider than the whole column CLIPS at the column edge rather than
-     * painting over the neighbour (the invariant: no cell outside its column).
-     * BELOW `sm` IT STACKS (apps review, 2026-09-29): the yielding label yielded to
-     * nothing on a phone — a sentence-long combo took the whole row and the label
-     * showed as "C" or not at all. Label on its line, the value under it. */
     const labelAuto = lw === 'auto'
     return (
       <div {...mark} className={`${display} ${labelAuto ? `flex-col items-start gap-1 sm:flex-row ${text ? 'sm:items-baseline' : 'sm:items-center'} sm:gap-3` : `kol-labeled-control-row ${text ? 'items-baseline' : 'items-center'} ${ownGap ? '' : gapClass ?? ''}`}${className}`}>
         {showLabel && (
           <span
-            /* A LABEL NEVER WRAPS (review 2, § 6.2 — the helper law by construction, 01-foundations/03-typography.md:29):
-             * `whitespace-nowrap truncate`, so a long one ends in an ellipsis instead of breaking onto a second line */
             className={`${labelType} whitespace-nowrap truncate${text ? ' leading-4' : ''} ${labelAuto ? 'max-w-full min-w-0 sm:flex-1' : 'shrink-0'}`}
             style={labelAuto ? undefined : { width: lw }}
           >

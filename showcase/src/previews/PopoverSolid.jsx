@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Button, PopoverSolid } from '@kolkrabbi/kol-component'
 
-/* PopoverPaint with no paint row, for a colour that is only ever solid; a `library` adds Custom and Libraries */
 export default function PopoverSolidPreview() {
   const [anchor, setAnchor] = useState(null)
   const [open, setOpen] = useState(false)

@@ -3,7 +3,6 @@ import { MetricTiles, ChangeBadge } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'lg'
 
-// Inline fixture — a site's month, compared with the month before.
 const items = [
   { key: 'visitors', label: 'Unique visitors', value: '12.9k', change: <ChangeBadge now={12864} then={10740} />, range: '1 Oct - 28 Oct', compare: { value: '10.7k', range: '3 Sep - 30 Sep' }, exact: '12,864 vs. 10,740 unique visitors' },
   { key: 'visits', label: 'Total visits', value: '15.2k', change: <ChangeBadge now={15200} then={13100} />, range: '1 Oct - 28 Oct', compare: { value: '13.1k', range: '3 Sep - 30 Sep' } },

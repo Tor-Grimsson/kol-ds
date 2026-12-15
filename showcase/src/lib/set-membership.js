@@ -30,25 +30,18 @@ function namesIn(source = '') {
   for (const m of source.matchAll(IMPORT_RE)) {
     for (const raw of m[1].split(',')) {
       const name = raw.replace(/\bas\b[\s\S]*/, '').trim()
-      /* Components are PascalCase; hooks and helpers are not members. */
       if (/^[A-Z]\w*$/.test(name)) found.add(name)
     }
   }
   return [...found]
 }
 
-/* Previews are globbed here rather than taken from previews-registry, because a preview's
- * KIND matters: it proves usage but it is not a composition. */
 const previewSources = import.meta.glob('../previews/*.jsx', { eager: true, query: '?raw', import: 'default' })
 const previewName = (path) => (path.split('/').pop() || '').replace('.jsx', '')
 
-/* Pages are surfaces too — ContentFilters' only real consumer is /references,
- * and leaving pages out was exactly the too-narrow question this file was
- * rewritten to fix. */
 const pageSources = import.meta.glob('../pages/*.jsx', { eager: true, query: '?raw', import: 'default' })
 const pageName = (path) => (path.split('/').pop() || '').replace('.jsx', '')
 
-/* one flat surface list: { kind, key, title, uses[] } */
 const SURFACES = [
   ...SETS.map((s) => ({ kind: 'set', key: s.key, title: s.title, uses: namesIn(s.source) })),
   ...BLOCKS.map((b) => ({ kind: 'block', key: b.key, title: b.title, uses: namesIn(b.source) })),
@@ -70,7 +63,6 @@ export const SURFACES_BY_COMPONENT = (() => {
   const out = {}
   for (const s of SURFACES) {
     for (const name of s.uses) {
-      /* a preview of X is not "usage of X" — it IS X's own page */
       if (s.kind === 'preview' && s.key === name) continue
       ;(out[name] ||= []).push(s)
     }

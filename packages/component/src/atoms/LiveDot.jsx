@@ -12,7 +12,7 @@ export default function LiveDot({ count, label, live = true, className = '' }) {
   return (
     <span className={`inline-flex items-center gap-3 ${className}`.trim()}>
       {live && <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-[var(--ui-success)] motion-safe:animate-pulse" />}
-      <span className="font-mono text-[32px] font-medium leading-none text-fg-emphasis tabular-nums">{count}</span>
+      <span className="font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[32px] font-medium leading-none text-fg-emphasis tabular-nums">{count}</span>
       {label && <span className="kol-app-body text-lede">{label}</span>}
     </span>
   )

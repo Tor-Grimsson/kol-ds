@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-dashboards`
 - **Category:** cards
-- **Real-world usages found:** 4 across 2 files in 1 apps
+- **Family:** Dashboard
+- **Tags:** `family/dashboard` `used-by/kol-website`
+- **Real-world usages found:** 5 across 2 files in 1 apps
 - **Weighted inbound:** 7★ across 2 edges — 1×4★ · 1×3★
 - **Used in:** kol-website
+- **Drawn by:** TopStats
 
 ## Who depends on this
 
@@ -12,7 +15,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 3 | `kol-website/apps/metric/src/dashboard/Sections11.jsx` |
+| 4 | 4 | `kol-website/apps/metric/src/dashboard/Sections11.jsx` |
 | 3 | 1 | `kol-website/apps/metric/src/dashboard/TopStats.jsx` |
 
 ## Import
@@ -22,6 +25,15 @@ import { StatTiles } from '@kolkrabbi/kol-dashboards'
 ```
 
 ## Real usage
+
+From `kol-website/apps/metric/src/dashboard/Sections11.jsx`:
+
+```jsx
+<StatTiles items={[
+            { label: 'Components', value: n('components'), note: 'kol-ds-ui', color: C.blue },
+            { label: 'Atoms', value: n('atoms'), note: 'kol-component', color: C.blue },
+            { label: 'Molecules', value: n('molecules'), note: 'kol-component', color: C.green },
+```
 
 From `kol-website/apps/metric/src/dashboard/Sections11.jsx`:
 

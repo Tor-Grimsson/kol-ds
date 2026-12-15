@@ -1,8 +1,3 @@
-/* One specimen: what it is, where it ships, where the same thing is still hand-built.
- * The stage is the surface consumers mount on — kol-monitor's modules sit on bg-surface-secondary
- * (modules/utility/Module.jsx). `--kol-ctl-hw-case` is a fixed #141414 and the labels follow the
- * page theme, so it is not a stage.
- * `handBuilt` is the adoption list (plan §6) — the repos a lobby ticket goes to when this ships. */
 export default function Specimen({ title, ships, handBuilt = [], children }) {
   return (
     <section className="flex flex-col gap-3 border-t border-fg-08 py-6">

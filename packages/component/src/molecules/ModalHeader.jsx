@@ -5,12 +5,9 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /* taxonomy-ok: molecule — Avatar (atom) or kol-icons's IconLoader, a title and trailing actions on Button's nav row; the window row nests Button (atom) + CloseButton (molecule) */
 
-/* class-for-class MenuFloatRows' avatar row (menu-system W4.1, 2026-11-07): the nav Button's lg row */
 const ROW = 'w-full justify-start h-11 gap-3'
-/* the classes Button emits for `variant="nav" size="lg"` — the static header draws the same row without the press */
 const NAV_LG = 'kol-btn kol-btn-nav kol-btn-lg kol-mono-16'
 const isSrc = (a) => /[/.:]/.test(a)
-/* a window's controls — passing any of them (even undefined, as QuickLookFrame does) draws the window row */
 const WINDOW = ['meta', 'nav', 'onMinimise', 'onClose']
 
 /**
@@ -42,8 +39,6 @@ export default function ModalHeader(props) {
     return (
       <div className={`kol-quicklook-header ${className}`.trim()}>
         {nav?.total > 1 && (
-          /* the pager is its own group: the count sits off the chevrons, and the group sits clear of
-           * the file's name (user 2026-09-23) */
           <span className="flex items-center gap-1 mr-3">
             <Button variant="nav" size="sm" iconOnly="chevron-left" onClick={nav.onPrev} aria-label="Previous" />
             <Button variant="nav" size="sm" iconOnly="chevron-right" onClick={nav.onNext} aria-label="Next" />
@@ -54,9 +49,6 @@ export default function ModalHeader(props) {
         {meta && <span className="kol-quicklook-meta truncate">{meta}</span>}
         <span className="flex-1" />
         {actions}
-        {/* THE ESTATE'S CLOSE IDIOM, and every header control wears it (user 2026-09-23): bare at
-          * rest, a wash on hover — a filled container read as a second surface on the header. LAST, at the
-          * far right (user 2026-10-18: *"X should be space between justify on the right"*) */}
         {onClose && <CloseButton size="sm" onClick={onClose} />}
       </div>
     )

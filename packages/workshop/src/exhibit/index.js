@@ -16,8 +16,6 @@
  * Content is consumer-injected, like everything else in this package — the
  * exhibit declares cards, specimens and doc links; the package renders them.
  */
-export { default as ExhibitOverview } from './ExhibitOverview.jsx'
-export { default as ExhibitPage } from './ExhibitPage.jsx'
 export { default as ExhibitSidebar } from './ExhibitSidebar.jsx'
 export { default as ExhibitCard } from './ExhibitCard.jsx'
 export { default as ExhibitLinkCard } from './ExhibitLinkCard.jsx'

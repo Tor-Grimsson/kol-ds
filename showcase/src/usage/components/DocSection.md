@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-workshop`
 - **Category:** docs
+- **Family:** Docs
+- **Tags:** `family/docs` `used-by/kol-hq` `used-by/kol-website`
 - **Real-world usages found:** 3 across 2 files in 2 apps
 - **Weighted inbound:** 6★ across 2 edges — 2×3★
 - **Used in:** kol-hq, kol-website
+- **Drawn by:** DocumentationReader
 
 ## Who depends on this
 

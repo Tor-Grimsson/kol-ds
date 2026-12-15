@@ -1,5 +1,1 @@
-/* retirement aliases BEGIN (the float fold, plan-2026-12-03-util-off-kolbox W4.1, 2026-12-04; drop after 2027-01-03,
-   docs/operations/01-release/04-retirements.md): the old path of the app's type roles. The roles are
-   kol-type-app-classes.css, `.kol-app-*`, which still answers to the old `.kol-float-*` classes for the window. */
 @import "./kol-type-app-classes.css";
-/* retirement aliases END */

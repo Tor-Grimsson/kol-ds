@@ -3,9 +3,6 @@ import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
 import { Button, IconFrame, SegmentedToggle, SettingsSections, SettingsSwitch, ToggleSwitch, Tooltip } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
-/* Round 3 — the visual calls the showcase build (2026-09-30) could not make without the user:
- * the header's right-hand cluster, the settings drawer, the rails' states, and the editor items
- * parked on his rulings. Drawn, not described. */
 export const meta = {
   round: 3,
   date: '2026-09-30',
@@ -16,15 +13,12 @@ export const meta = {
 const card = 'flex min-w-0 flex-col gap-3 rounded border border-fg-08 p-4'
 const name = 'kol-doc-body text-emphasis'
 const note = 'kol-mono-12 text-subtle'
-/* the agent decided these on the recommendations while the user slept (2026-09-30); each is built
- * and reversible, and stays here for review */
 const Decided = ({ children }) => (
   <p className="kol-doc-body rounded border border-fg-16 px-4 py-3">
     <span className="text-emphasis">Decided on the recommendation, for review — </span>{children}
   </p>
 )
 
-/* Q1 — the header's right cluster. `nav` icon frames at md, as the header draws them. */
 const I = ({ n, tip }) => (
   <Tooltip label={tip}><IconFrame name={n} variant="nav" size="md" aria-label={tip} /></Tooltip>
 )
@@ -34,7 +28,6 @@ const CLUSTERS = [
   { label: 'Two', note: 'search · settings — theme and GitHub move into Settings', icons: [['search', 'Search'], ['settings-01', 'Settings']] },
 ]
 
-/* Q2 — the settings drawer: today's rows, and the same rows in the body voice. */
 function SettingsToday() {
   const [a, setA] = useState(true)
   const [b, setB] = useState(true)
@@ -63,7 +56,6 @@ function SettingsBody() {
   )
 }
 
-/* Q3 — the rails' states, drawn as columns. */
 const col = 'rounded border border-dashed border-fg-16 p-2 kol-mono-12 text-meta'
 function RailState({ variant }) {
   return (
@@ -85,7 +77,6 @@ const RAILS = [
   { id: 'strip', label: 'Icon strip', note: 'proposed — collapsed to one icon per chapter, like the app rail; hover opens it' },
 ]
 
-/* Q4 — the editor items parked on his rulings (W7). */
 const GLYPHS = ['align-horizontal-left', 'align-horizontal-center', 'align-horizontal-right', 'align-vertical-top', 'align-vertical-center', 'align-vertical-bottom', 'rotate-left', 'rotate-right', 'flip-horizontal', 'flip-vertical']
 
 export default function OpenQuestionsRound3() {

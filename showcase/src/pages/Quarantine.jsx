@@ -20,9 +20,6 @@ import { VAULT, vaultDocHref } from '../nav/vault.js'
  * written and approved. This page is where that shows.
  */
 
-/* Resolve a rule's repo path to its vault route. Suffix-matched against the
- * inventory rather than hardcoded — a doc that moves degrades to plain text
- * instead of a dead link. */
 const ruleDoc = (path) => {
   if (!path) return null
   const doc = VAULT.find((d) => d.file.endsWith(path.replace(/^docs\//, '')))
@@ -32,14 +29,9 @@ const ruleDoc = (path) => {
 const surfaceRoutes = (ids) => ALL_ROUTES.filter((r) => ids.includes(r.id))
 const componentsIn = (keys) => TOP_LEVEL.filter((c) => keys.includes(c.category))
 
-/* `code` in the ledger's prose renders as the inline chip, never as literal backticks */
 const withCode = (text = '') => text.split(/(`[^`]+`)/g).map((part, i) =>
   part.startsWith('`') && part.endsWith('`') ? <code key={i}>{part.slice(1, -1)}</code> : part)
 
-/* THE LEDGER IS THE TABLE COMPONENT (showcase refinement 2026-09-28 — user: "someone just has
- * to have inlined a illegal table, and text styles"). It was a bare <table class="kol-table">
- * with no wrapper, so the seams never applied, and every cell typed itself with kol-mono / kol-helper
- * utilities; the rule text printed its backticks. `Table` owns the chrome and the cell type now. */
 const columns = (openLabel, ruleLabel, whyLabel) => [
   { accessor: 'label', header: 'Category', render: (c) => <>{c.label}<span className="block text-subtle">{c.key}</span></> },
   { accessor: 'opens', header: openLabel, render: (c) => {
@@ -71,7 +63,6 @@ export default function Quarantine() {
 
   return (
     <>
-      {/* the home (2026-10-01); the live counts follow it */}
       <HomeDoc id="quarantine" />
       <p className="kol-doc-lede mt-6">{`${held.length} of ${CATEGORIES.length} categories are out of the sidebar — ${heldComponents} components and ${held.flatMap((c) => c.surfaces).length} surfaces.`}</p>
 

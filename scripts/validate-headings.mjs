@@ -54,15 +54,11 @@ let checked = 0
 for (const file of walk(VAULT)) {
   const rel = relative(REPO, file)
   const src = readFileSync(file, 'utf8')
-  /* Playbooks are exempt — see the header. Matched on the frontmatter field,
-   * not the path, so moving a playbook cannot silently enrol it. */
   if (/^type:\s*playbook\s*$/m.test(src)) continue
   const lines = src.split('\n')
   let inFence = false
 
   for (const [i, line] of lines.entries()) {
-    /* A `## ` inside a fenced block is sample content, not a heading — the
-     * conventions doc itself quotes bad headings as examples. */
     if (/^\s*```/.test(line)) { inFence = !inFence; continue }
     if (inFence) continue
 
@@ -71,8 +67,6 @@ for (const file of walk(VAULT)) {
     checked++
 
     const raw = m[1]
-    /* Strip inline code ticks and emphasis before counting — `**Foo**` and
-     * `` `foo` `` are one word, not decoration that inflates the count. */
     const text = raw.replace(/[`*_]/g, '').trim()
     const at = `${rel}:${i + 1}`
 
@@ -93,8 +87,6 @@ for (const file of walk(VAULT)) {
       continue
     }
 
-    /* Connectors join a pair into one label — `Radius & shadows` is two
-     * words, not three. They are punctuation wearing a space. */
     const words = text.split(/\s+/).filter((w) => w && !/^[&+/·]$/.test(w)).length
     if (words > MAX_WORDS) {
       errors.push(`${at}  H2 is ${words} words (max ${MAX_WORDS}) — it is a rail row, not a claim\n      ${text}`)

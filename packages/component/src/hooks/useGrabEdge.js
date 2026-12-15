@@ -78,13 +78,11 @@ export default function useGrabEdge(ref, {
         if (!h) return
         const r = h.getBoundingClientRect()
         const vertical = axis === 'y'
-        /* the near test is ACROSS the line, the travel ALONG it */
         const across = vertical ? clientX - (r.left + r.width / 2) : clientY - (r.top + r.height / 2)
         const dist = Math.abs(across)
         const near = dist <= nearAt || (h.classList.contains('is-near') && dist <= sleep)
         h.classList.toggle('is-near', near)
         if (!near) return
-        /* the travel band: bipolar from the middle, `range` of the span */
         const span = vertical ? r.height : r.width
         const start = vertical ? r.top : r.left
         const point = vertical ? clientY : clientX
@@ -93,8 +91,6 @@ export default function useGrabEdge(ref, {
         if (h.dataset.grabSeeded && Math.abs(along - Number(h.dataset.grabTarget)) < stick) return
         h.dataset.grabTarget = String(along)
         const vars = { [vertical ? '--kol-rail-grab-y' : '--kol-rail-grab-x']: `${along}px` }
-        /* the CSS fallback is 50%, a percentage — nothing to tween from, so the
-         * first sighting sets and every move after tweens */
         if (h.dataset.grabSeeded) gsap.to(h, { ...vars, ...travel, overwrite: 'auto' })
         else { gsap.set(h, vars); h.dataset.grabSeeded = '1' }
       })

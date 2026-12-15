@@ -3,7 +3,6 @@ import { Knob } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-/* A 3U body: a row of knobs, a column of controls, the jacks at the foot. */
 export default function ModuleLayoutPreview() {
   return (
     <div className="w-40" style={{ height: 416 }}>

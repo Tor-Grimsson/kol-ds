@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { RailFlyout } from '@kolkrabbi/kol-shell'
 
-/* a section's children beside the rail (the gap map's row 130): the card alone, the current row lit */
 const ROWS = [
   { path: '/dashboard/tasks', label: 'Tasks', icon: 'checklist', count: 5 },
   { path: '/dashboard/capture', label: 'Capture', icon: 'inbox', count: 3 },

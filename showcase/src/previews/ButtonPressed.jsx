@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import { Button } from '@kolkrabbi/kol-component'
 
-/* Stand-in for an app icon registry (the EditorIcon case) — Button's
- * `iconComponent` seam resolves icon names here instead of the DS Icon. */
 const GLYPHS = {
   dot: <circle cx="8" cy="8" r="4" fill="currentColor" />,
   ring: <circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.5" />,

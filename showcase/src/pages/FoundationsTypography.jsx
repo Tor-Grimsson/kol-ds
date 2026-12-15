@@ -13,20 +13,9 @@ import { TYPOGRAPHY_SECTIONS } from '../data/typography.js'
  * no px values are duplicated here, only token paths.
  */
 
-// ─── Ported cell primitives (Reference.jsx) ──────────────────────
-
 const TokenName = ({ children }) => (
   <code className="kol-helper-12 text-emphasis">{children}</code>
 )
-
-// ─── Prose specimens ─────────────────────────────────────────────
-// One REAL rendered node per prose role, keyed by the row's `class` from
-// src/data/typography.js. Element roles render the actual element inside an
-// actual .kol-prose container (descendant selectors need the real ancestry);
-// the .kol-prose-* section-head classes render standalone — their CSS
-// contract forbids nesting them in .kol-prose (the descendant p/h rules
-// would override them). The Face/Weight/Size/LH/LS (live) cells read
-// getComputedStyle off these very nodes via the shared refs.
 
 const specimen = (render) => {
   const ref = createRef()
@@ -58,20 +47,12 @@ const SPECIMENS = {
 const liveCell = (prop) => (r) =>
   SPECIMENS[r.class] ? <LiveNodeValue nodeRef={SPECIMENS[r.class].ref} prop={prop} /> : '—'
 
-// ─── Typography column factories ─────────────────────────────────
-// Keyed by name. Data file (src/data/typography.js) references these
-// via string keys on each table's `columns` field. JSX render funcs can't live
-// in pure data files; this is the bridge.
-
 const TYPE_COLUMNS = {
   family: [
     { accessor: 'token', header: 'Token', render: (r) => <TokenName>{r.token}</TokenName> },
     { accessor: 'role',  header: 'Role' },
     { accessor: 'cut',   header: 'Cut (live)', render: (r) => <span><LiveValue token={r.token} /></span> },
   ],
-  /* Full live spec (2026-08-12): size/weight/LH/LS all measured off the
-   * class probe, mirroring the mono columns. `Cut` names the Special Gothic
-   * cut alone — repeating "sans-" per row was noise. */
   sans: [
     { accessor: 'cls',    header: 'Class',  render: (r) => <TokenName>{r.cls}</TokenName> },
     { accessor: 'sample', header: 'Sample',
@@ -85,12 +66,6 @@ const TYPE_COLUMNS = {
   prose: [
     { accessor: 'role',   header: 'Role' },
     { accessor: 'class',  header: 'Class',  render: (r) => <TokenName>{r.class}</TokenName> },
-    /* data-toc-skip: these specimens are real `<h1>`–`<h6>` elements so their
-     * live metrics can be measured — which meant the page TOC counted them as
-     * its own headings. Three rows appeared ("Sample display-md", "Sample
-     * heading-02", "Sample heading-03") all anchoring `#prose`, because the
-     * cell sits inside `DocSection id="prose"`. A specimen describes the class
-     * being documented, not the document. */
     { accessor: 'sample', header: 'Sample',
       render: (r) => SPECIMENS[r.class] ? <span data-toc-skip>{SPECIMENS[r.class].render()}</span> : '—' },
     { accessor: 'face',   header: 'Face (live)',
@@ -117,8 +92,6 @@ const TYPE_COLUMNS = {
     { accessor: 'name',   header: 'Name',   render: (r) => <TokenName>.text-{r.name}</TokenName> },
     { accessor: 'pct',    header: '%',      render: (r) => `${r.pct}%` },
     { accessor: 'sample', header: 'Sample',
-      /* the size token in the mono FACE — the family token, not Tailwind's
-       * `font-mono` (full-consumption check 6); no bare family class exists */
       render: (r) => <span className={`text-${r.name}`} style={{ fontFamily: 'var(--kol-font-family-mono)' }}>The quick brown fox</span> },
     { accessor: 'token',  header: 'Token',  render: (r) => <TokenName>{r.token}</TokenName> },
     { accessor: 'role',   header: 'Use' },
@@ -130,11 +103,6 @@ const TYPE_COLUMNS = {
   ],
 }
 
-// ─── Section renderer ────────────────────────────────────────────
-// Ported from Reference.jsx's SystemSection; PageSection (brand chapter
-// chrome) becomes DocSection (the docs-shell section contract). DocSection's
-// column gap replaces the brand mt-8 spacing.
-
 function SystemSection({ section, columnsDict }) {
   return (
     <DocSection id={section.id} title={section.title} lede={section.intro}>
@@ -143,7 +111,6 @@ function SystemSection({ section, columnsDict }) {
           <p className="text-meta">{section.reasoning}</p>
         </div>
       )}
-      {/* Table declares its own width (panel by default) — no cap div here */}
       {section.tables.map((t, i) => (
         <Table
           key={`${section.id}-${i}`}
@@ -157,10 +124,6 @@ function SystemSection({ section, columnsDict }) {
   )
 }
 
-// ─── Page ────────────────────────────────────────────────────────
-
-
-/* the law behind what this page shows — the right rail's Related rows (2026-10-01) */
 const RELATED = relatedDocs(['01-foundations/03-typography.md', '01-foundations/12-typography-lookup.md'])
 
 export default function FoundationsTypography() {
@@ -173,9 +136,6 @@ export default function FoundationsTypography() {
         lede="Three sans cuts and one mono: family tokens, sans atomic classes, the .kol-prose container, the two mono scales, the reading-hierarchy descriptors, and every cut loaded. Sizes and families resolve live from the theme CSS — no px values are duplicated here, only token paths."
       />
 
-      {/* Typography — data-driven from src/data/typography.js. Each
-       * section carries its own label, intro, reasoning prose, and tables
-       * (with a string `columns` key that resolves to TYPE_COLUMNS above). */}
       {TYPOGRAPHY_SECTIONS.map((section) => (
         <SystemSection key={section.id} section={section} columnsDict={TYPE_COLUMNS} />
       ))}

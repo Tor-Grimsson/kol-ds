@@ -28,7 +28,7 @@ import { CanvasZoomContext } from '../hooks/canvasZoom.js'
  * @param {Function} onExit - Escape / Enter — leave crop mode
  */
 
-const HANDLE = 10  /* virtual px */
+const HANDLE = 10
 
 const DIRS = [
   { dir: 'NW', cursor: 'nwse-resize', hx: 0,   hy: 0   },
@@ -41,8 +41,6 @@ const DIRS = [
   { dir: 'W',  cursor: 'ew-resize',   hx: 0,   hy: 0.5 },
 ]
 
-/* Clamp an image offset so the image covers the frame span where it can
- * (imgSpan ≥ span) or stays inside it where it can't (contain-fit init). */
 function clampOffset(v, span, imgSpan) {
   const lo = Math.min(0, span - imgSpan)
   const hi = Math.max(0, span - imgSpan)
@@ -54,7 +52,7 @@ export default function CropOverlay({
 }) {
   const zoom = useContext(CanvasZoomContext)
   const hs   = HANDLE / zoom
-  const [drag, setDrag] = useState(null) /* { kind: 'pan'|dir, startVX, startVY, start } */
+  const [drag, setDrag] = useState(null)
 
   useEffect(() => {
     if (!drag) return
@@ -65,7 +63,6 @@ export default function CropOverlay({
       const st = drag.start
 
       if (drag.kind === 'pan') {
-        /* Pointer delta into the layer's local frame when rotated. */
         const rot = (st.rotation * Math.PI) / 180
         if (rot) {
           const c = Math.cos(rot)
@@ -81,9 +78,7 @@ export default function CropOverlay({
         return
       }
 
-      /* Crop handle — frame changes, image world-position fixed. Only
-       * offered on unrotated photos (handles hidden otherwise). */
-      const IL = st.x + st.imgX  /* image world left/top */
+      const IL = st.x + st.imgX
       const IT = st.y + st.imgY
       let x = st.x, y = st.y, w = st.w, h = st.h
       if (drag.kind.includes('W')) {
@@ -105,8 +100,6 @@ export default function CropOverlay({
       updateLayer(layer.id, { x, y, w, h, imgX: IL - x, imgY: IT - y })
     }
     const onUp = () => {
-      /* No unconditional write here — commit's reference-diff makes a
-       * click-without-move a history no-op. */
       commitTransaction()
       setDrag(null)
     }
@@ -118,8 +111,6 @@ export default function CropOverlay({
     }
   }, [drag, layer.id, toVirtual, updateLayer, commitTransaction])
 
-  /* Escape / Enter exit crop mode. Capture phase beats the compose-level
-   * deselect / delete handlers. */
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape' || e.key === 'Enter') {
@@ -133,8 +124,6 @@ export default function CropOverlay({
 
   const startDrag = (kind) => (e) => {
     if (e.button !== 0) return
-    /* Stop the stage router from reading this as an empty-stage marquee
-     * (which would deselect and pop crop mode). */
     e.preventDefault(); e.stopPropagation()
     const { vx, vy } = toVirtual(e.clientX, e.clientY)
     beginTransaction()
@@ -162,8 +151,6 @@ export default function CropOverlay({
         zIndex: 110,
       }}
     >
-      {/* full-extent ghost — what lies outside the crop. Video sources use a
-          muted <video> (an <img src=blob:video> renders blank). */}
       {(() => {
         const ghostStyle = {
           position: 'absolute',
@@ -177,7 +164,6 @@ export default function CropOverlay({
           ? <video src={layer.src} muted playsInline draggable={false} style={ghostStyle} />
           : <img src={layer.src} alt="" draggable={false} style={ghostStyle} />
       })()}
-      {/* frame outline + pan surface */}
       <div
         onMouseDown={startDrag('pan')}
         style={{
@@ -187,9 +173,6 @@ export default function CropOverlay({
           pointerEvents: 'auto',
         }}
       />
-      {/* crop handles — hidden on rotated photos.
-        * ponytail: pan-only when rotated; add rotation-aware crop resize
-        * (world-anchor math like CanvasArea's rotated resize) if needed. */}
       {rot === 0 && DIRS.map(({ dir, cursor, hx, hy }) => (
         <div
           key={dir}

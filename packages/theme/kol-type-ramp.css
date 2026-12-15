@@ -1,7 +1,3 @@
-/* THE TYPE RAMP (plan-2026-12-06-folio-home W3.0). The library's `kol-typography` collection, `ramp/size/<STEP>` and
- * `ramp/line-height/<STEP>`, in px, read from Figma 2026-12-06: 48 steps, D1 to D6, H1 to H6, T, U and L each 1 to 12.
- * The same in every font mode, so no mode sets them. A step is a size and a line height, nothing else (docs
- * 01-foundations/15-type-ramp.md). Styles point here; nothing writes a raw size where a step fits. */
 :root {
   --kol-ramp-d1: 128px; --kol-ramp-d1-lh: 116px;
   --kol-ramp-d2: 112px; --kol-ramp-d2-lh: 104px;

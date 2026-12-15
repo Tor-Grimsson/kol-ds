@@ -1,18 +1,9 @@
-/* The seed tree. Content is irrelevant — what matters is that it has the shapes
- * the product has to survive: nesting, mixed kinds, a folder that is EMPTY (so
- * folders are provably real nodes and not derived from keys), a read-only
- * bucket beside a writable one, and enough files that a wall has to scroll.
- *
- * Folders are listed explicitly. That is the whole point: in the real bucket a
- * folder is a prefix inferred from object keys, so it cannot be created, renamed
- * or emptied — which is why none of those verbs exist upstream. */
 
 import { SEED_FILES } from './assets.js'
 
 export const BUCKETS = [
   { id: 'r2', label: 'R2 · kol-media', publicBase: 'fixture://r2', writable: true },
   { id: 'b2', label: 'B2 · website', publicBase: 'fixture://b2', writable: false },
-  /* the private bucket behind the fake session (kol-media-client 0.7.0) — `signedIn: true` rows show only signed in */
   { id: 'private', label: 'R2 · private', publicBase: 'fixture://private', writable: true, signedIn: true },
 ]
 
@@ -24,7 +15,7 @@ export const SEED = {
       'img/01-shoots/reykjavik/',
       'img/01-shoots/hafnarfjordur/',
       'img/02-products/',
-      'img/03-scratch/', // deliberately empty — nothing derives this one
+      'img/03-scratch/',
       'video/',
       'video/reels/',
       'audio/',
@@ -43,7 +34,6 @@ export const SEED = {
   },
 }
 
-
 const TYPES = {
   jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', svg: 'image/svg+xml',
   mp4: 'video/mp4', webm: 'video/webm',
@@ -57,8 +47,6 @@ const TYPES = {
 export const contentTypeOf = (key) =>
   TYPES[key.split('.').pop()?.toLowerCase()] ?? 'application/octet-stream'
 
-/* Dates are DERIVED from the key, not stored, so a reset returns a byte-identical
- * tree and two sessions agree. Sizes are the real files' (assets.js). */
 function hash(s) {
   let h = 2166136261
   for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) }
@@ -66,13 +54,10 @@ function hash(s) {
 }
 
 export function uploadedOf(key) {
-  // Spread across the last ~18 months, stable per key.
   const days = hash(`${key}:date`) % 540
   return new Date(Date.UTC(2026, 8, 20) - days * 86_400_000).toISOString()
 }
 
-/* Tags at rest (the media D1 pass, 2026-09-25) — enough that the tag filter and the chips have
- * something to show on first load. In kol-olina these would be rows in D1 beside `files`. */
 export const SEED_TAGS = {
   r2: {
     'img/01-shoots/reykjavik/tt-01.jpg': ['reykjavik', 'shoot'],
@@ -85,9 +70,6 @@ export const SEED_TAGS = {
   },
 }
 
-/* The rest of the fake D1 at rest (plan v2, 2026-09-26) — favourites, folder tags, a short event
- * log for Recents — so Home and the filters show something on first load. Smart folders are gone
- * (user, 2026-09-26: not wanted). */
 export const SEED_D1 = {
   favourites: {
     r2: ['img/02-products/tt-07.jpg', 'docs/01-tier-rules.md', 'img/01-shoots/'],
@@ -104,9 +86,6 @@ export const SEED_D1 = {
   ],
 }
 
-/* Notes at rest (notes as a tool, 2026-09-27) — rows in the fake D1's `notes` table, markdown with a
- * frontmatter block, as kol-olina's brand notes store them. Enough for a list, a favourite and a
- * search to have something to find. */
 export const SEED_NOTES = [
   {
     slug: 'shoot-reykjavik-call-sheet', favourite: true, minutesAgo: 45,

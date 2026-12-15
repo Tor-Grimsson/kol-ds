@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 180 across 86 files in 7 apps
-- **Weighted inbound:** 281★ across 86 edges — 23×4★ · 63×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
+- **Real-world usages found:** 115 across 59 files in 7 apps
+- **Weighted inbound:** 188★ across 59 edges — 11×4★ · 48×3★
 - **Used in:** kol-atlas, kol-branding, kol-chess, kol-fxr, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** CatalogSearch, ChessSidebar, ColorPickerPopover, ControlSection, CurveEditor, DeckScreenChrome, DeckSections, DropdownStepper, EffectBody, EffectChips, EffectSourceCard, EndPointSelect and 75 more, which reach kol-foundry, kol-hq
 
 ## Who depends on this
 
@@ -15,16 +18,16 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 4 | 6 | `kol-fxr/src/editor/labs/Generative.jsx` |
 | 4 | 5 | `kol-chess/src/play/PlayPage.jsx` |
 | 4 | 5 | `kol-fxr/src/editor/pages/Morph.jsx` |
-| 4 | 5 | `kol-fxr/src/editor/shell/generate/GeneratorWindow.jsx` |
-| 4 | 5 | `kol-fxr/src/editor/ui/PopoverPaint.jsx` |
-| 4 | 5 | `kol-fxr/src/monitor/rack/RailRack.jsx` |
-| 4 | 5 | `kol-fxr/src/writer/Writer.jsx` |
 | 4 | 5 | `kol-mirror/src/components/hall-of-mirrors/modules/GeneratorModule.jsx` |
-| 4 | 4 | `kol-fxr/src/deck/DeckSections.jsx` |
-| 4 | 4 | `kol-fxr/src/editor/generate/ModalSettings.jsx` |
 | 4 | 4 | `kol-fxr/src/editor/labs/Params.jsx` |
 | 4 | 4 | `kol-fxr/src/editor/pages/Home.jsx` |
-| … | | _74 more_ |
+| 4 | 4 | `kol-fxr/src/editor/shell/properties/Parameters.jsx` |
+| 4 | 4 | `kol-mirror/src/components/hall-of-mirrors/MasterModule.jsx` |
+| 4 | 4 | `kol-monitor/src/overlays/PatchTableOverlay.jsx` |
+| 4 | 3 | `kol-fxr/src/pages/DevWriteTop.jsx` |
+| 4 | 3 | `kol-mirror/src/components/hall-of-mirrors/SourceUnit.jsx` |
+| 3 | 2 | `kol-branding/apps/lab/src/App.jsx` |
+| … | | _47 more_ |
 
 ## Import
 
@@ -33,13 +36,6 @@ import { Dropdown } from '@kolkrabbi/kol-component'
 ```
 
 ## Real usage
-
-From `kol-branding/packages/kol-styleguide/src/PrintStudio.jsx`:
-
-```jsx
-<Dropdown size="sm" value={layout} onChange={setLayout} ariaLabel="Layout"
-            options={[{ value: 'document', label: 'Document' }, ...templates.map((t) => ({ value: t.id, label: t.label }))]} />
-```
 
 From `kol-chess/src/play/NewGameDialog.jsx`:
 
@@ -53,11 +49,15 @@ From `kol-chess/src/play/NewGameDialog.jsx`:
               />
 ```
 
-From `kol-fxr/src/deck/DeckScreen.jsx`:
+From `kol-fxr/src/editor/labs/Params.jsx`:
 
 ```jsx
-<Dropdown variant="kolbox" tone="grey" ariaLabel="Zoom" value={`${Math.round(z * 100)}%`}
-      menu={(m) => <MenuZoom {...m} zoom={z} onZoom={zoomSet} rows={zoomRows} under select />
+<Dropdown fused={false}
+              className="min-w-0 flex-1"
+              value={k}
+              options={order.map((x) => ({ value: x, label: byKey.get(x).label + (best.includes(x) ? ' ★' : '') }))}
+              onChange={(v) => { if (v === k || bound(v)) return; const s = layer[k].source; unbind(k); bind(v, s) }}
+            />
 ```
 
 From `kol-mirror/src/components/hall-of-mirrors/FxUnit.jsx`:
@@ -82,4 +82,11 @@ From `kol-monitor/src/pages/StagePage.jsx`:
               onChange={k => navigate(`/stage/${k}`)}
               variant="grey"
             />
+```
+
+From `kol-website/apps/foundry/src/TypefacePageNext.jsx`:
+
+```jsx
+<Dropdown ariaLabel="Style" value={textStyle} onChange={(n) => setTextStyle(Number(n))}
+                options={rows.map((r, i) => ({ value: i, label: `${typeface.displayName} ${r.label}` }))} />
 ```

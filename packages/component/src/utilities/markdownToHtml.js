@@ -30,7 +30,6 @@ export default function markdownToHtml(markdown = '') {
   let i = 0
   const para = []
   const flush = () => { if (para.length) { out.push(`<p>${inlineToHtml(para.join(' ').trim())}</p>`); para.length = 0 } }
-  /* frontmatter at the very top is skipped */
   if (lines[0]?.trim() === '---') { const end = lines.indexOf('---', 1); if (end > 0) i = end + 1 }
   while (i < lines.length) {
     const line = lines[i]; const t = line.trim()

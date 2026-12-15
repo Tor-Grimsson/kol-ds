@@ -63,7 +63,7 @@ import { toneClass } from '../utilities/tone.js'
  * @param {string} variant    primary|secondary|accent|outline|ghost|nav|grey|danger — unset inherits the nearest `kol-tone-*` wrapper's tone, else secondary
  * @param {string} size       3xs|xs|sm|md|lg — square + glyph together (xs = 20px square, 12 glyph; the panel step, 2026-09-01).
  *                            `3xs` (IconFramePaletteColorAnd16, kol-fxr 2026-12-03): the mark step, 16 square at radius 2,
- *                            12 glyph, off the control ladder (Figma's file-kind tile)
+ *                            12 glyph, off the control ladder (the file-kind tile)
  * @param {string} color      a palette fill, as Tag's keys plus `neutral` (a slate): blue|teal|green|yellow|red|orange|
  *                            purple|neutral. Fills the frame with `--kol-palette-<key>` and draws the glyph in the ink that
  *                            reads on it (`--kol-palette-<key>-ink`, else `--kol-palette-ink`: white, the dark ink on the
@@ -78,8 +78,6 @@ import { toneClass } from '../utilities/tone.js'
  *                            square is unaffected; only the centred glyph moves.
  * @param {string} className  escape hatch
  */
-// The solo-glyph ladder, from its one source. This was a local transcription
-// until component 0.20.0 — see hooks/glyphLadders.js for why that mattered.
 const GLYPH = { '3xs': 12, ...SOLO }
 const PALETTE = new Set(['blue', 'teal', 'green', 'yellow', 'red', 'orange', 'purple', 'neutral'])
 
@@ -102,18 +100,11 @@ export default function IconFrame({
   if (!name) return null
   const radiusCls = radius === 'full' ? ' kol-icon-frame-radius-full' : ''
   const resolvedIconSize = iconSize ?? GLYPH[size] ?? GLYPH.md
-  /* `tone="sunken"` (ControlToneSunken, 2026-08-28) — the control set's dark well + fg-96 ink, no states, as ever */
-  /* no variant → no class: the frame inherits a wrapper's tone, else secondary (2026-09-03) */
   const hue = PALETTE.has(color) ? color : null
   const cls = `kol-icon-frame${variant && !hue ? ` kol-icon-frame-${variant}` : ''}${hue ? ' kol-icon-frame--color' : ''} kol-icon-frame-${size}${radiusCls} ${hue ? '' : toneClass(tone)} ${className}`.replace(/\s+/g, ' ').trim()
   if (hue || style) rest.style = hue ? { '--kol-icon-frame-fill': `var(--kol-palette-${hue})`, '--kol-icon-frame-ink': `var(--kol-palette-${hue}-ink, var(--kol-palette-ink))`, ...style } : style
   const glyph = <IconLoader name={name} size={resolvedIconSize} />
 
-  /* The element follows the affordance, and the CLASS is identical in all three
-   * branches — that is the whole contract. A frame that can be clicked must be
-   * a real button or a real link (keyboard, focus order, middle-click, screen
-   * readers); a frame that cannot must not be either, or it lands in the tab
-   * order announcing itself as something to press. */
   if (href) {
     return (
       <a className={cls} href={href} {...rest}>

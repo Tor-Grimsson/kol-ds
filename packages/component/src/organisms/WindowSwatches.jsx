@@ -9,7 +9,7 @@ import { resolveCssVar } from '../hooks/cssVar.js'
 
 /* taxonomy-ok: organism — composes WindowPane, Dropdown, ColorSwatch chips, SwatchGrid and Input */
 /**
- * WindowSwatches — the editor's Swatches window beside its left rail, from kol-fxr's
+ * WindowSwatches — The editor's Swatches window. the editor's Swatches window beside its left rail, from kol-fxr's
  * `editor/shell/windows/WindowSwatches.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.16): Recent, the palette picker
  * (AC, Standard, Custom) with Add swatch (the colour in front into Custom, then Custom shown) and the four fixed chips
  * (None, Black, Grey, White), the grid, the hint while Custom is empty, Search. AC reads the KOL ramps live from the CSS
@@ -37,7 +37,6 @@ const STANDARD_SWATCHES = [
 const PALETTES = [{ value: 'ac', label: 'AC' }, { value: 'standard', label: 'Standard' }, { value: 'custom', label: 'Custom' }]
 const FIXED = [{ hex: null, name: 'None' }, { hex: '#000000', name: 'Black' }, { hex: '#808080', name: 'Grey' }, { hex: '#FFFFFF', name: 'White' }]
 
-/* a 16 chip: ColorSwatch, a color, or None as the unset mark */
 const Chip = ({ hex, name, onClick }) => (
   <ColorSwatch size={16} hex={hex ?? undefined} showTransparent={!hex} title={name} aria-label={name} onClick={onClick} data-swatch-fixed={name} />
 )
@@ -74,15 +73,15 @@ export default function WindowSwatches({ value, recent = [], custom = [], onPick
         </div>
       </div>
       <div className="flex items-center gap-2">
-        <Dropdown variant="kolbox" ariaLabel="Palette" options={PALETTES} value={palette} onChange={setPalette} className="min-w-0 flex-1" />
+        <Dropdown fused={false} ariaLabel="Palette" options={PALETTES} value={palette} onChange={setPalette} className="min-w-0 flex-1" />
         <span className={value ? 'contents' : 'invisible pointer-events-none'}>
-          <Button variant="kolbox" iconOnly="plus" aria-label="Add swatch" onClick={() => { if (value) { onAdd?.(value); setPalette('custom') } }}/>
+          <Button iconOnly="plus" aria-label="Add swatch" onClick={() => { if (value) { onAdd?.(value); setPalette('custom') } }}/>
         </span>
         {FIXED.map((f) => <Chip key={f.name} hex={f.hex} name={f.name} onClick={() => pick(f.hex)} />)}
       </div>
       <SwatchGrid colors={[...new Set(shown.map((x) => x.hex))]} value={value?.toUpperCase()} onChange={pick} />
       {palette === 'custom' && custom.length === 0 && <span className="text-[11px] leading-[15px] text-oq-64">Add the current colour with +</span>}
-      <Input variant="kolbox" size="md" iconLeft="search" type="search" aria-label="Search" placeholder="Search" value={query} onChange={(e) => setQuery(e.target.value)}/>
+      <Input size="md" iconLeft="search" type="search" aria-label="Search" placeholder="Search" onClear={() => setQuery('')} value={query} onChange={(e) => setQuery(e.target.value)}/>
     </WindowPane>
   )
 }

@@ -1,11 +1,6 @@
 import React from 'react'
 import { Button } from '@kolkrabbi/kol-component'
 
-/* no autoscroll on playback (2026-07-15 user ruling): the list plays without
- * stealing scroll — the user brings the active move into view if they want */
-
-/* Sideline move label: `3.Nc3` / `3...Nf6` on the first move of each color,
- * bare SAN after — mirrors PGN variation numbering. */
 const sidelineMoveLabel = (line, index) => {
   const ply = line.parentPly + 1 + index
   const moveNumber = Math.ceil(ply / 2)
@@ -33,12 +28,6 @@ const SidelineRow = ({ line, activeSideline, onSelectSidelineMove }) => (
   </div>
 )
 
-/* Inline sidelines (brief 3.0): each sideline renders as an indented row
- * right under the move pair it branches from — the chess.com shape. */
-
-/* `decorate(entry)` (NotationPanelMoveDecorations, 2026-08-27): a per-move
- * render seam, trailing inside the move cell after the SAN — a Badge, an
- * eval delta, or nothing. Selection, keyboard and `onSelectPly` stay here. */
 const NotationPanel = ({
   notationPairs = [],
   activePly = 0,
@@ -63,8 +52,6 @@ const NotationPanel = ({
     return <p className="kol-mono-12 text-fg-64">No notation available for this game.</p>
   }
 
-  /* a sideline anchors to the pair holding the move it replaces (its first
-   * move is the alternative to mainline ply parentPly + 1) */
   const sidelinesForPair = (moveNumber) =>
     sidelines.filter((line) => Math.ceil((line.parentPly + 1) / 2) === moveNumber)
   const lastMoveNumber = notationPairs.length
@@ -72,10 +59,8 @@ const NotationPanel = ({
     (line) => Math.ceil((line.parentPly + 1) / 2) > lastMoveNumber
   )
 
-  /* one grid, three columns (number · white · black) — every move lands on
-   * the same column edge regardless of SAN length; tight y rhythm */
   return (
-    <div className="grid grid-cols-[auto_1fr_1fr] items-center gap-x-3 gap-y-1">
+    <div className="grid grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-3 gap-y-1">
       {notationPairs.map((pair) => {
         const isWhiteActive = pair.white?.ply === activePly && !activeSideline
         const isBlackActive = pair.black?.ply === activePly && !activeSideline
@@ -88,7 +73,7 @@ const NotationPanel = ({
             <Button
               tone="ghost"
               size="sm"
-              className="w-full justify-start gap-1.5"
+              className="w-full min-w-0 justify-start gap-1.5"
               disabled={!pair.white}
               selected={isWhiteActive}
               onClick={() => pair.white && onSelectPly(pair.white.ply)}
@@ -99,7 +84,7 @@ const NotationPanel = ({
             <Button
               tone="ghost"
               size="sm"
-              className="w-full justify-start gap-1.5"
+              className="w-full min-w-0 justify-start gap-1.5"
               disabled={!pair.black}
               selected={isBlackActive}
               onClick={() => pair.black && onSelectPly(pair.black.ply)}

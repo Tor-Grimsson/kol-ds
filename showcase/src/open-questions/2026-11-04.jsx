@@ -4,8 +4,6 @@ import { Button, Delta, IndexRow, InlineAddRow, LinkAddRow, TabsRow } from '@kol
 import { Card, StatTiles } from '@kolkrabbi/kol-dashboards'
 import { Breadcrumb } from '@kolkrabbi/kol-shell'
 
-/* Round 25 — float operational, W6 and W7 (plan-2026-11-04-float-operational). Every row is the shipped part, rendered
- * with the props apps/float uses, beside a plain box at the exploration frame's size. Nothing decided; his call per row. */
 export const meta = {
   round: 25,
   date: '2026-11-04',
@@ -30,7 +28,6 @@ const TABS = [
   { id: 'links', label: 'Links', icon: 'link' },
 ]
 const FILTERS = [{ id: 'all', label: 'All tasks', count: 5 }, { id: 'briefs', label: 'Briefs', count: 1 }, { id: 'todos', label: 'Todos', count: 3 }, { id: 'other', label: 'Other', count: 1 }]
-/* the shipped part beside the frame's box, both numbers under them, the question last */
 function Row({ part, w, h, shipped, frame, question }) {
   return (
     <div className="flex flex-col gap-3">

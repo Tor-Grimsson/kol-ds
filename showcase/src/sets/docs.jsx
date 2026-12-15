@@ -79,7 +79,6 @@ Press \`/\` to filter the left rail.
 `
 const TOC = [...SOURCE.matchAll(/^#{2,3} (.+)$/gm)].map((m) => ({ id: headingId(m[1]), label: m[1] }))
 
-/* the page as an app draws it: 720 high so the column scrolls inside the stage */
 export default function DocsSet() {
   const [current, setCurrent] = useState(PAGES[0].href)
   const i = PAGES.findIndex((p) => p.href === current)
@@ -91,7 +90,6 @@ export default function DocsSet() {
       const a = e.target.closest('[aria-label="Docs"] a[href^="#"]')
       if (a) { e.preventDefault(); setCurrent(a.getAttribute('href')) }
     }}>
-      {/* under 1024 the left rail is an Overlay: the host's Menu key opens it (fxr's top rail draws this key) */}
       <div className="flex shrink-0 px-2 py-2 lg:hidden">
         <Button variant="nav" iconOnly={open ? 'close' : 'hamburger'} aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)} />
       </div>

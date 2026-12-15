@@ -16,7 +16,6 @@ import { Button } from '@kolkrabbi/kol-component'
 export default function SectionHead({ title, count, meta, description, value, controls, collapsedV, onCollapseV, folded, onFold, tabs, tab, onTab, className = '' }) {
   const isCollapsed = collapsedV ?? folded ?? false
   const collapse = onCollapseV ?? onFold
-  /* the tab form's chevron at oq-64, a step up from the ghost's oq-48 (his frame 20:14470) */
   const chevron = collapse && (
     <Button tone="ghost" size="sm" iconOnly={isCollapsed ? 'chevron-down' : 'chevron-up'}
       aria-label={isCollapsed ? 'Expand' : 'Collapse'} aria-expanded={!isCollapsed} onClick={collapse}

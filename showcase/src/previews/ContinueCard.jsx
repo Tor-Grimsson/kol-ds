@@ -2,7 +2,6 @@ import { ContinueCard } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'md'
 
-/* the jacket at 88 wide — the same typeset cover CoverTile shows, scaled by its em */
 const Jacket = () => (
   <div className="relative w-full h-full text-[5.5px]" style={{ background: '#a9c3d9', color: '#354e66', fontFamily: 'var(--kol-font-family-sans)' }}>
     <span className="absolute left-[7.5%] top-[5%] font-semibold uppercase tracking-[0.3em]" style={{ fontSize: '0.56em' }}>The folio editions</span>

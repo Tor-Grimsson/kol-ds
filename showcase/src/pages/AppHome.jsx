@@ -12,8 +12,6 @@ import { APPS, LAYERS } from './Apps.jsx'
 export default function AppHome() {
   const { name } = useParams()
   const app = APPS.find((a) => a.name === name)
-  /* an app page carries tags like any page (2026-09-30 — /apps read Tags (0)): its layer, the
-   * packages it takes */
   usePageMeta({ tags: app ? [`pattern/${app.layer}-layer`, ...app.packages.map((p) => `domain/${p.split(' ')[0]}`)] : [], related: [] })
   if (!app) return <DocHeader eyebrow="Apps tier" title="No such app" lede={`There is no app called “${name}”.`} />
   const layer = LAYERS.find((l) => l.id === app.layer)

@@ -1,10 +1,6 @@
 import { hexToHsva } from './colorMath.js'
 
-/* PopoverPaint's format field: the colour as text in the chosen format (Hex, RGB, HSL, HSB), and back. From kol-fxr's
-   editor/ui/colorText.js (plan-2026-12-09-fxr-forks-home 3.2). Check: node colorText.check.mjs */
 const toHsv = (hex) => hexToHsva(hex) ?? { hue: 0, sat: 0, val: 0 }
-/* the colour as text in the chosen format, and back (the format's dropdown changes the field). `hsv` is
-   { hue 0..360, sat 0..100, val 0..100 } */
 const clamp100 = (v) => Math.max(0, Math.min(100, v))
 export function colorText(format, hex, hsv) {
   if (format === 'RGB') return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(', ')

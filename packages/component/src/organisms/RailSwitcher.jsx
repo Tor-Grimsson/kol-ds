@@ -8,7 +8,7 @@ import { INSET } from '../hooks/glyphLadders.js'
 /**
  * RailSwitcher — The narrow left rail that switches spaces. the narrow Rail at the far left that switches spaces (plan-2026-11-20-kolbox-everything-left W1.1). Top
  * to bottom: the mark (it opens the host's main menu), a divider, the spaces, and the foot rows at the bottom. Measured
- * on Figma's own navigation bar in Chrome 2026-11-20, and again by the rig 2026-11-23 (plan-2026-11-23-editor-measured-
+ * in Chrome 2026-11-20, and again by the rig 2026-11-23 (plan-2026-11-23-editor-measured-
  * against-figma W2, _tmp/2026-11-23-editor-diff): 48 wide plus its 1 edge line (49), the mark a 32 square at 8 in and 8
  * down (4 padding round its glyph); the divider 16 by 1 under it. Each space is a 48 by 40 row, the full width, 4 above
  * and below, the rows touching, the first at 56; its lit and hover wash a 32 tile centred in it (the kit's track radius).
@@ -32,17 +32,15 @@ import { INSET } from '../hooks/glyphLadders.js'
  *                               button, so a host can anchor a menu on it
  * The mark's element is the forwarded ref, so a host anchors its menu on it.
  */
-const tile = 'inline-flex size-8 items-center justify-center rounded-track'
+const tile = 'inline-flex size-8 items-center justify-center rounded-[var(--kol-radius-4)]'
 const rowCls = 'group flex h-10 w-12 shrink-0 items-center justify-center gap-0.5 py-1'
 const focus = 'outline-none focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-offset-1 focus-visible:outline-(--kol-accent-primary)'
 
-/* the lit tile: the one selected look (`--kol-ui-selected` and its ink; his rulings 2026-11-28 in kol-fxr and 2026-12-09,
- * selected is one look at every size). It was the field wash with the plain ink. */
 const LIT = 'bg-(--kol-ui-selected) text-(--kol-ui-selected-ink)'
 
 function Row({ row, lit, onSelect, tool = false }) {
   return (
-    <Tooltip variant="kolbox" asChild placement="right" label={row.label} shortcut={row.shortcut}>
+    <Tooltip asChild placement="right" label={row.label} shortcut={row.shortcut}>
       <button type="button" aria-label={row.label} aria-current={!tool && lit ? 'page' : undefined} aria-pressed={tool ? lit : undefined}
         {...(tool ? { 'data-switcher-tool': row.value } : { 'data-space': row.value })}
         onClick={(e) => (row.onClick ? row.onClick() : onSelect?.(row, e.currentTarget))}
@@ -57,7 +55,7 @@ const RailSwitcher = forwardRef(function RailSwitcher({ variant: _variant, mark,
   return (
     <nav aria-label="Spaces" data-rail-switcher=""
       className={`kol-rail-switcher relative flex h-full w-(--kol-rail-docked-w-collapsed) shrink-0 flex-col items-start bg-(--kol-surface-secondary) pt-2 pb-1 after:absolute after:inset-y-0 after:right-0 after:w-px after:bg-(--kol-rail-line) ${className}`.trim()} {...rest}>
-      <Tooltip variant="kolbox" asChild placement="right" label={markLabel}>
+      <Tooltip asChild placement="right" label={markLabel}>
         <button ref={ref} type="button" aria-label={markLabel} aria-haspopup="menu" aria-expanded={markOpen} onClick={onMark} data-mark
           className={`${tile} ml-2 shrink-0 p-1 ${markOpen ? LIT : 'text-(--kol-surface-on-primary) hover:bg-(--kol-ui-field)'} ${focus}`}>
           {mark ?? <IconLoader name={markIcon} size={INSET.md} />}
@@ -65,17 +63,12 @@ const RailSwitcher = forwardRef(function RailSwitcher({ variant: _variant, mark,
       </Tooltip>
       <span aria-hidden className="mx-4 mt-2 mb-[7px] h-px w-4 shrink-0 bg-(--kol-rail-line)" data-rail-switcher-divider />
       <div className="flex flex-col">{items.map((r) => <Row key={r.value} row={r} lit={r.value === value} onSelect={onSelect} />)}</div>
-      {/* the open screen's own tools, drawn here by that screen through SwitcherTools */}
       <div className="flex flex-col" data-switcher-tools />
       {foot.length > 0 && <div className="mt-auto flex flex-col">{foot.map((r) => <Row key={r.value ?? r.label} row={r} lit={r.value != null && r.value === value} onSelect={onSelect} />)}</div>}
     </nav>
   )
 })
 
-/* SwitcherTools: a screen's own buttons in the switcher, under the spaces (kol-fxr's plan 91 8.2; RailSwitcherSlotsAndLit
- * 2026-12-09). The screen that owns them renders this anywhere in its tree; the rows are drawn in the switcher's slot, in
- * the switcher's own tile. items [{ value, icon, label, shortcut? }]; value the lit one, or null; onSelect(row, element).
- * Nothing is drawn while no switcher is on screen. */
 export function SwitcherTools({ items = [], value = null, onSelect }) {
   const [slot, setSlot] = useState(null)
   useEffect(() => {

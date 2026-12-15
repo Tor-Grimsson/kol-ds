@@ -37,17 +37,14 @@ import { Tooltip } from '../utilities/Popover.jsx'
  * `--kol-bind-*` (kol-theme `.kol-param-bind-dot`), the default theme leaving them unset (the step's box and dot, a 1.5
  * ring in oq-48, oq-80 on hover and open, the quiet focus line) and `data-theme-variant="kolbox"` setting kolbox's (a 6
  * dot in a round 16 box at every step, a 1px ring in oq-64, the accent focus line). The menu is the one `Menu` with
- * `items` (kolbox's `{ label, checked, onClick }` rows are Menu rows; the kolbox theme draws them as kolbox's menu). The
- * kolbox Menu bridge left with the Menu fold (W3): `variant="kolbox"` and `"folio"` are accepted, open the one Menu and
- * keep kolbox's place for it, under the dot from its left edge (`align` unset reads `start`). The bridge is in
+ * `items` (kolbox's `{ label, checked, onClick }` rows are Menu rows; the kolbox theme draws them as kolbox's menu). `align`
+ * `start` opens it under the dot from its left edge (end by default). The bridge is in
  * `_tmp/2026-11-29-one-set-fold/ParamBindDot.pre-menu.jsx`.
  */
-const THEME_WORDS = ['kolbox', 'folio']
-export default function ParamBindDot({ variant, align, ...props }) {
-  return <ParamBindDotMenu {...props} align={align ?? (THEME_WORDS.includes(variant) ? 'start' : 'end')} />
+export default function ParamBindDot({ align = 'end', ...props }) {
+  return <ParamBindDotMenu {...props} align={align} />
 }
 
-/* the dot itself, the same button for both menus */
 const Dot = forwardRef(function Dot({ bound, className = '', size = 'sm', accent, open, ...rest }, ref) {
   return (
     <button

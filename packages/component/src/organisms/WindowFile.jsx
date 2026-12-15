@@ -3,14 +3,6 @@ import Button from '../atoms/Button.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import WindowPane from './WindowPane.jsx'
 
-/* WindowFile — the File window, lifted from kol-fxr (editor/shell/windows/WindowFile.jsx, plan-2026-12-08-ds-owns-the-ui
-   3.2): with a photo layer selected, its source (Upload image, Upload video, From library, Webcam, and Clear image while
-   it has one); otherwise the document to and from disk (Save to file, Load from file, the load's error under them). Then
-   the audio input (Audio: Off, Mic, File, its error).
-   engine (the app's): `layer` the selected layer or null, `patch(fields)` writes that layer, `stillToDataUrl(file)` →
-   Promise<src>, `saveClip(layerId, file)`, `ensureWebcam(layerId)` → Promise, `pickMedia({ accept, layerId })`,
-   `onSaveSettings()`, `onLoadSettings(file)` → Promise, `audioSourceKind()` → 'mic' | 'file' | null, `disableAudio()`,
-   `enableAudio({ file }?)` → Promise<boolean>. */
 function PhotoFile({ layer, engine }) {
   const { patch, stillToDataUrl, saveClip, ensureWebcam, pickMedia } = engine
   const imageRef = useRef(null)
@@ -27,7 +19,7 @@ function PhotoFile({ layer, engine }) {
     saveClip(layer.id, file)
     patch({ src: URL.createObjectURL(file), srcType: 'video' })
   }
-  const onWebcam = () => ensureWebcam(layer.id).then(() => patch({ src: null, srcType: 'webcam' })).catch(() => { /* camera denied: keep the source */ })
+  const onWebcam = () => ensureWebcam(layer.id).then(() => patch({ src: null, srcType: 'webcam' })).catch(() => {   })
   return (
     <div className="flex flex-col gap-2" data-file-photo>
       <input ref={imageRef} type="file" accept="image/*" className="hidden" onChange={onPick} />

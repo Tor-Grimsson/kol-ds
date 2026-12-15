@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { TopControlsBar } from '@kolkrabbi/kol-shell'
 
-/* the one 64 bar (the gap map's row 77): capsule · tabs · search · Panels ▾ · + New task */
 const TABS = [
   { value: 'tasks', label: 'Tasks', icon: 'checklist' },
   { value: 'capture', label: 'Capture', icon: 'inbox' },

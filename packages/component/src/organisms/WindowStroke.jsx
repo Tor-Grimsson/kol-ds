@@ -4,7 +4,7 @@ import TabsRow from '../molecules/TabsRow.jsx'
 import WindowPane from './WindowPane.jsx'
 
 /**
- * WindowStroke — the editor's Stroke window (from kol-fxr's `shell/windows/WindowStroke.jsx`, plan-2026-12-08-ds-owns-the-ui
+ * WindowStroke — The editor's Stroke window. the editor's Stroke window (from kol-fxr's `shell/windows/WindowStroke.jsx`, plan-2026-12-08-ds-owns-the-ui
  * 3.2): Weight (0 to 64 pt), Style (solid, dashed, dotted, each drawn), Cap and Join, on the selected layer; with
  * `disabled` the rows are greyed, as they do not apply.
  *

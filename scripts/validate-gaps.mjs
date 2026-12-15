@@ -30,18 +30,11 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const PORT = 5396
 const BASE = `http://127.0.0.1:${PORT}`
 const MIN = 6
-/* `node scripts/validate-gaps.mjs /a /b` reads only those pages — for re-checking a fix without the
- * half-hour crawl */
 const ONLY = process.argv.slice(2).filter((a) => a.startsWith('/'))
-/* `--phone` (pnpm validate:phone) reads the same pages at 390 and adds M1–M3 (readPhone).
- * `SHOT=<dir>` with named pages saves a full-page screenshot of each; `OUT=<file>` writes every
- * finding as JSON, one row per page, for a list the grouped report folds away. */
 const PHONE = process.argv.includes('--phone')
 const SIZE = { desktop: { width: 1600, height: 1000 }, phone: { width: 390, height: 844 }, wide: { width: 430, height: 844 } }
 const { SHOT, OUT } = process.env
 const SEEDS = ONLY.length ? ONLY : ['/', '/library', '/styles', '/docs', '/search', '/development', '/search/index']
-/* ONE TEMPLATE, A FEW SAMPLES. The reference graph has a page per node (thousands) and they are
- * one layout; five of them prove it. Everything else is visited. */
 const SAMPLED = [[/^\/references\/./, 5]]
 const sampled = new Map()
 const admit = (href) => {
@@ -52,27 +45,19 @@ const admit = (href) => {
 async function waitFor(url, ms = 90000) {
   const end = Date.now() + ms
   while (Date.now() < end) {
-    try { if ((await fetch(url)).ok) return true } catch { /* not up yet */ }
+    try { if ((await fetch(url)).ok) return true } catch {   }
     await new Promise((r) => setTimeout(r, 300))
   }
   return false
 }
 
-/* runs IN the page */
 function readGaps(MIN) {
   const main = document.querySelector('main')
   if (!main) return { links: [], found: [] }
   const links = [...new Set([...document.querySelectorAll('a[href^="/"]')].map((a) => a.getAttribute('href').split(/[?#]/)[0]))]
-  /* a specimen is not the page: the preview stage, a card's live thumbnail (`data-toc-skip`, the
-   * same marker the outline uses) */
   const SKIP = 'table, button, input, select, textarea, [role="listbox"], [role="menu"], .kol-doc-figure > :not(:first-child), [data-toc-skip], iframe, svg, pre'
-  /* A COMPONENT'S OWN RULE IS ITS DESIGN — a card's plate under its image, a header tab's
-   * underline. Only the page's rules are judged: an <hr>, a utility border, a doc section. */
   const owned = (el) => [...el.classList].some((c) => c.startsWith('kol-') && !c.startsWith('kol-doc-'))
   const shown = (el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return r.width > 4 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' }
-  /* the ink inside an element: its text runs and its leaf boxes */
-  /* only what is SEEN: a rect inside a clipping ancestor (overflow hidden / auto / scroll) ends where
-   * that ancestor does — a table's rows can measure past a scroller that hides them */
   const seen = (rect, from, root) => {
     let top = rect.top, bottom = rect.bottom
     for (let a = from; a && a !== root.parentElement; a = a.parentElement) {
@@ -86,7 +71,6 @@ function readGaps(MIN) {
     const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
     for (let n = tw.nextNode(); n; n = tw.nextNode()) {
       if (!n.textContent.trim()) continue
-      /* text for a screen reader only (a table's caption, clipped to 1px) is not ink */
       const host = n.parentElement
       if (host?.closest('.sr-only') || (host && (() => { const b = host.getBoundingClientRect(); return b.width <= 1 || b.height <= 1 })())) continue
       const range = document.createRange(); range.selectNodeContents(n)
@@ -110,7 +94,6 @@ function readGaps(MIN) {
     const r = el.getBoundingClientRect()
     const top = el.tagName === 'HR' || ruled(cs, 'Top')
     const bottom = ruled(cs, 'Bottom')
-    /* a box ruled on all four sides is a frame, not a divider */
     if (top && bottom && ruled(cs, 'Left')) continue
     if (top) {
       const prev = el.previousElementSibling
@@ -130,7 +113,6 @@ function readGaps(MIN) {
   return { links, found }
 }
 
-/* runs IN the page, `--phone` only: the three things a 390 screen breaks that 1600 never shows */
 function readPhone() {
   const main = document.querySelector('main')
   if (!main) return { found: [], inset: null }
@@ -139,13 +121,11 @@ function readPhone() {
   const name = (el) => `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ''}.${[...el.classList].slice(0, 6).join('.')}`
   const shown = (el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return r.width > 4 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' }
   const ruled = (cs, side) => parseFloat(cs[`border${side}Width`]) > 0 && cs[`border${side}Style`] !== 'none' && !/rgba\(0, 0, 0, 0\)|transparent/.test(cs[`border${side}Color`])
-  /* what is SEEN of a rect sideways: a sideways scroller ends it where the scroller ends */
   const seen = (rect, from, stop = document.documentElement) => {
     let left = rect.left, right = rect.right, top = rect.top, bottom = rect.bottom
     for (let a = from; a && a !== stop; a = a.parentElement) {
       const cs = getComputedStyle(a)
       if (cs.overflowX !== 'visible') { const b = a.getBoundingClientRect(); left = Math.max(left, b.left); right = Math.min(right, b.right) }
-      /* a capped box inside the page (the folded frontmatter) hides what runs past its bottom */
       if (cs.overflowY !== 'visible' && a !== main && main.contains(a)) { const b = a.getBoundingClientRect(); top = Math.max(top, b.top); bottom = Math.min(bottom, b.bottom) }
     }
     return right - left > 1 && bottom - top > 1 ? { left, right, top, bottom } : null
@@ -163,17 +143,13 @@ function readPhone() {
   }
   const found = []
 
-  /* M1 — the page scrolls sideways; name the innermost thing past the right edge */
   const over = Math.max(document.documentElement.scrollWidth - vw, main.scrollWidth - main.clientWidth)
   if (over > 1) {
-    /* clipped by scrollers INSIDE main only — the shell's own scroll region is the one being pushed */
     const past = [...document.body.querySelectorAll('*')].filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.right > vw + 1 && (seen(r, el.parentElement, main)?.right ?? 0) > vw + 1 })
     const leaf = past.find((el) => !past.some((o) => o !== el && el.contains(o)))
     found.push({ v: 'M1', sig: `sideways scroll — ${leaf ? name(leaf) : 'nothing visible past the edge'}`, gap: Math.round(over), text: (leaf?.textContent ?? '').trim().slice(0, 40) })
   }
 
-  /* M2 — the content's inset from the screen edge is the padding ladder's phone step: the leftmost
-   * text, frame or control. Left only — nothing on a page is certain to reach the right edge. */
   const probe = document.body.appendChild(document.createElement('div'))
   probe.style.paddingLeft = 'var(--kol-pad-section-x)'
   const pad = parseFloat(getComputedStyle(probe).paddingLeft)
@@ -188,9 +164,6 @@ function readPhone() {
   }
   const inset = pad && L < Infinity ? { l: Math.round(L), pad, who: name(who) } : null
 
-  /* M3 — a frame (a box ruled all round) with text or a control from OUTSIDE it closer than 8px to
-   * its top or bottom edge, or lying across it. Not siblings only: the landing's wall is a section
-   * away from the buttons it runs into. */
   const CONTROL = 'button, input, select, textarea, .kol-btn'
   const items = [
     ...textRects(main).filter((t) => !t.el.closest(SKIP) && !t.el.closest(CONTROL)),
@@ -215,8 +188,7 @@ function readPhone() {
   return { found, inset }
 }
 
-/* a killed gate must not leave its server behind */
-for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { try { process.kill(-server.pid, 'SIGTERM') } catch { /* gone */ } process.exit(1) })
+for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { try { process.kill(-server.pid, 'SIGTERM') } catch {   } process.exit(1) })
 const server = spawn('pnpm', ['--filter', 'showcase', 'exec', 'vite', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'], { cwd: ROOT, detached: true, stdio: 'ignore' })
 const findings = []
 const seen = new Set(SEEDS)
@@ -235,22 +207,16 @@ try {
       if (!href) { if (busy === 0) break; await new Promise((r) => setTimeout(r, 100)); continue }
       busy++
       try {
-        /* domcontentloaded, not load: a page with a streaming video or a dead font never finishes loading */
         await p.goto(BASE + href, { waitUntil: 'domcontentloaded', timeout: 45000 })
-        /* the route is lazy: wait for the page itself, not the shell's Loading… fallback */
         await p.waitForFunction(() => { const m = document.querySelector('main'); return m && m.querySelector('h1, h2, section, article') && !/^\s*Loading…\s*$/.test(m.textContent ?? '') && document.querySelectorAll('a[href^="/"]').length > 3 }, null, { timeout: 15000 }).catch(() => {})
-        /* icons arrive after the page; a button measured without its glyph is narrower and its row wraps differently */
         if (PHONE) await p.waitForFunction(() => document.querySelector('header button svg')?.childElementCount > 0 && [...document.querySelectorAll('main svg')].every((s) => s.childElementCount > 0), null, { timeout: 5000 }).catch(() => {})
         await p.waitForTimeout(600)
-        /* a client-side redirect can replace the document mid-read — read again once it settles */
         const read = () => p.evaluate(readGaps, MIN)
         let { links, found } = await read().catch(async () => { await p.waitForTimeout(1500); return read() })
         if (PHONE) {
           const at = await p.evaluate(readPhone)
           found = [...found, ...at.found]
           if (SHOT && ONLY.length) await p.screenshot({ path: join(SHOT, `${href.replace(/\W+/g, '_').replace(/^_|_$/g, '') || 'home'}.png`), fullPage: true })
-          /* padding holds still when the screen widens; a fixed width centred does not — read the
-           * inset again at 430, or 390 can agree with the ladder by accident */
           await p.setViewportSize(SIZE.wide); await p.waitForTimeout(250)
           const wide = (await p.evaluate(readPhone)).inset
           await p.setViewportSize(SIZE.phone)
@@ -259,7 +225,6 @@ try {
             const moved = wide && Math.abs(wide.l - a.l) > 1
             if (Math.abs(a.l - a.pad) > 1 || moved) found.push({ v: 'M2', sig: `inset ${a.l} (ladder ${a.pad})${moved ? ` — ${wide.l} at 430, a width centred rather than padded` : ''}`, gap: a.l, text: a.who })
           }
-          /* the rails are a drawer at 390 and their links leave the page — read the links wide */
           if (!ONLY.length) {
             await p.setViewportSize(SIZE.desktop); await p.waitForTimeout(250)
             links = await p.evaluate(() => [...new Set([...document.querySelectorAll('a[href^="/"]')].map((a) => a.getAttribute('href').split(/[?#]/)[0]))])
@@ -279,14 +244,13 @@ try {
 } catch (e) {
   failed = e.message.split('\n')[0]
 } finally {
-  try { process.kill(-server.pid, 'SIGTERM') } catch { /* already gone */ }
+  try { process.kill(-server.pid, 'SIGTERM') } catch {   }
 }
 
 if (OUT) writeFileSync(OUT, JSON.stringify(findings, null, 1))
 if (failed) { console.log(`gaps: the gate itself failed — ${failed}`); process.exit(1) }
 if (!findings.length) { console.log(`gaps: clean (${seen.size} pages, no rule flush against its neighbour)`); process.exit(0) }
 
-/* one cause, one line: group by the rule's own class string */
 const groups = new Map()
 for (const f of findings) {
   const k = `${f.v}  ${f.sig}`

@@ -23,7 +23,6 @@ export function registerCredentialedOrigin(url) {
   if (o) ORIGINS.add(o)
 }
 
-/* 'include' for a registered origin, else undefined (the browser's same-origin default) */
 export function credentialsFor(url, override) {
   if (override) return override
   const o = originOf(url)

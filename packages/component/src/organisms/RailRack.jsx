@@ -8,7 +8,7 @@ import RailHeader from '../molecules/RailHeader.jsx'
 import { useModal } from '../molecules/Modal.jsx'
 import Rail from './Rail.jsx'
 import { RowAction } from './RailModules.jsx'
-import { LabeledControlSection } from './SettingsPanel.jsx'
+import {LabeledControlSection } from './SettingsPanel.jsx'
 
 /**
  * RailRack — A rack's settings rail. kol-fxr's Monitor right Rail (its plan 61 W6), lifted 2026-12-09
@@ -24,14 +24,11 @@ import { LabeledControlSection } from './SettingsPanel.jsx'
 const VIRTUAL_LABELS = { stagecv: 'Stage CV', monitor: 'Monitor' }
 const portOptions = (ports) => Object.entries(ports || {}).map(([port, meta]) => ({ value: port, label: `${port}, ${meta?.type || '?'}` }))
 const placeholder = (label) => [{ value: '', label }]
-/* the section's quiet glyph actions, as the editor's left rail draws them */
 const action = (icon, label, onClick) => <Button size="sm" iconOnly={icon} aria-label={label} onClick={onClick} className="size-4!" />
 
 function PatchTable({ rows, adding, registry, patching = {}, defs }) {
   const { connections = [], addConnection, removeConnection } = patching
 
-  /* rack order, labelled by the catalog; a repeated type gets a running number. Registered modules that are in no row
-     are VIRTUAL (the stage's CV strip and its monitor): they patch like any other, so they belong in both lists. */
   const modules = useMemo(() => {
     const seen = {}
     const all = rows.flatMap((r) => r.modules || [])
@@ -56,7 +53,7 @@ function PatchTable({ rows, adding, registry, patching = {}, defs }) {
   const canAdd = pick.from && pick.fromPort && pick.to && pick.toPort
 
   return <>
-    {connections.length === 0 && <span className="font-mono text-[12px] leading-4 text-surface-on-primary">No cables</span>}
+    {connections.length === 0 && <span className="font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[12px] leading-4 text-surface-on-primary">No cables</span>}
     {connections.map((c) => (
       <RowAction key={`${c.toModuleId}:${c.toPort}`} label={`${labelOf(c.fromModuleId)} ${c.fromPort} → ${labelOf(c.toModuleId)} ${c.toPort}`}
         action={<Button size="sm" iconOnly="x" aria-label="Remove cable" onClick={() => removeConnection(c.toModuleId, c.toPort)} />} />
@@ -117,7 +114,6 @@ export default function RailRack({
         {Object.keys(presets).map((name) => (
           <NavRow size="xs" key={name} label={name} count={presets[name].connections?.length ?? 0} selected={name === current} onClick={() => load(name, presets[name])} />
         ))}
-        {/* the saved patches, after the presets; a save can go */}
         {library.map((item) => (
           <RowAction key={item.id} label={item.name} count={item.data.connections?.length ?? 0} active={item.id === current} onClick={() => load(item.id, item.data)}
             action={<Button size="sm" iconOnly="x" aria-label={`Delete ${item.name}`} onClick={async () => {

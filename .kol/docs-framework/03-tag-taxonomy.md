@@ -34,6 +34,7 @@ Tags carry signal that frontmatter fields don't. Faceted classification — one 
 | `editor/` | Concerns specific to an editor surface. | `editor/reference/frame-state`, `editor/persistence` |
 | `archive/` | Archive folder's internal taxonomy. Frozen — only used in archive pillars. | `archive/kol`, `archive/theme/website` |
 | `framework/` | Concerns about kol-docs itself. Used inside `_framework/`. | `framework/conventions`, `framework/archetypes` |
+| `family/` | Which family a KOL component belongs to (the third taxonomy axis, `03-components/00-taxonomy.md` § Family). Generated, one per component page. | `family/workbox`, `family/editor`, `family/type-lab` |
 
 ## What's not a tag namespace
 

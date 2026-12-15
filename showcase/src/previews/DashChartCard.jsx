@@ -2,7 +2,6 @@ import { DashChartCard, DonutChart } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'md'
 
-// Inline fixture — device session breakdown.
 const segments = [
   { value: 1483, label: 'Desktop', color: 'var(--kol-palette-blue)' },
   { value: 1108, label: 'Mobile', color: 'var(--kol-palette-green)' },

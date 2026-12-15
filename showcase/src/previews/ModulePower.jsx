@@ -3,7 +3,6 @@ import { RackSlot, ModuleFrame, ModulePower } from '@kolkrabbi/kol-hardware'
 
 export const stage = 'md'
 
-/* The Power module's body in its 6HP 1U frame: the mute toggle over the case's rocker. */
 export default function ModulePowerPreview() {
   const [on, setOn] = useState(true)
   const [all, setAll] = useState(true)

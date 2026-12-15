@@ -47,8 +47,6 @@ export const EXPRESSION_SECTIONS = {
   ] },
 }
 
-/* kol-mirror's fold: Examples alone; Language = what the language has; Usage = how to shape it.
- * `saved` is the host's own list (a library) — the component renders what it is handed. */
 export const EXPRESSION_TABS = [
   { id: 'examples', label: 'Examples', sections: ['examples'] },
   { id: 'saved', label: 'Saved', sections: [] },
@@ -56,7 +54,6 @@ export const EXPRESSION_TABS = [
   { id: 'usage', label: 'Usage', sections: ['curves', 'range', 'speed', 'tips'] },
 ]
 
-/* ADSR — a preset is `{ id, label, params }`, knob values 0…100. */
 export const ADSR_PRESETS = [
   { id: 'pluck', label: 'Pluck', params: { attack: 0, decay: 12, sustain: 0, release: 10 } },
   { id: 'pad', label: 'Pad', params: { attack: 60, decay: 40, sustain: 80, release: 70 } },

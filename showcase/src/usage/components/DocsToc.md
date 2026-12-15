@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 6 across 6 files in 2 apps
-- **Weighted inbound:** 18★ across 6 edges — 6×3★
+- **Family:** Docs
+- **Tags:** `family/docs` `used-by/kol-branding` `used-by/kol-website`
+- **Origin:** `kol-monorepo/apps/web/src/components/workshop/docs/DocsToc.jsx#L1-L63`
+- **Real-world usages found:** 8 across 7 files in 2 apps
+- **Weighted inbound:** 21★ across 7 edges — 7×3★
 - **Used in:** kol-branding, kol-website
+- **Drawn by:** ExhibitSidebar, MarkdownPage, ReaderPage, which reach kol-fxr
 
 ## Who depends on this
 
@@ -12,6 +16,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 3 | 2 | `kol-branding/packages/kol-styleguide/src/MarkdownPage.jsx` |
 | 3 | 1 | `kol-branding/apps/site/src/hub/PageToc.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/Brand.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/LayoutGuide.jsx` |

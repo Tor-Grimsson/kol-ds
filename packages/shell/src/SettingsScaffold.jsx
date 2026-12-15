@@ -85,36 +85,10 @@ export default function SettingsScaffold({
   const [tab, setTab] = useState(defaultTab ?? tabs[0]?.value)
   const active = tabs.find((t) => t.value === tab)
 
-  /* ONE PAGE SELECTOR DRAWN ACROSS TWO ROWS (SettingsScaffoldTabRows, kol-fxr
-   * 2026-08-30). fxr's SETTINGS above the rule and ABOUT / REPO below it are not
-   * two selectors — they are one set of destinations, split because the user
-   * ruled the side pages down to the smaller row. `row: 'layout'` says which.
-   *
-   * Both strips read and write the SAME `tab`, which is the whole point: before
-   * this, a page wanting both rows had to hand ContentFilters its own state
-   * through `filtersProps` and the scaffold's `tab` went dead — so
-   * `renderContent`'s first argument was a lie, and the masthead only got the
-   * right title because `header` happens to spread after it. */
   const viewTabs = tabs.filter((t) => t.row !== 'layout')
   const layoutTabs = tabs.filter((t) => t.row === 'layout')
 
-  /* THE MASTHEAD CLUSTER — picker · theme toggle · gear, in that order, on the
-   * subtitle's baseline (user ruling 2026-08-30, off kol-fxr's approved page;
-   * kol-r2b2's row 1 is the same shape). It was a raw `header.actions` slot, so
-   * fxr and r2b2 each hand-built it and kol-mirror and kol-monitor passed
-   * NOTHING — which is the whole of why the three settings pages did not match.
-   * Order, gap and tone are the scaffold's now; only the picker's contents are
-   * the app's.
-   *
-   * `themeToggle` is a NODE rather than drawn here: it lives in kol-framework,
-   * and shell dropped that peer in 0.16.0. The gear is `IconFrame`, which is a
-   * peer, so the DS rules its glyph, tone and size.
-   *
-   * Pass none of the three and no cluster renders — mirror and monitor are
-   * untouched until they opt in. An explicit `header.actions` still wins. */
   const cluster = picker || themeToggle || onOpenSettings ? (
-    /* the cluster carries the page's tone as a wrapper (the Hub review, 2026-09-26), so a picker
-     * or toggle passed with no tone of its own matches the gear and the filter row */
     <div className={`flex items-center gap-2 kol-tone-${tone}`}>
       {picker}
       {themeToggle}
@@ -135,10 +109,6 @@ export default function SettingsScaffold({
 
   return (
     <PageShell mode="fixed">
-      {/* `header` is spread onto the PageHeader (PageHeaderMonoTitle addendum,
-        * kol-fxr 2026-08-27): a consumer could not reach this title at all —
-        * `voice="mono"`, `size`, `titleClass`, `eyebrow` all pass through.
-        * `actions` is where the drawer opener goes. */}
       <PageHeader
         level="app"
         title={active?.title}
@@ -146,8 +116,6 @@ export default function SettingsScaffold({
         actions={cluster}
         {...header}
       />
-      {/* NO FILTER BAR (`filters={false}`, review 2 § 6.3 — the page tier without the filters tier): the content alone,
-        * in the same scroll region the filter row's render gives it */}
       {!filters && <div style={{ flex: 1, minHeight: 0, overflow: 'auto', paddingTop: 4, paddingBottom: 4 }}>{renderContent?.(tab)}</div>}
       {filters && <ContentFilters
         tone={tone}
@@ -156,28 +124,10 @@ export default function SettingsScaffold({
         totalCount={items?.length ?? 0}
         filterGroups={filterGroups}
         searchKeys={searchKeys}
-        /* A NODE cannot reach the tab it sits beside. fxr's OPTIONS /
-         * SHORTCUTS pair stays visible on About and Repo (user 2026-08-28 — the
-         * row is the page's furniture, and hiding it made the header jump a
-         * line on every leave), and picking either one must return you to
-         * Settings. Owning `tab` here took that away: the pair changed the
-         * settings view while you sat on About and you had to click SETTINGS
-         * yourself (SettingsScaffoldTabFromTrailing, 2026-08-30).
-         *
-         * A render prop, not a controlled `tab`/`onTabChange` pair: the
-         * controlled shape hands page state back to the consumer, which is
-         * precisely what 0.23.0 removed. This hands out a setter and leaves the
-         * state where the last ticket put it. A plain node still works. */
         trailingActions={typeof trailingActions === 'function' ? trailingActions(tab, setTab) : trailingActions}
-        /* THE TABS ARE THE VIEW STRIP — the same row fxr's SETTINGS and the home
-         * page's RECENT / SAVED run on, not a strip of our own. That is the
-         * whole point: one row grammar, not a settings dialect of it. */
         viewModeOptions={viewTabs.length ? viewTabs : undefined}
         viewMode={tab}
         onViewModeChange={setTab}
-        /* a strip whose options do not contain the active tab simply shows
-         * nothing lit — which is correct: on ABOUT, the SETTINGS strip has no
-         * selection to draw. */
         layoutOptions={layoutTabs.length ? layoutTabs : undefined}
         layout={tab}
         onLayoutChange={setTab}

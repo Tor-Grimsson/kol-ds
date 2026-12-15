@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import { Button, PopoverPaint } from '@kolkrabbi/kol-component'
 
-/* The paint picker beside its button (kol-fxr's, plan-2026-12-09-fxr-forks-home 3.2): the paint row switches the kind;
-   the paint lives here, as a host would hold it */
 export default function PopoverPaintPreview() {
   const [anchor, setAnchor] = useState(null)
   const [open, setOpen] = useState(false)

@@ -2,9 +2,6 @@ import { Link } from 'react-router-dom'
 import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
 import { SelectionOverlay, Tooltip, IconFrame } from '@kolkrabbi/kol-component'
 
-/* Round 1 — answered by the user 2026-09-30. A round is never edited after it is answered: the
- * answers are recorded on it and it stays as the record. The next set of questions is a new file
- * in this folder. */
 export const meta = {
   round: 1,
   date: '2026-09-30',
@@ -35,10 +32,6 @@ const metaCls = 'kol-mono-12 text-subtle'
 
 const SAMPLE = 'Select any of this text to see the highlight live — or read the painted copy below it.'
 
-/* Q1 — one accent, three candidates. `--kol-accent-primary` is set on the card, so the real
- * SelectionOverlay inside paints whatever the candidate is; the text selection reads the same
- * two variables through Tailwind's `selection:` variant. The tokens are DATA here — the subject
- * under test, like the swatches below — so they are named, and resolved in one place (`v`). */
 const v = (token) => (token === 'inherit' ? token : `var(${token})`)
 const ACCENTS = [
   {
@@ -86,9 +79,6 @@ function AccentCard({ a }) {
   )
 }
 
-/* Q2 — the darker teal/green remembered from recent work, used in one place. Not found in the
- * source by name, so the ramp's darker stops are shown instead; the pick (or "none of these —
- * it was in X") answers it. */
 const GREENS = [
   { label: 'Teal 400', token: '--kol-color-teal-400' },
   { label: 'Teal 500', token: '--kol-color-teal-500' },
@@ -98,7 +88,6 @@ const GREENS = [
   { label: 'Palette green', token: '--kol-palette-green' },
 ]
 
-/* Q3 — a search result row: today's background wash against the two proposals. */
 const ROW = { title: 'App anatomy', meta: 'doc · Documentation · docs · 2026-09-29', desc: 'An app’s six layers, engine to fixture' }
 const ROWS = [
   { label: 'Today', note: 'background wash on hover, no x padding', link: 'flex flex-col gap-1 py-3 hover:bg-fg-04', title: 'kol-doc-body text-emphasis' },
@@ -106,14 +95,11 @@ const ROWS = [
   { label: 'Title up', note: 'as Underline, the title one step larger than its meta', link: 'group flex flex-col gap-1 px-3 py-3 opacity-80 hover:opacity-100', title: 'kol-doc-heading text-emphasis group-hover:underline underline-offset-4' },
 ]
 
-/* Q4 — tooltip copy. Hover each. */
 const TIPS = [
   { label: 'Today', tip: 'Search · ⌘K or /' },
   { label: 'One word', tip: 'Search' },
 ]
 
-/* Q5 — the apps tier as a hierarchy. Today /apps is a stack of tables; this is the nesting drawn
- * the way Docs › Shell & Layout draws its composition. */
 const box = 'rounded border border-dashed border-fg-16 p-3'
 const boxLabel = 'kol-mono-12 text-meta'
 

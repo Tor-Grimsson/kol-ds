@@ -4,7 +4,6 @@ import { CARDS, CARD_CATEGORIES, CARD_LABELS, FEATURED_CARDS } from '../lib/card
 
 /** Cards — the website cards' landing: the shared CollectionLanding machine over `src/cards/`. */
 export default function Cards() {
-  /* a category's home (`/cards/category/:cat`, 2026-09-30) — its markdown over its own items */
   const { cat } = useParams()
   const list = cat ? CARDS.filter((x) => x.category === cat) : CARDS
   return (

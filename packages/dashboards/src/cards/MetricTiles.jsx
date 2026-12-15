@@ -1,6 +1,3 @@
-/* The selectable metric row of a TopStats card, as plausible.io draws it: a hairline between tiles, each with its
- * label, value and `change` (a node, e.g. a ChangeBadge), the `range` it covers and, when comparing, `compare`
- * `{ value, range }` under it; `exact` shows on hover. 2 · 3 · 6 across. */
 import { Button, Tooltip } from '@kolkrabbi/kol-component'
 
 export default function MetricTiles({ items, selected, onSelect }) {

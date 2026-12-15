@@ -24,13 +24,8 @@ import { indicatorSize } from '../hooks/glyphLadders.js'
  * @param {'start'|'end'} [align='start']  the panel's edge flush with the trigger's
  * @param {string}   [className]
  */
-const SIZE_TYPE = { xs: 'kol-mono-8', sm: 'kol-mono-12', md: 'kol-mono-14', lg: 'kol-mono-16' }
-/* the rows are Dropdown's rows, the same face, padding and height at every size (plan-2026-10-31-menu-engine W1.3 —
- * user: *"mutliple clashing styles in one component — different paddings, alignment off, differnt opacity[ink]"*) */
-const ROW = { xs: 'kol-mono-8 px-1 h-[var(--kol-ctl-xs)]', sm: 'kol-mono-12 px-2 h-[var(--kol-ctl-sm)]', md: 'kol-mono-14 px-3 h-[var(--kol-ctl-md)]', lg: 'kol-mono-16 px-4 h-[var(--kol-ctl-lg)]' }
+const ROW = { xs: 'kol-control-xs px-1 h-[var(--kol-ctl-xs)]', sm: 'kol-control-sm px-2 h-[var(--kol-ctl-sm)]', md: 'kol-control-md px-3 h-[var(--kol-ctl-md)]', lg: 'kol-control-lg px-4 h-[var(--kol-ctl-lg)]' }
 
-/* `Menu` with columns (W1.3): the trigger is Dropdown's, the panel the menu panel, each column a pick-one list whose
- * current row wears the dot (• for a single pick, W2). The panel opens from the trigger's start edge. */
 export default function MultiSelect({ groups = [], value = {}, onChange, label, size = 'sm', align = 'start', defaultOpen = false, className = '' }) {
   const labelOf = (g) => g.options.find((o) => o.value === value[g.id])?.label ?? value[g.id]
   return (
@@ -44,7 +39,7 @@ export default function MultiSelect({ groups = [], value = {}, onChange, label, 
         <button
           {...props}
           type="button"
-          className={`kol-btn kol-btn-${size} ${SIZE_TYPE[size] ?? SIZE_TYPE.sm} kol-dd-trigger`}
+          className={`kol-btn kol-btn-${size} kol-dd-trigger`}
           aria-haspopup="dialog"
           aria-expanded={open}
           data-state={open ? 'open' : 'closed'}

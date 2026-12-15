@@ -74,17 +74,6 @@ import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
  *                           nine call sites. Pass a number only to differ
  * @param {boolean} stagger  enter animation on/off (reduced motion wins)
  */
-/* literal per step × count — a class built at runtime is never emitted */
-/* THE COUNT IS A CEILING NOW, NOT A COMMAND (ContentCollectionMinColumnWidth,
- * kol-chess 2026-08-31). `cols` used to emit `grid-cols-N` and take N columns
- * whatever they measured, which is how a WIDER screen came to clip MORE text:
- * kol-chess's roster ran 1 column at 350 on a phone and 2 columns at 324 at
- * 768 — narrower tracks on a bigger viewport, 7 rows of 10 clipping at both.
- *
- * So the steps publish a VARIABLE instead of a track list, and one static
- * template below turns it into "at most N, and never narrower than the floor".
- * Literal class strings, as before — a class built at runtime is never emitted
- * by Tailwind's scanner, and arbitrary-property utilities are no exception. */
 const COLS_AT = {
   sm:  { 1: 'sm:[--kol-wall-cols:1]',  2: 'sm:[--kol-wall-cols:2]',  3: 'sm:[--kol-wall-cols:3]',  4: 'sm:[--kol-wall-cols:4]',  5: 'sm:[--kol-wall-cols:5]',  6: 'sm:[--kol-wall-cols:6]' },
   md:  { 1: 'md:[--kol-wall-cols:1]',  2: 'md:[--kol-wall-cols:2]',  3: 'md:[--kol-wall-cols:3]',  4: 'md:[--kol-wall-cols:4]',  5: 'md:[--kol-wall-cols:5]',  6: 'md:[--kol-wall-cols:6]' },
@@ -113,8 +102,6 @@ export default function ContentCollection({
   const reduced = usePrefersReducedMotion()
   const animate = stagger && !reduced
   const items = Array.isArray(children) ? children.flat() : [children]
-  /* ruled 2026-08-15 — the shipped 24/8 are TOKENS now, so `gap` is only passed
-   * when a consumer genuinely differs from the house. A number still wins. */
   const g = gap != null
     ? `${gap}px`
     : `var(--kol-gap-wall-${form === 'list' ? 'list' : 'grid'})`
@@ -125,35 +112,11 @@ export default function ContentCollection({
       key={form}
       className={`m-0 list-none p-0 ${colsCls} ${className}`.replace(/\s+/g, ' ').trim()}
       style={{
-        /* the ROW's md step is a container query (kol-theme .kol-row) and nothing
-         * declared a container until 2026-08-27 (WorkListingRowsAndFilters) — the
-         * wall is one, so a row inside it steps on the wall's own width */
         containerType: 'inline-size',
         display: 'grid',
-        /* the classes no longer carry tracks — they set `--kol-wall-cols` and this
-         * ONE static template reads it, so the count and the floor cannot disagree */
         gridTemplateColumns: colsCls
-          /* AT MOST N, AND NEVER NARROWER THAN THE FLOOR. `auto-fill` counts the
-           * tracks; the track size is the LARGER of the floor and an even 1/N
-           * share, so the wall takes N columns while they fit and drops one the
-           * moment a share would go under the floor. `min(100%, …)` is the guard
-           * that keeps a single narrow container from overflowing — without it a
-           * 350px phone gets one 360px track and a horizontal scrollbar.
-           * All of it is CSS: no measurement, no observer, and it works inside
-           * the container query this wall already establishes. */
           ? `repeat(auto-fill, minmax(min(100%, max(${minCol ?? min}, calc((100% - (var(--kol-wall-cols, 1) - 1) * ${g}) / var(--kol-wall-cols, 1)))), 1fr))`
           : form === 'list'
-            /* minmax(0, 1fr), never a bare 1fr (= minmax(auto, 1fr)): a truncated
-           * nowrap line handed its min-content width to the track and a /work row
-           * measured 3586px in a 1232px wall (CollectionItemMinWidth, 2026-08-27) */
-          /* `min(<fixed>, 100%)`, never a bare fixed track (ContentGridMinColumnWidth,
-             * kol-website 2026-08-31). `minmax(352px, 1fr)` DEMANDS 352 whatever the
-             * container is, so in a 302px column the track wins and the nearest
-             * overflow-x ancestor starts scrolling sideways — `main` scrolled 342 to
-             * 372 on /workshop while the page itself never overflowed, which is why it
-             * was reported as a broken gutter. Identical above the breakpoint,
-             * collapses to the container below it. A content grid may never demand a
-             * column wider than what it is in. */
           ? (listMin ? `repeat(auto-fill, minmax(min(${listMin}, 100%), 1fr))` : 'minmax(0, 1fr)')
             : `repeat(auto-fill, minmax(min(${min}, 100%), 1fr))`,
         gap: g,
@@ -163,9 +126,6 @@ export default function ContentCollection({
         child == null ? null : (
           <li
             key={child.key ?? i}
-            /* min-w-0 on every item: a grid item's min-width is auto by default,
-             * and auto = min-content, which is exactly what a truncated line must
-             * not get to claim */
             className={`min-w-0 ${animate ? 'kol-collection-item' : ''}`.trim()}
             style={animate ? { animationDelay: `${i * 40}ms` } : undefined}
           >

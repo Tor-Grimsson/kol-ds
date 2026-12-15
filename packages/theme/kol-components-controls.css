@@ -1,22 +1,4 @@
-/* ---------------------------------------------------------------------------
- * KOL CONTROLS — the token layer for @kolkrabbi/kol-controls (KolControlsPackage,
- * kol-monitor 2026-09-01). Hardware panel controls for instruments: the values
- * are kol-monitor's `monitor-overrides.css`, renamed `--monitor-*` → `--kol-ctl-*`
- * on the way in — the values are the ruling, the prefix is the package's.
- *
- * HARDWARE IS THEME-INVARIANT: a knob cap is black on a white panel too, so the
- * caps derive from `--kol-color-ab-black` / `-white` — the `oq-ab` / `fg-ab`
- * tiers flip with `[data-theme]` and could not carry them.
- *
- * LEDs are the set's own emitters, deliberately NOT `--kol-palette-*` (user
- * ruling: "leds and the colors should stay, they are unique to this set").
- *
- * `JackSocket` appends a hex alpha to its role color for the glow, so the two
- * jack roles must resolve to HEX on :root — a consumer overriding them binds a
- * hex, never a var().
- * --------------------------------------------------------------------------- */
 :root {
-  /* hardware */
   --kol-ctl-hw-cap:      color-mix(in srgb, var(--kol-color-ab-black) 90%, transparent);
   --kol-ctl-hw-well:     color-mix(in srgb, var(--kol-color-ab-black) 95%, transparent);
   --kol-ctl-hw-shade:    color-mix(in srgb, var(--kol-color-ab-black) 40%, transparent);
@@ -25,8 +7,6 @@
   --kol-ctl-hw-rail:     linear-gradient(180deg, #8a8680 0%, #7a7670 50%, #6a6660 100%);
   --kol-ctl-hw-case:     #141414;
   --kol-ctl-cable:       #f59e0b;
-  /* the panel's line and shadow geometry, once (plan-2026-12-09-fxr-forks-home 4.2): the same in both skins, a plate's
-     edges are not a skin's; --kol-hw-px is the unit a computed length is scaled by (a glow that follows a signal) */
   --kol-hw-px: 1px;
   --kol-hw-line: 1px; --kol-hw-line-2: 2px; --kol-hw-line-ring: 1.5px; --kol-hw-line-fine: 0.5px;
   --kol-hw-shadow-well: inset 0 1px 2px rgba(0,0,0,0.5);
@@ -37,31 +17,18 @@
   --kol-hw-shadow-rack-hole: inset 0 1px 1px rgba(0,0,0,0.6);
   --kol-hw-led-glow: 0 0 4px;
   --kol-hw-title-ls: 0.5px;
-  /* LEDs */
   --kol-ctl-led-red:    #e74c3c;
   --kol-ctl-led-green:  #2ecc71;
   --kol-ctl-led-yellow: #f1c40f;
   --kol-ctl-led-blue:   #3b82f6;
-  /* jack roles — HEX, see above */
   --kol-ctl-signal-input: #4ade80;
   --kol-ctl-cv-attenuate: #497DA2;
 }
 
-/* MONITOR'S MEDIA FRAMING (from kol-fxr's monitor.css, plan-2026-12-09-fxr-forks-home 3.19). Its palette and accent
-   are no longer put back here: the fence came out in 4.3, and Monitor wears the app's theme and skin. */
 :root [data-monitor] {
   --kol-media-focus: top left;
 }
 
-/* A HARDWARE PANEL KEEPS ITS DESK SIZES ON TOUCH (2026-10-02). The touch step (kol-base-tokens.css)
- * grows every control box on a coarse pointer — xs 22 → 32 — so a finger can hit app chrome. A
- * module is not app chrome: it is drawn at the rack's zoom, which is how it is made reachable, and
- * its controls are sized to the plate. `.kol-hw-panel` is ModuleFrame's root, and Dropdown puts it
- * on a list it portals out of one. The type half of the step skips the same marker
- * (kol-components-atoms.css). */
-/* A HARDWARE PANEL KEEPS ITS 22 xs (plan-2026-12-09-folio-tickets-and-leftovers 3.2): one ladder made xs 24 in both skins
- * (folio-review-2 11.1), but a module's plate is laid out for 22, and at 24 Patch's cable count ran 3.5px off its 1U plate.
- * The panel's xs is the fixed ladder's 22, on every pointer and in every skin. */
 .kol-hw-panel { --kol-size-xs: var(--kol-ctl-22); }
 [data-theme-variant="kolbox"] .kol-hw-panel { --kol-size-xs: var(--kol-ctl-22); }
 
@@ -74,11 +41,6 @@
   }
 }
 
-/* THE PLATE IS THE GROUND (2026-10-02, kol-monitor's Patch module). An outline or ghost dropdown
- * paints its list in `--kol-tone-ground` — "the ground it sits on", `surface-primary` unless
- * something says otherwise (kol-components-molecules.css, TONE). A module's plate is
- * `surface-secondary`, so the list came out page-coloured, darker than the trigger above it. The
- * default plate says what it is; a consumer that passes its own plate class sets the ground with it. */
 .kol-hw-panel.bg-surface-secondary {
   --kol-tone-ground: var(--kol-surface-secondary);
 }

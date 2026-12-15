@@ -2,6 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-hardware`
 - **Category:** frames
+- **Family:** Hardware
+- **Tags:** `family/hardware` `used-by/kol-fxr` `used-by/kol-monitor`
 - **Real-world usages found:** 3 across 3 files in 2 apps
 - **Weighted inbound:** 9★ across 3 edges — 3×3★
 - **Used in:** kol-fxr, kol-monitor

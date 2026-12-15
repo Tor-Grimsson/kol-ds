@@ -52,7 +52,7 @@ const useCountUp = (targetValue, { duration = 600, enabled = true } = {}) => {
       const step = (now) => {
         const elapsed = now - startTime
         const t = Math.min(elapsed / duration, 1)
-        const eased = t * (2 - t) // ease-out quadratic
+        const eased = t * (2 - t)
         const current = startNum + (endNum - startNum) * eased
         const formatted = `${parsed.prefix}${formatNumber(current, parsed.hasCommas, parsed.decimals)}${parsed.suffix}`
         setDisplayValue(formatted)
@@ -65,7 +65,6 @@ const useCountUp = (targetValue, { duration = 600, enabled = true } = {}) => {
       rafRef.current = requestAnimationFrame(step)
     }
 
-    // On target change while already visible
     if (hasEnteredRef.current && prevTargetRef.current !== targetValue) {
       animate(prevTargetRef.current, targetValue)
       prevTargetRef.current = targetValue
@@ -74,7 +73,6 @@ const useCountUp = (targetValue, { duration = 600, enabled = true } = {}) => {
 
     prevTargetRef.current = targetValue
 
-    // IntersectionObserver for first entry
     if (hasEnteredRef.current) return
 
     const el = elRef.current

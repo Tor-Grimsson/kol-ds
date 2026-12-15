@@ -77,20 +77,11 @@ import AssetPlaceholder from '../utilities/AssetPlaceholder.jsx'
  *                              specimen plate got the class and no motion while the rule named img/video)
  */
 const FIT = {
-  /* a consumer WRAPPER div fills the frame as an img/video does (ColumnBrowser round, 2026-08-27 — kol-r2b2's wrapped thumb fell back to the image's intrinsic size) */
   cover:   '[&>img]:h-full [&>img]:w-full [&>img]:object-cover [&>video]:h-full [&>video]:w-full [&>video]:object-cover [&>div]:h-full [&>div]:w-full',
-  /* GridCard's previewFit, verbatim: `img { max-width: none; transform: scale(.5 | .3); transform-origin: top left }` */
-  /* the ANCHOR is the consumer's (ContentMediaFocusBinding, kol-monitor 2026-08-27 — user: "make it
-   * so that the focus can be set per repo"): `--kol-media-focus`, bound once on a consumer's :root,
-   * pins the fit AND the hover zoom (kol-theme `.kol-media-zoom`, same token) — the two share
-   * `transform-origin`. Unset = today's values: top left here, center on the zoom. */
   natural: '[&>img]:max-w-none [&>img]:scale-50 [&>img]:origin-[var(--kol-media-focus,top_left)]',
   compact: '[&>img]:max-w-none [&>img]:scale-[.3] [&>img]:origin-[var(--kol-media-focus,top_left)]',
 }
 
-/* the fade: the child <img> is cloned with loading="lazy" and `kol-media-fade`,
- * flips to `is-loaded` on load — or at once when the browser already has it
- * (`complete`), since a cached image never fires onLoad after mount */
 function FadeImg({ img }) {
   const ref = useRef(null)
   const [loaded, setLoaded] = useState(false)
@@ -129,8 +120,6 @@ export default function ContentMedia({
       style={{ ...(ratio != null ? { aspectRatio: ratio } : null), background: bg }}
     >
       {fade ? withFade(children) : children}
-      {/* OVER the artwork, and inert — a hairline that must not eat the click
-        * the card above it is listening for. */}
       {ring && <div className={`kol-media-ring pointer-events-none absolute inset-0 border border-ui-line ${round}`} />}
     </div>
   )

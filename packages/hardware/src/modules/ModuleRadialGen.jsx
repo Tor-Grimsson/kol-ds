@@ -3,10 +3,6 @@ import Toggle from '../switches/Toggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleCvKnob, ModuleIconSelect } from './ModuleGeneratorsParts.jsx'
 
-/* THE RADIAL MODULE'S FACE, from kol-fxr's `src/monitor/modules/generators/RadialGenModule.jsx` (`RadialGenPanel`;
- * kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4), carried as it is. The body only: the consumer lays it in its
- * `ModuleFrame` and keeps the engine, its state and the patch wiring. */
-
 /**
  * ModuleRadialGen — The body of the Radial module. The shape keys, six CV knobs and the fill, grid and 1:1 toggles; the LFO wave keys, its two CV knobs and the sync and symmetry toggles; the stroke knob and the out jack.
  *
@@ -22,7 +18,6 @@ export default function ModuleRadialGen({ jack: Jack, words = {}, shapes, waves,
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between', gap: 4, paddingBlock: 2 }}>
 
-      {/* Group 1 — shapes + main knobs */}
       <div style={{ display: 'flex', gap: 12, justifyContent: 'center', alignItems: 'flex-start' }}>
         <ModuleIconSelect value={shape} onChange={onShapeChange} columns={2} items={shapes} />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -42,7 +37,6 @@ export default function ModuleRadialGen({ jack: Jack, words = {}, shapes, waves,
 
       <Divider className="px-3" />
 
-      {/* Group 2 — wave icons left, LFO knobs right, toggles row last */}
       <div style={{ display: 'flex', gap: 12, justifyContent: 'center', alignItems: 'flex-start' }}>
         <ModuleIconSelect value={lfoWaveType} onChange={onLfoWaveTypeChange} columns={2} items={waves} />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -58,7 +52,6 @@ export default function ModuleRadialGen({ jack: Jack, words = {}, shapes, waves,
 
       <Divider className="px-3" />
 
-      {/* Group 3 — stroke + output */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, justifyContent: 'center' }}>
         <ModuleCvKnob jack={Jack} port="str" moduleId={id} active={strConn} signalRef={strInRef} value={strokeWidth} onChange={onStrokeWidthChange} label={words.str} />
         <LabeledJack jackComponent={Jack} type="out" port="out" moduleId={id} signalRef={outRef} label={words.out} />

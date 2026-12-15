@@ -3,7 +3,7 @@ title: Showcase
 type: index
 status: active
 created: 2026-08-01
-updated: 2026-08-01
+updated: 2026-12-09
 description: The 2026-07-30 review and its roadmap
 tags:
   - domain/showcase
@@ -23,3 +23,5 @@ The showcase reviewed to source, the quarantine roadmap that acts on it, and the
 | [[03-audit-findings\|Audit findings]] | The twenty-two defects, traced to source |
 | [[04-surface-rules\|Surface rules]] | Admission rules for Docs, Search, References |
 | [[05-audit-names-and-homes\|Names and homes audit]] | Names, homes, categories and tags — the 2026-09-29 review, waiting on rulings |
+| [[06-audit-component-pages\|Component pages audit]] | Every component page against the review rules, and the 81 nothing uses (2026-12-09) |
+| [[07-component-pages\|Component pages]] | The preview file, its checks, what a page shows and from where, the listings and the generated pages |

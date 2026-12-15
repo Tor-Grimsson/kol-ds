@@ -2,6 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-atlas` `used-by/kol-branding`
+- **Origin:** `kol-ds-fxr/src/editor/color/PaletteHarmonyWheel.jsx#L1-L168`
 - **Real-world usages found:** 2 across 2 files in 2 apps
 - **Weighted inbound:** 6★ across 2 edges — 2×3★
 - **Used in:** kol-atlas, kol-branding

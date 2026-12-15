@@ -25,7 +25,6 @@ export const SpecimenWeights = (props) => <SpecimenRamp {...props} weights />
 export const SpecimenWeightsSection = (props) => <SpecimenRampSection {...props} weights />
 export const SpecimenWeightsRow = (props) => <SpecimenRampRow {...props} weights />
 
-/* `specs` become one ramp row of type classes, `title` its head; the weight-name props are no longer read */
 export function SpecimenLive({ specs = [], title, description, className = '' }) {
   return (
     <div className={`flex flex-col gap-4 ${className}`.trim()}>
@@ -35,7 +34,6 @@ export function SpecimenLive({ specs = [], title, description, className = '' })
   )
 }
 
-/* the old slot held a SpecimenSample: its props move onto the one sample */
 export function SpecimenSpec({ label, meta = [], children }) {
   const inner = isValidElement(children) && children.type === SpecimenSample ? children.props : { children }
   return <SpecimenSample {...inner} label={label} meta={meta} />

@@ -1,14 +1,21 @@
+import { useState } from 'react'
 import { ChessBoardWithSidebar } from '@kolkrabbi/kol-chess'
+import { TabsRow } from '@kolkrabbi/kol-component'
+import { COLUMN_TABS } from './ChessSidebar.jsx'
 import * as chessData from '../demo-data/chess.js'
 
 export const stage = 'full'
 
-/* Board + sidebar composite in the `.board-playback` grid — transport
- * toolbars above, fluid board left, sidebar (game picker, piece palette,
- * playback) right. ChessControlsProvider lives inside; the `/data` adapter
- * seeds it with the sample games, so the first game is loaded and every
- * control is live — no network. `onToggleFullscreen` stays null: the
- * fullscreen branch is ChessBoardFullscreen's own preview. */
 export default function ChessBoardWithSidebarPreview() {
   return <ChessBoardWithSidebar chessData={chessData} />
+}
+
+export function examples() {
+  const [tab, setTab] = useState('moves')
+  return (
+    <div className="flex w-full flex-col gap-4">
+      <TabsRow tabs={COLUMN_TABS} value={tab} onChange={setTab} />
+      <ChessBoardWithSidebar chessData={chessData} tabs={COLUMN_TABS} tab={tab} />
+    </div>
+  )
 }

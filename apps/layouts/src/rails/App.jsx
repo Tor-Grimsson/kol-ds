@@ -6,17 +6,6 @@ import { ActionButton, Button, Divider, Dropdown, PageHeader, Rail, RailActions,
 import logomark from '@kolkrabbi/kol-identity/svg/kolkrabbi/kolkrabbi-logomark.svg?url'
 import { useSubPath } from '../subpath.js'
 
-/* THE RAILS REFERENCE — every rail on one frame (RailRoles, user 2026-10-25: *"this rails is for all rails, I want to see
- * a regular left navrail then I want P , H all to work on shortcuts, I want all to open on top of each other if you
- * want, the action menu just chooses variant like app or site rail"*). Built the way studio-hub is: `AppHub` with the
- * left nav rail, two pages (Stage, Rack — monitor's), the Hub's own settings rail on `,`, the Dev row; on each page the
- * patch rail on P, the page's settings rail on H (the settings rail's shape, the page's rows) and the bottom rail on E — `Rail role` each, their keys from
- * `useRailKey`, stacking in the order they open (Escape closes the top one). The Variants button (top right, catalog's)
- * carries ONE axis, Rail: app · site — apps/shell's switch: site swaps the frame for kol-framework's `SiteLayout`
- * with the site rail on the same pages, and the settings rail at the site tier. Nothing here is a redraw: the settings
- * rail is `SettingsPanel`, the content is the kit. Dark by default, served with --host so a phone on the LAN opens it. */
-
-/* in apps/layouts since 2026-12-05: the hash's segments under /rails (`/rails/stage`, `/rails/rack`) */
 const BASE = '/rails'
 const cap = (v) => v[0].toUpperCase() + v.slice(1)
 const opts = (xs) => xs.map((v) => ({ value: v.toLowerCase().replace(/\s+/g, '-'), label: v }))
@@ -25,11 +14,9 @@ const APP = {
   name: 'Rails',
   subtitle: 'Every rail on one frame',
   logomark,
-  /* the reference is dark-first (AppHubDefaultTheme, 2026-10-24): reset and the toggle's system land on dark, not the OS */
   defaultTheme: 'dark',
   about: 'The reference for the rails every tool has: the nav rail on the left, the settings rail on comma, and on each page the patch rail on P, the page settings on H and the bottom rail on E. The pages are placeholders; the rails are the product.',
   links: [{ label: 'Design system', url: 'https://ui.kolkrabbi.io' }],
-  /* no `docs`: a fourth tab wraps the settings rail's tab row at the app tier's 320 (round 18 should know) */
 }
 
 const PAGES = [
@@ -53,21 +40,12 @@ const SHORTCUTS = [
   { section: 'Help', items: [{ id: 'sheet', label: 'Every shortcut', combo: 'S' }] },
 ]
 
-/* ── the dummy data ── */
 const TYPES = opts(['Scanline', 'Halftone', 'Grain'])
 const PRESETS = opts(['Default', 'Spaced drift', 'Tight'])
 const MODULES = opts(['Clock', 'LFO', 'Mixer', 'Output', 'Noise'])
 const PORTS = opts(['out', 'cv', 'gate'])
 const DEFAULTS = { aspect: '4:5', grid: true, autoplay: false }
 
-/* ── the three page rails: `Rail role`, the kit inside ── */
-
-/* PATCH (P) — monitor's patch table AS A MATRIX (his review 2026-10-25: *"are we seriously using bullets? can we not
- * show a grided way matrix?"*): the DS `Table` (simple, compact) with aligned columns — FROM · OUT · TO · IN · the
- * remove. Add a cable sits under it as two rows (From: module · port, To: module · port): four dropdowns do not fit the
- * rail's 284 content width side by side. The header is the standard one (title + ×, the Rail's hairline); the foot is
- * the rail's opt-in, here with a reset that clears the table (*"why do all rails get reset except the Patch rail? will
- * that ship with an opt in?"*). */
 const CABLE_ROWS = [['Clock', 'out', 'LFO', 'cv'], ['LFO', 'out', 'Mixer', 'cv'], ['Noise', 'out', 'Mixer', 'gate'], ['Mixer', 'out', 'Output', 'cv']]
 const CABLE_COLUMNS = [
   { accessor: 'from', header: 'From' },
@@ -84,8 +62,6 @@ function PatchRail({ open, onClose, tier }) {
   return (
     <Rail role="patch" open={open} onClose={onClose} variant={tier} header={<RailHeader title="Patch table" />} footer={<SettingsFooter onReset={() => setCables([])} />}>
       <div className="flex flex-col gap-6">
-        {/* two sections, each under its eyebrow, a divider between (his review 2026-10-25: *"put 'PATCH MATRIX' above
-          * table? seperate the two by divider?"*) */}
         <RailSection label="Patch matrix">
           {cables.length === 0 ? <RailHint>No cables.</RailHint> : <Table variant="simple" compact width="column" columns={CABLE_COLUMNS} rows={rows} className="w-full" />}
         </RailSection>
@@ -103,7 +79,6 @@ function PatchRail({ open, onClose, tier }) {
               <Dropdown size="sm" className="w-24" options={PORTS} value={add.toPort} onChange={pick('toPort')} ariaLabel="To port" />
             </div>
           </RailRow>
-          {/* air between the rows and the button (*"also space between button and from/to"*) */}
           <RailActions className="mt-2">
             <Button size="sm" onClick={() => setCables((cs) => [...cs, [cap(add.from), add.fromPort, cap(add.to), add.toPort]])}>Add cable</Button>
           </RailActions>
@@ -113,12 +88,6 @@ function PatchRail({ open, onClose, tier }) {
   )
 }
 
-/* PAGE (H) — the page's own settings, THE SETTINGS RAIL'S SHAPE WITHOUT THE SCRIM (his review 2026-10-25: *"why is H
- * same as labs siderail and not the same as settings?"* · *"H does not include dark overlay, that is only settings"*):
- * `SettingsPanel variant="rail" role="page"`, typed rows, reset in the foot, titled with the page. When the page has
- * more than one set it takes the settings rail's tab row (*"this would get its own tab in H?"* — yes): the Stage's H is
- * Stage (monitor's parameter panel — the sliders as `type: 'slider'` rows) and Marks (its Mark parameters, switches
- * grouped by module). The Rack's H is plain rows. */
 const STAGE_PARAMS = [['cells', 'Cells', 0, 64, 0], ['angle', 'Angle', 0, 360, 180], ['scale', 'Scale', 0, 200, 0], ['repeat', 'Repeat', 0, 100, 45], ['speed', 'Speed', 0, 100, 50]]
 const MARKS = [
   ['Gen Hifi', ['p1', 'p2', 'p3', 'p4', 'spd', 'amp', 'dty', 'ofs']],
@@ -151,19 +120,12 @@ function PageRail({ open, onClose, tier, title }) {
   ]
   return (
     <SettingsPanel open={open} onClose={onClose} variant="rail" tier={tier} role="page" title={title} footer={<SettingsFooter onReset={reset} />}>
-      {/* the settings rail's tab row, prop for prop (AppHub.jsx: `variant="text" size={12} tracked`) — never a second style */}
       {stage && <TabsRow variant="text" size={12} tracked overflow="wrap" className="gap-x-6" tabs={[{ value: 'stage', label: 'Stage' }, { value: 'marks', label: 'Marks' }]} value={tab} onChange={setTab} ariaLabel="Page tabs" />}
       <SettingsSections divided sections={stage ? stageSections : rackSections} />
     </SettingsPanel>
   )
 }
 
-/* BOTTOM (E) — monitor's Workbench, OVER the nav rail (his review 2026-10-25: *"it should OVERLAY the navrail … because
- * then we can use same icon system as collapsed siderail … just icons for Edit Rack and library, like a siderail in the
- * bottom rail"*): the rail runs the full width; `RailNav` — the collapsed nav rail's 48 icon column — stands at its
- * edge under the nav rail with the views as glyphs, and the header (title + ×, as every rail's — *"why do you think
- * header should follow different rule on bottomrail"*), the content and the foot sit beside it at the rail's inset. The content is the kit: the Case rows as a `Table`, Parked as a hint. Resizable from its top edge, no
- * scrim. */
 const CASE_ROWS = [['Row 1', '1U', '104hp'], ['Row 2', '3U', '96hp'], ['Row 3', '3U', '98hp'], ['Row 4', '3U', '94hp'], ['Row 5', '1U', '88hp']]
 const VIEWS = [{ id: 'edit', label: 'Edit', icon: 'edit' }, { id: 'rack', label: 'Rack', icon: 'rack-v' }, { id: 'library', label: 'Library', icon: 'nav-library' }]
 function BottomRail({ open, onClose, tier }) {
@@ -179,8 +141,8 @@ function BottomRail({ open, onClose, tier }) {
           <RailSection label="Case">
             <Table variant="simple" compact width="column" columns={columns} rows={caseRows} className="w-full" />
             <div className="flex items-center gap-2">
-              <Button size="sm" tone="grey" onClick={() => setRows((rs) => [...rs, [`Row ${rs.length + 1}`, '1U', '104hp']])}>Add 1U row</Button>
-              <Button size="sm" tone="grey" onClick={() => setRows((rs) => [...rs, [`Row ${rs.length + 1}`, '3U', '104hp']])}>Add 3U row</Button>
+              <Button size="sm" tone="primary" onClick={() => setRows((rs) => [...rs, [`Row ${rs.length + 1}`, '1U', '104hp']])}>Add 1U row</Button>
+              <Button size="sm" tone="primary" onClick={() => setRows((rs) => [...rs, [`Row ${rs.length + 1}`, '3U', '104hp']])}>Add 3U row</Button>
             </div>
           </RailSection>
           <RailSection label="Parked">
@@ -194,8 +156,6 @@ function BottomRail({ open, onClose, tier }) {
   )
 }
 
-/* the page — the tool frame, its title, a dashed stage where the rack runs; the three rails open from the keys, and from
- * these buttons where there are no keys (a phone) */
 function Page({ label, open, toggle }) {
   const rows = [['patch', 'Patch table', 'P'], ['page', 'Page settings', 'H'], ['bottom', 'Bottom rail', 'E']]
   return (
@@ -203,7 +163,7 @@ function Page({ label, open, toggle }) {
       <PageHeader title={label.toUpperCase()} />
       <div className="flex flex-wrap gap-2">
         {rows.map(([id, text, key]) => (
-          <Button key={id} size="sm" tone="grey" pressed={open[id]} onClick={() => toggle(id)}>{text}<span className="ml-2 opacity-50">{key}</span></Button>
+          <Button key={id} size="sm" tone="primary" pressed={open[id]} onClick={() => toggle(id)}>{text}<span className="ml-2 opacity-50">{key}</span></Button>
         ))}
       </div>
       <div className="flex-1 min-h-0 rounded border border-dashed border-oq-12" />
@@ -211,7 +171,6 @@ function Page({ label, open, toggle }) {
   )
 }
 
-/* the rails a page wears, with their keys — the same set under either nav rail */
 function useRails() {
   const [open, setOpen] = useState({ patch: false, page: false, bottom: false, settings: false })
   const toggle = (k) => setOpen((o) => ({ ...o, [k]: !o[k] }))
@@ -232,11 +191,9 @@ function PageRails({ open, close, tier, label }) {
   )
 }
 
-/* catalog's Variants button, one axis: Rail */
 const RAIL_KEY = 'rails:rail'
 const loadRail = () => { try { return localStorage.getItem(RAIL_KEY) === 'site' ? 'site' : 'app' } catch { return 'app' } }
 
-/* ── the app rail: AppHub on the hash, studio-hub's frame ── */
 function AppFrame() {
   const [path, navigate] = useSubPath(BASE)
   const [prefs, setPrefs] = useState(DEFAULTS)
@@ -251,9 +208,7 @@ function AppFrame() {
         currentPath={path}
         onNavigate={navigate}
         shortcuts={SHORTCUTS}
-        /* the Hub's Dev row, on every rail on a dev server even with nothing in it (user 2026-10-24) */
         dev={{ tabs: [] }}
-        /* THE ROWS ARE TYPED DATA: the Hub draws the settings rail — `,` is its key */
         settings={{
           sections: [
             { label: 'Defaults', rows: [
@@ -274,7 +229,6 @@ function AppFrame() {
   )
 }
 
-/* ── the site rail: SiteLayout on the same hash routes, the settings rail at the site tier ── */
 const TREE = PAGES.map((p) => ({ id: p.path.slice(1), label: p.label, icon: p.icon, to: `${BASE}${p.path}` }))
 function SitePage({ open, toggle }) {
   const [path] = useSubPath(BASE)
@@ -284,7 +238,6 @@ function SiteFrame() {
   const [prefs, setPrefs] = useState(DEFAULTS)
   const set = (k) => (v) => setPrefs((p) => ({ ...p, [k]: v }))
   const { open, toggle, close } = useRails()
-  /* the settings rail's key is the Hub's on the app frame; here the frame has no Hub, so the role's key is bound the same way */
   useRailKey('settings', () => toggle('settings'))
   const bottom = [{ id: 'settings', label: 'Settings', icon: 'nav-settings', onSelect: () => toggle('settings'), active: open.settings }]
   const [path] = useSubPath(BASE)
@@ -313,7 +266,7 @@ function SiteFrame() {
 
 export default function App() {
   const [rail, setRailState] = useState(loadRail)
-  const setRail = (v) => { setRailState(v); try { localStorage.setItem(RAIL_KEY, v) } catch { /* storage blocked */ } }
+  const setRail = (v) => { setRailState(v); try { localStorage.setItem(RAIL_KEY, v) } catch {   } }
   return (
     <>
       {rail === 'site' ? <SiteFrame /> : <AppFrame />}

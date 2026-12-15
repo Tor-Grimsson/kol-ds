@@ -9,6 +9,7 @@ export const meta = {
     "domain/components",
     "domain/components/molecules",
     "domain/forms",
+    "family/editor",
     "pattern/input",
   ],
   description: "Old name for the joined ButtonGroup.",
@@ -37,14 +38,10 @@ import { SegmentedToggle } from '@kolkrabbi/kol-component'
 
 ## Behavior
 
-N-way segmented control: joined cells sharing one outer stroke, thin dividers
-between cells, no gap. Active cell fills with surface-secondary +
-text-emphasis; inactive is text-meta with hover lifting. **Chrome comes from
-`.kol-seg` in kol-theme, not Tailwind utilities** — utilities never generate
-from package sources (the lesson this component taught). Companion to
-[ViewToggle](/components/view-toggle): reach for SegmentedToggle when the
-cells form one joined shell; ViewToggle when they're bare buttons or icon
-wells.
+Retired: use [TabsRow](/components/tabs-row) with `variant="track"` and `choice`
+(`options` become `tabs`). Until callers move it draws that same track; with a
+`tone`, or `variant` filled or tonal, it draws the older joined cells
+(`.kol-seg` in kol-theme).
 
 ## Props
 

@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 6 across 4 files in 2 apps
-- **Weighted inbound:** 12★ across 4 edges — 4×3★
-- **Used in:** kol-branding, kol-fxr
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding`
+- **Real-world usages found:** 4 across 3 files in 1 apps
+- **Weighted inbound:** 9★ across 3 edges — 3×3★
+- **Used in:** kol-branding
+- **Drawn by:** SpecimenDisplay, SpecimenFontCard, TaskCard, TaskRow, WindowSwatches
 
 ## Who depends on this
 
@@ -13,7 +16,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 3 | 2 | `kol-branding/packages/kol-styleguide/src/LayoutColor.jsx` |
-| 3 | 2 | `kol-fxr/src/editor/shell/windows/WindowSwatches.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/SpecimenDisplay.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/SpecimenFontCard.jsx` |
 
@@ -36,12 +38,6 @@ From `kol-branding/packages/kol-styleguide/src/SpecimenDisplay.jsx`:
               />
 ```
 
-From `kol-fxr/src/editor/shell/windows/WindowSwatches.jsx`:
-
-```jsx
-<Chip key={hex} hex={hex} name={hex} onClick={() => pick(hex)} />
-```
-
 From `kol-branding/packages/kol-styleguide/src/SpecimenFontCard.jsx`:
 
 ```jsx
@@ -53,14 +49,14 @@ From `kol-branding/packages/kol-styleguide/src/SpecimenFontCard.jsx`:
               />
 ```
 
-From `kol-fxr/src/editor/shell/windows/WindowSwatches.jsx`:
+From `kol-branding/packages/kol-styleguide/src/LayoutColor.jsx`:
 
 ```jsx
-<Chip key={f.name} hex={f.hex} name={f.name} onClick={() => pick(f.hex)} />
+<Chip hex={s.hex} className="h-40" />
 ```
 
 From `kol-branding/packages/kol-styleguide/src/LayoutColor.jsx`:
 
 ```jsx
-<Chip hex={s.hex} className="h-40" />
+<Chip hex={hex} className="h-16" />
 ```

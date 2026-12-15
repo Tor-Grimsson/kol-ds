@@ -26,7 +26,6 @@ export default function Toast({ message = 'File moved', action = 'Show in kol-ds
   )
 }
 
-/* The window event a toast rides on (kolbox's was `kolbox:toast`; KOL's events are `kol:`). */
 const TOAST_EVENT = 'kol:toast'
 
 /** toast — raise one Toast in the ToastHost: `toast({ message, action, onAction })`. */

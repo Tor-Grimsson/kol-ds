@@ -66,36 +66,19 @@ export default function Tag({
   style,
   ...props
 }) {
-  /* COLOR (the showcase review W17, 2026-09-30 — user: "do we hate color? there is no tag colors, no
-   * active error warning nothing"). A palette key (blue · teal · green · yellow · red · orange · purple,
-   * what kol-markdown's getTagColor returns). It sets one hue the variant's fill and ink mix from, so
-   * hover and active stay the variant's own; `dark` and unknown keys stay neutral. Status is Badge's
-   * job (success · warning · error · info), not a Tag color. */
   const hue = PALETTE.has(color) ? `var(--kol-palette-${color})` : null
   const isInteractive = !!onClick
-  /* both handlers: the tag is a span holding two sibling buttons, the label's and the dismiss */
   const split = !!(onClick && onRemove)
   const Element = isInteractive && !split ? 'button' : 'span'
   const iconSize = ICON_SIZES[size] || 12
   const content = children ?? text
 
-  /* ONE scheme. `variant` is the only thing that picks a look — there is no
-   * second axis that can swap the base out from under it. */
   const VARIANTS = {
     primary: 'kol-tag--primary',
     secondary: 'kol-tag--secondary',
     inverse: 'kol-tag--inverse',
-    /* secondary's fill, no outline, the mono voice at fg-80 (TagTertiary, 2026-08-27) */
     tertiary: 'kol-tag--tertiary',
   }
-
-  /* TYPE COMES FROM THE HELPER RAMP (user ruling 2026-08-01). The size classes
-   * hardcoded font-size + font-weight and set no line-height, so a 10px chip
-   * inherited the body's ~1.5 and stood 22px tall next to 14px rows. A chip is
-   * SINGLE-LINE chrome — that is exactly the kol-helper-* ramp, whose defining
-   * property is `line-height: 1`. The sizes match the scale 1:1 (10/12/14), so
-   * this is adopting the existing system, not restating it. */
-  /* the type rides `.kol-tag--{size}` in kol-theme since 0.69.0 (WorkListingRowsAndFilters) */
 
   const classes = [
     'kol-tag',
@@ -136,8 +119,6 @@ export default function Tag({
           aria-label={removeLabel ?? `Remove ${typeof content === 'string' ? content : text ?? 'tag'}`}
           className="kol-tag-dismiss"
           onClick={handleRemove}
-          /* the × balanced with the left padding (plan-2026-12-06-media-kolbox 7.5): the x glyph's path ends 5.64 short of its 24
-           * box and its line is a fixed 1.5 on screen (non-scaling), so the button pulls in by the blank less the line's half */
           style={{ marginRight: `${-(iconSize * 5.64 / 24 - 0.75).toFixed(2)}px` }}
         >
           <IconLoader name="x" size={iconSize} />

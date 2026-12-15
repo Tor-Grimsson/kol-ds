@@ -9,17 +9,9 @@ import Slider from '../molecules/Slider.jsx'
 import ColorPickerPopover from './ColorPickerPopover.jsx'
 import WindowFrame from './WindowFrame.jsx'
 
-/* MotionWindow — the motion styles window, lifted from kol-fxr (editor/shell/generate/MotionWindow.jsx,
-   plan-2026-12-08-ds-owns-the-ui 3.2): the moving loops of the Line Swell group on the window frame. Style and Preset in
-   the header, the loop's own sections as the steps, the section's rows, a preview that plays the loop, and the foot.
-   Apply puts the chosen loop on the page as a loop layer with the window's settings.
-   generators (the app's loop registry): `presetsInGroup(group)`, `loopById(id)` → { id, label, params, duration, draw,
-   about, lineSwell }, `presetParams(preset)`, `presetLayerPatch(preset, group)`. `addLayer(type, fields)` adds the layer;
-   `plainLabel(key)` reads a param key in plain words; `picker` the colour rows' picker (ColorPickerPopover unset). */
 const GROUP = 'lineswell'
 const fmt = (r) => r.format ?? ((v) => Number(v).toFixed(String(r.step ?? 1).split('.')[1]?.length ?? 0))
 
-/* the moving presets */
 function motionPresets(g) {
   return g.presetsInGroup(GROUP).filter((p) => g.loopById(p.loop)?.lineSwell?.kind === 'loop')
 }
@@ -36,7 +28,6 @@ function Control({ r, value, set, picker }) {
   }
 }
 
-/* the loop, playing: the engine's own draw at its own duration */
 function LoopPreview({ def, params }) {
   const ref = useRef(null)
   const live = useRef(params)
@@ -48,7 +39,7 @@ function LoopPreview({ def, params }) {
     const t0 = performance.now()
     const tick = (now) => {
       const u = (((now - t0) / 1000) / (def.duration || 3)) % 1
-      try { def.draw(ctx, u, cv.width, cv.height, live.current) } catch { /* a half-typed value draws nothing this frame */ }
+      try { def.draw(ctx, u, cv.width, cv.height, live.current) } catch {   }
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
@@ -122,7 +113,7 @@ export default function MotionWindow({ onClose, generators: g, addLayer, plainLa
           <Button onClick={() => pick(preset)}>Reset</Button>
           <span className="flex-1" />
           <Button onClick={onClose}>Cancel</Button>
-          <Button tone="primary" onClick={apply}>Apply</Button>
+          <Button tone="accent" onClick={apply}>Apply</Button>
         </>
       )}
     >

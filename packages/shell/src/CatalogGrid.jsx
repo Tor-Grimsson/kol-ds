@@ -26,7 +26,6 @@ function CatalogGridDefault({ layout = 'grid', minColumn = 160, maxColumns = 6, 
   const observer = useRef(null)
   const report = useRef(onColumns)
   report.current = onColumns
-  /* a CALLBACK ref: the grid mounts and unmounts with the layout toggle, and a callback ref sees both */
   const gridRef = useCallback((el) => {
     observer.current?.disconnect()
     observer.current = null
@@ -56,9 +55,6 @@ function CatalogGridDefault({ layout = 'grid', minColumn = 160, maxColumns = 6, 
   )
 }
 
-/* browser (kolbox's file grid, plan-2026-11-18-kolbox-system W31.2 batch 5; a plain prop since plan-2026-11-29-one-set-fold
-   W4 run 2): `browser`, the file browser's grid (CatalogPage `browser`): tracks no narrower than 250 (240 gave five a row at 1680; CatalogGridBrowserTracks, kol-fxr's plan 94 1.2), gap 32, 34 in from the sides and 22 under the title row, so
-   Figma's file browser's 4 cards a row at its width (plan-2026-11-23 W6); one a row on a phone */
 function CatalogGridBrowser({ children, className }) {
     return (
       <div className={`min-h-0 flex-1 overflow-y-auto max-md:flex-none max-md:overflow-visible ${className ?? ''}`.trim()} data-file-grid>
@@ -67,9 +63,6 @@ function CatalogGridBrowser({ children, className }) {
     )
 }
 
-/* the old theme words: accepted, they draw `browser` (W4 run 2, on the retirement ledger) */
-const THEME_WORDS = ['kolbox', 'folio']
-
 export default function CatalogGrid(props) {
-  return props.browser || THEME_WORDS.includes(props.variant) ? <CatalogGridBrowser {...props} /> : <CatalogGridDefault {...props} />
+  return props.browser ? <CatalogGridBrowser {...props} /> : <CatalogGridDefault {...props} />
 }

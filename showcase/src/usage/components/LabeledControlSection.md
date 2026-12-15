@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
-- **Real-world usages found:** 144 across 50 files in 5 apps
-- **Weighted inbound:** 168★ across 50 edges — 18×4★ · 32×3★
-- **Used in:** kol-branding, kol-chess, kol-foundry, kol-fxr, kol-monitor
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-monitor`
+- **Origin:** `kol-fxr/src/editor/nav/LabeledControlSection.jsx`
+- **Real-world usages found:** 36 across 8 files in 4 apps
+- **Weighted inbound:** 27★ across 8 edges — 3×4★ · 5×3★
+- **Used in:** kol-branding, kol-chess, kol-foundry, kol-monitor
+- **Drawn by:** AppItemMenuProvider, ControlSection, DeckSections, EffectBody, EffectChips, EffectSourceCard, FontWindow, HubSettings, HubSettingsRail, InspectorSection, KineticPanel, LeftRail and 43 more, which reach kol-atlas, kol-fxr, kol-hq, kol-mirror, kol-website
 
 ## Who depends on this
 
@@ -12,19 +16,14 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 11 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
-| 4 | 10 | `kol-fxr/src/editor/shell/Properties.jsx` |
-| 4 | 8 | `kol-fxr/src/deck/DeckSections.jsx` |
-| 4 | 8 | `kol-fxr/src/editor/labs/Generative.jsx` |
-| 4 | 7 | `kol-fxr/src/editor/labs/Effect.jsx` |
-| 4 | 7 | `kol-fxr/src/editor/labs/Kinetic.jsx` |
-| 4 | 6 | `kol-fxr/src/editor/shell/properties/Canvas.jsx` |
-| 4 | 6 | `kol-fxr/src/editor/shell/properties/Parameters.jsx` |
-| 4 | 5 | `kol-branding/packages/kol-deck/src/SlideInspector.jsx` |
-| 4 | 5 | `kol-fxr/src/editor/labs/Params.jsx` |
-| 4 | 5 | `kol-fxr/src/editor/pages/Morph.jsx` |
-| 4 | 5 | `kol-fxr/src/typelab/RailSections.jsx` |
-| … | | _38 more_ |
+| 4 | 19 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
+| 4 | 7 | `kol-branding/packages/kol-deck/src/SlideInspector.jsx` |
+| 4 | 3 | `kol-branding/packages/kol-deck/src/DeckFile.jsx` |
+| 3 | 2 | `kol-branding/packages/kol-deck/src/DeckSettings.jsx` |
+| 3 | 2 | `kol-chess/src/SettingsPage.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-resume/src/pages/ResumeLibrary.jsx` |
+| 3 | 1 | `kol-monitor/src/pages/StagePage.jsx` |
+| 3 | 1 | `kol-monitor/src/stage/StageParams.jsx` |
 
 ## Import
 
@@ -58,17 +57,25 @@ From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
             onChange={(e) => { const n = Number(e.target.value); if (n >= 1 && n <= 60) setMotion((m) => ({ ...(m || newMotion()), duration: n })) }} />
 ```
 
-From `kol-fxr/src/deck/DeckSections.jsx`:
-
-```jsx
-<LabeledControlSection label="Selection colours">
-          {shown.map((c) => (
-            <div key={c} className="flex" data-selection-colour={c}><Colour label="Selection colour" value={c} onChange={(v) => v && (layers.length ? recolor(c, v) : recolorSlide(c, v))} />
-```
-
 From `kol-monitor/src/pages/StagePage.jsx`:
 
 ```jsx
 <LabeledControlSection label="Mark parameters" divided>
             <MarkList marks={marks} onMarks={setMarks} rows={rack.rows} />
+```
+
+From `kol-branding/packages/kol-deck/src/DeckSettings.jsx`:
+
+```jsx
+<LabeledControlSection label="Background">
+          <div className="flex flex-wrap gap-1">
+            {grounds.map(([token, hex]) => (
+              <ColorSwatch
+                key={token}
+                hex={hex}
+                size={22}
+                selected={background === token}
+                title={token}
+                onClick={() => setBackground(token)}
+              />
 ```

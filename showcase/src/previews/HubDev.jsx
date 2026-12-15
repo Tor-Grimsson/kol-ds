@@ -4,7 +4,6 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 
 export const stage = 'full'
 
-/* a Dev page with two tabs: a comparison and a bench */
 const icon = (name) => ({ size }) => <IconLoader name={name} size={size} />
 const ITEMS = ['chevron-down', 'arrow-right', 'grid'].map((n) => ({ id: n, label: n, a: icon(n), b: icon(n), state: 'same' }))
 

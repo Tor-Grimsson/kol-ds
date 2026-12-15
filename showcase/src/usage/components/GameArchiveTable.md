@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-chess`
 - **Category:** apparatus
+- **Family:** Chess
+- **Tags:** `family/chess` `used-by/kol-chess`
 - **Real-world usages found:** 2 across 2 files in 1 apps
 - **Weighted inbound:** 6★ across 2 edges — 2×3★
 - **Used in:** kol-chess
+- **Drawn by:** ChessAnalysisLayout
 
 ## Who depends on this
 

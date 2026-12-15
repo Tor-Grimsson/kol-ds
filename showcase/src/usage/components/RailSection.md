@@ -1,10 +1,13 @@
 # RailSection
 
-- **Package:** `@kolkrabbi/kol-workshop`
-- **Category:** shell
-- **Real-world usages found:** 5 across 4 files in 3 apps
-- **Weighted inbound:** 12★ across 4 edges — 4×3★
+- **Package:** `@kolkrabbi/kol-component`
+- **Category:** organisms
+- **Family:** Docs
+- **Tags:** `family/docs` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
+- **Real-world usages found:** 11 across 6 files in 3 apps
+- **Weighted inbound:** 19★ across 6 edges — 1×4★ · 5×3★
 - **Used in:** kol-mirror, kol-monitor, kol-website
+- **Drawn by:** ExhibitSidebar, RightRail, ShellRail, ShellRailModeContext, ShellSidebar, which reach kol-atlas, kol-fxr, kol-hq
 
 ## Who depends on this
 
@@ -12,15 +15,17 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 4 | 4 | `kol-website/apps/web/src/components/workshop/shell/RightRail.jsx` |
 | 3 | 2 | `kol-mirror/src/components/hall-of-mirrors/PatchTableOverlay.jsx` |
+| 3 | 2 | `kol-website/apps/web/src/components/workshop/shell/ShellRail.jsx` |
+| 3 | 1 | `kol-mirror/src/components/mirror/Workbench.jsx` |
 | 3 | 1 | `kol-monitor/src/overlays/PatchTableOverlay.jsx` |
-| 3 | 1 | `kol-website/apps/web/src/components/workshop/shell/RightRail.jsx` |
-| 3 | 1 | `kol-website/apps/web/src/components/workshop/shell/ShellRail.jsx` |
+| 3 | 1 | `kol-monitor/src/rack/ModuloSidebar.jsx` |
 
 ## Import
 
 ```jsx
-import { RailSection } from '@kolkrabbi/kol-workshop'
+import { RailSection } from '@kolkrabbi/kol-component'
 ```
 
 ## Real usage
@@ -44,11 +49,12 @@ From `kol-monitor/src/overlays/PatchTableOverlay.jsx`:
 From `kol-website/apps/web/src/components/workshop/shell/RightRail.jsx`:
 
 ```jsx
-<RailSection level={1} label="Links" count={pins.length + allActions.length + related.length}>
-        <div className="shell-rail-stack-inner">
-          {group('pinned', 'Pinned', pins.length,
-            pins.map((p) => (
-              <RailRow key={p.path} to={p.path} icon={IconComponent ? <IconComponent name="pushpin" size={14} />
+<RailSection
+      level={2}
+      label={label}
+      count={count}
+      collapsed={!!collapsed[key]}
+      onToggle={() =>
 ```
 
 From `kol-mirror/src/components/hall-of-mirrors/PatchTableOverlay.jsx`:
@@ -59,19 +65,12 @@ From `kol-mirror/src/components/hall-of-mirrors/PatchTableOverlay.jsx`:
             <div className="flex w-full gap-2"><Dropdown className="flex-1 min-w-0" options={fromOptions} value={pick.from} onChange={(v) => setPick({ from: v, to: '' })} ariaLabel="From" />
 ```
 
-From `kol-website/apps/web/src/components/workshop/shell/ShellRail.jsx`:
+From `kol-website/apps/web/src/components/workshop/shell/RightRail.jsx`:
 
 ```jsx
-<RailSection
-          level={1}
-          label={label}
-          to={labelTo}
-          count={leafCount}
-          collapsed={mode === 'full' ? false : navCollapsed}
-          onToggle={handleToggle}
-          onNavigate={onNavigate}
-          icon={IconLoader}
-        >
-          {body}
-        </RailSection>
+<RailSection level={1} label="Links" count={pins.length + allActions.length + related.length}>
+        <div className="shell-rail-stack-inner">
+          {group('pinned', 'Pinned', pins.length,
+            pins.map((p) => (
+              <RailRow key={p.path} to={p.path} icon={IconComponent ? <IconComponent name="pushpin" size={14} />
 ```

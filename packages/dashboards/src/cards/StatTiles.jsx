@@ -1,17 +1,3 @@
-/* StatTiles — a row of number tiles (DashboardCardSet, 2026-11-03; metric's Numbers and its TopStats colour row, carried
- * verbatim — one thing at two sizes).
- *
- * `items`: `[{ key?, label, value, color?, note?, delta?, spark? }]` — a dot in `color` before the label, the value in mono,
- * `delta` (a node, e.g. a change) beside the value, `note` under it. Any count.
- *   - `size="sm"` (default) — inside a Card's body: tiles 2 across under sm, as many as fit (160 min) from sm; the row's
- *     ends carry no padding of their own, the card's is the edge.
- *   - `size="lg"` — the head of a card section: each tile padded as a card, a rule under the row; 2 · 3 from md · 6 from
- *     xl across.
- * `columns` replaces the grid-cols classes. With `onSelect(key)` the tiles are buttons and `selected` is lit (oq-08 and
- * a 2px rule under it in its colour); without, they are static.
- * Every tile draws its left rule and the grid sits that far left inside a clipping wrapper, so the first tile of every
- * row is flush with the edge and its rule is clipped, at any count and any width. Values 20 under md, 24 from md.
- */
 import { Button } from '@kolkrabbi/kol-component'
 
 const COLS = {

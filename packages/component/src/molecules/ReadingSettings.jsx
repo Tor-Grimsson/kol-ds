@@ -40,7 +40,7 @@ export default function ReadingSettings({ themes, font, fonts = [], onFont, size
       {leadings.length > 0 && <LabeledControl label={L.leading}><Dropdown size="md" options={leadings} value={leading} onChange={onLeading} className="w-full" /></LabeledControl>}
       {widths.length > 0 && <LabeledControl label={L.width}><Dropdown size="md" options={widths} value={width} onChange={onWidth} className="w-full" /></LabeledControl>}
       <LabeledControl label={L.flow}><TabsRow size="xs" overflow="wrap" tabs={flows} value={flow} onChange={onFlow} ariaLabel={L.flow} className={TRACK} /></LabeledControl>
-      {onReset && <Button tone="secondary" size="lg" onClick={onReset} className="mt-4 w-full justify-center">{resetLabel}</Button>}
+      {onReset && <Button tone="primary" size="lg" onClick={onReset} className="mt-4 w-full justify-center">{resetLabel}</Button>}
     </div>
   )
 }

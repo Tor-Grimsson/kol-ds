@@ -2,8 +2,6 @@ import { Link } from 'react-router-dom'
 import { DocHeader, DocSection } from '@kolkrabbi/kol-workshop'
 import { SectionText, Table } from '@kolkrabbi/kol-component'
 
-/* THE BLOCKS a template body is made of (2026-10-17 — user: "text, media, iframe, importing layouts (media),
- * headings, sections, etc."). Each is a live specimen; a template page links to the ones it uses. */
 const link = 'kol-doc-body underline decoration-fg-16 underline-offset-4 hover:decoration-fg-64'
 
 export const TEMPLATE_BLOCKS = [

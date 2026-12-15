@@ -1,18 +1,10 @@
-/* Media classification — kol-r2b2's `lib/media.js` kinds, promoted 2026-08-27
- * (SettingsPanelChromeAndColumnPreview) so ColumnBrowser and KindPreview
- * classify the same way the app does. contentType is unreliable for text /
- * code (B2 hands back application/octet-stream), so the extension decides. */
 
 const EXT_KINDS = {
-  /* markdown · json · yaml are their own kinds (user ruling 2026-08-27 — "I want
-   * md always to show, make it unique"); text is the rest */
   md: 'markdown', json: 'json', yaml: 'yaml', yml: 'yaml',
   txt: 'text', csv: 'text', tsv: 'text', pgn: 'text', xml: 'text', svg: 'image',
   js: 'code', mjs: 'code', cjs: 'code', ts: 'code', jsx: 'code', tsx: 'code',
   css: 'code', html: 'code', sh: 'code', py: 'code',
   m3u8: 'playlist',
-  /* A PDF IS ITS OWN KIND (user 2026-09-23: *"File I guess is pdf? weird name"*). It fell through
-   * to `other`, so the one document type with a real page-one preview was labelled "File". */
   pdf: 'pdf',
   woff: 'font', woff2: 'font', ttf: 'font', otf: 'font',
   zip: 'archive', gz: 'archive', tar: 'archive', rar: 'archive', '7z': 'archive',
@@ -47,21 +39,13 @@ export function kindOf(o) {
 
 export const KINDS = ['audio', 'video', 'image', 'pdf', 'markdown', 'json', 'yaml', 'text', 'code', 'playlist', 'font', 'archive', 'other']
 
-/* A LABEL IS CAPITALISED, AN ACRONYM IS AN ACRONYM (user 2026-09-22). These read as values in a
- * facts table ("Kind · Markdown") and beside them sit the MIME type and the filename, which are
- * DATA and stay exactly as stored. The filter chips are unaffected — `.kol-tag` uppercases. */
 export const KIND_LABEL = {
   image: 'Image', video: 'Video', audio: 'Audio', pdf: 'PDF', markdown: 'Markdown', json: 'JSON', yaml: 'YAML', text: 'Text', code: 'Code',
   playlist: 'HLS', font: 'Font', archive: 'Archive', segments: 'HLS segments',
   system: 'System', other: 'File',
 }
 
-/* The chips a bucket always shows (user ruling 2026-08-27): media, then the text
- * kinds, then code. Every other kind appears only when the bucket has some. */
 export const DEFAULT_KINDS = ['audio', 'video', 'image', 'markdown', 'json', 'yaml', 'text', 'code']
-
-/* ── The rest of kol-r2b2's lib/media.js, promoted verbatim 2026-08-27
- * (MediaLibraryPages) — segments, poster pairing, variant grouping, partition. */
 
 const SEGMENT_RE = /^segment_\d+\.ts$/i
 export function isSegment(key) {

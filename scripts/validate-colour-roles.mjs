@@ -35,28 +35,15 @@ const SRC = join(ROOT, 'packages/component/src')
 const arg = (n) => process.argv.includes(n)
 const LIST = (process.argv[process.argv.indexOf('--list') + 1] ?? '').split(',').filter(Boolean)
 
-/* the rules a phase has closed; the rest are counted and printed, never failed on */
 const ENFORCED = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7']
-/* NAMED EXCEPTIONS: [rule, pattern on `file:selector property` or the variable, why] */
 const EXCEPT = [
-  /* a control's ground on Default is its TONE's (outline, ghost, grey …); Kolbox draws one filled field whatever the tone.
-     Which of the two Default wears is a look, his to rule; until then the variable stays Kolbox's override of the tone */
   ['C3', /--kol-(input-bg|textarea-bg|textarea-border|color-row-bg|menu-bg|tooltip-bg|btn-pressed-bg)$/, "the tone's ground, overridden by Kolbox"],
-  /* a part one skin draws and the other leaves out, or draws with another mark: a look, not a second wiring */
   ['C3', /--kol-(check-on-bg|check-on-line|slider-value-bg|menu-row-hover-bg|menu-shadow|playback-float-fill|avatar-ring|account-chip-avatar-ring|wheel-ring)$/, "a mark the skin draws its own way"],
   ['C3', /--kol-(swatch-sel-(border|ring)|spectrum-(handle-fill|handle-ring|hue-fill))$/, "the colour picker's selection marks"],
-  /* Tag is the named exception of the first plan (4.5): Kolbox's is fxr's chip, Default's a four-size pill */
   ['C3', /--kol-tag-/, 'Tag, two builds by ruling'],
-  /* an ink tied to a fill the skin draws its own way (the tooltip's ground, the switch's knob, the tile's pill) */
   ['C3', /--kol-(tooltip-fg|switch-knob-color|media-tile-pill-ink)$/, "the ink of a mark the skin draws its own way"],
-  /* WHICH STEP OF THE RADIUS SCALE A PART'S CORNER TAKES is the skin's look (Kolbox's menu 13 to Default's 8, its pucks
-     round). No base rule types a pixel corner for these (plan 8.3) */
   ['C6', /--kol-(slider-field-r|menu-r|menu-row-r|btn-group-r|swatch-r|bind-r|spectrum-strip-r|wheel-r)$/, "the corner's step, the skin's"],
-  /* a focus mark or cut one skin draws and the other leaves out */
   ['C3', /--kol-(check-focus-color|input-focus-color|wheel-focus-color|account-chip-cut-color|menu-rule-ink|bind-ring(-hover)?)$/, 'a mark the skin draws its own way'],
-  /* TYPE (plan 8.2). 74 reads take a role both skins set (the control text, the UI text, the label, title and row
-     weights). These do not: the two skins set the text in different type on purpose, and no one role gives both their
-     value without moving a skin. Each is named with what Default draws and what Kolbox draws */
   ['C7', /--kol-tag-/, 'Tag, two builds by ruling'],
   ['C7', /--kol-(menu-row|menu-label|label|xy-label|slider-value|kbd|kbd-sm|kbd-md|media-label|media-crumb)-(font|size|lh|ls|weight|case)$/, "Default's utility type (mono caps, tracked); Kolbox's UI text"],
   ['C7', /--kol-(ql-title|ql-meta|ql-time|kind-note|playback-time|playback-rate|item-name|figure-caption)-(font|size|lh|ls|weight)$/, "Default's mono label step; Kolbox's help and meta roles"],
@@ -88,7 +75,6 @@ const reads = []
 
 for (const file of [...FILES, 'kol-color.css']) {
   const src = bare(readFileSync(join(THEME, file), 'utf8'))
-  /* walk the braces so a rule inside @media or @layer knows its whole chain of selectors */
   const stack = []
   let start = 0
   for (const m of src.matchAll(/[{}]/g)) {
@@ -109,8 +95,6 @@ for (const file of [...FILES, 'kol-color.css']) {
       if (!kind) continue
       for (const l of value.matchAll(LADDER)) {
         if (kind !== 'ink' && isMark(l[1])) continue
-        /* an OPAQUE step is the icon ladder, the law (validate-icon-ink.mjs): only a wash typed as an ink is counted.
-           ponytail: a text typed on an opaque step passes too; tell icon from text here if that ever drifts */
         if (kind === 'ink' && l[1].startsWith('oq')) continue
         found[kind === 'ink' ? 'C4' : 'C1'].push({ file, line, kind, step: l[1], prop, selector })
       }

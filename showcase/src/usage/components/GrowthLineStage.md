@@ -2,6 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
+- **Family:** Editor
+- **Tags:** `family/editor`
+- **Origin:** `kol-fxr/src/loops/growth/engine.js#L1-L200 · kol-fxr/src/components/HomeStage.jsx#L1-L90 · kol-fxr/src/loops/flow/growthLine.js#L1-L153 (sourceCanvas · vectorCanvas)`
 - **Real-world usages found:** 0 across 0 files in 0 apps
 - **Weighted inbound:** 0★ across 0 edges
 - **Used in:** — (no consumer usage found)

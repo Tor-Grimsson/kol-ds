@@ -66,9 +66,6 @@ import { glyphSize } from '../hooks/glyphLadders.js'
  * @param {string} props.className - Additional classes on the trigger
  */
 
-/* Corner fold marker — drawn here, not an icon: it belongs to this button only
- * (out of the icon set 2026-11-23, his ruling). Lives inside the button so it dims
- * with kol-btn-quiet and inverts with kol-btn-pressed (currentColor). */
 const FoldIndicator = () => (
   <span aria-hidden="true" className="pointer-events-none absolute right-0.5 bottom-0.5 opacity-70 inline-flex">
     <svg width="4" height="4" viewBox="0 0 4 4" fill="none"><path d="M0 4L4 4L4 0Z" fill="currentColor" /></svg>
@@ -105,8 +102,6 @@ const SplitToolButton = ({
   const label = triggerVariant?.label ?? ariaLabel
   const title = triggerVariant?.shortcut ? `${label} (${triggerVariant.shortcut})` : label
 
-  /* Arm the last-picked variant on the same click that toggles the menu —
-   * floating-ui's useClick (on the reference) handles the open/close half. */
   const handleTriggerClick = (event) => {
     if (disabled) return
     if (onTrigger) { if (triggerVariant) onTrigger(triggerVariant.id) }
@@ -129,8 +124,6 @@ const SplitToolButton = ({
         {...popover.getReferenceProps({ onClick: handleTriggerClick })}
         type="button"
         className={`relative kol-btn kol-btn-ghost kol-btn-icon kol-btn-${size} ${active ? 'kol-btn-pressed' : 'kol-btn-quiet'} ${className}`.trim()}
-        /* NOT the `disabled` attribute — that kills the click that opens the fold. Dimmed inline so
-         * it outranks the tool palette's `.kol-btn-quiet { opacity: 1 }`. */
         style={disabled ? { opacity: 'var(--kol-opacity-disabled)' } : undefined}
         aria-pressed={onTrigger ? undefined : active}
         aria-label={label}
@@ -139,12 +132,11 @@ const SplitToolButton = ({
         <FoldIndicator />
       </button>
       </Tooltip>
-      {/* w-max — floats size to content, the menu-family law (2026-08-09). */}
       <PopoverPanel
         popover={popover}
         panel={false}
         focus={false}
-        className="w-max bg-surface-secondary border border-ui-line rounded shadow-lg"
+        className="w-max bg-surface-secondary border border-ui-line rounded shadow-[var(--kol-menu-shadow)]"
       >
         {variants.map((variant) => {
           const isActive = active && variant.id === value
@@ -154,15 +146,12 @@ const SplitToolButton = ({
               type="button"
               disabled={variant.disabled}
               onClick={() => handleSelect(variant)}
-              /* `flex`, not `inline-flex` — inline rows in this `w-max` panel measured as one line,
-               * as wide as the canvas (MenuDropdownItemBlockRow's fix, 0.252.0, applied here) */
               className="w-full kol-helper-12 px-3 h-8 flex items-center gap-2 text-body hover:text-emphasis disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-body text-left"
             >
               <span className="shrink-0 w-4 inline-flex items-center justify-center">
                 <IconC name={variant.icon} size={14} />
               </span>
               <span className="flex-1 truncate">{variant.label}</span>
-              {/* the current pick wears the dot, a real icon (plan-2026-10-31-menu-engine W2) — never a typed ✓ */}
               <span className="kol-helper-10 text-oq-88 shrink-0 inline-flex items-center">
                 {isActive ? <IconLoader name="ascii-dot" size={24} style={{ margin: -5 }} /> : variant.shortcut}
               </span>

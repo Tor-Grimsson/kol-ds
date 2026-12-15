@@ -2,7 +2,6 @@ import { Sparkline } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'md'
 
-// Inline fixtures — three trend series.
 const up = [38, 42, 51, 47, 58, 61, 55, 66, 72, 64, 78, 81, 76, 90]
 const down = [90, 84, 88, 79, 72, 74, 66, 60, 63, 55, 49, 52, 44, 40]
 const flat = [50, 54, 48, 52, 49, 55, 51, 47, 53, 50, 56, 49, 52, 51]
@@ -16,10 +15,15 @@ const Row = ({ label, children }) => (
 
 export default function SparklinePreview() {
   return (
+    <Row label="Visitors">
+      <Sparkline data={up} height={32} fill color="var(--kol-palette-green)" />
+    </Row>
+  )
+}
+
+export function examples() {
+  return (
     <>
-      <Row label="Visitors">
-        <Sparkline data={up} height={32} fill color="var(--kol-palette-green)" />
-      </Row>
       <Row label="Bounces">
         <Sparkline data={down} height={32} fill color="var(--kol-palette-red)" />
       </Row>

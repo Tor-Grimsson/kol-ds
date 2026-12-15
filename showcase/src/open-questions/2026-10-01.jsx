@@ -3,9 +3,6 @@ import { DocHeader, DocSection, RailRow, ResultRow, usePageMeta } from '@kolkrab
 import { Button, Dropdown, MultiSelect, SegmentedToggle, TabChips, TabsRow } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
-/* Round 6 — the visual calls out of the 2026-10-01 review (plan-2026-10-01-showcase-review-round-2,
- * the phases marked TALK). Nothing here is built into the site: each question shows what is live
- * beside what could replace it, to be picked by eye. */
 export const meta = {
   round: 6,
   date: '2026-10-01',
@@ -44,7 +41,6 @@ function Knobs() {
   const [variant, setVariant] = useState('primary')
   const [tone, setTone] = useState('default')
   const [size, setSize] = useState('md')
-  /* the user's own proposal (2026-10-01): the knob's name as the first row, a divider, then the list */
   const named = (name, list) => [{ heading: name }, { divider: true }, ...list.map((v) => ({ value: v, label: v }))]
   const V = ['primary', 'secondary', 'accent', 'outline', 'ghost']
   const T = ['default', 'primary', 'secondary', 'inverted', 'sunken']

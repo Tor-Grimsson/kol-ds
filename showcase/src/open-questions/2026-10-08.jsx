@@ -1,10 +1,5 @@
 import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
 
-/* Round 8 — the media family on a phone (user, 2026-10-08: "I want to preview and sync every media
- * output, mobile desktop touch, every variant" … "figure it out"). Every surface has a route in
- * apps/media, the five were walked at 1440, 390 and 390 touch (`_tmp/2026-10-08-media-walk/`,
- * screenshots + walk.json), and the calls were made on the recommendation, for review. The
- * specimens are the live routes — the apps tier is the preview. Nothing here is published. */
 export const meta = {
   round: 8,
   date: '2026-10-08',
@@ -16,7 +11,6 @@ const cell = 'flex flex-col gap-2 rounded border border-fg-08 p-4'
 const label = 'kol-doc-eyebrow'
 const link = 'kol-mono-12 underline underline-offset-2 text-emphasis'
 
-/* surface · route · what it is · 1440 · 390 · 390 touch — from walk.json after the fixes (fits = no sideways overflow) */
 const SURFACES = [
   ['explorer', '/apps/media/', 'the browser and the wall as two views of one surface — media as it ships', 'fits', 'fits — the browser; views, sort and the wall behind ··· (the 2026-09-29 ruling)', 'same as 390'],
   ['browse', '/apps/media/browse', 'the column browser alone — bucket dropdown, crumb line, folders and files', 'fits', 'fits — the same picture as the explorer', 'same as 390'],

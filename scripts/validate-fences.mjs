@@ -54,15 +54,12 @@ for (const file of walk(VAULT)) {
     if (!m) continue
 
     if (!open) {
-      /* An OPENING fence. Its info string is the language. */
       open = true
       checked++
       if (!m[1].trim()) {
         errors.push(`${rel}:${i + 1}  fence declares no language — it renders as an unlabelled slab with no highlighting. \`text\` is legal and means "not code".`)
       }
     } else {
-      /* A CLOSING fence carries nothing; anything on it would be a nested
-       * opener we cannot resolve, so it is left alone deliberately. */
       open = false
     }
   }

@@ -26,10 +26,9 @@ export default function LinkAddRow({ onAdd, title, href, namePlaceholder = 'Link
   const add = () => { if (!ready) return; onAdd?.({ name: name.trim(), url: url.trim() }); setName(''); setUrl('') }
   const onKey = (e) => { if (e.key === 'Enter') add() }
   const row = (
-    /* one line where it fits; on a phone the fields wrap, the URL keeping at least 160 */
     <div className="flex flex-wrap items-center gap-2">
       <Input variant={variant} size="md" placeholder={namePlaceholder} value={name} onChange={(e) => setName(e.target.value)} onKeyDown={onKey} className="w-64 max-w-full" />
-      <Input variant={variant} size="md" type="url" inputMode="url" placeholder={urlPlaceholder} value={url} onChange={(e) => setUrl(e.target.value)} onKeyDown={onKey} width="100%" className="flex-1 min-w-40" inputClassName="font-mono" />
+      <Input variant={variant} size="md" type="url" inputMode="url" placeholder={urlPlaceholder} value={url} onChange={(e) => setUrl(e.target.value)} onKeyDown={onKey} width="100%" className="flex-1 min-w-40" inputClassName="font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))]" />
       <Button size="md" disabled={!ready} onClick={add}>{addLabel}</Button>
     </div>
   )

@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 18 across 8 files in 3 apps
-- **Weighted inbound:** 26★ across 8 edges — 2×4★ · 6×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-foundry` `used-by/kol-website`
+- **Real-world usages found:** 32 across 12 files in 3 apps
+- **Weighted inbound:** 38★ across 12 edges — 2×4★ · 10×3★
 - **Used in:** kol-branding, kol-foundry, kol-website
+- **Drawn by:** ArticleHeader, CompareGrid, GameArchiveTable, which reach kol-chess
 
 ## Who depends on this
 
@@ -12,11 +15,15 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 7 | `kol-foundry/tg-media/repos/kol-web-2025/specimens/rot/RotDesignSystem.jsx` |
+| 4 | 17 | `kol-foundry/tg-media/repos/kol-web-2025/specimens/rot/RotDesignSystem.jsx` |
 | 4 | 3 | `kol-website/apps/web/src/components/sections/foundry/TypefacePageNextKol.jsx` |
 | 3 | 2 | `kol-branding/packages/kol-styleguide/src/LayoutLogo.jsx` |
 | 3 | 2 | `kol-website/apps/web/src/components/sections/foundry/FoundryNextKolHome.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/LayoutType.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src/TypefacePageNext.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src-c/components/foundry/VariableFontSection.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src-c/routes/foundry/FoundryInfo.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src-c/routes/foundry/FoundryLicensing.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/components/content/ArticleHeader.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/components/foundry/VariableFontSection.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/routes/foundry/FoundryLicensing.jsx` |
@@ -53,13 +60,14 @@ From `kol-foundry/tg-media/repos/kol-web-2025/specimens/rot/RotDesignSystem.jsx`
           <div className="w-32 h-[1px] bg-fg-24 mx-auto mb-6" />
 ```
 
-From `kol-website/apps/web/src/components/sections/foundry/FoundryNextKolHome.jsx`:
+From `kol-website/apps/foundry/src/TypefacePageNext.jsx`:
 
 ```jsx
-<Pill size="sm" variant="secondary">{kinds.join(', ')}</Pill>}
-        {t.tags.includes('Variable') && <Pill size="sm" variant="inverse">Variable</Pill>}
-      </div>
-      <span className="pointer-events-none absolute right-4 top-4 grid size-8 place-items-center rounded-full bg-[var(--kol-surface-on-primary)] text-[var(--kol-surface-primary)] opacity-0 transition-opacity group-hover:opacity-100"><Icon name="arrow-up-right" size={16} />
+<Pill size="lg" className="bg-surface-primary">More</Pill>
+          </div>
+          <h3 className="px-2.5 transition-opacity duration-300 group-hover:opacity-0">
+            <span className="sr-only">{t.displayName}</span>
+            <WordSvg font={font} text={t.displayName} className="mx-auto block h-11 w-auto max-w-full fill-current" />
 ```
 
 From `kol-foundry/tg-media/repos/kol-web-2025/specimens/rot/RotDesignSystem.jsx`:

@@ -4,13 +4,12 @@ import QuoteBlock from './QuoteBlock.jsx'
 import TableBlock from './TableBlock.jsx'
 import VideoBlock from './VideoBlock.jsx'
 
-// Helper to generate ID from heading text
 const slugify = (text) => {
   return text
     .toLowerCase()
-    .replace(/[^\w\s-]/g, '') // Remove special chars
-    .replace(/\s+/g, '-') // Replace spaces with -
-    .replace(/-+/g, '-') // Replace multiple - with single -
+    .replace(/[^\w\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
     .trim();
 };
 
@@ -34,24 +33,18 @@ const slugify = (text) => {
  */
 export const createPortableTextComponents = ({ imageUrl } = {}) => ({
   types: {
-    // Code blocks with syntax highlighting (using @sanity/code-input type)
     code: CodeBlock,
 
-    // Images with optional label and caption
     image: imageUrl ? (props) => <ImageBlock {...props} imageUrl={imageUrl} /> : ImageBlock,
 
-    // Divider
     dividerBlock: () => <hr />,
 
-    // Structured tables managed via Sanity block
     tableBlock: TableBlock,
 
-    // Uploaded videos
     videoBlock: VideoBlock
   },
 
   marks: {
-    // Links with proper external link handling
     link: ({ value, children }) => {
       const target = (value?.href || '').startsWith('http') ? '_blank' : undefined
       return (
@@ -70,10 +63,8 @@ export const createPortableTextComponents = ({ imageUrl } = {}) => ({
   },
 
   block: {
-    // Normal paragraphs - handled by .kol-prose p
     normal: ({ children }) => <p>{children}</p>,
 
-    // Headings - handled by .kol-prose h2, h3, h4
     h2: ({ children, value }) => {
       const text = value?.children?.map(child => child.text).join(' ') || '';
       const id = slugify(text);
@@ -86,21 +77,17 @@ export const createPortableTextComponents = ({ imageUrl } = {}) => ({
     },
     h4: ({ children }) => <h4>{children}</h4>,
 
-    // Blockquotes - handled by .kol-prose blockquote
     blockquote: QuoteBlock,
 
-    // Caption style - handled by .kol-prose .caption
     caption: ({ children }) => <p className="caption">{children}</p>,
   },
 
   list: {
-    // Lists - handled by .kol-prose ul, ol
     bullet: ({ children }) => <ul>{children}</ul>,
     number: ({ children }) => <ol>{children}</ol>,
   },
 
   listItem: {
-    // List items - wrapped in span to work with flex layout in prose.css
     bullet: ({ children }) => <li><span>{children}</span></li>,
     number: ({ children }) => <li><span>{children}</span></li>,
   },

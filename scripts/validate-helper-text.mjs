@@ -24,7 +24,6 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 
-/* the end of a tag that starts at `i` (on '<'): skips quotes and `{…}` so an `=>` inside an attribute never ends it */
 function tagEnd(src, i) {
   let depth = 0, q = null
   for (let j = i + 1; j < src.length; j++) {
@@ -39,14 +38,11 @@ function tagEnd(src, i) {
   return -1
 }
 
-/* skip a balanced `{…}` starting at `i`; returns the index after it */
 function skipBraces(src, i) {
   let depth = 0, q = null
   for (let j = i; j < src.length; j++) {
     const c = src[j]
     if (q) { if (c === '\\') j++; else if (c === q) q = null; continue }
-    /* a comment is not code: an apostrophe in `{/* the footer's idiom *\/}` opened a string that never closed, and the
-     * attributes of the next element were read as this one's text (CommandOverlay, 2026-12-06) */
     if (c === '/' && src[j + 1] === '*') { const e = src.indexOf('*/', j + 2); j = e < 0 ? src.length : e + 1; continue }
     if (c === '"' || c === "'" || c === '`') { q = c; continue }
     if (c === '{') depth++
@@ -55,7 +51,6 @@ function skipBraces(src, i) {
   return src.length
 }
 
-/* the element's DIRECT literal text: its own text runs, never a child element's, never an expression */
 function directText(src, from) {
   let depth = 0, text = ''
   for (let j = from; j < src.length;) {
@@ -74,7 +69,6 @@ function directText(src, from) {
   return text
 }
 
-/* the literal parts of a className attribute: "…", {'…'}, {"…"}, {`…`} (template holes dropped) */
 function classLiteral(attrs) {
   const m = /\bclassName\s*=\s*(?:"([^"]*)"|'([^']*)'|\{\s*(?:'([^']*)'|"([^"]*)"|`([^`]*)`))/.exec(attrs)
   if (!m) return null

@@ -3,12 +3,8 @@ import { Knob } from '@kolkrabbi/kol-component'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import ParamSheet from './ParamSheet.jsx'
 
-/* A CV JACK BESIDE ITS KNOB, from kol-fxr's `src/monitor/modules/parametric/CvKnob.jsx` with its `Knob.jsx` seam
- * (kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4). The consumer's wired jack rides in through `jackComponent`, as
- * LabeledJack's does; a touch hold on the knob opens the `ParamSheet`. */
-
 /**
- * KnobCv — A CV input jack and the knob it modulates, in a row or a column.
+ * KnobCv — A CV jack and the knob it modulates. A CV input jack and the knob it modulates, in a row or a column.
  *
  * @param {'horizontal'|'vertical'} direction  the jack beside the knob, or above it (default horizontal)
  * @param {string}   port, moduleId  the jack's address, handed to `jackComponent`

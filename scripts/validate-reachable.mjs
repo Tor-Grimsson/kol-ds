@@ -33,14 +33,6 @@ const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const read = (p) => readFileSync(join(REPO, p), 'utf8')
 const errors = []
 
-/* ── E1 · every route is a search row ──
- * Two failures now, not one. The original: mapping `r.children` only, so a
- * childless tab contributed nothing. The second arrived with the quarantine
- * gate — `SHELL_ROUTES` is the ADMITTED subset, so searching it instead of the
- * full `ALL_ROUTES` would make every held surface unfindable by name. That is
- * the same defect this file exists to stop, reintroduced by a gate that is
- * supposed to be reversible. Search reads the complete list; the tree is what
- * gets filtered. */
 const navSrc = read('showcase/src/nav/shell-nav.js')
 const buildFn = navSrc.slice(navSrc.indexOf('buildShellSearchItems'))
 if (!/ALL_ROUTES\.flatMap\(\(r\)\s*=>\s*\[/.test(buildFn)) {
@@ -51,12 +43,6 @@ if (!/ALL_ROUTES\.flatMap\(\(r\)\s*=>\s*\[/.test(buildFn)) {
   )
 }
 
-/* ── E1b · the rail's page lists are search rows too ──
- * Rewritten 2026-09-28. It guarded CHAPTER_PAGES — the live pages (Foundations, Icons) filed
- * inside vault chapters — until that map was emptied on 2026-08-01 and the pages became orphans:
- * a route, no rail row, findable by URL and ⌘K only. The Docs and Development spaces list them in
- * their own rail sections now (DOCS_GUIDES · DOCS_SPECIMENS · DEV_TOOLS), so the gate guards those
- * lists: each is searched, and each path has a Route — no row that leads nowhere. */
 for (const list of ['DOCS_GUIDES', 'DOCS_SPECIMENS', 'DEV_TOOLS']) {
   if (!new RegExp(`${list}\\.map\\(`).test(buildFn)) {
     errors.push(`showcase/src/nav/shell-nav.js  buildShellSearchItems ignores ${list} — a page in a rail must be findable by name`)
@@ -71,11 +57,6 @@ for (const list of ['DOCS_GUIDES', 'DOCS_SPECIMENS', 'DEV_TOOLS']) {
   }
 }
 
-/* ── E2 · tags reach search ──
- * Rewritten 2026-09-28. Tags were search modal rows with an `action` that opened the in-place tag
- * browser — the "weird nested overlay" the user asked to retire. A tag is a filter of THE search
- * now: items carry their tags (a `#tag` token or the Tags facet finds them), and a tag clicked in
- * a rail opens the search page on it. Either half missing and tags are unreachable again. */
 const chromeSrc = read('showcase/src/lib/ShellChrome.jsx')
 if (!/tags:/.test(buildFn) || !/searchHref\(`#\$\{tag\}`\)/.test(chromeSrc)) {
   errors.push(
@@ -84,7 +65,6 @@ if (!/tags:/.test(buildFn) || !/searchHref\(`#\$\{tag\}`\)/.test(chromeSrc)) {
   )
 }
 
-/* ── E3 · the graph control is not hidden until you already have filters ── */
 const overlaySrc = read('packages/workshop/src/tags/TagModeOverlay.jsx')
 if (/\{hasFilters && \(\s*<Tooltip label=\{viewMode/.test(overlaySrc)) {
   errors.push(
@@ -100,16 +80,7 @@ if (/\{hasFilters && viewMode === 'graph' \?/.test(overlaySrc)) {
   )
 }
 
-/* ── E5 · the search modal's row projection is not lossy ──
- * ShellLayout reshapes engine results into the overlay's row shape. That map
- * rebuilt every row as a fixed set of fields, so a consumer's `action` closure
- * was dropped between the engine and `onSelect` — the row rendered, matched,
- * highlighted and clicked, and then did nothing at all. Silent, and invisible
- * to every other check here because the row LOOKED right. */
 const shellSrc = read('packages/workshop/src/shell/ShellLayout.jsx')
-/* the projection is `toRow` since 2026-11-20 (quick rows, pages first); `const searchResults` is gone, and slicing from a
- * name that is not there read from the last character to nowhere, so the gate failed on code that keeps `action`
- * (2026-12-06). A missing `toRow` still fails: an empty slice has no `action`. */
 const rowAt = shellSrc.indexOf('const toRow')
 const projection = rowAt < 0 ? '' : shellSrc.slice(rowAt, shellSrc.indexOf('\nconst ', rowAt + 1))
 if (!/action:\s*item\.action/.test(projection)) {
@@ -119,8 +90,6 @@ if (!/action:\s*item\.action/.test(projection)) {
   )
 }
 
-/* ── E4 · every nav icon resolves ── */
-/* interface and editor (2026-11-22: design and typography moved to the editor set; IconLoader resolves both) */
 const iconNames = new Set()
 for (const iconDir of ['interface', 'editor'].map((s) => join(REPO, `packages/icons/src/kol-icon-set-${s}`))) if (existsSync(iconDir)) {
   const walk = (dir) => {

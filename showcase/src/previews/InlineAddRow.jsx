@@ -5,7 +5,6 @@ export const stage = 'md'
 
 export const variants = ['filled']
 
-/* type and press Enter — the row adds, then clears */
 export default function InlineAddRowPreview({ variant = 'filled' }) {
   const [added, setAdded] = useState([])
   return (

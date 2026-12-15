@@ -1,19 +1,12 @@
 import { useState } from 'react'
-import {
-  Button, Input, LabeledControl, SettingsPanel, LabeledControlSection, SettingsRow, SettingsSwitch, SettingsChoice, SettingsMulti, SettingsFooter,
-} from '@kolkrabbi/kol-component'
+import {Button, Input, LabeledControl, SettingsPanel, LabeledControlSection, SettingsRow, SettingsSwitch, SettingsChoice, SettingsMulti, SettingsFooter, } from '@kolkrabbi/kol-component'
 
-/* THE APPROVED DRAWER (kol-r2b2, user: "LOCK THIS", 2026-08-27): title only, a
- * divider, eyebrow sections of LabeledControl rows — switches at the far
- * right, one-of-N as full-width Dropdowns, the kinds as ONE toggling Dropdown —
- * and a divider + reset icon at the foot. No edge, no shadow. */
-export const variants = ['drawer', 'overlay', 'rail']
+export const variants = ['drawer', 'overlay', 'rail', 'section']
 
 const DEFAULTS = { kinds: ['image', 'video', 'markdown'], columns: false, flat: false, groupVariants: true, pageSize: 200, video: 'poster', layout: 'grid', sortBy: 'date', sortDir: 'desc' }
 const KINDS = ['audio', 'video', 'image', 'markdown', 'json', 'yaml', 'text', 'code', 'playlist', 'font', 'archive', 'other'].map((k) => ({ value: k, label: k }))
 
 export default function SettingsPanelPreview({ variant = 'drawer' }) {
-  /* rail (kolbox's RailSection, a plain variant since plan-2026-11-29-one-set-fold W4 run 1) */
   if (variant === 'rail') return (
     <div className="flex w-60 flex-col">
       <LabeledControlSection variant="rail" label="Position" end={<Button iconOnly="plus" aria-label="Add" className="size-4!" />}>
@@ -21,6 +14,19 @@ export default function SettingsPanelPreview({ variant = 'drawer' }) {
         <LabeledControl horizontal label="Y"><Input size="sm" defaultValue="280" /></LabeledControl>
       </LabeledControlSection>
       <LabeledControlSection variant="rail" label="Effects" />
+    </div>
+  )
+  if (variant === 'section') return (
+    <div className="flex w-60 flex-col gap-6" data-control-section-specimen>
+      <LabeledControlSection label="Motion">
+        <LabeledControl horizontal label="Speed"><Input size="sm" defaultValue="1.0" /></LabeledControl>
+      </LabeledControlSection>
+      <LabeledControlSection>
+        <LabeledControl horizontal label="Opacity"><Input size="sm" defaultValue="100" /></LabeledControl>
+      </LabeledControlSection>
+      <LabeledControlSection variant="inspector" label="ASPECT">
+        <LabeledControl horizontal label="Ratio"><Input size="sm" defaultValue="16:9" /></LabeledControl>
+      </LabeledControlSection>
     </div>
   )
   const [open, setOpen] = useState(false)

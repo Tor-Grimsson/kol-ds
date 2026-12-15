@@ -9,7 +9,6 @@
  */
 const svgModules = import.meta.glob('./svg/**/*.svg', { eager: true, query: '?raw', import: 'default' })
 
-// category → name → raw SVG string.
 export const GRAPHIC_RAW = Object.entries(svgModules).reduce((acc, [path, svg]) => {
   const [category, file] = path.replace('./svg/', '').split('/')
   const name = file.replace('.svg', '')

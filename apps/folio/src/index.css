@@ -1,6 +1,4 @@
 @import "tailwindcss";
-/* the workspace form: the packages sit at packages/*, so each @source points at this app's own
-   node_modules symlinks */
 @source "../node_modules/@kolkrabbi/kol-component/src";
 @source "../node_modules/@kolkrabbi/kol-framework/src";
 @source "../node_modules/@kolkrabbi/kol-folio/node_modules/@kolkrabbi/kol-resume/src";
@@ -9,18 +7,11 @@
 @source "../node_modules/@kolkrabbi/kol-folio/src";
 @source "../node_modules/@kolkrabbi/kol-shell/src/ToolRail.jsx";
 @source "../node_modules/@kolkrabbi/kol-shell/src/MenuBar.jsx";
-/* the home's grid of books (folio-all-kolbox) */
 @source "../node_modules/@kolkrabbi/kol-shell/src/CatalogGrid.jsx";
 @import "@kolkrabbi/kol-theme";
 @import "@kolkrabbi/kol-framework/kol-brand-color.css";
-/* layer(components) is required: unlayered rules outrank every layered one */
 @import "@kolkrabbi/kol-framework/kol-framework.css" layer(components);
 
-/* Every route but /mockups wears kolbox (folio-all-kolbox): Chrome.jsx's Frame stamps data-theme-variant="kolbox" on
-   <html> while it is up. kol-brand-color.css above is unlayered and rebinds the accent and palette on :root, out-ranking
-   the layered variant; `revert-layer` hands each back to it, as kolbox's own sheet does (design-editor kolbox.css). The
-   /mockups copies never stamp a variant, so they keep the brand's. Default stamps none either, so the frame's own routes
-   are named too: Default's accent is KOL's blue, not the brand's yellow (his ruling 2026-12-09, "blue everywhere"). */
 :root[data-theme-variant],
 :root:has([data-folio-browser], [data-folio-write]) {
   --kol-accent-primary: revert-layer;
@@ -35,9 +26,6 @@
   --kol-palette-purple: revert-layer;
 }
 
-/* Folio is an app in a fixed frame: the page itself never bounces past its edges on a trackpad or a touch scroll (his
-   2026-12-09, "I dont like that you can scroll up and down past the 100vh"); the lists inside still scroll */
 html, body { overscroll-behavior: none; }
 
-/* Folio's own rules: the package's sheet */
 @import "@kolkrabbi/kol-folio/kol-folio.css";

@@ -1,6 +1,12 @@
+import { useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { ChessPiece } from '../index.js'
-import { Button, Dropdown } from '@kolkrabbi/kol-component'
+import { Button, Divider, Dropdown } from '@kolkrabbi/kol-component'
+import SetupPanel from './SetupPanel.jsx'
+import PiecePalette from './PiecePalette.jsx'
+import GamePicker from './GamePicker.jsx'
+import PlaybackControls from './PlaybackControls.jsx'
+import useChessKeyboardShortcuts from './useChessKeyboardShortcuts.js'
 
 const getPieceSize = (size) => {
   const sizeMap = {
@@ -11,7 +17,67 @@ const getPieceSize = (size) => {
   return sizeMap[size] || sizeMap.lg
 }
 
-const ChessSidebar = ({
+const paneCls = (active, extra = '') =>
+  `${active ? 'flex min-h-0 flex-1 flex-col' : 'hidden'} ${extra}`.trim()
+
+const ChessSidebarTabs = ({ tabs, tab, className = '' }) => {
+  const [mobileSettingsOpen, setMobileSettingsOpen] = useState(false)
+
+  useChessKeyboardShortcuts()
+
+  return (
+    <div className={`flex h-full min-h-0 flex-col overflow-y-auto bg-oq-02 text-fg-88 lg:overflow-hidden ${className}`.trim()}>
+      <SetupPanel className={`p-3 ${mobileSettingsOpen ? '' : 'max-lg:hidden'}`} />
+
+      <PiecePalette className="hidden border-t border-oq-08 bg-fg-02 p-3 lg:block" />
+
+      <div className="flex min-h-0 flex-1 flex-col gap-4 p-3">
+        <GamePicker
+          className="flex-shrink-0 [&>div:first-child]:min-w-0 [&_.kol-dd-trigger]:overflow-hidden"
+          actions={
+            <Button
+              tone="ghost"
+              size="sm"
+              iconOnly="settings-01"
+              className="lg:hidden"
+              selected={mobileSettingsOpen}
+              onClick={() => setMobileSettingsOpen((v) => !v)}
+              title="Board settings"
+              aria-label="Board settings"
+            />
+          }
+        />
+
+        <Divider />
+
+        {tabs.map((t, i) => (
+          <div key={t.id} className={paneCls(t.id === (tab ?? tabs[0]?.id), i === 0 ? 'gap-4 overflow-hidden' : 'overflow-y-auto')}>
+            {t.content}
+          </div>
+        ))}
+
+        <div className="order-first flex-shrink-0 lg:order-none">
+          <PlaybackControls />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * ChessSidebar — The column of controls beside the board.
+ *
+ * With `tabs` it is the analysis column (plan-2026-12-13-chess-ui-match 3.1): board setup, the piece palette, the
+ * game picker, one pane per tab, playback, and the board's keys. Reads ChessControlsProvider; the caller draws the
+ * tab strip and passes the picked id as `tab`. Without `tabs`, the playback sidebar below.
+ *
+ * @param {Array<{id: string, label: string, content: ReactNode}>} [tabs]  the panes; every pane stays mounted, the picked one shows
+ * @param {string} [tab]  the picked tab's id; unset, the first
+ */
+const ChessSidebar = ({ tabs = null, tab, ...props }) =>
+  tabs ? <ChessSidebarTabs tabs={tabs} tab={tab} className={props.className} /> : <ChessSidebarPlayback {...props} />
+
+const ChessSidebarPlayback = ({
   selectedGame = null,
   selectedGameId = null,
   sampleGames = [],
@@ -64,7 +130,7 @@ const ChessSidebar = ({
             {selectedGame?.opponent?.username ?? 'Opponent'}
           </h3>
           <p className="board-playback__meta">
-            {selectedGame?.timeClass ?? 'blitz'} · {selectedGame?.timeControl ?? '180'} · move{' '}
+            {selectedGame?.timeClass ?? 'blitz'}, {selectedGame?.timeControl ?? '180'}, move{' '}
             {moveIndex}
           </p>
         </div>

@@ -49,8 +49,8 @@ They are indexes. **Answer a question about one item by opening that item's own 
 | what this repo ships, and at what version | [[operations/01-release/02-shipped-packages\|SHIPPED PACKAGES]] | that package's own `package.json` + the registry. A table is only as fresh as its last publish |
 | what a component does or accepts | [[documentation/03-components/01-inventory\|03 — component inventory]] | the component source in `packages/` — the props are the contract |
 | a layout width, rail inset or breakpoint | [[documentation/01-foundations/05-layout-systems\|01 — layout systems registry]] | `04-layout-breakpoints` + `05-layout-systems` **before** grepping CSS. Deriving these from source is how a deliberately-deleted token gets re-proposed |
-| whether a staged component was built | `.kol/llm-context/lobby-history/` | the shipped version cited in that record's resolution — this lobby's bar for 🟢 is a changeset, not an opinion. The 119 processed records graduated there 2026-08-01; `lobby/` is now live work only |
-| what this repo still owes another | `lobby/outbox/` | the **destination's** ledger. A receipt is a dated copy; 📌 means closed there, still owed here. **Empty as of 2026-08-01** — nothing outstanding |
+| whether a staged component was built | `.kol/llm-context/lobby-history/` | the shipped version cited in that record's resolution — this lobby's bar for 🟢 is a changeset, not an opinion. Every record goes there in the turn it closes (2026-12-15); `lobby/` is live work only |
+| what this repo still owes another | `lobby/outbox/` | the **destination's** ledger. A receipt is a dated copy; 📌 means closed there, still owed here. Only waiting or parked receipts stay here; a finished one is in the history's `outbox/` |
 | the doc spec these files follow | `.kol/docs-framework/` | `~/.dotfiles/claude/packages/kol-docs/` — that copy is a copy, and nothing syncs it automatically |
 
 **Grep entry points.** PascalCase component names (`MediaLibrary`, `ShellLayout`) are the strongest

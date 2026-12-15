@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-dashboards`
 - **Category:** charts
+- **Family:** Dashboard
+- **Tags:** `family/dashboard` `used-by/kol-chess` `used-by/kol-website`
 - **Real-world usages found:** 3 across 2 files in 2 apps
 - **Weighted inbound:** 6★ across 2 edges — 2×3★
 - **Used in:** kol-chess, kol-website
+- **Drawn by:** MetricsDashboard
 
 ## Who depends on this
 

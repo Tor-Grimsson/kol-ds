@@ -34,12 +34,10 @@ import { useCallback, useRef, useState } from 'react'
  */
 export default function useHistory(initialValue, limit = 100) {
   const [value, setValue] = useState(initialValue)
-  /* The ref is the truth the history reads. State drives the render; this
-   * drives the stack, so a push never depends on an updater running once. */
   const valueRef = useRef(initialValue)
   const past = useRef([])
   const future = useRef([])
-  const txn = useRef(null)   /* the value as it was when begin() was called */
+  const txn = useRef(null)
   const [, bump] = useState(0)
   const rerender = () => bump((n) => n + 1)
 
@@ -48,8 +46,6 @@ export default function useHistory(initialValue, limit = 100) {
     setValue(next)
   }, [])
 
-  /* `set` takes a value or a producer. The producer is called HERE, against
-   * the ref, never inside setState — see the StrictMode note above. */
   const set = useCallback((nextOrFn) => {
     const prev = valueRef.current
     const next = typeof nextOrFn === 'function' ? nextOrFn(prev) : nextOrFn
@@ -62,8 +58,6 @@ export default function useHistory(initialValue, limit = 100) {
     rerender()
   }, [commit, limit])
 
-  /* Open a transaction: `set` keeps updating the live value, and the entry
-   * that lands on `end` is the value as it was when this was called. */
   const begin = useCallback(() => {
     if (txn.current === null) txn.current = { from: valueRef.current }
   }, [])
@@ -72,7 +66,7 @@ export default function useHistory(initialValue, limit = 100) {
     const open = txn.current
     txn.current = null
     if (!open) return
-    if (Object.is(open.from, valueRef.current)) return  /* a gesture that moved nothing is not an entry */
+    if (Object.is(open.from, valueRef.current)) return
     past.current = [...past.current, open.from].slice(-limit)
     future.current = []
     rerender()
@@ -96,9 +90,6 @@ export default function useHistory(initialValue, limit = 100) {
     rerender()
   }, [commit, limit])
 
-  /* Drop the whole stack and start again (a fresh document, a loaded file).
-   * Not an undoable step — there is nothing behind it. Omit `next` to return
-   * to the value the hook was initialised with. */
   const reset = useCallback((next) => {
     past.current = []
     future.current = []

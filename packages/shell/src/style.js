@@ -11,8 +11,6 @@ import { useEffect, useState } from 'react'
 export const STYLE_KEY = 'kol-style'
 export const STYLE_OPTIONS = [{ value: 'default', label: 'Default' }, { value: 'kolbox', label: 'Kolbox' }]
 
-/* THE APP'S DEFAULT: the app's own `useStyle(fallback)` names it while it renders, which is before the settings window
- * (its child) reads; the window, called with no fallback, takes it and leaves the stamping to the app */
 let appDefault = null
 
 export function readStyle(fallback = appDefault ?? 'default') {
@@ -25,19 +23,16 @@ export function applyStyle(style) {
   else html.removeAttribute('data-theme-variant')
 }
 
-/* every mounted reader hears a change, so the window's row and the app's root agree */
 const EVENT = 'kol-style'
 
-/* the window's Reset: the saved word goes, so every reader falls back to the app's default */
 export function resetStyle() {
-  try { localStorage.removeItem(STYLE_KEY) } catch { /* nothing saved */ }
+  try { localStorage.removeItem(STYLE_KEY) } catch {   }
   window.dispatchEvent(new Event(EVENT))
 }
 
 export function useStyle(own) {
   if (own !== undefined) appDefault = own
   const fallback = own ?? appDefault ?? 'default'
-  /* the app stamps; the window stamps only in an app that keeps no style of its own */
   const stamps = own !== undefined || appDefault == null
   const [style, set] = useState(() => (typeof document === 'undefined' ? fallback : readStyle(fallback)))
   useEffect(() => { if (stamps) applyStyle(style) }, [style, stamps])
@@ -47,7 +42,7 @@ export function useStyle(own) {
     return () => window.removeEventListener(EVENT, hear)
   }, [fallback])
   const setStyle = (next) => {
-    try { localStorage.setItem(STYLE_KEY, next) } catch { /* private window: this session only */ }
+    try { localStorage.setItem(STYLE_KEY, next) } catch {   }
     set(next)
     window.dispatchEvent(new Event(EVENT))
   }

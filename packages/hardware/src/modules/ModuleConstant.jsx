@@ -1,10 +1,6 @@
 import JackSocket from '../indicators/JackSocket.jsx'
 import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 
-/* THE CONSTANT MODULE'S FACE, from kol-fxr's `src/monitor/modules/control/ConstantModule.jsx` (`ConstantPanel`;
- * kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` (1U) and
- * keeps the value's output. */
-
 /**
  * ModuleConstant — The body of the Constant module. One knob over one output jack.
  *
@@ -25,10 +21,8 @@ export default function ModuleConstant({ jack, id, value, onValueChange, outputR
       padding: '4px 0',
     }}>
 
-      {/* Knob */}
       <ModuleKnob value={value} onChange={onValueChange} />
 
-      {/* Output jack */}
       <Jack
         type="out"
         port="value"

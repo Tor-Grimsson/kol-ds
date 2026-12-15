@@ -8,15 +8,6 @@ import Menus from './pages/Menus.jsx'
 import MenuMap from './pages/MenuMap.jsx'
 import FxrParts from './pages/FxrParts.jsx'
 
-/* THE CONTROLS REFERENCE (deconstruction roadmap §2, 2026-09-27) — every value changer the DS
- * ships and the compositions consumers build from them. Not wired to anything: it is the
- * picture a consumer diffs against, and each specimen says where the same thing is still
- * hand-built. The page rides the hash (`#app`, `#compositions`) so a reload stays put.
- *
- * THE TOOL FRAME, AS A REFERENCE PAGE (app anatomy § Tool frame, 2026-09-27): PageShell bleed, the
- * title-only masthead with the page switch on its right — but it SCROLLS, because a specimen list
- * is a list, not a tool that must fit the window. */
-
 const PAGES = [
   { value: 'parametric', label: 'Parametric', Page: Parametric },
   { value: 'app', label: 'App controls', Page: AppControls },

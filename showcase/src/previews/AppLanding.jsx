@@ -1,6 +1,5 @@
 import { AppLanding } from '@kolkrabbi/kol-shell'
 
-/* An app's signed-out page (kol-fxr's, plan-2026-12-09-fxr-forks-home 3.5): every word and picture is the host's */
 const STILLS = ['Home', 'Labs', 'Monitor', 'Type', 'Write', 'Tuner'].map((label) => ({ label, still: '', text: `What ${label} is for, in one line.` }))
 
 export default function AppLandingPreview() {

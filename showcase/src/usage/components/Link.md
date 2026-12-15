@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 160 across 97 files in 7 apps
-- **Weighted inbound:** 308★ across 97 edges — 3×5★ · 11×4★ · 83×3★
-- **Used in:** kol-atlas, kol-branding, kol-chess, kol-foundry, kol-fxr, kol-hq, kol-website
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-hq` `used-by/kol-website`
+- **Real-world usages found:** 310 across 125 files in 6 apps
+- **Weighted inbound:** 420★ across 125 edges — 12×5★ · 21×4★ · 92×3★
+- **Used in:** kol-atlas, kol-branding, kol-chess, kol-foundry, kol-hq, kol-website
+- **Drawn by:** CategoryPage, DocsCards, DocumentationReader, ExhibitLinkCard, ExhibitSidebar, ExitPreview, PageHero, RailFind, ResultRow, ShellContentWidthContext, ShellFullHeightContext, ShellLayout and 10 more, which reach kol-fxr, kol-mirror
 
 ## Who depends on this
 
@@ -12,19 +15,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 5 | 13 | `kol-foundry/tg-media/repos/typelab-ref/prototypo/app/scripts/components/library/library-sidebars.components.jsx` |
+| 5 | 13 | `kol-foundry/tg-tools/kol-typelab/_ref/prototypo/app/scripts/components/library/library-sidebars.components.jsx` |
+| 5 | 8 | `kol-website/apps/web-cli/src/versions/f/pages.jsx` |
+| 5 | 5 | `kol-website/apps/web-cli/src/versions/c/parts.jsx` |
+| 5 | 3 | `kol-foundry/tg-media/repos/typelab-ref/prototypo/app/scripts/components/library/library-fontinuse-list.components.jsx` |
 | 5 | 3 | `kol-foundry/tg-media/repos/typelab-ref/prototypo/app/scripts/components/library/library-fontinuse.components.jsx` |
+| 5 | 3 | `kol-foundry/tg-media/repos/typelab-ref/prototypo/app/scripts/components/library/library-list.components.jsx` |
+| 5 | 3 | `kol-foundry/tg-tools/kol-typelab/_ref/prototypo/app/scripts/components/library/library-fontinuse-list.components.jsx` |
 | 5 | 3 | `kol-foundry/tg-tools/kol-typelab/_ref/prototypo/app/scripts/components/library/library-fontinuse.components.jsx` |
+| 5 | 3 | `kol-foundry/tg-tools/kol-typelab/_ref/prototypo/app/scripts/components/library/library-list.components.jsx` |
 | 5 | 3 | `kol-website/apps/web/src/routes/NotFound.jsx` |
-| 4 | 8 | `kol-website/apps/web/src/components/sections/foundry/TypefacePageNext.jsx` |
-| 4 | 6 | `kol-website/apps/web/src/components/sections/foundry/FoundryNextKolbox.jsx` |
-| 4 | 5 | `kol-website/apps/record/src/folio/FolioDocument.jsx` |
-| 4 | 4 | `kol-branding/apps/brand/src/studiolab/components/export/asset-exports.jsx` |
-| 4 | 4 | `kol-website/apps/record/src/components/LibraryTOC.jsx` |
-| 4 | 4 | `kol-website/apps/record/src/pages/Library.jsx` |
-| 4 | 4 | `kol-website/apps/web/src/components/workshop/shell/ShellLayout.jsx` |
-| 4 | 3 | `kol-branding/apps/brand/src/studiolab/components/export/brand-asset-exports.jsx` |
-| 4 | 3 | `kol-website/apps/record/src/folio/FolioArticle.jsx` |
-| … | | _85 more_ |
+| 5 | 3 | `kol-website/apps/web-cli/src/versions/f/index.jsx` |
+| … | | _113 more_ |
 
 ## Import
 
@@ -69,11 +72,17 @@ From `kol-foundry/tg-media/repos/typelab-ref/prototypo/app/scripts/components/ac
 						/>
 ```
 
-From `kol-fxr/src/editor/ui/Find.jsx`:
+From `kol-hq/apps/site/src/App.jsx`:
 
 ```jsx
-<Link className="self-start px-1.5" onClick={() => setFind({ all: true, cursor: 0 })}>See results on other pages</Link>}
-        </LabeledControlSection>
-      )}
-    </>
+<Link className={linkCls} to={to}>{label}</Link>{note ? <span className="text-subtle"> — {note}</span> : null}</li>
+    ))}
+  </ul>
+)
+
+function Home() {
+  usePageMeta({ tags: [], related: [] })
+  return (
+    <Page>
+      <DocHeader eyebrow="kol-hq" title="Estate docs" lede="Documentation from across the kol repos, one space per repo." />
 ```

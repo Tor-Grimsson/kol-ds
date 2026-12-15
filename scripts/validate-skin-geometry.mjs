@@ -26,9 +26,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const THEME = join(ROOT, 'packages/theme')
 const CHECK = process.argv.includes('--check')
 
-/* the density ladder, the skin's by ruling 2.3 */
 const DENSITY = /^--kol-(size|glyph-solo|glyph-adj|ctl-px)-(xs|sm|md|lg)$/
-/* NAMED EXCEPTIONS: a property (or a selector) and why it stays the skin's */
 const EXCEPT = [
   [/^--kol-tag-(h|py|px|gap)$/, "Kolbox's Tag is fxr's control-height chip, Default's a four-size pill (plan 4.5)"],
   [/\.kol-option-row \.kol-tag$/, 'the same chip, in a row'],
@@ -42,7 +40,7 @@ const COLOUR = /--kol-(ui-(field|line|canvas|track|selected|well|tooltip)|oq-|fg
 
 export function isGeometry(prop, value) {
   if (!prop.startsWith('--')) return RAW.has(prop)
-  if (prop.startsWith('--kol-ui-')) return false /* the roles: a colour, a type */
+  if (prop.startsWith('--kol-ui-')) return false
   if (COLOUR.test(value)) return false
   if (/-border-w(-|$)/.test(prop)) return true
   if (FONT.test(prop) || /focus|-(icon|chevron)-(stroke|vector)$|-(line-w|rule-w|ring|r|mark-stroke)$/.test(prop)) return false
@@ -54,7 +52,6 @@ const violations = []
 for (const file of readdirSync(THEME).filter((f) => f.endsWith('.css'))) {
   const src = readFileSync(join(THEME, file), 'utf8')
   const bare = src.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '))
-  /* every innermost rule: a selector and a body with no braces in it */
   for (const m of bare.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     const selector = m[1].trim().split('\n').pop().trim()
     if (!/data-theme-variant/.test(m[1])) continue

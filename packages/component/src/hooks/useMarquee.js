@@ -24,9 +24,6 @@ const THRESHOLD = 4
 export default function useMarquee({ onSelect, enabled = true } = {}) {
   const ref = useRef(null)
   const start = useRef(null)
-  /* A finished band ends in a `click` on the container, and the container's own click is
-   * "you clicked the background, so deselect" — which would undo the band the moment it landed.
-   * The flag swallows exactly that one click. */
   const dragged = useRef(false)
   const [rect, setRect] = useState(null)
 
@@ -34,10 +31,6 @@ export default function useMarquee({ onSelect, enabled = true } = {}) {
     if (!enabled || e.button !== 0) return
     const box = ref.current
     if (!box) return
-    /* A DRAG THAT BEGINS ON A ROW IS NOT A MARQUEE — it is a row drag (move to a folder), which
-     * this must not steal. The band starts on the list's own background. */
-    /* …unless the row says only part of it is the item (`data-hit-zone`, the list view's rows —
-     * Finder's: the file ends where its name ends). Then only a press on `[data-hit]` is a row. */
     const keyEl = e.target.closest?.('[data-marquee-key]')
     if (keyEl && (!keyEl.hasAttribute('data-hit-zone') || e.target.closest('[data-hit]'))) return
     const origin = box.getBoundingClientRect()

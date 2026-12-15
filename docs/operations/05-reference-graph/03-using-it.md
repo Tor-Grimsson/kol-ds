@@ -52,7 +52,7 @@ What the graph answers, how to regenerate it, and what it deliberately cannot te
 
 An agent working in the **humpty** repo built this directly into this tree,
 uncommitted and unrequested, on 2026-07-30. It was filed here as
-`lobby/done/ReferenceGraphPipeline.md` for this repo to judge, and adopted
+`.kol/llm-context/lobby-history/done/ReferenceGraphPipeline.md` for this repo to judge, and adopted
 2026-08-01 on the user's ruling.
 
 **humpty owns the blueprint** — the portable contract and a zero-config

@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "description": "The Layouts app — the four frames (SiteLayout, AppShell, ShellLayout, WebsiteLayout), and under each every page type that fits it, live on VOYAGER's fixture (LayoutsAndWebsiteLayout, 2026-10-28); since 2026-12-05 also the apps folded in under their frame: site-hub at /site/hub, the studio, media and notes hubs at /app/studio, /app/media and /app/notes, the rails reference at /rails. Never published.",
+  "description": "The Layouts app — the four frames (SiteLayout, AppShell, ShellLayout, WebsiteLayout), and under each every page type that fits it, live on VOYAGER's fixture (LayoutsAndWebsiteLayout, 2026-10-28); since 2026-12-05 also the apps folded in under their frame: site-hub at /site/hub, the studio, media and notes hubs at /app/studio, /app/media and /app/notes, search's extreme cases at /app/search, the rails reference at /rails. Never published.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

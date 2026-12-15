@@ -43,15 +43,11 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
  *                               reload comes back as it was. The selection is the page's (controlled `selected`).
  */
 
-/* sessionStorage can throw (private mode, blocked storage) — the browser then just starts fresh */
 const readSaved = (key) => {
   if (!key) return {}
   try { return JSON.parse(sessionStorage.getItem(`kol-icon-browser:${key}`)) ?? {} } catch { return {} }
 }
 
-/* FIT is the default (2026-10-09 — user: "why is the guide and icons not using the available space?
- * hard to visualise margins like this"): the 24 grid spans the whole tile, so the keylines read
- * edge to edge; a number still shows the glyph at that px */
 const SIZES = [{ value: 'fit', label: 'Fit' }, ...[16, 20, 24, 32, 48, 64, 128].map((v) => ({ value: v, label: String(v) }))]
 const GROUNDS = [
   { value: 'dark', label: 'Dark ground', icon: 'mode-toggle-01' },
@@ -59,12 +55,8 @@ const GROUNDS = [
 ]
 const LAYOUTS = [{ value: 'list', label: 'LIST' }, { value: 'grid', label: 'GRID' }]
 
-/* The name steps down with the plate so the column can follow the size and the name still never breaks
- * mid-word: each floor is the set's longest unbroken run with its hyphen (`highlighter-`) measured at that
- * type, +2 (mono: 6 · 7.2 · 8.4 px a character). */
 const nameType = (size) => (size !== 'fit' && size <= 20 ? ['kol-mono-10', 74] : size !== 'fit' && size <= 24 ? ['kol-mono-12', 89] : ['kol-mono-14', 103])
 
-/* the glyph: a kol-icons name, or raw SVG sized to the plate (kol-atlas's icons are SVG strings); `svg: null` is a gap */
 function Glyph({ item, size }) {
   if (!('svg' in item)) return <IconLoader name={item.name} size={size} />
   const box = size === '100%' ? '100%' : size
@@ -73,12 +65,6 @@ function Glyph({ item, size }) {
     : <span className="border border-dashed border-current opacity-30" style={{ width: size === '100%' ? '50%' : size, height: size === '100%' ? '50%' : size }} />
 }
 
-/* THE TILE IS THE GALLERY'S OWN (2026-10-17): the DS plate — the box IS the size, guide and glyph fill it — with the
- * whole name and its group under it, in the catalog card's own voices. Click copies the name; nothing moves on hover. */
-/* THE SELECT INDICATOR IS THE MEDIA LIBRARY'S (2026-10-31 — user: "we have a toggle component, why didnt you use that??"):
- * ToggleCheckbox variant="media" in the frame's top-left corner, `.kol-frame-control--top-left`, as MediaLibraryPages
- * puts it on ContentCard's `controlStart`. A sibling of the plate's button, never inside it. Its click carries the
- * modifiers (shift range, cmd toggle), so it goes through `onCopy` like the plate and the box's own toggle is held. */
 function Check({ item, selected, onPick }) {
   return (
     <div className="kol-frame-control kol-frame-control--top-left">
@@ -87,9 +73,6 @@ function Check({ item, selected, onPick }) {
   )
 }
 
-/* META ON HOVER (2026-10-31 — user: "I dont see what group an icon is in … meta info about the icon"): an item's
- * `meta` — `[[key, value], …]` — listed under the name in the DS Tooltip, one fact a line, key in meta ink, value in
- * body ink, in the tooltip's own type. An array value joins with commas; empty and `none` values are left out. */
 function tipOf(item, copied) {
   if (copied === item.name) return 'copied!'
   const rows = (item.meta ?? []).map(([k, v]) => [k, [].concat(v).filter((x) => x != null && x !== '' && x !== 'none').join(', ')]).filter(([, v]) => v)
@@ -104,7 +87,6 @@ function tipOf(item, copied) {
 
 function Tile({ item, size, ground, guide, copied, onCopy, labels = true, selecting = false, selected = false, onContextMenu }) {
   const check = selecting && <Check item={item} selected={selected} onPick={onCopy} />
-  /* LABELS OFF (IconTreatment, 2026-10-31 — user: "I really just need to see the icons"): the bare plate, its name on the DS Tooltip */
   if (!labels) return (
     <div className="relative">
     <Tooltip label={tipOf(item, copied)} triggerClassName="flex">
@@ -127,7 +109,6 @@ function Tile({ item, size, ground, guide, copied, onCopy, labels = true, select
         </Tooltip>
         <span className="flex flex-col gap-1">
           <span className={`${nameType(size)[0]} text-emphasis`}>{copied === item.name ? 'copied!' : item.name}</span>
-          {/* an icon with a solid cut shows it here, beside the group (W20.3: one tile per name, solid its variant) */}
           <span className="kol-mono-10 text-meta flex items-center gap-1">{item.group}{item.solid && <IconLoader name={item.solid} size={12} className="text-oq-64" />}</span>
         </span>
       </button>
@@ -136,7 +117,6 @@ function Tile({ item, size, ground, guide, copied, onCopy, labels = true, select
   )
 }
 
-/* The LIST row's thumb follows the size control too (2026-10-17); Fit keeps the row's own square. */
 function RowGlyph({ item, size, ground, guide }) {
   return (
     <IconPlate size={size === 'fit' ? 'fill' : size} ground={ground} guide={guide && item.svg !== null}>
@@ -145,10 +125,6 @@ function RowGlyph({ item, size, ground, guide }) {
   )
 }
 
-/* A FACET IS A SET OF TOGGLES (2026-10-31 — user: "this should be a toggle, so if all then everything toggled on.. then I
- * could toggle away the group Im trying to sort into"). The Menu family's panel and rows with its ✓; a row's click
- * stops at the row so the panel stays open for the next one (Menu closes on a click bubbling from a row). The trigger
- * wears the Dropdown's own classes, so the row of facets looks as it did. */
 const ROW = 'kol-menu-row kol-helper-12'
 function FacetMenu({ group: g, off, onOff }) {
   const offSet = new Set(off)
@@ -178,7 +154,6 @@ function FacetMenu({ group: g, off, onOff }) {
   )
 }
 
-/* reports the shown names upward after paint — renders nothing */
 function ShownRows({ rows, onRows }) {
   const key = rows.map((r) => r.name).join('\n')
   useEffect(() => { onRows(key ? key.split('\n') : []) }, [key, onRows])
@@ -187,33 +162,26 @@ function ShownRows({ rows, onRows }) {
 
 export default function IconBrowser({ items = [], filterGroups, title = 'Icons', defaultGround = 'light', filters = 'chips', labels: labelsDefault = true, labelToggle = false, perRowControl = false, actions = null, selectable = false, selected: selectedProp, onSelect, onContextMenu, persistKey, searchValue, onSearchChange, className = '' }) {
   const [saved] = useState(() => readSaved(persistKey))
-  /* light ground by default (2026-10-09 — user: "make light ground default") */
   const [ground, setGround] = useState(saved.ground ?? defaultGround)
   const [guide, setGuide] = useState(saved.guide ?? false)
   const [layout, setLayout] = useState(saved.layout ?? 'grid')
   const [size, setSize] = useState(saved.size ?? 'fit')
   const [copied, setCopied] = useState(null)
   const [labels, setLabels] = useState(saved.labels ?? labelsDefault)
-  /* perRowControl: a Slider sets the grid's count per row (2026-10-31 — user: "give me input or slider for icon per row") */
   const [perRow, setPerRow] = useState(saved.perRow ?? 12)
-  /* filters="dropdown": the values a group has TICKED OFF (none = all on), the row open on first paint */
   const [off, setOff] = useState(saved.off ?? {})
   const [facetsOpen, setFacetsOpen] = useState(saved.facetsOpen ?? true)
 
-  /* SELECTION — controlled through `selected` / `onSelect`, or the browser's own */
   const [selecting, setSelecting] = useState(saved.selecting ?? false)
-  /* persistKey: every control change is written back (2026-10-31 — user: "I cant do anything, it keeps refreshing") */
   useEffect(() => {
     if (!persistKey) return
-    try { sessionStorage.setItem(`kol-icon-browser:${persistKey}`, JSON.stringify({ ground, guide, layout, size, labels, perRow, off, facetsOpen, selecting })) } catch { /* storage blocked — nothing kept */ }
+    try { sessionStorage.setItem(`kol-icon-browser:${persistKey}`, JSON.stringify({ ground, guide, layout, size, labels, perRow, off, facetsOpen, selecting })) } catch {   }
   }, [persistKey, ground, guide, layout, size, labels, perRow, off, facetsOpen, selecting])
   const [ownSelected, setOwnSelected] = useState([])
   const selected = selectedProp ?? ownSelected
   const selectedSet = useMemo(() => new Set(selected), [selected])
   const setSelected = (names) => { if (selectedProp === undefined) setOwnSelected(names); onSelect?.(names) }
   const anchor = useRef(null)
-  /* Escape clears — not while a menu or dialog is open over it, so the Escape that closes one keeps the selection
-   * (capture phase: the menu is still in the DOM when this runs) */
   const clearRef = useRef(null)
   clearRef.current = () => { if (selected.length) setSelected([]) }
   useEffect(() => {
@@ -225,7 +193,6 @@ export default function IconBrowser({ items = [], filterGroups, title = 'Icons',
     window.addEventListener('keydown', onKey, true)
     return () => window.removeEventListener('keydown', onKey, true)
   }, [selectable])
-  /* a click in select mode: toggle · shift = the range from the last click, in the shown order · cmd/ctrl = toggle */
   const pick = (name, e, rows) => {
     if (e?.shiftKey && anchor.current != null) {
       const at = rows.map((r) => r.name)
@@ -235,8 +202,6 @@ export default function IconBrowser({ items = [], filterGroups, title = 'Icons',
     anchor.current = name
     setSelected(selectedSet.has(name) ? selected.filter((n) => n !== name) : [...selected, name])
   }
-  /* the names the filters and the search show — reported from renderItem's rows after paint, so "All shown" takes
-   * exactly what is on screen through ContentFilters' own search engine */
   const [visible, setVisible] = useState([])
   const visibleSet = useMemo(() => new Set(visible), [visible])
   const allShown = visible.length > 0 && visible.every((n) => selectedSet.has(n))
@@ -256,14 +221,12 @@ export default function IconBrowser({ items = [], filterGroups, title = 'Icons',
 
   const groups = filterGroups ?? [{ label: 'Tags', key: 'group', values: [...new Set(items.map((i) => i.group))] }]
   const dropdown = filters === 'dropdown'
-  /* an item passes a facet when its value — or any of its array values — is still ticked */
   const shown = useMemo(() => {
     if (!dropdown) return items
     const on = Object.entries(off).filter(([, v]) => v.length).map(([k, v]) => [k, new Set(v)])
     return on.length ? items.filter((i) => on.every(([k, o]) => [].concat(i[k]).some((v) => !o.has(v)))) : items
   }, [dropdown, items, off])
   const facets = dropdown && facetsOpen ? (
-    /* ONE ROW (2026-10-31 — user: "why are you breaking a new line"): every group an equal share of the width */
     <div className="grid w-full items-center gap-3" style={{ gridAutoFlow: 'column', gridAutoColumns: 'minmax(0, 1fr)' }}>
       {groups.map((g) => <FacetMenu key={g.key} group={g} off={off[g.key] ?? []} onOff={(v) => setOff((o) => ({ ...o, [g.key]: v }))} />)}
     </div>
@@ -275,7 +238,6 @@ export default function IconBrowser({ items = [], filterGroups, title = 'Icons',
       items={shown}
       title={title}
       totalCount={items.length}
-      /* `tags` (kol-icons KOL_ICON_TAGS, 2026-11-05): search finds an icon by what it is for — "lab" finds the flasks */
       searchKeys={['name', 'tags']}
       searchValue={searchValue}
       onSearchChange={onSearchChange}
@@ -285,7 +247,6 @@ export default function IconBrowser({ items = [], filterGroups, title = 'Icons',
       {...(dropdown ? { filtersOpen: facetsOpen, onFiltersOpenChange: setFacetsOpen, leadingActions: facets } : null)}
       layout={layout}
       onLayoutChange={setLayout}
-      /* ONE CONTROL ROW (2026-10-17): size · ground · guide │ LIST GRID, and no strip under the divider */
       trailingActions={
         <div className="flex items-center gap-6">
           {perRowControl && layout === 'grid' && <Slider label="Per row" min={2} max={32} value={perRow} onChange={setPerRow} size={120} formatValue={(v) => String(v)} displayWidth={3} />}
@@ -302,11 +263,7 @@ export default function IconBrowser({ items = [], filterGroups, title = 'Icons',
         </div>
       }
       renderItem={(rows) => {
-        /* A NUMBER SIZES THE COLUMN (2026-10-17): the column is twice the plate, never under the name's floor; Fit keeps six across */
-        /* labels off packs the wall: no name floor, the plate and a little air */
         const onTile = selecting ? (name, e) => pick(name, e, rows) : copy
-        /* the reporter sits BESIDE the wall, never in it: ContentCollection wraps every child in a grid <li>, so a
-         * child that renders nothing still took the first slot (the gallery's empty first tile, 2026-11-05) */
         const report = selectable && <ShownRows rows={rows} onRows={setVisible} />
         const cols = !labels
           ? { min: size === 'fit' ? '88px' : `${Math.round(size * 1.5)}px`, gap: 12 }

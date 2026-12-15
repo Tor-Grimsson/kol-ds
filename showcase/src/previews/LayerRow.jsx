@@ -3,17 +3,26 @@ import { LayerRow } from '@kolkrabbi/kol-component'
 
 export const stage = 'sm'
 
-/* a shape's outline as the row's glyph (a 16 box, a 1 px line in the row's ink) */
 const star = (
   <svg width={16} height={16} viewBox="0 0 16 16" className="shrink-0 overflow-visible">
     <path d="M8 2 9.8 6 14 6.4 10.8 9.2 11.8 13.6 8 11.3 4.2 13.6 5.2 9.2 2 6.4 6.2 6Z" fill="none" stroke="currentColor" strokeWidth={1} strokeLinejoin="round" />
   </svg>
 )
 
-/* a layers list: the head (the selected object's line), then a group open and selected with its children on the tint,
-   a row being renamed, a drop marker above a row, a hidden layer and a locked one with their eye and lock pinned.
-   Click selects (shift or ⌘ adds), double click renames, the chevron opens and shuts. */
+export const showAll = 'replace'
+
 export default function LayerRowPreview() {
+  const [visible, setVisible] = useState(true)
+  const [open, setOpen] = useState(true)
+  return (
+    <div className="flex w-[268px] flex-col gap-2 px-2">
+      <LayerRow icon="folder" name="Orbit group" depth={0} selected expanded={open} onToggle={() => setOpen((o) => !o)}
+        visible={visible} onToggleVisible={() => setVisible((v) => !v)} locked={false} onToggleLock={() => {}} />
+    </div>
+  )
+}
+
+export function examples() {
   const [layers, setLayers] = useState([
     { id: 'group', name: 'Orbit group', icon: 'folder', visible: true, locked: false, depth: 0, parent: true },
     { id: 'orbit', name: 'Orbit field', icon: 'circles-three', visible: true, locked: false, depth: 1, child: true },
@@ -27,7 +36,6 @@ export default function LayerRowPreview() {
   const flip = (id, k) => setLayers((ls) => ls.map((l) => (l.id === id ? { ...l, [k]: !l[k] } : l)))
   const rename = (id, name) => setLayers((ls) => ls.map((l) => (l.id === id ? { ...l, name } : l)))
   const select = (id) => (e) => setSel((s) => (e.shiftKey || e.metaKey ? (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]) : [id]))
-  /* the preview opens one row's rename, as a double click would */
   const list = useRef(null)
   useEffect(() => { list.current?.querySelector('[data-layer="star"] button')?.dispatchEvent(new MouseEvent('dblclick', { bubbles: true })) }, [])
   const head = layers.find((l) => l.id === sel[0]) ?? layers[0]

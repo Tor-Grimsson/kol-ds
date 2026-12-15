@@ -9,7 +9,7 @@ const instance = figma.selectedInstance
 const variant = instance.getEnum('variant', { "lift": "lift", "bordered": "bordered", "float": "float", "settings": "settings", "kolbox": "kolbox" })
 export default {
   example: variant === 'kolbox'
-    ? figma.code`<ModalDialog variant="kolbox" open onClose={onClose} title={title} footer={footer}>{children}</ModalDialog>`
+    ? figma.code`<ModalDialog open onClose={onClose} title={title} footer={footer}>{children}</ModalDialog>`
     : variant === 'settings'
     ? figma.code`<ModalDialog variant="settings" open={open} onClose={close} title={title} kind="Generate" headerEnd={presets} sections={sections} section={section} onSection={setSection} aside={aside} footer={footer}>{groups}</ModalDialog>`
     : variant === 'lift'

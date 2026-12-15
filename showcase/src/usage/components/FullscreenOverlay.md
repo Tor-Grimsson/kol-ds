@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 7 across 6 files in 3 apps
-- **Weighted inbound:** 18★ across 6 edges — 6×3★
-- **Used in:** kol-branding, kol-chess, kol-fxr
+- **Family:** Editor
+- **Tags:** `family/editor` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-website`
+- **Origin:** `kol-fxr — LabsShortcuts.jsx:80 · BatchExportModal.jsx:73 · PaletteModal.jsx:131 · MediaPicker.jsx:82,208 · EditorFooter.jsx:259`
+- **Real-world usages found:** 11 across 10 files in 4 apps
+- **Weighted inbound:** 30★ across 10 edges — 10×3★
+- **Used in:** kol-branding, kol-chess, kol-fxr, kol-website
+- **Drawn by:** ChessAnalysisLayout, ControlSection, DetailsOverlay, DocumentEditor, InspectorSection, LabeledControlSection, LoaderOverlay, MediaInspector, MediaLibrary, MediaLibraryProvider, MediaViewer, ModalColorModes and 17 more, which reach kol-atlas, kol-foundry, kol-hq, kol-mirror, kol-monitor
 
 ## Who depends on this
 
@@ -13,11 +17,15 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 3 | 2 | `kol-branding/packages/kol-deck/src/DeckEditor.jsx` |
+| 3 | 1 | `kol-branding/fixtures/media-fixture/src/FileFormats.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-deck/src/DeckFile.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-deck/src/DeckSettings.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/LayoutGuide.jsx` |
 | 3 | 1 | `kol-chess/src/App.jsx` |
+| 3 | 1 | `kol-chess/src/play/NewGameDialog.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/library/FilesDialog.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/params/RollScopesDialog.jsx` |
+| 3 | 1 | `kol-website/apps/media/src/KindOverview.jsx` |
+| 3 | 1 | `kol-website/apps/web/src/components/workshop/shell/ShellLayout.jsx` |
 
 ## Import
 
@@ -49,6 +57,12 @@ From `kol-chess/src/App.jsx`:
             />
 ```
 
+From `kol-website/apps/web/src/components/workshop/shell/ShellLayout.jsx`:
+
+```jsx
+<FullscreenOverlay open={isTreeOpen} onClose={() =>
+```
+
 From `kol-fxr/src/editor/library/FilesDialog.jsx`:
 
 ```jsx
@@ -77,13 +91,4 @@ From `kol-branding/packages/kol-deck/src/DeckSettings.jsx`:
 ```jsx
 <FullscreenOverlay open={open} scrim onClose={onClose}>
       {open && <SettingsForm onClose={onClose} slides={slides} greys={greys} absoluteBlack={absoluteBlack} onApply={onApply} />
-```
-
-From `kol-branding/packages/kol-styleguide/src/LayoutGuide.jsx`:
-
-```jsx
-<FullscreenOverlay open={!!zoom} onClose={() => setZoom(null)}>
-        {zoom && <span className="inline-flex items-center p-12" style={{ color: zoom.ink, width: 'min(60vw, 480px)' }}>{zoom.row.preview}</span>}
-      </FullscreenOverlay>
-    </>
 ```

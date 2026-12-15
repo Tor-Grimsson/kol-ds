@@ -3,21 +3,8 @@ import { CanvasEditor, SelectionOverlay } from '@kolkrabbi/kol-component'
 
 export const stage = 'lg'
 
-/* Children render in a fixed 1080-virtual pixel space, so these boxes stay
- * proportional to the frame at any zoom or viewport size. */
 const BOX = { x: 120, y: 150, w: 420, h: 420 }
 
-/* The editor's artboard — one of the two surfaces of the canvas family (2026-10-23; CanvasStudio
- * is the other, both on useCanvasViewport). The pan-zoom canvas is the whole seam in one frame
- * (2026-09-03, editor-set-is-behind-its-source): Space+drag pans, ⌘/ctrl+wheel or a pinch
- * zooms at the pointer, ⌘0 resets, the rulers read in VIRTUAL px, dragging off
- * a ruler makes a guide (drop it back on the ruler to delete), and F toggles
- * the fps chip.
- *
- * Zoom in and watch the SelectionOverlay: its handles, hairline and label stay
- * screen-constant because it divides by CanvasZoomContext, which this viewport
- * publishes. That is the pairing the first port of this set broke — pan-only,
- * no context, so handles drew 30px at 3×. */
 export default function CanvasEditorPreview() {
   const [guides, setGuides] = useState({ h: [270], v: [540] })
 
@@ -31,9 +18,6 @@ export default function CanvasEditorPreview() {
           guides={guides}
           setGuides={setGuides}
           backdrop={
-            /* the consumer owns the backdrop — oversized so panning never
-               reveals an edge, which is the contract the prop replaced the
-               package's old hardwired grid with */
             <div
               className="absolute"
               style={{

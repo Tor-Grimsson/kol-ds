@@ -54,7 +54,7 @@ export default function XYPad({
     const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
     const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height))
     const x = xMin + px * (xMax - xMin)
-    const y = yMax - py * (yMax - yMin) /* invert: top = high */
+    const y = yMax - py * (yMax - yMin)
     onChange?.(x, y)
   }
 
@@ -71,7 +71,6 @@ export default function XYPad({
   const puckX = ((xValue - xMin) / span(xMax, xMin)) * 100
   const puckY = (1 - (yValue - yMin) / span(yMax, yMin)) * 100
 
-  /* one pad, its look the theme's (`--kol-xy-*`, kol-theme kol-components-atoms.css, XYPad) */
   return (
     <div className={`kol-xy flex w-full min-w-0 flex-col gap-1 ${className}`.trim()}>
       <div className="kol-xy-pad-labels flex justify-between">
@@ -84,10 +83,8 @@ export default function XYPad({
         onPointerMove={onPointerMove}
         className="kol-xy-pad relative w-full aspect-square cursor-crosshair touch-none"
       >
-        {/* crosshair guides */}
         <div className="kol-xy-pad-guide absolute inset-x-0 top-1/2 h-px" />
         <div className="kol-xy-pad-guide absolute inset-y-0 left-1/2 w-px" />
-        {/* puck */}
         <div
           className="kol-xy-pad-puck absolute pointer-events-none"
           style={{ left: `${puckX}%`, top: `${puckY}%` }}

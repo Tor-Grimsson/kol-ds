@@ -2,9 +2,7 @@ import { AlignmentGrid } from '@kolkrabbi/kol-component'
 
 export const stage = 'hug'
 
-/* onAlign is the seam a consumer wires to "align these" — a no-op here. */
 export const sizes = ['sm', 'xs', 'md', 'lg']
-/* strips: `layout="strips"` (kolbox's align row, W31.2 batch 3), the two strips side by side; one size (W2 run 4) */
 export const variants = ['default', 'strips']
 
 const KOLBOX_ITEMS = [

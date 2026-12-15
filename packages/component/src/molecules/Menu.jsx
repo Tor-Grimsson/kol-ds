@@ -38,18 +38,12 @@ import { TONE_VARS } from '../utilities/tone.js'
  *   `chevron` the small chevron after the label. The theme may set the leading trigger's geometry (`--kol-menu-trigger-lead-*`).
  */
 
-/* the ⋮ — kol-icons `more-vertical` (user 2026-10-31: *"just make a vertical version"* — was `more` turned 90°) */
 const MORE = <IconLoader name="more-vertical" size={16} />
 
 export function MenuTrigger({ open = false, iconOnly, icon, iconComponent, leading, chevron = false, variant, size = 'sm', children, ...rest }) {
   if (iconOnly) {
     return <Button variant="tab" size={size} pressed={open} iconOnly={iconOnly === true ? 'more-vertical' : iconOnly} iconComponent={iconOnly === true ? MORE : iconComponent} {...rest} className={`kol-menu-trigger ${rest.className ?? ''}`.trim()} />
   }
-  /* a labelled trigger has NO hover wash — its ground shows only while its menu is open (user 2026-10-31, on Plausible:
-   * *"its not supposed to be solid, only bg on hover … no hover just click … only [...] has hover"*); the ⋮ keeps it */
-  /* `leading` and `chevron` (kol-fxr's rail heads, 2026-12-03): the node and the label in their own row, so the theme
-   * spaces them (`--kol-menu-trigger-lead-gap`), the chevron the Button's own (`--kol-btn-chevron`) */
-  /* a long name is cut with an ellipsis and the chevron keeps its place (ButtonKolboxTriggerPillFocus, kol-fxr 2026-12-04) */
   const body = leading != null
     ? <span className="kol-menu-trigger-body inline-flex min-w-0 items-center">{leading}<span className="min-w-0 truncate">{children}</span></span>
     : chevron ? <span className="min-w-0 truncate">{children}</span> : children
@@ -70,7 +64,6 @@ export const MenuPanel = ({ className = '', children, ...rest }) => (
 )
 
 export { MenuLabel }
-
 
 /**
  * MenuScroll — The foot that scrolls a tall menu. the foot of a menu taller than the window (Menu family, W31.2 batch 4; Figma 288:8017): the full panel
@@ -97,9 +90,6 @@ export function MenuScroll({ panel }) {
   )
 }
 
-/* `groups` (kolbox's word, kept): `[[row, ...], { title, rows: [...] }]`, a rule between groups, a title a heading; a row
-   `{ label, value, icon, check, shortcut, tag, submenu, disabled, highlighted, inset }` becomes a Menu row (`shortcut` the
-   key cap, `submenu` a flyout of the same groups), and a pick hands `onSelect` the row as it was given */
 const itemsOfGroups = (groups) => groups.flatMap((g, gi) => {
   const { title, rows = [] } = Array.isArray(g) ? { rows: g } : g
   return [
@@ -111,7 +101,6 @@ const itemsOfGroups = (groups) => groups.flatMap((g, gi) => {
 const anchorOf = (anchor) => (anchor && typeof anchor === 'object' && 'current' in anchor ? anchor.current : anchor)
 const pointRect = (x, y) => ({ getBoundingClientRect: () => ({ x, y, left: x, right: x, top: y, bottom: y, width: 0, height: 0 }) })
 const later = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
-/* a number the theme sets on the panel (`--kol-menu-flyout-*`), or the default */
 const themeNum = (el, name, d) => { const v = parseFloat(getComputedStyle(el).getPropertyValue(name)); return Number.isFinite(v) ? v : d }
 const PLACE = { 'bottom-start': 'bottom-start', 'bottom-end': 'bottom-end', 'left-start': 'left-start', 'right-start': 'right-start', over: 'bottom-start', flyout: 'right-start' }
 const GAP = { 'left-start': 8, 'right-start': 8 }
@@ -137,7 +126,7 @@ const GAP = { 'left-start': 8, 'right-start': 8 }
  *   offset    the gap (default 4; a fused panel -1, a point anchor 4, beside 8)
  *   search · minWidth · panelClassName (the panel's class) · panelStyle · aria-label · accent · children (above the rows;
  *             a function gets `{ close }`); head (above the search and the rows, outside their scroll: `MenuHead`)
- *   size      'lg': rows on the lg step, 40 high (Figma's Create menu, MenuKolboxAsFigma 2026-12-04); unset the theme's row
+ *   size      'lg': rows on the lg step, 40 high (the Create menu); unset the theme's row
  *   variant   'kolbox' | 'folio' are accepted and do nothing: the theme draws the look (on the retirement ledger)
  *
  * The keys, every menu (kolbox's): the panel takes focus on open; the arrows move the lit row, Enter picks (or opens a
@@ -169,14 +158,11 @@ export function Menu({
     shiftCross: where === 'flyout',
     placement: PLACE[where] ?? where,
     offset: where === 'over' ? (({ rects, elements }) => {
-      /* the list over its field: the chosen row's middle on the field's middle, or the list's top on the field's top */
       const row = elements.floating.querySelector('[data-chosen]')
       if (!row) return -rects.reference.height
       const top = row.getBoundingClientRect().top - elements.floating.getBoundingClientRect().top
       return -rects.reference.height / 2 - (top + row.offsetHeight / 2)
     }) : where === 'flyout' ? (({ placement: side }) => {
-      /* a child menu beside its parent's PANEL, `--kol-menu-flyout-gap` off its edge; its top on the row less
-         `--kol-menu-flyout-dy` (`--kol-menu-flyout-on-row` 1), or level with the panel's top (0) */
       const p = a?.closest?.('[data-menu-panel]')
       if (!p) return 4
       const pr = p.getBoundingClientRect(), rr = a.getBoundingClientRect()
@@ -190,15 +176,12 @@ export function Menu({
     matchReferenceWidth: fused,
     click: !!trigger,
     role,
-    /* Escape is ours (below); the press outside skips a menu or layer opened after this one, and spends a canvas press */
     dismiss: {
       escapeKey: false,
       outsidePress: stayOpen ? false : (e) => {
         const me = panel.current, t = e.target
         const hit = t?.closest?.(OVERLAY)
         if (me && hit && hit !== me && later(me, hit)) return false
-        /* a press on the anchor is the caller's toggle, never outside: a trigger inside the canvas (the writer's toolbar)
-           had its second press spent, so the list never closed (plan-2026-12-09-folio-review-2 5.1) */
         if (a instanceof Element && a.contains(t)) return false
         if (t?.closest?.('[data-canvas]')) spend(e)
         return true
@@ -206,8 +189,6 @@ export function Menu({
     },
   })
 
-  /* the anchor: an element is the reference (a press on it is the caller's toggle, never outside); a point or a box is
-     a virtual one; with neither, the element the Menu is rendered in */
   const { setReference, setPositionReference } = popover.refs
   const here = useRef(null)
   useLayoutEffect(() => {
@@ -218,7 +199,6 @@ export function Menu({
     else setPositionReference(a)
   }, [open, trigger, a, point ? a.x : null, point ? a.y : null]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  /* THE PANEL IS PORTALLED, so a tone the trigger inherits never reaches it through the cascade — copy it on open */
   const rootRef = useRef(null)
   const [ambient, setAmbient] = useState(null)
   useLayoutEffect(() => {
@@ -231,13 +211,11 @@ export function Menu({
     setAmbient(vars)
   }, [open])
 
-  /* closed from a trigger, the focus goes back to it when it was in the panel */
   const wasOpen = useRef(open)
   useLayoutEffect(() => {
     if (wasOpen.current && !open && trigger) {
       const f = document.activeElement
       if (!f || f === document.body) {
-        /* no ring on it after a pointer press (kolbox, `data-pointer-focus`: kol-framework installPointerFocus) */
         const t = rootRef.current?.querySelector('button, [href], [tabindex]:not([tabindex="-1"])')
         t?.focus({ preventScroll: true })
       }
@@ -245,7 +223,6 @@ export function Menu({
     wasOpen.current = open
   }, [open, trigger])
 
-  /* Escape closes the topmost menu or layer only */
   useEffect(() => {
     if (!open) return undefined
     const esc = (e) => {
@@ -257,12 +234,10 @@ export function Menu({
     return () => document.removeEventListener('keydown', esc)
   }) // eslint-disable-line react-hooks/exhaustive-deps
 
-  /* the panel's scroll foot, when it scrolls */
   const [more, setMore] = useState(false)
   const measure = useCallback(() => { const p = panel.current; if (p) setMore(p.scrollHeight - p.scrollTop - p.clientHeight > 1) }, [])
   const mount = useCallback((node) => { panel.current = node; if (node) { node.focus({ preventScroll: true }); requestAnimationFrame(measure) } }, [measure])
 
-  /* the lit row: the pointer's or the keys' (`data-active`, on the DOM, so composed rows light too) */
   const lit = useRef(null)
   const light = (el, keys) => {
     if (lit.current && lit.current !== el) lit.current.removeAttribute('data-active')
@@ -276,7 +251,6 @@ export function Menu({
     if (row && row !== lit.current && liveRows().includes(row)) light(row, false)
   }
   const onKeyDown = (e) => {
-    /* the page's own shortcuts never see a key meant for the menu; Escape goes on to the listener above */
     if (e.key === 'Escape') return
     e.stopPropagation()
     if (e.key === 'ArrowLeft' && nested) { e.preventDefault(); setOpen(false); return }
@@ -288,9 +262,7 @@ export function Menu({
     if (e.key === 'ArrowUp') { e.preventDefault(); light(live[at < 0 ? live.length - 1 : (at - 1 + live.length) % live.length], true) }
     const row = live[at]
     if (row && e.key === 'ArrowRight' && row.getAttribute('aria-haspopup')) { e.preventDefault(); if (row.getAttribute('aria-expanded') !== 'true') row.click() }
-    /* preventDefault: else the Enter's keypress lands on the trigger that takes focus back, and opens it again */
     if (row && e.key === 'Enter' && e.target.tagName !== 'INPUT') { e.preventDefault(); if (row.getAttribute('aria-expanded') !== 'true') row.click() }
-    /* a letter jumps to the next live row that starts with it */
     if (e.key.length === 1 && /\S/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey && e.target.tagName !== 'INPUT') {
       const k = e.key.toLowerCase()
       const next = [...live.slice(at + 1), ...live.slice(0, at + 1)].find((el) => el.textContent.trim().toLowerCase().startsWith(k))
@@ -299,8 +271,6 @@ export function Menu({
   }
 
   const close = () => setOpen(false)
-  /* the wrapper takes the ref (a Button need not forward one); the trigger takes the handlers and the aria —
-   * `aria-pressed` cleared, an open menu is `aria-expanded`, its fill is the trigger's `pressed` */
   return (
     <>
       {trigger ? (
@@ -316,7 +286,6 @@ export function Menu({
             tabIndex: -1, 'aria-label': ariaLabel, 'data-menu-panel': '', 'data-overlay': 'menu', 'data-kolbox-overlay': 'menu', 'data-kolbox-menu': '',
             'data-accent': accent === 'secondary' ? accent : undefined, onKeyDown, onPointerMove, onScroll: measure,
           }}>
-          {/* a row's click closes the menu (it bubbles from `[data-menu-item]`, a child menu's too); a flyout row only opens */}
           <div data-accent={accent === 'secondary' ? accent : undefined} role="none" className="flex flex-col gap-[var(--kol-menu-gap,var(--kol-spacing-0-5))] min-h-0" onClick={(e) => { if (closeOnSelect && e.target.closest('[data-menu-item]')) close() }}>
             {head != null && <div data-menu-head="" className="kol-menu-head sticky z-[1] shrink-0">{head}</div>}
             <MenuList items={rows} search={search} onSelect={onSelect}>
@@ -329,8 +298,6 @@ export function Menu({
     </>
   )
 }
-
-/* ── the ready-made menus ── */
 
 /**
  * MenuFilter — A menu of filter categories and their fields. category rows (`groups`: `{ key, label, icon, fields: [{ key, label }], more, disabled: 'why' }` or

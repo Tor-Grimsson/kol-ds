@@ -12,6 +12,13 @@ export default function ImagePreview() {
         name="landscape"
         aspectRatio="16 / 9"
       />
+    </div>
+  )
+}
+
+export function examples() {
+  return (
+    <div className="grid grid-cols-2 gap-4 w-full max-w-lg">
       <Image
         src="/missing-asset.png"
         alt="Missing asset"

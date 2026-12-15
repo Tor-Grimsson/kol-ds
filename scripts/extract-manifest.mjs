@@ -23,17 +23,11 @@ import { readFileSync, readdirSync, statSync, existsSync, writeFileSync } from '
 import { join, dirname, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseBarrelExports, isComponentName, folderOf } from './lib/parse-barrel.mjs'
-/* The SAME editorial map the app reads (showcase/src/nav/chapter-pages.js) —
- * plain data, no Vite imports, so Node can load it directly. A second copy
- * here was the obvious shortcut and would drift the first time a route moved. */
 import { CHAPTER_PAGES } from '../showcase/src/nav/chapter-pages.js'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = join(REPO, 'docs/operations/04-content-pipeline/06-manifest-tree.md')
 
-/* ── EDITORIAL: the categories, their order, and the pages that are not files
- *    in the category's own root. Category order is a decision, not a rule —
- *    nothing derives it and nothing should. ─────────────────────────────── */
 const CATEGORIES = [
   {
     key: 'documentation',
@@ -41,8 +35,6 @@ const CATEGORIES = [
     kind: 'vault',
     root: 'docs/documentation',
     note: 'the design system, documented',
-    /* React routes that belong INSIDE a vault chapter — the "a page is a slot"
-     * ruling: same chapter, different renderer. Read from the shared map. */
     extraPages: CHAPTER_PAGES,
   },
   {
@@ -78,9 +70,6 @@ const CATEGORIES = [
   },
 ]
 
-/* Supporting-file folders are infrastructure, not pages. (The generated usage
- * catalog needed skipping here until 2026-07-31; it now lives in the machine
- * root, so the vault holds only authored docs and nothing is filtered.) */
 const SKIP_DIR = new Set(['_assets', '_files'])
 
 const titleOf = (file) => {
@@ -91,12 +80,6 @@ const humanise = (seg) => {
   const w = seg.replace(/^\d+-/, '').replace(/-/g, ' ')
   return w.charAt(0).toUpperCase() + w.slice(1)
 }
-/* ── vault ids — the SAME algorithm as the workshop engine's buildInventory
- *    (packages/workshop/src/engine/build-inventory.js). Ids are FILENAME
- *    based, not path based: `04-layout-breakpoints`, with `INDEX.md` taking
- *    its parent folder as a prefix and any surviving collision doing the same.
- *    A guessed id is a dead route, so this mirrors the engine rather than
- *    inventing a scheme that looks reasonable. ─────────────────────────── */
 const walkMd = (dir, out = []) => {
   for (const name of readdirSync(dir).sort()) {
     if (name.startsWith('.') || SKIP_DIR.has(name)) continue
@@ -131,10 +114,6 @@ const pageOf = (abs) => ({
   render: 'vault',
 })
 
-/* ── vault categories: numbered folders are chapters, .md files are pages.
- *    A chapter's own subfolders (06-research/workflows/) are read RECURSIVELY
- *    into the chapter — the taxonomy has three levels, so a nested folder is
- *    an authoring convenience, not a fourth step. ─────────────────────── */
 function readVault(cat) {
   const root = join(REPO, cat.root)
   const chapters = []
@@ -155,7 +134,6 @@ function readVault(cat) {
   return { chapters, loose }
 }
 
-/* ── the component roster: same enumeration as roster.js + validate:roster ── */
 function readRoster() {
   const pkgsDir = join(REPO, 'packages')
   const byTier = new Map()
@@ -190,7 +168,6 @@ const mdxFor = (name) =>
     ? { render: 'mdx', source: `showcase/src/docs/components/${name}.mdx` }
     : { render: 'page', source: 'showcase/src/pages/ComponentPage.jsx (generated)' }
 
-/* ── emit ─────────────────────────────────────────────────────────────────── */
 const cell = (s) => String(s).replace(/\|/g, '\\|')
 const rows = (pages) =>
   pages

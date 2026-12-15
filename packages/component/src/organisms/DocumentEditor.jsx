@@ -61,9 +61,8 @@ const STARTER = {
   yaml: () => '',
   csv: () => 'name,value\n',
 }
-/* the keys a document usually carries, offered as one-click rows — any other key is typed */
 const SUGGESTED = ['title', 'description', 'date', 'tags']
-const DRAFT_PAUSE = 400 // browser memory is free — a short pause, not D1's write budget
+const DRAFT_PAUSE = 400
 
 export default function DocumentEditor({
   mode = 'edit', name: nameProp = '', kind: kindProp, text, savedAt = 0, draft,
@@ -84,7 +83,6 @@ export default function DocumentEditor({
   const bodyRef = useRef(null)
   const latest = useRef('')
 
-  /* load: the saved text, or a newer draft; a new document starts from its type's starter */
   useEffect(() => {
     if (isNew) {
       const d = draft ? readDraft(draft.bucket, draft.key) : null
@@ -139,7 +137,6 @@ export default function DocumentEditor({
     const back = isNew ? STARTER[type](name) : base
     setValue(back); latest.current = back; setStatus(isNew ? 'Not created yet' : 'Saved')
   }
-  /* ⌘S anywhere while the editor is open */
   const saveRef = useRef(save)
   saveRef.current = save
   useEffect(() => {
@@ -148,7 +145,6 @@ export default function DocumentEditor({
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  /* markdown: the fields form and the body are one text, split for editing and joined on change */
   const md = kind === 'markdown'
   const parts = useMemo(() => (md && value != null ? splitFrontmatter(value) : null), [md, value])
   const setFields = (fields) => change(joinFrontmatter(fields, parts.body))
@@ -167,14 +163,11 @@ export default function DocumentEditor({
     const a = await onPickAsset()
     if (a) insertAsset(a)
   }
-  /* images first — Attach is mostly "put this picture in the document" */
   const pickList = (assets ?? [])
     .filter((a) => !pickQuery || a.key.toLowerCase().includes(pickQuery.toLowerCase()))
     .sort((a, b) => Number(!(a.contentType ?? '').startsWith('image/')) - Number(!(b.contentType ?? '').startsWith('image/')) || a.key.localeCompare(b.key))
     .slice(0, 60)
 
-  /* THE NAME CARRIES THE TITLE while the title is still the starter's — the first thing typed names
-   * both, as NoteEdit's title named the note; once the title is edited it is left alone */
   const rename = (next) => {
     const was = name
     setName(next)
@@ -201,7 +194,6 @@ export default function DocumentEditor({
             <Button size="sm" onClick={save} disabled={!dirty}>{isNew ? 'Create' : 'Save'}</Button>
           </span>
         )}>
-        {/* the window's own caps, inline — Tailwind does not generate arbitrary values from package source */}
         <div className="kol-doc-editor flex flex-col" style={inline ? { width: '100%', height: '100%' } : { width: 'min(1200px, var(--kol-ql-max-w))', height: 'min(760px, var(--kol-ql-media-h))' }}>
           {isNew && (
             <div className="flex flex-wrap items-center gap-3 p-4 border-b" style={{ borderColor: 'var(--kol-oq-08)' }}>
@@ -248,8 +240,6 @@ export default function DocumentEditor({
   return inline ? frame : <FullscreenOverlay open onClose={close} closeButton={false} scrim>{frame}</FullscreenOverlay>
 }
 
-/* THE FRONTMATTER AS FIELDS. One row per key; a list value (tags) is typed comma-separated. The
- * suggested keys a document has not got yet are one click away; any other key is typed. */
 function FieldsForm({ fields, onChange }) {
   const set = (i, key, v) => onChange(fields.map((f, j) => (j === i ? [key, v] : f)))
   const missing = SUGGESTED.filter((s) => !fields.some(([k]) => k.toLowerCase() === s))
@@ -261,7 +251,6 @@ function FieldsForm({ fields, onChange }) {
           <Input variant="filled" size="xs" value={key} aria-label="Field name" className="w-28 shrink-0"
             onChange={(e) => set(i, e.target.value, v)} />
           {Array.isArray(v) || key.toLowerCase() === 'tags' ? (
-            /* a list commits on Enter / blur — re-deriving it per keystroke would eat the comma you just typed */
             <Input variant="filled" size="xs" className="flex-1 min-w-0" aria-label={`${key || 'Field'} value`}
               value={Array.isArray(v) ? v.join(', ') : v} placeholder="comma, separated"
               onCommit={(raw) => set(i, key, raw.split(',').map((t) => t.trim()).filter(Boolean))} />

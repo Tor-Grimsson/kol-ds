@@ -10,7 +10,7 @@ import MediaPlayer from '../molecules/MediaPlayer.jsx'
 import { kindOf, extOf, KIND_LABEL } from '../utilities/mediaKinds.js'
 
 /**
- * MediaViewer — ONE viewer, three variants (plan-2026-12-06-library-organisms 5.2, his ruling: *"why cant they be the
+ * MediaViewer — The one media viewer in three variants. ONE viewer, three variants (plan-2026-12-06-library-organisms 5.2, his ruling: *"why cant they be the
  * same component?"*). Each shows one file; video and audio play through `MediaPlayer`,
  * except inline, where they are KindPreview's play tiles (plan-2026-12-06-media-explorer-back 4.1).
  *
@@ -45,23 +45,13 @@ import { kindOf, extOf, KIND_LABEL } from '../utilities/mediaKinds.js'
  *   (MediaPicker's Use / Copy URL) without forking a second lightbox
  */
 
-/* ALWAYS DARK: the viewer sits on the 48 % black scrim over the media, whatever the page's mode, so its chips, caption
- * and position set the dark mode on themselves and take the plain steps (W1.2, 2026-12-03: a part sets its mode, the
- * inverse ladder retired). */
-/* FIXED at the viewport edges, never inside the sheet (DocPageAndKindShowcase,
- * kol-r2b2 2026-08-27 — absolute to the stage they sat inside the plate and
- * centred on stage + caption, "too low"); the body stops 10rem short of the
- * edges so nothing runs under them. */
 const CHIP =
   'dark kol-embla-btn fixed top-1/2 z-10 hidden -translate-y-1/2 items-center justify-center border border-ui-line text-emphasis hover:border-ui-line-strong md:flex'
 
-/* Mounted only while the overlay is open, so embla initializes fresh each open
- * with `startIndex` frozen at mount — no reInit games on later index changes. */
 function ViewerStage({ media, index, onIndexChange }) {
   const [options] = useState(() => ({ loop: true, startIndex: index }))
   const [emblaRef, emblaApi] = useEmblaCarousel(options)
 
-  // embla → parent: keep the parent authoritative over the active index
   useEffect(() => {
     if (!emblaApi) return
     const onSelect = () => onIndexChange?.(emblaApi.selectedScrollSnap())
@@ -69,12 +59,10 @@ function ViewerStage({ media, index, onIndexChange }) {
     return () => emblaApi.off('select', onSelect)
   }, [emblaApi, onIndexChange])
 
-  // parent → embla: external index changes scroll the stage
   useEffect(() => {
     if (emblaApi && emblaApi.selectedScrollSnap() !== index) emblaApi.scrollTo(index)
   }, [emblaApi, index])
 
-  // Escape lives in FullscreenOverlay; the viewer only adds arrow paging
   useEffect(() => {
     if (!emblaApi) return
     const onKey = (e) => {
@@ -85,11 +73,6 @@ function ViewerStage({ media, index, onIndexChange }) {
     return () => document.removeEventListener('keydown', onKey)
   }, [emblaApi])
 
-  /* THE STAGE SETS ITS OWN WIDTH (2026-10-08, apps/media/viewer): FullscreenOverlay's sheet hugs
-   * its content, and the overlay is a grid whose one track is sized by that content — so `w-full`
-   * here resolved against nothing, the embla track grew to every slide side by side (six slides,
-   * 3888px at 1440) and the stage showed blank with the first image 1.6k off the left edge. The
-   * viewport minus the overlay's 24px lane each side is the width a fullscreen stage means. */
   return (
     <div className="relative w-[calc(100vw-3rem)]">
       <div className="overflow-hidden" ref={emblaRef}>
@@ -144,10 +127,6 @@ const sizeLabel = (n) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${M
 const nameOf = (f) => f.name ?? f.title ?? f.key?.split('/').pop() ?? ''
 const kindFor = (f) => kindOf({ key: f.key ?? nameOf(f), contentType: f.type ?? f.contentType })
 
-/* THE IMAGE FRAME (moved from MediaLibraryPages, plan-2026-12-06-media-one-build 2.1). Square until the file reports its
- * size. `mode="native"` takes the file's own ratio and shows it whole, capped at the box's height (MediaPreviewNativeRatio,
- * kol-website 2026-10-30); `mode="preset"` snaps to the nearest preset, a photo near one fills it (`cover`), a vector or
- * anything past the ladder's ends shows whole (kol-client-olina 2026-09-25). */
 function ImageFrame({ src, vector, mode = 'native' }) {
   const [frame, setFrame] = useState({ ratio: '1 / 1', contain: !!vector })
   const native = mode !== 'preset'
@@ -164,24 +143,15 @@ function ImageFrame({ src, vector, mode = 'native' }) {
   )
 }
 
-/* the file itself, as each variant draws it: a picture, KOL's player, or the kind's preview. `k` / `kindLabel` are the
- * consumer's classification seams (KindPreview's), `poster` a video's poster, `frame` the inline image's frame mode */
 function ViewerMedia({ f, url, fit, imgClass, poster, k, kindLabel, frame }) {
   const kind = k ? k(f) : kindFor(f)
   if (kind === 'image') {
     if (frame) return <ImageFrame src={url} vector={(f.type ?? f.contentType) === 'image/svg+xml'} mode={frame} />
     return <img src={url} alt={fit === 'sheet' ? nameOf(f) : ''} className={imgClass} />
   }
-  /* inline audio and video are KindPreview's tiles, cover or poster with the round play (plan-2026-12-06-media-explorer-back 4.1;
-   * media-one-build 2.1's MediaPlayer reverted here, the window keeps it) */
   return <KindPreview key={url} o={{ ...f, key: (f.key ?? url).split('?')[0], contentType: f.type ?? f.contentType }} fit={fit === 'sheet' ? 'sheet' : undefined} urlOf={() => url} poster={poster} {...(k && { kindOf: k })} {...(kindLabel && { kindLabel })} />
 }
 
-/* THE WINDOW'S STAGE — Quick Look's one drawing for every kind (was MediaLibraryPages' MediaInspector body and
- * FileQuickLook's, plan-2026-12-06-media-one-build 2.2). QUICK LOOK DIMS, it does not black out: the list stays in view.
- * `frame` is QuickLookFrame's header (title, meta, actions, onClose, nav, size, onResize). An image clicks between fit and
- * fill width (`fill`, `onFill`); a vector under 640 wide is drawn in a 640 box (user 2026-09-24); a video and an audio
- * play in MediaPlayer with the bar docked in the window's foot. */
 export function ViewerWindowStage({ file: o, url, poster, frame, hasUrl = true, kindOf: k, fill = false, onFill, onMeta, wideVector = false }) {
   const kind = k ? k(o) : kindFor(o)
   const type = o.type ?? o.contentType
@@ -189,7 +159,6 @@ export function ViewerWindowStage({ file: o, url, poster, frame, hasUrl = true, 
   return (
     <FullscreenOverlay open onClose={frame.onClose} closeButton={false} scrim>
       {!hasUrl ? (
-        /* nothing to fetch, so nothing to draw — said, not spun on (kol-fxr 2026-10-08) */
         <QuickLookFrame {...frame}>
           <p className="kol-helper-12 text-meta p-8">No preview</p>
         </QuickLookFrame>
@@ -214,7 +183,6 @@ export function ViewerWindowStage({ file: o, url, poster, frame, hasUrl = true, 
   )
 }
 
-/* WINDOW — Quick Look over a list of files, its header built from the list (FileQuickLook's props) */
 function ViewerWindow({ files = [], index, onIndex, onClose, urlOf = (f) => f.url, download = true, meta, actions }) {
   const f = index == null ? null : files[index]
   if (!f) return null
@@ -234,8 +202,6 @@ function ViewerWindow({ files = [], index, onIndex, onClose, urlOf = (f) => f.ur
   return <ViewerWindowStage file={f} url={url} frame={frame} />
 }
 
-/* INLINE — the file over its name and facts, in place. Without `facts` it is the file alone (the explorer's preview
- * column, whose facts are its own) */
 function ViewerInline({ file, url, facts, className = '', poster, kindOf: k, kindLabel, frame }) {
   if (!file) return null
   const media = <ViewerMedia f={file} url={url ?? file.url} fit="inline" imgClass="max-h-full max-w-full rounded-[var(--kol-radius-4)] object-contain" poster={poster} k={k} kindLabel={kindLabel} frame={frame} />
@@ -269,12 +235,8 @@ function ViewerGallery({ open, media = [], index = 0, onIndexChange, onClose, ac
   const actionRow = typeof actions === 'function' ? actions(media[index], index) : actions
 
   return (
-    /* `scrim` (2026-10-08, apps/media/viewer): without it the overlay painted its opaque light
-     * surface, and the viewer's inverse ink — caption, the paging chips — drew light on light and
-     * read as "an image and nothing else". The chips (md and up) and the caption were always there. */
     <FullscreenOverlay open scrim onClose={onClose}>
       <ViewerStage media={media} index={index} onIndexChange={onIndexChange} />
-      {/* on a phone the chips are off and a swipe pages — the position says there is more */}
       {media.length > 1 && (
         <div className="dark md:hidden mt-3 text-center kol-media-viewer-caption" aria-live="polite">{index + 1} / {media.length}</div>
       )}

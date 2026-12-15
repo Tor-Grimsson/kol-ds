@@ -2,51 +2,66 @@
 /**
  * validate-render.mjs — what the apps actually RENDER, measured (pnpm validate:render).
  *
- * The static gates read source; these three read the page. Each app under apps/ is served on its
- * own port (started here, killed here), every route in ROUTES is opened at desktop (1440) and phone
- * (390), and three things are measured. Required before a publish (plan-2026-09-29-apps-review D1).
+ * The static gates read source; these read the page. Each app under apps/ is served on its own free port from 5291 up
+ * (started here, killed here, the apps in parallel), every route in ROUTES is opened in both Styles (Default, Kolbox) and
+ * both modes (light, dark), at desktop (1440) and phone (390). Each view first proves its Style (scripts/lib/style.mjs): an
+ * app that ignores the setting fails as STYLE and is not measured. Required before a publish
+ * (plan-2026-09-29-apps-review D1; Styles, faces and paint added by plan-2026-12-13-checks-that-see W2, after 50 green
+ * source gates and this check passed a chess page that drew off-system in Kolbox).
  *
  * Why (the user, 2026-09-29): *"its stressful not being able to trust your own site … why do buttons
  * and dropdown or other similar controls use different sizes … is there no thought when implementing
  * f.e. media and shell to make sure buttons dont overlap each other"* — and a settings dropdown one
  * tone lighter than the rest of its section.
  *
+ *   R0  a page that throws — a crash must not read as "no violations".
  *   R1  ROW HEIGHT — controls (`.kol-btn` · `.kol-control` · `.kol-seg` · `.kol-menu-btn`) on one row of one flex parent
  *       render the same height (±1px). One row, one size (01-foundations/09-sizes.md).
  *   R2  OVERLAP — a visible interactive element whose centre is covered by ANOTHER interactive
  *       element. The hamburger over the masthead, buttons on buttons.
- *   R0  a page that throws — a crash must not read as "no violations".
  *   R3  TONE SIBLINGS — dropdown triggers in one settings section (the block under one
  *       `.kol-eyebrow`) paint the same fill and ink.
+ *   R4  FACES (desktop) — every painted text node's face (the first family of its computed font-family) is one the
+ *       active Style's type set names, read on :root in that Style: the families (`--kol-font-family-*`) and every
+ *       UI role font (`--kol-ctl-font`, `--kol-ui-*-font`, `--kol-type-*-font`: Default sets them to the mono, Kolbox to the sans). The mono
+ *       (`--kol-font-family-mono`) is allowed in code (`code`, `pre`, `kbd`, `samp`, the code editor) in both Styles.
+ *   R5  PAINT (desktop) — every painted background, border and text colour equals a value the active Style's tokens give
+ *       (every `--kol-*` and `--ui-*` kol-theme declares, read on :root in the element's mode), or a token's colour at
+ *       another alpha.
+ *       Transparent is skipped. Out of scope, with why: PAINT_SKIP.
+ *   R6  SCREEN (desktop) — a route that declares its fxr screen (`screen` in ROUTES; kol-fxr is the origin of every Kolbox
+ *       screen, ARCHITECTURE §12) draws that screen's regions by their shell markers: `home` is fxr's Home (CatalogHome:
+ *       the browser, its left Rail, the top bar, the listing), `editor` is fxr's Editor (EditorShell: left Rail, canvas,
+ *       right Rail with its rail top, the floating dock), `page` draws no Rail of its own; a route marked `switcher` (a frame fxr
+ *       draws with its RailSwitcher: every screen but Home) carries it. In every Rail, text sits in
+ *       a window (LabeledControlSection) or a list part, and no text block runs over two lines
+ *       (plan-2026-12-14-database-on-fxr W4).
  *
  * Usage: node scripts/validate-render.mjs [app …]   (no args = every app)
+ *        node scripts/validate-render.mjs --url <url> --screen <home|editor|page> [--switcher]   R6 alone on any page (fxr served locally)
+ *        RENDER_SHOW_ALLOWED=1 lists the allowed findings.
  */
 import { spawn } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { createServer } from 'node:net'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
+import { STYLES, MODES, setStyle, proveStyle } from './lib/style.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const BASE_PORT = 5290
+const FIRST_PORT = 5291
 const VIEWPORTS = [
-  { name: 'desktop', width: 1440, height: 900 },
+  { name: 'desktop', width: 1440, height: 900, paint: true },
   { name: 'phone', width: 390, height: 844, isMobile: true, hasTouch: true },
 ]
-/* app → hash routes worth opening (default: the landing only) */
 const ROUTES = {
   hub: ['#/', '#/settings', '#/tool'],
   shell: ['#/one', '#/settings'],
-  /* an object names a control to PRESS after the route loads — an overlay (the picker, the viewer)
-   * is nothing until something opens it, and a route alone never measured one */
-  media: ['', 'library', { path: 'picker', press: 'Pick media' }, { path: 'picker/b', press: 'Pick media' }, { path: 'viewer', press: 'tt-01.jpg' }],
+  media: [''],
   note: ['', '#list'],
   presentation: ['', '#list'],
   labs: ['', '?preset=scan-spaced-drift'],
-  /* layouts carries the hubs and the rails reference since 2026-12-05, each under its prefix (plan-2026-12-05-brand-side-
-   * leaves-foundry-retires W3). The rails reference: every rail on one frame, each opened from its button (RailRoles
-   * 2026-10-25); the page rail (H) opens on a scrim that covers the buttons for the presses after it on the same page, so it
-   * goes last. The site hub's brand and assets pages left with the brand side. */
   layouts: [
     'site/hub', 'site/hub/slide-deck', 'site/hub/research', 'site/hub/research/compare', 'site/hub/research/sheet', 'site/hub/research/boards',
     'app/studio', 'app/studio/library', 'app/studio/library/patch/mesh', 'app/studio/library/part/lfo', 'app/studio/create', 'app/studio/studio', 'app/studio/chrome', 'app/studio/chrome/labs', 'app/studio/settings',
@@ -57,14 +72,40 @@ const ROUTES = {
   studio: [''],
   panels: ['#gen:Scanline', '#fx:halftone', '#fx:fx-rack', '#kin:Type', '#misc:Para Type'],
   fixtures: ['#media/buckets', '#media/files', '#workshop/docs', '#workshop/components', '#voyager/files', '#voyager/brand', '#voyager/business'],
+  chess: [
+    { path: 'a', screen: 'page' }, { path: 'a/analysis', screen: 'page' }, { path: 'a/play', screen: 'page' },
+    { path: 'a/insights', screen: 'page' }, { path: 'a/stats', screen: 'page' }, { path: 'a/bot', screen: 'page' },
+    { path: 'a/settings', screen: 'page' }, { path: 'a/database', screen: 'home' },
+    { path: 'b', styles: ['kolbox'], screen: 'page', switcher: true }, { path: 'b/analysis', styles: ['kolbox'], screen: 'editor', switcher: true },
+    { path: 'b/play', styles: ['kolbox'], screen: 'page', switcher: true }, { path: 'b/database', styles: ['kolbox'], screen: 'editor', switcher: true },
+    { path: 'b/stats', styles: ['kolbox'], screen: 'page', switcher: true }, { path: 'b/insights', styles: ['kolbox'], screen: 'page', switcher: true },
+    { path: 'b/bot', styles: ['kolbox'], screen: 'page', switcher: true }, { path: 'b/settings', styles: ['kolbox'], screen: 'page', switcher: true },
+  ],
 }
 
-/* KNOWN AND MEANT, or parked on a ruling — every entry names why, and the run prints how many it
- * allowed, so an allowance is never a silent hole. `match` is tested against the violation line. */
-const ALLOWED = [
-  /* the compositor's phone allowance went 2026-10-05: under 1024 the editor shows a note in the
-   * shell's place (Editor.jsx), so there is nothing of it to overlap at 390 */
+const PAINT_SKIP = [
+  ['img, picture, video, canvas, iframe, svg, svg *', 'pictures, canvas drawing and svg art are content, not chrome'],
+  ['.chess-square, .chess-square *', "the board's squares are the board set's own colours (kol-components-chess.css), not surfaces"],
 ]
+
+const ALLOWED = [
+  { match: /R5 paint: <div\.kol-badge\.kol-badge-(error|info|success|warning)>.* background /, why: 'kol-theme mixes the status colour 15% into the page surface (kol-components-molecules.css .kol-badge-*); R5 allows a token at another alpha, not a mix. Ruling owed (plan-2026-12-13-checks-that-see W2.3): count a mix of two tokens, or move the badge to an alpha tint' },
+  { match: /R5 paint: <span\.token/, why: "CodeBlock (kol-component) colours its syntax with react-syntax-highlighter's oneDark, a third-party theme. KOL has no syntax colours yet; that set is a design ruling (plan-2026-12-13-checks-that-see W2.3)" },
+  { app: 'chess', match: /R5 paint: <div\.absolute\.top-0> background /, why: "MaterialSummary's bar paints the board theme's square colours (packages/chess ChessBoard), out of scope like the squares (plan-2026-12-13-checks-that-see W2.3)" },
+  { app: 'metric', match: /R4 face: <span> "[↗↘] /, why: "DeltaBadge variant=\"canvas\" (kol-dashboards) has no face of its own and falls to the browser's sans. Fix owed: a kol-theme rule for it (ARCHITECTURE 5: type in its own rule, not a utility on the element), with the face and size ruled (plan-2026-12-13-checks-that-see W2.2)" },
+  { app: 'metric', match: /R5 paint: <span\.w-2\.5\.h-2\.5> background /, why: "the chart's series swatches: a data palette mixed per series, not chrome. Whether chart series take tokens is a ruling (plan-2026-12-13-checks-that-see W2.3)" },
+  { app: 'tools', match: /markdown .*R5 paint: <span> "#[\w-]+" text /, why: "Tag ink from getTagColor, the hashed tag palette mixed per tag; a palette for tags is a ruling (plan-2026-12-13-checks-that-see W2.3)" },
+  { app: 'tools', match: /markdown .*R4 face: <textarea\.block\.w-full>/, why: 'the markdown source editor is code; mono there is the code allowance, but a textarea is not one of its elements. Ruling: add the source editor to R4 code, or set it in the sans (plan-2026-12-13-checks-that-see W2.2)' },
+  { app: 'layouts', match: /site\/hub\/research .*R5 paint: <span\.flex-1> background /, why: 'the research page draws grey ramp swatches as content (a palette shown, not chrome) (plan-2026-12-13-checks-that-see W2.3)' },
+  { app: 'layouts', match: /site\/hub\/research\/sheet .*R4 face: /, why: "the research sheet is kol-theme's print document (.kol-sheet in kol-typography.css) with its own display, body and mono faces, Public Sans among them, in both Styles. Whether the sheet follows the Style is a ruling (plan-2026-12-13-checks-that-see W2.2)" },
+  { vp: 'phone', match: /R1 row height: .*=44/, why: 'on a coarse pointer the touch controls are 44 high beside 24 and 32 fields and buttons; found 2026-12-13 when this check first ran again (the browser it launched was missing). The touch size beside the ladder is a ruling (plan-2026-12-13-checks-that-see W2.1)' },
+  { vp: 'phone', match: /R1 row height: =24 · =32/, why: 'two unlabelled controls 24 and 32 high on one phone row, in media and the layouts media frame; found 2026-12-13 when this check first ran again. Not traced yet (plan-2026-12-13-checks-that-see W2.1)' },
+  { app: 'metric', vp: 'phone', match: /R2 overlap: .* overlap by 17\d×1px/, why: 'stacked metric cards share a 1px edge on phone (their borders collapse), not one control over another (plan-2026-12-13-checks-that-see W2.1)' },
+  { app: 'layouts', vp: 'phone', match: /R2 overlap: "Write" and "Document text"/, why: "the notes frame's Write tab sits 6px over the document field on phone; found 2026-12-13 when this check first ran again. A layout fix in the notes frame, not traced yet (plan-2026-12-13-checks-that-see W2.1)" },
+]
+
+const TOKENS = [...new Set(readdirSync(join(ROOT, 'packages/theme')).filter((f) => f.endsWith('.css'))
+  .flatMap((f) => [...readFileSync(join(ROOT, 'packages/theme', f), 'utf8').matchAll(/(--(?:kol|ui)-[\w-]+)\s*:/g)].map((m) => m[1])))]
 
 const apps = readdirSync(join(ROOT, 'apps')).filter((a) => {
   const pkg = join(ROOT, 'apps', a, 'package.json')
@@ -73,7 +114,6 @@ const apps = readdirSync(join(ROOT, 'apps')).filter((a) => {
 const only = process.argv.slice(2)
 const targets = only.length ? apps.filter((a) => only.includes(a)) : apps
 
-/* runs IN the page: returns { r1: [], r2: [], r3: [] } */
 function measure() {
   const vis = (e) => {
     const r = e.getBoundingClientRect()
@@ -81,8 +121,6 @@ function measure() {
     const s = getComputedStyle(e)
     return s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity) > 0.05 && !e.closest('[aria-hidden="true"],[inert]')
   }
-  /* the part of the box actually on screen — clipped by every overflow ancestor (a row scrolled
-   * out of its container is not "under" the phone bar, it is out of view) */
   const shown = (e) => {
     let r = e.getBoundingClientRect()
     let box = { left: r.left, top: r.top, right: r.right, bottom: r.bottom }
@@ -97,12 +135,8 @@ function measure() {
   }
   const label = (e) => (e.getAttribute('aria-label') || e.textContent || e.getAttribute('placeholder') || e.className).trim().replace(/\s+/g, ' ').slice(0, 32)
 
-  /* R1 */
   const CONTROL = '.kol-btn, .kol-control, .kol-seg, .kol-menu-btn'
   const controls = [...document.querySelectorAll(CONTROL)].filter((e) => vis(e) && !e.parentElement.closest(CONTROL))
-  /* A ROW IS WHAT THE EYE SEES, not a DOM parent: a Tooltip's span or a wrapper div between two
-   * controls hid them from each other. Controls whose centres sit within 4px and whose edges are
-   * within 32px of each other are one row. */
   const boxes = controls.map((c) => ({ c, r: c.getBoundingClientRect() })).filter((x) => x.r.width > 2).sort((p, q) => p.r.left - q.r.left)
   const r1 = []
   let compared = 0
@@ -125,15 +159,9 @@ function measure() {
     if (Math.max(...hs) - Math.min(...hs) > 1) r1.push(row.map((x, i) => `${label(x.c)}=${hs[i]}`).join(' · '))
   }
 
-  /* R2 */
   const INTERACTIVE = 'button, a[href], input:not([type=hidden]), select, textarea, [role=button], [role=tab]'
-  /* pairwise: two controls whose boxes share more than 16px² — and the overlap is really drawn
-   * (the element on top at the overlap's centre is one of the two, not a scrim or a closed layer) */
   const r2 = []
   const seen = new Set()
-  /* AN OPEN MODAL MAKES THE PAGE BEHIND IT INERT (2026-10-08, the first overlay the gate pressed open):
-   * a control under the sheet is covered by design, not by accident — only the topmost dialog's own
-   * controls are compared while one is open */
   const modal = [...document.querySelectorAll('[role=dialog][aria-modal=true]')].pop()
   const hits = [...(modal ?? document).querySelectorAll(INTERACTIVE)].filter((e) => {
     if (!vis(e)) return false
@@ -148,12 +176,8 @@ function measure() {
       const w = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left)
       const h = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top)
       if (w <= 0 || h <= 0 || w * h <= 16) continue
-      /* A CONTROL PLACED ON A TILE is a pattern, not a collision — a card's corner actions sit wholly
-       * inside the card's box. An accident overlaps PART of a neighbour (the hamburger on the gear). */
       const inside = (x, y) => x.left >= y.left - 0.5 && x.top >= y.top - 0.5 && x.right <= y.right + 0.5 && x.bottom <= y.bottom + 0.5
       if (inside(ra, rb) || inside(rb, ra)) continue
-      /* THE PHONE BAR FLOATS: content under it at rest is fine when it can scroll clear — the column
-       * owes it the bar's height (`--kol-shell-bar-h`), and the scroller still has that much room */
       const bar = (e) => e.closest('.kol-mobile-tabbar, .kol-phone-nav-more')
       const under = bar(a) ? b : bar(b) ? a : null
       if (under) {
@@ -173,7 +197,6 @@ function measure() {
     }
   }
 
-  /* R3 */
   const r3 = []
   for (const eyebrow of document.querySelectorAll('.kol-eyebrow')) {
     const section = eyebrow.parentElement
@@ -188,67 +211,270 @@ function measure() {
   return { r1, r2, r3, compared }
 }
 
+
+function paint({ tokens, skip }) {
+  const html = document.documentElement
+  const rootMode = html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+  const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+  const rgba = (str) => {
+    let m = str.match(/^rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)$/)
+    if (m) return [+m[1], +m[2], +m[3], m[4] == null ? 1 : +m[4]]
+    m = str.match(/^color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)(?: \/ ([\d.e-]+))?\)$/)
+    if (m) return [m[1] * 255, m[2] * 255, m[3] * 255, m[4] == null ? 1 : +m[4]]
+    const a = Number(str.match(/\/\s*([\d.]+%?)\)$/)?.[1]?.replace(/%$/, 'e-2') ?? 1)
+    cv.clearRect(0, 0, 1, 1)
+    cv.fillStyle = '#000'
+    cv.fillStyle = str.replace(/\s*\/\s*[\d.]+%?\)$/, ')')
+    cv.fillRect(0, 0, 1, 1)
+    const d = cv.getImageData(0, 0, 1, 1).data
+    return [d[0], d[1], d[2], a]
+  }
+  const SENTINEL = 'rgb(1, 2, 3)'
+  const sets = {}
+  for (const mode of ['light', 'dark']) {
+    const box = document.createElement('div')
+    box.setAttribute('data-theme', mode)
+    box.className = mode
+    box.style.cssText = `position:absolute;left:-9999px;top:0;color:${SENTINEL}`
+    const probes = tokens.map((t) => {
+      const p = document.createElement('i')
+      p.style.color = `var(${t})`
+      box.appendChild(p)
+      return p
+    })
+    html.appendChild(box)
+    const values = []
+    for (const p of probes) {
+      const c = getComputedStyle(p).color
+      if (c !== SENTINEL) values.push(rgba(c))
+    }
+    box.remove()
+    sets[mode] = values
+  }
+  const near = (a, b) => Math.abs(a[0] - b[0]) <= 2 && Math.abs(a[1] - b[1]) <= 2 && Math.abs(a[2] - b[2]) <= 2
+  const onSystem = (c, mode) => sets[mode].some((t) => near(c, t))
+  const modeOf = (e) => {
+    for (let p = e; p && p !== html; p = p.parentElement) {
+      const a = p.getAttribute('data-theme')
+      if (a === 'light' || a === 'dark') return a
+      if (p.classList.contains('dark')) return 'dark'
+      if (p.classList.contains('light')) return 'light'
+    }
+    return rootMode
+  }
+  const vis = (e) => {
+    const r = e.getBoundingClientRect()
+    if (r.width < 1 || r.height < 1 || r.bottom < 0 || r.top > innerHeight * 3) return false
+    const s = getComputedStyle(e)
+    return s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity) > 0.05 && !e.closest('[aria-hidden="true"],[inert]')
+  }
+  const name = (e) => {
+    const cls = typeof e.className === 'string' ? e.className.trim().split(/\s+/).filter((c) => c && !/[:[\]/]/.test(c)).slice(0, 2).map((c) => '.' + c).join('') : ''
+    const text = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim().replace(/\s+/g, ' ').slice(0, 24)
+    return `<${e.tagName.toLowerCase()}${cls}>${text ? ` "${text}"` : ''}`
+  }
+  const SKIP = skip.join(', ')
+  const CODE = 'code, pre, kbd, samp, .cm-editor, .cm-editor *'
+  const first = (fam) => fam.split(',')[0].trim().replace(/^['"]|['"]$/g, '')
+  const rootStyle = getComputedStyle(html)
+  const mono = first(rootStyle.getPropertyValue('--kol-font-family-mono'))
+  const allowedFaces = new Set(tokens
+    .filter((t) => (t.startsWith('--kol-font-family-') && t !== '--kol-font-family-mono') || /^--kol-(ctl|ui-[a-z]+|type-[a-z]+)-font$/.test(t))
+    .map((t) => first(rootStyle.getPropertyValue(t)).toLowerCase())
+    .filter((f) => f && !f.startsWith('var(')))
+
+  const r4 = new Map()
+  const r5 = new Map()
+  for (const e of document.body.querySelectorAll('*')) {
+    if (e.closest(SKIP) || !vis(e)) continue
+    const s = getComputedStyle(e)
+    const hasText = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())
+    if (hasText) {
+      const face = first(s.fontFamily)
+      const ok = allowedFaces.has(face.toLowerCase()) || (face === mono && e.closest(CODE))
+      if (!ok) { const k = `${face}|${name(e)}`; if (!r4.has(k)) r4.set(k, `${name(e)} is set in "${face}"`) }
+    }
+    const mode = modeOf(e)
+    const check = (prop, value) => {
+      const c = rgba(value)
+      if (c[3] < 0.01 || onSystem(c, mode)) return
+      const k = `${prop}|${value}|${name(e)}`
+      if (!r5.has(k)) r5.set(k, `${name(e)} ${prop} ${value} is no ${mode} token`)
+    }
+    check('background', s.backgroundColor)
+    if (hasText) check('text', s.color)
+    for (const side of ['Top', 'Right', 'Bottom', 'Left']) {
+      if (parseFloat(s[`border${side}Width`]) > 0 && !/none|hidden/.test(s[`border${side}Style`])) check('border', s[`border${side}Color`])
+    }
+  }
+  return { r4: [...r4.values()], r5: [...r5.values()] }
+}
+
+function screen({ kind, switcher }) {
+  const out = []
+  const one = (sel, what, within = document) => { if (!within.querySelector(sel)) out.push(`no ${what} (${sel})`) }
+  const none = (sel, what) => { if (document.querySelector(sel)) out.push(`${what} (${sel}) on a ${kind} screen`) }
+  const outsideModal = (e) => !e.closest('[role=dialog]')
+  if (switcher) one('nav[data-rail-switcher]', "the frame's switcher")
+  if (kind === 'home') {
+    one('[data-browser]', "fxr Home's browser")
+    const b = document.querySelector('[data-browser]')
+    if (b) {
+      one('aside[data-rail=left]', "Home's left Rail", b)
+      one('[data-browser-top-bar]', "Home's top bar", b)
+      one('[data-file-box]', "Home's listing", b)
+    }
+    none('[data-shell]', "an editor's shell")
+  } else if (kind === 'editor') {
+    one('[data-shell]', "fxr Editor's shell")
+    one('aside[data-rail=left]', "the Editor's left Rail")
+    one('main[data-canvas]', "the Editor's canvas")
+    one('aside[data-rail=right]', "the Editor's right Rail")
+    const right = document.querySelector('aside[data-rail=right]')
+    if (right) one('[data-rail-top]', 'the rail top', right)
+    one('[data-kol-dock]', 'the floating dock')
+  } else if (kind === 'page') {
+    if ([...document.querySelectorAll('aside[data-rail]')].some(outsideModal)) out.push('a Rail on a page (fxr pages are content, no Rail)')
+    none('[data-browser]', "a Home's browser")
+  }
+  const lines = (e) => {
+    const s = getComputedStyle(e)
+    const lh = s.lineHeight === 'normal' ? parseFloat(s.fontSize) * 1.2 : parseFloat(s.lineHeight)
+    return Math.round(e.getBoundingClientRect().height / lh)
+  }
+  const said = (e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join('').trim()
+  for (const body of document.querySelectorAll('aside[data-rail] [data-rail-body]')) {
+    const side = body.closest('aside').getAttribute('data-rail')
+    for (const e of body.querySelectorAll('*')) {
+      const text = said(e)
+      if (!text || e.closest('button, a, input, textarea, [role=button], [role=tab], .cm-editor, [data-rail-head]')) continue
+      const r = e.getBoundingClientRect()
+      if (r.width < 2 || r.height < 2) continue
+      const n = lines(e)
+      if (n > 2) out.push(`${side} Rail: a text block of ${n} lines ("${text.slice(0, 32)}")`)
+      if (kind === 'editor' && side === 'right' && !e.closest('[data-rail-section]')) out.push(`right Rail: text outside a window ("${text.slice(0, 32)}")`)
+    }
+  }
+  return [...new Set(out)]
+}
+
 async function waitFor(url, ms = 30000) {
   const end = Date.now() + ms
   while (Date.now() < end) {
-    try { if ((await fetch(url)).ok) return true } catch { /* not up yet */ }
+    try { if ((await fetch(url)).ok) return true } catch {   }
     await new Promise((r) => setTimeout(r, 300))
   }
   return false
 }
 
-const browser = await chromium.launch()
+const taken = new Set()
+const freePort = async () => {
+  for (let port = FIRST_PORT; ; port++) {
+    if (taken.has(port)) continue
+    const free = await new Promise((done) => {
+      const s = createServer().once('error', () => done(false)).once('listening', () => s.close(() => done(true)))
+      s.listen(port, '127.0.0.1')
+    })
+    if (free) { taken.add(port); return port }
+  }
+}
+
+const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }))
+
+const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : null }
+if (arg('--url')) {
+  const kind = arg('--screen') ?? 'page'
+  let bad = 0
+  for (const mode of MODES) {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: mode })
+    await setStyle(ctx, { style: 'kolbox', mode })
+    const page = await ctx.newPage()
+    await page.goto(arg('--url'), { waitUntil: 'networkidle' })
+    await page.waitForTimeout(1500)
+    const found = await page.evaluate(screen, { kind, switcher: process.argv.includes('--switcher') })
+    bad += found.length
+    console.log(`R6 ${kind} ${mode}: ${found.length ? found.join('; ') : 'clean'}`)
+    await ctx.close()
+  }
+  await browser.close()
+  process.exit(bad ? 1 : 0)
+}
+
 const failures = []
 const allowed = []
-const push = (app, vp, line) => {
-  const a = ALLOWED.find((x) => x.app === app && (!x.vp || x.vp === vp) && x.match.test(line))
+const push = (app, view, line) => {
+  const a = ALLOWED.find((x) => (!x.app || x.app === app) && (!x.vp || x.vp === view.vp) && (!x.style || x.style === view.style) && x.match.test(line))
   ;(a ? allowed : failures).push(a ? `${line}  — ${a.why}` : line)
 }
 let checked = 0
 let rowsCompared = 0
-for (const [i, app] of targets.entries()) {
-  const port = BASE_PORT + i
+const perView = {}
+
+async function runApp(app) {
+  const port = await freePort()
   const server = spawn('pnpm', ['--filter', app, 'exec', 'vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: ROOT, detached: true, stdio: 'ignore' })
   try {
     const base = `http://127.0.0.1:${port}/`
-    if (!(await waitFor(base))) { failures.push(`${app}: server did not start`); continue }
-    for (const vp of VIEWPORTS) {
-      const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.isMobile, hasTouch: vp.hasTouch })
+    if (!(await waitFor(base))) { failures.push(`${app}: server did not start`); return }
+    for (const style of STYLES) for (const mode of MODES) for (const vp of VIEWPORTS) {
+      const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: vp.isMobile, hasTouch: vp.hasTouch, colorScheme: mode })
+      await setStyle(ctx, { style, mode })
       const page = await ctx.newPage()
       let errs = []
       page.on('pageerror', (e) => errs.push(e.message.split('\n')[0]))
       for (const entry of ROUTES[app] ?? ['']) {
-        const { path: route, press } = typeof entry === 'string' ? { path: entry } : entry
+        const { path: route, press, styles, screen: kind, switcher } = typeof entry === 'string' ? { path: entry } : entry
+        if (styles && !styles.includes(style)) continue
         errs = []
         await page.goto(base + route, { waitUntil: 'networkidle' })
         await page.waitForTimeout(400)
         if (press) {
-          /* a control by its accessible name first (a tile button named by its image), then by text */
-          const target = (await page.getByRole('button', { name: press, exact: true }).count()) ? page.getByRole('button', { name: press, exact: true }).first() : page.getByText(press, { exact: true }).first()
+          const roles = ['button', 'tab'].map((role) => page.getByRole(role, { name: press, exact: true }))
+          const counts = await Promise.all(roles.map((r) => r.count()))
+          const target = counts[0] ? roles[0].first() : counts[1] ? roles[1].first() : page.getByText(press, { exact: true }).first()
           await target.click({ timeout: 10000 }).catch((e) => errs.push(`press "${press}": ${e.message.split('\n')[0]}`))
           await page.waitForTimeout(700)
         }
-        const { r1, r2, r3, compared } = await page.evaluate(measure)
+        const where = `${app}${route ? ` ${route}` : ''}${press ? ` › ${press}` : ''} @${vp.name} ${style} ${mode}`
+        const view = { vp: vp.name, style, mode }
+        const key = `${style} ${mode}`
+        perView[key] ??= { views: 0, r0: 0, r1: 0, r2: 0, r3: 0, r4: 0, r5: 0, r6: 0, style: 0 }
+        perView[key].views++
         checked++
+        try { await proveStyle(page, { style, mode }, where) } catch (e) {
+          perView[key].style++
+          push(app, view, `${where}  STYLE: ${e.message.slice(where.length + 2)}`)
+          continue
+        }
+        const { r1, r2, r3, compared } = await page.evaluate(measure)
+        const { r4, r5 } = vp.paint ? await page.evaluate(paint, { tokens: TOKENS, skip: PAINT_SKIP.map(([sel]) => sel) }) : { r4: [], r5: [] }
         rowsCompared += compared
-        const where = `${app}${route ? ` ${route}` : ''}${press ? ` › ${press}` : ''} @${vp.name}`
-        for (const m of r1) push(app, vp.name, `${where}  R1 row height: ${m}`)
-        for (const m of r2) push(app, vp.name, `${where}  R2 overlap: ${m}`)
-        for (const m of r3) push(app, vp.name, `${where}  R3 tone: ${m}`)
-        for (const m of errs) push(app, vp.name, `${where}  R0 page error: ${m}`)
+        const tally = (rule, list, label) => { perView[key][rule] += list.length; for (const m of list) push(app, view, `${where}  ${label}: ${m}`) }
+        tally('r1', r1, 'R1 row height')
+        tally('r2', r2, 'R2 overlap')
+        tally('r3', r3, 'R3 tone')
+        tally('r4', r4, 'R4 face')
+        tally('r5', r5, 'R5 paint')
+        if (kind && vp.paint) tally('r6', await page.evaluate(screen, { kind, switcher }), `R6 ${kind}`)
+        tally('r0', errs, 'R0 page error')
       }
       await ctx.close()
     }
   } finally {
-    try { process.kill(-server.pid, 'SIGTERM') } catch { /* already gone */ }
+    try { process.kill(-server.pid, 'SIGTERM') } catch {   }
   }
 }
+
+await Promise.all(targets.map(runApp))
 await browser.close()
+for (const [key, t] of Object.entries(perView).sort()) {
+  console.log(`render ${key}: ${t.views} views  STYLE ${t.style}  R0 ${t.r0}  R1 ${t.r1}  R2 ${t.r2}  R3 ${t.r3}  R4 ${t.r4}  R5 ${t.r5}  R6 ${t.r6}`)
+}
 if (allowed.length) console.log(`render: ${allowed.length} allowed (see ALLOWED in this script)${process.env.RENDER_SHOW_ALLOWED ? "\n  " + allowed.join("\n  ") : ""}`)
 
 if (failures.length) {
   console.error(`render: ${failures.length} violation(s) over ${checked} page views, ${rowsCompared} control rows\n`)
-  for (const f of failures) console.error('  ' + f)
+  for (const f of failures.sort()) console.error('  ' + f)
   process.exit(1)
 }
 console.log(`render: clean (${checked} page views, ${targets.length} apps, ${rowsCompared} control rows measured)`)

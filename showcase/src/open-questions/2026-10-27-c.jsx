@@ -2,12 +2,6 @@ import { useState } from 'react'
 import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
 import { AppFloatNav } from '@kolkrabbi/kol-shell'
 
-/* Round 22 — the phone Labs layout on the DS (PhoneNavTopAndFold + TransportPill, kol-fxr 2026-10-27, frame E — his approved
- * proposal, https://claude.ai/artifact/KRTF3jBpfpHUsEpyroDqRD). Built: TabsRow's pill takes `edge` (top) · `border` ·
- * `shadow` · `active="circle"` · `foldable` (swipe to an edge tab); PhoneNav takes `placement="top"`, `foldable`,
- * `moreKeepsOpen` and panel items (`onPress` · `selected`); TransportPill is the same pill of action slots, one opening a
- * sheet above it. The frame below is a 390 phone; every piece is the shipped component. Published 2026-10-27 on his "do the
- * tickets", the round open for his review. */
 export const meta = {
   round: 22,
   date: '2026-10-27',
@@ -40,8 +34,6 @@ function Phone() {
   ]
   const sheetFor = { loop: LENGTHS.map((n) => ({ label: `${n} s`, checked: n === loop, onPress: () => setLoop(n) })) }
   return (
-    /* the components are fixed to the viewport and show below 768: the frame's `transform` contains them, `!flex` lifts the
-     * breakpoint for the pills and the edge tabs */
     <div
       data-theme="dark"
       className="relative overflow-hidden rounded border border-fg-08 bg-surface-primary [&_.kol-mobile-tabbar]:!flex [&_.kol-mobile-tabbar-tab]:!flex"

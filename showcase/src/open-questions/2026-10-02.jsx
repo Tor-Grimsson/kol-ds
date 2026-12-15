@@ -1,8 +1,5 @@
 import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
 
-/* Round 7 — what the question round (2026-10-01 → 02) left unanswered. They sat in the phase log and
- * a backlog file, where the user does not look (user: "where are the questions"). Three questions,
- * each with its recommendation; nothing here is built. */
 export const meta = {
   round: 7,
   date: '2026-10-02',

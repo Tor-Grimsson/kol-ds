@@ -14,7 +14,6 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
  */
 export default function FileIcon({ ext, glyph, className = '' }) {
   const label = ext ? String(ext).toUpperCase() : ''
-  /* a long extension (GITIGNORE) is FITTED to the page, never cut — "GITIG" named nothing */
   const fit = label.length > 5 ? { textLength: 76, lengthAdjust: 'spacingAndGlyphs' } : {}
   return (
     <svg className={`kol-file-icon ${className}`.trim()} viewBox="0 0 100 128" role="img" aria-label={label ? `${label} file` : 'File'}>

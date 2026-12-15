@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import { RailCameraPoses, RailForms } from '@kolkrabbi/kol-component'
 
-/* A labs rail's Soft Forms section and a camera's poses (kol-fxr's, plan-2026-12-09-fxr-forks-home 3.17): three forms,
-   the second one selected, and three pose slots, the first saved; the forms and the poses are the host's, here local */
 export const stage = 'md'
 
 const TYPES = [{ value: 'teardrop', label: 'Teardrop' }, { value: 'pill', label: 'Pill' }, { value: 'dome', label: 'Dome' }]

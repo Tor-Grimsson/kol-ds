@@ -1,7 +1,3 @@
-/* A section's head card: a row of tiles over the selected metric's chart (`children`). `variant="plausible"`
- * (default) is `MetricTiles` inside the padded card; `variant="colour"` is `StatTiles size="lg"` flush to the card's
- * top with the chart in a padded body; `variant="realtime"` is a row of live tiles (`{ key, label, value, dot?, disabled? }`,
- * `dot` a pulsing live mark) in an auto-fit grid. `items` take each variant's tile shape (see MetricTiles, StatTiles). */
 import { Button } from '@kolkrabbi/kol-component'
 import MetricTiles from './MetricTiles.jsx'
 import StatTiles from './StatTiles.jsx'

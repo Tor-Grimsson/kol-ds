@@ -8,7 +8,7 @@ import LabeledControl from '../molecules/LabeledControl.jsx'
 import Slider from '../molecules/Slider.jsx'
 import SwatchGrid from '../molecules/SwatchGrid.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
-import { LabeledControlSection } from './SettingsPanel.jsx'
+import {LabeledControlSection } from './SettingsPanel.jsx'
 
 /**
  * RailTweaks — A spec drawn as rail sections. kol-fxr's board Tweaks panel (its plan-2026-11-19-kolbox-whats-left R9,
@@ -42,7 +42,6 @@ const sectionsOf = (spec, keys) => {
   return out
 }
 
-/* a field that commits on Enter or blur; Escape puts the value back */
 function Field({ name, value, onCommit, unit, describedBy, numeric = false }) {
   const [draft, setDraft] = useState(null)
   return (
@@ -83,7 +82,6 @@ function Control({ name, s, value, onChange, describedBy, picker }) {
   if (s.editor === 'enum' && s.options?.length === 2) return <TabsRow variant="track" choice className="w-full" tabs={two(s.options)} value={String(value)} onChange={(v) => onChange(v)} />
   if (s.editor === 'enum') return <Dropdown fused={false} ariaLabel={name} className="min-w-0 flex-1" value={String(value)} options={two(s.options ?? [])} onChange={(v) => onChange(v)} />
   if (s.editor === 'color') return <ColorRow name={name} s={s} value={value} onChange={onChange} picker={picker} />
-  /* button: an action, not a value; `text` its word, `onChange(true)` when pressed */
   if (s.editor === 'button') return <span className="flex flex-1 justify-end"><Button onClick={() => onChange(true)}>{s.text ?? name}</Button></span>
   return null
 }

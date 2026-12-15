@@ -27,8 +27,6 @@ export function drawings(src = ICONS_SRC) {
 const SHAPES = new Set(['path', 'circle', 'ellipse', 'rect', 'polygon', 'polyline'])
 const SKIP = new Set(['defs', 'clipPath', 'mask', 'symbol', 'pattern', 'linearGradient', 'radialGradient'])
 
-/* the filled shapes of one svg (validate-icon-fills, validate-icon-duplicates): a tag walk with the inherited fill on a
- * stack; SVG's default fill is black, so a shape with no fill anywhere above it counts. Masks, clip paths, defs skipped. */
 export function filledShapes(svg) {
   const stack = [{ fill: 'black', skip: false }]
   const hits = []

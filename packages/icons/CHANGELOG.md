@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-icons
 
+## 0.82.1 — 2026-12-13
+
+- Comments out: every comment the no-comments rule does not allow is gone (`docs/operations/11-development-rules/01-no-comments.md`); the code is unchanged.
+
 ## 0.82.0 — 2026-12-06
 
 **BREAKING: three aliases dropped** (the retirement ledger, R3: past 30 days, nobody in the estate imports them). The set was renamed on 2026-09-30; the icon names did not change.

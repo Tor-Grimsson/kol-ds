@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
-- **Real-world usages found:** 17 across 13 files in 3 apps
-- **Weighted inbound:** 39★ across 13 edges — 13×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-website`
+- **Real-world usages found:** 25 across 17 files in 3 apps
+- **Weighted inbound:** 53★ across 17 edges — 2×4★ · 15×3★
 - **Used in:** kol-branding, kol-chess, kol-website
+- **Drawn by:** CategoryPage
 
 ## Who depends on this
 
@@ -12,19 +15,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 4 | 3 | `kol-website/apps/foundry/src-c/components/foundry/TypefaceLibraryGridWithVariables.jsx` |
+| 4 | 3 | `kol-website/apps/web/src/components/foundry/TypefaceLibraryGridWithVariables.jsx` |
 | 3 | 2 | `kol-branding/apps/site/src/pages/BrandGuide.jsx` |
 | 3 | 2 | `kol-branding/packages/kol-styleguide/src/IconBrowser.jsx` |
-| 3 | 2 | `kol-website/apps/web/src/components/foundry/TypefaceLibraryGridWithVariables.jsx` |
 | 3 | 2 | `kol-website/apps/web/src/components/sections/shared/StackLatest.jsx` |
+| 3 | 2 | `kol-website/apps/web/src/routes/Work.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/App.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-resume/src/pages/ResumeLibrary.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/LayoutGuide.jsx` |
 | 3 | 1 | `kol-chess/src/play/PlayLobby.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src-c/routes/foundry/FoundryInfo.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/brand/pages/IconsGallery.jsx` |
-| 3 | 1 | `kol-website/apps/record/src/brand/pages/LibraryLocal.jsx` |
-| 3 | 1 | `kol-website/apps/record/src/pages/Prints.jsx` |
-| 3 | 1 | `kol-website/apps/web/src/routes/Stack.jsx` |
-| 3 | 1 | `kol-website/apps/web/src/routes/Work.jsx` |
-| … | | _1 more_ |
+| … | | _5 more_ |
 
 ## Import
 
@@ -56,18 +59,18 @@ From `kol-chess/src/play/PlayLobby.jsx`:
             />
 ```
 
-From `kol-website/apps/record/src/brand/pages/IconsGallery.jsx`:
+From `kol-website/apps/foundry/src-c/components/foundry/TypefaceLibraryGridWithVariables.jsx`:
 
 ```jsx
-<ContentCollection form={list ? 'list' : 'grid'} cols={6}>
-              {rows.map((item) => list ? (
-                <ContentRow
-                  key={item.name}
-                  variant="catalog"
-                  title={copied === item.name ? 'copied!' : item.name}
-                  detail={item.group}
-                  onClick={() => copy(item.name)}
-                />
+<ContentCollection form={mode === 'card' ? 'grid' : 'list'} cols={{ md: 2, lg: 4 }} gap={24}>
+          {weights.map((w) => (
+            <TypefaceVariablePreview
+              key={`${typeface.name}-${w.weight}`}
+              typeface={typeface}
+              weight={w.weight}
+              weightValue={w.value}
+              variant={mode}
+            />
 ```
 
 From `kol-branding/apps/site/src/pages/BrandGuide.jsx`:

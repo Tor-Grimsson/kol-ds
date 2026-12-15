@@ -7,8 +7,6 @@ import { MenuList } from '../molecules/MenuList.jsx'
 import { usePopover, PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
 import { rowLabelForLayer, findLayerDeep } from '../hooks/layerTree.js'
 
-/* DS icon names for the engine's types — every one a shipped v1 glyph. A
- * consumer's own map goes in through `iconFor`. */
 const DEFAULT_TYPE_ICONS = {
   background: 'square',
   pattern:    'ptrn-dot',
@@ -23,7 +21,6 @@ const DEFAULT_TYPE_ICONS = {
 }
 const defaultIconFor = (type) => DEFAULT_TYPE_ICONS[type] ?? 'rectangle'
 
-/* Exported — an inspector's Blend dropdown shares this list. */
 export const BLEND_MODES = [
   { value: 'normal',     label: 'Normal' },
   { value: 'multiply',   label: 'Multiply' },
@@ -33,9 +30,6 @@ export const BLEND_MODES = [
   { value: 'difference', label: 'Difference' },
 ]
 
-/* Shift state captured in mousedown via ref; click reads the ref to decide
- * single-select vs toggle-select. Avoids relying on the synthetic event's
- * shiftKey passing through (proved unreliable in the source codebase). */
 function useShiftClickHandlers(onSelect, onShiftSelect) {
   const shiftRef = useRef(false)
   const onMouseDown = (e) => { shiftRef.current = !!e.shiftKey }
@@ -83,9 +77,6 @@ function LayerRow({
 
   const selectHandlers = useShiftClickHandlers(onSelect, onShiftSelect)
 
-  /* Inline rename — double-click the name to edit. Enter/blur commits (the
-   * consumer's write, so undo-safety is theirs); Escape cancels. An emptied
-   * input clears the name so the row falls back to its type label. */
   const [renaming, setRenaming] = useState(false)
   const [draft, setDraft]       = useState('')
   const cancelRef = useRef(false)
@@ -187,9 +178,6 @@ function LayerRow({
   )
 }
 
-/* CanvasRow — the container row at the top of the stack (Figma frame model:
- * everything nests one step inside it). Always present, can't be deleted;
- * its chevron collapses the contents. */
 function CanvasRow({ IconC, active, collapsed, onToggleCollapse, onSelect }) {
   return (
     <div className="kol-layer-stack-line group">
@@ -199,7 +187,6 @@ function CanvasRow({ IconC, active, collapsed, onToggleCollapse, onSelect }) {
           <span className="kol-layer-stack-icon" aria-hidden="true">
             <IconC name="maximize" size={14} />
           </span>
-          {/* helper-12 like every layer row — mono-12 read heavier than the stack */}
           <span className="kol-helper-12 truncate flex-1 text-left">Canvas</span>
         </button>
       </div>
@@ -279,8 +266,6 @@ export default function LayerStack({
 }) {
   const isContainer = (l) => containerTypes.includes(l.type)
 
-  /* The canvas is selectable but isn't a layer — exclude it from the group
-   * action's count and payload. */
   const layerSelectedIds    = selectedIds.filter((id) => id !== canvasId)
   const layerSelectionCount = layerSelectedIds.length
 
@@ -303,10 +288,6 @@ export default function LayerStack({
     setDraggedId(id)
   }
 
-  /* True when the drop container sits anywhere inside the dragged layer's own
-   * subtree (group into its own descendant) — a cycle the consumer will
-   * reject, so the UI must not promise the drop. Every depth, not just direct
-   * children. */
   const isIntoOwnSubtree = (targetParentId) => {
     if (!draggedId || targetParentId == null) return false
     const dragged = findLayerDeep(layers, draggedId)
@@ -337,9 +318,6 @@ export default function LayerStack({
     setDropPosition(null)
   }
 
-  /* One drop path for every row. Index is in the target container's order
-   * WITHOUT the dragged item. The panel renders reversed, so visual 'above'
-   * = one past the target. */
   const onDrop = (e, targetId, targetParentId = null) => {
     e.preventDefault()
     if (!draggedId || draggedId === targetId || isIntoOwnSubtree(targetParentId)) {
@@ -378,9 +356,6 @@ export default function LayerStack({
     onDragStart, onDragOver, onDragLeave, onDrop, onDragEnd: clearDrag,
   })
 
-  /* Recursive container contents. Each level wraps in a `-nest` ul, so the
-   * indent compounds one chevron slot per depth; collapse, selection and drag
-   * are id-keyed, so they work identically at every depth. */
   const renderChildren = (parent) => (
     <ul className="flex flex-col kol-layer-stack-nest">
       {[...parent.children].reverse().map((child) => (
@@ -396,8 +371,6 @@ export default function LayerStack({
 
   return (
     <div className={`kol-layer-stack flex flex-col min-h-[240px] ${className}`.trim()} data-layer-stack="true">
-      {/* Figma frame model: Canvas is the container, every layer nests one
-        * step inside it; container children one more. */}
       <ul className="flex flex-col pb-3 px-2 pt-3">
         <li>
           <CanvasRow
@@ -418,9 +391,6 @@ export default function LayerStack({
         ))}
       </ul>
 
-      {/* Footer only exists while a multi-selection can be grouped — add
-        * lives in the panel's tab row (AddLayerButton), delete is the
-        * consumer's keymap. */}
       {onGroup && layerSelectionCount >= 2 && (
         <div className="mt-auto flex items-center gap-2 px-3 h-10 border-t border-ui-line">
           <Tooltip label={`Group ${layerSelectionCount} selected layers`}>

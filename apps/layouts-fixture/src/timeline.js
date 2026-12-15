@@ -1,6 +1,3 @@
-/* VOYAGER's project in time — the Field Manual 2027 brief's schedule (documents/field-manual-brief.md) as kol-atlas's
- * parseProject milestones, for kol-component's TimeSet (TimeSetAndSiteRailFade, 2026-10-29). Invented, like the rest of
- * the fixture. It runs from the last week of October 2026 so the Today line has somewhere to stand. */
 export const VOYAGER_MILESTONES = [
   {
     id: 'm1', title: 'M1 Survey', when: '26 Oct – 20 Nov 2026',

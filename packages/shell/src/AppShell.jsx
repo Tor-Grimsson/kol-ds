@@ -161,19 +161,12 @@ import { TABBAR_H, TABBAR_PILL_H, TABBAR_PILL_INSET, MastheadContext, RAIL_PRESE
  *                                        Bare and with ⌥, ignored while typing in a field. Needs
  *                                        `settingsPath`; alone it does nothing.
  */
-/* the physical-key name for a bound character. Only the keys people actually
- * bind — a full layout table would be a lie about coverage. */
 const CODE_FOR_KEY = {
   ',': 'Comma', '.': 'Period', '/': 'Slash', ';': 'Semicolon', "'": 'Quote',
   '[': 'BracketLeft', ']': 'BracketRight', '\\': 'Backslash', '`': 'Backquote',
   '-': 'Minus', '=': 'Equal',
 }
 
-/* A STABLE DEFAULT (ShellDrawerOpenOnUnstableDep, kol-mirror 2026-09-01 —
- * found by the user on his phone): `drawerOpenOn = []` in the signature was a
- * fresh array every render, and it sat in an effect's deps, so the route effect
- * re-ran on every render and closed the drawer straight after every tap. The
- * trigger did nothing on every consumer taking the default. */
 const NO_PATHS = []
 
 export default function AppShell({
@@ -209,11 +202,9 @@ export default function AppShell({
   masthead,
   children,
 }) {
-  /* the rail's rest — hidden on first paint when `railHidden` says so, never a frame late */
   const [navHidden, setNavHidden] = useState(!!railHidden)
   const coarse = useTouchPrimary()
 
-  /* DRAWER MODE. A width query, not a pointer one — see `drawerBelow`. */
   const [narrow, setNarrow] = useState(
     () => typeof window !== 'undefined' && window.matchMedia(`(max-width: ${drawerBelow - 1}px)`).matches,
   )
@@ -225,19 +216,13 @@ export default function AppShell({
     mq.addEventListener('change', on)
     return () => mq.removeEventListener('change', on)
   }, [drawerBelow])
-  /* `shell` is AppShell's own default (the rail regardless); a Hub passes the preset's phone shape */
   const touch = touchProp ?? 'shell'
   const drawer = touch === 'drawer' && narrow
-  /* the bar steps aside on a tool's paths — no bar, no bar height; the rail stays off too (a phone has no rail) */
-  /* `pill` is the bar in TabsRow's pill shape (user 2026-10-23) — the same rows, the same More, floated off the edge */
   const barLike = touch === 'bar' || touch === 'pill' || touch === 'floats'
-  /* the preset's phone shape when the app did not say (AppHub passes it through) */
   const barAside = barLike && narrow && barHiddenOn.some((x) => (x === '/' ? currentPath === '/' : currentPath === x || currentPath?.startsWith(`${x}/`)))
   const bar = barLike && narrow && !barAside
-  /* THE TWO FLOATS: the bar is the top float, and the page is a column — the stage, then the Rail */
   const floats = bar && touch === 'floats'
   const floatClear = `${TABBAR_PILL_INSET + TABBAR_PILL_H + TABBAR_PILL_INSET}px`
-  /* the app's nav, and the page's own rows when it passes them — the app's nav then lives in the top float's More */
   const appNav = barItems ?? [...(items ?? []), ...(bottomItems ?? [])]
   const pageRows = floats && floatsProp?.items?.length ? floatsProp.items : null
   const [drawerOpen, setDrawerOpen] = useState(false)
@@ -249,21 +234,10 @@ export default function AppShell({
     return () => window.removeEventListener('keydown', onKey)
   }, [drawer, drawerOpen])
 
-  /* TOGGLING A DESTINATION (user 2026-08-30: "comma opens and closes the
-   * settings page, and clicking the icon in sidebar opens and clicking again
-   * closes"). The shell already owned two keyboard behaviours; this is a third
-   * of the same kind, and it was about to be written three times — fxr, mirror
-   * and monitor all render this page.
-   *
-   * The only new state is WHERE YOU CAME FROM. Navigation stays the consumer's
-   * (`onNavigate`); the shell just decides which path to hand back. `useRef`,
-   * not state: the return path must not re-render anything when it changes. */
   const returnPath = useRef(null)
   const toggleSettings = useCallback(() => {
     if (!settingsPath) return
     if (currentPath === settingsPath) {
-      /* nothing remembered (deep link straight onto /settings) → the mark, which
-       * is where the rail's first row goes anyway. Never a dead key. */
       onNavigate?.(returnPath.current ?? '/')
       returnPath.current = null
     } else {
@@ -275,13 +249,6 @@ export default function AppShell({
   useEffect(() => {
     if (!settingsKey || !settingsPath) return undefined
     const onKey = (e) => {
-      /* MATCH THE PHYSICAL KEY (SettingsToggleGestureConsumerSeam, kol-fxr
-       * 2026-08-30). Option rewrites `e.key` on macOS — **the chord for `,` is
-       * `≤`** — so an `e.key` comparison silently drops it while the bare key
-       * works, which is the worst way to fail. `e.code` is the same physical key
-       * either way; it is why the Option-digit handler above reads `Digit1…`
-       * rather than `¡ ™ £`. `e.key` still matches too, so a character with no
-       * entry in the table below is unaffected. */
       const wanted = CODE_FOR_KEY[settingsKey]
       if (!(e.key === settingsKey || (wanted && e.code === wanted)) || e.metaKey || e.ctrlKey) return
       const t = e.target
@@ -293,16 +260,8 @@ export default function AppShell({
     return () => window.removeEventListener('keydown', onKey)
   }, [settingsKey, settingsPath, toggleSettings])
 
-  /* the drawer's rule for a path — matched like the rail's active row */
   const opensOn = (p) => drawerOpenOn.some((x) => (x === '/' ? p === '/' : p.startsWith(x)))
 
-  /* the rail row for that path toggles too — one gesture, two ways to reach it.
-   * THE TAP DECIDES THE DRAWER, not only the route change
-   * (ShellDrawerCloseOnSamePath, kol-monitor 2026-09-02): a step whose path is
-   * the one already shown — Create tapped on /create, "new case" — changes no
-   * pathname, so the route effect below never fires and the drawer stayed open
-   * over the page. The tap itself now sets the drawer to that path's rule;
-   * `drawerOpenOn` steps stay open, every other step closes it, same path or not. */
   const navigate = useCallback(
     (path, ...rest) => {
       if (drawer) setDrawerOpen(opensOn(path))
@@ -312,69 +271,28 @@ export default function AppShell({
     [settingsPath, toggleSettings, onNavigate, drawer, drawerOpenOn], // eslint-disable-line react-hooks/exhaustive-deps
   )
 
-  /* THE ROUTE CHANGE MEANS THE OPPOSITE IN EACH MODE. For `railToggleKey` the
-   * rail comes back on every navigation (ShellHomeSystem, 2026-08-27); for a
-   * drawer, tapping a destination must CLOSE it. The old unconditional
-   * `setNavHidden(false)` also made `navHidden` unusable as a consumer seam —
-   * child effects run before parent effects, so a consumer hiding the rail on a
-   * path change was overwritten in the same commit. */
-  /* …unless the destination is one where nav IS the page (`drawerOpenOn`):
-   * there the entry OPENS it. Runs on mount, on the collapse and on navigation
-   * alike — `drawer` is a dep — so a phone arriving on home gets the rail. */
-  /* Keyed on the BOOLEAN, not the array: a consumer's inline `['/']` is a new
-   * identity every render too (the showcase set passes one), and the effect
-   * must fire on route entry only — never on a re-render, or it undoes the tap. */
-  /* …and the entry lands on the rail's REST, not always on shown (HubSignedOutGutterAndSeams, 2026-10-29): `railHidden`
-   * keeps it hidden on entry, and the prop flipping (signing in) moves the rail to the new rest on the spot */
   const opensHere = opensOn(currentPath)
   useEffect(() => {
     if (drawer) setDrawerOpen(opensHere)
     else setNavHidden(!!railHidden)
   }, [currentPath, drawer, opensHere, railHidden])
 
-  /* THE WASH ALSO GOES ON THE ROOT (2026-08-30). It is set on the content
-   * wrapper below, which every page inherits — but a PORTALLED surface does
-   * not: `.kol-dd-panel` renders at document.body, so it read the fallback
-   * `transparent` while its own trigger, inside the shell, took the wash. The
-   * two halves of one connected control rendered at different values, which is
-   * exactly what the user saw. Anything floating over the page is still ON the
-   * page as far as this film is concerned. */
   useEffect(() => {
     const root = document.documentElement
     if (pageWash == null) { root.style.removeProperty('--kol-shell-page-wash'); return undefined }
     root.style.setProperty('--kol-shell-page-wash', pageWash)
     return () => root.style.removeProperty('--kol-shell-page-wash')
   }, [pageWash])
-  /* the rail keys — `\` expand ↔ collapse (the app rail's own grab toggle, through `railToggle`), `⇧\` hide ↔ show */
   const railToggle = useRef(null)
-  /* the rail's state when it hid — showing returns it open or collapsed, as it was (FloatLayout's `lastShown`) */
   const wasOpen = useRef(false)
   useRailKeys(railKeys ?? (railToggleKey ? { hide: railToggleKey } : undefined), {
     onCollapse: () => { if (!navHidden) railToggle.current?.() },
     onHide: () => { if (!navHidden) wasOpen.current = !!railToggle.current?.open; setNavHidden(!navHidden) },
   })
-  /* runs after the remounted rail's own effect (children first), so the snap lands on the live rail */
   useEffect(() => {
     if (!navHidden && wasOpen.current) railToggle.current?.snap?.(true)
   }, [navHidden])
 
-  /* Option+digit → the rail ROW in that position (never while typing).
-   *
-   * THE MARK IS ROW 1 (AppShellNavKeysHomeFirst, kol-monitor 2026-08-28 — user:
-   * "alt 1 skips home and goes straight to 2"). 0.12.0 navigated to
-   * `items[n - 1]`, but the rail's first row is the LOGOMARK, which `NavRail`
-   * renders above the items and wires to '/'. So ⌥1 landed on the second step
-   * and every key after it was off by one, with Home having no key at all —
-   * against the sentence that asked for the feature, quoted in the prop's own
-   * docblock above: "make command or alt 1234 go from HOME 1 2 3 4". Home was
-   * position 1 in the ask; the implementation counted a list it was never in.
-   *
-   * With a `logomark`, the order is the order you see: the mark, then the items.
-   * Without one, `items[n - 1]` exactly as before, so an app that renders no
-   * mark is untouched. */
-  /* …and the BOTTOM rows after them (the Hub, 2026-09-26): the rail read top to bottom,
-   * Settings included. kol-fxr kept a local ⌥-digit handler for exactly this — its ⌥6 is
-   * Settings — and monitor and mirror kept theirs; three copies of one key map. */
   const navPaths = (logomark ? ['/'] : []).concat([...(items ?? []), ...(bottomItems ?? [])].map((i) => i?.path)).filter(Boolean)
   useEffect(() => {
     if (!navKeys) return undefined
@@ -393,31 +311,19 @@ export default function AppShell({
   }, [navKeys, navPaths.join('\u0000'), navigate]) // eslint-disable-line react-hooks/exhaustive-deps
 
   let wantsDesktop = false
-  try { wantsDesktop = typeof localStorage !== 'undefined' && localStorage.getItem('kol-desktop') === '1' } catch { /* storage blocked */ }
-  /* the wash variable rides the bare wrapper too (custom properties inherit
-   * through `display: contents`); there is no box here to paint the back on */
+  try { wantsDesktop = typeof localStorage !== 'undefined' && localStorage.getItem('kol-desktop') === '1' } catch {   }
   if (touch === 'bare' && coarse && !wantsDesktop) return <div className="kol-app-shell contents" style={{ '--kol-shell-page-wash': pageWash }}>{children}</div>
 
   return (
     <MastheadContext.Provider value={masthead}>
     <NavHiddenContext.Provider value={{ navHidden, setNavHidden }}>
       <SettingsToggleContext.Provider value={toggleSettings}>
-      {/* `kol-app-shell` = the app tier: neutral ::selection (kol-theme).
-        * A hidden rail zeroes the live width token, so the content's own
-        * margin closes with it — one variable, both sides. */}
       <div
         className="kol-app-shell min-h-dvh bg-surface-primary"
-        /* A DRAWER ZEROES THE TOKEN TOO. Off-canvas means the content owns the
-         * whole viewport, so the same one variable that closes the content's
-         * margin for `navHidden` closes it here — the rail then takes its own
-         * `--kol-shell-drawer-width` rather than this token. */
         data-rail-drawer={drawer ? (drawerOpen ? 'open' : 'closed') : undefined}
         style={navHidden || drawer || bar || barAside ? { '--kol-shell-rail-width': '0px' } : undefined}
       >
       {touch === 'overlay' && <TouchDeviceOverlay appName={appName} />}
-      {/* THE TRIGGER SHIPS HERE, not in every consumer's page header — the rail
-        * is the shell's, so the only way to reach it is too. Hamburger closed,
-        * × open; 32px square clears the 24px touch floor. */}
       {drawer && (
         <Button
           variant="nav"
@@ -430,9 +336,6 @@ export default function AppShell({
         />
       )}
       {drawer && drawerOpen && (
-        /* A BUTTON, not a div (the OverlayScrimTapDismiss line, 2026-09-01):
-         * iOS Safari does not bubble tap-clicks from non-interactive elements,
-         * and this scrim exists ONLY on touch devices. */
         <button
           type="button"
           aria-label="Close navigation"
@@ -451,7 +354,6 @@ export default function AppShell({
           bottomItems={bottomItems}
           logomark={logomark}
           currentPath={currentPath}
-          /* the rail routes through `navigate`, so its settings row toggles like the key */
           onNavigate={navigate}
           iconComponent={iconComponent}
           drawer={drawer}
@@ -461,26 +363,13 @@ export default function AppShell({
           toggleRef={railToggle}
         />
       )}
-      {/* THE BACK OF THE BACK — surface-primary, always, in every app; the
-        * page paints its wash over it (ShellPageWash). */}
-      {/* the margin IS the rail's live width, so the content is pushed
-        * through the drag and the snap (RailFlatGrabOpen) */}
-      <div className="bg-surface-primary min-w-0" style={{ marginLeft: `var(--kol-shell-rail-width)`, '--kol-shell-page-wash': pageWash, /* `bar` pads the page by its height; `pill` FLOATS OVER the page (user 2026-10-23: *"why doesn't it overlay the bottom"*) —
-       * no pad, the page runs under it, and `--kol-shell-bar-clear` is what a scroll region's last row and a fixed foot clear */
+      <div className="bg-surface-primary min-w-0" style={{ marginLeft: `var(--kol-shell-rail-width)`, '--kol-shell-page-wash': pageWash,
       ...(bar && touch === 'bar' && { '--kol-shell-bar-h': `calc(${TABBAR_H}px + env(safe-area-inset-bottom, 0px))`, paddingBottom: 'var(--kol-shell-bar-h)' }),
       ...(bar && touch === 'pill' && { '--kol-shell-bar-h': '0px', '--kol-shell-bar-clear': `calc(${TABBAR_PILL_H + TABBAR_PILL_INSET}px + env(safe-area-inset-bottom, 0px))` }), ...(barAside && { '--kol-shell-bar-h': '0px' }), ...(floats && { '--kol-shell-bar-h': '0px' }) }}>
         {floats ? (
           <div className="relative h-dvh">
-            {/* THE STAGE OWNS THE PAGE'S GROUND (PhoneTwoFloatLayout): it paints the wash under the top float too and hands
-              * the page `transparent` — PageLayout's rule (kol-components-shell.css), one owner per pixel, no band under the float */}
-            {/* the stage starts at y=0, UNDER the status bar and the top float — no band (FloatsOverlayNoBands, kol-fxr 2026-11-03) */}
-            {/* the stage is the whole screen and never resizes: the Rail OVERLAYS it, so opening, closing or dragging the Rail
-              * leaves the stage's box alone (FloatsRailOverlaysShadow, kol-fxr 2026-11-03); `isolate` keeps the stage's own
-              * stacking under the Rail */}
             <div className="isolate h-full overflow-y-auto" style={{ background: pageWash ?? undefined, '--kol-shell-page-wash': pageWash ? 'transparent' : undefined, '--kol-shell-bar-h': floatClear }}>{children}</div>
             {floatsProp?.rail != null && (
-              /* the Rail's rows run UNDER the transport float; the clear is an absolute spacer past the last row, so it adds
-               * scroll range (the last row scrolls clear) but no height — no band while unscrolled (FloatsOverlayNoBands) */
               <div className="absolute inset-x-0 bottom-0 overflow-y-auto bg-surface-primary shadow-[var(--kol-shadow-rail-up)]" style={{ maxHeight: floatsProp.railHeight ?? '50dvh' }}>
                 <div className="relative">{floatsProp.rail}<div aria-hidden className="pointer-events-none absolute inset-x-0 top-full" style={{ height: `calc(${floatClear} + env(safe-area-inset-bottom, 0px))` }} /></div>
               </div>

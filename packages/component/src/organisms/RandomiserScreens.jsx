@@ -18,15 +18,12 @@ import Rail from './Rail.jsx'
  */
 const WIDTH = 'min(var(--kol-modal-w), calc(100vw - var(--kol-spacing-8)))'
 
-/* a touch device, or a window under 768, takes the bottom rail */
 const NARROW = '(max-width: 767px), (pointer: coarse)'
 const subscribe = (cb) => { const mq = window.matchMedia(NARROW); mq.addEventListener('change', cb); return () => mq.removeEventListener('change', cb) }
 export const useSheetFrame = () => useSyncExternalStore(subscribe, () => window.matchMedia(NARROW).matches, () => false)
 
-/* a swipe down past this closes a bottom Rail; under it the Rail settles back */
 const SWIPE_CLOSE = 80
 
-/* a card pauses the transport while it is up */
 function useSheetChrome(transport) {
   useEffect(() => {
     if (!transport) return undefined
@@ -36,8 +33,6 @@ function useSheetChrome(transport) {
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 }
 
-/* the head's swipe: it follows the finger down, and past SWIPE_CLOSE closes. The pointer is captured only once it moved,
-   so a tap on the head's Back stays a click */
 function useSwipeDown(onClose) {
   const [dy, setDy] = useState(0)
   const d = useRef({ y: null, id: null, moved: false })
@@ -66,13 +61,11 @@ function ScreenCard({ title, onBack, onClose, onLeave, onSheet, cap, children })
   const phone = useSheetFrame()
   const esc = useRef(null); esc.current = onBack ?? onClose ?? onLeave
   useEffect(() => {
-    /* the media picker or a menu over the card takes its own Escape */
     const onKey = (e) => { if (e.key === 'Escape' && document.querySelectorAll('[data-kolbox-overlay]').length <= 1) { e.preventDefault(); esc.current?.() } }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
   const [dy, swipe] = useSwipeDown(onClose)
-  /* the host stands the stage on the Rail's height */
   const railRef = useRef(null)
   useEffect(() => {
     const el = railRef.current
@@ -92,7 +85,6 @@ function ScreenCard({ title, onBack, onClose, onLeave, onSheet, cap, children })
       </div>
     )
     return createPortal(
-      /* the sheet and its scrim end above a phone tab bar when one is on screen (`--kol-phone-nav-clear`, set by the theme while the bar is mounted), so the bar stays tappable */
       <div data-kolbox-overlay="modal" className="fixed inset-x-0 top-0 bottom-(--kol-phone-nav-clear,0px) z-50 flex flex-col justify-end bg-(--kol-fg-ab-24)" onClick={(e) => { if (e.target === e.currentTarget) onClose?.() }}>
         <div ref={railRef} className="flex min-h-0 flex-col" style={{ maxHeight: cap, ...(dy ? { transform: `translateY(${dy}px)` } : {}) }} data-randomiser-card="">
           <Rail mode="docked" side="bottom" aria-label={title ?? 'Randomiser'} header={head} className="w-full! min-h-0">
@@ -116,7 +108,6 @@ function ScreenCard({ title, onBack, onClose, onLeave, onSheet, cap, children })
   )
 }
 
-/* a row: the glyph and the label on the left; `leads` (it opens another list) adds the chevron at the right */
 export const ScreenRow = ({ icon, label, tone = 'secondary', leads = false, onClick }) => (
   <Button tone={tone} className="w-full justify-start!" iconLeft={icon} onClick={onClick}>
     <span className="min-w-0 truncate">{label}</span>
@@ -125,7 +116,7 @@ export const ScreenRow = ({ icon, label, tone = 'secondary', leads = false, onCl
 )
 const Rows = ({ children }) => <div className="flex flex-col gap-2">{children}</div>
 
-/** EntryScreen — the opening card: "Randomiser", Generate, Effects. */
+/** EntryScreen — The randomiser's opening card. the opening card: "Randomiser", Generate, Effects. */
 export function EntryScreen({ onGenerate, onEffects, onDismiss, onLeave, onSheet, cap }) {
   return (
     <ScreenCard title="Randomiser" onClose={onDismiss} onLeave={onLeave} onSheet={onSheet} cap={cap}>
@@ -138,7 +129,7 @@ export function EntryScreen({ onGenerate, onEffects, onDismiss, onLeave, onSheet
 }
 
 /**
- * CategoryScreen — the generator list: `generators` (the host's entries, each `{ label }`), each drawn with `iconOf(entry)`
+ * CategoryScreen — The randomiser's generator list. the generator list: `generators` (the host's entries, each `{ label }`), each drawn with `iconOf(entry)`
  * (else the square), then Generate (`onPick({ label: 'Generate', generate: true })`), then Insert image or video when
  * `onInsert` is given.
  */
@@ -156,7 +147,7 @@ export function CategoryScreen({ generators = [], iconOf, onPick, onInsert, onBa
 }
 
 /**
- * EffectScreen — Add effect: the `categories` (`[{ id, label, filters: [{ id, label }] }]`), then a category's effects;
+ * EffectScreen — The randomiser's effect picker. Add effect: the `categories` (`[{ id, label, filters: [{ id, label }] }]`), then a category's effects;
  * Back unwinds one level, then closes. `onPick(effectId)`.
  */
 export function EffectScreen({ categories = [], onPick, onBack, onLeave, cap, transport }) {
@@ -175,7 +166,7 @@ export function EffectScreen({ categories = [], onPick, onBack, onLeave, cap, tr
 }
 
 /**
- * SourceScreen — Effects' first step, the media it works on: From library (`onLibrary`), Upload (`onFile(file)`, the
+ * SourceScreen — The media an effect works on. Effects' first step, the media it works on: From library (`onLibrary`), Upload (`onFile(file)`, the
  * picked image or video), Camera (`onCamera()`, a promise; refused or missing, the browser's words show under the rows and
  * the step stays), then Back.
  */

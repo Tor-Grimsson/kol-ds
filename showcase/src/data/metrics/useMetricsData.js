@@ -1,10 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 
-/* Showcase adaptation (the ONLY change from the monorepo source): the live
- * deploy wires /api/metrics(-repo/-sanity/-deploys/-b2); the showcase has no
- * backend, so MOCK short-circuits every fetch and the *_FALLBACK data renders
- * — same shape as the real responses. Flip to false in an app that serves
- * the APIs. (Was `import.meta.env.DEV` in the monorepo.) */
 import { DEMO, DEMO_HOST_SUMMARY } from './demo-data.js'
 import {
   RANGES,
@@ -16,12 +11,6 @@ import {
 } from '@kolkrabbi/kol-dashboards'
 const MOCK = true
 
-// =============================================================================
-// Constants + formatters — now owned by @kolkrabbi/kol-dashboards.
-// Re-exported here so existing consumers (Home.jsx imports `timeAgo`) keep
-// resolving them from this module.
-// =============================================================================
-
 export { RANGES, DEPLOY_STATE_COLORS, DEPLOY_STATE_LABELS, TYPE_COLORS, formatB2Size, timeAgo }
 
 export const durationBuckets = [
@@ -32,10 +21,6 @@ export const durationBuckets = [
   { range: '2-5m', count: 0, percentage: 0 },
   { range: '5m+', count: 0, percentage: 0 },
 ]
-
-// =============================================================================
-// Fallbacks
-// =============================================================================
 
 export const SITE_FALLBACK = {
   visitors: { today: '—', delta: 'loading...' },
@@ -75,10 +60,6 @@ export const B2_FALLBACK = {
   buckets: [],
 }
 
-// =============================================================================
-// Hook
-// =============================================================================
-
 function playDing() {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)()
@@ -112,13 +93,13 @@ function writeHostToUrl(host) {
 
 export default function useMetricsData(initialRange = '30d') {
   const [range, setRange] = useState(initialRange)
-  const [host, setHostState] = useState(readHostFromUrl) // null = All hosts; init from URL
+  const [host, setHostState] = useState(readHostFromUrl)
   const setHost = useCallback((next) => {
     setHostState(next)
     writeHostToUrl(next)
   }, [])
-  const [allData, setAllData] = useState(MOCK ? DEMO.site : SITE_FALLBACK)   // unfiltered — source of truth for host pills
-  const [filteredData, setFilteredData] = useState(null)  // null when host === null; else scoped to host
+  const [allData, setAllData] = useState(MOCK ? DEMO.site : SITE_FALLBACK)
+  const [filteredData, setFilteredData] = useState(null)
   const [projectData, setProjectData] = useState(MOCK ? DEMO.project : PROJECT_FALLBACK)
   const [sanityData, setSanityData] = useState(MOCK ? DEMO.sanity : SANITY_FALLBACK)
   const [deploys, setDeploys] = useState(MOCK ? DEMO.deploys : [])
@@ -127,7 +108,6 @@ export default function useMetricsData(initialRange = '30d') {
   const prevLatestDeployId = useRef(null)
   const prevLatestDeployState = useRef(null)
 
-  // Unfiltered /api/metrics — refetches on range change. Populates allData.
   useEffect(() => {
     if (MOCK) return
     const r = RANGES.find(r => r.id === range)
@@ -139,7 +119,6 @@ export default function useMetricsData(initialRange = '30d') {
       .catch(e => setError(e.message))
   }, [range])
 
-  // Filtered /api/metrics?host=X — only runs when a specific host is selected.
   useEffect(() => {
     if (MOCK) return
     if (!host) { setFilteredData(null); return }
@@ -196,12 +175,8 @@ export default function useMetricsData(initialRange = '30d') {
     return () => clearInterval(interval)
   }, [])
 
-  // Host filter pills are always derived from the unfiltered fetch, so they
-  // remain stable regardless of the currently-selected host.
   const allHosts = allData.topHosts || []
 
-  // Per-host visitor summaries. MOCK serves the demo map; a live app would
-  // populate this from /api/metrics-summary in its own adapter.
   const hostSummaries = MOCK ? DEMO_HOST_SUMMARY : {}
 
   return {

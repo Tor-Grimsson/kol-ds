@@ -2,7 +2,6 @@ import { DashStackedBarCard } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'md'
 
-// Inline fixture — per-day mix of new/returning/bounced (win/draw/loss).
 const data = [
   { win: 52, draw: 34, loss: 19, total: 105 },
   { win: 61, draw: 39, loss: 22, total: 122 },

@@ -1,6 +1,6 @@
 /* taxonomy-ok: canvas chrome beside SelectionOverlay — fixed accent dots, no KOL part nested */
 /**
- * OverlayLineSwell — Line Swell's drag handles over its canvas, from kol-fxr's `editor/labs/LineSwellHandles.jsx`
+ * OverlayLineSwell — Line Swell's drag handles on the canvas. Line Swell's drag handles over its canvas, from kol-fxr's `editor/labs/LineSwellHandles.jsx`
  * (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.14): the solid cut's move and turn, pinch's pole, the gradient's two
  * stops, each a 12 px accent dot fixed to the screen point the host hands in. Draws only: the host maps the board onto
  * the canvas, follows the pointer and writes the controls.

@@ -21,11 +21,14 @@ tags:
   - domain/dashboards
   - domain/layout
 related:
+  - "[[../03-components/families/06-dashboard|Dashboard family]]"
   - "[[../00-overview/01-package-topology|package topology]]"
   - "[[08-chess-system|chess system]]"
 ---
 
 # Dashboards system — `@kolkrabbi/kol-dashboards`
+
+The parts, pictured in both Styles: [[../03-components/families/06-dashboard|Dashboard family]].
 
 The dashboards / analytics system — hand-rolled SVG visualisations (**no d3**), a card family, a responsive grid, and the composed `MetricsDashboard`. Lifted out of `kol-component` on 2026-07-09 because it's consumed by every repo with a metrics/analytics view and versions on its own cadence.
 
@@ -71,7 +74,9 @@ What apps/metric drew itself, now exported with props for its data and no baked 
 
 Also exported: `formatCount` · `formatDuration` · `formatRange` · `formatBucket` · `formatTick` (the series formatters) and `REGION_NAMES` (ISO 3166-2 code to name).
 
-### The float cards (0.10.0 — the float style, W7)
+### The Workbox cards (0.10.0; off float in 0.22.0)
+
+**Since kol-dashboards 0.22.0 (plan-2026-12-13-component-families 6.1):** the card ground (`_shared/card.js`) is radius 4 on the field fill with the focus ring, chips are `Tag`, and type is the Style-following `kol-mono-*`, so under Kolbox it draws the sans. The float recipe below is the history.
 
 The float look on the card set and the card kinds the exploration added (float-everything W7 rows 95–114, 2026-11-04; the gap map in style-float--kol-ds-ui). One recipe, worn inline from kol-theme ≥ 0.211.0: a 20 sheet (`--kol-app-menu-r`) on the secondary surface, no rim, Inter through the `kol-float-*` roles with JetBrains Mono for numbers, a sunken pill or field in `--kol-app-well`, selection at fg-16, hover fg-08, the 2px `--kol-app-focus` ring. Rows a group card holds are `TaskCard size="sm"`; the live dot in `LiveCard` is drawn inline until W2's `LiveDot` lands.
 
@@ -81,19 +86,13 @@ The float look on the card set and the card kinds the exploration added (float-e
 | `StatTiles variant="float"` | items add `spark` (numbers) · `size` lg \| sm · `selected` + `onSelect` | lg: label · value in mono 32 · `delta` + `note` with a `Sparkline` right; sm: label left, value in Inter 24 right, the window in mono under |
 | `RankedList variant="float"` | as the default | the rows in Inter, the share bar at the 8 list round, fg-16 on hover |
 | `SectionHead` | `title` · `count` · `meta` · `description` · `value` · `controls` · `collapsedV` · `onCollapseV` · `tabs` + `tab` + `onTab` | a float card's head — Card float draws it; exported for a card with its own body; `tabs` is the editor card's tab row |
-| `FoldedHead` | `title` · `count` · `onClick` | a collapsed card's heading as a 40 pill with ⌄ (12) |
 | `TaskCard` | `title` · `group` · `date` · `chip` · `done` + `onToggle` · `selected` · `onClick` · `size` lg \| sm | a task: checkbox, title, group, the date pill; sm is a group's row with a date or a size chip |
 | `SourceCard` | `code` · `title` · `meta` · `status` · `message` · `detail` · `action` + `onAction` · `children` | a connected source and its state; a healthy one lists its items (`meta` "4 items", rows as `children`) |
 | `CaptureCard` | `image` \| `src` · `title` · `meta` · `onPrev` · `onNext` · `action` + `onAction` · `onOpen` | a captured screen: the image at 5:3, title, age, →; no image = a text capture with ← → and an action ("Archive") in a row under the meta |
 | `KanbanColumn` | `title` · `count` · children | a board lane in the well holding cards |
 | `ProjectCard` | `eyebrow` · `status` · `title` · `description` · `progress` (`{ label, pct, note }`) · `action` + `onAction` | a project: eyebrow + status, name, line, the 6px completion line, one action |
-| `LinkCard` | `title` · `meta` · `href` \| `onClick` | an outbound link as a 66 row with ↗ |
-| `CoverTile` | `cover` \| `src` · `title` · `author` · `width` (192) · `onClick` | a book as its 5:7 jacket with the caption under |
 | `ContinueCard` | `cover` \| `src` · `eyebrow` · `title` · `author` · `page` · `pct` · `resume` + `onResume` · `lastRead` | pick the book up: cover, chapter, title, progress, resume |
-| `AssetRow` | `thumb` \| `src` · `name` · `meta` · `selected` · `onSelect` | an asset as a 54 row: thumbnail, name, meta, ✓ |
 | `LiveCard` | `label` · `value` · `unit` · `peak` · `insight` · `note` | right now: live dot, the count, the peak badge, one insight |
-| `NoteCard` | `eyebrow` · children · `onClick` | a reading note with its page |
-| `PositionBlock` | `eyebrow` · `title` · `page` · `pct` · `onClick` | the saved place: chapter, page, the 4px line |
 
 ### Cards (the older family)
 

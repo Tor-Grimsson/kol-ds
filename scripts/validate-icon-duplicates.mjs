@@ -27,28 +27,23 @@ const BASELINE = join(dirname(fileURLToPath(import.meta.url)), 'icon-duplicates-
 const argSrc = process.argv.indexOf('--src')
 const SRC = argSrc > 0 ? process.argv[argSrc + 1] : ICONS_SRC
 const N = 96
-/* tuned 2026-11-20 on the set as it was: pen-nib and pen-tool-02 0.966, color-swatch and swatch-book-02 0.982, crop and
- * crop-02 0.971; a different drawing of the same idea (pencil-simple and pencil-ferrule) 0.929, two clocks 0.897 */
-const REACH = 3     // px at 96: three quarters of a unit of the 24 grid
+const REACH = 3
 const MATCH = 0.95
-const SIG_GAP = 0.4  // the radii signatures of two equal drawings differ by less (prefilter only)
-const SIZE = 1.25   // two drawings of one drawing differ in size by less than a quarter (swatch-book-02 was 0.9 of color-swatch)
+const SIG_GAP = 0.4
+const SIZE = 1.25
 
 const errors = []
 const all = drawings(SRC)
-/* aliases.json (W20.1): his names that resolve to an icon; the target must exist and an alias never shadows a name */
 const ALIASES = existsSync(join(SRC, 'aliases.json')) ? JSON.parse(readFileSync(join(SRC, 'aliases.json'), 'utf8')) : {}
 for (const [name, target] of Object.entries(ALIASES)) {
   if (!all.has(target)) errors.push(`aliases.json ${name}: its icon "${target}" is not in the set`)
   if (all.has(name)) errors.push(`aliases.json ${name}: the name is already an icon; an alias never shadows one`)
 }
 
-/* ink pixels of one drawing, centred on their centroid and scaled to unit RMS radius, plus a distance field */
 async function ink(svg) {
   const thin = svg.replaceAll('currentColor', '#000').replace(/stroke-width="[^"]*"/g, 'stroke-width="0.6"')
   const { data } = await sharp(Buffer.from(thin), { density: 72 * N / 24 })
     .resize(N, N).ensureAlpha().extractChannel(3).raw().toBuffer({ resolveWithObject: true })
-  /* the edge of the ink, so a filled shape compares by its outline and a thin stroke by itself */
   const on = (x, y) => x >= 0 && y >= 0 && x < N && y < N && data[y * N + x] > 127
   const edge = new Uint8Array(N * N)
   const pts = []
@@ -60,25 +55,21 @@ async function ink(svg) {
   const cy = pts.reduce((s, p) => s + p[1], 0) / pts.length
   const r = Math.sqrt(pts.reduce((s, p) => s + (p[0] - cx) ** 2 + (p[1] - cy) ** 2, 0) / pts.length) || 1
   const q = pts.map(([x, y]) => [(x - cx) / r, (y - cy) / r])
-  /* chamfer distance field (3-4), in px */
   const dt = new Float32Array(N * N).fill(1e4)
   for (let i = 0; i < N * N; i++) if (edge[i]) dt[i] = 0
   const at = (x, y) => (x < 0 || y < 0 || x >= N || y >= N ? 1e4 : dt[y * N + x])
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) dt[y * N + x] = Math.min(dt[y * N + x], at(x - 1, y) + 1, at(x, y - 1) + 1, at(x - 1, y - 1) + 1.4, at(x + 1, y - 1) + 1.4)
   for (let y = N - 1; y >= 0; y--) for (let x = N - 1; x >= 0; x--) dt[y * N + x] = Math.min(dt[y * N + x], at(x + 1, y) + 1, at(x, y + 1) + 1, at(x + 1, y + 1) + 1.4, at(x - 1, y + 1) + 1.4)
-  /* rotation and flip invariant signature: the radii in 10 bins */
   const sig = new Array(10).fill(0)
   for (const [x, y] of q) sig[Math.min(9, Math.floor(Math.hypot(x, y) * 4))] += 1 / q.length
   return { q, cx, cy, r, dt, sig, n: pts.length }
 }
 
-/* the 16 poses: 8 turns of 45 degrees, each with and without a mirror */
 const POSES = []
 for (let k = 0; k < 8; k++) for (const f of [1, -1]) {
   const a = (k * Math.PI) / 4, c = Math.cos(a), s = Math.sin(a)
   POSES.push({ label: `${f < 0 ? 'mirrored, ' : ''}turned ${k * 45}`, m: [c * f, -s, s * f, c] })
 }
-/* the share of A's ink that lands within REACH of B's ink, A posed by m into B's frame */
 const cover = (A, B, m) => {
   let hit = 0
   for (const [x, y] of A.q) {
@@ -87,11 +78,10 @@ const cover = (A, B, m) => {
   }
   return hit / A.q.length
 }
-const inverse = ([a, b, c, d]) => [a, c, b, d]  // the poses are orthonormal: the inverse is the transpose
+const inverse = ([a, b, c, d]) => [a, c, b, d]
 
 const files = [...all.values()].filter((d) => d.set === 'interface' || d.set === 'editor' || d.set === 'signal')
 const ink_ = new Map()
-/* a line drawing is compared with line drawings, a solid with solids: a solid cut of a line icon is the rule, not a copy */
 const solid = (d) => filledShapes(d.svg).length > 0
 for (const d of files) { const v = await ink(d.svg); if (v) ink_.set(d.name, { ...v, solid: solid(d) }) }
 const names = [...ink_.keys()].sort()
@@ -111,7 +101,7 @@ for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++
 }
 
 let base = [], allowed = {}
-try { const b = JSON.parse(readFileSync(BASELINE, 'utf8')); base = b.pairs ?? []; allowed = b.allowed ?? {} } catch { /* none yet */ }
+try { const b = JSON.parse(readFileSync(BASELINE, 'utf8')); base = b.pairs ?? []; allowed = b.allowed ?? {} } catch {   }
 const key = (p) => `${p.a} ${p.b}`
 if (process.argv.includes('--write-baseline')) {
   writeFileSync(BASELINE, JSON.stringify({ written: '2026-11-20', allowed, pairs: pairs.map(key).filter((k) => !allowed[k]) }, null, 2) + '\n')

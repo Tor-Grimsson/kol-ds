@@ -7,9 +7,6 @@ import {
 } from '@kolkrabbi/kol-content'
 import { ContentCard, ContentRow, Tag } from '@kolkrabbi/kol-component'
 
-/* MIGRATED 2026-08-30 (ContentSetRetirement step 3): `ArticleCard` was dropped.
- * Its three sizes are `variant="article"` — hero/default on the CARD, `mini` on
- * the ROW, which is the shape it always was. */
 const Img = ({ src }) => <img src={src} alt="" className="h-full w-full object-cover" />
 const Tags = ({ list = [] }) =>
   list.map((t) => (
@@ -28,11 +25,6 @@ export const meta = {
 }
 export const stage = 'full'
 
-/* ─── Editorial imagery ─────────────────────────────────────────────────────
- * Real typeface-specimen photos from the KOL image library (served at
- * /samples/photos), cycled through the article's hero, figures, and card
- * thumbnails. `ph()` keeps its old signature so every call site is unchanged —
- * it ignores its args and hands back the next image in the set. */
 const KOL_IMAGES = Array.from({ length: 7 }, (_, i) => `/samples/photos/tt-0${i + 1}.jpg`)
 let _phi = 0
 const ph = () => KOL_IMAGES[_phi++ % KOL_IMAGES.length]
@@ -42,7 +34,6 @@ const mastheadArt = ph('FIG.00 — the fixed grid', '#15151a', '#30303a')
 const figCode = ph('FIG.01 — measuring the em', '#181820', '#2c2c38')
 const videoStill = ph('REEL — cursor drift, 24s', '#12121a', '#26262f')
 
-/* ─── The article body, as a plain block array (NOT Sanity Portable Text) ─── */
 const body = [
   {
     type: 'paragraph',
@@ -147,7 +138,6 @@ const body = [
   { type: 'caption', text: 'All measurements are advance widths, not point sizes — the grid is the ruler.' },
 ]
 
-/* ─── Card index fixtures ──────────────────────────────────────────────────*/
 const featured = {
   label: 'Featured',
   meta: ['Typography', '8 min'],
@@ -214,10 +204,6 @@ const more = [
   },
 ]
 
-/* The STACK blog/editorial apparatus: a full-bleed StackHero, then the article
- * masthead (ArticleHeader), the portable-text body rendered by
- * PortableTextRenderer, and a card index built from the one ArticleCard family
- * (hero + default grid + mini list). Self-providing — all fixtures inline. */
 export default function StackBlogSet() {
   return (
     <div className="pb-24">

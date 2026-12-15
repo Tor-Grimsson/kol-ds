@@ -3,7 +3,7 @@ title: App anatomy
 type: reference
 status: draft
 created: 2026-09-26
-updated: 2026-12-05
+updated: 2026-12-15
 description: An app's six layers, engine to fixture
 aliases:
   - app anatomy
@@ -30,9 +30,12 @@ related:
   - "[[../../operations/07-apps-tier/INDEX|apps tier]]"
   - "[[23-website-frame|Website frame]]"
   - "[[17-rail-and-overlay|rail and overlay]]"
+  - "[[29-chassis|Chassis]]"
 ---
 
 # App anatomy
+
+This page is about the AppHub frame: monitor, mirror, the Hub and the small tools. An app with a Home and an editor, as fxr, Folio and chess have, stands in the [[29-chassis|Chassis]].
 
 The vocabulary for talking about a KOL app (user ruling 2026-09-26). Four layers, each inside the one above it. **Status: draft** — the table was refined against the monitor, mirror and fxr code on 2026-09-26 and the Hub shipped as `AppHub`; it stays draft until `apps/hub` is reviewed.
 
@@ -86,6 +89,7 @@ Every page that fits AppShell, from `showcase/src/nav/placements.js` (the list a
 | `CatalogFile` | fits, placed for review |
 | `CatalogLibrary` | fits, placed for review |
 | `CatalogHome` | fits, placed for review |
+| `CatalogSearch` | fits, placed for review |
 | `SettingsScaffold` | fits, placed for review |
 | `EditorShell` | fits, placed for review |
 | `MediaLibrary` | runs here today |

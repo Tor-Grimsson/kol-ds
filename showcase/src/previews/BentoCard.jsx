@@ -7,11 +7,6 @@ const photo = (a, b) =>
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="600" height="400" fill="url(#g)"/><circle cx="300" cy="200" r="120" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/></svg>`,
   )}`
 
-/* Hover a card (fine pointer): the scrim + subtitle + description + CTA fade in
- * over the always-visible title, and the card tilts toward the pointer on
- * shared `useTilt` springs. Coarse-pointer or reduced-motion visitors get the
- * same cards, static and fully revealed. The last cell has no `src`, so it
- * falls back to AssetPlaceholder. */
 export default function BentoCardPreview() {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-[820px]">
@@ -28,6 +23,13 @@ export default function BentoCardPreview() {
           console.log('SPA navigate →', e.currentTarget.getAttribute('href'))
         }}
       />
+    </div>
+  )
+}
+
+export function examples() {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-[820px]">
       <BentoCard
         className="h-72"
         src={photo('#0f3d3a', '#0a1512')}

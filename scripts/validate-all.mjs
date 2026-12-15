@@ -29,8 +29,6 @@ const GATES = [
   ['foundations', 'validate-foundations.mjs'],
   ['width', 'validate-width.mjs'],
   ['rails', 'validate-rails.mjs'],
-  /* rail-pages is NOT here (2026-10-01, user: "pnpm validate is not supposed to be a work BLOCKER"): it drives a browser
-   * through every rail, minutes per run. Run `pnpm validate:rail-pages` when rail or nav code changes. */
   ['frontmatter', 'sync-mdx-frontmatter.mjs'],
   ['references', 'validate-references.mjs'],
   ['drift', 'validate-drift.mjs'],
@@ -43,6 +41,8 @@ const GATES = [
   ['chapters', 'validate-chapters.mjs'],
   ['tags', 'validate-tags.mjs'],
   ['retirements', 'validate-retirements.mjs'],
+  ['theme-unused', 'scan-theme-unused.mjs'],
+  ['shadows', 'validate-shadows.mjs'],
   ['icon-cuts', 'extract-icon-cuts.mjs'],
   ['icon-tags', 'validate-icon-tags.mjs'],
   ['motion', 'validate-motion.mjs'],
@@ -50,6 +50,9 @@ const GATES = [
   ['dd-trigger', 'validate-dd-trigger.mjs'],
   ['skin-geometry', 'validate-skin-geometry.mjs'],
   ['colour-roles', 'validate-colour-roles.mjs'],
+  ['system', 'extract-system.mjs'],
+  ['families', 'extract-families.mjs'],
+  ['styles', 'extract-styles.mjs'],
   ['consumption', 'validate-consumption.mjs'],
   ['icon-ink', 'validate-icon-ink.mjs'],
   ['step-word', 'validate-step-word.mjs'],
@@ -62,14 +65,13 @@ const GATES = [
   ['views', 'validate-views.mjs'],
   ['helper-text', 'validate-helper-text.mjs'],
   ['public', 'validate-public.mjs'],
+  ['mirrors', 'validate-mirrors.mjs'],
+  ['tone-aliases', 'validate-tone-aliases.mjs'],
+  ['comments', 'count-comments.mjs'],
+  ['app-pages', 'validate-app-pages.mjs'],
 ]
 
-/* the frontmatter gate is the sync script in --check mode */
-/* `--check` is what makes a sweep script EXIT non-zero; without it props and
- * dd-trigger reported their violations to stdout and this runner read a green
- * status (found 2026-09-03: the props gate had carried one P2 since the day it
- * was written and `pnpm validate` never showed it — `pnpm validate:props` did). */
-const ARGS = { 'validate-colour-roles.mjs': ['--check'], 'sync-mdx-frontmatter.mjs': ['--check'], 'validate-retirements.mjs': ['--check'], 'extract-icon-cuts.mjs': ['--check'], 'validate-props.mjs': ['--check'], 'validate-dd-trigger.mjs': ['--check'], 'validate-skin-geometry.mjs': ['--check'] }
+const ARGS = { 'validate-colour-roles.mjs': ['--check'], 'extract-system.mjs': ['--check'], 'extract-families.mjs': ['--check'], 'extract-styles.mjs': ['--check'], 'sync-mdx-frontmatter.mjs': ['--check'], 'validate-retirements.mjs': ['--check'], 'extract-icon-cuts.mjs': ['--check'], 'validate-props.mjs': ['--check'], 'validate-dd-trigger.mjs': ['--check'], 'validate-skin-geometry.mjs': ['--check'], 'count-comments.mjs': ['--check'], 'scan-theme-unused.mjs': ['--check'], 'validate-shadows.mjs': ['--check'] }
 
 const results = []
 for (const [name, file] of GATES) {

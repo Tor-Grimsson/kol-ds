@@ -2,7 +2,6 @@ import { SettingsFieldMap } from '@kolkrabbi/kol-component'
 
 export const stage = 'sm'
 
-/* the field drawn as a strip under the preview — his FIELD MAP */
 export default function SettingsFieldMapPreview() {
   return (
     <div className="w-[248px] max-w-full">

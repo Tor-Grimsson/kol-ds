@@ -6,14 +6,6 @@ import OptionRow from '../molecules/OptionRow.jsx'
 import { ModalDialog } from '../molecules/Modal.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 
-/* WindowLayerEffects — the Layer Effects window, lifted from kol-fxr (editor/shell/windows/WindowLayerEffects.jsx,
-   plan-2026-12-08-ds-owns-the-ui 3.2): every effect listed, each with its on and off; add and remove on the ones that
-   stack; the selected row's controls on the right; Move up and Move down among its own kind; Scale with Object; Fill
-   Opacity; Close. 820 wide (`--kol-window-effects-w`). With no layer it draws nothing.
-   engine (the app's): `layer` the selected layer or null, `palette`, `patch(fields)` writes that layer (fxr: useLayerEdit
-   with history 'coalesce'), `LAYER_EFFECTS` [{ id, label, stack, params }], `layerEffectsOf(layer)` → effects,
-   `makeEffect(id, enabled)` → effect. `ParamList`: the component that draws an effect's controls, called with
-   { schema, layer, setProp, palette, flat, wide }. */
 export default function WindowLayerEffects({ onClose, engine, ParamList }) {
   const { layer } = engine
   if (!layer) return null

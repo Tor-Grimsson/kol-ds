@@ -6,9 +6,6 @@ export const stage = 'md'
 
 export const variants = ['rail', 'window']
 
-/* the Hub's settings rail on its own — what AppHub's Settings row and kol-workshop's `,` open: Settings · Shortcuts ·
- * About · Docs, the theme toggle and reset in the footer. `window` is the same tabs and rows in kol-fxr's settings window
- * (`frame="window"`), with Mode and Style in its Display section */
 const SHORTCUTS = [
   { section: 'Navigate', items: [{ id: 'settings', label: 'Settings', combo: ',' }, { id: 'sheet', label: 'Shortcuts', combo: 'S' }] },
 ]
@@ -24,7 +21,7 @@ export default function HubSettingsRailPreview({ variant = 'rail' }) {
   const [grid, setGrid] = useState(true)
   return (
     <>
-      <Button tone="grey" size="sm" onClick={() => setOpen(true)}>Open settings</Button>
+      <Button tone="primary" size="sm" onClick={() => setOpen(true)}>Open settings</Button>
       <HubSettingsRail
         frame={variant}
         open={open}

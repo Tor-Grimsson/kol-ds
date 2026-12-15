@@ -13,6 +13,13 @@ export default function EmptyStatePreview() {
         body="Select a layer on the canvas to edit its properties."
         footer="Blend modes and effects arrive with the compose milestone."
       />
+    </div>
+  )
+}
+
+export function examples() {
+  return (
+    <div className="flex w-full flex-col gap-8">
       <EmptyState eyebrow="Empty" title="No results" />
     </div>
   )

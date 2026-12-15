@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { StepList, Slider } from '@kolkrabbi/kol-component'
 
 export const stage = 'sm'
-/* the two reorder variants ride the toolbar picker; `readOnly` strips every affordance */
 export const variants = ['grab', 'arrows', 'layers']
 export const sizes = ['sm', 'md', 'lg', 'xs']
 
@@ -18,8 +17,6 @@ const ROLES = [
   { id: 'b', label: 'Background', swatch: '#1E1E1E', shown: false, o: 100 },
 ]
 
-/* `layers`: fxr's Layers sections (lobby ItemList) — swatch, eye, an inline opacity slider, up / down actions
- * (the edge one hidden, its slot kept) */
 function LayersPreview({ size }) {
   const [rows, setRows] = useState(ROLES)
   const [active, setActive] = useState(0)
@@ -44,7 +41,6 @@ function LayersPreview({ size }) {
   )
 }
 
-/* Rows are consumer-owned (the morph store in fxr): select, remove, move and add write back here. */
 export default function StepListPreview({ variant = 'grab', size = 'sm' }) {
   if (variant === 'layers') return <LayersPreview size={size} />
   const [items, setItems] = useState(SEED)
@@ -64,7 +60,6 @@ export default function StepListPreview({ variant = 'grab', size = 'sm' }) {
   )
 }
 
-/* Index card: one canonical instance. */
 export function Card() {
   return <StepList items={SEED} activeIndex={1} onSelect={() => {}} onRemove={() => {}} onMove={() => {}} onAdd={() => {}} />
 }

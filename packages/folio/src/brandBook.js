@@ -1,13 +1,3 @@
-/* A BRAND BOOK IN MARKDOWN (FolioBrandBookMode, plan-2026-12-09-folio-tickets-and-leftovers 1.4): a document whose
-   frontmatter says `type: brand` (or carries the `type/brand-book` tag, as kol-website's brand book does) reads in
-   brand-book mode. Its body is cut into blocks here, plain text so a check can run it in node; MarkdownBrandBook.jsx
-   draws them:
-     ramp      a table of Stop and Value, every value a hex, its notes only "Anchor." → a row of swatches
-     families  a table of Token and Cut, the tokens font families → a specimen per family
-     scale     a table of Class, every class a `.kol-` class → a specimen per class
-     images    images standing alone, one after another (an embed as `![[name]]` or resolved) → a grid, one per cell
-     md        everything else, read as Folio reads it now
-   A table that fits none of these stays a table. */
 
 const FM = /^---\n([\s\S]*?)\n---/
 export function isBrandBook(source = '') {
@@ -20,7 +10,6 @@ const IMG = /^!\[([^\]]*)\]\((\S+?)(?:\s+"([^"]*)")?\)$/
 const EMBED = /^!\[\[[^\]]+\]\]$/
 const cells = (line) => line.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.trim().replace(/^`(.*)`$/, '$1').replace(/\\\|/g, '|'))
 
-/* a GFM table's lines → its header and rows (the rule line dropped), each row keyed by the header lower-cased */
 function tableOf(lines) {
   const head = cells(lines[0]).map((h) => h.toLowerCase())
   const rows = lines.slice(2).map((l) => Object.fromEntries(cells(l).map((c, j) => [head[j], c])))
@@ -44,7 +33,6 @@ const imageOf = (line) => {
   return m ? { src: m[2], alt: m[1], title: m[3] } : { raw: line }
 }
 
-/* the body (frontmatter off, embeds resolved as bodyOf leaves them) → blocks in order */
 export function brandBlocks(body = '') {
   const lines = body.split('\n')
   const blocks = []
@@ -57,7 +45,6 @@ export function brandBlocks(body = '') {
     const f = /^(`{3,}|~{3,})/.exec(t)?.[1]
     if (fence) { md.push(line); if (f && f[0] === fence[0] && f.length >= fence.length) fence = null; continue }
     if (f) { fence = f; md.push(line); continue }
-    /* a table: a row, then its rule line */
     if (t.startsWith('|') && /^\|?\s*:?-{3,}/.test(lines[i + 1]?.trim() ?? '')) {
       let j = i
       while (j < lines.length && lines[j].trim().startsWith('|')) j++
@@ -66,7 +53,6 @@ export function brandBlocks(body = '') {
       i = j - 1
       continue
     }
-    /* images standing alone, blank lines between them */
     if (IMG.test(t) || EMBED.test(t)) {
       const items = []
       let j = i
@@ -76,7 +62,6 @@ export function brandBlocks(body = '') {
         else if (u) break
         j++
       }
-      /* the blank lines after the last image go back to the text */
       while (j > i && !lines[j - 1].trim()) j--
       flush()
       blocks.push({ kind: 'images', items })

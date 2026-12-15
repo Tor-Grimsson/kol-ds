@@ -2,6 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** graphics
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-atlas` `used-by/kol-branding`
 - **Real-world usages found:** 21 across 8 files in 2 apps
 - **Weighted inbound:** 26★ across 8 edges — 2×4★ · 6×3★
 - **Used in:** kol-atlas, kol-branding

@@ -42,7 +42,6 @@ export const TYPE_COLORS = {
   tag: 'var(--kol-palette-red)',
 }
 
-/* Categorical series palette (donut segments, bucket bars, milestone dots). */
 export const PALETTE = [
   'var(--kol-palette-blue)',
   'var(--kol-palette-green)',

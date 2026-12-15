@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 17 across 16 files in 3 apps
-- **Weighted inbound:** 48★ across 16 edges — 16×3★
-- **Used in:** kol-branding, kol-chess, kol-fxr
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-website`
+- **Real-world usages found:** 14 across 13 files in 4 apps
+- **Weighted inbound:** 39★ across 13 edges — 13×3★
+- **Used in:** kol-branding, kol-chess, kol-fxr, kol-website
+- **Drawn by:** AppItemMenuProvider, DeckScreenChrome, DocumentEditor, GamePaste, KineticPanel, RailFile, ReadingNotes, which reach kol-atlas, kol-mirror, kol-monitor
 
 ## Who depends on this
 
@@ -20,11 +23,11 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/guidelines/guideline-voice-panel.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/logo/logo-editor-panel.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/svg/svg-document-panel.jsx` |
-| 3 | 1 | `kol-branding/packages/kol-styleguide/src/PrintStudio.jsx` |
 | 3 | 1 | `kol-chess/src/lib/PasteGame.jsx` |
-| 3 | 1 | `kol-fxr/src/deck/DeckScreen.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/compose/inspectors/KineticPanel.jsx` |
-| … | | _4 more_ |
+| 3 | 1 | `kol-fxr/src/editor/labs/Params.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src/pages/InfoPage.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src-a/pages/InfoPanel.jsx` |
+| … | | _1 more_ |
 
 ## Import
 
@@ -56,14 +59,22 @@ From `kol-chess/src/lib/PasteGame.jsx`:
           />
 ```
 
-From `kol-fxr/src/editor/compose/inspectors/KineticPanel.jsx`:
+From `kol-fxr/src/editor/labs/Params.jsx`:
 
 ```jsx
 <Textarea
-              variant="filled" size={cs} rows={2} axis="y"
-              value={insts[idx]?.text ?? ''}
-              onChange={(e) => patchInstance(idx, { text: e.target.value })}
-            />
+          rows={p.rows ?? 2}
+          aria-label={p.label}
+          value={value ?? ''}
+          placeholder={p.placeholder}
+          onChange={(e) => setProp(p.key, e.target.value)}
+        />
+```
+
+From `kol-website/apps/foundry/src/pages/InfoPage.jsx`:
+
+```jsx
+<Textarea name="message" placeholder="Message*" aria-label="Message" required rows={4} />
 ```
 
 From `kol-branding/apps/brand/src/studiolab/components/brand/fields/brand-identity-fields.jsx`:
@@ -76,17 +87,4 @@ From `kol-branding/apps/brand/src/studiolab/components/brand/fields/brand-identi
           onChange={(event) => updateProfile({ description: event.target.value })}
           className="min-h-16"
         />
-```
-
-From `kol-branding/apps/brand/src/studiolab/components/brand/import-css-button.jsx`:
-
-```jsx
-<Textarea
-            value={css}
-            onChange={(event) => setCss(event.target.value)}
-            aria-label={t("brand.css.label")}
-            placeholder={CSS_PLACEHOLDER}
-            spellCheck={false}
-            className="h-40 font-mono text-xs"
-          />
 ```

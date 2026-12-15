@@ -3,7 +3,7 @@ title: Release pipeline
 type: playbook
 status: active
 created: 2026-07-31
-updated: 2026-08-14
+updated: 2026-12-13
 audience: internal
 description: How to ship a new package version
 providers:
@@ -18,6 +18,7 @@ tags:
 related:
   - "[[02-shipped-packages|shipped packages]]"
   - "[[04-retirements|retirements]]"
+  - "[[../../documentation/00-overview/09-what-checks-see|what checks see]]"
   - "[[../06-workflows/06-versioning-testing|versioning & testing]]"
   - "[[../06-workflows/05-distribution|distribution]]"
   - "[first publish log](../../../.kol/llm-context/session-log/2026-07-01-first-npm-publish.md)"
@@ -30,7 +31,7 @@ How a change to the KOL packages becomes a new version on npm.
 ## 0. The live path — direct publish (the ritual since 2026-07, written down 2026-08-14)
 
 The changesets/CI flow below still works and remains the CI alternative, but the
-practiced path is a local direct publish. Every wave is the same five moves, **none
+practiced path is a local direct publish. Every wave is the same six moves, **none
 skippable**:
 
 1. **Bump with the edit** — same-version/different-content vs npm is the recurring trap.
@@ -40,9 +41,14 @@ skippable**:
    paths**) as **BREAKING** — a flipped default is invisible at the call site and silent
    at build time, and it is the class of change that has repeatedly bitten consumers
    (ThemeToggle `icon`→`button`, Pill `size`→`sm`, component 0.28.0's broken publish).
-3. `pnpm publish --no-git-checks` from the package dir. Every package runs `pnpm validate` first (`prepublishOnly`, since 2026-12-06): a failing gate stops the publish.
-4. **Verify on the registry** — `npm view @kolkrabbi/kol-<name> version`.
-5. **Update [[02-shipped-packages|SHIPPED-PACKAGES.md]]** in the same pass — and where
+3. **`pnpm validate:render` from the repo root, green, before the first publish of the wave.** The source
+   gates read text; this one opens every app in Default and Kolbox, light and dark, and reads what the
+   page draws (faces, paint, row heights, overlaps). It starts and stops its own servers. A red line
+   stops the wave (plan-2026-12-13-checks-that-see W2.4: four publishes shipped without it, and the
+   chess page drew off-system in Kolbox).
+4. `pnpm publish --no-git-checks` from the package dir. Every package runs `pnpm validate` first (`prepublishOnly`, since 2026-12-06): a failing gate stops the publish.
+5. **Verify on the registry** — `npm view @kolkrabbi/kol-<name> version`.
+6. **Update [[02-shipped-packages|SHIPPED-PACKAGES.md]]** in the same pass — and where
    the wave answers a lobby ticket, close the ticket with the version cited.
 
 > The changelogs carry a dated **gap note** (0.6.0 → 0.40.0 era shipped without

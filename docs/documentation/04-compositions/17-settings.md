@@ -3,7 +3,7 @@ title: Settings
 type: reference
 status: active
 created: 2026-10-24
-updated: 2026-10-24
+updated: 2026-12-15
 description: The three settings tiers
 tags:
   - domain/app-shell
@@ -14,9 +14,12 @@ aliases:
 related:
   - "[[11-shell-system|Shell system]]"
   - "[[16-app-anatomy|App anatomy]]"
+  - "[[29-chassis|Chassis]]"
 ---
 
 # Settings
+
+The three tiers are about the AppHub frame. An app on the [[29-chassis|Chassis]] uses one shape only: the window (below).
 
 Three tiers, opt-in, the first one studio-hub's (his ruling 2026-10-23: *"most of the time you will only need a siderail … if you are super heavy then you might want a page, then when the page is getting heavy you might want filters"*). Each is built from the components below with or without the Hub; `AppHub settings` maps onto exactly these three. The live set is the showcase's **Settings** set.
 

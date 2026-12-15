@@ -5,7 +5,7 @@ import { PREVIEWS } from '../lib/previews-registry.js'
 import { COMPONENT_GROUPS, MEMBER_OF } from '../lib/component-groups.js'
 import { ROSTER } from './roster.js'
 import { ACRONYM_COMPONENTS } from '../../../scripts/lib/parse-barrel.mjs'
-import { FUNCTIONS_BY_NAME, DOCS_ONLY, DEPRECATED } from './classification.js'
+import { FUNCTIONS_BY_NAME, DOCS_ONLY, DEPRECATED, familyOf, FAMILIES, SHOWN_IN } from './classification.js'
 import { labelFromSlug } from './labels.js'
 
 /**
@@ -17,13 +17,7 @@ import { labelFromSlug } from './labels.js'
  * Drives the sidebar nav, the /components index, and each /components/:slug page.
  */
 
-/* AUTHORED FALLBACKS ONLY (2026-07-15, audit P1-5): the rendered description
- * is the component's own JSDoc first sentence (scripts/extract-descriptions.mjs
- * → descriptions.json, regenerated every build) and CANNOT rot. An entry here
- * only surfaces for a component whose file has no `Name — sentence.` header —
- * fix the JSDoc rather than editing this map. */
 const DESCRIPTIONS = {
-  /* atoms */
   Button: 'Trigger an action or event — primary, secondary, outline, ghost, or icon-only.',
   Slider: 'Select a numeric value from a range with a draggable track.',
   SliderStops: 'The stops of a gradient over the bar they make: each a keyboard slider, a press adds one, a drag off lets one go.',
@@ -39,7 +33,6 @@ const DESCRIPTIONS = {
   Avatar: 'A circular initial/identity chip in four sizes.',
   TransparentX: 'A checkerboard fill marking transparency.',
 
-  /* molecules */
   Dropdown: 'A single-select menu with size and primary/grey/outline variants.',
   Section: 'A small-caps label above a stack of controls, for inspectors.',
   LabeledControl: 'A label-and-hint wrapper around any control.',
@@ -51,7 +44,6 @@ const DESCRIPTIONS = {
   SectionLabel: 'A label with an icon affordance for collapsible sections.',
   Tooltip: 'A floating hint on hover or focus, built on Floating UI.',
   SegmentedToggle: 'A joined N-way segmented control.',
-  ToggleBracket: 'A `Label [STATE]` text toggle.',
   PropertyInput: 'A stacked label + number/text input for inspector panels.',
   MenuItem: 'A composable menu trigger with a dropdown panel.',
   QuantityInput: 'A compact integer quantity picker — chevron pair or a − value + split pill.',
@@ -71,7 +63,6 @@ const DESCRIPTIONS = {
   MenuDatePicker: 'A date-range menu — range groups with key shortcuts, a custom range, a compare row.',
   MenuMore: 'The ⋮ menu — the more chip and its rows.',
 
-  /* primitives */
   AccordionPanel: 'A single collapsible panel.',
   Accordion: 'A stack of independently collapsible panels.',
   ButtonGroup: 'A responsive layout wrapper for a group of Buttons — stacked on mobile, a row from sm, aligned left/center/right.',
@@ -86,12 +77,10 @@ const DESCRIPTIONS = {
   MediaPicker: 'The modal view of an object bucket — the same body as MediaBrowser inside FullscreenOverlay, plus a pick contract.',
   MediaLibraryProvider: 'The headless core behind both media views — one list call, client-side folder derivation, open-folder set and sort key. The client is injected, never imported.',
   EmptyState: 'A stacked eyebrow/title/body/footer block for empty panels and unshipped inspectors.',
-  TextFold: 'Long text folded to a few lines on phones, with a More / Less toggle only when it is cut; md and up shows it whole.',
   OverlayGlassPanel: 'A frosted-glass content card floating over hero or carousel media.',
   Figure: 'A caption’d, aspect-locked media frame for long-form prose.',
   MediaViewer: 'The fullscreen paged media viewer — arrow keys, swipe, wrap-around, on FullscreenOverlay + embla.',
   MediaTileGallery: 'A stack, grid or waterfall of framed media tiles opening the shared MediaViewer at the clicked index.',
-  MediaGalleryModes: 'One media set the viewer switches between carousel, grid and waterfall; any item opens the one MediaViewer.',
   AssetGrid: 'A thin responsive N-column grid for tiling asset figures.',
   CurveOverlay: 'An SVG easing/curve visualizer with a two-handle bezier editor in custom mode.',
   DocsToc: 'An on-page table of contents that highlights the heading in view via useScrollSpy.',
@@ -111,8 +100,6 @@ const DESCRIPTIONS = {
   ShellSearchOverlay: 'The ⌘K search modal — dim, bare search field, keyboard-roved result rows.',
   ShellHeader: 'The shell top bar — brand slot, nav anchors, search field, theme toggle, trailing actions.',
 
-  /* P3 — layout / marketing organisms */
-  FramedMediaBand: 'A full-width media breather band — a centered, aspect-locked bordered frame around one cover image.',
   FullBleedHero: 'A full-bleed media hero — cover image or video, an optional scrim, and one centered content slot.',
   CardFeatureItem: 'A fixed-height feature card — title + optional icon, a polymorphic visual, and a mono description; optionally a link.',
   FeaturesCardSection: 'The N-up feature-cards band — heading + lede over a responsive row of CardFeatureItem, capped by a CTA row.',
@@ -122,20 +109,17 @@ const DESCRIPTIONS = {
   TiltBento: 'A media hover-card for bento walls — auto-detected HLS/video/image behind a content stack, with a pointer 3D tilt.',
   FeaturedCarousel: 'A full-width carousel of featured media — wide image/HLS-video slides with a glass panel, prev/next, optional autoplay.',
 
-  /* P4 — effects */
   TiltCard: 'A self-contained image card with a pointer-following spring 3D tilt; a grounded variant plants it at the bottom edge.',
   AnimatedTitle: 'A scroll-triggered heading that reveals its words one by one as it enters the viewport (GSAP + ScrollTrigger).',
   AsciiCursor: 'A decorative ASCII cursor-follow overlay; vanishes on coarse pointers and prefers-reduced-motion.',
   LoaderOverlay: 'A loading curtain mounted over everything — wraps FullscreenOverlay, renders children or an injected `loader` slot.',
 
-  /* P5 — color kit */
   SpectrumControls: 'The HSV color-picker family — HueStrip, SBSquare, WheelTriangle, and the composed square picker.',
   SwatchControls: 'A paint-chip stack + eyedropper — swatch slots on ColorSwatch with an EyeDropper-API pick affordance.',
   ColorInputRow: 'A swatch chip + # hex input row — the merged ColorField/SwatchRow with optional palette-ref popover, lock toggle, and token-name column.',
   ColorRamp: 'One specimen row of color chips — label + note above captioned ColorSwatch chips, from live CSS vars or static colors.',
   SpectrumGrid: 'A matrix view of the ramp system — rows are ramps, columns are stops, each a live-resolved ColorSwatch tile.',
 
-  /* P6–P10 set members */
   SourcesReferences: 'An end-of-article sources & references list — numbered boxes with title, optional note, and link.',
   ArticleHeader: 'An article masthead — flat-prop title, meta, and an Avatar byline (de-Sanitized).',
   ImageBlock: 'A prose image block on the Figure shell — aspect-locked frame, label, caption.',
@@ -145,9 +129,7 @@ const DESCRIPTIONS = {
   WorkViewToggle: 'A sliding-pill grid/list toggle with inline search (controlled).',
   GalleryCarousel: 'A project media gallery — DS Carousel opening into MediaViewer at the clicked index.',
   ParallaxShelf: 'A scroll-parallax horizontal shelf of WorkCards.',
-  ProductDetailLayout: 'A PDP slot skeleton — media / price / specs / tabs / actions, no commerce coupling.',
   DiagonalMarqueeRiver: 'A gsap diagonal marquee grid with a renderItem slot (reduced-motion static).',
-  ScrollDriftGallery: 'A gsap pinned horizontal scroll-scrub gallery (reduced-motion plain scroll).',
   CanvasEditor: 'The editor\'s artboard — a pan/zoom stage owning the 1080-virtual-pixel coordinate contract.',
   CanvasStudio: 'An infinite dotted surface to arrange things on — the rack\'s and the desk\'s canvas.',
   SelectionOverlay: 'Transform handles + bounding box in the canvas 1080-virtual space.',
@@ -158,22 +140,17 @@ const DESCRIPTIONS = {
   FunctionPlot: 'A plot of y = f(u) over one loop — the curve, the zero line and a cursor at the current u.',
   ParamBindDot: 'The dot beside a param row — hollow at rest, the accent when bound, a click opens its menu.',
 
-  /* P9 the Specimen kit (kol-styleguide; the rest of this block was the foundry package's, retired 2026-12-05) */
   SpecimenHeader: 'The Specimen section head on SectionHeader: icon, title and, with controls, the weight and style dropdowns.',
 
-  /* multi-export infrastructure modules */
   Popover: 'The floating-primitive module — usePopover, PopoverPanel, and Tooltip on Floating UI.',
   Modal: 'The modal system — ModalProvider + useModal for imperative dialogs.',
 
-  /* organisms */
   Table: 'A data table driven by column definitions and rows.',
   FileTable: 'A list of files: the head, one row per file, opens on a double click or Enter.',
 
-  /* graphics */
   Graphic: 'An SVG illustration loader addressed by category + name.',
   GRAPHICS: 'A map of available graphic categories to their names (data export).',
 
-  /* framework */
   PageSection: 'A titled, labeled content section with anchor support.',
   ThemeToggle: 'A light/dark switcher persisted to localStorage.',
   SideNav: 'The grouped, scroll-spied navigation rail.',
@@ -186,19 +163,10 @@ const DESCRIPTIONS = {
   PortalFooter: 'The portal footer.',
   SubPageHero: 'A compact hero for subpages.',
 
-  /* loaders */
   Icon: 'An SVG icon by name, from the 1008 icons of the interface set, across 20 categories.',
 }
 
-/* Display order + labels for category groupings. `primitives` is dead —
- * not part of the atomic system; its 8 components were reclassified into
- * atoms/molecules/organisms (docs/documentation/02-components/02-placement.md).
- * `loaders`/`graphics` are gone too: loaders are functional infrastructure,
- * documented on /docs/loaders — galleries stay on the Icons pages (C4). */
 export const CATEGORY_ORDER = [
-  /* THE ATOMIC LADDER, for every package (2026-09-30 — reverses 2026-07-30's ownership tiers).
-   * `utilities` closes it (2026-08-09 "atoms paint"): purpose without a face, one group.
-   * `misc` is the visible bug bucket — it must stay empty. */
   'atoms', 'molecules', 'organisms', 'modules', 'utilities',
   'misc',
 ]
@@ -211,15 +179,12 @@ export const CATEGORY_LABELS = {
   misc: 'Misc',
 }
 
-/* THE PACKAGE VIEW — ownership, kept as an ordering (Order by › Package) and as the set pages,
- * no longer the default grouping. Keyed by package dir (`family` on the roster row). */
 export const PACKAGE_ORDER = [
   'component', 'framework', 'shell', 'workshop', 'hardware', 'dashboards', 'chess',
   'content', 'store', 'notes', 'icons',
 ]
 export const packageLabel = (dir) => labelFromSlug(dir)
 
-/* CamelCase / UPPER_SNAKE → kebab-case slug. Stable + unique per component. */
 export function slugify(name) {
   return name
     .replace(/_/g, '-')
@@ -228,19 +193,10 @@ export function slugify(name) {
     .toLowerCase()
 }
 
-/* Drop non-component exports — UPPER_SNAKE data exports (GRAPHICS, GRAPHIC_RAW)
- * are maps/strings, not components, and shouldn't get doc pages. */
 const isDataExport = (name) => /^[A-Z0-9_]+$/.test(name) && !ACRONYM_COMPONENTS.has(name)
 
-/* DOCS_ONLY + DEPRECATED live in classification.js (plain data — the CI gate
- * imports them without touching this Vite-bound module); re-exported here
- * for the existing consumers. */
 export { DOCS_ONLY, DEPRECATED } from './classification.js'
 
-/* Functional classification — a CLOSED set (Material-style). Every current
- * and future component maps to exactly one; the sidebar stays flat A→Z so a
- * new component always has a location (its alphabetical slot) — functions
- * are filter metadata, never ordering. */
 export const FUNCTIONS = {
   action: 'Action',
   input: 'Input',
@@ -253,32 +209,21 @@ export const FUNCTIONS = {
   structure: 'Structure',
   utility: 'Utility',
 }
-/* Function assignments live in classification.js (FUNCTIONS_BY_NAME) —
- * validated for completeness by `pnpm validate:roster`: a roster component
- * with no function is a RED BUILD, never a silent 'display' default. */
 
-/* usage-index.json is ENRICHMENT ONLY (counts, apps, real call-site
- * examples) — the roster itself derives from the package barrels
- * (nav/roster.js), so a new export can never silently miss the docs. */
 const USAGE_BY_NAME = new Map(USAGE.map((u) => [u.name, u]))
 
-/* Enriched, slugged component list — usage-ranked (count desc), then A→Z. */
 export const COMPONENTS = ROSTER
-  /* hooks are scripts, not components (user ruling 2026-07-30) — nothing to
-   * view, so they get no nav rows and no pages; they belong in documentation,
-   * referenced from the component that uses them. */
   .filter((c) => c.tier !== 'hooks')
   .filter((c) => !isDataExport(c.name) && !DOCS_ONLY.includes(c.name) && !DEPRECATED.includes(c.name))
   .map((c) => {
     const usage = USAGE_BY_NAME.get(c.name)
     return {
       name: c.name,
-      /* THE DISPLAY NAME (user rulings 2026-08-01 + 2026-08-09, wired 2026-09-30): every human-facing
-       * surface reads `displayName` — `Action Button`; imports, snippets, slugs keep `name`. */
       displayName: labelFromSlug(c.name),
-      pkg: c.pkg, /* true owner, from the barrel — InstallBlock can't lie */
+      pkg: c.pkg,
       category: c.tier,
-      family: c.family,
+      pkgDir: c.pkgDir,
+      family: familyOf(c.name),
       function: FUNCTIONS_BY_NAME[c.name],
       count: usage?.count ?? 0,
       apps: usage?.apps ?? [],
@@ -286,39 +231,26 @@ export const COMPONENTS = ROSTER
       examples: usage?.examples ?? [],
       slug: slugify(c.name),
       preview: PREVIEWS[c.name] || null,
-      /* JSDoc-extracted first (source truth, build-fresh) → authored fallback */
       description: EXTRACTED_DESCRIPTIONS[c.name] || DESCRIPTIONS[c.name] || '',
-      /* Source-mined doc meta (scripts/extract-docs-meta.mjs): the kol type
-       * classes it renders text with + the KOL components it composes. */
       meta: DOCS_META[c.name] || null,
     }
   })
   .sort((a, b) => (b.count - a.count) || a.name.localeCompare(b.name))
 
-/* Sub-part grouping (component-groups.js overlay): a member renders inside
- * its parent's page, never as its own row. Attach members to parents, and
- * drop members from the browsable roster. Members stay resolvable by slug
- * (direct URLs + composition galleries), just off the nav. */
 const BY_NAME = new Map(COMPONENTS.map((c) => [c.name, c]))
 for (const [parent, members] of Object.entries(COMPONENT_GROUPS)) {
   const p = BY_NAME.get(parent)
   if (p) p.members = members.map((m) => BY_NAME.get(m)).filter(Boolean)
 }
 
-/* The browsable roster — every component MINUS the sub-part members. Drives
- * the sidebar, the /components index, and the prev/next pager. */
 export const TOP_LEVEL = COMPONENTS.filter((c) => !MEMBER_OF[c.name])
+export const hasPreview = (c) => !!(PREVIEWS[c.name] || PREVIEWS[SHOWN_IN[c.name]])
 
-/* Flat A→Z — the sidebar/index ordering. New components slot alphabetically;
- * nothing ever reorders. */
 export const COMPONENTS_AZ = [...TOP_LEVEL].sort((a, b) => a.name.localeCompare(b.name))
 
-/* getComponentBySlug resolves the FULL set (members included) so member URLs
- * and composition-gallery lookups never 404. */
 const BY_SLUG = new Map(COMPONENTS.map((c) => [c.slug, c]))
 export const getComponentBySlug = (slug) => BY_SLUG.get(slug) || null
 
-/* [ [categoryKey, [components…]], … ] in CATEGORY_ORDER, components A→Z within. */
 export function componentsByCategory(list = TOP_LEVEL) {
   const by = {}
   for (const c of list) (by[c.category] ||= []).push(c)
@@ -326,7 +258,6 @@ export function componentsByCategory(list = TOP_LEVEL) {
   return CATEGORY_ORDER.filter((k) => by[k]).map((k) => [k, by[k]])
 }
 
-/* [ [functionKey, [components…]], … ] in FUNCTIONS order, components A→Z. */
 export function componentsByFunction(list = TOP_LEVEL) {
   const by = {}
   for (const c of list) (by[c.function] ||= []).push(c)
@@ -334,18 +265,21 @@ export function componentsByFunction(list = TOP_LEVEL) {
   return Object.keys(FUNCTIONS).filter((k) => by[k]).map((k) => [k, by[k]])
 }
 
-/* The one grouping entry point both the sidebar and the index call.
- * Returns [ [key, label, items], … ] for the active axis (D1 toggle):
- *   'atomic'   → Tier groups (CATEGORY_LABELS) — default
- *   'function' → Function groups (FUNCTIONS)
- *   'package'  → one group per package (the ownership view, 2026-09-30). */
+export const familyKey = (f) => f.toLowerCase().replace(/\s+/g, '-')
+
 export function groupComponents(mode = 'atomic', list = TOP_LEVEL) {
+  if (mode === 'family') {
+    const by = {}
+    for (const c of list) (by[c.family] ||= []).push(c)
+    for (const k of Object.keys(by)) by[k].sort((a, b) => a.name.localeCompare(b.name))
+    return FAMILIES.filter((f) => by[f]).map((f) => [familyKey(f), f, by[f]])
+  }
   if (mode === 'atomic') {
     return componentsByCategory(list).map(([k, items]) => [k, CATEGORY_LABELS[k] ?? k, items])
   }
   if (mode === 'package') {
     const by = {}
-    for (const c of list) (by[c.family] ||= []).push(c)
+    for (const c of list) (by[c.pkgDir] ||= []).push(c)
     for (const k of Object.keys(by)) by[k].sort((a, b) => a.name.localeCompare(b.name))
     const order = [...PACKAGE_ORDER, ...Object.keys(by).filter((k) => !PACKAGE_ORDER.includes(k)).sort()]
     return order.filter((k) => by[k]).map((k) => [`pkg-${k}`, packageLabel(k), by[k]])

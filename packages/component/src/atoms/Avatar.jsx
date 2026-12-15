@@ -2,9 +2,7 @@ import { useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 const SIZE_MAP = {
-  /* xs — a rail glyph's 20 (HubAccountRow, kol-fxr 2026-10-28: the signed-in row draws the user where the glyph sits) */
   xs: 'w-5 h-5 kol-helper-10',
-  /* 24 — no size name owns 24 (09-sizes: an unnamed height is named by its px, `--kol-ctl-24`); kol-fxr's Home rail logo, 2026-12-03 */
   24: 'w-6 h-6 kol-helper-10',
   sm: 'w-8 h-8 kol-helper-12',
   md: 'w-10 h-10 kol-helper-14',
@@ -34,9 +32,6 @@ const SIZE_MAP = {
 export default function Avatar({ initial, src, alt = '', size = 'sm', ring = false, onRemove, removeLabel = 'Remove picture', className = '' }) {
   const sizeCls = SIZE_MAP[size] ?? SIZE_MAP.sm
   const [failed, setFailed] = useState(false)
-  /* inside the disc (AvatarRingInsideAndAccountChip, kol-fxr 2026-12-04, Figma's 1px inset line at white 40%): an outline
-   * pulled in by its width, so it draws over a photo too and the disc measures its size. Its colour is the theme's
-   * (`--kol-avatar-ring`, kolbox the ink at 40%); unset the ui line it always was (ruled 2026-12-05) */
   const ringCls = ring ? ' outline-1 -outline-offset-1 outline-[color:var(--kol-avatar-ring,var(--kol-ui-line,var(--kol-oq-08)))]' : ''
   const shell = `kol-avatar rounded-full bg-surface-secondary shrink-0 ${sizeCls}${ringCls} ${onRemove ? '' : className}`
 
@@ -57,7 +52,6 @@ export default function Avatar({ initial, src, alt = '', size = 'sm', ring = fal
 
   if (!onRemove) return disc
 
-  /* the remove form (kol-fxr's Profile window, 2026-12-03): FieldRow's scrim disc and x, shown on hover and focus */
   return (
     <button
       type="button"

@@ -1,11 +1,3 @@
-/* THE FAKE D1, second half — the NOTES and DECKS tables (notes and presentation as tools,
- * 2026-09-27). olina's D1 holds both beside the bucket's rows; these are those tables, imagined:
- *
- *   notes  (slug, title, body, favourite, updated_at)    — a note is a ROW with a markdown body
- *   decks  (slug, name, doc, favourite, updated_at)      — `doc` is `{ version: 1, slides }`
- *
- * In memory with a reset, like the rest of the fixture. Synchronous; the client makes it async.
- * Rows are handed out as copies, so a caller can never mutate the table behind the verbs. */
 
 import { SEED_NOTES } from './seed.js'
 import { seedDecks } from './deckSeed.js'
@@ -25,8 +17,6 @@ reset()
 
 const byNewest = (a, b) => b.updated_at.localeCompare(a.updated_at)
 
-// ── notes ────────────────────────────────────────────────────────────────
-/* titles and dates only — the list never ships bodies; `preview` is the head, cut as SQL would */
 export const listNotes = () => [...notes.values()].sort(byNewest)
   .map(({ slug, title, body, favourite, updated_at }) => ({ slug, title, preview: body.slice(0, 240), favourite, updated_at }))
 export function loadNote(slug) {
@@ -34,7 +24,6 @@ export function loadNote(slug) {
   if (!n) throw new Error('No such note.')
   return copy(n)
 }
-/* upsert; `body` undefined keeps the stored one (a favourite toggle from the list) */
 export function saveNote({ slug, title, body, favourite }) {
   if (!slug) throw new Error('A note needs a slug.')
   const was = notes.get(slug)
@@ -47,8 +36,6 @@ export function deleteNote(slug) {
   return { ok: true }
 }
 
-// ── decks ────────────────────────────────────────────────────────────────
-/* names, dates and the first slide for the card's cover — not whole documents */
 export const listDecks = () => [...decks.values()].sort(byNewest)
   .map(({ slug, name, doc, favourite, updated_at }) => ({ slug, name, count: doc.slides.length, first: copy(doc.slides[0]?.doc ?? null), favourite, updated_at }))
 export function loadDeck(slug) {
@@ -56,7 +43,6 @@ export function loadDeck(slug) {
   if (!d) throw new Error(`No saved deck called "${slug}".`)
   return { slug: d.slug, name: d.name, slides: copy(d.doc.slides), favourite: d.favourite, updated_at: d.updated_at }
 }
-/* upsert; an absent `slides` / `name` / `favourite` keeps the stored one */
 export function saveDeck({ slug, name, slides, favourite }) {
   if (!slug) throw new Error('A deck needs a slug.')
   if (slides && !slides.every((s) => s?.doc && Array.isArray(s.doc.layers))) throw new Error('The deck is malformed.')

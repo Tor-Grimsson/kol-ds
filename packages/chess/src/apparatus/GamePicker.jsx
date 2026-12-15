@@ -23,8 +23,6 @@ export default function GamePicker({ className = '', actions = null }) {
   return (
     <div className={`flex items-center justify-between gap-2 ${className}`}>
       <div className="flex flex-col gap-1 flex-1">
-        {/* DS Dropdown replaces the hand-rolled selector (audit finding 7); the
-          * dead GameSelector.jsx twin of this markup is deleted */}
         <Dropdown
           size="sm"
           variant="grey"

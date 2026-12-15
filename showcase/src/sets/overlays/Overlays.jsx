@@ -1,32 +1,20 @@
 import { useState } from 'react'
-import {
-  Button, ModalDialog, FullscreenOverlay, LabeledControlSection, QuickLookFrame, ModalProvider, SettingsPanel, SettingsRow,
-  shortcutInScope, useModal,
-} from '@kolkrabbi/kol-component'
+import {Button, ModalDialog, FullscreenOverlay, LabeledControlSection, QuickLookFrame, ModalProvider, SettingsPanel, SettingsRow, shortcutInScope, useModal, } from '@kolkrabbi/kol-component'
 import CommandModes, { KEYMAP } from './CommandModes.jsx'
 import Specimen from './Specimen.jsx'
 import SignIn from './SignIn.jsx'
 
-/* EVERY OVERLAY MODAL ON ONE PAGE (ShortcutsOverlayCategories, kol-monitor 2026-10-18 — user: *"I asked for EVERY
- * FUCKING TYPE OF OVERLAY MODAL"*). Each button opens the shipped component on monitor's real content
- * (monitor-data.js); nothing here is a component of its own. The list itself: apps/overlays frames it as a page
- * (App.jsx) and the showcase's Overlays set mounts it as is — one file, so the two cannot drift. */
-
-/* apps/controls' Specimen, verbatim — the reference app's one row shape: title, where it ships, the stage */
 function Group({ title, ships, children }) {
   return <Specimen title={title} ships={ships}>{children}</Specimen>
 }
 
-/* the repo's own images (public/samples/photos) */
 const SHOTS = ['tt-01', 'tt-02', 'tt-03', 'tt-06', 'tt-07'].map((n) => ({ url: `/samples/photos/${n}.jpg`, kind: 'image', alt: n }))
 
-const Open = ({ onClick, children }) => <Button tone="grey" size="md" onClick={onClick}>{children}</Button>
+const Open = ({ onClick, children }) => <Button tone="primary" size="md" onClick={onClick}>{children}</Button>
 
 function Dialogs() {
   const { prompt, confirm, alert } = useModal()
   const [dialog, setDialog] = useState(null)
-  /* both modal variants side by side (user 2026-10-31: *"do we not use variants for different styles?"*) — `lift` the
-   * overlay panel, `bordered` the page surface behind a hairline; the prompts default bordered, Dialog lift */
   return (
     <>
       {['bordered', 'lift'].map((variant) => (
@@ -40,7 +28,7 @@ function Dialogs() {
       ))}
       <ModalDialog open={dialog != null} onClose={() => setDialog(null)} title="Filter by browser" variant={dialog ?? 'lift'}>
         <div className="flex flex-col gap-4 p-6">
-          <div className="flex gap-2"><Button tone="grey" size="md" onClick={() => setDialog(null)}>Apply filter</Button><Button tone="ghost" size="md" onClick={() => setDialog(null)}>Cancel</Button></div>
+          <div className="flex gap-2"><Button tone="primary" size="md" onClick={() => setDialog(null)}>Apply filter</Button><Button tone="ghost" size="md" onClick={() => setDialog(null)}>Cancel</Button></div>
         </div>
       </ModalDialog>
     </>
@@ -51,7 +39,6 @@ export default function Overlays() {
   const [open, setOpen] = useState(null)
   const [shot, setShot] = useState(0)
   const close = () => setOpen(null)
-  /* monitor's ⇧S shortcuts rail (src/overlays/ShortcutsRail.jsx), verbatim — the reference for the rail */
   const shortcutsRail = KEYMAP.filter((sec) => shortcutInScope(sec, '/rack')).map((sec) => (
     <LabeledControlSection key={sec.section} label={sec.section} divided rowGap={1}>
       {sec.items.map((it) => (
@@ -76,7 +63,6 @@ export default function Overlays() {
 
         <SignIn Group={Group} />
 
-        {/* apps/media's Quick Look (MediaLibraryPages): FullscreenOverlay over a scrim holding a QuickLookFrame */}
         <Group title="Quick Look" ships="kol-component · QuickLookFrame">
           <Open onClick={() => { setShot(0); setOpen('quicklook') }}>quick look</Open>
         </Group>

@@ -20,23 +20,18 @@ import FileTable from './FileTable.jsx'
  * sorts itself needs no state from the page. Pass `sortValue(row)` when the
  * rendered cell is not what should be compared (a chip, a link, a date
  * string).
+ *
+ * `onOpen(row)` on default and simple: a click on a row opens it (a read-only CollectionTable's record,
+ * plan-2026-12-13-chess-ui-match 5.1); the row takes the pointer cursor.
  */
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' })
 
-/* WIDTH IS A CONTRACT, NOT A COMMENT (2026-08-01). A table used to be capped
- * by whatever div a page happened to wrap it in, and the gate policed that by
- * grepping the page for a token name — so a legitimate wide table needed a
- * magic `width-ok:` comment to buy clearance. The table declares its own width
- * now: `panel` (the default, prose tables) caps at the panel step; `column`
- * runs the content column for a DATA table whose columns need the room. Both
- * are correct by construction, so the gate can assert the contract instead of
- * a string. */
 const WIDTHS = {
   panel: 'max-w-[var(--kol-content-panel)]',
   column: '',
 }
 
-const TableDefault = ({ caption, columns, rows, variant = 'default', className = '', width = 'panel', rowClassName, compact = false, lastRule = false }) => {
+const TableDefault = ({ caption, columns, rows, variant = 'default', className = '', width = 'panel', rowClassName, compact = false, lastRule = false, onOpen }) => {
   const [sort, setSort] = useState({ key: null, dir: null })
 
   const cycle = (key) =>
@@ -58,12 +53,7 @@ const TableDefault = ({ caption, columns, rows, variant = 'default', className =
     })
   }, [rows, columns, sort])
 
-
   const variantClass = variant === 'simple' ? 'kol-table--simple' : ''
-  /* compact — record-surface density (RecordManager, 2026-08-09): the default
-   * 12/16 cell box read as bloated rows against the reference table. */
-  /* lastRule — `simple` only: the rule under the LAST row. Off by default (2026-10-01): the
-   * table is usually followed by a divider of its own, and the two read as a double line. */
   const wrapperClass = ['kol-table-wrapper', variantClass, lastRule && 'kol-table--last-rule', compact && 'kol-table--compact', WIDTHS[width] ?? WIDTHS.panel, className].filter(Boolean).join(' ')
   return (
   <div className={wrapperClass}>
@@ -101,10 +91,8 @@ const TableDefault = ({ caption, columns, rows, variant = 'default', className =
       </thead>
       <tbody>
         {sorted.map((row, rowIndex) => (
-          <tr key={row.id ?? row.token ?? rowIndex} className={`kol-table-row${rowClassName ? ` ${rowClassName(row, rowIndex)}` : ''}`}>
+          <tr key={row.id ?? row.token ?? rowIndex} className={`kol-table-row${onOpen ? ' cursor-pointer' : ''}${rowClassName ? ` ${rowClassName(row, rowIndex)}` : ''}`} onClick={onOpen ? () => onOpen(row) : undefined}>
             {columns.map((column) => (
-              /* a column's `wrap: true` is the body cell that wraps (TableWrapTextCell, kol-studio 2026-10-24) — the default
-               * class with its `--wrap` modifier; a column naming its own className keeps it */
               <td key={column.accessor} className={(typeof column.className === 'function' ? column.className(row) : column.className) ?? (column.wrap ? 'kol-table-cell-text kol-table-cell-text--wrap' : 'kol-table-cell-text')} style={column.style}>
                 {column.render ? column.render(row) : row[column.accessor] ?? '—'}
               </td>
@@ -117,14 +105,6 @@ const TableDefault = ({ caption, columns, rows, variant = 'default', className =
   )
 }
 
-
-/* `variant="list"` (kolbox's `columns` list, a variant since plan-2026-11-29-one-set-fold W5): `columns` ({ header,
-   width?, phone?, sortKey?, render(row) }) draws the caller's own columns in the list's head and rows (2026-12-06: `sortKey`
-   with `sort`, `dir` and `onSort(key)` makes a header a button, the sorted one in the ink with its 12 arrow; `rowHref(row)` and
-   `linkComponent` make every row a link, folio's book table): the 40 head and 48 rows, the
-   33 gutter and the 32 inset, a column with no `width` taking the rest, `phone: false` giving way under 768. `rowKey(row)`
-   keys a row (default `row.id`); a row opens on a double click or Enter (`onOpen(row)`). The look is kol-theme
-   `.kol-table--list`. The file list is its own export, FileTable. */
 function TableList({ columns = [], rows = [], rowKey = (r) => r.id, onOpen, rowHref, linkComponent, sort, dir = 'desc', onSort, className = '' }) {
   const track = (list) => list.map((c) => (c.width ? `${c.width}px` : 'minmax(0,1fr)')).join(' ')
   const phone = columns.filter((c) => c.phone !== false)
@@ -158,15 +138,8 @@ function TableList({ columns = [], rows = [], rowKey = (r) => r.id, onOpen, rowH
   )
 }
 
-/* `variant="catalog"` RETIRED 2026-12-06 into `list` (sortable headers, linked rows): it draws `list` (retirement ledger) */
-
-/* the old theme words: accepted; with `columns` they draw `list`, without it the file list, now FileTable (W5, on the
-   retirement ledger). Folio's table of books went to `_tmp/2026-11-29-one-set-fold/Table.pre-w5.jsx`; apps/folio draws it
-   itself. */
-const THEME_WORDS = ['kolbox', 'folio']
-
 const Table = (props) => {
-  if (THEME_WORDS.includes(props.variant)) return props.columns ? <TableList {...props} /> : <FileTable {...props} />
+  if (props.variant === 'files') return <FileTable {...props} />
   if (props.variant === 'catalog') return <TableList {...props} />
   return props.variant === 'list' ? <TableList {...props} /> : <TableDefault {...props} />
 }

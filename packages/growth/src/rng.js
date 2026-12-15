@@ -1,4 +1,3 @@
-// rng — the seeded PRNG the growing line takes as `rand`, carried verbatim from kol-fxr (src/loops/gl/rng.js).
 
 /** Deterministic 0..1 PRNG seeded by an integer. Same seed → same sequence. */
 export function mulberry32(seed) {

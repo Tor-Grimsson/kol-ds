@@ -12,7 +12,7 @@ const PREFIX = 'kol-media-draft:'
 const EVENT = 'kol-media-drafts'
 const store = () => { try { return globalThis.localStorage ?? null } catch { return null } }
 const k = (bucket, key) => `${PREFIX}${bucket ?? ''}:${key}`
-const announce = () => { try { globalThis.dispatchEvent?.(new Event(EVENT)) } catch { /* no window */ } }
+const announce = () => { try { globalThis.dispatchEvent?.(new Event(EVENT)) } catch {   } }
 
 export const DRAFTS_EVENT = EVENT
 
@@ -21,10 +21,10 @@ export function readDraft(bucket, key) {
   try { const raw = store()?.getItem(k(bucket, key)); return raw ? JSON.parse(raw) : null } catch { return null }
 }
 export function writeDraft(bucket, key, text) {
-  try { store()?.setItem(k(bucket, key), JSON.stringify({ text, at: Date.now() })); announce() } catch { /* quota */ }
+  try { store()?.setItem(k(bucket, key), JSON.stringify({ text, at: Date.now() })); announce() } catch {   }
 }
 export function clearDraft(bucket, key) {
-  try { store()?.removeItem(k(bucket, key)); announce() } catch { /* nothing to clear */ }
+  try { store()?.removeItem(k(bucket, key)); announce() } catch {   }
 }
 /** every draft in a bucket, newest first — `[{ key, at, size }]` */
 export function listDrafts(bucket) {
@@ -35,7 +35,7 @@ export function listDrafts(bucket) {
   for (let i = 0; i < s.length; i++) {
     const name = s.key(i)
     if (!name?.startsWith(head)) continue
-    try { const d = JSON.parse(s.getItem(name)); out.push({ key: name.slice(head.length), at: d.at, size: d.text?.length ?? 0 }) } catch { /* a foreign value */ }
+    try { const d = JSON.parse(s.getItem(name)); out.push({ key: name.slice(head.length), at: d.at, size: d.text?.length ?? 0 }) } catch {   }
   }
   return out.sort((a, b) => b.at - a.at)
 }
@@ -44,7 +44,7 @@ export function moveDrafts(bucket, from, to) {
   const moved = listDrafts(bucket).filter((d) => d.key === from || (from.endsWith('/') && d.key.startsWith(from)))
   for (const d of moved) {
     const draft = readDraft(bucket, d.key)
-    try { store()?.removeItem(k(bucket, d.key)); store()?.setItem(k(bucket, to + d.key.slice(from.length)), JSON.stringify(draft)) } catch { /* quota */ }
+    try { store()?.removeItem(k(bucket, d.key)); store()?.setItem(k(bucket, to + d.key.slice(from.length)), JSON.stringify(draft)) } catch {   }
   }
   if (moved.length) announce()
 }

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { SegmentedToggle } from '@kolkrabbi/kol-component'
+import { TabsRow } from '@kolkrabbi/kol-component'
 import HomeDoc from '../lib/HomeDoc.jsx'
 import { DocSection } from '@kolkrabbi/kol-workshop'
 import { groupComponents } from '../nav/registry.js'
@@ -11,11 +11,11 @@ const linkCls = 'kol-doc-body underline decoration-fg-16 underline-offset-4 hove
  * chapter of the active axis linked to its page. */
 export default function GroupBy() {
   const { mode, setMode } = useGrouping()
-  const base = mode === 'atomic' ? '/components/tier' : '/components/function'
+  const base = `/components/${mode === 'atomic' ? 'tier' : mode}`
   return (
     <div className="flex flex-col gap-10 pb-24">
       <HomeDoc id="group-by" />
-      <SegmentedToggle options={GROUP_OPTIONS} value={mode} onChange={setMode} size="sm" />
+      <TabsRow variant="track" choice fill={false} tabs={GROUP_OPTIONS} value={mode} onChange={setMode} />
       <DocSection id="groupings" title="Groupings">
       <ul className="flex flex-col gap-2">
         {groupComponents(mode).map(([key, label, items]) => (

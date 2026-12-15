@@ -7,7 +7,6 @@ import ErrorBoundary from '../lib/ErrorBoundary.jsx'
  *  the showcase. */
 export default function PreviewFrame() {
   const { name } = useParams()
-  /* the card's variant picker rides the iframe's URL — a framed preview has no other way to hear it */
   const [params] = useSearchParams()
   const variant = params.get('variant') ?? undefined
   const size = params.get('size') ?? undefined

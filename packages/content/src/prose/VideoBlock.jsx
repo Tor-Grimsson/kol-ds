@@ -22,8 +22,6 @@ const VideoBlock = ({ value }) => {
   const loop = Boolean(value?.loop)
 
   return (
-    // File videos take their natural ratio (aspect="") so the frame hugs the
-    // media; embeds have no intrinsic size, so the player-standard 16/9.
     <Figure label={value?.label} caption={value?.caption} aspect={embedSrc ? '16/9' : ''}>
       {embedSrc ? (
         <iframe

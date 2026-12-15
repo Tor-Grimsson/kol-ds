@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-media-client
 
+## 0.7.1 — 2026-12-13
+
+- Comments out: every comment the no-comments rule does not allow is gone (`docs/operations/11-development-rules/01-no-comments.md`); the code is unchanged.
+
 ## 0.7.0 — 2026-10-28
 
 - **The one sign-in and the private bucket** (MediaClientOneSignInAndPrivateBucket, kol-website). `KOL_BUCKETS.private`: R2 `kol-private` at `https://private.kolkrabbi.io`, writable, `signedIn: true`. The client grows `session()` → `{ signedIn }`, `signIn(password)`, `signOut()` and `signInUrl(next)` against `<adminBase>/api/login` and `/signin` (the `kol_session` cookie on .kolkrabbi.io). `buckets()` leaves out signed-in-only rows until `session()` says signed in. `listMedia` sends the cookie (`credentials: 'include'`) for a signed-in-only bucket only: a credentialed request to a host that answers `Access-Control-Allow-Origin: *` fails in the browser, and every public list works as before. A client whose table has no signed-in bucket never calls the login API.

@@ -1,14 +1,8 @@
-/* VOYAGER's brand manifest — the kol-brand / kol-brand-template SHAPE (meta · colors · ramps · type ·
- * logos · clearspace · stationery · presence · press · timeline), so kol-styleguide's `Brand` renders
- * it exactly as it renders Kolkrabbi's. The palette and type are the client template's
- * (`client-theme.css`): burgundy + cream on a warm grey, Right Grotesk with Playfair italic accents.
- * Invented — a fake client for the apps tier, never a real brand. */
 import { BRAND_INFO, BIO, PRESS, TIMELINE } from './business.js'
 import { MARK_SVG } from './assets.js'
 
 const ramp = (id, label, anchor, note, stops) => ({ id, label, anchor, note, stops: Object.entries(stops).map(([stop, value]) => ({ stop: Number(stop), value })) })
 
-/* the four ids kol-styleguide's chapters ask for, then the alternates the archive carries */
 const LOGOS = [
   { id: 'logomark', file: 'logomark-01', name: 'Logomark', use: 'Square/compact contexts, avatars, favicons', previewWidth: 48 },
   { id: 'wordmark', file: 'wordmark', name: 'Wordmark', use: 'Text-led contexts, headers', previewWidth: 160 },
@@ -63,7 +57,6 @@ export const VOYAGER_BRAND = {
   logos: LOGOS.map(({ file, ...l }) => ({ ...l, file: `./marks/${file}.svg` })),
   favicons: [{ id: 'logomark', name: 'Voyager', file: './marks/logomark-01.svg', use: 'Site favicon' }],
   clearspace: { rule: 'Clearspace equals the height of one logomark blade on every side of a lockup.' },
-  /* the second letterhead and the drawn social mocks — kol-styleguide BrandAssets' seams (2026-10-27) */
   stationery: { assets: [], letterheadB: true },
   social: {
     mark: 'wordmark',
@@ -84,5 +77,4 @@ export const VOYAGER_BRAND = {
   },
 }
 
-/* raw SVG by manifest logo id — kol-styleguide's `logoSources` */
 export const VOYAGER_LOGO_SOURCES = Object.fromEntries(LOGOS.map((l) => [l.id, MARK_SVG[l.file]]))

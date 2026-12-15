@@ -3,7 +3,6 @@ import HomeDoc from '../lib/HomeDoc.jsx'
 import { DocSection } from '@kolkrabbi/kol-workshop'
 import { LOOKUP_GROUPS, START } from '../nav/shell-nav.js'
 
-/* a Library group whose pages are vault docs (2026-10-01): its markdown home, then every page */
 function VaultGroupHome({ home, items }) {
   return (
     <div className="flex flex-col gap-10 pb-24">

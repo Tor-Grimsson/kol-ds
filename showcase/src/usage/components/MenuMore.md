@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-website`
 - **Real-world usages found:** 4 across 3 files in 1 apps
 - **Weighted inbound:** 9★ across 3 edges — 3×3★
 - **Used in:** kol-website
+- **Drawn by:** ChartHead
 
 ## Who depends on this
 

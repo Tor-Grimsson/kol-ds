@@ -2,7 +2,6 @@ import { WorldMap } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'lg'
 
-// Inline fixture — visitors by country (ISO codes), the filter a click hands back.
 const rows = [
   { key: 'IS', label: 'Iceland', value: 1840, filter: { key: 'country', op: 'eq', value: 'IS' } },
   { key: 'US', label: 'United States', value: 960, filter: { key: 'country', op: 'eq', value: 'US' } },

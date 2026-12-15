@@ -1,10 +1,8 @@
 import { CursorProvider, CursorTrail } from '@kolkrabbi/kol-framework'
 
 export const stage = 'full'
-/* the trail follows the pointer across its whole document */
 export const frame = 360
 
-/* the intro's trail: three followers on springs, each chasing the one before it — move the pointer */
 export default function CursorTrailPreview() {
   return (
     <CursorProvider>

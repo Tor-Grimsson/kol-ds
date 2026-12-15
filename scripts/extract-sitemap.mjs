@@ -17,7 +17,6 @@ const paths = [...new Set(['/', ...[...nav.matchAll(/path: '(\/[^']*)'/g)].map((
   .filter((p) => !SKIP.test(p))
   .sort()
 
-// ponytail: rail paths only — /components/:slug etc. are not listed; read the registries if indexing them matters
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map((p) => `  <url><loc>${ORIGIN}${p}</loc></url>`).join('\n')}

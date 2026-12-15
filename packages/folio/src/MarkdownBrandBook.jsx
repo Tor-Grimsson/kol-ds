@@ -1,12 +1,7 @@
-/* MARKDOWN BRAND BOOK (FolioBrandBookMode, plan-2026-12-09-folio-tickets-and-leftovers 1.4): a brand book written as
-   markdown, drawn with KOL's parts. The blocks are brandBook.js's: a ramp is ColorRamp (SwatchTile over ColorSwatch), a run
-   of images is an AssetGrid of Figures, a type table a specimen per row, the rest kol-framework's MarkdownBody as Folio
-   reads it. `source` is the body as bodyOf leaves it; every other prop (renderLink, data-family) goes to MarkdownBody. */
 import { AssetGrid, ColorRamp, Figure } from '@kolkrabbi/kol-component'
 import { MarkdownBody, figureOf } from '@kolkrabbi/kol-framework'
 import { brandBlocks } from './brandBook.js'
 
-/* a specimen: the sample set in its face, its values under it */
 function Specimen({ sample, className, style, values }) {
   return (
     <div data-brand-specimen className="flex flex-col gap-1">

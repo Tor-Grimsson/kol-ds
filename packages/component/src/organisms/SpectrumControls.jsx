@@ -3,45 +3,8 @@ import { useCallback, useEffect, useId, useRef } from 'react'
 /* taxonomy-ok: the default composed control nests the same-file HueStrip and
  * SBSquare (KOL named exports the relative-import check can't see). */
 
-/*
- * SpectrumControls — the HSV color-picker family: three hand-tuned widgets
- * plus the composed classic picker. Hand-tuned visuals (specific gradients,
- * inset math, handle sizes, barycentric SV math, conic-gradient ring with
- * clip-path mask). DO NOT refactor pieces to atoms — the look and the math
- * are intentional and tuned as a unit.
- *
- *   <SpectrumControls value onChange />            (default export)
- *     — HueStrip stacked over a fill-height SBSquare (the classic square
- *       picker, per the source panel's Hue mode layout).
- *
- *   <HueStrip hue onChange />
- *     — 1D hue slider (12px tall) with a knob constrained inside the box.
- *
- *   <SBSquare hue sat val onChange />
- *     — 2D saturation/value picker. Uses available width × height of its
- *       container; gradient is white→hue horizontally with a black overlay
- *       fading to transparent upward.
- *
- *   <WheelTriangle hue sat val onChangeHue onChangeSV />
- *     — Hue ring + inscribed rotating HSV triangle. Ring snaps-on-click;
- *       triangle uses grab-with-offset (handle stays put on click, drag
- *       preserves cursor↔handle delta) so fine sat/val tuning works.
- *
- * All colors here are literal color math (hsl/#000/#fff/#505050) on purpose —
- * a spectrum is not themeable. The only token is the handle's `bg-fg`.
- */
-
-/* Handle radius (px) used to inset both the handle's positioning area AND
- * the drag hit-test math so the knob always renders inside the spectrum
- * frame. Without this the handle's center maps to 0/100% of the box and
- * half the knob hangs off the edge. */
 const HANDLE_R = 7
 
-/* ONE SET, ITS LOOK THE THEME'S (plan-2026-11-29-one-set-fold W2 run 4): the handle, the strips and the checker are
- * `--kol-spectrum-*` (kol-theme kol-components-organisms.css, Spectrum controls), the default theme leaving them unset
- * and `data-theme-variant="kolbox"` setting kolbox's. The inset is read here too, so the drag math matches the drawing
- * (kolbox's handle runs to the box's edge, inset 0). `variant="kolbox"` is accepted and does nothing; its branches are in
- * `_tmp/2026-11-29-one-set-fold/SpectrumControls.pre-fields3.jsx`. */
 const insetOf = (node) => {
   const v = parseFloat(getComputedStyle(node).getPropertyValue('--kol-spectrum-inset'))
   return Number.isFinite(v) ? v : HANDLE_R
@@ -50,14 +13,6 @@ const insetOf = (node) => {
 const HUE_GRADIENT =
   'linear-gradient(to right, hsl(0,100%,50%), hsl(60,100%,50%), hsl(120,100%,50%), hsl(180,100%,50%), hsl(240,100%,50%), hsl(300,100%,50%), hsl(360,100%,50%))'
 
-/*
- * HueStrip — A hue slider. 1D hue slider: a rainbow bar with a draggable knob. Pointer
- * drag anywhere on the strip; focus + Left/Right (or Down/Up) arrow keys
- * nudge hue by 1° (role="slider").
- *
- * @param {number}   hue      controlled hue, 0–360
- * @param {Function} onChange (hue: number) => void — fires on press, drag, and arrow keys
- */
 export function HueStrip({ hue, onChange, className = '' }) {
   const ref = useRef(null)
   const dragging = useRef(false)
@@ -117,8 +72,6 @@ export function HueStrip({ hue, onChange, className = '' }) {
       className={`kol-spectrum-strip kol-hue-strip relative cursor-pointer touch-none ${className}`.trim()}
       style={{ background: HUE_GRADIENT, '--kol-spectrum-hue': `hsl(${hue} 100% 50%)` }}
     >
-      {/* Handle positions inside an inset region so 0..100% maps to the
-       * area where the knob can sit without spilling out. */}
       <div className="kol-spectrum-inset absolute inset-y-0">
         <Handle left={`${pos}%`} top="50%" />
       </div>
@@ -126,18 +79,8 @@ export function HueStrip({ hue, onChange, className = '' }) {
   )
 }
 
-/* the transparency checker behind an alpha ramp — literal greys, like the spectra (not themeable) */
 const CHECKER = 'repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 0 0 / 8px 8px'
 
-/*
- * AlphaStrip — An opacity slider. HueStrip's twin for alpha: the colour ramped from transparent to
- * opaque over a checker, same knob, same inset (ColorPickerPopover, kol-monitor 2026-10-17). Focus +
- * Left/Right (or Down/Up) nudge alpha by 1% (role="slider").
- *
- * @param {number}   alpha    controlled alpha, 0–1
- * @param {string}   color    the opaque colour the ramp ends on (any CSS colour)
- * @param {Function} onChange (alpha: number) => void — fires on press, drag, and arrow keys
- */
 export function AlphaStrip({ alpha = 1, color = 'currentColor', onChange, className = '' }) {
   const ref = useRef(null)
   const dragging = useRef(false)
@@ -195,18 +138,6 @@ export function AlphaStrip({ alpha = 1, color = 'currentColor', onChange, classN
   )
 }
 
-/*
- * SBSquare — Pick saturation and value on a square. 2D saturation/value picker: white→hue horizontal gradient with
- * a black overlay fading upward, crosshair handle. Fills its container
- * (consumer owns the size — and the rounding: apply `rounded-[var(--kol-radius-2)]
- * overflow-hidden` on the wrapper). Focus + arrow keys nudge: Left/Right =
- * saturation ±1, Up/Down = value ±1 (role="slider").
- *
- * @param {number}   hue      hue for the gradient endpoint, 0–360
- * @param {number}   sat      controlled saturation, 0–100
- * @param {number}   val      controlled value/brightness, 0–100
- * @param {Function} onChange (sat: number, val: number) => void
- */
 export function SBSquare({ hue = 0, sat = 100, val = 100, onChange, className = '' }) {
   const ref = useRef(null)
   const dragging = useRef(false)
@@ -255,10 +186,6 @@ export function SBSquare({ hue = 0, sat = 100, val = 100, onChange, className = 
   }
 
   const sb = `linear-gradient(to bottom, transparent 0%, #000 100%), linear-gradient(to right, #fff 0%, hsl(${hue},100%,50%) 100%)`
-  /* Gradient field is rectangular — rounding is the consumer's job (apply
-   * `rounded-[var(--kol-radius-2)] overflow-hidden` on the wrapper). Putting border-radius
-   * on the gradient itself produces tiny antialiasing artifacts at the
-   * corners; clipping via overflow-hidden on the parent is cleaner. */
   return (
     <div
       ref={ref}
@@ -281,34 +208,9 @@ export function SBSquare({ hue = 0, sat = 100, val = 100, onChange, className = 
   )
 }
 
-/* Wheel + rotating HSV triangle.
- *
- * Layout — viewBox 100×100, all coords in viewBox space.
- *   Center (50, 50). Outer ring radius = 48. Inner hole radius = 40.
- *   Triangle inscribed in a circle of radius TRI_R = 40 (vertices touch
- *   the inner ring edge).
- *
- * Triangle vertices rotate so the hue vertex always points at the active
- * hue position on the ring. With angle = hue degrees from east (CCW negated
- * for screen y-down):
- *   V_hue   at angle θ
- *   V_white at θ - 120°  (upper-left when θ = 0)
- *   V_black at θ + 120°  (lower-left when θ = 0)
- *
- * SV mapping uses barycentric coords inside the triangle:
- *   P = a·V_hue + b·V_white + c·V_black,   a+b+c = 1
- *   value      = a + b           (1 − c, height-from-black-edge in HSV space)
- *   saturation = a / (a + b)     (0 = white side, 1 = hue side)
- *
- * Render: SVG with three stacked polygons —
- *   1. solid hue
- *   2. white-fade (linear gradient: opaque at V_white, 0 toward opposite edge)
- *   3. black-fade (linear gradient: opaque at V_black, 0 toward opposite edge)
- */
-
 const RING_OUTER = 48
-const RING_INNER = 40           /* thin ring band — triangle vertices land on this edge */
-const TRI_R      = RING_INNER   /* vertices touch the inner ring edge directly */
+const RING_INNER = 40
+const TRI_R      = RING_INNER
 
 function vertexAt(angleRad) {
   return [50 + TRI_R * Math.cos(angleRad), 50 + TRI_R * Math.sin(angleRad)]
@@ -334,19 +236,13 @@ function vertexAt(angleRad) {
  */
 export function WheelTriangle({ hue, sat, val, onChangeHue, onChangeSV, className = '' }) {
   const svgRef   = useRef(null)
-  const dragMode = useRef(null)   /* { type: 'ring' } | { type: 'tri', offsetX, offsetY } | null */
+  const dragMode = useRef(null)
 
-  /* [source-bug] fixed — the source hardcoded these three <defs> ids, so
-   * mounting two WheelTriangles collided (clip + gradients resolve to the
-   * first instance in the document). useId-derived per instance; sanitized
-   * because React wraps ids in ":"/"«»", which are unreliable inside
-   * url(#…) references. */
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const ringClipId  = `kol-wheel-ring-clip-${uid}`
   const whiteFadeId = `kol-wheel-white-fade-${uid}`
   const blackFadeId = `kol-wheel-black-fade-${uid}`
 
-  /* Convert client coords to viewBox coords (0..100). */
   const toView = useCallback((clientX, clientY) => {
     const node = svgRef.current
     if (!node) return [50, 50]
@@ -357,7 +253,6 @@ export function WheelTriangle({ hue, sat, val, onChangeHue, onChangeSV, classNam
     ]
   }, [])
 
-  /* Compute hue vertex angle (radians). */
   const hueAngle    = hue * Math.PI / 180
   const angleHue    = hueAngle
   const angleWhite  = hueAngle - (2 * Math.PI / 3)
@@ -366,7 +261,6 @@ export function WheelTriangle({ hue, sat, val, onChangeHue, onChangeSV, classNam
   const Vw = vertexAt(angleWhite)
   const Vb = vertexAt(angleBlack)
 
-  /* Barycentric weights for point P given the triangle vertices. */
   const baryFor = (px, py) => {
     const [x1, y1] = Vh
     const [x2, y2] = Vw
@@ -379,7 +273,6 @@ export function WheelTriangle({ hue, sat, val, onChangeHue, onChangeSV, classNam
     return [a, b, c]
   }
 
-  /* Clamp a point to the triangle interior using its barycentric coords. */
   const clampToTriangle = (px, py) => {
     let [a, b, c] = baryFor(px, py)
     a = Math.max(0, a); b = Math.max(0, b); c = Math.max(0, c)
@@ -391,21 +284,16 @@ export function WheelTriangle({ hue, sat, val, onChangeHue, onChangeSV, classNam
     return [x, y, a, b, c]
   }
 
-  /* SV handle position from current (sat, val). */
   const aH = (sat / 100) * (val / 100)
   const bH = (1 - sat / 100) * (val / 100)
   const cH = 1 - val / 100
   const handleX = aH * Vh[0] + bH * Vw[0] + cH * Vb[0]
   const handleY = aH * Vh[1] + bH * Vw[1] + cH * Vb[1]
 
-  /* Hue handle on ring (midline between outer and inner radius). */
   const ringR  = (RING_OUTER + RING_INNER) / 2
   const ringHx = 50 + ringR * Math.cos(hueAngle)
   const ringHy = 50 + ringR * Math.sin(hueAngle)
 
-  /* Pointer behavior:
-   *  - Ring → snap-on-click; continued drag tracks cursor angle.
-   *  - Tri  → grab-with-offset so fine-tuning doesn't teleport the handle. */
   const onSvgDown = (e) => {
     const [vx, vy] = toView(e.clientX, e.clientY)
     const dist = Math.hypot(vx - 50, vy - 50)
@@ -460,8 +348,6 @@ export function WheelTriangle({ hue, sat, val, onChangeHue, onChangeSV, classNam
     e.preventDefault()
   }
 
-  /* Gradient endpoints: white-fade goes from V_white (opaque) toward the
-   * midpoint of the V_hue—V_black edge (transparent). Same idea for black. */
   const midHB = [(Vh[0] + Vb[0]) / 2, (Vh[1] + Vb[1]) / 2]
   const midHW = [(Vh[0] + Vw[0]) / 2, (Vh[1] + Vw[1]) / 2]
 
@@ -506,8 +392,6 @@ export function WheelTriangle({ hue, sat, val, onChangeHue, onChangeSV, classNam
         </linearGradient>
       </defs>
 
-      {/* Outer ring: foreignObject + CSS conic gradient, clipped to a torus
-          path so only the band is visible. */}
       <foreignObject x="0" y="0" width="100" height="100" clipPath={`url(#${ringClipId})`}>
         <div
           xmlns="http://www.w3.org/1999/xhtml"
@@ -521,12 +405,10 @@ export function WheelTriangle({ hue, sat, val, onChangeHue, onChangeSV, classNam
         />
       </foreignObject>
 
-      {/* Triangle layers — three stacked polygons mix to a true HSV triangle */}
       <polygon points={trianglePoints} fill={`hsl(${hue}, 100%, 50%)`} />
       <polygon points={trianglePoints} fill={`url(#${whiteFadeId})`} />
       <polygon points={trianglePoints} fill={`url(#${blackFadeId})`} />
 
-      {/* Handles. Ring handle is larger than the SV handle to match the Ref. */}
       <SvgHandle cx={ringHx}  cy={ringHy}  r={3.2} />
       <SvgHandle cx={handleX} cy={handleY} r={2.0} />
     </svg>
@@ -534,19 +416,11 @@ export function WheelTriangle({ hue, sat, val, onChangeHue, onChangeSV, classNam
   )
 }
 
-/* ────────── Internal helpers (not exported) ────────── */
-
-/* DOM handle for HueStrip / SBSquare. Solid white-stroked circle with thin
- * black halo (matching the macOS-port look); size, fill and ring the theme's
- * (`.kol-spectrum-handle`). */
 function Handle({ left, top }) {
   return <span className="kol-spectrum-handle absolute pointer-events-none rounded-full" style={{ left, top }} />
 }
 
-/* SVG handle for WheelTriangle. Two concentric circles to stay sharp at any
- * zoom — outer black halo + white outline. */
 function SvgHandle({ cx, cy, r = 2.4 }) {
-  /* the strokes are the theme's (`--kol-wheel-halo`, `--kol-wheel-ring`; unset, #000 and #FFF) */
   return (
     <g pointerEvents="none">
       <circle cx={cx} cy={cy} r={r + 0.5} fill="none" className="kol-wheel-triangle-halo" strokeOpacity="0.7" strokeWidth="0.5" />

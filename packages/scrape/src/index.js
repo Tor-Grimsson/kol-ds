@@ -43,8 +43,6 @@ const decode = (s = '') => s
   .replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&nbsp;/g, ' ')
   .trim()
 
-/* All <meta> tags → [{ key, content }] where key = property|name (lowercase).
- * Attribute-order-agnostic: grab the tag, then pull attrs individually. */
 function metaTags(html) {
   const out = []
   for (const [tag] of html.matchAll(/<meta\b[^>]*>/gi)) {
@@ -82,7 +80,6 @@ export function extract(html, { url = '', finalUrl = url, status = null, fetched
     if (m.key.startsWith('twitter:')) twitter[m.key.slice(8)] = m.content
   }
 
-  // Social profile links anywhere in the document (hrefs only).
   const profiles = {}
   for (const [, href] of html.matchAll(/href\s*=\s*["']([^"']+)["']/gi)) {
     for (const [platform, re] of Object.entries(PLATFORMS)) {
@@ -94,7 +91,7 @@ export function extract(html, { url = '', finalUrl = url, status = null, fetched
   let external = 0
   const host = (() => { try { return new URL(finalUrl).host } catch { return '' } })()
   for (const [, href] of html.matchAll(/<a\b[^>]*href\s*=\s*["']([^"']+)["']/gi)) {
-    try { new URL(href, finalUrl).host === host ? internal++ : external++ } catch { /* skip */ }
+    try { new URL(href, finalUrl).host === host ? internal++ : external++ } catch {   }
   }
 
   return {

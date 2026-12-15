@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-icons`
 - **Category:** flat
-- **Real-world usages found:** 278 across 132 files in 9 apps
-- **Weighted inbound:** 433★ across 132 edges — 3×5★ · 31×4★ · 98×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-hq` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
+- **Real-world usages found:** 172 across 87 files in 9 apps
+- **Weighted inbound:** 284★ across 87 edges — 3×5★ · 17×4★ · 67×3★
 - **Used in:** kol-atlas, kol-branding, kol-chess, kol-foundry, kol-fxr, kol-hq, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** ModuleAttenuator, ModuleQuadVCA, SettingsAccount
 
 ## Who depends on this
 
@@ -12,19 +15,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 5 | 7 | `kol-atlas/apps/website/src/site/components/CardDrawing.jsx` |
 | 5 | 4 | `kol-atlas/apps/workspace/src/components/brandguide/ac/DeckShell.jsx` |
-| 5 | 3 | `kol-atlas/apps/website/src/site/dashboard/shell/LeftRail.jsx` |
 | 5 | 3 | `kol-atlas/apps/website/src/site/docs/shell/LeftRail.jsx` |
-| 4 | 10 | `kol-website/apps/record/src/folio/FolioWrite.jsx` |
 | 4 | 8 | `kol-monitor/src/pages/dev/ModuleDesignPage.jsx` |
 | 4 | 7 | `kol-atlas/apps/website/src/site/pages/Docs.jsx` |
-| 4 | 7 | `kol-website/apps/record/src/folio/EditorChrome.jsx` |
-| 4 | 6 | `kol-fxr/src/editor/shell/windows/WindowMediaPicker.jsx` |
 | 4 | 5 | `kol-atlas/apps/website/src/site/dashboard/shell/TopRail.jsx` |
 | 4 | 5 | `kol-atlas/apps/website/src/site/docs/blocks/Blocks.jsx` |
 | 4 | 5 | `kol-fxr/src/editor/pages/Home.jsx` |
-| 4 | 5 | `kol-fxr/src/editor/randomiser/RailRandomiser.jsx` |
-| … | | _120 more_ |
+| 4 | 5 | `kol-mirror/src/components/hall-of-mirrors/RecorderUnit.jsx` |
+| 4 | 4 | `kol-atlas/apps/website/src/site/dashboard/Overview.jsx` |
+| 4 | 4 | `kol-atlas/apps/website/src/site/dashboard/layouts.jsx` |
+| 4 | 4 | `kol-atlas/apps/website/src/site/dashboard/parts.jsx` |
+| … | | _75 more_ |
 
 ## Import
 
@@ -47,7 +50,7 @@ From `kol-branding/packages/kol-styleguide/src/CardLogo.jsx`:
  *     logo={<Asset name="kol-logomark" />
 ```
 
-From `kol-fxr/src/monitor/modules/math/QuadVCAModule.jsx`:
+From `kol-monitor/src/modules/math/QuadVCAModule.jsx`:
 
 ```jsx
 <Icon name="caret-down" size={8} style={{
@@ -56,19 +59,19 @@ From `kol-fxr/src/monitor/modules/math/QuadVCAModule.jsx`:
               }} />
 ```
 
-From `kol-monitor/src/modules/math/QuadVCAModule.jsx`:
+From `kol-website/apps/metric/src/dashboard/CalendarIcon.jsx`:
 
 ```jsx
-<Icon name="caret-right" size={8} style={{
-                  color: 'var(--kol-fg-24)',
-                  position: 'absolute', right: -14, top: '50%', transform: 'translateY(-50%)',
-                }} />
+<Icon name="calendar"> once it ships. */
+const CalendarIcon = ({ size = 14 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="4.5" width="18" height="16.5" rx="2" />
 ```
 
-From `kol-atlas/apps/website/src/site/components/FeatureList.jsx`:
+From `kol-atlas/apps/website/src/site/components/CardDrawing.jsx`:
 
 ```jsx
-<Icon name={it.icon} size={22} className="mt-0.5 text-ink-body transition-colors group-hover:text-accent-default group-focus-visible:text-accent-default" />
+<Icon name={icon} className="text-accent-default" />
 ```
 
 From `kol-foundry/tg-media/repos/typelab-ref/prototypo/app/scripts/components/account/account-manage-sub-users.components.jsx`:

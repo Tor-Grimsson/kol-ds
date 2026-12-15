@@ -3,9 +3,6 @@ import { ColorInputRow, ColorPickerPopover } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-/* Pre-resolved palette entries — the KOL brand ramp anchors from
- * packages/framework/kol-brand-color.css. value === hex here (no ref-string
- * convention); the row emits entry.value on pick. */
 const KOL_RAMP = [
   { value: '#FFCF33', label: 'Yellow 300', hex: '#FFCF33' },
   { value: '#AD5038', label: 'Red 200', hex: '#AD5038' },
@@ -15,8 +12,6 @@ const KOL_RAMP = [
   { value: '#F5EBD8', label: 'Cream 300', hex: '#F5EBD8' },
 ]
 
-/* Palette REFS — the values a consumer's own store holds. They carry no `hex`
- * on purpose: this is the shape the resolver seam exists for. */
 const PALETTE_REFS = [
   { value: 'palette:primary',   label: 'Primary' },
   { value: 'palette:secondary', label: 'Secondary' },
@@ -26,7 +21,6 @@ const PALETTE_REFS = [
   { value: 'palette:bg',        label: 'Background' },
 ]
 
-/* The app's own resolution — a lookup here, a store read in a real editor. */
 const PALETTE = {
   'palette:primary':   '#222D3D',
   'palette:secondary': '#49A0A2',
@@ -42,13 +36,20 @@ export const sizes = ['sm', 'xs', 'md']
 export const variants = ['default', 'joined', 'readonly']
 
 export default function ColorInputRowPreview({ size = 'sm', variant = 'default' }) {
-  /* joined (kolbox's FillRow, W31.2 batch 5) */
-  /* readonly: `variant="readonly"` (Folio's SwatchRow, Folio batch C), its swatch opening the set */
   if (variant === 'readonly') return <FolioRow />
   if (variant === 'joined') return (
     <div className="flex w-56"><ColorInputRow joined label="Fill" value="#d65d0e" opacity={100} onChange={() => {}} onOpacity={() => {}} picker={ColorPickerPopover} /></div>
   )
   const [fill, setFill] = useState('#49A0A2')
+
+  return (
+    <div className="flex w-full max-w-sm flex-col gap-4">
+      <ColorInputRow size={size} label="Fill" value={fill} onChange={setFill} />
+    </div>
+  )
+}
+
+export function examples({ size = 'sm', variant = 'default' }) {
   const [ref, setRef] = useState('palette:accent')
   const [accent, setAccent] = useState('#FFCF33')
   const [slot, setSlot] = useState('#AD5038')
@@ -56,22 +57,12 @@ export default function ColorInputRowPreview({ size = 'sm', variant = 'default' 
   const [paint, setPaint] = useState('palette:primary')
   const [labs, setLabs] = useState('#F5EBD8')
   const [bar, setBar] = useState('#D65D0E')
+  if (variant !== 'default') return null
 
   return (
     <div className="flex w-full max-w-sm flex-col gap-4">
-      {/* Core row: swatch + # hex input; the hex commits on blur or Enter (abc grows to AABBCC, anything else reverts) */}
-      <ColorInputRow size={size} label="Fill" value={fill} onChange={setFill} />
-
-      {/* Palette-refs mode: swatch opens a grid of pre-resolved KOL ramp entries */}
       <ColorInputRow size={size} label="Accent" value={accent} onChange={setAccent} refs={KOL_RAMP} />
 
-      {/* THE RESOLVER SEAM + the quick states (editor-set-is-behind-its-source,
-        * 2026-09-03). The value here is a `palette:` REF, not a hex — the row
-        * never sees a color, it asks `resolveRef` for one, so an app keeps its
-        * own palette and this stays a composition. The popover's Theme button
-        * sets `autoValue`, a `var(--kol-*)` token that flips with light/dark:
-        * the swatch paints it LIVE and the field shows `auto` rather than a
-        * frozen literal. None clears to null. */}
       <ColorInputRow
         size={size}
         label="Stroke"
@@ -83,8 +74,6 @@ export default function ColorInputRowPreview({ size = 'sm', variant = 'default' 
         transparentTone="error"
       />
 
-      {/* `picker` (kol-fxr's ColorField): the swatch opens KOL's ColorPickerPopover, its square and hue, with the
-        * refs and Theme / None in its footer */}
       <ColorInputRow
         size={size}
         label="Paint"
@@ -96,13 +85,10 @@ export default function ColorInputRowPreview({ size = 'sm', variant = 'default' 
         autoValue="var(--kol-fg-96)"
       />
 
-      {/* `inline`: the Labs order, the 24 swatch, the label as an eyebrow, the hex at the end */}
       <ColorInputRow size={size} inline label="Background" value={labs} onChange={setLabs} picker={ColorPickerPopover} refs={PALETTE_REFS} resolveRef={resolveRef} />
 
-      {/* `inline` with `hideLabel`: the paint bar, the swatch inside the hex field, flush at its edge */}
       <ColorInputRow size={size} inline hideLabel label="Fill" value={bar} onChange={setBar} picker={ColorPickerPopover} refs={PALETTE_REFS} resolveRef={resolveRef} />
 
-      {/* Lock + token mode: 4-column grid, swatch is the lock toggle */}
       <ColorInputRow
         size={size}
         label="Primary"
@@ -113,7 +99,6 @@ export default function ColorInputRowPreview({ size = 'sm', variant = 'default' 
         onToggleLock={() => setLocked((l) => !l)}
       />
 
-      {/* Unused slot: transparent swatch, muted label/token, dimmed input */}
       <ColorInputRow
         size={size}
         label="Tertiary"

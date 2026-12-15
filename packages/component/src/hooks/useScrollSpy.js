@@ -5,11 +5,6 @@ import { useEffect, useRef, useState } from 'react'
  * IntersectionObserver with an edge-lock so first/last sections stay active
  * when the user reaches the top/bottom of the page.
  */
-/* `root` (2026-08-01) — the SCROLL CONTAINER, not always the viewport. The
- * workshop shell scrolls `#main` internally (it is `fixed inset-0` with its own
- * scroll regions), so an observer rooted at the viewport never fired and the
- * right rail could not highlight anything. The edge-lock reads the same
- * element for the same reason: `window.scrollY` is 0 forever in that shell. */
 export default function useScrollSpy(ids, { rootMargin = '-30% 0px -60% 0px', edgeOffset = 100, root = null } = {}) {
   const [activeId, setActiveId] = useState(null)
   const edgeLockRef = useRef(null)
@@ -29,13 +24,6 @@ export default function useScrollSpy(ids, { rootMargin = '-30% 0px -60% 0px', ed
       const atTop = top < edgeOffset
       const atBottom = top + viewH >= fullH - edgeOffset * 0.8
       if (atTop) {
-        /* THE FIRST HEADING, not null (user ruling 2026-08-01): *"at any given
-         * time you are at some place in the file, THAT LOCATION SHOULD
-         * HIGHLIGHT"*. The top lock used to clear the active id, so the rail
-         * highlighted nothing at rest — and a page opens at rest, which made
-         * "no active row" the state the reader saw first and most. The bottom
-         * lock has always activated the LAST id; this is that rule, both ends.
-         * You are at the top of the document, so you are in its first section. */
         edgeLockRef.current = 'top'
         setActiveId(ids[0])
       } else if (atBottom) {
@@ -46,11 +34,6 @@ export default function useScrollSpy(ids, { rootMargin = '-30% 0px -60% 0px', ed
       }
     }
 
-    /* NESTED IDS (DocsToc `children`, 2026-10-30): a section that contains its
-     * entries intersects for as long as any of them does, so the innermost
-     * visible element wins, and when an entry leaves while its section is
-     * still in the band the section takes it back. Flat ids never contain one
-     * another, so both rules are inert for them. */
     const live = new Set()
     const observer = new IntersectionObserver(
       (entries) => {

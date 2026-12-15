@@ -6,10 +6,6 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import PanelLabel from '../panel/PanelLabel.jsx'
 import { ModuleKnob, ModuleCvKnob } from './ModuleGeneratorsParts.jsx'
 
-/* THE GEN HIFI MODULE'S FACE, from kol-fxr's `src/monitor/modules/generators/GenHifiModule.jsx` (`Generator2Panel`;
- * kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4), carried as it is. The body only: the consumer lays it in its
- * `ModuleFrame` and keeps the engine, its state and the patch wiring. */
-
 /**
  * ModuleGenHifi — The body of the Gen Hifi module. The mode tabs, the sub-type keys, the mode's CV knobs (with duty, offset and amplitude in wave, the LFO rate and the animation rate when on), the animate, LFO and direction toggles, the clock input and the four outputs.
  *

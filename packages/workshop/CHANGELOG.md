@@ -1,5 +1,32 @@
 # @kolkrabbi/kol-workshop
 
+## 0.59.0 — 2026-12-15
+
+- `ShellRail`: every level steps in by 24. A group inside a group stepped 48, and a row without an icon started left of its parent's label; it now lines up with it.
+- `RightRail`: 12 between the line and the text under This page; a `related` link takes `icon`, the target's kind (`file` when unset).
+- `SearchPage` is kol-shell's `CatalogSearch` over kol-search's model. Same name and the same addresses; `limit` is gone, every result is listed. Needs kol-shell 0.168.0.
+- `ResultRow`: a highlight inside a word no longer opens a gap in it.
+
+## 0.58.0 — 2026-12-13
+
+- **Rails** (plan-2026-12-13-effects-page-and-rails W3, W4): `RailSection`'s chevron reads `--kol-app-chev-sm` (12, the Workbox size; was 16). `RightRail` draws its icons at 18 like the left rail, gives a related doc the page icon, and marks `This page` with `.shell-rail-toc-list`. Needs kol-theme 0.283.0.
+
+## 0.57.1 — 2026-12-13
+
+- Comments out: every comment the no-comments rule does not allow is gone (`docs/operations/11-development-rules/01-no-comments.md`); the code is unchanged.
+
+## 0.57.0 — 2026-12-13
+
+- **ExhibitLinkCard** (plan-2026-12-13-tracker-to-green 1.2): the label is `kol-eyebrow text-fg-64` in place of the retired `kol-card-kicker` (same look).
+
+## 0.56.0 — 2026-12-13
+
+- **BREAKING: 4 unused parts removed** (plan-2026-12-13-component-families W4): ExhibitOverview, ExhibitPage, WorkshopRail, WorkshopDefaultRail; the `compositions` folder is gone with the last two. Nothing in the estate imported them.
+
+## 0.55.0 — 2026-12-12
+
+- **Mono follows the Style (look, Kolbox only).** Every place that wrote JetBrains Mono itself (Tailwind `font-mono`, `font-family: var(--kol-font-family-mono)`) reads `var(--kol-type-text-font, var(--kol-font-family-mono))`: mono on Default as before, Kolbox's sans on Kolbox (needs kol-theme 0.277.0). AsciiCursor and Folio's Writer keep mono, their layout is fixed-width.
+
 ## 0.54.0 — 2026-12-09
 
 - **BREAKING (look): the rails' rows are KOL `NavRow`** (plan-2026-12-08-ds-owns-the-ui 5.2): `RailRow` and `RailSection`'s group row draw it, a section label is `kol-ui-label`, a group's count is a plain number before a chevron at the right. Needs the kol-component release with NavRow's `as` and the kol-theme release with the docs frame.

@@ -1,18 +1,13 @@
 import { useRef, useEffect } from 'react'
 import { Tooltip } from '@kolkrabbi/kol-component'
 
-/* Read a color binding once, lazily — the roles live in kol-theme's
- * kol-components-controls.css. HEX is required here: the ring appends a hex
- * alpha (`${color}${aa}`), so these must resolve to hex on :root, never var(). */
 const _hex = {}
 function token(name) {
   if (!_hex[name]) _hex[name] = getComputedStyle(document.documentElement).getPropertyValue(name).trim()
   return _hex[name]
 }
 
-/* Shared jack animation loop — single rAF, throttled to ~15fps, dirty-checked */
 const jackCallbacks = new Set()
-/* labelSize 8 · 10 · 12 name the hardware type roles */
 const LABEL_ROLE = { 8: 'kol-hw-label', 10: 'kol-hw-tip', 12: 'kol-hw-head' }
 let jackRafId = null
 let jackFrame = 0
@@ -75,7 +70,6 @@ export default function JackSocket({
   ringRef: ringRefProp,
 }) {
   const ringRef = useRef(null)
-  /* one element, two refs: the glow loop's and the consumer's */
   const setRing = (el) => {
     ringRef.current = el
     if (typeof ringRefProp === 'function') ringRefProp(el)
@@ -84,7 +78,6 @@ export default function JackSocket({
   const catColor = color || token('--kol-ctl-led-red')
   const isConnected = active
 
-  // Animate ring glow proportional to signal value (shared rAF, ~15fps, dirty-checked)
   useEffect(() => {
     if (!signalRef || !ringRef.current) return
     let prevNorm = -1

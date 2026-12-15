@@ -15,12 +15,9 @@ import { PopoverSolid } from './PopoverPaint.jsx'
 
 const SWATCH = { xs: 16, sm: 24 }
 
-/* ── THE MODES (review 3, 2026-10-29, Adobe's — the user: *"which mode? HEX HSL HSB GREYSCALE? like everything is
- * missing?"*): HEX · RGB · HSB · Lab, each channel a gradient strip with its thumb and its number ── */
 export const PICKER_MODES = [{ value: 'hex', label: 'HEX' }, { value: 'rgb', label: 'RGB' }, { value: 'hsb', label: 'HSB' }, { value: 'lab', label: 'Lab' }]
 const rgbOf = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
 const hexOf = (rgb) => '#' + rgb.map((v) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, '0')).join('').toUpperCase()
-/* CIE Lab (D65) ↔ sRGB */
 const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 }
 const gam = (c) => 255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055)
 const W = [0.95047, 1, 1.08883]
@@ -36,7 +33,6 @@ function labToHex([L, a, bb]) {
   const [x, y, z] = [fi(fx) * W[0], fi(fy) * W[1], fi(fz) * W[2]]
   return hexOf([3.2406 * x - 1.5372 * y - 0.4986 * z, -0.9689 * x + 1.8758 * y + 0.0415 * z, 0.0557 * x - 0.2040 * y + 1.0570 * z].map(gam))
 }
-/* a mode's three channels: name, range, read from the hsva, write back as a hex */
 const CHANNELS = {
   rgb: [0, 1, 2].map((i) => ({ key: 'RGB'[i], min: 0, max: 255, read: (hex) => rgbOf(hex)[i], write: (hex, v) => { const c = rgbOf(hex); c[i] = v; return hexOf(c) } })),
   hsb: [
@@ -51,8 +47,6 @@ const CHANNELS = {
   ],
 }
 
-/* one channel: its letter, a strip painted with the channel's own range at the current colour, a thumb, its number */
-/* brightness — Adobe's ☀ ramp under the hue strip in HEX and RGB: HSV value, black to the colour at full brightness */
 const BRIGHTNESS = { key: 'B', label: 'Brightness', icon: 'brightness', min: 0, max: 100, read: (_, h) => h.val, write: null, hsva: (h, v) => ({ ...h, val: v }) }
 
 function ChannelStrip({ ch, hex, hsva, onHsva }) {
@@ -76,15 +70,12 @@ function ChannelStrip({ ch, hex, hsva, onHsva }) {
         onKeyDown={(e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); set(value + d * (e.shiftKey ? 10 : 1)) } }}>
         <span className="absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ left: `${pct}%`, boxShadow: '0 0 0 2px #fff, 0 0 0 3px rgba(0,0,0,0.35)', background: hex.slice(0, 7) }} />
       </div>
-      {/* the box is 56 wide by the Input's own `width` — a utility width was not honoured in a consumer (ref 81), and `chars`
-        * alone did not hold against the row's flex (0.317.2, seen in the review-8 pass) */}
       <Input size="sm" type="number" chars={3} width="56px" value={Math.round(value)} aria-label={`${ch.label ?? ch.key} value`} onChange={(e) => { const v = Number(e.target.value); if (!Number.isNaN(v)) set(v) }} />
     </div>
   )
 }
 const PANEL_W = 180
 
-/* the browser's computed `rgb()` / `rgba()` → '#RRGGBB(AA)' — for `currentColor` and tokens */
 function cssToHex(css) {
   const n = css.match(/[\d.]+/g)
   if (!n || n.length < 3) return '#000000'
@@ -140,7 +131,6 @@ function ColorPickerPopoverDefault({ color, onChange, defaultValue, size = 'xs',
         return
       }
       if (next) {
-        /* the working copy is HSVA, kept while open — so the hue survives a drag to grey */
         const literal = isNone ? '#000000'
           : hexToHsva(color) ? color
           : cssToHex(resolveCssColor(color, popover.refs.reference.current))
@@ -169,7 +159,6 @@ function ColorPickerPopoverDefault({ color, onChange, defaultValue, size = 'xs',
   const opaque = hsva && hsvaToHex({ ...hsva, alpha: 1 })
   const extras = typeof footer === 'function' ? footer({ close: () => setOpen(false) }) : footer
 
-  /* INLINE: the working copy follows `color` whenever it changes from outside (a roll, an undo) */
   useEffect(() => {
     if (!inline) return
     const literal = isNone ? '#000000' : hexToHsva(color) ? color : '#000000'
@@ -181,8 +170,6 @@ function ColorPickerPopoverDefault({ color, onChange, defaultValue, size = 'xs',
   }, [inline, color])
 
   const hexField = (
-    /* no variant: the field takes the nearest `kol-tone-*` wrapper (a toned rail), filled where there is none (review 3 —
-     * *"input is invisible, just set tone to sunken … so you dont have to set it individually"*) */
     <Input size="sm" prefix="#" maxLength={8} value={draft} onChange={onHex} aria-label={`${label} hex`} />
   )
   const strips = hsva && (
@@ -198,7 +185,6 @@ function ColorPickerPopoverDefault({ color, onChange, defaultValue, size = 'xs',
       {alpha && <AlphaStrip alpha={hsva.alpha} color={opaque} onChange={(a) => commit({ ...hsva, alpha: a })} />}
     </>
   )
-  /* the head row: the picker's name and its mode */
   const head = modes && (
     <div className="flex items-center justify-between gap-2">
       <span className="truncate kol-helper-12 text-emphasis">{title ?? label}</span>
@@ -207,9 +193,6 @@ function ColorPickerPopoverDefault({ color, onChange, defaultValue, size = 'xs',
   )
 
   if (inline) {
-    /* ADOBE'S BASE COLOR PANEL (review 7, refs 68–72): the label row — the name, the mode as plain text at the right;
-     * in HEX, ONE field: the swatch, the hex, the lock (Input's slotLeft · slotRight); the square, THEN the hue strip;
-     * the mode's channels under them (RGB · HSB · Lab), and brightness — the ☀ ramp — in HEX and RGB */
     const hexField = (!modes || mode === 'hex') && (
       <Input size="md" prefix="#" maxLength={8} value={draft} onChange={onHex} aria-label={`${label} hex`} width="100%"
         slotLeft={<ColorSwatch hex={isNone ? null : color} size={SWATCH.xs} radius="full" hoverable={false} />}
@@ -259,7 +242,7 @@ function ColorPickerPopoverDefault({ color, onChange, defaultValue, size = 'xs',
         <PopoverPanel
           popover={popover}
           panel={false}
-          className="bg-surface-secondary border border-ui-line rounded p-2 flex flex-col gap-2 shadow-lg"
+          className="bg-surface-secondary border border-ui-line rounded p-2 flex flex-col gap-2 shadow-[var(--kol-menu-shadow)]"
           style={{ width: modes ? 296 : PANEL_W + 16 }}
         >
           {head}
@@ -272,15 +255,6 @@ function ColorPickerPopoverDefault({ color, onChange, defaultValue, size = 'xs',
   )
 }
 
-/* ── `variant="panel"`: the picker beside an `anchor` it does not own is PopoverPaint's PopoverSolid (kol-fxr's, the newer
- * of the two, plan-2026-12-09-fxr-forks-home 3.2); its own build (kolbox's PopoverColor) is in
- * _local/retired/194-color-picker-panel/. onChange({ value, opacity }). ── */
-
-/* ── `variant="swatches"` (Folio's SwatchMenu, Folio batch C, carried class for class; a variant since W5). The 24 swatch (ColorSwatch folio)
- * opens, 6 under it, a panel padded 8 of the `swatches` ([name, hex]) as a row (SwatchGrid folio); a pick closes it.
- * Folio picks from a set: no spectrum. Esc or a press outside closes. It renders in place, never in a portal, so it keeps
- * the frame's `data-folio-*`. `color` the current hex, `onChange(hex)`, `label` names the swatch and the panel. Chrome
- * in kol-theme `.kol-color-picker--swatches`. ── */
 function ColorPickerPopoverSwatches({ color, swatches = [], onChange, label }) {
   const [open, setOpen] = useState(false)
   const box = useRef(null)
@@ -293,11 +267,11 @@ function ColorPickerPopoverSwatches({ color, swatches = [], onChange, label }) {
   }, [open])
   return (
     <span ref={box} className="kol-color-picker--swatches relative inline-flex">
-      <ColorSwatch variant="folio" hex={color} aria-label={`${label} ${color}`} aria-pressed={undefined} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(!open)} />
+      <ColorSwatch hex={color} aria-label={`${label} ${color}`} aria-pressed={undefined} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(!open)} />
       {open && (
         <span role="dialog" aria-label={label} className="kol-color-picker-panel absolute left-0 top-[calc(100%+6px)] z-50 flex rounded-[var(--kol-radius-4)] border p-[8px]">
-          <SwatchGrid variant="folio" aria-label={label}>
-            {swatches.map(([name, hex]) => <ColorSwatch variant="folio" key={name} hex={hex} title={`${name} ${hex}`} aria-label={`${name} ${hex}`} selected={color === hex} onClick={() => { setOpen(false); onChange?.(hex) }} />)}
+          <SwatchGrid aria-label={label}>
+            {swatches.map(([name, hex]) => <ColorSwatch key={name} hex={hex} title={`${name} ${hex}`} aria-label={`${name} ${hex}`} selected={color === hex} onClick={() => { setOpen(false); onChange?.(hex) }} />)}
           </SwatchGrid>
         </span>
       )}
@@ -305,10 +279,7 @@ function ColorPickerPopoverSwatches({ color, swatches = [], onChange, label }) {
   )
 }
 
-/* `variant`: unset the swatch that opens the picker; `panel` the picker beside an `anchor` it does not own; `swatches` a
-   pick from a set. The old theme words draw their builds: `kolbox` the panel, `folio` the swatches (W5, on the
-   retirement ledger) */
-const BUILDS = { panel: PopoverSolid, swatches: ColorPickerPopoverSwatches, kolbox: PopoverSolid, folio: ColorPickerPopoverSwatches }
+const BUILDS = { panel: PopoverSolid, swatches: ColorPickerPopoverSwatches }
 
 export default function ColorPickerPopover(props) {
   const Build = BUILDS[props.variant] ?? ColorPickerPopoverDefault

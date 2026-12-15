@@ -16,26 +16,18 @@ import { relatedDocs } from '../nav/vault.js'
  * tones its controls (tone-is-the-ground-axis). "none" is the absence of a tone: each control
  * falls back to its family's default.
  */
-/* ordered by how far the fill sits from the page — sunken below it, secondary the page itself,
- * then up to the ink (user, 2026-09-26). Dark theme: darkest → brightest; light theme: the same
- * list runs the other way, because sunken is the one below the page in both. Outline and ghost
- * paint no fill, so they sit apart. */
 const D = { divider: true }
 const TONE_OPTIONS = [
   { value: 'none', label: 'none (inherit)' }, D,
-  ...['sunken', 'secondary', 'primary', 'grey', 'inverted'].map((v) => ({ value: v, label: `kol-tone-${v}` })), D,
+  ...['sunken', 'secondary', 'primary', 'inverted'].map((v) => ({ value: v, label: `kol-tone-${v}` })), D,
   ...['outline', 'ghost'].map((v) => ({ value: v, label: `kol-tone-${v}` })),
 ]
-/* the surface CLASSES kol-theme ships (kol-color.css) — sunken is a control tone, not a surface class */
 const SURFACES = ['primary', 'secondary', 'tertiary', 'inverse']
 
-/* the PAGE WASH — a translucent fg film over the surface (AppShell `pageWash`, ShellPageWash):
- * fg-02 is the app tier's (AppHub's default, monitor · mirror · fxr), fg-04 monitor's rack */
 const WASHES = { none: '', 'fg-02': 'bg-fg-02', 'fg-04': 'bg-fg-04' }
 
 const opts = (list, fmt = (v) => v) => list.map((v) => ({ value: v, label: fmt(v) }))
 
-/* the law behind what this page shows — the right rail's Related rows (2026-10-01) */
 const RELATED = relatedDocs(['01-foundations/13-tone-lookup.md', '01-foundations/02-color.md'])
 
 export default function FoundationsTones() {
@@ -69,7 +61,6 @@ export default function FoundationsTones() {
         <div
           className={`bg-surface-${surface} ${tone === 'none' ? '' : `kol-tone-${tone}`} rounded border border-fg-08 overflow-hidden`}
         >
-          {/* the wash is a film ON the surface, the way a page paints it over AppShell's primary */}
           <div className={`${WASHES[wash]} flex flex-col gap-8 p-8`}>
           <Row label="Buttons">
             <Button size="sm">Button</Button>

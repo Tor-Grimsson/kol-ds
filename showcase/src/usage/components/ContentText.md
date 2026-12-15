@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 6 across 4 files in 2 apps
-- **Weighted inbound:** 13★ across 4 edges — 1×4★ · 3×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-chess` `used-by/kol-website`
+- **Real-world usages found:** 10 across 6 files in 2 apps
+- **Weighted inbound:** 20★ across 6 edges — 2×4★ · 4×3★
 - **Used in:** kol-chess, kol-website
+- **Drawn by:** ColumnBrowser, ContentCard, ContentRow, LinkPreview, ResizeHandle, which reach kol-atlas, kol-branding, kol-fxr, kol-hq, kol-mirror, kol-monitor
 
 ## Who depends on this
 
@@ -12,9 +15,11 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 4 | 3 | `kol-website/apps/foundry/src-c/components/content/ContentRow.jsx` |
 | 4 | 3 | `kol-website/apps/web/src/components/content/ContentRow.jsx` |
 | 3 | 1 | `kol-chess/src/database/LearnTab.jsx` |
 | 3 | 1 | `kol-chess/src/play/BotPage.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src-c/components/content/ContentCard.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/components/content/ContentCard.jsx` |
 
 ## Import
@@ -35,7 +40,7 @@ From `kol-chess/src/play/BotPage.jsx`:
         />
 ```
 
-From `kol-website/apps/web/src/components/content/ContentCard.jsx`:
+From `kol-website/apps/foundry/src-c/components/content/ContentCard.jsx`:
 
 ```jsx
 <ContentText variant={app ? 'app' : variant} form={isHero ? 'hero' : 'card'} className={actionsW ? 'min-w-0 pr-[var(--kol-plate-actions-w)]' : ''} tagVariant={tagVariant ?? (/surface-/.test(ground ?? '') ? 'tertiary' : 'primary')} {...textSlots} />
@@ -47,13 +52,13 @@ From `kol-chess/src/database/LearnTab.jsx`:
 <ContentText variant="article" form="row" kicker={item.n} title={item.title} body={item.body} />
 ```
 
-From `kol-website/apps/web/src/components/content/ContentRow.jsx`:
+From `kol-website/apps/foundry/src-c/components/content/ContentRow.jsx`:
 
 ```jsx
 <ContentText variant={app ? 'app' : variant} form="row" className="w-full" tagVariant={tagVariant ?? (/surface-/.test(ground ?? '') ? 'tertiary' : 'primary')} {...text} />
 ```
 
-From `kol-website/apps/web/src/components/content/ContentRow.jsx`:
+From `kol-website/apps/foundry/src-c/components/content/ContentRow.jsx`:
 
 ```jsx
 <ContentText variant={app ? 'app' : variant} form="row" className="min-w-0 flex-1 justify-between [&_.kol-mono-12]:leading-none" tagVariant={tagVariant ?? (/surface-/.test(ground ?? '') ? 'tertiary' : 'primary')} {...text} />

@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-growth
 
+## 0.5.1 — 2026-12-13
+
+- Comments out: every comment the no-comments rule does not allow is gone (`docs/operations/11-development-rules/01-no-comments.md`); the code is unchanged.
+
 ## 0.5.0 — 2026-11-01
 
 - **`seed({ points, inset })` — any closed ring** (GrowthLineSeedOutline, kol-atlas). Points in 0..1 (no value past ±2) or sim px, resampled to the engine's split length (half the local gap) and moved `inset` sim px inward. `seed()` and `seed(cx, cy, r)` are unchanged.

@@ -3,10 +3,6 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleRow } from '../frames/ModuleLayout.jsx'
 import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 
-/* THE COMPARATOR MODULE'S FACE, from kol-fxr's `src/monitor/modules/control/ComparatorModule.jsx` (`ComparatorPanel`;
- * kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` (1U) and
- * keeps the comparing. */
-
 /**
  * ModuleComparator — The body of the Comparator module. The threshold knob with its CV jack, the input and the gate
  * output.

@@ -11,19 +11,12 @@ export const meta = {
 }
 export const stage = 'full'
 
-/* MIGRATED 2026-08-30 (ContentSetRetirement step 3): `ArticleCard` was dropped
- * along with the other seven absorbed cards. Its three sizes map onto the
- * content-card system as `variant="article"` — hero and default are the CARD,
- * `mini` was always a row and is now `ContentRow`. The prop remap is not
- * cosmetic: ArticleCard's `size` chose a shape, while ContentCard's `size` is a
- * TEXT slot (read length / file size), so the two could not simply be renamed. */
 const Img = ({ src }) => <img src={src} alt="" className="h-full w-full object-cover" />
 const Tags = ({ list = [] }) =>
   list.map((t) => (
     <Tag key={t} variant="inverse" hash={false} size="sm" className="kol-tag--data">{t}</Tag>
   ))
 
-/* Real editorial imagery (served at /samples/photos), cycled through the grid. */
 const KOL_IMAGES = Array.from({ length: 7 }, (_, i) => `/samples/photos/tt-0${i + 1}.jpg`)
 let _phi = 0
 const thumb = () => KOL_IMAGES[_phi++ % KOL_IMAGES.length]

@@ -22,10 +22,6 @@ import { useTransport, useTransportNow } from './useTransport.js'
  * module. What an app lays on the strip under the bar — kol-fxr's keyframe lanes — goes in `children`, on the same span.
  */
 
-/* The visible span: the loop window's far edge, at least four seconds, and on a
-   free-running clock it grows in four-second steps to keep the head on screen.
-   `span="loop"` (TimeStripInADock, kol-fxr 2026-10-28): the loop window exactly, so a lane's `t` 0..1 is the full width;
-   `span={seconds}`: that many seconds from 0. Returns [origin, span] — origin is where the left edge sits, in seconds. */
 function viewOf(t, now, mode = 'auto') {
   if (mode === 'loop') {
     const a = Math.min(t.loopIn, t.loopOut)
@@ -37,7 +33,6 @@ function viewOf(t, now, mode = 'auto') {
   return [0, free && now > far ? Math.ceil(now / 4) * 4 : far]
 }
 
-/* The bar itself — the loop window shaded, IN marked in the accent, the head. */
 function Bar({ transport, t, now, span, origin = 0, height = 14, marker = false }) {
   const ref = useRef(null)
   const drag = useRef(false)
@@ -58,7 +53,6 @@ function Bar({ transport, t, now, span, origin = 0, height = 14, marker = false 
       onPointerUp={() => { drag.current = false }}
       title="Drag to move the head (↑ start · ↓ end)"
     >
-      {/* the loop window — lit when the clock wraps inside it */}
       <div
         className="absolute top-0 bottom-0"
         style={{ left: pct(a), width: `${Math.max(0, Math.min(100, ((b - a) / span) * 100))}%`, background: t.looping || t.mode !== 'forward' ? 'var(--kol-fg-24)' : 'var(--kol-fg-12)' }}
@@ -69,7 +63,6 @@ function Bar({ transport, t, now, span, origin = 0, height = 14, marker = false 
         </div>
       )}
       <div className="absolute top-0 bottom-0" style={{ left: pct(b), width: 1, background: 'var(--kol-fg-24)' }} />
-      {/* the head */}
       <div className="absolute" style={{ left: pct(now), top: -2, bottom: -2, width: 2, marginLeft: -1, background: 'var(--kol-fg-96)' }} />
     </div>
   )

@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import { KineticPanel, PopoverSolid, TabsRow } from '@kolkrabbi/kol-component'
 
-/* A kinetic type layer's controls (kol-fxr's Labs composer, plan-2026-12-09-fxr-forks-home 3.11) at the rail's width:
-   the comp, its presets and knobs live here, as a host would hold them */
 const TREE = [{ label: 'Kinetic', subs: ['Radial', 'Scenes'] }]
 const LIST = [{ id: 'sunburst', label: 'Sunburst', sub: 'Radial' }, { id: 'ring-and-word', label: 'Ring', sub: 'Scenes' }]
 const TABS = [{ value: 'generate', label: 'Generate' }, { value: 'style', label: 'Style' }, { value: 'anim', label: 'Animation' }]
@@ -30,7 +28,7 @@ export default function KineticPanelPreview() {
       knob('cycles', 'Cycles', null, { type: 'range', min: 1, max: 8, step: 1 })]
   return (
     <div className="flex w-60 flex-col gap-2">
-      <TabsRow variant="kolbox" tabs={TABS} value={tab} onChange={setTab} />
+      <TabsRow variant="track" tabs={TABS} value={tab} onChange={setTab} />
       <KineticPanel tab={tab} picker={PopoverSolid}
         presets={{ tree: TREE, list: LIST, current: preset, onPick: (p) => p && setPreset(p) }}
         elements={elements} selected={selected} marked={marked} onSelect={setSelected}

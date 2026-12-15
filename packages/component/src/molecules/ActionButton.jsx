@@ -71,11 +71,9 @@ import { Tooltip } from '../utilities/Popover.jsx'
  */
 const HOUSE_EASE = [0.4, 0, 0.2, 1]
 
-/* long enough that the press is unmistakably a state, short enough that it is
- * not a mode. The release then plays the full bounce out. */
 const PRESS_HOLD = 1600
 
-const SWAP_MS = DURATION.spring  /* the house 500 (utilities/motion.js) */
+const SWAP_MS = DURATION.spring
 
 const CHROME = {
   copy: 'kol-copy-btn',
@@ -99,15 +97,10 @@ export default function ActionButton({
   ...rest
 }) {
   const [done, setDone] = useState(false)
-  /* CSS :active lasts exactly as long as the mouse button is down — about 50ms
-   * on a real click — so no duration or curve can make the press read. The
-   * pressed state is HELD here instead, then released to animate out. */
   const [pressed, setPressed] = useState(false)
   const timer = useRef(null)
   const pressTimer = useRef(null)
 
-  /* the timer outlives the click — clear it if the control unmounts mid-hold,
-   * or React warns and the callback fires into a dead component */
   useEffect(() => () => { clearTimeout(timer.current); clearTimeout(pressTimer.current) }, [])
 
   const handle = async (event) => {
@@ -129,24 +122,13 @@ export default function ActionButton({
   const cls = `${base}${toggle && done ? ` ${base}--on` : ''}${pressed ? ` ${base}--pressed` : ''} ${className}`.trim()
   const glyphPx = iconSize ?? glyphSize(size, true)
 
-  /* THE SWAP IS A MORPH where the glyphs allow it (user ruling 2026-08-15).
-   * Both glyphs are mounted in one cell; when each side is a single <path>,
-   * MorphSVG tweens the path data so one shape BECOMES the other. Multi-path
-   * glyphs (download is 3, trash is 5) cannot morph 1:1, so they cross over on
-   * the same clock instead — the timing stays identical either way. */
   const restRef = useRef(null)
   const onRef = useRef(null)
   const first = useRef(true)
 
-  /* A CROSSFADE between two real glyphs, not a morph. MorphSVG rewrote the
-   * path `d` in the DOM to tween between shapes — which mutates the icon the
-   * set shipped. If a state needs a different shape, that shape is an icon in
-   * the set (`star` / `star-solid`), not something computed at runtime. */
   useLayoutEffect(() => {
     const rest = restRef.current
     const on = onRef.current
-    /* no confirmIcon = ONE glyph, and the state is carried by the class alone
-     * (a fill, a color). Nothing to crossfade. */
     if (!rest || !on) return undefined
 
     if (first.current) {
@@ -178,8 +160,6 @@ export default function ActionButton({
     </span>
   )
 
-  /* The element follows the affordance — IconFrame's contract, same reasoning:
-   * a link must be a real <a> for middle-click, focus order and screen readers. */
   const control = href ? (
     <a className={cls} href={href} onClick={handle} aria-label={aria} {...rest}>
       {glyph}
@@ -189,9 +169,5 @@ export default function ActionButton({
       {glyph}
     </button>
   )
-  /* The label shows as the DS Tooltip, not a native `title` (kol-client-olina 2026-09-22) — and
-   * it follows the swap, so a Copy URL reads "Copied" while the check is up. `asChild` anchors it to
-   * the control itself: a positioned control (CodeBlock's `kol-frame-control`) leaves the wrapper span
-   * behind in flow (kol-atlas 2026-10-19). */
   return aria ? <Tooltip label={aria} asChild>{control}</Tooltip> : control
 }

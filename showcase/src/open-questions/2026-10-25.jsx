@@ -1,15 +1,7 @@
 import { useState } from 'react'
 import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
-import { ActionButton, Button, Divider, Rail, RailActions, RailHeader, RailHint, RailRow, RailSection } from '@kolkrabbi/kol-component'
+import {ActionButton, Button, Divider, Rail, RailActions, RailHeader, RailHint, RailRow, LabeledControlSection } from '@kolkrabbi/kol-component'
 
-/* Round 19 — what a scrimless rail is made of (plan-2026-10-25-rails W3). The patch and page rails take no scrim —
- * monitor's own ticket (SettingsPanelBackdrop): the rack stays live so a cable can be patched with the table open. With
- * no scrim and `edge={false}` the rail stood on the page's own ground and nothing said where it began (user 2026-10-25:
- * *"wrong color wrong everything"*). Three ways the same patch rail can say so, each opened over this page, for his
- * pick.
- * ANSWERED 2026-10-25 — none of the three on the role (*"border off, but ship with opt in if they want"*, *"why do some have
- * border and some do not?"*): no role draws an edge; `edge` stays on Rail as the opt-in. The page rail took the settings rail's
- * shell the same day, so the only scrimless rail left is the patch table over a live rack. */
 export const meta = {
   round: 19,
   date: '2026-10-25',
@@ -42,11 +34,11 @@ function PatchRail({ open, onClose, props }) {
           ))}
         </div>
         <Divider />
-        <RailSection label="Add a cable">
+        <LabeledControlSection label="Add a cable">
           <RailRow label="From" labelWidth="auto"><span className="kol-mono-12 text-fg-80">Clock · out</span></RailRow>
           <RailRow label="To" labelWidth="auto"><span className="kol-mono-12 text-fg-80">LFO · cv</span></RailRow>
           <RailActions><Button size="sm" onClick={() => setCables((cs) => [...cs, ['Clock · out', 'LFO · cv']])}>Add cable</Button></RailActions>
-        </RailSection>
+        </LabeledControlSection>
       </div>
     </Rail>
   )

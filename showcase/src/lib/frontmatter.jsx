@@ -20,7 +20,7 @@ export function FrontmatterProvider({ children }) {
   const toggle = useCallback(() => {
     setVisible((v) => {
       const next = { ...v, [current.current]: !v[current.current] }
-      try { localStorage.setItem(KEY, JSON.stringify(next)) } catch { /* private mode */ }
+      try { localStorage.setItem(KEY, JSON.stringify(next)) } catch {   }
       return next
     })
   }, [])

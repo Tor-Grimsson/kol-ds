@@ -4,7 +4,7 @@ import CatalogGrid from './CatalogGrid.jsx'
 
 /* taxonomy-ok: organism — a whole page: the head with its tabs, the filter bar, the group chips and the listing */
 /**
- * CatalogLibrary — a catalog's Library list, the body of a `CatalogPage browser` under the top bar, from kol-fxr's
+ * CatalogLibrary — A catalog's Library list. a catalog's Library list, the body of a `CatalogPage browser` under the top bar, from kol-fxr's
  * `editor/pages/Library.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.13): the head (`title`, the `subtitle` beside
  * it, the `tabs` at the right; under 768 the strip scrolls sideways), the 48 bar (the tab's `label`, the filter toggle,
  * Search, the `count`, grid or list), the group chips while the filters are on, then the `cards` on the grid or the
@@ -31,7 +31,6 @@ export default function CatalogLibrary({
 }) {
   const [searching, setSearching] = useState(!!query)
   const listRef = useRef(null)
-  /* back to the list: the scroll where it was */
   useLayoutEffect(() => {
     const el = listRef.current?.querySelector('[data-file-grid], [data-file-list]')
     if (el) el.scrollTop = scroll
@@ -42,18 +41,17 @@ export default function CatalogLibrary({
       <SectionText pageHeader
         headline={title}
         menu={subtitle != null && <span className="ml-3 truncate text-[12px] leading-4 text-oq-64 max-md:ml-0 max-md:basis-full max-md:whitespace-normal">{subtitle}</span>}
-        actions={<TabsRow variant="kolbox" tabs={tabs} value={tab} onChange={setTab} className="w-136 max-md:w-full max-md:overflow-x-auto [&>.kol-tabs-tab]:flex-auto max-md:[&>.kol-tabs-tab]:shrink-0" />}
+        actions={<TabsRow variant="track" tabs={tabs} value={tab} onChange={setTab} className="w-136 max-md:w-full max-md:overflow-x-auto [&>.kol-tabs-tab]:flex-auto max-md:[&>.kol-tabs-tab]:shrink-0" />}
       />
       <div className="flex h-12 shrink-0 items-center gap-2 px-8 max-md:px-4" data-library-filters>
         <span className="text-[length:var(--kol-kolbox-text)] leading-[var(--kol-kolbox-text-lh)] tracking-[var(--kol-kolbox-text-ls)] font-[var(--kol-kolbox-label-weight,500)] text-surface-on-primary">{label}</span>
         <span aria-hidden className="mx-2 h-4 w-px bg-ui-line" />
-        <Button variant="kolbox" iconOnly="filter" aria-label="Toggle filters" pressed={filters} onClick={() => onFilters?.(!filters)}/>
+        <Button iconOnly="filter" aria-label="Toggle filters" pressed={filters} onClick={() => onFilters?.(!filters)}/>
         {searching || query
-          /* the 24 field, as the buttons beside it; its value in sans (the small field is mono, for numbers) */
-          ? <Input variant="kolbox" iconLeft="search" aria-label="Search" autoFocus={!query} value={query} onChange={(e) => onQuery?.(e.target.value)} onBlur={() => !query && setSearching(false)} onKeyDown={(e) => { if (e.key === 'Escape') { onQuery?.(''); setSearching(false) } }} className="w-56 max-md:w-auto max-md:min-w-0 max-md:flex-1 [&_.kol-input-value]:font-sans"/>
-          : <Button variant="kolbox" iconOnly="search" aria-label="Search" onClick={() => setSearching(true)}/>}
-        <span className="ml-auto font-mono text-[10px] leading-[14px] text-oq-64" data-file-count>{count}</span>
-        <ButtonGroup layout="joined" variant="kolbox" tone="sunken" options={[
+          ? <Input size="sm" iconLeft="search" aria-label="Search" autoFocus={!query} value={query} onChange={(e) => onQuery?.(e.target.value)} onBlur={() => !query && setSearching(false)} onKeyDown={(e) => { if (e.key === 'Escape') { onQuery?.(''); setSearching(false) } }} className="w-56 max-md:w-auto max-md:min-w-0 max-md:flex-1 [&_.kol-input-value]:font-sans"/>
+          : <Button iconOnly="search" aria-label="Search" onClick={() => setSearching(true)}/>}
+        <span className="ml-auto font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[10px] leading-[14px] text-oq-64" data-file-count>{count}</span>
+        <ButtonGroup layout="joined" variant="icons" tone="sunken" options={[
           { icon: 'grid', ariaLabel: 'Grid view', pressed: view === 'grid', onPress: () => onView?.('grid') },
           { icon: 'list-bullet', ariaLabel: 'List view', pressed: view === 'list', onPress: () => onView?.('list') },
         ]}/>
@@ -64,7 +62,7 @@ export default function CatalogLibrary({
           <div className="flex flex-wrap gap-1">
             {groups.options.map((g) => {
               const on = groups.selected.includes(g)
-              return <Button variant="kolbox" key={g} pressed={on} aria-pressed={on} onClick={() => groups.onToggle(g)}>{g}</Button>
+              return <Button key={g} pressed={on} aria-pressed={on} onClick={() => groups.onToggle(g)}>{g}</Button>
             })}
           </div>
         </div>

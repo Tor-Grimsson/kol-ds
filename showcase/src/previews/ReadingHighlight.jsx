@@ -2,7 +2,6 @@ import { ReadingHighlight } from '@kolkrabbi/kol-component'
 
 export const stage = 'lg'
 
-/* a marked passage and its note marker */
 export default function ReadingHighlightPreview() {
   return (
     <div className="w-full max-w-[760px]">

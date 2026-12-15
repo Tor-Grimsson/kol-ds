@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 35 across 15 files in 2 apps
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-atlas` `used-by/kol-branding`
+- **Real-world usages found:** 36 across 15 files in 2 apps
 - **Weighted inbound:** 51★ across 15 edges — 6×4★ · 9×3★
 - **Used in:** kol-atlas, kol-branding
+- **Drawn by:** SpecimenHeader
 
 ## Who depends on this
 
@@ -15,8 +18,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 4 | 7 | `kol-atlas/apps/website/src/site/pages/Backups.jsx` |
 | 4 | 5 | `kol-atlas/apps/website/src/site/pages/Product.jsx` |
 | 4 | 4 | `kol-atlas/apps/website/src/site/pages/Home.jsx` |
+| 4 | 4 | `kol-atlas/apps/website/src/site/pages/Program.jsx` |
 | 4 | 3 | `kol-atlas/apps/website/src/site/pages/About.jsx` |
-| 4 | 3 | `kol-atlas/apps/website/src/site/pages/Program.jsx` |
 | 4 | 3 | `kol-atlas/apps/website/src/site/pages/Solution.jsx` |
 | 3 | 2 | `kol-atlas/apps/website/src/site/pages/Parts.jsx` |
 | 3 | 1 | `kol-atlas/apps/website/src/site/pages/Article.jsx` |

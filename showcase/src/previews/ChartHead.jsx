@@ -3,7 +3,6 @@ import { ChartHead } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'md'
 
-// Inline fixture — the series the combined view can draw.
 const seriesOptions = [
   { key: 'visitors', label: 'Visitors', color: 'var(--kol-palette-blue)' },
   { key: 'visits', label: 'Visits', color: 'var(--kol-palette-teal)' },

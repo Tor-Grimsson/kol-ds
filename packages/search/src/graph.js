@@ -10,7 +10,7 @@
  * @returns {{ nodes: [{ id, count, type: 'tag' }], edges: [{ source, target, weight }] }}
  */
 export function tagGraph(items = []) {
-  const docs = new Map() // tag → Set of item ids
+  const docs = new Map()
   for (const item of items) {
     for (const raw of Array.isArray(item?.tags) ? item.tags : []) {
       const tag = String(raw).toLowerCase()

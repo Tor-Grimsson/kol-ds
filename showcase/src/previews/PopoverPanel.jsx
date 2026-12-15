@@ -1,10 +1,8 @@
 import { useState } from 'react'
 import { Button, PopoverPanel, usePopover } from '@kolkrabbi/kol-component'
 
-/* A floating panel anchored to its trigger: click the button to open it. */
 export const variants = ['default', 'anchor']
 
-/* anchor (PopoverPanel without `popover`): the shell beside its anchor; a press outside or Escape closes it */
 function AnchorPopover() {
   const [anchor, setAnchor] = useState(null)
   const [open, setOpen] = useState(false)
@@ -24,7 +22,6 @@ export default function PopoverPanelPreview({ variant = 'default' }) {
   const popover = usePopover({ open, onOpenChange: setOpen })
   return (
     <>
-      {/* the anchor is a wrapper: Button takes no ref */}
       <span ref={popover.refs.setReference} {...popover.getReferenceProps()}><Button>Open panel</Button></span>
       {open && (
         <PopoverPanel popover={popover} className="p-4">

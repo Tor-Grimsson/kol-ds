@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import { Button, RailFile } from '@kolkrabbi/kol-component'
 
-/* A file's FILE rail (kol-fxr's Home and Library, plan-2026-12-09-fxr-forks-home 3.17): the file and its verbs are the
-   host's; the pencil in the foot opens edit mode */
 export const stage = 'md'
 const FILE = { id: 'poster', name: 'Poster draft', tags: ['print'], details: [{ label: 'Date', value: '2026-12-09' }, { label: 'Size', value: '14.8 KB' }, { label: 'Layers', value: '3' }] }
 

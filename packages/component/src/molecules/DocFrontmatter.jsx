@@ -3,11 +3,6 @@ import Tag from '../atoms/Tag.jsx'
 
 /* taxonomy-ok: molecule — nests Tag (atom) + kol-icons' Icon. */
 
-/* the workshop's DocsFrontmatter, ported minus the cap/expand and tag mode
- * (DocPageAndKindShowcase, kol-r2b2 2026-08-27): every field carries an icon and
- * an AUTHORED label (the no-auto-casing law — the fallback humanises the key
- * where the string is made), reading order is the kol-docs contract, `related`
- * and `aliases` are the deliberate omissions */
 const FIELD_ICONS = {
   file: 'file', title: 'type', type: 'library', status: 'check', updated: 'refresh', created: 'plus',
   verified: 'shield-check', description: 'message', audience: 'user', aliases: 'repeat', sources: 'code',

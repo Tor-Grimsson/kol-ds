@@ -6,8 +6,6 @@ import {
 import { Button } from '@kolkrabbi/kol-component'
 import Specimen from '../Specimen.jsx'
 
-/* The instrument step — kol-hardware, on the surface its consumers mount it on. Sizes and props as the package
- * ships them; nothing restyled here. */
 export default function Parametric() {
   const [v, setV] = useState(35)
   const [pan, setPan] = useState(-20)
@@ -103,7 +101,7 @@ export default function Parametric() {
 
       <Specimen title="ParamSheet" ships="kol-hardware · ParamSheet — the touch sheet a long-press opens">
         <Knob value={v} onChange={setV} label="gain" size="md" />
-        <Button tone="grey" size="sm" onClick={() => setSheet(true)}>Open sheet</Button>
+        <Button tone="primary" size="sm" onClick={() => setSheet(true)}>Open sheet</Button>
         {sheet && <ParamSheet label="gain" value={v} min={0} max={100} defaultValue={50} onChange={setV} onClose={() => setSheet(false)} />}
       </Specimen>
 

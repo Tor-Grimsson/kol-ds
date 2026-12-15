@@ -8,7 +8,6 @@ const CABLES = [
   { from: { x: 60, y: 90 }, to: { x: 200, y: 110 } },
 ]
 
-/* Two cables hung between their ends and one still in the hand; the cables take the pointer here, so hover lights one. */
 export default function PatchCableOverlayPreview() {
   const [hovered, setHovered] = useState(null)
   return (

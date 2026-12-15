@@ -14,8 +14,6 @@
  *
  * Plain data, no Vite/DOM imports — the gate imports this file directly.
  */
-/* a frame's pages come in GROUPS — the way an app of that kind arranges them (LayoutsAppPages, 2026-10-29): the site rail's
-   categories, the variants control's Page rows (one segmented row per group). `pages` is the flat list. */
 const frame = (f) => ({ ...f, pages: f.groups.flatMap((g) => g.pages) })
 
 export const FRAMES = [
@@ -26,7 +24,6 @@ export const FRAMES = [
     groups: [
       { id: 'home', label: 'Home', pages: ['SiteHero'] },
       { id: 'pages', label: 'Pages', pages: ['PageHero', 'SectionText', 'PageSection'] },
-      /* a FOLDERNOTE: CategoryPage is the group's own overview, its pages the cards */
       { id: 'documents', label: 'Documents', pages: ['CategoryPage', 'MarkdownPage', 'ReaderPage', 'DocumentIndex'] },
       { id: 'tools', label: 'Tools', pages: ['Notes', 'MediaLibrary', 'Folio', 'TimeSet'] },
     ],
@@ -38,7 +35,7 @@ export const FRAMES = [
     runs: 'media, metric, layouts (the studio, media and notes hubs)',
     groups: [
       { id: 'hub', label: 'Hub', pages: ['HubHome', 'HubSettings', 'HubDev'] },
-      { id: 'studio', label: 'Studio', pages: ['StudioCreate', 'StudioDetail', 'CatalogPage', 'CatalogFile', 'CatalogLibrary', 'CatalogHome'] },
+      { id: 'studio', label: 'Studio', pages: ['StudioCreate', 'StudioDetail', 'CatalogPage', 'CatalogFile', 'CatalogLibrary', 'CatalogHome', 'CatalogSearch'] },
       { id: 'pages', label: 'Pages', pages: ['SettingsScaffold', 'EditorShell'] },
       { id: 'media', label: 'Media', pages: ['MediaLibrary', 'Notes'] },
       { id: 'tools', label: 'Tools', pages: ['MetricsDashboard', 'ChessAnalysisLayout', 'TimeSet'] },
@@ -51,9 +48,8 @@ export const FRAMES = [
     runs: 'ui.kolkrabbi.io (the showcase), the workshop',
     groups: [
       { id: 'docs', label: 'Docs', pages: ['DocumentationReader', 'MarkdownPage', 'DocumentIndex', 'SearchPage'] },
-      { id: 'exhibit', label: 'Exhibit', pages: ['ExhibitOverview', 'ExhibitPage'] },
     ],
-    evidence: ['DocumentationReader', 'SearchPage', 'ExhibitOverview', 'ExhibitPage'],
+    evidence: ['DocumentationReader', 'SearchPage'],
   }),
   frame({
     id: 'website', doc: '23-website-frame', name: 'WebsiteLayout', pkg: '@kolkrabbi/kol-framework',
@@ -63,14 +59,12 @@ export const FRAMES = [
       { id: 'home', label: 'Home', pages: ['SiteHero', 'FeaturedCarousel', 'FeatureSplit', 'NewsletterBand', 'CtaGlobal'] },
       { id: 'stack', label: 'Stack', pages: ['StackHero', 'ArticleHeader', 'StickyNavCard', 'ContentCollection'] },
       { id: 'pages', label: 'Pages', pages: ['SectionText', 'PageSection'] },
-      { id: 'prints', label: 'Prints', pages: ['ProductDetailLayout', 'PrintsGrid'] },
+      { id: 'prints', label: 'Prints', pages: ['PrintsGrid'] },
     ],
     evidence: ['StackHero', 'ArticleHeader', 'StickyNavCard', 'ContentCollection', 'SectionText', 'PageSection'],
   }),
 ]
 
-/* WHAT A PAGE IS (LayoutsAppPages, 2026-10-29 — user: *"there is no way to understand what you are looking at"*): its
-   package, what it is for, and where it runs today. apps/layouts shows it in the variants control's panel. */
 export const PAGE_INFO = {
   SiteHero: { pkg: 'kol-framework', purpose: "A site's landing: the image, its wash, the mark, the name, a tagline.", runs: 'brand, record, layouts (the site hub), kolkrabbi.io' },
   CategoryPage: { pkg: 'kol-framework', purpose: "A foldernote's overview: the category's lede over its pages as cards, read from the rail's tree.", runs: 'layouts (the site hub), brand' },
@@ -93,14 +87,13 @@ export const PAGE_INFO = {
   CatalogFile: { pkg: 'kol-shell', purpose: "One file's own page in a catalog: its name, sections, actions and a preview.", runs: 'kol-fxr (the Library)' },
   CatalogLibrary: { pkg: 'kol-shell', purpose: "A catalog's Library list: tabs, filters, search, group chips, the grid or a list.", runs: 'kol-fxr (the Library)' },
   CatalogHome: { pkg: 'kol-shell', purpose: "An app's Home, the file browser: its rail, head, listing and the selection.", runs: 'kol-fxr (Home)' },
+  CatalogSearch: { pkg: 'kol-shell', purpose: 'The results of a search: tabs, filters, order and the listing.', runs: 'Folio, chess, the showcase' },
   SettingsScaffold: { pkg: 'kol-shell', purpose: 'The settings page: a masthead, tabs, then the app’s own rows.', runs: 'every hub in layouts' },
   EditorShell: { pkg: 'kol-component', purpose: 'An editor’s frame: the canvas between its two rails.', runs: 'editor, fxr' },
   MetricsDashboard: { pkg: 'kol-dashboards', purpose: 'A metrics dashboard: cards and charts on a grid.', runs: 'metric' },
   ChessAnalysisLayout: { pkg: 'kol-chess', purpose: 'The chess analysis apparatus: board, notation, archive.', runs: 'chess (no app yet)' },
   DocumentationReader: { pkg: 'kol-workshop', purpose: 'The markdown reader: a doc with its frontmatter and TOC.', runs: 'ui.kolkrabbi.io, workshop' },
   SearchPage: { pkg: 'kol-workshop', purpose: 'The search results page across docs and components.', runs: 'ui.kolkrabbi.io' },
-  ExhibitOverview: { pkg: 'kol-workshop', purpose: "An exhibit's overview: its sections as cards.", runs: 'ui.kolkrabbi.io' },
-  ExhibitPage: { pkg: 'kol-workshop', purpose: 'One exhibit: a component shown in sections.', runs: 'ui.kolkrabbi.io' },
   StackHero: { pkg: 'kol-content', purpose: 'The journal’s opening: the lead article.', runs: 'kolkrabbi.io /stack' },
   ArticleHeader: { pkg: 'kol-content', purpose: 'An article’s masthead: title, byline, date, cover.', runs: 'kolkrabbi.io /stack' },
   StickyNavCard: { pkg: 'kol-content', purpose: 'The article’s sticky contents card.', runs: 'kolkrabbi.io /stack' },
@@ -109,11 +102,9 @@ export const PAGE_INFO = {
   FeatureSplit: { pkg: 'kol-component', purpose: 'A feature beside its image.', runs: 'kolkrabbi.io (fits)' },
   NewsletterBand: { pkg: 'kol-component', purpose: 'The newsletter sign-up band.', runs: 'kolkrabbi.io (fits)' },
   CtaGlobal: { pkg: 'kol-component', purpose: 'The closing call to action.', runs: 'kolkrabbi.io (fits)' },
-  ProductDetailLayout: { pkg: 'kol-store', purpose: 'A product page: images, price, options, details.', runs: 'kolkrabbi.io /prints (fits)' },
   PrintsGrid: { pkg: 'kol-store', purpose: 'The prints listing.', runs: 'kolkrabbi.io /prints (fits)' },
 }
 
-/* page-shaped by classification, but not a page a frame holds — each with its reason */
 export const NOT_A_PAGE = {
   AppLanding: "an app's signed-out page, drawn before the app is loaded and so outside every frame (kol-fxr's landing)",
   MarkdownBody: "a page's text alone, no head or contents; the app's own page sits around it (folio's reader)",
@@ -127,7 +118,6 @@ export const NOT_A_PAGE = {
   ModuleLayout: 'a module face\'s rows — a part a module lays out, not a page',
   DeckScreenChrome: 'a slide deck app\'s whole screen (kol-fxr\'s #/deck), its own frame: EditorShell with its rails, not a page in one of the four',
   SpecimenSheet: 'a type specimen board (the Figma Sheet master), laid out on the styleguide Specimen set page, not a page in an app frame',
-  /* kol-fxr's phone screens (plan-2026-12-08-ds-owns-the-ui 3.2): each fills a phone, its own frame, under none of the four */
   MobileScreen: 'the phone\'s whole screen (kol-fxr\'s), its own frame: the screens below stand in it, not a page in one of the four',
   ...Object.fromEntries(['HomePhone', 'ScreenActivity', 'ScreenMirror', 'ScreenSearch', 'ScreenSettings', 'ScreenLogIn', 'ScreenFile'].map((n) => [n, 'a phone screen (kol-fxr\'s), drawn in MobileScreen over the whole window, not a page in one of the four'])),
 }

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ShellHeader } from '@kolkrabbi/kol-framework'
 import { ShellNavColumn, ShellRail, RightRail } from '@kolkrabbi/kol-workshop'
-import { SegmentedToggle } from '@kolkrabbi/kol-component'
+import { TabsRow } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 export const meta = {
@@ -15,11 +15,6 @@ export const meta = {
 }
 export const stage = 'full'
 
-/* THE REAL CHROME, nothing else (user ruling 2026-10-02): kol-framework's ShellHeader, the workshop
- * shell's left rail in its own column (ShellNavColumn + ShellRail) and its right rail
- * (RightRail), over placeholder content. The left rail has three states — open, icons only (a strip
- * that opens on hover) and hidden; the switch above the frame picks one. Every link is a `#` on
- * this page, so nothing routes away. */
 const HERE = '/modules/shell-rail-states'
 const at = (id) => `${HERE}#${id}`
 
@@ -55,7 +50,6 @@ const STATES = [
   { value: 'hidden', label: 'Hidden' },
 ]
 
-/* the left track per state — the widths ShellLayout's own grid reads */
 const COLS = {
   open: 'grid-cols-[var(--kol-shell-nav-w)_minmax(0,1fr)_var(--kol-shell-toc-w)]',
   icons: 'grid-cols-[var(--kol-sidenav-w-collapsed)_minmax(0,1fr)_var(--kol-shell-toc-w)]',
@@ -68,7 +62,7 @@ export default function ShellRailStates() {
 
   return (
     <div className="flex w-full flex-col gap-4">
-      <SegmentedToggle options={STATES} value={state} onChange={setState} size="sm" />
+      <TabsRow variant="track" choice fill={false} tabs={STATES} value={state} onChange={setState} />
       <div className="flex h-[640px] w-full flex-col overflow-hidden rounded border border-oq-08 bg-surface-primary">
         <ShellHeader
           brand={<span className="kol-sans-heading-05 text-emphasis">Kolkrabbi</span>}

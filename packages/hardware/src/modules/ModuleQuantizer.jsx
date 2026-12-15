@@ -3,10 +3,6 @@ import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import PanelKnob from '../value/Knob.jsx'
 
-/* THE QUANTIZER MODULE'S FACE, from kol-fxr's `src/monitor/modules/math/QuantizerModule.jsx` (`QuantizerPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the engine,
- * the state and the patching. */
-
 /**
  * ModuleQuantizer — The body of the Quantizer module. Snap continuous signal to discrete steps 4HP
  *

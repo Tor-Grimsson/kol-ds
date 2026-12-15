@@ -2,7 +2,6 @@ import { DashListCard } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'md'
 
-// Inline fixtures — meter items carry percent+color; ratings items carry value+detail.
 const topPages = [
   { label: '/stack/design-systems', value: '1,204', percent: 42, color: 'var(--kol-palette-blue)' },
   { label: '/work/kol-editor', value: '861', percent: 30, color: 'var(--kol-palette-teal)' },
@@ -21,15 +20,20 @@ export const variants = ['meter', 'ratings', 'text']
 
 export default function DashListCardPreview({ variant = 'meter' }) {
   return (
+    <DashListCard
+      variant={variant}
+      title="Top pages"
+      subtitle="By pageviews"
+      icon="bookmark"
+      items={topPages}
+      footer="Last 30 days"
+    />
+  )
+}
+
+export function examples({ variant = 'meter' }) {
+  return (
     <>
-      <DashListCard
-        variant={variant}
-        title="Top pages"
-        subtitle="By pageviews"
-        icon="bookmark"
-        items={topPages}
-        footer="Last 30 days"
-      />
       <DashListCard
         variant={variant}
         title="Top countries"

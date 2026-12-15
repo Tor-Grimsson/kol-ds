@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-shell`
 - **Category:** flat
-- **Real-world usages found:** 8 across 7 files in 2 apps
-- **Weighted inbound:** 21★ across 7 edges — 7×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-foundry` `used-by/kol-fxr`
+- **Origin:** `kol-fxr/src/editor/shell/frame/ToolRail.jsx`
+- **Real-world usages found:** 6 across 5 files in 2 apps
+- **Weighted inbound:** 15★ across 5 edges — 5×3★
 - **Used in:** kol-foundry, kol-fxr
+- **Drawn by:** AppFloatNav, DeckScreenChrome, which reach kol-atlas, kol-branding, kol-chess, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -13,8 +17,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 3 | 2 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
-| 3 | 1 | `kol-fxr/src/deck/DeckScreen.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/nav/Transport.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/shell/tools/ToolDockEditor.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/shell/tools/ToolDockMonitor.jsx` |
 | 3 | 1 | `kol-fxr/src/pages/DevWriteTop.jsx` |
@@ -36,12 +38,12 @@ From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
           search={{ onPress: () => { setQuery(''); setOverlay('search') }, kbd: '⌘K', pressed: overlay === 'search' }} />
 ```
 
-From `kol-fxr/src/deck/DeckScreen.jsx`:
+From `kol-fxr/src/editor/shell/tools/ToolDockMonitor.jsx`:
 
 ```jsx
-<ToolRail variant="kolbox" tools={TOOLS} value={tool} onChange={(id) => { setTool(id); setView('slide') }}
-      end={<>
-        <ToolRailSlot icon="rectangle" label="Slide view" lit={view === 'slide'} onClick={() => setView('slide')} data-view="slide" />
+<ToolRail variant="dock">
+      {tools.map((t, i) => (t.divider
+        ? <span key={`d${i}`} className="h-6 w-px shrink-0 bg-ui-line" />
 ```
 
 From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
@@ -52,21 +54,14 @@ From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
         search={{ onPress: () => { setQuery(''); setOverlay('search') }, kbd: '⌘K', pressed: overlay === 'search' }} />
 ```
 
-From `kol-fxr/src/editor/nav/Transport.jsx`:
+From `kol-fxr/src/editor/shell/tools/ToolDockEditor.jsx`:
 
 ```jsx
-<ToolRail
-      variant="kolbox"
-      className={className}
-      end={
-        <>
-          <ToolRailSlot icon="repeat" label="Loop" lit={loop} onClick={() => onLoop?.(!loop)} />
+<ToolRail variant="dock" tools={[...tools, ...actions]} value={current} onChange={setTool} onVariants={(t, el) => setVariants({ t, el })} variantsOpen={variants?.t.id} />
 ```
 
-From `kol-fxr/src/editor/shell/tools/ToolDockMonitor.jsx`:
+From `kol-fxr/src/pages/DevWriteTop.jsx`:
 
 ```jsx
-<ToolRail variant="kolbox">
-      {tools.map((t, i) => (t.divider
-        ? <span key={`d${i}`} className="h-6 w-px shrink-0 bg-border" />
+<ToolRail variant="dock"><div className="flex items-center gap-2"><Tools />
 ```

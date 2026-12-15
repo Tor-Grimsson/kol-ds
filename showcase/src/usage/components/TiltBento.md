@@ -2,6 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-website`
 - **Real-world usages found:** 7 across 1 files in 1 apps
 - **Weighted inbound:** 5★ across 1 edges — 1×5★
 - **Used in:** kol-website

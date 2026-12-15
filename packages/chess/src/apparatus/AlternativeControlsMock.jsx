@@ -58,10 +58,6 @@ const AlternativeControlsMock = () => {
 
         <MaterialSummary className="flex-shrink-0" />
 
-        {/* notation is the rail's primary content — always visible, fills the
-          * remaining married height with internal scroll (disclosure removed
-          * 2026-07-15: it only existed because the pre-marriage rail could
-          * grow unbounded) */}
         <div className="flex flex-col gap-2 flex-1 min-h-0">
           <div className="flex items-center pt-4 border-t border-oq-08 flex-shrink-0">
             <span className="kol-helper-12 text-fg-80">NOTATION</span>
@@ -80,7 +76,6 @@ const AlternativeControlsMock = () => {
         </div>
 
         <div className="order-first flex-shrink-0 lg:order-none">
-          {/* the ONE playback unit; mobile floats it to the top, above the picker */}
           <PlaybackControls />
         </div>
       </div>

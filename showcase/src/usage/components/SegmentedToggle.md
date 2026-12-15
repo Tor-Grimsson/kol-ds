@@ -2,8 +2,11 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 10 across 8 files in 5 apps
-- **Weighted inbound:** 24★ across 8 edges — 8×3★
+- **Family:** Editor
+- **Tags:** `family/editor` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
+- **Origin:** `kol-fxr/src/editor/morph/MorphTab.jsx#L41-L72`
+- **Real-world usages found:** 8 across 6 files in 5 apps
+- **Weighted inbound:** 18★ across 6 edges — 6×3★
 - **Used in:** kol-atlas, kol-branding, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
@@ -18,8 +21,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-branding/apps/workspace/src/App.jsx` |
 | 3 | 1 | `kol-mirror/src/components/mirror/MobileStudio.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/components/DashboardMetrics.jsx` |
-| 3 | 1 | `kol-website/apps/record/src/components/LibraryFront.jsx` |
-| 3 | 1 | `kol-website/apps/record/src/pages/Library.jsx` |
 
 ## Import
 

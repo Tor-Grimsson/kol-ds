@@ -2,7 +2,6 @@ import { DonutChart } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'md'
 
-// Inline fixture — visit breakdown segments.
 const segments = [
   { value: 1483, label: 'New', color: 'var(--kol-palette-green)' },
   { value: 1108, label: 'Returning', color: 'var(--kol-palette-blue)' },

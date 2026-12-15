@@ -19,10 +19,13 @@ tags:
   - domain/compositions
   - domain/store
 related:
+  - "[[../03-components/families/12-store|Store family]]"
   - "[[../00-overview/01-package-topology|package topology]]"
 ---
 
 # Store system — `@kolkrabbi/kol-store`
+
+The parts, pictured in both Styles: [[../03-components/families/12-store|Store family]].
 
 The commerce / storefront system. Lifted out of `kol-component` on 2026-07-09; the prints store (kolkrabbi.io/prints) is its consumer, and commerce evolves on its own cadence separate from the core UI.
 
@@ -35,12 +38,10 @@ import { prints, printPricing, resolvePrintPrice } from '@kolkrabbi/kol-store/da
 
 | Component | What it is | Key inputs |
 |-----------|-----------|-----------|
-| `ProductDetailLayout` | full product-detail apparatus — media gallery, price, quantity stepper, spec list, tab rows. Optional commerce block folds in an edition/shipping price matrix (see below) | product model (flat props) |
 | `PriceDisplay` | formatted price, multi-currency | amount, currency |
 | `DiagonalMarqueeRiver` | gsap-driven diagonal marquee of editions/products (tilted auto-scroll columns; click to select) | items, `renderItem` |
 | `PrintsGrid` | filterable storefront grid organism — `ContentFilters` shell over a grid of `PrintGridCard`. FLIP-into-detail via `onCardClick` | `prints`, `onCardClick`, `activeSlug`, `ctaSlot` |
 | `PrintGridCard` | compact √2 product card with 3D flip; commerce-free, router-free | `print`, `onCardClick`, `isFlipped` |
-| `PrintGridCardGsap` | river-column card variant of the above; forwards a ref for GSAP measurement | `print`, `onCardClick`, `ref` |
 | `PrintBuyButton` | smart fulfillment CTA — self-fulfilled / POD / "Coming Soon" default. **No hardcoded URLs**; every link enters via `print` | `print` (`buyUrl`, `printOnDemandUrl`, `price`) |
 
 > **"The Drift" gallery is NOT a store export.** The generic pinned-scroll engine already ships as `ScrollDriftGallery` in `@kolkrabbi/kol-content` (slot-based: `renderCard`/`intro`/`outro`/`title`). Rather than duplicate a second gsap+ScrollTrigger river here, the prints storefront composes content's gallery with a prints `renderCard` (e.g. `PrintGridCardGsap`).

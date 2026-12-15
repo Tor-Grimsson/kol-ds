@@ -1,6 +1,3 @@
-/* The behaviours card: Goals, Properties, Funnels and Explore as tabs (Properties and Funnels hold a menu of
- * `propertyOptions` `{ key, label }` and `funnels` `{ key, label }`). It owns which tab is up; `children` is a function
- * of `{ tab, property, funnel }` that returns that tab's body (GoalsTable, RankedList, FunnelChart, JourneyExplorer). */
 import { useState } from 'react'
 import Card from './Card.jsx'
 

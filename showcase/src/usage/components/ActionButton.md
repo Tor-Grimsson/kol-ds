@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-mirror` `used-by/kol-monitor`
 - **Real-world usages found:** 4 across 3 files in 3 apps
 - **Weighted inbound:** 9★ across 3 edges — 3×3★
 - **Used in:** kol-branding, kol-mirror, kol-monitor
+- **Drawn by:** AppItemMenuProvider, CatalogPage, CopyButton, MediaInspector, MediaLibrary, MediaLibraryProvider, StudioCreate, StudioCreateAction, which reach kol-atlas, kol-chess, kol-fxr, kol-hq, kol-website
 
 ## Who depends on this
 

@@ -2,6 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding`
+- **Origin:** `kol-monorepo/apps/brand/src/components/sections/ColorRamp.jsx#L1-L129`
 - **Real-world usages found:** 1 across 1 files in 1 apps
 - **Weighted inbound:** 3★ across 1 edges — 1×3★
 - **Used in:** kol-branding

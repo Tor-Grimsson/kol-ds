@@ -1,25 +1,18 @@
-/* FOLIO'S LIBRARY at / (plan-2026-12-06-folio-in-kolbox W2): kolbox's file browser, as fxr's Home. The Rail's place picks
-   the books (All books, Continue reading, a shelf), the top bar names it and holds New document; under it one row at the
-   right: the sub-shelf (a shelf that has them), the sort and the view; then the books as a list (Table list, sorted by a
-   click on a head) or a grid (CatalogGrid browser of ContentCard `file`, the jacket as the cover). A book opens on a
-   click (folio has no selection; fxr's files open on a double click). The search field in the Rail filters in place
-   (`?q=`), over every chapter's text. The old page (hero, count, tab strip, Fresh carousel, continue card) is in
-   _local/retired/162-folio-in-kolbox/w1/. */
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { Button, ButtonGroup, ContentCard, Dropdown, Menu, Table } from '@kolkrabbi/kol-component'
-import { CatalogGrid } from '@kolkrabbi/kol-shell'
+import { Button, ButtonGroup, ContentCard, Dropdown, Input, Menu, Table } from '@kolkrabbi/kol-component'
+import { CatalogGrid, CatalogSearch } from '@kolkrabbi/kol-shell'
 import { JACKET_RATIO, Jacket } from './parts.jsx'
 import { VOLUMES, SHELVES, SUBSHELVES } from './shelf.js'
 import { fmtDate } from './library.js'
-import { Flags, searchDocs } from './Chrome.jsx'
+import { Flags } from './Chrome.jsx'
 import { sortRows } from './LibraryFront.jsx'
 import { setSettings, useSettings, SORTS, ORDERS } from './settings.js'
 import FolioBrowser, { useReading } from './Browser.jsx'
+import { useFolioSearch } from './search.js'
 
 const dateOf = (book) => (book.date ? (book.first && book.first.slice(0, 4) !== book.date.slice(0, 4) ? `${book.first.slice(0, 4)}–${book.date.slice(0, 4)}` : fmtDate(book.date)) : 'n.d.')
 
-/* the list's columns (Table list): Name with its jacket, then the book's own fields, in kolbox's row type */
 export const COLUMNS = [
   { header: 'Name', sortKey: 'title', render: (book) => (
     <span className="flex min-w-0 flex-1 items-center gap-3">
@@ -34,6 +27,33 @@ export const COLUMNS = [
   { header: 'Date', sortKey: 'recent', width: 112, render: (book) => <span className="truncate tabular-nums text-oq-64">{dateOf(book)}</span> },
 ]
 
+const CHAPTERS = [
+  { header: 'Name', sortKey: 'title', render: (item) => <span className="truncate" title={item.title}>{item.title}</span> },
+  { header: 'Book', width: 224, render: (item) => <span className="truncate text-oq-64">{item.book.title}</span> },
+  { header: 'Shelf', sortKey: 'shelf', width: 128, phone: false, render: (item) => <span className="truncate text-oq-64">{item.subLabel ?? item.shelfLabel}</span> },
+  { header: 'Date', sortKey: 'recent', width: 112, phone: false, render: (item) => <span className="truncate tabular-nums text-oq-64">{item.date ? fmtDate(item.date) : 'n.d.'}</span> },
+]
+const RESULT_COLUMNS = { books: COLUMNS.map((c) => ({ ...c, render: (item) => c.render(item.book) })), chapters: CHAPTERS }
+
+function Results({ find }) {
+  const navigate = useNavigate()
+  const { libraryView, starred } = useSettings()
+  const [picked, setPicked] = useState(null)
+  const { results } = find
+  const chapters = results.tab === 'chapters'
+  return (
+    <CatalogSearch {...results} view={results.view ?? libraryView} columns={RESULT_COLUMNS} rowHref={(item) => item.href} linkComponent={Link}
+      onView={(view) => { setSettings({ libraryView: view }); results.onView(view) }}
+      card={(item) => (
+        <ContentCard file={{ id: item.id, name: item.title, icon: chapters || item.book.chapters.length < 2 ? 'file-text' : 'book-open', starred: !!starred?.[item.book.id] }}
+          selected={picked === item.id} onSelect={() => setPicked(item.id)} onOpen={() => navigate(item.href)}
+          onStar={chapters ? undefined : () => setSettings((s) => ({ starred: { ...s.starred, [item.id]: !s.starred?.[item.id] } }))}
+          ratio={JACKET_RATIO} media={<Jacket book={item.book} width="fill" />}
+          meta={chapters ? <span className="truncate">in {item.book.title}</span> : <><span>{item.call}</span>{item.book.chapters.length > 1 && <span>{item.book.chapters.length} chapters</span>}</>} />
+      )} />
+  )
+}
+
 export default function FolioShelf() {
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
@@ -44,17 +64,18 @@ export default function FolioShelf() {
   const place = ['reading', 'starred'].includes(params.get('place')) ? params.get('place') : shelf?.id ?? 'all'
   const subs = shelf ? SUBSHELVES[shelf.id] ?? null : null
   const sub = subs?.some((x) => x.id === params.get('sub')) ? params.get('sub') : 'all'
-  const q = params.get('q') ?? ''
+  const everywhere = useFolioSearch()
+  const scopeId = params.get('scope') ?? shelf?.id
+  const here = useFolioSearch({ scope: scopeId ?? '' })
+  const find = scopeId && here.mine && here.open ? here : everywhere
+  const scopeLabel = SHELVES.find((s) => s.id === scopeId)?.label
 
-  const hits = useMemo(() => (q.trim() ? searchDocs(q) : null), [q])
   const books = useMemo(() => {
     let list = place === 'reading' ? reading.map((r) => r.book) : place === 'starred' ? VOLUMES.filter((b) => starred?.[b.id]) : shelf ? VOLUMES.filter((b) => b.shelf === shelf.id) : VOLUMES
     if (sub !== 'all') list = list.filter((b) => b.sub === sub)
-    if (hits) { const ids = new Set(hits.map((h) => h.item.doc.book?.id)); list = list.filter((b) => ids.has(b.id)) }
-    return place === 'reading' && !hits ? list : sortRows(list, sort, dir)
-  }, [place, shelf, sub, hits, sort, dir, reading, starred])
+    return place === 'reading' ? list : sortRows(list, sort, dir)
+  }, [place, shelf, sub, sort, dir, reading, starred])
 
-  /* the pick: Escape drops it, the arrows walk it along the list (1.2); a click on the empty grid drops it too */
   useEffect(() => {
     if (picked == null) return
     const onKey = (e) => {
@@ -69,20 +90,23 @@ export default function FolioShelf() {
     return () => window.removeEventListener('keydown', onKey)
   }, [picked, books])
 
-  /* a head's click: the same column turns round, another starts its own way (newest first for the date, A first else) */
   const onSort = (key) => setSettings(key === sort ? { libraryDir: dir === 'asc' ? 'desc' : 'asc' } : { librarySort: key, libraryDir: key === 'recent' ? 'desc' : 'asc' })
   const title = place === 'reading' ? 'Continue reading' : place === 'starred' ? 'Starred' : shelf?.label ?? 'All books'
-  const crumbs = q ? [title, `“${q}”`] : [title]
+  const actions = (
+    <>
+      {scopeLabel && <Input size="md" preset="rail" iconLeft="search" placeholder={`Search ${scopeLabel}`} aria-label={`Search ${scopeLabel}`} className="kol-search-field w-72 max-md:w-40" {...here.bar} />}
+      {import.meta.env.DEV && <Button tone="accent" size="sm" iconLeft="plus" onClick={() => navigate('/new')} className="max-md:hidden">New document</Button>}
+    </>
+  )
+  if (everywhere.open) return <FolioBrowser place="search" crumbs={[...(scopeId && find === here ? [scopeLabel] : []), 'Search results']} actions={actions}><Results find={find} /></FolioBrowser>
 
   return (
-    <FolioBrowser place={place} crumbs={crumbs}
-      actions={import.meta.env.DEV && <Button tone="primary" size="sm" iconLeft="plus" onClick={() => navigate('/new')}>New document</Button>}>
+    <FolioBrowser place={place} crumbs={[title]} actions={actions}>
       <div className="mt-5 flex h-6 shrink-0 items-center justify-end gap-2 px-[34px] max-md:h-auto max-md:flex-wrap max-md:px-4" data-browser-list-row>
         <span className="kol-ui-help mr-auto text-oq-64">{books.length} {books.length === 1 ? 'book' : 'books'}</span>
         {subs && <Dropdown size="sm" ariaLabel="Sub-shelf" value={sub} onChange={(v) => setParams(v === 'all' ? { shelf: shelf.id } : { shelf: shelf.id, sub: v })}
           options={[{ value: 'all', label: `All ${shelf.label.toLowerCase()}` }, ...subs.map((x) => ({ value: x.id, label: x.label }))]} />}
-        {/* Figma's sort menu (4.1, read from its file browser 2026-12-09): Sort by, a line, Order; a check on the picked row of each */}
-        <Dropdown size="sm" ariaLabel="Sort" value={sort} options={SORTS}
+        <Dropdown fused={false} size="sm" ariaLabel="Sort" value={sort} options={SORTS}
           menu={({ anchor, open, onClose }) => (
             <Menu anchor={anchor} open={open} onClose={onClose} aria-label="Sort" minWidth={anchor.current?.offsetWidth} onSelect={(r) => r.run()}
               groups={[
@@ -96,14 +120,13 @@ export default function FolioShelf() {
         ]} />
       </div>
       {!books.length
-        ? <p className="kol-ui-body px-8 pt-8 text-oq-64">{q ? `Nothing here matches “${q}”.` : place === 'reading' ? 'Nothing in progress. A book you open and leave lands here.' : 'This shelf is empty.'}</p>
+        ? <p className="kol-ui-body px-8 pt-8 text-oq-64">{place === 'reading' ? 'Nothing in progress. A book you open and leave lands here.' : 'This shelf is empty.'}</p>
         : view === 'grid'
           ? (
             <div className="contents" onClick={(e) => { if (!e.target.closest('[data-file-card]')) setPicked(null) }}>
             <CatalogGrid browser>
               {books.map((book) => (
                 <div key={book.id} data-book={book.id}>
-                  {/* a click selects, a double click or Enter opens (his 2026-12-09); the cover is the book's own shape */}
                   <ContentCard file={{ id: book.id, name: book.title, icon: book.chapters.length > 1 ? 'book-open' : 'file-text', starred: !!starred?.[book.id] }}
                     selected={picked === book.id} onSelect={() => setPicked(book.id)} onOpen={() => navigate(book.href)}
                     onStar={() => setSettings((s) => ({ starred: { ...s.starred, [book.id]: !s.starred?.[book.id] } }))}

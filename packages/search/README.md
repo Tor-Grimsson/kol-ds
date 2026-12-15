@@ -13,6 +13,27 @@ facets.category      // [{ value, count, selected }]
 query.tokens         // how the box was read, for chips
 ```
 
+## An app's search
+
+`createSearch` describes everything an app can search, once. Every surface asks it; kol-component's `useSearch` wires it to React.
+
+```js
+import { createSearch, dateFilter } from '@kolkrabbi/kol-search'
+
+const model = createSearch({
+  given: 'Most recent',
+  types: [{ id: 'files', label: 'Files', icon: 'file', items }],
+  filters: [{ id: 'in', label: 'In', all: 'All folders', hint: 'Filter by folder', field: 'folder' }, dateFilter()],
+  sorts: [{ id: 'title', label: 'Title', by: (a, b) => a.title.localeCompare(b.title) }],
+  scopes: [{ id: 'work', label: 'Work', test: (item) => item.folder === 'Work' }],
+})
+model.run({ q: 'harbour in:work' })   // { state, tabs, tab, results, sort, scope, total }
+model.top({ q: 'harbour' }, 5)        // the best matches over every type
+```
+
+`readAddress` and `writeAddress` turn the state into an address and back. `q`, `type`, `sort`, `dir`, `scope` and `view` are
+taken; a filter cannot be called one of them.
+
 ## The query language
 
 | write | means |
@@ -42,4 +63,6 @@ A term scores the best field it hits: title exact 100 · title prefix 60 · titl
 are counted; `smart` (default `category · kind · space`) feed smart terms, earlier wins a clash;
 `aliases` maps extra words to `{ field, value }`.
 
-Proved in `apps/search`.
+`search(index, words, { filters, given })`: `filters` is `{ field: [values] }`, `given` keeps the items' own order while no word is typed.
+
+Tried in `apps/tools` at `/search`; the extreme cases are in `apps/layouts` at `/app/search`.

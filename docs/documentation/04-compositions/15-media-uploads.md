@@ -17,11 +17,14 @@ tags:
   - domain/compositions
   - domain/content-pipeline
 related:
+  - "[[../03-components/families/04-media|Media family]]"
   - "[[../../operations/07-apps-tier/02-media-app-plan|media app plan]]"
   - "[[07-content-system|content system]]"
 ---
 
 # Media uploads
+
+The parts, pictured in both Styles: [[../03-components/families/04-media|Media family]].
 
 The media set (`MediaLibraryBrowse` and its siblings in `kol-component`) **never uploads and never converts**. Desktop files dropped on a folder, and right-click → Upload…, arrive at the consumer as `onDropFiles(files, folderPath)` — every consumer's store and pipeline differ, so the conversion is the consumer's to write. This page records the one recipe in use, so the next consumer starts from it instead of from nothing. It is an **option**, not a law: take it whole, take part of it, or upload as-is.
 

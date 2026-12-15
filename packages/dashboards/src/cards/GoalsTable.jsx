@@ -1,5 +1,3 @@
-/* Goals as a table: `goals` `{ key, label, uniques, total }` with a bar behind each label, then Uniques, Total and CR
- * (uniques over the page's `visitors`); `onPick(goal)` on a row. */
 import { Button } from '@kolkrabbi/kol-component'
 import { formatCount } from '../shared/formatSeries.js'
 

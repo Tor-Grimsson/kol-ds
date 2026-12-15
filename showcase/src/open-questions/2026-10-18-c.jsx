@@ -1,10 +1,6 @@
 import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
 import { CatalogPage } from '@kolkrabbi/kol-shell'
 
-/* Round 14 — the three header levels in a catalog (tickets PageHeaderAppLevel + PageHeaderAppLevelDisplay, kol-monitor
- * 2026-10-18). The same CatalogPage three times, only `header.level` changed: page (the hero) · app (between, what
- * kol-shell's app pages default to) · section. The app title is display-01 at 46 · 60 from 768 (monitor's numbers);
- * its 19/26 light lede is the agent's pick between page's 22/28 and section's 16/24. */
 export const meta = {
   round: 14,
   date: '2026-10-18',

@@ -4,9 +4,6 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import { IconPlate } from '@kolkrabbi/kol-component'
 import { SegGroup } from '../lib/icon-controls.jsx'
 
-/* Round 13 — `video-off` (ticket IconVideoOff, kol-monitor 2026-10-18): the last icon monitor still draws from its own
- * set — Stage's background-video toggle pairs it with kol-icons' `video`. Drawn on `eye-off`'s idiom: the shipped
- * `video`, one 3→21 slash, the outline broken where the slash crosses it. Proposal: _tmp/2026-10-18-video-off/. */
 export const meta = {
   round: 13,
   date: '2026-10-18',

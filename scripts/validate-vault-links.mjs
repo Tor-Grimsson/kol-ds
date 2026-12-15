@@ -25,7 +25,6 @@ import { fileURLToPath } from 'node:url'
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const DOCS = join(REPO, 'docs')
 
-/* Supporting-file folders hold no prose and author no wikilinks. */
 const SKIP_DIR = new Set(['_assets', '_files'])
 
 const walk = (dir, out = []) => {
@@ -44,12 +43,7 @@ let checked = 0
 for (const file of walk(DOCS)) {
   const lines = readFileSync(file, 'utf8').split('\n')
   for (const [i, raw] of lines.entries()) {
-    /* Strip inline code spans first: `[[target|display]]` inside backticks is
-     * documentation OF the syntax, not a link. Without this, the conventions
-     * doc that describes the rule fails the gate that enforces it. */
     const line = raw.replace(/`[^`]*`/g, '')
-    /* target stops at the first `|` OR `\` — the latter is a table's escaped
-     * pipe, which would otherwise be swallowed into the path. */
     for (const m of line.matchAll(/\[\[([^\]|\\]+)[\\]?\|/g)) {
       const target = m[1].trim()
       checked++

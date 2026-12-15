@@ -1,9 +1,3 @@
-/* PresentChrome — a deck presented full screen, lifted from kol-fxr (src/deck/Present.jsx, plan-2026-12-08-ds-owns-the-ui
-   3.2): one slide at a time, fitted and centred on black. Right Arrow and Space forward, Left Arrow back, a click forward,
-   Home and End, N the notes view (the slide smaller, its notes, the next slide, the slide number). The root asks for the
-   Fullscreen API; where it is refused the root is still a fixed layer over the whole window. Escape, or leaving
-   fullscreen, calls `onExit(index)` with the slide it ended on. `deck.slides` are `{ doc, notes }`; `renderThumb(doc)`
-   draws a slide. */
 import { useEffect, useRef, useState } from 'react'
 
 const nn = (i) => String(i + 1).padStart(2, '0')
@@ -16,12 +10,10 @@ export default function PresentChrome({ deck, start = 0, onExit, renderThumb }) 
   const root = useRef(null)
   const at = useRef(index)
   at.current = index
-  /* once: Escape in fullscreen can both leave fullscreen and reach the page */
   const ended = useRef(false)
   const exit = useRef(null)
   exit.current = (i) => { if (!ended.current) { ended.current = true; onExit?.(i) } }
 
-  /* full screen on mount; leaving it (Escape there is the browser's) ends Present; unmount leaves it */
   useEffect(() => {
     const el = root.current
     el.focus()
@@ -31,7 +23,7 @@ export default function PresentChrome({ deck, start = 0, onExit, renderThumb }) 
       else if (entered) { entered = false; exit.current(at.current) }
     }
     document.addEventListener('fullscreenchange', onChange)
-    el.requestFullscreen?.().catch(() => { /* refused: the fixed layer stands in */ })
+    el.requestFullscreen?.().catch(() => {   })
     return () => {
       document.removeEventListener('fullscreenchange', onChange)
       if (document.fullscreenElement === el) document.exitFullscreen().catch(() => {})

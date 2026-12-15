@@ -3,7 +3,6 @@ import { SliderStops } from '@kolkrabbi/kol-component'
 
 export const stage = 'sm'
 
-/* a gradient's stops: press the bar to add, drag a stop off to let it go, Left and Right on a focused stop */
 const mix = (a, b, t) => '#' + [0, 2, 4].map((k) => Math.round(parseInt(a.slice(1 + k, 3 + k), 16) * (1 - t) + parseInt(b.slice(1 + k, 3 + k), 16) * t).toString(16).padStart(2, '0')).join('')
 
 export default function SliderStopsPreview() {

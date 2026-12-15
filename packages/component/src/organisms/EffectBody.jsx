@@ -6,7 +6,7 @@ import Dropdown from '../molecules/Dropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import NavRow from '../molecules/NavRow.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
-import { LabeledControlSection } from './SettingsPanel.jsx'
+import {LabeledControlSection } from './SettingsPanel.jsx'
 
 /**
  * EffectBody — An effect's settings, Effect and Motion tabs. kol-fxr's effect panel (`editor/labs/Effect.jsx`), lifted
@@ -26,28 +26,23 @@ import { LabeledControlSection } from './SettingsPanel.jsx'
  */
 export const EFFECT_TABS = [{ value: 'effect', label: 'Effect' }, { value: 'anim', label: 'Motion' }]
 
-/* options as the kit takes them: { value, label } with string values */
 const opts = (options) => options.map((o) => (typeof o === 'object' && o !== null
   ? { value: String(o.value), label: String(o.label ?? o.value) }
   : { value: String(o), label: String(o) }))
 
-/* a select whose options carry numbers hands the number back, not its text */
 function ParamSelect({ value, options, onChange, className = 'min-w-0 flex-1' }) {
   return <Dropdown fused={false} value={String(value)} options={opts(options)} className={className} onChange={(v) => onChange(options.find((o) => String(o?.value ?? o) === v)?.value ?? v)} />
 }
 
 const OFF_ON = [{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }]
-/* the Off/On pair: a two-tab track */
 function OffOn({ on, onChange }) {
   return <TabsRow variant="track" choice className="w-full" tabs={OFF_ON} value={on ? 'on' : 'off'} onChange={(v) => onChange(v === 'on')} />
 }
 
-/* a text box that commits on Enter or blur (a seed) */
 function CommitInput({ value, onCommit, lead, ...rest }) {
   return <Input size="sm" prefix={lead} className="min-w-0 flex-1" value={String(value)} onCommit={(text) => { if (text !== '') onCommit(text) }} {...rest} />
 }
 
-/* the info button at the end of the picking row: the platform's popover */
 function AboutButton({ about }) {
   const [id] = useState(() => `about-${Math.random().toString(36).slice(2)}`)
   if (!about) return null
@@ -62,13 +57,12 @@ function AboutButton({ about }) {
   )
 }
 
-/* the roll scope buttons: a grid two wide that wraps, so no chip runs off the rail. Alt-click resets the scope. */
 function RollScopes({ scopes, onRoll, onReset, extra = null }) {
   if (!scopes.length && !extra) return null
   return (
     <ButtonGroup layout="grid" data-roll-scopes>
       {scopes.map((s) => (
-        <Button key={s.id} tone="secondary" className="min-w-0 pr-1 pl-1" onClick={(e) => (e.altKey ? onReset(s) : onRoll(s))}>
+        <Button key={s.id} tone="primary" className="min-w-0 pr-1 pl-1" onClick={(e) => (e.altKey ? onReset(s) : onRoll(s))}>
           <span className="truncate">{s.label}</span>
         </Button>
       ))}
@@ -99,7 +93,6 @@ export function StackCards({ chain, from = 0, layer, hostView, toggleFilter, rem
   })
 }
 
-/* the roll block: the seed, the level buttons (or Randomize all), reset, the scope buttons */
 function StageRolls({ engine, def, view, tab, onPatch, levels }) {
   const { useRollSeed, paramTab, allScopeParams, tidyScopes, deriveScopes, computeRoll, SEED_MIN_PARAMS } = engine
   const seed = useRollSeed(view)
@@ -117,7 +110,7 @@ function StageRolls({ engine, def, view, tab, onPatch, levels }) {
       )}
       {all.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
-          {levels ?? <Button tone="secondary" className="min-w-0 flex-1" onClick={(e) => (e.altKey ? reset(all) : roll(all))}>{motion ? 'Randomize motion' : 'Randomize all'}</Button>}
+          {levels ?? <Button tone="primary" className="min-w-0 flex-1" onClick={(e) => (e.altKey ? reset(all) : roll(all))}>{motion ? 'Randomize motion' : 'Randomize all'}</Button>}
           <Button iconOnly="refresh" aria-label="Reset to defaults" onClick={() => reset(all)} />
         </div>
       )}
@@ -171,17 +164,14 @@ export default function EffectBody({ engine, parts, layer, tab, editor = false }
   const setStagePropAt = (idx) => (k, v) => edit.patch({ filters: bare.map((s, i) => (i === idx ? { ...s, params: { ...s.params, [k]: v } } : s)) })
   const setStageProp = setStagePropAt(at)
   const patchStage = (patch) => updateLayer(layer.id, { filters: bare.map((s, i) => (i === at ? { ...s, params: { ...s.params, ...patch } } : s)) })
-  /* `editor` is fixed for a mount, so the hook order never changes */
   if (!editor) engine.useLabsKeys( // eslint-disable-line react-hooks/rules-of-hooks
     () => { if (stage) updateLayer(layer.id, { filters: bare.map((s, i) => (i === 0 ? { ...s, params: {} } : s)) }) },
     () => { if (stage) patchStage(engine.computeRoll(view, engine.allScopeParams(stage.def.params, view), engine.randomSeed())) },
   )
 
-  /* the rack: the layer is a stack */
   const appSettings = engine.useAppSettings()
   const rack = layer.fxGroup ? engine.FX_RACK_GROUPS.find((g) => g.id === layer.fxGroup) : null
   if (rack) {
-    /* the rack's Motion tab: the sweeps of its stage, when it takes them */
     if (tab !== 'effect') return stage?.def?.sweeps ? <SweepStack sweeps={Array.isArray(stage.params.sweeps) ? stage.params.sweeps : []} onChange={(sw) => setStageProp('sweeps', sw)} /> : null
     return (
       <>
@@ -198,7 +188,6 @@ export default function EffectBody({ engine, parts, layer, tab, editor = false }
     )
   }
 
-  /* a bare photo: its fit params; the hint names Labs' nav, which the editor does not have, so there it shows nothing */
   if (!stage) return <ParamList schema={engine.PHOTO_SCHEMA} layer={layer} setProp={edit.setProp} palette={palette} tab={tab === 'anim' ? 'anim' : 'style'} emptyHint={editor ? undefined : 'Pick an effect from the nav.'} />
 
   const params = stage.def.params.filter((p) => engine.paramTab(p) !== 'anim')
@@ -219,14 +208,14 @@ export default function EffectBody({ engine, parts, layer, tab, editor = false }
           <StageRolls engine={engine} def={stage.def} view={view} tab="effect" onPatch={patchStage} levels={(
             <>
               {[['type', 'Type'], ['category', 'Category'], ['preset', 'Preset']].filter(([lvl]) => engine.canEffectLevel(stage.def, lvl)).map(([lvl, label]) => (
-                <Button key={lvl} tone="secondary" aria-label={`Randomize ${label.toLowerCase()}`} onClick={() => {
+                <Button key={lvl} tone="primary" aria-label={`Randomize ${label.toLowerCase()}`} onClick={() => {
                   const rand = engine.mulberry32(engine.randomSeed() >>> 0)
                   if (lvl === 'preset') { const v = engine.randomEffectPreset(stage.def, view, rand); if (v != null) patchStage(engine.presetPatchFor(stage.def, v)); return }
                   const id = engine.randomEffectId(stage.id, lvl, rand)
                   if (id) replaceFilter(layer.id, at, id)
                 }}>{label}</Button>
               ))}
-              <Button tone="secondary" aria-label="Randomize settings" onClick={() => patchStage(engine.nudgeSettings(view, engine.allScopeParams(params, view), engine.mulberry32(engine.randomSeed() >>> 0)))}>Settings</Button>
+              <Button tone="primary" aria-label="Randomize settings" onClick={() => patchStage(engine.nudgeSettings(view, engine.allScopeParams(params, view), engine.mulberry32(engine.randomSeed() >>> 0)))}>Settings</Button>
               <AboutButton about={engine.aboutOf(stage.def, true)} />
             </>
           )} />
@@ -237,14 +226,12 @@ export default function EffectBody({ engine, parts, layer, tab, editor = false }
     )
   }
 
-  /* Motion */
   const media = chain.findIndex((s) => s.id === 'fx-media')
   const mediaStage = media < 0 ? null : chain[media]
   return (
     <>
       <InputList schema={stage.def.params} layer={view} setProp={setStageProp} inputs={stage.def.inputs} />
       <ParamList schema={stage.def.params} {...auto} tab="anim" />
-      {/* Orbit on an effect with a camera: on only while Grab (C) is; switching it on switches Grab on */}
       {stage.def.orbit && (
         <LabeledControlSection variant="editor" label="Interaction">
           <LabeledControl horizontal label="Orbit (C)">

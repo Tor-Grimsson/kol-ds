@@ -3,7 +3,7 @@ title: Rails
 type: reference
 status: active
 created: 2026-10-24
-updated: 2026-12-06
+updated: 2026-12-15
 description: The rail roles and kit
 aliases:
   - rail-kit
@@ -22,9 +22,12 @@ related:
   - "[[INDEX|Compositions]]"
   - "[[17-settings|Settings]]"
   - "[[11-shell-system|Shell system]]"
+  - "[[29-chassis|Chassis]]"
 ---
 
 # Rails
+
+This page is about the rails of the AppHub frame, opened by a key over or beside a page. The docked rails of fxr, Folio and chess (Home rail, left, right) are on the [[29-chassis|Chassis]] page.
 
 A Rail is a surface docked to an edge (`Rail`, [[11-shell-system|the shell system]]'s word: left, right, top or bottom; over the page on a scrim or pushing the layout). What goes IN one was every app's own until 2026-10-24 (RailKit, kol-monitor — *"FXR uses a system of components to structure their rails … if we can have some reference source of truth"*): the DS shipped the parts and no recipe, so monitor's patch table came out 440 wide with its own padding and a hand-made table, and the settings rail stood at 380 with a different inset again. Now a rail is `Rail` for the shell, the kit for the content, and a tier for the size. The reference is the rails page of `apps/layouts` (`pnpm layouts`, 5212, at `/rails`; its own app `apps/rails` until 2026-12-05), built the way the studio hub is: `AppHub` with the nav rail, two pages (Stage, Rack), the Hub's settings rail on `,`, and on each page the patch rail on P, the page's settings on H and the bottom rail on E — stacking in the order they open, Escape closing the top one. The Variants button carries one axis, Rail: app · site — site swaps the frame for `SiteLayout` with the site rail and the settings rail at the site tier.
 

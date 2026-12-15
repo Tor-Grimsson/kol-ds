@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { AppFloatNav } from '@kolkrabbi/kol-shell'
 
-/* the toolbar transport, live: play and pause, rewind and stop, loop and its length */
 function TransportToolbarPreview() {
   const [playing, setPlaying] = useState(false)
   const [time, setTime] = useState(1.25)
@@ -11,15 +10,10 @@ function TransportToolbarPreview() {
     onPlay={setPlaying} onRewind={() => setTime(0)} onStop={() => { setPlaying(false); setTime(0) }} onLoop={setLoop} onLoopLength={setLoopLength} />
 }
 
-/* THE APPFLOATNAV BOARD (FloatingStyleAndSignInDemos § 5 — *"DS should consider hosting such a page on showcase"*; round 3's
- * values, W16 2026-10-31). Every variant on every surface over a busy ground.
- * The nav is fixed to the viewport; each frame is transformed, so it is the nav's containing block and the nav sits in it. */
-
 export const stage = 'full'
 
 const SURFACES = ['solid', 'glass-dark', 'glass-light']
 
-/* fxr's rows on the board, as data */
 const NAV = [
   { id: 'editor', icon: 'desktop', label: 'Editor' },
   { id: 'labs', icon: 'globe', label: 'Labs' },
@@ -55,7 +49,6 @@ const SHAPES = {
   labels: (surface) => <AppFloatNav variant="mobile" shape="pill" labels surface={surface} items={NAV} sheetItems={MORE} currentPath="labs" onNavigate={() => {}} />,
 }
 
-/* a busy ground, so glass has something to work on */
 const GROUND = {
   background: [
     'radial-gradient(40% 55% at 22% 70%, rgb(214 98 52 / .75), transparent 70%)',
@@ -83,8 +76,6 @@ function Frame({ label, children, height = 280 }) {
 
 export const variants = ['default', 'toolbar', 'phone']
 
-/* `labels` (kol-fxr's tab bar, plan-2026-12-08-ds-owns-the-ui 3.2): four places fit, so four sit in the bar; with seven,
-   the first four and More, which lists the rest (Labs, Randomiser and Settings are there, not dropped) */
 const TABS = [
   { path: '/home', icon: 'clock', label: 'Recents' },
   { path: '/home/search', icon: 'search', label: 'Search' },
@@ -98,27 +89,29 @@ function PhoneTabs() {
   const [path, setPath] = useState('/home')
   return (
     <div className="grid gap-4 @container md:grid-cols-2">
-      <Frame label="labels · four places" height={120}><AppFloatNav variant="phone" labels items={TABS.slice(0, 4)} currentPath={path} onNavigate={setPath} /></Frame>
-      <Frame label="labels · seven places, More holds the rest" height={120}><AppFloatNav variant="phone" labels items={TABS} currentPath={path} onNavigate={setPath} /></Frame>
+      <Frame label="labels, four places" height={120}><AppFloatNav variant="phone" labels items={TABS.slice(0, 4)} currentPath={path} onNavigate={setPath} /></Frame>
+      <Frame label="labels, seven places, More holds the rest" height={120}><AppFloatNav variant="phone" labels items={TABS} currentPath={path} onNavigate={setPath} /></Frame>
     </div>
   )
 }
 
 export default function AppFloatNavPreview({ variant = 'default' }) {
-  if (variant === 'phone') return (
-    <div className="flex w-full flex-col gap-8">
-      <AppFloatNav variant="phone" items={[...NAV, ...MORE].map((r) => ({ path: r.path ?? r.id, icon: r.icon, label: r.label, onPress: () => {} }))} currentPath="labs" />
-      <PhoneTabs />
-    </div>
-  )
-  /* toolbar (kolbox's transport, a plain variant since plan-2026-11-29-one-set-fold W4 run 2) */
+  if (variant === 'phone') return <AppFloatNav variant="phone" items={[...NAV, ...MORE].map((r) => ({ path: r.path ?? r.id, icon: r.icon, label: r.label, onPress: () => {} }))} currentPath="labs" />
   if (variant === 'toolbar') return <TransportToolbarPreview />
+  return <Frame label="mobile, solid">{SHAPES.mobile('solid')}</Frame>
+}
+
+export const showAll = 'replace'
+
+export function examples({ variant = 'default' }) {
+  if (variant === 'toolbar') return null
+  if (variant === 'phone') return <PhoneTabs />
   return (
     <div className="@container flex flex-col gap-8 w-full">
       {Object.entries(SHAPES).map(([shape, nav]) => (
         <div key={shape} className="grid gap-4 @4xl:grid-cols-3">
           {SURFACES.map((surface) => (
-            <Frame key={surface} label={`${shape} · ${surface}`}>{nav(surface)}</Frame>
+            <Frame key={surface} label={`${shape}, ${surface}`}>{nav(surface)}</Frame>
           ))}
         </div>
       ))}

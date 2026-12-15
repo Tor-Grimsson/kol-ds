@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 19 across 6 files in 1 apps
-- **Weighted inbound:** 21★ across 6 edges — 3×4★ · 3×3★
+- **Family:** Editor
+- **Tags:** `family/editor` `used-by/kol-fxr`
+- **Origin:** `kol-fxr/src/editor/shell/frame/ToolRail.jsx#L25`
+- **Real-world usages found:** 6 across 2 files in 1 apps
+- **Weighted inbound:** 7★ across 2 edges — 1×4★ · 1×3★
 - **Used in:** kol-fxr
+- **Drawn by:** AppFloatNav, DeckScreenChrome, ScreenLanding, ToolRail, which reach kol-atlas, kol-branding, kol-chess, kol-foundry, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -12,11 +16,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 6 | `kol-fxr/src/editor/nav/Transport.jsx` |
 | 4 | 5 | `kol-fxr/src/editor/labs/Transport.jsx` |
-| 4 | 3 | `kol-fxr/src/editor/mobile/screens/ScreenLanding.jsx` |
-| 3 | 2 | `kol-fxr/src/deck/DeckScreen.jsx` |
-| 3 | 2 | `kol-fxr/src/editor/shell/frame/ToolRail.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/shell/tools/ToolDockMonitor.jsx` |
 
 ## Import
@@ -26,18 +26,6 @@ import { ToolRailSlot } from '@kolkrabbi/kol-component'
 ```
 
 ## Real usage
-
-From `kol-fxr/src/deck/DeckScreen.jsx`:
-
-```jsx
-<ToolRailSlot icon="rectangle" label="Slide view" lit={view === 'slide'} onClick={() => setView('slide')} data-view="slide" />
-```
-
-From `kol-fxr/src/deck/DeckScreen.jsx`:
-
-```jsx
-<ToolRailSlot icon="grid-two-by-two" label="Grid view" lit={view === 'grid'} onClick={() => setView('grid')} data-view="grid" />
-```
 
 From `kol-fxr/src/editor/labs/Transport.jsx`:
 
@@ -55,4 +43,16 @@ From `kol-fxr/src/editor/labs/Transport.jsx`:
 
 ```jsx
 <ToolRailSlot icon="download" label="Output" onClick={labsAction('output')} />
+```
+
+From `kol-fxr/src/editor/labs/Transport.jsx`:
+
+```jsx
+<ToolRailSlot icon="file" label="File" onClick={labsAction('file')} />
+```
+
+From `kol-fxr/src/editor/labs/Transport.jsx`:
+
+```jsx
+<ToolRailSlot icon={railsHidden ? 'sidebar-expand' : 'sidebar-collapse'} label={railsHidden ? 'Expand navigation' : 'Collapse navigation'} kbd="⇧\" onClick={onRails} />
 ```

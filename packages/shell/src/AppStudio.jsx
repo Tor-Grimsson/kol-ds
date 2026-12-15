@@ -51,8 +51,7 @@ import PageShell from './PageShell.jsx'
  * @param {Object} [shell]      any AppShell prop, spread last. The rail is `NavRail preset="app"` (AppHub's), so an app
  *                              passes nothing about it; the Studio adds `barHiddenOn` — Use and every `bar: false` page
  */
-/* a rail row and its `sub` rows, every level deep (Chrome → Labs → Effects → its groups); a page's `children` stay here */
-const railRow = ({ path, icon, label, sub, to }) => ({ path, icon, label, ...(sub && { sub: sub.map(railRow) }), ...(to && { to }) }) // `bar`, `children` stay here
+const railRow = ({ path, icon, label, sub, to }) => ({ path, icon, label, ...(sub && { sub: sub.map(railRow) }), ...(to && { to }) })
 
 export default function AppStudio({
   app,
@@ -82,15 +81,11 @@ export default function AppStudio({
   const tool = slot(use, '/use', 'Use', 'rack-v')
   const rows = [lib, make, tool, ...pages].filter(Boolean)
   const at = (p) => currentPath === p || currentPath.startsWith(`${p}/`)
-  /* THE BAR STEPS ASIDE on the tool and on any page that owns the phone's bottom edge (mirror's bottom sheet, the rack's
-   * chrome, fxr's chromes). The rail itself is NavRail's `app` preset, through AppHub; `shell` still overrides, deliberately. */
   const flatPages = (list) => list.flatMap((p) => [...flatPages(p.sub ?? []), p])
   const barHiddenOn = [tool?.path, make?.bar === false ? make.path : null, ...flatPages(pages).filter((p) => p.bar === false).map((p) => p.path)].filter(Boolean)
 
   let page = null
   if (lib && at(lib.path)) {
-    /* `key` is React's, lifted out so a consumer can remount the Catalog per view (a chip from one view must not
-     * survive into the other and filter everything out — mixer-hub's `key={props.view}`) */
     const { path: _p, label: _l, icon: _i, children, key, ...props } = lib
     page = children ?? <CatalogPage key={key} {...props} />
   } else if (make && at(make.path)) {
@@ -103,8 +98,6 @@ export default function AppStudio({
   } else if (tool && at(tool.path)) {
     page = tool.children
   } else {
-    /* a page may be a SECTION — `sub` rows under it (plan-2026-10-23 § 3.5: the Chrome section that enters to
-     * Editor, Labs, Randomiser, Morph; Effects expands its leaves) — so the walk reads every level, the deepest match first */
     const flat = (list) => list.flatMap((p) => [...flat(p.sub ?? []), p])
     page = flat(pages).find((p) => at(p.path))?.children ?? null
   }
@@ -127,7 +120,6 @@ export default function AppStudio({
       themeToggle={themeToggle}
       shortcutsKey={shortcutsKey}
       masthead={masthead}
-      /* the tool sits on bare surface-primary, full-bleed; every other page keeps the Hub's wash */
       shell={{ barHiddenOn, ...(tool && at(tool.path) ? { pageWash: null } : null), ...shell }}
     >
       {page}

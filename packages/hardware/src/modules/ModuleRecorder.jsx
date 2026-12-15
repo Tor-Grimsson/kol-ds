@@ -3,11 +3,6 @@ import FlipToggle from '../switches/FlipToggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 
-/* THE RECORDER MODULE'S FACE, from kol-fxr's `src/monitor/modules/display/RecorderModule.jsx` (`RecorderPanel`;
- * kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame`, records or
- * renders, draws the screen through `canvasRef` and hands in the file. Its keys are KOL's `Button` at the panel step
- * (REC on `danger`, SAVE a download link). */
-
 const CHANNELS = ['a', 'b', 'c', 'd']
 
 /**
@@ -49,7 +44,6 @@ export default function ModuleRecorder({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
 
-      {/* 1. Canvas — fills available space */}
       <canvas
         ref={canvasRef}
         width={240}
@@ -63,7 +57,6 @@ export default function ModuleRecorder({
         }}
       />
 
-      {/* 2. Settings — fixed middle section, overflow hidden */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4, padding: '4px 0', overflow: 'hidden' }}>
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}>
@@ -89,7 +82,7 @@ export default function ModuleRecorder({
           <Button variant="danger" size="xs" onClick={onRecord} disabled={isActive}>
             {status === 'rendering' ? 'RENDER' : 'REC'}
           </Button>
-          <Button tone="grey" size="xs" onClick={isActive ? onStop : onClear} disabled={!(isActive || status === 'done')}>
+          <Button tone="primary" size="xs" onClick={isActive ? onStop : onClear} disabled={!(isActive || status === 'done')}>
             {isActive ? 'STOP' : status === 'done' ? 'CLR' : 'STOP'}
           </Button>
           {blobUrl && (
@@ -121,7 +114,6 @@ export default function ModuleRecorder({
 
       </div>
 
-      {/* 3. Jacks — pinned to bottom */}
       <div style={{ display: 'flex', alignItems: 'stretch', justifyContent: 'center', gap: 6, padding: '4px 0' }}>
         <LabeledJack jackComponent={jack} type="in" port="bg" moduleId={id} active={bgConnected} signalRef={bgInRef} label="cv" size="sm" />
         {CHANNELS.map(ch => (

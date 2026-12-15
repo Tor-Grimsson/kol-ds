@@ -2,14 +2,9 @@ import { DocsToc } from '@kolkrabbi/kol-component'
 
 export const stage = 'full'
 
-/* Ids are prefixed so they can't collide with the docs page's own anchors.
- * The spy runs against the window scroller — scroll the page through the
- * sections to see the highlight move. */
 const TOC = [
   { id: 'toc-preview-overview', label: 'Overview' },
   { id: 'toc-preview-anatomy', label: 'Anatomy' },
-  /* `children` — on the rail, one tick per entry under its section in place of
-   * the inert graduations; hover the rail to read them. */
   {
     id: 'toc-preview-props',
     label: 'Props',

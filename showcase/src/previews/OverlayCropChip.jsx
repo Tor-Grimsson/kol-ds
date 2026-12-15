@@ -1,6 +1,5 @@
 import { OverlayCropChip } from '@kolkrabbi/kol-component'
 
-/* Crop mode's chip on a photo's top-left corner (kol-fxr's, plan-2026-12-09-fxr-forks-home 3.14). Plain px, scale 1 */
 export default function OverlayCropChipPreview() {
   return (
     <div className="relative h-[320px] w-full overflow-hidden rounded border border-fg-16 bg-fg-04">

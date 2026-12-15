@@ -1,6 +1,5 @@
 import { DocsCards } from '@kolkrabbi/kol-shell'
 
-/* a docs front page's cards, in the docs text style */
 const ITEMS = [
   { href: '#install', title: 'Getting started', line: 'Add the packages and import the theme', icon: 'play' },
   { href: '#text', title: 'Writing', line: 'Headings, lists, tables and code', icon: 'file-text' },

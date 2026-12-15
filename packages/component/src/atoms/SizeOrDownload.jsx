@@ -1,32 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
-/* Promoted verbatim from showcase/src/sets/content-card-comparison.jsx
- * (ContentFiltersCollection, kol-r2b2 2026-08-27) — the card's `size` slot:
- * the size at rest, a download link on hover. `href` is the download. */
-/* The size string IS the download affordance: "2.4 MB" at rest, a download
- * icon + "Download" on hover, no container of any kind.
- *
- * Both states sit in ONE grid cell so the meta row never reflows. The icon is
- * CLIPPED at zero width at rest and opens to its box on hover, sliding left to
- * right — so it reads as coming out from behind the word rather than fading in
- * beside it. ONE duration and curve for every part and both directions — 500ms
- * on the house curve `--kol-ease-house`, plus a 200ms delay on the icon so the
- * word starts before the glyph. That delay is on the `group-hover:` variant,
- * NOT the base — ENTRY only. With it on the base the exit inherited it too, so
- * the glyph finished retracting at t=700 while the fade ended at t=500: it went
- * invisible at full extension and never appeared to slide back.
- *
- * The glyph is NOT on `.kol-inline-control` — that chrome is for a control you
- * click, and this one is inside the link rather than being it.
- *
- * Both hover parts ink on the OPACITY scale (`text-oq-80`), not an `fg-*` role:
- * a stroke glyph on a flat fg color reads wrong against the plate, and oq is
- * what the rest of the chrome uses.
- *
- * ONE type class throughout — kol-mono-12. helper-12 is line-height 1 against
- * mono's 16px, so swapping classes moved the line. Only the ink changes.
- */
 export default function SizeOrDownload({
   children,
   href,
@@ -35,14 +9,11 @@ export default function SizeOrDownload({
   label = 'Download',
   confirmLabel = 'Downloaded',
 }) {
-  /* The confirm is LOCAL, not ActionButton's — this affordance is the link
-   * itself, not an icon control sitting inside one. */
   const [done, setDone] = useState(false)
   const timer = useRef(null)
   useEffect(() => () => clearTimeout(timer.current), [])
 
   const click = (event) => {
-    /* a real `href` downloads; without one the click is the confirm alone */
     if (!href) event.preventDefault()
     clearTimeout(timer.current)
     setDone(true)

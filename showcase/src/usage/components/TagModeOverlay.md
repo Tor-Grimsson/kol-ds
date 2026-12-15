@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-workshop`
 - **Category:** tags
+- **Family:** Docs
+- **Tags:** `family/docs` `used-by/kol-website`
 - **Real-world usages found:** 2 across 2 files in 1 apps
 - **Weighted inbound:** 6★ across 2 edges — 2×3★
 - **Used in:** kol-website
+- **Drawn by:** ShellContentWidthContext, ShellFullHeightContext, ShellLayout, ShellNavCollapsedContext, ShellNavColumn, ShellSearchScopeContext, TagModeGate, which reach kol-hq
 
 ## Who depends on this
 

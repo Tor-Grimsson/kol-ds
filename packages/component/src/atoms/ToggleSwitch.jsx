@@ -11,8 +11,8 @@ import React from 'react'
  *                              kol-components-atoms.css, Toggle Switch); the default theme leaves them unset and draws what
  *                              it always drew, `data-theme-variant="kolbox"` sets kolbox's (a 28 × 16 track, a 12 knob 2 in,
  *                              a 24 hit box 4 in at radius 4, off oq-24 and the ink, on the accent and the on-accent, one
- *                              size). `variant="kolbox"` and `"folio"` are accepted and draw the bare switch (their branches
- *                              are in `_tmp/2026-11-29-one-set-fold/`). Every switch is role="switch" with aria-checked.
+ *                              size). Their old theme branches
+ *                              are in `_tmp/2026-11-29-one-set-fold/`. Every switch is role="switch" with aria-checked.
 
  *   size="touch" — the phone's switch (kol-fxr's MobileSwitch, 2026-12-09): 51 × 31, a 27 knob, a 44 hit band, on the accent; bare only
  *   size="xs" / "sm" / "md" (default) / "lg" — shells match button heights
@@ -30,8 +30,6 @@ import React from 'react'
 
 const SIZE_TYPE = { xs: 'kol-mono-8', sm: 'kol-mono-12', md: 'kol-mono-14', lg: 'kol-mono-16' }
 const LEGACY_VARIANTS = { plain: 'bare', default: 'outline' }
-/* the old theme words in `variant`: accepted, drawn as the bare switch (W2 run 2, on the retirement ledger) */
-const THEME_WORDS = ['kolbox', 'folio']
 let warnedLabel = false
 
 const ToggleSwitch = ({
@@ -57,7 +55,7 @@ const ToggleSwitch = ({
     console.warn('ToggleSwitch: `label` is deprecated — wrap the switch in <LabeledControl horizontal label="…">')
   }
 
-  const resolvedVariant = THEME_WORDS.includes(variant) ? 'bare' : LEGACY_VARIANTS[variant] || variant
+  const resolvedVariant = LEGACY_VARIANTS[variant] || variant
 
   const cls = [
     'toggle-switch',

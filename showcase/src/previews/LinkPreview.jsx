@@ -5,9 +5,6 @@ import { splitFrontmatter } from '@kolkrabbi/kol-markdown'
 
 export const stage = 'full'
 
-/* The hover card: pause on a link in the sheet and a card opens under it — the page's title and first line from the
- * document fixture, its first image. `cardFor` is what an app writes from its own corpus; here it reads three of
- * kol-atlas's pages by their `#page` link. */
 const PAGES = Object.fromEntries(['brief', 'brand', 'media'].map((id) => {
   const t = TABS.find((x) => x.id === id)
   const body = splitFrontmatter(docSource(t.file) ?? '').body

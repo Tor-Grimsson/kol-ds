@@ -2,6 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-framework`
 - **Category:** framework
+- **Family:** Docs
+- **Tags:** `family/docs` `used-by/kol-branding`
 - **Real-world usages found:** 4 across 3 files in 1 apps
 - **Weighted inbound:** 9★ across 3 edges — 3×3★
 - **Used in:** kol-branding

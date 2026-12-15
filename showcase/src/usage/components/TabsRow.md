@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 73 across 48 files in 7 apps
-- **Weighted inbound:** 150★ across 48 edges — 6×4★ · 42×3★
+- **Family:** Editor
+- **Tags:** `family/editor` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
+- **Origin:** `kol-fxr/src/editor/shell/windows/WindowFrame.jsx#L11-L40`
+- **Real-world usages found:** 34 across 26 files in 7 apps
+- **Weighted inbound:** 80★ across 26 edges — 2×4★ · 24×3★
 - **Used in:** kol-atlas, kol-branding, kol-chess, kol-fxr, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** AppFloatNav, CatalogLibrary, CatalogSearch, ChartHead, CommandOverlay, DeckScreenChrome, DeckSections, DocsCopyPage, DocsHome, DocsSearchField, DocsTopRail, DocumentHeader and 52 more, which reach kol-foundry, kol-hq
 
 ## Who depends on this
 
@@ -12,19 +16,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 10 | `kol-fxr/src/editor/shell/properties/Typography.jsx` |
-| 4 | 4 | `kol-fxr/src/editor/randomiser/RailRandomiser.jsx` |
-| 4 | 4 | `kol-fxr/src/editor/shell/export/WindowExport.jsx` |
 | 4 | 3 | `kol-branding/apps/brand/src/lab/App.jsx` |
 | 4 | 3 | `kol-fxr/src/editor/labs/Params.jsx` |
-| 4 | 3 | `kol-fxr/src/editor/shell/windows/WindowStroke.jsx` |
-| 3 | 2 | `kol-fxr/src/editor/ui/RightRail.jsx` |
-| 3 | 2 | `kol-fxr/src/writer/Writer.jsx` |
 | 3 | 2 | `kol-monitor/src/pages/dev/TabStyles.jsx` |
+| 3 | 2 | `kol-website/apps/foundry/src/TypefacePageNext.jsx` |
+| 3 | 2 | `kol-website/apps/foundry/src-a/TypefacePageNext.jsx` |
 | 3 | 2 | `kol-website/apps/web/src/components/sections/foundry/FoundryNextKolbox.jsx` |
 | 3 | 1 | `kol-atlas/apps/workspace/src/components/Sheet.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/document/App.jsx` |
-| … | | _36 more_ |
+| 3 | 1 | `kol-branding/packages/kol-styleguide/src/IconBrowser.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-styleguide/src/LayoutType.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-styleguide/src/lab/ModalLab.jsx` |
+| 3 | 1 | `kol-chess/src/PageHeader.jsx` |
+| … | | _14 more_ |
 
 ## Import
 
@@ -33,13 +37,6 @@ import { TabsRow } from '@kolkrabbi/kol-component'
 ```
 
 ## Real usage
-
-From `kol-fxr/src/docs/Rails.jsx`:
-
-```jsx
-<TabsRow variant="kolbox" size="md" tabs={sections.map(([label]) => ({ value: label, label }))} value={current}
-          onChange={(v) => onGo(sections.find(([label]) => label === v)[1])} className="bg-transparent!" />
-```
 
 From `kol-website/apps/record/src/pages/Dashboard.jsx`:
 
@@ -70,4 +67,10 @@ From `kol-chess/src/PageHeader.jsx`:
 
 ```jsx
 <TabsRow tabs={tabs} value={tab} onChange={onTabChange} />
+```
+
+From `kol-fxr/src/editor/labs/Params.jsx`:
+
+```jsx
+<TabsRow variant="track" className="w-full" tabs={OFF_ON} value={on ? 'on' : 'off'} onChange={(v) => onChange(v === 'on')} />
 ```

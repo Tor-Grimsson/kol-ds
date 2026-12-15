@@ -33,8 +33,6 @@ const socials = [
   { label: 'TikTok', href: 'https://www.tiktok.com/@kolkrabbi_' },
 ]
 
-/* Rich configuration — brand slot, link columns, socials strip, legal note.
-   Without these, <PortalFooter mark={…} /> is the minimal mark + credit line. */
 export default function PortalFooterPreview() {
   return (
     <PortalFooter

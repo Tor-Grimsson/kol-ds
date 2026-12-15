@@ -1,6 +1,2 @@
 /* @deprecated 2026-12-05 → kol-type-sans-classes.css */
-/* retirement aliases BEGIN (plan-2026-12-05-closing-type-float-tickets W1.2, 2026-12-05; drop after 2027-01-04,
-   docs/operations/01-release/04-retirements.md): the old path of the library's sans set, named for Special Gothic. The set
-   is kol-type-sans-classes.css, the same `.kol-sans-*` classes, its family `--kol-font-family-sans-set`. */
 @import "./kol-type-sans-classes.css";
-/* retirement aliases END */

@@ -9,11 +9,9 @@ const RailSection = ({ title, children }) => (
   </div>
 )
 
-/* Bounded height so the shell embeds in the gallery instead of filling 100dvh. */
 export const variants = ['default', 'docked']
 
 export default function EditorShellPreview({ variant = 'default' }) {
-  /* docked (kolbox's Shell, a plain prop since plan-2026-11-29-one-set-fold W4 run 2) */
   if (variant === 'docked') return (
     <div className="h-[360px] w-full"><EditorShell docked
       topbar={<div className="h-14 shrink-0" />}

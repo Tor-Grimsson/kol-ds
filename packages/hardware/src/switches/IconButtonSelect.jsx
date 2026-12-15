@@ -1,10 +1,7 @@
 import IconButton from './IconButton.jsx'
 
-/* ONE PICK FROM A GRID OF PANEL KEYS, from kol-fxr's `src/monitor/modules/parametric/IconSelect.jsx` (kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4), unchanged: a mode or type picked by its icon. */
-
 /**
- * IconButtonSelect — A grid of icon-only panel keys; the picked one is lit.
+ * IconButtonSelect — A grid of icon keys with one lit. A grid of icon-only panel keys; the picked one is lit.
  *
  * @param {string}   value           the picked item's value
  * @param {Function} onChange        (value)

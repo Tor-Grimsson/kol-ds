@@ -29,15 +29,11 @@ import { join, dirname, basename, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseBarrelExports, isComponentName, folderOf } from './lib/parse-barrel.mjs'
 import { TIERS, FUNCTIONS_BY_NAME } from '../showcase/src/nav/classification.js'
+import { FAMILY_BY_NAME } from '../showcase/src/nav/families.js'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const MDX_DIR = join(REPO, 'showcase/src/docs/components')
 const CHECK = process.argv.includes('--check')
-/* `--regen-reuses` overrides author-wins for the reuses field ONLY.
- * Author-wins is right in steady state and wrong exactly once: when a generator
- * bug has already written values, the rule freezes the bug in place forever —
- * the same trap the tags block below documents. This is the deliberate,
- * named escape hatch for that case. Never wire it into a pnpm script. */
 const REGEN = process.argv.includes('--regen-reuses')
 
 const readJson = (p) => {
@@ -46,19 +42,6 @@ const readJson = (p) => {
 const descriptions = readJson('showcase/src/usage/descriptions.json')
 const origins = readJson('showcase/src/usage/component-origins.json')
 
-/* ── reuses ────────────────────────────────────────────────────────────────
- * The reference graph, written onto the page of the thing that DID the reusing.
- * A component declares what it derived from; who derived from IT is the inbound
- * side and already lives in showcase/src/usage/components/<Name>.md.
- *
- * Carried as string[] — `"Button 4★"` — because parseMeta below understands
- * strings and string arrays and nothing else. An object list would be reported
- * as unparseable and skipped, which is a silent hole in the contract.
- *
- * COMPUTED, then adjustable. A hand-edited star is never overwritten; it is
- * reported as a disagreement. A self-rated graph looks authoritative while lying,
- * so the machine proposes and the author decides — the same rule every other
- * field in this file already follows. */
 const composition = readJson('showcase/src/usage/composition-index.json')
 const tokenIndex = readJson('showcase/src/usage/token-index.json')
 const MAX_REUSES = 12
@@ -69,10 +52,6 @@ const addEdge = (owner, target, stars) => {
   if (!owner) return
   ;(reuseEdges[owner] ||= []).push({ target, stars })
 }
-/* Only a component's OWN source may author its edges. `showcase/src/previews/` holds
- * a same-named file per component, and a preview rendering <Accordion> made the
- * AccordionPanel page claim it reused Accordion — an edge that belongs to the
- * preview, not to the component. Sources live under packages/<pkg>/src/. */
 const isSource = (p) => /(^|\/)packages\/[^/]+\/src\//.test(p)
 for (const [file, list] of Object.entries(composition)) {
   if (!isSource(file)) continue
@@ -94,32 +73,13 @@ const deriveReuses = (name) => {
 }
 const disagreements = []
 
-/* Descriptions may be flat strings or {description} objects depending on which
- * extractor last wrote the file — read both rather than assuming. */
 const describe = (name) => {
   const d = descriptions[name]
   const text = typeof d === 'string' ? d : d?.description
   return text?.trim() || undefined
 }
 
-/* ── Tags ──────────────────────────────────────────────────────────────────
- * These were a flat constant — every page got the same two tags. That is worse
- * than useless for the node graph: co-occurrence draws an edge between tags
- * that share a doc, so 66 identical pairs produce ONE edge with weight 66 and
- * no structure at all. Obsidian-style graphs need tags that VARY with content.
- *
- * So each page derives tags from what it actually is, and — critically —
- * REUSES the leaves the vault already uses (`domain/typography`,
- * `domain/chess`, `pattern/app-shell` …). A shared leaf is the edge: it is what
- * connects the Button page to the docs about actions, and every foundry
- * component to the typography reference. Inventing a parallel vocabulary here
- * would produce a graph with two disconnected islands.
- *
- * Top-level namespaces are the closed set (`.kol/docs-framework/03-tag-taxonomy.md`);
- * nesting stays within the 3-level maximum. */
-/* `domain/design-system` left the base 2026-09-30 (W6): on every page it connected everything */
 const BASE_TAGS = ['domain/components']
-/* the old base, still recognised as "never authored" so a page carrying exactly it is regenerated */
 const OLD_BASE_TAGS = ['domain/design-system', 'domain/components']
 
 /** Tier → a nested leaf under the components domain. */
@@ -164,28 +124,29 @@ const deriveTags = (name, description, { tier, pkg, fn }) => {
   const tags = new Set(BASE_TAGS)
   if (TIER_TAG[tier]) tags.add(TIER_TAG[tier])
   if (PKG_TAG[pkg]) tags.add(PKG_TAG[pkg])
-  /* function = a reusable UI role, sibling to the existing pattern/blocks and
-   * pattern/app-shell leaves */
   if (fn && fn !== 'non-component') tags.add(`pattern/${fn}`)
   const haystack = `${name} ${description ?? ''}`
   for (const [re, tag] of SUBJECT_TAGS) if (re.test(haystack)) tags.add(tag)
-  /* what the page is about (W6) — the shared topic list */
   for (const t of topicsOf(name.replace(/([a-z0-9])([A-Z])/g, '$1 $2'), description)) tags.add(t)
   return [...tags].sort()
 }
 
-/* The TIER leaf is derived, not authored — it follows the component when it moves (2026-09-30:
- * the names audit moved four overlays atoms → utilities and their pages still read
- * `domain/components/atoms`). Every other authored tag is kept as written. */
 const retier = (tags, tier) => {
   if (!Array.isArray(tags) || !TIER_TAG[tier]) return tags
   const rest = tags.filter((t) => !Object.values(TIER_TAG).includes(t))
   return [...new Set([...rest, TIER_TAG[tier]])].sort()
 }
 
-/* Parse `export const meta = { … }` — a small object literal of scalars and
- * string arrays, which is all these files carry. Anything more complex is left
- * untouched and reported rather than mangled by a regex. */
+const familyTag = (name) => {
+  const f = FAMILY_BY_NAME[name]?.[0]
+  return f ? `family/${f.toLowerCase().replace(/\s+/g, '-')}` : null
+}
+const refamily = (tags, name) => {
+  const t = familyTag(name)
+  const rest = (tags || []).filter((x) => !x.startsWith('family/'))
+  return t ? [...new Set([...rest, t])].sort() : rest
+}
+
 const parseMeta = (src) => {
   const m = src.match(/export const meta = \{([\s\S]*?)\n\}/)
   if (!m) return null
@@ -194,11 +155,6 @@ const parseMeta = (src) => {
   return { block: m[0], body, keys }
 }
 
-/* A JS string literal's escapes must be UNDONE on read, or every pass
- * re-escapes what the last one wrote: a description carrying \" grew a pair of
- * backslashes per run until it was unreadable. Escape-aware body, real
- * unescape — the round trip has to be lossless for the script to be safe to
- * re-run, which is the whole point of it living in scripts/. */
 const STRING_LITERAL = String.raw`(['"\x60])((?:\\.|(?!\1)[^\\])*)\1`
 const unescape = (s) => s.replace(/\\(u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|.)/g, (m, g) => {
   if (g[0] === 'u' || g[0] === 'x') return String.fromCodePoint(parseInt(g.slice(1), 16))
@@ -216,9 +172,6 @@ const serialize = (fields) => {
   return `export const meta = {\n${lines.join('\n')}\n}`
 }
 
-/* Which package + folder each component ships from — the same barrel walk the
- * roster gate uses, so tags can never disagree with the sidebar about what a
- * component IS. */
 const facets = {}
 const PKGS = join(REPO, 'packages')
 for (const pkg of readdirSync(PKGS)) {
@@ -235,7 +188,7 @@ for (const pkg of readdirSync(PKGS)) {
   walk(src)
   for (const { name, src: from } of parseBarrelExports(barrels)) {
     if (!isComponentName(name) && !/^use[A-Z]/.test(name)) continue
-    if (facets[name]) continue // first owner wins, as in roster.js
+    if (facets[name]) continue
     const folder = folderOf(from)
     facets[name] = {
       pkg,
@@ -258,7 +211,6 @@ for (const file of files) {
 
   const name = basename(file, '.mdx')
   const existing = {}
-  /* keep every author value verbatim, including ones this script never writes */
   for (const key of meta.keys) {
     const scalar = meta.body.match(new RegExp(`^\\s{2}${key}:\\s*${STRING_LITERAL},?\\s*$`, 'm'))
     if (scalar) { existing[key] = unescape(scalar[2]); continue }
@@ -272,7 +224,6 @@ for (const file of files) {
   }
   if (Object.values(existing).some((v) => v === undefined)) continue
 
-  /* AUTHOR WINS. Generated values only fill absences. */
   const filled = {
     id: existing.id,
     slug: existing.slug ?? name.toLowerCase(),
@@ -280,18 +231,11 @@ for (const file of files) {
     type: existing.type ?? 'reference',
     status: existing.status ?? 'active',
     updated: existing.updated ?? (origins[name]?.date || TODAY),
-    /* The first pass of this script wrote BASE_TAGS onto all 66 pages. That is
-     * machine output, not an authored choice, so it is regenerated rather than
-     * preserved — otherwise the author-wins rule would freeze its own mistake
-     * in place forever. Anything else in `tags` is treated as authored. */
-    tags: isGeneratedBaseTags(existing.tags)
+    tags: refamily(isGeneratedBaseTags(existing.tags)
       ? deriveTags(name, describe(name), facets[name] ?? {})
-      : retier(existing.tags, facets[name]?.tier),
+      : retier(existing.tags, facets[name]?.tier), name),
     description: existing.description ?? describe(name),
     aliases: existing.aliases ?? [name.toLowerCase()],
-    /* AUTHOR WINS, and the disagreement is reported rather than swallowed —
-     * that report is the only thing standing between a computed graph and a
-     * graph that quietly agrees with itself. */
     ...(() => {
       const computed = deriveReuses(name)
       if (!existing.reuses || REGEN) return computed ? { reuses: computed } : {}
@@ -303,11 +247,6 @@ for (const file of files) {
     ...(existing.lede ? { lede: existing.lede } : {}),
     ...(existing.eyebrow ? { eyebrow: existing.eyebrow } : {}),
   }
-  /* Provenance is deliberately NOT written here. `component-origins.json` is
-   * already mined from the lobby and already rendered on every component page
-   * ("Imported from <repo> · <date>"); copying it into frontmatter would give
-   * the same fact two homes that drift apart. Origins are still read above —
-   * for `updated`, where the import date is the truest value available. */
 
   const ordered = Object.entries(filled).filter(([, v]) =>
     v != null && v !== '' && !(Array.isArray(v) && v.length === 0))

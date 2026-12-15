@@ -1,16 +1,3 @@
-/* Card — the dashboard card (DashboardCardSet, 2026-11-03; metric's Report card + Card11, carried verbatim).
- *
- * One anatomy: a header whose title sits ON the rule as the active tab, controls only on the right; a body that fills
- * the card's height; a foot with a legend on the left and totals / source on the right. Three head forms:
- *   - `title`            one title, drawn as the active tab
- *   - `tabs` + `tab`     a tab row — `onTab(key)` picks one
- *   - a tab with `options` opens a KOL `Menu` (caret, `search` + `empty` for a searchable list); the tab is active while
- *     `tab` is one of its options
- * `controls` is the right group (a ⋮, a note), `onExpand` adds the expand button before it. `footLeft` / `footRight`
- * draw the foot (`footPad` its top padding). `Card.Head` is the header alone, for a card that draws its own body.
- *
- * Phone (kol-website metric, 2026-11-03): tabs 12 apart and the header gap 8 below md; the active underline sits
- * inside the scroller (pb-px / -mb-px), so a tab row never scrolls up and down and catches a phone's vertical swipe. */
 import { Button, Menu } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
@@ -21,7 +8,6 @@ const TabButton = ({ active, open, children, ...rest }) => (
     style={{ height: 'var(--kol-ctl-sm)' }}
     className={`relative inline-flex items-start whitespace-nowrap transition-colors ${active || open ? 'text-fg-96' : 'text-fg-48 hover:text-fg-80'}`}
   >
-    {/* the tab's type sits on its own element: a type class on the Button fights the size's own (validate-control-type) */}
     <span className="inline-flex items-start kol-helper-12 uppercase tracking-wide">{children}</span>
     {active && <span className="absolute left-0 right-0 -bottom-px h-0.5 bg-fg-96" />}
   </Button>
@@ -66,8 +52,6 @@ export default function Card({ title, tabs, tab, onTab, controls, onExpand, foot
   )
 }
 
-/* the header alone — one title as the active tab on the rule, controls at the right. Below md the title gives way to
- * the controls, which already name the view (a phone's ~300px card never fits both). */
 const CardHead = ({ title, right, rightPad = 'pb-2' }) => (
   <header className="flex items-center gap-4 border-b border-fg-08 min-w-0">
     <div className="hidden md:flex items-end gap-5 flex-1 min-w-0 self-stretch"><TabButton active>{title}</TabButton></div>

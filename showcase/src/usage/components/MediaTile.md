@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 11 across 8 files in 1 apps
-- **Weighted inbound:** 24★ across 8 edges — 8×3★
+- **Family:** Media
+- **Tags:** `family/media` `used-by/kol-fxr`
+- **Origin:** `kol-fxr/src/editor/shell/windows/WindowAssets.jsx#L36-L72`
+- **Real-world usages found:** 3 across 3 files in 1 apps
+- **Weighted inbound:** 9★ across 3 edges — 3×3★
 - **Used in:** kol-fxr
+- **Drawn by:** DeckScreenChrome, LineSwellSettings, MediaInspector, MediaLibrary, MediaLibraryProvider, WindowAssets, WindowLineSwell, which reach kol-atlas, kol-branding, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -12,12 +16,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 2 | `kol-fxr/src/deck/DeckScreen.jsx` |
-| 3 | 2 | `kol-fxr/src/editor/shell/windows/WindowAssets.jsx` |
-| 3 | 2 | `kol-fxr/src/editor/shell/windows/WindowMediaPicker.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/labs/LineSwellLabs.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/shell/lineSwell/LineSwellSettings.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/shell/lineSwell/WindowLineSwell.jsx` |
 | 3 | 1 | `kol-fxr/src/tune/LibraryPicker.jsx` |
 | 3 | 1 | `kol-fxr/src/tune/TunePanel.jsx` |
 
@@ -29,21 +28,6 @@ import { MediaTile } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-fxr/src/deck/DeckScreen.jsx`:
-
-```jsx
-<MediaTile variant="pick" aspect="16/9" aria-label={`Slide ${r.at + 1}`} aria-current={r.at === active || undefined} onClick={() => go(r.at)}
-              onContextMenu={(e) => { e.preventDefault(); setCtx({ i: r.at, x: e.clientX, y: e.clientY }) }}
-              className="min-w-0 flex-1 p-0!" data-slide-thumb={r.at} preview={<SlideThumb doc={deck.slides[r.at].doc} />
-```
-
-From `kol-fxr/src/deck/DeckScreen.jsx`:
-
-```jsx
-<MediaTile variant="pick" key={s.id} aspect="16/9" aria-label={`Slide ${i + 1}`} selected={i === active} onClick={() => { go(i); setView('slide') }} data-grid-tile={i}
-                      preview={<SlideThumb doc={s.doc} />
-```
-
 From `kol-fxr/src/editor/labs/LineSwellLabs.jsx`:
 
 ```jsx
@@ -52,16 +36,19 @@ From `kol-fxr/src/editor/labs/LineSwellLabs.jsx`:
               preview={<Tile preset={p} />
 ```
 
-From `kol-fxr/src/editor/shell/lineSwell/LineSwellSettings.jsx`:
+From `kol-fxr/src/tune/LibraryPicker.jsx`:
 
 ```jsx
-<MediaTile variant="pick" key={p.id} aspect="3/2" nameWrap data-preset={p.id} selected={p === current} onClick={() => { onValues(p.values); setPicking(false) }}
-                  preview={<LineSwellPicture form={form} values={p.values} />
+<MediaTile variant="pick" key={n} onClick={() => onPick(markOf(lib, n))} name={n}
+                  preview={(
+                    <span data-theme="light" data-theme-variant="kolbox" className="flex size-full bg-(--kol-construction-ground) p-2">
+                      <img src={tileSrc(lib.svg[n])} alt="" loading="lazy" className="block h-full w-full object-contain" />
 ```
 
-From `kol-fxr/src/editor/shell/lineSwell/WindowLineSwell.jsx`:
+From `kol-fxr/src/tune/TunePanel.jsx`:
 
 ```jsx
-<MediaTile variant="pick" key={t.id} aspect="3/2" data-tile={t.id} onClick={() => onPick(t)}
-                  preview={<LineSwellPicture form={t.form} values={t.values} />
+<MediaTile variant="pick" key={it.label} aspect="3/2" aria-label={it.label} selected={value === i + 1} onClick={() => onPick(i + 1)}
+            preview={<svg viewBox="0 0 1200 800" className="block h-auto w-full" style={{ background: inks.ground }} aria-hidden="true">
+              <path d={it.d} transform="translate(600 400)" fill={inks.ink} />
 ```

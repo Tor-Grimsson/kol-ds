@@ -10,11 +10,6 @@ import ORIGINS from '../usage/component-origins.json'
 import STYLING from '../usage/styling.json'
 import COMPOSITION from '../usage/composition-index.json'
 
-/* WHAT A COMPONENT IS BUILT FROM, AND WHAT IS BUILT FROM IT (user 2026-10-02: *"components dont
- * list their dependencies and nested components? they should be interconnected no?"*). Game
- * Picker renders `Dropdown` and its page never said so: `composes` came from docs-meta.json, which
- * covers kol-component only. The composition index reads every package's source, so both
- * directions come from it — one derivation, read both ways. Only names with a page are kept. */
 const stemOf = (file) => file.split('/').pop().replace(/\.\w+$/, '')
 const USES = {}
 const USED_BY = {}
@@ -32,15 +27,15 @@ const pagesOf = (names) => [...(names ?? [])]
   .filter(Boolean)
   .sort((a, b) => a.displayName.localeCompare(b.displayName))
 
-/* WHAT IT IS BUILT FROM, READ FROM ITS SOURCE (LayoutGroup, 2026-10-31 — kol-atlas: *"/components/document-index shows none
- * of what it is built from (SectionText, the icons, the text styles)"*). The composition index above is mined with the
- * estate scan (extract-usage), so a component newer than the last scan listed nothing, and it never held icons or type
- * classes. The page now reads the component's own file (lazily, only the one it shows): every component it renders, the
- * kol-icons it names and the kol type classes it sets. A part with no page of its own (a file-local card, an alias such
- * as PageHeader) is walked into, so what it renders is listed in its place. */
+export function relatedOf(c, max = 8) {
+  const seen = new Set([c.slug])
+  const take = (list) => list.filter((x) => x && !seen.has(x.slug) && seen.add(x.slug))
+  const family = COMPONENTS_AZ.filter((x) => x.family && x.family === c.family)
+  return [...take(pagesOf(USES[c.name])), ...take(pagesOf(USED_BY[c.name])), ...take(family)].slice(0, max)
+}
+
 const RAW = {
   ...import.meta.glob('../../../packages/*/src/**/*.{js,jsx}', { query: '?raw', import: 'default' }),
-  /* the showcase's Specimen copy (2026-12-05), keyed as its repo path like the packages */
   ...Object.fromEntries(Object.entries(import.meta.glob('../specimen/*.{js,jsx}', { query: '?raw', import: 'default' }))
     .map(([k, v]) => [k.replace('../specimen/', '../../../showcase/src/specimen/'), v])),
 }
@@ -51,7 +46,6 @@ const join = (from, rel) => {
   const f = parts.join('/')
   return [f, `${f}.jsx`, `${f}.js`].find((x) => RAW[rawKey(x)]) ?? null
 }
-/* the file an import points at: relative, or a package's own src path; a bare package name resolves per name (SOURCES) */
 const target = (from, spec) => {
   if (spec.startsWith('.')) return join(from, spec)
   const m = /^@kolkrabbi\/kol-([a-z-]+)\/src\/(.+)$/.exec(spec)
@@ -64,7 +58,6 @@ async function readParts(file, seen = new Set(), depth = 0) {
   const src = await RAW[rawKey(file)]()
   for (const m of src.matchAll(/\b(kol-(?:sans|mono|helper|doc|prose|display|serif)-[a-z0-9-]+)/g)) out.type.add(m[1])
   for (const m of src.matchAll(/<Icon(?:Loader)?\b[^>]*?\bname="([a-z0-9-]+)"|\bicon[=:]\s*["']([a-z0-9-]+)["']/g)) out.icons.add(m[1] ?? m[2])
-  /* imported names that the file renders as an element */
   const imports = []
   for (const m of src.matchAll(/import\s+([^'"]+?)\s+from\s+['"]([^'"]+)['"]/g)) {
     const [clause, spec] = [m[1], m[2]]
@@ -117,7 +110,6 @@ export function Nested({ component, Heading }) {
     ['Nested components', nested],
     ['Used by', pagesOf(USED_BY[component.name])],
   ].filter(([, list]) => list.length)
-  /* flat siblings, like every other section of the page — the heading carries the section air */
   return (
     <>
       {rows.map(([title, list]) => (
@@ -147,12 +139,6 @@ export function Nested({ component, Heading }) {
  * never be a regression, so both paths now render from ONE definition.
  */
 
-/* API rows = authored ∪ generated (scripts/extract-api.mjs). Authored rows keep
- * their curated order + descriptions; generated rows fill defaults and append
- * the props the hand-authored table missed (the drift this kills). react-docgen
- * on plain JS only sees defaulted props reliably, so neither side is complete
- * alone — and 13 components (render-null utilities, class components, aliased
- * re-exports) still resolve to no definition at all. */
 export function mergeApi(authored = [], generated = []) {
   if (!generated.length) return authored
   const gen = new Map(generated.map((r) => [r.prop, r]))
@@ -177,24 +163,11 @@ export function mergeApi(authored = [], generated = []) {
   return rows
 }
 
-/* Source-mined meta under the preview (scripts/extract-docs-meta.mjs):
- * D1 — the kol type classes the component renders text with, so system
- * conformance vs freestyle Tailwind is visible at a glance;
- * D2 — a "Composes" row linking the KOL components it nests. */
-/* THE STYLING CONTRACT (user ruling 2026-08-01). A component page carried
- * frontmatter, tags, install, usage prose and props — and said nothing about
- * the classes it emits or the tokens it reads, which is the half a design
- * system exists to define. GENERATED (scripts/extract-styling.mjs), never
- * authored: an authored block is a second copy of the stylesheet, and it
- * drifts the first time someone edits CSS without opening the doc. */
 function StylingRows({ name }) {
   const s = name ? STYLING[name] : null
   if (!s) return null
   const chips = [...(s.classes ?? []), ...(s.dynamic ?? [])]
   if (!chips.length && !s.tokens?.length) return null
-  /* .kol-table-token is THE token chip — the one the tables already use
-   * (kol-components-organisms.css). These rows hand-rolled a near-identical
-   * one in Tailwind, which is how two chip looks existed for one concept. */
   const chip = 'kol-table-token'
   return (
     <>
@@ -237,23 +210,15 @@ export function buildProvenance(component) {
   const classes = [...(styling?.classes ?? []), ...(styling?.dynamic ?? [])]
   if (classes.length) out.classes = classes.map((c) => `.${c}`)
   if (styling?.tokens?.length) out.tokens = styling.tokens
-  /* docs-meta covers kol-component only; the composition index covers every package */
   const composes = [...new Set([...(meta?.composes ?? []), ...pagesOf(USES[name]).map((c) => c.name)])]
   if (composes.length) out.composes = composes
-  /* the OTHER direction of set membership — ContentFilters is in two sets and
-   * its page never said so (user ruling 2026-08-01) */
   const sets = name ? setsOf(name) : []
   if (sets.length) out.in_sets = sets.map((s) => s.title)
-  /* the WIDER answer, separate from in_sets so neither misleads: ContentFilters
-   * is composed by four surfaces and by zero sets */
   const used = name ? usedIn(name) : []
   if (used.length) out.used_in = used
   return out
 }
 
-/* ONE code idiom (user ruling 2026-07-30): every code surface on a doc page is
- * THE CodeBlock — no bespoke pre/copy twins racing it. CodeLine renders a
- * single line through it; InstallBlock is the pm-tab row above one. */
 export function CodeLine({ text, language = 'jsx' }) {
   return (
     <div className="max-w-[var(--kol-content-panel)]">
@@ -266,34 +231,23 @@ const PMS = { pnpm: 'pnpm add', npm: 'npm install', yarn: 'yarn add', bun: 'bun 
 
 const PM_TABS = Object.keys(PMS).map((k) => ({ key: k, label: k }))
 
-/* A CALL to PreviewCard, not a sibling (user ruling 2026-08-01). This used to
- * hand-write a tab row whose class string was byte-identical to PreviewCard's,
- * in a different frame — one construct, two copies, two looks. `chrome="flush"`
- * because the CodeBlock below brings its own frame. */
 export function InstallBlock({ pkg }) {
   return (
     <PreviewCard
       chrome="flush"
       tabsLabel="Package manager"
       tabs={PM_TABS}
-      /* the block owns the space under its tab row (2026-10-01): it used to be the code block's
-       * own margin, and with that zeroed in the doc frame the rule sat glued to the code */
       renderTab={(pm) => <div className="pt-6"><CodeBlock code={`${PMS[pm]} ${pkg}`} language="bash" /></div>}
     />
   )
 }
 
-/* Prev / next through the A→Z order (matches the sidebar within groups). */
 export function Pager({ slug }) {
   const i = COMPONENTS_AZ.findIndex((x) => x.slug === slug)
   const prev = i > 0 ? COMPONENTS_AZ[i - 1] : null
   const next = i >= 0 && i < COMPONENTS_AZ.length - 1 ? COMPONENTS_AZ[i + 1] : null
   return (
-    /* capped at the panel like the tables and code above it (2026-10-01 — the rule ran the full
-     * column past a panel-capped table, which read as padding nobody could find), with more air
-     * above; the arrows are the icon set's, not typed characters */
     <nav className="mt-6 flex max-w-[var(--kol-content-panel)] items-center justify-between gap-3 border-t border-fg-08 pt-6">
-      {/* mono, not sans — nav chrome is mono-dominated (user ruling 2026-07-30) */}
       {prev ? (
         <Link to={`/components/${prev.slug}`} className="group flex flex-col gap-0.5 text-left">
           <span className="kol-mono-12 text-meta inline-flex items-center gap-1.5"><IconLoader name="arrow-left" size={12} />Prev</span>

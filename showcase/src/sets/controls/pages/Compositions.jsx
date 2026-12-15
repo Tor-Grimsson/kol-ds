@@ -2,16 +2,8 @@ import { useState } from 'react'
 import {
   Toggle, LED, IconButton, LabeledJack, PanelLabel, ModuleFrame, ChannelStrip, FlipCard,
 } from '@kolkrabbi/kol-hardware'
-import {
-  Button, Knob, Slider, Dropdown, ButtonGroup, ToggleSwitch, LabeledControl, LabeledControlSection,
-  LayerStack, TimelineDock, CurveEditor, defaultCurveFor,
-} from '@kolkrabbi/kol-component'
+import {Button, Knob, Slider, Dropdown, ButtonGroup, ToggleSwitch, LabeledControl, LabeledControlSection, LayerStack, TimelineDock, CurveEditor, defaultCurveFor, } from '@kolkrabbi/kol-component'
 import Specimen from '../Specimen.jsx'
-
-/* THE COMPOSITIONS — the panels consumers build. The frames are kol-hardware's since 2026-09-27
- * (user ruling: frames are the package's fifth group) — ModuleFrame, ChannelStrip and FlipCard —
- * so the module and the channel below ARE the shipped frames; each specimen still lists where the
- * same thing is hand-built, which is the adoption list. Reference, not wired. */
 
 function ModuleFront() {
   const [on, setOn] = useState(true)
@@ -80,7 +72,7 @@ function Channel() {
   return (
     <div className="flex flex-col items-start gap-3">
       <FlipCard flipped={flipped} width={320} front={<ChannelFront />} back={<ChannelBack />} />
-      <Button tone="grey" size="sm" onClick={() => setFlipped((f) => !f)}>{flipped ? 'Show front' : 'Show back'}</Button>
+      <Button tone="primary" size="sm" onClick={() => setFlipped((f) => !f)}>{flipped ? 'Show front' : 'Show back'}</Button>
     </div>
   )
 }

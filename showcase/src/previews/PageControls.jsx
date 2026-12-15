@@ -10,9 +10,6 @@ const SERIES = [
 ]
 const SECTIONS = [{ id: 'overview', label: 'Overview' }, { id: 'stops', label: 'Stops' }, { id: 'anchors', label: 'Anchors' }, { id: 'notes', label: 'Notes' }]
 
-/* The page's own controls in one strip: series chips, a view switch and the count on the first row,
- * the section tabs on the second, a dot legend on the third — every page the same order. Not content
- * filters: it drives the page's rendering, not a collection's facets. */
 export default function PageControlsPreview() {
   const [hidden, setHidden] = useState(() => new Set())
   const [detail, setDetail] = useState('full')

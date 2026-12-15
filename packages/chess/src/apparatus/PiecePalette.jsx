@@ -2,8 +2,6 @@ import React from 'react'
 import ChessPiece from '../ChessPiece.jsx'
 import { useChessControls } from '../context/ChessControlsContext.jsx'
 
-/* the six real piece types — the old rook…rook mirror row was decorative
- * (mock era) and had no pawn, which made removed pawns unrecoverable */
 const PALETTE_PIECES = ['pawn', 'rook', 'knight', 'bishop', 'queen', 'king']
 
 /**
@@ -48,7 +46,7 @@ export default function PiecePalette({ className = '' }) {
                   editPlacement.color === color &&
                   editPlacement.piece === piece
                     ? 'chess-palette--armed'
-                    : 'bg-oq-02'
+                    : 'chess-square--light'
                 }`}
                 onClick={() => handlePaletteClick(color, piece)}
               >

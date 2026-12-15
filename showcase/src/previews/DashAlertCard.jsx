@@ -2,7 +2,6 @@ import { DashAlertCard } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'md'
 
-// Inline fixture — storage summary with per-bucket alert rows.
 const alerts = [
   { title: 'website', description: '12.1 GB · 3 recent uploads' },
   { title: 'kol-media', description: '5.3 GB · 2 recent uploads' },

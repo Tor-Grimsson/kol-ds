@@ -15,14 +15,15 @@ import Dropdown from './Dropdown.jsx'
  * @param {Function} [onStep]    `(-1 | 1)`
  * @param {string}   [prevLabel='Previous']  @param {string} [nextLabel='Next']  the buttons' names
  * @param {string}   [variant]
+ * @param {boolean}  [fused]  the Dropdown's (`false` the field build, as `variant="kolbox"` drew; plan-2026-12-13-no-variant-names-a-style 1.2)
  * @param {string}   [className='min-w-0 flex-1']  the Dropdown's
  */
-export default function DropdownStepper({ value, options = [], onChange, onStep, prevLabel = 'Previous', nextLabel = 'Next', variant, className = 'min-w-0 flex-1' }) {
+export default function DropdownStepper({ value, options = [], onChange, onStep, prevLabel = 'Previous', nextLabel = 'Next', variant, fused, className = 'min-w-0 flex-1' }) {
   const steps = options.length > 1
   return (
     <>
       {steps && <Button variant={variant} iconOnly="chevron-left" aria-label={prevLabel} onClick={() => onStep?.(-1)} />}
-      <Dropdown variant={variant} className={className} value={value} options={options} onChange={onChange} />
+      <Dropdown variant={variant} fused={fused} className={className} value={value} options={options} onChange={onChange} />
       {steps && <Button variant={variant} iconOnly="chevron-right" aria-label={nextLabel} onClick={() => onStep?.(1)} />}
     </>
   )

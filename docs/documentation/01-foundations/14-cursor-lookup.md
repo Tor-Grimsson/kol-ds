@@ -30,7 +30,7 @@ here when it is found or made.
 | `default` | nothing to do here | static chrome that sits inside a clickable area |
 | `text` | it can be typed in | `Input`, `SearchInput` |
 | `move` | drag it to move it | editor canvas layers, `PathNodeOverlay` |
-| `grab` | it can be picked up | `CurveOverlay`, `SelectionOverlay`, `TimelineDock`, `RecordManager`, the deck editor, the kinetic panel |
+| `grab` | it can be picked up | `CurveOverlay`, `SelectionOverlay`, `TimelineDock`, `CollectionTable`, the deck editor, the kinetic panel |
 | `grabbing` | it is being dragged | the deck editor, the editor canvas, `SignalScope` |
 | `crosshair` | pick a point | `SpectrumControls`, `XYPad` |
 | `copy` | it will be duplicated | `TimelineDock` |

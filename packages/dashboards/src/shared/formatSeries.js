@@ -1,5 +1,3 @@
-/* Series formatters (kol-dashboards 0.12.0, carried from apps/metric's data.js): counts, durations and the
- * date labels a trend chart and its tiles print. Pure; the consumer picks the locale it already used (en-GB). */
 export const formatCount = (n) => {
   if (n == null || Number.isNaN(n)) return '0'
   const a = Math.abs(n)

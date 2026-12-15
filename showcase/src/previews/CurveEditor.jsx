@@ -3,11 +3,6 @@ import { CurveEditor, defaultCurveFor } from '@kolkrabbi/kol-component'
 
 export const stage = 'sm'
 
-/* Starts on a STOCK clip, so the first commit forks it — watch `fork` flip
- * true once and the hint disappear. `validate` is the consumer's compiler;
- * here a stand-in that rejects an unbalanced bracket, so typing `sin(t` shows
- * the "doesn't compile — last good kept" hint while the value still commits
- * (editor-panels-the-held-specs A4). */
 const balanced = (s) => (s.match(/\(/g) || []).length === (s.match(/\)/g) || []).length
 const STOCK = { label: 'Mandala', copies: 6, spiral: 0, layerCopies: 1, layerSpiral: 0 }
 

@@ -57,12 +57,9 @@ import { fileURLToPath } from 'node:url'
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const errors = []
 
-/* Every file that paints a rail row or a rail section label. */
 const RAIL_FILES = [
   'packages/workshop/src/shell/ShellRail.jsx',
   'packages/workshop/src/docs/DocumentationReader.jsx',
-  'packages/workshop/src/compositions/WorkshopRail.jsx',
-  'packages/workshop/src/compositions/WorkshopDefaultRail.jsx',
   'packages/component/src/molecules/DocsToc.jsx',
   'showcase/src/lib/ShellChrome.jsx',
 ]
@@ -70,85 +67,25 @@ const RAIL_FILES = [
 const ROW_CLASS = 'kol-mono-14'
 const LABEL_CLASS = 'kol-doc-eyebrow'
 
-/* Type classes that are legal in the repo at large but are a SECOND ramp when
- * they land on a rail row or a rail label. */
 const FOREIGN_TYPE = /\b(kol-mono-(?!14\b)\d+|kol-helper-\d+|kol-sans-[\w-]+)\b/
 
-/* R1 JUDGES A RAIL ROW, NOT EVERY STRING IN A RAIL FILE (2026-09-03,
- * `docstoc-rail-tracking-and-snap-prop`, kol-client-olina).
- *
- * This rule read the class PREFIX and called every `kol-helper-*` in a rail
- * file a second row ramp. That is right for a nav row — the drift it was
- * written for — and wrong for a RULER. `DocsToc variant="rail"` draws
- * graduations: its label is `white-space: nowrap`, which the type law puts on
- * the helper side outright (*"can this string ever wrap? No → helper"*), and
- * the rail MEASURES its row boxes to place detents, so a line-height-bearing
- * class inflates every box and moves a label's centre off its own tick.
- *
- * The gate forced `kol-mono-14` there in kol-component 0.188.0, overriding a
- * step its designer had specified. That is the failure mode this file's own
- * header warns about — *"a gate that cries wolf gets muted"* — one level up: a
- * gate that is confidently wrong is worse, because it gets obeyed.
- *
- * So the exemption is by CLASS, not by file: an element wearing `kol-toc-label`
- * is a ruler graduation and answers to the type law's fault line. Any other
- * string in this or any rail file still answers to R1. */
 const RULER_MARK = /\bkol-toc-label\b/
 
-/* Row/label idioms that compete with the sanctioned pair. `shell-sidebar-link`
- * and `shell-sidebar-action` are alternate row geometries — the law says the
- * rails have one. */
 const FOREIGN_ROW = /\b(shell-sidebar-link|shell-sidebar-action)\b/
 
-/* R3 — the eyebrow's box has exactly ONE owner.
- *
- * Two box classes are legal, by role, and they share one CSS definition:
- *   `shell-sidebar-toggle`  the eyebrow that collapses its section
- *   `shell-sidebar-label`   the eyebrow that is just a label
- * Either alone is correct. The fault is COUNT, not identity — two of them on
- * one element, or one of them beside the nav row's box, or y-spacing set
- * inline where the CSS cannot see it. Each is silent: nothing renders broken,
- * the two rails just stop agreeing. */
 const EYEBROW_BOXES = ['shell-sidebar-toggle', 'shell-sidebar-label', 'shell-nav-group-header']
-/* An eyebrow is any element wearing the label voice. */
 const IS_EYEBROW = new RegExp(`\\b${LABEL_CLASS}\\b`)
-/* y-spacing set inline is another owner — invisible from the stylesheet. */
 const INLINE_Y = /\b(padding|paddingTop|paddingBottom|paddingBlock|margin|marginTop|marginBottom|marginBlock|height)\s*:\s*['"]?[\d.]/
 
-/* R4 — the steps come from RailSection.
- *
- * RailSection.jsx is the ONE file allowed to name a step class or write a
- * count span; that is the whole point of it. Everywhere else, a step class in
- * a className means a header was hand-built, and a `({...})` span means a
- * count was hand-placed — which is how (7) landed on L1 and (8) on L2. */
 const LADDER_OWNER = 'packages/workshop/src/shell/RailSection.jsx'
-/* L3's owner. `.shell-nav-item` was a shared NAME and nothing else: nine
- * hand-written utility stacks across five files wore it, and their containers
- * disagreed too (space-y-0 against space-y-4 for one list). RailRow emits the
- * string; the class owns the look. */
 const ROW_OWNERS = [
   'packages/workshop/src/shell/RailRow.jsx',
-  /* DocsToc is the OTHER row owner and cannot be folded into RailRow: it lives
-   * in kol-component, and importing from kol-workshop would be a reverse
-   * dependency (ARCHITECTURE §3). Two owners, both components — the fault this
-   * rule stops is a hand-written row at a CALL SITE, not a second component
-   * that owns the idiom in a lower package. Named here rather than passed
-   * silently. */
   'packages/component/src/molecules/DocsToc.jsx',
 ]
 const ROW_CLASS_RE = /\bshell-nav-item\b/
 const STEP_CLASSES = /\b(shell-sidebar-toggle|shell-nav-group-header)\b/
-/* Anchored to JSX-TEXT position — `>({expr})<` — not a bare `({…})`, which
- * also matches a destructuring arrow param like `({ isActive }) =>`. The count
- * is the only thing that renders as parens-around-an-expression between tags. */
 const HAND_COUNT = />\(\{[^}]*\}\)</
 
-/* The left rail's section order. It was ONE stack on every route, ruled
- * Components · Tools · Documentation · Operations (2026-08-09). */
-/* Rails are PER SPACE since 2026-09-28 (the space table, plan-2026-09-28-showcase-refinement
- * § 3b) — there is no longer one stack of Components · Tools · Documentation · Operations on
- * every route. The one multi-section rail with a ruled order is Docs: the guides, the live
- * specimens, then the vault's two categories in folder order (02-shells.md § Rails per space). */
 const SECTION_ORDER = ['Documentation', 'Operations']
 const VAULT_MARKER = null
 const ORDER_FILE = 'showcase/src/lib/ShellChrome.jsx'
@@ -158,12 +95,7 @@ const isComment = (l) => {
   return t.startsWith('*') || t.startsWith('//') || t.startsWith('/*') || t.startsWith('{/*')
 }
 
-/* A component whose name reads as rail chrome. Everything else in these files
- * (article renderers, headers, error states) is out of scope. */
 const RAIL_COMPONENT = /(Sidebar|Toc|Rail|Nav)/i
-/* TOP-LEVEL declarations only — no leading indent. An inner helper arrow
- * (`const handleSectionClick = (id) => …`) is not a component and must not
- * take the scope away from the component it lives in. */
 const DECLARES = /^(?:export\s+(?:default\s+)?)?(?:function\s+(\w+)|const\s+(\w+)\s*=)/
 
 for (const relPath of RAIL_FILES) {
@@ -174,7 +106,6 @@ for (const relPath of RAIL_FILES) {
     if (decl) scope = decl[1] || decl[2] || ''
     if (isComment(line)) continue
     if (!RAIL_COMPONENT.test(scope)) continue
-    /* only lines that actually carry classes */
     if (!/class(Name)?\s*=|`[^`]*\b(kol-|shell-)/.test(line)) continue
 
     const type = RULER_MARK.test(line) ? null : line.match(FOREIGN_TYPE)
@@ -192,7 +123,6 @@ for (const relPath of RAIL_FILES) {
       )
     }
 
-    /* R3 — one box owner per eyebrow. */
     if (IS_EYEBROW.test(line)) {
       const owners = EYEBROW_BOXES.filter((c) => new RegExp(`\\b${c}\\b`).test(line))
       if (owners.length > 1) {
@@ -215,8 +145,6 @@ for (const relPath of RAIL_FILES) {
       )
     }
 
-    /* R4 — the step is RailSection's to name, the row is RailRow's, and the
-     * count is theirs to place. */
     if (!ROW_OWNERS.includes(relPath) && ROW_CLASS_RE.test(line) && /class(Name)?\s*=/.test(line)) {
       errors.push(
         `${relPath}:${i + 1}  'shell-nav-item' written by hand — rail rows come ` +
@@ -241,8 +169,6 @@ for (const relPath of RAIL_FILES) {
   }
 }
 
-/* R4b — section order. Read outside the per-line walk: it is a property of the
- * file's whole sequence, not of any one row. */
 {
   const src = readFileSync(join(REPO, ORDER_FILE), 'utf8')
   const seen = SECTION_ORDER
@@ -256,8 +182,6 @@ for (const relPath of RAIL_FILES) {
       `02-shells.md § Rails per space states '${expected.join(' > ')}'`
     )
   }
-  /* The vault block (dynamic labels) must sit BELOW the last literal section —
-   * the JSX return renders top-to-bottom, so file position is render position. */
   const vaultAt = VAULT_MARKER ? src.indexOf(VAULT_MARKER, src.indexOf('shell-rail-stack')) : -1
   const lastLiteral = Math.max(...seen.map((s) => s.at))
   if (vaultAt !== -1 && seen.length && vaultAt < lastLiteral) {

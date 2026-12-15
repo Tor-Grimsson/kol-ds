@@ -46,7 +46,6 @@ function Section({ section, onPick, onAppend, showTitle }) {
               const label = Array.isArray(row) ? row[1] : row.label
               return (
                 <div key={codes.join()} className="flex h-6 min-w-0 items-center justify-between gap-3">
-                  {/* in the two-column grid the CODE is the thing to read — the label yields */}
                   <span className={`flex items-center gap-2 ${section.grid ? 'shrink-0' : 'min-w-0'}`}>
                     {codes.map((c) => <Code key={c} text={c} onPick={onPick} onAppend={onAppend} />)}
                   </span>
@@ -80,7 +79,6 @@ function Tabs({ sections, tabs, saved, onPick, onAppend }) {
   )
 }
 
-/* THE FOLD — kol-mirror's /expressions reference box (ExpressionReference, `scopeFill`) */
 function Panel({ sections, tabs, saved, onPick, onAppend }) {
   const visible = tabs.filter((t) => t.id !== 'saved' || saved)
   const [tab, setTab] = useState(visible[0]?.id)
@@ -105,9 +103,8 @@ function PopButton({ label, list, onPick, onAppend, size }) {
   const popover = usePopover({ open, onOpenChange: setOpen, placement: 'bottom-end' })
   return (
     <>
-      {/* Button takes no ref — the wrapper is the anchor, and the click reaches it by bubbling */}
       <span ref={popover.refs.setReference} {...popover.getReferenceProps()} className="inline-flex">
-        <Button tone="grey" size={size} pressed={open}>{label}</Button>
+        <Button tone="primary" size={size} pressed={open}>{label}</Button>
       </span>
       <PopoverPanel popover={popover} className="w-80 max-h-96 overflow-y-auto p-3">
         <div className="flex flex-col gap-3">

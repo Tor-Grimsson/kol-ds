@@ -7,7 +7,6 @@
  * directly, so they also re-color instantly on light/dark toggle.
  */
 
-// KOL's signature: a 14-stop translucent foreground (ink-over-surface) scale.
 export const OPACITY_SCALE = ['01', '02', '04', '08', '12', '16', '24', '32', '40', '48', '64', '80', '88', '96']
   .map((n) => ({ token: `--kol-fg-${n}`, label: `fg-${n}` }))
 
@@ -52,7 +51,6 @@ export const RADII = ['0', '2', '4', '6', '8', '12', '16', 'full']
 export const SHADOWS = ['sm', 'md', 'lg', 'xl', 'inner']
   .map((n) => ({ token: `--kol-shadow-${n}`, label: `shadow-${n}` }))
 
-// Flat token list for the live-resolve hook (TYPE_SCALE carries no vars).
 export const ALL_TOKENS = [
   ...OPACITY_SCALE, ...FG_SEMANTIC, ...SURFACES,
   ...BRAND_RAMPS.flatMap((r) => r.stops), ...GREY_RAMP.stops,

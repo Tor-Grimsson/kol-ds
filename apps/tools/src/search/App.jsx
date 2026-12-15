@@ -6,19 +6,6 @@ import { createIndex, search } from '@kolkrabbi/kol-search'
 import { TagGraph } from '@kolkrabbi/kol-workshop'
 import { CORPUS } from 'workshop-fixture'
 
-/* KOL-SEARCH, ALONE, IN THE TOOL FRAME — every search surface in one app, so each is seen at every
- * breakpoint before it ships (apps review 2026-09-29 — the user: *"having the results page, and the
- * shortcuts, and overlay etc. in the same app is kinda the point"*):
- *
- *   ⌘K     the search modal (ShellSearchOverlay) on the same engine — Enter commits the query here
- *   /      focuses the query on the results page
- *   S      the syntax sheet
- *   RESULTS · GRAPH   the page's two views: the ranked results, or the index's tags as a network
- *                     (kol-search `tagGraph`, drawn by kol-workshop's TagGraph — ruling D4)
- *
- * The scope in the masthead is the UI's hard filter (what a page passes as `scope`); the facet boxes
- * are chips (`filters`). */
-
 const INDEX = createIndex(CORPUS.searchItems)
 
 const SCOPES = [
@@ -31,7 +18,6 @@ const SCOPES = [
 ]
 
 const VIEWS = [{ value: 'results', label: 'RESULTS' }, { value: 'graph', label: 'GRAPH' }]
-/* the graph reads the corpus as TagGraph's docs shape */
 const GRAPH_DOCS = CORPUS.searchItems.map((i) => ({ id: i.id, metadata: { tags: i.tags ?? [] } }))
 
 const EXAMPLES = ['atom', '"atom"', 'atom tag:pattern/action', 'input -textarea', 'in:docs after:2026-09-15', '#domain/layout', 'is:doc release', 'overlay molecules']
@@ -87,7 +73,6 @@ function Highlight({ text, ranges }) {
   return out
 }
 
-/* how the box was read — one chip per token */
 function Reading({ tokens }) {
   if (!tokens.length) return <p className="kol-doc-body">Nothing typed — every item, filtered by the scope and the boxes.</p>
   return (
@@ -198,7 +183,6 @@ export default function App() {
       return { ...prev, [field]: next }
     })
 
-  /* ⌘K opens the search modal; `/` focuses the query (never the browser's find); S opens the sheet */
   useEffect(() => {
     const onKey = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setModal((v) => !v); return }
@@ -239,8 +223,6 @@ export default function App() {
           />
           <div className="flex flex-wrap items-center gap-2">
             <span className="kol-doc-eyebrow">Try</span>
-            {/* the suggestions are the DS Tag, not bare buttons (apps review 2026-09-29) — `kol-tag--data`: a
-                query is data and renders verbatim (tag:pattern/action is not TAG:PATTERN/ACTION) */}
             {EXAMPLES.map((ex) => (
               <Tag key={ex} variant="tertiary" hash={false} size="md" className="kol-tag--data" active={q === ex} onClick={() => setQ(ex)}>{ex}</Tag>
             ))}
@@ -252,8 +234,6 @@ export default function App() {
         </div>
         {view === 'graph' ? (
           <div className="min-h-0 flex-1 overflow-hidden">
-            {/* the graph is the index's tags; a tag click searches for it. TagGraph draws a square
-                as wide as its box, so the box is capped to the height left — the tool fits the window */}
             <div className="mx-auto w-full max-w-[calc(100dvh-340px)]">
             <MemoryRouter>
               <TagGraph allDocs={GRAPH_DOCS} activeTag={out.query.filters.tags?.[0]} onTagClick={(t) => { setQ(`tag:${t}`); setView('results') }} />

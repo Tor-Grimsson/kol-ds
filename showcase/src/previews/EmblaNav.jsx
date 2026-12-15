@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { EmblaNav } from '@kolkrabbi/kol-component'
 
-/* The carousel's prev/next pair, stepping a counter between 1 and 5 so both disabled ends show. */
 export default function EmblaNavPreview() {
   const [i, setI] = useState(1)
   return (

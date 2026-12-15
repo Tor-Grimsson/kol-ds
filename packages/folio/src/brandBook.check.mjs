@@ -1,10 +1,8 @@
-// The brand book's blocks (plan-2026-12-09-folio-tickets-and-leftovers 1.4): run with `node packages/folio/src/brandBook.check.mjs`.
-// Reads the fixture's 8 pages as the reader does (frontmatter and the leading title off) and counts what brand-book mode draws.
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { isBrandBook, brandBlocks } from './brandBook.js'
 
-const dir = new URL('../../../lobby/_assets/2026-12-09-folio-brand-book/brand/', import.meta.url)
+const dir = new URL('../../../.kol/llm-context/lobby-history/_assets/2026-12-09-folio-brand-book/brand/', import.meta.url)
 const pages = readdirSync(dir).filter((f) => /^\d\d-.+\.md$/.test(f))
 const body = (s) => s.replace(/^---\n[\s\S]*?\n---\n?/, '').replace(/^\s*# .*\n/, '')
 const read = (f) => readFileSync(new URL(f, dir), 'utf8')
@@ -31,7 +29,6 @@ assert.equal(got.swatches, got.rampHex)
 assert.equal(got.logoCells, got.logoEmbeds)
 assert.equal(got.assetCells, got.assetEmbeds)
 assert.equal(got.specimens, got.families)
-/* nothing lost: a page's text outside the brand blocks is still read */
 assert.ok(blocks('04-logos.md').some((b) => b.kind === 'md' && b.text.includes('| Mark | Id |')), 'the logo table stays a table')
 assert.ok(blocks('05-colour.md').some((b) => b.kind === 'md' && b.text.includes('| Token | Resolves to |')), 'the anchors stay a table')
 console.log('brandBook: ok')

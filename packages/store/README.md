@@ -6,12 +6,11 @@ The KOL **commerce / storefront system** — lifted out of `@kolkrabbi/kol-compo
 
 | Export | What |
 | --- | --- |
-| `ProductDetailLayout` | full product-detail apparatus — media gallery, price, quantity, specs, tabs |
 | `PriceDisplay` | formatted price (multi-currency) |
 | `DiagonalMarqueeRiver` | gsap-driven diagonal marquee of editions/products |
 
 ```js
-import { ProductDetailLayout, DiagonalMarqueeRiver } from '@kolkrabbi/kol-store'
+import { DiagonalMarqueeRiver } from '@kolkrabbi/kol-store'
 ```
 
 ## Requirements

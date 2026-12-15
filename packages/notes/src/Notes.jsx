@@ -34,7 +34,6 @@ export default function Notes({ client, assets, header, open: openProp, onOpenCh
   const open = openProp !== undefined ? openProp : openState
   const setOpen = (slug) => { if (openProp === undefined) setOpenState(slug); onOpenChange?.(slug) }
 
-  /* `null` IS the loading state (olina's note: one value, three states) */
   const [notes, setNotes] = useState(null)
   const [note, setNote] = useState(null)
   const [error, setError] = useState(null)
@@ -59,7 +58,6 @@ export default function Notes({ client, assets, header, open: openProp, onOpenCh
   }, [client, open]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const create = () => setOpen(NEW_NOTE)
-  /* the blank note's first Save: the body names it, the row is created, the note opens by its slug */
   const saveNew = async (body) => {
     const title = titleOf(body, 'Untitled note')
     const slug = slugFor(title)

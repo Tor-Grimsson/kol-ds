@@ -9,7 +9,6 @@ const CursorTrail = () => {
 
   const springConfig = { damping: 28, stiffness: 170 }
 
-  // Chain followers: each follows the previous one
   const follower1X = useSpring(cursorX, springConfig)
   const follower1Y = useSpring(cursorY, springConfig)
 
@@ -26,7 +25,6 @@ const CursorTrail = () => {
 
   return (
     <>
-      {/* Main cursor dot */}
       <motion.div
         className="fixed w-4 h-4 rounded-full pointer-events-none z-[9999]"
         style={{
@@ -40,7 +38,6 @@ const CursorTrail = () => {
         }}
       />
 
-      {/* Follower 1 - closest */}
       <motion.div
         className="fixed w-8 h-8 rounded-full border-2 pointer-events-none z-[9998] opacity-50"
         style={{
@@ -54,7 +51,6 @@ const CursorTrail = () => {
         }}
       />
 
-      {/* Follower 2 - middle */}
       <motion.div
         className="fixed w-12 h-12 rounded-full border pointer-events-none z-[9997] opacity-30"
         style={{
@@ -68,7 +64,6 @@ const CursorTrail = () => {
         }}
       />
 
-      {/* Follower 3 - furthest */}
       <motion.div
         className="fixed w-16 h-16 rounded-full border pointer-events-none z-[9996] opacity-20"
         style={{

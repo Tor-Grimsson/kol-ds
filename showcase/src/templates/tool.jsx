@@ -1,5 +1,3 @@
-/* TOOL — the tool itself, full bleed: no masthead, no page padding, the rail beside it (AppStudio's `use`:
- * monitor's rack, the editor's canvas) */
 export const stage = 'full'
 
 export default function ToolTemplate() {

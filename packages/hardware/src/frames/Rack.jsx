@@ -1,7 +1,6 @@
 import { createContext, memo, useContext } from 'react'
 import { HP_PX, TOTAL_HP, ROW_HEIGHT, RAIL_HEIGHT, hpToPx } from './eurorack.js'
 
-/* the case's width in HP, handed to its rows */
 const RackHpContext = (globalThis[Symbol.for('@kolkrabbi/kol-hardware/RackHpContext')] ??= createContext(TOTAL_HP))
 
 const Rail = memo(function Rail({ hp }) {
@@ -41,12 +40,9 @@ export const RackRow = memo(function RackRow({ height = '3u', children }) {
   const hp = useContext(RackHpContext)
   return (
     <div className="relative" style={{ width: hpToPx(hp), height: ROW_HEIGHT[height] || ROW_HEIGHT['3u'] }}>
-      {/* Layer 0: case background */}
       <div style={{ position: 'absolute', inset: 0, backgroundColor: 'var(--kol-ctl-hw-case)', zIndex: 0 }} />
-      {/* Layer 1: rails — visible in empty HP space */}
       <div style={{ position: 'absolute', top: 0, left: 0, right: 0, zIndex: 1 }}><Rail hp={hp} /></div>
       <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, zIndex: 1 }}><Rail hp={hp} /></div>
-      {/* Layer 2: modules */}
       <div className="relative" style={{ width: '100%', height: '100%', zIndex: 2 }}>
         {children}
       </div>

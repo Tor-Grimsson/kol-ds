@@ -1,12 +1,6 @@
 import { useState } from 'react'
-import {
-  Button, ButtonGroup, ToggleSwitch, ToggleCheckbox, Slider, Stepper, Dropdown, Input, Knob, XYPad,
-  LabeledControl, InspectorSection, LabeledControlSection, SettingsRow, SettingsSwitch,
-} from '@kolkrabbi/kol-component'
+import {Button, ButtonGroup, ToggleSwitch, ToggleCheckbox, Slider, Stepper, Dropdown, Input, Knob, XYPad, LabeledControl, LabeledControlSection, SettingsRow, SettingsSwitch, TabsRow } from '@kolkrabbi/kol-component'
 import Specimen from '../Specimen.jsx'
-
-/* The app step — kol-component's controls and the section panels they sit in. The panel
- * formats are the standard the labs params rail, the deck inspector and Hub settings share. */
 
 const SORT = [
   { value: 'newest', label: 'Newest first' },
@@ -35,17 +29,17 @@ export default function AppControls() {
   return (
     <div className="mt-8">
       <Specimen title="Button" ships="kol-component · Button">
-        {['primary', 'grey', 'outline', 'ghost'].map((tone) => (
+        {['primary', 'outline', 'ghost'].map((tone) => (
           <Button key={tone} tone={tone} size="sm">{tone}</Button>
         ))}
         {['nav', 'danger'].map((variant) => (
           <Button key={variant} variant={variant} size="sm">{variant}</Button>
         ))}
-        <Button tone="grey" size="sm" iconLeft="play-solid">With icon</Button>
+        <Button tone="primary" size="sm" iconLeft="play-solid">With icon</Button>
       </Specimen>
 
       <Specimen title="SegmentedToggle" ships="kol-component · SegmentedToggle">
-        <ButtonGroup layout="joined" value={view} onChange={setView} options={VIEWS} size="sm" />
+        <TabsRow variant="track" choice fill={false} tabs={VIEWS} value={view} onChange={setView} />
         <ButtonGroup layout="joined" variant="filled" value={view} onChange={setView} options={VIEWS} size="sm" />
         <ButtonGroup layout="joined" variant="tonal" value={view} onChange={setView} options={VIEWS} size="sm" />
       </Specimen>
@@ -95,14 +89,14 @@ export default function AppControls() {
         </div>
       </Specimen>
 
-      <Specimen title="Panel formats" ships="kol-component · InspectorSection · LabeledControlSection · SettingsRow">
+      <Specimen title="Panel formats" ships="kol-component · LabeledControlSection · SettingsRow">
         <div className="flex w-64 flex-col gap-4 rounded-[var(--kol-radius-sm)] bg-surface-primary p-4">
-          <InspectorSection label="ASPECT" divided>
+          <LabeledControlSection variant="inspector" label="ASPECT" divided>
             <ButtonGroup layout="joined" value={view} onChange={setView} options={VIEWS} size="xs" />
-          </InspectorSection>
-          <InspectorSection label="FILL" divided>
+          </LabeledControlSection>
+          <LabeledControlSection variant="inspector" label="FILL" divided>
             <Slider label="Opacity" min={0} max={100} value={v} onChange={setV} />
-          </InspectorSection>
+          </LabeledControlSection>
         </div>
         <div className="flex w-80 flex-col gap-6 rounded-[var(--kol-radius-sm)] bg-surface-primary p-4">
           <LabeledControlSection label="Motion">

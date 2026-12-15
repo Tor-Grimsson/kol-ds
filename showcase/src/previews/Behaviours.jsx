@@ -2,7 +2,6 @@ import { Behaviours, GoalsTable, RankedList, FunnelChart, JourneyExplorer } from
 
 export const stage = 'lg'
 
-// Inline fixture — a studio site's goals, one property, one funnel and a few journeys.
 const goals = [
   { key: 'contact', label: 'Contact', uniques: 84, total: 96 },
   { key: 'download', label: 'File Download', uniques: 212, total: 340 },

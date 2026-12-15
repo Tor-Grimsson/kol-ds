@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 14 across 10 files in 3 apps
-- **Weighted inbound:** 32★ across 10 edges — 2×4★ · 8×3★
+- **Family:** Editor
+- **Tags:** `family/editor` `used-by/kol-branding` `used-by/kol-fxr` `used-by/kol-monitor`
+- **Origin:** `kol-fxr/src/editor/shell/layers/LayersList.jsx#L39-L52`
+- **Real-world usages found:** 6 across 4 files in 3 apps
+- **Weighted inbound:** 13★ across 4 edges — 1×4★ · 3×3★
 - **Used in:** kol-branding, kol-fxr, kol-monitor
+- **Drawn by:** CompareGrid, FolderCard, LayerRow, TimelineDock, which reach kol-foundry
 
 ## Who depends on this
 
@@ -13,12 +17,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 4 | 3 | `kol-branding/packages/kol-styleguide/src/IconBrowser.jsx` |
-| 4 | 3 | `kol-fxr/src/editor/params/Timeline.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/layout/Table.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/shell/frame/TimelineDock.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/shell/layers/LayersList.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/ui/FileCard.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/ui/FolderCard.jsx` |
 | 3 | 1 | `kol-fxr/src/typelab/LayersPanel.jsx` |
 | 3 | 1 | `kol-monitor/src/rack/ModuloSidebar.jsx` |
 | 3 | 1 | `kol-monitor/src/rack/VideoModulo.jsx` |

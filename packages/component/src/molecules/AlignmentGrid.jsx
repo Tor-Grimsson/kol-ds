@@ -28,10 +28,8 @@ import { glyphSize } from '../hooks/glyphLadders.js'
  *   plan-2026-11-18-kolbox-system W31.2 batch 3; a layout of its own since plan-2026-11-29-one-set-fold W2 run 4): the X
  *   and Y strips side by side, each filling its cell of a slot `FieldPair` (two cells 8 apart), each cell its own action;
  *   `items` carry the set's glyph names. The strips are ButtonGroup's icon group (`variant="icons"`, W3 run 2).
- *   `variant="kolbox"` and `"folio"` are accepted and draw `strips`; the old branch is in
- *   `_tmp/2026-11-29-one-set-fold/AlignmentGrid.pre-fields3.jsx`.
+ *   The old branch is in `_tmp/2026-11-29-one-set-fold/AlignmentGrid.pre-fields3.jsx`.
  */
-const THEME_WORDS = ['kolbox', 'folio']
 const ALIGN_BUTTONS = [
   { axis: 'h', mode: 'start',  icon: 'align-horizontal-left-solid',   title: 'Align left' },
   { axis: 'h', mode: 'center', icon: 'align-horizontal-center-solid', title: 'Align horizontal center' },
@@ -43,9 +41,7 @@ const ALIGN_BUTTONS = [
 
 export default function AlignmentGrid({ onAlign, items = ALIGN_BUTTONS, size = 'sm', className = '', layout: layoutProp, variant }) {
   const strip = (axis) => items.filter((b) => b.axis === axis)
-  const layout = layoutProp ?? (THEME_WORDS.includes(variant) ? 'strips' : 'stacked')
-  /* layout="strips" (kolbox's AlignmentRow carried): the two strips as ButtonGroup's icon groups, each filling its cell of
-   * a slot FieldPair (two cells 8 apart) */
+  const layout = layoutProp ?? 'stacked'
   if (layout === 'strips') {
     const group = (axis) => (
       <ButtonGroup layout="joined" variant="icons" className="w-full"
@@ -64,12 +60,8 @@ export default function AlignmentGrid({ onAlign, items = ALIGN_BUTTONS, size = '
             key={axis}
             variant="filled"
             size={size}
-            /* stateless: never lit, the press IS the feedback */
             value={null}
             ariaLabel={axis === 'h' ? 'Align horizontally' : 'Align vertically'}
-            /* the cell's `label` takes a NODE, so the glyph needs no new prop
-             * on SegmentedToggle — and the glyph size comes from the ADJACENT
-             * ladder, never a number typed here */
             options={cells.map((b) => ({
               value: `${b.axis}-${b.mode}`,
               label: <IconLoader name={b.icon} size={glyphSize(size)} />,

@@ -27,7 +27,6 @@ import { Tooltip } from '../utilities/Popover.jsx'
 const n = (v) => Math.round(v)
 const BOX = 'pointer-events-auto rounded-[var(--kol-radius-8)] bg-surface-secondary px-3 font-sans text-[11px] leading-4 font-normal text-surface-on-primary'
 const Key = ({ children }) => <span className="text-(--kol-oq-48)">{children}</span>
-/* a figure that takes a caret: the value commits on Enter or leaving, Escape puts it back (KOL's field commit) */
 function Num({ value, onCommit, align = 'left', ...rest }) {
   const on = (t) => { const v = Number(String(t).replace(',', '.')); if (t !== '' && Number.isFinite(v)) onCommit(v) }
   return <Input variant="bare" value={String(n(value))} onCommit={on} minChars={2} disabled={!onCommit}
@@ -54,7 +53,6 @@ export function TypeInfoSelection({ box, points, picked, contours, distance, onB
   const y = box ? box.y1 - (box.y1 - box.y0) * origin[1] : 0
   const w = box ? box.x1 - box.x0 : 0, h = box ? box.y1 - box.y0 : 0
   const set = box && onBox ? (k) => (v) => {
-    /* the picked origin stays where it is while the width or the height changes; X and Y move the box */
     const ox = box.x0 + w * origin[0], oy = box.y1 - h * origin[1]
     const nw = k === 'w' ? Math.max(1, v) : w, nh = k === 'h' ? Math.max(1, v) : h
     const nx = k === 'x' ? v : ox, ny = k === 'y' ? v : oy
@@ -66,13 +64,10 @@ export function TypeInfoSelection({ box, points, picked, contours, distance, onB
       <OriginPicker value={origin} onChange={setOrigin} ariaLabel="Origin" size="xs" />
       <span className="flex w-12 flex-col"><span className="flex gap-1" data-v="x"><Key>X</Key><Num value={x} onCommit={set('x')} aria-label="X" data-box-x /></span>
         <span className="flex gap-1" data-v="y"><Key>Y</Key><Num value={y} onCommit={set('y')} aria-label="Y" data-box-y /></span></span>
-      {/* Glyphs' two arrows for the width and the height (your icons: arrows-vertical, the width's turned a quarter) */}
       <span className="flex w-12 flex-col"><span className="flex items-center gap-1" data-v="w"><span className="rotate-90 text-(--kol-oq-48)"><IconLoader name="arrows-vertical" size={12} /></span><Num value={w} onCommit={set('w')} aria-label="Width of the selection" data-box-w /></span>
         <span className="flex items-center gap-1" data-v="h"><span className="text-(--kol-oq-48)"><IconLoader name="arrows-vertical" size={12} /></span><Num value={h} onCommit={set('h')} aria-label="Height of the selection" data-box-h /></span></span>
-      {/* Glyphs' two marks: an open square the points, a filled one those selected */}
       <span className="ml-auto flex flex-col"><Tooltip label="Points" asChild><span className="flex items-center gap-1.5"><span className="text-(--kol-oq-48)"><IconLoader name="square" size={10} /></span><span data-v="points" data-points={points}>{points}</span></span></Tooltip>
         <Tooltip label="Selected" asChild><span className="flex items-center gap-1.5"><span className="m-px size-2 rounded-[var(--kol-radius-2)] bg-(--kol-oq-48)" /><span data-v="picked">{picked}</span></span></Tooltip></span>
-      {/* the distance between two picked points */}
       {distance != null && <span className="flex flex-col"><Key>Distance</Key><span data-v="distance" data-distance={distance}>{distance}</span></span>}
     </div>
   )

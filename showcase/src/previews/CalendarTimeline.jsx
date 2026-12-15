@@ -2,7 +2,6 @@ import { CalendarTimeline } from '@kolkrabbi/kol-component'
 
 export const stage = 'full'
 
-/* a year of phases on one scale — the year itself, then a phase a month, today's line */
 const NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const ROWS = [
   { label: '2026', start: '2026-01-01', end: '2026-12-31', emphasis: true },

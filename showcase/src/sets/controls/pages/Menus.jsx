@@ -6,17 +6,13 @@ import {
 } from '@kolkrabbi/kol-component'
 import Specimen from '../Specimen.jsx'
 
-/* THE MENUS — one engine, `Menu` (plan-2026-10-31-menu-engine): every list that floats over a trigger is it, with a
- * different trigger. Each specimen is the behaviour, live: open it, pick, toggle, right-click. */
-
 const SORT = [{ value: 'newest', label: 'Newest first' }, { value: 'oldest', label: 'Oldest first' }, { value: 'az', label: 'A → Z' }]
 const SITES = ['kolkrabbi.io', 'metric.kolkrabbi.io', 'mirror.kolkrabbi.io', 'monitor.kolkrabbi.io'].map((h) => ({ value: h, label: h }))
-const TONES = ['default', 'faint', 'grey', 'sunken', 'outline', 'ghost']
-/* the page's own pickers: one size, tone and align for every control below, so the family changes together */
+const TONES = ['default', 'sunken', 'outline', 'ghost']
 const opts = (list) => list.map((v) => ({ value: v, label: v }))
 const PICKERS = [
   { id: 'size', label: 'Size', options: opts(['sm', 'md', 'lg', 'xs']) },
-  { id: 'tone', label: 'Tone', options: opts(['default', 'primary', 'secondary', 'inverted', 'outline', 'ghost', 'grey', 'faint', 'sunken']) },
+  { id: 'tone', label: 'Tone', options: opts(['default', 'primary', 'secondary', 'inverted', 'outline', 'ghost', 'sunken']) },
   { id: 'align', label: 'Align', options: opts(['start', 'end']) },
 ]
 const FILTERS = [

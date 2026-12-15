@@ -37,19 +37,17 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const PORT = 5393
 const BASE = `http://127.0.0.1:${PORT}`
 const SPACES = ['/styles', '/library', '/docs', '/search', '/development']
-/* the one child row allowed to share its group's page — the vault chapter's own index */
 const ALIAS = new Set(['About'])
 
 async function waitFor(url, ms = 40000) {
   const end = Date.now() + ms
   while (Date.now() < end) {
-    try { if ((await fetch(url)).ok) return true } catch { /* not up yet */ }
+    try { if ((await fetch(url)).ok) return true } catch {   }
     await new Promise((r) => setTimeout(r, 300))
   }
   return false
 }
 
-/* runs IN the page: every category and group of the left rail, with its link and its children's */
 function readRail() {
   const rail = document.querySelector('.shell-rail--nav')
   if (!rail) return []
@@ -60,7 +58,6 @@ function readRail() {
     const a = eb.matches('a') ? eb : eb.querySelector('a')
     out.push({ kind: 'category', label: text(eb), href: hrefOf(a), children: [] })
   }
-  /* P6 — a bare link straight under a category's list is a page with no group */
   for (const eb of rail.querySelectorAll('.shell-sidebar-toggle, .shell-sidebar-label')) {
     const list = eb.nextElementSibling
     if (!list) continue
@@ -99,14 +96,11 @@ try {
       if (mode === 'function' && space !== '/library') continue
       await page.goto(BASE + space, { waitUntil: 'load', timeout: 60000 })
       await page.waitForSelector('.shell-rail--nav', { timeout: 20000 }).catch(() => failures.push(`P0  ${space}: no left rail rendered`))
-      /* open every fold at every depth — twice, since a nested group mounts only once its parent is open */
       for (let i = 0; i < 4; i++) {
         await page.evaluate(() => window.dispatchEvent(new CustomEvent('kol-rail-fold', { detail: { collapsed: false } })))
         await page.waitForTimeout(150)
       }
       for (const node of await page.evaluate(readRail)) {
-        /* two groups may share a name (the Apps layer Engine and the Packages tier Engine) — the
-         * first child tells them apart */
         const key = `${space} · ${node.kind} ${node.label}${node.children[0]?.href ? ` (over ${node.children[0].href})` : ''}`
         if (found.has(key)) continue
         if (node.kind === 'loose') { found.set(key, { ...node, href: null }); failures.push(`P6  ${space} · ${node.under} › ${node.label}: a page with no group — ${node.href}`); continue }
@@ -116,8 +110,6 @@ try {
         const clash = node.children.find((c) => c.href === node.href && !ALIAS.has(c.label))
         if (clash) failures.push(`P2  ${key}: opens ${node.href}, which is its child "${clash.label}"'s page`)
       }
-      /* P5 — a title click opens the home and expands nothing: fold everything, click each visible
-       * group's label, and its fold must still be shut */
       if (mode !== 'atomic') continue
       await page.evaluate(() => window.dispatchEvent(new CustomEvent('kol-rail-fold', { detail: { collapsed: true } })))
       await page.waitForTimeout(150)
@@ -134,21 +126,16 @@ try {
       }
     }
   }
-  /* P3 — visit each distinct page once, eight at a time */
   const hrefs = [...new Set([...found.values()].map((n) => n.href).filter(Boolean))]
   const visited = new Map()
   const visit = async (p, href) => {
     const errs = []
     const onErr = (e) => errs.push(e.message.split('\n')[0])
     p.on('pageerror', onErr)
-    /* `load`, not networkidle — a page with a live stream never goes idle; the heading is the signal.
-     * One retry: a cold dev server can time out a first compile, and a crash here used to fail the
-     * gate with no violation printed (2026-09-30) */
     try { await p.goto(BASE + href, { waitUntil: 'load', timeout: 45000 }) }
     catch { try { await p.goto(BASE + href, { waitUntil: 'load', timeout: 45000 }) } catch (e) { errs.push(`did not load — ${e.message.split('\n')[0]}`) } }
     await p.waitForSelector('main h1', { timeout: 4000 }).catch(() => {})
     const h1 = await p.evaluate(() => document.querySelector('main h1')?.textContent?.trim() ?? '')
-    /* P4 — the outline (2026-10-01). `null` = this page draws no right rail, which is not a breach */
     await p.waitForSelector('.shell-rail--toc a[href^="#"]', { state: 'attached', timeout: 2000 }).catch(() => {})
     const outline = await p.evaluate(() => {
       const toc = document.querySelector('.shell-rail--toc')
@@ -175,7 +162,7 @@ try {
 } catch (e) {
   failures.push(`P0  the gate itself failed — ${e.message.split('\n')[0]}`)
 } finally {
-  try { process.kill(-server.pid, 'SIGTERM') } catch { /* already gone */ }
+  try { process.kill(-server.pid, 'SIGTERM') } catch {   }
 }
 
 if (failures.length) {

@@ -3,10 +3,10 @@ import Button from '../atoms/Button.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import MediaTile from '../molecules/MediaTile.jsx'
 import { PopoverPanel } from '../utilities/Popover.jsx'
-import { LabeledControlSection } from './SettingsPanel.jsx'
+import {LabeledControlSection } from './SettingsPanel.jsx'
 
 /**
- * LineSwellSettings — a Line Swell form's settings (from kol-fxr's `shell/lineSwell/LineSwellSettings.jsx`,
+ * LineSwellSettings — A Line Swell form's settings. a Line Swell form's settings (from kol-fxr's `shell/lineSwell/LineSwellSettings.jsx`,
  * plan-2026-12-08-ds-owns-the-ui 3.2): the head section (its `label`, and Preset: a button naming the preset the values
  * match, else "none", opening the presets as pictures two across beside the rail), then the form's controls (`children`,
  * the host's spec panel).
@@ -19,7 +19,6 @@ import { LabeledControlSection } from './SettingsPanel.jsx'
 const LABEL_W = 88
 const same = (a, b) => Object.keys(a).every((k) => a[k] === b[k])
 
-/* the popover lies beside the rail (or the popover the row is in), its top on the row */
 function useBeside() {
   const ref = useRef(null)
   const anchor = useMemo(() => ({

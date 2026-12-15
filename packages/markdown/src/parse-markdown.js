@@ -19,7 +19,6 @@
 
 /** Extract #hashtags from markdown content. */
 export const extractHashtags = (content) => {
-  // Strip markdown link targets (…) to avoid matching anchor fragments as tags
   const cleaned = content.replace(/\([^)]*\)/g, '')
   const regex = /#([a-z0-9-]+)/gi
   const matches = cleaned.match(regex)
@@ -31,10 +30,6 @@ export const extractHashtags = (content) => {
  * Supports: bold, italic, inline code, links, images, color swatches, hashtags.
  * Returns a token array; the render layer turns tokens into elements.
  */
-/* EXPORTED 2026-08-01. The props table needs the token producer so its cells
- * can render `backticked` code as a chip instead of printing the backticks.
- * It was module-private, which is why the table had no way to do it and the
- * gap read as "the table is bad" rather than "the parser was unreachable". */
 export const processInlineMarkdown = (text) => {
   if (!text) return []
 
@@ -42,7 +37,6 @@ export const processInlineMarkdown = (text) => {
   let remaining = text
 
   while (remaining.length > 0) {
-    // Image: ![alt](src)
     const imageMatch = remaining.match(/^!\[([^\]]*)\]\(([^)]+)\)/)
     if (imageMatch) {
       tokens.push({ type: 'image', alt: imageMatch[1], src: imageMatch[2] })
@@ -50,8 +44,6 @@ export const processInlineMarkdown = (text) => {
       continue
     }
 
-    // Wikilink: [[target]] / [[target|display]] / [[target#anchor|display]] (Obsidian).
-    // Emitted as a .md link so it routes through the same resolveDocLink cross-link path.
     const wikiMatch = remaining.match(/^\[\[([^\]|#]+)(?:#([^\]|]+))?(?:\|([^\]]+))?\]\]/)
     if (wikiMatch) {
       const target = wikiMatch[1].trim().replace(/\.md$/, '')
@@ -64,14 +56,12 @@ export const processInlineMarkdown = (text) => {
       continue
     }
 
-    // Footnote reference: [^key]
     const fnMatch = remaining.match(/^\[\^([a-z0-9-]+)\]/i)
     if (fnMatch) {
       tokens.push({ type: 'footnote', key: fnMatch[1] })
       remaining = remaining.slice(fnMatch[0].length)
       continue
     }
-    // Link: [text](url)
     const linkMatch = remaining.match(/^\[([^\]]+)\]\(([^)]+)\)/)
     if (linkMatch) {
       tokens.push({ type: 'link', text: linkMatch[1], url: linkMatch[2] })
@@ -79,7 +69,6 @@ export const processInlineMarkdown = (text) => {
       continue
     }
 
-    // Color swatch: {#rrggbb}
     const swatchMatch = remaining.match(/^\{(#[0-9a-fA-F]{6})\}/)
     if (swatchMatch) {
       tokens.push({ type: 'colorswatch', color: swatchMatch[1] })
@@ -87,7 +76,6 @@ export const processInlineMarkdown = (text) => {
       continue
     }
 
-    // Inline code: `code`
     const codeMatch = remaining.match(/^`([^`]+)`/)
     if (codeMatch) {
       tokens.push({ type: 'code', content: codeMatch[1] })
@@ -95,8 +83,6 @@ export const processInlineMarkdown = (text) => {
       continue
     }
 
-    // Bold: **text** (must check before italic)
-    // a link or code inside bold or italic (`*see [Implementation](#x) below*`) rides along as nested `tokens`
     const nested = (content) => (/[[`]/.test(content) ? { tokens: processInlineMarkdown(content) } : {})
     const boldMatch = remaining.match(/^\*\*([^*]+)\*\*/)
     if (boldMatch) {
@@ -105,7 +91,6 @@ export const processInlineMarkdown = (text) => {
       continue
     }
 
-    // Italic: *text* (must not match list markers)
     const italicMatch = remaining.match(/^\*([^*\s][^*]*)\*/)
     if (italicMatch) {
       tokens.push({ type: 'italic', content: italicMatch[1], ...nested(italicMatch[1]) })
@@ -113,7 +98,6 @@ export const processInlineMarkdown = (text) => {
       continue
     }
 
-    // Text followed by a hashtag (but not inside markdown links)
     const textBeforeHashtag = remaining.match(/^([^#[]+)(#([a-z0-9-]+))/i)
     if (textBeforeHashtag && !remaining.startsWith('[')) {
       if (textBeforeHashtag[1]) {
@@ -124,7 +108,6 @@ export const processInlineMarkdown = (text) => {
       continue
     }
 
-    // Standalone hashtag at start of remaining text
     const hashtagMatch = remaining.match(/^#([a-z0-9-]+)/i)
     if (hashtagMatch) {
       tokens.push({ type: 'hashtag', tag: hashtagMatch[1].toLowerCase() })
@@ -132,7 +115,6 @@ export const processInlineMarkdown = (text) => {
       continue
     }
 
-    // Regular text - take until next special character or end
     const textMatch = remaining.match(/^([^*`[\]!]+)/)
     if (textMatch) {
       tokens.push({ type: 'text', content: textMatch[1] })
@@ -140,12 +122,10 @@ export const processInlineMarkdown = (text) => {
       continue
     }
 
-    // If no match, take one character as text
     tokens.push({ type: 'text', content: remaining[0] })
     remaining = remaining.slice(1)
   }
 
-  /* backslash escapes read as the plain character (`18\. nóv` is a date, not a list) — in text only, never in code */
   return tokens.map((t) => (t.type === 'text' ? { ...t, content: t.content.replace(/\\([\\`*_{}[\]()#+\-.!|])/g, '$1') } : t))
 }
 
@@ -153,8 +133,6 @@ export const processInlineMarkdown = (text) => {
  * Parse markdown text into structured blocks.
  * Returns { sections, toc, introBlocks, inlineTags }.
  */
-/* options — numbered: a numbered document (kol-atlas's Project and SEO + GEO, the engine's `proj` tabs): a `###` may be
- * numbered with a bare integer (`### 1 Search basics`) and its `####` items count `1.1`, `1.2`… */
 export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
   if (!markdown) {
     return { sections: [], toc: [], introBlocks: [], inlineTags: [] }
@@ -172,14 +150,12 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
 
   const getTargetBlocks = () => (current ? current.blocks : introBlocks)
 
-  /* a heading's parts: `{#id}` anchor, leading number (M1 · 1.1 · 1.), status marks and their reasons, the title */
   const MARKS = { '✋': 'hand', '🅿️': 'park', '📍': 'pin', '✓': 'done', '✅': 'done' }
   const parseHeading = (raw, level) => {
     let text = raw.trim()
     const anchor = /\s*\{#([a-z0-9-]+)\}\s*$/i.exec(text)
     if (anchor) text = text.slice(0, anchor.index).trim()
     const marks = []
-    /* a mark at the start names the item (📍 Sync); a mark after the title carries its reason (✋ to confirm) */
     const lead = /^(✋|🅿️|📍|✓|✅)\s*/.exec(text)
     if (lead) { marks.push({ kind: MARKS[lead[1]], reason: '' }); text = text.slice(lead[0].length) }
     const tail = /\s+(✋|🅿️|📍|✓|✅)\s*(.*)$/.exec(text)
@@ -190,11 +166,11 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
     const title = n ? n[2].trim() : text
     return { id: anchor?.[1] ?? null, num, marks, title }
   }
-  let phaseNum = null   // the last numbered ### — #### items count under it
+  let phaseNum = null
   let itemCount = 0
   let inTabs = false
   let tabLabel = ''
-  let thumb = null   // the page's `%% thumb:`
+  let thumb = null
 
   const flushParagraph = () => {
     if (paragraphBuffer.length > 0) {
@@ -215,7 +191,6 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
     const h = parseHeading(raw, level)
     const slug = (t) => t.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')
 
-    // H2 starts new section
     if (level === 2) {
       if (current) {
         sections.push(current)
@@ -227,7 +202,6 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
       return
     }
 
-    // H3/H4 added as blocks within current section (not in TOC)
     if (level === 3 || level === 4) {
       let num = h.num
       if (level === 3) { phaseNum = num; itemCount = 0 }
@@ -237,7 +211,6 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
       if (current) {
         current.blocks.push(block)
       } else {
-        // H3/H4 before any H2 goes to intro
         introBlocks.push(block)
       }
     }
@@ -246,7 +219,6 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
   lines.forEach((line, lineIndex) => {
     const trimmed = line.trim()
 
-    // Code blocks - check first so content inside code blocks is preserved
     if (line.startsWith('```')) {
       if (inCode) {
         inCode = false
@@ -259,7 +231,6 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
       return
     }
 
-    // If inside a code block, add line as-is (preserves ---, #, etc.)
     if (inCode) {
       const blocks = getTargetBlocks()
       const lastBlock = blocks[blocks.length - 1]
@@ -269,15 +240,12 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
       return
     }
 
-    // Comments, the image-tab fences and generated lines are not content: `%% …`, `:::tabs … :::`, `@name`, `::name`, `{{name}}`
-    // — except `%% thumb: file`, the page's (or the current section's) thumbnail for hover previews
     if (trimmed.startsWith('%%')) {
       const th = /^%%\s*thumb:\s*(\S+)/.exec(trimmed)
       if (th) { if (current) current.thumb = th[1]; else thumb = th[1] }
       return
     }
     if (trimmed.startsWith(':::')) { flushParagraph(); inTabs = trimmed !== ':::'; tabLabel = ''; return }
-    /* inside `:::tabs`: `::tab Label` names the next images, every `![[file]]` is one; the fences and anything else are dropped */
     if (inTabs) {
       const tab = /^::tab\s+(.*)$/.exec(trimmed)
       if (tab) { tabLabel = tab[1].trim(); return }
@@ -292,7 +260,6 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
     }
     if (/^(@[a-z][a-z-]*(\s|$)|::[a-z]|\{\{[^}]+\}\}\s*$)/.test(trimmed)) { flushParagraph(); return }
 
-    // Handle frontmatter (skip it) - only when not in code block
     if (trimmed === '---') {
       if (lineIndex === 0) {
         inFrontmatter = true
@@ -302,7 +269,6 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
         inFrontmatter = false
         return
       }
-      // Otherwise it's a divider
       flushParagraph()
       getTargetBlocks().push({ type: 'divider' })
       return
@@ -312,32 +278,27 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
       return
     }
 
-    // H1 - Title (add to intro, not sections)
     if (line.startsWith('# ')) {
       flushParagraph()
       introBlocks.push({ type: 'heading1', content: line.replace(/^#\s+/, '') })
       return
     }
 
-    // H2 - Main sections
     if (line.startsWith('## ')) {
       startNewSection(2, line.replace(/^##\s+/, ''))
       return
     }
 
-    // H3 - Sub-sections
     if (line.startsWith('### ')) {
       startNewSection(3, line.replace(/^###\s+/, ''))
       return
     }
 
-    // H4 - Sub-sub-sections
     if (line.startsWith('#### ')) {
       startNewSection(4, line.replace(/^####\s+/, ''))
       return
     }
 
-    // Empty line — ends a paragraph, a table (two tables with a blank line between them are two tables) and a meta run
     if (trimmed === '') {
       flushParagraph()
       const blocks = getTargetBlocks()
@@ -346,7 +307,6 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
       return
     }
 
-    // Pop-out definition: [+key]: Title (its list follows; a page shows neither)
     const popMatch = trimmed.match(/^\[\+([a-z0-9-]+)\]:\s*(.*)$/i)
     if (popMatch) {
       flushParagraph()
@@ -354,7 +314,6 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
       return
     }
 
-    // Footnote definition: [^key]: text
     const fnDefMatch = trimmed.match(/^\[\^([a-z0-9-]+)\]:\s*(.*)$/i)
     if (fnDefMatch) {
       flushParagraph()
@@ -362,8 +321,6 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
       return
     }
 
-    // Media embeds: ![[file|caption]], or a line that is only ![caption](src) (kol-atlas's web link cards), one or more on a
-    // line; a run of lines is one grid
     const wikiEmbeds = /^(!\[\[[^\]|]+(?:\|.*?)?\]\](?=\s*(?:!\[\[|$))\s*)+$/.test(trimmed)
     if (wikiEmbeds || /^(!\[[^\]]*\]\([^)\s]+\)\s*)+$/.test(trimmed)) {
       flushParagraph()
@@ -378,9 +335,6 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
       return
     }
 
-    // Meta lines (kol-atlas's engine rule, render.js): a paragraph whose FIRST line is `Dates:` `Date:` `Phases:` `Pages:`
-    // `Covers:` or `Acceptance:` is one `meta` block — every line of that paragraph a row, its leading `Key:` the key
-    // (`Client:` and `Contact:` ride along under `Dates:`); a blank line ends it, the next such paragraph is a block of its own
     const metaStart = paragraphBuffer.length === 0 && /^(Dates|Date|Phases|Pages|Covers|Acceptance):\s+\S/.test(line)
     const blocksHere = getTargetBlocks()
     const openMeta = blocksHere[blocksHere.length - 1]?.type === 'meta' && !blocksHere[blocksHere.length - 1].closed ? blocksHere[blocksHere.length - 1] : null
@@ -392,7 +346,6 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
       return
     }
 
-    // Unordered list
     const unorderedMatch = line.match(/^[-*]\s+(.*)/)
     if (unorderedMatch) {
       flushParagraph()
@@ -411,7 +364,6 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
       return
     }
 
-    // Ordered list
     const orderedMatch = line.match(/^\d+\.\s+(.*)/)
     if (orderedMatch) {
       flushParagraph()
@@ -430,11 +382,9 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
       return
     }
 
-    // Blockquote
     if (line.startsWith('>')) {
       flushParagraph()
       const whole = line.replace(/^>\s?/, '')
-      /* `> quote — who` is a pull quote with its cite */
       const dash = whole.lastIndexOf(' — ')
       const content = dash > 0 ? whole.slice(0, dash).trim() : whole
       const cite = dash > 0 ? whole.slice(dash + 3).trim() : undefined
@@ -442,29 +392,22 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
       return
     }
 
-    // Table row (starts with |)
     if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
       flushParagraph()
       const blocks = getTargetBlocks()
       const lastBlock = blocks[blocks.length - 1]
 
-      /* Split on UNESCAPED pipes only, then unescape: Obsidian tables carry
-       * `[[target\|display]]` wikilinks, and a naive split('|') exploded the
-       * link across two cells and left literal `\` in the text — the reason
-       * hub INDEX pages (tables of wikilinks) rendered as junk (wave-4). */
       const cells = trimmed
         .slice(1, -1)
         .split(/(?<!\\)\|/)
         .map((cell) => cell.trim().replace(/\\\|/g, '|'))
 
-      // Separator row (|---|---|)
       const isSeparator = cells.every((cell) => /^:?-+:?$/.test(cell))
 
       if (isSeparator) {
         if (lastBlock && lastBlock.type === 'table' && !lastBlock.closed) {
           lastBlock.hasSeparator = true
           lastBlock.align = cells.map((c) => (/^:-+:$/.test(c) ? 'center' : /-+:$/.test(c) ? 'right' : 'left'))
-          /* an empty header row is a key–value table (kol-atlas's rule) */
           lastBlock.kv = lastBlock.headers.every((h) => h === '')
         }
         return
@@ -482,7 +425,6 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
       return
     }
 
-    // Regular text line - add to paragraph buffer
     paragraphBuffer.push(line)
   })
 
@@ -492,7 +434,6 @@ export const parseDocsMarkdown = (markdown, { numbered = false } = {}) => {
     sections.push(current)
   }
 
-  // Extract hashtags from all content
   const allContent = [
     ...introBlocks.map((b) => b.content || ''),
     ...sections.flatMap((s) => [s.heading, ...s.blocks.map((b) => b.content || '')]),

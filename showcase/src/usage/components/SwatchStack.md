@@ -2,17 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 1 across 1 files in 1 apps
-- **Weighted inbound:** 3★ across 1 edges — 1×3★
-- **Used in:** kol-fxr
-
-## Who depends on this
-
-Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is removed; a 3★ dependent loses one element.
-
-| ★ | uses | file |
-|---|---|---|
-| 3 | 1 | `kol-fxr/src/editor/shell/windows/WindowColor.jsx` |
+- **Family:** Editor
+- **Tags:** `family/editor`
+- **Origin:** `kol-fxr/src/editor/shell/windows/WindowColor.jsx#L34-L48`
+- **Real-world usages found:** 0 across 0 files in 0 apps
+- **Weighted inbound:** 0★ across 0 edges
+- **Used in:** — (no consumer usage found)
+- **Drawn by:** EyedropPick, SwatchControls, WindowColor
 
 ## Import
 
@@ -20,11 +16,4 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 import { SwatchStack } from '@kolkrabbi/kol-component'
 ```
 
-## Real usage
-
-From `kol-fxr/src/editor/shell/windows/WindowColor.jsx`:
-
-```jsx
-<SwatchStack variant="square" fillColor={target.fillHex} strokeColor={target.strokeHex} activePaint={target.activePaint} onPick={target.setActivePaint}
-          onSwap={target.swap} onClear={() => target.onChange(null)} fillLabel="Fill" strokeLabel="Stroke" swapLabel="Swap fill and stroke" clearLabel="None" />
-```
+_No consumer usage mined yet — component is published but unused across the scanned apps._

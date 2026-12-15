@@ -1,6 +1,4 @@
-import { useState } from 'react'
-import { Button } from '@kolkrabbi/kol-component'
-import { ProductDetailLayout, DiagonalMarqueeRiver } from '@kolkrabbi/kol-store'
+import { DiagonalMarqueeRiver } from '@kolkrabbi/kol-store'
 
 export const meta = {
   title: 'Prints / store',
@@ -14,16 +12,6 @@ export const meta = {
 }
 export const stage = 'full'
 
-/* Self-contained print shop. A DiagonalMarqueeRiver deals the fixture editions
- * into tilted auto-scrolling columns (click a card to load it below); a
- * ProductDetailLayout then renders the selected print — internal media gallery,
- * PriceDisplay, SpecList, a TabsRow of description / details / shipping, a size
- * Dropdown, a QuantityInput, and an "Add to cart" Button slot. No network: the
- * art is inline SVG, priced and editioned in believable round numbers. The
- * ScrollDriftGallery member ships alongside but this page uses the river hero,
- * whose IntersectionObserver engine survives the showcase's nested scroller. */
-
-/* ---- inline SVG art (five abstract "print" kinds, palette-driven) ------- */
 function PrintArt({ kind, palette, viewBox = '0 0 300 400' }) {
   const [bg, a, b, c] = palette
   const common = { width: '100%', height: '100%', viewBox, preserveAspectRatio: 'xMidYMid slice', role: 'img' }
@@ -78,7 +66,6 @@ function PrintArt({ kind, palette, viewBox = '0 0 300 400' }) {
       </svg>
     )
   }
-  // orbit
   return (
     <svg {...common}>
       <rect width="300" height="400" fill={bg} />
@@ -91,7 +78,6 @@ function PrintArt({ kind, palette, viewBox = '0 0 300 400' }) {
   )
 }
 
-/* ---- fixture editions ---------------------------------------------------- */
 const PRINTS = [
   { id: 'meridian-drift', name: 'Meridian Drift', year: '2024', edition: 'Limited edition of 30', category: 'Geometric', sizes: ['A3', 'A2', 'A1'], price: 220, priceISK: '31,900 ISK', tags: ['arcs', 'teal', 'archival'], kind: 'arcs', palette: ['#0e1c1e', '#1f6f6b', '#5fd1c4', '#f2e9d8'], desc: 'Nested quarter-arcs sweep from a single origin, each band a shade cooler than the last — a study in how a curve accelerates as it leaves the corner.' },
   { id: 'concrete-bloom', name: 'Concrete Bloom', year: '2023', edition: 'Open edition', category: 'Abstract', sizes: ['A3', 'A2'], price: 140, priceISK: '20,300 ISK', tags: ['grid', 'warm'], kind: 'grid', palette: ['#1a1510', '#c46b3d', '#e6a15a', '#f4ead7'], desc: 'A brick lattice of hand-weighted opacities. Read up close it is noise; step back and the field blooms into a soft diagonal gradient.' },
@@ -103,17 +89,9 @@ const PRINTS = [
   { id: 'halcyon-break', name: 'Halcyon Break', year: '2025', edition: 'Open edition', category: 'Abstract', sizes: ['A3', 'A2'], price: 160, priceISK: '23,200 ISK', tags: ['arcs', 'sunrise'], kind: 'arcs', palette: ['#161019', '#b5476a', '#e9925a', '#f6d97a'], desc: 'Sunrise re-cut as concentric arcs — a warm front breaking over the corner of the sheet in three deliberate temperatures.' },
 ]
 
-const SHIPPING = 'Worldwide shipping available. Prints ship flat in protective packaging within 5–10 business days, signed and numbered with a certificate of authenticity.'
-
-/* ---- river card ---------------------------------------------------------- */
-function PrintCard({ print, onClick }) {
+function PrintCard({ print }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="group block w-full text-left"
-      aria-label={`View ${print.name}`}
-    >
+    <div className="group block w-full text-left">
       <div className="aspect-[3/4] overflow-hidden rounded border border-fg-08 bg-surface-secondary transition-transform duration-500 group-hover:scale-[1.02]">
         <PrintArt kind={print.kind} palette={print.palette} />
       </div>
@@ -121,107 +99,21 @@ function PrintCard({ print, onClick }) {
         <p className="kol-mono-12 truncate">{print.name}</p>
         <p className="kol-mono-12 text-fg-32 flex-shrink-0">{print.year}</p>
       </div>
-    </button>
+    </div>
   )
 }
 
-/* ---- PDP media frames (art / detail crop / framed mockup) ---------------- */
-function mediaFrames(print) {
-  return [
-    <div key="art" className="aspect-[3/4] w-[min(70vh,420px)] max-w-full overflow-hidden rounded shadow-lg">
-      <PrintArt kind={print.kind} palette={print.palette} />
-    </div>,
-    <div key="detail" className="aspect-[3/4] w-[min(70vh,420px)] max-w-full overflow-hidden rounded shadow-lg">
-      <PrintArt kind={print.kind} palette={print.palette} viewBox="60 80 150 200" />
-    </div>,
-    <div key="mockup" className="aspect-[3/4] w-[min(70vh,420px)] max-w-full overflow-hidden rounded bg-surface-primary p-8 shadow-lg">
-      <div className="size-full overflow-hidden rounded-sm border border-fg-12">
-        <PrintArt kind={print.kind} palette={print.palette} />
-      </div>
-    </div>,
-  ]
-}
-
 export default function PrintsStore() {
-  const [selected, setSelected] = useState(PRINTS[0])
-
-  const specs = [
-    { label: 'Edition', value: selected.edition },
-    { label: 'Year', value: selected.year },
-    { label: 'Category', value: selected.category },
-    { label: 'Sizes', value: selected.sizes.join(', ') },
-  ]
-
-  const tabs = [
-    { id: 'description', label: 'Description', content: <p>{selected.desc}</p> },
-    {
-      id: 'details',
-      label: 'Details',
-      content: (
-        <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <dt className="kol-helper-uc-xs text-fg-48 mb-1">Edition</dt>
-            <dd className="kol-mono-12">{selected.edition}</dd>
-          </div>
-          <div>
-            <dt className="kol-helper-uc-xs text-fg-48 mb-1">Year</dt>
-            <dd className="kol-mono-12">{selected.year}</dd>
-          </div>
-          <div>
-            <dt className="kol-helper-uc-xs text-fg-48 mb-1">Sizes</dt>
-            <dd className="kol-mono-12">{selected.sizes.join(', ')}</dd>
-          </div>
-        </dl>
-      ),
-    },
-    {
-      id: 'shipping',
-      label: 'Shipping',
-      content: (
-        <div className="space-y-4">
-          <p>Prints are carefully packaged flat in rigid protective mailers.</p>
-          <p>International delivery typically takes 5–10 business days.</p>
-          <p>Tracking is provided as soon as your order ships.</p>
-        </div>
-      ),
-    },
-  ]
-
   return (
     <div className="w-full bg-surface-primary">
-      {/* Hero — diagonal marquee river of editions */}
       <div id="prints-hero" className="relative">
-        <DiagonalMarqueeRiver items={PRINTS} renderItem={(print) => <PrintCard print={print} onClick={() => setSelected(print)} />} />
+        <DiagonalMarqueeRiver items={PRINTS} renderItem={(print) => <PrintCard print={print} />} />
         <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-col items-center gap-4 px-6 pt-24 text-center mix-blend-difference" style={{ color: '#ffffff' }}>
           <p className="kol-helper-uc-xs tracking-[6px]">Kolkrabbi</p>
           <h1 className="kol-sans-display-01 uppercase">Prints</h1>
-          <p className="kol-mono-xs opacity-60">Archival editions — click a print to open it below</p>
         </div>
       </div>
 
-      {/* Product detail for the selected print */}
-      <ProductDetailLayout
-        key={selected.id}
-        mediaItems={mediaFrames(selected)}
-        eyebrow={selected.category}
-        title={selected.name}
-        tags={selected.tags}
-        specs={specs}
-        tabs={tabs}
-        price={{ amount: selected.price, currency: 'EUR', secondary: `(${selected.priceISK})` }}
-        sizeOptions={selected.sizes}
-        actions={
-          <Button tone="primary" size="lg" className="w-full justify-center">
-            Add to cart
-          </Button>
-        }
-        shippingNote={SHIPPING}
-        backLink={
-          <a href="#prints-hero" className="kol-mono-12 text-fg-48 hover:text-auto">
-            ← Back to all prints
-          </a>
-        }
-      />
     </div>
   )
 }

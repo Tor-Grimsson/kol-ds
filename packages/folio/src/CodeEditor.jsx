@@ -1,8 +1,3 @@
-/* fxr source: kol-fxr src/writer/CodeEditor.jsx (plan-2026-12-06-folio-home W4), carried as it is: the page's KOL inks, the
-   lint panel's colours, the parser's check where the client has none. `client` is folio's (client.js). */
-/* The Code format's editor (plan W19): CodeMirror 6 in kolbox's colours (the page's ink, muted ink, edge and accent). A textarea over coloured lines (16.4) could not
-   fold, mark errors in the gutter or draw a minimap, so Code alone moved here; Markdown and Text keep their own editors.
-   The parent owns the text (`value` / `onChange`) and reaches the view through `viewRef` for its menus. */
 import { useEffect, useRef } from 'react'
 import { EditorView, keymap, lineNumbers, highlightActiveLine, highlightActiveLineGutter, drawSelection } from '@codemirror/view'
 import { EditorState, Compartment } from '@codemirror/state'
@@ -46,8 +41,6 @@ const look = (zoom) => EditorView.theme({
 })
 const MAP = showMinimap.compute(['doc'], () => ({ create: () => ({ dom: document.createElement('div') }), displayText: 'blocks', showOverlay: 'always' }))
 
-/* "Format document" (19.5): the language re-indents every line, then trailing spaces go, leading tabs become two
-   spaces, runs of blank lines fold to one, and the file ends on one newline */
 export function formatDocument(view) {
   const all = { anchor: 0, head: view.state.doc.length }
   const keep = view.state.selection.main.head
@@ -59,8 +52,6 @@ export function formatDocument(view) {
   view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text }, selection: { anchor: Math.min(keep, text.length) } })
 }
 
-/* fxr's client has no check (Folio's came from record's dev server): the language's own parser is the check, every
-   error node in its tree one problem. A language with no parser (Markdown, shell) has none */
 export function parseProblems(state) {
   const tree = ensureSyntaxTree(state, state.doc.length, 200)
   const out = []
@@ -88,7 +79,6 @@ export default function CodeEditor({ value, onChange, ext, dark, zoom = 100, min
           p.paint.of(syntaxHighlighting(dark ? oneDarkHighlightStyle : defaultHighlightStyle)),
           p.size.of(look(zoom)),
           p.map.of(minimap ? MAP : []),
-          /* 19.2 — the check runs through the client (record: its dev server), or the parser (fxr), a moment after typing stops */
           linter(async (v) => {
             const c = client()
             const out = c.check ? await Promise.resolve(c.check({ ext: latest.current.ext, source: v.state.doc.toString() }))
@@ -106,7 +96,6 @@ export default function CodeEditor({ value, onChange, ext, dark, zoom = 100, min
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  /* the parent changed the text (find & replace, a format switch) — take it without losing the history */
   useEffect(() => {
     const view = viewRef?.current
     if (view && value !== view.state.doc.toString()) view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: value } })

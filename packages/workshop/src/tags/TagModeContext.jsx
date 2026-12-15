@@ -1,10 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 
-// Singleton across duplicate module instances: Vite dev can serve this file
-// under two URLs (barrel `?v=` vs direct import), which would otherwise create
-// two distinct contexts and break useTagMode. Stash on globalThis so every
-// instance shares one context object. Harmless in prod (single instance).
 const TagModeContext = (globalThis.__KOL_TAGMODE_CONTEXT__ ||= createContext(null))
 
 /**
@@ -22,19 +18,8 @@ export const TagModeProvider = ({
   docHref = defaultDocHref,
   tagHref = defaultTagHref
 }) => {
-  /* `view` lives in the CONTEXT, not in the overlay (2026-08-01). The overlay
-   * held its own `viewMode` state, so the graph could only be reached by
-   * finding an unlabelled glyph inside the already-open overlay — a caller
-   * could open tag mode but not say which mode. The rail's "Graph view" row
-   * needs exactly that. */
   const [state, setState] = useState({ isOpen: false, activeTags: [], view: 'list', text: '', expanded: false })
 
-  /* ONE QUERY (user ruling 2026-08-01: "a system that accepts both tags and
-   * keywords"). `text` + `activeTags` are two facets of the SAME query, not
-   * two searches — ShellLayout used to hold `searchQuery` in its own local
-   * state while tags lived here, which is the whole reason the app had two
-   * surfaces. `expanded` is the search modal's second state: Enter commits the
-   * query and opens the results body, Escape collapses it. */
   const openTagMode = useCallback((tag = null, { view = 'list', expanded = false } = {}) => {
     setState((prev) => ({
       isOpen: true,
@@ -81,15 +66,12 @@ export const TagModeProvider = ({
     setState((prev) => ({ ...prev, activeTags: [] }))
   }, [])
 
-  // Backward compat: activeTag = first tag (used by TagGraph)
   const activeTag = state.activeTags[0] || null
 
-  // Backward compat: setActiveTag sets single tag
   const setActiveTag = useCallback((tag) => {
     setState((prev) => ({ ...prev, activeTags: tag ? [tag] : [] }))
   }, [])
 
-  // Close on any route change
   const location = useLocation()
   useEffect(() => {
     if (state.isOpen) setState({ isOpen: false, activeTags: [], view: 'list', text: '', expanded: false })
@@ -108,9 +90,6 @@ export const TagModeProvider = ({
   }, [state.isOpen, closeTagMode])
 
   const value = useMemo(() => ({
-    /* Lets a consumer tell a real provider from the inert fallback, so
-     * ShellLayout can own its own search modal state when mounted without one
-     * instead of silently no-op'ing every keystroke. */
     isProvided: true,
     isOpen: state.isOpen,
     activeTags: state.activeTags,

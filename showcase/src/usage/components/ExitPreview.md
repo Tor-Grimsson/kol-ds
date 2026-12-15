@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** utilities
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-website`
 - **Real-world usages found:** 1 across 1 files in 1 apps
 - **Weighted inbound:** 3★ across 1 edges — 1×3★
 - **Used in:** kol-website
+- **Drawn by:** Layout, which reach kol-branding
 
 ## Who depends on this
 

@@ -15,14 +15,10 @@
  * matrix and static copy come from the kolkrabbi print store.
  */
 
-// Placeholder CDN host — swap for your own asset base. The `/art-prints/...`
-// path shape is preserved so the fixture documents the real catalog layout.
 const CDN_BASE = 'https://cdn.example.com/kolkrabbi'
 
-// Responsive artwork widths available per print (used for srcset).
 const ARTWORK_WIDTHS = [566, 1132, 1700, 2840]
 
-// Every entry follows the same asset layout keyed on its slug.
 function mkPrint(id, name, slug, year) {
   const dir = `${CDN_BASE}/art-prints/print-${slug}`
   return {
@@ -67,7 +63,6 @@ export const prints = [
   mkPrint('print-024', 'Launráð', 'launrad', '2013'),
 ]
 
-// Pricing by size + edition (EUR) — art price + shipping per region.
 export const printPricing = {
   'A3-open': { art: 140, shippingEU: 20, shippingIntl: 32 },
   'A3-limited': { art: 220, shippingEU: 20, shippingIntl: 32 },
@@ -75,7 +70,6 @@ export const printPricing = {
   'A1-limited': { art: 650, shippingEU: 60, shippingIntl: 95 },
 }
 
-// Size + edition options for the PDP "Size & Edition" select.
 export const editionOptions = [
   { value: 'A1-limited', label: '594 × 841mm — Limited (8)' },
   { value: 'A2-limited', label: '420 × 594mm — Limited (20)' },
@@ -83,14 +77,11 @@ export const editionOptions = [
   { value: 'A3-open', label: '297 × 420mm — Open Edition' },
 ]
 
-// Shipping-region options for the PDP "Shipping" select.
 export const shippingOptions = [
   { value: 'eu', label: 'EU Shipping' },
   { value: 'intl', label: 'International' },
 ]
 
-// PayPal payment links by size + edition + shipping region.
-// SEVERED — real payment URLs stripped; inject your own per key.
 export const paypalLinks = {
   'A3-open-eu': '',
   'A3-open-intl': '',
@@ -102,7 +93,6 @@ export const paypalLinks = {
   'A1-limited-intl': '',
 }
 
-// Static copy for the PDP detail tabs.
 export const printInfo = {
   overview: {
     description:
@@ -127,7 +117,6 @@ export const printInfo = {
   },
 }
 
-// Distinct filter facets derived from the catalog.
 export const filterData = {
   categories: [...new Set(prints.map((p) => p.category))].sort(),
   years: [...new Set(prints.map((p) => p.year))].sort((a, b) => b - a),

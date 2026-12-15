@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-website`
 - **Real-world usages found:** 3 across 3 files in 2 apps
 - **Weighted inbound:** 9★ across 3 edges — 3×3★
 - **Used in:** kol-branding, kol-website
+- **Drawn by:** AppHub, which reach kol-atlas, kol-mirror, kol-monitor
 
 ## Who depends on this
 

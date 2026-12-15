@@ -1,16 +1,51 @@
-/* FOLIO'S FEATURES (plan-2026-12-09-folio-tickets-and-leftovers W1): a place in the Rail under the library's places, and
-   its routes under `base`. Each is `{ id, icon, label, path, element }`; `element` is a node or a component, drawn inside
-   Folio's browser. The host's features are set once by <Folio> before its routes load, as the client is; Print is
-   Folio's own and always last. */
 import { lazy } from 'react'
 
 const Print = lazy(() => import('./Print.jsx'))
 const PRINT = { id: 'print', icon: 'file-text', label: 'Print', path: '/print', element: Print }
 
-let list = []
+let own = [PRINT]
+let listed = []
 let print = {}
-export const setFeatures = (f) => { list = f }
-export const features = () => [...list, PRINT]
-/* the studio's details for Print: `{ studio, logoSvg, logoPngUrl, meta, templates }` (kol-print's PrintStudio props) */
+let account = null
+
 export const setPrintConfig = (p) => { print = p ?? {} }
 export const printConfig = () => print
+export const setAccount = (a) => { account = a ?? null }
+export const accountOf = () => account
+
+export function setPlaces(features, pages = [], shelves = []) {
+  own = [...features, PRINT]
+  listed = pages.map((p) => {
+    if (typeof p !== 'string') return p
+    const feature = own.find((f) => f.id === p)
+    if (feature) return feature
+    const shelf = shelves.find((s) => s.id === p)
+    return shelf ? { id: shelf.id, icon: 'folder', label: shelf.label, shelf: shelf.id } : null
+  }).filter(Boolean)
+}
+
+export const ownPlaces = () => own.filter((f) => !listed.includes(f))
+export const listedPlaces = () => listed
+export const switcherPlaces = () => [...listed.filter((p) => !p.shelf), ...ownPlaces()]
+export const isHome = (pathname) => ['/', '/landing', '/library'].includes(pathname)
+export const isListedShelf = (id) => listed.some((p) => p.shelf === id)
+
+const flatten = (list) => list.flatMap((p) => [p, ...flatten(p.children ?? [])])
+export const routedPlaces = () => [...new Map([...ownPlaces(), ...listed].flatMap((p) => flatten([p])).filter((p) => p.path && p.element).map((p) => [p.path, p])).values()]
+
+export const addressOf = (p) => (p.shelf ? `/?shelf=${p.shelf}` : p.element || !p.children?.length ? p.path : addressOf(p.children[0]))
+
+const under = (pathname, path) => pathname === path || pathname.startsWith(`${path}/`)
+
+export function trailOf(pathname, list = [...ownPlaces(), ...listed], parent) {
+  let best = []
+  let depth = -1
+  for (const p of list) {
+    const deeper = p.children ? trailOf(pathname, p.children, p) : []
+    const here = p.path && (p.path === parent?.path ? pathname === p.path : under(pathname, p.path))
+    if (!deeper.length && !here) continue
+    const reach = Math.max(here ? p.path.length : 0, ...deeper.map((d) => d.path?.length ?? 0))
+    if (reach > depth) { best = [p, ...deeper]; depth = reach }
+  }
+  return best
+}

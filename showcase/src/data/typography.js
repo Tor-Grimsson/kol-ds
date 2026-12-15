@@ -26,10 +26,6 @@
  * No hex / px values are duplicated here — only token paths.
  */
 
-/* ============================================================================
- * Family tokens
- * ============================================================================ */
-
 const familyCols = [
   { accessor: 'token',  header: 'Token' },
   { accessor: 'role',   header: 'Role' },
@@ -44,13 +40,6 @@ const familyRows = [
   { token: '--kol-font-family-mono',         role: 'Mono everything',                 cut: 'JetBrains Mono' },
 ]
 
-/* ============================================================================
- * Sans atomic — display / heading / body
- * ============================================================================ */
-
-/* `cut` names the TG Rot cut alone — every row is sans, saying so
- * per-row was noise (2026-08-12 spec-table fix). Size/weight/LH/LS render
- * live off the class (LiveClassValue probe) — no literals. */
 const sansDisplayRows = [
   { cls: '.kol-sans-display-01', tokenName: '--kol-text-display-01', cut: 'Tight' },
   { cls: '.kol-sans-display-02', tokenName: '--kol-text-display-02', cut: 'Tight' },
@@ -72,12 +61,6 @@ const sansBodyRows = [
   { cls: '.kol-sans-body-03', tokenName: '--kol-text-body-03', cut: 'Base' },
 ]
 
-/* ============================================================================
- * Prose elements
- * ============================================================================ */
-
-/* `cut` — Narrow/Compact name the TG Rot cut, Base is Inter, Mono is JetBrains;
- * the "sans-" prefix was per-row noise (2026-08-12 spec-table fix). */
 const proseRows = [
   { role: 'Display',     class: '.kol-prose-display',        cut: 'Narrow',  weight: 500 },
   { role: 'Display (md)',class: '.kol-prose-display-md',     cut: 'Narrow',  weight: 500 },
@@ -99,12 +82,6 @@ const proseRows = [
   { role: 'List item',    class: '.kol-prose ul li',         cut: 'Base',    weight: 300 },
 ]
 
-/* ============================================================================
- * Mono — kol-mono-N + kol-helper-N
- * ============================================================================ */
-
-/* size/lh/weight/ls cells are MEASURED live from the loaded classes
- * (LiveClassValue probe) — literals are banned here (validate:foundations). */
 const monoRows = [
   { cls: '.kol-mono-20' },
   { cls: '.kol-mono-16' },
@@ -123,8 +100,6 @@ const helperRows = [
   { cls: '.kol-helper-8' },
 ]
 
-/* App — kol-app-<role>: the app's twelve voices, Inter + mono, fixed sizes (float-everything W0.6,
- * 2026-11-04; `.kol-float-<role>` until the float fold, 2026-12-04). Measured live like the mono scales. */
 const appRows = [
   { cls: '.kol-app-display' },
   { cls: '.kol-app-editorial' },
@@ -140,10 +115,6 @@ const appRows = [
   { cls: '.kol-app-ruler' },
 ]
 
-/* ============================================================================
- * Cuts loaded (TG Rot, Special Gothic, Inter, JetBrains Mono, TG Malromur)
- * ============================================================================ */
-
 const cutsRows = [
   { family: 'Inter',                  weights: '100 to 900, italic',          use: 'Body, prose container' },
   { family: 'TG Rot',                 weights: '100 to 900, width 64 to 172', use: 'The display face, every width' },
@@ -158,16 +129,6 @@ const cutsRows = [
   { family: 'JetBrains Mono',        weights: '400 / 500 / 500i / 600',        use: 'Mono — body, helpers, prose code' },
 ]
 
-/* ============================================================================
- * Reading-importance descriptors — 6-stop ink hierarchy
- *
- * Aliases over the numeric --kol-fg-NN primitives (those live under
- * UI Colors / Opacity primitives). Descriptor names stay here because they're
- * a typography concern: subtle/meta de-emphasize, body anchors running copy,
- * lede/strong/shout/scream/emphasis amplify. Eight roles since 2026-08-01;
- * the naming shifts from document roles to volume at 88.
- * ============================================================================ */
-
 const opacityDescriptorRows = [
   { name: 'subtle',   pct: 24,  token: '--kol-fg-subtle',   role: 'Dividers, disabled hints, faintest visible' },
   { name: 'meta',     pct: 48,  token: '--kol-fg-meta',     role: 'Labels, captions' },
@@ -178,14 +139,6 @@ const opacityDescriptorRows = [
   { name: 'scream',   pct: 96,  token: '--kol-fg-scream',   role: 'The loudest thing that is not full ink' },
   { name: 'emphasis', pct: 100, token: '--kol-fg-emphasis', role: 'Headings, max ink, the active row' },
 ]
-
-/* Descriptors are text-only as of 2026-04-30. The bg-* / border-* / ring-*
- * descriptor families were dropped — consumers reach for numeric --kol-fg-NN
- * classes (bg-fg-08, border-fg-12, etc.) instead. */
-
-/* ============================================================================
- * Sections export (consumed by Reference.jsx)
- * ============================================================================ */
 
 export const TYPOGRAPHY_SECTIONS = [
   {

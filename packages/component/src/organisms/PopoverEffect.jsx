@@ -12,7 +12,7 @@ import { PopoverPanel } from '../utilities/Popover.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
 
 /**
- * PopoverEffect — an effect's settings beside the rail (from kol-fxr's `ui/PopoverEffect.jsx`, plan-2026-12-08-ds-owns-the-ui
+ * PopoverEffect — An effect's settings beside the rail. an effect's settings beside the rail (from kol-fxr's `ui/PopoverEffect.jsx`, plan-2026-12-08-ds-owns-the-ui
  * 3.2): icon, name and chevron, more and close; then one labelled row per parameter, drawn from its type: range a Slider
  * field, select or segmented a Dropdown, toggle a switch, color the colour row, text an Input; a range pair named "… X" and
  * "… Y" shares one row as two Inputs. Generic: it knows no effect.
@@ -29,7 +29,6 @@ const opts = (p) => (p.options ?? []).map((o) => (typeof o === 'object' ? o : { 
 const num = (raw) => { const n = parseFloat(raw); return Number.isFinite(n) ? n : null }
 const pairOf = (a, b) => a && b && a.type === 'range' && b.type === 'range' && / X$/.test(a.label) && b.label === a.label.replace(/X$/, 'Y')
 
-/* the params as rows: a pair is one row */
 function rowsOf(params) {
   const out = []
   for (let i = 0; i < params.length; i++) {
@@ -51,7 +50,6 @@ function Control({ p, value, onChange, mixed, picker }) {
   return <Input size="sm" aria-label={p.label} defaultValue={mixed ? '' : v ?? ''} placeholder={mixed ? 'Mixed' : undefined} key={mixed ? 'mixed' : v} onBlur={(e) => e.target.value !== v && set(e.target.value)} className="flex-1" />
 }
 
-/* a pair's cell: commits on Enter or blur, as the rail's number fields */
 const Half = ({ p, lead, value, onChange, mixed }) => (
   <Input size="sm" key={mixed ? 'mixed' : value} prefix={lead} aria-label={p.label} defaultValue={mixed ? '' : value ?? p.default} placeholder={mixed ? 'Mixed' : undefined} className="flex-1" data-param={p.key}
     onBlur={(e) => { const n = num(e.target.value); if (n == null) e.target.value = mixed ? '' : value ?? p.default; else onChange?.(p.key, Math.min(p.max ?? n, Math.max(p.min ?? n, n))) }}
@@ -62,7 +60,6 @@ export default function PopoverEffect({ anchor, open, onClose, name = 'Effect', 
   const typeRef = useRef(null), moreRef = useRef(null)
   const [menu, setMenu] = useState(null)
   const canType = !!(types && onType), canMore = !!(moreRows && onMore)
-  /* the effect's type: MenuTrigger, its icon, the name and the chevron */
   const type = (
     <span ref={typeRef} className="inline-flex min-w-0">
       <MenuTrigger open={menu === 'type'} icon={icon} chevron onClick={() => setMenu(menu === 'type' ? null : 'type')} disabled={!canType} aria-haspopup="menu" aria-expanded={menu === 'type'} aria-label={`${name}, change effect`}>{name}</MenuTrigger>

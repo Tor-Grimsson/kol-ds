@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
-- **Real-world usages found:** 2 across 2 files in 2 apps
-- **Weighted inbound:** 6★ across 2 edges — 2×3★
+- **Family:** Timeline
+- **Tags:** `family/timeline` `used-by/kol-foundry` `used-by/kol-fxr`
+- **Origin:** `kol-fxr/src/editor/shell/frame/TimelineDock.jsx`
+- **Real-world usages found:** 3 across 3 files in 2 apps
+- **Weighted inbound:** 9★ across 3 edges — 3×3★
 - **Used in:** kol-foundry, kol-fxr
+- **Drawn by:** TypeScreenChrome
 
 ## Who depends on this
 
@@ -13,6 +17,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 3 | 1 | `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/pages/Editor.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Morph.jsx` |
 
 ## Import
@@ -30,10 +35,22 @@ From `kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx`:
             onChange={(id, keys) => setMotion((m) => ({ ...m, tracks: m.tracks.map((x) => (x.id === id ? { ...x, keys } : x)) }))} />
 ```
 
+From `kol-fxr/src/editor/pages/Editor.jsx`:
+
+```jsx
+<TimelineDock layers
+        tracks={rows}
+        time={c.t * c.loopSeconds}
+        duration={c.loopSeconds}
+        playing={c.playing}
+        loop={loop}
+        onSeek={(s) =>
+```
+
 From `kol-fxr/src/editor/pages/Morph.jsx`:
 
 ```jsx
-<TimelineDock variant="kolbox"
+<TimelineDock layers
       tracks={rows}
       title={currentPresetName || 'Untitled'}
       count={count}

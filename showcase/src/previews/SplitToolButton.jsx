@@ -9,17 +9,8 @@ const SHAPES = [
   { id: 'triangle', label: 'Triangle', icon: 'triangle' },
 ]
 
-/* Tool-palette row: the base quiet/pressed toggles are plain DS Buttons —
- * only the split variant-menu trigger needs the molecule. Every box in the row
- * is `size="md"` (32), and no call site names a glyph size: the pinned-square
- * ladder and the SOLO ladder decide both. This preview used to inline
- * `style={{ width: 28, height: 28, padding: 6 }}` + `iconSize={14}` on the
- * Buttons and let SplitToolButton default to its own 28 — three transcriptions
- * of an off-ladder box, in the reference a consumer copies. */
 export const sizes = ['md', 'xs', 'sm', 'lg']
 
-/* An ACTION fold with nothing selected: `disabled` disarms the trigger, the caret still opens it,
- * and the rows that do not apply are greyed, never hidden (SplitToolButtonFoldAlwaysOpens, 2026-10-13). */
 const ROTATE = [
   { id: 'rotate-left', label: 'Rotate 90° left', icon: 'rotate-left', shortcut: '⇧L', disabled: true },
   { id: 'rotate-right', label: 'Rotate 90° right', icon: 'rotate-right', shortcut: '⇧V', disabled: true },
@@ -64,11 +55,14 @@ export default function SplitToolButtonPreview({ size = 'md' }) {
             setTool('shape')
           }}
         />
-        <SplitToolButton size={size} variants={ROTATE} onTrigger={() => {}} disabled aria-label="Rotate" />
       </div>
       <span className="kol-helper-10 text-meta">
         tool: {tool} · shape: {shape}
       </span>
     </div>
   )
+}
+
+export function examples({ size = 'md' }) {
+  return <SplitToolButton size={size} variants={ROTATE} onTrigger={() => {}} disabled aria-label="Rotate" />
 }

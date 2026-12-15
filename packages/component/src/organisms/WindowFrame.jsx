@@ -2,10 +2,6 @@ import { useState } from 'react'
 import { ModalDialog } from '../molecules/Modal.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 
-/* WindowFrame — the one tool window, lifted from kol-fxr (editor/shell/windows/WindowFrame.jsx, plan-2026-12-08-ds-owns-the-ui
-   3.2). A ModalDialog that does not block, movable by its header; the header holds the title and its kind, then `actions`;
-   the body is three columns, the steps list at the left (when `steps` has any), the controls (children) and the preview
-   (`aside`); the footer is the caller's. 880 by 656 (`--kol-window-frame-w`, `-h`). */
 export const THIN_SCROLL = '[&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-(--kol-ui-line)'
 
 function Steps({ steps, step, onStep, params }) {
@@ -18,8 +14,6 @@ function Steps({ steps, step, onStep, params }) {
   )
 }
 
-/* `dock` (rows): a window that edits the selection opens beside the right rail: its right edge 8 from the rail's left,
-   its top on the first of `rows` found among the Effects rows (else the Effects section) */
 const dockAt = (rows = []) => {
   const rail = document.querySelector('[data-rail="right"]')
   if (!rail) return undefined

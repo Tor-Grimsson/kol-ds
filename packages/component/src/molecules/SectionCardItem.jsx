@@ -66,9 +66,6 @@ export default function SectionCardItem({
   const [viewRef, attention] = useInViewAttention(coarse && coarseReveal === 'in-view')
 
   const isSvgUrl = typeof visual === 'string' && visual.endsWith('.svg')
-  /* TEXT-ONLY (FoundrySpecimenSections, 2026-08-27): no `visual` = a title +
-   * description tile — the frame and hover of kol-website's .feature-card, no
-   * 96px icon fallback. Hover only, never a persistent selected state. */
   const textOnly = visual == null
   const bg = backgroundColor ?? (textOnly ? 'bg-transparent' : 'bg-surface-primary')
 
@@ -79,17 +76,6 @@ export default function SectionCardItem({
     '16/9': 'aspect-video',
     '1/1': 'aspect-square',
   }
-  /* A MEDIA BOX MAY NOT RESOLVE TO ZERO HEIGHT (CardFeatureVisualCollapses,
-   * kol-website 2026-08-31). With no ratio the box was `flex-1` and nothing
-   * else — `flex: 1 1 0%`, basis ZERO, so its own content contributed nothing
-   * and its height was donated entirely by the parent. Where no ancestor
-   * supplies a definite height it resolves to 0 and the card silently drops to
-   * title + subtitle: no broken image, no failed request, just a short card and
-   * a reader who never learns a visual was meant to be there. Reported from a
-   * real iPhone; not reproducible on this machine in any of the three engines,
-   * which is exactly what a donated-height collapse looks like.
-   * 3/2 is the geometry those cards already render at (316 wide → 211 tall at
-   * 390), so nothing moves where it currently works. */
   const aspectClass = aspectClasses[imageAspectRatio] || 'aspect-[3/2]'
 
   const content = textOnly ? (
@@ -107,15 +93,10 @@ export default function SectionCardItem({
         {icon && <IconLoader name={icon} size={16} className="shrink-0" />}
       </div>
 
-      {/* kol-card-feature-visual: zooms on card hover (chrome in kol-theme —
-        * CardFeatureHoverZoom 2026-08-12); all three visual forms ride the same
-        * wrapper, reduced-motion opts out. The AMOUNT is `zoom`, published as
-        * `--kol-card-feature-zoom` and defaulting to the shipped 1.03. */}
       <div className={`kol-card-feature-visual w-full flex-auto flex items-center justify-center overflow-hidden ${aspectClass}`.trim()}>
         {visual ? (
           typeof visual === 'string' ? (
             isSvgUrl ? (
-              /* currentColor line-art: the SVG paints as a mask over bg-current */
               <div
                 className="w-full h-full bg-current rounded"
                 style={{
@@ -149,8 +130,6 @@ export default function SectionCardItem({
     </>
   )
 
-  /* the card publishes the amount; the theme rule reads it with 1.03 as the
-   * fallback, so a card that sets nothing renders exactly as it always did */
   const rootStyle = zoom != null ? { ...style, '--kol-card-feature-zoom': zoom } : style
 
   const baseClasses = textOnly

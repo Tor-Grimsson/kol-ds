@@ -6,7 +6,7 @@ import NavRow from '../molecules/NavRow.jsx'
 import RailHeader from '../molecules/RailHeader.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
 import Rail from './Rail.jsx'
-import { LabeledControlSection } from './SettingsPanel.jsx'
+import {LabeledControlSection } from './SettingsPanel.jsx'
 
 /**
  * RailModules — A rack's module browser rail. kol-fxr's Monitor left Rail (its plan 61 W6), lifted 2026-12-09
@@ -26,8 +26,6 @@ const VIEWS = [{ value: 'edit', label: 'Edit' }, { value: 'rack', label: 'Rack' 
 const title = (s) => s[0].toUpperCase() + s.slice(1)
 const used = (row) => row.modules.reduce((s, m) => s + m.hp, 0)
 
-/* a list row with a button at its end: NavRow is itself a button, so the button lies over the row's end and the row
-   keeps a space for it */
 export function RowAction({ action, space = 'w-6', active, ...row }) {
   return (
     <div className="relative">
@@ -37,14 +35,12 @@ export function RowAction({ action, space = 'w-6', active, ...row }) {
   )
 }
 
-/* the parked shelf's module height in the Rail */
 const SHELF_H = 160
 
 export default function RailModules({ modules, rows, caseHp, totalHp, defs = {}, categories = [], hpToPx, menu, onSetCaseHp, onReturn, onDelete, onAddRow, onRemoveRow, onSetRowHeight, onAddModule }) {
   const [view, setView] = useState('library')
   const [searchText, setSearchText] = useState('')
   caseHp ??= totalHp
-  /* a module's drawn size at 1x: its HP wide, its U tall (the rack's own aspect) */
   const nativeSize = (hp, u) => {
     const w = hpToPx(hp)
     return { w, h: (w * totalHp) / (hp * (u === 1 ? 12 : 4)) }
@@ -102,7 +98,7 @@ export default function RailModules({ modules, rows, caseHp, totalHp, defs = {},
                     </div>
                   )
                 })}
-                {mods.length === 0 && <span className="font-mono text-[12px] leading-4 text-surface-on-primary">Empty</span>}
+                {mods.length === 0 && <span className="font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[12px] leading-4 text-surface-on-primary">Empty</span>}
               </LabeledControlSection>
             )
           })}
@@ -110,14 +106,13 @@ export default function RailModules({ modules, rows, caseHp, totalHp, defs = {},
 
         {view === 'edit' && <>
           <LabeledControlSection variant="editor" label="Case">
-            {/* the case width, edited here; never narrower than what is mounted: the rack clamps */}
             <LabeledControl horizontal label="Case">
               <Input size="sm" value={String(caseHp)} suffix="HP" inputMode="numeric" aria-label="Case width" onCommit={(v) => onSetCaseHp?.(v)} />
             </LabeledControl>
             {rows?.map((row, i) => (
               <LabeledControl horizontal key={row.id} label={`Row ${i + 1}`}>
                 <Button onClick={() => onSetRowHeight?.(row.id, row.height === '1u' ? '3u' : '1u')}>{row.height.toUpperCase()}</Button>
-                <span className="font-mono text-[12px] leading-4 text-surface-on-primary">{used(row)}hp</span>
+                <span className="font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[12px] leading-4 text-surface-on-primary">{used(row)}hp</span>
                 {rows.length > 1 && <Button iconOnly="x" aria-label="Remove row" onClick={() => onRemoveRow?.(row.id)} />}
               </LabeledControl>
             ))}
@@ -127,7 +122,7 @@ export default function RailModules({ modules, rows, caseHp, totalHp, defs = {},
             </div>
           </LabeledControlSection>
           <LabeledControlSection variant="editor" label="Parked">
-            {modules.length === 0 && <span className="font-mono text-[12px] leading-4 text-surface-on-primary">Nothing parked</span>}
+            {modules.length === 0 && <span className="font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[12px] leading-4 text-surface-on-primary">Nothing parked</span>}
             {modules.length > 0 && (
               <div className="flex flex-wrap gap-1">
                 {modules.map((mod) => {
@@ -142,8 +137,6 @@ export default function RailModules({ modules, rows, caseHp, totalHp, defs = {},
                       data-parked-id={mod.id}
                       onClick={() => onReturn(mod.id)}
                       onContextMenu={(e) => menu?.openAt(e, { mod, parked: true })}
-                      /* a parked module is a picture you press to return; `transform`, not `zoom`: the module lays out at
-                         its native size and its canvases measure it, the scale is paint-only */
                       className="group relative shrink-0 cursor-pointer opacity-80 transition-opacity hover:opacity-100"
                       style={{ width: w * k, height: SHELF_H }}
                     >

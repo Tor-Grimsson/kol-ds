@@ -3,7 +3,7 @@ import { CanvasZoomContext } from '../hooks/canvasZoom.js'
 
 /* taxonomy-ok: canvas chrome beside SelectionOverlay — one inline svg of outline, frame and handles, no KOL part nested */
 /**
- * OverlaySoftforms — form-edit chrome over a 2D Soft Forms layer, from kol-fxr's
+ * OverlaySoftforms — Edit chrome over a Soft Forms layer. form-edit chrome over a 2D Soft Forms layer, from kol-fxr's
  * `editor/compose/SoftformsHandleOverlay.jsx` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.14): a dashed accent outline
  * at half strength round the layer (the press surface: pick a form, drag to move it), and the selected form's frame, a
  * 1.5 px accent polygon, a stem from its top edge to an accent rotate knob, and four 10 px white corner squares. Lines
@@ -17,7 +17,7 @@ import { CanvasZoomContext } from '../hooks/canvasZoom.js'
  * @param {Function} onPointerMove  (event)
  * @param {Function} onPointerUp  (event)
  */
-const HANDLE = 10 /* stage px at zoom 1 */
+const HANDLE = 10
 
 export default function OverlaySoftforms({ box, frame, dragging, onPointerDown, onPointerMove, onPointerUp }) {
   const zoom = useContext(CanvasZoomContext)
@@ -48,7 +48,6 @@ export default function OverlaySoftforms({ box, frame, dragging, onPointerDown, 
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
       >
-        {/* mode outline */}
         <rect
           x={0} y={0} width={w} height={h} fill="none"
           stroke={accent} strokeOpacity="0.5" strokeWidth={stroke}

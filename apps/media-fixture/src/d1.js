@@ -1,21 +1,3 @@
-/* THE FAKE D1 — olina's database beside the bucket, imagined (plan v2, 2026-09-26).
- *
- * What a bucket cannot hold: tags, favourites, the event log recents are read from,
- * and the person's view settings. One user, ever (user ruling) — so no person column, no
- * conflicts. Drafts are NOT here: they are browser memory, the DS keeps them (ruling, same day).
- *
- * The tables, as olina would declare them:
- *   file_tags     (file_id, tag)                   → Map file id → tags
- *   file_meta     (file_id, favourite)             → Set of favourite file ids
- *   folder_meta   (bucket, path, tags, favourite)  → Map `${bucket}:${path}` → { tags, favourite }
- *   events        (at, bucket, kind, file_id?, path?) → array, newest last
- *   settings      (bucket, json)                   → browser storage, so it survives a reload the
- *                                                     way a D1 row does; everything else resets with
- *                                                     the bucket, since its rows point into it
- *   tool_settings (tool, json)                     → a tool's own preferences (the editor's), keyed
- *                                                     by tool, not bucket — browser storage, same reason
- *
- * Synchronous, like the bucket; the client makes it async. */
 
 import { SEED_TAGS, SEED_D1 } from './seed.js'
 
@@ -50,13 +32,11 @@ export function reset({ idOf }) {
   events.sort((a, b) => a.at.localeCompare(b.at))
 }
 
-// ── file_tags · file_meta ────────────────────────────────────────────────
 export const tagsOfFile = (id) => [...(fileTags.get(id) ?? [])]
 export function setFileTags(id, tags) { const t = normalizeTags(tags); if (t.length) fileTags.set(id, t); else fileTags.delete(id); return t }
 export const isFavourite = (id) => favourites.has(id)
 export function setFavourite(id, on) { if (on) favourites.add(id); else favourites.delete(id); return !!on }
 
-// ── folder_meta ──────────────────────────────────────────────────────────
 export function folderInfo(bucket) {
   const out = {}
   for (const [k, v] of folderMeta) if (k.startsWith(`${bucket}:`)) out[k.slice(bucket.length + 1)] = { tags: [...v.tags], favourite: !!v.favourite }
@@ -85,9 +65,6 @@ export function dropFiles(ids) {
   events = events.filter((e) => !e.fileId || !ids.includes(e.fileId))
 }
 
-// ── events ───────────────────────────────────────────────────────────────
-/* INTENTIONS, not interactions (olina's schema note): opened in Quick Look, opened in the editor,
- * saved, uploaded, created. Never a hover or a keystroke. */
 export function logEvent(bucket, kind, ref) {
   events.push({ at: new Date().toISOString(), bucket, kind, ...ref })
   if (events.length > 500) events = events.slice(-500)
@@ -107,12 +84,10 @@ export function recent(bucket, limit = 12) {
   return out
 }
 
-
-// ── settings ─────────────────────────────────────────────────────────────
 const SETTINGS_KEY = 'media-fixture.d1.settings'
 const readSettings = () => { try { return JSON.parse(globalThis.localStorage?.getItem(SETTINGS_KEY) ?? '{}') || {} } catch { return {} } }
-const writeSettings = (all) => { try { globalThis.localStorage?.setItem(SETTINGS_KEY, JSON.stringify(all)) } catch { /* private mode: this session only */ } }
-let memorySettings = null // node / no storage
+const writeSettings = (all) => { try { globalThis.localStorage?.setItem(SETTINGS_KEY, JSON.stringify(all)) } catch {   } }
+let memorySettings = null
 export function loadSettings(bucket) {
   const all = globalThis.localStorage ? readSettings() : (memorySettings ?? {})
   return all[bucket] ?? null
@@ -124,7 +99,6 @@ export function saveSettings(bucket, settings) {
   return settings
 }
 
-// ── tool settings (tool, json) — a tool's preferences, not a bucket's (2026-09-27) ──
 const TOOL_SETTINGS_KEY = 'media-fixture.d1.tool_settings'
 let memoryToolSettings = {}
 const readTools = () => {
@@ -135,7 +109,7 @@ export const loadToolSettings = (tool) => readTools()[tool] ?? null
 export function saveToolSettings(tool, settings) {
   const all = readTools()
   if (settings === null) delete all[tool]; else all[tool] = settings
-  if (globalThis.localStorage) { try { globalThis.localStorage.setItem(TOOL_SETTINGS_KEY, JSON.stringify(all)) } catch { /* private mode: this session only */ } }
+  if (globalThis.localStorage) { try { globalThis.localStorage.setItem(TOOL_SETTINGS_KEY, JSON.stringify(all)) } catch {   } }
   else memoryToolSettings = all
   return settings
 }

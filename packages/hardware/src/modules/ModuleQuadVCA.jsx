@@ -9,7 +9,6 @@ import FlipToggle from '../switches/FlipToggle.jsx'
 
 const CHS = [1, 2, 3, 4]
 
-// Extract a single 0-1 intensity value from any signal for the LED indicator.
 function signalIntensity(sig) {
   if (!sig) return 0
   if (sig.type === 'scalar') return Math.min(1, Math.abs(sig.value) / 100)
@@ -22,7 +21,6 @@ function signalIntensity(sig) {
   return 0
 }
 
-// Shared rAF loop for channel LEDs — throttled to ~15fps, dirty-checked
 const ledCallbacks = new Set()
 let ledRafId = null
 let ledFrame = 0
@@ -40,8 +38,6 @@ function stopLedLoop() {
   if (ledRafId != null) { cancelAnimationFrame(ledRafId); ledRafId = null }
 }
 
-// LED bound to a signal ref — brightness tracks signal intensity.
-// The palette green, the same one LED's 'green' resolves to.
 function SignalLED({ signalRef }) {
   const divRef = useRef(null)
   useEffect(() => {
@@ -90,8 +86,6 @@ function Channel({ ch, level, atten, curve, boost,
       display: 'flex', alignItems: 'center', gap: 6, paddingBlock: 8, paddingInline: 6,
       borderBottom: ch < 4 ? 'var(--kol-hw-line) solid var(--kol-fg-08)' : 'none',
     }}>
-      {/* Left cluster: CV jack (sm), CV LED and CV atten knob.
-          LED reflects the CV arriving at this channel's CV jack — not the output. */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
         <LabeledJack {...kit} type="in" port={`cv${ch}`} moduleId={id} active={cvConn} signalRef={cvRef} size="sm" />
         <SignalLED signalRef={cvRef} />
@@ -100,7 +94,6 @@ function Channel({ ch, level, atten, curve, boost,
 
       <DashedSpacer />
 
-      {/* Middle column: BOOST (LED + flip toggle row) above response row */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, paddingTop: 6 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
           <LED active={boost} color="red" size="sm" />
@@ -115,7 +108,6 @@ function Channel({ ch, level, atten, curve, boost,
 
       <DashedSpacer />
 
-      {/* Right: LEVEL big knob with channel label below */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2 }}>
         <Knob value={level} onChange={onLevelChange} size="lg" />
         <span className="kol-hw-label text-fg-32" style={{
@@ -125,10 +117,6 @@ function Channel({ ch, level, atten, curve, boost,
     </div>
   )
 }
-
-/* THE QUADVCA MODULE'S FACE, from kol-fxr's `src/monitor/modules/math/QuadVCAModule.jsx` (`QuadVCAPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the engine,
- * the state and the patching. */
 
 /**
  * ModuleQuadVCA — The body of the QuadVCA module. 4-channel polymorphic voltage-controlled amplifier 14HP 3U. Modelled on Intellijel Quad VCA — per-channel CV attenuverter, response curve knob, boost switch, level knob. Handles scalar + points + color + pen signals: gain scales the value / opacity / alpha as appropriate. Output normalling: unpatched OUT N sums into OUT N+1 (patch only OUT 4 for a 4-channel mix). CV chain: CV1 normalises to CV2/3/4 when those are unpatched. Design doc: .kol/llm-plan/04-quad-vca-dev.md
@@ -159,7 +147,6 @@ export default function ModuleQuadVCA({ levels, attens, curves, boosts, id, onLe
       display: 'flex', flexDirection: 'column',
       height: '100%', gap: 4,
     }}>
-      {/* Channels — flex:1, distribute vertically */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
         {CHS.map((ch) => (
           <Channel
@@ -179,7 +166,6 @@ export default function ModuleQuadVCA({ levels, attens, curves, boosts, id, onLe
 
       <Divider className="px-2" />
 
-      {/* ABCD-style in/out matrix — adapted from AttenuatorModule */}
       <div style={{
         display: 'inline-grid',
         gridTemplateColumns: 'repeat(4, auto)',

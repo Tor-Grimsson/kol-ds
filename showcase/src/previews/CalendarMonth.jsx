@@ -2,7 +2,6 @@ import { CalendarMonth } from '@kolkrabbi/kol-component'
 
 export const stage = 'full'
 
-/* a month of weeks — what runs across them split at each week's edge, today on the disc */
 export default function CalendarMonthPreview() {
   return (
     <CalendarMonth className="w-full max-w-[1328px]" month="2026-11" today="2026-11-03" onSelect={() => {}}

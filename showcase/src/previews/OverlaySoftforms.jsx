@@ -1,7 +1,5 @@
 import { OverlaySoftforms } from '@kolkrabbi/kol-component'
 
-/* Form-edit chrome over a Soft Forms layer (kol-fxr's, plan-2026-12-09-fxr-forks-home 3.14): the dashed outline and the
-   picked form's frame, stem and rotate knob, in the layer's px */
 export default function OverlaySoftformsPreview() {
   const frame = { corners: [{ x: 140, y: 60 }, { x: 260, y: 60 }, { x: 260, y: 180 }, { x: 140, y: 180 }], rotate: { x: 200, y: 30 } }
   return (

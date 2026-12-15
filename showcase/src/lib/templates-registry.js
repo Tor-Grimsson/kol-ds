@@ -18,8 +18,6 @@ const fileEntry = (key) => {
   return mod && { name: `template-${key}`, Component: mod.default, Card: null, source: sources[path], stage: mod.stage || 'full', variants: null, tones: null, sizes: null, states: null, picker: null, frame: mod.frame || false }
 }
 
-/* the header styles a template can carry — the three the apps use (two the Hub/Shell's, one external) and
- * the site's two */
 export const HEADERS = {
   'page-header': { label: 'PageHeader', from: 'kol-component', kind: 'Hub / Shell', note: 'the masthead: a title and one line, actions at the right' },
   'filters-row': { label: 'ContentFilters title row', from: 'kol-component', kind: 'Hub / Shell', note: 'title · filter · search, the page controls at the right, under a PageHeader' },

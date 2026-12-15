@@ -20,7 +20,6 @@ const OUT = join(REPO, '_local/tmp/450-figma-tokens')
 
 const TOKEN_FILES = ['kol-base-tokens.css', 'kol-color.css', 'kol-opacity.css', 'kol-opaque.css', 'kol-typography.css', 'kol-typography-mono.css', 'kol-design-tokens.css']
 const TYPE_FILES = ['kol-type-mono-classes.css', 'kol-typography.css', 'kol-type-roles.css']
-// Figma has nothing to attach these to (plan 1.2).
 const SKIP = /^--kol-(z|transition|ease)(-|$)/
 
 const walk = (dir, out = []) => {
@@ -32,8 +31,7 @@ const walk = (dir, out = []) => {
   return out
 }
 
-// ── what is defined ───────────────────────────────────────────────────────────
-const defs = new Map() // name → { file, line, raw }
+const defs = new Map()
 for (const f of TOKEN_FILES) {
   readFileSync(join(THEME, f), 'utf8').split('\n').forEach((l, i) => {
     const m = l.match(/^\s*(--kol-[a-z0-9-]+)\s*:\s*([^;]+);/)
@@ -41,17 +39,14 @@ for (const f of TOKEN_FILES) {
   })
 }
 
-// ── what is read ──────────────────────────────────────────────────────────────
 const pkgSrc = readdirSync(join(REPO, 'packages')).flatMap((p) => {
   try { return walk(join(REPO, 'packages', p, 'src')) } catch { return [] }
 })
 const themeReaders = readdirSync(THEME).filter((f) => /^kol-(components-.*|type-roles|utilities)\.css$/.test(f)).map((f) => join(THEME, f))
 const corpus = [...pkgSrc, ...themeReaders].map((f) => readFileSync(f, 'utf8')).join('\n')
 
-// A token is read as var(--kol-x) or through a utility class (text-fg-64, bg-oq-08 …).
 const isRead = (name) => new RegExp(`(?<![a-z0-9-])(--kol-)?${name.slice(6).replace(/[-]/g, '\\-')}(?![a-z0-9-])`).test(corpus)
 const used = new Set([...defs.keys()].filter((n) => !SKIP.test(n) && isRead(n)))
-// A used alias keeps its target.
 for (let grew = true; grew;) {
   grew = false
   for (const n of [...used]) for (const [, t] of (defs.get(n)?.raw ?? '').matchAll(/var\((--kol-[a-z0-9-]+)/g)) {
@@ -59,14 +54,12 @@ for (let grew = true; grew;) {
   }
 }
 
-// ── type classes ──────────────────────────────────────────────────────────────
 const typeClasses = new Set()
 for (const f of TYPE_FILES) for (const [, c] of readFileSync(join(THEME, f), 'utf8').matchAll(/^\.(kol-(?:mono|helper|sans|prose|doc|card)-[a-z0-9-]+)\s*[,{]/gm)) typeClasses.add(c)
 const jsx = pkgSrc.filter((f) => /\.jsx?$/.test(f)).map((f) => readFileSync(f, 'utf8')).join('\n')
 const usedType = [...typeClasses].filter((c) => new RegExp(`(?<![a-z0-9-])${c}(?![a-z0-9-])`).test(jsx))
 const PROSE_TAGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'li', 'code', 'blockquote']
 
-// ── computed values ───────────────────────────────────────────────────────────
 const browser = await chromium.launch()
 const page = await browser.newPage()
 const html = join(OUT, 'probe.html')
@@ -101,7 +94,6 @@ const light = await read('light')
 const dark = await read('dark')
 await browser.close()
 
-// ── write ─────────────────────────────────────────────────────────────────────
 const tokens = {}
 for (const n of [...used].sort()) {
   const alias = defs.get(n).raw.match(/^var\((--kol-[a-z0-9-]+)\)$/)?.[1]

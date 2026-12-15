@@ -5,7 +5,7 @@ import { floatSurfaceClass } from '../utilities/tone.js'
 /* taxonomy-ok: molecule — Header (molecule) in the header slot over a body and a footer slot; the float module every float Rail is drawn on */
 
 /**
- * RailFloat (was `FloatModule`, renamed 2026-11-12; the old name stays a deprecated alias) — the one float Rail shell (plan-2026-11-12-float-system W4.1; the user: *"why arent all rails in the same
+ * RailFloat (was `FloatModule`, renamed 2026-11-12; the old name dropped 2026-12-12) — the one float Rail shell (plan-2026-11-12-float-system W4.1; the user: *"why arent all rails in the same
  * shell? also the floating nav?? because it should ALSO have a collapsed state"*). Three slots on the float surface at the
  * sheet radius (plan-2026-11-12-float-rails-figma W4.1, his approved tree):
  *

@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-hardware`
 - **Category:** indicators
-- **Real-world usages found:** 37 across 18 files in 3 apps
-- **Weighted inbound:** 58★ across 18 edges — 4×4★ · 14×3★
-- **Used in:** kol-fxr, kol-mirror, kol-monitor
+- **Family:** Hardware
+- **Tags:** `family/hardware` `used-by/kol-mirror` `used-by/kol-monitor`
+- **Real-world usages found:** 26 across 13 files in 2 apps
+- **Weighted inbound:** 42★ across 13 edges — 3×4★ · 10×3★
+- **Used in:** kol-mirror, kol-monitor
+- **Drawn by:** ModuleClock, ModuleMaths, ModuleNoise, ModuleQuadVCA, ModuleSequencer, which reach kol-fxr
 
 ## Who depends on this
 
@@ -12,19 +15,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 6 | `kol-fxr/src/monitor/modules/math/MathsModule.jsx` |
 | 4 | 6 | `kol-monitor/src/modules/math/MathsModule.jsx` |
 | 4 | 6 | `kol-monitor/src/pages/dev/ModuleDesignPage.jsx` |
 | 4 | 3 | `kol-mirror/src/components/hall-of-mirrors/MasterModule.jsx` |
-| 3 | 2 | `kol-fxr/src/monitor/modules/generators/NoiseModule.jsx` |
 | 3 | 2 | `kol-monitor/src/modules/generators/NoiseModule.jsx` |
-| 3 | 1 | `kol-fxr/src/monitor/modules/control/ClockModule.jsx` |
-| 3 | 1 | `kol-fxr/src/monitor/modules/control/SequencerModule.jsx` |
-| 3 | 1 | `kol-fxr/src/monitor/modules/math/QuadVCAModule.jsx` |
 | 3 | 1 | `kol-mirror/src/components/hall-of-mirrors/FxUnit.jsx` |
 | 3 | 1 | `kol-mirror/src/components/hall-of-mirrors/RecorderUnit.jsx` |
 | 3 | 1 | `kol-mirror/src/components/hall-of-mirrors/RoutingMatrix.jsx` |
-| … | | _6 more_ |
+| 3 | 1 | `kol-mirror/src/components/hall-of-mirrors/TrailUnit.jsx` |
+| 3 | 1 | `kol-mirror/src/components/hall-of-mirrors/modules/ModuleFrame.jsx` |
+| 3 | 1 | `kol-mirror/src/components/mixer/ChannelMaster.jsx` |
+| 3 | 1 | `kol-monitor/src/modules/control/ClockModule.jsx` |
+| 3 | 1 | `kol-monitor/src/modules/control/SequencerModule.jsx` |
+| … | | _1 more_ |
 
 ## Import
 
@@ -48,16 +51,10 @@ From `kol-mirror/src/components/hall-of-mirrors/FxUnit.jsx`:
                   />
 ```
 
-From `kol-fxr/src/monitor/modules/control/SequencerModule.jsx`:
+From `kol-monitor/src/modules/control/SequencerModule.jsx`:
 
 ```jsx
 <LED active={true} size="sm" color={ledColor(gates[globalIdx], globalIdx === currentStep)} />
-```
-
-From `kol-monitor/src/modules/control/ClockModule.jsx`:
-
-```jsx
-<LED active={clockPulse} color="yellow" />
 ```
 
 From `kol-mirror/src/components/hall-of-mirrors/MasterModule.jsx`:
@@ -82,4 +79,10 @@ From `kol-mirror/src/components/hall-of-mirrors/TrailUnit.jsx`:
             size="md"
             onClick={() => onFeedbackChange({ ...feedback, enabled: !feedback?.enabled })}
           />
+```
+
+From `kol-mirror/src/components/hall-of-mirrors/MasterModule.jsx`:
+
+```jsx
+<LED active={fxItem.enabled} size="md" onClick={() => update({ enabled: !fxItem.enabled })} />
 ```

@@ -1,7 +1,7 @@
 /* taxonomy-ok: canvas chrome beside SelectionOverlay — inline-styled dots and an svg of lines, no KOL part nested */
 /**
- * OverlayGradientHandles — a gradient's direction on the canvas, from kol-fxr's `editor/compose/GradientHandles.jsx`
- * (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.14), Figma's: the start dot (filled with the accent), the first axis's end
+ * OverlayGradientHandles — A gradient's direction on the canvas. a gradient's direction on the canvas, from kol-fxr's `editor/compose/GradientHandles.jsx`
+ * (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.14): the start dot (filled with the accent), the first axis's end
  * and, but for a linear gradient, the second axis's end, each a 10 screen px dot on a 1 px accent ring, with a white
  * line from the start to each end. Draws only: the host maps the gradient's handles onto the layer, in the same stage
  * px as SelectionOverlay, and owns the drag.
@@ -11,7 +11,7 @@
  * @param {string}   [layerId]  set on each dot as `data-layer-id`, so a press there counts as the layer's
  * @param {Function} onDotDown  (index, event) a press on a dot
  */
-const DOT = 10 /* screen px */
+const DOT = 10
 
 export default function OverlayGradientHandles({ points, scale, layerId, onDotDown }) {
   const px = 1 / scale

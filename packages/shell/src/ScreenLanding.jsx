@@ -5,9 +5,7 @@ import AppCarousel from './AppCarousel.jsx'
 
 /* taxonomy-ok: organism — a whole screen, the carousel and its four corners */
 
-/* the ground: the panel's neutral grey washed 45% with black, so the cards stand off it; neutral, never the theme's
-   green-cast ground */
-const GROUND = 'bg-[color-mix(in_srgb,black_45%,var(--kol-surface-secondary))]!'
+const GROUND = 'bg-[color-mix(in_srgb,var(--kol-color-ab-black)_45%,var(--kol-surface-secondary))]!'
 
 /**
  * ScreenLanding — The landing. kol-fxr's ScreenLanding (plan 63 8.1; lifted 2026-12-09, plan-2026-12-08-ds-owns-the-ui
@@ -52,7 +50,7 @@ export default function ScreenLanding({ items = [], onOpen, groups = [], crumb =
         <ToolRailSlot variant="action" filled icon="chevron-left" iconSize={12} label="Previous" join="right" onClick={() => api.current?.step(-1)} />
         <ToolRailSlot variant="action" filled icon="chevron-right" iconSize={12} label="Next" join="left" onClick={() => api.current?.step(1)} />
       </div>
-      <div className="absolute right-5 bottom-5 z-20 flex h-8 max-w-[60vw] items-center gap-2 font-mono text-[11px] leading-4 whitespace-nowrap text-oq-64 antialiased" data-landing-crumb>
+      <div className="absolute right-5 bottom-5 z-20 flex h-8 max-w-[60vw] items-center gap-2 font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[11px] leading-4 whitespace-nowrap text-oq-64 antialiased" data-landing-crumb>
         {[...crumb, centre].filter(Boolean).map((part, i, all) => (
           <span key={i} className="flex min-w-0 items-center gap-2">
             {i > 0 && <span aria-hidden>/</span>}

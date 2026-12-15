@@ -8,17 +8,15 @@ The commerce / storefront system. Every row is a **public export** from `src/ind
 
 | Component | Layer | Role | Status |
 |-----------|-------|------|--------|
-| `ProductDetailLayout` | organism | Full product-detail apparatus — media gallery, price, quantity stepper, spec list, tab rows. Gained **opt-in** props (`editionOptions`, `shippingOptions`, `computePrice`, `renderActions`) for the size/edition→price matrix; old API unchanged | core (enhanced) |
 | `DiagonalMarqueeRiver` | organism | gsap diagonal marquee of editions (tilted auto-scroll columns; click to select) | core |
 | `PriceDisplay` | atom | Formatted multi-currency price (primary + secondary) | core |
 | `PrintsGrid` | organism | Filterable storefront / collection grid (`ContentFilters` shell over `PrintGridCard`; optional `ctaSlot`) | new |
 | `PrintGridCard` | molecule | Product / edition card — A-paper (√2) aspect, 3D flip when active | new |
-| `PrintGridCardGsap` | molecule | River-column card variant (`forwardRef`, no flip) for the marquee | new |
 | `PrintBuyButton` | atom | Smart fulfillment CTA — Stripe / print-on-demand / "Coming Soon"; **all URLs injected via config**, zero hardcoded links | new |
 
 ### Not shipped here (by design)
 
-- **`ScrollDriftGallery`** ("The Drift" scroll gallery) — reuse the generic engine from `@kolkrabbi/kol-content`, composed with a prints `renderCard` (e.g. `PrintGridCardGsap`). Not re-implemented here, to avoid a second near-identical gsap + ScrollTrigger river.
+- **`ScrollDriftGallery`** retired from kol-content on 2026-12-13 (nothing in the estate used it); the river hero is `DiagonalMarqueeRiver`.
 
 ## Data — `./data` subpath (demo fixture)
 

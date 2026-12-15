@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-print
 
+## 0.2.1 — 2026-12-13
+
+- Comments out: every comment the no-comments rule does not allow is gone (`docs/operations/11-development-rules/01-no-comments.md`); the code is unchanged.
+
 ## 0.2.0 — 2026-12-09
 
 - **Home is kol-ds-ui** (`packages/print`; plan-2026-12-09-folio-tickets-and-leftovers 1.3), moved from kol-branding `packages/kol-print` whole.

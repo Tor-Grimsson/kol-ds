@@ -2,12 +2,11 @@ import { useRef, useState } from 'react'
 
 /* taxonomy-ok: molecule — a bar and its stop thumbs, each a keyboard slider */
 
-/* a stop dragged this far off the bar (px, up or down) is let go on release */
 const OFF = 32
 
 /**
  * SliderStops — A gradient bar with draggable color stops. The stops of a gradient over the bar they make (SliderStopsGradient, kol-fxr 2026-12-03, his answer: the
- * gradient bar stands; Figma's stop row in the paint popover). Each stop is a keyboard slider; a press on the bar adds one,
+ * gradient bar stands; the stop row in the paint popover). Each stop is a keyboard slider; a press on the bar adds one,
  * a stop dragged more than 32 off the bar (with more than `min` stops) fades and is let go on release. Holds no state:
  * the host passes `stops` and answers the callbacks (the drag is live through `onChange`, `onCommit` ends a run).
  *

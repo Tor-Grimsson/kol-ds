@@ -6,7 +6,6 @@ export const stage = 'md'
 const WORDS = { preset: 'Preset', file: 'File', load: 'Load', save: 'Save', clear: 'Clear', export: 'Export', import: 'Import' }
 const OPTIONS = [{ value: 'init', label: 'init' }, { value: 'morph', label: 'morph' }]
 
-/* The Patch module's body in its 6HP 1U frame; the tabs switch between the presets and the files. */
 export default function ModulePatchPreview() {
   const [tab, setTab] = useState('preset')
   const [value, setValue] = useState('init')

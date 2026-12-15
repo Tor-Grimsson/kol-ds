@@ -2,10 +2,6 @@ import { useRef, useState } from 'react'
 import Carousel from '../molecules/Carousel.jsx'
 import MediaViewer from './MediaViewer.jsx'
 
-/* Drag-vs-click guard: DS Carousel owns Embla's drag physics but does NOT
- * forward a click-allowed signal, so a free-scroll drag that ends on a tile
- * would otherwise fire its onClick and open the viewer. This 5px pointer-move
- * threshold suppresses that click — self-contained, no Embla api needed. */
 const DRAG_THRESHOLD_SQ = 25
 
 /**

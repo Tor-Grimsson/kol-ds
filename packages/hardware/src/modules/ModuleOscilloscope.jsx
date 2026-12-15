@@ -1,12 +1,6 @@
-import { Input, Button, Divider, MenuItem, MenuDropdownItem } from '@kolkrabbi/kol-component'
+import { Input, Button, Divider, MenuItem, MenuRow } from '@kolkrabbi/kol-component'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 
-/* THE OSCILLOSCOPE MODULE'S FACE (Scope+), from kol-fxr's `src/monitor/modules/display/OscilloscopeModule.jsx`
- * (`OscPanel`, `NumField`, `RefDropdown`, `IconAction`; kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4). The body only:
- * the consumer lays it in its `ModuleFrame`, compiles the expression, draws the screen through `canvasRef` and hands in
- * the examples and the reference. */
-
-/* KOL's `Input` at the panel step; the numeric filter and the up and down nudge (shift for 10) are the field's */
 function NumField({ label, value, onChange }) {
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
@@ -36,7 +30,6 @@ function NumField({ label, value, onChange }) {
   )
 }
 
-/* KOL's `MenuItem` at the xs step: portal, flip, Escape and click-outside are the menu's; the groups are handed in */
 function RefDropdown({ label, groups, onSelect }) {
   return (
     <MenuItem label={label} size="xs" caret={false} buttonClassName="uppercase" panelStyle={{ maxHeight: 320, overflowY: 'auto' }}>
@@ -44,9 +37,9 @@ function RefDropdown({ label, groups, onSelect }) {
         <div key={group}>
           <div className="kol-hw-label text-fg-40" style={{ padding: '4px 8px 2px', textTransform: 'uppercase', letterSpacing: 'var(--kol-hw-title-ls)' }}>{group}</div>
           {items.map(([expr, desc], i) => (
-            <MenuDropdownItem key={`${group}-${i}`} size="xs" disabled={expr == null} onClick={() => onSelect(expr)} shortcut={<span className="text-fg-40">{desc}</span>}>
+            <MenuRow key={`${group}-${i}`} size="xs" disabled={expr == null} onClick={() => onSelect(expr)} shortcut={<span className="text-fg-40">{desc}</span>}>
               {expr ?? '—'}
-            </MenuDropdownItem>
+            </MenuRow>
           ))}
         </div>
       ))}
@@ -59,7 +52,7 @@ function IconAction({ label, onClick }) {
 }
 
 /**
- * ModuleOscilloscope — The body of the Oscilloscope (Scope+) module. The expression field with its Ex and Ref menus,
+ * ModuleOscilloscope — The Oscilloscope module's body. The body of the Oscilloscope (Scope+) module. The expression field with its Ex and Ref menus,
  * the screen, Fit, polarity and Reset, the Min, Max, Sec and Ofs fields, then the A, B and reset inputs and the
  * output.
  *
@@ -84,19 +77,16 @@ export default function ModuleOscilloscope({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', padding: '4px', gap: 0 }}>
 
-      {/* 1. Text input + reference dropdowns */}
       <div style={{ paddingBottom: 8, flexShrink: 0, display: 'flex', gap: 4, alignItems: 'center' }}>
         <Input size="xs" variant="outline" className="flex-1" value={expr} onCommit={onExprChange} placeholder="empty = passthrough input A" />
         <RefDropdown label="Ex" groups={[{ group: 'Examples', items: examples }]} onSelect={onExprChange} />
         <RefDropdown label="Ref" groups={groups} onSelect={onExprChange} />
       </div>
 
-      {/* 2. Canvas — flex-1 */}
       <div className="border border-fg-08" style={{ flex: 1, minHeight: 80, background: 'var(--kol-ctl-hw-well)', borderRadius: 2, position: 'relative', overflow: 'hidden' }}>
         <canvas ref={canvasRef} width={400} height={160} style={{ width: '100%', height: '100%' }} />
       </div>
 
-      {/* 3. Fit / polarity / Reset row */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: 16, paddingTop: 2 }}>
         <IconAction label="Fit" onClick={onFit} />
         <IconAction label={polarityLabel} onClick={onPolarity} />
@@ -105,7 +95,6 @@ export default function ModuleOscilloscope({
 
       <Divider className="py-2" />
 
-      {/* 4. Min / Max / Sec / Ofs */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: 24 }}>
         <NumField label="Min" value={vmin} onChange={onVminChange} />
         <NumField label="Max" value={vmax} onChange={onVmaxChange} />
@@ -113,7 +102,6 @@ export default function ModuleOscilloscope({
         <NumField label="Ofs" value={ofs} onChange={onOfsChange} />
       </div>
 
-      {/* 8. Jacks */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 8, flexShrink: 0 }}>
         <div style={{ display: 'flex', gap: 6 }}>
           <LabeledJack jackComponent={jack} type="in" port="a" moduleId={id} active={aConn} signalRef={aRef} label="a" />

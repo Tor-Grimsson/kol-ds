@@ -10,10 +10,14 @@ const tiles = (n, prefix) =>
 export default function AssetGridPreview() {
   return (
     <div className="flex w-full flex-col gap-8">
-      {/* Default — 3 columns, gap-4 */}
       <AssetGrid>{tiles(6, 'photo')}</AssetGrid>
+    </div>
+  )
+}
 
-      {/* 4 columns, tighter gap */}
+export function examples() {
+  return (
+    <div className="flex w-full flex-col gap-8">
       <AssetGrid cols={4} gap="gap-2">{tiles(4, 'icon')}</AssetGrid>
     </div>
   )

@@ -8,7 +8,6 @@ const ROWS = [
   { prop: 'disabled', type: 'boolean', def: 'false', desc: 'Blocks `onClick` and dims the control.' },
 ]
 
-/* The props table: Prop · Type · Default · Description. */
 export default function DocTablePreview() {
   return <DocTable rows={ROWS} />
 }

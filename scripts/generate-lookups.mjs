@@ -21,11 +21,9 @@ import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const theme = (f) => readFileSync(join(root, 'packages/theme', f), 'utf8')
-/* writes wait for the end: a crash part way leaves every lookup as it was (2026-12-08, a crashed run had rewritten three) */
 const pending = []
 const docPath = (f) => join(root, 'docs/documentation/01-foundations', f)
 const out = (f, s) => pending.push([docPath(f), s])
-/* a lookup keeps the dates it has; `updated` moves only when a run changes the file (the flush at the end) */
 const datesOf = (f, fallback) => {
   const old = existsSync(docPath(f)) ? readFileSync(docPath(f), 'utf8') : ''
   const d = (k) => old.match(new RegExp(`^${k}: (\\S+)$`, 'm'))?.[1] ?? fallback
@@ -36,8 +34,6 @@ const need = (arr, what) => {
   if (!arr.length) throw new Error(`generate-lookups: parsed 0 ${what} — the CSS shape changed`)
   return arr
 }
-
-/* ── parsers ──────────────────────────────────────────────────────────────── */
 
 /** every `--name: value;` inside the first block matching `selector` */
 const blockVars = (css, selector) => {
@@ -64,7 +60,7 @@ const classRules = (css, re) => {
     if (!re.test(sel)) continue
     const props = {}
     for (const d of m[2].matchAll(/([\w-]+)\s*:\s*([^;]+);/g)) props[d[1]] = d[2].trim()
-    rules[sel] = { ...rules[sel], ...props } /* a class declared twice is one class: later declarations add, not replace */
+    rules[sel] = { ...rules[sel], ...props }
   }
   return rules
 }
@@ -94,8 +90,6 @@ ${related.map((r) => `  - "${r}"`).join('\n')}
 > **Generated** by \`pnpm lookups\` from the theme CSS — every value below is
 > parsed, never typed. Edit the token, re-run, do not hand-edit this file.
 ` }
-
-/* ── colour ───────────────────────────────────────────────────────────────── */
 
 const base = theme('kol-base-tokens.css')
 const color = theme('kol-color.css')
@@ -174,21 +168,15 @@ ${table(['Token', 'Dark', 'Light'], uiState)}
 ${table(['Stop', ...rampNames.map((n) => n[0].toUpperCase() + n.slice(1))], rampRows)}
 `)
 
-/* ── typography ───────────────────────────────────────────────────────────── */
-
 const typo = theme('kol-typography.css')
 const monoCls = theme('kol-type-mono-classes.css')
 const roles = theme('kol-type-roles.css')
 
-/* the mono and helper classes read the type ramp's steps (`var(--kol-ramp-size-l6)`); the lookup prints the px */
 const rampTok = {}
 for (const m of typo.matchAll(/(--kol-ramp-[\w-]+):\s*([\d.]+px)/g)) rampTok[m[1]] = m[2]
 const ramp = (v) => v?.replace(/var\((--kol-ramp-[\w-]+)\)/g, (all, k) => rampTok[k] ?? all)
-/* a line height equal to the size is `1`, which is how the helper classes are described everywhere */
 const leading = (p) => { const lh = ramp(p['line-height']); return lh && lh === ramp(p['font-size']) ? '1' : lh ?? '—' }
-/* the per-size tracking knob (`--kol-tracking-NN`, 0 unless a theme sets it) is not the class's own tracking */
 const tracking = (v) => v?.replace(/^calc\((\S+) \+ var\(--kol-tracking-\d+, 0px\)\)$/, '$1') ?? '—'
-/* "8 T10, 10 L8, …": each class's px and the ramp step it reads */
 const steps = (o) => bySize(o).map(([s, p]) => `${s.match(/\d+/)[0]} ${p['font-size'].match(/ramp-size-(\w+)/)[1].toUpperCase()}`).join(', ')
 const typeRow = (sel, p) => [
   `\`${sel}\``,
@@ -226,6 +214,8 @@ The fault line decides which family you want: **\`kol-helper-*\` is
 \`line-height: 1\`** and takes single-line chrome only; everything else carries
 leading and takes anything that can wrap. See [[03-typography|type classes]].
 
+**Which sets follow the Style** (Default or Kolbox): \`kol-helper-*\`, \`kol-mono-*\`, \`kol-ui-*\` (but rail-title and brand) and \`kol-hw-*\` do, drawing mono on Default and Inter on Kolbox at the same sizes; the sans sets follow the font mode, not the Style. The measured table is in [[03-typography|type classes]].
+
 ## Mono
 
 ${table(cols, need(bySize(mono), 'mono classes').map(([s, p]) => typeRow(s, p)))}
@@ -249,6 +239,10 @@ ${table(cols, need(Object.entries(sans), 'sans classes').map(([s, p]) => typeRow
 ## Roles
 
 ${table(cols, need(Object.entries(roleCls), 'role classes').map(([s, p]) => typeRow(s, p)))}
+| \`.kol-hw-label\` | \`mono\` (kolbox: the ui label font) | \`8px\` (kolbox 11) | 1 | 500 | — | — |
+| \`.kol-hw-tip\` | \`mono\` (kolbox: the ui label font) | \`10px\` (kolbox 11) | 1 | 500 | — | — |
+| \`.kol-hw-head\` | \`mono\` (kolbox: the ui section font) | \`12px\` (kolbox 11) | 1 | 500 | — | — |
+| \`.kol-hw-read\` | \`mono\` (kolbox: the ui value font) | \`10px\` | the mono step's | 400 | — | — |
 
 The \`.kol-doc-*\` values above are the doc half only. Their \`.kol-prose\` twins (code block, inline code, table, table head, caption, footer), every \`.kol-prose\` and \`.kol-prose-*\` class and the \`.kol-sheet\` rules take size and line height from the [[15-type-ramp|type ramp]], one step per role as listed in [[17-type-sets|type sets]] (since 2026-11-14).
 
@@ -260,23 +254,17 @@ Mobile values. Display and \`heading-01\` step up at 768 and 1280 — see
 ${table(['Token', 'Mobile'], need(Object.entries(scaleTok), 'type tokens').map(([k, v]) => [`\`${k}\``, `\`${v}\``]))}
 `)
 
-
-/* ── opacity ──────────────────────────────────────────────────────────────── */
-
 const opacity = theme('kol-opacity.css')
 const opaque = theme('kol-opaque.css')
-/* the four inverse ladders, on the retirement ledger: still loaded, so still listed, each marked */
 const aliases = theme('kol-inverse-aliases.css')
 const RETIRED = ' (retired 2026-12-03, alias until 2027-01-02)'
 const retiredFams = new Set()
 
-/* the ink roles — each is an alias onto one numeric stop */
 const roleRows = need(
   [...opacity.matchAll(/^\s*(--kol-fg-(?:subtle|meta|body|lede|strong|shout|scream|emphasis|default)):\s*var\((--[\w-]+)\);/gm)],
   'ink roles',
 ).map((m) => [`\`${m[1]}\``, `\`${m[2]}\``])
 
-/* every ladder family and its stops, counted from the declarations */
 const famStops = {}
 for (const css of [opacity, opaque, aliases]) {
   for (const m of css.matchAll(/^\s*(--kol-(?:fg|oq)[a-z-]*?)-(\d{2,3})\s*:/gm)) {
@@ -340,21 +328,17 @@ variants on the standard and inverse tiers:
 ${utilFams.map((f) => `\`${f}-*\``).join(' · ')}
 `)
 
-/* ── sizes ────────────────────────────────────────────────────────────────── */
-
 const atoms = theme('kol-components-atoms.css')
 const mols = theme('kol-components-molecules.css')
 const SIZES = ['xs', 'sm', 'md', 'lg']
 const MONO = { xs: 8, sm: 12, md: 14, lg: 16 }
 
-/* the pinned heights are tokens now (`--kol-ctl-xs` → `--kol-ctl-22` → 22px); the first declaration is the fine-pointer one */
 const ctlTok = {}
 for (const m of base.matchAll(/^\s*(--kol-ctl-\w+):\s*([^;]+);/gm)) ctlTok[m[1]] ??= m[2].trim()
-/* the step (the skin's density, 2026-12-08) is the ladder on Default: `--kol-size-sm` reads `--kol-ctl-sm` */
 for (const m of base.matchAll(/(--kol-size-\w+):\s*(var\(--kol-ctl-\w+\))/g)) ctlTok[m[1]] ??= m[2]
 const px = (v) => {
   if (/^\d+px$/.test(v)) return Number(v.slice(0, -2))
-  const tok = v.match(/--kol-(?:ctl|size)-\w+/g)?.at(-1) /* the innermost fallback is the family's own height */
+  const tok = v.match(/--kol-(?:ctl|size)-\w+/g)?.at(-1)
   if (!tok || !ctlTok[tok]) throw new Error(`generate-lookups: cannot resolve the height "${v}"`)
   return px(ctlTok[tok])
 }
@@ -372,10 +356,9 @@ const lh = Object.fromEntries(SIZES.map((s) => {
 }))
 const ctlPad = padOf(atoms, 'kol-control')
 const derived = Object.fromEntries(SIZES.map((s) => [s, ctlPad[s] * 2 + lh[s] + 2]))
-/* Button and Input are pinned since 2026-12-08 (one build per control); the bare shell is pinned at xs and sm */
 const textBtn = pinOf(atoms, '^\\.kol-btn-{s} \\{')
 const inputH = pinOf(atoms, '^\\.kol-input\\.kol-control-{s} \\{')
-const shellPin = pinOf(atoms, '^\\.kol-control:not\\(\\.kol-control--bare\\)\\.kol-control-{s} \\{')
+const shellPin = pinOf(atoms, '^\\.kol-control:not\\(\\.kol-control--bare\\)(?::not\\(\\.kol-control--textarea\\))?\\.kol-control-{s} \\{')
 const shell = Object.fromEntries(SIZES.map((s) => [s, shellPin[s] ?? derived[s]]))
 const iconBtn = pinOf(atoms, '\\.kol-btn-icon\\.kol-btn-{s} \\{')
 const iconFrame = pinOf(atoms, '\\.kol-icon-frame-{s} \\{')
@@ -443,27 +426,18 @@ either ladder and is almost always a mistake — change the size, not the glyph.
 ${table(['Ladder', ...SIZES], [glyph('SOLO'), glyph('ADJACENT'), glyph('INDICATOR'), glyph('INSET')])}
 `)
 
-/* ── tones ────────────────────────────────────────────────────────────────── */
-
 const molecules = theme('kol-components-molecules.css')
-/* the RULE for `.kol-tone-<name>` — anchored at a line start and followed by `,` or `{`, so the
- * comments that NAME the class never match */
 const toneVars = (name) => {
   const m = new RegExp(`^\\.kol-tone-${name}\\s*[,{]`, 'm').exec(molecules)
   if (!m) return {}
   return blockVars(molecules.slice(m.index), `.kol-tone-${name}`)
 }
-/* ORDER IS DEPTH (user, 2026-09-26): how far the fill sits from the page — sunken below it,
- * secondary the page itself, then up to the ink. Dark theme reads darkest → brightest, light the
- * other way; the list is the same because sunken is below the page in both. Outline and ghost
- * paint no fill and sit apart. */
 const neutralTok = {}
 for (const m of base.matchAll(/(--kol-neutral-\d+):\s*(#[0-9A-Fa-f]{3,8})/g)) neutralTok[m[1]] = m[2]
 const FILLED = ['sunken', 'secondary', 'primary', 'grey', 'inverted']
 const UNFILLED = ['outline', 'ghost']
 const resolve = (v, map) => {
   const tok = /^var\((--kol-surface-[\w-]+)\)$/.exec(v)?.[1]
-  /* a surface is a step of the neutral ramp; the lookup prints the hex */
   const hex = (x) => x?.replace(/^var\((--kol-neutral-\d+)\)$/, (all, k) => neutralTok[k] ?? all)
   return tok && map[tok] ? `\`${hex(map[tok])}\`` : '—'
 }

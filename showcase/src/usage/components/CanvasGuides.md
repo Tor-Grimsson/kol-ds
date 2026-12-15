@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
-- **Real-world usages found:** 2 across 2 files in 2 apps
-- **Weighted inbound:** 6★ across 2 edges — 2×3★
-- **Used in:** kol-branding, kol-fxr
+- **Family:** Editor
+- **Tags:** `family/editor` `used-by/kol-branding`
+- **Real-world usages found:** 1 across 1 files in 1 apps
+- **Weighted inbound:** 3★ across 1 edges — 1×3★
+- **Used in:** kol-branding
+- **Drawn by:** Canvas, CanvasEditor, CanvasFrame, CanvasRuler, CanvasZoomContext, PanZoomViewport, which reach kol-foundry, kol-fxr, kol-mirror, kol-monitor
 
 ## Who depends on this
 
@@ -13,7 +16,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 3 | 1 | `kol-branding/packages/kol-deck/src/SlideStage.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/shell/CanvasView.jsx` |
 
 ## Import
 
@@ -33,16 +35,4 @@ From `kol-branding/packages/kol-deck/src/SlideStage.jsx`:
         setGuides={(next) => onChange({ ...doc, guides: typeof next === 'function' ? next(doc.guides ?? EMPTY_GUIDES) : next })}
         interactive
       />
-```
-
-From `kol-fxr/src/editor/shell/CanvasView.jsx`:
-
-```jsx
-<CanvasGuides
-            view={view}
-            containerRef={containerRef}
-            guides={guides}
-            setGuides={setGuides}
-            interactive={guidesInteractive && !spaceHeld}
-          />
 ```

@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 7 across 5 files in 2 apps
-- **Weighted inbound:** 15★ across 5 edges — 5×3★
-- **Used in:** kol-branding, kol-fxr
+- **Family:** Editor
+- **Tags:** `family/editor` `used-by/kol-branding`
+- **Origin:** `kol-fxr — inspector Fill/Stroke paint rows (Figma model)`
+- **Real-world usages found:** 4 across 3 files in 1 apps
+- **Weighted inbound:** 9★ across 3 edges — 3×3★
+- **Used in:** kol-branding
+- **Drawn by:** ColorField, ColorInputRow, ColorPickerPopover, EyedropPick, SpectrumGrid, SwatchControls, SwatchStack, SwatchTile, WindowSwatches, which reach kol-atlas, kol-fxr, kol-mirror
 
 ## Who depends on this
 
@@ -13,10 +17,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 3 | 2 | `kol-branding/packages/kol-styleguide/src/ColorAnatomy.jsx` |
-| 3 | 2 | `kol-fxr/src/editor/compose/inspectors/ColorField.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-deck/src/DeckSettings.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-deck/src/SlideInspector.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/shell/windows/WindowSwatches.jsx` |
 
 ## Import
 
@@ -39,19 +41,6 @@ From `kol-branding/packages/kol-deck/src/DeckSettings.jsx`:
               />
 ```
 
-From `kol-fxr/src/editor/compose/inspectors/ColorField.jsx`:
-
-```jsx
-<ColorSwatch
-            hex={resolved}
-            size={inBar ? 'control-sm' : (inline ? 24 : 32)}
-            showTransparent={isNone}
-            transparentTone={isStroke ? 'error' : 'warning'}
-            hoverable={false}
-            className="border border-oq-08"
-          />
-```
-
 From `kol-branding/packages/kol-deck/src/SlideInspector.jsx`:
 
 ```jsx
@@ -65,21 +54,25 @@ From `kol-branding/packages/kol-deck/src/SlideInspector.jsx`:
                       />
 ```
 
-From `kol-fxr/src/editor/compose/inspectors/ColorField.jsx`:
+From `kol-branding/packages/kol-styleguide/src/ColorAnatomy.jsx`:
 
 ```jsx
-<ColorSwatch
-                  key={ref.value}
-                  hex={resolveColor(ref.value, palette) ?? '#000000'}
-                  size="fill"
-                  selected={value === ref.value}
-                  title={ref.label}
-                  onClick={() => { onChange(ref.value); close() }}
-                />
+<ColorSwatch> is rendered from `hex`.
+ *   hex     — color string for the fallback ColorSwatch (ignored if `sample`).
+ *   code    — token / color-mix expression string, shown in the inline <code>.
+ *   caption — italic figcaption description. Author its casing at the call site.
+ */
+import { ColorSwatch } from '@kolkrabbi/kol-component'
+import './kol-styleguide.css' // its chrome, moved from kol-theme (0.33.0)
+
+export default function ColorAnatomy({ sample, hex, code, caption }) {
+  return (
+    <figure className="kol-anatomy-sample flex flex-col items-start gap-2">
+      {sample ?? <ColorSwatch hex={hex} size={96} radius="sm" />
 ```
 
-From `kol-fxr/src/editor/shell/windows/WindowSwatches.jsx`:
+From `kol-branding/packages/kol-styleguide/src/ColorAnatomy.jsx`:
 
 ```jsx
-<ColorSwatch size={16} hex={hex ?? undefined} showTransparent={!hex} title={name} aria-label={name} onClick={onClick} data-swatch-fixed={name} />
+<ColorSwatch hex={hex} size={96} radius="sm" />
 ```

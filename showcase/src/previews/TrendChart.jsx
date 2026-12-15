@@ -2,7 +2,6 @@ import { TrendChart, formatCount } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'lg'
 
-// Inline fixture — 28 days of visitors with the 28 before them as the faint line, on fixed dates.
 const DAY = 86400000
 const start = Date.UTC(2026, 9, 1)
 const buckets = Array.from({ length: 28 }, (_, i) => start + i * DAY)

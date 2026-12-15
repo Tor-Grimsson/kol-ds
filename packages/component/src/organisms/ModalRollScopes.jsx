@@ -4,7 +4,7 @@ import LabeledControl from '../molecules/LabeledControl.jsx'
 import { ModalDialog } from '../molecules/Modal.jsx'
 
 /**
- * ModalRollScopes — what Randomize all rolls (from kol-fxr's `labs/ModalRollScopes.jsx` and its second copy
+ * ModalRollScopes — What Randomize all rolls. what Randomize all rolls (from kol-fxr's `labs/ModalRollScopes.jsx` and its second copy
  * `params/RollScopesDialog.jsx`, one part, plan-2026-12-08-ds-owns-the-ui 3.2): a centred window 420 wide titled
  * "Randomize all rolls", one switch per scope and one for Effects, the note, Done.
  *
@@ -29,7 +29,7 @@ export default function ModalRollScopes({ open, onClose, scopes = [], onScope, e
         <p className="kol-ui-help text-oq-64">A scope switched off still rolls from its own button.</p>
       </div>
       <div className="flex px-4 pb-4">
-        <Button tone="primary" size={size} className="w-full" onClick={onClose}>Done</Button>
+        <Button tone="accent" size={size} className="w-full" onClick={onClose}>Done</Button>
       </div>
     </ModalDialog>
   )

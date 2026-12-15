@@ -5,7 +5,6 @@ export const stage = 'full'
 
 export const variants = ['filled']
 
-/* name · URL · Add link — under the project's head, on the sheet */
 export default function LinkAddRowPreview({ variant = 'filled' }) {
   const [links, setLinks] = useState([])
   return (

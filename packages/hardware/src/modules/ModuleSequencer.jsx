@@ -4,10 +4,6 @@ import LED from '../indicators/LED.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleCvKnob, ModuleIconSelect } from './ModuleGeneratorsParts.jsx'
 
-/* THE SEQUENCER MODULE'S FACE, from kol-fxr's `src/monitor/modules/control/SequencerModule.jsx` (`SequencerPanel` and
- * `StepGrid`; kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4). The body only, with the step faders' drag: the consumer
- * lays it in its `ModuleFrame`, keeps the 32 steps and gates and steps through them. */
-
 const STEPS_PER_PAGE = 8
 const NUM_STOPS = 10
 
@@ -67,7 +63,7 @@ function StepGrid({ steps, gates, page, currentStep, onChange, onGateChange }) {
                   <div style={{
                     position: 'absolute', left: 0, right: 0, top: 0, bottom: 0,
                     backgroundColor: 'var(--kol-ctl-hw-well)', borderRadius: 4,
-                    boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.5)', zIndex: 1,
+                    boxShadow: 'var(--kol-hw-shadow-well)', zIndex: 1,
                   }} />
                   <div style={{
                     position: 'absolute',
@@ -75,7 +71,7 @@ function StepGrid({ steps, gates, page, currentStep, onChange, onGateChange }) {
                     left: -1, right: -1,
                     height: 16, borderRadius: 1,
                     backgroundColor: isActive ? 'var(--kol-ctl-led-red)' : 'var(--kol-ctl-hw-on-cap)',
-                    boxShadow: '0 1px 2px rgba(0,0,0,0.3)', zIndex: 2,
+                    boxShadow: 'var(--kol-hw-shadow-thumb)', zIndex: 2,
                   }} />
                 </div>
               )

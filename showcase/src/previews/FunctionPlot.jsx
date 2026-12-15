@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { FunctionPlot } from '@kolkrabbi/kol-component'
 
 export const stage = 'sm'
-/* fxr's modulation plot: the bound expression over one loop, the cursor riding the loop phase */
 export const variants = ['sine', 'steps']
 
 const FN = {
@@ -26,7 +25,6 @@ export default function FunctionPlotPreview({ variant = 'sine' }) {
   )
 }
 
-/* Index card: one canonical instance. */
 export function Card() {
   return <div className="w-[200px]"><FunctionPlot fn={FN.sine} cursor={0.3} /></div>
 }

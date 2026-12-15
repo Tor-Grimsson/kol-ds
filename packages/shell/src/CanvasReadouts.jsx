@@ -50,23 +50,6 @@ export function SceneBreadcrumb({ icon = 'video', name, meta, className = '' }) 
 }
 
 /**
- * CanvasHint — The gesture hint line under the canvas. The hint line under the canvas (float-everything W5 row 75, 2026-11-04): the pointer glyph and the
- * gestures in `kol-app-ruler` (oq-48), ` · ` between. The exploration's `Canvas footer` (style-float--kol-ds-ui 9:8806).
- *
- * @param {string}          icon   the glyph (default `pointer`)
- * @param {string|string[]} hint   the line, or its parts joined by ` · `
- * @param {string}          className
- */
-export function CanvasHint({ icon = 'pointer', hint, className = '' }) {
-  return (
-    <div className={`kol-canvas-hint inline-flex items-center gap-3 ${className}`.trim()}>
-      <IconLoader name={icon} size={14} className="text-oq-48" />
-      <span className="kol-app-ruler text-oq-48">{Array.isArray(hint) ? hint.join(' · ') : hint}</span>
-    </div>
-  )
-}
-
-/**
  * SelectionMeasure — The selection's outline, label and size. The selection's frame on the canvas (float-everything W5 row 76, 2026-11-04): a 1px outline on
  * oq-64 hugging `children` and its handles, the object's label above (`kol-app-label`) and the size cap under it
  * (`kol-app-ruler` on the `--kol-app-list-r` round). The exploration's `Selection measurement` (style-float--kol-ds-ui
@@ -81,7 +64,6 @@ export function CanvasHint({ icon = 'pointer', hint, className = '' }) {
  */
 export function SelectionMeasure({ width, height, label, children, className = '' }) {
   const measure = width != null || height != null
-  /* a handle is centred on the outline: 6 (the measure) or 4 (the selected row), corners first, then the edge middles */
   const handle = `absolute ${measure ? 'size-1.5 -m-[3px]' : 'size-1 -m-0.5'} bg-[var(--kol-surface-on-primary)]`
   const spots = measure
     ? ['top-0 left-0', 'top-0 left-full', 'top-full left-0', 'top-full left-full', 'top-0 left-1/2', 'top-full left-1/2', 'top-1/2 left-0', 'top-1/2 left-full']

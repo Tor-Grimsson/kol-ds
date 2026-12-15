@@ -18,7 +18,6 @@ const omit = (obj = {}, keys) =>
  * derived, each rendered live in its own container) + prev/next pager.
  */
 
-/* KOL loaders are documented on /docs/loaders, not component pages. */
 const DOC_ROUTES = { Icon: '/docs/loaders', Graphic: '/docs/loaders' }
 
 const kolHref = (name) => {
@@ -29,8 +28,6 @@ const kolHref = (name) => {
 
 const chipCls = 'inline-flex items-center rounded-[var(--kol-radius-sm)] border border-fg-12 px-2.5 py-1 kol-mono-12'
 
-/* One component of the collection, in its own container — live preview where one
- * exists, otherwise a labelled card linking to the component's own page. */
 function ComponentSpecimen({ name, local = false }) {
   const slug = slugify(name)
   const comp = getComponentBySlug(slug)
@@ -73,15 +70,12 @@ function Composition({ composition }) {
         <p className="kol-mono-12 text-meta">Every KOL component this collection is built from ({kol.length}) — rendered live, one after another.</p>
       </div>
 
-      {/* Live gallery — one container per KOL component, stacked */}
       {kol.length > 0 && (
         <div className="flex flex-col gap-4">
           {kol.map((name) => <ComponentSpecimen key={name} name={name} />)}
         </div>
       )}
 
-      {/* Showcase-local parts (chess board, dashboard cards…) — same container
-          treatment, one after another, live where a preview exists. */}
       {localAreas.map(([area, names]) => (
         <div key={area} className="flex flex-col gap-4">
           <p className="kol-helper-10 uppercase tracking-widest text-meta">{area} — local parts ({names.length})</p>
@@ -123,19 +117,8 @@ export default function CollectionPage({ slug, items, getItem, labels, eyebrow, 
   const prev = items[i - 1]
   const next = items[i + 1]
 
-  /* THE COMPONENT PAGE'S FRAME (user 2026-10-02: *"spacing on modules is wrong, does it not follow
-   * components pages spacing and gaps?"*). These parts were loose siblings with no gap of their own:
-   * the description sat 5px over the preview and the next heading 0px under it, on all 41 module
-   * and card pages. `DocArticle` is the frame every component page renders in — gap-10 between the
-   * page's parts, gap-6 inside the body — so the three page kinds share one rhythm. */
   return (
     <DocArticle
-      /* THE frontmatter panel — the same component the vault reader and every
-       * MDX page use. Sets and blocks are JSX modules, not markdown, so their
-       * contract lives in the module's `meta` export; converged 2026-07-30 so
-       * one panel serves all three surfaces instead of one surface showing
-       * nothing. `title`/`description` are already the header, so they're
-       * dropped here rather than printed twice. */
       frontmatter={<DocsFrontmatter metadata={omit(entry.meta, ['title', 'description'])} />}
       header={(
         <DocHeader
@@ -156,7 +139,6 @@ export default function CollectionPage({ slug, items, getItem, labels, eyebrow, 
       )}
     >
       <BlockViewer entry={entry} previewBase={previewBase} srcDir={srcDir} />
-      {/* slot: a SET lists its member components here (set-membership.js) */}
       {afterPreview}
       <Composition composition={entry.composition} />
     </DocArticle>

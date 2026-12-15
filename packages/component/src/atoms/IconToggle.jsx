@@ -4,7 +4,6 @@ import { Tooltip } from '../utilities/Popover.jsx'
 
 /* taxonomy-ok: atom — one control, Icon + the DS Tooltip */
 
-/* the solo ladder, and `2xs`'s 12 below it */
 const GLYPH = { '2xs': 12, ...SOLO }
 
 /**

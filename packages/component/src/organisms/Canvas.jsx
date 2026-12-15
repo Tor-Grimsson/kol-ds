@@ -40,23 +40,11 @@ import Button from '../atoms/Button.jsx'
  * pan-only viewport is not this component, it is a third of it.
  */
 
-/* The viewport's live zoom factor — editing chrome divides its virtual-px
- * dimensions by it to stay screen-constant. Defined in `hooks/canvasZoom.js`
- * because the atoms consume it and an atom may not import an organism (the
- * taxonomy gate, correctly); re-exported here under the name it has always
- * had, so `import { CanvasZoomContext } from '@kolkrabbi/kol-component'` and
- * every existing deep import keep working. */
 export { CanvasZoomContext }
-/* the fps hook lives with the engine now; the name stays here for every import that had it */
 export { useFps }
 
-/* Fixed virtual canvas width — children render in this pixel space and the
- * outer rect scales to fit the viewport via CSS transform. Height is derived
- * from the active aspect ratio. Load-bearing: the coordinate contract. */
 export const CANVAS_VIRTUAL_W = 1080
 
-/* Sensible DS default ratio table; a consumer passes its own `aspects` to
- * override. Each entry is { id, label, ratio }. */
 export const DEFAULT_ASPECTS = [
   { id: '1:1',  label: '1:1',  ratio: 1 },
   { id: '4:5',  label: '4:5',  ratio: 4 / 5 },
@@ -72,10 +60,6 @@ export const CANVAS_DEFAULTS = {
 function resolveAspect(aspect, customRatio, aspects) {
   const table = aspects?.length ? aspects : DEFAULT_ASPECTS
   const found = table.find((x) => x.id === aspect) ?? table[0]
-  /* THE CANVAS'S REAL RATIO WINS (kol-fxr 2026-11-28, the pen drawing ~100px under the pointer; carried
-   * 2026-12-09, CanvasEditorFxrViewport): `customRatio` is the canvas's width over its height, which every overlay's
-   * maths already uses, so it sizes the box whatever the named aspect; the named aspect is the fallback for a caller
-   * that passes no size. */
   const ratio = customRatio || found.ratio
   const label = aspect === 'custom' && customRatio
     ? `Custom, ${Number(customRatio).toFixed(2)}`
@@ -106,10 +90,6 @@ export function CanvasFrame({
   children,
 }) {
   const { ratio, label } = resolveAspect(aspect, customRatio, aspects)
-  /* NO guideColor → THEME INK (editor DS sync 2026-09-27, from the design editor's copy, which had
-   * it and this lift had not): the border and label follow the theme, so the frame reads on a light
-   * page and a dark one. A guideColor (a type frame's own color) still tints both. */
-  /* the quiet line: a host sets `--kol-canvas-line` (fxr's engine sheet, from the rails' oq-16); unset, oq-24 */
   const borderColor = guideColor ? `color-mix(in srgb, ${guideColor} 24%, transparent)` : 'var(--kol-canvas-line, var(--kol-oq-24))'
   const labelColor = guideColor ? `color-mix(in srgb, ${guideColor} 70%, transparent)` : 'var(--kol-fg-64)'
   const virtualH = CANVAS_VIRTUAL_W / ratio
@@ -133,23 +113,16 @@ export function CanvasFrame({
   return (
     <div
       ref={rectRef}
-      /* The rulers and the guides locate the frame by this attribute and read
-       * its on-screen rect, which already folds in the letterbox, the fit
-       * scale and the pan/zoom transform — so `screen = left + virtual*pxPer`
-       * holds at any zoom with no second coordinate system. */
       data-canvas-frame
       className="relative w-full"
       style={{
         aspectRatio: ratio,
         background:  bgColor ?? 'transparent',
-        /* THE FRAME'S X AND Y: a translate in percent of the frame's own box, so it holds at any fit and zoom.
-         * Everything that reads this element's rect (the pointer maths, the rulers, the guides) follows it. */
         transform: offset && (offset.x || offset.y)
           ? `translate(${(offset.x / CANVAS_VIRTUAL_W) * 100}%, ${(offset.y / virtualH) * 100}%)`
           : undefined,
       }}
     >
-      {/* the frame's edge line belongs to its fill: a frame with no fill draws none (kol-fxr, his ruling 2026-11-19) */}
       {bgColor != null && bgColor !== 'transparent' && (
         <div
           className="absolute inset-0 pointer-events-none z-[2]"
@@ -166,7 +139,7 @@ export function CanvasFrame({
           top:           6,
           left:          8,
           fontSize:      10,
-          fontFamily:    'var(--kol-font-family-mono)',
+          fontFamily:    'var(--kol-type-text-font, var(--kol-font-family-mono))',
           letterSpacing: '0.1em',
           color:         labelColor,
           pointerEvents: 'none',
@@ -253,8 +226,6 @@ export default function CanvasEditor({
 }) {
   const { ratio } = resolveAspect(aspect, customRatio, aspects)
 
-  /* fit='cover': the frame overflows the viewport instead of letterboxing —
-   * a display-side crop (the composition itself is untouched). */
   const letterbox = (
     <div
       className={`flex ${align === 'start' ? 'items-start' : 'items-center'} justify-center w-full h-full ${fit === 'cover' ? 'overflow-hidden' : ''}`}
@@ -302,21 +273,10 @@ export default function CanvasEditor({
   )
 }
 
-/* ── Pan + zoom ────────────────────────────────────────────────────────────
- * Ported verbatim from kol-fxr `src/editor/shell/Canvas.jsx` (2026-09-03,
- * `editor-set-is-behind-its-source`); the gestures moved into `useCanvasViewport`
- * (hooks/canvasViewport.js) on 2026-10-23 so the studio surface reads the same ones.
- * What stays here is the editor's: the clamps in REAL terms, the fit, the
- * `kol:zoom-*` window events, the rulers, the guides and the chips. */
-
-/* The clamps are in REAL terms — screen px per frame px, `zoom × fit` (CanvasViewCommands, kol-fxr
- * 2026-10-13). They were 0.1–8 relative to the fitted frame, so a 1080 frame fitted at ~0.58 capped
- * at ~464% real and Affinity's 800% could not be reached. */
 const ZOOM_MIN_REAL = 0.02
 const ZOOM_MAX_REAL = 32
-const FIT_MARGIN = 24 /* screen px around a rect fitted by `kol:zoom-fit` */
+const FIT_MARGIN = 24
 
-/* The fit scale: the frame's LAYOUT width (untransformed) over its virtual width. 1 without a frame. */
 function fitOf(node) {
   const w = node?.querySelector('[data-canvas-frame]')?.offsetWidth
   return w ? w / CANVAS_VIRTUAL_W : 1
@@ -385,9 +345,6 @@ export function PanZoomViewport({
   const clampRef = useRef(clamp)
   clampRef.current = clamp
 
-  /* A consumer's zoom TOOL announces clicks as `kol:zoom-at` (client coords +
-   * factor) rather than reaching into this state — anchored zoom at the
-   * pointer. Same idiom as `kol:guide-drag-start` below. */
   useEffect(() => {
     const onZoomEvt = (e) => {
       const node = containerRef.current
@@ -396,8 +353,6 @@ export function PanZoomViewport({
       const rect = node.getBoundingClientRect()
       setViewRef.current((v) => zoomAt(v, factor, clientX - rect.left, clientY - rect.top, clampRef.current))
     }
-    /* `kol:zoom-to` { scale } — a REAL scale (1 = 100%: one screen px per frame px), about the
-     * viewport centre, so a consumer's 100–800% steps need not measure the fit. */
     const onZoomTo = (e) => {
       const node = containerRef.current
       if (!node) return
@@ -405,10 +360,6 @@ export function PanZoomViewport({
       const r = node.getBoundingClientRect()
       setViewRef.current((v) => zoomAt(v, e.detail.scale / (v.zoom * fit), r.width / 2, r.height / 2, clampRef.current))
     }
-    /* `kol:zoom-fit` { to } — `'frame'` (default) fits the element the consumer marks `data-ruler-origin`
-     * (its selected or first frame), or with none is ⌘0's opening view; `'width'` fills the viewport with the
-     * frame's width, centred vertically; `{ x, y, w, h }` in frame (virtual) px fills it with that rect,
-     * FIT_MARGIN around it, centred. */
     const onZoomFit = (e) => {
       const node = containerRef.current
       const frame = node?.querySelector('[data-canvas-frame]')
@@ -419,7 +370,6 @@ export function PanZoomViewport({
       const cr = node.getBoundingClientRect()
       const fr = frame.getBoundingClientRect()
       setViewRef.current((v) => {
-        /* the frame's rect at rest (zoom 1, no pan), in viewport px */
         const fx = (fr.left - cr.left - v.x) / v.zoom
         const fy = (fr.top - cr.top - v.y) / v.zoom
         const or = origin?.getBoundingClientRect()
@@ -457,11 +407,6 @@ export function PanZoomViewport({
         className="relative w-full h-full overflow-hidden select-none"
         style={{ cursor, touchAction: 'none' }}
       >
-        {/* No transition on the transform: editing chrome (selection
-            wireframe, path nodes) sizes itself by 1/zoom from React state,
-            which updates instantly — an eased CSS transform lags behind and
-            makes the chrome visibly pop. Instant zoom keeps chrome, rulers and
-            stage in the same frame. */}
         <div
           className="absolute inset-0"
           style={{
@@ -474,9 +419,6 @@ export function PanZoomViewport({
           <div className="relative w-full h-full">{children}</div>
         </div>
 
-        {/* Ruler guides — viewport-level so each line spans the whole visible
-            canvas area (readable against the rulers), under the rulers, above
-            the canvas content. */}
         {guides && setGuides && (
           <CanvasGuides
             view={view}
@@ -489,12 +431,10 @@ export function PanZoomViewport({
 
         {showRulers && <CanvasRuler containerRef={containerRef} disabled={spaceHeld} view={view} />}
 
-        {/* Zoom % + fps — matching chips. Zoom (click resets to 100% /
-            centered) first, fps to its right, shown while `fpsKey` toggles it. */}
         <div className="absolute bottom-3 right-3 z-[3] flex items-center gap-2">
           <Tooltip label="Reset zoom (⌘0)" asChild>
           <Button
-            tone="secondary"
+            tone="primary"
             size="xs"
             onClick={() => setView({ zoom: 1, x: 0, y: 0 })}
             style={{ opacity: atRest && !showFps ? 0.55 : 1 }}
@@ -517,20 +457,14 @@ export function PanZoomViewport({
   )
 }
 
-/* ── Rulers + guides ─────────────────────────────────────────────────────── */
-
-const RULER = 18  /* px thickness of each ruler bar */
+const RULER = 18
 const RULER_STEPS = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000]
 
-/* Smallest 1-2-5 virtual step whose on-screen spacing clears `target` px, so
- * labels never crowd regardless of zoom. */
 export function niceStep(pxPer, target = 80) {
   for (const s of RULER_STEPS) if (s * pxPer >= target) return s
   return RULER_STEPS[RULER_STEPS.length - 1]
 }
 
-/* Virtual ticks visible across [0, spanScreen], given where virtual-0 sits on
- * screen (originScreen) and the screen-px-per-virtual-px scale. */
 export function ticksFor(originScreen, pxPer, spanScreen, step) {
   const vMin = (0 - originScreen) / pxPer
   const vMax = (spanScreen - originScreen) / pxPer
@@ -580,14 +514,6 @@ export function ticksFor(originScreen, pxPer, spanScreen, step) {
  * @param {{zoom: number, x: number, y: number}} [view] - The pan and zoom, so a pan or zoom re-measures
  * @returns {{left, top, pxPer, vh, vw, cw, ch}|null} the zero's offsets, screen-px per virtual px, the origin's virtual height and width, the container's size
  */
-/* Frame geometry inside the viewport — locates the tagged
- * `[data-canvas-frame]` and reads its on-screen rect (which already folds in
- * the letterbox, fit-scale, and the pan/zoom transform) relative to the
- * container, so `screen = left/top + virtual * pxPer` holds at any zoom with
- * no separate math. `vh` is the frame's height in virtual px (for clamping
- * horizontal guides). Re-measures on every `view` change and on container
- * resize. Shared by CanvasRuler and CanvasGuides so ruler labels and guide
- * lines can never disagree. */
 export function useFrameGeom(containerRef, virtualWidth = CANVAS_VIRTUAL_W, view) {
   const [geom, setGeom] = useState(null)
 
@@ -599,8 +525,6 @@ export function useFrameGeom(containerRef, virtualWidth = CANVAS_VIRTUAL_W, view
     if (!frame || crect.width === 0) { setGeom(null); return }
     const frect = frame.getBoundingClientRect()
     const pxPer = frect.width / virtualWidth
-    /* the zero sits on the element the consumer marks `data-ruler-origin` (its selected or first frame); with
-     * none, on the frame. The scale is the frame's. */
     const o = el.querySelector('[data-ruler-origin]')?.getBoundingClientRect() ?? frect
     const next = {
       left:  o.left - crect.left,
@@ -611,15 +535,9 @@ export function useFrameGeom(containerRef, virtualWidth = CANVAS_VIRTUAL_W, view
       cw:    crect.width,
       ch:    crect.height,
     }
-    /* the observer below fires on every layer's move: an unchanged geometry renders nothing */
     setGeom((g) => (g && Object.keys(next).every((k) => g[k] === next[k]) ? g : next))
   }, [containerRef, virtualWidth])
 
-  /* A zoom that ANIMATES its transform (a consumer's eased step-zoom) would
-   * have a single measure read the pre-animation rect, and the labels would
-   * lag the whole tween. Re-measure per animation frame until the frame rect
-   * stops moving (2 stable frames); an instant zoom settles immediately,
-   * costing a couple of no-op frames. */
   useLayoutEffect(() => {
     measure()
     let raf
@@ -648,7 +566,6 @@ export function useFrameGeom(containerRef, virtualWidth = CANVAS_VIRTUAL_W, view
     if (!el) return
     const ro = new ResizeObserver(measure)
     ro.observe(el)
-    /* a frame moved by its style, or a frame inside it drawn, moved or made the origin, moves the zero */
     const frame = el.querySelector('[data-canvas-frame]')
     const mo = frame ? new MutationObserver(measure) : null
     mo?.observe(frame, { attributes: true, attributeFilter: ['style', 'data-ruler-origin'], subtree: true, childList: true })
@@ -686,8 +603,6 @@ export function CanvasRuler({ containerRef, virtualWidth = CANVAS_VIRTUAL_W, dis
   const hPointer = useRef(null)
   const vPointer = useRef(null)
 
-  /* The pointer line on each ruler follows the container's own pointermove — written straight
-   * to the two <line>s, so a mouse move never re-renders a few hundred ticks. */
   useEffect(() => {
     const el = containerRef.current
     if (!el) return
@@ -716,9 +631,6 @@ export function CanvasRuler({ containerRef, virtualWidth = CANVAS_VIRTUAL_W, dis
   }
 
   if (!geom || geom.pxPer <= 0) return null
-  /* Three ranks (CanvasRulerGraduated, kol-fxr 2026-10-13): the major at `niceStep`, the medium
-   * at half of it, the minor at a tenth — counted by index `k`, not by value, so a 25 step's
-   * 2.5 minors never round onto each other. */
   const step  = niceStep(geom.pxPer)
   const minor = step / 10
   const graduate = (origin, span) => {
@@ -732,8 +644,6 @@ export function CanvasRuler({ containerRef, virtualWidth = CANVAS_VIRTUAL_W, dis
   const hTicks = graduate(geom.left, geom.cw)
   const vTicks = graduate(geom.top, geom.ch)
 
-  /* No band: the bar is transparent and the pasteboard shows through, one hairline at the inner
-   * edge. Ink rides the themed fg ramp so it flips with light/dark. */
   const LEN         = [RULER, 9, 4]
   const tickColor   = ['var(--kol-fg-48)', 'var(--kol-fg-24)', 'var(--kol-fg-24)']
   const textColor   = 'var(--kol-fg-64)'
@@ -770,25 +680,17 @@ export function CanvasRuler({ containerRef, virtualWidth = CANVAS_VIRTUAL_W, dis
         <line x1={RULER - 0.5} y1={0} x2={RULER - 0.5} y2="100%" stroke={borderColor} strokeWidth={1} data-ruler-edge />
         <line ref={vPointer} x1={0} y1={0.5} x2={RULER} y2={0.5} stroke={textColor} strokeWidth={1} visibility="hidden" />
       </svg>
-      {/* the corner square, empty: no unit label (kol-fxr, his word: "this doesnt need to say px? just remove it") */}
       <div style={{ position: 'absolute', top: 0, left: 0, width: RULER, height: RULER, borderRight: `1px solid ${borderColor}`, borderBottom: `1px solid ${borderColor}`, zIndex: 4, pointerEvents: 'none' }} /></>}
     </>
   )
 }
 
-/* A ruler guide — 1px accent line spanning the full viewport (guides read
- * against the rulers, not just the frame). Pointer events live on a slop
- * wrapper around the line so the grab zone stays ~5px; everything is screen px
- * at the viewport level, so no zoom compensation is needed here. */
 function GuideLine({ axis, screenPos, interactive, onGrab }) {
   const slop = 5
   const h = axis === 'h'
   return (
     <div
       onPointerDown={interactive ? onGrab : undefined}
-      /* Stop the compat mousedown from reaching handlers underneath (pan /
-       * click-away) in browsers that fire it despite the canceled
-       * pointerdown. */
       onMouseDown={interactive ? (e) => e.stopPropagation() : undefined}
       style={{
         position: 'absolute',
@@ -804,10 +706,6 @@ function GuideLine({ axis, screenPos, interactive, onGrab }) {
           ...(h
             ? { left: 0, top: slop, width: '100%', height: 1 }
             : { left: slop, top: 0, width: 1, height: '100%' }),
-          /* GUIDES ARE NOT THE ACCENT (editor-chrome-review, kol-fxr
-             2026-09-03 — ruled magenta, deliberately separated so a guide and
-             a selection never read as the same thing). Falls back to the
-             accent, so a consumer that binds nothing is unchanged. */
           background: 'var(--kol-canvas-guide, var(--kol-accent-primary))',
         }}
       />
@@ -843,12 +741,10 @@ function GuideLine({ axis, screenPos, interactive, onGrab }) {
  */
 export function CanvasGuides({ containerRef, virtualWidth = CANVAS_VIRTUAL_W, guides, setGuides, interactive, view }) {
   const geom = useFrameGeom(containerRef, virtualWidth, view)
-  /* Ref mirror so the drag listeners read fresh geometry without rebinding. */
   const geomRef = useRef(null)
   geomRef.current = geom
-  const [guideDrag, setGuideDrag] = useState(null) /* { axis:'h'|'v', index:number|null, pos:number } | null */
+  const [guideDrag, setGuideDrag] = useState(null)
 
-  /* client coords → virtual canvas px, via the measured frame geometry. */
   const toVirtual = useCallback((clientX, clientY) => {
     const el = containerRef.current
     const g = geomRef.current
@@ -860,8 +756,6 @@ export function CanvasGuides({ containerRef, virtualWidth = CANVAS_VIRTUAL_W, gu
     }
   }, [containerRef])
 
-  /* A pointerdown on a ruler dispatches kol:guide-drag-start (see
-   * CanvasRuler); this opens a new-guide drag at the pointer. */
   useEffect(() => {
     const onStart = (e) => {
       const { axis, clientX, clientY } = e.detail
@@ -872,9 +766,6 @@ export function CanvasGuides({ containerRef, virtualWidth = CANVAS_VIRTUAL_W, gu
     return () => window.removeEventListener('kol:guide-drag-start', onStart)
   }, [toVirtual])
 
-  /* Window-level listeners while a guide drag is live. Commit on pointerup:
-   * append (new) or move (existing); pos < 0 deletes / discards. Positions
-   * clamp to the far canvas edge and round to whole virtual px. */
   useEffect(() => {
     if (!guideDrag) return
     const posFrom = (e) => {
@@ -889,7 +780,7 @@ export function CanvasGuides({ containerRef, virtualWidth = CANVAS_VIRTUAL_W, gu
       setGuides((g) => {
         const arr = [...g[axis]]
         if (pos < 0) {
-          if (index != null) arr.splice(index, 1)   /* dropped on the ruler → delete */
+          if (index != null) arr.splice(index, 1)
         } else if (index == null) {
           arr.push(Math.min(pos, max))
         } else {
@@ -919,8 +810,6 @@ export function CanvasGuides({ containerRef, virtualWidth = CANVAS_VIRTUAL_W, gu
   }
 
   return (
-    /* z-[3]: under the rulers (zIndex 4), above the transform layer (canvas
-       content). pointer-events-none wrapper — only the slop zones re-enable. */
     <div className="absolute inset-0 pointer-events-none z-[3]">
       {guides.h.map((y, i) => (
         guideDrag?.axis === 'h' && guideDrag.index === i ? null : (
@@ -945,8 +834,6 @@ export function CanvasGuides({ containerRef, virtualWidth = CANVAS_VIRTUAL_W, gu
             screenPos={screenFor(guideDrag.axis, guideDrag.pos)}
             interactive={false}
           />
-          {/* Full-viewport cursor shield — keeps the row/col-resize cursor
-              while the pointer roams outside the dragged line's slop zone. */}
           <div
             className="absolute inset-0"
             style={{

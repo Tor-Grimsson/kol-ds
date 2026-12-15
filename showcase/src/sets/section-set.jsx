@@ -29,8 +29,6 @@ const faq = [
   { q: 'How are updates delivered?', a: 'As published npm versions; every publish carries a changelog entry.' },
 ]
 
-/* One page, five sections, one text block underneath all of them. The hero is
- * the split variant with no media passed — the placeholder IS the half. */
 export default function SectionSet() {
   return (
     <div className="flex w-full flex-col">

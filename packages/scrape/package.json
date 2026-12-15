@@ -1,6 +1,6 @@
 {
   "name": "@kolkrabbi/kol-scrape",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Scrape a site's public presence",
   "license": "MIT",
   "type": "module",

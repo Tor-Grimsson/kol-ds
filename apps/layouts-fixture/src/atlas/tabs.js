@@ -1,9 +1,3 @@
-/* kol-atlas's tab table (apps/workspace/src/tabs.js), the client-visible rows — copied 2026-10-28 as the
- * examples' order, titles and groups. `file` is relative to ./docs; `folder` marks a group's own page;
- * `parent` nests an entry under a page. The internal rows (Hours, Conventions, Visual references, the Studio
- * group) are not here: kol-atlas's "Who sees what" keeps them off the client site. `notes` turns a page's external links
- * into numbered notes and `numbered` makes it a numbered document (the number gutter, milestone/phase/item levels), as
- * kol-atlas's engine does on Project and SEO + GEO. */
 export const CLIENT = 'Client: ATLAS'
 export const TABS = [
   { id: "overview", title: "Overview", file: "00-overview/01-overview.md" },
@@ -35,5 +29,4 @@ export const TABS = [
   { id: "frontdoor", title: "SEO + GEO", group: "Reference", file: "04-reference/01-seo-geo.md", notes: true, numbered: true },
 ]
 
-/* a row's route — a folder is its group's page, every other row its own id */
 export const tabPath = (t) => (t.folder ? `/${t.group.toLowerCase()}` : `/${t.id}`)

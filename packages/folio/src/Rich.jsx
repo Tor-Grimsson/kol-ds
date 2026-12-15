@@ -1,24 +1,8 @@
-/* fxr source: kol-fxr src/writer/Rich.jsx (plan-2026-12-06-folio-home 4.2), carried as it is. What is fxr's app and not
-   KOL is KOL's here: the ruler is KOL's CanvasRuler in its plain look (the band, no ticks, the numbers centred: what fxr's
-   kolbox.css draws over the Editor's), the text colour opens KOL's ColorPickerPopover (the panel fxr's PopoverSolid was
-   carried from), the image's rail section KOL's LabeledControlSection (variant editor). What is fxr's engine comes in as
-   props, so fxr draws this file too (plan-2026-12-08-ds-owns-the-ui 3.2): `urlOf` and `ImagePicker` (a file's address and
-   the image window; folio's own when unset), `hideRuler` (folio's settings when unset), `keptView` and `onKeepView` (the
-   zoom and fit a tab keeps, fxr's tabs.js) and `scrollerRef` (the page's scroll box, for fxr's kept scroll). Folio has no
-   tabs, so without them the zoom starts at fit and the scroll at the top. */
-/* Folio's rich-text editor (plan W14, Figma 238:14996 · 243:215 · 243:216): a document written like a word processor
-   and saved as .html. Header · menus · formatting toolbar · ruler · the page · footer, 1:1 from the frame. The page is
-   a contentEditable; formatting goes through the browser's editing commands, so ⌘Z / ⇧⌘Z are the browser's own
-   history. Fonts come from Google Fonts (google-fonts.json, scripts/google-fonts.mjs); the families a document uses are
-   saved with it as one <link>, so the reader loads them too. */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Button, CanvasRuler, ColorPickerPopover, Dropdown, Input, LabeledControl, LabeledControlSection, ModalShell, QuantityInput, TreeRow } from '@kolkrabbi/kol-component'
-/* no import of Media.jsx or shelf.js here: both read the host's library when they load, and a host that takes only Rich
-   (kol-fxr) has none. `urlOf` and `ImagePicker` are handed in; FolioWrite hands in folio's (kol-fxr 2026-12-09). */
+import {Button, CanvasRuler, ColorPickerPopover, Dropdown, Input, LabeledControl, LabeledControlSection, ModalShell, QuantityInput, TreeRow } from '@kolkrabbi/kol-component'
 import { useSettings } from './settings.js'
 import GOOGLE from './google-fonts.json'
 
-/* ── fonts ── */
 const SYSTEM = [['Inter', 'Sans Serif', '400 400i 700 700i'], ['Arial', 'Sans Serif', '400 400i 700 700i'], ['Georgia', 'Serif', '400 400i 700 700i'], ['Helvetica', 'Sans Serif', '400 400i 700 700i'], ['Times New Roman', 'Serif', '400 400i 700 700i']]
 const SYSTEM_NAMES = new Set(SYSTEM.map(([f]) => f))
 const SIZES = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36, 48, 64, 72]
@@ -31,37 +15,28 @@ const cssUrl = (families) => `https://fonts.googleapis.com/css2?${families.map((
   const pairs = v.map((x) => [x.endsWith('i') ? 1 : 0, parseInt(x, 10)]).sort((a, b) => a[0] - b[0] || a[1] - b[1])
   return `family=${encodeURIComponent(f).replace(/%20/g, '+')}:ital,wght@${pairs.map((p) => p.join(',')).join(';')}`
 }).join('&')}&display=swap`
-/* load a family into this page (once) */
 const loaded = new Set()
 export function loadFont(family) {
   if (!isGoogle(family) || loaded.has(family)) return
   loaded.add(family)
   document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: cssUrl([family]) }))
 }
-/* the Google families a document uses → one <link> saved at its head; strip it again on load */
 const FONT_LINK = /^<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>\n?/
 export const familiesIn = (html) => [...new Set([...html.matchAll(/font-family:\s*&quot;([^&]+)&quot;|font-family:\s*"([^"]+)"|font-family:\s*([^;",]+)/g)].map((m) => (m[1] ?? m[2] ?? m[3]).trim()))].filter(isGoogle)
 export const withFonts = (html) => { const f = familiesIn(html); return f.length ? `<link rel="stylesheet" href="${cssUrl(f)}">\n${html}` : html }
 export const withoutFonts = (html) => html.replace(FONT_LINK, '')
 
-/* ── the editing commands ── */
 const run = (cmd, value) => { document.execCommand('styleWithCSS', false, true); document.execCommand(cmd, false, value) }
-/* style the selection (spans around it); with nothing selected, the block the caret is in */
 function styleSelection(page, css) {
   const sel = getSelection()
   if (!sel.rangeCount || !page.contains(sel.anchorNode)) return
   if (sel.isCollapsed) { const b = blockOf(page, sel.anchorNode); if (b) Object.assign(b.style, css); page.dispatchEvent(new Event('input', { bubbles: true })); return }
-  /* the browser wraps the selection itself, on a colour no page holds, and the spans it made then take the style: one
-     undo step, the selection kept, a selection across paragraphs wrapped per paragraph. It was insertHTML with a marked
-     span, and Chrome drops the mark, so Size and Style set nothing on a selected word (kol-fxr 2026-12-09; checked in
-     Chromium: size, weight, the span's own font kept, undo). */
   run('backColor', MARK)
   for (const el of page.querySelectorAll('[style]')) if (el.style.backgroundColor === MARK) { el.style.backgroundColor = ''; Object.assign(el.style, css) }
   page.dispatchEvent(new Event('input', { bubbles: true }))
 }
 const MARK = 'rgb(1, 2, 3)'
 const blockOf = (page, node) => { let n = node?.nodeType === 1 ? node : node?.parentElement; while (n && n.parentElement !== page) n = n.parentElement; return n === page ? null : n }
-/* the blocks the selection touches */
 function blocksIn(page) {
   const sel = getSelection()
   if (!sel.rangeCount) return []
@@ -69,9 +44,6 @@ function blocksIn(page) {
   return [...page.children].filter((b) => r.intersectsNode(b))
 }
 
-/* ── placeholder text (plan 66 9.1): the classic lorem ipsum, as many words as asked, in paragraphs of 60 (a line
-   break between them, which the page's insertText makes a new block of, in one undo step), each starting on a capital
-   and ending on a full stop. Markdown takes it as plain lines ── */
 const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'.split(' ')
 export function lorem(n) {
   const paras = []
@@ -85,27 +57,18 @@ export function lorem(n) {
 }
 export const LOREM_SENTENCE = 8, LOREM_PARAGRAPH = 69, LOREM_WRAP = 400
 
-/* ── a list's levels (plan 66 10.1): Tab takes the items a selection touches a level deeper, into a list inside the item
-   before them (of their own list's kind), and ⇧Tab a level back, after the item they sit in, taking the items that
-   followed them along as their own. The browser's indent and outdent build a list beside the item, not in it, so the
-   items are moved here; the caret stays where it was.
-   ponytail: the moves are not on the browser's undo list (as an image's placement is not); a command of their own on
-   the undo list if he asks for it ── */
 const itemsIn = (page) => {
   const sel = getSelection()
   if (!sel.rangeCount || !page.contains(sel.anchorNode)) return []
   const r = sel.getRangeAt(0)
-  /* an item is touched by its own words, not by a list inside it that holds the caret */
   const own = (li) => [...li.childNodes].filter((n) => !['UL', 'OL'].includes(n.nodeName))
   const touched = [...page.querySelectorAll('li')].filter((li) => own(li).some((n) => r.intersectsNode(n)) || (r.collapsed && r.startContainer === li))
-  /* an item inside another touched one moves with it */
   return touched.filter((li) => !touched.some((o) => o !== li && o.contains(li)))
 }
 const listDepth = (li) => { let n = 0; for (let el = li; el; el = el.parentElement?.closest('li')) n++; return n }
 function listLevel(page, deeper) {
   const items = itemsIn(page)
   if (!items.length) return false
-  /* a Range collapses when its nodes move: keep its ends as nodes and offsets, which move with the items */
   const sel = getSelection(), { startContainer, startOffset, endContainer, endOffset } = sel.getRangeAt(0)
   for (const li of deeper ? items : [...items].reverse()) {
     const list = li.parentElement
@@ -118,7 +81,6 @@ function listLevel(page, deeper) {
     } else {
       const owner = list.parentElement?.closest('li')
       if (!owner || !page.contains(owner)) continue
-      /* the items after it in its list become its own */
       const after = [...list.children].slice([...list.children].indexOf(li) + 1)
       if (after.length) { const sub = document.createElement(list.tagName); after.forEach((x) => sub.appendChild(x)); li.appendChild(sub) }
       owner.after(li)
@@ -129,15 +91,13 @@ function listLevel(page, deeper) {
   return true
 }
 
-/* ── small parts on kolbox's (plan-2026-11-23 W8.2): Button kolbox ghost, Dropdown kolbox; Folio's toolbar layout ── */
 const Nav = ({ children, className = '', ...rest }) => (
   <Button size="sm" tone="ghost" pressed={rest['aria-pressed']} onMouseDown={(e) => e.preventDefault()} {...rest} className={className}>{children}</Button>
 )
 const Drop = ({ w, label, options, ...rest }) => (
-  <Dropdown size="sm" tone="grey" ariaLabel={label} options={options.map(([value, text]) => ({ value, label: text }))} {...rest} className={`shrink-0 justify-between ${w}`} />
+  <Dropdown size="sm" tone="primary" ariaLabel={label} options={options.map(([value, text]) => ({ value, label: text }))} {...rest} className={`shrink-0 justify-between ${w}`} />
 )
 const Rule = () => <span className="mx-2.5 h-6 w-px shrink-0 bg-(--kol-ui-line)" />
-/* the icon set's text alignment (kol-icons 0.72.0 typography): it has no `align-left` and the rest Folio asked for */
 const ALIGN_ICON = { left: 'text-align-left', center: 'text-align-center', right: 'text-align-right', justify: 'text-justify-left' }
 const Align = ({ kind, on, onClick }) => (
   <Button size="sm" iconOnly={ALIGN_ICON[kind]} aria-label={`Align ${kind}`} pressed={on} onMouseDown={(e) => e.preventDefault()} onClick={onClick} />
@@ -145,7 +105,6 @@ const Align = ({ kind, on, onClick }) => (
 const Mark = ({ icon, label, on, ...rest }) => (
   <Button size="sm" iconOnly={icon} aria-label={label} pressed={on} onMouseDown={(e) => e.preventDefault()} {...rest} />
 )
-/* a window: kolbox's (ModalShell kolbox draws the title and the close); Folio's scrim and placement */
 const Dialog = ({ title, onClose, children, footer }) => (
   <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/32 px-4 pt-[12vh]" onMouseDown={onClose}>
     <ModalShell title={title} width={480} onClose={onClose} onMouseDown={(e) => e.stopPropagation()} onKeyDown={(e) => e.key === 'Escape' && onClose()} className="max-w-full">
@@ -163,7 +122,6 @@ const Stepper = ({ label, sub, unit, value, onChange, step = 1 }) => (
   </div>
 )
 
-/* ── the font chooser (243:215) ── */
 function FontChooser({ family, variant, size, onDone, onClose }) {
   const [q, setQ] = useState('')
   const [f, setF] = useState(family)
@@ -174,20 +132,13 @@ function FontChooser({ family, variant, size, onDone, onClose }) {
   const pick = (name) => { setF(name); const s = (FONTS.find(([x]) => x === name)?.[2] ?? '400').split(' '); if (!s.includes(v)) setV(s.includes('400') ? '400' : s[0]) }
   return (
     <Dialog title="Fonts" onClose={onClose}>
-      {/* ONE EDGE (plan 77 2.1): the window's own inset, 16, where ModalShell kolbox sets its title; down the left the title,
-          the field's box, the heads, the rows' words, the sample and its line; the field, the Style rows and Done end 16
-          in from the right. The field is the DS's search field (the library's Filter), its glyph insetting the text */}
       <div className="px-4 pt-4">
         <Input size="md" text iconLeft="search" autoFocus aria-label="Search fonts" placeholder="Search fonts" value={q} onChange={(e) => setQ(e.target.value)} className="w-full" />
       </div>
       <div className="mt-4 grid h-49 grid-cols-[16.5rem_1fr]">
         <div className="flex min-h-0 flex-col border-r border-ui-line">
           <p className="px-4 pb-2.5 kol-ui-help text-oq-64">Family, {FONTS.length} on Google Fonts</p>
-          {/* a row's words 6 into its box (TreeRow), so the box starts 10 in and the words on 16; its box ends 10 short of
-              the divider, as the Style rows' box starts 10 past it: the divider in the middle of the gap */}
           <div aria-label="Family" className="min-h-0 flex-1 overflow-y-auto px-2.5">
-            {/* fxr's own picked row (TreeRow, plan 65 1.2): the DS's Menu rows have no inline kolbox list (MenuList draws the
-                default look, mono and with no chosen fill), so a chosen row here is a tree row's */}
             {list.map(([name, cat]) => <TreeRow list key={name} size="sm" label={name} active={name === f} trailing={!SYSTEM_NAMES.has(name) && <span className="shrink-0 kol-ui-help text-oq-64">{cat}</span>} onClick={() => pick(name)} className="w-full" />)}
             {!list.length && <p className="px-3 py-2 kol-ui-help text-oq-64">No family matches “{q}”.</p>}
           </div>
@@ -205,22 +156,20 @@ function FontChooser({ family, variant, size, onDone, onClose }) {
           <p className="text-xl/7" style={{ fontFamily: `"${f}"`, fontWeight: parseInt(v, 10), fontStyle: v.endsWith('i') ? 'italic' : 'normal' }}>The quick brown fox</p>
           <p className="mt-2 kol-ui-help text-oq-64">{`${f} ${styleName(v)}, ${size} pt`}</p>
         </div>
-        <Button size="sm" tone="primary" onClick={() => onDone(f, v)}>Done</Button>
+        <Button size="sm" tone="accent" onClick={() => onDone(f, v)}>Done</Button>
       </div>
     </Dialog>
   )
 }
 
-/* ── paragraph spacing (243:216) ── */
 function SpacingDialog({ initial, onApply, onClose }) {
   const [s, set] = useState(initial)
   const field = (k) => ({ value: s[k], onChange: (v) => set({ ...s, [k]: v }) })
   return (
     <Dialog title="Paragraph spacing" onClose={onClose} footer={
-      /* the window's one edge (plan 77 2.4): rows, rule and buttons 16 in, where the title stands, as the Fonts window's */
       <div className="flex h-20 items-center justify-end gap-7 border-t border-ui-line pr-4">
         <Nav onClick={onClose}>Cancel</Nav>
-        <Button size="sm" tone="primary" onClick={() => onApply(s)}>Apply</Button>
+        <Button size="sm" tone="accent" onClick={() => onApply(s)}>Apply</Button>
       </div>
     }>
       <div className="py-4">
@@ -235,7 +184,6 @@ function SpacingDialog({ initial, onApply, onClose }) {
     </Dialog>
   )
 }
-/* line height = multiple × size + inter-line spacing, held between the minimum and maximum (0 = none) */
 function applySpacing(blocks, { multiple, min, max, inter, before, after }) {
   for (const b of blocks) {
     const fs = parseFloat(getComputedStyle(b).fontSize)
@@ -247,27 +195,15 @@ function applySpacing(blocks, { multiple, min, max, inter, before, after }) {
   }
 }
 
-/* ── the ruler (plan 65 W5): the Editor's own top ruler (CanvasRuler, axes 'h'), its zero on the text's left edge and
-   its scale the page's, with Write's two margin markers on it; a marker's drag moves that margin. The old ruler is in
-   _tmp/2026-11-28-plan65/retired/rich-ruler.jsx.txt ── */
 function PageRuler({ spans, onDrag }) {
   return (
-    /* 18 high: the ruler bar (KOL CanvasRuler's RULER), in its plain look (the panel band, the numbers without ticks,
-       centred, in the ruler ink), as fxr's kolbox.css draws the Editor's. The band is the panel's between the spans too */
     <div className="relative h-4.5 shrink-0 overflow-hidden bg-surface-secondary">
-      {/* the ruler's edges (plan 66 5.2): the engine draws the line under it in the one edge (kolbox.css); the tool row
-          sits on top of it here where the Editor's ruler meets the window's edge, so the line over it is drawn the same,
-          1 inside the ruler's 18. The line under it is drawn once more across the band, for Two up's spans */}
       <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-(--kol-ui-line)" />
       <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-(--kol-ui-line)" />
       {spans?.map((s, i) => <RulerSpan key={i} {...s} onDrag={onDrag} />)}
     </div>
   )
 }
-/* one span of the ruler (plan 66 4.1): the Editor's ruler in its own box `at`, its zero on `frame`'s left, `virtual`
-   units across the frame, and the two margin markers at `l` and `r` in the box. One up and Wrap: one span over the
-   whole band, its zero on the text's left edge. Two up: one per sheet, its zero on the sheet's left edge; a marker
-   dragged on either moves that margin on both */
 function RulerSpan({ at, frame, virtual, l, r, onDrag }) {
   const box = useRef(null)
   return (
@@ -282,29 +218,18 @@ function RulerSpan({ at, frame, virtual, l, r, onDrag }) {
   )
 }
 
-/* the views (W14.5): wrap fills the window; one up is a page; two up a spread, the text running on into the second page */
 const VIEWS = [['wrap', 'Wrap'], ['one', 'One up'], ['two', 'Two up']]
-/* the paragraph styles (plan 65 W7): a style is the block's tag, so it survives a save and an export; drawn by
-   index.css `.kol-folio-write`, the one styleset Text's page and Markdown's preview share */
 const BLOCKS = [['p', 'Body'], ['h1', 'Heading 1'], ['h2', 'Heading 2'], ['h3', 'Heading 3'], ['h4', 'Heading 4']]
 const PAGE = 794
-/* the space between the two sheets of Two up */
 const SHEETS = 24
-/* Two up's two sheets: four 1 px lines round each half of the box, in the border ink, as background layers */
 const HALF = `calc(50% - ${SHEETS / 2}px)`
-/* `t`: the line's width in the page's own px, 1 on screen whatever the page is fitted to (a 1 px line on a page drawn
-   at half size is half a pixel, and the one on the right edge is lost) */
 const sheetLines = (t) => ({
   backgroundImage: Array(8).fill('linear-gradient(var(--kol-ui-line), var(--kol-ui-line))').join(', '),
   backgroundRepeat: 'no-repeat',
-  /* left sheet: top, bottom, left, right; right sheet: top, bottom, left, right */
   backgroundSize: [`${HALF} ${t}px`, `${HALF} ${t}px`, `${t}px 100%`, `${t}px 100%`, `${HALF} ${t}px`, `${HALF} ${t}px`, `${t}px 100%`, `${t}px 100%`].join(', '),
   backgroundPosition: ['0 0', '0 100%', '0 0', `calc(50% - ${SHEETS / 2}px - ${t}px) 0`, '100% 0', '100% 100%', `calc(50% + ${SHEETS / 2}px) 0`, '100% 0'].join(', '),
 })
 
-
-/* ── images: where one sits and how wide it is. Both are the image's own inline style, so a saved file and an export
-   read the same with no sheet of ours. Left and right float, so the text wraps round the image ── */
 const PLACES = [
   ['inline', 'In line', {}],
   ['left', 'Left, text wraps', { float: 'left', margin: '4px 16px 8px 0' }],
@@ -314,17 +239,14 @@ const PLACES = [
 ]
 const placeOf = (el) => el.dataset.place ?? 'inline'
 const setPlace = (el, kind) => {
-  /* off full width an image goes back to the width a new one comes in at */
   if (placeOf(el) === 'full' && kind !== 'full') el.style.width = el.naturalWidth > 320 ? '320px' : ''
   Object.assign(el.style, { float: '', margin: '', display: '' }, PLACES.find(([k]) => k === kind)[2], { maxWidth: '100%', height: 'auto' })
   el.dataset.place = kind
 }
 const setWide = (el, px) => {
-  /* a width on a full-width image takes it off full width, to the centre */
   if (placeOf(el) === 'full') setPlace(el, 'center')
   Object.assign(el.style, { width: `${Math.round(px)}px`, maxWidth: '100%', height: 'auto' })
 }
-/* the picked image's frame and its corner handle, over the page (not in it, so neither is saved): the handle drags the width */
 function ImageFrame({ img, scale, within, onWide, onDone }) {
   const [box, setBox] = useState(null)
   const read = () => {
@@ -332,7 +254,6 @@ function ImageFrame({ img, scale, within, onWide, onDone }) {
     const next = r.bottom < w.top || r.top > w.bottom ? null : { left: r.left, top: r.top, width: r.width, height: r.height }
     setBox((b) => (b && next ? (['left', 'top', 'width', 'height'].every((k) => b[k] === next[k]) ? b : next) : next))
   }
-  /* on every draw: a new placement moves the image without resizing it, which no observer reports */
   useLayoutEffect(read)
   useLayoutEffect(() => {
     const ro = new ResizeObserver(read); ro.observe(img); ro.observe(within.current)
@@ -356,13 +277,8 @@ function ImageFrame({ img, scale, within, onWide, onDone }) {
   )
 }
 
-/* ── the page's paper and ink (plan 66 7.1), saved with the document; unset, the app's own. The paper is the ground's
-   background and the ink its text, laid over the theme the paper's lightness names (the light set on a light paper,
-   the dark set on a dark one), so the ground's other tints (muted text, lines, code colours) follow the paper. The two
-   quick pairs are View's Light canvas and Dark canvas, the kolbox ground and text of each theme ── */
-export const CANVASES = { light: { paper: '#F7F6F0', ink: '#3C3836' }, dark: { paper: '#1D2021', ink: '#FFFFFF' } }
+export const CANVASES = { light: { paper: '#FFFFFF', ink: '#000000' }, dark: { paper: '#212121', ink: '#FFFFFF' } }
 const lightness = (hex) => { const h = String(hex).replace('#', ''); const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255); return 0.2126 * r + 0.7152 * g + 0.0722 * b }
-/* light or dark, from the paper; null when it has none */
 export const paperTheme = (p) => (p?.paper ? (lightness(p.paper) > 0.5 ? 'light' : 'dark') : null)
 export const groundOf = (p) => {
   const theme = paperTheme(p)
@@ -370,25 +286,18 @@ export const groundOf = (p) => {
   return { ...(theme ? { 'data-theme-variant': 'kolbox', 'data-theme': theme } : {}), style: { ...(p.paper ? { '--kol-surface-primary': p.paper } : {}), ...(p.ink ? { '--kol-surface-on-primary': p.ink } : {}) } }
 }
 
-/* the rich editor's own parts — its menus' items, the formatting toolbar, the ruler and page, the page view and zoom —
-   handed to the editor's one shell (W16, EditorChrome.jsx) through `children`, so every format wears the same chrome */
 export default function Rich({ source, sheet, onSheet, onInput, find, repl, matchCase, onFind, onSave, onPlain, urlOf = (f) => f?.url ?? '', ImagePicker, hideRuler, keptView, onKeepView, scrollerRef, children }) {
   const page = useRef(null)
   const canvas = useRef(null)
   const { hidden: folioHidden = {} } = useSettings()
   const hidden = { ...folioHidden, ...(hideRuler != null ? { ruler: hideRuler } : {}) }
-  /* the page's paper and ink (plan 66 7.1) are its ground's alone: the ruler over it stays the app's (5.1) */
   const ground = groundOf(sheet)
   const [st, setSt] = useState({})
   const [view, setView] = useState(() => { try { return localStorage.getItem('folio-rich-view') || 'wrap' } catch { return 'wrap' } })
-  /* the zoom is the scale the page is drawn at (plan 66 1.1): a picked percent, or Zoom to fit, where the field reads the
-     fitted percent and follows the window. A page view opens on fit; Wrap has no sheet to fit */
-  /* the lit tab's zoom and page scroll come back with its document (plan 77 10.1) */
   const [zoom, setZoomTo] = useState(keptView?.zoom ?? 100)
   const [fit, setFit] = useState(keptView?.fit ?? true)
   useEffect(() => { onKeepView?.({ zoom, fit }) }, [zoom, fit])
   const pickView = (v) => { setView(v); setFit(v !== 'wrap') }
-  /* a picked percent leaves fit; a step is 10, from the percent on screen */
   const setZoom = (z) => { setFit(false); setZoomTo(Math.max(10, Math.min(400, Math.round(z)))) }
   const zoomIn = () => setZoom(pct + 10)
   const zoomOut = () => setZoom(pct - 10)
@@ -397,18 +306,13 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
   const [inkOpen, setInkOpen] = useState(false)
   const inkAt = useRef(null)
   const saved = useRef(null)
-  /* the picked image (a click on it; the selection holds it, so Delete removes it) and the image picker */
   const [img, setImg] = useState(null)
   const [picking, setPicking] = useState(false)
   const [, redraw] = useState(0)
-  /* the margins, in the page's px, are the document's (plan 66 3.1, `sheet.margins`, the Page section's numbers and the
-     ruler's markers); unset, the view's own (wrap 56 at the sides, a sheet 80 all round). The per-browser copy they
-     were kept in before is dropped */
   const margins = sheet?.margins ?? {}
   const setMargins = (fn) => onSheet((p) => ({ ...p, margins: fn(p?.margins ?? {}) }))
-  useEffect(() => { try { localStorage.removeItem('write-rich-margins') } catch { /* blocked */ } }, [])
+  useEffect(() => { try { localStorage.removeItem('write-rich-margins') } catch {   } }, [])
 
-  /* the page's content is set once; after that it is the page's own (an uncontrolled editor) */
   useEffect(() => {
     const html = withoutFonts(source || '')
     page.current.innerHTML = html.trim() ? html : '<p><br></p>'
@@ -417,7 +321,7 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
     page.current.focus()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  useEffect(() => { try { localStorage.setItem('folio-rich-view', view) } catch { /* blocked */ } }, [view])
+  useEffect(() => { try { localStorage.setItem('folio-rich-view', view) } catch {   } }, [view])
   const [room, setRoom] = useState(1440)
   useEffect(() => {
     const ro = new ResizeObserver(() => { if (canvas.current) setRoom(canvas.current.clientWidth) })
@@ -425,8 +329,6 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
     return () => ro.disconnect()
   }, [])
 
-  /* the zoom's keys on the page (plan 66 1.2): ⌘+ and ⌘− a step, ⌘0 100% (the browser's own zoom kept off them), ⇧1 fit
-     where a sheet is, outside the text (in the page ⇧1 types its character) */
   const keys = useRef(null)
   keys.current = { zoomIn, zoomOut, setZoom, fit: () => view !== 'wrap' && setFit(true) }
   useEffect(() => {
@@ -444,7 +346,6 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
     return () => removeEventListener('keydown', on)
   }, [])
 
-  /* the toolbar follows the caret */
   useEffect(() => {
     const read = () => {
       const sel = getSelection()
@@ -453,8 +354,6 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
       const r = saved.current, one = r.startContainer === r.endContainer && r.endOffset === r.startOffset + 1 ? r.startContainer.childNodes?.[r.startOffset] : null
       setImg(one?.tagName === 'IMG' ? one : null)
       const el = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement
-      /* a picked image, or a caret beside one that stands between two blocks, is in no text: the toolbar keeps what
-         it read last (the page's own box would read as a weight no font lists) */
       if (one?.tagName === 'IMG' || el === page.current) return
       const cs = getComputedStyle(el)
       const q = (c) => document.queryCommandState(c)
@@ -474,16 +373,12 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
     return () => document.removeEventListener('selectionchange', read)
   }, [])
 
-  /* the page's blur also fires while it unmounts (another screen taking the focus): nothing to read then */
   const changed = () => { if (page.current) onInput(page.current.innerHTML) }
-  /* every command acts on the page's selection — put it back first when a dialog or a field had the focus */
   const act = (fn) => () => {
     const away = document.activeElement !== page.current
     page.current.focus()
     if (away && saved.current) { const s = getSelection(); s.removeAllRanges(); s.addRange(saved.current) }
     fn(); changed()
-    /* a picker or a menu hands the focus to its own button when it closes: the page takes it back, so the next key is
-       typed and not read as a shortcut (S would open the shortcuts sheet). A field or a window that has the focus keeps it */
     setTimeout(() => {
       const at = document.activeElement
       if (!page.current || at === page.current || at?.closest?.('input, textarea, [role=dialog], [role=menu]')) return
@@ -492,10 +387,6 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
     })
   }
   const cmd = (c, v) => act(() => run(c, v))
-  /* Insert › Placeholder text (plan 66 9.1): at the caret, or over the selection, in the caret's block (a heading stays a
-     heading); a paragraph or a page stands as blocks of its own. A page in One up and Two up is the most words that end
-     on the caret's own sheet above its foot (the sheet's 1123 less its bottom padding), found by trying a count and
-     taking it back; in Wrap, with no foot, 400 words */
   const fill = (kind) => act(() => {
     const sel = getSelection()
     if (!sel.rangeCount) return
@@ -510,7 +401,6 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
     const caretAt = () => { const c = getSelection().getRangeAt(0); const rect = c.getClientRects()[0] ?? c.getBoundingClientRect(); return rect.height ? rect : blockOf(page.current, c.startContainer)?.getBoundingClientRect() ?? rect }
     const sheet = (x) => (view === 'two' ? Math.floor((x - box.left) / (box.width / 2)) : 0)
     const on = sheet(caretAt().left)
-    /* the last line's block keeps its bottom margin on the sheet too, so the sheet never grows past its 1123 */
     const fits = (n) => {
       run('insertText', own(n))
       const end = caretAt(), at = blockOf(page.current, getSelection().anchorNode)
@@ -522,8 +412,6 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
     while (lo < hi) { const mid = Math.ceil((lo + hi) / 2); if (fits(mid)) lo = mid; else hi = mid - 1 }
     if (lo) run('insertText', own(lo))
   })
-  /* a new image never runs past the page, in the saved file too */
-  /* and comes in 320 wide when it is larger than that, so text has room beside it and its handle is in view */
   const fitImages = () => page.current.querySelectorAll('img:not([data-place])').forEach((el) => {
     setPlace(el, 'inline')
     const narrow = () => { if (el.naturalWidth > 320) { setWide(el, 320); changed(); redraw((n) => n + 1) } }
@@ -531,7 +419,6 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
   })
   const pickImage = (f) => { setPicking(false); act(() => { run('insertImage', urlOf(f)); fitImages() })() }
   const onImage = (fn) => { fn(img); changed(); redraw((n) => n + 1) }
-  /* a click on an image picks it: the selection is the image itself */
   const pick = (e) => { if (e.target.tagName !== 'IMG') return; const r = document.createRange(); r.selectNode(e.target); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r) }
   const variant = `${st.weight ?? 400}${st.ital ? 'i' : ''}`
   const setFont = (family, v = variant) => act(() => { loadFont(family); styleSelection(page.current, { fontFamily: `"${family}"`, fontWeight: parseInt(v, 10), fontStyle: v.endsWith('i') ? 'italic' : 'normal' }) })()
@@ -541,7 +428,6 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
   const text = page.current?.innerText ?? withoutFonts(source).replace(/<[^>]+>/g, ' ')
   const stats = { words: (text.match(/[\p{L}\p{N}’'-]+/gu) ?? []).length, chars: text.replace(/\n/g, '').length, lines: page.current ? page.current.children.length : 1 }
 
-  /* find & replace on the page (the browser's own find, inside the page) */
   const look = (back) => window.find(find, matchCase, back, false) && page.current.contains(getSelection().anchorNode)
   const next = (back = false) => { if (!find) return; page.current.focus(); if (!look(back)) { const r = document.createRange(); r.selectNodeContents(page.current); r.collapse(!back); const s = getSelection(); s.removeAllRanges(); s.addRange(r); look(back) } }
   const same = (a) => (matchCase ? a === find : a.toLowerCase() === find.toLowerCase())
@@ -550,8 +436,6 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
   const found = find ? (text.match(new RegExp(find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), matchCase ? 'g' : 'gi')) ?? []).length : null
 
   const onKey = (e) => {
-    /* Tab never leaves the page (plan 66 10.1): in a list it takes the item a level deeper (⇧ back), elsewhere it types
-       a tab stop */
     if (e.key === 'Tab' && !e.metaKey && !e.ctrlKey && !e.altKey) {
       e.preventDefault()
       if (itemsIn(page.current).length) { listLevel(page.current, !e.shiftKey); changed() } else if (!e.shiftKey) { run('insertText', '\t'); changed() }
@@ -563,13 +447,10 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
     if (k === 's') { e.preventDefault(); onSave() }
     if (k === 'f') { e.preventDefault(); onFind() }
     if (k === 'u') { e.preventDefault(); cmd('underline')() }
-    /* ⌘K, as Insert › Link… prints it */
     if (k === 'k') { e.preventDefault(); link() }
   }
   const link = act(() => { const u = prompt('Link to'); if (u) run('createLink', u) })
 
-  /* the tool row's Size, Style and Text colour, also as Format rows: a row that does not fit a narrow tool row is listed
-     in its More menu from these (plan-2026-12-09-writer-phone-tools W1; kol-fxr's phone walk found all three lost) */
   const sizeOptions = SIZES.map((n) => [n, `${n} pt`])
   const styleOptions = [...new Set([...(FONTS.find(([f]) => f === st.family)?.[2] ?? '400 400i 700 700i').split(' '), variant])].map((v) => [v, styleName(v)])
   const menus = {
@@ -580,30 +461,23 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
     help: [['Bold, italic, underline', null, '⌘B ⌘I ⌘U']],
   }
 
-  /* the picker hangs from its button; when the tool row has wrapped the button out of sight (ToolRow marks it inert), from
-     the tool row itself, so Format's Text colour opens it on screen */
   const inkAnchor = inkOpen && inkAt.current?.inert ? { current: inkAt.current.closest('[role="toolbar"]') ?? inkAt.current } : inkAt
   const toolbar = <>
     <Drop label="Paragraph style" w="w-27.5" value={st.block ?? 'p'} onChange={(t) => cmd('formatBlock', t)()} options={BLOCKS} />
     <Drop label="Font" w="w-27.5" value={st.family ?? 'Inter'} onChange={(v) => (v === '…' ? setDialog('fonts') : setFont(v))} options={[...new Set([st.family ?? 'Inter', 'Inter', 'Arial', 'Georgia', 'Helvetica', 'Times New Roman'])].map((f) => [f, f]).concat([['…', 'More fonts…']])} />
-    {/* a weight the font does not list still reads by its name (plan 66 14.1: Medium, never 500) */}
     <Drop label="Style" w="w-24" value={variant} onChange={setStyle} options={styleOptions} />
     <Drop label="Size" w="w-20" value={st.size ?? 16} onChange={setSize} options={sizeOptions} />
     <Rule />
-    {/* the four marks are kol-icons' own glyphs (plan 66 11.1), the icon button the align buttons are */}
     <div className="flex gap-0.5">
       <Mark icon="bold" label="Bold" on={!!st.bold} onClick={cmd('bold')} />
       <Mark icon="italic" label="Italic" on={!!st.italic} onClick={cmd('italic')} />
       <Mark icon="underline" label="Underline" on={!!st.underline} onClick={cmd('underline')} />
       <Mark icon="strikethrough" label="Strikethrough" on={!!st.strike} onClick={cmd('strikeThrough')} />
     </div>
-    {/* the text colour opens KOL's picker (ColorPickerPopover panel, which fxr's PopoverSolid was carried from). The
-        glyph's bar is drawn in the picked colour (index.css `[data-write-ink]`) */}
     <span ref={inkAt} className="flex shrink-0">
       <Mark icon="text-color" label="Text colour" on={inkOpen} onClick={() => setInkOpen((o) => !o)} data-write-ink style={{ '--kol-folio-write-ink': color }} />
     </span>
     <ColorPickerPopover variant="panel" anchor={inkAnchor} open={inkOpen} onClose={() => setInkOpen(false)} placement="bottom-start" color={color} onChange={({ value }) => {
-      /* after the picker's own key has landed (an Enter in its field would land on the page), then the focus back to the picker */
       setColor(value)
       setTimeout(() => { const back = document.activeElement; cmd('foreColor', value)(); if (back !== page.current) back?.focus?.() })
     }} />
@@ -615,28 +489,17 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
     <Nav onClick={() => setDialog('fonts')}>Fonts…</Nav>
   </>
 
-  /* the page (plan 65 W6): the sheet on the stage, its own ground one step off it, the stage's 24 round it */
   const pageClass = view === 'wrap' ? 'min-h-full w-full'
-    /* 1123: an A4 page's height at 96 per inch, as PAGE (794) is its width */
-    /* a sheet is a line round it, on the same ground (the user, 2026-11-28: no second colour, "use border instead") */
     : view === 'one' ? 'mx-auto min-h-[1123px] border border-ui-line'
-      /* two pages side by side, SHEETS apart: page one fills before page two (column-fill auto on a page's 1123
-         height, as above); the columns' gap is the first sheet's right margin, the space between the sheets and the
-         second sheet's left margin (plan 66 4.1), so each sheet has the document's Left and Right. Each sheet is a line
-         round it, drawn as the box's background (sheetLines), since one box holds both.
-         ponytail: past two pages the text runs on to the right; real pagination when a document gets that long */
       : 'mx-auto h-[1123px] [column-count:2] [column-fill:auto]'
   const pageWidth = view === 'wrap' ? undefined : view === 'one' ? PAGE : PAGE * 2 + SHEETS
-  /* on fit, a page or a spread as wide as the room less the ground's 24 at each side (never above 100); else the zoom */
   const scale = fit && pageWidth ? Math.min(1, (room - 48) / pageWidth) : zoom / 100
   const pct = Math.round(scale * 100)
   const ml = margins.l ?? (view === 'wrap' ? 56 : 80)
   const mr = margins.r ?? (view === 'wrap' ? 56 : 80)
-  /* Top and Bottom: a sheet's 80, Wrap's own 32, unless the document sets them */
   const mt = margins.t ?? (view === 'wrap' ? 32 : 80)
   const mb = margins.b ?? (view === 'wrap' ? 32 : 80)
 
-  /* where the text runs, on the ruler's box: the page's box less its margins, read off the screen (the zoom folded in) */
   const rulerAt = useRef(null)
   const scroller = useRef(null)
   const [geo, setGeo] = useState(null)
@@ -644,10 +507,8 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
     const measure = () => {
       const c = canvas.current?.getBoundingClientRect(), p = page.current?.getBoundingClientRect()
       if (!c || !p) return
-      /* One up's sheet is a line round it: the text starts inside it */
       const x0 = p.left - c.left + (view === 'one' ? Math.max(1, 1 / scale) * scale : 0)
       const next = view === 'two'
-        /* each span starts 12 before its sheet, so the 0 centred on the sheet's edge is drawn whole */
         ? [0, 1].map((i) => { const w = PAGE * scale, lead = 12; return { at: { left: x0 + i * (PAGE + SHEETS) * scale - lead, width: w + lead }, frame: { left: lead, width: w }, virtual: PAGE, l: lead + ml * scale, r: lead + w - mr * scale } })
         : [{ left: x0 + ml * scale, width: Math.max(0, p.width - (ml + mr) * scale - 2 * (x0 - p.left + c.left)) }].map((f) => ({ at: { left: 0, right: 0 }, frame: f, virtual: f.width / scale, l: f.left, r: f.left + f.width }))
       setGeo((g) => (JSON.stringify(g) === JSON.stringify(next) ? g : next))
@@ -659,7 +520,6 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
     sc?.addEventListener('scroll', measure)
     return () => { ro.disconnect(); sc?.removeEventListener('scroll', measure) }
   }, [ml, mr, scale, view, hidden.ruler])
-  /* a marker's drag: the left one moves the left margin with the pointer, the right one the right margin against it */
   const dragMargin = (side) => (e) => {
     e.preventDefault()
     const el = e.currentTarget, x0 = e.clientX, base = side === 'l' ? ml : mr
@@ -683,7 +543,6 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
     </div>
   )
 
-  /* the picked image's own section, for the right rail (as the Editor's rail shows what is selected) */
   const rail = shown && (
     <LabeledControlSection variant="editor" label="Image">
       <LabeledControl horizontal label="Placement">
@@ -696,7 +555,7 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
   )
 
   const status = <>
-    <Dropdown tone="grey" size="sm" ariaLabel="Page view" value={view} onChange={pickView} options={VIEWS.map(([value, label]) => ({ value, label }))} />
+    <Dropdown tone="primary" size="sm" ariaLabel="Page view" value={view} onChange={pickView} options={VIEWS.map(([value, label]) => ({ value, label }))} />
   </>
 
   return <>

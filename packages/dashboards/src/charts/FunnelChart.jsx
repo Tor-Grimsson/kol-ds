@@ -1,5 +1,3 @@
-/* A funnel: `steps` `{ label, visitors }` as columns, each a bar of its share of the first step, the drop-off to the
- * next on its chip, the conversion rate in the head. */
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { formatCount } from '../shared/formatSeries.js'
 

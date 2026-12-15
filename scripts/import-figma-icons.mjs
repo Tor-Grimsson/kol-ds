@@ -37,7 +37,6 @@ const walk = (dir, out = []) => { for (const f of readdirSync(dir)) { const p = 
 const files = new Map()
 for (const set of ['kol-icon-set-interface', 'kol-icon-set-editor', 'kol-icon-set-signal'].filter((x) => only ? x === 'kol-icon-set-' + only : !(parity && x.endsWith('editor')))) for (const p of walk(join(SRC, set))) { const n = p.split('/').pop().replace('.svg', ''); if (!files.has(n)) files.set(n, []); files.get(n).push(p) }
 
-// --parity: compare the export's names with the code's (interface and signal, or --set); code wins, so any gap exits 1.
 if (parity) {
   const fig = new Set(readFileSync(input, 'utf8').split('\n').map((l) => l.split('=')[0].trim()).filter(Boolean))
   const code = new Set(files.keys())

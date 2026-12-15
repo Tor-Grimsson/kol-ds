@@ -1,6 +1,6 @@
 {
   "name": "@kolkrabbi/kol-content",
-  "version": "0.18.0",
+  "version": "0.19.1",
   "private": false,
   "description": "Blog and portfolio components",
   "license": "MIT",
@@ -20,7 +20,6 @@
     "@kolkrabbi/kol-icons": ">=0.68.0",
     "react": "^18.3.0 || ^19.0.0",
     "react-dom": "^18.3.0 || ^19.0.0",
-    "gsap": "^3.13.0",
     "framer-motion": "^12.0.0"
   },
   "devDependencies": {

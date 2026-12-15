@@ -5,7 +5,7 @@ import { RailAct } from './RailSections.jsx'
 
 /* taxonomy-ok: organism — an editor right rail's effect row: the effect's button over the field columns, eye and minus */
 /**
- * RailEffectRow — one effect in an editor right rail's Effects section, from kol-fxr's `editor/shell/Properties.jsx`
+ * RailEffectRow — One effect in the right rail. one effect in an editor right rail's Effects section, from kol-fxr's `editor/shell/Properties.jsx`
  * `EffectRow` (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.17), word for word. A fill row's look with the effect's glyph
  * and name in place of the swatch and hex, then eye and minus; lit while its settings are open. A vector effect has no
  * glyph: its place is kept. On the rail's grid (FieldPair kolbox, `span`): the row over both field columns, eye and minus
@@ -18,7 +18,7 @@ import { RailAct } from './RailSections.jsx'
 export default function RailEffectRow({ rowRef, icon, label, on, lit, onOpen, onEye, onRemove, onMenu }) {
   return (
     <div ref={rowRef} data-effect-row={label} onContextMenu={onMenu ? (e) => { e.preventDefault(); onMenu(e) } : undefined}>
-      <FieldPair variant="kolbox" span trailing={(onEye || onRemove) && (
+      <FieldPair size="sm" span trailing={(onEye || onRemove) && (
         <>
           <RailAct icon={on ? 'eye-on' : 'eye-off'} label={on ? 'Hide effect' : 'Show effect'} onClick={onEye} />
           <RailAct icon="minus" label="Remove effect" onClick={onRemove} />

@@ -1,6 +1,4 @@
 #!/usr/bin/env node
-// Self-check for `import-figma-icons.mjs --parity`: an export made from the code's own names reads 0 gaps
-// and exits 0; one name dropped, one added and one solid dropped are each listed and exit 1.
 import { spawnSync } from 'node:child_process'
 import { mkdtempSync, writeFileSync, readdirSync, statSync } from 'node:fs'
 import { join, dirname } from 'node:path'

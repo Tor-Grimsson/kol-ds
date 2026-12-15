@@ -1,10 +1,6 @@
 import Toggle from '../switches/Toggle.jsx'
 import RockerSwitch from '../switches/RockerSwitch.jsx'
 
-/* THE POWER MODULE'S FACE, from kol-fxr's `src/monitor/modules/utility/PowerModule.jsx` (kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.3). The body only: the mute toggle over the case's rocker, which is KOL's
- * `RockerSwitch` (the same drawing, lifted from this module 2026-09-01). The case's power stays the consumer's. */
-
 /**
  * ModulePower — The body of the Power module. A mute toggle over the I/O rocker that powers the case.
  *

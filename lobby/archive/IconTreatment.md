@@ -11,7 +11,7 @@ Three batches of icons, gathered out of the shipped set into one project so they
 |---|---|--:|
 | A | kol-atlas `_tmp/icons/2026-10-31-more-icons-refs/` (Figma 174:25332) — shipped by mistake in kol-icons 0.55.0 | 164 |
 | B | kol-website `_tmp/icons/2026-10-31-super-icon-kol24/` (Figma 160:20415) — shipped by mistake in kol-icons 0.55.0 | 143 |
-| C | kol-hq `_tmp/icons/2026-10-28-claude-list/drawn/` — the Claude list, ticket [ClaudeListIconSet](../inbox/ClaudeListIconSet.md) | 252 |
+| C | kol-hq `_tmp/icons/2026-10-28-claude-list/drawn/` — the Claude list, ticket [ClaudeListIconSet](../../.kol/llm-context/lobby-history/done/ClaudeListIconSet.md) | 252 |
 
 A and B were moved out of `packages/icons` in kol-icons 0.56.0 (see its CHANGELOG). `calendar` (A) stayed in the set, because `MenuDatePicker` names it as its default icon; the copy here is the treatment copy.
 

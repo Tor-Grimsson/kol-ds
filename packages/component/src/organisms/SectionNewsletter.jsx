@@ -92,10 +92,9 @@ export default function SectionNewsletter({
   slotStyle,
   className = '',
 }) {
-  /* `label` = alias of `eyebrow` (2026-08-27) */
   const eb = eyebrow ?? label
   const [email, setEmail] = useState('')
-  const [status, setStatus] = useState('idle') // 'idle' | 'submitting' | 'success' | 'error'
+  const [status, setStatus] = useState('idle')
   const [themeRef, themeStamp] = useSectionTheme(theme)
 
   const autoId = useId()
@@ -127,25 +126,8 @@ export default function SectionNewsletter({
       id={id}
       ref={themeRef}
       data-theme={themeStamp}
-      /* THE FORM NEEDS AN INSET FLOOR (SectionNewsletterMobileMeasure, 2026-08-31).
-        * Desktop's 80px is not padding — it is the leftover of the inner measure
-        * (1184 band − 1024 max-w, halved), so it SCALES TO ZERO rather than down:
-        * at 390 the field and submit ran edge to edge against the band's own
-        * boundary and read as breaking out of it. `px-5` is a floor the band owns.
-        * Desktop does not move — the measure caps below the padded width, so the
-        * inner block still centres at 80px from the band edge.
-        *
-        * `py-16 md:py-24` (SectionNewsletterMobileFoot, 2026-09-01): the flat
-        * `py-24` left 96px of empty band under the Subscribe button at 390 — a
-        * fifth of the card. 16/24 is the FAMILY's own mobile step (SectionFaq,
-        * SectionSplit carry it already); this band was the outlier holding the
-        * desktop constant. Desktop unmoved. */
         className={`kol-section-newsletter ${bleedClass(fullBleed)} flex flex-col justify-center px-5 sm:px-8 py-16 md:py-24 ${surfaceClass(background, theme ? 'primary' : 'none')} ${theme ? 'text-auto' : ''} ${minHeightClass(height)} ${className}`.replace(/\s+/g, ' ').trim()}
     >
-      {/* the family's ONE cap — the shell's --kol-container-max ladder — and
-        * inside it the lede's MEASURE on a wrapper (SectionNewsletterForm,
-        * 2026-08-27): a measure is a layout seam, not a `bodyClass` override
-        * on SectionText — the organism renders the molecule bare */}
       <div className="w-full max-w-[var(--kol-container-max,var(--kol-content-shell,1800px))] mx-auto text-center">
         <div className="mx-auto max-w-[64rem]">
         <SectionText
@@ -158,17 +140,6 @@ export default function SectionNewsletter({
           slotClass={slotClass}
           slotStyle={slotStyle}
         >
-          {/* `w-full`: SectionText centres its children as flex items, so
-            * without it the form shrink-wraps and the Input's `w-full` has
-            * nothing to fill — it rendered at its intrinsic ~190px */}
-          {/* ON BUTTONGROUP'S LADDER (NewsletterFormGapOffLadder, kol-website
-            * 2026-09-01; user: "the gap between input and button in newsletter
-            * should be the same as button group"): `gap-2 sm:gap-4` — 8 stacked,
-            * 16 in the row — the pair ButtonGroup ruled on 08-31. This form was
-            * `gap-4 sm:gap-3`, inverted against it. The `pt-6` went too: the
-            * SectionText above already spaces its children by `gap-6`, so the
-            * form sat 48 under the body where every other section's actions sit
-            * 24. */}
           <form
             onSubmit={handleSubmit}
             className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:justify-center sm:gap-4"

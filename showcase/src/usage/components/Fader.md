@@ -2,9 +2,11 @@
 
 - **Package:** `@kolkrabbi/kol-hardware`
 - **Category:** value
-- **Real-world usages found:** 8 across 6 files in 3 apps
-- **Weighted inbound:** 18★ across 6 edges — 6×3★
-- **Used in:** kol-fxr, kol-mirror, kol-monitor
+- **Family:** Hardware
+- **Tags:** `family/hardware` `used-by/kol-mirror` `used-by/kol-monitor`
+- **Real-world usages found:** 5 across 4 files in 2 apps
+- **Weighted inbound:** 12★ across 4 edges — 4×3★
+- **Used in:** kol-mirror, kol-monitor
 
 ## Who depends on this
 
@@ -12,9 +14,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 2 | `kol-fxr/src/monitor/modules/display/ConsoleModule.jsx` |
 | 3 | 2 | `kol-monitor/src/modules/display/ConsoleModule.jsx` |
-| 3 | 1 | `kol-fxr/src/monitor/modules/parametric/CvSlider.jsx` |
 | 3 | 1 | `kol-mirror/src/components/mixer/ChannelMaster.jsx` |
 | 3 | 1 | `kol-monitor/src/modules/parametric/CvSlider.jsx` |
 | 3 | 1 | `kol-monitor/src/stage/StageParams.jsx` |
@@ -40,25 +40,25 @@ From `kol-monitor/src/stage/StageParams.jsx`:
                 />
 ```
 
-From `kol-fxr/src/monitor/modules/display/ConsoleModule.jsx`:
-
-```jsx
-<Fader value={lvls[i]} onChange={setLvls[i]} direction="vertical" height="100%" />
-```
-
 From `kol-mirror/src/components/mixer/ChannelMaster.jsx`:
 
 ```jsx
 <Fader value={faderValue} onChange={onFaderChange} />
 ```
 
-From `kol-fxr/src/monitor/modules/display/ConsoleModule.jsx`:
+From `kol-monitor/src/modules/display/ConsoleModule.jsx`:
+
+```jsx
+<Fader value={lvls[i]} onChange={setLvls[i]} direction="vertical" height="100%" />
+```
+
+From `kol-monitor/src/modules/display/ConsoleModule.jsx`:
 
 ```jsx
 <Fader value={masterLvl} onChange={setMasterLvl} direction="vertical" height="100%" />
 ```
 
-From `kol-fxr/src/monitor/modules/parametric/CvSlider.jsx`:
+From `kol-monitor/src/modules/parametric/CvSlider.jsx`:
 
 ```jsx
 <Fader label={label} min={min} max={max} step={step} value={value} onChange={onChange} />

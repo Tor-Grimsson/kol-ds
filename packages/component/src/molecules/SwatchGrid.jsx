@@ -21,7 +21,7 @@ export default function SwatchGrid({ colors = [], value, onChange, className = '
     <div role="listbox" aria-label="Swatches" className={`grid grid-cols-8 gap-2 ${className}`}>
       {colors.map((c, i) => (
         <button
-          key={`${i}-${c}`} /* a page's tokens can resolve to the same color twice */
+          key={`${i}-${c}`}
           type="button"
           role="option"
           aria-label={c}

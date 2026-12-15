@@ -52,7 +52,6 @@ export default function SignalScope({
   const clock = useRef({ t: 0, last: 0 })
   args.current = { sample, min, max, sec, ofs, zoomX, zoomY, panY, refLines, live, playing, rate, loop, now }
 
-  // a trigger restarts the pass
   useEffect(() => { clock.current.t = 0 }, [trigger])
 
   useEffect(() => {
@@ -89,12 +88,10 @@ export default function SignalScope({
       const toX = (t) => ((t - a.ofs) / dur) * w
       const fmt = (v) => String(Math.round(v * 10) / 10)
       ctx.font = css(canvas, '--kol-hw-scope-font', 'sans-serif')
-      // midline
       ctx.globalAlpha = 0.12
       ctx.strokeStyle = ink
       ctx.lineWidth = 1
       ctx.beginPath(); ctx.moveTo(0, toY((lo + hi) / 2)); ctx.lineTo(w, toY((lo + hi) / 2)); ctx.stroke()
-      // the knob range, dashed
       ctx.globalAlpha = 0.35
       ctx.strokeStyle = red
       ctx.fillStyle = red
@@ -105,7 +102,6 @@ export default function SignalScope({
         ctx.fillText(String(v), w - 4 - ctx.measureText(String(v)).width, y - 3)
       }
       ctx.setLineDash([])
-      // axis labels
       ctx.globalAlpha = 0.4
       ctx.fillStyle = ink
       ctx.fillText(fmt(hi), 4, pad + 9)
@@ -119,13 +115,11 @@ export default function SignalScope({
         ctx.stroke()
       }
       const played = a.live && fn
-      // trace — faint under a playhead, the played part drawn over it
       ctx.globalAlpha = played ? 0.15 : 1
       ctx.strokeStyle = ink
       ctx.lineWidth = played ? 1 : 1.5
       trace(w)
       ctx.globalAlpha = 1
-      // playhead — over the base window, whatever the zoom (mirror's)
       if (played) {
         const t = a.loop ? ((clock.current.t % a.sec) + a.sec) % a.sec : Math.max(0, Math.min(clock.current.t, a.sec))
         const px = toX(t)
@@ -151,10 +145,8 @@ export default function SignalScope({
     return () => { cancelAnimationFrame(raf); ro.disconnect() }
   }, [live])
 
-  // a static scope redraws when its inputs change; a live one is already redrawing every frame
   useEffect(() => { if (!live) drawRef.current?.() })
 
-  /* drag to pan — mirror's gesture, reported rather than kept */
   const pan = onPan ? {
     onPointerDown: (e) => {
       const canvas = ref.current

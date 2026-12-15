@@ -1,5 +1,78 @@
 # @kolkrabbi/kol-theme
 
+## 0.288.0 — 2026-12-15
+
+- Fix: a field that asks for its own height gets it. The control shell's height beat `--kol-input-h`, so the search field in a medium `CommandOverlay` drew 24 and not its 32.
+- `.kol-search-field` (HomeRail's and SearchPopover's) is 32 high with an 18 glyph, its glyph and text on the line of the rows under it; it was 24 high with a 24 glyph. The corner stays 8.
+- A menu's leading icon stands on the line of the rows without one: Kolbox's icon column is 16 (was 24) and the gap after it 8 (was 4, both Styles). The `lg` and `fused` menus keep theirs.
+- A picked row's dot is centred in its row; it sat 4.5 high.
+- Kolbox's `Textarea` is in the control font, Inter, as `Input`; it was the mono.
+- `.kol-seg`'s active cell is the strong field (was clear).
+- A Dropdown's chevron is MenuTrigger's: the same glyph, size and line, in its label's ink. It was 8 wide, and at 64 percent in Kolbox.
+- `.kol-btn-group--icons` is 44 high on touch, so its buttons are not cut.
+
+## 0.287.0 — 2026-12-14
+
+- **BREAKING in look:** TG Rot Mono is the mono. `--kol-font-family-mono` is `'TG Rot Mono', 'JetBrains Mono', monospace` on `:root`; the opt-in `:root[data-mono="tg-rot-mono"]` rule is gone (ticket MonoToggleNotWanted). README says so.
+
+## 0.286.0 — 2026-12-14
+
+- Tailwind's font classes follow the switches (FontClassesIgnoreSwitches): `font-sans` reads `--kol-font-family-sans` (was Tailwind's system font), `font-mono` reads `--kol-font-family-mono` (takes TG Rot Mono under `data-mono`), and `font-display`, `font-text` and `font-serif` read `--kol-font-family-sans-set`, `font-narrow` `--kol-font-family-sans-narrow`, so every `data-font` mode reaches them. `@theme inline`, like the surface colours.
+- README: the TG files come from `kol-foundry/tg-typefaces/typefaces-exports/`, and TG Rot Mono is listed.
+
+## 0.285.0 — 2026-12-14
+
+- TG Rot from the 2026-12-13/14 export: the theme's `TGRotVF.woff2` and `TGRotItalicVF.woff2` are the new files (an app copies them to `public/fonts/tg-typefaces/`; Font files table updated).
+- TG Rot Mono: `@font-face` for `TGRotMonoVF.woff2` and `TGRotMonoItalicVF.woff2` (weights 100 to 800), and one switch: `:root[data-mono="tg-rot-mono"]` sets `--kol-font-family-mono` to TG Rot Mono. Without the attribute the mono is JetBrains Mono as before (plan-2026-12-14-tg-rot-mono 2.1).
+
+## 0.284.0 — 2026-12-13
+
+- `.kol-seg--vertical`: the joined ButtonGroup stacked in a column, each cell at the size's height (`--kol-size-*`), a rule between cells but in `filled` (plan-2026-12-13-chess-ui-match 3.5). Pair with kol-component 0.445.0.
+- Chess on the theme (plan-2026-12-13-chess-ui-match 6.1): `kol-components-chess.css` reads no typed colour but the board's own squares. Square marks and the armed palette read `--kol-color-yellow-400`, the sideline `--kol-color-yellow-500`, the hero deltas and status dot `--ui-success` and `--ui-error`, the hero legend and bars `--kol-palette-yellow` and `--kol-palette-orange`; every corner reads `--kol-radius-*` (the hero cards and palette from 12 to the container's 4); every rem font size reads `--kol-ramp-size-*`.
+
+## 0.283.0 — 2026-12-13
+
+- **The right rail wears the left rail's box** (plan-2026-12-13-effects-page-and-rails W4): one label padding, a 16 inset to the row and a rule between categories on both `.shell-rail--nav` and `.shell-rail--toc`; the line and the marked heading are only on `This page` (`.shell-rail-toc-list`). Pair with kol-workshop 0.58.0.
+
+## 0.282.0 — 2026-12-13
+
+- **BREAKING: 173 names nothing used are gone** (plan-2026-12-13-shadows-and-effects W0): the old chess dashboard classes, the workshop `shell-*` and `docs-*` classes, the float and crumb tokens left from removed parts, the `.elevation-*` classes and the rest; no repo read any of them. The list is in `docs/operations/01-release/04-retirements.md` History.
+- **BREAKING in look: shadows named by job, black in both modes** (W1): `--kol-shadow-float`, `--kol-menu-shadow`, `--kol-modal-shadow` and `--kol-shadow-rail-up` are set per mode, softer in light, the dark values as before; `--kol-tooltip-shadow` as before. The size scale `--kol-shadow-sm` to `-xl` and `-inner` reads the float shadow (aliases), so its white glow in dark is gone. `.kol-popover` reads `--kol-menu-shadow`.
+- **Glass follows the mode** (W3): `.kol-float-glass` wears light glass on a light page and dark on a dark one; `.dark` on the part makes media glass, dark on any page. `.kol-float-glass-dark` and `.kol-float-glass-light` stay as aliases of it.
+- Every shadow and the glass are on `/foundations/effects` and `20-effects.md`; `pnpm validate:theme-unused` and `pnpm validate:shadows` keep the theme and the parts to it.
+
+## 0.281.0 — 2026-12-13
+
+- **BREAKING in look: one status set.** `--ui-success` `#16A34A`, `--ui-warning` `#B88003`, `--ui-error` `#DC2626` and `--ui-info` `#2563EB` are set once on `:root` and no Style or mode overrides them: Default dark, Kolbox (both modes) and the `.dark` tier change colour (plan-2026-12-13-status-colours-one-set W1).
+- **BREAKING: the Minimal Style is gone.** `data-theme-variant="minimal"` sets nothing; no repo set it (W2).
+- Comments out: every comment the no-comments rule does not allow is gone (`docs/operations/11-development-rules/01-no-comments.md`); the code is unchanged.
+
+## 0.280.0 — 2026-12-13
+
+- **The hue ramps live here** (plan-2026-12-13-family-pages 1.1b): `kol-color-ramps.css` holds the eight palette ramps (`--kol-color-yellow-*` … `--kol-color-cream-*`, `--grey-*`), `--kol-status-danger` and its muted step, and their Tailwind exposures (`--color-kol-yellow-100` …). kol-theme read these from kol-framework's brand file and defined none; it now resolves on its own. Imported by `kol-theme.css` and `kol-core.css` before `kol-color.css`. No value changes.
+
+## 0.279.0 — 2026-12-13
+
+- **Kolbox sets the key face** (plan-2026-12-13-tracker-to-green 1.3): `--kol-kbd-font` is the sans under Kolbox, as the menu row is. The section split's meta label and caption take `--kol-type-text-font`, so their face follows the Style.
+
+## 0.278.0 — 2026-12-13
+
+- **BREAKING (look, Kolbox): light is neutral** (plan-2026-12-13-kolbox-light-is-figma-light). The warm grounds and inks are gone: page and rails `#ffffff`, ink `#000000` (the fg ladder its shares), inverse `#2c2c2c` on white. The fills come off the neutral ramp (field `neutral-949`, hover and strong `neutral-933`, deep `neutral-878`), the oq ladder is black shares on white (`#ebebeb` to `#5c5c5c`), the canvas default `neutral-949`. The mode track (`--kol-ui-track`) no longer reads the canvas, which is the user's: it is `neutral-933`.
+- **Kolbox dark's page ground is untinted:** `#1d2021` (a green cast) becomes `neutral-129` (`#212121`), with every copy of it in the dark blocks. The rails and everything else in dark are unchanged.
+
+## 0.277.0 — 2026-12-12
+
+- **BREAKING (look): a tone means one thing in both Styles** (plan-2026-12-13-tones-mean-one-thing; SecondaryToneIsNotSecondarySurface). A Button's `primary` is the grey field fill again, as every other control's and as no tone; the colour is `tone="accent"` (Button drew the accent on `primary` since 2026-12-09). On Kolbox `secondary` is the page colour (was a tint) and `inverted` the ink (was the accent), as on Default.
+- **BREAKING (look): one size name, one height and text, on every control** (plan-2026-12-13-one-size-one-height; SizeNamesAcrossComponents). The control shell (`.kol-control-*`: Input, SearchInput, Stepper, ViewToggle, Combobox) is pinned to the step at md and lg too, no padding above or below: md 24 (was 32), lg 32 (was 36 to 39). Its text is Button's, `--kol-ctl-text-*`, through a zero-specificity rule; Kolbox's 16px at 500 on a large Input is gone. IconFrame reads the step (was the fixed 22, 24, 32, 40), IconToggle gains `lg` (32), the playback bar's icon buttons read the step. A Textarea keeps the step as a floor.
+- **BREAKING: the `pill-*` classes are gone**; Pill draws through Tag (kol-component 0.437.0). A Tag changes on hover only when it acts (a button, or one holding a dismiss); a static Tag stays still.
+- **BREAKING (look, Kolbox only): every control corner is 4px** (his word 2026-12-13: "4 px is better then 5px", on the 4 and 8 grid). The 15 uses of `--kol-radius-5` (Button, Input, ButtonSplit, the Dropdown trigger, menu rows, the tooltip, the view toggle, the icon ButtonGroup, the command panel's field, tabs and rows, the tool slot) read `--kol-radius-4`; Kolbox was Figma's 5 since 2026-12-06. The token stays, unused.
+- **BREAKING (look, Kolbox only): the plain Dropdown is filled in both Styles.** The Kolbox rule that made `.kol-dd-trigger` transparent with a 1px line is gone, so the trigger takes the field fill as the Input does; `variant="outline"` draws the line in both Styles. Its corner is 4, as every control's. `variant="kolbox"` (the field build) is unchanged (plan-2026-12-12-dropdown-filled-in-both-styles W1; KolboxComponentsNotAligned).
+- **BREAKING (look, Kolbox only): `kol-mono-*` and `kol-helper-*` take the Style's face.** They read `--kol-type-text-font` and `--kol-type-label-font` (and `--kol-type-label-ls` for the helpers' tracking); Kolbox sets them to its sans and UI tracking, so every part on those classes draws Inter under Kolbox at its own size. The same token now sets the face of every component rule and type set that wrote mono itself (the dashboards' `dash-*`, chess, the code block, the doc and card sets, the app timecode and ruler, markdown code and the settings heading, 87 rules); the reader's `data-family="mono"` setting keeps mono. Default leaves them unset and draws exactly as before (plan-2026-12-09-type-classes-follow-the-skin W1.1; TypeRolesWhichFollowTheStyle, KolboxComponentsNotAligned, PillAndTagNotKolbox).
+
+## 0.276.0 — 2026-12-12
+
+- **BREAKING (look): a large Input is 32, was 40.** `.kol-input.kol-control-lg` reads the size step `--kol-size-lg`, as Button lg does, so a large Input and a large Button are one height in both Styles (SizeNamesAcrossComponents, kol-website). Its only users are kol-website's foundry forms.
+
 ## 0.275.0 — 2026-12-09
 
 - **A hardware panel keeps its 22 xs** (plan-2026-12-09-folio-tickets-and-leftovers 3.2): `.kol-hw-panel` sets `--kol-size-xs` to the fixed ladder's 22 in every skin; at the one ladder's 24, Patch's cable count ran 3.5px off its 1U plate.

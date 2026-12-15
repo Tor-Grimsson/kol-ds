@@ -2,13 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 
 export const stage = 'full'
 
-/* ChessAnalysisLayout is a 100dvh apparatus — the board budgets its own size
- * off the viewport height, so any div-framed inline render either squeezes or
- * clips it. The preview therefore IFRAMES the standalone set preview (the same
- * `<ChessAnalysisLayout chessData={chessData} />` inside the consumer's exact
- * shell wrapper — see sets/chess-apparatus.jsx) at a TRUE desktop width
- * (1280), scaled to fit the docs column — media queries fire at 1280, so the
- * preview is always the desktop apparatus at real proportions. */
 export default function ChessAnalysisLayoutPreview() {
   const ref = useRef(null)
   const [w, setW] = useState(0)

@@ -13,18 +13,12 @@ export const meta = {
 }
 export const stage = 'full'
 
-/* MIGRATED 2026-08-30 (ContentSetRetirement step 3): `WorkCard` / `WorkListItem`
- * were dropped — both absorbed into `variant="showcase"` (renamed from `work`
- * the same day, because /work is a location and a work is a piece being shown).
- * Slot remap: `type` → `meta`, `year` → `date`, `description` → `body`,
- * `thumbnail` → `media`. `WorkViewToggle` is untouched; it was never a card. */
 const Img = ({ src }) => <img src={src} alt="" className="h-full w-full object-cover" />
 const Tags = ({ list = [] }) =>
   list.map((t) => (
     <Tag key={t} variant="primary" hash={false} size="sm" className="kol-tag--data">{t}</Tag>
   ))
 
-/* Real project imagery (served at /samples/photos), cycled through the grid. */
 const KOL_IMAGES = Array.from({ length: 7 }, (_, i) => `/samples/photos/tt-0${i + 1}.jpg`)
 let _phi = 0
 const cover = () => KOL_IMAGES[_phi++ % KOL_IMAGES.length]

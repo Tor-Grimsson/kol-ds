@@ -6,10 +6,6 @@ import PanelKnob from '../value/Knob.jsx'
 import Toggle from '../switches/Toggle.jsx'
 import { ModuleRow, ModuleJacks } from '../frames/ModuleLayout.jsx'
 
-/* THE REVERB MODULE'S FACE, from kol-fxr's `src/monitor/modules/math/ReverbModule.jsx` (`ReverbPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the engine,
- * the state and the patching. */
-
 /**
  * ModuleReverb — The body of the Reverb module. Multi-tap delay reverb 6HP
  *
@@ -41,7 +37,6 @@ export default function ModuleReverb({ size, decay, mix, freeze, srcOff, onSizeC
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
       <div style={{ display: 'flex', gap: 12 }}>
-        {/* Left: CV + knobs */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'flex-start' }}>
           <ModuleRow>
             <Knob value={mix} onChange={onMixChange} label="mix" variant="row-right" />
@@ -55,7 +50,6 @@ export default function ModuleReverb({ size, decay, mix, freeze, srcOff, onSizeC
             <Knob value={decay} onChange={onDecayChange} label="decay" variant="row-right" />
           </ModuleRow>
         </div>
-        {/* Right: toggles + jacks */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4, alignItems: 'center' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
             <Toggle horizontal value={freeze} onChange={onFreezeChange} label="frz" size="sm" />

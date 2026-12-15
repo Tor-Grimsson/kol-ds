@@ -103,28 +103,15 @@ function ColorInputRowDefault({
   className = '',
 }) {
   const hasRefs = Array.isArray(refs) && refs.length > 0
-  /* The popover carries the ref grid AND the quick states, so a field with no
-   * palette but an `autoValue` still gets one — that is the whole Theme/None
-   * affordance and it has nowhere else to live. A handed-in `picker` carries
-   * them in its footer instead. */
   const hasPopover = !Picker && (hasRefs || autoValue != null)
   const isLockToggle = !Picker && !hasPopover && typeof onToggleLock === 'function'
-  /* the paint bar: the swatch inside the hex field */
   const inBar = inline && hideLabel
   const isGrid = tokenName != null
   const labelVisible = label != null && !hideLabel
 
-  /* A value is one of FOUR kinds, and the row has to tell them apart before it
-   * can render anything: a literal hex, a palette REF the consumer resolves, a
-   * themed `var(--kol-*)` token that flips with light/dark, or null — None.
-   * The first port only understood the first and the last. */
   const isVar = typeof value === 'string' && value.startsWith('var(')
   const isNone = value == null
 
-  /* Display resolution: a refs entry shows its own hex, `resolveRef` resolves
-   * anything else the consumer owns (a `palette:` ref, a token), and a bare
-   * hex IS the value. `hex` on the entry still wins, so a pre-resolved list
-   * needs no resolver and nothing existing moves. */
   const resolve = (v) => {
     if (v == null) return null
     const entry = hasRefs ? refs.find((r) => r.value === v) : undefined
@@ -132,9 +119,6 @@ function ColorInputRowDefault({
   }
   const activeRef = hasRefs ? refs.find((r) => r.value === value) : undefined
   const displayHex = resolve(value)
-  /* A themed token renders LIVE in the swatch but has no meaningful hex to
-   * print, so the field shows its placeholder rather than a resolved literal
-   * the user cannot have typed. */
   const digits = isVar || isNone ? '' : (displayHex ?? '').replace(/^#/, '').toUpperCase()
   const showTransparent = unused || (isNone && !isVar)
   const subtitle = isNone
@@ -148,8 +132,6 @@ function ColorInputRowDefault({
 
   const chip = (swatchSize) => (
     <ColorSwatch
-      /* a themed token goes STRAIGHT to the swatch — `var(--kol-x)` is a live
-       * paint, and resolving it to a literal would freeze it out of the theme */
       hex={showTransparent ? null : (isVar ? value : displayHex)}
       size={swatchSize}
       showTransparent={showTransparent}
@@ -158,12 +140,7 @@ function ColorInputRowDefault({
     />
   )
 
-  /* Swatch cell — popover trigger (refs), lock toggle (onToggleLock), or a
-   * plain preview chip. The lock overlay is a SIBLING of the swatch: inside
-   * it, ColorSwatch's overflow-hidden radius clip would cut the glyph off. */
   const swatchCell = Picker ? (
-    /* KOL's picker: its square and hue, the refs and Theme / None in its footer (kol-fxr's ColorField). In the
-       bar the swatch takes the field's height and bleeds its padding, flush at the box edge */
     <span className={`inline-flex items-center shrink-0${inBar ? ' -ml-[var(--kol-input-px,12px)] -my-[var(--kol-input-py,3px)]' : ''}`}>
       <Picker
         color={/^#[0-9a-f]{6}/i.test(displayHex ?? '') ? displayHex.slice(0, 7) : '#808080'}
@@ -231,12 +208,8 @@ function ColorInputRowDefault({
     chip(24)
   )
 
-  /* leading-normal: truncate's overflow clip cuts mono descenders on
-   * kol-helper's 1-em line box (MenuItemDescenderClip sweep, 2026-08-12). */
   const labelCls = `kol-helper-12 truncate leading-normal ${unused ? 'text-meta' : 'text-emphasis'}`
 
-  /* the hex commits on blur or Enter: a short hex grows, anything else reverts to `digits` (no arrow step: a hex is
-     not a number) */
   const hexField = useFieldCommit(digits, (text) => {
     const d = expandHex(text)
     if (d) onChange?.('#' + d.toUpperCase())
@@ -266,7 +239,6 @@ function ColorInputRowDefault({
   return (
     <>
       {inline ? (
-        /* the Labs row: [24 swatch] LABEL ……… #hex; the paint bar: [swatch|# hex] at the start */
         <div className={`flex ${stateCls}${inBar ? '' : ' gap-3'}`} aria-disabled={disabled || undefined}>
           {!inBar && swatchCell}
           {labelVisible && <span className="kol-eyebrow text-meta whitespace-nowrap">{label}</span>}
@@ -299,7 +271,7 @@ function ColorInputRowDefault({
           popover={popover}
           panel={false}
           focus={false}
-          className="bg-surface-secondary border border-ui-line rounded p-2 flex flex-col gap-2 shadow-lg"
+          className="bg-surface-secondary border border-ui-line rounded p-2 flex flex-col gap-2 shadow-[var(--kol-menu-shadow)]"
           style={{ minWidth: 200 }}
         >
           {hasRefs && (
@@ -319,11 +291,6 @@ function ColorInputRowDefault({
               ))}
             </div>
           )}
-          {/* QUICK STATES. Theme (the auto value — a token that flips with
-              light/dark) is offered only where the field HAS one; None is
-              always available, because clearing a color is not a palette
-              decision. Both were dropped in the first port, which is what left
-              `value == null` renderable but unreachable. */}
           <div className="flex items-center gap-2">
             {autoValue != null && (
               <button
@@ -358,19 +325,7 @@ function ColorInputRowDefault({
   )
 }
 
-/* ── joined (kolbox's FillRow, plan-2026-11-18-kolbox-system W31.2 batch 5, 2026-11-18; `joined` for everyone since
- * plan-2026-11-29-one-set-fold W2 run 3) ─────────────────────────────────────────────────────────────────────────────
- * kolbox's FillRow (Figma 84:12831), carried from apps/kolbox/src/ui/FillRow.jsx: one joined field (the theme's field
- * fill `--kol-color-row-bg`, radius 4, no outline) holding the hex segment (the 16 swatch and the hex in Inter 11, padding 6 and 8, gap 8) and, after a 1px
- * gap in the rail ground (1 by 22, W16.5), the opacity segment (the value mono 11 and "%" muted, 8 in, the % 16 after the
- * value and 4 off the end); with `actions` the row is FieldPair's slot row: the field over both field columns of the rail's grid, the actions on its icon columns (R3.1). The
- * swatch opens the caller's color overlay through `onSwatch` (with `lit` while it is open), or else the row's own
- * `picker` (ColorPickerPopover: this row is a molecule and cannot import the organism, so the caller
- * hands it in), beside the rail level with the swatch. The hex is edited in place (one press selects it, a short hex grows on Enter or blur: `expandHex`); a value that is not a plain hex shows
- * `resolved` on the swatch and its own text in the field. `opacity` 0 to 100 through `onOpacity` (read-only without it);
- * null draws no opacity segment. `clearable`: emptying the hex commits null (an optional color, unset). `hidden` (the paint's eye is off) dims the opacity value; the color stays readable. `label` names the row's parts for a reader; this look draws no label. */
 const HEX_KOLBOX = /^[0-9a-f]{6}$/i
-/* a short hex grows on commit: 1 character six times, 2 three times, 3 each doubled; 6 as written; anything else is null */
 export function expandHex(raw) {
   const d = String(raw ?? '').trim().replace(/^#/, '')
   if (!/^[0-9a-f]+$/i.test(d)) return null
@@ -384,7 +339,6 @@ function ColorInputRowJoined({ label, value, resolved, onChange, onSwatch, opaci
   const swatch = resolved ?? (hex ? `#${hex}` : null)
   const swatchRef = useRef(null)
   const [picking, setPicking] = useState(false)
-  /* the row's own picker opens beside the rail (never over it), level with the swatch; outside a rail, beside the swatch */
   const anchor = useMemo(() => ({
     getBoundingClientRect() {
       const sw = swatchRef.current?.getBoundingClientRect()
@@ -393,7 +347,6 @@ function ColorInputRowJoined({ label, value, resolved, onChange, onSwatch, opaci
     },
     contains: (t) => !!swatchRef.current?.contains(t),
   }), [])
-  /* the hex and the opacity are commit fields (Input's useFieldCommit): Escape restores, the opacity's arrows step */
   const hexField = useFieldCommit(hex ?? String(value ?? ''), (text) => {
     if (clearable && !text) { if (value) onChange?.(null); return }
     const d = expandHex(text)
@@ -424,7 +377,6 @@ function ColorInputRowJoined({ label, value, resolved, onChange, onSwatch, opaci
         </div>
         {op != null && (
           <>
-            {/* Figma's pair (W16.5): a 1 by 22 gap in the rail's ground; the number 8 in, the % 16 after it and 4 off the end */}
             <span className="kol-color-row-rule my-px w-px shrink-0" />
             <label className="flex shrink-0 items-center gap-4 self-stretch pr-1 pl-2" data-fill-opacity>
               <input
@@ -442,7 +394,7 @@ function ColorInputRowJoined({ label, value, resolved, onChange, onSwatch, opaci
   )
   const picker = !onSwatch && Picker && (
         <Picker
-          variant="kolbox"
+          variant="panel"
           anchor={anchor}
           open={picking}
           onClose={() => setPicking(false)}
@@ -452,36 +404,23 @@ function ColorInputRowJoined({ label, value, resolved, onChange, onSwatch, opaci
         />
       )
   const root = `kol-color-row--joined min-w-0 flex-1 ${hidden ? 'is-hidden' : ''}`
-  /* with actions the row is a rail row: the field spans the grid's two field columns, the actions sit on its icon
-     columns (FieldPair kolbox, R3.1); alone it is a field that fills its cell */
   return actions
     ? <><FieldPair span className={root} data-accent={accent === 'secondary' ? accent : undefined} data-fill-row first={field} trailing={actions} />{picker}</>
     : <div className={`${root} flex h-(--kol-ctl) items-center`} data-accent={accent === 'secondary' ? accent : undefined} data-fill-row>{field}{picker}</div>
 }
 
-/* ── variant="readonly" (Folio's SwatchRow, Folio batch C, 2026-11-22, carried class for class; a variant of its own since
- * plan-2026-11-29-one-set-fold W2 run 3, a different job: a colour shown, not typed). The swatch (the `picker`,
- * ColorPickerPopover, handed in as the joined row's is: a molecule cannot import the organism), the `label` (12 / 16
- * medium, taking the room) and the hex (mono 12 / 16, capitals, muted), 12 apart. `swatches` ([name, hex]) go to the
- * picker; `onChange(hex)`. Chrome in kol-theme `.kol-color-row--readonly`, the hex in oq-64 (was Folio's muted). ── */
 function ColorInputRowReadonly({ label, value, swatches, onChange, picker: Picker, className = '' }) {
   return (
     <div className={`kol-color-row--readonly flex w-full items-center gap-[12px] ${className}`.trim()}>
-      {Picker && <Picker variant="folio" label={label} color={value} swatches={swatches} onChange={onChange} />}
+      {Picker && <Picker variant="swatches" label={label} color={value} swatches={swatches} onChange={onChange} />}
       <p className="kol-color-row-label min-w-0 flex-1 truncate">{label}</p>
       <p className="kol-color-row-value shrink-0 uppercase">{value}</p>
     </div>
   )
 }
 
-/* ONE ROW, ITS LOOK THE THEME'S (plan-2026-11-29-one-set-fold W2 run 3). Three builds, picked by what the row is for,
- * never by the theme: the labelled row (default: palette refs, lock, token column), `joined` (the swatch, hex and
- * opacity in one commit field, with `actions`, `picker`, `onSwatch`, `lit`, `hidden`, `clearable`), and
- * `variant="readonly"` (a colour line, no field). `variant="kolbox"` draws `joined` and `variant="folio"` draws
- * `readonly`, the builds those words named; the old branches are in `_tmp/2026-11-29-one-set-fold/`. */
-const THEME_WORDS = { kolbox: 'joined', folio: 'readonly' }
 export default function ColorInputRow({ variant, joined, ...props }) {
-  const build = THEME_WORDS[variant] ?? variant
+  const build = variant
   if (build === 'readonly') return <ColorInputRowReadonly {...props} />
   return (joined ?? build === 'joined') ? <ColorInputRowJoined {...props} /> : <ColorInputRowDefault {...props} />
 }

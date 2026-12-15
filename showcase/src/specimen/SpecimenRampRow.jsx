@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { fontStack, fontClass, rampType } from './specimenRamp.js'
 
-/* the columns the ramp's heads and rows share: step 160, sample, size, line height, tracking 128 each */
 export const RAMP_COLUMNS = 'grid grid-cols-[160px_minmax(0,1fr)_128px_128px_128px] items-center'
 
 const DEFAULT_SANS_WEIGHTS = { 100: 'Thin', 200: 'ExtraLight', 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold', 900: 'Black' }
@@ -31,7 +30,6 @@ export function readMeta(cs, {
   const tracking = !ls ? '0' : `${cs.letterSpacing} (${(ls / size).toFixed(3)}em)`
   return {
     fam, typeface, width, weight: `${w}${wname ? ` ${wname}` : ''}`, size: `${+size.toFixed(1)}px`, leading, tracking,
-    /* the numbers behind the strings, for the row's columns; NaN line height = `normal` */
     raw: { size, lineHeight: lh, letterSpacing: ls || 0 },
   }
 }
@@ -46,8 +44,6 @@ export function useMeasuredType(ref, key, metaConfig) {
   useLayoutEffect(() => {
     const measure = () => { if (ref.current) setM(readMeta(getComputedStyle(ref.current), metaConfig)) }
     measure()
-    // Re-measure once webfonts land — line-height can resolve as `normal`
-    // (font-dependent) before the face loads, which would print a stale leading.
     let cancelled = false
     if (typeof document !== 'undefined' && document.fonts?.ready) {
       document.fonts.ready.then(() => { if (!cancelled) measure() })
@@ -113,7 +109,6 @@ export default function SpecimenRampRow({
     )
   }
 
-  /* a type class, or a set given as classes (`font.stepClass`), carries the family, size and line height itself */
   const stepCls = typeClass ?? (font?.stepClass ? `${font.stepClass}${step}` : '')
   const type = {
     ...(stepCls ? {} : rampType(step)),
@@ -124,7 +119,6 @@ export default function SpecimenRampRow({
   const data = `m-0 text-[16px] leading-5 font-medium text-auto ${fontClass(font)}`
 
   return (
-    /* a step's row is exactly the step's line height (the master's fixed height), so it meets its weights row */
     <div className={`${RAMP_COLUMNS} grid-rows-[minmax(0,1fr)]`} style={step ? { height: `var(--kol-ramp-line-height-${step})` } : undefined}>
       {typeClass
         ? <p className={`${data} truncate`}>{label ?? typeClass}</p>

@@ -71,13 +71,6 @@ import ThemeToggle from './ThemeToggle.jsx'
  * the search trigger ended up drawing an lg glyph in an md box. */
 export const HEADER_ICON = 24
 
-/* `iconBtnCls` lived here — a private class string re-implementing the icon
- * button box (h-9 w-9, rounded, transparent, hover wash) on three call sites,
- * with a near-duplicate of it hand-written in the showcase's GitHub link. Four
- * containers, one job. Deleted 2026-08-01: the box has an owner, and it is
- * `Button variant="ghost" quiet iconOnly` — the shape the search trigger in
- * ShellLayout had been calling correctly the entire time. */
-
 export default function ShellHeader({
   brand,
   nav = [],
@@ -98,14 +91,6 @@ export default function ShellHeader({
 }) {
   const hasTabRow = !hideTabs && (nav.length > 0 || Boolean(search) || Boolean(onNavToggle) || Boolean(onTocToggle))
 
-  /* The current tab must be ON SCREEN (WorkshopShellMobile, kol-website
-   * 2026-08-25). The strip scrolls (.kol-shell-header-tabs) — but on a phone
-   * the active tab measured x=347–445 in a 345px strip: "Dashboard" was the
-   * page you were on and the one tab you could not see. Scrolled to the
-   * strip's start edge (the snap position), and ONLY when it is out of view,
-   * so a wide viewport never moves. Keyed on the active href, not `nav` —
-   * consumers rebuild that array every render. Layout effect: before paint,
-   * so a route change never flashes the wrong tab. */
   const tabsRef = useRef(null)
   const activeHref = nav.find((item) => (isActive ? isActive(item.href) : false))?.href
   useLayoutEffect(() => {
@@ -122,17 +107,10 @@ export default function ShellHeader({
 
   return (
     <header className={`kol-shell-header sticky top-0 z-50 shrink-0 bg-surface-primary ${className}`.trim()}>
-      {/* Row 1: brand block + controls */}
       {!hideTop && (
       <div className="border-b border-fg-08">
-        {/* Chrome inset from --kol-pad-chrome-x, not Tailwind steps
-          * (2026-07-31): the header sat on its own improvised steps while the
-          * shell content frame sat on the page ramp, so the sidebar hung right
-          * of the wordmark above it. One token, both surfaces. */}
         <div className="w-full py-4" style={{ paddingInline: 'var(--kol-pad-chrome-x)' }}>
           <div className="flex items-center justify-between">
-            {/* kol-shell-header-brand reserves the nav-column width at lg+ so
-             * the Row-2 tabs align to the shell grid. */}
             <div className="kol-shell-header-brand flex min-w-0 items-center gap-8">
               {brand}
             </div>
@@ -140,19 +118,11 @@ export default function ShellHeader({
               {actions}
               {showThemeToggle && (
                 <>
-                  {/* md at every width (user re-rule 2026-08-09: the whole
-                    * header glyph row rides md, full ink — the earlier lg-at-lg+
-                    * split is repealed, which also collapsed the two spans). */}
                   <ThemeToggle fill="none" label={false} size="md" />
                 </>
               )}
               {onMenuClick && (
                 <Tooltip label="Menu">
-                  {/* IconFrame, not Button (user ruling 2026-08-01). Header
-                    * chrome takes a click but must not light up; the frame has
-                    * no state rules at all, which is the property Button can
-                    * only approximate by dropping its own. `nav` rests at FULL
-                    * ink since the 2026-08-09 re-rule (was oq-64). */}
                   <IconFrame
                     name="hamburger"
                     variant="nav"
@@ -169,7 +139,6 @@ export default function ShellHeader({
       </div>
       )}
 
-      {/* Row 2: section tabs + inline search + rail toggles */}
       {hasTabRow && (
         <div className="border-b border-fg-08">
           <div className="w-full" style={{ paddingInline: 'var(--kol-pad-chrome-x)' }}>
@@ -185,11 +154,6 @@ export default function ShellHeader({
                       aria-current={active ? 'page' : undefined}
                       onClick={onNavigate ? (event) => onNavigate(event, item) : undefined}
                     >
-                      {/* The ladder, not a literal (2026-08-01). This hardcoded
-                        * 14 — the same value ADJACENT.sm carries, but written
-                        * out, so the tab could not follow the rule it was
-                        * meant to. The tab's own type is 14/18, which is that
-                        * step. */}
                       {item.icon && <IconLoader name={item.icon} size={glyphSize('sm')} />}
                       {item.label}
                     </a>
@@ -207,12 +171,6 @@ export default function ShellHeader({
                 <div className="hidden lg:flex items-center gap-1 pb-2">
                   {onNavToggle && (
                     <Tooltip label="Navigation">
-                      {/* The collapsed tint is a VARIANT SWAP, not a state:
-                        * `ghost` rests at oq-48, `nav` at oq-64, and both are
-                        * static classes with no rules to fire. That is the only
-                        * honest way to express it on a frame — Button's `quiet`
-                        * is an opacity transition, i.e. exactly the kind of
-                        * behaviour this control was ruled out of. */}
                       <IconFrame
                         name="panel-left"
                         variant={navCollapsed ? 'ghost' : 'nav'}

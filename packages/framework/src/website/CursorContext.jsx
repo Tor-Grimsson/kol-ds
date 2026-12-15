@@ -10,7 +10,6 @@ const CursorContext = (globalThis[Symbol.for('@kolkrabbi/kol-framework/CursorCon
 }))
 
 export function CursorProvider({ children }) {
-  // Initialize cursor at center of viewport
   const [position, setPosition] = React.useState(() => ({
     x: typeof window !== 'undefined' ? window.innerWidth / 2 : 0,
     y: typeof window !== 'undefined' ? window.innerHeight / 2 : 0

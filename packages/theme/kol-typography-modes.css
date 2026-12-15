@@ -1,41 +1,4 @@
-/**
- * KOL Typography — the font modes (plan-2026-12-03-font-modes-tg-rot-default W2.1)
- *
- * The Figma library's `kol-typography` collection has one column per font; code has one attribute on the root,
- * `data-font`, beside `data-theme` and `data-accent`. No attribute is the default column, TG Rot
- * (kol-typography.css). Each value below is another column, copied row for row:
- *
- *   data-font            font/sans, sans-neutral      font/sans-narrow, -compact, -tight     tracking/*
- *   (none)               Inter                        TG Rot, pinned per cut                 0
- *   special-gothic       Inter                        Special Gothic, pinned per cut         0
- *   inter                Inter                        Inter                                  Inter's curve
- *   jetbrains-mono       JetBrains Mono               JetBrains Mono                         0
- *   malromur             TG Malromur                  TG Malromur                            0
- *
- * The library's sans set (`--kol-font-family-sans-set`, kol-type-sans-classes.css) takes each column's whole
- * font at its default width: TG Rot, Special Gothic, Inter, JetBrains Mono, TG Malromur (ruled 2026-12-04).
- *
- * font/mono is JetBrains Mono in every column, so `--kol-font-family-mono` is not set here. The float family left on
- * 2026-12-04 (its old token is an alias of the sans). The `font-style/*`, `font-weight/*` and `font-has/*` rows name
- * Figma styles; in code the browser does the same thing from the faces' weight ranges (a weight outside a font's
- * range falls to the nearer end). The classes read the tokens; the one class named here is the wordmark (SIZES, below).
- *
- * Tracking: `--kol-tracking-<size>` is the column's `tracking/<size>` in px. Every type class whose family a mode switches
- * and that sets a letter spacing adds its size's token to its own value (W5.2); the slot display and heading classes
- * carry no letter-spacing and do not read it.
- *
- * The faces load only when a mode names them. Special Gothic's are in kol-typography.css, Inter's there too,
- * JetBrains Mono's in kol-typography-mono.css; Malromur's are below. Files served by the consumer at /fonts/.
- */
 
-/* =============================================================================
- * FONT FACE DECLARATIONS — TG Malromur (the `malromur` mode)
- *
- * Two variable files, ranges read from their own fvar axes (wght 300 to 900 in each). The files are the Glyphs export,
- * `~/dev/projects/kol-foundry/tg-collection/web/tg-malromur/` (created 2026-11-12, ledger hashes Roman 130159131671,
- * Italic b1fd1ec3e4c6), woff2 only (0.260.0). Named "TG Malromur" here;
- * kol-website's foundry pages load the same files under their own name, `TGMalromur`.
- * ============================================================================= */
 
 @font-face {
   font-family: "TG Malromur";
@@ -52,10 +15,6 @@
   font-display: swap;
 }
 
-/* =============================================================================
- * TRACKING — the default column (0 on every size)
- * ============================================================================= */
-
 :root {
   --kol-tracking-128: 0px; --kol-tracking-112: 0px; --kol-tracking-96: 0px; --kol-tracking-80: 0px;
   --kol-tracking-72: 0px;  --kol-tracking-64: 0px;  --kol-tracking-56: 0px; --kol-tracking-48: 0px;
@@ -65,11 +24,6 @@
   --kol-tracking-9: 0px;   --kol-tracking-8: 0px;   --kol-tracking-7: 0px;  --kol-tracking-6: 0px;
 }
 
-/* =============================================================================
- * THE COLUMNS
- * ============================================================================= */
-
-/* Special Gothic: the cuts on the faces pinned in kol-typography.css (Narrow 75, Compact 81.7, Tight 75 drawn at 400) */
 :root[data-font="special-gothic"] {
   --kol-font-family-sans:         'Inter', sans-serif;
   --kol-font-family-sans-neutral: 'Inter', sans-serif;
@@ -86,7 +40,6 @@
   --kol-font-family-sans-compact: 'Inter', sans-serif;
   --kol-font-family-sans-tight:   'Inter', sans-serif;
   --kol-font-family-sans-set:     'Inter', sans-serif;
-  /* tracking/<size>, px as Figma stores them, to two places */
   --kol-tracking-128: -2.85px; --kol-tracking-112: -2.5px;  --kol-tracking-96: -2.14px; --kol-tracking-80: -1.78px;
   --kol-tracking-72: -1.61px;  --kol-tracking-64: -1.43px;  --kol-tracking-56: -1.25px; --kol-tracking-48: -1.07px;
   --kol-tracking-40: -0.89px;  --kol-tracking-36: -0.79px;  --kol-tracking-32: -0.69px; --kol-tracking-28: -0.59px;
@@ -113,21 +66,6 @@
   --kol-font-family-sans-set:     'TG Malromur', serif;
 }
 
-/* =============================================================================
- * SIZES A MODE NEEDS (plan-2026-12-04-type-in-figma-one-ramp-one-specimen W5.2)
- *
- * display-01 and the top bar wordmark were sized for TG Rot; a wider font set in them wraps the showcase hero and runs
- * the wordmark under the header icons at 375. Each mode that needs it takes a smaller step, always a ramp step
- * (15-type-ramp.md, mode findings). A mode not listed keeps the default's sizes.
- *
- *   data-font         display-01: phone / 768 / 1280     wordmark below 768
- *   (none)            H1 56 / D4 80 / D3 96              33 (not a ramp step, the default's own)
- *   special-gothic    H1 56 / D6 64 / D3 96              33
- *   inter             H4 36 / H3 40 / D4 80              U3 18
- *   jetbrains-mono    H5 32 / H5 32 / D6 64              U2 20
- *   malromur          H3 40 / H2 48 / D3 96              U1 24
- * ============================================================================= */
-
 :root[data-font="inter"]          { --kol-text-display-01: var(--kol-ramp-size-h4); }
 :root[data-font="jetbrains-mono"] { --kol-text-display-01: var(--kol-ramp-size-h5); }
 :root[data-font="malromur"]       { --kol-text-display-01: var(--kol-ramp-size-h3); }
@@ -145,7 +83,6 @@
   :root[data-font="malromur"]       { --kol-text-display-01: var(--kol-ramp-size-d3); }
 }
 
-/* the wordmark has no size token (its 33 is fixed in kol-components-workshop.css), so the mode names its class */
 @media (max-width: 767px) {
   :root[data-font="inter"] .shell-wordmark-label          { font-size: var(--kol-ramp-size-u3); }
   :root[data-font="jetbrains-mono"] .shell-wordmark-label { font-size: var(--kol-ramp-size-u2); }

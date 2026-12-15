@@ -3,11 +3,6 @@ import { CanvasStudio } from '@kolkrabbi/kol-component'
 
 export const stage = 'lg'
 
-/* The studio canvas — the infinite dotted surface kol-monitor's rack and kol-mirror's desk sit on
- * (the canvas family, 2026-10-23; CanvasEditor is the artboard, both on useCanvasViewport). The
- * surface is the background only: a few placeholder tiles stand on it here, where an app puts its
- * modules. Space+drag or middle-drag pans, a plain scroll pans, ⌘ wheel or a pinch zooms at the
- * pointer, ⌘0 resets, G toggles the grid, L locks the view, F shows the framerate. */
 const TILES = [
   { x: 80, y: 80, w: 220, h: 140, label: 'Clock' },
   { x: 340, y: 80, w: 160, h: 140, label: 'LFO' },

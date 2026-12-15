@@ -2,9 +2,11 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 8 across 3 files in 2 apps
-- **Weighted inbound:** 11★ across 3 edges — 2×4★ · 1×3★
-- **Used in:** kol-fxr, kol-monitor
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-monitor`
+- **Real-world usages found:** 9 across 4 files in 3 apps
+- **Weighted inbound:** 14★ across 4 edges — 2×4★ · 2×3★
+- **Used in:** kol-chess, kol-fxr, kol-monitor
 
 ## Who depends on this
 
@@ -14,7 +16,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 |---|---|---|
 | 4 | 4 | `kol-monitor/src/rack/ModuleMenu.jsx` |
 | 4 | 3 | `kol-fxr/src/editor/shell/LiveFilterRows.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/compose/CanvasArea.jsx` |
+| 3 | 1 | `kol-chess/src/database/QueryConsole.jsx` |
+| 3 | 1 | `kol-monitor/src/modules/display/OscilloscopeModule.jsx` |
 
 ## Import
 
@@ -42,6 +45,12 @@ From `kol-monitor/src/rack/ModuleMenu.jsx`:
         </>
 ```
 
+From `kol-chess/src/database/QueryConsole.jsx`:
+
+```jsx
+<MenuDropdownItem key={name} onClick={() =>
+```
+
 From `kol-fxr/src/editor/shell/LiveFilterRows.jsx`:
 
 ```jsx
@@ -57,14 +66,6 @@ From `kol-monitor/src/rack/ModuleMenu.jsx`:
 ```jsx
 <MenuDropdownItem onClick={() => onReturn(p.mod.id)}>Return</MenuDropdownItem>)
             : (onPark && <MenuDropdownItem onClick={() => onPark(p.mod.id)}>Park</MenuDropdownItem>)}
-          {onDelete && <MenuDropdownItem onClick={() => onDelete(p.mod.id)}>Delete</MenuDropdownItem>}
-        </>
-```
-
-From `kol-monitor/src/rack/ModuleMenu.jsx`:
-
-```jsx
-<MenuDropdownItem onClick={() => onPark(p.mod.id)}>Park</MenuDropdownItem>)}
           {onDelete && <MenuDropdownItem onClick={() => onDelete(p.mod.id)}>Delete</MenuDropdownItem>}
         </>
 ```

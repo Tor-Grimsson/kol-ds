@@ -1,43 +1,7 @@
-/**
- * kol-opacity.css — Foreground opacity system (KOL tier)
- *
- * Single source of truth for the fg opacity scale. Consolidates what used to be
- * scattered across kol-color-simple.css and framework/app.css.
- *
- * Scale: 01, 02, 04, 06, 08, 12, 16, 24, 32, 40, 48, 64, 80, 88, 96 (15 stops)
- *        + 72 in the STANDARD tier only (2026-08-01) — 15 stops there, 14
- *        everywhere else. The exception is stated at the token itself.
- *
- * Tier pairs:
- * - Standard (foreground on primary surface — var(--kol-surface-on-primary))
- * - Inverse  (foreground on inverse surface — var(--kol-surface-on-inverse))
- *
- * Layers:
- * - Tokens (--kol-fg-*, --kol-fg-inverse-*) for use in CSS rules
- *   (pseudo-elements, animations, gradients, descendant selectors)
- * - Classes (.bg-fg-*, .text-fg-*, .border-fg-* + inverse + hover) for JSX
- *
- * Every color-mix expression uses `var(<token>, currentColor)` — fallback is
- * load-bearing for SVG theming where the element's `color:` is the active paint.
- *
- * Semantic text roles live here too — EIGHT of them since 2026-08-01
- * (subtle · meta · body · lede · strong · shout · scream · emphasis), each an
- * alias over one fg-* stop. `default` is a deprecated alias of `body`.
- */
 
-/* Declared on the THEME selectors, not `:root` alone (0.52.0, nested-theme-
- * scope). A custom property resolves its var() where it is DECLARED and
- * descendants inherit the frozen result — a ramp declared only on :root bakes
- * the root's ink, so a subtree that flips --kol-surface-on-primary
- * (data-theme / .light / .dark on a div) kept the root's --kol-fg-*.
- * Re-declaring on the theme selectors re-resolves the ramp on the themed
- * element itself — the mechanism .bg-surface-inverse already uses. */
 :root,
 :is([data-theme="light"], .light),
 :is([data-theme="dark"], .dark) {
-  /* ============================================================================
-   * TOKENS — Standard tier (foreground on primary surface)
-   * ============================================================================ */
 
   --kol-fg-01: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 1%, transparent);
   --kol-fg-02: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 2%, transparent);
@@ -52,24 +16,11 @@
   --kol-fg-48: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 48%, transparent);
   --kol-fg-64: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 64%, transparent);
   --kol-fg-72: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 72%, transparent);
-  /* 72 — THE ONE OFF-RAMP STOP (user ruling 2026-08-01). The scale is a
-   * 14-stop signature and this makes it 15, deliberately and in ONE tier only:
-   * the eight TEXT roles below needed a step between body (64) and strong (80)
-   * for `lede`, and text chains exclusively through --kol-fg-*. The absolute
-   * and inverse tiers below, and the whole --kol-oq-* family, do NOT get a 72:
-   * they exist for fills and for theme-independent chrome, and neither has a
-   * role asking for this step. If a FILL ever needs 72, that is the signal to
-   * add it across all five families rather than widen this exception. */
   --kol-fg-72: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 72%, transparent);
   --kol-fg-80: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 80%, transparent);
   --kol-fg-88: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 88%, transparent);
   --kol-fg-96: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 96%, transparent);
 
-  /* ============================================================================
-   * TOKENS — Absolute tier (theme-independent black, fixed opacity stops)
-   * ============================================================================ */
-
-  /* LIGHT ground — `ab` starts from white (see kol-opaque.css for the axis) */
   --kol-fg-ab-01: color-mix(in srgb, var(--kol-color-ab-white) 1%, transparent);
   --kol-fg-ab-02: color-mix(in srgb, var(--kol-color-ab-white) 2%, transparent);
   --kol-fg-ab-04: color-mix(in srgb, var(--kol-color-ab-white) 4%, transparent);
@@ -87,23 +38,8 @@
   --kol-fg-ab-88: color-mix(in srgb, var(--kol-color-ab-white) 88%, transparent);
   --kol-fg-ab-96: color-mix(in srgb, var(--kol-color-ab-white) 96%, transparent);
 
-  /* fg-ab-inverse — the CONTRASTING pure pole. Declared in this shared scope
-   * as the light-ground value (black over a light well); the dark scopes below
-   * override it to white. Its `fg-ab` twin above works the same way. */
-
-  /* ============================================================================
-   * TOKENS — Inverse tier (foreground on inverse surface) — retired 2026-12-03: these moved to kol-inverse-aliases.css (the 30-day ledger); a part sets its mode instead
-   * ============================================================================ */
-
-
-  /* Semantic text roles map directly to fg-* primitives via the .text-* role
-   * classes below — no intermediate alias tokens. */
 }
 
-/* `ab` FLIPS TOWARD THE GROUND (user ruling 2026-08-30) — the same axis as
- * kol-opaque.css's `oq-ab-*`. In dark the ground is black, so a translucent
- * `ab` wash is black; in light it is white. `ab-inverse-*` is the opposite pole
- * in each theme, so it is the half that contrasts. */
 :is([data-theme="dark"], .dark) {
   --kol-fg-ab-01: color-mix(in srgb, var(--kol-color-ab-black) 1%, transparent);
   --kol-fg-ab-02: color-mix(in srgb, var(--kol-color-ab-black) 2%, transparent);
@@ -146,11 +82,6 @@
   }
 }
 
-
-/* ==============================================================================
- * CLASSES — Base (no stop, 100% opacity)
- * ============================================================================== */
-
 .bg-fg           { background-color: var(--kol-surface-on-primary, currentColor); }
 .bg-fg-inverse   { background-color: var(--kol-surface-on-inverse, currentColor); }
 
@@ -159,10 +90,6 @@
 
 .border-fg         { border-color: var(--kol-surface-on-primary, currentColor); }
 .border-fg-inverse { border-color: var(--kol-surface-on-inverse, currentColor); }
-
-/* ==============================================================================
- * CLASSES — Background opacity (standard tier)
- * ============================================================================== */
 
 .bg-fg-01 { background-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 1%, transparent); }
 .bg-fg-02 { background-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 2%, transparent); }
@@ -182,15 +109,6 @@
 .bg-fg-88 { background-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 88%, transparent); }
 .bg-fg-96 { background-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 96%, transparent); }
 
-/* ==============================================================================
- * CLASSES — Background opacity (inverse tier) — retired 2026-12-03: these moved to kol-inverse-aliases.css (the 30-day ledger); a part sets its mode instead
- * ============================================================================== */
-
-
-/* ==============================================================================
- * CLASSES — Background opacity (absolute tier — fixed black, theme-independent)
- * ============================================================================== */
-
 .bg-fg-ab-01 { background-color: var(--kol-fg-ab-01); }
 .bg-fg-ab-02 { background-color: var(--kol-fg-ab-02); }
 .bg-fg-ab-04 { background-color: var(--kol-fg-ab-04); }
@@ -207,10 +125,6 @@
 .bg-fg-ab-80 { background-color: var(--kol-fg-ab-80); }
 .bg-fg-ab-88 { background-color: var(--kol-fg-ab-88); }
 .bg-fg-ab-96 { background-color: var(--kol-fg-ab-96); }
-
-/* ==============================================================================
- * CLASSES — Background hover (standard + inverse)
- * ============================================================================== */
 
 .hover\:bg-fg-01:hover { background-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 1%, transparent); }
 .hover\:bg-fg-02:hover { background-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 2%, transparent); }
@@ -230,11 +144,6 @@
 .hover\:bg-fg-88:hover { background-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 88%, transparent); }
 .hover\:bg-fg-96:hover { background-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 96%, transparent); }
 
-
-/* ==============================================================================
- * CLASSES — Text opacity (standard + inverse)
- * ============================================================================== */
-
 .text-fg-01 { color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 1%, transparent); }
 .text-fg-02 { color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 2%, transparent); }
 .text-fg-04 { color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 4%, transparent); }
@@ -252,11 +161,6 @@
 .text-fg-80 { color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 80%, transparent); }
 .text-fg-88 { color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 88%, transparent); }
 .text-fg-96 { color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 96%, transparent); }
-
-
-/* ==============================================================================
- * CLASSES — Text hover (standard + inverse)
- * ============================================================================== */
 
 .hover\:text-fg-01:hover { color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 1%, transparent); }
 .hover\:text-fg-02:hover { color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 2%, transparent); }
@@ -276,11 +180,6 @@
 .hover\:text-fg-88:hover { color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 88%, transparent); }
 .hover\:text-fg-96:hover { color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 96%, transparent); }
 
-
-/* ==============================================================================
- * CLASSES — Border opacity (standard + inverse)
- * ============================================================================== */
-
 .border-fg-01 { border-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 1%, transparent); }
 .border-fg-02 { border-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 2%, transparent); }
 .border-fg-04 { border-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 4%, transparent); }
@@ -298,11 +197,6 @@
 .border-fg-80 { border-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 80%, transparent); }
 .border-fg-88 { border-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 88%, transparent); }
 .border-fg-96 { border-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 96%, transparent); }
-
-
-/* ==============================================================================
- * CLASSES — Border hover (standard + inverse)
- * ============================================================================== */
 
 .hover\:border-fg-01:hover { border-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 1%, transparent); }
 .hover\:border-fg-02:hover { border-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 2%, transparent); }
@@ -322,41 +216,6 @@
 .hover\:border-fg-88:hover { border-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 88%, transparent); }
 .hover\:border-fg-96:hover { border-color: color-mix(in srgb, var(--kol-surface-on-primary, currentColor) 96%, transparent); }
 
-
-/* ==============================================================================
- * SEMANTIC OPACITY DESCRIPTORS — EIGHT ROLES (user ruling 2026-08-01)
- *
- * Each role is a token (--kol-fg-*) and a text class, so the same name works
- * wherever ink is set.
- *
- *   subtle    24% — dividers, disabled hints, faintest visible
- *   meta      48% — labels, captions
- *   body      64% — running copy, links (the resting ink)
- *   lede      72% — the step that did not exist; see --kol-fg-72 above
- *   strong    80% — emphasized body, <strong>, eyebrows
- *   shout     88% — chrome that has to cut through
- *   scream    96% — the loudest thing that is not full ink
- *   emphasis 100% — headings, max ink
- *
- * WHAT CHANGED, AND WHAT DELIBERATELY DID NOT. `default` became `body` —
- * the name 25 files spelled as the resting ink while four others already wrote
- * `text-body` into a class that did not exist. `emphasis` STAYS at 100%: 83
- * files reach for it as max ink, and moving it would have dimmed every heading
- * in the estate silently, with nothing failing. Three roles are new over stops
- * that already existed; only `lede` needed a new stop.
- *
- * The naming shifts register at 88 — subtle…strong are document roles, shout
- * and scream are volume. That is deliberate: the top two are for chrome, not
- * for text.
- *
- * `mute` (32%) was retired 2026-04-30 with zero consumers and does not return.
- *
- * Tokens chain through the fg ramp — single source of truth is preserved;
- * descriptors are aliases, never their own color values.
- * ============================================================================== */
-
-/* Theme selectors, same reason as the ramp above — the roles chain through
- * fg-* and freeze the same way. */
 :root,
 :is([data-theme="light"], .light),
 :is([data-theme="dark"], .dark) {
@@ -369,15 +228,8 @@
   --kol-fg-scream:    var(--kol-fg-96);
   --kol-fg-emphasis:  var(--kol-surface-on-primary);
 
-  /* DEPRECATED ALIAS — `default` is the old name for `body`, kept pointing at
-   * the same stop so a consumer mid-sweep cannot render colorless. Remove once
-   * no source references it. */
   --kol-fg-default:   var(--kol-fg-body);
 }
-
-/* ─── Text descriptors (5 stops — `mute` retired 2026-04-30, 0 consumers).
- *     bg-* / border-* / ring-* descriptor families dropped same date —
- *     consumers reach for numeric --kol-fg-NN stops instead. ─── */
 
 .text-subtle    { color: var(--kol-fg-subtle); }
 .text-meta      { color: var(--kol-fg-meta); }
@@ -388,7 +240,6 @@
 .text-scream    { color: var(--kol-fg-scream); }
 .text-emphasis  { color: var(--kol-fg-emphasis); }
 
-/* Deprecated alias — see the token block. */
 .text-default   { color: var(--kol-fg-body); }
 
 .hover\:text-subtle:hover    { color: var(--kol-fg-subtle); }
@@ -401,7 +252,6 @@
 .hover\:text-emphasis:hover  { color: var(--kol-fg-emphasis); }
 .hover\:text-default:hover   { color: var(--kol-fg-body); }
 
-/* lit by a `.group` ancestor, as the ladder's own group-hover steps are (kol-opaque.css) */
 .group:hover .group-hover\:text-subtle { color: var(--kol-fg-subtle); }
 .group:hover .group-hover\:text-meta { color: var(--kol-fg-meta); }
 .group:hover .group-hover\:text-body { color: var(--kol-fg-body); }
@@ -411,27 +261,7 @@
 .group:hover .group-hover\:text-scream { color: var(--kol-fg-scream); }
 .group:hover .group-hover\:text-emphasis { color: var(--kol-fg-emphasis); }
 
-/* ============================================================================
- * `absolute` — THE THEME'S OWN POLES, FROZEN (user ruling 2026-08-30)
- *
- * From 2026-08-28 to 2026-08-30 this name was a deprecated ALIAS of `ab`, kept
- * through the rename. It is a family again, and a different one:
- *
- *   fg-ab-NN        pure #000000 at NN%%  — the absolute end of the range
- *   fg-absolute-NN  the theme's #0e0e11 at NN%% — its own near-black, frozen
- *
- * Both are theme-invariant; they differ in which pole they mix from. The
- * `-inverse` twin of each is the light pole, and it is the half that was
- * missing — `fg-ab-inverse-*` never existed, so "a white wash that does not
- * flip" had no token and got hand-written as a color-mix at the call site.
- *
- * ⚠️ THE MEANING OF `fg-absolute-*` CHANGED HERE. It was #000000 and is now
- * #0e0e11 — a delta of 3/255 at full alpha, invisible at the stops anyone uses,
- * but a real change. Live consumers when this shipped: kol-website's
- * HomeSignup, PrintDetailOverlay, and the brand app's color.js / components.js.
- * ============================================================================ */
 :root {
-  /* fg-absolute */
   --kol-fg-absolute-01: color-mix(in srgb, var(--kol-color-black) 1%, transparent);
   --kol-fg-absolute-02: color-mix(in srgb, var(--kol-color-black) 2%, transparent);
   --kol-fg-absolute-04: color-mix(in srgb, var(--kol-color-black) 4%, transparent);
@@ -448,7 +278,6 @@
   --kol-fg-absolute-80: color-mix(in srgb, var(--kol-color-black) 80%, transparent);
   --kol-fg-absolute-88: color-mix(in srgb, var(--kol-color-black) 88%, transparent);
   --kol-fg-absolute-96: color-mix(in srgb, var(--kol-color-black) 96%, transparent);
-  /* fg-absolute-inverse */
   --kol-fg-absolute-inverse-01: color-mix(in srgb, var(--kol-color-white) 1%, transparent);
   --kol-fg-absolute-inverse-02: color-mix(in srgb, var(--kol-color-white) 2%, transparent);
   --kol-fg-absolute-inverse-04: color-mix(in srgb, var(--kol-color-white) 4%, transparent);

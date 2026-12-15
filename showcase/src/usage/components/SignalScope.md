@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-hardware`
 - **Category:** indicators
+- **Family:** Hardware
+- **Tags:** `family/hardware` `used-by/kol-mirror`
+- **Origin:** `kol-mirror/src/components/hall-of-mirrors/ExpressionReference.jsx#L191-L218`
 - **Real-world usages found:** 1 across 1 files in 1 apps
 - **Weighted inbound:** 3★ across 1 edges — 1×3★
 - **Used in:** kol-mirror
+- **Drawn by:** EnvelopeGenerator, EnvelopeModeToggle
 
 ## Who depends on this
 

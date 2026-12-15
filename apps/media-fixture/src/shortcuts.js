@@ -1,10 +1,3 @@
-/* THE MEDIA TOOL'S KEYMAP, once — moved here from apps/media (2026-09-26) so apps/media-hub's sheet
- * lists the same keys the same tool answers to. `ShortcutsOverlay` takes this array and the bindings are read from the same
- * one, so a shortcut cannot be shown and not work — both kol-mirror and kol-monitor maintained the
- * list twice and both pairs drifted, which is why the overlay takes a prop at all.
- *
- * `combo` is a DISPLAY string; `key` is what the handler matches. They sit on the same row so the
- * two cannot part company. A row with no `key` is documentation of something bound elsewhere. */
 
 export const SHORTCUTS = [
   {
@@ -22,8 +15,6 @@ export const SHORTCUTS = [
     ],
   },
   {
-    /* THE HOW-TO (user 2026-09-23: *"every shortcut and these kind of function need to constantly be
-     * added to s"*). Documentation rows — the keys are bound in the DS pages, not here. */
     section: 'Navigate',
     items: [
       { id: 'arrows', label: 'Move the selection', combo: '↑ ↓ ← → — in every view' },

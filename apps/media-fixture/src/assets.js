@@ -1,19 +1,3 @@
-/* REAL FILES — every file in the fixture is one of these, and nothing is generated
- * (user 2026-09-23: *"just use real files, not these generated colors"*). A key with no
- * file behind it renders as the generic file icon, which is what an empty or unknown
- * file honestly is.
- *
- * CSS and JS are carried as `.txt` bytes (`kol-core.css.txt`): under their own extension Vite
- * runs them through Tailwind and the module transform before serving, and the preview got a 500
- * instead of the file. The KEY keeps the real name, so the product sees `code/kol-core.css`.
- *
- * Pure data, no imports, so the store's Node self-check can read it; the URLs live in
- * `assets-urls.js`, which uses Vite's asset imports and only resolves in the browser.
- * Sizes are the real byte counts — the meta line is read before anything is fetched.
- *
- * Provenance: renders from kol-labs-single, PDFs from kol-proofer, stills + svgs from
- * this repo's `public/`, audio 15s cuts of the user's own tracks (casino.mp3 keeps its
- * cover art, the rest are stripped), text files are this repo's own. */
 
 export const FILE_OF = {
   'r2:img/01-shoots/reykjavik/tt-01.jpg': 'tt-01.jpg',
@@ -153,10 +137,6 @@ export const SEED_FILES = {
   ],
 }
 
-/* WHAT THE TRASH HOLDS ON A FRESH LOAD (user 2026-09-23: *"while developing, put dummy files in
- * trash.. how else can we understand the function?"*). Real files, deleted at different ages, so
- * Restore, Delete forever and the 30-day expiry all have something to act on — one of them close
- * to its end. */
 export const SEED_TRASH = {
   r2: [
     { path: 'img/old-cover.jpg', daysAgo: 2 },

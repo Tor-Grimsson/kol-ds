@@ -1,15 +1,7 @@
-/* WindowNewSlide — a deck's New slide window (Figma Slides' templates window), lifted from kol-fxr (src/deck/WindowNewSlide.jsx,
-   plan-2026-12-08-ds-owns-the-ui 3.2). It stands beside the slides rail at the stage's height, 408 wide, 12 in from the
-   stage's edges: a search field over a line, then the groups, each a title over a two column grid of thumbnails with
-   the name under each: Recents (the first group carries "Save as a set"), Basic and his own sets. A press on a set shows
-   its slides; a press on a slide calls `onPick(set, slide)`. Escape or a press outside closes.
-   `sets` is the deck's set store: `BASIC` (a list), `recentIds()`, `userSets()`, `findSet(id)`; a set is
-   `{ id, name, slides: [{ name, doc }] }`. `renderThumb(doc)` draws a slide's picture. */
 import { useEffect, useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
 
-/* one option: the thumbnail (16:9, a 1 line round it, radius 4) and its name 8 under it */
 function Tile({ thumb, name, onClick, ...rest }) {
   return (
     <button type="button" onClick={onClick} className="flex min-w-0 flex-col gap-2 rounded-[var(--kol-radius-4)] text-left outline-none focus-visible:outline-solid focus-visible:outline-1" {...rest}>
@@ -47,7 +39,6 @@ export default function WindowNewSlide({ sets, renderThumb, onPick, onSaveSet, o
   const recents = sets.recentIds().map(sets.findSet).filter(Boolean)
   const saveSet = <Button tone="outline" onClick={async () => { await onSaveSet(); bump((n) => n + 1) }} data-save-set>Save as a set</Button>
 
-  /* the window's corner 4 */
   return (
     <div ref={box} role="dialog" aria-label="New slide" className="kol-overlay-surface absolute top-3 bottom-3 left-3 z-30 flex w-[408px] flex-col overflow-hidden rounded-[var(--kol-radius-4)] bg-surface-secondary" data-window="new-slide">
       <div className="shrink-0 border-b border-(--kol-ui-line) p-2">
@@ -59,7 +50,6 @@ export default function WindowNewSlide({ sets, renderThumb, onPick, onSaveSet, o
             {set.slides.map((s, i) => hit(s.name) && <Tile key={i} thumb={renderThumb(s.doc)} name={s.name} onClick={() => onPick(set, s)} data-set-slide={i} />)}
           </Group>
         ) : <>
-          {/* Recents only when it has a set in it; "Save as a set" at the first group's right, outlined as Figma's Publish template */}
           {recents.length > 0 && <Group title="Recents" end={saveSet}>{recents.map(setTile)}</Group>}
           <Group title="Basic" end={recents.length ? null : saveSet}>{sets.BASIC.map(setTile)}</Group>
           {mine.length > 0 && <Group title="Your sets">{mine.map(setTile)}</Group>}

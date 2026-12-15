@@ -1,5 +1,70 @@
 # @kolkrabbi/kol-shell
 
+## 0.168.0 — 2026-12-15
+
+- **`CatalogSearch`**: the results of a search, for every app (plan-2026-12-15-one-search). Tabs with counts, filters that fold when they do not fit, the order, grid or list, a place searched alone, and the empty, loading and failed states. kol-component's `useSearch` fills it. Needs kol-component 0.450.0 and kol-theme 0.288.0.
+
+## 0.167.0 — 2026-12-14
+
+- **BREAKING:** the mono switch is gone (ticket MonoToggleNotWanted): the settings window's Mono row, the saved `kol-mono` word, and `useMono`, `applyMono`, `readMono`, `resetMono`, `MONO_KEY` and `MONO_OPTIONS` with their exports. `useStyle` no longer stamps a mono. Needs kol-theme 0.287.0.
+
+## 0.166.0 — 2026-12-14
+
+- Mono, beside Style in the settings window's Display section: JetBrains or TG Rot Mono, saved as `kol-mono` and stamped as `data-mono` on <html> (`useMono`, `applyMono`, `readMono`, `resetMono`, `MONO_KEY`, `MONO_OPTIONS`; `mono.js`). `useStyle` stamps the saved mono on mount, so every app that keeps a Style keeps its mono; Reset clears it; `display.mono: false` leaves the row out. Needs kol-theme 0.285.0 (plan-2026-12-14-tg-rot-mono 3.1).
+
+## 0.165.1 — 2026-12-13
+
+- WalkthroughPanel, StudioDetail, HubHome, AppLanding and DeckScreenChrome name `tone="primary"` where they wrote its alias `grey`; the same paint (plan-2026-12-13-checks-that-see W3). Needs kol-component 0.446.0 for the field Dropdown in DeckScreenChrome to stay filled.
+
+## 0.165.0 — 2026-12-13
+
+- `AppFloatNav variant="toolbar"` shows a string `time` as given (a number still reads `0.00 s`), and draws the loop and its length only with `onLoop`; every caller today passes it (plan-2026-12-13-chess-ui-match 8.3).
+
+## 0.164.1 — 2026-12-13
+
+- MenuBar's list reads `--kol-menu-shadow` instead of a typed shadow (plan-2026-12-13-shadows-and-effects W2).
+
+## 0.164.0 — 2026-12-13
+
+- Comments out: every comment the no-comments rule does not allow is gone (`docs/operations/11-development-rules/01-no-comments.md`); the code is unchanged. Figma is no longer named as the source of a look in the docstrings (W4).
+
+## 0.163.0 — 2026-12-13
+
+- **BREAKING: `variant="kolbox"` and `variant="folio"` are no longer read** (kol-fxr plan 99 W2, ticket NoVariantKolbox): MenuBar `variant="rail"`, ToolRail `"dock"`, AppFloatNav `"toolbar"` or `"phone"`, DocumentCapsule `breadcrumb`, CatalogPage and CatalogGrid `browser`.
+- DocumentCapsule no longer takes `variant` at all; it was read by nothing.
+
+## 0.162.0 — 2026-12-13
+
+- **On the system** (plan-2026-12-13-tracker-to-green W1): StudioDetail's and ScreenLanding's scrims mix `--kol-color-ab-black`, not typed black. The right rail's pill wears `kol-overlay-surface` in place of the retired `kol-kolbox-surface` (same rule).
+
+## 0.161.0 — 2026-12-13
+
+- **DocumentCapsule off float** (plan-2026-12-13-component-families 6.7): its default look is a bar on the secondary surface with the line at radius 4, no shadow, its name and status in `kol-mono-*` type that follows the Style; the ▾ menu card is the same surface. The ←, the menu and the status are kept. `surface` is accepted and does nothing. The `breadcrumb` look is unchanged.
+
+## 0.160.0 — 2026-12-13
+
+- **PeriodNav, FooterStrip, TopControlsBar and RailFlyout on KOL's tokens** (plan-2026-12-13-component-families 6.1): bars on the secondary surface with the line, radius 4, no float surface; `surface` is still accepted and does nothing on these.
+- `variant="kolbox"` calls inside kol-shell say their job (plan-2026-12-13-no-variant-names-a-style 1.2); needs kol-component 0.440.0.
+
+## 0.159.0 — 2026-12-13
+
+- **WindowSignIn draws a password field as `PasswordInput`** (plan-2026-12-13-component-families 5.2): the reveal is there; same field props and look.
+- Settings parts use `ControlSection` (needs kol-component 0.439.0).
+
+## 0.158.0 — 2026-12-13
+
+- **BREAKING: 9 unused parts removed** (plan-2026-12-13-component-families W4): AccountFooter, CanvasHint, DataStatus, GlobalActions, ProgressDock, PropertyRail, RailDisplayControls, ReaderBar, StatusStrip. `WorkspaceStrips.jsx` keeps FooterStrip and PeriodNav, `CanvasReadouts.jsx` keeps ZoomReadout, SceneBreadcrumb and SelectionMeasure. Nothing in the estate imported the nine.
+
+## 0.157.0 — 2026-12-12
+
+- **Look:** AppLanding's action, RightRail's Export and the sign-in window's OK: the one action of its surface asks for the colour with `tone="accent"`, as `tone="primary"` is the grey fill again (kol-theme 0.277.0, plan-2026-12-13-tones-mean-one-thing W2.1).
+- **Corners 4, was 5** in DeckScreenChrome's new-slide row (2026-12-13, every control corner is 4).
+- **Mono follows the Style (look, Kolbox only).** Every place that wrote JetBrains Mono itself (Tailwind `font-mono`, `font-family: var(--kol-font-family-mono)`) reads `var(--kol-type-text-font, var(--kol-font-family-mono))`: mono on Default as before, Kolbox's sans on Kolbox (needs kol-theme 0.277.0). AsciiCursor and Folio's Writer keep mono, their layout is fixed-width.
+
+## 0.156.0 — 2026-12-12
+
+- **BREAKING (an export leaves):** the `FloatModule` re-export is dropped with kol-component 0.436.0; use `RailFloat`.
+
 ## 0.150.0 — 2026-12-09
 
 - **`ReaderPage` takes what kol-fxr's docs page has** (plan-2026-12-08-ds-owns-the-ui 3.3). `bare`: no reading column, `children` drawn as they are with the rails kept (a docs home of cards). `crumbs`: a node over the title, drawn as given (a breadcrumb `nav`). `aside` is now also in the opened On this page bar under 1024, under the headings, so a Copy page key is not lost when the right rail folds.

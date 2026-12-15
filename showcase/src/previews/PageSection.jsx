@@ -3,7 +3,6 @@ import { PageSection } from '@kolkrabbi/kol-framework'
 export const stage = 'full'
 
 export default function PageSectionPreview() {
-  // .kol-page carries 64px section padding — tighten it for the preview.
   return (
     <div className="w-full [&_.kol-page]:py-6">
       <PageSection

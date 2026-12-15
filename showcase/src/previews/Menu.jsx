@@ -3,13 +3,10 @@ import { IconIdentity } from '@kolkrabbi/kol-identity'
 import { Avatar, Button, Menu, MenuHead, MenuTrigger } from '@kolkrabbi/kol-component'
 import { CONTROL_TONES, ALIGNS, toneWrap } from '../lib/controls.js'
 
-/* Index card: the closed trigger — the open panel is portalled to <body> (see previews/MenuItem.jsx) */
 export function Card() {
   return <Menu items={[]} trigger={({ open, props }) => <MenuTrigger open={open} icon="filter-lines" {...props}>Filter</MenuTrigger>} />
 }
 
-/* the base: a MenuTrigger and rows as data — a MenuLabel, rows with icons, the dot (the current pick) and key caps, a MenuDivider, a flyout
- * (MenuFlyout) and a disabled row with its reason; `search` puts the field above the rows */
 export const variants = ['rows', 'search', 'groups', 'head', 'tall', 'long']
 export const tones = CONTROL_TONES
 export const aligns = ALIGNS
@@ -25,7 +22,6 @@ const ROWS = [
   { label: 'Export stats', trailing: 'download', onClick: noop },
 ]
 const PROPS = ['Author', 'Category', 'Plan', 'Theme'].map((label) => ({ label, onClick: noop }))
-/* groups: the menu open beside its anchor, a group title, a check, a key cap, a tag, a child menu */
 const GROUPS = [
   [{ label: 'New file', shortcut: '⌘N' }, { label: 'Open…', shortcut: '⌘O' }],
   { title: 'View', rows: [{ label: 'Rulers', check: true }, { label: 'Outlines', check: false, tag: 'beta' }] },
@@ -42,7 +38,6 @@ function GroupsMenu() {
   )
 }
 
-/* tall (2026-12-04): `size="lg"`, rows 40, as Figma's Create menu (MenuKolboxAsFigma) */
 const TALL = [
   { label: 'New patch', icon: 'grid', onClick: noop },
   { label: 'New tuned form', icon: 'pen-tool', onClick: noop },
@@ -53,7 +48,6 @@ const TALL = [
 
 export default function MenuPreview({ variant = 'rows', tone, align = 'start' }) {
   if (variant === 'groups') return <GroupsMenu />
-  /* long (2026-12-04): a trigger that fills a 200 rail head, its long name cut, the chevron in place (ButtonKolboxTriggerPillFocus) */
   if (variant === 'long') return (
     <div className={`flex min-h-[380px] w-full items-start justify-center ${toneWrap(tone)}`}>
       <Menu align={align} rootClassName="flex w-[200px] min-w-0" items={ROWS}
@@ -66,7 +60,6 @@ export default function MenuPreview({ variant = 'rows', tone, align = 'start' })
         trigger={({ open, props }) => <MenuTrigger open={open} chevron {...props}>More</MenuTrigger>} />
     </div>
   )
-  /* head (2026-12-03): a lg trigger with a leading Avatar and the chevron, the menu headed by the avatar over the name */
   if (variant === 'head') return (
     <div className={`flex min-h-[380px] w-full items-start justify-center ${toneWrap(tone)}`}>
       <Menu align={align} minWidth={232} items={ROWS}

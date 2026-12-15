@@ -33,7 +33,6 @@ const chapters = (category) => admittedVaultTree()
 export default function DocsIndex() {
   return (
     <div className="flex flex-col gap-10 pb-24">
-      {/* THE HOME (2026-09-30): Docs is the vault — the guides and specimens moved to Styles */}
       <HomeDoc id="docs" />
       <DocSection id="documentation" title="Documentation"><Rows items={chapters('documentation')} /></DocSection>
       <DocSection id="operations" title="Operations"><Rows items={chapters('operations')} /></DocSection>

@@ -3,7 +3,6 @@ import { SearchPopover, Input } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-/* A press on the field opens the panel over it (plan-2026-12-06-media-kolbox 10.1, kol-fxr's Home search) */
 const FILTERS = [
   { id: 'type', label: 'Type:', hint: 'Filter by file type', groups: [[{ label: 'Design', value: 'design' }, { label: 'Motion', value: 'motion' }]] },
   { id: 'in', label: 'In:', hint: 'Filter by folder', groups: [[{ label: 'Drafts', value: 'drafts' }]] },

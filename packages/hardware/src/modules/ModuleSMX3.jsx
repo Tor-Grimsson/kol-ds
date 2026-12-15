@@ -2,12 +2,8 @@ import { Divider } from '@kolkrabbi/kol-component'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 
-/* THE SMX-3 MODULE'S FACE, from kol-fxr's `src/monitor/modules/generators/SMX3Module.jsx` (`SMX3Panel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the matrix,
- * its state and the patch wiring (`jack`, its wired jack). */
-
 /**
- * ModuleSMX3 — The body of the SMX-3 module: three inputs, the 3x3 knob matrix, the r, g, b and colour outputs.
+ * ModuleSMX3 — The SMX-3 module's body. The body of the SMX-3 module: three inputs, the 3x3 knob matrix, the r, g, b and colour outputs.
  *
  * @param {ElementType} jack  the consumer's wired jack
  * @param {object} words  { a, b, c, ra, rb, rc, ga, gb, gc, ba, bb, bc, r, g, bOut, clr }
@@ -22,14 +18,12 @@ export default function ModuleSMX3({ jack: Jack, words = {}, k11, k12, k13, k21,
       display: 'flex', flexDirection: 'column', alignItems: 'center',
       justifyContent: 'space-between', height: '100%', paddingBlock: 4,
     }}>
-      {/* Inputs */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
         <LabeledJack jackComponent={Jack} type="in" port="a" moduleId={id} active={aConnected} signalRef={aRef} label={words.a} />
         <LabeledJack jackComponent={Jack} type="in" port="b" moduleId={id} active={bConnected} signalRef={bRef} label={words.b} />
         <LabeledJack jackComponent={Jack} type="in" port="c" moduleId={id} active={cConnected} signalRef={cRef} label={words.c} />
       </div>
 
-      {/* 3x3 knob matrix */}
       <div style={knobStyle}>
         <ModuleKnob value={k11} onChange={onK11} label={words.ra} />
         <ModuleKnob value={k12} onChange={onK12} label={words.rb} />
@@ -46,7 +40,6 @@ export default function ModuleSMX3({ jack: Jack, words = {}, k11, k12, k13, k21,
         <ModuleKnob value={k33} onChange={onK33} label={words.bc} />
       </div>
 
-      {/* Outputs */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
         <LabeledJack jackComponent={Jack} type="out" port="r" moduleId={id} signalRef={rOutRef} label={words.r} />
         <LabeledJack jackComponent={Jack} type="out" port="g" moduleId={id} signalRef={gOutRef} label={words.g} />

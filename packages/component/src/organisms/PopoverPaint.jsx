@@ -15,8 +15,8 @@ import { colorText, parseColor } from '../hooks/colorText.js'
 
 /* taxonomy-ok: organism — composes PopoverPanel, TabsRow, the SpectrumControls family, SliderStops, SwatchGrid and OptionRow */
 /**
- * PopoverPaint — the paint picker beside a rail, from kol-fxr's `editor/ui/PopoverPaint.jsx` (kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 3.2): Figma's paint picker. The header: Custom and Libraries with the plus (only when a
+ * PopoverPaint — The paint picker beside a rail. the paint picker beside a rail, from kol-fxr's `editor/ui/PopoverPaint.jsx` (kol-ds-ui
+ * plan-2026-12-09-fxr-forks-home 3.2): the paint picker. The header: Custom and Libraries with the plus (only when a
  * `library` is handed in). The paint row (Solid, Gradient, Pattern, Image, Video), then the kind's body: Solid the square,
  * the eyedropper with hue and opacity, the format with its text and the opacity, the rule and the page's colours;
  * Gradient its kind, the stops on the bar and the selected stop's colour; Image and Video the preview, Choose and Library,
@@ -53,15 +53,13 @@ export default function PopoverPaint({ anchor, open, onClose, placement, kind = 
   const row = kinds?.length === 0 ? null : (
     <div className="flex gap-1">
       {PAINTS.filter((p) => !kinds || kinds.includes(p.value)).map((p) => (
-        <Button variant="kolbox" key={p.value} iconOnly={p.icon} aria-label={p.value} pressed={p.value === kind} onClick={() => p.value !== kind && onKind?.(p.value)} />
+        <Button key={p.value} iconOnly={p.icon} aria-label={p.value} pressed={p.value === kind} onClick={() => p.value !== kind && onKind?.(p.value)} />
       ))}
     </div>
   )
   const custom = tab !== 'Libraries' || !library
   return (
-    /* keyed on the kind (and a pattern's source): the popover fits its height to the window when it opens, so a body
-       that grows (Pattern) opens anew and scrolls inside the window instead of running past its foot */
-    <PopoverPanel variant="kolbox"
+    <PopoverPanel
       key={`${kind}:${pattern?.source ?? ''}`}
       anchor={anchor}
       open={open}
@@ -69,10 +67,10 @@ export default function PopoverPaint({ anchor, open, onClose, placement, kind = 
       placement={placement}
       aria-label="Color"
       width={kind === 'Pattern' ? 'var(--spacing-pane, 320px)' : undefined}
-      leading={library ? <TabsRow variant="kolbox" tabs={['Custom', 'Libraries']} value={tab} onChange={setTab} className="mr-auto" /> : null}
+      leading={library ? <TabsRow variant="track" tabs={['Custom', 'Libraries']} value={tab} onChange={setTab} className="mr-auto" /> : null}
       actions={library ? (
-        <Tooltip variant="kolbox" label="Add style">
-          <Button variant="kolbox" iconOnly="plus" aria-label="Add style" disabled={!/^#[0-9a-f]{6}$/i.test(current?.hex ?? '')}
+        <Tooltip label="Add style">
+          <Button iconOnly="plus" aria-label="Add style" disabled={!/^#[0-9a-f]{6}$/i.test(current?.hex ?? '')}
             onClick={() => { library.onAdd?.(current); setTab('Libraries') }} />
         </Tooltip>
       ) : null}
@@ -84,7 +82,7 @@ export default function PopoverPaint({ anchor, open, onClose, placement, kind = 
           <ColorBlock swatches={swatches} color={stops[at]?.color} opacity={current.opacity} onChange={gradient.onColor} head={(
             <>
               {row}
-              <Dropdown variant="kolbox" value={gradient.kind} options={gradient.kinds} data-gradient-kind={gradient.kind} className="w-full" onChange={gradient.onKind} />
+              <Dropdown fused={false} value={gradient.kind} options={gradient.kinds} data-gradient-kind={gradient.kind} className="w-full" onChange={gradient.onKind} />
               <SliderStops stops={stops} background={gradient.background} selected={at} onSelect={gradient.onSelect}
                 onChange={gradient.onMove} onCommit={gradient.onCommit} onAdd={gradient.onAdd} onRemove={gradient.onRemove} />
             </>
@@ -94,7 +92,7 @@ export default function PopoverPaint({ anchor, open, onClose, placement, kind = 
         {custom && kind === 'Pattern' && pattern && (
           <div className="flex flex-col gap-3 px-4 pb-4">
             {row}
-            <Dropdown variant="kolbox" value={pattern.source ?? ''} options={pattern.sources} data-paint-source={pattern.source ?? ''} className="w-full"
+            <Dropdown fused={false} value={pattern.source ?? ''} options={pattern.sources} data-paint-source={pattern.source ?? ''} className="w-full"
               onChange={(s) => s !== pattern.source && pattern.onSource?.(s)} />
             {pattern.params && <div className="-mx-4 flex flex-col">{pattern.params}</div>}
           </div>
@@ -104,8 +102,6 @@ export default function PopoverPaint({ anchor, open, onClose, placement, kind = 
   )
 }
 
-/* PopoverSolid — the same picker with no paint row, for a colour that is only ever solid. Takes ColorInputRow's
-   `picker` props, so it drops in as one; it shows each change at once, whatever its host does with it */
 export function PopoverSolid({ color, opacity = 100, onChange, library, ...props }) {
   const [shown, setShown] = useState({ hex: color, opacity })
   useEffect(() => setShown({ hex: color, opacity }), [color, opacity])
@@ -114,7 +110,6 @@ export function PopoverSolid({ color, opacity = 100, onChange, library, ...props
     library={library && { ...library, onPick: (hex, o) => change({ value: hex, opacity: o }) }} />
 }
 
-/* Libraries: the host's colour styles (a press takes the style's colour), then the colours its file uses */
 function LibraryBody({ library, value }) {
   const v = value?.toUpperCase()
   return (
@@ -137,8 +132,6 @@ function LibraryBody({ library, value }) {
   )
 }
 
-/* the colour body: `head` (the paint row, then a kind's own rows), the square, the eyedropper with hue and opacity, the
-   format with its text and the opacity; the rule; the page's colours */
 function ColorBlock({ head, color, opacity: opacityIn = 100, onChange, swatches }) {
   const [hsv, setHsv] = useState(() => toHsv(color ?? pageColor('--kol-accent-primary')))
   const [opacity, setOpacity] = useState(opacityIn)
@@ -150,23 +143,23 @@ function ColorBlock({ head, color, opacity: opacityIn = 100, onChange, swatches 
   const set = (next = hsv, o = opacity) => { setHsv(next); setOpacity(o); onChange?.({ value: hsvaToHex({ ...next, alpha: 1 }), opacity: o }) }
   const eyedrop = async () => {
     if (!window.EyeDropper) return
-    try { const { sRGBHex } = await new window.EyeDropper().open(); set(toHsv(sRGBHex)) } catch { /* cancelled */ }
+    try { const { sRGBHex } = await new window.EyeDropper().open(); set(toHsv(sRGBHex)) } catch {   }
   }
   return (
     <>
       <div className="flex flex-col gap-3 px-4 pb-4">
         {head}
-        <SBSquare variant="kolbox" hue={hsv.hue} sat={hsv.sat} val={hsv.val} onChange={(sat, val) => set({ ...hsv, sat, val })} className="rounded-sm" />
+        <SBSquare hue={hsv.hue} sat={hsv.sat} val={hsv.val} onChange={(sat, val) => set({ ...hsv, sat, val })} className="rounded-sm" />
         <div className="flex items-center gap-2">
-          <Button variant="kolbox" iconOnly="eyedropper" aria-label="Eyedropper" onClick={eyedrop} />
+          <Button iconOnly="eyedropper" aria-label="Eyedropper" onClick={eyedrop} />
           <div className="flex flex-1 flex-col gap-2">
-            <HueStrip variant="kolbox" hue={hsv.hue} onChange={(h) => set({ ...hsv, hue: h })} />
-            <AlphaStrip variant="kolbox" alpha={opacity / 100} color={hex} onChange={(a) => set(hsv, Math.round(a * 100))} />
+            <HueStrip hue={hsv.hue} onChange={(h) => set({ ...hsv, hue: h })} />
+            <AlphaStrip alpha={opacity / 100} color={hex} onChange={(a) => set(hsv, Math.round(a * 100))} />
           </div>
         </div>
         <div className="flex gap-1">
-          <Dropdown variant="kolbox" value={format} onChange={setFormat} options={['Hex', 'RGB', 'HSL', 'HSB']} className="w-16 shrink-0" />
-          <Input variant="kolbox"
+          <Dropdown fused={false} value={format} onChange={setFormat} options={['Hex', 'RGB', 'HSL', 'HSB']} className="w-16 shrink-0" />
+          <Input size="sm"
             key={`${format}${hex}`}
             aria-label={format}
             defaultValue={colorText(format, hex, hsv)}
@@ -174,7 +167,7 @@ function ColorBlock({ head, color, opacity: opacityIn = 100, onChange, swatches 
             onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
             className="flex-1"
           />
-          <Input variant="kolbox"
+          <Input size="sm"
             key={`o${opacity}`}
             aria-label="Opacity"
             defaultValue={`${opacity}%`}
@@ -186,14 +179,13 @@ function ColorBlock({ head, color, opacity: opacityIn = 100, onChange, swatches 
       </div>
       <div role="separator" className="kol-color-popover-rule h-px shrink-0" />
       <div className="flex flex-col gap-3 px-4 py-3">
-        <Dropdown variant="kolbox" value="On this page" options={['On this page']} className="w-full" />
+        <Dropdown fused={false} value="On this page" options={['On this page']} className="w-full" />
         <SwatchGrid colors={colors} value={hex} onChange={(c) => set(toHsv(c))} />
       </div>
     </>
   )
 }
 
-/* Image and Video: the picture or the clip, Choose (an upload: `onFile(file)`) and Library (`onLibrary`), then the mode */
 function MediaBody({ video, src, preview, onFile, onLibrary, mode, modes = [], onMode, tile, onTile }) {
   const [input, setInput] = useState(null)
   const type = video ? 'video' : 'image'
@@ -206,14 +198,14 @@ function MediaBody({ video, src, preview, onFile, onLibrary, mode, modes = [], o
           : !src && <IconLoader name={type} size={20} className="text-oq-64" />}
       </div>
       <div className="flex gap-2">
-        <Button variant="kolbox" className="flex-1" onClick={() => input?.click()}>Choose {type}…</Button>
-        <Button variant="kolbox" className="flex-1" onClick={onLibrary}>Library…</Button>
+        <Button className="flex-1" onClick={() => input?.click()}>Choose {type}…</Button>
+        <Button className="flex-1" onClick={onLibrary}>Library…</Button>
       </div>
       <input ref={setInput} type="file" accept={`${type}/*`} className="hidden" data-paint-file=""
         onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) onFile?.(f) }} />
-      <Dropdown variant="kolbox" value={mode} options={modes} onChange={onMode} data-paint-mode={mode} className="w-full" />
+      <Dropdown fused={false} value={mode} options={modes} onChange={onMode} data-paint-mode={mode} className="w-full" />
       {mode === 'tile' && (
-        <Slider variant="kolbox" aria-label="Tile" value={tile ?? 25} min={2} max={100} step={1} formatValue={(v) => `${v}%`} onChange={onTile} />
+        <Slider variant="minimal" readout="value" aria-label="Tile" value={tile ?? 25} min={2} max={100} step={1} formatValue={(v) => `${v}%`} onChange={onTile} />
       )}
     </>
   )

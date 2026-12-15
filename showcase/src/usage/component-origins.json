@@ -9,9 +9,24 @@
     "source": "kol-fxr, live on kol-shell 0.87.0",
     "date": null
   },
+  "AlignmentGrid": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/editor/compose/AlignmentPanel.jsx#L1-L35",
+    "date": "2026-07-03"
+  },
+  "AnimatedTitle": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/animation/AnimatedTitle.jsx#L1-L75",
+    "date": "2026-07-03"
+  },
   "AppCardNoHoverFill": {
     "repo": "kol-ds-ui",
     "source": "kol-ds-ui/packages/component/src/molecules/AppItem.jsx#L79-L86 · kol-ds-ui/packages/component/src/molecules/ContentCard.jsx#L482-L494",
+    "date": null
+  },
+  "AppFloatNav": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/nav/Transport.jsx",
     "date": null
   },
   "AppIdentitySet": {
@@ -25,14 +40,44 @@
     "date": null
   },
   "ArticleCard": {
-    "repo": "kol-website",
-    "source": "kol-website — components/prose/cards/ArticleCardHero.jsx + ArticleCardMini.jsx + the Studystack band",
-    "date": null
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/prose/cards/ArticleCard.jsx#L1-L53 + apps/web/src/components/sections/blog/ArticleCard.jsx#L1-L53",
+    "date": "2026-07-03"
+  },
+  "ArticleCardHero": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/prose/cards/ArticleCardHero.jsx#L1-L61 + apps/web/src/components/sections/blog/ArticleCardHero.jsx#L1-L61",
+    "date": "2026-07-03"
+  },
+  "ArticleCardMini": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/prose/cards/ArticleCardMini.jsx#L1-L46 + apps/web/src/components/sections/blog/ArticleCardMini.jsx#L1-L46",
+    "date": "2026-07-03"
+  },
+  "ArticleHeader": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/prose/layouts/ArticleHeader.jsx#L1-L167",
+    "date": "2026-07-03"
   },
   "ArticleHeaderReconcile": {
     "repo": "kol-website",
     "source": "kol-website — components/prose/layouts/ArticleHeader.jsx (167L) vs kol-content ArticleHeader (87L)",
     "date": null
+  },
+  "AsciiCursor": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/ui/AsciiCursor.jsx#L1-L468",
+    "date": "2026-07-03"
+  },
+  "AssetGrid": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/components/styleguide/AssetGrid.jsx#L1-L7",
+    "date": "2026-07-03"
+  },
+  "AssetTable": {
+    "repo": "kol-client-kolkrabbi",
+    "source": "kol-client-kolkrabbi/src/components/styleguide/AssetTable.jsx",
+    "date": "2026-07-10"
   },
   "AudioPlayer": {
     "repo": "kol-r2b2",
@@ -43,6 +88,11 @@
     "repo": "kol-fxr",
     "source": "kol-fxr/src/editor/ui/HomeRail.jsx#L128-L141",
     "date": null
+  },
+  "BentoCard": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/cards/BentoCard.jsx#L1-L122",
+    "date": "2026-07-03"
   },
   "BezierPathEditor — a 2D bezier node editor: nodes with in/out handles, drag, add (double-click), delete; a value of points": {
     "repo": "kol-fxr",
@@ -55,14 +105,19 @@
     "date": null
   },
   "Button": {
-    "repo": "kol-fxr",
-    "source": "kol-fxr/src/editor/pages/Home.jsx#L527-L531",
-    "date": null
+    "repo": "packages",
+    "source": "packages/component/src/atoms/Button.jsx#L47-L60 · packages/theme/kol-components-atoms.css#L205-L241",
+    "date": "2026-08-01"
   },
   "ButtonGrip": {
     "repo": "kol-fxr",
     "source": "kol-fxr/src/editor/labs/Parts.jsx#L26-L40",
     "date": null
+  },
+  "ButtonGroup": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/packages/ui/src/molecules/ButtonGroup.jsx#L1-L51",
+    "date": "2026-07-09"
   },
   "Button (tone primary, hover)": {
     "repo": "kol-fxr",
@@ -74,20 +129,45 @@
     "source": "kol-fxr/src/editor/ui/SplitButton.jsx",
     "date": null
   },
+  "Canvas": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/editor/shell/Canvas.jsx#L1-L252",
+    "date": "2026-07-03"
+  },
+  "CanvasEditor": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/shell/CanvasView.jsx",
+    "date": null
+  },
   "CardFeatureHoverZoom": {
     "repo": "kol-component",
     "source": "kol-component/src/molecules/CardFeatureItem.jsx (+ FeaturesCardSection.jsx)",
     "date": null
+  },
+  "CardFeatureItem": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/workshop/molecules/CardFeatureItem.jsx#L1-L96",
+    "date": "2026-07-03"
   },
   "CatalogAppVariant": {
     "repo": "kol-fxr",
     "source": "kol-fxr/src/components/FileCard.jsx#L1-L97 · kol-fxr/src/pages/LibraryPage.jsx#L118-L156 · kol-fxr/src/AppLayout.jsx#L323-L360",
     "date": null
   },
+  "CatalogGrid": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/layout/CatalogGrid.jsx",
+    "date": null
+  },
   "ChessBoardFluidCoordinates": {
     "repo": "kol-chess",
     "source": "kol-chess ChessBoard (apparatus) · coordinate labels",
     "date": null
+  },
+  "ClearspaceDiagram": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/components/styleguide/ClearspaceDiagram.jsx#L1-L38",
+    "date": "2026-07-10"
   },
   "CloseButton": {
     "repo": "kol-fxr",
@@ -104,6 +184,21 @@
     "source": "kol-component/src/organisms/ContentCollection.jsx#L107-L119 · seen on kol-website /work LIST after WorkListingRowsAndFilters (0.100.0)",
     "date": null
   },
+  "ColorAnatomy": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand (component deleted upstream; re-authored from surviving CSS .kol-anatomy-sample in packages/framework/kol-framework.css#L1123-L1137)",
+    "date": "2026-07-10"
+  },
+  "ColorField": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/editor/compose/inspectors/LayerInspector.jsx#L704-L775",
+    "date": "2026-07-03"
+  },
+  "ColorLoader": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/loaders/ColorLoader.jsx#L1-L171",
+    "date": "2026-07-03"
+  },
   "ColorPickerPopover": {
     "repo": "kol-monitor",
     "source": "kol-monitor/src/components/atoms/ColorPicker.jsx#L28-L154",
@@ -113,6 +208,11 @@
     "repo": "kol-fxr",
     "source": "kol-fxr `compose/inspectors/ColorField.jsx` builds its own colour popover from SBSquare + HueStrip because ColorPickerPopover has nowhere for its palette-reference swatches (Primary · Secondary · Light · Dark · Accent · Background) and its Theme / None buttons.",
     "date": null
+  },
+  "ColorRamp": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/components/sections/ColorRamp.jsx#L1-L129",
+    "date": "2026-07-03"
   },
   "ColorRampNarrowCaptions": {
     "repo": "kol-branding",
@@ -139,6 +239,11 @@
     "source": "kol-component/src/organisms/MediaLibraryPages.jsx (0.341.0) — the columns effect ~L2148–2154",
     "date": null
   },
+  "ComboLab": {
+    "repo": "kol-labs-monorepo",
+    "source": "kol-labs-monorepo/apps/generator/src/editor/modes/palette/ (ComboLab.jsx, PaletteCanvas.jsx, PaletteControls.jsx, layouts.jsx, palettes.js, pools.js, colorMath.js, state.jsx)",
+    "date": "2026-07-10"
+  },
   "CommandOverlay": {
     "repo": "kol-fxr",
     "source": "kol-fxr/src/editor/search/",
@@ -152,6 +257,11 @@
   "ThemeToggle (and every component emitting Tailwind utilities)": {
     "repo": "kol-monitor",
     "source": "kol-monitor — DS adoption, framework ThemeToggle integration",
+    "date": null
+  },
+  "ContentCard": {
+    "repo": "kol-client-hrafn",
+    "source": "kol-client-hrafn/apps/web/src/components/site/ProjectCard.jsx#L38-L52",
     "date": null
   },
   "ContentCollectionCols": {
@@ -194,6 +304,16 @@
     "source": "kol-website/apps/brand/src/pages/IconsGallery.jsx (trailingActions) + the ContentFilters search field",
     "date": null
   },
+  "CtaGlobal": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/sections/cta/CtaGlobal.jsx#L1-L39",
+    "date": "2026-07-03"
+  },
+  "CurveOverlay": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/editor/modes/type/CurveOverlay.jsx#L1-L115",
+    "date": "2026-07-03"
+  },
   "DashboardIconCoverage": {
     "repo": "kol-website",
     "source": "kol-website — apps/web/src/routes/Metrics.jsx + workshop/DashboardComponents.jsx",
@@ -204,10 +324,25 @@
     "source": "kol-fxr/src/pages/DevCards.jsx#L30-L41",
     "date": null
   },
+  "DiagonalMarqueeRiver": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/routes/prints/PrintsGridGsap.jsx#L25-L116",
+    "date": "2026-07-03"
+  },
   "DisplayTightRamp": {
     "repo": "kol-website",
     "source": "kol-website/apps/web/src/routes/Stack.jsx#L118-L150 + components/sections/home/HomeHero.jsx",
     "date": null
+  },
+  "kol-doc-table (type-roles) · Pill/Tag chip family · link token · duplicate class homes": {
+    "repo": "kol-website",
+    "source": "kol-website apps/brand /review card build-out (2026-07-29 → 07-30 session)",
+    "date": "2026-07-30"
+  },
+  "DocsToc": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/workshop/docs/DocsToc.jsx#L1-L63",
+    "date": "2026-07-03"
   },
   "DocsTocRailChildren": {
     "repo": "kol-atlas",
@@ -244,6 +379,11 @@
     "source": "kol-ds-fxr/src/editor/labs/LabsParams.jsx#L360-L370",
     "date": null
   },
+  "EditorButton": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/editor/components/EditorButton.jsx#L1-L100",
+    "date": "2026-07-03"
+  },
   "kol-icon-set-v1 (new glyphs)": {
     "repo": "kol-fxr",
     "source": "kol-fxr — Figma-model inspector (2026-08-12 pass)",
@@ -252,6 +392,11 @@
   "FullscreenOverlay": {
     "repo": "kol-fxr",
     "source": "kol-fxr — LabsShortcuts.jsx:80 · BatchExportModal.jsx:73 · PaletteModal.jsx:131 · MediaPicker.jsx:82,208 · EditorFooter.jsx:259",
+    "date": null
+  },
+  "EditorShell": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/shell/frame/EditorShell.jsx",
     "date": null
   },
   "Icon (align · rotate · flip)": {
@@ -264,6 +409,21 @@
     "source": "kol-hardware/src/value/EnvelopeGenerator.jsx#L228-L239",
     "date": null
   },
+  "ErrorBoundary": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/errors/ErrorBoundary.jsx#L1-L102",
+    "date": "2026-07-03"
+  },
+  "FeatureSplit": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/components/styleguide/FeatureSplit.jsx#L1-L40",
+    "date": "2026-07-03"
+  },
+  "FeaturedCarousel": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/sections/shared/FeaturedCarousel.jsx#L27-L228",
+    "date": "2026-07-03"
+  },
   "FeaturedCarouselFullWidth": {
     "repo": "kol-website",
     "source": "kol-website/apps/web/src/routes/Studio.jsx#L57-L79",
@@ -273,6 +433,11 @@
     "repo": "kol-website",
     "source": "kol-website — components/sections/shared/FeaturedCarousel.jsx (231L) vs kol-component organism (259L)",
     "date": null
+  },
+  "FeaturesCardSection": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/sections/shared/FeaturesCardSection.jsx#L7-L127",
+    "date": "2026-07-03"
   },
   "Figma library — tone as a variable collection": {
     "repo": "kol-ds-ui",
@@ -329,6 +494,11 @@
     "source": "kol-fxr — plan 46 (Labs on a phone onto touch=\"floats\"), kol-shell 0.97.0 AppShell.jsx#L417",
     "date": null
   },
+  "Folio": {
+    "repo": "kol-website",
+    "source": "kol-website/apps/record/src/App.jsx (ResumeProvider, /resume routes)",
+    "date": null
+  },
   "FontFolderNaming": {
     "repo": "kol-website",
     "source": "kol-website — public/fonts restructure 2026-08-14",
@@ -344,25 +514,75 @@
     "source": "kol-foundry/src/FontPreviewSection.jsx#L101-L106 (the clamp) · #L117-L122 (SIZE_LADDER)",
     "date": null
   },
+  "FontPreviewSection": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/routes/foundry/components/FontPreviewSection.jsx#L1-L65",
+    "date": "2026-07-03"
+  },
+  "Footer": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/layout/Footer.jsx#L1-L148",
+    "date": "2026-07-03"
+  },
+  "FoundryCharacterSets": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/routes/foundry/components/FoundryCharacterSets.jsx#L1-L66",
+    "date": "2026-07-03"
+  },
   "FoundryComponentsReconcile": {
     "repo": "kol-website",
     "source": "kol-website/apps/web/src/components/sections/foundry/ — nine files that fork `@kolkrabbi/kol-foundry` 0.6.2 (local copies + unified diffs in `_assets/2026-08-27-foundry-reconcile/`)",
     "date": null
+  },
+  "FoundrySection": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/routes/foundry/components/FoundrySection.jsx#L1-L57",
+    "date": "2026-07-03"
   },
   "FoundrySpecimenSections": {
     "repo": "kol-website",
     "source": "kol-website/apps/web/src/components/sections/foundry/{FoundryOpentypeFeatures,FoundryTypefaceDetails,FoundryTypefacePairing}.jsx + components/ui/{FeatureCard,FeatureGrid,PairingCard,PairingsList}.jsx + styles/ui.css (foundry rules) — copies + screenshots in `_assets/2026-08-27-foundry-specimen-sections/`",
     "date": null
   },
+  "FramedMediaBand": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/routes/foundry/components/TypefacePage.jsx#L105-L118",
+    "date": "2026-07-03"
+  },
   "FrameworkComponentPeer": {
     "repo": "kol-website",
     "source": "kol-website/pnpm-workspace.yaml#L8-L14",
     "date": null
   },
+  "FullBleedHero": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/sections/shared/FullBleedHero.jsx#L1-L36",
+    "date": "2026-07-03"
+  },
+  "FullscreenGallery": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/components/styleguide/FullscreenGallery.jsx#L1-L32",
+    "date": "2026-07-03"
+  },
   "FunctionPlot — a plot of y = f(u) over one loop with a cursor at the current u": {
     "repo": "kol-fxr",
     "source": "kol-fxr `params/ModulationEditor.jsx`",
     "date": null
+  },
+  "GalleryCarousel": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/routes/WorkDetail.jsx#L18-L101",
+    "date": "2026-07-03"
+  },
+  "GlyphMetricsGrid": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/fontviewer/GlyphMetricsGrid.jsx#L1-L353",
+    "date": "2026-07-03"
+  },
+  "GlyphMetricsSection": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/routes/foundry/components/GlyphMetricsSection.jsx#L1-L86",
+    "date": "2026-07-03"
   },
   "GrowthLineStage + kol-growth (the line settles, the intro)": {
     "repo": "kol-fxr",
@@ -383,6 +603,11 @@
     "repo": "kol-theme",
     "source": "kol-theme/kol-typography.css (.kol-sans-heading-02)",
     "date": null
+  },
+  "HlsVideo": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/media/HlsVideo.jsx#L1-L48",
+    "date": "2026-07-03"
   },
   "HubHome (signed-out dock and +) · AppFloatNav variant=\"dock\"": {
     "repo": "kol-fxr",
@@ -469,10 +694,25 @@
     "source": "kol-fxr/src/editor/shell/layers/LayersList.jsx#L39-L52",
     "date": null
   },
+  "ImageBlock": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/prose/blocks/ImageBlock.jsx#L1-L41",
+    "date": "2026-07-03"
+  },
+  "ImageLightbox": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/work/ImageLightbox.jsx#L1-L106",
+    "date": "2026-07-03"
+  },
   "Input": {
     "repo": "kol-fxr",
     "source": "kol-fxr/src/editor/ui/HomeRail.jsx#L86-L87",
     "date": null
+  },
+  "InteractiveImage": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/media/InteractiveImage.jsx#L1-L112",
+    "date": "2026-07-03"
   },
   "ItemList — a reorderable list of rows: number · swatch · eye · name · inline control · actions, one row selected": {
     "repo": "kol-fxr",
@@ -489,9 +729,19 @@
     "source": "kol-monitor — DS-adoption scoping, phase 4 (Button swap)",
     "date": null
   },
+  "KolboxColoursNotHolding": {
+    "repo": "kol-website",
+    "source": "kol-website/apps/foundry/src (FontsInUse CaseCard, TypefacePageNext Footer and TryIt)",
+    "date": null
+  },
+  "KolboxComponentsNotAligned": {
+    "repo": "kol-website",
+    "source": "kol-website/apps/foundry/src-c (kolkrabbi.io's foundry pages), shown in kolbox at /d",
+    "date": null
+  },
   "LabeledControlSection": {
-    "repo": "kol-component",
-    "source": "kol-component/src/organisms/SettingsPanel.jsx (SettingsSection) — consumers: kol-r2b2 src/SettingsPanel.jsx, kol-fxr src/editor/params/AutoControls.jsx",
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/nav/LabeledControlSection.jsx",
     "date": null
   },
   "LabsNavIcons (kol-icons set additions — batch)": {
@@ -524,6 +774,26 @@
     "source": "kol-fxr/index.html#L6-L11 · kol-fxr/src/components/intro.js · kol-fxr/src/main.jsx#L34-L37 · kol-fxr/src/components/HomeStage.jsx#L29-L130",
     "date": null
   },
+  "LoaderOverlay": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/layout/LoaderOverlay.jsx#L1-L12",
+    "date": "2026-07-03"
+  },
+  "LogoCard": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/components/styleguide/LogoCard.jsx#L1-L49",
+    "date": "2026-07-10"
+  },
+  "LogoScaling": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/components/styleguide/LogoScaling.jsx#L1-L67",
+    "date": "2026-07-10"
+  },
+  "MediaCard": {
+    "repo": "kol-media-admin",
+    "source": "kol-media-admin/src/MediaCard.jsx#L1-L72",
+    "date": "2026-07-03"
+  },
   "kol-media-client (packages/media-client)": {
     "repo": "kol-fxr",
     "source": "kol-fxr/src/editor/library/mediaLibrary.js#L55-L62 · kol-mirror/src/hooks/useMediaLibrary.js#L24-L28",
@@ -543,6 +813,11 @@
     "repo": "kol-component",
     "source": "kol-component/src/organisms/MediaLibraryPages.jsx (0.317.4) — the ⌘I path (useHotkey(infoKey…) ~L1859 → spaceQuickLook → the folder overlay, setQuickLookFolder ~L1649); the file Quick Look modal (MediaInspector L659)",
     "date": null
+  },
+  "MediaLibrary": {
+    "repo": "kol-ds-fxr",
+    "source": "kol-ds-fxr/src/editor/library/{mediaLibrary.js,MediaPicker.jsx,LibraryProvider.jsx} — plus 3 more forks, see Provenance",
+    "date": "2026-08-01"
   },
   "MediaLibraryInfoKey": {
     "repo": "kol-component",
@@ -568,6 +843,11 @@
     "repo": "kol-component",
     "source": "kol-component/src/organisms/MediaLibraryPages.jsx#L265-L280 (0.317.0); call sites L1889, L2105",
     "date": null
+  },
+  "MediaRow": {
+    "repo": "kol-media-admin",
+    "source": "kol-media-admin/src/MediaRow.jsx#L1-L48",
+    "date": "2026-07-03"
   },
   "MediaTile": {
     "repo": "kol-fxr",
@@ -604,6 +884,11 @@
     "source": "kol-component@0.280.0/src/molecules/Modal.jsx#L131-L139 (the prompt's Input)",
     "date": null
   },
+  "MoodTile": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/components/styleguide/MoodTile.jsx#L1-L21",
+    "date": "2026-07-10"
+  },
   "MoreRowsNoPathLit": {
     "repo": "kol-shell",
     "source": "kol-shell/src/MoreSheet.jsx#L66 (kol-shell 0.99.0), seen in kol-atlas/apps/workspace/src/components/Home.jsx",
@@ -618,6 +903,11 @@
     "repo": "kol-workshop",
     "source": "kol-workshop · kol-chess · kol-content · kol-foundry · kol-store package.json (dependencies on the tier below)",
     "date": null
+  },
+  "NewsletterBand": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/sections/home/HomeSignup.jsx#L1-L109",
+    "date": "2026-07-03"
   },
   "NotationPanelMoveDecorations": {
     "repo": "kol-chess",
@@ -634,14 +924,39 @@
     "source": "kol-fxr — src/editor/compose/inspectors/LayerInspector.jsx `AnchorPicker` (hand-built: nine 6 px radio dots on bg-surface-secondary)",
     "date": null
   },
+  "OverlayGlassPanel": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/sections/studio/StudioHero.jsx#L19-L28",
+    "date": "2026-07-03"
+  },
   "PageHeaderMonoTitle": {
     "repo": "kol-fxr",
     "source": "kol-fxr/src/pages/HomePage.jsx#L51 · kol-fxr/src/pages/LibraryPage.jsx#L84",
     "date": null
   },
+  "PageSection": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/components/framework/PageSection.jsx#L1-L24",
+    "date": "2026-07-03"
+  },
+  "PaletteHarmonyWheel": {
+    "repo": "kol-ds-fxr",
+    "source": "kol-ds-fxr/src/editor/color/PaletteHarmonyWheel.jsx#L1-L168",
+    "date": "2026-07-10"
+  },
+  "ParallaxShelf": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/routes/Work.jsx#L26-L120",
+    "date": "2026-07-03"
+  },
   "ParamBindDot — the small dot beside a param row that shows it is bound (modulated) and opens a menu": {
     "repo": "kol-fxr",
     "source": "kol-fxr `params/BindDot.jsx`",
+    "date": null
+  },
+  "PathNodeOverlay": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/compose/vector/PathNodeOverlay.jsx",
     "date": null
   },
   "kol-icons/playback/pause": {
@@ -679,15 +994,45 @@
     "source": "kol-fxr — Labs on a phone: src/editor/labs/LabsView.jsx#L366-400 (LabsPhoneChrome) · src/editor/styles/kol-labs.css#L195-205",
     "date": null
   },
+  "PillAndTagNotKolbox": {
+    "repo": "kol-website",
+    "source": "kol-website/apps/foundry/src/TypefacePageNext.jsx (Card, the More label)",
+    "date": null
+  },
+  "Pill (+ Tag, chip family)": {
+    "repo": "kol-website",
+    "source": "kol-website apps/brand /review · packages/component/src/atoms/Pill.jsx · packages/theme (pill classes)",
+    "date": "2026-07-30"
+  },
+  "Placeholder": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/editor/compose/inspectors/Placeholder.jsx#L1-L18",
+    "date": "2026-07-03"
+  },
   "PlayDisc · VideoSheet · kol-icons playback/tools variants": {
     "repo": "kol-r2b2",
     "source": "kol-r2b2/src/AudioTile.jsx (PlayDisc, AudioTile, VideoTile, VideoSheet) · kol-r2b2/src/index.css (.r2b2-play)",
     "date": null
   },
+  "PortableTextRenderer": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/prose/core/PortableTextBlog.jsx#L1-L101",
+    "date": "2026-07-03"
+  },
+  "PriceDisplay": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/routes/prints/PrintDetail.jsx#L276-L283",
+    "date": "2026-07-03"
+  },
   "Button (tone=\"primary\") — hover / press": {
     "repo": "kol-theme",
     "source": "kol-theme/kol-components-molecules.css — the primary tone block (`ButtonPrimaryHoverDeeper`, ~line 2008)",
     "date": null
+  },
+  "ProductDetailLayout": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/routes/prints/PrintDetail.jsx#L158-L372",
+    "date": "2026-07-03"
   },
   "PromptHoldsWithKeyboard": {
     "repo": "kol-fxr",
@@ -698,6 +1043,11 @@
     "repo": "kol-fxr",
     "source": "kol-fxr — inspector prefixed inputs (X/Y, W/H, R°, opacity %, corner radius, weight)",
     "date": null
+  },
+  "ProsePreview": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/components/styleguide/ProsePreview.jsx#L1-L40",
+    "date": "2026-07-03"
   },
   "PublicSansByLink": {
     "repo": "kol-fxr",
@@ -744,14 +1094,44 @@
     "source": "kol-shell src/NavRail.jsx (the AppShell rail) · kol-framework src/SideNav.jsx (collapsed) — measured in kol-fxr 2026-08-27",
     "date": null
   },
+  "RailSwitcher": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/nav/RailSwitcher.jsx",
+    "date": null
+  },
   "NavRail (kol-shell) · AppShell · GRAB (kol-component/utilities/motion)": {
     "repo": "kol-fxr",
     "source": "kol-fxr/src/shell/AppRail.jsx#L1-L240 · kol-fxr/src/shell/AppShellLocal.jsx · kol-fxr/src/editor/labs/LabsNav.jsx (the publish effect)",
     "date": null
   },
+  "Ramp": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/components/styleguide/Ramp.jsx#L1-L16",
+    "date": "2026-07-03"
+  },
   "RecordManager": {
     "repo": "reference",
     "source": "reference — Framer CMS (screenshots in `_assets/2026-08-06-recordmanager-*.png`); filed from kol-website",
+    "date": null
+  },
+  "ReferenceGraphPipeline": {
+    "repo": "kol-dumpty",
+    "source": "kol-dumpty/humpty (external agent — humpty repo, not a consumer app)",
+    "date": "2026-07-30"
+  },
+  "RotaryDial": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/workshop/molecules/RotaryDial.jsx#L1-L154",
+    "date": "2026-07-03"
+  },
+  "ScrollDriftGallery": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/routes/prints/PrintsExperimental.jsx#L30-L269",
+    "date": "2026-07-03"
+  },
+  "SecondaryToneIsNotSecondarySurface": {
+    "repo": "kol-website",
+    "source": "kol-website/apps/foundry/src/TypefacePageNext.jsx (Card, the More tag)",
     "date": null
   },
   "SectionBackgroundProp": {
@@ -859,6 +1239,11 @@
     "source": "kol-website/apps/web/src/components/sections/studio/StudioProcessCard.jsx#L1-L34 + components/sections/home/HomeFoundry.jsx#L17-L36",
     "date": null
   },
+  "SectionText": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/layout/SectionText.jsx",
+    "date": null
+  },
   "SectionThemeInverse": {
     "repo": "kol-website",
     "source": "kol-website/apps/web/src/routes/Studio.jsx#L31-L60",
@@ -883,6 +1268,11 @@
     "repo": "kol-fxr",
     "source": "kol-fxr/src/editor/morph/MorphTab.jsx#L41-L72",
     "date": null
+  },
+  "SelectionOverlay": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/editor/compose/SelectionOverlay.jsx#L1-L84",
+    "date": "2026-07-03"
   },
   "SettingsAccountTab": {
     "repo": "kol-fxr,",
@@ -909,15 +1299,40 @@
     "source": "kol-content/src/ParallaxShelf.jsx#L164-L188 (the `card()` default branch)",
     "date": null
   },
+  "ShellDrawer": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/shell/ShellDrawer.jsx#L1-L59",
+    "date": "2026-07-03"
+  },
+  "ShellHeader": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/shell/ShellHeader.jsx#L1-L153",
+    "date": "2026-07-03"
+  },
   "ShellHomeSystem": {
     "repo": "kol-fxr",
     "source": "kol-fxr/src/pages/HomePage.jsx · LibraryPage.jsx · SettingsPage.jsx · AppLayout.jsx (2026-08-27 state)",
     "date": null
   },
+  "ShellLayout": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/shell/ShellLayout.jsx#L1-L163",
+    "date": "2026-07-03"
+  },
   "ShellNavItemInk": {
     "repo": "kol-theme",
     "source": "kol-theme/kol-components-workshop.css#L340-L390 · kol-workshop/src/shell/RailRow.jsx",
     "date": null
+  },
+  "ShellSearchOverlay": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/shell/ShellSearchOverlay.jsx#L1-L118",
+    "date": "2026-07-03"
+  },
+  "ShellSidebar": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/shell/ShellSidebar.jsx#L1-L149",
+    "date": "2026-07-03"
   },
   "SideNavGrabResize": {
     "repo": "kol-apps",
@@ -954,6 +1369,11 @@
     "source": "kol-ds-ui/packages/component/src/organisms/NavRailSite.jsx#L346-L363",
     "date": null
   },
+  "SizeNamesAcrossComponents": {
+    "repo": "kol-website",
+    "source": "kol-website/apps/foundry/src (TypefacePageNext Header and Footer)",
+    "date": null
+  },
   "Slider · RotaryDial": {
     "repo": "kol-mirror",
     "source": "kol-mirror/src/components/atoms/Slider.jsx (the whole local component) · kol-mirror/src/styles/components.css#L36-L181 (its skin) · consumers at kol-mirror/src/components/hall-of-mirrors/RecorderUnit.jsx + SymphonyMixer.jsx",
@@ -969,10 +1389,30 @@
     "source": "packages/component/src/molecules/Slider.jsx (the docstring and the signature disagree) · packages/theme/kol-components-atoms.css#L674 (`.slider-black`)",
     "date": null
   },
+  "SpecList": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/routes/prints/PrintDetail.jsx#L226-L236",
+    "date": "2026-07-03"
+  },
+  "SpectrumControls": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/editor/color/SpectrumControls.jsx#L1-L367",
+    "date": "2026-07-03"
+  },
+  "SpectrumGrid": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/components/styleguide/SpectrumGrid.jsx#L1-L82",
+    "date": "2026-07-03"
+  },
   "StackCardHover": {
     "repo": "kol-website",
     "source": "kol-website/apps/web/src/routes/Stack.jsx#L78-L110 + apps/web/src/styles/ui.css (tail)",
     "date": null
+  },
+  "StackHero": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/sections/stack-detail/StackHero.jsx#L1-L59",
+    "date": "2026-07-03"
   },
   "StepList": {
     "repo": "kol-fxr",
@@ -989,6 +1429,16 @@
     "source": "kol-styleguide/package.json#exports · kol-framework/package.json#exports · kol-branding/vite.config.js#L10-L18",
     "date": null
   },
+  "SwatchControls": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/editor/color/SwatchControls.jsx#L1-L142",
+    "date": "2026-07-03"
+  },
+  "SwatchRow": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/editor/compose/SwatchRow.jsx#L14-L54",
+    "date": "2026-07-03"
+  },
   "SwatchStack": {
     "repo": "kol-fxr",
     "source": "kol-fxr/src/editor/shell/windows/WindowColor.jsx#L34-L48",
@@ -998,6 +1448,11 @@
     "repo": "kol-theme",
     "source": "kol-theme .kol-table (kol-components-*.css) · kol-component Table",
     "date": null
+  },
+  "Table (kol-table seams)": {
+    "repo": "kol-website",
+    "source": "kol-website apps/brand /assets — logo download table · packages/theme/kol-components-organisms.css",
+    "date": "2026-07-30"
   },
   "TabsDocument": {
     "repo": "kol-fxr",
@@ -1019,6 +1474,11 @@
     "source": "kol-website/apps/web/src/routes/Work.jsx (row tags: `<Tag variant=\"secondary\" className=\"border-transparent work-tag\">`) + styles/ui.css `.kol-tag.work-tag`",
     "date": null
   },
+  "TailwindContentSource": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/index.css (consumer patch) → DS packaging concern",
+    "date": "2026-07-09"
+  },
   "TextFold": {
     "repo": "kol-branding",
     "source": "kol-branding/src/hub/Fold.jsx#L1-L29",
@@ -1034,6 +1494,16 @@
     "source": "kol-fxr/src/editor/params/AutoControls.jsx#L247 (any rail-mounted Textarea)",
     "date": null
   },
+  "ThemeToggle": {
+    "repo": "kol-framework",
+    "source": "kol-framework/src/ThemeToggle.jsx#L47-L166 · kol-framework/src/theme.js#L12-L54",
+    "date": "2026-07-30"
+  },
+  "ThemeToggle (button variant) + library icon": {
+    "repo": "kol-website",
+    "source": "kol-website apps/brand sidebar seat · packages/framework/src/ThemeToggle.jsx · packages/icons kol-icon-set-v1/files/library.svg",
+    "date": "2026-07-29"
+  },
   "ThemeToggleLabelTarget": {
     "repo": "kol-website",
     "source": "kol-website/apps/web/src/components/layout/TakeoverMenu.jsx#L106-L110",
@@ -1044,9 +1514,29 @@
     "source": "kol-component/src/molecules/TiltBento.jsx#L113-L166",
     "date": null
   },
+  "TiltCard": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/animation/TiltCard.jsx#L1-L62",
+    "date": "2026-07-03"
+  },
   "TimeStripInADock": {
     "repo": "kol-fxr,",
     "source": "kol-fxr, adopting TransportFromHardware on kol-hardware 0.8.0",
+    "date": null
+  },
+  "TimelineDock": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/shell/frame/TimelineDock.jsx",
+    "date": null
+  },
+  "ToolButton": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/editor/shell/panels/ToolPalette.jsx#L34-L124",
+    "date": "2026-07-03"
+  },
+  "ToolRail": {
+    "repo": "kol-fxr",
+    "source": "kol-fxr/src/editor/shell/frame/ToolRail.jsx",
     "date": null
   },
   "ToolRailSlot": {
@@ -1064,6 +1554,31 @@
     "source": "kol-fxr proposal frame E — https://claude.ai/artifact/KRTF3jBpfpHUsEpyroDqRD (ProtoE.dc.html); today's bar is kol-fxr/src/editor/params/TransportBar.jsx",
     "date": null
   },
+  "TypeBlock": {
+    "repo": "kol-client-kolkrabbi",
+    "source": "kol-client-kolkrabbi/src/components/styleguide/TypeBlock.jsx + src/data/typography-cuts.js",
+    "date": "2026-07-10"
+  },
+  "TypeRolesWhichFollowTheStyle": {
+    "repo": "kol-website",
+    "source": "kol-website/apps/foundry/src (plan .kol/llm-context/plans/2026-12-11-foundry-full-kol.md W1)",
+    "date": null
+  },
+  "TypeSample": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/components/styleguide/TypeSample.jsx#L1-L31",
+    "date": "2026-07-03"
+  },
+  "TypeScaleSection": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/components/styleguide/TypeScaleSection.jsx#L1-L34",
+    "date": "2026-07-03"
+  },
+  "TypeSpecCard": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/brand/src/components/styleguide/TypeSpecCard.jsx#L1-L31",
+    "date": "2026-07-03"
+  },
   "TypeTester": {
     "repo": "kol-website",
     "source": "kol-website/apps/web/src/components/foundry/FontPreviewSection.jsx#L32-L123",
@@ -1079,15 +1594,55 @@
     "source": "kol-foundry/src/TypefaceLibraryGridWithVariables.jsx#L193 · kol-foundry/src/FontPreviewSection.jsx#L8",
     "date": null
   },
+  "TypefaceHero": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/routes/foundry/components/TypefaceHero.jsx#L1-L85",
+    "date": "2026-07-03"
+  },
+  "TypefaceStyleSection": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/routes/foundry/components/TypefaceStyleSection.jsx#L1-L133",
+    "date": "2026-07-03"
+  },
+  "VariableFontSection": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/routes/foundry/components/VariableFontSection.jsx#L1-L91",
+    "date": "2026-07-03"
+  },
+  "VideoBlock": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/prose/blocks/VideoBlock.jsx#L1-L55",
+    "date": "2026-07-03"
+  },
+  "Layout width system (tokens, not a component)": {
+    "repo": "kol-website",
+    "source": "kol-website apps/web + apps/brand · packages/theme/kol-theme.css · packages/framework/kol-framework.css",
+    "date": "2026-07-30"
+  },
+  "WorkCard": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/work/ShelfCard.jsx#L1-L67",
+    "date": "2026-07-03"
+  },
   "WorkCardAndShelf": {
     "repo": "kol-website",
     "source": "kol-website/apps/web/src/routes/Work.jsx (`WorkCard` function + the `ParallaxShelf renderCard`) + styles/ui.css `.work-shelf p.kol-helper-12`",
     "date": null
   },
+  "WorkListItem": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/work/ProjectListItem.jsx#L1-L67",
+    "date": "2026-07-03"
+  },
   "WorkListingRowsAndFilters": {
     "repo": "kol-website",
     "source": "kol-website/apps/web/src/routes/Work.jsx#L86-L110 (the tuned DS row) + styles/ui.css (`.work-row*`, `.work-filters*` rules) — screenshots in `_assets/2026-08-27-work-listing/`",
     "date": null
+  },
+  "WorkViewToggle": {
+    "repo": "kol-monorepo",
+    "source": "kol-monorepo/apps/web/src/components/layout/Navbar.jsx#L10-L147",
+    "date": "2026-07-03"
   },
   "WorkshopExhibitSystem": {
     "repo": "kol-website",
@@ -1104,10 +1659,10 @@
     "source": "kol-fxr src/editor/labs/LabsNav.jsx · kol-monitor src/rack/ModuloSidebar.jsx · kol-mirror src/components/mirror/MirrorSidebar.jsx",
     "date": null
   },
-  "ContentCard": {
-    "repo": "kol-client-hrafn",
-    "source": "kol-client-hrafn/apps/web/src/components/site/ProjectCard.jsx#L38-L52",
-    "date": null
+  "colorMath": {
+    "repo": "kol-ds-fxr",
+    "source": "kol-ds-fxr/src/editor/modes/palette/colorMath.js#L1-L242",
+    "date": "2026-07-10"
   },
   "MediaLibrary (variant=\"picker\")": {
     "repo": "kol-component",
@@ -1118,5 +1673,10 @@
     "repo": "kol-client-hrafn",
     "source": "kol-client-hrafn/apps/web/src — 57 call sites, swept twice",
     "date": null
+  },
+  "useEyedropper": {
+    "repo": "kol-ds-fxr",
+    "source": "kol-ds-fxr/src/editor/color/canvasEyedropper.js#L1-L112",
+    "date": "2026-07-10"
   }
 }

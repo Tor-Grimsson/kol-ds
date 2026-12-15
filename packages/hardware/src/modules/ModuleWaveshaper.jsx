@@ -5,7 +5,6 @@ import PanelKnob from '../value/Knob.jsx'
 import Toggle from '../switches/Toggle.jsx'
 import IconButton from '../switches/IconButton.jsx'
 
-/* fxr's `parametric/IconSelect.jsx`: a grid of icon buttons, one per mode */
 function IconSelect({ value, onChange, items, columns = 2, iconComponent }) {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: `repeat(${columns}, 1fr)`, gap: 6 }}>
@@ -22,10 +21,6 @@ function IconSelect({ value, onChange, items, columns = 2, iconComponent }) {
     </div>
   )
 }
-
-/* THE WAVESHAPER MODULE'S FACE, from kol-fxr's `src/monitor/modules/math/WaveshaperModule.jsx` (`WaveshaperPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the engine,
- * the state and the patching. */
 
 /**
  * ModuleWaveshaper — The body of the Waveshaper module. Signal curve shaper 6HP 3U. Shape selector, amount + symmetry knobs with CV.

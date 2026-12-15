@@ -12,7 +12,7 @@ import useMediaQuery from '../hooks/useMediaQuery.js'
  * plan-2026-11-29-one-set-fold W5, its own export since. 20 under the title row, the head row (39), then one row per
  * file, 48 high, touching. Opens on a double click or Enter.
  *
- * Columns (Figma's file list, measured: plan-2026-11-23 W6): the star's 33, Name at half the row, then Last modified,
+ * Columns (measured: plan-2026-11-23 W6): the star's 33, Name at half the row, then Last modified,
  * Created and Active in file (and Size) sharing the rest; the head 39, the cells full height; the row inset 32 at the
  * right as a margin, so its hover ends there; under 768 Created and Active in file give way. The look is kol-theme
  * `.kol-table--list`, the one Table's list look.
@@ -28,8 +28,6 @@ import useMediaQuery from '../hooks/useMediaQuery.js'
  * @param {Function} [onMenu]    (file, event) right click
  * @param {string}   [className] on the list
  */
-/* the star's 25 and the row 8 in from the left, so its rounded hover lies inside the scroll box on both sides (kol-fxr's
-   plan 90 3.4; was 33 and flush). Three track sets: plain, with Size, with Size and the actions gutter. */
 const FILE_COLS = 'grid grid-cols-[25px_50%_repeat(3,minmax(0,1fr))] ml-2 mr-8 max-md:grid-cols-[25px_minmax(0,1fr)_104px] max-md:mr-4'
 const FILE_COLS_SIZE = 'grid grid-cols-[25px_50%_repeat(4,minmax(0,1fr))] ml-2 mr-8 max-md:grid-cols-[25px_minmax(0,1fr)_104px_64px] max-md:mr-4'
 const FILE_COLS_ACTIONS = 'grid grid-cols-[25px_50%_repeat(4,minmax(0,1fr))_64px] ml-2 mr-8 max-md:grid-cols-[25px_minmax(0,1fr)_104px_64px_64px] max-md:mr-4'
@@ -43,7 +41,7 @@ function FileTableHead({ sort, size = false, actions = false }) {
     </span>
   )
   return (
-    <div role="row" className={`kol-table-head ${colsOf(size, actions)} h-[39px] shrink-0`} data-file-list-header>
+    <div role="row" className={`kol-table-head ${colsOf(size, actions)} h-9.75 shrink-0`} data-file-list-header>
       <span role="columnheader" aria-label="Star" className="self-center" />
       {col('name', 'Name', '')}
       {col('modified', 'Last modified')}
@@ -91,8 +89,6 @@ function FileTableRow({ file, onOpen, size = false, actions = false, onStar, onS
 }
 
 export default function FileTable({ rows = [], sort, onOpen, onStar, onSettings, onRemove, onMenu, className = '' }) {
-  /* Size shows with either action; the cog and bin themselves draw on a coarse pointer only once `onMenu` holds them
-     (a right-press menu), as the record card's do */
   const fine = useMediaQuery('(pointer: fine)')
   const size = !!(onSettings || onRemove)
   const actions = size && !(onMenu && fine)

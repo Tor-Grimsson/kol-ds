@@ -2,7 +2,6 @@ import { WeeklyBars } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'md'
 
-// Inline fixture — a month of commits by week, the current week last.
 export default function WeeklyBarsPreview() {
   return (
     <div className="w-[320px]">

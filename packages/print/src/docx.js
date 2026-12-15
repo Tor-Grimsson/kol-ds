@@ -1,24 +1,19 @@
-/* Paginated sheet HTML → .docx. Scale: the sheet is 1190px for A4's 595pt, so 1 px = 0.5pt = 10 twips,
- * and a font of N px = N half-points. Ported from kol-atlas's 2026-10-24 build.js — kol-print's lib/docx.js (dotfiles),
- * verbatim but for its seams: the studio, the logo (PNG bytes) and the output are the caller's, so it runs in Node and in a
- * browser alike (`Packer.toBuffer` · `Packer.toBlob`). */
 import { parse } from 'node-html-parser'
 import * as D from 'docx'
 const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, BorderStyle, AlignmentType,
   ImageRun, Header, Footer, PageNumber, TabStopType, ShadingType, LevelFormat, LineRuleType, VerticalAlign, TableLayoutType } = D
 
 const T = (px) => Math.round(px * 10)
-const W = 1062 // content width, px
+const W = 1062
 const INK = '111111', GREY = '888888', MID = '666666', TB = '444444', RUST = 'AD5038', RULE = 'E2E2E2'
 const FONT = 'Helvetica Neue'
 const line = (px) => ({ line: T(px), lineRule: LineRuleType.EXACT })
 const NONE = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' }
 const NOB = { top: NONE, bottom: NONE, left: NONE, right: NONE }
-const bd = (color) => ({ style: BorderStyle.SINGLE, size: 6, color }) // 1.5px = 0.75pt = 6 eighths
+const bd = (color) => ({ style: BorderStyle.SINGLE, size: 6, color })
 const CAPS = { size: 15, bold: true, allCaps: true, characterSpacing: 15, color: GREY }
 
-// ---------- header and footer (the canvas's Header, Grid variant, and the sheet footer) ----------
-const colX = 9 * ((W - 11 * 22.7) / 12 + 22.7) // grid column 10 of 12
+const colX = 9 * ((W - 11 * 22.7) / 12 + 22.7)
 function header(STUDIO, LOGO) {
   return new Header({ children: [new Table({
     width: { size: T(W), type: WidthType.DXA }, columnWidths: [T(colX), T(W - colX)], borders: { ...NOB, insideHorizontal: NONE, insideVertical: NONE },
@@ -45,7 +40,6 @@ const numbering = { config: [
   { reference: 'numtb', levels: [{ level: 0, format: LevelFormat.DECIMAL, text: '%1.', alignment: AlignmentType.LEFT, style: { run: { font: FONT }, paragraph: { indent: { left: T(146), hanging: T(34) } } } }] },
 ] }
 
-// ---------- inline: HTML nodes → TextRuns ----------
 function runs(node, s = {}) {
   const out = []
   for (const n of node.childNodes) {
@@ -70,11 +64,9 @@ function runs(node, s = {}) {
     else if (tag === 'i') {}
     else out.push(...runs(n, s))
   }
-  // trim leading/trailing spaces of the block
   return out
 }
 
-// ---------- tables ----------
 function colWidths(rows, head) {
   const n = Math.max(...rows.map((r) => r.length), head ? head.length : 0)
   const fixed = Array(n).fill(0), weight = Array(n).fill(0)
@@ -119,7 +111,6 @@ function table(el) {
     new Paragraph({ spacing: { ...line(30), before: 0, after: 0 }, children: [] })]
 }
 
-// ---------- blocks ----------
 const RIGHT = T(W - 839)
 function blocks(els, docTitle) {
   const out = []
@@ -181,7 +172,6 @@ function blocks(els, docTitle) {
 }
 let listInst = 0
 
-// ---------- the pages back into one flow: rejoin what the pagination split ----------
 function merge(pages) {
   const els = []
   for (const html of pages) {
@@ -199,7 +189,6 @@ function merge(pages) {
   return els
 }
 
-/* the Document; `toDocxBuffer` (Node) and `toDocxBlob` (a browser) pack it */
 function docxDocument(pages, { foot = '', title = '', studio = {}, logoPng } = {}) {
   listInst = 0
   const section = { properties: { page }, headers: { default: header(studio, logoPng) }, footers: { default: footer(foot) }, children: blocks(merge(pages), title) }

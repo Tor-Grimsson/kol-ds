@@ -3,10 +3,6 @@ import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import PanelKnob from '../value/Knob.jsx'
 
-/* THE DELAY MODULE'S FACE, from kol-fxr's `src/monitor/modules/math/DelayModule.jsx` (`DelayPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the engine,
- * the state and the patching. */
-
 /**
  * ModuleDelay — The body of the Delay module. Time-based delay with dry/wet, copies, feedback 6HP — works with any signal type For points: copies layer past frames as trailing echoes For scalars: feedback creates decaying repeats  Ring buffer is time-keyed (each slot stores its write timestamp). Reads search backward for the most recent slot whose timestamp ≤ targetT. This makes behaviour FPS-independent — musical timing survives frame drops. Pattern mirrors Magneto.
  *

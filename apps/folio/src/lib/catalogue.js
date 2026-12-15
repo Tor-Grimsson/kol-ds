@@ -1,14 +1,3 @@
-/* THE CATALOGUE (plan 2026-11-04-folio-library W6.2–6.3) — how Folio reads the library: which documents are one BOOK
- * (chapters), what each book and chapter is called, and which copies are the same text twice. Nothing on disk moves or
- * changes; this is a reading of the files. A document's own `title:` frontmatter still wins over every rule here.
- *
- * Title system, per shelf (user, 2026-11-04):
- *   Self      — CV and Resume are one kind, CV. Books per year ("CV — 2012"), about/bio texts per year ("About & bio — 2011"),
- *               every cover letter one book. Chapters are the variant + the day ("Art · 16 Jan 2012").
- *   Schooling — the school, department and school year ("LHÍ Fine Arts — 2006–07"); the paper's name is the chapter.
- *   Press     — "<Publication> — <headline>, <year>", the publication spelled out (mbl → Morgunblaðið).
- *   Work      — grouped into books (lyrics, notes, artwork texts, portfolio, prints …) on the shelf; the shelf split
- *               (art texts · lyrics & poems · writing) is his call, W6.2 TALK. */
 
 import { client } from './client.js'
 
@@ -24,7 +13,6 @@ export const fmtDate = (d = '') => {
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1)
 const stem = (doc) => doc.id.split('/').pop().normalize('NFC')
 
-/* school year, autumn to summer: 2009-10 → 2009–10, 2009-03 → 2008–09; a bare year counts as spring */
 const schoolYear = (date) => {
   if (!date) return ''
   const y = +date.slice(0, 4)
@@ -32,8 +20,6 @@ const schoolYear = (date) => {
   const from = m >= 9 ? y : y - 1
   return `${from}–${String(from + 1).slice(2)}`
 }
-
-/* ── books: one key per document; the same key on one shelf is one book ── */
 
 const PUBLICATION = { mbl: 'Morgunblaðið', dv: 'DV', 'DV': 'DV' }
 
@@ -48,7 +34,6 @@ function schooling(doc) {
 }
 
 export function bookOf(doc) {
-  /* the vault's books: the folder is the book (scripts/import-vault.mjs) */
   if (doc.collection === 'vault') { const id = doc.id.split('/')[0]; return { key: `vault-${id}`, title: VAULT_BOOKS[id]?.title ?? id } }
   const s = stem(doc)
   const year = doc.date?.slice(0, 4)
@@ -85,7 +70,6 @@ export function bookOf(doc) {
       if (s.includes('papay-gyro-nights')) return { key: 'papay-2012', title: 'Papay Gyro Nights — 2012' }
       break
     case 'press': {
-      /* numbered parts of one article are one book */
       const base = s.replace(/-0\d$/, '')
       if (base !== s) return { key: `press-${base}`, title: null }
       break
@@ -96,10 +80,7 @@ export function bookOf(doc) {
   return null
 }
 
-/* ── titles ── */
-
 const CHAPTER = {
-  /* Self — CV book chapters */
   'open application': 'Open application',
   'atvinnuumsókn form': 'Atvinnuumsókn — job application form',
   'Ferilskra_VMST_snidmat_950290628': 'Ferilskrá — Vinnumálastofnun template',
@@ -117,11 +98,9 @@ const CHAPTER = {
   'tor-grimsson-cv': 'Designer',
   'cv-2009-02': 'Art',
   'cv-2012': 'Art',
-  /* Self — about & bio */
   'torg-about-2010-01': 'About', 'torg-about-2010-02': 'About', 'torg-bio-2010': 'Bio',
   'bio text': 'Bio, capabilities',
   'about-letter': 'About, letter', 'about-talk': 'About-me talk — Kynning 6.–7. mars', bio: 'Bio — Tór Grímsson',
-  /* Schooling */
   Afangalysing_HO09: 'Áfangalýsing — LIS004G', Efnisaatlun_fyrirlestra_HO09: 'Efnisáætlun fyrirlestra — LIS004G',
   Lestrarlisti_HO09: 'Lestrarlisti — LIS004G', Ritgeroarefni_HO09: 'Ritgerðarefni — LIS004G',
   Kennsluaatlun_og_lesefni_namskeiosins: 'Kennsluáætlun og lesefni — LIS101G', 'íkanografía glósur': 'Íkanógrafía, glósur — LIS101G',
@@ -140,7 +119,6 @@ const CHAPTER = {
   'catalogue-2009-is-en-lhi-fine-arts-graduation': 'Graduation catalogue',
   'thesis-2009-02-is-ba-fine-arts-unheimlich': 'BA thesis — Unheimlich / Óhugnaður / Macabre',
   'thesis-2014-is-ba-design-fagurfraedi-faranleikans': 'BA thesis — Fagurfræði fáránleikans',
-  /* Applications */
   'application-grant-small': 'Small grant', 'application-grant-large': 'Large grant', 'application-grant-2009-02': 'Grant',
   'application-tsh-kraumur-2011-01': 'Application', 'application-tsh-kraumur-2011-02': 'Follow-up',
   'stef-tsh-2011-02': 'STEF registration, draft', 'stef-tsh-2011-03': 'STEF registration',
@@ -148,7 +126,6 @@ const CHAPTER = {
   'application-lhi-2012': 'Letter to the admissions committee', 'application-2012-03-22-is-en-lhi-visual-communication': 'Application',
   'application-invitation-crymo': 'Invitation — Gallerí Crymo, 2010', 'application-proposal-substrate': 'Proposal — While in their possession, 2010',
   'application form': 'Application form',
-  /* Work */
   'info-artwork-02': 'Artwork list', 'info-artwork-01': 'Artwork list', 'info-artwork-mbe-2012': 'M.B.E. — My Black Earth',
   'info-artwork-mute-2012': 'Mute', 'info-opening-text-2013': 'Opening — Skyndreymi og táknvilla', 'info-artwork-video-rant': 'Video rant',
   'write-prump-list': 'Prump er ekki list', 'write-prump-nyju-fotin': 'Nýju fötin', 'write-prump-fésarumræð': 'Fésarumræða',
@@ -157,7 +134,6 @@ const CHAPTER = {
   'programme-2012-02-papay-gyro-nights': 'Programme', 'poster-2012-02-papay-gyro-nights': 'Poster',
 }
 
-/* press documents whose file name carries no publication */
 const PRESS = {
   'press-olafur-ruv': 'RÚV Rás 2 — 700IS Hreindýraland, 2008',
   'press-dv': 'DV — before the interview, 2010',
@@ -174,7 +150,6 @@ const PRESS = {
   'comment-is-facebook-sigurbjorg-einisdottir': 'Facebook — Sigurbjörg Einisdóttir, comment',
 }
 
-/* "Fréttablaðið — 48 stundir í Berlín (2)" → part 2 */
 const part = (title) => /\((\d+)\)\s*$/.exec(title)?.[1]
 
 export function pressTitle(doc) {
@@ -186,7 +161,6 @@ export function pressTitle(doc) {
   return year && !t.includes(year) ? `${t}, ${year}` : t
 }
 
-/* the document's own name with its kind taken off: "Resume, art" → "art", "Erasmus, application" → "application" */
 const bare = (doc) => {
   const raw = (CHAPTER[stem(doc)] ?? doc.rawTitle).replace(/^!\s*/, '').replace(/_/g, ' ').trim()
   if (CHAPTER[stem(doc)]) return raw
@@ -195,10 +169,8 @@ const bare = (doc) => {
   if (k && raw.toLowerCase().startsWith(`${k.toLowerCase()}, `)) return raw.slice(k.length + 2)
   return raw
 }
-/* kinds whose name belongs in front of a bare title: "Birna" → "Recommendation — Birna" */
 const NAMED_KIND = ['REC', 'INV', 'REG', 'TST', 'SKL', 'APP', 'ERA']
 
-/* a document's title on the shelf (alone) */
 export function titleOf(doc) {
   if (doc.folder === 'press') return pressTitle(doc)
   const kind = doc.code === 'RES' || doc.code === 'CV' ? 'CV' : doc.kind
@@ -209,7 +181,6 @@ export function titleOf(doc) {
   return cap(t)
 }
 
-/* a document's name inside its book */
 export function chapterOf(doc, book) {
   if (doc.folder === 'press') {
     const n = part(doc.rawTitle) ?? /-0(\d)$/.exec(stem(doc))?.[1]
@@ -217,12 +188,9 @@ export function chapterOf(doc, book) {
   }
   if (book.key === 'cover-letters') return cap(doc.collection === 'letters' ? `${doc.rawTitle.toLowerCase()} (template)` : bare(doc))
   const label = cap(bare(doc) || (doc.code === 'RES' || doc.code === 'CV' ? 'CV' : doc.kind || 'Untitled'))
-  /* in a book of one kind and one year, the day tells the chapters apart */
   return /^(cv|about|grant)-/.test(book.key) && doc.date?.length > 4 ? `${label}, ${fmtDate(doc.date)}` : label
 }
 
-/* sub-shelves (user, 2026-11-04: Work → "sub categories of writing, lyrics, poems etc."): a shelf can carry a second
-   level; the book takes its first chapter's */
 export const SUBSHELVES = {
   work: [
     { id: 'writing', label: 'Writing' },

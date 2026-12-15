@@ -65,9 +65,6 @@ const MediaLibraryContext = (globalThis[Symbol.for('@kolkrabbi/kol-component/Med
 const isImage = (ct) => !!ct && ct.startsWith('image/')
 const isVideo = (ct) => !!ct && ct.startsWith('video/')
 
-/* Bytes → a human-readable weight. Duplicated from the client on purpose:
- * importing it would create the very UI→clients edge §3 forbids, and it is
- * four lines of arithmetic with no contract behind it. */
 function formatSize(bytes) {
   if (bytes == null) return ''
   if (bytes < 1024) return `${bytes} B`
@@ -79,21 +76,8 @@ function formatSize(bytes) {
 const fileName = (key) => key.slice(key.lastIndexOf('/') + 1)
 const folderOf = (key) => key.slice(0, key.lastIndexOf('/') + 1)
 
-/* A video with neither poster nor sibling still paints an empty box until
- * played — a time fragment makes the browser seek and paint frame one. Only
- * the fallback now: `pairPosters` finds a real poster where one exists. */
 const posterSrc = (url) => `${url}#t=0.1`
 
-/* ── Kind, and the four rules a real bucket forces ─────────────────────────
- * Every rule below exists because the unfiltered list was unusable over the
- * live 3443-object bucket, not because it read tidier. Measurements from
- * lobby/media-library-non-av-blindness (kol-r2b2, 2026-08-15), which tested
- * each one against that data. */
-
-/* B2 and R2 hand back `application/octet-stream` for .json, .pgn, .m3u8 and
- * .woff2, so contentType cannot be the primary signal — extension wins, the
- * header is the fallback. `.ts` is an HLS segment here, never TypeScript: this
- * reads object buckets, not source trees. */
 const EXT_KIND = {
   jpg: 'image', jpeg: 'image', png: 'image', gif: 'image', webp: 'image',
   avif: 'image', svg: 'image', bmp: 'image', ico: 'image', tif: 'image',
@@ -112,8 +96,6 @@ const EXT_KIND = {
   pdf: 'text',
 }
 
-/* One per folder, in the way of everything — hidden, never silently dropped:
- * the count is reported at the foot. */
 const SYSTEM_NAMES = new Set(['.DS_Store', '.bzEmpty', 'Thumbs.db', 'desktop.ini', '.gitkeep'])
 
 const extOf = (key) => {
@@ -133,23 +115,13 @@ function kindOf(o) {
   return 'other'
 }
 
-/* `accept` WIDENS, it never gates. 'all' — the default, and what every browse
- * consumer passes — means EVERYTHING. It used to mean "image or video", which
- * discarded 332 objects of the reference bucket before anything downstream
- * could see them; a brand book embedding this saw a library quietly missing
- * every stream it held. A picker asks for what it can pick: `['image','video']`. */
 function acceptsKind(accept) {
   if (!accept || accept === 'all') return () => true
-  /* a function reads the object itself — a vector-only picker wants `.svg`, which is `image` by kind */
   if (typeof accept === 'function') return accept
   const wanted = new Set(Array.isArray(accept) ? accept : [accept])
   return (o) => wanted.has(o.kind)
 }
 
-/* 2012 `segment_NNN.ts` files are ONE stream. Counted raw they took the
- * bucket's video tally to 2051 instead of 39, and filled the grid with 2.7 GB
- * of unopenable fragments. Fold per folder onto the first segment — a real key,
- * so the row still resolves and still sits in its own folder. */
 const SEGMENT = /segment[_-]?\d+\.ts$/i
 
 function foldHlsSegments(list) {
@@ -173,12 +145,6 @@ function foldHlsSegments(list) {
   return rest
 }
 
-/* Art prints ship as one picture in four widths (`name-566.jpg` … `-2840.jpg`).
- * Left alone that is 604 rows for 197 pictures, and the grid pulls the 2840px
- * file to paint a 200px tile — 718 KB where 27 KB does. Collapse each set to
- * one row: `key` (what the thumb loads) is the SMALLEST, `fullKey` (what
- * download hands over) the largest. Guards: images only, width ≥ 100 so
- * `2017-03.json` is not read as a variant, and sets of ≥2 only. */
 const VARIANT = /^(.+)-(\d{2,5})$/
 
 function foldResolutionSets(list) {
@@ -211,10 +177,6 @@ function foldResolutionSets(list) {
   return rest
 }
 
-/* Every video in the vault ships a sibling `<name>.png`. Using it as the poster
- * means `preload="none"` still paints a frame; without one the browser fetches
- * the video itself just to show frame one, which over a 20.4 GB bucket is the
- * single most expensive thing this component does. */
 const POSTER_EXT = ['png', 'jpg', 'jpeg', 'webp']
 
 function pairPosters(list) {
@@ -227,10 +189,6 @@ function pairPosters(list) {
   })
 }
 
-/* ── The prefix-scoped list ────────────────────────────────────────────────
- * The list endpoint returns keys with no `prefixes` key and `?delimiter=/`
- * changes nothing (probed 2026-08-01), so folders are derived here from the
- * keys under the current prefix — this function is the whole navigation. */
 function foldersUnder(list, prefix) {
   const names = new Set()
   for (const o of list) {
@@ -248,14 +206,11 @@ const SORT_OPTIONS = [
   { value: 'kind', label: 'Kind' },
 ]
 
-/* Chip labels — authored here, no text-transform (the kind key is the value). */
 const KIND_LABEL = {
   image: 'Image', video: 'Video', audio: 'Audio', text: 'Text', code: 'Code',
   playlist: 'Playlist', font: 'Font', archive: 'Archive', other: 'Other',
 }
 
-/* Sortable-header semantics (FileList): arrow-down = ascending (A→Z, oldest
- * first, smallest first); ties fall back to the name. */
 function sortFiles(files, { by, dir }) {
   const d = dir === 'desc' ? -1 : 1
   const name = (a, b) => a.displayKey.localeCompare(b.displayKey)
@@ -299,17 +254,8 @@ export function MediaLibraryProvider({
   const [sort, setSortState] = useState(defaultSort)
   const [search, setSearch] = useState('')
   const [kinds, setKinds] = useState(() => new Set())
-  /* Paging is keyed to WHAT is listed: prefix / flat / search / kinds change →
-   * back to one page, or walking into a folder would inherit the page count
-   * from the flat view you just left. Derived, not an effect. */
   const [paging, setPaging] = useState({ id: null, visible: 0 })
 
-  /* THE STORE (2026-10-07, design-editor's picker folded into this one): a client with
-   * `buckets()` lists one at a time and the modal's header switches it — the browse page's
-   * rule, "a client with none is one bucket and no dropdown". Switching lands at the root:
-   * a prefix is one bucket's path. */
-  /* a client with a session (kol-media-client 0.7.0) hides its signed-in-only buckets until it knows: ask once,
-   * then read the list again */
   const [sessionRev, setSessionRev] = useState(0)
   useEffect(() => {
     if (!client?.session) return undefined
@@ -336,7 +282,6 @@ export function MediaLibraryProvider({
     return () => { cancelled = true; controller.abort() }
   }, [client, bucket])
 
-  /* click an inactive field → ascending; click the active one → flip */
   const sortBy = (by) =>
     setSortState((s) => (s.by === by ? { by, dir: s.dir === 'asc' ? 'desc' : 'asc' } : { by, dir: 'asc' }))
   const toggleKind = (k) =>
@@ -352,15 +297,8 @@ export function MediaLibraryProvider({
     const storageOf = new Map(objects.filter((o) => o.storageKey).map((o) => [o.key, o.storageKey]))
     const scoped = prefix ? annotated.filter((o) => o.key.startsWith(prefix)) : annotated
     const folders = foldersUnder(scoped, prefix)
-    /* level = the direct children; flat = every object under the prefix */
     const level = flat ? scoped : scoped.filter((o) => !o.key.slice(prefix.length).includes('/'))
-    /* .DS_Store × 116 in the website bucket — dropped from the list, counted
-     * and reported: hiding them silently would be the same lie as the
-     * level-only totals were. */
     const systemCount = level.reduce((n, o) => n + (o.kind === 'system' ? 1 : 0), 0)
-    /* Fold before pairing: a poster must be matched against real image keys,
-     * and resolution sets must be collapsed after that or the poster's own
-     * width suffix would swallow it. */
     const folded = foldResolutionSets(pairPosters(foldHlsSegments(level.filter((o) => o.kind !== 'system'))))
     const files = folded
       .filter(acceptsKind(accept))
@@ -369,9 +307,6 @@ export function MediaLibraryProvider({
     const kindCounts = files.reduce((acc, o) => { acc[o.kind] = (acc[o.kind] || 0) + 1; return acc }, {})
     const kindsPresent = Object.keys(kindCounts).sort().map((k) => ({ value: k, label: KIND_LABEL[k] ?? k, count: kindCounts[k] }))
 
-    /* `q` is the paging key's and the stats' view of the search — the engine swap (kol-search,
-     * 2026-09-29) dropped its definition and the modal threw on open; found 2026-10-07 when the
-     * editor's doors moved onto it, since no consumer had opened this variant in between. */
     const q = search.trim().toLowerCase()
     const filtered = filterMedia(files.filter((o) => kinds.size === 0 || kinds.has(o.kind)), search, { nameOf: (o) => o.displayKey })
     const sorted = sortFiles(filtered, sort)
@@ -382,8 +317,6 @@ export function MediaLibraryProvider({
     const shown = sorted.slice(0, visible)
     const more = sorted.length - shown.length
 
-    /* The lightbox pages images and videos; a .json in that list is a broken
-     * frame with a next-arrow. Its index space is this list, not `sorted`. */
     const viewable = sorted.filter((o) => o.kind === 'image' || o.kind === 'video')
 
     const bucketFiles = annotated.reduce((n, o) => n + (o.kind === 'system' ? 0 : 1), 0)
@@ -428,8 +361,6 @@ export function MediaLibraryProvider({
       bucket,
       buckets,
       setBucket,
-      /* a PATH resolves to the row's `storageKey` — the object never moves, rename and move edit
-       * the row (MediaLibraryUrlOnStorageKey, kol-website 2026-10-13); no `storageKey`, the path */
       mediaUrl: client?.mediaUrl ? (key) => client.mediaUrl(storageOf.get(key) ?? key, bucket ?? undefined) : (key) => key,
       proxied: client?.proxied ?? ((url) => url),
     }
@@ -455,26 +386,16 @@ function withProvider(node, { client, accept, pageSize, defaultSort, flat }) {
   )
 }
 
-/* Copy-URL is the one action every view carries; the admin's Rename/Delete are
- * write ops and stay out of the DS (ARCHITECTURE §3, and the spec's own note). */
 function useCopy() {
   const [copied, setCopied] = useState(null)
   const copy = async (url) => {
-    try { await navigator.clipboard.writeText(url) } catch { /* clipboard blocked */ }
+    try { await navigator.clipboard.writeText(url) } catch {   }
     setCopied(url)
     setTimeout(() => setCopied(null), 1500)
   }
   return [copied, copy]
 }
 
-/* A video paints nothing until a frame decodes, so its resting state is a blank
- * box — no name, no type marker. This gives it the <img alt> equivalent: a play
- * glyph and the filename behind the video, revealed only while it has nothing
- * to show. `onLoadedData` is the earliest event that guarantees a frame.
- *
- * The loading strategy is deliberately unchanged (lobby/MediaLibraryVideoFallback:
- * both candidate strategies failed the same way headless, so that measurement
- * discriminates nothing). This layer needs no decoder to be correct. */
 const KIND_ICON = {
   audio: 'frequency',
   playlist: 'video',
@@ -492,9 +413,6 @@ function Thumb({ row, mediaUrl }) {
     return <img src={mediaUrl(row.key)} alt="" loading="lazy" className="w-full h-full object-cover" />
   }
 
-  /* Everything the browser cannot paint gets the same treatment a video's
-   * resting state gets — a kind glyph and the filename, rather than an <img>
-   * pointed at a .json and the broken-image chrome that follows. */
   if (row.kind !== 'video') {
     return (
       <div className="kol-media-thumb">
@@ -524,9 +442,6 @@ function Thumb({ row, mediaUrl }) {
   )
 }
 
-/* One folder, click-to-enter. `struck` = flat mode: the folder is bypassed
- * but still navigable, so it stays and reads de-emphasised. Box in
- * .kol-media-folder (kol-components-organisms.css). */
 function FolderRow({ folder, struck = false, onEnter }) {
   return (
     <li className="kol-media-folder" onClick={onEnter}>
@@ -551,7 +466,6 @@ function FolderRows() {
   )
 }
 
-/* Breadcrumb — `root / seg / seg`, every crumb a step back. */
 function Breadcrumb({ className = '' }) {
   const { crumbs, setPrefix } = useMediaLibrary()
   return (
@@ -570,9 +484,6 @@ function Breadcrumb({ className = '' }) {
   )
 }
 
-/* The stats line. Whole-bucket figures at root or in flat — the level-only
- * line used to read "0 files · 0 B" at a B2 root: true of the level, a lie
- * about the bucket. */
 function Stats() {
   const { stats: s, flat } = useMediaLibrary()
   return (
@@ -590,7 +501,6 @@ function Stats() {
   )
 }
 
-/* Sort — label buttons; the active one carries the direction glyph. */
 function SortControls() {
   const { sort, sortBy } = useMediaLibrary()
   return (
@@ -614,10 +524,6 @@ function SortControls() {
   )
 }
 
-/* The bare toolbar — filter · search on the left; Flat · view · sort on the
- * right. No title: that is the consumer's page header. The icon buttons are
- * DS Buttons on the nav step (the box has an owner), `pressed` when the
- * filter is open or narrowing. */
 function Toolbar({ viewMode, onViewMode }) {
   const { search, setSearch, kindsPresent, kinds, toggleKind, flat, setFlat } = useMediaLibrary()
   const [filterOpen, setFilterOpen] = useState(false)
@@ -663,7 +569,6 @@ function Toolbar({ viewMode, onViewMode }) {
           )}
         </div>
         <div className="flex items-center gap-3">
-          {/* The DS's own Tooltip, not a `title` attribute — see LibraryHeader. */}
           <Tooltip label="Show all files recursively">
             <button
               type="button"
@@ -689,8 +594,6 @@ function Toolbar({ viewMode, onViewMode }) {
   )
 }
 
-/* The tiles or the rows over ONE paged list — shared by the page and the
- * picker; `onPick` is the only difference between them. */
 function FilesBody({ files, viewMode, onOpen, onPick }) {
   const { mediaUrl, viewable, prefix, stats, more, pageSize, showMore } = useMediaLibrary()
   const [, copy] = useCopy()
@@ -703,13 +606,10 @@ function FilesBody({ files, viewMode, onOpen, onPick }) {
     )
   }
 
-  /* Index into `viewable`, which is what the lightbox pages — indexing into the
-   * filtered rows meant a search narrowing the grid opened the wrong file. */
   const openerFor = (row) => {
     const i = viewable.findIndex((f) => f.key === row.key)
     return i < 0 ? undefined : () => onOpen(i)
   }
-  /* Copy and download hand over the full-size variant, not the thumbnail. */
   const urlFor = (row) => mediaUrl(row.fullKey ?? row.key)
 
   const thumbFor = (row) => {
@@ -723,9 +623,6 @@ function FilesBody({ files, viewMode, onOpen, onPick }) {
       </div>
     )
   }
-  /* INLINE controls, never labelled Buttons (ContentSetRetirement, 2026-08-27) —
-   * the list row's Use · Copy · Download. `Use` (picker only) is the same control
-   * wearing `plus`. The grid's tile carries none (see below). */
   const actionsFor = (row) => (
     <div className="flex items-center gap-2">
       {onPick && <ActionButton chrome="inline" size="sm" icon="plus" confirmIcon="check" label="Use" confirmLabel="Used" onAction={() => onPick(row)} />}
@@ -733,8 +630,6 @@ function FilesBody({ files, viewMode, onOpen, onPick }) {
       <ActionButton chrome="inline" size="sm" icon="download" confirmIcon="check" label="Download" confirmLabel="Downloaded" href={urlFor(row)} />
     </div>
   )
-  /* the row's title voice is the family's ruled default (heading-05, truncated by
-   * ContentText); the tile's is MediaTile's. The full key rides as the tooltip. */
   const nameFor = (row) => <Tooltip label={row.key} asChild><span>{row.displayKey}</span></Tooltip>
   const date = (row) => (row.uploaded ? String(row.uploaded).slice(0, 10) : undefined)
   const size = (row) => formatSize(row.size) || undefined
@@ -756,11 +651,6 @@ function FilesBody({ files, viewMode, onOpen, onPick }) {
           ))}
         </div>
       ) : (
-        /* THE PICKER'S TILE (MediaLibraryModalTilesBroken, kol-mirror 2026-10-15). The grid wore
-         * `ContentCard` default — a heading-04 filename, and an actions column that sat on the size —
-         * while `picker`'s grid is `MediaTile`, preview over name (the card was retired from the file
-         * grid 2026-09-23 for exactly that). Same item here: a click opens the lightbox, where Use and
-         * Copy URL live; a double-click (or Enter) uses the file. */
         <div className="kol-media-grid gap-y-5">
           {files.map((row) => (
             <MediaTile
@@ -787,13 +677,10 @@ function FilesBody({ files, viewMode, onOpen, onPick }) {
   )
 }
 
-/* The lightbox is MediaViewer — the DS already has ONE fullscreen paged viewer
- * and this is not a second one. Use / Copy URL ride its `actions` slot. */
 function LibraryViewer({ index, onIndexChange, onClose, onPick }) {
   const { viewable, mediaUrl } = useMediaLibrary()
   const [copied, copy] = useCopy()
 
-  /* Full-size in the lightbox — `key` is the thumbnail variant for folded sets. */
   const media = viewable.map((o) => ({
     url: mediaUrl(o.fullKey ?? o.key),
     alt: fileName(o.key),
@@ -820,7 +707,6 @@ function LibraryViewer({ index, onIndexChange, onClose, onPick }) {
   )
 }
 
-/* ── The old PAGE — the 08-26 reconcile; replaced by MediaLibraryPages (browse · library) 2026-08-27, kept only as the picker's parts' first host ── */
 // eslint-disable-next-line no-unused-vars
 function BrowserShell({ onSelect }) {
   const lib = useMediaLibrary()
@@ -860,16 +746,11 @@ function BrowserShell({ onSelect }) {
   )
 }
 
-/* ── The PICKER — ContentFilters chrome, path bar at the foot ───────────── */
-
 const VIEW_OPTIONS = [
   { value: 'grid', icon: 'grid', label: 'Grid' },
   { value: 'list', icon: 'list-bullet', label: 'List' },
 ]
 
-/* The path at the FOOT of the picker card; the hidden-system count rides it —
- * hiding 118 `.DS_Store` files without saying so is the same silent drop this
- * component was filed for. */
 function PathBar() {
   const { stats } = useMediaLibrary()
   return (
@@ -907,8 +788,6 @@ function PickerBody({ items, viewMode, onOpen, onPick }) {
   )
 }
 
-/* The picker's chrome — ContentFilters owns the animated search, the kind
- * filter, the view toggle and the N-of-M count; sort rides its header slot. */
 function LibraryChrome({ onOpen, onPick }) {
   const { folders, sorted, sort, sortBy, bucket, buckets, setBucket } = useMediaLibrary()
   const [viewMode, setViewMode] = useState('grid')
@@ -921,8 +800,6 @@ function LibraryChrome({ onOpen, onPick }) {
     [folders, sorted],
   )
   const kinds = useMemo(() => [...new Set(sorted.map((o) => o.kind))].sort(), [sorted])
-  /* THE STORE — the header at `md+`, a row above the list on a phone. `cls` on the control rather
-   * than a wrapper: a `display: contents` wrapper lost to the phone hide in one host. */
   const store = (cls = '') => buckets.length > 1 && (
     <Dropdown size="sm" className={`min-w-0 max-w-[45vw] md:w-48 md:max-w-none ${cls}`.trim()} options={buckets.map((b) => ({ value: b.id, label: b.label }))} value={bucket} onChange={setBucket} aria-label="Store" />
   )
@@ -937,11 +814,6 @@ function LibraryChrome({ onOpen, onPick }) {
         searchKeys={['name']}
         mutuallyExclusiveFilters={['kind']}
         filterGroups={[{ label: 'Kind', key: 'kind', values: ['folder', ...kinds] }]}
-        /* THE WALL'S ROW (2026-10-08, one header for the family): the view pair as icons on the row's
-         * trailing slot, the sort as the row below at `md+` — what `MediaLibraryLibrary` draws — and
-         * below `md` both fold into one `···`, the browse page's fold. It wore GRID · LIST as text and
-         * four sort cells in the header. The store (when the client has more than one) rides the
-         * header at `md+` and is a row above the list on a phone. Decided on the recommendation. */
         headerActions={store('max-md:hidden')}
         trailingActions={(
           <>
@@ -985,11 +857,6 @@ function PickerShell({ onClose, onPick }) {
 
   return (
     <>
-      {/* While the viewer is up it owns Escape — handing the picker a no-op
-        * close means one keypress steps back one level instead of exiting the
-        * whole picker, which is the behaviour the fxr fork hand-rolled. */}
-      {/* `scrim` — a modal OVER the page it was opened from, not an opaque surface in its place
-        * (user, 2026-10-07, on labs: "its not overlay, its complete full screen") */}
       <FullscreenOverlay open scrim onClose={viewerIndex === null ? onClose : () => {}}>
         <ModalShell className="kol-media-picker max-md:rounded-none">
           <LibraryChrome onOpen={setViewerIndex} onPick={pick} />
@@ -1069,25 +936,13 @@ export default function MediaLibrary({
   }
   if (variant === 'picker') return open ? <PickerBrowse client={client} accept={accept} onClose={onClose} onSelect={onSelect} {...pageProps} /> : null
   if (variant === 'browse') return <MediaLibraryBrowse client={client} {...pageProps} />
-  /* `explorer` = the two above as TWO VIEWS OF ONE SURFACE, one mounted at a
-   * time behind a switch in the header — one wordmark, one count, one listing,
-   * and the upload target reachable without scrolling past a full-height
-   * browser. Added 2026-09-21; `browse` and `library` are unchanged, so no
-   * consumer moves until it chooses to. */
   if (variant === 'explorer') return <MediaLibraryExplorer client={client} {...pageProps} />
-  /* `page` = the library wall (alias, one release): its old knobs map onto the settings seed */
   const seed = variant === 'page' ? { defaults: { pageSize, sortBy: defaultSort?.by, sortDir: defaultSort?.dir, flat, ...(pageProps.defaults ?? {}) } } : {}
   return <MediaLibraryLibrary client={client} {...pageProps} {...seed} />
 }
 
-/* THE PICKER — the browse surface in the modal card. Read-only (no verbs, no drop, no trash: a
- * picker picks). Its settings are held here and never saved, so a consumer's stored browse
- * settings are untouched. The views take the card's height less its chrome. */
-const PICKER_CHROME = 252 // ponytail: hand-measured header + count line + footer (280 less the 28px close lane, 2026-10-20); tune if the chrome changes
+const PICKER_CHROME = 252
 export function PickerBrowse({ client, accept, onClose, onSelect, title = 'MEDIA', settings: hostSettings, onSettingsChange: hostChange, ...browseProps }) {
-  /* ONE RAIL (his ruling 2026-12-07): a host that hands its settings in shares them with the card, and its `onOpenSettings`
-   * opens the host's own rail; the card's column height stays the card's and is never written back. Without them the
-   * card holds a private set, never saved, as before. */
   const columnHeight = `calc(var(--kol-media-picker-h) - ${PICKER_CHROME}px)`
   const [ownSettings, setOwnSettings] = useState(() => ({ ...SETTINGS_BASE, columnHeight }))
   const settings = hostSettings ? { ...hostSettings, columnHeight } : ownSettings
@@ -1102,29 +957,17 @@ export function PickerBrowse({ client, accept, onClose, onSelect, title = 'MEDIA
     onSelect?.(client.mediaUrl(f.storageKey ?? f.key, bucket ?? undefined), { contentType: f.contentType, kind: kindOf(f) })
     onClose?.()
   }
-  /* ON A PHONE THERE IS NO FOOT (user 2026-10-23: *"on mobile you just select the image and maybe dropdown says insert"*):
-   * a tap selects, the row's menu leads with Insert, and the × on the title row is the way out — Escape has no key there */
   const phone = useMediaQuery('(max-width: 767px)')
-  /* ON A PHONE THE CARD'S BODY SCROLLS (user 2026-10-23: *"media tab doesn't scroll"*): the stack hugs its rows and
-   * expects the PAGE to scroll, as r2b2's does — inside the card, which clips, nothing did, so rows past the fold were
-   * unreachable. The browse page takes the card's remaining height and scrolls, header and all. */
   return (
-    /* NO X (user 2026-10-20: *"at this point just use escape"*). Escape, the backdrop and Cancel close it.
-     * The X moved three times (overlay corner → title row, 2026-10-10 → beside the gear → corner again)
-     * and was wrong each time; without it the card's block-start lane goes too (`pt-5`). */
     <FullscreenOverlay open scrim onClose={onClose} closeButton={false}>
       <ModalShell className="kol-media-picker max-md:rounded-none gap-4 pt-5"
         footer={!phone && (
           <div className="mt-auto flex items-center justify-end gap-4">
             <span className="kol-mono-12 text-meta truncate mr-auto">{file ? file.key : 'Select a file'}</span>
-            <Button tone="grey" size="md" onClick={onClose}>Cancel</Button>
+            <Button tone="primary" size="md" onClick={onClose}>Cancel</Button>
             <Button size="md" disabled={!ok} onClick={() => use()}>Use</Button>
           </div>
         )}>
-        {/* THE PICKER READS AS THE MEDIA APP (user 2026-10-23, beside kol-r2b2 on a phone): the title in the display voice —
-          * a modal card, not a page of the app, so the shell's masthead does not reach it — and the listing opening at
-          * the title root, the buckets as rows (the database glyph), each with its count. The browse surface's own
-          * `startAtRoot`; one bucket collapses it as ever. */}
         <MastheadContext.Provider value={null}>
         <MediaLibraryBrowse
           {...browseProps}

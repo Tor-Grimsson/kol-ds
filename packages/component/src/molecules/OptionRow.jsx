@@ -40,7 +40,7 @@
  * kolbox: 24, 8 in, the UI text, the field on hover and active, selected the accent tint with the accent ink.
  * The hint's type and ink (`--kol-option-row-hint-*`, its own rule `.kol-option-row-hint`, unset the mono 12 at fg-48), lg's
  * vertical pad (`--kol-option-row-py-lg`, unset 10) and the leading column (`--kol-option-row-lead-w` / `-lead-mr` on
- * `.kol-option-row--<size>`, unset the mark's own width). kolbox, Figma's search panel (OptionRowAndTagSearchRows, kol-fxr
+ * `.kol-option-row--<size>`, unset the mark's own width). kolbox, the search panel (OptionRowAndTagSearchRows, kol-fxr
  * 2026-12-04): the hint in the row's type at fg-72; lg pad 7, so a 24 chip makes 40 and two lines 48; lg's mark in a 24
  * column, the label 12 after it; a `Tag` in a row 24 high, 8 a side, corners 6, the field fill, the row's type as written.
  *
@@ -50,8 +50,6 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { glyphSize } from '../hooks/glyphLadders.js'
 
-/* the box: min-height on the ramp, and a pad that lands one line of the step's type exactly on it —
- * xs 2+1+16+1+2 = 22 · sm 3+1+16+1+3 = 24 · md 6+1+18+1+6 = 32 · lg 10+1+18+1+10 = 40 */
 export const ROW_HEIGHT = {
   xs: 'min-h-[var(--kol-option-row-h-xs,var(--kol-size-xs))] py-0.5',
   sm: 'min-h-[var(--kol-ctl-sm)] py-[3px]',
@@ -61,9 +59,6 @@ export const ROW_HEIGHT = {
 export const ROW_TYPE = { xs: 'kol-mono-12', sm: 'kol-mono-12', md: 'kol-mono-14', lg: 'kol-mono-14' }
 
 const TONE = 'bg-[var(--kol-option-row-hover-bg,var(--kol-tone-bg,var(--kol-surface-secondary)))]'
-/* SELECTED IS THE TONE'S PRESSED STATE (user 2026-09-30: *"use white as focused item like grid
- * already does"*) — `--kol-tone-pressed-*`, the fill a pressed button takes; outside a tone, the
- * same surface-on-primary / surface-primary pair the grid's picked name paints. */
 export const ROW_FILL = {
   selected: 'bg-[var(--kol-option-row-selected-bg,var(--kol-tone-pressed-bg,var(--kol-surface-on-primary)))] text-[var(--kol-option-row-selected-fg,var(--kol-tone-pressed-fg,var(--kol-surface-primary)))]',
   active: 'bg-[var(--kol-option-row-active-bg,var(--kol-tone-bg,var(--kol-surface-secondary)))] text-fg',
@@ -102,10 +97,7 @@ export default function OptionRow({
       {...rest}
       style={height ? { height, ...rest.style } : rest.style}
     >
-      {/* the glyph takes the row's ink when selected — a grey mark on a white fill reads as a hole */}
       {lead && <span aria-hidden={leadingLabelled ? undefined : 'true'} className={`kol-option-row-lead flex shrink-0${selected ? '' : ' text-oq-48'}`}>{lead}</span>}
-      {/* ONE LINE (user 2026-09-30): the hint sits beside the label on its baseline, right-aligned,
-       * so the names read as one column and a long name never pushes the path around */}
       <span className="flex flex-1 items-baseline gap-3 min-w-0">
         {description != null ? (
           <span className="flex min-w-0 flex-col">

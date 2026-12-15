@@ -53,6 +53,22 @@ Evergreen lookup. Reader comes with a specific question.
 **Optional:** `covers:` (list of what's documented), `sources:` (list of code paths the reference reflects).
 **Body:** Overview → specifications → examples → related docs.
 
+#### App page
+
+A `reference` in `docs/documentation/09-apps/<app>/`, one for every place in an app and every feature with its own address. Same H2s in the same order; one with nothing to say reads "None".
+
+1. One line: what it is for. Then its picture, from `09-apps/_assets/<app>/`.
+2. `## Address`
+3. `## Regions`: a table of the Chassis regions and what each holds here
+4. `## Host`: what the app passes
+5. `## Parts`: the KOL parts it is built from
+6. `## Keys`
+7. `## Search`: types, filters, orders, scope
+8. `## Phone`
+9. `## States`: empty, loading, failed
+
+It links to a part or a system, never repeats it. Its app's `INDEX.md` lists it, and the top `INDEX.md` gives it a row with the switcher tiles it covers. `pnpm validate:app-pages` checks both.
+
 ### `guide`
 
 How to build or use X. Narrative, includes code.

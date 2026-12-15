@@ -185,6 +185,8 @@ Static assets (fonts, images, favicons) live in **one** `public/` at the repo ro
 
 ## §8 — One component set; a theme is values only (2026-11-27 user ruling)
 
+**Read `docs/documentation/00-overview/06-one-system.md` before touching a component, a type class or a Kolbox rule.** It holds every ruling of this work in his words, the test a component passes, and what is done and open. Add his new rulings there the turn he makes them (his word 2026-12-13: "I feel like Im repeating myself so much and I shouldnt have to").
+
 *"in DS we want just ONE set of components with themes"* — *"otherwise we have 3 sets, the showcase components, folio
 and editor, I dont want that"*. There is one set of components with one markup. A **theme** (kolbox, folio, the default)
 is values only — colours, fonts, radius, heights, padding — as CSS variables under the theme's name. A component never
@@ -223,6 +225,12 @@ His words: *"I need you to also ASK ME before you … decide to run 100 million 
 - Ask him before running them, every time. A plan, a goal loop or a skill that says "gates green" does not stand in for his yes.
 - Phase logs, docs, showcase examples and tickets written to satisfy a gate wait for the same yes.
 - What caused it: plan-2026-12-09-folio-cards ran the gates about ten times and a 200-chapter browser walk inside one 40-minute turn, to fix two rich-text defects.
+
+## §12 — fxr is the origin; ask how fxr deals with it (2026-12-14 user ruling)
+
+Read first: `docs/documentation/04-compositions/29-chassis.md`. The frame is called the Chassis (2026-12-15); Kolbox is only its Style.
+
+kol-fxr is where the Kolbox screens began; Folio came after, and every other app is a child. For any screen, region, part or choice in a Kolbox app, the first reference is how fxr deals with it (`kol-fxr/src/editor/pages/`: `Home.jsx` on `CatalogHome`, `Editor.jsx` on `EditorShell`); Folio (`packages/folio`) is read second, and where they differ fxr wins. Reference pictures from elsewhere are for logic, never for the look or the layout. His words: *"fxr is best because it is the beginning, the original folio came after … try to alwasy think 'how is fxr dealing with it'"*.
 
 ## §N — Non-goals (do not reopen without an explicit ask)
 

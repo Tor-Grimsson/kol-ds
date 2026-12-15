@@ -3,9 +3,6 @@ import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
 import { Button, Kbd, ShellSearchOverlay } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
-/* Round 5 — the ⌘K search modal aimed at shadcn's (2026-09-30): an inset field, suggestions on an
- * empty query, group headings, tile rows, a footer that always says what Enter does, a body
- * that holds its height. The live ⌘K in this shell wears the same build. */
 export const meta = {
   round: 5,
   date: '2026-09-30',
@@ -13,7 +10,6 @@ export const meta = {
   status: 'answered',
 }
 
-/* lucide's drawings (ISC), inlined for the side-by-side only */
 const LUCIDE = {
   'corner-down-left': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10-5 5 5 5"/></svg>',
   command: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg>',

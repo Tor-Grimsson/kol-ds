@@ -3,8 +3,6 @@ import { Button, WindowGenerator } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-/* the generator window (from kol-fxr, plan-2026-12-09-fxr-forks-home 3.8): a tool's steps, its groups with the A to B
-   table, the preview with its centre handle, and the footer; the engine here is a stand-in holding the values */
 const CURVES = [{ value: 'linear', label: 'Linear' }, { value: 'ease', label: 'Ease' }]
 const LAYOUT = { title: 'Layout', note: 'Placement and rhythm', controls: [
   { id: 'dir', name: 'Direction', type: 'segmented', bind: 'dir', options: [{ value: 'rows', label: 'Rows' }, { value: 'cols', label: 'Columns' }] },

@@ -10,6 +10,29 @@ import { Folio } from '@kolkrabbi/kol-folio'
 
 `base` is the path Folio is mounted at. With it, Folio brings its own router, so it sits outside the host's. Without it, Folio uses the host's router and owns its root.
 
+`pages` puts the host's own pages inside Folio: a list in the sidebar under Shelves, in the order given, so an app that is a library needs no frame of its own. On every screen but Home the same pages are the switcher at the far left, between Home and Print, and the page's own children are its left rail; a shelf in `pages` stays on Home. `icon` is the switcher's tile (`file` when unset). Under 768 the sidebar takes the switcher's place.
+
+```jsx
+<Folio client={client} library={library} base="/" account={{ name: 'Ada Voyager', initial: 'A' }} pages={[
+  { id: 'dashboard', icon: 'layout-dashboard', label: 'Dashboard', path: '/dashboard', element: Dashboard },
+  'resume',
+  'brand',
+  { id: 'records', icon: 'list-bullet', label: 'Records', path: '/records', element: Records, children: [
+    { label: 'Awards', path: '/records/award' },
+  ] },
+  { id: 'tools', icon: 'layout', label: 'Tools', children: [
+    { label: 'Media', path: '/tools/media', element: Media },
+  ] },
+]} />
+```
+
+- A page's `element` is a component or a node, drawn at `${path}/*`. It may hold its own nested `<Routes>`, with paths relative to the page's.
+- `children` are rows under it, two levels deep. A page with no `element` opens its first child; a child with no `element` is a route inside its parent's.
+- A string is one of Folio's own places (`'resume'`, `'print'`, `'workbox'`) or a shelf's id; it moves into the list. An id the library does not have is left out. Folio's Resume and a `resume` shelf share an id: the string means the place, and the shelf stays under Shelves.
+- A document's address wins over a page's, so `/prints` can be a page while `/prints/01-overview` is a document.
+
+The frame is the Chassis: `docs/documentation/04-compositions/29-chassis.md` in kol-ds-ui.
+
 `library` is the host's own reading of its corpus: `{ BOOKS, DOCS, SHELVES, SUBSHELVES, keyOf, findDoc, relatedOf, tagsOfBook, fmtDate }` (`apps/folio/src/lib` in kol-ds-ui is one).
 
 The client's contract is in `src/client.js`: `list`, `read`, `save`, `create`, `convert`, `meta`, `upload`, `assetUrl`, and the optional `check`.

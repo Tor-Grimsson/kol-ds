@@ -2,6 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** utilities
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-fxr`
+- **Origin:** `kol-monorepo/apps/brand/src/editor/compose/SelectionOverlay.jsx#L1-L84`
 - **Real-world usages found:** 8 across 4 files in 2 apps
 - **Weighted inbound:** 13★ across 4 edges — 1×4★ · 3×3★
 - **Used in:** kol-branding, kol-fxr
@@ -37,7 +40,7 @@ From `kol-branding/packages/kol-deck/src/SlideStage.jsx`:
 From `kol-fxr/src/deck/DeckStage.jsx`:
 
 ```jsx
-<SelectionOverlay key={l.id} variant="kolbox" scale={z} showHandles={picked.length === 1} showLabel={picked.length === 1}
+<SelectionOverlay key={l.id} variant="corners" scale={z} showHandles={picked.length === 1} showLabel={picked.length === 1}
               box={{ x: l.x, y: l.y, w: l.w, h: l.h, rotation: l.rotate ?? 0 }} />
 ```
 
@@ -56,11 +59,11 @@ From `kol-fxr/src/editor/compose/CanvasArea.jsx`:
 From `kol-fxr/src/editor/compose/CanvasArea.jsx`:
 
 ```jsx
-<SelectionOverlay variant="kolbox" box={l} scale={screenScale} showHandles={false} showRotate={false} showLabel={false} />
+<SelectionOverlay variant="corners" box={l} scale={screenScale} showHandles={false} showRotate={false} showLabel={false} />
 ```
 
 From `kol-fxr/src/editor/compose/CanvasArea.jsx`:
 
 ```jsx
-<SelectionOverlay variant="kolbox" box={groupBox} scale={screenScale} showRotate={false} />
+<SelectionOverlay variant="corners" box={groupBox} scale={screenScale} showRotate={false} />
 ```

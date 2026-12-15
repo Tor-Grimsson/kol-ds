@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-shell`
 - **Category:** flat
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-website`
 - **Real-world usages found:** 6 across 6 files in 3 apps
 - **Weighted inbound:** 18★ across 6 edges — 6×3★
 - **Used in:** kol-branding, kol-chess, kol-website
+- **Drawn by:** AppHub, which reach kol-atlas, kol-mirror, kol-monitor
 
 ## Who depends on this
 

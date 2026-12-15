@@ -16,9 +16,8 @@ if (process.argv[2] !== 'audit') {
   process.exit(0)
 }
 
-const PKG = join(dirname(fileURLToPath(import.meta.url)), '..') // packages/icons (or the installed pkg)
+const PKG = join(dirname(fileURLToPath(import.meta.url)), '..')
 
-// icon names shipped by the package, per set
 const svgNames = (rel) => {
   const out = new Set()
   const walk = (d) => {
@@ -35,7 +34,6 @@ const svgNames = (rel) => {
 const v1 = svgNames('kol-icon-set-interface')
 const legacy = new Set([...svgNames('stroke'), ...svgNames('solid'), ...svgNames('svg'), ...svgNames('svg-web')])
 
-// scan the consumer repo (cwd) for icon usage
 const SKIP = new Set(['node_modules', 'dist', 'build', 'out', 'coverage', '.git', '.next'])
 const CODE = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs'])
 const PATTERNS = [
@@ -64,7 +62,6 @@ const scan = (d) => {
 const cwd = process.cwd()
 scan(cwd)
 
-// classify
 const inV1 = [], legacyOnly = [], unknown = []
 for (const entry of [...usage].sort((a, b) => b[1] - a[1])) {
   const name = entry[0]

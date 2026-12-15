@@ -102,7 +102,7 @@ export function resolveTokenThemed(name) {
     }
   }
   for (const sheet of document.styleSheets) {
-    try { visit(sheet.cssRules, false) } catch { /* cross-origin sheet — skip */ }
+    try { visit(sheet.cssRules, false) } catch {   }
   }
   return { light: light || base, dark: dark || base }
 }

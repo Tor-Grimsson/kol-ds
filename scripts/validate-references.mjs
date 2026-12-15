@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url'
 import { homedir } from 'node:os'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
-const DEV = join(homedir(), 'dev/projects')   // was hard-coded to the iMac's home; the MBP is a different user
+const DEV = join(homedir(), 'dev/projects')
 const argv = process.argv.slice(2)
 const traceIdx = argv.indexOf('--trace')
 const TRACE = traceIdx >= 0 ? argv[traceIdx + 1] : null
@@ -46,7 +46,7 @@ const nodes = [
     name: e.name, kind: 'component', where: e.pkg,
     weighted: (e.weighted || 0) + (e.internal || 0),
     edgeCount: e.edgeCount || 0, edges: e.edges || [],
-    exists: true,   // a component's existence is already gated by validate-roster
+    exists: true,
   })),
   ...tokens.map((e) => ({
     name: e.name, kind: e.kind, where: e.definedIn,

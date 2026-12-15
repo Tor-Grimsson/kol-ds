@@ -1,19 +1,4 @@
-/**
- * KOL Typography — Right Grotesk, the alias file (retired 2026-12-03, alias period until 2027-01-02).
- *
- * kol-theme 0.250.0 replaced Right Grotesk with Special Gothic (plan-2026-12-03-special-gothic-replaces-right-grotesk).
- * This file restores the old faces and the old token values for a consumer that needs time. Imported by nothing in
- * kol-theme; a consumer that opts in imports it after kol-theme, in the same layer:
- *
- *   @import "@kolkrabbi/kol-theme";
- *   @import "@kolkrabbi/kol-theme/kol-typography-right-grotesk.css" layer(components);
- *
- * The consumer serves the Right Grotesk files at /fonts/right-grotesk/ itself (kol-ds-ui no longer carries them).
- * PP weight convention: Fine 100, Light 300, Regular 400, Medium 500, Dark 600, Bold 700, Black 900.
- * Ledger: docs/operations/01-release/04-retirements.md.
- */
 
-/* ── Right Grotesk ── */
 @font-face {
   font-family: "Right Grotesk";
   src: url("/fonts/right-grotesk/PPRightGrotesk-FineItalic.woff2") format("woff2");
@@ -113,7 +98,6 @@
   font-display: swap;
 }
 
-/* ── Right Grotesk Compact ── */
 @font-face {
   font-family: "Right Grotesk Compact";
   src: url("/fonts/right-grotesk/PPRightGrotesk-CompactFineItalic.woff2") format("woff2");
@@ -213,7 +197,6 @@
   font-display: swap;
 }
 
-/* ── Right Grotesk Narrow ── */
 @font-face {
   font-family: "Right Grotesk Narrow";
   src: url("/fonts/right-grotesk/PPRightGrotesk-NarrowFineItalic.woff2") format("woff2");
@@ -313,7 +296,6 @@
   font-display: swap;
 }
 
-/* ── Right Grotesk Tall ── */
 @font-face {
   font-family: "Right Grotesk Tall";
   src: url("/fonts/right-grotesk/PPRightGrotesk-TallFineItalic.woff2") format("woff2");
@@ -413,7 +395,6 @@
   font-display: swap;
 }
 
-/* ── Right Grotesk Wide ── */
 @font-face {
   font-family: "Right Grotesk Wide";
   src: url("/fonts/right-grotesk/PPRightGrotesk-WideFineItalic.woff2") format("woff2");
@@ -513,7 +494,6 @@
   font-display: swap;
 }
 
-/* ── Right Grotesk Spatial ── */
 @font-face {
   font-family: "Right Grotesk Spatial";
   src: url("/fonts/right-grotesk/PPRightGrotesk-SpatialFineItalic.woff2") format("woff2");
@@ -613,7 +593,6 @@
   font-display: swap;
 }
 
-/* ── Right Grotesk Tight ── */
 @font-face {
   font-family: "Right Grotesk Tight";
   src: url("/fonts/right-grotesk/PPRightGrotesk-TightFineItalic.woff2") format("woff2");
@@ -713,7 +692,6 @@
   font-display: swap;
 }
 
-/* the old token values (kol-theme 0.249.0) */
 :root {
   --kol-font-family-sans-neutral: 'Public Sans', sans-serif;
   --kol-font-family-sans-narrow:  'Right Grotesk Narrow', 'Right Grotesk', sans-serif;
@@ -728,12 +706,8 @@
   --font-narrow:  'Right Grotesk Narrow', 'Right Grotesk', sans-serif;
 }
 
-/* the old display-01 size; 0.250.0 stepped it down for Special Gothic and the TG Rot default put it back, so this now
- * equals the default (plan-2026-12-03-font-modes-tg-rot-default W1.2) */
 .kol-sans-display-01 { font-size: var(--kol-text-display-01); }
 @media (min-width: 768px)  { .kol-sans-display-01 { font-size: var(--kol-text-display-01); } }
 @media (min-width: 1280px) { .kol-sans-display-01 { font-size: var(--kol-text-display-01); } }
 
-/* the old top bar wordmark size; 0.250.0 stepped it down below 768 and the TG Rot default put it back, so this now
- * equals the default (plan-2026-12-03-font-modes-tg-rot-default W1.2) */
 .shell-wordmark-label { font-size: 33px; }

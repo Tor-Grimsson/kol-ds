@@ -3,10 +3,8 @@ import { TopStats, ChartHead, ChangeBadge, DeltaBadge } from '@kolkrabbi/kol-das
 
 export const stage = 'lg'
 
-/* plausible: the metric row over the chart (`children`) · colour: StatTiles lg flush to the top */
 export const variants = ['plausible', 'colour']
 
-// Inline fixture — a site's month.
 const plausible = [
   { key: 'visitors', label: 'Unique visitors', value: '12.9k', change: <ChangeBadge now={12864} then={10740} />, exact: '12,864 vs. 10,740 unique visitors' },
   { key: 'visits', label: 'Total visits', value: '15.2k', change: <ChangeBadge now={15200} then={13100} /> },

@@ -2,7 +2,6 @@ import { JourneyExplorer } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'lg'
 
-// Inline fixture — journeys of up to three pages.
 const journeys = [
   { items: ['/', '/work', '/work/mirror'], count: 140 },
   { items: ['/', '/work', '/contact'], count: 38 },

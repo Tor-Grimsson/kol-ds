@@ -12,7 +12,6 @@ const MODES = [
   { value: 'scatter', icon: 'ptrn-dot', label: 'Scatter' },
 ]
 
-/* fxr's `parametric/IconSelect.jsx`: a grid of icon buttons, one per mode */
 function IconSelect({ value, onChange, items, columns = 2, iconComponent }) {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: `repeat(${columns}, 1fr)`, gap: 6 }}>
@@ -29,10 +28,6 @@ function IconSelect({ value, onChange, items, columns = 2, iconComponent }) {
     </div>
   )
 }
-
-/* THE S2V MODULE'S FACE, from kol-fxr's `src/monitor/modules/math/S2VModule.jsx` (`S2VPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the engine,
- * the state and the patching. */
 
 /**
  * ModuleS2V — The body of the S2V module. Scalar to Visual converter 6HP 1U. Takes up to 4 scalar inputs, outputs points geometry. Modes: bar, gauge, plot, meter, scatter.

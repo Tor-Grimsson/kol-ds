@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-mirror`
 - **Real-world usages found:** 3 across 1 files in 1 apps
 - **Weighted inbound:** 5★ across 1 edges — 1×5★
 - **Used in:** kol-mirror
+- **Drawn by:** Canvas, CanvasEditor, CanvasGuides, CanvasRuler, CanvasZoomContext, PanZoomViewport, which reach kol-branding, kol-foundry, kol-fxr, kol-monitor
 
 ## Who depends on this
 

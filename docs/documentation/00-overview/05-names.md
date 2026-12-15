@@ -3,7 +3,7 @@ title: Names
 type: reference
 status: active
 created: 2026-09-30
-updated: 2026-11-03
+updated: 2026-12-15
 description: What every level and kind is called
 aliases:
   - names
@@ -15,10 +15,12 @@ tags:
   - domain/files
 related:
   - "[[INDEX|Overview]]"
+  - "[[06-one-system|one system]]"
   - "[[../03-components/00-taxonomy|component taxonomy]]"
   - "[[../04-compositions/02-shells|reference shells]]"
   - "[[../04-compositions/16-app-anatomy|app anatomy]]"
   - "[[../04-compositions/01-blocks-and-sets|blocks & sets]]"
+  - "[[../04-compositions/29-chassis|Chassis]]"
 ---
 
 # Names
@@ -166,6 +168,14 @@ component it ships, on the atomic ladder, and the sets built from it), its chang
 
 The reference lookup: pages that read their values straight off the installed packages
 (Foundations), the icon sets (Interface · Signal), and the guides.
+
+## Chassis
+
+The frame fxr, Folio, chess and record stand in: Home, its rail, the switcher, the two rails, the dock and the windows (named 2026-12-15). A word for docs and speech; nothing in the code carries it. [[../04-compositions/29-chassis|Chassis]]
+
+## Kolbox
+
+A Style, as Default is: values only, set by `data-theme-variant="kolbox"`. Never a layout and never a system; the layout is the Chassis. [[../04-compositions/26-kolbox-system|Kolbox style]]
 
 ## App layers
 

@@ -31,7 +31,6 @@ export default function usePlayback(onLoaded) {
     onToggle: () => (playing ? ref.current.pause() : ref.current.play()),
     onSeek: (t) => { const v = Math.max(0, Math.min(duration || 0, t)); ref.current.currentTime = v; setTime(v) },
     onVolume: (v) => { ref.current.volume = v },
-    /* the bar's `>>` — 1 → 1.5 → 2 → 1 */
     onRate: (r) => { ref.current.playbackRate = r; setRate(r) },
   }
   return { ref, handlers, bar }

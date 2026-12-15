@@ -3,7 +3,7 @@ title: Kolbox reference
 type: reference
 status: canonical
 created: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-13
 verified: 2026-12-06
 description: Kolbox's values read live off kol-fxr
 aliases:
@@ -32,6 +32,7 @@ tags:
   - domain/color
   - domain/typography
 related:
+  - "[[19-styles|The two Styles]]"
   - "[[13-tone-lookup|tone lookup]]"
   - "[[09-sizes|sizes]]"
   - "[[10-opacity|opacity]]"
@@ -40,9 +41,13 @@ related:
 
 # Kolbox reference
 
+Both Styles side by side, every value computed: [[19-styles|The two Styles]].
+
 What Kolbox looks like, read off kol-fxr's own screens with `getComputedStyle`, and the KOL variable
 that carries each value. This is the sheet media and every other Kolbox page is measured against
 (plan-2026-12-06-media-kolbox W4).
+
+**Corners are 4 in KOL, not the 5 measured below** (his word 2026-12-13: "4 px is better then 5px"). Every "radius 5" in these tables is fxr's value as read; KOL's controls, menu rows, tooltips and wells draw 4.
 
 **How it was read.** fxr at 1440 by 900, dark (its default), on 2026-12-06: Home (`/#/home`), the
 editor on Poster draft (`/#/editor`), its nine menus, the search popover, the colour picker, the style
@@ -102,8 +107,8 @@ line, P23) or a file key. Ordered so each reads below the one above; this is the
 | # | Role | fxr | Read on | KOL variable | Media |
 |---|---|---|---|---|---|
 | 1 | Page title | Inter 13/22, 550, white | the editor's `Poster draft`, Home's `Home` (white 80%) | `.kol-ui-document` (`--kol-ui-document-*`) | 13/22 550, the title and a rail's title (`.kol-rail-head-title`) |
-| 2 | Current crumb | Inter 13/22, 450, white, 0.005em | Home's `Recents` header, the Media window's last crumb | `--kol-ui-crumb-*`, `--kol-ui-crumb-current-ink` | same |
-| 3 | Crumb | Inter 13/22, 450, `#b2b2b2` | the Media window's `Media` and `/` | `--kol-ui-crumb-*`, `--kol-ui-crumb-ink` | same |
+| 2 | Current crumb | Inter 13/22, 450, white, 0.005em | Home's `Recents` header, the Media window's last crumb | the crumb role | same |
+| 3 | Crumb | Inter 13/22, 450, `#b2b2b2` | the Media window's `Media` and `/` | the crumb role | same |
 | 4 | Section heading | Inter 11/16, 550, white | Page, Layers, Position, Starred | `.kol-ui-section`, `--kol-ui-title-weight` 550 | the Rail's section headings (`.kol-settings-heading`) |
 | 5 | Row name, strong | Inter 11/16, 550, white | Home's file names | `--kol-ui-row-strong-weight` | not used |
 | 6 | Row, value, control text | Inter 11/16, 450, white, 0.005em | rail rows, menu rows, X and Y values, buttons | `.kol-ui-row`, `--kol-ui-list-row-weight` 450, `--kol-ui-text` | same |
@@ -123,10 +128,10 @@ row 6. These are assigned by role, not read.
 | Control height | 24 | Dropdowns, fields, tabs, menu rows | `--kol-ctl` (`--kol-ctl-24`) |
 | Large control | 32 | Home's Design and More pills, Export, the Search field, tool slots | `--kol-ctl-32` |
 | Menu row, large menu | 24; 40 in More (`kol-menu-panel--lg`) | every menu | `--kol-menu-row-h` |
-| Rail row | 28 selected box, 32 pitch | Home's places | `--kol-rail-row-h`, `--kol-rail-row-pitch` (NavRow `sm`) |
-| List row | 48 | Home's file list | `--kol-list-row-h` |
+| Rail row | 28 selected box, 32 pitch | Home's places | `--kol-rail-row-h` (NavRow `sm`) |
+| List row | 48 | Home's file list | drawn by the list's own row |
 | Rail width | 240 (nav strip 49) | Home and the editor | `--kol-rail-docked-w`, `-collapsed` |
-| Rail head | 48, 64 in the editor (title over crumb) | rail tops | `--kol-rail-head-h`, `--kol-rail-head-h-crumb` |
+| Rail head | 48, 64 in the editor (title over crumb) | rail tops | drawn by RailHeader |
 | Section | 16 under, its line on top, title 16 in | the right rail | `.kol-section--kolbox` |
 | Windows | Sign in 480, Media 820 by 656, style editor 320, colour picker 240 | as named | `--kol-modal-w` 480, `--kol-popover-w` 240, `--kol-window-media-w` and `-h` (MediaPicker), `--kol-popover-w-lg` 320 |
 | Search popover | 380 | Home's search | `--kol-search-popover-w` |
@@ -140,6 +145,7 @@ row 6. These are assigned by role, not read.
 | ButtonSplit | 32 by 32 main plus 16 menu half, radius 5 split, no fill at rest; the picked tool fills accent | the play button, the dock's tools | `.kol-btn-split-*` |
 | Dropdown, outlined | 24, 1px `#444`, radius 4, padding 7 and 3, label 9 in | All types, Last modified, Media's bucket | `.kol-dd-field--outlined` |
 | Dropdown, filled | 24, radius 4, no fill at rest, fill white 6% while open, no border | the zoom `63%` | `.kol-dd-field--filled` |
+| Dropdown, the plain select | 24, the field fill as the Input (white 6% dark, ink 8% light), radius 4, no line; `variant="outline"` the 1px line on no fill | every plain `Dropdown` (not `variant="kolbox"`) | `.kol-dd-trigger`, filled in both Styles since 2026-12-12 |
 | Field | 24 (32 for search), fill white 6%, radius 5 (8 for search), 0 border; value Inter 11/16 450 | Position, Search | `.kol-input`, `--kol-input-r` (fxr sets 5, kol-theme 4) |
 | Colour row | 24, fill white 6%, radius 4, swatch 14 radius 2, hex uppercase | Page, Fill | `.kol-color-row-*` |
 | Tabs, open track | track transparent, padding 4, radius 8 (the tab's 4 plus the padding, 2026-12-08); active tab white 6%, radius 4; idle ink `#b2b2b2` | Design, Prototype | `.kol-tabs-track--md` |

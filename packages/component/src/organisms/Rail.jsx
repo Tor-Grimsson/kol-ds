@@ -11,10 +11,6 @@ import useGrabEdge from '../hooks/useGrabEdge.js'
 /* taxonomy-ok: nests kol-icons's Icon (a package import the relative-import
  * check can't see). */
 
-/* ONE SCROLL LOCK FOR EVERY OPEN RAIL (RailRoles, 2026-10-25): rails stack — the patch rail, the page rail, the settings
- * rail over both — and each restoring the overflow it saw on open left the body locked when they closed out of order
- * (A opens on '', B opens on 'hidden'; close A → '', close B → 'hidden', forever). A count: the first lock saves, the
- * last unlock restores. */
 let locks = 0
 let savedOverflow = ''
 const lockScroll = () => { if (locks++ === 0) { savedOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden' } }
@@ -91,31 +87,6 @@ const FOCUSABLE =
  * @param {ReactNode}     children  scrollable panel body
  * @param {string}        className extra classes on the panel
  */
-/* THE ROLES (RailRoles, user 2026-10-25: *"they keep making variations old and new and I want to standardize rails"*).
- * Four jobs every tool's rails do, each one shell and one key, so an app names the job and stops choosing a side, a
- * width, a scrim and a key of its own. Monitor's page rails each repeated `side="right" variant="app" backdrop={false}
- * edge={false} shadow={false} closeHover={false}`; mirror's patch table stood at 440 with its own header. An explicit
- * prop still wins over the role's.
- *
- *   patch     P  the patch / cable table — right, the app tier, over the page with no scrim (the rack stays live)
- *   page      H  the page's own settings (monitor's Stage, Rack) — THE SETTINGS RAIL'S SHELL (his review 2026-10-25:
- *                *"why is H same as labs siderail and not the same as settings?"*) without the scrim (*"H does not
- *                include dark overlay, that is only settings"*): the width, the header, typed rows; only the rows and
- *                the key are the page's
- *   settings  ,  the app's settings (SettingsPanel) — right, the app tier, THE ONE RAIL WITH THE SCRIM
- *   bottom    E  the edit rail under the page (monitor's stage and rack) — resizable, no scrim, the full width OVER the
- *                nav rail (*"it should OVERLAY the navrail … because then we can use same icon system as collapsed
- *                siderail"*): `RailNav`, the collapsed nav rail's 48 icon column, stands inside it under the nav rail
- *
- * No role draws an edge (*"why do some have border and some do not?"*, round 19 answered): a rail reads by its scrim or
- * by its content against the live page; `edge` stays the opt-in for a consumer that wants the line.
- *
- * THE STANDARD HEADER (*"title + close!! then divider!!! thats a fucking standard header!!!"*): every rail with a header
- * draws the title line with the × and the hairline under it, here — a rail never draws its own.
- *
- * THE PHONE RULE (below 768): a side rail becomes a bottom rail (70dvh, the thumb's reach), a settings-shaped rail
- * (settings, page) fills the screen, the bottom rail stands at half the height. One rule, so labs and randomiser get it
- * by naming the role. */
 export const RAIL_ROLES = {
   patch: { key: 'p', side: 'right', variant: 'app', backdrop: false, edge: false, shadow: false, closeHover: false, phone: { side: 'bottom', height: '70dvh' } },
   page: { key: 'h', side: 'right', variant: 'app', backdrop: false, edge: false, shadow: false, closeHover: false, phone: { width: '100%' } },
@@ -147,15 +118,6 @@ export function useRailKey(role, onToggle, enabled = true) {
   }, [role, enabled])
 }
 
-/* `mode="docked"` (kolbox's one rail shell, plan-2026-11-18-kolbox-system W31.2 batch 5, carried from apps/kolbox/src/ui/Rail.jsx;
- * a plain mode since plan-2026-11-29-one-set-fold W4 run 1): a frame docked at its edge, always there, no open state. It
- * draws the panel fill, the edge line (`--kol-rail-line`), the width (`--kol-rail-docked-w`, 240) and the clip; chrome in
- * kol-theme `.kol-rail--docked`. Slots: `header` and `footer` stay put, the body scrolls. `side` left draws its edge line
- * on the right, right on the left, over the rail's own edge so the content keeps the full width. `collapsed` the narrow
- * strip (`--kol-rail-docked-w-collapsed`, 49). Under 768 a rail lies along the bottom or stacks in a column: the full
- * width, as tall as its content, its edge line along its top. `aria-label` names it. None of the roles, the scrim, the
- * resize or the phone rule. Folio's bare aside (`variant="folio"`) went to `_tmp/2026-11-29-one-set-fold/Rail.pre-w4a.jsx`;
- * apps/folio draws its aside itself. */
 function RailDocked({ side = 'left', 'aria-label': ariaLabel, header, footer, collapsed = false, children, className = '' }) {
   return (
     <aside
@@ -171,12 +133,8 @@ function RailDocked({ side = 'left', 'aria-label': ariaLabel, header, footer, co
   )
 }
 
-/* the old theme words: accepted, they draw the docked rail (W4 run 1, on the retirement ledger) */
-const THEME_WORDS = ['kolbox', 'folio']
-
-/* the role's shell, the phone rule over it, then whatever the call site passed (an `undefined` prop is not a pass) */
 export default function Rail({ role, ...props }) {
-  if (props.mode === 'docked' || THEME_WORDS.includes(props.variant)) return <RailDocked {...props} />
+  if (props.mode === 'docked') return <RailDocked {...props} />
   const phone = useMediaQuery('(max-width: 767px)')
   const r = role ? RAIL_ROLES[role] : null
   if (role && !r && import.meta.env?.DEV) console.warn(`Rail: no role "${role}" — patch · page · settings · bottom`)
@@ -184,7 +142,6 @@ export default function Rail({ role, ...props }) {
   const { key: _k, phone: phoneRule, ...shell } = r
   const passed = Object.fromEntries(Object.entries(props).filter(([, v]) => v !== undefined))
   const merged = { ...shell, ...passed }
-  /* on a phone the rule outranks the call site's side and width — a 380 right rail is not usable at 390 */
   if (phone) Object.assign(merged, phoneRule, phoneRule.side === 'bottom' ? { width: undefined, resizable: false } : {})
   return <RailShell {...merged} data-rail-role={role} />
 }
@@ -211,35 +168,21 @@ function RailShell({
   header,
   closeSide = 'end',
   backdrop = true,
-  /* THE CLOSE SITS ON THE ROW'S STEP (user 2026-09-03, on the settings drawer:
-   * *"does this button follow the size ladder?"*). It was pinned `md` (32) while
-   * every control in the panel below it — the switches, the dropdowns, the reset
-   * frame — is `sm` (24), so the one control that is not a setting was the
-   * largest thing on the surface. A size is a height and a row is one height;
-   * `sm` is the default because a drawer header sits over its own controls.
-   * Named `closeSize`, not `size` — `size` is already the panel's own box. */
   closeSize = 'sm',
   closeHover = true,
   grabber = false,
   children,
   className = '',
-  /* SettingsPanelApproved (2026-08-27): the settings drawer has neither */
   edge = true,
   shadow = true,
 }) {
   const reduced = usePrefersReducedMotion()
-  /* the grabber header's drag (`grabber`): where the press started and how far down it has pulled */
   const pull = useRef(null)
   const [dy, setDy] = useState(0)
   const panelRef = useRef(null)
   const vertical = side === 'top' || side === 'bottom'
-  /* the rail's own size once dragged; null = the `width` / `height` given */
   const [dragged, setDragged] = useState(null)
   const [resizing, setResizing] = useState(false)
-  /* THE SAME GRAB AS EVERY RAIL (his review 2026-10-25: *"why does bottom rail not have the same grab system as other
-   * rails?"*): the proximity-wake pill of the nav rails (`useGrabEdge`, `.kol-rail-grab`), on the edge that faces the
-   * page — a side rail's pill travels on y, a bottom or top rail's on x. It drew its own strip with a full-width wash
-   * from 2026-10-17 until then. */
   const grabRef = useRef(null)
   useGrabEdge(grabRef, { axis: vertical ? 'x' : 'y' })
   const startResize = (e) => {
@@ -247,7 +190,6 @@ function RailShell({
     e.preventDefault()
     const box = panelRef.current?.getBoundingClientRect()
     const start = { x: e.clientX, y: e.clientY, size: vertical ? box?.height ?? 0 : box?.width ?? 0 }
-    /* the inner edge faces the page: dragging toward the page grows a left/top rail, away grows right/bottom */
     const sign = side === 'left' || side === 'top' ? 1 : -1
     const move = (ev) => {
       const d = vertical ? ev.clientY - start.y : ev.clientX - start.x
@@ -262,8 +204,6 @@ function RailShell({
     window.addEventListener('pointermove', move)
     window.addEventListener('pointerup', up)
   }
-  /* the handle: `.kol-rail-grab` is the drawing (kol-animation.css), `--top` · `--bottom` · `--right` place it on the
-   * edge facing the page; `is-dragging` keeps the pill lit through the drag */
   const grab = resizable && (
     <span
       ref={grabRef}
@@ -276,9 +216,6 @@ function RailShell({
   )
   const push = mode === 'push'
 
-  /* Mount/slide state machine: `present` keeps the portal mounted through
-   * the exit slide; `shown` drives the transform/opacity classes. Reduced
-   * motion collapses both onto `open` — instant show/hide, no transform. */
   const [present, setPresent] = useState(open)
   const [shown, setShown] = useState(open)
 
@@ -290,7 +227,6 @@ function RailShell({
     }
     if (open) {
       setPresent(true)
-      // double rAF: let the off-screen position paint before sliding in
       let raf2
       const raf1 = requestAnimationFrame(() => {
         raf2 = requestAnimationFrame(() => setShown(true))
@@ -301,12 +237,10 @@ function RailShell({
       }
     }
     setShown(false)
-    const t = setTimeout(() => setPresent(false), 200) // matches duration-200
+    const t = setTimeout(() => setPresent(false), 200)
     return () => clearTimeout(t)
   }, [open, reduced])
 
-  // Escape closes; Tab is trapped inside the panel while open — while this is the TOP layer
-  // (`layerStack`: a sheet opened over the drawer owns the keyboard until it closes)
   const onCloseRef = useRef(onClose)
   onCloseRef.current = onClose
   useEffect(() => {
@@ -345,8 +279,6 @@ function RailShell({
     return () => { popLayer(layer); document.removeEventListener('keydown', onKey) }
   }, [open])
 
-  /* Body scroll-lock + focus in/out. Gated on `present` too so the panel
-   * exists before we focus it (it mounts one commit after `open` flips). */
   useEffect(() => {
     if (!(open && present) || push) return undefined
     lockScroll()
@@ -358,18 +290,13 @@ function RailShell({
     }
   }, [open, present, push])
 
-  /* the tier's width stands in for an absent `width` on a side rail; a bottom or top rail keeps its own height */
   const tierWidth = variant && !vertical && width == null ? `var(--kol-rail-w-${variant})` : undefined
   const extent = dragged ?? (vertical ? height : width ?? tierWidth)
-  /* the tier's padding, else the overlay inset — one variable the classes below read */
   const pad = { '--kol-pad-rail': variant ? `var(--kol-pad-rail-${variant})` : 'var(--kol-pad-overlay)' }
-  /* the edge that faces the page carries the border, on every side */
   const edgeCls = edge ? ({ left: 'border-r', right: 'border-l', top: 'border-b', bottom: 'border-t' })[side] : ''
-  /* a theme's edge line on a rail drawn without `edge` (plan-2026-12-06-media-kolbox 5.1): 0 unless the theme sets `--kol-rail-line-w` */
   const lineCls = ({ left: 'border-r-[length:var(--kol-rail-line-w,0px)]', right: 'border-l-[length:var(--kol-rail-line-w,0px)]', top: 'border-b-[length:var(--kol-rail-line-w,0px)]', bottom: 'border-t-[length:var(--kol-rail-line-w,0px)]' })[side]
 
   if (push) {
-    /* in the layout: the rail's size animates between 0 and its extent; its parent owns the row/column */
     const sizeStyle = vertical ? { height: open ? px(extent) ?? 'auto' : 0 } : { width: open ? px(extent) ?? 'auto' : 0 }
     return (
       <div
@@ -397,16 +324,11 @@ function RailShell({
     ? ''
     : `transition-transform duration-200 ease-out ${shown ? (vertical ? 'translate-y-0' : 'translate-x-0') : slideOut}`
   const place = vertical
-    /* no `w-full`: left and right 0 give the width, so a consumer's `left` offset (monitor's bottom rail beside its
-       sidebar) narrows the rail instead of pushing it past the viewport */
     ? `inset-x-0 ${side === 'bottom' ? 'bottom-0' : 'top-0'} max-h-full ${edgeCls}`
     : `inset-y-0 max-w-full ${side === 'right' ? 'right-0' : 'left-0'} ${edgeCls} ${extent == null ? 'w-full' : ''}`
-  /* padding per side (RailOverlay): a bottom rail clears the home bar at its foot; a top rail its notch */
   const safe = vertical
     ? (side === 'bottom' ? { paddingBottom: 'calc(var(--kol-pad-rail) + env(safe-area-inset-bottom, 0px))' } : { paddingTop: 'calc(var(--kol-pad-rail) + env(safe-area-inset-top, 0px))' })
     : undefined
-  /* with a `nav` the safe-area padding belongs to the padded stack, not the panel — else the nav column stops short of
-   * the rail's bottom edge (his review 2026-10-25: *"bottom rail sidebar border stop at padding? should go all the way down"*) */
   const size = vertical
     ? { ...(extent != null ? { height: px(extent) } : {}), ...(nav != null || grabber ? {} : safe) }
     : extent != null ? { width: px(extent) } : undefined
@@ -417,10 +339,6 @@ function RailShell({
   return createPortal(
     <>
       {backdrop && (
-        /* A BUTTON, not a div (OverlayScrimTapDismiss, 2026-09-01): iOS Safari
-         * does not bubble tap-clicks from non-interactive elements, so a div
-         * scrim's onClick never fires on a phone — the same line that broke
-         * the search overlay's dismiss. */
         <button
           type="button"
           aria-label="Close"
@@ -434,9 +352,7 @@ function RailShell({
         role="dialog"
         aria-modal="true"
         tabIndex={-1}
-        /* `edge` / `shadow` (SettingsPanelApproved, 2026-08-27): the approved settings
-         * drawer has neither — the sheet meets the page flat */
-        className={`fixed z-[200] flex ${grabber ? 'flex-col overflow-hidden rounded-t-[38px] bg-surface-secondary font-[family-name:var(--kol-font-family-sans)]' : `${nav != null ? 'flex-row' : 'flex-col p-[var(--kol-pad-rail)]'} bg-[var(--kol-rail-fill,var(--kol-surface-primary))]`} outline-none ${backdrop && shadow ? 'shadow-2xl' : ''} ${place} ${edge ? '' : lineCls} border-[color:var(--kol-rail-line,var(--kol-oq-08))] ${motionPanel} ${className}`}
+        className={`fixed z-[200] flex ${grabber ? 'flex-col overflow-hidden rounded-t-[38px] bg-surface-secondary font-[family-name:var(--kol-font-family-sans)]' : `${nav != null ? 'flex-row' : 'flex-col p-[var(--kol-pad-rail)]'} bg-[var(--kol-rail-fill,var(--kol-surface-primary))]`} outline-none ${backdrop && shadow ? 'shadow-[var(--kol-modal-shadow)]' : ''} ${place} ${edge ? '' : lineCls} border-[color:var(--kol-rail-line,var(--kol-oq-08))] ${motionPanel} ${className}`}
         style={{ ...size, ...pad, ...(grabber && dy ? { transform: `translateY(${dy}px)` } : {}), ...style }}
         data-bottom-rail={grabber || undefined}
       >
@@ -455,40 +371,19 @@ function RailShell({
         {grabber && <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>}
         {!grabber && (
         <div className={nav != null ? 'flex min-h-0 min-w-0 flex-1 flex-col p-[var(--kol-pad-rail)]' : 'contents'} style={nav != null ? safe : undefined}>
-        {/* closeSide="start": the reference sets the × glyph ~9px deeper than
-          * the label column's edge, with extra top air (both reference frames
-          * 2026-08-09 measure the same inset) */}
-        {/* 12 from the title line to the hairline (his rulings 2026-10-25: 24 → *"I would drop it to 16"* → *"thats too big. make 8px or 12px"*) */}
         <div className={`mb-3 flex items-center gap-4${closeSide === 'start' ? ' pt-3 pl-2' : ''}`}>
-          {/* closeSide="start" — the record-surface anatomy (reference frame,
-            * 2026-08-09): × leads, the header's actions sit at the far end. */}
           {closeSide === 'start' && (
-            /* bare glyph, no container (user 2026-08-09: "the X close icon
-             * does not need a container") — body ink at rest, emphasis on hover */
             <CloseButton onClick={onClose} size={closeSize} hover={closeHover} className="shrink-0" />
           )}
           {header != null && <div className="min-w-0 flex-1">{header}</div>}
-          {/* A NORMAL ICON BUTTON (user 2026-09-02: *"it should just be like a
-            * normal button with a close icon, its not new?"*). It carried
-            * `iconSize={14}` — kept in 2026-08-01 to preserve the glyph size the
-            * hand-rolled button before it happened to have — so the box sat at
-            * the md step's 32px around a glyph six under it, and it read as an
-            * oversized empty square. No override: the step sets both. */}
           {closeSide !== 'start' && (
             <CloseButton onClick={onClose} size={closeSize} hover={closeHover} className="ml-auto shrink-0" />
           )}
         </div>
-        {/* THE STANDARD HEADER's hairline (review 2, 2026-10-25): under the title line on every rail — the settings rail
-          * drew its own until now and the page rails had none. 24 under it, the same air a section divider gets
-          * (*"THEY SHOULD BOTH BE the same!"*) */}
         {header != null && <Divider className="mb-6" color="var(--kol-rail-rule, var(--kol-fg-08))" />}
         <div className="flex-1 overflow-y-auto pr-1" style={{ overflowAnchor: 'none' }}>
           {children}
         </div>
-        {/* THE FOOT IS A BAND (his review 2026-10-25, the nav rail's Settings foot as the model: *"why dont we do this for
-          * below on right rail … that would also solve the fixed footer and scrolling would clip there"*): the hairline
-          * runs the rail's full width, outside the scroller, so the content clips at the rule and the foot never moves —
-          * the Rail draws it, as it draws the header's; `SettingsFooter` and `RailFoot` draw no rule of their own */}
         {footer != null && <div className="kol-rail-foot shrink-0 -mx-[var(--kol-pad-rail)] border-t border-[color:var(--kol-rail-rule,var(--kol-oq-08))] px-[var(--kol-pad-rail)] pt-4">{footer}</div>}
         </div>
         )}

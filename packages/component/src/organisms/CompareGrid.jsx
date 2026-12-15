@@ -12,12 +12,9 @@ const GROUNDS = [
   { value: 'dark', label: 'Dark ground', icon: 'mode-toggle-01' },
   { value: 'light', label: 'Light ground', icon: 'brightness' },
 ]
-/* states are the consumer's words (monitor: same · redrawn · missing); shown capitalised, in the order
- * they first appear */
 const stateLabel = (s) => s.charAt(0).toUpperCase() + s.slice(1)
 const ACTUAL = 16
 
-/* a side is a node or a renderer `(ctx) => node`; ctx is `{ size, ground, guide }` */
 const draw = (side, ctx) => (typeof side === 'function' ? side(ctx) : side)
 
 function Side({ name, item, side, size, ground, guide, showActual }) {

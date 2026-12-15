@@ -65,7 +65,6 @@ export default function PrintBuyButton({
 
   const layoutClass = layout === 'stack' ? 'flex flex-col gap-3' : 'flex flex-row gap-3'
 
-  // No purchase path configured → safe default.
   if (!hasAnyOption) {
     return (
       <div className={className}>
@@ -80,7 +79,7 @@ export default function PrintBuyButton({
     <div className={`${layoutClass} ${className}`}>
       {hasPrimary && (
         <Button
-          tone="primary"
+          tone="accent"
           size={size}
           href={primaryUrl}
           target="_blank"

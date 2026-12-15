@@ -10,10 +10,8 @@ const SHORTCUTS = [
   { section: 'Page', items: [{ id: 'fm', label: 'Frontmatter', combo: 'F' }, { id: 'fold', label: 'Fold categories', combo: 'C' }] },
 ]
 
-/* The keyboard-shortcut sheet over its scrim; Esc or a click on the scrim closes it. */
 export default function ShortcutsOverlayPreview({ variant = 'overlay' }) {
   const [open, setOpen] = useState(true)
-  /* search (Folio on kolbox, 2026-11-22): the S sheet in the search modal, the sections as folds */
   if (variant === 'search') return (
     <div className="flex min-h-dvh items-center justify-center">
       <Button onClick={() => setOpen(true)}>Show shortcuts</Button>

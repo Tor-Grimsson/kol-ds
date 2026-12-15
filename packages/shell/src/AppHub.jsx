@@ -1,6 +1,4 @@
 import { useEffect, useMemo, useState } from 'react'
-/* THE TOGGLE IS THE HUB'S (user 2026-10-24): kol-framework's ThemeToggle with the Hub's props, drawn by HubSettingsRail
-   (`hubThemeToggle`) and used on the page tier too — no app passes a toggle. */
 import AppShell from './AppShell.jsx'
 import HubHome from './HubHome.jsx'
 import HubSettings from './HubSettings.jsx'
@@ -131,23 +129,16 @@ import { Avatar, CommandOverlay, MediaLibrary, ModalProvider, RAIL_PRESETS, Shor
  * own provider above it keeps working — `useModal` reads the nearest.
  */
 const SETTINGS_ROW = (path) => [{ icon: 'nav-settings', path, label: 'Settings' }]
-/* the foot's two sentinels (fxr's `#media` and `#sign-in`, made the Hub's) — a press opens, never routes */
 const MEDIA_PATH = '#media'
 const SIGN_IN_PATH = '#sign-in'
-/* the signed-in account row's glyph (HubAccountRow): a name no set ships, drawn by the rail's icon component as the
- * picture at the glyph's 20 when the user has one, else the outline `user` glyph (AccountRowNoPictureIsTheIcon, 2026-10-29 —
- * the initial disc read as a foreign icon set); a phone's pill and More draw the `user` glyph in its place */
 const ACCOUNT_GLYPH = '__hub-account'
-/* the drawer tier's Settings row — a sentinel too: it opens the drawer, it never routes */
 const SETTINGS_DRAWER = '#settings'
 
 const typing = (t) => t?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t?.tagName)
 const match = (label, q) => !q || String(label ?? '').toLowerCase().includes(q.toLowerCase())
 
-/* the Hub's toggle — HubSettingsRail's, so the page and the rail draw one */
 const toggle = hubThemeToggle
 
-/* the rail's rows: typed, text, or nothing — a `render` row is JSX and is dropped here with a warning */
 const railSections = (sections = []) => sections.map((s) => ({
   ...s,
   rows: (s.rows ?? []).filter((r) => { if (r.render && !r.type) { warnJsx('settings.sections[].render', 'Name the control: { type: "choice", options, value, onChange } or { type: "switch", on, onChange }.'); return false } return true }),
@@ -160,7 +151,6 @@ export default function AppHub(props) {
 
 function HubFrame({
   app = {},
-  /* the app's default theme (AppHubDefaultTheme, kol-mirror 2026-10-24): what reset and the toggle's system fall back to */
   defaultTheme,
   items = [],
   currentPath,
@@ -180,13 +170,10 @@ function HubFrame({
   shortcutsRailKey = 'S',
   masthead,
   shell,
-  /* `{ more: (defaults) => rows }` — the phone pill's More sheet, the app's edit of the Hub's rows (HubAppOwnsItsRows) */
   phoneNav: phoneNavEdit,
   children,
 }) {
-  /* `shell.foot`: the rail's pinned foot as the app edits it — the rest of `shell` is AppShell's */
   const { foot: footEdit, ...shellProps } = shell ?? {}
-  /* the app's keymap, then the rail keys (RailShortcutsAllFrames, 2026-11-04) — the sheet, ⌘K, Settings and the rail read one list */
   const shortcuts = [...appShortcuts, ...railShortcuts(shellProps.railKeys)]
   const [sheet, setSheet] = useState(false)
   const [rail, setRail] = useState(false)
@@ -194,19 +181,14 @@ function HubFrame({
   const [query, setQuery] = useState('')
   const [mediaOpen, setMediaOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
-  /* the walkthrough's open state lives here so the phone bar's More sheet can open it too */
   const [touring, setTouring] = useState(false)
-  /* the settings TIER: a page only when asked for, the drawer otherwise */
   const { page: settingsPage = false, filters: settingsFilters = false, ...settingsProps } = settings ?? {}
   const settingsDrawer = !!settings && !settingsPage
   const [settingsTab, setSettingsTab] = useState('settings')
   const account = signIn?.signedIn && signIn.account ? signIn.account : null
-  /* the sign-in column over Home (`signIn.form`) — closes when signing in lands */
   const [formOpen, setFormOpen] = useState(false)
   useEffect(() => { setFormOpen(false) }, [signIn?.signedIn])
   const modal = useModal()
-  /* THE DEFAULT THEME IS A ROOT ATTRIBUTE kol-framework's theme reads (`data-theme-default`): reset (`theme.clear()`)
-   * and the toggle's alt-click hand the page to it, not to the OS — a dark-first app stays dark on a light-mode Mac */
   const themeDefault = defaultTheme ?? app.defaultTheme
   useEffect(() => {
     if (!themeDefault) return undefined
@@ -214,17 +196,11 @@ function HubFrame({
     return () => { delete document.documentElement.dataset.themeDefault }
   }, [themeDefault])
   if (themeToggle != null) warnJsx('themeToggle', 'The Hub draws the theme toggle itself; drop the prop.')
-  /* the rail's tabs are HubSettingsRail's (Settings · Shortcuts · About · Docs); an app's `tabs` are not drawn — its rows
-   * belong under Settings (dev warns) */
   if (settingsDrawer && settings.tabs?.length) warnJsx('settings.tabs', 'The rail has no app tabs — put the rows under settings.sections.')
   if (settingsDrawer && settings.content != null) warnRailJsx('content')
   const railRows = settingsDrawer ? railSections(settings.sections) : []
-  /* SIGN IN ASKS IN THE DS DIALOG (review 2, § 5.2 — fxr's RailSignIn, verbatim copy): signed out, the password prompt —
-   * empty cancels — then `onPress(password)`; signed in, the sign-out confirm, then `onPress(null)` */
   const askSignIn = async () => {
     if (!signIn) return
-    /* SIGN IN CAN BE A PAGE (HubSignedOutGutterAndSeams, kol-fxr 2026-10-29 — frame C): every Sign in the Hub draws comes
-     * through here — the rail's foot row, the signed-out +, the phone's More — so one seam routes them all */
     if (!signIn.signedIn && signIn.form) {
       setFormOpen(true)
       if (!onHome) onNavigate?.(homePath)
@@ -235,7 +211,6 @@ function HubFrame({
       else onNavigate?.(signIn.page)
       return
     }
-    /* an account: signed in opens the profile; signed out asks email and password */
     if (signIn.user || signIn.onProfile || signIn.account) {
       if (signIn.signedIn) {
         if (signIn.onProfile) { signIn.onProfile(); return }
@@ -258,7 +233,6 @@ function HubFrame({
     if (pw) signIn.onPress?.(pw)
   }
 
-  /* ⌘K / Ctrl+K — the search modal, from any Hub page; never while typing */
   useEffect(() => {
     const onKey = (e) => {
       if (e.key.toLowerCase() !== 'k' || !(e.metaKey || e.ctrlKey) || e.shiftKey || e.altKey || e.repeat || typing(e.target)) return
@@ -269,7 +243,6 @@ function HubFrame({
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  /* `,` — the drawer tier's key (the page tier's is AppShell's, which routes); never while typing */
   useEffect(() => {
     if (!settingsDrawer) return undefined
     const onKey = (e) => {
@@ -281,7 +254,6 @@ function HubFrame({
     return () => window.removeEventListener('keydown', onKey)
   }, [settingsDrawer])
 
-  /* ⇧S — the keymap in the rail. Its own listener: the `S` listener ignores Shift, so the two never both fire */
   useEffect(() => {
     if (!shortcutsRailKey) return undefined
     const onKey = (e) => {
@@ -308,16 +280,11 @@ function HubFrame({
     return () => window.removeEventListener('keydown', onKey)
   }, [shortcutsKey])
 
-  /* the dev page is a dev server's only — a production build never routes it or draws its row */
   const devOn = !!dev && (dev.always || !!import.meta.env?.DEV)
   const devPath = dev?.path ?? '/dev'
   const { path: _dp, always: _da, ...devProps } = dev ?? {}
-  /* HOME'S BUTTONS ON A PHONE (user 2026-10-23: *"put new and walkthrough in the more button … crowded under the files"*):
-   * with the bar, New and Walkthrough ride the top of its More sheet on Home and the page's foot row goes; with the drawer
-   * (no More), they stay on the page */
   const barOn = ['bar', 'pill', 'floats'].includes(shell?.touch ?? RAIL_PRESETS.app.phone)
   const onHome = home && currentPath === homePath
-  /* the signed-in account as a row — Home's menu and the phone's More end on it (HomeMenuAccountRow) */
   const accountAction = signIn?.signedIn && (signIn.user || signIn.account || signIn.onProfile)
     ? { label: signIn.user?.name ?? 'Account', icon: 'user', avatar: signIn.user?.avatar, onPress: () => askSignIn() }
     : undefined
@@ -327,22 +294,13 @@ function HubFrame({
     ...(accountAction ? [accountAction] : []),
   ] : []
   const homeActions = onHome && barOn && typeof home.menu === 'function' ? home.menu(homeDefaults) ?? [] : homeDefaults
-  /* SIGNED OUT (HubHomeSignedOut, 2026-10-28): Home is the stage, no files; the desk's round + carries Sign in beside New File
-   * and Walkthrough; on a phone the pill is the app's chromes and More is the rail (frame A2) */
   const signedOutHome = onHome && (home.signedOut ?? (home.stage != null && !(home.files?.length)))
-  /* THE RAIL STARTS HIDDEN WHILE SIGNED OUT (HubSignedOutGutterAndSeams, kol-fxr 2026-10-29 — user: *"when you are signed out, we
-   * should have the rail already hidden"*): `home.railHidden` says it outright; unset, the signed-out Home hides it. `\` still
-   * brings it back, and signing in (the stage going) returns it — AppShell's `railHidden`, so no consumer hides it a frame late */
   const { railHidden: railHiddenOpt, ...homeData } = home ?? {}
   const railHidden = !!onHome && (railHiddenOpt ?? signedOutHome)
   const signInAction = signIn && !signIn.signedIn ? { label: 'Sign in', icon: 'user', onPress: () => askSignIn() } : undefined
-  /* the desk dock's ··· on the signed-out Home: the whole nav, as the phone's More lists it, each row pressing through `go` */
   const dockMore = () => [...rows, ...bottom.map((r) => ({ ...r, icon: r.icon === ACCOUNT_GLYPH ? 'user' : r.icon, foot: true }))]
     .map((r) => ({ ...r, onPress: r.onPress ?? (() => go(r.path)) }))
-  /* the Dev row closes the app's own rows — under Stage in monitor (HubDevChrome, kol-monitor 2026-10-18 — user:
-   * *"why did the dev tab move? it was fine where it was. below stage"*); Settings keeps the bottom alone */
   const rows = devOn ? [...items, { icon: 'code', path: devPath, label: 'Dev' }] : items
-  /* the pinned foot: Media, Sign in, Settings — each only when the app passes it */
   const bottomDefaults = [
     ...(media ? [{ icon: 'image', path: MEDIA_PATH, label: 'Media' }] : []),
     ...(signIn ? [signIn.signedIn && signIn.user
@@ -350,7 +308,6 @@ function HubFrame({
       : { icon: signIn.signedIn ? 'cloud' : 'user', path: SIGN_IN_PATH, label: signIn.signedIn ? 'Signed in' : 'Sign in' }] : []),
     ...(settings ? SETTINGS_ROW(settingsDrawer ? SETTINGS_DRAWER : settingsPath) : []),
   ]
-  /* an app's row may press rather than route (`onPress`): it travels the rail as a sentinel path, and `go` presses it */
   const pressed = {}
   const asRows = (list) => (list ?? []).map((r, i) => {
     if (r.path || !r.onPress) return r
@@ -359,9 +316,7 @@ function HubFrame({
     return { ...r, path }
   })
   const bottom = typeof footEdit === 'function' ? asRows(footEdit(bottomDefaults)) : bottomDefaults
-  /* the phone bar lists Home as a tab — the rail draws it as the mark, the bar has no mark */
   const barItems = [...(home ? [{ icon: 'home-01', path: homePath, label: 'Home' }] : []), ...rows, ...bottom.map((r) => (r.icon === ACCOUNT_GLYPH ? { ...r, icon: 'user' } : r))]
-  /* the rail's glyphs, with the account's avatar where its row is */
   const user = signIn?.signedIn ? signIn.user : null
   const railIcon = useMemo(() => {
     if (!user) return iconComponent
@@ -371,7 +326,6 @@ function HubFrame({
       return user.avatar ? <Avatar src={user.avatar} alt="" size="xs" /> : <Base name="user" {...rest} />
     }
   }, [iconComponent, user?.name, user?.avatar]) // eslint-disable-line react-hooks/exhaustive-deps
-  /* the two sentinels open, everything else routes — the rail, the bar, ⌥-digits and ⌘K all come through here */
   const go = (path, ...rest) => {
     if (path === MEDIA_PATH) { setMediaOpen(true); return }
     if (path === SIGN_IN_PATH) { askSignIn(); return }
@@ -389,15 +343,12 @@ function HubFrame({
         ? <HubDev storageKey={`kol-dev-tab:${app.name ?? 'app'}`} {...devProps} />
         : children
 
-  /* ⌘K's rows: Files, Pages, Shortcuts — the pages are the rail as drawn, mark first */
   const pages = [...(home ? [{ icon: 'home-01', path: homePath, label: 'Home' }] : []), ...rows, ...bottom]
     .map((r) => ({ id: `page:${r.path}`, label: r.label, group: 'Pages', icon: r.icon, path: r.path }))
   const files = (home?.files ?? []).map((f) => ({ id: `file:${f.id}`, label: f.name, group: 'Files', icon: 'file', file: f }))
   const keymap = shortcuts.filter((s) => shortcutInScope(s, currentPath))
   const suggestions = [
     ...files, ...pages,
-    /* every Shortcuts fold starts OPEN, as the S sheet's do (review 2, § 6.1 — *"search still says expand all … should say
-     * collapse all and be already expanded"*): the footer reads Collapse all on open */
     ...keymap.map((s) => ({ id: `cat:${s.section}`, label: s.section, group: 'Shortcuts', open: true, items: (s.items ?? []).map((it, i) => ({ id: it.id ?? `${i}:${it.label}`, label: it.label, hint: it.combo ?? it.keys, keepOpen: true })) })),
   ]
   const results = [
@@ -431,8 +382,6 @@ function HubFrame({
       settingsPath={settingsPage ? settingsPath : undefined}
       settingsKey={settingsPage ? ',' : undefined}
       navKeys
-      /* THE RAIL IS THE `app` PRESET (2026-10-24) and the phone nav is its shape — the pill; `shell={{ touch: 'drawer' }}`
-       * still gets the drawer, `shell={{ rail }}` another rail */
       rail="app"
       touch={RAIL_PRESETS.app.phone}
       masthead={masthead}
@@ -440,19 +389,12 @@ function HubFrame({
       {...shellProps}
     >
       {page}
-      {/* THE SHEET IS THE ⌘K MODAL WITH NO FIELD (ShortcutsOverlayCategories, kol-monitor 2026-10-18 — user: *"I said
-        * no search, I didnt say DONT USE THE FUCKIN MODAL OVERLAY"*): this page's sections as categories under
-        * "Shortcuts", each drilling in to its keys; `S` toggles, Esc closes; ⇧S is the rail's. Reverses 0.68.0's swap. */}
       <CommandOverlay open={sheet} mode="shortcuts" shortcuts={shortcuts} currentPath={currentPath} onClose={() => setSheet(false)} />
-      {/* ⌘K — the same overlay in search mode over Files, Pages and Shortcuts */}
       <CommandOverlay open={search} suggestions={suggestions} results={results} query={query} onQueryChange={setQuery} onSelect={pick} onClose={closeSearch} placeholder="Search files, pages and shortcuts" selectLabel="Open" />
       {rail && <ShortcutsOverlay variant="rail" shortcuts={shortcuts} currentPath={currentPath} onClose={() => setRail(false)} />}
-      {/* the Media row's door — the picker mirror opens (kol-mirror App.jsx:280; review 2, § 5.1: *"incorrect media, did
-        * you not look at mirror"*): the column browser with the preview pane, Cancel and Use, over the consumer's client */}
       {media && (
         <MediaLibrary variant="picker" open={mediaOpen} client={media.client} accept={media.accept} onClose={() => setMediaOpen(false)} onSelect={(url, meta) => { setMediaOpen(false); media.onSelect?.(url, meta) }} />
       )}
-      {/* THE RAIL tier — studio-hub's, the template: HubSettingsRail (lifted out of here for kol-workshop, 2026-10-29) */}
       {(settingsDrawer || account) && (
         <HubSettingsRail
           open={settingsOpen}

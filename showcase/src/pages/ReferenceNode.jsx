@@ -35,7 +35,6 @@ export default function ReferenceNode() {
     )
   }
 
-  // Outbound: what this node's own source file derives from.
   const outbound = Object.entries(composition)
     .filter(([file]) => stem(file) === name && /(^|\/)packages\/[^/]+\/src\//.test(file))
     .flatMap(([, list]) => list)
@@ -58,25 +57,11 @@ export default function ReferenceNode() {
               {[5, 4, 3, 2, 1].filter((s) => byStar[s]).map((s) => `${byStar[s]}×${s}★`).join(' · ')}
               {' — '}a 5★ dependent is a near-copy and will break; a 1★ dependent loses one element.
             </p>
-            {/* THE DS Table, not a hand-rolled one. The first cut wrote its own
-              * `<table className="kol-table">` inside an `overflow-x-auto` div —
-              * on a page whose entire subject is "what did you reuse". It also
-              * cost the cell roles: the header ran together as `★usesfile` and
-              * the counts touched the paths. The Table caps itself, so the
-              * wrapper div goes too. */}
             <Table
               width="column"
               caption={`Files that depend on ${node.name}, by star weight`}
               columns={[
-                /* The documented cell roles carry their own padding. `-text` is
-                 * the default nowrap body cell. An earlier pass here invented
-                 * `kol-table-cell-copy`, which no rule defines, so those cells
-                 * rendered unpadded and the counts touched the paths. */
                 { accessor: 'stars', header: '★', sortable: true, className: 'kol-table-cell-text text-right' },
-                /* Sentence case, like every other header in References.jsx
-                 * (`Edges`, `Node`, `Kind`, `Defined in`). These two were the
-                 * only lowercase headers in the repo — one page's table
-                 * disagreeing with its own sibling. */
                 { accessor: 'uses', header: 'Uses', sortable: true, className: 'kol-table-cell-text text-right' },
                 { accessor: 'file', header: 'File', sortable: true, className: 'kol-table-cell-text' },
               ]}

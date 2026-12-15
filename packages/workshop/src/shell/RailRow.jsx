@@ -40,9 +40,6 @@ import { NavRow } from '@kolkrabbi/kol-component'
  * @param {boolean}  [sub]      nested depth (h3 under h2)
  */
 
-/* THE ROW IS KOL'S NavRow (plan-2026-12-08-ds-owns-the-ui 5.2, 2026-12-09). It used to assemble its own class string
- * (`shell-nav-item kol-mono-14`), so the rail's look was painted on per skin. This part keeps what is its own: which
- * element the row is, and which row is the open page (`NavLink`'s exact match, read here from the location). */
 export default function RailRow({ to, href, onClick, active = false, icon, trailing, sub = false, onNavigate, children, className = '' }) {
   const { pathname } = useLocation()
   const clean = (p) => p.replace(/\/$/, '') || '/'
@@ -50,8 +47,6 @@ export default function RailRow({ to, href, onClick, active = false, icon, trail
   const cls = `shell-rail-row ${sub ? 'pl-6!' : ''} ${className}`.trim()
   if (to) return <NavRow href={to} linkComponent={Link} icon={icon} label={children} count={trailing} selected={selected} onClick={onNavigate} className={cls} />
   if (href) {
-    /* a link that leaves the site opens a new tab, as the body's do (render-tokens, 2026-10-02);
-       hash and same-site links stay in it (2026-10-05, kol-website) */
     const external = /^https?:\/\//.test(href) ? { target: '_blank', rel: 'noreferrer' } : null
     return <NavRow href={href} icon={icon} label={children} count={trailing} selected={active} onClick={onNavigate} className={cls} {...external} />
   }

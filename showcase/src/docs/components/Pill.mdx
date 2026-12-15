@@ -4,11 +4,12 @@ export const meta = {
   title: "Pill",
   type: "reference",
   status: "active",
-  updated: "2026-07-30",
+  updated: "2026-12-13",
   tags: [
     "domain/components",
     "domain/components/atoms",
     "domain/tags",
+    "family/core",
     "pattern/display",
   ],
   description: "A static label chip.",
@@ -44,6 +45,10 @@ Pill wearing the wrong name), [Badge](/components/badge) is system status or
 a count. Defaults follow the standing laws: `primary` (the grey fill —
 nothing defaults to outline) and `sm` (chip law). The variant vocabulary is
 Button's: `primary` / `secondary` / `inverse`.
+
+**One build with Tag** (2026-12-13): a Pill is a Tag with no handler and no `#`. Its face, fill, corner (6) and
+height are Tag's, so it follows the Style as Tag does; on Kolbox every size is the control's 24. Its label is drawn
+as typed, and it does not change under the pointer.
 
 ## Props
 

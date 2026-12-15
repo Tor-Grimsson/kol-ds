@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-icons`
 - **Category:** flat
-- **Real-world usages found:** 102 across 49 files in 4 apps
-- **Weighted inbound:** 160★ across 49 edges — 1×5★ · 11×4★ · 37×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-website`
+- **Real-world usages found:** 83 across 38 files in 4 apps
+- **Weighted inbound:** 127★ across 38 edges — 2×5★ · 9×4★ · 27×3★
 - **Used in:** kol-branding, kol-foundry, kol-fxr, kol-website
+- **Drawn by:** ActionButton, AlignmentGrid, AppCarousel, AppFloatNav, AppItemMenuProvider, Avatar, Badge, ButtonGrip, ButtonSplit, Card, CardFeatureItem, CatalogSearch and 165 more, which reach kol-atlas, kol-chess, kol-hq, kol-mirror, kol-monitor
 
 ## Who depends on this
 
@@ -12,19 +15,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 5 | 3 | `kol-website/apps/foundry/src-c/components/sections/blocks/SectionCardItem.jsx` |
 | 5 | 3 | `kol-website/apps/web/src/components/sections/blocks/SectionCardItem.jsx` |
 | 4 | 11 | `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx` |
-| 4 | 7 | `kol-fxr/src/docs/DocsPage.jsx` |
 | 4 | 5 | `kol-branding/packages/kol-styleguide/src/ColorLab.jsx` |
 | 4 | 5 | `kol-website/apps/web/src/components/workshop/docs/DocumentationReader.jsx` |
+| 4 | 4 | `kol-website/apps/metric/src/dashboard/Behaviours.jsx` |
 | 4 | 3 | `kol-branding/packages/kol-styleguide/src/DocumentLibrary.jsx` |
 | 4 | 3 | `kol-branding/packages/kol-styleguide/src/IconBrowser.jsx` |
-| 4 | 3 | `kol-fxr/src/docs/Blocks.jsx` |
-| 4 | 3 | `kol-fxr/src/editor/params/Timeline.jsx` |
-| 4 | 3 | `kol-fxr/src/typelab/LeftBar.jsx` |
-| 4 | 3 | `kol-fxr/src/typelab/StrokePanel.jsx` |
-| 4 | 3 | `kol-fxr/src/typelab/views/InfoBoxes.jsx` |
-| … | | _37 more_ |
+| 4 | 3 | `kol-website/apps/web/src/components/sections/foundry/TypefacePageNextKol.jsx` |
+| 4 | 3 | `kol-website/apps/web/src/components/ui/ImageLightbox.jsx` |
+| 4 | 3 | `kol-website/apps/web/src/components/workshop/WorkshopChrome.jsx` |
+| 3 | 2 | `kol-branding/fixtures/media-fixture/src/FileFormats.jsx` |
+| … | | _26 more_ |
 
 ## Import
 
@@ -56,10 +59,10 @@ From `kol-foundry/tg-tools/kol-typelab/src/pages/Home.jsx`:
 <IconLoader name={NAV.find(([id]) => id === section)[1]} size={40} />
 ```
 
-From `kol-fxr/src/docs/Blocks.jsx`:
+From `kol-fxr/src/typelab/RailSections.jsx`:
 
 ```jsx
-<IconLoader name={f.icon} size={18} className="text-text" />
+<IconLoader name={state === 'drawn' ? 'bezier' : 'pen-nib'} size={10} />
 ```
 
 From `kol-branding/packages/kol-deck/src/SlideInspector.jsx`:

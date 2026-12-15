@@ -1,43 +1,5 @@
-/**
- * kol-animation.css — THE MOTION SHEET (user ruling 2026-08-28: "shouldn't we
- * localise animation to its own css?" — the rule he had given before and that
- * every agent agreed to and none of us carried out).
- *
- * WHY ONE FILE. Motion is read as a SET: you tune the underline, the reveal and
- * the zoom in one sitting. Until this file it was spread across four component
- * sheets — and the five `prefers-reduced-motion` blocks were the tell, each one
- * written by whoever happened to be in that file. Nobody could see the estate's
- * motion whole, so nobody could keep it consistent.
- *
- * WHAT LIVES HERE
- *   · every `@keyframes` in the system (the gate below enforces it)
- *   · every NAMED motion class — a class whose whole job is to move something
- *   · every `prefers-reduced-motion` block
- *   · the JS mirror of these numbers is `@kolkrabbi/kol-component/utilities/motion.js`
- *     (gsap tweens and framer springs read the same durations and curves)
- *
- * WHAT DOES NOT. A bare `transition:` inside a component's own rest rule —
- * `.kol-btn`'s background-color, `.kol-card`'s border-color. Pulling those out
- * means two rules for one selector, and two rules for one selector drift; the
- * rest rule owns its own easing. Named animations move, per-property easing stays.
- *
- * THE GATE: `scripts/validate-motion.mjs` (the 23rd) fails any `@keyframes`
- * declared outside this file, so the sheet cannot rot back into four.
- *
- * Imported LAST by both entries (kol-theme.css and kol-core.css), so a motion
- * class out-ranks the component chrome it moves.
- */
 
-/* ═════════════════════════════════════════════════════════════════════
- * KEYFRAMES — all of them, wherever they are used
- * ═════════════════════════════════════════════════════════════════════ */
 
-/* The chess pack's four. RENAMED on the way in (2026-08-28): they were `pulse`,
- * `fadeIn`, `numberTick` and `lineDraw` — unprefixed globals, against the
- * `kol-*` namespace law, and a keyframe name is global no matter which file
- * declares it. In one pack's sheet that was a latent collision; in the shared
- * motion sheet it would be a live one, since every app loads this file. Their
- * users in kol-components-chess.css move with them. */
 @keyframes kol-chess-pulse {
   0%, 100% {
     opacity: 1;
@@ -83,14 +45,6 @@
   to   { opacity: 1;   transform: none; }
 }
 
-/* ═════════════════════════════════════════════════════════════════════
- * NAMED MOTION — a class whose whole job is to move something
- * ═════════════════════════════════════════════════════════════════════ */
-
-/* ─────────────────────────────────────────────────────────────────────
- * ContentCollection — src/organisms/ContentCollection.jsx (2026-08-15)
- * The enter stagger the collection owns; cards never animate themselves.
- * Delay is set per item inline; the curve is the house token. */
 .kol-collection-item {
   animation: kol-collection-in 300ms var(--kol-ease-house) both;
 }
@@ -100,13 +54,6 @@
   to   { opacity: 1; transform: none; }
 }
 
-/* Link underline — the animated hover affordance: draws in left→right on
- * hover/focus, retracts right→left on leave (transform-origin swap, not a
- * fade). Line is currentColor so it rides the text at any scale. Minted from
- * kol-website's animations.css (NavLinkUnderline, 2026-08-12); DS version
- * adds :focus-visible parity and reduced-motion handling.
- * Thickness knob: --kol-link-underline-size (2px default — fine at mono-14,
- * a heading-01 link may want 3px). */
 .kol-link-underline {
   position: relative;
 }
@@ -133,14 +80,6 @@
   }
 }
 
-/* The ROLL mechanics — .kol-roll (ComponentTailwindSourceTrap, 2026-08-12).
- * These were Tailwind utilities emitted in ThemeToggle's JSX (overflow-hidden,
- * transition-transform, duration-500, ease-in-out) — and Tailwind never scans
- * node_modules, so any consumer without the @source lines got a SILENTLY
- * static glyph: visible, clickable, no travel, no coin-roll, no error.
- * A component's own moving parts live HERE, in the CSS it ships — the
- * consumer's scanner owes it nothing. Widths/transforms stay inline in JSX
- * (they are per-render geometry, not chrome). */
 .kol-roll {
   position: relative;
   display: inline-block;
@@ -156,10 +95,6 @@
   transition: transform 500ms ease-in-out;
 }
 
-/* ContentCard `reveal` (TypefaceCardAndRow, kol-website 2026-08-27 — the
- * shipped TypefaceLibraryItem's hover, verbatim): the plate and the media
- * fade OUT, the reveal node fades IN, all 300ms on the house curve. Keyed
- * on the card root, only when it carries a reveal (`has-reveal`). */
 .kol-card.has-reveal .kol-card-plate,
 .kol-card.has-reveal .kol-card-canvas-media,
 .kol-card.has-reveal .kol-card-reveal {
@@ -183,31 +118,6 @@
   .kol-card.has-reveal .kol-card-reveal { transition: none; }
 }
 
-/* ─────────────────────────────────────────────────────────────────────
- * ContentCard `back` — the second cover (AppCardBackCover, kol-monitor
- * 2026-10-24: a patch card's cover is the patch's OUTPUT now, and the rack
- * it was built on is still worth seeing — "both on one card: the output in
- * front and the rack revealed on hover"). Hover and keyboard focus reveal
- * it; `selected` is never read, so the selected state does not move. The
- * card root names the treatment in `data-back`; the three are on the
- * open-questions page (round 17) for the user's pick:
- *
- *   flip-image  the media turns — the print flip's turn (0.4s ease-out,
- *               preserve-3d, perspective 1000) with a real back face; the
- *               plate and the corner controls stay put
- *   flip-card   the whole card turns; the back fills it, bare
- *   hover       the back CUTS in over the front — a swap, never an
- *               opacity crossfade (user: "not fade")
- *
- * Touch has no hover and gets nothing: the front is the card. Reduced
- * motion drops the turn's transition, so both flips become the cut.
- * ───────────────────────────────────────────────────────────────────── */
-/* THE WHOLE CARD TURNS (AppCardWholeFlip, kol-monitor 2026-10-24 — user: *"it doesnt truly flip the card, there is
- * still the background that remains"*): `flip-card`'s attributes ride a TURNER around the card root, so the root — its
- * ground included — is the front face and nothing stays behind; `flip-image` and `hover` still mark the root. The
- * reveal is OPT-IN: hover (and keyboard focus) turn a card only under `data-back-hover` (*"hover flips card? default
- * off"*), and `data-flipped` turns it on the consumer's word (*"make the cards flip on a shortcut"*) — a page turns
- * every card on a key. The turn is monitor's: 450ms ease, both faces backface-hidden, never a timed visibility. */
 [data-back] .kol-card-turn-inner {
   position: relative;
 }
@@ -245,34 +155,8 @@
   [data-back^="flip"] .kol-card-turn-inner { transition: none; }
 }
 
-/* ─────────────────────────────────────────────────────────────────────
- * ContentMedia — the hover zoom
- *
- * A state the house serves on image-led cards: the artwork creeps up
- * inside its own frame while the frame holds still. ContentMedia already
- * clips, so the scale has something to push against — without that
- * overflow the image just grows out of the card.
- *
- * Keyed off the CARD's hover, not the media's, because the whole tile is
- * the affordance; hovering the caption must zoom too. Transform only —
- * it is the one property that scales without relayout, and a wall of
- * these must not thrash the grid.
- *
- * 1.06 and 600ms, deliberately slow and small: a zoom you can SEE
- * happening reads as a photograph breathing; a fast one reads as a
- * glitch.
- * ───────────────────────────────────────────────────────────────────── */
-/* THE TARGET IS THE WRAPPER'S CHILD, WHATEVER IT IS (CatalogCardFrameAndZoom,
- * kol-website 2026-08-28): a catalog card whose media is an SVG glyph on a
- * specimen plate resolves `zoom` true and got the class, the transition and no
- * motion while this named img/video. Everything but the ring hairline. */
 .kol-media-zoom > :not(.kol-media-ring) {
   transition: transform 600ms var(--kol-ease-house);
-  /* THE ANCHOR IS THE CONSUMER'S (ContentMediaFocusBinding, kol-monitor
-   * 2026-08-27): `--kol-media-focus`, bound once on a repo's :root, is where
-   * the image pins for the fit (ContentMedia natural / compact read the same
-   * token, default top left) and from where the zoom grows. Unset = center,
-   * today's value. Monitor binds `top left`. */
   transform-origin: var(--kol-media-focus, center);
 }
 
@@ -280,17 +164,11 @@
   .group:hover .kol-media-zoom > :not(.kol-media-ring) {
     transform: scale(1.06);
   }
-  /* the HERO step (StackCardHover, 2026-08-27 — user: "that is TOO MUCH
-   * ZOOM"): 1.06 on a ~1500px featured thumb is 90px of travel where the
-   * 500px list thumbs move 30. 1.02 on the hero is the same pixel travel.
-   * `ListingCard size="hero"` wears it; ContentMedia takes zoom="hero". */
   .group:hover .kol-media-zoom.is-hero > :not(.kol-media-ring) {
     transform: scale(1.02);
   }
 }
 
-/* ContentMedia `fade` — the image fades in on load (PrintGridCard's 500ms,
- * carried to ContentCard print 2026-08-27). Opacity only; no relayout. */
 .kol-media-fade {
   opacity: 0;
   transition: opacity 500ms var(--kol-ease-house);
@@ -299,16 +177,6 @@
   opacity: 1;
 }
 
-/* ─────────────────────────────────────────────────────────────────────
- * ContentText — the title dim (StackCardHover, 2026-08-27)
- *
- * The article card's title dims to 70% on card hover, the way ListingCard's
- * always has (`group-hover:opacity-70`, 200ms) — so the featured hero and
- * the filtered cards under it hover the same way (user: "shouldn't it also
- * do it to the cards in the content filter?"). Keyed off the CARD / ROW
- * root, not any `.group` ancestor. ContentText stamps the hook on the
- * article title in both forms.
- * ───────────────────────────────────────────────────────────────────── */
 .kol-content-title-dim {
   transition: opacity 200ms var(--kol-ease-house);
 }
@@ -334,20 +202,6 @@
 .kol-card-feature-visual {
   transition: transform 300ms ease;
 }
-/* THE AMOUNT IS THE ARTWORK'S, NOT THE CARD'S (CardFeatureZoomScale,
- * kol-website 2026-08-31). `1.03` was hardcoded here with no prop and no token:
- * a good number on a dense photographic visual and INVISIBLE on a sparse one.
- * Same component, same set, same page — line-art specimens on a white ground
- * showed nothing at 3% while dark UI screenshots beside them read correctly.
- * The card publishes `--kol-card-feature-zoom` from its `zoom` prop; 1.03 is
- * the fallback, so nothing moves for anyone who does not set it. */
-/* ONE TREATMENT, TWO WAYS IN (CardSetInViewAttention, kol-website 2026-08-31).
- * `data-attention` is stamped by the card when it holds the viewport's centre on
- * a coarse pointer, and it is added to the SAME rule the hover uses rather than
- * given rules of its own — two parallel sets would drift, and the whole reason
- * this state exists is that variance was already costing more than the
- * behaviour. On a phone a card is an anchor: a tap navigates, so hover was never
- * reachable and the zoom simply never fired. */
 .kol-card-feature:hover .kol-card-feature-visual,
 .kol-card-feature[data-attention] .kol-card-feature-visual {
   transform: scale(var(--kol-card-feature-zoom, 1.03));
@@ -358,14 +212,6 @@
   .kol-card-feature[data-attention] .kol-card-feature-visual { transform: none; }
 }
 
-/* Media hover zoom — opt-in via `mediaHover` (SectionSplit ruling, 2026-08-15).
- * The brief named "media hover treatment owned by the component", and named the
- * defect: kol-website's HomeFoundry hover had been silently broken for months
- * because each hand-built section re-decided it. Same numbers and the same
- * reduced-motion guard as the CardFeatureItem zoom (CardFeatureHoverZoom,
- * 2026-08-12) — one motion vocabulary, not two. Motion chrome is DS CSS, never
- * a JSX utility (the ComponentTailwindSourceTrap law). The frame's own
- * overflow-hidden + radius clip the scale. */
 .kol-feature-split-visual.is-hoverable > :first-child,
 .kol-section-split-visual.is-hoverable > :first-child {
   transition: transform 300ms ease;
@@ -383,24 +229,6 @@
   .kol-section-split-visual.is-hoverable:hover > :first-child { transform: none; }
 }
 
-/* ═════════════════════════════════════════════════════════════════════
- * THE GRAB PILL — the rail's resize edge (RailFlatGrabOpen, kol-mirror
- * 2026-08-28; kol-r2b2's pill, brought over as it is there — user: "make it
- * like it is in kol-r2b2, it has animation and gsap").
- *
- * The 8px strip straddles the rail's right border so the pill's centre IS the
- * line: in a 48px border-box the 1px border sits at x 47–48, centre 47.5, so
- * the strip is offset `right: -3.5px`. Along the line it follows
- * `--kol-rail-grab-y`, tweened from JS (the marks and the tween live in
- * kol-component's `utilities/motion.js`, GRAB); `clamp()` holds it half its own
- * length from either end so it stops flush, never past.
- *
- * Fine and long — it should read as a thickening of the line, not a tab stuck
- * to it. (This said "longer and finer than the ColumnBrowser's 3 × 32" until
- * 2026-09-02; that handle takes the same 0.125 × 4.5rem now.) The fade is long and
- * unhurried at BOTH ends on a symmetric in-out: an ease-out popped the first
- * 20 % and crawled the rest, which the user read as a jerk.
- * ═════════════════════════════════════════════════════════════════════ */
 .kol-rail-grab {
   position: absolute;
   top: 0;
@@ -423,7 +251,6 @@
   opacity: 0;
   transition: opacity 1800ms cubic-bezier(0.45, 0, 0.55, 1) 400ms, background-color 500ms ease;
 }
-/* `is-near` = the pointer is within 20px of the line (JS, hysteresis at 40) */
 .kol-rail-grab.is-near::before,
 .kol-rail-grab.is-dragging::before { opacity: 1; transition-delay: 40ms; }
 .kol-rail-grab:hover::before,
@@ -433,9 +260,6 @@
   .kol-rail-grab::before { transition: none; }
 }
 
-/* THE LINE VARIANT (2026-10-01, `useDragResize({ variant: 'line' })`) — no pill: the whole edge
- * lights up under the pointer and while dragging, the way an editor's pane border does. A
- * double-click toggles the rail; the cursor is the same `col-resize`. */
 .kol-rail-grab--line::before {
   top: 0;
   translate: -50% 0;
@@ -447,13 +271,8 @@
 .kol-rail-grab--line:hover::before,
 .kol-rail-grab--line:focus-visible::before,
 .kol-rail-grab--line.is-dragging::before { opacity: 1; background: var(--kol-oq-96); transition-delay: 0ms; }
-/* near is not enough for a line — it lights on the edge itself, not 20px out */
 .kol-rail-grab--line.is-near:not(:hover):not(.is-dragging):not(:focus-visible)::before { opacity: 0; }
 
-/* A HORIZONTAL EDGE wears the same pill, turned (his review 2026-10-25: *"why does bottom rail not have the same grab
- * system as other rails?"* — `Rail resizable` drew a full-width wash until then). `--top` is a bottom rail's handle on
- * its top edge, `--bottom` a top rail's on its bottom edge; the pill travels on x (`useGrabEdge({ axis: 'x' })`,
- * `--kol-rail-grab-x`), held half its length from either end as the vertical one is. */
 .kol-rail-grab--top,
 .kol-rail-grab--bottom {
   top: auto;
@@ -474,93 +293,57 @@
   height: 0.125rem;
 }
 
-/* A RIGHT-HAND RAIL's handle sits on its LEFT edge, facing the page (2026-09-30 — the modifier
- * EditorShell has stamped since 0.x, `kol-rail-grab--${side}`, had no rule, so a right rail's pill
- * sat on its outer edge; the workshop shell's right rail needs the same). */
 .kol-rail-grab--right { right: auto; left: -3.5px; }
 
-/* The ColumnBrowser's two handles wear the SAME pill (BrowsePageRulingsAndSeams,
- * kol-r2b2 2026-09-02, user ruling) — `useGrabEdge` drives both. Their geometry
- * and placement differ and stay with the component in
- * kol-components-molecules.css (the strips sit INSIDE the border they grab, and
- * there are two axes); only the reduced-motion cut belongs here, with every
- * other one. The 08-28 note on the rail's pill — "Longer and finer than the
- * ColumnBrowser's 3 × 32" — is stale: they are the same 0.125 × 4.5rem now. */
 @media (prefers-reduced-motion: reduce) {
   .kol-column-browser-resize-x::before,
   .kol-column-browser-resize-y::before { transition: none; }
 }
 
-/* ═════════════════════════════════════════════════════════════════════
- * SCROLL ENTRANCE — the reveal family (promoted from kol-website's
- * apps/web/src/styles/animations.css, 2026-08-28, on the user's "it's good to
- * localise it"; that file's own header had marked it a DS candidate since
- * 2026-07-28, and it was itself vendored from the elder @kol/ui).
- *
- * A consumer's IntersectionObserver adds `.is-visible`; the class is the whole
- * API. `--kol-reveal-delay` staggers a group without a rule per child.
- *
- * The bare `.reveal*` names are kept as ALIASES beside the `kol-*` ones: they
- * are live in dozens of kol-website call sites and renaming them would be a
- * migration the promotion does not need. New code takes the prefixed name —
- * `.reveal` is exactly the sort of word a consumer's own stylesheet also owns.
- * ═════════════════════════════════════════════════════════════════════ */
-.kol-reveal, .reveal {
+.reveal {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 600ms var(--kol-ease-house), transform 600ms var(--kol-ease-house);
   transition-delay: var(--kol-reveal-delay, var(--reveal-delay, 0s));
 }
-/* the group step: a shorter travel and a default 1s beat, so a set of children
- * arrives after the block that introduces them */
 .kol-reveal-group, .reveal-group {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 600ms var(--kol-ease-house), transform 600ms var(--kol-ease-house);
   transition-delay: var(--kol-reveal-delay, var(--reveal-delay, 1s));
 }
-/* the diagonal assembly: 40px in from the side AND 32 up, so a row of blocks
- * converges rather than sliding in parallel */
-.kol-reveal-from-left, .reveal-from-left {
+.reveal-from-left {
   opacity: 0;
   transform: translate(-40px, 32px);
   transition: opacity 700ms var(--kol-ease-house), transform 700ms var(--kol-ease-house);
   transition-delay: var(--kol-reveal-delay, var(--reveal-delay, 0s));
 }
-.kol-reveal-from-right, .reveal-from-right {
+.reveal-from-right {
   opacity: 0;
   transform: translate(40px, 32px);
   transition: opacity 700ms var(--kol-ease-house), transform 700ms var(--kol-ease-house);
   transition-delay: var(--kol-reveal-delay, var(--reveal-delay, 0s));
 }
-.kol-reveal.is-visible, .reveal.is-visible,
-.kol-reveal-group.is-visible, .reveal-group.is-visible,
-.kol-reveal-from-left.is-visible, .reveal-from-left.is-visible,
-.kol-reveal-from-right.is-visible, .reveal-from-right.is-visible {
+.reveal.is-visible,
+.kol-reveal-group.is-visible,
+.reveal-group.is-visible,
+.reveal-from-left.is-visible,
+.reveal-from-right.is-visible {
   opacity: 1;
   transform: translate(0, 0);
 }
 @media (prefers-reduced-motion: reduce) {
-  .kol-reveal, .reveal,
-  .kol-reveal-group, .reveal-group,
-  .kol-reveal-from-left, .reveal-from-left,
-  .kol-reveal-from-right, .reveal-from-right {
+  .reveal,
+.kol-reveal-group,
+.reveal-group,
+.reveal-from-left,
+.reveal-from-right {
     opacity: 1;
     transform: none;
     transition: none;
   }
 }
 
-/* ═════════════════════════════════════════════════════════════════════
- * AnimatedTitle — the word's rest state (promoted 2026-08-28, same pass).
- *
- * The DS has shipped `atoms/AnimatedTitle.jsx` for months while the CSS its
- * words start from lived in kol-website: the component queried `.animatedWord`
- * and set `opacity: 0` on nothing, so outside that one app the title rendered
- * static and visible with no error. A component whose motion is in a consumer
- * is not shipped. GSAP animates FROM this state; reduced motion skips the
- * tween entirely (the hook), which is why the fallback below is not optional.
- * ═════════════════════════════════════════════════════════════════════ */
 .kol-animated-word, .animatedWord {
   opacity: 0;
   transform: translate3d(150vw, 3.125rem, 0) rotateY(-45deg) rotateX(15deg);
@@ -570,28 +353,6 @@
   .kol-animated-word, .animatedWord { opacity: 1; transform: none; }
 }
 
-/* ═════════════════════════════════════════════════════════════════════
- * THE FLOAT FAMILY'S MOTION (FloatActionStatesAndMotion, kol-website
- * 2026-11-04 — user: *"everything is very.. quick, not smooth"*). CSS only,
- * no gsap: every number is a `--kol-float-*` token (kol-design-tokens.css),
- * and the `motion` prop on the float pieces and FloatLayout retunes or zeroes
- * them per app (`floatMotion`, kol-component's utilities/motion.js).
- *
- *   .kol-float-motion   a float card (the + card, RailTrigger's card,
- *                       RailFlyout, the float search modal): fades in from
- *                       `--kol-float-enter-scale`, `--kol-float-enter-shift`
- *                       off its trigger's side (`data-side`), and out the
- *                       same way under `data-exit` before it unmounts
- *   .kol-float-fade     opacity only (the search modal's scrim)
- *   .kol-float-rail     NavRailFloat: expand and collapse ease the width,
- *                       the new rows fade in; `is-entering` / `is-exiting`
- *                       is FloatLayout's show and hide (the width opens from
- *                       and closes to 0, so a pushed page eases with it)
- *   .kol-float-turn     the + turning 45° into the × (`is-open`) and back
- *
- * `scale` and `translate` are the individual properties, so they compose
- * with floating-ui's positioning `transform` instead of replacing it.
- * ═════════════════════════════════════════════════════════════════════ */
 @keyframes kol-float-in {
   from { opacity: 0; scale: var(--kol-float-enter-scale); translate: var(--kol-float-from, 0 var(--kol-float-enter-shift)); }
 }
@@ -605,16 +366,14 @@
 
 .kol-float-motion { animation: kol-float-in var(--kol-float-duration) var(--kol-float-ease) both; transform-origin: top center; }
 .kol-float-motion[data-exit] { animation-name: kol-float-out; pointer-events: none; }
-/* from the trigger's side: a card left of its button grows out of the button's edge, and so on round */
 .kol-float-motion[data-side="left"] { --kol-float-from: var(--kol-float-enter-shift) 0; transform-origin: right top; }
 .kol-float-motion[data-side="right"] { --kol-float-from: calc(-1 * var(--kol-float-enter-shift)) 0; transform-origin: left top; }
 .kol-float-motion[data-side="bottom"] { --kol-float-from: 0 calc(-1 * var(--kol-float-enter-shift)); transform-origin: left top; }
-.kol-float-motion[data-side="top"] { --kol-float-from: 0 var(--kol-float-enter-shift); transform-origin: left bottom; } /* backwards, not both: a held width would mute the expand/collapse transition after */
+.kol-float-motion[data-side="top"] { --kol-float-from: 0 var(--kol-float-enter-shift); transform-origin: left bottom; }
 
 .kol-float-turn > * { transition: rotate var(--kol-float-duration) var(--kol-float-ease); }
-.kol-float-turn.is-open > * { rotate: 45deg; } /* the glyph's wrapper, not the svg: Icon re-renders its svg */
+.kol-float-turn.is-open > * { rotate: 45deg; }
 
-/* a float's rows and slots ease their hover on the same clock as its buttons */
 .kol-more-sheet-float button,
 .kol-rail-flyout button{
   transition: background-color var(--kol-float-duration) var(--kol-float-ease), color var(--kol-float-duration) var(--kol-float-ease);

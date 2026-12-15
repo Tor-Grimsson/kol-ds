@@ -3,7 +3,6 @@ import { ReadingNotes } from '@kolkrabbi/kol-component'
 
 export const stage = 'hug'
 
-/* the selected highlight and its note — the Notes side of ReadingPanel */
 export default function ReadingNotesPreview() {
   const [note, setNote] = useState('The intervals matter as much as the arrivals. A thought to take into the next chapter.')
   return (

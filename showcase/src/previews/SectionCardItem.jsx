@@ -2,8 +2,6 @@ import { SectionCardItem } from '@kolkrabbi/kol-component'
 
 export const stage = 'lg'
 
-/* ReactNode visual path — inline line-art that inherits the theme foreground
- * via currentColor (the same effect the `.svg` mask branch gives a URL). */
 const Glyph = (
   <svg
     viewBox="0 0 48 48"
@@ -18,8 +16,6 @@ const Glyph = (
   </svg>
 )
 
-/* String visual path — a self-contained data-URI (renders through <img>
- * object-cover; not `.svg`-suffixed so it is NOT the mask branch). */
 const gradient =
   'data:image/svg+xml;utf8,' +
   encodeURIComponent(
@@ -29,16 +25,21 @@ const gradient =
       '</linearGradient></defs><rect width="320" height="200" fill="url(#g)"/></svg>'
   )
 
-/* text-only: no `visual` = a title + description tile with the .feature-card frame and hover */
 export default function SectionCardItemPreview() {
+  return (
+    <div className="flex flex-col md:flex-row gap-8 w-full">
+      <SectionCardItem title="Ligatures" description="Contextual and discretionary ligatures for improved readability" className="flex-1" />
+    </div>
+  )
+}
+
+export function examples() {
   return (
     <div className="flex w-full flex-col gap-8">
     <div className="flex flex-col md:flex-row gap-8 w-full">
-      <SectionCardItem title="Ligatures" description="Contextual and discretionary ligatures for improved readability" className="flex-1" />
       <SectionCardItem title="Designer" description="Tor Grimsson" icon="foundation" className="flex-1" />
     </div>
     <div className="flex w-full flex-col gap-6 md:h-72 md:flex-row">
-      {/* Node visual + header icon, static (no href) */}
       <SectionCardItem
         title="Design tokens"
         icon="grid"
@@ -46,7 +47,6 @@ export default function SectionCardItemPreview() {
         description="Themeable primitives, one source of truth."
       />
 
-      {/* Image visual + external link (opens new tab, brighter hover border) */}
       <SectionCardItem
         title="Documentation"
         icon="book-open"
@@ -57,7 +57,6 @@ export default function SectionCardItemPreview() {
         backgroundColor="bg-surface-secondary"
       />
 
-      {/* No visual → the text-only tile (no 96px icon fallback since 0.97.0) */}
       <SectionCardItem
         title="Iconography"
         icon="scribble"

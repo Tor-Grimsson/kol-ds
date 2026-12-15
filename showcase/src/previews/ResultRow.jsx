@@ -2,7 +2,6 @@ import { ResultRow } from '@kolkrabbi/kol-workshop'
 
 export const stage = 'md'
 
-/* One row; the variant rides the toolbar picker (open questions Round 2, 2026-09-30). */
 export const variants = ['underline', 'wash']
 
 export default function ResultRowPreview({ variant = 'underline' }) {

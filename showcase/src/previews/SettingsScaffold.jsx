@@ -1,5 +1,5 @@
 import { SettingsScaffold } from '@kolkrabbi/kol-shell'
-import { LabeledControlSection, SettingsRow, ToggleSwitch } from '@kolkrabbi/kol-component'
+import {LabeledControlSection, SettingsRow, ToggleSwitch } from '@kolkrabbi/kol-component'
 
 export const frame = 620
 
@@ -8,7 +8,6 @@ const TABS = [
   { value: 'about', label: 'About', title: 'About', subtitle: 'Version and source' },
 ]
 
-/* The settings page scaffold: a masthead, the filter row, then the scrolling body the app writes. */
 export default function SettingsScaffoldPreview() {
   return (
     <SettingsScaffold

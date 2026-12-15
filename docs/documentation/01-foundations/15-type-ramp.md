@@ -3,7 +3,7 @@ title: Type ramp
 type: reference
 status: draft
 created: 2026-11-14
-updated: 2026-12-06
+updated: 2026-12-13
 description: The size ramp and its styles
 aliases:
   - type-ramp
@@ -473,7 +473,7 @@ Tight are narrower than Special Gothic's narrowest at every weight in use; Tight
 
 ### Every Right Grotesk use in the packages
 
-One row per `font-family` in `packages/` that resolves to Right Grotesk (43, the `@font-face` declarations left out).
+One row per `font-family` in `packages/` that resolves to Right Grotesk (39, the `@font-face` declarations left out).
 Weight is the rule's own; "inherited" takes the element's (400 under the theme's preflight).
 
 | Token | Cut | Weight | Class | Where | Under the switch |
@@ -488,15 +488,11 @@ Weight is the rule's own; "inherited" takes the element's (400 under the theme's
 | `--kol-font-family-sans-compact` | Compact | 500 | `.kol-doc-section-title` | `theme/kol-type-roles.css:57` | Special Gothic, width 81.7 under `-widths` |
 | `--kol-font-family-sans-compact` | Compact | 500 | `.kol-card-title` | `theme/kol-type-roles.css:277` | Special Gothic, width 81.7 under `-widths` |
 | `--kol-font-family-sans-narrow` | Narrow | inherited | `.board-playback__title` | `theme/kol-components-chess.css:365` | Special Gothic, width 75 under `-widths` |
-| `--kol-font-family-sans-narrow` | Narrow | inherited | `.board-playback__value` | `theme/kol-components-chess.css:432` | Special Gothic, width 75 under `-widths` |
 | `--kol-font-family-sans-narrow` | Narrow | inherited | `.board-playback__avatar-name` | `theme/kol-components-chess.css:540` | Special Gothic, width 75 under `-widths` |
-| `--kol-font-family-sans-narrow` | Narrow | inherited | `.analysis-table__result` | `theme/kol-components-chess.css:600` | Special Gothic, width 75 under `-widths` |
 | `--kol-font-family-sans-narrow` | Narrow | 600 | `.chess-hero-metric__value` | `theme/kol-components-chess.css:760` | Special Gothic, width 75 under `-widths` |
 | `--kol-font-family-sans-narrow` | Narrow | inherited | `.chess-hero__title` | `theme/kol-components-chess.css:820` | Special Gothic, width 75 under `-widths` |
 | `--kol-font-family-sans-narrow` | Narrow | 600 | `.chess-hero__value` | `theme/kol-components-chess.css:835` | Special Gothic, width 75 under `-widths` |
 | `--kol-font-family-sans-narrow` | Narrow | 600 | `.chess-hero__side-value` | `theme/kol-components-chess.css:949` | Special Gothic, width 75 under `-widths` |
-| `--kol-font-family-sans-narrow` | Narrow | inherited | `.chess-donut-chart__title` | `theme/kol-components-chess.css:1075` | Special Gothic, width 75 under `-widths` |
-| `--kol-font-family-sans-narrow` | Narrow | 600 | `.chess-stacked-bar-chart__title` | `theme/kol-components-chess.css:1209` | Special Gothic, width 75 under `-widths` |
 | `--kol-font-family-sans-tight` | Tight | 500 | `.kol-sans-display-01` | `theme/kol-typography.css:905` | Special Gothic, width 75 under `-widths` |
 | `--kol-font-family-sans-tight` | Tight | 500 | `.kol-sans-display-02` | `theme/kol-typography.css:912` | Special Gothic, width 75 under `-widths` |
 | `--kol-font-family-sans-tight` | Tight | 500 | `.kol-sans-display-03` | `theme/kol-typography.css:919` | Special Gothic, width 75 under `-widths` |

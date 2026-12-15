@@ -18,24 +18,19 @@ import { parseBarrelExports, isComponentName, folderOf } from './lib/parse-barre
 const HERE = dirname(fileURLToPath(import.meta.url))
 const REPO = join(HERE, '..')
 import { DEV, consumerRoots, SKIP_DIRS } from './lib/consumer-roots.mjs'
+import { FAMILY_BY_NAME } from '../showcase/src/nav/families.js'
+const ORIGINS = JSON.parse(readFileSync(new URL('../showcase/src/usage/component-origins.json', import.meta.url), 'utf8'))
 
-// --- consumer roots: the real KOL use cases (exclude this repo + the seeds) ---
-// kind 'group' = each child folder is its own app; kind 'app' = the root is the app.
-// Since 2026-12-06: every kol-* repo beside this one (scripts/lib/consumer-roots.mjs).
 const ROOT_DEFS = consumerRoots('extract-usage')
 const ROOTS = ROOT_DEFS.map((r) => r.abs)
 
-
 const CODE_RE = /\.(jsx|tsx|js|ts)$/
 
-// --- the component registry: EVERY package barrel, via the shared parser -------
-// (scripts/lib/parse-barrel.mjs — same enumeration as the showcase roster and
-// the validate:roster CI gate, so the three can never disagree.)
 const registry = []
 {
   const pkgsDir = join(REPO, 'packages')
-  for (const dir of readdirSync(pkgsDir)) {
-    const src = join(pkgsDir, dir, 'src')
+  for (const dir of [...readdirSync(pkgsDir), 'showcase']) {
+    const src = dir === 'showcase' ? join(REPO, 'showcase/src/specimen') : join(pkgsDir, dir, 'src')
     if (!existsSync(join(src, 'index.js'))) continue
     const files = {}
     const collect = (d) => {
@@ -46,20 +41,20 @@ const registry = []
       }
     }
     collect(src)
-    const pkg = JSON.parse(readFileSync(join(pkgsDir, dir, 'package.json'), 'utf8')).name
+    const pkg = dir === 'showcase' ? 'showcase' : JSON.parse(readFileSync(join(pkgsDir, dir, 'package.json'), 'utf8')).name
     for (const e of parseBarrelExports(files)) {
       if (!isComponentName(e.name)) continue
+      if (registry.some((r) => r.name === e.name)) continue
       const cat = folderOf(e.src) || (dir === 'framework' ? 'framework' : 'flat')
-      registry.push({ name: e.name, pkg, category: cat, src: e.src })
+      registry.push({ name: e.name, pkg, category: cat, src: e.src,
+        file: (dir === 'showcase' ? 'showcase/src/specimen/' : `packages/${dir}/src/`) + e.src.replace(/^\.\//, '') })
     }
   }
 }
 
-// non-component exports we don't hunt for as JSX tags
 const NON_JSX = new Set(['ModalProvider', 'PopoverPanel'])
-const components = registry.filter((c) => /^[A-Z]/.test(c.name) && !NON_JSX.has(c.name))
+const components = registry.filter((c) => /^[A-Z]/.test(c.name))
 
-// --- walk consumer files -------------------------------------------------------
 function* walk(dir) {
   let entries
   try { entries = readdirSync(dir) } catch { return }
@@ -76,7 +71,6 @@ function* walk(dir) {
 const files = []
 for (const root of ROOTS) for (const f of walk(root)) files.push(f)
 
-// app label = the project folder for the consuming app
 function appOf(file) {
   for (const r of ROOT_DEFS) {
     if (!file.startsWith(r.abs + '/')) continue
@@ -87,14 +81,12 @@ function appOf(file) {
   return basename(dirname(file))
 }
 
-// --- match JSX usage -----------------------------------------------------------
 function snippetsFor(name, text) {
   const found = []
   const tag = new RegExp(`<${name}\\b`, 'g')
   let m
   while ((m = tag.exec(text)) && found.length < 40) {
     const start = m.index
-    // self-closing or open tag end
     const selfClose = text.slice(start).match(new RegExp(`^<${name}\\b[\\s\\S]*?/>`))
     let snip
     if (selfClose) {
@@ -103,7 +95,8 @@ function snippetsFor(name, text) {
       const paired = text.slice(start).match(new RegExp(`^<${name}\\b[\\s\\S]*?</${name}>`))
       snip = paired ? paired[0] : (text.slice(start).match(new RegExp(`^<${name}\\b[^>]*>`)) || ['<' + name + '>'])[0]
     }
-    if (snip.length <= 700) found.push(snip.trim())
+    if (snip.length > 700) snip = (text.slice(start).match(new RegExp(`^<${name}\\b[^>]{0,300}>?`)) || ['<' + name + '>'])[0]
+    found.push(snip.trim())
   }
   return found
 }
@@ -113,9 +106,6 @@ const results = new Map(components.map((c) => [c.name, {
   edges: [], weighted: 0,
 }]))
 
-// One record per consuming FILE, so an edge can be weighted by how much of that
-// file the component carries. `count` alone cannot do this: 40 usages spread over
-// 40 files is a different dependency from 40 usages in one wrapper.
 const fileEdges = new Map()
 
 for (const file of files) {
@@ -123,7 +113,7 @@ for (const file of files) {
   try { text = readFileSync(file, 'utf8') } catch { continue }
   const app = appOf(file), rel = relative(DEV, file)
   for (const c of components) {
-    if (!text.includes('<' + c.name)) continue
+    if (NON_JSX.has(c.name) || !text.includes('<' + c.name)) continue
     const snips = snippetsFor(c.name, text)
     if (!snips.length) continue
     const r = results.get(c.name)
@@ -136,20 +126,6 @@ for (const file of files) {
   }
 }
 
-// --- star weighting ------------------------------------------------------------
-// An edge is (consuming file -> KOL component), and it exists only because the
-// file USES the component: changing or deleting the component changes or breaks
-// the file. That is the derivation test, and it is why two sibling tokens can
-// never edge to each other — neither uses the other.
-//
-// Weights are COMPUTED from what the walk already collected. Nothing is declared
-// and nothing is asked of an author; a self-rated graph looks authoritative while
-// lying. A hand-set value belongs in frontmatter, where sync-mdx-frontmatter.mjs
-// already guarantees the author's value wins and the disagreement is reported.
-//
-//   5  the file's ONLY KOL component, used 3+ times — a near-copy or thin wrapper
-//   4  used 3+ times alongside others
-//   3  used once or twice
 const starsFor = (uses, sole) => (uses >= 3 ? (sole ? 5 : 4) : 3)
 
 for (const [file, rec] of fileEdges) {
@@ -164,16 +140,11 @@ for (const [file, rec] of fileEdges) {
 }
 for (const r of results.values()) r.edges.sort((a, b) => b.stars - a.stars || b.uses - a.uses)
 
-// --- internal composition: which KOL component uses which -----------------------
-// The consumer walk above deliberately excludes this repo, because `count` means
-// "real-world usage in the apps" and must keep meaning that. But the design
-// system's own composition is the other half of the graph — Modal uses Button —
-// and nothing was recording it. Kept in a SEPARATE field so no existing number moves.
 const internalRoots = [join(REPO, 'packages'), join(REPO, 'showcase')].filter(existsSync)
 const internalFiles = []
 for (const root of internalRoots) for (const f of walk(root)) internalFiles.push(f)
 
-const outbound = new Map()   // source file (repo-relative) -> [{ target, uses, stars }]
+const outbound = new Map()
 for (const file of internalFiles) {
   let text
   try { text = readFileSync(file, 'utf8') } catch { continue }
@@ -181,7 +152,7 @@ for (const file of internalFiles) {
   const self = basename(file).replace(/\.\w+$/, '')
   const uses = new Map()
   for (const c of components) {
-    if (c.name === self) continue                    // a file is not its own dependent
+    if (c.name === self || NON_JSX.has(c.name)) continue
     if (!text.includes('<' + c.name)) continue
     const n = snippetsFor(c.name, text).length
     if (n) uses.set(c.name, n)
@@ -198,25 +169,46 @@ for (const file of internalFiles) {
   outbound.set(rel, list.sort((a, b) => b.stars - a.stars || b.uses - a.uses))
 }
 
-// pick the 5 most informative, app-diverse, deduped examples
+const definedIn = new Map()
+for (const c of components) if (c.file) (definedIn.get(c.file) || definedIn.set(c.file, []).get(c.file)).push(c.name)
+const hosts = new Map(components.map((c) => [c.name, new Set()]))
+for (const [file, names] of definedIn) {
+  if (names.length < 2) continue
+  let text
+  try { text = readFileSync(join(REPO, file), 'utf8') } catch { continue }
+  for (const x of names) if (snippetsFor(x, text).length) for (const y of names) if (y !== x) hosts.get(x).add(y)
+}
+for (const [file, list] of outbound) for (const { target } of list) for (const y of definedIn.get(file) || []) if (y !== target) hosts.get(target)?.add(y)
+for (const r of results.values()) {
+  const seen = new Set(), reach = new Set(), queue = [...(hosts.get(r.name) || [])]
+  while (queue.length) {
+    const y = queue.shift()
+    if (seen.has(y) || y === r.name) continue
+    seen.add(y)
+    for (const a of results.get(y)?.apps || []) if (!r.apps.has(a)) reach.add(a)
+    for (const z of hosts.get(y) || []) queue.push(z)
+  }
+  r.via = [...(hosts.get(r.name) || [])].sort()
+  r.appsVia = [...reach].sort()
+}
+
 function pickExamples(cands) {
-  const score = (c) => (/\w=[{"']/.test(c.code) ? 3 : 0)        // has real props
-    + (c.code.includes('\n') ? 1 : 0)                            // multi-line (children)
-    + (c.code.length >= 50 && c.code.length <= 480 ? 2 : 0)      // readable size
-    - (/\.\.\.\s*\/?>/.test(c.code) ? 3 : 0)                     // penalise <X ... /> placeholders
+  const score = (c) => (/\w=[{"']/.test(c.code) ? 3 : 0)
+    + (c.code.includes('\n') ? 1 : 0)
+    + (c.code.length >= 50 && c.code.length <= 480 ? 2 : 0)
+    - (/\.\.\.\s*\/?>/.test(c.code) ? 3 : 0)
   const ranked = [...cands].sort((a, b) => score(b) - score(a))
   const out = [], seen = new Set(), apps = new Set()
   for (const pass of [1, 2]) for (const c of ranked) {
     if (out.length >= 5) break
     if (seen.has(c.code)) continue
-    if (pass === 1 && apps.has(c.app)) continue   // first pass: one per app for diversity
+    if (pass === 1 && apps.has(c.app)) continue
     out.push(c); seen.add(c.code); apps.add(c.app)
   }
   return out
 }
 for (const r of results.values()) r.examples = pickExamples(r.candidates)
 
-// --- emit ---------------------------------------------------------------------
 const usageDocs = join(REPO, 'showcase/src/usage/components')
 const showcaseUsage = join(REPO, 'showcase/src/usage')
 mkdirSync(usageDocs, { recursive: true })
@@ -229,11 +221,15 @@ for (const r of sorted) {
   const apps = [...r.apps].sort()
   const entry = {
     name: r.name, pkg: r.pkg, category: r.category,
+    family: FAMILY_BY_NAME[r.name]?.[0] ?? null,
+    origin: ORIGINS[r.name]?.source ?? null,
     count: r.count, apps, files: r.files.size,
+    appsVia: r.appsVia, via: r.via.slice(0, 20),
+    tags: [...(FAMILY_BY_NAME[r.name] ? [`family/${FAMILY_BY_NAME[r.name][0].toLowerCase().replace(/\s+/g, '-')}`] : []), ...apps.map((a) => `used-by/${a}`)],
     weighted: r.weighted,
-    internal: r.internal || 0,        // weighted inbound from inside the design system
+    internal: r.internal || 0,
     src: r.src,
-    edgeCount: r.edges.length,        // the true total; `edges` below is capped for file size
+    edgeCount: r.edges.length,
     edges: r.edges.slice(0, 60),
     examples: r.examples,
   }
@@ -245,10 +241,14 @@ for (const r of sorted) {
   md.push('')
   md.push(`- **Package:** \`${r.pkg}\``)
   md.push(`- **Category:** ${r.category}`)
+  md.push(`- **Family:** ${entry.family ?? '—'}`)
+  md.push(`- **Tags:** ${entry.tags.map((t) => `\`${t}\``).join(' ')}`)
+  if (entry.origin) md.push(`- **Origin:** \`${entry.origin}\``)
   md.push(`- **Real-world usages found:** ${r.count} across ${r.files.size} files in ${apps.length} apps`)
   md.push(`- **Weighted inbound:** ${r.weighted}★ across ${r.edges.length} edges`
     + (r.edges.length ? ` — ${[5, 4, 3].filter((s) => byStar[s]).map((s) => `${byStar[s]}×${s}★`).join(' · ')}` : ''))
   md.push(`- **Used in:** ${apps.length ? apps.join(', ') : '— (no consumer usage found)'}`)
+  if (r.via.length) md.push(`- **Drawn by:** ${r.via.slice(0, 12).join(', ')}${r.via.length > 12 ? ` and ${r.via.length - 12} more` : ''}${r.appsVia.length ? `, which reach ${r.appsVia.join(', ')}` : ''}`)
   md.push('')
   if (r.edges.length) {
     md.push(`## Who depends on this`)
@@ -286,9 +286,6 @@ for (const r of sorted) {
 }
 
 writeFileSync(join(showcaseUsage, 'usage-index.json'), JSON.stringify(index, null, 2))
-// Outbound: what each design-system file DERIVES FROM. This is the side the
-// `reuses:` frontmatter is written from — a component declares what it reused,
-// not who reused it.
 writeFileSync(join(showcaseUsage, 'composition-index.json'),
   JSON.stringify(Object.fromEntries([...outbound].sort()), null, 2))
 
@@ -299,8 +296,6 @@ console.log(`emitted: showcase/src/usage/components/*.md (${index.length})  +  s
 console.log('\ntop 15 by usage:')
 for (const e of sorted.slice(0, 15)) console.log(`  ${String(e.count).padStart(5)}  ${e.name.padEnd(18)} ${e.apps.size} apps`)
 
-// Law 3 — high reference = canon — on arithmetic. The bar is 3x the median rather
-// than a fixed number, so it moves with the repo instead of ageing into a lie.
 const weights = index.map((e) => e.weighted).filter(Boolean).sort((a, b) => a - b)
 if (weights.length) {
   const median = weights[Math.floor(weights.length / 2)]

@@ -23,8 +23,7 @@ import { flow, frontmatter, paginateInDocument, printHtml, footLine, toDocxBlob,
  * @param {string}   markdown       the starting document (kol-docs markdown, frontmatter `title`)
  * @param {Array}    templates      `[{ id, label, sheets: [html] }]` — finished A4 boards (1190 × 1684), printed as they are
  */
-const ZOOM = 0.42 // a 1190px sheet at ~500px on screen
-/* a template sheet may be a whole HTML document (the stationery boards are): its styles and body, without the document */
+const ZOOM = 0.42
 const sheetBody = (h) => {
   if (!/<body[\s>]/i.test(h)) return h
   const styles = (h.match(/<style[\s\S]*?<\/style>/gi) ?? []).join('')
@@ -46,7 +45,6 @@ export default function PrintStudio({ studio = {}, logoSvg = '', logoPngUrl, met
   const frameRef = useRef(null)
   const template = templates.find((t) => t.id === layout)
 
-  /* the document: flow → pages, cut in this browser by the CLI's own script */
   const { doc } = useMemo(() => (md.trim() ? flow(md, meta, studio) : { doc: '', html: '' }), [md, meta, studio])
   useEffect(() => {
     if (template || !md.trim()) { setPages([]); return }
@@ -58,7 +56,6 @@ export default function PrintStudio({ studio = {}, logoSvg = '', logoPngUrl, met
   const printable = template
     ? `<!doctype html><meta charset="utf-8"><title>${template.label}</title><style>@page{size:A4;margin:0}html{zoom:0.6665}body{margin:0}.sheet{width:1190px;height:1684px;overflow:hidden;break-after:page}</style>${template.sheets.map((h) => `<section class="sheet">${sheetBody(h)}</section>`).join('')}`
     : printHtml(pages, { title: doc, studio, logoSvg, foot })
-  /* on screen: the same document at a reading zoom, the sheets on a grey desk */
   const preview = printable.replace('html{zoom:0.6665}body{margin:0}', `html{zoom:${ZOOM}}body{margin:0;padding:24px 0;background:#d4d4d8}.sheet{margin:0 auto 24px;box-shadow:0 4px 24px rgba(0,0,0,.25)}`)
   const sheetCount = template ? template.sheets.length : pages.length
 

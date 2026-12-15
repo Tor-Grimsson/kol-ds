@@ -8,8 +8,6 @@
 const DAY = 86400000
 const now = Date.now()
 
-/* 30 days of traffic — win = new, draw = returning, loss = bounced
- * (the chess program's field naming, kept verbatim). */
 const dailyVisits = Array.from({ length: 30 }, (_, i) => {
   const wave = Math.sin(i / 4.2) * 18 + (i % 7 === 5 || i % 7 === 6 ? -22 : 0)
   const win = Math.max(14, Math.round(52 + wave + (i % 5) * 3))
@@ -136,7 +134,6 @@ export const DEMO = {
   },
 }
 
-/* Per-host summaries for the hero HostSummaryCards (/api/metrics-summary shape). */
 export const DEMO_HOST_SUMMARY = {
   'kolkrabbi.io': { visitors: '3,201', visitorsDelta: '+9%', trend: [38, 42, 51, 47, 58, 61, 55, 66, 72, 64, 78, 81] },
   'brand.kolkrabbi.io': { visitors: '842', visitorsDelta: '+21%', trend: [8, 11, 9, 14, 17, 15, 21, 24, 22, 28, 31, 29] },

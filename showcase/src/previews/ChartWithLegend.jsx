@@ -2,7 +2,6 @@ import { ChartWithLegend, Sparkline } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'md'
 
-// Inline fixture — two series and their totals; the second chart keeps the row, empty.
 export default function ChartWithLegendPreview() {
   return (
     <div className="flex flex-col gap-10 w-full max-w-[560px]">
@@ -12,6 +11,13 @@ export default function ChartWithLegendPreview() {
       ]}>
         <Sparkline data={[3, 5, 4, 8, 6, 9, 12, 10]} />
       </ChartWithLegend>
+    </div>
+  )
+}
+
+export function examples() {
+  return (
+    <div className="flex flex-col gap-10 w-full max-w-[560px]">
       <ChartWithLegend><Sparkline data={[3, 5, 4, 8, 6, 9, 12, 10]} /></ChartWithLegend>
     </div>
   )

@@ -2,8 +2,6 @@ import { useState } from 'react'
 import { RailSwitcher } from '@kolkrabbi/kol-component'
 import { IconIdentity } from '@kolkrabbi/kol-identity'
 
-/* the narrow rail at the far left that switches spaces: the mark, a divider, the spaces, the foot rows. The mark is the
- * host's own, passed through `mark` (the slot) */
 const SPACES = [
   { value: 'home', icon: 'home-01', label: 'Home' },
   { value: 'file', icon: 'file', label: 'File' },

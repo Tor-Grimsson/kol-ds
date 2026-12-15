@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 7 across 7 files in 3 apps
-- **Weighted inbound:** 21★ across 7 edges — 7×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-website`
+- **Real-world usages found:** 14 across 14 files in 3 apps
+- **Weighted inbound:** 42★ across 14 edges — 14×3★
 - **Used in:** kol-atlas, kol-branding, kol-website
+- **Drawn by:** Dialog, MenuFloat, MenuFloatRows, ModalDialog, ModalProvider, RailFloat, which reach kol-chess, kol-foundry, kol-fxr, kol-hq, kol-mirror, kol-monitor
 
 ## Who depends on this
 
@@ -17,8 +20,14 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-atlas/apps/workspace/src/App.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/manual/App.jsx` |
 | 3 | 1 | `kol-branding/apps/workspace/src/App.jsx` |
-| 3 | 1 | `kol-website/apps/web/src/components/sections/foundry/FoundryNextHome.jsx` |
-| 3 | 1 | `kol-website/apps/web/src/components/sections/foundry/TypefacePageNext.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src/FoundryNextHome.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src/TypefacePageNext.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src/pages/FontsInUse.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src/pages/InfoPage.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src-a/FoundryNextHome.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src-a/TypefacePageNext.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src-a/pages/FontsInUse.jsx` |
+| … | | _2 more_ |
 
 ## Import
 

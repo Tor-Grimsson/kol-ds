@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
+- **Family:** Media
+- **Tags:** `family/media` `used-by/kol-mirror` `used-by/kol-website`
+- **Origin:** `kol-r2b2 on kol-component 0.100.1`
 - **Real-world usages found:** 2 across 2 files in 2 apps
 - **Weighted inbound:** 6★ across 2 edges — 2×3★
 - **Used in:** kol-mirror, kol-website
+- **Drawn by:** AppItemMenuProvider, HubSettings, HubSettingsRail, MediaInspector, SettingsSections, ShortcutsOverlay, which reach kol-atlas, kol-branding, kol-fxr, kol-hq, kol-monitor
 
 ## Who depends on this
 

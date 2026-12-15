@@ -2,7 +2,6 @@ import { SectionHeader, IconFrame, Dropdown } from '@kolkrabbi/kol-component'
 
 export const stage = 'full'
 
-/* every slot filled: an IconFrame leading, a Dropdown trailing */
 export default function SectionHeaderPreview() {
   return (
     <SectionHeader

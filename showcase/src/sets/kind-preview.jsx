@@ -13,13 +13,6 @@ export const meta = {
 }
 export const stage = 'full'
 
-/* "where we can view properly" — asked three times (DocPageAndKindShowcase,
- * kol-r2b2 2026-08-27). One row per kind: the object, its column preview (the
- * `.kol-column-browser-preview` frame — documents zoom 0.5 there) and a button
- * that opens the same preview in the overlay (documents become the A-series
- * page; the arrows' 10rem gutters apply). The showcase carries no video, so the
- * video kinds show their tiles over a poster and the QuickTime bar runs on a
- * simulated clock; audio is a silent WAV built at runtime. */
 const svg = (hue, w = 800, h = 600) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="hsl(${hue} 30% 45%)"/><circle cx="${w / 2}" cy="${h / 2}" r="${h / 4}" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2"/></svg>`)
 const text = (mime, body) => `data:${mime},${encodeURIComponent(body)}`
 const MD = `---\ntitle: Field notes\ntype: reference\nstatus: active\ncreated: 2026-08-01\nupdated: 2026-08-27\ntags: [domain/components, pattern/media]\n---\n\n# Field notes\n\nThe **row** is the unit; the *column* is the path.\n\n| a | b |\n|---|---|\n| 1 | 2 |\n`
@@ -94,7 +87,6 @@ export default function KindPreviewSet() {
               <span className="kol-helper-12 text-emphasis">{row.kind}</span>
               <span className="kol-mono-12 text-meta break-all">{row.o.key}</span>
             </div>
-            {/* the column preview frame — ColumnBrowser's Preview column, verbatim geometry */}
             <div className="kol-column-browser-preview w-[360px] shrink-0 overflow-y-auto p-4 flex flex-col gap-4 border rounded" style={{ borderColor: 'var(--kol-oq-08)', maxHeight: 360 }}>
               <div className="w-full min-h-[160px] max-h-[60vh] overflow-auto rounded bg-fg-04 flex items-center justify-center">
                 <Preview row={row} />

@@ -26,7 +26,7 @@ import { pushLayer, popLayer } from '../utilities/layerStack.js'
  * so one menu instance serves a whole list instead of one per row.
  */
 export function useContextMenu() {
-  const [state, setState] = useState(null) // { x, y, payload } | null
+  const [state, setState] = useState(null)
 
   const openAt = useCallback((event, payload = null) => {
     event.preventDefault()
@@ -36,13 +36,10 @@ export function useContextMenu() {
 
   const close = useCallback(() => setState(null), [])
 
-  /* the point and the panel are `Menu`'s (plan-2026-10-31-menu-engine W1.4): it takes `anchor={{ x, y }}` */
   return { open: !!state, x: state?.x, y: state?.y, payload: state?.payload ?? null, openAt, close }
 }
 
 export default function ContextMenu({ menu, children, variant, className = '' }) {
-  /* ONE ESCAPE, ONE LEVEL (kol-fxr 2026-10-08: a menu opened inside a FullscreenOverlay took the
-   * dialog with it). Open, the menu is the top layer, so the overlay under it ignores that Escape. */
   useEffect(() => {
     if (!menu.open) return undefined
     const layer = pushLayer()
@@ -51,8 +48,6 @@ export default function ContextMenu({ menu, children, variant, className = '' })
   if (!menu.open) return null
   return (
     <Menu anchor={{ x: menu.x, y: menu.y }} placement="right-start" offset={2} open onOpenChange={(v) => { if (!v) menu.close() }} variant={variant} panelClassName={`min-w-44 ${className}`.trim()}>
-      {/* Any click inside closes — a menu item that leaves the menu open after acting is the one interaction people
-        * report as broken. Items keep their own onClick; this runs after it on the way up. */}
       <div onClick={menu.close} role="none" className="flex flex-col gap-[var(--kol-spacing-0-5)]">
         {typeof children === 'function' ? children(menu.payload) : children}
       </div>

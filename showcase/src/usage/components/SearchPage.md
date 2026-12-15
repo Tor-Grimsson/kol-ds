@@ -2,6 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-workshop`
 - **Category:** search
+- **Family:** Docs
+- **Tags:** `family/docs` `used-by/kol-hq`
 - **Real-world usages found:** 1 across 1 files in 1 apps
 - **Weighted inbound:** 3★ across 1 edges — 1×3★
 - **Used in:** kol-hq

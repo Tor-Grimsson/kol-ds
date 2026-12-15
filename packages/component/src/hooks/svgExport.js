@@ -96,8 +96,6 @@ export async function inlineFontFaces(cssText, fetchFont) {
     }
   }))
 
-  /* Only the `src` is touched — every other descriptor in the block, and
-   * `unicode-range` above all, survives exactly as authored. */
   const css = cssText.replace(/url\(\s*['"]?([^'")]+)['"]?\s*\)(\s*format\(\s*['"]?[^'")]+['"]?\s*\))?/g,
     (whole, url) => {
       const data = urls.get(url)

@@ -54,7 +54,6 @@ for (const pkg of ['component', 'framework', 'shell', 'workshop']) {
     const src = readFileSync(f, 'utf8')
     const lines = src.split('\n')
     for (const m of src.matchAll(/\stitle=[{"']/g)) {
-      /* the tag this attribute sits on: the last `<Name` opened before it */
       const before = src.slice(0, m.index + 1)
       const tags = [...before.matchAll(/<([A-Za-z][\w.]*)(?=[\s>/])/g)]
       const tag = tags.at(-1)?.[1]
@@ -69,7 +68,6 @@ for (const pkg of ['component', 'framework', 'shell', 'workshop']) {
   }
 }
 
-/* T1b — a `title:` key in an object spread onto an intrinsic element */
 function objectBody(src, open) {
   let depth = 0
   for (let i = open; i < src.length; i++) {
@@ -97,7 +95,6 @@ for (const pkg of ['component', 'framework', 'shell', 'workshop']) {
   }
 }
 
-/* T2 — the opening tag's end: the first `>` outside braces and quotes */
 function tagEnd(src, i) {
   let depth = 0, q = null
   for (; i < src.length; i++) {
@@ -130,7 +127,6 @@ for (const f of ['workshop', 'framework'].flatMap((pkg) => walk(join(ROOT, 'pack
     else if (!open.endsWith('/>') && /aria-label=/.test(open)) {
       const close = src.indexOf('</button>', end)
       const body = close < 0 ? '' : src.slice(end + 1, close)
-      /* glyphs only: nothing left once the elements and expressions are stripped, and at least one Icon */
       const bare = body.replace(/<[^>]*>/g, '').replace(/\{[^{}]*\}/g, '').trim()
       mute = /<Icon[\s>]/.test(body) && bare === '' && !/\{(children|label)\}/.test(body)
     }

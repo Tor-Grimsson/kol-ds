@@ -52,7 +52,6 @@ export function NodeLabel({ name, kind, to }) {
 export function NodePreview({ name, kind, concern }) {
   if (kind === 'token' && concern === 'color') {
     return (
-      /* the DS tooltip, not a native title (References 3.2, 2026-10-17) */
       <Tooltip label={name} asChild>
         <span className="inline-block align-middle w-6 h-4 rounded-xs border border-fg-08" style={{ background: `var(${name})` }} />
       </Tooltip>

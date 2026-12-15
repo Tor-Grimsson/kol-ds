@@ -8,7 +8,6 @@ const PARTS = ['clock', 'lfo', 'mixer', 'scope', 'noise', 'filter'].map((type, i
   type, name: type, title: type[0].toUpperCase() + type.slice(1), category: i % 2 ? 'control' : 'generators', u_label: i % 3 ? '3U' : '1U',
 }))
 
-/* Create: a catalog of parts beside the case on the studio canvas — monitor's page made once. INSERT a part, it lands in the case */
 export default function StudioCreatePreview() {
   const [placed, setPlaced] = useState(['clock'])
   const [name, setName] = useState('Untitled')

@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-shell`
 - **Category:** flat
-- **Real-world usages found:** 3 across 3 files in 1 apps
-- **Weighted inbound:** 9★ across 3 edges — 3×3★
-- **Used in:** kol-branding
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-website`
+- **Real-world usages found:** 4 across 4 files in 2 apps
+- **Weighted inbound:** 12★ across 4 edges — 4×3★
+- **Used in:** kol-branding, kol-website
+- **Drawn by:** AppStudio, CatalogPage, HubDev, NoteEditor, SettingsScaffold, StudioCreate, StudioCreateAction, StudioDetail, which reach kol-atlas, kol-chess, kol-fxr, kol-hq, kol-mirror, kol-monitor
 
 ## Who depends on this
 
@@ -15,6 +18,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-branding/apps/brand/src/hub/App.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/lab/App.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-deck/src/DeckEditor.jsx` |
+| 3 | 1 | `kol-website/apps/media/src/App.jsx` |
 
 ## Import
 
@@ -29,6 +33,12 @@ From `kol-branding/apps/brand/src/hub/App.jsx`:
 ```jsx
 <PageShell mode="fixed">
       <MediaLibrary variant="explorer" {...media.props} {...tool.props} settings={view} onSettingsChange={setView} prefix={prefix} onPrefix={setPrefix} className="gap-10" />
+```
+
+From `kol-website/apps/media/src/App.jsx`:
+
+```jsx
+<PageShell mode="fixed" className="gap-10">
 ```
 
 From `kol-branding/apps/brand/src/lab/App.jsx`:

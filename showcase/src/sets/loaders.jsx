@@ -2,9 +2,6 @@ import { useState } from 'react'
 import { Button, LoaderOverlay, Table } from '@kolkrabbi/kol-component'
 import { IconIdentity } from '@kolkrabbi/kol-identity'
 
-/* THE LOADERS SET (AppLoader, kol-monitor 2026-10-17 — user: "even if we remove them, its just nice to see what we
- * have"): every loader the estate runs, one convention — Loader<Job>. The KOL's two run here (LoaderIntro retired
- * with the foundry package 2026-12-05); the others live in their own repos and are listed where they are. */
 export const meta = {
   title: 'Loaders',
   description: 'Every loader in the estate',
@@ -18,7 +15,6 @@ export const stage = 'full'
 
 const PULSE = '@keyframes kol-loaders-pulse{50%{opacity:.35}} @media (prefers-reduced-motion: reduce){.kol-loaders-pulse{animation:none!important}}'
 
-/* LoaderApp is static HTML written into index.html by `loaderApp()` — drawn here as index.html draws it */
 function LoaderAppSpecimen() {
   return (
     <div className="flex items-center justify-center rounded" style={{ height: 220, background: '#121215', color: '#FFFFFF' }}>

@@ -27,11 +27,10 @@ export default function ShareButtons({ url, title = '', targets = ['x', 'linkedi
       await navigator.clipboard.writeText(url)
       setCopied(true)
       setTimeout(() => setCopied(false), 1500)
-    } catch { /* clipboard blocked — no-op */ }
+    } catch {   }
   }
   const open = (t) => window.open(INTENT[t](url, title), '_blank', 'noopener,noreferrer')
   return (
-    /* the label names the buttons: a LabeledControl, label beside (plan-2026-11-12-float-rails-figma W12.1) */
     <LabeledControl horizontal label={label} labelWidth="fit-content" labelClass="kol-helper-12 text-fg-48" className={`gap-2 ${className}`.trim()}>
       <div className="flex flex-wrap items-center gap-2">
         <Button tone="outline" size="sm" onClick={copy}>{copied ? 'Copied' : 'Copy link'}</Button>

@@ -25,25 +25,9 @@ export const meta = {
 }
 export const stage = 'full'
 
-/* A self-contained design-editor apparatus wired to a small in-memory layer
- * model (no store, no network). It exercises the four ported members and their
- * shared coordinate contract:
- *
- *   EditorShell   — the two-rail frame (tool rail · canvas · inspector rail)
- *   Canvas        — the aspect stage that owns the 1080-virtual pixel space
- *   SelectionOverlay — bounding box + resize handles on the active box
- *   AlignmentGrid — aligns the active box to the artboard bounds
- *
- * Interactivity is local: click a box to select, drag to move, drag a handle
- * to resize, recolour via the inspector, align via the grid, add/duplicate/
- * delete via the tool rail. Boxes live in **1080-virtual coordinates**; screen
- * deltas convert to virtual by dividing by the live scale (stageWidth / 1080),
- * so the SelectionOverlay always registers with the box under Canvas's scale
- * layer. Aspect is 1:1 → the virtual artboard is 1080 × 1080. */
-
-const VW = CANVAS_VIRTUAL_W          // 1080 — virtual artboard width
-const VH = CANVAS_VIRTUAL_W          // 1:1 aspect → same height
-const MIN = 24                       // min box side in virtual px
+const VW = CANVAS_VIRTUAL_W
+const VH = CANVAS_VIRTUAL_W
+const MIN = 24
 
 const INITIAL_BOXES = [
   { id: 'panel',  x: 96,  y: 150, w: 360, h: 320, color: '#4F7CFF', label: 'Panel' },
@@ -51,9 +35,6 @@ const INITIAL_BOXES = [
   { id: 'banner', x: 300, y: 610, w: 430, h: 240, color: '#E0574F', label: 'Banner' },
 ]
 
-/* Oversized grid backdrop behind the pan viewport — pure inline CSS so the set
- * stays self-contained (no external stylesheet). Overhangs the letterbox so
- * Space+drag panning never reveals an edge. */
 const GRID_BACKDROP = (
   <div
     style={{
@@ -87,8 +68,6 @@ export default function DesignEditorSet() {
     setBoxes((prev) => prev.map((b) => (b.id === id ? { ...b, ...patch } : b)))
   }, [])
 
-  /* screen-px → virtual-px scale, read fresh from the stage rect each call
-   * (ResizeObserver can't see the CSS transform Canvas applies to a parent). */
   const getScale = useCallback(() => {
     const node = stageRef.current
     if (!node) return 1
@@ -96,8 +75,6 @@ export default function DesignEditorSet() {
     return w > 0 ? w / VW : 1
   }, [])
 
-  /* Figma-style pointer router: a resize handle wins, then a box (select +
-   * move), then empty stage (deselect). */
   const onStageMouseDown = (e) => {
     if (e.button !== 0) return
 
@@ -133,7 +110,6 @@ export default function DesignEditorSet() {
     setSelectedId(null)
   }
 
-  /* Window listeners while dragging — move/resize math in virtual coords. */
   useEffect(() => {
     if (!drag) return
     const onMove = (e) => {
@@ -164,8 +140,6 @@ export default function DesignEditorSet() {
     }
   }, [drag, getScale, patchBox])
 
-  /* Keyboard: Delete removes, Escape deselects, arrows nudge (±1 / ±10 with
-   * Shift). Skips when typing into an input. */
   useEffect(() => {
     const onKey = (e) => {
       const t = e.target
@@ -186,7 +160,7 @@ export default function DesignEditorSet() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }) // no deps — re-bind each render so it closes over the live selection
+  })
 
   const addBox = () => {
     const id = `box-${idSeq.current++}`
@@ -207,7 +181,6 @@ export default function DesignEditorSet() {
     setSelectedId(null)
   }
 
-  /* Align the selected box to the artboard bounds (0..VW × 0..VH). */
   const alignSelected = (axis, mode) => {
     if (!selectedBox) return
     if (axis === 'h') {
@@ -218,8 +191,6 @@ export default function DesignEditorSet() {
       patchBox(selectedBox.id, { y })
     }
   }
-
-  /* ── slots ─────────────────────────────────────────────────────────── */
 
   const topbar = (
     <div className="flex items-center justify-between px-4 h-12">
@@ -252,9 +223,6 @@ export default function DesignEditorSet() {
     <TabsRow tabs={TABS} value={tab} onChange={setTab} />
   )
 
-  /* `InspectorRail` routes by selection — nothing / canvas / one / many, with
-     canvas winning over multi-select. The panels are this page's, handed in as
-     renderers, which is the component's whole contract (2026-09-03). */
   const designBody = (
     <div className="flex flex-col gap-4 p-4">
       <div className="flex flex-col gap-2">
@@ -269,7 +237,6 @@ export default function DesignEditorSet() {
 
       <div className="flex flex-col gap-2">
         <p className="kol-helper-10 text-meta">Position</p>
-        {/* two axes, one puck — the pad drives x and y in one gesture */}
         <XYPad
           xValue={selectedBox?.x ?? 0}
           yValue={selectedBox?.y ?? 0}
@@ -297,10 +264,6 @@ export default function DesignEditorSet() {
       className="[&:empty]:hidden"
     />
   ) : (
-    /* THE REAL `LayerStack` (2026-09-03). This tab was a hand-rolled <ul> of
-       buttons — the exact component the DS now ships, rebuilt at a call site,
-       which is what the full-consumption contract exists to catch. Drag a row
-       onto another to reorder, double-click to rename, hover for the eye. */
     <LayerStack
       layers={boxes.map((b) => ({ ...b, type: 'shape', visible: b.visible !== false }))}
       selectedIds={selectedId ? [selectedId] : []}

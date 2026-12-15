@@ -2,7 +2,7 @@
 // source=packages/component/src/molecules/Slider.jsx
 // component=Slider
 import figma from 'figma'
-// kolbox: the `kolbox dark` and `kolbox light` modes of the library's kol-color collection on this set; in code the kolbox theme (`data-theme-variant="kolbox"`), where `variant="kolbox"` is a no-op alias. Code Connect cannot read a mode, so one example serves both themes.
+// kolbox: the `kolbox dark` and `kolbox light` modes of the library's kol-color collection on this set; in code the kolbox theme (`data-theme-variant="kolbox"`) (`variant="kolbox"` left in kol-component 0.442.0). Code Connect cannot read a mode, so one example serves both themes.
 // folded 2026-12-06 from SliderKolbox.figma.js (its retired set 2323:11968): Slider variant="kolbox"; input=true is readout="input". (F4, 2026-11-19)
 // rebuilt 2026-11-07 to the code: nests _Slider base (track + thumb) and Input (the readout); axes from usage —
 // variant minimal (default) · float · scrub · panel · dual, readout input (default) · value · none, direction.

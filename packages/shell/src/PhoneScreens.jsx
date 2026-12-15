@@ -9,13 +9,6 @@ import MobileScreen, { MobileNavBar } from './MobileScreen.jsx'
 
 /* taxonomy-ok: organism — whole phone screens, each a layout over the kit */
 
-/* THE PHONE'S SCREENS (kol-fxr's src/editor/mobile/screens/, plan 63; lifted 2026-12-09, plan-2026-12-08-ds-owns-the-ui 3.2).
-   Each is the layout fxr drew, at fxr's places on the 428 by 926 frame; what it shows and what it does arrive as props
-   (the files, the account, the verbs, the routes). fxr's own routing, storage and libraries stay in fxr. */
-
-/* the phone's menu (fxr's MenuMobile, MenuItemMobile, MenuSeparatorMobile and MenuPagePicker): KOL's float menu card, its
-   rows MenuFloatRows (44 high), a rule between groups, a row with `sub` opening its level in place. Fixed to the screen;
-   `className` and `style` place it; `title` heads it (the page picker's file name). A press off it closes it. */
 function PhoneMenu({ open, onClose, label, title = false, groups = [], className = '', style }) {
   if (!open) return null
   const card = `kol-more-sheet kol-more-sheet-float ${floatSurfaceClass('solid', true)}`
@@ -71,7 +64,6 @@ export function HomePhone({ files = [], user, onOpen, onAvatar, createRows = [],
       <div className="absolute inset-0 overflow-y-auto overscroll-contain pb-[104px]" data-mobile-scroll>
         <div className="relative h-[122px] shrink-0">
           <button type="button" aria-label={user ? 'Settings' : 'Log in'} onClick={onAvatar} className="absolute -top-[6px] right-[22px] flex size-11 items-center justify-center outline-none" data-avatar>
-            {/* signed out there is no initial and the empty avatar is the panel's own colour: the person glyph shows the way in */}
             {user ? <Avatar size="xs" initial={initial} src={user?.picture ?? undefined} /> : <span className="text-surface-on-primary"><IconLoader name="user" size={20} /></span>}
           </button>
           <MobileLargeTitle muted={!!card} className="absolute top-[58px] left-[22px]">Recents</MobileLargeTitle>
@@ -85,7 +77,6 @@ export function HomePhone({ files = [], user, onOpen, onAvatar, createRows = [],
               ))}
             </div>
           )
-          /* 340 down the body, as drawn; centred on the screen */
           : <MobileEmptyState compact icon="folder" title="No files found" lines={['Could not find any files associated', 'with this project.']} className="mx-auto mt-[218px] w-fit" />)}
       </div>
       {card && (
@@ -94,7 +85,6 @@ export function HomePhone({ files = [], user, onOpen, onAvatar, createRows = [],
       <Button iconOnly="plus" iconSize={20} radius="full" aria-label="Create" className="fixed right-5 bottom-[103px] z-30 size-11 border border-(--kol-fg-08) bg-(--kol-oq-24) text-surface-on-primary" onClick={() => setCreateOpen(true)} />
       <PhoneMenu open={createOpen} onClose={() => setCreateOpen(false)} label="Create" className="right-5 bottom-[155px]"
         groups={createRows.map((g) => g.map((r) => ({ label: r.label, icon: r.icon, onPress: r.run })))} />
-      {/* a row's long press: the verbs of Home's right click, on its calls */}
       <PhoneMenu open={!!f} onClose={close} label="File" className="right-4" style={{ top: menu?.top }} groups={fileRows} />
     </MobileScreen>
   )
@@ -193,8 +183,6 @@ export function ScreenSearch({ files = [], folders = [], starredIds = [], onOpen
   )
 }
 
-/* a settings row (fxr's MobileSettingsRow): KOL's LabeledControl, the words (15 / 18) at the left, the control at the
-   right, at least 44 tall; `tone` muted or error words */
 const ROW_TONE = { text: 'text-surface-on-primary', muted: 'text-oq-64', error: 'text-ui-error' }
 export function MobileSettingsRow({ label, tone = 'text', children }) {
   return (

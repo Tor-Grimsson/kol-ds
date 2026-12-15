@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** utilities
-- **Real-world usages found:** 8 across 8 files in 1 apps
-- **Weighted inbound:** 24★ across 8 edges — 8×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-fxr`
+- **Origin:** `kol-fxr/src/editor/shell/frame/EditorShell.jsx`
+- **Real-world usages found:** 6 across 6 files in 1 apps
+- **Weighted inbound:** 18★ across 6 edges — 6×3★
 - **Used in:** kol-fxr
+- **Drawn by:** DeckScreenChrome, TunerScreenChrome, TypeScreenChrome
 
 ## Who depends on this
 
@@ -12,14 +16,12 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 3 | 1 | `kol-fxr/src/editor/compose/CanvasArea.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Editor.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Labs.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Morph.jsx` |
 | 3 | 1 | `kol-fxr/src/monitor/rack/VideoModulo.jsx` |
 | 3 | 1 | `kol-fxr/src/pages/DevWriteTop.jsx` |
-| 3 | 1 | `kol-fxr/src/tune/TunerScreen.jsx` |
-| 3 | 1 | `kol-fxr/src/typelab/TypeScreen.jsx` |
-| 3 | 1 | `kol-fxr/src/writer/Writer.jsx` |
 
 ## Import
 
@@ -32,7 +34,7 @@ import { EditorShell } from '@kolkrabbi/kol-component'
 From `kol-fxr/src/editor/pages/Editor.jsx`:
 
 ```jsx
-<EditorShell variant="kolbox"
+<EditorShell docked
       left={(
         <>
         {/* the layer menu on a row and on the canvas (round 4, W1); mounted with the rail so a collapsed rail keeps it */}
@@ -42,32 +44,26 @@ From `kol-fxr/src/editor/pages/Editor.jsx`:
 From `kol-fxr/src/editor/pages/Labs.jsx`:
 
 ```jsx
-<EditorShell variant="kolbox"
+<EditorShell docked
       toolbar={<LabsTransport railsHidden={railsHidden} onRails={() => setRailsHidden((v) => !v)} />
 ```
 
 From `kol-fxr/src/editor/pages/Morph.jsx`:
 
 ```jsx
-<EditorShell variant="kolbox"
+<EditorShell docked
       canvasFooter={timelineOn && <MorphTimeline morph={morph} onClose={() => setTimelineOn(false)} />
 ```
 
 From `kol-fxr/src/monitor/rack/VideoModulo.jsx`:
 
 ```jsx
-<EditorShell variant="kolbox"
+<EditorShell docked
       toolbar={<ToolDockMonitor tools={tools} />
 ```
 
-From `kol-fxr/src/tune/TunerScreen.jsx`:
+From `kol-fxr/src/pages/DevWriteTop.jsx`:
 
 ```jsx
-<EditorShell
-        left={left && (
-          <RailResize token="kol-kolbox-rail-left" side="left">
-            <Rail side="left" aria-label="Form" header={header}>
-              {s && (tab === 'generate'
-                /* Generate: the 24 rolls to pick from (the panel's own section, moved to this rail) */
-                ? <SystemRolls values={s.gen} onPick={(n) => store.set((t) => ({ gen: systemWrite(t.gen, 'random', n) }))} />
+<EditorShell docked left={left} right={right} toolbar={c && <ToolRail variant="dock"><div className="flex items-center gap-2"><Tools />
 ```

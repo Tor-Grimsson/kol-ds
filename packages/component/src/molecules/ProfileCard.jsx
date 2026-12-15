@@ -85,10 +85,8 @@ const SIZES = {
   md: { cap: 'max-w-[320px]', pad: 'p-4', logo: 'h-10', text: 'kol-mono-12', iconSize: 16, iconBox: 'w-6 h-6', iconGap: 'gap-1', control: 'bottom-3 left-3' },
   sm: { cap: 'max-w-[200px]', pad: 'p-3', logo: 'h-7', text: 'kol-mono-10', iconSize: 12, iconBox: 'w-5 h-5', iconGap: 'gap-1', control: 'bottom-2 left-2' },
 }
-/* the source's `lg-h`: lg's ramp with a 16px glyph in a 24 box, p-4, and the
- * one open-shelf width */
 const HORIZONTAL = { pad: 'p-4', iconSize: 16, iconBox: 'w-6 h-6', shelf: 224 }
-const SHADOW = '0 112px 192px -80px rgba(0,0,0,0.6)'
+const SHADOW = 'var(--kol-shadow-float)'
 
 export default function ProfileCard({
   image,
@@ -109,7 +107,6 @@ export default function ProfileCard({
   onOpenChange,
   className = '',
 }) {
-  /* the alias maps and gains nothing (gate R4) */
   const horizontal = variant === 'lg-h' || (variant == null && orientation === 'horizontal')
   const s = SIZES[variant === 'lg-h' ? 'lg' : (variant ?? size)] ?? SIZES.xl
   const ramp = horizontal ? { ...s, ...HORIZONTAL } : s
@@ -122,8 +119,6 @@ export default function ProfileCard({
   }
   const shelfId = useId()
 
-  /* the shelf's paint and ink: stamped → that theme's own tokens (`text-auto`
-   * resolves inside the stamp); unstamped → the shipped inverse pair */
   const [themeRef, themeStamp] = useSectionTheme(shelfTheme)
   const shelfBg = surfaceClass(shelfBackground, shelfTheme ? 'primary' : 'inverse')
   const ink = !shelfTheme && shelfBg === 'bg-surface-inverse' ? 'text-auto-inverse' : 'text-auto'
@@ -148,9 +143,6 @@ export default function ProfileCard({
     <img src={image} alt={alt ?? name ?? ''} className="w-full h-full object-cover object-top" loading="lazy" />
   )
   const lockup = logo != null && (
-    /* `[&_svg]` not `[&>svg]`: a brand `Asset` wraps its svg, so the site had to
-     * re-add the sizing on the node it passed — the slot sizes whatever it is
-     * handed, wrapped or bare */
     <div className={`inline-flex ${ramp.logo} ${ink} [&>*]:h-full [&_svg]:h-full [&_svg]:w-auto`}>{logo}</div>
   )
   const contact = (
@@ -190,8 +182,6 @@ export default function ProfileCard({
         className={`grid w-full aspect-square rounded overflow-hidden transition-[grid-template-columns] duration-300 ease-in-out ${className}`}
         style={{ gridTemplateColumns: `${isOpen ? HORIZONTAL.shelf : 0}px minmax(0, 1fr)`, boxShadow: SHADOW }}
       >
-        {/* Shelf — LEFT. The inner column holds the open width so the text does
-          * not reflow while the track animates. */}
         <div id={shelfId} ref={themeRef} data-theme={themeStamp} className={`min-w-0 overflow-hidden ${shelfBg}`}>
           <div className={`h-full ${padCls} flex flex-col justify-between items-start`} style={{ width: HORIZONTAL.shelf, ...padStyle }}>
             {lockup}
@@ -201,7 +191,6 @@ export default function ProfileCard({
             </div>
           </div>
         </div>
-        {/* Photo — RIGHT: crops as the shelf comes in, the card never moves */}
         <div className="relative min-w-0 h-full overflow-hidden bg-surface-secondary">
           {photo}
           {control}
@@ -212,13 +201,10 @@ export default function ProfileCard({
 
   return (
     <div className={`w-full ${ramp.cap} rounded overflow-hidden ${className}`} style={{ boxShadow: SHADOW }}>
-      {/* Photo — square */}
       <div className="relative w-full aspect-square overflow-hidden bg-surface-secondary">
         {photo}
         {control}
       </div>
-      {/* Shelf — content-sized: the row track animates 0fr → 1fr and the browser
-        * measures; `min-h-0 overflow-hidden` on the item is what lets 0fr close */}
       <div
         className="grid transition-[grid-template-rows] duration-300 ease-in-out"
         style={{ gridTemplateRows: isOpen ? '1fr' : '0fr' }}

@@ -3,14 +3,8 @@ import Button from '../atoms/Button.jsx'
 import ToggleCheckbox from '../atoms/ToggleCheckbox.jsx'
 import { ModalDialog } from '../molecules/Modal.jsx'
 
-/* WindowBatchExport — batch export, lifted from kol-fxr (editor/shell/windows/WindowBatchExport.jsx,
-   plan-2026-12-08-ds-owns-the-ui 3.2): the aspects with their sizes, @1x @2x @3x, the file count and Export all. Seeded
-   from the live frame on open; nothing closes it while it runs.
-   engine (the app's): `aspect` the live frame's aspect id, `ASPECTS` [{ id, label }] (a `custom` one is left out),
-   `PRESET_SIZES` { [id]: { w, h } }, `runBatchExport(jobs, onProgress)` → Promise, jobs [{ aspectId, scale }]. */
 const SCALES = [1, 2, 3]
 
-/* a pick: the box, its name and its size; the whole row toggles */
 function Pick({ checked, onChange, label, hint, disabled }) {
   return (
     <div className={`flex min-w-0 items-center gap-1 ${disabled ? 'pointer-events-none opacity-50' : ''}`}>
@@ -24,7 +18,6 @@ function Pick({ checked, onChange, label, hint, disabled }) {
 export default function WindowBatchExport({ onClose, engine }) {
   const { aspect, ASPECTS, PRESET_SIZES, runBatchExport } = engine
   const PRESETS = ASPECTS.filter((a) => a.id !== 'custom')
-  /* seeded at @1x: the window has no footer scale to read */
   const [aspects, setAspects] = useState(() => new Set([PRESET_SIZES[aspect] ? aspect : '1:1']))
   const [scales, setScales] = useState(() => new Set([1]))
   const [progress, setProgress] = useState(null)
@@ -52,7 +45,7 @@ export default function WindowBatchExport({ onClose, engine }) {
           <span className="kol-ui-meta mr-auto whitespace-nowrap text-oq-64" data-batch-count>
             {running ? `Exporting ${progress.done}/${progress.total}…` : `${jobs.length} file${jobs.length === 1 ? '' : 's'}`}
           </span>
-          <Button tone="primary" iconLeft="download" disabled={!jobs.length || running} onClick={onExport}>Export all</Button>
+          <Button tone="accent" iconLeft="download" disabled={!jobs.length || running} onClick={onExport}>Export all</Button>
         </>
       )}
     >

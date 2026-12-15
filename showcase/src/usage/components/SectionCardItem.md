@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 5 across 5 files in 2 apps
-- **Weighted inbound:** 15★ across 5 edges — 5×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-chess` `used-by/kol-website`
+- **Real-world usages found:** 8 across 8 files in 2 apps
+- **Weighted inbound:** 24★ across 8 edges — 8×3★
 - **Used in:** kol-chess, kol-website
+- **Drawn by:** SectionCards, which reach kol-foundry
 
 ## Who depends on this
 
@@ -13,6 +16,9 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 3 | 1 | `kol-chess/src/LandingPage.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src-c/components/foundry/FoundryOpentypeFeatures.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src-c/components/foundry/FoundryTypefaceDetails.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src-c/components/sections/blocks/SectionCards.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/components/foundry/FoundryOpentypeFeatures.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/components/foundry/FoundryTypefaceDetails.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/components/sections/blocks/SectionCards.jsx` |
@@ -50,19 +56,19 @@ From `kol-website/apps/web/src/components/sections/home/HomeWorkshop.jsx`:
                    />
 ```
 
-From `kol-website/apps/web/src/components/foundry/FoundryOpentypeFeatures.jsx`:
+From `kol-website/apps/foundry/src-c/components/foundry/FoundryOpentypeFeatures.jsx`:
 
 ```jsx
 <SectionCardItem key={i} title={f.title} description={f.description} icon={f.icon} className="flex-1" />
 ```
 
-From `kol-website/apps/web/src/components/foundry/FoundryTypefaceDetails.jsx`:
+From `kol-website/apps/foundry/src-c/components/foundry/FoundryTypefaceDetails.jsx`:
 
 ```jsx
 <SectionCardItem key={i} title={d.title} description={d.description} icon={d.icon} className="flex-1" />
 ```
 
-From `kol-website/apps/web/src/components/sections/blocks/SectionCards.jsx`:
+From `kol-website/apps/foundry/src-c/components/sections/blocks/SectionCards.jsx`:
 
 ```jsx
 <SectionCardItem

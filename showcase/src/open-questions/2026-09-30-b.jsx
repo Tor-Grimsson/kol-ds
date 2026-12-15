@@ -1,7 +1,5 @@
 import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
 
-/* Round 2 — the one call Round 1 left open. Q3 was drawn wrong there (x padding on a row with no
- * wash); the user named the two valid pairs, drawn here as they are. */
 export const meta = {
   round: 2,
   date: '2026-09-30',

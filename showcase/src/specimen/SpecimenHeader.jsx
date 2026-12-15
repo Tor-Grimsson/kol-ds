@@ -61,7 +61,6 @@ const SpecimenHeader = ({
   return (
     <SectionHeader
       leading={icon ? <IconFrame name={icon} variant="secondary" size="md" /> : null}
-      /* `lg` keeps the old 20 title: SectionHeader draws helper-16, the inner span takes the size */
       label={size === 'lg' ? <span className="kol-helper-20">{title}</span> : title}
       trailing={trailing}
     />

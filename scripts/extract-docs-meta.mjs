@@ -21,7 +21,6 @@ import { fileURLToPath } from 'node:url'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 
-/* Same-file composition the import scan can't see. */
 const AUGMENT = { Accordion: ['AccordionPanel'] }
 
 function parseExports(indexPath) {

@@ -29,9 +29,6 @@ const FILES = [
   { key: 'labs/manifest.yaml', contentType: 'text/yaml', url: 'data:text/yaml,' + encodeURIComponent(YAML) },
 ]
 
-/* every document on ONE plate: KindPreview renders markdown (with its
- * frontmatter block above the prose) and YAML on DocPage — the base plate here;
- * the overlay's A-series page and the column's zoomed frame are the theme's */
 export default function DocPagePreview() {
   return (
     <div className="flex w-full flex-col gap-6">

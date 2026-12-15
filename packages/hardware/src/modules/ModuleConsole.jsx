@@ -3,10 +3,6 @@ import Toggle from '../switches/Toggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob, ModuleFader } from './ModuleGeneratorsParts.jsx'
 
-/* THE CONSOLE MODULE'S FACE, from kol-fxr's `src/monitor/modules/display/ConsoleModule.jsx` (`ConsolePanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame`, mixes, and draws the
- * screen through `canvasRef`. */
-
 const CHS = ['a', 'b', 'c', 'd']
 
 /**
@@ -38,7 +34,6 @@ export default function ModuleConsole({ jack, id, canvasRef, lvlA, lvlB, lvlC, l
   return (
     <div style={{ display: 'flex', height: '100%', gap: 12, padding: '4px 2px 4px 12px' }}>
 
-      {/* 4 Channel strips with dividers */}
       {CHS.map((ci, i) => (
         <div key={ci} style={{ display: 'contents' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100%', gap: 3 }}>
@@ -56,7 +51,6 @@ export default function ModuleConsole({ jack, id, canvasRef, lvlA, lvlB, lvlC, l
 
       <Divider variant="vertical" height="fill" />
 
-      {/* Send/Return section */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-between', height: '100%', gap: 4 }}>
         <div style={{ ...ch, flex: 1 }}>
           <Toggle value={send1On} onChange={setSend1On} label="R1" size="sm" />
@@ -75,7 +69,6 @@ export default function ModuleConsole({ jack, id, canvasRef, lvlA, lvlB, lvlC, l
 
       <Divider variant="vertical" height="fill" />
 
-      {/* Master strip */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100%', gap: 3 }}>
         <LabeledJack jackComponent={jack} type="in" port="mstBg" moduleId={id} active={mstBgConn} signalRef={mstBgRef} label="bg" />
         <ModuleKnob value={mstS1} onChange={setMstS1} label="s1" />
@@ -86,7 +79,6 @@ export default function ModuleConsole({ jack, id, canvasRef, lvlA, lvlB, lvlC, l
         <Toggle value={masterOn} onChange={setMasterOn} label="on" size="sm" />
       </div>
 
-      {/* Canvas + controls */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, flex: 1, minHeight: 0 }}>
         <canvas
           ref={canvasRef}

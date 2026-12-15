@@ -17,10 +17,7 @@ import { FRAMES, NOT_A_PAGE, PAGE_INFO } from '../showcase/src/nav/placements.js
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 
-/* the live exports: every name a package's barrels export — the roster gate's own reading (parse-barrel) */
 const live = new Set()
-/* and the showcase's own Specimen copy, as the roster gate reads it (2026-12-06: SpecimenSheet is the showcase's export
- * since kol-styleguide left, so neither a placement nor a NOT_A_PAGE reason could name it) */
 for (const dir of [...readdirSync(join(REPO, 'packages')), 'showcase']) {
   const src = dir === 'showcase' ? join(REPO, 'showcase/src/specimen') : join(REPO, 'packages', dir, 'src')
   if (!existsSync(join(src, 'index.js'))) continue
@@ -54,10 +51,8 @@ const pages = Object.keys(TIERS).filter((n) => TIERS[n] === 'organisms' && FUNCT
 for (const n of pages)
   if (!placed.has(n) && !NOT_A_PAGE[n]) errors.push(`UNPLACED     ${n}  (a page under no frame — add it to a frame in showcase/src/nav/placements.js, or a NOT_A_PAGE reason)`)
 
-/* every placed page says what it is (apps/layouts shows it) */
 for (const p of placed.keys()) if (!PAGE_INFO[p]?.purpose) errors.push(`NO INFO      ${p}  (add its package, purpose and where it runs to PAGE_INFO)`)
 
-/* the docs list the same pages: each frame's doc carries its table between the placement marks */
 const DOCS = join(REPO, 'docs', 'documentation', '04-compositions')
 const block = (id) => new RegExp(`<!-- placements: ${id} -->[\\s\\S]*?<!-- /placements: ${id} -->|<!-- placements: ${id} -->`)
 for (const f of FRAMES) {

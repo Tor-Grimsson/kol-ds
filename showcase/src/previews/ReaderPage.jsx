@@ -1,6 +1,5 @@
 import { ReaderPage } from '@kolkrabbi/kol-shell'
 
-/* a docs page from parts: the reading column and On this page (the left rail is DocsRail's own page) */
 const TOC = [{ id: 'reader-preview-one', label: 'What a page holds' }, { id: 'reader-preview-two', label: 'Keys' }]
 
 export default function ReaderPagePreview() {

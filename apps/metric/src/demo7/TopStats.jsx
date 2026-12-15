@@ -1,6 +1,3 @@
-/* The numbers row and the chart as one card (8.7), as on plausible.io: six metric tabs, each with its value, change and
- * date range — and the comparison's value and range under it when Compare is on — over the selected metric's chart,
- * with the comparison as a faint second line, the unfinished current period dotted, and a tooltip on hover. */
 import { useState } from 'react'
 import { TopStats, ChartHead, ChartWithLegend, TrendChart, ChangeBadge, DeltaBadge, formatRange } from '@kolkrabbi/kol-dashboards'
 import { umami, useAsync, filterParams, bucketsOf, fmtNum, fmtDuration, comparisonOf, isDevHost } from './data.js'
@@ -17,7 +14,6 @@ export const METRICS = [
 ]
 const metricOf = (key) => METRICS.find((m) => m.key === key)
 
-/* Umami's series ("2026-10-03 00:00:00" in our zone) onto bucket starts; weeks fold from days */
 const toBuckets = (rows, buckets, unit) => {
   const out = buckets.map(() => 0)
   const idx = new Map(buckets.map((b, i) => [b, i]))
@@ -38,7 +34,6 @@ async function pool(tasks, n = 6) {
   return out
 }
 
-/* one series per period: visitors and pageviews from /pageviews; the rest from /stats per bucket */
 export async function seriesFor(metric, period, unit, filters, weekStart) {
   const buckets = bucketsOf(period, unit, weekStart)
   const f = filterParams(filters)
@@ -55,8 +50,6 @@ export default function Stats(props) {
   return props.variant === 'colour' ? <ColourStats {...props} /> : <PlausibleStats {...props} />
 }
 
-/* /demo-11 (14.3): Visitors · Combined, and a ⋮ that picks Combined's series — counts only, one axis. New / returning
- * are not offered: Umami gives them for no arbitrary range, and they are never borrowed from another (plan 14.3) */
 const COMBINED = [
   { key: 'visitors', label: 'Visitors', color: 'var(--kol-palette-blue)' },
   { key: 'visits', label: 'Visits', color: 'var(--kol-palette-teal)' },
@@ -67,8 +60,6 @@ const viewsOf = (title) => [{ id: 'trend', label: title }, { id: 'combined', lab
 function Combined({ picked, period, unit, filters, weekStart, onPick }) {
   const keys = COMBINED.filter((c) => picked.includes(c.key))
   const data = useAsync(() => Promise.all(keys.map((c) => seriesFor(c.key, period, unit, filters, weekStart))), JSON.stringify([picked, period, unit, filters, weekStart]))
-  /* picking a series re-keys the request, but the last result (one series short) is still `data` until the new one
-   * lands — a stale result is not drawn, so a pick never reads past its end */
   const multi = data.data?.length === keys.length ? keys.map((c, i) => ({ ...c, buckets: data.data[i].buckets, values: data.data[i].values })) : null
   return (
     <ChartWithLegend items={keys.map((c, i) => ({ ...c, value: multi ? fmtNum(multi[i].values.reduce((a, b) => a + b, 0)) : '' }))}>
@@ -77,7 +68,6 @@ function Combined({ picked, period, unit, filters, weekStart, onPick }) {
   )
 }
 
-/* the chart under a head: Combined's several series, or the one metric */
 function Body({ view, picked, metric, chartKey, series, color, period, unit, filters, weekStart, comparison, onPickBucket }) {
   return view === 'combined'
     ? <Combined picked={picked} period={period} unit={unit} filters={filters} weekStart={weekStart} onPick={onPickBucket} />
@@ -105,7 +95,6 @@ function PlausibleStats({ period, comparison, unit, filters, metric, setMetric, 
     change: now && then && <ChangeBadge now={m.of(now)} then={m.of(then)} lowerIsBetter={m.lowerIsBetter} />,
     range: comparison && formatRange(period),
     compare: comparison && { value: then ? m.fmt(m.of(then)) : '…', range: formatRange(comparison) },
-    /* plausible.io: the exact count on hover ("2,466,007 vs. 2,082,026 total pageviews") */
     exact: m.fmt === fmtNum && now
       ? `${m.of(now).toLocaleString('en-GB')}${then ? ` vs. ${m.of(then).toLocaleString('en-GB')}` : ''} ${m.label.toLowerCase()}`
       : null,
@@ -119,9 +108,6 @@ function PlausibleStats({ period, comparison, unit, filters, metric, setMetric, 
   )
 }
 
-/* ── the colour tile row (/demo-8, an option in the settings rail): the main site and its top subdomain first, then
- * four metrics; a dot in each one's colour, the change against the previous period always shown, the picked tile lit
- * and underlined in its colour, the chart drawn in it ── */
 const COLOUR_TILES = [
   { key: 'host:main', color: 'var(--kol-palette-yellow)' },
   { key: 'host:sub', color: 'var(--kol-palette-teal)' },

@@ -2,10 +2,6 @@ import Toggle from '../switches/Toggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleCvKnob, ModuleIconSelect } from './ModuleGeneratorsParts.jsx'
 
-/* THE GEN 3D MODULE'S FACE, from kol-fxr's `src/monitor/modules/generators/WireframeModule.jsx` (`WireframePanel`;
- * kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4), carried as it is. The body only: the consumer lays it in its
- * `ModuleFrame` and keeps the engine, its state and the patch wiring. */
-
 /**
  * ModuleWireframe — The body of the Gen 3D module. The shape keys, seven CV knobs (rotation x, y and z, speed, scale, resolution, field of view), the animate, axis and reset toggles, the colour, clock and reset inputs and the out jack.
  *

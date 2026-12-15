@@ -13,7 +13,6 @@ import { labelFromSlug } from '../nav/labels.js'
  */
 const linkCls = 'kol-doc-body underline decoration-fg-16 underline-offset-4 hover:decoration-fg-64'
 
-/* the DS Table, not a hand-built list (2026-09-30) */
 const COLUMNS = [
   { accessor: 'label', header: 'Page', render: (r) => <Link className={linkCls} to={r.to}>{r.label}</Link> },
   { accessor: 'note', header: 'Reads', className: 'kol-table-cell-meta-strong' },

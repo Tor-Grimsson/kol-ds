@@ -2,11 +2,6 @@ import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
 import { Button } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
-/* Round 21 — the site rail's chevron inset (user 2026-10-27, after Round 20 was rejected: *"my original point was just that
- * there was a bit padding right missing"*). `.kol-sidenav-hop-caret` in kol-framework.css moved from `right: 0.75rem` (12) to
- * `right: 1rem` (16), where the app rail's chevron glyph ends. Unpublished until he approves. "Before" pins the old 12 inline;
- * "after" is the live rule. Also the pages (user 2026-10-27: *"why does sub not align to page title?"*): every page on the
- * title column. */
 export const meta = {
   round: 21,
   date: '2026-10-27',
@@ -14,10 +9,6 @@ export const meta = {
   status: 'answered',
 }
 
-/* before: the chevron 12 from the edge, pages on --kol-pad-chrome-x (24) + 32, a group's pages a further 12 + 2.
- * after: the live rules — the chevron 16, a section's own pages 2px right of its title (the rail's gutter 20 + 32 + 2 = 54),
- * a group's pages unchanged. APPROVED 2026-10-27 ("exactly, approved"). The first after (every page on 52, the group's too)
- * was REJECTED the same day: "before was correct … the ONLY thing I was pointing to" was Compare, Sheet and Boards. */
 const BEFORE = {
   caret: { right: '0.75rem' },
   page: { paddingLeft: 'calc(var(--kol-pad-chrome-x) + 2rem)', '--kol-sidenav-dot-left': 'calc(var(--kol-pad-chrome-x) + 1.125rem)' },
@@ -64,7 +55,6 @@ function SiteRail({ geo }) {
   )
 }
 
-/* the app rail's row with a chevron, as NavRail's RailItem draws it — for the edge it lines up with */
 function AppRail() {
   const ink = { color: 'var(--kol-oq-96)' }
   return (

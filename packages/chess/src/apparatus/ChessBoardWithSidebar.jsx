@@ -4,8 +4,6 @@ import ChessBoard from './ChessBoard.jsx'
 import ChessBoardFullscreen from './ChessBoardFullscreen.jsx'
 import ChessSidebar from './ChessSidebar.jsx'
 
-// Map the legacy glyph labels to KOL icon names + accessible labels (icon names
-// reused verbatim from PlaybackControls, which renders the same controls).
 const GLYPH_TO_ICON = {
   '⏮': { icon: 'skip-start', label: 'Jump to start' },
   '◀': { icon: 'skip-back', label: 'Step backward' },
@@ -111,20 +109,67 @@ const ChessBoardWithSidebarContent = ({ className = '', onToggleFullscreen = nul
   )
 }
 
+const AnalysisBoard = () => {
+  const { activeFen, orientation, lastMove, pieceSet, boardTheme, playMove, isEditMode, placePiece } = useChessControls()
+  return (
+    <ChessBoard
+      fen={activeFen}
+      size="fluid"
+      orientation={orientation}
+      lastMove={lastMove}
+      pieceSet={pieceSet}
+      boardTheme={boardTheme}
+      interactive={!isEditMode}
+      onMove={playMove}
+      onSquareClick={isEditMode ? placePiece : null}
+    />
+  )
+}
+
+const widthCap = 'max-w-[calc(100dvh-380px)]'
+
+const ChessBoardWithTabs = ({ tabs, tab, className = '' }) => (
+  <div className={`flex flex-col gap-4 lg:block lg:relative lg:pr-[calc(clamp(440px,30vw,560px)_+_32px)] ${className}`.trim()}>
+    <div className={`mx-auto w-full ${widthCap} flex-shrink-0 min-w-0 lg:mx-0 lg:max-w-[calc(100dvh_-_var(--chess-stage-reserve,200px))]`}>
+      <AnalysisBoard />
+    </div>
+    <div className={`mx-auto w-full ${widthCap} lg:overflow-hidden lg:mx-0 lg:absolute lg:inset-y-0 lg:right-0 lg:w-[clamp(440px,30vw,560px)] lg:max-w-none lg:flex-none`}>
+      <ChessSidebar tabs={tabs} tab={tab} />
+    </div>
+  </div>
+)
+
+/**
+ * ChessBoardWithSidebar — The board with its column beside it.
+ *
+ * With `tabs` it is the analysis stage (plan-2026-12-13-chess-ui-match 3.2): the playable board (moves, edit mode,
+ * last move) and `ChessSidebar` with those tabs to its right from `lg`, stacked below it under. Without `tabs`, the
+ * playback board with its toolbars. Owns its ChessControlsProvider either way.
+ *
+ * @param {Array<{id: string, label: string, content: ReactNode}>} [tabs]  the column's panes, handed to ChessSidebar
+ * @param {string} [tab]  the picked tab's id
+ * @param {object} [externalGame]  a game to load; `chessData` the data adapter
+ */
 const ChessBoardWithSidebar = ({
   className = '',
   onToggleFullscreen = null,
   isFullscreen = false,
   externalGame = null,
-  chessData
+  chessData,
+  tabs = null,
+  tab
 }) => {
   return (
     <ChessControlsProvider externalGame={externalGame} chessData={chessData}>
-      <ChessBoardWithSidebarContent
-        className={className}
-        onToggleFullscreen={onToggleFullscreen}
-        isFullscreen={isFullscreen}
-      />
+      {tabs ? (
+        <ChessBoardWithTabs tabs={tabs} tab={tab} className={className} />
+      ) : (
+        <ChessBoardWithSidebarContent
+          className={className}
+          onToggleFullscreen={onToggleFullscreen}
+          isFullscreen={isFullscreen}
+        />
+      )}
     </ChessControlsProvider>
   )
 }

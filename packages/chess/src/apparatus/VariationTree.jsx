@@ -109,7 +109,7 @@ const VariationNode = ({ node, depth, moveIndex, onSelectPly }) => {
         </span>
         {node.variations?.length ? (
           <span
-            className="text-fg-50 text-xs ml-3"
+            className="kol-mono-12 text-fg-48 ml-3"
             onClick={(event) => {
               event.stopPropagation()
               setExpanded((value) => !value)

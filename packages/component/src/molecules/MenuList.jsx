@@ -39,8 +39,6 @@ import { Tooltip } from '../utilities/Popover.jsx'
 export const MenuLabel = ({ className = 'kol-menu-label kol-helper-12', children }) => <div className={className}>{children}</div>
 
 const glyph = (icon, size) => (typeof icon === 'string' ? <IconLoader name={icon} size={size} /> : icon)
-/* a row's trailing marks — real icons and Kbd only (W2): `indicator` 'dot' | 'check' | 'chevron', `kbd` a key cap,
- * `trailing` an icon name for an action (download). `checked` is the check (MenuRow's `check`). */
 const checkOf = (it) => it.check ?? it.checked
 const focusPanel = (el) => el?.closest('[data-menu-panel]')?.focus({ preventScroll: true })
 
@@ -54,9 +52,7 @@ export function MenuList({ items = [], search, onSelect, dividerClassName = 'kol
     rows = rows.filter((it) => it.label == null || String(it.label).toLowerCase().includes(s))
     if (!rows.some((it) => it.label != null)) rows = [...rows, { key: 'empty', label: search.empty || 'Nothing matches', disabled: true }]
   }
-  /* the check column is the list's: kept on every row once one row can be checked */
   const lead = items.some((it) => !it.divider && !it.heading && checkOf(it) !== undefined)
-  /* a pointer on another row closes the open child and gives the keys back to this panel */
   const shut = (el) => { if (flyout !== null) { setFlyout(null); focusPanel(el) } }
   return (
     <>
@@ -67,7 +63,6 @@ export function MenuList({ items = [], search, onSelect, dividerClassName = 'kol
         if (it.heading) return <MenuLabel key={it.key ?? `h${i}`} className={headingClassName}>{it.heading}</MenuLabel>
         const key = it.key ?? `r${i}`
         const icon = it.icon ? <span className="kol-menu-icon inline-flex">{glyph(it.icon, 16)}</span> : it.inset ? <span className="size-4" /> : null
-        /* `kol-menu-row--kolbox` rides along as a hook for kol-fxr's own rules (on the retirement ledger) */
         const cls = it.rowClass === null ? undefined : it.rowClass ?? `kol-menu-row kol-menu-row--kolbox kol-helper-12${it.current ? ' kol-menu-row--current' : ''}${it.tone === 'danger' ? ' kol-menu-row--danger' : ''}`
         const common = {
           rowClass: cls, iconLeft: it.iconLeft ?? icon, prefix: it.prefix, disabled: it.disabled, check: checkOf(it), lead, tag: it.tag,

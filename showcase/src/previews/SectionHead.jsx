@@ -4,7 +4,6 @@ import { MenuMore } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-/* title · count · fold — a group's head · chart: title, meta and the value at the right · open: with a description */
 export const variants = ['group', 'chart', 'open']
 
 export default function SectionHeadPreview({ variant = 'group' }) {

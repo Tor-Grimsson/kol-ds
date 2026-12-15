@@ -3,8 +3,6 @@ import { Button, Kanban, StatusChip, formatAge } from '@kolkrabbi/kol-component'
 
 export const stage = 'full'
 
-/* record's board, on invented VOYAGER work: drag a card between or within columns, or ‹ ›; drag an inbox line onto a
- * column (an outside drop, `externalType`); the size chip cycles S · M · L; Done archives all */
 const COLUMNS = [
   { id: 'lobby', label: 'Lobby' },
   { id: 'backlog', label: 'Backlog', tone: 'info' },
@@ -24,7 +22,6 @@ const INBOX_TYPE = 'application/x-voyager-inbox'
 export default function KanbanPreview() {
   const [cards, setCards] = useState(SEED)
   const [inbox, setInbox] = useState(['Call the hut warden', 'Photos from the recce'])
-  /* the card into `column` before `before` (last when null); its age restarts only when the column changes */
   const place = (all, card, column, before) => {
     const rest = all.filter((c) => c.id !== card.id)
     const col = rest.filter((c) => c.column === column).sort((x, y) => x.order - y.order)
@@ -34,12 +31,13 @@ export default function KanbanPreview() {
   }
   const move = (id, column, before) => setCards((all) => place(all, all.find((c) => c.id === id), column, before))
   const patch = (id, p) => setCards((all) => all.map((c) => (c.id === id ? { ...c, ...p } : c)))
+  const inboxRows = inbox.map((t) => (
+    <li key={t} draggable onDragStart={(e) => e.dataTransfer.setData(INBOX_TYPE, t)} className="kol-mono-12 cursor-grab rounded border border-fg-08 px-2 py-1">{t}</li>
+  ))
   return (
     <div className="flex w-full flex-col gap-6">
       <ul className="flex flex-wrap gap-2 m-0 p-0 list-none" aria-label="Inbox">
-        {inbox.map((t) => (
-          <li key={t} draggable onDragStart={(e) => e.dataTransfer.setData(INBOX_TYPE, t)} className="kol-mono-12 cursor-grab rounded border border-fg-08 px-2 py-1">{t}</li>
-        ))}
+        {inboxRows}
       </ul>
       <Kanban
         columns={COLUMNS}

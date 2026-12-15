@@ -11,7 +11,7 @@ import { MediaLibraryBrowse, SETTINGS_BASE } from './MediaLibraryPages.jsx'
 
 /* taxonomy-ok: organism — composes ModalDialog, ButtonSplit, Menu and the browse page's listing, crumb row, count line, size slider and search. */
 /**
- * MediaPicker — pick one file from a media bucket, in a window. From kol-fxr's editor Media window
+ * MediaPicker — Pick one file from a media bucket. pick one file from a media bucket, in a window. From kol-fxr's editor Media window
  * (`src/editor/shell/windows/WindowMediaPicker.jsx`, plan-2026-12-06-media-kolbox 3.1), its data handed in as a `client`
  * so every app opens the same window on its own store. In its order: one header, the bucket split (ButtonSplit, its Menu of
  * buckets) with Search, then the three views (columns, rows, grid) and the close; the listing; the crumb line with the
@@ -41,7 +41,6 @@ const VIEWS = [['columns', 'columns', 'Columns'], ['rows', 'row', 'Rows'], ['gri
 
 export { default as BucketSplit } from '../molecules/BucketSplit.jsx'
 
-/* the folders and files directly under `prefix` in a flat listing of keys */
 export function level(files, prefix) {
   const folders = new Set(), here = []
   for (const o of files) {
@@ -66,14 +65,11 @@ function CompactPicker({ open, onClose, onSelect, client, accept = ['image', 'vi
   const [bucket, setBucket] = useState(buckets[0]?.id)
   const [prefix, setPrefix] = useState('')
   const [file, setFile] = useState(null)
-  /* the nodes the page draws its own crumb row, count line, size slider and search button into (plan 13.2) */
   const [crumbsAt, setCrumbsAt] = useState(null)
   const [countAt, setCountAt] = useState(null)
   const [sizeAt, setSizeAt] = useState(null)
   const [searchAt, setSearchAt] = useState(null)
-  /* the page's own settings, the window's copy: its listing fills the window, and the view and the tile size live here */
   const [own, setSettings] = useState(() => ({ ...SETTINGS_BASE, view: 'columns' }))
-  /* the listing's height is the room the window leaves it, read off the well (the window resizes) */
   const well = useRef(null)
   const [room, setRoom] = useState(SETTINGS_BASE.columnHeight)
   useEffect(() => {
@@ -91,14 +87,12 @@ function CompactPicker({ open, onClose, onSelect, client, accept = ['image', 'vi
 
   const takes = (o) => (typeof accept === 'function' ? accept(o) : accept.includes(kindOf(o)))
   const ok = !!file && takes(file)
-  /* a row of a picture's sizes carries the largest as `fullKey` (MediaLibrary's collapse): the pick is the whole picture */
   const url = (o) => client?.mediaUrl?.(o.storageKey ?? o.fullKey ?? o.key, bucket) ?? o.key
   const use = (o = file) => {
     if (!o) return
     onSelect?.(url(o), { key: o.key, bucket, contentType: o.contentType, kind: kindOf(o) })
     onClose?.()
   }
-  /* Enter is Use, on a usable pick, unless a text field or a button has the key */
   const useNow = useRef(null); useNow.current = ok ? () => use() : null
   useEffect(() => {
     if (!open) return
@@ -112,32 +106,20 @@ function CompactPicker({ open, onClose, onSelect, client, accept = ['image', 'vi
   }, [open])
 
   const bucketLabel = buckets.find((b) => b.id === bucket)?.label ?? bucket ?? title
-  /* ONE SET OF VIEWS (plan-2026-12-08-default-on-roles 12.1): the listing is the page's own (MediaLibraryBrowse with
-   * `chrome={false}`): its rows, grid, columns and preview, its keys and its menu. The window keeps what is its own:
-   * the head, the crumb line, the foot with Cancel and Use, and `accept`. Its own rows (NavRow), tiles (MediaTile's
-   * `pick`), columns and inline preview are in `_local/retired/175-media-picker-own-views/`. Opening a file (a double
-   * click) takes it when its kind is one this place takes. */
   const listing = () => (
     <MediaLibraryBrowse chrome={false} client={client} bucket={bucket} onBucketChange={setBucket} prefix={prefix} onPrefix={setPrefix}
       view={view} onViewChange={setView} outlets={{ crumbs: crumbsAt, count: countAt, size: sizeAt, search: searchAt }} settings={settings} onSettingsChange={setSettings}
       onPickFile={setFile} onInsert={use} canInsert={takes} onOpenSettings={false} settingsKey={null} previewPlacement="inline" className="h-full" />
   )
 
-  /* ONE HEADER (plan-2026-12-06-media-window-fold 1.1, his P4 and his sketch): the bucket where the title was with Search
-   * beside it, the views and the close at the right; under the listing the Breadcrumb (the picked file its last crumb) with
-   * the size button at its right; the foot the count line where "Select a file" was, then Cancel and Use. Every button
-   * here says `sm`, the header's 24 (2026-12-08): size-less they were md, 32 on Default against Kolbox's 24 */
   return (
     <ModalDialog open={open} onClose={onClose} aria-label={title} width="var(--kol-window-media-w)" resizable={!phone}
       className={`${phone ? 'h-[calc(100dvh-24px)]' : 'h-[var(--kol-window-media-h)]'}`}
       leading={(
         <div className="flex min-w-0 flex-1 items-center gap-2">
-          {/* the bucket is fxr's split (ButtonSplit's `onMenu` shape, "Poster draft"): both halves open the menu (his ruling 2026-12-06), the
-            * buckets as plain rows with the page's bucket glyph, a place to go, as fxr's Home menu (no ✓) (plan-2026-12-06-media-window-fold 1.4) */}
           {buckets.length > 1 && (
             <BucketSplit label={bucketLabel} options={buckets.map((b) => ({ label: b.label ?? b.id, value: b.id }))} onChange={setBucket} />
           )}
-          {/* the page's own search button, drawn here by the page: it opens the one search window */}
           <span ref={setSearchAt} className="flex shrink-0" />
         </div>
       )}
@@ -147,22 +129,18 @@ function CompactPicker({ open, onClose, onSelect, client, accept = ['image', 'vi
         </>
       )}
     >
-      {/* THE BARS (plan-2026-12-06-media-window-fold 2.1, his slot): the header, the breadcrumb row and the foot are one bar each,
-        * 40 tall, 16 in at the left and 8 at the right, a line between each, so they align by construction */}
       <div className="kol-media-library flex min-h-0 flex-1 flex-col" data-window="media-picker">
         {note && <p className="kol-ui-help shrink-0 px-4 pb-2 text-oq-64" data-media-note>{note}</p>}
         <div ref={well} className="min-h-0 flex-1 overflow-hidden border-t border-b border-[var(--kol-ui-line)] bg-[var(--kol-media-picker-well,var(--kol-surface-primary))]" data-media-listing={phone ? 'phone' : view}>{listing()}</div>
         <Slot name="crumbs" bar className="border-b border-[var(--kol-ui-line)]">
-          {/* the page's own crumb row and its size slider, drawn here by the page */}
           <div ref={setCrumbsAt} className="min-w-0 flex-1" />
           <div ref={setSizeAt} className="flex shrink-0" />
         </Slot>
         <Slot name="foot" bar className="justify-end">
-          {/* the page's own count line, drawn here by the page */}
           <div ref={setCountAt} className="mr-auto min-w-0 truncate" data-media-count />
           <Button size="sm" tone="ghost" onClick={onClose}>Cancel</Button>
-          {ok ? <Button size="sm" tone="primary" className="kol-media-picker-use" onClick={() => use()} data-media-use>Use</Button> : (
-            <Tooltip label={file ? 'This file is not a kind this place takes' : 'Select a file first'}><Button size="sm" tone="primary" className="kol-media-picker-use" disabled data-media-use>Use</Button></Tooltip>
+          {ok ? <Button size="sm" tone="accent" className="kol-media-picker-use" onClick={() => use()} data-media-use>Use</Button> : (
+            <Tooltip label={file ? 'This file is not a kind this place takes' : 'Select a file first'}><Button size="sm" tone="accent" className="kol-media-picker-use" disabled data-media-use>Use</Button></Tooltip>
           )}
         </Slot>
       </div>

@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-shell`
 - **Category:** flat
+- **Family:** Website
+- **Tags:** `family/website` `used-by/kol-branding`
 - **Real-world usages found:** 4 across 4 files in 1 apps
 - **Weighted inbound:** 12★ across 4 edges — 4×3★
 - **Used in:** kol-branding
+- **Drawn by:** AppStudio, which reach kol-atlas, kol-mirror, kol-monitor
 
 ## Who depends on this
 

@@ -10,29 +10,29 @@ import ChapterHome from '../lib/ChapterHome.jsx'
  * older?"*). The ledger (`lobby/INDEX.md`) is the index; the rail holds Inbox · Done · Archive as
  * chapters with their counts. It globbed `lobby/*.md` + `lobby/done/`, a layout the lobby left for
  * `inbox/` · `done/` · `archive/` — so it showed a stale queue — and padded itself against the
- * shell's own padding (the 2026-09-28 rule: the shell owns page padding).
+ * shell's own padding (the 2026-09-28 rule: the shell owns page padding). Finished tickets are read from
+ * `.kol/llm-context/lobby-history/`, where they go as they close (2026-12-15).
  */
 const MODULES = {
   ...import.meta.glob('../../../lobby/INDEX.md', { eager: true, query: '?raw', import: 'default' }),
   ...import.meta.glob('../../../lobby/inbox/*.md', { eager: true, query: '?raw', import: 'default' }),
-  ...import.meta.glob('../../../lobby/done/*.md', { eager: true, query: '?raw', import: 'default' }),
+  ...import.meta.glob('../../../.kol/llm-context/lobby-history/done/*.md', { eager: true, query: '?raw', import: 'default' }),
   ...import.meta.glob('../../../lobby/archive/*.md', { eager: true, query: '?raw', import: 'default' }),
+  ...import.meta.glob('../../../.kol/llm-context/lobby-history/archive/*.md', { eager: true, query: '?raw', import: 'default' }),
 }
 const INVENTORY = buildInventory(MODULES)
 const LEDGER = INVENTORY.find((d) => /lobby\/INDEX\.md$/.test(d.file))
 
 const lobbyHref = (id) => `/lobby/${id}`
 
-/* The rail's Lobby category — one chapter per state folder, the ledger on the category's link. */
 const LOBBY_STATES = ['inbox', 'done', 'archive']
 const stateDocs = (state) => INVENTORY
-  .filter((d) => d.file.includes(`/lobby/${state}/`))
+  .filter((d) => new RegExp(`/lobby(-history)?/${state}/`).test(d.file))
   .sort((a, b) => a.title.localeCompare(b.title))
 const stateLabel = (state) => state.charAt(0).toUpperCase() + state.slice(1)
 export const LOBBY_CHAPTERS = LOBBY_STATES.map((state) => ({
   id: `lobby-${state}`,
   label: stateLabel(state),
-  /* each state folder is a group, so it has a page (W3, 2026-09-30 — Inbox opened its first ticket) */
   path: `/lobby/state/${state}`,
   children: stateDocs(state)
     .map((d) => ({ id: `lobby-${d.id}`, label: d.title, path: lobbyHref(d.id) })),

@@ -30,7 +30,6 @@ eq(a.buckets().map((b) => b.id), ['r2', 'b2', 'b2vault'], 'buckets: true is the 
 eq(a.proxied('https://r2.kolkrabbi.io/01.jpg'), '/media/01.jpg', 'proxy: true rewrites')
 eq(a.proxied('https://b2.kolkrabbi.io/x.jpg'), 'https://b2.kolkrabbi.io/x.jpg', 'proxy: false passes through')
 eq(a.proxied('https://other.io/x.jpg'), 'https://other.io/x.jpg', 'unknown host passes through')
-/* adoption is a DELETION: the canonical three passed verbatim merge to themselves */
 eq(createMediaClient({ buckets: KOL_BUCKETS }).buckets(), a.buckets(), 'verbatim merges to itself')
 eq(createMediaClient({ buckets: { r2: { label: 'Media' } } }).buckets().map((b) => b.label),
    ['Media', 'B2 · website', 'B2 · vault'], 'an override overrides only')
@@ -40,7 +39,6 @@ eq(c.proxied('https://r2.kolkrabbi.io/01.jpg'), '/media/01.jpg', 'no table = the
 eq([formatSize(null), formatSize(undefined), formatSize(NaN), formatSize(0)], ['', '', '', '0 B'],
    'a sizeless object formats to nothing, and 0 is still a size')
 
-/* prepareUpload — the paths Node can run (no canvas): names, the ask, and every pass-through */
 eq(cleanName('*HERO Shot.PNG'), 'hero-shot.png', 'cleanName slugs and keeps the extension')
 eq([{ type: 'image/png' }, { type: 'image/jpeg' }, { type: 'image/svg+xml' }, { type: 'image/gif' }, { type: 'video/mp4' }].map(isOptimisable),
    [true, true, false, false, false], 'only stills are optimisable')
@@ -52,7 +50,6 @@ eq((await prepareUpload(new File(['<svg/>'], 'Logo.svg', { type: 'image/svg+xml'
 const mp4 = await prepareUpload(new File([new Uint8Array(8)], 'clip.mp4', { type: 'video/mp4' }))
 eq([mp4.length, mp4[0].key, 'thumb' in mp4[0]], [1, 'clip.mp4', true], 'video passes through with a thumb slot')
 
-/* THE ONE SIGN-IN (0.7.0): the private row hides until the session says signed in; only its list sends the cookie */
 {
   const calls = []
   let answer = false
@@ -79,8 +76,6 @@ eq([mp4.length, mp4[0].key, 'thumb' in mp4[0]], [1, 'clip.mp4', true], 'video pa
   } finally { globalThis.fetch = realFetch }
 }
 
-/* THE BROWSER CASE — the one that would have caught 0.3.0. Re-import the module
- * with `process` removed from the global scope, exactly as a browser has it. */
 const savedProcess = globalThis.process
 delete globalThis.process
 try {

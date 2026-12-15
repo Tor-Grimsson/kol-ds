@@ -10,7 +10,7 @@ import ModalRollScopes from './ModalRollScopes.jsx'
 import { CategoryScreen, EffectScreen, ScreenRow } from './RandomiserScreens.jsx'
 
 /**
- * RailRandomiser — the randomiser's control panel (from kol-fxr's `randomiser/RailRandomiser.jsx`,
+ * RailRandomiser — The randomiser's control panel. the randomiser's control panel (from kol-fxr's `randomiser/RailRandomiser.jsx`,
  * plan-2026-12-08-ds-owns-the-ui 3.2). Its parts and order:
  *   header    the title (and the preset under it) is the collapse control; Start over at its right
  *   tabs      Generate, Effects, Transport, Output (media has no Generate; no Effects unless `effectable`; no Transport
@@ -43,8 +43,6 @@ const LOOP_CHIPS = [2, 4, 8, 16].map((s) => ({ value: String(s), label: `${s}s` 
 const SHEET_H = { tall: '85dvh' }
 const SHEET_MIN = 96
 
-/* a strip holds cells while (cells × the widest label) fits the panel; the labels stay whole and the rows bend.
-   ponytail: 7px a character is Inter 12's advance, estimated; 24 is a tab's padding. */
 const CH = 7
 const CELL_PAD = 24
 function packRows(cells, budget) {
@@ -58,7 +56,6 @@ function packRows(cells, budget) {
   if (row.length) rows.push(row)
   return rows
 }
-/* the strips: each cell a one-shot action, so a Button, never a tab */
 function ScopeStrips({ cells, budget }) {
   return packRows(cells, budget).map((row, i) => (
     <div key={i} className="flex gap-2">
@@ -67,7 +64,6 @@ function ScopeStrips({ cells, budget }) {
   ))
 }
 
-/* Play and Pause with the state lit, the loop field filling the row, Stop and Rewind */
 function TransportRow({ clock: c }) {
   const length = `${Math.round(c.loopSeconds * 100) / 100} s`
   const commit = (e) => { const n = parseFloat(e.target.value); if (n > 0) c.setLoopSeconds(n); else e.target.value = length }
@@ -102,7 +98,6 @@ export default function RailRandomiser({ engine: e, onSwitchCategory, onInsert, 
   const railShown = rail && !!e && open && !uiHidden
   useEffect(() => { onRail?.(railShown); return () => onRail?.(false) }, [railShown]) // eslint-disable-line react-hooks/exhaustive-deps
   const sheetShown = !rail && !!e && open && !uiHidden
-  /* the sheet fits its content, at most `cap`, then it scrolls; the stage stands on its measured height (onSheet) */
   const sheetRef = useRef(null)
   useEffect(() => {
     const el = sheetRef.current
@@ -112,7 +107,6 @@ export default function RailRandomiser({ engine: e, onSwitchCategory, onInsert, 
     return () => { ro.disconnect(); onSheet?.(null) }
   }, [sheetShown]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  /* the sheet's grab: a tap swaps half and tall, a drag follows the finger and, let go under 96, collapses */
   const drag = useRef({ y: null, h0: 0, moved: false, swallow: false })
   if (!e) return null
   if (uiHidden) return <button type="button" aria-label="Show controls" className="fixed inset-0 z-20" onClick={() => setUiHidden(false)} />
@@ -161,15 +155,14 @@ export default function RailRandomiser({ engine: e, onSwitchCategory, onInsert, 
 
   const tabs = (isLoop || isGen ? TABS_LOOP : TABS_MEDIA).filter((t) => (t.value !== 'effects' || e.effectable) && (t.value !== 'transport' || e.motion))
   const activeTab = tabs.some((t) => t.value === tab) ? tab : tabs[0].value
-  const resetTip = <>Reset to defaults<span className="kol-ui-meta ml-2 font-mono text-oq-64">R</span></>
+  const resetTip = <>Reset to defaults<span className="kol-ui-meta ml-2 font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-oq-64">R</span></>
 
   const header = (
     <div className="flex h-12 items-center gap-2 px-4" data-rail-header>
       <button type="button" onClick={() => setOpen(false)} aria-label="Collapse" className="flex min-w-0 flex-1 items-center self-stretch gap-2 rounded-(--kol-radius-4) text-left outline-none focus-visible:outline-solid focus-visible:outline-1 focus-visible:outline-(--kol-focus-ring)">
-        {/* the two names on two lines, no separator */}
         <span className="flex min-w-0 flex-col">
           <span className="kol-ui-section truncate text-surface-on-primary">{title}</span>
-          {subtitle && <span className="kol-ui-meta truncate font-mono text-oq-64">{subtitle}</span>}
+          {subtitle && <span className="kol-ui-meta truncate font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-oq-64">{subtitle}</span>}
         </span>
         <IconGlyph name="chevron-down" className="text-oq-64" />
       </button>

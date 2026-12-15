@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-dashboards`
 - **Category:** cards
-- **Real-world usages found:** 6 across 2 files in 2 apps
+- **Family:** Dashboard
+- **Tags:** `family/dashboard` `used-by/kol-chess` `used-by/kol-website`
+- **Real-world usages found:** 7 across 2 files in 2 apps
 - **Weighted inbound:** 8★ across 2 edges — 2×4★
 - **Used in:** kol-chess, kol-website
+- **Drawn by:** MetricsDashboard
 
 ## Who depends on this
 
@@ -12,7 +15,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 3 | `kol-chess/src/stats/StatsPage.jsx` |
+| 4 | 4 | `kol-chess/src/stats/StatsPage.jsx` |
 | 4 | 3 | `kol-website/apps/record/src/components/DashboardMetrics.jsx` |
 
 ## Import
@@ -62,9 +65,13 @@ From `kol-chess/src/stats/StatsPage.jsx`:
               sparkline={<Sparkline data={stats.rating.series.map((p) => p.y)} height={28} />
 ```
 
-From `kol-website/apps/record/src/components/DashboardMetrics.jsx`:
+From `kol-chess/src/stats/StatsPage.jsx`:
 
 ```jsx
-<DashMetricCard label="Visitors" value={nf(t.visitors)} delta={`last ${data.range} days`} borderColor="var(--kol-palette-blue)"
-              sparkline={series.length > 2 ? <Sparkline data={series.map((d) => d.visitors)} height={24} fill color="var(--kol-palette-blue)" />
+<DashMetricCard
+              metrics={[
+                {
+                  label: 'Best win',
+                  value: String(stats.records.bestWin?.opponent.rating ?? '—'),
+                  delta: `vs ${stats.records.bestWin?.opponent.username} · ${monthLabel(stats.records.bestWin?.month)}`,
 ```

@@ -40,7 +40,6 @@ const TABS = [
   { value: 'files', label: 'Files', icon: 'view-list' },
   { value: 'kinds', label: 'Kinds', icon: 'grid' },
 ]
-/* a key → the view it shows and the phone tab that view belongs to (apps/media's map, verbatim) */
 const VIEW_KEYS = { b: ['columns', 'browse'], f: ['list', 'files'], r: ['rows', 'browse'], c: ['columns', 'browse'], g: ['grid', 'files'] }
 
 export default function MediaLibraryExplorer({ view, onViewChange, defaultView, keys = false, phoneTabs = false, onKinds, ...pageProps }) {
@@ -51,7 +50,6 @@ export default function MediaLibraryExplorer({ view, onViewChange, defaultView, 
   const phone = useMediaQuery('(max-width: 767px)')
   const modal = useModal()
 
-  /* the latest props for the key handler, without re-binding it every render */
   const live = useRef()
   live.current = { onKinds, prefix: pageProps.prefix ?? '', createFolder: pageProps.fileActions?.createFolder, modal }
   useEffect(() => {

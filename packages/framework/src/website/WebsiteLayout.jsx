@@ -4,9 +4,6 @@ import { Footer } from './Footer.jsx'
 import { CursorProvider } from './CursorContext.jsx'
 import { WorkViewProvider } from './WorkViewContext.jsx'
 import CursorOverlay from './CursorOverlay.jsx'
-/* kol-component's AsciiCursor — one, not two: touch and reduced-motion gated, and since kol-component 0.311.3 carrying the
- * site's 2026-08-25 fixes (the firework's setState-in-render, the context menu left alone). `hideCursor`: the site always hid
- * the native cursor under it (AsciiCursorFireworkSetStateInRender, 2026-10-29) */
 import { AsciiCursor } from '@kolkrabbi/kol-component'
 
 /**

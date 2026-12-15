@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-shell`
 - **Category:** flat
-- **Real-world usages found:** 6 across 5 files in 3 apps
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-monitor`
+- **Real-world usages found:** 6 across 5 files in 4 apps
 - **Weighted inbound:** 15★ across 5 edges — 5×3★
-- **Used in:** kol-fxr, kol-mirror, kol-monitor
+- **Used in:** kol-branding, kol-fxr, kol-mirror, kol-monitor
+- **Drawn by:** AppStudio, CatalogHome, HubHome, NotesCatalog, which reach kol-atlas, kol-website
 
 ## Who depends on this
 
@@ -13,7 +16,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 3 | 2 | `kol-fxr/src/editor/pages/Library.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/pages/Home.jsx` |
+| 3 | 1 | `kol-branding/packages/kol-deck/src/DecksCatalog.jsx` |
 | 3 | 1 | `kol-mirror/src/pages/LibraryPage.jsx` |
 | 3 | 1 | `kol-monitor/src/pages/LibraryPage.jsx` |
 | 3 | 1 | `kol-monitor/src/pages/dev/AppCardPage.jsx` |
@@ -26,10 +29,22 @@ import { CatalogPage } from '@kolkrabbi/kol-shell'
 
 ## Real usage
 
+From `kol-branding/packages/kol-deck/src/DecksCatalog.jsx`:
+
+```jsx
+<CatalogPage
+      preset="shelf"
+      header={header ?? {
+        title: 'Decks',
+        subtitle: 'Every presentation. Open one to edit or present it; export as PDF, PNG or PPTX from its File menu.',
+      }}
+      items={(decks ?? []).map((d) =>
+```
+
 From `kol-fxr/src/editor/pages/Library.jsx`:
 
 ```jsx
-<CatalogPage variant="kolbox">
+<CatalogPage browser>
       <BrowserTopBar
         crumbs={['Library', ...(slug != null ? [file?.name ?? 'File not found'] : [])]}
       />
@@ -72,23 +87,6 @@ From `kol-mirror/src/pages/LibraryPage.jsx`:
 From `kol-fxr/src/editor/pages/Library.jsx`:
 
 ```jsx
-<CatalogPage variant="kolbox">
-      <BrowserTopBar crumbs={crumbs} />
-```
-
-From `kol-fxr/src/editor/pages/Home.jsx`:
-
-```jsx
-<CatalogPage variant="kolbox"
-      sidebar={!railHidden && (
-        <HomeRail
-          account={{ name: user?.name || user?.email || 'Not signed in', initial: (user?.name || user?.email)?.[0], picture: user?.picture ?? user?.avatar }}
-          accountMenu={accountMenu}
-          homeMenu={homeMenu}
-          starred={starred}
-          search={query}
-          onSearch={setQuery}
-          recent={recent}
-          items={PLACES.map((p) => ({ ...p, selected: p.id === place, onClick: p.run ?? (() => setPlace(p.id)), onDrop: DROPS[p.id], action: p.id === DRAFTS.id ? { label: 'New file', icon: 'plus', run: create } : undefined }))}
-        />
+<CatalogPage browser>
+      <BrowserTopBar crumbs={['Media']} />
 ```

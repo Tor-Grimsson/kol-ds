@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-foundry` `used-by/kol-website`
 - **Real-world usages found:** 8 across 6 files in 3 apps
 - **Weighted inbound:** 19★ across 6 edges — 1×4★ · 5×3★
 - **Used in:** kol-branding, kol-foundry, kol-website
+- **Drawn by:** CompareGrid, DocumentEditor, HubSettings, MediaInspector, MediaLibrary, MediaLibraryProvider, which reach kol-atlas, kol-fxr, kol-mirror, kol-monitor
 
 ## Who depends on this
 

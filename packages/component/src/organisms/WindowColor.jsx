@@ -11,7 +11,7 @@ import { hexToHsva, hsvaToHex } from '../hooks/colorMath.js'
 
 /* taxonomy-ok: organism — composes WindowPane, SwatchStack, the SpectrumControls family, Dropdown, Slider rows and Input */
 /**
- * WindowColor — the editor's Color window beside its left rail, from kol-fxr's `editor/shell/windows/WindowColor.jsx`
+ * WindowColor — The editor's Color window. the editor's Color window beside its left rail, from kol-fxr's `editor/shell/windows/WindowColor.jsx`
  * (kol-ds-ui plan-2026-12-09-fxr-forks-home 3.16). In its order: the top row (the fill and stroke swatches with the
  * focused one in front, swap and None; the eyedropper; Opacity), the view picker (Hue, Wheel, HSL, RGB), then the view:
  * Hue is the hue strip over the saturation and brightness square, HSL and RGB three slider rows, Wheel the wheel and
@@ -48,12 +48,11 @@ function hexOfHsl({ h, s, l }) {
   return hexOfRgb({ r: f(0) * 255, g: f(8) * 255, b: f(4) * 255 })
 }
 
-/* Opacity at the top row's right: a percent field, written on leaving it or Enter */
 function OpacityField({ value, onChange }) {
   return (
     <label className="ml-auto flex items-center gap-2">
       <span className="text-[11px] leading-[15px] text-oq-64">Opacity</span>
-      <Input variant="kolbox" key={value} aria-label="Opacity" defaultValue={`${value}%`} className="w-16"
+      <Input size="sm" key={value} aria-label="Opacity" defaultValue={`${value}%`} className="w-16"
         onBlur={(e) => { const v = Math.round(parseFloat(e.target.value)); if (Number.isFinite(v)) onChange?.(Math.max(0, Math.min(100, v))); else e.target.value = `${value}%` }}
         onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
     </label>
@@ -61,7 +60,7 @@ function OpacityField({ value, onChange }) {
 }
 
 const Row = ({ label, value, max, unit = '', onChange }) => (
-  <LabeledControl variant="kolbox" horizontal label={label}><Slider variant="kolbox" className="min-w-0 flex-1" aria-label={label} min={0} max={max} value={Math.round(value)} formatValue={(v) => `${v}${unit}`} onChange={onChange} /></LabeledControl>
+  <LabeledControl horizontal label={label}><Slider variant="minimal" readout="value" className="min-w-0 flex-1" aria-label={label} min={0} max={max} value={Math.round(value)} formatValue={(v) => `${v}${unit}`} onChange={onChange} /></LabeledControl>
 )
 
 export default function WindowColor({ hex, fillHex, strokeHex, activePaint, onActivePaint, onSwap, onChange, onEyedrop, opacity = 100, onOpacity, onAddStyle, onClose }) {
@@ -73,19 +72,19 @@ export default function WindowColor({ hex, fillHex, strokeHex, activePaint, onAc
       <div className="flex items-center gap-1">
         <SwatchStack variant="square" fillColor={fillHex} strokeColor={strokeHex} activePaint={activePaint} onPick={onActivePaint}
           onSwap={onSwap} onClear={() => onChange?.(null)} fillLabel="Fill" strokeLabel="Stroke" swapLabel="Swap fill and stroke" clearLabel="None" />
-        <Button variant="kolbox" iconOnly="eyedropper" aria-label="Eyedropper" onClick={onEyedrop}/>
+        <Button iconOnly="eyedropper" aria-label="Eyedropper" onClick={onEyedrop}/>
         <OpacityField value={opacity} onChange={onOpacity} />
       </div>
-      <Dropdown variant="kolbox" ariaLabel="Color view" options={MODES} value={mode} onChange={setMode} className="w-full" />
+      <Dropdown fused={false} ariaLabel="Color view" options={MODES} value={mode} onChange={setMode} className="w-full" />
       {mode === 'hue' && (
         <div className="flex flex-col gap-3" data-color-view="hue">
-          <HueStrip variant="kolbox" hue={hsv.h} onChange={(h) => set(hsvToHex({ ...hsv, h }))} />
-          <SBSquare variant="kolbox" hue={hsv.h} sat={hsv.s * 100} val={hsv.v * 100} onChange={(sat, val) => set(hsvToHex({ ...hsv, s: sat / 100, v: val / 100 }))} className="rounded-[var(--kol-radius-4)]" />
+          <HueStrip hue={hsv.h} onChange={(h) => set(hsvToHex({ ...hsv, h }))} />
+          <SBSquare hue={hsv.h} sat={hsv.s * 100} val={hsv.v * 100} onChange={(sat, val) => set(hsvToHex({ ...hsv, s: sat / 100, v: val / 100 }))} className="rounded-[var(--kol-radius-4)]" />
         </div>
       )}
       {mode === 'wheel' && (
         <div className="flex flex-col" data-color-view="wheel">
-          <WheelTriangle variant="kolbox" hue={hsv.h} sat={hsv.s * 100} val={hsv.v * 100}
+          <WheelTriangle hue={hsv.h} sat={hsv.s * 100} val={hsv.v * 100}
             onChangeHue={(h) => set(hsvToHex({ ...hsv, h }))}
             onChangeSV={(s, v) => set(hsvToHex({ h: hsv.h, s: s / 100, v: v / 100 }))} />
         </div>
@@ -108,7 +107,7 @@ export default function WindowColor({ hex, fillHex, strokeHex, activePaint, onAc
           </div>
         )
       })()}
-      {hex && <Button variant="kolbox" className="w-full" onClick={() => onAddStyle?.(hex)}>Add style</Button>}
+      {hex && <Button className="w-full" onClick={() => onAddStyle?.(hex)}>Add style</Button>}
     </WindowPane>
   )
 }

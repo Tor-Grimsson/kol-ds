@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-website`
 - **Real-world usages found:** 36 across 36 files in 4 apps
 - **Weighted inbound:** 108★ across 36 edges — 36×3★
 - **Used in:** kol-atlas, kol-branding, kol-chess, kol-website
+- **Drawn by:** AppStudio, CatalogPage, HubDev, SettingsScaffold, StudioCreate, StudioCreateAction, which reach kol-fxr, kol-hq, kol-mirror, kol-monitor
 
 ## Who depends on this
 
@@ -80,5 +83,5 @@ From `kol-atlas/apps/website/src/site/pages/Legal.jsx`:
 
 ```jsx
 <PageHeader flushBottom title={b[h].text}>{b.slice(0, h).map((x) => <p key={x.text} className="m-0 max-w-180 t-text-t5 text-ink-body">{x.text}</p>)}</PageHeader>
-      <Section rule={false} className="!pt-0"><div className="grid gap-12 lg:grid-cols-12"><div className="lg:col-span-8"><Prose ids blocks={b.slice(h + 1)} />
+      <Section rule={false} className="!pt-0"><TocBar toc={toc} className="mb-8 lg:hidden" />
 ```

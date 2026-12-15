@@ -21,12 +21,15 @@ tags:
   - domain/compositions
   - domain/data
 related:
+  - "[[../03-components/families/09-website|Website family]]"
   - "[[../00-overview/01-package-topology|package topology]]"
   - "[[06-store-system|store system]]"
   - "[[20-markdown-page|Markdown page]]"
 ---
 
 # Content system — `@kolkrabbi/kol-content`
+
+The parts, pictured in both Styles: [[../03-components/families/09-website|Website family]].
 
 The CMS content system — the two Sanity streams `/stack` (blog editorial) and `/work` (portfolio) — lifted out of `kol-component` into one package because they share a content model and version on their own cadence.
 
@@ -57,7 +60,6 @@ import { StackHero, ArticleHeader, PortableTextRenderer, portableTextComponents,
 | `WorkCard` | project card (3D-tilt hover), 3 sizes |
 | `WorkListItem` | conservative list row |
 | `ParallaxShelf` | embla-driven horizontal shelf |
-| `ScrollDriftGallery` | gsap scroll-triggered outside-in drift gallery |
 
 ## Data boundary
 

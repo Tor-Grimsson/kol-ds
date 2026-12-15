@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-workshop`
 - **Category:** tags
+- **Family:** Docs
+- **Tags:** `family/docs` `used-by/kol-hq` `used-by/kol-website`
 - **Real-world usages found:** 4 across 4 files in 2 apps
 - **Weighted inbound:** 12★ across 4 edges — 4×3★
 - **Used in:** kol-hq, kol-website
+- **Drawn by:** DocsFrontmatter, DocumentationReader, TagModeOverlay
 
 ## Who depends on this
 

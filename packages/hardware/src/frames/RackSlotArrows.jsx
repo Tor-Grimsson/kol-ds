@@ -1,9 +1,5 @@
 import { Button, Tooltip } from '@kolkrabbi/kol-component'
 
-/* THE SLOT'S MOVE KEYS, from kol-fxr's `src/monitor/rack/RackView.jsx` (`ArrowOverlay`, `ChevronButton`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.3). Where a module may go (the neighbours, the free room above and below) stays the
- * consumer's: a key shows only when its handler is given. Lay it inside a `RackSlot` with `overflow`. */
-
 function SlotKey({ icon, onClick, title }) {
   return (
     <Tooltip label={title} triggerClassName="inline-flex shrink-0">
@@ -13,7 +9,7 @@ function SlotKey({ icon, onClick, title }) {
 }
 
 /**
- * RackSlotArrows — The four move keys on a rack slot's edges. Each key sits on its edge, a quarter of it outside the
+ * RackSlotArrows — The move keys on a rack slot. The four move keys on a rack slot's edges. Each key sits on its edge, a quarter of it outside the
  * panel; a key without a handler is not drawn, and with none the part draws nothing.
  *
  * @param {Function} onLeft   move the module left

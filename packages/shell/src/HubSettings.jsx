@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Divider, LabeledControlSection, SettingsFooter, SettingsPanel, SettingsSections, ViewToggle } from '@kolkrabbi/kol-component'
+import {Divider, LabeledControlSection, SettingsFooter, SettingsPanel, SettingsSections, ViewToggle } from '@kolkrabbi/kol-component'
 import SettingsScaffold from './SettingsScaffold.jsx'
 import SettingsShortcuts from './SettingsShortcuts.jsx'
 import SettingsLinks, { SettingsColophon } from './SettingsLinks.jsx'
@@ -59,9 +59,6 @@ import About from './About.jsx'
  *                                 app's `settings` is the one line that changes all of them
  */
 const SHORTCUTS = 'Shortcuts'
-/* ONE settings column for every app on the Hub (user, 2026-09-26: "the layout has 2 different
- * settings, thats wrong") — a per-app width was how two pages drifted within a day. 320 = the 160
- * label + a dropdown holding a bucket name ("R2 · kol-media"); fxr's 268 was sized for switches. */
 const COLUMN = 320
 const PAIR = [
   { value: 'options', label: 'OPTIONS', icon: 'slider-01' },
@@ -96,8 +93,6 @@ export default function HubSettings({
     { value: 'repo', label: 'REPO', row: 'layout', title: 'Repo', subtitle: 'Source and deployments' },
   ]
 
-  /* ONE FLAT LIST for the filter row: a setting row carries its section, a shortcut its
-   * own group under the one Shortcuts section — fxr's page, so the chips stay few */
   const items = [
     ...(sections ?? []).flatMap((sec) => sec.rows.map((row) => ({
       id: `${sec.label}:${row.label}`, kind: 'setting', label: row.label, section: sec.label, row,
@@ -110,7 +105,6 @@ export default function HubSettings({
     ? [{ label: 'Section', key: 'section', values: [...sections.map((s) => s.label), ...(shortcuts.length ? [SHORTCUTS] : [])] }]
     : undefined
 
-  /* regroup what survived in the declared order — a search narrows, it never reorders */
   const liveSections = (rows) => (sections ?? [])
     .map((sec) => ({ ...sec, rows: rows.filter((i) => i.kind === 'setting' && i.section === sec.label).map((i) => i.row) }))
     .filter((sec) => sec.rows.length)
@@ -121,13 +115,8 @@ export default function HubSettings({
   const renderSettings = (filtered) => {
     const rows = filtered ?? items
     const keys = liveShortcuts(rows)
-    /* SPLIT: the page-wide multi-column grid, for a keymap that fills a page (monitor's) */
     if (splitShortcuts && mode === 'shortcuts') return keys.length > 0 && <SettingsShortcuts sections={keys} comboLabel={comboLabel} />
     const live = liveSections(rows)
-    /* STACKED: the shortcuts are settings ROWS in the settings column (user, 2026-09-26: "why
-     * doesnt items justify space between right side? where toggle and dropdown align?") — the
-     * page-wide grid packed them into ~180px tracks, so the combos ended short of the controls
-     * above. Same anatomy as the S sheet's rows; the combo is the row's value, right-aligned. */
     const keyRows = keys.map(({ section, items: ks }) => ({
       label: section,
       rows: ks.map((k) => ({
@@ -139,8 +128,6 @@ export default function HubSettings({
     return (
       <div className="flex flex-col gap-8">
         {content}
-        {/* the rows are sized for the drawer's 380 (a 160 label + the control); unbounded on a
-          * page the control runs the full width, so the column is capped — one column for every app (COLUMN) */}
         {live.length > 0 && <div style={{ maxWidth: COLUMN }}><SettingsSections sections={live} /></div>}
         {!splitShortcuts && keyRows.length > 0 && (
           <LabeledControlSection label="Keyboard Shortcuts">
@@ -171,8 +158,6 @@ export default function HubSettings({
     return tabs.find((t) => t.value === tab)?.content ?? null
   }
 
-  /* THE PAGE TIER WITHOUT FILTERS — one page, two columns from `lg`: the sections on the drawer's row shape (the column
-   * capped as the settings column is), and the keymap, About and Repo beside them */
   const plain = () => (
     <div className={`kol-tone-${tone} grid items-start gap-x-12 gap-y-10 lg:grid-cols-2`}>
       <div className="flex flex-col gap-8" style={{ maxWidth: COLUMN }}>
@@ -208,7 +193,6 @@ export default function HubSettings({
         items={items}
         filterGroups={filterGroups}
         searchKeys={['label', 'section', 'group', 'combo']}
-        /* the pair picks the Settings view, so from ABOUT or REPO it also takes you back to Settings */
         trailingActions={splitShortcuts ? (tab, setTab) => (
           <>
             <ViewToggle variant="icon" size="sm" tone="sunken" options={PAIR} viewMode={mode}
@@ -218,14 +202,12 @@ export default function HubSettings({
         ) : undefined}
         renderContent={filters ? render : plain}
       />
-      {/* the drawer is the page's other half, a SIBLING of the scaffold — never inside its scroll */}
       {hasDrawer && (
         <SettingsPanel
           open={drawerOpen}
           variant="rail"
           title={drawerCfg.title ?? 'Display settings'}
           onClose={() => setDrawerOpen(false)}
-          /* the footer's children sit before reset in its row — media's theme · reset arrangement */
           footer={(drawerCfg.onReset || themeInDrawer)
             ? <SettingsFooter onReset={drawerCfg.onReset}>{themeInDrawer ? themeToggle : null}</SettingsFooter>
             : undefined}

@@ -12,8 +12,8 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
  *                                and how it resizes are `--kol-textarea-*` (kol-theme kol-components-atoms.css); the
  *                                default theme leaves them unset (the grip below), `data-theme-variant="kolbox"` sets
  *                                kolbox's (the field, the one edge, 8 by 4 in, mono 12 / 16, native vertical resize, no
- *                                grip). `variant="kolbox"` is accepted and does nothing but keep its old rows, the
- *                                browser's own (its branch is in `_tmp/2026-11-29-one-set-fold/`).
+ *                                grip). Its old
+ *                                theme branch is in `_tmp/2026-11-29-one-set-fold/`.
  *   size="sm" / "md" (default) / "lg" — padding + type class
  *
  * Default rows = 3 (kept short — long content gets scrollbars instead of
@@ -36,10 +36,6 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
  * Pairs with `<Input>` for single-line.
  */
 
-const SIZE_TYPE = { xs: 'kol-mono-8', sm: 'kol-mono-12', md: 'kol-mono-14', lg: 'kol-mono-16' }
-/* the old theme words in `variant`: accepted, nothing but their old rows (W2, on the retirement ledger) */
-const THEME_WORDS = ['kolbox', 'folio']
-
 export default function Textarea({
   value,
   onChange,
@@ -52,9 +48,7 @@ export default function Textarea({
   className = '',
   ...props
 }) {
-  // ghost folds into outline (2026-07-08 chrome law): one secondary treatment. The theme words are nothing.
-  const themeWord = THEME_WORDS.includes(variant)
-  const resolvedVariant = variant === 'ghost' ? 'outline' : themeWord ? undefined : variant
+  const resolvedVariant = variant === 'ghost' ? 'outline' : variant
 
   const wrapperCls = [
     'kol-control',
@@ -62,13 +56,10 @@ export default function Textarea({
     resolvedVariant && `kol-control--${resolvedVariant}`,
     'kol-control--textarea',
     `kol-control-${size}`,
-    SIZE_TYPE[size],
     'relative block w-full',
     className,
   ].filter(Boolean).join(' ')
 
-  /* React requires controlled inputs (value + onChange) OR uncontrolled
-   * (defaultValue only). Pick based on whether onChange was passed. */
   const valueProps = onChange
     ? { value: value ?? '', onChange }
     : { defaultValue: value ?? '' }
@@ -77,7 +68,7 @@ export default function Textarea({
     <label className={wrapperCls} aria-disabled={disabled || undefined}>
       <textarea
         {...valueProps}
-        rows={rows ?? (themeWord ? undefined : 3)}
+        rows={rows ?? 3}
         placeholder={placeholder}
         disabled={disabled}
         spellCheck={false}
@@ -88,11 +79,6 @@ export default function Textarea({
         aria-hidden="true"
         className="kol-textarea-resize-icon"
         onPointerDown={(e) => {
-          // The grip IS the resize handle — corner drag (min 120×40).
-          // Width lands on the shell, height on the textarea. The width
-          // write is clamped to the parent's content width so an X-drag
-          // can never overflow the container; the 120 floor wins if the
-          // container is narrower than that.
           const shell = e.currentTarget.parentElement
           const ta = shell?.querySelector('textarea')
           if (!shell || !ta) return

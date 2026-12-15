@@ -19,7 +19,6 @@ export default function useLongPress({ ms = 450, slop = 10 } = {}) {
   const s = useRef({ timer: 0, x: 0, y: 0, target: null, fired: false })
   const cancel = () => { clearTimeout(s.current.timer); s.current.timer = 0 }
   return {
-    /* iOS draws its own callout over a held image — the thumbnails are images */
     style: { WebkitTouchCallout: 'none' },
     onPointerDown: (e) => {
       const t = s.current

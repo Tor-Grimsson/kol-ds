@@ -3,7 +3,7 @@ title: Color
 type: reference
 status: active
 created: 2026-07-09
-updated: 2026-12-08
+updated: 2026-12-13
 description: Four identity anchors and seven brand ramps
 aliases:
   - color
@@ -17,11 +17,15 @@ tags:
   - domain/brand
   - domain/color
 related:
+  - "[[19-styles|The two Styles]]"
   - "[[01-tokens|foundations]]"
   - "[[10-opacity|opacity]]"
+  - "[[20-effects|Effects]]"
 ---
 
 # Color — anchors and ramps
+
+Both Styles side by side, every value computed: [[19-styles|The two Styles]].
 
 Two layers: **brand identity** (the anchors + hue ramps below) and **UI chrome** — surfaces and state colors in [[01-tokens|tokens]], ink weight in [[10-opacity|opacity]]. This page is hue; that one is neutral ink at a strength. The CSS (`kol-brand-color.css`) is the runtime source of truth; `@kolkrabbi/kol-brand` carries the same values as portable data. The showcase renders all of this live at `/foundations/color`.
 
@@ -45,7 +49,7 @@ Semantic identity tokens — consume these, not raw stops, for brand-tinted UI:
 | Token | Default (`kol-color.css`, `:root`) | Set by |
 |---|---|---|
 | `--kol-accent-secondary` | `var(--kol-accent-primary)` | the brand layer (`red-200`), the kolbox theme (`#fabd2f` dark, `#9c4a1e` light) |
-| `--kol-accent-on-secondary` | `var(--kol-accent-on-primary)` | the brand layer, the kolbox theme (`#1d2021` dark, `#f9f5d7` light) |
+| `--kol-accent-on-secondary` | `var(--kol-accent-on-primary)` | the brand layer, the kolbox theme (`neutral-129` dark, `#ffffff` light) |
 | `--kol-accent-secondary-strong` | the secondary at 80% into the surface | (mixed) |
 | `--kol-accent-secondary-tint` | the secondary at 25% (kolbox dark 16%) | (mixed) |
 | `--kol-accent-secondary-tint-soft` | the secondary at 15% | (mixed) |
@@ -53,7 +57,7 @@ Semantic identity tokens — consume these, not raw stops, for brand-tinted UI:
 Every base part that draws the accent (Button, ButtonSplit, ToggleSwitch, ToggleCheckbox, Slider, TabsRow, Menu and the rest)
 takes `accent="primary" | "secondary"` (default primary). `secondary` stamps `data-accent="secondary"` on the part, and ONE
 rule (`[data-accent="secondary"]`, `kol-color.css`) points `--kol-accent-primary`, `-on-primary`, `-primary-strong`, the two
-tints, `--kol-focus-ring` and `--kol-border-focus` at the secondary's, on the part and inside it. A theme with no secondary
+tints and `--kol-focus-ring` at the secondary's, on the part and inside it. A theme with no secondary
 draws its primary. Added 2026-11-28 (KolboxAccentBlueAndSecondary, kol-fxr).
 
 ## The ramps
@@ -99,6 +103,19 @@ A component's ground or line names a role. The skin sets the value in `packages/
 Each utility has `hover:` and `active:` forms. Text reads the ink roles in [[10-opacity|opacity]] (`text-meta`, `text-body` and on); an icon stays on the opaque ladder (`text-oq-*`).
 
 Every fill role is a wash of the ink, so a fill shows on the page and on a raised window alike. A ladder step typed as a ground, a line or a text ink (`bg-fg-08`, `border-oq-08`, `text-fg-64`, `var(--kol-oq-08)` in a base rule) fails `pnpm validate:colour-roles`; `pnpm measure:skins <showcase url> --colour` reads every part's fill against its ground, at rest and on hover, on both surfaces and in both skins. The script names the parts a skin still draws its own way.
+
+## Status
+
+One set for every Style and mode, set once on `:root` in `packages/theme/kol-color.css`; no Style or mode overrides it. Each holds at least 3:1 on every page ground (white, `#fafafa`, `#121215`, `#212121`).
+
+| Token | Utility | Value |
+|---|---|---|
+| `--ui-success` | `text-ui-success`, `bg-ui-success` | `#16A34A` |
+| `--ui-warning` | `text-ui-warning`, `bg-ui-warning` | `#B88003` |
+| `--ui-error` | `text-ui-error`, `bg-ui-error` | `#DC2626` |
+| `--ui-info` | `text-ui-info`, `bg-ui-info` | `#2563EB` |
+
+`--kol-status-danger` reads `--ui-error`.
 
 ## Known gap
 

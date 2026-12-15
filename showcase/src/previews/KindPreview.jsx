@@ -10,12 +10,18 @@ const FILES = [
   { key: 'fonts/rot-vf.ttf', contentType: 'font/ttf', url: '#' },
 ]
 
-/* a preview for any kind: markdown → prose in .kol-prose, json / yaml / text / code → CodeBlock,
- * audio → AudioTile, video → VideoTile, the rest → AssetPlaceholder */
 export default function KindPreviewPreview() {
   return (
     <div className="flex w-full flex-col gap-6">
-      {FILES.map((o) => <KindPreview key={o.key} o={o} />)}
+      <KindPreview o={FILES[0]} />
+    </div>
+  )
+}
+
+export function examples() {
+  return (
+    <div className="flex w-full flex-col gap-6">
+      {FILES.slice(1).map((o) => <KindPreview key={o.key} o={o} />)}
     </div>
   )
 }

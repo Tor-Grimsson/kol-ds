@@ -10,12 +10,6 @@ import SectionText from '../molecules/SectionText.jsx'
 import FeaturedCarousel from './FeaturedCarousel.jsx'
 import useSectionTheme from '../hooks/useSectionTheme.js'
 
-/* Height presets (SectionHeroRound2, user ruling 2026-08-26): three tiers in
- * viewport units, each with a phone value the DS picks. `full` sits UNDER a
- * fixed navbar — the bar floats over the media — so consumers drop their
- * pt-14 wrapper. dvh, not vh: a phone's URL bar would otherwise push the
- * hero's foot off screen. `lg` / `md` / `screen` stay as aliases; anything
- * else is passed through as a class string. */
 const HEIGHTS = {
   full: 'h-dvh',
   80: 'h-[70svh] md:h-[80vh]',
@@ -26,11 +20,6 @@ const HEIGHTS = {
   md: 'h-[320px] md:h-[440px]',
 }
 
-/* The SPLIT variant's presets as LITERALS (SectionHeroSplitHeight, kol-website
- * 2026-08-26). 0.76.0 rewrote HEIGHTS to min-h-* at runtime — a string no
- * source file carries, so Tailwind's scanner never emitted it and every
- * split preset was dead: the Studio hero rendered its text column's 175px.
- * A class Tailwind cannot see is not a class. */
 const SPLIT_HEIGHTS = {
   full: 'min-h-dvh',
   80: 'min-h-[70svh] md:min-h-[80vh]',
@@ -175,9 +164,6 @@ export default function SectionHero({
   eyebrow,
   label,
   headline,
-  /* per-variant DEFAULT only — the hero has no say in the text's voice
-   * (SectionHeroNoOverrides, 2026-08-26): media 'display-04', split
-   * 'heading-02'; the consumer's value wins */
   headlineSize,
   gap,
   body,
@@ -191,7 +177,6 @@ export default function SectionHero({
   align = 'center',
   className = '',
 }) {
-  /* `label` = alias of `eyebrow` (2026-08-27) */
   const eb = eyebrow ?? label
   const [themeRef, themeStamp] = useSectionTheme(theme)
   const themed = surfaceClass(background, theme ? 'primary' : 'none')
@@ -206,12 +191,8 @@ export default function SectionHero({
         : <MediaLayer media={media} />
     return (
       <section ref={themeRef} data-theme={themeStamp} className={`kol-section-hero-split grid grid-cols-1 md:grid-cols-2 ${themed} ${SPLIT_HEIGHTS[height] || height} ${bleed} ${className}`.replace(/\s+/g, ' ').trim()}>
-        {/* the half sizes itself off the grid row (`h-full min-h-0`) so an
-          * absolute media node — the descriptor's cover-fit img — fills it */}
         <div className={`relative h-full min-h-[50vh] overflow-hidden md:min-h-0 ${mediaFirst ? '' : 'md:order-2'}`.trim()}>{mediaNode}</div>
         <div className={`flex items-center justify-center p-10 ${mediaFirst ? '' : 'md:order-1'}`.trim()}>
-          {/* BARE — the molecule's own voice; `headlineCase="upper"` is the
-            * split hero's one trait, a role on SectionText (SectionHeroNoOverrides) */}
           <SectionText
             eyebrow={eb}
             headline={headline}
@@ -237,7 +218,6 @@ export default function SectionHero({
     : 'justify-center'
   const composed = eb || headline || body || actions
 
-  /* the foot straddles the fold: the organism owns the negative margin */
   const withFoot = (hero) =>
     foot ? (
       <div className="kol-section-hero-wrap relative">
@@ -246,10 +226,6 @@ export default function SectionHero({
       </div>
     ) : hero
 
-  /* CAROUSEL — an array of slides. FeaturedCarousel is the engine (embla,
-   * autoplay ring, one glass panel per slide); the hero is its one home. A
-   * slide is `{ src, kind, poster, alt, title, subtitle, description, href,
-   * ctaLabel }` or the carousel's own `{ media, … }` shape. */
   if (Array.isArray(media)) {
     const items = media.map((s) => (s.media ? s : { ...s, media: { src: s.src, kind: s.kind, poster: s.poster, srcSet: s.srcSet, alt: s.alt } }))
     return withFoot(
@@ -290,12 +266,6 @@ export default function SectionHero({
   }
 
   const text = composed ? (
-    /* BARE (SectionHeroNoOverrides, user 2026-08-26: "you think the purpose
-     * of unifying components is to make OVERWRITES?") — the hero passes the
-     * slots and nothing about their voice. The old glass hero's gap-6 /
-     * body-02 / caps were pixel parity with a retired component, and parity
-     * with it is not the bar; one voice across the set is. `gap` is the
-     * consumer's if they want it. */
     <SectionText
       eyebrow={eb}
       headline={headline}
@@ -309,8 +279,6 @@ export default function SectionHero({
       slotStyle={slotStyle}
     />
   ) : null
-  /* no media → the TEXT-ONLY hero: the composed text on the surface, no glass
-   * (FoundryLicensing's hero); with media, the glass panel over it */
   const content = panel ?? (composed
     ? (media == null ? text : (
         <OverlayGlassPanel maxWidth={panelMaxWidth} align={align === 'center' ? 'center' : 'start'} {...panelProps}>
@@ -319,20 +287,6 @@ export default function SectionHero({
       ))
     : children)
 
-  /* `justify="end"` + `foot` (SectionHeroFootClearance, kol-website
-   * 2026-08-27 — user, dev vs live: "why can't you make it the same?"): the
-   * foot rises `overlap` px into the hero, so the content's bottom inset is
-   * the pb ramp PLUS the overlap — the text clears the card at any overlap.
-   * The ramp is a custom property so the sum is one literal class; `overlap`
-   * is published on the section as --kol-section-foot-overlap (0 without a
-   * foot). */
-  /* the bottom inset is never the `p-*` shorthand: `md:p-10` sits in a later
-   * media query than a bare `pb-*` and would win it back at ≥768 (measured —
-   * the old `pb-32 sm:pb-40` ramp lost to it between 768 and 1023 too). */
-  /* WITH a foot the inset is `overlap` + one small gap — 32px, 48 from md
-   * (SectionHeroFootGap, kol-website 2026-08-27: 0.86.0's ramp + overlap
-   * floated the lede ~474px above the card; live sat it ~50px above). No
-   * foot → the padding ramp, as before. */
   const justifyCls = justify === 'end'
     ? (foot
       ? 'items-end pb-[calc(var(--kol-section-foot-overlap)+2rem)] md:pb-[calc(var(--kol-section-foot-overlap)+3rem)]'

@@ -1,13 +1,12 @@
-// Data is consumer-provided via the `chessData` prop (no bundled dataset).
-// Required: chessData.getManifest(), chessData.getMonthlySummary().
 import { useMemo } from 'react'
 import { Button } from '@kolkrabbi/kol-component'
+import { IconLoader } from '@kolkrabbi/kol-icons'
 
 const MetricCard = ({ icon, label, value, delta, trend = 'up' }) => {
   return (
     <div className="chess-hero-metric">
       <div className="chess-hero-metric__header">
-        <div className="chess-hero-metric__icon">{icon}</div>
+        <div className="chess-hero-metric__icon"><IconLoader name={icon} size={20} className="text-oq-88" /></div>
         <Button tone="primary" size="sm" iconOnly="more" aria-label="More" className="chess-hero-metric__menu-btn" />
       </div>
       <div className="chess-hero-metric__label">{label}</div>
@@ -186,24 +185,23 @@ const ChessHero = ({ chessData }) => {
             >
               <defs>
                 <linearGradient id="winRateGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="rgba(245, 210, 69, 0.3)" />
-                  <stop offset="100%" stopColor="rgba(245, 210, 69, 0)" />
+                  <stop offset="0%" className="[stop-color:var(--kol-palette-yellow)]" stopOpacity="0.3" />
+                  <stop offset="100%" className="[stop-color:var(--kol-palette-yellow)]" stopOpacity="0" />
                 </linearGradient>
               </defs>
 
-              {/* Volume line (yellow) */}
               {volumePath && (
                 <path
                   d={volumePath}
                   fill="none"
-                  stroke="rgba(245, 210, 69, 0.7)"
+                  className="stroke-(--kol-palette-yellow)"
+                  strokeOpacity="0.7"
                   strokeWidth="2"
                   strokeLinejoin="round"
                   strokeLinecap="round"
                 />
               )}
 
-              {/* Win rate line and fill (orange) */}
               {chartPath && (
                 <>
                   <path
@@ -213,7 +211,8 @@ const ChessHero = ({ chessData }) => {
                   <path
                     d={chartPath}
                     fill="none"
-                    stroke="rgba(255, 140, 60, 0.9)"
+                    className="stroke-(--kol-palette-orange)"
+                    strokeOpacity="0.9"
                     strokeWidth="2.5"
                     strokeLinejoin="round"
                     strokeLinecap="round"
@@ -234,7 +233,7 @@ const ChessHero = ({ chessData }) => {
 
         <div className="chess-hero__side">
           <div className="chess-hero__side-metric">
-            <div className="chess-hero__side-icon">📊</div>
+            <div className="chess-hero__side-icon"><IconLoader name="chart-line" size={18} className="text-oq-88" /></div>
             <div className="chess-hero__side-label">Games by time</div>
             <div className="chess-hero__side-value">
               {timeControlBars[0]?.label ?? '—'}
@@ -257,11 +256,11 @@ const ChessHero = ({ chessData }) => {
 
           <div className="chess-hero__side-footer">
             <span className="chess-hero__side-period">Last 12 months</span>
-            <Button tone="primary" size="sm">View report</Button>
+            <Button tone="accent" size="sm">View report</Button>
           </div>
 
           <div className="chess-hero__side-metric">
-            <div className="chess-hero__side-icon">🔥</div>
+            <div className="chess-hero__side-icon"><IconLoader name="fire" size={18} className="text-oq-88" /></div>
             <div className="chess-hero__side-label">Monthly avg</div>
             <div className="chess-hero__side-value">
               {monthlyData.length > 0
@@ -279,7 +278,8 @@ const ChessHero = ({ chessData }) => {
                 <path
                   d={volumePath.replace(/100/g, '50')}
                   fill="none"
-                  stroke="rgba(255, 140, 60, 0.8)"
+                  className="stroke-(--kol-palette-orange)"
+                  strokeOpacity="0.8"
                   strokeWidth="2"
                   strokeLinejoin="round"
                   strokeLinecap="round"
@@ -293,7 +293,7 @@ const ChessHero = ({ chessData }) => {
               <span className="chess-hero__side-status-dot" />
               Live data
             </span>
-            <Button tone="primary" size="sm">View report</Button>
+            <Button tone="accent" size="sm">View report</Button>
           </div>
         </div>
       </div>

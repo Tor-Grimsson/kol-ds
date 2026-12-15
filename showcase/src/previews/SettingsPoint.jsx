@@ -3,7 +3,6 @@ import { LabeledControl, SettingsPoint } from '@kolkrabbi/kol-component'
 
 export const stage = 'sm'
 
-/* an X / Y pair — the field's Centre */
 export default function SettingsPointPreview() {
   const [v, setV] = useState([0.5, 0.5])
   return (

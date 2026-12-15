@@ -6,17 +6,6 @@ import { MediaInspector } from '@kolkrabbi/kol-component/organisms/MediaLibraryP
 import { kindOf, isSegment } from '@kolkrabbi/kol-component/utilities/mediaKinds'
 import { formatSize } from '@kolkrabbi/kol-media-client'
 
-/* FILE FORMATS — every preview type the product has, each shown with a real file (user 2026-09-23:
- * *"the point of the button is just to show supported file types and to see how they preview"*).
- * It replaced "What is in the buckets", which listed KINDS — the filter vocabulary — so PDF sat
- * under "File", JSON and YAML each took a card, and a type with no file collapsed to a grey strip
- * that said nothing about why.
- *
- * One card per PREVIEW TYPE, in the order a file manager meets them. Each names the extensions it
- * covers, shows the file that stands for it, and opens that file in the real Quick Look window.
- * A card with no file says why — and the fixture carries a real file for every type that can
- * have one, so an empty card here is a missing file, not a missing feature. */
-
 const TYPES = [
   { id: 'image', label: 'Image', exts: 'jpg · png · webp · gif · avif · svg', kinds: ['image'] },
   { id: 'video', label: 'Video', exts: 'mp4 · mov · webm', kinds: ['video'] },
@@ -34,10 +23,7 @@ const TYPES = [
   { id: 'bucket', label: 'Bucket', exts: 'a source — R2 · B2', bucket: true },
 ]
 
-/* The file that stands for a type: the one that renders best, smallest within that — cheap AND
- * worth looking at. Markdown before plain text, JSON before the rest of code: the richest render. */
 const PREFER = ['markdown', 'json', 'playlist']
-/* a photograph stands for "image" better than a 2 KB favicon SVG */
 const rank = (o) => (PREFER.includes(o.kind) || (o.kind === 'image' && !/\.svg$/i.test(o.key)) ? 0 : 1)
 const representative = (items) => [...items].sort((a, b) => {
   const pa = rank(a)
@@ -46,7 +32,6 @@ const representative = (items) => [...items].sort((a, b) => {
   return (a.size ?? 0) - (b.size ?? 0)
 })[0]
 
-/* A stream's or a video's still sits in a parent folder; walk up until one turns up. */
 function posterOf(sample, all) {
   if (!sample || !['playlist', 'video'].includes(sample.kind)) return null
   let dir = sample.key.slice(0, sample.key.lastIndexOf('/') + 1)
@@ -78,16 +63,13 @@ function CardPreview({ type, sample, client, folders }) {
   if (!sample) return null
   const url = client.mediaUrl(sample.key, sample.bucket)
   if (sample.kind === 'image') return <img src={url} alt="" className="w-full h-full object-cover" loading="lazy" />
-  /* video and HLS show their STILL on the card (user 2026-08-28: "dont auto play hls") */
   if (sample.poster) return <img src={client.mediaUrl(sample.poster, sample.bucket)} alt="" className="w-full h-full object-cover" loading="lazy" />
-  /* `kol-media-thumb` is the grid tile's wrapper: documents zoom to the tile the same way there
-   * and here, so a text card and a code card read at one scale */
   return <span className="kol-media-thumb block w-full h-full"><KindPreview fit="tile" o={sample} urlOf={() => url} /></span>
 }
 
 export default function FileFormats({ open, onClose, client, buckets }) {
   const [state, setState] = useState({ done: false, cards: [], error: null })
-  const [look, setLook] = useState(null) // the card's file, open in Quick Look
+  const [look, setLook] = useState(null)
 
   useEffect(() => {
     if (!open) return undefined
@@ -124,12 +106,6 @@ export default function FileFormats({ open, onClose, client, buckets }) {
   const withFile = cards.filter((c) => c.count).length
 
   return (
-    /* ABOVE THE SETTINGS DRAWER (user 2026-09-23): opened from the drawer, it covers it; its X
-     * closes only this, so you land back where you were — settings still open. The overlay sits on
-     * the modal tier, the drawer below it, so nothing has to be closed and reopened to get there. */
-    /* A STACKING CONTEXT over the drawer: its scrim sits on the modal tier (100) and its panel on
-     * 200, so this sheet takes 210 — above both, still under the tooltip tier (300) so its own
-     * tooltips show (measured 2026-09-23: the scrim covered every card, the panel the close X). */
     <div style={{ position: 'relative', zIndex: 'calc(var(--kol-z-toast) + 10)' }}>
     <FullscreenOverlay open onClose={onClose}>
       <div className="w-[min(92vw,1500px)] h-[86vh] flex flex-col gap-5 p-2">
@@ -143,15 +119,10 @@ export default function FileFormats({ open, onClose, client, buckets }) {
         {error && <p className="kol-mono-12 text-ui-error">Couldn’t read the buckets: {error}</p>}
 
         <div className="flex-1 min-h-0 overflow-y-auto">
-          {/* EVERY CARD THE SAME HEIGHT (user 2026-09-23 — the video card sat shorter): rows stretch,
-            * the tile is a square whose content is absolutely placed, so nothing inside can grow it,
-            * and each text line holds one line whatever it says. */}
           <div className="grid gap-4 pb-2" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))' }}>
             {cards.map(({ type, count, sample, folders }) => {
               const openable = !!sample
               return (
-                /* a div, not a <button>: an audio card carries its own play button, and a button
-                 * cannot hold one */
                 <div key={type.id} role="button" tabIndex={openable ? 0 : -1} aria-disabled={!openable}
                   onClick={openable ? (e) => { if (!e.target.closest('button')) setLook(sample) } : undefined}
                   onKeyDown={openable ? (e) => { if (e.key === 'Enter') setLook(sample) } : undefined}

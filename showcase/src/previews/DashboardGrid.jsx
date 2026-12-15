@@ -10,7 +10,6 @@ import {
 
 export const stage = 'full'
 
-// Inline fixtures — a 14-point trend, a 3-series line, a device donut.
 const trend = [38, 42, 51, 47, 58, 61, 55, 66, 72, 64, 78, 81, 76, 90]
 
 const series = [
@@ -24,9 +23,6 @@ const segments = [
   { value: 186, label: 'Tablet', color: 'var(--kol-palette-orange)' },
 ]
 
-/* The dashboard shell: a container-queried grid (2-col, 4-col from 540px)
- * whose children are GridCard-wrapped cards. Row 1 is four 1x1 metrics;
- * below, a 2x2 chart, a 2x1 donut, and a 2x1 metric with sparkline. */
 export default function DashboardGridPreview() {
   return (
     <DashboardGrid>

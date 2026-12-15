@@ -1,19 +1,8 @@
 import { useId } from 'react'
 
-/* ------------------------------------------------------------------ *
- * Curve math — ported from the brand app's curveMath so the primitive
- * has no app import. Curves return a blend in [0..1] for a position
- * `t` in [0..1]. `blend` is the amount knob — for 'flat' it IS the
- * value; for other presets it biases the curve up/down (0.5 = pure
- * curve); for 'custom' it biases the bezier. Consumers with their own
- * math bypass all of this via the `easing` prop.
- * ------------------------------------------------------------------ */
-
 const TAU = Math.PI * 2
 const clamp = (v, lo = 0, hi = 1) => (v < lo ? lo : v > hi ? hi : v)
 
-/* CSS-style cubic-bezier easing: bisect for the parameter s where the
- * bezier's x(s) ≈ t, then return y(s). 30 iterations = sub-pixel. */
 function cubicBezier(x1, y1, x2, y2, t) {
   if (t <= 0) return 0
   if (t >= 1) return 1
@@ -47,8 +36,6 @@ function curveBlend(t, curve, blend, cp1, cp2) {
 }
 
 const SAMPLES = 48
-/* Retokened from the app's `--ui-warning` accent yellow: the overlay
- * stroke is the theme's editor-accent role, not a warning state. */
 const STROKE = 'var(--kol-accent-primary)'
 
 function sampleCurve(width, height, curve, blend, cp1, cp2, easing) {
@@ -61,10 +48,6 @@ function sampleCurve(width, height, curve, blend, cp1, cp2, easing) {
   return pts
 }
 
-/* Draggable control-point dot. The SVG root is pointer-events:none;
- * only these opt back in, so a parent drag system hit-tests them via
- * their stable data-role. Outline is `--kol-surface-primary` (was
- * literal white) so the contrast ring holds in both themes. */
 function Handle({ cx, cy, role }) {
   return (
     <circle
@@ -119,7 +102,6 @@ export default function CurveOverlay({
   const id = useId()
   const isCustom = curve === 'custom'
 
-  /* Endpoints stay anchored; only the two control points slide. */
   const cp1Px = isCustom ? { x: cp1.x * width, y: (1 - cp1.y) * height } : null
   const cp2Px = isCustom ? { x: cp2.x * width, y: (1 - cp2.y) * height } : null
 
@@ -128,7 +110,6 @@ export default function CurveOverlay({
     ? pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')
     : null
 
-  /* Custom curve: a true cubic path instead of a sampled polyline. */
   const cubicPath = isCustom
     ? `M0 ${height.toFixed(1)} C ${cp1Px.x.toFixed(1)} ${cp1Px.y.toFixed(1)}, ${cp2Px.x.toFixed(1)} ${cp2Px.y.toFixed(1)}, ${width.toFixed(1)} 0`
     : null
@@ -153,7 +134,6 @@ export default function CurveOverlay({
             strokeDasharray="4 3"
             opacity="0.85"
           />
-          {/* Tangent lines from endpoints to control points. */}
           <line x1="0" y1={height} x2={cp1Px.x} y2={cp1Px.y} stroke={STROKE} strokeWidth="1" opacity="0.45" />
           <line x1={width} y1="0" x2={cp2Px.x} y2={cp2Px.y} stroke={STROKE} strokeWidth="1" opacity="0.45" />
           <circle cx="0" cy={height} r="3" fill={STROKE} opacity="0.85" />

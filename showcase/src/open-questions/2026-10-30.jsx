@@ -4,12 +4,6 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import { IconPlate } from '@kolkrabbi/kol-component'
 import { SegGroup } from '../lib/icon-controls.jsx'
 
-/* Round 24 — the lock pair (BrandLabToolWindow review 8, the user: *"Locked and unlocked in our kol-icons is so similar
- * its almost impossible to see the difference"*). DECIDED 2026-10-30 on the builder page (app-icon propose.cjs, glyphs mode —
- * https://claude.ai/artifact/DmzGBep2pcarV98PoB8nj4): the shipped drawing scaled to the inner keyline square, the body 0.95 of
- * that height on its base; nothing moves between states but the shackle — in unlock it is lifted to the tall keyline's top,
- * its left leg still in the body, the right leg cut at the arc's shoulder. Landed in kol-icons 0.53.3. Two rounds rejected on
- * the way: a narrower body (off the keyline) and a shackle slid sideways (*"those locks positions dont change"*). */
 export const meta = {
   round: 24,
   date: '2026-10-30',
@@ -17,13 +11,11 @@ export const meta = {
   status: 'decided',
 }
 
-/* the pair before this round (kol-icons 0.53.2, kept in _tmp/2026-10-30-lock-pair-before/) */
 const BEFORE = {
   lock: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M17.7143 10H6.28571C5.02335 10 4 10.8954 4 12V20C4 21.1046 5.02335 22 6.28571 22H17.7143C18.9767 22 20 21.1046 20 20V12C20 10.8954 18.9767 10 17.7143 10Z\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M7 10V6C7 4.93913 7.52678 3.92172 8.46447 3.17157C9.40215 2.42143 10.6739 2 12 2C13.3261 2 14.5979 2.42143 15.5355 3.17157C16.4732 3.92172 17 4.93913 17 6V10\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M12 14V17\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>",
   unlock: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M17.7143 10H6.28571C5.02335 10 4 10.8954 4 12V20C4 21.1046 5.02335 22 6.28571 22H17.7143C18.9767 22 20 21.1046 20 20V12C20 10.8954 18.9767 10 17.7143 10Z\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M7 10V6C7 4.93913 7.52678 3.92172 8.46447 3.17157C9.40215 2.42143 10.6739 2 12 2C13.3261 2 14.5979 2.42143 15.5355 3.17157C16.4732 3.92172 17 4.93913 17 6\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M12 14V17\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>",
 }
 
-/* his references: the current unlock as he sees it (99), Adobe Color's unlocked (74) and locked (75) */
 const REFS = [
   { src: '/open-questions/2026-10-30-lock-pair/99.png', w: 112, h: 104, label: 'his screenshot, the current unlock' },
   { src: '/open-questions/2026-10-30-lock-pair/74.png', w: 92, h: 82, label: 'Adobe, unlocked' },

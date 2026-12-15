@@ -1,5 +1,3 @@
-/* The carried files themselves, as Vite asset URLs (`?url` so text files are served,
- * not parsed as modules). Split from `assets.js` so that one stays importable from Node. */
 
 import f_01_tier_rules_md from './assets/01-tier-rules.md?url'
 import f_README_md from './assets/README.md?url'
@@ -39,10 +37,6 @@ import f_softforms_poster_jpg from './assets/softforms-poster.jpg?url'
 import f_gitignore_txt from './assets/gitignore.txt?url'
 import playlistText from './assets/hls/index.m3u8?raw'
 
-/* THE STREAM'S PLAYLIST, pointed at the real segments. The `.m3u8` is the file ffmpeg wrote; its
- * segment lines name `segment_000.ts`, and a bundler hashes and moves those files, so the lines are
- * rewritten to wherever each segment actually landed. The segments ride as `.ts.bin`: under `.ts`
- * Vite serves them as TypeScript. */
 const SEGMENT_URLS = { 'segment_000.ts': f_hls_segment_000_ts_bin, 'segment_001.ts': f_hls_segment_001_ts_bin, 'segment_002.ts': f_hls_segment_002_ts_bin, 'segment_003.ts': f_hls_segment_003_ts_bin }
 const playlistUrl = typeof URL !== 'undefined' && URL.createObjectURL
   ? URL.createObjectURL(new Blob([playlistText.replace(/^(segment_\d+\.ts)$/gm, (m) => new URL(SEGMENT_URLS[m], location.href).href)], { type: 'application/vnd.apple.mpegurl' }))

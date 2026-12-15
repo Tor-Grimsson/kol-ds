@@ -17,7 +17,6 @@ export const COMPONENT_GROUPS = {
   Accordion: ['AccordionPanel'],
 }
 
-/* member name → parent name (derived) */
 export const MEMBER_OF = Object.fromEntries(
   Object.entries(COMPONENT_GROUPS).flatMap(([parent, members]) =>
     members.map((m) => [m, parent])),

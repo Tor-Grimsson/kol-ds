@@ -23,7 +23,6 @@ export default function KnobPanel({ value, onChange, min, max, label, variant = 
 
   const handlePointerDown = useCallback((e) => {
     e.preventDefault()
-    // Alt/Option + click resets to default instead of starting a drag
     if (e.altKey) {
       onChange(effDefault)
       return
@@ -34,7 +33,7 @@ export default function KnobPanel({ value, onChange, min, max, label, variant = 
 
     const id = e.pointerId
     const handleMove = (e) => {
-      if (e.pointerId !== id) return  // a second finger is a pan, not this knob
+      if (e.pointerId !== id) return
       hold.move(e)
       const delta = (startY - e.clientY) * (range / 200)
       const next = Math.round(Math.max(effMin, Math.min(effMax, startVal + delta)))
@@ -45,7 +44,6 @@ export default function KnobPanel({ value, onChange, min, max, label, variant = 
       window.removeEventListener('pointermove', handleMove)
       window.removeEventListener('pointerup', handleUp)
     }
-    // Touch: hold still 500ms → the holder's sheet instead of the drag
     const hold = onHold ? armLongPress(e, () => { handleUp(); onHold({ label, value, min: effMin, max: effMax, defaultValue: effDefault }) }) : NO_HOLD
     window.addEventListener('pointermove', handleMove)
     window.addEventListener('pointerup', handleUp)

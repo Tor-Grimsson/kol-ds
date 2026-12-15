@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 14 across 11 files in 2 apps
-- **Weighted inbound:** 34★ across 11 edges — 1×4★ · 10×3★
-- **Used in:** kol-branding, kol-fxr
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding`
+- **Real-world usages found:** 13 across 10 files in 1 apps
+- **Weighted inbound:** 31★ across 10 edges — 1×4★ · 9×3★
+- **Used in:** kol-branding
+- **Drawn by:** CodeBlock, which reach kol-atlas, kol-chess, kol-fxr, kol-hq, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -22,7 +25,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/icons/icon-preview.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/typography/clamp-generator.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/components/typography/scale-table.jsx` |
-| 3 | 1 | `kol-fxr/src/docs/Blocks.jsx` |
 
 ## Import
 
@@ -41,12 +43,6 @@ From `kol-branding/apps/brand/src/studiolab/components/brand-dna/dna-result-edit
                 toastMessage={`Copied ${color.hex.toUpperCase()}`}
                 className="size-7 shrink-0"
               />
-```
-
-From `kol-fxr/src/docs/Blocks.jsx`:
-
-```jsx
-<CopyButton text={b.code} label="Copy" confirmLabel="Copy" />
 ```
 
 From `kol-branding/apps/brand/src/studiolab/components/colors/color-input.jsx`:
@@ -82,4 +78,18 @@ From `kol-branding/apps/brand/src/studiolab/components/export/asset-exports.jsx`
               </CopyButton>
               <Button variant="outline" size="sm" onClick={() => downloadText(effectsCss, "effects.css")}>
                 <Download />
+```
+
+From `kol-branding/apps/brand/src/studiolab/components/export/asset-exports.jsx`:
+
+```jsx
+<CopyButton value={optimized.svg} variant="outline" size="sm" toastMessage="SVG copied">
+                  SVG
+                </CopyButton>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => downloadText(optimized.svg, svgName.replace(/\.svg$/i, ".min.svg"))}
+                >
+                  <Download />
 ```

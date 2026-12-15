@@ -2,7 +2,6 @@ import { PageShell } from '@kolkrabbi/kol-shell'
 
 export const frame = 420
 
-/* The page scaffold of an app: the gutter and the ground, the content yours. */
 export default function PageShellPreview() {
   return (
     <PageShell>

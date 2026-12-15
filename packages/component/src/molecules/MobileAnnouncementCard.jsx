@@ -24,7 +24,7 @@ export default function MobileAnnouncementCard({ picture, title, line, action, o
         <p className="m-0 text-[17px] leading-[21px] font-medium whitespace-nowrap text-surface-on-primary">{title}</p>
         {line && <p className="m-0 text-[15px] leading-[29px] text-oq-64">{line}</p>}
       </div>
-      {action && <Button variant="accent" size="lg" className="h-11 w-full rounded-[var(--kol-radius-16)]" onClick={onAction}>{action}</Button>}
+      {action && <Button tone="accent" size="lg" className="h-11 w-full rounded-[var(--kol-radius-16)]" onClick={onAction}>{action}</Button>}
     </div>
   )
 }

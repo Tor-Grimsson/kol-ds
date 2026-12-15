@@ -2,7 +2,7 @@
 // source=packages/component/src/atoms/Input.jsx
 // component=Input
 import figma from 'figma'
-// kolbox: the `kolbox dark` and `kolbox light` modes of the library's kol-color collection on this set; in code the kolbox theme (`data-theme-variant="kolbox"`), where `variant="kolbox"` is a no-op alias. Code Connect cannot read a mode, so one example serves both themes.
+// kolbox: the `kolbox dark` and `kolbox light` modes of the library's kol-color collection on this set; in code the kolbox theme (`data-theme-variant="kolbox"`) (`variant="kolbox"` left in kol-component 0.442.0). Code Connect cannot read a mode, so one example serves both themes.
 // folded 2026-12-06 from InputKolbox.figma.js (its retired set 2323:11279): Input variant="kolbox": text, number (hug) or color; leading and trailing slots are prefix and suffix. (F4, 2026-11-19)
 // folded 2026-12-06 from InputKolboxLg.figma.js (its retired set 2323:12652): the search modal's field (CommandOverlay kolbox): Input variant="kolbox" size="lg". (F4, 2026-11-19)
 // folded 2026-12-06 from InputKolboxMd.figma.js (its retired set 2323:11860): kolbox's search field: Input variant="kolbox" size="md" with the search glyph. (F4, 2026-11-19)

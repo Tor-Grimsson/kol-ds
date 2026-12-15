@@ -30,7 +30,6 @@ import { KIND_SLICES, concernsOf, concernLabel, countOf, sliceHref } from '../li
  * read `edgesnode` with every cell in the same weight.
  */
 
-
 export function useGraph() {
   return useMemo(() => {
     const nodes = [
@@ -63,9 +62,6 @@ export function useGraph() {
   }, [])
 }
 
-/* Columns, in scan order: the number that ranks the row, then what it IS, then
- * where it comes from. Numeric columns are right-aligned and carry the ink;
- * the provenance columns are deliberately light so the eye lands on the name. */
 export function graphColumns(threshold) {
   return [
     {
@@ -77,7 +73,6 @@ export function graphColumns(threshold) {
       render: (n) => (
         <span className="kol-mono-12 text-emphasis font-medium">
           {n.weighted}
-          {/* the DS tooltip, never a native title (3.2, 2026-10-17) */}
           {n.weighted >= threshold && <Tooltip label="Canon candidate" asChild><span className="text-fg-32"> ●</span></Tooltip>}
         </span>
       ),
@@ -102,11 +97,6 @@ export function graphColumns(threshold) {
       className: 'kol-table-cell-text',
       render: (n) => <NodePreview name={n.name} kind={n.kind} concern={n.concern} />,
     },
-    /* PILLS IN CELLS, read off chess.kolkrabbi.io's own DOM 2026-08-01: a
-     * categorical cell wears `.kol-table-pill` (+ -dark/-light/-muted), never
-     * bare text. Those classes have existed in the theme the whole time and
-     * this repo had never used one — the reference site was using our own
-     * design system better than we were. */
     {
       accessor: 'kind',
       header: 'Kind',
@@ -125,8 +115,6 @@ export function graphColumns(threshold) {
       className: 'kol-table-cell-text',
       render: (n) => <span className="kol-table-pill kol-table-pill-light">{n.concern}</span>,
     },
-    /* responsive columns, the same idiom chess uses — provenance is the first
-     * thing to go when the viewport tightens */
     {
       accessor: 'definedIn',
       header: 'Defined in',
@@ -135,7 +123,6 @@ export function graphColumns(threshold) {
       className: 'kol-table-cell-meta hidden lg:table-cell',
       render: (n) => <span className="kol-helper-12 text-meta">{n.definedIn}</span>,
     },
-    /* per-row ACTIONS — chess's `analysis-table__actions` cell, in DS terms */
     {
       accessor: 'actions',
       header: '',
@@ -159,13 +146,10 @@ export function graphColumns(threshold) {
   ]
 }
 
-/* The ranked table every slice page shows: search by name, the top 300, the rest behind the search. */
 export function NodeTable({ nodes, threshold, title = 'Nodes', caption, limit = 300, search = true }) {
   const columns = useMemo(() => graphColumns(threshold), [threshold])
   const table = (rows) => (
     <>
-      {/* A DATA table declares its own width — seven columns need the
-        * content column, not the panel step meant for two. */}
       <Table width="column" caption={caption} columns={columns} rows={rows.slice(0, limit).map((n) => ({ ...n, id: `${n.kind}:${n.name}` }))} />
       {rows.length > limit && <p className="kol-mono-12 text-meta mt-4">Showing the top {limit} of {rows.length}. Narrow with the search.</p>}
     </>
@@ -180,13 +164,9 @@ export default function References() {
 
   return (
     <>
-      {/* the home (2026-10-01 — user: "in development neither references or quarantine have
-        * homes"); the live counts follow it */}
       <HomeDoc id="references" />
       <p className="kol-doc-lede mt-6">{`${nodes.length} referenced nodes. ${canon} nodes sit at or above the canon bar of ${threshold}★ (3× the median of ${median}).`}</p>
 
-      {/* A HOME, NOT A DUMP (2026-10-17): the 721 nodes are read by slice on their own pages; the home
-        * shows what tops the whole graph and where each slice lives */}
       <div className="mt-8 flex flex-col gap-8">
         <DocSection id="top-10" title="Top 10">
           <NodeTable nodes={nodes.slice(0, 10)} threshold={threshold} caption="The ten most-referenced nodes across every kind" search={false} />

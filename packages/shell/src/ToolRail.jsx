@@ -38,11 +38,9 @@ function ToolRailDefault({ tools = [], value, onChange, surface = 'solid', more,
   return (
     <div role="toolbar" aria-orientation={orientation} aria-label="Tools" className={`kol-tool-rail kol-float-chrome inline-flex ${row ? 'flex-row items-center' : 'flex-col'} gap-1 p-1.5 rounded-full ${floatSurfaceClass(surface)} ${className}`.trim()}>
       {tools.map((t) => {
-        /* a slot with its own ▾ shows the member armed from it (the dock's Shapes slot reads Ellipse once Ellipse is picked) */
         const shown = t.more?.find((m) => m.id != null && m.id === value) ?? t
         const slot = (
           <Tooltip key={t.id} placement={row ? 'top' : 'right'} offset={12} label={shown.label} shortcut={shown.kbd}>
-            {/* every slot at full ink, armed or not (his frame 19:6071 — W1.3; the ghost tone's oq-48 read as disabled) */}
             <Button tone="ghost" iconOnly={shown.icon} aria-label={shown.label} pressed={shown.id === value || t.id === value}
               onClick={() => (shown.onClick ? shown.onClick() : onChange?.(shown.id))} className="[--kol-tone-fg:var(--kol-oq-96)]" />
           </Tooltip>
@@ -57,8 +55,6 @@ function ToolRailDefault({ tools = [], value, onChange, surface = 'solid', more,
   )
 }
 
-/* the dock's ⌘K pill (his float-more 30:914): the search glyph and its key on the float well, at the slot's height;
- * `kbd: null` (a phone has no ⌘) draws the glyph alone */
 function ToolSearchPill({ onPress, kbd = '⌘K', label = 'Search', pressed }) {
   return (
     <Tooltip placement="top" offset={12} label={label} shortcut={kbd}>
@@ -71,8 +67,6 @@ function ToolSearchPill({ onPress, kbd = '⌘K', label = 'Search', pressed }) {
   )
 }
 
-/* the ⋮ under the rail and its list, to the right, top edges on one line — or, `chevron`, a slot's ▾ in the dock, its
- * list rising above it */
 function ToolMore({ items, surface, chevron = false, label = 'More tools', onPick, active }) {
   const [open, setOpen] = useState(false)
   const pop = usePopover({ open, onOpenChange: setOpen, placement: chevron ? 'top-start' : 'right-start', offset: 12 })
@@ -85,7 +79,6 @@ function ToolMore({ items, surface, chevron = false, label = 'More tools', onPic
       {open && (
         <PopoverPanel popover={pop} panel={false} focus={false}>
           <MenuPanel className="min-w-[200px]">
-            {/* the rows are MenuList's (plan-2026-12-06-media-kolbox 8.2) */}
             <MenuList items={items.map((it) => ({ key: it.label, rowClass: 'kol-menu-row kol-helper-12', kbd: it.kbd, disabled: it.disabled,
               indicator: chevron && it.id != null && it.id === active ? 'dot' : undefined,
               iconLeft: it.icon && <IconLoader name={it.icon} size={16} className="text-oq-88" />, label: it.label,
@@ -97,22 +90,6 @@ function ToolMore({ items, surface, chevron = false, label = 'More tools', onPic
   )
 }
 
-/* ── dock (kolbox's ToolDock, plan-2026-11-18-kolbox-system W31.2 batch 5, 2026-11-18; a plain variant since
- * plan-2026-11-29-one-set-fold W4 run 1) ─────────────────────────────────────────────────────────────────────────────
- * The file's ToolDock 28:9326 (plan 10.8; W19.2), carried from apps/kolbox/src/ui/ToolDock.jsx: the panel fill, radius 13,
- * padding 8, on the one floating surface (`kol-overlay-surface`); chrome in kol-theme `.kol-tool-rail--dock`. The tools, 8
- * apart; a rule 1 by 24 between groups (`--kol-rail-line`); `end` a second group after a rule (kolbox's well; the design
- * draws none, the transport fills it). ToolRail's words: `tools` [{ id, icon, label, kbd, more: [{ id, icon, label, kbd,
- * action }] }] (kolbox's `variants`), `value` a tool's id or one of its `more` ids (the tool shows its current member's
- * glyph), `onChange(id)`. Two more kinds in `tools`, as the real ToolPalette's: `{ divider: true }` and a one-shot
- * `{ id, icon, label, kbd, disabled, onClick }` that is never the armed tool. A tool with `more` is ButtonSplit in its
- * icon-only form (`iconOnly` and `onMenu`): the tool a tile, its chevron a separate 16 by 32 button 1 beside it,
- * `onVariants(tool, element)` its press (the host opens its own menu), `variantsOpen` the id of the tool whose menu is open
- * (its chevron keeps the quiet fill). `children` replace the tools (the transport's own cells).
- * Under 768 the dock, its tools and its end wrap, centred. Sizes are Figma's dock as measured 2026-11-20 (W16.3): 48 high,
- * padding 8, a slot 32 square, 8 between a tool's chevron and the next tool. Glyphs are your icons by the set's names at
- * 22 in the full ink (his "bigger icons", R3.4): drawn 14 to 15, Figma's 16 to 17 inside its 24 box.
- * ToolRailSlot is the dock's slot (in kol-component since 2026-12-03, imported here). */
 function ToolRailDock({ tools = [], value, onChange, onVariants, variantsOpen, end, children, className = '' }) {
   const rule = (key) => <span key={key} className="kol-tool-rail-rule h-6 w-px shrink-0" />
   return (
@@ -146,10 +123,6 @@ function ToolRailDock({ tools = [], value, onChange, onVariants, variantsOpen, e
   )
 }
 
-/* the old theme words: accepted, they draw `dock` (W4 run 1, on the retirement ledger). Folio's toolbar row went to
- * `_tmp/2026-11-29-one-set-fold/ToolRail.pre-w4a.jsx`; apps/folio draws its row itself. */
-const THEME_WORDS = ['kolbox', 'folio']
-
 export default function ToolRail(props) {
-  return props.variant === 'dock' || THEME_WORDS.includes(props.variant) ? <ToolRailDock {...props} /> : <ToolRailDefault {...props} />
+  return props.variant === 'dock' ? <ToolRailDock {...props} /> : <ToolRailDefault {...props} />
 }

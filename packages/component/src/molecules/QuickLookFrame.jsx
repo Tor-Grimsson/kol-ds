@@ -49,7 +49,6 @@ export default function QuickLookFrame({ title, meta, actions, onClose, nav, siz
   const onPointerMove = (e) => {
     const d = drag.current
     if (!d) return
-    /* the window is centred, so a corner drag grows it on both sides — twice the pointer's travel */
     const w = Math.max(360, Math.min(window.innerWidth - 32, d.w + (e.clientX - d.x) * 2))
     const h = Math.max(240, Math.min(window.innerHeight - 32, d.h + (e.clientY - d.y) * 2))
     setSize({ w: Math.round(w), h: Math.round(h) })
@@ -57,8 +56,6 @@ export default function QuickLookFrame({ title, meta, actions, onClose, nav, siz
   const onPointerUp = () => { drag.current = null }
 
   const grip = { role: 'separator', 'aria-label': 'Resize', onPointerDown, onPointerMove, onPointerUp, onPointerCancel: onPointerUp }
-  /* THE PANEL IS ModalShell's (W2.2, 2026-11-08): the lift surface and the one modal radius; the oq-12 hairline the
-   * window wore went with its own panel style — the scrim is the edge, as on every other KOL overlay */
   const style = size ? { width: size.w, height: size.h, '--kol-ql-frame-h': `${size.h}px`, '--kol-ql-max-w': `${size.w}px` } : undefined
   return (
     <ModalShell ref={ref} style={style}

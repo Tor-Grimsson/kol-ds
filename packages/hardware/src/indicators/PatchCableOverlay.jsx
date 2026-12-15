@@ -1,7 +1,3 @@
-/* THE PATCH CABLES, from kol-fxr's `src/monitor/modules/utility/PatchCableOverlay.jsx` (kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.3). The drawing came: the catenary, the cable's two strokes and shadow, the fat hit
- * stroke, the dashed cable still in the hand. The routing, the jack measuring, the pointer and the Shift key stay the
- * consumer's: it hands in each cable's two ends in the container's own coordinates. */
 
 function catenaryPath(x1, y1, x2, y2) {
   const dx = x2 - x1
@@ -62,7 +58,6 @@ export default function PatchCableOverlay({
         const opacity = isHovered ? 1 : visibility === 'trans' ? 0.2 : visibility === 'off' ? 0 : 1
         return (
           <g key={i} opacity={visible ? opacity : 0}>
-            {/* Hit area — fat invisible stroke */}
             <path
               d={path}
               fill="none"
@@ -75,7 +70,6 @@ export default function PatchCableOverlay({
               onClick={interactive ? (e) => onCableClick?.(i, e) : undefined}
               onDoubleClick={interactive ? (e) => onCableDoubleClick?.(i, e) : undefined}
             />
-            {/* Visible cable */}
             <path d={path} fill="none" style={{ stroke: 'var(--kol-ctl-hw-shade)' }} strokeWidth="4" strokeLinecap="round" />
             <path d={path} fill="none" style={{ stroke: isHovered ? 'var(--kol-color-ab-white)' : 'var(--kol-ctl-cable)' }} strokeWidth="2.5" strokeLinecap="round" filter="url(#vm-cable-shadow)" />
           </g>

@@ -1,5 +1,1 @@
-/* retirement aliases BEGIN (plan-2026-11-29-one-set-fold W6, 2026-11-29; drop after 2026-12-29,
-   docs/operations/01-release/04-retirements.md): the old path of the reading app's type roles. The roles are
-   kol-type-reader-classes.css, `.kol-reader-*`, which still answers to the old `.kol-folio-*` classes for the window. */
 @import "./kol-type-reader-classes.css";
-/* retirement aliases END */

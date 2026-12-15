@@ -29,7 +29,6 @@ export default function MaterialSummary({ className = '' }) {
 
   const boardColors = BOARD_THEMES[boardTheme] || BOARD_THEMES['green-white']
 
-  // Calculate material advantage
   const materialEvaluation = (() => {
     const whitePieces = capturedPieces?.white || []
     const blackPieces = capturedPieces?.black || []
@@ -45,7 +44,6 @@ export default function MaterialSummary({ className = '' }) {
 
   return (
     <div className={`flex flex-col gap-4 ${className}`}>
-      {/* Material Evaluation Bar */}
       <div className="flex flex-col gap-2 flex-shrink-0">
         <div className="flex items-center justify-between">
           <span className="kol-helper-12 text-fg-80">MATERIAL</span>

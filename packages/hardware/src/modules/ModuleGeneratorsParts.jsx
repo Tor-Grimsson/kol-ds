@@ -4,11 +4,6 @@ import ParamSheet from '../value/ParamSheet.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import IconButton from '../switches/IconButton.jsx'
 
-/* THE GENERATOR FACES' SHARED PARTS, from kol-fxr's `src/monitor/modules/parametric/` (`Knob.jsx`, `Fader.jsx`,
- * `CvKnob.jsx`, `CvSlider.jsx`, `IconSelect.jsx`; kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4), carried as they are.
- * The faces of the generators group read them; not exported from the package. A jack here is the consumer's wired jack,
- * handed in as `jack` and laid by `LabeledJack`. */
-
 /**
  * ModuleKnob — The panel Knob; a touch hold opens `ParamSheet` for it (fxr's seam over the one Knob).
  *

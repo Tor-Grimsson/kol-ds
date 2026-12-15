@@ -40,7 +40,7 @@ export default function FeatureShowcase() {
       ctasClassName="pt-10 pb-4"
       ctas={
         <>
-          <Button tone="primary" size="md" href="#docs">Read the docs</Button>
+          <Button tone="accent" size="md" href="#docs">Read the docs</Button>
           <Button tone="inverted" size="md" href="#components">Browse components</Button>
         </>
       }

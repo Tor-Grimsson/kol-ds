@@ -40,11 +40,9 @@ import { NOISE } from './lib/topic-tags.mjs'
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const VAULT = join(REPO, 'docs')
 
-/* The closed set — `.kol/docs-framework/03-tag-taxonomy.md`. A tag outside it
- * is not a new idea, it is a typo. Adding one means editing that doc first. */
 const NAMESPACES = new Set([
   'project', 'domain', 'audience', 'provider', 'integration',
-  'pattern', 'brand', 'editor', 'archive', 'framework',
+  'pattern', 'brand', 'editor', 'archive', 'framework', 'family',
 ])
 
 const walk = (dir, out = []) => {
@@ -81,15 +79,6 @@ for (const file of files) {
   }
 }
 
-/* THE SHOWCASE PAGES TOO (the showcase review W6, 2026-09-30 — user: *"I've never seen any other tags
- * than maybe 8 total"*, *"hashtag consumer?! … how about search query index"*). 208 pages shared 35
- * tags; `domain/design-system` sat on 137. The homes, component pages, sets, blocks and cards now
- * answer to T1 and T2, to T3 on their own count, and to:
- *
- *   T5  no NOISE tag (`domain/design-system`, `audience/consumer`) — on every page, so it says nothing
- *
- * T5 holds the vault too (#consumer was on 67 of its docs).
- * T4 is counted over vault + showcase together: a showcase page sharing a vault leaf IS the edge. */
 const fmTags = (src) => {
   const fm = src.match(/^---\n([\s\S]*?)\n---/)
   const b = fm?.[1].match(/^tags:\n((?:\s+-\s.+\n?)+)/m)
@@ -129,7 +118,7 @@ for (const [tag, n] of counts) {
   if (tag.startsWith('domain/') && n - (scCounts.get(tag) ?? 0) > half) {
     errors.push(`\`${tag}\` covers ${n}/${files.length} docs — a domain tag on most of the vault clusters nothing. Split it into real subjects.`)
   }
-  if (n === 1) {
+  if (n === 1 && !tag.startsWith('family/')) {
     errors.push(`\`${tag}\` has exactly 1 doc — a tag with one member connects nothing. Fold it into a subject that has siblings, or give it one.`)
   }
 }

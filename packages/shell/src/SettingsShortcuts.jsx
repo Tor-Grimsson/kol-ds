@@ -1,11 +1,5 @@
 import { SettingsRow } from '@kolkrabbi/kol-component'
 
-/* Was kol-shell's own `LabelRow`, retired 2026-08-30 — it was a second
- * implementation of kol-component's `SettingsRow` (same 160px label column,
- * same value cell), and the DS does not ship two of one thing. `align="fill"`
- * keeps the combo left-aligned in its cell, which is what LabelRow's default
- * baseline row did. */
-
 /**
  * SettingsShortcuts — The shortcuts block of a settings page. the keyboard-shortcuts block of a settings page
  * (ShellHomeSystem, kol-fxr 2026-08-27): the same `[{ section, items: [{ id,

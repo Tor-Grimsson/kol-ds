@@ -134,24 +134,10 @@ function EditorShellDefault({
   )
 }
 
-/* Rail — an aside with an optional header (+ hairline) over a scrolling body,
- * and an optional footer pinned under it. `min-h-0` lets the body's overflow
- * scroll instead of stretching the whole shell.
- *
- * The width is a CSS custom property with the prop as its fallback, so the
- * cascade can move it; `useDragResize` writes that same property while
- * dragging. Each side carries its own token — `kol-editor-left` /
- * `kol-editor-right` — because two rails sharing one `:root` variable drag
- * together, which is the bug the hook's own docs record. */
 function Rail({ side, header, footer, width, resizable, children }) {
-  /* The hook measures the rail it resizes (`ref.current.getBoundingClientRect`
-   * seeds the drag), so this is the element ref, not the handle's — the handle
-   * gets its own from `grabProps`. */
   const railRef = useRef(null)
   const { grabProps } = useDragResize(railRef, {
     token: `kol-editor-${side}`,
-    /* which EDGE the handle sits on: a left rail's handle faces the canvas on
-     * its right, so rightward drag widens; a right rail inverts both. */
     side,
   })
 
@@ -174,23 +160,11 @@ function Rail({ side, header, footer, width, resizable, children }) {
           <div className="kol-editor-rail-footer shrink-0">{footer}</div>
         </>
       )}
-      {/* `.kol-rail-grab` is the drawing (kol-animation.css); the hook supplies
-          the proximity wake and the travel. Rendered only when asked, so a
-          static shell has no extra hit area over its rail edge. */}
       {resizable && <div {...grabProps} className={`kol-rail-grab kol-rail-grab--${side}`} />}
     </aside>
   )
 }
 
-/* ── docked (kolbox's Shell, plan-2026-11-18-kolbox-system W31.2 batch 5; a plain prop since plan-2026-11-29-one-set-fold
- * W4 run 2) ──────────────────────────────────────────────────────────────────────────────────────────────────────────
- * `docked`: kolbox's Shell (plan 3.1), carried from apps/kolbox/src/ui/Shell.jsx: `topbar`, then `left`, the canvas (children),
- * `right`; the rails are whole docked Rails (`Rail mode="docked"`) the caller passes, no gutters, the regions' own edge lines
- * shared. The rails are fixed, the canvas flexes. `canvasFooter` (the timeline) floats over the canvas's foot, the
- * canvas's width, under neither rail, out of the layout flow; `toolbar` (the tool dock or the transport) floats at the
- * canvas's bottom centre, 12 above (Figma's, W3) its foot, and an open canvasFooter covers it. Under 768: the canvas on
- * top, the toolbar under it in the column (never over its foot), the canvasFooter (its lanes keep 768 and slide
- * sideways), then both rails in one column, as tall as they hold up to half the display, the right rail first. Its look is the theme's (kol-theme `.kol-editor-shell--docked`). */
 function EditorShellDocked({ topbar, left, right, canvasFooter, toolbar, children, className = '' }) {
   const phone = useMediaQuery('(max-width: 767px)')
   const canvas = (
@@ -206,7 +180,6 @@ function EditorShellDocked({ topbar, left, right, canvasFooter, toolbar, childre
       {phone ? (
         <>
           {canvas}
-          {/* the toolbar in the column, under the canvas on its fill, never over its foot (EditorShellDockedPhone, kol-fxr's plan 79 1.1) */}
           {toolbar && <div className="kol-editor-canvas--docked flex shrink-0 justify-center px-2 pb-2" data-toolbar>{toolbar}</div>}
           {canvasFooter && <div className="shrink-0 overflow-x-auto" data-timeline><div className="w-[768px]">{canvasFooter}</div></div>}
           {(left || right) && <div className="max-h-[50dvh] shrink-0 overflow-y-auto" data-shell-rails>{right}{left}</div>}
@@ -222,9 +195,6 @@ function EditorShellDocked({ topbar, left, right, canvasFooter, toolbar, childre
   )
 }
 
-/* the old theme words: accepted, they draw `docked` (W4 run 2, on the retirement ledger) */
-const THEME_WORDS = ['kolbox', 'folio']
-
 export default function EditorShell(props) {
-  return props.docked || THEME_WORDS.includes(props.variant) ? <EditorShellDocked {...props} /> : <EditorShellDefault {...props} />
+  return props.docked ? <EditorShellDocked {...props} /> : <EditorShellDefault {...props} />
 }

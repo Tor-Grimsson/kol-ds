@@ -2,12 +2,8 @@ import { useState } from 'react'
 import { AlphaStrip, HueStrip, SBSquare, SpectrumControls, WheelTriangle } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
-/* kolbox (W31.2): WheelTriangle's kolbox handles and focus ring; batch 5: SBSquare, HueStrip and AlphaStrip kolbox (kolbox's color field and its two runs) */
 export const variants = ['default', 'parts']
 
-/* HSV → CSS rgb() for the live preview swatch. HSV isn't a CSS color space,
- * so the spectrum's { hue, sat, val } is converted here at the call site
- * (the picker family stays color-math-only and never renders a preview). */
 function hsvCss(h, s, v) {
   s /= 100
   v /= 100
@@ -39,12 +35,10 @@ export default function SpectrumControlsPreview({ variant = 'default' }) {
           <AlphaStrip alpha={1} color={preview} />
         </div>
       )}
-      {/* Composed classic picker — HueStrip over a fill-height SBSquare. */}
       <div style={{ width: 240, height: 240 }}>
         <SpectrumControls value={hsv} onChange={setHsv} />
       </div>
 
-      {/* Ring picker — the same HSV state driven by WheelTriangle. */}
       <div style={{ width: 220, height: 220 }}>
         <WheelTriangle
           hue={hue}
@@ -55,7 +49,6 @@ export default function SpectrumControlsPreview({ variant = 'default' }) {
         />
       </div>
 
-      {/* Live preview + HSV readout at the call site. */}
       <div className="flex flex-col gap-2">
         <div
           className="rounded"

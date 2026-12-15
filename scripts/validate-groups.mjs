@@ -20,8 +20,6 @@ import { COMPONENT_GROUPS } from '../showcase/src/lib/component-groups.js'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const barrel = readFileSync(join(ROOT, 'packages/component/src/index.js'), 'utf8')
 
-/* Collect exported identifiers from `export { … } from …` blocks:
- * `default as Foo` / `Bar as Baz` resolve to the exported name (Foo / Baz). */
 const exported = new Set()
 for (const block of barrel.matchAll(/export\s*\{([^}]*)\}/g)) {
   for (const spec of block[1].split(',')) {

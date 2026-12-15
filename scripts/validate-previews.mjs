@@ -30,25 +30,21 @@ const LIST = process.argv.includes('--list')
 async function waitFor(url, ms = 90000) {
   const end = Date.now() + ms
   while (Date.now() < end) {
-    try { if ((await fetch(url)).ok) return true } catch { /* not up yet */ }
+    try { if ((await fetch(url)).ok) return true } catch {   }
     await new Promise((r) => setTimeout(r, 300))
   }
   return false
 }
 
-/* runs IN the page */
 function readPreview() {
   const fig = document.querySelector('main .kol-doc-figure')
   if (!fig) return { v: 'V1', why: 'no preview card on the page' }
   const text = fig.textContent ?? ''
   if (/no live preview|No preview registered/.test(text)) return { v: 'V1', why: 'the card says there is no preview' }
-  /* the stage is the card's body — everything after the toolbar row */
   const body = [...fig.children].slice(1)
-  /* a framed preview (previews-registry `frame`) draws in its own document — look inside it */
   const inFrame = (f) => { try { return [...(f.contentDocument?.body?.querySelectorAll('*') ?? [])].some((el) => { const r = el.getBoundingClientRect(); return r.width > 4 && r.height >= 1 && el.children.length === 0 }) } catch { return false } }
   const drawn = body.some((b) => [b, ...b.querySelectorAll('iframe')].some((f) => f.tagName === 'IFRAME' && inFrame(f))) || body.some((b) => [...b.querySelectorAll('*')].some((el) => {
     const r = el.getBoundingClientRect()
-    /* a rule is a drawing too: a Divider is one pixel tall */
     return el.tagName !== 'IFRAME' && r.width > 4 && r.height >= 1 && el.children.length === 0
   }))
   if (!drawn) return { v: 'V2', why: 'the stage is empty' }
@@ -73,9 +69,8 @@ try {
     const errs = []
     const onErr = (e) => errs.push(e.message.split('\n')[0])
     p.on('pageerror', onErr)
-    try { await p.goto(BASE + href, { waitUntil: 'load', timeout: 45000 }) } catch { /* reported as no preview below */ }
+    try { await p.goto(BASE + href, { waitUntil: 'load', timeout: 45000 }) } catch {   }
     await p.waitForSelector('main h1', { timeout: 8000 }).catch(() => {})
-    /* a framed preview needs its own document to load */
     if (await p.$('main .kol-doc-figure iframe')) {
       await p.waitForFunction(() => { try { return (document.querySelector('main .kol-doc-figure iframe')?.contentDocument?.getElementById('root')?.querySelectorAll('*').length ?? 0) > 2 } catch { return false } }, null, { timeout: 15000 }).catch(() => {})
     }
@@ -93,7 +88,7 @@ try {
 } catch (e) {
   failures.push({ href: '-', v: 'V0', why: `the gate itself failed — ${e.message.split('\n')[0]}` })
 } finally {
-  try { process.kill(-server.pid, 'SIGTERM') } catch { /* already gone */ }
+  try { process.kill(-server.pid, 'SIGTERM') } catch {   }
 }
 
 failures.sort((a, b) => a.href.localeCompare(b.href))

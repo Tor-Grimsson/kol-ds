@@ -2,7 +2,9 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
-- **Real-world usages found:** 9 across 2 files in 2 apps
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-foundry`
+- **Real-world usages found:** 11 across 2 files in 2 apps
 - **Weighted inbound:** 8★ across 2 edges — 2×4★
 - **Used in:** kol-branding, kol-foundry
 
@@ -12,8 +14,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 4 | 6 | `kol-branding/packages/kol-styleguide/src/LayoutType.jsx` |
 | 4 | 5 | `kol-foundry/tg-media/repos/kol-web-2025/specimens/rot/RotDesignSystem.jsx` |
-| 4 | 4 | `kol-branding/packages/kol-styleguide/src/LayoutType.jsx` |
 
 ## Import
 

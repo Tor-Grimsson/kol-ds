@@ -24,23 +24,17 @@ export const BLOCKS = Object.entries(modules)
     description: mod.meta?.description || '',
     category: mod.meta?.category || 'other',
     featured: mod.meta?.featured || false,
-    /* the kol-docs contract, carried through so set/block pages render THE
-     * frontmatter panel the vault and MDX pages render (2026-07-30 converge —
-     * these modules were the third of three unrelated metadata dialects) */
     meta: mod.meta ?? {},
-    /* Scanner-derived manifest (scripts/extract-composition.mjs → pnpm extract:docs) */
     composition: COMPOSITION.blocks?.[keyOf(path)] ?? null,
   }))
   .sort((a, b) => a.title.localeCompare(b.title))
 
-// Human labels for the category tab strip; unlisted keys fall back to the key.
 export const CATEGORY_LABELS = {
   hero: 'Heroes',
   marketing: 'Marketing',
   content: 'Content',
   media: 'Media',
   color: 'Color',
-  /* ONE GROUP (user ruling 2026-10-02): sidenav, shell chrome and footers were three */
   navigation: 'Navigation',
   panel: 'Panels',
   form: 'Forms',
@@ -48,8 +42,6 @@ export const CATEGORY_LABELS = {
   other: 'Other',
 }
 
-// Category display order for the tab strip: labelled categories first (in the
-// order above), then any stragglers, then whatever's left.
 const CATEGORY_ORDER = Object.keys(CATEGORY_LABELS)
 export const BLOCK_CATEGORIES = [...new Set(BLOCKS.map((b) => b.category))]
   .sort((a, b) => (CATEGORY_ORDER.indexOf(a) + 1 || 99) - (CATEGORY_ORDER.indexOf(b) + 1 || 99))

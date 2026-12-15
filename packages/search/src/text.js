@@ -1,5 +1,7 @@
-/** Lowercase, accents folded — `Café` and `cafe` are one word to the index. */
-export const norm = (s) => String(s ?? '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
+const LETTERS = { ð: 'd', þ: 'th', æ: 'ae', ø: 'o', œ: 'oe', ß: 'ss', đ: 'd', ł: 'l' }
+
+/** Lowercase, accents folded, the letters a mark does not make spelled out: `Café` and `cafe`, `Þórður` and `thordur` are one word. */
+export const norm = (s) => String(s ?? '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[ðþæøœßđł]/g, (c) => LETTERS[c])
 
 /** A plain English singular, enough for facet names: atoms → atom, categories → category, boxes → box. */
 export const singular = (w) => {

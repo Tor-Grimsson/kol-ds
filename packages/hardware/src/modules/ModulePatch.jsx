@@ -1,9 +1,5 @@
 import { Button, Dropdown } from '@kolkrabbi/kol-component'
 
-/* THE PATCH MODULE'S FACE, from kol-fxr's `src/monitor/modules/utility/PatchModule.jsx` (`PatchPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.3). The body only: the consumer lays it in its `ModuleFrame` and keeps the patches,
- * the library, the files and the confirm. Its 6px count line is the micro role. */
-
 /**
  * ModulePatch — The body of the Patch module. Two tabs: Preset (the patch picker, Load, Save, Clear and the cable
  * count) and File (Export, Import). Its buttons and picker are KOL's at the panel step, `size="xs"`.
@@ -22,7 +18,6 @@ import { Button, Dropdown } from '@kolkrabbi/kol-component'
  * @param {Function} onImport
  */
 export default function ModulePatch({ tab, onTabChange, value, options, onValueChange, count, words = {}, onLoad, onSave, onClear, onExport, onImport }) {
-  /* gap 4 (was 6): the KOL buttons are 22px and the 1U plate has 101px; at 6 the cable count ran off the bottom */
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', padding: '4px 2px', gap: 4 }}>
 
@@ -39,8 +34,6 @@ export default function ModulePatch({ tab, onTabChange, value, options, onValueC
 
       {tab === 'preset' && (
         <>
-          {/* line-height 0: the dropdown's root is an inline-block around its trigger, so the wrapper's line strut
-            * made it 26 to 27px tall for a 22px trigger */}
           <div style={{ display: 'flex', padding: '0 2px', lineHeight: 0 }}>
             <Dropdown size="xs" tone="outline" value={value} options={options} onChange={onValueChange} />
           </div>

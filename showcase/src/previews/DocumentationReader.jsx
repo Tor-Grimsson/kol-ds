@@ -3,7 +3,6 @@ import { HOMES, HOME_MODULES } from '../lib/HomeDoc.jsx'
 
 export const stage = 'full'
 
-/* The markdown reader over one real document — the Lookup home — with its frontmatter panel. */
 export default function DocumentationReaderPreview() {
   return (
     <DocumentationReader

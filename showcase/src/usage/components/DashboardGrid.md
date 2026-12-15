@@ -2,8 +2,10 @@
 
 - **Package:** `@kolkrabbi/kol-dashboards`
 - **Category:** layout
-- **Real-world usages found:** 1 across 1 files in 1 apps
-- **Weighted inbound:** 3★ across 1 edges — 1×3★
+- **Family:** Dashboard
+- **Tags:** `family/dashboard` `used-by/kol-chess`
+- **Real-world usages found:** 2 across 2 files in 1 apps
+- **Weighted inbound:** 6★ across 2 edges — 2×3★
 - **Used in:** kol-chess
 
 ## Who depends on this
@@ -12,6 +14,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 3 | 1 | `kol-chess/src/insights/InsightsPage.jsx` |
 | 3 | 1 | `kol-chess/src/stats/StatsPage.jsx` |
 
 ## Import
@@ -33,4 +36,10 @@ From `kol-chess/src/stats/StatsPage.jsx`:
               value={stats.totals.games.toLocaleString()}
               delta={`${stats.totals.win.toLocaleString()}W · ${stats.totals.draw.toLocaleString()}D · ${stats.totals.loss.toLocaleString()}L`}
             />
+```
+
+From `kol-chess/src/insights/InsightsPage.jsx`:
+
+```jsx
+<DashboardGrid layout="4-col">
 ```

@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
-- **Real-world usages found:** 29 across 23 files in 5 apps
-- **Weighted inbound:** 69★ across 23 edges — 23×3★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
+- **Real-world usages found:** 25 across 20 files in 5 apps
+- **Weighted inbound:** 60★ across 20 edges — 20×3★
 - **Used in:** kol-chess, kol-fxr, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** AppShell, CategoryScreen, CollectionTable, ControlSection, DeckScreenChrome, DocsRail, EditorRightRail, EditorShell, EffectScreen, EntryScreen, HomePhone, HomeRail and 45 more, which reach kol-atlas, kol-branding, kol-foundry, kol-hq
 
 ## Who depends on this
 
@@ -12,19 +15,19 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 2 | `kol-fxr/src/editor/ui/LeftRail.jsx` |
-| 3 | 2 | `kol-fxr/src/monitor/modules/utility/Case.jsx` |
 | 3 | 2 | `kol-fxr/src/pages/DevWriteTop.jsx` |
-| 3 | 2 | `kol-fxr/src/tune/TunerScreen.jsx` |
-| 3 | 2 | `kol-fxr/src/typelab/TypeScreen.jsx` |
 | 3 | 2 | `kol-monitor/src/modules/utility/Case.jsx` |
+| 3 | 2 | `kol-website/apps/foundry/src/shop/BuyPanel.jsx` |
+| 3 | 2 | `kol-website/apps/foundry/src-a/shop/BuyPanel.jsx` |
+| 3 | 2 | `kol-website/apps/foundry/src-c/shop/BuyPanel.jsx` |
 | 3 | 1 | `kol-chess/src/board/Stage.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/home/RailFile.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/randomiser/RailRandomiser.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/ui/HomeRail.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/ui/RightRail.jsx` |
-| 3 | 1 | `kol-fxr/src/monitor/rack/RailModules.jsx` |
-| … | | _11 more_ |
+| 3 | 1 | `kol-fxr/src/editor/mobile/screens/DevMobile.jsx` |
+| 3 | 1 | `kol-mirror/src/components/hall-of-mirrors/PatchTableOverlay.jsx` |
+| 3 | 1 | `kol-mirror/src/components/mirror/Workbench.jsx` |
+| 3 | 1 | `kol-monitor/src/overlays/PatchTableOverlay.jsx` |
+| 3 | 1 | `kol-monitor/src/pages/StagePage.jsx` |
+| 3 | 1 | `kol-monitor/src/rack/ModuloSidebar.jsx` |
+| … | | _8 more_ |
 
 ## Import
 
@@ -34,13 +37,11 @@ import { Rail } from '@kolkrabbi/kol-component'
 
 ## Real usage
 
-From `kol-fxr/src/editor/home/RailFile.jsx`:
+From `kol-fxr/src/editor/mobile/screens/DevMobile.jsx`:
 
 ```jsx
-<Rail variant="kolbox"
-        side="right"
-        aria-label="File"
-        header={<RailHeader variant="kolbox" title="File" actions={<Button variant="kolbox" iconOnly="x" aria-label="Close" onClick={onClose}/>
+<Rail side="bottom" grabber open onClose={noop} header="Comments" height="calc(100% - 118px)" edge={false} shadow={false}>
+          <MobileEmptyState title="No comments in this page" lines={['Give feedback, ask a question, or just', 'leave a note of appreciation. Tap and', 'hold anywhere in the file to leave a', 'comment.']} className="mt-[270px]" />
 ```
 
 From `kol-monitor/src/overlays/PatchTableOverlay.jsx`:
@@ -50,16 +51,11 @@ From `kol-monitor/src/overlays/PatchTableOverlay.jsx`:
       header={<RailHeader title="Patch table" />
 ```
 
-From `kol-website/apps/web/src/components/workshop/shell/ShellLayout.jsx`:
+From `kol-website/apps/foundry/src/shop/BuyPanel.jsx`:
 
 ```jsx
-<Rail
-            open={isNavDrawerOpen}
-            onClose={() => setIsNavDrawerOpen(false)}
-          >
-            {renderSidebar
-              ? renderSidebar({ activeRoute, onNavigate: () => setIsNavDrawerOpen(false) })
-              : <ShellRail routes={routes} basePath={basePath} onNavigate={() => setIsNavDrawerOpen(false)} />
+<Rail open side="right" variant="site" width={RAIL_W} onClose={onClose}
+        footer={<Button size="lg" tone="accent" disabled={!ready} onClick={add} className="w-full justify-between">
 ```
 
 From `kol-mirror/src/components/hall-of-mirrors/PatchTableOverlay.jsx`:

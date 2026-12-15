@@ -2,7 +2,6 @@ import { CodeBlock } from '@kolkrabbi/kol-component'
 
 export const stage = 'lg'
 
-/* Size rides the toolbar picker. */
 export const sizes = ['sm', 'md']
 
 export default function CodeBlockPreview({ size = 'md' }) {
@@ -10,7 +9,7 @@ export default function CodeBlockPreview({ size = 'md' }) {
     <CodeBlock language="jsx" size={size}>{`import { Button } from '@kolkrabbi/kol-component'
 
 export default function Save() {
-  return <Button tone="primary">Save changes</Button>
+  return <Button tone="accent">Save changes</Button>
 }`}</CodeBlock>
   )
 }

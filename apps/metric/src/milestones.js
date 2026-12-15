@@ -1,5 +1,3 @@
-// The timeline strip's content — newest first; the dashboard shows the first six.
-// Dates are the session logs' (.kol/llm-context/session-log/).
 export const MILESTONES = [
   { date: '2026-10-06', type: 'ship', text: 'Metrics on its own subdomain' },
   { date: '2026-10-05', type: 'ship', text: 'Workshop is a hub of app pages' },

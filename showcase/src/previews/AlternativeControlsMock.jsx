@@ -3,13 +3,6 @@ import * as chessData from '../demo-data/chess.js'
 
 export const stage = 'md'
 
-/* The dense controls rail — setup toolbar, piece-set/board-theme pickers,
- * piece palette, game picker, material bar, captured pieces, notation, and
- * the playback unit. It reads everything from ChessControlsContext, so it
- * must sit inside a provider; the `/data` adapter seeds it with the sample
- * games, first game auto-selected — fully live, no network. The rail is
- * married-height chrome (min-h-full / lg:h-full with internal notation
- * scroll), so give it a fixed-height frame to marry into. */
 export default function AlternativeControlsMockPreview() {
   return (
     <ChessControlsProvider chessData={chessData}>

@@ -1,9 +1,6 @@
 import { useState } from 'react'
 import { Button, EntryScreen, CategoryScreen, EffectScreen, SourceScreen } from '@kolkrabbi/kol-component'
 
-/* The randomiser's cards on the dim (kol-fxr's, plan-2026-12-08-ds-owns-the-ui 3.2): Open, then Generate leads to the
-   generator list, Effects to the source card, and the source card's From library to the effect list. The generators and
-   effects are sample entries; the host's are its engines' */
 const GENERATORS = [{ label: 'Waves' }, { label: 'Grid' }, { label: 'Orbits' }]
 const CATEGORIES = [
   { id: 'blur', label: 'Blur', filters: [{ id: 'gaussian', label: 'Gaussian' }, { id: 'motion', label: 'Motion' }] },

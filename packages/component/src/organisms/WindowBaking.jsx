@@ -1,8 +1,5 @@
 import { ModalDialog } from '../molecules/Modal.jsx'
 
-/* WindowBaking — the bake's progress window, lifted from kol-fxr (editor/shell/windows/WindowBaking.jsx,
-   plan-2026-12-08-ds-owns-the-ui 3.2): "Baking loop…", the frames done of total and a bar filling in the accent. Not
-   dismissible: no close; the caller unmounts it when the bake ends. */
 export default function WindowBaking({ done = 0, total = 1 }) {
   return (
     <ModalDialog open title="Baking loop…" actions={<span className="kol-ui-meta pr-2 text-oq-64" data-bake-count>{done} / {total}</span>}>

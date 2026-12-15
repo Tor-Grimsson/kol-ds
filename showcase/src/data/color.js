@@ -17,10 +17,6 @@
  * (JSX render funcs can't live in pure data files; that's the bridge).
  */
 
-/* ============================================================================
- * BRAND_RAMPS — shared definition consumed by Reference, Styleguide, Demo
- * ============================================================================ */
-
 export const BRAND_RAMPS = [
   {
     id: 'brand-yellow', label: 'Yellow', anchor: 300,
@@ -96,21 +92,15 @@ const HUE_RAMPS = BRAND_RAMPS.filter(r => r.id.startsWith('brand-'))
 const CREAM_RAMP = BRAND_RAMPS.find(r => r.id === 'cream')
 const GREY_RAMP  = BRAND_RAMPS.find(r => r.id === 'grey')
 
-// Ramp ids stay semantic (brand-*/cream/grey) for filtering; token names follow
-// the DS palette convention: hues + cream → --kol-color-*, grey stays fixed.
 const rampTokenBase = (id) =>
   id.startsWith('brand-') ? id.replace('brand-', 'kol-color-')
   : id === 'cream'        ? 'kol-color-cream'
-  : id /* grey — fixed deck scale, unchanged */
+  : id
 
 const rampToRows = (ramp) => ramp.stops.map(s => ({
   token: `--${rampTokenBase(ramp.id)}-${s}`,
   note:  ramp.rowNotes?.[s] || (s === ramp.anchor ? 'Anchor.' : ''),
 }))
-
-/* ============================================================================
- * Brand · aliases — semantic identity tokens (4 lines that drive the brand)
- * ============================================================================ */
 
 const aliasRows = [
   { token: '--kol-accent-primary',      resolvesTo: '--kol-color-yellow-300', use: 'Dominant identity color (kicker, link, accent-tinted text)' },
@@ -119,12 +109,6 @@ const aliasRows = [
   { token: '--kol-accent-on-secondary', resolvesTo: '--kol-color-cream-100',  use: 'Ink that goes on top of accent-secondary' },
 ]
 
-/* ============================================================================
- * UI · surface — page chrome, mode-flipping pairs
- * ============================================================================ */
-
-/* light/dark cells resolve LIVE from the loaded theme CSS (ThemedHex →
- * resolveTokenThemed CSSOM walk) — literals are banned here (validate:foundations). */
 const surfaceRows = [
   { token: '--kol-surface-primary',    use: 'Page background' },
   { token: '--kol-surface-on-primary', use: 'Text on page (text-auto)' },
@@ -134,10 +118,6 @@ const surfaceRows = [
   { token: '--kol-surface-on-inverse', use: 'Text on inverse panel' },
 ]
 
-/* ============================================================================
- * UI · state — error / warning / info / success
- * ============================================================================ */
-
 const stateRows = [
   { state: 'error',   sample: 'Submission blocked', token: '--ui-error',   use: 'Destructive, blocking, invalid' },
   { state: 'warning', sample: 'Attention needed',   token: '--ui-warning', use: 'Caution, attention required' },
@@ -145,23 +125,10 @@ const stateRows = [
   { state: 'success', sample: 'Confirmed',          token: '--ui-success', use: 'Confirmation, completion' },
 ]
 
-/* ============================================================================
- * UI · absolute — theme-invariant primitives
- * ============================================================================ */
-
 const absoluteRows = [
   { token: '--kol-color-ab-black', note: 'Strict black. Sunken role (e.g., marquee bg).' },
   { token: '--kol-color-ab-white', note: 'Strict white. On-imagery cream button text.' },
 ]
-
-/* ============================================================================
- * UI · fg-* opacity primitives — 14-stop foreground ramp
- *
- * --kol-fg-NN tokens are color-mix expressions over --kol-surface-on-primary;
- * they auto-flip on .bg-surface-inverse via the surface-context redeclaration
- * in kol-color.css. The ink-hierarchy descriptors (subtle/mute/meta/body/
- * strong/emphasis) live under typography — they alias these primitives.
- * ============================================================================ */
 
 const fgPrimitiveRows = [
   { token: '--kol-fg-01', utility: 'text-fg-01 / bg-fg-01 / border-fg-01', use: 'Barely visible — texture, near-invisible washes' },
@@ -180,8 +147,6 @@ const fgPrimitiveRows = [
   { token: '--kol-fg-96', utility: 'text-fg-96',                                            use: 'Strong text just below full ink' },
 ]
 
-/* Inverse tier — married 1:1 to fg-NN. Same 14 stops, inked with
- * --kol-surface-on-inverse for painting ON the inverse surface. */
 const fgInverseRows = [
   { token: '--kol-fg-inverse-01', utility: 'text-fg-inverse-01 / bg-fg-inverse-01 / border-fg-inverse-01', use: 'Barely visible — texture, near-invisible washes' },
   { token: '--kol-fg-inverse-02', utility: 'text-fg-inverse-02 / bg-fg-inverse-02 / border-fg-inverse-02', use: 'Faint background tint' },
@@ -199,9 +164,6 @@ const fgInverseRows = [
   { token: '--kol-fg-inverse-96', utility: 'text-fg-inverse-96 / bg-fg-inverse-96 / border-fg-inverse-96', use: 'Strong text just below full ink' },
 ]
 
-/* Opaque neutrals — the solid mirror of fg-*. Same 14 stops, same ink,
- * mixed into the surface instead of into transparent (kol-opaque.css).
- * oq is a baked grey, not a transparency. */
 const oqStandardRows = [
   { token: '--kol-oq-01', utility: 'text-oq-01 / bg-oq-01 / border-oq-01', use: 'Barely visible — texture, near-invisible washes' },
   { token: '--kol-oq-02', utility: 'text-oq-02 / bg-oq-02 / border-oq-02', use: 'Faint background tint' },
@@ -236,16 +198,11 @@ const oqInverseRows = [
   { token: '--kol-oq-inverse-96', utility: 'text-oq-inverse-96 / bg-oq-inverse-96 / border-oq-inverse-96', use: 'Strong text just below full ink' },
 ]
 
-/* Numeric-suffix class families — same NN suffix, different property prefix. */
 const fgFamilyRows = [
   { property: 'text-fg-NN',   example: 'text-fg-08',   hover: 'hover:text-fg-08',   use: 'Foreground ink — paragraph color, link color, currentColor for icons' },
   { property: 'bg-fg-NN',     example: 'bg-fg-12',     hover: 'hover:bg-fg-12',     use: 'Surface tint — panel fills, chip bg, hover overlays' },
   { property: 'border-fg-NN', example: 'border-fg-08', hover: 'hover:border-fg-08', use: 'Borders, dividers, hairlines' },
 ]
-
-/* ============================================================================
- * Section exports
- * ============================================================================ */
 
 export const BRAND_COLORS_SECTIONS = [
   {

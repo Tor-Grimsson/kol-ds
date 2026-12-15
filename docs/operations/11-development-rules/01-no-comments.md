@@ -1,9 +1,9 @@
 ---
 title: No comments
 type: reference
-status: draft
+status: active
 created: 2026-11-20
-updated: 2026-11-20
+updated: 2026-12-13
 description: The comments allowed in code
 aliases:
   - no comments
@@ -22,7 +22,7 @@ related:
 
 # No comments
 
-Code in this repo carries no comments, except the five kinds below. Draft: it is in force once [[03-rollout|the rollout]] reaches it. Nothing has been removed yet.
+Code in this repo carries no comments, except the kinds below. In force since 2026-12-13 for `packages/`, `scripts/`, `showcase/src` and `apps/*/src`: `pnpm validate:comments` fails on any other kind, and `pnpm count:comments` lists them. 6,893 comments came out that day, the code otherwise unchanged (plan-2026-12-13-status-colours-one-set W6).
 
 ## Allowed
 
@@ -32,6 +32,7 @@ Code in this repo carries no comments, except the five kinds below. Draft: it is
 | Behaviour forced from outside | a browser bug, a dependency's quirk, a protocol's rule: something this repo cannot change |
 | Public API docs | the doc comment on an exported component and its props, which other repos read |
 | Formatter and style-only switches | a formatter's ignore line; a lint switch for a rule that is style only |
+| A gate's own marker | `title-ok:`, `tip-ok:`, `taxonomy-ok:`, `@deprecated`, `/* alias */`: a line a `validate-*` script reads |
 | A link that explains a constraint | an issue or a spec the code cannot express |
 
 When it is not clear that a comment is one of these, it is not.

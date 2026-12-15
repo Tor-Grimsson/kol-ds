@@ -1,13 +1,3 @@
-/* LeftBar — the type lab's left rail, Glyphs' left bar, in its two states. Lifted from kol-fxr src/typelab/LeftBar.jsx
-   (plan-2026-12-08-ds-owns-the-ui 3.2); fxr's glyph list, its tiles and its metrics come in as props.
-   In an edit tab (`EditBar`): the choice of what the bar shows (the glyphs as a four column grid, or as a list), the
-   title naming the set shown, the glyphs, and search at the foot. A press on a glyph is the host's `onPress`.
-   In the Font tab (`FontBar`): search, All, then Categories, Languages and Filters as rows with their counts, and under
-   them the selected glyph's fields (its name, left side-bearing, width, right side-bearing, Unicode, colour label). The
-   two parts share the rail's height through RailResizeSplit.
-   Numbers are Glyphs' measured (1 Glyphs point to 1 px): the cell 56 by 63 (four to the 224 the rail's 8 insets
-   leave), the glyph's cap 29, the name 10; the group title 11 in the dim ink.
-   The set: every glyph of the font, each { char, name, unicode, category, script, kind, ink }. */
 import { useEffect, useRef } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Input from '../atoms/Input.jsx'
@@ -16,7 +6,6 @@ import NavRow from '../molecules/NavRow.jsx'
 import GlyphCell, { GlyphArt, LABELS, labelFill } from '../atoms/GlyphCell.jsx'
 import { RailResizeSplit } from '../utilities/RailResize.jsx'
 
-/* Glyphs' Filters that can be told truthfully: whether a glyph has ink, and what kind of letter it is */
 export const FILTERS = [['Drawn', (g) => g.ink], ['Empty', (g) => !g.ink], ['Stroke', (g) => g.kind === 'stroke'], ['Outline', (g) => g.kind === 'outline']]
 const TEST = {
   all: () => true,
@@ -24,21 +13,17 @@ const TEST = {
   script: (v) => (g) => g.script === v,
   filter: (v) => FILTERS.find(([n]) => n === v)?.[1] ?? (() => true),
 }
-/* the glyphs a pick of the bar and a search leave: the search matches the name or the character */
 export function narrow(list, pick, search = '') {
   const t = pick?.kind && pick.kind !== 'all' ? TEST[pick.kind](pick.value) : TEST.all
   const q = search.trim().toLowerCase()
   return list.filter((g) => t(g) && (!q || g.name.toLowerCase().includes(q) || g.char === search.trim()))
 }
-/* the set's title, as Glyphs names it ("Letter, Latin"): the pick, else All */
 export const pickTitle = (pick) => (pick?.kind && pick.kind !== 'all' ? pick.value : 'All')
-/* the groups a key makes, each with its count: a glyph with no value is in none; categories in `order` (the app's) */
 const groupsOf = (list, key, order) => {
   const vs = [...new Set(list.map((g) => g[key]).filter((v) => v != null))]
   if (key === 'category') vs.sort((a, b) => order.indexOf(a) - order.indexOf(b))
   return vs.map((v) => [v, list.filter((g) => g[key] === v).length])
 }
-/* each row its icon, from your icons */
 const ICONS = {
   'all:': 'grid', 'category:Letter': 'letter-a', 'category:Figures': 'hash', 'category:Separator': 'letter-spacing', 'category:Punctuation': 'quote',
   'category:Symbol': 'asterisk', 'category:Mark': 'wave-sine', 'category:Other': 'more-horizontal', 'filter:Drawn': 'pen-tool', 'filter:Empty': 'dashed-circle', 'filter:Stroke': 'pen-nib', 'filter:Outline': 'bezier',
@@ -50,11 +35,8 @@ const searchField = (value, onChange, rest = {}) => (
     onChange={(e) => onChange(e.target.value)} className="w-full" {...rest} />
 )
 
-/* list: the font's glyphs; tiles: { char: { c, d, advance, name } }; params: the metrics GlyphArt reads; pick, search,
-   view ('grid' | 'list') with their setters; live: the live glyph's char; onPress(char) */
 export function EditBar({ list, tiles, params, pick, search, onSearch, view, onView, live, onPress }) {
   const shown = narrow(list, pick, search)
-  /* the live glyph's cell is scrolled into view when it changes */
   const box = useRef(null)
   useEffect(() => { box.current?.querySelector('[data-glyph-cell][data-selected], [data-glyph-cell][aria-current]')?.scrollIntoView({ block: 'nearest' }) }, [live, view])
   return (
@@ -84,8 +66,6 @@ export function EditBar({ list, tiles, params, pick, search, onSearch, view, onV
 
 const Title = ({ children }) => <div className="px-4 pt-4 pb-1 font-sans text-[11px] leading-4 font-[450] text-(--kol-oq-48)" data-bar-group-title>{children}</div>
 
-/* a picked row has no fill (nav rows: hover only); the selected glyph's fields; `nums` the host's numbers for it
-   ({ lsb, width, rsb, setLsb, setWidth, setRsb }) */
 const num = (label, value, set, rest = {}) => (
   <Input size="sm" type="number" aria-label={label} prefix={label === 'Left side-bearing' ? 'L' : label === 'Right side-bearing' ? 'R' : 'W'} value={Math.round(value)}
     onChange={(e) => { const v = Number(e.target.value); if (e.target.value !== '' && Number.isFinite(v)) set(v) }} className="min-w-0 flex-1" {...rest} />
@@ -98,7 +78,6 @@ function GlyphFoot({ glyph, nums, label, onLabel }) {
       {nums && <div className="flex gap-2">{num('Left side-bearing', nums.lsb, nums.setLsb, { 'data-foot': 'lsb' })}{num('Right side-bearing', nums.rsb, nums.setRsb, { 'data-foot': 'rsb' })}</div>}
       {nums && <div className="flex justify-center px-6">{num('Width', nums.width, nums.setWidth, { 'data-foot': 'width' })}</div>}
       <div className="flex h-6 items-center gap-2 px-2 text-surface-on-primary" data-foot="unicode"><span className="text-(--kol-oq-48)">Unicode</span>{glyph.unicode.toString(16).toUpperCase().padStart(4, '0')}</div>
-      {/* the colour label: no label, then Glyphs' 12, one joined group (Glyphs' row of dots) */}
       <div className="flex" data-foot="labels">
         <ButtonGroup layout="joined" variant="track" ariaLabel="Colour label" className="w-full [&_.kol-tabs-tab]:px-0" value={label ?? 'none'} onChange={(v) => onLabel(v === 'none' ? null : v)}
           options={[{ value: 'none', label: <IconLoader name="x" size={12} />, ariaLabel: 'No label' },
@@ -108,12 +87,9 @@ function GlyphFoot({ glyph, nums, label, onLabel }) {
   )
 }
 
-/* list, pick, onPick, search, onSearch as EditBar; glyph: the selected glyph's entry; nums as GlyphFoot; label and
-   onLabel its colour label; categories: the category order (the app's engine's); splitToken: the split's name family */
 export function FontBar({ list, pick, onPick, search, onSearch, glyph, nums, label, onLabel, categories = [], splitToken = 'kol-type-filters' }) {
   const row = (p, name, count, extra = {}) => {
     const on = (pick?.kind ?? 'all') === p.kind && (p.kind === 'all' || pick.value === p.value)
-    /* a row with no fitting icon keeps its name in the column of the others' (8, the 16 glyph, 8) */
     return <NavRow key={`${p.kind}:${p.value ?? ''}`} size="xs" icon={iconOf(p)} label={name} count={count} selected={on} onClick={() => onPick(p)} data-bar-row={`${p.kind}:${p.value ?? 'all'}`}
       className={iconOf(p) ? '' : 'pl-8!'}
       {...extra} />

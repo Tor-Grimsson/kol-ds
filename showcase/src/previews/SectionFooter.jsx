@@ -2,7 +2,6 @@ import { SectionFooter, IconFrame, Dropdown } from '@kolkrabbi/kol-component'
 
 export const stage = 'full'
 
-/* every slot filled: an IconFrame leading, a Dropdown trailing */
 export default function SectionFooterPreview() {
   return (
     <SectionFooter

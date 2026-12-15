@@ -15,20 +15,8 @@
  *
  * Keyed by chapter folder name under its category root.
  */
-/* EMPTY BY USER RULING 2026-08-01. App routes are not vault content. Mixing
- * live React pages into a chapter made the Documentation tree stop matching
- * `docs/documentation/` on disk — eight rows under a folder holding five files
- * — which is unreadable when the whole point of the tree is to mirror the
- * vault. The tree shows markdown, nothing else.
- *
- * The routes still exist, still render and still answer search; they are simply
- * not listed as chapter content. Where they belong is a separate decision.
- *
- * The map and `chapterOfPath` stay so re-admitting a page is one line. */
 export const CHAPTER_PAGES = {}
 
-/* The chapter a slot-page lives in, by route — so a surface can ask which
- * chapter claims it without the caller re-scanning the map. */
 export const chapterOfPath = (path) => {
   for (const [chapter, pages] of Object.entries(CHAPTER_PAGES)) {
     if (pages.some((p) => p.path === path)) return chapter

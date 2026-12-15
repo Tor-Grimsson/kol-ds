@@ -27,7 +27,6 @@
  */
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
-const SIZE_TYPE    = { xs: 'kol-mono-8', sm: 'kol-mono-12', md: 'kol-mono-14', lg: 'kol-mono-16' }
 const CHEVRON_SIZE = { xs: 6,            sm: 8,             md: 10,            lg: 12 }
 
 export default function Stepper({
@@ -43,7 +42,6 @@ export default function Stepper({
   style = {},
   ...props
 }) {
-  /* the list path: wrap at both ends, report the option */
   const stepList = (dir) => {
     const i = options.indexOf(value)
     const n = i < 0 ? 0 : (i + dir + options.length) % options.length
@@ -73,12 +71,10 @@ export default function Stepper({
     onChange?.(e)
   }
 
-  /* INLINE — ‹ value › with no field: the chevrons are the hit targets, the
-   * value is text on the panel. `min-w-[3ch]` holds the width across steps. */
   if (layout === 'inline') {
     const chev = CHEVRON_SIZE[size]
     return (
-      <div className={`inline-flex items-center justify-center gap-0.5 select-none ${SIZE_TYPE[size]} ${className}`.trim()} style={style}>
+      <div className={`inline-flex items-center justify-center gap-0.5 select-none kol-control-${size} ${className}`.trim()} style={style}>
         <button type="button" onClick={handleDecrement} className="inline-flex items-center justify-center px-0.5 text-oq-40 hover:text-emphasis transition-colors" aria-label="Previous">
           <IconLoader name="chevron-left" size={chev} />
         </button>
@@ -92,18 +88,11 @@ export default function Stepper({
 
   const shellCls = [
     'kol-control',
-    /* NO MODIFIER, as Input (2026-09-03): the shell takes a `kol-tone-*` wrapper's tone, else the filled default. It
-     * forced `--filled`, so beside an Input or a Dropdown in a toned rail it drew a second tone (BrandLabToolWindow,
-     * 2026-10-29 — the user: *"2 different dropdown tones"*) */
     `kol-control-${size}`,
-    SIZE_TYPE[size],
     'relative',
     className,
   ].filter(Boolean).join(' ')
 
-  /* Reserve right space inside the input so the value never tucks under the
-   * chevrons. Chevrons themselves are absolute — shell height stays driven
-   * by the input's line-height, not by chevron stack height. */
   const chevronWidth = CHEVRON_SIZE[size]
   const inputPaddingRight = chevronWidth + 4
 

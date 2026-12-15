@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
+- **Family:** Media
+- **Tags:** `family/media` `used-by/kol-atlas` `used-by/kol-branding`
 - **Real-world usages found:** 2 across 2 files in 2 apps
 - **Weighted inbound:** 6★ across 2 edges — 2×3★
 - **Used in:** kol-atlas, kol-branding
+- **Drawn by:** AppItemMenuProvider, which reach kol-fxr, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 

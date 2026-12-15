@@ -1,86 +1,26 @@
-/**
- * KOL Color System — DS theme layer (brand-neutral).
- *
- * Surface tiers, ink-based accent default, ui-state, borders, opacity ramp
- * re-declarations for surface-inverse contexts. Brand identity (hue ramps,
- * cream ramp, brand-primary/secondary roles, accent rebind) lives in the
- * sibling `kol-brand-color.css` and mirrors the `kol-brand` package — loaded
- * explicitly by `index.css` for this repo (the brand showcase). A scaffolded
- * project that does NOT pull `kol-brand` skips the brand import and renders
- * brand-neutral with `--kol-accent-*` defaulting to surface ink.
- *
- * Dark mode toggle:
- *   document.documentElement.setAttribute('data-theme', 'dark')
- */
 
-/* =============================================================================
- * LIGHT MODE (Default)
- * ============================================================================= */
 
 :root {
-  /* Absolutes + surface elevation tiers now come from
-   * @kol/theme/kol-base-tokens.css (imported first by kol-theme.css) — the
-   * shared canonical neutral base, identical to apps/web. */
 
-  /* ---------------------------------------------------------------------------
-   * ACCENT (interactive role — buttons, toggles, focus rings)
-   *
-   * Brand-neutral default: points at the surface ink color so the DS works
-   * without a brand layer. kol-brand-color.css overrides these to point at
-   * --brand-primary / --brand-on-primary / a brand-strong stop.
-   * --------------------------------------------------------------------------- */
-
-  /* BLUE ON DEFAULT (his ruling 2026-12-09, "blue everywhere"): Default's accent is Kolbox's, Figma's brand blue, where it
-   * was the surface ink. Light here; dark below, on the root only, so a branded app's nested pane keeps its brand */
   --kol-accent-primary:        #0d99ff;
   --kol-accent-on-primary:     #ffffff;
   --kol-accent-primary-strong: color-mix(in srgb, var(--kol-accent-primary) 80%, var(--kol-surface-primary));
   --kol-accent-tint:           color-mix(in srgb, var(--kol-accent-primary) 25%, transparent);
   --kol-accent-tint-soft:      color-mix(in srgb, var(--kol-accent-primary) 15%, transparent);
 
-  /* THE SECOND ACCENT (KolboxAccentBlueAndSecondary, kol-fxr 2026-11-28). A theme that has one sets it and its ink; a
-   * theme that does not falls back to its primary, so `accent="secondary"` there draws the primary. The three below are
-   * mixed from the secondary as the primary's are, so a brand layer that sets only the pair (kol-brand-color.css) still
-   * gets its own hover and washes. */
   --kol-accent-secondary:           var(--kol-accent-primary);
   --kol-accent-on-secondary:        var(--kol-accent-on-primary);
   --kol-accent-secondary-strong:    color-mix(in srgb, var(--kol-accent-secondary) 80%, var(--kol-surface-primary));
   --kol-accent-secondary-tint:      color-mix(in srgb, var(--kol-accent-secondary) 25%, transparent);
   --kol-accent-secondary-tint-soft: color-mix(in srgb, var(--kol-accent-secondary) 15%, transparent);
 
-  /* ---------------------------------------------------------------------------
-   * HYPERLINKS — the one text role with its own color (2026-07-15, chess
-   * consumer audit finding 3: no link token, no a{} rule → links rendered as
-   * body ink). Theme-owned hex defaults in the --ui-info blue family; the
-   * brand layer overrides the tokens, consumers override per element.
-   * --------------------------------------------------------------------------- */
-
-  /* Link color is a PER-REPO decision (user law 2026-07-29): the DS ships the
-   * hook, not a color. currentColor = links render as surrounding ink until a
-   * consumer binds the token at its root, e.g.
-   *   :root { --kol-link: var(--kol-color-yellow-300); --kol-link-hover: … }
-   * (The old defaults were raw Tailwind blue-600/700 — placeholder, never
-   * brand-bound; killed the same day a consumer's DS-Table flush exposed it.) */
   --kol-link:       currentColor;
   --kol-link-hover: currentColor;
 
-  /* ---------------------------------------------------------------------------
-   * UI STATE — error / warning / info / success.
-   * Direct hex (not ramp-dependent). Intentionally not part of the brand layer
-   * so consumers get sensible defaults out of the box.
-   * --------------------------------------------------------------------------- */
-
-  --ui-error:    #B91C1C;
-  --ui-warning:  #EAB308;
-  --ui-info:     #1D4ED8;
-  --ui-success:  #15803D;
-
-  /* ---------------------------------------------------------------------------
-   * PALETTE — shared categorical colors for tags, charts, data viz.
-   * Lifted verbatim from the monorepo theme (2026-07-16): the dashboards +
-   * chess component CSS already reference these vars, but the definitions
-   * never migrated — first real kol-dashboards consumer found them dangling.
-   * --------------------------------------------------------------------------- */
+  --ui-error:    #DC2626;
+  --ui-warning:  #B88003;
+  --ui-info:     #2563EB;
+  --ui-success:  #16A34A;
 
   --kol-palette-blue:   #3740D3;
   --kol-palette-teal:   #49a0a2;
@@ -89,22 +29,16 @@
   --kol-palette-red:    #ce4646;
   --kol-palette-orange: #db8000;
   --kol-palette-purple: #9437FF;
-  /* neutral, a slate (IconFramePaletteColorAnd16, kol-fxr 2026-12-03: Figma's Spec tile, rgb 102 119 153); and the ink a
-     glyph takes on a palette fill: white, the dark ink where white reads under 3 to 1 (yellow 1.29, orange 2.96) */
   --kol-palette-neutral: #667799;
   --kol-palette-ink: var(--kol-color-ab-white);
   --kol-palette-yellow-ink: var(--kol-color-ab-black);
   --kol-palette-orange-ink: var(--kol-color-ab-black);
-  /* Glyphs' own label colours, the same in light and dark and in every theme (PaletteGlyphsLabelColours, kol-fxr
-     2026-12-05: read from Glyphs 4's `+[GSGlyphsInfo labelColors]` under Aqua and DarkAqua, in sRGB). The dark ink where
-     white reads under 3 to 1 (magenta 2.92, light gray 1.84; brown 3.85 keeps white) */
   --kol-palette-brown:      #a67a33;
   --kol-palette-magenta:    #fa5cab;
   --kol-palette-light-gray: #bfbfbf;
   --kol-palette-magenta-ink:    var(--kol-color-ab-black);
   --kol-palette-light-gray-ink: var(--kol-color-ab-black);
 
-  /* Palette Light — muted variants for light-mode backgrounds */
   --kol-palette-blue-light:   #c8caf4;
   --kol-palette-teal-light:   #d0e8e9;
   --kol-palette-green-light:  #d4e6cb;
@@ -113,68 +47,26 @@
   --kol-palette-orange-light: #f5ddb3;
   --kol-palette-purple-light: #e0c8ff;
 
-  /* ---------------------------------------------------------------------------
-   * BORDER
-   * --------------------------------------------------------------------------- */
-
   --kol-focus-ring: var(--kol-accent-primary);
-  /* The QUIET ring — 1px, inset, for dense rows where the loud ring's 2px
-   * offset would bloom over its neighbours (nav rail leaves today).
-   *
-   * It exists so the pair is a real OFF SWITCH (FocusRingsInConsumers, kol-fxr
-   * 2026-08-15, user ruling): --kol-focus-ring alone was only ever half of one,
-   * because the rails hardcoded --kol-fg-32 and never read it, so a consumer
-   * setting it transparent lost button rings and kept rail rings. Set BOTH to
-   * transparent and the system is genuinely off — no `outline: none !important`
-   * in consumer CSS, which is the local override this replaces.
-   *
-   * Default is --kol-fg-32, exactly what the rails already drew, so minting
-   * this changes NOTHING visually. Both rings are white (--kol-accent-primary
-   * resolves to --kol-surface-on-primary); the two differ in weight, not hue. */
 }
 
-/* SURFACE-DERIVED chrome tokens live on the THEME selectors, not `:root` alone
- * (0.52.0, nested-theme-scope) — same reason as the fg ramp in kol-opacity.css:
- * a var() resolves where the property is declared, so a themed SUBTREE that
- * flips --kol-surface-on-primary kept the root's border color (a white 8%
- * hairline on white paper). The accent family stays in the :root block above
- * on purpose: kol-brand-color.css rebinds it at :root only, and a themed
- * re-declaration here would hand a branded app's nested pane the neutral
- * ink accent instead of the brand. */
 :root,
 :is([data-theme="light"], .light),
 :is([data-theme="dark"], .dark) {
   --kol-border-default: color-mix(in srgb, var(--kol-surface-on-primary) 8%, transparent);
-  --kol-border-focus: color-mix(in srgb, var(--kol-accent-primary) 70%, var(--kol-surface-on-primary));
   --kol-focus-ring-quiet: var(--kol-fg-32);
-  /* THE UI ROLES ON DEFAULT (his 2026-12-08, "we want things to match so theme changing isnt a problem"): the parts born
-     on Kolbox read a field, a strong field and a line, which only Kolbox set, so on Default each drew nothing or a typed
-     one-off. Default's own, read off its controls: the field is the Dropdown's fill, the line its dividers' oq-08, the
-     strong field oq-12 (his ruling, Kolbox's four-to-one over the field; oq-16 "too strong"). Kolbox overrides all three.
-     BOTH FIELDS ARE WASHES (his 2026-12-08, "doesnt have bg"): the field was the fixed secondary surface, and on a raised
-     window of nearly that grey (27 against 25) the bucket split and the view cells drew nothing. The ink at 4% is the
-     same step on the page and shows on any ground, as Kolbox's does */
   --kol-ui-field:        var(--kol-fg-04);
   --kol-ui-field-strong: var(--kol-fg-12);
   --kol-ui-line:         var(--kol-oq-08);
-  /* THE REST OF THE SET (plan-2026-12-08-default-on-roles 2.1): a fill is the field, its hover, the strong field or the
-     deep one (a strong fill's own hover or press), all washes; a line or its strong form. Both skins set every one, so no rule types a ladder step for a ground, a fill or a line */
   --kol-ui-field-hover:  var(--kol-fg-08);
   --kol-ui-field-deep:   var(--kol-fg-16);
   --kol-ui-line-strong:  var(--kol-fg-32);
-  /* a bare icon button's ink at rest and lit. OPAQUE, never an ink role: a role is a wash, and a wash stacks where a
-     glyph's strokes cross (the icon-ink law, validate-icon-ink.mjs) */
   --kol-ui-icon:         var(--kol-oq-64);
   --kol-ui-icon-hover:   var(--kol-surface-on-primary);
-  /* the rest of the roles a part reads (W3): a filled track is the field and its current tab the page ground, as the
-     sm track and the view well draw them; the canvas (an editor's, a card's cover) the first step off the ground */
   --kol-ui-track:        var(--kol-ui-field);
   --kol-ui-track-active: var(--kol-surface-primary);
   --kol-ui-canvas:       var(--kol-oq-04);
 }
-/* THE SELECTED ROLES ON DEFAULT (his 2026-12-08, "we use the blue accent for default as well"; plan-2026-12-08-default-on-
-   roles 12.4): a picked row, tile or cell is this fill, and the glyph on it this ink. Kolbox's own values, Figma's
-   selected tile; Default set neither and drew the pick inverted, as a primary button. Light, dark and the system's dark */
 :root,
 :is([data-theme="light"], .light) { --kol-ui-selected: #e5f4ff; --kol-ui-selected-ink: #007be5; }
 :is([data-theme="dark"], .dark) { --kol-ui-selected: #394360; --kol-ui-selected-ink: #7cc4f8; }
@@ -187,17 +79,6 @@
   :root:not([data-theme]) { --kol-accent-primary: #0c8ce9; }
 }
 
-:root[data-theme="light"] {
-  --ui-error:    #DC2626;
-  --ui-warning:  #CA8A04;
-  --ui-info:     #2563EB;
-  --ui-success:  #16A34A;
-}
-
-/* `accent="secondary"` on a part (KolboxAccentBlueAndSecondary, 2026-11-28): ONE mechanism. The part stamps
- * data-accent="secondary" and this rule points every primary accent token at the secondary's on that part and inside
- * it, so no part needs a rule of its own. The derived tokens are re-pointed too, because a var() resolves where it is
- * declared (:root) and would otherwise keep the primary's mix. */
 [data-accent="secondary"] {
   --kol-accent-primary:        var(--kol-accent-secondary);
   --kol-accent-on-primary:     var(--kol-accent-on-secondary);
@@ -205,85 +86,38 @@
   --kol-accent-tint:           var(--kol-accent-secondary-tint);
   --kol-accent-tint-soft:      var(--kol-accent-secondary-tint-soft);
   --kol-focus-ring:            var(--kol-accent-secondary);
-  --kol-border-focus:          color-mix(in srgb, var(--kol-accent-secondary) 70%, var(--kol-surface-on-primary));
 }
 
-/* =============================================================================
- * THEME VARIANT: KOLBOX (plan-2026-11-18-kolbox-system W2.2) — the library's `theme` collection modes `kolbox dark` and
- * `kolbox light`, value for value (_tmp/2026-11-18-kolbox-system/color-map.md, table 2).
- *
- *   <html data-theme-variant="kolbox">                    light, or the OS's choice when no data-theme is stamped
- *   <html data-theme-variant="kolbox" data-theme="dark">  dark
- *
- * The same law as light and dark: explicit choice > system > light. It sets the BASES only. Every fg, oq, border,
- * focus and accent-strong value is derived from them by the DS's own formulas, which re-resolve on `:root` and on the
- * theme selectors; so stamp it on `<html>`, or on an element that also carries `data-theme`. A part under it that sets its own
- * mode (`.light`, `.dark`, `data-theme`) takes this theme's values for that mode, as a Figma frame inherits its theme and
- * switches only the mode (plan-2026-12-03-color-styles-and-ladders W1.1, his ruling: a part sets its MODE on itself). Absolutes, glass, the
- * float well, sunken and tertiary keep the DS's dark and light values. Light keeps the Gruvbox light inks, accent, status
- * and palette; its grounds (surface primary and secondary, oq 08 16 24 32) are the Gruvbox light grounds mixed 24% toward
- * white, then cut to 30% of their chroma in Oklab at the same lightness: near-neutral warm white (W17, 2026-11-18,
- * decided for his review). Specificity is two attributes so it beats `:root[data-theme="light"]` above and the dark blocks in
- * kol-base-tokens.css; the system mirror is three.
- * ============================================================================= */
 [data-theme-variant="kolbox"]:is(:root, [data-theme="light"], .light),
 [data-theme-variant="kolbox"] :is([data-theme="light"], .light) {
-  --kol-surface-primary:      #f7f6f0;
-  --kol-surface-on-primary:   #3c3836;
-  --kol-surface-secondary:    #f6f4ea;
-  --kol-surface-on-secondary: #3c3836;
-  --kol-surface-inverse:      #3c3836;
-  --kol-surface-on-inverse:   #f9f5d7;
-  /* primary is Figma's brand blue in light, read off its page (kol-fxr's kolbox.css, plan-2026-12-06-media-kolbox; was
-     the base --ui-info #1d4ed8, KolboxAccentBlueAndSecondary 2026-11-28), the old rust the secondary */
+  --kol-surface-primary:      #ffffff;
+  --kol-surface-on-primary:   #000000;
+  --kol-surface-secondary:    #ffffff;
+  --kol-surface-on-secondary: #000000;
+  --kol-surface-inverse:      #2c2c2c;
+  --kol-surface-on-inverse:   #ffffff;
   --kol-accent-primary:       #0d99ff;
   --kol-accent-on-primary:    #ffffff;
   --kol-accent-secondary:           #9c4a1e;
-  --kol-accent-on-secondary:        #f9f5d7;
-  /* the top rail's mode track: in light the grounds sit too close to carry it, so the track takes the next grey down
-     and the current tab the ground (his ruling 2026-11-18). Dark sets neither and keeps the component's own values. */
-  --kol-ui-track:        var(--kol-ui-canvas);
+  --kol-accent-on-secondary:        #ffffff;
+  --kol-ui-track:        var(--kol-neutral-933);
   --kol-ui-track-active: var(--kol-surface-primary);
-  /* the editor's canvas (and the plates that share its grey): its own surface, out of the oq ladder */
-  --kol-ui-canvas:       #eeebe2;
-  /* the look's fills, hovers and lines are fg washes, the oq ladder is ink (W16.7). Light keeps the drawn tones within
-     0.05 of the oq steps they replace, against the rail ground: field and hover fg-08 1.15 (was 1.15), the strong fill
-     and line fg-16 1.32 (1.35), the rails' and sections' line fg-08 1.15 (1.15) */
-  --kol-ui-field:        var(--kol-fg-08);
-  --kol-ui-field-strong: var(--kol-fg-16);
-  --kol-ui-field-hover:  var(--kol-fg-12);
-  --kol-ui-field-deep:   var(--kol-fg-24);
+  --kol-ui-canvas:       var(--kol-neutral-949);
+  --kol-ui-field:        var(--kol-neutral-949);
+  --kol-ui-field-strong: var(--kol-neutral-933);
+  --kol-ui-field-hover:  var(--kol-neutral-933);
+  --kol-ui-field-deep:   var(--kol-neutral-878);
   --kol-ui-line-strong:  var(--kol-fg-24);
   --kol-ui-icon:         var(--kol-oq-64);
   --kol-ui-icon-hover:   var(--kol-surface-on-primary);
-  /* Figma's selected tile (its --color-bg-selected), exact: a NavRow's place on screen */
   --kol-ui-selected:     #e5f4ff;
-  /* fxr's focus line, the muted ink (plan-2026-12-06-media-kolbox 7.1) */
   --kol-focus-ring: var(--kol-oq-64);
-  /* the glyph on the selected tile (Figma's --color-icon-brand, read off fxr 2026-12-06, plan-2026-12-06-media-kolbox 5.2) */
   --kol-ui-selected-ink: #007be5;
-  /* a tool group's well and its picked cell: fxr's Home view toggle, read live (5.2) */
   --kol-ui-well: var(--kol-ui-field);
-  --kol-ui-well-pick: var(--kol-surface-primary);
-  /* THE ONE EDGE (plan-2026-11-23-editor-measured-against-figma W4b): every kolbox border, outline, ring and rule reads
-     it, 1px. Figma draws one edge, its dark #444444 (measured 2026-11-23, _tmp/2026-11-23-editor-diff); light takes
-     Figma light's #e6e6e6 (decided for his review). Was two lines, fg-08 and the strong fg-16 */
   --kol-ui-line:         #e6e6e6;
-  /* the rulers' numbers, the text ink at this share over the rail ground (W15.1): 54 reads 2.94 on the light ground, the
-     32 dark keeps read 1.81 here */
   --kol-ui-ruler-ink:    54%;
-  /* the rulers' ground: the rail ground, captured here so a scope that repaints --kol-surface-secondary (an editor's canvas) does not repaint the rulers (SurfaceNamesFromKol, kol-fxr 2026-12-09) */
-  --kol-ui-ruler-ground: #f6f4ea; /* this block's --kol-surface-secondary as a value, not a var: the block also matches a nested themed element (an editor's canvas div), where a var would re-resolve to that scope's repainted panel (0.267.0) */
-  /* the tooltip's ground, Figma's, the same in dark and light (KolboxTooltipDelayAndSize 2026-11-28; this block also
-     holds on :root in dark) */
+  --kol-ui-ruler-ground: #ffffff;
   --kol-ui-tooltip:      #1e1e1e;
-  --ui-info:    #076678;
-  --ui-success: #79740e;
-  --ui-warning: #af3a03;
-  --ui-error:   #9d0006;
-  /* blue is Figma's, not Gruvbox's (PaletteKolboxTrueBlue, kol-fxr 2026-12-04: its primary button and design file tile,
-     #0C8CE9 read from its page; Gruvbox's #076678 is a grey green). The same in light: Figma light's #0D99FF takes white
-     at 2.99, under 3 to 1 */
   --kol-palette-blue:   #0c8ce9;
   --kol-palette-teal:   #427b58;
   --kol-palette-green:  #79740e;
@@ -291,43 +125,33 @@
   --kol-palette-red:    #9d0006;
   --kol-palette-orange: #af3a03;
   --kol-palette-purple: #8f3f71;
-  /* the neutral slate and the palette's ink (IconFramePaletteColorAnd16): every fill takes white (blue the lowest, 3.53) */
   --kol-palette-neutral: #665c54;
   --kol-palette-yellow-ink: initial;
   --kol-palette-orange-ink: initial;
-  /* the oq ladder rises from the rail ground; ink only (W16.7) */
-  --kol-oq-08: #e8e4db;
-  --kol-oq-16: #e0dcd3;
-  --kol-oq-24: #d7d3cb;
-  --kol-oq-32: #c6c2bc;
-  --kol-oq-48: #a89984;
-  --kol-oq-64: #7c6f64;
+  --kol-oq-08: #ebebeb;
+  --kol-oq-16: #d6d6d6;
+  --kol-oq-24: #c2c2c2;
+  --kol-oq-32: #adadad;
+  --kol-oq-48: #858585;
+  --kol-oq-64: #5c5c5c;
 }
 
 [data-theme-variant="kolbox"]:is([data-theme="dark"], .dark),
 [data-theme-variant="kolbox"] :is([data-theme="dark"], .dark) {
-  /* dark weights as Figma's own dark UI measures them (plan-2026-11-23-editor-measured-against-figma W2): labels and rows 450, headings and the selected row 550. Were 300 / 400 (his test 2026-11-18, by eye) */
   --kol-ui-label-weight: 450; --kol-ui-list-row-weight: 450; --kol-ui-title-weight: 550;
   --kol-ui-track: initial;
   --kol-ui-track-active: initial;
-  --kol-surface-primary:      #1d2021;
+  --kol-surface-primary:      var(--kol-neutral-129);
   --kol-surface-on-primary:   #ffffff;
   --kol-surface-secondary:    #282828;
   --kol-surface-on-secondary: #ffffff;
   --kol-surface-inverse:      #ebdbb2;
-  --kol-surface-on-inverse:   #1d2021;
-  /* primary is Figma's brand blue, read off its page (kol-fxr's kolbox.css, plan-2026-12-06-media-kolbox: kolbox is
-     fxr's colours; was the repo's #3b82f6, KolboxAccentBlueAndSecondary 2026-11-28), the old yellow the secondary */
+  --kol-surface-on-inverse:   var(--kol-neutral-129);
   --kol-accent-primary:       #0c8ce9;
   --kol-accent-on-primary:    #ffffff;
   --kol-accent-secondary:           #fabd2f;
-  --kol-accent-on-secondary:        #1d2021;
+  --kol-accent-on-secondary:        var(--kol-neutral-129);
   --kol-accent-secondary-tint:      color-mix(in srgb, var(--kol-accent-secondary) 16%, transparent);
-  --ui-info:    #83a598;
-  --ui-success: #b8bb26;
-  --ui-warning: #fe8019;
-  --ui-error:   #fb4934;
-  /* blue is Figma's (PaletteKolboxTrueBlue, kol-fxr 2026-12-04: #0C8CE9, its primary button and design file tile) */
   --kol-palette-blue:   #0c8ce9;
   --kol-palette-teal:   #8ec07c;
   --kol-palette-green:  #b8bb26;
@@ -335,34 +159,24 @@
   --kol-palette-red:    #fb4934;
   --kol-palette-orange: #fe8019;
   --kol-palette-purple: #d3869b;
-  /* the neutral slate and the palette's ink (IconFramePaletteColorAnd16): every fill but blue is light, so the dark ink
-     (4.47 the lowest); blue takes white, 3.53, as Figma's tile does */
   --kol-palette-neutral: #928374;
-  --kol-palette-ink: #1d2021;
+  --kol-palette-ink: var(--kol-neutral-129);
   --kol-palette-blue-ink: var(--kol-color-ab-white);
   --kol-palette-yellow-ink: initial;
   --kol-palette-orange-ink: initial;
-  /* W16.4 and W16.7, measured on Figma's own UI 2026-11-20 (_tmp/2026-11-20-w16/figma-measures.md): its field, hover
-     and selected fills read 1.19 against its rail ground, its lines 1.43. Ours are fg washes over our rail ground
-     #282828 (the oq ladder is ink): field and hover fg-06 1.20, line fg-12 1.47, the strong fill and line fg-24 2.21
-     (the oq-24 step it replaces, 2.21). The canvas grey is its own surface */
   --kol-ui-field: var(--kol-fg-06);
-  --kol-ui-field-strong: var(--kol-fg-16); /* was fg-24, too strong on a hovered split (his 2026-12-08); light's value */
+  --kol-ui-field-strong: var(--kol-fg-16);
   --kol-ui-field-hover: var(--kol-fg-12); --kol-ui-field-deep: var(--kol-fg-24); --kol-ui-line-strong: var(--kol-fg-24); --kol-ui-icon: var(--kol-oq-64); --kol-ui-icon-hover: var(--kol-surface-on-primary);
-  --kol-ui-selected: #394360; /* Figma's selected tile (its --color-bg-selected), exact */
-  /* fxr's focus line, the muted ink (plan-2026-12-06-media-kolbox 7.1) */
+  --kol-ui-selected: #394360;
   --kol-focus-ring: var(--kol-oq-64);
-  /* the glyph on the selected tile (Figma's --color-icon-brand, read off fxr 2026-12-06, plan-2026-12-06-media-kolbox 5.2) */
   --kol-ui-selected-ink: #7cc4f8;
-  /* a tool group's well and its picked cell: fxr's Home view toggle, read live (5.2) */
   --kol-ui-well: var(--kol-ui-field);
-  --kol-ui-well-pick: var(--kol-surface-primary);
   --kol-oq-08: #343434;
   --kol-oq-16: #414141;
   --kol-ui-canvas: #393939;
-  --kol-ui-line: #444444; /* THE ONE EDGE, Figma's measured edge (W4b, 2026-11-23); was fg-12 */
+  --kol-ui-line: #444444;
   --kol-ui-ruler-ink: 32%;
-  --kol-ui-ruler-ground: #282828; /* this block's --kol-surface-secondary as a value, not a var: the block also matches a nested themed element (an editor's canvas div), where a var would re-resolve to that scope's repainted panel (0.267.0) */
+  --kol-ui-ruler-ground: #282828;
   --kol-accent-tint: color-mix(in srgb, var(--kol-accent-primary) 16%, transparent);
   --kol-oq-24: #5c5c5c;
   --kol-oq-32: #6d6d6d;
@@ -370,30 +184,22 @@
   --kol-oq-64: #b2b2b2;
 }
 
-/* System-follow kolbox dark — only when no data-theme is stamped. MIRROR of the block above, edit both. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme])[data-theme-variant="kolbox"] {
-    /* dark weights as Figma's own dark UI measures them (plan-2026-11-23-editor-measured-against-figma W2): labels and rows 450, headings and the selected row 550. Were 300 / 400 (his test 2026-11-18, by eye) */
     --kol-ui-label-weight: 450; --kol-ui-list-row-weight: 450; --kol-ui-title-weight: 550;
     --kol-ui-track: initial;
     --kol-ui-track-active: initial;
-    --kol-surface-primary:      #1d2021;
+    --kol-surface-primary:      var(--kol-neutral-129);
     --kol-surface-on-primary:   #ffffff;
     --kol-surface-secondary:    #282828;
     --kol-surface-on-secondary: #ffffff;
     --kol-surface-inverse:      #ebdbb2;
-    --kol-surface-on-inverse:   #1d2021;
-    /* primary is Figma's brand blue, as the dark block above */
+    --kol-surface-on-inverse:   var(--kol-neutral-129);
     --kol-accent-primary:       #0c8ce9;
     --kol-accent-on-primary:    #ffffff;
     --kol-accent-secondary:           #fabd2f;
-    --kol-accent-on-secondary:        #1d2021;
+    --kol-accent-on-secondary:        var(--kol-neutral-129);
     --kol-accent-secondary-tint:      color-mix(in srgb, var(--kol-accent-secondary) 16%, transparent);
-    --ui-info:    #83a598;
-    --ui-success: #b8bb26;
-    --ui-warning: #fe8019;
-    --ui-error:   #fb4934;
-    /* blue is Figma's (PaletteKolboxTrueBlue, kol-fxr 2026-12-04: #0C8CE9, its primary button and design file tile) */
     --kol-palette-blue:   #0c8ce9;
     --kol-palette-teal:   #8ec07c;
     --kol-palette-green:  #b8bb26;
@@ -401,34 +207,24 @@
     --kol-palette-red:    #fb4934;
     --kol-palette-orange: #fe8019;
     --kol-palette-purple: #d3869b;
-    /* the neutral slate and the palette's ink (IconFramePaletteColorAnd16): every fill but blue is light, so the dark ink
-       (4.47 the lowest); blue takes white, 3.53, as Figma's tile does */
     --kol-palette-neutral: #928374;
-    --kol-palette-ink: #1d2021;
+    --kol-palette-ink: var(--kol-neutral-129);
     --kol-palette-blue-ink: var(--kol-color-ab-white);
     --kol-palette-yellow-ink: initial;
     --kol-palette-orange-ink: initial;
-    /* W16.4 and W16.7, measured on Figma's own UI 2026-11-20 (_tmp/2026-11-20-w16/figma-measures.md): its field, hover
-       and selected fills read 1.19 against its rail ground, its lines 1.43. Ours are fg washes over our rail ground
-       #282828 (the oq ladder is ink): field and hover fg-06 1.20, line fg-12 1.47, the strong fill and line fg-24 2.21
-       (the oq-24 step it replaces, 2.21). The canvas grey is its own surface */
     --kol-ui-field: var(--kol-fg-06);
-    --kol-ui-field-strong: var(--kol-fg-16); /* was fg-24, too strong on a hovered split (his 2026-12-08); light's value */
+    --kol-ui-field-strong: var(--kol-fg-16);
   --kol-ui-field-hover: var(--kol-fg-12); --kol-ui-field-deep: var(--kol-fg-24); --kol-ui-line-strong: var(--kol-fg-24); --kol-ui-icon: var(--kol-oq-64); --kol-ui-icon-hover: var(--kol-surface-on-primary);
     --kol-ui-selected: #394360;
-    /* fxr's focus line, the muted ink (plan-2026-12-06-media-kolbox 7.1) */
     --kol-focus-ring: var(--kol-oq-64);
-    /* the glyph on the selected tile (Figma's --color-icon-brand, read off fxr 2026-12-06, plan-2026-12-06-media-kolbox 5.2) */
     --kol-ui-selected-ink: #7cc4f8;
-    /* a tool group's well and its picked cell: fxr's Home view toggle, read live (5.2) */
     --kol-ui-well: var(--kol-ui-field);
-    --kol-ui-well-pick: var(--kol-surface-primary);
     --kol-oq-08: #343434;
     --kol-oq-16: #414141;
     --kol-ui-canvas: #393939;
-    --kol-ui-line: #444444; /* THE ONE EDGE, Figma's measured edge (W4b, 2026-11-23); was fg-12 */
+    --kol-ui-line: #444444;
     --kol-ui-ruler-ink: 32%;
-    --kol-ui-ruler-ground: #282828; /* this block's --kol-surface-secondary as a value, not a var: the block also matches a nested themed element (an editor's canvas div), where a var would re-resolve to that scope's repainted panel (0.267.0) */
+    --kol-ui-ruler-ground: #282828;
     --kol-accent-tint: color-mix(in srgb, var(--kol-accent-primary) 16%, transparent);
     --kol-oq-24: #5c5c5c;
     --kol-oq-32: #6d6d6d;
@@ -437,102 +233,6 @@
   }
 }
 
-/* =============================================================================
- * THEME VARIANTS: KOLCORE, MINIMAL, FOLIO (plan-2026-11-18-kolbox-system W6, 8.2, W15) — the library's `theme` and
- * `type` modes, value for value (_tmp/2026-11-18-kolbox-system/themes.json). Same pattern and precedence as kolbox
- * above: a variant sets colors and the two families, nothing else, and only where it differs from KOL's default.
- *
- * KOLCORE is KOL's default look under a name: `data-theme-variant="kolcore"` has no block here, so every value is the
- * default's, in every theme state.
- * ============================================================================= */
-
-/* MINIMAL — dark is apps/minimal's; light is its plain inverse (W15.3, decided for his review): every base and pinned
- * oq step channel-inverted, status kept where it holds 4.5:1 on the white ground, else scaled toward black to the least
- * that does. Everything else is KOL's own dark or light. */
-[data-theme-variant="minimal"]:is(:root, [data-theme="light"], .light),
-[data-theme-variant="minimal"] :is([data-theme="light"], .light) {
-  --kol-surface-primary:      #ffffff;
-  --kol-surface-on-primary:   #030407;
-  --kol-surface-secondary:    #f5f5f5;
-  --kol-surface-on-secondary: #030407;
-  --kol-surface-inverse:      #030407;
-  --kol-surface-on-inverse:   #ffffff;
-  --kol-accent-primary:       #030407;
-  --kol-accent-on-primary:    #f1f1ee;
-  --kol-oq-08: #e8e8e8;
-  --kol-oq-16: #e0e0e0;
-  --kol-oq-24: #d5d5d5;
-  --kol-oq-32: #c2c2c2;
-  --kol-oq-48: #949494;
-  --kol-oq-64: #5e5e5e;
-  --ui-error:   #be5656;
-  --ui-warning: #8e740c;
-  --ui-info:    #4678b6;
-  --ui-success: #268657;
-}
-
-[data-theme-variant="minimal"]:is([data-theme="dark"], .dark),
-[data-theme-variant="minimal"] :is([data-theme="dark"], .dark) {
-  --kol-surface-primary:      #000000;
-  --kol-surface-on-primary:   #fcfbf8;
-  --kol-surface-secondary:    #0a0a0a;
-  --kol-surface-on-secondary: #fcfbf8;
-  --kol-surface-inverse:      #fcfbf8;
-  --kol-surface-on-inverse:   #000000;
-  --kol-accent-primary:       #fcfbf8;
-  --kol-accent-on-primary:    #0e0e11;
-  --kol-oq-08: #171717;
-  --kol-oq-16: #1f1f1f;
-  --kol-oq-24: #2a2a2a;
-  --kol-oq-32: #3d3d3d;
-  --kol-oq-48: #6b6b6b;
-  --kol-oq-64: #a1a1a1;
-  --ui-error:   #F87171;
-  --ui-warning: #FACC15;
-  --ui-info:    #60A5FA;
-  --ui-success: #3DD68C;
-}
-
-/* System-follow minimal dark — only when no data-theme is stamped. MIRROR of the block above, edit both. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme])[data-theme-variant="minimal"] {
-    --kol-surface-primary:      #000000;
-    --kol-surface-on-primary:   #fcfbf8;
-    --kol-surface-secondary:    #0a0a0a;
-    --kol-surface-on-secondary: #fcfbf8;
-    --kol-surface-inverse:      #fcfbf8;
-    --kol-surface-on-inverse:   #000000;
-    --kol-accent-primary:       #fcfbf8;
-    --kol-accent-on-primary:    #0e0e11;
-    --kol-oq-08: #171717;
-    --kol-oq-16: #1f1f1f;
-    --kol-oq-24: #2a2a2a;
-    --kol-oq-32: #3d3d3d;
-    --kol-oq-48: #6b6b6b;
-    --kol-oq-64: #a1a1a1;
-    --ui-error:   #F87171;
-    --ui-warning: #FACC15;
-    --ui-info:    #60A5FA;
-    --ui-success: #3DD68C;
-  }
-}
-
-/* =============================================================================
- * THE READER'S TOKENS, `--kol-reader-*` (Folio migration batch 0, 2026-11-22; `--kol-folio-*` with `data-folio-*`
- * switches until plan-2026-11-29-one-set-fold W6) — apps/folio's color block, moved in value for value from
- * apps/folio/src/index.css (where they were Tailwind's `--color-folio-*`, and `--folio-*` for the switches' inputs).
- * They are not a theme variant: these are the reading app's own paper, ink and accents, read by CodeBlock `header`,
- * Figure's image, ColorPickerPopover `swatches` and by apps/folio. The old names are in the retirement aliases below.
- *
- *   :root                          Folio's day set, as Tailwind's @theme put it (every consumer has the names)
- *   [data-reader-theme="light|dark"]  Folio's day or night set; on the nearest element, so a canvas can flip it
- *   [data-reader-palette="kol"]     paper and ink from the KOL neutrals the frame passes as --kol-reader-kol-light,
- *                                  --kol-reader-kol-dark (and --kol-reader-kol-surface); muted, rule, surface mixed
- *   [data-reader-accent="<name>"]   green, teal, blue, orange, red, purple: the strong ink and its soft ground
- *
- * Order is load-bearing (the accent before dark, so dark lifts the accent's ink). A host reading these through Tailwind
- * registers them `@theme inline`, so a utility resolves at the element and every switch reaches it.
- * ============================================================================= */
 :root {
   --kol-reader-paper: #faf9f5;
   --kol-reader-ink: #262922;
@@ -543,7 +243,6 @@
   --kol-reader-green: #365f49;
 }
 
-/* the accent: each is a strong ink (action, progress) and its soft ground (selection), both 4.5:1 or more for their text */
 [data-reader-accent] { --kol-reader-green: var(--kol-reader-accent); --kol-reader-mint: var(--kol-reader-accent-soft); }
 [data-reader-accent="green"]  { --kol-reader-accent: #365f49; --kol-reader-accent-soft: #e0eee2; }
 [data-reader-accent="teal"]   { --kol-reader-accent: #2b6668; --kol-reader-accent-soft: #d6eaea; }
@@ -552,8 +251,6 @@
 [data-reader-accent="red"]    { --kol-reader-accent: #ad3434; --kol-reader-accent-soft: #f5dcdc; }
 [data-reader-accent="purple"] { --kol-reader-accent: #7029cc; --kol-reader-accent-soft: #ece0fd; }
 
-/* the palette on the KOL neutrals: the off-white and the dark are picked from the KOL neutral ramp; the rest is mixed
-   from those two. Light: off-white paper, dark ink; dark: the reverse. */
 [data-reader-palette="kol"] {
   --kol-reader-paper: var(--kol-reader-kol-light, #fafafa);
   --kol-reader-ink: var(--kol-reader-kol-dark, #121215);
@@ -567,11 +264,8 @@
   --kol-reader-rule: color-mix(in oklab, var(--kol-reader-ink) 16%, var(--kol-reader-paper));
   --kol-reader-surface: color-mix(in oklab, var(--kol-reader-ink) 5%, var(--kol-reader-paper));
 }
-/* an off-white that brings its own highlight (the cream's #F0F0E9) uses it on light paper */
 [data-reader-palette="kol"]:not([data-reader-theme="dark"]) { --kol-reader-surface: var(--kol-reader-kol-surface, color-mix(in oklab, var(--kol-reader-ink) 5%, var(--kol-reader-paper))); }
 
-/* dark: Folio's own night set; on the KOL palette the blocks above flip paper and ink instead. The accent's ink lifts
-   toward white and its ground sinks into the paper, so both keep their contrast. */
 [data-reader-theme="dark"]:not([data-reader-palette="kol"]) {
   --kol-reader-paper: #1b1d19;
   --kol-reader-surface: #24271f;
@@ -579,7 +273,6 @@
   --kol-reader-muted: #a4a79c;
   --kol-reader-rule: #3b3f35;
 }
-/* a canvas set light inside a dark frame (the editor's View, Canvas): Folio's own day set again */
 [data-reader-theme="light"]:not([data-reader-palette="kol"]) {
   --kol-reader-paper: #faf9f5;
   --kol-reader-surface: #f0f0e9;
@@ -587,7 +280,6 @@
   --kol-reader-muted: #73766d;
   --kol-reader-rule: #d4d6cc;
 }
-/* a Text document's page: white on light, the paper on dark; the nearest theme attribute wins, so the canvas can flip it */
 [data-reader-theme] { --kol-reader-page: #fff; --kol-reader-page-ink: #262922; }
 [data-reader-theme="dark"] { --kol-reader-page: var(--kol-reader-paper); --kol-reader-page-ink: var(--kol-reader-ink); }
 [data-reader-theme="dark"] {
@@ -595,20 +287,6 @@
   --kol-reader-mint: color-mix(in oklab, var(--kol-reader-accent, #365f49) 32%, var(--kol-reader-paper));
 }
 
-/* retirement aliases BEGIN (plan-2026-11-29-one-set-fold W6, 2026-11-29; drop after 2026-12-29, one row each on
- * docs/operations/01-release/04-retirements.md). Three things, kept working for the window:
- *
- *   1. the `folio` theme variant (P3: folio wears the kolbox theme). Nothing in this repo or kol-fxr stamps it; its three
- *      blocks are here unchanged, moved down past the reader's tokens (they set none of the same properties).
- *   2. the kolbox theme's old color and weight names, read from the new ones (`--kol-kolbox-line` → `--kol-ui-line` …),
- *      on every element that carries the theme, so a consumer still reading an old name gets the value.
- *   3. the reader's old names and switches. The old `data-folio-theme`, `-palette` and `-accent` switches keep their old
- *      rules (the old properties, as before W6). On the root and on every new switch the old property is read from the
- *      new one, so a host reading the old name gets the value; the parts read the old name first (their own blocks), so a
- *      host that sets an old name on its own element (kol-fxr's `.write-type`) still reaches them.
- * ============================================================================= */
-
-/* 1. FOLIO — apps/folio's paper, ink, green and mint; status and palette stay KOL's. */
 [data-theme-variant="folio"]:is(:root, [data-theme="light"], .light),
 [data-theme-variant="folio"] :is([data-theme="light"], .light) {
   --kol-surface-primary:      #faf9f5;
@@ -639,7 +317,6 @@
   --kol-oq-64: #a4a79c;
 }
 
-/* System-follow folio dark — only when no data-theme is stamped. MIRROR of the block above, edit both. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme])[data-theme-variant="folio"] {
     --kol-surface-primary:      #1b1d19;
@@ -656,7 +333,6 @@
   }
 }
 
-/* 2. the kolbox theme's old names */
 [data-theme-variant="kolbox"] {
   --kol-kolbox-track: var(--kol-ui-track);
   --kol-kolbox-track-active: var(--kol-ui-track-active);
@@ -671,7 +347,6 @@
   --kol-kolbox-title-weight: var(--kol-ui-title-weight);
 }
 
-/* 3. the reader's old names: read from the new on the root and on every new switch */
 :where(:root, [data-reader-theme], [data-reader-palette], [data-reader-accent]) {
   --kol-folio-paper: var(--kol-reader-paper);
   --kol-folio-ink: var(--kol-reader-ink);
@@ -685,7 +360,6 @@
   --kol-folio-page: var(--kol-reader-page);
   --kol-folio-page-ink: var(--kol-reader-page-ink);
 }
-/* the old switches, their rules as before W6 */
 [data-folio-accent] { --kol-folio-green: var(--kol-folio-accent); --kol-folio-mint: var(--kol-folio-accent-soft); }
 [data-folio-accent="green"]  { --kol-folio-accent: #365f49; --kol-folio-accent-soft: #e0eee2; }
 [data-folio-accent="teal"]   { --kol-folio-accent: #2b6668; --kol-folio-accent-soft: #d6eaea; }
@@ -727,34 +401,9 @@
   --kol-folio-green: color-mix(in oklab, var(--kol-folio-accent, #365f49) 45%, white);
   --kol-folio-mint: color-mix(in oklab, var(--kol-folio-accent, #365f49) 32%, var(--kol-folio-paper));
 }
-/* retirement aliases END */
-
-/* =============================================================================
- * DARK MODE
- * Explicit dark-mode surface overrides ([data-theme="dark"], .dark) live in
- * kol-base-tokens.css, alongside their system-follow MIRROR blocks
- * (@media prefers-color-scheme gated on :root:not([data-theme])) — USER law
- * corrected 2026-07-28: explicit choice > system/auto > light. This file
- * defines no dark rules of its own.
- * ============================================================================= */
-
-/* =============================================================================
- * LINK COLOR — OPT-IN, never global. The old bare `a { color }` rule painted
- * every anchor in every consumer and out-ranked chrome on two axes: `a:hover`
- * (0,1,1) beats any single utility class, and an unlayered theme import beats
- * whole `layer(...)` chrome sheets regardless of specificity. Chrome owns its
- * anchor colors; content links are `.kol-prose a` (inherit + underline).
- * COLOR is a per-repo choice (user law 2026-07-29): `.kol-link` and
- * `.kol-table a` are hooks on `--kol-link`, which defaults to currentColor —
- * the DS ships NO link color. A repo binds the token at its root to opt in.
- * ============================================================================= */
 
 .kol-link { color: var(--kol-link); }
 .kol-link:hover { color: var(--kol-link-hover); }
-
-/* =============================================================================
- * CONTEXT-AWARE SURFACE INVERSE
- * ============================================================================= */
 
 .bg-surface-inverse {
   background-color: var(--kol-surface-inverse);
@@ -768,10 +417,6 @@
   --kol-surface-on-tertiary: var(--kol-surface-on-inverse);
   --kol-border-default: color-mix(in srgb, var(--kol-surface-on-inverse) 8%, transparent);
 
-  /* Re-declare fg-ramp against on-inverse so opacity tokens flip with surface.
-   * CSS substitutes inner var() at the declaration site, so the :root declarations
-   * bake the on-primary color and don't re-resolve here. Redeclaring here lets every
-   * --kol-fg-* consumer (borders, dividers, dimmed text) automatically contrast-flip. */
   --kol-fg-01: color-mix(in srgb, var(--kol-surface-on-inverse) 1%, transparent);
   --kol-fg-02: color-mix(in srgb, var(--kol-surface-on-inverse) 2%, transparent);
   --kol-fg-04: color-mix(in srgb, var(--kol-surface-on-inverse) 4%, transparent);
@@ -788,20 +433,6 @@
   --kol-fg-88: color-mix(in srgb, var(--kol-surface-on-inverse) 88%, transparent);
   --kol-fg-96: color-mix(in srgb, var(--kol-surface-on-inverse) 96%, transparent);
 }
-
-/* =============================================================================
- * UTILITY CLASSES (HEAVILY USED — Based on usage audit)
- *
- * - .text-fg-* (594 references) live in kol-opacity.css
- * - .border-fg-* / .bg-fg-* live in kol-opacity.css
- *
- * Below: surface + elevation + basic + state classes that consume the surface
- * tier directly (not through opacity ramps).
- * ============================================================================= */
-
-/* ---------------------------------------------------------------------------
- * Surface Utilities
- * --------------------------------------------------------------------------- */
 
 .bg-surface-primary {
   background-color: var(--kol-surface-primary);
@@ -823,34 +454,9 @@
   color: var(--kol-surface-on-inverse);
 }
 
-/* the sunken surface had a token and no class (2026-10-01) — the preview stage reached for
- * `bg-[var(--kol-surface-sunken)]`. Ground only: what sits in a well keeps its own ink. */
 .bg-surface-sunken {
   background-color: var(--kol-surface-sunken);
 }
-
-/* ---------------------------------------------------------------------------
- * Elevation Utilities
- * --------------------------------------------------------------------------- */
-
-.elevation-base {
-  background-color: var(--kol-surface-primary);
-  color: var(--kol-surface-on-primary);
-}
-
-.elevation-raised {
-  background-color: var(--kol-surface-secondary);
-  color: var(--kol-surface-on-secondary);
-}
-
-.elevation-elevated {
-  background-color: var(--kol-surface-tertiary);
-  color: var(--kol-surface-on-tertiary);
-}
-
-/* ---------------------------------------------------------------------------
- * Basic Utilities
- * --------------------------------------------------------------------------- */
 
 .text-auto {
   color: var(--kol-surface-on-primary);
@@ -877,10 +483,6 @@
   border-width: 1px;
 }
 
-/* ---------------------------------------------------------------------------
- * Surface-based Borders (for contrast on bg-fg fills)
- * --------------------------------------------------------------------------- */
-
 .border-surface {
   border-color: var(--kol-surface-primary);
 }
@@ -893,30 +495,10 @@
   border-color: color-mix(in srgb, var(--kol-surface-primary) 16%, transparent);
 }
 
-/* ---------------------------------------------------------------------------
- * State Utilities
- * --------------------------------------------------------------------------- */
-
-.hover\:border-hover:hover {
-  border-color: var(--kol-border-default);
-}
-
-.focus\:border-focus:focus {
-  border-color: var(--kol-border-focus);
-}
-
-.focus-visible\:border-focus:focus-visible {
-  border-color: var(--kol-border-focus);
-}
-
 .focus-visible\:ring-focus:focus-visible {
   outline: 2px solid var(--kol-focus-ring);
   outline-offset: 2px;
 }
-
-/* ---------------------------------------------------------------------------
- * Absolute Colors
- * --------------------------------------------------------------------------- */
 
 .bg-ab-white {
   background-color: var(--kol-color-ab-white);
@@ -934,27 +516,13 @@
   color: var(--kol-color-ab-black);
 }
 
-/* =============================================================================
- * TAILWIND CONTRACT — color exposures (DS layer)
- *
- * Tailwind v4 generates utilities from --color-* tokens. UI state lives here
- * (DS-level). Brand role + brand ramps + cream are registered in
- * kol-brand-color.css (loaded after this file when client branding is desired).
- * ============================================================================= */
-
 @theme {
-  /* UI state — conventional Tailwind hexes, disconnected from brand ramps. */
   --color-ui-error:             var(--ui-error);
   --color-ui-warning:           var(--ui-warning);
   --color-ui-info:              var(--ui-info);
   --color-ui-success:           var(--ui-success);
 }
 
-/* KOL'S TOKENS AS TAILWIND COLOURS (plan-2026-12-09-folio-review-2 8.1; from folio's sheet, 7.7): the surfaces, the ink,
-   the field, the line, the muted ink, the accent and its tint, by their own token names. KOL's hand-written classes of
-   these names (`.bg-ui-field`, `.text-oq-64`, `.bg-surface-primary`) take no variant; registered, `hover:bg-ui-field`,
-   `before:bg-ui-line` and `[&_a]:text-accent-primary` exist in every app. `inline`, so each reads the KOL variable at
-   its own element and a ground that flips its theme flips them. */
 @theme inline {
   --color-surface-primary: var(--kol-surface-primary);
   --color-surface-secondary: var(--kol-surface-secondary);

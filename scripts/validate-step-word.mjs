@@ -21,9 +21,8 @@ import { join, dirname, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const W = ['r', 'u', 'n', 'g'].join('') /* spelled apart so this file passes its own gate */
+const W = ['r', 'u', 'n', 'g'].join('')
 const ALIAS = new RegExp(`--kol-${W}-(xs|sm|md|lg)\\b`, 'g')
-/* the word alone, in a compound (`same` + Word), or in a constant; never inside another word */
 const HIT = new RegExp(`(?<![A-Za-z\\u00c0-\\u00ff])${W}s?(?![a-z])|(?<![A-Z])R${W.slice(1)}s?(?![a-z])|(?<![A-Za-z])${W.toUpperCase()}S?(?![A-Za-z])`)
 const bad = (line) => HIT.test(line.replace(ALIAS, ''))
 

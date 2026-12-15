@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import { Button, PopoverStroke } from '@kolkrabbi/kol-component'
 
-/* The stroke settings popover beside its button (kol-fxr's, plan-2026-12-08-ds-owns-the-ui 3.2); the brushes are the
-   host's drawings, two plain lines here */
 const BRUSHES = [
   { value: 'taper', body: '<path d="M0 4 L104 4" stroke="currentColor" stroke-width="4" />' },
   { value: 'dot', body: '<path d="M0 4 L104 4" stroke="currentColor" stroke-width="4" stroke-dasharray="2 6" />', scatter: true },

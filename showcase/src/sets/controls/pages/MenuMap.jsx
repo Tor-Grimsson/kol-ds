@@ -4,9 +4,16 @@ import {
 } from '@kolkrabbi/kol-component'
 import Specimen from '../Specimen.jsx'
 
-/* WHICH MENU GOES WITH WHICH TRIGGER (plan-2026-12-06-media-kolbox 8.2, P25): fxr's nine menus, each beside its trigger
- * drawn in KOL. Every list is `MenuList`, its variant by row (8.1): `plain` (label and key), `choice` (a ✓ column),
- * `icon` (a glyph column). The page wears kolbox while it is open, so the menus read as fxr's (`public/fxr-menus/`). */
+function useSiteStyle() {
+  const read = () => document.documentElement.getAttribute('data-theme-variant') || 'default'
+  const [style, set] = useState(read)
+  useEffect(() => {
+    const mo = new MutationObserver(() => set(read()))
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme-variant'] })
+    return () => mo.disconnect()
+  }, [])
+  return style
+}
 
 const PAIRS = [
   { n: 1, title: "Home's account", trigger: 'Menu (MenuTrigger)', variant: 'icon' },
@@ -59,15 +66,10 @@ function Live({ n }) {
 }
 
 export default function MenuMap() {
-  /* menus portal to the body: the theme sits on the root while this page is open */
-  useEffect(() => {
-    const el = document.documentElement
-    const was = el.getAttribute('data-theme-variant')
-    el.setAttribute('data-theme-variant', 'kolbox')
-    return () => (was == null ? el.removeAttribute('data-theme-variant') : el.setAttribute('data-theme-variant', was))
-  }, [])
+  const style = useSiteStyle()
   return (
     <div className="flex flex-col">
+      {style !== 'kolbox' && <p className="kol-doc-body text-meta">fxr draws in Kolbox: set Style to Kolbox in Settings (⌘ + ,) to compare.</p>}
       {PAIRS.map((p) => (
         <Specimen key={p.n} bare title={`${p.n}. ${p.title}`} ships={`kol-component · ${p.trigger} · MenuList ${p.variant}`}
           does={[`fxr's menu on the left; the KOL trigger on the right draws the same list.`]}>

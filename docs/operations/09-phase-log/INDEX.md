@@ -3,7 +3,7 @@ title: Phase log
 type: index
 status: active
 created: 2026-09-30
-updated: 2026-12-06
+updated: 2026-12-13
 description: Every run of work, newest first
 tags:
   - domain/workflow
@@ -27,6 +27,18 @@ here in the same pass that closes it.
 
 | Date | Run | What was done | State |
 |---|---|---|---|
+| 2026-12-15 | [[2026-12-15-one-search\|One search]] | one search for every app, Folio's switcher, the showcase points, a page for every app | published |
+| 2026-12-15 | [[2026-12-15-folio-host-pages\|Folio host pages]] | the host's pages in Folio, the Chassis named and written, the lobby cleared | published |
+| 2026-12-14 | [[2026-12-14-chess-held-to-fxr\|Chess on fxr]] | the chess Database and B rebuilt on fxr's Home and Editor, R6 | built |
+| 2026-12-13 | [[2026-12-13-checks-that-see\|Checks that see]] | page checks in both Styles, the chess Database rebuilt | built |
+| 2026-12-13 | [[2026-12-13-chess-ui-match\|Chess UI match]] | chess parts matched to KOL, chess B in the Workbox look | built |
+| 2026-12-13 | [[2026-12-13-effects-page-and-rails\|Effects and rails]] | one Style on the effects page, the two rails matched, chess into apps | built |
+| 2026-12-13 | [[2026-12-13-family-pages\|Family pages]] | one component per card, families pictured, Styles explained | built |
+| 2026-12-13 | [[2026-12-13-tracker-to-green\|Tracker to green]] | the check corrected, every own-code failure fixed | built |
+| 2026-12-13 | [[2026-12-13-system-tracker\|System tracker]] | every component against the test, generated and gated | built |
+| 2026-12-13 | [[2026-12-13-kolbox-light-neutral\|Kolbox light neutral]] | white grounds, black ink, ramp fills; dark's ground untinted | published |
+| 2026-12-13 | [[2026-12-13-no-style-variants\|No Style variants]] | 258 `variant="kolbox"` uses say their job | published |
+| 2026-12-13 | [[2026-12-13-component-families\|Component families]] | families, 41 parts out, one name per job, the Workbox off float | published |
 | 2026-12-06 | [[2026-12-06-media-one-build\|Media one build]] | Slot; one MediaViewer for the explorer preview, the window preview and Quick Look; Figma masters and the Kolbox screens from the same masters | built, nothing published |
 | 2026-12-06 | [[2026-12-06-folio-in-kolbox\|Folio in kolbox]] | folio in kolbox's browser frame: library, reader and writer; media parts take a kolbox skin, viewed in `apps/media`; the folio variants, mockups and masthead retired | built, nothing published; W7 waits on his review and publish |
 | 2026-12-06 | [[2026-12-06-tg-fonts-woff2\|TG fonts woff2]] | the TG fonts load woff2 from the Glyphs export, TG Rot italic, the font users list | built and published |

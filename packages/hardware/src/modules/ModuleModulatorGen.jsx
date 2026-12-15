@@ -3,10 +3,6 @@ import Toggle from '../switches/Toggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleCvSlider } from './ModuleGeneratorsParts.jsx'
 
-/* THE MOD MODULE'S FACE, from kol-fxr's `src/monitor/modules/generators/ModulatorGenModule.jsx` (`ModulatorGenPanel`;
- * kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4), carried as it is. The body only: the consumer lays it in its
- * `ModuleFrame` and keeps the engine, its state and the patch wiring. */
-
 /**
  * ModuleModulatorGen — The body of the Mod module. Shape: six CV sliders and two toggles; Breath: three CV sliders and freeze; then the stroke, clock and out jacks.
  *
@@ -20,7 +16,6 @@ export default function ModuleModulatorGen({ jack: Jack, words = {}, intensity, 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between', gap: 4, paddingBlock: 2 }}>
 
-      {/* Group 1 — toggles + sliders */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: '100%', paddingInline: 4 }}>
         <span className="kol-hw-label text-fg-32" style={{ textTransform: 'uppercase' }}>{words.Shape}</span>
         <ModuleCvSlider jack={Jack} port="int" moduleId={id} active={intConn} signalRef={intRef} value={intensity} onChange={onIntensityChange} label={words.Int} />
@@ -37,7 +32,6 @@ export default function ModuleModulatorGen({ jack: Jack, words = {}, intensity, 
 
       <Divider className="px-3" />
 
-      {/* Group 2 — breath (internal LFO) */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: '100%', paddingInline: 4 }}>
         <span className="kol-hw-label text-fg-32" style={{ textTransform: 'uppercase' }}>{words.Breath}</span>
         <ModuleCvSlider jack={Jack} port="brt" moduleId={id} active={brtConn} signalRef={brtRef} value={breathTime} onChange={onBreathTimeChange} label={words.Brt} />
@@ -48,7 +42,6 @@ export default function ModuleModulatorGen({ jack: Jack, words = {}, intensity, 
 
       <Divider className="px-3" />
 
-      {/* Group 3 — output */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, justifyContent: 'center' }}>
         <LabeledJack jackComponent={Jack} type="in" port="str" moduleId={id} active={strConn} signalRef={strInRef} label={words.str} />
         <LabeledJack jackComponent={Jack} type="in" port="clk" moduleId={id} active={clkConn} signalRef={clkRef} label={words.clk} />

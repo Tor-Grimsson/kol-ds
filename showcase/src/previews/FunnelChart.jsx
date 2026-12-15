@@ -2,7 +2,6 @@ import { FunnelChart } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'md'
 
-// Inline fixture — three steps from the home page to a project.
 export default function FunnelChartPreview() {
   return (
     <div className="w-full max-w-[900px]">

@@ -11,6 +11,7 @@ export const meta = {
     "domain/editor",
     "domain/overlays",
     "domain/typography",
+    "family/core",
     "pattern/overlay",
   ],
   description: "A short label floating beside a control.",
@@ -44,7 +45,7 @@ takes that side and flips when there is no room. It opens after the theme's
 delay (`--kol-tooltip-delay`), at once when another tip closed under 500 ms
 ago, and closes at once on leave, press, blur or Escape; a touch never opens
 it. Its look is the theme's `--kol-tooltip-*`: the mono plate on its hairline
-by default, Figma's dark tip with its point under `data-theme-variant="kolbox"`.
+by default, a dark tip with its point under `data-theme-variant="kolbox"`.
 `variant` is accepted and does nothing. For custom anchored floaters use
 `usePopover` + `PopoverPanel`.
 

@@ -2,7 +2,6 @@ import { CompareGrid } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { IconIdentity } from '@kolkrabbi/kol-identity'
 
-/* old vs new on four glyphs — two changed, one the same, one new in B only */
 export const stage = 'full'
 const icon = (name) => ({ size }) => <IconLoader name={name} size={size} />
 const ITEMS = [
@@ -16,7 +15,6 @@ export default function CompareGridPreview() {
   return <CompareGrid items={ITEMS} labels={{ a: 'old', b: 'new' }} defaultSize={48} />
 }
 
-/* Index card: one canonical instance. */
 export function Card() {
   return <CompareGrid items={ITEMS.slice(1, 2)} labels={{ a: 'old', b: 'new' }} defaultSize={24} showActual={false} />
 }

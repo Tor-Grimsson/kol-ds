@@ -27,11 +27,6 @@ function FigureDefault({ label, caption, aspect = '5/3', className = '', childre
   )
 }
 
-/* the image figure (Folio's figure, carried from apps/folio's Media.jsx; drawn by `src` since plan-2026-11-29-one-set-fold
- * W5, was `variant="folio"`): the image on a hairline (`--kol-figure-rule`) at radius 2, as wide as it is or `width` px,
- * its caption 10 under it in the meta type, muted (`--kol-figure-muted`). Spans, not <figure>: an image that shares a
- * line with text sits inside a <p>, where a figure is not allowed. `src`, `alt`, `width` (a caller reads them off its
- * Markdown) and `caption`. `data-wide` lets a prose grid run it full width. Chrome in kol-theme `.kol-figure--image`. */
 function FigureImage({ src, alt, caption, width }) {
   return (
     <span data-wide role="figure" aria-label={caption || undefined} className="kol-figure--image flex flex-col items-start gap-[10px]">
@@ -41,9 +36,6 @@ function FigureImage({ src, alt, caption, width }) {
   )
 }
 
-/* the old theme word: `variant="folio"` draws the image figure, as `src` does (W5, on the retirement ledger) */
-const THEME_WORDS = ['folio']
-
 export default function Figure(props) {
-  return props.src != null || THEME_WORDS.includes(props.variant) ? <FigureImage {...props} /> : <FigureDefault {...props} />
+  return props.src != null ? <FigureImage {...props} /> : <FigureDefault {...props} />
 }

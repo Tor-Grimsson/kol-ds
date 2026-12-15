@@ -102,12 +102,12 @@ import { Input, Menu } from '@kolkrabbi/kol-component'
  *                              slot, it folds to the RIGHT edge; see `Transport` below
  * @param {'toolbar'|'phone'} variant  THE EDITOR'S TWO (kolbox's, plain variants since plan-2026-11-29-one-set-fold W4 run 2):
  *                              `toolbar` the transport on ToolRail's dock (play, pause, rewind, stop, the time, loop and its
- *                              length), `phone` the phone's page nav (four slots in a pill and More); see below
+ *                              length), `phone` the phone's page nav (four slots in a pill and More); see below. With
+ *                              `toolbar`, a string `time` shows as given, and the loop and its length show only with `onLoop`
  * @param {boolean} labels      with `phone`: kol-fxr's tab bar, the glyph over the label (PhoneNavTabs below); up to five in
  *                              the bar, more than five the first four and More listing the rest. Items take `size` (the glyph)
  */
 export const APP_FLOAT_NAV_VARIANTS = {
-  /* `mobile` was PhoneNav's `nav` (user ruling 2026-10-30: renamed so it is not reached for off mobile); there is no `nav` */
   mobile: { border: false, shadow: false, active: 'circle' },
   panel: { placement: 'top', foldable: true, moreKeepsOpen: true, border: false, shadow: true, active: 'circle' },
   transport: { border: false, shadow: true, active: 'circle' },
@@ -121,13 +121,8 @@ const activePath = (items, path) => items
   .filter((i) => (i.path === '/' ? path === '/' : path === i.path || path.startsWith(`${i.path}/`)))
   .sort((a, b) => b.path.length - a.path.length)[0]?.path
 
-/* the old theme words: accepted, they draw the builds that replaced them (W4 run 2, on the retirement ledger): `kolbox`
- * with `transport` and `folio` draw `toolbar`, `kolbox` alone draws `phone`. Folio's own transport went to
- * `_tmp/2026-11-29-one-set-fold/AppFloatNav.pre-w4b.jsx`. */
-const THEME_WORDS = { kolbox: (p) => (p.transport ? 'toolbar' : 'phone'), folio: () => 'toolbar' }
-
 export default function AppFloatNav(props) {
-  const v = Object.hasOwn(THEME_WORDS, props.variant ?? '') ? THEME_WORDS[props.variant](props) : props.variant
+  const v = props.variant
   if (v === 'toolbar') return <TransportToolbar {...props} />
   if (v === 'phone') return props.labels ? <PhoneNavTabs {...props} /> : <PhoneNavPhone {...props} />
   return v === 'transport' ? <Transport {...props} /> : <FloatNav {...props} />
@@ -141,16 +136,11 @@ function FloatNav({ items = [], currentPath = '/', onNavigate, actions = [], sha
   const activeShape = activeProp ?? preset.active
   const foldable = foldableProp ?? preset.foldable ?? false
   const dock = dockProp ?? preset.dock ?? false
-  /* the dock keeps its pill whole (the board); its ··· opens a card beside it (round 4) */
   const moreKeepsOpen = keepsOpenProp ?? preset.moreKeepsOpen ?? dock
   const [open, setOpen] = useState(false)
-  /* the dock's ··· card is the +'s (HubHome HomeMenu): a popover anchored to the ··· slot, which TabsRow draws */
   const [moreEl, setMoreEl] = useState(null)
   const findMore = useCallback((n) => setMoreEl(n?.querySelector('button[aria-label="More"]') ?? null), [])
-  /* offset: 12 off the pill — the slot sits 4 inside it; crossAxis drops the card's bottom to the pill's */
-  /* an outside press closes it — except one on a nested level, which hangs beside it in its own portal (MenuFloat) */
   const morePop = usePopover({ open: dock && open, onOpenChange: setOpen, placement: 'right-end', offset: { mainAxis: 16, crossAxis: 4 }, click: false, referenceElement: moreEl, dismiss: { outsidePress: (e) => !e.target?.closest?.('.kol-float-level') } })
-  /* the row whose `sub` rows are open */
   const [sub, setSub] = useState(null)
   useEffect(() => { setOpen(false); setSub(null) }, [currentPath])
   useEffect(() => {
@@ -164,7 +154,6 @@ function FloatNav({ items = [], currentPath = '/', onNavigate, actions = [], sha
   const hasMore = (dock ? false : overflow) || actions.length > 0 || (sheetItems?.length ?? 0) > 0
   const inBar = overflow ? items.slice(0, MAX - 1) : items
   const inMore = overflow ? items.slice(MAX - 1) : []
-  /* the sheet's rows: the whole nav, filtered by `moreItems` */
   const allow = typeof moreItems === 'function' ? moreItems : Array.isArray(moreItems) ? (i) => moreItems.includes(i.path) : () => true
   const moreRows = (sheetItems ?? items).filter(allow)
   const before = moreRows.filter((i) => !i.foot)
@@ -174,19 +163,12 @@ function FloatNav({ items = [], currentPath = '/', onNavigate, actions = [], sha
 
   const key = (i) => i.path ?? i.id ?? i.label
   const tabs = inBar.map((i) => ({ value: key(i), label: i.label, icon: i.icon, selected: sub === key(i) || (i.selected ?? (moreKeepsOpen ? key(i) === active : undefined)) }))
-  /* with the pill kept whole, the More slot itself turns to × while its sheet is open, and a press closes it
-   * (PhonePillMoreTurnsToClose, kol-fxr 2026-10-28 — frame A2: *"[...] that makes a list and nav turns to (X)"*) */
   const turnsToX = open && moreKeepsOpen && !dock
   if (hasMore) tabs.push({ value: MORE, label: turnsToX ? 'Close' : 'More', icon: turnsToX ? 'x' : 'more', selected: moreKeepsOpen ? open : undefined })
-  /* THE SHEET HUGS ITS WORDS AND SITS BESIDE THE × (user 2026-10-23, his reference: iOS Photos' menu next to its ×, *"but
-   * align to bottom"*) — to the left of the collapsed ×, a 12px gap, the two bottom edges on one line */
   const pill = shape === 'pill'
   const top = pill && placement === 'top'
-  /* ··· is its own circle on a pill (round 3) — but inside the dock's pill (round 4) */
   const split = pill && hasMore && !dock
   const geo = { count: tabs.length, labels, split }
-  /* a sheet over one slot — a row's `sub`, the dock's More: the pill's left edge (the dock's 64 in, else centred), then the
-   * slot's centre (`tabbarPillSlot`); the sheet stands 12 off the pill's face */
   const W = tabbarPillWidth(tabs.length, geo)
   const pillLeft = dock ? 'calc(var(--kol-shell-rail-width, 48px) + 64px)' : `calc(50% - ${W / 2}px)`
   const face = dock ? `${64 + TABBAR_PILL_H + 12}px` : `calc(env(safe-area-inset-${top ? 'top' : 'bottom'}, 0px) + ${TABBAR_PILL_INSET + TABBAR_PILL_H + 12}px)`
@@ -194,12 +176,10 @@ function FloatNav({ items = [], currentPath = '/', onNavigate, actions = [], sha
     left: `calc(${pillLeft} + ${tabbarPillSlot(at, geo)}px)`, right: 'auto', transform: 'translateX(-50%)',
     [top ? 'top' : 'bottom']: face, ...(top ? { bottom: 'auto' } : {}), width: 'max-content', minWidth: 220,
   } : {
-    /* the bar: over the slot's share of the width, 8 off the bar */
     left: `${((at + 0.5) * 100) / tabs.length}%`, right: 'auto', transform: 'translateX(-50%)',
     bottom: `calc(env(safe-area-inset-bottom, 0px) + ${TABBAR_H + 8}px)`, width: 'max-content', minWidth: 220,
   })
   const sheetStyle = moreKeepsOpen && pill ? {
-    /* the pill stays whole, so the sheet hangs off its right end, 12 off its face (frame E: below a top pill) */
     left: 'auto',
     right: `calc(50% - ${W / 2}px)`,
     [top ? 'top' : 'bottom']: face,
@@ -214,9 +194,7 @@ function FloatNav({ items = [], currentPath = '/', onNavigate, actions = [], sha
     width: 'max-content', minWidth: 220, maxWidth: `calc(100vw - ${(pill ? TABBAR_PILL_H : TABBAR_H) + 36}px)`,
   }
   const card = `kol-more-sheet kol-more-sheet-float ${floatSurfaceClass(surface, true)}${menuBorder ? ' kol-more-sheet-bordered' : ''}`
-  /* a sub row (any level) picked: close everything; its `onPress` has run, else it routes */
   const pickSub = (x) => { setSub(null); if (!x.onPress && x.path) onNavigate?.(x.path) }
-  /* a nested leaf in More: close it; its `onPress` has run, else it routes */
   const pickMoreLeaf = (x) => { setOpen(false); if (!x.onPress && x.path) onNavigate?.(x.path) }
   const press = (v) => {
     if (v === MORE) { setSub(null); setOpen((o) => !o); return }
@@ -240,13 +218,10 @@ function FloatNav({ items = [], currentPath = '/', onNavigate, actions = [], sha
         </div>
       )}
       {open && !dock && (
-        /* a BUTTON scrim — iOS does not bubble a tap from a div (OverlayScrimTapDismiss, 2026-09-01) */
-        /* with `moreKeepsOpen` the panel under it stays in view: a clear scrim, a tap off the sheet still closes it */
         <button type="button" aria-label="Close more" className={`kol-phone-nav-scrim${moreKeepsOpen ? '' : ' kol-overlay-scrim'}`} onClick={() => setOpen(false)} />
       )}
       {open && !dock && (
         <div className={`kol-phone-nav-more ${card}`} role="menu" aria-label="More" style={sheetStyle}>
-          {/* the nav, the page's actions, then the pinned foot (frame A2) */}
           <MenuFloat cardClass={card} onLeaf={pickMoreLeaf} title="More">
           <MenuFloatRows actions={actions} items={before} itemsFirst active={active} iconComponent={iconComponent} onPick={(x) => { setOpen(false); if (x.onPress && !actions.includes(x)) { x.onPress(); return } if (x.path) onNavigate?.(x.path) }} />
           {after.length > 0 && <MenuFloatRows items={after} active={active} iconComponent={iconComponent} onPick={(x) => { setOpen(false); if (x.onPress) { x.onPress(); return } if (x.path) onNavigate?.(x.path) }} />}
@@ -261,7 +236,6 @@ function FloatNav({ items = [], currentPath = '/', onNavigate, actions = [], sha
           </MenuFloat>
         </PopoverPanel>
       )}
-      {/* `contents` — no box; it only hands the ··· slot to the popover */}
       <div className="contents" ref={dock ? findMore : undefined}>
       <TabsRow
         variant="stacked"
@@ -336,7 +310,7 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
   const toggleH = () => {
     const next = !isH
     if (next) setSheet(null)
-    if (ctlH === undefined) { setOwnH(next); try { localStorage.setItem(COLLAPSED_H_KEY, next ? '1' : '0') } catch { /* private window: kept for this visit */ } }
+    if (ctlH === undefined) { setOwnH(next); try { localStorage.setItem(COLLAPSED_H_KEY, next ? '1' : '0') } catch {   } }
     onH?.(next)
   }
   useEffect(() => {
@@ -347,8 +321,6 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
   }, [sheet])
 
   const top = placement === 'top'
-  /* OUTLINE AT REST, SOLID WHEN LIT (transport set, 2026-11-12): a lit slot draws its glyph's `-solid` cut when the set
-     ships one — every transport glyph does since kol-icons 0.70.0, `loop` and `repeat` included */
   const lit = (icon) => (icon && hasIcon(`${icon}-solid`) ? `${icon}-solid` : icon)
   const tabs = items.map((i) => {
     const selected = sheet === i.id || !!i.selected
@@ -359,7 +331,6 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
     setSheet(null)
     items.find((i) => i.id === id)?.onPress?.()
   }
-  /* the sheet centres on its slot: the pill's left edge + the slot's centre */
   const geo = { count: items.length, labels }
   const W = tabbarPillWidth(items.length, geo)
   const at = items.findIndex((i) => i.id === sheet)
@@ -375,7 +346,6 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
   const phone = useMediaQuery('(max-width: 767px)')
 
   if (inline && !phone) {
-    /* collapse-h: the extras, the chevron, the play/pause (the last item); collapsed, only a lit extra stays */
     const main = canH ? tabs[tabs.length - 1] : null
     const shown = canH ? tabs.slice(0, -1).filter((t) => !isH || t.selected) : tabs
     const slot = (t) => (
@@ -383,8 +353,6 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
         <Button tone="ghost" iconOnly={t.icon} iconComponent={iconComponent} aria-label={t.label} pressed={t.selected} onClick={() => press(t.value)} />
       </Tooltip>
     )
-    /* the desktop capsule — ToolRail's slots laid in a row; the sheet sits over its slot (6 in + 40 a slot + 18 its centre,
-       + the chevron's 16 + 4 for the play/pause) */
     const order = main ? [...shown, main] : shown
     const slotAt = order.findIndex((t) => t.value === sheet)
     const capsuleSheet = { position: 'absolute', left: 6 + slotAt * 40 + 18 + (main && sheet === main.value ? 20 : 0), right: 'auto', transform: 'translateX(-50%)', [top ? 'top' : 'bottom']: 'calc(100% + 12px)', width: 'max-content', minWidth: 160 }
@@ -414,7 +382,6 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
   return (
     <>
       {sheet && (
-        /* a clear BUTTON scrim — the panel under it stays in view, a tap off the sheet closes it */
         <button type="button" aria-label="Close" className="kol-phone-nav-scrim" onClick={() => setSheet(null)} />
       )}
       {sheet && (
@@ -429,7 +396,6 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
         placement="phone"
         shape="pill"
         edge={top ? 'top' : 'bottom'}
-        /* the `transport` row of APP_FLOAT_NAV_VARIANTS (2026-10-28) — one table, not a second tuning */
         border={APP_FLOAT_NAV_VARIANTS.transport.border}
         shadow={APP_FLOAT_NAV_VARIANTS.transport.shadow}
         active={APP_FLOAT_NAV_VARIANTS.transport.active}
@@ -450,15 +416,6 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
   )
 }
 
-/* ── toolbar and phone (kolbox's floating nav, plan-2026-11-18-kolbox-system W31.2 batch 5, 2026-11-18; plain variants since
- * plan-2026-11-29-one-set-fold W4 run 2) ──────────────────────────────────────────────────────────────────────────────
- * `variant="toolbar"` kolbox's ToolbarTransport, `variant="phone"` kolbox's RailPhone. */
-
-/* THE TRANSPORT (Figma plan 19.1, W15, W20.1), carried from apps/kolbox/src/ui/ToolbarTransport.jsx: on ToolRail's dock, Play and Pause each a slot with the current state lit, Rewind, Stop and the time; after a rule, Loop and its
- * length ("Loop / 4 s", the length's words as the field's prefix, on one line, the value hugging its text), the
- * Timeline slot (`onTimeline`, lit while `timeline` is up) and `more` (further slots). The length commits on Enter or
- * blur; a unit is part of the value. kolbox's words, no twin in the default transport's props: playing, time, loop,
- * loopLength, timeline, onPlay(on), onRewind, onStop, onLoop(on), onLoopLength(seconds), onTimeline, more. */
 function TransportToolbar({ playing = false, time = 0, loop = false, loopLength = 4, timeline = false, onPlay, onRewind, onStop, onLoop, onLoopLength, onTimeline, more, rewindLabel = 'Rewind', className = '' }) {
   const length = `${loopLength} s`
   const commit = (e) => {
@@ -472,8 +429,8 @@ function TransportToolbar({ playing = false, time = 0, loop = false, loopLength 
       className={`kol-transport--toolbar ${className}`.trim()}
       end={
         <>
-          <ToolRailSlot icon="repeat" label="Loop" lit={loop} onClick={() => onLoop?.(!loop)} />
-          <Input size="sm"
+          {onLoop && <ToolRailSlot icon="repeat" label="Loop" lit={loop} onClick={() => onLoop(!loop)} />}
+          {onLoop && <Input size="sm"
             key={length}
             prefix="Loop /"
             aria-label="Loop length in seconds"
@@ -482,7 +439,7 @@ function TransportToolbar({ playing = false, time = 0, loop = false, loopLength 
             onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
             hug
             className="[&>span:first-child]:w-auto [&>span:first-child]:whitespace-nowrap"
-          />
+          />}
           {onTimeline && <ToolRailSlot icon="panel-bottom" label="Timeline" lit={timeline} onClick={onTimeline} />}
           {more}
         </>
@@ -492,18 +449,11 @@ function TransportToolbar({ playing = false, time = 0, loop = false, loopLength 
       <ToolRailSlot icon="pause" label="Pause" lit={!playing} onClick={() => onPlay?.(false)} />
       <ToolRailSlot icon="rewind" label={rewindLabel} onClick={onRewind} />
       <ToolRailSlot icon="stop" label="Stop" onClick={onStop} />
-      <span className="kol-transport-time w-16 px-2 tabular-nums">{time.toFixed(2)} s</span>
+      <span className="kol-transport-time w-16 px-2 tabular-nums">{typeof time === 'string' ? time : `${time.toFixed(2)} s`}</span>
     </ToolRail>
   )
 }
 
-/* THE PHONE NAV (round 4, W15), carried from apps/kolbox/src/ui/RailPhone.jsx: the real hub's phone nav, its look the
- * theme's (kol-theme `.kol-phone-nav`). AppFloatNav's words: `items` [{ path, icon, label, onPress }] in rail order (the app's rows; kolbox's `run` is
- * `onPress`), `currentPath`. More than five, so the first four sit in the pill and the fifth slot is More; More is the
- * whole nav, titled "More", the current page lit; while it is open the pill gives way (its place kept) and More turns to
- * its × ("Close"); a pick or a press off it closes it. The active slot is the current page's (a page reached through More
- * lights More). Geometry: 66 high, 56 slots 4 apart, 28 glyphs, More its own 66 circle 8 off the pill, 16 off the
- * window's foot. */
 const PHONE_IN_BAR = 4
 const phoneAt = (row, path) => path === row.path || path.startsWith(`${row.path}/`)
 const SlotPhone = ({ icon, label, lit, onClick, round = false, refEl, Glyph = IconLoader }) => (
@@ -523,7 +473,6 @@ const SlotPhone = ({ icon, label, lit, onClick, round = false, refEl, Glyph = Ic
 
 function PhoneNavPhone({ items = [], currentPath = '/', onNavigate, iconComponent: Glyph }) {
   const [open, setOpen] = useState(false)
-  /* a row runs its `onPress`, else routes to its `path` (2026-12-09: a path-only row did nothing) */
   const go = (r) => (r.onPress ? r.onPress() : onNavigate?.(r.path))
   const moreRef = useRef(null)
   const active = items.find((r) => phoneAt(r, currentPath))
@@ -548,14 +497,6 @@ function PhoneNavPhone({ items = [], currentPath = '/', onNavigate, iconComponen
   )
 }
 
-/* THE PHONE TAB BAR (`variant="phone" labels`; kol-fxr's MobileTabBar and MobileTab, Figma 413:8603 and 413:8600, lifted
- * 2026-12-09, plan-2026-12-08-ds-owns-the-ui 3.2): the glyph over the label in a 62 high pill on oq-16 with the fg-08
- * hairline, 21 from each side and from the foot, 6 in; a tab 52 high and at most 91 wide, the lit one on the page's ground
- * with the label in the accent. The glyph is the item's own `size` (28 unset) in a 28 box; the label Inter 10 / 12 medium.
- * The destinations are DATA and none is dropped: up to five sit in the bar; more than five, the first four, then More,
- * which lists the rest (lit while open, or when the page is one of them). A tab runs its `onPress`, else routes to its
- * `path` through `onNavigate`; it is lit by `selected`, else by the route (the longest `path` that matches `currentPath`).
- * fxr's bar held four fixed tabs and no More, so a fifth place had nowhere to go. */
 const TABS_MAX = 5
 function PhoneNavTabs({ items = [], currentPath = '/', onNavigate, iconComponent: Glyph = IconLoader, ariaLabel = 'Tabs' }) {
   const [open, setOpen] = useState(false)

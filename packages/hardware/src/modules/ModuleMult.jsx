@@ -1,10 +1,6 @@
 import JackSocket from '../indicators/JackSocket.jsx'
 import { ModuleControls } from '../frames/ModuleLayout.jsx'
 
-/* THE MULT MODULE'S FACE, from kol-fxr's `src/monitor/modules/math/MultModule.jsx` (`MultPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the engine,
- * the state and the patching. */
-
 /**
  * ModuleMult — The body of the Mult module. Dual 1:4 passive signal splitter 8HP 1U. Two rows: in→4 out. Second input normalled from first.
  *

@@ -78,13 +78,11 @@ export default function CanvasStudio({
   const own = useRef(null)
   const ref = surfaceRef ?? own
   const layer = useRef(null)
-  /* the fit: the layer's untransformed height (its own box, so zoom 1) against the surface's; nothing measurable → rest */
   const fitView = () => {
     const sh = ref.current?.clientHeight, h = layer.current?.scrollHeight
     if (!fit || !sh || !h) return undefined
     return { zoom: Math.min(maxZoom, Math.max(minZoom, sh / h)), x: 0, y: 0 }
   }
-  /* the box the snap positions place: the named element, else everything on the layer (screen space, so the zoom is in it) */
   const contentBox = () => {
     if (snapRef?.current) return snapRef.current.getBoundingClientRect()
     const kids = [...(layer.current?.children ?? [])].map((k) => k.getBoundingClientRect()).filter((r) => r.width || r.height)
@@ -100,12 +98,10 @@ export default function CanvasStudio({
     snapKeys, content: contentBox,
   })
   const { zoom, x, y } = vp.view
-  /* on open, the fit is the view — after layout, so the layer has its height */
   useLayoutEffect(() => { if (fit) vp.reset() }, [fit]) // eslint-disable-line react-hooks/exhaustive-deps
   const cell = `${CANVAS_GRID_CELL * zoom}px ${CANVAS_GRID_CELL * zoom}px`
   const gridStyle = vp.grid && !gridRef ? { backgroundImage: CANVAS_GRID_IMAGE, backgroundSize: cell, backgroundPosition: `${x}px ${y}px` } : null
 
-  /* a hosted grid rides the same zoom and pan — the host keeps its own colour, only the dots are written */
   useLayoutEffect(() => {
     const el = gridRef?.current
     if (!el) return undefined
@@ -128,7 +124,6 @@ export default function CanvasStudio({
         className={`kol-canvas-studio relative overflow-hidden select-none ${className}`.trim()}
         style={{ flex: 1, minHeight: 0, touchAction: touch === 'none' ? undefined : 'none', cursor: vp.cursor, ...gridStyle, ...style }}
       >
-        {/* no transition on the transform: chrome that sizes by 1/zoom updates in the same frame */}
         <div ref={layer} style={{ transform: vp.transform, transformOrigin: '0 0', width: '100%', pointerEvents: vp.deaf ? 'none' : 'auto' }}>
           {backdrop}
           {children}

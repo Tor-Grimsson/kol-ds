@@ -1,34 +1,3 @@
-/* MARKDOWN MODES (plan-2026-12-06-folio-home W3.1) — the five markdown text-style sets as one sheet and five modes.
- *
- * The user's words 2026-12-06: "article is stack on website, site is brand guide and all that, research is f.e. the kol-atlas
- * layout, folio is this one, and workshop is on showcase" and "this could easily just be set like a theme would be set, like
- * variable mode?". So: data-markdown="article|site|research|folio|workshop" on a container sets the --kol-md-<role>-*
- * variables (font, weight, size, lh, ls, tt), and the element rules below read them. Switching the attribute switches the set,
- * as data-theme and data-font do. One role = one Figma text style "markdown-sets/<set>/<style>", read 2026-12-06
- * (_local/tmp/159-folio/figma/markdown-sets.md, 116 styles).
- *
- * VALUES. A style bound to the ramp (docs 01-foundations/15-type-ramp.md) reads var(--kol-ramp-<step>) and -lh
- * (kol-type-ramp.css); a style bound to nothing keeps the stored value (all of workshop, article code's old twin, research th).
- * Family is the existing family token (--kol-font-family-*); research's font/sans is --kol-font-family-sans-neutral, the
- * document face (its Figma note: "document body Public Sans … stand-in"). Weight is the style's weight (Light 300, Regular 400,
- * Medium 500, Semi Bold 600, Bold 700). Letter spacing as Figma stores it (% of size is em). Case is a role: -tt.
- * Colour is not here (ink roles own it). Font modes (data-font) change the family tokens, so every mode follows them; their
- * per-size tracking is not read here (the sets carry their own).
- *
- * TWO ARTICLES. article held an old and a new generation (h1, title, display beside h1-phone/tablet/desktop, title-phone/desktop,
- * display-phone/desktop; code beside inline-code and code-block). The new, ramp-bound one is taken; the old four are not built:
- * article/h1, /title, /display, /code. (The new ones are the values .kol-prose already reads.)
- *
- * SITE names no markdown element (hero, section and chapter-card roles only), so its elements are article's: one block below
- * serves both. Where a mode names no style for an element, the element keeps its inherited type; the few stand-ins are
- * folio h1 = title and li = body, workshop li = body (the markup needs an h1 and an li; Figma has no style for them).
- *
- * ROLES. An element role styles its tag inside [data-markdown]; every role (the elements too) is .kol-md-<role> for a
- * block that is not that tag (a lede, a label, a folio "shelf" title). The old classes stay, unchanged, until their
- * retirement (docs/operations/01-release/04-retirements.md): .kol-prose, .kol-sheet (its layout stays its own), .kol-reader-*,
- * .kol-doc-*. When both an old class and data-markdown sit on a root (MarkdownPage), this file is later in the cascade, so the
- * set wins on type and the old class keeps its layout. */
-/* article (32 Figma styles) */
 [data-markdown="article"],
 [data-markdown="site"]{
   --kol-md-display-font:var(--kol-font-family-sans-narrow);--kol-md-display-weight:500;--kol-md-display-size:var(--kol-ramp-h1);--kol-md-display-lh:var(--kol-ramp-h1-lh);--kol-md-display-ls:-0.01em;--kol-md-display-tt:none;
@@ -56,7 +25,6 @@
   --kol-md-display-upper-font:var(--kol-font-family-sans-narrow);--kol-md-display-upper-weight:500;--kol-md-display-upper-size:var(--kol-ramp-h1);--kol-md-display-upper-lh:var(--kol-ramp-h1-lh);--kol-md-display-upper-ls:-0.8px;--kol-md-display-upper-tt:uppercase;
 }
 
-/* site (10 Figma styles); its markdown elements are article's, the site set names none (the block above shares them) */
 [data-markdown="site"]{
   --kol-md-hero-title-font:var(--kol-font-family-sans-narrow);--kol-md-hero-title-weight:500;--kol-md-hero-title-size:var(--kol-ramp-h1);--kol-md-hero-title-lh:var(--kol-ramp-h1-lh);--kol-md-hero-title-ls:-0.01em;--kol-md-hero-title-tt:none;
   --kol-md-hero-label-font:var(--kol-font-family-mono);--kol-md-hero-label-weight:500;--kol-md-hero-label-size:var(--kol-ramp-u6);--kol-md-hero-label-lh:var(--kol-ramp-u6-lh);--kol-md-hero-label-ls:0.06em;--kol-md-hero-label-tt:none;
@@ -68,7 +36,6 @@
   --kol-md-chapter-card-10-font:var(--kol-font-family-mono);--kol-md-chapter-card-10-weight:400;--kol-md-chapter-card-10-size:var(--kol-ramp-l8);--kol-md-chapter-card-10-lh:var(--kol-ramp-l8-lh);--kol-md-chapter-card-10-ls:0em;--kol-md-chapter-card-10-tt:none;
 }
 
-/* research (28 Figma styles) */
 [data-markdown="research"]{
   --kol-md-milestone-head-font:var(--kol-font-family-sans-narrow);--kol-md-milestone-head-weight:700;--kol-md-milestone-head-size:var(--kol-ramp-l2);--kol-md-milestone-head-lh:var(--kol-ramp-l2-lh);--kol-md-milestone-head-ls:0em;--kol-md-milestone-head-tt:none;
   --kol-md-milestone-meta-font:var(--kol-font-family-mono);--kol-md-milestone-meta-weight:400;--kol-md-milestone-meta-size:var(--kol-ramp-l6);--kol-md-milestone-meta-lh:var(--kol-ramp-l6-lh);--kol-md-milestone-meta-ls:0em;--kol-md-milestone-meta-tt:none;
@@ -100,16 +67,8 @@
   --kol-md-td-font:var(--kol-font-family-mono);--kol-md-td-weight:400;--kol-md-td-size:var(--kol-ramp-l6);--kol-md-td-lh:var(--kol-ramp-l6-lh);--kol-md-td-ls:0em;--kol-md-td-tt:none;
 }
 
-/* folio retired 2026-12-09 (plan-2026-12-08-ds-owns-the-ui 3.5): its block is in _local/retired/191-folio-markdown-style/;
-   the name draws docs for one release (kol-framework `markdownSet`). */
-
-/* the reading text in mono (was .kol-reader-prose[data-family="mono"]): the running text takes the mono family, headings keep theirs */
 [data-markdown][data-family="mono"]{--kol-md-body-font:var(--kol-font-family-mono);--kol-md-li-font:var(--kol-font-family-mono);--kol-md-quote-font:var(--kol-font-family-mono);--kol-md-td-font:var(--kol-font-family-mono)}
 
-/* docs (plan-2026-12-08-ds-owns-the-ui 3.1; his naming 2026-12-09): the reading page at interface scale, lifted from
-   kol-fxr's docs (src/docs/docs.css, read 2026-12-09, itself taken from kol-atlas's docs reader). Not a Figma set. Every size is a ramp
-   step, the nearest to fxr's (W5.1, his yes 2026-12-09): 32 h5, 22 to t1 24, 17 to t3 18, 15 to t4 16, 13 to t5 14. Compact for titles, sans for text, mono for
-   code and labels. With folio and research retired and site gone to kol-branding, the sets are docs and article (workshop retired too, 4.4). */
 [data-markdown="docs"],[data-doc-roles="docs"]{
   --kol-md-h1-font:var(--kol-font-family-sans-compact);--kol-md-h1-weight:500;--kol-md-h1-size:var(--kol-ramp-h5);--kol-md-h1-lh:var(--kol-ramp-h5-lh);--kol-md-h1-ls:0;--kol-md-h1-tt:none;
   --kol-md-h2-font:var(--kol-font-family-sans-compact);--kol-md-h2-weight:500;--kol-md-h2-size:var(--kol-ramp-t1);--kol-md-h2-lh:var(--kol-ramp-t1-lh);--kol-md-h2-ls:0;--kol-md-h2-tt:none;
@@ -126,22 +85,17 @@
   --kol-md-code-font:var(--kol-font-family-mono);--kol-md-code-weight:400;--kol-md-code-size:var(--kol-ramp-t5);--kol-md-code-lh:var(--kol-ramp-t5-lh);--kol-md-code-ls:0;--kol-md-code-tt:none;
   --kol-md-th-font:var(--kol-font-family-mono);--kol-md-th-weight:400;--kol-md-th-size:var(--kol-ramp-t6);--kol-md-th-lh:var(--kol-ramp-t6-lh);--kol-md-th-ls:0.04em;--kol-md-th-tt:uppercase;
   --kol-md-td-font:var(--kol-font-family-sans);--kol-md-td-weight:400;--kol-md-td-size:var(--kol-ramp-t5);--kol-md-td-lh:var(--kol-ramp-t5-lh);--kol-md-td-ls:0;--kol-md-td-tt:none;
-  --kol-md-card-title-font:var(--kol-font-family-sans-compact);--kol-md-card-title-weight:500;--kol-md-card-title-size:var(--kol-ramp-t3);--kol-md-card-title-lh:var(--kol-ramp-t3-lh);--kol-md-card-title-ls:0;--kol-md-card-title-tt:none;
-  --kol-md-card-line-font:var(--kol-font-family-sans);--kol-md-card-line-weight:400;--kol-md-card-line-size:var(--kol-ramp-t5);--kol-md-card-line-lh:var(--kol-ramp-t5-lh);--kol-md-card-line-ls:0;--kol-md-card-line-tt:none;
+  --kol-md-card-title-font:var(--kol-font-family-sans-compact);--kol-md-card-title-weight:500;--kol-md-card-title-size:var(--kol-ramp-t3);--kol-md-card-title-lh:var(--kol-ramp-t3-lh);
+  --kol-md-card-line-font:var(--kol-font-family-sans);--kol-md-card-line-weight:400;--kol-md-card-line-size:var(--kol-ramp-t5);--kol-md-card-line-lh:var(--kol-ramp-t5-lh);
   --kol-md-li-font:var(--kol-md-body-font);--kol-md-li-weight:var(--kol-md-body-weight);--kol-md-li-size:var(--kol-md-body-size);--kol-md-li-lh:var(--kol-md-body-lh);--kol-md-li-ls:var(--kol-md-body-ls);--kol-md-li-tt:var(--kol-md-body-tt);
   --kol-md-link-deco:underline;
   --kol-md-link-ink:var(--kol-surface-on-primary);--kol-md-link-rule:var(--kol-accent-primary);--kol-md-marker:var(--kol-oq-64);--kol-md-quote-rule:var(--kol-ui-line);
 }
 
-/* workshop RETIRED 2026-12-09 (plan-2026-12-08-ds-owns-the-ui 4.4): nothing drew it; the showcase reads in docs. The
-   name is accepted one release by MarkdownPage and MarkdownBody and draws docs. */
-
-/* the steps: phone is the base above; 768 and 1280 take the next step (the ramp is the same in every font mode) */
 @media (min-width:768px){[data-markdown="article"],[data-markdown="site"]{--kol-md-display-size:var(--kol-ramp-d4);--kol-md-display-lh:var(--kol-ramp-d4-lh);--kol-md-display-md-size:var(--kol-ramp-d6);--kol-md-display-md-lh:var(--kol-ramp-d6-lh);--kol-md-title-size:var(--kol-ramp-h1);--kol-md-title-lh:var(--kol-ramp-h1-lh);--kol-md-h1-size:var(--kol-ramp-h1);--kol-md-h1-lh:var(--kol-ramp-h1-lh);--kol-md-display-upper-size:var(--kol-ramp-d4);--kol-md-display-upper-lh:var(--kol-ramp-d4-lh);}}
 @media (min-width:1280px){[data-markdown="article"],[data-markdown="site"]{--kol-md-h1-size:var(--kol-ramp-d6);--kol-md-h1-lh:var(--kol-ramp-d6-lh);}}
 @media (min-width:768px){[data-markdown="site"]{--kol-md-hero-title-size:var(--kol-ramp-d4);--kol-md-hero-title-lh:var(--kol-ramp-d4-lh);--kol-md-section-title-size:var(--kol-ramp-h1);--kol-md-section-title-lh:var(--kol-ramp-h1-lh);}}
 
-/* the roles: the element a role styles, and `.kol-md-<role>` for the roles that are not an element. A role a mode does not set leaves its element on the inherited type. */
 [data-markdown] .kol-md-display{font-family:var(--kol-md-display-font);font-weight:var(--kol-md-display-weight);font-size:var(--kol-md-display-size);line-height:var(--kol-md-display-lh);letter-spacing:var(--kol-md-display-ls);text-transform:var(--kol-md-display-tt)}
 [data-markdown] .kol-md-display-md{font-family:var(--kol-md-display-md-font);font-weight:var(--kol-md-display-md-weight);font-size:var(--kol-md-display-md-size);line-height:var(--kol-md-display-md-lh);letter-spacing:var(--kol-md-display-md-ls);text-transform:var(--kol-md-display-md-tt)}
 [data-markdown] .kol-md-display-upper{font-family:var(--kol-md-display-upper-font);font-weight:var(--kol-md-display-upper-weight);font-size:var(--kol-md-display-upper-size);line-height:var(--kol-md-display-upper-lh);letter-spacing:var(--kol-md-display-upper-ls);text-transform:var(--kol-md-display-upper-tt)}
@@ -229,19 +183,16 @@
 [data-markdown] .kol-md-total-bar-figure{font-family:var(--kol-md-total-bar-figure-font);font-weight:var(--kol-md-total-bar-figure-weight);font-size:var(--kol-md-total-bar-figure-size);line-height:var(--kol-md-total-bar-figure-lh);letter-spacing:var(--kol-md-total-bar-figure-ls);text-transform:var(--kol-md-total-bar-figure-tt)}
 [data-markdown] .kol-md-when-and-deliverable-lines{font-family:var(--kol-md-when-and-deliverable-lines-font);font-weight:var(--kol-md-when-and-deliverable-lines-weight);font-size:var(--kol-md-when-and-deliverable-lines-size);line-height:var(--kol-md-when-and-deliverable-lines-lh);letter-spacing:var(--kol-md-when-and-deliverable-lines-ls);text-transform:var(--kol-md-when-and-deliverable-lines-tt)}
 
-/* the rhythm of a bare [data-markdown] page: zero specificity, so a .kol-prose or .kol-sheet on the same root keeps its own */
 :where([data-markdown]) :where(h1,h2,h3,h4,h5,h6){margin:1.5em 0 .5em}
 :where([data-markdown]) :where(p,ul,ol,blockquote,pre,figure,table){margin:0 0 1em}
 :where([data-markdown]) :where(ul){list-style:disc;padding-left:1.5em}
 :where([data-markdown]) :where(ol){list-style:decimal;padding-left:1.5em}
 :where([data-markdown]) :where(a){text-decoration-line:var(--kol-md-link-deco)}
-:where([data-markdown]) :where(code,pre){font-family:var(--kol-font-family-mono)}
+:where([data-markdown]) :where(code,pre){font-family:var(--kol-type-text-font,var(--kol-font-family-mono))}
 :where([data-markdown]) :where(table){border-collapse:collapse;width:100%}
 :where([data-markdown]) :where(th,td){text-align:left;padding:.5em .75em;border-bottom:1px solid var(--kol-fg-12);vertical-align:top}
 :where([data-markdown]) :where(blockquote){padding-left:1.5em;border-left:2px solid var(--kol-fg-32)}
 
-/* docs: its rhythm and its ink (fxr's docs.css). Headings carry their own space above; text is the 80 ink, titles and
-   strong the full one, labels the 64. A link is the text's ink over an accent underline. */
 [data-markdown="docs"]{color:var(--kol-oq-80)}
 [data-markdown="docs"] :is(h1,h2,h3,h4,h5,h6){color:var(--kol-surface-on-primary);text-wrap:balance;scroll-margin-top:24px}
 [data-markdown="docs"] h1{margin:0}
@@ -263,10 +214,6 @@
 [data-markdown="docs"] .kol-md-card-line{font-family:var(--kol-md-card-line-font);font-weight:var(--kol-md-card-line-weight);font-size:var(--kol-md-card-line-size);line-height:var(--kol-md-card-line-lh);color:var(--kol-oq-64)}
 [data-markdown="docs"] :is(.kol-codeblock-wrapper,[data-wide]){margin:20px 0}
 
-/* THE SHOWCASE'S ROLES IN A DOCS PAGE (plan-2026-12-08-ds-owns-the-ui 4.1): the `.kol-doc-*` classes (kol-type-roles.css,
-   the showcase's 70 files) read the docs set inside `[data-markdown="docs"]` or `[data-doc-roles="docs"]`. The second sets the docs values
-   and types ONLY these classes, never a bare tag, so it can sit on an app's root over component previews (the showcase's
-   `<html>`) with no file edited. Outside a docs page the classes keep their own values (kol-website, kol-branding and kol-atlas use them). */
 :is([data-markdown="docs"],[data-doc-roles="docs"]) .kol-doc-eyebrow{font-family:var(--kol-md-eyebrow-font);font-weight:var(--kol-md-eyebrow-weight);font-size:var(--kol-md-eyebrow-size);line-height:var(--kol-md-eyebrow-lh);letter-spacing:var(--kol-md-eyebrow-ls);text-transform:var(--kol-md-eyebrow-tt);color:var(--kol-oq-64);}
 :is([data-markdown="docs"],[data-doc-roles="docs"]) .kol-doc-heading{font-family:var(--kol-md-h1-font);font-weight:var(--kol-md-h1-weight);font-size:var(--kol-md-h1-size);line-height:var(--kol-md-h1-lh);letter-spacing:var(--kol-md-h1-ls);text-transform:var(--kol-md-h1-tt);color:var(--kol-surface-on-primary);}
 :is([data-markdown="docs"],[data-doc-roles="docs"]) .kol-doc-section-title{font-family:var(--kol-md-h2-font);font-weight:var(--kol-md-h2-weight);font-size:var(--kol-md-h2-size);line-height:var(--kol-md-h2-lh);letter-spacing:var(--kol-md-h2-ls);text-transform:var(--kol-md-h2-tt);color:var(--kol-surface-on-primary);}

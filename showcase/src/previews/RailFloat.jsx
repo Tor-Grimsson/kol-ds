@@ -3,7 +3,6 @@ import { RailFloat, LabeledControl, Slider, ToggleSwitch } from '@kolkrabbi/kol-
 
 export const stage = 'hug'
 
-/* the float Rail shell: header, body, fold — open and folded side by side */
 export default function RailFloatPreview() {
   const [v, setV] = useState(64)
   const [on, setOn] = useState(true)
@@ -17,6 +16,13 @@ export default function RailFloatPreview() {
           <Slider aria-label="Opacity" value={v} onChange={setV} />
         </LabeledControl>
       </RailFloat>
+    </div>
+  )
+}
+
+export function examples() {
+  return (
+    <div className="dark flex flex-wrap items-start gap-6">
       <RailFloat title="Layer" foldable defaultFolded />
     </div>
   )

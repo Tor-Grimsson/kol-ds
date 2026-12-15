@@ -6,7 +6,7 @@ import { usePopover, PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
 const cap = (v) => String(v).charAt(0).toUpperCase() + String(v).slice(1)
 const KEY = 'kol-variants-control'
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY) ?? 'null') } catch { return null } }
-const write = (p) => { try { p ? localStorage.setItem(KEY, JSON.stringify(p)) : localStorage.removeItem(KEY) } catch { /* private mode */ } }
+const write = (p) => { try { p ? localStorage.setItem(KEY, JSON.stringify(p)) : localStorage.removeItem(KEY) } catch {   } }
 const clamp = (p) => (typeof window === 'undefined' ? p : { x: Math.min(Math.max(8, p.x), window.innerWidth - 56), y: Math.min(Math.max(8, p.y), window.innerHeight - 56) })
 
 /**
@@ -57,13 +57,11 @@ export default function VariantsControl({ axes = [], value = {}, onChange, child
       window.removeEventListener('pointerup', up)
       const d = drag.current
       if (d?.moved) setPos((p) => { write(p); return p })
-      /* the click that ends a drag is swallowed below; clear the flag after it has passed */
       setTimeout(() => { drag.current = null }, 0)
     }
     window.addEventListener('pointermove', move)
     window.addEventListener('pointerup', up)
   }
-  /* a drag's closing click never reaches the button (so it never opens the panel) */
   const onClickCapture = (e) => { if (drag.current?.moved) { e.stopPropagation(); e.preventDefault() } }
   const reset = () => { write(null); setPos(null) }
 
@@ -74,13 +72,12 @@ export default function VariantsControl({ axes = [], value = {}, onChange, child
     <div className={`fixed z-10 ${className}`.trim()} style={pos ? { ...style, top: undefined, right: undefined, ...where } : where}>
       <span ref={popover.refs.setReference} {...popover.getReferenceProps()} onPointerDown={onPointerDown} onClickCapture={onClickCapture} onDoubleClick={reset} className="inline-flex touch-none">
         <Tooltip label="Drag to move · double-click to put back" disabled={open}>
-          <Button iconOnly="slider-01" size="lg" tone="inverted" radius="full" aria-label="Variants" style={{ boxShadow: 'var(--kol-shadow-lg)' }} pressed={open} />
+          <Button iconOnly="slider-01" size="lg" tone="inverted" radius="full" aria-label="Variants" style={{ boxShadow: 'var(--kol-shadow-float)' }} pressed={open} />
         </Tooltip>
       </span>
       <PopoverPanel popover={popover} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 p-3 max-w-[calc(100vw-16px)]">
         {axes.map((a) => [
           <span key={`${a.key}-l`} className="kol-mono-12 text-body">{a.label}</span>,
-          /* a row wider than the panel (a phone, a long axis) scrolls sideways in its cell — every option still one tap away */
           <div key={a.key} className="min-w-0 overflow-x-auto">
             <ButtonGroup layout="joined" size="sm" className="w-max min-w-full" ariaLabel={a.label} value={value[a.key]} onChange={(v) => onChange?.(a.key, v)}
               options={a.options ?? (a.values ?? []).map((v) => ({ value: v, label: cap(v) }))} />

@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-framework`
 - **Category:** framework
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
+- **Origin:** `kol-framework/src/ThemeToggle.jsx#L47-L166 · kol-framework/src/theme.js#L12-L54`
 - **Real-world usages found:** 11 across 11 files in 6 apps
 - **Weighted inbound:** 33★ across 11 edges — 11×3★
 - **Used in:** kol-atlas, kol-branding, kol-chess, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** HubSettingsRail, ShellHeader, SideNav, TakeoverMenu, which reach kol-fxr, kol-hq
 
 ## Who depends on this
 
@@ -21,8 +25,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-chess/src/SettingsPage.jsx` |
 | 3 | 1 | `kol-mirror/src/components/mirror/StudioRail.jsx` |
 | 3 | 1 | `kol-monitor/src/pages/StagePage.jsx` |
+| 3 | 1 | `kol-website/apps/foundry/src-c/components/layout/website/TakeoverMenu.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/brand/pages/IconsGallery.jsx` |
-| 3 | 1 | `kol-website/apps/web/src/components/layout/website/TakeoverMenu.jsx` |
 
 ## Import
 

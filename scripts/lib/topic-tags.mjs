@@ -28,7 +28,6 @@ export const TOPICS = [
   [/\b(knob|fader|jack|module|rack|led|rocker|channel|instrument|signal|envelope generator)\w*/i, 'domain/hardware'],
   [/\b(price|product|print|store|storefront|cart|commerce)\w*/i, 'domain/store'],
   [/\b(code|syntax|copy)\b/i, 'domain/code'],
-  /* not the bare word "shell": ".kol-control shell" is a styling phrase, not the app shell */
   [/\b(app|hub|studio|masthead|header|footer)\b/i, 'domain/app-shell'],
   [/\b(type|font|glyph|typeface|specimen)\b/i, 'domain/typography'],
   [/\b(color|colour|swatch|hue|spectrum|ramp|gradient)\w*/i, 'domain/color'],
@@ -41,7 +40,6 @@ export const TOPICS = [
   [/\b(tag|tags|chip|pill|badge)\b/i, 'domain/tags'],
 ]
 
-/* The tags that say nothing: on most pages, or on every page (W6). */
 export const NOISE = new Set(['domain/design-system', 'audience/consumer'])
 
 export const topicsOf = (...texts) => {

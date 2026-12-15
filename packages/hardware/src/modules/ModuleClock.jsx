@@ -3,10 +3,6 @@ import LED from '../indicators/LED.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 
-/* THE CLOCK MODULE'S FACE, from kol-fxr's `src/monitor/modules/control/ClockModule.jsx` (`ClockPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the clock.
- * Its 6px BPM readout is the micro role. */
-
 const DIVS = [1, 2, 3, 4, 5, 6, 7, 8]
 
 /**

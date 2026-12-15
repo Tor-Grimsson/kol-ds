@@ -25,7 +25,6 @@ export default function DocsRail({ sections = [], current, linkComponent, onPick
   const filter = filterRef ?? own
   const list = useRef(null)
   const term = q.trim().toLowerCase()
-  /* the open page's row into view (fxr's LeftRail 49-54): on a new page, and when the rail goes from hidden to seen */
   useEffect(() => {
     const box = list.current?.closest('[data-rail-body]')
     if (!box) return

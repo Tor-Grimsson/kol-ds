@@ -1,32 +1,18 @@
-import { LabeledControlSection, SettingsChoice, SettingsRow, SettingsSwitch } from './SettingsPanel.jsx'
+import {LabeledControlSection, SettingsChoice, SettingsRow, SettingsSwitch } from './SettingsPanel.jsx'
 import Slider from '../molecules/Slider.jsx'
 import Kbd, { KbdKeys } from '../atoms/Kbd.jsx'
 
-/* A STRING VALUE WEARS THE DS'S CLASS (user 2026-10-24, on Mirror's settings rail: *"YOU ARE USING A HELPER text for
- * paragraphs"* — *"THIS SHOULDNT BE POSSIBLE if you were using a preset"*). A consumer that hands rows as data never
- * picks a text class: a plain `value` is drawn in `kol-mono-12 text-body`, the file rail's and the shortcut rows' voice.
- * A node passed as `value` is the consumer's and stays as given. */
 const isText = (v) => typeof v === 'string' || typeof v === 'number'
 const textValue = (v) => <span className="kol-mono-12 text-body">{v}</span>
-/* a section's `note` — a sentence or two under the eyebrow, before the rows (Mirror's Memory, Monitor's Patches): mono-12
- * in the meta ink, the panel's own intro voice. It wraps — the helper law is about helper text, and this is not helper */
 const notes = (note) => (Array.isArray(note) ? note : [note]).map((n, i) => <p key={i} className="kol-mono-12 text-meta">{n}</p>)
-/* the typed controls — the DS's, in the surface's tone; `render` stays the escape hatch for a control the DS has no word for */
 const control = (row) => {
-  /* a shortcut row's key is the skin's own key mark, unaltered, one cap per key (plan-2026-12-08-default-on-roles 13.7) */
   if (row.type === 'key') return isText(row.value) ? <KbdKeys keys={row.value} /> : <Kbd>{row.value}</Kbd>
   if (row.type === 'choice') return <SettingsChoice options={row.options ?? []} value={row.value} onChange={row.onChange} ariaLabel={row.ariaLabel ?? (typeof row.label === 'string' ? row.label : undefined)} />
   if (row.type === 'switch') return <SettingsSwitch on={!!row.on} onChange={row.onChange} disabled={row.disabled} disabledHint={row.disabledHint} label={row.ariaLabel ?? (typeof row.label === 'string' ? row.label : undefined)} />
-  /* a slider row (review 2, 2026-10-25 — the Stage's parameters in H): the DS Slider across the value column, the track
-   * fluid, the readout the DS Input at a fixed `displayWidth` (3 chars) so every row's track and chip align (his review:
-   * *"sliders should be using the space better and we have input component"*); `min` · `max` · `step` · `value` ·
-   * `onChange` · `formatValue` · `defaultValue` are the Slider's. Its label column is 80 unless a width is given — the
-   * track takes the rest (*"why cant the slider use the space available"*); the chip is `preset="rail"`, 8 at the sides */
   if (row.type === 'slider') return <Slider className="w-full" readout="input" displayWidth={row.displayWidth ?? 3} readoutPreset="rail" min={row.min} max={row.max} step={row.step} value={row.value} onChange={row.onChange} formatValue={row.formatValue} defaultValue={row.defaultValue} disabled={row.disabled} aria-label={row.ariaLabel ?? (typeof row.label === 'string' ? row.label : undefined)} />
   if (row.render) return row.render()
   return isText(row.value) ? textValue(row.value) : row.value
 }
-/* a typed row's cell: a choice fills the value column, a switch sits at its end, text sits on the baseline */
 const rowAlign = (row, fallback) => row.align ?? (row.type === 'choice' || row.type === 'slider' ? 'fill' : fallback)
 
 /**

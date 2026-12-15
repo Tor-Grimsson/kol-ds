@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { OverlayLineSwell } from '@kolkrabbi/kol-component'
 
-/* Line Swell's drag handles (kol-fxr's, plan-2026-12-09-fxr-forks-home 3.14): fixed to the screen, so the preview
-   places them from its own box; the host maps the board and writes the controls */
 export default function OverlayLineSwellPreview() {
   const ref = useRef(null)
   const [r, setR] = useState(null)

@@ -2,10 +2,6 @@ import { Divider } from '@kolkrabbi/kol-component'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleIconSelect } from './ModuleGeneratorsParts.jsx'
 
-/* THE LOGIC MODULE'S FACE, from kol-fxr's `src/monitor/modules/control/LogicModule.jsx` (`LogicPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` (1U) and runs the
- * gate. */
-
 /**
  * ModuleLogic — The body of the Logic module. The six gates (and, or, xor, not, nand, nor), the two inputs and the
  * output.

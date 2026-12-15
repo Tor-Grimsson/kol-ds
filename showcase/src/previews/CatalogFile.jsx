@@ -1,6 +1,5 @@
 import { CatalogFile } from '@kolkrabbi/kol-shell'
 
-/* One file's own page in a catalog (kol-fxr's Library file page, plan-2026-12-09-fxr-forks-home 3.6): every word is the host's */
 export default function CatalogFilePreview() {
   return (
     <div className="flex h-[640px] flex-col overflow-hidden">

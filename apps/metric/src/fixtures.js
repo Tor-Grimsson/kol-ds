@@ -1,7 +1,3 @@
-/* STATIC FIXTURES, NOT LIVE UMAMI. The pages are kol-website metric's /demo-11 verbatim; every `/api/*` call they make
- * is answered here from `fixtures.json` — the responses /demo-11 got when it was captured (2026-10-31). An exact URL
- * wins; otherwise the same call with its time window stripped, choosing the captured window that sits where the asked
- * one does relative to now (so "this period" and "the previous period" stay apart on a later day). */
 import FIX from './fixtures.json'
 
 const TIME = ['startAt', 'endAt', 't']

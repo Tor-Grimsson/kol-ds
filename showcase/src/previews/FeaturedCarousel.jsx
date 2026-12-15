@@ -2,7 +2,6 @@ import { FeaturedCarousel } from '@kolkrabbi/kol-component'
 
 export const stage = 'full'
 
-// Neutral stand-in artwork — inline SVG data URIs, no network, render anywhere.
 const bg = (base, ring) =>
   `data:image/svg+xml,${encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="${base}"/><circle cx="1150" cy="330" r="360" fill="none" stroke="${ring}" stroke-width="2"/><circle cx="1150" cy="330" r="220" fill="none" stroke="${ring}" stroke-width="2"/><line x1="0" y1="640" x2="1600" y2="640" stroke="${ring}" stroke-width="1"/><line x1="420" y1="0" x2="420" y2="900" stroke="${ring}" stroke-width="1"/></svg>`,

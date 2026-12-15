@@ -1,5 +1,3 @@
-/* Where journeys go from a page (or come from, by end point): `journeys` `{ items: [path, ...], count }`, three
- * columns that open one after another as a path is picked. */
 import { useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { Button, SearchInput, Dropdown } from '@kolkrabbi/kol-component'
@@ -13,7 +11,6 @@ export default function JourneyExplorer({ journeys: raw = [], loading }) {
     const items = j.items.filter((x) => x != null)
     return { items: mode === 'start' ? items : [...items].reverse(), count: j.count }
   })
-  /* column n: what sits at position n among journeys matching the picked prefix */
   const column = (n) => {
     const m = new Map()
     for (const j of journeys) {

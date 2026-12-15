@@ -1,19 +1,3 @@
-/* THE FAKE BUCKET — olina's R2 bucket, imagined (plan v2, 2026-09-26). Bytes, keys, folders and
- * the trash. Everything ABOUT a file that a bucket cannot hold — tags, favourites, the event log,
- * settings — is the fake D1 beside it (`d1.js`), keyed by the file's permanent `id`
- * exactly as olina's `files.id` is, so a rename or move keeps every row.
- *
- * The fake tree, mutable, in session memory. No network, no provider, no
- * credentials — see docs/operations/07-apps-tier/01-tier-rules.md.
- *
- * A folder is a NODE here, not a prefix inferred from keys. That is the single
- * structural difference from the live bucket, and it is what gives create /
- * rename / move / delete something to act on. `listMedia` projects the tree
- * back down to the flat key list the DS pages already take, so the components
- * see exactly the shape they see in production.
- *
- * Every mutation is synchronous against this object. The client wrapper is what
- * makes the verbs async, because the pages await them. */
 
 import { BUCKETS, SEED, contentTypeOf, uploadedOf } from './seed.js'
 import { assetFile, assetSize, SEED_TRASH } from './assets.js'
@@ -25,7 +9,6 @@ const parentOf = (path) => {
   return i === -1 ? '' : trimmed.slice(0, i + 1)
 }
 
-/* a permanent id per file, minted once — olina's `files.id` (10 chars there, a counter here) */
 let idSeq = 0
 const mintId = () => `f${++idSeq}`
 
@@ -36,11 +19,7 @@ function build() {
     const folders = new Set(seed.folders)
     const files = new Map()
     for (const key of seed.files) {
-      /* `file` names the real bytes and rides the record through rename/copy, so a moved file
-       * still previews as itself. */
       files.set(key, { id: mintId(), key, contentType: contentTypeOf(key), size: assetSize(id, key) ?? 0, uploaded: uploadedOf(key), file: assetFile(id, key) })
-      // Every ancestor of a seeded file exists as a folder even if the seed
-      // forgot to list it — otherwise the tree and the keys could disagree.
       let p = parentOf(key)
       while (p) { folders.add(p); p = parentOf(p) }
     }
@@ -50,10 +29,6 @@ function build() {
 }
 
 let tree = build()
-/* THE TRASH (user 2026-09-23: *"a temporary trash location … a failsafe"*). Delete moves the
- * records here instead of dropping them; restore puts them back under their old path. Entries
- * older than TRASH_DAYS are purged whenever the trash is read. In a real bucket this is a
- * `.trash/` prefix with a lifecycle rule — the shape is the same: path, bytes, when. */
 const TRASH_DAYS = 30
 let trash = []
 let trashSeq = 0
@@ -82,12 +57,9 @@ export const buckets = () => BUCKETS.map((b) => ({ ...b }))
 export function list(bucketId, prefix = '') {
   const { files } = bucketOf(bucketId)
   const out = []
-  /* the listing never carries a file's text — the editor reads it through `textOf` */
   for (const f of files.values()) {
     if (prefix && !f.key.startsWith(prefix)) continue
     const { text, ...rest } = f
-    /* TWO DATES PER FILE (plan-2026-12-08-default-on-roles 13.5): `created`, written once, and `modified`, written on every
-     * replace; a file that has only its one date starts both from it */
     out.push({ ...rest, created: f.created ?? f.uploaded, modified: f.modified ?? f.uploaded })
   }
   return out
@@ -104,8 +76,6 @@ export function folderTree() {
     for (const f of files.values()) {
       total += 1
       bytes += f.size
-      // A folder's tally is everything BELOW it, not just direct children —
-      // that is what a file browser shows.
       let p = parentOf(f.key)
       while (p) {
         const c = (counts[p] ??= { files: 0, bytes: 0 })
@@ -114,7 +84,6 @@ export function folderTree() {
         p = parentOf(p)
       }
     }
-    // An empty folder still has a row, so it still needs a (zero) tally.
     for (const f of folders) counts[f] ??= { files: 0, bytes: 0 }
     out[id] = { folders: [...folders].sort(), counts, files: total, bytes }
   }
@@ -185,7 +154,6 @@ export function restore(id) {
 }
 
 /** Gone for good: one entry, or everything in a bucket's trash. */
-/* both report the file ids that are now gone for good, so the D1 rows about them can go too */
 export function purge(id) {
   const gone = trash.filter((x) => x.id === id)
   trash = trash.filter((x) => x.id !== id)
@@ -245,12 +213,12 @@ export function put(bucketId, key, { size, contentType, url } = {}) {
   const { folders, files } = bucketOf(bucketId)
   const prior = files.get(key)
   files.set(key, {
-    id: prior?.id ?? mintId(), // an overwrite is the same file; a new key is a new one
+    id: prior?.id ?? mintId(),
     key,
     contentType: contentType || contentTypeOf(key),
     size: size ?? 0,
     uploaded: new Date().toISOString(),
-    created: prior?.created ?? prior?.uploaded ?? new Date().toISOString(), // once: a replace keeps it
+    created: prior?.created ?? prior?.uploaded ?? new Date().toISOString(),
     modified: new Date().toISOString(),
     ...(url && { url }),
   })

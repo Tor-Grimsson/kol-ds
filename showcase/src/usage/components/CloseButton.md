@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 12 across 12 files in 2 apps
-- **Weighted inbound:** 36★ across 12 edges — 12×3★
+- **Family:** Editor
+- **Tags:** `family/editor` `used-by/kol-foundry` `used-by/kol-fxr`
+- **Origin:** `kol-fxr/src/editor/OutputView.jsx#L133-L139`
+- **Real-world usages found:** 11 across 11 files in 2 apps
+- **Weighted inbound:** 33★ across 11 edges — 11×3★
 - **Used in:** kol-foundry, kol-fxr
+- **Drawn by:** ControlSection, DetailsOverlay, FullscreenOverlay, InspectorSection, LabeledControlSection, MediaInspector, ModalColorModes, ModalHeader, Rail, RailRow, RailSection, Section and 8 more, which reach kol-atlas, kol-branding, kol-chess, kol-hq, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 
@@ -23,7 +27,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-foundry/tg-tools/kol-typelab/_ref/prototypo/app/scripts/components/prototypo-word.components.jsx` |
 | 3 | 1 | `kol-foundry/tg-tools/kol-typelab/_ref/prototypo/app/scripts/components/slider-tooltip.components.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/OutputView.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/color/ModalColorModes.jsx` |
 
 ## Import
 
@@ -61,14 +64,14 @@ From `kol-foundry/tg-media/repos/typelab-ref/prototypo/app/scripts/components/pr
 						/>
 ```
 
-From `kol-fxr/src/editor/color/ModalColorModes.jsx`:
-
-```jsx
-<CloseButton onClick={close} size="sm" className="!absolute right-3" />
-```
-
 From `kol-foundry/tg-media/repos/typelab-ref/prototypo/app/scripts/components/indivMode/create-param-group.components.jsx`:
 
 ```jsx
 <CloseButton click={this.close} />
+```
+
+From `kol-foundry/tg-media/repos/typelab-ref/prototypo/app/scripts/components/slider-tooltip.components.jsx`:
+
+```jsx
+<CloseButton click={this.closeTooltip} />
 ```

@@ -1,9 +1,6 @@
 import { DocHeader, usePageMeta } from '@kolkrabbi/kol-workshop'
 import { PageHeader } from '@kolkrabbi/kol-component'
 
-/* Round 11 — one header, two levels (plan-2026-10-17 6.4). Simplified 2026-10-18 on the user's word: the scale
- * follows Material 3's — a page lede at "title large" (22/28), section text at "body large" (16/24, +0.5px) —
- * in KOL's faces. The earlier comparison page is in _tmp/2026-10-17-dev-space/round11-before-simplify.jsx. */
 export const meta = {
   round: 11,
   date: '2026-10-17',
@@ -35,7 +32,6 @@ export default function OpenQuestionsRound11() {
       {LEVELS.map((l) => (
         <section key={l.level} className="flex flex-col gap-3">
           <div className="rounded border border-fg-08 p-10 bg-surface-primary">
-            {/* SHIPPED (2026-10-18): the approved header IS PageHeader — register="site", page at xl, section at md */}
             <PageHeader register="site" level={l.level === 'Page' ? 'page' : 'section'} size={l.level === 'Page' ? 'xl' : 'md'} eyebrow={l.eyebrow} title={l.title} description={l.body} />
           </div>
           <ul className="kol-mono-12 text-meta flex flex-col gap-1">

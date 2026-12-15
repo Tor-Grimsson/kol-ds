@@ -76,7 +76,6 @@ Every page that fits WebsiteLayout, from `showcase/src/nav/placements.js` (the l
 | `ContentCollection` | runs here today |
 | `SectionText` | runs here today |
 | `PageSection` | runs here today |
-| `ProductDetailLayout` | fits, placed for review |
 | `PrintsGrid` | fits, placed for review |
 <!-- /placements: website -->
 

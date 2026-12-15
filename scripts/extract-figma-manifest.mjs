@@ -29,7 +29,6 @@ const sources = json('component-sources.json')
 const compIndex = json('composition-index.json')
 const composition = json('composition.json')
 
-/* used-by: invert composition-index (file → what it nests) into name → who nests it */
 const nameOfFile = Object.fromEntries(Object.entries(sources).map(([n, f]) => [f, n]))
 const usedBy = {}
 for (const [file, targets] of Object.entries(compIndex)) {
@@ -38,12 +37,10 @@ for (const [file, targets] of Object.entries(compIndex)) {
   for (const { target } of targets) (usedBy[target] ||= new Set()).add(owner)
 }
 
-/* sets each component belongs to */
 const setsOf = {}
 for (const [key, entry] of Object.entries(composition.sets ?? {})) for (const n of entry?.kol ?? []) (setsOf[n] ||= []).push(key)
 
 function barrels(pkgDir) {
-  /* `showcase` is the showcase's Specimen copy (2026-12-05, kol-styleguide left for kol-branding) */
   const src = pkgDir === 'showcase' ? join(REPO, 'showcase/src/specimen') : join(PKGS, pkgDir, 'src')
   if (!existsSync(join(src, 'index.js'))) return null
   const files = {}
@@ -71,7 +68,7 @@ for (const dir of [...readdirSync(PKGS).sort(), 'showcase']) {
     if (DOCS_ONLY.includes(name) || DEPRECATED.includes(name) || MEMBER_OF[name]) continue
     const folder = folderOf(src)
     const tier = dir === 'component' ? (TIER_FOLDERS.has(folder) ? folder : null) : (TIER_FOLDERS.has(TIERS[name]) ? TIERS[name] : null)
-    if (!tier) continue // hooks, graphics, loaders: not on the Components page
+    if (!tier) continue
     seen.add(name)
     rows.push({
       name, pkg, tier,

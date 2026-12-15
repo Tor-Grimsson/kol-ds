@@ -2,7 +2,6 @@ import { Heatmap } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'md'
 
-// Inline fixture — deploy activity as a day × 2-hour-bucket grid (7 rows × 12 cols).
 const data = [
   [0, 0, 1, 0, 2, 3, 4, 2, 1, 0, 0, 0],
   [1, 0, 0, 2, 5, 6, 4, 3, 2, 1, 0, 0],

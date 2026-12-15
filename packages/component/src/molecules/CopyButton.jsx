@@ -32,7 +32,6 @@ export default function CopyButton({ text, className = '', ...props }) {
         try {
           await navigator.clipboard.writeText(typeof text === 'function' ? text() : String(text ?? ''))
         } catch {
-          /* clipboard blocked — silent */
         }
       }}
       {...props}

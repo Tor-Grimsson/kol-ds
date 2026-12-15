@@ -4,9 +4,6 @@ import { MediaPicker, Button } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-/* kol-fxr's editor Media window (plan-2026-12-06-media-kolbox 3.1): the bucket, the crumbs, Search, columns, rows and
- * grid, the count line with the size Slider, Cancel and Use. onSelect(url, { key, bucket, contentType, kind }) then
- * closes. Any file is taken here, so Use lights on every pick. */
 export const variants = ['default']
 
 export default function MediaPickerPreview({ variant = 'default' }) {

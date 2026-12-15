@@ -43,7 +43,6 @@ export default function DiagonalMarqueeRiver({
   const tweensRef = useRef([])
   const reducedMotion = usePrefersReducedMotion()
 
-  // Deal items round-robin into columns (optionally shuffled once).
   const columns = useMemo(() => {
     const pool = shuffle ? [...items].sort(() => Math.random() - 0.5) : items
     const cols = Array.from({ length: colCount }, () => [])
@@ -62,13 +61,13 @@ export default function DiagonalMarqueeRiver({
 
       colEls.forEach((colEl, i) => {
         colEl.style.willChange = 'transform'
-        const singleSetHeight = colEl.scrollHeight / 2 // one copy of the doubled list
+        const singleSetHeight = colEl.scrollHeight / 2
         const speed = columnSpeeds[i] || 30
-        const initialOffset = -(singleSetHeight * ((i * 0.15) % 1)) // staggered per-column start
+        const initialOffset = -(singleSetHeight * ((i * 0.15) % 1))
         gsap.set(colEl, { y: initialOffset })
         const tween = gsap.to(colEl, {
-          y: initialOffset - singleSetHeight, // travel exactly one set → seamless
-          duration: singleSetHeight / speed, // constant px/s regardless of column length
+          y: initialOffset - singleSetHeight,
+          duration: singleSetHeight / speed,
           ease: 'none',
           repeat: -1,
         })
@@ -78,7 +77,6 @@ export default function DiagonalMarqueeRiver({
 
     build()
 
-    // Pause tweens while the stage is off-screen.
     const io = new IntersectionObserver(
       ([entry]) => {
         tweensRef.current.forEach((tw) => (entry.isIntersecting ? tw.resume() : tw.pause()))
@@ -87,9 +85,6 @@ export default function DiagonalMarqueeRiver({
     )
     if (containerRef.current) io.observe(containerRef.current)
 
-    // [source-bug] resize-remeasure: source keyed only on the item list, so a
-    // viewport change left the tweens measuring a stale scrollHeight. Rebuild
-    // on container resize (debounced).
     let raf = 0
     const ro = new ResizeObserver(() => {
       cancelAnimationFrame(raf)

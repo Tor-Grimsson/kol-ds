@@ -1,7 +1,7 @@
 import MobileThumbnail from '../atoms/MobileThumbnail.jsx'
 
 /**
- * MobileFileCard — A file or folder as a card on a phone. kol-fxr's MobileFileCard (lifted 2026-12-09): 162 wide, the 92
+ * MobileFileCard — A file or folder as a phone card. A file or folder as a card on a phone. kol-fxr's MobileFileCard (lifted 2026-12-09): 162 wide, the 92
  * high cover over the name (13 / 16) and, when there is one, its folder (12 / 15, muted); 8 apart without the folder
  * line, 4 with it.
  *

@@ -7,25 +7,28 @@ import { createContext, useContext, useState, useCallback } from 'react'
  * (how people look for a component). Persisted to localStorage.
  */
 const KEY = 'kol-showcase-grouping'
-/* atomic is the default (user ruling 2026-07-30) — function is the opt-in. */
 const DEFAULT = 'atomic'
+const UNPREVIEWED_KEY = 'kol-showcase-unpreviewed'
 const GroupingContext = createContext(null)
 
-/* Order by — the atomic tier (default) or what a component does. Package is a FILTER on the
- * Components index, never a grouping that sends you to a set page (2026-09-30). */
-export const GROUP_OPTIONS = [{ value: 'atomic', label: 'Atomic' }, { value: 'function', label: 'Function' }]
+export const GROUP_OPTIONS = [{ value: 'atomic', label: 'Atomic' }, { value: 'function', label: 'Function' }, { value: 'family', label: 'Family' }]
 
 export function GroupingProvider({ children }) {
   const [mode, setModeState] = useState(() => {
-    try { const v = localStorage.getItem(KEY); return v === 'function' ? v : DEFAULT /* 'package' left Group by 2026-09-30 — it is a filter */ } catch { return DEFAULT }
+    try { const v = localStorage.getItem(KEY); return v === 'function' || v === 'family' ? v : DEFAULT   } catch { return DEFAULT }
   })
   const setMode = useCallback((m) => {
     setModeState(m)
-    try { localStorage.setItem(KEY, m) } catch { /* private mode / no storage */ }
+    try { localStorage.setItem(KEY, m) } catch {   }
   }, [])
-  return <GroupingContext.Provider value={{ mode, setMode }}>{children}</GroupingContext.Provider>
+  const [unpreviewed, setUnpreviewedState] = useState(() => { try { return localStorage.getItem(UNPREVIEWED_KEY) === '1' } catch { return false } })
+  const setUnpreviewed = useCallback((on) => {
+    setUnpreviewedState(on)
+    try { if (on) localStorage.setItem(UNPREVIEWED_KEY, '1'); else localStorage.removeItem(UNPREVIEWED_KEY) } catch {   }
+  }, [])
+  return <GroupingContext.Provider value={{ mode, setMode, unpreviewed, setUnpreviewed }}>{children}</GroupingContext.Provider>
 }
 
 export function useGrouping() {
-  return useContext(GroupingContext) || { mode: DEFAULT, setMode: () => {} }
+  return useContext(GroupingContext) || { mode: DEFAULT, setMode: () => {}, unpreviewed: false, setUnpreviewed: () => {} }
 }

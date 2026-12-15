@@ -12,33 +12,18 @@ import KindOverview from './KindOverview';
 import { BUCKETS, setBucket, publicUrl, uploadFile, renameObject, deleteObject, mediaClient } from './lib/fixture';
 import { getSession, signIn, signOut, loadPrefs, savePref } from './lib/session';
 import { DEFAULTS, loadSettings, saveSettings, resetSettings, loadUploadChoice, saveUploadChoice } from './lib/settings';
-// The folder tree, read off the fixture's store (kol-website bakes it to data/folder-tree.json): folders per bucket,
-// so the columns draw with no fetch. The explorer takes it as the `folderTree` seam.
 const bakedTree = mediaClient.folderTree();
-
-/* ON THE CURRENT MEDIA PACKAGES (2026-10-06) — the shape of kol-ds-ui's own apps/media, on the live
- * API instead of its fixture: `PageShell` is the tool frame (app anatomy § Tool frame), and
- * `MediaLibrary variant="explorer"` is ONE surface with the browser and the files wall as two views
- * behind a switch and its own keys (B F R C G · K). `phoneTabs` stays off, as in the DS's own app — on, its pill sat over the crumb line at 390. This file used to stack
- * `browse` and `library` as two full-height surfaces and carry the phone tabs itself. */
 
 const TITLE = 'KOL-R2B2';
 
-// Only stills make a useful 44px tile. Against a LIVE bucket a video thumb pulls the whole object
-// for a 44px tile, and some of those are 400 MB — the DS draws a kind glyph for everything else.
 const THUMBABLE = new Set(['image']);
 
-/* How a date READS is ours, not the DS's — that is why `formatDate` is a seam beside
- * `formatSize` (component 0.209.0). Short local date (`28.8.2026`), because the meta line
- * cannot wrap and an ISO stamp fills it alone. */
 const formatDate = (iso) => {
   if (!iso) return '';
   const d = new Date(iso);
   return Number.isNaN(+d) ? iso : `${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`;
 };
 
-/* The Shortcuts tab of the settings rail — the explorer's keys. N is left out: this API has
- * no create-folder endpoint, so the explorer never binds it. */
 const SHORTCUTS = [
   { section: 'Views', items: [
     { id: 'b', label: 'Browse', combo: 'B' },
@@ -56,22 +41,15 @@ const SHORTCUTS = [
   ] },
 ];
 
-/* THE SETTINGS WINDOW (plan-2026-12-08-ds-owns-the-ui 2.3): kol-shell's, `HubSettingsRail frame="window"`, with the
- * Settings and Shortcuts tabs and its Display section (Mode, and Style: Default or Kolbox). Media's own rail and Skin row
- * went to `_local/retired/177-media-settings-rail/`. */
-
-// The last-used bucket survives a reload (localStorage; falls back to r2).
 const BUCKET_KEY = 'kol-r2b2:bucket';
 const initialBucket = () => {
-  try { const v = localStorage.getItem(BUCKET_KEY); if (v && BUCKETS[v]) { setBucket(v); return v; } } catch { /* private mode */ }
+  try { const v = localStorage.getItem(BUCKET_KEY); if (v && BUCKETS[v]) { setBucket(v); return v; } } catch {   }
   return 'r2';
 };
 
 export default function App() {
-  /* THE ONE SIGN-IN (lib/session.js): the private bucket shows only signed in, and which buckets
-     show at all is the owner's setting in D1, so it follows him to another device. */
   const [signed, setSigned] = useState(false);
-  const [shown, setShown] = useState(null); // bucket ids, null = all
+  const [shown, setShown] = useState(null);
   useEffect(() => {
     getSession().then(async (ok) => {
       setSigned(ok);
@@ -82,11 +60,8 @@ export default function App() {
     () => Object.values(BUCKETS).filter((b) => (signed || !b.signedIn) && (!shown || shown.includes(b.id))),
     [signed, shown],
   );
-  /* MediaLibrary memoises `client.buckets()` on the client's identity — a new list is a new client. */
   const client = useMemo(() => ({ ...mediaClient, buckets: () => visible }), [visible]);
 
-  // The folder path lives in the URL hash (#img/04-collections/) so browser
-  // Back/Forward walk folders and a reload lands where you were.
   const [prefix, setPrefixState] = useState(() => decodeURIComponent(location.hash.slice(1)));
   const setPrefix = (next) => {
     setPrefixState(next);
@@ -99,9 +74,6 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
   const [refreshKey, setRefreshKey] = useState(0);
-  /* THE BAKED TREE, LIVE-EDITED: the explorer unions it with the live listing, so a folder deleted, renamed or moved here
-   * stayed on screen until the next `pnpm media-manifest` (user 2026-10-30: "I tried to delete a folder but it didnt
-   * get deleted"). Each folder verb rewrites the paths under it, for the session; the next bake makes it permanent. */
   const [folderTree, setFolderTree] = useState(bakedTree);
   const retree = (from, to) => setFolderTree((t) => {
     const b = t[bucketId];
@@ -116,16 +88,13 @@ export default function App() {
   const [settings, setSettings] = useState(() => loadSettings(bucketId));
   const [overviewOpen, setOverviewOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
-  const [railTab, setRailTab] = useState(null); // null = the rail is closed
+  const [railTab, setRailTab] = useState(null);
   const bucket = BUCKETS[bucketId];
-  /* the skin the window's Style row sets; a Skin saved before it moved keeps its word */
   useStyle(settings.skin === 'kolbox' ? 'kolbox' : 'default');
   useEffect(() => {
     if (visible.length && !visible.some((b) => b.id === bucketId)) switchBucket(visible[0].id);
   }, [visible]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  /* S — the settings window on its Shortcuts tab. Ignored while typing or with a modifier. Settings itself is ⌘,, the
-     window's own key (`onOpen`) */
   useEffect(() => {
     const onKey = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
@@ -140,7 +109,6 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  // Persist on every change. `null` is the panel's reset signal.
   const applySettings = (next) => {
     if (next === null) {
       const back = resetSettings(bucketId);
@@ -156,36 +124,27 @@ export default function App() {
     const next = loadSettings(id);
     setBucket(id);
     setBucketId(id);
-    try { localStorage.setItem(BUCKET_KEY, id); } catch { /* private mode */ }
+    try { localStorage.setItem(BUCKET_KEY, id); } catch {   }
     setSettings(next);
     setPrefix('');
     touched();
   };
 
-  /* Multi-bucket browse prefixes every key with a virtual root (`KOL-R2B2/<bucket label>/`) so the
-   * three stores share one tree. The seams are handed those prefixed paths and need the
-   * bucket-relative key back — the counts are keyed that way and `publicUrl` builds from it. */
   const unroot = (p) => {
     const vroot = `${TITLE}/${bucket.label}/`;
     return p.startsWith(vroot) ? p.slice(vroot.length) : p;
   };
 
-  /* A folder's own meta line, a lookup in the baked tally — never a count over 3443 keys. */
   const folderMeta = (path) => {
     const c = folderTree[bucketId]?.counts?.[unroot(path)];
     return c ? `${c.files} item${c.files === 1 ? '' : 's'}` : '';
   };
 
-  /* The 44px tile: both stores serve ORIGINALS, held back by `loading="lazy"`. */
   const thumbnailFor = (o) =>
     THUMBABLE.has(kindOf(o))
-      /* `storageKey` is the permanent R2 key the bytes live at; `key` is the path (2026-10-13) */
       ? <img src={publicUrl(o.storageKey ?? unroot(o.key))} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
       : null;
 
-  /* THE FILE VERBS, on the live API (R2 only — the B2 adapter is read-only). `move` is `rename`
-   * with a new parent; the endpoints are `/api/rename` and `/api/object`. No create-folder, no
-   * trash — R2 has neither, and the explorer shows only the verbs it is given. */
   const fileActions = bucket.writable ? {
     rename: async (from, to) => { await renameObject(unroot(from), unroot(to)); retree(unroot(from), unroot(to)); touched(); },
     move: async (path, destFolder) => {
@@ -198,10 +157,6 @@ export default function App() {
     remove: async (path) => { await deleteObject(unroot(path)); retree(unroot(path), null); touched(); },
   } : undefined;
 
-  /* THE UPLOAD QUESTION (kol-media-client 0.5.0 + component 0.248.0, ticket
-   * upload-dialog-optimise-and-keep-originals): a batch holding a raster still asks once — web-optimise,
-   * keep originals — defaulting to this bucket's last answer. No raster, no question: as-is. `null` =
-   * cancelled. The shape is kol-ds-ui apps/media-fixture `wiring.jsx` `onDropFiles`. */
   const modal = useModal();
   const askUpload = async (files) => {
     if (!files.some(isOptimisable)) return { optimise: false, keepOriginals: false };
@@ -218,7 +173,6 @@ export default function App() {
     return values;
   };
 
-  /* Desktop files dropped on a folder go up through the same `/api/upload` the drop pool uses. */
   const onDropFiles = bucket.writable ? async (files, folder) => {
     const list = Array.from(files);
     const opts = await askUpload(list);
@@ -229,11 +183,6 @@ export default function App() {
     touched();
   } : undefined;
 
-  /* THE SETTINGS FOOTER, the DS media app's arrangement (kol-ds-ui apps/media-fixture tool.jsx): the kind
-   * overview is a reference, not a daily control, so it sits in the drawer beside the theme chip, not
-   * in the header. Uploads are the explorer's own — a desktop drop on a folder, or right-click
-   * "Upload into …" — both through `onDropFiles`; the header Upload button and its drop pool
-   * (UploadZone, pre-explorer) retired 2026-10-09. */
   const onLock = async () => {
     if (signed) {
       await signOut();
@@ -248,7 +197,6 @@ export default function App() {
     setShown((await loadPrefs()).buckets ?? null);
   };
 
-  /* Which buckets show — one toggle each, saved to D1 (signed in only: prefs sit behind the sign-in). */
   const onStores = async () => {
     const all = Object.values(BUCKETS).filter((b) => signed || !b.signedIn);
     const { ok, values } = await modal.confirm('Store', {
@@ -278,10 +226,6 @@ export default function App() {
   );
 
   return (
-    /* THE TOOL FRAME: PageShell fixed · bleed — the page the tool gets inside a hub, so alone and
-       in a shell are one geometry. `gap-10` IS the page rhythm (user 2026-08-27: the air goes
-       BETWEEN the units, never inside one). `r2b2-browse` is the count-line hook. */
-    /* the page's ground is the theme's media ground (kolbox the panel, as kol-fxr's media window), unset the surface */
     <PageShell mode="fixed" className="gap-10 [--kol-shell-page-wash:var(--kol-media-page-ground,var(--kol-surface-primary))]">
       <MediaLibrary
         variant="explorer"
@@ -291,7 +235,6 @@ export default function App() {
         onBucketChange={switchBucket}
         bucketLevel
         settings={settings}
-        /* the page resolves "reset" from these — without them it falls back to its own base */
         defaults={DEFAULTS}
         onSettingsChange={applySettings}
         onOpenSettings={() => setRailTab('settings')}
@@ -311,13 +254,9 @@ export default function App() {
         className="gap-10 r2b2-browse"
       />
 
-
-      {/* the Media window every app opens to pick a file (plan-2026-12-06-media-kolbox 3.2); here it shows the pick's URL copied */}
-      {/* the compact window in every skin (his 2026-12-08: "I just wanted to see this in default"); Default opened the explorer layout until then */}
       <MediaPicker open={pickerOpen} onClose={() => setPickerOpen(false)} client={client} accept={() => true}
         onSelect={(url) => navigator.clipboard?.writeText(url)} />
 
-      {/* A tile opens that kind's file large, inside the same dialog — the grid is a step, not a filter. */}
       <KindOverview
         open={overviewOpen}
         onClose={() => setOverviewOpen(false)}

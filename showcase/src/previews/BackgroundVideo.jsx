@@ -2,9 +2,6 @@ import { BackgroundVideo } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-// A real stream — the estate's own home hero on the B2 CDN (360p · 480p · 720p · 1080p). It starts
-// at the rendition the stage can show, not the manifest's first (BackgroundVideoStartsAtLowestRendition,
-// 2026-10-13). The poster shows until the first frame.
 const src = 'https://b2.kolkrabbi.io/website/hls-library/video-home/hero-dark/hls/master.m3u8'
 
 const poster = `data:image/svg+xml,${encodeURIComponent(

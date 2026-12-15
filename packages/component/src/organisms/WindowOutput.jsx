@@ -7,7 +7,7 @@ import { Menu } from '../molecules/Menu.jsx'
 import WindowPane from './WindowPane.jsx'
 
 /**
- * WindowOutput — the editor's Output window (from kol-fxr's `shell/windows/WindowOutput.jsx`, plan-2026-12-08-ds-owns-the-ui
+ * WindowOutput — The editor's Output window. the editor's Output window (from kol-fxr's `shell/windows/WindowOutput.jsx`, plan-2026-12-08-ds-owns-the-ui
  * 3.2): Aspect; Export, the @Nx scale over one split button, Export PNG, its chevron the four exports (Export PNG, Export
  * loop (webm), Record and Stop recording, Batch export), and Open output window under it. A recording stops when the
  * window closes.
@@ -45,7 +45,7 @@ export default function WindowOutput({ aspects = [], aspect, onAspect, canvasW =
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <Dropdown fused={false} ariaLabel="Export scale" options={scales} value={scale} onChange={(v) => setScale(Number(v))} className="w-full" />
           <span ref={split} className="flex [&>div]:flex-1 [&>div>button:first-child]:flex-1">
-            <ButtonSplit tone="primary" icon="download" onClick={() => onExportPng?.(scale)} onMenu={() => setMenu((o) => !o)} menuLabel="Export options">Export PNG</ButtonSplit>
+            <ButtonSplit tone="accent" icon="download" onClick={() => onExportPng?.(scale)} onMenu={() => setMenu((o) => !o)} menuLabel="Export options">Export PNG</ButtonSplit>
           </span>
           <Button iconLeft="maximize" className="w-full" onClick={onOpenOutputWindow}>Open output window</Button>
         </div>

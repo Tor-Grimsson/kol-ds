@@ -2,10 +2,6 @@ import { ModalProvider, useModal, Button } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-/* The modal system is imperative — a provider + hook, not a mounted element.
- * The preview mounts its own ModalProvider so the dialogs render even though the
- * showcase shell doesn't carry one. */
-
 function Triggers() {
   const { confirm, prompt } = useModal()
   return (
@@ -30,14 +26,12 @@ function Triggers() {
       >
         Prompt
       </Button>
-      {/* `type: 'password'` — the sign-in prompt masks the field */}
       <Button
         size="sm"
         onClick={() => prompt('Password:', '', { type: 'password', okLabel: 'Sign in' })}
       >
         Password
       </Button>
-      {/* `options` — toggle rows between the title and the buttons; resolves { ok, values } */}
       <Button
         size="sm"
         onClick={() =>
@@ -66,7 +60,6 @@ export default function UseModalPreview({ variant = 'default' }) {
   )
 }
 
-/* Index card: one canonical trigger. */
 export function Card() {
   return (
     <ModalProvider>

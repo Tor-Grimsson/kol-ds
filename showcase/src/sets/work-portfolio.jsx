@@ -3,10 +3,6 @@ import { GalleryCarousel } from '@kolkrabbi/kol-component'
 import { ContentCard, ContentRow, Tag } from '@kolkrabbi/kol-component'
 import { WorkViewToggle, ParallaxShelf } from '@kolkrabbi/kol-content'
 
-/* MIGRATED 2026-08-30 (ContentSetRetirement step 3): `WorkCard`/`WorkListItem`
- * were dropped — both absorbed into `variant="showcase"`. Slot remap:
- * `type` → `meta`, `year` → `date`, `description` → `body`, `thumbnail` →
- * `media`. WorkViewToggle and ParallaxShelf are untouched; neither is a card. */
 const Img = ({ src }) => <img src={src} alt="" className="h-full w-full object-cover" />
 const Tags = ({ list = [] }) =>
   list.map((t) => (
@@ -25,8 +21,6 @@ export const meta = {
 }
 export const stage = 'full'
 
-/* Real project imagery from the KOL image library (served at /samples/photos),
- * cycled through the gallery tiles. `cover()` keeps its signature; args ignored. */
 const KOL_IMAGES = Array.from({ length: 7 }, (_, i) => `/samples/photos/tt-0${i + 1}.jpg`)
 let _phi = 0
 function cover() {
@@ -35,9 +29,6 @@ function cover() {
   return img
 }
 
-/* Flat project bag (no Sanity) — the identical shape drives both the showcase
- * card grid and the showcase row list, so the toggle is a render swap. `href` is
- * baked in below so grid, list, and the parallax shelf all link the same way. */
 const RAW_PROJECTS = [
   { id: 'bindery', title: 'Bindery Identity', client: 'Vellum & Vane', type: 'client', year: 2024, tags: ['Branding', 'Editorial'], description: 'A quiet identity for a bookbinding atelier.', thumbnail: cover(800, 1000, 'Bindery Identity', '#1b2a4a', '#0e1730') },
   { id: 'marble', title: 'Marble Index', type: 'collection', year: 2023, tags: ['Print', 'Series'], description: 'Twelve risograph plates on stochastic marbling.', thumbnail: cover(800, 1000, 'Marble Index', '#3a2a1b', '#1a120a') },
@@ -52,8 +43,6 @@ const RAW_PROJECTS = [
 
 const PROJECTS = RAW_PROJECTS.map((p) => ({ ...p, href: `#/work/${p.id}` }))
 
-/* The selected project drives the detail GalleryCarousel — normalized media
- * `{ url, kind, aspect, alt }`, mixed wide/portrait aspects. */
 const FEATURED = {
   ...PROJECTS[0],
   media: [
@@ -84,7 +73,6 @@ export default function WorkPortfolioSet() {
   const q = query.trim().toLowerCase()
   const filtered = q ? PROJECTS.filter((p) => matches(p, q)) : PROJECTS
 
-  // Showcase seam: keep clicks on-page (no router) — every card/list link is inert.
   const stay = (href, e) => e.preventDefault()
 
   return (

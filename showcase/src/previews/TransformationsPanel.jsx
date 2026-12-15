@@ -3,9 +3,6 @@ import { TransformationsPanel } from '@kolkrabbi/kol-component'
 
 export const stage = 'sm'
 
-/* The type lab's Transformations section (kol-fxr's Type screen, its right rail): the origin held here, and the last
- * press written under the panel. In the app a press moves the selected points round the origin, one undo step each.
- * The rail's 240 wide. */
 export default function TransformationsPanelPreview() {
   const [view, setView] = useState({ origin: { pick: [0.5, 0.5], at: null, line: null }, placing: false })
   const [last, setLast] = useState('')

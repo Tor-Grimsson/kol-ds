@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-shell`
 - **Category:** flat
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-mirror` `used-by/kol-monitor`
 - **Real-world usages found:** 2 across 2 files in 2 apps
 - **Weighted inbound:** 6★ across 2 edges — 2×3★
 - **Used in:** kol-mirror, kol-monitor
+- **Drawn by:** RailSlotProvider, which reach kol-atlas, kol-branding
 
 ## Who depends on this
 

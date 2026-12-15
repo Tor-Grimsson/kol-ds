@@ -1,8 +1,3 @@
-/* Pours the flow into 1318px pages in a real browser. Headings never end a page, a table splits only when both halves
- * keep ≥2 rows (the header repeats), and a block taller than a page is left whole, never looped on — kol-print's
- * lib/paginate.js (dotfiles), the script verbatim. It runs in a DOM: `PAGINATE_SCRIPT` is the page script the Node CLI
- * hands headless Chrome; `paginateHtml` builds that page; `paginateInDocument` runs the same logic in the browser you are
- * in (PrintStudio), so the two cut the same pages. */
 import { SHEET_CSS } from './sheetCss.js'
 
 export const PAGE_LIMIT = 1318
@@ -35,14 +30,12 @@ const json = JSON.stringify(pages.map((p) => p.innerHTML))
 document.body.setAttribute('data-pages', btoa(unescape(encodeURIComponent(json))))
 `
 
-/* the page the CLI hands Chrome (`--dump-dom`), reading the pages back off body[data-pages] */
 export function paginateHtml(html, css = SHEET_CSS) {
   return `<!doctype html><meta charset="utf-8"><style>body{margin:0}${css}
 .page{width:1062px;height:1318px;overflow:hidden;position:relative}</style>
 <body><div id="src" class="c" style="width:1062px">${html}</div><div id="out"></div><script>${PAGINATE_SCRIPT}</script></body>`
 }
 
-/* the same cut in the browser you are in: a hidden 1062px column, the script run against it, the pages returned */
 export function paginateInDocument(html, doc = document, css = SHEET_CSS) {
   const host = doc.createElement('div')
   host.setAttribute('aria-hidden', 'true')
@@ -55,7 +48,6 @@ export function paginateInDocument(html, doc = document, css = SHEET_CSS) {
   host.append(src, out)
   doc.body.appendChild(host)
   try {
-    /* the script reads #src / #out by id and writes body[data-pages]; scope both to this host */
     const run = new Function('document', `${PAGINATE_SCRIPT.replace("document.body.setAttribute('data-pages', btoa(unescape(encodeURIComponent(json))))", 'return json')}`)
     const shim = { getElementById: (id) => host.querySelector('#' + id), createElement: (t) => doc.createElement(t) }
     return JSON.parse(run(shim))

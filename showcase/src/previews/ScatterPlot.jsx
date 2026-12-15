@@ -2,7 +2,6 @@ import { ScatterPlot } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'md'
 
-// Inline fixture — sessions plotted by page depth (x) vs duration in seconds (y).
 const data = [
   { id: 's1', x: 12, y: 340 }, { id: 's2', x: 28, y: 620 },
   { id: 's3', x: 45, y: 210 }, { id: 's4', x: 63, y: 1180 },

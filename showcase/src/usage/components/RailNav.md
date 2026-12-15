@@ -2,6 +2,8 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-mirror` `used-by/kol-monitor`
 - **Real-world usages found:** 2 across 2 files in 2 apps
 - **Weighted inbound:** 6★ across 2 edges — 2×3★
 - **Used in:** kol-mirror, kol-monitor

@@ -49,8 +49,6 @@ export default function useAxisAnimation({
   const dirRef = useRef(1)
   const rafRef = useRef(null)
 
-  // External override (slider scrub). Keeps the ref in sync so a subsequent
-  // resume ping-pongs from where the user left it, not from a stale value.
   const setValue = useCallback((v) => {
     valueRef.current = v
     setValueState(v)
@@ -75,7 +73,6 @@ export default function useAxisAnimation({
         }
         valueRef.current = next
         setValueState(next)
-        // Carry the sub-interval remainder so the cadence stays even.
         last = now - (elapsed % interval)
       }
       rafRef.current = requestAnimationFrame(animate)

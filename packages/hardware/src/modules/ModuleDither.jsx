@@ -5,10 +5,6 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import PanelLabel from '../panel/PanelLabel.jsx'
 import { ModuleCvKnob, ModuleIconSelect } from './ModuleGeneratorsParts.jsx'
 
-/* THE DITHER MODULE'S FACE, from kol-fxr's `src/monitor/modules/generators/DitherModule.jsx` (`DitherPanel`;
- * kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4), carried as it is. The body only: the consumer lays it in its
- * `ModuleFrame` and keeps the engine, its state and the patch wiring. */
-
 /**
  * ModuleDither — The body of the Dither module. Engine or filter, the raycast LED and the mode keys; shape or ASCII and their keys; the CV knobs the mode uses; the invert, animate and fill toggles; four inputs and three outputs.
  *
@@ -26,7 +22,6 @@ export default function ModuleDither({ jack: Jack, words = {}, engineModes, filt
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between', gap: 4, paddingBlock: 2, paddingInline: 4 }}>
 
-      {/* Engine / Filter + Ray + Mode selector */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 12 }}>
           <span
@@ -56,7 +51,6 @@ export default function ModuleDither({ jack: Jack, words = {}, engineModes, filt
 
       <Divider className="px-1" />
 
-      {/* Shape / ASCII toggle + shape selector */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
         <div style={{ display: 'flex', justifyContent: 'center', gap: 12 }}>
           <span
@@ -92,7 +86,6 @@ export default function ModuleDither({ jack: Jack, words = {}, engineModes, filt
 
       <Divider className="px-1" />
 
-      {/* Param knobs — conditional on mode */}
       <div style={{ display: 'flex', justifyContent: 'center', gap: 8, alignItems: 'flex-end', flexWrap: 'wrap' }}>
         <ModuleCvKnob jack={Jack} port="size" moduleId={id} active={sizeConn} signalRef={sizeCvRef} value={cellCount} onChange={onCellCountChange} label={words.size} direction="vertical" />
         <ModuleCvKnob jack={Jack} port="gap" moduleId={id} active={gapConn} signalRef={gapCvRef} value={gap} onChange={onGapChange} label={words.gap} direction="vertical" />
@@ -104,7 +97,6 @@ export default function ModuleDither({ jack: Jack, words = {}, engineModes, filt
         <ModuleCvKnob jack={Jack} port="blur" moduleId={id} active={blurConn} signalRef={blurCvRef} value={blur} onChange={onBlurChange} label={words.blr} direction="vertical" />
       </div>
 
-      {/* Toggles + rate */}
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-end', gap: 8 }}>
         <Toggle value={invert} onChange={onInvertChange} label={words.inv} size="sm" horizontal />
         {(isEngine || mode === 'halftone' || mode === 'crt' || mode === 'melt') && <Toggle value={animate} onChange={onAnimateChange} label={words.ani} size="sm" horizontal />}
@@ -113,7 +105,6 @@ export default function ModuleDither({ jack: Jack, words = {}, engineModes, filt
 
       <Divider className="px-1" />
 
-      {/* I/O jacks */}
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 6 }}>
         <LabeledJack jackComponent={Jack} type="in" port="in" moduleId={id} active={inConn} signalRef={inSigRef} label={words.in} />
         <LabeledJack jackComponent={Jack} type="in" port="clr" moduleId={id} active={clrConn} signalRef={clrSigRef} label={words.clr} />

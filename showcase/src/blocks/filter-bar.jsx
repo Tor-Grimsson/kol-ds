@@ -14,8 +14,6 @@ export const stage = 'full'
 
 const TAGS = ['prints', 'posters', 'editions', 'studies']
 
-/* Rendered as the product surface it lives on — a content-grid header over its
- * results — so the bar reads in context, not as a floating strip. */
 export default function FilterBar() {
   const [q, setQ] = useState('')
   const [active, setActive] = useState(new Set(['prints']))
@@ -41,8 +39,6 @@ export default function FilterBar() {
             ))}
           </div>
           <div className="ml-auto flex items-center gap-4">
-            {/* primary, not outline/minimal — variants are primary unless
-              * stated (user ruling 2026-08-09). */}
             <Dropdown
               size="sm"
               value={sort}
@@ -68,8 +64,6 @@ export default function FilterBar() {
         <Divider />
       </div>
 
-      {/* The results the bar filters — grid or rows per the view mode. */}
-      {/* 2×2 max — 4×2 never renders in this space (user ruling 2026-08-09). */}
       {view === 'grid' ? (
         <div className="grid flex-1 grid-cols-2 content-start gap-4">
           {Array.from({ length: 4 }, (_, i) => (

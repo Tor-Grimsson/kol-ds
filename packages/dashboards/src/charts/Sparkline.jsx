@@ -24,7 +24,6 @@ const Sparkline = ({
       .join(' ')
   }, [data])
 
-  /* the gradient id is a hook, so it sits above the empty-data return (hooks never run conditionally) */
   const id = useMemo(() => `spark-${Math.random().toString(36).slice(2, 8)}`, [])
 
   if (!path) return null

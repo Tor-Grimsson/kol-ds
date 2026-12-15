@@ -2,7 +2,6 @@ import { DashTableCard } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'full'
 
-// Inline fixtures — Vercel deploy history.
 const columns = [
   { header: 'Status', accessor: 'state' },
   { header: 'Time', accessor: 'time' },

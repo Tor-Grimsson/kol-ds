@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { RailTweaks } from '@kolkrabbi/kol-component'
 
-/* kol-fxr's tweaks rail (plan-2026-12-08-ds-owns-the-ui 3.2): a spec drawn as rail sections, one row per control */
 const SPEC = {
   size: { section: 'Shape', editor: 'range', min: 0, max: 100, step: 1, default: 40, unit: '%' },
   count: { section: 'Shape', editor: 'int', min: 1, max: 12, default: 4 },

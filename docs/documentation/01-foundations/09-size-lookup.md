@@ -3,7 +3,7 @@ title: Size lookup
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-12-08
+updated: 2026-12-13
 verified: 2026-09-03
 description: One height per size, every family
 aliases:
@@ -37,13 +37,13 @@ match"*).
 
 | Family | xs | sm | md | lg |
 |---|---|---|---|---|
-| `.kol-control` (Textarea, Search…) | **22** | **24** | **32** | **40** |
-| Input | **22** | **24** | **32** | **40** |
-| Button, text | **22** | **24** | **32** | **40** |
-| Button `iconOnly` | **22** | **24** | **32** | **40** |
-| IconFrame | **22** | **24** | **32** | **40** |
-| Dropdown trigger | **22** | **24** | **32** | **40** |
-| SegmentedToggle | **22** | **24** | **32** | **40** |
+| `.kol-control` (Textarea, Search…) | **24** | **24** | **24** | **32** |
+| Input | **24** | **24** | **24** | **32** |
+| Button, text | **24** | **24** | **24** | **32** |
+| Button `iconOnly` | **24** | **24** | **24** | **32** |
+| IconFrame | **24** | **24** | **24** | **32** |
+| Dropdown trigger | **24** | **24** | **24** | **32** |
+| SegmentedToggle | **24** | **24** | **24** | **32** |
 
 > ✅ All families agree at all four sizes.
 

@@ -24,9 +24,7 @@
 const MAX_W = 2560
 const MAX_BYTES = 500 * 1024
 const QUALITIES = [0.9, 0.8, 0.7, 0.6, 0.5, 0.4]
-/* stills a browser can re-encode; GIF (animation) and SVG (vector) go up untouched */
 const RASTER = /^image\/(jpeg|png|webp|avif|bmp|tiff|heic|heif)$/
-/* the formats that can carry alpha */
 const ALPHA_CAPABLE = /^image\/(png|webp|avif|tiff)$/
 
 const slug = (s) => s.toLowerCase().trim().replace(/[^a-z0-9_-]+/g, '-').replace(/-{2,}/g, '-').replace(/^-+|-+$/g, '')
@@ -51,9 +49,6 @@ const hasAlpha = (ctx, w, h) => {
   return false
 }
 
-/* quality 0.9 → 0.4 until ≤500 KB (olina's jpeg:extent). One addition: a frame that is still over
- * at 0.4 — noise, grain, a dense render — steps its width down by a fifth and tries again, so
- * ≤500 KB holds for every still, not only the ones that compress (floor: 640 wide). */
 const encode = async (canvas, type) => {
   let blob
   for (let src = canvas; ; ) {
@@ -72,11 +67,8 @@ const encode = async (canvas, type) => {
   }
 }
 
-/* → { blob, ext } for the web copy, or null when the file is already web-sized (or undecodable) */
 async function toWeb(file) {
   const bmp = await createImageBitmap(file)
-  /* already web-sized — ANY still, not only a JPEG: olina's JPEG-only skip turned a 224 KB PNG
-   * into a 409 KB JPEG (measured 2026-10-09), a web copy larger than its original */
   if (file.size <= MAX_BYTES && bmp.width <= MAX_W) { bmp.close(); return null }
   const scale = Math.min(1, MAX_W / bmp.width)
   const canvas = document.createElement('canvas')
@@ -88,10 +80,8 @@ async function toWeb(file) {
   bmp.close()
   if (ALPHA_CAPABLE.test(file.type) && hasAlpha(ctx, canvas.width, canvas.height)) {
     const blob = await encode(canvas, 'image/webp')
-    /* a browser that cannot encode WebP hands back PNG — still lossless, still alpha */
     return blob && { blob, ext: blob.type === 'image/webp' ? 'webp' : 'png' }
   }
-  /* opaque: olina's JPEG; the white ground only matters under a pixel that is not fully opaque */
   ctx.globalCompositeOperation = 'destination-over'
   ctx.fillStyle = '#fff'
   ctx.fillRect(0, 0, canvas.width, canvas.height)

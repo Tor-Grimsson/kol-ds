@@ -1,12 +1,8 @@
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob, ModuleIconSelect } from './ModuleGeneratorsParts.jsx'
 
-/* THE WAVEFORM MODULE'S FACE, from kol-fxr's `src/monitor/modules/generators/WaveformModule.jsx` (`WaveformPanel`;
- * kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the
- * engine, its state and the patch wiring (`jack`, its wired jack). */
-
 /**
- * ModuleWaveform — The body of the Waveform module: the shape keys, frequency, amplitude and speed knobs each with a
+ * ModuleWaveform — The Waveform module's body. The body of the Waveform module: the shape keys, frequency, amplitude and speed knobs each with a
  * CV jack, the clock and out jacks.
  *
  * @param {ElementType} jack  the consumer's wired jack

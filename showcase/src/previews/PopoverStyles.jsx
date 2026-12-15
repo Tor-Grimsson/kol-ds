@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import { Button, PopoverSolid, PopoverStyles } from '@kolkrabbi/kol-component'
 
-/* The style picker beside its button (kol-fxr's, plan-2026-12-09-fxr-forks-home 3.12): the file's colour styles, a
-   row's edit button opens its settings; the styles live here, as a host would hold them */
 export default function PopoverStylesPreview() {
   const [anchor, setAnchor] = useState(null)
   const [open, setOpen] = useState(false)

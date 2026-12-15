@@ -2,10 +2,6 @@ import Toggle from '../switches/Toggle.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob, ModuleIconSelect } from './ModuleGeneratorsParts.jsx'
 
-/* THE PEN MODULE'S FACE, from kol-fxr's `src/monitor/modules/control/PenModule.jsx` (`PenPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and builds the pen
- * signal. */
-
 /**
  * ModulePen — The body of the Pen module. The three caps, the thickness, dash, gap and opacity knobs each with its CV
  * jack, lofi and fill, the colour input and the output.

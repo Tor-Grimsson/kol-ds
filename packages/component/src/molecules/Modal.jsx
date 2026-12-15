@@ -77,11 +77,6 @@ import { openLayer } from '../utilities/layerStack.js'
 
 const ModalCtx = (globalThis[Symbol.for('@kolkrabbi/kol-component/ModalCtx')] ??= createContext(null))
 
-/* ONE VIEW, ONE SHELL (plan-2026-11-29-one-set-fold 1.3): every prompt, confirm, alert and form is drawn in PanelShell,
- * kolbox's confirm and prompt for everyone — the title in the shell's header (a title of several lines, an alert's
- * failure list, stays in the body, where it can wrap), `body` under it, the fields, the toggles, then Cancel (ghost) and
- * the action (primary). The look is the theme's. `variant` on the provider or on a call ("bordered", "lift", "kolbox")
- * is accepted and does nothing; the kolbox view (ModalViewKolbox) went to `_tmp/2026-11-29-one-set-fold/`. */
 export function ModalProvider({ children, variant, container }) { // eslint-disable-line no-unused-vars
   const [state, setState] = useState(null)
 
@@ -127,12 +122,8 @@ function ModalView({ state, closeWith, contained }) {
   const dialogRef = useRef(null)
   const overlayRef = useRef(null)
   const typing = state.kind === 'prompt' || state.kind === 'form'
-  /* a title of several lines (an alert's failure list) stays in the body, where it wraps; one line heads the shell */
   const long = typeof state.title === 'string' && state.title.includes('\n')
 
-  /* the visual viewport (PromptHoldsWithKeyboard): the scrim is sized to it, so the dialog centres above the keyboard
-   * instead of the browser scrolling the page to clear it; the scroll the page had is restored when the keyboard goes
-   * (the visual viewport back to full height) and when the dialog closes */
   useEffect(() => {
     if (typeof window === 'undefined' || contained) return undefined
     const y0 = window.scrollY
@@ -156,27 +147,18 @@ function ModalView({ state, closeWith, contained }) {
     }
   }, [])
 
-  /* alert resolves `undefined` whichever way it is dismissed; a confirm with toggles resolves
-   * `{ ok, values }` */
   const answer = (ok) => (state.options ? { ok, values } : ok)
   const submit = () => closeWith(state.kind === 'prompt' ? val : state.kind === 'form' ? fieldVals : state.kind === 'alert' ? undefined : answer(true))
   const cancel = () => closeWith(typing ? null : state.kind === 'alert' ? undefined : answer(false))
 
-  /* focus once on open — the key effect below re-runs per keystroke and would steal it back; a prompt's value is
-   * selected (kolbox's prompt). The focus goes back to whatever held it when the dialog closes. */
   useEffect(() => {
     const back = document.activeElement
     const ring = back?.matches?.(':focus-visible')
     if (typing) { inputRef.current?.focus({ preventScroll: true }); if (state.kind === 'prompt') inputRef.current?.select?.() }
     else dialogRef.current?.querySelector('[data-modal-ok]')?.focus(contained ? { preventScroll: true } : undefined)
-    /* focus goes back only to an opener reached by the keyboard: a clicked opener handed focus back on Escape lit Chrome's ring
-     * (`focusVisible: false` is ignored there), his "focus ring should only appear on tab" (2026-12-07) */
     return () => { if (ring) back?.focus?.({ preventScroll: true }) }
   }, [state.kind])
 
-  /* Enter acts on its KEY UP (PromptEnterReopensItsOpener, kol-fxr 2026-11-28): acting on the key down handed the focus
-   * back to the opener while the key was still down, and the same press (its keypress or a repeat) pressed the opener
-   * again. The key down only arms it, inside the box; the key up of that press submits. */
   const enterArmed = useRef(false)
   useEffect(() => {
     const onUp = (e) => { if (e.key === 'Enter' && enterArmed.current) { enterArmed.current = false; submit() } }
@@ -192,7 +174,6 @@ function ModalView({ state, closeWith, contained }) {
         els[next].focus()
       }
     }
-    /* contained, the keys are the box's: Tab, Enter and Esc elsewhere on the page stay the page's */
     const on = contained ? overlayRef.current : window
     on?.addEventListener('keydown', onKey)
     on?.addEventListener('keyup', onUp)
@@ -203,7 +184,6 @@ function ModalView({ state, closeWith, contained }) {
     <div
       ref={overlayRef}
       onMouseDown={cancel}
-      /* the theme's dim (`--kol-modal-dim`); the z stays above the drawers it can open from */
       className="kol-popover-layer-dim"
       style={{
         position: contained ? 'absolute' : 'fixed', inset: 0, zIndex: 1000,
@@ -221,18 +201,17 @@ function ModalView({ state, closeWith, contained }) {
         style={{ width: 'var(--kol-modal-prompt-w)', minWidth: 320, maxWidth: contained ? '90%' : '90vw' }}
         footer={(
           <>
-            {state.kind !== 'alert' && <Button tone="secondary" size="sm" onClick={cancel}>{state.cancelLabel ?? 'Cancel'}</Button>}
+            {state.kind !== 'alert' && <Button tone="primary" size="sm" onClick={cancel}>{state.cancelLabel ?? 'Cancel'}</Button>}
             <Button tone="inverted" size="sm" onClick={submit} data-modal-ok>{state.okLabel ?? 'OK'}</Button>
           </>
         )}
       >
-        {/* pre-line: an alert can carry a failure list, one per line */}
         {long && <p className="kol-panel-shell-title whitespace-pre-line px-4 pb-2">{state.title}</p>}
         {state.body && <p className="kol-panel-shell-body whitespace-pre-line px-4 pb-4" data-modal-confirm>{state.body}</p>}
         {state.kind === 'prompt' && (
           <div className="px-4 pb-4" data-modal-prompt>
             <Input
-              variant="kolbox"
+              size="sm"
               text
               ref={inputRef}
               type={state.type}
@@ -249,7 +228,7 @@ function ModalView({ state, closeWith, contained }) {
             {state.fields.map((f, i) => (
               <Input
                 key={f.id}
-                variant="kolbox"
+                size="sm"
                 text
                 ref={i === 0 ? inputRef : undefined}
                 type={f.type ?? 'text'}
@@ -280,16 +259,11 @@ function ModalView({ state, closeWith, contained }) {
   )
 }
 
-/* Warn once, not per call — the fallback swallowing a missing ModalProvider
- * silently is how kol-fxr ran months on native window.confirm without
- * noticing (ModalConfirmLabels, 2026-08-12). */
 let warnedNoProvider = false
 
 export function useModal() {
   const ctx = useContext(ModalCtx)
   if (ctx) return ctx
-  /* No-context fallback — falls back to native prompt/confirm so callers
-   * don't need to null-check. */
   if (!warnedNoProvider && typeof console !== 'undefined') {
     warnedNoProvider = true
     console.warn('[kol] useModal(): no <ModalProvider> mounted — falling back to native window.prompt/confirm/alert. Custom labels are ignored on the fallback.')
@@ -300,7 +274,6 @@ export function useModal() {
       const v = window.prompt(title, def)
       return v
     },
-    /* the fallback cannot draw toggles: options come back at their defaults */
     confirm: async (title, { options } = {}) => {
       const ok = typeof window !== 'undefined' && window.confirm(title)
       return options?.length ? { ok, values: Object.fromEntries(options.map((o) => [o.id, !!o.defaultValue])) } : ok
@@ -332,38 +305,11 @@ export function useModal() {
  * @param {Element}  [container]  the portal target instead of `<body>` (float-operational W2, 2026-11-04): the layer turns
  *   `absolute` and fills it — a specimen box (`position: relative`, a height) shows the window open in place. Unset, unchanged.
  */
-/*
- * `variant="settings"` (plan-2026-11-05-float-editor W7.1 — his "Stripe Array settings modal", Figma 7K5v68l4tblHPFuiLdokRu
- * 12:2282, 880 × 656): the generator's settings window. A 60 header — `Header variant="settings"` (the `title` in Inter 14 semibold, `kind` beside it in
- * the hint ink, `headerEnd` — the preset select — and the ×), a 156 section list on the primary surface (`sections`
- * `[{ key, label, state }]` — the name and a one-line state, 6 apart; the lit one carries its 2px marker and no fill,
- * hover the only fill (LAW 16, plan-2026-11-12-float-rails-figma W13.1; it sat on oq-12 until then); `section` /
- * `onSection`), the body (`children`, 24 in, scrolling), an `aside` column 248 wide (the preview), and a 60 `footer`. The
- * secondary surface, a 20 round, no outer border (his mock 143:35343, W8.1), oq-16 rules between the parts; the footer hugs
- * its 60 and the body fills the rest. `height` (default 656) and
- * `width` (default 880) are its size; both shrink to the viewport.
- * @param {string} [kind] settings: the line beside the title ("Generate")
- * @param {ReactNode} [headerEnd] settings: the header's right side, before the × (the preset select)
- * @param {Array} [sections] settings: `[{ key, label, state }]`
- * @param {string} [section] · @param {Function} [onSection]
- * @param {ReactNode} [aside] · @param {ReactNode} [footer] · @param {number} [height=656]
- * @param {string} [sectionsLabel='Settings'] settings: the section list's title (the generator calls its list Steps, W23.3)
- * @param {string} [movable] a key; the window drags by its header (see `useMovable`)
- * @param {{x?: number, right?: number, y: number}} [place] where the window opens until it is moved, in place of centred: its top at `y`, its left at `x` or its right edge at `right`; kept whole on screen
- */
-/* A WINDOW THAT MOVES (plan-2026-11-18-kolbox-system W23.1, 2026-11-18; his "still cant grab this modal to move it out
- * of the way"): `movable` (a key, e.g. "generator") lets a press on the window's header, outside its controls, drag it.
- * It can be moved out of the way, never lost: its header stays on screen top to bottom, its left edge (the title,
- * where it is grabbed) stays on screen, and it may hang off the right edge until 160 px of it are left, so it can
- * always be grabbed back. Once moved it is fixed at its own left and top, so a
- * change of content never re-centres it, and its place is kept per key while the app is open. The window and the
- * settings variant take it; unset, nothing changes. */
 const SPOTS = new Map()
 const NO_DRAG = 'button, input, select, textarea, a, [role="button"], [role="combobox"], [role="tab"], [role="switch"], [contenteditable="true"], [data-no-drag]'
 const KEEP = 160
 function useMovable(key, ref, place) {
   const [at, setAt] = useState(() => (key ? SPOTS.get(key) ?? null : null))
-  /* `place` (kolbox): where the window opens until it is moved, kept whole on screen (8 from each edge) */
   const [placed, setPlaced] = useState(null)
   useLayoutEffect(() => {
     const el = ref.current
@@ -398,7 +344,6 @@ function useMovable(key, ref, place) {
       window.removeEventListener('pointermove', move)
       window.removeEventListener('pointerup', up)
       window.removeEventListener('pointercancel', up)
-      /* the click a drag's release raises on the dim is not a press outside */
       setTimeout(() => { moved.current = false })
     }
     window.addEventListener('pointermove', move)
@@ -416,8 +361,6 @@ function useMovable(key, ref, place) {
   }
 }
 
-/* RESIZABLE (his ask 2026-12-06: "drag corners and sides"): eight grab zones on the window's edge and corners. A drag
- * moves only the edges it holds, the window pinned where it stands, never smaller than 480 by 320 nor past the screen. */
 const EDGES = { n: 'top-0 inset-x-2 h-1.5 cursor-ns-resize', s: 'bottom-0 inset-x-2 h-1.5 cursor-ns-resize', e: 'right-0 inset-y-2 w-1.5 cursor-ew-resize', w: 'left-0 inset-y-2 w-1.5 cursor-ew-resize',
   nw: 'top-0 left-0 size-4 cursor-nwse-resize', se: 'bottom-0 right-0 size-4 cursor-nwse-resize', ne: 'top-0 right-0 size-4 cursor-nesw-resize', sw: 'bottom-0 left-0 size-4 cursor-nesw-resize' }
 function useResizable(on, ref, moveTo, held) {
@@ -434,7 +377,7 @@ function useResizable(on, ref, moveTo, held) {
       if (dir.includes('s')) height = Math.min(Math.max(320, r.height + dy), window.innerHeight - r.top)
       if (dir.includes('w')) { width = Math.max(480, r.width - Math.max(dx, -r.left)); left = r.right - width }
       if (dir.includes('n')) { height = Math.max(320, r.height - Math.max(dy, -r.top)); top = r.bottom - height }
-      held.current = true /* the release over the dim is not a press outside */
+      held.current = true
       moveTo({ x: left, y: top })
       setSize({ width, height })
     }
@@ -453,8 +396,6 @@ function ModalWindow({ open, onClose, width = 'var(--kol-modal-w)', className = 
     const back = document.activeElement
     const ring = back?.matches?.(':focus-visible')
     ref.current?.focus({ preventScroll: true })
-    /* focus goes back only to an opener reached by the keyboard: a clicked opener handed focus back on Escape lit Chrome's ring
-     * (`focusVisible: false` is ignored there), his "focus ring should only appear on tab" (2026-12-07) */
     return () => { if (ring) back?.focus?.({ preventScroll: true }) }
   }, [open])
   const close = () => { if (!mv.dragged()) onClose?.() }
@@ -480,7 +421,6 @@ function ModalDialogSettings({ open, onClose, title, width, blocking = true, con
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [open, onClose])
-  /* an open layer: no tooltip outside it opens (layerStack.js) */
   const layerRef = useRef(null)
   useEffect(() => (open && layerRef.current ? openLayer(layerRef.current) : undefined), [open])
   if (!open || typeof document === 'undefined') return null

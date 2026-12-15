@@ -22,27 +22,6 @@ export const meta = {
 }
 export const stage = 'full'
 
-/* THE SET THAT DID NOT EXIST — and the gap is why every app-tier defect this
- * repo shipped was found by a consumer on a phone instead of here:
- * `CatalogPage`'s inline `repeat(6, 1fr)` (six 29px columns at 390), the flat
- * 48px page pad (23% of the viewport in gutters), and a drawer trigger that
- * travelled to mid-screen. All three were visible at 390 and nothing in the
- * showcase rendered the tier at 390.
- *
- * WHY IT NEEDED TO BE A SET AND NOT A PREVIEW. `AppShell` owns the viewport — a
- * fixed rail, a fixed trigger, a scrim at modal z — so mounting it inside the
- * docs chrome puts two fixed rails in one corner. `stage = 'full'` sends it to
- * `/sets/preview/app-shell`, and BlockViewer iframes THAT at 390 / 768 / 1280,
- * where an iframe's width is a real viewport: `clamp(20px, 5vw, 48px)`,
- * `min-[901px]:` and the ContentCollection ceiling all resolve honestly.
- *
- * ROUTER-AGNOSTIC IS THE CONTRACT, so this set does what the package asks of a
- * consumer and nothing more: `currentPath` + `onNavigate` over one `useState`.
- * No router, no route table — the shell never learns what a route is.
- */
-
-/* the mark is a data URI so the set carries no public asset; Logomark fetches
- * and inlines it, which also exercises the sanitize-at-cache-time path */
 const MARK = 'data:image/svg+xml,' + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 13V7l4 4 4-4v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 )
@@ -69,10 +48,6 @@ const SAVED = [
 ]
 const VIEWS = [{ value: 'recent', label: 'RECENT' }, { value: 'saved', label: 'SAVED' }]
 
-/* ONE array, both surfaces. The scaffold's own docstring names this as the pair
- * that drifted in two repos at once — each maintained the settings list and the
- * overlay list separately. `SettingsShortcuts` and `ShortcutsOverlay` read the
- * same sectioned shape, so there is nothing to keep in step. */
 const SHORTCUTS = [
   { section: 'Transport', items: [{ id: 'play', label: 'Play / pause', combo: 'Space' }, { id: 'loop', label: 'Loop', combo: 'L' }] },
   { section: 'View', items: [{ id: 'rail', label: 'Toggle rail', combo: '\\' }, { id: 'fit', label: 'Zoom to fit', combo: '⇧ 1' }] },
@@ -100,8 +75,8 @@ export default function AppShellSet() {
       onViewChange={setView}
       toCard={(p) => ({ key: p.name, title: p.title, detail: p.detail, media: <img src={p.img} alt="" />, onClick: () => {} })}
       actions={<>
-        <Button tone="grey" size="md">New rack</Button>
-        <Button tone="grey" size="md" onClick={() => setShortcuts(true)}>Shortcuts</Button>
+        <Button tone="primary" size="md">New rack</Button>
+        <Button tone="primary" size="md" onClick={() => setShortcuts(true)}>Shortcuts</Button>
       </>}
     />
   )
@@ -114,12 +89,6 @@ export default function AppShellSet() {
         logomark={{ svgUrl: MARK, title: 'Monitor' }}
         currentPath={path}
         onNavigate={setPath}
-        /* the seams a composed page is the only place to see: `touch` PER ROUTE
-         * — home is navigation, so it keeps the collapsed rail visible with the
-         * tap opener (`shell`), every content route folds it to the drawer
-         * (ShellRailCollapsedWithTapOpen: the consumer switches the mode, the
-         * shell needs nothing else); `\` toggles, ⌥1–9 walks the rows (mark
-         * first), and the settings row TOGGLES rather than strands. */
         touch={path === '/' ? 'shell' : 'drawer'}
         navKeys
         settingsPath="/settings"

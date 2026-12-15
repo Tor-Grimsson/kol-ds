@@ -2,7 +2,6 @@ import { HomeRail } from '@kolkrabbi/kol-component'
 
 export const stage = 'full'
 
-/* The rail outside a document (plan-2026-12-06-media-kolbox 10.1, kol-fxr's Home rail), the data as props */
 const PLACES = [['Recents', 'clock'], ['Designs', 'file'], ['Drafts', 'file'], ['All folders', 'folder'], ['Trash', 'trash']]
 
 export default function HomeRailPreview() {

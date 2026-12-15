@@ -39,7 +39,6 @@ export default function SwatchCaption({
 
   if (inline) return (
     <>
-      {/* .kol-swatch-meta: row, space-between, baseline, wrapping */}
       <div
         className={rowClass ?? 'kol-helper-10 flex flex-row flex-wrap items-baseline justify-between'}
         style={{ gap: '4px 12px' }}

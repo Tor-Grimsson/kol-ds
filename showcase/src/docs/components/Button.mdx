@@ -8,6 +8,7 @@ export const meta = {
   tags: [
     "domain/components",
     "domain/components/atoms",
+    "family/editor",
     "pattern/action",
   ],
   description: "Canonical KOL button.",
@@ -63,8 +64,8 @@ One Button, one markup; its look is the theme's (plan-2026-11-29-one-set-fold 1.
 Height, padding, radius, type, the glyph's size and line, the focus line and the
 tone fills are `--kol-btn-*` properties. The default theme leaves them unset and
 draws the ladder above; `data-theme-variant="kolbox"` sets kolbox's values: one
-size, 24 high, 12 in, radius 4, Inter 11 / 16, a 16 glyph, unset tone the field,
-`primary` the accent, an icon-only button lit by a 24 layer behind its glyph.
+size, 24 high, 12 in, radius 4, Inter 11 / 16, a 16 glyph, unset tone and `primary`
+the field (the colour is `tone="accent"` in every Style since 2026-12-13), an icon-only button lit by a 24 layer behind its glyph.
 kolbox's `lg` is its one taller step, 32 (`--kol-btn-h-lg`): a labelled button 32
 high, an icon-only one a 32 square with a 20 glyph; xs, sm and md stay 24.
 
@@ -89,5 +90,5 @@ right.
   {"prop":"glyph","type":"ReactNode","def":"—","desc":"A character after the label (`+`, `⌄`, `→`), `.kol-btn-glyph`."},
   {"prop":"keepFocus","type":"boolean","def":"false","desc":"A press does not take the focus (mousedown is prevented), so an editor's selection stays."},
   {"prop":"children","type":"ReactNode","def":"—","desc":"Button label."},
-  {"prop":"narrow","type":"boolean","def":"false","desc":"A labelled button 8 in at the sides (`--kol-btn-px-narrow`) instead of its step's padding: Figma's file browser at lg."},
+  {"prop":"narrow","type":"boolean","def":"false","desc":"A labelled button 8 in at the sides (`--kol-btn-px-narrow`) instead of its step's padding: the file browser at lg."},
 ]} />

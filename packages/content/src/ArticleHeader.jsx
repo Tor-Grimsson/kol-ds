@@ -61,9 +61,6 @@ export default function ArticleHeader({
   heroImage,
   heroImageSrcSet,
   heroImageSizes,
-  /* SectionRevealSeams (kol-website 2026-08-26): class + style per part —
-   * `tags` · `title` · `meta` · `excerpt` · `hero` — so a consumer's entrance
-   * system can stagger them. Nothing animates here. */
   partClassName = {},
   partStyle = {},
   className = '',
@@ -74,9 +71,6 @@ export default function ArticleHeader({
       <div className="max-w-[1400px] mx-auto flex flex-col">
         {tags.length > 0 && (
           <div {...part('tags', 'flex flex-wrap items-center gap-2 pb-6')}>
-            {/* Keyed by the label, not the index — the audit finding on the
-              * twin, and true here too: an index key re-uses a Pill's state
-              * across a tag list that reorders. */}
             {tags.map((tag) => (
               <Pill key={tag} variant="inverse" size={tagSize}>{tag}</Pill>
             ))}

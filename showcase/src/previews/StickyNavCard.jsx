@@ -9,14 +9,21 @@ const SECTIONS = [
   { heading: 'Contrast', body: 'Ink against ground, not grey against grey.', bullets: ['Body never under 64 %'] },
 ]
 
-/* kolkrabbi.io's article scroll-spy card: the active one opens, the rest collapse to their heading */
 export default function StickyNavCardPreview() {
+  return (
+    <div className="flex flex-col gap-3 w-full max-w-sm">
+      <StickyNavCard {...SECTIONS[0]} index={0} isActive collapsed={false} onClick={() => {}} />
+    </div>
+  )
+}
+
+export function examples() {
   const [active, setActive] = useState(0)
   return (
     <div className="flex flex-col gap-3 w-full max-w-sm">
-      {SECTIONS.map((s, i) => (
+      {SECTIONS.slice(1).map((s, j) => { const i = j + 1; return (
         <StickyNavCard key={s.heading} {...s} index={i} isActive={i === active} collapsed={i !== active} onClick={() => setActive(i)} />
-      ))}
+      ) })}
     </div>
   )
 }

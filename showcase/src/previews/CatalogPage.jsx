@@ -4,7 +4,6 @@ import { CatalogPage } from '@kolkrabbi/kol-shell'
 import { IconIdentity } from '@kolkrabbi/kol-identity'
 
 export const stage = 'full'
-/* `catalog` = the app tier's Home / Library page · `app` = an app's saved files (preset) · `shelf` = the whole deck page as one word (preset) */
 export const variants = ['catalog', 'app', 'shelf', 'browser']
 
 const IMG = (h) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="850"><rect width="600" height="850" fill="hsl(${h} 25% 50%)"/></svg>`)
@@ -22,10 +21,7 @@ const DECKS = [
   { slug: 'brand', name: 'Brand book', detail: 'The identity guidelines as a deck.', updated: '2026-07-30', bytes: 41000000, slides: 58, cover: COVER(120) },
 ]
 
-/* the app tier's Home / Library page: PageHeader → ContentFilters → the catalog
- * grid → the bottom action row; RECENT / SAVED semantics are the consumer's */
 export default function CatalogPagePreview({ variant = 'catalog' }) {
-  /* browser (kolbox's Browser, a plain prop since plan-2026-11-29-one-set-fold W4 run 2) */
   if (variant === 'browser') return <div className="h-[320px] w-full"><CatalogPage browser sidebar={<div className="w-60 shrink-0" />}><SectionText pageHeader headline="Drafts" /></CatalogPage></div>
   const [view, setView] = useState('recent')
   const [tour, setTour] = useState(false)
@@ -36,9 +32,6 @@ export default function CatalogPagePreview({ variant = 'catalog' }) {
     { id: 'f3', name: 'Loop study', savedAt: Date.parse('2026-10-18'), bytes: 41000, thumb: IMG(200), tags: ['loop'], details: [{ label: 'Layers', value: 5 }] },
   ])
   if (variant === 'app') {
-    /* the app preset (CatalogAppVariant, kol-fxr 2026-10-23): toCard returns raw writes and the
-     * page draws download, cog over trash, the one Rename · Duplicate · Delete menu on right-click, and
-     * the file's info rail on the cog (tags, details, the verbs — 2026-10-23) */
     const write = (id, fn) => setFiles((fs) => fn(fs, fs.findIndex((f) => f.id === id)))
     return (
       <CatalogPage
@@ -65,9 +58,6 @@ export default function CatalogPagePreview({ variant = 'catalog' }) {
     )
   }
   if (variant === 'shelf') {
-    /* the shelf: toCard returns FIELDS and HANDLERS, the preset renders the slots
-     * — download on the image, star and trash on the plate, the size cell — so
-     * the page writes no JSX for actions */
     return (
       <CatalogPage
         preset="shelf"
@@ -89,8 +79,8 @@ export default function CatalogPagePreview({ variant = 'catalog' }) {
       view={view}
       onViewChange={setView}
       toCard={(c, { view: v }) => ({ key: c.name, title: c.title, detail: c.detail, media: v === 'recent' ? <img src={c.img} alt="" /> : undefined, onClick: () => {} })}
-      walkthrough={{ open: tour, steps: [{ title: '1. Pick a chrome', text: ['Placeholder.'] }, { title: 'Get Started', actions: <Button tone="grey" size="md" onClick={() => setTour(false)}>Open Editor</Button> }] }}
-      actions={<><Button tone="grey" size="md">New File</Button><Button tone="grey" size="md" onClick={() => setTour((t) => !t)}>{tour ? 'Close' : 'Walkthrough'}</Button></>}
+      walkthrough={{ open: tour, steps: [{ title: '1. Pick a chrome', text: ['Placeholder.'] }, { title: 'Get Started', actions: <Button tone="primary" size="md" onClick={() => setTour(false)}>Open Editor</Button> }] }}
+      actions={<><Button tone="primary" size="md">New File</Button><Button tone="primary" size="md" onClick={() => setTour((t) => !t)}>{tour ? 'Close' : 'Walkthrough'}</Button></>}
     />
   )
 }

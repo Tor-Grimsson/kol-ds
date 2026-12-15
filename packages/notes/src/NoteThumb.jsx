@@ -36,7 +36,6 @@ export default function NoteThumb({ note }) {
 
   return (
     <div ref={frame} className="w-full h-full overflow-hidden bg-surface-primary pointer-events-none">
-      {/* nothing until the frame has a width — one blank frame beats a page drawn at the wrong scale */}
       {zoom != null && (
         <div style={{ width: THUMB_PAGE, zoom }} aria-hidden="true">
           <KindPreview o={{ key: note.slug }} text={note.preview} kind="markdown" />

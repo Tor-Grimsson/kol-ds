@@ -1,12 +1,7 @@
-/* fxr source: kol-fxr src/writer/Fence.jsx (plan-2026-12-06-folio-home W4): the same file in both, unchanged. */
-/* Fenced code in Folio: `fenceOf` reads a fence's language and text off react-markdown's <pre>, which renders as KOL's
-   CodeBlock header (its header, Copy and Prism colouring live there since Folio batch E). A fence that names no
-   language (the old archive's indented passages) is not code and stays plain text: `fenceOf` returns null for it. */
 import { useContext } from 'react'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { oneLight, oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism'
 import { useSettings, CanvasTheme } from './settings.js'
-/* the editor's canvas can differ from the theme (View → Canvas); a code block is dark when this says 'dark' */
 export const useCodeTheme = () => { const { theme } = useSettings(); return useContext(CanvasTheme) ?? theme }
 
 const flat = (theme) => ({
@@ -17,7 +12,6 @@ const flat = (theme) => ({
 const LIGHT = flat(oneLight)
 const DARK = flat(oneDark)
 
-/* from react-markdown's <pre> children: the language and the code (CodeBlock's words), or null when the fence names no language */
 export function fenceOf(children) {
   const code = Array.isArray(children) ? children[0] : children
   const language = /language-([\w-]+)/.exec(code?.props?.className ?? '')?.[1]
@@ -26,11 +20,9 @@ export function fenceOf(children) {
   return { language, code: text }
 }
 
-/* the languages a code document can be written in — the file extension and Prism's name */
 export const CODE_LANGS = [['js', 'javascript', 'JavaScript'], ['jsx', 'jsx', 'JSX'], ['ts', 'typescript', 'TypeScript'], ['json', 'json', 'JSON'], ['css', 'css', 'CSS'], ['py', 'python', 'Python'], ['sh', 'bash', 'Shell'], ['yaml', 'yaml', 'YAML']]
 export const prismOf = (ext) => CODE_LANGS.find(([e]) => e === ext)?.[1] ?? ext
 
-/* one source line, coloured — the editor's code mode draws its mirror with this, so the characters never move */
 export function CodeLine({ language, line }) {
   const theme = useCodeTheme()
   const style = theme === 'dark' ? DARK : LIGHT

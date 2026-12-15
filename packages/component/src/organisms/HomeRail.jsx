@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { Fragment, useMemo, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Rail from './Rail.jsx'
 import RailHeader from '../molecules/RailHeader.jsx'
@@ -12,7 +12,7 @@ import { Tooltip } from '../utilities/Popover.jsx'
 import SearchPopover from './SearchPopover.jsx'
 
 /**
- * HomeRail — the rail outside a document, Figma's file-browser rail as kol-fxr's Home draws it (moved into KOL by
+ * HomeRail — The rail outside a document. the rail outside a document, the file-browser rail as kol-fxr's Home draws it (moved into KOL by
  * plan-2026-12-06-media-kolbox 10.1 from fxr's `HomeRail.jsx`, the data as props): the head (the title as a Menu of
  * `homeMenu`, the host's `mark` in a ringed Avatar, an icon button at its right), the search field (a press opens
  * SearchPopover over it when `recent` is given), the place rows, the foldable Starred group, and the account chip with
@@ -22,19 +22,26 @@ import SearchPopover from './SearchPopover.jsx'
  *               head: pass a function `(size) => node`, or a node used at both)
  *   homeMenu    the head's Menu groups; absent, the head is a plain RailHeader
  *   headAction  `{ icon, label, onClick }` the icon button at the head's right (unset: none)
- *   query, onQueryChange  the field's value
+ *   query, onQueryChange  the field's value; `onQueryClear` the x's press (default: an empty query)
  *   items       `[{ id, icon, iconColor, label, selected, onClick, disabled, hint, onDrop, action: { icon, label, run } }]`;
- *               a disabled row shows its `hint` in a tooltip; a row with `onDrop` takes `dropType` drags (lit while over)
- *   starred     the Starred group's rows (same keys); `starredLabel`
- *   account     `{ name, initial, picture }`; `accountMenu` the chip's Menu groups
- *   recent      SearchPopover's `{ files, filters, searches, onSearch }`
+ *               a disabled row shows its `hint` in a tooltip; a row with `onDrop` takes `dropType` drags (lit while over);
+ *               `count` at the row's right; `children` the rows under it, drawn while it is `open`, each with the same keys
+ *   groups      `[{ id, label, items }]` titled lists under the places (a library's Shelves), the rows as `items`;
+ *               a group with no `label` follows the one before it
+ *   starred     the Starred group's rows (same keys); `starredLabel`; null draws no group
+ *   account     `{ name, initial, picture }`; `accountMenu` the chip's Menu groups; null draws no foot
+ *   children    in place of the places, the groups and Starred (a book's chapters); the head, the field and the foot stay
+ *   recent      SearchPopover's `{ files, filters, searches, onSearch, onSubmit }`; `{...useSearch(model).field}` is the
+ *               field and the panel whole
  */
 const Hint = ({ label, children }) => <div className="flex *:flex-1"><Tooltip label={label}>{children}</Tooltip></div>
 
-function DropRow({ i, dropType }) {
+const INDENT = ['', 'pl-9', 'pl-13']
+
+function DropRow({ i, dropType, level = 0 }) {
   const [over, setOver] = useState(false)
-  const tree = <NavRow icon={i.icon} iconColor={i.iconColor} label={i.label} selected={!!i.selected} lit={over} disabled={i.disabled} onClick={i.onClick} />
-  /* a row's own button: beside the row, shown while the row is the place on screen or under the pointer */
+  const tree = <NavRow size={level ? 'xs' : 'sm'} icon={level ? undefined : i.icon} iconColor={i.iconColor} label={i.label} count={i.count} selected={!!i.selected} lit={over} disabled={i.disabled} onClick={i.onClick}
+    aria-expanded={i.children ? !!i.open : undefined} className={INDENT[Math.min(level, 2)]} />
   const act = i.action && <Button size="sm" iconOnly={i.action.icon} iconSize={12} aria-label={i.action.label} onClick={i.action.run} data-row-action={i.id}
     className={`absolute top-0.5 right-1 ${i.selected ? '' : 'invisible group-hover:visible group-focus-within:visible'}`} />
   if (!i.onDrop || !dropType) return act ? <div className="group relative">{tree}{act}</div> : tree
@@ -53,7 +60,6 @@ function Group({ label, open, onToggle, children }) {
   return (
     <>
       <div className="flex h-8 items-center justify-between">
-        {/* Figma's group head: the chevron a 16 box at the rail's edge in the ink at 40%, the label after it, 11 / 16 at 550 */}
         <button type="button" aria-expanded={open} onClick={onToggle} className="kol-home-rail-group -ml-2 flex h-8 items-center rounded-[var(--kol-radius-4)] text-left antialiased">
           <span className="kol-home-rail-group-chevron flex size-4 items-center justify-center"><IconLoader name="chevron-down" size={12} className={open ? '' : '-rotate-90'} /></span>{label}
         </button>
@@ -80,24 +86,28 @@ function HomeHead({ title, mark, groups, action }) {
   )
 }
 
-export default function HomeRail({ title = 'Home', mark, homeMenu, headAction, account, accountMenu = [], query = '', onQueryChange, items = [], starred = [], starredLabel = 'Starred', recent, dropType, accountLabel = 'Account', searchLabel = 'Search' }) {
+export default function HomeRail({ title = 'Home', mark, homeMenu, headAction, account, accountMenu = [], query = '', onQueryChange, onQueryClear, items = [], groups = [], starred = [], starredLabel = 'Starred', recent, dropType, accountLabel = 'Account', searchLabel = 'Search', children }) {
   const [open, setOpen] = useState(true)
   const [panel, setPanel] = useState(false)
   const field = useRef(null)
-  /* the panel lies over the rail's top: its corner 8 up and left of the field's, so its own field sits on this one */
   const over = useMemo(() => ({
     getBoundingClientRect: () => { const r = field.current.getBoundingClientRect(); return new DOMRect(r.left - 8, r.top - 8, r.width, r.height) },
     contains: (n) => !!field.current?.contains(n),
   }), [])
+  const clear = onQueryClear ?? (() => onQueryChange?.(''))
   const [menu, setMenu] = useState(false)
   const chip = useRef(null)
-  /* signed out the circle holds the person glyph, never empty */
   const initial = account?.initial?.toUpperCase() ?? <IconLoader name="user" size={14} />
-  const row = (i) => <DropRow key={i.id} i={i} dropType={dropType} />
+  const row = (i, level = 0) => (
+    <Fragment key={i.id}>
+      {i.disabled && i.hint ? <Hint label={i.hint}><DropRow i={i} dropType={dropType} level={level} /></Hint> : <DropRow i={i} dropType={dropType} level={level} />}
+      {i.open && i.children?.map((c) => row(c, level + 1))}
+    </Fragment>
+  )
   return (
-    <Rail variant="kolbox" side="left" aria-label={title} className="kol-home-rail"
+    <Rail mode="docked" side="left" aria-label={title} className="kol-home-rail"
       header={<HomeHead title={title} mark={mark} groups={homeMenu} action={headAction} />}
-      footer={(
+      footer={account !== null && (
         <div className="kol-home-rail-foot relative flex h-12 items-center gap-2 px-3" data-rail-account>
           <Tooltip asChild label={accountLabel}>
             <span ref={chip} className="flex min-w-0 flex-1">
@@ -110,11 +120,21 @@ export default function HomeRail({ title = 'Home', mark, homeMenu, headAction, a
     >
       <div className="flex flex-col gap-1 px-2 pb-3">
         <div ref={field} onFocus={() => recent && setPanel(true)}>
-          <Input size="md" iconLeft="search" placeholder={searchLabel} aria-label={searchLabel} type="search" value={query} onChange={(e) => onQueryChange?.(e.target.value)} preset="rail" className="kol-search-field mb-1.5" />
+          <Input size="md" iconLeft="search" placeholder={searchLabel} aria-label={searchLabel} type="search" value={query} onChange={(e) => onQueryChange?.(e.target.value)} onClear={clear} preset="rail" className="kol-search-field mb-1.5" />
         </div>
-        {recent && <SearchPopover anchor={over} open={panel} onClose={() => setPanel(false)} query={query} onQueryChange={onQueryChange} placeholder={searchLabel} {...recent} />}
-        {items.map((i) => (i.disabled && i.hint ? <Hint key={i.id} label={i.hint}>{row(i)}</Hint> : row(i)))}
-        <Group label={starredLabel} open={open} onToggle={() => setOpen((o) => !o)}>{starred.map(row)}</Group>
+        {recent && <SearchPopover anchor={over} open={panel} onClose={() => setPanel(false)} query={query} onQueryChange={onQueryChange} onClear={clear} placeholder={searchLabel} {...recent} />}
+        {children ?? (
+          <>
+            {items.map((i) => row(i))}
+            {groups.map((g) => (
+              <Fragment key={g.id}>
+                {g.label && <p className="kol-ui-help px-2 pb-1 pt-4 text-oq-64">{g.label}</p>}
+                {g.items.map((i) => row(i))}
+              </Fragment>
+            ))}
+            {starred && <Group label={starredLabel} open={open} onToggle={() => setOpen((o) => !o)}>{starred.map((i) => row(i))}</Group>}
+          </>
+        )}
       </div>
     </Rail>
   )

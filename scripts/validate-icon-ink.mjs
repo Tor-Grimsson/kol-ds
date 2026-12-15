@@ -67,7 +67,6 @@ for (const f of jsx) {
       errors.push(`${relative(ROOT, f)}:${line}  <${m[1]}> inked \`${hit[0]}\` — use \`text-oq-*\` (I1)`)
     }
   }
-  /* I3 — `<tag …ink…> <Icon …/> </tag>`: the wrapper's only child is the icon */
   const wrapped = new RegExp(`<([A-Za-z][\\w.]*)((?:[^>]|=>)*?)>\\s*<${ICON_TAG}\\b[^>]*?\\/>\\s*<\\/\\1>`, 'gs')
   for (const m of src.matchAll(wrapped)) {
     const hit = m[2].match(FG_CLASS) ?? m[2].match(FG_STYLE)
@@ -84,8 +83,6 @@ for (const f of css) {
   const src = readFileSync(f, 'utf8')
   for (const m of src.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     const sel = m[1].split('*/').pop().trim()
-    /* what a `:has(…)` names is the CONDITION, not what the rule inks: `.split:has(> .caret:hover) .hop` colours the row's
-     * text, and the row's icon has its own rule (kol-framework.css, 2026-12-06) */
     if (!ICON_SEL.test(sel.replace(/:has\([^()]*\)/g, ''))) continue
     rules++
     const hit = m[2].match(FG_VAR)

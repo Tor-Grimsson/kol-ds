@@ -72,7 +72,6 @@ const ListItem = ({ item, variant, barColor }) => {
     )
   }
 
-  // variant === 'text' (default)
   return (
     <div className="flex justify-between items-center">
       <span className="dash-body text-fg-80">{item.label}</span>

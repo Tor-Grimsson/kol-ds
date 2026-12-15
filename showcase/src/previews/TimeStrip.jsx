@@ -5,11 +5,7 @@ import { Button } from '@kolkrabbi/kol-component'
 
 export const stage = 'lg'
 
-/* one clock, its strip: the readout, the ruler, the head, the loop window lit with IN marked "1"; drag moves the head and
- * never starts the clock. Lanes (fxr's keyframes) go under the bar as children, on the same span. Below it, docked:
- * `framed={false}` `span="loop"` `gutter` — in flow, the loop window exactly, lanes with labels under the ruler. */
 const transport = createTransport({ loopIn: 1, loopOut: 5, looping: true })
-/* docked (kol-fxr's TimelineDock): in flow, the loop window exactly, a label gutter its lanes share */
 const docked = createTransport({ loopIn: 0, loopOut: 2, looping: true })
 const LANES = [{ name: 'Scale', keys: [0, 0.5, 1] }, { name: 'Rotate', keys: [0.25, 0.75] }]
 const GUTTER = 112
@@ -27,6 +23,13 @@ export default function TimeStripPreview() {
       <div className="relative h-20 w-full" data-timestrip-host>
         <TimeStrip transport={transport} />
       </div>
+    </div>
+  )
+}
+
+export function examples() {
+  return (
+    <div className="flex w-full flex-col gap-3">
       <div className="flex gap-2">
         <Button size="sm" onClick={() => docked.toggle()}>Play docked</Button>
         <Button size="sm" onClick={() => docked.setLoopSeconds(docked.state.loopOut === 2 ? 8 : 2)}>2 s / 8 s</Button>

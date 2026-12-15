@@ -3,14 +3,10 @@ import { Button, SectionHero } from '@kolkrabbi/kol-component'
 export const variants = ['media', 'split', 'inverse', 'carousel', 'text', 'end']
 export const stage = 'full'
 
-// Neutral stand-in for hero photography — no network, renders everywhere.
 const bg = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="#1d1d21"/><circle cx="1150" cy="320" r="360" fill="none" stroke="#8a8a94" stroke-width="2"/><circle cx="1150" cy="320" r="220" fill="none" stroke="#5a5a63" stroke-width="2"/></svg>',
 )}`
 
-/* The composed route: text props render as SectionText inside the hero's own
- * glass panel. Pass `panel` instead and the hero renders your node verbatim
- * (what FullBleedHero call sites do). */
 export default function SectionHeroPreview({ variant = 'media' }) {
   if (variant === 'carousel') {
     return (

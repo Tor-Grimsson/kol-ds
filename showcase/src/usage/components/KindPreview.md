@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
+- **Family:** Media
+- **Tags:** `family/media` `used-by/kol-branding` `used-by/kol-website`
+- **Origin:** `kol-r2b2 on kol-component 0.100.1`
 - **Real-world usages found:** 2 across 2 files in 2 apps
 - **Weighted inbound:** 6★ across 2 edges — 2×3★
 - **Used in:** kol-branding, kol-website
+- **Drawn by:** DocumentEditor, MarkdownBody, MediaInspector, MediaViewer, NoteThumb, which reach kol-atlas, kol-fxr, kol-mirror, kol-monitor
 
 ## Who depends on this
 

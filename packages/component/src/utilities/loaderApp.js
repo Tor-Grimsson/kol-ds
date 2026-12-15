@@ -20,11 +20,9 @@ const INTRO_CLASS = 'kol-intro'
 const live = () => typeof document !== 'undefined' && document.documentElement.classList.contains(INTRO_CLASS)
 let claimed = false
 
-/* true while the intro is the caller's to play — StrictMode's second mount gets it again */
 export const claimIntro = () => { if (!live()) return false; claimed = true; return true }
 export const introClaimed = () => claimed
 export const endIntro = () => { if (typeof document !== 'undefined') document.documentElement.classList.remove(INTRO_CLASS) }
-/* a claimant that leaves before its first frame lets go — unclaimed a beat later, the plain loader goes */
 export const releaseIntro = () => { claimed = false; fallback() }
 const fallback = () => setTimeout(() => { if (live() && !claimed) { endIntro(); hideLoaderApp({ minMs: 0 }) } }, 600)
 

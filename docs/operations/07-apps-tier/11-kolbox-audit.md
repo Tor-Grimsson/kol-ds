@@ -20,7 +20,8 @@ covers:
   - pnpm editor, Settings, Style Kolbox
 related:
   - "[[INDEX|Apps tier]]"
-  - "[[../../documentation/04-compositions/26-kolbox-system|Kolbox system]]"
+  - "[[../../documentation/04-compositions/29-chassis|Chassis]]"
+  - "[[12-chess-sitemap|Chess sitemap]]"
 ---
 
 # Kolbox audit
@@ -236,7 +237,7 @@ Keys: 53 printed editor shortcuts pressed once, a rectangle selected: 53 did the
 T5.
 
 One set, each line with its source; where a place breaks it, the place is named. Written to be carried into
-[[../../documentation/04-compositions/26-kolbox-system|Kolbox system]] by T5.
+[[../../documentation/04-compositions/29-chassis|Chassis]] by T5.
 
 | Area | The behaviour | Source | Places that break it |
 |---|---|---|---|
@@ -296,7 +297,7 @@ during this run.
 
 How the expectation was set.
 
-His rulings first (plan sections R and S, [[../../documentation/04-compositions/26-kolbox-system|Kolbox system]]),
+His rulings first (plan sections R and S, [[../../documentation/04-compositions/29-chassis|Chassis]]),
 then Figma's own editor, read in Chrome on 2026-11-19 in his kolbox file (look only: a layer selected, the canvas,
 Layers and Pages right-click menus, the main and file menus, a field's first click, a tool's and an icon's tooltip)
 and his file browser. A menu row's expectation is its own label, as Figma's same row.

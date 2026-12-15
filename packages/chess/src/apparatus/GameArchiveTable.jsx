@@ -1,6 +1,3 @@
-// Data is consumer-provided via the `chessData` prop (no bundled dataset).
-// Required chessData functions: loadMonthGames(month), loadFullDataset(),
-// getMonthlySummary(), getGamePgnByIdAsync(id, month).
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Dropdown, Input, Button, Table, Pill } from '@kolkrabbi/kol-component'
 
@@ -8,7 +5,6 @@ import { TIME_CLASS_LABELS, RESULT_LABELS } from './labels.js'
 
 const MAX_VISIBLE_GAMES = 5
 
-// Dropdown sentinel for the whole-archive scope (brief 4.0).
 const ALL_GAMES = 'all'
 
 const GameArchiveTable = ({ chessData, onGameLoad }) => {
@@ -28,13 +24,10 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
     []
   )
 
-  // Lightweight data - always loaded
   const monthlySummary = useMemo(() => getMonthlySummary(), [])
 
-  // Heavy data - loaded on demand. No fetch on mount (brief 4.0): the archive
-  // opens on "All games" selected, and data only moves on the button press.
   const [loadedMonths, setLoadedMonths] = useState(new Set())
-  const [monthlyGames, setMonthlyGames] = useState({}) // { "2024-08": [...games], all: [...] }
+  const [monthlyGames, setMonthlyGames] = useState({})
   const [isLoading, setIsLoading] = useState(false)
   const [selectedMonth, setSelectedMonth] = useState(ALL_GAMES)
   const [selectedTimeClass, setSelectedTimeClass] = useState('all')
@@ -42,7 +35,6 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
   const [searchTerm, setSearchTerm] = useState('')
   const [showAllGames, setShowAllGames] = useState(false)
 
-  // Scope options: "All games" first (the item the dropdown opens on), months below
   const monthOptions = useMemo(() => {
     const formatted = (monthlySummary || [])
       .filter((entry) => entry?.month && entry.month !== 'unknown')
@@ -55,11 +47,8 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
     return [{ label: 'All games', value: ALL_GAMES }, ...formatted]
   }, [monthlySummary, monthFormatter])
 
-  // Load scope data when explicitly requested — the `all` path hits the same
-  // memoized fetch as the month path, so whichever runs first pays the one fetch.
   const handleLoadMonth = useCallback(async (month) => {
     if (loadedMonths.has(month)) {
-      // Already loaded, just switch to it
       setSelectedMonth(month)
       return
     }
@@ -72,13 +61,11 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
     setIsLoading(false)
   }, [loadedMonths])
 
-  // Get current month's games
   const currentMonthGames = useMemo(() => {
     if (!selectedMonth) return []
     return monthlyGames[selectedMonth] || []
   }, [selectedMonth, monthlyGames])
 
-  // Time class options (from current month only)
   const timeClassOptions = useMemo(() => {
     const unique = Array.from(
       new Set(currentMonthGames.map((game) => game.timeClass).filter(Boolean))
@@ -92,7 +79,6 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
     ]
   }, [currentMonthGames])
 
-  // Result options (from current month only)
   const resultOptions = useMemo(() => {
     const unique = Array.from(
       new Set(currentMonthGames.map((game) => game.playerResult).filter(Boolean))
@@ -106,7 +92,6 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
     ]
   }, [currentMonthGames])
 
-  // Reset filters when month changes
   useEffect(() => {
     setShowAllGames(false)
     setSelectedTimeClass('all')
@@ -114,7 +99,6 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
     setSearchTerm('')
   }, [selectedMonth])
 
-  // Filter games
   const filteredGames = useMemo(() => {
     if (!currentMonthGames.length) return []
 
@@ -197,7 +181,6 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
   }, [])
 
   const handleLoadGame = useCallback(async (game) => {
-    // Pass month directly to avoid fetching full dataset
     const pgn = await getGamePgnByIdAsync(game.id, game.month)
     if (!pgn) {
       console.error('[GameArchiveTable] No PGN found for game:', game.id, 'month:', game.month)
@@ -323,7 +306,6 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
     [formatDate, formatTime, formatResult, handleLoadGame]
   )
 
-  // Calculate memory usage
   const loadedGamesCount = useMemo(() => {
     return Object.values(monthlyGames).reduce((sum, games) => sum + games.length, 0)
   }, [monthlyGames])
@@ -338,7 +320,6 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
 
   return (
     <section className="space-y-6">
-      {/* Memory Indicator */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 bg-surface-secondary border border-fg-08 rounded">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
@@ -349,7 +330,7 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
             {loadedMonths.has(ALL_GAMES)
               ? 'entire set loaded'
               : `${[...loadedMonths].filter((m) => m !== ALL_GAMES).length} of ${monthOptions.length - 1} months loaded`}
-            {' · '}{loadedGamesCount.toLocaleString()} games in memory
+            {', '}{loadedGamesCount.toLocaleString()} games in memory
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -368,7 +349,7 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h3 className="kol-sans-heading-05">Browse Games</h3>
           <Pill variant="subtle" size="sm">
-            {`${tableRows.length} shown · ${filteredGames.length.toLocaleString()} filtered`}
+            {`${tableRows.length} shown, ${filteredGames.length.toLocaleString()} filtered`}
           </Pill>
         </div>
         <p className="kol-mono-14 text-auto/70 leading-relaxed">
@@ -377,7 +358,6 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
         </p>
       </div>
 
-      {/* Month Selector with Load Button */}
       <div className="flex flex-col gap-4">
         <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
           <Dropdown
@@ -389,8 +369,6 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
             placeholder="Select month..."
           />
 
-          {/* Scope-aware, generic labels (brief 4.0) — the dropdown already
-            * names the month, so the button never repeats it. */}
           {selectedMonth && !loadedMonths.has(selectedMonth) && (
             <Button
               tone="primary"
@@ -409,7 +387,6 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
         </div>
       </div>
 
-      {/* Filters - only show when month is loaded */}
       {loadedMonths.has(selectedMonth) && (
         <div className="flex flex-col gap-4 md:gap-0 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
@@ -441,7 +418,6 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
         </div>
       )}
 
-      {/* Table */}
       <div className="analysis-table-wrapper">
         {!selectedMonth || !loadedMonths.has(selectedMonth) ? (
           <div className="analysis-table-empty">

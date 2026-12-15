@@ -77,7 +77,6 @@ export default function LayerRow({ variant = 'row', icon = 'layers', glyph, name
   return <LayerRowList {...{ icon, glyph, name, placeholder, selected, visible, onToggleVisible, locked, onToggleLock, depth, expanded, onToggle, tinted, onRename, hovered, onHover, drop, dragging, onPointerDown, onContextMenu, onClick, className, rest }} />
 }
 
-/* the eye and the lock: the 2xs accent IconToggle (20 in the 24 row, a 12 glyph), shown on the row's hover unless pinned */
 function Toggle({ icon, label, pinned, on, onClick }) {
   return <IconToggle size="2xs" tone="accent" icon={icon} label={label} pressed={!!on} onClick={onClick} className={pinned ? 'focus-visible:opacity-100' : 'opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100'} />
 }
@@ -107,7 +106,6 @@ function LayerRowList({ icon, glyph, name, placeholder, selected, visible, onTog
         ${drop === 'into' ? 'outline-1 -outline-offset-1 outline-accent-primary outline-solid' : ''}`.replace(/\s+/g, ' ').trim()}
     >
       {renaming ? (
-        /* the field in the row's own place: the lead kept, the name a field; its keys stop here */
         <div className="flex h-6 items-center gap-2 rounded-(--kol-radius-4) bg-ui-field pr-2" style={{ paddingLeft: `calc(var(--kol-spacing-1) + ${depth} * var(--kol-spacing-6))` }}>
           <span className="relative h-4 w-8 shrink-0">{glyph ? <span className="absolute top-0 right-0 flex">{glyph}</span> : <IconGlyph name={icon} className="absolute top-0 right-0" />}</span>
           <Input
@@ -146,7 +144,6 @@ function LayerRowList({ icon, glyph, name, placeholder, selected, visible, onTog
         />
       )}
       {!renaming && glyph && (
-        /* the glyph in TreeRow's type place: the lead (36 wide, the 16 glyph at its right) after the row's indent */
         <span className={`pointer-events-none absolute top-1 flex ${selected ? 'text-surface-on-primary' : 'text-oq-48'} ${hidden ? 'opacity-40' : ''}`} style={{ left: `calc(${depth} * var(--kol-spacing-6) + 20px)` }}>
           {glyph}
         </span>

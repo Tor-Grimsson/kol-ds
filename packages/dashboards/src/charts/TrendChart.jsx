@@ -1,8 +1,3 @@
-/* A trend line over time buckets: the y axis fits the data (a fixed label column, so the plot never moves with the
- * label length), the comparison period a faint second line, the unfinished current period dotted, a tooltip on hover
- * (right click pins it), a click on `onPick(bucket, unit)` for day, week and month. `multi` draws several count series
- * on the one axis. `series` is `[cur, prev]`, each `{ buckets, values }`; `metric` is `{ key, label, fmt }`;
- * `height="fill"` takes the height its card gives it, 420 at least. */
 import { useEffect, useRef, useState } from 'react'
 import { formatCount, formatDuration, formatTick, formatBucket } from '../shared/formatSeries.js'
 
@@ -14,8 +9,6 @@ const niceMax = (v) => {
 }
 
 const H = 300
-/* /demo-9 (12.7): the axis fits the data — the top tick is the smallest of 4 even steps that holds the peak, the steps
- * from a finer ladder, so the peak reaches ≥75% of the plot from ~8 up (a peak of 11 drew on 0–40) */
 const FIT = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]
 const fitMax = (v) => {
   if (v <= 4) return 4
@@ -24,14 +17,11 @@ const fitMax = (v) => {
   return FIT.find((s) => s * p >= q) * p * 4
 }
 const PAD = { top: 12, bottom: 28 }
-const LABEL_W = 48 /* fixed y-label column (P8): the plot never moves with the label length */
+const LABEL_W = 48
 
-/* `multi` (/demo-11, 14.3 Combined): several count series on the one axis — `[{ key, label, color, values }]` over the
- * first series' buckets; each a line in its colour, the tooltip a row per series. Unset, the chart is as it was. */
 export default function TrendChart({ metric, series, loading, unit, period, onPick, color = 'var(--kol-palette-blue)', height: heightProp = H, fit = false, multi }) {
   const wrap = useRef(null)
   const [w, setW] = useState(800)
-  /* `height="fill"` (/demo-11, 15.6): the plot takes the height its card gives it, 420 at least */
   const filling = heightProp === 'fill'
   const [boxH, setBoxH] = useState(420)
   const height = filling ? boxH : heightProp
@@ -107,7 +97,7 @@ export default function TrendChart({ metric, series, loading, unit, period, onPi
       {loading && <div className="absolute inset-0 flex items-center justify-center kol-helper-12 text-fg-48 pointer-events-none">Loading…</div>}
       {shown != null && cur && (
         <div
-          className="absolute z-10 pointer-events-none bg-surface-primary border border-fg-08 rounded p-3 shadow-lg"
+          className="absolute z-10 pointer-events-none bg-surface-primary border border-fg-08 rounded p-3 shadow-[var(--kol-shadow-float)]"
           style={{ top: 0, minWidth: 200, left: Math.min(Math.max(0, x(shown) + 12), w - 220) }}
         >
           <div className="kol-helper-10 uppercase tracking-wide text-fg-64 mb-2">{multi ? formatBucket(cur.buckets[shown], unit) : metric.label}</div>

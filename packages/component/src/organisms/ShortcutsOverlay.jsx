@@ -46,8 +46,8 @@ import CommandOverlay from './CommandOverlay.jsx'
  * @param {'overlay'|'rail'|'search'} [props.variant]  centred (default) or the right rail — SettingsPanel's two forms, so an
  *   app never hand-builds the rail (kol-monitor's ShortcutsRail, 2026-10-18). `search` (Folio on kolbox, 2026-11-22, its
  *   plain name since plan-2026-11-29-one-set-fold W3): the keymap in the search modal, `CommandOverlay mode="shortcuts"`
- *   with `groups`, from the same array (see `ShortcutsOverlaySearch`). The old theme words `kolbox` and `folio` are
- *   accepted and ask for `search` (on the retirement ledger); Folio's own flat list went to _tmp/2026-11-29-one-set-fold/.
+ *   with `groups`, from the same array (see `ShortcutsOverlaySearch`).
+ *   Folio's own flat list went to _tmp/2026-11-29-one-set-fold/.
  * @param {string} [props.currentPath]  sections may carry `routes: ['/rack']` (CommandOverlayModes, kol-monitor
  *   2026-10-17 — user: *"im in dev, how can I cable lock here?"*): with a path, only the sections that work here
  *   are drawn (ShortcutsOverlayList, kol-monitor 2026-10-18 — the muted ELSEWHERE block is gone). A section without `routes`
@@ -60,10 +60,6 @@ export const shortcutInScope = (section, path) => !section?.routes?.length || pa
 
 const isSectioned = (list) => Array.isArray(list?.[0]?.items)
 
-/* `variant="search"` (Folio on kolbox, 2026-11-22): the S sheet, which kolbox draws as the grouped `CommandOverlay
- * mode="shortcuts"` (its WindowShortcuts), from the same `shortcuts`: one group under `title`; a sectioned list's sections
- * are its folds, open. Keys are caps (a run of chords a cap group each), words (`S, or ⌥S while writing`) the
- * row's own type; the field searches the keys (plan-2026-12-08-shortcuts-search). The sheet keeps its own lit row; Escape and the dim close it. */
 function ShortcutsOverlaySearch({ shortcuts = [], onClose, currentPath, title }) {
   const [active, setActive] = useState(0)
   const row = (it, i, at = '') => ({ id: `${at}${i}:${it.label}`, label: it.label, hint: it.combo ?? it.keys, kbd: true })
@@ -73,13 +69,8 @@ function ShortcutsOverlaySearch({ shortcuts = [], onClose, currentPath, title })
   return <CommandOverlay open mode="shortcuts" onClose={onClose} groups={[{ title, rows }]} active={active} onActive={setActive} />
 }
 
-/* the old theme words in `variant`: accepted, they ask for `search` (W3, on the retirement ledger) */
-const THEME_WORDS = ['kolbox', 'folio']
-/* ONE OVERLAY, NOT TWO (user 2026-10-18, retiring the near-copy): the sheet is `SettingsPanel variant="overlay"` —
- * the title on the header with the × beside it, a Divider, then the sections exactly as monitor's ⇧S rail draws
- * them (LabeledControlSection divided · SettingsRow text · the combo in mono). Same props as before, plus `title`. */
 export default function ShortcutsOverlay({ shortcuts = [], onClose, currentPath, title = 'Shortcuts', variant: variantProp = 'overlay' }) {
-  const variant = THEME_WORDS.includes(variantProp) ? 'search' : variantProp
+  const variant = variantProp
   if (variant === 'search') return <ShortcutsOverlaySearch shortcuts={shortcuts} onClose={onClose} currentPath={currentPath} title={title} />
   const sections = isSectioned(shortcuts)
     ? shortcuts.filter((s) => shortcutInScope(s, currentPath))
@@ -89,7 +80,6 @@ export default function ShortcutsOverlay({ shortcuts = [], onClose, currentPath,
       {sections.map((sec, n) => (
         <LabeledControlSection key={sec.section ?? n} label={sec.section} divided rowGap={1}>
           {(sec.items ?? []).map((it, i) => (
-            /* the index keeps two keys with one label apart (monitor's Pointer has two "Pan") */
             <SettingsRow key={it.id ?? `${i}:${it.label}`} label={it.label} text>
               <span className="kol-mono-12 text-strong">{it.combo ?? it.keys}</span>
             </SettingsRow>

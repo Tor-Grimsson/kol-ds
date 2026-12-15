@@ -1,7 +1,7 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /**
- * MobileEmptyState — What a phone screen shows when it has nothing. kol-fxr's MobileEmptyState (lifted 2026-12-09): the
+ * MobileEmptyState — A phone screen with nothing to show. What a phone screen shows when it has nothing. kol-fxr's MobileEmptyState (lifted 2026-12-09): the
  * glyph over the title and its line, centred. The glyph's box is 90 by 61: the folder is drawn 90 across and fills it; a
  * square glyph takes `iconSize` 61, so the box cuts none of it. Not `EmptyState` (a panel's eyebrow, title and body, no
  * glyph).

@@ -10,7 +10,7 @@ import { warnJsx } from './warnJsx.js'
  * `cover` is an image src the panel draws itself (full-bleed, at 60 %), `illustration` a render slot for a
  * DRAWING (monitor globs SVGs); a step with `actions` renders them centred instead of the text/image split
  * (the "Get started" step). THE ACTIONS ARE DATA (user 2026-10-24: Mirror and Monitor each drew their own
- * Button there, one of them not the DS's): `[{ label, onClick, icon? }]`, drawn here as `Button tone="grey"
+ * Button there, one of them not the DS's): `[{ label, onClick, icon? }]`, drawn here as `Button tone="primary"
  * size="md"`; a node is still drawn, with a dev warning.
  *
  * `onClose` draws an X INSIDE the card, top-right (user, 2026-09-26, on media-hub:
@@ -49,7 +49,7 @@ export default function WalkthroughPanel({ steps = [], iconComponent, onClose })
       maxWidth: 960, width: '100%', zIndex: 10,
     }}>
       <Button
-        tone="grey"
+        tone="primary"
         size="md"
         iconOnly="chevron-left"
         iconComponent={iconComponent}
@@ -76,7 +76,7 @@ export default function WalkthroughPanel({ steps = [], iconComponent, onClose })
         {current.actions ? (
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
             {Array.isArray(current.actions)
-              ? current.actions.map((a, i) => <Button key={a.label ?? i} tone="grey" size="md" iconLeft={a.icon} iconComponent={iconComponent} onClick={a.onClick}>{a.label}</Button>)
+              ? current.actions.map((a, i) => <Button key={a.label ?? i} tone="primary" size="md" iconLeft={a.icon} iconComponent={iconComponent} onClick={a.onClick}>{a.label}</Button>)
               : (warnJsx('walkthrough[].actions', 'Pass [{ label, onClick }]; the panel draws the buttons.'), current.actions)}
           </div>
         ) : (
@@ -100,7 +100,7 @@ export default function WalkthroughPanel({ steps = [], iconComponent, onClose })
       </div>
 
       <Button
-        tone="grey"
+        tone="primary"
         size="md"
         iconOnly="chevron-right"
         iconComponent={iconComponent}

@@ -1,8 +1,5 @@
 import { warnJsx } from './warnJsx.js'
 
-/* THE APP'S ABOUT, AS DATA: `app.about` is a string or an array of paragraphs, drawn here in the Hub's voice — mono-14,
- * meta ink, a 16px step between paragraphs — on the settings rail's About tab and the settings page alike. A node is
- * still drawn, with a dev warning: it is the consumer picking the class, which no Hub surface takes (2026-10-24). */
 export default function About({ about }) {
   if (about == null) return null
   if (typeof about === 'string' || Array.isArray(about)) {

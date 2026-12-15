@@ -1,8 +1,52 @@
 # @kolkrabbi/kol-chess
 
+## 0.19.0 — 2026-12-14
+
+- Playback plays to the end: the auto-play timer re-arms after every move (it stepped once and stopped, on the live site too). The board selects no text. `GamePaste` takes `trigger={false}` and `anchor`, so a menu row can open it with no button (plan-2026-12-14-chess-home-dashboard W5, W6).
+
+## 0.18.0 — 2026-12-14
+
+- `BOARD_THEMES` exported beside `ChessBoard`, so an app can offer the board colours as a setting (plan-2026-12-14-database-on-fxr W7).
+
 > Started 2026-08-14 at 0.6.0 — earlier versions shipped without entries (that history
 > lives in the repo's session logs). From here every publish adds an entry, and
 > breaking or global-surface changes are flagged **BREAKING**.
+
+## 0.17.1 — 2026-12-13
+
+- PlaybackControls names `tone="primary"` where it wrote its alias `grey`; the same paint (plan-2026-12-13-checks-that-see W3).
+
+## 0.17.0 — 2026-12-13
+
+- ChessEval and ChessReviewSummary drop their own label (and the `label` prop): whatever holds them, a tab or a window heading, names them. The score and the accuracy sit right in the header.
+
+## 0.16.0 — 2026-12-13
+
+- PiecePalette tiles wear the board's light square, so black pieces read in every Style and mode (they vanished on Kolbox dark). ChessSidebar and GameArchiveTable meta read with commas, not middots.
+
+- `GamePaste` takes `open` and `onOpenChange`: the caller can hold its popover open, as a command does (plan-2026-12-13-chess-ui-match 8.4).
+- `ChessBoard` asks for the promotion piece: a pawn to the last rank opens queen, rook, bishop and knight over the board (a click outside cancels) and `onMove` gets the pick as `promotion` (was always a queen) (plan-2026-12-13-chess-ui-match 3.3).
+- `ChessSidebar` takes `tabs` (`[{ id, label, content }]`) and `tab`: the analysis column, board setup, piece palette, game picker, one pane per tab, playback and the board's keys (3.1). `ChessBoardWithSidebar` takes the same two and draws the playable board with that column (3.2). Without `tabs` both are as before.
+- Five new parts (4.1): `ChessEval` (score, depth, bar and engine lines), `ChessOpeningStrip` (ECO, name and book status), `ChessReviewSummary` (accuracy and move-class counts), `ChessClock` and `ChessAutopsyRow` (one move of an opening's most-played road). Each draws what it is given; engines and lookups stay with the app.
+- `ChessEval` and `ChessReviewSummary` take `label={null}`: the header label hides, for a window whose heading already names the part (plan-2026-12-13-chess-ui-match 6.1).
+- `ChessAutopsyRow` fits a Rail's width: the better move sits on its own line under the move, the move truncates, and the row needs no horizontal scroll (6.1). `NotationPanel`'s move columns shrink with their column, so a decorated move (a review badge) stays inside it (6.1).
+- `ChessHero` draws its chart lines in the chart palette (`--kol-palette-yellow`, `--kol-palette-orange`) in place of typed colours (6.1).
+
+## 0.15.0 — 2026-12-13
+
+- `GamePaste`: paste a PGN or a chess.com URL of your own game and load it (from kol-chess's PasteGame, rebuilt in apps/chess).
+
+## 0.14.1 — 2026-12-13
+
+- Comments out: every comment the no-comments rule does not allow is gone (`docs/operations/11-development-rules/01-no-comments.md`); the code is unchanged.
+
+## 0.14.0 — 2026-12-13
+
+- **Coordinates take the board theme** (plan-2026-12-13-tracker-to-green 1.1): a coordinate is set in the other square's colour of the board theme, in place of white and a typed green. On the default green-white board, the light squares' labels go from `#166534` to the theme's `#0a682a`.
+
+## 0.13.0 — 2026-12-13
+
+- **Look:** View report the one action of its surface asks for the colour with `tone="accent"`, as `tone="primary"` is the grey fill again (kol-theme 0.277.0, plan-2026-12-13-tones-mean-one-thing W2.1).
 
 ## 0.12.1 — 2026-11-12
 

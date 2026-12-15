@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Button, CommandOverlay } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
-/* drill-in: categories first, a `keepOpen` row swaps the list in place (the ⌘K drill-in) */
 export const variants = ['default', 'drill-in', 'grouped']
 
 const INDEX = [
@@ -42,12 +41,14 @@ function DrillIn() {
 }
 
 export default function CommandOverlayPreview({ variant = 'default' }) {
-  /* grouped (kolbox's search modal, plan-2026-11-18-kolbox-system W31.2 batch 5): `groups`, and the command list */
-  if (variant === 'grouped') return (
-    <div className="flex gap-2"><GroupedSearch /><GroupedSearch size="md" /><GroupedCommands /></div>
-  )
+  if (variant === 'grouped') return <GroupedSearch />
   if (variant === 'drill-in') return <DrillIn />
   return <Plain variant={variant} />
+}
+
+export function examples({ variant = 'default' }) {
+  if (variant !== 'grouped') return null
+  return <div className="flex gap-2"><GroupedSearch size="md" /><GroupedCommands /></div>
 }
 
 function Plain({ variant }) {
@@ -80,8 +81,6 @@ function Plain({ variant }) {
   )
 }
 
-/* the grouped build from `results` (Folio on kolbox, 2026-11-22): the command list, `mode="commands"`, its keys as caps;
- * presentational, the host keeps the query and the lit row */
 const COMMANDS = [{ label: 'File: Save', hint: '⌘S' }, { label: 'Edit: Undo', hint: '⌘Z' }, { label: 'Edit: Find & replace', hint: '⌘F' }, { label: 'File: Export .md' }]
 function GroupedCommands() {
   const [open, setOpen] = useState(false)
@@ -96,7 +95,6 @@ function GroupedCommands() {
   )
 }
 
-/* `size="md"`: Figma's quick actions window (field and rows 32, type 13 / 22), with its tabs */
 function GroupedSearch({ size }) {
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')

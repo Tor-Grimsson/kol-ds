@@ -3,12 +3,8 @@ import { Slider } from '@kolkrabbi/kol-component'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import ParamSheet from './ParamSheet.jsx'
 
-/* A CV JACK BESIDE ITS SLIDER, from kol-fxr's `src/monitor/modules/parametric/CvSlider.jsx` with its `Fader.jsx` seam
- * (kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4). The consumer's wired jack rides in through `jackComponent`, as
- * LabeledJack's does; a touch hold on the slider opens the `ParamSheet`. */
-
 /**
- * SliderCv — A CV input jack and the panel slider it modulates, in a row the width of its column.
+ * SliderCv — A CV jack and the slider it modulates. A CV input jack and the panel slider it modulates, in a row the width of its column.
  *
  * @param {string}   port, moduleId  the jack's address, handed to `jackComponent`
  * @param {boolean}  active           a cable is on the jack

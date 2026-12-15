@@ -32,9 +32,6 @@ function useCoarsePointer() {
   return coarse
 }
 
-/* the shared card-set behaviour (CardSetInViewAttention, 2026-08-31) — this
- * component's observer was the precedent and is now the hook itself. */
-
 /**
  * Media — internal, NOT exported. Sniffs `src` by extension and renders the
  * right full-bleed media element: `.m3u8` → BackgroundVideo, `.mov|.mp4|.webm` →
@@ -138,8 +135,6 @@ export default function TiltBento({
   const coarse = useCoarsePointer()
   const tilt = useTilt()
   const [viewRef, centred] = useInViewAttention(coarse && coarseReveal === 'in-view')
-  /* On a coarse pointer the card is "open" when it holds the centre; under
-   * `static` it is always open, which is what shipped before. */
   const coarseOpen = coarseReveal === 'static' || centred
 
   const tiltOff = !enableTilt || reduced || coarse
@@ -153,10 +148,6 @@ export default function TiltBento({
     ? {}
     : { ref: tilt.ref, onMouseMove: tilt.onMouseMove, onMouseLeave: tilt.onMouseLeave }
 
-  // Reveal choreography. Fine pointers reveal on group-hover; coarse pointers
-  // reveal the centred card (or every card under `coarseReveal="static"`). The
-  // opacity transition is motion, so reduced-motion drops it (content still
-  // reveals, just without the fade).
   const fade = reduced ? '' : 'transition-opacity duration-300'
   const openClass = coarse
     ? (coarseOpen ? 'opacity-100' : 'opacity-0')
@@ -182,15 +173,11 @@ export default function TiltBento({
           {overlayOpacity > 0 && (
             <div
               className={`absolute -inset-1 rounded ${coarse ? (coarseOpen ? 'opacity-60' : 'opacity-0') : 'opacity-0 group-hover:opacity-100'} ${fade} pointer-events-none`.trim()}
-              /* a tile's hover veil at the consumer's opacity — not a scrim (sweep 2026-09-03) */
-              style={{ backgroundColor: `rgba(0, 0, 0, ${overlayOpacity / 100})` }}
+              style={{ backgroundColor: `color-mix(in srgb, var(--kol-color-ab-black) ${overlayOpacity}%, transparent)` }}
             />
           )}
           <div className={contentStackClassName}>
             {title && <h3 className={titleClassName}>{title}</h3>}
-            {/* kol-mono-14 — one step above the mono-12 description, as the retired
-              * fork drew it (TiltBentoVoiceAndDefaults, kol-website 2026-08-27: this
-              * rode `kol-mono-text`, a class retired from the theme — zero rules emitted) */}
             {subtitle && <p className={`kol-mono-14 text-ab-white ${revealClass}`}>{subtitle}</p>}
             {description && <p className={`kol-mono-12 text-ab-white pb-6 ${revealClass}`}>{description}</p>}
             {bodyContent}
@@ -198,7 +185,7 @@ export default function TiltBento({
               <div className={revealClass}>
                 <Button
                   href={href}
-                  tone="primary"
+                  tone="accent"
                   size="sm"
                   {...(isExternal
                     ? { target: '_blank', rel: 'noreferrer noopener' }

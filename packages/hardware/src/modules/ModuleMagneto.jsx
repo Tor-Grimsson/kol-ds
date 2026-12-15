@@ -7,10 +7,6 @@ import FlipToggle from '../switches/FlipToggle.jsx'
 import IconButton from '../switches/IconButton.jsx'
 import PanelLabel from '../panel/PanelLabel.jsx'
 
-/* THE MAGNETO MODULE'S FACE, from kol-fxr's `src/monitor/modules/math/MagnetoModule.jsx` (`MagnetoPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the engine,
- * the state and the patching. */
-
 /**
  * ModuleMagneto — The body of the Magneto module. Four head tape echo processor 14HP 3U. Psychedelic analog video feedback. 4 delay heads with per-head rotation/scale/delay. Tape degradation (age/crinkle/wow/flutter/spring). Feedback transport. Inspired by Strymon Magneto.
  *
@@ -96,7 +92,6 @@ export default function ModuleMagneto({ mode, dry, wet, speedPitch, recLvl, head
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
       <div style={{ display: 'flex', flex: 1, minHeight: 0 }}>
 
-        {/* LEFT — 8 input jacks stacked */}
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', paddingTop: 4, paddingRight: 8, paddingBottom: 10, paddingLeft: 8 }}>
           <LabeledJack {...kit} type="in" port="in" moduleId={id} active={inConn} signalRef={inRef} label="in" />
           <LabeledJack {...kit} type="in" port="clr" moduleId={id} active={clrConn} signalRef={clrRef} label="clr" />
@@ -108,13 +103,10 @@ export default function ModuleMagneto({ mode, dry, wet, speedPitch, recLvl, head
           <LabeledJack {...kit} type="in" port="ofsCV" moduleId={id} label="ofs" />
         </div>
 
-        {/* CENTER — 3-column content: left knobs | center | right knobs */}
         <div style={{ display: 'flex', flex: 1, gap: 4, paddingBlock: 2, paddingInline: 0 }}>
 
-          {/* CENTER — all content in flex-col */}
           <div style={{ display: 'flex', flexDirection: 'column', flex: 1, justifyContent: 'space-between', gap: 4 }}>
 
-            {/* TOP ROW: DRY | MODES | SPD(xl) | TAP | WET */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', paddingBlock: 0, paddingInline: 8 }}>
               <Knob value={dry} onChange={onDryChange} label="dry" size="lg" />
               <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flex: 1, paddingBlock: 0, paddingInline: 8 }}>
@@ -162,7 +154,6 @@ export default function ModuleMagneto({ mode, dry, wet, speedPitch, recLvl, head
               <Knob value={wet} onChange={onWetChange} label="wet" size="lg" />
             </div>
 
-            {/* PLAYBACK ROW: REC LVL | 4 heads | REPEATS */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', paddingBlock: 0, paddingInline: 8 }}>
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
@@ -180,7 +171,6 @@ export default function ModuleMagneto({ mode, dry, wet, speedPitch, recLvl, head
                     </div>
                   </div>
                 </div>
-                {/* Layer — head z-order within wet trails */}
                   <div style={{ paddingTop: 8, alignSelf: 'flex-start', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 2 }}>
                     <span className="kol-hw-label text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>layer</span>
                     <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
@@ -194,7 +184,6 @@ export default function ModuleMagneto({ mode, dry, wet, speedPitch, recLvl, head
                   </div>
               </div>
 
-              {/* 4 heads */}
               <div style={{ display: 'flex', gap: 12, alignItems: 'flex-end', paddingTop: 24 }}>
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
                   <LabeledJack {...kit} type="out" port="h1" moduleId={id} signalRef={h1Ref} size="sm" />
@@ -247,7 +236,6 @@ export default function ModuleMagneto({ mode, dry, wet, speedPitch, recLvl, head
                     </div>
                   </div>
                 </div>
-                {/* Order — controls z-layering of dry vs wet trails */}
                   <div style={{ paddingTop: 8, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 2 }}>
                     <span className="kol-hw-label text-fg-32" style={{ textTransform: 'uppercase', lineHeight: 1 }}>order</span>
                     <div style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
@@ -262,7 +250,6 @@ export default function ModuleMagneto({ mode, dry, wet, speedPitch, recLvl, head
               </div>
             </div>
 
-            {/* DEGRADATION ROW: CUT | AGE | SCL | OFS | CRNK | WOW | SPRNG */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', paddingTop: 16, paddingRight: 8, paddingBottom: 24, paddingLeft: 8, position: 'relative' }}>
               <Knob value={lowCut} onChange={onLowCutChange} label="clr" size="lg" />
               <Knob value={tapeAge} onChange={onTapeAgeChange} label="age" size="lg" />
@@ -280,7 +267,6 @@ export default function ModuleMagneto({ mode, dry, wet, speedPitch, recLvl, head
           </div>
         </div>
 
-        {/* RIGHT — 8 output jacks stacked (clk4 moved to bottom strip; pad-bottom keeps spacing) */}
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', paddingTop: 4, paddingRight: 8, paddingBottom: 10, paddingLeft: 8 }}>
           <LabeledJack {...kit} type="out" port="inv" moduleId={id} signalRef={invRef} label="inv" />
           <LabeledJack {...kit} type="out" port="out" moduleId={id} signalRef={wetRef} label="out" />
@@ -292,7 +278,6 @@ export default function ModuleMagneto({ mode, dry, wet, speedPitch, recLvl, head
           <LabeledJack {...kit} type="out" port="clk3" moduleId={id} signalRef={clk3Ref} label="clk3" />
         </div>
       </div>
-      {/* BOTTOM — transport strip: clk in → controls → clk4 out */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBlock: 2, paddingInline: 8, flexShrink: 0 }}>
         <LabeledJack {...kit} type="in" port="clk" moduleId={id} active={clkConn} signalRef={clkRef} label="clk" />
         <LabeledJack {...kit} type="in" port="cutCV" moduleId={id} label="clr" />

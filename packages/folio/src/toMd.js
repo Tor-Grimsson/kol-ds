@@ -1,7 +1,3 @@
-/* fxr source: kol-fxr src/writer/toMd.js (plan-2026-12-06-folio-home W4), carried as it is. */
-/* TEXT TO MARKDOWN (plan 77 MW7, 1.27; its own module for its check, 1.34): the page's blocks and marks as Markdown's,
-   a blank line between blocks, anything else its words. `root`: the page's HTML as DOM nodes (Writer.jsx parses it).
-   Read: nodeType, tagName, childNodes, children, textContent, getAttribute. */
 export function mdOf(d) {
   const inline = (n) => [...n.childNodes].map((c) => {
     if (c.nodeType === 3) return c.textContent

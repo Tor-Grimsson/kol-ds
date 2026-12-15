@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-/* THE WORKSPACE FORM — point at this app's own node_modules symlinks (same reason as apps/layouts). */
 @source "../node_modules/@kolkrabbi/kol-component/src";
 @source "../node_modules/@kolkrabbi/kol-framework/src";
 @source "../node_modules/@kolkrabbi/kol-icons/src";
@@ -9,7 +8,6 @@
 
 @import "@kolkrabbi/kol-theme";
 @import "@kolkrabbi/kol-theme/kol-type-roles.css";
-/* ARCHITECTURE §5 — framework chrome in the components layer */
 @import "@kolkrabbi/kol-framework/kol-framework.css" layer(components);
 @import "@kolkrabbi/kol-theme/kol-sources.css";
 

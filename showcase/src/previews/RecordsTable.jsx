@@ -2,7 +2,6 @@ import { RecordsTable } from '@kolkrabbi/kol-dashboards'
 
 export const stage = 'md'
 
-// Inline fixture — recent uploads, then the empty state.
 const columns = [
   { header: 'File', accessor: 'file' },
   { header: 'Store', accessor: 'store' },
@@ -17,6 +16,13 @@ export default function RecordsTablePreview() {
   return (
     <div className="flex flex-col gap-6 w-full max-w-[720px]">
       <RecordsTable columns={columns} rows={rows} />
+    </div>
+  )
+}
+
+export function examples() {
+  return (
+    <div className="flex flex-col gap-6 w-full max-w-[720px]">
       <RecordsTable columns={columns} rows={[]} empty="No uploads yet" />
     </div>
   )

@@ -12,7 +12,6 @@ const ROUTES = [
   ] },
 ]
 
-/* The left rail's tree: a category, its chapters, their pages. A label opens its page, a chevron folds. */
 export default function ShellRailPreview() {
   return <ShellRail routes={ROUTES} basePath="/" label="Components" labelTo="/components" />
 }

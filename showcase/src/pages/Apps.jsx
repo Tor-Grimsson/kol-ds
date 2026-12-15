@@ -24,10 +24,6 @@ export const LAYERS = [
 
 const PWA = 'a web manifest with display: standalone + the Apple meta tags (public/apps/<name>.webmanifest)'
 
-/* layers = what the app is built from; packages = the KOL packages it takes; optIns = the
- * features it turns on; consumer = what a repo sets to ship the same thing. `run` and `open` (2026-12-05, plan-2026-12-05-brand-side-leaves-foundry-retires
- * W3): the hubs and rails joined apps/layouts and the engine labs and catalog joined apps/tools, so their page is a route
- * there; the brand apps left for kol-branding. */
 export const APPS = [
   { name: 'markdown', layer: 'engine', port: 5184, run: 'tools', open: '/apps/tools/markdown', what: 'The markdown engine alone — a doc beside what kol-markdown reads from it: rendered, frontmatter, structure, tags, inventory.',
     layers: ['Engine'], packages: ['kol-markdown', 'kol-workshop'], optIns: ['fixture: workshop-fixture'], consumer: 'Depend on @kolkrabbi/kol-markdown; it is plain ESM — no Vite, no React needed.' },
@@ -79,8 +75,6 @@ const appColumns = [
   { accessor: 'run', header: 'Local', render: (r) => (r.port ? <code>pnpm {r.run ?? r.name}</code> : '—') },
 ]
 
-/* EVERY APP, FIRST (the showcase review W21, 2026-09-30 — user: "apps: show a table first"): one
- * table of all of them with their layer, before the diagram explains the layers */
 const allColumns = [
   { accessor: 'name', header: 'App', render: (r) => <a href={`/app/${r.name}`} className="kol-link underline">{r.name}</a> },
   { accessor: 'layer', header: 'Layer', render: (r) => <Link to={layerHref(r.layer)} className="kol-link underline">{layerOf(r.layer).label}</Link> },
@@ -88,7 +82,6 @@ const allColumns = [
   appColumns[2],
 ]
 
-/* THE NESTING, drawn (2026-09-30, open questions Round 1 Q5): each box opens its layer's page. */
 const layerHref = (id) => `/apps/layer/${id}`
 const NESTING = {
   label: 'An app',
@@ -118,7 +111,6 @@ function LayerApps({ id }) {
   )
 }
 
-/* a layer's home — its markdown page, then its apps */
 export function AppLayer() {
   const { layer } = useParams()
   if (!LAYERS.some((l) => l.id === layer)) return <Navigate to="/apps" replace />
@@ -139,7 +131,6 @@ export default function Apps() {
           <Table width="column" columns={allColumns} rows={APPS.map((a) => ({ ...a, id: a.name }))} />
         </DocSection>
       </div>
-      {/* THE WALL (2026-10-01): every app as a card, the landing's format — after the table, which stays first */}
       <div className="mt-12">
         <DocSection id="wall" title="Every app">
           <LandingWall items={APPS.map((a) => ({ key: a.name, label: `${a.name} · ${layerOf(a.layer).label}`, to: `/app/${a.name}`, node: (

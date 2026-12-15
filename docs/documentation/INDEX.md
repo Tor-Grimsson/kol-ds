@@ -3,7 +3,7 @@ title: KOL documentation
 type: index
 status: active
 created: 2026-08-01
-updated: 2026-12-05
+updated: 2026-12-15
 description: The design system, documented in numbered sections
 aliases:
   - documentation
@@ -26,6 +26,8 @@ proposal came from grepping code for something already written down.
 
 | If you are about to touch… | The law is at | It already says |
 |---|---|---|
+| an app's Home, rail, switcher, dock or window; a whole new app screen | [[04-compositions/29-chassis\|Chassis]] | the frame that began in fxr, region by region: what goes where, the KOL part and fxr's file. Kolbox is only its Style |
+| a search field, its filters, its results, ⌘K | [[04-compositions/30-search-system\|Search system]] | one model per app; what it passes, the address, and what happens at every extreme |
 | a width, a `max-w`, a container | [[01-foundations/05-layout-systems\|layout systems registry]] | one frame; inside it the **page** picks canvas (left against the nav — the doc default) · shell (centred) · none; the 1400 tier of the container ladder was deliberately killed |
 | a breakpoint or a rail width | [[08-breakpoints/04-kol-ds-rules\|KOL-DS rules]] | the values, and which of them are closed |
 | a sidebar, a TOC rail, the shell | [[04-compositions/02-shells\|reference shells]] | one rail system · the three-step ladder · the eyebrow box · section order |
@@ -38,8 +40,10 @@ proposal came from grepping code for something already written down.
 | a Figma page, section, doc frame or label | [[../operations/10-figma/06-page-setup\|Figma page setup]] | the Atoms page copied whole; util holds the doc styles; one source, everything points there |
 
 **Precedence.** These docs **define**. Code is the current *state*, and current
-state can be wrong — that is what the gates exist for. `pnpm validate` runs 12
-of them: a green gate is proof, a doc is the rule, unexamined source is neither.
+state can be wrong — that is what the gates exist for. `pnpm validate` runs 52
+of them, all reading source; [[00-overview/09-what-checks-see|what checks see]] lists every
+gate, source or page, and what none of them sees. A green gate is proof of what it reads, a doc
+is the rule, unexamined source is neither.
 (This reverses the old "the code wins" line, which was written before the vault
 carried laws the code had never been held to.)
 
@@ -58,5 +62,6 @@ loud — that is a claim, and it belongs in the doc before it reaches the code.
 | **06 — Research** | [[06-research/01-comparison\|shadcn ⇄ KOL benchmark]] · [[06-research/04-tools-on-a-phone\|tools on a phone]] · [[06-research/05-figma-file-setup\|Figma file setup]] · [[../operations/06-workflows/INDEX\|how other teams work]] | — |
 | *07 — Usage* | **Moved out 2026-07-31.** The mined per-component references are app content, not a chapter — they live at `showcase/src/usage/components/`, and the app renders them from `usage-index.json`. See [[../operations/04-content-pipeline/01-sources\|content pipeline → sources]]. | `/components/:slug` |
 | [[08-breakpoints/INDEX\|08 — Breakpoints]] | [[08-breakpoints/01-values\|values]] · [[08-breakpoints/02-best-practices\|best practices]] · [[../operations/06-workflows/07-device-testing|testing methods]] · [[08-breakpoints/04-kol-ds-rules\|KOL-DS rules]] | — |
+| [[09-apps/INDEX\|09 — Apps]] | A page for every app and feature: what it is for, its regions, what the host passes, keys, search, phone; and where fxr's, record's and metric's are | each app |
 
 > **Operations moved out.** Release pipeline and workbench are repo machinery, not design-system content — they now live at [[../operations/INDEX|docs/operations/]].

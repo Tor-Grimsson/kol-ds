@@ -2,9 +2,13 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
-- **Real-world usages found:** 12 across 7 files in 4 apps
-- **Weighted inbound:** 21★ across 7 edges — 7×3★
-- **Used in:** kol-atlas, kol-branding, kol-fxr, kol-mirror
+- **Family:** Dashboard
+- **Tags:** `family/dashboard` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-mirror`
+- **Origin:** `kol-monitor/src/components/atoms/ColorPicker.jsx#L28-L154`
+- **Real-world usages found:** 9 across 5 files in 3 apps
+- **Weighted inbound:** 15★ across 5 edges — 5×3★
+- **Used in:** kol-atlas, kol-branding, kol-mirror
+- **Drawn by:** DeckSections, PaletteBody, Rich, TemplateWindow, which reach kol-fxr
 
 ## Who depends on this
 
@@ -14,10 +18,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 |---|---|---|
 | 3 | 2 | `kol-atlas/apps/workspace/src/components/graphics/ColorLab.jsx` |
 | 3 | 2 | `kol-branding/packages/kol-styleguide/src/ColorLab.jsx` |
-| 3 | 2 | `kol-fxr/src/editor/color/PaletteBody.jsx` |
 | 3 | 2 | `kol-mirror/src/components/hall-of-mirrors/FxUnit.jsx` |
 | 3 | 2 | `kol-mirror/src/components/hall-of-mirrors/MasterModule.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/compose/inspectors/ColorField.jsx` |
 | 3 | 1 | `kol-mirror/src/components/mirror/VariantControls.jsx` |
 
 ## Import
@@ -53,15 +55,15 @@ From `kol-atlas/apps/workspace/src/components/graphics/ColorLab.jsx`:
 <ColorPickerPopover size="sm" className={PICKER} color={c.base} onChange={(hex) => /^#[0-9a-f]{6}/i.test(hex) && set({ base: hex.slice(0, 7).toUpperCase() })} label="Base colour" />
 ```
 
-From `kol-fxr/src/editor/color/PaletteBody.jsx`:
-
-```jsx
-<ColorPickerPopover color={base.toUpperCase()} onChange={changeBase} size="sm" label="Base" />
-```
-
 From `kol-branding/packages/kol-styleguide/src/ColorLab.jsx`:
 
 ```jsx
 <ColorPickerPopover inline modes title="Base" color={c.colors[0]} label="Base" alpha={false}
         hexEnd={<Glyph ink="currentColor" icon={value.locked.includes(0) ? 'lock' : 'unlock'} label={value.locked.includes(0) ? 'Unlock base' : 'Lock base'} onClick={() => toggleLock(0)} />
+```
+
+From `kol-atlas/apps/workspace/src/components/graphics/ColorLab.jsx`:
+
+```jsx
+<ColorPickerPopover size="sm" className={PICKER} color={rb} onChange={(hex) => /^#[0-9a-f]{6}/i.test(hex) && set({ [key]: hex.slice(0, 7).toUpperCase() })} label={`${row} base`} />
 ```

@@ -9,7 +9,6 @@ const GROUPS = [
   { id: 'size', label: 'Size', options: opts(['xs', 'sm', 'md', 'lg']) },
 ]
 
-/* Three settings in one dropdown — a column each. */
 export const tones = CONTROL_TONES
 export const sizes = ['sm', 'md', 'lg', 'xs']
 export const aligns = ALIGNS

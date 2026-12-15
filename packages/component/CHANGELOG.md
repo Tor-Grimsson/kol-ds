@@ -1,5 +1,106 @@
 # @kolkrabbi/kol-component
 
+## 0.450.0 — 2026-12-15
+
+- **BREAKING in look:** a `ButtonGroup layout="joined"` pick-one with no `variant` and no `tone` draws TabsRow's track (plan-2026-12-15-showcase-noticed 2.1). Its buttons are `aria-pressed` in a group, not radios with arrow keys. `size` lg draws the 32 track, every other size the 24 one. A vertical group, an action strip (`value` null) and a set `tone` keep the joined cells, and no longer default to the sunken tone.
+- `TabsRow variant="track" choice` takes `fill={false}`: the cells hug their labels in a row in place of filling the column. A tab takes `ariaLabel`, its tooltip when the label is not text.
+- **BREAKING:** `TabsRow`'s `onClose` and `onMinimise` are gone; nothing in the estate passed them.
+- `SearchPopover`: its field is 32 high (kol-theme 0.288.0).
+- **`useSearch`** (plan-2026-12-15-one-search): kol-search's model wired to a field, the address and the kept searches. It returns `field` (HomeRail), `bar` (an `Input` for one place), `results` (kol-shell's CatalogSearch), and `top` and `allRow` (CommandOverlay). `load` asks a server.
+- `SearchPopover`: `onSubmit`, `onForget`, `recentLabel`, `empty` and `allLabel`, the last row that opens every result; the arrows walk every row.
+- `HomeRail`: `query`, `onQueryChange` and `onQueryClear` control its field.
+- `Input`: `onClear` draws KOL's cross while a search field has text, in place of the browser's; WindowSwatches' search has it. Needs kol-search 0.5.0 and kol-theme 0.288.0.
+
+## 0.449.0 — 2026-12-14
+
+- `LabeledControlSection` `variant="rail"` and `"editor"` take `defaultOpen` (default true), so a fold can start shut (plan-2026-12-14-chess-home-dashboard W4).
+- `RailSwitcher`'s tiles have 4px corners (`--kol-radius-4`): they read kol-fxr's `rounded-track`, which no KOL sheet defines, so outside fxr the lit tile was square (W5).
+- `HomeRail`: a row takes `count`, and `children` drawn under it while it is `open`; `groups` are titled lists under the places; `starred={null}` draws no Starred group and `account={null}` no foot; `children` stand in place of the lists. Folio's sidebar is this rail now (plan-2026-12-15-folio-host-pages 1.0). fxr and chess pass none of these and draw as before.
+
+## 0.448.0 — 2026-12-14
+
+- `LeftRail` `sections`: a screen whose own things are not Pages and Layers draws its own foldable `LabeledControlSection`s in their place (plan-2026-12-14-database-on-fxr W7).
+
+## 0.447.0 — unpublished
+
+- `RailFile` takes `title` (default `File`) and `verbs` [{ icon, label, run }] after its own; Edit, Download, Duplicate and Delete are drawn only with their handlers (plan-2026-12-14-database-on-fxr W2: chess's Game rail). Callers that pass every handler, kol-fxr's Home among them, draw as before.
+- `LeftRail` takes `pagesLabel` (default `Pages`); the Pages header's search is drawn only with `onFind`, its `+` only with `onAddPage`, and the switcher's Inserts button only with `inserts` (W3: chess's Queries).
+- `CodeCell` takes `wrap`: long lines wrap to the cell's width (chess's SQL window in a 240 Rail).
+
+## 0.446.1 — 2026-12-14
+
+- Republish of 0.446.0: the registry left 0.446.0 staged and never served it. No change.
+
+## 0.446.0 — 2026-12-13
+
+- New `CodeCell`: an editable SQL cell, CodeMirror on KOL's tokens (field, ink, mono face, the palette for the syntax), no editor theme of its own; `ref.insert(text)` puts text at the cursor. Adds `@codemirror/{view,state,commands,language,lang-sql}` and `@lezer/highlight` to the dependencies (plan-2026-12-13-checks-that-see W6).
+- New `TableColumnSummary` and `summarizeColumn`: a result column's head with its type, distinct count, a histogram or its commonest values, sort and group presses (W6.2, W6.3).
+- New `RailSchema`: tables and their typed columns as Rail tree rows, `onColumn` for an editor to insert the name (W6.1).
+- Every `tone="grey"` inside the package draws `tone="primary"` by name (AppItemMenuProvider, MediaLibrary, PaletteBody, RailFind, RailSections, TypeScreenChrome); the same paint, `grey` was its alias (plan-2026-12-13-checks-that-see W3). `TONES` lists the six tones; `toneClass` still maps both old names to primary for the retirement window.
+- `Dropdown fused={false}` with `tone="primary"` is the filled field, as the old name drew it; unset tone stays outlined.
+
+## 0.445.0 — 2026-12-13
+
+- `LeftRail variant="editor"` takes `listLabel`, the Layers section's heading (default `Layers`), and draws no Pages section when it has one page or none and no `onAddPage` (plan-2026-12-13-chess-ui-match 8.3).
+- `ButtonGroup layout="joined"` takes `vertical`: the cells stack in a column, each at the size's height, a rule between them, ↑/↓ move the pick (plan-2026-12-13-chess-ui-match 3.5). Needs kol-theme 0.284.0.
+- `CollectionTable` is read-only without `onChange` (5.1): a click on a row opens its record, and the Rail shows each field's value as text. `FieldRow` without `onChange` shows a text, status or select value as text, no input; `Table` default and simple take `onOpen(row)`, a click on the row.
+- `LabeledControlSection` is the component's name again and `ControlSection` its alias on the retirement ledger (plan-2026-12-13-chess-ui-match 2.1); same props, label still optional.
+
+## 0.444.0 — 2026-12-13
+
+- `surface="glass-light"` writes `kol-float-glass` (page glass, follows the mode) and `"glass-dark"` writes `kol-float-glass dark` (media glass). Needs kol-theme 0.282.0.
+- Menus, popovers and dropdowns read `--kol-menu-shadow`; Rail over a backdrop reads `--kol-modal-shadow`; ProfileCard and VariantsControl read `--kol-shadow-float`; PlaybackBar's blur reads `--kol-glass-dark-blur-m`. No Tailwind size shadow is left (plan-2026-12-13-shadows-and-effects W2).
+
+## 0.443.0 — 2026-12-13
+
+- SearchInput's bare glyph inks `text-oq-48` (was `text-meta`, an fg role on an icon).
+- RailHint no longer takes `variant`; it was read by nothing.
+- Comments out: every comment the no-comments rule does not allow is gone (`docs/operations/11-development-rules/01-no-comments.md`); the code is unchanged. Figma is no longer named as the source of a look in the docstrings (W4).
+
+## 0.442.0 — 2026-12-13
+
+- **BREAKING: `variant="kolbox"` and `variant="folio"` are no longer read** (kol-fxr plan 99 W2, ticket NoVariantKolbox). No component checks either word; pass the job name that drew the same: Dropdown and DropdownStepper `fused={false}`, Slider `variant="minimal"` (with `readout="value"` for the old readout), ButtonGroup `variant="icons"` or `"track"`, TabsRow `"track"`, ToggleSwitch `"bare"`, ColorInputRow `"joined"`, ColorPickerPopover `"panel"`, ButtonSplit `"joined"`, StepList `"rail"`, Table `"files"`, Rail `mode="docked"`, RailHint and RailHeader `docked`, AccountMenu `compact`, Input and FieldPair `size="sm"`, ParamBindDot `align="start"`, TreeRow `list`, EditorShell `docked`, SelectionOverlay `"corners"`, ShortcutsOverlay `"search"`, ControlSection `"rail"`, SectionText `pageHeader`, Figure `src`, AlignmentGrid `layout="strips"`, QuantityInput `controls="field"`, SwatchControls `"compact"`, TimelineDock `layers`, CommandOverlay `active`; elsewhere drop the word. Textarea's default rows are 3 for every caller.
+- AccountMenu, ParamBindDot and RailHeader no longer take `variant` at all; it was read by nothing.
+
+## 0.441.1 — 2026-12-13
+
+- **SettingsRamp draws again:** it read a `FILL` constant dropped with the nine aliases and threw `FILL is not defined`. The constant is back in `SettingsControls.jsx` (the curve dropdown fills its column). Found by the family pictures run (plan-2026-12-13-family-pages 2.1).
+
+## 0.441.0 — 2026-12-13
+
+- **On the system** (plan-2026-12-13-tracker-to-green W1): OverlayShapeHandles, TiltBento and PresentFrame paint with the palette tokens, not typed colours. CurveEditor's field takes the Style's face. Dropdown and MultiSelect rows, ButtonGroup cells and MenuItem's trigger and rows read the control's text step (`kol-control-*`), as the trigger does, in place of a `kol-mono-*` by size. Input's and SearchInput's text box is one line of its own type (`h-lh`). `h-lh` needs Tailwind 4.1 or later in the app; older, the box falls back to the font's own height (about half a pixel taller). TreeRow, FileTable's header, OriginPicker, PresentFrame's restart button and RailHeader's title sit on spacing steps, not pixels. ButtonGrip's least height reads `--kol-size-*`. ContentText's hero eyebrow is `kol-eyebrow`.
+
+## 0.440.0 — 2026-12-13
+
+- **No variant names a Style** (plan-2026-12-13-no-variant-names-a-style 1.2): every `variant="kolbox"` inside kol-component now says its job, drawing the same. New job names: ButtonSplit `variant="joined"`, RailHint `docked`, StepList `variant="rail"`, Table `variant="files"`, DropdownStepper `fused`. The word stays accepted (retirement ledger).
+- **The Workbox parts on KOL's tokens** (plan-2026-12-13-component-families 6.1): TaskRow, SizeChip, ValueField and the four calendars drop the float language: radius 4, the field fill, the focus ring, the control ladder, `kol-mono-*` type that follows the Style.
+
+## 0.439.0 — 2026-12-13
+
+- **`ControlSection`** (plan-2026-12-13-component-families 5.1): `LabeledControlSection` renamed, same props and fold; the group for controls with or without a label. `LabeledControlSection`, `RailSection`, `InspectorSection` and `Section` are aliases on the retirement ledger.
+- **`ControlSection variant="inspector"`**: InspectorSection's render folded in (`actions` reads as `end`, both work); `molecules/InspectorSection.jsx` and `Section.jsx` are removed, the names stay exported.
+- **`CollectionTable`** (plan-2026-12-13-component-families 6.2): `RecordManager` renamed, same props; `RecordManager` is an alias on the ledger. The `kol-record-manager*` classes keep their names.
+- **ProsePreview's lists carry a nested level** (plan-2026-12-13-component-families 6.3), so a collection's nesting is reviewed too.
+
+## 0.438.0 — 2026-12-13
+
+- **BREAKING: 19 unused components removed** (plan-2026-12-13-component-families W4, his rulings on `docs/documentation/00-overview/07-unused-components.md`): FlyoutRow, FramedMediaBand, KeyframeEditor (with `KEYFRAME_EASES` and `DEFAULT_KEYFRAMES`), MediaGalleryModes, NavDrawer, NoticeBanner, PanelsMenu, QuadrantSync, ReadingActions, ReadingColumn, ReadingContents, ReadingContinue, ReadingOverview, ReadingPanel, SummaryLine, TextFold, ToggleBracket, ToolPalette, WorkspaceSwitcher. Nothing in kol-fxr, kol-website, kol-chess, kol-mirror or kol-foundry imported them; the files are kept outside the tree.
+- 69 components' header comments open with a short sentence (8 words at most), the description the showcase reads.
+
+## 0.437.0 — 2026-12-12
+
+- **`tone="accent"` on Button and ButtonSplit**: the colour is a tone, beside `tone="danger"`; `variant="accent"` draws the same button as the old spelling (docs/documentation/06-research/06-button-props.md).
+- **Look:** every window's main button (Export, Save, Apply, Use, Done, Add), WindowOutput's Export PNG split and ErrorBoundary's Try again ask for `tone="accent"`; the tool buttons that wore `tone="secondary"` (Randomise, Reset, Group and the rest) wear `primary`, so they keep the field fill on Kolbox (plan-2026-12-13-tones-mean-one-thing W2.1).
+- **`tone="grey"` and `tone="faint"` draw `primary`** (plan-2026-12-13-tones-mean-one-thing W1.4): they were the same see-through grey. Aliases on the retirement ledger; `inverse` stays `sunken`'s.
+- **BREAKING (look): controls drop their per-size type** (plan-2026-12-13-one-size-one-height). Input, Textarea, SearchInput, Stepper, Dropdown, MultiSelect and ViewToggle no longer stamp `kol-mono-8/12/14/16` by size; their text is the control step's, as Button's, so a medium Input is 24 with Button's text (needs kol-theme 0.277.0). Combobox's box is its field's height (was 2 taller).
+- **BREAKING (look): Pill draws through Tag** (plan-2026-12-13-pill-on-the-system; PillAndTagNotKolbox). Same name and props; it renders `span.kol-tag` with no `#` and its label as typed, so it follows the Style as Tag does (Inter, 24 high and the field fill on Kolbox). Its corner is Tag's 6 in both Styles, was fully round. The `pill-*` classes are gone (needs kol-theme 0.277.0).
+- **Corners 4, was 5** in DeckSections' template button (2026-12-13, every control corner is 4).
+- **Mono follows the Style (look, Kolbox only).** Every place that wrote JetBrains Mono itself (Tailwind `font-mono`, `font-family: var(--kol-font-family-mono)`) reads `var(--kol-type-text-font, var(--kol-font-family-mono))`: mono on Default as before, Kolbox's sans on Kolbox (needs kol-theme 0.277.0). AsciiCursor and Folio's Writer keep mono, their layout is fixed-width.
+
+## 0.436.0 — 2026-12-12
+
+- **BREAKING (exports leave): nine aliases dropped**, past 30 days with no import in the estate (retirement rule R3): `FloatModule` (use `RailFloat`), `SettingsGroup` (`LabeledControlSection variant="settings"`), `SettingsCell` (`LabeledControl`), `SettingsSlider` (`Slider readout="input"`), `SettingsRange` (`Slider variant="dual"`), `SettingsSelect` (`Dropdown`), `SettingsSegmented` (`TabsRow`), `SettingsToggle` (`LabeledControl horizontal` around `ToggleSwitch`) and `SettingsText` (`Input`). The originals are in `_local/retired/200-nine-aliases-dropped/`.
+
 ## 0.429.0 — 2026-12-09
 
 - **`LayerRow` takes kol-fxr's layer row whole** (plan-2026-12-08-ds-owns-the-ui 3.3). The default row is `TreeRow list tree`, 24 high, on `--kol-ui-selected`. New props: `placeholder`, `glyph`, `depth`, `expanded` and `onToggle` (the chevron), `tinted`, `onRename(value)` (double-click, Enter or blur commits, Escape cancels), `hovered` and `onHover`, `drop` ('above', 'below', 'into'), `dragging`, `onPointerDown`, `onContextMenu`; `onClick` gets the event. Eye and lock hide until hover and stay pinned when hidden or locked; their labels are "Hide", "Show", "Lock", "Unlock". The `head` variant is unchanged.

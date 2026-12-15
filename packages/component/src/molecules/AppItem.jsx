@@ -34,7 +34,6 @@ export const useAsk = () => {
       const next = await modal.prompt('Rename:', name ?? '')
       if (next != null && next.trim() && next.trim() !== name) verbs.rename(next.trim())
     },
-    /* returns whether it happened — the rail closes on a confirmed delete */
     remove: async (name, verbs) => {
       const ok = await modal.confirm(`Delete “${name || 'Untitled'}”?`, { okLabel: 'Delete' })
       if (ok) verbs.remove()
@@ -45,7 +44,6 @@ export const useAsk = () => {
 
 export const glyph = (name) => <IconLoader name={name} size={14} />
 
-/* the plate's two actions, stacked over its padded height; a plate press never opens the card */
 function AppPlate({ name, verbs, onSettings }) {
   const ask = useAsk()
   return (
@@ -76,42 +74,27 @@ export function useAppItem(variant, { title, verbs, download, menuItems, date, s
   const menu = ctx?.menu
   const hasMenu = !!menu && !!(verbs?.rename || verbs?.duplicate || verbs?.remove || menuItems)
   const openMenu = hasMenu ? (e) => menu.openAt(e, { name: title, verbs, menuItems }) : undefined
-  /* the card's date and size, as text — the rail prints the same two under Details (user 2026-10-24: *"why is date
-   * and size not included in file info?"*) */
   const dateText = typeof date === 'number' ? new Date(date).toISOString().slice(0, 10) : date
   const sizeText = typeof size === 'number' ? formatSize(size) : size
-  /* the cog opens the file's info rail (user ruling 2026-10-23); right-click keeps the menu. `onCover(src)` is the
-   * rail's Upload image (2026-10-24), or the Cover pick when the file carries `images` (FileRailImages): the rail's
-   * Files section reads the card's own cover and back srcs for its marks, so both go along as strings */
   const openInfo = ctx ? () => ctx.openInfo({
     name: title, verbs, download, tags, details, onTags, note, onNote, mark, date: dateText, size: sizeText, onCover,
     images, onImages, onBack, cover: typeof media === 'string' ? media : undefined, back: typeof back === 'string' ? back : undefined,
   }) : undefined
-  /* the cover's download stops its click at the control, as the plate does — a card that opens on click
-   * opened under the download too (AppCardDownloadClickBubbles, kol-monitor 2026-10-23) */
   return {
     tone: tone ?? 'secondary',
     date: dateText,
     size: sizeText,
     media: typeof media === 'string' ? <img src={media} alt={title ?? ''} className="size-full object-cover" /> : media ?? placeholder,
     control: download ? <ActionButton chrome="media" icon="download" confirmIcon="check" label="Download" confirmLabel="Downloaded" onAction={(e) => { e?.stopPropagation(); return download(e) }} /> : undefined,
-    /* THE MARK (user 2026-10-24, FXR's files: *"show together with a label on the card … an icon of each chrome as an
-     * indicator"*): the cover's other corner, in THE DOWNLOAD'S BOX — `.kol-media-control`, 32 square, the oq-12 plate,
-     * the 20 glyph at its rest scale (user 2026-10-24: *"why would the indicator of chrome in the cards not be the same
-     * size as the other icon frame"* — it was an IconFrame sm, 26). Not a button: a mark reads, it does nothing.
-     * A color per mark is a visual call for the open-questions page, not this file's. */
     controlStart: mark?.icon ? (
       <Tooltip label={mark.label}>
         <span className="kol-media-control" role="img" aria-label={mark.label} style={{ cursor: 'default' }}>
           <span className="kol-action-glyph inline-grid place-items-center" style={{ width: 20, height: 20 }}>{typeof mark.icon === 'string' ? <IconLoader name={mark.icon} size={20} /> : mark.icon}</span>
         </span>
       </Tooltip>
-    /* INSERT ON A CARD (StudioCreate's parts, 2026-10-24 — every card the same fields and icons, so a part keeps its plate):
-     * the cover's other corner, in the download's box — a mark and Insert never meet (a part carries no mark) */
     ) : onInsert && !row ? (
       <ActionButton chrome="media" icon="plus" confirmIcon="check" label="Insert" confirmLabel="Inserted" onAction={(e) => { e?.stopPropagation(); return onInsert(e) }} />
     ) : undefined,
-    /* the plate — cog over trash; on a row, Insert sits before the plate (the row has no cover corner to spare) */
     actions: openInfo || verbs?.remove || (onInsert && row) ? (
       <div className="flex h-full items-stretch gap-2">
         {onInsert && row && <div className="flex items-center" onClick={(e) => e.stopPropagation()}><ActionButton chrome="inline" size="sm" icon="plus" confirmIcon="check" label="Insert" confirmLabel="Inserted" onAction={(e) => { e?.stopPropagation(); return onInsert(e) }} /></div>}

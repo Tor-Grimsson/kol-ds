@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** molecules
-- **Real-world usages found:** 6 across 2 files in 1 apps
-- **Weighted inbound:** 8★ across 2 edges — 2×4★
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-fxr`
+- **Real-world usages found:** 3 across 1 files in 1 apps
+- **Weighted inbound:** 4★ across 1 edges — 1×4★
 - **Used in:** kol-fxr
+- **Drawn by:** KineticPanel
 
 ## Who depends on this
 
@@ -13,7 +16,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 4 | 3 | `kol-fxr/src/editor/labs/Generative.jsx` |
-| 4 | 3 | `kol-fxr/src/editor/labs/Kinetic.jsx` |
 
 ## Import
 
@@ -26,34 +28,19 @@ import { DropdownStepper } from '@kolkrabbi/kol-component'
 From `kol-fxr/src/editor/labs/Generative.jsx`:
 
 ```jsx
-<DropdownStepper variant="kolbox" value={parent.label} options={tree.map((t) => t.label)} onChange={(l) => toType(tree.find((x) => x.label === l))}
+<DropdownStepper fused={false} value={parent.label} options={tree.map((t) => t.label)} onChange={(l) => toType(tree.find((x) => x.label === l))}
                     onStep={(d) => toType(next(tree, parent, d))} prevLabel="Previous type" nextLabel="Next type" />
 ```
 
 From `kol-fxr/src/editor/labs/Generative.jsx`:
 
 ```jsx
-<DropdownStepper variant="kolbox" value={layer.presetId} options={subPresets.map((p) => ({ value: p.id, label: p.label }))} onChange={(id) => apply(presets.find((p) => p.id === id))}
+<DropdownStepper fused={false} value={layer.presetId} options={subPresets.map((p) => ({ value: p.id, label: p.label }))} onChange={(id) => apply(presets.find((p) => p.id === id))}
           onStep={step} prevLabel="Previous preset (H)" nextLabel="Next preset (L)" />
 ```
 
-From `kol-fxr/src/editor/labs/Kinetic.jsx`:
+From `kol-fxr/src/editor/labs/Generative.jsx`:
 
 ```jsx
-<DropdownStepper variant="kolbox" value={type.label} options={KINETIC_TREE.map((t) => t.label)} onChange={(l) => toType(KINETIC_TREE.find((x) => x.label === l))}
-          onStep={(d) => toType(next(KINETIC_TREE, type, d))} prevLabel="Previous type" nextLabel="Next type" />
-```
-
-From `kol-fxr/src/editor/labs/Kinetic.jsx`:
-
-```jsx
-<DropdownStepper variant="kolbox" value={current.sub} options={type.subs} onChange={(s) => onPick(firstOf(s))}
-          onStep={(d) => onPick(firstOf(next(type.subs, current.sub, d)))} prevLabel="Previous category" nextLabel="Next category" />
-```
-
-From `kol-fxr/src/editor/labs/Kinetic.jsx`:
-
-```jsx
-<DropdownStepper variant="kolbox" value={current.id} options={presets.map((p) => ({ value: p.id, label: p.label }))} onChange={(id) => onPick(KINETIC_PRESETS.find((p) => p.id === id))}
-          onStep={(d) => onPick(next(presets, presets.find((p) => p.id === current.id) ?? presets[0], d))} prevLabel="Previous preset" nextLabel="Next preset" />
+<DropdownStepper fused={false} value={sub} options={subs} onChange={toSub} onStep={(d) => toSub(next(subs, sub, d))} prevLabel="Previous category" nextLabel="Next category" />
 ```

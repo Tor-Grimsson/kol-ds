@@ -1,10 +1,7 @@
 import { MenuItem, MenuDropdownItem, MenuDropdownNest, IconLoader } from '@kolkrabbi/kol-component'
 
-/* accordion = the rows open inline; flyout = beside the row, a desktop menu bar's submenu */
 export const variants = ['accordion', 'flyout']
 
-/* Index card: closed trigger — the open panel is portalled to <body> and
- * floats over the index (see previews/MenuItem.jsx). */
 export function Card() {
   return <MenuItem label="Insert">{null}</MenuItem>
 }
@@ -22,6 +19,16 @@ export default function MenuDropdownNestPreview({ variant = 'accordion' }) {
           <MenuDropdownItem onClick={() => {}}>Video</MenuDropdownItem>
           <MenuDropdownItem onClick={() => {}}>Embed</MenuDropdownItem>
         </MenuDropdownNest>
+      </div>
+    </MenuItem>
+  )
+}
+
+export function examples({ variant = 'accordion' }) {
+  const flyout = variant === 'flyout'
+  return (
+    <MenuItem key={variant} label="Insert">
+      <div className="min-w-[200px] py-1">
         <MenuDropdownNest flyout={flyout} iconLeft={<IconLoader name="folder" size={14} />} label="Layout">
           <MenuDropdownItem onClick={() => {}}>Columns</MenuDropdownItem>
           <MenuDropdownItem onClick={() => {}}>Divider</MenuDropdownItem>

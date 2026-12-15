@@ -2,10 +2,6 @@ import { Stepper } from '@kolkrabbi/kol-component'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob, ModuleCvKnob } from './ModuleGeneratorsParts.jsx'
 
-/* THE RASTER MODULE'S FACE, from kol-fxr's `src/monitor/modules/display/RasterModule.jsx` (`RasterPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame`, keeps the pixel ops
- * and draws the screen through `canvasRef`. */
-
 /**
  * ModuleRaster — The body of the Raster module. The screen, then the op stepper, the amount knob with its CV jack,
  * resolution and fade, the input and the pen input.

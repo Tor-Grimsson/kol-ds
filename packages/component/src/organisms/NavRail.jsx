@@ -8,10 +8,6 @@ import Button from '../atoms/Button.jsx'
 import useScrollFade from '../hooks/useScrollFade.js'
 import { Tooltip } from '../utilities/Popover.jsx'
 import { GRAB } from '../utilities/motion.js'
-/* the grab pill's proximity wake, travel and dwell — ONE implementation, shared
- * with kol-framework's useDragResize (OneGrabGestureBothRails, kol-fxr
- * 2026-08-30: two rails on one screen felt different because each package had
- * built the gesture itself). It lived here until then. */
 import useGrabEdge from '../hooks/useGrabEdge.js'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import VectorLoader from '../atoms/VectorLoader.jsx'
@@ -108,47 +104,17 @@ import NavRailSite from './NavRailSite.jsx'
 const RAIL_W = '--kol-shell-rail-width'
 const CLOSED = 48
 
-/* the OPEN width is the rail's own ladder (`--kol-shell-rail-open` in kol-theme: 264, 320
- * from 1536), read at drag time so the rail lands on whichever step the window is on */
 const openWidth = () => {
   const v = getComputedStyle(document.documentElement).getPropertyValue('--kol-shell-rail-open').trim()
   const px = parseFloat(v)
   return Number.isFinite(px) ? (v.endsWith('rem') ? px * 16 : px) : 264
 }
 
-/* THE GRAB EDGE — proximity, not contact: the pill wakes within `GRAB.near` of
- * the line and sleeps only past `GRAB.sleep` (hovering the line itself flapped
- * the class every frame and restarted the fade). Along the line it DWELLS (user
- * ruling 2026-08-28: "make it come to the cursor but have some sticky time where
- * it lands, so it's not constantly jerking"): it targets the pointer's own
- * position and re-targets only once the pointer is `GRAB.stick` px away, so it
- * lands on you, holds while you move inside the radius, then travels to where you
- * are now — inside `GRAB.range`, the middle band of the edge, so it never rides
- * up beside the logomark. One window listener, rAF-throttled. */
-
-/* THE DRAG HOLDS ITS WIDTH (RailDragHoldsWidth, kol-fxr 2026-10-31 — user: *"you should be able to drag it however
- * you want, it will just get reset on rail click"*). Hold the pill and the width follows the pointer between CLOSED
- * and MAX; release leaves it exactly there, no snap. A click (no travel past GRAB.slop) still snaps collapsed ⇄
- * expanded — any width past CLOSED closes, CLOSED opens to the open width — so a click resets a custom width.
- *
- * THE LABEL THRESHOLD (LABELS): below it the rail is icons only — labels, chevrons and the mark's title hide (the
- * max-width `hidden` container query on the rows, measured on the rail's content box = LABELS − its px-2 gutter), never
- * a label clipped in a narrow strip. `onSnap` reports from the same threshold: crossings during a drag report live,
- * a snap reports its target once at the start of the tween (as before) — the sub rows render only while it is true,
- * because closed they would still take their height and push the steps below them.
- *
- * ONE AXIS: the gesture reads `pos` and `size` only. A side rail reads x and width; a top rail (variant="top" — built
- * 2026-10-31 as `TopRail`, without a drag) would swap them for y and height — nothing else in here assumes a side. */
 const RAIL_MAX = 560
 const RAIL_LABELS = 160
 function useRailDrag(railRef, grabRef, onSnap, snapRef, enabled = true) {
   useEffect(() => {
     const strip = grabRef.current, rail = railRef.current, root = document.documentElement
-    /* A DRAWER IS NOT A DRAGGABLE RAIL (ShellRailNoDrawerOnMobile, kol-chess
-     * 2026-08-31). In drawer mode the rail is off-canvas at a fixed width and
-     * the content owns the whole viewport, so the drag must not run at all —
-     * it writes `--kol-shell-rail-width` on `:root` per pointermove, which is
-     * exactly the inline token a consumer could not reach without `!important`. */
     if (!enabled) return undefined
     if (!strip || !rail) return undefined
     const pos = (e) => e.clientX
@@ -159,19 +125,9 @@ function useRailDrag(railRef, grabRef, onSnap, snapRef, enabled = true) {
     const report = (w) => { const on = w >= RAIL_LABELS; if (on !== labelled) { labelled = on; onSnap(on) } }
     const snapTo = (w) => {
       gsap.to(root, { [RAIL_W]: `${w}px`, ...GRAB.snap, overwrite: 'auto' })
-      /* a snap always reports — a remount (StrictMode's second effect, AppShell's show-as-it-was) can leave this closure's
-       * `labelled` behind the rail's state, and a deduped report then never closed it */
       labelled = w >= RAIL_LABELS
       onSnap(labelled)
     }
-    /* the ONLY way out of this effect (RailSectionPressOpensRail, kol-fxr
-     * 2026-08-30). `snapTo` closes over the animation and the CLOSED/open
-     * ladder, so a section press has to reach it rather than reimplement it —
-     * a consumer setting `--kol-shell-rail-width` from outside widens the rail
-     * but leaves `railOpen` false, and the L2 rows render behind it: a wide,
-     * EMPTY rail, worse than the dead press this fixes. */
-    /* `(false)` closes, anything else opens — the same seam the L2 rows use
-     * to open, now also the tap opener's toggle */
     if (snapRef) snapRef.current = (open = true) => snapTo(open === false ? CLOSED : openWidth())
     const onDown = (e) => {
       strip.setPointerCapture(e.pointerId)
@@ -207,34 +163,9 @@ function useRailDrag(railRef, grabRef, onSnap, snapRef, enabled = true) {
   }, [railRef, grabRef, onSnap, snapRef])
 }
 
-/* one row: the step exactly where the closed rail had it, then the label and
- * (with `sub`) the chevron — the row clips to the rail's width */
-/* the L2 glyph goes through the same injection seam Button gives L1 */
-
 function RailItem({ icon, path, to, label, sub, currentPath, onNavigate, iconComponent, railOpen, onOpenRail, onEnter, depth = 0 }) {
   const [open, setOpen] = useState(false)
-  /* A SECTION ROW IS NOT A DESTINATION (RailSectionPressOpensRail, kol-fxr
-   * 2026-08-30 — user: *"if I press effects from collapsed nav it should maybe
-   * open? currently pressing it does nothing"*).
-   *
-   * Closed, the row clips to 48px and the disclosure caret sits OUTSIDE that
-   * clip, so the only reachable control was the icon — which called
-   * `onNavigate` with a path no consumer dispatches, because a section has no
-   * action. A guaranteed dead press, in the rail's default state.
-   *
-   * Pressing it now opens the rail and expands that section. This is the
-   * behaviour `SideNav` had before the flat-rail reversal. It does not fight
-   * "nothing auto-expands" — that rule is about ARRIVING on a route; this is an
-   * explicit press. */
   const isSection = sub?.length > 0
-  /* …AND IN AN OPEN RAIL THE SAME PRESS FOLDS AND UNFOLDS IT (2026-10-05, labs on a phone). Open,
-   * it still fell through to `onNavigate` with that path no consumer dispatches: dead at a desk,
-   * and worse on a touch drawer, where AppShell closes the drawer on every navigate — pressing a
-   * section's name shut the nav and loaded nothing. */
-  /* FOLDER NOTE (2026-10-22, user: "like foldernote in obsidian where a parent/group/folder can
-   * also be a note"). Opt-in per section: give it `to` and its icon and label open that page,
-   * while the chevron alone expands or enters — `RailSection`'s `to` split in kol-workshop. A
-   * section without `to` is unchanged. */
   const press = () => {
     if (isSection && to) { onNavigate?.(to); return }
     if (isSection && onEnter) { if (!railOpen) onOpenRail?.(); onEnter(); return }
@@ -245,27 +176,16 @@ function RailItem({ icon, path, to, label, sub, currentPath, onNavigate, iconCom
   const active = target === '/' ? currentPath === '/' : currentPath.startsWith(target)
   return (
     <>
-      {/* an expanded row is the SAME row as its parent — same glyph, same type, same ink — shifted so its icon starts on
-        * the parent's LABEL column (user 2026-10-23: *"same image size same text size but aligned to where the word LABS
-        * starts"*): the label sits 44px in (the 32px step + the 12px gap) and the glyph 6px inside its step, so one step is 38px — the child's glyph starts on the parent's label column */}
       <div className="flex items-center gap-3 w-full overflow-hidden shrink-0" style={depth ? { paddingLeft: depth * 38 } : undefined}>
-        {/* the DS tooltip, not the browser's (the native-title sweep, 2026-09-26) — to the RIGHT,
-          * out over the page, since the collapsed rail's glyph is all there is to read */}
         <Tooltip label={label} placement="right" triggerClassName="inline-flex shrink-0">
         <Button
           iconOnly={icon}
           iconSize={RAIL_ROW.glyph}
           iconComponent={iconComponent}
           variant="nav"
-          /* an expanded row sits on the sm step (24), the glyph and the type unchanged */
           size={depth ? 'sm' : 'md'}
           className="shrink-0"
-          /* nav ACTIVE keys off aria-current="page" (kol-components-atoms.css) —
-           * a brighter glyph, never the pressed fill */
           aria-current={active ? 'page' : undefined}
-          /* oq-96 on every step: the nav variant's oq-64 rest is site-nav quiet
-           * and too dim on an icon rail (user: "make the color .96 on every icon
-           * in the rail") */
           style={{ color: 'var(--kol-oq-96)' }}
           onClick={press}
           aria-label={label}
@@ -284,8 +204,6 @@ function RailItem({ icon, path, to, label, sub, currentPath, onNavigate, iconCom
             iconSize={16}
             iconComponent={iconComponent}
             variant="nav"
-            /* md, the row's step — at sm it stood 26 beside the 32 glyph button (render gate R1,
-             * one row one size, found on apps/editor's labs rail 2026-09-29) */
             size="md"
             className="shrink-0"
             style={{ color: 'var(--kol-oq-96)' }}
@@ -296,11 +214,6 @@ function RailItem({ icon, path, to, label, sub, currentPath, onNavigate, iconCom
           </Tooltip>
         )}
       </div>
-      {/* EXPAND: the rows open under their section as FULL rows, one label column in (user 2026-10-23 — the 12px glyph,
-        * oq-64, 18px-gutter L2 row is retired: *"why are the sub items so small? low opacity?"*). An expanded row may expand
-        * again; it recurses. THE EXPANDED ROWS ARE A GROUP (user 2026-10-24: *"should the expanded list not be a little
-        * tighter? … I dont see that its a contained group"*): their own container, `.kol-rail-group`, the rows at the sm
-        * step (24) with the same 20 glyph and type, on a 4px gap — against the top level's 32 rows on 8 */}
       {railOpen && open && !onEnter && (
         <div className="kol-rail-group flex w-full flex-col items-start gap-1">
           {sub.map((s) => (
@@ -312,19 +225,11 @@ function RailItem({ icon, path, to, label, sub, currentPath, onNavigate, iconCom
   )
 }
 
-/* ONE RAIL, TWO VARIANTS (2026-10-22, the one nav rail — user: "should it not be a variant of
- * NavRail? since they are so similar"). `app` (default) is the flat 48px rail below; `site` is the
- * grouped site sidebar that was kol-framework's `SideNav`, carried class-for-class so a site
- * renders exactly as before — it takes SideNav's props (`navTree`, `isActive`, `background`,
- * `currentPath`, `onNavigate(event, to)` …). kol-framework's `SideNav` is that variant under the
- * old name, with react-router and the theme toggle wired in. */
-/* THE PRESET TABLE — what each named rail is; AppShell reads `phone` for the bar's shape. `workshop` is registered. */
 export const RAIL_PRESETS = {
   app: { sections: 'enter', phone: 'pill', foot: ['media', 'signIn', 'settings'] },
   site: { component: NavRailSite },
   workshop: { component: null },
 }
-/* a package that owns a rail registers it under its name (kol-workshop → `workshop`); the name then renders here */
 export function registerRailPreset(name, Component) { RAIL_PRESETS[name] = { ...(RAIL_PRESETS[name] ?? {}), component: Component } }
 
 export default function NavRail({ variant, preset, ...props }) {
@@ -336,11 +241,6 @@ export default function NavRail({ variant, preset, ...props }) {
   return <Named {...props} />
 }
 
-/* THE TOP RAIL (`variant="top"`, 2026-10-31 — user: *"it would have to be a TopNavRail? and completely rebuilt with Rail
- * Component? so we wouldnt ever import this, but make something in its stead"*). Replaces Atlas's /lab header ("Lab bar"
- * in Figma): the rail's own parts laid out on a row, 48 tall — the mark and the app name (the side rail's logomark row),
- * the items as rail rows (a nav Button step + the rail label), then `actions` on the right (views / menus — a `Menu` with
- * a `MenuTrigger`). Same type and inks as the side rail; no grab, no drag. A row's `sub` is not drawn here. */
 function TopRail({ items = [], logomark, currentPath = '', onNavigate, iconComponent, actions, hidden = false, className = '' }) {
   if (hidden) return null
   return (
@@ -383,19 +283,10 @@ function AppRail({
   const railRef = useRef(null)
   const grabRef = useRef(null)
   const [railOpen, setRailOpen] = useState(false)
-  /* ENTER MODE (`sections="enter"`, 2026-10-06 — the user, on labs: "having a 'enter' mode in the
-   * left sidebar instead of collapse folder?"): pressing a section replaces the list with that
-   * section's rows under a Back row, instead of expanding it in place. `expand` is the accordion
-   * every rail had and keeps (`fold` was its old spelling and still reads as `expand`).
-   * ONE RULE (user 2026-10-24: *"EFFECTS in LABS is supposed to COLLAPSE, thats the last step"*): a section whose rows
-   * hold sections of their own ENTERS; a section whose rows are leaves EXPANDS and COLLAPSES in place, its rows the
-   * expanded rows above. Chrome enters → Labs enters → Effects expands. `entered` is a PATH STACK; Back EXITS one level,
-   * the mark still goes home. */
   const [entered, setEntered] = useState([])
   const snapOpenRef = useRef(null)
   const slotRef = useRef(null)
   const ctx = useRailSlot()
-  /* the list fades where it clips — the head once scrolled, the foot while more lies below (kol-theme `.kol-scroll-fade`) */
   const listRef = useRef(null)
   useScrollFade(listRef, fade)
   const setSlot = ctx?.setSlot
@@ -403,16 +294,12 @@ function AppRail({
   const slotOpen = drawer || railOpen
   useEffect(() => { setSlot?.(slotRef.current); return () => setSlot?.(null) }, [setSlot, hidden])
   useEffect(() => { setCtxOpen?.(slotOpen) }, [setCtxOpen, slotOpen])
-  /* the grab strip is not rendered in drawer mode, so the hook's ref stays null
-   * and it no-ops on its own — no second argument needed */
   useGrabEdge(grabRef)
   useRailDrag(railRef, grabRef, setRailOpen, snapOpenRef, !drawer)
-  /* the frame's `\` key (useRailKeys) — the grab strip's own click: expanded ↔ collapsed */
   if (toggleRef) toggleRef.current = Object.assign(() => snapOpenRef.current?.(!railOpen), { open: railOpen, snap: (o) => snapOpenRef.current?.(o) })
   if (hidden) return null
   const enterMode = (sections === 'fold' ? 'expand' : sections) === 'enter'
   const enters = (item) => enterMode && !!item.sub?.some((s) => s.sub?.length > 0)
-  /* the entered sections, root first — a stale path (the items changed under it) ends the walk */
   const trail = []
   if (enterMode) for (const p of entered) { const next = (trail.at(-1)?.sub ?? items).find((i) => i.path === p); if (!next) break; trail.push(next) }
   const section = trail.at(-1) ?? null
@@ -423,47 +310,21 @@ function AppRail({
   return (
     <div
       ref={railRef}
-      /* ONE SIDE, ALWAYS LEFT (ShellDrawerSideCorrection, kol-chess 2026-09-01).
-        * 0.34.0 mirrored the panel to fix a button: the complaint was the
-        * trigger travelling to mid-screen, never the navigation's side. The
-        * trigger is now pinned top-right in both states, so a left panel has
-        * nothing to collide with and the drawer opens where the rail lives. */
       className="@container/rail kol-shell-rail bg-surface-primary fixed inset-y-0 left-0 flex flex-col items-start pt-4 pb-4 px-2 gap-2 border-r border-ui-line"
-      /* A drawer takes its own width, NOT the live rail token — that token is
-        * zeroed in drawer mode so the content gets the whole viewport back. */
       style={{ width: drawer ? 'var(--kol-shell-drawer-width, 240px)' : `var(${RAIL_W})` }}
     >
       {!drawer && (
-        /* A BUTTON, and on touch A THICKER LINE (ShellRailCollapsedWithTapOpen,
-         * kol-mirror 2026-09-01; corrected by RailGrabTapIsALine, kol-monitor
-         * 2026-09-02 — user: "it was a thicker line" · "who decided it should be
-         * a chevron?"): `touch="shell"` keeps the 48px rail visible and its
-         * only opener was this 8px strip, whose pill wakes on pointer
-         * PROXIMITY — a thumb never hovers. The 0.38.0 answer was a disc with a
-         * chevron; that was the DS agent's shape, not the user's ruling. The
-         * opener is the strip ITSELF: under `(pointer: coarse)` the theme
-         * widens it to a thumb-sized hit and shows the pill thick at rest — the
-         * same affordance a fine pointer drags, no glyph. A press with no travel
-         * already toggled; it just had no hit area on touch. The drag hook binds
-         * pointer events, so a button works exactly as the div did, and it says
-         * what it is. Enter/Space toggle for the keyboard. */
         <button
           type="button"
           ref={grabRef}
           className="kol-rail-grab"
           aria-label={railOpen ? 'Collapse navigation' : 'Expand navigation'}
           aria-expanded={railOpen}
-          /* a pointer press never leaves focus on the strip (2026-10-25): a rail closing on its key returned focus here
-           * and the strip lit its full-height focus ring — *"make sure this doesnt happen when I press E 2 times"*.
-           * Pointer events still reach the drag hook; Tab + Enter/Space keep the keyboard path */
           onMouseDown={(e) => e.preventDefault()}
           onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); snapOpenRef.current?.(!railOpen) } }}
         />
       )}
       {logomark && (
-        /* the mark, and the app name beside it when open — uppercase like the
-         * rows (user 2026-08-28: "uppercase CONSISTENCY"). The `w-8` centring box
-         * puts the 20px mark on the same x as the 20px glyphs below it. */
         <Tooltip label={logomark.title} placement="right" asChild>
         <div
           onClick={() => onNavigate?.('/')}
@@ -474,9 +335,6 @@ function AppRail({
         </div>
         </Tooltip>
       )}
-      {/* THE LIST IS ITS OWN REGION (2026-10-02): it takes the room between the mark and the pinned
-        * bottom rows — what the bare spacer used to hold — scrolls when the rows outrun the window,
-        * and fades at its foot unless `fade={false}`. Same column, same gap, as the rail's own. */}
       <div ref={listRef} style={ctx && slotOpen ? { flex: '0 1 auto' } : undefined} className={`kol-shell-rail-list flex min-h-0 w-full flex-1 flex-col items-start gap-2 overflow-y-auto overflow-x-hidden ${fade ? 'kol-shell-rail-list--fade kol-scroll-fade' : ''}`.trim()}>
         {section ? (
           <>
@@ -493,7 +351,6 @@ function AppRail({
           style={{ flex: slotOpen ? '1 1 auto' : '0 0 0px', overflowY: slotOpen ? 'auto' : 'hidden' }}
         />
       )}
-      {/* the rule runs the full rail width, out past the px-2 */}
       {bottomItems.length > 0 && <div className="self-stretch -mx-2 border-t border-ui-line" />}
       {bottomItems.map(row)}
     </div>

@@ -20,12 +20,6 @@ export function slugify(text = '') {
     .trim()
 }
 
-/* ── Inline marks ──────────────────────────────────────────────────────────
- * A block's `text` is either a plain string or an array of inline nodes:
- *   'plain text'
- *   { mark: 'link', href, text }         → <a> (http* → new tab + noopener)
- *   { mark: 'segmentTitle', text }       → <span class="kol-segment-title">
- */
 function renderInline(text) {
   if (text == null) return null
   const nodes = Array.isArray(text) ? text : [text]
@@ -54,12 +48,6 @@ function renderInline(text) {
 const plainText = (text) =>
   Array.isArray(text) ? text.map((n) => (typeof n === 'string' ? n : n.text)).join('') : String(text ?? '')
 
-/* ── Block registry ────────────────────────────────────────────────────────
- * Maps a plain { type, ... } block to a DS component / prose tag. This is the
- * de-Sanitized counterpart to the app's Portable-Text components map: generic
- * block-type names (`heading`/`quote`/`divider`/`table`/`video`), no CMS
- * schema keys, no @portabletext/react host.
- */
 const BLOCKS = {
   heading: ({ level = 2, text, id }) => {
     const Tag = `h${level}`

@@ -22,10 +22,6 @@ import { useState, useEffect } from 'react'
 
 const svgCache = new Map()
 
-/* strip what must never escape into the host document: stylesheets (global
- * once inlined), scripts and event handlers (this is a fetch → innerHTML
- * boundary). DOMParser is the correct tool; the regex fallback only runs if
- * the markup does not even parse as SVG. */
 function sanitizeSvg(svg) {
   try {
     const doc = new DOMParser().parseFromString(svg, 'image/svg+xml')

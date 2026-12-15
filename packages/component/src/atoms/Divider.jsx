@@ -26,13 +26,6 @@ const Divider = ({ variant = 'horizontal', className = '', opacity = '08', inver
   const fill = color ? { backgroundColor: color } : undefined
 
   if (isVertical) {
-    /* THE RULE IS CENTRED ON WHAT IT SEPARATES, not stretched to the row.
-     *
-     * This hardcoded `self-stretch` AHEAD of `className`, so the wrapper always
-     * filled the flex line — a row whose height comes from 32px icon buttons
-     * gave a rule taller than the 18px type beside it, and any `self-*` passed
-     * from a call site lost to the hardcoded one. `align-self: center` with an
-     * explicit height puts it back on the type; `height` stays overridable. */
     if (height === 'fill') {
       return (
         <div className={`flex self-stretch ${className}`.trim()}>

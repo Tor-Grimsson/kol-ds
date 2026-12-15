@@ -1,10 +1,13 @@
 # RailRow
 
-- **Package:** `@kolkrabbi/kol-workshop`
-- **Category:** shell
-- **Real-world usages found:** 10 across 5 files in 3 apps
-- **Weighted inbound:** 16★ across 5 edges — 1×4★ · 4×3★
+- **Package:** `@kolkrabbi/kol-component`
+- **Category:** organisms
+- **Family:** Docs
+- **Tags:** `family/docs` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
+- **Real-world usages found:** 15 across 6 files in 3 apps
+- **Weighted inbound:** 19★ across 6 edges — 1×4★ · 5×3★
 - **Used in:** kol-mirror, kol-monitor, kol-website
+- **Drawn by:** ExhibitSidebar, RightRail, ShellRail, ShellRailModeContext, ShellSidebar, TagModeOverlay, which reach kol-atlas, kol-fxr, kol-hq
 
 ## Who depends on this
 
@@ -12,16 +15,17 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 4 | 3 | `kol-website/apps/web/src/components/workshop/shell/RightRail.jsx` |
+| 4 | 6 | `kol-website/apps/web/src/components/workshop/shell/RightRail.jsx` |
 | 3 | 2 | `kol-mirror/src/components/hall-of-mirrors/PatchTableOverlay.jsx` |
 | 3 | 2 | `kol-monitor/src/overlays/PatchTableOverlay.jsx` |
+| 3 | 2 | `kol-website/apps/web/src/components/workshop/shell/ShellRail.jsx` |
 | 3 | 2 | `kol-website/apps/web/src/components/workshop/tags/TagModeOverlay.jsx` |
-| 3 | 1 | `kol-website/apps/web/src/components/workshop/shell/ShellRail.jsx` |
+| 3 | 1 | `kol-monitor/src/rack/ModuloSidebar.jsx` |
 
 ## Import
 
 ```jsx
-import { RailRow } from '@kolkrabbi/kol-workshop'
+import { RailRow } from '@kolkrabbi/kol-component'
 ```
 
 ## Real usage

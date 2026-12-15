@@ -12,7 +12,6 @@ import { createContext, useContext } from 'react'
  * screen can count what it draws. Other props pass through to the mark's root.
  */
 
-/* screen pixels per drawing unit (1 when the drawing is shown at its own size) */
 export const ConstructionScale = (globalThis[Symbol.for('@kolkrabbi/kol-component/ConstructionScale')] ??= createContext(1))
 const useK = () => useContext(ConstructionScale) || 1
 
@@ -21,49 +20,34 @@ const GUIDE = 'var(--kol-construction-guide)'
 const ACCENT = 'var(--kol-construction-accent)'
 const GROUND = 'var(--kol-construction-ground)'
 const FORM = 'var(--kol-construction-form)'
-/* the number's face: fxr's mono at 14, regular (the sheet's DM Mono is the one named difference) */
-const NUMBER = { fontFamily: 'var(--font-mono)', fontWeight: 400 }
+const NUMBER = { fontFamily: 'var(--kol-type-text-font, var(--kol-font-family-mono))', fontWeight: 400 }
 
-/* A line's stroke lies on its left as it runs (in screen terms, y down), as the sheet's export draws it: a level line
-   run left to right sits above its y, an upright one run downward right of its x, so a line on a whole unit is one
-   crisp pixel. `w` is the stroke in screen pixels, `k` the scale. A path `d` is drawn as given. */
 const onLeft = (x1, y1, x2, y2, w, k) => {
   const len = Math.hypot(x2 - x1, y2 - y1) || 1, o = w / 2 / k, nx = (y2 - y1) / len * o, ny = -(x2 - x1) / len * o
   return `M${x1 + nx} ${y1 + ny}L${x2 + nx} ${y2 + ny}`
 }
 const seg = (d, x1, y1, x2, y2, w, k) => d ?? onLeft(x1, y1, x2, y2, w, k)
 
-/* the shape itself: solid ink, no outline */
 export default function ConstructionForm({ d, fillRule, ...rest }) {
   return <path data-mark="form" d={d} fill={FORM} fillRule={fillRule} stroke="none" {...rest} />
 }
 
-/* a thin solid grey line that runs past the form to the drawing's edge: the box and the type lines.
-   A line from (x1, y1) to (x2, y2), 1 px on its left as it runs, or any path `d`, centred on it. */
 export function ConstructionFrameLine({ d, x1, y1, x2, y2, ...rest }) {
   const k = useK()
   return <path data-mark="frame" d={seg(d, x1, y1, x2, y2, 1, k)} fill="none" stroke={LINE} strokeWidth={1} vectorEffect="non-scaling-stroke" {...rest} />
 }
 
-/* the same weight, dashed 3 on 4, stopping at the frame: what the form is built on inside its box (a dash on a line that does not scale is read in screen pixels) */
 export function ConstructionGuide({ d, x1, y1, x2, y2, ...rest }) {
   const k = useK()
   return <path data-mark="guide" d={seg(d, x1, y1, x2, y2, 1, k)} fill="none" stroke={GUIDE} strokeWidth={1} strokeDasharray="3 4" vectorEffect="non-scaling-stroke" {...rest} />
 }
 
-/* a hollow circle 7 across, centred where a guide or a frame line meets another: filled with the ground, a 1 line
-   inside its edge (so the line's middle is at 3). `corner` draws it as a square of the same 7 (Type's corner knots) */
 export function ConstructionAnchor({ x, y, corner = false, ...rest }) {
   const k = useK()
   if (corner) return <rect data-mark="anchor" x={x - 3 / k} y={y - 3 / k} width={6 / k} height={6 / k} fill={GROUND} stroke={GUIDE} strokeWidth={1} vectorEffect="non-scaling-stroke" {...rest} />
   return <circle data-mark="anchor" cx={x} cy={y} r={3 / k} fill={GROUND} stroke={GUIDE} strokeWidth={1} vectorEffect="non-scaling-stroke" {...rest} />
 }
 
-/* a span from (x1, y1) to (x2, y2) in the accent, 1.5, a tick 10 long square to it at each end, and its number 6
-   beyond the line, middle on the span's middle. `side` 1 sets the number to the span's right (or below a level span),
-   -1 to its left (or above). Two more forms the Tuner's board needs (plan 73 3.1): a span given as a path `d` (an
-   angle's arc: no ticks), its number at `at` [x, y]; and a number alone at `at` (a corner's angle, a ladder's step),
-   set from that point as the engine placed its label (`anchor` start, middle or end; on its baseline). */
 export function ConstructionDimension({ x1, y1, x2, y2, d, at, anchor = 'start', n, side = 1, ...rest }) {
   const k = useK()
   if (d != null || x1 == null) {
@@ -89,9 +73,6 @@ export function ConstructionDimension({ x1, y1, x2, y2, d, at, anchor = 'start',
   )
 }
 
-/* a tinted block of the accent with its number: a clear space (the accent filled and lined 1 inside its edge, the
-   whole block at 14%, the number centred in it) or, with `gap`, a gap (the accent at 6%, no line, the number under it).
-   `nAt` [x, y] and `nAnchor` set the number elsewhere (beside the block, where a control covers its middle) */
 export function ConstructionUnitBlock({ x, y, w, h, n, gap = false, nAt, nAnchor = 'middle', ...rest }) {
   const k = useK(), i = 0.5 / k
   return (

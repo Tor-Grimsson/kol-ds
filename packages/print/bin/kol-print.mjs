@@ -1,9 +1,4 @@
 #!/usr/bin/env node
-// kol-print <doc.md> --studio <studio.json> [--meta <print.json>] [--nn 07] [--out ~/Downloads] [--canvas-dir <dir>] [--work <dir>]
-// One kol-docs markdown file → NN-<slug>-<doc>.{pdf,docx,md} in the Kolkrabbi A4 document style, then verifies them.
-// The dotfiles kol-print's kol-print.js, carried (@kolkrabbi/kol-print, 2026-10-28); what changed is the studio: its details
-// and logo come from --studio (a JSON with `studio · designer · address · contacts` and optional `logoSvg` / `logoPng`
-// paths, relative to the JSON), because a published package carries no studio's personal details.
 import fs from 'node:fs'
 import path from 'node:path'
 import os from 'node:os'
@@ -20,13 +15,10 @@ if (!pos[0]) die('usage: kol-print <doc.md> --studio studio.json [--meta print.j
 const MD = path.resolve(home(pos[0]))
 if (!fs.existsSync(MD)) die('no such file: ' + MD)
 
-/* headless Chrome from the CLI — the dotfiles' lib/chrome.js. `--virtual-time-budget` lets web fonts land before the print
- * (kol-website apps/record's render-pdf.mjs waited on document.fonts.ready for the same reason) */
 const BIN = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const chrome = (work, args, ms = 90000) => execFileSync(BIN, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
   `--user-data-dir=${path.join(work, 'chrome-profile')}`, ...args], { timeout: ms, maxBuffer: 256 << 20, stdio: ['ignore', 'pipe', 'ignore'] }).toString()
 
-// the studio: --studio, else the nearest .kol/studio.json above the file
 function findUp(dir, name) {
   for (; dir !== path.dirname(dir); dir = path.dirname(dir)) { const f = path.join(dir, '.kol', name); if (fs.existsSync(f)) return f }
 }
@@ -37,7 +29,6 @@ const rel = (p) => p && path.resolve(path.dirname(studioFile), home(p))
 const logoSvg = studio.logoSvg ? fs.readFileSync(rel(studio.logoSvg), 'utf8') : ''
 const logoPng = studio.logoPng ? fs.readFileSync(rel(studio.logoPng)) : undefined
 
-// project details: --meta, else the nearest .kol/print.json above the file
 const metaFile = home(opt.meta) || findUp(path.dirname(MD), 'print.json')
 if (!metaFile) die('no project details: pass --meta or write .kol/print.json at the repo root (see the skill)')
 const meta = JSON.parse(fs.readFileSync(metaFile, 'utf8'))
@@ -54,7 +45,6 @@ fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(work, { recursive: true })
 async function main() {
   const src = fs.readFileSync(MD, 'utf8')
   const { doc, html } = flow(src, meta, studio)
-  /* the pages, cut in headless Chrome by the same script PrintStudio runs in the browser */
   const pagFile = path.join(work, 'paginate.html')
   fs.writeFileSync(pagFile, paginateHtml(html, SHEET_CSS))
   const dom = chrome(work, ['--dump-dom', 'file://' + pagFile])
@@ -64,20 +54,16 @@ async function main() {
   const n = pages.length
   const foot = footLine(studio, meta, doc)
 
-  // PDF
   const printFile = path.join(work, 'print.html')
   fs.writeFileSync(printFile, printHtml(pages, { title: doc, studio, logoSvg, foot }))
   const pdf = path.join(OUT, name + '.pdf')
   chrome(work, ['--no-pdf-header-footer', '--print-to-pdf-no-header', '--virtual-time-budget=5000', `--print-to-pdf=${pdf}`, 'file://' + printFile])
 
-  // DOCX
   const docxFile = path.join(OUT, name + '.docx')
   fs.writeFileSync(docxFile, await toDocxBuffer(pages, { foot, title: `${doc} ${meta.project}`, studio, logoPng }))
 
-  // MD
   fs.writeFileSync(path.join(OUT, name + '.md'), toMarkdown(src, { meta, studio, doc }))
 
-  // optional: the sheets as canvas boards (.dc.html) + the canvas.json entries to merge into the Design artifact
   if (opt['canvas-dir']) {
     const dir = path.resolve(home(opt['canvas-dir'])); fs.mkdirSync(dir, { recursive: true })
     const tpl = fs.readFileSync(path.join(HERE, '..', 'assets', 'sheet.dc.html'), 'utf8')
@@ -91,7 +77,6 @@ async function main() {
     fs.writeFileSync(path.join(dir, 'canvas-entries.json'), JSON.stringify({ page: { id: docSlug, name: doc }, boards }, null, 2))
   }
 
-  // verify: page count (poppler's pdfinfo when present)
   let pdfPages = null
   try { pdfPages = +(execFileSync('pdfinfo', [pdf]).toString().match(/Pages:\s+(\d+)/) || [])[1] } catch {}
   console.log(`sheets ${n} · pdf pages ${pdfPages ?? '? (no pdfinfo)'}${pdfPages == null || pdfPages === n ? '' : '  ✗ MISMATCH'}`)

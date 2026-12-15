@@ -6,23 +6,13 @@ const X_NAME = ['left', 'center', 'right']
 const Y_NAME = ['top', 'center', 'bottom']
 const pointName = (xi, yi) => (xi === 1 && yi === 1 ? 'center' : `${X_NAME[xi]} ${Y_NAME[yi]}`)
 
-/* box padding + cell + dot per step: 2·pad + 3·cell = the field's height (22 · 24 · 32; touch 32 · 32 · 36).
- * The xs touch lift skips a hardware panel, as Input's does. */
 const SIZE = {
-  /* 2xs: the 16 icon slot a rail row's third cell takes (kolbox, plan-2026-11-18-kolbox-system W31.2): nine 4 dots 2 apart,
-   * no ground and no touch lift, as an icon has none */
   '2xs': 'gap-0.5 [--op-cell:4px] [--op-dot:4px] [--kol-tone-bg:transparent] rounded-[var(--kol-radius-2)]',
-  xs: 'p-[2px] [--op-cell:6px] [--op-dot:4px] rounded-[var(--kol-radius-2)] pointer-coarse:not-[.kol-hw-panel_*]:p-px pointer-coarse:not-[.kol-hw-panel_*]:[--op-cell:10px] pointer-coarse:not-[.kol-hw-panel_*]:[--op-dot:6px]',
+  xs: 'p-0.5 [--op-cell:6px] [--op-dot:4px] rounded-[var(--kol-radius-2)] pointer-coarse:not-[.kol-hw-panel_*]:p-px pointer-coarse:not-[.kol-hw-panel_*]:[--op-cell:10px] pointer-coarse:not-[.kol-hw-panel_*]:[--op-dot:6px]',
   sm: 'p-0 pointer-coarse:p-px [--op-cell:8px] [--op-dot:4px] rounded-[var(--kol-radius-4)] pointer-coarse:[--op-cell:10px] pointer-coarse:[--op-dot:6px]',
-  md: 'p-px [--op-cell:10px] [--op-dot:6px] rounded-[var(--kol-radius-4)] pointer-coarse:p-[3px]',
+  md: 'p-px [--op-cell:10px] [--op-dot:6px] rounded-[var(--kol-radius-4)] pointer-coarse:p-0.75',
 }
 
-/* `flow` (SelectionHeadSplitAndFigmaGaps row 8, kol-fxr 2026-12-05): Figma's auto layout alignment box, picture 15 measured
- * at 2x. The box fills its cell's width and is two field rows and the row gap tall (`--kol-ctl` twice and `--kol-spacing-2`:
- * 24 + 8 + 24 = 56 under kolbox), 1 in at the sides and 4 at top and bottom; the points 2 dots, the picked one three 2
- * wide accent bars 2 apart, 7, 10 and 5 long, standing across a horizontal flow and lying across a vertical one, aligned
- * to the picked side in a 10 box centred on the point. The ground is the field's; the points oq-48 (measured 136; kolbox dark
- * oq-48 draws 143, oq-40 119), oq-64 on hover. */
 const FLOW_BOX = 'w-full px-px py-1 grid-rows-3 h-[calc(var(--kol-ctl)*2+var(--kol-spacing-2))] rounded-[var(--kol-radius-4)]'
 const ALIGN = ['items-start', 'items-center', 'items-end']
 const BARS = { horizontal: ['h-1.75', 'h-2.5', 'h-1.25'], vertical: ['w-1.75', 'w-2.5', 'w-1.25'] }
@@ -54,7 +44,7 @@ const BARS = { horizontal: ['h-1.75', 'h-2.5', 'h-1.25'], vertical: ['w-1.75', '
  * @param {string} [tone='default'] - The control set's tone (the ground); default inherits a wrapper's
  * @param {string} [ariaLabel='Origin'] - The group's accessible name
  * @param {string} [className] - Extra classes on the square
- * @param {'horizontal'|'vertical'} [flow] - Auto layout's alignment (Figma's, 2026-12-05): the picked point draws three
+ * @param {'horizontal'|'vertical'} [flow] - Auto layout's alignment (2026-12-05): the picked point draws three
  *   bars across the flow instead of the dot, and the box is the cell's width and two field rows tall (`size` unused)
  *
  *   <OriginPicker flow="horizontal" value={align} onChange={setAlign} ariaLabel="Alignment" />
@@ -86,7 +76,6 @@ export default function OriginPicker({
     if (nx !== xi || ny !== yi) pick(nx, ny, true)
   }
 
-  /* nothing valid selected → the centre takes the tab stop, so the group is still reachable */
   const tabStop = sel[0] < 0 || sel[1] < 0 ? [1, 1] : sel
 
   return (
@@ -95,9 +84,7 @@ export default function OriginPicker({
       role="radiogroup"
       aria-label={ariaLabel}
       className={[
-        /* flow is a block, its cell's width; the square an inline box beside its fields */
         `kol-origin-picker ${flow ? 'grid' : 'inline-grid'} grid-cols-3 shrink-0`,
-        /* flow: the field's ground (Figma's box is its fields' fill), the Input's own chain */
         flow ? 'bg-[var(--kol-input-bg,var(--kol-tone-bg,var(--kol-surface-secondary)))]' : 'bg-[var(--kol-tone-bg,var(--kol-surface-secondary))]',
         'has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-[var(--kol-focus-ring-quiet)] has-[:focus-visible]:-outline-offset-2',
         flow ? FLOW_BOX : SIZE[size] ?? SIZE.sm,

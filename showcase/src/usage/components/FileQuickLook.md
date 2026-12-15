@@ -2,9 +2,12 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
-- **Real-world usages found:** 4 across 4 files in 2 apps
-- **Weighted inbound:** 12★ across 4 edges — 4×3★
+- **Family:** Website
+- **Tags:** `family/website` `used-by/kol-branding` `used-by/kol-website`
+- **Real-world usages found:** 3 across 3 files in 2 apps
+- **Weighted inbound:** 9★ across 3 edges — 3×3★
 - **Used in:** kol-branding, kol-website
+- **Drawn by:** DocumentIndex
 
 ## Who depends on this
 
@@ -14,7 +17,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 |---|---|---|
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/DocumentLibrary.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/components/DashboardMedia.jsx` |
-| 3 | 1 | `kol-website/apps/record/src/folio/FolioDocument.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/pages/Bucket.jsx` |
 
 ## Import
@@ -35,12 +37,6 @@ From `kol-website/apps/record/src/components/DashboardMedia.jsx`:
 
 ```jsx
 <FileQuickLook files={[{ key: url.split('?')[0], url }]} index={0} onIndex={() => {}} onClose={onClose} />
-```
-
-From `kol-website/apps/record/src/folio/FolioDocument.jsx`:
-
-```jsx
-<FileQuickLook files={book.originals} index={open} onIndex={setOpen} onClose={() => setOpen(null)} urlOf={urlOf} />
 ```
 
 From `kol-website/apps/record/src/pages/Bucket.jsx`:

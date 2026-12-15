@@ -1,11 +1,3 @@
-/* The timeline views: model (model.js) in, HTML out — Timeline (Gantt) · Month · Week · Day, a phase's detail on click.
- * No imports and no framework, so the timeline on Plan (/plan) and the artifact (scripts/timeline-artifact.mjs) run
- * this same file. Styles: timeline.css, every colour a --tl-* variable each host sets.
- *
- * kol-atlas's apps/workspace/src/timeline/view.js, carried verbatim into kol-component (TimeSetAndSiteRailFade, kol-website
- * 2026-10-29 — *"we might just need day? and then we have a full 'time' set?"*). Added: DAY — one day by hour, the phases
- * running that day and its untimed checkpoints in an all-day lane, timed ones on their hour, the Today line at the hour
- * now; the view is remembered under `kol-time-view`. The styles are kol-theme's kol-components-time.css. */
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -16,7 +8,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const D = (s) => new Date(s + 'T00:00:00Z')
 const add = (s, n) => { const d = D(s); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10) }
 const diff = (a, b) => Math.round((D(b) - D(a)) / 864e5)
-const wd = (s) => (D(s).getUTCDay() + 6) % 7 // 0 = Monday
+const wd = (s) => (D(s).getUTCDay() + 6) % 7
 const monday = (s) => add(s, -wd(s))
 const day = (s) => D(s).getUTCDate() + ' ' + MON[D(s).getUTCMonth()]
 const dayY = (s) => day(s) + ' ' + D(s).getUTCFullYear()
@@ -35,7 +27,6 @@ function legend(m) {
     '<span><b class="tl-dia"></b>Checkpoint</span><span class="tl-confirm"><i></i>To confirm</span><span><b class="tl-sw tl-sw-break"></b>Break</span><span><b class="tl-sw tl-sw-today"></b>Today</span></div>'
 }
 
-/* ---------- Timeline: one row per milestone and phase across the whole project ---------- */
 function timeline(m, st) {
   const total = diff(m.start, m.end) + 1
   const x = (s) => (diff(m.start, s) / total) * 100
@@ -48,7 +39,6 @@ function timeline(m, st) {
   const H = 34
   let scale = '', bg = '', firstLab = true
   for (let d = m.start; d <= m.end; d = add(d, 1)) {
-    /* a month label on each 1st, and on the range's first day only when its month has room before the next 1st; the year on the first label and on January */
     if (D(d).getUTCDate() === 1 || (d === m.start && D(d).getUTCDate() < 20)) { scale += '<span class="tl-mo" style="left:' + x(d) + '%">' + MONTH[D(d).getUTCMonth()] + (D(d).getUTCMonth() === 0 || firstLab ? ' ' + D(d).getUTCFullYear() : '') + '</span>'; firstLab = false }
     if (wd(d) === 0) scale += '<span class="tl-wk" style="left:' + x(d) + '%">' + D(d).getUTCDate() + '</span>', bg += '<i class="tl-vline" style="left:' + x(d) + '%"></i>'
     if (wd(d) === 5) bg += '<i class="tl-weekend" style="left:' + x(d) + '%;width:' + w(d, add(d, 1)) + '%"></i>'
@@ -69,7 +59,6 @@ function timeline(m, st) {
     '<div class="tl-gr"><div class="tl-gh tl-scale">' + scale + '</div><div class="tl-plot" style="height:' + rows.length * H + 'px">' + bg + bars + '</div></div></div></div>'
 }
 
-/* ---------- Month: weeks as rows, phases as bars across the days, checkpoints on their day ---------- */
 function month(m, st) {
   const c = D(st.cursor), y = c.getUTCFullYear(), mo = c.getUTCMonth()
   const first = new Date(Date.UTC(y, mo, 1)).toISOString().slice(0, 10)
@@ -81,7 +70,7 @@ function month(m, st) {
     const segs = all.filter((p) => p.start <= we && p.end >= ws).map((p) => ({ p, s: p.start < ws ? ws : p.start, e: p.end > we ? we : p.end }))
     const lanes = []
     segs.forEach((g) => { let l = lanes.findIndex((end) => end < g.s); if (l < 0) { l = lanes.length; lanes.push('') } lanes[l] = g.e; g.lane = l })
-    const span = 3 + lanes.length // day row, checkpoint row, the lanes, a closing gap
+    const span = 3 + lanes.length
     let cells = '', cps = ''
     for (let i = 0; i < 7; i++) {
       const d = add(ws, i)
@@ -96,7 +85,6 @@ function month(m, st) {
   return out + '</div>'
 }
 
-/* ---------- Week: the seven days with their checkpoints, then what is running ---------- */
 function week(m, st) {
   const ws = monday(st.cursor), we = add(ws, 6)
   let strip = ''
@@ -114,8 +102,7 @@ function week(m, st) {
   return '<div class="tl-weekv"><div class="tl-wstrip">' + strip + '</div><h3 class="tl-h">Running this week</h3>' + list + '</div>'
 }
 
-/* ---------- Day: one day by hour — what runs all day, then each hour with its timed checkpoints, the Today line at now ---------- */
-const H0 = 7, H1 = 20 // the hours a working day shows; a timed item outside them widens the range
+const H0 = 7, H1 = 20
 const hourOf = (t) => (/^(\d{1,2})(?::(\d{2}))?/.exec(t || '') || []).slice(1).map((n) => +(n || 0))
 function dayView(m, st) {
   const d = st.cursor
@@ -123,7 +110,6 @@ function dayView(m, st) {
   const here = m.checkpoints.filter((k) => k.date === d)
   const timed = here.filter((k) => k.time), untimed = here.filter((k) => !k.time)
   const hs = timed.map((k) => hourOf(k.time)[0])
-  /* on today the range also reaches the hour now, so the Today line always has a place */
   const nowH = d === st.today && st.now != null ? Math.floor(st.now / 60) : null
   const from = Math.min(H0, ...hs, ...(nowH != null ? [nowH] : [])), to = Math.max(H1, ...hs.map((h) => h + 1), ...(nowH != null ? [nowH + 1] : []))
   const all = '<div class="tl-dall"><span class="tl-dlab">All day</span><div class="tl-dall-b">' +
@@ -164,25 +150,22 @@ export function renderTimeline(m, st) {
     legend(m) + '<div class="tl-body is-' + st.view + (st.sel ? ' has-detail' : '') + '">' + body + detail(m, st) + '</div>'
 }
 
-/* the Timeline view alone, static, for print (scripts/timeline-print.mjs): legend and chart, no controls */
 export function printTimeline(m, today) {
   return legend(m) + timeline(m, { today, sel: null })
 }
 
-/* the controller: one delegated click handler, state in a closure, the view remembered per viewer */
 export function mountTimeline(root, m, opts = {}) {
   const today = opts.today || new Date().toISOString().slice(0, 10)
   const home = clamp(today, m.first, m.last)
   let saved = null
-  try { saved = localStorage.getItem(opts.storageKey ?? 'kol-time-view') } catch { /* storage blocked: start on Timeline */ }
-  /* `now` — minutes since midnight, for the Day view's Today line */
+  try { saved = localStorage.getItem(opts.storageKey ?? 'kol-time-view') } catch {   }
   const at = opts.now ? new Date(opts.now) : new Date()
   const st = { view: VIEWS.some(([k]) => k === (opts.view ?? saved)) ? (opts.view ?? saved) : 'timeline', cursor: home, sel: null, today, now: at.getHours() * 60 + at.getMinutes() }
   const draw = () => { root.innerHTML = renderTimeline(m, st) }
   const onClick = (e) => {
     const t = e.target.closest('[data-view],[data-nav],[data-phase],[data-close]')
     if (!t || !root.contains(t)) return
-    if (t.dataset.view) { st.view = t.dataset.view; try { localStorage.setItem(opts.storageKey ?? 'kol-time-view', st.view) } catch { /* not remembered */ } }
+    if (t.dataset.view) { st.view = t.dataset.view; try { localStorage.setItem(opts.storageKey ?? 'kol-time-view', st.view) } catch {   } }
     else if (t.dataset.nav !== undefined) {
       const n = +t.dataset.nav
       if (n === 0) st.cursor = home

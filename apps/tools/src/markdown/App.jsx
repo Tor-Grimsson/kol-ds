@@ -16,15 +16,8 @@ import {
   getTagColor,
 } from '@kolkrabbi/kol-markdown'
 import { CORPUS, DOC_MODULES } from 'workshop-fixture'
-/* kol-atlas's documents, carried from document-fixture into layouts-fixture when it left (2026-12-05) */
 import { DOC_MODULES as ATLAS_MODULES, REVIEW_MODULES, TABS } from 'layouts-fixture/atlas'
 
-/* KOL-MARKDOWN, ALONE, IN THE TOOL FRAME — the source on the left, what the engine reads on the
- * right. Pick a fixture doc or type; every view recomputes from the text as it stands. Rendering is
- * kol-workshop's reader (the engine returns tokens, never elements). */
-
-/* THE TWO CORPORA (plan-2026-10-28-document W2.2): workshop-fixture's docs as before, and document-fixture — kol-atlas's
- * documents under ./atlas, its research reviews under ./reviews — the examples the document additions are read against */
 const SOURCES = {
   ...DOC_MODULES,
   ...Object.fromEntries(Object.entries(ATLAS_MODULES).map(([k, v]) => [k.replace(/^\.\/docs\//, './atlas/'), v])),
@@ -60,8 +53,6 @@ const Section = ({ title, children }) => (
 )
 
 function Rendered({ path, raw }) {
-  /* the reader resolves its doc from the route and its text by path — so the preview is a
-   * one-doc inventory under a memory router, remounted whenever the id changes */
   const file = path || './docs/scratch/untitled.md'
   const inventory = useMemo(() => buildInventory({ [file]: raw }), [file, raw])
   const id = inventory[0]?.id
@@ -105,7 +96,6 @@ function Structure({ parsed }) {
         <Table width="column" columns={[{ accessor: 'num', header: 'No.' }, { accessor: 'id', header: 'Anchor' }, { accessor: 'label', header: 'Heading' }]}
           rows={parsed.toc.map((t) => ({ id: t.id, num: t.num ?? '', label: t.label }))} />
       </Section>
-      {/* the document additions (2026-10-28): what the numbered headings and marks came out as */}
       {blocks.some((b) => b.num || b.marks?.length) && (
         <Section title="Numbered headings and marks">
           <Table width="column" columns={[{ accessor: 'num', header: 'No.' }, { accessor: 'title', header: 'Heading' }, { accessor: 'marks', header: 'Marks' }]}
@@ -195,7 +185,6 @@ export default function App() {
     setRaw(p ? SOURCES[p] : '---\ntitle: Untitled\ntags: [scratch]\n---\n\n# Untitled\n\n## A section\n\nType here. #draft\n')
   }
 
-  /* S — the sheet; 1–6 — the views. Ignored while typing in the source. */
   useEffect(() => {
     const onKey = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return

@@ -4,7 +4,7 @@ import { Tooltip } from '../utilities/Popover.jsx'
 
 /**
  * TabsDocument — A strip of open documents. One tab per open document (its glyph, its name, its close), the current one
- * on its own ground, a plus after the last that opens a new one (plan-2026-11-22 folio-on-kolbox; drawn after Figma's
+ * on its own ground, a plus after the last that opens a new one (plan-2026-11-22 folio-on-kolbox; drawn after the editor's
  * desktop tab strip, his reference). Holds no document state and no router: the host passes the tabs and answers the
  * callbacks. `TabsRow` switches views inside a page; this strip switches documents, so it carries close, unsaved, open
  * beside and drag, which TabsRow does not.
@@ -56,7 +56,6 @@ export default function TabsDocument({
   dragRegion, inset, closeLabel, shrink = false, trailing,
 }) {
   const focusable = tabs.some((t) => t.value === value) ? value : tabs[0]?.value
-  /* arrows, Home and End move the focus between the tabs; the host opens one on Enter or Space (the tab is a button) */
   const onKeyDown = (e) => {
     const all = [...e.currentTarget.querySelectorAll('[role="tab"]')]
     const at = all.indexOf(document.activeElement)
@@ -67,7 +66,6 @@ export default function TabsDocument({
     all[(to + all.length) % all.length]?.focus()
   }
   const cell = (t) => ({
-    /* a middle press closes the tab (its mousedown kept from starting the browser's autoscroll) */
     onMouseDown: onClose && !t.pinned ? (e) => { if (e.button === 1) e.preventDefault() } : undefined,
     onAuxClick: onClose && !t.pinned ? (e) => { if (e.button === 1) onClose(t.value) } : undefined,
     onContextMenu: onTabContextMenu ? (e) => onTabContextMenu(e, t) : undefined,

@@ -3,7 +3,6 @@ import { QuickLookFrame, ActionButton, FileIcon } from '@kolkrabbi/kol-component
 
 export const stage = 'full'
 
-/* `nav` draws the pager only for a multi-selection (total > 1) — the window pages the selection. */
 const FILES = [['notes.txt', 'txt', undefined, '0 B'], ['voice.wav', 'wav', 'music-note', '2.1 MB']]
 
 export const variants = ['default']

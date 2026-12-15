@@ -3,8 +3,6 @@ import { Button, FlipCard, ProgressBar, SortableGrid, StatusChip } from '@kolkra
 
 export const stage = 'full'
 
-/* record's Projects grid on invented VOYAGER projects: each a 240 FlipCard — the front a title, a status that cycles, a
- * progress bar; Details turns it to the tasks, which scroll — reordered by the grip (drag, or arrows on the focused grip) */
 const STATUS = [
   { value: 'active', label: 'active', tone: 'success' },
   { value: 'blocked', label: 'blocked', tone: 'warning' },

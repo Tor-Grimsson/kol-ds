@@ -5,10 +5,6 @@ import LabeledJack from '../indicators/LabeledJack.jsx'
 import PanelLabel from '../panel/PanelLabel.jsx'
 import { ModuleCvKnob } from './ModuleGeneratorsParts.jsx'
 
-/* THE GEN LOFI MODULE'S FACE, from kol-fxr's `src/monitor/modules/generators/GenLofiModule.jsx` (`GeneratorPanel`;
- * kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4), carried as it is. The body only: the consumer lays it in its
- * `ModuleFrame` and keeps the engine, its state and the patch wiring. */
-
 /**
  * ModuleGenLofi — The body of the Gen Lofi module. The mode tabs, the active tab's sub-type keys, its CV knobs (and the rate knob while animating), the hue knob and animate toggle, the clock and reset inputs and the three outputs.
  *
@@ -34,7 +30,6 @@ export default function ModuleGenLofi({ jack: Jack, words = {}, modes, subItems,
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between', gap: 4, paddingBlock: 2, paddingInline: 4 }}>
 
-      {/* Mode tabs — all always run, tab selects sub-type view */}
       <div style={{ display: 'flex', justifyContent: 'center', gap: 6 }}>
         {modes.map(item => (
           <PanelLabel key={item.value} label={item.text}>
@@ -45,7 +40,6 @@ export default function ModuleGenLofi({ jack: Jack, words = {}, modes, subItems,
 
       <Divider className="px-1" />
 
-      {/* Sub-type selector for active tab */}
       {subs.length > 0 && (
         <div style={{ display: 'flex', justifyContent: 'center', gap: 6 }}>
           {subs.map(item => (
@@ -58,7 +52,6 @@ export default function ModuleGenLofi({ jack: Jack, words = {}, modes, subItems,
 
       <Divider className="px-1" />
 
-      {/* Parameters — shared knobs */}
       <div style={{ display: 'flex', justifyContent: 'center', gap: 8 }}>
         {params.map((param, i) => (
           <ModuleCvKnob
@@ -77,7 +70,6 @@ export default function ModuleGenLofi({ jack: Jack, words = {}, modes, subItems,
         {animate && <ModuleCvKnob jack={Jack} port="spd" moduleId={id} active={spdConn} signalRef={spdCvRef} value={speed} onChange={onSpeedChange} label={words.rate} direction="vertical" />}
       </div>
 
-      {/* Hue + toggle */}
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 8 }}>
         <ModuleCvKnob jack={Jack} port="hue" moduleId={id} active={hueConn} signalRef={hueCvRef} value={hue} onChange={onHueChange} label={words.hue} />
         <Toggle value={animate} onChange={onAnimateChange} label={words.ani} size="sm" horizontal />
@@ -85,7 +77,6 @@ export default function ModuleGenLofi({ jack: Jack, words = {}, modes, subItems,
 
       <Divider className="px-1" />
 
-      {/* I/O — 1 input, 3 outputs */}
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 6 }}>
         <LabeledJack jackComponent={Jack} type="in" port="clk" moduleId={id} active={clkInConn} signalRef={clkInRef} label={words.clk} />
         <LabeledJack jackComponent={Jack} type="in" port="rst" moduleId={id} active={clkConn} signalRef={clkCvRef} label={words.rst} />

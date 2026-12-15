@@ -2,10 +2,6 @@ import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
 import { TABS, docSource, assetUrl } from 'layouts-fixture/atlas'
 import { MarkdownPage } from '@kolkrabbi/kol-framework'
 
-/* Round 23 — the document page's body face (plan-2026-10-28-document W4). RULED 2026-10-28: Public Sans, like the
- * reference (*"I already said Public Sans!!! like the fucking reference"*). kol-theme 0.194.0 sets `.kol-sheet`'s `--body`
- * to Public Sans and declares the face from `/fonts/public-sans/`; the round's own override and the Google Fonts link
- * are gone — both specimens now read from the theme. Kept as the record of the two faces side by side. */
 export const meta = {
   round: 23,
   date: '2026-10-28',
@@ -27,7 +23,6 @@ export default function OpenQuestionsRound23() {
   usePageMeta({ tags: [], related: [] })
   return (
     <div className="flex flex-col gap-10 pb-24">
-      {/* B was the round's override; since the ruling A and B are one face, B's label says which the theme ships */}
       <style>{`[data-face="kol"] .kol-sheet { --body: var(--kol-font-family-sans); }`}</style>
       <DocHeader
         eyebrow="Open questions · Round 23 · 2026-10-28"

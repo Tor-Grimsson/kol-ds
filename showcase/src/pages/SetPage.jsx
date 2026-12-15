@@ -16,7 +16,6 @@ import { getComponentBySlug, slugify, CATEGORY_ORDER, CATEGORY_LABELS } from '..
 const linkCls = 'kol-table-token hover:text-emphasis'
 const omit = (obj = {}, keys) => Object.fromEntries(Object.entries(obj).filter(([k]) => !keys.includes(k)))
 
-/* the set's members on the atomic ladder — every DS component it is built from, by tier */
 function membersByTier(entry) {
   const comps = (entry.composition?.kol ?? [])
     .map((name) => getComponentBySlug(slugify(name)))
@@ -49,7 +48,6 @@ export default function SetPage() {
       <DocsFrontmatter metadata={omit(entry.meta, ['title', 'description'])} />
       <DocHeader eyebrow={`Sets · ${SET_CATEGORY_LABELS[entry.category] ?? entry.category}`} title={entry.title} lede={entry.description} />
 
-      {/* THE SET — its members, a column per tier, so the family reads at a glance */}
       <DocSection id="members" title="The set" lede={`${total} components from the design system${local.length ? ', and the parts built for this set' : ''}.`}>
         <div className="grid gap-8" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(12rem, 1fr))' }}>
           {tiers.map(([tier, list]) => (
@@ -71,7 +69,6 @@ export default function SetPage() {
         </div>
       </DocSection>
 
-      {/* IN USE — the family working together, at the page's width; a set is not shown per device */}
       <DocSection id="in-use" title="In use">
         <div className="overflow-hidden rounded-[var(--kol-radius-sm)] border border-oq-08">
           <iframe title={entry.title} src={`/sets/preview/${entry.key}`} className="block w-full border-0" style={{ height: 800 }} />

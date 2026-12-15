@@ -1,4 +1,3 @@
-/* `pnpm --filter workshop-fixture test` — the corpus builds, and both engines read it. */
 import assert from 'node:assert'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, dirname } from 'node:path'

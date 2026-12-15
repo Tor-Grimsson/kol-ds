@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Table } from '@kolkrabbi/kol-component'
 
 export const stage = 'full'
@@ -26,9 +27,18 @@ const rows = [
 export const variants = ['default', 'simple', 'list', 'catalog']
 
 export default function TablePreview({ variant = 'default' }) {
-  /* list (kolbox's `columns` list, a variant since plan-2026-11-29-one-set-fold W5): the caller's own columns as 48 rows */
   if (variant === 'list') return <div className="flex h-[240px] w-full flex-col"><Table variant="list" rows={rows} columns={[{ header: 'Token', render: (r) => <span className="truncate">{r.token}</span> }, { header: 'Value', width: 160, render: (r) => <span className="truncate">{r.value}</span> }]} onOpen={() => {}} /></div>
-  /* catalog (apps/folio's table of books, plan-2026-12-06-folio-home W1.1): every row a link to its item */
   if (variant === 'catalog') return <div className="w-full"><Table variant="catalog" rows={rows} rowHref={() => '#'} columns={[{ header: 'Token', render: (r) => <p className="min-w-0 flex-1 truncate">{r.token}</p> }, { header: 'Value', width: 160, render: (r) => <p className="w-[160px] shrink-0">{r.value}</p> }]} /></div>
   return <Table caption="Color tokens" columns={columns} rows={rows} variant={variant} />
+}
+
+export function examples({ variant = 'default' }) {
+  const [opened, setOpened] = useState(null)
+  if (variant !== 'default' && variant !== 'simple') return null
+  return (
+    <div className="flex w-full flex-col gap-2">
+      <Table caption="Color tokens, click a row" columns={columns} rows={rows} variant={variant} onOpen={(row) => setOpened(row.token)} />
+      <span className="kol-mono-12 text-meta">{opened ? `Opened ${opened}` : 'Click a row'}</span>
+    </div>
+  )
 }

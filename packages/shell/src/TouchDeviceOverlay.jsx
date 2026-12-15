@@ -35,11 +35,9 @@ export default function TouchDeviceOverlay({ appName = 'This app', message, forc
   if (force ? closed : !coarse || dismissed) return null
   const dismiss = () => {
     if (force) { setClosed(true); return }
-    try { localStorage.setItem(STORAGE_KEY, '1') } catch { /* storage blocked */ }
+    try { localStorage.setItem(STORAGE_KEY, '1') } catch {   }
     setDismissed(true)
   }
-  /* THE scrim, on the z ladder (overlay-scrim-outliers, 2026-09-03): was an 8 %
-     inverse wash + a 2px blur on a literal 100 */
   return (
     <div className="fixed inset-0 select-none kol-overlay-scrim" style={{ display: 'grid', placeItems: 'center', zIndex: 'var(--kol-z-modal)' }}>
       <div className="bg-surface-primary border border-oq-08" style={{ width: 360, borderRadius: 4, padding: '20px 20px 16px', display: 'flex', flexDirection: 'column', gap: 12 }}>

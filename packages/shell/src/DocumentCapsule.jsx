@@ -1,18 +1,16 @@
 import { useState } from 'react'
-import { Button, MenuTrigger, usePopover, PopoverPanel, floatSurfaceClass } from '@kolkrabbi/kol-component'
+import { Button, MenuTrigger, usePopover, PopoverPanel } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { MenuFloatRows, MenuFloat } from '@kolkrabbi/kol-component'
-
-/* the old theme words (W4 run 2, on the retirement ledger) */
-const THEME_WORDS = ['kolbox', 'folio']
 
 /* taxonomy-ok: molecule — a float Button, a float MenuTrigger (the name), the More sheet's rows */
 
 /**
  * DocumentCapsule — The open document's name and save state. The open document's capsule (float-everything W5 row 71, 2026-11-04): 48 tall, the way back (at full
  * ink, oq-96 — his frame 19:6067, plan-2026-11-05-float-editor W1.3), the
- * name (`kol-app-panel`) with a ▾ that opens its rows (the float menu), and the save state (`kol-app-label`,
- * oq-64). The exploration's `Document pill` (style-float--kol-ds-ui 9:9358).
+ * name (`kol-mono-14`) with a ▾ that opens its rows, and the save state (`kol-mono-12`, oq-64). The exploration's
+ * `Document pill` (style-float--kol-ds-ui 9:9358). Off float since plan-2026-12-13-component-families 6.7: a bar on the
+ * secondary surface with the line at radius 4, its menu card the same surface, type that follows the Style.
  *
  * @param {string}   name       the document
  * @param {string}   status     the save state, verbatim ("Saved")
@@ -21,7 +19,7 @@ const THEME_WORDS = ['kolbox', 'folio']
  * @param {Function} onBack     the ← press; unset, no ←
  * @param {Array}    menuItems  `[{ label, icon?, onPress, sub? }]` — the ▾ menu's rows (MenuFloatRows float); unset with `onMenu`, the ▾ runs it
  * @param {Function} onMenu     `() => void` — the ▾ press when the consumer owns the menu
- * @param {'solid'|'glass-dark'|'glass-light'} surface  what the capsule (and its menu) is made of (default `solid`)
+ * @param {'solid'|'glass-dark'|'glass-light'} surface  accepted and does nothing since 6.7 (the capsule is a bar)
  * @param {string}   className
  * @param {boolean}  breadcrumb  THE BREADCRUMB (kolbox's DocumentTitle, plan-2026-11-18-kolbox-system W31.2 batch 5; a plain
  *                              prop since plan-2026-11-29-one-set-fold W4 run 2): the top rail's document title (the file's
@@ -30,10 +28,9 @@ const THEME_WORDS = ['kolbox', 'folio']
  *                              to the name; `ref` reaches the name's button); without it the name is not a button's press and
  *                              draws no chevron. `open` lights the name while its menu is up. No save state (W19.5: saving
  *                              raises a toast). Its look is the theme's (kol-theme `.kol-document-title--breadcrumb`)
- * `variant` "kolbox" and "folio" are accepted and draw `breadcrumb` (W4 run 2, on the retirement ledger)
  */
-export default function DocumentCapsule({ name, status, statusIcon, onBack, menuItems, onMenu, surface = 'solid', breadcrumb = false, variant, open: crumbOpen, ref, className = '' }) {
-  if (breadcrumb || THEME_WORDS.includes(variant)) {
+export default function DocumentCapsule({ name, status, statusIcon, onBack, menuItems, onMenu, surface = 'solid', breadcrumb = false, open: crumbOpen, ref, className = '' }) {
+  if (breadcrumb) {
     return (
       <span className={`kol-document-title--breadcrumb flex min-w-0 items-center gap-3 ${className}`.trim()} data-document-title>
         <span className="kol-document-title-slash">/</span>
@@ -56,26 +53,23 @@ export default function DocumentCapsule({ name, status, statusIcon, onBack, menu
   const [open, setOpen] = useState(false)
   const popover = usePopover({ open, onOpenChange: setOpen, placement: 'bottom-start', offset: 8 })
   const hasMenu = menuItems?.length > 0
-  const card = `kol-more-sheet kol-more-sheet-float ${floatSurfaceClass(surface, true)}`
+  const card = 'flex flex-col gap-0.5 p-2 bg-surface-secondary border border-ui-line rounded-(--kol-radius-4)'
   return (
-    <div className={`kol-document-capsule kol-float-chrome inline-flex items-center gap-3 h-12 pl-2 pr-4 rounded-full ${floatSurfaceClass(surface)} ${className}`.trim()}>
+    <div className={`kol-document-capsule inline-flex items-center gap-3 h-12 pl-2 pr-4 bg-surface-secondary border border-ui-line rounded-(--kol-radius-4) ${className}`.trim()}>
       {onBack && <Button tone="ghost" size="sm" iconOnly="arrow-left" aria-label="Back" onClick={onBack} className="[--kol-tone-fg:var(--kol-oq-96)]" />}
       {hasMenu || onMenu ? (
-        /* the name ▾ is a MenuTrigger float (plan-2026-11-06-buttons-page 2.3 — it was a hand-rolled <button>): clear at
-         * rest on the capsule, lit while its menu is open; the popover holds the span, the pattern TopControlsBar uses */
         <span ref={hasMenu ? popover.refs.setReference : undefined} {...(hasMenu ? popover.getReferenceProps() : {})} className="inline-flex">
-          {/* inline: the theme's menu-trigger rule sets the well at 3-class weight, a utility class cannot reach it */}
           <MenuTrigger open={hasMenu && open} iconRight="chevron-down" aria-haspopup="menu" aria-expanded={hasMenu ? open : undefined}
             onClick={hasMenu ? undefined : onMenu}
-            style={{ '--kol-tone-bg': 'transparent', '--kol-app-px-md': 'var(--kol-spacing-2)' }}>
+            style={{ '--kol-tone-bg': 'transparent' }}>
             {name}
           </MenuTrigger>
         </span>
       ) : (
-        <span className="kol-app-panel text-emphasis">{name}</span>
+        <span className="kol-mono-14 text-emphasis">{name}</span>
       )}
       {status && (
-        <span className="kol-app-label text-oq-64 inline-flex items-center gap-1">
+        <span className="kol-mono-12 text-oq-64 inline-flex items-center gap-1">
           {statusIcon && <IconLoader name={statusIcon} size={16} />}
           {status}
         </span>

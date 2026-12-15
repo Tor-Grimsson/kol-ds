@@ -3,7 +3,7 @@ title: The ContentCard system
 type: reference
 status: draft
 created: 2026-08-15
-updated: 2026-12-05
+updated: 2026-12-13
 description: One card family for every listing
 aliases:
   - content-card
@@ -46,7 +46,7 @@ to; rulings live here rather than in a conversation.
 **How it was found.** Two exhaustive sweeps on 2026-08-15 — every card-like
 component in the fifteen packages, and every call site across this repo and the
 consumer repos — gathered into
-[[../../../lobby/done/ListGridCards|the ListGridCards collection]].
+[[../../../.kol/llm-context/lobby-history/done/ListGridCards|the ListGridCards collection]].
 
 ## The components
 
@@ -194,8 +194,7 @@ into columns down a list. `dateWidth` / `sizeWidth` remain unexposed.
 `.kol-inline-control` rests at **`oq-64`** for every control. They part on
 hover: a neutral control lifts to `oq-96`, and **yellow is the accent's alone**
 — the star's hover and its on-state, nothing else. Spending the accent on every
-hover left the on-state with nothing of its own to say. The accent is opt-in via
-`.kol-inline-control--accent`.
+hover left the on-state with nothing of its own to say.
 
 `star.svg` gained `fill="currentColor"` beside its stroke. The theme comment had
 claimed for months that it "ships fill AND stroke", which was false against the

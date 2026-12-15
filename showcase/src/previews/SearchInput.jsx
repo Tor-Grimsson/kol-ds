@@ -3,7 +3,6 @@ import { SearchInput } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-/* Index card: one canonical instance. */
 export function Card() {
   const [v, setV] = useState('')
   return (
@@ -19,27 +18,30 @@ export const sizes = ['md', 'xs', 'sm']
 
 export default function SearchInputPreview({ variant = 'filled', tone = 'default', size = 'md' }) {
   const [a, setA] = useState('')
+  return (
+    <SearchInput
+      variant={variant}
+      tone={tone}
+      size={size}
+      value={a}
+      onChange={(e) => setA(e.target.value)}
+      onClear={() => setA('')}
+      shortcutHint="⌘K"
+    />
+  )
+}
+
+export function examples() {
   const [d, setD] = useState('')
   const [e, setE] = useState('')
   return (
     <>
-      <SearchInput
-        variant={variant}
-        tone={tone}
-        size={size}
-        value={a}
-        onChange={(e) => setA(e.target.value)}
-        onClear={() => setA('')}
-        shortcutHint="⌘K"
-      />
-      {/* bare body plan — the search modal's field, chrome off */}
       <SearchInput
         bare
         value={e}
         onChange={(ev) => setE(ev.target.value)}
         onClear={() => setE('')}
       />
-      {/* expanding body plan — the /work navbar pattern (uncontrolled open) */}
       <SearchInput
         expanding
         value={d}

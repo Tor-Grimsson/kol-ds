@@ -1,7 +1,5 @@
 import { SectionHero, SectionText, Table } from '@kolkrabbi/kol-component'
 
-/* DOCUMENT — structured text and media: a hero, then sections of text, a contained media plate and a table
- * (brand.kolkrabbi.io's brand page; the asset pages are the same template) */
 export const stage = 'full'
 const bg = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="#1d1d21"/><circle cx="1150" cy="320" r="300" fill="none" stroke="#8a8a94" stroke-width="2"/></svg>')}`
 

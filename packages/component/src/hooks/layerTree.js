@@ -44,7 +44,6 @@ export const SHAPE_KIND_LABELS = {
   flatten:  'Flatten',
 }
 
-/* Inspector title — verbose form, e.g. "Shape · Rectangle". */
 export function labelForLayer(layer) {
   if (layer.type === 'shape') {
     const kind = SHAPE_KIND_LABELS[layer.kind ?? 'logo'] ?? 'Shape'
@@ -60,11 +59,6 @@ export function labelForLayer(layer) {
   return TYPE_LABELS[layer.type] ?? layer.type
 }
 
-/* Compact label for a layer-stack row. A user-set `layer.name` (inline
- * rename in the layer stack) always wins, verbatim — no casing applied.
- * Otherwise shapes show their kind directly (Figma idiom — "Rectangle"
- * not "Shape · Rectangle"); text rows show the actual content (truncated
- * by the row's CSS). */
 export function rowLabelForLayer(layer) {
   if (layer.name) return layer.name
   if (layer.type === 'text') return layer.text || TYPE_LABELS.text
@@ -77,9 +71,6 @@ export function rowLabelForLayer(layer) {
   return TYPE_LABELS[layer.type] ?? layer.type
 }
 
-/* Walk the layer tree (including group/bool children) and return the layer
- * with `id`, or null if none. Single source of truth — the engine had four
- * inline copies drifting independently before this. */
 export function findLayerDeep(layers, id) {
   for (const l of layers) {
     if (l.id === id) return l

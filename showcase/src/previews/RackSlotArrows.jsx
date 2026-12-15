@@ -4,7 +4,6 @@ export const stage = 'full'
 
 const LABELS = { left: 'Move left', right: 'Move right', up: 'Move up', down: 'Move down' }
 
-/* The move keys on a slot in edit mode: left and right here, the row has no room above or below. */
 export default function RackSlotArrowsPreview() {
   return (
     <div className="overflow-x-auto p-4">

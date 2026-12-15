@@ -25,16 +25,8 @@ import Hls from 'hls.js'
  * @param {Object}   hlsConfig hls.js config spread over `HLS_DEFAULTS`; read when `src` attaches
  *   (a changed object alone does not reload the stream)
  */
-/* START WHERE THE PLAYER CAN SHOW IT (BackgroundVideoStartsAtLowestRendition, kol-website
- * 2026-10-13 — user: *"why is this video so low res? … its super long lag till you get good res?"*).
- * A bare `new Hls()` starts at the manifest's FIRST rendition (360p on every bucket master) on a
- * 500 kbps guess and only climbs after measured fragments, so a 640px card played upscaled 360p
- * until ABR caught up. Auto start level, a broadband guess until measured, and never above the
- * element's own size. The ticket's three keys plus `testBandwidth: false`. */
 export const HLS_DEFAULTS = {
   startLevel: -1,
-  /* without this, an auto start still loads its FIRST fragment at the lowest rendition to measure
-   * bandwidth — measured 2026-10-13: 360 → 720 with it on, 720 from the first fragment with it off */
   testBandwidth: false,
   abrEwmaDefaultEstimate: 8_000_000,
   capLevelToPlayerSize: true,
@@ -60,7 +52,6 @@ export default function BackgroundVideo({ src, poster, className, onEnded, activ
       hls.attachMedia(video)
       return () => hls.destroy()
     } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-      // Safari native HLS support
       video.src = src
     }
   }, [src]) // eslint-disable-line react-hooks/exhaustive-deps -- hlsConfig is read at attach

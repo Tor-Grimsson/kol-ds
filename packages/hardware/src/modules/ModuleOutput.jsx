@@ -2,10 +2,6 @@ import { Divider } from '@kolkrabbi/kol-component'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob } from './ModuleGeneratorsParts.jsx'
 
-/* THE OUTPUT MODULE'S FACE, from kol-fxr's `src/monitor/modules/display/OutputModule.jsx` (`OutputPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and composites the
- * layers on the screen through `canvasRef` (`data-output-canvas` marks it for the patch cover). */
-
 const CHANNELS = ['a', 'b', 'c', 'd']
 
 /**

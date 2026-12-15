@@ -28,7 +28,7 @@ const CARD_TYPE = 'application/x-kol-kanban-card'
 const TONE = { success: 'var(--ui-success)', warning: 'var(--ui-warning)', error: 'var(--ui-error)', info: 'var(--ui-info)' }
 
 export default function Kanban({ columns = [], cards = [], onMove, renderCard, cardActions, columnActions, footer, externalType, onExternalDrop, empty = '—', className = '' }) {
-  const [over, setOver] = useState(null) // { column, before }
+  const [over, setOver] = useState(null)
   const ids = columns.map((c) => c.id)
   const accepts = (e) => e.dataTransfer.types.includes(CARD_TYPE) || (externalType && e.dataTransfer.types.includes(externalType))
 
@@ -67,7 +67,6 @@ export default function Kanban({ columns = [], cards = [], onMove, renderCard, c
               onDragOver={dragOver(col.id, null)}
               onDrop={(e) => drop(e, col.id, null)}
             >
-              {/* wraps: a column action ("Archive") never runs past a narrow column */}
               <header className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                 <span className="flex items-center gap-1.5">
                   {col.tone && <span className="inline-block size-2 rounded-full" style={{ background: TONE[col.tone] }} />}

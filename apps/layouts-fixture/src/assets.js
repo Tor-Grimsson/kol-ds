@@ -1,7 +1,3 @@
-/* VOYAGER's files, as Vite URLs — carried from `_tmp/kol-client` (the client template, rebranded
- * VOYAGER) on 2026-09-29. SVGs up to 2 MB verbatim; anything heavier (deck slides and device mocks
- * that embed rasters, the mood PNGs) as a 1600px JPEG render of the original. Vite-only — the
- * fixture is consumed by the apps, which are Vite apps. */
 
 const urls = import.meta.glob('./assets/**/*.{svg,jpg,png}', { query: '?url', import: 'default', eager: true })
 const raws = import.meta.glob('./assets/marks/*.svg', { query: '?raw', import: 'default', eager: true })
@@ -19,7 +15,6 @@ export const DIAGRAMS = under('diagrams')
 export const MOOD = under('mood')
 export const GRAPHICS = Object.fromEntries(['abstract', 'patterns', 'web', 'devices'].map((c) => [c, under(`graphics/${c}`)]))
 
-/* the marks as raw SVG, by file id — what kol-styleguide's `logoSources` takes */
 export const MARK_SVG = Object.fromEntries(Object.entries(raws).map(([p, svg]) => [p.split('/').pop().replace(/\.svg$/, ''), svg]))
 
 export const ASSET_GROUPS = [

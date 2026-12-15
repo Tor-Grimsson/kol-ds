@@ -33,7 +33,6 @@ const CLOSED_SET = new Set(['atoms', 'molecules', 'organisms', 'utilities', 'gra
 
 const violations = []
 
-// 1 — closed folder set (folders only; index.js is the lone root file)
 for (const entry of readdirSync(SRC, { withFileTypes: true })) {
   if (entry.isDirectory() && !CLOSED_SET.has(entry.name)) {
     violations.push(`closed-set: src/${entry.name}/ is not a taxonomy folder (${[...CLOSED_SET].join('/')})`)
@@ -49,8 +48,6 @@ const files = (dir) => {
   try { return readdirSync(join(SRC, dir)).filter((f) => f.endsWith('.jsx')) } catch { return [] }
 }
 
-// 2 — downward-only imports (utilities outside the ladder: importable by all,
-//     may reach atoms/hooks/graphics, never molecules/organisms)
 const UPWARD = {
   atoms: ['molecules/', 'organisms/'],
   molecules: ['organisms/'],
@@ -66,19 +63,9 @@ for (const [tier, banned] of Object.entries(UPWARD)) {
   }
 }
 
-// 4 — an atom PAINTS (the 2026-08-09 law). Source-text heuristic: at least one
-//     own visible mark — svg shape, media element, a text node in JSX, or a
-//     paint-bearing class (border/bg/text/kol-*). Layout-only utilities like
-//     `flex`/`grid` don't count as paint.
 const PAINT = /<(svg|path|line|circle|rect|img|video|canvas|figcaption)\b|border|bg-|background|<Icon\b|kol-(mono|helper|sans|doc|asset|image|exit|embla|btn|tag|badge)|>[A-Za-z0-9]|dangerouslySetInnerHTML/
-/* An atom that renders ANOTHER atom paints through it (2026-09-30 — written for CloseButton, a Button
- * wearing an IconFrame; CloseButton itself became a molecule 2026-11-07, the check stays). */
 const rendersAtom = (txt) => [...txt.matchAll(/import\s+(\w+)\s+from\s+'(?:\.\/|\.\.\/atoms\/)\w+\.jsx'/g)]
   .some(([, name]) => new RegExp(`<${name}\\b`).test(txt))
-/* A THEME CLASS THAT PAINTS (2026-12-06). Since the one-set fold an atom's look is its own kol-theme class (`kol-kbd`,
- * `kol-xy-pad`, `kol-app-timecode`), which the fixed list in PAINT never named, and `IconLoader` is the icon tag now: Delta,
- * Kbd and XYPad all draw and all failed. A `kol-*` class counts when a kol-theme rule for it sets a colour, a border, a
- * background, a fill, a stroke or a shadow. */
 const THEME_DIR = join(SRC, '..', '..', 'theme')
 const themeCss = readdirSync(THEME_DIR).filter((n) => n.endsWith('.css')).map((n) => readFileSync(join(THEME_DIR, n), 'utf8')).join('\n').replace(/\/\*[\s\S]*?\*\//g, '')
 const paintClasses = new Set()

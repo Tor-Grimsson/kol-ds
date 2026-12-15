@@ -57,22 +57,17 @@ export default function SectionCards({
   body,
   actions,
   onNavigate,
-  /* the reveal seams (SectionRevealSeams, kol-website 2026-08-26): a
-   * consumer's entrance system stamps a class + `--reveal-delay` per card;
-   * `itemStyle` is an object or `(index) => object`. Nothing animates here. */
   itemClassName = '',
   itemStyle,
   slotClass,
   slotStyle,
   sectionClassName = '',
-  /* the family's one cap — the shell's --kol-container-max ladder (2026-08-26) */
   wrapperClassName = 'w-full flex flex-col gap-8 md:gap-10 max-w-[var(--kol-container-max,var(--kol-content-shell,1800px))] mx-auto',
   cardsWrapperClassName = 'self-stretch inline-flex flex-col md:flex-row md:h-72 justify-start items-center gap-6',
   actionsClassName = 'pt-10 pb-24',
   headerClassName = 'w-full pt-[224px]',
   headerTextWidthClass = 'w-full md:w-[30%]',
 }) {
-  /* `label` = alias of `eyebrow` (2026-08-27) */
   const eb = eyebrow ?? label
   const [themeRef, themeStamp] = useSectionTheme(theme)
   return (
@@ -84,8 +79,6 @@ export default function SectionCards({
             headline={headline}
             headlineSize={headlineSize}
             headlineAs="p"
-            /* the heading's 32px line box (`flex items-center h-8`) and the
-             * lede's 12px step, as the band has always drawn them */
             headlineClass={`${HEADLINE_ROLE[headlineSize] ?? HEADLINE_ROLE['heading-03']} flex items-center h-8`}
             body={body}
             bodyClass={`kol-mono-14 text-body ${headerTextWidthClass}`}

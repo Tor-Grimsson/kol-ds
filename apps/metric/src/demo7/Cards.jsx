@@ -1,6 +1,3 @@
-/* The four report cards (8.9, 8.10), tab for tab as plausible.io: Sources (Channels · Sources · Campaigns ⌄),
- * Pages (Top · Entry · Exit, ⋮ Break down by), Locations (Map · Countries · Regions · Cities), Devices (Browsers ·
- * Operating systems · Devices). Rows are Umami's; a row Umami can filter on filters the page when clicked. */
 import { useState } from 'react'
 import { IconLoader, KOL_ICON_SET_EXTERNAL_NAMES } from '@kolkrabbi/kol-icons'
 import { IconIdentity, KOL_IDENTITY_NAMES } from '@kolkrabbi/kol-identity'
@@ -10,14 +7,11 @@ import { umami, report, useAsync, filterParams, countryName, isDevHost, fmtNum, 
 
 const FLAGS = new Set(KOL_ICON_SET_EXTERNAL_NAMES)
 
-/* ── names and icons ──────────────────────────────────────────────────── */
 const CHANNELS = {
   direct: 'Direct', organicSearch: 'Organic Search', organicSocial: 'Organic Social', organicVideo: 'Organic Video',
   organicShopping: 'Organic Shopping', paidAds: 'Paid Ads', paidSearch: 'Paid Search', paidSocial: 'Paid Social',
   paidVideo: 'Paid Video', paidShopping: 'Paid Shopping', referral: 'Referral', email: 'Email', sms: 'SMS',
 }
-/* Icons: kol-icons only (plan 9.5, P35 — no CDN, no emoji). Brands and flags are the `external` set (kol-icons 0.54.0);
- * devices are interface/device; the small referrer sites keep their own favicon, stored here (src/demo7/favicons/). */
 const BROWSERS = {
   chrome: ['Chrome', 'chrome'], crios: ['Chrome (iOS)', 'chrome'], 'chromium-webview': ['Chrome WebView', 'chrome'],
   ios: ['Safari (iOS)', 'safari'], safari: ['Safari', 'safari'], 'ios-webview': ['iOS WebView', 'safari'],
@@ -28,7 +22,6 @@ const BROWSERS = {
 const OS = { 'Mac OS': 'apple', iOS: 'ios', 'Android OS': 'android', Linux: 'linux', Ubuntu: 'linux', 'Chrome OS': 'chrome' }
 const osIcon = (name) => OS[name] || (/^Windows/.test(name) ? 'windows' : null)
 const DEVICES = { desktop: 'desktop', laptop: 'laptop', mobile: 'mobile', tablet: 'tablet', xr: 'vr-headset' }
-/* referrer → brand mark */
 const SOURCES = [
   [/(^|\.)facebook\.com$/, 'facebook'], [/(^|\.)instagram\.com$/, 'instagram'], [/(^|\.)pinterest\.com$/, 'pinterest'],
   [/(^|\.)google\./, 'google'], [/^t\.co$|(^|\.)twitter\.com$|(^|\.)x\.com$/, 'twitter'], [/(^|\.)github\.com$/, 'github'],
@@ -37,7 +30,6 @@ const SOURCES = [
 const FAVICONS = Object.fromEntries(Object.entries(import.meta.glob('./favicons/*.{png,svg}', { eager: true, query: '?url', import: 'default' }))
   .map(([p, url]) => [p.split('/').pop().replace(/\.(png|svg)$/, ''), url]))
 
-/* an app's mark (kolkrabbi.io's, the monitor fallback) is kol-identity's, every other glyph kol-icons' */
 const Mark = ({ name, fallback = 'globe' }) => {
   const Glyph = KOL_IDENTITY_NAMES.includes(name || fallback) ? IconIdentity : IconLoader
   return <span className="w-4 h-4 shrink-0 inline-flex items-center justify-center"><Glyph name={name || fallback} size={16} className={name ? '' : 'text-fg-48'} /></span>
@@ -53,11 +45,9 @@ export const Favicon = ({ host }) => {
 }
 const Flag = ({ cc }) => <Mark name={cc && FLAGS.has(`flag-${cc.toLowerCase()}`) ? `flag-${cc.toLowerCase()}` : null} />
 
-/* ── data ─────────────────────────────────────────────────────────────── */
 const metrics = (type, period, filters, extra) =>
   umami('/metrics', { startAt: period.start, endAt: period.end, type, ...filterParams(filters), ...extra })
 
-/* one tab's rows for both periods, so the arrows can compare */
 function useRows(load, deps, comparison) {
   return useAsync(async () => {
     const [now, then] = await Promise.all([load(deps.period), comparison ? load(comparison) : null])
@@ -66,11 +56,9 @@ function useRows(load, deps, comparison) {
 }
 
 const asRows = (list, map = (r) => ({ label: r.x, value: r.y })) => (Array.isArray(list) ? list.filter((r) => r.x != null).map(map) : [])
-/* RankedList's rows: each carries its comparison value; a row Umami cannot filter on is not clickable */
 const ranked = (data) => data?.rows?.map((r) => ({ ...r, prev: data.prev?.get(r.key ?? r.label), disabled: !r.filter }))
 const pick = (onFilter) => onFilter && ((r) => onFilter(r.filter))
 
-/* the extra columns each kind of row carries when expanded (guided tour: "Expanded view adds …") */
 const pct = (v) => `${Math.round(v)}%`
 const EXPANDED = {
   visitors: [{ key: 'visitors', label: 'Visitors', fmt: fmtNum }, { key: 'bounce', label: 'Bounce rate', fmt: pct }, { key: 'duration', label: 'Visit duration', fmt: fmtDuration }],
@@ -98,7 +86,6 @@ async function expanded(type, period, filters, toRow) {
   })
 }
 
-/* a card's expand dialog, fed by /metrics/expanded where Umami has it, else the plain list */
 function useDetails() {
   const [d, setD] = useState(null)
   const state = useAsync(() => (d ? d.load() : null), d?.id)
@@ -108,7 +95,6 @@ function useDetails() {
   }
 }
 
-/* ── Sources ──────────────────────────────────────────────────────────── */
 const UTM = [
   { key: 'utm_medium', label: 'UTM mediums', col: 'UTM medium' },
   { key: 'utm_source', label: 'UTM sources', col: 'UTM source' },
@@ -147,13 +133,11 @@ export function SourcesCard({ period, comparison, filters, total, onFilter }) {
   )
 }
 
-/* ── Pages ────────────────────────────────────────────────────────────── */
 export function PagesCard({ period, comparison, filters, total, onFilter }) {
   const [tab, setTab] = useState('path')
   const [by, setBy] = useState('path')
   const details = useDetails()
   const pageRow = (r) => ({ label: r.x, value: r.y, filter: tab === 'path' ? { key: 'path', op: 'eq', value: r.x } : null })
-  /* "URL" = host + path: Umami keeps them apart, so ask per site and join */
   const load = async (p) => {
     if (by === 'path') return asRows(await metrics(tab, p, filters), pageRow)
     const hosts = asRows(await metrics('hostname', p, filters)).filter((h) => !isDevHost(h.label))
@@ -178,7 +162,6 @@ export function PagesCard({ period, comparison, filters, total, onFilter }) {
   )
 }
 
-/* ── Locations ────────────────────────────────────────────────────────── */
 export function LocationsCard({ period, comparison, filters, total, onFilter }) {
   const [tab, setTab] = useState('map')
   const details = useDetails()
@@ -192,7 +175,7 @@ export function LocationsCard({ period, comparison, filters, total, onFilter }) 
   const col = { country: 'Country', region: 'Region', city: 'City' }[type]
   return (
     <Card
-      className="min-h-[437px]" /* the map tab keeps the list tabs' height (plausible.io: ~430 at 402) — switching never jumps */
+      className="min-h-[437px]"
       tabs={[{ key: 'map', label: 'Map' }, { key: 'country', label: 'Countries' }, { key: 'region', label: 'Regions' }, { key: 'city', label: 'Cities' }]}
       tab={tab}
       onTab={setTab}
@@ -207,7 +190,6 @@ export function LocationsCard({ period, comparison, filters, total, onFilter }) 
   )
 }
 
-/* ── Devices ──────────────────────────────────────────────────────────── */
 export function DevicesCard({ period, comparison, filters, total, onFilter }) {
   const [tab, setTab] = useState('browser')
   const details = useDetails()

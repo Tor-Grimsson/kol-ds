@@ -8,8 +8,6 @@ const items = [
   { q: 'How are updates delivered?', a: 'As published npm versions; every publish carries a changelog entry.' },
 ]
 
-/* SectionText header over the Accordion molecule; `singleOpen` closes the
- * others when one opens. */
 export default function SectionFaqPreview() {
   return (
     <SectionFaq

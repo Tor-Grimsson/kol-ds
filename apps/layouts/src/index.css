@@ -1,13 +1,10 @@
 @import "tailwindcss";
 
-/* THE WORKSPACE FORM — point at this app's own node_modules symlinks (same reason as apps/brand). */
 @source "../node_modules/@kolkrabbi/kol-component/src";
 @source "../node_modules/@kolkrabbi/kol-framework/src";
 @source "../node_modules/@kolkrabbi/kol-icons/src";
 @source "../node_modules/@kolkrabbi/kol-shell/src";
-/* the published kol-styleguide (kol-branding's): site-hub's research pages draw two of its parts */
 @source "../node_modules/@kolkrabbi/kol-styleguide/src";
-/* every package a page comes from, and the showcase previews this app mounts */
 @source "../node_modules/@kolkrabbi/kol-workshop/src";
 @source "../node_modules/@kolkrabbi/kol-content/src";
 @source "../node_modules/@kolkrabbi/kol-store/src";
@@ -20,7 +17,6 @@
 
 @import "@kolkrabbi/kol-theme";
 @import "@kolkrabbi/kol-theme/kol-type-roles.css";
-/* ARCHITECTURE §5 — framework chrome in the components layer */
 @import "@kolkrabbi/kol-framework/kol-framework.css" layer(components);
 @import "@kolkrabbi/kol-theme/kol-sources.css";
 
@@ -38,18 +34,9 @@ body {
   overscroll-behavior: none;
 }
 
-/* ── the media hub's own rules (media-hub's index.css, carried verbatim 2026-12-05; scoped to its page) ── */
-
-/* The count line: the split is the point — what you are LOOKING AT reads bright, the whole-bucket
-   tail after it stays quiet (user 2026-08-28). Lifting both flattened them into one grey. Scoped to
-   the browse page's own <p> so the crumb row above is untouched. The DS declined this one, by
-   kol-r2b2's own filing — a consumer ruling on a DS-rendered <p>. */
 .media-browse p.kol-mono-12 { color: var(--kol-fg-80); }
 .media-browse p.kol-mono-12 .text-fg-32 { color: var(--kol-fg-32); }
 
-/* A DOCUMENT IN A 230px TILE. `KindPreview` renders prose and code at reading size, which in an
-   overview tile is a wall of unreadable glyphs — the column solves the same problem by zooming the
-   page, so the tile does too. Scaled to a third, anchored top-left, clipped. */
 .media-kind-tile .kol-doc-page {
   zoom: 0.34;
   aspect-ratio: auto;
@@ -59,5 +46,4 @@ body {
   overflow: hidden;
 }
 .media-kind-tile > div:has(.kol-doc-page) { align-items: flex-start; justify-content: flex-start; width: 100%; height: 100%; }
-/* The DS caps prose and code blocks at a reading measure; in a tile the tile is the measure. */
 .media-kind-tile .kol-prose, .media-kind-tile .kol-codeblock-wrapper { max-width: none; }

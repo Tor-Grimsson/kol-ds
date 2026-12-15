@@ -22,7 +22,7 @@ export function Tile({ label, to, className = '', style, children }) {
   return (
     <div className={`mb-5 break-inside-avoid overflow-hidden rounded border border-fg-08 p-4 ${className}`.trim()} style={style}>
       {to ? (
-        <Link to={to} className="kol-helper-10 text-meta uppercase mb-3 block hover:text-emphasis hover:underline">
+        <Link to={to} className="kol-helper-10 text-meta uppercase mb-3 block hover:text-emphasis">
           {label}
         </Link>
       ) : (
@@ -39,7 +39,6 @@ export default function LandingWall({ items = [], render, batch = 12 }) {
     ? <div key={item.key} className="mb-5 break-inside-avoid">{render(item)}</div>
     : <Tile key={item.key} label={item.label} to={item.to}>{item.node}</Tile>)
   return (
-    /* the cards' own headings are sample content, not this page's outline */
     <div data-toc-skip>
       {Array.from({ length: Math.ceil(Math.min(shown, items.length) / batch) }, (_, b) => (
         <div key={b} className="gap-5 [columns:4_20rem]">

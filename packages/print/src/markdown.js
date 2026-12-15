@@ -1,4 +1,3 @@
-/* The MD export: the source body under the export frontmatter — kol-print's kol-print.js (dotfiles), verbatim. */
 import { frontmatter } from './flow.js'
 
 export function toMarkdown(src, { meta = {}, studio = {}, doc } = {}) {

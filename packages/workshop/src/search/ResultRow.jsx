@@ -18,8 +18,6 @@ import { Link } from 'react-router-dom'
  * @param {'underline'|'wash'} [variant='underline']
  */
 const VARIANTS = {
-  /* full ink at rest (W11, 2026-09-30 — user: "Results item is also so low opacity"); the ROLES carry
-   * the hierarchy — title emphasis, meta, body — not an opacity on the whole row */
   underline: { row: 'group flex flex-col gap-1 py-3', title: 'group-hover:underline underline-offset-4' },
   wash: { row: 'flex flex-col gap-1 px-3 py-3 hover:bg-fg-04', title: '' },
 }
@@ -28,7 +26,7 @@ export default function ResultRow({ to, title, meta, description, icon, variant 
   const v = VARIANTS[variant] ?? VARIANTS.underline
   return (
     <Link to={to} className={v.row}>
-      <span className={`kol-doc-body text-emphasis ${icon ? 'inline-flex items-center gap-2' : ''} ${v.title}`.replace(/\s+/g, ' ').trim()}>{icon}{title}</span>
+      <span className={`kol-doc-body text-emphasis ${icon ? 'inline-flex items-center gap-2' : ''} ${v.title}`.replace(/\s+/g, ' ').trim()}>{icon}<span>{title}</span></span>
       {meta && <span className="kol-helper-12 text-meta">{meta}</span>}
       {description && <span className="kol-doc-body text-body">{description}</span>}
     </Link>

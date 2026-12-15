@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import { Button, PopoverSolid, PopoverTypeSettings } from '@kolkrabbi/kol-component'
 
-/* A text layer's Type settings beside its button (kol-fxr's, plan-2026-12-09-fxr-forks-home 3.12): the layer lives
-   here, as a host would hold it; the font carries kerning, ligatures and lining figures */
 const FEATURES = { gsub: new Set(['calt', 'dlig', 'lnum', 'onum']), gpos: new Set(['kern']), names: {} }
 const CASES = [
   { value: 'original', label: '–', tooltip: 'As typed' },

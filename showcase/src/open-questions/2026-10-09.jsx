@@ -2,9 +2,6 @@ import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { Button } from '@kolkrabbi/kol-component'
 
-/* Round 9 — kol-fxr's two held editor-chrome-review items (#14 the transform glyphs, #15 the
- * primary hover), filed 2026-10-09. The hover was built on the recommendation (kol-theme 0.170.0);
- * the glyphs shipped as A (kol-icons 0.34.0), decided on the recommendation for review. */
 export const meta = {
   round: 9,
   date: '2026-10-09',
@@ -15,13 +12,10 @@ export const meta = {
 const cell = 'flex flex-col gap-3 rounded border border-fg-08 p-4'
 const label = 'kol-doc-eyebrow'
 
-/* the set's keyline: 24 box, 1.5 stroke, round caps — a candidate changes only what it names */
 const svg = (body, sw = 1.5) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`
 const box = (x, y, w, h, solid) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1"${solid ? ' fill="currentColor" stroke="none"' : ''} />`
 
-/* ALIGN — A: solid boxes, the bar at 2 · B: outline boxes, the bar at 2.5 with a wider gap.
- * The fault named: the bar and the box share one stroke, so at 16 they smudge into one shape. */
 const ALIGN = {
   'align-horizontal-left':   (s, bw) => `<path d="M4 3V21" stroke-width="${bw}" />${box(7, 5, 13, 5, s)}${box(7, 14, 8, 5, s)}`,
   'align-horizontal-center': (s, bw) => `<path d="M12 2.5V5M12 10V14M12 19V21.5" stroke-width="${bw}" />${box(5, 5, 14, 5, s)}${box(8, 14, 8, 5, s)}`,
@@ -30,7 +24,6 @@ const ALIGN = {
   'align-vertical-center':   (s, bw) => `<path d="M2.5 12H5M10 12H14M19 12H21.5" stroke-width="${bw}" />${box(5, 5, 5, 14, s)}${box(14, 8, 5, 8, s)}`,
   'align-vertical-bottom':   (s, bw) => `<path d="M3 20H21" stroke-width="${bw}" />${box(5, 4, 5, 13, s)}${box(14, 9, 5, 8, s)}`,
 }
-/* B pulls the boxes one unit off the bar so the heavier stroke has air */
 const ALIGN_B = {
   'align-horizontal-left':   `<path d="M3.5 3V21" stroke-width="2.5" />${box(8, 5, 12, 5)}${box(8, 14, 7, 5)}`,
   'align-horizontal-center': `<path d="M12 2.5V4.5M12 10.5V13.5M12 19.5V21.5" stroke-width="2.5" />${box(5, 5, 14, 5)}${box(8, 14, 8, 5)}`,
@@ -40,8 +33,6 @@ const ALIGN_B = {
   'align-vertical-bottom':   `<path d="M3 20.5H21" stroke-width="2.5" />${box(5, 4, 5, 12)}${box(14, 9, 5, 7)}`,
 }
 
-/* FLIP — the fault named: the dashed axis vanishes at 16 and the mirrored halves lose it.
- * A: a solid axis, the halves pulled off it by 2.5 · B: the same, with an arrow across the axis. */
 const FLIP = {
   'flip-horizontal': {
     A: `<path d="M12 3V21" /><path d="M3.5 7L9 12L3.5 17Z" /><path d="M20.5 7L15 12L20.5 17Z" fill="currentColor" />`,
@@ -53,8 +44,6 @@ const FLIP = {
   },
 }
 
-/* ROTATE — the fault named: a short arc reads as a hook. A: a 270° arc, the head on its end ·
- * B: the same arc with a solid head. Counter-clockwise, as `rotate-left` is. */
 const ROTATE = {
   A: `<path d="M12 5A7 7 0 1 0 19 12" /><path d="M16.5 14.5L19 12L21.5 14.5" />`,
   B: `<path d="M12 5A7 7 0 1 0 19 12" /><path d="M16 13L19 9.5L22 13Z" fill="currentColor" stroke-linejoin="round" />`,
@@ -64,7 +53,6 @@ function Raw({ markup, size }) {
   return <span className="inline-flex text-oq-64" style={{ width: size, height: size }} dangerouslySetInnerHTML={{ __html: markup.replace('<svg ', `<svg width="${size}" height="${size}" `) }} />
 }
 
-/* one glyph across the three readings, at the inspector's 16 and the set's 24 */
 function Row({ name, current, a, b }) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_repeat(3,auto)] items-center gap-x-8 gap-y-2">

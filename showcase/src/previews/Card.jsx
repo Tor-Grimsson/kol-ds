@@ -4,10 +4,8 @@ import { MenuMore } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
-/* the three head forms: one title, a tab row, a tab that opens a menu */
 export const variants = ['title', 'tabs', 'menu']
 
-// Inline fixture — open tasks by project and by owner.
 const ROWS = {
   project: [{ label: 'Website', value: 14 }, { label: 'Record', value: 9 }, { label: 'Type foundry', value: 6 }, { label: 'Print', value: 3 }],
   owner: [{ label: 'Tor', value: 21 }, { label: 'Studio', value: 8 }, { label: 'Unassigned', value: 3 }],

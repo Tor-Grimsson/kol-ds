@@ -6,7 +6,6 @@ export const sizes = ['sm', 'xs', 'md']
 
 const SOURCES = [['none', 'Constant'], ['track', 'Keyframes'], ['lfo', 'LFO'], ['mouse', 'Mouse']]
 
-/* fxr's param row: a slider, the dot in the trailing slot; the menu binds the param to a source */
 export default function ParamBindDotPreview({ size = 'sm' }) {
   const [mode, setMode] = useState('none')
   const [v, setV] = useState(40)
@@ -21,7 +20,6 @@ export default function ParamBindDotPreview({ size = 'sm' }) {
   )
 }
 
-/* Index card: one canonical instance. */
 export function Card() {
   return <ParamBindDot bound mode="LFO" label="Opacity" items={[{ label: 'Constant', onClick: () => {} }, { label: 'LFO', checked: true, onClick: () => {} }]} />
 }

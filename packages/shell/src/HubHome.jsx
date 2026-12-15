@@ -81,7 +81,7 @@ import { useTouchPrimary } from './TouchDeviceOverlay.jsx'
  *                                the Hub derives a Tags group from them, so a tag added in the rail filters at once
  * @param {Object}   action       `{ label, onClick }` — the app's one action (New File), the first row of the masthead's round
  *                                button's sheet (2026-10-23; it was a button at the foot); the Hub draws
- *                                the `Button tone="grey" size="md"`, the consumer writes no JSX (shelf's rule)
+ *                                the `Button tone="primary" size="md"`, the consumer writes no JSX (shelf's rule)
  * @param {Array}    views        the view strip (default RECENT · SAVED); rename a set by passing your own,
  *                                e.g. `[…, { value: 'saved', label: 'FAVOURITES' }]` — the VALUES are the
  *                                Hub's (`recent` = the twelve newest · `saved` = every file)
@@ -101,19 +101,14 @@ const HUB_VIEWS = [
   { value: 'saved', label: 'SAVED' },
 ]
 
-/* the signed-out chrome under an intro stage: every child but the stage, and the dock inside AppFloatNav's `contents` wrapper
- * (a `display: contents` box takes no opacity) — held at 0, then faded in 700 ms after 800 ms */
 const CHROME_FADE = {
   hold: '[&>:not([data-hub-stage])]:opacity-0 [&>.contents>*]:opacity-0',
   show: '[&>:not([data-hub-stage])]:transition-opacity [&>:not([data-hub-stage])]:duration-700 [&>:not([data-hub-stage])]:delay-800 '
     + '[&>.contents>*]:transition-opacity [&>.contents>*]:duration-700 [&>.contents>*]:delay-800',
 }
 
-/* RECENT is the newest files — fxr, mirror and monitor each wrote twelve */
 const RECENT_FILES = 12
 
-/* dev-only, once per prop — a Home prop that left with the contract, or anything else unknown. A prop
- * that silently does nothing reads as working code at the call site (the props gate's lesson). */
 const warned = new Set()
 function warnUnknown(unknown) {
   for (const key of Object.keys(unknown)) {
@@ -153,41 +148,18 @@ export default function HubHome({
   walkthrough,
   iconComponent,
   touch,
-  /* AppHub's: the walkthrough's open state, and whether the phone bar's More sheet carries New and Walkthrough */
   touring: touringProp,
   onTouringChange,
   actionsInBar = false,
-  /* SIGNED OUT (HubHomeSignedOut, kol-fxr 2026-10-28, frames A2 · B2 — user: *"we shouldnt see any files until you've
-   * LOGGED-IN. we should rather have something unique to an unlogged experience"*): no catalog, no views, no filters. The
-   * `stage` node lies full-bleed behind the page (fxr's live generator); the mark top-left, alone (48 on a phone, 112 on a
-   * desk); the round `+` top-right opening New File, Walkthrough and Sign in (`signInAction`, AppHub's); the app's `chromes`
-   * as the desk's dock pill bottom-left (PhoneNav `variant="dock"`) — the phone's pill is AppHub's, the chromes with the
-   * rail under More. On by `signedOut`, or by a `stage` with no files. Signed in, nothing here changes. */
   signedOut,
   stage,
   chromes = [],
-  /* what the signed-out dock and its menus (the +'s included) are made of (HubHomeFloatSurface, kol-fxr 2026-10-31 —
-   * *"we can see it first, but I think probably solid"*): AppFloatNav's `solid · glass-dark · glass-light`; solid is today's.
-   * The + itself stays the inverted round button on every surface (HomeDockRound4) */
   surface = 'solid',
   signInAction,
-  /* AppHub's: the signed-in account row (HomeMenuAccountRow, kol-fxr 2026-10-29 — *"here is supposed to be user space as
-   * well"*), the menu's last row */
   accountAction,
-  /* THE APP OWNS ITS ROWS (HubAppOwnsItsRows, kol-fxr 2026-10-29 — *"I dont wanna file every goddamn change"*): each a
-   * function of the Hub's rows, `(defaults) => rows` — keep them and edit, or replace them. Rows keep the Hub's shape
-   * `{ icon, label, onPress, avatar? }` and the Hub still draws them. `menu` is the masthead's round button signed in,
-   * `signedOutActions` the + on the signed-out page. */
   menu,
   signedOutActions,
-  /* SIGN IN OVER HOME (FloatingStyleAndSignInDemos, kol-fxr 2026-10-30, canvas Round 3) — AppHub's, from `signIn.form`:
-   * `{ open, onClose, ...AccountForm's props }`. Signed out and open: on a desk the sign-in column (672, surface-primary)
-   * slides in from the left over Home, the mark stays where it is above it, the rest of Home turns surface-secondary and
-   * the stage slides half the column right (never resized), the + and the nav stay; on a phone the form is the style-B box, centred over the
-   * stage at the 16 gutter, the nav stays. Escape closes it */
   signInForm,
-  /* AppHub's: the whole nav, the desk dock's ··· (the board — the signed-out desk has no rail). A chrome may carry `sub`
-   * `[{ label, icon?, onPress }]`: its rows open above its slot (fxr: Randomiser → Generate, Effects) */
   dockMore,
   ...unknown
 }) {
@@ -199,9 +171,6 @@ export default function HubHome({
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [formOpen]) // eslint-disable-line react-hooks/exhaustive-deps
-  /* THE CHROME WAITS FOR THE BREATH (LoaderAppIntro, kol-fxr 2026-11-01): under an intro stage (GrowthLineStage `intro`)
-   * everything here but the stage starts at opacity 0 and fades in (700 ms) 800 ms into the breath — the stage's
-   * `onIntroBreath`, chained onto its own — then the classes leave, so the sign-in transitions are untouched */
   const reduced = usePrefersReducedMotion()
   const introStage = isValidElement(stage) && !!stage.props.intro
   const [chrome, setChrome] = useState(() => (introStage && !reduced ? 'hold' : null))
@@ -217,18 +186,13 @@ export default function HubHome({
   const touring = touringProp ?? ownTouring
   const setTouring = (v) => { const next = typeof v === 'function' ? v(touring) : v; setOwnTouring(next); onTouringChange?.(next) }
   const close = () => setTouring(false)
-  /* a step's `actions` as DATA `[{ label, onClick }]` — each press closes the walkthrough, then runs the app's handler
-   * (studio-hub's Get started: close, then Create); a function still gets `close` (the old shape), a node is drawn with
-   * the panel's warning */
   const steps = (walkthrough ?? []).map((s) => (
     Array.isArray(s.actions) ? { ...s, actions: s.actions.map((a) => ({ ...a, onClick: () => { close(); a.onClick?.() } })) }
       : typeof s.actions === 'function' ? { ...s, actions: s.actions(close) } : s))
 
-  /* newest first, whatever order the consumer keeps them in */
   const sorted = [...files].sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0))
   const items = view === 'recent' ? sorted.slice(0, RECENT_FILES) : sorted
 
-  /* the ONE mapping — data in, the `app` card's slots out (AppItem.jsx draws the rest) */
   const toCard = (item) => {
     const verbs = {
       ...(onRename && { rename: (name) => onRename(item, name) }),
@@ -250,7 +214,6 @@ export default function HubHome({
       mark: item.mark,
       onNote: onNote ? (text) => onNote(item, text) : undefined,
       onCover: onCover ? (src) => onCover(item, src) : undefined,
-      /* the rail's Files section (FileRailImages, 2026-10-24): the file's images, and the picks and writes over them */
       images: item.images,
       onBack: onBack ? (src) => onBack(item, src) : undefined,
       onImages: onImages ? (next) => onImages(item, next) : undefined,
@@ -260,32 +223,20 @@ export default function HubHome({
     }
   }
 
-  /* the Tags group is derived from the files when they carry tags and no declared group claims the key */
   const tagValues = [...new Set(files.flatMap((f) => f.tags ?? []))]
   const groups = !tagValues.length || filterGroups?.some((g) => g.key === 'tags')
     ? filterGroups
     : [...(filterGroups ?? []), { label: 'Tags', key: 'tags', values: tagValues }]
-  /* a group's `exclusive` is ContentFilters' `mutuallyExclusiveFilters`, by key; the flag itself stays here */
   const exclusive = groups?.filter((g) => g.exclusive).map((g) => g.key)
 
-  /* NEW AND WALKTHROUGH LIVE IN THE MASTHEAD'S ROUND BUTTON (user 2026-10-23: *"New and more should go into a component
-   * like apps/catalog"*): the catalog's inverted full-radius Button in PageHeader's `actions` slot, opening the same sheet
-   * the phone bar's More draws (MenuFloatRows in `.kol-more-sheet`). The foot row it replaces was a row of buttons under the
-   * catalog, hence a bottom pad that read as a clipped last row. With the bar on a phone the bar's More carries both
-   * and the button hides below `md`; with the drawer it stays on every width. */
   const baseActions = [
     ...(action ? [{ label: action.label, icon: 'plus', onPress: action.onClick }] : []),
     ...(steps.length ? [{ label: touring ? 'Close walkthrough' : 'Walkthrough', icon: 'book-open', onPress: () => setTouring((t) => !t) }] : []),
   ]
   const menuDefaults = [...baseActions, ...(accountAction ? [accountAction] : [])]
   const menuActions = typeof menu === 'function' ? menu(menuDefaults) ?? [] : menuDefaults
-  /* with the drawer the button stays on the phone, stepped left of the shell's drawer trigger (fixed top-right, 32 at 12;
-   * the variants gate caught the overlap on editor-hub at 390) */
   const headerMenu = menuActions.length ? <FloatActionMenu actions={menuActions} className={actionsInBar ? 'max-md:hidden' : 'max-md:mr-11'} /> : undefined
 
-  /* the quick links — fxr's chromes, a phone's stack above the rows; a desk never sees them. The stack is fxr's EntryScreen
-   * verbatim (kol-fxr src/editor/mobile/MobileView.jsx): `kol-eyebrow text-body`, `gap-2`, `tone="primary" size="lg"`, the icon
-   * both ends, `SPREAD` (w-full, the inner span spread) — without its card */
   const doors = touch?.doors?.length && (coarse || narrow) ? (
     <div className="flex flex-col gap-6 mb-8" data-hub-doors>
       {touch.label && <span className="kol-eyebrow text-body">{touch.label}</span>}
@@ -301,11 +252,7 @@ export default function HubHome({
     const { open: _o, onClose: _c, ...form } = signInForm ?? {}
     return (
       <div className={`fixed inset-y-0 right-0 left-[var(--kol-shell-rail-width)] overflow-hidden${chrome ? ` ${CHROME_FADE[chrome]}` : ''}`} data-hub-signed-out>
-        {/* the rest of Home turns surface-secondary under an open sign-in column (a desk only) */}
         <div className={`absolute inset-0 bg-surface-secondary transition-opacity duration-300 max-md:hidden ${formOpen ? 'opacity-100' : 'opacity-0'}`} aria-hidden="true" />
-        {/* the column overlays the stage, never resizes it — a stage that sizes to its box would reseed. It SLIDES half the
-          * column right instead, so the growth's centre sits in the middle of the grey that is left (kol-fxr 2026-10-30 — user:
-          * *"when shelf opens, then growth center shifts to center the gray visible area"*) */}
         {stage && <div className={`absolute inset-0 transition-transform duration-300 ${formOpen ? 'md:translate-x-[336px]' : ''}`} aria-hidden="true" data-hub-stage>{introStage
           ? cloneElement(stage, { onIntroBreath: () => { stage.props.onIntroBreath?.(); setChrome((c) => (c === 'hold' ? 'show' : c)) } })
           : stage}</div>}
@@ -319,20 +266,13 @@ export default function HubHome({
             <AccountForm {...form} variant="box" />
           </div>
         )}
-        {/* ONE 64 GUTTER ON A DESK (HubSignedOutGutterAndSeams, kol-fxr 2026-10-29 — user: *"cavnas 'padding' is a bit off"*): the
-          * mark 64 in and 64 down, the + 64 in and 64 down on the mark's line, the dock 64 in and 64 up — the mark sat at 80 and
-          * the + at 72. The phone's values are not part of it */}
         {app.logomark && (
           <div className="absolute z-10 left-4 top-6 w-12 h-12 md:left-16 md:top-16 md:w-28 md:h-28 text-emphasis">
             <VectorLoader src={app.logomark} size="100%" role="img" aria-label={app.name} />
           </div>
         )}
-        {/* the + on the phone too (Round 3: the phone had no way to sign in from Home) — top-right on the mark's line, 16 in
-          * and 24 down; its menu is the floating style, as the dock's sheets are */}
         {outActions.length > 0 && <FloatActionMenu actions={outActions} icon="plus" surface={surface} className="absolute z-10 right-4 top-6 md:right-16 md:top-16" />}
-        {/* over a stage the dock floats: the transport's shadow (HomeDockShadow, kol-fxr 2026-10-31) */}
         {chromes.length > 0 && <AppFloatNav variant="dock" shape="pill" shadow={stage != null} surface={surface} items={chromes.map((c) => ({ id: c.label, label: c.label, icon: c.icon, onPress: c.onPress, sub: c.sub }))} sheetItems={dockMore} />}
-        {/* the walkthrough over the stage, where the catalog's would sit — on the mark's left line */}
         {touring && steps.length > 0 && (
           <div className="absolute inset-x-4 top-24 md:left-16 md:right-auto md:top-52 md:w-[560px]">
             <WalkthroughPanel steps={steps} iconComponent={iconComponent} onClose={close} />
@@ -356,8 +296,6 @@ export default function HubHome({
       views={views}
       view={view}
       onViewChange={setView}
-      /* grid always (the user, 2026-10-09: "it should always default to grid mode"); the list is the preset's —
-       * the app row three across (his 2026-10-22 ruling: "3 columns per row, not one single column") */
       defaultLayout="grid"
       iconComponent={iconComponent}
       walkthrough={steps.length ? { open: touring, steps, onClose: close, iconComponent } : undefined}

@@ -36,26 +36,12 @@ import {
  * }
  */
 
-/* LOCAL COPY (kol-website 2026-10-09, user ruling): this composition was copied from
- * @kolkrabbi/kol-dashboards@0.5.0 so the HEADER can be owned here — the cards, charts and
- * constants still come from the package (shared with chess). What changed from the package:
- * the header is media's pattern (display title · section Dropdown on a phone / tabs at
- * desk · gear), range and host moved into a settings drawer, the milestone ticker is desk-only. */
-
-// =============================================================================
-// Tabs
-// =============================================================================
-
 const TABS = [
   { id: 'site', label: 'Site' },
   { id: 'project', label: 'Project' },
   { id: 'infra', label: 'Infrastructure' },
   { id: 'sessions', label: 'Sessions' },
 ]
-
-// =============================================================================
-// Data transformers
-// =============================================================================
 
 const dailyToSeries = (visits) => [
   { data: visits.map(d => ({ y: d.win })), color: 'var(--kol-palette-green)', fill: true },
@@ -101,10 +87,6 @@ const recentUploadsToRows = (buckets) =>
       date: new Date(f.uploaded).toLocaleDateString(),
     }))
 
-// =============================================================================
-// Table columns
-// =============================================================================
-
 const DEPLOY_COLUMNS = [
   { header: 'Status', accessor: 'state' },
   { header: 'Time', accessor: 'time' },
@@ -125,10 +107,6 @@ const UPLOAD_COLUMNS = [
   { header: 'Date', accessor: 'date' },
 ]
 
-// =============================================================================
-// Deploy status bar
-// =============================================================================
-
 const DeployBar = ({ deploys, milestones = [] }) => {
   if (!deploys || deploys.length === 0) return null
 
@@ -136,11 +114,8 @@ const DeployBar = ({ deploys, milestones = [] }) => {
   const color = DEPLOY_STATE_COLORS[latest.state] || 'var(--kol-palette-blue)'
   const label = DEPLOY_STATE_LABELS[latest.state] || latest.state
 
-  /* TWO BLOCKS ON ONE ROW (user 2026-10-10): the deploy status and the milestone ticker each keep
-   * their own underline, a vertical rule between them — sharing one underline read as one thing. */
   return (
     <div className="flex items-stretch gap-6 kol-helper-12">
-      {/* the left half holds the status; its underline runs only as far as the status does */}
       <div className="flex flex-1 basis-0 min-w-0">
       <div className="flex items-center gap-3 py-1 border-b border-fg-08 min-w-0">
         <div className="flex items-center gap-1.5 shrink-0">
@@ -169,9 +144,6 @@ const DeployBar = ({ deploys, milestones = [] }) => {
 
       {milestones.length > 0 && (
         <>
-          {/* RUNS OFF THE RIGHT EDGE (user 2026-10-10): the underline stops at the cards' edge, the
-            * scroller inside reaches through the page's md:p-6 to the window — clipped on its left,
-            * open on its right */}
           <div className="hidden md:flex flex-1 basis-0 min-w-0 border-b border-fg-08">
           <div className="flex flex-1 min-w-0 -mr-6 items-center gap-4 py-1 text-fg-48 overflow-x-auto scrollbar-none">
             {milestones.slice(0, 6).map((m, i) => (
@@ -189,15 +161,6 @@ const DeployBar = ({ deploys, milestones = [] }) => {
   )
 }
 
-// =============================================================================
-// Timeline bar — milestones are consumer content (injected)
-// =============================================================================
-
-
-// =============================================================================
-// Host summary card — summary object injected (no self-fetch)
-// =============================================================================
-
 const HostSummaryCard = ({ host, label, summary, borderColor }) => {
   if (!host) return null
   const visitors = summary?.visitors ?? '—'
@@ -214,18 +177,12 @@ const HostSummaryCard = ({ host, label, summary, borderColor }) => {
   )
 }
 
-// =============================================================================
-// Site tab
-// =============================================================================
-
 const SiteTab = ({ data, range, host, setHost, allHosts, hostSummaries, mainHost }) => {
   const { visitors, pageviews, session, bounce, dailyVisits, totalVisitsMonth, topPages, topCountries, topHosts, blogPosts, referrers, weeklyTraffic, devices, totalSessions } = data
   const rangeLabel = RANGES.find(r => r.id === range)?.label ?? range
   const visitorsLabel = range === 'today' ? 'Visitors today' : `Visitors (${rangeLabel})`
   const isFiltered = Boolean(host)
 
-  // Right summary card: when a non-main host is filtered, show that host.
-  // Otherwise, show the top-traffic non-main subdomain for comparison.
   const topCompareHost = allHosts.find(h => h.label !== mainHost)?.label
   const rightHost = isFiltered && host !== mainHost ? host : topCompareHost
   const rightLabel = isFiltered && host !== mainHost ? 'Viewing' : 'Top subdomain'
@@ -348,10 +305,6 @@ const SiteTab = ({ data, range, host, setHost, allHosts, hostSummaries, mainHost
   )
 }
 
-// =============================================================================
-// Project tab
-// =============================================================================
-
 export const ProjectTab = ({ data, sanity }) => {
   const t = sanity.types
 
@@ -387,10 +340,6 @@ export const ProjectTab = ({ data, sanity }) => {
     </div></div>
   )
 }
-
-// =============================================================================
-// Infrastructure tab
-// =============================================================================
 
 export const InfraTab = ({ deploys, b2 }) => {
   const totalDeploys = deploys.length
@@ -479,10 +428,6 @@ export const InfraTab = ({ deploys, b2 }) => {
   )
 }
 
-// =============================================================================
-// Sessions tab
-// =============================================================================
-
 export const SessionsTab = ({ data }) => {
   return (
     <div style={{ containerType: 'inline-size' }}><div className="dash-grid">
@@ -493,10 +438,6 @@ export const SessionsTab = ({ data }) => {
     </div></div>
   )
 }
-
-// =============================================================================
-// Main
-// =============================================================================
 
 export default function MetricsDashboard({ data, milestones = [], mainHost }) {
   const [tab, setTab] = useState('site')
@@ -520,9 +461,6 @@ export default function MetricsDashboard({ data, milestones = [], mainHost }) {
   const [settingsOpen, setSettingsOpen] = useState(false)
   const tabOptions = TABS.map(t => ({ value: t.id, label: t.label }))
 
-  /* SHORTCUTS (user 2026-10-13: "shortcuts are missing, or command , for settings"): ⌘, / Ctrl+,
-   * opens the drawer, Esc closes it, 1–4 switch the section. Nothing fires while a field has
-   * focus. Media's `App.jsx` keydown listener is the pattern. */
   useEffect(() => {
     const onKey = (e) => {
       const t = e.target
@@ -540,23 +478,18 @@ export default function MetricsDashboard({ data, milestones = [], mainHost }) {
   const rangeLabel = RANGES.find(r => r.id === range)?.label ?? range
   return (
     <div className="min-h-screen bg-surface-primary text-fg-88 p-3 md:p-6 flex flex-col gap-3">
-      {/* THE HEADER — media's pattern (MediaLibrary's LibraryHeader): the app's display title on the
-        * left; on the right the one choice that changes the page (the section) and the gear. */}
       <header className="flex items-center justify-between gap-4">
         <h1 className="flex items-baseline gap-3 min-w-0">
-          {/* the title goes home (user 2026-10-13: "metrics should go to home") */}
           <a href="https://kolkrabbi.io" className="kol-sans-display-03 text-auto truncate no-underline hover:opacity-80 transition-opacity">METRICS</a>
           {error && <span className="kol-helper-12 text-ui-error truncate">error</span>}
         </h1>
         <div className="flex items-center gap-2 min-w-0">
-          {/* the section is a Dropdown at every width (user 2026-10-13: "can this be a dropdown instead?") — the desk tabs are gone */}
           <Dropdown className="min-w-0 max-w-[45vw]" value={tab} onChange={setTab} options={tabOptions} aria-label="Dashboard section" />
           <Tooltip label="Range and host">
             <IconFrame name="settings-01" variant="primary" size="sm" onClick={() => setSettingsOpen(true)} aria-label="Range and host" />
           </Tooltip>
         </div>
       </header>
-      {/* the meta line — what is showing, then the deploy status */}
       <p className="kol-helper-12 text-fg-48 -mb-1">
         {resolvedMainHost} · {rangeLabel} · {host ?? 'all hosts'}
       </p>

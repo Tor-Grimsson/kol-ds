@@ -8,7 +8,7 @@ import TabsRow from '../molecules/TabsRow.jsx'
 import { PopoverPanel } from '../utilities/Popover.jsx'
 
 /**
- * PopoverStroke — the stroke settings popover (from kol-fxr's `ui/PopoverStroke.jsx`, plan-2026-12-08-ds-owns-the-ui 3.2):
+ * PopoverStroke — The stroke settings popover. the stroke settings popover (from kol-fxr's `ui/PopoverStroke.jsx`, plan-2026-12-08-ds-owns-the-ui 3.2):
  * titled, close; tabs Basic, Dynamic, Brush (the stroke's mode: Dynamic's Frequency, Wiggle and Smoothen; Brush's brush,
  * drawn, its Direction and, for a scatter brush, Gap and Wiggle; a brush hides Style, End points and Join); Style with a
  * line sample; Width profile, the profile drawn, with its flip button; End points (an open path's); Join as three icon
@@ -34,7 +34,6 @@ const styleOption = (s) => ({
   ),
 })
 
-/* a profile drawn: the stroke's outline across the field, mirrored about its centre line */
 function ProfileGlyph({ samples, title }) {
   const W = 104, H = 8, n = samples.length - 1
   const top = samples.map((v, i) => `${((i / n) * W).toFixed(1)} ${(H / 2 - (v * H) / 2).toFixed(2)}`)
@@ -53,7 +52,6 @@ const PRESET_SAMPLES = {
 }
 const PRESET_WORDS = { uniform: 'Uniform', taper: 'Taper', lens: 'Lens', custom: 'Custom' }
 
-/* END POINTS: each end drawn as a line with its end, the start's turned to face left */
 const END_WORDS = { none: 'None', 'line-arrow': 'Line arrow', 'triangle-arrow': 'Triangle arrow', 'reversed-triangle': 'Reversed triangle', 'circle-arrow': 'Circle arrow', 'diamond-arrow': 'Diamond arrow', round: 'Round', square: 'Square' }
 const END_GLYPH = {
   none: null,
@@ -73,7 +71,7 @@ function EndGlyph({ end, start }) {
     </svg>
   )
 }
-/** EndPointSelect — one end's dropdown: the field shows the drawing, the list the drawing and its word. */
+/** EndPointSelect — One line end's dropdown. one end's dropdown: the field shows the drawing, the list the drawing and its word. */
 export function EndPointSelect({ end, start = false, onChange, className = '' }) {
   return (
     <Dropdown fused={false} ariaLabel={start ? 'Start point' : 'End point'} value={end}
@@ -81,7 +79,6 @@ export function EndPointSelect({ end, start = false, onChange, className = '' })
       onChange={onChange} className={`[&_[data-end-word]]:hidden ${className}`} />
   )
 }
-/* the start and end, side by side */
 function EndPointsPair({ ends, onChange }) {
   return (
     <div className="grid min-w-0 flex-1 grid-cols-2 gap-2" data-end-points>
@@ -93,7 +90,6 @@ function EndPointsPair({ ends, onChange }) {
 
 const JOINS = [['miter', 'join-miter', 'Miter'], ['round', 'join-round', 'Round'], ['bevel', 'join-bevel', 'Bevel']]
 
-/* BRUSHES: each drawn as the stroke draws it, along a line across the field */
 const BRUSH_WORDS = { taper: 'Taper', blob: 'Blob', ribbon: 'Ribbon', chisel: 'Chisel', dot: 'Dot', dash: 'Dash', cross: 'Cross', leaf: 'Leaf' }
 function BrushGlyph({ brush, body }) {
   const W = 104, H = 8

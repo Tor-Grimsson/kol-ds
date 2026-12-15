@@ -3,7 +3,6 @@ import JackSocket from '../indicators/JackSocket.jsx'
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import PanelKnob from '../value/Knob.jsx'
 
-/* fxr's `parametric/CvKnob.jsx`: a CV jack beside its knob */
 function CvKnob({ port, moduleId, active, signalRef, value, onChange, label, min, max, bipolar, variant, labelMinWidth, jackSize = 'sm', direction = 'horizontal', defaultValue, jackComponent, iconComponent, knobComponent: Knob }) {
   const vertical = direction === 'vertical'
   return (
@@ -13,10 +12,6 @@ function CvKnob({ port, moduleId, active, signalRef, value, onChange, label, min
     </div>
   )
 }
-
-/* THE RUTTETRA MODULE'S FACE, from kol-fxr's `src/monitor/modules/math/RuttEtraModule.jsx` (`RuttEtraPanel`; kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the engine,
- * the state and the patching. */
 
 /**
  * ModuleRuttEtra — The body of the RuttEtra module. Scan processor (Rutt/Etra 1972, the Vasulka instrument). Luminance displaces scanlines vertically: bright areas push their line up. CHAINABLE: any signal in → displaced scanline POINTS out. The internal low-res rasterize + luma sample is an implementation detail (ARCHITECTURE §1); the wire protocol sees vectors on both sides. Design doc: .kol/llm-plan/09-rutt-etra-dev.md 10HP 3U, math category.

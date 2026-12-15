@@ -2,9 +2,20 @@
 
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
-- **Real-world usages found:** 0 across 0 files in 0 apps
-- **Weighted inbound:** 0★ across 0 edges
-- **Used in:** — (no consumer usage found)
+- **Family:** Core
+- **Tags:** `family/core` `used-by/kol-website`
+- **Real-world usages found:** 1 across 1 files in 1 apps
+- **Weighted inbound:** 3★ across 1 edges — 1×3★
+- **Used in:** kol-website
+- **Drawn by:** MediaInspector, SettingsSections, which reach kol-atlas, kol-branding, kol-fxr, kol-hq, kol-mirror, kol-monitor
+
+## Who depends on this
+
+Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is removed; a 3★ dependent loses one element.
+
+| ★ | uses | file |
+|---|---|---|
+| 3 | 1 | `kol-website/apps/media/src/App.jsx` |
 
 ## Import
 
@@ -12,4 +23,10 @@
 import { SettingsChoice } from '@kolkrabbi/kol-component'
 ```
 
-_No consumer usage mined yet — component is published but unused across the scanned apps._
+## Real usage
+
+From `kol-website/apps/media/src/App.jsx`:
+
+```jsx
+<SettingsChoice options={STYLE_OPTIONS} value={style} onChange={setStyle} />
+```

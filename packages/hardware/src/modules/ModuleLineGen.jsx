@@ -1,12 +1,8 @@
 import LabeledJack from '../indicators/LabeledJack.jsx'
 import { ModuleKnob, ModuleIconSelect } from './ModuleGeneratorsParts.jsx'
 
-/* THE LINEGEN MODULE'S FACE, from kol-fxr's `src/monitor/modules/generators/LineGenModule.jsx` (`LineGenPanel`;
- * kol-ds-ui plan-2026-12-09-fxr-forks-home 4.4). The body only: the consumer lays it in its `ModuleFrame` and keeps the
- * engine, its state and the patch wiring (`jack`, its wired jack). */
-
 /**
- * ModuleLineGen — The body of the LineGen module: the shape keys, frequency, density and speed knobs each with a CV
+ * ModuleLineGen — The LineGen module's body. The body of the LineGen module: the shape keys, frequency, density and speed knobs each with a CV
  * jack, the out jack.
  *
  * @param {ElementType} jack  the consumer's wired jack

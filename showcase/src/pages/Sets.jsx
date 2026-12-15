@@ -8,8 +8,6 @@ import {
  * an app-like thing you drop in whole. Same landing machine as /blocks
  * (CollectionLanding), different data.
  */
-/* The package families left for the package pages (2026-09-30, the library taxonomy) — a set
- * that is only one package's components is that package's page. */
 export default function Sets() {
   return (
     <CollectionLanding

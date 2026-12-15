@@ -72,7 +72,6 @@ export default function RailSection({
   defaultCollapsed = false,
   onNavigate,
   icon: IconComponent = IconLoader,
-  /* a leading glyph for the group, between the caret and the label (rail icons, 2026-10-01) */
   glyph,
   children,
 }) {
@@ -81,55 +80,31 @@ export default function RailSection({
   const isCollapsed = isControlled ? collapsed : internal
   const toggle = isControlled ? onToggle : () => setInternal((c) => !c)
 
-  /* The step decides the class. This is the single line that used to live at
-   * four call sites in two rails, spelled differently at each. */
-  /* L1 is the rail's section label (5.2, 2026-12-09: KOL's label type, not the uppercase mono eyebrow); L2 is drawn
-   * by NavRow below and wears no class of its own */
   const headerClass = 'shell-rail-label kol-ui-label'
 
-  /* A static header is not a button and must not claim to be one. It still
-   * wears the same box — `.shell-sidebar-label` shares L1's rule. */
   const staticClass = 'shell-rail-label kol-ui-label'
 
-  /* L2 only. At L1 the caret is not drawn (user ruling) — the row is still the
-   * toggle, so the affordance exists, it just isn't a glyph. */
   const chevron = level === 2 && collapsible && IconComponent ? (
     <IconComponent
       name="chevron-right"
-      size={16}
+      size="var(--kol-app-chev-sm)"
       className={`shrink-0 transition-transform ${isCollapsed ? '' : 'rotate-90'}`}
     />
   ) : null
 
-  /* THE COUNT. L2 always carries its own. L1 carries one ONLY while folded
-   * (2026-09-28): open, the groups inside show their tallies and a second one
-   * on the eyebrow is noise (the 2026-08-01 ruling's point, kept); folded,
-   * there is nothing else on screen to say the category holds anything. */
   const hasCount = count !== undefined && count !== null
   const countNode = level === 2 && hasCount
     ? count
     : level === 1 && collapsible && isCollapsed && hasCount
       ? <span className="text-subtle">({count})</span>
       : null
-  /* L1 draws no chevron (fxr's docs rail): the label is the toggle */
   const l1State = null
 
-  /* L1 EYEBROW IS ONE GESTURE (user ruling 2026-08-09, repealing the
-   * 2026-08-01 label-door at L1): the whole row toggles BOTH ways — a label
-   * link never collapses, and the text is most of the perceived target, so
-   * the eyebrow felt expand-only. A category's door lives in the header tabs.
-   * L2 keeps the split (2026-08-02 ruling): its label is a chapter's only
-   * door to the landing page, and the chevron marks the toggle. */
-  /* L1 JOINS L2 (2026-09-30, user: every label opens its home — *"components from the top and
-   * components go to the same components home"*; reverses the 2026-08-09 pure-toggle eyebrow). */
   const labelNode = to ? (
-    /* The label navigates; the rest of the row toggles. stopPropagation keeps
-     * one click from doing both. */
     <Link
       to={to}
       className="truncate"
       onClick={(e) => {
-        /* the label opens the page, the chevron folds (audit § Homes) */
         e.stopPropagation()
         if (onNavigate) onNavigate(e)
       }}
@@ -142,10 +117,7 @@ export default function RailSection({
 
   const inner = (
     <>
-      {/* the label truncates like a row does (W4, 2026-09-30: long set names wrapped to two lines) */}
       <span className="flex items-center gap-2 min-w-0">
-        {/* THE CHEVRON TRAILS (plan-2026-12-08-ds-owns-the-ui 4.6, 2026-12-09: fxr's docs rail, his screenshot): the row
-          * opens with its glyph and label, and ends with a plain count and the chevron */}
         {glyph}
         {labelNode}
       </span>
@@ -157,13 +129,10 @@ export default function RailSection({
     </>
   )
 
-  /* L2 IS A NavRow (5.2): the glyph, the label (its own link), a plain count, the chevron at the right. A div, because
-   * the label may be a Link and an anchor inside a button is invalid markup */
   if (level === 2) {
     if (!collapsible && to) return <NavRow href={to} linkComponent={Link} icon={glyph} label={label} count={hasCount ? count : undefined} onClick={onNavigate} />
     return (
       <div>
-        {/* the wrapper is the hook a rail's stylesheet takes (the right rail draws no group rows) */}
         <div className="shell-rail-group">
           <NavRow as="div" role={collapsible ? 'button' : undefined} tabIndex={collapsible ? 0 : undefined} aria-expanded={collapsible ? !isCollapsed : undefined}
             icon={glyph} label={labelNode} count={hasCount ? count : undefined} trailing={chevron} className={collapsible ? 'cursor-pointer' : ''}
@@ -176,12 +145,6 @@ export default function RailSection({
   }
 
   if (!collapsible) {
-    /* A step with nothing to expand is not a section — it is a row that goes
-     * somewhere. It used to render as a header anyway: a chevron rotating over
-     * an empty body that never navigated, so "Icons" and "Components" did
-     * nothing when clicked. With `to` the WHOLE row is the link (the label
-     * alone would leave the rest of the row dead), and `inner` keeps the caret
-     * column as space so it shares a left edge with its expandable siblings. */
     if (to) {
       return (
         <Link to={to} className={staticClass} onClick={onNavigate}>
@@ -200,9 +163,6 @@ export default function RailSection({
     )
   }
 
-  /* A div with role=button, not a <button>, because the label may be a Link —
-   * an anchor inside a button is invalid markup. The keyboard handler restores
-   * what the removed chevron button used to provide. */
   return (
     <div>
       <div

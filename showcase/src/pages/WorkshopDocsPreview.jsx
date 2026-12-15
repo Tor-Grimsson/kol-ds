@@ -3,8 +3,6 @@ import { ShellLayout, TagModeProvider, DocumentationReader } from '@kolkrabbi/ko
 import { buildInventory } from '@kolkrabbi/kol-workshop/engine'
 import { KolkrabbiWordmark, WorkshopWordmark } from '../lib/marks.jsx'
 
-/* Live dogfood of @kolkrabbi/kol-workshop — the real shell + docs viewer fed
- * showcase-local sample markdown via the content-injection seam. */
 const modules = import.meta.glob('./workshop-sample/*.md', { eager: true, query: '?raw', import: 'default' })
 const inventory = buildInventory(modules)
 
