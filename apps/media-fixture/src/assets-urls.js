@@ -25,7 +25,6 @@ import f_tt_04_jpg from './assets/tt-04.jpg?url'
 import f_tt_05_jpg from './assets/tt-05.jpg?url'
 import f_tt_06_jpg from './assets/tt-06.jpg?url'
 import f_tt_07_jpg from './assets/tt-07.jpg?url'
-import f_PPRightGrotesk_Fine_woff2 from './assets/PPRightGrotesk-Fine.woff2?url'
 import f_TGRotVF_ttf from './assets/TGRotVF.ttf?url'
 import f_credits_txt from './assets/credits.txt?url'
 import f_hls_segment_000_ts_bin from './assets/hls/segment_000.ts.bin?url'
@@ -69,7 +68,6 @@ const URLS = {
   'tt-05.jpg': f_tt_05_jpg,
   'tt-06.jpg': f_tt_06_jpg,
   'tt-07.jpg': f_tt_07_jpg,
-  'PPRightGrotesk-Fine.woff2': f_PPRightGrotesk_Fine_woff2,
   'TGRotVF.ttf': f_TGRotVF_ttf,
   'credits.txt': f_credits_txt,
   'hls/segment_000.ts.bin': f_hls_segment_000_ts_bin,

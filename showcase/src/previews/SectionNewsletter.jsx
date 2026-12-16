@@ -1,5 +1,7 @@
 import { SectionNewsletter } from '@kolkrabbi/kol-component'
 
+export const frame = 460
+
 export const stage = 'full'
 
 export default function SectionNewsletterPreview() {

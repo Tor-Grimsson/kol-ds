@@ -31,7 +31,7 @@ From `kol-fxr/src/editor/shell/windows/WindowSettings.jsx`:
 
 ```jsx
 <HubSettingsRail frame="window" open onClose={onClose} title={title} tab={tab} onTabChange={setTab}
-      sections={[...(user ? [PROFILE] : []), ...data]} shortcuts={shortcuts} app={APP} onReset={resetTo(defaults)} />
+      account={user ? { content: <Profile />
 ```
 
 From `kol-website/apps/web/src/components/workshop/shell/ShellLayout.jsx`:

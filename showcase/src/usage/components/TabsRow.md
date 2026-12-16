@@ -5,8 +5,8 @@
 - **Family:** Editor
 - **Tags:** `family/editor` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
 - **Origin:** `kol-fxr/src/editor/shell/windows/WindowFrame.jsx#L11-L40`
-- **Real-world usages found:** 34 across 26 files in 7 apps
-- **Weighted inbound:** 80★ across 26 edges — 2×4★ · 24×3★
+- **Real-world usages found:** 33 across 25 files in 7 apps
+- **Weighted inbound:** 77★ across 25 edges — 2×4★ · 23×3★
 - **Used in:** kol-atlas, kol-branding, kol-chess, kol-fxr, kol-mirror, kol-monitor, kol-website
 - **Drawn by:** AppFloatNav, CatalogLibrary, CatalogSearch, ChartHead, CommandOverlay, DeckScreenChrome, DeckSections, DocsCopyPage, DocsHome, DocsSearchField, DocsTopRail, DocumentHeader and 52 more, which reach kol-foundry, kol-hq
 
@@ -28,7 +28,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/LayoutType.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/lab/ModalLab.jsx` |
 | 3 | 1 | `kol-chess/src/PageHeader.jsx` |
-| … | | _14 more_ |
+| … | | _13 more_ |
 
 ## Import
 
@@ -37,19 +37,6 @@ import { TabsRow } from '@kolkrabbi/kol-component'
 ```
 
 ## Real usage
-
-From `kol-website/apps/record/src/pages/Dashboard.jsx`:
-
-```jsx
-<TabsRow
-        className="mb-8"
-        ariaLabel="Dashboard"
-        value={tab}
-        onChange={selectTab}
-        tabs={TABS.map((t) => {
-          const n = tabCount(t.id, board)
-          return { id: t.id, label: n > 0 ? <>{t.label}<span className="text-meta ml-1.5">{n}</span></>
-```
 
 From `kol-atlas/apps/workspace/src/components/Sheet.jsx`:
 
@@ -73,4 +60,10 @@ From `kol-fxr/src/editor/labs/Params.jsx`:
 
 ```jsx
 <TabsRow variant="track" className="w-full" tabs={OFF_ON} value={on ? 'on' : 'off'} onChange={(v) => onChange(v === 'on')} />
+```
+
+From `kol-mirror/src/components/hall-of-mirrors/ExpressionReference.jsx`:
+
+```jsx
+<TabsRow tabs={FOLD_TABS} value={tab} onChange={setTab} />
 ```

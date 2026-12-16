@@ -27,5 +27,5 @@ import { IconButtonSelect } from '@kolkrabbi/kol-hardware'
 From `kol-fxr/src/monitor/modules/parametric/IconSelect.jsx`:
 
 ```jsx
-<IconButtonSelect iconComponent={Icon} {...props} />
+<IconButtonSelect iconComponent={IconLoader} {...props} />
 ```

@@ -1,6 +1,8 @@
 import { StudioDetail } from '@kolkrabbi/kol-shell'
 import { VOYAGER } from 'layouts-fixture'
 
+export const frame = 740
+
 export const stage = 'full'
 
 export default function StudioDetailPreview() {

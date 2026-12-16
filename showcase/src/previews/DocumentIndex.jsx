@@ -1,6 +1,8 @@
 import { DocumentIndex } from '@kolkrabbi/kol-framework'
 import { TABS, assetUrl } from 'layouts-fixture/atlas'
 
+export const frame = 800
+
 export const stage = 'full'
 
 const MEDIA = TABS.find((t) => t.id === 'media')

@@ -4,8 +4,8 @@
 - **Category:** atoms
 - **Family:** Core
 - **Tags:** `family/core` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-hq` `used-by/kol-website`
-- **Real-world usages found:** 310 across 125 files in 6 apps
-- **Weighted inbound:** 420★ across 125 edges — 12×5★ · 21×4★ · 92×3★
+- **Real-world usages found:** 302 across 123 files in 6 apps
+- **Weighted inbound:** 413★ across 123 edges — 12×5★ · 20×4★ · 91×3★
 - **Used in:** kol-atlas, kol-branding, kol-chess, kol-foundry, kol-hq, kol-website
 - **Drawn by:** CategoryPage, DocsCards, DocumentationReader, ExhibitLinkCard, ExhibitSidebar, ExitPreview, PageHero, RailFind, ResultRow, ShellContentWidthContext, ShellFullHeightContext, ShellLayout and 10 more, which reach kol-fxr, kol-mirror
 
@@ -27,7 +27,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 5 | 3 | `kol-foundry/tg-tools/kol-typelab/_ref/prototypo/app/scripts/components/library/library-list.components.jsx` |
 | 5 | 3 | `kol-website/apps/web/src/routes/NotFound.jsx` |
 | 5 | 3 | `kol-website/apps/web-cli/src/versions/f/index.jsx` |
-| … | | _113 more_ |
+| … | | _111 more_ |
 
 ## Import
 

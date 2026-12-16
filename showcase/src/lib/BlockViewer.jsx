@@ -4,21 +4,10 @@ import { Button } from '@kolkrabbi/kol-component'
 import PreviewCard, { ToolbarDivider } from './PreviewCard.jsx'
 
 /**
- * BlockViewer — the /blocks stage BODY. Device breakpoints, a resizable frame,
- * and a preview iframe pointed at the bare /blocks/preview/:slug route, so the
- * block's OWN responsive breakpoints fire at the frame width.
- *
- * It used to be a second card: its own frame, seam, radius, tab bar and code
- * renderer, all diverging from PreviewCard's. The chrome now comes from
- * PreviewCard and this file keeps only what is genuinely different — the
- * iframe, the device presets and the drag handle. Everything the two cards
- * disagreed about is settled in one place instead of two.
- *
- * Sizing follows shadcn: desktop = the preview fills the card flush, no dot
- * background. Tablet/mobile = the frame anchors LEFT, the dot-grid off-canvas
- * area shows on the right, and a drag handle on the frame's right edge resizes
- * it freely (pointer events; iframe pointer-events are cut while dragging so it
- * can't swallow the drag).
+ * BlockViewer — the stage for a layout-sized preview: device breakpoints, a resizable frame, and an
+ * iframe on the preview's bare route, so the part's own viewport breakpoints fire at the frame width.
+ * Modules and sets pass their entry and route; a component preview that exports `frame` comes here
+ * through PreviewSwitch, with its `frame` as the frame's height and the picked axes in the address.
  */
 
 const DEVICES = [
@@ -43,7 +32,18 @@ function IconBtn({ icon, label, active, onClick, href }) {
   return <Button {...btn} onClick={onClick} aria-pressed={active} />
 }
 
-export default function BlockViewer({ entry, previewBase = '/modules/preview', srcDir = 'blocks' }) {
+const frameQuery = (entry, knobs) => {
+  if (!entry.frame || !knobs) return ''
+  const { variant, tone, size, align, state, look, all, ground } = knobs
+  const q = new URLSearchParams()
+  for (const [key, value] of Object.entries({ variant, tone, size, align, state, ...look })) if (value != null) q.set(key, value)
+  if (all) q.set('all', '1')
+  if (ground) q.set('ground', ground)
+  const s = q.toString()
+  return s ? `?${s}` : ''
+}
+
+export default function BlockViewer({ entry, previewBase = '/modules/preview', srcDir = 'blocks', cap = 'shell' }) {
   const [device, setDevice] = useState('desktop')
   const [width, setWidth] = useState('100%')
   const [reloadKey, setReloadKey] = useState(0)
@@ -59,7 +59,8 @@ export default function BlockViewer({ entry, previewBase = '/modules/preview', s
     return () => ro.disconnect()
   }, [])
 
-  const previewPath = `${previewBase}/${entry.key}`
+  const key = entry.key ?? entry.name
+  const frameH = typeof entry.frame === 'number' ? entry.frame : FRAME_H
   const isDesktop = width === '100%'
 
   const handleW = isDesktop ? 0 : 16
@@ -99,7 +100,9 @@ export default function BlockViewer({ entry, previewBase = '/modules/preview', s
     } catch {   }
   }
 
-  const actions = (tab) => (
+  const actions = (tab, knobs) => {
+    const previewPath = `${previewBase}/${key}${frameQuery(entry, knobs)}`
+    return (
     <>
       {tab === 'preview' && (
         <>
@@ -121,12 +124,13 @@ export default function BlockViewer({ entry, previewBase = '/modules/preview', s
         onClick={copySource}
         title="Copy the block source"
       >
-        {copied ? 'copied' : `${srcDir}/${entry.key}.jsx`}
+        {copied ? 'copied' : `${srcDir}/${key}.jsx`}
       </Button>
     </>
-  )
+    )
+  }
 
-  const renderBody = () => (
+  const renderBody = (knobs) => (
     <div
       ref={bodyRef}
       className="flex items-stretch overflow-hidden"
@@ -136,19 +140,19 @@ export default function BlockViewer({ entry, previewBase = '/modules/preview', s
         className={`overflow-hidden bg-surface-primary ${isDesktop ? '' : 'rounded-r-[var(--kol-radius-sm)] border-r border-oq-08'} ${dragging ? '' : 'transition-[width] duration-200 ease-out'}`}
         style={{
           ...(bodyW
-            ? { width: Math.round(frameW * scale), height: Math.round(FRAME_H * scale) }
-            : { width: '100%', height: FRAME_H }),
+            ? { width: Math.round(frameW * scale), height: Math.round(frameH * scale) }
+            : { width: '100%', height: frameH }),
         }}
       >
         <iframe
           key={reloadKey}
-          src={previewPath}
-          title={entry.title}
+          src={`${previewBase}/${key}${frameQuery(entry, knobs)}`}
+          title={entry.title ?? entry.name}
           loading="lazy"
           className={`block border-0 ${dragging ? 'pointer-events-none' : ''}`}
           style={{
             width: frameW,
-            height: FRAME_H,
+            height: frameH,
             transform: scale === 1 ? undefined : `scale(${scale})`,
             transformOrigin: 'top left',
           }}
@@ -171,7 +175,7 @@ export default function BlockViewer({ entry, previewBase = '/modules/preview', s
   return (
     <PreviewCard
       entry={entry}
-      cap="shell"
+      cap={cap}
       description={entry.description}
       actions={actions}
       renderBody={renderBody}

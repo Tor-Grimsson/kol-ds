@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { ContentItem, TabsRow } from '@kolkrabbi/kol-component'
 
+export const frame = 380
+
 export const stage = 'lg'
 
 const S = { title: 'Kolkrabbi Identity', date: '15 Aug 2026', size: '2.4 MB' }

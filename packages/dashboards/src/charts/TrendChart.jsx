@@ -67,12 +67,12 @@ export default function TrendChart({ metric, series, loading, unit, period, onPi
       <svg width={w} height={height} className={`block overflow-visible ${filling ? 'absolute inset-0' : ''}`}>
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={LABEL_W} x2={LABEL_W + plotW} y1={y(t)} y2={y(t)} stroke="var(--kol-fg-08)" />
-            <text x={0} y={y(t) + 4} className="kol-helper-10" fill="var(--kol-fg-48)">{tickFmt(t)}</text>
+            <line x1={LABEL_W} x2={LABEL_W + plotW} y1={y(t)} y2={y(t)} stroke="var(--kol-kolbox-line, var(--kol-fg-08))" />
+            <text x={0} y={y(t) + 4} className="kol-dash-text kol-dash-text--sm" fill="var(--kol-ui-meta-ink, var(--kol-fg-48))">{tickFmt(t)}</text>
           </g>
         ))}
         {cur && cur.buckets.map((b, i) => (i % xEvery === 0 ? (
-          <text key={b} x={x(i)} y={height - 6} textAnchor="middle" className="kol-helper-10" fill="var(--kol-fg-48)">{formatTick(b, unit)}</text>
+          <text key={b} x={x(i)} y={height - 6} textAnchor="middle" className="kol-dash-text kol-dash-text--sm" fill="var(--kol-ui-meta-ink, var(--kol-fg-48))">{formatTick(b, unit)}</text>
         ) : null))}
         {prev && <path d={line(prev.values.slice(0, n))} fill="none" stroke={color} strokeOpacity="0.35" strokeWidth="1.5" />}
         {multi && n > 0 && multi.map((m) => (

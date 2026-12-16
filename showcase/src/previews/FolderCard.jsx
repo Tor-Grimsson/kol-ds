@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { FolderCard } from '@kolkrabbi/kol-component'
 
+export const frame = 200
+
 const COVER = '/samples/photos/'
 
 export default function FolderCardPreview() {

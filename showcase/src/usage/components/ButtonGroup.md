@@ -5,10 +5,10 @@
 - **Family:** Core
 - **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-website`
 - **Origin:** `kol-monorepo/packages/ui/src/molecules/ButtonGroup.jsx#L1-L51`
-- **Real-world usages found:** 36 across 21 files in 4 apps
-- **Weighted inbound:** 65★ across 21 edges — 2×4★ · 19×3★
+- **Real-world usages found:** 35 across 20 files in 4 apps
+- **Weighted inbound:** 62★ across 20 edges — 2×4★ · 18×3★
 - **Used in:** kol-branding, kol-foundry, kol-fxr, kol-website
-- **Drawn by:** AlignmentGrid, CatalogLibrary, CatalogSearch, CompareGrid, EditBar, EffectBody, EffectChips, EffectSourceCard, EndPointSelect, EnvelopeGenerator, EnvelopeModeToggle, FontBar and 41 more, which reach kol-atlas, kol-hq, kol-mirror, kol-monitor
+- **Drawn by:** AlignmentGrid, BrowseBar, BrowseControls, CompareGrid, EditBar, EffectBody, EffectChips, EffectSourceCard, EndPointSelect, EnvelopeGenerator, EnvelopeModeToggle, FontBar and 41 more, which reach kol-atlas, kol-hq, kol-mirror, kol-monitor
 
 ## Who depends on this
 
@@ -27,8 +27,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-branding/packages/kol-resume/src/pages/CoverLetter.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/labs/Generate.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/labs/Params.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/pages/Home.jsx` |
-| … | | _9 more_ |
+| 3 | 1 | `kol-fxr/src/editor/shell/properties/AutoLayout.jsx` |
+| … | | _8 more_ |
 
 ## Import
 
@@ -69,7 +69,7 @@ From `kol-fxr/src/editor/labs/Generate.jsx`:
           <Button tone="accent" className="flex-1" onClick={roll}>Randomize</Button>
           <Button onClick={reset}>Reset</Button>
         </ButtonGroup>
-      </ControlSection>
+      </LabeledControlSection>
     </>
 ```
 

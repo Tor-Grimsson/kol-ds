@@ -1,5 +1,7 @@
 import { Button, SectionSplit } from '@kolkrabbi/kol-component'
 
+export const frame = 800
+
 export const variants = ['right', 'left', 'center', 'top', 'bottom', 'fill']
 export const stage = 'full'
 

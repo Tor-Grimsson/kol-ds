@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Button, ButtonGroup, ContentCard, Dropdown, Menu, Table, TabsRow, Tooltip } from '@kolkrabbi/kol-component'
+import { Button, ContentCard, Dropdown, Menu, Table, TabsRow, Tooltip } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import CatalogGrid from './CatalogGrid.jsx'
+import { BrowseControls } from './BrowseControls.jsx'
 
 /* taxonomy-ok: organism, a whole page's content: the results of a search with its tabs, filters, order and listing */
 /**
@@ -44,12 +45,12 @@ function Filters({ filters, room }) {
   return (
     <>
       {shown.map((f) => (
-        <Dropdown key={f.id} fused={false} size="sm" className="max-w-56" ariaLabel={`${f.label}: ${f.value}`} value={f.on ? `${f.label}: ${f.value}` : f.value} options={[]}
+        <Dropdown key={f.id} fused={false} tone="primary" size="sm" className="max-w-56" ariaLabel={`${f.label}: ${f.value}`} value={f.on ? `${f.label}: ${f.value}` : f.value} options={[]}
           menu={({ anchor, open: now, onClose }) => now && <FilterMenu filter={f} anchor={anchor} onClose={onClose} />} data-search-result-filter={f.id} />
       ))}
       {folded.length > 0 && (
         <span ref={fold} className="inline-flex" data-search-filters-fold>
-          <Dropdown fused={false} size="sm" ariaLabel="Filters" value={on ? `Filters (${on})` : 'Filters'} options={[]}
+          <Dropdown fused={false} tone="primary" size="sm" ariaLabel="Filters" value={on ? `Filters (${on})` : 'Filters'} options={[]}
             menu={({ anchor, open: now, onClose }) => (
               <Menu anchor={anchor} open={now} onClose={onClose} aria-label="Filters" minWidth={200} onSelect={(r) => setOpen(r.value)}
                 groups={[folded.map((f) => ({ label: f.label, value: f.id, shortcut: f.on ? f.value : undefined }))]} />
@@ -139,22 +140,13 @@ export default function CatalogSearch({
         </div>
         <div className="flex min-w-0 shrink-0 items-center gap-2 max-md:flex-wrap">
           {filters.length > 0 && <Filters filters={filters} room={room} />}
-          {sorts.length > 1 && (
-            <Dropdown fused={false} size="sm" ariaLabel="Sort" value={now?.label} options={[]}
-              menu={({ anchor, open, onClose }) => (
-                <Menu anchor={anchor} open={open} onClose={onClose} aria-label="Sort" minWidth={160} onSelect={(r) => r.run()}
-                  groups={[
-                    { title: 'Sort by', rows: sorts.map((s) => ({ label: s.label, check: s.value === now?.value, run: () => { if (s.value !== now?.value) onSort(s.value, s.orders?.[0][0] ?? 'asc') } })) },
-                    ...(now && now.value !== 'relevance' ? [{ title: 'Order', rows: (now.orders ?? [['asc', 'A-Z'], ['desc', 'Z-A']]).map(([d, label]) => ({ label, check: d === dir, run: () => onSort(now.value, d) })) }] : []),
-                  ]} />
-              )} />
-          )}
-          {!listing && (
-            <ButtonGroup layout="joined" variant="icons" options={[
-              { icon: 'grid', ariaLabel: 'Grid view', pressed: shownView === 'grid', onPress: () => onView('grid') },
-              { icon: 'list-bullet', ariaLabel: 'List view', pressed: shownView === 'list', onPress: () => onView('list') },
-            ]} />
-          )}
+          <BrowseControls view={shownView} onView={listing ? undefined : onView}
+            sort={sorts.length > 1 ? {
+              value: now?.value, options: sorts.map((s) => ({ value: s.value, label: s.label })), dir,
+              onChange: (v) => onSort(v, sorts.find((s) => s.value === v)?.orders?.[0][0] ?? 'asc'),
+              orders: now && now.value !== 'relevance' ? now.orders ?? [['asc', 'A-Z'], ['desc', 'Z-A']] : null,
+              onDir: (d) => onSort(now.value, d),
+            } : undefined} />
         </div>
       </div>
       {status === 'failed' && (

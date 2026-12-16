@@ -1,5 +1,7 @@
 import { SectionCards, Button } from '@kolkrabbi/kol-component'
 
+export const frame = 800
+
 export const stage = 'full'
 
 const gradient = (from, to) =>

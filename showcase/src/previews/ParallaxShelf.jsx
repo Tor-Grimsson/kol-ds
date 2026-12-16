@@ -1,5 +1,7 @@
 import { ParallaxShelf } from '@kolkrabbi/kol-content'
 
+export const frame = 740
+
 export const stage = 'full'
 
 const cover = (label, bg, fg) =>

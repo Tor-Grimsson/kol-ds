@@ -37,7 +37,7 @@ const familyRows = [
   { token: '--kol-font-family-sans-tight',   role: 'Sans display (01–04)',            cut: 'TG Rot Tight' },
   { token: '--kol-font-family-sans-narrow',  role: 'Sans top headings (H1–H2, prose)', cut: 'TG Rot Narrow' },
   { token: '--kol-font-family-sans-compact', role: 'Sans mid (H2–H6, prose lede)',    cut: 'TG Rot Compact' },
-  { token: '--kol-font-family-mono',         role: 'Mono everything',                 cut: 'JetBrains Mono' },
+  { token: '--kol-font-family-mono',         role: 'Mono everything',                 cut: 'TG Rot Mono' },
 ]
 
 const sansDisplayRows = [
@@ -126,7 +126,7 @@ const cutsRows = [
   { family: 'Special Gothic Compact', weights: '400 to 700, width 81.7',      use: 'The special-gothic font mode: mid headings, prose lede' },
   { family: 'Special Gothic Tight',   weights: '400, width 75',               use: 'The special-gothic font mode: display 01 to 04' },
   { family: 'TG Malromur',            weights: '300 to 900, italic',          use: 'The malromur font mode: every sans token' },
-  { family: 'JetBrains Mono',        weights: '400 / 500 / 500i / 600',        use: 'Mono — body, helpers, prose code' },
+  { family: 'TG Rot Mono',           weights: '100 to 800, italic',            use: 'Mono — body, helpers, prose code' },
 ]
 
 const opacityDescriptorRows = [
@@ -152,7 +152,7 @@ export const TYPOGRAPHY_SECTIONS = [
       "TG Rot is one variable face, weight 100 to 900 and width 64 to 172; " +
       "the daily surface anchors on Inter for body and three TG Rot widths: " +
       "Narrow for top-of-scale, Compact for mid, Tight for display. " +
-      "Mono is single-cut by design — JetBrains Mono is the entire mono surface.",
+      "Mono is single-cut by design — TG Rot Mono is the entire mono surface.",
     tables: [
       { caption: 'Family tokens', columns: familyCols, rows: familyRows },
     ],
@@ -214,7 +214,7 @@ export const TYPOGRAPHY_SECTIONS = [
     label: '13 — type · mono',
     title: 'Mono',
     intro:
-      "JetBrains Mono. Two scales at the same px stops, distinguished by " +
+      "TG Rot Mono. Two scales at the same px stops, distinguished by " +
       "intent + visual weight. .kol-mono-N for multi-line body / values " +
       "(weight 400, with leading). .kol-helper-N for single-line labels " +
       "(weight 500, line-height 1, letter-spaced).",
@@ -239,7 +239,7 @@ export const TYPOGRAPHY_SECTIONS = [
     label: '14 — type · app',
     title: 'App roles',
     intro:
-      "Inter for the interface, JetBrains Mono for precision: the app's " +
+      "Inter for the interface, TG Rot Mono for precision: the app's " +
       "twelve voices, .kol-app-<role>, at fixed sizes. Carried from the " +
       "float exploration (style-float--kol-ds-ui, 2026-11-04); the family " +
       "token is --kol-font-family-sans. Until 2026-12-04 they were the float " +
@@ -281,7 +281,7 @@ export const TYPOGRAPHY_SECTIONS = [
     title: 'Cuts loaded',
     intro:
       "Font families currently @font-face declared. TG Rot, Special Gothic and Inter " +
-      "live in kol-typography.css; JetBrains Mono lives in kol-typography-mono.css; " +
+      "live in kol-typography.css; TG Rot Mono lives in kol-typography-mono.css; " +
       "TG Malromur lives in kol-typography-modes.css. A face loads only when a page " +
       "uses it: the Special Gothic cuts and TG Malromur only under their data-font mode.",
     reasoning:

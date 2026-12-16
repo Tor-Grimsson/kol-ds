@@ -28,6 +28,6 @@ From `kol-fxr/src/landing/Landing.jsx`:
 
 ```jsx
 <AppLanding {...LANDING.page} mark={mark} headerAction={{ label: 'Sign in', onClick: signIn }}
-      actions={[{ label: 'Try the demo', primary: true, onClick: tryDemo, 'data-try-demo': true }, { label: 'Sign in', onClick: signIn }]}>
+      actions={[{ label: 'Try the demo', primary: true, onClick: tryDemo, 'data-try-demo': true }]}>
       {signingIn && <Suspense fallback={null}><SignIn onClose={closeSignIn} />
 ```

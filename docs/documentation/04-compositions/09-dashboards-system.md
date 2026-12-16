@@ -3,7 +3,7 @@ title: Dashboards system
 type: reference
 status: canonical
 created: 2026-07-31
-updated: 2026-11-12
+updated: 2026-12-15
 verified: 2026-07-09
 description: Hand-rolled SVG charts and the dashboard grid
 aliases:
@@ -73,6 +73,8 @@ What apps/metric drew itself, now exported with props for its data and no baked 
 | `CalendarIcon` | `size` | the date pickers' calendar glyph until kol-icons ships one |
 
 Also exported: `formatCount` · `formatDuration` · `formatRange` · `formatBucket` · `formatTick` (the series formatters) and `REGION_NAMES` (ISO 3166-2 code to name).
+
+**The cards' text follows the Style (2026-12-15, plan-2026-12-15-metric-on-kolbox 2.3).** `Card`, `StatTiles`, `RankedList`, `GoalsTable`, `RecordsTable`, `ColorKey`, `DeltaBadge`, `ChangeBadge`, `TrendChart`, `Heatmap`, `CalendarHeatmap`, `SegmentBar` and `WorldMap` draw their labels, heads, rows, values, axis and foot in `.kol-dash-text` (`kol-components-dashboards.css`: Default's `kol-helper-12`, with `--sm` for the 10, `--lg` for the 14, `--caps` and `--tab` for the capitals), the stat figure in `.kol-dash-figure` (the tile's `--n-size`, the title weight). Each value falls back to Default's, so Default is unchanged; Kolbox gives Inter 11 / 16 at its label weight, no capitals, `--kol-ui-meta-ink` for meta and `--kol-ui-row-ink` for rows and values. Lines read `--kol-kolbox-line`, bars `--kol-kolbox-field`, the segment track `--kol-kolbox-track`, each with Default's `fg-08` behind it. The tab underline is unchanged.
 
 ### The Workbox cards (0.10.0; off float in 0.22.0)
 

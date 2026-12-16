@@ -6,5 +6,21 @@
     "failing": 0,
     "unknown": 0,
     "plan": "plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3"
+  },
+  {
+    "date": "2026-12-15",
+    "total": 651,
+    "on": 651,
+    "failing": 0,
+    "unknown": 0,
+    "plan": "plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3"
+  },
+  {
+    "date": "2026-12-16",
+    "total": 650,
+    "on": 650,
+    "failing": 0,
+    "unknown": 0,
+    "plan": "plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3"
   }
 ]

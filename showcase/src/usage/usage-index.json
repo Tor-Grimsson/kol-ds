@@ -5,7 +5,7 @@
     "category": "atoms",
     "family": "Editor",
     "origin": "packages/component/src/atoms/Button.jsx#L47-L60 · packages/theme/kol-components-atoms.css#L205-L241",
-    "count": 676,
+    "count": 672,
     "apps": [
       "kol-atlas",
       "kol-branding",
@@ -17,7 +17,7 @@
       "kol-monitor",
       "kol-website"
     ],
-    "files": 271,
+    "files": 269,
     "appsVia": [],
     "via": [
       "AccountForm",
@@ -29,6 +29,7 @@
       "AppShell",
       "AudioTile",
       "BentoCard",
+      "BrowserTopBar",
       "ButtonGroup",
       "ButtonSplit",
       "Canvas",
@@ -38,8 +39,7 @@
       "CanvasRuler",
       "CanvasZoomContext",
       "CaptureCard",
-      "Card",
-      "CatalogFile"
+      "Card"
     ],
     "tags": [
       "family/editor",
@@ -53,10 +53,10 @@
       "used-by/kol-monitor",
       "used-by/kol-website"
     ],
-    "weighted": 910,
-    "internal": 972,
+    "weighted": 904,
+    "internal": 976,
     "src": "./atoms/Button.jsx",
-    "edgeCount": 271,
+    "edgeCount": 269,
     "edges": [
       {
         "file": "kol-foundry/tg-media/repos/typelab-ref/prototypo/stories/Button.story.js",
@@ -453,7 +453,7 @@
     "category": "atoms",
     "family": "Core",
     "origin": null,
-    "count": 310,
+    "count": 302,
     "apps": [
       "kol-atlas",
       "kol-branding",
@@ -462,7 +462,7 @@
       "kol-hq",
       "kol-website"
     ],
-    "files": 125,
+    "files": 123,
     "appsVia": [
       "kol-fxr",
       "kol-mirror"
@@ -498,10 +498,10 @@
       "used-by/kol-hq",
       "used-by/kol-website"
     ],
-    "weighted": 420,
+    "weighted": 413,
     "internal": 154,
     "src": "./atoms/Link.jsx",
-    "edgeCount": 125,
+    "edgeCount": 123,
     "edges": [
       {
         "file": "kol-foundry/tg-media/repos/typelab-ref/prototypo/app/scripts/components/library/library-sidebars.components.jsx",
@@ -619,12 +619,6 @@
       },
       {
         "file": "kol-website/apps/foundry/src-a/TypefacePageNext.jsx",
-        "app": "kol-website",
-        "uses": 6,
-        "stars": 4
-      },
-      {
-        "file": "kol-website/apps/record/src/components/LibraryTOC.jsx",
         "app": "kol-website",
         "uses": 6,
         "stars": 4
@@ -858,7 +852,13 @@
         "stars": 3
       },
       {
-        "file": "kol-website/apps/record/src/pages/PortfolioProject.jsx",
+        "file": "kol-website/apps/web/src/components/workshop/WorkshopChrome.jsx",
+        "app": "kol-website",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/web/src/components/workshop/docs/render-tokens.jsx",
         "app": "kol-website",
         "uses": 2,
         "stars": 3
@@ -1704,7 +1704,7 @@
       "kol-monitor",
       "kol-website"
     ],
-    "files": 87,
+    "files": 86,
     "appsVia": [],
     "via": [
       "ModuleAttenuator",
@@ -1723,10 +1723,10 @@
       "used-by/kol-monitor",
       "used-by/kol-website"
     ],
-    "weighted": 284,
+    "weighted": 281,
     "internal": 16,
     "src": "./IconLoader.jsx",
-    "edgeCount": 87,
+    "edgeCount": 86,
     "edges": [
       {
         "file": "kol-atlas/apps/website/src/site/components/CardDrawing.jsx",
@@ -1759,6 +1759,12 @@
         "stars": 4
       },
       {
+        "file": "kol-fxr/src/editor/pages/Home.jsx",
+        "app": "kol-fxr",
+        "uses": 6,
+        "stars": 4
+      },
+      {
         "file": "kol-atlas/apps/website/src/site/dashboard/shell/TopRail.jsx",
         "app": "kol-atlas",
         "uses": 5,
@@ -1767,12 +1773,6 @@
       {
         "file": "kol-atlas/apps/website/src/site/docs/blocks/Blocks.jsx",
         "app": "kol-atlas",
-        "uses": 5,
-        "stars": 4
-      },
-      {
-        "file": "kol-fxr/src/editor/pages/Home.jsx",
-        "app": "kol-fxr",
         "uses": 5,
         "stars": 4
       },
@@ -2540,7 +2540,7 @@
     "category": "atoms",
     "family": "Editor",
     "origin": "kol-fxr/src/editor/ui/HomeRail.jsx#L86-L87",
-    "count": 121,
+    "count": 120,
     "apps": [
       "kol-atlas",
       "kol-branding",
@@ -2550,7 +2550,7 @@
       "kol-monitor",
       "kol-website"
     ],
-    "files": 72,
+    "files": 71,
     "appsVia": [
       "kol-chess",
       "kol-hq"
@@ -2587,10 +2587,10 @@
       "used-by/kol-monitor",
       "used-by/kol-website"
     ],
-    "weighted": 226,
+    "weighted": 223,
     "internal": 301,
     "src": "./atoms/Input.jsx",
-    "edgeCount": 72,
+    "edgeCount": 71,
     "edges": [
       {
         "file": "kol-branding/packages/kol-deck/src/SlideInspector.jsx",
@@ -3417,12 +3417,277 @@
     ]
   },
   {
+    "name": "LabeledControlSection",
+    "pkg": "@kolkrabbi/kol-component",
+    "category": "organisms",
+    "family": "Core",
+    "origin": "kol-fxr/src/editor/nav/LabeledControlSection.jsx",
+    "count": 115,
+    "apps": [
+      "kol-branding",
+      "kol-chess",
+      "kol-foundry",
+      "kol-fxr",
+      "kol-monitor"
+    ],
+    "files": 30,
+    "appsVia": [
+      "kol-atlas",
+      "kol-hq",
+      "kol-mirror",
+      "kol-website"
+    ],
+    "via": [
+      "AppItemMenuProvider",
+      "ControlSection",
+      "DeckSections",
+      "EffectBody",
+      "EffectChips",
+      "EffectSourceCard",
+      "FontWindow",
+      "HubSettings",
+      "HubSettingsRail",
+      "InspectorSection",
+      "KineticPanel",
+      "LeftRail",
+      "LineSwellSettings",
+      "RailAct",
+      "RailAlignment",
+      "RailAppearance",
+      "RailCameraPoses",
+      "RailDim",
+      "RailField",
+      "RailFieldMode"
+    ],
+    "tags": [
+      "family/core",
+      "used-by/kol-branding",
+      "used-by/kol-chess",
+      "used-by/kol-foundry",
+      "used-by/kol-fxr",
+      "used-by/kol-monitor"
+    ],
+    "weighted": 104,
+    "internal": 131,
+    "src": "./organisms/SettingsPanel.jsx",
+    "edgeCount": 30,
+    "edges": [
+      {
+        "file": "kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx",
+        "app": "kol-foundry",
+        "uses": 19,
+        "stars": 4
+      },
+      {
+        "file": "kol-fxr/src/editor/shell/Properties.jsx",
+        "app": "kol-fxr",
+        "uses": 10,
+        "stars": 4
+      },
+      {
+        "file": "kol-fxr/src/editor/labs/Generative.jsx",
+        "app": "kol-fxr",
+        "uses": 8,
+        "stars": 4
+      },
+      {
+        "file": "kol-fxr/src/editor/modes/pattern/RuleRow.jsx",
+        "app": "kol-fxr",
+        "uses": 8,
+        "stars": 4
+      },
+      {
+        "file": "kol-branding/packages/kol-deck/src/SlideInspector.jsx",
+        "app": "kol-branding",
+        "uses": 7,
+        "stars": 4
+      },
+      {
+        "file": "kol-fxr/src/editor/shell/properties/Parameters.jsx",
+        "app": "kol-fxr",
+        "uses": 7,
+        "stars": 4
+      },
+      {
+        "file": "kol-fxr/src/editor/labs/Params.jsx",
+        "app": "kol-fxr",
+        "uses": 6,
+        "stars": 4
+      },
+      {
+        "file": "kol-fxr/src/editor/shell/properties/Canvas.jsx",
+        "app": "kol-fxr",
+        "uses": 6,
+        "stars": 4
+      },
+      {
+        "file": "kol-fxr/src/editor/labs/Parts.jsx",
+        "app": "kol-fxr",
+        "uses": 5,
+        "stars": 4
+      },
+      {
+        "file": "kol-fxr/src/editor/pages/Morph.jsx",
+        "app": "kol-fxr",
+        "uses": 5,
+        "stars": 4
+      },
+      {
+        "file": "kol-fxr/src/typelab/RailSections.jsx",
+        "app": "kol-fxr",
+        "uses": 5,
+        "stars": 4
+      },
+      {
+        "file": "kol-fxr/src/editor/shell/properties/Pattern.jsx",
+        "app": "kol-fxr",
+        "uses": 4,
+        "stars": 4
+      },
+      {
+        "file": "kol-branding/packages/kol-deck/src/DeckFile.jsx",
+        "app": "kol-branding",
+        "uses": 3,
+        "stars": 4
+      },
+      {
+        "file": "kol-fxr/src/tune/TunePanel.jsx",
+        "app": "kol-fxr",
+        "uses": 3,
+        "stars": 4
+      },
+      {
+        "file": "kol-branding/packages/kol-deck/src/DeckSettings.jsx",
+        "app": "kol-branding",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-chess/src/SettingsPage.jsx",
+        "app": "kol-chess",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/labs/Generate.jsx",
+        "app": "kol-fxr",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/packages/kol-resume/src/pages/ResumeLibrary.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/deck/RailDeckInserts.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/labs/LineSwellLabs.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/shell/properties/AutoLayout.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/shell/properties/Export.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/shell/properties/Typography.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/shell/properties/Vector.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/ui/RailInserts.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/pages/DevWriteTop.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/tune/TuneMode.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/typelab/LayersPanel.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-monitor/src/pages/StagePage.jsx",
+        "app": "kol-monitor",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-monitor/src/stage/StageParams.jsx",
+        "app": "kol-monitor",
+        "uses": 1,
+        "stars": 3
+      }
+    ],
+    "examples": [
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/packages/kol-deck/src/DeckSettings.jsx",
+        "code": "<LabeledControlSection label=\"Identity\">\n          <LabeledControl label=\"Deck name\">\n            <Input size=\"sm\" className=\"w-full\" value={name} onChange={(e) => setName(e.target.value)} />"
+      },
+      {
+        "app": "kol-chess",
+        "file": "kol-chess/src/SettingsPage.jsx",
+        "code": "<LabeledControlSection label=\"ABOUT\">\n            <SettingsLinks links={LINKS} />"
+      },
+      {
+        "app": "kol-foundry",
+        "file": "kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx",
+        "code": "<LabeledControlSection variant=\"float\" label=\"Clip\" rowGap={2}>\n        <LabeledControl variant=\"float\" horizontal label=\"Seconds\">\n          <Input variant=\"float\" size=\"sm\" className=\"w-full\" type=\"number\" min={1} max={60} value={motion.duration} data-duration\n            onChange={(e) => { const n = Number(e.target.value); if (n >= 1 && n <= 60) setMotion((m) => ({ ...(m || newMotion()), duration: n })) }} />"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/editor/labs/Generate.jsx",
+        "code": "<LabeledControlSection variant=\"editor\">\n        <LabeledControl horizontal label=\"Style\">\n          <Dropdown fused={false} className=\"min-w-0 flex-1\" value={style.id} options={LISTED_STYLES.map((s) => ({ value: s.id, label: s.label }))} onChange={pickStyle} />"
+      },
+      {
+        "app": "kol-monitor",
+        "file": "kol-monitor/src/pages/StagePage.jsx",
+        "code": "<LabeledControlSection label=\"Mark parameters\" divided>\n            <MarkList marks={marks} onMarks={setMarks} rows={rack.rows} />"
+      }
+    ]
+  },
+  {
     "name": "Dropdown",
     "pkg": "@kolkrabbi/kol-component",
     "category": "molecules",
     "family": "Core",
     "origin": null,
-    "count": 115,
+    "count": 111,
     "apps": [
       "kol-atlas",
       "kol-branding",
@@ -3432,12 +3697,14 @@
       "kol-monitor",
       "kol-website"
     ],
-    "files": 59,
+    "files": 58,
     "appsVia": [
       "kol-foundry",
       "kol-hq"
     ],
     "via": [
+      "BrowseBar",
+      "BrowseControls",
       "CatalogSearch",
       "ChessSidebar",
       "ColorPickerPopover",
@@ -3455,9 +3722,7 @@
       "GamePicker",
       "InspectorSection",
       "JourneyExplorer",
-      "KineticPanel",
-      "LabeledControlSection",
-      "MediaLibrary"
+      "KineticPanel"
     ],
     "tags": [
       "family/core",
@@ -3469,10 +3734,10 @@
       "used-by/kol-monitor",
       "used-by/kol-website"
     ],
-    "weighted": 188,
-    "internal": 216,
+    "weighted": 184,
+    "internal": 218,
     "src": "./molecules/Dropdown.jsx",
-    "edgeCount": 59,
+    "edgeCount": 58,
     "edges": [
       {
         "file": "kol-fxr/src/editor/labs/Generative.jsx",
@@ -3500,12 +3765,6 @@
       },
       {
         "file": "kol-fxr/src/editor/labs/Params.jsx",
-        "app": "kol-fxr",
-        "uses": 4,
-        "stars": 4
-      },
-      {
-        "file": "kol-fxr/src/editor/pages/Home.jsx",
         "app": "kol-fxr",
         "uses": 4,
         "stars": 4
@@ -3907,7 +4166,7 @@
       "used-by/kol-fxr"
     ],
     "weighted": 60,
-    "internal": 163,
+    "internal": 160,
     "src": "./molecules/LabeledControl.jsx",
     "edgeCount": 17,
     "edges": [
@@ -4355,189 +4614,6 @@
     ]
   },
   {
-    "name": "ControlSection",
-    "pkg": "@kolkrabbi/kol-component",
-    "category": "organisms",
-    "family": "Core",
-    "origin": null,
-    "count": 79,
-    "apps": [
-      "kol-fxr"
-    ],
-    "files": 22,
-    "appsVia": [],
-    "via": [],
-    "tags": [
-      "family/core",
-      "used-by/kol-fxr"
-    ],
-    "weighted": 77,
-    "internal": 0,
-    "src": "./organisms/SettingsPanel.jsx",
-    "edgeCount": 22,
-    "edges": [
-      {
-        "file": "kol-fxr/src/editor/shell/Properties.jsx",
-        "app": "kol-fxr",
-        "uses": 10,
-        "stars": 4
-      },
-      {
-        "file": "kol-fxr/src/editor/labs/Generative.jsx",
-        "app": "kol-fxr",
-        "uses": 8,
-        "stars": 4
-      },
-      {
-        "file": "kol-fxr/src/editor/modes/pattern/RuleRow.jsx",
-        "app": "kol-fxr",
-        "uses": 8,
-        "stars": 4
-      },
-      {
-        "file": "kol-fxr/src/editor/shell/properties/Parameters.jsx",
-        "app": "kol-fxr",
-        "uses": 7,
-        "stars": 4
-      },
-      {
-        "file": "kol-fxr/src/editor/labs/Params.jsx",
-        "app": "kol-fxr",
-        "uses": 6,
-        "stars": 4
-      },
-      {
-        "file": "kol-fxr/src/editor/shell/properties/Canvas.jsx",
-        "app": "kol-fxr",
-        "uses": 6,
-        "stars": 4
-      },
-      {
-        "file": "kol-fxr/src/editor/labs/Parts.jsx",
-        "app": "kol-fxr",
-        "uses": 5,
-        "stars": 4
-      },
-      {
-        "file": "kol-fxr/src/editor/pages/Morph.jsx",
-        "app": "kol-fxr",
-        "uses": 5,
-        "stars": 4
-      },
-      {
-        "file": "kol-fxr/src/typelab/RailSections.jsx",
-        "app": "kol-fxr",
-        "uses": 5,
-        "stars": 4
-      },
-      {
-        "file": "kol-fxr/src/editor/shell/properties/Pattern.jsx",
-        "app": "kol-fxr",
-        "uses": 4,
-        "stars": 4
-      },
-      {
-        "file": "kol-fxr/src/tune/TunePanel.jsx",
-        "app": "kol-fxr",
-        "uses": 3,
-        "stars": 4
-      },
-      {
-        "file": "kol-fxr/src/editor/labs/Generate.jsx",
-        "app": "kol-fxr",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/deck/RailDeckInserts.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/labs/LineSwellLabs.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/shell/properties/AutoLayout.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/shell/properties/Export.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/shell/properties/Typography.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/shell/properties/Vector.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/ui/RailInserts.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/pages/DevWriteTop.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/tune/TuneMode.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/typelab/LayersPanel.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      }
-    ],
-    "examples": [
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/editor/labs/Generate.jsx",
-        "code": "<ControlSection variant=\"editor\">\n        <LabeledControl horizontal label=\"Style\">\n          <Dropdown fused={false} className=\"min-w-0 flex-1\" value={style.id} options={LISTED_STYLES.map((s) => ({ value: s.id, label: s.label }))} onChange={pickStyle} />"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/editor/labs/Generate.jsx",
-        "code": "<ControlSection variant=\"editor\">\n        <ButtonGroup layout=\"wrap\">\n          <Button tone=\"accent\" className=\"flex-1\" onClick={roll}>Randomize</Button>\n          <Button onClick={reset}>Reset</Button>\n        </ButtonGroup>\n      </ControlSection>\n    </>"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/editor/labs/Generative.jsx",
-        "code": "<ControlSection variant=\"editor\">\n          {looks && (\n            <LabeledControl horizontal label={mixedLabel('Look', mixedLook)}>\n              <Dropdown fused={false} className=\"min-w-0 flex-1\" value={layer._lookPreset ?? 'custom'} options={motionOpts(Object.keys(looks).map((n) => ({ id: n, label: n })), layer._lookPreset)} onChange={(n) => edit.patch({ _lookPreset: n, ...(looks[n] ?? {}) })} />"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/editor/labs/Generative.jsx",
-        "code": "<ControlSection variant=\"editor\">\n          {/* the roll's seed, as an effect page draws it (plan 77 1.22): a roll is replayed by typing its seed back */}\n          {allScopeParams(schema, layer).length >= SEED_MIN_PARAMS && (\n            <LabeledControl horizontal label=\"Seed\"><CommitInput value={seed.value} aria-label=\"Seed\" onCommit={(v) => { const n = Number(v); if (Number.isFinite(n)) seed.commit(n >>> 0) }} />"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/editor/labs/Generative.jsx",
-        "code": "<ControlSection variant=\"editor\">\n            <ButtonGroup layout=\"grid\">\n              <Button tone=\"primary\" onClick={() => updateLayer(layer.id, fitBounds(layer))}>Fit</Button>\n              <Button tone=\"primary\" onClick={() => resetScope(scopes.find((s) => s.id === 'View')?.params ?? [])}>Reset</Button>\n            </ButtonGroup>\n          </ControlSection>\n        )}\n        <ParatypeExplore layer={layer} patch={edit.patch} />"
-      }
-    ]
-  },
-  {
     "name": "Slider",
     "pkg": "@kolkrabbi/kol-component",
     "category": "molecules",
@@ -4590,7 +4666,7 @@
       "used-by/kol-website"
     ],
     "weighted": 139,
-    "internal": 118,
+    "internal": 115,
     "src": "./molecules/Slider.jsx",
     "edgeCount": 42,
     "edges": [
@@ -5138,7 +5214,7 @@
       "used-by/kol-website"
     ],
     "weighted": 105,
-    "internal": 272,
+    "internal": 271,
     "src": "./utilities/Popover.jsx",
     "edgeCount": 33,
     "edges": [
@@ -5551,13 +5627,13 @@
     "category": "framework",
     "family": "Core",
     "origin": "kol-monorepo/apps/brand/src/components/framework/PageSection.jsx#L1-L24",
-    "count": 50,
+    "count": 47,
     "apps": [
       "kol-atlas",
       "kol-branding",
       "kol-website"
     ],
-    "files": 27,
+    "files": 25,
     "appsVia": [],
     "via": [
       "CategoryPage",
@@ -5569,10 +5645,10 @@
       "used-by/kol-branding",
       "used-by/kol-website"
     ],
-    "weighted": 83,
+    "weighted": 77,
     "internal": 10,
     "src": "./PageSection.jsx",
-    "edgeCount": 27,
+    "edgeCount": 25,
     "edges": [
       {
         "file": "kol-atlas/apps/workspace/src/components/brandguide/AnotherCreation.jsx",
@@ -5606,12 +5682,6 @@
       },
       {
         "file": "kol-website/apps/record/src/pages/Clients.jsx",
-        "app": "kol-website",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/record/src/pages/PortfolioProject.jsx",
         "app": "kol-website",
         "uses": 2,
         "stars": 3
@@ -5684,12 +5754,6 @@
       },
       {
         "file": "kol-website/apps/record/src/pages/Business.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/record/src/pages/Dashboard.jsx",
         "app": "kol-website",
         "uses": 1,
         "stars": 3
@@ -5771,18 +5835,18 @@
     "category": "atoms",
     "family": "Editor",
     "origin": "kol-fxr/src/editor/home/RailFile.jsx#L19-L24",
-    "count": 45,
+    "count": 43,
     "apps": [
       "kol-atlas",
       "kol-branding",
       "kol-chess",
-      "kol-fxr",
       "kol-mirror",
       "kol-website"
     ],
-    "files": 32,
+    "files": 30,
     "appsVia": [
       "kol-foundry",
+      "kol-fxr",
       "kol-hq",
       "kol-monitor"
     ],
@@ -5806,21 +5870,20 @@
       "PortableTextRenderer",
       "ProjectCard",
       "RailFile",
-      "RailFloat"
+      "RailRow"
     ],
     "tags": [
       "family/editor",
       "used-by/kol-atlas",
       "used-by/kol-branding",
       "used-by/kol-chess",
-      "used-by/kol-fxr",
       "used-by/kol-mirror",
       "used-by/kol-website"
     ],
-    "weighted": 100,
-    "internal": 102,
+    "weighted": 94,
+    "internal": 99,
     "src": "./atoms/Tag.jsx",
-    "edgeCount": 32,
+    "edgeCount": 30,
     "edges": [
       {
         "file": "kol-mirror/src/components/hall-of-mirrors/RoutingMatrix.jsx",
@@ -5919,12 +5982,6 @@
         "stars": 3
       },
       {
-        "file": "kol-fxr/src/editor/pages/Home.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
         "file": "kol-website/apps/foundry/src/TypefacePageNext.jsx",
         "app": "kol-website",
         "uses": 1,
@@ -5962,12 +6019,6 @@
       },
       {
         "file": "kol-website/apps/record/src/components/DashboardCapture.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/record/src/components/DashboardTasks.jsx",
         "app": "kol-website",
         "uses": 1,
         "stars": 3
@@ -6040,267 +6091,6 @@
         "app": "kol-chess",
         "file": "kol-chess/src/database/QueryConsole.jsx",
         "code": "<Tag key={h} hash={false} size=\"sm\" variant=\"secondary\" className=\"max-w-64 truncate\" onClick={() =>"
-      }
-    ]
-  },
-  {
-    "name": "SectionText",
-    "pkg": "@kolkrabbi/kol-component",
-    "category": "molecules",
-    "family": "Core",
-    "origin": "kol-fxr/src/editor/layout/SectionText.jsx",
-    "count": 41,
-    "apps": [
-      "kol-branding",
-      "kol-chess",
-      "kol-fxr",
-      "kol-website"
-    ],
-    "files": 30,
-    "appsVia": [
-      "kol-atlas",
-      "kol-foundry",
-      "kol-hq",
-      "kol-mirror",
-      "kol-monitor"
-    ],
-    "via": [
-      "CatalogHome",
-      "CatalogLibrary",
-      "CtaGlobal",
-      "DocumentHeader",
-      "DocumentIndex",
-      "FullBleedHero",
-      "PageHeader",
-      "PageHero",
-      "PageSection",
-      "SectionCards",
-      "SectionCta",
-      "SectionFaq",
-      "SectionHero",
-      "SectionNewsletter",
-      "SectionSplit",
-      "StudioDetail",
-      "SubPageHero"
-    ],
-    "tags": [
-      "family/core",
-      "used-by/kol-branding",
-      "used-by/kol-chess",
-      "used-by/kol-fxr",
-      "used-by/kol-website"
-    ],
-    "weighted": 91,
-    "internal": 54,
-    "src": "./molecules/SectionText.jsx",
-    "edgeCount": 30,
-    "edges": [
-      {
-        "file": "kol-chess/src/insights/InsightsPage.jsx",
-        "app": "kol-chess",
-        "uses": 3,
-        "stars": 4
-      },
-      {
-        "file": "kol-chess/src/LandingPage.jsx",
-        "app": "kol-chess",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-chess/src/database/LearnTab.jsx",
-        "app": "kol-chess",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/foundry/src-c/components/sections/blocks/SectionCta.jsx",
-        "app": "kol-website",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/foundry/src-c/components/sections/blocks/SectionHero.jsx",
-        "app": "kol-website",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/foundry/src-c/components/sections/blocks/SectionSplit.jsx",
-        "app": "kol-website",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/record/src/components/DashboardCapture.jsx",
-        "app": "kol-website",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/components/sections/blocks/SectionCta.jsx",
-        "app": "kol-website",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/components/sections/blocks/SectionHero.jsx",
-        "app": "kol-website",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/components/sections/blocks/SectionSplit.jsx",
-        "app": "kol-website",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-branding/packages/kol-resume/src/pages/ResumeLibrary.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-chess/src/PageHeader.jsx",
-        "app": "kol-chess",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-chess/src/insights/EngineSample.jsx",
-        "app": "kol-chess",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-chess/src/insights/OpeningAutopsy.jsx",
-        "app": "kol-chess",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-chess/src/insights/Suggestions.jsx",
-        "app": "kol-chess",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-chess/src/play/BotPage.jsx",
-        "app": "kol-chess",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/pages/DevCards.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/pages/FxChangelog.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/foundry/src-c/components/sections/blocks/SectionCards.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/foundry/src-c/components/sections/blocks/SectionFaq.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/foundry/src-c/components/sections/blocks/SectionNewsletter.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/record/src/components/DashboardProjects.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/record/src/components/DashboardTasks.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/record/src/pages/Business.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/components/sections/blocks/SectionCards.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/components/sections/blocks/SectionFaq.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/components/sections/blocks/SectionNewsletter.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/routes/Stack.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/routes/Work.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/routes/prints/PrintsGrid.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      }
-    ],
-    "examples": [
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/packages/kol-resume/src/pages/ResumeLibrary.jsx",
-        "code": "<SectionText\n        level=\"page\"\n        eyebrow=\"Resume\"\n        headline=\"Library\"\n        body=\"Every treatment of the source. Open one to preview it, or export it straight from here — the options apply to every card.\"\n      />"
-      },
-      {
-        "app": "kol-chess",
-        "file": "kol-chess/src/LandingPage.jsx",
-        "code": "<SectionText\n          headline={`${manifest.totalGames.toLocaleString('en')} games, one database.`}\n          headlineAs=\"h2\"\n          headlineClass=\"kol-display-section\"\n          body=\"Every game scraped from chess.com, stored as a browsable archive, replayable move by move, and aggregated into statistics.\"\n          bodyClass=\"kol-mono-14 text-fg-64 max-w-[var(--kol-content-measure)]\"\n          gap=\"gap-5\"\n        />"
-      },
-      {
-        "app": "kol-website",
-        "file": "kol-website/apps/foundry/src-c/components/sections/blocks/SectionCta.jsx",
-        "code": "<SectionText\n            align=\"center\"\n            headline={headline}\n            headlineSize=\"heading-02\"\n            headlineClass=\"kol-sans-heading-02 text-auto\"\n            body={body}\n            bodyClass=\"kol-mono-14 text-fg-64 max-w-[600px] mx-auto\"\n            actions={actions}\n            actionsClass=\"pt-4 flex flex-col sm:flex-row gap-4 justify-center\"\n            gap=\"gap-8\"\n            slotClass={slotClass}\n            slotStyle={slotStyle}\n          />"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/pages/DevCards.jsx",
-        "code": "<SectionText level=\"content\" eyebrow={eyebrow} headline={title} body={note} />"
-      },
-      {
-        "app": "kol-chess",
-        "file": "kol-chess/src/LandingPage.jsx",
-        "code": "<SectionText\n          label=\"BUILT WITH\"\n          body=\"React · Vite · KOL design system · chessops · Stockfish 18 · DuckDB-WASM\"\n          bodyClass=\"kol-mono-12 text-fg-64\"\n          gap=\"gap-1\"\n        />"
       }
     ]
   },
@@ -6448,209 +6238,257 @@
     ]
   },
   {
-    "name": "Section",
+    "name": "SectionText",
     "pkg": "@kolkrabbi/kol-component",
-    "category": "organisms",
+    "category": "molecules",
     "family": "Core",
-    "origin": null,
-    "count": 39,
+    "origin": "kol-fxr/src/editor/layout/SectionText.jsx",
+    "count": 40,
     "apps": [
-      "kol-atlas",
       "kol-branding",
+      "kol-chess",
       "kol-fxr",
       "kol-website"
     ],
-    "files": 24,
+    "files": 29,
     "appsVia": [
-      "kol-mirror"
+      "kol-atlas",
+      "kol-foundry",
+      "kol-hq",
+      "kol-mirror",
+      "kol-monitor"
     ],
     "via": [
-      "CatalogFile",
-      "SignalReference",
-      "WindowColorModes"
+      "CatalogHome",
+      "CatalogLibrary",
+      "CtaGlobal",
+      "DocumentHeader",
+      "DocumentIndex",
+      "FullBleedHero",
+      "PageHeader",
+      "PageHero",
+      "PageSection",
+      "SectionCards",
+      "SectionCta",
+      "SectionFaq",
+      "SectionHero",
+      "SectionNewsletter",
+      "SectionSplit",
+      "StudioDetail",
+      "SubPageHero"
     ],
     "tags": [
       "family/core",
-      "used-by/kol-atlas",
       "used-by/kol-branding",
+      "used-by/kol-chess",
       "used-by/kol-fxr",
       "used-by/kol-website"
     ],
-    "weighted": 76,
-    "internal": 14,
-    "src": "./organisms/SettingsPanel.jsx",
-    "edgeCount": 24,
+    "weighted": 88,
+    "internal": 54,
+    "src": "./molecules/SectionText.jsx",
+    "edgeCount": 29,
     "edges": [
       {
-        "file": "kol-atlas/apps/website/src/site/pages/Record.jsx",
-        "app": "kol-atlas",
-        "uses": 4,
+        "file": "kol-chess/src/insights/InsightsPage.jsx",
+        "app": "kol-chess",
+        "uses": 3,
         "stars": 4
       },
       {
-        "file": "kol-website/apps/record/src/components/LibraryTOC.jsx",
+        "file": "kol-chess/src/LandingPage.jsx",
+        "app": "kol-chess",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-chess/src/database/LearnTab.jsx",
+        "app": "kol-chess",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/foundry/src-c/components/sections/blocks/SectionCta.jsx",
         "app": "kol-website",
-        "uses": 4,
-        "stars": 4
-      },
-      {
-        "file": "kol-atlas/apps/website/src/site/pages/Backups.jsx",
-        "app": "kol-atlas",
-        "uses": 3,
-        "stars": 4
-      },
-      {
-        "file": "kol-atlas/apps/website/src/site/pages/Blog.jsx",
-        "app": "kol-atlas",
-        "uses": 3,
-        "stars": 4
-      },
-      {
-        "file": "kol-atlas/apps/website/src/site/pages/About.jsx",
-        "app": "kol-atlas",
         "uses": 2,
         "stars": 3
       },
       {
-        "file": "kol-atlas/apps/website/src/site/pages/Article.jsx",
-        "app": "kol-atlas",
+        "file": "kol-website/apps/foundry/src-c/components/sections/blocks/SectionHero.jsx",
+        "app": "kol-website",
         "uses": 2,
         "stars": 3
       },
       {
-        "file": "kol-atlas/apps/website/src/site/pages/Home.jsx",
-        "app": "kol-atlas",
+        "file": "kol-website/apps/foundry/src-c/components/sections/blocks/SectionSplit.jsx",
+        "app": "kol-website",
         "uses": 2,
         "stars": 3
       },
       {
-        "file": "kol-atlas/apps/website/src/site/pages/Pricing.jsx",
-        "app": "kol-atlas",
+        "file": "kol-website/apps/record/src/components/DashboardCapture.jsx",
+        "app": "kol-website",
         "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/web/src/components/sections/blocks/SectionCta.jsx",
+        "app": "kol-website",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/web/src/components/sections/blocks/SectionHero.jsx",
+        "app": "kol-website",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/web/src/components/sections/blocks/SectionSplit.jsx",
+        "app": "kol-website",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/packages/kol-resume/src/pages/ResumeLibrary.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-chess/src/PageHeader.jsx",
+        "app": "kol-chess",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-chess/src/insights/EngineSample.jsx",
+        "app": "kol-chess",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-chess/src/insights/OpeningAutopsy.jsx",
+        "app": "kol-chess",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-chess/src/insights/Suggestions.jsx",
+        "app": "kol-chess",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-chess/src/play/BotPage.jsx",
+        "app": "kol-chess",
+        "uses": 1,
         "stars": 3
       },
       {
         "file": "kol-fxr/src/pages/DevCards.jsx",
         "app": "kol-fxr",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-atlas/apps/website/src/site/components/PageHeader.jsx",
-        "app": "kol-atlas",
         "uses": 1,
         "stars": 3
       },
       {
-        "file": "kol-atlas/apps/website/src/site/components/SectionCentered.jsx",
-        "app": "kol-atlas",
+        "file": "kol-fxr/src/pages/FxChangelog.jsx",
+        "app": "kol-fxr",
         "uses": 1,
         "stars": 3
       },
       {
-        "file": "kol-atlas/apps/website/src/site/components/SectionSplit.jsx",
-        "app": "kol-atlas",
+        "file": "kol-website/apps/foundry/src-c/components/sections/blocks/SectionCards.jsx",
+        "app": "kol-website",
         "uses": 1,
         "stars": 3
       },
       {
-        "file": "kol-atlas/apps/website/src/site/pages/Company.jsx",
-        "app": "kol-atlas",
+        "file": "kol-website/apps/foundry/src-c/components/sections/blocks/SectionFaq.jsx",
+        "app": "kol-website",
         "uses": 1,
         "stars": 3
       },
       {
-        "file": "kol-atlas/apps/website/src/site/pages/Contact.jsx",
-        "app": "kol-atlas",
+        "file": "kol-website/apps/foundry/src-c/components/sections/blocks/SectionNewsletter.jsx",
+        "app": "kol-website",
         "uses": 1,
         "stars": 3
       },
       {
-        "file": "kol-atlas/apps/website/src/site/pages/Heroes.jsx",
-        "app": "kol-atlas",
+        "file": "kol-website/apps/record/src/components/DashboardProjects.jsx",
+        "app": "kol-website",
         "uses": 1,
         "stars": 3
       },
       {
-        "file": "kol-atlas/apps/website/src/site/pages/Legal.jsx",
-        "app": "kol-atlas",
+        "file": "kol-website/apps/record/src/pages/Business.jsx",
+        "app": "kol-website",
         "uses": 1,
         "stars": 3
       },
       {
-        "file": "kol-atlas/apps/website/src/site/pages/Parts.jsx",
-        "app": "kol-atlas",
+        "file": "kol-website/apps/web/src/components/sections/blocks/SectionCards.jsx",
+        "app": "kol-website",
         "uses": 1,
         "stars": 3
       },
       {
-        "file": "kol-atlas/apps/website/src/site/pages/Product.jsx",
-        "app": "kol-atlas",
+        "file": "kol-website/apps/web/src/components/sections/blocks/SectionFaq.jsx",
+        "app": "kol-website",
         "uses": 1,
         "stars": 3
       },
       {
-        "file": "kol-atlas/apps/website/src/site/pages/Program.jsx",
-        "app": "kol-atlas",
+        "file": "kol-website/apps/web/src/components/sections/blocks/SectionNewsletter.jsx",
+        "app": "kol-website",
         "uses": 1,
         "stars": 3
       },
       {
-        "file": "kol-atlas/apps/website/src/site/pages/SignUp.jsx",
-        "app": "kol-atlas",
+        "file": "kol-website/apps/web/src/routes/Stack.jsx",
+        "app": "kol-website",
         "uses": 1,
         "stars": 3
       },
       {
-        "file": "kol-atlas/apps/website/src/site/pages/Sovereignty.jsx",
-        "app": "kol-atlas",
+        "file": "kol-website/apps/web/src/routes/Work.jsx",
+        "app": "kol-website",
         "uses": 1,
         "stars": 3
       },
       {
-        "file": "kol-atlas/apps/website/src/site/pages/Status.jsx",
-        "app": "kol-atlas",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-branding/apps/brand/src/studiolab/components/accessibility/palette-vision-results.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-branding/apps/brand/src/studiolab/components/export/token-settings.jsx",
-        "app": "kol-branding",
+        "file": "kol-website/apps/web/src/routes/prints/PrintsGrid.jsx",
+        "app": "kol-website",
         "uses": 1,
         "stars": 3
       }
     ],
     "examples": [
       {
-        "app": "kol-atlas",
-        "file": "kol-atlas/apps/website/src/site/components/PageHeader.jsx",
-        "code": "<Section rule={false} className={`flex flex-col gap-5 ${center ? 'items-center text-center' : ''} ${flushBottom ? '!pb-16' : ''}`}>\n      {before}\n      {tag && <div className=\"lk flex items-center gap-2 px-4 py-2 t-text-t4 text-accent-default\"><Icon name={tag.icon} />"
+        "app": "kol-branding",
+        "file": "kol-branding/packages/kol-resume/src/pages/ResumeLibrary.jsx",
+        "code": "<SectionText\n        level=\"page\"\n        eyebrow=\"Resume\"\n        headline=\"Library\"\n        body=\"Every treatment of the source. Open one to preview it, or export it straight from here — the options apply to every card.\"\n      />"
+      },
+      {
+        "app": "kol-chess",
+        "file": "kol-chess/src/LandingPage.jsx",
+        "code": "<SectionText\n          headline={`${manifest.totalGames.toLocaleString('en')} games, one database.`}\n          headlineAs=\"h2\"\n          headlineClass=\"kol-display-section\"\n          body=\"Every game scraped from chess.com, stored as a browsable archive, replayable move by move, and aggregated into statistics.\"\n          bodyClass=\"kol-mono-14 text-fg-64 max-w-[var(--kol-content-measure)]\"\n          gap=\"gap-5\"\n        />"
+      },
+      {
+        "app": "kol-website",
+        "file": "kol-website/apps/foundry/src-c/components/sections/blocks/SectionCta.jsx",
+        "code": "<SectionText\n            align=\"center\"\n            headline={headline}\n            headlineSize=\"heading-02\"\n            headlineClass=\"kol-sans-heading-02 text-auto\"\n            body={body}\n            bodyClass=\"kol-mono-14 text-fg-64 max-w-[600px] mx-auto\"\n            actions={actions}\n            actionsClass=\"pt-4 flex flex-col sm:flex-row gap-4 justify-center\"\n            gap=\"gap-8\"\n            slotClass={slotClass}\n            slotStyle={slotStyle}\n          />"
       },
       {
         "app": "kol-fxr",
         "file": "kol-fxr/src/pages/DevCards.jsx",
-        "code": "<Section eyebrow=\"Home\" title=\"Grid — app\" note=\"What Home renders today: cover, long name, no cover (placeholder until it opens, plan 39 § 3.1).\">\n        <Grid>{files.map((f) => <ContentCard key={f.id} {...homeCard(f)} />"
+        "code": "<SectionText level=\"content\" eyebrow={eyebrow} headline={title} body={note} />"
       },
       {
-        "app": "kol-website",
-        "file": "kol-website/apps/record/src/components/LibraryTOC.jsx",
-        "code": "<Section title=\"Shelves\" count={BOOKS.length}>\n          <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder=\"Filter books and chapters\" className=\"kol-mono-14 border-fg-16 rounded border bg-transparent px-3 py-2\" />"
-      },
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/apps/brand/src/studiolab/components/accessibility/palette-vision-results.jsx",
-        "code": "<Section id=\"a11y-vision-pairs\" title=\"Pairs by vision type\" defaultOpen>"
-      },
-      {
-        "app": "kol-atlas",
-        "file": "kol-atlas/apps/website/src/site/pages/About.jsx",
-        "code": "<Section key={g.title}>\n            <SectionHeader title={g.title} lead={text[0]} className=\"mb-10\" />"
+        "app": "kol-chess",
+        "file": "kol-chess/src/LandingPage.jsx",
+        "code": "<SectionText\n          label=\"BUILT WITH\"\n          body=\"React · Vite · KOL design system · chessops · Stockfish 18 · DuckDB-WASM\"\n          bodyClass=\"kol-mono-12 text-fg-64\"\n          gap=\"gap-1\"\n        />"
       }
     ]
   },
@@ -7077,6 +6915,8 @@
     "via": [
       "AccountMenu",
       "AppFloatNav",
+      "BrowseBar",
+      "BrowseControls",
       "ButtonSplit",
       "Card",
       "CatalogSearch",
@@ -7092,9 +6932,7 @@
       "MenuDatePicker",
       "MenuDivider",
       "MenuDropdownDivider",
-      "MenuDropdownItem",
-      "MenuDropdownNest",
-      "MenuFilter"
+      "MenuDropdownItem"
     ],
     "tags": [
       "family/core",
@@ -7104,7 +6942,7 @@
       "used-by/kol-fxr"
     ],
     "weighted": 93,
-    "internal": 102,
+    "internal": 101,
     "src": "./molecules/Menu.jsx",
     "edgeCount": 30,
     "edges": [
@@ -7729,215 +7567,6 @@
     ]
   },
   {
-    "name": "ButtonGroup",
-    "pkg": "@kolkrabbi/kol-component",
-    "category": "molecules",
-    "family": "Core",
-    "origin": "kol-monorepo/packages/ui/src/molecules/ButtonGroup.jsx#L1-L51",
-    "count": 36,
-    "apps": [
-      "kol-branding",
-      "kol-foundry",
-      "kol-fxr",
-      "kol-website"
-    ],
-    "files": 21,
-    "appsVia": [
-      "kol-atlas",
-      "kol-hq",
-      "kol-mirror",
-      "kol-monitor"
-    ],
-    "via": [
-      "AlignmentGrid",
-      "CatalogLibrary",
-      "CatalogSearch",
-      "CompareGrid",
-      "EditBar",
-      "EffectBody",
-      "EffectChips",
-      "EffectSourceCard",
-      "EndPointSelect",
-      "EnvelopeGenerator",
-      "EnvelopeModeToggle",
-      "FontBar",
-      "KineticPanel",
-      "MediaInspector",
-      "MediaPicker",
-      "MetricsDashboard",
-      "PageControls",
-      "PopoverStroke",
-      "PopoverTypeSettings",
-      "RailAct"
-    ],
-    "tags": [
-      "family/core",
-      "used-by/kol-branding",
-      "used-by/kol-foundry",
-      "used-by/kol-fxr",
-      "used-by/kol-website"
-    ],
-    "weighted": 65,
-    "internal": 92,
-    "src": "./molecules/ButtonGroup.jsx",
-    "edgeCount": 21,
-    "edges": [
-      {
-        "file": "kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx",
-        "app": "kol-foundry",
-        "uses": 9,
-        "stars": 4
-      },
-      {
-        "file": "kol-fxr/src/editor/labs/Generative.jsx",
-        "app": "kol-fxr",
-        "uses": 3,
-        "stars": 4
-      },
-      {
-        "file": "kol-branding/packages/kol-deck/src/SlideInspector.jsx",
-        "app": "kol-branding",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/shell/Properties.jsx",
-        "app": "kol-fxr",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/shell/properties/Effects.jsx",
-        "app": "kol-fxr",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/shell/properties/Typography.jsx",
-        "app": "kol-fxr",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/components/sections/foundry/FoundryNextKolbox.jsx",
-        "app": "kol-website",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-branding/packages/kol-resume/src/components/LangToggle.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-branding/packages/kol-resume/src/pages/CoverLetter.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/labs/Generate.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/labs/Params.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/pages/Home.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/shell/properties/AutoLayout.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/shell/properties/Vector.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/typelab/RailSections.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/foundry/src/TypefacePageNext.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/foundry/src-a/TypefacePageNext.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/foundry/src-c/components/foundry/FoundryTypefaceDetails.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/components/foundry/FoundryTypefaceDetails.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/components/sections/home/HomeWorkshop.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/routes/Home.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      }
-    ],
-    "examples": [
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/packages/kol-resume/src/components/LangToggle.jsx",
-        "code": "<ButtonGroup layout=\"joined\"\n      value={readLang(params)}\n      onChange={set}\n      size=\"sm\"\n      ariaLabel=\"Language\"\n      options={[\n        { value: 'en', label: 'EN' },\n        { value: 'is', label: 'IS' },\n      ]}\n      className={className}\n    />"
-      },
-      {
-        "app": "kol-foundry",
-        "file": "kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx",
-        "code": "<ButtonGroup align=\"left\">\n                  <Button variant=\"float\" tone=\"secondary\" size=\"sm\" iconLeft=\"trash\" disabled={!tracks.length} onClick={() => setMotion(newMotion())}>Clear every track</Button>\n                </ButtonGroup>"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/editor/labs/Generate.jsx",
-        "code": "<ButtonGroup layout=\"wrap\">\n          <Button tone=\"accent\" className=\"flex-1\" onClick={roll}>Randomize</Button>\n          <Button onClick={reset}>Reset</Button>\n        </ButtonGroup>\n      </ControlSection>\n    </>"
-      },
-      {
-        "app": "kol-website",
-        "file": "kol-website/apps/foundry/src/TypefacePageNext.jsx",
-        "code": "<ButtonGroup layout=\"joined\" variant=\"icons\" tone=\"sunken\"\n                      options={['left', 'center', 'right'].map((a) => ({ icon: `text-align-${a}`, ariaLabel: `Align ${a}`, pressed: align === a, onPress: () => setAlign(a) }))} />"
-      },
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/packages/kol-resume/src/pages/CoverLetter.jsx",
-        "code": "<ButtonGroup layout=\"joined\"\n          value={id}\n          onChange={setId}\n          options={LETTERS.map((l) => ({ value: l.id, label: l.label }))}\n          className=\"mb-8 max-w-md print:hidden\"\n        />"
-      }
-    ]
-  },
-  {
     "name": "PageHeader",
     "pkg": "@kolkrabbi/kol-component",
     "category": "molecules",
@@ -8223,105 +7852,375 @@
     ]
   },
   {
-    "name": "LabeledControlSection",
+    "name": "Section",
     "pkg": "@kolkrabbi/kol-component",
     "category": "organisms",
     "family": "Core",
-    "origin": "kol-fxr/src/editor/nav/LabeledControlSection.jsx",
-    "count": 36,
+    "origin": null,
+    "count": 35,
     "apps": [
-      "kol-branding",
-      "kol-chess",
-      "kol-foundry",
-      "kol-monitor"
-    ],
-    "files": 8,
-    "appsVia": [
       "kol-atlas",
-      "kol-fxr",
-      "kol-hq",
-      "kol-mirror",
-      "kol-website"
+      "kol-branding",
+      "kol-fxr"
+    ],
+    "files": 23,
+    "appsVia": [
+      "kol-mirror"
     ],
     "via": [
-      "AppItemMenuProvider",
-      "ControlSection",
-      "DeckSections",
+      "CatalogFile",
+      "SignalReference",
+      "WindowColorModes"
+    ],
+    "tags": [
+      "family/core",
+      "used-by/kol-atlas",
+      "used-by/kol-branding",
+      "used-by/kol-fxr"
+    ],
+    "weighted": 72,
+    "internal": 14,
+    "src": "./organisms/SettingsPanel.jsx",
+    "edgeCount": 23,
+    "edges": [
+      {
+        "file": "kol-atlas/apps/website/src/site/pages/Record.jsx",
+        "app": "kol-atlas",
+        "uses": 4,
+        "stars": 4
+      },
+      {
+        "file": "kol-atlas/apps/website/src/site/pages/Backups.jsx",
+        "app": "kol-atlas",
+        "uses": 3,
+        "stars": 4
+      },
+      {
+        "file": "kol-atlas/apps/website/src/site/pages/Blog.jsx",
+        "app": "kol-atlas",
+        "uses": 3,
+        "stars": 4
+      },
+      {
+        "file": "kol-atlas/apps/website/src/site/pages/About.jsx",
+        "app": "kol-atlas",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-atlas/apps/website/src/site/pages/Article.jsx",
+        "app": "kol-atlas",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-atlas/apps/website/src/site/pages/Home.jsx",
+        "app": "kol-atlas",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-atlas/apps/website/src/site/pages/Pricing.jsx",
+        "app": "kol-atlas",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/pages/DevCards.jsx",
+        "app": "kol-fxr",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-atlas/apps/website/src/site/components/PageHeader.jsx",
+        "app": "kol-atlas",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-atlas/apps/website/src/site/components/SectionCentered.jsx",
+        "app": "kol-atlas",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-atlas/apps/website/src/site/components/SectionSplit.jsx",
+        "app": "kol-atlas",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-atlas/apps/website/src/site/pages/Company.jsx",
+        "app": "kol-atlas",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-atlas/apps/website/src/site/pages/Contact.jsx",
+        "app": "kol-atlas",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-atlas/apps/website/src/site/pages/Heroes.jsx",
+        "app": "kol-atlas",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-atlas/apps/website/src/site/pages/Legal.jsx",
+        "app": "kol-atlas",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-atlas/apps/website/src/site/pages/Parts.jsx",
+        "app": "kol-atlas",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-atlas/apps/website/src/site/pages/Product.jsx",
+        "app": "kol-atlas",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-atlas/apps/website/src/site/pages/Program.jsx",
+        "app": "kol-atlas",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-atlas/apps/website/src/site/pages/SignUp.jsx",
+        "app": "kol-atlas",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-atlas/apps/website/src/site/pages/Sovereignty.jsx",
+        "app": "kol-atlas",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-atlas/apps/website/src/site/pages/Status.jsx",
+        "app": "kol-atlas",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/apps/brand/src/studiolab/components/accessibility/palette-vision-results.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/apps/brand/src/studiolab/components/export/token-settings.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      }
+    ],
+    "examples": [
+      {
+        "app": "kol-atlas",
+        "file": "kol-atlas/apps/website/src/site/components/PageHeader.jsx",
+        "code": "<Section rule={false} className={`flex flex-col gap-5 ${center ? 'items-center text-center' : ''} ${flushBottom ? '!pb-16' : ''}`}>\n      {before}\n      {tag && <div className=\"lk flex items-center gap-2 px-4 py-2 t-text-t4 text-accent-default\"><Icon name={tag.icon} />"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/pages/DevCards.jsx",
+        "code": "<Section eyebrow=\"Home\" title=\"Grid — app\" note=\"What Home renders today: cover, long name, no cover (placeholder until it opens, plan 39 § 3.1).\">\n        <Grid>{files.map((f) => <ContentCard key={f.id} {...homeCard(f)} />"
+      },
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/apps/brand/src/studiolab/components/accessibility/palette-vision-results.jsx",
+        "code": "<Section id=\"a11y-vision-pairs\" title=\"Pairs by vision type\" defaultOpen>"
+      },
+      {
+        "app": "kol-atlas",
+        "file": "kol-atlas/apps/website/src/site/pages/About.jsx",
+        "code": "<Section key={g.title}>\n            <SectionHeader title={g.title} lead={text[0]} className=\"mb-10\" />"
+      },
+      {
+        "app": "kol-atlas",
+        "file": "kol-atlas/apps/website/src/site/pages/About.jsx",
+        "code": "<Section key={g.title}>\n            <SectionHeader title={g.title} className=\"mb-10\" />"
+      }
+    ]
+  },
+  {
+    "name": "ButtonGroup",
+    "pkg": "@kolkrabbi/kol-component",
+    "category": "molecules",
+    "family": "Core",
+    "origin": "kol-monorepo/packages/ui/src/molecules/ButtonGroup.jsx#L1-L51",
+    "count": 35,
+    "apps": [
+      "kol-branding",
+      "kol-foundry",
+      "kol-fxr",
+      "kol-website"
+    ],
+    "files": 20,
+    "appsVia": [
+      "kol-atlas",
+      "kol-hq",
+      "kol-mirror",
+      "kol-monitor"
+    ],
+    "via": [
+      "AlignmentGrid",
+      "BrowseBar",
+      "BrowseControls",
+      "CompareGrid",
+      "EditBar",
       "EffectBody",
       "EffectChips",
       "EffectSourceCard",
-      "FontWindow",
-      "HubSettings",
-      "HubSettingsRail",
-      "InspectorSection",
+      "EndPointSelect",
+      "EnvelopeGenerator",
+      "EnvelopeModeToggle",
+      "FontBar",
       "KineticPanel",
-      "LeftRail",
-      "LineSwellSettings",
-      "RailAct",
-      "RailAlignment",
-      "RailAppearance",
-      "RailCameraPoses",
-      "RailDim",
-      "RailField",
-      "RailFieldMode"
+      "MediaInspector",
+      "MediaPicker",
+      "MetricsDashboard",
+      "PageControls",
+      "PopoverStroke",
+      "PopoverTypeSettings",
+      "RailAct"
     ],
     "tags": [
       "family/core",
       "used-by/kol-branding",
-      "used-by/kol-chess",
       "used-by/kol-foundry",
-      "used-by/kol-monitor"
+      "used-by/kol-fxr",
+      "used-by/kol-website"
     ],
-    "weighted": 27,
-    "internal": 128,
-    "src": "./organisms/SettingsPanel.jsx",
-    "edgeCount": 8,
+    "weighted": 62,
+    "internal": 86,
+    "src": "./molecules/ButtonGroup.jsx",
+    "edgeCount": 20,
     "edges": [
       {
         "file": "kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx",
         "app": "kol-foundry",
-        "uses": 19,
+        "uses": 9,
+        "stars": 4
+      },
+      {
+        "file": "kol-fxr/src/editor/labs/Generative.jsx",
+        "app": "kol-fxr",
+        "uses": 3,
         "stars": 4
       },
       {
         "file": "kol-branding/packages/kol-deck/src/SlideInspector.jsx",
         "app": "kol-branding",
-        "uses": 7,
-        "stars": 4
-      },
-      {
-        "file": "kol-branding/packages/kol-deck/src/DeckFile.jsx",
-        "app": "kol-branding",
-        "uses": 3,
-        "stars": 4
-      },
-      {
-        "file": "kol-branding/packages/kol-deck/src/DeckSettings.jsx",
-        "app": "kol-branding",
         "uses": 2,
         "stars": 3
       },
       {
-        "file": "kol-chess/src/SettingsPage.jsx",
-        "app": "kol-chess",
+        "file": "kol-fxr/src/editor/shell/Properties.jsx",
+        "app": "kol-fxr",
         "uses": 2,
         "stars": 3
       },
       {
-        "file": "kol-branding/packages/kol-resume/src/pages/ResumeLibrary.jsx",
+        "file": "kol-fxr/src/editor/shell/properties/Effects.jsx",
+        "app": "kol-fxr",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/shell/properties/Typography.jsx",
+        "app": "kol-fxr",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/web/src/components/sections/foundry/FoundryNextKolbox.jsx",
+        "app": "kol-website",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/packages/kol-resume/src/components/LangToggle.jsx",
         "app": "kol-branding",
         "uses": 1,
         "stars": 3
       },
       {
-        "file": "kol-monitor/src/pages/StagePage.jsx",
-        "app": "kol-monitor",
+        "file": "kol-branding/packages/kol-resume/src/pages/CoverLetter.jsx",
+        "app": "kol-branding",
         "uses": 1,
         "stars": 3
       },
       {
-        "file": "kol-monitor/src/stage/StageParams.jsx",
-        "app": "kol-monitor",
+        "file": "kol-fxr/src/editor/labs/Generate.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/labs/Params.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/shell/properties/AutoLayout.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/shell/properties/Vector.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/typelab/RailSections.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/foundry/src/TypefacePageNext.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/foundry/src-a/TypefacePageNext.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/foundry/src-c/components/foundry/FoundryTypefaceDetails.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/web/src/components/foundry/FoundryTypefaceDetails.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/web/src/components/sections/home/HomeWorkshop.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/web/src/routes/Home.jsx",
+        "app": "kol-website",
         "uses": 1,
         "stars": 3
       }
@@ -8329,28 +8228,28 @@
     "examples": [
       {
         "app": "kol-branding",
-        "file": "kol-branding/packages/kol-deck/src/DeckSettings.jsx",
-        "code": "<LabeledControlSection label=\"Identity\">\n          <LabeledControl label=\"Deck name\">\n            <Input size=\"sm\" className=\"w-full\" value={name} onChange={(e) => setName(e.target.value)} />"
-      },
-      {
-        "app": "kol-chess",
-        "file": "kol-chess/src/SettingsPage.jsx",
-        "code": "<LabeledControlSection label=\"ABOUT\">\n            <SettingsLinks links={LINKS} />"
+        "file": "kol-branding/packages/kol-resume/src/components/LangToggle.jsx",
+        "code": "<ButtonGroup layout=\"joined\"\n      value={readLang(params)}\n      onChange={set}\n      size=\"sm\"\n      ariaLabel=\"Language\"\n      options={[\n        { value: 'en', label: 'EN' },\n        { value: 'is', label: 'IS' },\n      ]}\n      className={className}\n    />"
       },
       {
         "app": "kol-foundry",
         "file": "kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx",
-        "code": "<LabeledControlSection variant=\"float\" label=\"Clip\" rowGap={2}>\n        <LabeledControl variant=\"float\" horizontal label=\"Seconds\">\n          <Input variant=\"float\" size=\"sm\" className=\"w-full\" type=\"number\" min={1} max={60} value={motion.duration} data-duration\n            onChange={(e) => { const n = Number(e.target.value); if (n >= 1 && n <= 60) setMotion((m) => ({ ...(m || newMotion()), duration: n })) }} />"
+        "code": "<ButtonGroup align=\"left\">\n                  <Button variant=\"float\" tone=\"secondary\" size=\"sm\" iconLeft=\"trash\" disabled={!tracks.length} onClick={() => setMotion(newMotion())}>Clear every track</Button>\n                </ButtonGroup>"
       },
       {
-        "app": "kol-monitor",
-        "file": "kol-monitor/src/pages/StagePage.jsx",
-        "code": "<LabeledControlSection label=\"Mark parameters\" divided>\n            <MarkList marks={marks} onMarks={setMarks} rows={rack.rows} />"
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/editor/labs/Generate.jsx",
+        "code": "<ButtonGroup layout=\"wrap\">\n          <Button tone=\"accent\" className=\"flex-1\" onClick={roll}>Randomize</Button>\n          <Button onClick={reset}>Reset</Button>\n        </ButtonGroup>\n      </LabeledControlSection>\n    </>"
+      },
+      {
+        "app": "kol-website",
+        "file": "kol-website/apps/foundry/src/TypefacePageNext.jsx",
+        "code": "<ButtonGroup layout=\"joined\" variant=\"icons\" tone=\"sunken\"\n                      options={['left', 'center', 'right'].map((a) => ({ icon: `text-align-${a}`, ariaLabel: `Align ${a}`, pressed: align === a, onPress: () => setAlign(a) }))} />"
       },
       {
         "app": "kol-branding",
-        "file": "kol-branding/packages/kol-deck/src/DeckSettings.jsx",
-        "code": "<LabeledControlSection label=\"Background\">\n          <div className=\"flex flex-wrap gap-1\">\n            {grounds.map(([token, hex]) => (\n              <ColorSwatch\n                key={token}\n                hex={hex}\n                size={22}\n                selected={background === token}\n                title={token}\n                onClick={() => setBackground(token)}\n              />"
+        "file": "kol-branding/packages/kol-resume/src/pages/CoverLetter.jsx",
+        "code": "<ButtonGroup layout=\"joined\"\n          value={id}\n          onChange={setId}\n          options={LETTERS.map((l) => ({ value: l.id, label: l.label }))}\n          className=\"mb-8 max-w-md print:hidden\"\n        />"
       }
     ]
   },
@@ -8604,12 +8503,180 @@
     ]
   },
   {
+    "name": "IconFrame",
+    "pkg": "@kolkrabbi/kol-component",
+    "category": "atoms",
+    "family": "Editor",
+    "origin": "kol-fxr/src/editor/layout/Table.jsx#L66",
+    "count": 33,
+    "apps": [
+      "kol-branding",
+      "kol-fxr",
+      "kol-monitor",
+      "kol-website"
+    ],
+    "files": 15,
+    "appsVia": [
+      "kol-atlas",
+      "kol-chess",
+      "kol-hq",
+      "kol-mirror"
+    ],
+    "via": [
+      "ContentFilters",
+      "MediaInspector",
+      "ProfileCard",
+      "SearchPopover",
+      "SettingsScaffold",
+      "ShellContentWidthContext",
+      "ShellFullHeightContext",
+      "ShellHeader",
+      "ShellLayout",
+      "ShellNavCollapsedContext",
+      "ShellNavColumn",
+      "ShellSearchScopeContext",
+      "SpecimenHeader",
+      "StudioCreate",
+      "StudioCreateAction"
+    ],
+    "tags": [
+      "family/editor",
+      "used-by/kol-branding",
+      "used-by/kol-fxr",
+      "used-by/kol-monitor",
+      "used-by/kol-website"
+    ],
+    "weighted": 48,
+    "internal": 53,
+    "src": "./atoms/IconFrame.jsx",
+    "edgeCount": 15,
+    "edges": [
+      {
+        "file": "kol-fxr/src/editor/pages/Home.jsx",
+        "app": "kol-fxr",
+        "uses": 11,
+        "stars": 4
+      },
+      {
+        "file": "kol-website/apps/media/src/App.jsx",
+        "app": "kol-website",
+        "uses": 4,
+        "stars": 4
+      },
+      {
+        "file": "kol-branding/fixtures/media-fixture/src/tool.jsx",
+        "app": "kol-branding",
+        "uses": 3,
+        "stars": 4
+      },
+      {
+        "file": "kol-branding/packages/kol-styleguide/src/ColorLab.jsx",
+        "app": "kol-branding",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-monitor/src/rack/Workbench.jsx",
+        "app": "kol-monitor",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/web/src/components/workshop/shell/ShellLayout.jsx",
+        "app": "kol-website",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/packages/kol-styleguide/src/SpecimenHeader.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/files/kindIcon.js",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/layout/Table.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/pages/Library.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/foundry/src/pages/FontsInUse.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/foundry/src-c/components/foundry/SpecimenSectionHeader.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/metric/src/dashboard/Dashboard.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/web/src/components/foundry/SpecimenSectionHeader.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/web/src/components/ui/SectionTitle.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      }
+    ],
+    "examples": [
+      {
+        "app": "kol-website",
+        "file": "kol-website/apps/media/src/App.jsx",
+        "code": "<IconFrame\n      name=\"mode-toggle-01\"\n      variant=\"nav\"\n      size=\"sm\"\n      onClick={cycle}\n      title={dark ? 'Switch to light' : 'Switch to dark'}\n      aria-label={dark ? 'Switch to light' : 'Switch to dark'}\n    />"
+      },
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/fixtures/media-fixture/src/tool.jsx",
+        "code": "<IconFrame name=\"mode-toggle-01\" variant=\"primary\" size=\"sm\" onClick={cycle} aria-label={dark ? 'Switch to light' : 'Switch to dark'} />"
+      },
+      {
+        "app": "kol-monitor",
+        "file": "kol-monitor/src/rack/Workbench.jsx",
+        "code": "<IconFrame name=\"trash\" variant=\"ghost\" size=\"xs\" iconSize={16} className=\"hover:[--kol-tone-fg:var(--kol-surface-on-primary)]\" aria-label={`Delete ${def.label}`} onClick={(e) => { e.stopPropagation(); onDelete?.(mod.id) }} />"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/editor/files/kindIcon.js",
+        "code": "<IconFrame {...kindTile(type)} />"
+      },
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/fixtures/media-fixture/src/tool.jsx",
+        "code": "<IconFrame name=\"folder\" variant=\"primary\" size=\"sm\" onClick={media.clearChanges} aria-label=\"Clear changes\" />"
+      }
+    ]
+  },
+  {
     "name": "TabsRow",
     "pkg": "@kolkrabbi/kol-component",
     "category": "molecules",
     "family": "Editor",
     "origin": "kol-fxr/src/editor/shell/windows/WindowFrame.jsx#L11-L40",
-    "count": 34,
+    "count": 33,
     "apps": [
       "kol-atlas",
       "kol-branding",
@@ -8619,7 +8686,7 @@
       "kol-monitor",
       "kol-website"
     ],
-    "files": 26,
+    "files": 25,
     "appsVia": [
       "kol-foundry",
       "kol-hq"
@@ -8656,10 +8723,10 @@
       "used-by/kol-monitor",
       "used-by/kol-website"
     ],
-    "weighted": 80,
-    "internal": 202,
+    "weighted": 77,
+    "internal": 199,
     "src": "./molecules/TabsRow.jsx",
-    "edgeCount": 26,
+    "edgeCount": 25,
     "edges": [
       {
         "file": "kol-branding/apps/brand/src/lab/App.jsx",
@@ -8794,12 +8861,6 @@
         "stars": 3
       },
       {
-        "file": "kol-website/apps/record/src/pages/Dashboard.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
         "file": "kol-website/apps/web/src/components/sections/foundry/FoundryNextKolHome.jsx",
         "app": "kol-website",
         "uses": 1,
@@ -8820,11 +8881,6 @@
     ],
     "examples": [
       {
-        "app": "kol-website",
-        "file": "kol-website/apps/record/src/pages/Dashboard.jsx",
-        "code": "<TabsRow\n        className=\"mb-8\"\n        ariaLabel=\"Dashboard\"\n        value={tab}\n        onChange={selectTab}\n        tabs={TABS.map((t) => {\n          const n = tabCount(t.id, board)\n          return { id: t.id, label: n > 0 ? <>{t.label}<span className=\"text-meta ml-1.5\">{n}</span></>"
-      },
-      {
         "app": "kol-atlas",
         "file": "kol-atlas/apps/workspace/src/components/Sheet.jsx",
         "code": "<TabsRow look=\"chip\" tabs={tabs.map((x, i) => ({ id: String(i), label: x.label }))} value={String(active)} onChange={(id) => setActive(Number(id))} />"
@@ -8843,174 +8899,11 @@
         "app": "kol-fxr",
         "file": "kol-fxr/src/editor/labs/Params.jsx",
         "code": "<TabsRow variant=\"track\" className=\"w-full\" tabs={OFF_ON} value={on ? 'on' : 'off'} onChange={(v) => onChange(v === 'on')} />"
-      }
-    ]
-  },
-  {
-    "name": "IconFrame",
-    "pkg": "@kolkrabbi/kol-component",
-    "category": "atoms",
-    "family": "Editor",
-    "origin": "kol-fxr/src/editor/layout/Table.jsx#L66",
-    "count": 32,
-    "apps": [
-      "kol-branding",
-      "kol-fxr",
-      "kol-monitor",
-      "kol-website"
-    ],
-    "files": 15,
-    "appsVia": [
-      "kol-atlas",
-      "kol-chess",
-      "kol-hq",
-      "kol-mirror"
-    ],
-    "via": [
-      "ContentFilters",
-      "MediaInspector",
-      "ProfileCard",
-      "SearchPopover",
-      "SettingsScaffold",
-      "ShellContentWidthContext",
-      "ShellFullHeightContext",
-      "ShellHeader",
-      "ShellLayout",
-      "ShellNavCollapsedContext",
-      "ShellNavColumn",
-      "ShellSearchScopeContext",
-      "SpecimenHeader",
-      "StudioCreate",
-      "StudioCreateAction"
-    ],
-    "tags": [
-      "family/editor",
-      "used-by/kol-branding",
-      "used-by/kol-fxr",
-      "used-by/kol-monitor",
-      "used-by/kol-website"
-    ],
-    "weighted": 48,
-    "internal": 53,
-    "src": "./atoms/IconFrame.jsx",
-    "edgeCount": 15,
-    "edges": [
-      {
-        "file": "kol-fxr/src/editor/pages/Home.jsx",
-        "app": "kol-fxr",
-        "uses": 10,
-        "stars": 4
       },
       {
-        "file": "kol-website/apps/media/src/App.jsx",
-        "app": "kol-website",
-        "uses": 4,
-        "stars": 4
-      },
-      {
-        "file": "kol-branding/fixtures/media-fixture/src/tool.jsx",
-        "app": "kol-branding",
-        "uses": 3,
-        "stars": 4
-      },
-      {
-        "file": "kol-branding/packages/kol-styleguide/src/ColorLab.jsx",
-        "app": "kol-branding",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-monitor/src/rack/Workbench.jsx",
-        "app": "kol-monitor",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/components/workshop/shell/ShellLayout.jsx",
-        "app": "kol-website",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-branding/packages/kol-styleguide/src/SpecimenHeader.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/files/kindIcon.js",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/layout/Table.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/pages/Library.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/foundry/src/pages/FontsInUse.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/foundry/src-c/components/foundry/SpecimenSectionHeader.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/metric/src/dashboard/Dashboard.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/components/foundry/SpecimenSectionHeader.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/components/ui/SectionTitle.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      }
-    ],
-    "examples": [
-      {
-        "app": "kol-website",
-        "file": "kol-website/apps/media/src/App.jsx",
-        "code": "<IconFrame\n      name=\"mode-toggle-01\"\n      variant=\"nav\"\n      size=\"sm\"\n      onClick={cycle}\n      title={dark ? 'Switch to light' : 'Switch to dark'}\n      aria-label={dark ? 'Switch to light' : 'Switch to dark'}\n    />"
-      },
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/fixtures/media-fixture/src/tool.jsx",
-        "code": "<IconFrame name=\"mode-toggle-01\" variant=\"primary\" size=\"sm\" onClick={cycle} aria-label={dark ? 'Switch to light' : 'Switch to dark'} />"
-      },
-      {
-        "app": "kol-monitor",
-        "file": "kol-monitor/src/rack/Workbench.jsx",
-        "code": "<IconFrame name=\"trash\" variant=\"ghost\" size=\"xs\" iconSize={16} className=\"hover:[--kol-tone-fg:var(--kol-surface-on-primary)]\" aria-label={`Delete ${def.label}`} onClick={(e) => { e.stopPropagation(); onDelete?.(mod.id) }} />"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/editor/files/kindIcon.js",
-        "code": "<IconFrame {...kindTile(type)} />"
-      },
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/fixtures/media-fixture/src/tool.jsx",
-        "code": "<IconFrame name=\"folder\" variant=\"primary\" size=\"sm\" onClick={media.clearChanges} aria-label=\"Clear changes\" />"
+        "app": "kol-mirror",
+        "file": "kol-mirror/src/components/hall-of-mirrors/ExpressionReference.jsx",
+        "code": "<TabsRow tabs={FOLD_TABS} value={tab} onChange={setTab} />"
       }
     ]
   },
@@ -9840,7 +9733,7 @@
       "used-by/kol-fxr"
     ],
     "weighted": 40,
-    "internal": 49,
+    "internal": 46,
     "src": "./atoms/ToggleSwitch.jsx",
     "edgeCount": 13,
     "edges": [
@@ -10436,6 +10329,181 @@
     ]
   },
   {
+    "name": "ContentCard",
+    "pkg": "@kolkrabbi/kol-component",
+    "category": "molecules",
+    "family": "Core",
+    "origin": "kol-client-hrafn/apps/web/src/components/site/ProjectCard.jsx#L38-L52",
+    "count": 19,
+    "apps": [
+      "kol-branding",
+      "kol-fxr",
+      "kol-monitor",
+      "kol-website"
+    ],
+    "files": 17,
+    "appsVia": [
+      "kol-atlas",
+      "kol-hq",
+      "kol-mirror"
+    ],
+    "via": [
+      "CatalogHome",
+      "CatalogLibrary",
+      "CatalogPage",
+      "CatalogSearch",
+      "CategoryPage",
+      "ContentItem",
+      "MediaInspector",
+      "ParallaxShelf",
+      "PrintsGrid",
+      "StudioCreate",
+      "StudioCreateAction"
+    ],
+    "tags": [
+      "family/core",
+      "used-by/kol-branding",
+      "used-by/kol-fxr",
+      "used-by/kol-monitor",
+      "used-by/kol-website"
+    ],
+    "weighted": 51,
+    "internal": 59,
+    "src": "./molecules/ContentCard.jsx",
+    "edgeCount": 17,
+    "edges": [
+      {
+        "file": "kol-fxr/src/editor/pages/Home.jsx",
+        "app": "kol-fxr",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-monitor/src/pages/dev/CardFlipPage.jsx",
+        "app": "kol-monitor",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/apps/brand/src/App.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/apps/site/src/pages/BrandGuide.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/packages/kol-resume/src/pages/ResumeLibrary.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/pages/DevCards.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/foundry/src-c/components/foundry/TypefaceLibraryGridWithVariables.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/foundry/src-c/routes/foundry/FoundryInfo.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/record/src/brand/pages/IconsGallery.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/record/src/pages/Prints.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/web/src/components/content/ParallaxShelf.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/web/src/components/foundry/TypefaceLibraryGridWithVariables.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/web/src/components/sections/shared/StackLatest.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/web/src/routes/Stack.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/web/src/routes/Work.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/web/src/routes/WorkDetail.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/web/src/routes/prints/PrintsGrid.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      }
+    ],
+    "examples": [
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/apps/brand/src/App.jsx",
+        "code": "<ContentCard key={a.id} variant=\"article\" ratio=\"16 / 9\" eyebrow={a.eyebrow} title={a.label} body={a.body}\n            media={a.media && <img src={a.media} alt=\"\" className=\"size-full object-cover\" />"
+      },
+      {
+        "app": "kol-monitor",
+        "file": "kol-monitor/src/pages/dev/CardFlipPage.jsx",
+        "code": "<ContentCard\n                  key={name}\n                  variant=\"app\"\n                  title={name}\n                  date={Date.parse('2026-10-24')}\n                  media={front.src}\n                  back={back.src}\n                  backReveal={mode}\n                  mark={{ icon: 'nav-rack', label: 'Patch' }}\n                  fit=\"cover\"\n                />"
+      },
+      {
+        "app": "kol-website",
+        "file": "kol-website/apps/foundry/src-c/components/foundry/TypefaceLibraryGridWithVariables.jsx",
+        "code": "<ContentCard\n                key={typeface.link}\n                variant=\"typeface\"\n                title={typeface.name}\n                body={typeface.styles}\n                href={base + typeface.link}\n                onNavigate={go(typeface.link)}\n                media={\n                  <div className=\"w-"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/editor/pages/Home.jsx",
+        "code": "<ContentCard file={{ id: item.id, name: item.title, icon: 'folder' }} meta={<span>Edited {ago(item.modified)}</span>} onOpen={() => openHit(item)} />"
+      },
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/apps/site/src/pages/BrandGuide.jsx",
+        "code": "<ContentCard key={b.file} variant=\"article\" ratio={`${b.w} / ${b.h}`}\n    media={<Board file={b.file} w={b.w} h={b.h} title={b.title || b.file} />"
+      }
+    ]
+  },
+  {
     "name": "IconButton",
     "pkg": "@kolkrabbi/kol-hardware",
     "category": "switches",
@@ -10558,175 +10626,6 @@
         "app": "kol-foundry",
         "file": "kol-foundry/tg-media/repos/typelab-ref/prototypo/app/scripts/components/account/account-manage-sub-users.components.jsx",
         "code": "<IconButton name=\"delete\" onClick={this.cancelUserCreation} />"
-      }
-    ]
-  },
-  {
-    "name": "ContentCard",
-    "pkg": "@kolkrabbi/kol-component",
-    "category": "molecules",
-    "family": "Core",
-    "origin": "kol-client-hrafn/apps/web/src/components/site/ProjectCard.jsx#L38-L52",
-    "count": 17,
-    "apps": [
-      "kol-branding",
-      "kol-fxr",
-      "kol-monitor",
-      "kol-website"
-    ],
-    "files": 16,
-    "appsVia": [
-      "kol-atlas",
-      "kol-hq",
-      "kol-mirror"
-    ],
-    "via": [
-      "CatalogHome",
-      "CatalogLibrary",
-      "CatalogPage",
-      "CatalogSearch",
-      "CategoryPage",
-      "ContentItem",
-      "MediaInspector",
-      "ParallaxShelf",
-      "PrintsGrid",
-      "StudioCreate",
-      "StudioCreateAction"
-    ],
-    "tags": [
-      "family/core",
-      "used-by/kol-branding",
-      "used-by/kol-fxr",
-      "used-by/kol-monitor",
-      "used-by/kol-website"
-    ],
-    "weighted": 48,
-    "internal": 59,
-    "src": "./molecules/ContentCard.jsx",
-    "edgeCount": 16,
-    "edges": [
-      {
-        "file": "kol-monitor/src/pages/dev/CardFlipPage.jsx",
-        "app": "kol-monitor",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-branding/apps/brand/src/App.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-branding/apps/site/src/pages/BrandGuide.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-branding/packages/kol-resume/src/pages/ResumeLibrary.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/pages/DevCards.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/foundry/src-c/components/foundry/TypefaceLibraryGridWithVariables.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/foundry/src-c/routes/foundry/FoundryInfo.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/record/src/brand/pages/IconsGallery.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/record/src/pages/Prints.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/components/content/ParallaxShelf.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/components/foundry/TypefaceLibraryGridWithVariables.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/components/sections/shared/StackLatest.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/routes/Stack.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/routes/Work.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/routes/WorkDetail.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/routes/prints/PrintsGrid.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      }
-    ],
-    "examples": [
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/apps/brand/src/App.jsx",
-        "code": "<ContentCard key={a.id} variant=\"article\" ratio=\"16 / 9\" eyebrow={a.eyebrow} title={a.label} body={a.body}\n            media={a.media && <img src={a.media} alt=\"\" className=\"size-full object-cover\" />"
-      },
-      {
-        "app": "kol-monitor",
-        "file": "kol-monitor/src/pages/dev/CardFlipPage.jsx",
-        "code": "<ContentCard\n                  key={name}\n                  variant=\"app\"\n                  title={name}\n                  date={Date.parse('2026-10-24')}\n                  media={front.src}\n                  back={back.src}\n                  backReveal={mode}\n                  mark={{ icon: 'nav-rack', label: 'Patch' }}\n                  fit=\"cover\"\n                />"
-      },
-      {
-        "app": "kol-website",
-        "file": "kol-website/apps/foundry/src-c/components/foundry/TypefaceLibraryGridWithVariables.jsx",
-        "code": "<ContentCard\n                key={typeface.link}\n                variant=\"typeface\"\n                title={typeface.name}\n                body={typeface.styles}\n                href={base + typeface.link}\n                onNavigate={go(typeface.link)}\n                media={\n                  <div className=\"w-"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/pages/DevCards.jsx",
-        "code": "<ContentCard key={f.id} {...homeCard(f)} />"
-      },
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/apps/site/src/pages/BrandGuide.jsx",
-        "code": "<ContentCard key={b.file} variant=\"article\" ratio={`${b.w} / ${b.h}`}\n    media={<Board file={b.file} w={b.w} h={b.h} title={b.title || b.file} />"
       }
     ]
   },
@@ -11300,8 +11199,7 @@
       "MenuFloat",
       "MenuFloatRows",
       "ModalDialog",
-      "ModalProvider",
-      "RailFloat"
+      "ModalProvider"
     ],
     "tags": [
       "family/core",
@@ -11310,7 +11208,7 @@
       "used-by/kol-website"
     ],
     "weighted": 42,
-    "internal": 9,
+    "internal": 6,
     "src": "./molecules/Header.jsx",
     "edgeCount": 14,
     "edges": [
@@ -12231,135 +12129,6 @@
     ]
   },
   {
-    "name": "ToggleCheckbox",
-    "pkg": "@kolkrabbi/kol-component",
-    "category": "atoms",
-    "family": "Core",
-    "origin": null,
-    "count": 10,
-    "apps": [
-      "kol-branding",
-      "kol-fxr",
-      "kol-website"
-    ],
-    "files": 9,
-    "appsVia": [
-      "kol-atlas",
-      "kol-foundry",
-      "kol-hq",
-      "kol-mirror",
-      "kol-monitor"
-    ],
-    "via": [
-      "CollectionTable",
-      "Dialog",
-      "IndexRow",
-      "KineticPanel",
-      "MediaInspector",
-      "ModalDialog",
-      "ModalProvider",
-      "RecordManager",
-      "TaskCard",
-      "TaskRow",
-      "WindowBatchExport",
-      "WindowLayerEffects",
-      "WindowSaveAs"
-    ],
-    "tags": [
-      "family/core",
-      "used-by/kol-branding",
-      "used-by/kol-fxr",
-      "used-by/kol-website"
-    ],
-    "weighted": 27,
-    "internal": 39,
-    "src": "./atoms/ToggleCheckbox.jsx",
-    "edgeCount": 9,
-    "edges": [
-      {
-        "file": "kol-branding/packages/kol-styleguide/src/IconBrowser.jsx",
-        "app": "kol-branding",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-branding/packages/kol-resume/src/components/KitOptions.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/shell/properties/Canvas.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/foundry/src/shop/CartPanel.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/foundry/src-a/shop/CartPanel.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/foundry/src-c/shop/CartPanel.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/record/src/components/DashboardCapture.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/record/src/components/DashboardCard.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/record/src/components/DashboardTasks.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      }
-    ],
-    "examples": [
-      {
-        "app": "kol-website",
-        "file": "kol-website/apps/record/src/components/DashboardCapture.jsx",
-        "code": "<ToggleCheckbox\n                  checked={false}\n                  onChange={() => closeTask(t.id, t.content)}\n                  title=\"Complete → Done\"\n                  className=\"flex-1 min-w-0\"\n                  label={<span className=\"kol-sans-body-03 text-body normal-case tracking-normal\">{t.content}{t.due && <span className=\"kol-mono-10 text-meta ml-2\">{t.due}</span>}</span>}\n                />"
-      },
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/packages/kol-resume/src/components/KitOptions.jsx",
-        "code": "<ToggleCheckbox key={p.id} checked={pages.includes(p.id)} onChange={() => togglePage(p.id)} label={`${String(i + 1).padStart(2, '0')}  ${p.label}`} />"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/editor/shell/properties/Canvas.jsx",
-        "code": "<ToggleCheckbox checked={f.clip !== false} onChange={() => set('clip', f.clip === false)} aria-label=\"Clip content\" />"
-      },
-      {
-        "app": "kol-website",
-        "file": "kol-website/apps/record/src/components/DashboardCard.jsx",
-        "code": "<ToggleCheckbox\n                  checked={!!t.done}\n                  onChange={() => toggleTask(i)}\n                  label={<span className={`kol-sans-body-03 normal-case tracking-normal ${t.done ? 'text-meta line-through' : 'text-body'}`}>{t.text}{t.due && <span className=\"kol-mono-10 text-meta ml-2\">{t.due}</span>}</span>}\n                />"
-      },
-      {
-        "app": "kol-website",
-        "file": "kol-website/apps/record/src/components/DashboardTasks.jsx",
-        "code": "<ToggleCheckbox\n        checked={!!item.done}\n        onChange={onToggle}\n        className=\"flex-1 min-w-0\"\n        label={<span className={`kol-sans-body-03 normal-case tracking-normal ${item.done ? 'text-meta line-through' : 'text-body'}`}>{item.text}</span>}\n      />"
-      }
-    ]
-  },
-  {
     "name": "ContentText",
     "pkg": "@kolkrabbi/kol-component",
     "category": "molecules",
@@ -12588,129 +12357,6 @@
         "app": "kol-fxr",
         "file": "kol-fxr/src/pages/DevCards.jsx",
         "code": "<ContentRow key={f.id} {...homeCard(f)} />"
-      }
-    ]
-  },
-  {
-    "name": "CommandOverlay",
-    "pkg": "@kolkrabbi/kol-component",
-    "category": "organisms",
-    "family": "Editor",
-    "origin": "kol-fxr/src/editor/search/",
-    "count": 10,
-    "apps": [
-      "kol-branding",
-      "kol-foundry",
-      "kol-fxr",
-      "kol-website"
-    ],
-    "files": 8,
-    "appsVia": [
-      "kol-atlas",
-      "kol-hq",
-      "kol-mirror",
-      "kol-monitor"
-    ],
-    "via": [
-      "AppHub",
-      "CommandPalette",
-      "MediaInspector",
-      "ShellContentWidthContext",
-      "ShellFullHeightContext",
-      "ShellLayout",
-      "ShellNavCollapsedContext",
-      "ShellNavColumn",
-      "ShellSearchOverlay",
-      "ShellSearchScopeContext",
-      "ShortcutsOverlay",
-      "ToolRow"
-    ],
-    "tags": [
-      "family/editor",
-      "used-by/kol-branding",
-      "used-by/kol-foundry",
-      "used-by/kol-fxr",
-      "used-by/kol-website"
-    ],
-    "weighted": 24,
-    "internal": 24,
-    "src": "./organisms/CommandOverlay.jsx",
-    "edgeCount": 8,
-    "edges": [
-      {
-        "file": "kol-website/apps/metric/src/dashboard/Dashboard.jsx",
-        "app": "kol-website",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/components/workshop/shell/ShellLayout.jsx",
-        "app": "kol-website",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-branding/apps/site/src/App.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx",
-        "app": "kol-foundry",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/search/ModalSearchHost.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/shell/windows/WindowShortcuts.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/monitor/rack/ModalSearchModules.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/record/src/App.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      }
-    ],
-    "examples": [
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/apps/site/src/App.jsx",
-        "code": "<CommandOverlay\n        open={open}\n        onClose={() => { setOpen(false); setQ('') }}\n        query={q}\n        onQueryChange={setQ}\n        results={search(q)}\n        onSelect={(r) => { setOpen(false); setQ(''); navigate(r.to) }}\n        placeholder=\"Search boards\"\n      />"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/editor/search/ModalSearchHost.jsx",
-        "code": "<CommandOverlay size=\"md\"\n      open={open}\n      onClose={() => setOpen(false)}\n      query={query}\n      onQueryChange={setQuery}\n      tabs={TABS}\n      tab={tab}\n      onTab={setTab}\n      groups={groups}\n      active={active}\n      onActive={setActive}\n      onSelect={run}\n      empty={mode === 'editor' ? 'Search files, layers, pages, tools, menu actions and shortcuts by name.' : 'Search files, pages, menu actions and shortcuts by name.'}\n    />"
-      },
-      {
-        "app": "kol-website",
-        "file": "kol-website/apps/metric/src/dashboard/Dashboard.jsx",
-        "code": "<CommandOverlay open={open} onClose={onClose} query={q} onQueryChange={setQ} results={results} suggestions={suggestions} placeholder=\"Search\"\n      selectLabel=\"Filter\"\n      onSelect={(r) => onPick(r.item.section ? { section: r.item.section } : { key: r.item.key, op: 'eq', value: r.item.value })} />"
-      },
-      {
-        "app": "kol-foundry",
-        "file": "kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx",
-        "code": "<CommandOverlay open={overlay === 'search'} onClose={() => setOverlay(null)} query={query} onQueryChange={setQuery}\n        results={[...commands, ...pageRows].filter((c) => match(c.label))} suggestions={commands} onSelect={(r) => { setOverlay(null); r.run() }}\n        placeholder=\"Search tools, actions, pages…\" shortcutHint=\"⌘K\" selectLabel=\"Run\" enterLabel=\"Run\"\n        tabs={[{ id: 'all', label: 'All' }, { id: 'actions', label: 'Actions' }, { id: 'tools', label: 'Tools' }, { id: 'pages', label: 'Pages' }]} />"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/monitor/rack/ModalSearchModules.jsx",
-        "code": "<CommandOverlay\n      open={open}\n      onClose={close}\n      query={query}\n      onQueryChange={setQuery}\n      placeholder=\"Search modules…\"\n      groups={groups}\n      active={active}\n      onActive={setActive}\n      onSelect={(item) => {\n        const s = SCOPES.find((x) => x.id === item.id)\n        if (s) return setScope(s)\n        const row = findCompatibleRow(rows, item, capacity)\n        if (row) onAdd(item.id, row.id)\n        close()\n      }}\n    />"
       }
     ]
   },
@@ -13032,79 +12678,95 @@
     ]
   },
   {
-    "name": "MarkdownPage",
-    "pkg": "@kolkrabbi/kol-framework",
-    "category": "framework",
-    "family": "Docs",
+    "name": "ToggleCheckbox",
+    "pkg": "@kolkrabbi/kol-component",
+    "category": "atoms",
+    "family": "Core",
     "origin": null,
-    "count": 10,
+    "count": 9,
     "apps": [
       "kol-branding",
+      "kol-fxr",
       "kol-website"
     ],
-    "files": 9,
-    "appsVia": [],
-    "via": [],
+    "files": 8,
+    "appsVia": [
+      "kol-atlas",
+      "kol-foundry",
+      "kol-hq",
+      "kol-mirror",
+      "kol-monitor"
+    ],
+    "via": [
+      "CollectionTable",
+      "Dialog",
+      "IndexRow",
+      "KineticPanel",
+      "MediaInspector",
+      "ModalDialog",
+      "ModalProvider",
+      "RecordManager",
+      "TaskCard",
+      "TaskRow",
+      "WindowBatchExport",
+      "WindowLayerEffects",
+      "WindowSaveAs"
+    ],
     "tags": [
-      "family/docs",
+      "family/core",
       "used-by/kol-branding",
+      "used-by/kol-fxr",
       "used-by/kol-website"
     ],
-    "weighted": 27,
-    "internal": 3,
-    "src": "./MarkdownPage.jsx",
-    "edgeCount": 9,
+    "weighted": 24,
+    "internal": 39,
+    "src": "./atoms/ToggleCheckbox.jsx",
+    "edgeCount": 8,
     "edges": [
       {
-        "file": "kol-branding/apps/brand/src/document/App.jsx",
+        "file": "kol-branding/packages/kol-styleguide/src/IconBrowser.jsx",
         "app": "kol-branding",
         "uses": 2,
         "stars": 3
       },
       {
-        "file": "kol-branding/apps/workspace/src/App.jsx",
+        "file": "kol-branding/packages/kol-resume/src/components/KitOptions.jsx",
         "app": "kol-branding",
         "uses": 1,
         "stars": 3
       },
       {
-        "file": "kol-branding/packages/kol-styleguide/src/DocumentLibrary.jsx",
-        "app": "kol-branding",
+        "file": "kol-fxr/src/editor/shell/properties/Canvas.jsx",
+        "app": "kol-fxr",
         "uses": 1,
         "stars": 3
       },
       {
-        "file": "kol-website/apps/record/src/pages/Clients.jsx",
+        "file": "kol-website/apps/foundry/src/shop/CartPanel.jsx",
         "app": "kol-website",
         "uses": 1,
         "stars": 3
       },
       {
-        "file": "kol-website/apps/record/src/pages/Finances.jsx",
+        "file": "kol-website/apps/foundry/src-a/shop/CartPanel.jsx",
         "app": "kol-website",
         "uses": 1,
         "stars": 3
       },
       {
-        "file": "kol-website/apps/record/src/pages/Opportunities.jsx",
+        "file": "kol-website/apps/foundry/src-c/shop/CartPanel.jsx",
         "app": "kol-website",
         "uses": 1,
         "stars": 3
       },
       {
-        "file": "kol-website/apps/record/src/pages/PortfolioProject.jsx",
+        "file": "kol-website/apps/record/src/components/DashboardCapture.jsx",
         "app": "kol-website",
         "uses": 1,
         "stars": 3
       },
       {
-        "file": "kol-website/apps/record/src/pages/Prints.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/record/src/pages/Studio.jsx",
+        "file": "kol-website/apps/record/src/components/DashboardCard.jsx",
         "app": "kol-website",
         "uses": 1,
         "stars": 3
@@ -13112,29 +12774,29 @@
     ],
     "examples": [
       {
+        "app": "kol-website",
+        "file": "kol-website/apps/record/src/components/DashboardCapture.jsx",
+        "code": "<ToggleCheckbox\n                  checked={false}\n                  onChange={() => closeTask(t.id, t.content)}\n                  title=\"Complete → Done\"\n                  className=\"flex-1 min-w-0\"\n                  label={<span className=\"kol-sans-body-03 text-body normal-case tracking-normal\">{t.content}{t.due && <span className=\"kol-mono-10 text-meta ml-2\">{t.due}</span>}</span>}\n                />"
+      },
+      {
         "app": "kol-branding",
-        "file": "kol-branding/apps/brand/src/document/App.jsx",
-        "code": "<MarkdownPage key={t.id} source={docSource(t.file)} numbered={t.numbered} toc={toc} linkNotes={t.notes} resolveLink={resolveLink} assetUrl={assetOf(t.file)} />"
+        "file": "kol-branding/packages/kol-resume/src/components/KitOptions.jsx",
+        "code": "<ToggleCheckbox key={p.id} checked={pages.includes(p.id)} onChange={() => togglePage(p.id)} label={`${String(i + 1).padStart(2, '0')}  ${p.label}`} />"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/editor/shell/properties/Canvas.jsx",
+        "code": "<ToggleCheckbox checked={f.clip !== false} onChange={() => set('clip', f.clip === false)} aria-label=\"Clip content\" />"
       },
       {
         "app": "kol-website",
-        "file": "kol-website/apps/record/src/pages/Clients.jsx",
-        "code": "<MarkdownPage key={d.id} source={d.body} toc={false} />"
+        "file": "kol-website/apps/record/src/components/DashboardCard.jsx",
+        "code": "<ToggleCheckbox\n                  checked={!!t.done}\n                  onChange={() => toggleTask(i)}\n                  label={<span className={`kol-sans-body-03 normal-case tracking-normal ${t.done ? 'text-meta line-through' : 'text-body'}`}>{t.text}{t.due && <span className=\"kol-mono-10 text-meta ml-2\">{t.due}</span>}</span>}\n                />"
       },
       {
         "app": "kol-branding",
-        "file": "kol-branding/apps/brand/src/document/App.jsx",
-        "code": "<MarkdownPage key={name} source={src} toc={toc} resolveLink={resolveLink} assetUrl={assetOf('')} />"
-      },
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/apps/workspace/src/App.jsx",
-        "code": "<MarkdownPage key={shown ? shown.id : active} source={md} toc={false} resolveLink={resolveLink} />"
-      },
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/packages/kol-styleguide/src/DocumentLibrary.jsx",
-        "code": "<MarkdownPage key={row.id} source={row.source} {...page} />"
+        "file": "kol-branding/packages/kol-styleguide/src/IconBrowser.jsx",
+        "code": "<ToggleCheckbox variant=\"media\" checked={selected} onChange={() => {}} onClick={(e) => { e.preventDefault(); e.stopPropagation(); onPick(item.name, e) }} aria-label={`Select ${item.name}`} />"
       }
     ]
   },
@@ -13246,81 +12908,119 @@
     ]
   },
   {
-    "name": "MenuDropdownItem",
+    "name": "CommandOverlay",
     "pkg": "@kolkrabbi/kol-component",
-    "category": "molecules",
-    "family": "Core",
-    "origin": null,
+    "category": "organisms",
+    "family": "Editor",
+    "origin": "kol-fxr/src/editor/search/",
     "count": 9,
     "apps": [
-      "kol-chess",
+      "kol-branding",
+      "kol-foundry",
       "kol-fxr",
+      "kol-website"
+    ],
+    "files": 7,
+    "appsVia": [
+      "kol-atlas",
+      "kol-hq",
+      "kol-mirror",
       "kol-monitor"
     ],
-    "files": 4,
-    "appsVia": [],
-    "via": [],
-    "tags": [
-      "family/core",
-      "used-by/kol-chess",
-      "used-by/kol-fxr",
-      "used-by/kol-monitor"
+    "via": [
+      "AppHub",
+      "CommandPalette",
+      "MediaInspector",
+      "ShellContentWidthContext",
+      "ShellFullHeightContext",
+      "ShellLayout",
+      "ShellNavCollapsedContext",
+      "ShellNavColumn",
+      "ShellSearchOverlay",
+      "ShellSearchScopeContext",
+      "ShortcutsOverlay",
+      "ToolRow"
     ],
-    "weighted": 14,
-    "internal": 8,
-    "src": "./molecules/MenuItem.jsx",
-    "edgeCount": 4,
+    "tags": [
+      "family/editor",
+      "used-by/kol-branding",
+      "used-by/kol-foundry",
+      "used-by/kol-fxr",
+      "used-by/kol-website"
+    ],
+    "weighted": 21,
+    "internal": 24,
+    "src": "./organisms/CommandOverlay.jsx",
+    "edgeCount": 7,
     "edges": [
       {
-        "file": "kol-monitor/src/rack/ModuleMenu.jsx",
-        "app": "kol-monitor",
-        "uses": 4,
-        "stars": 4
+        "file": "kol-website/apps/metric/src/dashboard/Dashboard.jsx",
+        "app": "kol-website",
+        "uses": 2,
+        "stars": 3
       },
       {
-        "file": "kol-fxr/src/editor/shell/LiveFilterRows.jsx",
-        "app": "kol-fxr",
-        "uses": 3,
-        "stars": 4
+        "file": "kol-website/apps/web/src/components/workshop/shell/ShellLayout.jsx",
+        "app": "kol-website",
+        "uses": 2,
+        "stars": 3
       },
       {
-        "file": "kol-chess/src/database/QueryConsole.jsx",
-        "app": "kol-chess",
+        "file": "kol-branding/apps/site/src/App.jsx",
+        "app": "kol-branding",
         "uses": 1,
         "stars": 3
       },
       {
-        "file": "kol-monitor/src/modules/display/OscilloscopeModule.jsx",
-        "app": "kol-monitor",
+        "file": "kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx",
+        "app": "kol-foundry",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/search/ModalSearchHost.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/shell/windows/WindowShortcuts.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/monitor/rack/ModalSearchModules.jsx",
+        "app": "kol-fxr",
         "uses": 1,
         "stars": 3
       }
     ],
     "examples": [
       {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/editor/shell/LiveFilterRows.jsx",
-        "code": "<MenuDropdownItem onClick={t.clear} disabled={t.chain.length === 0}>None</MenuDropdownItem>\n      <MenuDropdownDivider />"
-      },
-      {
-        "app": "kol-monitor",
-        "file": "kol-monitor/src/rack/ModuleMenu.jsx",
-        "code": "<MenuDropdownItem onClick={() => navigate(`/library/module/${p.mod.type}`)}>Open module page</MenuDropdownItem>\n          {p.parked\n            ? (onReturn && <MenuDropdownItem onClick={() => onReturn(p.mod.id)}>Return</MenuDropdownItem>)\n            : (onPark && <MenuDropdownItem onClick={() => onPark(p.mod.id)}>Park</MenuDropdownItem>)}\n          {onDelete && <MenuDropdownItem onClick={() => onDelete(p.mod.id)}>Delete</MenuDropdownItem>}\n        </>"
-      },
-      {
-        "app": "kol-chess",
-        "file": "kol-chess/src/database/QueryConsole.jsx",
-        "code": "<MenuDropdownItem key={name} onClick={() =>"
+        "app": "kol-branding",
+        "file": "kol-branding/apps/site/src/App.jsx",
+        "code": "<CommandOverlay\n        open={open}\n        onClose={() => { setOpen(false); setQ('') }}\n        query={q}\n        onQueryChange={setQ}\n        results={search(q)}\n        onSelect={(r) => { setOpen(false); setQ(''); navigate(r.to) }}\n        placeholder=\"Search boards\"\n      />"
       },
       {
         "app": "kol-fxr",
-        "file": "kol-fxr/src/editor/shell/LiveFilterRows.jsx",
-        "code": "<MenuDropdownItem key={f.id} onClick={() => t.apply(f)} shortcut={check(t.inChain(f.id))}>{fx().liveFilterLabel(f)}…</MenuDropdownItem>\n          ))}\n        </MenuDropdownNest>\n      )))}\n    </>"
+        "file": "kol-fxr/src/editor/search/ModalSearchHost.jsx",
+        "code": "<CommandOverlay size=\"md\"\n      open={open}\n      onClose={() => setOpen(false)}\n      query={query}\n      onQueryChange={setQuery}\n      tabs={TABS}\n      tab={tab}\n      onTab={setTab}\n      groups={groups}\n      active={active}\n      onActive={setActive}\n      onSelect={run}\n      empty={mode === 'editor' ? 'Search files, layers, pages, tools, menu actions and shortcuts by name.' : 'Search files, pages, menu actions and shortcuts by name.'}\n    />"
       },
       {
-        "app": "kol-monitor",
-        "file": "kol-monitor/src/rack/ModuleMenu.jsx",
-        "code": "<MenuDropdownItem onClick={() => onReturn(p.mod.id)}>Return</MenuDropdownItem>)\n            : (onPark && <MenuDropdownItem onClick={() => onPark(p.mod.id)}>Park</MenuDropdownItem>)}\n          {onDelete && <MenuDropdownItem onClick={() => onDelete(p.mod.id)}>Delete</MenuDropdownItem>}\n        </>"
+        "app": "kol-website",
+        "file": "kol-website/apps/metric/src/dashboard/Dashboard.jsx",
+        "code": "<CommandOverlay open={open} onClose={onClose} query={q} onQueryChange={setQ} results={results} suggestions={suggestions} placeholder=\"Search\"\n      selectLabel=\"Filter\"\n      onSelect={(r) => onPick(r.item.section ? { section: r.item.section } : { key: r.item.key, op: 'eq', value: r.item.value })} />"
+      },
+      {
+        "app": "kol-foundry",
+        "file": "kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx",
+        "code": "<CommandOverlay open={overlay === 'search'} onClose={() => setOverlay(null)} query={query} onQueryChange={setQuery}\n        results={[...commands, ...pageRows].filter((c) => match(c.label))} suggestions={commands} onSelect={(r) => { setOverlay(null); r.run() }}\n        placeholder=\"Search tools, actions, pages…\" shortcutHint=\"⌘K\" selectLabel=\"Run\" enterLabel=\"Run\"\n        tabs={[{ id: 'all', label: 'All' }, { id: 'actions', label: 'Actions' }, { id: 'tools', label: 'Tools' }, { id: 'pages', label: 'Pages' }]} />"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/monitor/rack/ModalSearchModules.jsx",
+        "code": "<CommandOverlay\n      open={open}\n      onClose={close}\n      query={query}\n      onQueryChange={setQuery}\n      placeholder=\"Search modules…\"\n      groups={groups}\n      active={active}\n      onActive={setActive}\n      onSelect={(item) => {\n        const s = SCOPES.find((x) => x.id === item.id)\n        if (s) return setScope(s)\n        const row = findCompatibleRow(rows, item, capacity)\n        if (row) onAdd(item.id, row.id)\n        close()\n      }}\n    />"
       }
     ]
   },
@@ -13699,6 +13399,107 @@
         "app": "kol-branding",
         "file": "kol-branding/packages/kol-styleguide/src/LayoutGuide.jsx",
         "code": "<PageHero key={s.key} id={s.id} label={s.label} title={s.title} lede={s.lede} />"
+      }
+    ]
+  },
+  {
+    "name": "MarkdownPage",
+    "pkg": "@kolkrabbi/kol-framework",
+    "category": "framework",
+    "family": "Docs",
+    "origin": null,
+    "count": 9,
+    "apps": [
+      "kol-branding",
+      "kol-website"
+    ],
+    "files": 8,
+    "appsVia": [],
+    "via": [],
+    "tags": [
+      "family/docs",
+      "used-by/kol-branding",
+      "used-by/kol-website"
+    ],
+    "weighted": 24,
+    "internal": 3,
+    "src": "./MarkdownPage.jsx",
+    "edgeCount": 8,
+    "edges": [
+      {
+        "file": "kol-branding/apps/brand/src/document/App.jsx",
+        "app": "kol-branding",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/apps/workspace/src/App.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/packages/kol-styleguide/src/DocumentLibrary.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/record/src/pages/Clients.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/record/src/pages/Finances.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/record/src/pages/Opportunities.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/record/src/pages/Prints.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/record/src/pages/Studio.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      }
+    ],
+    "examples": [
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/apps/brand/src/document/App.jsx",
+        "code": "<MarkdownPage key={t.id} source={docSource(t.file)} numbered={t.numbered} toc={toc} linkNotes={t.notes} resolveLink={resolveLink} assetUrl={assetOf(t.file)} />"
+      },
+      {
+        "app": "kol-website",
+        "file": "kol-website/apps/record/src/pages/Clients.jsx",
+        "code": "<MarkdownPage key={d.id} source={d.body} toc={false} />"
+      },
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/apps/brand/src/document/App.jsx",
+        "code": "<MarkdownPage key={name} source={src} toc={toc} resolveLink={resolveLink} assetUrl={assetOf('')} />"
+      },
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/apps/workspace/src/App.jsx",
+        "code": "<MarkdownPage key={shown ? shown.id : active} source={md} toc={false} resolveLink={resolveLink} />"
+      },
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/packages/kol-styleguide/src/DocumentLibrary.jsx",
+        "code": "<MarkdownPage key={row.id} source={row.source} {...page} />"
       }
     ]
   },
@@ -14792,7 +14593,7 @@
       "used-by/kol-fxr"
     ],
     "weighted": 21,
-    "internal": 3,
+    "internal": 6,
     "src": "./RightRail.jsx",
     "edgeCount": 7,
     "edges": [
@@ -15312,6 +15113,107 @@
     ]
   },
   {
+    "name": "CatalogPage",
+    "pkg": "@kolkrabbi/kol-shell",
+    "category": "flat",
+    "family": "Core",
+    "origin": null,
+    "count": 7,
+    "apps": [
+      "kol-branding",
+      "kol-fxr",
+      "kol-mirror",
+      "kol-monitor"
+    ],
+    "files": 6,
+    "appsVia": [
+      "kol-atlas",
+      "kol-website"
+    ],
+    "via": [
+      "AppStudio",
+      "CatalogHome",
+      "HubHome",
+      "NotesCatalog"
+    ],
+    "tags": [
+      "family/core",
+      "used-by/kol-branding",
+      "used-by/kol-fxr",
+      "used-by/kol-mirror",
+      "used-by/kol-monitor"
+    ],
+    "weighted": 18,
+    "internal": 27,
+    "src": "./CatalogPage.jsx",
+    "edgeCount": 6,
+    "edges": [
+      {
+        "file": "kol-fxr/src/editor/pages/Library.jsx",
+        "app": "kol-fxr",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/packages/kol-deck/src/DecksCatalog.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/pages/Home.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-mirror/src/pages/LibraryPage.jsx",
+        "app": "kol-mirror",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-monitor/src/pages/LibraryPage.jsx",
+        "app": "kol-monitor",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-monitor/src/pages/dev/AppCardPage.jsx",
+        "app": "kol-monitor",
+        "uses": 1,
+        "stars": 3
+      }
+    ],
+    "examples": [
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/packages/kol-deck/src/DecksCatalog.jsx",
+        "code": "<CatalogPage\n      preset=\"shelf\"\n      header={header ?? {\n        title: 'Decks',\n        subtitle: 'Every presentation. Open one to edit or present it; export as PDF, PNG or PPTX from its File menu.',\n      }}\n      items={(decks ?? []).map((d) =>"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/editor/pages/Home.jsx",
+        "code": "<CatalogPage browser sidebar={rail}>\n        {topBar}\n        <CatalogSearch {...s.results} onOpen={openHit}\n          card={(item) => (item.folderCard\n            ? <ContentCard file={{ id: item.id, name: item.title, icon: 'folder' }} meta={<span>Edited {ago(item.modified)}</span>} onOpen={() => openHit(item)} />"
+      },
+      {
+        "app": "kol-monitor",
+        "file": "kol-monitor/src/pages/dev/AppCardPage.jsx",
+        "code": "<CatalogPage\n      preset=\"app\"\n      header={{ title: 'App card', subtitle: 'CatalogPage preset=\"app\" on your files' }}\n      key={view}\n      items={view === 'modules' ? MODULES : library}\n      views={VIEWS}\n      view={view}\n      onViewChange={setView}\n      searchKeys={['title', 'name']}\n      toCard={toCard}\n    />"
+      },
+      {
+        "app": "kol-mirror",
+        "file": "kol-mirror/src/pages/LibraryPage.jsx",
+        "code": "<CatalogPage\n      key={view}\n      preset=\"app\"\n      header={{ title: 'Library', subtitle: 'Modules and patches' }}\n      items={files ? patches : modules}\n      views={[{ value: 'patches', label: 'PATCHES' }, { value: 'modules', label: 'MODULES' }]}\n      view={view}\n      onViewChange={setView}\n      filtersTitle={files ? 'All Patches' : 'All Modules'}\n      filterGroups={files ? undefined : [{ label: 'Modules', key: 'group', values: MODULE_GROUP_VALUES }]}\n      searchKeys={['title', 'name', 'group']}\n      toCard={card}\n    />"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/editor/pages/Library.jsx",
+        "code": "<CatalogPage browser>\n      <BrowserTopBar\n        crumbs={['Library', ...(slug != null ? [file?.name ?? 'File not found'] : [])]}\n      />"
+      }
+    ]
+  },
+  {
     "name": "IconToggle",
     "pkg": "@kolkrabbi/kol-component",
     "category": "atoms",
@@ -15325,10 +15227,17 @@
     ],
     "files": 4,
     "appsVia": [
-      "kol-foundry"
+      "kol-atlas",
+      "kol-chess",
+      "kol-foundry",
+      "kol-hq",
+      "kol-mirror",
+      "kol-website"
     ],
     "via": [
       "CompareGrid",
+      "ContentCard",
+      "FileTable",
       "FolderCard",
       "LayerRow",
       "TimelineDock"
@@ -15340,7 +15249,7 @@
       "used-by/kol-monitor"
     ],
     "weighted": 13,
-    "internal": 25,
+    "internal": 31,
     "src": "./atoms/IconToggle.jsx",
     "edgeCount": 4,
     "edges": [
@@ -15531,8 +15440,7 @@
       "kol-chess",
       "kol-foundry",
       "kol-mirror",
-      "kol-monitor",
-      "kol-website"
+      "kol-monitor"
     ],
     "via": [
       "AppFloatNav",
@@ -15587,6 +15495,77 @@
         "app": "kol-fxr",
         "file": "kol-fxr/src/editor/labs/Transport.jsx",
         "code": "<ToolRailSlot icon={railsHidden ? 'sidebar-expand' : 'sidebar-collapse'} label={railsHidden ? 'Expand navigation' : 'Collapse navigation'} kbd=\"⇧\\\" onClick={onRails} />"
+      }
+    ]
+  },
+  {
+    "name": "MenuDropdownItem",
+    "pkg": "@kolkrabbi/kol-component",
+    "category": "molecules",
+    "family": "Core",
+    "origin": null,
+    "count": 6,
+    "apps": [
+      "kol-chess",
+      "kol-monitor"
+    ],
+    "files": 3,
+    "appsVia": [],
+    "via": [],
+    "tags": [
+      "family/core",
+      "used-by/kol-chess",
+      "used-by/kol-monitor"
+    ],
+    "weighted": 10,
+    "internal": 8,
+    "src": "./molecules/MenuItem.jsx",
+    "edgeCount": 3,
+    "edges": [
+      {
+        "file": "kol-monitor/src/rack/ModuleMenu.jsx",
+        "app": "kol-monitor",
+        "uses": 4,
+        "stars": 4
+      },
+      {
+        "file": "kol-chess/src/database/QueryConsole.jsx",
+        "app": "kol-chess",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-monitor/src/modules/display/OscilloscopeModule.jsx",
+        "app": "kol-monitor",
+        "uses": 1,
+        "stars": 3
+      }
+    ],
+    "examples": [
+      {
+        "app": "kol-monitor",
+        "file": "kol-monitor/src/rack/ModuleMenu.jsx",
+        "code": "<MenuDropdownItem onClick={() => navigate(`/library/module/${p.mod.type}`)}>Open module page</MenuDropdownItem>\n          {p.parked\n            ? (onReturn && <MenuDropdownItem onClick={() => onReturn(p.mod.id)}>Return</MenuDropdownItem>)\n            : (onPark && <MenuDropdownItem onClick={() => onPark(p.mod.id)}>Park</MenuDropdownItem>)}\n          {onDelete && <MenuDropdownItem onClick={() => onDelete(p.mod.id)}>Delete</MenuDropdownItem>}\n        </>"
+      },
+      {
+        "app": "kol-chess",
+        "file": "kol-chess/src/database/QueryConsole.jsx",
+        "code": "<MenuDropdownItem key={name} onClick={() =>"
+      },
+      {
+        "app": "kol-monitor",
+        "file": "kol-monitor/src/rack/ModuleMenu.jsx",
+        "code": "<MenuDropdownItem onClick={() => onReturn(p.mod.id)}>Return</MenuDropdownItem>)\n            : (onPark && <MenuDropdownItem onClick={() => onPark(p.mod.id)}>Park</MenuDropdownItem>)}\n          {onDelete && <MenuDropdownItem onClick={() => onDelete(p.mod.id)}>Delete</MenuDropdownItem>}\n        </>"
+      },
+      {
+        "app": "kol-monitor",
+        "file": "kol-monitor/src/rack/ModuleMenu.jsx",
+        "code": "<MenuDropdownItem onClick={() => onPark(p.mod.id)}>Park</MenuDropdownItem>)}\n          {onDelete && <MenuDropdownItem onClick={() => onDelete(p.mod.id)}>Delete</MenuDropdownItem>}\n        </>"
+      },
+      {
+        "app": "kol-monitor",
+        "file": "kol-monitor/src/rack/ModuleMenu.jsx",
+        "code": "<MenuDropdownItem onClick={() => onDelete(p.mod.id)}>Delete</MenuDropdownItem>}\n        </>"
       }
     ]
   },
@@ -15907,160 +15886,6 @@
     ]
   },
   {
-    "name": "SiteLayout",
-    "pkg": "@kolkrabbi/kol-framework",
-    "category": "framework",
-    "family": "Website",
-    "origin": null,
-    "count": 6,
-    "apps": [
-      "kol-branding",
-      "kol-website"
-    ],
-    "files": 6,
-    "appsVia": [],
-    "via": [],
-    "tags": [
-      "family/website",
-      "used-by/kol-branding",
-      "used-by/kol-website"
-    ],
-    "weighted": 18,
-    "internal": 0,
-    "src": "./SiteLayout.jsx",
-    "edgeCount": 6,
-    "edges": [
-      {
-        "file": "kol-branding/apps/brand/src/App.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-branding/apps/brand/src/document/App.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-branding/apps/brand/src/hub/App.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-branding/apps/brand/src/sections/App.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-branding/apps/site/src/App.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/record/src/App.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      }
-    ],
-    "examples": [
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/apps/brand/src/App.jsx",
-        "code": "<SiteLayout navTree={NAV} sideNav={{ footer: false }} pageWash=\"var(--kol-fg-02)\" />"
-      },
-      {
-        "app": "kol-website",
-        "file": "kol-website/apps/record/src/App.jsx",
-        "code": "<SiteLayout navTree={NAV_TREE} pageWash={pathname === '/' ? undefined : 'var(--kol-fg-02)'} bare />"
-      },
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/apps/brand/src/document/App.jsx",
-        "code": "<SiteLayout navTree={NAV} sideNav={{ footer: false }} pageWash=\"var(--kol-fg-02)\" header={<TabsHeader />"
-      },
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/apps/brand/src/hub/App.jsx",
-        "code": "<SiteLayout navTree={NAV} sideNav={{ bottomItems: BOTTOM, footer: false }} pageWash=\"var(--kol-fg-02)\" />"
-      },
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/apps/brand/src/sections/App.jsx",
-        "code": "<SiteLayout navTree={NAV} pageWash=\"var(--kol-fg-02)\" />"
-      }
-    ]
-  },
-  {
-    "name": "ScrollToTop",
-    "pkg": "@kolkrabbi/kol-framework",
-    "category": "framework",
-    "family": "Core",
-    "origin": null,
-    "count": 6,
-    "apps": [
-      "kol-website"
-    ],
-    "files": 5,
-    "appsVia": [
-      "kol-branding"
-    ],
-    "via": [
-      "Layout"
-    ],
-    "tags": [
-      "family/core",
-      "used-by/kol-website"
-    ],
-    "weighted": 15,
-    "internal": 3,
-    "src": "./ScrollToTop.jsx",
-    "edgeCount": 5,
-    "edges": [
-      {
-        "file": "kol-website/apps/record/src/App.jsx",
-        "app": "kol-website",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/foundry/src/main.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/foundry/src-a/main.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/foundry/src-c/App.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/record/src/brand/components/framework/Layout.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      }
-    ],
-    "examples": [
-      {
-        "app": "kol-website",
-        "file": "kol-website/apps/foundry/src/main.jsx",
-        "code": "<ScrollToTop />"
-      }
-    ]
-  },
-  {
     "name": "PanelLabel",
     "pkg": "@kolkrabbi/kol-hardware",
     "category": "panel",
@@ -16143,103 +15968,6 @@
     ]
   },
   {
-    "name": "AppShell",
-    "pkg": "@kolkrabbi/kol-shell",
-    "category": "flat",
-    "family": "Core",
-    "origin": null,
-    "count": 6,
-    "apps": [
-      "kol-branding",
-      "kol-chess",
-      "kol-website"
-    ],
-    "files": 6,
-    "appsVia": [
-      "kol-atlas",
-      "kol-mirror",
-      "kol-monitor"
-    ],
-    "via": [
-      "AppHub"
-    ],
-    "tags": [
-      "family/core",
-      "used-by/kol-branding",
-      "used-by/kol-chess",
-      "used-by/kol-website"
-    ],
-    "weighted": 18,
-    "internal": 6,
-    "src": "./AppShell.jsx",
-    "edgeCount": 6,
-    "edges": [
-      {
-        "file": "kol-branding/apps/brand/src/document/App.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-branding/apps/brand/src/studiolab/layouts/studio.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-branding/apps/brand/src/studiolab/pages/not-found.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-branding/apps/workspace/src/components/Shell.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-chess/src/Shell.jsx",
-        "app": "kol-chess",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/record/src/App.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      }
-    ],
-    "examples": [
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/apps/brand/src/document/App.jsx",
-        "code": "<AppShell items={APP_ITEMS} currentPath={current} onNavigate={navigate}>\n      {/* the pages carry their own `.kol-page` inset, so no PageShell here; the same tabs header; the TOC is the DS rail */}\n      <TabsHeader />"
-      },
-      {
-        "app": "kol-chess",
-        "file": "kol-chess/src/Shell.jsx",
-        "code": "<AppShell\n      items={NAV_ITEMS}\n      bottomItems={BOTTOM_ITEMS}\n      logomark={LOGOMARK}\n      currentPath={pathname}\n      onNavigate={navigate}\n      settingsPath=\"/settings\"\n      settingsKey=\",\"\n      touch=\"drawer\"\n      navKeys\n    >\n      <Outlet />"
-      },
-      {
-        "app": "kol-website",
-        "file": "kol-website/apps/record/src/App.jsx",
-        "code": "<AppShell appName=\"Record\" logomark={{ svgUrl: recordMark, title: 'Record' }} items={NAV_ITEMS} bottomItems={bottomItems}\n        currentPath={pathname} onNavigate={(path) => (ACTIONS[path] ? ACTIONS[path]() : navigate(path))}\n        pageWash={pathname === '/' ? undefined : 'var(--kol-fg-02)'}>\n        <Outlet />"
-      },
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/apps/brand/src/studiolab/pages/not-found.jsx",
-        "code": "<AppShell>\n      <section className=\"mx-auto flex max-w-xl flex-col items-center gap-4 px-4 py-32 text-center\">\n        <p className=\"font-mono text-sm text-subtle-foreground\">404</p>\n        <h1 className=\"text-3xl font-medium\">This page isn’t in the toolkit.</h1>\n        <p className=\"text-muted-foreground\">Press ⌘K to search, or head back home.</p>\n        <Button asChild>\n          <Link to=\"/\">Back to Studio</Link>\n        </Button>\n      </section>\n    </AppShell>"
-      },
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/apps/workspace/src/components/Shell.jsx",
-        "code": "<AppShell\n      touch=\"drawer\"\n      items={items}\n      logomark={{ svgUrl: '/favicon.svg', title: 'Workspace' }}\n      currentPath={current ? key(current) : ''}\n      onNavigate={navigate}\n      railFade={false}\n    >\n      {children}\n    </AppShell>\n    <ThemeAtFoot />"
-      }
-    ]
-  },
-  {
     "name": "AppFloatNav",
     "pkg": "@kolkrabbi/kol-shell",
     "category": "flat",
@@ -16256,8 +15984,7 @@
       "kol-branding",
       "kol-chess",
       "kol-mirror",
-      "kol-monitor",
-      "kol-website"
+      "kol-monitor"
     ],
     "via": [
       "AppShell",
@@ -16355,8 +16082,7 @@
       "kol-branding",
       "kol-chess",
       "kol-mirror",
-      "kol-monitor",
-      "kol-website"
+      "kol-monitor"
     ],
     "via": [
       "AppFloatNav",
@@ -16368,7 +16094,7 @@
       "used-by/kol-fxr"
     ],
     "weighted": 15,
-    "internal": 6,
+    "internal": 9,
     "src": "./ToolRail.jsx",
     "edgeCount": 5,
     "edges": [
@@ -16428,101 +16154,6 @@
         "app": "kol-fxr",
         "file": "kol-fxr/src/pages/DevWriteTop.jsx",
         "code": "<ToolRail variant=\"dock\"><div className=\"flex items-center gap-2\"><Tools />"
-      }
-    ]
-  },
-  {
-    "name": "CatalogPage",
-    "pkg": "@kolkrabbi/kol-shell",
-    "category": "flat",
-    "family": "Core",
-    "origin": null,
-    "count": 6,
-    "apps": [
-      "kol-branding",
-      "kol-fxr",
-      "kol-mirror",
-      "kol-monitor"
-    ],
-    "files": 5,
-    "appsVia": [
-      "kol-atlas",
-      "kol-website"
-    ],
-    "via": [
-      "AppStudio",
-      "CatalogHome",
-      "HubHome",
-      "NotesCatalog"
-    ],
-    "tags": [
-      "family/core",
-      "used-by/kol-branding",
-      "used-by/kol-fxr",
-      "used-by/kol-mirror",
-      "used-by/kol-monitor"
-    ],
-    "weighted": 15,
-    "internal": 27,
-    "src": "./CatalogPage.jsx",
-    "edgeCount": 5,
-    "edges": [
-      {
-        "file": "kol-fxr/src/editor/pages/Library.jsx",
-        "app": "kol-fxr",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-branding/packages/kol-deck/src/DecksCatalog.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-mirror/src/pages/LibraryPage.jsx",
-        "app": "kol-mirror",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-monitor/src/pages/LibraryPage.jsx",
-        "app": "kol-monitor",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-monitor/src/pages/dev/AppCardPage.jsx",
-        "app": "kol-monitor",
-        "uses": 1,
-        "stars": 3
-      }
-    ],
-    "examples": [
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/packages/kol-deck/src/DecksCatalog.jsx",
-        "code": "<CatalogPage\n      preset=\"shelf\"\n      header={header ?? {\n        title: 'Decks',\n        subtitle: 'Every presentation. Open one to edit or present it; export as PDF, PNG or PPTX from its File menu.',\n      }}\n      items={(decks ?? []).map((d) =>"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/editor/pages/Library.jsx",
-        "code": "<CatalogPage browser>\n      <BrowserTopBar\n        crumbs={['Library', ...(slug != null ? [file?.name ?? 'File not found'] : [])]}\n      />"
-      },
-      {
-        "app": "kol-monitor",
-        "file": "kol-monitor/src/pages/dev/AppCardPage.jsx",
-        "code": "<CatalogPage\n      preset=\"app\"\n      header={{ title: 'App card', subtitle: 'CatalogPage preset=\"app\" on your files' }}\n      key={view}\n      items={view === 'modules' ? MODULES : library}\n      views={VIEWS}\n      view={view}\n      onViewChange={setView}\n      searchKeys={['title', 'name']}\n      toCard={toCard}\n    />"
-      },
-      {
-        "app": "kol-mirror",
-        "file": "kol-mirror/src/pages/LibraryPage.jsx",
-        "code": "<CatalogPage\n      key={view}\n      preset=\"app\"\n      header={{ title: 'Library', subtitle: 'Modules and patches' }}\n      items={files ? patches : modules}\n      views={[{ value: 'patches', label: 'PATCHES' }, { value: 'modules', label: 'MODULES' }]}\n      view={view}\n      onViewChange={setView}\n      filtersTitle={files ? 'All Patches' : 'All Modules'}\n      filterGroups={files ? undefined : [{ label: 'Modules', key: 'group', values: MODULE_GROUP_VALUES }]}\n      searchKeys={['title', 'name', 'group']}\n      toCard={card}\n    />"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/editor/pages/Library.jsx",
-        "code": "<CatalogPage browser>\n      <BrowserTopBar crumbs={['Media']} />"
       }
     ]
   },
@@ -16679,6 +16310,89 @@
     ]
   },
   {
+    "name": "MenuRow",
+    "pkg": "@kolkrabbi/kol-component",
+    "category": "molecules",
+    "family": "Core",
+    "origin": null,
+    "count": 5,
+    "apps": [
+      "kol-branding",
+      "kol-fxr"
+    ],
+    "files": 2,
+    "appsVia": [
+      "kol-atlas",
+      "kol-chess",
+      "kol-foundry",
+      "kol-hq",
+      "kol-mirror",
+      "kol-monitor",
+      "kol-website"
+    ],
+    "via": [
+      "ContextMenu",
+      "MenuDivider",
+      "MenuDropdownDivider",
+      "MenuDropdownItem",
+      "MenuDropdownNest",
+      "MenuFlyout",
+      "MenuItem",
+      "MenuList",
+      "ModuleOscilloscope"
+    ],
+    "tags": [
+      "family/core",
+      "used-by/kol-branding",
+      "used-by/kol-fxr"
+    ],
+    "weighted": 7,
+    "internal": 18,
+    "src": "./molecules/MenuItem.jsx",
+    "edgeCount": 2,
+    "edges": [
+      {
+        "file": "kol-fxr/src/editor/shell/LiveFilterRows.jsx",
+        "app": "kol-fxr",
+        "uses": 3,
+        "stars": 4
+      },
+      {
+        "file": "kol-branding/packages/kol-styleguide/src/IconBrowser.jsx",
+        "app": "kol-branding",
+        "uses": 2,
+        "stars": 3
+      }
+    ],
+    "examples": [
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/packages/kol-styleguide/src/IconBrowser.jsx",
+        "code": "<MenuRow rowClass={ROW} onClick={keep(() => onOff(on.length === g.values.length ? [...g.values] : []))} indicator={on.length === g.values.length ? 'check' : undefined}>{g.all ?? 'All'}</MenuRow>\n      <MenuDivider className=\"kol-menu-rule\" />"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/editor/shell/LiveFilterRows.jsx",
+        "code": "<MenuRow onClick={t.clear} disabled={t.chain.length === 0}>None</MenuRow>\n      <MenuDivider />"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/editor/shell/LiveFilterRows.jsx",
+        "code": "<MenuRow key={f.id} onClick={() => t.apply(f)} shortcut={check(t.inChain(f.id))}>{fx().liveFilterLabel(f)}…</MenuRow>\n          ))}\n        </MenuFlyout>\n      )))}\n    </>"
+      },
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/packages/kol-styleguide/src/IconBrowser.jsx",
+        "code": "<MenuRow key={v} rowClass={ROW} onClick={keep(() =>"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/editor/shell/LiveFilterRows.jsx",
+        "code": "<MenuRow key={f.id} onClick={() => t.apply(f)} disabled={!t.target} shortcut={check(t.inChain(f.id))}>{fx().liveFilterLabel(f)}…</MenuRow>"
+      }
+    ]
+  },
+  {
     "name": "LeftRail",
     "pkg": "@kolkrabbi/kol-component",
     "category": "organisms",
@@ -16698,7 +16412,7 @@
       "used-by/kol-fxr"
     ],
     "weighted": 15,
-    "internal": 0,
+    "internal": 3,
     "src": "./organisms/LeftRail.jsx",
     "edgeCount": 5,
     "edges": [
@@ -16892,6 +16606,87 @@
     ]
   },
   {
+    "name": "SiteLayout",
+    "pkg": "@kolkrabbi/kol-framework",
+    "category": "framework",
+    "family": "Website",
+    "origin": null,
+    "count": 5,
+    "apps": [
+      "kol-branding"
+    ],
+    "files": 5,
+    "appsVia": [],
+    "via": [],
+    "tags": [
+      "family/website",
+      "used-by/kol-branding"
+    ],
+    "weighted": 15,
+    "internal": 0,
+    "src": "./SiteLayout.jsx",
+    "edgeCount": 5,
+    "edges": [
+      {
+        "file": "kol-branding/apps/brand/src/App.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/apps/brand/src/document/App.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/apps/brand/src/hub/App.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/apps/brand/src/sections/App.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/apps/site/src/App.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      }
+    ],
+    "examples": [
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/apps/brand/src/App.jsx",
+        "code": "<SiteLayout navTree={NAV} sideNav={{ footer: false }} pageWash=\"var(--kol-fg-02)\" />"
+      },
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/apps/brand/src/document/App.jsx",
+        "code": "<SiteLayout navTree={NAV} sideNav={{ footer: false }} pageWash=\"var(--kol-fg-02)\" header={<TabsHeader />"
+      },
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/apps/brand/src/hub/App.jsx",
+        "code": "<SiteLayout navTree={NAV} sideNav={{ bottomItems: BOTTOM, footer: false }} pageWash=\"var(--kol-fg-02)\" />"
+      },
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/apps/brand/src/sections/App.jsx",
+        "code": "<SiteLayout navTree={NAV} pageWash=\"var(--kol-fg-02)\" />"
+      },
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/apps/site/src/App.jsx",
+        "code": "<SiteLayout navTree={NAV_TREE} sideNav={{ isActive: isRowActive(pathname), footer: false }} pageWash={pathname === '/' ? undefined : 'var(--kol-fg-02)'} />"
+      }
+    ]
+  },
+  {
     "name": "Fader",
     "pkg": "@kolkrabbi/kol-hardware",
     "category": "value",
@@ -17044,6 +16839,95 @@
     ]
   },
   {
+    "name": "AppShell",
+    "pkg": "@kolkrabbi/kol-shell",
+    "category": "flat",
+    "family": "Core",
+    "origin": null,
+    "count": 5,
+    "apps": [
+      "kol-branding",
+      "kol-chess"
+    ],
+    "files": 5,
+    "appsVia": [
+      "kol-atlas",
+      "kol-mirror",
+      "kol-monitor"
+    ],
+    "via": [
+      "AppHub"
+    ],
+    "tags": [
+      "family/core",
+      "used-by/kol-branding",
+      "used-by/kol-chess"
+    ],
+    "weighted": 15,
+    "internal": 6,
+    "src": "./AppShell.jsx",
+    "edgeCount": 5,
+    "edges": [
+      {
+        "file": "kol-branding/apps/brand/src/document/App.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/apps/brand/src/studiolab/layouts/studio.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/apps/brand/src/studiolab/pages/not-found.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/apps/workspace/src/components/Shell.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-chess/src/Shell.jsx",
+        "app": "kol-chess",
+        "uses": 1,
+        "stars": 3
+      }
+    ],
+    "examples": [
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/apps/brand/src/document/App.jsx",
+        "code": "<AppShell items={APP_ITEMS} currentPath={current} onNavigate={navigate}>\n      {/* the pages carry their own `.kol-page` inset, so no PageShell here; the same tabs header; the TOC is the DS rail */}\n      <TabsHeader />"
+      },
+      {
+        "app": "kol-chess",
+        "file": "kol-chess/src/Shell.jsx",
+        "code": "<AppShell\n      items={NAV_ITEMS}\n      bottomItems={BOTTOM_ITEMS}\n      logomark={LOGOMARK}\n      currentPath={pathname}\n      onNavigate={navigate}\n      settingsPath=\"/settings\"\n      settingsKey=\",\"\n      touch=\"drawer\"\n      navKeys\n    >\n      <Outlet />"
+      },
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/apps/brand/src/studiolab/pages/not-found.jsx",
+        "code": "<AppShell>\n      <section className=\"mx-auto flex max-w-xl flex-col items-center gap-4 px-4 py-32 text-center\">\n        <p className=\"font-mono text-sm text-subtle-foreground\">404</p>\n        <h1 className=\"text-3xl font-medium\">This page isn’t in the toolkit.</h1>\n        <p className=\"text-muted-foreground\">Press ⌘K to search, or head back home.</p>\n        <Button asChild>\n          <Link to=\"/\">Back to Studio</Link>\n        </Button>\n      </section>\n    </AppShell>"
+      },
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/apps/workspace/src/components/Shell.jsx",
+        "code": "<AppShell\n      touch=\"drawer\"\n      items={items}\n      logomark={{ svgUrl: '/favicon.svg', title: 'Workspace' }}\n      currentPath={current ? key(current) : ''}\n      onNavigate={navigate}\n      railFade={false}\n    >\n      {children}\n    </AppShell>\n    <ThemeAtFoot />"
+      },
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/apps/brand/src/studiolab/layouts/studio.jsx",
+        "code": "<AppShell withSidebar>\n      <StudioTracker />"
+      }
+    ]
+  },
+  {
     "name": "RailTop",
     "pkg": "@kolkrabbi/kol-shell",
     "category": "flat",
@@ -17061,7 +16945,7 @@
       "used-by/kol-fxr"
     ],
     "weighted": 15,
-    "internal": 3,
+    "internal": 6,
     "src": "./RightRail.jsx",
     "edgeCount": 5,
     "edges": [
@@ -17435,88 +17319,6 @@
         "app": "kol-fxr",
         "file": "kol-fxr/src/editor/mobile/screens/DevMobile.jsx",
         "code": "<OptionRow as=\"button\" height={44} selected leading={<Avatar size=\"xs\" initial=\"K\" />"
-      }
-    ]
-  },
-  {
-    "name": "Breadcrumb",
-    "pkg": "@kolkrabbi/kol-component",
-    "category": "molecules",
-    "family": "Editor",
-    "origin": "kol-fxr/src/editor/pages/Library.jsx#L300",
-    "count": 4,
-    "apps": [
-      "kol-atlas",
-      "kol-fxr",
-      "kol-website"
-    ],
-    "files": 4,
-    "appsVia": [
-      "kol-branding",
-      "kol-mirror",
-      "kol-monitor"
-    ],
-    "via": [
-      "MediaInspector",
-      "MediaLibrary",
-      "MediaLibraryProvider"
-    ],
-    "tags": [
-      "family/editor",
-      "used-by/kol-atlas",
-      "used-by/kol-fxr",
-      "used-by/kol-website"
-    ],
-    "weighted": 12,
-    "internal": 15,
-    "src": "./molecules/Breadcrumb.jsx",
-    "edgeCount": 4,
-    "edges": [
-      {
-        "file": "kol-atlas/apps/website/src/site/pages/Docs.jsx",
-        "app": "kol-atlas",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/docs/DocsPage.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/home/BrowserTopBar.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/web/src/components/sections/foundry/FoundryNextKolbox.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      }
-    ],
-    "examples": [
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/editor/home/BrowserTopBar.jsx",
-        "code": "<Breadcrumb size=\"lg\" items={crumbs} className=\"flex-1\" />"
-      },
-      {
-        "app": "kol-website",
-        "file": "kol-website/apps/web/src/components/sections/foundry/FoundryNextKolbox.jsx",
-        "code": "<Breadcrumb size=\"lg\" items={crumbs.map(([label, to]) => (to ? { label, onPress: () => navigate(to) } : label))} className=\"min-w-0 flex-1 max-md:hidden\" />"
-      },
-      {
-        "app": "kol-atlas",
-        "file": "kol-atlas/apps/website/src/site/pages/Docs.jsx",
-        "code": "<Breadcrumb page={page} group={group} />"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/docs/DocsPage.jsx",
-        "code": "<Breadcrumb items={crumbs} className=\"mb-3\" />"
       }
     ]
   },
@@ -18281,6 +18083,65 @@
     ]
   },
   {
+    "name": "ScrollToTop",
+    "pkg": "@kolkrabbi/kol-framework",
+    "category": "framework",
+    "family": "Core",
+    "origin": null,
+    "count": 4,
+    "apps": [
+      "kol-website"
+    ],
+    "files": 4,
+    "appsVia": [
+      "kol-branding"
+    ],
+    "via": [
+      "Layout"
+    ],
+    "tags": [
+      "family/core",
+      "used-by/kol-website"
+    ],
+    "weighted": 12,
+    "internal": 3,
+    "src": "./ScrollToTop.jsx",
+    "edgeCount": 4,
+    "edges": [
+      {
+        "file": "kol-website/apps/foundry/src/main.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/foundry/src-a/main.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/foundry/src-c/App.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/record/src/brand/components/framework/Layout.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      }
+    ],
+    "examples": [
+      {
+        "app": "kol-website",
+        "file": "kol-website/apps/foundry/src/main.jsx",
+        "code": "<ScrollToTop />"
+      }
+    ]
+  },
+  {
     "name": "DocumentIndex",
     "pkg": "@kolkrabbi/kol-framework",
     "category": "framework",
@@ -18330,7 +18191,7 @@
       {
         "app": "kol-branding",
         "file": "kol-branding/apps/brand/src/document/App.jsx",
-        "code": "<DocumentIndex title=\"Research reviews\" lede=\"kol-atlas's research-data reviews: a verdict, the claims checked against their sources, the sources.\" rows={rows} onNavigate={navigate} />"
+        "code": "<DocumentIndex title=\"Research reviews\" lede=\"Research-data reviews: a verdict, the claims checked against their sources, the sources.\" rows={rows} onNavigate={navigate} />"
       },
       {
         "app": "kol-branding",
@@ -18479,80 +18340,6 @@
         "app": "kol-monitor",
         "file": "kol-monitor/src/pages/StagePage.jsx",
         "code": "<PatchCableOverlay containerRef={boardRef} />"
-      }
-    ]
-  },
-  {
-    "name": "Notes",
-    "pkg": "@kolkrabbi/kol-notes",
-    "category": "flat",
-    "family": "Reader",
-    "origin": null,
-    "count": 4,
-    "apps": [
-      "kol-branding",
-      "kol-website"
-    ],
-    "files": 4,
-    "appsVia": [],
-    "via": [
-      "MarkdownPage"
-    ],
-    "tags": [
-      "family/reader",
-      "used-by/kol-branding",
-      "used-by/kol-website"
-    ],
-    "weighted": 12,
-    "internal": 9,
-    "src": "./Notes.jsx",
-    "edgeCount": 4,
-    "edges": [
-      {
-        "file": "kol-branding/apps/brand/src/hub/App.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-branding/fixtures/media-fixture/src/libraryTools.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-branding/packages/kol-styleguide/src/MarkdownPage.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/record/src/App.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      }
-    ],
-    "examples": [
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/apps/brand/src/hub/App.jsx",
-        "code": "<Notes {...notes.props} open={open} onOpenChange={(s) => navigate(s === NEW_NOTE ? '/notes/new' : s ? `/notes/${encodeURIComponent(s)}` : '/notes')} />"
-      },
-      {
-        "app": "kol-website",
-        "file": "kol-website/apps/record/src/App.jsx",
-        "code": "<Notes />"
-      },
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/fixtures/media-fixture/src/libraryTools.jsx",
-        "code": "<Notes {...notes.props} open={slug} onOpenChange={setSlug} />"
-      },
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/packages/kol-styleguide/src/MarkdownPage.jsx",
-        "code": "<Notes key={`notes-${key}`} list={ctx.notes.at[passage]} ms={ms() !== undefined} ctx={ctx} />"
       }
     ]
   },
@@ -19066,53 +18853,6 @@
     ]
   },
   {
-    "name": "RailFloat",
-    "pkg": "@kolkrabbi/kol-component",
-    "category": "molecules",
-    "family": "Core",
-    "origin": null,
-    "count": 3,
-    "apps": [
-      "kol-foundry"
-    ],
-    "files": 1,
-    "appsVia": [],
-    "via": [],
-    "tags": [
-      "family/core",
-      "used-by/kol-foundry"
-    ],
-    "weighted": 4,
-    "internal": 0,
-    "src": "./molecules/RailFloat.jsx",
-    "edgeCount": 1,
-    "edges": [
-      {
-        "file": "kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx",
-        "app": "kol-foundry",
-        "uses": 3,
-        "stars": 4
-      }
-    ],
-    "examples": [
-      {
-        "app": "kol-foundry",
-        "file": "kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx",
-        "code": "<RailFloat wide={wideRail} title={inMotion ? 'Properties' : inEditor ? 'Glyph' : 'Parameters'} kind={target ? `${target} ${unicode(target)}` : '1000 UPM'}\n        className={`${inMotion && !docked ? 'max-h-full' : 'h-full'} ${docked ? '!rounded-none !shadow-none' : ''}`}\n        footer={!inMotion && !inEditor"
-      },
-      {
-        "app": "kol-foundry",
-        "file": "kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx",
-        "code": "<RailFloat title=\"Layers\" compact>\n            <LabeledControlSection variant=\"float\" rowGap={2}>\n              {LAYER_LIST.map(([k, label]) => (\n                <LabeledControl key={k} variant=\"float\" horizontal label={label}>\n                  <span className=\"flex w-full justify-end\"><ToggleSwitch variant=\"float\" checked={!!layers[k]} onChange={() => toggleLayer(k)} aria-label={label} data-layer={k} />"
-      },
-      {
-        "app": "kol-foundry",
-        "file": "kol-foundry/tg-tools/kol-typelab/src/pages/Workspace.jsx",
-        "code": "<RailFloat title=\"Timeline\" kind={`${tracks.length} ${tracks.length === 1 ? 'track' : 'tracks'}`} width=\"100%\" compact>\n      {tracks.length === 0\n        ? <RailHint>Nothing moves yet. Open Animate in Properties and key a parameter at two places on the timeline.</RailHint>\n        : <TimelineDock className=\"!border-0 !bg-transparent !px-0\" tracks={tracks} t={t} onSeek={setT}\n            onChange={(id, keys) => setMotion((m) => ({ ...m, tracks: m.tracks.map((x) => (x.id === id ? { ...x, keys } : x)) }))} />"
-      }
-    ]
-  },
-  {
     "name": "FpsChip",
     "pkg": "@kolkrabbi/kol-component",
     "category": "atoms",
@@ -19239,6 +18979,78 @@
     ]
   },
   {
+    "name": "Breadcrumb",
+    "pkg": "@kolkrabbi/kol-component",
+    "category": "molecules",
+    "family": "Editor",
+    "origin": "kol-fxr/src/editor/pages/Library.jsx#L300",
+    "count": 3,
+    "apps": [
+      "kol-atlas",
+      "kol-fxr",
+      "kol-website"
+    ],
+    "files": 3,
+    "appsVia": [
+      "kol-branding",
+      "kol-mirror",
+      "kol-monitor"
+    ],
+    "via": [
+      "BrowserTopBar",
+      "MediaInspector",
+      "MediaLibrary",
+      "MediaLibraryProvider"
+    ],
+    "tags": [
+      "family/editor",
+      "used-by/kol-atlas",
+      "used-by/kol-fxr",
+      "used-by/kol-website"
+    ],
+    "weighted": 9,
+    "internal": 15,
+    "src": "./molecules/Breadcrumb.jsx",
+    "edgeCount": 3,
+    "edges": [
+      {
+        "file": "kol-atlas/apps/website/src/site/pages/Docs.jsx",
+        "app": "kol-atlas",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/docs/DocsPage.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/web/src/components/sections/foundry/FoundryNextKolbox.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      }
+    ],
+    "examples": [
+      {
+        "app": "kol-website",
+        "file": "kol-website/apps/web/src/components/sections/foundry/FoundryNextKolbox.jsx",
+        "code": "<Breadcrumb size=\"lg\" items={crumbs.map(([label, to]) => (to ? { label, onPress: () => navigate(to) } : label))} className=\"min-w-0 flex-1 max-md:hidden\" />"
+      },
+      {
+        "app": "kol-atlas",
+        "file": "kol-atlas/apps/website/src/site/pages/Docs.jsx",
+        "code": "<Breadcrumb page={page} group={group} />"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/docs/DocsPage.jsx",
+        "code": "<Breadcrumb items={crumbs} className=\"mb-3\" />"
+      }
+    ]
+  },
+  {
     "name": "TimelineDock",
     "pkg": "@kolkrabbi/kol-component",
     "category": "organisms",
@@ -19347,6 +19159,83 @@
         "app": "kol-fxr",
         "file": "kol-fxr/src/editor/labs/Generative.jsx",
         "code": "<DropdownStepper fused={false} value={sub} options={subs} onChange={toSub} onStep={(d) => toSub(next(subs, sub, d))} prevLabel=\"Previous category\" nextLabel=\"Next category\" />"
+      }
+    ]
+  },
+  {
+    "name": "MenuDivider",
+    "pkg": "@kolkrabbi/kol-component",
+    "category": "molecules",
+    "family": "Core",
+    "origin": null,
+    "count": 3,
+    "apps": [
+      "kol-branding",
+      "kol-fxr"
+    ],
+    "files": 2,
+    "appsVia": [
+      "kol-atlas",
+      "kol-chess",
+      "kol-foundry",
+      "kol-hq",
+      "kol-mirror",
+      "kol-monitor",
+      "kol-website"
+    ],
+    "via": [
+      "Menu",
+      "MenuBar",
+      "MenuDatePicker",
+      "MenuFilter",
+      "MenuFolio",
+      "MenuHead",
+      "MenuKolbox",
+      "MenuLabel",
+      "MenuList",
+      "MenuMore",
+      "MenuPanel",
+      "MenuScroll",
+      "MenuTrigger"
+    ],
+    "tags": [
+      "family/core",
+      "used-by/kol-branding",
+      "used-by/kol-fxr"
+    ],
+    "weighted": 6,
+    "internal": 12,
+    "src": "./molecules/MenuItem.jsx",
+    "edgeCount": 2,
+    "edges": [
+      {
+        "file": "kol-fxr/src/editor/shell/LiveFilterRows.jsx",
+        "app": "kol-fxr",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/packages/kol-styleguide/src/IconBrowser.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      }
+    ],
+    "examples": [
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/packages/kol-styleguide/src/IconBrowser.jsx",
+        "code": "<MenuDivider className=\"kol-menu-rule\" />"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/editor/shell/LiveFilterRows.jsx",
+        "code": "<MenuDivider key={`d${i}`} />"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/editor/shell/LiveFilterRows.jsx",
+        "code": "<MenuDivider />"
       }
     ]
   },
@@ -19488,8 +19377,12 @@
       "kol-website"
     ],
     "files": 3,
-    "appsVia": [],
+    "appsVia": [
+      "kol-fxr"
+    ],
     "via": [
+      "AppLanding",
+      "DemoBar",
       "FeatureSplit"
     ],
     "tags": [
@@ -19498,7 +19391,7 @@
       "used-by/kol-website"
     ],
     "weighted": 9,
-    "internal": 21,
+    "internal": 24,
     "src": "./organisms/SectionSplit.jsx",
     "edgeCount": 3,
     "edges": [
@@ -20080,53 +19973,6 @@
     ]
   },
   {
-    "name": "SectionHead",
-    "pkg": "@kolkrabbi/kol-dashboards",
-    "category": "cards",
-    "family": "Dashboard",
-    "origin": null,
-    "count": 3,
-    "apps": [
-      "kol-website"
-    ],
-    "files": 1,
-    "appsVia": [],
-    "via": [],
-    "tags": [
-      "family/dashboard",
-      "used-by/kol-website"
-    ],
-    "weighted": 4,
-    "internal": 0,
-    "src": "./cards/SectionHead.jsx",
-    "edgeCount": 1,
-    "edges": [
-      {
-        "file": "kol-website/apps/record/src/components/DashboardTasks.jsx",
-        "app": "kol-website",
-        "uses": 3,
-        "stars": 4
-      }
-    ],
-    "examples": [
-      {
-        "app": "kol-website",
-        "file": "kol-website/apps/record/src/components/DashboardTasks.jsx",
-        "code": "<SectionHead title=\"Briefs\" hint=\"new daily items\" />"
-      },
-      {
-        "app": "kol-website",
-        "file": "kol-website/apps/record/src/components/DashboardTasks.jsx",
-        "code": "<SectionHead title=\"Todos\" hint=\"small, medium, big\" />"
-      },
-      {
-        "app": "kol-website",
-        "file": "kol-website/apps/record/src/components/DashboardTasks.jsx",
-        "code": "<SectionHead title=\"Other\" hint=\"misc\" />"
-      }
-    ]
-  },
-  {
     "name": "LineChart",
     "pkg": "@kolkrabbi/kol-dashboards",
     "category": "charts",
@@ -20585,6 +20431,69 @@
     ]
   },
   {
+    "name": "Notes",
+    "pkg": "@kolkrabbi/kol-notes",
+    "category": "flat",
+    "family": "Reader",
+    "origin": null,
+    "count": 3,
+    "apps": [
+      "kol-branding"
+    ],
+    "files": 3,
+    "appsVia": [
+      "kol-website"
+    ],
+    "via": [
+      "MarkdownPage"
+    ],
+    "tags": [
+      "family/reader",
+      "used-by/kol-branding"
+    ],
+    "weighted": 9,
+    "internal": 9,
+    "src": "./Notes.jsx",
+    "edgeCount": 3,
+    "edges": [
+      {
+        "file": "kol-branding/apps/brand/src/hub/App.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/fixtures/media-fixture/src/libraryTools.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-branding/packages/kol-styleguide/src/MarkdownPage.jsx",
+        "app": "kol-branding",
+        "uses": 1,
+        "stars": 3
+      }
+    ],
+    "examples": [
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/apps/brand/src/hub/App.jsx",
+        "code": "<Notes {...notes.props} open={open} onOpenChange={(s) => navigate(s === NEW_NOTE ? '/notes/new' : s ? `/notes/${encodeURIComponent(s)}` : '/notes')} />"
+      },
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/fixtures/media-fixture/src/libraryTools.jsx",
+        "code": "<Notes {...notes.props} open={slug} onOpenChange={setSlug} />"
+      },
+      {
+        "app": "kol-branding",
+        "file": "kol-branding/packages/kol-styleguide/src/MarkdownPage.jsx",
+        "code": "<Notes key={`notes-${key}`} list={ctx.notes.at[passage]} ms={ms() !== undefined} ctx={ctx} />"
+      }
+    ]
+  },
+  {
     "name": "ReaderPage",
     "pkg": "@kolkrabbi/kol-shell",
     "category": "flat",
@@ -20686,6 +20595,59 @@
     ]
   },
   {
+    "name": "BrowserTopBar",
+    "pkg": "@kolkrabbi/kol-shell",
+    "category": "flat",
+    "family": "Editor",
+    "origin": null,
+    "count": 3,
+    "apps": [
+      "kol-fxr"
+    ],
+    "files": 2,
+    "appsVia": [],
+    "via": [],
+    "tags": [
+      "family/editor",
+      "used-by/kol-fxr"
+    ],
+    "weighted": 6,
+    "internal": 3,
+    "src": "./BrowserTopBar.jsx",
+    "edgeCount": 2,
+    "edges": [
+      {
+        "file": "kol-fxr/src/editor/pages/Library.jsx",
+        "app": "kol-fxr",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/pages/Home.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      }
+    ],
+    "examples": [
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/editor/pages/Home.jsx",
+        "code": "<BrowserTopBar\n          /* plan 93 2.2 (his pictures 08 and 09): the arrows on every place; a folder's bar names where it lies (Home),\n             its own name large under it; a list over the files (Recents and the kinds) names itself in the bar */\n          nav={{ back: trail.at >"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/editor/pages/Library.jsx",
+        "code": "<BrowserTopBar\n        crumbs={['Library', ...(slug != null ? [file?.name ?? 'File not found'] : [])]}\n      />"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/editor/pages/Library.jsx",
+        "code": "<BrowserTopBar crumbs={['Media']} />"
+      }
+    ]
+  },
+  {
     "name": "HubSettingsRail",
     "pkg": "@kolkrabbi/kol-shell",
     "category": "flat",
@@ -20746,7 +20708,7 @@
       {
         "app": "kol-fxr",
         "file": "kol-fxr/src/editor/shell/windows/WindowSettings.jsx",
-        "code": "<HubSettingsRail frame=\"window\" open onClose={onClose} title={title} tab={tab} onTabChange={setTab}\n      sections={[...(user ? [PROFILE] : []), ...data]} shortcuts={shortcuts} app={APP} onReset={resetTo(defaults)} />"
+        "code": "<HubSettingsRail frame=\"window\" open onClose={onClose} title={title} tab={tab} onTabChange={setTab}\n      account={user ? { content: <Profile />"
       },
       {
         "app": "kol-website",
@@ -21302,7 +21264,7 @@
       "used-by/kol-website"
     ],
     "weighted": 6,
-    "internal": 6,
+    "internal": 9,
     "src": "./molecules/Accordion.jsx",
     "edgeCount": 2,
     "edges": [
@@ -21348,7 +21310,7 @@
       "used-by/kol-website"
     ],
     "weighted": 6,
-    "internal": 11,
+    "internal": 14,
     "src": "./molecules/Accordion.jsx",
     "edgeCount": 2,
     "edges": [
@@ -21422,109 +21384,6 @@
         "app": "kol-website",
         "file": "kol-website/apps/record/src/components/DashboardCard.jsx",
         "code": "<StatusChip cycle value={card.status ?? 'active'} options={STATUS} onChange={(status) => onPatch({ status })} ariaLabel=\"Status\" />"
-      }
-    ]
-  },
-  {
-    "name": "MenuRow",
-    "pkg": "@kolkrabbi/kol-component",
-    "category": "molecules",
-    "family": "Core",
-    "origin": null,
-    "count": 2,
-    "apps": [
-      "kol-branding"
-    ],
-    "files": 1,
-    "appsVia": [
-      "kol-atlas",
-      "kol-chess",
-      "kol-foundry",
-      "kol-fxr",
-      "kol-hq",
-      "kol-mirror",
-      "kol-monitor",
-      "kol-website"
-    ],
-    "via": [
-      "ContextMenu",
-      "MenuDivider",
-      "MenuDropdownDivider",
-      "MenuDropdownItem",
-      "MenuDropdownNest",
-      "MenuFlyout",
-      "MenuItem",
-      "MenuList",
-      "ModuleOscilloscope"
-    ],
-    "tags": [
-      "family/core",
-      "used-by/kol-branding"
-    ],
-    "weighted": 3,
-    "internal": 18,
-    "src": "./molecules/MenuItem.jsx",
-    "edgeCount": 1,
-    "edges": [
-      {
-        "file": "kol-branding/packages/kol-styleguide/src/IconBrowser.jsx",
-        "app": "kol-branding",
-        "uses": 2,
-        "stars": 3
-      }
-    ],
-    "examples": [
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/packages/kol-styleguide/src/IconBrowser.jsx",
-        "code": "<MenuRow rowClass={ROW} onClick={keep(() => onOff(on.length === g.values.length ? [...g.values] : []))} indicator={on.length === g.values.length ? 'check' : undefined}>{g.all ?? 'All'}</MenuRow>\n      <MenuDivider className=\"kol-menu-rule\" />"
-      },
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/packages/kol-styleguide/src/IconBrowser.jsx",
-        "code": "<MenuRow key={v} rowClass={ROW} onClick={keep(() =>"
-      }
-    ]
-  },
-  {
-    "name": "MenuDropdownDivider",
-    "pkg": "@kolkrabbi/kol-component",
-    "category": "molecules",
-    "family": "Core",
-    "origin": null,
-    "count": 2,
-    "apps": [
-      "kol-fxr"
-    ],
-    "files": 1,
-    "appsVia": [],
-    "via": [],
-    "tags": [
-      "family/core",
-      "used-by/kol-fxr"
-    ],
-    "weighted": 3,
-    "internal": 0,
-    "src": "./molecules/MenuItem.jsx",
-    "edgeCount": 1,
-    "edges": [
-      {
-        "file": "kol-fxr/src/editor/shell/LiveFilterRows.jsx",
-        "app": "kol-fxr",
-        "uses": 2,
-        "stars": 3
-      }
-    ],
-    "examples": [
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/editor/shell/LiveFilterRows.jsx",
-        "code": "<MenuDropdownDivider key={`d${i}`} />"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/editor/shell/LiveFilterRows.jsx",
-        "code": "<MenuDropdownDivider />"
       }
     ]
   },
@@ -22384,7 +22243,7 @@
       "used-by/kol-fxr"
     ],
     "weighted": 3,
-    "internal": 0,
+    "internal": 3,
     "src": "./organisms/LeftRail.jsx",
     "edgeCount": 1,
     "edges": [
@@ -22757,7 +22616,7 @@
       "used-by/kol-website"
     ],
     "weighted": 3,
-    "internal": 0,
+    "internal": 3,
     "src": "./cards/ProjectCard.jsx",
     "edgeCount": 1,
     "edges": [
@@ -23001,54 +22860,6 @@
         "app": "kol-branding",
         "file": "kol-branding/packages/kol-resume/src/pages/ResumeTreatment.jsx",
         "code": "<Layout lang={lang} />"
-      }
-    ]
-  },
-  {
-    "name": "CategoryPage",
-    "pkg": "@kolkrabbi/kol-framework",
-    "category": "framework",
-    "family": "Website",
-    "origin": null,
-    "count": 2,
-    "apps": [
-      "kol-website"
-    ],
-    "files": 2,
-    "appsVia": [],
-    "via": [],
-    "tags": [
-      "family/website",
-      "used-by/kol-website"
-    ],
-    "weighted": 6,
-    "internal": 0,
-    "src": "./CategoryPage.jsx",
-    "edgeCount": 2,
-    "edges": [
-      {
-        "file": "kol-website/apps/record/src/App.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-website/apps/record/src/pages/Records.jsx",
-        "app": "kol-website",
-        "uses": 1,
-        "stars": 3
-      }
-    ],
-    "examples": [
-      {
-        "app": "kol-website",
-        "file": "kol-website/apps/record/src/App.jsx",
-        "code": "<CategoryPage navTree={NAV_TREE} id={id} view=\"toc\" head=\"section\" />"
-      },
-      {
-        "app": "kol-website",
-        "file": "kol-website/apps/record/src/pages/Records.jsx",
-        "code": "<CategoryPage navTree={NAV_TREE} id=\"records\" view=\"toc\" head=\"section\" pages={PAGES} />"
       }
     ]
   },
@@ -23431,6 +23242,56 @@
         "app": "kol-fxr",
         "file": "kol-fxr/src/editor/library/LibraryFile.jsx",
         "code": "<CatalogFile back={back} title=\"File not found\" subtitle={slug} data-library-file />"
+      }
+    ]
+  },
+  {
+    "name": "WindowSignIn",
+    "pkg": "@kolkrabbi/kol-shell",
+    "category": "flat",
+    "family": "Editor",
+    "origin": null,
+    "count": 2,
+    "apps": [
+      "kol-fxr",
+      "kol-website"
+    ],
+    "files": 2,
+    "appsVia": [],
+    "via": [],
+    "tags": [
+      "family/editor",
+      "used-by/kol-fxr",
+      "used-by/kol-website"
+    ],
+    "weighted": 6,
+    "internal": 0,
+    "src": "./WindowSignIn.jsx",
+    "edgeCount": 2,
+    "edges": [
+      {
+        "file": "kol-fxr/src/editor/app/SettingsHost.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-website/apps/media/src/App.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      }
+    ],
+    "examples": [
+      {
+        "app": "kol-website",
+        "file": "kol-website/apps/media/src/App.jsx",
+        "code": "<WindowSignIn title=\"Sign in\" okLabel=\"Sign in\" onClose={() => setAsking(false)}\n          fields={[{ id: 'password', placeholder: 'Password', type: 'password', autoComplete: 'current-password' }]}\n          onSubmit={async (values) => { await signIn(values); setAsking(false); }} />"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/editor/app/SettingsHost.jsx",
+        "code": "<WindowSignIn onClose={close} start={open.side} />"
       }
     ]
   },
@@ -24508,7 +24369,7 @@
       "used-by/kol-fxr"
     ],
     "weighted": 3,
-    "internal": 9,
+    "internal": 12,
     "src": "./molecules/AccountMenu.jsx",
     "edgeCount": 1,
     "edges": [
@@ -25175,67 +25036,7 @@
     ]
   },
   {
-    "name": "MenuDivider",
-    "pkg": "@kolkrabbi/kol-component",
-    "category": "molecules",
-    "family": "Core",
-    "origin": null,
-    "count": 1,
-    "apps": [
-      "kol-branding"
-    ],
-    "files": 1,
-    "appsVia": [
-      "kol-atlas",
-      "kol-chess",
-      "kol-foundry",
-      "kol-fxr",
-      "kol-hq",
-      "kol-mirror",
-      "kol-monitor",
-      "kol-website"
-    ],
-    "via": [
-      "Menu",
-      "MenuBar",
-      "MenuDatePicker",
-      "MenuFilter",
-      "MenuFolio",
-      "MenuHead",
-      "MenuKolbox",
-      "MenuLabel",
-      "MenuList",
-      "MenuMore",
-      "MenuPanel",
-      "MenuScroll",
-      "MenuTrigger"
-    ],
-    "tags": [
-      "family/core",
-      "used-by/kol-branding"
-    ],
-    "weighted": 3,
-    "internal": 12,
-    "src": "./molecules/MenuItem.jsx",
-    "edgeCount": 1,
-    "edges": [
-      {
-        "file": "kol-branding/packages/kol-styleguide/src/IconBrowser.jsx",
-        "app": "kol-branding",
-        "uses": 1,
-        "stars": 3
-      }
-    ],
-    "examples": [
-      {
-        "app": "kol-branding",
-        "file": "kol-branding/packages/kol-styleguide/src/IconBrowser.jsx",
-        "code": "<MenuDivider className=\"kol-menu-rule\" />"
-      }
-    ]
-  },
-  {
-    "name": "MenuDropdownNest",
+    "name": "MenuFlyout",
     "pkg": "@kolkrabbi/kol-component",
     "category": "molecules",
     "family": "Core",
@@ -25245,14 +25046,20 @@
       "kol-fxr"
     ],
     "files": 1,
-    "appsVia": [],
-    "via": [],
+    "appsVia": [
+      "kol-branding"
+    ],
+    "via": [
+      "AddLayerButton",
+      "LayerStack",
+      "MenuBar"
+    ],
     "tags": [
       "family/core",
       "used-by/kol-fxr"
     ],
     "weighted": 3,
-    "internal": 0,
+    "internal": 6,
     "src": "./molecules/MenuItem.jsx",
     "edgeCount": 1,
     "edges": [
@@ -25267,7 +25074,7 @@
       {
         "app": "kol-fxr",
         "file": "kol-fxr/src/editor/shell/LiveFilterRows.jsx",
-        "code": "<MenuDropdownNest flyout key={g.label} label={g.label} disabled={!t.target} scroll>\n          {g.filters.map((f) => (\n            <MenuDropdownItem key={f.id} onClick={() => t.apply(f)} shortcut={check(t.inChain(f.id))}>{fx().liveFilterLabel(f)}…</MenuDropdownItem>\n          ))}\n        </MenuDropdownNest>\n      )))}\n    </>"
+        "code": "<MenuFlyout flyout key={g.label} label={g.label} disabled={!t.target} scroll>\n          {g.filters.map((f) => (\n            <MenuRow key={f.id} onClick={() => t.apply(f)} shortcut={check(t.inChain(f.id))}>{fx().liveFilterLabel(f)}…</MenuRow>\n          ))}\n        </MenuFlyout>\n      )))}\n    </>"
       }
     ]
   },
@@ -25326,7 +25133,7 @@
       "used-by/kol-fxr"
     ],
     "weighted": 3,
-    "internal": 15,
+    "internal": 18,
     "src": "./organisms/HomeRail.jsx",
     "edgeCount": 1,
     "edges": [
@@ -25341,7 +25148,7 @@
       {
         "app": "kol-fxr",
         "file": "kol-fxr/src/editor/pages/Home.jsx",
-        "code": "<HomeRail\n          mark={MARK}\n          headAction={{ icon: 'bell', label: 'Inbox' }}\n          dropType={FILES_TYPE}\n          account={{ name: user?.name || user?.email || 'Not signed in', initial: (user?.name || user?.email)?.[0], picture: user?.picture ?? user?.avatar }}\n          accountMenu={accountMenu}\n          homeMenu={homeMenu}\n          starred={starred}\n          query={query}\n          onQueryChange={setQuery}\n          recent={recent}\n          items={PLACES.map((p) => ({ ...p, selected: p.id === place, onClick: p.run ?? (() => setPlace(p.id)), onDrop: DROPS[p.id], action: p.id === DRAFTS.id ? { label: 'New file', icon: 'plus', run: create } : undefined }))}\n        />"
+        "code": "<HomeRail\n          mark={MARK}\n          headAction={themeAction}\n          dropType={FILES_TYPE}\n          account={{ name: user?.name || user?.email || 'Not signed in', initial: (user?.name || user?.email)?.[0], picture: user?.picture ?? user?.avatar }}\n          accountMenu={accountMenu}\n          homeMenu={homeMenu}\n          starred={starred}\n          {...s.field}\n          items={PLACES.map((p) => ({ ...p, selected: !s.open && p.id === place, onClick: p.run ?? (() => { leaveSearch(); setPlace(p.id) }), onDrop: DROPS[p.id], action: p.id === DRAFTS.id ? { label: 'New file', icon: 'plus', run: create } : undefined }))}\n        />"
       }
     ]
   },
@@ -25629,7 +25436,7 @@
       "used-by/kol-branding"
     ],
     "weighted": 3,
-    "internal": 9,
+    "internal": 12,
     "src": "./organisms/Canvas.jsx",
     "edgeCount": 1,
     "edges": [
@@ -25956,8 +25763,7 @@
       "kol-chess",
       "kol-foundry",
       "kol-mirror",
-      "kol-monitor",
-      "kol-website"
+      "kol-monitor"
     ],
     "via": [
       "DeckScreenChrome",
@@ -26022,8 +25828,7 @@
       "kol-chess",
       "kol-foundry",
       "kol-mirror",
-      "kol-monitor",
-      "kol-website"
+      "kol-monitor"
     ],
     "via": [
       "AppFloatNav",
@@ -26083,8 +25888,7 @@
       "kol-chess",
       "kol-foundry",
       "kol-mirror",
-      "kol-monitor",
-      "kol-website"
+      "kol-monitor"
     ],
     "via": [
       "AppFloatNav",
@@ -28668,7 +28472,7 @@
       {
         "app": "kol-website",
         "file": "kol-website/apps/record/src/main.jsx",
-        "code": "<Folio client={folioClient} library={{ BOOKS, DOCS, SHELVES, SUBSHELVES, keyOf, findDoc, relatedOf, tagsOfBook, fmtDate }} base=\"/folio\" dashboard={<Dashboard />"
+        "code": "<Folio client={folioClient} library={{ BOOKS, DOCS, SHELVES, SUBSHELVES, keyOf, findDoc, relatedOf, tagsOfBook, fmtDate }} base=\"/\" pages={PAGES} account={account} />"
       }
     ]
   },
@@ -28889,6 +28693,43 @@
         "app": "kol-website",
         "file": "kol-website/apps/record/src/brand/pages/Landing.jsx",
         "code": "<SiteHero\n      image={{\n        src: `${CDN_MOOD}/mood-05-1200.jpg`,\n        srcSet: `${CDN_MOOD}/mood-05-400.jpg 400w, ${CDN_MOOD}/mood-05-800.jpg 800w, ${CDN_MOOD}/mood-05-1200.jpg 1200w, ${CDN_MOOD}/mood-05-1600.jpg 1600w`,\n      }}\n      mark={logomarkUrl}\n      markTitle={BRAND.name}\n      title={BRAND.name}\n      tagline=\"A design studio rooted in craft and clarity.\"\n    />"
+      }
+    ]
+  },
+  {
+    "name": "CategoryPage",
+    "pkg": "@kolkrabbi/kol-framework",
+    "category": "framework",
+    "family": "Website",
+    "origin": null,
+    "count": 1,
+    "apps": [
+      "kol-website"
+    ],
+    "files": 1,
+    "appsVia": [],
+    "via": [],
+    "tags": [
+      "family/website",
+      "used-by/kol-website"
+    ],
+    "weighted": 3,
+    "internal": 0,
+    "src": "./CategoryPage.jsx",
+    "edgeCount": 1,
+    "edges": [
+      {
+        "file": "kol-website/apps/record/src/pages/Records.jsx",
+        "app": "kol-website",
+        "uses": 1,
+        "stars": 3
+      }
+    ],
+    "examples": [
+      {
+        "app": "kol-website",
+        "file": "kol-website/apps/record/src/pages/Records.jsx",
+        "code": "<CategoryPage navTree={NAV_TREE} id=\"records\" view=\"toc\" head=\"section\" pages={PAGES} />"
       }
     ]
   },
@@ -29194,7 +29035,7 @@
       {
         "app": "kol-fxr",
         "file": "kol-fxr/src/monitor/modules/parametric/IconSelect.jsx",
-        "code": "<IconButtonSelect iconComponent={Icon} {...props} />"
+        "code": "<IconButtonSelect iconComponent={IconLoader} {...props} />"
       }
     ]
   },
@@ -31786,7 +31627,7 @@
       "used-by/kol-fxr"
     ],
     "weighted": 3,
-    "internal": 0,
+    "internal": 3,
     "src": "./RightRail.jsx",
     "edgeCount": 1,
     "edges": [
@@ -32072,7 +31913,7 @@
       {
         "app": "kol-fxr",
         "file": "kol-fxr/src/landing/Landing.jsx",
-        "code": "<AppLanding {...LANDING.page} mark={mark} headerAction={{ label: 'Sign in', onClick: signIn }}\n      actions={[{ label: 'Try the demo', primary: true, onClick: tryDemo, 'data-try-demo': true }, { label: 'Sign in', onClick: signIn }]}>\n      {signingIn && <Suspense fallback={null}><SignIn onClose={closeSignIn} />"
+        "code": "<AppLanding {...LANDING.page} mark={mark} headerAction={{ label: 'Sign in', onClick: signIn }}\n      actions={[{ label: 'Try the demo', primary: true, onClick: tryDemo, 'data-try-demo': true }]}>\n      {signingIn && <Suspense fallback={null}><SignIn onClose={closeSignIn} />"
       }
     ]
   },
@@ -32601,7 +32442,48 @@
       {
         "app": "kol-fxr",
         "file": "kol-fxr/src/editor/pages/Home.jsx",
-        "code": "<CatalogHome\n      sidebar={!railHidden && (\n        /* KOL's HomeRail and SearchPopover (ticket MediaKolboxDrawFromKol); fxr's own is in\n           _local/retired/098-kolbox-css-before-media-kolbox/ */\n        <HomeRail\n          mark={MARK}\n          headAction={{ icon: 'bell', label: 'Inbox' }}\n          dro"
+        "code": "<CatalogHome\n      sidebar={rail}\n      topBar={topBar}\n      /* a list's top (plan 93 2.2, pictures 09 and 10): one 24 row 20 under the bar, the filters and the view buttons at\n         its right (no tabs, his ruling 2026-12-04: fxr has no shared lists); Trash's tabs (plan 94 1.4, Figma's Files and\n         Folders) at its left. Else the title row */\n      listTop={listTop}\n      lead={place === 'trash' && <TabsRow variant=\"chip\" size=\"xs\" value={trashTab} onChange={(t) => { setTrashTab(t); setSel(new Set()) }} tabs={[{ id: 'files', label: 'Files' }, { id: 'folders', label: 'Folders' }]} />"
+      }
+    ]
+  },
+  {
+    "name": "CatalogSearch",
+    "pkg": "@kolkrabbi/kol-shell",
+    "category": "flat",
+    "family": "Editor",
+    "origin": null,
+    "count": 1,
+    "apps": [
+      "kol-fxr"
+    ],
+    "files": 1,
+    "appsVia": [
+      "kol-hq"
+    ],
+    "via": [
+      "SearchPage"
+    ],
+    "tags": [
+      "family/editor",
+      "used-by/kol-fxr"
+    ],
+    "weighted": 3,
+    "internal": 9,
+    "src": "./CatalogSearch.jsx",
+    "edgeCount": 1,
+    "edges": [
+      {
+        "file": "kol-fxr/src/editor/pages/Home.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      }
+    ],
+    "examples": [
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/editor/pages/Home.jsx",
+        "code": "<CatalogSearch {...s.results} onOpen={openHit}\n          card={(item) => (item.folderCard\n            ? <ContentCard file={{ id: item.id, name: item.title, icon: 'folder' }} meta={<span>Edited {ago(item.modified)}</span>} onOpen={() => openHit(item)} />"
       }
     ]
   },
@@ -32702,39 +32584,39 @@
     ]
   },
   {
-    "name": "WindowSignIn",
+    "name": "SignInPage",
     "pkg": "@kolkrabbi/kol-shell",
     "category": "flat",
-    "family": "Editor",
+    "family": "Core",
     "origin": null,
     "count": 1,
     "apps": [
-      "kol-fxr"
+      "kol-website"
     ],
     "files": 1,
     "appsVia": [],
     "via": [],
     "tags": [
-      "family/editor",
-      "used-by/kol-fxr"
+      "family/core",
+      "used-by/kol-website"
     ],
     "weighted": 3,
     "internal": 0,
-    "src": "./WindowSignIn.jsx",
+    "src": "./SignInPage.jsx",
     "edgeCount": 1,
     "edges": [
       {
-        "file": "kol-fxr/src/editor/app/SettingsHost.jsx",
-        "app": "kol-fxr",
+        "file": "kol-website/apps/media/src/main.jsx",
+        "app": "kol-website",
         "uses": 1,
         "stars": 3
       }
     ],
     "examples": [
       {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/editor/app/SettingsHost.jsx",
-        "code": "<WindowSignIn onClose={close} start={open.side} />"
+        "app": "kol-website",
+        "file": "kol-website/apps/media/src/main.jsx",
+        "code": "<SignInPage connection={mediaClient} allow={ALLOW} />"
       }
     ]
   },
@@ -34991,7 +34873,7 @@
       "family/workbox"
     ],
     "weighted": 0,
-    "internal": 0,
+    "internal": 3,
     "src": "./organisms/CalendarWeek.jsx",
     "edgeCount": 0,
     "edges": [],
@@ -35548,7 +35430,7 @@
     "examples": []
   },
   {
-    "name": "MenuFlyout",
+    "name": "MenuDropdownDivider",
     "pkg": "@kolkrabbi/kol-component",
     "category": "molecules",
     "family": "Core",
@@ -35556,20 +35438,34 @@
     "count": 0,
     "apps": [],
     "files": 0,
-    "appsVia": [
-      "kol-branding",
-      "kol-fxr"
-    ],
-    "via": [
-      "AddLayerButton",
-      "LayerStack",
-      "MenuBar"
-    ],
+    "appsVia": [],
+    "via": [],
     "tags": [
       "family/core"
     ],
     "weighted": 0,
-    "internal": 6,
+    "internal": 0,
+    "src": "./molecules/MenuItem.jsx",
+    "edgeCount": 0,
+    "edges": [],
+    "examples": []
+  },
+  {
+    "name": "MenuDropdownNest",
+    "pkg": "@kolkrabbi/kol-component",
+    "category": "molecules",
+    "family": "Core",
+    "origin": null,
+    "count": 0,
+    "apps": [],
+    "files": 0,
+    "appsVia": [],
+    "via": [],
+    "tags": [
+      "family/core"
+    ],
+    "weighted": 0,
+    "internal": 0,
     "src": "./molecules/MenuItem.jsx",
     "edgeCount": 0,
     "edges": [],
@@ -35668,8 +35564,7 @@
       "kol-foundry",
       "kol-fxr",
       "kol-mirror",
-      "kol-monitor",
-      "kol-website"
+      "kol-monitor"
     ],
     "via": [
       "ToolRail"
@@ -36534,16 +36429,19 @@
     "apps": [],
     "files": 0,
     "appsVia": [
+      "kol-fxr",
       "kol-website"
     ],
     "via": [
+      "AppLanding",
+      "DemoBar",
       "GalleryCarousel"
     ],
     "tags": [
       "family/media"
     ],
     "weighted": 0,
-    "internal": 3,
+    "internal": 6,
     "src": "./molecules/Carousel.jsx",
     "edgeCount": 0,
     "edges": [],
@@ -36559,6 +36457,7 @@
     "apps": [],
     "files": 0,
     "appsVia": [
+      "kol-fxr",
       "kol-website"
     ],
     "via": [
@@ -36862,6 +36761,27 @@
     "weighted": 0,
     "internal": 18,
     "src": "./organisms/MediaViewer.jsx",
+    "edgeCount": 0,
+    "edges": [],
+    "examples": []
+  },
+  {
+    "name": "ControlSection",
+    "pkg": "@kolkrabbi/kol-component",
+    "category": "organisms",
+    "family": "Core",
+    "origin": null,
+    "count": 0,
+    "apps": [],
+    "files": 0,
+    "appsVia": [],
+    "via": [],
+    "tags": [
+      "family/core"
+    ],
+    "weighted": 0,
+    "internal": 0,
+    "src": "./organisms/SettingsPanel.jsx",
     "edgeCount": 0,
     "edges": [],
     "examples": []
@@ -38389,6 +38309,27 @@
     "examples": []
   },
   {
+    "name": "SectionHead",
+    "pkg": "@kolkrabbi/kol-dashboards",
+    "category": "cards",
+    "family": "Dashboard",
+    "origin": null,
+    "count": 0,
+    "apps": [],
+    "files": 0,
+    "appsVia": [],
+    "via": [],
+    "tags": [
+      "family/dashboard"
+    ],
+    "weighted": 0,
+    "internal": 0,
+    "src": "./cards/SectionHead.jsx",
+    "edgeCount": 0,
+    "edges": [],
+    "examples": []
+  },
+  {
     "name": "TaskCard",
     "pkg": "@kolkrabbi/kol-dashboards",
     "category": "cards",
@@ -38403,7 +38344,7 @@
       "family/workbox"
     ],
     "weighted": 0,
-    "internal": 0,
+    "internal": 3,
     "src": "./cards/TaskCard.jsx",
     "edgeCount": 0,
     "edges": [],
@@ -38445,7 +38386,7 @@
       "family/workbox"
     ],
     "weighted": 0,
-    "internal": 0,
+    "internal": 3,
     "src": "./cards/KanbanColumn.jsx",
     "edgeCount": 0,
     "edges": [],
@@ -39193,8 +39134,7 @@
       "kol-branding",
       "kol-chess",
       "kol-mirror",
-      "kol-monitor",
-      "kol-website"
+      "kol-monitor"
     ],
     "via": [
       "AppShell"
@@ -39223,8 +39163,7 @@
       "kol-branding",
       "kol-chess",
       "kol-mirror",
-      "kol-monitor",
-      "kol-website"
+      "kol-monitor"
     ],
     "via": [
       "AppShell"
@@ -39255,8 +39194,7 @@
       "kol-foundry",
       "kol-fxr",
       "kol-mirror",
-      "kol-monitor",
-      "kol-website"
+      "kol-monitor"
     ],
     "via": [
       "AppFloatNav"
@@ -39286,7 +39224,7 @@
       "family/editor"
     ],
     "weighted": 0,
-    "internal": 0,
+    "internal": 3,
     "src": "./RightRail.jsx",
     "edgeCount": 0,
     "edges": [],
@@ -39328,7 +39266,7 @@
       "family/workbox"
     ],
     "weighted": 0,
-    "internal": 0,
+    "internal": 3,
     "src": "./TopControlsBar.jsx",
     "edgeCount": 0,
     "edges": [],
@@ -39451,8 +39389,7 @@
       "kol-branding",
       "kol-chess",
       "kol-mirror",
-      "kol-monitor",
-      "kol-website"
+      "kol-monitor"
     ],
     "via": [
       "AppShell"
@@ -39533,7 +39470,7 @@
       "family/workbox"
     ],
     "weighted": 0,
-    "internal": 0,
+    "internal": 3,
     "src": "./WorkspaceStrips.jsx",
     "edgeCount": 0,
     "edges": [],
@@ -39554,7 +39491,7 @@
       "family/workbox"
     ],
     "weighted": 0,
-    "internal": 0,
+    "internal": 3,
     "src": "./WorkspaceStrips.jsx",
     "edgeCount": 0,
     "edges": [],
@@ -39613,7 +39550,7 @@
     "examples": []
   },
   {
-    "name": "CatalogSearch",
+    "name": "BrowseControls",
     "pkg": "@kolkrabbi/kol-shell",
     "category": "flat",
     "family": "Editor",
@@ -39622,17 +39559,48 @@
     "apps": [],
     "files": 0,
     "appsVia": [
+      "kol-fxr",
       "kol-hq"
     ],
     "via": [
-      "SearchPage"
+      "BrowseBar",
+      "CatalogHome",
+      "CatalogLibrary",
+      "CatalogSearch"
     ],
     "tags": [
       "family/editor"
     ],
     "weighted": 0,
     "internal": 9,
-    "src": "./CatalogSearch.jsx",
+    "src": "./BrowseControls.jsx",
+    "edgeCount": 0,
+    "edges": [],
+    "examples": []
+  },
+  {
+    "name": "BrowseBar",
+    "pkg": "@kolkrabbi/kol-shell",
+    "category": "flat",
+    "family": "Editor",
+    "origin": null,
+    "count": 0,
+    "apps": [],
+    "files": 0,
+    "appsVia": [
+      "kol-fxr",
+      "kol-hq"
+    ],
+    "via": [
+      "BrowseControls",
+      "CatalogHome"
+    ],
+    "tags": [
+      "family/editor"
+    ],
+    "weighted": 0,
+    "internal": 9,
+    "src": "./BrowseControls.jsx",
     "edgeCount": 0,
     "edges": [],
     "examples": []
@@ -39715,8 +39683,7 @@
       "kol-branding",
       "kol-chess",
       "kol-mirror",
-      "kol-monitor",
-      "kol-website"
+      "kol-monitor"
     ],
     "via": [
       "AppShell"
@@ -39772,16 +39739,18 @@
       "kol-atlas",
       "kol-branding",
       "kol-mirror",
-      "kol-monitor"
+      "kol-monitor",
+      "kol-website"
     ],
     "via": [
-      "HubHome"
+      "HubHome",
+      "SignInPage"
     ],
     "tags": [
       "family/core"
     ],
     "weighted": 0,
-    "internal": 7,
+    "internal": 10,
     "src": "./AccountForm.jsx",
     "edgeCount": 0,
     "edges": [],

@@ -1,5 +1,7 @@
 import { RailRecipe } from '@kolkrabbi/kol-component'
 
+export const frame = 500
+
 export const stage = 'md'
 const RECIPE = `glyph("h", {
   units: 1000,

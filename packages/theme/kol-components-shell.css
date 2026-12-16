@@ -235,7 +235,7 @@
   --kol-breadcrumb-lg-weight: 450;
 }
 
-[data-settings-window="settings"] .kol-settings-sections > * { padding-inline: 16px; }
+:is([data-settings-window="settings"], [data-settings-window="account"]) .kol-settings-sections > * { padding-inline: 16px; }
 [data-settings-window="settings"] .kol-settings-sections > :first-child { border-top: 1px solid var(--kol-section-rule, var(--kol-ui-line)); padding-top: 20px; }
 
 :root:has(.kol-phone-tabs) { --kol-phone-nav-clear: 91px; }

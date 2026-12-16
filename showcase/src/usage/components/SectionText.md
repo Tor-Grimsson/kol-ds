@@ -5,8 +5,8 @@
 - **Family:** Core
 - **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-website`
 - **Origin:** `kol-fxr/src/editor/layout/SectionText.jsx`
-- **Real-world usages found:** 41 across 30 files in 4 apps
-- **Weighted inbound:** 91★ across 30 edges — 1×4★ · 29×3★
+- **Real-world usages found:** 40 across 29 files in 4 apps
+- **Weighted inbound:** 88★ across 29 edges — 1×4★ · 28×3★
 - **Used in:** kol-branding, kol-chess, kol-fxr, kol-website
 - **Drawn by:** CatalogHome, CatalogLibrary, CtaGlobal, DocumentHeader, DocumentIndex, FullBleedHero, PageHeader, PageHero, PageSection, SectionCards, SectionCta, SectionFaq and 5 more, which reach kol-atlas, kol-foundry, kol-hq, kol-mirror, kol-monitor
 
@@ -28,7 +28,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 2 | `kol-website/apps/web/src/components/sections/blocks/SectionSplit.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-resume/src/pages/ResumeLibrary.jsx` |
 | 3 | 1 | `kol-chess/src/PageHeader.jsx` |
-| … | | _18 more_ |
+| … | | _17 more_ |
 
 ## Import
 

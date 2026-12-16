@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { CatalogLibrary, CatalogPage } from '@kolkrabbi/kol-shell'
 
+export const frame = 720
+
 const TABS = [{ id: 'editor', label: 'EDITOR' }, { id: 'labs', label: 'LABS' }, { id: 'morph', label: 'MORPH' }]
 const FILES = ['Circle morph', 'Circle morph ember', 'Square ↔ circle', 'Star morph', 'Heptagram', 'Blob'].map((name, i) => ({
   id: String(i), name, group: i < 3 ? 'Simple' : 'Pattern', modified: Date.parse('2026-10-19'), size: `${550 + i} B`,
@@ -14,7 +16,7 @@ export default function CatalogLibraryPreview() {
   const q = query.trim().toLowerCase()
   const files = FILES.filter((f) => (!picked.length || picked.includes(f.group)) && (!q || f.name.toLowerCase().includes(q)))
   return (
-    <div className="flex h-[640px] flex-col overflow-hidden">
+    <div className="flex h-dvh flex-col overflow-hidden">
       <CatalogPage browser>
         <CatalogLibrary title="Library" subtitle="Everything the app ships with, by chrome."
           tabs={TABS} tab={tab} onTab={setTab} label="All Labs"

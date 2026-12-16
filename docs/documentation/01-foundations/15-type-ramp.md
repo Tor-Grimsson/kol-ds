@@ -299,8 +299,9 @@ attribute is the default, TG Rot. Each value is a Figma column, copied row for r
 | none | Right Grotesk (TG Rot after W3) | Inter | TG Rot, pinned 87.4, 112.6, 64 | 0 | TG Rot Narrow, Compact, Tight |
 | `special-gothic` | Special Gothic | Inter | Special Gothic, pinned 75, 81.7, 75 | 0 | Special Gothic Narrow, Compact, Tight |
 | `inter` | Inter | Inter | Inter | Inter's curve | Inter |
-| `jetbrains-mono` | JetBrains Mono | JetBrains Mono | JetBrains Mono | 0 | JetBrains Mono |
 | `malromur` | Malromur | TG Malromur | TG Malromur | 0 | TG Malromur (`TGMalromurRomanVF.woff2`, `TGMalromurItalicVF.woff2` from `tg-collection/web/tg-malromur/`, weight 300 to 900 read from their `fvar`) |
+
+`jetbrains-mono` was a mode until 2026-12-15 (retired, `_local/retired/221-jetbrains-mono-in-kol-theme/`); the measurements below that name it are history.
 
 - The library's sans set (`.kol-sans-d1` to `.kol-sans-l12`) reads `--kol-font-family-sans-set` (`--kol-font-family-sans-gothic` until 2026-12-05, now its alias), which takes each mode's whole font at its default width (ruled 2026-12-04): none `'TG Rot', sans-serif`, `special-gothic` `'Special Gothic', sans-serif`, `inter` `'Inter', sans-serif`, `jetbrains-mono` `'JetBrains Mono', monospace`, `malromur` `'TG Malromur', serif`. The default is the `TG Rot` face (every width, drawn at 100 by the class's `font-stretch: 100%`), not a pinned slot cut: the set is the whole ramp in the font at weight 400 and width 100. Until this change the token was Special Gothic in every mode.
 - `font/mono` is JetBrains Mono in every column, so `--kol-font-family-mono` is not set by a mode. The float family, `--kol-font-family-float`, is gone since the float fold (2026-12-04): the app roles read `--kol-font-family-sans` and follow the mode; the old token is an alias of the sans until 2027-01-03.

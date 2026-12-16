@@ -41,7 +41,7 @@ const KINDS = (wav) => [
   { kind: 'text', o: { key: 'notes/field.txt', contentType: 'text/plain', url: text('text/plain', 'field notes\n— the row is the unit\n— the column is the path\n') } },
   { kind: 'code', o: { key: 'src/tilt.js', contentType: 'text/javascript', url: text('text/javascript', 'export const snap = (v, zones = 3) => Math.round(v * zones) / zones\n') } },
   { kind: 'HLS playlist', o: { key: 'hls/reel-04/master.m3u8', contentType: 'application/vnd.apple.mpegurl', url: text('application/vnd.apple.mpegurl', '#EXTM3U\n') }, poster: svg(140, 960, 540) },
-  { kind: 'font', o: { key: 'fonts/jetbrains-mono/JetBrainsMono-Variable.woff2', contentType: 'font/woff2', url: '/fonts/jetbrains-mono/JetBrainsMono-Variable.woff2' } },
+  { kind: 'font', o: { key: 'fonts/tg-typefaces/TGRotMonoVF.woff2', contentType: 'font/woff2', url: '/fonts/tg-typefaces/TGRotMonoVF.woff2' } },
   { kind: 'archive', o: { key: 'exports/2026-08.zip', contentType: 'application/zip', url: '#' } },
   { kind: 'HLS segments', o: { key: 'hls/reel-04/segment_001.ts', contentType: 'video/mp2t', url: '#', segmentCount: 2012 } },
   { kind: 'system', o: { key: 'prints/.DS_Store', contentType: 'application/octet-stream', url: '#' } },

@@ -64,15 +64,20 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 
 | | Receipt | Destination | Last known | Remainder here |
 |---|---|---|---|---|
+| 🔵 | [MinimizedUI-fxr](outbox/MinimizedUI-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 `filed` 2026-12-16 | none until it returns |
+| 🟢 | [BrowseAlignment-website](outbox/BrowseAlignment-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 closed 2026-12-15 | **none** |
+| 🟢 | [BrowseAlignment-fxr](outbox/BrowseAlignment-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-15 | **none** |
+| 🔵 | [SignInProtocol-atlas](outbox/SignInProtocol-atlas.md) | **kol-atlas** — `~/dev/projects/kol-atlas/lobby/INDEX.md` | 🔵 `filed` 2026-12-15 | none until it returns |
+| 🔵 | [SignInProtocol-fxr](outbox/SignInProtocol-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 `filed` 2026-12-15 | none until it returns |
 | 🔵 | [OneSearch-monitor](outbox/OneSearch-monitor.md) | **kol-monitor** — `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🔵 filed 2026-12-15 | **none** |
 | 🟢 | [OneSearch-website](outbox/OneSearch-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 closed 2026-12-15 | **none** |
-| 🔵 | [OneSearch-fxr](outbox/OneSearch-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-15 | **none** |
+| 🟢 | [OneSearch-fxr](outbox/OneSearch-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-15 | **none** |
 | 🔵 | [lobby-done-means-gone](outbox/lobby-done-means-gone.md) | **dotfiles** — `~/.dotfiles/lobby/INDEX.md` | 🔵 filed 2026-12-15 | none |
-| 🔵 | [TgRotMono-fxr](outbox/TgRotMono-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-14 | none |
+| 🟢 | [TgRotMono-fxr](outbox/TgRotMono-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-15 | none |
 | 🔵 | [TgRotMono-branding](outbox/TgRotMono-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🔵 filed 2026-12-14 | none |
 | 🔵 | [TgRotMono-hq](outbox/TgRotMono-hq.md) | **kol-hq** — `~/dev/projects/kol-hq/lobby/INDEX.md` | 🔵 filed 2026-12-14 | none |
 | 🔵 | [OldNamesIconMenuRow-atlas](outbox/OldNamesIconMenuRow-atlas.md) | **kol-atlas** — `~/dev/projects/kol-atlas/lobby/INDEX.md` | 🔵 filed 2026-12-13 | none, follow-up in AGENT-CONTEXT |
-| 🔵 | [OldNamesIconMenuRow-fxr](outbox/OldNamesIconMenuRow-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 filed 2026-12-13 | none, follow-up in AGENT-CONTEXT |
+| 🟢 | [OldNamesIconMenuRow-fxr](outbox/OldNamesIconMenuRow-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-15 | none, follow-up in AGENT-CONTEXT |
 | 🔵 | [OldNamesIconMenuRow-hq](outbox/OldNamesIconMenuRow-hq.md) | **kol-hq** — `~/dev/projects/kol-hq/lobby/INDEX.md` | 🔵 filed 2026-12-13 | none, follow-up in AGENT-CONTEXT |
 | 🔵 | [OldNamesIconMenuRow-mirror](outbox/OldNamesIconMenuRow-mirror.md) | **kol-mirror** — `~/dev/projects/kol-mirror/lobby/INDEX.md` | 🔵 filed 2026-12-13 | none, follow-up in AGENT-CONTEXT |
 | 🔵 | [OldNamesIconMenuRow-monitor](outbox/OldNamesIconMenuRow-monitor.md) | **kol-monitor** — `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🔵 filed 2026-12-13 | none, follow-up in AGENT-CONTEXT |
@@ -90,6 +95,19 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 
 | Date | Event |
 |---|---|
+| 2026-12-16 | 🟢 **`CarouselRulesInTheme` closed**: kol-theme 0.290.0, kol-framework 0.86.0, kol-shell 0.171.0; receipt returned to kol-fxr |
+| 2026-12-15 | 🔵 **`CarouselRulesInTheme` filed from kol-fxr**: AppLanding's Carousel draws from kol-framework.css, which fxr leaves out; the stills stacked |
+| 2026-12-15 | 🟢 **`SignedOutLanding` closed**: kol-shell 0.170.0; receipt returned to kol-fxr |
+| 2026-12-15 | 🟢 **`SettingsAccountTabInset` closed**: kol-shell 0.170.0 (and kol-theme 0.289.0); receipt returned to kol-fxr |
+| 2026-12-15 | 🟢 **`FileStarAtRest` closed**: kol-component 0.451.0 (and kol-theme 0.289.0); receipt returned to kol-fxr |
+| 2026-12-15 | 🔵 **`SignedOutLanding` filed from kol-fxr** (plan 101 W1): one signed-out landing for open apps; TALK first, the components named before any build |
+| 2026-12-15 | 🔵 **`FileStarAtRest` and `SettingsAccountTabInset` filed from kol-fxr** (plan 101 W2 and W4): the file stars at rest, and the Account tab's double inset |
+| 2026-12-15 | 🟢 **`SignInProtocol` closed**: `closed` 2026-12-15, kol-shell 0.169.0 and kol-media-client 0.8.0; receipt returned to kol-website |
+| 2026-12-15 | 🔵 **`SignInProtocol` filed from kol-website**: one sign-in protocol, `SignInPage` and the account connection |
+| 2026-12-15 | 🟢 **`FolioAccountSignOut` closed**: `closed` 2026-12-15, kol-folio 0.12.0; receipt returned to kol-website |
+| 2026-12-15 | 🔵 **`FolioAccountSignOut` filed from kol-website**: host rows in Folio's account menu, for Sign out |
+| 2026-12-15 | 🟢 **`FolioDashboardShared` closed**: `closed` 2026-12-15, kol-folio 0.11.0; receipt returned to kol-website |
+| 2026-12-15 | 🔵 **`FolioDashboardShared` filed from kol-website**: the Folio fixture dashboard as a shipped component, so record passes data, not a copy |
 | 2026-12-15 | 🔵 **`OneSearch` filed to kol-fxr, kol-website and kol-monitor**: one search, with the published versions |
 | 2026-12-15 | 🟢 **`FolioHostPages` closed**: `closed` 2026-12-15, kol-folio 0.9.0 with kol-component 0.449.0; receipt returned to kol-website |
 | 2026-12-15 | 🟢 **`MonoToggleNotWanted` closed**: `closed` 2026-12-15, kol-theme 0.287.0 and kol-shell 0.167.0; receipt returned to kol-website |

@@ -4,6 +4,7 @@ import ContentText from './ContentText.jsx'
 import { useAppItem } from './AppItem.jsx'
 import { toneClass } from '../utilities/tone.js'
 import Button from '../atoms/Button.jsx'
+import IconToggle from '../atoms/IconToggle.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
 
@@ -397,7 +398,7 @@ function ContentCardRecord({ file, media, meta, onOpen, onSelect, selected = fal
       onKeyDown={(e) => { if (e.key === 'Enter' && e.target === e.currentTarget) onOpen?.(file) }}
       data-selected={selected || undefined}
       onContextMenu={onMenu ? (e) => { e.preventDefault(); onMenu(file, e) } : undefined}
-      className={`kol-content-card--record flex cursor-default flex-col overflow-hidden border outline-none ${ratio ? 'relative' : ''}`}
+      className={`kol-content-card--record group flex cursor-default flex-col overflow-hidden border outline-none ${ratio ? 'relative' : ''}`}
       style={ratio ? { aspectRatio: ratio } : undefined}
       data-file-card={file.id}
     >
@@ -414,7 +415,7 @@ function ContentCardRecord({ file, media, meta, onOpen, onSelect, selected = fal
         )}
         <span className="absolute top-4 right-4 flex gap-1">
           {onDownload && <Tooltip label="Download"><Button iconOnly="download" aria-label="Download" onClick={stop(onDownload)} onDoubleClick={(e) => e.stopPropagation()} className="kol-content-card-on-panel size-6!" /></Tooltip>}
-          {onStar && <Tooltip label={file.starred ? 'Unstar' : 'Star'}><Button iconOnly={file.starred ? 'star-solid' : 'star'} aria-label="Star" pressed={!!file.starred} onClick={stop(onStar)} onDoubleClick={(e) => e.stopPropagation()} className="kol-content-card-on-panel size-6!" data-file-star /></Tooltip>}
+          {onStar && <IconToggle icon="star" iconOn="star-solid" label="Star" title={file.starred ? 'Unstar' : 'Star'} tone="accent" accent="secondary" pressed={!!file.starred} onChange={() => onStar(file)} onDoubleClick={(e) => e.stopPropagation()} className={`kol-content-card-on-panel ${file.starred ? '' : 'invisible group-hover:visible group-focus-within:visible group-data-selected:visible [@media(hover:none)]:visible'}`} data-file-star />}
         </span>
       </div>
       <div className={`kol-content-card-foot flex h-[59px] shrink-0 items-center gap-3 border-t px-4 py-3 ${ratio ? 'absolute inset-x-0 bottom-0 bg-inherit' : ''}`}>

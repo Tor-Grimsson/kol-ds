@@ -1259,6 +1259,7 @@
     "tokens": [
       "--kol-font-family-mono",
       "--kol-font-family-sans",
+      "--kol-input-h",
       "--kol-item-name-font",
       "--kol-item-name-lh",
       "--kol-item-name-ls",
@@ -1662,6 +1663,7 @@
       "--kol-focus-ring-quiet",
       "--kol-font-family-mono",
       "--kol-font-family-sans",
+      "--kol-input-h",
       "--kol-item-name-font",
       "--kol-item-name-lh",
       "--kol-item-name-ls",
@@ -1699,6 +1701,7 @@
       "--kol-transition-base",
       "--kol-ui-field",
       "--kol-ui-field-hover",
+      "--kol-ui-field-strong",
       "--kol-ui-line",
       "--kol-ui-list-row-weight",
       "--kol-ui-text",
@@ -2482,7 +2485,9 @@
       "--kol-menu-row-ls",
       "--kol-menu-row-size",
       "--kol-menu-row-weight",
+      "--kol-menu-trigger-chevron",
       "--kol-menu-trigger-chevron-pr",
+      "--kol-menu-trigger-chevron-stretch",
       "--kol-menu-trigger-hover-bg",
       "--kol-menu-trigger-lead-pl",
       "--kol-opacity-disabled",
@@ -2495,6 +2500,7 @@
       "--kol-playback-ink-opacity",
       "--kol-radius-2",
       "--kol-radius-4",
+      "--kol-radius-8",
       "--kol-rail-ctl",
       "--kol-ramp-line-height-u6",
       "--kol-ramp-size-u6",
@@ -3350,6 +3356,7 @@
       "--kol-oq-88",
       "--kol-radius-2",
       "--kol-radius-4",
+      "--kol-radius-8",
       "--kol-ramp-line-height-l6",
       "--kol-ramp-line-height-u5",
       "--kol-ramp-line-height-u6",
@@ -3540,6 +3547,7 @@
       "--kol-fg-06",
       "--kol-fg-emphasis",
       "--kol-float-depth",
+      "--kol-menu-trigger-chevron",
       "--kol-modal-body-fg",
       "--kol-modal-body-font",
       "--kol-modal-body-lh",
@@ -3551,7 +3559,6 @@
       "--kol-modal-title-ls",
       "--kol-modal-title-size",
       "--kol-modal-title-weight",
-      "--kol-oq-64",
       "--kol-oq-80",
       "--kol-oq-96",
       "--kol-overlay-scrim",
@@ -3940,7 +3947,9 @@
       "--kol-input-py",
       "--kol-input-r",
       "--kol-kolbox-ctl",
+      "--kol-menu-trigger-chevron",
       "--kol-menu-trigger-chevron-pr",
+      "--kol-menu-trigger-chevron-stretch",
       "--kol-menu-trigger-hover-bg",
       "--kol-menu-trigger-lead-pl",
       "--kol-opacity-disabled",
@@ -3952,6 +3961,7 @@
       "--kol-playback-ink-opacity",
       "--kol-radius-2",
       "--kol-radius-4",
+      "--kol-radius-8",
       "--kol-size-lg",
       "--kol-size-md",
       "--kol-size-sm",
@@ -4331,22 +4341,6 @@
       "--kol-ui-text-ls"
     ]
   },
-  "RailFloat": {
-    "classes": [
-      "kol-app-menu-r",
-      "kol-float-chrome",
-      "kol-float-collapsed-h",
-      "kol-float-module",
-      "kol-float-module-gap",
-      "kol-float-module-w"
-    ],
-    "dynamic": [],
-    "type": [],
-    "tokens": [
-      "--kol-fg-emphasis",
-      "--kol-ui-field-deep"
-    ]
-  },
   "RailHeader": {
     "classes": [
       "kol-rail-head-title",
@@ -4460,6 +4454,7 @@
       "--kol-font-family-mono",
       "--kol-font-family-sans",
       "--kol-input-bg",
+      "--kol-input-h",
       "--kol-input-icon",
       "--kol-input-icon-color",
       "--kol-input-r",
@@ -4606,7 +4601,7 @@
       "--kol-dd-field-size",
       "--kol-fg-06",
       "--kol-fg-emphasis",
-      "--kol-oq-64",
+      "--kol-menu-trigger-chevron",
       "--kol-oq-80",
       "--kol-oq-96",
       "--kol-playback-ink",
@@ -4944,6 +4939,7 @@
     "tokens": [
       "--kol-font-family-mono",
       "--kol-font-family-sans",
+      "--kol-input-h",
       "--kol-item-name-font",
       "--kol-item-name-lh",
       "--kol-item-name-ls",
@@ -5472,7 +5468,10 @@
       "--kol-tooltip-z",
       "--kol-type-text-font",
       "--kol-ui-field",
+      "--kol-ui-label-text",
+      "--kol-ui-label-text-lh",
       "--kol-ui-line",
+      "--kol-ui-list-row-weight",
       "--kol-z-tooltip"
     ]
   },
@@ -6161,12 +6160,13 @@
   "LeftRail": {
     "classes": [
       "kol-accent-on-primary",
-      "kol-ctl",
+      "kol-canvas-ruler",
       "kol-kolbox-pages",
       "kol-overlay-surface",
       "kol-radius-12",
       "kol-radius-4",
       "kol-rail-docked-w",
+      "kol-size-lg",
       "kol-ui-row",
       "pill-stack"
     ],
@@ -7030,6 +7030,8 @@
       "kol-search-popover-value",
       "kol-search-popover-w",
       "kol-spacing-2",
+      "kol-spacing-4",
+      "kol-ui-body",
       "kol-ui-help"
     ],
     "dynamic": [],
@@ -7039,7 +7041,14 @@
       "--kol-font-family-sans",
       "--kol-oq-64",
       "--kol-radius-8",
+      "--kol-ramp-line-height-t5",
+      "--kol-ramp-size-t5",
       "--kol-surface-secondary",
+      "--kol-ui-body-font",
+      "--kol-ui-body-text",
+      "--kol-ui-body-text-lh",
+      "--kol-ui-body-text-ls",
+      "--kol-ui-body-weight",
       "--kol-ui-help-font",
       "--kol-ui-help-ink",
       "--kol-ui-help-text",
@@ -7434,7 +7443,12 @@
       "--kol-transition-fast",
       "--kol-type-text-font",
       "--kol-ui-field",
-      "--kol-ui-line"
+      "--kol-ui-label-text",
+      "--kol-ui-label-text-lh",
+      "--kol-ui-label-weight",
+      "--kol-ui-line",
+      "--kol-ui-list-row-weight",
+      "--kol-ui-meta-ink"
     ]
   },
   "TimelineDock": {

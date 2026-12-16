@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import Divider from '../atoms/Divider.jsx'
 import useDragResize from '../hooks/useDragResize.js'
 import useMediaQuery from '../hooks/useMediaQuery.js'
+import { RULER } from '../hooks/canvasViewport.js'
 
 /**
  * EditorShell — the two-rail editor layout frame.
@@ -64,6 +65,8 @@ import useMediaQuery from '../hooks/useMediaQuery.js'
  * @param {string|number} height   shell height (default '100dvh'; pass a bounded value to embed)
  * @param {string}    className    extra classes merged onto the shell root
  * @param {boolean}   docked       the docked build below: whole Rails, a floating `toolbar` and `canvasFooter`, phone stacking
+ * @param {boolean}   rulers       docked: the canvas's rulers show, so the canvas sets `--kol-canvas-ruler` to their size (18) and
+ *                                 the minimized UI (RailPill, RailPillRight) sits 12 inside them; unset, 12 from the canvas's edge
  */
 function EditorShellDefault({
   topbar,
@@ -165,10 +168,10 @@ function Rail({ side, header, footer, width, resizable, children }) {
   )
 }
 
-function EditorShellDocked({ topbar, left, right, canvasFooter, toolbar, children, className = '' }) {
+function EditorShellDocked({ topbar, left, right, canvasFooter, toolbar, rulers = false, children, className = '' }) {
   const phone = useMediaQuery('(max-width: 767px)')
   const canvas = (
-    <main className="kol-editor-canvas--docked relative min-w-0 flex-1 overflow-hidden" data-canvas>
+    <main className="kol-editor-canvas--docked relative min-w-0 flex-1 overflow-hidden" style={rulers ? { '--kol-canvas-ruler': `${RULER}px` } : undefined} data-canvas>
       {children}
       {toolbar && !phone && <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center pb-3 *:pointer-events-auto" data-toolbar>{toolbar}</div>}
       {canvasFooter && !phone && <div className="absolute inset-x-0 bottom-0 z-20" data-timeline>{canvasFooter}</div>}

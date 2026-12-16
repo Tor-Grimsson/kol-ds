@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { HomeRail, SearchPopover, ColorPickerPopover, Input, Button } from '@kolkrabbi/kol-component'
 import { IconIdentity } from '@kolkrabbi/kol-identity'
+import { useThemeAction } from '@kolkrabbi/kol-shell'
 import Specimen from '../Specimen.jsx'
 
 function useSiteStyle() {
@@ -54,6 +55,7 @@ function Picker() {
 
 export default function FxrParts() {
   const style = useSiteStyle()
+  const themeAction = useThemeAction()
   return (
     <div className="flex flex-col">
       {style !== 'kolbox' && <p className="kol-doc-body text-meta">fxr draws in Kolbox: set Style to Kolbox in Settings (⌘ + ,) to compare.</p>}
@@ -63,7 +65,7 @@ export default function FxrParts() {
         <div className="h-[900px]">
           <HomeRail mark={(size) => <IconIdentity name="fxr" size={size} className="kol-icon-hairline shrink-0" />}
             homeMenu={[[{ label: 'Docs', icon: 'file' }, { label: 'Settings…', icon: 'gear', shortcut: '⌘,' }]]}
-            headAction={{ icon: 'bell', label: 'Inbox', onClick: nop }}
+            headAction={themeAction}
             items={PLACES.map((p, i) => ({ id: p, label: p, icon: ICON[p], selected: i === 0, onClick: nop }))}
             accountMenu={[[{ label: 'Sign in…', icon: 'log-in' }]]}
             recent={{ filters: FILTERS, searches: [], files: FILES }} />

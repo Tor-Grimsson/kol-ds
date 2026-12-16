@@ -1,6 +1,6 @@
 import { useParams, Navigate } from 'react-router-dom'
 import { DocHeader, DocsFrontmatter, usePageMeta } from '@kolkrabbi/kol-workshop'
-import PreviewCard from '../lib/PreviewCard.jsx'
+import PreviewSwitch from '../lib/PreviewSwitch.jsx'
 import { PREVIEWS } from '../lib/previews-registry.js'
 import { getComponentBySlug, CATEGORY_LABELS, slugify } from '../nav/registry.js'
 import { MDX_DOCS } from '../nav/vault.js'
@@ -67,11 +67,11 @@ export default function ComponentPage() {
         )}
         pager={<Pager slug={c.slug} />}
       >
-        {PREVIEWS[c.name] && <PreviewCard entry={PREVIEWS[c.name]} />}
+        {PREVIEWS[c.name] && <PreviewSwitch entry={PREVIEWS[c.name]} />}
         {!PREVIEWS[c.name] && PREVIEWS[SHOWN_IN[c.name]] && (
           <>
             <p className="kol-doc-body">{`${c.displayName} is shown inside the ${labelFromSlug(SHOWN_IN[c.name])} preview.`}</p>
-            <PreviewCard entry={PREVIEWS[SHOWN_IN[c.name]]} />
+            <PreviewSwitch entry={PREVIEWS[SHOWN_IN[c.name]]} />
           </>
         )}
 
@@ -89,7 +89,7 @@ export default function ComponentPage() {
               <div key={m.name} className="flex flex-col gap-3">
                 <h3 id={slugify(m.name)} className="kol-sans-heading-05 text-emphasis scroll-mt-20">{m.displayName}</h3>
                 {m.description && <p className="kol-sans-body-02 text-body">{m.description}</p>}
-                {PREVIEWS[m.name] && <PreviewCard entry={PREVIEWS[m.name]} />}
+                {PREVIEWS[m.name] && <PreviewSwitch entry={PREVIEWS[m.name]} />}
               </div>
             ))}
           </>

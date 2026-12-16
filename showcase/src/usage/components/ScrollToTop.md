@@ -4,8 +4,8 @@
 - **Category:** framework
 - **Family:** Core
 - **Tags:** `family/core` `used-by/kol-website`
-- **Real-world usages found:** 6 across 5 files in 1 apps
-- **Weighted inbound:** 15★ across 5 edges — 5×3★
+- **Real-world usages found:** 4 across 4 files in 1 apps
+- **Weighted inbound:** 12★ across 4 edges — 4×3★
 - **Used in:** kol-website
 - **Drawn by:** Layout, which reach kol-branding
 
@@ -15,7 +15,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
-| 3 | 2 | `kol-website/apps/record/src/App.jsx` |
 | 3 | 1 | `kol-website/apps/foundry/src/main.jsx` |
 | 3 | 1 | `kol-website/apps/foundry/src-a/main.jsx` |
 | 3 | 1 | `kol-website/apps/foundry/src-c/App.jsx` |

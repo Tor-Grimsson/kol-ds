@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { ShellHeader } from '@kolkrabbi/kol-framework'
 
+export const frame = 200
+
 export const stage = 'full'
 
 const NAV = [

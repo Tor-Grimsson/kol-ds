@@ -3,6 +3,8 @@ import { Button, MenuRow, SectionText } from '@kolkrabbi/kol-component'
 import { CatalogPage } from '@kolkrabbi/kol-shell'
 import { IconIdentity } from '@kolkrabbi/kol-identity'
 
+export const frame = 720
+
 export const stage = 'full'
 export const variants = ['catalog', 'app', 'shelf', 'browser']
 
@@ -22,7 +24,7 @@ const DECKS = [
 ]
 
 export default function CatalogPagePreview({ variant = 'catalog' }) {
-  if (variant === 'browser') return <div className="h-[320px] w-full"><CatalogPage browser sidebar={<div className="w-60 shrink-0" />}><SectionText pageHeader headline="Drafts" /></CatalogPage></div>
+  if (variant === 'browser') return <div className="h-dvh w-full"><CatalogPage browser sidebar={<div className="w-60 shrink-0" />}><SectionText pageHeader headline="Drafts" /></CatalogPage></div>
   const [view, setView] = useState('recent')
   const [tour, setTour] = useState(false)
   const [favs, setFavs] = useState(() => new Set(['press']))

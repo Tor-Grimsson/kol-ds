@@ -29,15 +29,13 @@ From `kol-fxr/src/editor/pages/Home.jsx`:
 ```jsx
 <HomeRail
           mark={MARK}
-          headAction={{ icon: 'bell', label: 'Inbox' }}
+          headAction={themeAction}
           dropType={FILES_TYPE}
           account={{ name: user?.name || user?.email || 'Not signed in', initial: (user?.name || user?.email)?.[0], picture: user?.picture ?? user?.avatar }}
           accountMenu={accountMenu}
           homeMenu={homeMenu}
           starred={starred}
-          query={query}
-          onQueryChange={setQuery}
-          recent={recent}
-          items={PLACES.map((p) => ({ ...p, selected: p.id === place, onClick: p.run ?? (() => setPlace(p.id)), onDrop: DROPS[p.id], action: p.id === DRAFTS.id ? { label: 'New file', icon: 'plus', run: create } : undefined }))}
+          {...s.field}
+          items={PLACES.map((p) => ({ ...p, selected: !s.open && p.id === place, onClick: p.run ?? (() => { leaveSearch(); setPlace(p.id) }), onDrop: DROPS[p.id], action: p.id === DRAFTS.id ? { label: 'New file', icon: 'plus', run: create } : undefined }))}
         />
 ```

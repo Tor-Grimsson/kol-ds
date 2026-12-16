@@ -34,19 +34,19 @@
 .kol-table-cell-title {
   padding: 12px 16px;
   font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
-  font-size: var(--kol-ramp-size-l6);
-  font-weight: 400;
-  line-height: var(--kol-ramp-line-height-l6);
-  color: var(--kol-surface-on-primary);
+  font-size: var(--kol-ui-label-text, var(--kol-ramp-size-l6));
+  font-weight: var(--kol-ui-label-weight, 400);
+  line-height: var(--kol-ui-label-text-lh, var(--kol-ramp-line-height-l6));
+  color: var(--kol-ui-meta-ink, var(--kol-surface-on-primary));
   white-space: nowrap;
 }
 
 .kol-table-cell-text {
   padding: 12px 16px;
   font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
-  font-size: var(--kol-ramp-size-l6);
-  font-weight: 400;
-  line-height: var(--kol-ramp-line-height-l6);
+  font-size: var(--kol-ui-label-text, var(--kol-ramp-size-l6));
+  font-weight: var(--kol-ui-list-row-weight, 400);
+  line-height: var(--kol-ui-label-text-lh, var(--kol-ramp-line-height-l6));
   color: var(--kol-fg-body);
   white-space: nowrap;
 }
@@ -307,6 +307,55 @@
   object-fit: cover;
   object-position: center;
 }
+
+.kol-embla { overflow: hidden; }
+.kol-embla-viewport { overflow: hidden; }
+.kol-embla-container {
+  display: flex;
+  gap: 16px;
+}
+.kol-embla-slide {
+  flex: 0 0 auto;
+  width: clamp(260px, 32vw, 420px);
+}
+
+.kol-embla.is-slides .kol-embla-slide {
+  width: clamp(320px, 72vw, 900px);
+}
+
+.kol-featured-carousel.is-full .kol-embla-slide {
+  width: 100%;
+}
+
+.kol-embla-controls {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.kol-embla-controls.is-inline {
+  margin-top: 0;
+  justify-content: flex-start;
+}
+
+.kol-embla-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kol-embla-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
 
 :root:not([data-theme-variant]) .kol-btn.kol-media-picker-use {
   --kol-tone-bg: var(--kol-surface-on-primary);

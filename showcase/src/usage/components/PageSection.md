@@ -5,8 +5,8 @@
 - **Family:** Core
 - **Tags:** `family/core` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-website`
 - **Origin:** `kol-monorepo/apps/brand/src/components/framework/PageSection.jsx#L1-L24`
-- **Real-world usages found:** 50 across 27 files in 3 apps
-- **Weighted inbound:** 83★ across 27 edges — 2×4★ · 25×3★
+- **Real-world usages found:** 47 across 25 files in 3 apps
+- **Weighted inbound:** 77★ across 25 edges — 2×4★ · 23×3★
 - **Used in:** kol-atlas, kol-branding, kol-website
 - **Drawn by:** CategoryPage, MarkdownPage
 
@@ -22,13 +22,13 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 2 | `kol-website/apps/record/src/brand/pages/IconsGallery.jsx` |
 | 3 | 2 | `kol-website/apps/record/src/pages/Bucket.jsx` |
 | 3 | 2 | `kol-website/apps/record/src/pages/Clients.jsx` |
-| 3 | 2 | `kol-website/apps/record/src/pages/PortfolioProject.jsx` |
 | 3 | 2 | `kol-website/apps/web/src/routes/workshop/WorkshopIntroduction.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/App.jsx` |
 | 3 | 1 | `kol-branding/apps/site/src/pages/BoardPage.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/DocumentLibrary.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-styleguide/src/LayoutGuide.jsx` |
-| … | | _15 more_ |
+| 3 | 1 | `kol-website/apps/record/src/brand/pages/EditorPreset.jsx` |
+| … | | _13 more_ |
 
 ## Import
 

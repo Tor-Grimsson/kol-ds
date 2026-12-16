@@ -28,7 +28,19 @@ public bytes:  <publicBase>/<key>
 | `isImageType(ct)` / `isVideoType(ct)` | content-type guards |
 | `formatSize(bytes)` | bytes → human string |
 | `createMediaClient({ adminBase, publicBase, proxyPath, buckets })` | factory bound to other hosts; `buckets` = an optional `{ id: { label, publicBase, writable } }` table — then `listMedia(prefix, { bucket })`, `mediaUrl(key, bucket)` and `buckets()` work per bucket (0.2.0). The bare exports above come from the default (production) instance |
+| `session()` / `signIn(values)` / `signOut()` / `signInUrl(next)` | the account connection (see below); on a client made with a signed-in bucket |
 | `uploadToLibrary(blob, key, { proxyPath })` | optional write helper — requires a consumer-side proxy, see below |
+
+## The account connection
+
+The client is the account connection every app hands its shell (kol-shell's `SignInPage` and `useSession`; the protocol is `docs/documentation/04-compositions/31-sign-in.md` in kol-ds-ui).
+
+| call | what |
+|---|---|
+| `session()` | `{ signedIn }` from `<adminBase>/api/login`; never throws |
+| `signIn(values)` | POSTs the form's values, `{ password }` with `email` passed through; a bare string is a password. Throws `HTTP <status>` on a non-OK answer |
+| `signOut()` | DELETE on the login route, awaited. Throws `HTTP <status>` on a non-OK answer; a network or CORS failure throws too |
+| `signInUrl(next)` | `<adminBase>/signin?next=<next>` |
 
 ## Canvas consumers
 

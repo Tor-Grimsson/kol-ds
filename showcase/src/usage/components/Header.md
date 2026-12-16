@@ -7,7 +7,7 @@
 - **Real-world usages found:** 14 across 14 files in 3 apps
 - **Weighted inbound:** 42★ across 14 edges — 14×3★
 - **Used in:** kol-atlas, kol-branding, kol-website
-- **Drawn by:** Dialog, MenuFloat, MenuFloatRows, ModalDialog, ModalProvider, RailFloat, which reach kol-chess, kol-foundry, kol-fxr, kol-hq, kol-mirror, kol-monitor
+- **Drawn by:** Dialog, MenuFloat, MenuFloatRows, ModalDialog, ModalProvider, which reach kol-chess, kol-foundry, kol-fxr, kol-hq, kol-mirror, kol-monitor
 
 ## Who depends on this
 

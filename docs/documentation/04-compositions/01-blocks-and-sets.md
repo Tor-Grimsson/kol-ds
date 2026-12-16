@@ -3,7 +3,7 @@ title: Blocks & sets
 type: reference
 status: active
 created: 2026-07-30
-updated: 2026-09-30
+updated: 2026-12-15
 description: The two composition layers above components
 aliases:
   - blocks
@@ -44,7 +44,7 @@ Two layers sit between raw components and full apps, both on the showcase:
 
   Until this sweep there were two cards for one job, disagreeing on seven axes — 960 vs 1574px wide, radius 4 vs 8, `--kol-oq-08` vs `border-fg-12`, authored `Preview`/`Code` labels vs lowercase strings CSS-capitalised, `CodeBlock` vs a hand-rolled `<pre>`. **The width cap is now a prop, not a fork:** component pages pass `cap="panel"`, blocks and sets pass `cap="shell"`, both reading `--kol-content-*`. Page-level compositions are shell-wide by nature; that is the distinction, and neither side improvises a pixel.
 
-  What the stage still owns: Preview/Code · device breakpoints (desktop flush full-width, tablet/mobile anchored **left** over a dot-grid with a **drag handle**) · open-standalone · refresh · copy-source. One persistent iframe — device switches never reboot the app inside. The frame is **800px tall** (a real device height — dvh-budgeted layouts like the chess board need it) and presets **scale-to-fit, never lie**: each renders at its true device width (desktop = 1280 when the card sits under the lg breakpoint) and shrinks visually via transform, so the iframe's media queries always fire at the width the chip claims.
+  What the stage still owns: Preview/Code · device breakpoints (desktop flush full-width, tablet/mobile anchored **left** over a dot-grid with a **drag handle**) · open-standalone · refresh · copy-source. One persistent iframe — device switches never reboot the app inside. The frame is **800px tall** (a real device height — dvh-budgeted layouts like the chess board need it), or a component preview's own `frame` height and presets **scale-to-fit, never lie**: each renders at its true device width (desktop = 1280 when the card sits under the lg breakpoint) and shrinks visually via transform, so the iframe's media queries always fire at the width the chip claims.
 - **Three routes per block**: the landing stage (`/blocks`, category tabs + browse-all list/grid), a dedicated page (`/blocks/:slug`), and the bare **product view** (`/blocks/preview/:slug` — full-bleed, no chrome; also the iframe src).
 
 ## Contracts
@@ -55,4 +55,4 @@ Two layers sit between raw components and full apps, both on the showcase:
 
 ## Sets
 
-Same one-file mechanics (`showcase/src/sets/*.jsx`, `lib/sets-registry.js`), listed on `/sets` with the docs-shell treatment. A set may carry its own deps (chess uses `chess.js`) — sets are showcase-local compositions, not package material.
+Same one-file mechanics (`showcase/src/sets/*.jsx`, `lib/sets-registry.js`), listed on `/sets` with the docs-shell treatment. A set's page (`pages/SetPage.jsx`) draws In use first, in BlockViewer on `/sets/preview/:slug` (ruled 2026-12-15), then The set as one closed fold, then Source. BlockViewer also stages every component preview that exports `frame` (see [[../../operations/03-showcase/07-component-pages|Component pages]]). A set may carry its own deps (chess uses `chess.js`) — sets are showcase-local compositions, not package material.

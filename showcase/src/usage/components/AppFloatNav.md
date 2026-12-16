@@ -8,7 +8,7 @@
 - **Real-world usages found:** 6 across 6 files in 2 apps
 - **Weighted inbound:** 18★ across 6 edges — 6×3★
 - **Used in:** kol-foundry, kol-fxr
-- **Drawn by:** AppShell, HubHome, which reach kol-atlas, kol-branding, kol-chess, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** AppShell, HubHome, which reach kol-atlas, kol-branding, kol-chess, kol-mirror, kol-monitor
 
 ## Who depends on this
 

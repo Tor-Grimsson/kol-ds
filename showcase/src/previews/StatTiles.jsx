@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { StatTiles } from '@kolkrabbi/kol-dashboards'
 
+export const frame = 460
+
 export const stage = 'md'
 
 export const sizes = ['sm', 'lg']

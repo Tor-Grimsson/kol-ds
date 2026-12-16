@@ -48,15 +48,6 @@
   --kol-tracking-9: 0.15px;    --kol-tracking-8: 0.19px;    --kol-tracking-7: 0.23px;   --kol-tracking-6: 0.26px;
 }
 
-:root[data-font="jetbrains-mono"] {
-  --kol-font-family-sans:         'JetBrains Mono', monospace;
-  --kol-font-family-sans-neutral: 'JetBrains Mono', monospace;
-  --kol-font-family-sans-narrow:  'JetBrains Mono', monospace;
-  --kol-font-family-sans-compact: 'JetBrains Mono', monospace;
-  --kol-font-family-sans-tight:   'JetBrains Mono', monospace;
-  --kol-font-family-sans-set:     'JetBrains Mono', monospace;
-}
-
 :root[data-font="malromur"] {
   --kol-font-family-sans:         'TG Malromur', serif;
   --kol-font-family-sans-neutral: 'TG Malromur', serif;
@@ -67,7 +58,6 @@
 }
 
 :root[data-font="inter"]          { --kol-text-display-01: var(--kol-ramp-size-h4); }
-:root[data-font="jetbrains-mono"] { --kol-text-display-01: var(--kol-ramp-size-h5); }
 :root[data-font="malromur"]       { --kol-text-display-01: var(--kol-ramp-size-h3); }
 
 @media (min-width: 768px) {
@@ -79,12 +69,10 @@
 @media (min-width: 1280px) {
   :root[data-font="special-gothic"] { --kol-text-display-01: var(--kol-ramp-size-d3); }
   :root[data-font="inter"]          { --kol-text-display-01: var(--kol-ramp-size-d4); }
-  :root[data-font="jetbrains-mono"] { --kol-text-display-01: var(--kol-ramp-size-d6); }
   :root[data-font="malromur"]       { --kol-text-display-01: var(--kol-ramp-size-d3); }
 }
 
 @media (max-width: 767px) {
   :root[data-font="inter"] .shell-wordmark-label          { font-size: var(--kol-ramp-size-u3); }
-  :root[data-font="jetbrains-mono"] .shell-wordmark-label { font-size: var(--kol-ramp-size-u2); }
   :root[data-font="malromur"] .shell-wordmark-label       { font-size: var(--kol-ramp-size-u1); }
 }

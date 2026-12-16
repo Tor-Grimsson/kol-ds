@@ -3,6 +3,7 @@ import Rich, { withFonts, withoutFonts, lorem, LOREM_SENTENCE, LOREM_PARAGRAPH, 
 import { Icon } from './parts.jsx'
 import { writerHost } from './host.js'
 import { MarkdownBody } from '@kolkrabbi/kol-framework'
+import { useTheme } from '@kolkrabbi/kol-framework/src/theme.js'
 
 import { ago, useSettings, setSettings, useSKey, CanvasTheme } from './settings.js'
 import { CodeLine, CODE_LANGS, prismOf, useCodeTheme } from './Fence.jsx'
@@ -302,7 +303,8 @@ function WriterDocument({ routeKey }) {
   const [name, setName] = useState(memory?.name ?? '')
   const [shelf, setShelf] = useState(existing?.own?.shelf ?? existing?.shelf ?? memory?.shelf ?? host.place?.initial ?? 'self')
   const [mode, setMode] = useState('split')
-  const { editorRail: rail, editorTree: tree, editorPair: pair, theme, palette, accent, hidden = {}, writing, codeZoom = 100, codeMap = false } = useSettings()
+  const { editorRail: rail, editorTree: tree, editorPair: pair, palette, accent, hidden = {}, writing, codeZoom = 100, codeMap = false } = useSettings()
+  const { theme } = useTheme()
   const writePage = (host.useWritePage ?? noHook)()
   const [page, setPage] = useState(() => memory?.page ?? (existing ? existing.page ?? {} : structuredClone(writePage ?? {})))
   const onPage = (fn) => { dirty.current = true; setPage((p) => (typeof fn === 'function' ? fn(p) : fn)) }

@@ -3,7 +3,7 @@ title: System tracker
 type: reference
 status: active
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-16
 description: Every component against the one-system test
 covers:
   - how many components are on the system, failing, or unknown
@@ -30,16 +30,16 @@ control that takes `size`: height, text, geometry.
 
 ## Totals
 
-**648 of 648 components on the system (100%).** 0 failing, 0 unknown.
+**650 of 650 components on the system (100%).** 0 failing, 0 unknown.
 
-Not counted: 27 pages, 20 with no UI, 44 aliases, 10 showcase parts (`showcase/src/nav/kinds.js`).
+Not counted: 28 pages, 20 with no UI, 44 aliases, 10 showcase parts (`showcase/src/nav/kinds.js`).
 
 ## Families
 
 | Family | Components | On | Failing | Unknown |
 |---|---|---|---|---|
-| Core | 253 | 253 | 0 | 0 |
-| Editor | 107 | 107 | 0 | 0 |
+| Core | 252 | 252 | 0 | 0 |
+| Editor | 110 | 110 | 0 | 0 |
 | Type lab | 10 | 10 | 0 | 0 |
 | Media | 22 | 22 | 0 | 0 |
 | Timeline | 7 | 7 | 0 | 0 |
@@ -207,7 +207,6 @@ Not counted: 27 pages, 20 with no UI, 44 aliases, 10 showcase parts (`showcase/s
 | `RailDim` | on |  |
 | `RailField` | on |  |
 | `RailFieldMode` | on |  |
-| `RailFloat` | on |  |
 | `RailFoot` | on |  |
 | `RailHeadAct` | on |  |
 | `RailHeadSplit` | on |  |
@@ -323,6 +322,9 @@ Not counted: 27 pages, 20 with no UI, 44 aliases, 10 showcase parts (`showcase/s
 | `Avatar` | on | size: ruled its own scale, a picture (09-sizes § Sweep) |
 | `BezierPathEditor` | on | size: n/a, not a control: nothing to press or type in |
 | `Breadcrumb` | on | size: n/a, ruled not a ladder control, a line of links: its size is its type, there is no box |
+| `BrowseBar` | on |  |
+| `BrowseControls` | on |  |
+| `BrowserTopBar` | on |  |
 | `Button` | on |  |
 | `ButtonGrip` | on |  |
 | `ButtonSplit` | on |  |
@@ -772,3 +774,5 @@ Not counted: 27 pages, 20 with no UI, 44 aliases, 10 showcase parts (`showcase/s
 | Date | Components | On | Failing | Unknown | Plan |
 |---|---|---|---|---|---|
 | 2026-12-13 | 648 | 648 | 0 | 0 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
+| 2026-12-15 | 651 | 651 | 0 | 0 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
+| 2026-12-16 | 650 | 650 | 0 | 0 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |

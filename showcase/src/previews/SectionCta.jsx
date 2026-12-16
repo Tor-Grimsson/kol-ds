@@ -1,5 +1,7 @@
 import { Button, SectionCta } from '@kolkrabbi/kol-component'
 
+export const frame = 480
+
 export const variants = ['editorial', 'centered', 'connect']
 export const stage = 'full'
 

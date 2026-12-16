@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Card, RankedList } from '@kolkrabbi/kol-dashboards'
 import { MenuMore } from '@kolkrabbi/kol-component'
 
+export const frame = 400
+
 export const stage = 'md'
 
 export const variants = ['title', 'tabs', 'menu']

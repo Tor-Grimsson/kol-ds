@@ -1,6 +1,8 @@
 import { PortalFooter } from '@kolkrabbi/kol-framework'
 import KOLKRABBI_FAVICON from '@kolkrabbi/kol-identity/svg/kolkrabbi/kolkrabbi-favicon.svg?url'
 
+export const frame = 760
+
 export const stage = 'full'
 
 const columns = [

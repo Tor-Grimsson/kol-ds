@@ -8,7 +8,7 @@
 - **Real-world usages found:** 3 across 3 files in 2 apps
 - **Weighted inbound:** 9★ across 3 edges — 3×3★
 - **Used in:** kol-atlas, kol-website
-- **Drawn by:** FeatureSplit
+- **Drawn by:** AppLanding, DemoBar, FeatureSplit, which reach kol-fxr
 
 ## Who depends on this
 

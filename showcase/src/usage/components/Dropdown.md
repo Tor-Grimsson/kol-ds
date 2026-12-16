@@ -4,10 +4,10 @@
 - **Category:** molecules
 - **Family:** Core
 - **Tags:** `family/core` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
-- **Real-world usages found:** 115 across 59 files in 7 apps
-- **Weighted inbound:** 188★ across 59 edges — 11×4★ · 48×3★
+- **Real-world usages found:** 111 across 58 files in 7 apps
+- **Weighted inbound:** 184★ across 58 edges — 10×4★ · 48×3★
 - **Used in:** kol-atlas, kol-branding, kol-chess, kol-fxr, kol-mirror, kol-monitor, kol-website
-- **Drawn by:** CatalogSearch, ChessSidebar, ColorPickerPopover, ControlSection, CurveEditor, DeckScreenChrome, DeckSections, DropdownStepper, EffectBody, EffectChips, EffectSourceCard, EndPointSelect and 75 more, which reach kol-foundry, kol-hq
+- **Drawn by:** BrowseBar, BrowseControls, CatalogSearch, ChessSidebar, ColorPickerPopover, ControlSection, CurveEditor, DeckScreenChrome, DeckSections, DropdownStepper, EffectBody, EffectChips and 77 more, which reach kol-foundry, kol-hq
 
 ## Who depends on this
 
@@ -20,14 +20,14 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 4 | 5 | `kol-fxr/src/editor/pages/Morph.jsx` |
 | 4 | 5 | `kol-mirror/src/components/hall-of-mirrors/modules/GeneratorModule.jsx` |
 | 4 | 4 | `kol-fxr/src/editor/labs/Params.jsx` |
-| 4 | 4 | `kol-fxr/src/editor/pages/Home.jsx` |
 | 4 | 4 | `kol-fxr/src/editor/shell/properties/Parameters.jsx` |
 | 4 | 4 | `kol-mirror/src/components/hall-of-mirrors/MasterModule.jsx` |
 | 4 | 4 | `kol-monitor/src/overlays/PatchTableOverlay.jsx` |
 | 4 | 3 | `kol-fxr/src/pages/DevWriteTop.jsx` |
 | 4 | 3 | `kol-mirror/src/components/hall-of-mirrors/SourceUnit.jsx` |
 | 3 | 2 | `kol-branding/apps/lab/src/App.jsx` |
-| … | | _47 more_ |
+| 3 | 2 | `kol-branding/packages/kol-deck/src/SlideInspector.jsx` |
+| … | | _46 more_ |
 
 ## Import
 

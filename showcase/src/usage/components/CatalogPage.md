@@ -4,8 +4,8 @@
 - **Category:** flat
 - **Family:** Core
 - **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-monitor`
-- **Real-world usages found:** 6 across 5 files in 4 apps
-- **Weighted inbound:** 15★ across 5 edges — 5×3★
+- **Real-world usages found:** 7 across 6 files in 4 apps
+- **Weighted inbound:** 18★ across 6 edges — 6×3★
 - **Used in:** kol-branding, kol-fxr, kol-mirror, kol-monitor
 - **Drawn by:** AppStudio, CatalogHome, HubHome, NotesCatalog, which reach kol-atlas, kol-website
 
@@ -17,6 +17,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 |---|---|---|
 | 3 | 2 | `kol-fxr/src/editor/pages/Library.jsx` |
 | 3 | 1 | `kol-branding/packages/kol-deck/src/DecksCatalog.jsx` |
+| 3 | 1 | `kol-fxr/src/editor/pages/Home.jsx` |
 | 3 | 1 | `kol-mirror/src/pages/LibraryPage.jsx` |
 | 3 | 1 | `kol-monitor/src/pages/LibraryPage.jsx` |
 | 3 | 1 | `kol-monitor/src/pages/dev/AppCardPage.jsx` |
@@ -41,13 +42,14 @@ From `kol-branding/packages/kol-deck/src/DecksCatalog.jsx`:
       items={(decks ?? []).map((d) =>
 ```
 
-From `kol-fxr/src/editor/pages/Library.jsx`:
+From `kol-fxr/src/editor/pages/Home.jsx`:
 
 ```jsx
-<CatalogPage browser>
-      <BrowserTopBar
-        crumbs={['Library', ...(slug != null ? [file?.name ?? 'File not found'] : [])]}
-      />
+<CatalogPage browser sidebar={rail}>
+        {topBar}
+        <CatalogSearch {...s.results} onOpen={openHit}
+          card={(item) => (item.folderCard
+            ? <ContentCard file={{ id: item.id, name: item.title, icon: 'folder' }} meta={<span>Edited {ago(item.modified)}</span>} onOpen={() => openHit(item)} />
 ```
 
 From `kol-monitor/src/pages/dev/AppCardPage.jsx`:
@@ -88,5 +90,7 @@ From `kol-fxr/src/editor/pages/Library.jsx`:
 
 ```jsx
 <CatalogPage browser>
-      <BrowserTopBar crumbs={['Media']} />
+      <BrowserTopBar
+        crumbs={['Library', ...(slug != null ? [file?.name ?? 'File not found'] : [])]}
+      />
 ```

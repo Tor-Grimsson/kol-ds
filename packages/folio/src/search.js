@@ -48,7 +48,7 @@ export function folioSearch() {
 const fromOld = (search) => {
   const p = new URLSearchParams(search)
   if (p.get('q') && p.get('shelf') && !p.get('scope')) p.set('scope', p.get('shelf'))
-  for (const k of ['shelf', 'sub', 'place']) p.delete(k)
+  for (const k of ['shelf', 'sub', 'place', 'kind']) p.delete(k)
   return p.toString()
 }
 

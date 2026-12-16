@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ContentCard, FolderCard, SectionText } from '@kolkrabbi/kol-component'
 import CatalogGrid from './CatalogGrid.jsx'
 import CatalogPage from './CatalogPage.jsx'
+import { BrowseBar, BrowseControls } from './BrowseControls.jsx'
 
 /* taxonomy-ok: organism — a whole page: the file browser beside its rail, its head, and the listing with its selection */
 /**
@@ -21,7 +22,9 @@ import CatalogPage from './CatalogPage.jsx'
  * @param {ReactNode} sidebar, topBar   the host's rail and top bar
  * @param {boolean}  listTop            the list's row in place of the title row
  * @param {ReactNode} [lead]            the list row's left (Trash's tabs)
- * @param {ReactNode} [filters]         the head's right (dropdowns, the view buttons)
+ * @param {Object}   [controls]         the head's right as data, BrowseControls' `{ filters, sort, onView }` (the
+ *                                      `view` is the page's); the list row is a BrowseBar
+ * @param {ReactNode} [filters]         the head's right as nodes, after the `controls`; kept until kol-fxr hands `controls`
  * @param {ReactNode} [title]  [glyph]  [mark]  [tag]  [titleMenu]
  * @param {'grid'|'list'} view
  * @param {Array}    cards              ContentCard's `file`s (or FolderCard's `folder`s), on the grid
@@ -33,7 +36,7 @@ import CatalogPage from './CatalogPage.jsx'
  * @param {ReactNode} [children]        after the listing (the host's rail, menus, search)
  */
 export default function CatalogHome({
-  sidebar, topBar, listTop = false, lead, filters, title, glyph, mark, tag, titleMenu,
+  sidebar, topBar, listTop = false, lead, controls, filters, title, glyph, mark, tag, titleMenu,
   view = 'grid', cards = [], cardProps = {}, list, gridClassName,
   selected = new Set(), onSelect, scope, dragType, draggable = false, onDropFolder, onDelete, children,
 }) {
@@ -119,16 +122,13 @@ export default function CatalogHome({
     <CatalogPage browser sidebar={sidebar}>
       {topBar}
       {listTop ? (
-        <div className="mt-5 flex h-6 shrink-0 items-center justify-end gap-2 pl-8 pr-[34px] max-md:h-auto max-md:flex-wrap max-md:px-4" data-browser-list-row>
-          {lead && <div className="mr-auto flex" data-trash-tabs>{lead}</div>}
-          {filters}
-        </div>
+        <BrowseBar lead={lead} view={view} {...controls}>{filters}</BrowseBar>
       ) : (
         <SectionText pageHeader
           headline={mark ? <span className="flex items-center gap-3">{title}{tag}</span> : title}
           glyph={mark ? <span className="flex size-10 shrink-0 items-center justify-center rounded-[var(--kol-radius-4)] border border-ui-line bg-ui-field text-surface-on-primary" data-home-mark>{mark}</span> : glyph}
           menu={titleMenu}
-          actions={filters}
+          actions={controls || filters ? <>{controls && <BrowseControls view={view} {...controls} />}{filters}</> : undefined}
         />
       )}
       <div ref={boxRef} className="relative flex min-h-0 flex-1 flex-col [&_[data-file-card][data-selected]]:border-accent-primary [&_[data-file-card][data-selected]]:outline-1 [&_[data-file-card][data-selected]]:outline-accent-primary [&_[data-file-card][data-selected]]:outline-solid [&_[data-file-card][data-drop-over]]:border-accent-primary [&_[data-file-card][data-drop-over]]:bg-accent-tint [&_[data-file-row][data-selected]]:bg-accent-tint"

@@ -111,7 +111,6 @@
   --kol-app-inset: 6px;
   --kol-app-chev-sm: 12px;
   --kol-app-chev-md: 12px;
-  --kol-float-module-w: 264px;
   --kol-rail-docked-w: 240px;
   --kol-docs-rail-w: 264px;
   --kol-rail-docked-w-collapsed: 49px;
@@ -131,8 +130,6 @@
   --kol-ui-text-lh: 16px;
   --kol-ui-text-ls: 0.005em;
   --kol-app-label-w: 110px;
-  --kol-float-module-gap: 18px;
-  --kol-float-collapsed-h: 40px;
   --kol-app-focus: 0 0 0 2px var(--kol-surface-on-primary);
   --kol-app-well: rgb(0 0 0 / 0.06);
   --kol-app-hover-opacity: 0.88;
@@ -183,7 +180,6 @@
     --kol-app-window-r: 32px;
     --kol-app-chev-sm: 14px;
     --kol-app-chev-md: 14px;
-    --kol-float-collapsed-h: 48px;
   }
 }
 

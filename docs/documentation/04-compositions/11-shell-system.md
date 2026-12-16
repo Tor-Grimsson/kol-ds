@@ -3,7 +3,7 @@ title: Shell system
 type: reference
 status: canonical
 created: 2026-08-14
-updated: 2026-12-15
+updated: 2026-12-16
 description: The application shell and its page scaffolds
 aliases:
   - shell
@@ -311,6 +311,8 @@ variant="kolbox"` from Menu's own `items`; Folio's words, `menus` and `children`
 (Play or Pause, Stop and Loop as `Button variant="folio" iconOnly`, then `timecode`).
 
 **Windows and the collapsing transport** (kol-shell 0.131.0, needs kol-component 0.378.0, plan-2026-11-12-one-header W10.1 · W11): PropertyRail `windows` — `[{ id, title, kind, sections, children, footer, defaultCollapsedV, … }]` renders the Rail as a stack of separate RailFloat windows, 24 apart, each collapsing alone, the stack scrolling only when they outgrow it; `kind` is the title's quiet second text. Collapsible sections are LabeledControlSection's own `collapsible` (the chevron at the head's right end) and no section pads itself. `AppFloatNav variant="transport"` takes `collapsibleH` · `collapsedH` · `defaultCollapsedH` (true) · `onCollapseH` (the fold names aliased): the inline capsule collapses to its last item (the play/pause) + timecode + lit items, with one 12 chevron beside the play/pause; the choice is kept in `kol-float-transport:collapsed-h`.
+
+**RailFloat retired** (2026-12-16, plan-2026-12-16-minimized-ui 3.1): kol-component no longer exports `RailFloat` and kol-shell no longer re-exports it; `RailHeader` stays. The entries below that name it are history.
 
 **Family-prefix renames** (kol-shell 0.127.0, needs kol-component 0.373.0): kol-shell re-exports `RailFloat` and `RailHeader` (FloatModule / FloatModuleHeader keep as deprecated aliases) and PropertyRail draws on RailFloat. The float menu joins the Menu family: `MoreSheet.jsx` is `MenuFloat.jsx`, `FloatMenu` is `MenuFloat`, `MoreRows` is `MenuFloatRows` (internal, not exported, so no aliases). It stays its own component, not `MenuMore variant="float"`: MenuMore owns its ⋮ trigger, MenuFloat is a trigger-less card wrapper.
 

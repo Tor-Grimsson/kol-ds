@@ -2471,188 +2471,6 @@
       "desc": ""
     }
   ],
-  "RailFloat": [
-    {
-      "prop": "headerVariant",
-      "type": "—",
-      "def": "'property'",
-      "desc": ""
-    },
-    {
-      "prop": "compact",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "wide",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "inset",
-      "type": "—",
-      "def": "'md'",
-      "desc": ""
-    },
-    {
-      "prop": "surface",
-      "type": "—",
-      "def": "'solid'",
-      "desc": ""
-    },
-    {
-      "prop": "as",
-      "type": "—",
-      "def": "'section'",
-      "desc": ""
-    },
-    {
-      "prop": "className",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "bodyClassName",
-      "type": "—",
-      "def": "''",
-      "desc": ""
-    },
-    {
-      "prop": "header",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "icon",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onSwitch",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "title",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "kind",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "head",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "actions",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onExpand",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onCollapseH",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "collapsibleV",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "collapsedV",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "defaultCollapsedV",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onCollapseV",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "foldable",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "folded",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "defaultFolded",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "onFold",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "width",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "footer",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "style",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "aria-label",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "children",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    }
-  ],
   "OverlayGlassPanel": [
     {
       "prop": "surfaceOpacity",
@@ -35231,6 +35049,12 @@
       "desc": ""
     },
     {
+      "prop": "picture",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "footer",
       "type": "—",
       "def": "—",
@@ -36465,6 +36289,12 @@
       "desc": ""
     },
     {
+      "prop": "controls",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
       "prop": "filters",
       "type": "—",
       "def": "—",
@@ -36601,7 +36431,7 @@
     {
       "prop": "columns",
       "type": "—",
-      "def": "[\n  { header: 'Name', render: (item) => <span className=\"truncate\" title={item.title}>{item.title}</span> },\n  { header: 'Date', width: 112, phone: false, render: (item) => <span className=\"truncate tabular-nums text-oq-64\">{item.date ?? ''}</span> },\n]",
+      "def": "[\n  { header: 'Name', render: (item) => <Tooltip asChild label={item.title?.length > 40 ? item.title : undefined}><span className=\"truncate\">{item.title}</span></Tooltip> },\n  { header: 'Date', width: 112, phone: false, render: (item) => <span className=\"truncate tabular-nums text-oq-64\">{item.date ?? ''}</span> },\n]",
       "desc": ""
     },
     {
@@ -36726,6 +36556,78 @@
     },
     {
       "prop": "listing",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "BrowseControls": [
+    {
+      "prop": "filters",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "view",
+      "type": "—",
+      "def": "'grid'",
+      "desc": ""
+    },
+    {
+      "prop": "sort",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "onView",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "BrowseBar": [
+    {
+      "prop": "lead",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "count",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "children",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "BrowserTopBar": [
+    {
+      "prop": "crumbs",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "lead",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "nav",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "actions",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -37358,6 +37260,56 @@
     },
     {
       "prop": "onClose",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    }
+  ],
+  "SignInPage": [
+    {
+      "prop": "allow",
+      "type": "—",
+      "def": "[]",
+      "desc": ""
+    },
+    {
+      "prop": "fallback",
+      "type": "—",
+      "def": "'/'",
+      "desc": ""
+    },
+    {
+      "prop": "title",
+      "type": "—",
+      "def": "'Sign in'",
+      "desc": ""
+    },
+    {
+      "prop": "fields",
+      "type": "—",
+      "def": "[{ id: 'password', placeholder: 'Password', type: 'password', autoComplete: 'current-password' }]",
+      "desc": ""
+    },
+    {
+      "prop": "okLabel",
+      "type": "—",
+      "def": "'Sign in'",
+      "desc": ""
+    },
+    {
+      "prop": "className",
+      "type": "—",
+      "def": "''",
+      "desc": ""
+    },
+    {
+      "prop": "connection",
+      "type": "—",
+      "def": "—",
+      "desc": ""
+    },
+    {
+      "prop": "footer",
       "type": "—",
       "def": "—",
       "desc": ""

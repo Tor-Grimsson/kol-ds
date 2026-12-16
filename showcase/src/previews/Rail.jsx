@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import {Button, Dropdown, IconFrame, Rail, RailActions, RailFoot, RailHeader, RailHint, RailRow, LabeledControlSection, RailTabs, TabsRow, TreeRow } from '@kolkrabbi/kol-component'
 
+export const frame = 400
+
 export const stage = 'md'
 const LINKS = ['Overview', 'Fleet', 'Journal', 'Contact']
 

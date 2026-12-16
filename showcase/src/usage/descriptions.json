@@ -489,6 +489,7 @@
   "HubHome": "A hub's home page.",
   "AccountForm": "A sign-in form drawn from data.",
   "WindowSignIn": "The sign-in window.",
+  "SignInPage": "A locked app's sign-in page.",
   "SettingsAccount": "The account's rows in Settings.",
   "HubSettings": "A hub's settings page.",
   "HubSettingsRail": "The hub's settings rail.",

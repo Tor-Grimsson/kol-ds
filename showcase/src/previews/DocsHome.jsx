@@ -1,5 +1,7 @@
 import { DocsCopyPage, DocsHome } from '@kolkrabbi/kol-shell'
 
+export const frame = 740
+
 const items = [{ href: '#', title: 'Home', line: 'Every file you make, in one library.', icon: 'home' }, { href: '#', title: 'Labs', line: 'One generator or effect.', icon: 'sparkles' }]
 
 export default function DocsHomePreview() {

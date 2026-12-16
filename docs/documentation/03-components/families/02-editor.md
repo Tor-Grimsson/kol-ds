@@ -29,7 +29,7 @@ kol-fxr's canvas editor: tools, layers, inspector, overlays, export. Alias: `fxr
 
 How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 
-107 components, 72 pictured. Default on the left, Kolbox on the right.
+110 components, 72 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
@@ -40,6 +40,9 @@ How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 | Avatar | its own preview |
 | BezierPathEditor | its own preview |
 | Breadcrumb | its own preview |
+| BrowseBar | its own preview |
+| BrowseControls | its own preview |
+| BrowserTopBar | its own preview |
 | Button | its own preview |
 | ButtonGrip | its own preview |
 | ButtonSplit | its own preview |
@@ -54,7 +57,7 @@ How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 | CommandOverlay | its own preview |
 | DeckScreenChrome | no preview: a slide deck's whole screen, its slides, stage, history and saving the app's engines; seen as kol-fxr's #/deck (2026-12-09) |
 | DeckSections | no preview: a deck's right rail sections over the app's slide model and its colour and font helpers; seen in kol-fxr's #/deck (2026-12-09) |
-| DemoBar | no preview: a bar over a running demo app, above its frame; seen in kol-fxr's Try the demo |
+| DemoBar | its own preview |
 | EditBar | no preview: the type lab's left bar in an edit tab: a font engine's glyphs and tiles; seen in kol-fxr's Type screen (2026-12-09) |
 | EditorRightRail | its own preview |
 | EffectBody | no preview: an effect layer's settings, called on the app's labs engine and its schema renderers; seen in kol-fxr's #/labs (2026-12-09) |
@@ -187,6 +190,21 @@ The path to the page as crumbs.
 
 ![[../_assets/families/editor/breadcrumb--default.png|320]] ![[../_assets/families/editor/breadcrumb--kolbox.png|320]]
 
+## BrowseBar
+
+
+
+
+## BrowseControls
+
+
+
+
+## BrowserTopBar
+
+
+
+
 ## Button
 
 Canonical KOL button.
@@ -279,7 +297,6 @@ No preview: a deck's right rail sections over the app's slide model and its colo
 
 
 
-No preview: a bar over a running demo app, above its frame; seen in kol-fxr's Try the demo.
 
 ## EditBar
 

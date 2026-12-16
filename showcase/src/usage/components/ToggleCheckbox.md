@@ -4,8 +4,8 @@
 - **Category:** atoms
 - **Family:** Core
 - **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-fxr` `used-by/kol-website`
-- **Real-world usages found:** 10 across 9 files in 3 apps
-- **Weighted inbound:** 27★ across 9 edges — 9×3★
+- **Real-world usages found:** 9 across 8 files in 3 apps
+- **Weighted inbound:** 24★ across 8 edges — 8×3★
 - **Used in:** kol-branding, kol-fxr, kol-website
 - **Drawn by:** CollectionTable, Dialog, IndexRow, KineticPanel, MediaInspector, ModalDialog, ModalProvider, RecordManager, TaskCard, TaskRow, WindowBatchExport, WindowLayerEffects and 1 more, which reach kol-atlas, kol-foundry, kol-hq, kol-mirror, kol-monitor
 
@@ -23,7 +23,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-website/apps/foundry/src-c/shop/CartPanel.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/components/DashboardCapture.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/components/DashboardCard.jsx` |
-| 3 | 1 | `kol-website/apps/record/src/components/DashboardTasks.jsx` |
 
 ## Import
 
@@ -67,13 +66,8 @@ From `kol-website/apps/record/src/components/DashboardCard.jsx`:
                 />
 ```
 
-From `kol-website/apps/record/src/components/DashboardTasks.jsx`:
+From `kol-branding/packages/kol-styleguide/src/IconBrowser.jsx`:
 
 ```jsx
-<ToggleCheckbox
-        checked={!!item.done}
-        onChange={onToggle}
-        className="flex-1 min-w-0"
-        label={<span className={`kol-sans-body-03 normal-case tracking-normal ${item.done ? 'text-meta line-through' : 'text-body'}`}>{item.text}</span>}
-      />
+<ToggleCheckbox variant="media" checked={selected} onChange={() => {}} onClick={(e) => { e.preventDefault(); e.stopPropagation(); onPick(item.name, e) }} aria-label={`Select ${item.name}`} />
 ```

@@ -6,9 +6,9 @@ const TabButton = ({ active, open, children, ...rest }) => (
     variant="bare"
     {...rest}
     style={{ height: 'var(--kol-ctl-sm)' }}
-    className={`relative inline-flex items-start whitespace-nowrap transition-colors ${active || open ? 'text-fg-96' : 'text-fg-48 hover:text-fg-80'}`}
+    className={`relative inline-flex items-start whitespace-nowrap transition-colors ${active || open ? 'text-[var(--kol-ui-row-ink,var(--kol-fg-96))]' : 'text-[var(--kol-ui-meta-ink,var(--kol-fg-48))] hover:text-[var(--kol-ui-row-ink,var(--kol-fg-80))]'}`}
   >
-    <span className="inline-flex items-start kol-helper-12 uppercase tracking-wide">{children}</span>
+    <span className="inline-flex items-start kol-dash-text kol-dash-text--tab">{children}</span>
     {active && <span className="absolute left-0 right-0 -bottom-px h-0.5 bg-fg-96" />}
   </Button>
 )
@@ -19,7 +19,7 @@ export default function Card({ title, tabs, tab, onTab, controls, onExpand, foot
   const pick = onTab ?? (() => {})
   return (
     <section className={`bg-surface-secondary rounded flex flex-col min-w-0 ${className}`} style={{ padding: 'var(--kol-pad-card-lg)' }}>
-      <header className="flex items-center gap-2 md:gap-4 border-b border-fg-08 min-w-0">
+      <header className="flex items-center gap-2 md:gap-4 border-b border-[color:var(--kol-kolbox-line,var(--kol-fg-08))] min-w-0">
         <div className="flex items-end gap-3 md:gap-5 flex-1 min-w-0 overflow-x-auto overflow-y-hidden self-stretch pb-px -mb-px" style={{ scrollbarWidth: 'none' }}>
           {list.map((t) => {
             if (!t.options) return <TabButton key={t.key} active={t.key === current} onClick={() => pick(t.key)}>{t.label}</TabButton>
@@ -43,7 +43,7 @@ export default function Card({ title, tabs, tab, onTab, controls, onExpand, foot
       </header>
       <div className="flex-1 min-h-0 flex flex-col">{children}</div>
       {(footLeft || footRight) && (
-        <footer className={`flex flex-wrap items-center justify-between gap-x-4 gap-y-2 ${footPad} kol-helper-12 text-fg-48`}>
+        <footer className={`flex flex-wrap items-center justify-between gap-x-4 gap-y-2 ${footPad} kol-dash-text text-[var(--kol-ui-meta-ink,var(--kol-fg-48))]`}>
           <span className="flex flex-wrap items-center gap-x-4 gap-y-1 min-w-0">{footLeft}</span>
           <span className="flex items-center gap-4 shrink-0">{footRight}</span>
         </footer>
@@ -53,7 +53,7 @@ export default function Card({ title, tabs, tab, onTab, controls, onExpand, foot
 }
 
 const CardHead = ({ title, right, rightPad = 'pb-2' }) => (
-  <header className="flex items-center gap-4 border-b border-fg-08 min-w-0">
+  <header className="flex items-center gap-4 border-b border-[color:var(--kol-kolbox-line,var(--kol-fg-08))] min-w-0">
     <div className="hidden md:flex items-end gap-5 flex-1 min-w-0 self-stretch"><TabButton active>{title}</TabButton></div>
     <div className={`flex items-center gap-4 ${rightPad} shrink-0 box-content md:ml-auto`} style={{ height: 'var(--kol-ctl-sm)' }}>{right}</div>
   </header>

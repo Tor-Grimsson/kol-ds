@@ -386,3 +386,80 @@ File: https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH · status: `✓` done+
 - Not built: e09, w01, v03 (no Get info master), h01 phones, h02, h03 (MediaLibrary/tags is loose text); v01 and v02 phones are keyboard-only, said in their headers.
 - Denied: `menu/row-h`, `row-px`, `pad` to the code's 24, 8, 8; bucket menu rows render 38 high until that lands.
 - Stale or failed screens moved to `_stash` section `3398:22924`, `_`-prefixed. Nothing removed apart from default slot children of instances made in the same call.
+
+## 2026-12-15 21:35 — plan-2026-12-15-figma-catch-up 2.2a and 2.2 (HubSettingsRail)
+- 2.2a: 0 bindings to `_stash/…` left on masters of Atoms, Molecules, Organisms, Modules, Utilities and on text styles; log in `_local/tmp/265-figma-changed-masters/rebind-2.2a.md`.
+- New variables from code: size/*, ctl-px/*, glyph-solo/*, glyph-adj/*, ctl-text/*, ctl-text-lh/*, ctl/font, ctl/weight, button/chevron, modal/w, settings/window-h.
+- HubSettingsRail 395:20610 rebuilt: rail form on one SettingsPanel, window form on one PanelShell; old Rail and loose foot frames to `_trash` with `_` prefix.
+- Not reached: search, Menu family, Dropdown, Button, Input, Textarea and the rest of progress-2.2.md.
+
+## 2026-12-15 21:51 — plan-2026-12-15-figma-catch-up 2.2 (search to Textarea)
+- Done, measured on a task Vite (stopped): SearchInput, SearchPopover, MenuTrigger, Menu, MenuRow, Dropdown 9:63, Button 8:32, Input 9:20, Textarea 21:42; MenuScroll, MenuHead, MenuFilter, MenuDatePicker, MenuMore, MenuList checked, no change.
+- Button: every glyph on glyph-adj/* (16) or glyph-solo/* (16, lg 20); the md icon-only set that overrode to 20 is fixed.
+- Built forms the code has: Input lg outline and lg filled (3440:70529, 3440:70534, 3440:70539, 3440:70544).
+- Variables changed to the code's :root values: menu/icon-w, menu/lead-w 16; menu/row-gap 8; menu/kbd-h 12; option-row/py-lg 7; option-row/px 8; roles/ui/help family on ui/help-font.
+- Next: CommandOverlay 2930:12204, then the rest of progress-2.2.md (169 rows not reached).
+
+## 2026-12-15 22:03 — 2.2 changed masters, run 2
+- SearchInput 659:20624: bare and expanding (closed, open) forms built at xs, sm, md; variants renamed in place.
+- MenuRow 273:323: 16 xs select rows on ctl/xs 22; MenuList select xs 3443:27681; Dropdown xs open forms hold it.
+- MenuTrigger 2909:7875: chevron boolean became a true/false variant (law 7); no-chevron pr 12, chevron pr 7.
+- CommandOverlay 2930:12204 grouped=true matched to the code; 19 command/* type variables added; Group and Footer rebound.
+- Open for his ruling: Menu lead-check label inset (no master has lead checks), CommandOverlay grouped=false (old build, 10 instances).
+
+## 2026-12-15 22:19 — 2.2 changed masters, run 3
+- Sorted the 167 rows left: 45 needed nothing, 115 work (25 of them need measuring), 7 wait (6 for the browse plan, MediaLibrary/tags for 2.3).
+- CommandOverlay 2930:12204: grouped=false retired; its 10 instances moved to the grouped form; 10:39 and 2930:12205 now in _trash with the `_` prefix; grouped property dropped by renaming in place.
+- MenuRow 273:323 gained `lead` true/false: check-in-front rows 3450:10650, 3450:10664, 3450:10678, 3450:10695; label at the 24 inset 3450:10712. MenuList 3450:27620 shows it.
+- 31 work rows closed: 24 rebinds to role variables (ui/line, ui/field, ui/field-strong, ui/line-strong, fg/body, fg/meta, fg/lede, fg/emphasis), 5 action Buttons to tone primary, OriginPicker sm 24 with no padding, new kol-color/ui/field-deep 3451:42287 for SectionCta.
+- Next: 84 work rows, starting with NavRail current item, ModalShell settings ink, SpecList and ProjectCard type.
+
+## 2026-12-15 22:34 — plan 2.2 run 5 (catch-up)
+- New variable kol-color/ui/field-hover (3454:10); btn-split, doctabs, swatch-stack, color-row, breadcrumb and playback/ink realiased to the ui roles.
+- About 290 paints on some 40 masters rebound to ui/line, ui/field, ui/field-strong, ui/canvas, ui/selected and the fg roles; IconFrame and IconToggle on size/* with SOLO glyphs, IconToggle lg built; ValueField, SizeChip, TaskCard, ProjectCard, ProgressLine, Kanban type and radius from the code; LiveDot live=false built; RailHint made a docked set.
+- New section Browse 3456:16427 on Organisms: BrowseControls 3456:16446, BrowseBar 3456:16505, BrowserTopBar 3456:16608. The old FolioShelf/list-row and FolioBrowser/top-bar instances (24, 32) swapped to them; both old masters in _trash with the `_` prefix.
+- CommandOverlay at 576: Sets tiles fit; the two ReaderPage phone specimens resized to 358.
+- Next: about 50 work rows (25 measure rows, ContentCard and FolderCard from the browse code, TabsRow radii, ToggleSwitch touch, OptionRow sizes) and the audit.
+
+## 2026-12-15 23:31 — plan 2.2 closed, 2.3 built
+- 2.2 work rows all rebuilt from the code: MediaTile selected 3464:10886, ColumnBrowser selection preview 3464:40453 and grid 3464:41706 with the new ColumnBrowser/tile set 3464:41705 and a marquee boolean, ReaderPage docs article 3465:13908 with new markdown-sets/docs styles, FpsReadout atom 3465:32705 placed in CanvasStudio, MediaPicker Use on tone inverted; Slot, Jacket and the Folio head and foot matched as they were.
+- Button tone=inverted variants had label, icon and chevron unwired; 32 references re-bound by tree path.
+- Folio top bars: the 32 swapped instances had lost the action label; restored to `New document`. Their crumbs are still the old sample, as before the swap.
+- 2.3: MediaLibrary/get-info 3466:24895 (QuickLookFrame plus the code's InfoBody, read-only); MediaLibrary/tags 1074:3674 rebuilt in place as 7 SettingsRows with Rename and Remove.
+- Next: W3 (Media empty states, Folio f12 and the 45 inks, the gap map icons) and W4 (Quick Look per kind, PlaybackBar plain tone, side rail options). Waiting on him: menu shadow, Folio crumbs, publish.
+
+## 2026-12-16 00:46 — W3 and W4 closed out
+- 4.3: new section Side rail 3485:16920 on Organisms. LeftRail 3485:27178 (float=false: a docked Rail holding a RailHeader with the panel-left button and two editor sections; float=true: each section in its own 240 piece on surface/secondary, radius 12, shadow/kolbox, clipped). RailPill 3485:27237: the pill (mark, name, panel-left at 16) with a children slot holding LeftRail float=true.
+- LabeledControlSection editor variants 3462:90058 and 3462:90074 had lost their label and items slots (cloned variants); restored by createSlot plus slotContentId, the orphan properties dropped, label case set to the code's mixed case, and the variants moved off their stacked grid cells.
+- Audit clean-ups: three Media Specimens set to hug their 900 screens and sections refit; PlaybackBar docked=false clip on; SectionText grid row and the SectionText and SpecList overlap fixed.
+- Audit left: 10 Modal header slots of loose layers (they were there before). invalid-assets 0 and 0; nesting 35 of 35.
+- Servers stopped by PID: 83302, 83303, 83360, 83362, 69603, 46604.
+
+## 2026-12-16 02:03 — plan 3.2 closed, the W3 and W4 leftovers
+- f01 rebuilt against today's code: phones 3391:27995 and 3391:28970 with new HomeRail and BrowserTopBar instances, the Rail hugging as the code's max-md rail; ink rerun 0 wrong on all four f01 frames. New variable kol-color/input/placeholder (3504:15622).
+- Phone rows to 44: new Phone mode 3513:0 on kol-design-tokens (ctl/default to ctl/44), set on the e07 and h02 phones; the Dropdown master's Button min height binds ctl/default (an instance cannot override a nested min size).
+- Modal header slots hold PanelShellHeader instances; PlaybackBar icons 20; gap map hide and metrics already match the code, unread has no icon in the code.
+- Audit fixes: Input lg variants got real leading and trailing slots (old frames to _trash), moved to the lg column, outline variants clipped; three collapsed Media Specimens relaid and their sections restacked.
+- Library audit 0 errors on every root touched; invalid-assets 0 and 0; nesting 0 fakes on Atoms, Molecules and Modules, 1 on Organisms (PortalFooter `link` frame, a name clash with the link icon). Gap-map file: 1109 errors, left; the clean-up sweep there was refused.
+- Item 3 (FloatModule) dropped: the code renamed it RailFloat and LeftRail draws its own surface.
+
+## 2026-12-16 02:03 — plan minimized-ui 4.1 built
+- RailPill 3485:27237 at the code's 48 high, radius 12, mark 32, pad 8/12; its children slot emptied and hidden. LeftRail float=true 3485:26998 to `_trash` as `_LeftRail float=true …`.
+- New on Organisms, Side rail: RightRailTop 3514:76405, EditorRightRail set 3514:92348 (floating=true 240 by 416, matches the code), RailPillRight 3514:92350, with doc frames.
+- New section Editor canvas 3514:93460: ToolRail 3514:93461 (dock, radius 13) and CanvasRuler 3515:17647 (18 strips, ticks from the code's geometry). New section Minimized editor 3515:17895: EditorShell screens 3515:17896 (rulers on, insets 30) and 3515:18503 (rulers off, insets 12).
+- The Select tool's `pointer` glyph is not in the Iconset; its slot keeps the default glyph.
+- Audit: 0 errors in the touched sections, 16 older ones elsewhere on Organisms; invalid-assets 0 and 0; nesting 23 of 23. Vite PID 62374 stopped.
+
+## 2026-12-16 02:15 — loose ends after minimized-ui 4.1
+- Iconset `pointer` solid=false 33:105 redrawn in place from `design/pointer.svg` (same path as solid=true, stroke 1.68, unbound); ToolRail 3514:93461 Select slot now holds it.
+- Minimized editor screens 3515:17896, 3515:18503 and the RightRailTop specimen 3514:92521 set to kol-color kolbox dark, as the code draws the editor; ctl/weight kolbox modes to Medium (the code's 500). Export 62 to 53 (live 50.7), tabs 156 to 136 (live 134.3).
+- e07 panels 3402:9702, 11719, 12683, 13638 measured on media live: tabs full width (2 by 221.5), body pb 16, tabs 8 above a new `sections` column (gap 24, the code's kol-settings-sections), first section divided, Structure rows 4 apart. Desktop sections now 101, 209, 133, 165 as live.
+- Organisms: Table and TableRow list=true variants moved to their own grid column (doc frames to 2000, Tables section 2400, sections to its right moved 400); Rails + nav and Decks + media doc frames restacked 200 apart; KindOverview section on util doc/section, its tiles clipped; stray Vector 1 to _trash as `_Vector 1`.
+- Audit on Organisms, e07 and the pointer cell: 5 errors left, all list-no-gap where the code has gap 0 (CommandOverlay md list, SearchPopover filters and recent, RailSwitcher spaces): need his ruling for an exemption. Vite PIDs 15419 and 18550 stopped.
+- 2026-12-16 02:25: LeftRail float=true 3485:26998 back from `_trash` into the LeftRail set 3485:27178, same id, renamed `float=true` (his ruling: "we dont follow figma, we have the layers in view"). Pieces named `pages` and `layers`, each shown by a new boolean of that name, as the code's `float { pages, layers }`. RailPill 3485:27237's children slot shown again, holding a LeftRail float=true instance (the code's stack, 8 apart). Minimized editor screens 3515:17896 and 3515:18503: pages off, Layers 8 under the pill, one row `Frame` selected, as _local/screenshots/395. No `frame` glyph in Iconset, so the row has no icon. Audit on LeftRail, RailPill and Minimized editor: 0 errors.
+- 2026-12-16 02:26: Minimized editor screens 3515:17896, 3515:18503: Layers row `Frame` now carries the `frame` glyph (icon on, IconLoader glyph swapped to Iconset frame 2538:1407, Editor › design › Cell · frame). That glyph already matched design/frame.svg line for line, so none was drawn; my earlier search looked at sets only and missed this single.
+
+## 2026-12-16 02:30 — RailFloat to `_trash` (plan minimized-ui 4.1)
+- Nothing moved. RailFloat set 1877:9436 and NavRailFloat 2085:16101 have no parent (off every page since before 2026-12-02, see 22:07 that day); a deleted master cannot be moved without restoring it, and restoring was not asked.
+- Every page searched by name. The only RailFloat instances (4) and NavRailFloat instances (2) are inside `_FloatLayout` 1365:9772 and 711:28146, both on `_trash`. 0 in a live master or screen.
+- Nothing touched, so no audit run. Laws 6 and 15 still name RailFloat, which the code no longer has: out of date.

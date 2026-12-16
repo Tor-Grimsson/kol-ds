@@ -35,7 +35,7 @@ From `kol-branding/apps/brand/src/document/App.jsx`:
 From `kol-branding/apps/brand/src/document/App.jsx`:
 
 ```jsx
-<DocumentIndex title="Research reviews" lede="kol-atlas's research-data reviews: a verdict, the claims checked against their sources, the sources." rows={rows} onNavigate={navigate} />
+<DocumentIndex title="Research reviews" lede="Research-data reviews: a verdict, the claims checked against their sources, the sources." rows={rows} onNavigate={navigate} />
 ```
 
 From `kol-branding/apps/lab/src/App.jsx`:

@@ -47,7 +47,7 @@ const byRamp = (list) => (list.every((v) => RAMP.includes(v)) ? [...list].sort((
 const capitalise = (v) => (typeof v === 'string' && v ? v[0].toUpperCase() + v.slice(1) : v)
 
 const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i
-const GROUNDS = { sunken: 'bg-surface-sunken', primary: 'bg-surface-primary', secondary: 'bg-surface-secondary' }
+export const GROUNDS = { sunken: 'bg-surface-sunken', primary: 'bg-surface-primary', secondary: 'bg-surface-secondary' }
 const GROUND_LABELS = { sunken: 'Sunken bg', primary: 'Primary bg', secondary: 'Secondary bg' }
 const GROUND_KEY = 'kol-showcase-preview-ground'
 const readGround = () => { try { const v = localStorage.getItem(GROUND_KEY); return GROUNDS[v] || HEX.test(v ?? '') ? v : 'primary' } catch { return 'primary' } }
@@ -100,7 +100,7 @@ export default function PreviewCard({
     { id: 'align', label: 'Align', options: aligns, value: align, set: setAlign },
     { id: 'state', label: 'State', options: states, value: state, set: setState },
     ...looks.map(([key, options]) => ({ id: key, label: capitalise(key), options, value: look[key], set: (v) => setPicked((p) => ({ ...p, [key]: v })) })),
-    { id: 'ground', label: 'Background', options: !renderTab && !renderBody && !entry?.frame ? Object.keys(GROUNDS) : null, labels: GROUND_LABELS, value: ground, set: (v) => { setGround(v); setTyped('') } },
+    { id: 'ground', label: 'Background', options: !renderTab && (!renderBody || entry?.frame) ? Object.keys(GROUNDS) : null, labels: GROUND_LABELS, value: ground, set: (v) => { setGround(v); setTyped('') } },
   ].filter((a) => a.options?.length > 1)
 
   return (
@@ -128,18 +128,14 @@ export default function PreviewCard({
           {tab === 'preview' && Examples && (hasMore || all) && (
             <Button size="sm" tone="ghost" pressed={all} onClick={() => setAll((v) => !v)}>Show all</Button>
           )}
-          {actions && <div className="flex items-center gap-1">{actions(tab)}</div>}
+          {actions && <div className="flex items-center gap-1">{actions(tab, { ...knobs, all, ground })}</div>}
         </div>
       </div>
 
       {renderTab ? (
         renderTab(tab)
       ) : renderBody ? (
-        <div className={tab === 'preview' ? 'block' : 'hidden'}>{renderBody()}</div>
-      ) : entry?.frame ? (
-        tab === 'preview' && (
-          <iframe title={`${entry.name} preview`} src={`/components/preview/${entry.name}${variant ? `?variant=${variant}` : ''}`} className="block w-full border-0 bg-surface-primary" style={{ height: typeof entry.frame === 'number' ? entry.frame : 560 }} />
-        )
+        <div className={tab === 'preview' ? 'block' : 'hidden'}>{renderBody({ ...knobs, all, ground })}</div>
       ) : (
         tab === 'preview' && (
           <div className={`flex ${minH} items-center justify-center ${GROUNDS[ground] ?? ''} p-10`} style={GROUNDS[ground] ? undefined : { backgroundColor: ground }}>

@@ -1,8 +1,9 @@
 import { useContext } from 'react'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { oneLight, oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism'
-import { useSettings, CanvasTheme } from './settings.js'
-export const useCodeTheme = () => { const { theme } = useSettings(); return useContext(CanvasTheme) ?? theme }
+import { CanvasTheme } from './settings.js'
+import { useTheme } from '@kolkrabbi/kol-framework/src/theme.js'
+export const useCodeTheme = () => { const { theme } = useTheme(); return useContext(CanvasTheme) ?? theme }
 
 const flat = (theme) => ({
   ...theme,

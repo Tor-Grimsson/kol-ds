@@ -153,16 +153,17 @@ function Pages({ label = 'Pages', pages, onAddPage, onMovePage, onFind }) {
 
 /**
  * RailPill — The collapsed rail's pill. From kol-fxr's LeftRail.jsx (its plan-2026-11-19 C4.3), lifted with it: over the
- * canvas at its top left, on the one floating surface: the mark (the accent tile at the control height), the file
- * `name`, and the same panel icon the rail's header carries, which brings the rail back (`onExpand`). With `onMark`
- * (and `markRef`) the mark opens the main menu; `children` are the floating pieces stacked under it.
+ * canvas at its top left, on the one floating surface, 48 high as Figma's minimized UI draws it: the mark (the accent
+ * tile at the lg control, 32), the file `name`, and the same panel icon the rail's header carries, which brings the rail
+ * back (`onExpand`). With `onMark` (and `markRef`) the mark opens the main menu; `children` stack under it.
+ * It sits 12 inside the canvas's rulers: the host sets `--kol-canvas-ruler` (EditorShell `docked rulers` does), unset 0.
  */
 export function RailPill({ name, onExpand, onMark, markRef, children }) {
-  const mark = <span className="inline-flex size-(--kol-ctl) shrink-0 items-center justify-center rounded-[var(--kol-radius-4)] bg-accent-primary text-(--kol-accent-on-primary)"><IconLoader name="wave" size={16} /></span>
+  const mark = <span className="inline-flex size-(--kol-size-lg) shrink-0 items-center justify-center rounded-[var(--kol-radius-4)] bg-accent-primary text-(--kol-accent-on-primary)"><IconLoader name="wave" size={16} /></span>
   return (
-    <div className="pointer-events-none absolute top-3 bottom-3 left-3 z-10 flex flex-col items-start gap-2 *:pointer-events-auto" data-rail-pill-stack>
-      <div className="kol-overlay-surface flex h-8 max-w-60 shrink-0 items-center gap-2 rounded-[var(--kol-radius-12)] bg-surface-secondary pr-2 pl-1" data-rail-pill>
-        {onMark ? <Button ref={markRef} tone="accent" iconOnly="wave" aria-label="Main menu" aria-haspopup="menu" onClick={onMark} data-mark /> : <span className="flex" data-mark>{mark}</span>}
+    <div className="pointer-events-none absolute top-[calc(var(--kol-canvas-ruler,0px)+--spacing(3))] bottom-3 left-[calc(var(--kol-canvas-ruler,0px)+--spacing(3))] z-10 flex flex-col items-start gap-2 *:pointer-events-auto" data-rail-pill-stack>
+      <div className="kol-overlay-surface flex h-12 max-w-60 shrink-0 items-center gap-2 rounded-[var(--kol-radius-12)] bg-surface-secondary pr-3 pl-2" data-rail-pill>
+        {onMark ? <Button ref={markRef} tone="accent" size="lg" iconOnly="wave" aria-label="Main menu" aria-haspopup="menu" onClick={onMark} data-mark /> : <span className="flex" data-mark>{mark}</span>}
         <span className="kol-ui-row min-w-0 truncate text-surface-on-primary">{name}</span>
         <Button iconOnly="panel-left" aria-label="Expand" onClick={onExpand} className="size-4! shrink-0" />
       </div>

@@ -7,7 +7,7 @@
 - **Real-world usages found:** 0 across 0 files in 0 apps
 - **Weighted inbound:** 0★ across 0 edges
 - **Used in:** — (no consumer usage found)
-- **Drawn by:** AppShell, which reach kol-atlas, kol-branding, kol-chess, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** AppShell, which reach kol-atlas, kol-branding, kol-chess, kol-mirror, kol-monitor
 
 ## Import
 

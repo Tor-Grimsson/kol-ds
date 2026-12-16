@@ -3,10 +3,10 @@
 - **Package:** `@kolkrabbi/kol-shell`
 - **Category:** flat
 - **Family:** Core
-- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-website`
-- **Real-world usages found:** 6 across 6 files in 3 apps
-- **Weighted inbound:** 18★ across 6 edges — 6×3★
-- **Used in:** kol-branding, kol-chess, kol-website
+- **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-chess`
+- **Real-world usages found:** 5 across 5 files in 2 apps
+- **Weighted inbound:** 15★ across 5 edges — 5×3★
+- **Used in:** kol-branding, kol-chess
 - **Drawn by:** AppHub, which reach kol-atlas, kol-mirror, kol-monitor
 
 ## Who depends on this
@@ -20,7 +20,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-branding/apps/brand/src/studiolab/pages/not-found.jsx` |
 | 3 | 1 | `kol-branding/apps/workspace/src/components/Shell.jsx` |
 | 3 | 1 | `kol-chess/src/Shell.jsx` |
-| 3 | 1 | `kol-website/apps/record/src/App.jsx` |
 
 ## Import
 
@@ -55,15 +54,6 @@ From `kol-chess/src/Shell.jsx`:
       <Outlet />
 ```
 
-From `kol-website/apps/record/src/App.jsx`:
-
-```jsx
-<AppShell appName="Record" logomark={{ svgUrl: recordMark, title: 'Record' }} items={NAV_ITEMS} bottomItems={bottomItems}
-        currentPath={pathname} onNavigate={(path) => (ACTIONS[path] ? ACTIONS[path]() : navigate(path))}
-        pageWash={pathname === '/' ? undefined : 'var(--kol-fg-02)'}>
-        <Outlet />
-```
-
 From `kol-branding/apps/brand/src/studiolab/pages/not-found.jsx`:
 
 ```jsx
@@ -93,4 +83,11 @@ From `kol-branding/apps/workspace/src/components/Shell.jsx`:
       {children}
     </AppShell>
     <ThemeAtFoot />
+```
+
+From `kol-branding/apps/brand/src/studiolab/layouts/studio.jsx`:
+
+```jsx
+<AppShell withSidebar>
+      <StudioTracker />
 ```

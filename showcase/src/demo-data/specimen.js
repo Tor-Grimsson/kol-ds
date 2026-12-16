@@ -23,7 +23,7 @@ export const SPECIAL_GOTHIC = {
 }
 
 export const MONO = {
-  family: 'JetBrains Mono',
+  family: 'TG Rot Mono',
   role: 'Mono',
   weights: W([['Regular', 400], ['Medium', 500], ['Semi Bold', 600], ['Bold', 700]]),
 }

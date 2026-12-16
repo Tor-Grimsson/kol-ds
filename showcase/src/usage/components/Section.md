@@ -3,10 +3,10 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** organisms
 - **Family:** Core
-- **Tags:** `family/core` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-fxr` `used-by/kol-website`
-- **Real-world usages found:** 39 across 24 files in 4 apps
-- **Weighted inbound:** 76★ across 24 edges — 4×4★ · 20×3★
-- **Used in:** kol-atlas, kol-branding, kol-fxr, kol-website
+- **Tags:** `family/core` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-fxr`
+- **Real-world usages found:** 35 across 23 files in 3 apps
+- **Weighted inbound:** 72★ across 23 edges — 3×4★ · 20×3★
+- **Used in:** kol-atlas, kol-branding, kol-fxr
 - **Drawn by:** CatalogFile, SignalReference, WindowColorModes, which reach kol-mirror
 
 ## Who depends on this
@@ -16,7 +16,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | ★ | uses | file |
 |---|---|---|
 | 4 | 4 | `kol-atlas/apps/website/src/site/pages/Record.jsx` |
-| 4 | 4 | `kol-website/apps/record/src/components/LibraryTOC.jsx` |
 | 4 | 3 | `kol-atlas/apps/website/src/site/pages/Backups.jsx` |
 | 4 | 3 | `kol-atlas/apps/website/src/site/pages/Blog.jsx` |
 | 3 | 2 | `kol-atlas/apps/website/src/site/pages/About.jsx` |
@@ -27,7 +26,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-atlas/apps/website/src/site/components/PageHeader.jsx` |
 | 3 | 1 | `kol-atlas/apps/website/src/site/components/SectionCentered.jsx` |
 | 3 | 1 | `kol-atlas/apps/website/src/site/components/SectionSplit.jsx` |
-| … | | _12 more_ |
+| 3 | 1 | `kol-atlas/apps/website/src/site/pages/Company.jsx` |
+| … | | _11 more_ |
 
 ## Import
 
@@ -52,13 +52,6 @@ From `kol-fxr/src/pages/DevCards.jsx`:
         <Grid>{files.map((f) => <ContentCard key={f.id} {...homeCard(f)} />
 ```
 
-From `kol-website/apps/record/src/components/LibraryTOC.jsx`:
-
-```jsx
-<Section title="Shelves" count={BOOKS.length}>
-          <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter books and chapters" className="kol-mono-14 border-fg-16 rounded border bg-transparent px-3 py-2" />
-```
-
 From `kol-branding/apps/brand/src/studiolab/components/accessibility/palette-vision-results.jsx`:
 
 ```jsx
@@ -70,4 +63,11 @@ From `kol-atlas/apps/website/src/site/pages/About.jsx`:
 ```jsx
 <Section key={g.title}>
             <SectionHeader title={g.title} lead={text[0]} className="mb-10" />
+```
+
+From `kol-atlas/apps/website/src/site/pages/About.jsx`:
+
+```jsx
+<Section key={g.title}>
+            <SectionHeader title={g.title} className="mb-10" />
 ```

@@ -91,6 +91,8 @@ export const BOOKS = [...groups.values()].map(({ id, rule, docs, hidden }) => {
     callParts: first.callParts,
     code: first.code,
     kind: first.kind,
+    type: first.type,
+    typeLabel: first.typeLabel,
     sortKey: first.sortKey,
     records: [...new Set(chapters.map((d) => d.record).filter(Boolean))],
     to: first.to,

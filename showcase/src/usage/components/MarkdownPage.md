@@ -4,8 +4,8 @@
 - **Category:** framework
 - **Family:** Docs
 - **Tags:** `family/docs` `used-by/kol-branding` `used-by/kol-website`
-- **Real-world usages found:** 10 across 9 files in 2 apps
-- **Weighted inbound:** 27★ across 9 edges — 9×3★
+- **Real-world usages found:** 9 across 8 files in 2 apps
+- **Weighted inbound:** 24★ across 8 edges — 8×3★
 - **Used in:** kol-branding, kol-website
 
 ## Who depends on this
@@ -20,7 +20,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-website/apps/record/src/pages/Clients.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/pages/Finances.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/pages/Opportunities.jsx` |
-| 3 | 1 | `kol-website/apps/record/src/pages/PortfolioProject.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/pages/Prints.jsx` |
 | 3 | 1 | `kol-website/apps/record/src/pages/Studio.jsx` |
 

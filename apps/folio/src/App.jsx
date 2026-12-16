@@ -9,5 +9,5 @@ import meta from '@kolkrabbi/kol-print/fixtures/print.json'
 const library = { BOOKS, DOCS, SHELVES, SUBSHELVES, keyOf, findDoc, relatedOf, tagsOfBook, fmtDate }
 
 export default function App() {
-  return <Folio client={fixtureClient} library={library} base={import.meta.env.BASE_URL} pages={PAGES} account={{ name: studio.designer, initial: studio.designer[0] }} print={{ studio, meta }} />
+  return <Folio client={fixtureClient} library={library} base={import.meta.env.BASE_URL} pages={PAGES} account={{ name: studio.designer, initial: studio.designer[0], menu: [{ label: 'Sign out', icon: 'log-out', onPress: () => {} }] }} print={{ studio, meta }} />
 }

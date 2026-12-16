@@ -36,6 +36,7 @@ Everything assembled FROM components — blocks, sets, shells, and the seven dom
 | [[19-rails\|Rails]] | The rail kit (RailHeader · RailTabs · RailSection · RailRow · RailHint · RailActions · RailFoot), the two tiers' widths and paddings, and the whole rails — settings, inspector, list, bottom — with the rails page of `apps/layouts` (`/rails`) as the reference |
 | [[29-chassis\|Chassis]] | The frame fxr, Folio, chess and record stand in: Home, its rail, the switcher, the two rails, the dock and the windows; the map, the rules, how to build one |
 | [[30-search-system\|Search system]] | One search model and every place it shows: the field, the panel, the results, a place's own field, ⌘K; the address and the extreme cases |
+| [[31-sign-in\|Sign-in]] | One sign-in for every app: the account connection, `SignInPage` for a locked app and `WindowSignIn` for an open one, the behaviour and the server checklist |
 | [[26-kolbox-system\|Kolbox style]] | The Kolbox Style, values only — docked rails 240 wide, 28 controls, a solid accent, one floating surface — every part by family, the package it joined and the props it maps; `apps/kolbox` is its app |
 | [[20-markdown-page\|Markdown page]] | `MarkdownPage` and what it composes: the parts, its nine props, the three variants, `DocumentIndex`, how a folder is wired, and where it is shown |
 | [[27-docs-set\|Docs set]] | `ReaderPage`, `DocsRail` and the `docs` text style: the props, the type table, and where it came from. |

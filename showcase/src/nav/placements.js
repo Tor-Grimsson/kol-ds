@@ -107,6 +107,7 @@ export const PAGE_INFO = {
 
 export const NOT_A_PAGE = {
   AppLanding: "an app's signed-out page, drawn before the app is loaded and so outside every frame (kol-fxr's landing)",
+  SignInPage: "a locked app's sign-in page, drawn before the app opens and so outside every frame",
   MarkdownBody: "a page's text alone, no head or contents; the app's own page sits around it (folio's reader)",
   DocumentHeader: "a document page's header — it sits on top of MarkdownPage / DocumentIndex, not a page itself",
   ShellLayout: 'a frame (ShellLayout) — the page list is under it',

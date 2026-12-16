@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Button, EntryScreen, CategoryScreen, EffectScreen, SourceScreen } from '@kolkrabbi/kol-component'
 
+export const frame = 720
+
 const GENERATORS = [{ label: 'Waves' }, { label: 'Grid' }, { label: 'Orbits' }]
 const CATEGORIES = [
   { id: 'blur', label: 'Blur', filters: [{ id: 'gaussian', label: 'Gaussian' }, { id: 'motion', label: 'Motion' }] },

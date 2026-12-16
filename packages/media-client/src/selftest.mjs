@@ -53,10 +53,11 @@ eq([mp4.length, mp4[0].key, 'thumb' in mp4[0]], [1, 'clip.mp4', true], 'video pa
 {
   const calls = []
   let answer = false
+  let loginStatus = 200
   const realFetch = globalThis.fetch
   globalThis.fetch = async (url, init = {}) => {
-    calls.push([String(url), init.method ?? 'GET', init.credentials])
-    if (String(url).endsWith('/api/login')) return new Response(JSON.stringify({ signedIn: answer }), { status: 200 })
+    calls.push([String(url), init.method ?? 'GET', init.credentials, init.body])
+    if (String(url).endsWith('/api/login')) return new Response(JSON.stringify({ signedIn: answer }), { status: loginStatus })
     return new Response(JSON.stringify({ objects: [] }), { status: 200 })
   }
   try {
@@ -69,6 +70,16 @@ eq([mp4.length, mp4[0].key, 'thumb' in mp4[0]], [1, 'clip.mp4', true], 'video pa
     await c.listMedia('', { bucket: 'private' })
     await c.listMedia('', { bucket: 'r2' })
     eq(calls.slice(-2).map((x) => x[2]), ['include', 'same-origin'], 'only the private list carries the cookie')
+    await c.signIn({ email: 'a@b.c', password: 'pw' })
+    eq(JSON.parse(calls.at(-2)[3]), { email: 'a@b.c', password: 'pw' }, 'signIn takes the form values')
+    await c.signIn('pw')
+    eq(JSON.parse(calls.at(-2)[3]), { password: 'pw' }, 'signIn still takes a bare password')
+    eq(await c.signOut(), { signedIn: false }, 'signOut answers signed out')
+    loginStatus = 500
+    let threw = false
+    try { await c.signOut() } catch { threw = true }
+    eq(threw, true, 'signOut throws on a non-OK answer')
+    loginStatus = 200
     eq(c.signInUrl('https://brand.kolkrabbi.io/x'), 'https://media.kolkrabbi.io/signin?next=https%3A%2F%2Fbrand.kolkrabbi.io%2Fx', 'signInUrl')
     const before = calls.length
     eq(await createMediaClient().session(), { signedIn: false }, 'no table, no session call')

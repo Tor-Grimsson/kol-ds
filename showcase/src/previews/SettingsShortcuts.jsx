@@ -1,5 +1,7 @@
 import { SettingsShortcuts } from '@kolkrabbi/kol-shell'
 
+export const frame = 280
+
 export const stage = 'full'
 
 const SECTIONS = [

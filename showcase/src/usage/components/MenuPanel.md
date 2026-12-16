@@ -7,7 +7,7 @@
 - **Real-world usages found:** 0 across 0 files in 0 apps
 - **Weighted inbound:** 0★ across 0 edges
 - **Used in:** — (no consumer usage found)
-- **Drawn by:** ToolRail, which reach kol-atlas, kol-branding, kol-chess, kol-foundry, kol-fxr, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** ToolRail, which reach kol-atlas, kol-branding, kol-chess, kol-foundry, kol-fxr, kol-mirror, kol-monitor
 
 ## Import
 

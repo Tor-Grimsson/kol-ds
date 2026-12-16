@@ -41,7 +41,7 @@ export default function FolderCard({ folder, onOpen, onStar, onMenu }) {
           <span className="kol-content-card-name truncate">{folder.name}</span>
           <span className="kol-content-card-edited truncate">{folder.trashed ? `Trashed ${fileAgo(folder.trashed)}` : `Updated ${fileAgo(folder.modified)}`}</span>
         </div>
-        {onStar && <IconToggle size="xs" icon="star" iconOn="star-solid" label="Star" title={folder.starred ? 'Unstar' : 'Star'} pressed={!!folder.starred} onChange={() => onStar(folder)} onDoubleClick={(e) => e.stopPropagation()} className={folder.starred ? '' : 'invisible group-hover:visible group-focus-within:visible'} />}
+        {onStar && <IconToggle size="xs" icon="star" iconOn="star-solid" label="Star" title={folder.starred ? 'Unstar' : 'Star'} tone="accent" accent="secondary" pressed={!!folder.starred} onChange={() => onStar(folder)} onDoubleClick={(e) => e.stopPropagation()} className={folder.starred ? '' : 'invisible group-hover:visible group-focus-within:visible [@media(hover:none)]:visible'} />}
       </div>
     </div>
   )

@@ -1,5 +1,12 @@
 # @kolkrabbi/kol-folio
 
+## 0.13.0 — 2026-12-15
+
+- The library's list row is kol-shell's `BrowseBar`: the sub-shelf, the sort and the view switch are filled Dropdowns and the track, as in fxr (plan-2026-12-15-browse-alignment 1.3). The top bar is kol-shell's `BrowserTopBar`; the breadcrumb is its `size="lg"` (1.4).
+- **The theme is kol-framework's `useTheme`** (2.1): the rail's toggle is kol-shell's `useThemeAction()`, and the rail, the Settings Mode row and a reload agree. Folio's own `theme` setting is gone; a reader's saved choice is carried over once into `kol-theme`, and with none Folio opens dark as before. Reset goes back to dark.
+- **Shelves and types in the filter slot** (3.1): on All books "All shelves" and "All types", in a shelf its sub-shelves and "All types". A type is a book's `type` and `typeLabel`, drawn only when the library gives them and only the types present in the place on screen. The shelf and the type are in the address (`?shelf=`, `?kind=`; `?type=` is search's).
+- Needs kol-shell 0.170.0 or later.
+
 ## 0.10.0 — 2026-12-15
 
 - **BREAKING in look: the switcher** (plan-2026-12-15-folio-switcher). Every screen but Home has kol-component's `RailSwitcher` at the far left: the main menu's mark, Home, the host's `pages` in their order, Folio's own places, Settings. No prop changes; a page's `icon` is its tile. `\` hides and shows it.

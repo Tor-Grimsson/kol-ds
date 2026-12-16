@@ -26,6 +26,16 @@ const KIND = {
   artwork: [5, 'ART'], pamphlet: [5, 'PAM'], poster: [5, 'PST'], programme: [5, 'PRG'], lyrics: [5, 'LYR'], write: [5, 'WRI'], info: [5, 'INF'], hugmyndir: [5, 'NTS'],
   press: [6, 'PRS'], comment: [6, 'CMT'],
 }
+const TYPE_LABEL = {
+  PIT: 'Pitch', SRV: 'Services', STU: 'Studio', PLN: 'Business plan',
+  ABT: 'About', BIO: 'Bio', CVL: 'Cover letter', CV: 'CV', TST: 'Testimonial', SKL: 'Skills',
+  APP: 'Application', INV: 'Invitation', REC: 'Recommendation', REG: 'Registration',
+  THS: 'Thesis', ERA: 'Erasmus', CAT: 'Catalogue', LHI: 'LHÍ',
+  ART: 'Artwork', PAM: 'Pamphlet', PST: 'Poster', PRG: 'Programme', LYR: 'Lyrics', WRI: 'Writing', INF: 'Info', NTS: 'Notes',
+  PRS: 'Press', CMT: 'Comment',
+}
+const TYPE_OF = { RES: 'CV' }
+const typeOf = (code) => (TYPE_LABEL[TYPE_OF[code] ?? code] ? TYPE_OF[code] ?? code : null)
 const PREFIX = { 'tsh-review': [6, 'REV'], 'tsh-bio': [5, 'BIO'], 'stef-': [3, 'REG'] }
 const FOLDER = {
   resume: [7, 'RES'],
@@ -96,7 +106,8 @@ export function shelve(row, collection) {
   const call = callParts.join('\u2003')
   const bare = /^[a-z0-9-]+$/.test(row.title) && row.kind
   const title = bare ? `${row.kind}, ${row.title.replace(/-/g, ' ')}` : row.title
-  return { ...row, title, collection, cls: BY_N[n] || null, code, year, origin, call, callParts, sortKey: collection === 'vault' ? `${n || 9}|${code}|${row.id}` : `${n || 9}|${code}|${row.date || '0000'}|${title}` }
+  const type = typeOf(code)
+  return { ...row, title, collection, cls: BY_N[n] || null, code, ...(type ? { type, typeLabel: TYPE_LABEL[type] } : {}), year, origin, call, callParts, sortKey: collection === 'vault' ? `${n || 9}|${code}|${row.id}` : `${n || 9}|${code}|${row.date || '0000'}|${title}` }
 }
 
 const archive = FOUNDER.rows.filter((r) => r.id.startsWith('archive/') && !r.id.split('/').pop().startsWith('_'))

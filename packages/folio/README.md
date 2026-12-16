@@ -35,6 +35,10 @@ The frame is the Chassis: `docs/documentation/04-compositions/29-chassis.md` in 
 
 `library` is the host's own reading of its corpus: `{ BOOKS, DOCS, SHELVES, SUBSHELVES, keyOf, findDoc, relatedOf, tagsOfBook, fmtDate }` (`apps/folio/src/lib` in kol-ds-ui is one).
 
+`account` is `{ name, initial, picture, menu }`: the chip at the rail's foot. `menu` is the host's rows, `[{ label, icon?, onPress }]`, drawn in the chip's menu after Folio's own (Sign out is one); Folio does no signing in.
+
+`@kolkrabbi/kol-folio/dashboard` is Folio's dashboard as one component taking data: `name`, `status`, `lanes`, `onToggle`, `project`, `week`, `onWeek`, `today`, `events`, `running`, `footer`, `tabs` (a tab with `element` draws the host's body under the bar), `tab`, `onTab`, `action`. It fetches nothing and needs `@kolkrabbi/kol-dashboards` installed; the props are documented in `src/FolioDashboard.jsx`.
+
 The client's contract is in `src/client.js`: `list`, `read`, `save`, `create`, `convert`, `meta`, `upload`, `assetUrl`, and the optional `check`.
 
 In the host's stylesheet, after kol-theme:

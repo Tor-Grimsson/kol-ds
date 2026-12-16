@@ -28,11 +28,11 @@ From `kol-fxr/src/editor/pages/Home.jsx`:
 
 ```jsx
 <CatalogHome
-      sidebar={!railHidden && (
-        /* KOL's HomeRail and SearchPopover (ticket MediaKolboxDrawFromKol); fxr's own is in
-           _local/retired/098-kolbox-css-before-media-kolbox/ */
-        <HomeRail
-          mark={MARK}
-          headAction={{ icon: 'bell', label: 'Inbox' }}
-          dro
+      sidebar={rail}
+      topBar={topBar}
+      /* a list's top (plan 93 2.2, pictures 09 and 10): one 24 row 20 under the bar, the filters and the view buttons at
+         its right (no tabs, his ruling 2026-12-04: fxr has no shared lists); Trash's tabs (plan 94 1.4, Figma's Files and
+         Folders) at its left. Else the title row */
+      listTop={listTop}
+      lead={place === 'trash' && <TabsRow variant="chip" size="xs" value={trashTab} onChange={(t) => { setTrashTab(t); setSel(new Set()) }} tabs={[{ id: 'files', label: 'Files' }, { id: 'folders', label: 'Folders' }]} />
 ```

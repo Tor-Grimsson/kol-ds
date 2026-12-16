@@ -1,6 +1,8 @@
 import { RightRail } from '@kolkrabbi/kol-workshop'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
+export const frame = 640
+
 export const stage = 'sm'
 
 export default function RightRailPreview() {

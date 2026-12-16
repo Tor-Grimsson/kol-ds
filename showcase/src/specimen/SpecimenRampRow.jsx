@@ -5,7 +5,7 @@ export const RAMP_COLUMNS = 'grid grid-cols-[160px_minmax(0,1fr)_128px_128px_128
 
 const DEFAULT_SANS_WEIGHTS = { 100: 'Thin', 200: 'ExtraLight', 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold', 900: 'Black' }
 const DEFAULT_MONO_WEIGHTS = { 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold' }
-const DEFAULT_TYPEFACE_NAMES = { mono: 'JetBrains Mono' }
+const DEFAULT_TYPEFACE_NAMES = { mono: 'TG Rot Mono' }
 
 /**
  * Read a computed-style object into a printable metric record. Exported so

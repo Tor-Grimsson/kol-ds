@@ -1,5 +1,7 @@
 import { RankedList } from '@kolkrabbi/kol-dashboards'
 
+export const frame = 320
+
 export const stage = 'md'
 
 export const variants = ['rows', 'trend', 'empty', 'loading']

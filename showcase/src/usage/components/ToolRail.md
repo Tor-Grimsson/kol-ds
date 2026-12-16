@@ -8,7 +8,7 @@
 - **Real-world usages found:** 6 across 5 files in 2 apps
 - **Weighted inbound:** 15★ across 5 edges — 5×3★
 - **Used in:** kol-foundry, kol-fxr
-- **Drawn by:** AppFloatNav, DeckScreenChrome, which reach kol-atlas, kol-branding, kol-chess, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** AppFloatNav, DeckScreenChrome, which reach kol-atlas, kol-branding, kol-chess, kol-mirror, kol-monitor
 
 ## Who depends on this
 

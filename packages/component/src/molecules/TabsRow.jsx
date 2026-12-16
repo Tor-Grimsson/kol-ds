@@ -83,7 +83,7 @@ const COLLAPSE_MS = 300
  *   (sm, md), `className`, `choice` (a pick-one, not tabs) and `fill`: the cells share the column's width, as `choice`
  *   does unless `fill={false}`.
  * @param {string} [look]  deprecated alias of `variant` (2026-10-30), its old spelling; `variant` wins when both are passed
- * @param {'mono'|'sans'|'mono-light'} [type='mono']  `underline` only: the tab's type — `mono-light` is `sans`'s row on JetBrains Mono at 300 (his word, 2026-10-30)
+ * @param {'mono'|'sans'|'mono-light'} [type='mono']  `underline` only: the tab's type — `mono-light` is `sans`'s row on the mono at 300 (his word, 2026-10-30)
  * @param {boolean} [filled=false] - `chip` only: every chip shows at rest (Button `tab-filled`), so the row reads as choices
  *        underline — this row, as it always was; a tab's `icon` sits before its label. `type` picks its type: `mono`
  *                    (default, the mono-12 row) or `sans` (the neutral sans at 300, a 20px glyph in a 40px row — the

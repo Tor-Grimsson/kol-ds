@@ -10,7 +10,7 @@ import Button from '../atoms/Button.jsx'
  *
  *   nav       NavRail float's switcher row — the glyph (18) · the title (`kol-app-body-lg`) · the ⌄ when `onSwitch`, one
  *             press filling the title position; then `end` and the toggles. The ⌄ is 12 (`--kol-app-chev-sm`), never lg
- *   property  every float Rail's header (RailFloat, PropertyRail, MenuFloat's card) — the title in `kol-app-panel`
+ *   property  every float Rail's header (PropertyRail, MenuFloat's card) — the title in `kol-app-panel`
  *             filling the row and truncating, then `end` and the toggles, 4 apart, 8 off the title
  *   modal     the float window's row (ModalDialog float, the useModal float prompts, QuickLookFrame float) — the glyph (16,
  *             oq-64) · the title in `kol-app-panel` · `end` · − (`onMinimise`) · ×, 12 apart, quiet on oq-64

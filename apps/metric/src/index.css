@@ -8,7 +8,9 @@
 
 @import "@kolkrabbi/kol-theme";
 @import "@kolkrabbi/kol-theme/kol-type-roles.css";
-@import "@kolkrabbi/kol-framework/kol-framework.css";
+@import "@kolkrabbi/kol-framework/kol-brand-color.css";
+@import "@kolkrabbi/kol-theme/kol-color-handback.css";
+@import "@kolkrabbi/kol-framework/kol-framework.css" layer(components);
 
 @import "@kolkrabbi/kol-theme/kol-sources.css";
 

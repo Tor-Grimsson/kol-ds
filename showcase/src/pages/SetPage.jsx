@@ -1,17 +1,14 @@
 import { Link, useParams } from 'react-router-dom'
 import { DocHeader, DocSection, DocsFrontmatter } from '@kolkrabbi/kol-workshop'
-import { CodeBlock } from '@kolkrabbi/kol-component'
+import { Accordion, AccordionPanel, CodeBlock } from '@kolkrabbi/kol-component'
+import BlockViewer from '../lib/BlockViewer.jsx'
 import { SETS, getSet, SET_CATEGORY_LABELS } from '../lib/sets-registry.js'
 import { getComponentBySlug, slugify, CATEGORY_ORDER, CATEGORY_LABELS } from '../nav/registry.js'
 
 /**
- * SetPage — a set shown AS A SET (the showcase review W9, 2026-09-30 — user: *"why do both sets and
- * blocks use the same responsive component … surely they are not solving the same problem … set needs
- * instead something that visualises A SET aka a collection aka corpus aka group of things"*).
- *
- * It used to be CollectionPage over BlockViewer — the blocks' device frame, whose whole job is to show
- * how one composition breakpoints. A set is a family: what it holds comes first, grouped by tier, then
- * the family working together, then its source. Blocks keep CollectionPage.
+ * SetPage — a set shown as a set: the family working together first, in BlockViewer on
+ * `/sets/preview/:slug` with its device breakpoints (ruled 2026-12-15), then what it holds, grouped
+ * by tier in one closed fold, then its source and its frontmatter.
  */
 const linkCls = 'kol-table-token hover:text-emphasis'
 const omit = (obj = {}, keys) => Object.fromEntries(Object.entries(obj).filter(([k]) => !keys.includes(k)))
@@ -45,35 +42,35 @@ export default function SetPage() {
 
   return (
     <div className="flex flex-col gap-10 pb-24">
-      <DocsFrontmatter metadata={omit(entry.meta, ['title', 'description'])} />
       <DocHeader eyebrow={`Sets · ${SET_CATEGORY_LABELS[entry.category] ?? entry.category}`} title={entry.title} lede={entry.description} />
 
-      <DocSection id="members" title="The set" lede={`${total} components from the design system${local.length ? ', and the parts built for this set' : ''}.`}>
-        <div className="grid gap-8" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(12rem, 1fr))' }}>
-          {tiers.map(([tier, list]) => (
-            <div key={tier} className="flex flex-col gap-3">
-              <p className="kol-doc-eyebrow">{CATEGORY_LABELS[tier] ?? tier} · {list.length}</p>
-              <div className="flex flex-wrap gap-2">
-                {list.map((c) => <Link key={c.slug} to={`/components/${c.slug}`} className={linkCls}>{c.displayName}</Link>)}
-              </div>
-            </div>
-          ))}
-          {local.map(([area, names]) => (
-            <div key={area} className="flex flex-col gap-3">
-              <p className="kol-doc-eyebrow">Built for this set · {names.length}</p>
-              <div className="flex flex-wrap gap-2">
-                {names.map((n) => <span key={n} className="kol-table-token">{n}</span>)}
-              </div>
-            </div>
-          ))}
-        </div>
+      <DocSection id="in-use" title="In use">
+        <BlockViewer entry={entry} previewBase="/sets/preview" srcDir="sets" />
       </DocSection>
 
-      <DocSection id="in-use" title="In use">
-        <div className="overflow-hidden rounded-[var(--kol-radius-sm)] border border-oq-08">
-          <iframe title={entry.title} src={`/sets/preview/${entry.key}`} className="block w-full border-0" style={{ height: 800 }} />
-        </div>
-        <Link to={`/sets/preview/${entry.key}`} target="_blank" rel="noreferrer" className="kol-doc-body underline decoration-fg-16 underline-offset-4 hover:decoration-fg-64">Open it alone</Link>
+      <DocSection id="members" title="The set">
+        <Accordion>
+          <AccordionPanel title={`${total} components from the design system${local.length ? ', and the parts built for this set' : ''}.`}>
+            <div className="grid gap-8" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(12rem, 1fr))' }}>
+              {tiers.map(([tier, list]) => (
+                <div key={tier} className="flex flex-col gap-3">
+                  <p className="kol-doc-eyebrow">{CATEGORY_LABELS[tier] ?? tier} · {list.length}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {list.map((c) => <Link key={c.slug} to={`/components/${c.slug}`} className={linkCls}>{c.displayName}</Link>)}
+                  </div>
+                </div>
+              ))}
+              {local.map(([area, names]) => (
+                <div key={area} className="flex flex-col gap-3">
+                  <p className="kol-doc-eyebrow">Built for this set · {names.length}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {names.map((n) => <span key={n} className="kol-table-token">{n}</span>)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </AccordionPanel>
+        </Accordion>
       </DocSection>
 
       <DocSection id="source" title="Source">
@@ -81,6 +78,8 @@ export default function SetPage() {
           <CodeBlock code={entry.source} language="jsx" filename={`showcase/src/sets/${entry.key}.jsx`} />
         </div>
       </DocSection>
+
+      <DocsFrontmatter metadata={omit(entry.meta, ['title', 'description'])} />
 
       <div className="flex items-center justify-between border-t border-fg-08 pt-6">
         {prev ? <Link to={`/sets/${prev.key}`} className="kol-mono-12 text-meta hover:text-emphasis">← {prev.title}</Link> : <span />}

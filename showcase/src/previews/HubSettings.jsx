@@ -1,6 +1,8 @@
 import {LabeledControlSection, SettingsRow } from '@kolkrabbi/kol-component'
 import { HubSettings } from '@kolkrabbi/kol-shell'
 
+export const frame = 720
+
 export const stage = 'full'
 
 const SHORTCUTS = [

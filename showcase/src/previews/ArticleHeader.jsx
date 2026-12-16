@@ -1,5 +1,7 @@
 import { ArticleHeader } from '@kolkrabbi/kol-content'
 
+export const frame = 800
+
 export const stage = 'full'
 
 const hero = `data:image/svg+xml,${encodeURIComponent(

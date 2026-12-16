@@ -1,10 +1,11 @@
-import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react'
+import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Menu, RailSwitcher, ShortcutsOverlay, useMediaQuery } from '@kolkrabbi/kol-component'
 import { SearchOverlay, SettingsWindow, useKolboxScope, useSearchKey } from './Chrome.jsx'
 import { addressOf, isHome, switcherPlaces, trailOf } from './features.js'
 import { Mark } from './parts.jsx'
-import { setSettings, useSettings, useSKey } from './settings.js'
+import { takeTheme, useSKey } from './settings.js'
+import { useTheme } from '@kolkrabbi/kol-framework/src/theme.js'
 import { findDoc } from './shelf.js'
 
 const KEYS = [{ label: 'Search every text', combo: '⌘K' }, { label: 'This list', combo: 'S, or ⌥S while writing' }, { label: 'Settings', combo: '⌘,' }, { label: 'Show or hide the switcher', combo: '\\' }, { label: 'Close a panel or overlay', combo: 'Esc' }, { label: 'In the editor: bold, italic, link, save', combo: '⌘B ⌘I ⌘K ⌘S' }, { label: 'In the editor: the format menu', combo: 'right-click a selection' }]
@@ -25,8 +26,9 @@ export function useIsDocument() {
 export default function Shell() {
   const navigate = useNavigate()
   const { pathname, search } = useLocation()
-  const { theme } = useSettings()
-  useKolboxScope(theme)
+  const { theme, setTheme, toggle: toggleTheme } = useTheme()
+  useKolboxScope()
+  useLayoutEffect(() => { const carried = takeTheme(); if (carried) setTheme(carried) }, []) // eslint-disable-line react-hooks/exhaustive-deps
   const narrow = useNarrow()
   const isDocument = useIsDocument()
   const [searching, setSearching] = useState(false)
@@ -41,7 +43,6 @@ export default function Shell() {
   useSKey(openKeys)
   useSKey(() => setHidden((h) => !h), ['Backslash'])
 
-  const toggleTheme = () => setSettings({ theme: theme === 'dark' ? 'light' : 'dark' })
   const shell = useMemo(() => ({ menus, openKeys, openSettings: () => setSettingsOpen(true) }), [openKeys])
   const switcher = !isHome(pathname) && !narrow && !hidden && !new URLSearchParams(search).has('pane')
   const places = switcherPlaces()

@@ -1,5 +1,7 @@
 import { StackHero } from '@kolkrabbi/kol-content'
 
+export const frame = 420
+
 export const stage = 'full'
 
 const cover = `data:image/svg+xml,${encodeURIComponent(

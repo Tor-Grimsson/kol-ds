@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { Button, ButtonGroup, ContentCard, Dropdown, Input, Menu, Table } from '@kolkrabbi/kol-component'
-import { CatalogGrid, CatalogSearch } from '@kolkrabbi/kol-shell'
+import { Button, ContentCard, Input, Table } from '@kolkrabbi/kol-component'
+import { BrowseBar, CatalogGrid, CatalogSearch } from '@kolkrabbi/kol-shell'
 import { JACKET_RATIO, Jacket } from './parts.jsx'
 import { VOLUMES, SHELVES, SUBSHELVES } from './shelf.js'
 import { fmtDate } from './library.js'
@@ -10,6 +10,7 @@ import { sortRows } from './LibraryFront.jsx'
 import { setSettings, useSettings, SORTS, ORDERS } from './settings.js'
 import FolioBrowser, { useReading } from './Browser.jsx'
 import { useFolioSearch } from './search.js'
+import { isListedShelf } from './features.js'
 
 const dateOf = (book) => (book.date ? (book.first && book.first.slice(0, 4) !== book.date.slice(0, 4) ? `${book.first.slice(0, 4)}–${book.date.slice(0, 4)}` : fmtDate(book.date)) : 'n.d.')
 
@@ -70,11 +71,28 @@ export default function FolioShelf() {
   const find = scopeId && here.mine && here.open ? here : everywhere
   const scopeLabel = SHELVES.find((s) => s.id === scopeId)?.label
 
+  const placed = useMemo(() => {
+    const list = place === 'reading' ? reading.map((r) => r.book) : place === 'starred' ? VOLUMES.filter((b) => starred?.[b.id]) : shelf ? VOLUMES.filter((b) => b.shelf === shelf.id) : VOLUMES
+    return sub !== 'all' ? list.filter((b) => b.sub === sub) : list
+  }, [place, shelf, sub, reading, starred])
+  const types = useMemo(() => [...new Map(placed.filter((b) => b.type).map((b) => [b.type, b.typeLabel ?? b.type])).entries()].sort((a, b) => a[1].localeCompare(b[1])), [placed])
+  const type = types.some(([t]) => t === params.get('kind')) ? params.get('kind') : 'all'
   const books = useMemo(() => {
-    let list = place === 'reading' ? reading.map((r) => r.book) : place === 'starred' ? VOLUMES.filter((b) => starred?.[b.id]) : shelf ? VOLUMES.filter((b) => b.shelf === shelf.id) : VOLUMES
-    if (sub !== 'all') list = list.filter((b) => b.sub === sub)
+    const list = type !== 'all' ? placed.filter((b) => b.type === type) : placed
     return place === 'reading' ? list : sortRows(list, sort, dir)
-  }, [place, shelf, sub, sort, dir, reading, starred])
+  }, [placed, type, place, sort, dir])
+  const go = (next) => {
+    const at = { place: ['reading', 'starred'].includes(place) ? place : undefined, shelf: shelf?.id, sub, kind: type, ...next }
+    setParams(Object.fromEntries(Object.entries(at).filter(([, v]) => v && v !== 'all')))
+  }
+  const filters = [
+    ...(place === 'all' ? [{ id: 'shelf', label: 'Shelf', value: 'all', onChange: (v) => go({ shelf: v, sub: undefined }),
+      options: [{ value: 'all', label: 'All shelves' }, ...SHELVES.filter((sh) => !isListedShelf(sh.id)).map((sh) => ({ value: sh.id, label: sh.label }))] }] : []),
+    ...(subs ? [{ id: 'sub', label: 'Sub-shelf', value: sub, onChange: (v) => go({ sub: v }),
+      options: [{ value: 'all', label: `All ${shelf.label.toLowerCase()}` }, ...subs.map((x) => ({ value: x.id, label: x.label }))] }] : []),
+    ...(types.length ? [{ id: 'type', label: 'Type', value: type, onChange: (v) => go({ kind: v }),
+      options: [{ value: 'all', label: 'All types' }, ...types.map(([value, label]) => ({ value, label }))] }] : []),
+  ]
 
   useEffect(() => {
     if (picked == null) return
@@ -102,23 +120,10 @@ export default function FolioShelf() {
 
   return (
     <FolioBrowser place={place} crumbs={[title]} actions={actions}>
-      <div className="mt-5 flex h-6 shrink-0 items-center justify-end gap-2 px-[34px] max-md:h-auto max-md:flex-wrap max-md:px-4" data-browser-list-row>
-        <span className="kol-ui-help mr-auto text-oq-64">{books.length} {books.length === 1 ? 'book' : 'books'}</span>
-        {subs && <Dropdown size="sm" ariaLabel="Sub-shelf" value={sub} onChange={(v) => setParams(v === 'all' ? { shelf: shelf.id } : { shelf: shelf.id, sub: v })}
-          options={[{ value: 'all', label: `All ${shelf.label.toLowerCase()}` }, ...subs.map((x) => ({ value: x.id, label: x.label }))]} />}
-        <Dropdown fused={false} size="sm" ariaLabel="Sort" value={sort} options={SORTS}
-          menu={({ anchor, open, onClose }) => (
-            <Menu anchor={anchor} open={open} onClose={onClose} aria-label="Sort" minWidth={anchor.current?.offsetWidth} onSelect={(r) => r.run()}
-              groups={[
-                { title: 'Sort by', rows: SORTS.map((o) => ({ label: o.label, check: o.value === sort, run: () => { if (o.value !== sort) onSort(o.value) } })) },
-                { title: 'Order', rows: ORDERS[sort === 'recent' ? 'date' : 'text'].map(([d, label]) => ({ label, check: d === dir, run: () => setSettings({ libraryDir: d }) })) },
-              ]} />
-          )} />
-        <ButtonGroup layout="joined" variant="icons" options={[
-          { icon: 'grid', ariaLabel: 'Grid view', pressed: view === 'grid', onPress: () => setSettings({ libraryView: 'grid' }) },
-          { icon: 'list-bullet', ariaLabel: 'List view', pressed: view === 'list', onPress: () => setSettings({ libraryView: 'list' }) },
-        ]} />
-      </div>
+      <BrowseBar count={`${books.length} ${books.length === 1 ? 'book' : 'books'}`}
+        filters={filters}
+        sort={{ value: sort, options: SORTS, onChange: onSort, dir, orders: ORDERS[sort === 'recent' ? 'date' : 'text'], onDir: (d) => setSettings({ libraryDir: d }) }}
+        view={view} onView={(v) => setSettings({ libraryView: v })} />
       {!books.length
         ? <p className="kol-ui-body px-8 pt-8 text-oq-64">{place === 'reading' ? 'Nothing in progress. A book you open and leave lands here.' : 'This shelf is empty.'}</p>
         : view === 'grid'

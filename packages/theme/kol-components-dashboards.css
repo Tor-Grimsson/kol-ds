@@ -274,3 +274,30 @@
   border-radius: 2px;
   transition: opacity 0.2s ease, filter 0.2s ease;
 }
+
+.kol-dash-text {
+  font-family: var(--kol-type-label-font, var(--kol-font-family-mono));
+  font-size: var(--kol-ui-label-text, var(--kol-ramp-size-u6));
+  line-height: var(--kol-ui-label-text-lh, var(--kol-ramp-line-height-u6));
+  font-weight: var(--kol-ui-label-weight, 500);
+  letter-spacing: var(--kol-type-label-ls, 0.06em);
+}
+.kol-dash-text--sm {
+  font-size: var(--kol-ui-label-text, var(--kol-ramp-size-u8));
+  line-height: var(--kol-ui-label-text-lh, var(--kol-ramp-line-height-u8));
+  letter-spacing: var(--kol-type-label-ls, 0.10em);
+}
+.kol-dash-text--lg {
+  font-size: var(--kol-ui-label-text, var(--kol-ramp-size-u5));
+  line-height: var(--kol-ui-label-text-lh, var(--kol-ramp-line-height-u5));
+}
+.kol-dash-text--caps { text-transform: var(--kol-label-case, uppercase); }
+.kol-dash-text--tab { text-transform: var(--kol-label-case, uppercase); letter-spacing: var(--kol-type-label-ls, 0.025em); }
+
+.kol-dash-figure {
+  font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
+  font-size: var(--n-size, var(--kol-ramp-size-l2));
+  line-height: 1;
+  font-weight: var(--kol-ui-title-weight, 500);
+  color: var(--kol-surface-on-primary);
+}

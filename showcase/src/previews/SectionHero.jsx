@@ -1,5 +1,7 @@
 import { Button, SectionHero } from '@kolkrabbi/kol-component'
 
+export const frame = 440
+
 export const variants = ['media', 'split', 'inverse', 'carousel', 'text', 'end']
 export const stage = 'full'
 

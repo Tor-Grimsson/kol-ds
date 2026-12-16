@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { AppFloatNav } from '@kolkrabbi/kol-shell'
 
+export const frame = 320
+
 function TransportToolbarPreview() {
   const [playing, setPlaying] = useState(false)
   const [time, setTime] = useState(1.25)

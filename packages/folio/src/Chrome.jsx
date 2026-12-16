@@ -8,23 +8,24 @@ import { FolioFrame } from './parts.jsx'
 import { useFolioSearch } from './search.js'
 import { DOCS } from './shelf.js'
 import { useSettings, setSettings, DEFAULTS, SORTS, ORDERS, KOL_LIGHTS } from './settings.js'
+import { useTheme } from '@kolkrabbi/kol-framework/src/theme.js'
 
-export function useKolboxScope(theme) {
+export function useKolboxScope() {
   const [style] = useStyle('kolbox')
   useLayoutEffect(() => {
     const html = document.documentElement
-    const was = { 'data-theme-variant': html.getAttribute('data-theme-variant'), 'data-theme': html.getAttribute('data-theme') }
+    const was = html.getAttribute('data-theme-variant')
     if (style === 'kolbox') html.setAttribute('data-theme-variant', 'kolbox')
     else html.removeAttribute('data-theme-variant')
-    html.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light')
-    return () => Object.entries(was).forEach(([k, v]) => (v == null ? html.removeAttribute(k) : html.setAttribute(k, v)))
-  }, [theme, style])
+    return () => (was == null ? html.removeAttribute('data-theme-variant') : html.setAttribute('data-theme-variant', was))
+  }, [style])
 }
 
 export function Frame({ children }) {
   const s = useSettings()
+  const { theme } = useTheme()
   const attrs = {
-    'data-reader-theme': s.theme,
+    'data-reader-theme': theme,
     'data-reader-palette': s.palette,
     'data-reader-accent': s.accent,
     ...(s.palette === 'kol' ? { style: {
@@ -113,9 +114,10 @@ export function useSearchKey(setOpen) {
   }, [setOpen])
 }
 
-const RESET = ['theme', 'libraryView', 'librarySort', 'libraryDir', 'editorTree', 'editorRail', 'codeMap']
+const RESET = ['libraryView', 'librarySort', 'libraryDir', 'editorTree', 'editorRail', 'codeMap']
 export function SettingsWindow({ open, onOpen, onClose, keys = [] }) {
   const s = useSettings()
+  const theme = useTheme()
   const set = (key) => (value) => setSettings({ [key]: value })
   const sections = [
     { label: 'Display', rows: [
@@ -134,7 +136,7 @@ export function SettingsWindow({ open, onOpen, onClose, keys = [] }) {
   return (
     <HubSettingsRail frame="window" open={open} onOpen={onOpen} onClose={onClose} sections={sections}
       shortcuts={keys.length ? [{ section: 'Folio', items: keys }] : []}
-      onReset={() => setSettings(Object.fromEntries(RESET.map((k) => [k, DEFAULTS[k]])))}
-      display={{ mode: s.theme, onMode: (theme) => setSettings({ theme }), modes: [{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }] }} />
+      onReset={() => { theme.setTheme('dark'); setSettings(Object.fromEntries(RESET.map((k) => [k, DEFAULTS[k]]))) }}
+      display={{ mode: theme.theme, onMode: theme.setTheme, modes: [{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }] }} />
   )
 }

@@ -13,7 +13,7 @@ const Heatmap = ({
 }) => {
   const { activeIndex, handlers, containerHandlers, containerRef } = useChartTooltip()
   const dots = variant === 'dots'
-  const label = dots ? 'kol-helper-10 text-fg-48' : 'dash-caption text-fg-64'
+  const label = dots ? 'kol-dash-text kol-dash-text--sm text-[var(--kol-ui-meta-ink,var(--kol-fg-48))]' : 'dash-caption text-fg-64'
 
   const cells = Array.isArray(data[0])
     ? data.flatMap((row, r) => row.map((value, c) => ({ row: r, col: c, value })))
@@ -128,13 +128,13 @@ export function CalendarHeatmap({ days = new Map(), end = new Date(), weeks = 53
   return (
     <div className="relative flex gap-2 min-w-0" ref={containerRef} {...containerHandlers}>
       <div className="grid shrink-0 pt-5" style={{ gridTemplateRows: 'repeat(7, 1fr)', gap: 3 }}>
-        {['Mon', '', 'Wed', '', 'Fri', '', ''].map((d, i) => <span key={i} className="kol-helper-10 text-fg-48 leading-none flex items-center">{d}</span>)}
+        {['Mon', '', 'Wed', '', 'Fri', '', ''].map((d, i) => <span key={i} className="kol-dash-text kol-dash-text--sm text-[var(--kol-ui-meta-ink,var(--kol-fg-48))] leading-none flex items-center">{d}</span>)}
       </div>
       <div className="flex-1 min-w-0">
         <div className="grid" style={{ gridTemplateColumns: `repeat(${cols.length}, 1fr)`, gap: 3 }}>
           {cols.map((w, i) => {
             const m = starts.includes(i) && !starts.some((j) => j > i && j - i <= 2) ? fmt.format(w.find(Boolean).date) : ''
-            return <span key={`m${i}`} className="kol-helper-10 text-fg-48 h-4 whitespace-nowrap overflow-visible">{m}</span>
+            return <span key={`m${i}`} className="kol-dash-text kol-dash-text--sm text-[var(--kol-ui-meta-ink,var(--kol-fg-48))] h-4 whitespace-nowrap overflow-visible">{m}</span>
           })}
         </div>
         <div className="grid mt-1" style={{ gridTemplateColumns: `repeat(${cols.length}, 1fr)`, gridTemplateRows: 'repeat(7, auto)', gridAutoFlow: 'column', gap: 3 }}>

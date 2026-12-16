@@ -5,8 +5,8 @@
 - **Family:** Editor
 - **Tags:** `family/editor` `used-by/kol-branding` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-website`
 - **Origin:** `kol-fxr/src/editor/search/`
-- **Real-world usages found:** 10 across 8 files in 4 apps
-- **Weighted inbound:** 24★ across 8 edges — 8×3★
+- **Real-world usages found:** 9 across 7 files in 4 apps
+- **Weighted inbound:** 21★ across 7 edges — 7×3★
 - **Used in:** kol-branding, kol-foundry, kol-fxr, kol-website
 - **Drawn by:** AppHub, CommandPalette, MediaInspector, ShellContentWidthContext, ShellFullHeightContext, ShellLayout, ShellNavCollapsedContext, ShellNavColumn, ShellSearchOverlay, ShellSearchScopeContext, ShortcutsOverlay, ToolRow, which reach kol-atlas, kol-hq, kol-mirror, kol-monitor
 
@@ -23,7 +23,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-fxr/src/editor/search/ModalSearchHost.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/shell/windows/WindowShortcuts.jsx` |
 | 3 | 1 | `kol-fxr/src/monitor/rack/ModalSearchModules.jsx` |
-| 3 | 1 | `kol-website/apps/record/src/App.jsx` |
 
 ## Import
 

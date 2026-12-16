@@ -8,6 +8,7 @@ description: Figures and charts over one period
 sources:
   - apps/metric/src/demo7/DemoSeven.jsx
   - apps/folio/src/fixture/dashboard.jsx
+  - packages/folio/src/FolioDashboard.jsx
 tags:
   - domain/compositions
   - domain/app-shell
@@ -25,7 +26,7 @@ A page of figures and charts over one period. metric is the example.
 
 ## Address
 
-`/` in `apps/metric`. Inside Folio it is a host's page, `/dashboard`.
+`/` in `apps/metric`. Inside Folio it is a host's page, `/dashboard`, drawn by `FolioDashboard` (`@kolkrabbi/kol-folio/dashboard`): the fixture and kol-website's record pass it data and draw nothing of their own.
 
 ## Regions
 

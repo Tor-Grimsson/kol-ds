@@ -2223,8 +2223,6 @@ a.kol-tree-row--list-xs:hover { background-color: var(--kol-tree-row-field); }
 .kol-content-card--kolbox { border-radius: var(--kol-radius-13); border-color: var(--kol-card-line); background-color: var(--kol-surface-secondary); }
 :is(.kol-content-card--record, /* alias */ .kol-content-card--kolbox):focus-visible { border-color: var(--kol-accent-primary); }
 .kol-content-card--record[data-selected] { border-color: var(--kol-accent-primary); box-shadow: 0 0 0 1px var(--kol-accent-primary); }
-.kol-content-card--record [data-file-star]:not([aria-pressed="true"]) { opacity: 0; }
-.kol-content-card--record:is(:hover, :focus-within, [data-selected]) [data-file-star] { opacity: 1; }
 :is(.kol-content-card--record, /* alias */ .kol-content-card--kolbox) .kol-content-card-cover { background-color: var(--kol-card-cover); }
 :is(.kol-content-card--record, /* alias */ .kol-content-card--kolbox) .kol-content-card-on-panel { background-color: var(--kol-surface-secondary); }
 :is(.kol-content-card--record, /* alias */ .kol-content-card--kolbox) .kol-content-card-mark { border-radius: var(--kol-radius-4); color: var(--kol-oq-64); }

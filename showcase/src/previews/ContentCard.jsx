@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { ActionButton, Button, ContentCard } from '@kolkrabbi/kol-component'
+
+export const frame = 400
 const bg = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900"><rect width="1600" height="900" fill="#6b7280"/></svg>')
 const img = <img src={bg} alt="" />
 

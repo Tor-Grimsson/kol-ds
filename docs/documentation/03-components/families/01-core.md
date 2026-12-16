@@ -26,7 +26,7 @@ related:
 
 The basics every family uses: buttons, fields, menus, rails, windows, layout. A part two families share is Core.
 
-253 components, 236 pictured. Default on the left, Kolbox on the right.
+252 components, 235 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
@@ -179,7 +179,6 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | RailDim | drawn in RailSections's preview |
 | RailField | drawn in RailSections's preview |
 | RailFieldMode | drawn in RailSections's preview |
-| RailFloat | its own preview |
 | RailFoot | drawn in HubSettingsRail's preview |
 | RailHeadAct | drawn in RailSections's preview |
 | RailHeadSplit | drawn in RailSections's preview |
@@ -1233,12 +1232,6 @@ Drawn in RailSections's preview.
 Drawn in RailSections's preview.
 
 ![[../_assets/families/core/rail-sections--default.png|320]] ![[../_assets/families/core/rail-sections--kolbox.png|320]]
-
-## RailFloat
-
-
-
-![[../_assets/families/core/rail-float--default.png|320]] ![[../_assets/families/core/rail-float--kolbox.png|320]]
 
 ## RailFoot
 

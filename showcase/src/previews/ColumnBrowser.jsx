@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { ColumnBrowser, ViewToggle } from '@kolkrabbi/kol-component'
 
+export const frame = 640
+
 export const stage = 'full'
 
 const IMG = (hue) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800"><rect width="1200" height="800" fill="hsl(${hue} 30% 55%)"/></svg>`)

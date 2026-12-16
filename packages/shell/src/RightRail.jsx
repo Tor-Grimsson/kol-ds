@@ -12,11 +12,15 @@ import { Button, ButtonSplit, MenuTrigger, Rail, RailHeader, TabsRow, useMediaQu
  * `tabs` (TabsRow, `tab`, `onTab`) show in either variant when given.
  * THE RAIL'S TOP: whatever the screen provides through `RailTop` sits over the header, so every RightRail on that screen
  * carries it without each caller passing it (kol-fxr: its `RightRailTop`).
+ * FLOATING: inside `RailPillRight` the same rail draws as one floating card (the minimized UI), as tall as its content
+ * and no taller than the stack, its body scrolling; nothing for the caller to pass.
  */
 export const RailTop = (globalThis[Symbol.for('@kolkrabbi/kol-shell/RailTop')] ??= createContext(null))
+const RailFloating = (globalThis[Symbol.for('@kolkrabbi/kol-shell/RailFloating')] ??= createContext(false))
 
 export default function RightRail({ variant = 'editor', title, titleMenu, meta, actions, tabs, tab, onTab, children }) {
   const top = useContext(RailTop)
+  const floating = useContext(RailFloating)
   const phone = useMediaQuery('(max-width: 767px)')
   const editorHead = variant === 'editor' && (title || actions) && (
     <div className="border-t border-(--kol-ui-line) px-4 py-3 font-normal" data-rail-header data-rail-head>
@@ -33,6 +37,7 @@ export default function RightRail({ variant = 'editor', title, titleMenu, meta, 
     <Rail mode="docked"
       side="right"
       aria-label="Properties"
+      className={floating ? 'kol-overlay-surface h-auto! max-h-full rounded-[var(--kol-radius-12)] before:hidden' : ''}
       header={(top || editorHead || variant !== 'editor' || tabs) && (
         <>
           {top}
@@ -83,15 +88,27 @@ export function RightRailTop({ account, zoom, row, onPreview, onExport, preview 
   )
 }
 
+/**
+ * RailPillRight — The minimized UI's right stack. Over the canvas at its top right, 12 in, its top 12 inside the top
+ * ruler (the host sets `--kol-canvas-ruler`; EditorShell `docked rulers` does), its foot 12 above the canvas's. The
+ * `children` are the screen's right rail (an `EditorRightRail` under its `RailTop`), drawn whole as one floating card.
+ * Given `account`, `zoom` or `onPreview` it draws the old small pill instead, with `children` under it as given, until
+ * kol-fxr moves.
+ */
 export function RailPillRight({ account, zoom, onPreview, children }) {
+  const pill = account || zoom || onPreview
   return (
-    <div className="pointer-events-none absolute top-3 right-3 bottom-3 z-10 flex flex-col items-end gap-2 *:pointer-events-auto" data-rail-pill-stack="right">
-      <div className="kol-overlay-surface flex h-8 shrink-0 items-center gap-2 rounded-[var(--kol-radius-12)] bg-surface-secondary pr-1 pl-2" data-rail-pill="right">
-        {account}
-        {zoom}
-        <Button tone="ghost" onClick={onPreview}>Preview</Button>
-      </div>
-      {children}
+    <div className="pointer-events-none absolute top-[calc(var(--kol-canvas-ruler,0px)+--spacing(3))] right-3 bottom-3 z-10 flex flex-col items-end gap-2 *:pointer-events-auto" data-rail-pill-stack="right">
+      {pill ? (
+        <>
+          <div className="kol-overlay-surface flex h-8 shrink-0 items-center gap-2 rounded-[var(--kol-radius-12)] bg-surface-secondary pr-1 pl-2" data-rail-pill="right">
+            {account}
+            {zoom}
+            <Button tone="ghost" onClick={onPreview}>Preview</Button>
+          </div>
+          {children}
+        </>
+      ) : <RailFloating.Provider value>{children}</RailFloating.Provider>}
     </div>
   )
 }

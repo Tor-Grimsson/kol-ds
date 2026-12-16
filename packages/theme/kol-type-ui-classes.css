@@ -26,6 +26,7 @@
   --kol-ui-help-ink: var(--kol-oq-64);
   --kol-ui-meta-font: var(--kol-font-family-sans); --kol-ui-meta-text: var(--kol-ui-text); --kol-ui-meta-text-lh: var(--kol-ui-text-lh);
   --kol-ui-meta-weight: 450; --kol-ui-meta-text-ls: var(--kol-ui-text-ls); --kol-ui-meta-ink: var(--kol-oq-64);
+  --kol-ui-label-text: var(--kol-ui-text); --kol-ui-label-text-lh: var(--kol-ui-text-lh); --kol-ui-row-ink: var(--kol-surface-on-primary); --kol-label-case: none;
   --kol-hw-label-font: var(--kol-ui-label-font); --kol-hw-label-text: var(--kol-ui-text); --kol-hw-label-text-lh: 1; --kol-hw-label-weight: var(--kol-ui-label-weight, 500); --kol-hw-label-text-ls: var(--kol-ui-text-ls);
   --kol-hw-tip-font: var(--kol-ui-label-font); --kol-hw-tip-text: var(--kol-ui-text); --kol-hw-tip-text-lh: 1; --kol-hw-tip-weight: var(--kol-ui-label-weight, 500); --kol-hw-tip-text-ls: var(--kol-ui-text-ls);
   --kol-hw-head-font: var(--kol-ui-section-font); --kol-hw-head-text: var(--kol-ui-text); --kol-hw-head-text-lh: 1; --kol-hw-head-weight: var(--kol-ui-title-weight); --kol-hw-head-text-ls: var(--kol-ui-text-ls);

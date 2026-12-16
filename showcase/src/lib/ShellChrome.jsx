@@ -27,7 +27,7 @@ import { ROUNDS, roundHref } from '../pages/OpenQuestions.jsx'
 import useEmbed from './useEmbed.js'
 import { KolkrabbiWordmark, RailGlyph } from './marks.jsx'
 
-const FONT_OPTIONS = [{ value: 'tg-rot', label: 'TG Rot' }, { value: 'special-gothic', label: 'Special Gothic' }, { value: 'inter', label: 'Inter' }, { value: 'jetbrains-mono', label: 'JetBrains Mono' }, { value: 'malromur', label: 'Malromur' }]
+const FONT_OPTIONS = [{ value: 'tg-rot', label: 'TG Rot' }, { value: 'special-gothic', label: 'Special Gothic' }, { value: 'inter', label: 'Inter' }, { value: 'malromur', label: 'Malromur' }]
 function useFontMode() {
   const [font, setFont] = useState(() => document.documentElement.dataset.font ?? 'tg-rot')
   useEffect(() => {

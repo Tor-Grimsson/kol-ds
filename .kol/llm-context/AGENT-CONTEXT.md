@@ -9,7 +9,6 @@ The maintenance home + npm host + showcase for the KOL design system. See `ARCHI
 ## Later — user ideas, not scheduled
 
 - **When the old names are gone everywhere** (2026-12-15, plan-2026-12-15-folio-host-pages 4.4). Two follow-ups wait on tickets in other repos. (1) When all seven OldNamesIconMenuRow and ToneGreyFaintToPrimary receipts close (kol-atlas, kol-fxr, kol-hq, kol-mirror, kol-monitor), drop the old names from KOL: `Icon`, `MenuDropdownItem`, `ControlSection`, `tone="grey"`, `tone="faint"` (`docs/operations/01-release/04-retirements.md`). (2) When MarkdownPageComesToBranding closes and MarkdownPageFromStyleguide is settled, `MarkdownPage`'s research and site variants, `[data-markdown="research"]`, `[data-markdown="site"]` and `.kol-sheet` go to `_local/retired/`.
-- **Figma talk** (2026-12-13, parked on his word mid-build: "park for later, figma talk"). Nothing more said; open it when he does.
 - **Media preview's star and tags, redrawn** (2026-12-07, parked on his word: "this components is ugly and text too small"). Out of the preview pane in both skins (plan-2026-12-06-media-explorer-back 5.1); Get Info keeps the tags, the context menu keeps the favourite. They come back redrawn at the facts' text size.
 
 - **Finalise folio** (2026-12-06, parked on his word, its own session). His words: "I want to finalise folio so record in kol-website can finally get its shape". The `folio` theme is the base the website's record pages wait on; what is unfinished in folio is the first question of that session. Now planned: `plan-2026-12-06-folio-home.md` (DRAFT).
@@ -35,6 +34,10 @@ KOL Figma pages follow `~/.claude/skills/kol-figma/PAGE-SETUP.md` (the kol-figma
 
 **Figma, his ruling 2026-12-09:** grab from fxr's Figma file `fxr--kol` (`uaSKxmR49yOgWg9c3fTwpi`), do not draw from scratch; correct against the code. Open from that session: empty Media states, the Folio landing, the variable and component sync since 12-05 (`session-log/2026-12-09-figma-media-folio-workshop.md`). LAW: dropping checks never drops a law; a brief holds only what was talked about.
 
+## Current state (2026-12-16 — browse, landing and viewer, Figma caught up, minimized UI)
+
+Four plans closed and published (kol-theme 0.291.0, kol-component 0.452.0, kol-shell 0.172.0, kol-framework 0.86.0, kol-folio 0.13.0) (`session-log/2026-12-16-browse-landing-figma-minimized-ui.md`). The minimized editor follows Figma's (48 pill, right rail floats whole, 12 inside the rulers) but keeps Layers in view, his ruling; `RailFloat` retired. Figma library caught up and published. Open: Metric on Kolbox W3/W4, showcase deploy, the parked 651-components talk.
+
 ## Current state (2026-12-15 night — one search, Folio's switcher, a page for every app)
 
 Three plans built, checked once and published (kol-theme 0.288.0, kol-search 0.5.0, kol-markdown 0.2.2, kol-component 0.450.0, kol-shell 0.168.0, kol-workshop 0.59.0, kol-folio 0.10.0): `plan-2026-12-15-one-search.md`, `-folio-switcher.md`, `-showcase-noticed.md` (`session-log/2026-12-15-one-search-switcher-app-pages.md`). Search is one model per app (`docs/documentation/04-compositions/30-search-system.md`); every app place has a page in `docs/documentation/09-apps/`, held by the `app-pages` gate. Left: his look. Notes `OneSearch` filed to kol-fxr, kol-website, kol-monitor. `pnpm picture:families` is his to run, never an agent's step.
@@ -50,10 +53,6 @@ plan-2026-12-14-chess-home-dashboard built and browser-checked (`session-log/202
 ## Current state (2026-12-14 — chess in fxr's two rails, built without checks)
 
 plan-2026-12-14-database-on-fxr W7 is BUILT with no checks and no pictures, on his word: A and B are one frame (`apps/chess/src/screens/Frame.jsx`) and one set of screens; Overview is fxr's Home, every other screen has its own left rail and right rail, Settings is the window. kol-theme 0.286.0 published (FontClassesIgnoreSwitches closed). kol-component 0.448.0, kol-chess 0.18.0 and kol-dashboards 0.24.0 published. Spec: `docs/operations/07-apps-tier/12-chess-sitemap.md`.
-
-## Current state (2026-12-13 evening — effects page on one Style, rails matched, chess in apps)
-
-plan-2026-12-13-effects-page-and-rails is BUILT: the effects page draws the set Style only (hover for value, press to copy), every rail row has its own icon, chevrons at 12, the right rail wears the left's box, and kol-chess is rebuilt in `apps/chess` (`pnpm chess`, fixtures by default, live behind `src/brains/mode.js`). Published kol-theme 0.283.0, kol-workshop 0.58.0, kol-chess 0.15.0; 50 gates clean. Next: the chess talk in plan-2026-12-13-chess-into-apps. Log: `session-log/2026-12-13-effects-page-rails-chess-built.md`.
 
 ## Repo standup (2026-06-15)
 

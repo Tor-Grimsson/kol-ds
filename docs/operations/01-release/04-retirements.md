@@ -3,7 +3,7 @@ title: Retirements
 type: reference
 status: active
 created: 2026-08-26
-updated: 2026-12-13
+updated: 2026-12-16
 audience: internal
 description: Every shipped alias and when it drops
 tags:
@@ -225,7 +225,8 @@ plan-2026-11-29-one-set-fold W6: the theme words leave the names. Each old name 
 | ladder `oq-inverse` (16 tokens `--kol-oq-inverse-NN` and their `text-`, `bg-`, `border-` and hover classes; kol-theme `kol-inverse-aliases.css`) | theme | the plain `oq` ladder on a part that sets its own mode; a part that flips by itself mixes `--kol-surface-on-inverse` into `--kol-surface-inverse` (plan-2026-12-03-color-styles-and-ladders W1.3; kol-fxr and kol-monitor still use them) | 2026-12-03 |
 | ladder `fg-ab-inverse` (16 tokens `--kol-fg-ab-inverse-NN` and their `text-`, `bg-`, `border-` and hover classes; kol-theme `kol-inverse-aliases.css`) | theme | `fg-ab` on a part that sets its own mode (plan-2026-12-03-color-styles-and-ladders W1.3; kol-fxr and kol-monitor still use them) | 2026-12-03 |
 | ladder `oq-ab-inverse` (16 tokens `--kol-oq-ab-inverse-NN` and their `text-`, `bg-`, `border-` and hover classes; kol-theme `kol-inverse-aliases.css`) | theme | `oq-ab` on a part that sets its own mode (plan-2026-12-03-color-styles-and-ladders W1.3; kol-fxr and kol-monitor still use them) | 2026-12-03 |
-| faces `Right Grotesk`, `Right Grotesk Compact`, `-Narrow`, `-Tall`, `-Wide`, `-Spatial` and `-Tight` (98 `@font-face` blocks) and the old values of `--kol-font-family-sans-narrow`, `-compact`, `-tight`, `-neutral`, the Tailwind `--font-display`, `-text`, `-serif`, `-narrow` and the `kol-sans-display-01` and `.shell-wordmark-label` sizes; kol-theme `kol-typography-right-grotesk.css`, opt-in, imported by nothing, until **2027-01-02** | theme | Special Gothic: the same token names, now `'Special Gothic Narrow'` (75%), `'Special Gothic Compact'` (81.7%), `'Special Gothic Tight'` (75%), and Inter for `-neutral` (kol-theme 0.250.0, plan-2026-12-03-special-gothic-replaces-right-grotesk W2.1). A consumer that needs time imports the file after kol-theme and serves `/fonts/right-grotesk/` itself; this repo's copies are in `_local/retired/128-right-grotesk-fonts/` | 2026-12-03 |
+| font mode `data-font="jetbrains-mono"` and JetBrains Mono's `@font-face` in kol-theme; JetBrains as the mono's second choice | theme | none; the mono stack is `'TG Rot Mono', ui-monospace, monospace`, and an app that wants JetBrains loads it itself (fxr and kol-website's foundry already do) | 2026-12-15 |
+| faces `Right Grotesk`, `Right Grotesk Compact`, `-Narrow`, `-Tall`, `-Wide`, `-Spatial` and `-Tight` (98 `@font-face` blocks) and the old values of `--kol-font-family-sans-narrow`, `-compact`, `-tight`, `-neutral`, the Tailwind `--font-display`, `-text`, `-serif`, `-narrow` and the `kol-sans-display-01` and `.shell-wordmark-label` sizes; kol-theme `kol-typography-right-grotesk.css`, opt-in, imported by nothing; out early on 2026-12-15 on his word, with `public/fonts/right-grotesk/` (`_local/retired/222-right-grotesk/`) | theme | Special Gothic: the same token names, now `'Special Gothic Narrow'` (75%), `'Special Gothic Compact'` (81.7%), `'Special Gothic Tight'` (75%), and Inter for `-neutral` (kol-theme 0.250.0, plan-2026-12-03-special-gothic-replaces-right-grotesk W2.1). A consumer that needs time imports the file after kol-theme and serves `/fonts/right-grotesk/` itself; this repo's copies are in `_local/retired/128-right-grotesk-fonts/` | 2026-12-03 |
 
 ## Float names
 
@@ -332,6 +333,8 @@ Old names that gained a feature while already on the ledger. The rule (R4) is th
 
 ## History
 
+- 2026-12-16 — **Three float tokens retired** (kol-theme 0.291.0): `--kol-float-module-w`, `--kol-float-module-gap`, `--kol-float-collapsed-h`, read by nothing once `RailFloat` went; kept in `_local/retired/230-float-module-tokens/`.
+- 2026-12-16 — **`RailFloat` retired** (plan-2026-12-16-minimized-ui 3.1): kol-component drops the export and kol-shell the re-export, BREAKING (`RailHeader` stays). Against R2, on his ruling 2026-12-16: kol-foundry's typelab (`tg-tools/kol-typelab/src/pages/Workspace.jsx`) still imports it and stays pinned to kol-component 0.378.0, and no ticket goes there. Not an alias, so no row above. In `_local/retired/229-railfloat/`.
 - 2026-12-13 — **173 kol-theme names nothing used, removed** (plan-2026-12-13-shadows-and-effects W0): 69 old chess classes, the workshop `shell-*` and `docs-*` classes, the float and crumb tokens left from removed parts, the `.elevation-*` classes and the rest listed in `_local/retired/211-theme-unused/README.md`. No repo on the MBP read any of them (`pnpm validate:theme-unused`, which now keeps it that way). Not aliases, so no rows above; the class baseline was rewritten.
 - 2026-12-13 — **The Minimal Style removed** (plan-2026-12-13-status-colours-one-set W2): kol-theme's three `data-theme-variant="minimal"` blocks left `kol-color.css`; nothing in any repo set the Style. In `_local/retired/209-minimal-style/`. Not an alias, so no row above. Slider's `variant="minimal"` is a different thing and stays.
 - 2026-12-13 — **`variant="kolbox"` and `variant="folio"` dropped** (kol-fxr plan 99 W2, ticket NoVariantKolbox): kol-fxr's 315 uses moved to the job names, so no component checks either word: kol-component 0.442.0 and kol-shell 0.163.0, BREAKING. Their 48 prop rows left the table above; the pre-drop files are in `_local/retired/208-theme-word-alias/`. kol-website's foundry page (12 uses) moves by ticket before it bumps.

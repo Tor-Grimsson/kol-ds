@@ -34,7 +34,7 @@ export default function WorldMap({ rows, loading, onFilter, shapes = WORLD, unit
       {loading && !rows && <div className="absolute inset-0 flex items-center justify-center kol-helper-12 text-fg-48">Loading…</div>}
       {hover && (
         <div
-          className="absolute pointer-events-none bg-surface-primary border border-fg-08 rounded px-3 py-2 shadow-[var(--kol-shadow-float)] kol-helper-12 whitespace-nowrap"
+          className="absolute pointer-events-none bg-surface-primary border border-[color:var(--kol-kolbox-line,var(--kol-fg-08))] rounded px-3 py-2 shadow-[var(--kol-shadow-float)] kol-dash-text whitespace-nowrap"
           style={{ left: Math.min(hover.x + 14, (wrap.current?.clientWidth || 0) - 160), top: hover.y + 14 }}
         >
           <div className="text-fg-96">{hover.name}</div>

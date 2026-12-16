@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { PrintsGrid } from '@kolkrabbi/kol-store'
 
+export const frame = 800
+
 export const stage = 'full'
 
 const PRINTS = [

@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-framework
 
+## Unreleased — 2026-12-15
+
+- The `.kol-embla*` and `.kol-featured-carousel.is-full` rules left `kol-framework.css` for kol-theme (ticket CarouselRulesInTheme). The kol-theme floor is `>=0.290.0`, the version that carries them: bump kol-theme with kol-framework, or the carousels lose their look.
+
 ## 0.85.1 — 2026-12-13
 
 - Comments out: every comment the no-comments rule does not allow is gone (`docs/operations/11-development-rules/01-no-comments.md`); the code is unchanged.

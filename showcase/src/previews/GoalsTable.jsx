@@ -1,5 +1,7 @@
 import { GoalsTable } from '@kolkrabbi/kol-dashboards'
 
+export const frame = 300
+
 export const stage = 'md'
 
 const goals = [

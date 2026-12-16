@@ -36,7 +36,7 @@ export function CodeSection11({ sanity }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2" style={GRID}>
       <Sized id="c11-numbers" className="lg:col-span-2">
-        <Card className="h-full" title="Code" footRight={<><span>Measured</span><span className="text-fg-80">{REPO.measured}</span></>}>
+        <Card className="h-full" title="Code" footRight={<><span>Measured</span><span className="text-[var(--kol-ui-row-ink,var(--kol-fg-80))]">{REPO.measured}</span></>}>
           <StatTiles items={[
             { label: 'Components', value: n('components'), note: 'kol-ds-ui', color: C.blue },
             { label: 'Atoms', value: n('atoms'), note: 'kol-component', color: C.blue },
@@ -159,7 +159,7 @@ export function StorageSection11() {
         <Sized id="s11-stores">
           <Card className="h-full" tabs={stores.map((x) => ({ key: x.bucket, label: x.bucket }))} tab={cur.bucket} onTab={setTab}
             footLeft={cur.types.map((t, i) => <Key key={t.name} color={PALETTE[i % PALETTE.length]} label={t.name} value={formatB2Size(t.bytes)} />)}
-            footRight={<><span>{cur.provider}</span><span className="text-fg-80">{formatB2Size(cur.bytes)}</span></>}>
+            footRight={<><span>{cur.provider}</span><span className="text-[var(--kol-ui-row-ink,var(--kol-fg-80))]">{formatB2Size(cur.bytes)}</span></>}>
             <SegmentBar total={cur.bytes} segments={cur.types.map((t, i) => ({ key: t.name, value: t.bytes, color: PALETTE[i % PALETTE.length] }))} />
             <RankedList rows={cur.folders.slice(0, 12).map((f) => ({ key: f.name, label: f.name, value: f.bytes, display: formatB2Size(f.bytes), unit: 'bytes' }))} total={cur.bytes} column="Folder" valueLabel="Size" limit={12} />
           </Card>

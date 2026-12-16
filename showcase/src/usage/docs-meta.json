@@ -247,12 +247,6 @@
     ],
     "composes": []
   },
-  "RailFloat": {
-    "typeClasses": [],
-    "composes": [
-      "Header"
-    ]
-  },
   "OverlayGlassPanel": {
     "typeClasses": [],
     "composes": []
@@ -1191,6 +1185,7 @@
       "ContentMedia",
       "ContentText",
       "Button",
+      "IconToggle",
       "Tooltip",
       "IconGlyph"
     ]
@@ -1484,6 +1479,7 @@
       "OptionRow",
       "Menu",
       "PopoverLayer",
+      "Tooltip",
       "IconLoader"
     ]
   },
@@ -2037,7 +2033,8 @@
   "EditorShell": {
     "typeClasses": [],
     "composes": [
-      "Divider"
+      "Divider",
+      "RULER"
     ]
   },
   "GalleryCarousel": {
@@ -2967,6 +2964,7 @@
     "typeClasses": [],
     "composes": [
       "Button",
+      "IconToggle",
       "Tooltip",
       "IconGlyph"
     ]

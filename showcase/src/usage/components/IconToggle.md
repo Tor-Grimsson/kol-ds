@@ -8,7 +8,7 @@
 - **Real-world usages found:** 6 across 4 files in 3 apps
 - **Weighted inbound:** 13★ across 4 edges — 1×4★ · 3×3★
 - **Used in:** kol-branding, kol-fxr, kol-monitor
-- **Drawn by:** CompareGrid, FolderCard, LayerRow, TimelineDock, which reach kol-foundry
+- **Drawn by:** CompareGrid, ContentCard, FileTable, FolderCard, LayerRow, TimelineDock, which reach kol-atlas, kol-chess, kol-foundry, kol-hq, kol-mirror, kol-website
 
 ## Who depends on this
 

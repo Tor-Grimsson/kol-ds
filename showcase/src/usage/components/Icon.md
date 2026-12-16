@@ -4,8 +4,8 @@
 - **Category:** flat
 - **Family:** Core
 - **Tags:** `family/core` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-hq` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
-- **Real-world usages found:** 172 across 87 files in 9 apps
-- **Weighted inbound:** 284★ across 87 edges — 3×5★ · 17×4★ · 67×3★
+- **Real-world usages found:** 172 across 86 files in 9 apps
+- **Weighted inbound:** 281★ across 86 edges — 3×5★ · 17×4★ · 66×3★
 - **Used in:** kol-atlas, kol-branding, kol-chess, kol-foundry, kol-fxr, kol-hq, kol-mirror, kol-monitor, kol-website
 - **Drawn by:** ModuleAttenuator, ModuleQuadVCA, SettingsAccount
 
@@ -20,14 +20,14 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 5 | 3 | `kol-atlas/apps/website/src/site/docs/shell/LeftRail.jsx` |
 | 4 | 8 | `kol-monitor/src/pages/dev/ModuleDesignPage.jsx` |
 | 4 | 7 | `kol-atlas/apps/website/src/site/pages/Docs.jsx` |
+| 4 | 6 | `kol-fxr/src/editor/pages/Home.jsx` |
 | 4 | 5 | `kol-atlas/apps/website/src/site/dashboard/shell/TopRail.jsx` |
 | 4 | 5 | `kol-atlas/apps/website/src/site/docs/blocks/Blocks.jsx` |
-| 4 | 5 | `kol-fxr/src/editor/pages/Home.jsx` |
 | 4 | 5 | `kol-mirror/src/components/hall-of-mirrors/RecorderUnit.jsx` |
 | 4 | 4 | `kol-atlas/apps/website/src/site/dashboard/Overview.jsx` |
 | 4 | 4 | `kol-atlas/apps/website/src/site/dashboard/layouts.jsx` |
 | 4 | 4 | `kol-atlas/apps/website/src/site/dashboard/parts.jsx` |
-| … | | _75 more_ |
+| … | | _74 more_ |
 
 ## Import
 

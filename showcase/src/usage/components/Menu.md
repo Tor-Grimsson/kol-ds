@@ -7,7 +7,7 @@
 - **Real-world usages found:** 37 across 30 files in 4 apps
 - **Weighted inbound:** 93★ across 30 edges — 3×4★ · 27×3★
 - **Used in:** kol-atlas, kol-branding, kol-foundry, kol-fxr
-- **Drawn by:** AccountMenu, AppFloatNav, ButtonSplit, Card, CatalogSearch, CommandPalette, ContextMenu, DeckScreenChrome, DocumentHeader, Dropdown, HomeRail, InputMode and 28 more, which reach kol-chess, kol-hq, kol-mirror, kol-monitor, kol-website
+- **Drawn by:** AccountMenu, AppFloatNav, BrowseBar, BrowseControls, ButtonSplit, Card, CatalogSearch, CommandPalette, ContextMenu, DeckScreenChrome, DocumentHeader, Dropdown and 30 more, which reach kol-chess, kol-hq, kol-mirror, kol-monitor, kol-website
 
 ## Who depends on this
 

@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Button } from '@kolkrabbi/kol-component'
 import { HubHome } from '@kolkrabbi/kol-shell'
 
+export const frame = 720
+
 export const stage = 'full'
 
 const IMG = (h) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="hsl(${h} 25% 50%)"/></svg>`)

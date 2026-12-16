@@ -1,5 +1,7 @@
 import { TiltBento } from '@kolkrabbi/kol-component'
 
+export const frame = 380
+
 export const stage = 'lg'
 
 const photo = (a, b) =>

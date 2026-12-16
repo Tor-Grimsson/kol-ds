@@ -16,7 +16,7 @@ export const PAGES = [
   'AppShell', 'CatalogHome', 'CatalogPage', 'CatalogSearch', 'CategoryPage', 'CategoryScreen', 'ChessAnalysisLayout', 'DocPage',
   'DocsCopyPage', 'DocsHome', 'EditorShell', 'EffectScreen', 'EntryScreen', 'HubHome', 'Layout', 'MarkdownPage',
   'MobileScreen', 'ModuleLayout', 'PageLayout', 'PageShell', 'RailLayout', 'ReaderPage', 'SearchPage', 'ShellLayout',
-  'SiteLayout', 'SourceScreen', 'WebsiteLayout',
+  'SignInPage', 'SiteLayout', 'SourceScreen', 'WebsiteLayout',
 ]
 
 const noUI = new Set(NO_UI), pages = new Set(PAGES), aliases = new Set(DEPRECATED)

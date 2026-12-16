@@ -1,5 +1,24 @@
 # @kolkrabbi/kol-shell
 
+## 0.172.0 — 2026-12-16
+
+- **BREAKING:** `RailFloat` is no longer re-exported (kol-component retired it, plan-2026-12-16-minimized-ui 3.1); `RailHeader` stays. Needs kol-component unreleased.
+- `RailPillRight` holds the right rail whole (plan-2026-12-16-minimized-ui 2.2): its `children`, the screen's `EditorRightRail` under its `RailTop`, draw as one floating card at radius 12, as tall as their content and no taller than the canvas less 12 top and foot, the body scrolling; its top 12 inside the top ruler (`--kol-canvas-ruler`, set by kol-component's `EditorShell docked rulers`). Given `account`, `zoom` or `onPreview` it draws the old small pill with the children under it, so kol-fxr draws as before until it moves. Needs kol-component unreleased.
+- `AppLanding`: the header and the hero fill the first screen, the hero centred in what the header leaves (`min-h-[calc(100dvh-4rem)]` under the 64 header); the screens and the footer follow on scroll. The 1200 width stays. The hero picture is capped to the height the screen leaves (32dvh on a phone), so the header and hero fit one screen at 1440×900 and 390×844.
+
+## 0.170.0 — 2026-12-15
+
+- **`BrowseControls` and `BrowseBar`**: one set of browse controls (plan-2026-12-15-browse-alignment 1.1). `BrowseControls` draws a filled Dropdown per filter, the sort Dropdown with its Sort by and Order groups, and the grid or list switch on its track, from data only: `filters` `[{ id, label, value, options, onChange }]`, `sort` `{ value, options, onChange, dir, orders, onDir }`, `view`, `onView`. No size, tone or variant: the look is KOL's. `BrowseBar` is the 24 row over a listing, a `lead` or a `count` at the left and the controls at the right.
+- `CatalogHome` takes `controls`, the head's right as data (a `BrowseBar` in the list row, `BrowseControls` in the title row); `filters` stays until kol-fxr moves. `CatalogSearch`'s filters, sort and switch and `CatalogLibrary`'s switch come from the same part, so the Dropdowns are filled everywhere and the switch is the track (1.2).
+- **`BrowserTopBar`**: the 49 high bar over a browser page, from kol-fxr's (`crumbs`, `lead`, `nav`, `actions`, the breadcrumb `size="lg"`) (1.4).
+- **`useThemeAction()`**: the light and dark toggle as `{ icon, label, onClick }` from kol-framework's `useTheme`, for `HomeRail headAction` (2.1).
+- **`AppLanding` is the signed-out landing** (plan-2026-12-15-browse-alignment W5, ticket SignedOutLanding): the hero is a `SectionSplit` with one large `picture` (new prop) beside the words, under them on a phone; it draws one action, the one marked `primary`, as `Button variant="accent"` on a desk as on a phone, and never one that repeats `headerAction`'s label, so Sign in shows once. The `stills` sit in a `Carousel`, one screen large with the next showing, arrows and drag. The page scrolls; it was locked to one screen. `DemoBar` is unchanged.
+- `HubSettingsRail frame="window"`: the Account tab drops its `px-4` as Settings does, so its sections reach the window's edges and line up with Settings (ticket SettingsAccountTabInset). Shortcuts, About and Docs keep it.
+
+## 0.169.0 — 2026-12-15
+
+- **One sign-in** (SignInProtocol, kol-website; the protocol is `docs/documentation/04-compositions/31-sign-in.md`). `SignInPage`: a locked app's full-screen sign-in on `AccountForm`, in the app's theme; it reads `?next=`, signs in through the account connection, shows errors in the form and returns only to `next` when `safeNext` allows it. `safeNext(next, allow, fallback)`: a same-origin path, or a URL on this origin or one in `allow`, else the fallback. `useSession(connection)`: `session`, `signIn`, `signOut` (awaits the server; on failure sets `error` and answers false, no reload), `lapse()` (through the app's sign-in and back) and `refresh`. The connection is `{ session(), signIn(values), signOut(), signInUrl(next) }`, which kol-media-client 0.8.0 matches.
+
 ## 0.168.0 — 2026-12-15
 
 - **`CatalogSearch`**: the results of a search, for every app (plan-2026-12-15-one-search). Tabs with counts, filters that fold when they do not fit, the order, grid or list, a place searched alone, and the empty, loading and failed states. kol-component's `useSearch` fills it. Needs kol-component 0.450.0 and kol-theme 0.288.0.

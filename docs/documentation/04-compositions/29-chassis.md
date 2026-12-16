@@ -3,7 +3,7 @@ title: Chassis
 type: reference
 status: active
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 description: The app frame that began in fxr
 aliases:
   - chassis
@@ -31,6 +31,7 @@ related:
   - "[[../00-overview/05-names|names]]"
   - "[[30-search-system|Search system]]"
   - "[[../09-apps/INDEX|Apps]]"
+  - "[[31-sign-in|Sign-in]]"
 ---
 
 # Chassis
@@ -48,8 +49,9 @@ fxr is the origin (ARCHITECTURE §12). Its files are under `kol-fxr/src/editor/`
 | Region | What it is for | What goes in | What never does | KOL part | fxr's file |
 |---|---|---|---|---|---|
 | Home | The app's file system, its first screen | Every file and every place in the app | The switcher, a tool, a setting | `CatalogHome` (kol-shell), on `CatalogPage browser` | `pages/Home.jsx` |
-| Home rail | Getting to a place | The title as the main menu, the search field, the places, Settings last, Starred, the account at the foot | A second rail beside it, a control that changes the page | `HomeRail` (kol-component) | `pages/Home.jsx` |
-| Top bar | Where you are, and making a new file | Back, Forward, the path, the create buttons, a field that searches this place alone | Filters, settings, a search of everything | `CatalogHome`'s `topBar` | `home/BrowserTopBar.jsx` |
+| Home rail | Getting to a place | The title as the main menu, the search field, the places, Settings last, Starred, the account at the foot, the theme toggle at the head's right (`useThemeAction`, kol-shell) | A second rail beside it, a control that changes the page | `HomeRail` (kol-component) | `pages/Home.jsx` |
+| Top bar | Where you are, and making a new file | Back, Forward, the path, the create buttons, a field that searches this place alone | Filters, settings, a search of everything | `BrowserTopBar` (kol-shell), as `CatalogHome`'s `topBar` | `home/BrowserTopBar.jsx` |
+| List row | Narrowing and ordering what Home lists | The count or the tabs at the left; the app's filters, the sort, grid or list at the right | A search field, a create button | `BrowseBar`, `BrowseControls` (kol-shell), as `CatalogHome`'s `controls` | `pages/Home.jsx` |
 | Switcher | Moving between screens outside Home | The main menu's mark, File and Home or, in an app with pages, Home and those pages, the screen's own tools, Settings at the foot | Files, shelves, labels, anything on Home or under 768 | `RailSwitcher` (kol-component) | `KolboxView.jsx`, `nav/spaces.js` |
 | Left rail | Where you are in the file | The file's name and menu, its pages, layers or chapters | A setting for the selection | `LeftRail`, `Rail mode="docked"` (kol-component) | `ui/LeftRail.jsx` |
 | Canvas | The work itself | The document, the board, the player | Permanent controls; they go in a rail or the dock | `EditorShell`'s `children` (kol-component) | `pages/Editor.jsx` |
@@ -60,6 +62,8 @@ fxr is the origin (ARCHITECTURE §12). Its files are under `kol-fxr/src/editor/`
 | Windows | Work that floats over a live canvas | Settings, shortcuts, one effect, one generator | An address; a window is never a page | `HubSettingsRail frame="window"`, `ShortcutsOverlay`, `PopoverPanel` | `shell/windows/WindowSettings.jsx` |
 | Main menu | Every command, from the mark | Home, Actions, the screen's own menus, Settings | A row that repeats the rail beside it | `Menu`, `MenuTrigger` (kol-component) | `ui/MenuMain.jsx` |
 | Phone | The same app under 768 | Home's rail over its list; a bottom bar in place of the switcher | The switcher, two rails side by side | `AppFloatNav` (kol-shell) | `app/PhoneNav.jsx`, `app/GateNarrow.jsx` |
+| Signed out | What an open app shows before sign-in | The app's mark and name, Sign in once, a hero with one picture and one action, the header and the hero filling the first screen, the app's screens to step through below | The app itself, a second Sign in | `AppLanding` and `DemoBar` (kol-shell) | `landing/Landing.jsx` |
+| Sign in | Getting in | A locked app's full page or an open app's window, over one account connection | A password in `modal.prompt` | `SignInPage`, `WindowSignIn`, `useSession` (kol-shell): [[31-sign-in\|Sign-in]] | `app/WindowSignIn.jsx` |
 
 ## The flow
 
@@ -197,7 +201,7 @@ top rail: its file is in `kol-ds-ui-retired-001-122-2026-12-03.zip/retired/024-r
 | The left rail's top | The file name (its split button and menu) and the Minimize UI toggle | `ui/LeftRail.jsx`, `pages/Editor.jsx` |
 | The right rail's top | Row one the account, Preview and Export; row two the zoom at the right | `ui/RightRail.jsx` (`RightRailTop`, through `RailTop`) |
 | Docked | RailSwitcher, both rails at the edges, the dock | `app/chrome.js` `ui: 'docked'` |
-| Undocked (Minimize UI, ⇧⌘§) | Two pills over the canvas, the canvas edge to edge, the dock stays: left `RailPill` (the mark opens the main menu, the file name, the toggle that docks again), right `RailPillRight` (account, zoom, Preview). Under them the parts chosen in View › Panels float (Pages, Layers, Properties); docking shows everything, undocking brings the same choice back | `ui/LeftRail.jsx`, `ui/RightRail.jsx` |
+| Undocked (Minimize UI, ⇧⌘§) | As Figma's minimized UI (plan-2026-12-16-minimized-ui W2, KOL's parts; kol-fxr draws the older form until its ticket): the canvas edge to edge, the dock stays. Left, `RailPill`, 48 high at radius 12 (the mark opens the main menu, the file name, the toggle that docks again), with `LeftRail float`'s Pages and Layers pieces under it: KOL keeps Layers in view, where Figma floats none (his ruling 2026-12-16). Right, `RailPillRight` holding the screen's `EditorRightRail` whole as one floating card at radius 12: the rail's top (account, play, Export; Design and Prototype with the zoom), the selection's header, its sections; as tall as its content, at most the canvas less 12 top and foot, the body scrolling; its top level with the pill's. Both stacks sit 12 inside the rulers when they show and 12 from the canvas's edge when not: `EditorShell docked rulers` sets `--kol-canvas-ruler` (18) on the canvas, which they read. The dock stays 12 from the foot; there is no bottom ruler | kol-component `organisms/LeftRail.jsx`, `utilities/EditorShell.jsx`; kol-shell `RightRail.jsx` |
 | Hidden (Show/Hide UI, §) | The canvas alone; the key returns to the state it was pressed in | `app/chrome.js` |
 | Minimize left navigation bar (`\`) | RailSwitcher goes on every screen, the left rail moves to the edge; on the editor the mark then stands before the file name. In kolbox the rails' own key is ⇧\ (the editor's left rail, Labs' rails, Home's rail) | View menu, `app/chrome.js` `useSwitcherKey` |
 | Media | Opens from the main menu, the Library on its MEDIA tab: the host's media client, or the editor's sample library with its one line | kol-fxr `src/editor/pages/Library.jsx`, `app/sampleMedia.js` |

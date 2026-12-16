@@ -3,10 +3,10 @@
 - **Package:** `@kolkrabbi/kol-framework`
 - **Category:** framework
 - **Family:** Website
-- **Tags:** `family/website` `used-by/kol-branding` `used-by/kol-website`
-- **Real-world usages found:** 6 across 6 files in 2 apps
-- **Weighted inbound:** 18★ across 6 edges — 6×3★
-- **Used in:** kol-branding, kol-website
+- **Tags:** `family/website` `used-by/kol-branding`
+- **Real-world usages found:** 5 across 5 files in 1 apps
+- **Weighted inbound:** 15★ across 5 edges — 5×3★
+- **Used in:** kol-branding
 
 ## Who depends on this
 
@@ -19,7 +19,6 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-branding/apps/brand/src/hub/App.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/sections/App.jsx` |
 | 3 | 1 | `kol-branding/apps/site/src/App.jsx` |
-| 3 | 1 | `kol-website/apps/record/src/App.jsx` |
 
 ## Import
 
@@ -33,12 +32,6 @@ From `kol-branding/apps/brand/src/App.jsx`:
 
 ```jsx
 <SiteLayout navTree={NAV} sideNav={{ footer: false }} pageWash="var(--kol-fg-02)" />
-```
-
-From `kol-website/apps/record/src/App.jsx`:
-
-```jsx
-<SiteLayout navTree={NAV_TREE} pageWash={pathname === '/' ? undefined : 'var(--kol-fg-02)'} bare />
 ```
 
 From `kol-branding/apps/brand/src/document/App.jsx`:
@@ -57,4 +50,10 @@ From `kol-branding/apps/brand/src/sections/App.jsx`:
 
 ```jsx
 <SiteLayout navTree={NAV} pageWash="var(--kol-fg-02)" />
+```
+
+From `kol-branding/apps/site/src/App.jsx`:
+
+```jsx
+<SiteLayout navTree={NAV_TREE} sideNav={{ isActive: isRowActive(pathname), footer: false }} pageWash={pathname === '/' ? undefined : 'var(--kol-fg-02)'} />
 ```

@@ -7,7 +7,7 @@
 - **Real-world usages found:** 0 across 0 files in 0 apps
 - **Weighted inbound:** 0★ across 0 edges
 - **Used in:** — (no consumer usage found)
-- **Drawn by:** GalleryCarousel, which reach kol-website
+- **Drawn by:** AppLanding, DemoBar, GalleryCarousel, which reach kol-fxr, kol-website
 
 ## Import
 

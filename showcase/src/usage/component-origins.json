@@ -499,6 +499,11 @@
     "source": "kol-website/apps/record/src/App.jsx (ResumeProvider, /resume routes)",
     "date": null
   },
+  "FolioDashboard": {
+    "repo": "kol-ds-ui",
+    "source": "kol-ds-ui/apps/folio/src/fixture/dashboard.jsx#L1-L59 (layout) · kol-website/apps/record/src/pages/Dashboard.jsx (the copy on real data)",
+    "date": null
+  },
   "FontFolderNaming": {
     "repo": "kol-website",
     "source": "kol-website — public/fonts restructure 2026-08-14",

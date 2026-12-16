@@ -3,12 +3,12 @@
 - **Package:** `@kolkrabbi/kol-component`
 - **Category:** atoms
 - **Family:** Editor
-- **Tags:** `family/editor` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-fxr` `used-by/kol-mirror` `used-by/kol-website`
+- **Tags:** `family/editor` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-mirror` `used-by/kol-website`
 - **Origin:** `kol-fxr/src/editor/home/RailFile.jsx#L19-L24`
-- **Real-world usages found:** 45 across 32 files in 6 apps
-- **Weighted inbound:** 100★ across 32 edges — 4×4★ · 28×3★
-- **Used in:** kol-atlas, kol-branding, kol-chess, kol-fxr, kol-mirror, kol-website
-- **Drawn by:** AppItemMenuProvider, CommandOverlay, ContentFilters, ContentText, ControlSection, DocFrontmatter, DocsFrontmatter, ExhibitLinkCard, InspectorSection, LabeledControlSection, MarkdownPage, MediaInspector and 25 more, which reach kol-foundry, kol-hq, kol-monitor
+- **Real-world usages found:** 43 across 30 files in 5 apps
+- **Weighted inbound:** 94★ across 30 edges — 4×4★ · 26×3★
+- **Used in:** kol-atlas, kol-branding, kol-chess, kol-mirror, kol-website
+- **Drawn by:** AppItemMenuProvider, CommandOverlay, ContentFilters, ContentText, ControlSection, DocFrontmatter, DocsFrontmatter, ExhibitLinkCard, InspectorSection, LabeledControlSection, MarkdownPage, MediaInspector and 24 more, which reach kol-foundry, kol-fxr, kol-hq, kol-monitor
 
 ## Who depends on this
 
@@ -28,7 +28,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-atlas/apps/website/src/site/components/Wide.jsx` |
 | 3 | 1 | `kol-atlas/apps/website/src/site/pages/Backups.jsx` |
 | 3 | 1 | `kol-atlas/apps/website/src/site/pages/Parts.jsx` |
-| … | | _20 more_ |
+| … | | _18 more_ |
 
 ## Import
 

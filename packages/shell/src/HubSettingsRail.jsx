@@ -143,7 +143,7 @@ export default function HubSettingsRail({ open, onClose, title = 'Settings', sec
       footer={<div className="flex w-full items-center gap-2">{foot}<span className="ml-auto"><Tooltip label="Reset to defaults"><Button iconOnly="refresh" aria-label="Reset to defaults" onClick={reset} /></Tooltip></span></div>}
     >
       {tabs.length > 1 && <div className="shrink-0 px-4 pb-2"><TabsRow variant="track" tabs={tabs.map((t) => ({ value: t.id, label: t.label }))} value={tab} onChange={setTab} className="w-full [&>button]:flex-1" ariaLabel="Settings tabs" /></div>}
-      <div className={`min-h-0 flex-1 overflow-y-auto pb-4 ${tab === 'settings' ? '' : 'px-4'}`} data-settings-window={tab}>{body}</div>
+      <div className={`min-h-0 flex-1 overflow-y-auto pb-4 ${tab === 'settings' || tab === 'account' ? '' : 'px-4'}`} data-settings-window={tab}>{body}</div>
     </ModalDialog>
   )
 

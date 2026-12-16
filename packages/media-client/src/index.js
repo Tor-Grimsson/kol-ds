@@ -117,13 +117,15 @@ export function createMediaClient({
     } catch { signedIn = false }
     return { signedIn }
   }
-  async function signIn(password) {
-    const res = await login({ method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password }) })
+  async function signIn(values) {
+    const { password, email } = typeof values === 'string' ? { password: values } : values ?? {}
+    const res = await login({ method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(email ? { email, password } : { password }) })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     return session()
   }
   async function signOut() {
-    await login({ method: 'DELETE' })
+    const res = await login({ method: 'DELETE' })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
     signedIn = false
     return { signedIn }
   }

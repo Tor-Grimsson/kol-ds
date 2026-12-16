@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { Breadcrumb, Button, CommandOverlay, ContentCard, HomeRail, Input, useSearch } from '@kolkrabbi/kol-component'
-import { CatalogPage, CatalogSearch, useStyle } from '@kolkrabbi/kol-shell'
+import { Button, CommandOverlay, ContentCard, HomeRail, Input, useSearch } from '@kolkrabbi/kol-component'
+import { BrowserTopBar, CatalogPage, CatalogSearch, useStyle } from '@kolkrabbi/kol-shell'
 import { CASES, STATE_NOTE, closed, serverOf } from './data.js'
 
 const BASE = '/app/search'
@@ -44,12 +44,11 @@ function Screen({ id, onCase }) {
           items={places.map((p) => ({ id: String(p.id), icon: p.icon, label: p.label, selected: !s.open && (scope?.id ?? null) === p.id, onClick: () => goPlace(p.id) }))}
           groups={[{ id: 'cases', label: 'Cases', items: Object.entries(CASES).map(([k, c]) => ({ id: k, icon: 'layout', label: c.label, selected: k === id, onClick: () => onCase(k) })) }]} />
       }>
-        <header className="flex h-[49px] shrink-0 items-center gap-4 px-8 max-md:px-4" data-browser-top-bar>
-          <Breadcrumb items={[...(scope ? [scope.label] : []), s.open ? 'Search results' : scope ? 'Files' : 'Recents']} className="min-w-0 flex-1" />
+        <BrowserTopBar crumbs={[...(scope ? [scope.label] : []), s.open ? 'Search results' : scope ? 'Files' : 'Recents']} actions={<>
           {opened && <span className="kol-ui-help truncate" role="status" data-search-opened>Opened {opened}</span>}
           <Button size="sm" onClick={() => setCommand(true)}>⌘K</Button>
           {scope && <Input size="md" preset="rail" iconLeft="search" placeholder={`Search ${scope.label}`} aria-label={`Search ${scope.label}`} className="kol-search-field w-72 max-md:w-40" {...here.bar} />}
-        </header>
+        </>} />
         {s.open
           ? <CatalogSearch {...s.results} card={card} onOpen={open}
               related={scope?.id === 'community' ? [{ id: 'a', label: 'Website templates', icon: 'folder', onClick: () => {} }, { id: 'b', label: 'Software development', icon: 'folder', onClick: () => {} }] : []} relatedLabel="Explore related collections"

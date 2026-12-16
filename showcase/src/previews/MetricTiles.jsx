@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { MetricTiles, ChangeBadge } from '@kolkrabbi/kol-dashboards'
 
+export const frame = 440
+
 export const stage = 'lg'
 
 const items = [

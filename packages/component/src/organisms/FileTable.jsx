@@ -1,4 +1,5 @@
 import Button from '../atoms/Button.jsx'
+import IconToggle from '../atoms/IconToggle.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
 import { fileAgo } from '../molecules/ContentCard.jsx'
@@ -21,7 +22,9 @@ import useMediaQuery from '../hooks/useMediaQuery.js'
  *                               glyph name or a drawn node (a kind's tile), `iconColor` the glyph's ink (a folder's)
  * @param {'modified'|'created'|'name'} [sort]  the sorted column's name in the ink with its arrow
  * @param {Function} [onOpen]    (file) on a double click or Enter
- * @param {Function} [onStar]    (file) the star, lit while `file.starred`; absent, the column is empty
+ * @param {Function} [onStar]    (file) the star, FolderCard's: hidden at rest, the outline on row hover and focus (always
+ *                               where there is no hover), `star-solid` in the secondary accent while `file.starred`;
+ *                               absent, the column is empty
  * @param {Function} [onSettings] (file) the cog; with it or `onRemove`, the Size column, and the actions gutter (with
  *                               `onMenu` too, the gutter on a coarse pointer only)
  * @param {Function} [onRemove]  (file) the trash
@@ -63,11 +66,11 @@ function FileTableRow({ file, onOpen, size = false, actions = false, onStar, onS
       onDoubleClick={() => onOpen?.(file)}
       onKeyDown={(e) => { if (e.key === 'Enter' && e.target === e.currentTarget) onOpen?.(file) }}
       onContextMenu={onMenu ? (e) => { e.preventDefault(); onMenu(file, e) } : undefined}
-      className={`kol-table-row ${colsOf(size, actions)} h-12 shrink-0 cursor-default rounded-(--kol-radius-4) outline-none`}
+      className={`kol-table-row group ${colsOf(size, actions)} h-12 shrink-0 cursor-default rounded-(--kol-radius-4) outline-none`}
       data-file-row={file.id}
     >
       <span role="cell" className="flex items-center justify-center">
-        {onStar && <Tooltip label={file.starred ? 'Unstar' : 'Star'}><Button iconOnly="star" aria-label="Star" pressed={!!file.starred} onClick={stop(onStar)} onDoubleClick={(e) => e.stopPropagation()} /></Tooltip>}
+        {onStar && <IconToggle icon="star" iconOn="star-solid" label="Star" title={file.starred ? 'Unstar' : 'Star'} tone="accent" accent="secondary" pressed={!!file.starred} onChange={() => onStar(file)} onDoubleClick={(e) => e.stopPropagation()} className={file.starred ? '' : 'invisible group-hover:visible group-focus-within:visible [@media(hover:none)]:visible'} />}
       </span>
       <span role="cell" className="flex min-w-0 items-center gap-3 pl-2">
         {file.icon != null && typeof file.icon !== 'string' ? file.icon

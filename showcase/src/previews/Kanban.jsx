@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Button, Kanban, StatusChip, formatAge } from '@kolkrabbi/kol-component'
 
+export const frame = 760
+
 export const stage = 'full'
 
 const COLUMNS = [

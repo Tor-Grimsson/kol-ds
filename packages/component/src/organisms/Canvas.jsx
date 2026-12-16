@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { CanvasZoomContext } from '../hooks/canvasZoom.js'
-import { useCanvasViewport, useFps, zoomAt } from '../hooks/canvasViewport.js'
+import { useCanvasViewport, useFps, zoomAt, RULER } from '../hooks/canvasViewport.js'
 import { Tooltip } from '../utilities/Popover.jsx'
 import Button from '../atoms/Button.jsx'
 
@@ -457,7 +457,6 @@ export function PanZoomViewport({
   )
 }
 
-const RULER = 18
 const RULER_STEPS = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000]
 
 export function niceStep(pxPer, target = 80) {
@@ -651,7 +650,7 @@ export function CanvasRuler({ containerRef, virtualWidth = CANVAS_VIRTUAL_W, dis
   const labelStyle  = { fontFamily: 'var(--kol-font-family-sans)', fontSize: 10 }
   const label = (k) => Math.round(k * minor)
   const plain = variant === 'plain'
-  const bar = plain ? 'kol-canvas-ruler--plain' : undefined
+  const bar = plain ? 'kol-canvas-ruler--plain' : 'bg-[var(--kol-ui-ruler-ground,var(--kol-surface-secondary))]'
 
   return (
     <>

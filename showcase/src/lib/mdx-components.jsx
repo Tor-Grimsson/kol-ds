@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { DocSection, DocTable } from '@kolkrabbi/kol-workshop'
 import { CodeBlock } from '@kolkrabbi/kol-component'
 import { MarkdownTable } from '@kolkrabbi/kol-framework/src/MarkdownBody.jsx'
-import PreviewCard from './PreviewCard.jsx'
+import PreviewSwitch from './PreviewSwitch.jsx'
 import { PREVIEWS } from './previews-registry.js'
 import API_GEN from '../usage/api-tables.json'
 import { mergeApi, InstallBlock } from './component-page-parts.jsx'
@@ -37,7 +37,7 @@ export function Preview({ name, minH }) {
       </div>
     )
   }
-  return <PreviewCard entry={entry} {...(minH ? { minH } : {})} />
+  return <PreviewSwitch entry={entry} {...(minH ? { minH } : {})} />
 }
 
 /**
@@ -84,7 +84,7 @@ export function Parts({ name }) {
         <div key={m.name} className="flex flex-col gap-3">
           <h3 id={slug(m.name)} className="kol-sans-heading-05 text-emphasis scroll-mt-20">{m.name}</h3>
           {m.description && <p className="kol-sans-body-02 text-body">{m.description}</p>}
-          {PREVIEWS[m.name] && <PreviewCard entry={PREVIEWS[m.name]} />}
+          {PREVIEWS[m.name] && <PreviewSwitch entry={PREVIEWS[m.name]} />}
         </div>
       ))}
     </>

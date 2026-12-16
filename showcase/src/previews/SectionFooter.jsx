@@ -1,5 +1,7 @@
 import { SectionFooter, IconFrame, Dropdown } from '@kolkrabbi/kol-component'
 
+export const frame = 200
+
 export const stage = 'full'
 
 export default function SectionFooterPreview() {

@@ -1,5 +1,7 @@
 import { NewsletterBand } from '@kolkrabbi/kol-component'
 
+export const frame = 420
+
 export const stage = 'full'
 
 export default function NewsletterBandPreview() {

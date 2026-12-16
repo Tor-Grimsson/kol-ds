@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-media-client
 
+## 0.8.0 — 2026-12-15
+
+- **The account connection** (SignInProtocol, kol-website): the client is the shape every app hands its shell, `{ session(), signIn(values), signOut(), signInUrl(next) }` (`docs/documentation/04-compositions/31-sign-in.md`). `signIn` takes the form's values, `{ password }` with `email` passed through when present; a bare string is still a password. `signOut()` throws on a non-OK answer instead of swallowing it, so the app can say so and not reload.
+
 ## 0.7.1 — 2026-12-13
 
 - Comments out: every comment the no-comments rule does not allow is gone (`docs/operations/11-development-rules/01-no-comments.md`); the code is unchanged.

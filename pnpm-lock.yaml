@@ -690,6 +690,9 @@ importers:
       '@kolkrabbi/kol-component':
         specifier: workspace:^
         version: link:../component
+      '@kolkrabbi/kol-dashboards':
+        specifier: workspace:^
+        version: link:../dashboards
       '@kolkrabbi/kol-framework':
         specifier: workspace:^
         version: link:../framework

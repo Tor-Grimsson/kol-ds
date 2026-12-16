@@ -29,7 +29,7 @@ A preview is `showcase/src/previews/<Name>.jsx`; the file name registers it (`sh
 | `variants`, `tones`, `sizes`, `aligns`, `states` | String arrays; each becomes a column of the card's one picker and arrives as a prop. |
 | `props` | Any other look prop as data, `{ type: ['mono', 'sans'] }`, or a function of the picked variant returning that (null leaves a column out); each key is a column too and arrives under its own name. Tabs Row uses it. |
 | `stage` | `hug`, `sm`, `md`, `lg` or `full`: how the card lays the preview out (`lib/PreviewStage.jsx`). |
-| `frame` | A page-sized part previews in an iframe on its own route; a number sets its height. |
+| `frame` | A layout part with a mobile version, from a card or a rail to a whole page, previews in BlockViewer (`lib/BlockViewer.jsx`): desktop, tablet and phone widths, the drag handle and the open button, the iframe on `/components/preview/:name`. The number is the frame's height, as tall as the part needs. The picked axes, Show all (`all`) and the Background (`ground`) ride in the frame's address; an `sm`, `md` or `lg` stage draws as a padded column in the frame, `hug` and `full` draw bare. `lib/PreviewSwitch.jsx` holds the rule: `frame` goes to BlockViewer, every other preview to PreviewCard. |
 | `Card` | A slim single instance the Components index and Home prefer. |
 
 The card's Background column sets the ground behind the preview, Primary at first; the `#` field beside it takes a typed hex. The last pick is kept in `localStorage` as `kol-showcase-preview-ground`.

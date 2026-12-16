@@ -1,5 +1,16 @@
 # @kolkrabbi/kol-component
 
+## 0.452.0 — 2026-12-16
+
+- **BREAKING:** `RailFloat` is retired (plan-2026-12-16-minimized-ui 3.1): the export and its file are gone; nothing in this repo drew it. kol-foundry's typelab stays on 0.378.0 (his ruling 2026-12-16).
+- The minimized UI as Figma draws it (plan-2026-12-16-minimized-ui W2). `RailPill` is 48 high (was 32), its mark the lg control (32), still at radius 12. `LeftRail float` still draws its Pages, Layers and find pieces under the pill (KOL keeps Layers in view where Figma floats none, his ruling 2026-12-16).
+- `CanvasRuler`'s graduated bars draw their own ground, `--kol-ui-ruler-ground` (the secondary surface where a theme sets none): they were see-through outside kol-fxr's editor scope (plan-2026-12-16-minimized-ui 2.4).
+- `EditorShell docked` takes `rulers`: the canvas sets `--kol-canvas-ruler` to the rulers' size (18), and `RailPill` and kol-shell's `RailPillRight` sit 12 inside them; unset, 12 from the canvas's edge as before. A host without EditorShell sets the variable itself.
+
+## 0.451.0 — 2026-12-15
+
+- `FileTable` and `ContentCard`'s record star take `FolderCard`'s rule (ticket FileStarAtRest): an `IconToggle`, hidden at rest, the outline on hover and on focus inside the row or card (and on a selected card), always where there is no hover, so a touch screen can still star; `star-solid` when starred. All three draw the starred one in `--kol-accent-secondary` (`tone="accent" accent="secondary"`). Needs kol-theme unreleased.
+
 ## 0.450.0 — 2026-12-15
 
 - **BREAKING in look:** a `ButtonGroup layout="joined"` pick-one with no `variant` and no `tone` draws TabsRow's track (plan-2026-12-15-showcase-noticed 2.1). Its buttons are `aria-pressed` in a group, not radios with arrow keys. `size` lg draws the 32 track, every other size the 24 one. A vertical group, an action strip (`value` null) and a set `tone` keep the joined cells, and no longer default to the sunken tone.

@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { ContentCollection, ContentItem, TabsRow } from '@kolkrabbi/kol-component'
 
+export const frame = 800
+
 export const variants = ['fluid', 'cols']
 export const stage = 'lg'
 

@@ -14,8 +14,8 @@ export default function RankedList({ rows, total, column, valueLabel = 'Visitors
   const shown = (rows || []).slice(0, limit)
   const max = Math.max(1, ...shown.map((r) => r.value))
   const md = useMediaQuery('(min-width: 768px)')
-  const type = md ? 'kol-helper-12' : 'kol-helper-14'
-  const head = 'kol-helper-12 text-fg-48'
+  const type = md ? 'kol-dash-text' : 'kol-dash-text kol-dash-text--lg'
+  const head = 'kol-dash-text text-[var(--kol-ui-meta-ink,var(--kol-fg-48))]'
   return (
     <div className="flex flex-col flex-1 pt-4 min-h-0">
       <div className={`flex items-center justify-between ${head} pb-2`}>
@@ -48,15 +48,15 @@ function Row({ r, max, total, type, format, onPick }) {
         className={`relative min-h-8 min-w-0 text-left ${onPick ? 'cursor-pointer' : 'cursor-default'}`}
       >
         <span
-          className={`absolute inset-y-0 left-0 transition-colors rounded bg-fg-08 group-hover:bg-fg-12`}
+          className={`absolute inset-y-0 left-0 transition-colors rounded bg-[var(--kol-kolbox-field,var(--kol-fg-08))] group-hover:bg-fg-12`}
           style={{ width: `${Math.max(1.5, (r.value / max) * 100)}%` }}
         />
-        <span className={`relative flex items-center gap-2 min-h-8 py-1.5 px-2 ${type} text-fg-88 min-w-0`}>
+        <span className={`relative flex items-center gap-2 min-h-8 py-1.5 px-2 ${type} text-[var(--kol-ui-row-ink,var(--kol-fg-88))] min-w-0`}>
           {r.icon}
           <span className="min-w-0 [overflow-wrap:anywhere] line-clamp-2">{r.label}</span>
         </span>
       </Button>
-      <span className={`flex items-center gap-1.5 kol-helper-12 text-fg-96 tabular-nums justify-end`} style={{ minWidth: '7ch' }}>
+      <span className={`flex items-center gap-1.5 kol-dash-text text-[var(--kol-ui-row-ink,var(--kol-fg-96))] tabular-nums justify-end`} style={{ minWidth: '7ch' }}>
         {pct != null && <span className="text-fg-56 pr-2 opacity-0 group-hover:opacity-100 transition-opacity">{pct}%</span>}
         {r.display ?? format(r.value)}
         {r.prev !== undefined && <Trend now={r.value} then={r.prev} />}

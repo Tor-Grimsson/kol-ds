@@ -149,11 +149,11 @@ export default function DemoSeven({ eight = false, nine = false, ten = false, el
 
       <div id="section-site" className="flex flex-wrap items-center gap-2">
         {eleven ? (
-          <div className="flex items-center gap-2 kol-mono-12">
-            <span className="text-[var(--kol-oq-48)]">{(sites.length === 1 ? sites[0] : sites.length > 1 ? `${sites.length} sites` : 'kolkrabbi.io').toUpperCase()}</span>
+          <div className="flex items-center gap-2 kol-ui-value">
+            <span className="text-[var(--kol-ui-meta-ink,var(--kol-oq-48))]">{(sites.length === 1 ? sites[0] : sites.length > 1 ? `${sites.length} sites` : 'kolkrabbi.io').toUpperCase()}</span>
             <span className="text-[var(--kol-oq-32)]">/</span>
             <Tooltip label="Click to view realtime dashboard" placement="top">
-              <Button variant="bare" onClick={() => pickRange('realtime')} className="inline-flex items-center gap-2 cursor-pointer select-none text-[var(--kol-oq-96)] hover:text-[var(--kol-oq-64)] transition-colors">
+              <Button variant="bare" onClick={() => pickRange('realtime')} className="inline-flex items-center gap-2 cursor-pointer select-none text-[var(--kol-ui-row-ink,var(--kol-oq-96))] hover:text-[var(--kol-oq-64)] transition-colors">
                 <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: 'var(--ui-success)' }} />
                 {`${fmtNum(live.data?.visitors ?? live.data?.x ?? 0)} CURRENT VISITOR${(live.data?.visitors ?? live.data?.x) === 1 ? '' : 'S'}`}
               </Button>
@@ -502,7 +502,7 @@ function RailTen({ eleven, timezone, setTimezone, open, onClose, period, sites, 
       { label: 'Deploys', rows: MILESTONES.map((m, i) => ({ id: `m${i}`, label: m.date, value: m.text, stack: true })) },
     ]} />
   ) }] : []
-  return <HubSettingsRail open={open} onClose={onClose} sections={sections} shortcuts={SHORTCUTS} extra={extra} />
+  return <HubSettingsRail frame="window" open={open} onClose={onClose} sections={sections} shortcuts={SHORTCUTS} extra={extra} />
 }
 
 const SEARCH_TYPES = [['path', 'path', 'Page'], ['referrer', 'referrer', 'Source'], ['country', 'country', 'Country'], ['browser', 'browser', 'Browser'], ['os', 'os', 'Operating system']]

@@ -1,5 +1,7 @@
 import { SectionCardItem } from '@kolkrabbi/kol-component'
 
+export const frame = 260
+
 export const stage = 'lg'
 
 const Glyph = (

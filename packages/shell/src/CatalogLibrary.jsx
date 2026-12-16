@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { Button, ButtonGroup, ContentCard, Input, SectionText, TabsRow } from '@kolkrabbi/kol-component'
+import { Button, ContentCard, Input, SectionText, TabsRow } from '@kolkrabbi/kol-component'
 import CatalogGrid from './CatalogGrid.jsx'
+import { BrowseControls } from './BrowseControls.jsx'
 
 /* taxonomy-ok: organism — a whole page: the head with its tabs, the filter bar, the group chips and the listing */
 /**
@@ -51,10 +52,7 @@ export default function CatalogLibrary({
           ? <Input size="sm" iconLeft="search" aria-label="Search" autoFocus={!query} value={query} onChange={(e) => onQuery?.(e.target.value)} onBlur={() => !query && setSearching(false)} onKeyDown={(e) => { if (e.key === 'Escape') { onQuery?.(''); setSearching(false) } }} className="w-56 max-md:w-auto max-md:min-w-0 max-md:flex-1 [&_.kol-input-value]:font-sans"/>
           : <Button iconOnly="search" aria-label="Search" onClick={() => setSearching(true)}/>}
         <span className="ml-auto font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[10px] leading-[14px] text-oq-64" data-file-count>{count}</span>
-        <ButtonGroup layout="joined" variant="icons" tone="sunken" options={[
-          { icon: 'grid', ariaLabel: 'Grid view', pressed: view === 'grid', onPress: () => onView?.('grid') },
-          { icon: 'list-bullet', ariaLabel: 'List view', pressed: view === 'list', onPress: () => onView?.('list') },
-        ]}/>
+        <BrowseControls view={view} onView={(v) => onView?.(v)} />
       </div>
       {filters && groups && (
         <div className="flex shrink-0 items-start gap-3 px-8 pb-3 max-md:px-4" data-library-groups>

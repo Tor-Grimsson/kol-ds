@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { TopStats, ChartHead, ChangeBadge, DeltaBadge } from '@kolkrabbi/kol-dashboards'
 
+export const frame = 560
+
 export const stage = 'lg'
 
 export const variants = ['plausible', 'colour']

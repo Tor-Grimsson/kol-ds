@@ -5,10 +5,10 @@
 - **Family:** Editor
 - **Tags:** `family/editor` `used-by/kol-atlas` `used-by/kol-branding` `used-by/kol-chess` `used-by/kol-foundry` `used-by/kol-fxr` `used-by/kol-hq` `used-by/kol-mirror` `used-by/kol-monitor` `used-by/kol-website`
 - **Origin:** `packages/component/src/atoms/Button.jsx#L47-L60 · packages/theme/kol-components-atoms.css#L205-L241`
-- **Real-world usages found:** 676 across 271 files in 9 apps
-- **Weighted inbound:** 910★ across 271 edges — 13×5★ · 71×4★ · 187×3★
+- **Real-world usages found:** 672 across 269 files in 9 apps
+- **Weighted inbound:** 904★ across 269 edges — 13×5★ · 71×4★ · 185×3★
 - **Used in:** kol-atlas, kol-branding, kol-chess, kol-foundry, kol-fxr, kol-hq, kol-mirror, kol-monitor, kol-website
-- **Drawn by:** AccountForm, AddLayerButton, AlternativeControlsMock, AppFloatNav, AppItemMenuProvider, AppLanding, AppShell, AudioTile, BentoCard, ButtonGroup, ButtonSplit, Canvas and 254 more
+- **Drawn by:** AccountForm, AddLayerButton, AlternativeControlsMock, AppFloatNav, AppItemMenuProvider, AppLanding, AppShell, AudioTile, BentoCard, BrowserTopBar, ButtonGroup, ButtonSplit and 255 more
 
 ## Who depends on this
 
@@ -28,7 +28,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 5 | 3 | `kol-foundry/tg-media/repos/typelab-ref/prototypo/app/scripts/components/oauth-buttons.components.jsx` |
 | 5 | 3 | `kol-foundry/tg-tools/kol-typelab/_ref/prototypo/app/scripts/components/account/account-subscription.components.jsx` |
 | 5 | 3 | `kol-foundry/tg-tools/kol-typelab/_ref/prototypo/app/scripts/components/oauth-buttons.components.jsx` |
-| … | | _259 more_ |
+| … | | _257 more_ |
 
 ## Import
 

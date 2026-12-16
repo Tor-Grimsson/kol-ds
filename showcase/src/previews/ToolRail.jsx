@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { ToolRail, ToolRailSlot } from '@kolkrabbi/kol-shell'
 import { ButtonSplit } from '@kolkrabbi/kol-component'
 
+export const frame = 400
+
 const TOOLS = [
   { id: 'select', icon: 'pointer', label: 'Select', kbd: 'V' },
   { id: 'move', icon: 'drag-handle', label: 'Move', kbd: 'H' },

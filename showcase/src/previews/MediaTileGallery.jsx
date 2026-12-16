@@ -1,5 +1,7 @@
 import { MediaTileGallery } from '@kolkrabbi/kol-component'
 
+export const frame = 800
+
 export const stage = 'full'
 
 const ITEMS = [

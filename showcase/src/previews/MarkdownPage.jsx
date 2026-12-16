@@ -1,6 +1,8 @@
 import { MarkdownPage } from '@kolkrabbi/kol-framework'
 import { TABS, docSource, assetUrl } from 'layouts-fixture/atlas'
 
+export const frame = 720
+
 export const stage = 'full'
 
 const PROJECT = TABS.find((t) => t.id === 'project')

@@ -1,58 +1,66 @@
-import { Button, useMediaQuery } from '@kolkrabbi/kol-component'
+import { Button, Carousel, SectionSplit, useMediaQuery } from '@kolkrabbi/kol-component'
 
-/* taxonomy-ok: organism — a whole signed-out page: a header, the hero with its actions, a figure grid and a footer */
+/* taxonomy-ok: organism — a whole signed-out page: a header, the hero with its picture and action, the screens and a footer */
 /**
  * AppLanding — An app's signed-out page. an app's signed-out page on a desk and a phone, from kol-fxr's `landing/Landing.jsx` (kol-ds-ui
- * plan-2026-12-09-fxr-forks-home 3.5): the header (the `mark`, the `name`, the header's action), the hero (`title`,
- * `lede`, the `actions`, the `note`), the `stills` as a grid (three across and two down, six across from 1024; a phone
- * keeps the labels only), the `footer`. Every word and picture is the host's. A button takes the place's size: the desk's
- * kolbox Button, the phone's 44. `children` draw over it (a sign-in window).
+ * plan-2026-12-09-fxr-forks-home 3.5; grown into the landing by plan-2026-12-15-browse-alignment W5, ticket SignedOutLanding):
+ * the header (the `mark`, the `name`, the header's action), the hero as a `SectionSplit` (`title`, `lede`, one action, the
+ * `note`, the `picture` beside the words, under them on a phone), the `stills` in a `Carousel` (one screen large with the
+ * next one showing, arrows and drag; a phone shows one screen full width and keeps the labels only), the `footer`. The header
+ * and the hero fill the first screen, the hero centred under the header; the screens and the footer follow below. The page
+ * scrolls. Every word and picture is the host's. The hero draws one action: the one marked `primary`, else the first that
+ * does not repeat the header's, as the accent Button. A button takes the place's size: the desk's kolbox Button, the
+ * phone's 44. `children` draw over it (a sign-in window).
  *
  * @param {ReactNode} [mark]   the app's mark, 32 across
  * @param {string}   name      the app's name in the header
  * @param {Object}   [headerAction]  { label, onClick } at the header's right
  * @param {ReactNode} title     the hero's line
  * @param {ReactNode} [lede]
- * @param {Array}    [actions]  [{ label, onClick, primary, ...data attributes }]
- * @param {ReactNode} [note]    the quiet line under the actions
+ * @param {Array}    [actions]  [{ label, onClick, primary, ...data attributes }]; the hero draws one
+ * @param {ReactNode} [note]    the quiet line under the action
+ * @param {string}   [picture]  the hero's picture, an address, beside the words
  * @param {Array}    [stills]   [{ label, still (a picture's address), text }]
  * @param {ReactNode} [footer]
  */
 const Act = ({ phone, primary, ...p }) => (phone
   ? <Button size="lg" {...(primary ? { variant: 'accent' } : { tone: 'primary' })} className="px-5" {...p} />
-  : <Button tone={primary ? 'primary' : undefined} {...p} />)
+  : <Button {...(primary ? { variant: 'accent' } : {})} {...p} />)
 
-export default function AppLanding({ mark, name, headerAction, title, lede, actions = [], note, stills = [], footer, children }) {
+export default function AppLanding({ mark, name, headerAction, title, lede, actions = [], note, picture, stills = [], footer, children }) {
   const phone = useMediaQuery('(max-width: 767px)')
+  const { label: leadLabel, primary: _primary, ...lead } = actions.find((a) => a.primary) ?? actions.find((a) => a.label !== headerAction?.label) ?? {}
+  const hero = (leadLabel || note) && (
+    <>
+      {leadLabel && <Act phone={phone} primary {...lead}>{leadLabel}</Act>}
+      {note && <p className="basis-full text-[11px] leading-[15px] text-oq-64">{note}</p>}
+    </>
+  )
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-surface-primary font-sans text-surface-on-primary antialiased" data-screen="landing-signed-out">
+    <div className="flex min-h-dvh flex-col bg-surface-primary font-sans text-surface-on-primary antialiased" data-screen="landing-signed-out">
       <header className="mx-auto flex h-16 w-full max-w-[1200px] shrink-0 items-center gap-3 px-5">
         {mark}
         <span className="flex-1 text-[16px] leading-[22px] font-[var(--kol-kolbox-title-weight,500)]">{name}</span>
         {headerAction && <Act phone={phone} onClick={headerAction.onClick}>{headerAction.label}</Act>}
       </header>
-      <main className="mx-auto flex min-h-0 w-full max-w-[1200px] flex-1 flex-col px-5">
-        <section className="flex shrink-0 flex-col items-start gap-5 pt-4 pb-6 md:pt-10 md:pb-10">
-          <h1 className="max-w-[16ch] text-[36px] leading-[40px] font-medium tracking-[-0.02em] md:text-[56px] md:leading-[60px]">{title}</h1>
-          {lede && <p className="max-w-[56ch] text-[16px] leading-6 text-oq-64">{lede}</p>}
-          {actions.length > 0 && (
-            <div className="flex flex-wrap items-center gap-2 pt-2">
-              {actions.map(({ label, ...a }) => <Act key={label} phone={phone} {...a}>{label}</Act>)}
-            </div>
-          )}
-          {note && <p className="text-[11px] leading-[15px] text-oq-64">{note}</p>}
-        </section>
+      <main className="flex-1">
+        <div className="flex min-h-[calc(100dvh-4rem)] flex-col justify-center">
+          <SectionSplit headline={title} body={lede} actions={hero} ratio="auto" className="[--kol-container-max:1200px] [--kol-pad-section-x:20px]"
+            media={picture && <img src={picture} alt={name} className="mx-auto block h-auto max-h-[calc(100dvh-4rem-2*var(--kol-section-py))] w-auto max-w-full object-contain max-md:max-h-[32dvh]" />} />
+        </div>
         {stills.length > 0 && (
-          <section className="grid min-h-0 flex-1 grid-cols-3 grid-rows-2 gap-x-4 gap-y-4 pb-6 lg:grid-cols-6 lg:grid-rows-1" aria-label="What is in it">
-            {stills.map((s) => (
-              <figure key={s.label} className="flex min-h-0 flex-col gap-3">
-                <img src={s.still} alt={`${s.label} in ${name}`} loading="lazy" className="min-h-0 w-full flex-1 rounded-[var(--kol-radius-12)] bg-surface-secondary object-cover" />
-                <figcaption className="flex shrink-0 flex-col gap-1">
-                  <span className="font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[11px] leading-4 text-surface-on-primary uppercase">{s.label}</span>
-                  {s.text && <span className="text-[length:var(--kol-kolbox-text)] leading-[var(--kol-kolbox-text-lh)] tracking-[var(--kol-kolbox-text-ls)] font-[var(--kol-kolbox-label-weight,500)] text-oq-64 max-md:hidden">{s.text}</span>}
-                </figcaption>
-              </figure>
-            ))}
+          <section className="mx-auto w-full max-w-[1200px] px-5 pb-16" aria-label="What is in it">
+            <Carousel className="is-slides max-md:[&_.kol-embla-slide]:w-full" options={{ align: 'start', loop: false, containScroll: 'trimSnaps' }}>
+              {stills.map((s) => (
+                <figure key={s.label} className="flex flex-col gap-3">
+                  <img src={s.still} alt={`${s.label} in ${name}`} loading="lazy" draggable={false} className="aspect-[16/10] w-full rounded-[var(--kol-radius-12)] bg-surface-secondary object-cover" />
+                  <figcaption className="flex flex-col gap-1">
+                    <span className="font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[11px] leading-4 text-surface-on-primary uppercase">{s.label}</span>
+                    {s.text && <span className="text-[length:var(--kol-kolbox-text)] leading-[var(--kol-kolbox-text-lh)] tracking-[var(--kol-kolbox-text-ls)] font-[var(--kol-kolbox-label-weight,500)] text-oq-64 max-md:hidden">{s.text}</span>}
+                  </figcaption>
+                </figure>
+              ))}
+            </Carousel>
           </section>
         )}
       </main>

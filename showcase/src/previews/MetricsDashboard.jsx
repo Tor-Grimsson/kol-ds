@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { MetricsDashboard } from '@kolkrabbi/kol-dashboards'
 
+export const frame = 800
+
 export const stage = 'full'
 
 const now = Date.now()

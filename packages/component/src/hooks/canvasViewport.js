@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
+
+export const RULER = 18
+
 /**
  * useCanvasViewport — the one engine under every canvas (the canvas family, 2026-10-23).
  *

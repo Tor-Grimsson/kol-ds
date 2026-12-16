@@ -1,12 +1,12 @@
 import { accountOf, addressOf, isHome, isListedShelf, listedPlaces, ownPlaces, trailOf } from './features.js'
 import { Fragment, useMemo } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { CatalogPage } from '@kolkrabbi/kol-shell'
-import { Avatar, Breadcrumb, Button, HomeRail, Menu, MenuTrigger, NavRow, Rail, RailHeader, Tooltip } from '@kolkrabbi/kol-component'
+import { BrowserTopBar, CatalogPage, useThemeAction } from '@kolkrabbi/kol-shell'
+import { Avatar, Button, HomeRail, Menu, MenuTrigger, NavRow, Rail, RailHeader, Tooltip } from '@kolkrabbi/kol-component'
 import { SHELVES, VOLUMES } from './shelf.js'
 import { useNarrow, useShell } from './Shell.jsx'
 import { Mark } from './parts.jsx'
-import { setSettings, useSettings } from './settings.js'
+import { useSettings } from './settings.js'
 import { useFolioSearch } from './search.js'
 
 const MARK = (size) => <Mark size={size} />
@@ -25,7 +25,7 @@ export function useReading() {
 
 export function Head({ onKeys }) {
   const navigate = useNavigate()
-  const { theme } = useSettings()
+  const toggle = useThemeAction()
   if (!useNarrow()) return null
   return (
     <div className="flex h-12 items-center gap-2 px-2" data-rail-header>
@@ -36,19 +36,10 @@ export function Head({ onKeys }) {
             <span className="kol-ui-document">Folio</span>
           </MenuTrigger>
         )} />
-      <Tooltip label={theme === 'dark' ? 'Switch to light' : 'Switch to dark'}>
-        <Button size="sm" iconOnly="mode-toggle-01" aria-label={theme === 'dark' ? 'Switch to light' : 'Switch to dark'} onClick={() => setSettings({ theme: theme === 'dark' ? 'light' : 'dark' })} className="shrink-0" />
+      <Tooltip label={toggle.label}>
+        <Button size="sm" iconOnly={toggle.icon} aria-label={toggle.label} onClick={toggle.onClick} className="shrink-0" />
       </Tooltip>
     </div>
-  )
-}
-
-function TopBar({ crumbs, actions }) {
-  return (
-    <header className="flex h-[49px] shrink-0 items-center gap-4 px-8 max-md:px-4" data-browser-top-bar>
-      <Breadcrumb items={crumbs} className="min-w-0 flex-1" />
-      <div className="flex shrink-0 items-center gap-2">{actions}</div>
-    </header>
   )
 }
 
@@ -69,6 +60,7 @@ function PlaceRail({ place, trail }) {
 
 function LibraryRail({ place, trail, children }) {
   const s = useSettings()
+  const themeAction = useThemeAction()
   const { openKeys, openSettings } = useShell()
   const navigate = useNavigate()
   const reading = useReading()
@@ -91,6 +83,9 @@ function LibraryRail({ place, trail, children }) {
   }
   const shelves = SHELVES.filter((sh) => !isListedShelf(sh.id))
   const panels = [{ label: 'Shortcuts', shortcut: 'S', run: openKeys }, { label: 'Settings…', shortcut: '⌘,', run: openSettings }]
+  const { menu: hostMenu, ...chip } = accountOf() ?? {}
+  const accountRow = accountOf() ? chip : accountOf()
+  const hostRows = (hostMenu ?? []).map(({ label, icon, onPress }) => ({ label, icon, run: onPress }))
 
   return (
     <HomeRail title="Folio" mark={MARK} starred={null}
@@ -98,8 +93,8 @@ function LibraryRail({ place, trail, children }) {
         [{ label: 'Library', icon: 'library', run: () => navigate('/') }, { label: 'New document', icon: 'plus', run: () => navigate('/new') }, { label: 'Landing', icon: 'home', run: () => navigate('/landing') }],
         panels,
       ]}
-      headAction={{ icon: 'mode-toggle-01', label: s.theme === 'dark' ? 'Switch to light' : 'Switch to dark', onClick: () => setSettings({ theme: s.theme === 'dark' ? 'light' : 'dark' }) }}
-      account={accountOf()} accountMenu={[panels]}
+      headAction={themeAction}
+      account={accountRow} accountMenu={hostRows.length ? [panels, hostRows] : [panels]}
       {...find.field}
       items={[
         ...places.map(({ to, ...p }) => ({ ...p, selected: place === p.id, onClick: () => navigate(to) })),
@@ -126,7 +121,7 @@ export default function FolioBrowser({ place, crumbs = [], actions, rail, bar = 
   return (
     <div className="h-dvh overflow-hidden" data-folio-browser>
       <CatalogPage browser sidebar={sidebar}>
-        {bar && <TopBar crumbs={crumbs} actions={actions} />}
+        {bar && <BrowserTopBar crumbs={crumbs} actions={actions} />}
         {children}
       </CatalogPage>
     </div>

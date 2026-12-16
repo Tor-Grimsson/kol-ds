@@ -1,5 +1,7 @@
 import { SectionFaq } from '@kolkrabbi/kol-component'
 
+export const frame = 580
+
 export const stage = 'full'
 
 const items = [

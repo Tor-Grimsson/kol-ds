@@ -1,5 +1,7 @@
 import { AssetGrid, AssetPlaceholder } from '@kolkrabbi/kol-component'
 
+export const frame = 800
+
 export const stage = 'lg'
 
 const tiles = (n, prefix) =>

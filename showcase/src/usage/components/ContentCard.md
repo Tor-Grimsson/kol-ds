@@ -5,8 +5,8 @@
 - **Family:** Core
 - **Tags:** `family/core` `used-by/kol-branding` `used-by/kol-fxr` `used-by/kol-monitor` `used-by/kol-website`
 - **Origin:** `kol-client-hrafn/apps/web/src/components/site/ProjectCard.jsx#L38-L52`
-- **Real-world usages found:** 17 across 16 files in 4 apps
-- **Weighted inbound:** 48★ across 16 edges — 16×3★
+- **Real-world usages found:** 19 across 17 files in 4 apps
+- **Weighted inbound:** 51★ across 17 edges — 17×3★
 - **Used in:** kol-branding, kol-fxr, kol-monitor, kol-website
 - **Drawn by:** CatalogHome, CatalogLibrary, CatalogPage, CatalogSearch, CategoryPage, ContentItem, MediaInspector, ParallaxShelf, PrintsGrid, StudioCreate, StudioCreateAction, which reach kol-atlas, kol-hq, kol-mirror
 
@@ -16,6 +16,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 3 | 2 | `kol-fxr/src/editor/pages/Home.jsx` |
 | 3 | 2 | `kol-monitor/src/pages/dev/CardFlipPage.jsx` |
 | 3 | 1 | `kol-branding/apps/brand/src/App.jsx` |
 | 3 | 1 | `kol-branding/apps/site/src/pages/BrandGuide.jsx` |
@@ -27,8 +28,7 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 | 3 | 1 | `kol-website/apps/record/src/pages/Prints.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/components/content/ParallaxShelf.jsx` |
 | 3 | 1 | `kol-website/apps/web/src/components/foundry/TypefaceLibraryGridWithVariables.jsx` |
-| 3 | 1 | `kol-website/apps/web/src/components/sections/shared/StackLatest.jsx` |
-| … | | _4 more_ |
+| … | | _5 more_ |
 
 ## Import
 
@@ -75,10 +75,10 @@ From `kol-website/apps/foundry/src-c/components/foundry/TypefaceLibraryGridWithV
                   <div className="w-
 ```
 
-From `kol-fxr/src/pages/DevCards.jsx`:
+From `kol-fxr/src/editor/pages/Home.jsx`:
 
 ```jsx
-<ContentCard key={f.id} {...homeCard(f)} />
+<ContentCard file={{ id: item.id, name: item.title, icon: 'folder' }} meta={<span>Edited {ago(item.modified)}</span>} onOpen={() => openHit(item)} />
 ```
 
 From `kol-branding/apps/site/src/pages/BrandGuide.jsx`:

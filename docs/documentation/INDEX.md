@@ -28,6 +28,7 @@ proposal came from grepping code for something already written down.
 |---|---|---|
 | an app's Home, rail, switcher, dock or window; a whole new app screen | [[04-compositions/29-chassis\|Chassis]] | the frame that began in fxr, region by region: what goes where, the KOL part and fxr's file. Kolbox is only its Style |
 | a search field, its filters, its results, ⌘K | [[04-compositions/30-search-system\|Search system]] | one model per app; what it passes, the address, and what happens at every extreme |
+| a sign-in, sign-out or a locked app | [[04-compositions/31-sign-in\|Sign-in]] | one account connection; a locked app redirects to `SignInPage`, an open app opens `WindowSignIn`, never `modal.prompt`; sign-out awaits and never reloads on failure; the server checklist |
 | a width, a `max-w`, a container | [[01-foundations/05-layout-systems\|layout systems registry]] | one frame; inside it the **page** picks canvas (left against the nav — the doc default) · shell (centred) · none; the 1400 tier of the container ladder was deliberately killed |
 | a breakpoint or a rail width | [[08-breakpoints/04-kol-ds-rules\|KOL-DS rules]] | the values, and which of them are closed |
 | a sidebar, a TOC rail, the shell | [[04-compositions/02-shells\|reference shells]] | one rail system · the three-step ladder · the eyebrow box · section order |

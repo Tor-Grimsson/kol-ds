@@ -1,5 +1,7 @@
 import { ReadingChapterNav } from '@kolkrabbi/kol-component'
 
+export const frame = 200
+
 export const stage = 'lg'
 
 export default function ReadingChapterNavPreview() {

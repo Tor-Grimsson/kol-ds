@@ -1,4 +1,8 @@
-import { EditorShell, Button, Rail } from '@kolkrabbi/kol-component'
+import { useRef } from 'react'
+import { EditorShell, Button, Rail, RailPill, LeftRail, CanvasRuler, LabeledControlSection, AccountMenu, Dropdown } from '@kolkrabbi/kol-component'
+import { EditorRightRail, RailPillRight, RailTop, RightRailTop, RAIL_ZOOM, ToolRail } from '@kolkrabbi/kol-shell'
+
+export const frame = 720
 
 export const stage = 'full'
 
@@ -9,11 +13,43 @@ const RailSection = ({ title, children }) => (
   </div>
 )
 
-export const variants = ['default', 'docked']
+export const variants = ['default', 'docked', 'minimized', 'minimized-rulers-off']
+
+const DOCK = [{ id: 'select', icon: 'pointer', label: 'Select', kbd: 'V' }, { id: 'pen', icon: 'pen', label: 'Pen', kbd: 'P' }, { divider: true }, { id: 'hand', icon: 'hand', label: 'Hand', kbd: 'H' }]
+const SECTIONS = ['Position', 'Layout', 'Appearance', 'Fill', 'Stroke', 'Effects', 'Export']
+
+function Minimized({ rulers }) {
+  const canvas = useRef(null)
+  const top = (
+    <RightRailTop account={<AccountMenu compact initial="K" name="Account" />} onPreview={() => {}} onExport={() => {}}
+      zoom={<Dropdown fused={false} tone="primary" ariaLabel="Zoom" value="55%" options={['50%', '55%', '100%']} className={RAIL_ZOOM} />} />
+  )
+  return (
+    <div className="h-dvh w-full"><EditorShell docked rulers={rulers} toolbar={<ToolRail variant="dock" value="select" tools={DOCK} />}>
+      <div ref={canvas} className="relative h-full">
+        {rulers && <CanvasRuler containerRef={canvas} />}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="aspect-video w-1/2 bg-fg-08 shadow-[0_0_0_1px_var(--kol-accent-primary)]" data-canvas-frame />
+        </div>
+      </div>
+      <RailPill name="Untitled" onExpand={() => {}} onMark={() => {}}>
+        <LeftRail float={{ layers: true }} layers={[{ id: 'f', icon: 'frame', label: 'Frame', selected: true }]} />
+      </RailPill>
+      <RailPillRight>
+        <RailTop.Provider value={top}>
+          <EditorRightRail title="Frame" titleMenu>
+            {SECTIONS.map((label) => <LabeledControlSection key={label} variant="editor" label={label} collapsible />)}
+          </EditorRightRail>
+        </RailTop.Provider>
+      </RailPillRight>
+    </EditorShell></div>
+  )
+}
 
 export default function EditorShellPreview({ variant = 'default' }) {
+  if (variant === 'minimized' || variant === 'minimized-rulers-off') return <Minimized rulers={variant === 'minimized'} />
   if (variant === 'docked') return (
-    <div className="h-[360px] w-full"><EditorShell docked
+    <div className="h-dvh w-full"><EditorShell docked
       topbar={<div className="h-14 shrink-0" />}
       left={<Rail mode="docked" side="left" aria-label="Layers" />}
       right={<Rail mode="docked" side="right" aria-label="Properties" />}

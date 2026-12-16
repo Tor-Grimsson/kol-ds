@@ -21,15 +21,15 @@ export default function StatTiles({ items = [], size = 'sm', columns, selected, 
 }
 
 function Tile({ t, lg, on, onSelect }) {
-  const value = <span className="kol-mono-20" style={{ fontSize: 'var(--n-size)', fontWeight: 500, lineHeight: 1, color: 'var(--kol-surface-on-primary)' }}>{t.value}</span>
+  const value = <span className="kol-dash-figure">{t.value}</span>
   const body = (
     <>
-      <span className={`kol-helper-12 flex items-center gap-2 uppercase whitespace-nowrap${lg ? ' overflow-hidden text-ellipsis' : ''}`}
-        style={lg ? { letterSpacing: '0.06em' } : { letterSpacing: '0.06em', color: on ? 'var(--kol-fg-emphasis)' : 'var(--kol-fg-meta)' }}>
+      <span className={`kol-dash-text kol-dash-text--caps flex items-center gap-2 whitespace-nowrap${lg ? ' overflow-hidden text-ellipsis' : ''}`}
+        style={lg ? undefined : { color: on ? 'var(--kol-fg-emphasis)' : 'var(--kol-ui-meta-ink, var(--kol-fg-meta))' }}>
         <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: t.color }} />{t.label}
       </span>
       {lg || t.delta != null ? <span className="flex flex-wrap items-baseline whitespace-nowrap" style={{ gap: '4px 8px' }}>{value}{t.delta}</span> : value}
-      {t.note && <span className="kol-helper-12 text-fg-48">{t.note}</span>}
+      {t.note && <span className="kol-dash-text text-[var(--kol-ui-meta-ink,var(--kol-fg-48))]">{t.note}</span>}
     </>
   )
   const lit = onSelect ? { background: on ? 'var(--kol-oq-08)' : 'transparent' } : {}
@@ -37,7 +37,7 @@ function Tile({ t, lg, on, onSelect }) {
     const cls = 'text-left flex flex-col gap-2 md:gap-3 transition-colors [--n-size:20px] md:[--n-size:24px]'
     const style = {
       padding: 'var(--kol-pad-card-lg)',
-      color: on ? 'var(--kol-fg-emphasis)' : 'var(--kol-fg-meta)', marginBottom: -1,
+      color: on ? 'var(--kol-fg-emphasis)' : 'var(--kol-ui-meta-ink, var(--kol-fg-meta))', marginBottom: -1,
       background: 'transparent', ...lit,
       boxShadow: `inset 0 -2px 0 ${on ? t.color : 'transparent'}, inset 1px 0 0 var(--kol-oq-08)`,
     }

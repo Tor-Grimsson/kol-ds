@@ -1,5 +1,23 @@
 # @kolkrabbi/kol-theme
 
+## 0.291.0 — 2026-12-16
+
+- `--kol-float-module-w`, `--kol-float-module-gap` and `--kol-float-collapsed-h` are retired: nothing in the estate reads them since kol-component retired `RailFloat` (plan-2026-12-16-minimized-ui 3.1).
+
+## 0.290.0 — 2026-12-16
+
+- **The Carousel's look ships here** (ticket CarouselRulesInTheme): `.kol-embla*` and `.kol-featured-carousel.is-full` moved unchanged from kol-framework into `kol-components-organisms.css`, beside `.kol-featured-carousel-media`. An app that loads kol-theme without kol-framework (kol-fxr) gets its carousels; the slides measure the same.
+
+## 0.289.0 — 2026-12-15
+
+- **Mono falls back to the system mono**: `--kol-font-family-mono` is `'TG Rot Mono', ui-monospace, monospace`. JetBrains Mono's `@font-face` rules and the `data-font="jetbrains-mono"` mode are retired; an app that wants JetBrains loads it itself.
+- `kol-typography-right-grotesk.css` is retired, ahead of its 2027-01-02 date: nothing imported it.
+- The Dropdown, Menu trigger and field chevron draw at the account chip's proportions (`--kol-menu-trigger-chevron-stretch: 1`, was 1.25); the size is unchanged.
+- Dashboards under Kolbox (plan-2026-12-15-metric-on-kolbox 2.3): `.kol-dash-text` (`--sm`, `--lg`, `--caps`, `--tab`) and `.kol-dash-figure`; Kolbox sets `--kol-ui-label-text`, `--kol-ui-label-text-lh`, `--kol-label-case` and the new `--kol-ui-row-ink`. Default sets none, so nothing on Default changes. Kolbox `Table` cells read the ui roles in every app.
+
+- The settings window's Account tab insets its `account.sections` 16 as Settings does (ticket SettingsAccountTabInset; kol-shell drops the tab's `px-4`).
+- `.kol-content-card--record`'s two star opacity rules are gone; kol-component's `ContentCard` hides its star with FolderCard's classes (ticket FileStarAtRest).
+
 ## 0.288.0 — 2026-12-15
 
 - Fix: a field that asks for its own height gets it. The control shell's height beat `--kol-input-h`, so the search field in a medium `CommandOverlay` drew 24 and not its 32.

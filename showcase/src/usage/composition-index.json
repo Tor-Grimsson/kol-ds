@@ -798,13 +798,18 @@
     },
     {
       "target": "Tooltip",
-      "uses": 5,
+      "uses": 4,
       "stars": 4
     },
     {
       "target": "Button",
-      "uses": 4,
+      "uses": 3,
       "stars": 4
+    },
+    {
+      "target": "IconToggle",
+      "uses": 1,
+      "stars": 3
     },
     {
       "target": "ContentText",
@@ -1569,18 +1574,6 @@
     },
     {
       "target": "ModalShell",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "packages/component/src/molecules/RailFloat.jsx": [
-    {
-      "target": "Header",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "Tag",
       "uses": 1,
       "stars": 3
     }
@@ -2564,13 +2557,18 @@
   "packages/component/src/organisms/FileTable.jsx": [
     {
       "target": "Button",
-      "uses": 3,
-      "stars": 4
+      "uses": 2,
+      "stars": 3
     },
     {
       "target": "Tooltip",
-      "uses": 3,
-      "stars": 4
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "IconToggle",
+      "uses": 1,
+      "stars": 3
     }
   ],
   "packages/component/src/organisms/FindBar.jsx": [
@@ -6025,11 +6023,6 @@
       "stars": 3
     },
     {
-      "target": "Breadcrumb",
-      "uses": 1,
-      "stars": 3
-    },
-    {
       "target": "Menu",
       "uses": 1,
       "stars": 3
@@ -6046,6 +6039,11 @@
     },
     {
       "target": "RailHeader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "BrowserTopBar",
       "uses": 1,
       "stars": 3
     },
@@ -6095,6 +6093,43 @@
     },
     {
       "target": "LabeledControlSection",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/folio/src/FolioDashboard.jsx": [
+    {
+      "target": "CalendarWeek",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "TaskCard",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "KanbanColumn",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ProjectCard",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "TopControlsBar",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "FooterStrip",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "PeriodNav",
       "uses": 1,
       "stars": 3
     }
@@ -6165,11 +6200,6 @@
   ],
   "packages/folio/src/FolioShelf.jsx": [
     {
-      "target": "Dropdown",
-      "uses": 2,
-      "stars": 3
-    },
-    {
       "target": "ContentCard",
       "uses": 2,
       "stars": 3
@@ -6185,22 +6215,17 @@
       "stars": 3
     },
     {
-      "target": "ButtonGroup",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "Menu",
-      "uses": 1,
-      "stars": 3
-    },
-    {
       "target": "Table",
       "uses": 1,
       "stars": 3
     },
     {
       "target": "CatalogSearch",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "BrowseBar",
       "uses": 1,
       "stars": 3
     },
@@ -8172,7 +8197,17 @@
     {
       "target": "Button",
       "uses": 4,
-      "stars": 5
+      "stars": 4
+    },
+    {
+      "target": "Carousel",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "SectionSplit",
+      "uses": 1,
+      "stars": 3
     }
   ],
   "packages/shell/src/AppShell.jsx": [
@@ -8239,6 +8274,40 @@
       "stars": 3
     }
   ],
+  "packages/shell/src/BrowseControls.jsx": [
+    {
+      "target": "Dropdown",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "ButtonGroup",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Menu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "BrowseBar",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "packages/shell/src/BrowserTopBar.jsx": [
+    {
+      "target": "Button",
+      "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Breadcrumb",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/shell/src/CanvasReadouts.jsx": [
     {
       "target": "IconLoader",
@@ -8275,6 +8344,16 @@
       "stars": 3
     },
     {
+      "target": "BrowseControls",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "BrowseBar",
+      "uses": 1,
+      "stars": 3
+    },
+    {
       "target": "CatalogPage",
       "uses": 1,
       "stars": 3
@@ -8302,17 +8381,17 @@
       "stars": 3
     },
     {
-      "target": "ButtonGroup",
-      "uses": 1,
-      "stars": 3
-    },
-    {
       "target": "ContentCard",
       "uses": 1,
       "stars": 3
     },
     {
       "target": "TabsRow",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "BrowseControls",
       "uses": 1,
       "stars": 3
     },
@@ -8382,13 +8461,8 @@
     },
     {
       "target": "Dropdown",
-      "uses": 3,
-      "stars": 4
-    },
-    {
-      "target": "Menu",
-      "uses": 3,
-      "stars": 4
+      "uses": 2,
+      "stars": 3
     },
     {
       "target": "ContentCard",
@@ -8396,12 +8470,12 @@
       "stars": 3
     },
     {
-      "target": "Tooltip",
-      "uses": 1,
+      "target": "Menu",
+      "uses": 2,
       "stars": 3
     },
     {
-      "target": "ButtonGroup",
+      "target": "Tooltip",
       "uses": 1,
       "stars": 3
     },
@@ -8417,6 +8491,11 @@
     },
     {
       "target": "IconLoader",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "BrowseControls",
       "uses": 1,
       "stars": 3
     },
@@ -9123,6 +9202,13 @@
       "stars": 3
     }
   ],
+  "packages/shell/src/SignInPage.jsx": [
+    {
+      "target": "AccountForm",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
   "packages/shell/src/StudioCreate.jsx": [
     {
       "target": "ActionButton",
@@ -9327,6 +9413,13 @@
       "target": "Button",
       "uses": 3,
       "stars": 5
+    }
+  ],
+  "packages/shell/src/themeAction.js": [
+    {
+      "target": "HomeRail",
+      "uses": 1,
+      "stars": 3
     }
   ],
   "packages/store/src/PrintBuyButton.jsx": [
@@ -11466,16 +11559,11 @@
   "showcase/src/pages/FoundationsMono.jsx": [
     {
       "target": "DocSection",
-      "uses": 6,
+      "uses": 4,
       "stars": 4
     },
     {
       "target": "CodeCell",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "TabsRow",
       "uses": 1,
       "stars": 3
     },
@@ -11759,7 +11847,7 @@
   "showcase/src/pages/PreviewFrame.jsx": [
     {
       "target": "ErrorBoundary",
-      "uses": 1,
+      "uses": 2,
       "stars": 3
     }
   ],
@@ -11866,7 +11954,7 @@
   "showcase/src/pages/SetPage.jsx": [
     {
       "target": "Link",
-      "uses": 5,
+      "uses": 4,
       "stars": 4
     },
     {
@@ -11877,6 +11965,16 @@
     {
       "target": "DocHeader",
       "uses": 2,
+      "stars": 3
+    },
+    {
+      "target": "Accordion",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "AccordionPanel",
+      "uses": 1,
       "stars": 3
     },
     {
@@ -12025,6 +12123,13 @@
     },
     {
       "target": "JourneyExplorer",
+      "uses": 1,
+      "stars": 3
+    }
+  ],
+  "showcase/src/previews/BrowserTopBar.jsx": [
+    {
+      "target": "Button",
       "uses": 1,
       "stars": 3
     }
@@ -12443,6 +12548,61 @@
     },
     {
       "target": "Button",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "AccountMenu",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "Dropdown",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "CanvasRuler",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "LabeledControlSection",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "LeftRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RailPill",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "ToolRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "EditorRightRail",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RailTop",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RightRailTop",
+      "uses": 1,
+      "stars": 3
+    },
+    {
+      "target": "RailPillRight",
       "uses": 1,
       "stars": 3
     }
@@ -13340,23 +13500,6 @@
   "showcase/src/previews/RailFile.jsx": [
     {
       "target": "Button",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
-  "showcase/src/previews/RailFloat.jsx": [
-    {
-      "target": "LabeledControl",
-      "uses": 2,
-      "stars": 3
-    },
-    {
-      "target": "ToggleSwitch",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "Slider",
       "uses": 1,
       "stars": 3
     }
