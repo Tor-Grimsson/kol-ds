@@ -1,0 +1,22 @@
+{
+  "brand": {
+    "title": "Ferrow Works brand book",
+    "shelf": "brand",
+    "code": "BRD"
+  },
+  "knowledge": {
+    "title": "Knowledge",
+    "shelf": "work",
+    "code": "KNW"
+  },
+  "clients": {
+    "title": "Clients",
+    "shelf": "studio",
+    "code": "CLI"
+  },
+  "illustrations": {
+    "title": "Illustrations",
+    "shelf": "work",
+    "code": "ILL"
+  }
+}

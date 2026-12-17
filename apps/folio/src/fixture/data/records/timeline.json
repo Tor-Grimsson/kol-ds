@@ -1,0 +1,242 @@
+[
+  {
+    "year": 2012,
+    "kind": "education",
+    "cv": true,
+    "title": "BA Fine Arts",
+    "org": "Norrhaven College of Art",
+    "notes": ""
+  },
+  {
+    "year": 2018,
+    "kind": "education",
+    "cv": true,
+    "title": "Exchange, book workshop",
+    "org": "Vossberg Academy",
+    "notes": ""
+  },
+  {
+    "year": 2018,
+    "kind": "education",
+    "cv": true,
+    "title": "BA Design",
+    "org": "Norrhaven College of Art",
+    "notes": ""
+  },
+  {
+    "year": 2013,
+    "kind": "work",
+    "cv": true,
+    "title": "Print room assistant",
+    "org": "Norrhaven College of Art",
+    "notes": ""
+  },
+  {
+    "year": 2016,
+    "kind": "work",
+    "cv": true,
+    "title": "Assistant",
+    "org": "Corvid Press",
+    "notes": ""
+  },
+  {
+    "year": 2018,
+    "kind": "work",
+    "cv": true,
+    "title": "Founder, designer",
+    "org": "Ferrow Works",
+    "notes": ""
+  },
+  {
+    "year": 2021,
+    "kind": "work",
+    "cv": true,
+    "title": "Packaging",
+    "org": "Ostrand Bakery",
+    "notes": ""
+  },
+  {
+    "year": 2023,
+    "kind": "work",
+    "cv": true,
+    "title": "Timetables",
+    "org": "Pellam Ferries",
+    "notes": ""
+  },
+  {
+    "year": 2014,
+    "kind": "award",
+    "cv": false,
+    "title": "Young artist grant",
+    "org": "Saltmere Arts Fund",
+    "notes": ""
+  },
+  {
+    "year": 2023,
+    "kind": "award",
+    "cv": false,
+    "title": "Coastal Design Prize, shortlist",
+    "org": "Coastal Design Prize",
+    "notes": ""
+  },
+  {
+    "year": 2019,
+    "kind": "type",
+    "cv": false,
+    "title": "Quay Mono",
+    "org": "Ferrow Works",
+    "notes": ""
+  },
+  {
+    "year": 2024,
+    "kind": "type",
+    "cv": false,
+    "title": "Timetable Sans",
+    "org": "Ferrow Works",
+    "notes": ""
+  },
+  {
+    "year": 2011,
+    "kind": "exhibition",
+    "cv": false,
+    "title": "College show",
+    "org": "Norrhaven College of Art",
+    "notes": ""
+  },
+  {
+    "year": 2014,
+    "kind": "exhibition",
+    "cv": false,
+    "title": "Salt Sequence",
+    "org": "The Lamp House",
+    "notes": ""
+  },
+  {
+    "year": 2015,
+    "kind": "exhibition",
+    "cv": false,
+    "title": "Salt and glass",
+    "org": "Graduation show",
+    "notes": ""
+  },
+  {
+    "year": 2016,
+    "kind": "exhibition",
+    "cv": false,
+    "title": "Driftlight",
+    "org": "The ferry shed",
+    "notes": ""
+  },
+  {
+    "year": 2017,
+    "kind": "exhibition",
+    "cv": false,
+    "title": "New drawings",
+    "org": "The Lamp House",
+    "notes": ""
+  },
+  {
+    "year": 2016,
+    "kind": "video",
+    "cv": false,
+    "title": "Driftlight, a short film",
+    "org": "The ferry shed",
+    "notes": ""
+  },
+  {
+    "year": 2019,
+    "kind": "video",
+    "cv": false,
+    "title": "Glass Coast, a film for the record",
+    "org": "Low Weather",
+    "notes": ""
+  },
+  {
+    "year": 2015,
+    "kind": "music",
+    "cv": false,
+    "title": "Four songs",
+    "org": "Tin Orchard",
+    "notes": ""
+  },
+  {
+    "year": 2017,
+    "kind": "music",
+    "cv": false,
+    "title": "Sunday sets",
+    "org": "The Lamp House",
+    "notes": ""
+  },
+  {
+    "year": 2019,
+    "kind": "music",
+    "cv": false,
+    "title": "Low Weather — Glass Coast",
+    "org": "Low Weather",
+    "notes": ""
+  },
+  {
+    "year": 2014,
+    "kind": "press",
+    "cv": false,
+    "title": "Salt, slowly",
+    "org": "Norrhaven Courier",
+    "notes": ""
+  },
+  {
+    "year": 2016,
+    "kind": "press",
+    "cv": false,
+    "title": "Driftlight",
+    "org": "Harbour Post",
+    "notes": ""
+  },
+  {
+    "year": 2017,
+    "kind": "press",
+    "cv": false,
+    "title": "Tin Orchard",
+    "org": "Static Monthly",
+    "notes": ""
+  },
+  {
+    "year": 2019,
+    "kind": "press",
+    "cv": false,
+    "title": "Glass Coast interview",
+    "org": "Harbour Post",
+    "notes": ""
+  },
+  {
+    "year": 2018,
+    "kind": "milestone",
+    "cv": false,
+    "title": "Ferrow Works opens",
+    "org": "Norrhaven",
+    "notes": ""
+  },
+  {
+    "year": 2025,
+    "kind": "milestone",
+    "cv": false,
+    "title": "Harbour Start programme",
+    "org": "Norrhaven",
+    "notes": ""
+  },
+  {
+    "year": 2018,
+    "kind": "profile",
+    "cv": false,
+    "title": "Studio site",
+    "org": "ferrow.example",
+    "notes": ""
+  },
+  {
+    "year": 2020,
+    "kind": "profile",
+    "cv": false,
+    "title": "Code",
+    "org": "github.com/ferrow-works",
+    "notes": ""
+  }
+]

@@ -1,0 +1,198 @@
+{
+  "folders": [
+    {
+      "id": "applications",
+      "description": "Application papers and invitations",
+      "files": [
+        {
+          "key": "applications/application-2016-02-10-is-en-norrhaven-college-visual-communication.pdf",
+          "name": "application-2016-02-10-is-en-norrhaven-college-visual-communication.pdf",
+          "what": "application 2016 02 10 is en norrhaven college visual communication",
+          "size": 14750,
+          "type": "application/pdf"
+        },
+        {
+          "key": "applications/invitation-2017-05-en-lamp-house.jpg",
+          "name": "invitation-2017-05-en-lamp-house.jpg",
+          "what": "invitation 2017 05 en lamp house",
+          "size": 15740,
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "description": "Artworks and posters",
+      "files": [
+        {
+          "key": "art/artwork-2014-03-salt-sequence.jpg",
+          "name": "artwork-2014-03-salt-sequence.jpg",
+          "what": "artwork 2014 03 salt sequence",
+          "size": 20993,
+          "type": "image/jpeg"
+        },
+        {
+          "key": "art/artwork-2014-03-salt-sequence.png",
+          "name": "artwork-2014-03-salt-sequence.png",
+          "what": "artwork 2014 03 salt sequence",
+          "size": 51822,
+          "type": "image/png"
+        },
+        {
+          "key": "art/poster-2016-09-driftlight-film-nights.jpg",
+          "name": "poster-2016-09-driftlight-film-nights.jpg",
+          "what": "poster 2016 09 driftlight film nights",
+          "size": 27995,
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "id": "cv",
+      "description": "Resumes as sent",
+      "files": [
+        {
+          "key": "cv/resume-2019-03-04-en.pdf",
+          "name": "resume-2019-03-04-en.pdf",
+          "what": "resume 2019 03 04 en",
+          "size": 14170,
+          "type": "application/pdf"
+        },
+        {
+          "key": "cv/resume-2024-10-02-en.pdf",
+          "name": "resume-2024-10-02-en.pdf",
+          "what": "resume 2024 10 02 en",
+          "size": 13986,
+          "type": "application/pdf"
+        }
+      ]
+    },
+    {
+      "id": "illustrations",
+      "description": "The harbour drawings",
+      "files": [
+        {
+          "key": "illustrations/harbour-01.png",
+          "name": "harbour-01.png",
+          "what": "harbour 01",
+          "size": 10443,
+          "type": "image/png"
+        },
+        {
+          "key": "illustrations/harbour-02.png",
+          "name": "harbour-02.png",
+          "what": "harbour 02",
+          "size": 10179,
+          "type": "image/png"
+        },
+        {
+          "key": "illustrations/harbour-03.png",
+          "name": "harbour-03.png",
+          "what": "harbour 03",
+          "size": 10018,
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "description": "A film, a sound and a PDF for the sampler",
+      "files": [
+        {
+          "key": "media/harbour-film.mp4",
+          "name": "harbour-film.mp4",
+          "what": "harbour film",
+          "size": 31379,
+          "type": "video/mp4"
+        },
+        {
+          "key": "media/harbour-notes.pdf",
+          "name": "harbour-notes.pdf",
+          "what": "harbour notes",
+          "size": 14444,
+          "type": "application/pdf"
+        },
+        {
+          "key": "media/harbour-tone.mp3",
+          "name": "harbour-tone.mp3",
+          "what": "harbour tone",
+          "size": 12813,
+          "type": "audio/mpeg"
+        }
+      ]
+    },
+    {
+      "id": "portraits",
+      "description": "Portraits for the resume",
+      "files": [
+        {
+          "key": "portraits/portrait-ottla-01.jpg",
+          "name": "portrait-ottla-01.jpg",
+          "what": "portrait ottla 01",
+          "size": 11448,
+          "type": "image/jpeg"
+        },
+        {
+          "key": "portraits/portrait-ottla-02.jpg",
+          "name": "portrait-ottla-02.jpg",
+          "what": "portrait ottla 02",
+          "size": 11742,
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "id": "press",
+      "description": "Press scans",
+      "files": [
+        {
+          "key": "press/press-2014-04-02-en-norrhaven-courier-salt-sequence.jpg",
+          "name": "press-2014-04-02-en-norrhaven-courier-salt-sequence.jpg",
+          "what": "press 2014 04 02 en norrhaven courier salt sequence",
+          "size": 61358,
+          "type": "image/jpeg"
+        }
+      ]
+    },
+    {
+      "id": "school",
+      "description": "School papers",
+      "files": [
+        {
+          "key": "school/thesis-2015-is-ba-fine-arts-salt-and-glass.pdf",
+          "name": "thesis-2015-is-ba-fine-arts-salt-and-glass.pdf",
+          "what": "thesis 2015 is ba fine arts salt and glass",
+          "size": 15210,
+          "type": "application/pdf"
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "description": "Portfolio pictures",
+      "files": [
+        {
+          "key": "work/corvid-press.jpg",
+          "name": "corvid-press.jpg",
+          "what": "corvid press",
+          "size": 19126,
+          "type": "image/jpeg"
+        },
+        {
+          "key": "work/nimbus-tools.jpg",
+          "name": "nimbus-tools.jpg",
+          "what": "nimbus tools",
+          "size": 20900,
+          "type": "image/jpeg"
+        },
+        {
+          "key": "work/pellam-ferries.jpg",
+          "name": "pellam-ferries.jpg",
+          "what": "pellam ferries",
+          "size": 19494,
+          "type": "image/jpeg"
+        }
+      ]
+    }
+  ]
+}

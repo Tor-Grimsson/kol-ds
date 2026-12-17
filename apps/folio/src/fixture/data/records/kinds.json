@@ -1,0 +1,42 @@
+[
+  {
+    "key": "education",
+    "label": "Education"
+  },
+  {
+    "key": "work",
+    "label": "Work"
+  },
+  {
+    "key": "award",
+    "label": "Awards"
+  },
+  {
+    "key": "type",
+    "label": "Typefaces"
+  },
+  {
+    "key": "exhibition",
+    "label": "Exhibitions"
+  },
+  {
+    "key": "video",
+    "label": "Film and video"
+  },
+  {
+    "key": "music",
+    "label": "Music"
+  },
+  {
+    "key": "press",
+    "label": "Press"
+  },
+  {
+    "key": "milestone",
+    "label": "Milestones"
+  },
+  {
+    "key": "profile",
+    "label": "Profiles"
+  }
+]
