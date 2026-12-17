@@ -1,22 +1,17 @@
 import { useEffect, useState } from 'react'
 import Link from '../atoms/Link.jsx'
 
-/* taxonomy-ok: molecule — a message and a Link on one floating row */
-
 /**
- * Toast — A short floating message with one action. One short message on a floating row, with one action (plan-2026-11-18-kolbox-system W31.2 batch 4,
- * 2026-11-18; kolbox's Toast, Figma 288:7452). One row: the message (Inter 11 / 15 medium, the ink) then one `Link`,
- * 12 apart; padding 8 top and bottom, 12 right, 16 left; radius 12; the secondary surface on the one floating surface
- * (`.kol-overlay-surface`), clipped. Its one look. Feedback.
+ * Toast — A short message that floats up for a moment, with one action.
  *
- *   toast({ message: 'Saved', action: 'Show in Files', onAction })   // from anywhere: raises it in the ToastHost
- *   <ToastHost />                                                     // once, at the app's root
+ *   toast({ message: 'Saved', action: 'Show in Files', onAction })
+ *   <ToastHost />
  *
- * @param {string}   [message]  the message
- * @param {string}   [action]   the Link's words; none, no Link
- * @param {Function} [onAction] the Link's press
+ * @param {ReactNode} [message]   what happened
+ * @param {string}    [action]    the words of a link after it
+ * @param {Function}  [onAction]  called by the link
  */
-export default function Toast({ message = 'File moved', action = 'Show in kol-ds-ui [library files]', onAction }) {
+export default function Toast({ message, action, onAction }) {
   return (
     <div role="status" data-toast
       className="kol-toast kol-overlay-surface flex items-center gap-3 overflow-clip py-2 pr-3 pl-4">
@@ -31,10 +26,7 @@ const TOAST_EVENT = 'kol:toast'
 /** toast — raise one Toast in the ToastHost: `toast({ message, action, onAction })`. */
 export const toast = (detail) => window.dispatchEvent(new CustomEvent(TOAST_EVENT, { detail }))
 
-/**
- * ToastHost — The one toast on screen, mounted once. The one toast on screen: at the foot of the window, centred, 80 up so it clears an editor's dock, for
- * 4 s or until the next one. Mount it once.
- */
+/** ToastHost — Where `toast()` shows its Toast: at the foot of the window, centred, for 4 seconds or until the next one. Mount it once. */
 export function ToastHost() {
   const [t, setT] = useState(null)
   useEffect(() => {
@@ -46,7 +38,7 @@ export function ToastHost() {
   if (!t) return null
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-20 z-50 flex justify-center">
-      <div className="pointer-events-auto">
+      <div key={t.key} className="pointer-events-auto transition-[opacity,translate] duration-300 ease-(--kol-ease-house) starting:translate-y-2 starting:opacity-0 motion-reduce:transition-none">
         <Toast key={t.key} message={t.message} action={t.action} onAction={() => { t.onAction?.(); setT(null) }} />
       </div>
     </div>

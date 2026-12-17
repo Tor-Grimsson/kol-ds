@@ -3,8 +3,8 @@ import { fixtureClient } from './fixture/client'
 import { BOOKS, DOCS, SHELVES, SUBSHELVES, keyOf, findDoc, relatedOf, tagsOfBook } from './lib/books'
 import { fmtDate } from './lib/catalogue'
 import { PAGES } from './fixture/pages.jsx'
-import studio from '@kolkrabbi/kol-print/fixtures/studio.json'
-import meta from '@kolkrabbi/kol-print/fixtures/print.json'
+import studio from './fixture/studio.json'
+import meta from './fixture/print.json'
 
 const library = { BOOKS, DOCS, SHELVES, SUBSHELVES, keyOf, findDoc, relatedOf, tagsOfBook, fmtDate }
 

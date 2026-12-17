@@ -72,7 +72,7 @@ function Channel() {
   return (
     <div className="flex flex-col items-start gap-3">
       <FlipCard flipped={flipped} width={320} front={<ChannelFront />} back={<ChannelBack />} />
-      <Button tone="primary" size="sm" onClick={() => setFlipped((f) => !f)}>{flipped ? 'Show front' : 'Show back'}</Button>
+      <Button variant="secondary" size="xs" onClick={() => setFlipped((f) => !f)}>{flipped ? 'Show front' : 'Show back'}</Button>
     </div>
   )
 }
@@ -92,7 +92,7 @@ function ParamsRail() {
       </LabeledControlSection>
       <LabeledControlSection label="Colour" divided>
         <LabeledControl label="THEME">
-          <Dropdown value={theme} onChange={setTheme} variant="grey" size="sm" options={[{ value: 'kol', label: 'KOL' }, { value: 'paper', label: 'Paper' }, { value: 'dark', label: 'Dark' }]} />
+          <Dropdown value={theme} onChange={setTheme} variant="grey" size="xs" options={[{ value: 'kol', label: 'KOL' }, { value: 'paper', label: 'Paper' }, { value: 'dark', label: 'Dark' }]} />
         </LabeledControl>
         <LabeledControl horizontal label="Invert" labelWidth="auto"><ToggleSwitch checked={invert} onChange={setInvert} aria-label="Invert" /></LabeledControl>
       </LabeledControlSection>

@@ -2,23 +2,14 @@ import Figure from '../atoms/Figure.jsx'
 import Image from '../atoms/Image.jsx'
 
 /**
- * ImageBlock — A captioned image for prose. a captioned prose image: the DS Figure shell (optional label,
- * aspect-locked bordered frame, optional figcaption) wrapping a cover-fit DS
- * Image. The long-form counterpart to VideoBlock — both compose the same
- * Figure atom, so the frame chrome lives in one place.
+ * ImageBlock — A picture in a Figure, cropped to the frame.
  *
- * De-Sanitized: takes a resolved `src` string (no CMS `value` object, no
- * SanityImage URL builder). Missing `src` degrades to Image's own
- * AssetPlaceholder rather than rendering an empty frame.
- *
- * Label and caption render exactly as authored — no casing transforms.
- *
- * @param {string} src      resolved image URL
- * @param {string} alt      alt text
- * @param {string} label    small mono label above the frame
- * @param {string} caption  figcaption below the frame
- * @param {string} aspect   CSS aspect-ratio for the frame (default '5/3')
- * @param {string} className extra classes on the <figure>
+ * @param {string} src             the picture's address
+ * @param {string} [alt='']        the picture in words
+ * @param {string} [label]         a small line over the frame
+ * @param {string} [caption]       a line under the frame
+ * @param {string} [aspect='5/3']  the frame's shape
+ * @param {string} [className]     extra classes
  */
 export default function ImageBlock({ src, alt = '', label, caption, aspect = '5/3', className = '' }) {
   return (

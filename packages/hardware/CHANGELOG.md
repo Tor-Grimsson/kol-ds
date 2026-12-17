@@ -1,5 +1,10 @@
 # @kolkrabbi/kol-hardware
 
+## 0.13.5 — 2026-12-16
+
+- ModuleRecorder's REC button asks for `variant="destructive"`; it looks the same and no longer warns in dev.
+- `EnvelopeGenerator`'s choices are `ToggleGroup`. Needs kol-component 0.456.0 and kol-theme 0.297.0.
+
 ## 0.13.4 — 2026-12-13
 
 - ModuleRecorder and SignalReference name `tone="primary"` where they wrote its alias `grey`; the same paint (plan-2026-12-13-checks-that-see W3).

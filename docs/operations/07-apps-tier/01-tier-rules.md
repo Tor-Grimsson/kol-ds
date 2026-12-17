@@ -54,7 +54,9 @@ Two surfaces, two jobs. **Development and testing are local** — each app has i
 
 **Every dev server listens on the network** (user ruling 2026-10-23). `server: { port, host: true }` in the app's Vite config, never a `--host` flag on the root script (a flag passed through `pnpm --filter … dev -- --host` does not reach Vite, and the server silently binds localhost only). The app then opens on this machine and on a phone on the same wifi at `http://<the Mac's LAN IP>:<port>`, the address Vite prints as its Network line. `pnpm hubs` ran the three review surfaces together (the studio hub, Mirror, Monitor); Mirror's and Monitor's left on 2026-11-29 with the editor's, and the studio hub runs in `apps/layouts` at `/app/studio` since 2026-12-05, so the script went with it: `pnpm layouts` (5212) is the one review surface.
 
-Four pieces make the slug work:
+**Since 2026-12-17 (plan-2026-12-16-small-kol-code 3.3) the public deploy is the new showcase, `apps/showcase`, alone.** `pnpm build` builds it into `apps/showcase/dist`; the layouts, tools and metric apps are not deployed and run locally. `pnpm build:all` still builds the old showcase with the three apps inside it as below, and `pnpm showcase:all` runs the old showcase. The deploy before the switch is kept in `_local/retired/255-old-deploy/`.
+
+Four pieces made the slug work, while the apps were deployed:
 
 - `base: '/apps/<name>/'` in the app's Vite config.
 - `outDir` pointing into `showcase/dist/apps/<name>`, with `emptyOutDir: true`, built after the showcase so it is not wiped.

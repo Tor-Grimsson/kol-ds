@@ -1,97 +1,43 @@
-import { useRef, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { toneClass } from '../utilities/tone.js'
 import { glyphSize } from '../hooks/glyphLadders.js'
+import ButtonBase from './ButtonBase.jsx'
+import FieldError from './FieldError.jsx'
 
 /**
- * Input — single-input atom built on the .kol-control shell.
+ * Input — A field for one line of text or a number.
  *
- *   variant unset (default)    — the nearest `kol-tone-*` wrapper's tone, else filled
- *   variant="filled"           — persistent solid bg (= button primary chrome)
- *   variant="outline"          — bordered, transparent bg — THE secondary
- *                                treatment (2026-07-08 chrome law: one
- *                                secondary, always subordinate to filled)
- *   ONE INPUT, ITS LOOK THE THEME'S (plan-2026-11-29-one-set-fold W2): height, padding, gap, radius, the fill, the
- *                                focus line, the value's and the affixes' type, the glyph's size and line are
- *                                `--kol-input-*` (kol-theme kol-components-atoms.css, Input); the default theme leaves them
- *                                unset and draws what the default path always drew, `data-theme-variant="kolbox"` sets
- *                                kolbox's per size (sm the 24 field, md the rail's search 32, lg the search modal's 44).
- *                                Their old theme branches are in `_tmp/2026-11-29-one-set-fold/`.
- *                                Every field: the press that focuses it selects its whole value, a second press places the
- *                                caret; `hug` sizes the value to its text (a number field, its unit right after it); `text`
- *                                marks a field for words (a theme may set its type, kolbox the sans 11 / 16).
- *   tone="inverse"             — the dark chip (`fg-ab-24`) for a washed plane
- *                                (ControlToneInverse, 2026-08-27); same prop on ViewToggle · Dropdown
- *   size="xs"                  — the panel step (ControlsXsStep, 2026-09-01):
- *                                kol-mono-8 in a 22px shell; opt-in by prop
- *   onCommit                   — `(trimmed) => void` on blur / Enter (Escape
- *                                restores): the rack commits a module name or a
- *                                scope expression, not every keystroke. With it
- *                                the field keeps a local draft seeded from
- *                                `value`; `onChange` still fires live if given.
- *                                After the commit the draft RE-SNAPS to `value`,
- *                                so a rejected commit falls back to the last
- *                                good value rather than lingering — which makes
- *                                `type="number"` + `onCommit` the draft/commit
- *                                number idiom outright (parse and clamp at the
- *                                call site; fxr's NumberField, retired 2026-09-03).
- *                                It is `useFieldCommit` (W2, adopted for every field): a changed value
- *                                commits on Enter or leaving, Escape restores and leaves, ArrowUp and
- *                                ArrowDown step a number by 1 (Shift 10) and commit.
- *   variant="bare"             — no chrome (InputIconGapAndBareVariant, kol-fxr 2026-12-03): the value alone (its
- *                                slots and `unit` beside it), no ground, padding, height, radius or focus line; it
- *                                sizes to its text (`minChars` characters at least, 6 unset) and takes the row's type
- *                                and ink; its `unit` is in the value's type and ink, not the meta ink. For a rename in
- *                                place, where the host row shows the editing state. `minChars` (InputBareNarrowAndUnit,
- *                                kol-fxr 2026-12-03: the timeline's one-digit time cells) lowers or drops the floor. `unitQuiet` (InputBareUnitQuiet,
- *                                kol-fxr 2026-12-03): the unit in the affixes' muted ink (`--kol-input-affix-color`, unset
- *                                fg-meta, kolbox oq-64), 2 after the value, still in the value's type
- *   variant="ghost"            — legacy alias, resolves to outline
- *   variant="property"         — the Figma property field (PropertyField,
- *                                2026-08-12): filled chrome, dim `affordance`
- *                                (letter or icon node) at a 6px gap, the value
- *                                HUGS its own length (mono ch-width — number-
- *                                safe, no `size` attr), and `unit` renders
- *                                IMMEDIATELY after the value (`0°`, `100%`).
- *                                Shell fills its cell, content left-packed.
- *                                Width tracks `value` — controlled usage only.
- *
- *   size="sm" / "md" (default) / "lg" — matched padding + type class
- *
- * Sizing:
- *   preset — `rail` (2026-10-25): the control in a rail's row — its step's height, 8 at the sides instead of the
- *     step's 12 (*"call it a variant or preset for input on rails"*); the Slider's readout passes it through
- *   chars — HTML `size` attribute on the inner input. When set, the inner
- *     <input> sizes to N characters and the shell hugs (padding + prefix +
- *     N chars + suffix + padding). Use for known-format values (hex,
- *     percentage, integer counts). Drops `flex-1` so the input doesn't
- *     overflow into empty trailing space.
- *   width — explicit shell width override (e.g. "100%", "240px"). For
- *     stretch behavior, set the shell width and let the inner input fill.
- *
- * Props:
- *   prefix / suffix — small static text (e.g. "#", "%") rendered inside
- *     the shell at text-meta. aria-hidden — affordances, not labels.
- *   iconLeft — name of a leading icon rendered inside the shell (e.g.
- *     "search-16"). iconSize overrides the size-derived default.
- *   slotLeft — arbitrary leading node rendered inside the shell, before
- *     iconLeft/prefix — the paint-bar anatomy ([swatch] FFFFFF is ONE
- *     container, not two boxes; ColorSwatchFieldSizing 2026-08-12). The
- *     consumer owns the node's sizing; the shell's padding frames it.
- *   slotRight — its trailing mirror: an interactive node inside the shell, after the unit /
- *     suffix — a combo field's chevron (the design editor's type size, 2026-09-27: the chevron
- *     sat OUTSIDE the field as a second control). Not aria-hidden: it is a control.
- *   onClear — the clear x at the field's end, drawn while there is text (SearchInput's); a press calls it and keeps the
- *     focus in the field. `type="search"` never draws the browser's own clear button.
- *   stepper — the step arrows (InputKolboxInterAndStepArrows, kol-fxr 2026-12-04, after Glyphs): an up and a down arrow
- *     at the field's right end, each a press of ArrowUp or ArrowDown (by 1, Shift 10, then commit). Needs `onCommit`; a
- *     value that is not a number does not step. Out of the tab order (the keys already step). `.kol-input-step` in kol-theme.
- *   error — the field's error (float-everything W3 row 36, 2026-11-04): `true` marks it (`aria-invalid`, the
- *     alert-triangle in the error ink at the trailing edge); a string is also the message under the field, in
- *     the hint role with the info glyph.
- *
- * Chrome (bg/border/padding/transition/disabled) comes from .kol-control;
- * Input owns prefix/suffix/icon layout + the inner <input> styling.
+ * @param {string}                                                      [value]               the text
+ * @param {Function}                                                    [onChange]            called with the event on every key
+ * @param {Function}                                                    [onCommit]            `(text) => void`, called on Enter or when the field is left; Escape puts the old text back
+ * @param {string}                                                      [type='text']         the input type
+ * @param {string}                                                      [placeholder]         the words shown while it is empty
+ * @param {'filled'|'outline'|'property'|'bare'}                        [variant]             filled, a border only, a small value with its letter, or no box at all
+ * @param {'primary'|'secondary'|'inverted'|'outline'|'ghost'|'sunken'} [tone]                the fill, as on a Button
+ * @param {'xs'|'sm'|'md'|'lg'}                                         [size='xs']           the height
+ * @param {'rail'}                                                      [preset]              the spacing for a row in a rail
+ * @param {string}                                                      [iconLeft]            an icon at the start
+ * @param {number}                                                      [iconSize]            the size of that icon
+ * @param {ReactNode}                                                   [prefix]              small text at the start, such as #
+ * @param {ReactNode}                                                   [suffix]              small text at the end
+ * @param {ReactNode}                                                   [affordance]          the letter or icon of a `property` field
+ * @param {ReactNode}                                                   [unit]                the unit, right after the value
+ * @param {boolean}                                                     [unitQuiet=false]     a faded unit in a `bare` field
+ * @param {ReactNode}                                                   [slotLeft]            your own part at the start
+ * @param {ReactNode}                                                   [slotRight]           your own part at the end
+ * @param {Function}                                                    [onClear]             shows an x while there is text, and is called by it
+ * @param {string}                                                      [clearLabel='Clear']  the name of the x
+ * @param {boolean}                                                     [stepper=false]       up and down arrows for a number; needs `onCommit`
+ * @param {boolean|string}                                              [error]               marks the field, and a string shows under it
+ * @param {boolean}                                                     [disabled=false]      cannot be changed
+ * @param {number}                                                      [chars]               the width in characters
+ * @param {string|number}                                               [width]               the width of the whole field
+ * @param {boolean}                                                     [hug=false]           as wide as its text
+ * @param {number}                                                      [minChars=6]          the least width of a `bare` field, in characters
+ * @param {boolean}                                                     [text=false]          the type for words, not numbers
+ * @param {string}                                                      [className]           extra classes
+ * @param {string}                                                      [inputClassName]      extra classes on the input itself
  */
 
 export function selectOnFirstPress(e) {
@@ -172,7 +118,7 @@ export default function Input({
   stepper = false,
   ...inputProps
 }) {
-  const size = sizeProp ?? 'md'
+  const size = sizeProp ?? 'xs'
   const isNumber = type === 'number'
   const fixedChars = typeof chars === 'number'
   const resolvedIconSize = iconSize ?? glyphSize(size)
@@ -200,24 +146,24 @@ export default function Input({
     : null
 
   const inputRef = useRef(null)
+  const errorId = useId()
   const stepKey = (key) => (e) => commitProps?.onKeyDown({ key, shiftKey: e.shiftKey, metaKey: false, ctrlKey: false, altKey: false, preventDefault() {}, stopPropagation() {}, currentTarget: inputRef.current })
   const keepFocus = (e) => e.preventDefault()
 
   const propertyLen = Math.max(String(value ?? placeholder ?? '').length, 1)
+  const unitHug = unit !== undefined && !isBare && !isProperty && !fixedChars && !hug
+  const unitText = String((commitProps ? commitProps.value : value) || placeholder || '') || '0'
 
-  const errorMark = error ? <span aria-hidden="true" className="kol-control-error flex items-center shrink-0 pl-2 text-[var(--ui-error)]"><IconLoader name="alert-triangle" size={14} /></span> : null
-  const errorText = typeof error === 'string' && error ? (
-    <span role="alert" className={`flex items-center gap-1.5 kol-mono-10 text-body`}>
-      <IconLoader name="info" size={12} />{error}
-    </span>
-  ) : null
+  const invalid = Boolean(error) || inputProps['aria-invalid'] === true || inputProps['aria-invalid'] === 'true'
+  const errorMark = invalid ? <span aria-hidden="true" className="kol-control-error flex items-center shrink-0 pl-2 text-[var(--ui-error)]"><IconLoader name="alert-triangle" size={14} /></span> : null
+  const errorText = typeof error === 'string' && error ? <FieldError id={errorId}>{error}</FieldError> : null
 
   const heightCls = 'h-lh'
 
   const inputCls = isBare ? `p-0 bg-transparent border-none outline-none field-sizing-content ${inputClassName}`.trim() : [
     'kol-input-value min-w-0 bg-transparent border-none outline-none text-auto',
     heightCls,
-    hug ? 'field-sizing-content' : !fixedChars && !isProperty && 'flex-1',
+    hug ? 'field-sizing-content' : unitHug ? 'shrink-0' : !fixedChars && !isProperty && 'flex-1',
     prefix !== undefined && 'kol-input-value--lead',
     suffix !== undefined && 'kol-input-value--suffix',
     isNumber && 'hide-number-spinners',
@@ -225,12 +171,36 @@ export default function Input({
     inputClassName,
   ].filter(Boolean).join(' ')
 
+  const input = (
+    <input
+      type={type}
+      {...(commitProps
+        ? commitProps
+        : value !== undefined
+          ? { value: value ?? '', onChange, readOnly: !onChange || undefined }
+          : { onChange })}
+      placeholder={placeholder}
+      disabled={disabled}
+      spellCheck={false}
+      size={fixedChars ? chars : undefined}
+      className={inputCls}
+      style={isProperty ? { width: `calc(${propertyLen}ch + 2px)` } : isBare ? { minWidth: `${minChars}ch` } : unitHug ? { gridArea: '1 / 1', width: 0, minWidth: '100%' } : undefined}
+      {...inputProps}
+      aria-describedby={[inputProps['aria-describedby'], typeof error === 'string' && error && errorId].filter(Boolean).join(' ') || undefined}
+      aria-invalid={invalid || undefined}
+      {...(commitProps || {})}
+      onMouseDown={(e) => { inputProps.onMouseDown?.(e); selectOnFirstPress(e) }}
+      ref={(el) => { inputRef.current = el; const r = inputProps.ref; if (typeof r === 'function') r(el); else if (r) r.current = el }}
+    />
+  )
+  const unitMark = <span aria-hidden="true" className={`${!isBare ? 'text-meta ' : unitQuiet ? 'ml-0.5 text-body ' : ''}${unitHug ? 'min-w-0 flex-1 cursor-text' : 'shrink-0'}`}>{unit}</span>
+
   const shell = (
     <label
       className={shellCls}
       style={width ? { width: typeof width === 'number' ? `${width}px` : width } : undefined}
       aria-disabled={disabled || undefined}
-      aria-invalid={error ? true : undefined}
+      aria-invalid={invalid || undefined}
     >
       {slotLeft && (
         <span className="kol-input-slot flex items-center shrink-0">{slotLeft}</span>
@@ -246,47 +216,27 @@ export default function Input({
       {affordance !== undefined && (
         <span aria-hidden="true" className="text-meta pr-1.5 shrink-0 inline-flex items-center">{affordance}</span>
       )}
-      <input
-        type={type}
-        {...(commitProps
-          ? commitProps
-          : value !== undefined
-            ? { value: value ?? '', onChange, readOnly: !onChange || undefined }
-            : { onChange })}
-        placeholder={placeholder}
-        disabled={disabled}
-        spellCheck={false}
-        size={fixedChars ? chars : undefined}
-        className={inputCls}
-        style={isProperty ? { width: `calc(${propertyLen}ch + 2px)` } : isBare ? { minWidth: `${minChars}ch` } : undefined}
-        {...inputProps}
-        {...(commitProps || {})}
-        onMouseDown={(e) => { inputProps.onMouseDown?.(e); selectOnFirstPress(e) }}
-        ref={(el) => { inputRef.current = el; const r = inputProps.ref; if (typeof r === 'function') r(el); else if (r) r.current = el }}
-      />
-      {unit !== undefined && (
-        <span aria-hidden="true" className={`${!isBare ? 'text-meta ' : unitQuiet ? 'ml-0.5 text-[var(--kol-input-affix-color,var(--kol-fg-meta))] ' : ''}shrink-0`}>{unit}</span>
-      )}
+      {unitHug ? <span className="flex min-w-0 flex-1 items-center"><span className="inline-grid min-w-0 shrink-0"><span aria-hidden="true" className={`${inputCls} invisible col-start-1 row-start-1 whitespace-pre select-none`}>{unitText}</span>{input}</span>{unitMark}</span> : <>{input}{unit !== undefined && unitMark}</>}
       {suffix !== undefined && (
         <span aria-hidden="true" className="kol-input-suffix shrink-0">{suffix}</span>
       )}
       {onClear && value && (
-        <button type="button" aria-label={clearLabel} onMouseDown={keepFocus} onClick={() => { onClear(); inputRef.current?.focus() }}
-          className="ml-auto inline-flex size-4 shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-oq-64 hover:text-oq-96">
+        <ButtonBase aria-label={clearLabel} onMouseDown={keepFocus} onClick={() => { onClear(); inputRef.current?.focus() }}
+          className="ml-auto inline-flex size-4 shrink-0 items-center justify-center border-0 bg-transparent p-0 text-oq-64 [--kol-press-hover-fg:var(--kol-oq-96)]">
           <IconLoader name="x" size={12} />
-        </button>
+        </ButtonBase>
       )}
       {slotRight && (
         <span className="kol-input-trail flex items-center shrink-0 ml-auto">{slotRight}</span>
       )}
       {stepper && commitProps && (
         <span className="kol-input-step flex flex-col shrink-0">
-          <button type="button" tabIndex={-1} aria-label="Step up" disabled={disabled} className="kol-input-step-btn" onMouseDown={keepFocus} onClick={stepKey('ArrowUp')}><IconLoader name="chevron-up" size={10} /></button>
-          <button type="button" tabIndex={-1} aria-label="Step down" disabled={disabled} className="kol-input-step-btn" onMouseDown={keepFocus} onClick={stepKey('ArrowDown')}><IconLoader name="chevron-down" size={10} /></button>
+          <ButtonBase tabIndex={-1} aria-label="Step up" disabled={disabled} className="kol-input-step-btn" onMouseDown={keepFocus} onClick={stepKey('ArrowUp')}><IconLoader name="chevron-up" size={10} /></ButtonBase>
+          <ButtonBase tabIndex={-1} aria-label="Step down" disabled={disabled} className="kol-input-step-btn" onMouseDown={keepFocus} onClick={stepKey('ArrowDown')}><IconLoader name="chevron-down" size={10} /></ButtonBase>
         </span>
       )}
       {errorMark}
     </label>
   )
-  return errorText ? <span className="inline-flex flex-col gap-1.5" style={width ? { width: typeof width === 'number' ? `${width}px` : width } : undefined}>{shell}{errorText}</span> : shell
+  return errorText ? <span className={`${fixedChars || hug ? 'inline-flex' : 'flex min-w-0'} flex-col gap-1.5`} style={width ? { width: typeof width === 'number' ? `${width}px` : width } : undefined}>{shell}{errorText}</span> : shell
 }

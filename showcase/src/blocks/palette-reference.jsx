@@ -11,24 +11,19 @@ export const meta = {
 }
 export const stage = 'full'
 
-const RAMPS = ['kol-color-yellow', 'kol-color-red', 'kol-color-orange', 'kol-color-blue', 'kol-color-teal', 'kol-color-cream']
-const STOPS = [100, 200, 300, 400, 500]
-const ANCHORS = [
-  { ramp: 'kol-color-yellow', stop: 300 },
-  { ramp: 'kol-color-red', stop: 200 },
-  { ramp: 'kol-color-blue', stop: 400 },
-]
+const PALETTE = ['kol-palette']
+const HUES = ['blue', 'teal', 'green', 'yellow', 'red', 'orange', 'purple', 'neutral']
 
 export default function PaletteReference() {
   return (
     <div className="flex w-full flex-col gap-10 px-6 py-10 md:px-10">
       <div className="flex flex-col">
-        <ColorRamp ramp="kol-color-yellow" anchor={300} note="Pure-yellow lock — anchor at 300." />
-        <ColorRamp ramp="kol-color-teal" anchor={300} note="Cool secondary." />
+        <ColorRamp ramp="kol-base-default-yellow" stops={[912, 860, 640]} />
+        <ColorRamp ramp="kol-base-default-teal" stops={[914, 654]} />
         <ColorRamp
           label="Blue (explicit vars)"
-          vars={['--kol-color-blue-100', '--kol-color-blue-200', '--kol-color-blue-300', '--kol-color-blue-400', '--kol-color-blue-500']}
-          anchor="kol-color-blue-400"
+          vars={['--kol-base-default-blue-851', '--kol-base-default-blue-670', '--kol-base-default-blue-627', '--kol-base-default-blue-546', '--kol-base-default-blue-470']}
+          anchor="kol-base-default-blue-670"
         />
         <ColorRamp
           label="Brand accents (static hex)"
@@ -37,7 +32,7 @@ export default function PaletteReference() {
         />
       </div>
 
-      <SpectrumGrid ramps={RAMPS} stops={STOPS} brandAnchors={ANCHORS} />
+      <SpectrumGrid ramps={PALETTE} stops={HUES} />
     </div>
   )
 }

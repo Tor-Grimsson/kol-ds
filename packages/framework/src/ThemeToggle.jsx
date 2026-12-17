@@ -31,7 +31,7 @@ import { useTheme } from './theme.js'
  *                                    per size (22/24/32/40; icon-only is a
  *                                    geometry condition, not a variant)
  *     fullWidth  bool                stretches to a sidenav row
- *     size       'sm' | 'md' | 'lg'  moves pad + text + glyph together
+ *     size       'xs' | 'sm' | 'md' | 'lg'  moves pad + text + glyph together
  *
  *   variant "flush" — no pad, no radius, no fill, ever
  *     same prop list minus `fill`; no square pinning (there is no box);
@@ -64,7 +64,7 @@ const SLOT = { dark: 0, light: 1 }
 export default function ThemeToggle({
   variant = 'button',
   fill = 'none',
-  size = 'md',
+  size = 'xs',
   label = true,
   iconRight = false,
   fullWidth = false,
@@ -103,9 +103,9 @@ export default function ThemeToggle({
     </span>
   )
 
-  const mono = size === 'sm' ? 'kol-mono-12' : size === 'lg' ? 'kol-mono-16' : 'kol-mono-14'
-  const glyphWithText = size === 'sm' ? 14 : size === 'lg' ? 18 : 16
-  const glyphSolo = size === 'sm' ? 16 : size === 'lg' ? 24 : 20
+  const mono = (size === 'xs' || size === 'sm') ? 'kol-mono-12' : size === 'lg' ? 'kol-mono-16' : 'kol-mono-14'
+  const glyphWithText = (size === 'xs' || size === 'sm') ? 14 : size === 'lg' ? 18 : 16
+  const glyphSolo = (size === 'xs' || size === 'sm') ? 16 : size === 'lg' ? 24 : 20
 
   const onClick = (e) => (e.altKey || e.shiftKey ? clear() : cycle())
   const resetHint = mode === 'system' ? ' · following your system' : ' · alt-click to follow your system'
@@ -140,10 +140,10 @@ export default function ThemeToggle({
   }
   if (variant === 'hop' || variant === 'hop-bare') {
     const bare = variant === 'hop-bare'
-    const barePadY = size === 'sm' ? 'py-1' : size === 'lg' ? 'py-2' : 'py-1.5'
+    const barePadY = (size === 'xs' || size === 'sm') ? 'py-1' : size === 'lg' ? 'py-2' : 'py-1.5'
     const chromeCls = bare
       ? `w-full inline-flex items-center justify-start gap-2 ${barePadY} px-6 ${mono} bg-transparent text-emphasis`
-      : 'kol-theme-toggle kol-theme-toggle-subtle kol-btn-md kol-mono-14 w-full justify-start gap-2'
+      : 'kol-theme-toggle kol-theme-toggle-subtle kol-btn-xs kol-mono-14 w-full justify-start gap-2'
     return wrap(
       <button {...shared} className={`${chromeCls} ${extra}`.trim()}>
         <span className="inline-flex items-center justify-center shrink-0" aria-hidden="true">

@@ -5,7 +5,7 @@ import StatTiles from './StatTiles.jsx'
 export default function TopStats({ variant = 'plausible', items, selected, onSelect, children }) {
   if (variant === 'realtime') {
     return (
-      <section className="bg-surface-secondary rounded" style={{ padding: 'var(--kol-pad-card-lg)' }}>
+      <section className="bg-[var(--kol-dash-card-bg,var(--kol-surface-secondary))] rounded" style={{ padding: 'var(--kol-pad-card-lg)' }}>
         <div className="grid gap-2" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(200px, 100%), 1fr))' }}>
           {items.map((t) => {
             const sel = t.key === selected
@@ -28,14 +28,14 @@ export default function TopStats({ variant = 'plausible', items, selected, onSel
   }
   if (variant === 'colour') {
     return (
-      <section className="bg-surface-secondary flex flex-col rounded overflow-hidden">
+      <section className="bg-[var(--kol-dash-card-bg,var(--kol-surface-secondary))] flex flex-col rounded overflow-hidden">
         <StatTiles size="lg" selected={selected} onSelect={onSelect} items={items} />
         <div className="flex-1 min-h-0 flex flex-col" style={{ padding: 'var(--kol-pad-card-lg)' }}>{children}</div>
       </section>
     )
   }
   return (
-    <section className="bg-surface-secondary flex flex-col rounded" style={{ padding: 'var(--kol-pad-card-lg)' }}>
+    <section className="bg-[var(--kol-dash-card-bg,var(--kol-surface-secondary))] flex flex-col rounded" style={{ padding: 'var(--kol-pad-card-lg)' }}>
       <MetricTiles items={items} selected={selected} onSelect={onSelect} />
       {children}
     </section>

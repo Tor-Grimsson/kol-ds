@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { BrowserTopBar, CatalogHome } from '@kolkrabbi/kol-shell'
-import { Button, CodeCell, Dropdown, HomeRail, Input, RailFile, Table } from '@kolkrabbi/kol-component'
+import { Button, CodeCell, Dropdown, HomeRail, SearchInput, RailFile, Table } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import * as chessData from '../data/sample-games.js'
 import { queueGame } from '../lib/gameHandoff'
@@ -120,8 +120,8 @@ export default function DatabaseHome() {
             crumbs={crumbs}
             actions={(
               <>
-                {items.canned.map((c) => <Button key={c.id} size="lg" radius="full" onClick={() => go(c.id)} className="max-md:hidden" data-suggestion>{c.label}</Button>)}
-                <Input size="md" preset="rail" iconLeft="search" type="search" placeholder="Search Database" aria-label="Search Database" className="kol-search-field w-56 max-md:w-40" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} />
+                {items.canned.map((c) => <Button key={c.id} size="md" radius="full" onClick={() => go(c.id)} className="max-md:hidden" data-suggestion>{c.label}</Button>)}
+                <SearchInput size="md" placeholder="Search Database" aria-label="Search Database" className="w-56 max-md:w-40" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} />
               </>
             )}
           />

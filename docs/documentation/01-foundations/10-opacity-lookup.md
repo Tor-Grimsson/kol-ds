@@ -3,7 +3,7 @@ title: Opacity lookup
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-12-06
+updated: 2026-12-16
 verified: 2026-09-03
 description: Every ink ladder, role and stop
 aliases:
@@ -47,7 +47,6 @@ ladder, never a colour.
 | `--kol-fg-shout` | `--kol-fg-88` |
 | `--kol-fg-scream` | `--kol-fg-96` |
 | `--kol-fg-emphasis` | `--kol-surface-on-primary` |
-| `--kol-fg-default` | `--kol-fg-body` |
 
 ## Ladders
 
@@ -58,21 +57,18 @@ ladder, never a colour.
 | Family | Stops | Flips toward | Kind | Range |
 |---|---|---|---|---|
 | `--kol-fg-*` | 16 | ink | translucent | `01`…`96` |
-| `--kol-fg-ab-*` | 16 | ground | translucent | `01`…`96` |
-| `--kol-fg-ab-inverse-*` (retired 2026-12-03, alias until 2027-01-02) | 16 | ink | translucent | `01`…`96` |
-| `--kol-fg-absolute-*` | 16 | frozen | translucent | `01`…`96` |
-| `--kol-fg-absolute-inverse-*` | 16 | frozen | translucent | `01`…`96` |
-| `--kol-fg-inverse-*` (retired 2026-12-03, alias until 2027-01-02) | 16 | ink | translucent | `01`…`96` |
+| `--kol-fg-ab-*` | 4 | ground | translucent | `08`…`48` |
+| `--kol-fg-absolute-*` | 1 | frozen | translucent | `80`…`80` |
+| `--kol-fg-inverse-*` (retired 2026-12-03, alias until 2027-01-02) | 1 | ink | translucent | `80`…`80` |
 | `--kol-oq-*` | 16 | ink | opaque | `01`…`96` |
-| `--kol-oq-ab-*` | 17 | ground | opaque | `01`…`100` |
-| `--kol-oq-ab-inverse-*` (retired 2026-12-03, alias until 2027-01-02) | 17 | ink | opaque | `01`…`100` |
-| `--kol-oq-absolute-*` | 16 | frozen | opaque | `01`…`96` |
-| `--kol-oq-absolute-inverse-*` | 16 | frozen | opaque | `01`…`96` |
-| `--kol-oq-inverse-*` (retired 2026-12-03, alias until 2027-01-02) | 16 | ground | opaque | `01`…`96` |
+| `--kol-oq-ab-*` | 1 | ground | opaque | `96`…`96` |
+| `--kol-oq-absolute-*` | 1 | frozen | opaque | `96`…`96` |
+| `--kol-oq-absolute-inverse-*` | 1 | frozen | opaque | `96`…`96` |
+| `--kol-oq-inverse-*` (retired 2026-12-03, alias until 2027-01-02) | 1 | ground | opaque | `48`…`48` |
 
 ## Utilities
 
 `bg-` · `text-` · `border-` on every family and stop, plus `hover:`
 variants on the standard and inverse tiers:
 
-`fg-*` · `fg-ab-*` · `fg-ab-inverse-*` · `fg-absolute-*` · `fg-absolute-inverse-*` · `fg-inverse-*` · `oq-*` · `oq-ab-*` · `oq-ab-inverse-*` · `oq-absolute-*` · `oq-absolute-inverse-*` · `oq-inverse-*`
+`fg-*` · `fg-ab-*` · `fg-absolute-*` · `fg-inverse-*` · `oq-*` · `oq-ab-*` · `oq-absolute-*` · `oq-absolute-inverse-*` · `oq-inverse-*`

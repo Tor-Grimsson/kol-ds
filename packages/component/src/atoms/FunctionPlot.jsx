@@ -4,31 +4,19 @@ const PAD = 6
 const fmt = (v) => (Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(2))
 
 /**
- * FunctionPlot — A plot of a function over one loop. Plot y = f(u) over one loop. a read-only plot of a function over u ∈ 0–1 with a cursor at
- * the current u: the curve faint ahead of the cursor, solid behind it, a dot on the current value.
+ * FunctionPlot — A function drawn over one loop, with a dot where the loop is now.
  *
- * Lobby FunctionPlot (kol-fxr, 2026-10-31): fxr's `params/ModulationEditor.jsx` drew its `ExprPlot` on a
- * hand-built `<canvas>` with hard-coded colours. This is it in SVG on the KOL inks, so it follows light and
- * dark with no colour reads. It samples one point per pixel of its width; it fills its container's width.
+ * Pass `fn` and it is drawn across 0 to 1, or pass the values as `samples`. The range is the values' own unless set.
  *
- * DATA. `fn(u) → number` (sampled across u = 0…1), or `samples` (evenly spaced over u, used as given).
- * The range is `min` / `max`, or the samples' own extent when unset (a flat line gets ±0.5).
- * A live plot (audio, noise) is the caller re-rendering with a new `fn` or `cursor`.
- *
- * INKS (the icon ink law — oq, never fg): ground oq-04, the zero line oq-24 (drawn only when 0 is in range),
- * the extent labels oq-48, the curve, cursor and dot in the accent.
- *
- *   <FunctionPlot fn={(u) => Math.sin(u * Math.PI * 2)} cursor={phase} height={64} />
- *
- * @param {(u:number) => number} [fn] - The function to plot over u ∈ 0–1 (ignored when `samples` is given)
- * @param {number[]} [samples] - Precomputed values, evenly spaced over u = 0…1
- * @param {number} [min] - Bottom of the range (default: the lowest sample)
- * @param {number} [max] - Top of the range (default: the highest sample)
- * @param {number} [cursor] - The current u, 0–1 — draws the cursor line and dot; omit for none
- * @param {number} [height=64] - The plot's height in px
- * @param {boolean} [labels=true] - Show the range's max / min values at the left edge
- * @param {string} [ariaLabel='Function plot'] - The plot's accessible name
- * @param {string} [className] - Extra classes on the plot
+ * @param {(u: number) => number} [fn]  the function over 0 to 1
+ * @param {number[]} [samples]  values spaced evenly over the loop, in place of `fn`
+ * @param {number} [min]  the bottom of the range
+ * @param {number} [max]  the top of the range
+ * @param {number} [cursor]  where the loop is now, 0 to 1; the curve is solid behind it. Unset, no cursor
+ * @param {number} [height=64]  its height in px; it fills its width
+ * @param {boolean} [labels=true]  the top and bottom of the range at the left
+ * @param {string} [ariaLabel='Function plot']  its name for a screen reader
+ * @param {string} [className]  on the plot
  */
 export default function FunctionPlot({
   fn,
@@ -40,7 +28,6 @@ export default function FunctionPlot({
   labels = true,
   ariaLabel = 'Function plot',
   className = '',
-  accent,
 }) {
   const ref = useRef(null)
   const [w, setW] = useState(0)
@@ -74,7 +61,6 @@ export default function FunctionPlot({
 
   return (
     <div
-      data-accent={accent === 'secondary' ? accent : undefined}
       ref={ref}
       role="img"
       aria-label={ariaLabel}

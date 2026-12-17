@@ -10,6 +10,7 @@ tags:
   - audience/agency-internal
 related:
   - "[[../INDEX|Operations]]"
+  - "[[../13-new-showcase/INDEX|The new showcase]]"
 ---
 
 # Showcase

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import {
-  Button, Dropdown, IconFrame, Input, SearchInput, SettingsChoice, SettingsSwitch, ViewToggle,
+  Button, Dropdown, IconFrame, Input, SearchInput, SettingsChoice, SettingsSwitch, ToggleGroup,
 } from '@kolkrabbi/kol-component'
 import { ThemeToggle } from '@kolkrabbi/kol-framework'
 import { DocHeader, DocSection, usePageMeta } from '@kolkrabbi/kol-workshop'
@@ -51,11 +51,11 @@ export default function FoundationsTones() {
       <DocSection id="visualiser" title="Visualiser">
         <div className="flex flex-wrap items-center gap-3 mb-6">
           <span className="kol-helper-12 text-meta">Surface</span>
-          <Dropdown className="w-44" size="sm" options={opts(SURFACES, (v) => `bg-surface-${v}`)} value={surface} onChange={setSurface} aria-label="Surface" />
+          <Dropdown className="w-44" size="xs" options={opts(SURFACES, (v) => `bg-surface-${v}`)} value={surface} onChange={setSurface} aria-label="Surface" />
           <span className="kol-helper-12 text-meta ml-4">Wash</span>
-          <Dropdown className="w-32" size="sm" options={opts(Object.keys(WASHES))} value={wash} onChange={setWash} aria-label="Wash" />
+          <Dropdown className="w-32" size="xs" options={opts(Object.keys(WASHES))} value={wash} onChange={setWash} aria-label="Wash" />
           <span className="kol-helper-12 text-meta ml-4">Tone</span>
-          <Dropdown className="w-44" size="sm" options={TONE_OPTIONS} value={tone} onChange={setTone} aria-label="Tone" />
+          <Dropdown className="w-44" size="xs" options={TONE_OPTIONS} value={tone} onChange={setTone} aria-label="Tone" />
         </div>
 
         <div
@@ -63,28 +63,28 @@ export default function FoundationsTones() {
         >
           <div className={`${WASHES[wash]} flex flex-col gap-8 p-8`}>
           <Row label="Buttons">
-            <Button size="sm">Button</Button>
-            <Button size="md">Button</Button>
-            <Button size="md" iconLeft="plus">With icon</Button>
-            <Button size="md" iconOnly="settings-01" aria-label="Settings" />
+            <Button size="xs">Button</Button>
+            <Button size="xs">Button</Button>
+            <Button size="xs" iconLeft="plus">With icon</Button>
+            <Button size="xs" iconOnly="settings-01" aria-label="Settings" />
           </Row>
           <Row label="Icon frames">
             <IconFrame name="settings-01" size="sm" aria-label="Settings" />
             <IconFrame name="search" size="sm" aria-label="Search" />
-            <IconFrame name="refresh" size="md" aria-label="Refresh" />
-            <IconFrame name="x" size="md" aria-label="Close" />
-            <ThemeToggle fill="none" label={false} size="sm" />
+            <IconFrame name="refresh" size="sm" aria-label="Refresh" />
+            <IconFrame name="x" size="sm" aria-label="Close" />
+            <ThemeToggle fill="none" label={false} size="xs" />
           </Row>
           <Row label="Dropdowns">
-            <Dropdown className="w-40" size="sm" options={opts(['1:1', '4:5', '16:9'])} value={aspect} onChange={setAspect} aria-label="Aspect" />
+            <Dropdown className="w-40" size="xs" options={opts(['1:1', '4:5', '16:9'])} value={aspect} onChange={setAspect} aria-label="Aspect" />
             <div className="w-40"><SettingsChoice options={['1:1', '4:5', '16:9']} value={aspect} onChange={setAspect} ariaLabel="Aspect (SettingsChoice)" /></div>
           </Row>
           <Row label="Fields">
-            <div className="w-56"><Input size="sm" value={text} onChange={(e) => setText(e.target.value)} placeholder="Input" /></div>
-            <div className="w-56"><SearchInput size="sm" value={text} onChange={(e) => setText(e.target.value)} placeholder="Search" /></div>
+            <div className="w-56"><Input size="xs" value={text} onChange={(e) => setText(e.target.value)} placeholder="Input" /></div>
+            <div className="w-56"><SearchInput size="xs" value={text} onChange={(e) => setText(e.target.value)} placeholder="Search" /></div>
           </Row>
           <Row label="Toggles">
-            <ViewToggle variant="icon" size="sm" viewMode={view} onViewChange={setView} />
+            <ToggleGroup ariaLabel="View" value={view} onChange={setView} options={[{ value: 'grid', icon: 'grid', ariaLabel: 'Grid view' }, { value: 'list', icon: 'view-list', ariaLabel: 'List view' }]} />
             <SettingsSwitch on={on} onChange={setOn} />
           </Row>
           </div>

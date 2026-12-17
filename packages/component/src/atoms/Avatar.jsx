@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Children, cloneElement, isValidElement, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 const SIZE_MAP = {
@@ -10,30 +10,45 @@ const SIZE_MAP = {
   xl: 'w-24 h-24 kol-helper-20',
 }
 
+const DOT_MAP = {
+  xs: 'size-1.5',
+  24: 'size-1.5',
+  sm: 'size-2.5',
+  md: 'size-3',
+  lg: 'size-3.5',
+  xl: 'size-5',
+}
+
+const OVERLAP_MAP = {
+  xs: '-space-x-1',
+  24: '-space-x-1.5',
+  sm: '-space-x-2',
+  md: '-space-x-2.5',
+  lg: '-space-x-3.5',
+  xl: '-space-x-6',
+}
+
+const CUT = 'ring-2 ring-[color:var(--kol-page-ground,var(--kol-surface-primary))]'
+
 /**
- * Avatar — Initials or a photo in a disc. the initials disc, or a photo at the same geometry.
+ * Avatar — A person or a team as a photo or initials in a disc.
  *
- * `src` was added when the ArticleHeader reconciliation (2026-08-15) found the
- * consumer hand-rolling `<img className="w-12 h-12 rounded-full object-cover">`
- * beside a grey-circle fallback, because the atom did initials only. The size
- * ladder is the atom's to own — a caller writing its own w-/h- pair is how a
- * fifth avatar size gets invented. Falls back to the initial on a broken src,
- * so a dead photo URL degrades to the disc instead of a torn-image glyph.
- *
- * @param {string} initial   glyph shown when there is no photo
- * @param {string} [src]     resolved image src — the consumer resolves it, this
- *                           atom never builds a URL
- * @param {string} [alt='']  photo alt text
- * @param {'xs'|'24'|'sm'|'md'|'lg'|'xl'} [size='sm']  `xs` is 20, a rail row's glyph; `24` the 24 disc
- * @param {boolean} [ring=false]  a 1px line inside the disc, so the disc measures its size (was outside); its colour `--kol-avatar-ring`, unset the ui line (kolbox the ink at 40%)
- * @param {() => void} [onRemove]  the avatar becomes a button that removes; an x over a scrim shows on hover and focus
- * @param {string} [removeLabel='Remove picture']  the button's name
+ * @param {string}                        initial                         the letters shown without a photo, or when it does not load
+ * @param {string}                        [src]                           the photo
+ * @param {string}                        [alt='']                        the photo in words
+ * @param {'xs'|'24'|'sm'|'md'|'lg'|'xl'} [size='sm']                     20, 24, 32, 40, 56 or 96 across
+ * @param {boolean}                       [dot=false]                     a green dot at the corner, for someone who is online
+ * @param {boolean}                       [ring=false]                    a thin line around the disc
+ * @param {Function}                      [onRemove]                      makes it a button that removes the picture, with an x on hover
+ * @param {string}                        [removeLabel='Remove picture']  the name of that button
+ * @param {string}                        [className]                     extra classes
  */
-export default function Avatar({ initial, src, alt = '', size = 'sm', ring = false, onRemove, removeLabel = 'Remove picture', className = '' }) {
+export default function Avatar({ initial, src, alt = '', size = 'sm', dot = false, ring = false, onRemove, removeLabel = 'Remove picture', className = '' }) {
   const sizeCls = SIZE_MAP[size] ?? SIZE_MAP.sm
   const [failed, setFailed] = useState(false)
   const ringCls = ring ? ' outline-1 -outline-offset-1 outline-[color:var(--kol-avatar-ring,var(--kol-ui-line,var(--kol-oq-08)))]' : ''
-  const shell = `kol-avatar rounded-full bg-surface-secondary shrink-0 ${sizeCls}${ringCls} ${onRemove ? '' : className}`
+  const wrapped = onRemove || dot
+  const shell = `kol-avatar rounded-full bg-[var(--kol-avatar-bg,var(--kol-surface-secondary))] shrink-0 ${sizeCls}${ringCls} ${wrapped ? '' : className}`
 
   const disc = src && !failed ? (
     <img
@@ -50,7 +65,18 @@ export default function Avatar({ initial, src, alt = '', size = 'sm', ring = fal
     </span>
   )
 
-  if (!onRemove) return disc
+  if (!onRemove && !dot) return disc
+
+  const mark = dot && <span aria-hidden="true" className={`absolute right-0 bottom-0 rounded-full bg-[var(--ui-success)] ${CUT} ${DOT_MAP[size] ?? DOT_MAP.sm}`} />
+
+  if (!onRemove) {
+    return (
+      <span className={`relative inline-flex shrink-0 rounded-full ${className}`.trim()}>
+        {disc}
+        {mark}
+      </span>
+    )
+  }
 
   return (
     <button
@@ -63,6 +89,27 @@ export default function Avatar({ initial, src, alt = '', size = 'sm', ring = fal
       <span className="kol-overlay-scrim absolute inset-0 inline-flex items-center justify-center rounded-full text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
         <IconLoader name="x" size={size === 'xs' || size === '24' ? 12 : 16} />
       </span>
+      {mark}
     </button>
+  )
+}
+
+/**
+ * AvatarGroup — Avatars that overlap, ending in a count of the rest.
+ *
+ * @param {ReactNode}                     children     the avatars
+ * @param {number}                        [max]        how many to show; the rest become a `+3` disc
+ * @param {'xs'|'24'|'sm'|'md'|'lg'|'xl'} [size='sm']  the size of every avatar in it
+ * @param {string}                        [className]  extra classes
+ */
+export function AvatarGroup({ children, max, size = 'sm', className = '' }) {
+  const all = Children.toArray(children).filter(isValidElement)
+  const shown = max != null ? all.slice(0, max) : all
+  const rest = all.length - shown.length
+  return (
+    <div className={`flex items-center ${OVERLAP_MAP[size] ?? OVERLAP_MAP.sm} ${className}`.trim()}>
+      {shown.map((child) => cloneElement(child, { size, className: `${CUT} ${child.props.className ?? ''}`.trim() }))}
+      {rest > 0 && <Avatar initial={`+${rest}`} size={size} className={CUT} />}
+    </div>
   )
 }

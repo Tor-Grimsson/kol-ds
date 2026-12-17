@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
-import Input from '../atoms/Input.jsx'
+import SearchInput from '../molecules/SearchInput.jsx'
+import ModalShell from '../molecules/ModalShell.jsx'
 
 function Tile({ thumb, name, onClick, ...rest }) {
   return (
@@ -37,12 +38,12 @@ export default function WindowNewSlide({ sets, renderThumb, onPick, onSaveSet, o
   const set = open && sets.findSet(open)
   const mine = sets.userSets()
   const recents = sets.recentIds().map(sets.findSet).filter(Boolean)
-  const saveSet = <Button tone="outline" onClick={async () => { await onSaveSet(); bump((n) => n + 1) }} data-save-set>Save as a set</Button>
+  const saveSet = <Button variant="outline" onClick={async () => { await onSaveSet(); bump((n) => n + 1) }} data-save-set>Save as a set</Button>
 
   return (
-    <div ref={box} role="dialog" aria-label="New slide" className="kol-overlay-surface absolute top-3 bottom-3 left-3 z-30 flex w-[408px] flex-col overflow-hidden rounded-[var(--kol-radius-4)] bg-surface-secondary" data-window="new-slide">
+    <ModalShell ref={box} width={408} header={false} aria-label="New slide" className="absolute top-3 bottom-3 left-3 z-30" data-window="new-slide">
       <div className="shrink-0 border-b border-(--kol-ui-line) p-2">
-        <Input size="md" iconLeft="search" autoFocus placeholder="Search templates" aria-label="Search templates" value={q} onChange={(e) => setQ(e.target.value)} className="w-full" data-search-templates />
+        <SearchInput autoFocus placeholder="Search templates" aria-label="Search templates" value={q} onChange={(e) => setQ(e.target.value)} className="w-full" data-search-templates />
       </div>
       <div className="flex min-h-0 flex-1 flex-col gap-[19px] overflow-y-auto pt-[13px] pb-4">
         {set ? (
@@ -55,6 +56,6 @@ export default function WindowNewSlide({ sets, renderThumb, onPick, onSaveSet, o
           {mine.length > 0 && <Group title="Your sets">{mine.map(setTile)}</Group>}
         </>}
       </div>
-    </div>
+    </ModalShell>
   )
 }

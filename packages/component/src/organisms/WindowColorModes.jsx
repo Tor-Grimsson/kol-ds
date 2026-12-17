@@ -148,7 +148,7 @@ export default function WindowColorModes({ onClose, engine, picker: Picker = Col
           <span className="flex-1" />
           <Button onClick={onClose}>Cancel</Button>
           {schema && <Button onClick={apply}>Apply to layer</Button>}
-          <Button tone="accent" onClick={applyDocument}>Apply to document</Button>
+          <Button variant="accent" onClick={applyDocument}>Apply to document</Button>
         </>
       )}
     >
@@ -159,7 +159,7 @@ export default function WindowColorModes({ onClose, engine, picker: Picker = Col
               <ColorInputRow joined picker={Picker} label="Base" value={base} onChange={changeBase} lit={picking?.at === 'base'} onSwatch={(e) => setPicking({ at: 'base', el: e.currentTarget })} />
             </LabeledControl>
             <LabeledControl label="Colors">
-              <Input size="sm" aria-label="Colors" type="number" min={2} max={8} value={items.length} onChange={(e) => changeCount(e.target.value)} className="w-full" />
+              <Input size="xs" aria-label="Colors" type="number" min={2} max={8} value={items.length} onChange={(e) => changeCount(e.target.value)} className="w-full" />
             </LabeledControl>
             <LabeledControl label="Relationship">
               <Dropdown ariaLabel="Relationship" value={relation} options={RELATIONS.map((r) => ({ value: r.id, label: r.label }))} onChange={changeRelation} className="w-full" />

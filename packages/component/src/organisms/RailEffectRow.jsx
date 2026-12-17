@@ -18,7 +18,7 @@ import { RailAct } from './RailSections.jsx'
 export default function RailEffectRow({ rowRef, icon, label, on, lit, onOpen, onEye, onRemove, onMenu }) {
   return (
     <div ref={rowRef} data-effect-row={label} onContextMenu={onMenu ? (e) => { e.preventDefault(); onMenu(e) } : undefined}>
-      <FieldPair size="sm" span trailing={(onEye || onRemove) && (
+      <FieldPair size="xs" span trailing={(onEye || onRemove) && (
         <>
           <RailAct icon={on ? 'eye-on' : 'eye-off'} label={on ? 'Hide effect' : 'Show effect'} onClick={onEye} />
           <RailAct icon="minus" label="Remove effect" onClick={onRemove} />

@@ -29,7 +29,7 @@ export default function WindowSignIn({ title, fields = [], okLabel, footer, onSu
   if (notice) {
     return (
       <ModalDialog open movable="sign-in" onClose={onClose} title={title}
-        footer={<><span className="flex-1" /><Button tone="accent" onClick={onClose}>OK</Button></>}>
+        footer={<><span className="flex-1" /><Button variant="accent" onClick={onClose}>OK</Button></>}>
         <div className="flex flex-col gap-3 px-4 pb-4" data-window="sign-in">
           <p className="text-[11px] leading-[15px] text-oq-64">{notice}</p>
         </div>
@@ -52,14 +52,14 @@ export default function WindowSignIn({ title, fields = [], okLabel, footer, onSu
         <>
           <span className="flex-1" />
           <Button onClick={onClose}>Cancel</Button>
-          <Button tone="accent" type="submit" form="kolbox-sign-in" disabled={busy}>{okLabel}</Button>
+          <Button variant="accent" type="submit" form="kolbox-sign-in" disabled={busy}>{okLabel}</Button>
         </>
       )}>
       <form id="kolbox-sign-in" onSubmit={submit} className="flex flex-col gap-2 px-4 pb-4" data-window="sign-in" data-side={side}>
         {fields.map((f, i) => {
           const Field = f.type === 'password' ? PasswordInput : Input
           return (
-            <Field size="md" preset="rail" key={`${side ?? title}-${f.id}`} aria-label={f.placeholder} placeholder={f.placeholder}
+            <Field size="sm" preset="rail" key={`${side ?? title}-${f.id}`} aria-label={f.placeholder} placeholder={f.placeholder}
               {...(f.type === 'password' ? {} : { type: f.type ?? 'text' })}
               autoComplete={f.autoComplete} autoFocus={i === 0} value={vals[f.id] ?? ''}
               onChange={(e) => setVals((o) => ({ ...o, [f.id]: e.target.value }))} />

@@ -50,17 +50,17 @@ function Knobs() {
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
       <div className={cell}>
         <div className="flex items-center gap-2">
-          <Dropdown size="sm" options={V.map((v) => ({ value: v, label: v }))} value={variant} onChange={setVariant} />
-          <Dropdown size="sm" options={T.map((v) => ({ value: v, label: v }))} value={tone} onChange={setTone} />
+          <Dropdown size="xs" options={V.map((v) => ({ value: v, label: v }))} value={variant} onChange={setVariant} />
+          <Dropdown size="xs" options={T.map((v) => ({ value: v, label: v }))} value={tone} onChange={setTone} />
           <SegmentedToggle size="sm" options={S.map((v) => ({ value: v, label: v }))} value={size} onChange={setSize} />
         </div>
         <span className={cap}>A — today: two unnamed dropdowns and a bordered toggle</span>
       </div>
       <div className={cell}>
         <div className="flex items-center gap-2">
-          <Dropdown size="sm" options={named('Variant', V)} value={variant} onChange={setVariant} />
-          <Dropdown size="sm" options={named('Tone', T)} value={tone} onChange={setTone} />
-          <Dropdown size="sm" options={named('Size', S)} value={size} onChange={setSize} />
+          <Dropdown size="xs" options={named('Variant', V)} value={variant} onChange={setVariant} />
+          <Dropdown size="xs" options={named('Tone', T)} value={tone} onChange={setTone} />
+          <Dropdown size="xs" options={named('Size', S)} value={size} onChange={setSize} />
         </div>
         <span className={cap}>B — ANSWERED 2026-10-01: three dropdowns, each with its name as the first row, a divider, then the list</span>
       </div>

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
-import ToggleSwitch from '../atoms/ToggleSwitch.jsx'
+import Switch from '../atoms/Switch.jsx'
 import ColorInputRow from '../molecules/ColorInputRow.jsx'
 import Dropdown from '../molecules/Dropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
@@ -202,7 +202,7 @@ export default function WindowExport({ onClose, engine, picker = ColorPickerPopo
           {app && shown && <Button data-control="Show in Finder" onClick={() => showInFinder(shown.path)}>Show in Finder</Button>}
           <Button data-control="Cancel" onClick={() => (stop.current ? stop.current.abort() : onClose())}>Cancel</Button>
           <Tooltip label={regions.length ? (native && !folder ? 'Choose a folder first.' : null) : 'Nothing to export: draw a frame or add a layer first.'}>
-            <Button tone="accent" iconLeft="download" disabled={mark ? !framed?.ok || busy : !regions.length || busy || (native && !folder)} onClick={run}>Export</Button>
+            <Button variant="accent" iconLeft="download" disabled={mark ? !framed?.ok || busy : !regions.length || busy || (native && !folder)} onClick={run}>Export</Button>
           </Tooltip>
         </>
       )}
@@ -218,7 +218,7 @@ export default function WindowExport({ onClose, engine, picker = ColorPickerPopo
         )}
         <LabeledControl label="Name">
           <div className="flex w-full items-center gap-2">
-            <Input size="sm" aria-label="File name" data-control="Name" value={name} onChange={(e) => setName(e.target.value)} className="min-w-0 flex-1" />
+            <Input size="xs" aria-label="File name" data-control="Name" value={name} onChange={(e) => setName(e.target.value)} className="min-w-0 flex-1" />
             <span className="kol-ui-meta shrink-0 text-oq-64">.{ext}</span>
           </div>
         </LabeledControl>
@@ -252,7 +252,7 @@ export default function WindowExport({ onClose, engine, picker = ColorPickerPopo
           <>
             <LabeledControl label="Length">
               <div className="flex w-full items-center gap-2">
-                <Input size="sm" aria-label="Length" data-control="Length" type="number" min={LENGTH_MIN} max={LENGTH_MAX} placeholder="One loop" value={length} onChange={(e) => setLength(e.target.value)} className="min-w-0 flex-1" />
+                <Input size="xs" aria-label="Length" data-control="Length" type="number" min={LENGTH_MIN} max={LENGTH_MAX} placeholder="One loop" value={length} onChange={(e) => setLength(e.target.value)} className="min-w-0 flex-1" />
                 <span className="kol-ui-meta shrink-0 text-oq-64">s</span>
               </div>
             </LabeledControl>
@@ -261,7 +261,7 @@ export default function WindowExport({ onClose, engine, picker = ColorPickerPopo
             </LabeledControl>
             <LabeledControl label="Warm up">
               <div className="flex w-full items-center gap-2">
-                <Input size="sm" aria-label="Warm up" data-control="Warm up" type="number" min={0} max={LENGTH_MAX} value={warm} onChange={(e) => setWarm(e.target.value)} className="min-w-0 flex-1" />
+                <Input size="xs" aria-label="Warm up" data-control="Warm up" type="number" min={0} max={LENGTH_MAX} value={warm} onChange={(e) => setWarm(e.target.value)} className="min-w-0 flex-1" />
                 <span className="kol-ui-meta shrink-0 text-oq-64">s</span>
               </div>
             </LabeledControl>
@@ -269,7 +269,7 @@ export default function WindowExport({ onClose, engine, picker = ColorPickerPopo
         )}
         {fillShown && (
           <LabeledControl horizontal labelWidth={160} label="Frame fill">
-            <ToggleSwitch aria-label="Frame fill" checked={fill} onChange={setFill} />
+            <Switch aria-label="Frame fill" checked={fill} onChange={setFill} />
           </LabeledControl>
         )}
       </Group>
@@ -290,7 +290,7 @@ export default function WindowExport({ onClose, engine, picker = ColorPickerPopo
             </LabeledControl>
           )}
           <LabeledControl horizontal labelWidth={160} label="Transparent">
-            <ToggleSwitch aria-label="Transparent" checked={transparent} onChange={setTransparent} />
+            <Switch aria-label="Transparent" checked={transparent} onChange={setTransparent} />
           </LabeledControl>
         </Group>
       )}

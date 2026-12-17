@@ -56,7 +56,7 @@ export default function DocumentCapsule({ name, status, statusIcon, onBack, menu
   const card = 'flex flex-col gap-0.5 p-2 bg-surface-secondary border border-ui-line rounded-(--kol-radius-4)'
   return (
     <div className={`kol-document-capsule inline-flex items-center gap-3 h-12 pl-2 pr-4 bg-surface-secondary border border-ui-line rounded-(--kol-radius-4) ${className}`.trim()}>
-      {onBack && <Button tone="ghost" size="sm" iconOnly="arrow-left" aria-label="Back" onClick={onBack} className="[--kol-tone-fg:var(--kol-oq-96)]" />}
+      {onBack && <Button variant="ghost" size="xs" iconOnly="arrow-left" aria-label="Back" onClick={onBack} className="[--kol-tone-fg:var(--kol-oq-96)]" />}
       {hasMenu || onMenu ? (
         <span ref={hasMenu ? popover.refs.setReference : undefined} {...(hasMenu ? popover.getReferenceProps() : {})} className="inline-flex">
           <MenuTrigger open={hasMenu && open} iconRight="chevron-down" aria-haspopup="menu" aria-expanded={hasMenu ? open : undefined}

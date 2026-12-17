@@ -45,12 +45,12 @@ function Filters({ filters, room }) {
   return (
     <>
       {shown.map((f) => (
-        <Dropdown key={f.id} fused={false} tone="primary" size="sm" className="max-w-56" ariaLabel={`${f.label}: ${f.value}`} value={f.on ? `${f.label}: ${f.value}` : f.value} options={[]}
+        <Dropdown key={f.id} fused={false} tone="primary" size="xs" className="max-w-56" ariaLabel={`${f.label}: ${f.value}`} value={f.on ? `${f.label}: ${f.value}` : f.value} options={[]}
           menu={({ anchor, open: now, onClose }) => now && <FilterMenu filter={f} anchor={anchor} onClose={onClose} />} data-search-result-filter={f.id} />
       ))}
       {folded.length > 0 && (
         <span ref={fold} className="inline-flex" data-search-filters-fold>
-          <Dropdown fused={false} tone="primary" size="sm" ariaLabel="Filters" value={on ? `Filters (${on})` : 'Filters'} options={[]}
+          <Dropdown fused={false} tone="primary" size="xs" ariaLabel="Filters" value={on ? `Filters (${on})` : 'Filters'} options={[]}
             menu={({ anchor, open: now, onClose }) => (
               <Menu anchor={anchor} open={now} onClose={onClose} aria-label="Filters" minWidth={200} onSelect={(r) => setOpen(r.value)}
                 groups={[folded.map((f) => ({ label: f.label, value: f.id, shortcut: f.on ? f.value : undefined }))]} />
@@ -120,13 +120,13 @@ export default function CatalogSearch({
           {scopeLabel && (
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <h1 className="kol-ui-document min-w-0 truncate">{query ? `Search results for “${query}” from ${scopeLabel}` : `Search results from ${scopeLabel}`}</h1>
-              {onWiden && <Button size="sm" onClick={onWiden} data-search-widen>Search everything</Button>}
+              {onWiden && <Button size="xs" onClick={onWiden} data-search-widen>Search everything</Button>}
             </div>
           )}
           {related.length > 0 && (
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1" data-search-related>
               <span className="kol-ui-help text-oq-64">{relatedLabel}</span>
-              {related.map((r) => <Button key={r.id} size="sm" iconLeft={r.icon} onClick={r.onClick}>{r.label}</Button>)}
+              {related.map((r) => <Button key={r.id} size="xs" iconLeft={r.icon} onClick={r.onClick}>{r.label}</Button>)}
             </div>
           )}
         </div>
@@ -134,7 +134,7 @@ export default function CatalogSearch({
       <div ref={head} className={`${flow ? '' : 'mt-5'} flex shrink-0 items-center gap-x-4 gap-y-2 max-md:flex-wrap ${pad}`} data-search-head>
         <div className="min-w-0 flex-1 max-md:basis-full">
           {tabs.length > 1
-            ? <TabsRow variant="chip" size="sm" ariaLabel="Results" value={tab} onChange={onTab}
+            ? <TabsRow variant="chip" size="xs" ariaLabel="Results" value={tab} onChange={onTab}
                 tabs={tabs.map((t) => ({ id: t.id, ariaLabel: `${t.label}, ${t.count}${t.more ? ' or more' : ''}`, label: <span className={t.count ? '' : 'opacity-50'}>{t.label} ({t.count}{t.more ? '+' : ''})</span> }))} />
             : <span className="kol-ui-help text-oq-64" role="status">{`${tabs[0]?.count ?? items.length}${tabs[0]?.more ? '+' : ''} ${(tabs[0]?.count ?? items.length) === 1 ? 'result' : 'results'}`}</span>}
         </div>
@@ -152,13 +152,13 @@ export default function CatalogSearch({
       {status === 'failed' && (
         <div role="alert" className={`flex shrink-0 items-center gap-3 pt-5 ${pad}`}>
           <IconLoader name="alert-triangle" size={16} /><span className="kol-ui-body">The search did not answer.</span>
-          <Button size="sm" tone="outline" onClick={onRetry}>Try again</Button>
+          <Button size="xs" variant="outline" onClick={onRetry}>Try again</Button>
         </div>
       )}
       {none && status !== 'failed' && (
         <div className={`flex flex-col items-start gap-3 pt-8 ${pad}`} role="status">
           <p className="kol-ui-body text-oq-64">{status === 'loading' ? 'Searching…' : said}</p>
-          {status !== 'loading' && onClearFilters && <Button size="sm" tone="outline" onClick={onClearFilters} data-search-clear-filters>Clear filters</Button>}
+          {status !== 'loading' && onClearFilters && <Button size="xs" variant="outline" onClick={onClearFilters} data-search-clear-filters>Clear filters</Button>}
         </div>
       )}
       {!none && (

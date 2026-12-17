@@ -54,7 +54,7 @@
       "used-by/kol-website"
     ],
     "weighted": 904,
-    "internal": 976,
+    "internal": 972,
     "src": "./atoms/Button.jsx",
     "edgeCount": 269,
     "edges": [
@@ -7202,7 +7202,7 @@
       "used-by/kol-website"
     ],
     "weighted": 94,
-    "internal": 97,
+    "internal": 94,
     "src": "./organisms/Table.jsx",
     "edgeCount": 31,
     "edges": [
@@ -12832,7 +12832,7 @@
       "used-by/kol-fxr"
     ],
     "weighted": 21,
-    "internal": 45,
+    "internal": 42,
     "src": "./molecules/ColorInputRow.jsx",
     "edgeCount": 7,
     "edges": [
@@ -13500,6 +13500,99 @@
         "app": "kol-branding",
         "file": "kol-branding/packages/kol-styleguide/src/DocumentLibrary.jsx",
         "code": "<MarkdownPage key={row.id} source={row.source} {...page} />"
+      }
+    ]
+  },
+  {
+    "name": "RightRailTop",
+    "pkg": "@kolkrabbi/kol-shell",
+    "category": "flat",
+    "family": "Editor",
+    "origin": null,
+    "count": 9,
+    "apps": [
+      "kol-fxr"
+    ],
+    "files": 7,
+    "appsVia": [],
+    "via": [],
+    "tags": [
+      "family/editor",
+      "used-by/kol-fxr"
+    ],
+    "weighted": 21,
+    "internal": 6,
+    "src": "./RightRail.jsx",
+    "edgeCount": 7,
+    "edges": [
+      {
+        "file": "kol-fxr/src/editor/pages/Editor.jsx",
+        "app": "kol-fxr",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/typelab/TypeScreen.jsx",
+        "app": "kol-fxr",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/deck/DeckScreen.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/pages/Labs.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/pages/Morph.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/pages/DevWriteTop.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/tune/TunerScreen.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      }
+    ],
+    "examples": [
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/deck/DeckScreen.jsx",
+        "code": "<RightRailTop row={row} preview=\"Present\" onPreview={() => setPresentAt(active)} onExport={(e) => setExportAt(e.currentTarget)} />"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/editor/pages/Editor.jsx",
+        "code": "<RightRailTop zoom play onPreview={openOutputWindow} onExport={() => onWindow('export')} />"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/editor/pages/Labs.jsx",
+        "code": "<RightRailTop onPreview={labsAction('preview')} onExport={labsAction('export')} />"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/tune/TunerScreen.jsx",
+        "code": "<RightRailTop row={row} onPreview={preview} onExport={exportSvg} />"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/typelab/TypeScreen.jsx",
+        "code": "<RightRailTop onPreview={preview} onExport={exportSvg} />"
       }
     ]
   },
@@ -14576,99 +14669,6 @@
     ]
   },
   {
-    "name": "RightRailTop",
-    "pkg": "@kolkrabbi/kol-shell",
-    "category": "flat",
-    "family": "Editor",
-    "origin": null,
-    "count": 8,
-    "apps": [
-      "kol-fxr"
-    ],
-    "files": 7,
-    "appsVia": [],
-    "via": [],
-    "tags": [
-      "family/editor",
-      "used-by/kol-fxr"
-    ],
-    "weighted": 21,
-    "internal": 6,
-    "src": "./RightRail.jsx",
-    "edgeCount": 7,
-    "edges": [
-      {
-        "file": "kol-fxr/src/typelab/TypeScreen.jsx",
-        "app": "kol-fxr",
-        "uses": 2,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/deck/DeckScreen.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/pages/Editor.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/pages/Labs.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/pages/Morph.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/pages/DevWriteTop.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/tune/TunerScreen.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      }
-    ],
-    "examples": [
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/deck/DeckScreen.jsx",
-        "code": "<RightRailTop row={row} preview=\"Present\" onPreview={() => setPresentAt(active)} onExport={(e) => setExportAt(e.currentTarget)} />"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/editor/pages/Editor.jsx",
-        "code": "<RightRailTop zoom play onPreview={openOutputWindow} onExport={() => onWindow('export')} />"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/editor/pages/Labs.jsx",
-        "code": "<RightRailTop onPreview={labsAction('preview')} onExport={labsAction('export')} />"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/tune/TunerScreen.jsx",
-        "code": "<RightRailTop row={row} onPreview={preview} onExport={exportSvg} />"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/typelab/TypeScreen.jsx",
-        "code": "<RightRailTop onPreview={preview} onExport={exportSvg} />"
-      }
-    ]
-  },
-  {
     "name": "AssetPlaceholder",
     "pkg": "@kolkrabbi/kol-component",
     "category": "utilities",
@@ -15721,7 +15721,7 @@
       {
         "app": "kol-fxr",
         "file": "kol-fxr/src/editor/pages/Editor.jsx",
-        "code": "<EditorShell docked\n      left={(\n        <>\n        {/* the layer menu on a row and on the canvas (round 4, W1); mounted with the rail so a collapsed rail keeps it */}\n        <LayerMenuHost />"
+        "code": "<EditorShell docked rulers={showRulers}\n      left={(\n        <>\n        {/* the layer menu on a row and on the canvas (round 4, W1); mounted with the rail so a collapsed rail keeps it */}\n        <LayerMenuHost />"
       },
       {
         "app": "kol-fxr",
@@ -16154,6 +16154,82 @@
         "app": "kol-fxr",
         "file": "kol-fxr/src/pages/DevWriteTop.jsx",
         "code": "<ToolRail variant=\"dock\"><div className=\"flex items-center gap-2\"><Tools />"
+      }
+    ]
+  },
+  {
+    "name": "RailTop",
+    "pkg": "@kolkrabbi/kol-shell",
+    "category": "flat",
+    "family": "Editor",
+    "origin": null,
+    "count": 6,
+    "apps": [
+      "kol-fxr"
+    ],
+    "files": 5,
+    "appsVia": [],
+    "via": [],
+    "tags": [
+      "family/editor",
+      "used-by/kol-fxr"
+    ],
+    "weighted": 15,
+    "internal": 6,
+    "src": "./RightRail.jsx",
+    "edgeCount": 5,
+    "edges": [
+      {
+        "file": "kol-fxr/src/editor/pages/Editor.jsx",
+        "app": "kol-fxr",
+        "uses": 2,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/deck/DeckScreen.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/pages/Labs.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/editor/pages/Morph.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      },
+      {
+        "file": "kol-fxr/src/typelab/TypeScreen.jsx",
+        "app": "kol-fxr",
+        "uses": 1,
+        "stars": 3
+      }
+    ],
+    "examples": [
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/deck/DeckScreen.jsx",
+        "code": "<RailTop.Provider value={<RightRailTop row={row} preview=\"Present\" onPreview={() => setPresentAt(active)} onExport={(e) => setExportAt(e.currentTarget)} />"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/editor/pages/Editor.jsx",
+        "code": "<RailTop.Provider value={<RightRailTop zoom play onPreview={openOutputWindow} onExport={() => onWindow('export')} />"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/editor/pages/Labs.jsx",
+        "code": "<RailTop.Provider value={<RightRailTop onPreview={labsAction('preview')} onExport={labsAction('export')} />"
+      },
+      {
+        "app": "kol-fxr",
+        "file": "kol-fxr/src/typelab/TypeScreen.jsx",
+        "code": "<RailTop.Provider value={<RightRailTop onPreview={preview} onExport={exportSvg} />"
       }
     ]
   },
@@ -16924,82 +17000,6 @@
         "app": "kol-branding",
         "file": "kol-branding/apps/brand/src/studiolab/layouts/studio.jsx",
         "code": "<AppShell withSidebar>\n      <StudioTracker />"
-      }
-    ]
-  },
-  {
-    "name": "RailTop",
-    "pkg": "@kolkrabbi/kol-shell",
-    "category": "flat",
-    "family": "Editor",
-    "origin": null,
-    "count": 5,
-    "apps": [
-      "kol-fxr"
-    ],
-    "files": 5,
-    "appsVia": [],
-    "via": [],
-    "tags": [
-      "family/editor",
-      "used-by/kol-fxr"
-    ],
-    "weighted": 15,
-    "internal": 6,
-    "src": "./RightRail.jsx",
-    "edgeCount": 5,
-    "edges": [
-      {
-        "file": "kol-fxr/src/deck/DeckScreen.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/pages/Editor.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/pages/Labs.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/editor/pages/Morph.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      },
-      {
-        "file": "kol-fxr/src/typelab/TypeScreen.jsx",
-        "app": "kol-fxr",
-        "uses": 1,
-        "stars": 3
-      }
-    ],
-    "examples": [
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/deck/DeckScreen.jsx",
-        "code": "<RailTop.Provider value={<RightRailTop row={row} preview=\"Present\" onPreview={() => setPresentAt(active)} onExport={(e) => setExportAt(e.currentTarget)} />"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/editor/pages/Editor.jsx",
-        "code": "<RailTop.Provider value={<RightRailTop zoom play onPreview={openOutputWindow} onExport={() => onWindow('export')} />"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/editor/pages/Labs.jsx",
-        "code": "<RailTop.Provider value={<RightRailTop onPreview={labsAction('preview')} onExport={labsAction('export')} />"
-      },
-      {
-        "app": "kol-fxr",
-        "file": "kol-fxr/src/typelab/TypeScreen.jsx",
-        "code": "<RailTop.Provider value={<RightRailTop onPreview={preview} onExport={exportSvg} />"
       }
     ]
   },
@@ -20855,7 +20855,7 @@
       "used-by/kol-website"
     ],
     "weighted": 6,
-    "internal": 185,
+    "internal": 184,
     "src": "./docs/DocKit.jsx",
     "edgeCount": 2,
     "edges": [
@@ -22258,12 +22258,12 @@
       {
         "app": "kol-fxr",
         "file": "kol-fxr/src/editor/pages/Editor.jsx",
-        "code": "<RailPill name={currentPresetName || 'Untitled'} onExpand={toggleLeftRail} />"
+        "code": "<RailPill name={currentPresetName || 'Untitled'} onExpand={toggleMinimize} markRef={pillMark} onMark={() => setPillMenu((o) => !o)}>\n            {leftRail({ pages: chrome.floats.pages, layers: chrome.floats.layers })}\n          </RailPill>\n          {/* the right rail whole, as one floating card (MinimizedUI-fxr) */}\n          <RailPillRight>\n            <RailTop.Provider value={<RightRailTop zoom play onPreview={openOutputWindow} onExport={() => onWindow('export')} />"
       },
       {
         "app": "kol-fxr",
         "file": "kol-fxr/src/editor/pages/Editor.jsx",
-        "code": "<RailPill name={currentPresetName || 'Untitled'} onExpand={toggleMinimize} markRef={pillMark} onMark={() => setPillMenu((o) => !o)}>\n            {leftRail({ pages: chrome.floats.pages, layers: chrome.floats.layers })}\n          </RailPill>\n          <RailPillRight onPreview={openOutputWindow}>\n            {RIGHT_SECTIONS.filter((n) => chrome.floats[`rs:${n}`]).map((n) => (\n              <div key={n} className={`kol-kolbox-surface max-h-full w-(--kol-kolbox-rail-w) shrink-0 overflow-y-auto rounded-[var(--kol-radius-12)] ${SECTION_ONLY[n]}`} data-float-piece=\"right\" data-float-section={n}>{rightRail}</div>\n            ))}\n          </RailPillRight>\n        </>"
+        "code": "<RailPill name={currentPresetName || 'Untitled'} onExpand={toggleLeftRail} />"
       }
     ]
   },
@@ -31642,7 +31642,7 @@
       {
         "app": "kol-fxr",
         "file": "kol-fxr/src/editor/pages/Editor.jsx",
-        "code": "<RailPillRight onPreview={openOutputWindow}>\n            {RIGHT_SECTIONS.filter((n) => chrome.floats[`rs:${n}`]).map((n) => (\n              <div key={n} className={`kol-kolbox-surface max-h-full w-(--kol-kolbox-rail-w) shrink-0 overflow-y-auto rounded-[var(--kol-radius-12)] ${SECTION_ONLY[n]}`} data-float-piece=\"right\" data-float-section={n}>{rightRail}</div>\n            ))}\n          </RailPillRight>\n        </>"
+        "code": "<RailPillRight>\n            <RailTop.Provider value={<RightRailTop zoom play onPreview={openOutputWindow} onExport={() => onWindow('export')} />"
       }
     ]
   },
@@ -36105,7 +36105,7 @@
       "family/core"
     ],
     "weighted": 0,
-    "internal": 6,
+    "internal": 3,
     "src": "./organisms/SpectrumControls.jsx",
     "edgeCount": 0,
     "edges": [],

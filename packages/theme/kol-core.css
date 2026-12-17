@@ -1,5 +1,5 @@
+@import "./kol-color-bases.css" layer(components);
 @import "./kol-base-tokens.css" layer(components);
-@import "./kol-color-ramps.css" layer(components);
 @import "./kol-color.css" layer(components);
 @import "./kol-opacity.css" layer(components);
 @import "./kol-opaque.css" layer(components);

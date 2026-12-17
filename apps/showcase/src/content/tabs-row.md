@@ -1,0 +1,28 @@
+---
+aka: [Tabs]
+title: TabsRow
+description: A row of tabs that switches what a page shows, with the one you are on lit.
+related: [TabsDocument, ToggleGroup]
+source: packages/component/src/molecules/TabsRow.jsx
+parts:
+  - TabsRow
+examples:
+  - track
+  - basic
+  - chip
+  - text
+tags:
+  - domain/components
+---
+
+```jsx
+import { TabsRow } from '@kolkrabbi/kol-component'
+
+<TabsRow
+  value={tab}
+  onChange={setTab}
+  tabs={[{ id: 'overview', label: 'Overview' }, { id: 'files', label: 'Files' }]}
+/>
+```
+
+Use tabs to switch between views of the same page. Arrow keys move between them. For a choice that sets a value, use a ToggleGroup.

@@ -1,44 +1,36 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
+import ButtonBase from '../atoms/ButtonBase.jsx'
 
-/* taxonomy-ok: molecule — nests kol-icons's Icon. */
 /**
- * NavRow — A row that takes you somewhere. a row you go somewhere from: a Rail's places (a library's All books, its shelves; an app's Recents). Not a
- * tree's row (TreeRow): the place on screen is lit in the selected fill (`--kol-ui-selected`, the selected tile under
- * kolbox), never the hover's field fill, so where you are never reads as a hover that stuck. From kol-fxr's own NavRow
- * (Home's rail): a 28 row, radius 4, the 18 glyph 7 in and 11 to the label, the glyph
- * and label in the full ink, the UI text, a count in the meta role at the right. The look is `.kol-nav-row`.
+ * NavRow — A row in a Rail that takes you to a place, lit when you are there.
  *
- * @param {'sm'|'xs'} [size]     sm (default) the place row above; xs a list's row (fxr's xs, 2026-12-06): 24 high, the 16 glyph
- *                                8 in and 8 to the label (MediaPicker's folders and files)
- * @param {string|ReactNode} [icon]  a kol-icons name, or a drawn glyph (a consumer's own mark; kol-workshop's rail, 2026-12-09)
- * @param {string}    [as]        the row's element when it is neither a link nor a button: `div` for a row that holds
- *                                its own link and is given `role="button"` by its caller (kol-workshop's RailSection)
- * @param {ReactNode} label
- * @param {boolean}   [selected]  the place on screen: the selected fill and `aria-current="page"`
- * @param {string}    [iconColor] the glyph in that colour (a folder's own; kol-fxr's, plan-2026-12-06-media-kolbox 10.1)
- * @param {boolean}   [lit]       files are dragged over it: the field fill (`.is-lit`; kol-fxr's)
- * @param {ReactNode} [count]     at the right, mono meta, muted
- * @param {ReactNode} [trailing]  after the count (a folder's chevron, a file's size)
- * @param {string}    [href]      the row is a link (through `linkComponent`, given `to`; else an anchor)
- * @param {Function}  [linkComponent]  a router's Link
- * @param {Function}  [onClick]
- * @param {boolean}   [disabled]
- * @param {string}    [className]
+ * @param {ReactNode}        label             the place's name
+ * @param {string|ReactNode} [icon]            an icon by your icons' name, or your own
+ * @param {'md'|'sm'|'xs'}   [size='sm']       32 high with the control's text and a 16 icon, 28 with an 18 icon, or 24 with a 16 icon for a long list
+ * @param {boolean}          [selected=false]  the place you are on
+ * @param {ReactNode}        [count]           a number at the right
+ * @param {ReactNode}        [trailing]        something after the count
+ * @param {string}           [iconColor]       the icon in a color of its own, such as a folder's
+ * @param {boolean}          [lit=false]       files are dragged over it
+ * @param {string}           [href]            the row is a link
+ * @param {ElementType}      [linkComponent]   a router's Link, given `to` in place of `href`
+ * @param {Function}         [onClick]         the row is pressed
+ * @param {boolean}          [disabled=false]  cannot be pressed
+ * @param {string}           [as]              the element, when the row holds its own link
+ * @param {string}           [className]       extra classes
  */
-const SIZE = { sm: { row: 'h-[var(--kol-rail-row-h)] gap-[11px] pl-[7px]', icon: 18 }, xs: { row: 'h-6 gap-2 pl-2', icon: 16 } }
+const SIZE = { md: { row: 'kol-nav-row--md h-8 gap-2 pl-2', icon: 16 }, sm: { row: 'h-[var(--kol-rail-row-h)] gap-[11px] pl-[7px]', icon: 18 }, xs: { row: 'h-6 gap-2 pl-2', icon: 16 } }
 
 export default function NavRow({ as, size = 'sm', icon, iconColor, label, selected = false, lit = false, count, trailing, href, linkComponent: Link = 'a', onClick, disabled = false, className = '', ...rest }) {
-  const Tag = as ?? (href != null ? Link : 'button')
-  const own = as ? {} : href != null ? (Link === 'a' ? { href } : { to: href }) : { type: 'button', disabled }
   const v = SIZE[size] ?? SIZE.sm
   return (
-    <Tag {...own} {...rest} aria-current={selected ? 'page' : undefined} onClick={onClick}
-      className={`kol-nav-row flex ${v.row} w-full min-w-0 shrink-0 items-center pr-2 text-left antialiased disabled:opacity-40 ${selected ? 'is-selected' : ''} ${lit && !selected ? 'is-lit' : ''} ${className}`.trim()}>
+    <ButtonBase as={as} href={href} linkComponent={Link} disabled={disabled} {...rest} hover={!selected && (!as || rest.role === 'button')} aria-current={selected ? 'page' : undefined} onClick={onClick}
+      className={`kol-nav-row flex ${v.row} w-full min-w-0 shrink-0 items-center pr-2 text-left antialiased ${selected ? 'is-selected' : ''} ${lit && !selected ? 'is-lit' : ''} ${className}`.trim()}>
       {icon && typeof icon !== 'string' ? icon : icon && /^chevrons?-/.test(icon) ? <span className="flex shrink-0 items-center justify-center" style={{ width: v.icon, height: v.icon, color: iconColor }}><IconLoader name={icon} size="var(--kol-app-chev-sm)" /></span>
         : icon && (iconColor ? <span className="flex" style={{ color: iconColor }}><IconLoader name={icon} size={v.icon} /></span> : <IconLoader name={icon} size={v.icon} />)}
       <span className="min-w-0 flex-1 truncate">{label}</span>
       {count != null && <span className="kol-nav-row-count shrink-0 tabular-nums">{count}</span>}
       {trailing}
-    </Tag>
+    </ButtonBase>
   )
 }

@@ -94,6 +94,7 @@
 "bolt-off": ["disabled energy","no charging","no power","offline","power off","shapes"],
 "book-open": ["book","book open spine","book-open-02","documentation","files","guide","manual","pages","read"],
 "bookmark": ["actions","favorite","flag","marker","reading list","save"],
+"bookmark-solid": ["actions","favorite","flag","marker","reading list","save","saved"],
 "bookmark-square": ["actions","favorite","mark","read later","save","saved"],
 "boolean-exclude": ["xor","subtract overlap","shape operation","exclusion","editor"],
 "boolean-exclude-solid": ["xor","subtract overlap","shape operation","exclusion","editor","solid","selected","boolean operation","exclude","difference"],

@@ -7,9 +7,9 @@ export const stage = 'full'
 export default function SectionHeaderPreview() {
   return (
     <SectionHeader
-      leading={<IconFrame name="search" variant="secondary" size="md" />}
+      leading={<IconFrame name="search" variant="secondary" size="sm" />}
       label="Section"
-      trailing={<Dropdown options={[{ label: 'Roman', value: 'roman' }, { label: 'Italic', value: 'italic' }]} value="roman" onChange={() => {}} size="md" />}
+      trailing={<Dropdown options={[{ label: 'Roman', value: 'roman' }, { label: 'Italic', value: 'italic' }]} value="roman" onChange={() => {}} size="xs" />}
     />
   )
 }

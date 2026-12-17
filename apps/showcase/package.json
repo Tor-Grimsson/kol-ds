@@ -1,0 +1,36 @@
+{
+  "name": "kol-showcase",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "The public KOL showcase: Get Started, Core, Tools and Blocks. The old one, with every component, is ../../showcase.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@kolkrabbi/kol-component": "workspace:*",
+    "@kolkrabbi/kol-content": "workspace:*",
+    "@kolkrabbi/kol-dashboards": "workspace:*",
+    "@kolkrabbi/kol-framework": "workspace:*",
+    "@kolkrabbi/kol-hardware": "workspace:*",
+    "@kolkrabbi/kol-icons": "workspace:*",
+    "@kolkrabbi/kol-identity": "0.1.0",
+    "@kolkrabbi/kol-markdown": "workspace:*",
+    "@kolkrabbi/kol-search": "workspace:*",
+    "@kolkrabbi/kol-shell": "workspace:*",
+    "@kolkrabbi/kol-theme": "workspace:*",
+    "@kolkrabbi/kol-workshop": "workspace:*",
+    "@tailwindcss/vite": "^4.2.4",
+    "gsap": "^3.13.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.14.2",
+    "tailwindcss": "^4.2.4"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "vite": "^8.0.10"
+  }
+}

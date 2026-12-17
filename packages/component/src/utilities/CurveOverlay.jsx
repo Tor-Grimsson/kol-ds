@@ -64,31 +64,18 @@ function Handle({ cx, cy, role }) {
 }
 
 /**
- * CurveOverlay — An easing curve drawn over a frame. SVG easing/curve visualizer laid absolutely over a frame:
- * a dashed accent curve with endpoint dots, and — in `curve="custom"`
- * mode — a two-handle cubic-bezier editor (Figma/After-Effects style)
- * with tangent lines back to the anchored endpoints.
+ * CurveOverlay — An easing curve drawn over a frame, with two handles to drag when it is custom.
  *
- * Store-free and render-only: the root is pointer-events-none; only the
- * two handles accept pointers, carrying data-role="curve-cp1"/"curve-cp2"
- * so a PARENT drag system picks them up, maps pointer → normalized cp and
- * passes it back down. Coordinates: x = t·width; y is inverted
- * (y = (1-v)·height) so value 0 sits at the bottom, 1 at the top —
- * endpoints are anchored at (0, height) and (width, 0). The svg gets a
- * useId-derived id so per-instance [data-role] queries can be scoped
- * (`#id [data-role=…]` — CSS.escape the id, useId contains colons).
+ * It only draws. The handles carry `data-role="curve-cp1"` and `"curve-cp2"`; your frame reads the drag and passes the
+ * new points back. 0 is at the bottom left, 1 at the top right.
  *
- * Built-in presets are ported curve math ('flat' | 'linear' | 'reverse' |
- * 'ease' | 'expo-in' | 'expo-out' | 'log' | 'sine'); pass `easing` to make
- * the primitive math-agnostic instead.
- *
- * @param {number}   width   frame width in px — viewBox width, x-scale
- * @param {number}   height  frame height in px — viewBox height, y-scale
- * @param {string}   curve   'custom' → bezier path + handles; else preset name
- * @param {number}   blend   0..1 curve amount for presets (0.5 = pure curve)
- * @param {Object}   cp1     {x,y} normalized 0..1 first control point (custom)
- * @param {Object}   cp2     {x,y} normalized 0..1 second control point (custom)
- * @param {Function} easing  (t)=>v sampler overriding the built-in presets
+ * @param {number} width  the frame's width in px
+ * @param {number} height  the frame's height in px
+ * @param {'linear'|'reverse'|'ease'|'expo-in'|'expo-out'|'log'|'sine'|'flat'|'custom'} [curve='linear']  the curve; `custom` draws the two handles
+ * @param {number} [blend=0.5]  how far the curve is moved up or down; 0.5 is the curve itself
+ * @param {Object} [cp1]  custom: the first handle, `{ x, y }` from 0 to 1
+ * @param {Object} [cp2]  custom: the second handle, `{ x, y }` from 0 to 1
+ * @param {(t: number) => number} [easing]  your own curve, in place of the named ones
  */
 export default function CurveOverlay({
   width,

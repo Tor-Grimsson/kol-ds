@@ -46,7 +46,7 @@ export const RailHeadAct = ({ icon, label, lit, reason, ...props }) => (
   </Tooltip>
 )
 export const RailHeadSplit = ({ icon, label, menuLabel, open, reason, onClick, onMenu }) => (
-  <ButtonSplit variant="action" iconOnly={icon} size="sm" aria-label={label} tooltip={reason ?? label} menuLabel={menuLabel} menuOpen={open} disabled={!!reason} onClick={onClick} onMenu={onMenu} />
+  <ButtonSplit variant="action" iconOnly={icon} size="xs" aria-label={label} tooltip={reason ?? label} menuLabel={menuLabel} menuOpen={open} disabled={!!reason} onClick={onClick} onMenu={onMenu} />
 )
 export const RailDim = ({ reason, children }) => (
   <Tooltip label={reason}>
@@ -57,7 +57,7 @@ export const RailDim = ({ reason, children }) => (
 )
 
 export function RailFieldMode({ value, onCommit, lead, sizing, ...rest }) {
-  return <InputMode size="sm" prefix={lead} value={value} className="w-full" hug
+  return <InputMode size="xs" prefix={lead} value={value} className="w-full" hug
     modes={sizing.modes} mode={sizing.mode} modeTag={sizing.mode !== 'fixed'} onModeChange={sizing.onMode}
     onCommit={(text) => { const n = num(text); if (n != null) onCommit?.(n) }} {...rest} />
 }
@@ -65,7 +65,7 @@ export function RailField({ value, onCommit, lead, icon, trailing, ...rest }) {
   const unit = typeof trailing === 'string'
   const glued = unit && value !== '' && value != null
   return (
-    <Input size="sm"
+    <Input size="xs"
       prefix={lead}
       iconLeft={icon}
       {...(glued ? {} : unit ? { suffix: trailing } : { slotRight: trailing })}
@@ -95,11 +95,11 @@ export function RailPosition({ x, y, rotation = 0, onX, onY, onRotation, onAlign
   return (
     <LabeledControlSection variant="editor" label="Position">
       {alignable && <RailAlignment onAlign={onAlign} reason={alignReason} />}
-      <FieldPair size="sm"
+      <FieldPair size="xs"
         first={<RailField lead="X" aria-label="X position" value={Math.round(x ?? 0)} onCommit={(n) => onX(Math.round(n))} />}
         second={<RailField lead="Y" aria-label="Y position" value={Math.round(y ?? 0)} onCommit={(n) => onY(Math.round(n))} />}
       />
-      <FieldPair size="sm"
+      <FieldPair size="xs"
         first={rotatable ? <RailField icon="angle" aria-label="Rotation" value={`${Math.round(rotation)}°`} onCommit={onRotation} /> : <ButtonGroup layout="joined" variant="icons" className="w-full" options={flips}/>}
         second={rotatable ? <ButtonGroup layout="joined" variant="icons" className="w-full" options={[{ icon: 'rotate-object', ariaLabel: 'Rotate 90° right', onPress: onRotate }, ...flips]}/> : null}
       />
@@ -110,7 +110,7 @@ export function RailPosition({ x, y, rotation = 0, onX, onY, onRotation, onAlign
 export function RailSizeRow({ w, h, onW, onH, sizing, trailing }) {
   const F = (axis) => (sizing?.[axis] ? RailFieldMode : RailField)
   const W = F('w'), H = F('h')
-  return <FieldPair size="sm"
+  return <FieldPair size="xs"
     first={<W lead="W" aria-label="Width" value={Math.round(w ?? 0)} onCommit={onW} sizing={sizing?.w} />}
     second={<H lead="H" aria-label="Height" value={Math.round(h ?? 0)} onCommit={onH} sizing={sizing?.h} />}
     trailing={trailing}
@@ -144,15 +144,15 @@ export function RailAppearance({ visible = true, onVisible, blendRef, blendLit =
         </>
       )}
     >
-      <FieldPair size="sm"
+      <FieldPair size="xs"
         first={<RailField icon="opacity" aria-label="Opacity" value={opacityMixed ? '' : Math.round(opacity)} placeholder={opacityMixed ? 'Mixed' : undefined} trailing="%" onCommit={(n) => onOpacity?.(Math.min(100, Math.max(0, n)))} />}
         second={onRadius ? radiusField : <RailDim reason={radiusReason}>{radiusField}</RailDim>}
         trailing={<RailAct icon="corner-independent" label="Independent corners" lit={corners} onClick={() => setCorners((c) => !c)} reason={onRadii ? undefined : radiusReason} />}
       />
       {corners && (
         <div className="contents" data-corner-fields>
-          <FieldPair size="sm" first={cornerField(CORNER_FIELDS[0])} second={cornerField(CORNER_FIELDS[1])} />
-          <FieldPair size="sm" first={cornerField(CORNER_FIELDS[2])} second={cornerField(CORNER_FIELDS[3])} />
+          <FieldPair size="xs" first={cornerField(CORNER_FIELDS[0])} second={cornerField(CORNER_FIELDS[1])} />
+          <FieldPair size="xs" first={cornerField(CORNER_FIELDS[2])} second={cornerField(CORNER_FIELDS[3])} />
         </div>
       )}
       {children}
@@ -175,7 +175,7 @@ export function RailHeaderActions({ frame = false, mask = false, onMask, maskRea
 
 export function RailPaintField({ swatch, label, row, kind, lit, onOpen, actions }) {
   return (
-    <FieldPair size="sm" span data-fill-row={row} data-paint-field={kind} trailing={actions} first={(
+    <FieldPair size="xs" span data-fill-row={row} data-paint-field={kind} trailing={actions} first={(
       <Button variant="field" onClick={onOpen} aria-label={`Edit ${kind.toLowerCase()}`} aria-expanded={lit}
         iconComponent={<span aria-hidden className="size-4 shrink-0 rounded-sm bg-cover bg-center" style={swatch} />}>
         {label}
@@ -195,7 +195,7 @@ export function RailStrokeLine({ layer, canAlign, canSides, onPatch, settings, l
   return (
     <>
       <div ref={lineRef} data-stroke-line>
-      <FieldPair size="sm"
+      <FieldPair size="xs"
         first={canAlign ? <span className="flex w-full min-w-0"><Dropdown fused={false} tone="primary" ariaLabel="Stroke position" value={word} options={positions} onChange={(v) => onPatch({ strokeAlign: String(v).toLowerCase() })} className="w-full" /></span> : <RailField icon="line" aria-label="Stroke weight" {...weight} onCommit={(n) => onPatch({ strokeWidth: Math.max(0, n) })} />}
         second={canAlign ? (sides ? null : <RailField icon="stroke-weight" aria-label="Stroke weight" {...weight} onCommit={(n) => onPatch({ strokeWidth: Math.max(0, n) })} />) : null}
         trailing={(
@@ -208,8 +208,8 @@ export function RailStrokeLine({ layer, canAlign, canSides, onPatch, settings, l
       </div>
       {sides && (
         <div className="contents" data-stroke-sides>
-          <FieldPair size="sm" first={side(SIDE_FIELDS[0])} second={side(SIDE_FIELDS[1])} />
-          <FieldPair size="sm" first={side(SIDE_FIELDS[2])} second={side(SIDE_FIELDS[3])} />
+          <FieldPair size="xs" first={side(SIDE_FIELDS[0])} second={side(SIDE_FIELDS[1])} />
+          <FieldPair size="xs" first={side(SIDE_FIELDS[2])} second={side(SIDE_FIELDS[3])} />
         </div>
       )}
     </>

@@ -72,7 +72,7 @@ export default function PrintStudio({ studio = {}, logoSvg = '', logoPngUrl, met
   const field = (k, label) => (
     <label className="flex flex-col gap-1">
       <span className="kol-mono-10 text-meta uppercase">{label}</span>
-      <Input size="sm" value={meta[k] ?? ''} onChange={(e) => setMeta((m) => ({ ...m, [k]: e.target.value }))} aria-label={label} />
+      <Input size="xs" value={meta[k] ?? ''} onChange={(e) => setMeta((m) => ({ ...m, [k]: e.target.value }))} aria-label={label} />
     </label>
   )
 
@@ -81,7 +81,7 @@ export default function PrintStudio({ studio = {}, logoSvg = '', logoPngUrl, met
       <aside className="flex flex-col gap-4 p-4 md:w-[380px] md:shrink-0 md:overflow-y-auto">
         <label className="flex flex-col gap-1">
           <span className="kol-mono-10 text-meta uppercase">Layout</span>
-          <Dropdown size="sm" value={layout} onChange={setLayout} ariaLabel="Layout"
+          <Dropdown size="xs" value={layout} onChange={setLayout} ariaLabel="Layout"
             options={[{ value: 'document', label: 'Document' }, ...templates.map((t) => ({ value: t.id, label: t.label }))]} />
         </label>
         {!template && (
@@ -99,9 +99,9 @@ export default function PrintStudio({ studio = {}, logoSvg = '', logoPngUrl, met
           </>
         )}
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" tone="inverted" onClick={printPdf} disabled={!sheetCount}>PDF</Button>
-          <Button size="sm" onClick={saveDocx} disabled={!!template || !pages.length}>DOCX</Button>
-          <Button size="sm" onClick={saveMd} disabled={!!template || !md.trim()}>MD</Button>
+          <Button size="xs" variant="primary" onClick={printPdf} disabled={!sheetCount}>PDF</Button>
+          <Button size="xs" onClick={saveDocx} disabled={!!template || !pages.length}>DOCX</Button>
+          <Button size="xs" onClick={saveMd} disabled={!!template || !md.trim()}>MD</Button>
         </div>
         <span className="kol-mono-10 text-meta">{sheetCount} {sheetCount === 1 ? 'sheet' : 'sheets'}, A4</span>
       </aside>

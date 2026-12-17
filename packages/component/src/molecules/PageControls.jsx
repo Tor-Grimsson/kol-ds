@@ -1,8 +1,8 @@
-import Tag from '../atoms/Tag.jsx'
-import ButtonGroup from './ButtonGroup.jsx'
+import Toggle from '../atoms/Toggle.jsx'
+import ToggleGroup from './ToggleGroup.jsx'
 import TabsRow from './TabsRow.jsx'
 
-/* taxonomy-ok: molecule — composes Tag, SegmentedToggle (atoms) and TabsRow (a molecule of chips) into one strip */
+/* taxonomy-ok: molecule — composes Toggle, SegmentedToggle (atoms) and TabsRow (a molecule of chips) into one strip */
 
 /**
  * PageControls — The page's own controls, one strip. the controls a PAGE carries for itself — which series show,
@@ -12,7 +12,7 @@ import TabsRow from './TabsRow.jsx'
  * narrows a COLLECTION by its facets; this strip drives the page's rendering.
  *
  * The slots, in the order they are drawn — an empty slot is not there:
- *   row 1   toggles · views · count     the series chips (Tag), the view switches (SegmentedToggle), the readout
+ *   row 1   toggles · views · count     the series toggles (Toggle), the view switches (SegmentedToggle), the readout
  *   row 2   jump                        the section tabs (TabsRow variant="chip"), scrolling sideways when long
  *   row 3   legend                      a dot and a name per series, as many columns as series
  *
@@ -20,7 +20,7 @@ import TabsRow from './TabsRow.jsx'
  * page scrolls beneath — kol-branding's StickyBar line, carried. The host page gives it the page's horizontal
  * edge (a `kol-shell-page-bleed` in the app shell, nothing on a site plane).
  *
- * @param {Object}   [toggles]   `{ label, items: [{ id, label, active }], onToggle(id) }` — Tag chips, pressed = showing
+ * @param {Object}   [toggles]   `{ label, items: [{ id, label, active }], onToggle(id) }` — one Toggle each, pressed = showing
  * @param {Array}    [views]     `[{ label, value, onChange, options: [{ value, label }] }]` — one SegmentedToggle each
  * @param {ReactNode}[count]     the readout on the row's right (`15 / 15`)
  * @param {Object}   [jump]      `{ label, value, onChange, tabs: [{ id, label }] }` — TabsRow chips
@@ -39,19 +39,19 @@ export default function PageControls({ toggles, views = [], count, jump, legend,
           {toggles && (
             <div className="flex flex-wrap items-center gap-2" role="group" aria-label={toggles.label}>
               {toggles.items.map((t) => (
-                <Tag key={t.id} hash={false} active={t.active} onClick={() => toggles.onToggle(t.id)}>{t.label}</Tag>
+                <Toggle key={t.id} size="xs" pressed={!!t.active} onChange={() => toggles.onToggle(t.id)}>{t.label}</Toggle>
               ))}
             </div>
           )}
           {views.map((v) => (
-            <ButtonGroup layout="joined" key={v.label} ariaLabel={v.label} size="sm" value={v.value} onChange={v.onChange} options={v.options} />
+            <ToggleGroup track key={v.label} ariaLabel={v.label} size="xs" value={v.value} onChange={v.onChange} options={v.options} />
           ))}
           {count != null && <span className="kol-mono-12 text-meta ml-auto">{count}</span>}
         </div>
       )}
       {jump && (
         <div className="overflow-x-auto">
-          <TabsRow variant="chip" size="sm" ariaLabel={jump.label} value={jump.value} onChange={jump.onChange} tabs={jump.tabs} />
+          <TabsRow variant="chip" size="xs" ariaLabel={jump.label} value={jump.value} onChange={jump.onChange} tabs={jump.tabs} />
         </div>
       )}
       {legend && legend.length > 0 && (

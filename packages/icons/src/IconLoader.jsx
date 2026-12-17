@@ -1,16 +1,11 @@
 /**
- * IconLoader Component (named Icon until 0.68.0 — `Icon` stays exported as a deprecated alias)
+ * IconLoader — Draws a KOL icon by its name.
  *
- * Dynamically loads and renders SVG icons from kol-icon-set-interface, kol-icon-set-editor,
- * kol-icon-set-signal and kol-icon-set-external (or consumer-registered sets)
- *
- * @param {Object} props
- * @param {string} props.name - Icon name (matches SVG filename without extension)
- * @param {'outline'|'solid'} props.variant - solid renders the name's `-solid` twin when it ships one (default: outline)
- * @param {number|string} props.size - Icon size (default: 16)
- * @param {string} props.className - Additional classes
- * @param {Object} props.style - Inline styles
- * @param {ReactNode} props.children - Optional: Direct SVG path content for custom icons
+ * @param {string}            name                 the icon
+ * @param {number|string}     [size=16]            its width and height
+ * @param {'outline'|'solid'} [variant='outline']  lined, or filled when the icon has a filled one
+ * @param {ReactNode}         [children]           your own SVG paths in place of a KOL icon
+ * @param {string}            [className]          extra classes
  */
 import { useEffect, useState } from 'react'
 import { setOf } from './iconNames.js'

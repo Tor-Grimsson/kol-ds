@@ -5,7 +5,7 @@ const TabButton = ({ active, open, children, ...rest }) => (
   <Button
     variant="bare"
     {...rest}
-    style={{ height: 'var(--kol-ctl-sm)' }}
+    style={{ height: 'var(--kol-ctl-xs)' }}
     className={`relative inline-flex items-start whitespace-nowrap transition-colors ${active || open ? 'text-[var(--kol-ui-row-ink,var(--kol-fg-96))]' : 'text-[var(--kol-ui-meta-ink,var(--kol-fg-48))] hover:text-[var(--kol-ui-row-ink,var(--kol-fg-80))]'}`}
   >
     <span className="inline-flex items-start kol-dash-text kol-dash-text--tab">{children}</span>
@@ -18,7 +18,7 @@ export default function Card({ title, tabs, tab, onTab, controls, onExpand, foot
   const current = tabs ? tab : 't'
   const pick = onTab ?? (() => {})
   return (
-    <section className={`bg-surface-secondary rounded flex flex-col min-w-0 ${className}`} style={{ padding: 'var(--kol-pad-card-lg)' }}>
+    <section className={`bg-[var(--kol-dash-card-bg,var(--kol-surface-secondary))] rounded flex flex-col min-w-0 ${className}`} style={{ padding: 'var(--kol-pad-card-lg)' }}>
       <header className="flex items-center gap-2 md:gap-4 border-b border-[color:var(--kol-kolbox-line,var(--kol-fg-08))] min-w-0">
         <div className="flex items-end gap-3 md:gap-5 flex-1 min-w-0 overflow-x-auto overflow-y-hidden self-stretch pb-px -mb-px" style={{ scrollbarWidth: 'none' }}>
           {list.map((t) => {
@@ -36,8 +36,8 @@ export default function Card({ title, tabs, tab, onTab, controls, onExpand, foot
             )
           })}
         </div>
-        <div className="flex items-center gap-1 pb-2 shrink-0 box-content" style={{ height: 'var(--kol-ctl-sm)' }}>
-          {onExpand && <Button tone="ghost" size="sm" iconOnly="maximize" aria-label="Expand" onClick={onExpand} />}
+        <div className="flex items-center gap-1 pb-2 shrink-0 box-content" style={{ height: 'var(--kol-ctl-xs)' }}>
+          {onExpand && <Button variant="ghost" size="xs" iconOnly="maximize" aria-label="Expand" onClick={onExpand} />}
           {controls}
         </div>
       </header>
@@ -55,7 +55,7 @@ export default function Card({ title, tabs, tab, onTab, controls, onExpand, foot
 const CardHead = ({ title, right, rightPad = 'pb-2' }) => (
   <header className="flex items-center gap-4 border-b border-[color:var(--kol-kolbox-line,var(--kol-fg-08))] min-w-0">
     <div className="hidden md:flex items-end gap-5 flex-1 min-w-0 self-stretch"><TabButton active>{title}</TabButton></div>
-    <div className={`flex items-center gap-4 ${rightPad} shrink-0 box-content md:ml-auto`} style={{ height: 'var(--kol-ctl-sm)' }}>{right}</div>
+    <div className={`flex items-center gap-4 ${rightPad} shrink-0 box-content md:ml-auto`} style={{ height: 'var(--kol-ctl-xs)' }}>{right}</div>
   </header>
 )
 Card.Head = CardHead

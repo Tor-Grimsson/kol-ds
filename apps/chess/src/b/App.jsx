@@ -54,7 +54,7 @@ function App() {
       <SectionText variant="page" headlineClass="kol-sans-heading-05" headline="Game Analysis">
         <div className="mt-4 flex items-center justify-between gap-2 self-stretch border-b border-fg-12">
           <TabsRow tabs={RAIL_TABS} value={columnTab} onChange={setColumnTab} />
-          <Button tone="ghost" size="sm" iconLeft="view-list" onClick={() => setArchiveOpen(true)}>
+          <Button variant="ghost" size="xs" iconLeft="view-list" onClick={() => setArchiveOpen(true)}>
             Games
           </Button>
         </div>
@@ -70,7 +70,7 @@ function App() {
                 setArchiveOpen(false)
               }}
             />
-            <Button tone="ghost" size="sm" iconLeft="x" onClick={() => setArchiveOpen(false)}>
+            <Button variant="ghost" size="xs" iconLeft="x" onClick={() => setArchiveOpen(false)}>
               Close
             </Button>
           </div>

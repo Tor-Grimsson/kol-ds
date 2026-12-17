@@ -3,755 +3,9 @@
  "default": {
   "light": {
    "roles": {
-    "page": "#fafafa",
-    "panel": "#f2f2f2",
-    "well": "#ffffff",
-    "ink": "#121215",
-    "ink-muted": "#121215a3",
-    "ink-meta": "#1212157a",
-    "line": "#1212151f",
-    "accent": "#0d99ff",
-    "on-accent": "#ffffff",
-    "tool-canvas": "#f1f1f1",
-    "tool-field": "#1212150a",
-    "tool-line": "#e7e7e8",
-    "tool-selected": "#e5f4ff",
-    "danger": "#dc2626"
-   },
-   "parts": {
-    "button-sm": {
-     "radius": "4px",
-     "height": "24px"
-    },
-    "button-md": {
-     "radius": "4px",
-     "height": "24px"
-    },
-    "button-lg": {
-     "radius": "4px",
-     "height": "32px"
-    },
-    "input-md": {
-     "radius": "4px",
-     "height": "24px"
-    },
-    "dropdown": {
-     "radius": "0px",
-     "height": "21px"
-    },
-    "tag": {
-     "radius": "6px",
-     "height": "18px"
-    },
-    "menu": {
-     "radius": "8px",
-     "height": "18px"
-    }
-   },
-   "ladder": {
-    "xs": {
-     "height": "24px",
-     "text": "12px TG Rot Mono"
-    },
-    "sm": {
-     "height": "24px",
-     "text": "12px TG Rot Mono"
-    },
-    "md": {
-     "height": "24px",
-     "text": "12px TG Rot Mono"
-    },
-    "lg": {
-     "height": "32px",
-     "text": "12px TG Rot Mono"
-    }
-   },
-   "uiType": {
-    "title": {
-     "family": "TG Rot Mono",
-     "size": "16px",
-     "weight": "500",
-     "lh": "22px"
-    },
-    "section": {
-     "family": "TG Rot Mono",
-     "size": "11px",
-     "weight": "500",
-     "lh": "16px"
-    },
-    "label": {
-     "family": "TG Rot Mono",
-     "size": "11px",
-     "weight": "500",
-     "lh": "16px"
-    },
-    "row": {
-     "family": "TG Rot Mono",
-     "size": "11px",
-     "weight": "400",
-     "lh": "16px"
-    },
-    "help": {
-     "family": "TG Rot Mono",
-     "size": "11px",
-     "weight": "400",
-     "lh": "15px"
-    },
-    "body": {
-     "family": "TG Rot Mono",
-     "size": "14px",
-     "weight": "400",
-     "lh": "20px"
-    },
-    "value": {
-     "family": "TG Rot Mono",
-     "size": "12px",
-     "weight": "400",
-     "lh": "16px"
-    },
-    "meta": {
-     "family": "TG Rot Mono",
-     "size": "10px",
-     "weight": "400",
-     "lh": "14px"
-    }
-   },
-   "richText": {
-    "article": {
-     "h1": {
-      "family": "TG Rot Narrow",
-      "size": "64px",
-      "weight": "500",
-      "lh": "64px"
-     },
-     "h2": {
-      "family": "TG Rot Compact",
-      "size": "32px",
-      "weight": "400",
-      "lh": "36px"
-     },
-     "h3": {
-      "family": "TG Rot Compact",
-      "size": "24px",
-      "weight": "400",
-      "lh": "32px"
-     },
-     "p": {
-      "family": "Inter",
-      "size": "16px",
-      "weight": "300",
-      "lh": "24px"
-     },
-     "code": {
-      "family": "TG Rot Mono",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "blockquote": {
-      "family": "Inter",
-      "size": "24px",
-      "weight": "600",
-      "lh": "32px"
-     }
-    },
-    "docs": {
-     "h1": {
-      "family": "TG Rot Compact",
-      "size": "32px",
-      "weight": "500",
-      "lh": "36px"
-     },
-     "h2": {
-      "family": "TG Rot Compact",
-      "size": "24px",
-      "weight": "500",
-      "lh": "34px"
-     },
-     "h3": {
-      "family": "TG Rot Compact",
-      "size": "18px",
-      "weight": "500",
-      "lh": "27px"
-     },
-     "p": {
-      "family": "Inter",
-      "size": "16px",
-      "weight": "400",
-      "lh": "24px"
-     },
-     "code": {
-      "family": "TG Rot Mono",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "blockquote": {
-      "family": "Inter",
-      "size": "16px",
-      "weight": "400",
-      "lh": "24px"
-     }
-    },
-    "research": {
-     "h1": {
-      "family": "TG Rot Narrow",
-      "size": "36px",
-      "weight": "700",
-      "lh": "40px"
-     },
-     "h2": {
-      "family": "TG Rot Narrow",
-      "size": "24px",
-      "weight": "700",
-      "lh": "32px"
-     },
-     "h3": {
-      "family": "TG Rot Narrow",
-      "size": "18px",
-      "weight": "700",
-      "lh": "24px"
-     },
-     "p": {
-      "family": "Inter",
-      "size": "16px",
-      "weight": "400",
-      "lh": "24px"
-     },
-     "code": {
-      "family": "TG Rot Mono",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "blockquote": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     }
-    },
-    "site": {
-     "h1": {
-      "family": "TG Rot Narrow",
-      "size": "64px",
-      "weight": "500",
-      "lh": "64px"
-     },
-     "h2": {
-      "family": "TG Rot Compact",
-      "size": "32px",
-      "weight": "400",
-      "lh": "36px"
-     },
-     "h3": {
-      "family": "TG Rot Compact",
-      "size": "24px",
-      "weight": "400",
-      "lh": "32px"
-     },
-     "p": {
-      "family": "Inter",
-      "size": "16px",
-      "weight": "300",
-      "lh": "24px"
-     },
-     "code": {
-      "family": "TG Rot Mono",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "blockquote": {
-      "family": "Inter",
-      "size": "24px",
-      "weight": "600",
-      "lh": "32px"
-     }
-    },
-    "folio": {
-     "h1": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "h2": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "h3": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "p": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "code": {
-      "family": "TG Rot Mono",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "blockquote": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     }
-    },
-    "workshop": {
-     "h1": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "h2": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "h3": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "p": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "code": {
-      "family": "TG Rot Mono",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "blockquote": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     }
-    }
-   },
-   "shadows": {
-    "float": "rgba(0, 0, 0, 0.16) 0px 8px 24px -8px, rgba(0, 0, 0, 0.12) 0px 2px 6px -2px",
-    "menu": "rgba(0, 0, 0, 0.16) 0px 8px 24px -8px, rgba(0, 0, 0, 0.12) 0px 2px 6px -2px",
-    "modal": "rgba(0, 0, 0, 0.16) 0px 8px 24px -8px, rgba(0, 0, 0, 0.12) 0px 2px 6px -2px",
-    "tooltip": "none",
-    "rail-up": "rgba(0, 0, 0, 0.16) 0px -8px 40px 0px",
-    "scale-sm": "rgba(0, 0, 0, 0.16) 0px 8px 24px -8px, rgba(0, 0, 0, 0.12) 0px 2px 6px -2px",
-    "scale-md": "rgba(0, 0, 0, 0.16) 0px 8px 24px -8px, rgba(0, 0, 0, 0.12) 0px 2px 6px -2px",
-    "scale-lg": "rgba(0, 0, 0, 0.16) 0px 8px 24px -8px, rgba(0, 0, 0, 0.12) 0px 2px 6px -2px",
-    "scale-xl": "rgba(0, 0, 0, 0.16) 0px 8px 24px -8px, rgba(0, 0, 0, 0.12) 0px 2px 6px -2px",
-    "scale-inner": "rgba(0, 0, 0, 0.16) 0px 8px 24px -8px, rgba(0, 0, 0, 0.12) 0px 2px 6px -2px"
-   },
-   "glass": {
-    "page": {
-     "fill": "#ecece81a",
-     "blur": "blur(6px) saturate(1.8)",
-     "shadow": "rgba(255, 255, 255, 0.22) 0px 0px 0px 0.5px inset, rgba(255, 255, 255, 0.35) 1.25px 1px 0px -0.75px inset, rgba(255, 255, 255, 0.18) -1.25px -1px 0px -0.75px inset, rgba(0, 0, 0, 0.25) 0px -10px 10px -10px inset, rgba(0, 0, 0, 0.04) 0px 8px 15px 0px",
-     "ink": "#121215"
-    },
-    "media": {
-     "fill": "#1a1a1a9e",
-     "blur": "blur(6px) saturate(1.8)",
-     "shadow": "rgba(255, 255, 255, 0.2) 0px 0px 0px 0.5px inset, rgba(255, 255, 255, 0.3) 1.25px 1px 0px -0.75px inset, rgba(0, 0, 0, 0.3) 0px -10px 10px -10px inset, rgba(0, 0, 0, 0.04) 0px 8px 15px 0px",
-     "ink": "#fafafa"
-    }
-   }
-  },
-  "dark": {
-   "roles": {
-    "page": "#121215",
-    "panel": "#19191d",
-    "well": "#0a0a0a",
-    "ink": "#fafafa",
-    "ink-muted": "#fafafaa3",
-    "ink-meta": "#fafafa7a",
-    "line": "#fafafa1f",
-    "accent": "#0c8ce9",
-    "on-accent": "#ffffff",
-    "tool-canvas": "#1b1b1e",
-    "tool-field": "#fafafa0a",
-    "tool-line": "#252527",
-    "tool-selected": "#394360",
-    "danger": "#dc2626"
-   },
-   "parts": {
-    "button-sm": {
-     "radius": "4px",
-     "height": "24px"
-    },
-    "button-md": {
-     "radius": "4px",
-     "height": "24px"
-    },
-    "button-lg": {
-     "radius": "4px",
-     "height": "32px"
-    },
-    "input-md": {
-     "radius": "4px",
-     "height": "24px"
-    },
-    "dropdown": {
-     "radius": "0px",
-     "height": "21px"
-    },
-    "tag": {
-     "radius": "6px",
-     "height": "18px"
-    },
-    "menu": {
-     "radius": "8px",
-     "height": "18px"
-    }
-   },
-   "ladder": {
-    "xs": {
-     "height": "24px",
-     "text": "12px TG Rot Mono"
-    },
-    "sm": {
-     "height": "24px",
-     "text": "12px TG Rot Mono"
-    },
-    "md": {
-     "height": "24px",
-     "text": "12px TG Rot Mono"
-    },
-    "lg": {
-     "height": "32px",
-     "text": "12px TG Rot Mono"
-    }
-   },
-   "uiType": {
-    "title": {
-     "family": "TG Rot Mono",
-     "size": "16px",
-     "weight": "500",
-     "lh": "22px"
-    },
-    "section": {
-     "family": "TG Rot Mono",
-     "size": "11px",
-     "weight": "500",
-     "lh": "16px"
-    },
-    "label": {
-     "family": "TG Rot Mono",
-     "size": "11px",
-     "weight": "500",
-     "lh": "16px"
-    },
-    "row": {
-     "family": "TG Rot Mono",
-     "size": "11px",
-     "weight": "400",
-     "lh": "16px"
-    },
-    "help": {
-     "family": "TG Rot Mono",
-     "size": "11px",
-     "weight": "400",
-     "lh": "15px"
-    },
-    "body": {
-     "family": "TG Rot Mono",
-     "size": "14px",
-     "weight": "400",
-     "lh": "20px"
-    },
-    "value": {
-     "family": "TG Rot Mono",
-     "size": "12px",
-     "weight": "400",
-     "lh": "16px"
-    },
-    "meta": {
-     "family": "TG Rot Mono",
-     "size": "10px",
-     "weight": "400",
-     "lh": "14px"
-    }
-   },
-   "richText": {
-    "article": {
-     "h1": {
-      "family": "TG Rot Narrow",
-      "size": "64px",
-      "weight": "500",
-      "lh": "64px"
-     },
-     "h2": {
-      "family": "TG Rot Compact",
-      "size": "32px",
-      "weight": "400",
-      "lh": "36px"
-     },
-     "h3": {
-      "family": "TG Rot Compact",
-      "size": "24px",
-      "weight": "400",
-      "lh": "32px"
-     },
-     "p": {
-      "family": "Inter",
-      "size": "16px",
-      "weight": "300",
-      "lh": "24px"
-     },
-     "code": {
-      "family": "TG Rot Mono",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "blockquote": {
-      "family": "Inter",
-      "size": "24px",
-      "weight": "600",
-      "lh": "32px"
-     }
-    },
-    "docs": {
-     "h1": {
-      "family": "TG Rot Compact",
-      "size": "32px",
-      "weight": "500",
-      "lh": "36px"
-     },
-     "h2": {
-      "family": "TG Rot Compact",
-      "size": "24px",
-      "weight": "500",
-      "lh": "34px"
-     },
-     "h3": {
-      "family": "TG Rot Compact",
-      "size": "18px",
-      "weight": "500",
-      "lh": "27px"
-     },
-     "p": {
-      "family": "Inter",
-      "size": "16px",
-      "weight": "400",
-      "lh": "24px"
-     },
-     "code": {
-      "family": "TG Rot Mono",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "blockquote": {
-      "family": "Inter",
-      "size": "16px",
-      "weight": "400",
-      "lh": "24px"
-     }
-    },
-    "research": {
-     "h1": {
-      "family": "TG Rot Narrow",
-      "size": "36px",
-      "weight": "700",
-      "lh": "40px"
-     },
-     "h2": {
-      "family": "TG Rot Narrow",
-      "size": "24px",
-      "weight": "700",
-      "lh": "32px"
-     },
-     "h3": {
-      "family": "TG Rot Narrow",
-      "size": "18px",
-      "weight": "700",
-      "lh": "24px"
-     },
-     "p": {
-      "family": "Inter",
-      "size": "16px",
-      "weight": "400",
-      "lh": "24px"
-     },
-     "code": {
-      "family": "TG Rot Mono",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "blockquote": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     }
-    },
-    "site": {
-     "h1": {
-      "family": "TG Rot Narrow",
-      "size": "64px",
-      "weight": "500",
-      "lh": "64px"
-     },
-     "h2": {
-      "family": "TG Rot Compact",
-      "size": "32px",
-      "weight": "400",
-      "lh": "36px"
-     },
-     "h3": {
-      "family": "TG Rot Compact",
-      "size": "24px",
-      "weight": "400",
-      "lh": "32px"
-     },
-     "p": {
-      "family": "Inter",
-      "size": "16px",
-      "weight": "300",
-      "lh": "24px"
-     },
-     "code": {
-      "family": "TG Rot Mono",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "blockquote": {
-      "family": "Inter",
-      "size": "24px",
-      "weight": "600",
-      "lh": "32px"
-     }
-    },
-    "folio": {
-     "h1": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "h2": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "h3": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "p": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "code": {
-      "family": "TG Rot Mono",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "blockquote": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     }
-    },
-    "workshop": {
-     "h1": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "h2": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "h3": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "p": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "code": {
-      "family": "TG Rot Mono",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     },
-     "blockquote": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
-     }
-    }
-   },
-   "shadows": {
-    "float": "rgba(0, 0, 0, 0.4) 0px 8px 24px -8px, rgba(0, 0, 0, 0.3) 0px 2px 6px -2px",
-    "menu": "rgba(0, 0, 0, 0.4) 0px 8px 24px -8px, rgba(0, 0, 0, 0.3) 0px 2px 6px -2px",
-    "modal": "rgba(0, 0, 0, 0.4) 0px 8px 24px -8px, rgba(0, 0, 0, 0.3) 0px 2px 6px -2px",
-    "tooltip": "none",
-    "rail-up": "rgba(0, 0, 0, 0.45) 0px -8px 40px 0px",
-    "scale-sm": "rgba(0, 0, 0, 0.4) 0px 8px 24px -8px, rgba(0, 0, 0, 0.3) 0px 2px 6px -2px",
-    "scale-md": "rgba(0, 0, 0, 0.4) 0px 8px 24px -8px, rgba(0, 0, 0, 0.3) 0px 2px 6px -2px",
-    "scale-lg": "rgba(0, 0, 0, 0.4) 0px 8px 24px -8px, rgba(0, 0, 0, 0.3) 0px 2px 6px -2px",
-    "scale-xl": "rgba(0, 0, 0, 0.4) 0px 8px 24px -8px, rgba(0, 0, 0, 0.3) 0px 2px 6px -2px",
-    "scale-inner": "rgba(0, 0, 0, 0.4) 0px 8px 24px -8px, rgba(0, 0, 0, 0.3) 0px 2px 6px -2px"
-   },
-   "glass": {
-    "page": {
-     "fill": "#1a1a1a9e",
-     "blur": "blur(6px) saturate(1.8)",
-     "shadow": "rgba(255, 255, 255, 0.2) 0px 0px 0px 0.5px inset, rgba(255, 255, 255, 0.3) 1.25px 1px 0px -0.75px inset, rgba(0, 0, 0, 0.3) 0px -10px 10px -10px inset, rgba(0, 0, 0, 0.04) 0px 8px 15px 0px",
-     "ink": "#fafafa"
-    },
-    "media": {
-     "fill": "#1a1a1a9e",
-     "blur": "blur(6px) saturate(1.8)",
-     "shadow": "rgba(255, 255, 255, 0.2) 0px 0px 0px 0.5px inset, rgba(255, 255, 255, 0.3) 1.25px 1px 0px -0.75px inset, rgba(0, 0, 0, 0.3) 0px -10px 10px -10px inset, rgba(0, 0, 0, 0.04) 0px 8px 15px 0px",
-     "ink": "#fafafa"
-    }
-   }
-  }
- },
- "kolbox": {
-  "light": {
-   "roles": {
     "page": "#ffffff",
     "panel": "#ffffff",
-    "well": "#ffffff",
+    "well": "#eeeeee",
     "ink": "#000000",
     "ink-muted": "#000000a3",
     "ink-meta": "#0000007a",
@@ -761,36 +15,36 @@
     "tool-canvas": "#f2f2f2",
     "tool-field": "#f2f2f2",
     "tool-line": "#e6e6e6",
-    "tool-selected": "#e5f4ff",
-    "danger": "#dc2626"
+    "tool-selected": "#0100ef",
+    "danger": "#9d0006"
    },
    "parts": {
     "button-sm": {
      "radius": "4px",
-     "height": "24px"
+     "height": "28px"
     },
     "button-md": {
      "radius": "4px",
-     "height": "24px"
+     "height": "32px"
     },
     "button-lg": {
      "radius": "4px",
-     "height": "32px"
+     "height": "40px"
     },
     "input-md": {
-     "radius": "4px",
-     "height": "24px"
+     "radius": "8px",
+     "height": "32px"
     },
     "dropdown": {
      "radius": "4px",
      "height": "22px"
     },
     "tag": {
-     "radius": "6px",
+     "radius": "9999px",
      "height": "24px"
     },
     "menu": {
-     "radius": "13px",
+     "radius": "12px",
      "height": "18px"
     }
    },
@@ -800,16 +54,16 @@
      "text": "11px Inter"
     },
     "sm": {
-     "height": "24px",
-     "text": "11px Inter"
+     "height": "28px",
+     "text": "12px Inter"
     },
     "md": {
-     "height": "24px",
-     "text": "11px Inter"
+     "height": "32px",
+     "text": "14px Inter"
     },
     "lg": {
-     "height": "32px",
-     "text": "11px Inter"
+     "height": "40px",
+     "text": "16px Inter"
     }
    },
    "uiType": {
@@ -865,19 +119,19 @@
    "richText": {
     "article": {
      "h1": {
-      "family": "TG Rot Narrow",
+      "family": "TG Rot SemiCondensed",
       "size": "64px",
       "weight": "500",
       "lh": "64px"
      },
      "h2": {
-      "family": "TG Rot Compact",
+      "family": "TG Rot",
       "size": "32px",
       "weight": "400",
       "lh": "36px"
      },
      "h3": {
-      "family": "TG Rot Compact",
+      "family": "TG Rot",
       "size": "24px",
       "weight": "400",
       "lh": "32px"
@@ -903,19 +157,19 @@
     },
     "docs": {
      "h1": {
-      "family": "TG Rot Compact",
+      "family": "TG Rot",
       "size": "32px",
       "weight": "500",
       "lh": "36px"
      },
      "h2": {
-      "family": "TG Rot Compact",
+      "family": "TG Rot",
       "size": "24px",
       "weight": "500",
       "lh": "34px"
      },
      "h3": {
-      "family": "TG Rot Compact",
+      "family": "TG Rot",
       "size": "18px",
       "weight": "500",
       "lh": "27px"
@@ -941,19 +195,19 @@
     },
     "research": {
      "h1": {
-      "family": "TG Rot Narrow",
+      "family": "TG Rot SemiCondensed",
       "size": "36px",
       "weight": "700",
       "lh": "40px"
      },
      "h2": {
-      "family": "TG Rot Narrow",
+      "family": "TG Rot SemiCondensed",
       "size": "24px",
       "weight": "700",
       "lh": "32px"
      },
      "h3": {
-      "family": "TG Rot Narrow",
+      "family": "TG Rot SemiCondensed",
       "size": "18px",
       "weight": "700",
       "lh": "24px"
@@ -979,19 +233,19 @@
     },
     "site": {
      "h1": {
-      "family": "TG Rot Narrow",
+      "family": "TG Rot SemiCondensed",
       "size": "64px",
       "weight": "500",
       "lh": "64px"
      },
      "h2": {
-      "family": "TG Rot Compact",
+      "family": "TG Rot",
       "size": "32px",
       "weight": "400",
       "lh": "36px"
      },
      "h3": {
-      "family": "TG Rot Compact",
+      "family": "TG Rot",
       "size": "24px",
       "weight": "400",
       "lh": "32px"
@@ -1055,28 +309,28 @@
     },
     "workshop": {
      "h1": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
+      "family": "Inter",
+      "size": "32px",
+      "weight": "500",
+      "lh": "36px"
      },
      "h2": {
-      "family": "Times",
-      "size": "16px",
-      "weight": "400",
-      "lh": "normal"
+      "family": "Inter",
+      "size": "24px",
+      "weight": "500",
+      "lh": "34px"
      },
      "h3": {
-      "family": "Times",
+      "family": "Inter",
       "size": "16px",
-      "weight": "400",
-      "lh": "normal"
+      "weight": "500",
+      "lh": "24px"
      },
      "p": {
-      "family": "Times",
-      "size": "16px",
+      "family": "Inter",
+      "size": "14px",
       "weight": "400",
-      "lh": "normal"
+      "lh": "20px"
      },
      "code": {
       "family": "Inter",
@@ -1085,16 +339,16 @@
       "lh": "normal"
      },
      "blockquote": {
-      "family": "Times",
-      "size": "16px",
+      "family": "Inter",
+      "size": "14px",
       "weight": "400",
-      "lh": "normal"
+      "lh": "20px"
      }
     }
    },
    "shadows": {
     "float": "rgba(0, 0, 0, 0.16) 0px 8px 24px -8px, rgba(0, 0, 0, 0.12) 0px 2px 6px -2px",
-    "menu": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
+    "menu": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
     "modal": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
     "tooltip": "rgba(0, 0, 0, 0.35) 0px 5px 12px 0px, rgba(0, 0, 0, 0.5) 0px 1px 3px 0px",
     "rail-up": "rgba(0, 0, 0, 0.16) 0px -8px 40px 0px",
@@ -1123,7 +377,7 @@
    "roles": {
     "page": "#212121",
     "panel": "#282828",
-    "well": "#0a0a0a",
+    "well": "#161616",
     "ink": "#ffffff",
     "ink-muted": "#ffffffa3",
     "ink-meta": "#ffffff7a",
@@ -1133,36 +387,36 @@
     "tool-canvas": "#393939",
     "tool-field": "#ffffff0f",
     "tool-line": "#444444",
-    "tool-selected": "#394360",
-    "danger": "#dc2626"
+    "tool-selected": "#000010d",
+    "danger": "#fb5f4c"
    },
    "parts": {
     "button-sm": {
      "radius": "4px",
-     "height": "24px"
+     "height": "28px"
     },
     "button-md": {
      "radius": "4px",
-     "height": "24px"
+     "height": "32px"
     },
     "button-lg": {
      "radius": "4px",
-     "height": "32px"
+     "height": "40px"
     },
     "input-md": {
-     "radius": "4px",
-     "height": "24px"
+     "radius": "8px",
+     "height": "32px"
     },
     "dropdown": {
      "radius": "4px",
      "height": "22px"
     },
     "tag": {
-     "radius": "6px",
+     "radius": "9999px",
      "height": "24px"
     },
     "menu": {
-     "radius": "13px",
+     "radius": "12px",
      "height": "18px"
     }
    },
@@ -1172,16 +426,16 @@
      "text": "11px Inter"
     },
     "sm": {
-     "height": "24px",
-     "text": "11px Inter"
+     "height": "28px",
+     "text": "12px Inter"
     },
     "md": {
-     "height": "24px",
-     "text": "11px Inter"
+     "height": "32px",
+     "text": "14px Inter"
     },
     "lg": {
-     "height": "32px",
-     "text": "11px Inter"
+     "height": "40px",
+     "text": "16px Inter"
     }
    },
    "uiType": {
@@ -1237,19 +491,19 @@
    "richText": {
     "article": {
      "h1": {
-      "family": "TG Rot Narrow",
+      "family": "TG Rot SemiCondensed",
       "size": "64px",
       "weight": "500",
       "lh": "64px"
      },
      "h2": {
-      "family": "TG Rot Compact",
+      "family": "TG Rot",
       "size": "32px",
       "weight": "400",
       "lh": "36px"
      },
      "h3": {
-      "family": "TG Rot Compact",
+      "family": "TG Rot",
       "size": "24px",
       "weight": "400",
       "lh": "32px"
@@ -1275,19 +529,19 @@
     },
     "docs": {
      "h1": {
-      "family": "TG Rot Compact",
+      "family": "TG Rot",
       "size": "32px",
       "weight": "500",
       "lh": "36px"
      },
      "h2": {
-      "family": "TG Rot Compact",
+      "family": "TG Rot",
       "size": "24px",
       "weight": "500",
       "lh": "34px"
      },
      "h3": {
-      "family": "TG Rot Compact",
+      "family": "TG Rot",
       "size": "18px",
       "weight": "500",
       "lh": "27px"
@@ -1313,19 +567,19 @@
     },
     "research": {
      "h1": {
-      "family": "TG Rot Narrow",
+      "family": "TG Rot SemiCondensed",
       "size": "36px",
       "weight": "700",
       "lh": "40px"
      },
      "h2": {
-      "family": "TG Rot Narrow",
+      "family": "TG Rot SemiCondensed",
       "size": "24px",
       "weight": "700",
       "lh": "32px"
      },
      "h3": {
-      "family": "TG Rot Narrow",
+      "family": "TG Rot SemiCondensed",
       "size": "18px",
       "weight": "700",
       "lh": "24px"
@@ -1351,19 +605,19 @@
     },
     "site": {
      "h1": {
-      "family": "TG Rot Narrow",
+      "family": "TG Rot SemiCondensed",
       "size": "64px",
       "weight": "500",
       "lh": "64px"
      },
      "h2": {
-      "family": "TG Rot Compact",
+      "family": "TG Rot",
       "size": "32px",
       "weight": "400",
       "lh": "36px"
      },
      "h3": {
-      "family": "TG Rot Compact",
+      "family": "TG Rot",
       "size": "24px",
       "weight": "400",
       "lh": "32px"
@@ -1427,6 +681,342 @@
     },
     "workshop": {
      "h1": {
+      "family": "Inter",
+      "size": "32px",
+      "weight": "500",
+      "lh": "36px"
+     },
+     "h2": {
+      "family": "Inter",
+      "size": "24px",
+      "weight": "500",
+      "lh": "34px"
+     },
+     "h3": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "500",
+      "lh": "24px"
+     },
+     "p": {
+      "family": "Inter",
+      "size": "14px",
+      "weight": "400",
+      "lh": "20px"
+     },
+     "code": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "400",
+      "lh": "normal"
+     },
+     "blockquote": {
+      "family": "Inter",
+      "size": "14px",
+      "weight": "400",
+      "lh": "20px"
+     }
+    }
+   },
+   "shadows": {
+    "float": "rgba(0, 0, 0, 0.4) 0px 8px 24px -8px, rgba(0, 0, 0, 0.3) 0px 2px 6px -2px",
+    "menu": "color(srgb 1 1 1 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.35) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
+    "modal": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.35) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
+    "tooltip": "rgba(0, 0, 0, 0.35) 0px 5px 12px 0px, rgba(0, 0, 0, 0.5) 0px 1px 3px 0px",
+    "rail-up": "rgba(0, 0, 0, 0.45) 0px -8px 40px 0px",
+    "scale-sm": "rgba(0, 0, 0, 0.4) 0px 8px 24px -8px, rgba(0, 0, 0, 0.3) 0px 2px 6px -2px",
+    "scale-md": "rgba(0, 0, 0, 0.4) 0px 8px 24px -8px, rgba(0, 0, 0, 0.3) 0px 2px 6px -2px",
+    "scale-lg": "rgba(0, 0, 0, 0.4) 0px 8px 24px -8px, rgba(0, 0, 0, 0.3) 0px 2px 6px -2px",
+    "scale-xl": "rgba(0, 0, 0, 0.4) 0px 8px 24px -8px, rgba(0, 0, 0, 0.3) 0px 2px 6px -2px",
+    "scale-inner": "rgba(0, 0, 0, 0.4) 0px 8px 24px -8px, rgba(0, 0, 0, 0.3) 0px 2px 6px -2px"
+   },
+   "glass": {
+    "page": {
+     "fill": "#1a1a1a9e",
+     "blur": "blur(6px) saturate(1.8)",
+     "shadow": "rgba(255, 255, 255, 0.2) 0px 0px 0px 0.5px inset, rgba(255, 255, 255, 0.3) 1.25px 1px 0px -0.75px inset, rgba(0, 0, 0, 0.3) 0px -10px 10px -10px inset, rgba(0, 0, 0, 0.04) 0px 8px 15px 0px",
+     "ink": "#ffffff"
+    },
+    "media": {
+     "fill": "#1a1a1a9e",
+     "blur": "blur(6px) saturate(1.8)",
+     "shadow": "rgba(255, 255, 255, 0.2) 0px 0px 0px 0.5px inset, rgba(255, 255, 255, 0.3) 1.25px 1px 0px -0.75px inset, rgba(0, 0, 0, 0.3) 0px -10px 10px -10px inset, rgba(0, 0, 0, 0.04) 0px 8px 15px 0px",
+     "ink": "#ffffff"
+    }
+   }
+  }
+ },
+ "kolbox": {
+  "light": {
+   "roles": {
+    "page": "#ffffff",
+    "panel": "#ffffff",
+    "well": "#eeeeee",
+    "ink": "#000000",
+    "ink-muted": "#000000a3",
+    "ink-meta": "#0000007a",
+    "line": "#0000001f",
+    "accent": "#0d99ff",
+    "on-accent": "#ffffff",
+    "tool-canvas": "#f2f2f2",
+    "tool-field": "#f2f2f2",
+    "tool-line": "#e6e6e6",
+    "tool-selected": "#0100ef",
+    "danger": "#9d0006"
+   },
+   "parts": {
+    "button-sm": {
+     "radius": "4px",
+     "height": "28px"
+    },
+    "button-md": {
+     "radius": "4px",
+     "height": "32px"
+    },
+    "button-lg": {
+     "radius": "4px",
+     "height": "40px"
+    },
+    "input-md": {
+     "radius": "8px",
+     "height": "32px"
+    },
+    "dropdown": {
+     "radius": "4px",
+     "height": "22px"
+    },
+    "tag": {
+     "radius": "9999px",
+     "height": "24px"
+    },
+    "menu": {
+     "radius": "12px",
+     "height": "18px"
+    }
+   },
+   "ladder": {
+    "xs": {
+     "height": "24px",
+     "text": "11px Inter"
+    },
+    "sm": {
+     "height": "28px",
+     "text": "12px Inter"
+    },
+    "md": {
+     "height": "32px",
+     "text": "14px Inter"
+    },
+    "lg": {
+     "height": "40px",
+     "text": "16px Inter"
+    }
+   },
+   "uiType": {
+    "title": {
+     "family": "Inter",
+     "size": "16px",
+     "weight": "500",
+     "lh": "22px"
+    },
+    "section": {
+     "family": "Inter",
+     "size": "11px",
+     "weight": "500",
+     "lh": "16px"
+    },
+    "label": {
+     "family": "Inter",
+     "size": "11px",
+     "weight": "500",
+     "lh": "16px"
+    },
+    "row": {
+     "family": "Inter",
+     "size": "11px",
+     "weight": "400",
+     "lh": "16px"
+    },
+    "help": {
+     "family": "Inter",
+     "size": "11px",
+     "weight": "400",
+     "lh": "15px"
+    },
+    "body": {
+     "family": "Inter",
+     "size": "14px",
+     "weight": "400",
+     "lh": "20px"
+    },
+    "value": {
+     "family": "Inter",
+     "size": "11px",
+     "weight": "450",
+     "lh": "16px"
+    },
+    "meta": {
+     "family": "Inter",
+     "size": "11px",
+     "weight": "450",
+     "lh": "16px"
+    }
+   },
+   "richText": {
+    "article": {
+     "h1": {
+      "family": "TG Rot SemiCondensed",
+      "size": "64px",
+      "weight": "500",
+      "lh": "64px"
+     },
+     "h2": {
+      "family": "TG Rot",
+      "size": "32px",
+      "weight": "400",
+      "lh": "36px"
+     },
+     "h3": {
+      "family": "TG Rot",
+      "size": "24px",
+      "weight": "400",
+      "lh": "32px"
+     },
+     "p": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "300",
+      "lh": "24px"
+     },
+     "code": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "400",
+      "lh": "normal"
+     },
+     "blockquote": {
+      "family": "Inter",
+      "size": "24px",
+      "weight": "600",
+      "lh": "32px"
+     }
+    },
+    "docs": {
+     "h1": {
+      "family": "TG Rot",
+      "size": "32px",
+      "weight": "500",
+      "lh": "36px"
+     },
+     "h2": {
+      "family": "TG Rot",
+      "size": "24px",
+      "weight": "500",
+      "lh": "34px"
+     },
+     "h3": {
+      "family": "TG Rot",
+      "size": "18px",
+      "weight": "500",
+      "lh": "27px"
+     },
+     "p": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "400",
+      "lh": "24px"
+     },
+     "code": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "400",
+      "lh": "normal"
+     },
+     "blockquote": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "400",
+      "lh": "24px"
+     }
+    },
+    "research": {
+     "h1": {
+      "family": "TG Rot SemiCondensed",
+      "size": "36px",
+      "weight": "700",
+      "lh": "40px"
+     },
+     "h2": {
+      "family": "TG Rot SemiCondensed",
+      "size": "24px",
+      "weight": "700",
+      "lh": "32px"
+     },
+     "h3": {
+      "family": "TG Rot SemiCondensed",
+      "size": "18px",
+      "weight": "700",
+      "lh": "24px"
+     },
+     "p": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "400",
+      "lh": "24px"
+     },
+     "code": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "400",
+      "lh": "normal"
+     },
+     "blockquote": {
+      "family": "Times",
+      "size": "16px",
+      "weight": "400",
+      "lh": "normal"
+     }
+    },
+    "site": {
+     "h1": {
+      "family": "TG Rot SemiCondensed",
+      "size": "64px",
+      "weight": "500",
+      "lh": "64px"
+     },
+     "h2": {
+      "family": "TG Rot",
+      "size": "32px",
+      "weight": "400",
+      "lh": "36px"
+     },
+     "h3": {
+      "family": "TG Rot",
+      "size": "24px",
+      "weight": "400",
+      "lh": "32px"
+     },
+     "p": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "300",
+      "lh": "24px"
+     },
+     "code": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "400",
+      "lh": "normal"
+     },
+     "blockquote": {
+      "family": "Inter",
+      "size": "24px",
+      "weight": "600",
+      "lh": "32px"
+     }
+    },
+    "folio": {
+     "h1": {
       "family": "Times",
       "size": "16px",
       "weight": "400",
@@ -1462,11 +1052,421 @@
       "weight": "400",
       "lh": "normal"
      }
+    },
+    "workshop": {
+     "h1": {
+      "family": "Inter",
+      "size": "32px",
+      "weight": "500",
+      "lh": "36px"
+     },
+     "h2": {
+      "family": "Inter",
+      "size": "24px",
+      "weight": "500",
+      "lh": "34px"
+     },
+     "h3": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "500",
+      "lh": "24px"
+     },
+     "p": {
+      "family": "Inter",
+      "size": "14px",
+      "weight": "400",
+      "lh": "20px"
+     },
+     "code": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "400",
+      "lh": "normal"
+     },
+     "blockquote": {
+      "family": "Inter",
+      "size": "14px",
+      "weight": "400",
+      "lh": "20px"
+     }
+    }
+   },
+   "shadows": {
+    "float": "rgba(0, 0, 0, 0.16) 0px 8px 24px -8px, rgba(0, 0, 0, 0.12) 0px 2px 6px -2px",
+    "menu": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
+    "modal": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
+    "tooltip": "rgba(0, 0, 0, 0.35) 0px 5px 12px 0px, rgba(0, 0, 0, 0.5) 0px 1px 3px 0px",
+    "rail-up": "rgba(0, 0, 0, 0.16) 0px -8px 40px 0px",
+    "scale-sm": "rgba(0, 0, 0, 0.16) 0px 8px 24px -8px, rgba(0, 0, 0, 0.12) 0px 2px 6px -2px",
+    "scale-md": "rgba(0, 0, 0, 0.16) 0px 8px 24px -8px, rgba(0, 0, 0, 0.12) 0px 2px 6px -2px",
+    "scale-lg": "rgba(0, 0, 0, 0.16) 0px 8px 24px -8px, rgba(0, 0, 0, 0.12) 0px 2px 6px -2px",
+    "scale-xl": "rgba(0, 0, 0, 0.16) 0px 8px 24px -8px, rgba(0, 0, 0, 0.12) 0px 2px 6px -2px",
+    "scale-inner": "rgba(0, 0, 0, 0.16) 0px 8px 24px -8px, rgba(0, 0, 0, 0.12) 0px 2px 6px -2px"
+   },
+   "glass": {
+    "page": {
+     "fill": "#ecece81a",
+     "blur": "blur(6px) saturate(1.8)",
+     "shadow": "rgba(255, 255, 255, 0.22) 0px 0px 0px 0.5px inset, rgba(255, 255, 255, 0.35) 1.25px 1px 0px -0.75px inset, rgba(255, 255, 255, 0.18) -1.25px -1px 0px -0.75px inset, rgba(0, 0, 0, 0.25) 0px -10px 10px -10px inset, rgba(0, 0, 0, 0.04) 0px 8px 15px 0px",
+     "ink": "#000000"
+    },
+    "media": {
+     "fill": "#1a1a1a9e",
+     "blur": "blur(6px) saturate(1.8)",
+     "shadow": "rgba(255, 255, 255, 0.2) 0px 0px 0px 0.5px inset, rgba(255, 255, 255, 0.3) 1.25px 1px 0px -0.75px inset, rgba(0, 0, 0, 0.3) 0px -10px 10px -10px inset, rgba(0, 0, 0, 0.04) 0px 8px 15px 0px",
+     "ink": "#ffffff"
+    }
+   }
+  },
+  "dark": {
+   "roles": {
+    "page": "#212121",
+    "panel": "#282828",
+    "well": "#161616",
+    "ink": "#ffffff",
+    "ink-muted": "#ffffffa3",
+    "ink-meta": "#ffffff7a",
+    "line": "#ffffff1f",
+    "accent": "#0c8ce9",
+    "on-accent": "#ffffff",
+    "tool-canvas": "#393939",
+    "tool-field": "#ffffff0f",
+    "tool-line": "#444444",
+    "tool-selected": "#000010d",
+    "danger": "#fb5f4c"
+   },
+   "parts": {
+    "button-sm": {
+     "radius": "4px",
+     "height": "28px"
+    },
+    "button-md": {
+     "radius": "4px",
+     "height": "32px"
+    },
+    "button-lg": {
+     "radius": "4px",
+     "height": "40px"
+    },
+    "input-md": {
+     "radius": "8px",
+     "height": "32px"
+    },
+    "dropdown": {
+     "radius": "4px",
+     "height": "22px"
+    },
+    "tag": {
+     "radius": "9999px",
+     "height": "24px"
+    },
+    "menu": {
+     "radius": "12px",
+     "height": "18px"
+    }
+   },
+   "ladder": {
+    "xs": {
+     "height": "24px",
+     "text": "11px Inter"
+    },
+    "sm": {
+     "height": "28px",
+     "text": "12px Inter"
+    },
+    "md": {
+     "height": "32px",
+     "text": "14px Inter"
+    },
+    "lg": {
+     "height": "40px",
+     "text": "16px Inter"
+    }
+   },
+   "uiType": {
+    "title": {
+     "family": "Inter",
+     "size": "16px",
+     "weight": "550",
+     "lh": "22px"
+    },
+    "section": {
+     "family": "Inter",
+     "size": "11px",
+     "weight": "550",
+     "lh": "16px"
+    },
+    "label": {
+     "family": "Inter",
+     "size": "11px",
+     "weight": "450",
+     "lh": "16px"
+    },
+    "row": {
+     "family": "Inter",
+     "size": "11px",
+     "weight": "400",
+     "lh": "16px"
+    },
+    "help": {
+     "family": "Inter",
+     "size": "11px",
+     "weight": "400",
+     "lh": "15px"
+    },
+    "body": {
+     "family": "Inter",
+     "size": "14px",
+     "weight": "400",
+     "lh": "20px"
+    },
+    "value": {
+     "family": "Inter",
+     "size": "11px",
+     "weight": "450",
+     "lh": "16px"
+    },
+    "meta": {
+     "family": "Inter",
+     "size": "11px",
+     "weight": "450",
+     "lh": "16px"
+    }
+   },
+   "richText": {
+    "article": {
+     "h1": {
+      "family": "TG Rot SemiCondensed",
+      "size": "64px",
+      "weight": "500",
+      "lh": "64px"
+     },
+     "h2": {
+      "family": "TG Rot",
+      "size": "32px",
+      "weight": "400",
+      "lh": "36px"
+     },
+     "h3": {
+      "family": "TG Rot",
+      "size": "24px",
+      "weight": "400",
+      "lh": "32px"
+     },
+     "p": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "300",
+      "lh": "24px"
+     },
+     "code": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "400",
+      "lh": "normal"
+     },
+     "blockquote": {
+      "family": "Inter",
+      "size": "24px",
+      "weight": "600",
+      "lh": "32px"
+     }
+    },
+    "docs": {
+     "h1": {
+      "family": "TG Rot",
+      "size": "32px",
+      "weight": "500",
+      "lh": "36px"
+     },
+     "h2": {
+      "family": "TG Rot",
+      "size": "24px",
+      "weight": "500",
+      "lh": "34px"
+     },
+     "h3": {
+      "family": "TG Rot",
+      "size": "18px",
+      "weight": "500",
+      "lh": "27px"
+     },
+     "p": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "400",
+      "lh": "24px"
+     },
+     "code": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "400",
+      "lh": "normal"
+     },
+     "blockquote": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "400",
+      "lh": "24px"
+     }
+    },
+    "research": {
+     "h1": {
+      "family": "TG Rot SemiCondensed",
+      "size": "36px",
+      "weight": "700",
+      "lh": "40px"
+     },
+     "h2": {
+      "family": "TG Rot SemiCondensed",
+      "size": "24px",
+      "weight": "700",
+      "lh": "32px"
+     },
+     "h3": {
+      "family": "TG Rot SemiCondensed",
+      "size": "18px",
+      "weight": "700",
+      "lh": "24px"
+     },
+     "p": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "400",
+      "lh": "24px"
+     },
+     "code": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "400",
+      "lh": "normal"
+     },
+     "blockquote": {
+      "family": "Times",
+      "size": "16px",
+      "weight": "400",
+      "lh": "normal"
+     }
+    },
+    "site": {
+     "h1": {
+      "family": "TG Rot SemiCondensed",
+      "size": "64px",
+      "weight": "500",
+      "lh": "64px"
+     },
+     "h2": {
+      "family": "TG Rot",
+      "size": "32px",
+      "weight": "400",
+      "lh": "36px"
+     },
+     "h3": {
+      "family": "TG Rot",
+      "size": "24px",
+      "weight": "400",
+      "lh": "32px"
+     },
+     "p": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "300",
+      "lh": "24px"
+     },
+     "code": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "400",
+      "lh": "normal"
+     },
+     "blockquote": {
+      "family": "Inter",
+      "size": "24px",
+      "weight": "600",
+      "lh": "32px"
+     }
+    },
+    "folio": {
+     "h1": {
+      "family": "Times",
+      "size": "16px",
+      "weight": "400",
+      "lh": "normal"
+     },
+     "h2": {
+      "family": "Times",
+      "size": "16px",
+      "weight": "400",
+      "lh": "normal"
+     },
+     "h3": {
+      "family": "Times",
+      "size": "16px",
+      "weight": "400",
+      "lh": "normal"
+     },
+     "p": {
+      "family": "Times",
+      "size": "16px",
+      "weight": "400",
+      "lh": "normal"
+     },
+     "code": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "400",
+      "lh": "normal"
+     },
+     "blockquote": {
+      "family": "Times",
+      "size": "16px",
+      "weight": "400",
+      "lh": "normal"
+     }
+    },
+    "workshop": {
+     "h1": {
+      "family": "Inter",
+      "size": "32px",
+      "weight": "500",
+      "lh": "36px"
+     },
+     "h2": {
+      "family": "Inter",
+      "size": "24px",
+      "weight": "500",
+      "lh": "34px"
+     },
+     "h3": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "500",
+      "lh": "24px"
+     },
+     "p": {
+      "family": "Inter",
+      "size": "14px",
+      "weight": "400",
+      "lh": "20px"
+     },
+     "code": {
+      "family": "Inter",
+      "size": "16px",
+      "weight": "400",
+      "lh": "normal"
+     },
+     "blockquote": {
+      "family": "Inter",
+      "size": "14px",
+      "weight": "400",
+      "lh": "20px"
+     }
     }
    },
    "shadows": {
     "float": "rgba(0, 0, 0, 0.4) 0px 8px 24px -8px, rgba(0, 0, 0, 0.3) 0px 2px 6px -2px",
-    "menu": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.35) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
+    "menu": "color(srgb 1 1 1 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.35) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
     "modal": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.35) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
     "tooltip": "rgba(0, 0, 0, 0.35) 0px 5px 12px 0px, rgba(0, 0, 0, 0.5) 0px 1px 3px 0px",
     "rail-up": "rgba(0, 0, 0, 0.45) 0px -8px 40px 0px",
@@ -1494,7 +1494,7 @@
  },
  "typedShadows": [
   {
-   "at": "packages/component/src/organisms/ColorPickerPopover.jsx:71",
+   "at": "packages/component/src/organisms/ColorPicker.jsx:86",
    "text": "<span className=\"absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full\" style={{ left: `${pct}%`, boxShadow: '0 0 0 2px #fff, 0 0 0 3px rgba(0,",
    "allowed": "a handle over a colour field, ringed white then black so it reads on any colour"
   },
@@ -1509,7 +1509,7 @@
    "allowed": "CSS written into the print preview frame, which loads no theme"
   },
   {
-   "at": "packages/theme/kol-components-atoms.css:911",
+   "at": "packages/theme/kol-components-atoms.css:991",
    "text": "box-shadow: 0 0 4px 3.5px rgba(0, 0, 0, 0.4);",
    "allowed": "the play disc sits on media, so its halo is black on any page"
   }

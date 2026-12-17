@@ -6,7 +6,7 @@
  * radius 4 (`--kol-radius-4`); `selected` lifts it to fg-16. `size="sm"` is the row inside a group card (rows 98 ·
  * 99 · 101): title in `kol-mono-14`, `date` or a `chip` ("S" — a size, a `Tag`) at the right. `done` + `onToggle` drive the checkbox;
  * `onClick` makes the row itself pressable. */
-import { ToggleCheckbox, Tag as Chip } from '@kolkrabbi/kol-component'
+import { Checkbox, Tag as Chip } from '@kolkrabbi/kol-component'
 import { PRESS } from './_shared/card.js'
 
 export default function TaskCard({ title, group, date, chip, done = false, onToggle, selected = false, onClick, size = 'lg', className = '' }) {
@@ -16,7 +16,7 @@ export default function TaskCard({ title, group, date, chip, done = false, onTog
     <Tag type={onClick ? 'button' : undefined} onClick={onClick} aria-pressed={onClick ? selected : undefined}
       className={`flex items-start gap-4 min-w-0 text-left w-full rounded-(--kol-radius-4) ${lg ? 'px-5 py-6' : 'py-1'} ${onClick ? PRESS : ''} ${className}`.trim()}
       style={selected ? { background: 'var(--kol-fg-16)' } : undefined}>
-      <ToggleCheckbox checked={done} onChange={onToggle} className={lg ? 'mt-1' : 'mt-0.5'} aria-label={`Mark ${title} done`} />
+      <Checkbox checked={done} onChange={onToggle} className={lg ? 'mt-1' : 'mt-0.5'} aria-label={`Mark ${title} done`} />
       <span className="flex-1 min-w-0 flex flex-col gap-1">
         <span className={`${lg ? 'kol-mono-16 font-medium' : 'kol-mono-14'} text-fg-96 ${lg ? '' : 'truncate'}`}>{title}</span>
         {group && <span className="kol-mono-10 text-fg-64">{group}</span>}

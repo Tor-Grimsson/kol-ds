@@ -434,7 +434,7 @@ export function PanZoomViewport({
         <div className="absolute bottom-3 right-3 z-[3] flex items-center gap-2">
           <Tooltip label="Reset zoom (⌘0)" asChild>
           <Button
-            tone="primary"
+            variant="secondary"
             size="xs"
             onClick={() => setView({ zoom: 1, x: 0, y: 0 })}
             style={{ opacity: atRest && !showFps ? 0.55 : 1 }}
@@ -575,27 +575,17 @@ export function useFrameGeom(containerRef, virtualWidth = CANVAS_VIRTUAL_W, view
 }
 
 /**
- * CanvasRuler — Rulers along the canvas edges. top + left rulers in virtual-canvas px, mapped through the
- * measured frame geometry (see useFrameGeom).
+ * CanvasRuler — Rulers along the top and left of a canvas, in the frame's own units.
  *
- * Dragging off a ruler starts a new guide: the ruler only ANNOUNCES the
- * gesture via a `kol:guide-drag-start` CustomEvent (same idiom as
- * `kol:zoom-at`) — CanvasGuides owns the guide drag, and the positions live in
- * the consumer's state. Canvases without a guides layer no-op. `disabled`
- * (Space-held pan) lets the pointerdown bubble to the pan handler instead.
+ * The box it sits in holds a `[data-canvas-frame]` and leaves an 18 gutter for the bars. Dragging off a ruler starts a
+ * guide that CanvasGuides draws; either can be used alone.
  *
- * The two layers do not import each other — that event is the whole seam, so a
- * consumer may render either alone.
- *
- * @param {React.RefObject<HTMLElement>} containerRef - The positioned box the bars sit in
- * @param {number} [virtualWidth=CANVAS_VIRTUAL_W] - The frame's virtual width, forwarded to `useFrameGeom`
- * @param {boolean} [disabled=false] - Let a pointerdown bubble instead of starting a guide (a pan gesture is holding the surface)
- * @param {{zoom: number, x: number, y: number}} [view] - The pan and zoom, so the bars re-measure on a pan or zoom
- * @param {'both'|'h'} [axes='both'] - `h` draws the top ruler alone, no left bar and no corner (a document page's ruler:
- *   folio's editor, after kol-fxr's writer); the default draws both
- * @param {'plain'} [variant] - `plain` (kol-fxr's rulers, carried 2026-12-06 for folio's writer, plan-2026-12-06-folio-home
- *   4.2): the bars on the rail ground, no ticks, each number centred on its position in the ruler ink at weight 300, the
- *   one edge for the hairline; chrome in kol-theme `.kol-canvas-ruler--plain`. Unset, the graduated rulers
+ * @param {React.RefObject<HTMLElement>} containerRef  the positioned box the bars sit in
+ * @param {number} [virtualWidth=1080]  the frame's width in its own units
+ * @param {boolean} [disabled=false]  a press passes through instead of starting a guide, as while panning
+ * @param {Object} [view]  the pan and zoom, `{ zoom, x, y }`, so the bars follow them
+ * @param {'both'|'h'} [axes='both']  `h` draws the top ruler alone, for a document page
+ * @param {'plain'} [variant]  `plain` drops the ticks and centres each number on its place
  */
 export function CanvasRuler({ containerRef, virtualWidth = CANVAS_VIRTUAL_W, disabled = false, view, axes = 'both', variant }) {
   const geom = useFrameGeom(containerRef, virtualWidth, view)
@@ -713,30 +703,17 @@ function GuideLine({ axis, screenPos, interactive, onGrab }) {
 }
 
 /**
- * CanvasGuides — Guide lines across the whole canvas. ruler guides rendered at the viewport level so each line
- * spans the entire visible canvas area instead of clipping to the letterbox
- * frame. Positions are stored in virtual canvas px and threaded down as props
- * — the viewport is chrome and owns no guide state; the screen mapping is the
- * same frame-rect geometry the rulers use: screen = frameLeft/Top + virtual *
- * pxPer.
+ * CanvasGuides — Guide lines across the whole canvas, dragged off the rulers.
  *
- * Interaction:
- *   • grab a line (±5px slop) to move it — row/col-resize cursors
- *   • drag off a ruler to create (CanvasRuler announces the gesture via the
- *     `kol:guide-drag-start` CustomEvent; this layer owns the drag)
- *   • release at virtual pos < 0 (back over the source ruler, or past the
- *     frame edge toward it) deletes instead of committing
+ * Drag off a CanvasRuler to add a guide, grab a line to move it, and drop it back on its ruler to take it away.
+ * The positions are yours, in the frame's own units.
  *
- * Drags use window-level POINTER events — the ruler cancels its pointerdown,
- * which suppresses the whole compatibility mouse-event stream for the
- * interaction, so mousemove/mouseup would never fire.
- *
- * @param {React.RefObject<HTMLElement>} containerRef - The positioned box the lines span
- * @param {number} [virtualWidth=CANVAS_VIRTUAL_W] - The frame's virtual width — also the vertical guides' clamp
- * @param {{h: number[], v: number[]}} guides - Positions in VIRTUAL px; the consumer's state
- * @param {Function} setGuides - Updater, called with the next `{h, v}`
- * @param {boolean} interactive - Allow grab and create; false renders the lines inert
- * @param {{zoom: number, x: number, y: number}} [view] - The pan and zoom, so the lines re-measure on a pan or zoom
+ * @param {React.RefObject<HTMLElement>} containerRef  the positioned box the lines span
+ * @param {number} [virtualWidth=1080]  the frame's width in its own units
+ * @param {Object} guides  the positions, `{ h: [], v: [] }`, across and down
+ * @param {Function} setGuides  called with an updater for the next `{ h, v }`
+ * @param {boolean} interactive  lines can be added and moved; off, they only show
+ * @param {Object} [view]  the pan and zoom, `{ zoom, x, y }`, so the lines follow them
  */
 export function CanvasGuides({ containerRef, virtualWidth = CANVAS_VIRTUAL_W, guides, setGuides, interactive, view }) {
   const geom = useFrameGeom(containerRef, virtualWidth, view)
@@ -758,6 +735,8 @@ export function CanvasGuides({ containerRef, virtualWidth = CANVAS_VIRTUAL_W, gu
   useEffect(() => {
     const onStart = (e) => {
       const { axis, clientX, clientY } = e.detail
+      const r = containerRef.current?.getBoundingClientRect()
+      if (!r || clientX < r.left || clientX > r.right || clientY < r.top || clientY > r.bottom) return
       const { vx, vy } = toVirtual(clientX, clientY)
       setGuideDrag({ axis, index: null, pos: Math.round(axis === 'h' ? vy : vx) })
     }

@@ -20,6 +20,17 @@ export const LABELS = ['red', 'orange', 'brown', 'yellow', 'light-green', 'green
 const OWN = { 'light-green': 'var(--kol-palette-green-light)' }
 export const labelFill = (k) => OWN[k] ?? `var(--kol-palette-${k})`
 
+/**
+ * GlyphCell — One glyph of a font in its grid, drawn from its outline, with its name under it.
+ *
+ * @param {Object} tile  the glyph, `{ c, name, d, advance }`: its character, its name, its outline as SVG path data in font units, its width
+ * @param {Object} params  the font's lines in font units, `{ ascender, descender, capHeight }`
+ * @param {number} cap  the drawn cap height in px; the glyph scales to it
+ * @param {number} name  the most letters of the name shown; a longer one is cut in the middle
+ * @param {boolean} [selected]  the selected glyph
+ * @param {string} [label]  a colour label: red, orange, brown, yellow, light-green, green, teal, blue, purple, magenta, light-gray or neutral
+ * @param {string} [className]  on the cell
+ */
 export default function GlyphCell({ tile, params, cap, name: nameMax, selected, label, className = '', style, ...rest }) {
   return (
     <Tooltip label={tile.name} triggerClassName="relative flex">

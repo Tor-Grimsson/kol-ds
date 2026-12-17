@@ -1,70 +1,46 @@
 import { useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
-import IconToggle from '../atoms/IconToggle.jsx'
+import Toggle from '../atoms/Toggle.jsx'
 import Input from '../atoms/Input.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
 import TreeRow from './TreeRow.jsx'
 
-/* taxonomy-ok: molecule — TreeRow (molecule) + Button, IconToggle, Input (atoms) + kol-icons's Icon. */
+/* taxonomy-ok: molecule — TreeRow (molecule) + Button, Toggle, Input (atoms) + kol-icons's Icon. */
 
 /**
- * LayerRow — A layer row with visibility and lock toggles. A layer in a layers list: its lead, name, eye and lock.
+ * LayerRow — One layer in a layers list: its icon, its name, and an eye and a lock that show on hover.
  *
- * The row (kol-fxr's layer row, LayersList.jsx, carried 2026-12-09 for plan-2026-12-08-ds-owns-the-ui 3.7: fxr keeps
- * the store and the drag, the row is KOL's) is `TreeRow list tree` at 24: a 36 lead (the 12 chevron at its left when
- * `expanded` is defined, the 16 type glyph at its right), 24 of indent per `depth`, the row's own lead 0 (the list's 8
- * inset is the list's). `selected` is the selected fill (`--kol-ui-selected`) with the name at the row weight; a
- * selected row with its children open (`expanded`) squares its bottom onto the tint below. `tinted` is that tint, the
- * selected fill at 60%, carried up through the list's 8 gap by a shadow (rows 8 apart). A hidden layer (`visible`
- * false) dims its lead and name. `glyph` (a 16 node, a shape's outline) takes the icon's place.
+ * Double click the name to rename it when `onRename` is set. The drag is yours, started from `onPointerDown`.
+ * `variant="head"` is the same layer as the line at the top of an inspector.
  *
- * The eye (`visible`, `onToggleVisible`) and the lock (`locked`, `onToggleLock`), each drawn only when its handler is
- * given, are 2xs accent IconToggles at the row's end, shown while the pointer is over the row; a hidden layer keeps its
- * eye and a locked one its lock without hover.
- *
- * `onRename` turns on rename in place: a double click swaps the name for a bare Input (Enter or leaving the field
- * commits, Escape cancels, its keys stop at the field); `onRename(value)` gets the trimmed value ('' when emptied).
- * `placeholder` is the name shown when `name` is empty, and the field's placeholder.
- *
- * `hovered` and `onHover(bool)` share the hover with something else (a canvas): `hovered` draws the hover fill on a row
- * that is not selected. `drop` ('above', 'below' or 'into') draws the drop marker, `dragging` dims the lifted row; the
- * drag itself is the host's (`onPointerDown`, not called while renaming). `onContextMenu` is the right click. `onClick`
- * gets the event, so a host reads shift and ⌘ to add to the selection. Other props land on the row's wrapper (a host's
- * data attributes, `onClickCapture`).
- *
- * `variant="head"` is the same part as the selected object's line at the top of an inspector (PropertyRail's `selected`,
- * plan-2026-11-12-float-rails-figma W8.1, the user: *"'select' why is this not a component?!?!"*; decided for his review):
- * no row inset and no lift, the 18 glyph at oq-64, the name in `kol-app-panel` at the emphasis ink, the eye and the lock
- * float ghost sm Buttons.
- *
- * @param {'row'|'head'} [variant='row']
- * @param {string}    [icon='layers']
- * @param {ReactNode} [glyph]        row: a 16 node in the icon's place (a shape's outline)
- * @param {ReactNode} name
- * @param {string}    [placeholder]  row: the name when `name` is empty; the rename field's placeholder
- * @param {boolean}   [selected]
- * @param {boolean}   [visible=true]
- * @param {Function}  [onToggleVisible]
- * @param {boolean}   [locked=false]
- * @param {Function}  [onToggleLock]
- * @param {number}    [depth=0]
- * @param {boolean}   [expanded]     row: defined → the chevron; true = open
- * @param {Function}  [onToggle]     row: the chevron's press
- * @param {boolean}   [tinted]       row: under an open selected row
- * @param {Function}  [onRename]     row: `(value) => void`; turns on the double click
- * @param {boolean}   [hovered]      row: hovered elsewhere
- * @param {Function}  [onHover]      row: `(bool) => void`
- * @param {'above'|'below'|'into'} [drop] row: the drop marker
- * @param {boolean}   [dragging]     row: the lifted row, dimmed
- * @param {Function}  [onPointerDown] row: the host's drag
- * @param {Function}  [onContextMenu] row: the right click
- * @param {Function}  [onClick]      `(event) => void`
- * @param {string}    [className]
+ * @param {'row'|'head'} [variant='row']  `head` is the inspector's line: a larger icon and name, no fill
+ * @param {string} [icon='layers']  the type's icon
+ * @param {ReactNode} [glyph]  a 16 drawing in the icon's place, as a shape's outline
+ * @param {ReactNode} name  the layer's name
+ * @param {string} [placeholder]  shown when the name is empty
+ * @param {boolean} [selected=false]  the picked layer
+ * @param {boolean} [visible=true]  off, the row is dimmed and its eye stays shown
+ * @param {Function} [onToggleVisible]  the eye; unset, no eye
+ * @param {boolean} [locked=false]  on, its lock stays shown
+ * @param {Function} [onToggleLock]  the lock; unset, no lock
+ * @param {number} [depth=0]  how far in it sits, 24 a step
+ * @param {boolean} [expanded]  set, the row has a chevron; true is open
+ * @param {Function} [onToggle]  the chevron pressed
+ * @param {boolean} [tinted=false]  inside a picked group, lightly filled
+ * @param {Function} [onRename]  `(name) => void`; turns on renaming
+ * @param {boolean} [hovered=false]  hovered somewhere else, as on the canvas
+ * @param {Function} [onHover]  `(over) => void`
+ * @param {'above'|'below'|'into'} [drop]  where a dragged row would land
+ * @param {boolean} [dragging=false]  the row being dragged, dimmed
+ * @param {Function} [onPointerDown]  start your drag here
+ * @param {Function} [onContextMenu]  the right click
+ * @param {Function} [onClick]  `(event) => void`; read Shift and Command from the event
+ * @param {string} [className]  on the row
  */
 export default function LayerRow({ variant = 'row', icon = 'layers', glyph, name, placeholder, selected = false, visible = true, onToggleVisible, locked = false, onToggleLock, depth = 0, expanded, onToggle, tinted = false, onRename, hovered = false, onHover, drop, dragging = false, onPointerDown, onContextMenu, onClick, className = '', ...rest }) {
   if (variant === 'head') {
-    const btn = (label, glyph, on, fn) => <Button tone="ghost" size="sm" iconOnly={glyph} aria-label={label} aria-pressed={on} onClick={fn} />
+    const btn = (label, glyph, on, fn) => <Button variant="ghost" size="xs" iconOnly={glyph} aria-label={label} aria-pressed={on} onClick={fn} />
     return (
       <div className={`flex items-center gap-2 ${className}`.trim()}>
         <IconLoader name={icon} size={18} className="shrink-0 text-oq-64" />
@@ -77,8 +53,8 @@ export default function LayerRow({ variant = 'row', icon = 'layers', glyph, name
   return <LayerRowList {...{ icon, glyph, name, placeholder, selected, visible, onToggleVisible, locked, onToggleLock, depth, expanded, onToggle, tinted, onRename, hovered, onHover, drop, dragging, onPointerDown, onContextMenu, onClick, className, rest }} />
 }
 
-function Toggle({ icon, label, pinned, on, onClick }) {
-  return <IconToggle size="2xs" tone="accent" icon={icon} label={label} pressed={!!on} onClick={onClick} className={pinned ? 'focus-visible:opacity-100' : 'opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100'} />
+function RowToggle({ icon, label, pinned, on, onClick }) {
+  return <Toggle plain size="2xs" tone="accent" icon={icon} label={label} pressed={!!on} onClick={onClick} className={pinned ? 'focus-visible:opacity-100' : 'opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100'} />
 }
 
 function LayerRowList({ icon, glyph, name, placeholder, selected, visible, onToggleVisible, locked, onToggleLock, depth, expanded, onToggle, tinted, onRename, hovered, onHover, drop, dragging, onPointerDown, onContextMenu, onClick, className, rest }) {
@@ -127,7 +103,7 @@ function LayerRowList({ icon, glyph, name, placeholder, selected, visible, onTog
         </div>
       ) : (
         <TreeRow
-          list
+          size="xs"
           tree
           icon={glyph ? undefined : icon}
           label={name || placeholder}
@@ -136,7 +112,7 @@ function LayerRowList({ icon, glyph, name, placeholder, selected, visible, onTog
           onToggle={onToggle}
           active={selected}
           dimmed={hidden}
-          className={`h-6! [--kol-tree-row-title-weight:var(--kol-ui-list-row-weight)] [--kol-tree-row-field:var(--kol-ui-selected)] ${selected && expanded ? 'rounded-b-none!' : ''} ${hover ? 'bg-ui-field' : ''} ${className}`.replace(/\s+/g, ' ').trim()}
+          className={`[--kol-tree-row-title-weight:var(--kol-ui-list-row-weight)] ${selected && expanded ? 'rounded-b-none!' : ''} ${hover ? 'bg-ui-field' : ''} ${className}`.replace(/\s+/g, ' ').trim()}
           style={{ paddingLeft: `calc(${depth} * var(--kol-spacing-6))` }}
           onClick={onClick}
           onDoubleClick={onRename && (() => setRenaming(true))}
@@ -150,8 +126,8 @@ function LayerRowList({ icon, glyph, name, placeholder, selected, visible, onTog
       )}
       {!renaming && toggles && (
         <span className="absolute inset-y-0 right-0.5 flex items-center">
-          {onToggleVisible && <Toggle icon={hidden ? 'eye-off' : 'eye-on'} label={hidden ? 'Show' : 'Hide'} on={false} pinned={hidden} onClick={onToggleVisible} />}
-          {onToggleLock && <Toggle icon={locked ? 'lock' : 'unlock'} label={locked ? 'Unlock' : 'Lock'} on={locked} pinned={locked} onClick={onToggleLock} />}
+          {onToggleVisible && <RowToggle icon={hidden ? 'eye-off' : 'eye-on'} label={hidden ? 'Show' : 'Hide'} on={false} pinned={hidden} onClick={onToggleVisible} />}
+          {onToggleLock && <RowToggle icon={locked ? 'lock' : 'unlock'} label={locked ? 'Unlock' : 'Lock'} on={locked} pinned={locked} onClick={onToggleLock} />}
         </span>
       )}
     </div>

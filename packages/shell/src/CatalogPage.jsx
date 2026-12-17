@@ -197,9 +197,9 @@ function toSlideCard(c, { layout }) {
     control: rest.control ?? (!list && onDownload ? <ActionButton chrome="media" icon="download" confirmIcon="check" label="Download" confirmLabel="Downloaded" onAction={onDownload} /> : undefined),
     actions: rest.actions ?? ((onFavourite || onDelete || (list && onDownload)) ? (
       <div className={list ? 'flex items-center gap-2' : 'flex h-full flex-col items-center justify-between'} onClick={stop}>
-        {list && onDownload && <ActionButton chrome="inline" size="sm" icon="download" label="Download" onAction={onDownload} />}
-        {onFavourite && <ActionButton chrome="inline" size="sm" icon={favourited ? 'star-solid' : 'star'} label="Favourite" toggle onAction={onFavourite} />}
-        {onDelete && <ActionButton chrome="inline" size="sm" icon="trash" confirmIcon="check" label="Delete" confirmLabel="Deleted" onAction={onDelete} />}
+        {list && onDownload && <ActionButton chrome="inline" size="xs" icon="download" label="Download" onAction={onDownload} />}
+        {onFavourite && <ActionButton chrome="inline" size="xs" icon={favourited ? 'star-solid' : 'star'} label="Favourite" toggle onAction={onFavourite} />}
+        {onDelete && <ActionButton chrome="inline" size="xs" icon="trash" confirmIcon="check" label="Delete" confirmLabel="Deleted" onAction={onDelete} />}
       </div>
     ) : undefined),
   }

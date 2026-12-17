@@ -14,7 +14,7 @@ export default function WindowVersionsPreview() {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <Button size="sm" pressed={open} onClick={() => setOpen(!open)}>Version history</Button>
+      <Button size="xs" pressed={open} onClick={() => setOpen(!open)}>Version history</Button>
       {open && <WindowVersions saved rows={ROWS} onRestore={() => {}} onClose={() => setOpen(false)} />}
     </>
   )

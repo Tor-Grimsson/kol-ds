@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
-import ToggleSwitch from '../atoms/ToggleSwitch.jsx'
+import Switch from '../atoms/Switch.jsx'
 import ColorInputRow from '../molecules/ColorInputRow.jsx'
 import Dropdown from '../molecules/Dropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
@@ -44,7 +44,7 @@ const LABEL = 'text-[length:var(--kol-kolbox-text)] leading-[var(--kol-kolbox-te
 const HELP = 'text-[11px] leading-[15px]'
 
 function CommitInput({ value, onCommit, lead, ...rest }) {
-  return <Input size="sm" prefix={lead} className="min-w-0 flex-1" value={String(value)} onCommit={(text) => { if (text !== '') onCommit(text) }} {...rest} />
+  return <Input size="xs" prefix={lead} className="min-w-0 flex-1" value={String(value)} onCommit={(text) => { if (text !== '') onCommit(text) }} {...rest} />
 }
 
 function Control({ x, t, w }) {
@@ -61,7 +61,7 @@ function Control({ x, t, w }) {
     )
     case 'segmented': return <TabsRow variant="track" tabs={x.options} value={value} onChange={set} className="w-full" />
     case 'select': return <Dropdown fused={false} ariaLabel={aria} value={value} options={x.options} onChange={set} className="w-full" />
-    case 'toggle': return <ToggleSwitch variant="bare" aria-label={aria} checked={!!value} onChange={set} />
+    case 'toggle': return <Switch variant="bare" aria-label={aria} checked={!!value} onChange={set} />
     case 'point': {
       const clamp = (n) => Math.min(x.max ?? Infinity, Math.max(x.min ?? -Infinity, n))
       return (
@@ -105,7 +105,7 @@ function Lights({ value = [], onChange }) {
           <Button iconOnly="trash" aria-label={`Delete light ${i + 1}`} onClick={() => onChange(value.filter((_, j) => j !== i))}/>
         </div>
       ))}
-      <Button tone="ghost" className="self-start" onClick={() => onChange([...value, { x: 0.5, y: 0.5, radius: 0.3, intensity: 1 }])}>+ Add light</Button>
+      <Button variant="ghost" className="self-start" onClick={() => onChange([...value, { x: 0.5, y: 0.5, radius: 0.3, intensity: 1 }])}>+ Add light</Button>
     </div>
   )
 }
@@ -316,7 +316,7 @@ export default function WindowGenerator({ tool, title, kind, dock, steps, step, 
       actions={(
         <div className="mr-1 flex items-center gap-3">
           {onExpand && (
-            <Button tone="ghost" disabled={!canApply} data-control="Expand" onClick={onExpand}>Expand</Button>
+            <Button variant="ghost" disabled={!canApply} data-control="Expand" onClick={onExpand}>Expand</Button>
           )}
           {style && (
             <LabeledControl horizontal labelWidth="auto" label="Style">
@@ -332,13 +332,13 @@ export default function WindowGenerator({ tool, title, kind, dock, steps, step, 
       )}
       footer={(
         <>
-          <LabeledControl horizontal label="Live preview"><ToggleSwitch variant="bare" aria-label="Live preview" checked={live} onChange={onLive} /></LabeledControl>
+          <LabeledControl horizontal label="Live preview"><Switch variant="bare" aria-label="Live preview" checked={live} onChange={onLive} /></LabeledControl>
           <Button onClick={onReset}>Reset</Button>
           <Button onClick={onRandomise} data-control="Randomise">Randomise</Button>
           <span className="flex-1" />
           <Button onClick={onCancel}>Cancel</Button>
           <Tooltip label={canApply ? null : applyHint}>
-            <Button tone="accent" disabled={!canApply} onClick={onApply}>Apply</Button>
+            <Button variant="accent" disabled={!canApply} onClick={onApply}>Apply</Button>
           </Tooltip>
         </>
       )}

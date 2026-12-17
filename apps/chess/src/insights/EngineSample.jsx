@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react'
-import { Button, SectionText, Badge, ProgressBar } from '@kolkrabbi/kol-component'
+import { Button, SectionText, Badge, Progress } from '@kolkrabbi/kol-component'
 import { loadMonthlyPgn, getMonthlySummary } from '../data/sample-games.js'
 import { runGameReview } from '../brains/review.js'
 import { winPctOfLine } from '../engine/uci.js'
@@ -97,7 +97,7 @@ const EngineSample = () => {
       {state.status === 'idle' && (
         <div className="flex flex-wrap gap-2">
           {SIZES.map((s) => (
-            <Button key={s.n} size="sm" onClick={() => run(s.n)}>
+            <Button key={s.n} size="xs" onClick={() => run(s.n)}>
               {s.label}
             </Button>
           ))}
@@ -110,9 +110,9 @@ const EngineSample = () => {
 
       {state.status === 'running' && (
         <div className="flex flex-col gap-2">
-          <ProgressBar value={state.done} max={state.total} caption />
+          <Progress value={state.done} max={state.total} caption />
           <div>
-            <Button tone="ghost" size="sm" onClick={stop}>
+            <Button variant="ghost" size="xs" onClick={stop}>
               Stop
             </Button>
           </div>
@@ -160,7 +160,7 @@ const EngineSample = () => {
             approximate — a second run will not reproduce them to the decimal.
           </p>
           <div>
-            <Button tone="ghost" size="sm" onClick={() => setState({ status: 'idle' })}>
+            <Button variant="ghost" size="xs" onClick={() => setState({ status: 'idle' })}>
               Run again
             </Button>
           </div>

@@ -1,10 +1,10 @@
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import IconToggle from '../atoms/IconToggle.jsx'
+import Toggle from '../atoms/Toggle.jsx'
 import { fileAgo } from './ContentCard.jsx'
 
 /**
  * FolderCard — A folder with three covers. kol-fxr's folder card (its plan 94 1.2), lifted 2026-12-09
- * (plan-2026-12-08-ds-owns-the-ui 3.2). A folder in a file browser's grid: a card 124 high, corners 13, one
+ * (plan-2026-12-08-ds-owns-the-ui 3.2). A folder in a file browser's grid: a card 124 high, corners 12, one
  * line round it; three covers 16 in from the top and the sides, 10 apart, 16:9, corners 8, an empty one in the field
  * fill; under them a foot 12 down and 16 in: the folder's glyph at 24, 12 to the name at 550 with "Updated N ago" under
  * it, muted, and the star at the right end. The classes are the record card's (`.kol-content-card--record`), so the line
@@ -41,7 +41,7 @@ export default function FolderCard({ folder, onOpen, onStar, onMenu }) {
           <span className="kol-content-card-name truncate">{folder.name}</span>
           <span className="kol-content-card-edited truncate">{folder.trashed ? `Trashed ${fileAgo(folder.trashed)}` : `Updated ${fileAgo(folder.modified)}`}</span>
         </div>
-        {onStar && <IconToggle size="xs" icon="star" iconOn="star-solid" label="Star" title={folder.starred ? 'Unstar' : 'Star'} tone="accent" accent="secondary" pressed={!!folder.starred} onChange={() => onStar(folder)} onDoubleClick={(e) => e.stopPropagation()} className={folder.starred ? '' : 'invisible group-hover:visible group-focus-within:visible [@media(hover:none)]:visible'} />}
+        {onStar && <Toggle plain size="xs" icon="star" iconOn="star-solid" label="Star" title={folder.starred ? 'Unstar' : 'Star'} tone="starred" pressed={!!folder.starred} onChange={() => onStar(folder)} onDoubleClick={(e) => e.stopPropagation()} className={folder.starred ? '' : 'invisible group-hover:visible group-focus-within:visible [@media(hover:none)]:visible'} />}
       </div>
     </div>
   )

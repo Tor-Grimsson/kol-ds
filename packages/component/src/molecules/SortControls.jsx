@@ -1,18 +1,13 @@
 import SortHeader from '../atoms/SortHeader.jsx'
 
 /**
- * SortControls — A row of sortable headers. the sortable-header group (ContentFiltersCollection, kol-r2b2
- * 2026-08-27): `flex items-center gap-4` of SortHeaders. Click an inactive field
- * → it becomes the sort, ASCENDING; click the active field → the direction
- * flips. `onSort(field)` fires once per click — the consumer writes ONE state
- * (two setter calls spreading the same stale state clobbered each other in the
- * original; the fixed reference is in the ticket).
+ * SortControls — A row of SortHeaders: press one to sort by it, press it again to turn the direction.
  *
- * @param {{value: string, label: ReactNode}[]} options  the fields
- * @param {string}   sortBy    the active field's value
- * @param {'asc'|'desc'} sortDir
- * @param {Function} onSort    (field) => void
- * @param {string}   className extra classes on the group
+ * @param {Array}        options          `{ value, label }` for each field
+ * @param {string}       sortBy           the field sorted by
+ * @param {'asc'|'desc'} [sortDir='asc']  the direction
+ * @param {Function}     onSort           `(field) => void`, once per press
+ * @param {string}       [className]      extra classes
  */
 export default function SortControls({ options = [], sortBy, sortDir = 'asc', onSort = () => {}, className = '' }) {
   return (

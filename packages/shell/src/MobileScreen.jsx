@@ -32,7 +32,7 @@ export function MobileNavBar({ title, onDone, done = 'Done' }) {
   return (
     <div className="relative h-11 w-full shrink-0 font-[family-name:var(--kol-font-family-sans)]" data-mobile-nav-bar>
       <p className="absolute top-[10px] left-1/2 m-0 -translate-x-1/2 text-[17px] leading-[21px] font-semibold whitespace-nowrap text-surface-on-primary">{title}</p>
-      <Button size="lg" className="absolute top-0 right-[19px] h-11 rounded-[var(--kol-radius-16)] bg-(--kol-oq-24) px-4 whitespace-nowrap text-surface-on-primary" onClick={onDone}>{done}</Button>
+      <Button size="md" className="absolute top-0 right-[19px] h-11 rounded-[var(--kol-radius-16)] bg-(--kol-oq-24) px-4 whitespace-nowrap text-surface-on-primary" onClick={onDone}>{done}</Button>
     </div>
   )
 }

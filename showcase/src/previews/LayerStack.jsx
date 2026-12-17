@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { LayerStack, AddLayerButton, findLayerDeep } from '@kolkrabbi/kol-component'
+import { LayerStack, findLayerDeep } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
 
@@ -36,15 +36,10 @@ export default function LayerStackPreview() {
 
   return (
     <div className="flex w-72 flex-col rounded border border-fg-08 bg-surface-secondary">
-      <div className="flex items-center justify-between px-3 h-9 border-b border-fg-08">
-        <span className="kol-helper-12 text-meta">Layers</span>
-        <AddLayerButton
-          types={[{ id: 'photo', label: 'Photo' }, { id: 'shape', label: 'Shape' }, { id: 'text', label: 'Text' }]}
-          nested={{ typeId: 'shape', kinds: [{ id: 'rect', label: 'Rectangle', extras: { kind: 'rect' } }, { id: 'ellipse', label: 'Ellipse', extras: { kind: 'ellipse' } }] }}
-          onAdd={(type, extras) => setLayers((t) => [...t, { id: `${type}-${Date.now()}`, type, visible: true, ...extras }])}
-        />
-      </div>
       <LayerStack
+        types={[{ id: 'photo', label: 'Photo' }, { id: 'shape', label: 'Shape' }, { id: 'text', label: 'Text' }]}
+        nested={{ typeId: 'shape', kinds: [{ id: 'rect', label: 'Rectangle', extras: { kind: 'rect' } }, { id: 'ellipse', label: 'Ellipse', extras: { kind: 'ellipse' } }] }}
+        onAdd={(type, extras) => setLayers((t) => [...t, { id: `${type}-${Date.now()}`, type, visible: true, ...extras }])}
         layers={layers}
         selectedIds={sel}
         onSelect={(id) => setSel([id])}

@@ -27,7 +27,7 @@ const DOT_GRID = {
 }
 
 function IconBtn({ icon, label, active, onClick, href }) {
-  const btn = { variant: 'nav', size: 'sm', iconOnly: icon, iconSize: 15, pressed: Boolean(active), 'aria-label': label, title: label }
+  const btn = { variant: 'nav', size: 'xs', iconOnly: icon, iconSize: 15, pressed: Boolean(active), 'aria-label': label, title: label }
   if (href) return <Button {...btn} href={href} target="_blank" rel="noreferrer" />
   return <Button {...btn} onClick={onClick} aria-pressed={active} />
 }
@@ -118,8 +118,8 @@ export default function BlockViewer({ entry, previewBase = '/modules/preview', s
         </>
       )}
       <Button
-        tone="primary"
-        size="sm"
+        variant="secondary"
+        size="xs"
         iconLeft={copied ? 'check' : 'terminal'}
         onClick={copySource}
         title="Copy the block source"

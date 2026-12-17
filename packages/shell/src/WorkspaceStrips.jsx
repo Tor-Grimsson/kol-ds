@@ -34,9 +34,9 @@ export function FooterStrip({ start, end, className = '' }) {
 export function PeriodNav({ label = 'Today', onPrev, onNext, onToday, surface = 'solid', className = '' }) {
   return (
     <div className={`kol-period-nav inline-flex items-center bg-surface-secondary border border-ui-line rounded-(--kol-radius-4) ${className}`.trim()}>
-      <Button tone="ghost" size="md" iconOnly="chevron-left" aria-label="Previous" onClick={onPrev} />
-      <Button tone="ghost" size="md" onClick={onToday}>{label}</Button>
-      <Button tone="ghost" size="md" iconOnly="chevron-right" aria-label="Next" onClick={onNext} />
+      <Button variant="ghost" size="xs" iconOnly="chevron-left" aria-label="Previous" onClick={onPrev} />
+      <Button variant="ghost" size="xs" onClick={onToday}>{label}</Button>
+      <Button variant="ghost" size="xs" iconOnly="chevron-right" aria-label="Next" onClick={onNext} />
     </div>
   )
 }

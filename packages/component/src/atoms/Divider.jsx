@@ -1,28 +1,18 @@
 import React from 'react'
 
 /**
- * Divider - Horizontal or vertical divider line
+ * Divider — A thin line between two things.
  *
- * Simple atom for creating separator lines
- * Uses bg-ui-field for consistent 8% opacity across themes by default
- * Vertical variant includes wrapper div for proper flex behavior
- *
- * @param {Object} props
- * @param {string} props.variant - 'horizontal' or 'vertical' (default: 'horizontal')
- * @param {string} props.className - Additional classes
- * @param {number|'fill'} props.height - vertical variant only: the rule's height in px
- *   (default 16 — sized to the type it separates, not to the row), or `'fill'` — the rule
- *   stretches to the row (DividerHeightFill, kol-monitor 2026-10-18: eurorack panels separate
- *   jack and knob groups with full-height rules); `className` padding insets it
- * @param {string} props.opacity - Opacity level (01, 02, 04, 08, 12, 16, 24, 32, 48, 64, 80, 88, 96) (default: '08')
- * @param {'fg'|'oq'} props.ink - the ramp the rule is drawn on (default 'fg'); 'oq' the opaque ramp — a menu's rule
- *   (MenuDivider, plan-2026-11-07-menu-system W1.2), whose translucent fg would show through a filled panel
- * @param {string} props.color - a CSS colour for the rule in place of the ramp class, so a theme can set it by variable
- *   (the Rail's rule, plan-2026-12-06-media-kolbox 5.3: `var(--kol-rail-rule, var(--kol-fg-08))`)
+ * @param {'horizontal'|'vertical'} [variant='horizontal']  the direction
+ * @param {number|'fill'}           [height=16]             the height of a vertical line, or `fill` for the whole row
+ * @param {string}                  [opacity='08']          how strong the line is, from 01 to 96
+ * @param {'fg'|'oq'}               [ink='fg']              see-through, or a solid grey with `oq`
+ * @param {string}                  [color]                 a color of your own
+ * @param {string}                  [className]             extra classes
  */
-const Divider = ({ variant = 'horizontal', className = '', opacity = '08', inverse = false, height = 16, ink = 'fg', color }) => {
+const Divider = ({ variant = 'horizontal', className = '', opacity = '08', height = 16, ink = 'fg', color }) => {
   const isVertical = variant === 'vertical'
-  const opacityClass = color ? '' : inverse ? `bg-${ink}-inverse-${opacity}` : `bg-${ink}-${opacity}`
+  const opacityClass = color ? '' : `bg-${ink}-${opacity}`
   const fill = color ? { backgroundColor: color } : undefined
 
   if (isVertical) {

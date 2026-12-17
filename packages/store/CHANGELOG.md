@@ -4,6 +4,10 @@
 > lives in the repo's session logs). From here every publish adds an entry, and
 > breaking or global-surface changes are flagged **BREAKING**.
 
+## 0.5.2 — 2026-12-16
+
+- PrintBuyButton defaults to `sm`, 24 high as before. Needs kol-component 0.456.0 and kol-theme 0.297.0.
+
 ## 0.5.1 — 2026-12-13
 
 - Comments out: every comment the no-comments rule does not allow is gone (`docs/operations/11-development-rules/01-no-comments.md`); the code is unchanged.

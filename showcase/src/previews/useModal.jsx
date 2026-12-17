@@ -7,13 +7,13 @@ function Triggers() {
   return (
     <div className="flex gap-2">
       <Button
-        size="sm"
+        size="xs"
         onClick={() => confirm('Discard unsaved changes?')}
       >
         Confirm
       </Button>
       <Button
-        size="sm"
+        size="xs"
         onClick={() =>
           confirm('Restore your last canvas?', { okLabel: 'Restore', cancelLabel: 'New file' })
         }
@@ -21,19 +21,19 @@ function Triggers() {
         Custom labels
       </Button>
       <Button
-        size="sm"
+        size="xs"
         onClick={() => prompt('Name this frame:', 'Untitled')}
       >
         Prompt
       </Button>
       <Button
-        size="sm"
+        size="xs"
         onClick={() => prompt('Password:', '', { type: 'password', okLabel: 'Sign in' })}
       >
         Password
       </Button>
       <Button
-        size="sm"
+        size="xs"
         onClick={() =>
           confirm('Web-optimise raster images?', {
             okLabel: 'Upload',

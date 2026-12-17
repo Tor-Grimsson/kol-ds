@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import { MemoryRouter } from 'react-router-dom'
-import { Button, Dropdown, Input, PageHeader, Pill, ButtonGroup, ShellSearchOverlay, Tag, ToggleCheckbox, Tooltip } from '@kolkrabbi/kol-component'
+import { Button, Dropdown, SearchInput, PageHeader, Badge, ToggleGroup, ShellSearchOverlay, Toggle, Checkbox, Tooltip } from '@kolkrabbi/kol-component'
 import { PageShell, ShortcutsOverlay } from '@kolkrabbi/kol-shell'
 import { createIndex, search } from '@kolkrabbi/kol-search'
 import { TagGraph } from '@kolkrabbi/kol-workshop'
@@ -85,7 +85,7 @@ function Reading({ tokens }) {
             : `${t.negate ? 'not ' : ''}${t.field}: ${t.value}${t.via === 'smart' ? ' · smart' : ''}`
         return (
           <Tooltip key={`${t.raw}-${i}`} label={`typed ${t.raw}`}>
-            <span><Pill variant={t.kind === 'term' ? 'secondary' : 'primary'} size="md">{text}</Pill></span>
+            <span><Badge variant={t.kind === 'term' ? 'outline' : 'secondary'} size="md">{text}</Badge></span>
           </Tooltip>
         )
       })}
@@ -104,7 +104,7 @@ function Facets({ facets, filters, toggle }) {
             const boxed = (filters[field] ?? []).includes(f.value)
             const fromQuery = f.selected && !boxed
             return (
-              <ToggleCheckbox
+              <Checkbox
                 key={f.value}
                 label={`${f.value} (${f.count})${fromQuery ? ' · from the query' : ''}`}
                 checked={f.selected}
@@ -199,7 +199,7 @@ export default function App() {
 
   const actions = (
     <span className="flex items-center gap-2">
-      <ButtonGroup layout="joined" size="sm" value={view} onChange={setView} options={VIEWS} ariaLabel="View" />
+      <ToggleGroup track size="xs" value={view} onChange={setView} options={VIEWS} ariaLabel="View" />
       <Tooltip label="Scope">
         <Dropdown value={scope} onChange={setScope} options={SCOPES} />
       </Tooltip>
@@ -212,19 +212,18 @@ export default function App() {
       <PageHeader title="SEARCH" actions={actions} />
       <div className="flex min-h-0 flex-1 flex-col gap-6">
         <div className="flex flex-col gap-4">
-          <Input
+          <SearchInput
             id="search-query"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search the fixture — / to focus, S for the syntax"
-            iconLeft="search"
-            size="lg"
+            size="md"
             aria-label="Query"
           />
           <div className="flex flex-wrap items-center gap-2">
             <span className="kol-doc-eyebrow">Try</span>
             {EXAMPLES.map((ex) => (
-              <Tag key={ex} variant="tertiary" hash={false} size="md" className="kol-tag--data" active={q === ex} onClick={() => setQ(ex)}>{ex}</Tag>
+              <Toggle key={ex} size="xs" pressed={q === ex} onChange={() => setQ(ex)}>{ex}</Toggle>
             ))}
           </div>
           <div className="flex flex-col gap-2">
@@ -243,7 +242,7 @@ export default function App() {
         ) : (
         <div className="grid min-h-0 flex-1 grid-cols-1 gap-8 lg:grid-cols-[16rem_minmax(0,1fr)]">
           <div className="flex min-h-0 flex-col gap-4 overflow-y-auto pb-12">
-            {hasFilters && <span className="self-start"><Button tone="ghost" size="sm" onClick={() => setFilters({})}>Clear the boxes</Button></span>}
+            {hasFilters && <span className="self-start"><Button variant="ghost" size="xs" onClick={() => setFilters({})}>Clear the boxes</Button></span>}
             <Facets facets={out.facets} filters={filters} toggle={toggle} />
           </div>
           <div className="flex min-h-0 flex-col gap-2 overflow-y-auto pb-12">

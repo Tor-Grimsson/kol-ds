@@ -5,7 +5,7 @@ export const stage = 'full'
 export default function ColorRampPreview() {
   return (
     <div className="flex w-full flex-col">
-      <ColorRamp ramp="kol-color-yellow" anchor={300} note="Pure-yellow lock — anchor at 300." />
+      <ColorRamp ramp="kol-base-default-yellow" stops={[912, 860, 640]} />
     </div>
   )
 }
@@ -13,7 +13,7 @@ export default function ColorRampPreview() {
 export function examples() {
   return (
     <div className="flex w-full flex-col">
-      <ColorRamp ramp="kol-color-red" anchor={200} note="Rust / terracotta." />
+      <ColorRamp ramp="kol-base-default-red" stops={[871, 585, 577]} />
 
       <ColorRamp
         label="Surface ramp (live vars)"

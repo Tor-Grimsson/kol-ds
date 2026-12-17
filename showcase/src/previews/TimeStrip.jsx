@@ -16,9 +16,9 @@ export default function TimeStripPreview() {
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="flex gap-2">
-        <Button size="sm" onClick={() => transport.toggle()}>{playing ? 'Pause' : 'Play'}</Button>
-        <Button size="sm" onClick={() => transport.stop()}>Stop</Button>
-        <Button size="sm" onClick={() => transport.set({ mode: transport.state.mode === 'pingpong' ? 'forward' : 'pingpong' })}>Ping-pong</Button>
+        <Button size="xs" onClick={() => transport.toggle()}>{playing ? 'Pause' : 'Play'}</Button>
+        <Button size="xs" onClick={() => transport.stop()}>Stop</Button>
+        <Button size="xs" onClick={() => transport.set({ mode: transport.state.mode === 'pingpong' ? 'forward' : 'pingpong' })}>Ping-pong</Button>
       </div>
       <div className="relative h-20 w-full" data-timestrip-host>
         <TimeStrip transport={transport} />
@@ -31,8 +31,8 @@ export function examples() {
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="flex gap-2">
-        <Button size="sm" onClick={() => docked.toggle()}>Play docked</Button>
-        <Button size="sm" onClick={() => docked.setLoopSeconds(docked.state.loopOut === 2 ? 8 : 2)}>2 s / 8 s</Button>
+        <Button size="xs" onClick={() => docked.toggle()}>Play docked</Button>
+        <Button size="xs" onClick={() => docked.setLoopSeconds(docked.state.loopOut === 2 ? 8 : 2)}>2 s / 8 s</Button>
       </div>
       <div className="w-full border-t border-fg-08 px-4 py-3">
         <TimeStrip transport={docked} framed={false} span="loop" gutter={GUTTER}>

@@ -2,27 +2,25 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { Menu } from './Menu.jsx'
 import Divider from '../atoms/Divider.jsx'
+import ButtonBase from '../atoms/ButtonBase.jsx'
 import { indicatorSize } from '../hooks/glyphLadders.js'
 
 /**
- * MenuItem — top-level menu entry. Trigger button + popover panel.
+ * MenuItem — A button with a chevron that opens a menu of any rows.
  *
- *   <MenuItem label="File">
- *     <MenuRow onClick={…} kbd="⌘S">Save</MenuRow>
- *     <MenuRow onClick={…}>Export…</MenuRow>
- *   </MenuItem>
- *
- * Built on `Menu` (the one engine, 2026-10-31), which is `usePopover` (`@floating-ui/react`): portal-rendered panel
- * (escapes overflow), auto-flip + viewport shift, click-outside / Escape
- * dismiss, focus management. `align="end"` switches the placement to
- * `bottom-end` for right-aligned panels (Templates menu).
- *
- * For value-list selection (pick one of N with active state) use the
- * `Dropdown` molecule instead — MenuItem is for action menus / popovers
- * that hold arbitrary children.
+ * @param {ReactNode} label the button's text
+ * @param {ReactNode} children the rows: MenuRow, MenuDivider, MenuFlyout
+ * @param {'start'|'end'} [align=start] which edge the list keeps with the button
+ * @param {boolean} [caret=true] the chevron after the text
+ * @param {'xs'|'sm'|'md'|'lg'} [size=xs] the button's height
+ * @param {number} [offset=4] the gap to the button
+ * @param {boolean} [defaultOpen=false] opens on mount
+ * @param {string} [buttonClassName] on the button
+ * @param {string} [panelClassName] on the list
+ * @param {Object} [panelStyle] on the list
  */
 const TRIGGER_H = { xs: 'var(--kol-ctl-xs)', sm: 'var(--kol-ctl-sm)', md: 'var(--kol-ctl-md)', lg: 'var(--kol-ctl-lg)' }
-const TRIGGER_BY_SIZE = { xs: 'kol-control-xs px-2', sm: 'kol-control-sm px-3', md: 'kol-control-md px-3', lg: 'kol-control-lg px-3' }
+const TRIGGER_BY_SIZE = { xs: 'kol-control-xs px-3', sm: 'kol-control-sm px-3', md: 'kol-control-md px-3', lg: 'kol-control-lg px-3' }
 
 export function MenuItem({
   label,
@@ -33,7 +31,7 @@ export function MenuItem({
   buttonClassName = '',
   defaultOpen = false,
   caret = true,
-  size = 'md',
+  size = 'xs',
   offset = 4,
 }) {
   return (
@@ -44,10 +42,9 @@ export function MenuItem({
       panelClassName={panelClassName}
       panelStyle={panelStyle}
       trigger={({ open, props }) => (
-        <button
+        <ButtonBase
           {...props}
-          type="button"
-          className={`kol-menu-btn ${TRIGGER_BY_SIZE[size] ?? TRIGGER_BY_SIZE.md} inline-flex items-center gap-2 rounded text-body hover:text-emphasis transition-colors ${buttonClassName}`}
+          className={`kol-menu-btn ${TRIGGER_BY_SIZE[size] ?? TRIGGER_BY_SIZE.md} inline-flex items-center gap-2 rounded text-body [--kol-press-hover-fg:var(--kol-fg-emphasis)] transition-colors ${buttonClassName}`}
           style={{ height: TRIGGER_H[size] ?? TRIGGER_H.md }}
         >
           <span>{label}</span>
@@ -58,7 +55,7 @@ export function MenuItem({
               style={{ transform: open ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 200ms' }}
             />
           )}
-        </button>
+        </ButtonBase>
       )}
     >
       {children}
@@ -67,77 +64,62 @@ export function MenuItem({
 }
 
 /**
- * MenuRow — One action row inside a menu panel. action row inside a menu panel (`Menu`, `MenuItem`). Was `MenuDropdownItem` (alias kept, 2026-10-31).
+ * MenuRow — One row in a menu.
  *
- * `height` (default none — the `h-8` step) — an inline row height, for a panel
- * in a chrome whose own rows are shorter (DropdownGhostWidthAndListHeight,
- * kol-mirror 2026-08-28: its controls sit in 24px rows and the DS row was a
- * third taller). Inline because `h-8` is a utility and a rule cannot out-rank it.
- *
- * `hover` (default true) — `false` drops the ink brighten, for a panel ruled
- * to carry NO hover state at all (user 2026-08-28, on `Dropdown`: "delete any
- * hover state on dropdowns"). Scoped to the caller: a MenuItem's own menu keeps
- * its hover, because that ruling was about the select, not every panel.
- * Renders as a button so it picks up disabled, focus, and keyboard
- * activation. The parent MenuItem closes automatically on click via a
- * delegated handler that matches the `data-menu-item` attr.
- *
- * Slots:
- *   - prefix    — leading content of arbitrary width (e.g. palette swatch
- *                 strip). Use for visuals wider than a single icon.
- *   - iconLeft  — leading icon, in a column the theme sizes (`--kol-menu-icon-w`: 16; kolbox's large and fused menus 24), rows align.
- *   - children  — main label, flex-1.
- *   - indicator — the row's state mark, ALWAYS a kol-icon (plan-2026-10-31-menu-engine W2, user: *"its mainly about
- *                 using real icons, not typed symbols"*): `dot` the current pick of a single choice (*"• replaces ✓ for
- *                 single picks, definitely"*), `check` a row that is on in a many-of-N, `chevron` a row that opens more.
- *   - kbd       — a key, drawn as `Kbd`. Nothing trails a row unless the caller passes one of these.
- *   - shortcut  — @deprecated: the free trailing node the typed ✓ › ⌘S came through. A string renders as `Kbd`.
- *   - tone      — `'danger'` (float-everything W4 row 50, 2026-11-04): the destructive row — the error ink, the same
- *                 lift as every row (`.kol-menu-row--danger`). Delete layer, Remove, Sign out.
+ * @param {Function} [onClick] on a press; the menu closes after it
+ * @param {string} [href] makes the row a link
+ * @param {ReactNode} [iconLeft] an icon before the text
+ * @param {ReactNode} [prefix] anything wider than an icon before the text, such as a strip of swatches
+ * @param {'dot'|'check'|'chevron'} [indicator] the picked one of several, a row that is on, or a row that opens more
+ * @param {string} [kbd] a key, drawn as `Kbd`
+ * @param {'danger'} [tone] a row that deletes or signs out
+ * @param {boolean} [disabled] cannot be picked
+ * @param {boolean} [hover=true] `false` keeps the text still under the pointer
+ * @param {number|string} [height] the row's height, when the menu's rows are shorter
  */
-const ROW_SM = 'kol-control-sm px-[var(--kol-menu-item-px,calc(var(--spacing)*2))] h-[var(--kol-menu-item-h,calc(var(--spacing)*8))]'
-const ROW_BY_SIZE = { xs: 'kol-control-xs px-2 h-5', sm: ROW_SM, md: ROW_SM, lg: ROW_SM }
+const ROW_SM = 'kol-control-xs px-[var(--kol-menu-item-px,calc(var(--spacing)*2))] h-[var(--kol-menu-item-h,calc(var(--spacing)*8))]'
+const ROW_BY_SIZE = { xs: ROW_SM, sm: ROW_SM, md: ROW_SM, lg: ROW_SM }
 const INDICATOR = { dot: 'ascii-dot', check: 'check', chevron: 'chevron-right' }
 
-export function MenuRow({ href, onClick, onPointerEnter, onPointerLeave, onPointerMove, disabled, prefix, iconLeft, indicator, kbd, shortcut, hover = true, height, size = 'sm', rowClass, tone, accent, check, lead = false, tag, flyout = false, expanded, chosen, rowRef, children }) {
-  const Row = href && !disabled ? 'a' : 'button'
+export function MenuRow({ href, onClick, onPointerEnter, onPointerLeave, onPointerMove, disabled, prefix, iconLeft, indicator, kbd, shortcut, hover = true, height, size = 'xs', rowClass, tone, check, lead = false, tag, flyout = false, expanded, chosen, rowRef, children }) {
   const caps = kbd != null || typeof shortcut === 'string'
   return (
-    <Row
+    <ButtonBase
       ref={rowRef}
-      {...(Row === 'a' ? { href, onClick: (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; onClick?.(e) } } : { type: 'button', onClick })}
+      href={href || undefined}
+      hover={hover && tone !== 'danger'}
+      onClick={href && !disabled ? (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; onClick?.(e) } : onClick}
       data-menu-item={flyout ? undefined : ''}
       data-menu-row=""
       data-chosen={chosen || undefined}
-      data-accent={accent === 'secondary' ? accent : undefined}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
       onPointerMove={onPointerMove}
-      disabled={Row === 'button' ? disabled : undefined}
+      disabled={disabled}
       role={check === undefined ? 'menuitem' : 'menuitemcheckbox'}
       aria-checked={check === undefined ? undefined : !!check}
       aria-haspopup={flyout ? 'menu' : undefined}
       aria-expanded={flyout ? !!expanded : undefined}
       style={height != null ? { height } : undefined}
-      className={`kol-menu-btn w-full ${rowClass ?? ROW_BY_SIZE[size] ?? ROW_BY_SIZE.sm} shrink-0 flex items-center gap-[var(--kol-menu-row-gap,calc(var(--spacing)*2))] text-body ${hover ? 'hover:text-emphasis' : ''} ${tone === 'danger' ? 'kol-menu-row--danger' : ''} disabled:opacity-[var(--kol-menu-row-disabled-opacity,0.4)] disabled:cursor-not-allowed text-left`.replace(/\s+/g, ' ')}
+      className={`kol-menu-btn w-full ${rowClass ?? ROW_BY_SIZE[size] ?? ROW_BY_SIZE.xs} shrink-0 flex items-center gap-[var(--kol-menu-row-gap,calc(var(--spacing)*2))] text-body [--kol-press-hover-fg:var(--kol-fg-emphasis)] ${tone === 'danger' ? 'kol-menu-row--danger' : ''} [--kol-press-disabled-opacity:var(--kol-menu-row-disabled-opacity,0.4)] text-left`.replace(/\s+/g, ' ')}
     >
       {prefix && <span className="shrink-0 inline-flex items-center">{prefix}</span>}
       {iconLeft && <span className="kol-menu-lead-icon shrink-0 inline-flex items-center justify-center">{iconLeft}</span>}
       <span className="flex-1 truncate leading-normal">{children}</span>
-      {lead && <span className="kol-menu-check">{check ? <IconLoader name="check" size={size === 'xs' ? indicatorSize('xs') : 14} /> : null}</span>}
+      {lead && <span className="kol-menu-check">{check ? <IconLoader name="check" size={14} /> : null}</span>}
       {indicator === 'dot' && <span aria-hidden="true" className="kol-menu-pick-check"><IconLoader name="check" size={14} /></span>}
       {(indicator || caps || (shortcut && typeof shortcut !== 'string')) && (
         <span className="shrink-0 inline-flex items-center gap-2 text-oq-88">
           {indicator === 'dot'
-            ? <span className="kol-menu-dot"><IconLoader name="ascii-dot" size={size === 'xs' ? 16 : 24} style={{ margin: size === 'xs' ? -4 : -5 }} /></span>
-            : indicator && <IconLoader name={INDICATOR[indicator] ?? indicator} size={size === 'xs' ? indicatorSize('xs') : 14} />}
+            ? <span className="kol-menu-dot"><IconLoader name="ascii-dot" size={24} style={{ margin: -5 }} /></span>
+            : indicator && <IconLoader name={INDICATOR[indicator] ?? indicator} size={14} />}
           {kbd != null && <MenuKbd keys={kbd} />}
           {typeof shortcut === 'string' ? <MenuKbd keys={shortcut} plain /> : shortcut}
         </span>
       )}
       {tag && <span className="kol-menu-tag shrink-0 px-1">{tag}</span>}
       {flyout && <IconLoader name="chevron-right" size={10} className="kol-menu-chevron text-emphasis shrink-0" />}
-    </Row>
+    </ButtonBase>
   )
 }
 
@@ -190,7 +172,7 @@ export function MenuFlyout({ prefix, iconLeft, label, disabled, flyout = false, 
   return <MenuAccordionNest prefix={prefix} iconLeft={iconLeft} label={label} disabled={disabled}>{children}</MenuAccordionNest>
 }
 
-const NEST_ROW = 'kol-menu-btn w-full kol-helper-12 px-3 h-8 shrink-0 flex items-center gap-2 text-left disabled:opacity-40 disabled:cursor-not-allowed'
+const NEST_ROW = 'kol-menu-btn w-full kol-helper-12 px-3 h-8 shrink-0 flex items-center gap-2 text-left [--kol-press-disabled-opacity:0.4]'
 
 function NestRowBody({ prefix, iconLeft, label }) {
   return (
@@ -206,12 +188,11 @@ function MenuAccordionNest({ prefix, iconLeft, label, disabled, children }) {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <button
-        type="button"
+      <ButtonBase
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         disabled={disabled}
-        className={`${NEST_ROW} text-body hover:text-emphasis`}
+        className={`${NEST_ROW} text-body [--kol-press-hover-fg:var(--kol-fg-emphasis)]`}
       >
         <NestRowBody prefix={prefix} iconLeft={iconLeft} label={label} />
         <IconLoader
@@ -220,7 +201,7 @@ function MenuAccordionNest({ prefix, iconLeft, label, disabled, children }) {
           className="text-emphasis shrink-0"
           style={{ transform: open ? 'rotate(0deg)' : 'rotate(-90deg)', transition: 'transform 200ms' }}
         />
-      </button>
+      </ButtonBase>
       {open && (
         <div className="ml-3 border-l border-ui-line">
           {children}
@@ -251,9 +232,8 @@ function MenuFlyoutNest({ prefix, iconLeft, label, disabled, scroll, rowClass, p
         if (e.key === 'ArrowLeft' && open) { e.stopPropagation(); setOpen(false); row.current?.focus() }
       }}
     >
-      <button
+      <ButtonBase
         ref={row}
-        type="button"
         role="menuitem"
         aria-haspopup="menu"
         aria-expanded={open}
@@ -266,11 +246,11 @@ function MenuFlyoutNest({ prefix, iconLeft, label, disabled, scroll, rowClass, p
             requestAnimationFrame(() => panel.current?.querySelector('button:not(:disabled)')?.focus())
           }
         }}
-        className={rowClass ? `kol-menu-btn w-full shrink-0 flex items-center gap-2 text-left disabled:opacity-40 disabled:cursor-not-allowed ${rowClass}` : `${NEST_ROW} ${open ? 'text-emphasis' : 'text-body hover:text-emphasis'}`}
+        className={rowClass ? `kol-menu-btn w-full shrink-0 flex items-center gap-2 text-left [--kol-press-disabled-opacity:0.4] ${rowClass}` : `${NEST_ROW} ${open ? 'text-emphasis' : 'text-body [--kol-press-hover-fg:var(--kol-fg-emphasis)]'}`}
       >
         <NestRowBody prefix={prefix} iconLeft={iconLeft} label={label} />
         <IconLoader name="chevron-right" size={10} className="text-emphasis shrink-0" />
-      </button>
+      </ButtonBase>
       {open && (
         <div
           ref={panel}

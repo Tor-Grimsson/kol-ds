@@ -20,7 +20,7 @@ const Decided = ({ children }) => (
 )
 
 const I = ({ n, tip }) => (
-  <Tooltip label={tip}><IconFrame name={n} variant="nav" size="md" aria-label={tip} /></Tooltip>
+  <Tooltip label={tip}><IconFrame name={n} variant="nav" size="sm" aria-label={tip} /></Tooltip>
 )
 const CLUSTERS = [
   { label: 'Today', note: 'GitHub · search · settings · theme · the rails menu', icons: [['social-github', 'GitHub'], ['search', 'Search'], ['settings-01', 'Settings'], ['mode-toggle-01', 'Theme'], ['hamburger', 'Menu']] },
@@ -137,7 +137,7 @@ export default function OpenQuestionsRound3() {
           </div>
           <div className={card}>
             <span className={name}>#15 · primary hover — shipped, check it</span>
-            <div className="flex gap-2"><Button tone="primary">Shape parameters</Button><Button tone="primary">Hover me</Button></div>
+            <div className="flex gap-2"><Button variant="secondary">Shape parameters</Button><Button variant="secondary">Hover me</Button></div>
             <span className={note}>hover goes deeper (oq-ab-96), active deeper again (88) — your 2026-09-03 ruling. Still wrong?</span>
           </div>
           <div className={card}>

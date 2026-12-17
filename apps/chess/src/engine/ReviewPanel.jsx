@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useChessControls, NotationPanel, ChessReviewSummary } from '@kolkrabbi/kol-chess'
-import { Badge, ProgressBar, Tooltip } from '@kolkrabbi/kol-component'
+import { Badge, Progress, Tooltip } from '@kolkrabbi/kol-component'
 import { runGameReview, buildReview } from '../brains/review.js'
 import { loadOpeningIndex } from '../openings/openings'
 
@@ -66,7 +66,7 @@ const GameReview = ({ active = false, compact = false }) => {
     <div className="flex flex-col gap-2">
       <ChessReviewSummary accuracy={review?.accuracy ?? null} counts={review?.counts ?? null}>
         {state.status === 'running' && (
-          <ProgressBar value={state.done} max={state.total} caption />
+          <Progress value={state.done} max={state.total} caption />
         )}
         {state.status === 'error' && (
           <span className="kol-mono-12 text-fg-64">{state.message}</span>

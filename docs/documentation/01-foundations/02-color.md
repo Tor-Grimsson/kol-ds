@@ -3,14 +3,14 @@ title: Color
 type: reference
 status: active
 created: 2026-07-09
-updated: 2026-12-13
-description: Four identity anchors and seven brand ramps
+updated: 2026-12-16
+description: The theme's one accent and base colours
 aliases:
   - color
   - ramps
 sources:
-  - packages/framework/kol-brand-color.css
   - packages/theme/kol-color.css
+  - packages/theme/kol-color-bases.css
   - packages/brand/src/index.js
 tags:
   - domain/tokens
@@ -23,60 +23,87 @@ related:
   - "[[20-effects|Effects]]"
 ---
 
-# Color — anchors and ramps
+# Color — accent and bases
 
 Both Styles side by side, every value computed: [[19-styles|The two Styles]].
 
-Two layers: **brand identity** (the anchors + hue ramps below) and **UI chrome** — surfaces and state colors in [[01-tokens|tokens]], ink weight in [[10-opacity|opacity]]. This page is hue; that one is neutral ink at a strength. The CSS (`kol-brand-color.css`) is the runtime source of truth; `@kolkrabbi/kol-brand` carries the same values as portable data. The showcase renders all of this live at `/foundations/color`.
+Two layers: **the theme's colours** (its one accent and its base colours below) and **UI chrome** — surfaces and state colors in [[01-tokens|tokens]], ink weight in [[10-opacity|opacity]]. This page is hue; that one is neutral ink at a strength. The CSS (`kol-color.css`, `kol-color-bases.css`) is the runtime source of truth. The brand colours live in kol-branding's `kol-brand` (Brand colours, below). The showcase renders the accent and the bases live at `/foundations/color`.
 
-## Anchors
+## Accent
 
-Semantic identity tokens — consume these, not raw stops, for brand-tinted UI:
+The accent is the theme's, one per theme:
 
-| Token | Resolves to | Value | Use |
-|---|---|---|---|
-| `--kol-accent-primary` | `yellow-300` | `#FFCF33` | Dominant identity color (kicker, link, accents) |
-| `--kol-accent-on-primary` | `blue-400` | `#222D3D` | Ink on top of accent-primary |
-| `--kol-accent-secondary` | `red-200` | `#AD5038` | Secondary identity color |
-| `--kol-accent-on-secondary` | `cream-100` | `#FAF7F0` | Ink on top of accent-secondary |
+| Token | light | dark | kolbox light | kolbox dark | folio light | folio dark |
+|---|---|---|---|---|---|---|
+| `--kol-accent-primary` | `#0d99ff` | `#0c8ce9` | `#0d99ff` | `#0c8ce9` | `#365f49` | `#a1b4a8` |
+| `--kol-accent-on-primary` | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` | `#faf9f5` | `#1b1d19` |
 
 ### Accent tints
 
-`--kol-accent-tint` (accent at 25%, the selected wash) and `--kol-accent-tint-soft` (accent at 15%, the soft selected wash) are `color-mix` of `--kol-accent-primary` into transparent, in `kol-color.css` beside `--kol-accent-primary-strong`, defined in every theme and variant; the `folio` variant sets `--kol-accent-tint` to folio's solid mint instead ([[01-tokens|tokens]], Theme variants). Library names: `accent/tint`, `accent/tint-soft`.
+`--kol-accent-tint` (accent at 25%, the selected wash) and `--kol-accent-tint-soft` (accent at 15%, the soft selected wash) are `color-mix` of `--kol-accent-primary` into transparent, in `kol-color.css` beside `--kol-accent-primary-strong`, defined in every theme and variant; the `folio` variant's `--kol-accent-tint` is a solid mint, worked out from its accent (`oklch(from var(--kol-accent-primary) …)`, the same `#e0eee2` and `#243128` as before) ([[01-tokens|tokens]], Theme variants). Library names: `accent/tint`, `accent/tint-soft`.
 
-### The second accent and `accent="secondary"`
+### One accent
 
-| Token | Default (`kol-color.css`, `:root`) | Set by |
+A theme has one accent, and nothing beside it sets another: not the brand layer, not the editor, not the markdown page (`.kol-sheet`'s `--accent`), not the lit inline control. A brand that wants another colour sets `--kol-accent-primary` and nothing else. Status colours and the tile palette are not accents. His ruling, 2026-12-16: *"there should only be one accent"*.
+
+The second accent of 2026-11-28 is gone: no part takes an `accent` prop, and the `[data-accent="secondary"]` rule is retired. Its names ship as aliases of the primary's in every theme ([[../../operations/01-release/04-retirements|retirements]]):
+
+| Alias | Reads |
+|---|---|
+| `--kol-accent-secondary` | `--kol-accent-primary` |
+| `--kol-accent-on-secondary` | `--kol-accent-on-primary` |
+
+The selected row (`--kol-ui-selected`, `--kol-ui-selected-ink`) is worked out from the accent with `oklch(from var(--kol-accent-primary) …)`: a set lightness, a share of the accent's chroma and its hue turned a few degrees, the numbers fitted so the blue themes keep their values to the byte. A green accent gives a green row.
+
+## Base colours
+
+Every theme colour names a base in `packages/theme/kol-color-bases.css`: `--kol-base-<theme>-<hue>-<step>`. Each theme (default, kolbox, folio) has its own set, made of the values it drew before 2026-12-16, none new and none rounded (plan-2026-12-16-colour-tokens 3.1). The hue is the one the role names: `--kol-palette-purple` reads that theme's purple, whatever its measured hue; a role that names no hue (surface, line, ink, `--kol-palette-neutral`) reads the theme's grey; `--ui-warning` reads yellow. The step is the value's OKLCH lightness × 1000 (`#fafafa` is `985`). `kol-color.css` types no hex outside the reader's palettes.
+
+| Theme | Hue | Steps |
 |---|---|---|
-| `--kol-accent-secondary` | `var(--kol-accent-primary)` | the brand layer (`red-200`), the kolbox theme (`#fabd2f` dark, `#9c4a1e` light) |
-| `--kol-accent-on-secondary` | `var(--kol-accent-on-primary)` | the brand layer, the kolbox theme (`neutral-129` dark, `#ffffff` light) |
-| `--kol-accent-secondary-strong` | the secondary at 80% into the surface | (mixed) |
-| `--kol-accent-secondary-tint` | the secondary at 25% (kolbox dark 16%) | (mixed) |
-| `--kol-accent-secondary-tint-soft` | the secondary at 15% | (mixed) |
+| default | grey | 1000 `#ffffff`, 985 `#fafafa`, 961 `#f2f2f2`, 805 `#bfbfbf`, 569 `#667799`, 215 `#19191d`, 184 `#121215`, 150 `#0b0b0c`, 000 `#000000` |
+| default | blue | 851 `#c8caf4`, 670 `#0d99ff`, 627 `#0c8ce9`, 546 `#2563eb`, 470 `#3740d3` |
+| default | green | 904 `#d4e6cb`, 656 `#66a44c`, 627 `#16a34a` |
+| default | red | 871 `#f0caca`, 585 `#ce4646`, 577 `#dc2626` |
+| default | yellow | 912 `#ffe32e`, 860 `#d0d79d`, 640 `#b88003` |
+| default | orange | 907 `#f5ddb3`, 684 `#db8000` |
+| default | teal | 914 `#d0e8e9`, 654 `#49a0a2` |
+| default | purple | 871 `#e0c8ff`, 579 `#9437ff` |
+| default | brown | 610 `#a67a33` |
+| default | magenta | 703 `#fa5cab` |
+| kolbox | grey | 1000 `#ffffff`, 961 `#f2f2f2`, 949 `#eeeeee`, 925 `#e6e6e6`, 894 `#ebdbb2`, 876 `#d6d6d6`, 814 `#c2c2c2`, 764 `#b2b2b2`, 650 `#8f8f8f`, 619 `#928374`, 617 `#858585`, 535 `#6d6d6d`, 475 `#5c5c5c`, 387 `#444444`, 345 `#393939`, 277 `#282828`, 248 `#212121`, 235 `#1e1e1e`, 000 `#000000` |
+| kolbox | blue | 670 `#0d99ff`, 627 `#0c8ce9` |
+| kolbox | green | 765 `#b8bb26`, 546 `#79740e` |
+| kolbox | red | 660 `#fb4934`, 437 `#9d0006` |
+| kolbox | yellow | 832 `#fabd2f`, 618 `#b57614` |
+| kolbox | orange | 731 `#fe8019`, 513 `#af3a03` |
+| kolbox | teal | 756 `#8ec07c`, 534 `#427b58` |
+| kolbox | purple | 705 `#d3869b`, 489 `#8f3f71` |
+| folio | grey | 982 `#faf9f5`, 939 `#ecebe3`, 872 `#d4d6cc`, 723 `#a4a79c`, 560 `#73766d`, 361 `#3b3f35`, 275 `#262922`, 227 `#1b1d19` |
+| folio | green | 752 `#a1b4a8`, 448 `#365f49` |
 
-Every base part that draws the accent (Button, ButtonSplit, ToggleSwitch, ToggleCheckbox, Slider, TabsRow, Menu and the rest)
-takes `accent="primary" | "secondary"` (default primary). `secondary` stamps `data-accent="secondary"` on the part, and ONE
-rule (`[data-accent="secondary"]`, `kol-color.css`) points `--kol-accent-primary`, `-on-primary`, `-primary-strong`, the two
-tints and `--kol-focus-ring` at the secondary's, on the part and inside it. A theme with no secondary
-draws its primary. Added 2026-11-28 (KolboxAccentBlueAndSecondary, kol-fxr).
+Every `--kol-neutral-*` name left on 2026-12-16 (the last two, `-980` and `-076`, in kol-theme 0.296.0); the default greys are `--kol-base-default-grey-*`. `--kol-color-ab-white`, `-ab-black`, `--kol-color-white` and `--kol-color-black` read them too. The brand ramps below (`--grey-*` among them) are not bases; nothing in KOL reads them.
 
-## The ramps
+Each dark theme is written once, for `[data-theme="dark"]`; its copy for the system's dark setting (`@media (prefers-color-scheme: dark)` on a root with no `data-theme`) is generated by `pnpm scheme-copies` (`scripts/generate-scheme-copies.mjs`, run by `pnpm lookups`) and checked by `pnpm validate:scheme-copies`. The copy is the media block right under its source rule, marked `GENERATED`; edit the source, never the copy. The copy has to ship: the showcase, folio, metric, tools and kol-chess stamp `data-theme` only from a saved choice, and `useTheme().clear()` removes it, so those pages follow the system. Plain CSS cannot say "this attribute or this media query" in one rule, and `light-dark()` holds colours only.
 
-Seven hue families × 5 stops (100–500) + cream + a 10-stop grey. **Anchor positions vary per ramp** (yellow at 300, red at 200, blue at 400 — marked •). Tokens: `--kol-color-<ramp>-<stop>` (grey: `--grey-<stop>`).
+### Tile ink
 
-| Stop | Yellow | Orange | Red | Blue | Teal | Green | Purple | Cream |
-|---|---|---|---|---|---|---|---|---|
-| 100 | `#FFEA57` | `#F5CF81` | `#CC7762` | `#497DA2` | `#9BCCCD` | `#A8CBA0` | `#B9A8D6` | `#FAF7F0` • |
-| 200 | `#FFDF43` | `#E3A054` | `#AD5038` • | `#3F6485` | `#6FB6B7` | `#7FB073` | `#9179B8` | `#F5F0E6` |
-| 300 | `#FFCF33` • | `#DF760B` • | `#913F2B` | `#314152` | `#49A0A2` • | `#4C9A5F` • | `#6B4E9E` • | `#F5EBD8` |
-| 400 | `#FFBC1F` | `#A54209` | `#662C1E` | `#222D3D` • | `#387E7F` | `#37733F` | `#4E3873` | `#F0E0C0` |
-| 500 | `#FFA113` | `#7C2900` | `#522418` | `#181F29` | `#275A5B` | `#285229` | `#38285A` | `#EBD5A9` |
+A colour tile (`IconFrame color`, `.kol-icon-frame--color`) works its glyph out from the fill: the theme's dark ink when the fill's OKLCH lightness is over `--kol-palette-ink-cut`, else white. `--kol-palette-ink-floor` is the dark ink's lightness. No theme sets a colour's ink by hand (plan-2026-12-16-colour-tokens 3.4).
 
-Ramp notes: yellow is a **pure-yellow lock** (`#FF` red channel through all stops, no orange contamination); blue is a **hybrid hue lock** (light tints + deep stops, no yellow lean at saturated mid). **Green + purple (added 2026-07-09)** are chart-categorical hues, not core identity anchors — they complete the 7-hue `--kol-palette-*` chart scale (below); the four identity anchors stay yellow / red / blue / teal.
+| Theme | `--kol-palette-ink-cut` | `--kol-palette-ink-floor` |
+|---|---|---|
+| default, folio, kolbox light | `0.67` | `0` (black) |
+| kolbox dark | `0` (every tile dark) | `0.247757` (`#212121`) |
+
+In kolbox dark every tile draws the ink with the higher WCAG 2 contrast. In default, folio and kolbox light, 23 tiles draw white where WCAG 2 gives black a little more contrast (green, teal, red, brown and neutral; kolbox light's blue, brown and yellow) (plan-2026-12-16-colour-tokens 3.4); they keep white until he rules.
+
+## Brand colours
+
+The brand ramps and the brand sheet left KOL on 2026-12-16 for kol-branding's `@kolkrabbi/kol-brand` (`kol-color-ramps.css`, `kol-brand-color.css`), on his word: *"are brand colors defined in ds? because we dont need that, that can be ported to kol-branding? right?"*. KOL ships no brand colour; an app that wants the brand loads kol-brand.
 
 ## Chart palette
 
-The dashboards + chess chart classes consume a categorical `--kol-palette-<hue>` scale (7 hues) plus `--kol-font-family-heading` and `--kol-status-danger` / `-muted`. All live in `kol-brand-color.css` and alias the ramps/theme tokens — chart-legible mid-stops, **not** the identity anchors (blue → `blue-200`, others → their `-300`, red → `-200`). `--kol-font-family-heading` → `--kol-font-family-sans-narrow`; `--kol-status-danger` → `--ui-error`. Before 2026-07-09 these resolved to nothing, collapsing every chart series onto the accent color.
+The dashboards + chess chart classes consume a categorical `--kol-palette-<hue>` scale (7 hues) plus `--kol-font-family-heading` and `--kol-status-danger` / `-muted`. Each theme sets the palette from its own bases; where the leaving `kol-brand-color.css` is loaded it repoints the seven at the brand ramps — chart-legible mid-stops, **not** the identity anchors (blue → `blue-200`, others → their `-300`, red → `-200`). `--kol-font-family-heading` → `--kol-font-family-sans-narrow`; `--kol-status-danger` → `--ui-error`. Before 2026-07-09 these resolved to nothing, collapsing every chart series onto the accent color.
 
 ### Grey (10 stops)
 
@@ -96,8 +123,8 @@ A component's ground or line names a role. The skin sets the value in `packages/
 | `--kol-ui-field-deep` | `bg-ui-field-deep` | a strong fill's own hover or press |
 | `--kol-ui-line` | `border-ui-line` | a divider or a part's edge |
 | `--kol-ui-line-strong` | `border-ui-line-strong` | an edge on hover or focus |
-| `--kol-ui-icon`, `--kol-ui-icon-hover` | none | a bare icon button's ink at rest and lit, opaque |
-| `--kol-ui-selected`, `--kol-ui-selected-ink` | none | a picked row, tile or cell, and the glyph on it: the blue in both skins since 2026-12-08 (light `#e5f4ff` and `#007be5`, dark `#394360` and `#7cc4f8`) |
+| `--kol-ui-icon` | none | a bare icon button's ink at rest, opaque; lit it is `--kol-surface-on-primary` |
+| `--kol-ui-selected`, `--kol-ui-selected-ink` | none | a picked row, tile or cell, and the glyph on it, worked out from the accent (One accent, above): with the blue accent light `#e5f4ff` and `#007be5`, dark `#394360` and `#7cc4f8` |
 | `--kol-surface-secondary` | `bg-surface-secondary` | anything raised: a window, a menu, a rail |
 
 Each utility has `hover:` and `active:` forms. Text reads the ink roles in [[10-opacity|opacity]] (`text-meta`, `text-body` and on); an icon stays on the opaque ladder (`text-oq-*`).
@@ -110,12 +137,14 @@ One set for every Style and mode, set once on `:root` in `packages/theme/kol-col
 
 | Token | Utility | Value |
 |---|---|---|
-| `--ui-success` | `text-ui-success`, `bg-ui-success` | `#16A34A` |
-| `--ui-warning` | `text-ui-warning`, `bg-ui-warning` | `#B88003` |
-| `--ui-error` | `text-ui-error`, `bg-ui-error` | `#DC2626` |
-| `--ui-info` | `text-ui-info`, `bg-ui-info` | `#2563EB` |
+| `--ui-success` | — | `#16A34A` (`--kol-base-default-green-627`) |
+| `--ui-warning` | — | `#B88003` (`--kol-base-default-yellow-640`) |
+| `--ui-error` | `text-ui-error`, `bg-ui-error` | `#DC2626` (`--kol-base-default-red-577`) |
+| `--ui-info` | — | `#2563EB` (`--kol-base-default-blue-546`) |
 
 `--kol-status-danger` reads `--ui-error`.
+
+`--kol-status-starred` is a starred item's star (`Toggle tone="starred"`, the stars of `FileTable`, `FolderCard`, `ContentCard` and `MobileFileRow`): `#B57614` (`--kol-base-kolbox-yellow-618`) in light, `#FABD2F` (`--kol-base-kolbox-yellow-832`) in dark, in every theme. It is a meaning, not an accent (ticket StarredColourRole).
 
 ## Known gap
 

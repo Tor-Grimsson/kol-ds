@@ -1,4 +1,5 @@
 import Input from '../atoms/Input.jsx'
+import SearchInput from '../molecules/SearchInput.jsx'
 import Button from '../atoms/Button.jsx'
 
 /**
@@ -6,7 +7,7 @@ import Button from '../atoms/Button.jsx'
  * document state: the host keeps the query, the replacement, the count and match case, and does the finding.
  *
  * The find field takes focus when the bar mounts. In either field Enter is the next match, Shift+Enter the previous;
- * Escape anywhere in the bar closes it. Chrome in kol-theme `.kol-find-bar`, its line `--kol-find-bar-line` (kolbox the one edge).
+ * Escape anywhere in the bar closes it. Chrome in kol-theme `.kol-find-bar`, its line `--kol-ui-line`.
  *
  *   <FindBar query={q} onQueryChange={setQ} replacement={r} onReplacementChange={setR} count="3 found"
  *     onPrev={prev} onNext={next} onReplace={one} onReplaceAll={all} matchCase={mc} onMatchCase={setMc} onClose={close} />
@@ -38,13 +39,13 @@ export default function FindBar({ query,
 
   return (
     <div className={`kol-find-bar flex h-12 shrink-0 items-center gap-2 border-b pr-2 pl-3 ${className}`.trim()} onKeyDown={onKeyDown}>
-      <Input size="md" iconLeft="search" autoFocus aria-label="Find" placeholder="Find" value={query} onChange={(e) => onQueryChange(e.target.value)} className="w-60" />
+      <SearchInput autoFocus aria-label="Find" placeholder="Find" value={query} onChange={(e) => onQueryChange(e.target.value)} className="w-60" />
       <span className="kol-find-bar-count kol-ui-row w-16 shrink-0 tabular-nums">{count}</span>
       <Button iconOnly="chevron-up" aria-label="Previous match" onClick={onPrev} />
       <Button iconOnly="chevron-down" aria-label="Next match" onClick={onNext} />
-      <Button tone="ghost" pressed={Boolean(matchCase)} aria-label="Match case" onClick={() => onMatchCase(!matchCase)}>Aa</Button>
+      <Button variant="ghost" pressed={Boolean(matchCase)} aria-label="Match case" onClick={() => onMatchCase(!matchCase)}>Aa</Button>
       <span className="kol-find-bar-rule mx-2 h-5 w-px shrink-0" />
-      <Input size="md" iconLeft="arrow-right" aria-label="Replace with" placeholder="Replace with" value={replacement} onChange={(e) => onReplacementChange(e.target.value)} className="w-60" />
+      <Input size="xs" iconLeft="arrow-right" aria-label="Replace with" placeholder="Replace with" value={replacement} onChange={(e) => onReplacementChange(e.target.value)} className="w-60" />
       <Button onClick={onReplace}>Replace</Button>
       <Button onClick={onReplaceAll}>Replace all</Button>
       <Button iconOnly="x" aria-label="Close find" onClick={onClose} className="ml-auto" />

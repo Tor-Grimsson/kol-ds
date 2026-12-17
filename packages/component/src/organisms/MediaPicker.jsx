@@ -3,7 +3,7 @@ import { ModalDialog } from '../molecules/Modal.jsx'
 import BucketSplit from '../molecules/BucketSplit.jsx'
 import Button from '../atoms/Button.jsx'
 import Slot from '../atoms/Slot.jsx'
-import ButtonGroup from '../molecules/ButtonGroup.jsx'
+import ToggleGroup from '../molecules/ToggleGroup.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import useMediaQuery from '../hooks/useMediaQuery.js'
 import { PickerBrowse } from './MediaLibrary.jsx'
@@ -125,7 +125,7 @@ function CompactPicker({ open, onClose, onSelect, client, accept = ['image', 'vi
       )}
       actions={(
         <>
-          {!phone && <ButtonGroup layout="joined" variant="icons" options={VIEWS.map(([v, icon, label]) => ({ icon, ariaLabel: label, pressed: view === v, onPress: () => setView(v) }))} />}
+          {!phone && <ToggleGroup ariaLabel="View" value={view} onChange={setView} options={VIEWS.map(([v, icon, label]) => ({ value: v, icon, ariaLabel: label }))} />}
         </>
       )}
     >
@@ -138,9 +138,9 @@ function CompactPicker({ open, onClose, onSelect, client, accept = ['image', 'vi
         </Slot>
         <Slot name="foot" bar className="justify-end">
           <div ref={setCountAt} className="mr-auto min-w-0 truncate" data-media-count />
-          <Button size="sm" tone="ghost" onClick={onClose}>Cancel</Button>
-          {ok ? <Button size="sm" tone="accent" className="kol-media-picker-use" onClick={() => use()} data-media-use>Use</Button> : (
-            <Tooltip label={file ? 'This file is not a kind this place takes' : 'Select a file first'}><Button size="sm" tone="accent" className="kol-media-picker-use" disabled data-media-use>Use</Button></Tooltip>
+          <Button size="xs" variant="ghost" onClick={onClose}>Cancel</Button>
+          {ok ? <Button size="xs" variant="accent" className="kol-media-picker-use" onClick={() => use()} data-media-use>Use</Button> : (
+            <Tooltip label={file ? 'This file is not a kind this place takes' : 'Select a file first'}><Button size="xs" variant="accent" className="kol-media-picker-use" disabled data-media-use>Use</Button></Tooltip>
           )}
         </Slot>
       </div>

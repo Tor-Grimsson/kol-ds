@@ -32,12 +32,12 @@ export function Head({ onKeys }) {
       <Menu aria-label="Folio" rootClassName="flex min-w-0 flex-1" minWidth={224} offset={4} onSelect={(r) => r.run?.()}
         groups={[[{ label: 'Library', icon: 'library', run: () => navigate('/') }, { label: 'New document', icon: 'plus', run: () => navigate('/new') }, { label: 'Landing', icon: 'home', run: () => navigate('/landing') }], [{ label: 'Shortcuts', shortcut: 'S', run: onKeys }]]}
         trigger={({ open, props }) => (
-          <MenuTrigger open={open} size="sm" chevron leading={<Avatar size="24" ring initial={<Mark size={16} />} />} {...props} className="w-full min-w-0 justify-start!">
+          <MenuTrigger open={open} size="xs" chevron leading={<Avatar size="24" ring initial={<Mark size={16} />} />} {...props} className="w-full min-w-0 justify-start!">
             <span className="kol-ui-document">Folio</span>
           </MenuTrigger>
         )} />
       <Tooltip label={toggle.label}>
-        <Button size="sm" iconOnly={toggle.icon} aria-label={toggle.label} onClick={toggle.onClick} className="shrink-0" />
+        <Button size="xs" iconOnly={toggle.icon} aria-label={toggle.label} onClick={toggle.onClick} className="shrink-0" />
       </Tooltip>
     </div>
   )

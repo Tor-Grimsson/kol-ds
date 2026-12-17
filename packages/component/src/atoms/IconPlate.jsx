@@ -1,19 +1,11 @@
 /**
- * IconPlate — A glyph's specimen plate. The box IS the size: the ground, the keyline guide and the glyph
- * share one square, so a 20 plate is 20px and the guide's lines are the glyph's own grid (CompareGridDevTab,
- * kol-monitor 2026-10-17 — the icon gallery, the open-questions review and monitor's Dev tab each drew this
- * plate by hand, and only one of the three sized it right).
+ * IconPlate — An icon on a plain light or dark square, for judging how it is drawn.
  *
- * The ground is a SPECIMEN ground, literal on purpose: a light or dark plate the app theme never touches,
- * so a glyph is judged on the same paper in either theme. The guide is the 24-unit keyline grid
- * (Material-style: dashed diagonals, the three keyline rectangles, the centre circle).
- *
- * The plate draws no glyph of its own — pass one as children, sized to the plate (`<IconLoader size={size} />`,
- * raw SVG markup, anything). `size="fill"` takes the parent's width and stays square.
- *
- * @param {number|'fill'} [size=24]       the plate's edge in px, or 'fill'
- * @param {'light'|'dark'} [ground='light']
- * @param {boolean} [guide=false]          the keyline grid behind the glyph
+ * @param {number|'fill'}   [size=24]         the width of the square, or `fill` for the width of its parent
+ * @param {'light'|'dark'}  [ground='light']  a white or a black square, the same in both themes
+ * @param {boolean}         [guide=false]     the 24 grid of keylines behind the icon
+ * @param {ReactNode}       [children]        the icon, at the size of the square
+ * @param {string}          [className]       extra classes
  */
 export default function IconPlate({ size = 24, ground = 'light', guide = false, className = '', style, children, ...rest }) {
   const light = ground !== 'dark'
@@ -31,10 +23,9 @@ export default function IconPlate({ size = 24, ground = 'light', guide = false, 
 }
 
 /**
- * KeylineGuide — The 24-unit keyline grid. Fills its positioned parent; diagonals in teal, keylines in
- * magenta on a light ground and yellow on a dark one.
+ * KeylineGuide — The 24 grid of keylines, filling its parent.
  *
- * @param {boolean} [light=true] which ground it is drawn on
+ * @param {boolean} [light=true]  drawn on a light square
  */
 export function KeylineGuide({ light = true }) {
   const key = light ? '#CA3ABC' : '#F2D24B'

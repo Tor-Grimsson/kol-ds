@@ -35,7 +35,7 @@ export const sizes = ['sm', 'xs', 'md']
 
 export const variants = ['default', 'joined', 'readonly']
 
-export default function ColorInputRowPreview({ size = 'sm', variant = 'default' }) {
+export default function ColorInputRowPreview({ size = 'xs', variant = 'default' }) {
   if (variant === 'readonly') return <FolioRow />
   if (variant === 'joined') return (
     <div className="flex w-56"><ColorInputRow joined label="Fill" value="#d65d0e" opacity={100} onChange={() => {}} onOpacity={() => {}} picker={ColorPickerPopover} /></div>
@@ -49,7 +49,7 @@ export default function ColorInputRowPreview({ size = 'sm', variant = 'default' 
   )
 }
 
-export function examples({ size = 'sm', variant = 'default' }) {
+export function examples({ size = 'xs', variant = 'default' }) {
   const [ref, setRef] = useState('palette:accent')
   const [accent, setAccent] = useState('#FFCF33')
   const [slot, setSlot] = useState('#AD5038')
@@ -92,7 +92,7 @@ export function examples({ size = 'sm', variant = 'default' }) {
       <ColorInputRow
         size={size}
         label="Primary"
-        tokenName="--kol-color-red-200"
+        tokenName="--kol-palette-red"
         value={slot}
         onChange={setSlot}
         locked={locked}

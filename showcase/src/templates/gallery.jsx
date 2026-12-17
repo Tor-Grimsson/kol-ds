@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { IconPlate, IconToggle, TabsRow } from '@kolkrabbi/kol-component'
+import { IconPlate, Toggle, TabsRow } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 export const stage = 'full'
@@ -14,7 +14,7 @@ export default function GalleryTemplate() {
         <span className="kol-helper-14 text-emphasis">ICONS</span>
         <span className="flex items-center gap-4">
           <TabsRow variant="track" choice fill={false} ariaLabel="Size" value={size} onChange={setSize} tabs={[24, 48, 96].map((v) => ({ value: v, label: String(v) }))} />
-          <IconToggle icon="grid" label="Guide" pressed={guide} onChange={setGuide} />
+          <Toggle icon="grid" label="Guide" pressed={guide} onChange={setGuide} />
         </span>
       </div>
       <div className="grid gap-6" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${Math.max(size * 2, 103)}px, 1fr))` }}>

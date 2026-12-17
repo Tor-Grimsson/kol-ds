@@ -21,7 +21,7 @@ export default function ContinueCard({ cover, src, eyebrow, title, author, page,
         {author && <span className="kol-app-hint text-fg-64 mt-0.5">{author}</span>}
         <div className="mt-3"><ProgressLine label={page} pct={pct} light /></div>
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mt-4">
-          <Button size="sm" iconRight="arrow-right" onClick={onResume}>{resume}</Button>
+          <Button size="xs" iconRight="arrow-right" onClick={onResume}>{resume}</Button>
           {lastRead && <span className="kol-app-ruler text-fg-64 truncate">{lastRead}</span>}
         </div>
       </div>

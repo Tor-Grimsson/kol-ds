@@ -202,8 +202,8 @@ export default function DocsTypeRoles() {
         <DocTable
           rows={[
             { prop: '.kol-doc-eyebrow', type: 'mono · 10px/1 · 500 · ls 0.10em · uppercase', def: 'fg-meta', desc: 'Overline label above a title. Helper ramp — single-line only.' },
-            { prop: '.kol-doc-heading', type: 'sans-compact · 32px (heading-03)/120% · 500', def: 'fg-emphasis', desc: 'Doc page H1 (the DocHeader contract).' },
-            { prop: '.kol-doc-section-title', type: 'sans-compact · 24px (heading-04)/100% · 500', def: 'fg-emphasis', desc: 'Anchored section H2 (DocSection).' },
+            { prop: '.kol-doc-heading', type: 'sans-set · 32px (heading-03)/120% · 500', def: 'fg-emphasis', desc: 'Doc page H1 (the DocHeader contract).' },
+            { prop: '.kol-doc-section-title', type: 'sans-set · 24px (heading-04)/100% · 500', def: 'fg-emphasis', desc: 'Anchored section H2 (DocSection).' },
             { prop: '.kol-doc-lede', type: 'sans · 16px (body-01)/160% · 400 · ls 0.04em · max 65ch', def: 'fg-body', desc: 'Descriptive paragraph under a heading.' },
             { prop: '.kol-doc-body', type: 'sans · 14px (body-02)/160% · 400 · ls 0.04em', def: 'fg-body', desc: 'Doc running copy, one step under the lede.' },
             { prop: '.kol-doc-code', type: 'mono · 14px/1.6 · 400 · pad 16/20 · r4', def: 'bg fg-04', desc: 'Code block text rule. Twin: .kol-prose pre. CodeBlock rides it.' },
@@ -223,7 +223,7 @@ export default function DocsTypeRoles() {
       >
         <DocTable
           rows={[
-            { prop: '.kol-card-title', type: 'sans-compact · 20px (heading-05)/125% · 500', def: 'fg-emphasis', desc: 'Card title.' },
+            { prop: '.kol-card-title', type: 'sans-set · 20px (heading-05)/125% · 500', def: 'fg-emphasis', desc: 'Card title.' },
             { prop: '.kol-card-kicker', type: 'mono · 12px/1 · 500 · ls 0.06em · uppercase', def: 'fg-64', desc: 'Label above the title. Single-line only.' },
             { prop: '.kol-card-meta', type: 'mono · 12px/1 · 500 · ls 0.06em', def: 'fg-48', desc: 'Date / author / counts line. Single-line.' },
             { prop: '.kol-card-excerpt', type: 'mono · 14px/18px · 400 · clamp var(--kol-card-excerpt-lines, 3)', def: 'fg-48', desc: 'Card copy; variant picks depth via the knob.' },

@@ -3,8 +3,7 @@
  *
  * Site chrome (sidenav, page layout, theme toggle, footer, the page kit) consumed across
  * apps. SideNav takes its nav data as props (navTree) so the tree stays
- * app-local. CSS lives in src/styles: kol-framework.css
- * and kol-brand-color.css.
+ * app-local. CSS lives in kol-framework.css.
  */
 
 export { default as SiteLayout, default as PageLayout } from './SiteLayout.jsx'

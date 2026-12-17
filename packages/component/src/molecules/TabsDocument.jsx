@@ -1,58 +1,33 @@
 import Button from '../atoms/Button.jsx'
+import ButtonBase from '../atoms/ButtonBase.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 
 /**
- * TabsDocument — A strip of open documents. One tab per open document (its glyph, its name, its close), the current one
- * on its own ground, a plus after the last that opens a new one (plan-2026-11-22 folio-on-kolbox; drawn after the editor's
- * desktop tab strip, his reference). Holds no document state and no router: the host passes the tabs and answers the
- * callbacks. `TabsRow` switches views inside a page; this strip switches documents, so it carries close, unsaved, open
- * beside and drag, which TabsRow does not.
+ * TabsDocument — A strip of open documents, each with its close, and a plus for a new one.
  *
- * A tablist of tabs: arrow keys, Home and End move between the tabs (Enter or Space opens one); each tab's close button
- * is in the Tab order, named "Close <name>" (or `closeLabel`). A middle press on a tab closes it, as a browser's does.
- *
- *   <TabsDocument tabs={[{ value: '/a', label: 'notes.md', icon: 'file-md', dirty: true }]}
- *     value="/a" onChange={open} onClose={close} onNew={create} />
- *
- * ONE STRIP (plan-2026-11-29-one-set-fold W3 run 2): a 40 strip on the strip's ground with its line under it, tabs in the UI
- * text, the current one on the active wash, the others flat in oq-64; the glyph 16, the close an icon Button; an unsaved
- * tab shows a dot in the close's place until hovered. Its look is `--kol-doctabs-*` (kol-theme `.kol-tabs-document`): the
- * default theme draws the secondary surface, kolbox the panel ground, the field line and wash (light: the top rail's track
- * pair, canvas strip and ground tab).
- * @param {'kolbox'|'folio'} [variant] - accepted and nothing (on the retirement ledger). Folio's own strip (44 high, 56 in,
- *   a text "New", the green chain line) went to `_tmp/2026-11-29-one-set-fold/TabsDocument.pre-w3b.jsx`
- * @param {Array<{ value: string, label: string, icon?: string, dirty?: boolean }>} tabs - The open documents, in order.
- *   `icon` is the document kind's glyph by your icons' name (`file` when unset); `dirty` shows the unsaved dot
- * @param {string} [value] - The current tab's value
- * @param {(value: string) => void} [onChange] - A tab pressed (the current one included, as Folio's tab button is)
- * @param {(value: string) => void} [onClose] - A tab's close pressed; no close button without it
- * @param {() => void} [onNew] - The plus after the last tab; none without it
- * @param {string} [newLabel='New'] - The plus's name
- * @param {string} [paired] - The tab open beside the current one (a split): drawn on the current ground
- * @param {(value: string) => void} [onOpenBeside] - A tab's "Open beside" button (shown on hover, not on the current or the
- *   paired tab); none without it
- * @param {() => void} [onCloseSplit] - With `paired`, a "Close split" button after the tabs
- * @param {(event: MouseEvent, tab: object) => void} [onTabContextMenu] - A tab's context menu; the host opens its menu
- * @param {(event: DragEvent, tab: object) => void} [onTabDragStart] - Makes the other tabs draggable (not the current one);
- *   the host sets the drag data
- * @param {object} [dragRegion] - Attributes spread on the strip and on its empty space after the tabs (TabsDocumentPinnedTabAndDragRegion,
- *   kol-fxr 2026-12-03: `{ 'data-tauri-drag-region': '' }` drags the desktop window); KOL names no platform
- * @param {number|string} [inset] - Space before the first tab (a number is px): the desktop window's traffic lights
- * A tab's `pinned` (2026-12-03): icon only, a 40 square, its `label` the tooltip and its name; no close, not draggable; in the
- *   arrow keys as any tab
- * @param {string|((tab: object) => string)} [closeLabel] - Every close's name, or a function of the tab
- *   (TabsDocumentCloseLabelAndMiddlePress, kol-fxr 2026-12-03: fxr's "Close tab"); unset `Close <label>`
- * @param {boolean} [shrink] - The tabs shrink to fit the strip (to 64 each, the glyph and the close) before it scrolls,
- *   as fxr's desktop strip; unset they keep their width and the strip scrolls
- * @param {ReactNode} [trailing] - A node drawn inside the strip after its empty run, at the right edge, on the strip's ground
- *   and over its line (TabsDocumentTrailingSlot, kol-fxr 2026-12-03: the list of open tabs)
- * @param {string} [ariaLabel='Open documents'] - Names the tablist
- * @param {string} [className] - Extra classes on the strip
+ * @param {Array}    tabs                `{ value, label, icon, dirty, pinned }` for each open document; `dirty` shows a dot until it is saved, `pinned` shows the icon alone
+ * @param {string}   [value]             the document you are on
+ * @param {Function} [onChange]          `(value) => void`, a tab is pressed
+ * @param {Function} [onClose]           `(value) => void`; without it there are no close buttons
+ * @param {Function} [onNew]             the plus is pressed; without it there is no plus
+ * @param {string}   [newLabel='New']    the plus's name
+ * @param {string}   [paired]            the document open beside the current one
+ * @param {Function} [onOpenBeside]      `(value) => void`, a tab's Open beside button
+ * @param {Function} [onCloseSplit]      with `paired`, the Close split button
+ * @param {Function} [onTabContextMenu]  `(event, tab) => void`, a tab's menu
+ * @param {Function} [onTabDragStart]    `(event, tab) => void`; the tabs can be dragged
+ * @param {Object}   [dragRegion]        attributes on the strip's empty space, such as a desktop app's drag region
+ * @param {string}   [closeLabel]        the close buttons' name, in place of Close and the document's name
+ * @param {number|string} [inset]       space before the first tab, such as room for a window's buttons
+ * @param {boolean}  [shrink=false]      the tabs narrow to fit before the strip scrolls
+ * @param {ReactNode} [trailing]         something at the strip's right end
+ * @param {string}   [ariaLabel='Open documents']  the strip's name
+ * @param {string}   [className]         extra classes
  */
 export default function TabsDocument({
   tabs = [], value, onChange, onClose, onNew, newLabel = 'New', paired,
-  onOpenBeside, onCloseSplit, onTabContextMenu, onTabDragStart, ariaLabel = 'Open documents', className = '', accent,
+  onOpenBeside, onCloseSplit, onTabContextMenu, onTabDragStart, ariaLabel = 'Open documents', className = '',
   dragRegion, inset, closeLabel, shrink = false, trailing,
 }) {
   const focusable = tabs.some((t) => t.value === value) ? value : tabs[0]?.value
@@ -73,12 +48,12 @@ export default function TabsDocument({
     onDragStart: onTabDragStart ? (e) => onTabDragStart(e, t) : undefined,
   })
   const tabProps = (t) => ({
-    type: 'button', role: 'tab', 'aria-selected': t.value === value, tabIndex: t.value === focusable ? 0 : -1,
+    role: 'tab', 'aria-selected': t.value === value, tabIndex: t.value === focusable ? 0 : -1,
     onClick: () => onChange?.(t.value),
   })
 
   return (
-    <div data-accent={accent === 'secondary' ? accent : undefined} role="tablist" aria-label={ariaLabel} onKeyDown={onKeyDown} {...dragRegion}
+    <div role="tablist" aria-label={ariaLabel} onKeyDown={onKeyDown} {...dragRegion}
       style={inset != null ? { paddingLeft: typeof inset === 'number' ? `${inset}px` : inset } : undefined}
       className={`kol-tabs-document relative flex h-10 shrink-0 items-stretch overflow-x-auto [scrollbar-width:none] after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:content-[''] ${className}`.trim()}>
       {tabs.map((t) => {
@@ -89,9 +64,9 @@ export default function TabsDocument({
           return (
             <div key={t.value} role="presentation" {...cell(t)} className={`kol-tabs-document-tab${lit ? ' is-active' : ''} relative flex size-10 shrink-0 items-center justify-center`}>
               <Tooltip asChild label={t.label}>
-                <button {...tabProps(t)} aria-label={t.label} className="kol-tabs-document-label flex size-10 items-center justify-center outline-none focus-visible:outline-solid focus-visible:outline-1">
+                <ButtonBase {...tabProps(t)} hover={false} aria-label={t.label} className="kol-tabs-document-label flex size-10 items-center justify-center">
                   <IconGlyph name={t.icon || 'file'} className="kol-tabs-document-glyph" />
-                </button>
+                </ButtonBase>
               </Tooltip>
             </div>
           )
@@ -99,10 +74,10 @@ export default function TabsDocument({
         return (
           <div key={t.value} role="presentation" {...cell(t)}
             className={`kol-tabs-document-tab${lit ? ' is-active' : ''} group relative flex ${shrink ? 'min-w-16 shrink' : 'shrink-0'} items-center gap-1 pr-2 pl-3`}>
-            <button {...tabProps(t)} className="kol-tabs-document-label flex min-w-0 items-center gap-2 self-stretch outline-none focus-visible:outline-solid focus-visible:outline-1">
+            <ButtonBase {...tabProps(t)} hover={false} className="kol-tabs-document-label flex min-w-0 items-center gap-2 self-stretch">
               <IconGlyph name={t.icon || 'file'} className="kol-tabs-document-glyph" />
               <span className="max-w-[220px] truncate">{t.label}</span>
-            </button>
+            </ButtonBase>
             {onOpenBeside && !lit && (
               <Button iconOnly="panel-right" aria-label={`Open ${t.label} beside`} onClick={() => onOpenBeside(t.value)}
                 className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100" />
@@ -119,7 +94,7 @@ export default function TabsDocument({
       })}
       {paired && onCloseSplit && (
         <span className="flex shrink-0 items-center px-2">
-          <Button tone="ghost" iconLeft="panel-right" onClick={onCloseSplit}>Close split</Button>
+          <Button variant="ghost" iconLeft="panel-right" onClick={onCloseSplit}>Close split</Button>
         </span>
       )}
       {onNew && (

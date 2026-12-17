@@ -30,7 +30,7 @@ export default function App() {
 
   return (
     <PageShell className="gap-10 [--kol-page-header-mb:0]">
-      <PageHeader title="CONTROLS" actions={<ButtonGroup layout="joined" value={page} onChange={go} options={PAGES} size="sm" />} />
+      <PageHeader title="CONTROLS" actions={<ButtonGroup layout="joined" value={page} onChange={go} options={PAGES} size="xs" />} />
       <Page />
     </PageShell>
   )

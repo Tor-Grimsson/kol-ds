@@ -3,7 +3,7 @@ title: Typography lookup
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-12-13
+updated: 2026-12-16
 verified: 2026-09-03
 description: Every type class, with its real values
 aliases:
@@ -71,15 +71,15 @@ Single-line chrome. Weight 500, no leading, letter-spaced. Each reads its Utilit
 
 | Class | Family | Size | Line height | Weight | Tracking | Transform |
 |---|---|---|---|---|---|---|
-| `.kol-sans-display-01` | `sans-tight` | `display-01` | 100% | 500 | — | — |
-| `.kol-sans-display-02` | `sans-tight` | `display-02` | 100% | 500 | — | — |
-| `.kol-sans-display-03` | `sans-tight` | `display-03` | 100% | 500 | — | — |
-| `.kol-sans-display-04` | `sans-tight` | `display-04` | 100% | 500 | — | — |
-| `.kol-sans-heading-01` | `sans-narrow` | `heading-01` | 110% | 500 | — | — |
-| `.kol-sans-heading-02` | `sans-narrow` | `heading-02` | 110% | 500 | — | — |
-| `.kol-sans-heading-03` | `sans-compact` | `heading-03` | 120% | 500 | — | — |
-| `.kol-sans-heading-04` | `sans-compact` | `heading-04` | 120% | 500 | — | — |
-| `.kol-sans-heading-05` | `sans-compact` | `heading-05` | 125% | 500 | — | — |
+| `.kol-sans-display-01` | `sans-condensed` | `display-01` | 100% | var(--kol-text-display-weight) | — | — |
+| `.kol-sans-display-02` | `sans-condensed` | `display-02` | 100% | var(--kol-text-display-weight) | — | — |
+| `.kol-sans-display-03` | `sans-condensed` | `display-03` | 100% | var(--kol-text-display-weight) | — | — |
+| `.kol-sans-display-04` | `sans-condensed` | `display-04` | 100% | var(--kol-text-display-weight) | — | — |
+| `.kol-sans-heading-01` | `sans-semicondensed` | `heading-01` | 110% | 500 | — | — |
+| `.kol-sans-heading-02` | `sans-semicondensed` | `heading-02` | 110% | 500 | — | — |
+| `.kol-sans-heading-03` | `sans-set` | `heading-03` | 120% | 500 | — | — |
+| `.kol-sans-heading-04` | `sans-set` | `heading-04` | 120% | 500 | — | — |
+| `.kol-sans-heading-05` | `sans-set` | `heading-05` | 125% | 500 | — | — |
 | `.kol-sans-body-01` | `sans` | `body-01` | 160% | 400 | — | — |
 | `.kol-sans-body-02` | `sans` | `body-02` | 160% | 400 | — | — |
 | `.kol-sans-body-03` | `sans` | `body-03` | 150% | 400 | — | — |
@@ -89,8 +89,9 @@ Single-line chrome. Weight 500, no leading, letter-spaced. Each reads its Utilit
 | Class | Family | Size | Line height | Weight | Tracking | Transform |
 |---|---|---|---|---|---|---|
 | `.kol-doc-eyebrow` | `var(--kol-type-text-font, mono)` | `10px` | 1 | 500 | 0.1em | uppercase |
-| `.kol-doc-heading` | `sans-compact` | `heading-03` | 120% | 500 | — | — |
-| `.kol-doc-section-title` | `sans-compact` | `heading-04` | 100% | 500 | — | — |
+| `.kol-doc-heading` | `sans-set` | `heading-03` | 120% | 500 | — | — |
+| `.kol-doc-section-title` | `sans-set` | `heading-04` | 100% | 500 | — | — |
+| `.kol-doc-subsection-title` | `sans-set` | `16px` | 24px | 500 | — | — |
 | `.kol-doc-lede` | `sans` | `body-01` | 160% | 400 | 0.04em | — |
 | `.kol-doc-body` | `sans` | `body-02` | 160% | 400 | 0.04em | — |
 | `.kol-doc-code` | `var(--kol-type-text-font, mono)` | `14px` | 1.6 | 400 | — | — |
@@ -98,7 +99,7 @@ Single-line chrome. Weight 500, no leading, letter-spaced. Each reads its Utilit
 | `.kol-doc-figure` | `inherit` | — | — | — | — | — |
 | `.kol-doc-caption` | `var(--kol-type-text-font, mono)` | `12px` | 16px | 400 | 0.02em | — |
 | `.kol-doc-footer` | `var(--kol-type-text-font, mono)` | `10px` | 14px | 400 | 0.02em | — |
-| `.kol-card-title` | `sans-compact` | `heading-05` | 125% | 500 | — | — |
+| `.kol-card-title` | `sans-set` | `heading-05` | 125% | 500 | — | — |
 | `.kol-eyebrow` | `var(--kol-type-text-font, mono)` | `12px` | 1 | 500 | 0.06em | uppercase |
 | `.kol-card-kicker` | `var(--kol-type-text-font, mono)` | `12px` | 1 | 500 | 0.06em | uppercase |
 | `.kol-card-meta` | `var(--kol-type-text-font, mono)` | `12px` | 1 | 500 | 0.06em | — |

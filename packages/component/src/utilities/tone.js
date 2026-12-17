@@ -33,8 +33,6 @@ export const toneClass = (tone) => {
   return TONES.includes(t) ? `kol-tone-${t}` : ''
 }
 
-export const VARIANT_TONE = { primary: 'primary', secondary: 'inverted', outline: 'outline', ghost: 'ghost', grey: 'grey', control: 'ghost' }
-
 export const TONE_VARS = [
   'bg', 'image', 'fg', 'border',
   'hover-bg', 'hover-image', 'hover-fg', 'hover-border',

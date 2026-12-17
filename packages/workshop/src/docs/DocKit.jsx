@@ -6,6 +6,7 @@
  *
  *   DocHeader  — eyebrow → h1 → lede page header
  *   DocSection — anchored section: rule + h2 + optional lede + content
+ *   HeadingLink — the link inside an h2 or h3, with its # on hover
  *   DocTable   — the props table (Prop / Type / Default / Description)
  *   DocFigure  — framed content container + optional caption
  */
@@ -32,6 +33,15 @@ export function DocSection({ id, title, lede, children }) {
       {lede && <p className="kol-doc-body max-w-[var(--kol-content-measure)]">{lede}</p>}
       {children}
     </section>
+  )
+}
+
+/** A heading's own address: hover underlines it and shows the #, a click links to it. Goes inside the h2 or h3. */
+export function HeadingLink({ id, children }) {
+  return (
+    <a href={`#${id}`} className="group text-inherit no-underline after:ml-2 after:text-(--kol-fg-meta) after:opacity-0 after:transition-opacity after:content-['#'/''] hover:after:opacity-100 focus-visible:after:opacity-100 motion-reduce:after:transition-none">
+      <span className="underline-offset-4 group-hover:underline">{children}</span>
+    </a>
   )
 }
 

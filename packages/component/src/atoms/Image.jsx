@@ -1,9 +1,13 @@
 /**
- * Image — raster wrapper with graceful missing-asset fallback.
+ * Image — A picture that keeps its space when it does not load.
  *
- * Replaces raw <img> where brand raster assets may be missing. On load error,
- * renders AssetPlaceholder with category/name labels so the slot stays
- * visible at its intended size (aspect-ratio preserved).
+ * @param {string}         src               the picture
+ * @param {string}         [alt='']          the picture in words
+ * @param {string}         [aspectRatio]     width to height, such as `16 / 9`
+ * @param {string}         [category]        the kind of picture, shown when it is missing
+ * @param {string}         [name]            its name, shown when it is missing
+ * @param {'lazy'|'eager'} [loading='lazy']  when the browser loads it
+ * @param {string}         [className]       extra classes
  */
 import { useState } from 'react'
 import AssetPlaceholder from '../utilities/AssetPlaceholder.jsx'

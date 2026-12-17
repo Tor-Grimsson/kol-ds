@@ -183,7 +183,7 @@ function RailItem({ icon, path, to, label, sub, currentPath, onNavigate, iconCom
           iconSize={RAIL_ROW.glyph}
           iconComponent={iconComponent}
           variant="nav"
-          size={depth ? 'sm' : 'md'}
+          size="xs"
           className="shrink-0"
           aria-current={active ? 'page' : undefined}
           style={{ color: 'var(--kol-oq-96)' }}
@@ -204,7 +204,7 @@ function RailItem({ icon, path, to, label, sub, currentPath, onNavigate, iconCom
             iconSize={16}
             iconComponent={iconComponent}
             variant="nav"
-            size="md"
+            size="xs"
             className="shrink-0"
             style={{ color: 'var(--kol-oq-96)' }}
             aria-expanded={onEnter ? undefined : open}
@@ -256,7 +256,7 @@ function TopRail({ items = [], logomark, currentPath = '', onNavigate, iconCompo
           const active = path === '/' ? currentPath === '/' : currentPath.startsWith(path)
           return (
             <div key={path} className="flex items-center gap-2 shrink-0 cursor-pointer" onClick={() => onNavigate?.(path)}>
-              {icon && <Button iconOnly={icon} iconSize={RAIL_ROW.glyph} iconComponent={iconComponent} variant="nav" size="md" aria-current={active ? 'page' : undefined} aria-label={label} />}
+              {icon && <Button iconOnly={icon} iconSize={RAIL_ROW.glyph} iconComponent={iconComponent} variant="nav" size="xs" aria-current={active ? 'page' : undefined} aria-label={label} />}
               <span className={`${RAIL_ROW.label} text-oq-96`}>{label}</span>
             </div>
           )

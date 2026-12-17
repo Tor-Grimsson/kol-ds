@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@source "../node_modules/@kolkrabbi/kol-component/src";
+@source "../node_modules/@kolkrabbi/kol-dashboards/src";
+@source "../node_modules/@kolkrabbi/kol-framework/src";
+@source "../node_modules/@kolkrabbi/kol-hardware/src";
+@source "../node_modules/@kolkrabbi/kol-icons/src";
+@source "../node_modules/@kolkrabbi/kol-shell/src";
+@source "../node_modules/@kolkrabbi/kol-workshop/src";
+
+@import "@kolkrabbi/kol-theme";
+@import "@kolkrabbi/kol-theme/kol-sources.css";
+@import "@kolkrabbi/kol-framework/kol-framework.css" layer(components);
+
+:root[data-theme-variant="kolbox"] {
+  --kol-page-ground: var(--kol-surface-primary);
+  --kol-codeblock-bg: color-mix(in srgb, var(--kol-surface-on-primary) 6%, var(--kol-page-ground));
+  --kol-codeblock-rule: color-mix(in srgb, var(--kol-surface-on-primary) 8%, var(--kol-page-ground));
+  --kol-menu-bg: var(--kol-surface-secondary);
+}
+
+:root[data-theme-variant="kolbox"][data-theme="dark"] {
+  --kol-page-ground: var(--kol-surface-sunken);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme-variant="kolbox"]:not([data-theme]) {
+    --kol-page-ground: var(--kol-surface-sunken);
+  }
+}
+
+.kol-tone-secondary {
+  --kol-surface-primary: var(--kol-page-ground);
+}
+
+body {
+  font-family: var(--kol-font-family-sans);
+}
+
+html,
+body {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.kol-popover-layer-dim:has(.kol-command-panel) {
+  background-color: transparent;
+}

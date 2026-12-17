@@ -31,8 +31,8 @@ export default function SettingsForm() {
       <LabeledControl horizontal label="Newsletter" labelWidth="auto"><ToggleSwitch checked={newsletter} onChange={setNewsletter} aria-label="Newsletter" /></LabeledControl>
       <Divider />
       <div className="flex items-center justify-end gap-2">
-        <Button tone="ghost">Cancel</Button>
-        <Button tone="accent">Save changes</Button>
+        <Button variant="ghost">Cancel</Button>
+        <Button variant="accent">Save changes</Button>
       </div>
     </div>
   )

@@ -19,7 +19,7 @@ function highlight(line) {
   let at = 0
   for (const m of line.matchAll(TOKEN)) {
     if (m.index > at) out.push(line.slice(at, m.index))
-    const cls = m[1] ? 'text-oq-64' : m[2] ? 'text-(--kol-accent-secondary)' : 'text-accent-primary'
+    const cls = m[1] ? 'text-oq-64' : m[2] ? 'text-surface-on-primary' : 'text-accent-primary'
     out.push(<span key={m.index} className={cls}>{m[0]}</span>)
     at = m.index + m[0].length
   }

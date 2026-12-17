@@ -43,7 +43,7 @@ weight lives there, and this page keeps the rest.
 
 | | token | value |
 |---|---|---|
-| light | `--kol-oq-ab-100` | `#ffffff` — the pole itself |
+| light | `--kol-surface-ab-split` | `#ffffff` — the pole itself |
 | dark | `--kol-oq-ab-96` | 10, under an 18 page |
 
 Light takes the **pole** because a page wash moves the page 250 → 245 and the 96 step is *also* 245 — the well and a washed page collided. At the pole no wash step can reach it. Dark stays at 96: pure `#000` was a 23-level step, too deep, and dark never had the collision because its wash is a white film moving the page *away* from the well.
@@ -73,10 +73,22 @@ Light takes the **pole** because a page wash moves the page 250 → 245 and the 
 |---|---|---|
 | `--kol-surface-primary` | `#121215` | `#FAFAFA` |
 | `--kol-surface-secondary` | `#19191D` | — |
-| `--kol-surface-tertiary` | `#0E0E11` | — |
-| `--kol-surface-inverse` | `#FCFBF8` | `#0E0E11` |
+| `--kol-surface-tertiary` | `#0B0B0C` | — |
+| `--kol-surface-inverse` | `#FAFAFA` | `#0B0B0C` |
 
-**Every surface reads a base (theme ≥0.202.0).** The tiers hold no hex of their own: each points at one of the poles (`--kol-color-ab-white` · `-ab-black` · `--kol-color-white` · `-black`) or at the **neutral ramp**, the twelve greys the surfaces use, defined once in `kol-base-tokens.css` and named by HSL lightness ×10 — `--kol-neutral-980` (`#fafafa`) · `973` · `949` · `933` · `878` · `839` · `259` · `137` · `129` · `106` · `076` (`#121215`) · `045`. Theme-invariant; a theme picks which base a tier reads. The Figma library's `primitives` collection mirrors it, so its surfaces are aliases.
+kolbox has its own, the page (`primary`), one raised and three below:
+
+| Token | Dark | Light |
+|---|---|---|
+| `--kol-surface-secondary` | `#282828` | `#FFFFFF` |
+| `--kol-surface-primary` | `#212121` | `#FFFFFF` |
+| `--kol-surface-tertiary` | `#1E1E1E` | `#F2F2F2` |
+| `--kol-surface-sunken` | `#161616` | `#EEEEEE` |
+| `--kol-surface-deep` | `#0F0F0F` | `#E6E6E6` |
+
+Outside kolbox `--kol-surface-deep` reads `--kol-surface-sunken`.
+
+**Every surface reads a base (theme ≥0.202.0).** The tiers hold no hex of their own: each points at one of the poles (`--kol-color-ab-white` · `-ab-black` · `--kol-color-white` · `-black`) or at a grey of `kol-color-bases.css` ([[02-color|color]], Base colours). A theme picks which base a tier reads. The Figma library's `primitives` collection mirrors it, so its surfaces are aliases.
 
 Each tier pairs with an `--kol-surface-on-*` ink. Theme switching is `data-theme` on `<html>` under the standing law **explicit choice > system/auto > light** (corrected 2026-07-28): a stamped `data-theme` or saved toggle choice wins; an un-stamped page follows `prefers-color-scheme` live via the `:root:not([data-theme])` mirror blocks in `kol-base-tokens.css`/`kol-theme.css`; light is the last-resort fallback. The same stamp on any **element** themes that subtree (theme ≥0.52.0): surfaces, fg ramp, roles, `oq` and borders all re-resolve on the stamped element; the **accent family deliberately does not** — `kol-brand-color.css` rebinds it at `:root`, so a nested pane keeps the app's accent. The showcase boots un-stamped (system-follow) unless a saved choice exists; ThemeToggle (framework ≥0.6.0) cycles light → dark → system.
 
@@ -139,7 +151,7 @@ The two-attribute selectors outrank KOL's light and dark blocks, and the system 
 
 **Kolbox in detail.** It sets the surface, accent and secondary-accent roles, the `--kol-ui-*` fill, line, icon, selected and tooltip roles, the seven `--kol-palette-*` and six oq steps (08, 16, 24, 32, 48, 64) in each mode (`kol-color.css`); the status colours are the one set every Style shares ([[02-color|color § Status]]). The other oq steps stay derived; `kol-opaque.css` is untouched, the kolbox selector's higher specificity wins. fg, the other oq steps, border, focus, accent-strong and the accent tints follow from those; absolutes, glass, the float well, sunken and tertiary stay the DS's dark and light. The same law as the themes: explicit choice beats system beats light. Stamp it on `<html>` or on an element that also carries `data-theme`, since the ramps re-resolve only on the theme selectors. Kolbox light is neutral: white grounds, black ink, fills off the neutral ramp, the accent `#0d99ff`; Kolbox dark's page ground is `neutral-129`. Every computed value is in [[19-styles|Styles]]. Its type is the eleven `kol-ui-*` roles in `kol-type-ui-classes.css`, whose values are variables a theme sets (above), see [[03-typography|typography § UI roles]]. Its floating parts share one surface, `.kol-overlay-surface` (`kol-components-atoms.css`: the file's `shadow/dock`, the float well as its second drop, and the oq-24 line where a part keeps a border), and two widths, `--kol-popover-w` 240 and `--kol-modal-w` 480 (`kol-design-tokens.css`, see [[09-sizes|sizes § Kolbox widths]]) (W31.2 batch 4, 2026-11-18).
 
-**Folio's own tokens** (Folio migration batch 0, 2026-11-22). Apart from the `folio` variant above, which re-points KOL's bases, Folio's look reads its own seven colors, moved value for value out of apps/folio into `kol-color.css`: `--kol-reader-paper`, `-ink`, `-muted`, `-rule`, `-surface`, `-mint` and `-green`, with Folio's day set at `:root`. Folio's switches are attributes on its frame, nearest wins: `data-reader-theme="light|dark"` (Folio's day or night set, and `--kol-reader-page`, `--kol-reader-page-ink` for a Text document's page), `data-reader-palette="kol"` (paper and ink from the KOL neutrals the frame passes as `--kol-reader-kol-light`, `--kol-reader-kol-dark` and optionally `--kol-reader-kol-surface`; muted, rule and surface mixed from those two) and `data-reader-accent="green|teal|blue|orange|red|purple"` (`--kol-reader-accent` and `--kol-reader-accent-soft`, which become green and mint; on dark the ink lifts toward white and the ground sinks into the paper). A Tailwind host registers them `@theme inline` (`--color-folio-paper: var(--kol-reader-paper)` and so on), so a utility resolves at its own element and every switch reaches it. Its type is the `kol-folio-*` roles, see [[03-typography|typography § Folio roles]].
+**Folio's own tokens** (Folio migration batch 0, 2026-11-22). Apart from the `folio` variant above, which re-points KOL's bases, Folio's look reads its own seven colors, moved value for value out of apps/folio into `kol-color.css`: `--kol-reader-paper`, `-ink`, `-muted`, `-rule`, `-surface`, `-mint` and `-green`, with Folio's day set at `:root`. Folio's switches are attributes on its frame, nearest wins: `data-reader-theme="light|dark"` (Folio's day or night set), `data-reader-palette="kol"` (paper and ink from the KOL neutrals the frame passes as `--kol-reader-kol-light`, `--kol-reader-kol-dark` and optionally `--kol-reader-kol-surface`; muted, rule and surface mixed from those two) and `data-reader-accent="green|teal|blue|orange|red|purple"` (`--kol-reader-accent` and `--kol-reader-accent-soft`, which become green and mint; on dark the ink lifts toward white and the ground sinks into the paper). A Tailwind host registers them `@theme inline` (`--color-folio-paper: var(--kol-reader-paper)` and so on), so a utility resolves at its own element and every switch reaches it. Its type is the `kol-folio-*` roles, see [[03-typography|typography § Folio roles]].
 
 ## Spacing
 

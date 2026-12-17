@@ -14,7 +14,7 @@ export default function ButtonPressedPreview() {
   return (
     <>
       <Button quiet iconOnly="rectangle" pressed={pressed} onClick={() => setPressed((v) => !v)} aria-label="Rectangle tool" />
-      <Button tone="ghost" pressed={pressed} onClick={() => setPressed((v) => !v)}>Toggle</Button>
+      <Button variant="ghost" pressed={pressed} onClick={() => setPressed((v) => !v)}>Toggle</Button>
       <Button iconLeft="ring" iconComponent={RegistryIcon}>Custom registry</Button>
       <Button quiet iconOnly="dot" iconComponent={RegistryIcon} aria-label="Dot tool" />
     </>

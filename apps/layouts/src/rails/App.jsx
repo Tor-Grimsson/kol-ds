@@ -58,7 +58,7 @@ function PatchRail({ open, onClose, tier }) {
   const [cables, setCables] = useState(CABLE_ROWS)
   const [add, setAdd] = useState({ from: 'clock', fromPort: 'out', to: 'lfo', toPort: 'cv' })
   const pick = (k) => (v) => setAdd((a) => ({ ...a, [k]: v }))
-  const rows = cables.map(([from, out, to, into], i) => ({ id: `${from}-${out}-${to}-${into}-${i}`, from, out, to, in: into, remove: <ActionButton chrome="inline" size="sm" icon="x" confirmIcon="x" label={`Remove ${from} ${out} to ${to} ${into}`} onAction={() => setCables((cs) => cs.filter((_, j) => j !== i))} /> }))
+  const rows = cables.map(([from, out, to, into], i) => ({ id: `${from}-${out}-${to}-${into}-${i}`, from, out, to, in: into, remove: <ActionButton chrome="inline" size="xs" icon="x" confirmIcon="x" label={`Remove ${from} ${out} to ${to} ${into}`} onAction={() => setCables((cs) => cs.filter((_, j) => j !== i))} /> }))
   return (
     <Rail role="patch" open={open} onClose={onClose} variant={tier} header={<RailHeader title="Patch table" />} footer={<SettingsFooter onReset={() => setCables([])} />}>
       <div className="flex flex-col gap-6">
@@ -69,18 +69,18 @@ function PatchRail({ open, onClose, tier }) {
         <RailSection label="Add a cable">
           <RailRow label="From" align="fill" labelWidth="auto">
             <div className="flex w-full gap-2">
-              <Dropdown size="sm" className="flex-1 min-w-0" options={MODULES} value={add.from} onChange={pick('from')} ariaLabel="From module" />
-              <Dropdown size="sm" className="w-24" options={PORTS} value={add.fromPort} onChange={pick('fromPort')} ariaLabel="From port" />
+              <Dropdown size="xs" className="flex-1 min-w-0" options={MODULES} value={add.from} onChange={pick('from')} ariaLabel="From module" />
+              <Dropdown size="xs" className="w-24" options={PORTS} value={add.fromPort} onChange={pick('fromPort')} ariaLabel="From port" />
             </div>
           </RailRow>
           <RailRow label="To" align="fill" labelWidth="auto">
             <div className="flex w-full gap-2">
-              <Dropdown size="sm" className="flex-1 min-w-0" options={MODULES} value={add.to} onChange={pick('to')} ariaLabel="To module" />
-              <Dropdown size="sm" className="w-24" options={PORTS} value={add.toPort} onChange={pick('toPort')} ariaLabel="To port" />
+              <Dropdown size="xs" className="flex-1 min-w-0" options={MODULES} value={add.to} onChange={pick('to')} ariaLabel="To module" />
+              <Dropdown size="xs" className="w-24" options={PORTS} value={add.toPort} onChange={pick('toPort')} ariaLabel="To port" />
             </div>
           </RailRow>
           <RailActions className="mt-2">
-            <Button size="sm" onClick={() => setCables((cs) => [...cs, [cap(add.from), add.fromPort, cap(add.to), add.toPort]])}>Add cable</Button>
+            <Button size="xs" onClick={() => setCables((cs) => [...cs, [cap(add.from), add.fromPort, cap(add.to), add.toPort]])}>Add cable</Button>
           </RailActions>
         </RailSection>
       </div>
@@ -133,7 +133,7 @@ function BottomRail({ open, onClose, tier }) {
   const [rows, setRows] = useState(CASE_ROWS)
   const view = VIEWS.find((v) => v.id === tab)
   const columns = [{ accessor: 'name', header: 'Row' }, { accessor: 'u', header: 'Height' }, { accessor: 'hp', header: 'Width' }, { accessor: 'remove', header: '', className: 'w-8' }]
-  const caseRows = rows.map(([name, u, hp]) => ({ id: name, name, u, hp, remove: <ActionButton chrome="inline" size="sm" icon="x" confirmIcon="x" label={`Remove ${name}`} onAction={() => setRows((rs) => rs.filter((r) => r[0] !== name))} /> }))
+  const caseRows = rows.map(([name, u, hp]) => ({ id: name, name, u, hp, remove: <ActionButton chrome="inline" size="xs" icon="x" confirmIcon="x" label={`Remove ${name}`} onAction={() => setRows((rs) => rs.filter((r) => r[0] !== name))} /> }))
   return (
     <Rail role="bottom" open={open} onClose={onClose} variant={tier} nav={<RailNav items={VIEWS} value={tab} onChange={setTab} />} header={<RailHeader title={view.label} />}>
       {tab === 'edit' ? (
@@ -141,8 +141,8 @@ function BottomRail({ open, onClose, tier }) {
           <RailSection label="Case">
             <Table variant="simple" compact width="column" columns={columns} rows={caseRows} className="w-full" />
             <div className="flex items-center gap-2">
-              <Button size="sm" tone="primary" onClick={() => setRows((rs) => [...rs, [`Row ${rs.length + 1}`, '1U', '104hp']])}>Add 1U row</Button>
-              <Button size="sm" tone="primary" onClick={() => setRows((rs) => [...rs, [`Row ${rs.length + 1}`, '3U', '104hp']])}>Add 3U row</Button>
+              <Button size="xs" variant="secondary" onClick={() => setRows((rs) => [...rs, [`Row ${rs.length + 1}`, '1U', '104hp']])}>Add 1U row</Button>
+              <Button size="xs" variant="secondary" onClick={() => setRows((rs) => [...rs, [`Row ${rs.length + 1}`, '3U', '104hp']])}>Add 3U row</Button>
             </div>
           </RailSection>
           <RailSection label="Parked">
@@ -163,7 +163,7 @@ function Page({ label, open, toggle }) {
       <PageHeader title={label.toUpperCase()} />
       <div className="flex flex-wrap gap-2">
         {rows.map(([id, text, key]) => (
-          <Button key={id} size="sm" tone="primary" pressed={open[id]} onClick={() => toggle(id)}>{text}<span className="ml-2 opacity-50">{key}</span></Button>
+          <Button key={id} size="xs" variant="secondary" pressed={open[id]} onClick={() => toggle(id)}>{text}<span className="ml-2 opacity-50">{key}</span></Button>
         ))}
       </div>
       <div className="flex-1 min-h-0 rounded border border-dashed border-oq-12" />

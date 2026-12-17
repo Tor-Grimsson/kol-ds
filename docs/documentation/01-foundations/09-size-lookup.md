@@ -3,7 +3,7 @@ title: Size lookup
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-12-13
+updated: 2026-12-16
 verified: 2026-09-03
 description: One height per size, every family
 aliases:
@@ -37,15 +37,15 @@ match"*).
 
 | Family | xs | sm | md | lg |
 |---|---|---|---|---|
-| `.kol-control` (Textarea, Search…) | **24** | **24** | **24** | **32** |
-| Input | **24** | **24** | **24** | **32** |
-| Button, text | **24** | **24** | **24** | **32** |
-| Button `iconOnly` | **24** | **24** | **24** | **32** |
-| IconFrame | **24** | **24** | **24** | **32** |
-| Dropdown trigger | **24** | **24** | **24** | **32** |
-| SegmentedToggle | **24** | **24** | **24** | **32** |
+| `.kol-control` (Textarea, Search…) | **24** | **28** | **32** | **40** |
+| Input | **24** | **28** | **32** | **40** |
+| Button, text | **24** | **28** | **32** | **40** |
+| Button `iconOnly` | **24** | **28** | **32** | **40** |
+| IconFrame | **22** | **24** | **32** | **40** |
+| Dropdown trigger | **24** | **28** | **32** | **40** |
+| SegmentedToggle | **24** | **28** | **32** | **40** |
 
-> ✅ All families agree at all four sizes.
+> ✅ All control families agree at all four sizes. IconFrame keeps its own 22 and 24 (plan-2026-12-16-small-kol-code 2.59, 2026-12-17).
 
 ## Derivation
 
@@ -66,7 +66,7 @@ either ladder and is almost always a mistake — change the size, not the glyph.
 
 | Ladder | xs | sm | md | lg |
 |---|---|---|---|---|
-| SOLO | 12 | 16 | 20 | 24 |
-| ADJACENT | 10 | 14 | 16 | 18 |
-| INDICATOR | 8 | 12 | 14 | 16 |
-| INSET | 12 | 14 | 18 | 22 |
+| SOLO | 16 | 16 | 20 | 24 |
+| ADJACENT | 14 | 16 | 16 | 18 |
+| INDICATOR | 12 | 12 | 14 | 16 |
+| INSET | 14 | 14 | 18 | 22 |

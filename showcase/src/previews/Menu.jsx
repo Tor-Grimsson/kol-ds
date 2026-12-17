@@ -51,7 +51,7 @@ export default function MenuPreview({ variant = 'rows', tone, align = 'start' })
   if (variant === 'long') return (
     <div className={`flex min-h-[380px] w-full items-start justify-center ${toneWrap(tone)}`}>
       <Menu align={align} rootClassName="flex w-[200px] min-w-0" items={ROWS}
-        trigger={({ open, props }) => <MenuTrigger open={open} size="lg" leading={<Avatar initial="K" size="24" />} chevron className="w-full min-w-0" {...props}>Kolkrabbi studio workspace, the long name</MenuTrigger>} />
+        trigger={({ open, props }) => <MenuTrigger open={open} size="md" leading={<Avatar initial="K" size="24" />} chevron className="w-full min-w-0" {...props}>Kolkrabbi studio workspace, the long name</MenuTrigger>} />
     </div>
   )
   if (variant === 'tall') return (
@@ -64,7 +64,7 @@ export default function MenuPreview({ variant = 'rows', tone, align = 'start' })
     <div className={`flex min-h-[380px] w-full items-start justify-center ${toneWrap(tone)}`}>
       <Menu align={align} minWidth={232} items={ROWS}
         head={<MenuHead avatar={<Avatar initial="K" size="md" />} label="Kolkrabbi" />}
-        trigger={({ open, props }) => <MenuTrigger open={open} size="lg" leading={<Avatar initial="K" size="24" ring />} chevron {...props}>Kolkrabbi</MenuTrigger>} />
+        trigger={({ open, props }) => <MenuTrigger open={open} size="md" leading={<Avatar initial="K" size="24" ring />} chevron {...props}>Kolkrabbi</MenuTrigger>} />
     </div>
   )
   return (

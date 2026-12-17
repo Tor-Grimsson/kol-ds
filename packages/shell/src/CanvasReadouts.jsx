@@ -1,29 +1,26 @@
+import { ButtonBase } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /* taxonomy-ok: atom — readout lines on the canvas: a glyph and a float type role, no box */
 
+const PRESS = 'inline-flex items-center border-0 bg-transparent p-0 text-oq-64 [--kol-press-hover-bg:transparent] [--kol-press-hover-fg:var(--kol-oq-96)]'
+
 /**
- * ZoomReadout — The canvas zoom with its menu and fit. The canvas zoom on the float chrome (float-everything W5 row 73, 2026-11-04): the value in
- * `kol-app-timecode` (oq-64) with a ▾ that opens the zoom menu, and ⤢ that fits the canvas. The exploration's
- * `Canvas zoom` (style-float--kol-ds-ui 9:8979).
+ * ZoomReadout — The canvas zoom, with a menu to pick one and a button to fit.
  *
- * @param {string}   value   the zoom, formatted ("58.3%")
- * @param {Function} onMenu  the ▾ press (the consumer owns the menu)
- * @param {Function} onFit   the ⤢ press
- * @param {string}   className
+ * @param {string} value  the zoom as it reads, "58.3%"
+ * @param {Function} [onMenu]  the value pressed; you open the menu. Unset, no arrow
+ * @param {Function} [onFit]  the fit button pressed. Unset, no button
+ * @param {string} [className]  on the wrapper
  */
 export function ZoomReadout({ value, onMenu, onFit, className = '' }) {
   return (
     <div className={`kol-zoom-readout inline-flex items-center gap-3 ${className}`.trim()}>
-      <button type="button" onClick={onMenu} aria-haspopup={onMenu ? 'menu' : undefined} className="kol-app-timecode text-oq-64 hover:text-oq-96 inline-flex items-center gap-3 bg-transparent border-0 p-0 cursor-pointer">
+      <ButtonBase onClick={onMenu} aria-haspopup={onMenu ? 'menu' : undefined} className={`${PRESS} kol-app-timecode gap-3`}>
         {value}
-        {onMenu && <IconLoader name="chevron-down" size="var(--kol-app-chev-sm)" className="text-oq-64" />}
-      </button>
-      {onFit && (
-        <button type="button" onClick={onFit} aria-label="Fit" className="inline-flex text-oq-64 hover:text-oq-96 bg-transparent border-0 p-0 cursor-pointer">
-          <IconLoader name="maximize" size={16} />
-        </button>
-      )}
+        {onMenu && <IconLoader name="chevron-down" size="var(--kol-app-chev-sm)" />}
+      </ButtonBase>
+      {onFit && <ButtonBase icon="maximize" onClick={onFit} aria-label="Fit" className={PRESS} />}
     </div>
   )
 }
@@ -50,17 +47,15 @@ export function SceneBreadcrumb({ icon = 'video', name, meta, className = '' }) 
 }
 
 /**
- * SelectionMeasure — The selection's outline, label and size. The selection's frame on the canvas (float-everything W5 row 76, 2026-11-04): a 1px outline on
- * oq-64 hugging `children` and its handles, the object's label above (`kol-app-label`) and the size cap under it
- * (`kol-app-ruler` on the `--kol-app-list-r` round). The exploration's `Selection measurement` (style-float--kol-ds-ui
- * 9:8594: outline + eight 6 handles centred on it); since 0.104.0 the outline is drawn (float-figma-review W3.5).
+ * SelectionMeasure — The outline around a selected object, with its name above and its size below.
  *
- * @param {number|string} width · {number|string} height  the cap's numbers ("754 × 771") — the measure: eight 6 handles
- *                         (corners + edge middles). Both unset, no cap — the selected row: four 4 corner handles
- *                         (the selected brief, style-float--kol-ds-ui 9:14340)
- * @param {string}   label     the object's name, above the frame
+ * With a size it has eight handles; without one, four small corners, as on a selected row.
+ *
+ * @param {number|string} [width]  the width in the size under the outline
+ * @param {number|string} [height]  the height in the size under the outline
+ * @param {string} [label]  the object's name, above the outline
  * @param {ReactNode} children  the selected thing
- * @param {string}   className
+ * @param {string} [className]  on the wrapper
  */
 export function SelectionMeasure({ width, height, label, children, className = '' }) {
   const measure = width != null || height != null

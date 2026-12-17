@@ -33,7 +33,7 @@ const num = (raw) => { const n = parseFloat(raw); return Number.isFinite(n) ? n 
 
 function Field({ value, onCommit, lead, icon, trailing, ...rest }) {
   const glued = trailing && value !== '' && value != null
-  return <Input size="sm" prefix={lead} iconLeft={icon} {...(glued ? {} : trailing ? { suffix: trailing } : {})}
+  return <Input size="xs" prefix={lead} iconLeft={icon} {...(glued ? {} : trailing ? { suffix: trailing } : {})}
     value={glued ? `${value}${trailing}` : value} onCommit={(text) => { const n = num(text); if (n != null) onCommit?.(n) }} className="w-full" hug {...rest} />
 }
 
@@ -55,7 +55,7 @@ function StyleEdit({ kind, style, families, picker, onChange, onDelete, onBack }
   const setText = (patch) => onChange(style.id, { value: { ...v, ...patch } })
   return (
     <div className="flex flex-col gap-2 px-4 pb-4" data-style-edit={style.name}>
-      <Input size="sm" aria-label="Style name" value={style.name} className="w-full" onCommit={(t) => { const n = String(t).trim(); if (n) onChange(style.id, { name: n }) }} />
+      <Input size="xs" aria-label="Style name" value={style.name} className="w-full" onCommit={(t) => { const n = String(t).trim(); if (n) onChange(style.id, { name: n }) }} />
       {kind === 'color' && (
         <ColorInputRow variant="joined" picker={picker} label="Style color"
           value={style.shown ?? style.color} resolved={style.shown}
@@ -65,10 +65,10 @@ function StyleEdit({ kind, style, families, picker, onChange, onDelete, onBack }
       {kind === 'text' && (
         <>
           <Dropdown fused={false} ariaLabel="Style font" className="w-full" value={v.family} options={families} onChange={(id) => setText({ family: id })} />
-          <FieldPair size="sm"
+          <FieldPair size="xs"
             first={<Field aria-label="Style size" lead="S" value={Math.round(v.size ?? 0)} onCommit={(n) => setText({ size: Math.max(1, Math.round(n)) })} />}
             second={<Field aria-label="Style weight" lead="W" value={Math.round(v.weight ?? 400)} onCommit={(n) => setText({ weight: Math.round(n) })} />} />
-          <FieldPair size="sm"
+          <FieldPair size="xs"
             first={<Field aria-label="Style line height" icon="line-height" trailing="%" value={Math.round((v.lineHeight ?? 1) * 100)} onCommit={(n) => setText({ lineHeight: Math.round(n) / 100 })} />}
             second={<Field aria-label="Style letter spacing" icon="letter-spacing" trailing="%" value={Math.round((v.tracking ?? 0) * 1000) / 10} onCommit={(n) => setText({ tracking: Math.round(n / 100 / 0.005) * 0.005 })} />} />
         </>

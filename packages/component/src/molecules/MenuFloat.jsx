@@ -12,21 +12,16 @@ const FLOAT_ROW = 'w-full justify-start kol-btn-float'
  * kol-shell re-exports both names) */
 
 /**
- * MenuFloatRows — The sheet's rows, wherever the sheet opens. the one list of 44px nav rows (mono-16, 22px glyphs,
- * the pill's rounding on each) that the phone bar's More sheet and Home's masthead button both draw
- * (user 2026-10-23: *"we could even make similar dropdown as we use in phone nav"*). The sheet's chrome is
- * `.kol-more-sheet` — the pill's ground and hairline, a 24px rounding, 8px pad — on whatever box holds the rows.
+ * MenuFloatRows — The large rows of a floating menu.
  *
- * @param {Array}    actions  `[{ label, icon?, avatar?, onPress, checked?, disabled? }]` — the page's own buttons, first. `avatar` (a picture
- *                            url — the account row) draws in the glyph's place. A row with `checked`
- *                            (a pick list — TransportPill's loop lengths) draws the 22px check, or keeps its space when false
- * @param {Array}    items    `[{ path, label, icon? }]` — destinations, after a divider's worth of nothing
- * @param {string}   active   the item path that is current
- * @param {Function} onPick   `(item | action) => void` — after the row's own press; the sheet closes here
- * @param {boolean}  itemsFirst  the destinations above the actions (PhoneNav's More, 2026-10-28: the whole nav, then the
- *                            page's buttons); Home's masthead button keeps actions first
- * @param {ElementType} iconComponent  icon renderer seam for the rows' `icon` names (default kol-icons `IconLoader`), as
- *                            AppHub's: it gets `{ name, size, className }`
+ * 44 high, an icon each. The card around them is `.kol-more-sheet`, or the caller's.
+ *
+ * @param {Array} [actions=[]] `[{ label, icon, avatar, onPress, checked, disabled, sub }]`; `sub` opens a level under MenuFloat
+ * @param {Array} [items=[]] `[{ path, label, icon }]`, the places to go
+ * @param {string} [active] the path that is current
+ * @param {Function} [onPick] `(row)` after the row's own press
+ * @param {boolean} [itemsFirst=false] the places above the actions
+ * @param {ElementType} [iconComponent] draws the icons in place of IconLoader
  */
 export default function MenuFloatRows({ actions = [], items = [], active, onPick, itemsFirst = false, iconComponent }) {
   const rowCls = 'w-full justify-start h-11 gap-3'
@@ -77,22 +72,16 @@ export default function MenuFloatRows({ actions = [], items = [], active, onPick
 const rowKey = (r) => r.id ?? r.path ?? r.label
 
 /**
- * MenuFloat — A float card with nested menu levels. A float's card with NESTED LEVELS (FloatsOwnItems, kol-fxr 2026-10-31 — *"does the float nav offer nested
- * menus"*). Wraps the card's first level (`children`, MenuFloatRows); a MenuFloatRows action with `sub` opens the next level, the same
- * row shape to any depth (`sub[].sub[].sub…`). How a level opens is one rule, by room:
- * - `beside` (the desk's `dock`) — a card of the same chrome beside its parent row, right of it, the bottom edges on one
- *   line, through the existing popover (`usePopover` + `PopoverPanel`, flips and shifts at the window's edge);
- * - else (every phone variant) — the level REPLACES the card's rows, under a Back row naming the parent.
- * A leaf runs its `onPress`, then `onLeaf(row)` closes every level (the caller closes the card — Escape and an outside press
- * are the card's, and closing it closes everything). Keys: ↑ ↓ move, → or Enter opens a level, ← goes back one.
+ * MenuFloat — A floating menu whose rows open more levels.
  *
- * @param {boolean}  beside     levels open beside their row (else they replace the card's rows)
- * @param {string}   cardClass  a beside level's chrome — the first card's classes
- * @param {Function} onLeaf     `(row) => void` — a nested leaf was picked (its `onPress` has run); close everything here
- * @param {ReactNode} [title]   the card's header — Header variant="property", the header every float Rail wears (the user
- *                              2026-11-12: *"why is it so hard TO USE THE SAME FUCKING HEADER"*); each opener passes the label of
- *                              the button that opened it. Unset, no header
- * @param {ReactNode} [titleActions]  the header's actions slot (RailTrigger's ×)
+ * Wraps MenuFloatRows. A row with `sub` opens the next level, to any depth: beside its row, or in place of the rows
+ * under a back row. Keys: the arrows move, ArrowRight or Enter opens a level, ArrowLeft goes back.
+ *
+ * @param {boolean} [beside=false] levels open beside their row, else in place of the rows
+ * @param {string} [cardClass] the card of a level that opens beside
+ * @param {Function} [onLeaf] `(row)` when a row with no level is picked; close the menu here
+ * @param {ReactNode} [title] a header over the rows
+ * @param {ReactNode} [titleActions] buttons in that header
  */
 export function MenuFloat({ beside = false, cardClass = '', onLeaf, title, titleActions, children }) {
   const [trail, setTrail] = useState([])

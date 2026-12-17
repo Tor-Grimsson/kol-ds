@@ -1,77 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "pnpm build",
-  "outputDirectory": "showcase/dist",
-  "redirects": [
-    {
-      "source": "/apps/notes-hub/:path*",
-      "destination": "/apps/layouts/app/notes",
-      "permanent": true
-    },
-    {
-      "source": "/apps/media-shell/:path*",
-      "destination": "/apps/layouts/app/media",
-      "permanent": true
-    },
-    {
-      "source": "/apps/site-hub/:path*",
-      "destination": "/apps/layouts/site/hub",
-      "permanent": true
-    },
-    {
-      "source": "/apps/studio-hub/:path*",
-      "destination": "/apps/layouts/app/studio",
-      "permanent": true
-    },
-    {
-      "source": "/apps/media-hub/:path*",
-      "destination": "/apps/layouts/app/media",
-      "permanent": true
-    },
-    {
-      "source": "/apps/note-hub/:path*",
-      "destination": "/apps/layouts/app/notes",
-      "permanent": true
-    },
-    {
-      "source": "/apps/rails/:path*",
-      "destination": "/apps/layouts/rails",
-      "permanent": true
-    },
-    {
-      "source": "/apps/markdown/:path*",
-      "destination": "/apps/tools/markdown",
-      "permanent": true
-    },
-    {
-      "source": "/apps/search/:path*",
-      "destination": "/apps/tools/search",
-      "permanent": true
-    },
-    {
-      "source": "/apps/growth/:path*",
-      "destination": "/apps/tools/growth",
-      "permanent": true
-    },
-    {
-      "source": "/apps/catalog/:path*",
-      "destination": "/apps/tools/catalog",
-      "permanent": true
-    }
-  ],
+  "outputDirectory": "apps/showcase/dist",
   "rewrites": [
-    {
-      "source": "/apps/layouts/(.*)",
-      "destination": "/apps/layouts/index.html"
-    },
-    {
-      "source": "/apps/tools/(.*)",
-      "destination": "/apps/tools/index.html"
-    },
-    {
-      "source": "/apps/metric/(.*)",
-      "destination": "/apps/metric/index.html"
-    },
     {
       "source": "/media/(.*)",
       "destination": "https://r2.kolkrabbi.io/$1"

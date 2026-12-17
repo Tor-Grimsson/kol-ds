@@ -19,7 +19,7 @@ const ChessAnalysisLayout = ({ chessData, overlayActions = null, panel = null, e
   return (
     <div className="flex h-dvh min-h-0 flex-col gap-3 pt-3">
       <div className="flex flex-shrink-0 items-center">
-        <Button tone="ghost" size="sm" iconLeft="grid" onClick={() => setArchiveOpen(true)}>
+        <Button variant="ghost" size="xs" iconLeft="grid" onClick={() => setArchiveOpen(true)}>
           Games
         </Button>
       </div>
@@ -32,7 +32,7 @@ const ChessAnalysisLayout = ({ chessData, overlayActions = null, panel = null, e
         <ModalShell variant="bordered" className="max-h-[88dvh] w-[min(1100px,calc(100vw-48px))] overflow-y-auto p-4 md:p-6">
           <div className="-mr-2 -mt-1 mb-2 flex items-center justify-end gap-2">
             {overlayActions}
-            <Button tone="ghost" size="sm" iconLeft="x" onClick={() => setArchiveOpen(false)}>
+            <Button variant="ghost" size="xs" iconLeft="x" onClick={() => setArchiveOpen(false)}>
               Close
             </Button>
           </div>

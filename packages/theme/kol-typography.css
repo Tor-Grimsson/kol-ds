@@ -17,66 +17,66 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "TG Rot Narrow";
-  src: url("/fonts/tg-typefaces/TGRotVF.woff2") format("woff2");
-  font-weight: 100 500;
-  font-stretch: 87.4%;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "TG Rot Narrow";
-  src: url("/fonts/tg-typefaces/TGRotItalicVF.woff2") format("woff2");
-  font-weight: 100 500;
-  font-stretch: 87.4%;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "TG Rot Narrow";
-  src: url("/fonts/tg-typefaces/TGRotVF.woff2") format("woff2");
-  font-weight: 700 900;
-  font-stretch: 87.4%;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "TG Rot Narrow";
-  src: url("/fonts/tg-typefaces/TGRotItalicVF.woff2") format("woff2");
-  font-weight: 700 900;
-  font-stretch: 87.4%;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "TG Rot Compact";
+  font-family: "TG Rot Condensed";
   src: url("/fonts/tg-typefaces/TGRotVF.woff2") format("woff2");
   font-weight: 100 900;
-  font-stretch: 112.6%;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "TG Rot Compact";
-  src: url("/fonts/tg-typefaces/TGRotItalicVF.woff2") format("woff2");
-  font-weight: 100 900;
-  font-stretch: 112.6%;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "TG Rot Tight";
-  src: url("/fonts/tg-typefaces/TGRotVF.woff2") format("woff2");
-  font-weight: 672 900;
   font-stretch: 64%;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "TG Rot Tight";
+  font-family: "TG Rot Condensed";
   src: url("/fonts/tg-typefaces/TGRotItalicVF.woff2") format("woff2");
-  font-weight: 672 900;
+  font-weight: 100 900;
   font-stretch: 64%;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TG Rot SemiCondensed";
+  src: url("/fonts/tg-typefaces/TGRotVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 82%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TG Rot SemiCondensed";
+  src: url("/fonts/tg-typefaces/TGRotItalicVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 82%;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TG Rot SemiExpanded";
+  src: url("/fonts/tg-typefaces/TGRotVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 136%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TG Rot SemiExpanded";
+  src: url("/fonts/tg-typefaces/TGRotItalicVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 136%;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TG Rot Expanded";
+  src: url("/fonts/tg-typefaces/TGRotVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 172%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TG Rot Expanded";
+  src: url("/fonts/tg-typefaces/TGRotItalicVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 172%;
   font-style: italic;
   font-display: swap;
 }
@@ -91,7 +91,7 @@
 }
 
 @font-face {
-  font-family: "Special Gothic Narrow";
+  font-family: "Special Gothic Condensed";
   src: url("/fonts/special-gothic/SpecialGothic-Variable.woff2") format("woff2");
   font-weight: 400 700;
   font-stretch: 75%;
@@ -99,18 +99,26 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Special Gothic Compact";
+  font-family: "Special Gothic SemiCondensed";
   src: url("/fonts/special-gothic/SpecialGothic-Variable.woff2") format("woff2");
   font-weight: 400 700;
-  font-stretch: 81.7%;
+  font-stretch: 87.5%;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Special Gothic Tight";
+  font-family: "Special Gothic SemiExpanded";
   src: url("/fonts/special-gothic/SpecialGothic-Variable.woff2") format("woff2");
-  font-weight: 400;
-  font-stretch: 75%;
+  font-weight: 400 700;
+  font-stretch: 112.5%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Special Gothic Expanded";
+  src: url("/fonts/special-gothic/SpecialGothic-Variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 125%;
   font-style: normal;
   font-display: swap;
 }
@@ -119,13 +127,21 @@
   --kol-font-family-sans:         'Inter', sans-serif;
   --kol-font-family-float:        var(--kol-font-family-sans);
   --kol-font-family-sans-neutral: 'Inter', sans-serif;
-  --kol-font-family-sans-narrow:  'TG Rot Narrow', 'TG Rot', sans-serif;
-  --kol-font-family-sans-compact: 'TG Rot Compact', 'TG Rot', sans-serif;
-  --kol-font-family-sans-tight:   'TG Rot Tight', 'TG Rot', sans-serif;
+  --kol-font-family-sans-condensed:      'TG Rot Condensed', 'TG Rot', sans-serif;
+  --kol-font-family-sans-semicondensed:  'TG Rot SemiCondensed', 'TG Rot', sans-serif;
+  --kol-font-family-sans-semiexpanded:   'TG Rot SemiExpanded', 'TG Rot', sans-serif;
+  --kol-font-family-sans-expanded:       'TG Rot Expanded', 'TG Rot', sans-serif;
   --kol-font-family-sans-set:     'TG Rot', sans-serif;
   /* @deprecated 2026-12-05 → --kol-font-family-sans-set */
   --kol-font-family-sans-gothic:  var(--kol-font-family-sans-set);
+  /* @deprecated 2026-12-16 → --kol-font-family-sans-semicondensed */
+  --kol-font-family-sans-narrow:  var(--kol-font-family-sans-semicondensed);
+  /* @deprecated 2026-12-16 → --kol-font-family-sans-set */
+  --kol-font-family-sans-compact: var(--kol-font-family-sans-set);
+  /* @deprecated 2026-12-16 → --kol-font-family-sans-condensed */
+  --kol-font-family-sans-tight:   var(--kol-font-family-sans-condensed);
 
+  --kol-text-display-weight: 700;
   --kol-text-display-01: 56px;
   --kol-text-display-02: 44px;
   --kol-text-display-03: 36px;
@@ -213,63 +229,63 @@
 }
 
 .kol-sans-display-01 {
-  font-family: var(--kol-font-family-sans-tight);
+  font-family: var(--kol-font-family-sans-condensed);
   font-size: var(--kol-text-display-01);
   line-height: 100%;
-  font-weight: 500;
+  font-weight: var(--kol-text-display-weight);
 }
 
 .kol-sans-display-02 {
-  font-family: var(--kol-font-family-sans-tight);
+  font-family: var(--kol-font-family-sans-condensed);
   font-size: var(--kol-text-display-02);
   line-height: 100%;
-  font-weight: 500;
+  font-weight: var(--kol-text-display-weight);
 }
 
 .kol-sans-display-03 {
-  font-family: var(--kol-font-family-sans-tight);
+  font-family: var(--kol-font-family-sans-condensed);
   font-size: var(--kol-text-display-03);
   line-height: 100%;
-  font-weight: 500;
+  font-weight: var(--kol-text-display-weight);
 }
 
 .kol-sans-display-04 {
-  font-family: var(--kol-font-family-sans-tight);
+  font-family: var(--kol-font-family-sans-condensed);
   font-size: var(--kol-text-display-04);
   line-height: 100%;
-  font-weight: 500;
+  font-weight: var(--kol-text-display-weight);
 }
 
 .kol-sans-heading-01 {
-  font-family: var(--kol-font-family-sans-narrow);
+  font-family: var(--kol-font-family-sans-semicondensed);
   font-size: var(--kol-text-heading-01);
   line-height: 110%;
   font-weight: 500;
 }
 
 .kol-sans-heading-02 {
-  font-family: var(--kol-font-family-sans-narrow);
+  font-family: var(--kol-font-family-sans-semicondensed);
   font-size: var(--kol-text-heading-02);
   line-height: 110%;
   font-weight: 500;
 }
 
 .kol-sans-heading-03 {
-  font-family: var(--kol-font-family-sans-compact);
+  font-family: var(--kol-font-family-sans-set);
   font-size: var(--kol-text-heading-03);
   line-height: 120%;
   font-weight: 500;
 }
 
 .kol-sans-heading-04 {
-  font-family: var(--kol-font-family-sans-compact);
+  font-family: var(--kol-font-family-sans-set);
   font-size: var(--kol-text-heading-04);
   line-height: 120%;
   font-weight: 500;
 }
 
 .kol-sans-heading-05 {
-  font-family: var(--kol-font-family-sans-compact);
+  font-family: var(--kol-font-family-sans-set);
   font-size: var(--kol-text-heading-05);
   line-height: 125%;
   font-weight: 500;
@@ -324,7 +340,7 @@
 }
 
 .kol-prose-display {
-  font-family: var(--kol-font-family-sans-narrow);
+  font-family: var(--kol-font-family-sans-semicondensed);
   font-size: var(--kol-ramp-size-h1);
   font-weight: 500;
   line-height: var(--kol-ramp-line-height-h1);
@@ -334,7 +350,7 @@
 }
 
 .kol-prose-display-md {
-  font-family: var(--kol-font-family-sans-narrow);
+  font-family: var(--kol-font-family-sans-semicondensed);
   font-size: var(--kol-ramp-size-h2);
   font-weight: 500;
   line-height: var(--kol-ramp-line-height-h2);
@@ -344,7 +360,7 @@
 }
 
 .kol-prose-title {
-  font-family: var(--kol-font-family-sans-narrow);
+  font-family: var(--kol-font-family-sans-semicondensed);
   font-size: var(--kol-ramp-size-h2);
   font-weight: 500;
   line-height: var(--kol-ramp-line-height-h2);
@@ -360,7 +376,7 @@
 }
 
 .kol-prose-lede {
-  font-family: var(--kol-font-family-sans-compact);
+  font-family: var(--kol-font-family-sans-set);
   font-size: var(--kol-ramp-size-t1);
   font-weight: 400;
   line-height: var(--kol-ramp-line-height-t1);
@@ -370,7 +386,7 @@
 }
 
 .kol-prose-tagline {
-  font-family: var(--kol-font-family-sans-narrow);
+  font-family: var(--kol-font-family-sans-semicondensed);
   font-size: var(--kol-ramp-size-l5);
   font-weight: 500;
   line-height: var(--kol-ramp-line-height-l5);
@@ -390,12 +406,12 @@
   color: var(--kol-fg-emphasis);
 }
 
-.kol-prose h1 { font-family: var(--kol-font-family-sans-narrow);  font-size: var(--kol-ramp-size-h2); line-height: var(--kol-ramp-line-height-h2); margin: 0 0 24px; }
-.kol-prose h2 { font-family: var(--kol-font-family-sans-compact); font-weight: 400; font-size: var(--kol-ramp-size-h5); line-height: var(--kol-ramp-line-height-h5); margin: 56px 0 16px; }
-.kol-prose h3 { font-family: var(--kol-font-family-sans-compact); font-weight: 400; font-size: var(--kol-ramp-size-l1); line-height: var(--kol-ramp-line-height-l1); margin: 40px 0 12px; }
-.kol-prose h4 { font-family: var(--kol-font-family-sans-compact); font-weight: 400; font-size: var(--kol-ramp-size-t2); line-height: var(--kol-ramp-line-height-t2); margin: 32px 0  8px; }
-.kol-prose h5 { font-family: var(--kol-font-family-sans-compact); font-weight: 500; font-size: var(--kol-ramp-size-t4); line-height: var(--kol-ramp-line-height-t4); margin: 24px 0  6px; }
-.kol-prose h6 { font-family: var(--kol-font-family-sans-compact); font-weight: 500; font-size: var(--kol-ramp-size-t4); line-height: var(--kol-ramp-line-height-t4); margin: 24px 0  6px; text-transform: uppercase; letter-spacing: calc(0.04em + var(--kol-tracking-16, 0px)); }
+.kol-prose h1 { font-family: var(--kol-font-family-sans-semicondensed);  font-size: var(--kol-ramp-size-h2); line-height: var(--kol-ramp-line-height-h2); margin: 0 0 24px; }
+.kol-prose h2 { font-family: var(--kol-font-family-sans-set); font-weight: 400; font-size: var(--kol-ramp-size-h5); line-height: var(--kol-ramp-line-height-h5); margin: 56px 0 16px; }
+.kol-prose h3 { font-family: var(--kol-font-family-sans-set); font-weight: 400; font-size: var(--kol-ramp-size-l1); line-height: var(--kol-ramp-line-height-l1); margin: 40px 0 12px; }
+.kol-prose h4 { font-family: var(--kol-font-family-sans-set); font-weight: 400; font-size: var(--kol-ramp-size-t2); line-height: var(--kol-ramp-line-height-t2); margin: 32px 0  8px; }
+.kol-prose h5 { font-family: var(--kol-font-family-sans-set); font-weight: 500; font-size: var(--kol-ramp-size-t4); line-height: var(--kol-ramp-line-height-t4); margin: 24px 0  6px; }
+.kol-prose h6 { font-family: var(--kol-font-family-sans-set); font-weight: 500; font-size: var(--kol-ramp-size-t4); line-height: var(--kol-ramp-line-height-t4); margin: 24px 0  6px; text-transform: uppercase; letter-spacing: calc(0.04em + var(--kol-tracking-16, 0px)); }
 @media (min-width: 768px)  { .kol-prose h1 { font-size: var(--kol-ramp-size-h1); line-height: var(--kol-ramp-line-height-h1); } }
 @media (min-width: 1280px) { .kol-prose h1 { font-size: var(--kol-ramp-size-d6); line-height: var(--kol-ramp-line-height-d6); } }
 
@@ -442,12 +458,10 @@
 .kol-sheet {
   --bg: var(--kol-surface-primary); --surface: var(--kol-surface-primary); --ink: var(--kol-surface-on-primary);
   --muted: var(--kol-fg-64); --line: var(--kol-fg-12); --soft: var(--kol-fg-04);
-  --accent: var(--kol-color-orange-300); --note: var(--ui-error);
+  --accent: var(--kol-accent-primary); --note: var(--ui-error);
   --edge: 724px;
   --display: var(--kol-font-family-sans); --body: 'Public Sans', var(--kol-font-family-sans); --mono: var(--kol-font-family-mono);
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .kol-sheet { --accent: var(--kol-color-yellow-300); } }
-:root[data-theme="dark"] .kol-sheet { --accent: var(--kol-color-yellow-300); }
 .kol-sheet{padding:16px 0 28px;min-width:0;color:var(--ink);font-family:var(--body);font-size:var(--kol-ramp-size-t4);line-height:var(--kol-ramp-line-height-t4)}
 .kol-sheet h1,.kol-sheet h2,.kol-sheet h3,.kol-sheet h4{font-family:var(--display);text-wrap:balance;letter-spacing:-.005em;font-weight:700}
 .kol-sheet h4{line-height:1.2}
@@ -600,11 +614,11 @@
   --font-display: var(--kol-font-family-sans-set);
   --font-text:    var(--kol-font-family-sans-set);
   --font-serif:   var(--kol-font-family-sans-set);
-  --font-narrow:  var(--kol-font-family-sans-narrow);
+  --font-narrow:  var(--kol-font-family-sans-semicondensed);
 }
 
 .kol-segment-title {
-  font-family: var(--kol-font-family-sans-compact);
+  font-family: var(--kol-font-family-sans-set);
   font-weight: 500;
   color: var(--kol-fg-emphasis);
 }

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
-import ButtonGroup from '../molecules/ButtonGroup.jsx'
+import ToggleGroup from '../molecules/ToggleGroup.jsx'
 import ColorInputRow from '../molecules/ColorInputRow.jsx'
 import DividerLabel from '../molecules/DividerLabel.jsx'
 import Dropdown from '../molecules/Dropdown.jsx'
@@ -35,7 +35,7 @@ const OFF_ON = [{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }]
 const OffOn = ({ on, onChange }) => <TabsRow variant="track" className="w-full" tabs={OFF_ON} value={on ? 'on' : 'off'} onChange={(v) => onChange(v === 'on')} />
 const num = (raw) => { const n = parseFloat(raw); return Number.isFinite(n) ? n : null }
 const Field = ({ value, onCommit, icon, ...rest }) => (
-  <Input size="sm" iconLeft={icon} value={value} onCommit={(text) => { const n = num(text); if (n != null) onCommit?.(n) }} className="w-full" hug {...rest} />
+  <Input size="xs" iconLeft={icon} value={value} onCommit={(text) => { const n = num(text); if (n != null) onCommit?.(n) }} className="w-full" hug {...rest} />
 )
 
 const Row = ({ label, off, tip, stacked, children }) => {
@@ -106,8 +106,8 @@ function Basics({ layer, set, cases, onMore }) {
   return (
     <>
       <Row label="Alignment">
-        <ButtonGroup layout="joined" variant="icons" className="w-full" options={[['left', 'text-align-left', 'Align text left'], ['center', 'text-align-center', 'Center text'], ['right', 'text-align-right', 'Align text right'], ['justify', 'text-justify-all', 'Justify text']]
-          .map(([v, icon, label]) => ({ icon, ariaLabel: label, pressed: align === v, onPress: () => set('textAlign', v) }))} />
+        <ToggleGroup ariaLabel="Alignment" className="w-full" value={align} onChange={(v) => set('textAlign', v)} options={[['left', 'text-align-left', 'Align text left'], ['center', 'text-align-center', 'Center text'], ['right', 'text-align-right', 'Align text right'], ['justify', 'text-justify-all', 'Justify text']]
+          .map(([v, icon, label]) => ({ value: v, icon, ariaLabel: label }))} />
       </Row>
       <Row label="Decoration">
         <span className="flex w-full min-w-0 items-center gap-1">

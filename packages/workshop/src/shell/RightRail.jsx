@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { useScrollFade } from '@kolkrabbi/kol-component'
 import { getTagColor } from '@kolkrabbi/kol-markdown'
 import { useLocation } from 'react-router-dom'
 import RailSection from './RailSection.jsx'
@@ -66,6 +67,9 @@ const hueOf = (tag) => { const c = getTagColor(tag); return c === 'dark' ? undef
  * @param {Function} renderTag    (tag) => node — the chip renderer, injected so
  *                                this package does not reach into kol-component
  * @param {Function} onTagClick   (tag) => void
+ * @param {string}   [title]      the first category's name (default `This page`)
+ * @param {boolean}  [links=true] `false` drops the Links category, Pin with it (a public site's rail, 2026-12-16)
+ * @param {ReactNode} [footer]    a block that stays at the rail's foot; the lists above it scroll and fade
  */
 const PINS_KEY = 'kol-rail-pins'
 const readPins = () => {
@@ -86,8 +90,13 @@ export default function RightRail({
   onTagClick,
   tagsHref,
   icon: IconComponent,
+  title = 'This page',
+  links = true,
+  footer,
 }) {
   const [collapsed, setCollapsed] = useState({})
+  const list = useRef(null)
+  useScrollFade(list, Boolean(footer))
 
   const { pathname } = useLocation()
   const [pins, setPins] = useState(readPins)
@@ -132,8 +141,9 @@ export default function RightRail({
   )
 
   return (
-    <div className="shell-rail-stack">
-      <RailSection level={1} label="This page" count={toc.length}>
+    <>
+    <div ref={list} className={`shell-rail-stack${footer ? ' shell-sidebar-sticky kol-scroll-fade min-h-0 flex-1 overflow-y-auto overscroll-contain' : ''}`}>
+      <RailSection level={1} label={title} count={toc.length}>
         <div className="shell-rail-stack-inner shell-rail-toc-list">
           {group('toc', 'Contents', toc.length,
             toc.map((h) => (
@@ -145,7 +155,7 @@ export default function RightRail({
         </div>
       </RailSection>
 
-      <RailSection level={1} label="Links" count={pins.length + allActions.length + related.length}>
+      {links && <RailSection level={1} label="Links" count={pins.length + allActions.length + related.length}>
         <div className="shell-rail-stack-inner">
           {group('pinned', 'Pinned', pins.length,
             pins.map((p) => (
@@ -169,7 +179,7 @@ export default function RightRail({
             ))
           )}
         </div>
-      </RailSection>
+      </RailSection>}
 
       {(tagViews.length > 0 || tags.length > 0) && (
         <RailSection level={1} label="Tags" count={tags.length}>
@@ -196,5 +206,7 @@ export default function RightRail({
         </RailSection>
       )}
     </div>
+    {footer && <div className="shell-rail-footer shrink-0">{footer}</div>}
+    </>
   )
 }

@@ -3,7 +3,7 @@ title: Color lookup
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-12-06
+updated: 2026-12-16
 verified: 2026-09-03
 description: Every color value in the system
 aliases:
@@ -11,9 +11,9 @@ aliases:
   - colors-lookup
   - color-values
 sources:
+  - packages/theme/kol-color-bases.css
   - packages/theme/kol-base-tokens.css
   - packages/theme/kol-color.css
-  - packages/framework/kol-brand-color.css
 tags:
   - domain/tokens
   - domain/color
@@ -36,24 +36,18 @@ neutral ink at a strength rather than colour.
 
 | Token | Dark | Light |
 |---|---|---|
-| `--kol-surface-primary` | `var(--kol-neutral-076)` | `var(--kol-neutral-980)` |
-| `--kol-surface-on-primary` | `var(--kol-neutral-980)` | `var(--kol-neutral-076)` |
-| `--kol-surface-secondary` | `var(--kol-neutral-106)` | `var(--kol-neutral-949)` |
-| `--kol-surface-on-secondary` | `var(--kol-neutral-973)` | `var(--kol-neutral-106)` |
-| `--kol-surface-tertiary` | `var(--kol-color-black)` | `var(--kol-color-ab-white)` |
-| `--kol-surface-on-tertiary` | `var(--kol-color-ab-white)` | `var(--kol-color-black)` |
-| `--kol-surface-sunken` | `var(--kol-oq-ab-96)` | `var(--kol-oq-ab-100)` |
-| `--kol-surface-secondary-hover` | `var(--kol-surface-sunken)` | `rgb(from var(--kol-surface-secondary) calc(r - 8) calc(g - 8) calc(b - 8))` |
-| `--kol-surface-secondary-press` | `rgb(from var(--kol-surface-sunken) calc(r - 8) calc(g - 8) calc(b - 8))` | `rgb(from var(--kol-surface-secondary) calc(r - 16) calc(g - 16) calc(b - 16))` |
-| `--kol-surface-inverse` | `var(--kol-color-white)` | `var(--kol-color-black)` |
-| `--kol-surface-on-inverse` | `var(--kol-color-black)` | `var(--kol-color-white)` |
-| `--kol-surface-secondary-inverse` | `var(--kol-neutral-878)` | `var(--kol-neutral-129)` |
-| `--kol-surface-tertiary-inverse` | `var(--kol-neutral-839)` | `var(--kol-neutral-259)` |
-| `--kol-surface-contrast` | `var(--kol-neutral-045)` | `var(--kol-neutral-949)` |
-| `--kol-surface-support-split` | `var(--kol-neutral-137)` | `var(--kol-neutral-933)` |
-| `--kol-surface-support-split-inverse` | `var(--kol-neutral-933)` | `var(--kol-neutral-137)` |
-| `--kol-surface-ab-split` | `var(--kol-color-ab-black)` | `var(--kol-color-ab-white)` |
-| `--kol-surface-ab-split-inverse` | `var(--kol-color-ab-white)` | `var(--kol-color-ab-black)` |
+| `--kol-surface-primary` | `#121215` | `#fafafa` |
+| `--kol-surface-on-primary` | `#fafafa` | `#121215` |
+| `--kol-surface-secondary` | `#19191d` | `#f2f2f2` |
+| `--kol-surface-on-secondary` | `#fafafa` | `#19191d` |
+| `--kol-surface-tertiary` | `#0b0b0c` | `#ffffff` |
+| `--kol-surface-on-tertiary` | `#ffffff` | `#0b0b0c` |
+| `--kol-surface-sunken` | `var(--kol-oq-ab-96)` | `var(--kol-surface-ab-split)` |
+| `--kol-surface-deep` | `var(--kol-surface-sunken)` | `var(--kol-surface-sunken)` |
+| `--kol-surface-inverse` | `#fafafa` | `#0b0b0c` |
+| `--kol-surface-on-inverse` | `#0b0b0c` | `#fafafa` |
+| `--kol-surface-contrast` | `#0b0b0c` | `#f2f2f2` |
+| `--kol-surface-ab-split` | `#000000` | `#ffffff` |
 
 ## Absolutes
 
@@ -65,34 +59,106 @@ theme's own near-white and near-black.
 | `--kol-color-ab-white` | `#ffffff` | theme-invariant |
 | `--kol-color-ab-black` | `#000000` | theme-invariant |
 
+## Bases
+
+Every theme colour names one of these (`kol-color-bases.css`).
+
+| Token | Value |
+|---|---|
+| `--kol-base-default-grey-1000` | `#ffffff` |
+| `--kol-base-default-grey-985` | `#fafafa` |
+| `--kol-base-default-grey-961` | `#f2f2f2` |
+| `--kol-base-default-grey-805` | `#bfbfbf` |
+| `--kol-base-default-grey-569` | `#667799` |
+| `--kol-base-default-grey-215` | `#19191d` |
+| `--kol-base-default-grey-184` | `#121215` |
+| `--kol-base-default-grey-150` | `#0b0b0c` |
+| `--kol-base-default-grey-000` | `#000000` |
+| `--kol-base-default-blue-851` | `#c8caf4` |
+| `--kol-base-default-blue-670` | `#0d99ff` |
+| `--kol-base-default-blue-627` | `#0c8ce9` |
+| `--kol-base-default-blue-546` | `#2563eb` |
+| `--kol-base-default-blue-470` | `#3740d3` |
+| `--kol-base-default-green-904` | `#d4e6cb` |
+| `--kol-base-default-green-656` | `#66a44c` |
+| `--kol-base-default-green-627` | `#16a34a` |
+| `--kol-base-default-red-871` | `#f0caca` |
+| `--kol-base-default-red-585` | `#ce4646` |
+| `--kol-base-default-red-577` | `#dc2626` |
+| `--kol-base-default-yellow-912` | `#ffe32e` |
+| `--kol-base-default-yellow-860` | `#d0d79d` |
+| `--kol-base-default-yellow-640` | `#b88003` |
+| `--kol-base-default-orange-907` | `#f5ddb3` |
+| `--kol-base-default-orange-684` | `#db8000` |
+| `--kol-base-default-teal-914` | `#d0e8e9` |
+| `--kol-base-default-teal-654` | `#49a0a2` |
+| `--kol-base-default-purple-871` | `#e0c8ff` |
+| `--kol-base-default-purple-579` | `#9437ff` |
+| `--kol-base-default-brown-610` | `#a67a33` |
+| `--kol-base-default-magenta-703` | `#fa5cab` |
+| `--kol-base-kolbox-grey-1000` | `#ffffff` |
+| `--kol-base-kolbox-grey-961` | `#f2f2f2` |
+| `--kol-base-kolbox-grey-949` | `#eeeeee` |
+| `--kol-base-kolbox-grey-925` | `#e6e6e6` |
+| `--kol-base-kolbox-grey-894` | `#ebdbb2` |
+| `--kol-base-kolbox-grey-876` | `#d6d6d6` |
+| `--kol-base-kolbox-grey-814` | `#c2c2c2` |
+| `--kol-base-kolbox-grey-764` | `#b2b2b2` |
+| `--kol-base-kolbox-grey-650` | `#8f8f8f` |
+| `--kol-base-kolbox-grey-619` | `#928374` |
+| `--kol-base-kolbox-grey-617` | `#858585` |
+| `--kol-base-kolbox-grey-535` | `#6d6d6d` |
+| `--kol-base-kolbox-grey-475` | `#5c5c5c` |
+| `--kol-base-kolbox-grey-387` | `#444444` |
+| `--kol-base-kolbox-grey-345` | `#393939` |
+| `--kol-base-kolbox-grey-277` | `#282828` |
+| `--kol-base-kolbox-grey-248` | `#212121` |
+| `--kol-base-kolbox-grey-235` | `#1e1e1e` |
+| `--kol-base-kolbox-grey-200` | `#161616` |
+| `--kol-base-kolbox-grey-168` | `#0f0f0f` |
+| `--kol-base-kolbox-grey-000` | `#000000` |
+| `--kol-base-kolbox-blue-670` | `#0d99ff` |
+| `--kol-base-kolbox-blue-627` | `#0c8ce9` |
+| `--kol-base-kolbox-green-765` | `#b8bb26` |
+| `--kol-base-kolbox-green-546` | `#79740e` |
+| `--kol-base-kolbox-red-660` | `#fb4934` |
+| `--kol-base-kolbox-red-437` | `#9d0006` |
+| `--kol-base-kolbox-yellow-832` | `#fabd2f` |
+| `--kol-base-kolbox-yellow-618` | `#b57614` |
+| `--kol-base-kolbox-orange-731` | `#fe8019` |
+| `--kol-base-kolbox-orange-513` | `#af3a03` |
+| `--kol-base-kolbox-teal-756` | `#8ec07c` |
+| `--kol-base-kolbox-teal-534` | `#427b58` |
+| `--kol-base-kolbox-purple-705` | `#d3869b` |
+| `--kol-base-kolbox-purple-489` | `#8f3f71` |
+| `--kol-base-folio-grey-982` | `#faf9f5` |
+| `--kol-base-folio-grey-939` | `#ecebe3` |
+| `--kol-base-folio-grey-872` | `#d4d6cc` |
+| `--kol-base-folio-grey-723` | `#a4a79c` |
+| `--kol-base-folio-grey-560` | `#73766d` |
+| `--kol-base-folio-grey-361` | `#3b3f35` |
+| `--kol-base-folio-grey-275` | `#262922` |
+| `--kol-base-folio-grey-227` | `#1b1d19` |
+| `--kol-base-folio-green-752` | `#a1b4a8` |
+| `--kol-base-folio-green-448` | `#365f49` |
+
 ## Accents
 
-Bound by `kol-brand-color.css`. Without it the DS is brand-neutral and the
-accent falls back to surface ink.
+The default theme's one accent, in `kol-color.css`.
 
 | Token | Resolves to |
 |---|---|
-| `--kol-accent-primary` | `var(--kol-color-yellow-300)` |
-| `--kol-accent-on-primary` | `var(--kol-color-blue-400)` |
-| `--kol-accent-primary-strong` | `var(--kol-color-yellow-400)` |
-| `--kol-accent-secondary` | `var(--kol-color-red-200)` |
-| `--kol-accent-on-secondary` | `var(--kol-color-cream-100)` |
+| `--kol-accent-primary` | `#0d99ff` |
+| `--kol-accent-on-primary` | `#ffffff` |
+| `--kol-accent-primary-strong` | `color-mix(in srgb, var(--kol-accent-primary) 80%, var(--kol-surface-primary))` |
+| `--kol-accent-tint` | `color-mix(in srgb, var(--kol-accent-primary) 25%, transparent)` |
+| `--kol-accent-tint-soft` | `color-mix(in srgb, var(--kol-accent-primary) 15%, transparent)` |
 
 ## State
 
 | Token | Dark | Light |
 |---|---|---|
-| `--ui-error` | `#F87171` | `#B91C1C` |
-| `--ui-warning` | `#FACC15` | `#EAB308` |
-| `--ui-info` | `#60A5FA` | `#1D4ED8` |
-| `--ui-success` | `#3DD68C` | `#15803D` |
-
-## Ramps
-
-| Stop | Yellow | Red | Blue | Orange | Teal | Green | Purple | Cream |
-|---|---|---|---|---|---|---|---|---|
-| 100 | `#FFEA57` | `#CC7762` | `#497DA2` | `#F5CF81` | `#9BCCCD` | `#A8CBA0` | `#B9A8D6` | `#FAF7F0` |
-| 200 | `#FFDF43` | `#AD5038` | `#3F6485` | `#E3A054` | `#6FB6B7` | `#7FB073` | `#9179B8` | `#F5F0E6` |
-| 300 | `#FFCF33` | `#913F2B` | `#314152` | `#DF760B` | `#49A0A2` | `#4C9A5F` | `#6B4E9E` | `#F5EBD8` |
-| 400 | `#FFBC1F` | `#662C1E` | `#222D3D` | `#A54209` | `#387E7F` | `#37733F` | `#4E3873` | `#F0E0C0` |
-| 500 | `#FFA113` | `#522418` | `#181F29` | `#7C2900` | `#275A5B` | `#285229` | `#38285A` | `#EBD5A9` |
+| `--ui-error` | `—` | `#dc2626` |
+| `--ui-warning` | `—` | `#b88003` |
+| `--ui-info` | `—` | `#2563eb` |
+| `--ui-success` | `—` | `#16a34a` |

@@ -2,23 +2,24 @@ import { Fragment, createContext, useContext, useEffect, useLayoutEffect, useMem
 import { createPortal } from 'react-dom'
 import { registerCredentialedOrigin } from '../utilities/credentials.js'
 import formatSize from '../utilities/formatSize.js'
-import { ROW_HEIGHT, ROW_FILL } from '../molecules/OptionRow.jsx'
-import { glyphSize, INSET } from '../hooks/glyphLadders.js'
+import { INSET } from '../hooks/glyphLadders.js'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
 import ButtonGroup from '../molecules/ButtonGroup.jsx'
 import Divider from '../atoms/Divider.jsx'
 import Input from '../atoms/Input.jsx'
 import Tag from '../atoms/Tag.jsx'
+import Toggle from '../atoms/Toggle.jsx'
 import IconFrame from '../atoms/IconFrame.jsx'
 import CloseButton from '../molecules/CloseButton.jsx'
 import ActionButton from '../molecules/ActionButton.jsx'
 import SizeOrDownload from '../atoms/SizeOrDownload.jsx'
-import ToggleCheckbox from '../atoms/ToggleCheckbox.jsx'
-import ViewToggle from '../atoms/ViewToggle.jsx'
+import Checkbox from '../atoms/Checkbox.jsx'
+import ToggleGroup from '../molecules/ToggleGroup.jsx'
 import ContentCard from '../molecules/ContentCard.jsx'
 import MediaTile from '../molecules/MediaTile.jsx'
-import RowMenuButton from '../molecules/RowMenuButton.jsx'
+import FileRowLine from '../molecules/FileRow.jsx'
+import FolderCount from '../molecules/FolderCount.jsx'
 import ContentRow from '../molecules/ContentRow.jsx'
 import Breadcrumb from '../molecules/Breadcrumb.jsx'
 import SortControls from '../molecules/SortControls.jsx'
@@ -147,7 +148,7 @@ export function SizeFold({ label = 'Row size', children }) {
       <div className={`overflow-hidden transition-[max-width] duration-150 ease-out ${out ? 'max-w-40' : 'max-w-0'}`} aria-hidden={!out || undefined} inert={!out || undefined}>
         {children}
       </div>
-      <Button size="sm" iconOnly="settings-sliders" tone="ghost" aria-label={label} aria-expanded={out} onClick={() => setOut((o) => !o)} />
+      <Button size="xs" iconOnly="settings-sliders" variant="ghost" aria-label={label} aria-expanded={out} onClick={() => setOut((o) => !o)} />
     </div>
   )
 }
@@ -306,7 +307,7 @@ function FolderRow({ name, icon = 'folder', onClick, onDoubleClick, depth = 0, e
   const [over, setOver] = useState(false)
   const size = useContext(RowSize)
   const takesFiles = (e) => dropFiles && isFileDrag(e)
-  const hitDrag = drag ? { draggable: true, onDragStart: (e) => { e.stopPropagation(); drag.onDragStart(e, drag.path) } } : {}
+  const hitDrag = drag ? { draggable: true, onDragStart: (e) => { e.stopPropagation(); drag.onDragStart(e, drag.path) } } : undefined
   const dropProps = drag || dropFiles ? {
     onDragOver: (e) => { if (takesFiles(e) || (drag && !isFileDrag(e) && drag.canDrop(drag.path))) { e.preventDefault(); setOver(true) } },
     onDragLeave: () => setOver(false),
@@ -319,27 +320,11 @@ function FolderRow({ name, icon = 'folder', onClick, onDoubleClick, depth = 0, e
     },
   } : {}
   return (
-    <li onContextMenu={onContextMenu} {...dropProps} data-marquee-key={markKey} data-hit-zone data-drop-over={over || undefined} className={`kol-column-browser-row flex items-center gap-3 border border-transparent px-3 ${ROW_HEIGHT[size]} transition-colors${selected ? ` is-selected ${ROW_FILL.selected}` : ''}${current ? ' is-current' : ''}${current && !selected ? ` ${ROW_FILL.trail}` : ''}`} style={{ paddingLeft: depth * 20 + 12 }} onClick={onClick} onDoubleClick={onDoubleClick}>
-      {onToggle ? (
-        <button type="button" aria-label={expanded ? `Collapse ${name}` : `Expand ${name}`} aria-expanded={!!expanded}
-          onClick={(e) => { e.stopPropagation(); onToggle() }}
-          className="w-4 h-4 shrink-0 flex items-center justify-center text-oq-32 hover:text-fg-default transition-transform"
-          style={{ transform: expanded ? 'rotate(90deg)' : 'none' }}>
-          <IconLoader name="chevron-right" size={12} />
-        </button>
-      ) : <span className="w-4 shrink-0" />}
-      <span data-hit {...hitDrag} className="kol-row-hit flex items-center gap-3 min-w-0">
-        <span className={`shrink-0 flex items-center justify-center${selected ? '' : ' text-oq-48'}`}><IconLoader name={icon} size={glyphSize(size)} /></span>
-        <span className={`kol-item-name min-w-0 truncate${selected ? '' : ' text-fg-default'}`}>{name.replace(/\/$/, '')}</span>
-      </span>
-      <span className="flex-1" />
-      {cols && <>
-        {cols.tags != null && <span className="shrink-0" style={{ width: cols.tags }} />}
-        <span className={`kol-item-name ${selected ? "opacity-60" : "text-meta"} shrink-0 truncate`} style={{ width: cols.date }}>{meta}</span>
-        <span className={`kol-item-name ${selected ? "opacity-60" : "text-subtle"} shrink-0 truncate`} style={{ width: cols.size }}>—</span>
-      </>}
-      <RowMenuButton onOpen={onContextMenu} className="-my-1 -mr-1" />
-    </li>
+    <FileRowLine {...dropProps} data-drop-over={over || undefined} folder name={name.replace(/\/$/, '')} icon={icon === 'folder' ? 'folder-solid' : icon} size={size} depth={depth}
+      expanded={expanded} onToggle={onToggle} selected={selected} current={current} markKey={markKey} hit={hitDrag}
+      columns={cols && [...(cols.tags != null ? [{ text: '', width: cols.tags }] : []), { text: meta, width: cols.date }, { text: '—', width: cols.size }]}
+      onClick={onClick} onDoubleClick={onDoubleClick} onContextMenu={onContextMenu}
+      className={`kol-column-browser-row${selected ? ' is-selected' : ''}`} />
   )
 }
 
@@ -389,24 +374,13 @@ function RowSubtree({ level, depth, rowLevel, expanded, onToggle, onOpenFolder, 
 
 function FileRow({ o, onClick, onDoubleClick, depth = 0, formatDate, thumb, cols, onContextMenu, drag, selected, markKey }) {
   const size = useContext(RowSize)
-  const dragProps = drag ? { draggable: true, onDragStart: (e) => { e.stopPropagation(); drag.onDragStart(e, o.key) } } : {}
+  const hitDrag = drag ? { draggable: true, onDragStart: (e) => { e.stopPropagation(); drag.onDragStart(e, o.key) } } : undefined
   return (
-    <li onContextMenu={onContextMenu} data-marquee-key={markKey ?? o.key} data-hit-zone className={`kol-column-browser-row flex items-center gap-3 border border-transparent px-3 ${ROW_HEIGHT[size]} transition-colors${selected ? ` is-selected ${ROW_FILL.selected}` : ''}`} style={{ paddingLeft: depth * 20 + 12 }} onClick={onClick} onDoubleClick={onDoubleClick}>
-      <span className="w-4 shrink-0" />
-      <span data-hit {...dragProps} className="kol-row-hit flex items-center gap-3 min-w-0">
-        <span className={`shrink-0 flex items-center justify-center overflow-hidden rounded${selected ? '' : ' text-oq-48'}`} style={{ width: glyphSize(size), height: glyphSize(size) }}>
-          {thumb ?? <IconLoader name={kindOf(o) === 'image' ? 'image' : 'file'} size={glyphSize(size)} />}
-        </span>
-        <span className={`kol-item-name min-w-0 truncate${selected ? '' : ' text-fg-default'}`}>{o.displayKey ?? o.displayName ?? o.key.split('/').pop()}</span>
-      </span>
-      <span className="flex-1" />
-      {cols && <>
-        {cols.tags != null && <span className={`kol-item-name ${selected ? "opacity-60" : "text-meta"} shrink-0 truncate`} style={{ width: cols.tags }}>{(o.tags ?? []).map((t) => `#${t}`).join(' ')}</span>}
-        <span className={`kol-item-name ${selected ? "opacity-60" : "text-meta"} shrink-0 truncate`} style={{ width: cols.date }}>{formatDate?.(o.uploaded)}</span>
-        <span className={`kol-item-name ${selected ? "opacity-60" : "text-meta"} shrink-0 truncate`} style={{ width: cols.size }}>{formatSize(o.size)}</span>
-      </>}
-      <RowMenuButton onOpen={onContextMenu} className="-my-1 -mr-1" />
-    </li>
+    <FileRowLine name={o.displayKey ?? o.displayName ?? o.key.split('/').pop()} thumb={thumb} icon={kindOf(o) === 'image' ? 'image' : 'file'} size={size} depth={depth}
+      selected={selected} markKey={markKey ?? o.key} hit={hitDrag}
+      columns={cols && [...(cols.tags != null ? [{ text: (o.tags ?? []).map((t) => `#${t}`).join(' '), width: cols.tags }] : []), { text: formatDate?.(o.uploaded), width: cols.date }, { text: formatSize(o.size), width: cols.size }]}
+      onClick={onClick} onDoubleClick={onDoubleClick} onContextMenu={onContextMenu}
+      className={`kol-column-browser-row${selected ? ' is-selected' : ''}`} />
   )
 }
 
@@ -420,7 +394,7 @@ function FolderPreview({ path, objects, width, formatDate, details }) {
     ['Size', formatSize(bytes)],
     ...(last ? [['Newest', formatDate(last) || '—']] : []),
   ]
-  return <ContainerPreview name={path.replace(/\/$/, '').split('/').pop()} icon="folder" facts={facts} width={width} details={details} />
+  return <ContainerPreview name={path.replace(/\/$/, '').split('/').pop()} icon="folder-solid" facts={facts} width={width} details={details} />
 }
 
 function ContainerPreview({ name, icon, facts, width, details }) {
@@ -485,7 +459,7 @@ function GetInfoModal({ path, objects, where, onClose, formatDate, tags, mediaUr
     const bytes = inside.reduce((n, x) => n + (x.size ?? 0), 0)
     const last = inside.reduce((t, x) => (x.uploaded && x.uploaded > t ? x.uploaded : t), '')
     frame = { title: name, meta: [`${inside.length} items`, formatSize(bytes)].join(' · ') }
-    body = <InfoBody icon="folder" name={name} size={formatSize(bytes)} modified={last ? formatDate(last) : null} tags={tags}
+    body = <InfoBody icon="folder-solid" name={name} size={formatSize(bytes)} modified={last ? formatDate(last) : null} tags={tags}
       general={[['Kind', 'Folder'], ['Size', infoSize(bytes, inside.length)], ['Where', crumb], ...(last ? [['Newest', formatDate(last) || '—']] : [])]} />
   } else {
     if (!o) return null
@@ -502,7 +476,7 @@ function GetInfoModal({ path, objects, where, onClose, formatDate, tags, mediaUr
         <span className="flex items-center gap-1">
           <CopyAction label="Copy URL" text={url} />
           <Tooltip label="Download">
-            <Button variant="nav" size="sm" iconOnly="download" href={downloadUrl(o.key)} download={o.key.split('/').pop()} aria-label="Download" />
+            <Button variant="nav" size="xs" iconOnly="download" href={downloadUrl(o.key)} download={o.key.split('/').pop()} aria-label="Download" />
           </Tooltip>
         </span>
       ),
@@ -666,14 +640,14 @@ export function MediaInspector({ files, index, onClose, onPrev, onNext, mediaUrl
       <span className="flex items-center gap-1">
         {onEdit && editKindOf(o) && (o.size ?? 0) <= EDIT_CAP && (
           <Tooltip label="Edit">
-            <Button variant="nav" size="sm" iconOnly="edit" onClick={() => onEdit(o)} aria-label="Edit" />
+            <Button variant="nav" size="xs" iconOnly="edit" onClick={() => onEdit(o)} aria-label="Edit" />
           </Tooltip>
         )}
         {hasUrl && (
           <>
             <CopyAction label="Copy URL" text={mediaUrl(o.key)} />
             <Tooltip label="Download">
-              <Button variant="nav" size="sm" iconOnly="download" href={downloadUrl(o.key)} download={o.key.split('/').pop()} aria-label="Download" />
+              <Button variant="nav" size="xs" iconOnly="download" href={downloadUrl(o.key)} download={o.key.split('/').pop()} aria-label="Download" />
             </Tooltip>
           </>
         )}
@@ -745,7 +719,7 @@ function CopyAction({ label, text }) {
   }, [copied])
   return (
     <Tooltip label={copied ? 'Copied' : label}>
-      <Button variant="nav" size="sm" iconOnly={copied ? 'check' : 'copy'} aria-label={label}
+      <Button variant="nav" size="xs" iconOnly={copied ? 'check' : 'copy'} aria-label={label}
         onClick={() => { navigator.clipboard?.writeText(text); setCopied(true) }} />
     </Tooltip>
   )
@@ -793,7 +767,7 @@ function TrashPanel({ trash, onClose, run, confirm }) {
     <SettingsPanel variant="rail" title="Trash" onClose={onClose}
       footer={items.length > 0 && trash.empty ? (
         <SettingsFooter>
-          <Button tone="accent" size="sm" onClick={async () => {
+          <Button variant="accent" size="xs" onClick={async () => {
             if (confirm && !(await confirm(`Empty the trash? ${items.length} item${items.length === 1 ? '' : 's'} will be gone for good.`, { okLabel: 'Empty trash' }))) return
             run(async () => { await trash.empty(); setSel(new Set()) })
           }}>Empty trash</Button>
@@ -802,12 +776,12 @@ function TrashPanel({ trash, onClose, run, confirm }) {
       <ul className="kol-column-browser-column flex flex-col">
         {items.map((t) => {
           const name = t.path.replace(/\/$/, '').split('/').pop()
-          const icon = t.isFolder ? 'folder' : ({ image: 'image', video: 'video' })[kindOf({ key: t.path })] ?? 'file'
+          const icon = t.isFolder ? 'folder-solid' : ({ image: 'image', video: 'video' })[kindOf({ key: t.path })] ?? 'file'
           return (
             <li key={t.id} className={`kol-column-browser-row flex items-center gap-3 py-2 px-3 cursor-pointer transition-colors${sel.has(t.id) ? ' is-selected' : ''}`}
               onClick={(e) => pick(e, t.id)}
               onContextMenu={(e) => { if (!sel.has(t.id)) { anchor.current = t.id; setSel(new Set([t.id])) } menu.openAt(e, { ids: targetsFor(t.id) }) }}>
-              <span className="w-5 shrink-0 flex items-center justify-center text-oq-48"><IconLoader name={icon} size={icon === 'folder' ? 18 : 14} /></span>
+              <span className="w-5 shrink-0 flex items-center justify-center text-oq-48"><IconLoader name={icon} size={icon === 'folder-solid' ? 18 : 14} /></span>
               <span className="kol-mono-12 min-w-0 truncate">{name}</span>
             </li>
           )
@@ -851,12 +825,12 @@ function LibraryHeader({ title, mark, buckets, bucketId, appRoot, onBucket, buck
         )}
         {onTrash && (
           <Tooltip label="Trash">
-            <Button variant="nav" size="sm" iconOnly="trash" iconSize={INSET.sm} className="bg-[var(--kol-ui-field)]" onClick={onTrash} aria-label="Trash" />
+            <Button variant="nav" size="xs" iconOnly="trash" iconSize={INSET.sm} className="bg-[var(--kol-ui-field)]" onClick={onTrash} aria-label="Trash" />
           </Tooltip>
         )}
         {onSettings && (
           <Tooltip label="Display settings">
-            <Button variant="nav" size="sm" iconOnly="settings-01" iconSize={INSET.sm} className="bg-[var(--kol-ui-field)]" onClick={onSettings} aria-label="Display settings" />
+            <Button variant="nav" size="xs" iconOnly="settings-01" iconSize={INSET.sm} className="bg-[var(--kol-ui-field)]" onClick={onSettings} aria-label="Display settings" />
           </Tooltip>
         )}
         {headerTrailing}
@@ -1082,7 +1056,7 @@ export function MediaLibraryBrowse({
     const tooBig = (o.size ?? 0) > EDIT_CAP
     return (
       <div className="flex items-center gap-3">
-        <Button size="sm" iconLeft="edit" disabled={tooBig} onClick={() => openEditor(o)}>Edit</Button>
+        <Button size="xs" iconLeft="edit" disabled={tooBig} onClick={() => openEditor(o)}>Edit</Button>
         {tooBig && <span className="kol-mono-12 text-meta">Over 1 MB — too large to edit here</span>}
         {!tooBig && draftKeys.has(o.key) && <span className="kol-mono-12 text-meta">Unsaved draft</span>}
       </div>
@@ -1608,7 +1582,7 @@ export function MediaLibraryBrowse({
     if (!titleLevel || pickedBucket == null) return null
     if (atTop && pickedBucket === ROOT_KEY) {
       const all = bucketList.map((b) => bucketTotals(b.id)).filter(Boolean)
-      return { key: ROOT_KEY, name: ROOT, icon: 'folder', facts: [
+      return { key: ROOT_KEY, name: ROOT, icon: 'folder-solid', facts: [
         ['Kind', 'folder'],
         ['Buckets', `${bucketList.length}`],
         ...(all.length === bucketList.length ? [['Items', `${all.reduce((n, x) => n + x.files, 0)}`], ['Size', formatSize(all.reduce((n, x) => n + x.bytes, 0))]] : []),
@@ -1624,7 +1598,7 @@ export function MediaLibraryBrowse({
     ] }
   })()
   const rootItems = !titleLevel ? [] : atTop
-    ? [{ key: ROOT_KEY, name: ROOT, icon: 'folder', open: goTitleRoot }]
+    ? [{ key: ROOT_KEY, name: ROOT, icon: 'folder-solid', open: goTitleRoot }]
     : bucketList.map((b) => ({ key: b.id ?? b.label, name: b.label || 'bucket', icon: 'database', open: () => openBucket(b) }))
   const treeBody = (keep) => {
     const treeObjects = keep ? sortedObjects.filter((o) => keep.has(o.key)) : sortedObjects
@@ -1682,7 +1656,7 @@ export function MediaLibraryBrowse({
                 selectedKeys={VROOT ? new Set([...rowSelection].map((k) => `${VROOT}${k}`)) : rowSelection}
                 onSelectKeys={(keys, additive) => { marqueeSelect(keys.map(unroot), additive); if (!additive && keys.length === 1) selectAnchorRef.current = unroot(keys[0]) }}
                 onSelectClick={(key, e, keys) => selectRow(unroot(key), e, keys.map(unroot))}
-                folderIcon={(path) => (!single && path.startsWith(`${ROOT}/`) && path.slice(ROOT.length + 1).split('/').filter(Boolean).length === 1 ? 'database' : 'folder')}
+                folderIcon={(path) => (!single && path.startsWith(`${ROOT}/`) && path.slice(ROOT.length + 1).split('/').filter(Boolean).length === 1 ? 'database' : 'folder-solid')}
                 partition={(objs, level) => {
                   if (!single) {
                     if (level === '') return { folders: [`${ROOT}/`], files: [] }
@@ -1847,12 +1821,12 @@ export function MediaLibraryBrowse({
   const folderStamp = (path) => { const t = objects.reduce((m, o) => { const d = o.modified ?? o.uploaded; return o.key.startsWith(path) && d && d > m ? d : m }, ''); return t ? dateLine('Edited', t) : undefined }
   const defaultSuggestions = [
     ...Object.keys(folderRows ?? {}).filter((p) => folderRows[p]?.favourite).sort()
-      .map((p) => ({ id: p, label: leafOf(p), hint: folderStamp(p), group: 'Favourites', icon: 'folder', run: () => openFolder(p) })),
+      .map((p) => ({ id: p, label: leafOf(p), hint: folderStamp(p), group: 'Favourites', icon: 'folder-solid', run: () => openFolder(p) })),
     ...objects.filter((o) => o.favourite && !isSystemFile(o.key))
       .map((o) => ({ id: o.key, label: leafOf(o.key), hint: stampOf(o), group: 'Favourites', icon: 'file' })),
-    ...smartFolders.map((sf) => ({ id: `smart:${sf.id}`, label: sf.name, group: 'Smart folders', icon: 'folder', run: () => setActiveSmart(sf.id) })),
+    ...smartFolders.map((sf) => ({ id: `smart:${sf.id}`, label: sf.name, group: 'Smart folders', icon: 'folder-solid', run: () => setActiveSmart(sf.id) })),
     ...[...new Set([...treeFolders(''), ...partition(objects.filter((o) => !isSystemFile(o.key)), '').folders])].sort()
-      .map((f) => ({ id: f, label: leafOf(f), hint: folderStamp(f), group: 'Folders', icon: 'folder', run: () => openFolder(f) })),
+      .map((f) => ({ id: f, label: leafOf(f), hint: folderStamp(f), group: 'Folders', icon: 'folder-solid', run: () => openFolder(f) })),
     ...searchTabs.slice(1).flatMap((t) => objects.filter((o) => kindOf(o) === t.id && !isSystemFile(o.key))
       .sort((a, b) => String(b.modified ?? b.uploaded ?? '').localeCompare(String(a.modified ?? a.uploaded ?? ''))).slice(0, 50)
       .map((o) => ({ id: o.key, label: leafOf(o.key), hint: stampOf(o), group: t.label, tab: t.id, tabOnly: true, icon: 'file' }))),
@@ -1890,8 +1864,8 @@ export function MediaLibraryBrowse({
         ...(onMedia ? [{ icon: 'image', ariaLabel: 'Media', dividerBefore: true, onPress: onMedia }] : []),
       ]} />
       <Divider variant="vertical" />
-      <ButtonGroup layout="joined" variant="icons" className="kol-media-views"
-        options={VIEW_OPTIONS.map((o) => ({ icon: o.icon, ariaLabel: o.label, pressed: view === o.value, onPress: () => setView(o.value) }))} />
+      <ToggleGroup className="kol-media-views" ariaLabel="View" value={view} onChange={setView}
+        options={VIEW_OPTIONS.map((o) => ({ value: o.value, icon: o.icon, ariaLabel: o.label }))} />
     </div>
   )
   return (
@@ -1952,14 +1926,14 @@ export function MediaLibraryBrowse({
             onChange={(e) => setQuery(e.target.value ?? '')}
             onClear={() => setQuery('')}
             placeholder={searchPlaceholder}
-            size="sm"
+            size="xs"
             className="flex-1 min-w-0"
           />
           <MenuItem
             label={<IconLoader name="more" size={16} />}
             caret={false}
             align="end"
-            size="sm"
+            size="xs"
             buttonClassName="shrink-0 px-2"
           >
             {({ close }) => (
@@ -2039,9 +2013,10 @@ export function MediaLibraryBrowse({
           <div className="flex flex-wrap items-center gap-2">
             <span className="kol-mono-12 text-meta">Smart folders</span>
             {smartFolders.map((sf) => (
-              <Tag key={sf.id} variant="secondary" size="sm" hash={false} active={activeSmart === sf.id}
-                onClick={() => setActiveSmart((a) => (a === sf.id ? null : sf.id))}
-                onRemove={canWrite ? () => deleteSmart(sf) : undefined}>{sf.name}</Tag>
+              <span key={sf.id} className="inline-flex items-center">
+                <Toggle size="xs" pressed={activeSmart === sf.id} onChange={() => setActiveSmart((a) => (a === sf.id ? null : sf.id))}>{sf.name}</Toggle>
+                {canWrite && <CloseButton size="xs" label={`Remove ${sf.name}`} onClick={() => deleteSmart(sf)} />}
+              </span>
             ))}
             {canWrite && <Button variant="nav" size="xs" iconLeft="plus" onClick={saveSmart}>New smart folder</Button>}
           </div>
@@ -2071,16 +2046,15 @@ export function MediaLibraryBrowse({
             {folderTree && `, ${Object.values(folderTree).reduce((n, t) => n + (t.files ?? 0), 0)} files, ${formatSize(Object.values(folderTree).reduce((n, t) => n + (t.bytes ?? 0), 0))}`}
             </Slot>
           ) : isWall ? (
-            <Slot as="p" name="count" className="kol-media-count kol-mono-12 text-meta" hidden={!shown}>
-              {!settings.flat && folders.length > 0 && `${folders.length} folder${folders.length > 1 ? 's' : ''}, `}{wallFiles.length} {wallFiles.length === 1 ? 'file' : 'files'}, {formatSize(wallFiles.reduce((n, o) => n + (o.size ?? 0), 0))}
+            <Slot name="count" className="kol-media-count kol-mono-12 text-meta" hidden={!shown}>
+              <FolderCount folders={settings.flat ? 0 : folders.length} files={wallFiles.length} bytes={wallFiles.reduce((n, o) => n + (o.size ?? 0), 0)} />
             </Slot>
           ) : shown ? (
-            <Slot as="p" name="count" className={`${chrome ? 'kol-media-foot ' : ''}kol-media-count kol-mono-12 text-meta`}>
-            {folders.length > 0 && `${folders.length} folder${folders.length > 1 ? 's' : ''}, `}
-            {rawFiles.length} {rawFiles.length === 1 ? 'file' : 'files'}, {formatSize(totalBytes)}
-            {!prefix && rawFiles.length !== bucketFiles && <span className="text-meta">{', bucket: '}{bucketFiles} files, {formatSize(bucketBytes)}</span>}
-            {prefix && scoped.length !== levelFiles.length && <span className="text-meta">{`, in ${crumbs.at(-1)}: `}{scoped.length} files, {formatSize(scoped.reduce((n, o) => n + (o.size || 0), 0))}</span>}
-            {systemCount > 0 && <span className="text-meta">{', '}{systemCount} system files hidden</span>}
+            <Slot name="count" className={`${chrome ? 'kol-media-foot ' : ''}kol-media-count kol-mono-12 text-meta`}>
+              <FolderCount folders={folders.length} files={rawFiles.length} bytes={totalBytes}
+                scope={!prefix && rawFiles.length !== bucketFiles ? { label: 'bucket', files: bucketFiles, bytes: bucketBytes }
+                  : prefix && scoped.length !== levelFiles.length ? { label: `in ${crumbs.at(-1)}`, files: scoped.length, bytes: scoped.reduce((n, o) => n + (o.size || 0), 0) } : undefined}
+                note={systemCount > 0 ? `${systemCount} system files hidden` : undefined} />
             </Slot>
           ) : null
           const size = isWall ? <SizeFold label="Tile size">{sizeSlider}</SizeFold> : !phone ? <SizeFold>{rowSlider}</SizeFold> : null
@@ -2088,7 +2062,7 @@ export function MediaLibraryBrowse({
             <>
               {outlets?.count && createPortal(count, outlets.count)}
               {outlets?.size && createPortal(size, outlets.size)}
-              {outlets?.search && createPortal(<Button size="sm" tone="ghost" iconOnly="search" aria-label="Search" onClick={() => setSearchOpen(true)} />, outlets.search)}
+              {outlets?.search && createPortal(<Button size="xs" variant="ghost" iconOnly="search" aria-label="Search" onClick={() => setSearchOpen(true)} />, outlets.search)}
             </>
           )
           return titleRoot || isWall ? <div className="kol-media-foot flex items-center justify-between gap-4 h-4">{count}{size}</div> : count
@@ -2256,7 +2230,7 @@ export function WallBody({
           onClick={(e) => { if (!e.target.closest('[data-marquee-key]')) onBackgroundClick?.() }}>
           {marquee?.rect && <div className="kol-marquee" style={marquee.rect} />}
           {folders.map((path) => (
-            <MediaTile key={path} markKey={path} preview={<IconLoader name="folder" size="100%" className="text-oq-48" />}
+            <MediaTile key={path} markKey={path} preview={<IconLoader name="folder-solid" size="100%" className="text-oq-48" />}
               name={path.replace(/\/$/, '').split('/').pop()} selected={isSelected(path)}
               onContextMenu={onFolderContextMenu ? (e) => onFolderContextMenu(e, path) : undefined}
               onDoubleClick={() => onOpenFolder?.(path)}
@@ -2274,7 +2248,7 @@ export function WallBody({
           {shown.map((o, idx) => (
             <ContentCard key={o.key} variant="default" media={renderThumb(o, null)}
               control={<ActionButton chrome="media" icon="download" confirmIcon="check" label="Download" confirmLabel="Downloaded" href={downloadUrl(o.key)} />}
-              controlStart={selectMode ? <ToggleCheckbox variant="media" checked={isSelected(o.key)} onChange={() => onToggleSelect?.(idx, o.key, false)} onClick={(e) => e.stopPropagation()} aria-label={`Select ${o.key}`} /> : undefined}
+              controlStart={selectMode ? <Checkbox variant="media" checked={isSelected(o.key)} onChange={() => onToggleSelect?.(idx, o.key, false)} onClick={(e) => e.stopPropagation()} aria-label={`Select ${o.key}`} /> : undefined}
               title={renderName(o)} date={formatDate(o.uploaded)} size={<SizeOrDownload href={downloadUrl(o.key)}>{formatSize(o.size)}</SizeOrDownload>}
               actions={renderActions?.(o)} selected={isSelected(o.key)}
               onContextMenu={onContextMenu ? (e) => onContextMenu(e, o) : undefined}
@@ -2412,8 +2386,8 @@ export function MediaLibraryLibrary({
     if (editingKey === o.key) {
       return (
         <div className="flex gap-2">
-          <Button tone="accent" size="sm" onClick={commitRename} disabled={renaming}>{renaming ? 'Saving…' : 'Save'}</Button>
-          <Button tone="ghost" size="sm" onClick={cancelRename} disabled={renaming}>Cancel</Button>
+          <Button variant="accent" size="xs" onClick={commitRename} disabled={renaming}>{renaming ? 'Saving…' : 'Save'}</Button>
+          <Button variant="ghost" size="xs" onClick={cancelRename} disabled={renaming}>Cancel</Button>
         </div>
       )
     }
@@ -2421,14 +2395,14 @@ export function MediaLibraryLibrary({
       <div className={row ? 'flex translate-y-[2px] items-center gap-2' : 'flex h-full flex-col items-center justify-between'}>
         {!selectMode && (
           <>
-            <ActionButton chrome="inline" size="sm" icon="copy" confirmIcon="check" label="Copy URL" confirmLabel="Copied" onAction={() => handleCopy(o.key)} />
-            {writable && !row && <span className="invisible" aria-hidden><ActionButton chrome="inline" size="sm" icon="trash" label="" /></span>}
+            <ActionButton chrome="inline" size="xs" icon="copy" confirmIcon="check" label="Copy URL" confirmLabel="Copied" onAction={() => handleCopy(o.key)} />
+            {writable && !row && <span className="invisible" aria-hidden><ActionButton chrome="inline" size="xs" icon="trash" label="" /></span>}
           </>
         )}
         {writable && selectMode && (
           <>
-            <ActionButton chrome="inline" size="sm" icon="edit" label="Rename" onAction={() => startRename(o.key)} />
-            <ActionButton chrome="inline" size="sm" icon="trash" confirmIcon="check" label="Delete" confirmLabel="Deleted" onAction={() => handleDelete(o.key)} />
+            <ActionButton chrome="inline" size="xs" icon="edit" label="Rename" onAction={() => startRename(o.key)} />
+            <ActionButton chrome="inline" size="xs" icon="trash" confirmIcon="check" label="Delete" confirmLabel="Deleted" onAction={() => handleDelete(o.key)} />
           </>
         )}
       </div>
@@ -2436,7 +2410,7 @@ export function MediaLibraryLibrary({
   }
   const renderNameCell = (o) => {
     if (editingKey === o.key) {
-      return <Input size="sm" width="100%" value={editingValue} autoFocus disabled={renaming} onChange={(e) => setEditingValue(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') commitRename(); if (e.key === 'Escape') cancelRename() }} />
+      return <Input size="xs" width="100%" value={editingValue} autoFocus disabled={renaming} onChange={(e) => setEditingValue(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') commitRename(); if (e.key === 'Escape') cancelRename() }} />
     }
     return o.displayKey.split('/').pop()
   }
@@ -2488,9 +2462,9 @@ export function MediaLibraryLibrary({
         onLayoutChange={setLayout}
         trailingActions={(
           <>
-            <div className="hidden md:flex items-center gap-6"><ViewToggle viewMode={layout} onViewChange={setLayout} variant="icon" options={LAYOUT_OPTIONS} /></div>
+            <div className="hidden md:flex items-center gap-6"><ToggleGroup ariaLabel="Layout" value={layout} onChange={setLayout} options={LAYOUT_OPTIONS.map(({ value: v, label, icon }) => ({ value: v, icon, ariaLabel: label }))} /></div>
             <div className="md:hidden">
-              <MenuItem label={<IconLoader name="more" size={16} />} caret={false} align="end" size="sm" buttonClassName="shrink-0 px-2">
+              <MenuItem label={<IconLoader name="more" size={16} />} caret={false} align="end" size="xs" buttonClassName="shrink-0 px-2">
                 {({ close }) => (
                   <div className="py-1 w-[200px]">
                     <MenuList dividerClassName="my-1" items={[

@@ -4,27 +4,6 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /* taxonomy-ok: molecule — a column of float Buttons, each named by the float Tooltip */
 
-/**
- * ToolRail — The editor's tool column as a float. The editor's tool column as a float (float-everything W5 row 63, 2026-11-04). A 52 capsule, 6 in, 40 slots
- * (`--kol-app-row`) 4 apart; the armed tool is lit (`--kol-fg-16`, the float selection), the rest at full ink (oq-96, W1.3); every slot is named beside
- * the rail by the float Tooltip with its key. The exploration's `Floating tool rail` (style-float--kol-ds-ui 9:9192).
- *
- * @param {Array}    tools     `[{ id, icon, label, kbd? }]` in rail order — `icon` a kol-icons name, `kbd` the tooltip's key
- * @param {string}   value     the armed tool's id
- * @param {Function} onChange  `(id) => void`
- * @param {'solid'|'glass-dark'|'glass-light'} surface  what the rail is made of (default `solid`); a glass puts its own ink on the slots
- * @param {Array}    more      THE OVERFLOW (plan-2026-11-05-float-editor W1.3; his frame 19:6066 — "Tool overflow" 19:6072):
- *                             `[{ label, icon?, kbd?, onClick }]` — a 36 ⋮ circle 16 under the rail, on the rail's surface,
- *                             its rows a float list beside it (Hand, Zoom, Fill/stroke, Reset colours). Unset, no ⋮.
- * @param {string}   className  the rail's — or, with `more`, the column's that holds the rail and its ⋮
- * @param {'vertical'|'horizontal'} orientation  THE PHONE ROW (plan-2026-11-05-float-editor W2.7; his frame 06 19:8598):
- *                             `horizontal` lays the slots in a row and names them above; default `vertical`
- *                             THE DOCK (7.7; his float-more 30:914) is the horizontal rail with these three:
- *                             a tool's own `more` (`[{ id?, label, icon, kbd?, onClick? }]`) draws its ▾ beside the slot, the
- *                             list rising above; a member with an `id` arms that tool and the slot then shows it
- * @param {ReactNode} end      after a rule — the dock's hand and undo
- * @param {Object}   search    `{ onPress, kbd?, label?, pressed? }` — the ⌘K pill at the dock's end, after a rule
- */
 function ToolRailDefault({ tools = [], value, onChange, surface = 'solid', more, orientation = 'vertical', end, search, className = '' }) {
   const row = orientation === 'horizontal'
   if (more?.length && !row) {
@@ -41,7 +20,7 @@ function ToolRailDefault({ tools = [], value, onChange, surface = 'solid', more,
         const shown = t.more?.find((m) => m.id != null && m.id === value) ?? t
         const slot = (
           <Tooltip key={t.id} placement={row ? 'top' : 'right'} offset={12} label={shown.label} shortcut={shown.kbd}>
-            <Button tone="ghost" iconOnly={shown.icon} aria-label={shown.label} pressed={shown.id === value || t.id === value}
+            <Button variant="ghost" iconOnly={shown.icon} aria-label={shown.label} pressed={shown.id === value || t.id === value}
               onClick={() => (shown.onClick ? shown.onClick() : onChange?.(shown.id))} className="[--kol-tone-fg:var(--kol-oq-96)]" />
           </Tooltip>
         )
@@ -58,7 +37,7 @@ function ToolRailDefault({ tools = [], value, onChange, surface = 'solid', more,
 function ToolSearchPill({ onPress, kbd = '⌘K', label = 'Search', pressed }) {
   return (
     <Tooltip placement="top" offset={12} label={label} shortcut={kbd}>
-      <Button tone="ghost" aria-label={label} pressed={pressed} onClick={onPress}
+      <Button variant="ghost" aria-label={label} pressed={pressed} onClick={onPress}
         className={`kol-tool-search gap-2 ${kbd ? 'px-4' : 'px-2.5'} bg-[var(--kol-app-well)] [--kol-tone-fg:var(--kol-oq-96)]`}>
         <IconLoader name="search" size="var(--kol-app-ic)" />
         {kbd && <span className="kol-app-panel">{kbd}</span>}
@@ -73,7 +52,7 @@ function ToolMore({ items, surface, chevron = false, label = 'More tools', onPic
   return (
     <>
       <span ref={pop.refs.setReference} {...pop.getReferenceProps()} className={chevron ? 'inline-flex' : `kol-float-chrome inline-flex rounded-full ${floatSurfaceClass(surface)}`}>
-        <Button tone="ghost" iconOnly={chevron ? 'chevron-down' : 'more-vertical'} aria-label={label} pressed={open}
+        <Button variant="ghost" iconOnly={chevron ? 'chevron-down' : 'more-vertical'} aria-label={label} pressed={open}
           className={chevron ? 'kol-tool-chevron [--kol-tone-fg:var(--kol-oq-64)]' : '[--kol-tone-fg:var(--kol-oq-96)]'} />
       </span>
       {open && (
@@ -123,6 +102,26 @@ function ToolRailDock({ tools = [], value, onChange, onVariants, variantsOpen, e
   )
 }
 
+/**
+ * ToolRail — The editor's tools in one bar: a floating column, or the dock along the bottom.
+ *
+ * Each tool is named in a tooltip with its key. In the dock a tool with `more` is a split button: its arrow opens the
+ * other tools of its group, and the bar shows the one last picked.
+ *
+ * @param {Array} tools  `[{ id, icon, label, kbd, more }]` in order; in the dock `{ divider: true }` draws a line and a tool with `onClick` is an action
+ * @param {string} value  the id of the tool in use
+ * @param {Function} onChange  `(id) => void`
+ * @param {'dock'} [variant]  `dock` is the bar of 32 tiles along the bottom; unset, the floating column
+ * @param {Function} [onVariants]  dock: `(tool, button) => void`, a tool's arrow pressed; you open its menu there
+ * @param {string} [variantsOpen]  dock: the id of the tool whose menu is open
+ * @param {ReactNode} [end]  after a line at the end, as Hand or the timeline
+ * @param {ReactNode} [children]  dock: your own tiles in place of `tools`
+ * @param {'solid'|'glass-dark'|'glass-light'} [surface='solid']  column: what the bar is made of
+ * @param {'vertical'|'horizontal'} [orientation='vertical']  column: `horizontal` lays the tools in a row, as on a phone
+ * @param {Array} [more]  column: `[{ label, icon, kbd, onClick }]`, a round more button under the bar with these in its menu
+ * @param {Object} [search]  column: `{ onPress, kbd, label, pressed }`, a search button at the end
+ * @param {string} [className]  on the bar
+ */
 export default function ToolRail(props) {
   return props.variant === 'dock' ? <ToolRailDock {...props} /> : <ToolRailDefault {...props} />
 }

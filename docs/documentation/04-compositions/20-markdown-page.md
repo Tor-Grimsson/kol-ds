@@ -111,7 +111,7 @@ const FILES = documentFiles(import.meta.glob('./docs/**/*.{pdf,png,jpg,webp,svg}
 />
 ```
 
-The app loads `@kolkrabbi/kol-framework/kol-brand-color.css` for the sheet's accent ramps, and a Tailwind `@source` line for the framework package.
+The app loads a Tailwind `@source` line for the framework package. The sheet takes its accent from the theme; the brand ramps it once read left KOL on 2026-12-16.
 
 ## Where shown
 

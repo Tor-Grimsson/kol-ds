@@ -3,51 +3,25 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 const ICON_SIZES = { xs: 8, sm: 10, md: 12, lg: 14 }
 const PALETTE = new Set(['blue', 'teal', 'green', 'yellow', 'red', 'orange', 'purple'])
 
+let warned = false
+
 /**
- * Tag — An interactive chip to filter or select. the INTERACTIVE chip: filterable, selectable, removable.
+ * Tag — A label. It has no on state and no hover fill; with `href` or `onClick` it underlines on hover, as a link does. A filter that stays on is a Toggle.
  *
- * The chip family (documented at source, 2026-07-30):
- *   Pill  — static label. No states, no handlers. Reach for this for decoration.
- *   Tag   — interactive/filterable. THIS component. Its `active`/`onClick`/
- *           `onRemove` states are the point — a Tag with no handler renders a
- *           <span> and is a Pill wearing the wrong name.
- *   Badge — system status or a count.
- *
- * REBUILT ON PILL'S MODEL (user ruling 2026-08-01). What it was:
- *
- *   - FOUR declared variants (default/naked/inverse/solid) and exactly ONE
- *     `:hover` rule between them, on `.tag-control`. Every other path rendered
- *     dead.
- *   - `color` was a SECOND axis that silently swapped the base class from
- *     `tag-control` to `tag tag--{color}` — so passing a color cost you the
- *     interaction state, invisibly. That is what shipped a solid blue pill you
- *     could not hover.
- *   - `variant="solid"` and a `solid` boolean did the same job.
- *   - FOUR class schemes for one component: `tag-control`, `tag`, `tag-naked`,
- *     `tag-control-inverse` — not a base plus modifiers, four unrelated bases
- *     picked by which prop you happened to pass.
- *
- * Now it is Pill's vocabulary — `primary` (filled) · `secondary` (outlined) ·
- * `inverse` — one size scale, ONE class scheme (`kol-tag--*`), and every
- * variant carries hover + active. Color is not a prop: a chip's look is its
- * variant, exactly as it is on Pill and Button. Tag color BY TAXONOMY returns
- * later as its own decision, on top of the variants rather than instead of them.
- *
- * @param {ReactNode} children   label content
- * @param {string}    text       content fallback when no children (brand SwatchControls)
- * @param {string}    variant    'primary' | 'secondary' | 'inverse' · `tertiary` = secondary's fill, no outline, mono at fg-80 (2026-08-27)
- * @param {string}    size       'xs' | 'sm' | 'md' | 'lg' — `sm` is the default and
- *                               should stay the answer; `lg` needs a reason
- * @param {boolean}   active     selected state (filter chips)
- * @param {boolean}   hash       prepend `#` (default true); false for plain labels
- * @param {string}    icon       leading icon name
- * @param {number|string} count  a count after the label (row 56): mono, one step down
- * @param {Function}  onRemove   renders the dismiss: a real button, reached by Tab (TagDismissNamedAndReachable, kol-fxr
- *                               2026-12-03; it was an unnamed `span role="button"` inside the tag's button). With `onRemove`
- *                               alone the tag is a span; with `onClick` too the label is a button and the dismiss its
- *                               sibling, never one inside the other
- * @param {string}    removeLabel the dismiss's name; default `Remove <text>`
- * @param {Function}  onClick    makes it a <button>
+ * @param {ReactNode}                                              children             the label
+ * @param {string}                                                 [text]               the label, when there are no children
+ * @param {'primary'|'secondary'|'inverse'|'tertiary'}             [variant='primary']  filled, a border only, the text color as fill, or a quiet fill
+ * @param {'xs'|'sm'|'md'|'lg'}                                    [size='sm']          the size
+ * @param {'blue'|'teal'|'green'|'yellow'|'red'|'orange'|'purple'} [color]              a color of its own
+ * @param {boolean}                                                [active=false]       deprecated: still drawn for one release and warns in development; use a Toggle
+ * @param {boolean}                                                [hash=true]          a # before the label
+ * @param {string}                                                 [icon]               an icon before the label
+ * @param {number|string}                                          [count]              a number after the label
+ * @param {string}                                                 [href]               an address; the label becomes a link
+ * @param {Function}                                               [onClick]            makes the label a button
+ * @param {Function}                                               [onRemove]           adds an x that removes it
+ * @param {string}                                                 [removeLabel]        the name of the x
+ * @param {string}                                                 [className]          extra classes
  */
 export default function Tag({
   children,
@@ -61,15 +35,17 @@ export default function Tag({
   onRemove,
   removeLabel,
   onClick,
+  href,
   color,
   className = '',
   style,
   ...props
 }) {
+  if (active && import.meta.env?.DEV && !warned) { warned = true; console.warn('Tag: `active` is deprecated and goes in the next release; a filter that stays on is a Toggle') }
   const hue = PALETTE.has(color) ? `var(--kol-palette-${color})` : null
-  const isInteractive = !!onClick
-  const split = !!(onClick && onRemove)
-  const Element = isInteractive && !split ? 'button' : 'span'
+  const Press = href != null ? 'a' : onClick ? 'button' : null
+  const split = !!(Press && onRemove)
+  const Element = Press && !split ? Press : 'span'
   const iconSize = ICON_SIZES[size] || 12
   const content = children ?? text
 
@@ -106,12 +82,13 @@ export default function Tag({
     <Element
       {...props}
       type={Element === 'button' ? 'button' : undefined}
+      href={Element === 'a' ? href : undefined}
       className={classes}
       style={hue ? { ...style, '--kol-tag-hue': hue } : style}
       onClick={split ? undefined : onClick}
     >
       {split
-        ? <button type="button" onClick={onClick} className="inline-flex cursor-pointer items-center gap-[inherit] border-0 bg-transparent p-0 font-[inherit] text-[length:inherit] text-inherit">{body}</button>
+        ? <Press type={Press === 'button' ? 'button' : undefined} href={Press === 'a' ? href : undefined} onClick={onClick} className="kol-tag-press inline-flex cursor-pointer items-center gap-[inherit] border-0 bg-transparent p-0 font-[inherit] text-[length:inherit] text-inherit">{body}</Press>
         : body}
       {onRemove && (
         <button

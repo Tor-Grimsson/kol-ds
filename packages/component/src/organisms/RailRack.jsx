@@ -24,7 +24,7 @@ import {LabeledControlSection } from './SettingsPanel.jsx'
 const VIRTUAL_LABELS = { stagecv: 'Stage CV', monitor: 'Monitor' }
 const portOptions = (ports) => Object.entries(ports || {}).map(([port, meta]) => ({ value: port, label: `${port}, ${meta?.type || '?'}` }))
 const placeholder = (label) => [{ value: '', label }]
-const action = (icon, label, onClick) => <Button size="sm" iconOnly={icon} aria-label={label} onClick={onClick} className="size-4!" />
+const action = (icon, label, onClick) => <Button size="xs" iconOnly={icon} aria-label={label} onClick={onClick} className="size-4!" />
 
 function PatchTable({ rows, adding, registry, patching = {}, defs }) {
   const { connections = [], addConnection, removeConnection } = patching
@@ -56,7 +56,7 @@ function PatchTable({ rows, adding, registry, patching = {}, defs }) {
     {connections.length === 0 && <span className="font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-[12px] leading-4 text-surface-on-primary">No cables</span>}
     {connections.map((c) => (
       <RowAction key={`${c.toModuleId}:${c.toPort}`} label={`${labelOf(c.fromModuleId)} ${c.fromPort} → ${labelOf(c.toModuleId)} ${c.toPort}`}
-        action={<Button size="sm" iconOnly="x" aria-label="Remove cable" onClick={() => removeConnection(c.toModuleId, c.toPort)} />} />
+        action={<Button size="xs" iconOnly="x" aria-label="Remove cable" onClick={() => removeConnection(c.toModuleId, c.toPort)} />} />
     ))}
     {adding && <>
       <LabeledControl label="From">
@@ -67,7 +67,7 @@ function PatchTable({ rows, adding, registry, patching = {}, defs }) {
         <Dropdown fused={false} className="min-w-0 flex-1" options={placeholder('To module').concat(modules)} value={pick.to} onChange={pickTo} ariaLabel="To module" />
         <Dropdown fused={false} className="w-16" options={ins.length ? ins : placeholder('in')} value={pick.toPort} onChange={(toPort) => setPick((p) => ({ ...p, toPort }))} ariaLabel="To port" />
       </LabeledControl>
-      <Button size="sm" disabled={!canAdd} onClick={() => addConnection(pick.from, pick.fromPort, pick.to, pick.toPort)}>Add cable</Button>
+      <Button size="xs" disabled={!canAdd} onClick={() => addConnection(pick.from, pick.fromPort, pick.to, pick.toPort)}>Add cable</Button>
     </>}
   </>
 }
@@ -87,13 +87,13 @@ export default function RailRack({
     <Rail mode="docked" side="right" aria-label="Rack" header={<RailHeader docked title="Rack" />}>
       <LabeledControlSection variant="editor" label="View">
         <LabeledControl horizontal label="Zoom">
-          <Button size="sm" iconOnly="minus" aria-label="Zoom out" onClick={() => onZoomChange?.(Math.max(0.5, (zoom || 1) - 0.1))} />
-          <Input size="sm" value={String(Math.round((zoom || 1) * 100))} suffix="%" inputMode="numeric" aria-label="Zoom" className="min-w-0 flex-1"
+          <Button size="xs" iconOnly="minus" aria-label="Zoom out" onClick={() => onZoomChange?.(Math.max(0.5, (zoom || 1) - 0.1))} />
+          <Input size="xs" value={String(Math.round((zoom || 1) * 100))} suffix="%" inputMode="numeric" aria-label="Zoom" className="min-w-0 flex-1"
             onCommit={(v) => { const n = parseInt(v, 10); if (!isNaN(n)) onZoomChange?.(Math.min(2, Math.max(0.5, n / 100))) }} />
-          <Button size="sm" iconOnly="plus" aria-label="Zoom in" onClick={() => onZoomChange?.(Math.min(2, (zoom || 1) + 0.1))} />
+          <Button size="xs" iconOnly="plus" aria-label="Zoom in" onClick={() => onZoomChange?.(Math.min(2, (zoom || 1) + 0.1))} />
         </LabeledControl>
         <LabeledControl horizontal label="Cables">
-          <Button size="sm" iconOnly={cableLocked ? 'lock' : 'unlock'} aria-label="Cable lock" pressed={cableLocked} onClick={() => onCableLocked?.(!cableLocked)} />
+          <Button size="xs" iconOnly={cableLocked ? 'lock' : 'unlock'} aria-label="Cable lock" pressed={cableLocked} onClick={() => onCableLocked?.(!cableLocked)} />
           <Dropdown fused={false} className="min-w-0 flex-1" value={cableVisibility} onChange={onCableVisibility} ariaLabel="Cable visibility"
             options={[{ value: 'on', label: 'On' }, { value: 'trans', label: 'Trans' }, { value: 'off', label: 'Off' }]} />
         </LabeledControl>
@@ -105,8 +105,8 @@ export default function RailRack({
 
       <LabeledControlSection variant="editor" label="Presets" end={
         <span className="flex gap-1">
-          <Button size="sm" tone="ghost" onClick={() => onExport?.()}>Export</Button>
-          <Button size="sm" tone="ghost" onClick={async () => {
+          <Button size="xs" variant="ghost" onClick={() => onExport?.()}>Export</Button>
+          <Button size="xs" variant="ghost" onClick={async () => {
             try { await onImport?.() } catch { await modal?.alert("That file isn't a Monitor patch.") }
           }}>Import</Button>
         </span>
@@ -116,7 +116,7 @@ export default function RailRack({
         ))}
         {library.map((item) => (
           <RowAction key={item.id} label={item.name} count={item.data.connections?.length ?? 0} active={item.id === current} onClick={() => load(item.id, item.data)}
-            action={<Button size="sm" iconOnly="x" aria-label={`Delete ${item.name}`} onClick={async () => {
+            action={<Button size="xs" iconOnly="x" aria-label={`Delete ${item.name}`} onClick={async () => {
               if (!modal || await modal.confirm(`Delete ${item.name}?`, { okLabel: 'Delete' })) onRemoveSaved?.(item.id)
             }} />} />
         ))}

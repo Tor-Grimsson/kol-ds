@@ -23,7 +23,7 @@ function Candidate({ w, note, open, onOpen, onClose }) {
     <div className="flex flex-col gap-2 rounded border border-fg-08 p-4">
       <span className="kol-doc-eyebrow">{w} wide</span>
       <p className="kol-mono-12 text-meta">{note}</p>
-      <div><Button size="sm" onClick={onOpen}>Open at {w}</Button></div>
+      <div><Button size="xs" onClick={onOpen}>Open at {w}</Button></div>
       <SettingsPanel open={open} onClose={onClose} variant="rail" tier="app" width={w} title="Settings" subtitle={`${w} wide`} footer={<SettingsFooter onReset={() => setPrefs({ aspect: '4:5', grid: true, autoplay: false })} />}>
         <SettingsSections divided sections={[
           { label: 'Defaults', rows: [

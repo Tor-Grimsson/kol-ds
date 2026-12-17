@@ -1,30 +1,28 @@
+import { IconLoader } from '@kolkrabbi/kol-icons'
+
 /**
- * EmptyState — What a panel shows when it has nothing. a stacked "nothing here yet / nothing selected" text block
- * for inspectors, empty rails and unshipped panels. Ported from the brand
- * editor's inspector Placeholder (renamed: AssetPlaceholder already owns
- * the placeholder name). All lines render as authored — no auto casing
- * (the source's `uppercase` on the eyebrow was dropped per KOL rules).
+ * EmptyState — What a page, list or rail shows when it has nothing yet.
  *
- * `gated` (GatedEmptyState, kol-fxr 2026-08-15) opts this instance into the
- * app-wide placeholder switch — see usePlaceholders(). It is OPT-IN, not the
- * default, on purpose: the ruling that placeholder prose defaults to hidden is
- * the filing app's, and flipping it here would silently blank every surface
- * already shipping an EmptyState. A consumer that wants the gate asks for it.
- *
- * @param {string}  eyebrow  kicker line above the title
- * @param {string}  title    headline
- * @param {string}  body     optional supporting line
- * @param {string}  footer   optional note above a top hairline
- * @param {boolean} gated    hide unless placeholders are switched on (default false)
- * @param {string}  className extra classes on the wrapper
+ * @param {string}    [icon]         one of your icons, drawn on a tile above the title
+ * @param {string}    [eyebrow]      a short line above the title
+ * @param {ReactNode} [title]        what is missing
+ * @param {ReactNode} [description]  what to do about it
+ * @param {ReactNode} [body]         the old name of `description`
+ * @param {ReactNode} [children]     the actions, such as one or two Buttons
+ * @param {ReactNode} [footer]       a small note at the bottom, such as a link
+ * @param {boolean}   [gated=false]  hidden unless the app turns placeholders on
+ * @param {string}    [className]    extra classes
  */
-export default function EmptyState({ eyebrow, title, body, footer, gated = false, className = '' }) {
+export default function EmptyState({ icon, eyebrow, title, description, body, children, footer, gated = false, className = '' }) {
+  const text = description ?? body
   return (
-    <div className={`${gated ? 'kol-placeholder' : ''}${className ? ` ${className}` : ''}` || undefined}>
-      {eyebrow && <p className="kol-helper-10 text-meta mb-1">{eyebrow}</p>}
-      {title && <p className="kol-mono-16 text-emphasis mb-3">{title}</p>}
-      {body && <p className="kol-sans-body-03 text-body mb-4">{body}</p>}
-      {footer && <p className="kol-mono-12 text-meta pt-3 border-t border-ui-line">{footer}</p>}
+    <div className={`kol-empty-state flex flex-col items-center px-6 py-10 text-center font-(family-name:--kol-font-family-sans) text-[14px]/5 ${gated ? 'kol-placeholder' : ''} ${className}`.replace(/\s+/g, ' ').trim()}>
+      {icon && <span className="mb-4 flex size-10 items-center justify-center rounded-[var(--kol-radius-8)] bg-ui-field text-oq-96"><IconLoader name={icon} size={20} /></span>}
+      {eyebrow && <p className="m-0 mb-1 text-meta">{eyebrow}</p>}
+      {title && <p className="m-0 font-medium text-emphasis">{title}</p>}
+      {text && <p className="m-0 mt-1 max-w-sm text-pretty text-body">{text}</p>}
+      {children && <div className="mt-6 flex flex-wrap items-center justify-center gap-2">{children}</div>}
+      {footer && <div className="mt-4 text-meta">{footer}</div>}
     </div>
   )
 }

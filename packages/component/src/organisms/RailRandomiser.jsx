@@ -73,7 +73,7 @@ function TransportRow({ clock: c }) {
         { icon: 'play', ariaLabel: 'Play', pressed: c.playing, onPress: c.play },
         { icon: 'pause', ariaLabel: 'Pause', pressed: !c.playing, onPress: c.pause },
       ]} />
-      <Input size="sm" key={length} prefix="Loop /" aria-label="Loop length in seconds" defaultValue={length} onBlur={commit} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} className="flex-1" />
+      <Input size="xs" key={length} prefix="Loop /" aria-label="Loop length in seconds" defaultValue={length} onBlur={commit} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} className="flex-1" />
       <ButtonGroup layout="joined" variant="icons" options={[
         { icon: 'stop', ariaLabel: 'Stop', onPress: c.stop },
         { icon: 'rewind', ariaLabel: 'Rewind', onPress: c.rewind },
@@ -166,7 +166,7 @@ export default function RailRandomiser({ engine: e, onSwitchCategory, onInsert, 
         </span>
         <IconGlyph name="chevron-down" className="text-oq-64" />
       </button>
-      <Button tone="ghost" onClick={onRestart}>Start over</Button>
+      <Button variant="ghost" onClick={onRestart}>Start over</Button>
     </div>
   )
 

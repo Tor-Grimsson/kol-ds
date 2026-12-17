@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Dropdown, Input, Button, Table, Pill } from '@kolkrabbi/kol-component'
+import { Dropdown, SearchInput, Button, Table, Badge } from '@kolkrabbi/kol-component'
 
 import { TIME_CLASS_LABELS, RESULT_LABELS } from './labels.js'
 
@@ -276,8 +276,8 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
         render: (game) => (
           <div className="analysis-table__actions">
             <Button
-              tone="outline"
-              size="sm"
+              variant="outline"
+              size="xs"
               onClick={(e) => {
                 e.preventDefault()
                 e.stopPropagation()
@@ -324,7 +324,7 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <h3 className="kol-helper-12">GAME ARCHIVE STATUS</h3>
-            {isLoading && <Pill variant="subtle" size="sm">Loading...</Pill>}
+            {isLoading && <Badge variant="secondary" size="sm">Loading...</Badge>}
           </div>
           <p className="kol-mono-12 text-fg-64">
             {loadedMonths.has(ALL_GAMES)
@@ -334,13 +334,13 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Pill variant="subtle" size="sm">
+          <Badge variant="secondary" size="sm">
             {monthLabel}
-          </Pill>
+          </Badge>
           {selectedMonthInfo && (
-            <Pill variant="subtle" size="sm">
+            <Badge variant="secondary" size="sm">
               {selectedMonthInfo.total} total
-            </Pill>
+            </Badge>
           )}
         </div>
       </div>
@@ -348,9 +348,9 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <h3 className="kol-sans-heading-05">Browse Games</h3>
-          <Pill variant="subtle" size="sm">
+          <Badge variant="secondary" size="sm">
             {`${tableRows.length} shown, ${filteredGames.length.toLocaleString()} filtered`}
-          </Pill>
+          </Badge>
         </div>
         <p className="kol-mono-14 text-auto/70 leading-relaxed">
           Pick a scope — the entire set or a single month — then load games.
@@ -361,7 +361,7 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
       <div className="flex flex-col gap-4">
         <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
           <Dropdown
-            size="sm"
+            size="xs"
             options={monthOptions}
             value={selectedMonth}
             onChange={setSelectedMonth}
@@ -371,8 +371,8 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
 
           {selectedMonth && !loadedMonths.has(selectedMonth) && (
             <Button
-              tone="primary"
-              size="sm"
+              variant="secondary"
+              size="xs"
               className="analysis-control"
               onClick={() => handleLoadMonth(selectedMonth)}
               disabled={isLoading}
@@ -391,14 +391,14 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
         <div className="flex flex-col gap-4 md:gap-0 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-col sm:flex-row gap-3 flex-wrap">
             <Dropdown
-              size="sm"
+              size="xs"
               options={timeClassOptions}
               value={selectedTimeClass}
               onChange={setSelectedTimeClass}
               className="analysis-control w-full sm:w-auto"
             />
             <Dropdown
-              size="sm"
+              size="xs"
               options={resultOptions}
               value={selectedResult}
               onChange={setSelectedResult}
@@ -406,13 +406,12 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
             />
           </div>
           <div className="w-full md:w-auto md:min-w-[280px]">
-            <Input
-              size="sm"
+            <SearchInput
+             
               width="100%"
               placeholder="Search opponent, ECO, or control…"
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
-              iconLeft="search"
             />
           </div>
         </div>
@@ -443,8 +442,8 @@ const GameArchiveTable = ({ chessData, onGameLoad }) => {
 
         {canShowAll && (
           <Button
-            tone="outline"
-            size="sm"
+            variant="outline"
+            size="xs"
             onClick={() => setShowAllGames((value) => !value)}
           >
             {showAllGames

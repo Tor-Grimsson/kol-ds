@@ -6,52 +6,30 @@ import usePointerSort from '../hooks/usePointerSort.js'
 import NavRow from './NavRow.jsx'
 
 /**
- * StepList — A numbered list of slots ordered by hand. the Morph rail's steps in kol-fxr (each row a
- * generator preset, the morph tweening from row 1 to row N), generic enough for any ordered slots —
- * a playlist, a chain of stages (lobby: StepList, kol-fxr 2026-10-09). One row is active, × removes
- * a row, the dashed last row adds one.
+ * StepList — A numbered list put in order by hand: one row is open, a row can be taken away, and one more added.
  *
- *   <StepList items={steps} activeIndex={i} onSelect={setI} onRemove={remove} onMove={move} onAdd={add} />
+ * Drag a row by its grip, also by touch, or use the arrows. Rows can carry a colour, an eye, a control and buttons.
  *
- * Reorder is `usePointerSort` — the pointer sort `RecordManager` runs — not the HTML drag the brief
- * named from `LayerStack`: HTML drag does nothing under a finger, and fxr runs on a phone. The
- * `arrows` variant is the keyboard path.
- *
- * ITEMLIST ROWS (lobby ItemList, kol-fxr 2026-10-31 — fxr's Layers sections, Soft forms' forms and Penrose's
- * colour roles, drew one stopgap `LayerRow`). Every key is optional and absent keys draw nothing, so a plain
- * step list is unchanged. A row reads number · swatch · eye · name · control · actions · ×:
- *   `swatch`   a colour chip (null = an empty chip; undefined = none)
- *   `shown`    true / false draws the eye (eye-on / eye-off), pressed calls `onToggleShown(i)`; undefined = none
- *   `control`  a node after the name — an inline control (a slider, a field); the name narrows to make room
- *   `actions`  `[{ icon, label, onClick, hidden }]` quiet icon buttons; a `hidden` one keeps its slot, never shows disabled
- * The whole row selects (a click anywhere off a control); the name is the keyboard stop.
- *
- * @param {{ id: string|number, label: import('react').ReactNode, swatch?: string|null, shown?: boolean, control?: import('react').ReactNode, actions?: { icon: string, label: string, onClick: Function, hidden?: boolean }[] }[]} items  the rows, in order
- * @param {number|null} activeIndex  the highlighted (editing) row
- * @param {'grab'|'arrows'} reorder  `grab`: a ⠿ handle and a pointer drag (touch too) · `arrows`: ↑ ↓ quiet buttons, one slot a press
- * @param {boolean} readOnly  no handle or arrows, no ×, no add row; the body does not open
- * @param {'xs'|'sm'|'md'|'lg'} size  the control step the × and the arrows ride
- * @param {(index: number) => void} onSelect  the body pressed
- * @param {(index: number) => void} onRemove  ×
- * @param {(from: number, to: number) => void} onMove  after a drop or an arrow press
- * @param {(index: number) => void} onToggleShown  a row's eye pressed
- * @param {() => void} onAdd  the dashed row
- * @param {import('react').ReactNode} addLabel  the dashed row's words — the consumer's copy
- * @param {string} className  on the list
- * @param {'rail'|'labs'} variant  `rail` (`kolbox` until plan-2026-12-13-no-variant-names-a-style 1.2, still accepted): the editor rail's steps, from kol-fxr's Morph (`editor/pages/Morph.jsx` StepRows, kol-ds-ui
- *   plan-2026-12-09-fxr-forks-home 3.17): a NavRow per step, "N label", its minus ("Remove step"); the whole row drags
- *   (it follows the pointer and lands on the nearest row) and Alt+Up / Alt+Down moves it. No add row, no grip.
- *   `labs`: kol-fxr labs' lists (`editor/labs/Parts.jsx` StepRow, Soft Forms' forms and Penrose's layers, kol-ds-ui
- *   plan-2026-12-09-fxr-forks-home 3.17), the kolbox kit's row: the grip and its drag (with `onMove`), the number, the
- *   `swatch`, the label, the `actions` (`[{ icon, label, onClick }]`), the eye (`shown`, `onToggleShown`), then the item's
- *   `below` node under the row; the active row takes the field fill. `className` spaces the rows (`gap-2`).
+ * @param {Array} items  the rows, `[{ id, label, swatch, shown, control, actions, below }]`; leave out what a row has not
+ * @param {number} [activeIndex]  the open row
+ * @param {'grab'|'arrows'} [reorder='grab']  `grab` is a grip to drag, `arrows` two buttons that move a row one place
+ * @param {boolean} [readOnly=false]  no grip, arrows, remove or add
+ * @param {'xs'|'sm'|'md'|'lg'} [size='xs']  the size of the buttons
+ * @param {Function} onSelect  `(index) => void`, a row pressed
+ * @param {Function} [onRemove]  `(index) => void`, its remove button
+ * @param {Function} [onMove]  `(from, to) => void`, after a drop or an arrow
+ * @param {Function} [onToggleShown]  `(index) => void`, a row's eye
+ * @param {Function} [onAdd]  `() => void`, the add row
+ * @param {ReactNode} [addLabel='Add a step']  the add row's words
+ * @param {'rail'|'labs'} [variant]  `rail` is a rail's steps, the whole row dragged and Alt with the arrows; `labs` a grip, a colour, buttons and an eye per row
+ * @param {string} [className]  on the list
  */
 export default function StepList({
   items = [],
   activeIndex = null,
   reorder = 'grab',
   readOnly = false,
-  size = 'sm',
+  size = 'xs',
   onSelect,
   onRemove,
   onMove,
@@ -59,7 +37,6 @@ export default function StepList({
   onAdd,
   addLabel = 'Add a step',
   className = '',
-  accent,
   variant,
 }) {
   const listRef = useRef(null)
@@ -71,7 +48,7 @@ export default function StepList({
   if (variant === 'labs') return <StepListLabs items={items} activeIndex={activeIndex} onSelect={onSelect} onMove={onMove} onToggleShown={onToggleShown} className={className} />
 
   return (
-    <ul data-accent={accent === 'secondary' ? accent : undefined} ref={listRef} className={`flex flex-col gap-1 ${className}`.trim()}>
+    <ul ref={listRef} className={`kol-step-list flex flex-col gap-1 ${className}`.trim()}>
       {items.map((it, i) => {
         const active = i === activeIndex
         const dragging = drag && drag.from === i
@@ -90,8 +67,8 @@ export default function StepList({
             )}
             {arrows && (
               <span className="flex shrink-0 items-center">
-                <Button tone="ghost" quiet iconOnly="chevron-up" size={size} aria-label={`Move step ${i + 1} up`} disabled={i === 0} onClick={(e) => { e.stopPropagation(); onMove(i, i - 1) }} />
-                <Button tone="ghost" quiet iconOnly="chevron-down" size={size} aria-label={`Move step ${i + 1} down`} disabled={i === items.length - 1} onClick={(e) => { e.stopPropagation(); onMove(i, i + 1) }} />
+                <Button variant="ghost" quiet iconOnly="chevron-up" size={size} aria-label={`Move step ${i + 1} up`} disabled={i === 0} onClick={(e) => { e.stopPropagation(); onMove(i, i - 1) }} />
+                <Button variant="ghost" quiet iconOnly="chevron-down" size={size} aria-label={`Move step ${i + 1} down`} disabled={i === items.length - 1} onClick={(e) => { e.stopPropagation(); onMove(i, i + 1) }} />
               </span>
             )}
             <span className="kol-helper-10 text-meta tabular-nums w-4 shrink-0">{i + 1}</span>
@@ -99,7 +76,7 @@ export default function StepList({
               <span aria-hidden="true" className="size-4 shrink-0 rounded-sm" style={{ background: it.swatch ?? 'var(--kol-oq-08)' }} />
             )}
             {it.shown !== undefined && (
-              <Button tone="ghost" quiet iconOnly={it.shown ? 'eye-on' : 'eye-off'} size={size} aria-pressed={it.shown}
+              <Button variant="ghost" quiet iconOnly={it.shown ? 'eye-on' : 'eye-off'} size={size} aria-pressed={it.shown}
                 aria-label={`${it.shown ? 'Hide' : 'Show'} row ${i + 1}`} onClick={(e) => { e.stopPropagation(); onToggleShown?.(i) }} />
             )}
             <button
@@ -111,13 +88,13 @@ export default function StepList({
             </button>
             {it.control && <div className="flex-1 min-w-0" onClick={(e) => e.stopPropagation()}>{it.control}</div>}
             {it.actions?.map((a) => (
-              <Button key={a.label} tone="ghost" quiet iconOnly={a.icon} size={size} aria-label={a.label}
+              <Button key={a.label} variant="ghost" quiet iconOnly={a.icon} size={size} aria-label={a.label}
                 aria-hidden={a.hidden || undefined} tabIndex={a.hidden ? -1 : undefined}
                 className={a.hidden ? 'invisible pointer-events-none' : undefined}
                 onClick={(e) => { e.stopPropagation(); if (!a.hidden) a.onClick?.() }} />
             ))}
             {!readOnly && onRemove && (
-              <Button tone="ghost" quiet iconOnly="x" size={size} aria-label={`Remove step ${i + 1}`} onClick={(e) => { e.stopPropagation(); onRemove(i) }} />
+              <Button variant="ghost" quiet iconOnly="x" size={size} aria-label={`Remove step ${i + 1}`} onClick={(e) => { e.stopPropagation(); onRemove(i) }} />
             )}
           </li>
         )

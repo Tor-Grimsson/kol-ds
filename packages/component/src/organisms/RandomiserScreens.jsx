@@ -79,7 +79,7 @@ function ScreenCard({ title, onBack, onClose, onLeave, onSheet, cap, children })
       <div className="touch-none" {...swipe} data-rail-head>
         <div className="flex h-6 items-center justify-center"><span className="h-1 w-9 rounded-full bg-(--kol-ui-line)" /></div>
         <div className="flex h-12 items-center gap-2 px-4">
-          {onBack && <Button tone="ghost" iconLeft="arrow-left" className="-ml-3" onClick={onBack} data-back="">Back</Button>}
+          {onBack && <Button variant="ghost" iconLeft="arrow-left" className="-ml-3" onClick={onBack} data-back="">Back</Button>}
           {title && <span className="kol-ui-section truncate text-surface-on-primary">{title}</span>}
         </div>
       </div>

@@ -18,7 +18,7 @@ function FileWindow() {
   return (
     <QuickLookFrame title={name} meta={meta} onClose={() => {}}
       nav={{ index: i, total: FILES.length, onPrev: () => step(-1), onNext: () => step(1) }}
-      actions={<ActionButton chrome="inline" size="sm" icon="download" label="Download" href="#" />}>
+      actions={<ActionButton chrome="inline" size="xs" icon="download" label="Download" href="#" />}>
       <FileIcon ext={ext} glyph={glyph} className="w-[160px] m-16" />
     </QuickLookFrame>
   )

@@ -26,7 +26,7 @@ export default function WindowGeneratorPreview() {
   const close = () => setOpen(false)
   return (
     <>
-      <Button size="sm" onClick={() => setOpen(true)}>Open window</Button>
+      <Button size="xs" onClick={() => setOpen(true)}>Open window</Button>
       {open && (
         <WindowGenerator tool={tool} title="Stripe Array" kind="Arrays" steps={STEPS} step={step} onStep={setStep} params={p}
           groups={step === 'stripe' ? [LAYOUT, RAMPS] : []} advanced={[MORE]} advancedKey={`preview:${step}`} curves={CURVES}

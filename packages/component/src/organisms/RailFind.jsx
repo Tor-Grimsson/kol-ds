@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
+import SearchInput from '../molecules/SearchInput.jsx'
 import Link from '../atoms/Link.jsx'
 import ButtonGroup from '../molecules/ButtonGroup.jsx'
 import Dropdown from '../molecules/Dropdown.jsx'
@@ -65,14 +66,14 @@ export default function RailFind({
     <>
       <LabeledControlSection variant="editor">
         <div className="flex items-center gap-2">
-          <Input size="md" iconLeft="search" autoFocus aria-label="Find" placeholder="Find" className="min-w-0 flex-1"
+          <SearchInput autoFocus aria-label="Find" placeholder="Find" className="min-w-0 flex-1"
             value={query} onChange={(e) => onChange?.({ query: e.target.value })} onKeyDown={onKeyDown} />
           <span ref={optsRef} className="flex"><Button iconOnly="sliders-rows" aria-label="Find options" aria-expanded={menu} onClick={() => setMenu((o) => !o)} className="size-4!"/></span>
           <Button iconOnly="x" aria-label="Close find" onClick={onClose} className="size-4!"/>
         </div>
         {replacing && (
           <>
-            <Input size="md" iconLeft="arrow-right" aria-label="Replace" placeholder="Replace with…"
+            <Input size="xs" iconLeft="arrow-right" aria-label="Replace" placeholder="Replace with…"
               value={replace} onChange={(e) => onChange?.({ replace: e.target.value })} onKeyDown={onKeyDown} />
             <ButtonGroup align="right">
               <Button disabled={!canReplace} onClick={onReplace}>Replace</Button>

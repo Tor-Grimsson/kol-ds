@@ -52,7 +52,7 @@ function OpacityField({ value, onChange }) {
   return (
     <label className="ml-auto flex items-center gap-2">
       <span className="text-[11px] leading-[15px] text-oq-64">Opacity</span>
-      <Input size="sm" key={value} aria-label="Opacity" defaultValue={`${value}%`} className="w-16"
+      <Input size="xs" key={value} aria-label="Opacity" defaultValue={`${value}%`} className="w-16"
         onBlur={(e) => { const v = Math.round(parseFloat(e.target.value)); if (Number.isFinite(v)) onChange?.(Math.max(0, Math.min(100, v))); else e.target.value = `${value}%` }}
         onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
     </label>

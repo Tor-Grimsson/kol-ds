@@ -28,7 +28,7 @@ const CursorTrail = () => {
       <motion.div
         className="fixed w-4 h-4 rounded-full pointer-events-none z-[9999]"
         style={{
-          backgroundColor: 'var(--kol-color-absolute-white)',
+          backgroundColor: 'var(--kol-color-white)',
           left: 0,
           top: 0,
           x: cursorX,
@@ -41,7 +41,7 @@ const CursorTrail = () => {
       <motion.div
         className="fixed w-8 h-8 rounded-full border-2 pointer-events-none z-[9998] opacity-50"
         style={{
-          borderColor: 'var(--kol-color-absolute-white)',
+          borderColor: 'var(--kol-color-white)',
           left: 0,
           top: 0,
           x: follower1X,
@@ -54,7 +54,7 @@ const CursorTrail = () => {
       <motion.div
         className="fixed w-12 h-12 rounded-full border pointer-events-none z-[9997] opacity-30"
         style={{
-          borderColor: 'var(--kol-color-absolute-white)',
+          borderColor: 'var(--kol-color-white)',
           left: 0,
           top: 0,
           x: follower2X,
@@ -67,7 +67,7 @@ const CursorTrail = () => {
       <motion.div
         className="fixed w-16 h-16 rounded-full border pointer-events-none z-[9996] opacity-20"
         style={{
-          borderColor: 'var(--kol-color-absolute-white)',
+          borderColor: 'var(--kol-color-white)',
           left: 0,
           top: 0,
           x: follower3X,

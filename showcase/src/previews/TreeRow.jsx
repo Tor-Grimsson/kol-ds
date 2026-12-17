@@ -1,15 +1,15 @@
 import { useState } from 'react'
-import { IconToggle, TreeRow } from '@kolkrabbi/kol-component'
+import { Toggle, TreeRow } from '@kolkrabbi/kol-component'
 
 export const stage = 'sm'
 export const sizes = ['sm', 'xs', 'md', 'lg']
 
 export const variants = ['default', 'list']
 
-export default function TreeRowPreview({ size = 'sm', variant = 'default' }) {
+export default function TreeRowPreview({ size = 'xs', variant = 'default' }) {
   if (variant === 'list') return (
     <div className="flex w-60 flex-col gap-1">
-      <TreeRow list label="Version 1" active leading={<IconToggle size="2xs" icon="eye-on" label="Hide Version 1" pressed onClick={() => {}} />} />
+      <TreeRow list label="Version 1" active leading={<Toggle plain size="2xs" icon="eye-on" label="Hide Version 1" pressed onClick={() => {}} />} />
     </div>
   )
   return (
@@ -19,7 +19,7 @@ export default function TreeRowPreview({ size = 'sm', variant = 'default' }) {
   )
 }
 
-export function examples({ size = 'sm', variant = 'default' }) {
+export function examples({ size = 'xs', variant = 'default' }) {
   const [open, setOpen] = useState(true)
   if (variant === 'list') return (
     <div className="flex w-60 flex-col gap-1">
@@ -27,7 +27,7 @@ export function examples({ size = 'sm', variant = 'default' }) {
       <TreeRow list label="Page 2" />
       <TreeRow list tree expanded icon="square" label="Group" />
       <TreeRow list tree depth={1} icon="circle" label="Ellipse" active />
-      <TreeRow list size="sm" icon="home-01" label="Home" active />
+      <TreeRow list size="xs" icon="home-01" label="Home" active />
       <TreeRow list size="md" label="Inter 12" />
       <TreeRow list size="lg" icon="search" label="Search files" active />
       <TreeRow list label="Studio" count={3} expanded onToggle={() => {}} />

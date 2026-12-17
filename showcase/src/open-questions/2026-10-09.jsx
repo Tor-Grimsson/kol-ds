@@ -103,7 +103,7 @@ export default function OpenQuestionsRound9() {
                   <span key={k} className="kol-mono-12 rounded px-4 py-2" style={{ background: `var(${v})`, color: 'var(--kol-surface-on-primary)' }}>{k}</span>
                 ))}
               </div>
-              <div><Button tone="primary" size="sm">Hover me</Button></div>
+              <div><Button variant="secondary" size="xs">Hover me</Button></div>
             </div>
           ))}
         </div>

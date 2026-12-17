@@ -49,7 +49,7 @@ Every section takes **`background`** — a named surface (`primary` · `secondar
 | `SectionCards` | `FeaturesCardSection` | `SectionText` header over a row of `SectionCardItem`s + a centred action row |
 | `SectionCardItem` | `CardFeatureItem` | the card `SectionCards` is made of — title + icon, visual, description (the composition is the card; its parts are card items) |
 | `SectionCta` | `CtaGlobal` | `editorial`: display wordmark beside stacked label-over-value rows, each a `SectionText` · `centered`: rule · heading · mono line · Buttons (was FoundryCTA) |
-| `SectionFaq` | new | `SectionText` header over `Accordion` `{ q, a }` items; `singleOpen` optional |
+| `SectionFaq` | new | `SectionText` header over `Accordion` `{ q, a }` items, one open at a time |
 | `SectionNewsletter` | `NewsletterBand` | `SectionText` (centred) over the email form — Input + Button + aria-live status line — in its children slot; `title` → `headline`, `description` → `body` (2026-08-27) |
 | `LabeledControlSection variant="inspector"` | `Section`, `InspectorSection` | the inspector's label + stack (+ `divided`); renamed so it stops sitting inside this family's rail, folded into LabeledControlSection 2026-12-13 |
 

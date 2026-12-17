@@ -65,67 +65,37 @@ function shortcutFolds(shortcuts, path) {
 }
 
 /**
- * CommandOverlay — The ⌘K search modal. The ⌘K overlay: search, add, go, shortcuts. Was `ShellSearchOverlay` (still exported, an
- * alias). `mode` names what the overlay is for — `search` (default) · `add` · `shortcuts` (`go` is search's old name). In
- * `shortcuts` it draws `shortcuts` (the AppHub keymap) with NO field, as fold rows: the current page's sections
- * under "Shortcuts", every one open on arrival (its keys in place, label and combo, never run), the footer's
- * Collapse all folding them. AppHub's `S` opens this; its ⌘K opens `search` over files, pages and the same keymap.
+ * CommandOverlay — The search window: find a page, a file or an action, and go.
  *
- * FOLD ROWS, any mode: a row with `items` is a category — Enter / → / click opens it in place, ← or Enter again
- * closes it; its children are ordinary rows (Enter selects them). An "All" category is just a fold row holding
- * every item. `open: true` on a fold row starts it open; ⌘/Ctrl+Enter (and the footer's second line) opens or
- * closes them all.
+ * You filter the rows and pass them in; picking one hands it to `onSelect`. The ⌘K key that opens it is yours to bind.
+ * The arrows move the lit row, Enter picks it, ⌘Enter opens every result, Escape closes. A row with `items` is a
+ * group that opens in place: ArrowRight or Enter opens it, ArrowLeft closes it.
  *
- * ARROWS (2026-10-17 — user: *"arrows up down can focus category and arrows left right can enter and back,
- * along with enter key"*): ↑↓ move through rows; → or Enter opens a category (a `keepOpen` row); ← goes back
- * (`onBack`). ← and → only step in and out while the field is empty — typing, they move the caret.
- *
- * Former ShellSearchOverlay — The ⌘K search modal: the dim and a centered panel, the field with its key mark, the tabs
- * when `tabs` is given, grouped rows (the label match-highlighted, the hint at the right), a rule and the key legend.
- * ONE BUILD since 2026-12-08 (`CommandOverlayGrouped`, below): a caller that passes `groups` keeps the lit row itself;
- * any other caller's rows are kept here (`CommandOverlaySelf`) and drawn by the same build. Distinct from Modal
- * (prompt/confirm only) — this is the search/command primitive.
- *
- * Content-agnostic: the consumer filters and passes `results`; selection
- * emits `onSelect(item)` (no navigation here — ported off react-router).
- * The ⌘K binding itself lives in the shell's key handler, not here.
- *
- * Keyboard: ArrowUp/ArrowDown rove the active row (mouse hover roves too),
- * Enter opens it (the top row from the first keystroke), ⌘/Ctrl+Enter opens every hit,
- * Escape closes. Focus trap: focus moves into the input on open, returns to
- * the opener on close, and Tab is pinned — rows are combobox options driven
- * via aria-activedescendant, never tab stops.
- *
- * @param {boolean}  open          mount/unmount the overlay
- * @param {Function} onClose       () => void — backdrop click, Escape, post-select
- * @param {Array}    results       pre-filtered rows: { id, label, group?, hint?, icon?, disabled?, disabledHint? }
- * @param {Array}    [suggestions] rows shown while the query is empty (same shape) —
- *                                 the search modal opens on somewhere to go, not a blank box
- * @param {string}   query         controlled query (drives the highlight slice)
- * @param {Function} onQueryChange (string) => void — input change
- * @param {Function} onSelect      (item) => void — row click / Enter; consumer navigates. A row
- *                                 with `keepOpen` or `action` selects and the modal stays open
- * @param {string}   placeholder   input placeholder
- * @param {string}   [enterLabel]  what Enter does when no row is picked — shown as
- *                                 the panel's last line, so Enter is never a surprise
- *                                 (e.g. `All results for “q”`). Rows may carry
- *                                 `highlights` ([start, end] ranges) from the engine, and a
- *                                 row with a `body` its `bodyHighlights`; both builds draw them.
- * @param {Function} [onOpenResults] (query) => void — ⌘/Ctrl+Enter: every hit, on the consumer's
- *                                 own results surface. Plain Enter keeps its meaning.
- * @param {string}   [resultsLabel] the footer's second line for ⌘Enter (e.g. `All results`)
- * @param {Function} [onBack]      a drill-in's way back (CommandOverlayModes, kol-monitor 2026-10-17): set, the
- *                                 search glyph becomes a back arrow in its slot (the field never moves); Backspace on an empty field calls it —
- *                                 instead of a "← All" row that scrolls away with the list
- * @param {string}   [backLabel]   the arrow's tooltip (default `Back`) — name where it goes ("All modules")
- * @param {string}   [selectLabel] the footer's Enter line while a row is highlighted (default
- *                                 `Go to page`) — a modal whose rows are not pages says what
- *                                 Enter does instead (the rack's module search: `Add module`)
- * @param {Array}    [groups]      the rows as the host keeps them (see `CommandOverlayGrouped`): with `active`, `onActive`,
- *                                 `tab` and `onTab` the host's too. Without it the rows are `results` and `suggestions`
- *                                 and the lit row is kept here.
- * @param {Array}    [tabs]        [{ id, label }]: a row shows under its `tab` and under the first; `tabOnly` only its own
- * @param {string|false} [shortcutHint]  the key mark in the empty field (default `⌘K` in `search`; `false` none)
+ * @param {boolean} open shows it
+ * @param {Function} onClose on Escape, a press outside, and after a pick
+ * @param {Array} [results=[]] the rows for the typed text: `{ id, label, group, hint, icon, body, disabled, disabledHint, items, keepOpen }`
+ * @param {Array} [suggestions=[]] the rows while the field is empty
+ * @param {string} [query] the typed text
+ * @param {Function} [onQueryChange] `(text)` as you type
+ * @param {Function} [onSelect] `(row)` on a pick; a row with `keepOpen` keeps the window open
+ * @param {string} [placeholder] the empty field's text
+ * @param {Array} [tabs] `[{ id, label }]`: a row shows under its `tab` and under the first
+ * @param {string} [selectLabel=Go to page] what Enter does, in the foot
+ * @param {string} [enterLabel] what Enter does when nothing matches
+ * @param {Function} [onExpand] Enter when nothing matches
+ * @param {Function} [onOpenResults] `(text)` on ⌘Enter: every result, on your own page
+ * @param {string} [resultsLabel=All results] the foot's words for ⌘Enter
+ * @param {Function} [onBack] a back arrow in the field; Backspace in an empty field calls it too
+ * @param {string} [backLabel=Back] the back arrow's name
+ * @param {'search'|'add'|'shortcuts'} [mode=search] `shortcuts` lists `shortcuts`, the app's keys, in groups
+ * @param {Array} [shortcuts=[]] the keys for `mode="shortcuts"`
+ * @param {string} [currentPath] the page, to pick the keys that work on it
+ * @param {Array} [chips=[]] tags over the field that narrow the results
+ * @param {Function} [onRemoveChip] `(chip)`
+ * @param {boolean} [expanded=false] shows `children` in place of the rows
+ * @param {string|false} [shortcutHint] a key in the empty field; none unless you ask
+ * @param {Array} [groups] the rows in groups, when you keep the lit row yourself, with `active` and `onActive`
+ * @param {string} [aria-label] names the window
  */
 function CommandOverlaySelf({ shortcutHint, open, onClose, results: raw = [], suggestions = [], expanded = false, onExpand, chips = [], onRemoveChip, children, query = '', onQueryChange, onSelect, placeholder, enterLabel, onOpenResults, resultsLabel = 'All results', selectLabel, onBack, backLabel = 'Back', mode = 'search', shortcuts = [], currentPath, tabs, size, 'aria-label': ariaLabel }) {
   if (mode === 'go') mode = 'search'
@@ -164,7 +134,7 @@ function CommandOverlaySelf({ shortcutHint, open, onClose, results: raw = [], su
       active={active}
       onActive={setActive}
       onSelect={pick}
-      mark={shortcutHint === undefined ? (mode === 'search' ? '⌘K' : null) : shortcutHint || null}
+      mark={shortcutHint || null}
       enterWord={selectLabel ?? MODE_LABEL[mode] ?? 'Go to page'}
       emptyEnterWord={enterLabel}
       onEmptyEnter={onExpand}
@@ -217,7 +187,7 @@ const FootKey = ({ k, children }) => <span className="flex items-center gap-1"><
 const FOLD_INDENT = { paddingLeft: 'calc(var(--kol-spacing-3) * 2 + 20px)' }
 const FOLD_INDENT_MD = { paddingLeft: 36 }
 
-function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQueryChange, placeholder = 'Search tools, actions, pages…', tabs = [], tab, onTab, groups = [], active = -1, onActive, onSelect, empty, mark = '⌘K', size = 'md', 'aria-label': ariaLabel , enterWord, emptyEnterWord, onEmptyEnter, onBack, backLabel = 'Back', more, head, body }) {
+function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQueryChange, placeholder = 'Search tools, actions, pages…', tabs = [], tab, onTab, groups = [], active = -1, onActive, onSelect, empty, mark = null, size = 'md', 'aria-label': ariaLabel , enterWord, emptyEnterWord, onEmptyEnter, onBack, backLabel = 'Back', more, head, body }) {
   const keymap = mode === 'shortcuts'
   const field = true
   const [ownQuery, setOwnQuery] = useState('')
@@ -316,7 +286,7 @@ function CommandOverlayGrouped({ open, onClose, mode = 'search', query = '', onQ
             {head}
             <Input
               ref={input}
-              size={md ? 'md' : 'lg'}
+              size="md"
               iconLeft={onBack ? undefined : 'search'}
               slotLeft={onBack && (
                 <button type="button" aria-label={backLabel} onMouseDown={(e) => e.preventDefault()} onClick={onBack} className="flex shrink-0 cursor-pointer items-center text-oq-64 transition-colors hover:text-oq-96">

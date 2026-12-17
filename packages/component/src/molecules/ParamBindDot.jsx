@@ -45,12 +45,11 @@ export default function ParamBindDot({ align = 'end', ...props }) {
   return <ParamBindDotMenu {...props} align={align} />
 }
 
-const Dot = forwardRef(function Dot({ bound, className = '', size = 'sm', accent, open, ...rest }, ref) {
+const Dot = forwardRef(function Dot({ bound, className = '', size = 'sm', open, ...rest }, ref) {
   return (
     <button
       ref={ref}
       type="button"
-      data-accent={accent === 'secondary' ? accent : undefined}
       data-size={['xs', 'sm', 'md'].includes(size) ? size : 'sm'}
       {...rest}
       className={`kol-param-bind-dot group inline-flex shrink-0 items-center justify-center p-0 border-0 bg-transparent cursor-pointer outline-none${open ? ' is-open' : ''} ${className}`.trim()}
@@ -70,14 +69,13 @@ function ParamBindDotMenu({
   align = 'end',
   minWidth = 180,
   className = '',
-  accent,
 }) {
   const tip = tooltip ?? (bound ? (mode ? `Bound · ${mode}` : 'Bound') : 'Modulate')
   const name = [`Modulate${label ? ` ${label}` : ''}`, bound && mode ? `(${mode})` : ''].filter(Boolean).join(' ')
   return (
     <Menu align={align} minWidth={minWidth} items={items} trigger={({ open, props }) => (
       <Tooltip label={open ? null : tip}>
-        <Dot data-bind-dot aria-label={name} bound={bound} size={size} className={className} accent={accent} open={open} {...props} />
+        <Dot data-bind-dot aria-label={name} bound={bound} size={size} className={className} open={open} {...props} />
       </Tooltip>
     )} />
   )

@@ -126,267 +126,38 @@
 
 :root,
 :is([data-theme="light"], .light) {
-  --kol-oq-ab-01: color-mix(in srgb, var(--kol-color-ab-white) 1%, var(--kol-color-ab-black));
-  --kol-oq-ab-02: color-mix(in srgb, var(--kol-color-ab-white) 2%, var(--kol-color-ab-black));
-  --kol-oq-ab-04: color-mix(in srgb, var(--kol-color-ab-white) 4%, var(--kol-color-ab-black));
-  --kol-oq-ab-06: color-mix(in srgb, var(--kol-color-ab-white) 6%, var(--kol-color-ab-black));
-  --kol-oq-ab-08: color-mix(in srgb, var(--kol-color-ab-white) 8%, var(--kol-color-ab-black));
-  --kol-oq-ab-12: color-mix(in srgb, var(--kol-color-ab-white) 12%, var(--kol-color-ab-black));
-  --kol-oq-ab-16: color-mix(in srgb, var(--kol-color-ab-white) 16%, var(--kol-color-ab-black));
-  --kol-oq-ab-24: color-mix(in srgb, var(--kol-color-ab-white) 24%, var(--kol-color-ab-black));
-  --kol-oq-ab-32: color-mix(in srgb, var(--kol-color-ab-white) 32%, var(--kol-color-ab-black));
-  --kol-oq-ab-40: color-mix(in srgb, var(--kol-color-ab-white) 40%, var(--kol-color-ab-black));
-  --kol-oq-ab-48: color-mix(in srgb, var(--kol-color-ab-white) 48%, var(--kol-color-ab-black));
-  --kol-oq-ab-64: color-mix(in srgb, var(--kol-color-ab-white) 64%, var(--kol-color-ab-black));
-  --kol-oq-ab-72: color-mix(in srgb, var(--kol-color-ab-white) 72%, var(--kol-color-ab-black));
-  --kol-oq-ab-80: color-mix(in srgb, var(--kol-color-ab-white) 80%, var(--kol-color-ab-black));
-  --kol-oq-ab-88: color-mix(in srgb, var(--kol-color-ab-white) 88%, var(--kol-color-ab-black));
   --kol-oq-ab-96: color-mix(in srgb, var(--kol-color-ab-white) 96%, var(--kol-color-ab-black));
-  --kol-oq-ab-100: var(--kol-color-ab-white);
 
 }
 
 :is([data-theme="dark"], .dark) {
-  --kol-oq-ab-01: color-mix(in srgb, var(--kol-color-ab-black) 1%, var(--kol-color-ab-white));
-  --kol-oq-ab-02: color-mix(in srgb, var(--kol-color-ab-black) 2%, var(--kol-color-ab-white));
-  --kol-oq-ab-04: color-mix(in srgb, var(--kol-color-ab-black) 4%, var(--kol-color-ab-white));
-  --kol-oq-ab-06: color-mix(in srgb, var(--kol-color-ab-black) 6%, var(--kol-color-ab-white));
-  --kol-oq-ab-08: color-mix(in srgb, var(--kol-color-ab-black) 8%, var(--kol-color-ab-white));
-  --kol-oq-ab-12: color-mix(in srgb, var(--kol-color-ab-black) 12%, var(--kol-color-ab-white));
-  --kol-oq-ab-16: color-mix(in srgb, var(--kol-color-ab-black) 16%, var(--kol-color-ab-white));
-  --kol-oq-ab-24: color-mix(in srgb, var(--kol-color-ab-black) 24%, var(--kol-color-ab-white));
-  --kol-oq-ab-32: color-mix(in srgb, var(--kol-color-ab-black) 32%, var(--kol-color-ab-white));
-  --kol-oq-ab-40: color-mix(in srgb, var(--kol-color-ab-black) 40%, var(--kol-color-ab-white));
-  --kol-oq-ab-48: color-mix(in srgb, var(--kol-color-ab-black) 48%, var(--kol-color-ab-white));
-  --kol-oq-ab-64: color-mix(in srgb, var(--kol-color-ab-black) 64%, var(--kol-color-ab-white));
-  --kol-oq-ab-72: color-mix(in srgb, var(--kol-color-ab-black) 72%, var(--kol-color-ab-white));
-  --kol-oq-ab-80: color-mix(in srgb, var(--kol-color-ab-black) 80%, var(--kol-color-ab-white));
-  --kol-oq-ab-88: color-mix(in srgb, var(--kol-color-ab-black) 88%, var(--kol-color-ab-white));
   --kol-oq-ab-96: color-mix(in srgb, var(--kol-color-ab-black) 96%, var(--kol-color-ab-white));
-  --kol-oq-ab-100: var(--kol-color-ab-black);
 
 }
 
 @media (prefers-color-scheme: dark) {
-:root:not([data-theme="light"]):not(.light) {
-      --kol-oq-ab-01: color-mix(in srgb, var(--kol-color-ab-black) 1%, var(--kol-color-ab-white));
-      --kol-oq-ab-02: color-mix(in srgb, var(--kol-color-ab-black) 2%, var(--kol-color-ab-white));
-      --kol-oq-ab-04: color-mix(in srgb, var(--kol-color-ab-black) 4%, var(--kol-color-ab-white));
-      --kol-oq-ab-06: color-mix(in srgb, var(--kol-color-ab-black) 6%, var(--kol-color-ab-white));
-      --kol-oq-ab-08: color-mix(in srgb, var(--kol-color-ab-black) 8%, var(--kol-color-ab-white));
-      --kol-oq-ab-12: color-mix(in srgb, var(--kol-color-ab-black) 12%, var(--kol-color-ab-white));
-      --kol-oq-ab-16: color-mix(in srgb, var(--kol-color-ab-black) 16%, var(--kol-color-ab-white));
-      --kol-oq-ab-24: color-mix(in srgb, var(--kol-color-ab-black) 24%, var(--kol-color-ab-white));
-      --kol-oq-ab-32: color-mix(in srgb, var(--kol-color-ab-black) 32%, var(--kol-color-ab-white));
-      --kol-oq-ab-40: color-mix(in srgb, var(--kol-color-ab-black) 40%, var(--kol-color-ab-white));
-      --kol-oq-ab-48: color-mix(in srgb, var(--kol-color-ab-black) 48%, var(--kol-color-ab-white));
-      --kol-oq-ab-64: color-mix(in srgb, var(--kol-color-ab-black) 64%, var(--kol-color-ab-white));
-      --kol-oq-ab-72: color-mix(in srgb, var(--kol-color-ab-black) 72%, var(--kol-color-ab-white));
-      --kol-oq-ab-80: color-mix(in srgb, var(--kol-color-ab-black) 80%, var(--kol-color-ab-white));
-      --kol-oq-ab-88: color-mix(in srgb, var(--kol-color-ab-black) 88%, var(--kol-color-ab-white));
-      --kol-oq-ab-96: color-mix(in srgb, var(--kol-color-ab-black) 96%, var(--kol-color-ab-white));
-  --kol-oq-ab-100: var(--kol-color-ab-black);
-  
+  /* GENERATED from the rule above by scripts/generate-scheme-copies.mjs */
+  :root:not([data-theme="light"]):not(.light) {
+    --kol-oq-ab-96: color-mix(in srgb, var(--kol-color-ab-black) 96%, var(--kol-color-ab-white));
   }
 }
-.bg-oq-ab-01 { background-color: var(--kol-oq-ab-01); }
-.bg-oq-ab-02 { background-color: var(--kol-oq-ab-02); }
-.bg-oq-ab-04 { background-color: var(--kol-oq-ab-04); }
-.bg-oq-ab-06 { background-color: var(--kol-oq-ab-06); }
-.bg-oq-ab-08 { background-color: var(--kol-oq-ab-08); }
-.bg-oq-ab-12 { background-color: var(--kol-oq-ab-12); }
-.bg-oq-ab-16 { background-color: var(--kol-oq-ab-16); }
-.bg-oq-ab-24 { background-color: var(--kol-oq-ab-24); }
-.bg-oq-ab-32 { background-color: var(--kol-oq-ab-32); }
-.bg-oq-ab-40 { background-color: var(--kol-oq-ab-40); }
-.bg-oq-ab-48 { background-color: var(--kol-oq-ab-48); }
-.bg-oq-ab-64 { background-color: var(--kol-oq-ab-64); }
-.bg-oq-ab-72 { background-color: var(--kol-oq-ab-72); }
-.bg-oq-ab-80 { background-color: var(--kol-oq-ab-80); }
-.bg-oq-ab-88 { background-color: var(--kol-oq-ab-88); }
 .bg-oq-ab-96 { background-color: var(--kol-oq-ab-96); }
-.bg-oq-ab-100 { background-color: var(--kol-oq-ab-100); }
 
-.hover\:bg-oq-ab-01:hover { background-color: var(--kol-oq-ab-01); }
-.hover\:bg-oq-ab-02:hover { background-color: var(--kol-oq-ab-02); }
-.hover\:bg-oq-ab-04:hover { background-color: var(--kol-oq-ab-04); }
-.hover\:bg-oq-ab-06:hover { background-color: var(--kol-oq-ab-06); }
-.hover\:bg-oq-ab-08:hover { background-color: var(--kol-oq-ab-08); }
-.hover\:bg-oq-ab-12:hover { background-color: var(--kol-oq-ab-12); }
-.hover\:bg-oq-ab-16:hover { background-color: var(--kol-oq-ab-16); }
-.hover\:bg-oq-ab-24:hover { background-color: var(--kol-oq-ab-24); }
-.hover\:bg-oq-ab-32:hover { background-color: var(--kol-oq-ab-32); }
-.hover\:bg-oq-ab-40:hover { background-color: var(--kol-oq-ab-40); }
-.hover\:bg-oq-ab-48:hover { background-color: var(--kol-oq-ab-48); }
-.hover\:bg-oq-ab-64:hover { background-color: var(--kol-oq-ab-64); }
-.hover\:bg-oq-ab-72:hover { background-color: var(--kol-oq-ab-72); }
-.hover\:bg-oq-ab-80:hover { background-color: var(--kol-oq-ab-80); }
-.hover\:bg-oq-ab-88:hover { background-color: var(--kol-oq-ab-88); }
 .hover\:bg-oq-ab-96:hover { background-color: var(--kol-oq-ab-96); }
 
-.text-oq-ab-01 { color: var(--kol-oq-ab-01); }
-.text-oq-ab-02 { color: var(--kol-oq-ab-02); }
-.text-oq-ab-04 { color: var(--kol-oq-ab-04); }
-.text-oq-ab-06 { color: var(--kol-oq-ab-06); }
-.text-oq-ab-08 { color: var(--kol-oq-ab-08); }
-.text-oq-ab-12 { color: var(--kol-oq-ab-12); }
-.text-oq-ab-16 { color: var(--kol-oq-ab-16); }
-.text-oq-ab-24 { color: var(--kol-oq-ab-24); }
-.text-oq-ab-32 { color: var(--kol-oq-ab-32); }
-.text-oq-ab-40 { color: var(--kol-oq-ab-40); }
-.text-oq-ab-48 { color: var(--kol-oq-ab-48); }
-.text-oq-ab-64 { color: var(--kol-oq-ab-64); }
-.text-oq-ab-72 { color: var(--kol-oq-ab-72); }
-.text-oq-ab-80 { color: var(--kol-oq-ab-80); }
-.text-oq-ab-88 { color: var(--kol-oq-ab-88); }
 .text-oq-ab-96 { color: var(--kol-oq-ab-96); }
 
-.border-oq-ab-01 { border-color: var(--kol-oq-ab-01); }
-.border-oq-ab-02 { border-color: var(--kol-oq-ab-02); }
-.border-oq-ab-04 { border-color: var(--kol-oq-ab-04); }
-.border-oq-ab-06 { border-color: var(--kol-oq-ab-06); }
-.border-oq-ab-08 { border-color: var(--kol-oq-ab-08); }
-.border-oq-ab-12 { border-color: var(--kol-oq-ab-12); }
-.border-oq-ab-16 { border-color: var(--kol-oq-ab-16); }
-.border-oq-ab-24 { border-color: var(--kol-oq-ab-24); }
-.border-oq-ab-32 { border-color: var(--kol-oq-ab-32); }
-.border-oq-ab-40 { border-color: var(--kol-oq-ab-40); }
-.border-oq-ab-48 { border-color: var(--kol-oq-ab-48); }
-.border-oq-ab-64 { border-color: var(--kol-oq-ab-64); }
-.border-oq-ab-72 { border-color: var(--kol-oq-ab-72); }
-.border-oq-ab-80 { border-color: var(--kol-oq-ab-80); }
-.border-oq-ab-88 { border-color: var(--kol-oq-ab-88); }
 .border-oq-ab-96 { border-color: var(--kol-oq-ab-96); }
 
 :root {
-  --kol-oq-absolute-01: color-mix(in srgb, var(--kol-color-black) 1%, var(--kol-color-white));
-  --kol-oq-absolute-02: color-mix(in srgb, var(--kol-color-black) 2%, var(--kol-color-white));
-  --kol-oq-absolute-04: color-mix(in srgb, var(--kol-color-black) 4%, var(--kol-color-white));
-  --kol-oq-absolute-06: color-mix(in srgb, var(--kol-color-black) 6%, var(--kol-color-white));
-  --kol-oq-absolute-08: color-mix(in srgb, var(--kol-color-black) 8%, var(--kol-color-white));
-  --kol-oq-absolute-12: color-mix(in srgb, var(--kol-color-black) 12%, var(--kol-color-white));
-  --kol-oq-absolute-16: color-mix(in srgb, var(--kol-color-black) 16%, var(--kol-color-white));
-  --kol-oq-absolute-24: color-mix(in srgb, var(--kol-color-black) 24%, var(--kol-color-white));
-  --kol-oq-absolute-32: color-mix(in srgb, var(--kol-color-black) 32%, var(--kol-color-white));
-  --kol-oq-absolute-40: color-mix(in srgb, var(--kol-color-black) 40%, var(--kol-color-white));
-  --kol-oq-absolute-48: color-mix(in srgb, var(--kol-color-black) 48%, var(--kol-color-white));
-  --kol-oq-absolute-64: color-mix(in srgb, var(--kol-color-black) 64%, var(--kol-color-white));
-  --kol-oq-absolute-72: color-mix(in srgb, var(--kol-color-black) 72%, var(--kol-color-white));
-  --kol-oq-absolute-80: color-mix(in srgb, var(--kol-color-black) 80%, var(--kol-color-white));
-  --kol-oq-absolute-88: color-mix(in srgb, var(--kol-color-black) 88%, var(--kol-color-white));
   --kol-oq-absolute-96: color-mix(in srgb, var(--kol-color-black) 96%, var(--kol-color-white));
 
-  --kol-oq-absolute-inverse-01: color-mix(in srgb, var(--kol-color-white) 1%, var(--kol-color-black));
-  --kol-oq-absolute-inverse-02: color-mix(in srgb, var(--kol-color-white) 2%, var(--kol-color-black));
-  --kol-oq-absolute-inverse-04: color-mix(in srgb, var(--kol-color-white) 4%, var(--kol-color-black));
-  --kol-oq-absolute-inverse-06: color-mix(in srgb, var(--kol-color-white) 6%, var(--kol-color-black));
-  --kol-oq-absolute-inverse-08: color-mix(in srgb, var(--kol-color-white) 8%, var(--kol-color-black));
-  --kol-oq-absolute-inverse-12: color-mix(in srgb, var(--kol-color-white) 12%, var(--kol-color-black));
-  --kol-oq-absolute-inverse-16: color-mix(in srgb, var(--kol-color-white) 16%, var(--kol-color-black));
-  --kol-oq-absolute-inverse-24: color-mix(in srgb, var(--kol-color-white) 24%, var(--kol-color-black));
-  --kol-oq-absolute-inverse-32: color-mix(in srgb, var(--kol-color-white) 32%, var(--kol-color-black));
-  --kol-oq-absolute-inverse-40: color-mix(in srgb, var(--kol-color-white) 40%, var(--kol-color-black));
-  --kol-oq-absolute-inverse-48: color-mix(in srgb, var(--kol-color-white) 48%, var(--kol-color-black));
-  --kol-oq-absolute-inverse-64: color-mix(in srgb, var(--kol-color-white) 64%, var(--kol-color-black));
-  --kol-oq-absolute-inverse-72: color-mix(in srgb, var(--kol-color-white) 72%, var(--kol-color-black));
-  --kol-oq-absolute-inverse-80: color-mix(in srgb, var(--kol-color-white) 80%, var(--kol-color-black));
-  --kol-oq-absolute-inverse-88: color-mix(in srgb, var(--kol-color-white) 88%, var(--kol-color-black));
   --kol-oq-absolute-inverse-96: color-mix(in srgb, var(--kol-color-white) 96%, var(--kol-color-black));
 }
 
-.bg-oq-absolute-01 { background-color: var(--kol-oq-absolute-01); }
-.bg-oq-absolute-02 { background-color: var(--kol-oq-absolute-02); }
-.bg-oq-absolute-04 { background-color: var(--kol-oq-absolute-04); }
-.bg-oq-absolute-06 { background-color: var(--kol-oq-absolute-06); }
-.bg-oq-absolute-08 { background-color: var(--kol-oq-absolute-08); }
-.bg-oq-absolute-12 { background-color: var(--kol-oq-absolute-12); }
-.bg-oq-absolute-16 { background-color: var(--kol-oq-absolute-16); }
-.bg-oq-absolute-24 { background-color: var(--kol-oq-absolute-24); }
-.bg-oq-absolute-32 { background-color: var(--kol-oq-absolute-32); }
-.bg-oq-absolute-40 { background-color: var(--kol-oq-absolute-40); }
-.bg-oq-absolute-48 { background-color: var(--kol-oq-absolute-48); }
-.bg-oq-absolute-64 { background-color: var(--kol-oq-absolute-64); }
-.bg-oq-absolute-72 { background-color: var(--kol-oq-absolute-72); }
-.bg-oq-absolute-80 { background-color: var(--kol-oq-absolute-80); }
-.bg-oq-absolute-88 { background-color: var(--kol-oq-absolute-88); }
 .bg-oq-absolute-96 { background-color: var(--kol-oq-absolute-96); }
-.text-oq-absolute-01 { color: var(--kol-oq-absolute-01); }
-.text-oq-absolute-02 { color: var(--kol-oq-absolute-02); }
-.text-oq-absolute-04 { color: var(--kol-oq-absolute-04); }
-.text-oq-absolute-06 { color: var(--kol-oq-absolute-06); }
-.text-oq-absolute-08 { color: var(--kol-oq-absolute-08); }
-.text-oq-absolute-12 { color: var(--kol-oq-absolute-12); }
-.text-oq-absolute-16 { color: var(--kol-oq-absolute-16); }
-.text-oq-absolute-24 { color: var(--kol-oq-absolute-24); }
-.text-oq-absolute-32 { color: var(--kol-oq-absolute-32); }
-.text-oq-absolute-40 { color: var(--kol-oq-absolute-40); }
-.text-oq-absolute-48 { color: var(--kol-oq-absolute-48); }
-.text-oq-absolute-64 { color: var(--kol-oq-absolute-64); }
-.text-oq-absolute-72 { color: var(--kol-oq-absolute-72); }
-.text-oq-absolute-80 { color: var(--kol-oq-absolute-80); }
-.text-oq-absolute-88 { color: var(--kol-oq-absolute-88); }
 .text-oq-absolute-96 { color: var(--kol-oq-absolute-96); }
-.border-oq-absolute-01 { border-color: var(--kol-oq-absolute-01); }
-.border-oq-absolute-02 { border-color: var(--kol-oq-absolute-02); }
-.border-oq-absolute-04 { border-color: var(--kol-oq-absolute-04); }
-.border-oq-absolute-06 { border-color: var(--kol-oq-absolute-06); }
-.border-oq-absolute-08 { border-color: var(--kol-oq-absolute-08); }
-.border-oq-absolute-12 { border-color: var(--kol-oq-absolute-12); }
-.border-oq-absolute-16 { border-color: var(--kol-oq-absolute-16); }
-.border-oq-absolute-24 { border-color: var(--kol-oq-absolute-24); }
-.border-oq-absolute-32 { border-color: var(--kol-oq-absolute-32); }
-.border-oq-absolute-40 { border-color: var(--kol-oq-absolute-40); }
-.border-oq-absolute-48 { border-color: var(--kol-oq-absolute-48); }
-.border-oq-absolute-64 { border-color: var(--kol-oq-absolute-64); }
-.border-oq-absolute-72 { border-color: var(--kol-oq-absolute-72); }
-.border-oq-absolute-80 { border-color: var(--kol-oq-absolute-80); }
-.border-oq-absolute-88 { border-color: var(--kol-oq-absolute-88); }
 .border-oq-absolute-96 { border-color: var(--kol-oq-absolute-96); }
-.bg-oq-absolute-inverse-01 { background-color: var(--kol-oq-absolute-inverse-01); }
-.bg-oq-absolute-inverse-02 { background-color: var(--kol-oq-absolute-inverse-02); }
-.bg-oq-absolute-inverse-04 { background-color: var(--kol-oq-absolute-inverse-04); }
-.bg-oq-absolute-inverse-06 { background-color: var(--kol-oq-absolute-inverse-06); }
-.bg-oq-absolute-inverse-08 { background-color: var(--kol-oq-absolute-inverse-08); }
-.bg-oq-absolute-inverse-12 { background-color: var(--kol-oq-absolute-inverse-12); }
-.bg-oq-absolute-inverse-16 { background-color: var(--kol-oq-absolute-inverse-16); }
-.bg-oq-absolute-inverse-24 { background-color: var(--kol-oq-absolute-inverse-24); }
-.bg-oq-absolute-inverse-32 { background-color: var(--kol-oq-absolute-inverse-32); }
-.bg-oq-absolute-inverse-40 { background-color: var(--kol-oq-absolute-inverse-40); }
-.bg-oq-absolute-inverse-48 { background-color: var(--kol-oq-absolute-inverse-48); }
-.bg-oq-absolute-inverse-64 { background-color: var(--kol-oq-absolute-inverse-64); }
-.bg-oq-absolute-inverse-72 { background-color: var(--kol-oq-absolute-inverse-72); }
-.bg-oq-absolute-inverse-80 { background-color: var(--kol-oq-absolute-inverse-80); }
-.bg-oq-absolute-inverse-88 { background-color: var(--kol-oq-absolute-inverse-88); }
 .bg-oq-absolute-inverse-96 { background-color: var(--kol-oq-absolute-inverse-96); }
-.text-oq-absolute-inverse-01 { color: var(--kol-oq-absolute-inverse-01); }
-.text-oq-absolute-inverse-02 { color: var(--kol-oq-absolute-inverse-02); }
-.text-oq-absolute-inverse-04 { color: var(--kol-oq-absolute-inverse-04); }
-.text-oq-absolute-inverse-06 { color: var(--kol-oq-absolute-inverse-06); }
-.text-oq-absolute-inverse-08 { color: var(--kol-oq-absolute-inverse-08); }
-.text-oq-absolute-inverse-12 { color: var(--kol-oq-absolute-inverse-12); }
-.text-oq-absolute-inverse-16 { color: var(--kol-oq-absolute-inverse-16); }
-.text-oq-absolute-inverse-24 { color: var(--kol-oq-absolute-inverse-24); }
-.text-oq-absolute-inverse-32 { color: var(--kol-oq-absolute-inverse-32); }
-.text-oq-absolute-inverse-40 { color: var(--kol-oq-absolute-inverse-40); }
-.text-oq-absolute-inverse-48 { color: var(--kol-oq-absolute-inverse-48); }
-.text-oq-absolute-inverse-64 { color: var(--kol-oq-absolute-inverse-64); }
-.text-oq-absolute-inverse-72 { color: var(--kol-oq-absolute-inverse-72); }
-.text-oq-absolute-inverse-80 { color: var(--kol-oq-absolute-inverse-80); }
-.text-oq-absolute-inverse-88 { color: var(--kol-oq-absolute-inverse-88); }
 .text-oq-absolute-inverse-96 { color: var(--kol-oq-absolute-inverse-96); }
-.border-oq-absolute-inverse-01 { border-color: var(--kol-oq-absolute-inverse-01); }
-.border-oq-absolute-inverse-02 { border-color: var(--kol-oq-absolute-inverse-02); }
-.border-oq-absolute-inverse-04 { border-color: var(--kol-oq-absolute-inverse-04); }
-.border-oq-absolute-inverse-06 { border-color: var(--kol-oq-absolute-inverse-06); }
-.border-oq-absolute-inverse-08 { border-color: var(--kol-oq-absolute-inverse-08); }
-.border-oq-absolute-inverse-12 { border-color: var(--kol-oq-absolute-inverse-12); }
-.border-oq-absolute-inverse-16 { border-color: var(--kol-oq-absolute-inverse-16); }
-.border-oq-absolute-inverse-24 { border-color: var(--kol-oq-absolute-inverse-24); }
-.border-oq-absolute-inverse-32 { border-color: var(--kol-oq-absolute-inverse-32); }
-.border-oq-absolute-inverse-40 { border-color: var(--kol-oq-absolute-inverse-40); }
-.border-oq-absolute-inverse-48 { border-color: var(--kol-oq-absolute-inverse-48); }
-.border-oq-absolute-inverse-64 { border-color: var(--kol-oq-absolute-inverse-64); }
-.border-oq-absolute-inverse-72 { border-color: var(--kol-oq-absolute-inverse-72); }
-.border-oq-absolute-inverse-80 { border-color: var(--kol-oq-absolute-inverse-80); }
-.border-oq-absolute-inverse-88 { border-color: var(--kol-oq-absolute-inverse-88); }
 .border-oq-absolute-inverse-96 { border-color: var(--kol-oq-absolute-inverse-96); }

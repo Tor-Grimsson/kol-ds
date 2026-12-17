@@ -2,7 +2,7 @@
 
 The KOL **content / CMS system** — the two Sanity-driven streams of kolkrabbi.io, `/stack` (blog editorial) and `/work` (portfolio), lifted into one package because they share a content model and version on their own cadence.
 
-Data is **consumer-injected** (portable text / project docs). The shared primitives — `ContentFilters`, `DropdownTagFilter`, `ShellSearchOverlay`, `GalleryCarousel`, `Avatar`, `Tag` — stay in `@kolkrabbi/kol-component` (core, used by 7–10 consumers); this package depends on them.
+Data is **consumer-injected** (portable text / project docs). The shared primitives — `ContentFilters`, `ShellSearchOverlay`, `GalleryCarousel`, `Avatar`, `Tag` — stay in `@kolkrabbi/kol-component` (core, used by 7–10 consumers); this package depends on them.
 
 ## What's in the box
 

@@ -6,50 +6,17 @@ import { Menu } from './Menu.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
 import { glyphSize, indicatorSize } from '../hooks/glyphLadders.js'
 
-/**
- * Dropdown — Pick one value from a list. trigger IS button chrome (2026-07-08 chrome law).
- *
- * The trigger emits `kol-btn kol-btn-{variant} kol-btn-{size}` so it renders
- * pixel-identical to a Button of the same variant/size — fills, hover,
- * active, focus ring all come from the button rules in kol-theme.
- * `.kol-dd-*` classes only add trigger layout + the open/panel fusion.
- *
- *   variant unset (default)     — the tone of the nearest `kol-tone-*` wrapper,
- *     else primary (tone-is-the-ground-axis, 2026-09-03)
- *   variant="primary"           — filled trigger; open panel continues the
- *     same fill (one piece: no border, no gap, hairline divider inside)
- *   variant="grey"              — oq-12 filled trigger (opaque per the fill
- *                                 law); panel continues it
- *   tone="inverse"              — the dark chip (`fg-ab-24`) for a washed
- *                                 plane, the panel continuing it (ControlToneInverse,
- *                                 kol-website 2026-08-27); same prop on ViewToggle · Input
- *   variant="raised"            — RETIRING (2026-10-31): an alias of `tone="primary"`, the ground it only ever
- *                                 differed by. Use the tone.
- *   variant="outline"           — bordered trigger; open panel carries the
- *     same border, trigger's bottom edge acts as the divider
- *
- * Legacy aliases (pre-law variants, kept so call-sites don't break):
- *   default → primary · subtle → primary · minimal → outline
- *
- * Size: dropdowns are `sm` at EVERY viewport unless the consumer passes an
- * explicit `size` prop (user law 2026-07-28 — desktop is sm, always, and
- * smaller viewports never resolve larger than desktop). The old auto-ramp
- * (lg ≥1024 / md ≥768 / sm below) is gone.
- *
- * An action menu (rows as data under a trigger) is `Menu` (the Menu* family, 2026-10-31), not this.
- */
-
-const ROW_PAD = { xs: 'px-1', sm: 'px-2', md: 'px-3', lg: 'px-4' }
+const ROW_PAD = { xs: 'px-2', sm: 'px-2', md: 'px-3', lg: 'px-4' }
 const ROW_H = { xs: 'h-[var(--kol-ctl-xs)]', sm: 'h-[var(--kol-ctl-sm)]', md: 'h-[var(--kol-ctl-md)]', lg: 'h-[var(--kol-ctl-lg)]' }
 const ROW = { xs: `kol-control-xs ${ROW_PAD.xs} ${ROW_H.xs}`, sm: `kol-control-sm ${ROW_PAD.sm} ${ROW_H.sm}`, md: `kol-control-md ${ROW_PAD.md} ${ROW_H.md}`, lg: `kol-control-lg ${ROW_PAD.lg} ${ROW_H.lg}` }
 
 const LEGACY_VARIANTS = { default: 'primary', subtle: 'primary', minimal: 'outline' }
 
-function DropdownField({ size, tone, value, options = [], onChange, menu, ariaLabel, align = 'left', className = '', variant, accent, ...rest }) { // eslint-disable-line no-unused-vars
+function DropdownField({ size, tone, value, options = [], onChange, menu, ariaLabel, align = 'left', className = '', variant, ...rest }) { // eslint-disable-line no-unused-vars
   const ref = useRef(null)
   const [open, setOpen] = useState(false)
   const outlined = !['primary', 'grey'].includes(tone)
-  const xs = size === 'xs'
+  const xs = false
   const all = options.map((o) => (typeof o === 'string' ? { value: o, label: o } : o)).filter((o) => !o?.heading)
   const opts = all.filter((o) => !o?.divider)
   const current = opts.find((o) => String(o.value) === String(value)) ?? (value != null && value !== '' && opts.length ? { label: value } : opts[0]) ?? { label: value }
@@ -70,7 +37,6 @@ function DropdownField({ size, tone, value, options = [], onChange, menu, ariaLa
         aria-expanded={open}
         aria-label={ariaLabel}
         data-kol-dropdown=""
-        data-accent={accent === 'secondary' ? accent : undefined}
         onClick={() => (open ? close() : setOpen(true))}
         onKeyDown={(e) => {
           if (!['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(e.key)) return
@@ -90,7 +56,6 @@ function DropdownField({ size, tone, value, options = [], onChange, menu, ariaLa
         onSelect={(row) => onChange?.(typeof row.value === 'number' ? row.value : String(row.value))}
         groups={groups}
         placement={/right/.test(align) ? 'bottom-end' : 'bottom-start'}
-        accent={accent}
         aria-label={ariaLabel}
         minWidth={ref.current?.offsetWidth}
       />}
@@ -98,6 +63,30 @@ function DropdownField({ size, tone, value, options = [], onChange, menu, ariaLa
   )
 }
 
+/**
+ * Dropdown — Pick one value from a list.
+ *
+ * @param {Array} [options=[]] `{ value, label, icon?, shortcut? }`, or `{ heading }` and `{ divider: true }` to group them
+ * @param {*} [value] the picked value
+ * @param {Function} [onChange] `(value)` when a row is picked
+ * @param {'xs'|'sm'|'md'|'lg'} [size=xs] the trigger's height, and its list's rows and text
+ * @param {'primary'|'grey'|'outline'} [variant] the trigger's fill; unset, the tone around it
+ * @param {string} [tone=default] the tone of the trigger and its list, `inverse` for a washed ground
+ * @param {number} [maxRows=10] rows shown before the list scrolls
+ * @param {number|string} [rowHeight] a row's height, when it must differ from the trigger's
+ * @param {boolean} [multiple=false] several values; `value` is then an array or a Set and the list stays open
+ * @param {string} [label] the trigger's text when `multiple`
+ * @param {string|ReactNode} [iconOnly] an icon in place of the trigger's text
+ * @param {ReactNode} [triggerAdornment] a node at the trigger's end
+ * @param {Function} [onOptionHover] `(value | null)` as the pointer moves over the rows, for a live preview
+ * @param {boolean} [defaultOpen=false] opens on mount
+ * @param {string} [id] the trigger's id, so a label elsewhere points at it (Field sets it)
+ * @param {boolean} [disabled=false] the trigger cannot be pressed
+ * @param {boolean} [stayOpen=false] an outside press does not close it
+ * @param {boolean} [fused=true] the list hangs from the trigger; `false` draws the field and a free list
+ * @param {string} [ariaLabel] names it for a screen reader
+ * @param {string} [className] on the trigger's root
+ */
 const Dropdown = ({ fused, ...props }) => ((fused ?? true) ? <DropdownOn {...props} /> : <DropdownField {...props} />)
 
 const DropdownOn = ({
@@ -118,7 +107,10 @@ const DropdownOn = ({
   multiple = false,
   label,
   className = '',
-  accent,
+  id,
+  'aria-describedby': describedBy,
+  'aria-invalid': ariaInvalid,
+  disabled,
 }) => {
   const [isOpen, setIsOpen] = useState(defaultOpen)
 
@@ -133,7 +125,7 @@ const DropdownOn = ({
     setInPanel(!!triggerRef.current.closest('.kol-hw-panel'))
   }, [isOpen])
 
-  const resolvedSize = size || 'sm'
+  const resolvedSize = size || 'xs'
 
   if (variant === 'raised') { variant = undefined; tone = 'primary' }
   const resolvedVariant = LEGACY_VARIANTS[variant] || variant
@@ -180,6 +172,10 @@ const DropdownOn = ({
       <button
         ref={triggerRef}
         {...props}
+        id={id}
+        disabled={disabled}
+        aria-describedby={describedBy}
+        aria-invalid={ariaInvalid}
         type="button"
         className={triggerCls}
         aria-haspopup="listbox"
@@ -209,7 +205,7 @@ const DropdownOn = ({
       </button>
   )
 
-  const headingCls = `${resolvedSize === 'xs' ? 'kol-mono-8' : 'kol-helper-12'} ${ROW_H[resolvedSize] ?? ROW_H.sm} ${ROW_PAD[resolvedSize] ?? ROW_PAD.sm} flex shrink-0 items-center text-meta`
+  const headingCls = `kol-menu-label ${ROW_H[resolvedSize] ?? ROW_H.xs} ${ROW_PAD[resolvedSize] ?? ROW_PAD.xs} flex shrink-0 items-center text-meta`
   const items = options.map((option, i) => {
     if (option?.divider) return { divider: true, key: `divider-${i}` }
     if (option?.heading) return { heading: option.heading, key: `heading-${i}` }
@@ -218,7 +214,7 @@ const DropdownOn = ({
       key: option.value,
       hover: false,
       size: resolvedSize,
-      rowClass: ROW[resolvedSize] ?? ROW.sm,
+      rowClass: ROW[resolvedSize] ?? ROW.xs,
       height: rowHeight,
       onPointerEnter: onOptionHover ? () => reportHover(option.value) : undefined,
       onPointerLeave: onOptionHover ? () => reportHover(null) : undefined,
@@ -240,13 +236,13 @@ const DropdownOn = ({
   return (
     <Menu
       fused
+      size={resolvedSize}
       role="listbox"
       open={isOpen}
       onOpenChange={setIsOpen}
       stayOpen={stayOpen}
       closeOnSelect={!multiple}
       rootClassName={`kol-dd-root relative inline-flex align-top ${className}`}
-      accent={accent}
       trigger={trig}
       panelClassName={`${resolvedVariant ? `kol-dd-panel--${resolvedVariant}` : ''} ${toneClass(tone)} ${inPanel ? 'kol-hw-panel' : ''}`.replace(/\s+/g, ' ').trim()}
       panelStyle={{

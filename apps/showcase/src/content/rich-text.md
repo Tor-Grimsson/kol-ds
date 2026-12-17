@@ -1,0 +1,38 @@
+---
+title: Rich text
+description: Long text with its headings, inline code, code blocks, pictures, quotes, lists and pull-outs.
+was:
+  - Figure
+related:
+  - CodeBlock
+  - Link
+  - Media
+parts:
+  - Figure
+  - ImageBlock
+  - VideoBlock
+examples:
+  - article
+  - text-styles
+  - inline-code
+  - figure
+  - image-block
+  - video-block
+  - figure-natural
+  - quote
+  - lists
+  - pull-out
+tags:
+  - domain/components
+---
+
+```jsx
+import { MarkdownBody } from '@kolkrabbi/kol-framework'
+import { CodeBlock, Figure } from '@kolkrabbi/kol-component'
+
+<MarkdownBody variant="article" source={markdown} />
+
+<CodeBlock language="bash" code="pnpm add @kolkrabbi/kol-component" />
+```
+
+MarkdownBody draws a whole text from markdown, and puts its code in a CodeBlock and its pictures in a Figure. Use CodeBlock and Figure alone where there is no markdown.

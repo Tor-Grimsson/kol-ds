@@ -6,9 +6,10 @@ import HomeDoc from '../lib/HomeDoc.jsx'
 import { relatedDocs } from '../nav/vault.js'
 import { TOTAL } from '../nav/registry.js'
 import {
-  OPACITY_SCALE, FG_SEMANTIC, SURFACES, BRAND_RAMPS, GREY_RAMP,
+  OPACITY_SCALE, FG_SEMANTIC, SURFACES,
   TYPE_SCALE, RADII, SHADOWS, ALL_TOKENS,
 } from '../lib/tokens.js'
+import { BASE_RAMPS } from '../lib/bases.js'
 
 /**
  * Foundations — the KOL token reference. DocLayout (wide) + the shared
@@ -69,13 +70,12 @@ export default function Foundations() {
         </div>
       </DocSection>
 
-      <DocSection id="brand" title="Brand ramps">
+      <DocSection id="bases" title="Base colours">
         <div className="flex flex-col gap-8">
-          {[...BRAND_RAMPS, GREY_RAMP].map((ramp) => (
+          {BASE_RAMPS.map((ramp) => (
             <div key={ramp.name}>
               <div className="flex items-baseline gap-3 mb-3">
                 <span className="kol-sans-body-02 text-emphasis capitalize">{ramp.name}</span>
-                <span className="kol-helper-10 text-meta uppercase">{ramp.note}</span>
               </div>
               <div className="kol-ramp-chips">
                 {ramp.stops.map((s) => <Tile key={s.token} t={s} resolved={val(s.token)} />)}

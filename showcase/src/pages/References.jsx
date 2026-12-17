@@ -131,8 +131,8 @@ export function graphColumns(threshold) {
       render: (n) => (
         <div className="flex items-center justify-end gap-2">
           <Button
-            size="sm"
-            tone="ghost"
+            size="xs"
+            variant="ghost"
             onClick={() => navigator.clipboard?.writeText(n.name)}
           >
             Copy

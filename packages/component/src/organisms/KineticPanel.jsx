@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
 import Textarea from '../atoms/Textarea.jsx'
-import ToggleCheckbox from '../atoms/ToggleCheckbox.jsx'
+import Checkbox from '../atoms/Checkbox.jsx'
 import ButtonGroup from '../molecules/ButtonGroup.jsx'
 import ColorInputRow from '../molecules/ColorInputRow.jsx'
 import Dropdown from '../molecules/Dropdown.jsx'
@@ -83,7 +83,7 @@ export default function KineticPanel({
           <LabeledControlSection variant="editor" label="Elements">
             <ElementList insts={elements} idx={idx} onSelect={onSelect} marked={marked} onMark={onMark} onGroup={onGroup} onUngroup={onUngroup}
               onAdd={onAdd} onDuplicate={onDuplicate} onRemove={onRemove} onMove={onMove} />
-            <Button tone="primary" className="w-full" aria-label={EDIT_TIP} onClick={() => onEditOnCanvas?.()}>
+            <Button variant="secondary" className="w-full" aria-label={EDIT_TIP} onClick={() => onEditOnCanvas?.()}>
               Edit on canvas
             </Button>
           </LabeledControlSection>
@@ -102,19 +102,19 @@ export default function KineticPanel({
             </LabeledControl>
           </LabeledControlSection>
           <LabeledControlSection variant="editor">
-            <Button tone="primary" className="w-full" onClick={rolls.onPreset}>Randomize preset</Button>
+            <Button variant="secondary" className="w-full" onClick={rolls.onPreset}>Randomize preset</Button>
             <div className="flex gap-2">
-              <Button tone="primary" className="min-w-0 flex-1" onClick={() => rolls.onRandomise?.(null)}>Randomize all</Button>
+              <Button variant="secondary" className="min-w-0 flex-1" onClick={() => rolls.onRandomise?.(null)}>Randomize all</Button>
               <Button iconOnly="refresh" aria-label="Reset to defaults" onClick={rolls.onReset} />
             </div>
             <ButtonGroup layout="grid">
-              <Button tone="primary" onClick={rolls.onColor}>Color</Button>
-              <Button tone="primary" onClick={() => rolls.onRandomise?.(['style'])}>Type</Button>
-              <Button tone="primary" onClick={() => rolls.onRandomise?.(['anim'])}>Motion</Button>
-              <Button tone="primary" onClick={rolls.onAllElements}>All elements</Button>
+              <Button variant="secondary" onClick={rolls.onColor}>Color</Button>
+              <Button variant="secondary" onClick={() => rolls.onRandomise?.(['style'])}>Type</Button>
+              <Button variant="secondary" onClick={() => rolls.onRandomise?.(['anim'])}>Motion</Button>
+              <Button variant="secondary" onClick={rolls.onAllElements}>All elements</Button>
             </ButtonGroup>
             <LabeledControl horizontal label="Seed">
-              <Input size="sm" className="min-w-0 flex-1" aria-label="Seed" value={String(seed.value ?? '')}
+              <Input size="xs" className="min-w-0 flex-1" aria-label="Seed" value={String(seed.value ?? '')}
                 onCommit={(text) => { if (text !== '') seed.onCommit?.(text) }} />
             </LabeledControl>
           </LabeledControlSection>
@@ -182,7 +182,7 @@ function ElementList({ insts, idx, onSelect, marked, onMark, onGroup, onUngroup,
           return (
             <div key={ins.id ?? i} onClick={() => onSelect?.(i)}
               className={`flex h-(--kol-kolbox-ctl) cursor-pointer items-center gap-1 rounded-[var(--kol-radius-4)] pr-1 ${LABEL} ${i === idx ? 'bg-ui-field text-surface-on-primary' : 'text-oq-64 hover:bg-(--kol-fg-04) hover:text-surface-on-primary'}`}>
-              <span onClick={(e) => e.stopPropagation()} className="contents"><ToggleCheckbox aria-label={`Mark element ${i + 1}`} checked={marked.includes(ins.id)} onChange={() => onMark?.(ins.id)} /></span>
+              <span onClick={(e) => e.stopPropagation()} className="contents"><Checkbox aria-label={`Mark element ${i + 1}`} checked={marked.includes(ins.id)} onChange={() => onMark?.(ins.id)} /></span>
               <span className={`w-4 shrink-0 ${META} text-oq-64`}>{i + 1}</span>
               <span className="min-w-0 flex-1 truncate">{ins.text || '—'}</span>
               {tag && <span className={`shrink-0 ${META} text-oq-64`}>grp {tag}</span>}
@@ -196,12 +196,12 @@ function ElementList({ insts, idx, onSelect, marked, onMark, onGroup, onUngroup,
       </div>
       {marked.length > 0 && (
         <ButtonGroup layout="grid">
-          {marked.length >= 2 && <Button tone="primary" onClick={onGroup}>Group</Button>}
-          <Button tone="primary" onClick={onUngroup}>Ungroup</Button>
+          {marked.length >= 2 && <Button variant="secondary" onClick={onGroup}>Group</Button>}
+          <Button variant="secondary" onClick={onUngroup}>Ungroup</Button>
         </ButtonGroup>
       )}
       <div className="flex items-center gap-1">
-        <Button tone="primary" className="min-w-0 flex-1" iconLeft="plus" onClick={onAdd}>Add element</Button>
+        <Button variant="secondary" className="min-w-0 flex-1" iconLeft="plus" onClick={onAdd}>Add element</Button>
         <span className={idx <= 0 ? 'invisible pointer-events-none' : 'contents'} aria-hidden={idx <= 0 || undefined}>
           <Button iconOnly="chevron-down" className="rotate-180" aria-label="Move element up" onClick={() => onMove?.(-1)} />
         </span>
@@ -239,7 +239,7 @@ function OpenTypeMenu({ features = [], value = {}, onToggle }) {
   const count = features.filter((f) => value[f.tag]).length
   return (
     <>
-      <Button ref={ref} tone="primary" className="w-full justify-between" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+      <Button ref={ref} variant="secondary" className="w-full justify-between" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
         {count ? `${count} feature${count > 1 ? 's' : ''}` : 'None'}
       </Button>
       <Menu
@@ -281,8 +281,8 @@ function CustomPathPoints({ points = [], onPoints }) {
         ))}
       </div>
       <ButtonGroup layout="grid">
-        <Button tone="primary" onClick={() => onPoints?.([...shown, [0.5, 0.5]])}>Add point</Button>
-        {shown.length > 2 && <Button tone="primary" onClick={() => onPoints?.(shown.slice(0, -1))}>Remove point</Button>}
+        <Button variant="secondary" onClick={() => onPoints?.([...shown, [0.5, 0.5]])}>Add point</Button>
+        {shown.length > 2 && <Button variant="secondary" onClick={() => onPoints?.(shown.slice(0, -1))}>Remove point</Button>}
       </ButtonGroup>
     </div>
   )

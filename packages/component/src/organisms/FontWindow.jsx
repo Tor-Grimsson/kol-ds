@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
-import ToggleSwitch from '../atoms/ToggleSwitch.jsx'
+import Switch from '../atoms/Switch.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import { ModalDialog } from '../molecules/Modal.jsx'
 import TabsRow from '../molecules/TabsRow.jsx'
@@ -25,11 +25,11 @@ export default function FontWindow({
           <LabeledControlSection variant="editor" label="Shape">{shapeRows}</LabeledControlSection>
           <LabeledControlSection variant="editor">
             <div className="flex gap-2">
-              <Button tone="primary" iconLeft="shuffle" className="min-w-0 flex-1" onClick={onRandomise} data-randomise>Randomise</Button>
-              <Button tone="primary" iconLeft="rotate-left" className="min-w-0 flex-1" onClick={onReset} data-reset>Reset</Button>
+              <Button variant="secondary" iconLeft="shuffle" className="min-w-0 flex-1" onClick={onRandomise} data-randomise>Randomise</Button>
+              <Button variant="secondary" iconLeft="rotate-left" className="min-w-0 flex-1" onClick={onReset} data-reset>Reset</Button>
             </div>
             <LabeledControl horizontal label={target ? `Lock ${target}` : 'Lock a letter'}>
-              <span className="flex flex-1 justify-end"><ToggleSwitch variant="bare" aria-label="Lock the picked letter" checked={lockOn} disabled={!target} onChange={onLock} /></span>
+              <span className="flex flex-1 justify-end"><Switch variant="bare" aria-label="Lock the picked letter" checked={lockOn} disabled={!target} onChange={onLock} /></span>
             </LabeledControl>
           </LabeledControlSection>
         </>}
@@ -41,14 +41,14 @@ export default function FontWindow({
         {tab === 'project' && (
           <LabeledControlSection variant="editor" label="Project">
             <LabeledControl horizontal label="Name">
-              <Input size="sm" className="min-w-0 flex-1" aria-label="Name" value={name} data-setting="name" onChange={(e) => onName?.(e.target.value)} />
+              <Input size="xs" className="min-w-0 flex-1" aria-label="Name" value={name} data-setting="name" onChange={(e) => onName?.(e.target.value)} />
             </LabeledControl>
             <LabeledControl horizontal label="Default string">
-              <Input size="sm" className="min-w-0 flex-1" aria-label="Default string" value={defaultString} data-setting="defaultString"
+              <Input size="xs" className="min-w-0 flex-1" aria-label="Default string" value={defaultString} data-setting="defaultString"
                 onChange={(e) => onDefaultString?.(e.target.value)} />
             </LabeledControl>
             <LabeledControl horizontal label="Card shows">
-              <Input size="sm" className="min-w-0 flex-1" aria-label="Card shows" maxLength={12} placeholder={cardPlaceholder} value={card} data-setting="card"
+              <Input size="xs" className="min-w-0 flex-1" aria-label="Card shows" maxLength={12} placeholder={cardPlaceholder} value={card} data-setting="card"
                 onChange={(e) => onCard?.(e.target.value)} />
             </LabeledControl>
           </LabeledControlSection>

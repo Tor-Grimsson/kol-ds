@@ -1,14 +1,13 @@
-/* taxonomy-ok: molecule — the rail kit's title line */
-
 /**
- * RailHeader — The rail's title line with its actions. the rail kit's title line (RailKit 2026-10-24): title (helper-14 uppercase), a subtitle, the header's
- * actions before the × (which Rail draws). The node Rail's `header` slot takes it; SettingsPanel wears it.
+ * RailHeader — A rail's title row, with a line under the title and its actions.
  *
- * `docked` (kolbox's rail header, W31.2 batch 5; a plain boolean since plan-2026-11-29-one-set-fold W4 run 1): the header
- * of a `Rail mode="docked"`, with `leading` and `size` md · sm (below). Chrome in kol-theme `.kol-rail-header--docked`.
- *
- * @param {boolean} [docked=false]
- * @param {ReactNode} [title] · {ReactNode} [subtitle] · {ReactNode} [actions] · {string} [className]
+ * @param {ReactNode} [title]           the title
+ * @param {ReactNode} [subtitle]        under the title, or at its right on a docked `md` header
+ * @param {ReactNode} [actions]         buttons before the close
+ * @param {boolean}   [docked=false]    the header of a docked rail
+ * @param {ReactNode} [leading]         a docked header: before the title
+ * @param {'md'|'sm'} [size='md']       a docked header: one row 48 high, or the title over the subtitle
+ * @param {string}    [className]       extra classes
  */
 export default function RailHeader({ docked, title, subtitle, actions, leading, size = 'md', className = '' }) {
   if (docked) {

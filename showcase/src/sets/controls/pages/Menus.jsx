@@ -34,9 +34,9 @@ export default function Menus() {
   const [sites, setSites] = useState(['kolkrabbi.io'])
   const [range, setRange] = useState('28d')
   const [unit, setUnit] = useState('day')
-  const [cols, setCols] = useState({ variant: 'primary', size: 'sm' })
+  const [cols, setCols] = useState({ variant: 'primary', size: 'xs' })
   const menu = useContextMenu()
-  const [look, setLook] = useState({ size: 'sm', tone: 'default', align: 'start' })
+  const [look, setLook] = useState({ size: 'xs', tone: 'default', align: 'start' })
   const { size, tone, align } = look
   const toggle = (h) => setSites((s) => (s.includes(h) ? s.filter((x) => x !== h) : [...s, h]))
   const rangeLabel = RANGES.flat().find((r) => r.key === range)?.label

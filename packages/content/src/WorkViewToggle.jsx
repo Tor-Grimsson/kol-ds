@@ -138,7 +138,7 @@ export default function WorkViewToggle({
 
       <SearchInput
         expanding
-        size="lg"
+        size="md"
         iconSize={16}
         open={open}
         onOpenChange={handleOpenChange}

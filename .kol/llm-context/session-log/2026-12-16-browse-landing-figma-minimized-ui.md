@@ -31,3 +31,7 @@
 1. Metric on Kolbox plan: W3 rulings, W4 ship (kol-dashboards).
 2. Showcase deploy (his).
 3. Parked: the 651-components talk.
+
+## Amended — 2026-12-16
+
+- `pnpm-lock.yaml` refreshed: the Vercel deploy failed on a frozen install because kol-framework's and kol-shell's raised floors were not in the lockfile; it now passes `pnpm install --frozen-lockfile`.

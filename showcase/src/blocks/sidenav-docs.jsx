@@ -41,7 +41,7 @@ export default function SidebarDocs() {
           <IconLoader name="chevron-up" size={14} className="text-oq-48" />
         </div>
         <div className="px-3 pb-2">
-          <Input variant="filled" size="sm" iconLeft="search" placeholder="Search the docs…" />
+          <Input variant="filled" size="xs" iconLeft="search" placeholder="Search the docs…" />
         </div>
         <nav className="flex flex-1 flex-col gap-5 overflow-y-auto px-3 py-3 [scrollbar-width:thin]">
           {NAV.map((section) => (

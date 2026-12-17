@@ -1,37 +1,50 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import useScrollFade from '../hooks/useScrollFade.js'
 import Button from '../atoms/Button.jsx'
+import ButtonBase from '../atoms/ButtonBase.jsx'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { RAIL_ROW } from '../hooks/railRow.js'
 import { Tooltip } from '../utilities/Popover.jsx'
 import { floatSurfaceClass } from '../utilities/tone.js'
 
-/* taxonomy-ok: nests kol-icons's Icon */
-
-export function TabsTrack({ tabs = [], value, onChange, size = 'sm', className = '', accent, choice = false, fill, ariaLabel }) {
+export function TabsTrack({ tabs = [], value, onChange, size = 'xs', className = '', choice = false, fill, ariaLabel }) {
   const md = size === 'md'
   const wide = fill ?? choice
   const share = wide || (md && !choice)
   const cell = share ? 'min-w-0 flex-1' : choice ? 'flex-1' : 'flex-none'
+  const ids = tabs.map((t) => (typeof t === 'string' ? t : t.value))
+  const first = ids.includes(value) ? value : ids[0]
+  const onKeyDown = (e) => {
+    if (choice || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return
+    const all = [...e.currentTarget.querySelectorAll('[role="tab"]')]
+    const live = all.filter((b) => !b.disabled)
+    const at = live.indexOf(document.activeElement)
+    if (!live.length || at === -1) return
+    e.preventDefault()
+    const to = live[(at + (e.key === 'ArrowRight' ? 1 : -1) + live.length) % live.length]
+    to.focus()
+    onChange?.(ids[all.indexOf(to)])
+  }
   return (
-    <div data-accent={accent === 'secondary' ? accent : undefined} role={choice ? 'group' : 'tablist'} aria-label={ariaLabel} className={`kol-tabs-track kol-tabs-track--${md ? 'md' : 'sm kol-tabs--kolbox-sm'} ${wide ? 'flex w-full' : choice ? 'flex' : 'inline-flex'} items-center ${md ? 'h-8' : 'gap-px'} p-[var(--kol-tabs-track-inset)] ${className}`}>
+    <div role={choice ? 'group' : 'tablist'} aria-label={ariaLabel} onKeyDown={choice ? undefined : onKeyDown} className={`kol-tabs-track kol-tabs-track--${md ? 'md' : 'sm kol-tabs--kolbox-sm'} ${wide ? 'flex w-full' : choice ? 'flex' : 'inline-flex'} items-center ${md ? 'h-8' : 'gap-px'} p-[var(--kol-tabs-track-inset)] ${className}`}>
       {tabs.map((t) => {
         const { value: v, label, disabled, ariaLabel: name, tooltip = typeof label === 'string' ? undefined : name } = typeof t === 'string' ? { value: t, label: t } : t
         const on = v === value
         const tab = (
-          <button
+          <ButtonBase
             key={v}
-            type="button"
             role={choice ? undefined : 'tab'}
             aria-selected={choice ? undefined : on}
             aria-pressed={choice ? on : undefined}
+            tabIndex={choice ? undefined : v === first ? 0 : -1}
             aria-label={name}
             disabled={disabled}
+            hover={!on}
             onClick={() => onChange?.(v)}
-            className={`kol-tabs-tab${on ? ' is-active' : ''} flex h-full ${cell} items-center justify-center ${md ? 'px-2' : fill ? 'px-1' : 'px-3'} whitespace-nowrap outline-none focus-visible:outline-solid focus-visible:outline-1 disabled:opacity-40`}
+            className={`kol-tabs-tab${on ? ' is-active' : ''} flex h-full ${cell} items-center justify-center ${md ? 'px-2' : fill ? 'px-1' : 'px-3'} whitespace-nowrap`}
           >
             {label}
-          </button>
+          </ButtonBase>
         )
         return tooltip ? <span key={v} className={`flex h-full ${cell} [&>span]:h-full [&>span]:flex-1 [&_button]:w-full`}>{<Tooltip label={tooltip}>{tab}</Tooltip>}</span> : tab
       })}
@@ -57,96 +70,50 @@ export const tabbarPillSlot = (at, { count, labels = false, split = false } = {}
 const COLLAPSE_MS = 300
 
 /**
- * TabsRow — Text tabs with an underline. labeled underline tab strip: text tabs where the active tab gets
- * a 2px bottom underline and emphasis color; inactive tabs are muted and
- * brighten on hover. No outer chrome, the consumer wraps it. Controlled: the
- * parent owns `value`.
+ * TabsRow — A row of tabs that switches what a page shows, with the one you are on lit.
  *
- * Real tablist semantics: `role="tablist"`/`role="tab"` + `aria-selected`,
- * roving tabindex, ArrowLeft/ArrowRight move focus and activate (wrapping).
- * Labels render verbatim from `tabs` — no text-transform.
- *
- * @param {Array}    tabs       [{ id, label }] — tab items, authored at the call site
- * @param {string}   value      id of the active tab (controlled)
- * @param {Function} onChange   (id) => void — fires on tab click or arrow-key move
- *
- * ONE TAB COMPONENT, FOUR VARIANTS (TabsStackedLayout, kol-monitor 2026-10-17 — four components drew one control). The prop
- * is `variant`, the one word the DS uses for a look (control-chrome: "variant is the look"); `look` was an agent's coinage
- * on the merge and is read as a silent alias until no published consumer passes it (the user, 2026-10-30: *"USE VARIANT"*).
- * @param {'scroll'|'wrap'} [overflow='scroll']  A ROW WIDER THAN ITS COLUMN (TabsRowOverflow, kol-website 2026-10-29 — six
- *   underline tabs are 394px, so at 390 the page scrolled sideways and record wrapped the row in its own div): `scroll`
- *   keeps one line that scrolls sideways with no scrollbar, `.kol-scroll-fade--x` fading the clipped edge(s), and the
- *   active tab scrolled into view when it changes — arrow keys included; `wrap` breaks the tabs onto a second line.
- *   Every variant but `stacked`, which has its phone bar
- * @param {'underline'|'chip'|'text'|'stacked'|'track'} [variant='underline']  `track` (kolbox's tabs, W31.2 batch 3; a plain variant
- *   since plan-2026-11-29-one-set-fold W3 run 2): the tab track, see `TabsTrack` below; takes `tabs`, `value`, `onChange`, `size`
- *   (sm, md), `className`, `choice` (a pick-one, not tabs) and `fill`: the cells share the column's width, as `choice`
- *   does unless `fill={false}`.
- * @param {string} [look]  deprecated alias of `variant` (2026-10-30), its old spelling; `variant` wins when both are passed
- * @param {'mono'|'sans'|'mono-light'} [type='mono']  `underline` only: the tab's type — `mono-light` is `sans`'s row on the mono at 300 (his word, 2026-10-30)
- * @param {boolean} [filled=false] - `chip` only: every chip shows at rest (Button `tab-filled`), so the row reads as choices
- *        underline — this row, as it always was; a tab's `icon` sits before its label. `type` picks its type: `mono`
- *                    (default, the mono-12 row) or `sans` (the neutral sans at 300, a 20px glyph in a 40px row — the
- *                    user's ref, Adobe's tab strip, 2026-10-29; named `type` by him, 2026-10-30)
- *        chip      — the active tab a filled chip, the rest quiet (was `TabChips`); `size` is the control step
- *        text      — flat helper-type tabs, the active one bright (was kol-shell's `TabStrip`); `size` is the
- *                    helper size (default 14), `tracked` adds 1px tracking
- *        stacked   — icon over label (was `MobileTabBar`); tabs take `icon`
- * @param {'inline'|'phone'} [placement='inline']  `phone` floats a stacked bar fixed to the bottom below `md`
- *        (MobileTabBar's placement — the consumer owes the list `--kol-tabbar-h` of bottom padding)
- * @param {'bar'|'pill'} [shape='bar']  the phone bar's shape: `bar` spans the bottom edge; `pill` floats a rounded,
- *        centred bar `TABBAR_PILL_INSET` off it, hugging its tabs, the active tab a filled pill (user 2026-10-23, iOS Files)
- * @param {boolean}  [collapsed=false]  THE COLLAPSE (user 2026-10-23: *"why not the entire rail? closing it gives it back"*): the
- *        phone bar collapses into one round × at its right end — the pill shrinks to a 56 circle where More was, the bar
- *        keeps its width and shows the × in More's slot — while a sheet is open; `onExpand` is the ×. It expands back
- * @param {Function} [onExpand]  the ×'s press
- * THE PILL'S OPTIONS (PhoneNavTopAndFold + TransportPill, kol-fxr 2026-10-27, frame E — one pill that the phone nav and
- * the transport both compose, so the two stay one size and one look):
- * @param {'bottom'|'top'} [edge='bottom']  the pill's edge; `top` sits TABBAR_PILL_INSET under the top safe-area inset
- * @param {boolean} [border=true]   the pill's 1px oq-08 hairline
- * @param {boolean} [dock=false]  THE DOCK (PhoneNavDock, kol-fxr 2026-10-28, frame B2 — user: *"I moved the Phone nav in desktop,
- *                                 that component shoudl probablyget its own variant"*): the pill on a DESK — shown from md up, hidden
- *                                 below (the phone has its own nav), placed at the content's bottom-left, 64 in from the rail's edge
- *                                 (`--kol-shell-rail-width`) and 64 up, not centred
- * @param {boolean} [shadow=false]  the KOL float shadow (`--kol-shadow-float`) — for a pill that floats over content (the transport,
- *                                 a nav over a clashing canvas). Every pill slot names itself on hover in the KOL `Tooltip`
- * @param {'fill'|'circle'} [active='fill']  the lit slot — since W16 (round 3, 2026-10-31) both are the whole 56 slot as a circle,
- *                                 oq-16; the prop stays so call sites keep working
- * THE FLOAT (W16, round 3 — 2026-10-31, accepted: *"accept the style, both glass styles"*). The pill is fxr's live nav: 66 tall, 56
- * buttons 4 apart, 5 in, 28 glyphs — the same on mouse and touch. Its name on hover is the float Tooltip.
- * @param {'solid'|'glass-dark'|'glass-light'} [surface='solid']  the pill's material (`floatSurfaceClass`); a glass has no
- *                                 hairline (its rim is the edge) and always its own shadow; `solid` keeps `border` and `shadow`
- * @param {boolean} [split=false]  the LAST tab (AppFloatNav's ···) stands apart as its own 66 circle, 8 off the bar (iOS 27's
- *                                 grouped toolbar); while `collapsed` the bar fades and the circle is the ×
- * @param {boolean} [labels=false]  the tab bar with labels: 66 tall, items 58 tall and 84 wide, 4 in, a 24 glyph over an 11 label
- * @param {boolean} [foldable=false]  a sideways swipe (> 40px) folds the pill into a 28×72 edge tab; a tap restores it
- * @param {boolean} [folded] · {Function} [onFoldChange]  the folded state, controlled (else the pill holds it)
- * @param {'left'|'right'|'swipe'} [foldSide='left']  the screen edge the tab sits on; `swipe` — the edge the swipe went toward
- *        (FloatFoldBothSidesGrey, kol-fxr 2026-11-03)
- * @param {'ground'|'handle'} [foldTone='ground']  the edge tab's look: `ground` is the pill's own; `handle` is the grey edge
- *        handle (iOS's), `--kol-oq-24` with an `--kol-oq-96` chevron, whatever the pill's `surface`
- * @param {ReactNode} [trailing]  inside the pill, after the tabs: the stacked
- *        phone pill's — AppFloatNav's transport puts its Timecode here. With `trailing` the phone pill anchors its LEFT
- *        edge where a centred pill without it would start, so every slot stays where it was; it grows to the right
- * @param {'horizontal'|'vertical'} [orientation='horizontal']  `vertical` (TabsRowVerticalWithNote, kol-fxr 2026-12-03): the
- *        tabs in a column, `aria-orientation="vertical"`, ArrowUp and ArrowDown move the lit tab and focus it (wrapping); a tab's
- *        `note` is a line under its label. One look whatever `variant`: the lit tab on the field with a 2 by 18 accent bar at
- *        its left edge, the rest the hover wash (kol-theme `.kol-tabs-vertical`)
- * @param {ElementType} [iconComponent]  icon renderer seam for the tabs' `icon` names, stacked and underline (default kol-icons
- *        `IconLoader`), as AppHub's: it gets `{ name, size, className }`
- * Tabs are `{ id, label }` or `{ value, label }` (either key), plus `icon` for stacked; a stacked tab's `selected`
- * lights it whatever `value` is — action slots (the transport) light more than one.
+ * @param {Array}                                        tabs                     `{ id, label, icon }` for each; `value` works in place of `id`
+ * @param {string}                                       value                    the tab you are on
+ * @param {Function}                                     onChange                 `(id) => void`, on a press or an arrow key
+ * @param {'underline'|'chip'|'text'|'stacked'|'track'}  [variant='underline']    a line under the lit tab, a fill on it, bright text, an icon over a label for a phone's bar, or a track with the lit tab inside
+ * @param {string|number}                                [size]                   `chip` the control height, `text` the text size, `track` `sm` or `md`; `md` on `underline` and `text` sets the words at the control's text step
+ * @param {'mono'|'sans'|'mono-light'}                   [type='mono']            `underline`: the tabs' type
+ * @param {boolean}                                      [filled=false]           `chip`: every chip shows its fill at rest
+ * @param {boolean}                                      [tracked=false]          `text`: wider letter spacing
+ * @param {'scroll'|'wrap'}                              [overflow='scroll']      a row too wide scrolls sideways, or breaks onto a second line
+ * @param {boolean}                                      [choice=false]           `track`: a choice between options, not tabs
+ * @param {boolean}                                      [fill]                   `track`: the tabs share the width
+ * @param {ElementType}                                  [iconComponent]          your own icon in place of KOL's, given `{ name, size, className }`
+ * @param {string}                                       [ariaLabel]              the name of the row
+ * @param {ReactNode}                                    [trailing]               `stacked`: something after the tabs, inside the bar
+ * @param {'inline'|'phone'}                             [placement='inline']     `stacked`: `phone` fixes the bar to the bottom of a phone's screen
+ * @param {'bar'|'pill'}                                 [shape='bar']            `stacked`: across the bottom edge, or a round bar that floats over it
+ * @param {boolean}                                      [collapsed=false]        `stacked`: the bar shrinks to one round close button
+ * @param {Function}                                     [onExpand]               `stacked`: the close button is pressed
+ * @param {'bottom'|'top'}                               [edge='bottom']          pill: the edge it floats on
+ * @param {boolean}                                      [border=true]            pill: a hairline around it
+ * @param {boolean}                                      [shadow=false]           pill: a shadow, over busy content
+ * @param {boolean}                                      [dock=false]             pill: on a desktop, at the bottom left of the content
+ * @param {'fill'|'circle'}                              [active='fill']          pill: the lit tab's shape
+ * @param {'solid'|'glass-dark'|'glass-light'}           [surface='solid']        pill: its material
+ * @param {boolean}                                      [split=false]            pill: the last tab stands apart in its own circle
+ * @param {boolean}                                      [labels=false]           pill: a label under each icon
+ * @param {boolean}                                      [foldable=false]         pill: a swipe sideways folds it into a tab at the screen's edge
+ * @param {boolean}                                      [folded]                 pill: folded or not, when you hold it
+ * @param {Function}                                     [onFoldChange]           pill: `(folded) => void`
+ * @param {'left'|'right'|'swipe'}                       [foldSide='left']        pill: the edge it folds to
+ * @param {'ground'|'handle'}                            [foldTone='ground']      pill: the folded tab in the pill's color or as a grey handle
+ * @param {string}                                       [className]              extra classes
  */
-export default function TabsRow({ tabs: raw = [], value, onChange, variant, look: lookLegacy, type, trailing, filled = false, placement = 'inline', shape = 'bar', collapsed = false, onExpand, edge, border, shadow, dock, active, foldable, folded, onFoldChange, foldSide, foldTone, surface, split, labels, size, tracked = false, overflow = 'scroll', orientation = 'horizontal', ariaLabel, className, style, accent, iconComponent, choice = false, fill }) {
-  if (orientation === 'vertical') return <TabsVertical tabs={raw.map((t) => ({ ...t, id: t.id ?? t.value }))} value={value} onChange={onChange} ariaLabel={ariaLabel} className={className} />
-  if (variant === 'track') return <TabsTrack tabs={raw} value={value} onChange={onChange} size={size} className={className} accent={accent} choice={choice} fill={fill} ariaLabel={ariaLabel} />
+export default function TabsRow({ tabs: raw = [], value, onChange, variant, look: lookLegacy, type, trailing, filled = false, placement = 'inline', shape = 'bar', collapsed = false, onExpand, edge, border, shadow, dock, active, foldable, folded, onFoldChange, foldSide, foldTone, surface, split, labels, size, tracked = false, overflow = 'scroll', ariaLabel, className, style, iconComponent, choice = false, fill }) {
+  if (variant === 'track') return <TabsTrack tabs={raw} value={value} onChange={onChange} size={size} className={className} choice={choice} fill={fill} ariaLabel={ariaLabel} />
   const tabs = raw.map((t) => ({ ...t, id: t.id ?? t.value }))
   const look = variant ?? lookLegacy ?? 'underline'
   const wrap = overflow === 'wrap'
-  if (look === 'chip') return <Overflow mode={overflow} value={value}><ChipTabs tabs={tabs} value={value} onChange={onChange} size={size ?? 'sm'} filled={filled} ariaLabel={ariaLabel} className={`${wrap ? 'flex-wrap ' : ''}${className ?? ''}`} /></Overflow>
+  if (look === 'chip') return <Overflow mode={overflow} value={value}><ChipTabs tabs={tabs} value={value} onChange={onChange} size={size ?? 'xs'} filled={filled} ariaLabel={ariaLabel} className={`${wrap ? 'flex-wrap ' : ''}${className ?? ''}`} /></Overflow>
   if (look === 'text') return <Overflow mode={overflow} value={value}><TextTabs tabs={tabs} value={value} onChange={onChange} size={size ?? 14} tracked={tracked} className={`${wrap ? 'flex-wrap gap-y-2 ' : ''}${className ?? 'gap-6'}`} style={style} /></Overflow>
   if (look === 'stacked') return <StackedTabs trailing={trailing} tabs={tabs} value={value} onChange={onChange} placement={placement} shape={shape} collapsed={collapsed} onExpand={onExpand} edge={edge} border={border} shadow={shadow} dock={dock} active={active} foldable={foldable} folded={folded} onFoldChange={onFoldChange} foldSide={foldSide} foldTone={foldTone} surface={surface} split={split} labels={labels} ariaLabel={ariaLabel} className={className ?? ''} iconComponent={iconComponent} />
-  return <Overflow mode={overflow} value={value}><UnderlineTabs tabs={tabs} value={value} onChange={onChange} wrap={wrap} type={type ?? 'mono'} iconComponent={iconComponent} /></Overflow>
+  return <Overflow mode={overflow} value={value}><UnderlineTabs tabs={tabs} value={value} onChange={onChange} wrap={wrap} type={type ?? 'mono'} size={size} iconComponent={iconComponent} /></Overflow>
 }
 
 function Overflow({ mode, value, children }) {
@@ -164,34 +131,6 @@ function Overflow({ mode, value, children }) {
   }, [value, scroll])
   if (!scroll) return children
   return <div ref={ref} className="kol-tabs-scroll kol-scroll-fade--x">{children}</div>
-}
-
-function TabsVertical({ tabs, value, onChange, ariaLabel, className = '' }) {
-  const refs = useRef([])
-  const onKeyDown = (e, i) => {
-    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key]
-    if (!step) return
-    e.preventDefault()
-    const n = (i + step + tabs.length) % tabs.length
-    onChange?.(tabs[n].id)
-    refs.current[n]?.focus()
-  }
-  return (
-    <div role="tablist" aria-orientation="vertical" aria-label={ariaLabel} className={`kol-tabs-vertical flex flex-col gap-1.5 ${className}`.trim()}>
-      {tabs.map((t, i) => {
-        const on = t.id === value
-        return (
-          <button key={t.id} ref={(el) => { refs.current[i] = el }} type="button" role="tab" aria-selected={on} tabIndex={on ? 0 : -1}
-            data-active={on || undefined} onClick={() => onChange?.(t.id)} onKeyDown={(e) => onKeyDown(e, i)}
-            className={`kol-tabs-vertical-tab${on ? ' is-active' : ''} relative flex flex-col items-start gap-1 rounded-[var(--kol-radius-4)] px-3 py-2 text-left outline-none focus-visible:outline-solid focus-visible:outline-1`}>
-            {on && <span aria-hidden="true" className="kol-tabs-vertical-bar absolute top-1/2 left-0 h-[18px] w-0.5 -translate-y-1/2 rounded-full" />}
-            <span className="kol-tabs-vertical-label">{t.label}</span>
-            {t.note != null && <span className="kol-tabs-vertical-note">{t.note}</span>}
-          </button>
-        )
-      })}
-    </div>
-  )
 }
 
 function ChipTabs({ tabs, value, onChange, size, filled, ariaLabel, className }) {
@@ -213,15 +152,17 @@ function TextTabs({ tabs, value, onChange, size, tracked, className, style }) {
   return (
     <div className={`flex items-center ${className}`.trim()} style={style}>
       {tabs.map((opt) => (
-        <span
+        <ButtonBase
           key={opt.id}
+          hover={value !== opt.id}
+          aria-pressed={value === opt.id}
           data-active={value === opt.id || undefined}
           onClick={() => onChange?.(opt.id)}
-          className={`kol-text-tab kol-helper-${size} cursor-pointer select-none`}
+          className={`kol-text-tab ${size === 'md' ? 'kol-tab--md' : `kol-helper-${size}`} cursor-pointer select-none`}
           style={tracked ? { letterSpacing: 1 } : undefined}
         >
           {opt.label}
-        </span>
+        </ButtonBase>
       ))}
     </div>
   )
@@ -261,8 +202,7 @@ function StackedTabs({ trailing, tabs, value, onChange, placement, shape = 'bar'
     const foldSide = foldSideProp === 'swipe' ? swipeSide : foldSideProp
     const handle = foldTone === 'handle'
     return (
-      <button
-        type="button"
+      <ButtonBase
         aria-label={`Show ${ariaLabel.toLowerCase()}`}
         onClick={() => setFolded(false)}
         className={`kol-mobile-tabbar-tab md:hidden fixed z-[calc(var(--kol-z-sticky)+1)] flex items-center justify-center cursor-pointer ${handle ? '' : material}`.trim()}
@@ -275,37 +215,35 @@ function StackedTabs({ trailing, tabs, value, onChange, placement, shape = 'bar'
         }}
       >
         <IconLoader name={foldSide === 'left' ? 'chevron-right' : 'chevron-left'} size={18} />
-      </button>
+      </ButtonBase>
     )
   }
   const inBar = split ? tabs.slice(0, -1) : tabs
   const last = split ? tabs[tabs.length - 1] : null
   const slotW = labels ? TABBAR_PILL_LABEL_TAB : TABBAR_PILL_TAB
   const slotH = labels ? 58 : TABBAR_PILL_TAB
-  const ink = (on) => (phone ? (on ? RAIL_ROW.active : RAIL_ROW.rest) : (on ? 'var(--kol-fg-default)' : 'var(--kol-fg-48)'))
+  const ink = (on) => (phone ? (on ? RAIL_ROW.active : RAIL_ROW.rest) : (on ? 'var(--kol-fg-body)' : 'var(--kol-fg-48)'))
   const tip = (t, el) => <Tooltip key={t.id} label={t.label} placement={top ? 'bottom' : 'top'} offset={10} asChild>{el}</Tooltip>
   const slot = (t) => {
     const active = t.selected ?? t.id === value
     if (pill) {
       return tip(t, (
-        <button
+        <ButtonBase
           key={t.id}
-          type="button"
           onClick={() => onChange?.(t.id)}
           aria-current={active ? 'page' : undefined}
           aria-label={t.label}
-          className={`flex flex-col items-center justify-center rounded-full cursor-pointer flex-none bg-[var(--slot-bg)] text-[var(--slot-ink)]${dock && !active ? ' hover:bg-[var(--kol-oq-04)] hover:text-[var(--kol-surface-on-primary)]' : ''}${labels ? ' gap-0.5' : ''}`}
+          className={`flex flex-col items-center justify-center rounded-full cursor-pointer flex-none bg-[var(--slot-bg)] text-[var(--slot-ink)]${dock && !active ? ' [--kol-press-hover-bg:var(--kol-oq-04)] [--kol-press-hover-fg:var(--kol-surface-on-primary)]' : ''}${labels ? ' gap-0.5' : ''}`}
           style={{ width: slotW, height: slotH, padding: 0, border: 'none', '--slot-bg': active ? 'var(--kol-oq-16)' : 'transparent', '--slot-ink': ink(active) }}
         >
           {t.icon && <Glyph name={t.icon} size={labels ? 24 : 28} />}
           {labels && <span className="truncate max-w-full px-1.5" style={{ fontFamily: 'var(--kol-type-text-font, var(--kol-font-family-mono))', fontSize: 11, lineHeight: 1.2, fontWeight: 600 }}>{t.label}</span>}
-        </button>
+        </ButtonBase>
       ))
     }
     return (
-      <button
+      <ButtonBase
         key={t.id}
-        type="button"
         onClick={() => onChange?.(t.id)}
         aria-current={active ? 'page' : undefined}
         aria-label={phone ? t.label : undefined}
@@ -314,12 +252,11 @@ function StackedTabs({ trailing, tabs, value, onChange, placement, shape = 'bar'
       >
         {t.icon && <Glyph name={t.icon} size={phone ? 24 : 18} />}
         {!phone && <span className="kol-helper-10 truncate max-w-full px-1">{t.label}</span>}
-      </button>
+      </ButtonBase>
     )
   }
   const closeX = phone && !split && (
-    <button
-      type="button"
+    <ButtonBase
       aria-label="Close"
       aria-hidden={!isCollapsed}
       tabIndex={isCollapsed ? 0 : -1}
@@ -332,7 +269,7 @@ function StackedTabs({ trailing, tabs, value, onChange, placement, shape = 'bar'
       }}
     >
       <IconLoader name="x" size={pill ? 28 : 24} />
-    </button>
+    </ButtonBase>
   )
   const row = (
     <div className={`flex items-stretch ${pill ? 'flex-none' : 'flex-1 min-w-0'}`} style={{ gap: pill && !labels ? TABBAR_PILL_GAP : undefined, opacity: isCollapsed ? 0 : 1, pointerEvents: isCollapsed ? 'none' : 'auto', transition: `opacity ${COLLAPSE_MS}ms ease` }}>
@@ -390,9 +327,8 @@ function StackedTabs({ trailing, tabs, value, onChange, placement, shape = 'bar'
         {closeX}
       </div>
       {split && tip(isCollapsed ? { id: last.id, label: 'Close' } : last, (
-        <button
+        <ButtonBase
           key={last.id}
-          type="button"
           onClick={() => (isCollapsed ? onExpand?.() : onChange?.(last.id))}
           aria-current={!isCollapsed && (last.selected ?? last.id === value) ? 'page' : undefined}
           aria-label={isCollapsed ? 'Close' : last.label}
@@ -400,13 +336,13 @@ function StackedTabs({ trailing, tabs, value, onChange, placement, shape = 'bar'
           style={{ width: TABBAR_PILL_H, height: TABBAR_PILL_H, padding: 0, border: edgeLine, ...solidLook, color: ink(isCollapsed || (last.selected ?? last.id === value)) }}
         >
           {isCollapsed ? <IconLoader name="x" size={labels ? 24 : 28} /> : <Glyph name={last.icon} size={labels ? 24 : 28} />}
-        </button>
+        </ButtonBase>
       ))}
     </nav>
   )
 }
 
-function UnderlineTabs({ tabs, value, onChange, wrap, type, iconComponent: Glyph = IconLoader }) {
+function UnderlineTabs({ tabs, value, onChange, wrap, type, size, iconComponent: Glyph = IconLoader }) {
   const md = type === 'sans' || type === 'mono-light'
   const listRef = useRef(null)
   const activeIdx = tabs.findIndex((t) => t.id === value)
@@ -426,24 +362,24 @@ function UnderlineTabs({ tabs, value, onChange, wrap, type, iconComponent: Glyph
         {tabs.map((t, i) => {
           const isActive = t.id === value
           return (
-            <button
+            <ButtonBase
               key={t.id}
-              type="button"
               role="tab"
               aria-selected={isActive}
               data-active={isActive || undefined}
               tabIndex={isActive || (activeIdx === -1 && i === 0) ? 0 : -1}
+              hover={!isActive}
               onClick={() => onChange?.(t.id)}
               className={[
-                `group ${md ? `${type === 'sans' ? 'kol-tab-sans' : 'kol-tab-mono-light'} kol-sans-body-02 font-light gap-2.5 border-b` : 'kol-mono-12 gap-2 border-b-2'} flex items-center cursor-pointer`,
+                `group ${md ? `${type === 'sans' ? 'kol-tab-sans' : 'kol-tab-mono-light'} kol-sans-body-02 font-light gap-2.5 border-b` : `${size === 'md' ? 'kol-tab--md' : 'kol-mono-12'} gap-2 border-b-2`} flex items-center cursor-pointer`,
                 isActive
                   ? 'text-oq-96 border-fg'
-                  : 'text-oq-48 hover:text-oq-80 border-transparent',
+                  : 'text-oq-48 [--kol-press-hover-fg:var(--kol-oq-80)] border-transparent',
               ].join(' ')}
             >
-              {t.icon && <Glyph name={t.icon} size={md ? 20 : 16} className={isActive ? 'text-oq-96' : 'text-oq-48 group-hover:text-oq-80'} />}
+              {t.icon && <Glyph name={t.icon} size={md ? 20 : 16} className={isActive ? 'text-oq-96' : 'text-oq-48 kol-press-icon'} />}
               {t.label}
-            </button>
+            </ButtonBase>
           )
         })}
       </div>

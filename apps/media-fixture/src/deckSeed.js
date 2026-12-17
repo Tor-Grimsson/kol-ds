@@ -1,7 +1,8 @@
 import { text, rule, CHROME, DISPLAY, ROLE, newId } from '@kolkrabbi/kol-deck/model'
 
-const BG = 'var(--kol-color-absolute-black)'
-const G = (n) => `var(--grey-${n})`
+const BG = 'var(--kol-color-black)'
+const GREY = { 50: '#FCFBFB', 100: '#EBEBEB', 200: '#DBDBDB', 300: '#A3A3A4', 400: '#5B5B5D', 500: '#363639', 600: '#2E2E30', 700: '#242427', 800: '#1B1B1E', 900: '#131316' }
+const G = (n) => GREY[n]
 const eyebrow = (l, r) => [
   text({ ...CHROME, text: l, x: 80, y: 60, w: 900, h: 16, color: G(300) }),
   text({ ...CHROME, text: r, x: 940, y: 60, w: 900, h: 16, color: G(300), align: 'right' }),

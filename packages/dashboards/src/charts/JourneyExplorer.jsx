@@ -24,7 +24,7 @@ export default function JourneyExplorer({ journeys: raw = [], loading }) {
   return (
     <div className="pt-4">
       <h3 className="kol-helper-14 text-fg-96 pb-4">Explore user journeys</h3>
-      <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(240px, 100%), 1fr))' }}>
+      <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(176px, 100%), 1fr))' }}>
         {cols.map((n) => {
           const rows = n === 0 ? column(0).filter((r) => r.label.toLowerCase().includes(q.toLowerCase())) : n <= path.length ? column(n) : null
           const max = Math.max(1, ...(rows || []).map((r) => r.value))
@@ -40,7 +40,7 @@ export default function JourneyExplorer({ journeys: raw = [], loading }) {
                       onChange={(v) => { setMode(v); setPath([]) }}
                       options={[{ value: 'start', label: 'Starting point' }, { value: 'end', label: 'End point' }]}
                     />
-                    <div className="flex-1 min-w-0"><SearchInput variant="outline" size="sm" value={q} onChange={(e) => setQ(e.target?.value ?? e)} onClear={() => setQ('')} placeholder="Search" /></div>
+                    <div className="flex-1 min-w-0"><SearchInput size="xs" value={q} onChange={(e) => setQ(e.target?.value ?? e)} onClear={() => setQ('')} placeholder="Search" /></div>
                   </>
                 ) : <span className="kol-helper-12 text-fg-88">{titles[n]}</span>}
               </div>

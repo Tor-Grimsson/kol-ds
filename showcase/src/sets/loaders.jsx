@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { Button, LoaderOverlay, Table } from '@kolkrabbi/kol-component'
+import { Table } from '@kolkrabbi/kol-component'
 import { IconIdentity } from '@kolkrabbi/kol-identity'
 
 export const meta = {
@@ -32,26 +31,12 @@ const OTHERS = [
 ]
 
 export default function LoadersSet() {
-  const [overlay, setOverlay] = useState(false)
   return (
     <div className="flex w-full flex-col gap-10 p-8">
       <section className="flex flex-col gap-3">
         <span className="kol-helper-14 text-emphasis">LoaderApp</span>
         <span className="kol-mono-12 text-meta">While the bundle downloads — static HTML from `loaderApp({'{'} graphic {'}'})` (kol-framework/vite), gone after first paint via `hideLoaderApp()`.</span>
         <LoaderAppSpecimen />
-      </section>
-      <section className="flex flex-col gap-3">
-        <span className="kol-helper-14 text-emphasis">LoaderOverlay</span>
-        <span className="kol-mono-12 text-meta">The in-app wait: a slot over everything (kol-component).</span>
-        <div><Button onClick={() => setOverlay(true)}>Play LoaderOverlay</Button></div>
-        {overlay && (
-          <LoaderOverlay>
-            <div className="flex flex-col items-center gap-4">
-              <span className="kol-mono-12 text-meta">Custom overlay content</span>
-              <Button onClick={() => setOverlay(false)}>Dismiss</Button>
-            </div>
-          </LoaderOverlay>
-        )}
       </section>
       <section className="flex flex-col gap-3">
         <span className="kol-helper-14 text-emphasis">Elsewhere</span>

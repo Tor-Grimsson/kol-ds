@@ -18,11 +18,12 @@ import { MobileSettingsRow } from './PhoneScreens.jsx'
  * @param {Function} onRemovePicture  () => Promise
  * @param {Function} onNewLink  () => Promise<url>
  * @param {Object[]} requests  [{ id, name, email }]
+ * @param {boolean}  invites  false draws the profile rows alone (default true)
  * @param {Function} onInvite  (id) => Promise<url>
  * @param {boolean}  touch  a phone's rows (MobileSettingsRow, the finger's size) in place of the desk's two sections
  */
 const FIELD = 'h-11 w-44 min-w-0 rounded-[10px] bg-(--kol-oq-08) px-3 text-[15px] leading-[18px] text-surface-on-primary outline-none'
-const Press = (props) => <Button size="lg" {...props} />
+const Press = (props) => <Button size="md" {...props} />
 const HELP = 'text-[11px] leading-[15px]'
 const LABEL = 'text-[length:var(--kol-kolbox-text)] leading-[var(--kol-kolbox-text-lh)] tracking-[var(--kol-kolbox-text-ls)] font-[var(--kol-kolbox-label-weight,500)]'
 
@@ -86,7 +87,7 @@ function Profile({ account, ...rest }) {
         </div>
       </LabeledControl>
       <LabeledControl horizontal label="Name" labelWidth={160}>
-        <Input size="sm" aria-label="Name" className="min-w-0 flex-1 [&_.kol-input-value]:font-sans" value={a.name} onChange={(e) => a.setName(e.target.value)} onBlur={a.saveName} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur() }} />
+        <Input size="xs" aria-label="Name" className="min-w-0 flex-1 [&_.kol-input-value]:font-sans" value={a.name} onChange={(e) => a.setName(e.target.value)} onBlur={a.saveName} onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur() }} />
       </LabeledControl>
       <LabeledControl horizontal label="Email" labelWidth={160}>
         <span className={`min-w-0 flex-1 truncate ${LABEL} text-surface-on-primary`}>{account.email}</span>
@@ -98,7 +99,7 @@ function Profile({ account, ...rest }) {
 
 function Invites({ account, requests, ...rest }) {
   const a = useAccountRows({ account, ...rest })
-  const linkField = (url) => <Input size="sm" aria-label="Invite link" readOnly value={url} onFocus={(e) => e.target.select()} className="min-w-0 flex-1 [&_.kol-input-value]:font-sans" />
+  const linkField = (url) => <Input size="xs" aria-label="Invite link" readOnly value={url} onFocus={(e) => e.target.select()} className="min-w-0 flex-1 [&_.kol-input-value]:font-sans" />
   return (
     <LabeledControlSection variant="editor" label="Invites">
       <LabeledControl horizontal label="Invite" labelWidth={160}>
@@ -122,13 +123,13 @@ function Invites({ account, requests, ...rest }) {
   )
 }
 
-export default function SettingsAccount({ account, requests = [], touch = false, ...handlers }) {
+export default function SettingsAccount({ account, requests = [], touch = false, invites = true, ...handlers }) {
   if (!account) return null
   if (touch) return <TouchRows account={account} requests={requests} {...handlers} />
   return (
     <>
       <Profile account={account} {...handlers} />
-      <Invites account={account} requests={requests} {...handlers} />
+      {invites && <Invites account={account} requests={requests} {...handlers} />}
     </>
   )
 }

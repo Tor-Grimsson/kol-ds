@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { TabsRow } from '@kolkrabbi/kol-component'
 
 export const stage = 'md'
-export const variants = ['underline', 'chip', 'text', 'stacked', 'track', 'vertical']
+export const variants = ['underline', 'chip', 'text', 'stacked', 'track']
 export const props = (variant) => ({
   type: variant === 'underline' ? ['mono', 'sans', 'mono-light'] : null,
   size: variant === 'track' ? ['sm', 'md'] : variant === 'chip' ? ['xs', 'sm', 'md'] : null,
@@ -15,20 +15,14 @@ const TABS = [
   { id: 'downloads', label: 'Downloads', icon: 'download' },
 ]
 const SIX = ['Overview', 'Capture', 'Projects', 'Calendar', 'Metrics', 'Links'].map((l) => ({ id: l.toLowerCase(), label: l }))
-const STEPS = [
-  { id: 'overview', label: 'Colours', note: '3 colours' },
-  { id: 'motion', label: 'Motion', note: 'Off' },
-  { id: 'export', label: 'Export', note: 'PNG' },
-]
 
 export default function TabsRowPreview({ variant = 'underline', type, size, overflow = 'fits' }) {
   const [tab, setTab] = useState('overview')
   const narrow = overflow !== 'fits'
-  const vertical = variant === 'vertical'
   return (
-    <div className={narrow ? 'w-70' : vertical ? 'w-48' : 'w-full'}>
-      <TabsRow variant={vertical ? undefined : variant} orientation={vertical ? 'vertical' : undefined} type={type} size={size ?? undefined}
-        overflow={narrow ? overflow : undefined} ariaLabel="Sections" tabs={vertical ? STEPS : narrow ? SIX : TABS} value={tab} onChange={setTab} />
+    <div className={narrow ? 'w-70' : 'w-full'}>
+      <TabsRow variant={variant} type={type} size={size ?? undefined}
+        overflow={narrow ? overflow : undefined} ariaLabel="Sections" tabs={narrow ? SIX : TABS} value={tab} onChange={setTab} />
     </div>
   )
 }

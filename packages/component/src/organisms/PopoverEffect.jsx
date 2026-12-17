@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
-import ToggleSwitch from '../atoms/ToggleSwitch.jsx'
+import Switch from '../atoms/Switch.jsx'
 import ColorInputRow from '../molecules/ColorInputRow.jsx'
 import Dropdown from '../molecules/Dropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
@@ -45,13 +45,13 @@ function Control({ p, value, onChange, mixed, picker }) {
     const o = opts(p)
     return <Dropdown fused={false} ariaLabel={p.label} value={v} options={o} onChange={(s) => set(o.find((x) => String(x.value) === s)?.value ?? s)} className="flex-1" />
   }
-  if (p.type === 'toggle') return <ToggleSwitch variant="bare" aria-label={p.label} checked={!!v} onChange={set} />
+  if (p.type === 'toggle') return <Switch variant="bare" aria-label={p.label} checked={!!v} onChange={set} />
   if (p.type === 'color') return <ColorInputRow variant="joined" picker={picker} label={p.label} value={mixed ? 'Mixed' : v} onChange={set} />
-  return <Input size="sm" aria-label={p.label} defaultValue={mixed ? '' : v ?? ''} placeholder={mixed ? 'Mixed' : undefined} key={mixed ? 'mixed' : v} onBlur={(e) => e.target.value !== v && set(e.target.value)} className="flex-1" />
+  return <Input size="xs" aria-label={p.label} defaultValue={mixed ? '' : v ?? ''} placeholder={mixed ? 'Mixed' : undefined} key={mixed ? 'mixed' : v} onBlur={(e) => e.target.value !== v && set(e.target.value)} className="flex-1" />
 }
 
 const Half = ({ p, lead, value, onChange, mixed }) => (
-  <Input size="sm" key={mixed ? 'mixed' : value} prefix={lead} aria-label={p.label} defaultValue={mixed ? '' : value ?? p.default} placeholder={mixed ? 'Mixed' : undefined} className="flex-1" data-param={p.key}
+  <Input size="xs" key={mixed ? 'mixed' : value} prefix={lead} aria-label={p.label} defaultValue={mixed ? '' : value ?? p.default} placeholder={mixed ? 'Mixed' : undefined} className="flex-1" data-param={p.key}
     onBlur={(e) => { const n = num(e.target.value); if (n == null) e.target.value = mixed ? '' : value ?? p.default; else onChange?.(p.key, Math.min(p.max ?? n, Math.max(p.min ?? n, n))) }}
     onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
 )

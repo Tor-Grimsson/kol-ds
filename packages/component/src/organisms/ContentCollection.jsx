@@ -6,7 +6,7 @@ import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
  * the wrapper — the only place it can (06-content-card-system.md §6);
  * cards never animate themselves.
  *
- * Children are ContentItem / ContentCard / ContentRow (or anything). The
+ * Children are ContentCard / ContentRow (or anything). The
  * collection owns the enter stagger, keyed to `form` so the switch re-runs
  * it. Uses the house curve (--kol-ease-house).
  *

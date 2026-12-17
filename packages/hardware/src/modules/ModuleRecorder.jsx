@@ -79,7 +79,7 @@ export default function ModuleRecorder({
             labelB="rndr"
             variant="horizontal"
           />
-          <Button variant="danger" size="xs" onClick={onRecord} disabled={isActive}>
+          <Button variant="destructive" size="xs" onClick={onRecord} disabled={isActive}>
             {status === 'rendering' ? 'RENDER' : 'REC'}
           </Button>
           <Button tone="primary" size="xs" onClick={isActive ? onStop : onClear} disabled={!(isActive || status === 'done')}>

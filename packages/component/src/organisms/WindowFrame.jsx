@@ -1,18 +1,8 @@
 import { useState } from 'react'
 import { ModalDialog } from '../molecules/Modal.jsx'
-import TabsRow from '../molecules/TabsRow.jsx'
+import { Steps, THIN_SCROLL } from '../molecules/Steps.jsx'
 
-export const THIN_SCROLL = '[&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-(--kol-ui-line)'
-
-function Steps({ steps, step, onStep, params }) {
-  return (
-    <nav aria-label="Steps" className={`overflow-y-auto bg-surface-primary px-2 pt-5 pb-4 ${THIN_SCROLL}`}>
-      <p className="kol-ui-help pb-3 pl-3 text-oq-64 uppercase">Steps</p>
-      <TabsRow orientation="vertical" value={step} onChange={onStep}
-        tabs={steps.map((s) => ({ id: s.key, label: s.label, note: s.state?.(params) }))} />
-    </nav>
-  )
-}
+export { Steps, THIN_SCROLL }
 
 const dockAt = (rows = []) => {
   const rail = document.querySelector('[data-rail="right"]')
@@ -40,7 +30,7 @@ export default function WindowFrame({ movable, title, kind, actions, footer, ste
       {...modal}
     >
       <div className={`mb-4 grid min-h-0 flex-1 border-y border-ui-line ${listed ? 'grid-cols-[calc(var(--spacing)*39)_minmax(0,1fr)_calc(var(--spacing)*68)]' : 'grid-cols-[minmax(0,1fr)_calc(var(--spacing)*68)]'}`} data-window={dataWindow} data-tool={tool}>
-        {listed && <Steps steps={steps} step={step} onStep={onStep} params={params} />}
+        {listed && <Steps items={steps.map((s) => ({ key: s.key, label: s.label, note: s.state?.(params) }))} value={step} onChange={onStep} />}
         <div className={`min-h-0 overflow-y-auto px-6 py-6 ${THIN_SCROLL}`} data-section-body={bodyKey ?? step}>{children}</div>
         <aside className={`min-h-0 overflow-y-auto border-l border-ui-line py-6 pr-6 pl-6 ${THIN_SCROLL}`}>{aside}</aside>
       </div>

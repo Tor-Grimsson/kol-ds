@@ -2,26 +2,6 @@ import { useRef } from 'react'
 import { seekToSeconds } from '../signal/transport.js'
 import { useTransport, useTransportNow } from './useTransport.js'
 
-/**
- * TimeStrip — The clock drawn as a line to scrub. the one clock drawn as a line you can grab (user 2026-10-15:
- * *"loop section? or timeline preview with scrubber? like |-->----------|"* and
- * *"a timeline section like fxr labs has, it could be hidden by default but
- * shown on shortcut"*).
- *
- * Two faces over ONE scrubber: `Scrubber` sits on the Transport panel; the
- * default export is the studio's bottom strip, fxr labs' shape (`docs/
- * documentation/05-blueprint/_assets/ref-fxr-timeline.png`) — a readout column,
- * a ruler with the head, and the loop row with its start marked "1" in the
- * accent (*"a thin yellow or accent color vertical divider with a label showing
- * where it starts"*).
- *
- * Grabbing never starts or stops the clock; it moves the head (`transport.seek`).
- *
- * kol-mirror's `components/mirror/TimeStrip.jsx`, carried into kol-hardware (TransportAndTimeline, 2026-10-28): the same
- * strip and scrubber, reading the clock they are handed (`transport`, from `createTransport()`) instead of mirror's own
- * module. What an app lays on the strip under the bar — kol-fxr's keyframe lanes — goes in `children`, on the same span.
- */
-
 function viewOf(t, now, mode = 'auto') {
   if (mode === 'loop') {
     const a = Math.min(t.loopIn, t.loopOut)
@@ -79,14 +59,18 @@ export function Scrubber({ transport, width = 232 }) {
   )
 }
 
-/** The studio's bottom strip — hidden by default, `B` shows it. `children` render under the bar, on its span (lanes); as a
- * function they get `{ now, span, origin, state }`.
+/**
+ * TimeStrip — The clock as a line to scrub: the time, a ruler with the playhead, and the loop under it.
  *
- * For a host that frames it (TimeStripInADock, kol-fxr 2026-10-28 — fxr's TimelineDock is an in-flow panel):
- *   framed={false}   in flow — no absolute position, border, padding, background or z; the host frames it
- *   span="loop"      the loop window exactly (or `span={seconds}`); default `"auto"` is mirror's
- *   gutter={px}      a left column that wide: the readout sits in it, the ruler and bar start after it, and `children`
- *                    render full width beneath — so a lane's own label column lines up with the ruler
+ * Grabbing it moves the playhead and never starts or stops the clock. Lay your lanes under the bar as `children`;
+ * as a function they get `{ now, span, origin, state }`.
+ *
+ * @param {Object} transport  the clock, from `createTransport()`
+ * @param {Function} [onClose]  a close button on hover
+ * @param {ReactNode|Function} [children]  lanes under the bar, on its span
+ * @param {boolean} [framed=true]  pinned to the bottom of its box with its own ground; off, it sits in the flow and you frame it
+ * @param {'auto'|'loop'|number} [span='auto']  what the ruler shows: the loop, a number of seconds, or as much as is in use
+ * @param {number} [gutter]  a left column this wide for the time, so lanes with their own labels line up with the ruler
  */
 export default function TimeStrip({ transport, onClose, children, framed = true, span: spanMode = 'auto', gutter }) {
   const t = useTransport(transport)

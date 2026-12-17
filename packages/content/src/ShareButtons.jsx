@@ -33,9 +33,9 @@ export default function ShareButtons({ url, title = '', targets = ['x', 'linkedi
   return (
     <LabeledControl horizontal label={label} labelWidth="fit-content" labelClass="kol-helper-12 text-fg-48" className={`gap-2 ${className}`.trim()}>
       <div className="flex flex-wrap items-center gap-2">
-        <Button tone="outline" size="sm" onClick={copy}>{copied ? 'Copied' : 'Copy link'}</Button>
+        <Button variant="outline" size="xs" onClick={copy}>{copied ? 'Copied' : 'Copy link'}</Button>
         {targets.filter((t) => INTENT[t]).map((t) => (
-          <Button key={t} tone="outline" size="sm" onClick={() => open(t)}>{LABEL[t] ?? t}</Button>
+          <Button key={t} variant="outline" size="xs" onClick={() => open(t)}>{LABEL[t] ?? t}</Button>
         ))}
       </div>
     </LabeledControl>

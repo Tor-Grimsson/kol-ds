@@ -18,5 +18,5 @@ const items = [
 ]
 
 export default function Faq() {
-  return <SectionFaq label="FAQ" headline="Questions, answered" body="The things people ask before they write." items={items} singleOpen defaultOpen={0} />
+  return <SectionFaq label="FAQ" headline="Questions, answered" body="The things people ask before they write." items={items} defaultOpen={0} />
 }

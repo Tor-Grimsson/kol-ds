@@ -1,0 +1,13 @@
+import { ProportionBar } from '@kolkrabbi/kol-dashboards'
+
+export const title = 'Proportion'
+export const text = 'ProportionBar: a whole split into its shares in one bar. With no color the shares step down the ink, the largest first.'
+
+export default function ChartProportion() {
+  return (
+    <div className="flex w-full max-w-md flex-col gap-6">
+      <ProportionBar segments={[{ label: 'Desktop', value: 69 }, { label: 'Phone', value: 27 }, { label: 'Tablet', value: 4 }]} />
+      <ProportionBar segments={[{ label: 'Safari', value: 48, color: 'var(--kol-palette-blue)' }, { label: 'Chrome', value: 40, color: 'var(--kol-palette-green)' }, { label: 'Firefox', value: 12, color: 'var(--kol-palette-orange)' }]} />
+    </div>
+  )
+}

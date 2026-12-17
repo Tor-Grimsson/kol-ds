@@ -10,8 +10,8 @@ import Button from '../atoms/Button.jsx'
 export default function MobileActionsPill({ onComments, onMore }) {
   return (
     <div className="flex h-11 w-24 shrink-0 items-center justify-between overflow-hidden rounded-full bg-(--kol-oq-16) text-surface-on-primary" data-mobile-actions-pill>
-      <Button tone="ghost" iconOnly="message" iconSize={24} aria-label="Comments" onClick={onComments} className="h-11 w-12 rounded-none" />
-      <Button tone="ghost" iconOnly="more" iconSize={20} aria-label="More" onClick={onMore} className="h-11 w-12 rounded-none" />
+      <Button variant="ghost" iconOnly="message" iconSize={24} aria-label="Comments" onClick={onComments} className="h-11 w-12 rounded-none" />
+      <Button variant="ghost" iconOnly="more" iconSize={20} aria-label="More" onClick={onMore} className="h-11 w-12 rounded-none" />
     </div>
   )
 }

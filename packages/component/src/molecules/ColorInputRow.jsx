@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import ColorSwatch from './ColorSwatch.jsx'
+import Swatch from './Swatch.jsx'
 import Button from '../atoms/Button.jsx'
 import Input, { selectOnFirstPress, useFieldCommit } from '../atoms/Input.jsx'
 import FieldPair from './FieldPair.jsx'
@@ -91,7 +91,7 @@ function ColorInputRowDefault({
   refs,
   resolveRef,
   autoValue,
-  size = 'sm',
+  size = 'xs',
   locked = false,
   onToggleLock,
   tokenName,
@@ -131,12 +131,11 @@ function ColorInputRowDefault({
   const popover = usePopover({ open, onOpenChange: setOpen, placement: 'bottom-start', offset: 4 })
 
   const chip = (swatchSize) => (
-    <ColorSwatch
+    <Swatch
       hex={showTransparent ? null : (isVar ? value : displayHex)}
       size={swatchSize}
       showTransparent={showTransparent}
       transparentTone={transparentTone}
-      hoverable={false}
     />
   )
 
@@ -154,7 +153,7 @@ function ColorInputRowDefault({
             {hasRefs && (
               <div className="grid grid-cols-6 gap-1">
                 {refs.map((entry) => (
-                  <ColorSwatch
+                  <Swatch
                     key={entry.value}
                     hex={entry.hex ?? resolveRef?.(entry.value) ?? '#000000'}
                     size="fill"
@@ -167,9 +166,9 @@ function ColorInputRowDefault({
             )}
             <div className="flex gap-2">
               {autoValue != null && (
-                <Button tone="sunken" size="sm" className="flex-1 min-w-0" pressed={isVar} onClick={() => { onChange?.(autoValue); close() }}>Theme</Button>
+                <Button tone="sunken" size="xs" className="flex-1 min-w-0" pressed={isVar} onClick={() => { onChange?.(autoValue); close() }}>Theme</Button>
               )}
-              <Button tone="sunken" size="sm" className="flex-1 min-w-0" pressed={isNone} onClick={() => { onChange?.(null); close() }}>None</Button>
+              <Button tone="sunken" size="xs" className="flex-1 min-w-0" pressed={isNone} onClick={() => { onChange?.(null); close() }}>None</Button>
             </div>
           </div>
         )}
@@ -277,7 +276,7 @@ function ColorInputRowDefault({
           {hasRefs && (
             <div className="grid grid-cols-6 gap-1">
               {refs.map((entry) => (
-                <ColorSwatch
+                <Swatch
                   key={entry.value}
                   hex={entry.hex ?? resolveRef?.(entry.value) ?? null}
                   size="fill"
@@ -299,7 +298,7 @@ function ColorInputRowDefault({
                 aria-pressed={isVar}
                 className="flex items-center gap-1.5 kol-helper-12 text-body rounded px-1.5 h-6 border border-ui-line"
               >
-                <ColorSwatch hex={resolve(autoValue) ?? autoValue} size={14} hoverable={false} />
+                <Swatch hex={resolve(autoValue) ?? autoValue} size={14} />
                 Theme
               </button>
             )}
@@ -309,12 +308,11 @@ function ColorInputRowDefault({
               aria-pressed={isNone}
               className="flex items-center gap-1.5 kol-helper-12 text-body rounded px-1.5 h-6 border border-ui-line"
             >
-              <ColorSwatch
+              <Swatch
                 hex="#FFFFFF"
                 size={14}
                 showTransparent
                 transparentTone={transparentTone}
-                hoverable={false}
               />
               None
             </button>
@@ -334,7 +332,7 @@ export function expandHex(raw) {
   if (d.length === 3) return [...d].map((c) => c + c).join('')
   return d.length === 6 ? d : null
 }
-function ColorInputRowJoined({ label, value, resolved, onChange, onSwatch, opacity, onOpacity, actions, lit = false, hidden = false, clearable = false, picker: Picker, accent }) {
+function ColorInputRowJoined({ label, value, resolved, onChange, onSwatch, opacity, onOpacity, actions, lit = false, hidden = false, clearable = false, picker: Picker }) {
   const hex = HEX_KOLBOX.test(String(value ?? '').replace('#', '')) ? String(value).replace('#', '').toUpperCase() : null
   const swatch = resolved ?? (hex ? `#${hex}` : null)
   const swatchRef = useRef(null)
@@ -405,8 +403,8 @@ function ColorInputRowJoined({ label, value, resolved, onChange, onSwatch, opaci
       )
   const root = `kol-color-row--joined min-w-0 flex-1 ${hidden ? 'is-hidden' : ''}`
   return actions
-    ? <><FieldPair span className={root} data-accent={accent === 'secondary' ? accent : undefined} data-fill-row first={field} trailing={actions} />{picker}</>
-    : <div className={`${root} flex h-(--kol-ctl) items-center`} data-accent={accent === 'secondary' ? accent : undefined} data-fill-row>{field}{picker}</div>
+    ? <><FieldPair span className={root} data-fill-row first={field} trailing={actions} />{picker}</>
+    : <div className={`${root} flex h-(--kol-ctl) items-center`} data-fill-row>{field}{picker}</div>
 }
 
 function ColorInputRowReadonly({ label, value, swatches, onChange, picker: Picker, className = '' }) {

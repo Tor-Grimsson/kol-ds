@@ -46,8 +46,8 @@ Read in the showcase at 1440, 2026-12-09.
 
 | Block | Size | Face |
 |---|---|---|
-| Title | 64 | TG Rot Compact |
-| Section title | 32 | TG Rot Compact |
+| Title | 64 | TG Rot |
+| Section title | 32 | TG Rot |
 | Body, list | 16 | Inter |
 | Quote | 24 | Inter |
 | Table cell | 14 | Inter |

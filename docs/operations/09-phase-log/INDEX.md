@@ -3,7 +3,7 @@ title: Phase log
 type: index
 status: active
 created: 2026-09-30
-updated: 2026-12-13
+updated: 2026-12-16
 description: Every run of work, newest first
 tags:
   - domain/workflow
@@ -27,6 +27,7 @@ here in the same pass that closes it.
 
 | Date | Run | What was done | State |
 |---|---|---|---|
+| 2026-12-16 | [[2026-12-16-colour-cut\|Colour cut]] | one accent per theme, brand colours out, colour names 675 to 399, Figma 412 to 193 | published, Figma library waits on his publish |
 | 2026-12-15 | [[2026-12-15-one-search\|One search]] | one search for every app, Folio's switcher, the showcase points, a page for every app | published |
 | 2026-12-15 | [[2026-12-15-folio-host-pages\|Folio host pages]] | the host's pages in Folio, the Chassis named and written, the lobby cleared | published |
 | 2026-12-14 | [[2026-12-14-chess-held-to-fxr\|Chess on fxr]] | the chess Database and B rebuilt on fxr's Home and Editor, R6 | built |

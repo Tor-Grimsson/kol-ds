@@ -266,7 +266,7 @@ const ContentFilters = ({
       <div className="flex items-center justify-between" style={{ marginBottom: 'var(--kol-spacing-3)' }}>
         <div className="flex items-center gap-3 md:gap-6">
           <h2 className={`flex items-center gap-2 md:gap-4 ${searchOpen ? 'max-md:hidden' : ''}`}>
-            {titleIcon && <IconFrame name={titleIcon} variant="secondary" size="md" />}
+            {titleIcon && <IconFrame name={titleIcon} variant="secondary" size="sm" />}
             <span className={`${titleClassName} pr-2 md:pr-4`} style={titleUppercase ? { textTransform: 'uppercase', letterSpacing: 1 } : undefined}>{title}</span>
           </h2>
           <Divider variant="vertical" className={searchOpen ? 'max-md:hidden' : ''} />
@@ -274,7 +274,7 @@ const ContentFilters = ({
             <IconFrame
               name="filter"
               variant="nav"
-              size="md"
+              size="sm"
               iconSize={16}
               onClick={() => setIsExpanded(!isExpanded)}
               aria-label="Toggle filters"
@@ -290,7 +290,7 @@ const ContentFilters = ({
               className="max-w-full"
               triggerLabel="Search"
               placeholder=""
-              size="md"
+              size="xs"
               iconSize={16}
               fieldHeight={28}
             />

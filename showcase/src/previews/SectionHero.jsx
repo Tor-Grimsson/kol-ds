@@ -32,7 +32,7 @@ export default function SectionHeroPreview({ variant = 'media' }) {
         label="LICENSING"
         headline="One licence, every project"
         body="The text-only hero — the composed text on the surface, no media, no glass."
-        actions={<Button size="sm">Read the terms</Button>}
+        actions={<Button size="xs">Read the terms</Button>}
       />
     )
   }
@@ -78,7 +78,7 @@ export default function SectionHeroPreview({ variant = 'media' }) {
       label="KOLKRABBI"
       headline="Full-bleed media hero"
       body="Cover media, an optional surface scrim, and the text in a glass panel — composed from SectionText, no hand-typed heading."
-      actions={<Button size="sm">View work</Button>}
+      actions={<Button size="xs">View work</Button>}
     />
   )
 }

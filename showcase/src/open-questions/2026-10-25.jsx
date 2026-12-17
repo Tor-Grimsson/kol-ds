@@ -29,7 +29,7 @@ function PatchRail({ open, onClose, props }) {
               <span className="truncate text-fg-80">{from}</span>
               <span className="text-fg-32">→</span>
               <span className="flex-1 truncate text-fg-80">{to}</span>
-              <ActionButton chrome="inline" size="sm" icon="x" confirmIcon="x" label={`Remove ${from} to ${to}`} onAction={() => setCables((cs) => cs.filter((_, j) => j !== i))} />
+              <ActionButton chrome="inline" size="xs" icon="x" confirmIcon="x" label={`Remove ${from} to ${to}`} onAction={() => setCables((cs) => cs.filter((_, j) => j !== i))} />
             </div>
           ))}
         </div>
@@ -37,7 +37,7 @@ function PatchRail({ open, onClose, props }) {
         <LabeledControlSection label="Add a cable">
           <RailRow label="From" labelWidth="auto"><span className="kol-mono-12 text-fg-80">Clock · out</span></RailRow>
           <RailRow label="To" labelWidth="auto"><span className="kol-mono-12 text-fg-80">LFO · cv</span></RailRow>
-          <RailActions><Button size="sm" onClick={() => setCables((cs) => [...cs, ['Clock · out', 'LFO · cv']])}>Add cable</Button></RailActions>
+          <RailActions><Button size="xs" onClick={() => setCables((cs) => [...cs, ['Clock · out', 'LFO · cv']])}>Add cable</Button></RailActions>
         </LabeledControlSection>
       </div>
     </Rail>
@@ -60,7 +60,7 @@ export default function OpenQuestionsRound19() {
             <div key={c.id} className="flex flex-col gap-2 rounded border border-fg-08 p-4" data-candidate={c.id}>
               <span className="kol-doc-eyebrow">{c.title}</span>
               <p className="kol-mono-12 text-meta">{c.lede}</p>
-              <div><Button size="sm" onClick={() => setOpen(c.id)}>Open — {c.title}</Button></div>
+              <div><Button size="xs" onClick={() => setOpen(c.id)}>Open — {c.title}</Button></div>
               <PatchRail open={open === c.id} onClose={() => setOpen(null)} props={c.props} />
             </div>
           ))}

@@ -1,5 +1,15 @@
 # @kolkrabbi/kol-workshop
 
+## 0.59.1 — 2026-12-16
+
+- Its controls pass the new size names, 24 high as before. Needs kol-component 0.456.0 and kol-theme 0.297.0.
+- `ShellLayout bar="docs"`: the header is 64 tall, was 72, and draws no Home link when neither `siteMark` nor `mark` is passed. Its tabs are TabsRow's `chip`, the open one filled (was `text`).
+- `ShellLayout bar="site"`: that header with 32 tabs (the chip shows on hover only, the open section is the bright one), the Chassis's search field, `barTools` and the theme toggle between dividers, no settings button, no line under it, no filter in the left rail, the rails on the header's 24, and the page 40 under the header. The left rail's line fades at the top and bottom, and neither rail drags wider.
+- `ShellLayout bar="site"`: its tabs and icon buttons are one button, 32 high with 8 corners and an 18 icon; a `barTools` entry may carry a `label`.
+- `HeadingLink`: the link inside an h2 or h3, with an underline and a # on hover.
+- `RightRail`: `title`, `links={false}` (no Links category, no Pin) and `footer`, a block that stays at the rail's foot while the lists above it scroll and fade.
+- `openShellSearch(text)` opens the search with a text in it, and `searchLimit` sets how many hits it shows.
+
 ## 0.59.0 — 2026-12-15
 
 - `ShellRail`: every level steps in by 24. A group inside a group stepped 48, and a row without an icon started left of its parent's label; it now lines up with it.

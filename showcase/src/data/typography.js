@@ -34,25 +34,25 @@ const familyCols = [
 
 const familyRows = [
   { token: '--kol-font-family-sans',         role: 'Sans body',                       cut: 'Inter' },
-  { token: '--kol-font-family-sans-tight',   role: 'Sans display (01–04)',            cut: 'TG Rot Tight' },
-  { token: '--kol-font-family-sans-narrow',  role: 'Sans top headings (H1–H2, prose)', cut: 'TG Rot Narrow' },
-  { token: '--kol-font-family-sans-compact', role: 'Sans mid (H2–H6, prose lede)',    cut: 'TG Rot Compact' },
+  { token: '--kol-font-family-sans-condensed',   role: 'Sans display (01–04)',            cut: 'TG Rot Condensed' },
+  { token: '--kol-font-family-sans-semicondensed',  role: 'Sans top headings (H1–H2, prose)', cut: 'TG Rot SemiCondensed' },
+  { token: '--kol-font-family-sans-set', role: 'Sans mid (H2–H6, prose lede)',    cut: 'TG Rot' },
   { token: '--kol-font-family-mono',         role: 'Mono everything',                 cut: 'TG Rot Mono' },
 ]
 
 const sansDisplayRows = [
-  { cls: '.kol-sans-display-01', tokenName: '--kol-text-display-01', cut: 'Tight' },
-  { cls: '.kol-sans-display-02', tokenName: '--kol-text-display-02', cut: 'Tight' },
-  { cls: '.kol-sans-display-03', tokenName: '--kol-text-display-03', cut: 'Tight' },
-  { cls: '.kol-sans-display-04', tokenName: '--kol-text-display-04', cut: 'Tight' },
+  { cls: '.kol-sans-display-01', tokenName: '--kol-text-display-01', cut: 'Condensed' },
+  { cls: '.kol-sans-display-02', tokenName: '--kol-text-display-02', cut: 'Condensed' },
+  { cls: '.kol-sans-display-03', tokenName: '--kol-text-display-03', cut: 'Condensed' },
+  { cls: '.kol-sans-display-04', tokenName: '--kol-text-display-04', cut: 'Condensed' },
 ]
 
 const sansHeadingRows = [
-  { cls: '.kol-sans-heading-01', tokenName: '--kol-text-heading-01', cut: 'Narrow' },
-  { cls: '.kol-sans-heading-02', tokenName: '--kol-text-heading-02', cut: 'Narrow' },
-  { cls: '.kol-sans-heading-03', tokenName: '--kol-text-heading-03', cut: 'Compact' },
-  { cls: '.kol-sans-heading-04', tokenName: '--kol-text-heading-04', cut: 'Compact' },
-  { cls: '.kol-sans-heading-05', tokenName: '--kol-text-heading-05', cut: 'Compact' },
+  { cls: '.kol-sans-heading-01', tokenName: '--kol-text-heading-01', cut: 'SemiCondensed' },
+  { cls: '.kol-sans-heading-02', tokenName: '--kol-text-heading-02', cut: 'SemiCondensed' },
+  { cls: '.kol-sans-heading-03', tokenName: '--kol-text-heading-03', cut: 'Normal' },
+  { cls: '.kol-sans-heading-04', tokenName: '--kol-text-heading-04', cut: 'Normal' },
+  { cls: '.kol-sans-heading-05', tokenName: '--kol-text-heading-05', cut: 'Normal' },
 ]
 
 const sansBodyRows = [
@@ -62,17 +62,17 @@ const sansBodyRows = [
 ]
 
 const proseRows = [
-  { role: 'Display',     class: '.kol-prose-display',        cut: 'Narrow',  weight: 500 },
-  { role: 'Display (md)',class: '.kol-prose-display-md',     cut: 'Narrow',  weight: 500 },
-  { role: 'Title',       class: '.kol-prose-title',          cut: 'Narrow',  weight: 500 },
-  { role: 'H1',          class: '.kol-prose h1',             cut: 'Narrow',  weight: 500, tokenName: '--kol-text-heading-01' },
-  { role: 'H2',          class: '.kol-prose h2',             cut: 'Compact', weight: 400, tokenName: '--kol-text-heading-03' },
-  { role: 'H3',          class: '.kol-prose h3',             cut: 'Compact', weight: 400, tokenName: '--kol-text-heading-04' },
-  { role: 'H4',          class: '.kol-prose h4',             cut: 'Compact', weight: 400, tokenName: '--kol-text-heading-05' },
-  { role: 'H5',          class: '.kol-prose h5',             cut: 'Compact', weight: 500, tokenName: '--kol-text-heading-06' },
-  { role: 'H6',          class: '.kol-prose h6',             cut: 'Compact', weight: 500, tokenName: '--kol-text-heading-06' },
-  { role: 'Lede',        class: '.kol-prose-lede',           cut: 'Compact', weight: 400 },
-  { role: 'Tagline',     class: '.kol-prose-tagline',        cut: 'Narrow',  weight: 500 },
+  { role: 'Display',     class: '.kol-prose-display',        cut: 'SemiCondensed',  weight: 500 },
+  { role: 'Display (md)',class: '.kol-prose-display-md',     cut: 'SemiCondensed',  weight: 500 },
+  { role: 'Title',       class: '.kol-prose-title',          cut: 'SemiCondensed',  weight: 500 },
+  { role: 'H1',          class: '.kol-prose h1',             cut: 'SemiCondensed',  weight: 500, tokenName: '--kol-text-heading-01' },
+  { role: 'H2',          class: '.kol-prose h2',             cut: 'Normal', weight: 400, tokenName: '--kol-text-heading-03' },
+  { role: 'H3',          class: '.kol-prose h3',             cut: 'Normal', weight: 400, tokenName: '--kol-text-heading-04' },
+  { role: 'H4',          class: '.kol-prose h4',             cut: 'Normal', weight: 400, tokenName: '--kol-text-heading-05' },
+  { role: 'H5',          class: '.kol-prose h5',             cut: 'Normal', weight: 500, tokenName: '--kol-text-heading-06' },
+  { role: 'H6',          class: '.kol-prose h6',             cut: 'Normal', weight: 500, tokenName: '--kol-text-heading-06' },
+  { role: 'Lede',        class: '.kol-prose-lede',           cut: 'Normal', weight: 400 },
+  { role: 'Tagline',     class: '.kol-prose-tagline',        cut: 'SemiCondensed',  weight: 500 },
   { role: 'Body',        class: '.kol-prose p',              cut: 'Base',    weight: 300 },
   { role: 'Quote',       class: '.kol-prose blockquote p',   cut: 'Base',    weight: 600 },
   { role: 'Cite',        class: '.kol-prose blockquote cite',cut: 'Base',    weight: 500 },
@@ -118,13 +118,11 @@ const appRows = [
 const cutsRows = [
   { family: 'Inter',                  weights: '100 to 900, italic',          use: 'Body, prose container' },
   { family: 'TG Rot',                 weights: '100 to 900, width 64 to 172', use: 'The display face, every width' },
-  { family: 'TG Rot Compact',         weights: '100 to 900, width 112.6',     use: 'Mid headings, prose lede' },
-  { family: 'TG Rot Narrow',          weights: '100 to 500 and 700 to 900, width 87.4', use: 'Display, H1' },
-  { family: 'TG Rot Tight',           weights: '672 to 900, width 64',        use: 'Display 01 to 04' },
+  { family: 'TG Rot SemiCondensed',          weights: '100 to 900, width 82', use: 'Display, H1' },
+  { family: 'TG Rot Condensed',           weights: '100 to 900, width 64',        use: 'Display 01 to 04' },
   { family: 'Special Gothic',         weights: '400 to 700, width 75 to 125', use: 'The library sans set' },
-  { family: 'Special Gothic Narrow',  weights: '400 to 700, width 75',        use: 'The special-gothic font mode: display, H1' },
-  { family: 'Special Gothic Compact', weights: '400 to 700, width 81.7',      use: 'The special-gothic font mode: mid headings, prose lede' },
-  { family: 'Special Gothic Tight',   weights: '400, width 75',               use: 'The special-gothic font mode: display 01 to 04' },
+  { family: 'Special Gothic SemiCondensed',  weights: '400 to 700, width 87.5',        use: 'The special-gothic font mode: display, H1' },
+  { family: 'Special Gothic Condensed',   weights: '400 to 700, width 75',               use: 'The special-gothic font mode: display 01 to 04' },
   { family: 'TG Malromur',            weights: '300 to 900, italic',          use: 'The malromur font mode: every sans token' },
   { family: 'TG Rot Mono',           weights: '100 to 800, italic',            use: 'Mono — body, helpers, prose code' },
 ]
@@ -285,7 +283,7 @@ export const TYPOGRAPHY_SECTIONS = [
       "TG Malromur lives in kol-typography-modes.css. A face loads only when a page " +
       "uses it: the Special Gothic cuts and TG Malromur only under their data-font mode.",
     reasoning:
-      "Tier-canonical cuts (sans base, sans-narrow, sans-compact, mono) drive " +
+      "Tier-canonical cuts (sans base, sans-semicondensed, sans-set, mono) drive " +
       "the daily atomic + prose surface. Narrow, Compact and Tight are the one " +
       "TG Rot file pinned to a width, so every cut costs one download " +
       "(ttf, font-display: swap).",

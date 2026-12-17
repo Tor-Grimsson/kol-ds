@@ -1,9 +1,9 @@
-/* taxonomy-ok: organism — composes QuickLookFrame, FullscreenOverlay, Input, Textarea, ViewToggle, Button and KindPreview into one editing surface. */
+/* taxonomy-ok: organism — composes QuickLookFrame, FullscreenOverlay, Input, Textarea, ToggleGroup, Button and KindPreview into one editing surface. */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
 import Textarea from '../atoms/Textarea.jsx'
-import ViewToggle from '../atoms/ViewToggle.jsx'
+import ToggleGroup from '../molecules/ToggleGroup.jsx'
 import QuickLookFrame from '../molecules/QuickLookFrame.jsx'
 import KindPreview from '../molecules/KindPreview.jsx'
 import FullscreenOverlay from '../molecules/FullscreenOverlay.jsx'
@@ -188,19 +188,19 @@ export default function DocumentEditor({
       <QuickLookFrame className={inline ? 'kol-quicklook--inline' : ''} title={isNew ? `New document${folder ? ` in ${folder}` : ''}` : name} meta={status} onClose={close}
         actions={(
           <span className="flex items-center gap-2">
-            <ViewToggle variant="text" viewMode={view} onViewChange={setView} options={views} />
-            {md && (onPickAsset || assets?.length > 0) && <Button variant="nav" size="sm" iconLeft="image" onClick={attach} aria-pressed={picking}>Attach</Button>}
-            {!isNew && value !== base && value != null && <Button variant="nav" size="sm" onClick={revert}>Revert</Button>}
-            <Button size="sm" onClick={save} disabled={!dirty}>{isNew ? 'Create' : 'Save'}</Button>
+            <ToggleGroup ariaLabel="View" value={view} onChange={setView} options={views} />
+            {md && (onPickAsset || assets?.length > 0) && <Button variant="nav" size="xs" iconLeft="image" onClick={attach} aria-pressed={picking}>Attach</Button>}
+            {!isNew && value !== base && value != null && <Button variant="nav" size="xs" onClick={revert}>Revert</Button>}
+            <Button size="xs" onClick={save} disabled={!dirty}>{isNew ? 'Create' : 'Save'}</Button>
           </span>
         )}>
         <div className="kol-doc-editor flex flex-col" style={inline ? { width: '100%', height: '100%' } : { width: 'min(1200px, var(--kol-ql-max-w))', height: 'min(760px, var(--kol-ql-media-h))' }}>
           {isNew && (
             <div className="flex flex-wrap items-center gap-3 p-4 border-b" style={{ borderColor: 'var(--kol-oq-08)' }}>
-              <Input variant="filled" size="sm" value={name} aria-label="File name" placeholder="File name"
+              <Input variant="filled" size="xs" value={name} aria-label="File name" placeholder="File name"
                 onChange={(e) => rename(e.target.value)} className="min-w-0 flex-1" />
-              <ViewToggle variant="text" viewMode={type} options={TYPES.map(({ value: v, label }) => ({ value: v, label }))}
-                onViewChange={(t) => { setType(t); const s = STARTER[t](name); setValue(s); latest.current = s; setView(t === 'md' ? 'split' : 'write') }} />
+              <ToggleGroup ariaLabel="File type" value={type} options={TYPES.map(({ value: v, label }) => ({ value: v, label }))}
+                onChange={(t) => { setType(t); const s = STARTER[t](name); setValue(s); latest.current = s; setView(t === 'md' ? 'split' : 'write') }} />
             </div>
           )}
           <div className="flex flex-1 min-h-0">
@@ -222,7 +222,7 @@ export default function DocumentEditor({
                 )}
                 {value == null
                   ? <p className="kol-mono-12 text-meta">Loading…</p>
-                  : <Textarea variant="filled" size="sm" rows={18} axis="vertical" className="w-full flex-1"
+                  : <Textarea variant="filled" size="xs" rows={18} axis="vertical" className="w-full flex-1"
                       value={md ? parts.body : value} onChange={(e) => (md ? setBody(e.target.value) : change(e.target.value))}
                       spellCheck={kind === 'markdown' || kind === 'text'} aria-label="Document text"
                       placeholder={md ? 'Write in markdown — # heading, **bold**, - list' : ''} />}

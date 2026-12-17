@@ -12,7 +12,7 @@ export const stage = 'hug'
 export const sizes = ['sm', 'xs', 'md', 'lg']
 export const states = ['default', 'no hover', 'no frame', 'media']
 
-export default function Preview({ size = 'sm', state = 'default' }) {
+export default function Preview({ size = 'xs', state = 'default' }) {
   if (state === 'media') return (
     <div className="flex size-40 items-start justify-end rounded-[var(--kol-radius-4)] bg-[linear-gradient(135deg,#ffcf33,#3366ff)] p-3">
       <CloseButton variant="media" label="Close preview" onClick={() => {}} />

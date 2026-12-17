@@ -6,6 +6,7 @@
  * page can never drift from the real tokens. Swatch fills use `var(--token)`
  * directly, so they also re-color instantly on light/dark toggle.
  */
+import { BASE_RAMPS } from './bases.js'
 
 export const OPACITY_SCALE = ['01', '02', '04', '08', '12', '16', '24', '32', '40', '48', '64', '80', '88', '96']
   .map((n) => ({ token: `--kol-fg-${n}`, label: `fg-${n}` }))
@@ -15,24 +16,6 @@ export const FG_SEMANTIC = ['emphasis', 'strong', 'body', 'meta', 'subtle']
 
 export const SURFACES = ['primary', 'secondary', 'tertiary', 'inverse']
   .map((n) => ({ token: `--kol-surface-${n}`, label: `surface-${n}` }))
-
-export const BRAND_RAMPS = [
-  { name: 'yellow', note: 'primary accent' },
-  { name: 'orange', note: 'secondary' },
-  { name: 'red', note: 'danger / urgent' },
-  { name: 'blue', note: 'info' },
-  { name: 'teal', note: 'success' },
-  { name: 'cream', note: 'warm neutral' },
-].map((r) => ({
-  ...r,
-  stops: [100, 200, 300, 400, 500].map((s) => ({ token: `--kol-color-${r.name}-${s}`, label: `${r.name}-${s}` })),
-}))
-
-export const GREY_RAMP = {
-  name: 'grey',
-  note: 'greyscale',
-  stops: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900].map((s) => ({ token: `--grey-${s}`, label: `grey-${s}` })),
-}
 
 export const TYPE_SCALE = [
   { cls: 'kol-prose-display', label: 'Display · D1', size: '80 / 80', sample: 'Design tools' },
@@ -53,6 +36,6 @@ export const SHADOWS = ['sm', 'md', 'lg', 'xl', 'inner']
 
 export const ALL_TOKENS = [
   ...OPACITY_SCALE, ...FG_SEMANTIC, ...SURFACES,
-  ...BRAND_RAMPS.flatMap((r) => r.stops), ...GREY_RAMP.stops,
+  ...BASE_RAMPS.flatMap((r) => r.stops),
   ...RADII, ...SHADOWS,
 ].map((t) => t.token)

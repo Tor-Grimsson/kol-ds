@@ -158,21 +158,9 @@
 .dash-caption {
   font-family: var(--kol-type-text-font, var(--kol-font-family-mono));
   font-weight: 400;
-  font-size: 8px;
+  font-size: var(--kol-ramp-size-l6);
   line-height: 1;
   color: var(--kol-surface-on-primary);
-}
-
-@container (min-width: 768px) {
-  .dash-caption {
-    font-size: 10px;
-  }
-}
-
-@container (min-width: 1024px) {
-  .dash-caption {
-    font-size: 11px;
-  }
 }
 
 .dash-tooltip {
@@ -283,8 +271,8 @@
   letter-spacing: var(--kol-type-label-ls, 0.06em);
 }
 .kol-dash-text--sm {
-  font-size: var(--kol-ui-label-text, var(--kol-ramp-size-u8));
-  line-height: var(--kol-ui-label-text-lh, var(--kol-ramp-line-height-u8));
+  font-size: var(--kol-ramp-size-l6);
+  line-height: var(--kol-ramp-line-height-l6);
   letter-spacing: var(--kol-type-label-ls, 0.10em);
 }
 .kol-dash-text--lg {

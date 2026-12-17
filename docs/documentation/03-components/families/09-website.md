@@ -29,7 +29,7 @@ A public site: navbar, footers, Section parts, content cards. Alias: `site`.
 
 How the family works together: [[../../04-compositions/07-content-system|Content system]].
 
-28 components, 28 pictured. Default on the left, Kolbox on the right.
+27 components, 27 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
@@ -48,7 +48,6 @@ How the family works together: [[../../04-compositions/07-content-system|Content
 | SectionCards | its own preview |
 | SectionCta | its own preview |
 | SectionFaq | its own preview |
-| SectionFooter | its own preview |
 | SectionHero | its own preview |
 | SectionNewsletter | its own preview |
 | ShareButtons | its own preview |
@@ -153,12 +152,6 @@ A closing call-to-action band.
 Questions and answers in an accordion.
 
 ![[../_assets/families/website/section-faq--default.png|320]] ![[../_assets/families/website/section-faq--kolbox.png|320]]
-
-## SectionFooter
-
-A section's label row with the rule above.
-
-![[../_assets/families/website/section-footer--default.png|320]] ![[../_assets/families/website/section-footer--kolbox.png|320]]
 
 ## SectionHero
 

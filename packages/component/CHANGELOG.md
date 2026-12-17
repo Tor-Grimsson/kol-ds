@@ -1,5 +1,116 @@
 # @kolkrabbi/kol-component
 
+## 0.456.0 — 2026-12-16
+
+- **BREAKING:** `CardFeatureItem` leaves the exports (nobody imports it); use `SectionCardItem`.
+- `Swatch` drops `hoverable`, `ColorPickerPopover` drops `brightness` and `KbdKeys` drops `variant`; none of them did anything. `Steps` lives in its own file (WindowFrame still exports it and `THIN_SCROLL`); `BezierPathEditor` moves to organisms, the export unchanged.
+- Accordion and Field make their context once on a global key. Field's separator draws the line colour. The prose preview's pull-out sets `kol-mono-12` so it can wrap.
+- Menus hold the page still while open: Menu (and so Dropdown, ContextMenu, MenuBar, AccountMenu), Combobox, ButtonSplit's menu and LayerStack's add menu; a list inside still scrolls. `PopoverPanel` takes `lockScroll` (`scrollLock.js`).
+- `usePopover` ties the card to its button with CSS anchor positioning where the browser has it, so the card no longer trails its button while the page scrolls; a point or transformed anchor falls back to floating-ui.
+- IconToggle and ViewToggle are back in the exports, deprecated: other repos and published kol-styleguide 0.33.0 still import them. They warn once in dev and go in the release after next; use Toggle and ToggleGroup.
+- ControlsCard's fields and menu stand on the page's ground. CodeBlock scrolls sideways with no scrollbar drawn.
+- Tag: `active` is deprecated (still drawn for one release, warns in dev); a filter that stays on is a Toggle. Tag has no hover fill; with `href` (new) or `onClick` it underlines on hover. PageControls' series and MediaLibraryPages' smart folders are Toggle `xs`.
+- **Breaking:** AspectRatio and NativeSelect leave the exports; use Tailwind `aspect-*`, and Dropdown or a plain `<select>`.
+- Spinner moves to atoms (export unchanged). ControlsCard's Dropdown takes the field fill. Descriptions inside Checkbox, Switch and RadioGroup labels cannot be selected. FieldSeparator carries its own spacing in a FieldGroup. Files' grid root carries `kol-files`, StepList's list `kol-step-list`.
+- Input with a `unit` is as wide as its value's text, so the unit stands right after the last digit.
+- Textarea's corner drags wider up to its clipping box. Input's `unit` stands right after the value, as Stepper's does. FieldLabel, FieldLegend and the labels of Checkbox, RadioGroup and Switch cannot be selected.
+- `Table`, `Files`, `ControlsCard` and `CurveEditor` take `size` (`sm` compact, or `md`: no text under 12, Table's cells at the md control text). Files' grid file is `file-solid`, and folders take one colour in every view. ControlsCard's preview is `surface-deep`, a third tone.
+- `TabsRow variant="track"` as tabs: Left and Right move between them, and only the lit tab is in the tab order.
+- Every control on the size ladder defaults to `xs` (24, what `sm` drew); `size={28}` reads as `sm` and warns once. The glyph ladders are remapped. Dropdown's transparent `xs` field and MenuRow's 20 row are gone with the 22. `ButtonSplit` and `RowMenuButton` turn their `tone` into Button's `variant`. `VARIANT_TONE` is gone.
+- `Button` takes `variant` after shadcn's: `primary` (the ink), `secondary` (the grey), `outline`, `ghost`, `destructive`, `link`; `accent` still draws. `tone` and `variant="danger"` still work and warn once in dev. The shapes (nav, tab, tab-filled, field, bare, control, and the new `disclosure` and `plain`) move to `kind`; a shape passed in `variant` is read as `kind`. **Breaking for other repos:** `variant="primary"` is now the ink fill and `variant="secondary"` the grey one.
+- `Button`: `loading` (a Spinner, the width kept, `aria-busy`), `focusableWhenDisabled`, `confirmIcon` and `confirmed`; an icon alone with no name warns in dev; 8 between the words and a `cap`. `ButtonDisclosure` (new): the 24 ghost with a chevron that opens and closes.
+- `ActionButton`, `CopyButton` and `CloseButton` are drawn by Button; ActionButton no longer uses gsap. Its copy look is Button's ghost at its size's height.
+- `KbdKeys`: one gap of 4, and `keys="Ctrl+B"` draws a "+" between the caps.
+- `Menu`, `ContextMenu`, `Combobox` and `DropdownStepper` take `size`; `Dropdown` and `MultiSelect` hand theirs to the list. `MultiSelect`'s headings are quiet and at the rows' size, with a dot on the picked row.
+- `AccountMenu compact` with `items` opens them.
+- `Slider`: the value's box is as wide as its longest value, so Range's track keeps its width; takes `id`. `Textarea` grows as you type.
+- `Table`: `footer` for a last row such as a total; `sort`, `dir` and `onSort` hold the sort outside the table. `SortHeader`: an arrow on every label at 16, quiet until sorted; ascending points up. `Tree`: rows stand 8 in from the list's edges.
+- `TabsRow` `size="md"` on the underline and text looks; `NavRow` `size="md"`, 32 high.
+- `MenuNavigation` (new): a site's navigation, a row of links where some open a card of links. `Questionnaire` (new): questions one at a time with progress, Previous, Skip and Next.
+- `Alert` takes `onClose`. `ButtonSplit` takes `shortcut`. `Stepper` keeps the focus in its field while stepping, and its unit follows the number. A ghost action on `Card` stands on the card's edge.
+- `Rail`: its `mode` can change on a mounted Rail (it threw).
+- `Field` (new), with `FieldLabel`, `FieldDescription`, `FieldError`, `FieldContent`, `FieldGroup`, `FieldSet`, `FieldLegend` and `FieldSeparator`: the label points at its control, help and error are read out with it, an error marks it invalid. `Input`'s `error` text is drawn by `FieldError`; `LabeledControl` at `md` uses its words. Needs kol-theme 0.297.0.
+- `Input` marks itself invalid from `aria-invalid` as well as `error`; `Checkbox` and `Dropdown` take `id`, `aria-describedby` and `aria-invalid` from a Field; `Dropdown` takes `disabled`.
+- `CodeBlock`: with a `filename` it has a header with wrap, download and copy; without one the buttons float at the top right. Long lines scroll until `wrap`. New `startLine`, `lines` (highlighted, added, removed), `maxHeight`, `actions` and `variant` (`error`, `terminal`). Show more sits in a footer. Needs kol-theme 0.297.0.
+- `Slider`: no box round the track or the value, 12 between label, track and value. Two ends have two equal thumbs, the part between filled, and read "20 to 80". Steps are marks under the track.
+- `Combobox`: the arrow keys light a row and Enter picks it; Escape closes the list.
+- `AlertDialog`: a press outside counts as Cancel.
+- One box each (plan 2.36): `ColorPickerPopover`'s swatches, `SearchPopover` and `PopoverPaint` open in `PopoverPanel`, and `WindowNewSlide` in `ModalShell`, so their corner and shadow are the theme's popover and window ones. `ModalShell` and `PanelShell` take `header={false}`.
+- `DatePicker` stays open after a pick, until a press outside or Escape. `Calendar`'s days are 28 with corners of 8 and 4 between them; a range still runs unbroken.
+- `Rail` over the page stands 8 in from the edges with corners of 16, over a blurred page, and its footer has no line. The phone's bottom rail and the docked rail are as they were.
+- `Accordion`'s chevron and `SearchInput`'s back arrow take the solid ink.
+- `Input`'s error under the field is 14, the size of a description.
+- `Toggle` shows the solid icon when it is on, where the set has one (`iconOn` still wins). On is one step stronger than hover, and the text keeps its color in every state.
+- **BREAKING: the four sizes are four heights**, 22, 24, 32 and 40, each with its own text (kol-theme 0.297.0). Rename what you pass to Button, Input, SearchInput, Dropdown, Stepper, Combobox, ButtonGroup, IconFrame, ActionButton and ThemeToggle: `md` to `sm`, `lg` to `md`, and `xs` to `sm` where it should stay 24. Heights then stay as they were; text on the old `lg` goes to 14.
+- `Button` and `ButtonSplit` take `size={28}`: 28 high with 13px text, between `sm` and `md`. Needs kol-theme 0.297.0.
+- `ButtonBase` (new): the press, hover, focus ring and disabled state under Button, NavRow, OptionRow, the menu rows, TabsRow and TreeRow. Needs kol-theme 0.297.0.
+- Short names, the old ones still import: `Swatch` (ColorSwatch), `Eyedropper` (EyedropPick), `PaletteGenerator` (PaletteBody), `DatePicker` (MenuDatePicker).
+- **BREAKING: gone, no repo used them**: `AddLayerButton` (give `LayerStack` `types` and `onAdd`), `TabsRow orientation="vertical"` (the column is part of `WindowFrame`) and `SegmentedField`'s `fields`.
+- `ColorPicker` (new) is the one color picker, solid or gradient; `ColorPickerPopover`, `PopoverPaint` and `PopoverSolid` draw it.
+- `Stroke` (new): the stroke's rail section, settings window and pen nib; `PopoverStroke` and `StrokePanel` draw it.
+- `Bezier` (new): the curve editor, with a reset and three mirroring choices per point; `BezierPathEditor` draws it.
+- `Schedule` (new): one calendar with day, week, month and timeline views over one `events` list; `CalendarDay`, `CalendarWeek`, `CalendarMonth` and `CalendarTimeline` draw it with one view.
+- `ControlsCard` (new): a preview with a menu and fields or sliders. `CurveEditor` and `TypeTester` are drawn on it.
+- `Tree` (new) draws a list of any depth from data. `TreeRow` has one look and its arrow beside the row; `LayerStack` draws its rows and its add button with them.
+- `Files` (new): files as columns, rows or a grid. `FileRow` (new) is its row and the media library's. Folders are solid.
+- `VariablePlayer`, `VariableLoader` and `GlyphMetrics` (new), from kol-website's foundry. `FolderCount` (new): where you are and what is there.
+- `SegmentedField` is a code field, one character per box (`length`, `groups`, `digits`, `invalid`, `onComplete`). `Stepper` takes `unit`.
+- `PaletteGenerator` has a spectrum with a flag per color, split buttons and a button group per row.
+- `Button` pads 10 on its icon's side and takes a node in `iconLeft`. `Badge` takes `href`, `color` and a node `icon`. `Breadcrumb` takes `size="md"`, `chevron` and `max`. `Carousel` takes `sides`. `Item` opens with `children` and `defaultOpen`. `AlignmentGrid` takes `disabled`.
+- `CodeBlock` knows zsh, c++, sh, js, ts and md. The player bar is tight and its timeline takes the width.
+- `Toggle` (new): a button that stays on, with an icon, a label or both. It replaces `IconToggle`; `<Toggle plain>` draws what that drew.
+- `ToggleGroup` (new): joined buttons where one stays on, or several with `multiple`. It replaces `ViewToggle` and the choices `ButtonGroup layout="joined"` drew; `track` is that old look.
+- **BREAKING: `IconToggle` and `ViewToggle` are gone.** `SegmentedToggle` still works and draws `ToggleGroup`.
+- `ToggleCheckbox`, `ToggleSwitch` and `ProgressBar` are now `Checkbox`, `Switch` and `Progress`. The old names still work.
+- **`SearchInput` is the one search field**, 24 (`sm`) or 32 (`md`), drawn by `Input`. Its `variant` and `bare` are gone; use it in place of `Input iconLeft="search"`.
+- `Checkbox` takes `description`, `invalid` and `disabled`. Its label is 14, and in kolbox a ticked box is the text color.
+- `LabeledControl` takes `description`, `size="md"` (14 text, for a form) and `htmlFor`.
+- `CommandOverlay` draws no ⌘K in its field unless `shortcutHint` is passed.
+- `Input` with an `error` message fills its row, as it does without one.
+- The 17 Core atoms' prop comments are rewritten, one short line each; their old history notes are gone.
+- `ButtonSplit` takes `menuTooltip={false}`: no tooltip on the chevron, where it sat on the spot the menu opens in.
+- **BREAKING: the default size is `sm`** (24) on every control that defaulted to `md`. An icon-only `ButtonSplit` stays 32.
+- `CodeBlock` takes `fold={false}` (every line drawn, no Show all row) and `numbers` (numbered lines, a long line scrolls sideways while the numbers stay put).
+- **`CodeBlock` draws its code in the mono face in every theme**: kolbox drew it in Inter, so indents and columns did not line up.
+- **BREAKING: `Accordion` holds one panel open at a time**: opening a panel closes the open one. `SectionFaq` follows, so its `singleOpen` prop is gone.
+- **`Accordion` has one size**, heading and content in `kol-ui-body` (14 on 20), the heading at `--kol-ui-label-weight`, a chevron for the plus and minus, an underlined heading on hover, and lines only between panels. The content slides and fades open and closed over 300 ms and the chevron turns with it. The `meta` note sits beside the chevron.
+- **New parts:** `Alert`, `AlertDialog`, `AspectRatio`, `AvatarGroup`, `Calendar`, `Card`, `Collapsible`, `Item`, `NativeSelect`, `Pagination`, `RadioGroup`, `ScrollArea`, `SegmentedField`, `Skeleton` and `Spinner`. kol-dashboards has a `Card` too; rename one where you import both.
+- **BREAKING: 26 parts nothing imported are gone**: `BentoCard`, `ColorField`, `ContentItem`, `Delta`, `DropdownTagFilter`, `IndexRow`, `InlineAddRow`, `InspectorRail`, `LinkAddRow`, `LoaderOverlay`, `PropertyInput`, `ReadingChapterNav`, `ReadingHighlight`, `ReadingNotes`, `ReadingSettings`, `SectionFooter`, `SectionLabel`, the `Settings*` controls, `ShapeDropdown`, `SizeChip`, `SplitToolButton`, `TableColumnSummary`, `TaskRow`, `TiltBento`, `TocRow` and `ValueField`.
+- `Pill` is now `Badge`. The old name still works and draws a Badge: `primary` is `secondary`, `secondary` is `outline`, `inverse` is `default`. `Badge` renders a `span`.
+- `Avatar` takes `dot`, a green dot at the corner.
+- `Switch` takes `label`, `description` and `hint`; with a description it stands at the end of the row.
+- `Progress` is 4 high with round ends and fills up on load.
+- **`Toast` without an `action` shows no link.** It drew `Show in kol-ds-ui` before. It rises in.
+- `MenuDatePicker` opens a month to pick from (`date`, `onDate`, `range`, `min`, `max`, `placeholder`); with `groups` alone it is as before. `size` sets its height.
+- `MenuTrigger` takes `filled`, a grey fill at rest.
+- `ModalShell`, `ModalDialog` and `useModal` windows have 16 corners in kolbox.
+- `EmptyState` is centred: an icon tile, a title, a `description` and actions as children.
+- `Carousel`'s arrows are Buttons; it takes `size` and `slideClassName`.
+- `Stepper` is drawn in `Input`'s box. `QuantityInput controls="field"` follows `size`.
+- `ButtonGroup layout="joined" variant="icons"` takes `size`. A `w-full` track of icons fits a narrow rail.
+- `CanvasGuides` takes a guide only from a ruler inside its own box.
+- `CodeBlock numbers` no longer hides the first letter of a line.
+- `SpecList` applies its `className`. `MultiSelect` joins its values with a comma.
+- `SettingsDisclosure` opens and closes as `Collapsible` does, and keeps its content mounted.
+- The prop comments of every part on the new showcase are rewritten, one short line each.
+- `TypeTester`: `lineClamp` no longer shows the top of the next line. `ModalHeader`'s count stays on one line, and `Files` draws its columns in the library's text.
+
+## 0.455.0 — 2026-12-16
+
+- **BREAKING: `Divider` has no `inverse` prop** (plan-2026-12-16-colour-cut): its `bg-fg-inverse-NN` and `bg-oq-inverse-NN` classes left kol-theme, and nothing in the estate passed it. Set the part's mode (`.dark`, `.light`, `data-theme`) and the plain rule follows it.
+- **`Input unitQuiet`** reads `text-body` (it read `--kol-input-affix-color`, gone from kol-theme, the same colour). `TabsRow`'s lit tab reads `--kol-fg-body` (was `--kol-fg-default`) and `DeckSections` reads `--kol-color-white` (was `--kol-color-absolute-white`); no colour changes. Needs kol-theme 0.295.0.
+
+## 0.454.0 — 2026-12-16
+
+- **`IconToggle tone="starred"`** (ticket StarredColourRole): the pressed ink is `--kol-status-starred`. The stars of `FileTable`, `FolderCard`, `ContentCard` and `MobileFileRow` draw it in place of the accent. Needs kol-theme 0.293.0.
+
+## 0.453.0 — 2026-12-16
+
+- **BREAKING: the `accent` prop is retired** (plan-2026-12-16-colour-tokens 1.1): Button, ButtonSplit, Menu, MenuRow, Dropdown, Slider, TabsRow (`variant="track"`), TabsDocument, ToggleSwitch, ToggleCheckbox, IconToggle, IconFrame, Kbd, Link, AccountMenu, TreeRow, ColorInputRow, ParamBindDot, SwatchControls, StepList, OriginPicker, BezierPathEditor, FunctionPlot and ContentCard's record card no longer take it or stamp `data-accent`. Every part draws the theme's one accent. No caller in the estate passed it; the nine that spread their other props onto the element (Button, IconFrame, IconToggle, Kbd, Link, ToggleCheckbox, ToggleSwitch, AccountMenu, TreeRow) drop it, so it never lands as an attribute.
+- The stars of `ContentCard`, `FolderCard`, `FileTable` and `MobileFileRow` draw the theme's accent; `RailRecipe`'s numbers take the ink. Needs kol-theme 0.292.0.
+- `IconFrame color` no longer reads `--kol-palette-<key>-ink`: the glyph always takes kol-theme's tile ink rule, the same in every theme (plan-2026-12-16-colour-tokens 3.4). Needs kol-theme 0.292.0.
+- `WindowSwatches`' AC palette reads the theme's palette (`--kol-palette-<hue>` and `-<hue>-light`) in place of the brand ramps (red, cream, grey) (plan-2026-12-16-colour-tokens 4.1).
+
 ## 0.452.0 — 2026-12-16
 
 - **BREAKING:** `RailFloat` is retired (plan-2026-12-16-minimized-ui 3.1): the export and its file are gone; nothing in this repo drew it. kol-foundry's typelab stays on 0.378.0 (his ruling 2026-12-16).

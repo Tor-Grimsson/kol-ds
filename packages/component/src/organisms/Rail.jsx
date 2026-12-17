@@ -8,9 +8,6 @@ import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion.js'
 import useMediaQuery from '../hooks/useMediaQuery.js'
 import useGrabEdge from '../hooks/useGrabEdge.js'
 
-/* taxonomy-ok: nests kol-icons's Icon (a package import the relative-import
- * check can't see). */
-
 let locks = 0
 let savedOverflow = ''
 const lockScroll = () => { if (locks++ === 0) { savedOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden' } }
@@ -20,72 +17,35 @@ const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 /**
- * Rail — A surface docked to an edge. A surface docked to an edge (RailOverlay, kol-monitor 2026-10-17 — user ruling: *"rail and overlay"*).
- * Anything docked to an edge — left, right, top or bottom — that collapses and expands is a rail; anything
- * floating over the page that closes is an overlay. Drawer, shelf, panel and sheet are retired as names
- * (`ShellDrawer` is this component's old name, an alias).
+ * Rail — A surface along an edge of the screen: it slides over the page, pushes it aside, or stays docked.
  *
- *   mode="over" (default) — the rail slides over the page on a scrim, with focus trap, Escape and scroll lock:
- *                           what ShellDrawer always was.
- *   mode="push"           — the rail sits in the layout and pushes it: inline, no scrim, no trap; `open`
- *                           expands it, closed it collapses to nothing. Its parent owns the flex row/column.
- *   resizable             — a grab line on the inner edge (the edge facing the page) drags the rail's size
- *                           between `minSize` and `maxSize`; on a bottom rail that is its TOP edge.
- *
- * Formerly — the edge drawer: a portalled panel that slides in from the
- * left, right or BOTTOM viewport edge over a dimming backdrop. Distinct from Modal
- * (centered prompt/confirm) and FullscreenOverlay (fills the whole viewport,
- * not an edge sheet). Escape, backdrop click and the built-in close button
- * all call `onClose`; body scroll locks while open; focus moves into the
- * panel on open, is trapped there, and returns to the opener on close.
- *
- * The slide transition is gated on prefers-reduced-motion: reduced users get
- * an instant mount/unmount with no transform animation.
- *
- * Presentational shell — the parent owns the open state and supplies the
- * header slot and body; no navigation or routing logic lives here.
- *
- * @param {'patch'|'page'|'settings'|'bottom'} role  THE JOB (RailRoles, 2026-10-25): the side, tier, scrim and key of one of
- *                                  the four rails every tool has (`RAIL_ROLES` above), and the phone rule under 768 — the patch
- *                                  rail turns bottom, a settings-shaped rail fills the screen. Explicit props win; `useRailKey`
- *                                  binds the key. Unset = the rail as before
- * @param {Object}        style     on the panel, last
- * @param {ReactNode}     nav       A RAIL INSIDE THE RAIL (review 2, 2026-10-25 — *"like a siderail in the bottom rail"*): `RailNav`, the
- *                                  collapsed nav rail's 48 icon column, stood at the panel's edge with the header, body and foot
- *                                  padded beside it — so a bottom rail over the nav rail carries its views as glyphs under it
- * @param {'app'|'site'}  variant   THE TIER (RailKit, kol-monitor 2026-10-24): its width when `width` / `height` is not given
- *                                  (`--kol-rail-w-app` 320 · `--kol-rail-w-site` 380) and its padding (`--kol-pad-rail-app` ·
- *                                  `--kol-pad-rail-site`), kol-theme's tokens — so the settings rail and a page rail of one
- *                                  app are one size. Unset = the rail as before (`--kol-pad-overlay`, the width yours)
- * @param {ReactNode}     footer    a FOOT pinned below the scrolling body (fxr's transport dock; `RailFoot` is its shape) —
- *                                  the body scrolls, the foot does not; the Rail draws it as a band with a full-width rule
- *                                  (2026-10-25), so nothing inside it draws a rule
- * @param {'over'|'push'|'docked'} mode  over the page (default), in the layout pushing it, or `docked`: a frame always at its edge (below)
- * @param {boolean}       open      drawer visible (drives slide in/out)
- * @param {Function}      onClose   close request (Esc / backdrop / close button)
- * @param {string}        side      'left' | 'right' | 'bottom' — edge the panel slides from.
- *                                  `bottom` (ShellDrawerBottomSide, kol-mirror 2026-09-01) is the
- *                                  phone's sheet: full viewport width, slides up from +100% on Y,
- *                                  takes `height` where the sides take `width`, and pads its foot by
- *                                  `env(safe-area-inset-bottom)` so the last row clears the home bar.
- *                                  ONE DETENT — open or closed. A collapsed bar that grows on tap is
- *                                  a second height the consumer owns (mirror's 56px → 68dvh); this
- *                                  sheet does not carry it, and says so rather than half-build it.
- * @param {number|string} width     panel width (px number or CSS length); omit for full-width sheet — sides only
- * @param {number|string} height    panel height (px number or CSS length); omit for a content-sized sheet — `bottom` only
- * @param {ReactNode}     header    header-row content beside the close button (replaces the source's baked-in wordmark)
- * @param {boolean}       grabber   THE PHONE'S BOTTOM RAIL (kol-fxr's BottomRail, RailGrabber and RailTitle, lifted 2026-12-09):
- *                                  with `side="bottom"`, the header is the 36 by 6 handle on oq-64 and, 32 under it, `header`
- *                                  as the title (17 / 21 semibold), centred, 8 from the top, with no close and no hairline;
- *                                  the panel is the page's secondary ground with its top corners at 38 and no padding, the
- *                                  body scrolls under the pinned header, and a drag down on the header by more than 80 closes
- *                                  it (`onClose`), as a tap on the scrim does. fxr stood it 118 from the screen's top:
- *                                  `height="calc(100% - 118px)"`
- * @param {boolean}       backdrop  render the dimming scrim (default true); false = panel alone, no darken/blur, close via × / Esc
- * @param {'xs'|'sm'|'md'|'lg'} closeSize  the close control's step (default 'sm' — match the controls in the panel)
- * @param {boolean}       closeHover  the close's hover wash (default true); `false` keeps its box, drops the wash (CloseButton `hover`)
- * @param {ReactNode}     children  scrollable panel body
- * @param {string}        className extra classes on the panel
+ * @param {boolean}       open                 shown or not
+ * @param {Function}      [onClose]            called by the close button, Escape and a press on the scrim
+ * @param {'left'|'right'|'top'|'bottom'} [side='left']  the edge it enters from
+ * @param {'over'|'push'|'docked'} [mode='over']  over the page on a scrim; in the layout, pushing it; or docked, always at its edge
+ * @param {ReactNode}     [header]             the title row beside the close button
+ * @param {ReactNode}     [footer]             a row pinned under the body
+ * @param {ReactNode}     children             the body, which scrolls
+ * @param {number|string} [width]              the size of a left or right rail
+ * @param {number|string} [height]             the size of a top or bottom rail
+ * @param {'app'|'site'}  [variant]            the width and padding of an app's or a site's rail, when no size is given
+ * @param {'patch'|'page'|'settings'|'bottom'} [role]  one of the four rails every tool has, with its side, scrim and key
+ * @param {boolean}       [resizable=false]    a line on the inner edge drags its size
+ * @param {number}        [minSize=120]        the smallest size a drag gives
+ * @param {number}        [maxSize=960]        the largest size a drag gives
+ * @param {Function}      [onResize]           `(size) => void` while dragging
+ * @param {boolean}       [backdrop=true]      the scrim behind it
+ * @param {boolean}       [edge=true]          a line on its inner edge
+ * @param {boolean}       [shadow=true]        its shadow over the scrim
+ * @param {'start'|'end'} [closeSide='end']    where the close button sits
+ * @param {'xs'|'sm'|'md'|'lg'} [closeSize='xs']  the close button's size
+ * @param {boolean}       [closeHover=true]    the close button's hover fill
+ * @param {boolean}       [grabber=false]      the phone's bottom rail: a handle to drag it down, and the header as a centred title
+ * @param {ReactNode}     [nav]                a column of icons at its edge, such as a RailNav
+ * @param {boolean}       [collapsed=false]    a docked rail, collapsed
+ * @param {string}        [aria-label]         its name, for a docked rail
+ * @param {Object}        [style]              on the rail, last
+ * @param {string}        [className]          extra classes
  */
 export const RAIL_ROLES = {
   patch: { key: 'p', side: 'right', variant: 'app', backdrop: false, edge: false, shadow: false, closeHover: false, phone: { side: 'bottom', height: '70dvh' } },
@@ -96,11 +56,7 @@ export const RAIL_ROLES = {
 const CODES = { ',': 'Comma' }
 const typingIn = (t) => t instanceof HTMLElement && (t.isContentEditable || !!t.closest('input, textarea, select'))
 
-/**
- * useRailKey — a role's key toggles its rail: `useRailKey('patch', () => setOpen((v) => !v))`. One bare key (P · H · ,
- * · E), never with ⌘ / Ctrl / Alt, never while typing, never on a held repeat. `enabled` false unbinds it (a route
- * without that rail). Apps that bind the key themselves (AppHub's `,`) keep doing so — this is the same rule, shipped.
- */
+/** useRailKey — A role's key toggles its rail, never with a modifier, while typing or on a held key: `useRailKey('patch', () => setOpen((v) => !v))`. */
 export function useRailKey(role, onToggle, enabled = true) {
   const ref = useRef(onToggle)
   ref.current = onToggle
@@ -134,8 +90,8 @@ function RailDocked({ side = 'left', 'aria-label': ariaLabel, header, footer, co
 }
 
 export default function Rail({ role, ...props }) {
-  if (props.mode === 'docked') return <RailDocked {...props} />
   const phone = useMediaQuery('(max-width: 767px)')
+  if (props.mode === 'docked') return <RailDocked {...props} />
   const r = role ? RAIL_ROLES[role] : null
   if (role && !r && import.meta.env?.DEV) console.warn(`Rail: no role "${role}" — patch · page · settings · bottom`)
   if (!r) return <RailShell {...props} />
@@ -168,7 +124,7 @@ function RailShell({
   header,
   closeSide = 'end',
   backdrop = true,
-  closeSize = 'sm',
+  closeSize = 'xs',
   closeHover = true,
   grabber = false,
   children,
@@ -311,7 +267,7 @@ function RailShell({
           {header != null && <div className="mb-3 min-w-0">{header}</div>}
           {header != null && <Divider className="mb-6" color="var(--kol-rail-rule, var(--kol-fg-08))" />}
           <div className="flex-1 overflow-auto" style={{ overflowAnchor: 'none' }}>{children}</div>
-          {footer != null && <div className="kol-rail-foot shrink-0 -mx-[var(--kol-pad-rail)] border-t border-[color:var(--kol-rail-rule,var(--kol-oq-08))] px-[var(--kol-pad-rail)] pt-4">{footer}</div>}
+          {footer != null && <div className={`kol-rail-foot shrink-0 -mx-[var(--kol-pad-rail)] px-[var(--kol-pad-rail)] pt-4 ${float ? '' : 'border-t border-[color:var(--kol-rail-rule,var(--kol-oq-08))]'}`}>{footer}</div>}
         </div>
       </div>
     )
@@ -319,13 +275,20 @@ function RailShell({
 
   if (!present || typeof document === 'undefined') return null
 
-  const slideOut = { bottom: 'translate-y-full', top: '-translate-y-full', right: 'translate-x-full', left: '-translate-x-full' }[side] ?? '-translate-x-full'
+  const float = !grabber
+  const slideOut = float
+    ? ({ bottom: 'translate-y-[calc(100%+8px)]', top: '-translate-y-[calc(100%+8px)]', right: 'translate-x-[calc(100%+8px)]', left: '-translate-x-[calc(100%+8px)]' }[side] ?? '-translate-x-[calc(100%+8px)]')
+    : ({ bottom: 'translate-y-full', top: '-translate-y-full', right: 'translate-x-full', left: '-translate-x-full' }[side] ?? '-translate-x-full')
   const motionPanel = reduced
     ? ''
     : `transition-transform duration-200 ease-out ${shown ? (vertical ? 'translate-y-0' : 'translate-x-0') : slideOut}`
-  const place = vertical
-    ? `inset-x-0 ${side === 'bottom' ? 'bottom-0' : 'top-0'} max-h-full ${edgeCls}`
-    : `inset-y-0 max-w-full ${side === 'right' ? 'right-0' : 'left-0'} ${edgeCls} ${extent == null ? 'w-full' : ''}`
+  const place = float
+    ? (vertical
+      ? `inset-x-2 ${side === 'bottom' ? 'bottom-2' : 'top-2'} max-h-[calc(100%-16px)] overflow-hidden rounded-[var(--kol-radius-16)]`
+      : `inset-y-2 max-w-[calc(100%-16px)] ${side === 'right' ? 'right-2' : 'left-2'} overflow-hidden rounded-[var(--kol-radius-16)] ${extent == null ? 'w-[calc(100%-16px)]' : ''}`)
+    : vertical
+      ? `inset-x-0 ${side === 'bottom' ? 'bottom-0' : 'top-0'} max-h-full ${edgeCls}`
+      : `inset-y-0 max-w-full ${side === 'right' ? 'right-0' : 'left-0'} ${edgeCls} ${extent == null ? 'w-full' : ''}`
   const safe = vertical
     ? (side === 'bottom' ? { paddingBottom: 'calc(var(--kol-pad-rail) + env(safe-area-inset-bottom, 0px))' } : { paddingTop: 'calc(var(--kol-pad-rail) + env(safe-area-inset-top, 0px))' })
     : undefined
@@ -342,7 +305,7 @@ function RailShell({
         <button
           type="button"
           aria-label="Close"
-          className={`fixed inset-0 z-[100] kol-overlay-scrim [--kol-overlay-scrim:var(--kol-rail-scrim)] ${motionBackdrop}`}
+          className={`fixed inset-0 z-[100] kol-overlay-scrim [--kol-overlay-scrim:var(--kol-rail-scrim)] backdrop-blur-sm ${motionBackdrop}`}
           onClick={onClose}
         />
       )}
@@ -352,7 +315,7 @@ function RailShell({
         role="dialog"
         aria-modal="true"
         tabIndex={-1}
-        className={`fixed z-[200] flex ${grabber ? 'flex-col overflow-hidden rounded-t-[38px] bg-surface-secondary font-[family-name:var(--kol-font-family-sans)]' : `${nav != null ? 'flex-row' : 'flex-col p-[var(--kol-pad-rail)]'} bg-[var(--kol-rail-fill,var(--kol-surface-primary))]`} outline-none ${backdrop && shadow ? 'shadow-[var(--kol-modal-shadow)]' : ''} ${place} ${edge ? '' : lineCls} border-[color:var(--kol-rail-line,var(--kol-oq-08))] ${motionPanel} ${className}`}
+        className={`fixed z-[200] flex ${grabber ? 'flex-col overflow-hidden rounded-t-[38px] bg-surface-secondary font-[family-name:var(--kol-font-family-sans)]' : `${nav != null ? 'flex-row' : 'flex-col p-[var(--kol-pad-rail)]'} bg-[var(--kol-rail-fill,var(--kol-surface-primary))]`} outline-none ${backdrop && shadow ? 'shadow-[var(--kol-modal-shadow)]' : ''} ${place} ${edge || float ? '' : lineCls} border-[color:var(--kol-rail-line,var(--kol-oq-08))] ${motionPanel} ${className}`}
         style={{ ...size, ...pad, ...(grabber && dy ? { transform: `translateY(${dy}px)` } : {}), ...style }}
         data-bottom-rail={grabber || undefined}
       >
@@ -384,7 +347,7 @@ function RailShell({
         <div className="flex-1 overflow-y-auto pr-1" style={{ overflowAnchor: 'none' }}>
           {children}
         </div>
-        {footer != null && <div className="kol-rail-foot shrink-0 -mx-[var(--kol-pad-rail)] border-t border-[color:var(--kol-rail-rule,var(--kol-oq-08))] px-[var(--kol-pad-rail)] pt-4">{footer}</div>}
+        {footer != null && <div className={`kol-rail-foot shrink-0 -mx-[var(--kol-pad-rail)] px-[var(--kol-pad-rail)] pt-4 ${float ? '' : 'border-t border-[color:var(--kol-rail-rule,var(--kol-oq-08))]'}`}>{footer}</div>}
         </div>
         )}
       </div>

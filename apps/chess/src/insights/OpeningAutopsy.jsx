@@ -21,7 +21,7 @@ const RailLine = ({ l, open }) => {
           ))}
         </div>
         {l.nodes.length > RAIL_ROWS && (
-          <Button tone="ghost" size="sm" onClick={() => setMore((v) => !v)}>{more ? 'Less' : 'More'}</Button>
+          <Button variant="ghost" size="xs" onClick={() => setMore((v) => !v)}>{more ? 'Less' : 'More'}</Button>
         )}
       </div>
     </LabeledControlSection>

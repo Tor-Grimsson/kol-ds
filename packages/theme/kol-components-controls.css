@@ -29,8 +29,8 @@
   --kol-media-focus: top left;
 }
 
-.kol-hw-panel { --kol-size-xs: var(--kol-ctl-22); }
-[data-theme-variant="kolbox"] .kol-hw-panel { --kol-size-xs: var(--kol-ctl-22); }
+.kol-hw-panel { --kol-size-xs: var(--kol-ctl-22); --kol-size-sm: var(--kol-ctl-24); --kol-ctl-xs: var(--kol-ctl-22); --kol-ctl-sm: var(--kol-ctl-24); }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-hw-panel { --kol-size-xs: var(--kol-ctl-22); --kol-size-sm: var(--kol-ctl-24); --kol-ctl-text-sm: var(--kol-ui-text); --kol-ctl-text-lh-sm: var(--kol-ui-text-lh); }
 
 @media (pointer: coarse) {
   .kol-hw-panel {

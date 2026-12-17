@@ -56,7 +56,7 @@ export default function NotesCatalog({ notes, onOpen, onNew, onFavourite, onDele
         onFavourite: onFavourite ? () => onFavourite(n) : undefined,
         onDelete: onDelete ? () => onDelete(n) : undefined,
       })}
-      actions={onNew && <Button size="md" iconRight="plus" onClick={onNew}>New note</Button>}
+      actions={onNew && <Button size="xs" iconRight="plus" onClick={onNew}>New note</Button>}
     />
   )
 }

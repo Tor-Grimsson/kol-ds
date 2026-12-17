@@ -37,7 +37,7 @@ export default function SettingsPage() {
       tabs={TABS}
       defaultTab="settings"
       header={{ voice: 'mono', size: 'sm' }}
-      themeToggle={<ThemeToggle variant="button" fill="subtle" size="sm" label={false} />}
+      themeToggle={<ThemeToggle variant="button" fill="subtle" size="xs" label={false} />}
       renderContent={(tab) =>
         tab === 'about' ? (
           <LabeledControlSection label="ABOUT">

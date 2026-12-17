@@ -188,7 +188,7 @@ export default function OpenQuestionsRound1() {
             <div key={t.label} className={`${card} items-start`}>
               <span className={name}>{t.label}</span>
               <Tooltip label={t.tip}>
-                <IconFrame name="search" variant="nav" size="md" aria-label="Search" />
+                <IconFrame name="search" variant="nav" size="sm" aria-label="Search" />
               </Tooltip>
               <span className={metaCls}>{t.tip}</span>
             </div>

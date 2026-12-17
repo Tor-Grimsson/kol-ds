@@ -48,8 +48,8 @@ function AppPlate({ name, verbs, onSettings }) {
   const ask = useAsk()
   return (
     <div className="flex h-full flex-col items-center justify-between" onClick={(e) => e.stopPropagation()}>
-      {onSettings && <ActionButton chrome="inline" size="sm" icon="settings-01" confirmIcon="settings-01" label="Settings" onAction={onSettings} />}
-      {verbs?.remove && <ActionButton chrome="inline" size="sm" icon="trash" confirmIcon="trash" label="Delete" onAction={() => ask.remove(name, verbs)} />}
+      {onSettings && <ActionButton chrome="inline" size="xs" icon="settings-01" confirmIcon="settings-01" label="Settings" onAction={onSettings} />}
+      {verbs?.remove && <ActionButton chrome="inline" size="xs" icon="trash" confirmIcon="trash" label="Delete" onAction={() => ask.remove(name, verbs)} />}
     </div>
   )
 }
@@ -97,7 +97,7 @@ export function useAppItem(variant, { title, verbs, download, menuItems, date, s
     ) : undefined,
     actions: openInfo || verbs?.remove || (onInsert && row) ? (
       <div className="flex h-full items-stretch gap-2">
-        {onInsert && row && <div className="flex items-center" onClick={(e) => e.stopPropagation()}><ActionButton chrome="inline" size="sm" icon="plus" confirmIcon="check" label="Insert" confirmLabel="Inserted" onAction={(e) => { e?.stopPropagation(); return onInsert(e) }} /></div>}
+        {onInsert && row && <div className="flex items-center" onClick={(e) => e.stopPropagation()}><ActionButton chrome="inline" size="xs" icon="plus" confirmIcon="check" label="Insert" confirmLabel="Inserted" onAction={(e) => { e?.stopPropagation(); return onInsert(e) }} /></div>}
         {(openInfo || verbs?.remove) && <AppPlate name={title} verbs={verbs} onSettings={openInfo} />}
       </div>
     ) : undefined,

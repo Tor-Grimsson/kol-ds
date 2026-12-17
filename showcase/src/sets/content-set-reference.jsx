@@ -52,7 +52,7 @@ const TEXT = {
 const cardText = (key) => TEXT[key]
 
 const inline = (icon, label, confirmLabel) => (
-  <ActionButton chrome="inline" size="sm" icon={icon} confirmIcon="check" label={label} confirmLabel={confirmLabel} onAction={() => {}} />
+  <ActionButton chrome="inline" size="xs" icon={icon} confirmIcon="check" label={label} confirmLabel={confirmLabel} onAction={() => {}} />
 )
 const EXTRAS = {
   file: {

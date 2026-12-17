@@ -1,4 +1,4 @@
-import { ButtonGroup, Dropdown, Menu } from '@kolkrabbi/kol-component'
+import { ToggleGroup, Dropdown, Menu } from '@kolkrabbi/kol-component'
 
 /* taxonomy-ok: molecule, a listing's controls: its filters, its order and grid or list, as data */
 /**
@@ -21,10 +21,10 @@ export function BrowseControls({ filters = [], sort, view = 'grid', onView }) {
   return (
     <div className="flex min-w-0 shrink-0 items-center gap-2 max-md:flex-wrap" data-browse-controls>
       {filters.map((f) => (
-        <Dropdown key={f.id} fused={false} tone="primary" size="sm" ariaLabel={f.label} value={f.value} options={f.options} onChange={f.onChange} data-browse-filter={f.id} />
+        <Dropdown key={f.id} fused={false} tone="primary" size="xs" ariaLabel={f.label} value={f.value} options={f.options} onChange={f.onChange} data-browse-filter={f.id} />
       ))}
       {sort && (
-        <Dropdown fused={false} tone="primary" size="sm" ariaLabel="Sort" value={sort.value} options={sort.options}
+        <Dropdown fused={false} tone="primary" size="xs" ariaLabel="Sort" value={sort.value} options={sort.options}
           menu={({ anchor, open, onClose }) => (
             <Menu anchor={anchor} open={open} onClose={onClose} aria-label="Sort" minWidth={Math.max(160, anchor.current?.offsetWidth ?? 0)} onSelect={(r) => r.run()}
               groups={[
@@ -34,9 +34,9 @@ export function BrowseControls({ filters = [], sort, view = 'grid', onView }) {
           )} />
       )}
       {onView && (
-        <ButtonGroup layout="joined" variant="icons" tone="sunken" options={[
-          { icon: 'grid', ariaLabel: 'Grid view', pressed: view === 'grid', onPress: () => onView('grid') },
-          { icon: 'list-bullet', ariaLabel: 'List view', pressed: view === 'list', onPress: () => onView('list') },
+        <ToggleGroup ariaLabel="View" value={view} onChange={onView} options={[
+          { value: 'grid', icon: 'grid', ariaLabel: 'Grid view' },
+          { value: 'list', icon: 'list-bullet', ariaLabel: 'List view' },
         ]} />
       )}
     </div>

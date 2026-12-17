@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
-import { Button, Divider, Input, Knob, ButtonGroup, Slider } from '@kolkrabbi/kol-component'
+import { Button, Divider, Input, Knob, ToggleGroup, Slider } from '@kolkrabbi/kol-component'
 import ParamSheet from './ParamSheet.jsx'
 import Toggle from '../switches/Toggle.jsx'
 import SignalScope from '../indicators/SignalScope.jsx'
@@ -78,7 +78,7 @@ export function useEnvelopeGenerator({
 
 /** The Equation | ADSR toggle, for a host that puts it in its own masthead. */
 export function EnvelopeModeToggle({ generator, size = 'sm', className = '' }) {
-  return <ButtonGroup layout="joined" value={generator.mode} onChange={generator.setMode} options={MODES} size={size} ariaLabel="Mode" className={className} />
+  return <ToggleGroup track value={generator.mode} onChange={generator.setMode} options={MODES} size={size} ariaLabel="Mode" className={className} />
 }
 
 function Box({ title, className = '', bodyClass = '', bare = false, children }) {

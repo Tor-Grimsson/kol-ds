@@ -25,7 +25,7 @@ export function PanelsRestore({ label = 'Panels', children, items, surface = 'so
   return (
     <>
       <span ref={popover.refs.setReference} {...popover.getReferenceProps()} className="inline-flex">
-        <Button size="lg" iconRight="chevron-down" aria-haspopup="menu" aria-expanded={open} className={className || undefined}>{label}</Button>
+        <Button size="md" iconRight="chevron-down" aria-haspopup="menu" aria-expanded={open} className={className || undefined}>{label}</Button>
       </span>
       <PopoverPanel popover={popover} panel={false} focus={false} className={card} style={{ minWidth: 220, maxWidth: 'calc(100vw - 24px)' }}>
         {children ?? (
@@ -67,7 +67,7 @@ export default function TopControlsBar({ document, tabs, tab, onTab, onSearch, p
         {center ?? (
           <>
             {tabs?.length > 0 && <TabsRow tabs={tabs} value={tab} onChange={onTab} />}
-            {onSearch && <Button tone="ghost" size="lg" iconOnly="search" aria-label="Search" onClick={onSearch} />}
+            {onSearch && <Button variant="ghost" size="md" iconOnly="search" aria-label="Search" onClick={onSearch} />}
           </>
         )}
       </div>
@@ -75,7 +75,7 @@ export default function TopControlsBar({ document, tabs, tab, onTab, onSearch, p
         {end ?? (
           <>
             {panels && <PanelsRestore {...panels} surface={surface} />}
-            {action && <Button size="lg" iconLeft={action.icon ?? 'plus'} onClick={action.onPress}>{action.label}</Button>}
+            {action && <Button size="md" iconLeft={action.icon ?? 'plus'} onClick={action.onPress}>{action.label}</Button>}
             {menu?.length > 0 && <FloatActionMenu actions={menu} icon="plus" surface={surface} motion={motion} />}
           </>
         )}

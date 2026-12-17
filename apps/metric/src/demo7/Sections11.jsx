@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import REPO from '../data/repo-metrics.json'
 import { DEPLOY_STATE_LABELS, PALETTE, formatB2Size, timeAgo } from '@kolkrabbi/kol-dashboards'
-import { Heatmap, CalendarHeatmap, CalendarScale, Card, RankedList, StatTiles, ColorKey as Key, RecordsTable as Records, SegmentBar } from '@kolkrabbi/kol-dashboards'
+import { Heatmap, CalendarHeatmap, CalendarScale, Card, RankedList, StatTiles, ColorKey as Key, RecordsTable as Records, ProportionBar } from '@kolkrabbi/kol-dashboards'
 import { Sized } from './Sections.jsx'
 import { getJson, umami, useAsync, filterParams, fmtNum } from './data.js'
 
@@ -160,7 +160,7 @@ export function StorageSection11() {
           <Card className="h-full" tabs={stores.map((x) => ({ key: x.bucket, label: x.bucket }))} tab={cur.bucket} onTab={setTab}
             footLeft={cur.types.map((t, i) => <Key key={t.name} color={PALETTE[i % PALETTE.length]} label={t.name} value={formatB2Size(t.bytes)} />)}
             footRight={<><span>{cur.provider}</span><span className="text-[var(--kol-ui-row-ink,var(--kol-fg-80))]">{formatB2Size(cur.bytes)}</span></>}>
-            <SegmentBar total={cur.bytes} segments={cur.types.map((t, i) => ({ key: t.name, value: t.bytes, color: PALETTE[i % PALETTE.length] }))} />
+            <ProportionBar className="mt-4 gap-0! overflow-hidden rounded-full" segments={cur.types.map((t, i) => ({ key: t.name, label: t.name, value: t.bytes, color: PALETTE[i % PALETTE.length] }))} />
             <RankedList rows={cur.folders.slice(0, 12).map((f) => ({ key: f.name, label: f.name, value: f.bytes, display: formatB2Size(f.bytes), unit: 'bytes' }))} total={cur.bytes} column="Folder" valueLabel="Size" limit={12} />
           </Card>
         </Sized>

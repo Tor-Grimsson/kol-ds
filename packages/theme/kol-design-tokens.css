@@ -56,7 +56,8 @@
   --kol-radius-8: 8px;
   --kol-radius-10: 10px;
   --kol-radius-12: 12px;
-  --kol-radius-13: 13px;
+  /* @deprecated 2026-12-16 → --kol-radius-12 */
+  --kol-radius-13: var(--kol-radius-12);
   --kol-radius-14: 14px;
   --kol-radius-16: 16px;
   --kol-radius-20: 20px;
@@ -110,7 +111,6 @@
   --kol-app-window-r: 28px;
   --kol-app-inset: 6px;
   --kol-app-chev-sm: 12px;
-  --kol-app-chev-md: 12px;
   --kol-rail-docked-w: 240px;
   --kol-docs-rail-w: 264px;
   --kol-rail-docked-w-collapsed: 49px;
@@ -158,6 +158,12 @@
 .dark {
   --kol-app-well: rgb(0 0 0 / 0.35);
 }
+@media (prefers-color-scheme: dark) {
+  /* GENERATED from the rule above by scripts/generate-scheme-copies.mjs */
+  :root:not([data-theme]) {
+    --kol-app-well: rgb(0 0 0 / 0.35);
+  }
+}
 [data-theme="light"],
 .light { --kol-app-well: rgb(0 0 0 / 0.06); }
 
@@ -179,18 +185,11 @@
     --kol-app-list-r: 10px;
     --kol-app-window-r: 32px;
     --kol-app-chev-sm: 14px;
-    --kol-app-chev-md: 14px;
   }
 }
 
 @media (min-width: 768px) {
   :root { --kol-pad-overlay: var(--kol-spacing-6); }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --kol-app-well: rgb(0 0 0 / 0.35);
-  }
 }
 
 @theme {
@@ -270,6 +269,18 @@
   --kol-type-layers-step: var(--kol-spacing-4);
 }
 
+:root[data-density="comfortable"] {
+  --kol-ui-text: 12px;
+}
+:root[data-density="comfortable"] :is(.kol-quicklook-meta, .kol-app-ruler, .kol-toast-message, .kol-divider-label .kol-divider-label-text, .kol-menubar .kol-app-label, .kol-panel-shell-body, .kol-rail-header-meta, .kol-files .kol-breadcrumb, .kol-tree-row-count--list, .kol-doc-eyebrow, .kol-doc-caption, .sticky-nav-card-content .kol-mono-10, .kol-step-list .kol-helper-10) {
+  font-size: var(--kol-ramp-size-l6);
+  line-height: var(--kol-ramp-line-height-l6);
+}
+:root[data-density="comfortable"] .kol-slider-value {
+  --kol-slider-value-size: var(--kol-ramp-size-l6);
+  --kol-slider-value-lh: var(--kol-ramp-line-height-l6);
+}
+
 @media (max-width: 767px), (pointer: coarse) {
   body:not(:has([data-kolbox-screen="/editor"], [data-mobile-screen])),
   [data-kolbox-popover]:has([data-window="settings"]) {
@@ -301,5 +312,4 @@
   --kol-float-list-r: var(--kol-app-list-r);
   --kol-float-label-w: var(--kol-app-label-w);
   --kol-float-focus: var(--kol-app-focus);
-  --kol-float-well: var(--kol-app-well);
 }

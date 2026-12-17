@@ -2,11 +2,12 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import { createPortal } from 'react-dom'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
-import ToggleCheckbox from '../atoms/ToggleCheckbox.jsx'
+import Checkbox from '../atoms/Checkbox.jsx'
 import Header from './Header.jsx'
 import ModalShell from './ModalShell.jsx'
 import { PanelShell, PopoverLayer } from '../utilities/Popover.jsx'
 import { openLayer } from '../utilities/layerStack.js'
+import { Steps } from './Steps.jsx'
 
 /**
  * Modal — promise-based prompt + confirm + alert dialogs.
@@ -48,7 +49,7 @@ import { openLayer } from '../utilities/layerStack.js'
  *     error report needs no native `alert()` beside DS prompts.
  *
  * TOGGLES (upload-dialog-optimise-and-keep-originals, kol-website 2026-10-09): `confirm` takes
- * `options: [{ id, label, hint?, defaultValue? }]`, drawn as `ToggleCheckbox` rows between the
+ * `options: [{ id, label, hint?, defaultValue? }]`, drawn as `Checkbox` rows between the
  * title and the buttons, so one dialog asks a question and its settings:
  *
  *   const { ok, values } = await confirm('Web-optimise raster images?', {
@@ -201,8 +202,8 @@ function ModalView({ state, closeWith, contained }) {
         style={{ width: 'var(--kol-modal-prompt-w)', minWidth: 320, maxWidth: contained ? '90%' : '90vw' }}
         footer={(
           <>
-            {state.kind !== 'alert' && <Button tone="primary" size="sm" onClick={cancel}>{state.cancelLabel ?? 'Cancel'}</Button>}
-            <Button tone="inverted" size="sm" onClick={submit} data-modal-ok>{state.okLabel ?? 'OK'}</Button>
+            {state.kind !== 'alert' && <Button variant="secondary" size="xs" onClick={cancel}>{state.cancelLabel ?? 'Cancel'}</Button>}
+            <Button variant="primary" size="xs" onClick={submit} data-modal-ok>{state.okLabel ?? 'OK'}</Button>
           </>
         )}
       >
@@ -211,7 +212,7 @@ function ModalView({ state, closeWith, contained }) {
         {state.kind === 'prompt' && (
           <div className="px-4 pb-4" data-modal-prompt>
             <Input
-              size="sm"
+              size="xs"
               text
               ref={inputRef}
               type={state.type}
@@ -228,7 +229,7 @@ function ModalView({ state, closeWith, contained }) {
             {state.fields.map((f, i) => (
               <Input
                 key={f.id}
-                size="sm"
+                size="xs"
                 text
                 ref={i === 0 ? inputRef : undefined}
                 type={f.type ?? 'text'}
@@ -244,7 +245,7 @@ function ModalView({ state, closeWith, contained }) {
         {state.options && (
           <div className="flex flex-col gap-3 px-4 pb-4">
             {state.options.map((o) => (
-              <ToggleCheckbox
+              <Checkbox
                 key={o.id}
                 label={o.label}
                 hint={o.hint}
@@ -437,32 +438,8 @@ function ModalDialogSettings({ open, onClose, title, width, blocking = true, con
         footer={footer && <footer className="flex items-center gap-3 h-[60px] shrink-0 px-6 border-t border-ui-line">{footer}</footer>}>
         <div className="flex flex-1 min-h-0">
           {sections?.length > 0 && (
-            <nav aria-label={sectionsLabel} className="w-[156px] shrink-0 overflow-y-auto bg-surface-primary border-r border-ui-line px-2 pt-[21px] pb-4">
-              <p className="pl-[10px] pb-[14px] text-[9px] font-medium leading-[11px] uppercase text-oq-64">{sectionsLabel}</p>
-              <div role="tablist" aria-orientation="vertical" className="flex flex-col gap-1.5"
-                onKeyDown={(e) => {
-                  const dir = { ArrowDown: 1, ArrowUp: -1 }[e.key]
-                  if (!dir) return
-                  e.preventDefault()
-                  const at = sections.findIndex((s) => s.key === section)
-                  const next = sections[(at + dir + sections.length) % sections.length]
-                  onSection?.(next.key)
-                  e.currentTarget.querySelector(`[data-section="${next.key}"]`)?.focus()
-                }}>
-                {sections.map((s) => {
-                  const lit = s.key === section
-                  return (
-                    <button key={s.key} type="button" role="tab" aria-selected={lit} data-section={s.key} tabIndex={lit ? 0 : -1}
-                      onClick={() => onSection?.(s.key)}
-                      className={`relative h-[45px] shrink-0 flex flex-col items-start justify-center gap-[5px] px-3 rounded-md text-left focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)] ${lit ? 'bg-ui-field-strong' : 'hover:bg-ui-field'}`}>
-                      {lit && <span aria-hidden="true" className="absolute left-0 top-[13px] h-[18px] w-0.5 rounded-[var(--kol-radius-full)] bg-fg-96" />}
-                      <span className={`text-[11px] leading-[13px] text-scream ${lit ? 'font-medium' : ''}`}>{s.label}</span>
-                      {s.state != null && <span className="text-[10px] leading-[12px] text-oq-64">{s.state}</span>}
-                    </button>
-                  )
-                })}
-              </div>
-            </nav>
+            <Steps label={sectionsLabel} items={sections.map((s) => ({ key: s.key, label: s.label, note: s.state }))} value={section} onChange={onSection}
+              className="w-[156px] shrink-0 border-r border-ui-line" />
           )}
           <div className="flex-1 min-w-0 overflow-y-auto pl-6 pr-5 pt-6 pb-6">{children}</div>
           {aside && <aside className="w-[248px] shrink-0 mr-6 pt-6 pb-6 overflow-y-auto">{aside}</aside>}

@@ -57,11 +57,11 @@ export function useSettings({ client, media, view, setView, resetView }) {
     ] },
     { label: 'Data', rows: [
       { label: 'Unsaved drafts', hint: 'kept in this browser only, never sent anywhere',
-        render: () => <Button size="sm" onClick={clearDrafts}>Throw away drafts</Button> },
+        render: () => <Button size="xs" onClick={clearDrafts}>Throw away drafts</Button> },
       { label: 'Clear changes', hint: "the fixture's files, tags and favourites back to the seed",
-        render: () => <Button size="sm" onClick={() => { media.clearChanges(); setNonce((n) => n + 1) }}>Clear changes</Button> },
+        render: () => <Button size="xs" onClick={() => { media.clearChanges(); setNonce((n) => n + 1) }}>Clear changes</Button> },
       { label: 'Reset preferences', hint: "this bucket's display rows back to the defaults",
-        render: () => <Button size="sm" onClick={resetView}>Reset preferences</Button> },
+        render: () => <Button size="xs" onClick={resetView}>Reset preferences</Button> },
     ] },
     ...mediaSettingsSections({ settings: view, onChange: setView }),
   ]
@@ -74,8 +74,8 @@ export function useSettings({ client, media, view, setView, resetView }) {
         {tags.map(([t, n]) => (
           <SettingsRow key={t} label={`#${t}`} hint={`${n} item${n === 1 ? '' : 's'}`}>
             <span className="flex items-center gap-2">
-              <Button size="sm" variant="nav" onClick={() => renameTag(t)}>Rename</Button>
-              <Button size="sm" variant="nav" onClick={() => removeTag(t)}>Remove</Button>
+              <Button size="xs" variant="nav" onClick={() => renameTag(t)}>Rename</Button>
+              <Button size="xs" variant="nav" onClick={() => removeTag(t)}>Remove</Button>
             </span>
           </SettingsRow>
         ))}

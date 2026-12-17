@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { ChessBoard, ChessControlsProvider, GameArchiveTable, GamePaste, GamePicker, MaterialSummary, NotationPanel, PiecePalette, PlaybackControls, SetupPanel, useChessControls, useChessKeyboardShortcuts } from '@kolkrabbi/kol-chess'
-import { Button, ButtonSplit, EditorShell, FullscreenOverlay, Input, LabeledControlSection, LeftRail, Menu, RailPill, RailResize, TabsRow, ToolRailSlot, TreeRow } from '@kolkrabbi/kol-component'
+import { Button, ButtonSplit, EditorShell, FullscreenOverlay, SearchInput, LabeledControlSection, LeftRail, Menu, RailPill, RailResize, TabsRow, ToolRailSlot, TreeRow } from '@kolkrabbi/kol-component'
 import { AppFloatNav, EditorRightRail, RailTop, RightRailTop } from '@kolkrabbi/kol-shell'
 import AccountChip from './AccountChip.jsx'
 import * as chessData from '../data/sample-games.js'
@@ -76,7 +76,7 @@ function Screen({ onGame }) {
         sections={[
           { id: 'games', label: 'Games', children: (
             <div className="flex flex-col gap-1 px-2">
-              <Input size="sm" iconLeft="search" type="search" placeholder="Search" aria-label="Search games" value={find} onChange={(e) => setFind(e.target.value)} preset="rail" />
+              <SearchInput placeholder="Search" aria-label="Search games" value={find} onChange={(e) => setFind(e.target.value)} />
               {games.map((g) => <TreeRow list key={g.id} label={titleOf(g)} onClick={() => load(g)} />)}
             </div>
           ) },
@@ -186,7 +186,7 @@ function Screen({ onGame }) {
       <FullscreenOverlay open={archive} onClose={() => setArchive(false)} closeButton={false}>
         <div className="max-h-[88dvh] w-[min(1100px,calc(100vw-48px))] overflow-y-auto rounded bg-surface-primary p-4 md:p-6">
           <div className="-mr-2 -mt-1 mb-2 flex items-center justify-end gap-2">
-            <Button tone="ghost" size="sm" iconLeft="x" onClick={() => setArchive(false)}>
+            <Button variant="ghost" size="xs" iconLeft="x" onClick={() => setArchive(false)}>
               Close
             </Button>
           </div>

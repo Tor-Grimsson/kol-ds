@@ -36,8 +36,8 @@ const ChessSidebarTabs = ({ tabs, tab, className = '' }) => {
           className="flex-shrink-0 [&>div:first-child]:min-w-0 [&_.kol-dd-trigger]:overflow-hidden"
           actions={
             <Button
-              tone="ghost"
-              size="sm"
+              variant="ghost"
+              size="xs"
               iconOnly="settings-01"
               className="lg:hidden"
               selected={mobileSettingsOpen}
@@ -109,7 +109,7 @@ const ChessSidebarPlayback = ({
   const showFullscreenToggle = typeof onToggleFullscreen === 'function'
   const fullscreenLabel = isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'
   const toolbarButton = (iconName, onClick, ariaLabel) => (
-    <Button tone="primary" size="sm" iconOnly={iconName} onClick={onClick} aria-label={ariaLabel} />
+    <Button variant="secondary" size="xs" iconOnly={iconName} onClick={onClick} aria-label={ariaLabel} />
   )
 
   return (
@@ -118,7 +118,7 @@ const ChessSidebarPlayback = ({
         <div className="flex items-center justify-between gap-3">
           <span className="board-playback__badge">{'{}'} Setup Position</span>
           {showFullscreenToggle ? (
-            <Button tone="outline" size="sm" onClick={onToggleFullscreen}>
+            <Button variant="outline" size="xs" onClick={onToggleFullscreen}>
               {fullscreenLabel}
             </Button>
           ) : null}

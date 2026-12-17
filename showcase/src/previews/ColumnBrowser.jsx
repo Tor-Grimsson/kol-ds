@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ColumnBrowser, ViewToggle } from '@kolkrabbi/kol-component'
+import { ColumnBrowser, ToggleGroup } from '@kolkrabbi/kol-component'
 
 export const frame = 640
 
@@ -35,8 +35,8 @@ export default function ColumnBrowserPreview() {
   return (
     <div className="flex w-full flex-col gap-4">
       <div className="flex items-center gap-4">
-        <ViewToggle viewMode={view} onViewChange={setView} variant="icon" options={FOLDER_VIEW_OPTIONS} />
-        <ViewToggle viewMode={placement} onViewChange={setPlacement} variant="text" options={PLACEMENT_OPTIONS} />
+        <ToggleGroup ariaLabel="View" value={view} onChange={setView} options={FOLDER_VIEW_OPTIONS.map(({ value, label, icon }) => ({ value, icon, ariaLabel: label }))} />
+        <ToggleGroup ariaLabel="Preview" value={placement} onChange={setPlacement} options={PLACEMENT_OPTIONS} />
       </div>
       <ColumnBrowser previewPlacement={placement} objects={OBJECTS} prefix={prefix} onPrefix={(p) => { setPrefix(p); setCalls((c) => c + 1) }} quickLook={quickLook} onQuickLook={setQuickLook} onPick={setPicked} urlOf={(o) => o.url} onHeightChange={(height) => setSize((s) => ({ ...s, height }))} onColumnResize={(i, px) => setSize((s) => ({ ...s, cols: { ...s.cols, [i]: px } }))} />
       <p className="kol-mono-12 text-fg-48">height {size.height}px{Object.entries(size.cols).map(([i, px]) => ` · col ${i} ${px}px`).join('')}</p>

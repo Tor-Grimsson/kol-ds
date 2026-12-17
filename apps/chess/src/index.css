@@ -6,8 +6,6 @@
 @source "../node_modules/@kolkrabbi/kol-shell/src";
 @source "../node_modules/@kolkrabbi/kol-icons/src";
 @import "@kolkrabbi/kol-theme";
-@import "@kolkrabbi/kol-framework/kol-brand-color.css";
-@import "@kolkrabbi/kol-theme/kol-color-handback.css";
 @import "@kolkrabbi/kol-framework/kol-framework.css" layer(components);
 
 :where(*) { overscroll-behavior: none; }

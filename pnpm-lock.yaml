@@ -216,7 +216,7 @@ importers:
         version: link:../../packages/store
       '@kolkrabbi/kol-styleguide':
         specifier: 0.33.0
-        version: 0.33.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-framework@packages+framework)(@kolkrabbi/kol-icons@packages+icons)(@kolkrabbi/kol-print@0.2.1(@kolkrabbi/kol-component@packages+component)(react@19.2.7))(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        version: 0.33.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-framework@packages+framework)(@kolkrabbi/kol-icons@packages+icons)(@kolkrabbi/kol-print@0.2.2(@kolkrabbi/kol-component@packages+component)(react@19.2.7))(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@kolkrabbi/kol-theme':
         specifier: workspace:*
         version: link:../../packages/theme
@@ -377,6 +377,70 @@ importers:
       react-dom:
         specifier: ^19.2.0
         version: 19.2.7(react@19.2.7)
+      tailwindcss:
+        specifier: ^4.2.4
+        version: 4.3.1
+    devDependencies:
+      '@vitejs/plugin-react':
+        specifier: ^6.0.1
+        version: 6.0.2(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
+      vite:
+        specifier: ^8.0.10
+        version: 8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1)
+
+  apps/showcase:
+    dependencies:
+      '@kolkrabbi/kol-component':
+        specifier: workspace:*
+        version: link:../../packages/component
+      '@kolkrabbi/kol-content':
+        specifier: workspace:*
+        version: link:../../packages/content
+      '@kolkrabbi/kol-dashboards':
+        specifier: workspace:*
+        version: link:../../packages/dashboards
+      '@kolkrabbi/kol-framework':
+        specifier: workspace:*
+        version: link:../../packages/framework
+      '@kolkrabbi/kol-hardware':
+        specifier: workspace:*
+        version: link:../../packages/hardware
+      '@kolkrabbi/kol-icons':
+        specifier: workspace:*
+        version: link:../../packages/icons
+      '@kolkrabbi/kol-identity':
+        specifier: 0.1.0
+        version: 0.1.0(react@19.2.7)
+      '@kolkrabbi/kol-markdown':
+        specifier: workspace:*
+        version: link:../../packages/markdown
+      '@kolkrabbi/kol-search':
+        specifier: workspace:*
+        version: link:../../packages/search
+      '@kolkrabbi/kol-shell':
+        specifier: workspace:*
+        version: link:../../packages/shell
+      '@kolkrabbi/kol-theme':
+        specifier: workspace:*
+        version: link:../../packages/theme
+      '@kolkrabbi/kol-workshop':
+        specifier: workspace:*
+        version: link:../../packages/workshop
+      '@tailwindcss/vite':
+        specifier: ^4.2.4
+        version: 4.3.1(vite@8.0.16(@types/node@26.6.6)(esbuild@0.25.12)(jiti@2.7.0)(yaml@2.9.1))
+      gsap:
+        specifier: ^3.13.0
+        version: 3.15.0
+      react:
+        specifier: ^19.2.0
+        version: 19.2.7
+      react-dom:
+        specifier: ^19.2.0
+        version: 19.2.7(react@19.2.7)
+      react-router-dom:
+        specifier: ^7.14.2
+        version: 7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       tailwindcss:
         specifier: ^4.2.4
         version: 4.3.1
@@ -721,8 +785,8 @@ importers:
         specifier: ^2.1.2
         version: 2.1.2(gsap@3.15.0)(react@19.2.7)
       '@kolkrabbi/kol-theme':
-        specifier: '>=0.290.0'
-        version: 0.291.0
+        specifier: '>=0.297.0'
+        version: 0.297.0
       react:
         specifier: ^18.3.0 || ^19.0.0
         version: 19.2.7
@@ -1754,8 +1818,8 @@ packages:
     peerDependencies:
       react: ^18.3.0 || ^19.0.0
 
-  '@kolkrabbi/kol-print@0.2.1':
-    resolution: {integrity: sha512-b9GvybD0TddGURrc7QODiHXyBCdDqqRygFdXkaRTiik83CFJnY+rO3jMglLTKhQrqporZjQ6DlSoQqVCmAC0Vw==}
+  '@kolkrabbi/kol-print@0.2.2':
+    resolution: {integrity: sha512-FsL0TYeqTibK7Os7C4yZmqx1ZYgU5TtDxo8HzHHt52w9fW5+r0ergTiJHae1bkA1XAdHOE5jXd6jZ8O/eik/Mw==}
     hasBin: true
     peerDependencies:
       '@kolkrabbi/kol-component': '>=0.379.0'
@@ -1807,8 +1871,8 @@ packages:
   '@kolkrabbi/kol-theme@0.142.0':
     resolution: {integrity: sha512-q5yT7y/b2aDgVwI8RqVP0fIe7jc+7J8QnjjtUnuAC1SUZpOxJBsh7ra0Mq2OZzTo6ztGyo/l2kMAJ9SxwK3Glw==}
 
-  '@kolkrabbi/kol-theme@0.291.0':
-    resolution: {integrity: sha512-reKBFVXXLlAzSlwdUHSt2Fl0Xw/GI9udFy64/+4kAH2sM71pbNpvg9uW7/fKW/JdvPEYmqt7jzZ3OYkFmP89Ug==}
+  '@kolkrabbi/kol-theme@0.297.0':
+    resolution: {integrity: sha512-ChQSA/I7odJoiCsBixjYcKWIP76CFWhdJIQc3whyhNceWx9lJt3AQ1N2RiQ5dHflM9eO4KcRYPYPfIJg7DyjrA==}
 
   '@ladle/react-context@1.0.1':
     resolution: {integrity: sha512-xVQ8siyOEQG6e4Knibes1uA3PTyXnqiMmfSmd5pIbkzeDty8NCBtYHhTXSlfmcDNEsw/G8OzNWo4VbyQAVDl2A==}
@@ -5865,7 +5929,7 @@ snapshots:
     dependencies:
       react: 19.2.7
 
-  '@kolkrabbi/kol-print@0.2.1(@kolkrabbi/kol-component@packages+component)(react@19.2.7)':
+  '@kolkrabbi/kol-print@0.2.2(@kolkrabbi/kol-component@packages+component)(react@19.2.7)':
     dependencies:
       docx: 9.15.0
       marked: 16.4.2
@@ -5884,12 +5948,12 @@ snapshots:
       react-router-dom: 7.17.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       yaml: 2.9.1
 
-  '@kolkrabbi/kol-styleguide@0.33.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-framework@packages+framework)(@kolkrabbi/kol-icons@packages+icons)(@kolkrabbi/kol-print@0.2.1(@kolkrabbi/kol-component@packages+component)(react@19.2.7))(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+  '@kolkrabbi/kol-styleguide@0.33.0(@kolkrabbi/kol-component@packages+component)(@kolkrabbi/kol-framework@packages+framework)(@kolkrabbi/kol-icons@packages+icons)(@kolkrabbi/kol-print@0.2.2(@kolkrabbi/kol-component@packages+component)(react@19.2.7))(@kolkrabbi/kol-theme@packages+theme)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
     dependencies:
       '@kolkrabbi/kol-component': link:packages/component
       '@kolkrabbi/kol-framework': link:packages/framework
       '@kolkrabbi/kol-icons': link:packages/icons
-      '@kolkrabbi/kol-print': 0.2.1(@kolkrabbi/kol-component@packages+component)(react@19.2.7)
+      '@kolkrabbi/kol-print': 0.2.2(@kolkrabbi/kol-component@packages+component)(react@19.2.7)
       '@kolkrabbi/kol-theme': link:packages/theme
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)
@@ -5907,7 +5971,7 @@ snapshots:
 
   '@kolkrabbi/kol-theme@0.142.0': {}
 
-  '@kolkrabbi/kol-theme@0.291.0': {}
+  '@kolkrabbi/kol-theme@0.297.0': {}
 
   '@ladle/react-context@1.0.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
     dependencies:

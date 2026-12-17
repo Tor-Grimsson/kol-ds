@@ -129,10 +129,10 @@ export default function FolioDocument() {
     <>
       <LangToggle langs={langs} lang={shownLang} onLang={setLang} />
       {book.originals.length > 0 && (signed === 'out'
-        ? <Button tone="outline" size="sm" onClick={() => { location.href = `${SIGNIN()}?next=${encodeURIComponent(location.href)}` }}>Sign in for the originals</Button>
-        : <Button tone="outline" size="sm" onClick={() => setOpen(0)}>Originals<span className="text-oq-64">{book.originals.length}</span></Button>)}
-      <Button tone="outline" size="sm" iconLeft="file-text" onClick={() => navigate(`/print?doc=${doc.collection}/${doc.id}`)}>Print</Button>
-      {import.meta.env.DEV && <Button tone="accent" size="sm" onClick={() => navigate(`/edit/${doc.collection}/${doc.id}`)}>Edit</Button>}
+        ? <Button variant="outline" size="xs" onClick={() => { location.href = `${SIGNIN()}?next=${encodeURIComponent(location.href)}` }}>Sign in for the originals</Button>
+        : <Button variant="outline" size="xs" onClick={() => setOpen(0)}>Originals<span className="text-oq-64">{book.originals.length}</span></Button>)}
+      <Button variant="outline" size="xs" iconLeft="file-text" onClick={() => navigate(`/print?doc=${doc.collection}/${doc.id}`)}>Print</Button>
+      {import.meta.env.DEV && <Button variant="accent" size="xs" onClick={() => navigate(`/edit/${doc.collection}/${doc.id}`)}>Edit</Button>}
     </>
   )
 

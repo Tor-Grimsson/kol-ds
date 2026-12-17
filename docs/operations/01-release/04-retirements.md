@@ -3,7 +3,7 @@ title: Retirements
 type: reference
 status: active
 created: 2026-08-26
-updated: 2026-12-16
+updated: 2026-12-17
 audience: internal
 description: Every shipped alias and when it drops
 tags:
@@ -35,6 +35,18 @@ What counts as an alias is detected from source — a barrel line exporting one 
 
 | Alias | Package | Replacement | Since |
 |---|---|---|---|
+| `ColorSwatch` | component | `Swatch` — the same component, same props; the short name (plan-2026-12-16-small-kol-code 2.16) | 2026-12-16 |
+| `EyedropPick` | component | `Eyedropper` — the same component, same props; the short name (2.16) | 2026-12-16 |
+| `PaletteBody` | component | `PaletteGenerator` — the same component, same props; the short name (2.16) | 2026-12-16 |
+| `MenuDatePicker` | component | `DatePicker` — the same component, same props; the short name (2.16) | 2026-12-16 |
+| `ToggleCheckbox` | component | `Checkbox` — the same component, same props (2.9: *"make it short, Checkbox, Switch, Progress yes"*) | 2026-12-16 |
+| `ToggleSwitch` | component | `Switch` — the same component, same props (2.9) | 2026-12-16 |
+| `ProgressBar` | component | `Progress` — the same component, same props (2.9) | 2026-12-16 |
+| `Pill` | component | `Badge` — draws a Badge: `primary` is `secondary`, `secondary` is `outline`, `inverse` is `default` | 2026-12-16 |
+| `--kol-radius-13` | theme | `--kol-radius-12` | 2026-12-16 |
+| `--kol-font-family-sans-narrow` | theme | `--kol-font-family-sans-semicondensed` | 2026-12-16 |
+| `--kol-font-family-sans-compact` | theme | `--kol-font-family-sans-set` | 2026-12-16 |
+| `--kol-font-family-sans-tight` | theme | `--kol-font-family-sans-condensed` | 2026-12-16 |
 | tone `grey` | component | `tone="primary"`: on every ground it was the same see-through grey (plan-2026-12-13-tones-mean-one-thing W1.4). 0 uses in this repo since 2026-12-13, and `pnpm validate:tone-aliases` refuses a new one (plan-2026-12-13-checks-that-see W3). Still used 2026-12-13 by kol-mirror, kol-monitor and kol-website (tickets `ToneGreyFaintToPrimary`); iMac-only repos unchecked. | 2026-12-13 |
 | tone `faint` | component | `tone="primary"`, as `grey` (W1.4); 0 uses in the estate 2026-12-13, refused by `pnpm validate:tone-aliases` | 2026-12-13 |
 | `InTooltipKolbox` | component | `InTooltip` — the same context, the one Tooltip's (plan-2026-11-29-one-set-fold 1.1) | 2026-11-29 |
@@ -68,7 +80,6 @@ What counts as an alias is detected from source — a barrel line exporting one 
 | `TabStrip` | shell | kol-component's `TabsRow variant="text"` (`options` → `tabs`) | 2026-10-17 |
 | `ShellDrawer` | component | `Rail` (same props, plus `side="top"` · `mode="push"` · `resizable`) | 2026-10-17 |
 | `ShellSearchOverlay` | component | `CommandOverlay` (same props, plus `mode` · `shortcuts` · `currentPath`) | 2026-10-17 |
-| `DropdownTagFilter` | component | `SettingsMulti` (`selectedValues` → `selected`, `onChange` → `onToggle`; the standard `Dropdown`'s variants, tones and radius) | 2026-10-01 |
 | `Fader` | hardware | `Slider variant="panel"` (kol-component) — same props | 2026-10-02 |
 | `Knob` | hardware | `Knob variant="panel"` (kol-component) — same props; `variant` (the label placement) is `labelPlacement` | 2026-10-02 |
 | `PanelLabel` | hardware | `LabeledControl variant="panel"` (kol-component) — same props; `horizontal` is `labelPosition="right"` | 2026-10-02 |
@@ -81,9 +92,7 @@ What counts as an alias is detected from source — a barrel line exporting one 
 | `CtaGlobal` | component | `SectionCta` | 2026-08-26 |
 | `FeaturedCarousel` | component | `SectionHero media={[…]}` | 2026-08-26 |
 | `Section` | component | `LabeledControlSection variant="inspector"` (was `InspectorSection`) | 2026-08-26 |
-| `CardFeatureItem` | component | `SectionCardItem` | 2026-08-26 |
 | `NewsletterBand` | component | `SectionNewsletter` (`title` → `headline`, `description` → `body`) | 2026-08-27 |
-| `BentoCard` | component | `TiltBento` (the Tilt family) | 2026-08-27 |
 
 ## kol-foundry leaves
 
@@ -174,6 +183,13 @@ Aliases the gate cannot see — a prop value is not an export. Same lifetime, ke
 | `--kol-radius-lg` (token) | theme | `--kol-radius-4` — the same 4px (collapsed by the 2026-08-09 ruling); the old name is `var(--kol-radius-4)`. Radius is named by its number (plan-2026-11-18-kolbox-system W1.2); `packages/` moved off it the same day | 2026-11-18 |
 | `--kol-radius-xl` (token) | theme | `--kol-radius-4` — the same 4px (collapsed by the 2026-08-09 ruling); the old name is `var(--kol-radius-4)`. Radius is named by its number (plan-2026-11-18-kolbox-system W1.2); `packages/` moved off it the same day | 2026-11-18 |
 | `--kol-radius-2xl` (token) | theme | `--kol-radius-4` — the same 4px (collapsed by the 2026-08-09 ruling); the old name is `var(--kol-radius-4)`. Radius is named by its number (plan-2026-11-18-kolbox-system W1.2); `packages/` moved off it the same day | 2026-11-18 |
+| `accent` prop (`"primary"`, `"secondary"`) on Button, ButtonSplit, Menu, MenuRow, Dropdown, Slider, TabsRow, TabsDocument, ToggleSwitch, ToggleCheckbox, IconToggle, IconFrame, Kbd, Link, AccountMenu, TreeRow, ColorInputRow, ParamBindDot, SwatchControls, StepList, OriginPicker, BezierPathEditor, FunctionPlot, ContentCard | component | nothing: every part draws the theme's one accent; the prop is dropped, and no caller in the estate passed it (plan-2026-12-16-colour-tokens 1.1) | 2026-12-16 |
+| `--kol-accent-secondary` | theme | `--kol-accent-primary` — one accent per theme; the old name reads the new in every theme (plan-2026-12-16-colour-tokens 1.1) | 2026-12-16 |
+| `--kol-accent-on-secondary` | theme | `--kol-accent-on-primary` — one accent per theme; the old name reads the new in every theme (plan-2026-12-16-colour-tokens 1.1) | 2026-12-16 |
+| `--kol-color-absolute-black` | theme | `--kol-color-black` — one name per meaning; the old name reads the new in every theme, kept while kol-fxr and kol-branding read it (plan-2026-12-16-colour-cut W2) | 2026-12-16 |
+| `--kol-color-absolute-white` | theme | `--kol-color-white` — one name per meaning; the old name reads the new in every theme, kept while kol-fxr, kol-branding and kol-website read it (plan-2026-12-16-colour-cut W2) | 2026-12-16 |
+| brand ramps `--kol-color-yellow-*`, `-red-*`, `-blue-*`, `-orange-*`, `-teal-*`, `-green-*`, `-purple-*`, `-cream-*` (100 to 500), `--grey-50` to `--grey-900`, and their Tailwind `--color-kol-<hue>-<n>` (kol-theme `kol-color-ramps.css`) | theme | kol-branding's `kol-brand`, which takes them as its own CSS (ticket `BrandColoursHome-branding`). KOL reads none of them (plan-2026-12-16-colour-tokens 4.1); kol-fxr's palette and pattern modes and deck, and kol-website's `web-cli` versions and `record` brand page, still read them (tickets `ColourOwnSwatches-fxr`, `ColourOwnValues-website`). KOL's copies retire when the three tickets close **Removed 2026-12-16** (kol-theme 0.294.0, kol-framework 0.88.0) when the three tickets closed; files in `_local/retired/234-brand-colour-files/`. kol-atlas and kol-foundry's typelab pin kol-framework 0.74.1 and load it from there until they bump onto kol-brand's copy. | 2026-12-16 |
+| `kol-brand-color.css` (kol-framework: the palette on the brand ramps, the heading font on sans-narrow, the Tailwind `--color-kol-accent-*`) | framework | kol-branding's `kol-brand`, as the ramps (`BrandColoursHome-branding`). Imported 2026-12-16 by kol-fxr (`src/index.lib.css`); retires with the ramps (4.2) **Removed 2026-12-16** (kol-theme 0.294.0, kol-framework 0.88.0) when the three tickets closed; files in `_local/retired/234-brand-colour-files/`. kol-atlas and kol-foundry's typelab pin kol-framework 0.74.1 and load it from there until they bump onto kol-brand's copy. | 2026-12-16 |
 
 `variant` keeps `accent · danger · nav`. The six still render as they did and warn once in dev; `pnpm validate:variants` (V3) keeps this repo off them.
 
@@ -190,6 +206,22 @@ Type and chrome classes retire the same way — the marker line above the rule i
 | `kol-codeblock-head` | theme | `kol-codeblock-filename` — the one build's own head | 2026-12-09 |
 | `kol-codeblock-language` | theme | `kol-codeblock-filename` — the language is the head's text | 2026-12-09 |
 | `kol-codeblock-action` | theme | `kol-frame-control` — the copy key in the frame | 2026-12-09 |
+| `kol-layer-stack-row` | theme | `kol-tree-row` — LayerStack draws Tree rows since 2026-12-17 and stamps this class no more; the published rule is kept for markup of your own | 2026-12-17 |
+| `kol-layer-stack-line` | theme | `kol-tree-row-line` — LayerStack draws Tree rows since 2026-12-17 and stamps this class no more; the published rule is kept for markup of your own | 2026-12-17 |
+| `kol-row-hit` | theme | nothing: no part draws it; the published rule is kept for markup of your own | 2026-12-17 |
+| `kol-color-picker-panel` | theme | nothing: no part draws it; the published rule is kept for markup of your own | 2026-12-17 |
+| `kol-search-popover` | theme | nothing: no part draws it; the published rule is kept for markup of your own | 2026-12-17 |
+| `kol-layer-stack-collapse` | theme | `kol-tree-row-toggle` — LayerStack draws Tree rows since 2026-12-17 and stamps this class no more; the published rule is kept for markup of your own | 2026-12-17 |
+| `kol-layer-stack-nest` | theme | `kol-tree` — LayerStack draws Tree rows since 2026-12-17 and stamps this class no more; the published rule is kept for markup of your own | 2026-12-17 |
+| `kol-layer-stack-main` | theme | `kol-tree-row` — LayerStack draws Tree rows since 2026-12-17 and stamps this class no more; the published rule is kept for markup of your own | 2026-12-17 |
+| `kol-layer-stack-icon` | theme | `kol-tree-row-type` — LayerStack draws Tree rows since 2026-12-17 and stamps this class no more; the published rule is kept for markup of your own | 2026-12-17 |
+| `kol-layer-stack-toggle` | theme | `kol-tree-row-toggle` — LayerStack draws Tree rows since 2026-12-17 and stamps this class no more; the published rule is kept for markup of your own | 2026-12-17 |
+| `kol-layer-stack-toggle--eye` | theme | `kol-tree-row-toggle` — LayerStack draws Tree rows since 2026-12-17 and stamps this class no more; the published rule is kept for markup of your own | 2026-12-17 |
+| `kol-layer-stack-toggle--lock` | theme | `kol-tree-row-toggle` — LayerStack draws Tree rows since 2026-12-17 and stamps this class no more; the published rule is kept for markup of your own | 2026-12-17 |
+| `kol-tree-row-icon--muted` | theme | `kol-tree-row-type` — the tree row has one rule set since 2026-12-17 and stamps this class no more; the published rule is kept for markup of your own | 2026-12-17 |
+| classes `kol-tabs-vertical-tab`, `kol-tabs-vertical-bar`, `kol-tabs-vertical-label`, `kol-tabs-vertical-note` | theme | `kol-window-step`, `kol-window-step-bar`, `kol-window-step-label`, `kol-window-step-note`: the same rules, each old name beside the new | 2026-12-17 |
+| classes `kol-tree-row--list-xs`, `kol-tree-row--list-sm`, `kol-tree-row--list-md`, `kol-tree-row--type-xs`, `kol-tree-row--type-sm`, `kol-tree-row--type-md`, `kol-tree-row--type-lg` | theme | `kol-tree-row`: the tree row has one rule set; the size classes read it, the type classes keep their published rule for markup of your own | 2026-12-17 |
+| classes `kol-codeblock--md`, `kol-tabs-document-label`, `kol-search-input-glyph`, `kol-slider-range--in`, `kol-slider-range--out`, and the layer row states `is-tinted`, `is-drop-above`, `is-drop-below` | theme | `kol-codeblock`, `kol-tabs-document-tab`, `kol-search-field` (the search field is Input's) and `kol-slider-range`; the published rules are kept for markup of your own | 2026-12-17 |
 
 ## Theme names
 
@@ -202,12 +234,12 @@ plan-2026-11-29-one-set-fold W6: the theme words leave the names. Each old name 
 | property `--kol-kolbox-ctl` | theme | `--kol-ctl`, the one control height (24); during the window `--kol-ctl` is read from the old name at every element, so an override of the old name lands as before | 2026-11-29 |
 | properties `--kol-kolbox-text`, `-text-lh`, `-text-ls` | theme | `--kol-ui-text`, `--kol-ui-text-lh`, `--kol-ui-text-ls` (11 / 16 / 0.005em) | 2026-11-29 |
 | properties `--kol-kolbox-label-weight`, `-row-weight`, `-title-weight` | theme | `--kol-ui-label-weight`, `--kol-ui-list-row-weight` (was `--kol-ui-row-weight` until 2026-12-05, see Row weight below), `--kol-ui-title-weight` | 2026-11-29 |
-| properties `--kol-kolbox-field`, `-field-strong`, `-line`, `-canvas`, `-track`, `-track-active`, `-ruler-ink`, `-tooltip` | theme | `--kol-ui-field`, `--kol-ui-field-strong`, `--kol-ui-line`, `--kol-ui-canvas`, `--kol-ui-track`, `--kol-ui-track-active`, `--kol-ui-ruler-ink`, `--kol-ui-tooltip` | 2026-11-29 |
+| properties `--kol-kolbox-field`, `-line`, `-canvas`, `-track`, `-ruler-ink` | theme | `--kol-ui-field`, `--kol-ui-line`, `--kol-ui-canvas`, `--kol-ui-track`, `--kol-ui-ruler-ink` (`-field-strong`, `-track-active` and `-tooltip` left 2026-12-16, read by nothing) | 2026-11-29 |
 | properties `--kol-kolbox-popover-w`, `-modal-w` | theme | `--kol-popover-w`, `--kol-modal-w`, already the panel shell's (the kolbox theme sets 240 and 480) | 2026-11-29 |
 | properties `--kol-kolbox-rail-w`, `-rail-w-collapsed`, `-timeline-h`, `-timeline-h-expanded` | theme | `--kol-rail-docked-w`, `--kol-rail-docked-w-collapsed`, `--kol-timeline-h`, `--kol-timeline-h-expanded`, already there since W4 | 2026-11-29 |
 | property `--kol-kolbox-search-w` | theme | `--kol-command-w` (576), now set on `:root` | 2026-11-29 |
 | property `--kol-kolbox-row-cols` | component | `--kol-field-pair-cols`; FieldPair still reads the old name first, so a host's own section setting it lands | 2026-11-29 |
-| properties `--kol-folio-*` (paper, ink, muted, rule, surface, mint, green, accent, accent-soft, page, page-ink, kol-light, kol-dark, kol-surface, prose-size) | theme | `--kol-reader-*`, the same suffixes; the parts read the old name first, so a host setting it on its own element lands | 2026-11-29 |
+| properties `--kol-folio-*` (paper, ink, muted, rule, kol-light, kol-dark, kol-surface, prose-size) | theme | `--kol-reader-*`, the same suffixes (surface, mint, green, accent, accent-soft, page and page-ink left 2026-12-16, read by nothing, with `data-folio-accent`'s rules, which set only those); the parts read the old name first, so a host setting it on its own element lands | 2026-11-29 |
 | attributes `data-folio-theme`, `data-folio-palette`, `data-folio-accent` | theme | `data-reader-theme`, `data-reader-palette`, `data-reader-accent`; the old switches keep their rules | 2026-11-29 |
 | theme variant `data-theme-variant="folio"` | theme | `data-theme-variant="kolbox"` (P3, folio wears the kolbox theme); its three blocks kept unchanged in kol-color.css's alias block | 2026-11-29 |
 | attribute `data-kolbox-overlay` | component | `data-overlay`; every layer stamps both, and the layer stack still counts a host layer that carries only the old one | 2026-11-29 |
@@ -221,10 +253,8 @@ plan-2026-11-29-one-set-fold W6: the theme words leave the names. Each old name 
 | class `kol-kolbox-icon` | theme | `kol-icon-hairline`, a glyph on a 1px unscaled line | 2026-11-29 |
 | class `kol-kolbox-chevron` | theme | `kol-chevron`, the 12 box with the 8 glyph | 2026-11-29 |
 | module `utilities/kolboxGlyph` (`KolboxGlyph`) | component | `utilities/IconGlyph` (`IconGlyph`), the same component; the old module re-exports it | 2026-11-29 |
-| ladder `fg-inverse` (16 tokens `--kol-fg-inverse-NN` and their `text-`, `bg-`, `border-` and hover classes; kol-theme `kol-inverse-aliases.css`) | theme | the plain `fg` ladder on a part that sets its own mode (`.light`, `.dark`, `data-theme`); a part that flips by itself reads `--kol-surface-on-inverse` (plan-2026-12-03-color-styles-and-ladders W1.3; kol-fxr and kol-monitor still use them) | 2026-12-03 |
-| ladder `oq-inverse` (16 tokens `--kol-oq-inverse-NN` and their `text-`, `bg-`, `border-` and hover classes; kol-theme `kol-inverse-aliases.css`) | theme | the plain `oq` ladder on a part that sets its own mode; a part that flips by itself mixes `--kol-surface-on-inverse` into `--kol-surface-inverse` (plan-2026-12-03-color-styles-and-ladders W1.3; kol-fxr and kol-monitor still use them) | 2026-12-03 |
-| ladder `fg-ab-inverse` (16 tokens `--kol-fg-ab-inverse-NN` and their `text-`, `bg-`, `border-` and hover classes; kol-theme `kol-inverse-aliases.css`) | theme | `fg-ab` on a part that sets its own mode (plan-2026-12-03-color-styles-and-ladders W1.3; kol-fxr and kol-monitor still use them) | 2026-12-03 |
-| ladder `oq-ab-inverse` (16 tokens `--kol-oq-ab-inverse-NN` and their `text-`, `bg-`, `border-` and hover classes; kol-theme `kol-inverse-aliases.css`) | theme | `oq-ab` on a part that sets its own mode (plan-2026-12-03-color-styles-and-ladders W1.3; kol-fxr and kol-monitor still use them) | 2026-12-03 |
+| ladder `fg-inverse`: `--kol-fg-inverse-80` and its classes (kol-website reads `text-fg-inverse-80`), and the classes `text-fg-inverse-48`, `-64` and `-88` with no token (kol-website `ContentText.jsx`, kol-monitor `MagnetoModule.jsx`); the other 15 tokens and their classes left 2026-12-16; kol-theme `kol-inverse-aliases.css` | theme | the plain `fg` ladder on a part that sets its own mode (`.light`, `.dark`, `data-theme`); a part that flips by itself reads `--kol-surface-on-inverse` (plan-2026-12-03-color-styles-and-ladders W1.3; kol-fxr and kol-monitor still use them) | 2026-12-03 |
+| ladder `oq-inverse`: `--kol-oq-inverse-48` and its classes (kol-website `apps/foundry/src-a/pages/FontsInUse.jsx` reads the token); the other 15 tokens and their classes left 2026-12-16; kol-theme `kol-inverse-aliases.css` | theme | the plain `oq` ladder on a part that sets its own mode; a part that flips by itself mixes `--kol-surface-on-inverse` into `--kol-surface-inverse` (plan-2026-12-03-color-styles-and-ladders W1.3; kol-fxr and kol-monitor still use them) | 2026-12-03 |
 | font mode `data-font="jetbrains-mono"` and JetBrains Mono's `@font-face` in kol-theme; JetBrains as the mono's second choice | theme | none; the mono stack is `'TG Rot Mono', ui-monospace, monospace`, and an app that wants JetBrains loads it itself (fxr and kol-website's foundry already do) | 2026-12-15 |
 | faces `Right Grotesk`, `Right Grotesk Compact`, `-Narrow`, `-Tall`, `-Wide`, `-Spatial` and `-Tight` (98 `@font-face` blocks) and the old values of `--kol-font-family-sans-narrow`, `-compact`, `-tight`, `-neutral`, the Tailwind `--font-display`, `-text`, `-serif`, `-narrow` and the `kol-sans-display-01` and `.shell-wordmark-label` sizes; kol-theme `kol-typography-right-grotesk.css`, opt-in, imported by nothing; out early on 2026-12-15 on his word, with `public/fonts/right-grotesk/` (`_local/retired/222-right-grotesk/`) | theme | Special Gothic: the same token names, now `'Special Gothic Narrow'` (75%), `'Special Gothic Compact'` (81.7%), `'Special Gothic Tight'` (75%), and Inter for `-neutral` (kol-theme 0.250.0, plan-2026-12-03-special-gothic-replaces-right-grotesk W2.1). A consumer that needs time imports the file after kol-theme and serves `/fonts/right-grotesk/` itself; this repo's copies are in `_local/retired/128-right-grotesk-fonts/` | 2026-12-03 |
 
@@ -333,6 +363,10 @@ Old names that gained a feature while already on the ledger. The rule (R4) is th
 
 ## History
 
+- 2026-12-17 — **`CardFeatureItem` dropped, R3: 113 days old, nobody in the estate imports it.** kol-component drops the export, BREAKING; `SectionCardItem` stays. The rows of `DropdownTagFilter` and `BentoCard` leave too: their exports had already gone with the 26 parts nothing imported (kol-component 0.456.0).
+- 2026-12-16 — **`--kol-neutral-980`, `--kol-neutral-076` and `--kol-float-well` removed** (kol-theme 0.296.0, BREAKING): kol-website and kol-fxr moved off them (tickets `OldColourNames-website`, `-fxr`), so nothing reads them; use `--kol-base-default-grey-985`, `--kol-base-default-grey-184` and `--kol-app-well`. Kept in `_local/retired/238-last-colour-aliases/`.
+- 2026-12-16 — **63 colour names that only repeated another, removed; 12 greys merged** (plan-2026-12-16-colour-cut W2 and the grey merge, kol-theme Unreleased, BREAKING): their readers read the name they repeated, equal in the six scenes; no alias, as no other repo reads them. `--kol-color-absolute-black`, `--kol-color-absolute-white` and `--kol-float-well` become aliases with rows above. Originals in `_local/retired/236-colour-cut-w2/`.
+- 2026-12-16 — **201 colour names nothing draws, removed** (plan-2026-12-16-colour-cut W1, kol-theme Unreleased, BREAKING): 675 colour names to 474. Ladder steps (152) with the `text-`, `bg-`, `border-` and hover classes no source reads: every `fg-ab-inverse`, `oq-ab-inverse`, `fg-absolute-inverse` and `oq-absolute-inverse` step but `oq-absolute-inverse-96`; `fg-ab` but 08, 12, 24 and 48; `oq-ab` but 96; `fg-absolute` but 80; `oq-absolute` but 96; `fg-inverse` but 80; `oq-inverse` but 48. Aliases with no reader in any repo, so no alias left: `--kol-neutral-973`, `-949`, `-933`, `-878`, `-839`, `-259`, `-129`, `-137`, `-106`, `-045`; `--kol-accent-secondary-strong`, `-secondary-tint`, `-secondary-tint-soft`; `--kol-palette-blue-ink`, `-yellow-ink`, `-orange-ink`, `-magenta-ink`, `-light-gray-ink` and `--kol-palette-ink`; `--kol-kolbox-track-active`, `-field-strong`, `-tooltip`; `--kol-folio-surface`, `-mint`, `-green`, `-accent`, `-accent-soft`, `-page`, `-page-ink`. The rest: `--kol-surface-secondary-hover`, `-secondary-press`, `-secondary-inverse`, `-tertiary-inverse`, `-support-split`, `-support-split-inverse`, `-ab-split-inverse`, `-absolute-split-inverse`; `--kol-reader-page`, `-page-ink`; `--color-ui-warning`, `-info`, `-success` (the Tailwind `text-` and `bg-` utilities of those three, which nothing used); `--kol-btn-group-line`; `--kol-surface-sunken` in light reads `--kol-surface-ab-split` (was `--kol-oq-ab-100`, the same colour in every theme and mode); and the six bases only they read (`--kol-base-default-grey-949`, `-907`, `-871`, `-379`, `-248`, `-246`). Aliases kept, each with its reader: `--kol-neutral-980` and `-076` (kol-website `apps/web-cli` a, b, d and e css), `--kol-accent-secondary` and `-on-secondary` (kol-branding `kol-brand` and `kol-brand-template`), `--kol-fg-inverse-80` (kol-website `ContentText.jsx`), `--kol-oq-inverse-48` (kol-website `FontsInUse.jsx`). Divider's `inverse` prop draws no rule now (its `bg-fg-inverse-NN` and `bg-oq-inverse-NN` classes left; nothing in the estate passes it). Files as they were: `_local/retired/235-colour-cut-w1/`.
 - 2026-12-16 — **Three float tokens retired** (kol-theme 0.291.0): `--kol-float-module-w`, `--kol-float-module-gap`, `--kol-float-collapsed-h`, read by nothing once `RailFloat` went; kept in `_local/retired/230-float-module-tokens/`.
 - 2026-12-16 — **`RailFloat` retired** (plan-2026-12-16-minimized-ui 3.1): kol-component drops the export and kol-shell the re-export, BREAKING (`RailHeader` stays). Against R2, on his ruling 2026-12-16: kol-foundry's typelab (`tg-tools/kol-typelab/src/pages/Workspace.jsx`) still imports it and stays pinned to kol-component 0.378.0, and no ticket goes there. Not an alias, so no row above. In `_local/retired/229-railfloat/`.
 - 2026-12-13 — **173 kol-theme names nothing used, removed** (plan-2026-12-13-shadows-and-effects W0): 69 old chess classes, the workshop `shell-*` and `docs-*` classes, the float and crumb tokens left from removed parts, the `.elevation-*` classes and the rest listed in `_local/retired/211-theme-unused/README.md`. No repo on the MBP read any of them (`pnpm validate:theme-unused`, which now keeps it that way). Not aliases, so no rows above; the class baseline was rewritten.

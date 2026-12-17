@@ -13,7 +13,7 @@ export default function WindowBakingPreview() {
   }, [done])
   return (
     <>
-      <Button size="sm" onClick={() => setDone(0)}>Bake</Button>
+      <Button size="xs" onClick={() => setDone(0)}>Bake</Button>
       {done != null && <WindowBaking done={done} total={90} />}
     </>
   )

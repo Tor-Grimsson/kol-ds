@@ -184,7 +184,6 @@ export default function Home() {
         />
       ),
     },
-    block('inspector-panel'),
     {
       label: 'Analytics · site traffic',
       to: compTo('DashFeaturedCard'),
@@ -292,7 +291,6 @@ export default function Home() {
         />
       ),
     },
-    block('color-tools'),
     {
       label: 'Infra · storage',
       to: compTo('DashAlertCard'),
@@ -353,7 +351,7 @@ export default function Home() {
         body="A set of source-available React components — inspectors, color and transparency controls, an icon loader, and an opacity token scale. Installed from npm, rendered live on this page."
         slotClass={{ body: 'max-w-[var(--kol-content-measure)]', actions: 'justify-center' }}
         actions={<>
-          <Button tone="accent" iconRight="arrow-right" onClick={() => navigate('/components')}>
+          <Button variant="accent" iconRight="arrow-right" onClick={() => navigate('/components')}>
             Browse components
           </Button>
           <Button onClick={() => navigate('/modules')}>
@@ -365,7 +363,7 @@ export default function Home() {
           <Button onClick={() => navigate('/apps')}>
             Apps
           </Button>
-          <Button tone="outline" iconLeft="code" href="https://github.com/Tor-Grimsson/kol-ds">
+          <Button variant="outline" iconLeft="code" href="https://github.com/Tor-Grimsson/kol-ds">
             Source
           </Button>
           <p className="w-full kol-mono-12 text-meta text-center">

@@ -179,7 +179,7 @@ function Card({ item, onTry }) {
       <ContentText variant="article" form="row" kicker={item.n} title={item.title} body={item.body} />
       <CodeBlock code={item.sql} language="sql" size="sm" />
       <div>
-        <Button tone="primary" size="sm" onClick={() => onTry(item.sql)}>
+        <Button variant="secondary" size="xs" onClick={() => onTry(item.sql)}>
           Try it →
         </Button>
       </div>

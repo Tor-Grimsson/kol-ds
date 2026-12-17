@@ -24,7 +24,7 @@ const FOLIO_MENUS = [
 export default function MenuBarPreview({ variant = 'bar' }) {
   if (variant === 'rail') return (
     <div className="h-[300px] w-full">
-      <MenuBar variant="rail" menus={FOLIO_MENUS}><Button tone="ghost" iconLeft="search">Find</Button></MenuBar>
+      <MenuBar variant="rail" menus={FOLIO_MENUS}><Button variant="ghost" iconLeft="search">Find</Button></MenuBar>
     </div>
   )
   return (

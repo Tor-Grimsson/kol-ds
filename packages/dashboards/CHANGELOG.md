@@ -1,5 +1,15 @@
 # @kolkrabbi/kol-dashboards
 
+## 0.25.0 — 2026-12-17
+
+- `SegmentBar` retires into `ProportionBar`: the name is a deprecated alias of ProportionBar and goes in a later release; its `total` prop is gone.
+- JourneyExplorer's columns go down to 176 wide, so three fit side by side in a 540-wide box.
+- Histogram thins its labels by width, so none collide or clip.
+- Card head rows read `--kol-ctl-xs`.
+- Cards read `--kol-dash-card-bg`, so they stand a step from the page in kolbox light.
+- Its view switches are `ToggleGroup`, its tick boxes `Checkbox`. Needs kol-component 0.456.0 and kol-theme 0.297.0.
+- `SectionHead`'s focus ring is the one outline every control has, on Tab only.
+
 ## 0.24.0 — 2026-12-14
 
 - `GridCard` takes an `id`, for a rail that scrolls to the card (plan-2026-12-14-database-on-fxr W7).

@@ -59,8 +59,8 @@ export default function LibraryFront({ sort, onSort }) {
         <div className="mr-[var(--kol-shell-page-pad)] flex shrink-0 items-end justify-between border-b border-folio-rule pb-2" style={{ height: RAIL_BAR }}>
           <h2 className="kol-sans-heading-05">Featured stories</h2>
           <div className="flex gap-2">
-            <Button variant="nav" size="sm" iconOnly="arrow-left" aria-label="Previous" disabled={page === 0} onClick={() => setPage(page - 1)} />
-            <Button variant="nav" size="sm" iconOnly="arrow-right" aria-label="Next" disabled={page >= pages - 1} onClick={() => setPage(page + 1)} />
+            <Button variant="nav" size="xs" iconOnly="arrow-left" aria-label="Previous" disabled={page === 0} onClick={() => setPage(page - 1)} />
+            <Button variant="nav" size="xs" iconOnly="arrow-right" aria-label="Next" disabled={page >= pages - 1} onClick={() => setPage(page + 1)} />
           </div>
         </div>
         <div className="flex gap-4 transition-transform duration-300" style={{ transform: `translateX(-${page * PAGE * (jacket + 16)}px)` }}>

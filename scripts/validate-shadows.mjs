@@ -19,6 +19,7 @@ const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 
 export const ALLOWED = [
   ['packages/component/src/organisms/ColorPickerPopover.jsx', '0 0 0 2px #fff', 'a handle over a colour field, ringed white then black so it reads on any colour'],
+  ['packages/component/src/organisms/ColorPicker.jsx', '0 0 0 2px #fff', 'a handle over a colour field, ringed white then black so it reads on any colour'],
   ['packages/component/src/utilities/OverlayGradientHandles.jsx', 'drop-shadow(', 'a gradient line drawn over the canvas, haloed black so it reads on any picture'],
   ['packages/print/src/PrintStudio.jsx', '.sheet{', 'CSS written into the print preview frame, which loads no theme'],
   ['packages/theme/kol-components-atoms.css:.kol-play-disc', '', 'the play disc sits on media, so its halo is black on any page'],

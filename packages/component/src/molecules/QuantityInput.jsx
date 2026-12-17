@@ -3,34 +3,20 @@ import Input, { useFieldCommit, selectOnFirstPress } from '../atoms/Input.jsx'
 import Button from '../atoms/Button.jsx'
 
 /**
- * QuantityInput — Pick a whole-number quantity. a compact integer quantity picker with three control layouts.
+ * QuantityInput — A whole number with a button to take one off and one to add one.
  *
- *   controls="chevron" (default) — value with a stacked up/down chevron pair
- *                                  on the right, inside a full-width field.
- *   controls="split"             — a − value + pill (minus and plus flank the
- *                                  value). The former `QuantityStepper`.
- *   controls="field"             — the value in an `Input` (sm) between two icon `Button`s, − and +
- *                                  (your icons' `minus` and `plus`), 4 apart, the root as wide as its row:
- *                                  kolbox's stepper, every theme's since W2 run 2 (their look the theme's).
- *
- * The value is typed in every layout (kolbox's, adopted in W2 run 2): Enter or leaving commits it, held to
- * [min, max] and snapped to `step`; Escape restores; ArrowUp and ArrowDown step it. Size auto-adapts to the
- * viewport (sm < 768 ≤ md < 1024 ≤ lg) unless `size` pins it. Controlled: `value` + `(next) => onChange`.
- *
- * @param {number}   value     current quantity (default 1)
- * @param {Function} onChange  (next) => void
- * @param {number}   min       lower bound (default 1)
- * @param {number}   max       upper bound (default 99)
- * @param {string}   controls  'chevron' (default) | 'split' | 'field'
- * @param {string}   size      'sm' | 'md' | 'lg' — pins the responsive size
- * @param {string}   unit      a word after the value (`22 px`)
- * @param {string}   ariaLabel what the value is; the − + read `Decrease <it>` / `Increase <it>` (default quantity)
- * @param {number}   step      how far one press moves the value in `field` (default 1); a typed value snaps to it
- * @param {string}   downLabel the − button's name in `field` (else `Decrease <ariaLabel>`)
- * @param {string}   upLabel   the + button's name in `field` (else `Increase <ariaLabel>`)
- * @param {ReactNode} down     accepted, not drawn (folio's square text; the set's glyphs are)
- * @param {ReactNode} up       accepted, not drawn
- * @param {string}   className extra classes on the root
+ * @param {number}                       [value=1]              the number
+ * @param {Function}                     onChange               `(next) => void`
+ * @param {number}                       [min=1]                the lowest it goes
+ * @param {number}                       [max=99]               the highest it goes
+ * @param {number}                       [step=1]               how far one press moves it in `field`; a typed number snaps to it
+ * @param {'chevron'|'split'|'field'}    [controls='chevron']   arrows at the end, minus and plus around the number in a pill, or the field between two buttons
+ * @param {'sm'|'md'|'lg'}               [size]                 the size; `chevron` and `split` follow the window when it is left out, `field` is `xs`
+ * @param {string}                       [unit]                 a word after the number, such as px
+ * @param {string}                       [ariaLabel='quantity'] what the number is; the buttons are named after it
+ * @param {string}                       [downLabel]            the name of the minus button
+ * @param {string}                       [upLabel]              the name of the plus button
+ * @param {string}                       [className]            extra classes
  */
 const SIZE_MAP = {
   sm: { fontSize: 11, paddingY: 12, paddingX: 24, radius: 20, icon: 10 },
@@ -99,9 +85,9 @@ const QuantityInput = ({
   if (controls === 'field') {
     return (
       <div className={`flex min-w-0 items-center gap-1 ${className}`.trim()}>
-        <Button iconOnly="minus" aria-label={downLabel ?? `Decrease ${ariaLabel}`} disabled={value <= min} onClick={() => onChange?.(to(value - step))} />
-        <Input size="sm" aria-label={ariaLabel} value={value} onCommit={commit} suffix={unit} className="flex-1" />
-        <Button iconOnly="plus" aria-label={upLabel ?? `Increase ${ariaLabel}`} disabled={value >= max} onClick={() => onChange?.(to(value + step))} />
+        <Button iconOnly="minus" size={size ?? 'xs'} aria-label={downLabel ?? `Decrease ${ariaLabel}`} disabled={value <= min} onClick={() => onChange?.(to(value - step))} />
+        <Input size={size ?? 'xs'} aria-label={ariaLabel} value={value} onCommit={commit} suffix={unit} className="flex-1" />
+        <Button iconOnly="plus" size={size ?? 'xs'} aria-label={upLabel ?? `Increase ${ariaLabel}`} disabled={value >= max} onClick={() => onChange?.(to(value + step))} />
       </div>
     )
   }

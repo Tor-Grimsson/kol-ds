@@ -173,7 +173,7 @@ export default function QueryConsole({ lessonSql = null, onLessonConsumed = () =
       </div>
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <MenuItem label="Columns">
+        <MenuItem size="md" label="Columns">
           {SCHEMA.map(([name, type]) => (
             <MenuDropdownItem key={name} onClick={() => insertAtCursor(name)} shortcut={type.toLowerCase()}>
               {name}
@@ -183,8 +183,8 @@ export default function QueryConsole({ lessonSql = null, onLessonConsumed = () =
         {CANNED.map((q) => (
           <Button
             key={q.label}
-            tone="primary"
-            size="sm"
+            variant="secondary"
+            size="xs"
             disabled={status !== 'ready' || busy}
             onClick={() => {
               setQuery(q.sql)
@@ -197,8 +197,8 @@ export default function QueryConsole({ lessonSql = null, onLessonConsumed = () =
         {saved.map((s) => (
           <span key={s.sql} className="flex items-center">
             <Button
-              tone="primary"
-              size="sm"
+              variant="secondary"
+              size="xs"
               disabled={status !== 'ready' || busy}
               onClick={() => {
                 setQuery(s.sql)
@@ -207,7 +207,7 @@ export default function QueryConsole({ lessonSql = null, onLessonConsumed = () =
             >
               {s.name}
             </Button>
-            <Button tone="ghost" size="sm" iconOnly="x" aria-label={`Delete ${s.name}`} onClick={() => deleteSaved(s.sql)} />
+            <Button variant="ghost" size="xs" iconOnly="x" aria-label={`Delete ${s.name}`} onClick={() => deleteSaved(s.sql)} />
           </span>
         ))}
       </div>
@@ -228,10 +228,10 @@ export default function QueryConsole({ lessonSql = null, onLessonConsumed = () =
       </div>
 
       <div className="mt-2 mb-4 flex flex-wrap items-center gap-3">
-        <Button tone="primary" size="sm" disabled={status !== 'ready' || busy || !query.trim()} onClick={() => run(query)}>
+        <Button variant="secondary" size="xs" disabled={status !== 'ready' || busy || !query.trim()} onClick={() => run(query)}>
           {busy ? 'Running…' : 'Run query'}
         </Button>
-        <Button tone="primary" size="sm" disabled={!query.trim()} onClick={saveCurrent}>
+        <Button variant="secondary" size="xs" disabled={!query.trim()} onClick={saveCurrent}>
           Save query
         </Button>
         {result && !error && (

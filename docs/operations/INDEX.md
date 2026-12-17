@@ -31,6 +31,7 @@ Repo machinery — how the KOL packages get versioned, published, eyeballed, and
 | [[10-figma/INDEX\|10 — Figma]] | **Which Figma file holds what** — the KOL library, the family files, the rule that splits them, and how a family moves out. |
 | [[11-development-rules/INDEX\|11 — Development rules]] | **How code is written here** — no comments in code, a correction becomes a check that fails, and the rollout that puts both in force. |
 | [[12-archive/INDEX\|12 — Archive]] | **What left this machine** — every archive of `_local/retired/` with what is in it and where it is kept, and where files outside git live. |
+| [[13-new-showcase/INDEX\|13 — New showcase]] | **The small showcase** in `apps/showcase`: how a page is made, and his walk of the Tools parts. |
 
 ## Folder shape
 

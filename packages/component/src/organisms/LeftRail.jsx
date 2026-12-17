@@ -159,11 +159,11 @@ function Pages({ label = 'Pages', pages, onAddPage, onMovePage, onFind }) {
  * It sits 12 inside the canvas's rulers: the host sets `--kol-canvas-ruler` (EditorShell `docked rulers` does), unset 0.
  */
 export function RailPill({ name, onExpand, onMark, markRef, children }) {
-  const mark = <span className="inline-flex size-(--kol-size-lg) shrink-0 items-center justify-center rounded-[var(--kol-radius-4)] bg-accent-primary text-(--kol-accent-on-primary)"><IconLoader name="wave" size={16} /></span>
+  const mark = <span className="inline-flex size-(--kol-size-md) shrink-0 items-center justify-center rounded-[var(--kol-radius-4)] bg-accent-primary text-(--kol-accent-on-primary)"><IconLoader name="wave" size={16} /></span>
   return (
     <div className="pointer-events-none absolute top-[calc(var(--kol-canvas-ruler,0px)+--spacing(3))] bottom-3 left-[calc(var(--kol-canvas-ruler,0px)+--spacing(3))] z-10 flex flex-col items-start gap-2 *:pointer-events-auto" data-rail-pill-stack>
       <div className="kol-overlay-surface flex h-12 max-w-60 shrink-0 items-center gap-2 rounded-[var(--kol-radius-12)] bg-surface-secondary pr-3 pl-2" data-rail-pill>
-        {onMark ? <Button ref={markRef} tone="accent" size="lg" iconOnly="wave" aria-label="Main menu" aria-haspopup="menu" onClick={onMark} data-mark /> : <span className="flex" data-mark>{mark}</span>}
+        {onMark ? <Button ref={markRef} variant="accent" size="md" iconOnly="wave" aria-label="Main menu" aria-haspopup="menu" onClick={onMark} data-mark /> : <span className="flex" data-mark>{mark}</span>}
         <span className="kol-ui-row min-w-0 truncate text-surface-on-primary">{name}</span>
         <Button iconOnly="panel-left" aria-label="Expand" onClick={onExpand} className="size-4! shrink-0" />
       </div>

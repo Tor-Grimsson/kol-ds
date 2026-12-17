@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
-import ToggleCheckbox from '../atoms/ToggleCheckbox.jsx'
+import Checkbox from '../atoms/Checkbox.jsx'
 import OptionRow from '../molecules/OptionRow.jsx'
 import { ModalDialog } from '../molecules/Modal.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
@@ -74,11 +74,11 @@ function Window({ layer, engine, ParamList, onClose }) {
       width="var(--kol-window-effects-w)"
       footer={(
         <>
-          <ToggleCheckbox aria-label="Scale with Object" checked={scaled} onChange={setScaled} />
+          <Checkbox aria-label="Scale with Object" checked={scaled} onChange={setScaled} />
           <span className="kol-ui-label cursor-pointer text-surface-on-primary" onClick={() => setScaled(!scaled)}>Scale with Object</span>
           <span className="flex-1" />
           <span className="kol-ui-label text-surface-on-primary">Fill Opacity</span>
-          <Input size="sm" aria-label="Fill opacity" type="number" min={0} max={100} value={fill} className="w-18 shrink-0"
+          <Input size="xs" aria-label="Fill opacity" type="number" min={0} max={100} value={fill} className="w-18 shrink-0"
             onChange={(e) => { const v = Number(e.target.value); if (Number.isFinite(v)) patch({ effectsFillOpacity: Math.max(0, Math.min(100, v)) / 100 }) }} />
           <Button onClick={onClose}>Close</Button>
         </>
@@ -95,7 +95,7 @@ function Window({ layer, engine, ParamList, onClose }) {
                 <OptionRow key={id} size="xs" height={24} role="option" aria-selected={active} active={active} onClick={() => setSel(id)} data-effect-row={r.def.id} className="shrink-0"
                   leadingLabelled leading={(
                     <span onClick={(ev) => ev.stopPropagation()} className="inline-flex">
-                      <ToggleCheckbox aria-label={`${r.def.label} on`} checked={on} onChange={() => toggle(r)} />
+                      <Checkbox aria-label={`${r.def.label} on`} checked={on} onChange={() => toggle(r)} />
                     </span>
                   )}
                   label={r.def.label}

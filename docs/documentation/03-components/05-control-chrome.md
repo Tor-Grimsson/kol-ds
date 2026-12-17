@@ -26,7 +26,7 @@ related:
 
 # Control chrome — the button law
 
-Every KOL control that a user clicks, toggles, or types into wears the **same chrome as the Button**. One vocabulary, one size scale, one state model — so a Dropdown trigger, an Input, a ToggleSwitch, and a SegmentedToggle cell all read as members of one family instead of five bespoke looks. Established 2026-07-08 while root-causing the button-vanish bug (see [[04-diamond-tier|Button, diamond tier]]).
+Every KOL control that a user clicks, toggles, or types into wears the **same chrome as the Button**. One vocabulary, one size scale, one state model — so a Dropdown trigger, an Input, a Switch, and a SegmentedToggle cell all read as members of one family instead of five bespoke looks. Established 2026-07-08 while root-causing the button-vanish bug (see [[04-diamond-tier|Button, diamond tier]]).
 
 ## Variant set
 
@@ -35,7 +35,7 @@ Two **structural** variants carry the hierarchy; the rest are **role** variants 
 | Variant | Rest | Role |
 |---|---|---|
 | **primary** | filled `surface-secondary` | The default. Daily chrome. |
-| **outline** | transparent + `border-oq-08` | Always secondary to primary. Bordered, no fill. **One outline border across every control** — Button, Input/ViewToggle (`kol-control--outline`), ToggleSwitch outline, IconFrame outline, the segmented toggle's shell and dividers — opaque 8%, the system's hairline (user ruling 2026-08-26; was oq-16, and the segmented strip ran fg-04). Opaque, never fg: a translucent border doubles where two controls touch. |
+| **outline** | transparent + `border-oq-08` | Always secondary to primary. Bordered, no fill. **One outline border across every control** — Button, Input/ViewToggle (`kol-control--outline`), Switch outline, IconFrame outline, the segmented toggle's shell and dividers — opaque 8%, the system's hairline (user ruling 2026-08-26; was oq-16, and the segmented strip ran fg-04). Opaque, never fg: a translucent border doubles where two controls touch. |
 | **ghost** | transparent, text `oq-48` | Quiet chrome — icon toolbars, clickable plies, text actions. Pairs with `quiet`/`pressed`. |
 | **nav** | transparent, text `oq-64` | The chrome step, one step brighter than ghost. Added to Button's map 2026-08-01 — `.kol-btn-nav` had existed in the theme with **no component able to emit it**, so every call site wanting this weight hand-wrote `text-fg-64` instead. That orphan is the direct cause of the four-container header. |
 | **secondary** | inverted ink | High-emphasis inversion (rare). |
@@ -135,7 +135,7 @@ Plus: a `:focus-visible` ring everywhere (2px `--kol-focus-ring`, offset 2), kol
 | **Button** | The origin. Emits `kol-btn kol-btn-{variant} kol-btn-{size}` (+ `kol-btn-icon` when iconOnly — was an inline style, which beat every consumer display utility; chrome is layered CSS now, so `lg:hidden` et al. stay sovereign, brief-2.0 defect 1). |
 | **Dropdown** | Trigger emits the `kol-btn` classes (inline-style chrome gone); open state fuses with the panel. Aliases: default/subtle→primary, minimal→outline. |
 | **Input / Textarea** | `.kol-control` chrome; `ghost`→`outline` alias. |
-| **ToggleSwitch** | Bare by default; optional primary/outline shells at button geometry; track scales; on = inverted ink. |
+| **Switch** | Bare by default; optional primary/outline shells at button geometry; track scales; on = inverted ink. |
 | **SegmentedToggle** | Cells padding-matched to the button size scale — heights pixel-identical (22/24/32/40). |
 | **Slider** | Exempt — a bare range row, not a pressable surface. One look, no variants (see [[01-inventory\|inventory]]). |
 
@@ -144,7 +144,7 @@ Plus: a `:focus-visible` ring everywhere (2px `--kol-focus-ring`, offset 2), kol
 **Every pressable control clears a 24×24 hit box; nothing gets a type floor (user ruling 2026-08-26 — `MobileTouchFloor`, filed off kol-website's mobile audit, which counted 100–430 sub-11px elements per brand page and 14–26px hit areas).**
 
 - **Type: no mobile step.** `kol-helper-10` / `kol-mono-10` and the 10.4px table header are the ruled chrome voice at every width. A floor would reflow every rail and table on phones for a class of text that is labels, not copy.
-- **Hit area: 24px** (WCAG 2.5.8 AA), reached **without moving the drawn size**. `sm`/`md`/`lg` (24/32/40) clear it on their drawn size, as does `.kol-seg-cell` (24). **`xs` (22) does not** — it was minted for instrument panels after this ruling was written and is a fine-pointer size; see [[../01-foundations/09-sizes|sizes]]. Two controls sat under it and were lifted in theme **0.51.0**: the bare `ToggleSwitch` (a 12px track in a 1px border — 14px) takes a `::before` extent, 24px tall, centred on the button; `Slider`'s range input (2px — the track was the whole target) is 24px tall with the 2px track centred inside it by the UA's `align-self: center` on the runnable track, thumb unchanged.
+- **Hit area: 24px** (WCAG 2.5.8 AA), reached **without moving the drawn size**. `sm`/`md`/`lg` (24/32/40) clear it on their drawn size, as does `.kol-seg-cell` (24). **`xs` (22) does not** — it was minted for instrument panels after this ruling was written and is a fine-pointer size; see [[../01-foundations/09-sizes|sizes]]. Two controls sat under it and were lifted in theme **0.51.0**: the bare `Switch` (a 12px track in a 1px border — 14px) takes a `::before` extent, 24px tall, centred on the button; `Slider`'s range input (2px — the track was the whole target) is 24px tall with the 2px track centred inside it by the UA's `align-self: center` on the runnable track, thumb unchanged.
 - **Not the DS's:** a consumer's own 16px table buttons and 12px-tall links. The same rule applies there — extend the hit box, never the glyph.
 
 ## Icon box
@@ -322,7 +322,7 @@ Three deliberately distinct dropdown-ish triggers — do not merge, pick by cont
 | tone | background | ink | hover · press |
 |---|---|---|---|
 | `sunken` | `surface-sunken`, solid — below the page | `fg-96` | + `fg-04` · + `fg-08` (layered over the well) |
-| `secondary` | **`surface-primary`**, solid — the page's own color (not `surface-secondary`) | `surface-on-primary` | `oq-08` · `oq-16` |
+| `secondary` | **`surface-primary`**, solid — the page's own color (not `surface-secondary`) | `surface-on-primary` | + 4% ink · + 8% ink; a Button keeps its fill and shows an `fg-16` border |
 | `primary` | the field fill (`--kol-ui-field`), see-through: the ink at 4 to 8 % — the default's look (not `surface-primary`) | `surface-on-primary` | `ui-field-hover` · `ui-field-strong` |
 | `inverted` | `surface-on-primary`, solid — the text color as fill, in Kolbox too | `surface-primary` (weight 500 on a Button) | `oq-inverse-40` · `oq-inverse-48`; on `variant="float"` the same fill at `--kol-app-hover-opacity`, pressed at `--kol-app-press-scale` |
 | `accent` (Button, ButtonSplit) | `accent-primary`, solid — the theme's colour | `accent-on-primary` | `accent-primary-strong` |
@@ -343,7 +343,8 @@ A tone is a bundle of **`--kol-tone-*` custom properties** — rest, hover, pres
 
 `tone="sunken"` is a well — a plate **below** its plane. It resolves through
 `--kol-surface-sunken`, which points at `oq-ab-inverse-96` in light and
-`oq-ab-96` in dark, so it is darker than the page on **both** themes.
+`oq-ab-96` in dark, so it is darker than the page on **both** themes. In kolbox
+it is `#161616` in dark and `#eeeeee` in light.
 
 Carried by `Dropdown` (trigger and panel), `ViewToggle`, `IconFrame`,
 `ThemeToggle`, `Button`, `.kol-control` and `.kol-expand` — one value across the

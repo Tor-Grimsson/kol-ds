@@ -2,65 +2,37 @@ import { useEffect, useRef, useState } from 'react'
 import { toneClass } from '../utilities/tone.js'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { glyphSize } from '../hooks/glyphLadders.js'
+import Input from '../atoms/Input.jsx'
 import Kbd from '../atoms/Kbd.jsx'
+import ButtonBase from '../atoms/ButtonBase.jsx'
 
 /**
- * SearchInput — controlled search field on the .kol-control shell. The
- * search-flavored sibling of Input (same variant/size chrome + inner-input
- * treatment), standalone because atoms can't nest atoms. Leading search
- * icon, then two mutually exclusive trailing affordances: a caller-authored
- * shortcut kbd chip while the value is empty, a clear × while it isn't.
+ * SearchInput — The field you search with.
  *
- * `expanding` is the third body plan (after the shell and `bare`): a round
- * icon-button pill that animates open into an inline field — the /work
- * navbar pattern, extracted from kol-content's WorkViewToggle (2026-07-15).
- * `open` is controllable so a parent can choreograph siblings around it
- * (collapse a toggle, reveal a close button); uncontrolled works too.
- * Escape reports `onOpenChange(false)` — clearing on close stays the
- * parent's call.
- *
- * Always controlled (`value` defaults to ''). Controlled + no onChange =
- * deliberate display-only → readOnly, same convention as Input. Extra props
- * (onKeyDown, autoFocus, role, aria-*) spread onto the inner <input> —
- * ShellSearchOverlay drives its combobox wiring through that seam.
- *
- * `type="search"` for semantics (searchbox role, mobile "search" enter key);
- * the native WebKit cancel button is hidden so the × stays the only clear
- * affordance.
- *
- * @param {string}   value        controlled value
- * @param {Function} onChange     (event) => void — input change
- * @param {string}   placeholder  placeholder text
- * @param {Function} onClear      () => void — trailing × click; × renders only when set and value is non-empty
- * @param {string}   shortcutHint caller-authored kbd chip (e.g. "⌘K"); shown while the value is empty
- * @param {Function} onFocus      (event) => void — input focus
- * @param {string}   size         'xs' | 'sm' | 'md' — kol-control size + matched mono type class (xs = the panel step, 2026-09-01)
- * @param {string}   variant      'filled' | 'ghost' | 'outline' — kol-control variant, same chrome as Input (ignored when bare/expanding)
- * @param {string}   tone         'default' | 'inverse' — the dark chip for a washed plane (ControlToneInverse, 2026-08-27); on the expanding pill it is the OPEN fill
- * @param {boolean}  bare         borderless inline field for overlay panels (full width, no shell chrome; keeps icon/clear/chip slots)
- * @param {boolean}  expanding    round icon-button pill that animates open into an inline field
- * @param {boolean}  open         (expanding) controlled open state; omit for internal state
- * @param {Function} onOpenChange (expanding) (bool) => void — trigger click / Escape
- * @param {number}   expandedWidth (expanding) open pill width in px (default 280)
- * @param {string}   triggerLabel (expanding) aria-label on the icon trigger (default 'Open search')
- * @param {Function} [onBack]     a drill-in's way back: the leading search glyph becomes a back arrow IN THE SAME
- *                                SLOT, so the field never moves (CommandOverlay's second layer — user 2026-10-18:
- *                                *"why would the back move the input?!"*)
- * @param {string}   [backLabel]  the back arrow's aria-label (default `Back`)
- * @param {string}   className    extra classes on the shell
+ * @param {string}     [value='']               the text
+ * @param {Function}   [onChange]               called with the event on every key; without it the field only opens something, through `onClick`
+ * @param {Function}   [onClear]                shows an x while there is text, and is called by it
+ * @param {string}     [placeholder='Search…']  the words shown while it is empty
+ * @param {'xs'|'md'}  [size='xs']              24 for menus, windows and rails; 32 for the main search of a page
+ * @param {string}     [shortcutHint]           a shortcut shown at the end while it is empty, such as ⌘K
+ * @param {Function}   [onBack]                 puts a back arrow where the search icon is
+ * @param {string}     [backLabel='Back']       the name of the back arrow
+ * @param {boolean}    [expanding=false]        an icon button that opens into the field
+ * @param {boolean}    [open]                   open or not, when `expanding`
+ * @param {Function}   [onOpenChange]           `(open) => void`, when `expanding`
+ * @param {number}     [expandedWidth=280]      the width when open
+ * @param {string}     [triggerLabel='Open search']  the name of the icon button
+ * @param {string}     [className]              extra classes
  */
-
 export default function SearchInput({
   value = '',
   onChange,
   placeholder = 'Search…',
   onClear,
   shortcutHint,
-  onFocus,
-  size = 'md',
-  variant,
+  size = 'xs',
+  text = true,
   tone = 'default',
-  bare = false,
   expanding = false,
   open,
   onOpenChange,
@@ -85,7 +57,7 @@ export default function SearchInput({
     if (expanding && isOpen) inputRef.current?.focus()
   }, [expanding, isOpen])
 
-  const square = `var(--kol-btn-h, var(--kol-size-${['xs', 'sm', 'md', 'lg'].includes(size) ? size : 'md'}))`
+  const square = `var(--kol-btn-h, var(--kol-size-${['xs', 'sm', 'md', 'lg'].includes(size) ? size : 'xs'}))`
   const fieldH = fieldHeight ?? square
 
   const [glyphIn, setGlyphIn] = useState(!open)
@@ -113,20 +85,19 @@ export default function SearchInput({
     return (
       <div
         ref={shellRef}
-        className={`kol-expand flex items-center rounded-[var(--kol-expand-r,9999px)] ${isOpen ? `kol-expand--open ${toneClass(tone)}` : ''} ${className}`.replace(/\s+/g, ' ').trim()}
+        className={`kol-expand ${size === 'md' || size === 'lg' ? 'kol-expand--md' : ''} flex items-center rounded-[var(--kol-expand-r,9999px)] ${isOpen ? `kol-expand--open ${toneClass(tone)}` : ''} ${className}`.replace(/\s+/g, ' ').trim()}
         style={{ height: isOpen ? fieldH : square, width: isOpen ? expandedWidth : square }}
       >
         {glyphIn && !isOpen && (
-          <button
-            type="button"
-            className="kol-expand-trigger flex items-center justify-center rounded-[var(--kol-expand-trigger-r,9999px)] text-auto flex-shrink-0 border border-transparent transition-colors hover:border-ui-line"
+          <ButtonBase
+            className="kol-expand-trigger flex items-center justify-center rounded-[var(--kol-expand-trigger-r,9999px)] flex-shrink-0 border-0 transition-colors"
             style={{ width: square, height: square }}
             onClick={() => setOpen(true)}
             aria-label={triggerLabel}
             aria-expanded={false}
           >
             <IconLoader name="search" size={iconSize ?? glyphSize(size, true)} />
-          </button>
+          </ButtonBase>
         )}
         {isOpen && (
           <input
@@ -145,68 +116,27 @@ export default function SearchInput({
       </div>
     )
   }
-  const shellCls = [
-    bare
-      ? `kol-control--bare kol-control-${size} flex w-full border border-transparent gap-2`
-      : `kol-control${variant ? ` kol-control--${variant}` : ''} kol-control-${size} gap-2${toneClass(tone) ? ` ${toneClass(tone)}` : ''}`,
-    'items-center cursor-text',
-    className,
-  ].filter(Boolean).join(' ')
-
-  const heightCls = 'h-lh'
-
-  const inputCls = [
-    'min-w-0 flex-1 bg-transparent border-none outline-none text-auto',
-    'appearance-none [&::-webkit-search-cancel-button]:hidden',
-    heightCls,
-  ].join(' ')
-
+  const main = size === 'md' || size === 'lg'
   return (
-    <label className={shellCls}>
-      {onBack ? (
-        <button
-          type="button"
-          aria-label={backLabel}
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={onBack}
-          className={`flex items-center shrink-0 cursor-pointer transition-colors ${bare ? 'text-oq-48 hover:text-oq-96' : 'text-auto opacity-50 hover:opacity-100'}`}
-        >
-          <IconLoader name="arrow-left" size={iconSize ?? glyphSize(size)} />
-        </button>
-      ) : (
-        <span
-          aria-hidden="true"
-          className={`kol-search-input-glyph flex items-center shrink-0 ${bare ? 'text-oq-48' : 'text-auto opacity-50'}`}
-        >
-          <IconLoader name="search" size={iconSize ?? glyphSize(size)} />
-        </span>
+    <Input
+      type="search"
+      text={text}
+      size={main ? 'md' : 'xs'}
+      preset={main ? 'rail' : undefined}
+      tone={tone}
+      value={value ?? ''}
+      onChange={onChange}
+      placeholder={placeholder}
+      onClear={onClear}
+      iconLeft={onBack ? undefined : 'search'}
+      slotLeft={onBack && (
+        <ButtonBase aria-label={backLabel} onMouseDown={(e) => e.preventDefault()} onClick={onBack} className="flex shrink-0 items-center text-oq-64 transition-colors [--kol-press-hover-fg:var(--kol-oq-96)]">
+          <IconLoader name="arrow-left" size={16} />
+        </ButtonBase>
       )}
-      <input
-        type="search"
-        value={value ?? ''}
-        onChange={onChange}
-        readOnly={!onChange || undefined}
-        onFocus={onFocus}
-        placeholder={placeholder}
-        spellCheck={false}
-        className={inputCls}
-        {...inputProps}
-      />
-      {onClear && value ? (
-        <button
-          type="button"
-          aria-label="Clear"
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={onClear}
-          className="inline-flex items-center justify-center shrink-0 cursor-pointer text-oq-48 hover:text-oq-96 transition-colors"
-        >
-          <IconLoader name="x" size={12} />
-        </button>
-      ) : shortcutHint ? (
-        shortcutHint.startsWith('⌘')
-          ? <Kbd size="sm" icon="command">{shortcutHint.slice(1)}</Kbd>
-          : <Kbd size="sm">{shortcutHint}</Kbd>
-      ) : null}
-    </label>
+      slotRight={shortcutHint && !value && (shortcutHint.startsWith('⌘') ? <Kbd size="sm" icon="command">{shortcutHint.slice(1)}</Kbd> : <Kbd size="sm">{shortcutHint}</Kbd>)}
+      className={`kol-search-field${inputProps.onClick && !onChange ? ' cursor-pointer [&_input]:cursor-pointer' : ''} ${className}`.trim()}
+      {...inputProps}
+    />
   )
 }

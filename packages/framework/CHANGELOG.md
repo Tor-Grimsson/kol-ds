@@ -1,6 +1,28 @@
 # @kolkrabbi/kol-framework
 
-## Unreleased — 2026-12-15
+## 0.90.0 — 2026-12-17
+
+- ThemeToggle defaults to `xs`.
+- `LinkPreview`: a row card (`variant: 'row'`: picture left, words right) and `bounds` to keep the card inside a box; the upright card is 240 wide.
+- Selected text is a soft blue and keeps its ink.
+- `MarkdownBody variant="workshop"` draws the workshop styles; it drew `docs`.
+- ThemeToggle defaults to `sm`, 24 high as before. Needs kol-component 0.456.0 and kol-theme 0.297.0.
+- `LinkPreview` takes `links`, a selector for the links it follows. Its card has 12 corners and no border.
+
+## 0.89.0 — 2026-12-16
+
+- `CursorTrail` reads `--kol-color-white` (was `--kol-color-absolute-white`, now a deprecated alias in kol-theme); no colour changes.
+
+## 0.88.0 — 2026-12-16
+
+- **BREAKING: `kol-brand-color.css` is gone** (plan-2026-12-16-colour-tokens 4.2): load `@kolkrabbi/kol-brand/kol-brand-color.css` with its `kol-color-ramps.css` instead.
+
+## 0.87.0 — 2026-12-16
+
+- `kol-brand-color.css` sets no accent (plan-2026-12-16-colour-tokens 1.2): the yellow `--kol-accent-primary`, its blue ink and strong step, and the red `--kol-accent-secondary` and its ink are gone, so an app with the brand layer draws its theme's accent. Yellow stays a brand colour in the ramps.
+- **`kol-brand-color.css` is leaving** (plan-2026-12-16-colour-tokens 4.2): marked `@deprecated 2026-12-16`; it still ships, and goes to kol-branding's `kol-brand` with the brand ramps (tickets `BrandColoursHome-branding`, `ColourOwnSwatches-fxr`, `ColourOwnValues-website`).
+
+## 0.86.0 — 2026-12-16
 
 - The `.kol-embla*` and `.kol-featured-carousel.is-full` rules left `kol-framework.css` for kol-theme (ticket CarouselRulesInTheme). The kol-theme floor is `>=0.290.0`, the version that carries them: bump kol-theme with kol-framework, or the carousels lose their look.
 

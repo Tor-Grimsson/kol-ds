@@ -1065,12 +1065,6 @@
       "type": "—",
       "def": "—",
       "desc": ""
-    },
-    {
-      "prop": "accent",
-      "type": "—",
-      "def": "—",
-      "desc": ""
     }
   ],
   "CloseButton": [
@@ -1679,12 +1673,6 @@
       "desc": ""
     },
     {
-      "prop": "inverse",
-      "type": "—",
-      "def": "false",
-      "desc": ""
-    },
-    {
       "prop": "height",
       "type": "—",
       "def": "16",
@@ -1923,12 +1911,6 @@
       "desc": ""
     },
     {
-      "prop": "accent",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
       "prop": "color",
       "type": "—",
       "def": "—",
@@ -2050,12 +2032,6 @@
     },
     {
       "prop": "title",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "accent",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -3645,12 +3621,6 @@
       "type": "—",
       "def": "—",
       "desc": ""
-    },
-    {
-      "prop": "accent",
-      "type": "—",
-      "def": "—",
-      "desc": ""
     }
   ],
   "KbdKeys": [
@@ -3726,12 +3696,6 @@
     },
     {
       "prop": "children",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "accent",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -4198,12 +4162,6 @@
       "prop": "list",
       "type": "—",
       "def": "false",
-      "desc": ""
-    },
-    {
-      "prop": "accent",
-      "type": "—",
-      "def": "—",
       "desc": ""
     },
     {
@@ -5147,12 +5105,6 @@
       "type": "—",
       "def": "—",
       "desc": ""
-    },
-    {
-      "prop": "accent",
-      "type": "—",
-      "def": "—",
-      "desc": ""
     }
   ],
   "OptionRow": [
@@ -5607,12 +5559,6 @@
       "desc": ""
     },
     {
-      "prop": "accent",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
       "prop": "aria-label",
       "type": "—",
       "def": "—",
@@ -5664,12 +5610,6 @@
     },
     {
       "prop": "hint",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "accent",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -5887,12 +5827,6 @@
       "type": "—",
       "def": "—",
       "desc": ""
-    },
-    {
-      "prop": "accent",
-      "type": "—",
-      "def": "—",
-      "desc": ""
     }
   ],
   "BezierPathEditor": [
@@ -5940,12 +5874,6 @@
     },
     {
       "prop": "onChange",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "accent",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -6002,12 +5930,6 @@
     },
     {
       "prop": "cursor",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "accent",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -6526,12 +6448,6 @@
     },
     {
       "prop": "onAdd",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "accent",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -8363,12 +8279,6 @@
       "desc": ""
     },
     {
-      "prop": "accent",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
       "prop": "check",
       "type": "—",
       "def": "—",
@@ -8760,12 +8670,6 @@
     },
     {
       "prop": "rootClassName",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "accent",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -9729,12 +9633,6 @@
       "desc": ""
     },
     {
-      "prop": "accent",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
       "prop": "aria-label",
       "type": "—",
       "def": "—",
@@ -10243,12 +10141,6 @@
       "type": "—",
       "def": "—",
       "desc": ""
-    },
-    {
-      "prop": "accent",
-      "type": "—",
-      "def": "—",
-      "desc": ""
     }
   ],
   "EyedropPick": [
@@ -10408,12 +10300,6 @@
     },
     {
       "prop": "onTabDragStart",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "accent",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -10638,12 +10524,6 @@
     },
     {
       "prop": "style",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "accent",
       "type": "—",
       "def": "—",
       "desc": ""
@@ -13716,12 +13596,6 @@
     },
     {
       "prop": "tone",
-      "type": "—",
-      "def": "—",
-      "desc": ""
-    },
-    {
-      "prop": "accent",
       "type": "—",
       "def": "—",
       "desc": ""

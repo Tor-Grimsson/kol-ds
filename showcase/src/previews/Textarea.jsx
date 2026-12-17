@@ -5,14 +5,14 @@ export const stage = 'md'
 export const variants = ['filled', 'outline']
 export const sizes = ['sm', 'md', 'lg', 'xs']
 
-export default function TextareaPreview({ variant = 'filled', size = 'sm' }) {
+export default function TextareaPreview({ variant = 'filled', size = 'xs' }) {
   return <Textarea variant={variant} size={size} placeholder={variant} />
 }
 
 export function Card() {
   return (
     <div className="w-full max-w-xs">
-      <Textarea variant="filled" size="sm" placeholder="Textarea" />
+      <Textarea variant="filled" size="xs" placeholder="Textarea" />
     </div>
   )
 }

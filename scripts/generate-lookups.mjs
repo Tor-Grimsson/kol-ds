@@ -93,46 +93,46 @@ ${related.map((r) => `  - "${r}"`).join('\n')}
 
 const base = theme('kol-base-tokens.css')
 const color = theme('kol-color.css')
-const brand = readFileSync(join(root, 'packages/framework/kol-brand-color.css'), 'utf8')
+const bases = theme('kol-color-bases.css')
+
+const baseHex = {}
+for (const m of bases.matchAll(/(--kol-base-[\w-]+):\s*(#[0-9a-f]{6})/g)) baseHex[m[1]] = m[2]
 
 const light = blockVars(base, ':root,\n:is([data-theme="light"], .light)')
+const resolveColour = (v) => {
+  for (let i = 0; i < 4; i++) v = v.replace(/var\((--kol-(?:base|neutral|color-ab|color)-[\w-]+)\)/g, (all, k) => baseHex[k] ?? light[k] ?? all)
+  return v
+}
 const dark = blockVars(base, ':is([data-theme="dark"], .dark)')
 const surfaces = need(
   Object.keys(light).filter((k) => k.startsWith('--kol-surface-')),
   'surface tokens',
-).map((k) => [`\`${k}\``, `\`${dark[k] ?? light[k]}\``, `\`${light[k]}\``])
+).map((k) => [`\`${k}\``, `\`${resolveColour(dark[k] ?? light[k])}\``, `\`${resolveColour(light[k])}\``])
 
 const ab = need(
   Object.entries(light).filter(([k]) => k.startsWith('--kol-color-ab-')),
   'absolute colours',
-).map(([k, v]) => [`\`${k}\``, `\`${v}\``, 'theme-invariant'])
+).map(([k, v]) => [`\`${k}\``, `\`${resolveColour(v)}\``, 'theme-invariant'])
 
 const uiRoot = blockVars(color, ':root {')
 const uiDark = blockVars(base, ':root[data-theme="dark"],\n:root.dark,\n.dark')
 const uiState = need(
   Object.keys(uiRoot).filter((k) => k.startsWith('--ui-')),
   'ui-state tokens',
-).map((k) => [`\`${k}\``, `\`${uiDark[k] ?? '—'}\``, `\`${uiRoot[k]}\``])
-
-const ramps = {}
-for (const m of brand.matchAll(/--kol-color-(\w+)-(\d00):\s*(#[0-9A-Fa-f]{6})/g)) {
-  ;(ramps[m[1]] ??= {})[m[2]] = m[3]
-}
-const rampNames = need(Object.keys(ramps), 'brand ramps')
-const rampRows = ['100', '200', '300', '400', '500'].map((stop) => [
-  stop, ...rampNames.map((n) => (ramps[n][stop] ? `\`${ramps[n][stop]}\`` : '—')),
-])
+).map((k) => [`\`${k}\``, `\`${uiDark[k] ?? '—'}\``, `\`${resolveColour(uiRoot[k])}\``])
 
 const accents = need(
-  Object.entries(blockVars(brand, ':root {\n  --kol-accent-primary')).filter(([k]) => k.startsWith('--kol-accent-')),
+  Object.entries(blockVars(color, ':root {')).filter(([k]) => k.startsWith('--kol-accent-')),
   'accent tokens',
-).map(([k, v]) => [`\`${k}\``, `\`${v}\``])
+).map(([k, v]) => [`\`${k}\``, `\`${resolveColour(v)}\``])
+
+const baseRows = need(Object.entries(baseHex), 'base colours').map(([k, v]) => [`\`${k}\``, `\`${v}\``])
 
 out('11-color-lookup.md', fm('11-color-lookup.md',
   'Color lookup', 'Every color value in the system',
   ['color-lookup', 'colors-lookup', 'color-values'],
   ['[[02-color|color]]', '[[10-opacity|opacity]]', '[[01-tokens|tokens]]'],
-  ['packages/theme/kol-base-tokens.css', 'packages/theme/kol-color.css', 'packages/framework/kol-brand-color.css'],
+  ['packages/theme/kol-color-bases.css', 'packages/theme/kol-base-tokens.css', 'packages/theme/kol-color.css'],
   ['domain/tokens', 'domain/color'],
 ) + `
 # Color lookup
@@ -152,20 +152,21 @@ theme's own near-white and near-black.
 
 ${table(['Token', 'Value', 'Flips?'], ab)}
 
+## Bases
+
+Every theme colour names one of these (\`kol-color-bases.css\`).
+
+${table(['Token', 'Value'], baseRows)}
+
 ## Accents
 
-Bound by \`kol-brand-color.css\`. Without it the DS is brand-neutral and the
-accent falls back to surface ink.
+The default theme's one accent, in \`kol-color.css\`.
 
 ${table(['Token', 'Resolves to'], accents)}
 
 ## State
 
 ${table(['Token', 'Dark', 'Light'], uiState)}
-
-## Ramps
-
-${table(['Stop', ...rampNames.map((n) => n[0].toUpperCase() + n.slice(1))], rampRows)}
 `)
 
 const typo = theme('kol-typography.css')

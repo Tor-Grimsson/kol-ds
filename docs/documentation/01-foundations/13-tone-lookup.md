@@ -3,7 +3,7 @@ title: Tone lookup
 type: reference
 status: canonical
 created: 2026-09-26
-updated: 2026-12-08
+updated: 2026-12-16
 verified: 2026-09-26
 description: The seven control tones, ordered by depth
 aliases:
@@ -42,11 +42,11 @@ tone `secondary` paints `surface-primary`.
 
 | Tone | Fill | Dark | Light | Ink |
 |---|---|---|---|---|
-| `kol-tone-sunken` | `var(--kol-surface-sunken)` | `var(--kol-oq-ab-96)` | `var(--kol-oq-ab-100)` | `var(--kol-fg-scream)` |
-| `kol-tone-secondary` | `var(--kol-surface-primary)` | `#121215` | `#fafafa` | `var(--kol-surface-on-primary)` |
+| `kol-tone-sunken` | `var(--kol-surface-sunken)` | `var(--kol-oq-ab-96)` | `var(--kol-surface-ab-split)` | `var(--kol-fg-scream)` |
+| `kol-tone-secondary` | `var(--kol-surface-primary)` | `var(--kol-base-default-grey-184)` | `var(--kol-base-default-grey-985)` | `var(--kol-surface-on-primary)` |
 | `kol-tone-primary` | `var(--kol-ui-field)` | — | — | `var(--kol-surface-on-primary)` |
 | `kol-tone-grey` | `var(--kol-ui-field-hover)` | — | — | `var(--kol-surface-on-primary)` |
-| `kol-tone-inverted` | `var(--kol-surface-on-primary)` | `#fafafa` | `#121215` | `var(--kol-surface-primary)` |
+| `kol-tone-inverted` | `var(--kol-surface-on-primary)` | `var(--kol-base-default-grey-985)` | `var(--kol-base-default-grey-184)` | `var(--kol-surface-primary)` |
 
 ## Unfilled
 

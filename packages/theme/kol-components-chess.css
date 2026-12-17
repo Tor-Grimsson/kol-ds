@@ -68,7 +68,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-color: color-mix(in srgb, var(--kol-color-yellow-400) 40%, transparent);
+  background-color: color-mix(in srgb, var(--kol-palette-yellow) 40%, transparent);
   pointer-events: none;
   z-index: 1;
 }
@@ -81,7 +81,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-color: color-mix(in srgb, var(--kol-color-yellow-400) 55%, transparent);
+  background-color: color-mix(in srgb, var(--kol-palette-yellow) 55%, transparent);
   pointer-events: none;
   z-index: 1;
 }
@@ -94,7 +94,7 @@
   width: 28%;
   height: 28%;
   border-radius: var(--kol-radius-full);
-  background-color: color-mix(in srgb, var(--kol-color-yellow-400) 70%, transparent);
+  background-color: color-mix(in srgb, var(--kol-palette-yellow) 70%, transparent);
   pointer-events: none;
   z-index: 2;
 }
@@ -103,19 +103,19 @@
   content: '';
   position: absolute;
   inset: 6%;
-  border: 3px solid color-mix(in srgb, var(--kol-color-yellow-400) 70%, transparent);
+  border: 3px solid color-mix(in srgb, var(--kol-palette-yellow) 70%, transparent);
   border-radius: var(--kol-radius-full);
   pointer-events: none;
   z-index: 11;
 }
 
 .chess-palette--armed {
-  background-color: color-mix(in srgb, var(--kol-color-yellow-400) 35%, transparent);
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--kol-color-yellow-400) 90%, transparent);
+  background-color: color-mix(in srgb, var(--kol-palette-yellow) 35%, transparent);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--kol-palette-yellow) 90%, transparent);
 }
 
 .kol-btn.chess-notation-sideline {
-  color: color-mix(in srgb, var(--kol-color-yellow-500) 72%, var(--kol-surface-on-primary));
+  color: color-mix(in srgb, var(--kol-palette-yellow) 72%, var(--kol-surface-on-primary));
 }
 
 .board-playback {
@@ -208,7 +208,7 @@
 }
 
 .board-playback__title {
-  font-family: var(--kol-font-family-sans-narrow);
+  font-family: var(--kol-font-family-sans-semicondensed);
   font-size: var(--kol-ramp-size-t2);
   letter-spacing: 0.06em;
   margin: 6px 0 4px;
@@ -302,7 +302,7 @@
 }
 
 .board-playback__avatar-name {
-  font-family: var(--kol-font-family-sans-narrow);
+  font-family: var(--kol-font-family-sans-semicondensed);
   font-size: var(--kol-ramp-size-t5);
   letter-spacing: 0.06em;
 }
@@ -418,7 +418,7 @@
 }
 
 .chess-hero-metric__value {
-  font-family: var(--kol-font-family-sans-narrow);
+  font-family: var(--kol-font-family-sans-semicondensed);
   font-size: var(--kol-ramp-size-h5);
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -479,7 +479,7 @@
 }
 
 .chess-hero__title {
-  font-family: var(--kol-font-family-sans-narrow);
+  font-family: var(--kol-font-family-sans-semicondensed);
   font-size: var(--kol-ramp-size-t4);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -494,7 +494,7 @@
 }
 
 .chess-hero__value {
-  font-family: var(--kol-font-family-sans-narrow);
+  font-family: var(--kol-font-family-sans-semicondensed);
   font-size: var(--kol-ramp-size-h4);
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -609,7 +609,7 @@
 }
 
 .chess-hero__side-value {
-  font-family: var(--kol-font-family-sans-narrow);
+  font-family: var(--kol-font-family-sans-semicondensed);
   font-size: var(--kol-ramp-size-h6);
   font-weight: 600;
   letter-spacing: -0.02em;

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
+import SearchInput from '../molecules/SearchInput.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import NavRow from '../molecules/NavRow.jsx'
 import RailHeader from '../molecules/RailHeader.jsx'
@@ -52,7 +53,7 @@ export default function RailModules({ modules, rows, caseHp, totalHp, defs = {},
 
   const search = (
     <div className="px-4 pb-3">
-      <Input size="sm" iconLeft="search" placeholder="Search…" value={searchText} onChange={(e) => setSearchText(e.target.value)} />
+      <SearchInput placeholder="Search…" value={searchText} onChange={(e) => setSearchText(e.target.value)} />
     </div>
   )
 
@@ -76,7 +77,7 @@ export default function RailModules({ modules, rows, caseHp, totalHp, defs = {},
                 {list.map(([type, def]) => {
                   const row = roomFor(def)
                   return <RowAction key={type} label={def.label} count={`${def.hp}HP ${def.u}U`} space={row ? 'w-12' : 'w-18'}
-                    action={<Button tone="ghost" disabled={!row} onClick={() => row && onAddModule?.(type, row.id)}>{row ? 'Add' : 'No room'}</Button>} />
+                    action={<Button variant="ghost" disabled={!row} onClick={() => row && onAddModule?.(type, row.id)}>{row ? 'Add' : 'No room'}</Button>} />
                 })}
               </LabeledControlSection>
             )
@@ -107,7 +108,7 @@ export default function RailModules({ modules, rows, caseHp, totalHp, defs = {},
         {view === 'edit' && <>
           <LabeledControlSection variant="editor" label="Case">
             <LabeledControl horizontal label="Case">
-              <Input size="sm" value={String(caseHp)} suffix="HP" inputMode="numeric" aria-label="Case width" onCommit={(v) => onSetCaseHp?.(v)} />
+              <Input size="xs" value={String(caseHp)} suffix="HP" inputMode="numeric" aria-label="Case width" onCommit={(v) => onSetCaseHp?.(v)} />
             </LabeledControl>
             {rows?.map((row, i) => (
               <LabeledControl horizontal key={row.id} label={`Row ${i + 1}`}>

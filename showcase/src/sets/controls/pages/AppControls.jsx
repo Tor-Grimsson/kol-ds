@@ -30,18 +30,18 @@ export default function AppControls() {
     <div className="mt-8">
       <Specimen title="Button" ships="kol-component · Button">
         {['primary', 'outline', 'ghost'].map((tone) => (
-          <Button key={tone} tone={tone} size="sm">{tone}</Button>
+          <Button key={tone} tone={tone} size="xs">{tone}</Button>
         ))}
         {['nav', 'danger'].map((variant) => (
-          <Button key={variant} variant={variant} size="sm">{variant}</Button>
+          <Button key={variant} variant={variant} size="xs">{variant}</Button>
         ))}
-        <Button tone="primary" size="sm" iconLeft="play-solid">With icon</Button>
+        <Button variant="secondary" size="xs" iconLeft="play-solid">With icon</Button>
       </Specimen>
 
       <Specimen title="SegmentedToggle" ships="kol-component · SegmentedToggle">
         <TabsRow variant="track" choice fill={false} tabs={VIEWS} value={view} onChange={setView} />
-        <ButtonGroup layout="joined" variant="filled" value={view} onChange={setView} options={VIEWS} size="sm" />
-        <ButtonGroup layout="joined" variant="tonal" value={view} onChange={setView} options={VIEWS} size="sm" />
+        <ButtonGroup layout="joined" variant="filled" value={view} onChange={setView} options={VIEWS} size="xs" />
+        <ButtonGroup layout="joined" variant="tonal" value={view} onChange={setView} options={VIEWS} size="xs" />
       </Specimen>
 
       <Specimen title="Switch · Checkbox" ships="kol-component · ToggleSwitch · ToggleCheckbox">
@@ -60,11 +60,11 @@ export default function AppControls() {
       </Specimen>
 
       <Specimen title="Stepper · Dropdown · Input" ships="kol-component · Stepper · Dropdown · Input">
-        <Stepper value={n} onChange={(e) => setN(e.target.value)} min={0} max={10} size="sm" />
-        <Stepper value={wave} onChange={(e) => setWave(e.target.value)} options={['sine', 'tri', 'saw', 'sqr']} size="sm" />
-        <Stepper value={wave} onChange={(e) => setWave(e.target.value)} options={['sine', 'tri', 'saw', 'sqr']} size="sm" layout="inline" />
+        <Stepper value={n} onChange={(e) => setN(e.target.value)} min={0} max={10} size="xs" />
+        <Stepper value={wave} onChange={(e) => setWave(e.target.value)} options={['sine', 'tri', 'saw', 'sqr']} size="xs" />
+        <Stepper value={wave} onChange={(e) => setWave(e.target.value)} options={['sine', 'tri', 'saw', 'sqr']} size="xs" layout="inline" />
         {['primary', 'grey', 'outline'].map((variant) => (
-          <Dropdown key={variant} value={sort} onChange={setSort} variant={variant} size="sm" options={SORT} />
+          <Dropdown key={variant} value={sort} onChange={setSort} variant={variant} size="xs" options={SORT} />
         ))}
         <Input prefix="#" value={hex} onChange={(e) => setHex(e.target.value)} chars={6} />
       </Specimen>
@@ -84,7 +84,7 @@ export default function AppControls() {
         <div className="grid w-full max-w-lg grid-cols-2 gap-6">
           <LabeledControl label={`COLUMNS · ${n}`}><Slider min={1} max={32} value={n} onChange={setN} /></LabeledControl>
           <LabeledControl label="HEX" hint="6-char"><Input prefix="#" value={hex} onChange={(e) => setHex(e.target.value)} chars={6} /></LabeledControl>
-          <LabeledControl horizontal label="Sort"><Dropdown value={sort} onChange={setSort} variant="grey" size="sm" options={SORT} /></LabeledControl>
+          <LabeledControl horizontal label="Sort"><Dropdown value={sort} onChange={setSort} variant="grey" size="xs" options={SORT} /></LabeledControl>
           <LabeledControl horizontal label="Wave"><Stepper value={wave} onChange={(e) => setWave(e.target.value)} options={['sine', 'tri', 'saw', 'sqr']} size="xs" /></LabeledControl>
         </div>
       </Specimen>
@@ -105,7 +105,7 @@ export default function AppControls() {
           </LabeledControlSection>
           <LabeledControlSection label="Display" divided rowGap={1}>
             <SettingsRow label="Autoplay"><SettingsSwitch on={on} onChange={setOn} /></SettingsRow>
-            <SettingsRow label="Sort" align="fill"><Dropdown value={sort} onChange={setSort} variant="grey" size="sm" options={SORT} /></SettingsRow>
+            <SettingsRow label="Sort" align="fill"><Dropdown value={sort} onChange={setSort} variant="grey" size="xs" options={SORT} /></SettingsRow>
           </LabeledControlSection>
         </div>
       </Specimen>

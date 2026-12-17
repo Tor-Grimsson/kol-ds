@@ -3,14 +3,11 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
 import Input from '../atoms/Input.jsx'
 
 /**
- * PasswordInput — A password field with its reveal. `•••••••••••• 👁` (float-everything W3 row 39, 2026-11-04 — the
- * exploration's password field). An `Input type="password"` with the eye at its trailing edge (`eye-on` masked,
- * `eye-off` revealed; 16, oq-64 to oq-96): a press flips the type, the field keeps focus. Every Input prop passes
- * through — `error` is the message under it.
+ * PasswordInput — A password field with an eye that shows what was typed.
  *
- * @param {boolean} [revealed]      controlled reveal; omit for internal state
+ * @param {boolean}  [revealed]        shown or hidden, when you hold it; leave it out and the field keeps its own
  * @param {Function} [onRevealChange]  `(revealed) => void`
- * @param {string} [revealLabel]    the eye's aria-label (default `Show password` / `Hide password`)
+ * @param {string}   [revealLabel]     the name of the eye; `Show password` or `Hide password` when left out
  */
 export default function PasswordInput({ revealed, onRevealChange, revealLabel, ...rest }) {
   const [own, setOwn] = useState(false)

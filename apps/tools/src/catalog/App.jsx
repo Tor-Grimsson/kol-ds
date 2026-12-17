@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ActionButton, SizeOrDownload, ToggleCheckbox, VariantsControl } from '@kolkrabbi/kol-component'
+import { ActionButton, SizeOrDownload, Checkbox, VariantsControl } from '@kolkrabbi/kol-component'
 import { CatalogPage } from '@kolkrabbi/kol-shell'
 
 const KINDS = ['deck', 'note', 'image', 'video']
@@ -42,12 +42,12 @@ const APP_SLOTS = { download: noop, verbs: { rename: noop, duplicate: noop, remo
 const stop = (e) => e.stopPropagation()
 const fileSlots = (it, selected, toggle) => ({
   control: <ActionButton chrome="media" icon="download" confirmIcon="check" label="Download" confirmLabel="Downloaded" onAction={noop} />,
-  controlStart: <ToggleCheckbox variant="media" checked={selected} onChange={toggle} onClick={stop} aria-label={`Select ${it.title}`} />,
+  controlStart: <Checkbox variant="media" checked={selected} onChange={toggle} onClick={stop} aria-label={`Select ${it.title}`} />,
   size: <SizeOrDownload href="#">{it.size}</SizeOrDownload>,
   actions: (
     <div className="flex h-full flex-col items-center justify-between" onClick={stop}>
-      <ActionButton chrome="inline" size="sm" icon="copy" confirmIcon="check" label="Copy URL" confirmLabel="Copied" onAction={noop} />
-      <ActionButton chrome="inline" size="sm" icon="trash" confirmIcon="check" label="Delete" confirmLabel="Deleted" onAction={noop} />
+      <ActionButton chrome="inline" size="xs" icon="copy" confirmIcon="check" label="Copy URL" confirmLabel="Copied" onAction={noop} />
+      <ActionButton chrome="inline" size="xs" icon="trash" confirmIcon="check" label="Delete" confirmLabel="Deleted" onAction={noop} />
     </div>
   ),
   selected,

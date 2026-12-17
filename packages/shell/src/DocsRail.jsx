@@ -53,7 +53,7 @@ export default function DocsRail({ sections = [], current, linkComponent, onPick
   return (
     <Rail mode="docked" side="left" aria-label="Docs" className={`[--kol-rail-docked-w:var(--kol-docs-rail-w)] ${className}`.trim()}>
       <div className="sticky top-0 z-10 px-2 pb-2 pt-3">
-        <Input ref={filter} size="md" iconLeft="filter" aria-label="Filter" placeholder="Filter" value={q} onChange={(e) => setQ(e.target.value)}
+        <Input ref={filter} size="xs" iconLeft="filter" aria-label="Filter" placeholder="Filter" value={q} onChange={(e) => setQ(e.target.value)}
           onKeyDown={(e) => e.key === 'Escape' && (setQ(''), e.currentTarget.blur())} slotRight={<Kbd size="sm">/</Kbd>} className="w-full" />
       </div>
       {!any && <p className="kol-ui-help px-4 text-oq-64">Nothing matches.</p>}

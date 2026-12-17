@@ -17,7 +17,6 @@ export default function SectionFaqPreview() {
       headline="Questions, answered"
       body="The things people ask before they write."
       items={items}
-      singleOpen
       defaultOpen={0}
     />
   )

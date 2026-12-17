@@ -2,105 +2,56 @@
 /**
  * validate-preview-files.mjs — the preview coverage gate (pnpm validate:preview-files).
  *
- * Sibling of validate-roster.mjs. Roster proves a component is REGISTERED;
- * this proves it is RENDERED. Registration without a preview is how the showcase
- * drifted: 26 classified components had no page anyone could look at, all of
- * kol-shell and the exhibit system among them (2026-08-15).
+ * Sibling of validate-roster.mjs. Roster proves a part has a home; this proves the home DRAWS it.
+ * Since plan-2026-12-16-small-kol-code 3.3 the showcase is apps/showcase (pages `src/content/<slug>.md`,
+ * examples `src/examples/<slug>/<id>.jsx`); the old `showcase/src/previews` folder is not read.
  *
- * THE invariant: every barrel export that the roster gate holds to a tier +
- * function must also have showcase/src/previews/<Name>.jsx — previews-registry.js
- * globs that folder, so the filename IS the registration — or appear on the
- * written NO_PREVIEW exemption with a reason. Preview files matching no live export
- * fail too: rot is caught in both directions, as in roster.
+ *   UNDRAWN          a part a page lists in `parts:` that no example draws: imported by one, or drawn
+ *                    inside a part that is (its own source renders `<Name`)
+ *   NO EXAMPLE       a page names an example in `examples:` that has no file
+ *   UNLISTED         an example file its page does not name, so the page never shows it
+ *   NO PAGE          an examples folder with no page
+ *   TYPED MONO       an example sets the mono face itself: a KOL type class follows the Style
+ *   TYPED COLOUR     an example types a colour: a token, unless its page's content is colour (CONTENT_COLOUR)
  */
-import { readFileSync, readdirSync, existsSync } from 'node:fs'
-import { join, dirname, relative } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { parseBarrelExports, isComponentName, folderOf } from './lib/parse-barrel.mjs'
-import { EXEMPT, DOCS_ONLY, DEPRECATED, NO_PREVIEW, SHOWN_IN } from '../showcase/src/nav/classification.js'
-import { FAMILY_BY_NAME } from '../showcase/src/nav/families.js'
-import { kindOf } from '../showcase/src/nav/kinds.js'
-import { stackedReturns } from './lib/preview-stack.mjs'
-import { MEMBER_OF } from '../showcase/src/lib/component-groups.js'
+import { readFileSync, existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { barrelExports, readShowcase, drawnParts, SHOWCASE } from './lib/new-showcase.mjs'
 
-const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
-const PKGS = join(REPO, 'packages')
-const PREVIEWS = join(REPO, 'showcase/src/previews')
-
-function collectBarrels(pkgDir) {
-  const src = join(PKGS, pkgDir, 'src')
-  if (!existsSync(join(src, 'index.js'))) return null
-  const files = {}
-  const walk = (dir) => {
-    for (const name of readdirSync(dir, { withFileTypes: true })) {
-      const full = join(dir, name.name)
-      if (name.isDirectory() && name.name !== 'node_modules') walk(full)
-      else if (name.name === 'index.js') files[relative(src, full)] = readFileSync(full, 'utf8')
-    }
-  }
-  walk(src)
-  return files
-}
-
-const previewFiles = new Set(
-  readdirSync(PREVIEWS).filter((f) => f.endsWith('.jsx')).map((f) => f.replace('.jsx', ''))
-)
-
-const errors = []
-const liveNames = new Set()
-let gated = 0
-
-for (const dir of readdirSync(PKGS)) {
-  const files = collectBarrels(dir)
-  if (!files) continue
-  for (const { name, src } of parseBarrelExports(files)) {
-    if (!isComponentName(name) && !/^use[A-Z]/.test(name)) continue
-    liveNames.add(name)
-    if (EXEMPT[name] || DOCS_ONLY.includes(name) || DEPRECATED.includes(name) || MEMBER_OF[name]) continue
-    if (dir === 'component' && folderOf(src) === 'graphics') continue
-    if (/^use[A-Z]/.test(name)) continue
-    if (NO_PREVIEW[name]) continue
-
-    gated++
-    if (!previewFiles.has(name))
-      errors.push(`NO PREVIEW      ${dir.padEnd(14)} ${name}  (add showcase/src/previews/${name}.jsx, or a NO_PREVIEW reason)`)
-  }
-}
-
-for (const name of Object.keys(FAMILY_BY_NAME)) {
-  if (kindOf(name) !== 'component' || previewFiles.has(name) || NO_PREVIEW[name]) continue
-  const host = SHOWN_IN[name]
-  if (!host) errors.push(`UNDRAWN         ${'family'.padEnd(14)} ${name}  (a preview, a SHOWN_IN host, or a NO_PREVIEW reason)`)
-  else if (!previewFiles.has(host)) errors.push(`HOST UNDRAWN    ${'SHOWN_IN'.padEnd(14)} ${name}  (its host ${host} has no preview)`)
-}
-
+/** Pages whose examples are about colour: the colour typed in them is the content. */
 const CONTENT_COLOUR = {
-  picked: ['Button', 'ColorField', 'ColorInputRow', 'ColorPickerPopover', 'ColorRamp', 'ColorSwatch', 'JackSocket',
-    'KineticPanel', 'LabeledJack', 'MediaTile', 'OverlayGradientHandles', 'PageControls', 'PopoverPaint', 'PopoverSolid',
-    'PopoverStyles', 'RailTweaks', 'ReadingSettings', 'SearchPopover', 'SliderStops', 'SpectrumControls', 'StepList',
-    'SwatchCaption', 'SwatchControls', 'SwatchGrid', 'SwatchTile', 'Table', 'WindowColor', 'WindowSwatches'],
-  picture: ['AppFloatNav', 'ArticleHeader', 'BackgroundVideo', 'BentoCard', 'CaptureCard', 'CardFeatureItem', 'CatalogPage',
-    'CategoryPage', 'CloseButton', 'ColumnBrowser', 'ContentCard', 'ContinueCard', 'DiagonalMarqueeRiver', 'FeaturedCarousel',
-    'FeaturesCardSection', 'FieldRow', 'Figure', 'FullBleedHero', 'GalleryCarousel', 'HubHome', 'ImageBlock', 'KanbanColumn',
-    'MediaPlayer', 'ParallaxShelf', 'PlaybackBar', 'SectionCardItem', 'SectionCards', 'SectionHero', 'SiteHero', 'StackHero',
-    'TiltBento', 'TiltCard', 'ToggleCheckbox', 'VideoBlock', 'WindowAssets', 'WindowVersions'],
+  'color-picker': 'the colours picked and shown are the content',
+  eyedropper: 'the picked colour is the content',
+  'palette-generator': 'the palette built from a colour is the content',
+  stroke: 'the stroke\'s colour is the content',
+  swatch: 'the swatch\'s colour is the content',
+  'swatch-stack': 'the swatches\' colours are the content',
 }
-const contentColour = new Set(Object.values(CONTENT_COLOUR).flat())
+
+const exports = barrelExports()
+const { pages, exampleFiles, imported } = readShowcase()
+const drawn = drawnParts(exports, imported)
+const errors = []
+
+for (const { slug, parts, examples } of pages) {
+  for (const part of parts) if (!drawn.has(part)) errors.push(`UNDRAWN       ${slug.padEnd(20)} ${part}  (an example that draws it, or take it out of parts:)`)
+  for (const id of examples) if (!existsSync(join(SHOWCASE, 'examples', slug, `${id}.jsx`))) errors.push(`NO EXAMPLE    ${slug.padEnd(20)} ${id}  (examples/${slug}/${id}.jsx)`)
+}
+
+const pageOf = new Map(pages.map((p) => [p.slug, p]))
 const TYPED_COLOUR = /#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(/
 const TYPED_MONO = /\bfont-mono\b|--kol-font-family-mono|fontFamily[=:]\s*['"{][^'"}]*mono/i
-for (const file of previewFiles) {
-  const code = readFileSync(join(PREVIEWS, `${file}.jsx`), 'utf8').replace(/\/\*[\s\S]*?\*\/|(?<![:\w])\/\/[^\n]*/g, '')
-  if (TYPED_MONO.test(code)) errors.push(`TYPED MONO      ${'preview'.padEnd(14)} ${file}  (a KOL type class that follows the Style)`)
-  if (stackedReturns(file, readFileSync(join(PREVIEWS, `${file}.jsx`), 'utf8')).length)
-    errors.push(`STACKED         ${'preview'.padEnd(14)} ${file}  (default draws it more than once: one in default, the rest in examples)`)
-  const typed = TYPED_COLOUR.test(code)
-  if (typed && !contentColour.has(file)) errors.push(`TYPED COLOUR    ${'preview'.padEnd(14)} ${file}  (a token, or list it in CONTENT_COLOUR with its kind)`)
-  if (!typed && contentColour.has(file)) errors.push(`STALE CONTENT   ${'preview'.padEnd(14)} ${file}  (types no colour now: drop it from CONTENT_COLOUR)`)
+for (const file of exampleFiles) {
+  const [, slug, name] = file.split('/')
+  const page = pageOf.get(slug)
+  if (!page) { errors.push(`NO PAGE       ${slug.padEnd(20)} ${name}  (content/${slug}.md)`); continue }
+  if (name?.endsWith('.jsx') && !page.examples.includes(name.replace(/\.jsx$/, ''))) errors.push(`UNLISTED      ${slug.padEnd(20)} ${name}  (name it in the page's examples:)`)
+  const code = readFileSync(join(SHOWCASE, file), 'utf8').replace(/\/\*[\s\S]*?\*\/|(?<![:\w])\/\/[^\n]*/g, '')
+  if (TYPED_MONO.test(code)) errors.push(`TYPED MONO    ${slug.padEnd(20)} ${name}  (a KOL type class that follows the Style)`)
+  if (TYPED_COLOUR.test(code) && !CONTENT_COLOUR[slug]) errors.push(`TYPED COLOUR  ${slug.padEnd(20)} ${name}  (a token, or give the page a CONTENT_COLOUR reason)`)
 }
-
-for (const name of Object.keys(NO_PREVIEW)) {
-  if (!liveNames.has(name)) errors.push(`DEAD KEY     ${'NO_PREVIEW'.padEnd(14)} ${name}  (no barrel exports it)`)
-  else if (previewFiles.has(name)) errors.push(`STALE EXEMPT ${'NO_PREVIEW'.padEnd(14)} ${name}  (it has a preview now — drop the exemption)`)
+for (const slug of Object.keys(CONTENT_COLOUR)) {
+  if (!pageOf.has(slug)) errors.push(`DEAD KEY      ${'CONTENT_COLOUR'.padEnd(20)} ${slug}  (no such page)`)
 }
 
 if (errors.length) {
@@ -108,4 +59,4 @@ if (errors.length) {
   for (const e of errors.sort()) console.error('  ' + e)
   process.exit(1)
 }
-console.log(`previews: clean (${gated} components rendered, ${Object.keys(NO_PREVIEW).length} exempt)`)
+console.log(`previews: clean (${pages.length} pages, ${exampleFiles.length} example files, every listed part drawn)`)

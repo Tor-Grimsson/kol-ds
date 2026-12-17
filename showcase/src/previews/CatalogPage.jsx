@@ -68,7 +68,7 @@ export default function CatalogPagePreview({ variant = 'catalog' }) {
         filtersTitle="Decks"
         searchKeys={['name', 'detail']}
         toCard={(d) => ({ key: d.slug, title: d.name, detail: d.detail, date: d.updated, bytes: d.bytes, count: d.slides, cover: d.cover, href: '#', onNavigate: (e) => e.preventDefault(), onDownload: () => {}, onFavourite: () => setFavs((f) => { const n = new Set(f); n.has(d.slug) ? n.delete(d.slug) : n.add(d.slug); return n }), onDelete: () => {}, favourited: favs.has(d.slug) })}
-        actions={<><Button size="md" iconRight="plus">New deck</Button><Button size="md">Templates</Button></>}
+        actions={<><Button size="xs" iconRight="plus">New deck</Button><Button size="xs">Templates</Button></>}
       />
     )
   }
@@ -81,8 +81,8 @@ export default function CatalogPagePreview({ variant = 'catalog' }) {
       view={view}
       onViewChange={setView}
       toCard={(c, { view: v }) => ({ key: c.name, title: c.title, detail: c.detail, media: v === 'recent' ? <img src={c.img} alt="" /> : undefined, onClick: () => {} })}
-      walkthrough={{ open: tour, steps: [{ title: '1. Pick a chrome', text: ['Placeholder.'] }, { title: 'Get Started', actions: <Button tone="primary" size="md" onClick={() => setTour(false)}>Open Editor</Button> }] }}
-      actions={<><Button tone="primary" size="md">New File</Button><Button tone="primary" size="md" onClick={() => setTour((t) => !t)}>{tour ? 'Close' : 'Walkthrough'}</Button></>}
+      walkthrough={{ open: tour, steps: [{ title: '1. Pick a chrome', text: ['Placeholder.'] }, { title: 'Get Started', actions: <Button variant="secondary" size="xs" onClick={() => setTour(false)}>Open Editor</Button> }] }}
+      actions={<><Button variant="secondary" size="xs">New File</Button><Button variant="secondary" size="xs" onClick={() => setTour((t) => !t)}>{tour ? 'Close' : 'Walkthrough'}</Button></>}
     />
   )
 }

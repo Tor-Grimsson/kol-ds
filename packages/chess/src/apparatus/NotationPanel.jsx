@@ -15,8 +15,8 @@ const SidelineRow = ({ line, activeSideline, onSelectSidelineMove }) => (
     {line.moves.map((move, index) => (
       <Button
         key={`${line.id}-${index}`}
-        tone="ghost"
-        size="sm"
+        variant="ghost"
+        size="xs"
         className="chess-notation-sideline"
         selected={activeSideline?.id === line.id && activeSideline?.index === index}
         onClick={() => onSelectSidelineMove(line.id, index)}
@@ -71,8 +71,8 @@ const NotationPanel = ({
               {pair.moveNumber}.
             </span>
             <Button
-              tone="ghost"
-              size="sm"
+              variant="ghost"
+              size="xs"
               className="w-full min-w-0 justify-start gap-1.5"
               disabled={!pair.white}
               selected={isWhiteActive}
@@ -82,8 +82,8 @@ const NotationPanel = ({
               {pair.white && decorate?.(pair.white)}
             </Button>
             <Button
-              tone="ghost"
-              size="sm"
+              variant="ghost"
+              size="xs"
               className="w-full min-w-0 justify-start gap-1.5"
               disabled={!pair.black}
               selected={isBlackActive}

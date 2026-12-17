@@ -3,7 +3,7 @@ import Input from '../atoms/Input.jsx'
 import Dropdown from '../molecules/Dropdown.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import Button from '../atoms/Button.jsx'
-import IconToggle from '../atoms/IconToggle.jsx'
+import Toggle from '../atoms/Toggle.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
 
 export const TIMELINE_EASINGS = [
@@ -170,13 +170,13 @@ function SelectedKeyEditor({ tracks, selected, setSelected, writeKeys, easingOpt
     <div className="flex items-center gap-2 pt-1">
       <span className="kol-helper-10 text-meta shrink-0">key @ {key.t.toFixed(2)}</span>
       <Input
-        variant="ghost" size="sm" chars={7}
+        variant="ghost" size="xs" chars={7}
         type={isNum ? 'number' : 'text'}
         value={String(key.v)}
         onChange={(e) => patchKey({ v: isNum ? Number(e.target.value) || 0 : e.target.value })}
       />
       <Dropdown
-        variant="subtle" size="sm"
+        variant="subtle" size="xs"
         options={easingOptions}
         value={Array.isArray(key.easing) ? 'linear' : (key.easing ?? 'linear')}
         onChange={(v) => patchKey({ easing: v })}
@@ -204,35 +204,6 @@ function SelectedKeyEditor({ tracks, selected, setSelected, writeKeys, easingOpt
   )
 }
 
-/**
- * TimelineDock — the keyframe timeline, docked below a canvas.
- *
- *   [t readout] [scrub ruler ................................ playhead]
- *   [track label] [lane: ◆ diamonds at t · click adds · drag moves · alt-click deletes]
- *   [selected key: value · easing · delete]
- *
- * Collapses to NOTHING while there are no tracks, so a static editor pays
- * zero chrome. Drags commit on pointer-up — one `onChange` per gesture, so a
- * consumer's undo gets one entry instead of a flood.
- *
- * Lifted from kol-fxr's editor (`params/TimelineDock.jsx`,
- * `editor-panels-the-held-specs` B3, 2026-09-03) with its couplings dropped
- * exactly as the row asked: `collectTracks`, which walked fxr's layer tree
- * for `{ bind: 'track' }` bindings, is the CONSUMER's — it hands in a flat
- * `tracks` array; `updateLayer` is `onChange(trackId, keys)`; and the clock
- * is two props, `t` and `onSeek`, so any clock drives it. fxr's `transport` is
- * an external store precisely so 60fps ticks re-render only bound renderers;
- * a consumer keeps that property by wrapping this in the one component that
- * subscribes to its clock. The clock itself does not ship.
- *
- * @param {Array<{id: string, label: string, keys: Array<{t: number, v: any, easing?: string}>}>} tracks - One lane each, `t` in 0..1; empty renders nothing
- * @param {number} t - The clock, 0..1
- * @param {Function} onSeek - `(t) => void` — the ruler scrubbed
- * @param {Function} onChange - `(trackId, keys) => void` — a track's keys after an add, move, edit or delete; already sorted by `t`
- * @param {Array<{value: string, label: string}>} [easingOptions] - The key editor's easing menu (default: `TIMELINE_EASINGS`)
- * @param {string} [className] - Extra classes on the dock
- * @param {boolean} [layers] - The layer timeline below: a row per layer with its eye and lock, keys in seconds (`time`, `duration`)
- */
 function TimelineDockDefault({ tracks = [], t = 0, onSeek, onChange, easingOptions = TIMELINE_EASINGS, className = '' }) {
   const [selected, setSelected] = useState(null)
 
@@ -267,7 +238,7 @@ function TimelineTimeCell({ value, unit, label, onCommit }) {
 }
 
 function TimelineRowToggle({ icon, label, on, onClick }) {
-  return <IconToggle size="2xs" tone="accent" icon={icon} label={label} pressed={!!on} onClick={(e) => { e.stopPropagation(); onClick?.() }} />
+  return <Toggle plain size="2xs" tone="accent" icon={icon} label={label} pressed={!!on} onClick={(e) => { e.stopPropagation(); onClick?.() }} />
 }
 
 function TimelineLayers({
@@ -327,7 +298,7 @@ function TimelineLayers({
           <span className="kol-timeline-label ml-auto">Keyframes</span>
           {zoom !== 1 ? <Button iconOnly="cap-round" aria-label="Fit the loop" onClick={() => setZoom(1)} />
             : <Tooltip label="The whole loop is in view"><Button iconOnly="cap-round" aria-label="Fit the loop" disabled /></Tooltip>}
-          <Button tone="ghost" aria-label="Zoom the lanes" className="shrink-0 tabular-nums"
+          <Button variant="ghost" aria-label="Zoom the lanes" className="shrink-0 tabular-nums"
             onClick={() => setZoom(ZOOMS_KOLBOX[(ZOOMS_KOLBOX.indexOf(zoom) + 1) % ZOOMS_KOLBOX.length])}>
             {zoom * 100}%
           </Button>
@@ -451,6 +422,38 @@ function TimelineLayers({
   )
 }
 
+/**
+ * TimelineDock — The keyframe timeline under a canvas: a ruler to scrub, a lane per layer, and keys to drag.
+ *
+ * With `layers` it is the editor's timeline in seconds: play, add a key, loop, zoom and a row per layer with its eye and
+ * lock. Drag a key to move it and Alt and click it to take it away. Without `layers`, a lane per value with its keys
+ * from 0 to 1, and nothing at all while there are no tracks.
+ *
+ * @param {boolean} [layers]  the editor's timeline, in seconds
+ * @param {Array} tracks  layers: `[{ id, name, icon, keyframes, visible, locked, selected, sub, under, clip }]`; otherwise `[{ id, label, keys: [{ t, v, easing }] }]`
+ * @param {number} [time=0]  layers: the playhead in seconds
+ * @param {number} [duration=12]  layers: the loop's length in seconds
+ * @param {boolean} [playing=false]  layers: the play button shows pause
+ * @param {boolean} [loop=false]  layers: the loop button is on
+ * @param {string} [title]  layers: the name in the bar
+ * @param {number} [count]  layers: the number of layers after the name
+ * @param {Function} onSeek  `(time) => void`, the ruler scrubbed
+ * @param {Function} [onPlay]  layers: `(playing) => void`
+ * @param {Function} [onLoop]  layers: `(loop) => void`
+ * @param {Function} [onAddKeyframe]  layers: `(time) => void`; unset, the key button is off
+ * @param {Function} [onKeyframe]  layers: `(track, index, key) => void`, a key's label pressed
+ * @param {Function} [onSelect]  layers: `(track) => void`, a row pressed
+ * @param {Function} [onToggleVisible]  layers: `(track) => void`, the eye
+ * @param {Function} [onToggleLock]  layers: `(track) => void`, the lock
+ * @param {Function} [onClose]  layers: the button at the end of the bar
+ * @param {Function} [onLaneAdd]  layers: `(track, time) => void`, a lane pressed
+ * @param {Function} [onKeyMove]  layers: `(track, index, time) => void`, a key dropped
+ * @param {Function} [onKeyDelete]  layers: `(track, index) => void`, a key Alt and clicked
+ * @param {number} [t=0]  lanes: the playhead, 0 to 1
+ * @param {Function} [onChange]  lanes: `(trackId, keys) => void`, a track's keys after a change, in order
+ * @param {Array} [easingOptions]  lanes: the easings in a key's menu, `[{ value, label }]`
+ * @param {string} [className]  on the timeline
+ */
 export default function TimelineDock(props) {
   return props.layers ? <TimelineLayers {...props} /> : <TimelineDockDefault {...props} />
 }

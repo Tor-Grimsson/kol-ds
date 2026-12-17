@@ -79,7 +79,7 @@ export function RightRailTop({ account, zoom, row, onPreview, onExport, preview 
               onSelect={(r) => r.run?.()} groups={[[{ label: preview, icon: 'play', check: true, run: onPreview }]]}
               {...(play && { 'aria-label': play.label, tooltip: play.label, menuLabel: 'Play options', onClick: play.onClick, onSelect: play.onSelect, groups: play.groups })} />
           </span>
-          <Button tone="accent" size="lg" narrow onClick={onExport}>Export</Button>
+          <Button variant="accent" size="md" narrow onClick={onExport}>Export</Button>
         </span>
       </div>
       {zoom && <div className="flex h-6 items-center pr-2 pl-1"><TabsRow variant="track" size="md" tabs={RAIL_MODES} value="design" /><span className="flex-1" />{zoom}</div>}
@@ -104,7 +104,7 @@ export function RailPillRight({ account, zoom, onPreview, children }) {
           <div className="kol-overlay-surface flex h-8 shrink-0 items-center gap-2 rounded-[var(--kol-radius-12)] bg-surface-secondary pr-1 pl-2" data-rail-pill="right">
             {account}
             {zoom}
-            <Button tone="ghost" onClick={onPreview}>Preview</Button>
+            <Button variant="ghost" onClick={onPreview}>Preview</Button>
           </div>
           {children}
         </>

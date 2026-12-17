@@ -4,36 +4,18 @@ import QuickLookFrame from './QuickLookFrame.jsx'
 import FileIcon from '../atoms/FileIcon.jsx'
 import { useCover } from './PlayTile.jsx'
 
-/* taxonomy-ok: molecule — nests PlaybackBar + QuickLookFrame (relative) + FileIcon (atom). */
-
 /**
- * MediaPlayer — Play a video or an audio file. the media, `PlaybackBar` and the `usePlayback` hook
- * as ONE player (user ruling 2026-10-02: *"I was referring to the two players in the quicklook in
- * media"*). It was four components — `VideoSheet` and `AudioSheet` (the Quick Look pair),
- * `AudioPreview` (its own transport) and `AudioPlayer` (the browser's strip) — each was an alias
- * of this one until 0.412.0 dropped them.
+ * MediaPlayer — Plays a video or an audio file, with a bar to play, scrub and set the volume.
  *
- * `variant` is what plays. `frame` is where: given, the player draws inside `QuickLookFrame` (the
- * Quick Look window — the bar docked in its footer); absent, it plays inline (*"why would media
- * player not just prop the window, its not called WINDOWmediaplayer"*).
- *
- *   video           the picture at its own ratio; click toggles play. Inline, the bar floats over
- *                   its bottom edge (inset 16, radius 12)
- *   audio           inline, the bar alone. In the window, Finder's layout: the artwork square (the
- *                   file's embedded ID3 cover; none → `FileIcon`) beside `Time: mm:ss`
- *
- * No native controls, no autoplay (Quick Look opens paused), `playsInline`.
- *
- * @param {'video'|'audio'} variant  what plays (default `video`)
- * @param {string}   src       the media URL
- * @param {string}   poster    video — the poster URL
- * @param {string}   ext       audio — the extension, for the no-cover icon
- * @param {Function} onMeta    ({ w, h, len }) => void once metadata lands (audio reports `len` only)
- * @param {Object}   frame     the window's header — `QuickLookFrame`'s title · meta · actions · onClose · nav · size
- * @param {'none'|'metadata'|'auto'} preload  the native preload hint (default `metadata`)
- * @param {boolean}  docked    inline only: the bar under the picture, the window's docked bar, not floating over it (a
- *                             document's video, folio's reader, plan-2026-12-09-folio-review-2 4.1). Audio is always docked
- * @param {string}   className inline only — the player's box (its width is the caller's)
+ * @param {'video'|'audio'}             [variant='video']      what plays
+ * @param {string}                      src                    the file's address
+ * @param {string}                      [poster]               video: the picture before it plays
+ * @param {string}                      [ext]                  audio: the file's ending, for its icon when it has no cover
+ * @param {Function}                    [onMeta]               `({ w, h, len }) => void` once the file's size and length are known
+ * @param {Object}                      [frame]                plays in a Quick Look window; its title, meta, actions, onClose, nav and size
+ * @param {'none'|'metadata'|'auto'}    [preload='metadata']   how much the browser loads before play
+ * @param {boolean}                     [docked]               the bar under the video, not over it; audio is always docked
+ * @param {string}                      [className]            extra classes, without `frame`
  */
 export default function MediaPlayer({ variant = 'video', src, poster, ext, onMeta, frame, preload = 'metadata', docked, className = '' }) {
   const audio = variant === 'audio'

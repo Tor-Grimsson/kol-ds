@@ -41,7 +41,7 @@ function LayersPreview({ size }) {
   )
 }
 
-export default function StepListPreview({ variant = 'grab', size = 'sm' }) {
+export default function StepListPreview({ variant = 'grab', size = 'xs' }) {
   if (variant === 'layers') return <LayersPreview size={size} />
   const [items, setItems] = useState(SEED)
   const [active, setActive] = useState(0)

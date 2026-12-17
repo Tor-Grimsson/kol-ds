@@ -18,7 +18,7 @@ export default function HeroText() {
       label="LICENSING"
       headline="One licence, every project"
       body="The text-only hero — the composed text on the surface, no media, no glass."
-      actions={<Button size="sm">Read the terms</Button>}
+      actions={<Button size="xs">Read the terms</Button>}
     />
   )
 }

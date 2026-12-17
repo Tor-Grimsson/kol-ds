@@ -1,4 +1,4 @@
-import { Dropdown, LabeledControl, LabeledControlSection, ToggleSwitch } from '@kolkrabbi/kol-component'
+import { Dropdown, LabeledControl, LabeledControlSection, Switch } from '@kolkrabbi/kol-component'
 import { ALL, facetsOf } from '../lib/games.js'
 
 const COLOURS = [{ value: ALL, label: 'Both colours' }, { value: 'white', label: 'White' }, { value: 'black', label: 'Black' }]
@@ -21,7 +21,7 @@ export default function FilterSections({ games, filter, onChange, rated = true }
         <Dropdown fused={false} size="xs" ariaLabel="Colour" value={filter.colour} onChange={set('colour')} options={COLOURS} />
       </LabeledControlSection>
       {rated && (
-        <LabeledControlSection variant="editor" label="Rated only" end={<ToggleSwitch size="sm" checked={filter.rated} onChange={set('rated')} aria-label="Rated only" />} />
+        <LabeledControlSection variant="editor" label="Rated only" end={<Switch size="sm" checked={filter.rated} onChange={set('rated')} aria-label="Rated only" />} />
       )}
     </>
   )

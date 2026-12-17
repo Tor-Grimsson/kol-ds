@@ -60,7 +60,7 @@ const SpecimenHeader = ({
 
   return (
     <SectionHeader
-      leading={icon ? <IconFrame name={icon} variant="secondary" size="md" /> : null}
+      leading={icon ? <IconFrame name={icon} variant="secondary" size="sm" /> : null}
       label={size === 'lg' ? <span className="kol-helper-20">{title}</span> : title}
       trailing={trailing}
     />

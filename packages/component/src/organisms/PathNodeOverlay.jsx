@@ -10,58 +10,34 @@ import Divider from '../atoms/Divider.jsx'
 import { Menu } from '../molecules/Menu.jsx'
 
 /**
- * PathNodeOverlay — editing inside a path layer, over the stage.
+ * PathNodeOverlay — The points and handles of a path, laid over the canvas to edit it in place.
  *
- * Two editors behind one name, picked by `engine`:
+ * Drag a point or a handle; Alt and drag a point to pull handles out of it. Double click the line to add a point,
+ * double click a point to make it a corner or smooth, press Delete to take the picked point away, and Escape to leave.
+ * Each drag is one step to undo. With `engine`, the full vector tools: Move, Lasso, Bend, Cut, Erase, Paint and Width.
+ * `engine` is one object your app builds once: the edit store (`getVectorEdit`, `setVectorEdit`, `resetVectorEdit`,
+ * `useVectorEdit`, `modeOf`, `otherHandle`), the path edits (`bendSegment`, `cutPath`, `eraseSegment`), paint
+ * (`shiftRegions`, `loopsOf`, `toggleRegion`) and width (`segCount`, `widthAtPlace`).
  *
- * - With `engine`, the vector-edit tool carried from kol-fxr (`compose/vector/PathNodeOverlay.jsx`, plan 58 and 59;
- *   PathNodeOverlayVectorTool, 2026-12-09): the modes Move, Lasso, Bend (and Cmd held in Move), Cut, Erase, Paint and
- *   Width, its tool strip (VectorStrip, portalled above the app's toolbar), several nodes selected, a handle selected
- *   and deleted, per-node handle modes, arrow nudge, Shift+W. Its doc is VectorEdit's below.
- * - Without it, the one-node editor KOL has shipped since 2026-09-03 (NodeEdit below), unchanged.
- *
- * The DS draws; the app keeps its engine (ARCHITECTURE §10). `engine` is one object the app builds once (a stable
- * reference, e.g. at module level) from its own modules:
- *
- *   the edit store  getVectorEdit() => { layerId, tool, sel, handle }
- *                   setVectorEdit(patch | fn), resetVectorEdit()
- *                   useVectorEdit(), a hook returning the same state
- *                   modeOf(node) => 'none' | 'angle' | 'mirror'
- *                   otherHandle(node, side, x, y, mode) => { x, y } | null
- *   path edits      bendSegment(a, b, t, dx, dy) => { a, b }
- *                   cutPath(nodes, closed, index, t) => [{ nodes, closed }]
- *                   eraseSegment(nodes, closed, index) => [{ nodes, closed }]
- *   paint           shiftRegions(regions, dx, dy) => regions
- *                   loopsOf(nodes, closed) => [{ d, area, contains(x, y) }]
- *                   toggleRegion(layer, x, y, color) => regions | null
- *   width           segCount(nodes, closed) => number
- *                   widthAtPlace(nodes, closed, widths, at, base) => number
- *
- * The geometry both editors share (pathD, normalizePathRings, splitSegment, smoothNode, nearestSegment,
- * pointInPolygon, pointOnSegment) is KOL's, `hooks/pathMath.js`.
- *
- * @param {Object} layer - The path layer: `{ id, x, y, w, h, nodes, holes?, closed?, regions?, widths?, strokeWidth?, color? }` in virtual px, nodes layer-local
- * @param {number} viewW - The stage's virtual width (the SVG viewBox)
- * @param {number} viewH - The stage's virtual height
- * @param {Function} toVirtual - `(clientX, clientY) => { vx, vy }` — the consumer's screen→virtual mapping
- * @param {Function} updateLayer - `(id, patch) => void` — the live write, called on every move
- * @param {Function} beginTransaction - Opens one undo entry
- * @param {Function} commitTransaction - Closes it (a no-move drag still brackets)
- * @param {Function} addLayer - `(type, fields) => id`, for the second path a cut leaves (with `engine`)
- * @param {Function} select - `(id) => void`, to keep this path selected after a cut made another (with `engine`)
- * @param {Function} onExit - Escape (and the strip's X) — leave node editing
- * @param {Object} engine - The app's vector engine, as above; without it the one-node editor
+ * @param {Object} layer  the path, `{ id, x, y, w, h, nodes, holes, closed }` in canvas units; `nodes` are `[{ x, y, in, out }]` from its corner
+ * @param {number} viewW  the canvas's width in its units
+ * @param {number} viewH  the canvas's height in its units
+ * @param {Function} toVirtual  `(clientX, clientY) => { vx, vy }`, the screen to canvas units
+ * @param {Function} updateLayer  `(id, patch) => void`, called on every move
+ * @param {Function} beginTransaction  opens one step to undo
+ * @param {Function} commitTransaction  closes it
+ * @param {Function} onExit  Escape, leave editing
+ * @param {Function} [addLayer]  with `engine`: `(type, fields) => id`, for the second path a cut leaves
+ * @param {Function} [select]  with `engine`: `(id) => void`, to keep this path picked after a cut
+ * @param {Object} [engine]  your app's vector engine; unset, the one-point editor
  */
 export default function PathNodeOverlay(props) {
   return props.engine ? <VectorEdit {...props} /> : <NodeEdit {...props} />
 }
 
 /**
- * VectorEdit — editing inside a path (plan 58, 2026-11-28; the user's shots).
- *
- * fxr's own from plan 58 W1.1 to 2026-12-09, KOL's again since (PathNodeOverlayVectorTool): anchors and
- * handles over the stage in the 1080-virtual space, screen-constant under zoom, every drag ONE undo entry through
- * `beginTransaction` / `commitTransaction`. What it does is now by TOOL (the strip above the toolbar, VectorStrip):
+ * VectorEdit — editing inside a path. Anchors and handles over the stage, the same size at any zoom, every drag one
+ * undo step. What it does is by tool, picked in its strip:
  *
  *   Move    click an anchor to select it (Shift adds or removes); drag moves every selected node. Click a handle end
  *           to select it; drag adjusts it, the other side following the node's handle mode (none, angle, mirror;
@@ -434,7 +410,7 @@ function VectorStrip({ tool, bending, onTool, onExit }) {
         <span key={g} className="flex items-center gap-1">
           {g > 0 && <Divider variant="vertical" height={20} color="var(--kol-ui-line)" className="mx-1" />}
           {group.map((t) => (
-            <Button key={t.id} tone={lit(t.id) ? 'primary' : 'ghost'} aria-pressed={lit(t.id)} data-vector-tool-button={t.id} onClick={() => onTool(t.id)}>
+            <Button key={t.id} variant={lit(t.id) ? 'secondary' : 'ghost'} aria-pressed={lit(t.id)} data-vector-tool-button={t.id} onClick={() => onTool(t.id)}>
               <IconLoader name={t.icon} size={16} />{t.label}
             </Button>
           ))}
@@ -442,7 +418,7 @@ function VectorStrip({ tool, bending, onTool, onExit }) {
       ))}
       <Divider variant="vertical" height={20} color="var(--kol-ui-line)" className="mx-1" />
       <span ref={moreRef} className="flex">
-        <Button tone={tool === 'width' ? 'primary' : 'ghost'} aria-haspopup="menu" aria-expanded={more} data-vector-tool-button="more" onClick={() => setMore((o) => !o)}>
+        <Button variant={tool === 'width' ? 'secondary' : 'ghost'} aria-haspopup="menu" aria-expanded={more} data-vector-tool-button="more" onClick={() => setMore((o) => !o)}>
           More<IconLoader name="chevron-down" size={12} />
         </Button>
       </span>
@@ -452,7 +428,7 @@ function VectorStrip({ tool, bending, onTool, onExit }) {
           { label: 'Variable width', icon: 'stroke-weight', shortcut: '⇧W', check: tool === 'width', run: () => onTool('width') },
         ]]} />
       <Divider variant="vertical" height={20} color="var(--kol-ui-line)" className="mx-1" />
-      <Button tone="ghost" iconOnly="x" aria-label="Done" data-vector-tool-button="exit" onClick={onExit} />
+      <Button variant="ghost" iconOnly="x" aria-label="Done" data-vector-tool-button="exit" onClick={onExit} />
     </div>,
     document.body,
   )

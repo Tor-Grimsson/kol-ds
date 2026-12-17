@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
-import ToggleSwitch from '../atoms/ToggleSwitch.jsx'
+import Switch from '../atoms/Switch.jsx'
 import ColorInputRow from '../molecules/ColorInputRow.jsx'
 import Dropdown from '../molecules/Dropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
@@ -21,9 +21,9 @@ function Control({ r, value, set, picker }) {
   switch (r.type) {
     case 'range': return <Slider readout="input" aria-label={r.label} value={Number(value)} min={r.min} max={r.max} step={r.step} formatValue={fmt(r)} onChange={set} className="w-full" />
     case 'select': return <Dropdown ariaLabel={r.label} value={value} options={r.options} onChange={set} className="w-full" />
-    case 'toggle': return <ToggleSwitch aria-label={r.label} checked={!!value} onChange={set} />
+    case 'toggle': return <Switch aria-label={r.label} checked={!!value} onChange={set} />
     case 'color': return <ColorInputRow joined picker={picker} label={r.label} value={value} onChange={set} />
-    case 'text': return <Input size="sm" aria-label={r.label} value={value ?? ''} onChange={(e) => set(e.target.value)} className="w-full" />
+    case 'text': return <Input size="xs" aria-label={r.label} value={value ?? ''} onChange={(e) => set(e.target.value)} className="w-full" />
     default: return null
   }
 }
@@ -113,7 +113,7 @@ export default function MotionWindow({ onClose, generators: g, addLayer, plainLa
           <Button onClick={() => pick(preset)}>Reset</Button>
           <span className="flex-1" />
           <Button onClick={onClose}>Cancel</Button>
-          <Button tone="accent" onClick={apply}>Apply</Button>
+          <Button variant="accent" onClick={apply}>Apply</Button>
         </>
       )}
     >

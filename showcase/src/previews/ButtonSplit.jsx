@@ -31,7 +31,7 @@ export function examples({ variant = 'default' }) {
     <div className="flex items-center gap-4">
       <ButtonSplit iconOnly="play" variant="action" aria-label="Present" tooltip="Present" onClick={noop} items={items} />
       <ButtonSplit iconOnly="play" variant="action" iconSize={18} filled aria-label="Present filled" tooltip="Present" onClick={noop} items={items} />
-      <ButtonSplit iconOnly="play" variant="action" size="sm" aria-label="Present small" tooltip="Present" onClick={noop} items={items} />
+      <ButtonSplit iconOnly="play" variant="action" size="xs" aria-label="Present small" tooltip="Present" onClick={noop} items={items} />
       <ButtonSplit iconOnly="play" variant="action" aria-label="Preview" tooltip="Preview" onClick={noop} onSelect={noop}
         groups={[[{ label: 'Preview in place', check: true }, { label: 'Preview in a window' }], [{ label: 'Show grid', check: true }]]} />
     </div>

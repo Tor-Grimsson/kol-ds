@@ -26,5 +26,5 @@ export function examples() {
 }
 
 export function Card() {
-  return <IconFrame name="settings-01" variant="primary" size="md" />
+  return <IconFrame name="settings-01" variant="primary" size="sm" />
 }

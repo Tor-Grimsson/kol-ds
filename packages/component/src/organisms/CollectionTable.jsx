@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Button from '../atoms/Button.jsx'
 import SearchInput from '../molecules/SearchInput.jsx'
-import ToggleCheckbox from '../atoms/ToggleCheckbox.jsx'
+import Checkbox from '../atoms/Checkbox.jsx'
 import Rail from './Rail.jsx'
 import FieldRow, { StatusChip } from '../molecules/FieldRow.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
@@ -34,7 +34,7 @@ const ToolbarIcon = ({ name, label, onClick, active = false, triggerClassName })
  * Composes existing DS only: Table (with rowClassName), ShellDrawer as the
  * slide-over, FieldRow/StatusChip for the panel, MediaLibrary variant="modal"
  * as the media picker (client INJECTED via `mediaClient`, never imported —
- * ARCHITECTURE §3), ToggleCheckbox for row selection, SearchInput/Button for
+ * ARCHITECTURE §3), Checkbox for row selection, SearchInput/Button for
  * the toolbar.
  *
  * Columns use Table's contract (accessor/header/render/sortable…), plus an
@@ -118,8 +118,8 @@ export default function CollectionTable({
             <span className="flex items-center justify-between gap-2 min-w-0 max-w-full">
               <span className="truncate text-emphasis">{col.render ? col.render(row) : row[col.accessor]}</span>
               <Button
-                tone="outline"
-                size="sm"
+                variant="outline"
+                size="xs"
                 iconOnly="toggle-overlay"
                 aria-label="Toggle overlay"
                 onClick={() => openRecord(row)}
@@ -174,7 +174,7 @@ export default function CollectionTable({
       header: (
         <span className="inline-flex items-center gap-2">
           {onReorder && <span className="w-4" aria-hidden="true" />}
-          <ToggleCheckbox
+          <Checkbox
             checked={rows.length > 0 && selected.size === rows.length}
             onChange={() =>
               updateSelection(selected.size === rows.length ? new Set() : new Set(rows.map(rowId)))
@@ -198,7 +198,7 @@ export default function CollectionTable({
                 <IconLoader name="drag-handle" size={16} />
               </button>
             )}
-            <ToggleCheckbox
+            <Checkbox
               checked={selected.has(id)}
               onChange={() => {
                 const next = new Set(selected)
@@ -226,7 +226,7 @@ export default function CollectionTable({
           {onQueryChange && (searchOpen || query ? (
             <SearchInput
               autoFocus
-              size="sm"
+              size="xs"
               className="w-56"
               value={query ?? ''}
               onChange={(e) => onQueryChange(e?.target ? e.target.value : e)}
@@ -281,7 +281,7 @@ export default function CollectionTable({
             )}
             {saveState != null && <span className="kol-helper-10 text-meta truncate leading-normal">{saveState}</span>}
             {onPublish && (
-              <Button tone="accent" size="sm" onClick={() => onPublish(record)}>
+              <Button variant="accent" size="xs" onClick={() => onPublish(record)}>
                 {publishLabel}
               </Button>
             )}

@@ -10535,28 +10535,6 @@
       "stars": 3
     }
   ],
-  "showcase/src/lib/RampTuner.jsx": [
-    {
-      "target": "Button",
-      "uses": 3,
-      "stars": 4
-    },
-    {
-      "target": "ColorInputRow",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "SpectrumControls",
-      "uses": 1,
-      "stars": 3
-    },
-    {
-      "target": "Table",
-      "uses": 1,
-      "stars": 3
-    }
-  ],
   "showcase/src/lib/ShellChrome.jsx": [
     {
       "target": "ShellRail",
@@ -11525,8 +11503,8 @@
     },
     {
       "target": "DocSection",
-      "uses": 3,
-      "stars": 4
+      "uses": 2,
+      "stars": 3
     },
     {
       "target": "Table",

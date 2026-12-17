@@ -219,6 +219,13 @@ function Preview({ o, urlOf, kindOf, kindLabel, formatSize, formatDate, renderPr
   )
 }
 
+/**
+ * ResizeHandle — A line to drag that resizes what is beside it. It shows when the pointer comes near.
+ *
+ * @param {'x'|'y'}  axis      `x` sits on the right edge of what it sizes and drags sideways; `y` sits on the bottom edge and drags up and down
+ * @param {Function} onDrag    `(distance) => void` while dragging, in pixels from where the drag began
+ * @param {Function} [onEnd]   called when the drag ends
+ */
 export function ResizeHandle({ axis, onDrag, onEnd }) {
   const [dragging, setDragging] = useState(false)
   const start = useRef(null)
@@ -610,7 +617,7 @@ export default function ColumnBrowser({
                 >
                   <span className="kol-column-browser-tile-box">
                     {isFolder
-                      ? <IconLoader name="folder" size={28} className="text-oq-48" />
+                      ? <IconLoader name="folder-solid" size={28} className="text-oq-48" />
                       : (thumbnailFor?.(o) ?? <IconLoader name={COL_ICON[kindOf(o)] || 'file'} size={28} className="text-oq-48" />)}
                   </span>
                   <span className="kol-mono-12 truncate">{isFolder ? r.name.replace(/\/$/, '') : (o.displayKey ?? o.key)}</span>
@@ -633,7 +640,7 @@ export default function ColumnBrowser({
               <Row
                 key={r.key}
                 zones
-                icon={folderIcon?.(r.level + r.name) ?? 'folder'}
+                icon={folderIcon?.(r.level + r.name) ?? 'folder-solid'}
                 label={r.name.replace(/\/$/, '')}
                 indent={r.depth}
                 active={r.open}
@@ -712,7 +719,7 @@ export default function ColumnBrowser({
               <Row
                 key={f}
                 size={rowSize}
-                icon={folderIcon?.(level + f) ?? 'folder'}
+                icon={folderIcon?.(level + f) ?? 'folder-solid'}
                 label={f.replace(/\/$/, '')}
                 markKey={level + f}
                 active={f === activeFolder || isPicked(level + f)}

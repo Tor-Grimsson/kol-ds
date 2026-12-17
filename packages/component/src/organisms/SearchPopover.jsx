@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import Input from '../atoms/Input.jsx'
+import SearchInput from '../molecules/SearchInput.jsx'
 import Button from '../atoms/Button.jsx'
 import Tag from '../atoms/Tag.jsx'
 import IconFrame from '../atoms/IconFrame.jsx'
 import OptionRow from '../molecules/OptionRow.jsx'
 import { Menu } from '../molecules/Menu.jsx'
-import { PopoverLayer, Tooltip } from '../utilities/Popover.jsx'
+import { PopoverPanel, Tooltip } from '../utilities/Popover.jsx'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /**
@@ -32,7 +32,7 @@ import { IconLoader } from '@kolkrabbi/kol-icons'
  * THE KEYS: the arrows move the lit row through every row, Enter presses it (no row lit: the search itself), Escape closes.
  * `useSearch` returns all of this as `field.recent`.
  *
- * Its look is the theme's: 380 (`--kol-search-popover-w`), the overlay surface at radius 13 (`.kol-overlay-surface`), the
+ * Its card is PopoverPanel's window, 380 wide (`--kol-search-popover-w`), with no header. The
  * field 32 high, corners 8, its glyph and text on the rows' line (`.kol-search-field`), the Recent label the help role in its ink, lg OptionRows and Tags.
  */
 export default function SearchPopover({ anchor, open, onClose, query = '', onQueryChange, onClear, filters = [], searches = [], onSearch, onSubmit, onForget, files = [], empty, allLabel, placeholder = 'Search', recentLabel = 'Recent' }) {
@@ -68,11 +68,11 @@ export default function SearchPopover({ anchor, open, onClose, query = '', onQue
   const shown = filters.find((f) => f.id === menu)
   const { groups, ...menuProps } = shown ? shown.menu?.() ?? { groups: shown.groups } : {}
   return (
-    <PopoverLayer anchor={anchor} open={open} onClose={onClose} placement="over" kind="search">
-      <section ref={box} role="dialog" aria-label={placeholder} data-search-popover
-        className="kol-overlay-surface kol-search-popover flex max-h-[calc(100vh-var(--kol-spacing-4))] w-[var(--kol-search-popover-w)] max-w-[calc(100vw-var(--kol-spacing-2))] flex-col rounded-[var(--kol-radius-13)] p-2">
-        <Input ref={input} size="md" preset="rail" iconLeft="search" type="search" placeholder={placeholder} aria-label={placeholder} autoFocus value={query}
-          className="kol-search-field shrink-0" onChange={(e) => onQueryChange?.(e.target.value)} onClear={onClear ?? (() => onQueryChange?.(''))} onKeyDown={onKeyDown} />
+    <PopoverPanel anchor={anchor} open={open} onClose={onClose} placement="over" kind="search" header={false}
+      aria-label={placeholder} data-search-popover width="var(--kol-search-popover-w)">
+      <div ref={box} className="flex min-h-0 flex-1 flex-col p-2">
+        <SearchInput ref={input} size="md" placeholder={placeholder} aria-label={placeholder} autoFocus value={query}
+          className="shrink-0" onChange={(e) => onQueryChange?.(e.target.value)} onClear={onClear ?? (() => onQueryChange?.(''))} onKeyDown={onKeyDown} />
         <div className="flex min-h-0 flex-col overflow-y-auto">
           <div className="flex flex-col pt-2">
             {filters.map((f) => (
@@ -85,7 +85,7 @@ export default function SearchPopover({ anchor, open, onClose, query = '', onQue
             {searches.map((q) => (
               <div key={q} className="group relative flex *:flex-1">
                 <OptionRow {...of(`q:${q}`)} className={onForget ? 'pr-9!' : ''} leading={<IconLoader name="clock" size={16} />} label={q} />
-                {onForget && <Button size="sm" iconOnly="x" iconSize={12} aria-label={`Forget ${q}`} onClick={() => { onForget(q); input.current?.focus() }}
+                {onForget && <Button size="xs" iconOnly="x" iconSize={12} aria-label={`Forget ${q}`} onClick={() => { onForget(q); input.current?.focus() }}
                   className="absolute! top-2 right-2 flex-none! opacity-0 group-hover:opacity-100 focus-visible:opacity-100 max-md:opacity-100" />}
               </div>
             ))}
@@ -98,11 +98,11 @@ export default function SearchPopover({ anchor, open, onClose, query = '', onQue
             {allLabel && onSubmit && <OptionRow {...of('all')} data-search-all leading={<IconLoader name="search" size={16} />} label={allLabel} />}
           </div>
         </div>
-      </section>
+      </div>
       {shown && (
         <Menu key={shown.id} aria-label={shown.hint} anchor={chips.current[shown.id]} open {...menuProps}
           onClose={() => { setMenu(null); input.current?.focus() }} onSelect={(r) => r.run?.()} groups={groups} />
       )}
-    </PopoverLayer>
+    </PopoverPanel>
   )
 }

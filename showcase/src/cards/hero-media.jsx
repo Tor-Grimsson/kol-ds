@@ -22,7 +22,7 @@ export default function HeroMedia() {
       label="KOLKRABBI"
       headline="Full-bleed media hero"
       body="Cover media, an optional scrim, and the text in a glass panel — composed from SectionText."
-      actions={<Button size="sm">View work</Button>}
+      actions={<Button size="xs">View work</Button>}
     />
   )
 }

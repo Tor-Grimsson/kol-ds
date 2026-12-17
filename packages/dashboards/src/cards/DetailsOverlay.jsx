@@ -17,7 +17,7 @@ export default function DetailsOverlay({ open, onClose, title, columns, rows, lo
         <div className="flex flex-col max-h-[85vh] min-h-0">
           <div className="flex items-center gap-4 pb-4">
             <h2 className="kol-helper-14 uppercase tracking-wide text-fg-96">{title}</h2>
-            <SearchInput variant="outline" size="sm" value={q} onChange={(e) => setQ(e.target?.value ?? e)} onClear={() => setQ('')} placeholder="Search" />
+            <SearchInput size="xs" value={q} onChange={(e) => setQ(e.target?.value ?? e)} onClear={() => setQ('')} placeholder="Search" />
             <span className="flex-1" />
             <CloseButton onClick={onClose} hover={false} className="shrink-0" />
           </div>

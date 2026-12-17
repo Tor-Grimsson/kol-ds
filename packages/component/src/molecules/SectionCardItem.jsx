@@ -8,7 +8,7 @@ import useInViewAttention from '../hooks/useInViewAttention.js'
 /**
  * SectionCardItem — the card SectionCards is made of. Renamed from
  * CardFeatureItem 2026-08-26 (user: the composition is the card, so its parts
- * are card ITEMS); `CardFeatureItem` stays as a deprecated alias.
+ * are card ITEMS); `CardFeatureItem` was its deprecated alias until 2026-12-17.
  *
  * SectionCardItem — fixed-height feature card: a title + optional icon
  * header, a flexible visual middle, and a mono description footer. The

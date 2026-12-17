@@ -7,9 +7,11 @@ import { useEffect, useState } from 'react'
  *
  * `useStyle(fallback)` reads the saved word (or `fallback`, the app's own default: folio's is `kolbox`), stamps it on
  * mount and on every change, and returns `[style, setStyle]`. The settings window's Style row writes through it.
+ * Since plan 4.1 (2026-12-17) KOL draws kolbox with no attribute; the word `default` (saved or passed) is today's
+ * old default and is stamped as `classic`.
  */
 export const STYLE_KEY = 'kol-style'
-export const STYLE_OPTIONS = [{ value: 'default', label: 'Default' }, { value: 'kolbox', label: 'Kolbox' }]
+export const STYLE_OPTIONS = [{ value: 'default', label: 'Classic' }, { value: 'kolbox', label: 'Kolbox' }]
 
 let appDefault = null
 
@@ -19,8 +21,7 @@ export function readStyle(fallback = appDefault ?? 'default') {
 
 export function applyStyle(style) {
   const html = document.documentElement
-  if (style && style !== 'default') html.setAttribute('data-theme-variant', style)
-  else html.removeAttribute('data-theme-variant')
+  html.setAttribute('data-theme-variant', !style || style === 'default' ? 'classic' : style)
 }
 
 const EVENT = 'kol-style'

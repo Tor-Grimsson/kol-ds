@@ -20,7 +20,7 @@ export default function FullBleedHeroPreview() {
             Cover media, an optional surface scrim, and one caller-authored
             glass panel — the base every media hero composes from.
           </p>
-          <Button size="sm">View work</Button>
+          <Button size="xs">View work</Button>
         </OverlayGlassPanel>
       }
     />

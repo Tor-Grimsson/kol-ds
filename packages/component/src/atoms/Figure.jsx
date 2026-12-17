@@ -1,16 +1,14 @@
 /**
- * Figure — Captioned media for long-form prose. the shared caption'd media shell for long-form prose: optional
- * label above, an aspect-locked bordered frame around `children`, optional
- * figcaption below. ImageBlock and VideoBlock (and the portable-text image
- * renderer) all compose this one shell.
+ * Figure — A picture or a video in a long text, with a label over it and a caption under it.
  *
- * Aspect is an inline style (not aspect-[x/y]) so any ratio works without
- * Tailwind needing to see the class. Pass aspect="" for natural height.
- *
- * @param {string} label    small mono label above the frame
- * @param {string} caption  figcaption below the frame
- * @param {string} aspect   CSS aspect-ratio value, e.g. '5/3' (default)
- * @param {string} src      draws the image figure instead (below), with `alt` and `width`
+ * @param {ReactNode} [children]       what fills the frame
+ * @param {string}    [label]          a small line over the frame
+ * @param {string}    [caption]        a line under the frame
+ * @param {string}    [aspect='5/3']   the frame's shape; `''` lets the content set its height
+ * @param {string}    [src]            a picture by its address, in place of `children`, drawn at its own shape
+ * @param {string}    [alt]            the picture in words, with `src`
+ * @param {number}    [width]          the picture's width in pixels, with `src`
+ * @param {string}    [className]      extra classes
  */
 function FigureDefault({ label, caption, aspect = '5/3', className = '', children }) {
   return (

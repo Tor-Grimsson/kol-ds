@@ -47,7 +47,7 @@ What Kolbox looks like, read off kol-fxr's own screens with `getComputedStyle`, 
 that carries each value. This is the sheet media and every other Kolbox page is measured against
 (plan-2026-12-06-media-kolbox W4).
 
-**Corners are 4 in KOL, not the 5 measured below** (his word 2026-12-13: "4 px is better then 5px"). Every "radius 5" in these tables is fxr's value as read; KOL's controls, menu rows, tooltips and wells draw 4.
+**Corners are 4 in KOL, not the 5 measured below** (his word 2026-12-13: "4 px is better then 5px"). Every "radius 5" in these tables is fxr's value as read; KOL's controls, menu rows, tooltips and wells draw 4. **A measured 13 is 12 in KOL** (his word 2026-12-16): menus, the tool dock and the file cards draw 12, as windows do.
 
 **How it was read.** fxr at 1440 by 900, dark (its default), on 2026-12-06: Home (`/#/home`), the
 editor on Poster draft (`/#/editor`), its nine menus, the search popover, the colour picker, the style
@@ -80,7 +80,7 @@ what differs.
 | Role | fxr | Read on | KOL variable | Media |
 |---|---|---|---|---|
 | Region line (rail edge, rail head, section top, popover rule, dock divider) | 1px `#444444` | `aside::before`, the rail head's `::before`, `.kol-section--kolbox::before`, `.kol-color-popover-rule--kolbox`, the dock's 1 by 24 divider | `--kol-ui-line` | same (1.1) |
-| Outlined field edge | 1px `#444444`, radius 4 | All types, Last modified, the bucket Dropdown | `--kol-dd-field-line` | same |
+| Outlined field edge | 1px `#444444`, radius 4 | All types, Last modified, the bucket Dropdown | `--kol-ui-line` | same |
 | Menu divider | 1px white 12%, the panel's full width, 7 above and below | the account, file and More menus, the Move to submenu | `--kol-menu-rule-ink` (`--kol-fg-12`), `--kol-menu-rule-my` | same |
 | Caret (Dropdown chevron) | 8 by 8, stroke 1px on screen (non-scaling), `#b2b2b2` | All types | `--kol-oq-64`, `.kol-dd-caret` | 0.75px on screen (5.3) |
 | Icon stroke | 1 in a 24 box, drawn at 16, `#b2b2b2` | Home's rail icons | `.kol-kolbox-icon` | same |
@@ -112,10 +112,10 @@ line, P23) or a file key. Ordered so each reads below the one above; this is the
 | 4 | Section heading | Inter 11/16, 550, white | Page, Layers, Position, Starred | `.kol-ui-section`, `--kol-ui-title-weight` 550 | the Rail's section headings (`.kol-settings-heading`) |
 | 5 | Row name, strong | Inter 11/16, 550, white | Home's file names | `--kol-ui-row-strong-weight` | not used |
 | 6 | Row, value, control text | Inter 11/16, 450, white, 0.005em | rail rows, menu rows, X and Y values, buttons | `.kol-ui-row`, `--kol-ui-list-row-weight` 450, `--kol-ui-text` | same |
-| 7 | Control label (a field's lead) | Inter 11/16, 400, `#b2b2b2` | Position's `X`, `Y` | `--kol-ui-lead-weight`, `--kol-ui-lead-ink` (read by `--kol-label-*`) | the settings labels, as written |
+| 7 | Control label (a field's lead) | Inter 11/16, 400, `#b2b2b2` | Position's `X`, `Y` | `--kol-ui-lead-weight`, `--kol-ui-meta-ink` (read by `--kol-label-*`) | the settings labels, as written |
 | 8 | Column head, meta, menu group label | Inter 11/16, 450, `#b2b2b2` | Name, Size, `14.8 KB`, `Not signed in` (menu head) | `--kol-ui-meta-*`, `--kol-ui-meta-ink`; `--kol-menu-label-*` | the count line, the window's sizes and status (`.kol-media-picker-meta`) |
 | 9 | Key | Inter 11/16, 450, `#b2b2b2`, right-aligned | `⌘S`, `⌥⌘⏎`, `⌘,` | `--kol-menu-kbd-*` | a menu's keys. The Shortcuts tab's keys are the key mark itself since 2026-12-08 (`KbdKeys`, SettingsSections `type: 'key'`; `.kol-settings-key` is gone) |
-| 10 | Small meta | Inter 11/15, 400, `#b2b2b2` | Recent (search), `%` | `.kol-ui-help`, `--kol-ui-help-ink` | not used |
+| 10 | Small meta | Inter 11/15, 400, `#b2b2b2` | Recent (search), `%` | `.kol-ui-help`, `--kol-ui-meta-ink` | not used |
 | 11 | Canvas label | Inter 10/14, 500, `#b2b2b2` | the frame's `Frame` | fxr's own (`text-meta`) | not used |
 
 Preview roles (media's preview pane; fxr has none): the name takes row 5, a label row 8, a value

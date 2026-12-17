@@ -7,48 +7,30 @@ import { MenuList, MenuLabel } from './MenuList.jsx'
 import { PopoverPanel, usePopover, spend, OVERLAY } from '../utilities/Popover.jsx'
 import { TONE_VARS } from '../utilities/tone.js'
 
-/**
- * The Menu* family (metric Round 4, 2026-10-31) — one family, one prefix.
- *
- *   MenuTrigger  the chip: `Button variant="tab" size="sm"`, `pressed` while open; `iconOnly` is the ⋮
- *   MenuPanel    the faint raised panel (kol-theme `.kol-menu-panel`)
- *   MenuRow · MenuDivider · MenuLabel · MenuFlyout — the parts (MenuRow / MenuFlyout / MenuDivider live in MenuItem.jsx)
- *   MenuList     the rows from `items` — the one place rows are mapped (MenuList.jsx, 2026-11-07); Menu renders it in its panel
- *   Menu         the base: `trigger` (render prop `({ open, props })`) + `items` (rows as data)
- *   MenuFilter · MenuDatePicker · MenuMore — ready-made menus, data and callbacks only
- *
- *   <Menu align="end" minWidth={224} trigger={({ open, props }) => <MenuTrigger open={open} icon="filter-lines" {...props}>Filter</MenuTrigger>} items={[
- *     { heading: 'Graph interval' },                                   // a MenuLabel row
- *     { label: 'Days', current: true, checked: true, onClick },
- *     { divider: true },
- *     { label: 'Segment', icon: 'star', disabled: true, tooltip: 'No segments saved' },
- *     { label: 'Browser', icon: 'layout', items: [{ label: 'Browser', onClick }] },   // a flyout
- *     { label: 'Last 7 days', kbd: 'W', onClick },
- *     { label: 'Export stats', trailing: 'download', onClick },
- *   ]} />
- *
- *   row keys: `icon` (kol-icons name or node) · `trailing` (+ `trailingSize`) · `current` fills the row · `indicator`
- *   'dot' (single pick) | 'check' (many-of-N) | 'chevron' · `checked` = 'check' (before the `kbd` cap) · `kbd` · `disabled` + `tooltip` (why) · `items` (a flyout of the same rows)
- *   · `tone: 'danger'` the destructive row (the error ink).
- *   `search` ({ placeholder, empty }) puts a search field above the rows and filters them by label.
- *   `children` sit above the rows.
- *   `head` (a node, `MenuHead` for the avatar over a name) sits above the search and the rows and stays put while they scroll.
- *
- *   MenuTrigger `size` (default sm) is the Button's; `leading` a node before the label (an Avatar), in place of `icon`;
- *   `chevron` the small chevron after the label. The theme may set the leading trigger's geometry (`--kol-menu-trigger-lead-*`).
- */
-
 const MORE = <IconLoader name="more-vertical" size={16} />
 
-export function MenuTrigger({ open = false, iconOnly, icon, iconComponent, leading, chevron = false, variant, size = 'sm', children, ...rest }) {
+/**
+ * MenuTrigger — The button that opens a menu.
+ *
+ * @param {boolean} [open=false] pressed while its menu is open
+ * @param {boolean|string} [iconOnly] an icon alone; `true` is the more icon
+ * @param {string} [icon] an icon before the text
+ * @param {ElementType} [iconComponent] draws the icons in place of IconLoader
+ * @param {ReactNode} [leading] a node before the text, such as an Avatar, in place of `icon`
+ * @param {boolean} [chevron=false] a small chevron after the text
+ * @param {boolean} [filled=false] a grey fill at rest, for a button that stands on the page
+ * @param {'xs'|'sm'|'md'|'lg'} [size=xs] the button's height
+ */
+export function MenuTrigger({ open = false, iconOnly, icon, iconComponent, leading, chevron = false, filled = false, variant, size = 'xs', children, ...rest }) {
+  const look = filled ? 'tab-filled' : 'tab'
   if (iconOnly) {
-    return <Button variant="tab" size={size} pressed={open} iconOnly={iconOnly === true ? 'more-vertical' : iconOnly} iconComponent={iconOnly === true ? MORE : iconComponent} {...rest} className={`kol-menu-trigger ${rest.className ?? ''}`.trim()} />
+    return <Button variant={look} size={size} pressed={open} iconOnly={iconOnly === true ? 'more-vertical' : iconOnly} iconComponent={iconOnly === true ? MORE : iconComponent} {...rest} className={`kol-menu-trigger ${rest.className ?? ''}`.trim()} />
   }
   const body = leading != null
     ? <span className="kol-menu-trigger-body inline-flex min-w-0 items-center">{leading}<span className="min-w-0 truncate">{children}</span></span>
     : chevron ? <span className="min-w-0 truncate">{children}</span> : children
   const cls = `kol-menu-trigger kol-menu-trigger--quiet${leading != null ? ' kol-menu-trigger--lead' : ''}${chevron ? ' kol-menu-trigger--chevron' : ''} ${rest.className ?? ''}`.trim()
-  return <Button variant="tab" size={size} pressed={open} iconLeft={leading != null ? undefined : icon} iconRight={chevron ? 'chevron-down' : undefined} iconComponent={iconComponent} {...rest} className={cls}>{body}</Button>
+  return <Button variant={look} size={size} pressed={open} iconLeft={leading != null ? undefined : icon} iconRight={chevron ? 'chevron-down' : undefined} iconComponent={iconComponent} {...rest} className={cls}>{body}</Button>
 }
 
 /** MenuHead — A menu's head with avatar and label. a menu's head (Menu's `head`): the avatar centred, the label under it; static, not in the arrow keys. */
@@ -106,39 +88,40 @@ const PLACE = { 'bottom-start': 'bottom-start', 'bottom-end': 'bottom-end', 'lef
 const GAP = { 'left-start': 8, 'right-start': 8 }
 
 /**
- * Menu — The list that floats over a trigger. THE menu (plan-2026-10-31-menu-engine W1; one menu since plan-2026-11-29-one-set-fold W3). Every list that floats
- * over a trigger or an anchor is this: the Menu* menus, Dropdown (a `fused` select, and its field's list), MultiSelect
- * (columns), MenuItem (a menubar entry), ContextMenu (a point), MenuBar, the kolbox menus. Its look is the theme's
- * (`--kol-menu-*`, kol-theme `.kol-menu-panel` and its rows): the default theme draws KOL's panel, `data-theme-variant=
- * "kolbox"` kolbox's (rows 24 touching, the lit row solid accent, the check in the leading column, plain shortcuts).
+ * Menu — A list of actions that opens from a button.
  *
- *   trigger   render prop `({ open, props })` — any trigger: MenuTrigger chip, a select, the ⋮, a menubar button
- *   anchor    instead of a trigger: an element, a ref, anything with getBoundingClientRect, or a point `{ x, y }` (a
- *             right-click). With neither, the panel hangs under the element it is rendered in (Folio's in-place list)
- *   placement anchored: bottom-start (unset), bottom-end, left-start, right-start, over (the list over its field, the
- *             `highlighted` row lying on it). With a trigger: `align` 'start' | 'end', the panel's edge flush with it
- *   items     rows as data (MenuList's keys); or `groups` (kolbox's: `[[row], { title, rows }]`, rows `{ label, value,
- *             icon, check, shortcut, tag, submenu, disabled, highlighted, inset }`); `onSelect(row)` on any pick
- *   fused     the panel continues the trigger: no gap, its width, top corners squared, never flips
- *   tone      nothing to pass: the trigger's resolved `--kol-tone-*` ride onto the portalled panel
- *   closeOnSelect  false keeps the panel open while rows toggle (a multiselect)
- *   open / defaultOpen / onOpenChange / onClose  controlled or not; `onClose` runs on every close
- *   offset    the gap (default 4; a fused panel -1, a point anchor 4, beside 8)
- *   search · minWidth · panelClassName (the panel's class) · panelStyle · aria-label · accent · children (above the rows;
- *             a function gets `{ close }`); head (above the search and the rows, outside their scroll: `MenuHead`)
- *   size      'lg': rows on the lg step, 40 high (the Create menu); unset the theme's row
- *   variant   'kolbox' | 'folio' are accepted and do nothing: the theme draws the look (on the retirement ledger)
+ * Every list that floats over a trigger is this one: Dropdown, Combobox, ContextMenu and MenuBar draw it. Its look is
+ * the theme's. Keys: the arrows move the lit row, Enter picks or opens a submenu, ArrowRight and ArrowLeft open and
+ * close a submenu, a letter jumps to the next row that starts with it, Escape closes the top menu.
  *
- * The keys, every menu (kolbox's): the panel takes focus on open; the arrows move the lit row, Enter picks (or opens a
- * flyout), ArrowRight opens and ArrowLeft closes a flyout, a letter jumps to the next row that starts with it, Escape
- * closes the topmost menu only. No row is lit on open; the pointer lights the row it moves on. Closed from a trigger, the
- * focus goes back to it. A press outside closes, except one inside a menu or layer opened later (a child, a field's
- * list); a press on the canvas (`[data-canvas]`) that closes it is spent there.
+ * @param {Function} [trigger] `({ open, props })`, the button that opens it; spread `props` on it
+ * @param {Element|Object} [anchor] in place of a trigger: an element, a ref, or a point `{ x, y }`
+ * @param {Array} [items] the rows: `{ label, onClick, icon, kbd, checked, indicator, disabled, tooltip, tone, items }`, `{ heading }`, `{ divider: true }`; a row with `items` opens a submenu
+ * @param {Array} [groups] rows in groups, `[[row], { title, rows }]`, in place of `items`
+ * @param {Function} [onSelect] `(row)` on any pick
+ * @param {'bottom-start'|'bottom-end'|'left-start'|'right-start'|'over'} [placement=bottom-start] where it opens from an anchor
+ * @param {'start'|'end'} [align=start] which edge it keeps with its trigger
+ * @param {number} [offset=4] the gap to the trigger
+ * @param {number} [minWidth] the least width
+ * @param {Object} [search] `{ placeholder, empty }`: a field above the rows that filters them
+ * @param {ReactNode} [head] a node above the rows that stays while they scroll, such as `MenuHead`
+ * @param {boolean} [open] open, when you keep the state
+ * @param {boolean} [defaultOpen=false] opens on mount
+ * @param {Function} [onOpenChange] `(open)`
+ * @param {Function} [onClose] on every close
+ * @param {boolean} [closeOnSelect=true] `false` keeps it open while rows are picked
+ * @param {boolean} [stayOpen=false] an outside press does not close it
+ * @param {boolean} [fused=false] the list continues its trigger, at its width
+ * @param {'xs'|'sm'|'md'|'lg'} [size=xs] the rows' height and text, as the trigger's of that size: 24 for `xs`, 28 for `sm`, 32 for `md`, 40 for `lg`
+ * @param {string} [panelClassName] on the list
+ * @param {Object} [panelStyle] on the list
+ * @param {string} [aria-label] names the list
+ * @param {ReactNode|Function} [children] above the rows; a function gets `{ close }`
  */
 export function Menu({
   items, groups, onSelect, trigger, anchor, placement, align = 'start', minWidth, offset, defaultOpen = false,
   open: openProp, onOpenChange, onClose, stayOpen = false, closeOnSelect = true, fused = false, search, role = 'menu',
-  panelClassName = '', panelStyle, rootClassName, className = '', accent, 'aria-label': ariaLabel, nested = false, head, size,
+  panelClassName = '', panelStyle, rootClassName, className = '', 'aria-label': ariaLabel, nested = false, head, size,
   children,
 }) {
   const [own, setOwn] = useState(defaultOpen)
@@ -274,19 +257,19 @@ export function Menu({
   return (
     <>
       {trigger ? (
-        <span data-accent={accent === 'secondary' ? accent : undefined} ref={(el) => { rootRef.current = el; popover.refs.setReference(el) }} className={rootClassName ?? `inline-flex align-middle ${className}`.trim()}>
+        <span ref={(el) => { rootRef.current = el; popover.refs.setReference(el) }} className={rootClassName ?? `inline-flex align-middle ${className}`.trim()}>
           {trigger({ open, props: { ...popover.getReferenceProps(), 'aria-pressed': undefined } })}
         </span>
       ) : !a && <span ref={here} hidden />}
       {open && (
-        <PopoverPanel popover={popover} panel={false} focus={false} panelRef={mount}
-          className={`kol-menu-panel${fused ? ' kol-menu-panel--fused' : ' w-max'}${size === 'lg' ? ' kol-menu-panel--lg' : ''} outline-none ${panelClassName}`.replace(/\s+/g, ' ').trim()}
+        <PopoverPanel popover={popover} panel={false} focus={false} lockScroll panelRef={mount}
+          className={`kol-menu-panel${fused ? ' kol-menu-panel--fused' : ' w-max'}${size === 'md' || size === 'lg' ? ` kol-menu-panel--${size}` : ''} outline-none ${panelClassName}`.replace(/\s+/g, ' ').trim()}
           style={{ ...ambient, ...(minWidth ? { minWidth } : null), ...panelStyle }}
           floatingProps={{
             tabIndex: -1, 'aria-label': ariaLabel, 'data-menu-panel': '', 'data-overlay': 'menu', 'data-kolbox-overlay': 'menu', 'data-kolbox-menu': '',
-            'data-accent': accent === 'secondary' ? accent : undefined, onKeyDown, onPointerMove, onScroll: measure,
+            onKeyDown, onPointerMove, onScroll: measure,
           }}>
-          <div data-accent={accent === 'secondary' ? accent : undefined} role="none" className="flex flex-col gap-[var(--kol-menu-gap,var(--kol-spacing-0-5))] min-h-0" onClick={(e) => { if (closeOnSelect && e.target.closest('[data-menu-item]')) close() }}>
+          <div role="none" className="flex flex-col gap-[var(--kol-menu-gap,var(--kol-spacing-0-5))] min-h-0" onClick={(e) => { if (closeOnSelect && e.target.closest('[data-menu-item]')) close() }}>
             {head != null && <div data-menu-head="" className="kol-menu-head sticky z-[1] shrink-0">{head}</div>}
             <MenuList items={rows} search={search} onSelect={onSelect}>
               {typeof children === 'function' ? children({ close }) : children}
@@ -330,7 +313,7 @@ export function MenuFilter({ groups = [], onPick, active = [], onRemove, onClear
               <div className="flex-1 min-w-0">
                 <MenuList items={[{ key: f.key, rowClass: rowCls, label: f.label, onClick: () => onPick?.({ group: f.group, field: f.field }) }]} />
               </div>
-              <Button tone="ghost" size="xs" iconOnly="x" aria-label={`Remove filter: ${f.label}`} onClick={() => onRemove?.(f)} />
+              <Button variant="ghost" size="xs" iconOnly="x" aria-label={`Remove filter: ${f.label}`} onClick={() => onRemove?.(f)} />
             </div>
           ))}
           {active.length > 1 && onClear && <MenuList items={[{ key: 'clear', rowClass: rowCls, label: 'Clear all', onClick: onClear }]} />}
@@ -338,28 +321,6 @@ export function MenuFilter({ groups = [], onPick, active = [], onRemove, onClear
         </>
       )}
     </Menu>
-  )
-}
-
-/**
- * MenuDatePicker — A menu for picking a date range. range `groups` (`[[{ key, label, kbd }]]`, a rule between groups), `value` the current key (filled,
- * ✓), `onChange(key)` (a custom-range key is the caller's to open its dialog). `compare` (`{ label, kbd, onClick }`)
- * adds the compare row under a rule. The trigger shows `label` beside the calendar glyph (`icon` / `iconComponent`).
- * metric Round 6 (user: *"relation ship between tab and dropdown is much better at reference"* — plausible.io): the
- * trigger holds a value, so it wears its chip at rest — the tab's pressed oq-08, the panel's own ground, one family —
- * and the panel opens right-aligned 8px under it (plausible.io measured: 8px, right edges flush).
- */
-export function MenuDatePicker({ groups = [], value, onChange, label, icon = 'calendar', iconComponent, compare, align = 'end', minWidth = 224, variant }) {
-  const items = [
-    ...groups.flatMap((g, i) => [
-      ...(i > 0 ? [{ divider: true }] : []),
-      ...g.map((r) => ({ key: r.key, label: r.label, current: r.key === value, indicator: r.key === value ? 'dot' : undefined, kbd: r.kbd, onClick: () => onChange?.(r.key) })),
-    ]),
-    ...(compare ? [{ divider: true }, { key: 'compare', label: compare.label, kbd: compare.kbd, onClick: compare.onClick }] : []),
-  ]
-  return (
-    <Menu align={align} minWidth={minWidth} offset={8} items={items}
-      trigger={({ open, props }) => <MenuTrigger open={open} icon={icon} iconComponent={iconComponent} variant={variant} {...props}>{label}</MenuTrigger>} />
   )
 }
 

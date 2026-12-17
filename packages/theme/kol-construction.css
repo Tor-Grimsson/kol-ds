@@ -1,13 +1,13 @@
-:root[data-theme-variant="kolbox"],
-[data-theme-variant="kolbox"][data-theme="dark"]:not(:root) {
+:root:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))),
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant])))[data-theme="dark"]:not(:root) {
   --kol-construction-ground: var(--kol-ui-canvas);
   --kol-construction-form: var(--kol-surface-on-primary);
   --kol-construction-line: color-mix(in srgb, var(--kol-surface-on-primary) var(--kol-ui-ruler-ink, 32%), transparent);
   --kol-construction-accent: #d98a5f;
   --kol-construction-guide: color-mix(in srgb, var(--kol-construction-form) 64%, transparent);
 }
-:root[data-theme-variant="kolbox"][data-theme="light"],
-[data-theme-variant="kolbox"][data-theme="light"]:not(:root) {
+:root:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant])))[data-theme="light"],
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant])))[data-theme="light"]:not(:root) {
   --kol-construction-ground: #eeede8;
   --kol-construction-form: #0b0d11;
   --kol-construction-line: #bdbcb5;
@@ -15,7 +15,8 @@
   --kol-construction-guide: color-mix(in srgb, var(--kol-construction-form) 64%, transparent);
 }
 @media (prefers-color-scheme: light) {
-  :root[data-theme-variant="kolbox"]:not([data-theme]) {
+  /* GENERATED from the rule above by scripts/generate-scheme-copies.mjs */
+  :root:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))):not([data-theme]) {
     --kol-construction-ground: #eeede8;
     --kol-construction-form: #0b0d11;
     --kol-construction-line: #bdbcb5;

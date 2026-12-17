@@ -16,14 +16,13 @@
   --kol-hw-scope-font: 10px sans-serif;
 }
 
-[data-theme-variant="kolbox"] {
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) {
   --kol-ui-value-font: var(--kol-font-family-sans);
   --kol-ui-value-text: var(--kol-ramp-size-t7);
   --kol-ui-value-text-lh: var(--kol-ramp-line-height-t7);
   --kol-ui-value-weight: 450;
   --kol-ui-row-strong-weight: 550;
-  --kol-ui-lead-weight: 400; --kol-ui-lead-ink: var(--kol-oq-64);
-  --kol-ui-help-ink: var(--kol-oq-64);
+  --kol-ui-lead-weight: 400;
   --kol-ui-meta-font: var(--kol-font-family-sans); --kol-ui-meta-text: var(--kol-ui-text); --kol-ui-meta-text-lh: var(--kol-ui-text-lh);
   --kol-ui-meta-weight: 450; --kol-ui-meta-text-ls: var(--kol-ui-text-ls); --kol-ui-meta-ink: var(--kol-oq-64);
   --kol-ui-label-text: var(--kol-ui-text); --kol-ui-label-text-lh: var(--kol-ui-text-lh); --kol-ui-row-ink: var(--kol-surface-on-primary); --kol-label-case: none;
@@ -55,24 +54,25 @@
 
 .kol-rail-head-title { text-transform: uppercase; color: var(--kol-fg-emphasis); }
 .kol-text-tab { color: var(--kol-fg-subtle); }
-.kol-text-tab:hover { color: var(--kol-fg-meta); }
+.kol-text-tab { --kol-press-hover-fg: var(--kol-fg-meta); }
 .kol-text-tab[data-active] { color: var(--kol-fg-scream); }
 .kol-settings-heading, .kol-command-panel .kol-command-group { font-family: var(--kol-type-text-font, var(--kol-font-family-mono)); font-size: 12px; line-height: 1; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--kol-fg-strong); }
 .kol-settings-row { --kol-label-case: uppercase; }
 .kol-media-picker-meta { color: var(--kol-fg-meta); }
 
-[data-theme-variant="kolbox"] .kol-rail-head-title { font-family: var(--kol-ui-document-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-document-text); font-weight: var(--kol-ui-document-weight, var(--kol-ui-title-weight)); line-height: var(--kol-ui-document-text-lh); letter-spacing: var(--kol-ui-text-ls); text-transform: none; color: var(--kol-surface-on-primary); }
-[data-theme-variant="kolbox"] .kol-text-tab { font-family: var(--kol-ui-row-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-text); font-weight: var(--kol-ui-list-row-weight, 450); line-height: var(--kol-ui-text-lh); letter-spacing: var(--kol-ui-text-ls); color: var(--kol-oq-64); }
-[data-theme-variant="kolbox"] .kol-text-tab:is(:hover, [data-active]) { color: var(--kol-surface-on-primary); }
-[data-theme-variant="kolbox"] .kol-settings-heading { font-family: var(--kol-ui-section-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-text); font-weight: var(--kol-ui-title-weight); line-height: var(--kol-ui-text-lh); letter-spacing: var(--kol-ui-text-ls); text-transform: none; color: var(--kol-surface-on-primary); }
-[data-theme-variant="kolbox"] .kol-settings-row { --kol-label-case: none; }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-rail-head-title { font-family: var(--kol-ui-document-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-document-text); font-weight: var(--kol-ui-document-weight, var(--kol-ui-title-weight)); line-height: var(--kol-ui-document-text-lh); letter-spacing: var(--kol-ui-text-ls); text-transform: none; color: var(--kol-surface-on-primary); }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-text-tab { font-family: var(--kol-ui-row-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-text); font-weight: var(--kol-ui-list-row-weight, 450); line-height: var(--kol-ui-text-lh); letter-spacing: var(--kol-ui-text-ls); color: var(--kol-oq-64); }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-text-tab { --kol-press-hover-fg: var(--kol-surface-on-primary); }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-text-tab[data-active] { color: var(--kol-surface-on-primary); }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-settings-heading { font-family: var(--kol-ui-section-font, var(--kol-font-family-sans)); font-size: var(--kol-ui-text); font-weight: var(--kol-ui-title-weight); line-height: var(--kol-ui-text-lh); letter-spacing: var(--kol-ui-text-ls); text-transform: none; color: var(--kol-surface-on-primary); }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-settings-row { --kol-label-case: none; }
 .kol-media-picker-name { font-size: 12px; line-height: 16px; font-weight: 500; }
-[data-theme-variant="kolbox"] .kol-media-picker-name { font-family: var(--kol-ui-value-font); font-size: var(--kol-ui-value-text); line-height: var(--kol-ui-value-text-lh); font-weight: 500; }
-[data-theme-variant="kolbox"] .kol-media-picker-meta { font-family: var(--kol-ui-meta-font); font-size: var(--kol-ui-meta-text); font-weight: var(--kol-ui-meta-weight); line-height: var(--kol-ui-meta-text-lh); letter-spacing: var(--kol-ui-meta-text-ls); color: var(--kol-ui-meta-ink); }
-.kol-preview-name { color: var(--kol-preview-name-ink, var(--kol-fg-default)); }
-.kol-preview-value { color: var(--kol-fg-default); }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-media-picker-name { font-family: var(--kol-ui-value-font); font-size: var(--kol-ui-value-text); line-height: var(--kol-ui-value-text-lh); font-weight: 500; }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-media-picker-meta { font-family: var(--kol-ui-meta-font); font-size: var(--kol-ui-meta-text); font-weight: var(--kol-ui-meta-weight); line-height: var(--kol-ui-meta-text-lh); letter-spacing: var(--kol-ui-meta-text-ls); color: var(--kol-ui-meta-ink); }
+.kol-preview-name { color: var(--kol-preview-name-ink, var(--kol-fg-body)); }
+.kol-preview-value { color: var(--kol-fg-body); }
 .kol-preview-label { color: var(--kol-fg-meta); }
-[data-theme-variant="kolbox"] .kol-preview-name { font-family: var(--kol-font-family-sans); font-size: var(--kol-ui-text); line-height: var(--kol-ui-text-lh); letter-spacing: var(--kol-ui-text-ls); font-weight: var(--kol-ui-row-strong-weight); color: var(--kol-surface-on-primary); }
-[data-theme-variant="kolbox"] .kol-preview-label { color: var(--kol-ui-meta-ink); }
-[data-theme-variant="kolbox"] .kol-preview-value { color: var(--kol-surface-on-primary); }
-[data-theme-variant="kolbox"] :is(.kol-media-library, [data-window="media-picker"]) .kol-mono-12:not(.kol-preview-name) { font-family: var(--kol-font-family-sans); font-size: var(--kol-ui-text); line-height: var(--kol-ui-text-lh); letter-spacing: var(--kol-ui-text-ls); font-weight: var(--kol-ui-list-row-weight, 450); }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-preview-name { font-family: var(--kol-font-family-sans); font-size: var(--kol-ui-text); line-height: var(--kol-ui-text-lh); letter-spacing: var(--kol-ui-text-ls); font-weight: var(--kol-ui-row-strong-weight); color: var(--kol-surface-on-primary); }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-preview-label { color: var(--kol-ui-meta-ink); }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-preview-value { color: var(--kol-surface-on-primary); }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) :is(.kol-media-library, [data-window="media-picker"]) .kol-mono-12:not(.kol-preview-name) { font-family: var(--kol-font-family-sans); font-size: var(--kol-ui-text); line-height: var(--kol-ui-text-lh); letter-spacing: var(--kol-ui-text-ls); font-weight: var(--kol-ui-list-row-weight, 450); }

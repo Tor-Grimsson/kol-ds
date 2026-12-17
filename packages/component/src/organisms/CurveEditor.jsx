@@ -1,6 +1,6 @@
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
-import Dropdown from '../molecules/Dropdown.jsx'
+import ControlsCard from '../molecules/ControlsCard.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 
 export const CURVE_KINDS = [
@@ -28,7 +28,7 @@ export function defaultCurveFor(kind) {
 const num = (v, fb) => { const n = Number(v); return Number.isFinite(n) ? n : fb }
 
 function NumberField({ value, onCommit, ...rest }) {
-  return <Input type="number" variant="filled" size="sm" {...rest} value={String(value)} onCommit={onCommit} />
+  return <Input type="number" variant="filled" size="xs" {...rest} value={String(value)} onCommit={onCommit} />
 }
 
 function ExprField({ label, value, args, validate, onCommit }) {
@@ -36,7 +36,7 @@ function ExprField({ label, value, args, validate, onCommit }) {
   return (
     <LabeledControl label={label} hint={bad ? 'doesn’t compile — last good kept' : undefined}>
       <Input
-        variant="filled" size="sm" className="w-full"
+        variant="filled" size="xs" className="w-full"
         style={{ fontFamily: 'var(--kol-type-text-font, var(--kol-font-family-mono))', fontVariantLigatures: 'none' }}
         value={value ?? ''}
         onCommit={(v) => { if (v !== value) onCommit(v) }}
@@ -68,7 +68,7 @@ function TermsEditor({ def, commit }) {
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between">
         <span className="kol-helper-10 text-meta">Vectors</span>
-        <Button tone="accent" size="sm" onClick={addTerm}>Add</Button>
+        <Button variant="accent" size="xs" onClick={addTerm}>Add</Button>
       </div>
       <div className="grid grid-cols-[1fr_1fr_1fr_auto] gap-1.5 items-center min-w-0 [&>*]:min-w-0">
         <span className="kol-helper-10 text-meta text-center">amp</span>
@@ -92,37 +92,30 @@ function TermRow({ term, onSet, onRemove, canRemove }) {
       {cell('amp', 1)}
       {cell('freq', 1)}
       {cell('phase', 0)}
-      <Button tone="ghost" size="sm" onClick={onRemove} disabled={!canRemove} aria-label="Remove vector">×</Button>
+      <Button variant="ghost" size="xs" onClick={onRemove} disabled={!canRemove} aria-label="Remove vector">×</Button>
     </>
   )
 }
 
 /**
- * CurveEditor — Author a curve by kind and expression. curve authoring: a kind picker, per-kind ranges and
- * EXPRESSION fields, and the epicycle term list.
+ * CurveEditor — Write a curve as a kind and its formulas: polar, parametric, a sum of circles, points or a Maurer rose.
  *
- * Lifted from kol-fxr's editor (`compose/inspectors/CurveEditor.jsx`,
- * `editor-panels-the-held-specs` A4, 2026-09-03) with its two couplings
- * dropped: the compiler (`loops/math/mathfn`) is the `validate` seam, and the
- * stock-clip table (`loops/math/curves`) is the `stock` prop.
+ * It is a ControlsCard: the kind is its menu, the formulas its fields, and `preview` the drawing beside them.
  *
- * FORK-ON-EDIT, kept exactly: while the layer shows a stock clip the editor
- * displays that clip's definition (`value`), and the FIRST commit forks it —
- * `onChange` fires with `fork: true` and the extras the fork should seed
- * (`copies` / `spiral` from the stock clip, unless the caller says they were
- * already moved). The shared clip table is never mutated; the caller writes
- * `{ clip: 'custom', custom, ...extras }`. A kind switch replaces the whole
- * def with that kind's defaults.
+ * Changing the kind starts from that kind's defaults. While `stock` is set, the first change copies the stock curve
+ * into your own, and `onChange` says so.
  *
- * @param {Object} value - The curve def being edited: `{ kind, range?, r?, x?, y?, z?, turns?, terms?, count?, a?, n?, d? }`
- * @param {Function} onChange - `(nextDef, { fork, extras }) => void` — `fork` is true when this commit leaves a stock clip; `extras` carries what the fork seeds
- * @param {{label: string, copies?: number, spiral?: number, layerCopies?: number, layerSpiral?: number}} [stock] - Present while the layer still shows a STOCK clip: its label, its authored `copies` / `spiral`, and the layer's current ones so the fork only seeds what the user has not moved. Omit once the curve is custom
- * @param {Function} [validate] - `(expr, args) => boolean` — the consumer's compiler; omitted, every expression is accepted without a hint
- * @param {Array<{value: string, label: string}>} [kinds] - The kind picker (default `CURVE_KINDS`)
- * @param {Function} [defaultFor] - `(kind) => def` for a kind switch (default `defaultCurveFor`)
- * @param {string} [className] - Extra classes on the editor
+ * @param {Object} value  the curve, `{ kind, range, r, x, y, z, turns, terms, count, a, n, d }` as its kind needs
+ * @param {Function} onChange  `(curve, { fork, extras }) => void`; `fork` is true when this change leaves a stock curve
+ * @param {Object} [stock]  a stock curve being shown, `{ label, copies, spiral, layerCopies, layerSpiral }`; unset once it is your own
+ * @param {Function} [validate]  `(formula, args) => boolean`; a formula that fails shows a note under its field
+ * @param {Array} [kinds]  the kinds in the menu, `[{ value, label }]`
+ * @param {Function} [defaultFor]  `(kind) => curve`, the curve a new kind starts from
+ * @param {ReactNode} [preview]  the curve drawn, beside the fields
+ * @param {'sm'|'md'} [size='sm']  the card's text, as ControlsCard's
+ * @param {string} [className]  on the card
  */
-export default function CurveEditor({ value, onChange, stock = null, validate, kinds = CURVE_KINDS, defaultFor = defaultCurveFor, className = '' }) {
+export default function CurveEditor({ value, onChange, stock = null, validate, kinds = CURVE_KINDS, defaultFor = defaultCurveFor, preview, size = 'sm', className = '' }) {
   const def = value ?? defaultFor('polar')
   const kind = def.kind || 'polar'
   const isCustom = stock == null
@@ -141,9 +134,7 @@ export default function CurveEditor({ value, onChange, stock = null, validate, k
   }
 
   return (
-    <div className={`kol-curve-editor flex flex-col gap-3 ${className}`.trim()}>
-      <span className="kol-helper-10 text-meta">Curve</span>
-      <Dropdown size="sm" variant="subtle" className="w-full" options={kinds} value={kind} onChange={setKind} />
+    <ControlsCard label="Curve" options={kinds} value={kind} onChange={setKind} preview={preview} size={size} className={`kol-curve-editor ${className}`.trim()}>
       {!isCustom && (
         <p className="kol-mono-10 text-meta">Editing “{stock.label}” forks it to a custom curve.</p>
       )}
@@ -189,6 +180,6 @@ export default function CurveEditor({ value, onChange, stock = null, validate, k
           <LabeledControl label="d°"><NumberField value={def.d ?? 71} onCommit={(v) => commit({ d: num(v, def.d ?? 71) })} /></LabeledControl>
         </div>
       )}
-    </div>
+    </ControlsCard>
   )
 }

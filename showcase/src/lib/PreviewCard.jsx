@@ -116,17 +116,17 @@ export default function PreviewCard({
         <div className="ml-auto flex items-center gap-2">
           {tab === 'preview' && axes.length > 0 && (
             <MultiSelect
-              size="sm"
+              size="xs"
               groups={axes.map((a) => ({ id: a.id, label: a.label, options: a.options.map((v) => ({ value: v, label: a.labels?.[v] ?? capitalise(v) })) }))}
               value={Object.fromEntries(axes.map((a) => [a.id, a.value]))}
               onChange={(id, v) => axes.find((a) => a.id === id)?.set(v)}
             />
           )}
           {tab === 'preview' && axes.some((a) => a.id === 'ground') && (
-            <Input size="sm" className="w-20" placeholder="#" aria-label="Background colour" value={typed} onChange={(e) => typeGround(e.target.value.trim())} />
+            <Input size="xs" className="w-20" placeholder="#" aria-label="Background colour" value={typed} onChange={(e) => typeGround(e.target.value.trim())} />
           )}
           {tab === 'preview' && Examples && (hasMore || all) && (
-            <Button size="sm" tone="ghost" pressed={all} onClick={() => setAll((v) => !v)}>Show all</Button>
+            <Button size="xs" variant="ghost" pressed={all} onClick={() => setAll((v) => !v)}>Show all</Button>
           )}
           {actions && <div className="flex items-center gap-1">{actions(tab, { ...knobs, all, ground })}</div>}
         </div>

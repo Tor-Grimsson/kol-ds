@@ -283,8 +283,8 @@ export default function App() {
         <span className="kol-eyebrow text-body">Sign in</span>
         <p className="kol-mono-12 text-meta">The app's own sign-in page, where every Sign in the Hub draws lands.</p>
         <div className="flex gap-2">
-          <Button size="md" onClick={() => { setSignedIn(true); navigate('/') }}>Sign in</Button>
-          <Button size="md" tone="primary" onClick={() => navigate('/')}>Back</Button>
+          <Button size="xs" onClick={() => { setSignedIn(true); navigate('/') }}>Sign in</Button>
+          <Button size="xs" variant="secondary" onClick={() => navigate('/')}>Back</Button>
         </div>
       </div>
     )
@@ -332,12 +332,12 @@ export default function App() {
             caseControls={rowsOpen ? (
               <div className="flex items-start justify-between gap-6 pb-6">
                 <div className="flex items-center gap-2">
-                  <Button size="sm" tone="primary" onClick={() => addRow('1u')}>Add 1U row</Button>
-                  <Button size="sm" tone="primary" onClick={() => addRow('3u')}>Add 3U row</Button>
+                  <Button size="xs" variant="secondary" onClick={() => addRow('1u')}>Add 1U row</Button>
+                  <Button size="xs" variant="secondary" onClick={() => addRow('3u')}>Add 3U row</Button>
                 </div>
                 <div className="flex flex-col items-end gap-2">
                   {rows.map((r, i) => (
-                    <Button key={r.id} size="sm" tone="primary" iconRight="trash" onClick={() => setRows((rs) => rs.filter((x) => x.id !== r.id))}>{`Row ${i + 1}, ${r.height.toUpperCase()}`}</Button>
+                    <Button key={r.id} size="xs" variant="secondary" iconRight="trash" onClick={() => setRows((rs) => rs.filter((x) => x.id !== r.id))}>{`Row ${i + 1}, ${r.height.toUpperCase()}`}</Button>
                   ))}
                 </div>
               </div>

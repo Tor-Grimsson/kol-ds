@@ -1,7 +1,7 @@
 import HomeDoc from './HomeDoc.jsx'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Button, ViewToggle } from '@kolkrabbi/kol-component'
+import { Button, ToggleGroup } from '@kolkrabbi/kol-component'
 import { DocHeader } from '@kolkrabbi/kol-workshop'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import BlockViewer from './BlockViewer.jsx'
@@ -128,18 +128,9 @@ export default function CollectionLanding({
           <DocTabs tabs={tabs} value={tab} onChange={setTab} variant="plain" ariaLabel="Category" />
           <div className="ml-auto flex items-center gap-4">
             {tab === 'all' && (
-              <ViewToggle
-                viewMode={view}
-                onViewChange={setView}
-                variant="icon"
-                iconVariant="solid"
-                options={[
-                  { value: 'grid', label: 'Grid view', icon: 'grid' },
-                  { value: 'list', label: 'List view', icon: 'view-list' },
-                ]}
-              />
+              <ToggleGroup ariaLabel="View" value={view} onChange={setView} options={[{ value: 'grid', icon: 'grid', ariaLabel: 'Grid view' }, { value: 'list', icon: 'view-list', ariaLabel: 'List view' }]} />
             )}
-            <Button tone="accent" size="sm" selected={tab === 'all'} onClick={() => setTab('all')}>
+            <Button variant="accent" size="xs" selected={tab === 'all'} onClick={() => setTab('all')}>
               {hero.browseLabel}
             </Button>
           </div>

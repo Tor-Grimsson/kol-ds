@@ -34,7 +34,7 @@ export default function WindowStroke({ value = {}, layerId, disabled = false, on
   return (
     <WindowPane title="Stroke" name="stroke" onClose={onClose}>
       <LabeledControl horizontal label="Weight">
-        <Input size="sm" key={`${layerId}-${weight}`} aria-label="Weight" defaultValue={`${weight} pt`} disabled={disabled} className="w-24"
+        <Input size="xs" key={`${layerId}-${weight}`} aria-label="Weight" defaultValue={`${weight} pt`} disabled={disabled} className="w-24"
           onBlur={(e) => commit(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
       </LabeledControl>
       <LabeledControl horizontal label="Style"><TabsRow variant="track" choice ariaLabel="Style" tabs={off(STYLE_OPTIONS, disabled)} value={style} onChange={(s) => !disabled && onStyle?.(s)} className="w-full" /></LabeledControl>

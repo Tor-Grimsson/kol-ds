@@ -17,7 +17,10 @@
  *
  *   C1  every class a component's variant map emits must EXIST in the theme
  *   C2  on an INTERACTIVE component, every one of those classes must carry a
- *       `:hover` rule
+ *       `:hover` rule, or the component's base class (the variant class with
+ *       its `--modifier` cut, emitted as a literal beside it) carries one for
+ *       every variant. Tag since plan-2026-12-16-small-kol-code 2.63: no hover
+ *       fill, one underline on `.kol-tag:is(a, button):hover` for all four.
  *   C3  no ARBITRARY chrome values at a call site — radius, shadow, scrim and
  *       blur come from the scale, not from square brackets
  *
@@ -56,7 +59,7 @@ const CSS = readdirSync(themeDir)
 
 const esc = (cls) => cls.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const definesClass = (cls) => new RegExp(`\\.${esc(cls)}(?![\\w-])`).test(CSS)
-const hasHover = (cls) => new RegExp(`\\.${esc(cls)}(?![\\w-])[^{,]*:hover`).test(CSS)
+const hasHover = (cls) => new RegExp(`\\.${esc(cls)}(?![\\w-])(?:\\([^)]*\\)|[^{,(])*:hover`).test(CSS)
 
 const walk = (dir, out = []) => {
   for (const name of readdirSync(dir)) {
@@ -107,7 +110,9 @@ for (const dir of componentDirs) {
         )
         continue
       }
-      if (isInteractive && !hasHover(cls)) {
+      const base = cls.replace(/--[\w-]+$/, '')
+      const baseHover = base !== cls && code.includes(`'${base}'`) && hasHover(base)
+      if (isInteractive && !hasHover(cls) && !baseHover) {
         errors.push(
           `${rel}  variant '${name}' ('.${cls}') has NO :hover rule — ` +
           `a declared variant must carry its state, or it renders dead`
@@ -151,7 +156,7 @@ for (const srcDir of [
   'packages/component/src',
   'packages/framework/src',
   'packages/workshop/src',
-  'showcase/src/lib',
+  'apps/showcase/src',
 ]) {
   for (const file of walk(join(REPO, srcDir))) {
     const rel = relative(REPO, file)

@@ -6,7 +6,7 @@ import NavRow from '../molecules/NavRow.jsx'
 import AccountMenu from '../molecules/AccountMenu.jsx'
 import Avatar from '../atoms/Avatar.jsx'
 import Button from '../atoms/Button.jsx'
-import Input from '../atoms/Input.jsx'
+import SearchInput from '../molecules/SearchInput.jsx'
 import { Menu, MenuHead, MenuTrigger } from '../molecules/Menu.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import SearchPopover from './SearchPopover.jsx'
@@ -42,7 +42,7 @@ function DropRow({ i, dropType, level = 0 }) {
   const [over, setOver] = useState(false)
   const tree = <NavRow size={level ? 'xs' : 'sm'} icon={level ? undefined : i.icon} iconColor={i.iconColor} label={i.label} count={i.count} selected={!!i.selected} lit={over} disabled={i.disabled} onClick={i.onClick}
     aria-expanded={i.children ? !!i.open : undefined} className={INDENT[Math.min(level, 2)]} />
-  const act = i.action && <Button size="sm" iconOnly={i.action.icon} iconSize={12} aria-label={i.action.label} onClick={i.action.run} data-row-action={i.id}
+  const act = i.action && <Button size="xs" iconOnly={i.action.icon} iconSize={12} aria-label={i.action.label} onClick={i.action.run} data-row-action={i.id}
     className={`absolute top-0.5 right-1 ${i.selected ? '' : 'invisible group-hover:visible group-focus-within:visible'}`} />
   if (!i.onDrop || !dropType) return act ? <div className="group relative">{tree}{act}</div> : tree
   const takes = (e) => e.dataTransfer.types.includes(dropType)
@@ -78,10 +78,10 @@ function HomeHead({ title, mark, groups, action }) {
       <Menu aria-label={title} rootClassName="flex min-w-0 flex-1" minWidth={224} offset={4} onSelect={(r) => r.run?.()} groups={groups}
         head={<MenuHead className="mt-2 mb-2" avatar={<Avatar size="md" ring className="mb-1" initial={at(mark, 24)} />} label={title} />}
         trigger={({ open, props }) => (
-          <MenuTrigger open={open} size="lg" chevron leading={<Avatar size="24" ring initial={at(mark, 16)} />} {...props} data-home-menu
+          <MenuTrigger open={open} size="md" chevron leading={<Avatar size="24" ring initial={at(mark, 16)} />} {...props} data-home-menu
             className="kol-home-rail-trigger w-full min-w-0 !justify-start"><span className="kol-home-rail-title kol-ui-document">{title}</span></MenuTrigger>
         )} />
-      {action && <Button size="lg" iconOnly={action.icon} iconSize={16} aria-label={action.label} onClick={action.onClick} data-home-inbox className="shrink-0" />}
+      {action && <Button size="md" iconOnly={action.icon} iconSize={16} aria-label={action.label} onClick={action.onClick} data-home-inbox className="shrink-0" />}
     </div>
   )
 }
@@ -120,7 +120,7 @@ export default function HomeRail({ title = 'Home', mark, homeMenu, headAction, a
     >
       <div className="flex flex-col gap-1 px-2 pb-3">
         <div ref={field} onFocus={() => recent && setPanel(true)}>
-          <Input size="md" iconLeft="search" placeholder={searchLabel} aria-label={searchLabel} type="search" value={query} onChange={(e) => onQueryChange?.(e.target.value)} onClear={clear} preset="rail" className="kol-search-field mb-1.5" />
+          <SearchInput size="md" placeholder={searchLabel} aria-label={searchLabel} value={query} onChange={(e) => onQueryChange?.(e.target.value)} onClear={clear} className="mb-1.5" />
         </div>
         {recent && <SearchPopover anchor={over} open={panel} onClose={() => setPanel(false)} query={query} onQueryChange={onQueryChange} onClear={clear} placeholder={searchLabel} {...recent} />}
         {children ?? (

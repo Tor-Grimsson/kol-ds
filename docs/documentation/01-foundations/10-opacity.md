@@ -68,7 +68,7 @@ Two questions decide which one you want: **does it flip with the theme**, and **
 | `oq-inverse-*` | **yes** → ground | inverted ink → inverted surface | `24` → `242` | retired 2026-12-03 (alias until 2027-01-02): set the part's mode and use `oq-*` |
 | `ab-*` | **yes** → **ground** | **pure** `#000` / `#fff` | `10` → `245` | a step **past** the theme's own ink — wells, scrims |
 | `ab-inverse-*` | **yes** → ink | the opposite pure pole | `245` → `10` | retired 2026-12-03 (`fg-ab-inverse-*`, `oq-ab-inverse-*`; alias until 2027-01-02): set the part's mode and use `ab-*` |
-| `absolute-*` | **no, frozen** | **the theme's** `#0e0e11` / `#fcfbf8` | `24` both | chrome that must match a surface without following the theme |
+| `absolute-*` | **no, frozen** | **the theme's** `#0b0b0c` / `#fafafa` | `24` both | chrome that must match a surface without following the theme |
 | `absolute-inverse-*` | **no, frozen** | the theme's opposite pole | `242` both | its inverted twin |
 
 `ab` and `absolute` each exist in an `fg-` (translucent) and an `oq-` (opaque) form: `fg-ab-16`, `oq-ab-16`, `fg-absolute-16`, `oq-absolute-16`, and every `-inverse` twin.
@@ -76,6 +76,8 @@ Two questions decide which one you want: **does it flip with the theme**, and **
 **Two flip directions, and that is the thing to hold on to.** `fg-*` and `oq-*` flip toward the **ink** — light ink on a dark page. `ab-*` flips toward the **ground** — in dark it is black, in light it is white. That is what makes `oq-ab-96` a well in both themes without a per-theme alias: 10 under an 18 page, 245 under a 250 page. A well needs a pole **outside** the theme's range, because a percentage of the page mixed into the page cannot darken it (user, 2026-08-30: *"applying any percentage of primary on top of primary won't make it darker, but applying a percentage of 000000 will"*).
 
 **`absolute` is the frozen family, and that is its whole job** — the theme's own two ends, identical in both themes. From 2026-08-28 to 2026-08-30 one name covered both jobs and the `sunken` tone picked the wrong one.
+
+**What ships of the copies** (plan-2026-12-16-colour-cut W1, 2026-12-16): only the steps something draws. `fg-ab` 08, 12, 24 and 48; `oq-ab` 96; `fg-absolute` 80; `oq-absolute` 96; `oq-absolute-inverse` 96; `fg-inverse` 80 and `oq-inverse` 48, each with its classes, and the classes `text-fg-inverse-48`, `-64` and `-88`. `fg-ab-inverse`, `oq-ab-inverse` and `fg-absolute-inverse` ship nothing. The plain `fg` and `oq` ladders keep every stop.
 
 **`-inverse` means two things.** On an ink-flipping family it is *the other theme's side*. On `ab-*` it is *the opposite pole*. Check the Flips column before reading a name.
 
@@ -91,9 +93,9 @@ A part that must read against something the page's mode does not give (a caption
 | ContentCard `showcase` drawer text | the backup: reads `--kol-surface-on-inverse` | the drawer is `surface-inverse`, always opposite the page |
 | Button `tone="inverted"` hover and active | the backup: mixes `--kol-surface-on-inverse` into `--kol-surface-inverse` | the ink as its fill, always opposite the page |
 
-**The inverse surface is the backup.** `--kol-surface-inverse`, `--kol-surface-on-inverse` and `.bg-surface-inverse` stay, for a part that has to flip by itself. The four inverse ladders (`fg-inverse`, `oq-inverse`, `fg-ab-inverse`, `oq-ab-inverse`) are retired: they live in kol-theme `kol-inverse-aliases.css` and keep resolving until 2027-01-02 (see the retirement ledger).
+**The inverse surface is the backup.** `--kol-surface-inverse`, `--kol-surface-on-inverse` and `.bg-surface-inverse` stay, for a part that has to flip by itself. The four inverse ladders (`fg-inverse`, `oq-inverse`, `fg-ab-inverse`, `oq-ab-inverse`) are retired: what is still read of them lives in kol-theme `kol-inverse-aliases.css` (see the retirement ledger).
 
-Utilities exist for every family and stop: `text-*`, `bg-*`, `border-*` (e.g. `border-fg-08`, `bg-oq-ab-96`, `text-fg-absolute-inverse-64`) — the one exception is the `100` pole, which ships `bg-` only.
+Utilities exist for every stop that ships: `text-*`, `bg-*`, `border-*` (e.g. `border-fg-08`, `bg-oq-ab-96`, `bg-oq-absolute-inverse-96`).
 
 ## Scrims
 
@@ -133,7 +135,7 @@ A translucent foreground scale — `--kol-fg-01 … --kol-fg-96` — ink at incr
 01 02 04 06 08 12 16 24 32 40 48 64 72 80 88 96
 ```
 
-**16 stops** — `01 02 04 06 08 12 16 24 32 40 48 64 72 80 88 96` — on every family but two. The `06` step was added 2026-10-31 as a whole step — every `fg-` and `oq-` family and their inverses, the `ab` and `absolute` tiers included (MetricDashboardUpstream, user ruling: *if it is added, it is added everywhere*) — for a resting chip fill between `oq-04`, which vanishes on a card, and `oq-08`. The `72` step began as a `--kol-fg-*` exception for the `lede` role and was widened to all ladders 2026-08-29. **`oq-ab-*` and `oq-ab-inverse-*` carry a 17th, `100`**: the pure pole itself, `#fff` and `#000` with nothing mixed in. It exists because `--kol-surface-sunken` needs it in light (below), and it is the one stop with no `text-`/`border-` utility — only `.bg-oq-ab-100`.
+**16 stops** — `01 02 04 06 08 12 16 24 32 40 48 64 72 80 88 96` — on every family but two. The `06` step was added 2026-10-31 as a whole step — every `fg-` and `oq-` family and their inverses, the `ab` and `absolute` tiers included (MetricDashboardUpstream, user ruling: *if it is added, it is added everywhere*) — for a resting chip fill between `oq-04`, which vanishes on a card, and `oq-08`. The `72` step began as a `--kol-fg-*` exception for the `lede` role and was widened to all ladders 2026-08-29. The pure pole itself, `#fff` and `#000` with nothing mixed in, is `--kol-surface-ab-split`; `--kol-surface-sunken` reads it in light (the `100` step of `oq-ab` that carried it left 2026-12-16).
 
 ### Naming
 

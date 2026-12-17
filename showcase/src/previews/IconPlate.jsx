@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { IconPlate, IconToggle } from '@kolkrabbi/kol-component'
+import { IconPlate, Toggle } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 export const variants = ['light', 'dark']
@@ -8,7 +8,7 @@ export default function IconPlatePreview({ variant = 'light' }) {
   const [guide, setGuide] = useState(true)
   return (
     <div className="flex flex-col items-start gap-4">
-      <IconToggle icon="grid" label="Guide" pressed={guide} onChange={setGuide} />
+      <Toggle icon="grid" label="Guide" pressed={guide} onChange={setGuide} />
       <IconPlate size={48} ground={variant} guide={guide}><IconLoader name="chevron-down" size={48} /></IconPlate>
     </div>
   )

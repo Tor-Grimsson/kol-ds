@@ -9,7 +9,7 @@ export default function FileQuickLookPreview() {
   return (
     <div className="flex flex-wrap gap-2">
       <FileQuickLook files={LIBRARY_FILES} index={index} onIndex={setIndex} onClose={() => setIndex(null)} />
-      {LIBRARY_FILES.map((f, i) => <Button key={f.key} tone="primary" size="sm" onClick={() => setIndex(i)}>{f.name}</Button>)}
+      {LIBRARY_FILES.map((f, i) => <Button key={f.key} variant="secondary" size="xs" onClick={() => setIndex(i)}>{f.name}</Button>)}
     </div>
   )
 }

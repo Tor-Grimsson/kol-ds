@@ -23,7 +23,7 @@ const AXES = [
 
 const cap = (v) => v[0].toUpperCase() + v.slice(1)
 const axis = (name, values, value, onChange) => (
-  <Dropdown size="sm" value={value} onChange={onChange}
+  <Dropdown size="xs" value={value} onChange={onChange}
     options={[{ heading: name }, { divider: true }, ...values.map((v) => ({ value: v, label: cap(v) }))]} />
 )
 

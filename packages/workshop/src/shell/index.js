@@ -7,7 +7,7 @@
  * against.
  */
 export { default as ShellLayout } from './ShellLayout.jsx'
-export { ShellTocContext, ShellFullHeightContext, ShellTocCollapsedContext, ShellNavCollapsedContext, ShellContentWidthContext, ShellSearchScopeContext, SHELL_SCROLL_ROOT, usePageMeta, usePageMetaValue } from './ShellLayout.jsx'
+export { ShellTocContext, ShellFullHeightContext, ShellTocCollapsedContext, ShellNavCollapsedContext, ShellContentWidthContext, ShellSearchScopeContext, SHELL_SCROLL_ROOT, usePageMeta, usePageMetaValue, openShellSearch } from './ShellLayout.jsx'
 export { default as ShellRail } from './ShellRail.jsx'
 /** @deprecated ShellSidebar = ShellRail (2026-11-08, "if it comes to view form the sides ITS RAIL") — alias for the 30-day ledger */
 export { default as ShellSidebar } from './ShellRail.jsx'

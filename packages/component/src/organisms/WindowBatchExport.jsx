@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import Button from '../atoms/Button.jsx'
-import ToggleCheckbox from '../atoms/ToggleCheckbox.jsx'
+import Checkbox from '../atoms/Checkbox.jsx'
 import { ModalDialog } from '../molecules/Modal.jsx'
 
 const SCALES = [1, 2, 3]
@@ -8,7 +8,7 @@ const SCALES = [1, 2, 3]
 function Pick({ checked, onChange, label, hint, disabled }) {
   return (
     <div className={`flex min-w-0 items-center gap-1 ${disabled ? 'pointer-events-none opacity-50' : ''}`}>
-      <ToggleCheckbox checked={checked} onChange={onChange} aria-label={label} />
+      <Checkbox checked={checked} onChange={onChange} aria-label={label} />
       <span className="kol-ui-label min-w-0 flex-1 cursor-pointer truncate text-surface-on-primary" onClick={() => onChange(!checked)}>{label}</span>
       {hint && <span className="kol-ui-meta shrink-0 cursor-pointer text-oq-64" onClick={() => onChange(!checked)}>{hint}</span>}
     </div>
@@ -45,7 +45,7 @@ export default function WindowBatchExport({ onClose, engine }) {
           <span className="kol-ui-meta mr-auto whitespace-nowrap text-oq-64" data-batch-count>
             {running ? `Exporting ${progress.done}/${progress.total}…` : `${jobs.length} file${jobs.length === 1 ? '' : 's'}`}
           </span>
-          <Button tone="accent" iconLeft="download" disabled={!jobs.length || running} onClick={onExport}>Export all</Button>
+          <Button variant="accent" iconLeft="download" disabled={!jobs.length || running} onClick={onExport}>Export all</Button>
         </>
       )}
     >

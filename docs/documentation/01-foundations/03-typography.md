@@ -65,7 +65,7 @@ The sans sets follow the font mode (`data-font`, see the library's sans set belo
 ### Role sets — `kol-doc-*` + `kol-card-*` (2026-07-28, `kol-type-roles.css`)
 
 Opt-in role families over the scales below — see [[07-doc-card-sets|the doc+card sets plan]].
-**Doc set** (11): `kol-doc-{eyebrow,heading,section-title,lede,body,code,code-inline,table,figure,caption,footer}` — doc-chrome ramp; the content-furniture roles (code/table/figure/caption/footer) are twin-selectored with `.kol-prose` bare tags (one rule, two entry points; prose code rules moved there, prose gains table/figure styling). Since 2026-11-14 the twins split on size and line height only: the `.kol-prose` half reads the [[15-type-ramp|type ramp]] per [[17-type-sets|type sets]] (code block 14/20, inline code 12, table 14/20, table head 10/10, caption 12/16, footer 10/13), the `.kol-doc-*` half keeps its own values.
+**Doc set** (12): `kol-doc-{eyebrow,heading,section-title,subsection-title,lede,body,code,code-inline,table,figure,caption,footer}` — doc-chrome ramp; the content-furniture roles (code/table/figure/caption/footer) are twin-selectored with `.kol-prose` bare tags (one rule, two entry points; prose code rules moved there, prose gains table/figure styling). Since 2026-11-14 the twins split on size and line height only: the `.kol-prose` half reads the [[15-type-ramp|type ramp]] per [[17-type-sets|type sets]] (code block 14/20, inline code 12, table 14/20, table head 10/10, caption 12/16, footer 10/13), the `.kol-doc-*` half keeps its own values.
 **Card set** (6): `kol-card-{title,kicker,meta,excerpt,value,tag}` — the shared card text ramp (mono voice, compact titles, clamp knob `--kol-card-excerpt-lines`).
 Head roles are deliberately NOT twinned with prose — the editorial `.kol-prose-*` head family stays its own scale.
 **Prose on the ramp** (2026-11-14): every `.kol-prose` and `.kol-prose-*` size and line height is a `--kol-ramp-*` token, the step per role from [[17-type-sets|type sets]] on the [[15-type-ramp|type ramp]]. Body and list 16/24, lede 24/34, label 12/16, tagline 14/18, quote 24/32, cite 12/16; h2 32/36, h3 24/32, h4 20/30, h5 and h6 16/24. Responsive at 768: display 56/56 then 80/76, display-md 48/50 then 64/64, title 48/50 then 56/56. `h1` keeps heading-01's breakpoints: 48/50, 56/56 from 768, 64/64 from 1280. The `--kol-text-*` tokens are unchanged; the prose rules no longer read them.
@@ -122,14 +122,16 @@ JetBrains Mono ships as **two** `@font-face` rules — roman and italic, each `f
 
 | Class | Size (desktop base) | LH | Family / weight |
 |---|---|---|---|
-| `kol-sans-display-01/02/03/04` | 48 / 44 / 36 / 32px | 100% | sans-tight 500 |
-| `kol-sans-heading-01/02` | 48 / 40px | 110/110% | sans-narrow 500 |
-| `kol-sans-heading-03/04/05` | 32 / 24 / 20px | 120/120/125% | sans-compact 500 |
+| `kol-sans-display-01/02/03/04` | 48 / 44 / 36 / 32px | 100% | sans-condensed 700 |
+| `kol-sans-heading-01/02` | 48 / 40px | 110/110% | sans-semicondensed 500 |
+| `kol-sans-heading-03/04/05` | 32 / 24 / 20px | 120/120/125% | sans-set 500 |
 | `kol-sans-body-01/02/03` | 16 / 14 / 12px | 160/160/150% | sans 400 |
 
 (`heading-06` token exists; class deferred until a consumer needs it. Sizes step up at the responsive breakpoints — see `kol-typography.css`. `display-01` reads `--kol-text-display-01` (56, from 768 80, from 1280 96); kol-theme 0.250.0 had stepped it down the ramp for Special Gothic, and the TG Rot default put it back.)
 
 **The families (plan-2026-12-03-font-modes-tg-rot-default W1, unpublished):** `sans`, `float` and `sans-neutral` are Inter; `sans-narrow`, `sans-compact` and `sans-tight` are TG Rot (`/fonts/tg-typefaces/TGRotVF.ttf`, width 64 to 172, weight 100 to 900), each the one variable file pinned to the width measured to set as wide as the Right Grotesk cut it replaces (87.4%, 112.6%, 64%); the Tight face starts at weight 672, so a class's 500 draws with Right Grotesk Tight Medium's stem, and the Narrow face lifts a 600 to 700 ([[15-type-ramp|type ramp § TG Rot]]); `sans-set` (`sans-gothic` until 2026-12-05, now its alias) is the whole TG Rot at its default width (Special Gothic until 2026-12-04; it follows the font mode); `mono` is JetBrains Mono. From kol-theme 0.250.0 to this change the three slot tokens named Special Gothic. Right Grotesk, the display face until then, is on the retirement ledger with an opt-in alias file, `kol-typography-right-grotesk.css`, until 2027-01-02 ([[../../operations/01-release/04-retirements|retirements]]).
+
+**Density (plan 4.2, unpublished):** `data-density="comfortable"` on the root sets `--kol-ui-text` to 12, and the parts that write their size as a number take the 12 step; unset it is 11, as dense tools want, and touch is 16 either way. The showcase and chess set it.
 
 **The font modes (plan-2026-12-03-font-modes-tg-rot-default W2, `kol-typography-modes.css`, unpublished):** `data-font` on the root, beside `data-theme` and `data-accent`, swaps the family tokens to another column of the Figma library's `kol-typography` collection, row for row: `special-gothic` (the slot on Special Gothic pinned at 75, 81.7 and 75, Tight drawn at weight 400), `inter` and `malromur` (`jetbrains-mono` retired 2026-12-15) (every `sans*` token that one font). No attribute is TG Rot. `sans-set`, the library's sans set, takes the mode's whole font (Special Gothic, Inter, JetBrains Mono, TG Malromur). `mono` and `float` do not change. Since W5.2 of plan-2026-12-04-type-in-figma-one-ramp-one-specimen a mode also sets the sizes its wider font needs, from the ramp: `--kol-text-display-01` in `special-gothic`, `inter` and `malromur` (`jetbrains-mono` retired 2026-12-15), and the top bar wordmark below 768 in `inter` (U3), `jetbrains-mono` (U2) and `malromur` (U1). **Tracking:** every type class whose family a mode switches and that sets a letter spacing reads its size's `--kol-tracking-<size>` on top of its own value, `calc(<own em> + var(--kol-tracking-<size>, 0px))`: `.kol-prose` and its `p`, `h6`, `blockquote p` and `blockquote cite`, `.kol-prose-display`, `-display-md`, `-title`, `-lede`, `-tagline`, `.kol-doc-lede` and `.kol-doc-body`. The token is 0 outside `inter`, so the default sets as before. Not reading it: mono and float classes (no mode switches them), `.kol-sheet` (a verbatim port), `.kol-ui-*` (they read `--kol-ui-text-ls`), and the slot classes `kol-sans-display-*` and `kol-sans-heading-*`, which set no letter spacing. The columns, the faces and what each mode was measured to do are in [[15-type-ramp|type ramp § Font modes]].
 
@@ -233,7 +235,7 @@ The folio look's fifteen voices and its reading text, carried value for value fr
 
 ### Display — one face, since theme 0.59.0
 
-The display ramp is **TG Rot Tight (width 64, drawn at weight 672 for the class's 500; Right Grotesk Tight until kol-theme 0.250.0, Special Gothic Tight until the TG Rot default), weight 500, no tracking**, 01 → 04 (DisplayTightRamp, user ruling 2026-08-27: *"the lg is correct, MORE correct than the numbered ramp … make 01 and 02 tight 500, replace the lg and retire lg … so we only have one system"*). Before 0.59.0 the ramp was Narrow and the Tight cut lived in a second, size-named system lobbied from the website's elder type. Case is a role — `uppercase` at the call site, `headlineCase="upper"` on `SectionText` — not a transform on the class.
+The display ramp is **TG Rot Condensed (width 64), weight 700 (`--kol-text-display-weight`), no tracking**, 01 → 04 (DisplayTightRamp, user ruling 2026-08-27: *"the lg is correct, MORE correct than the numbered ramp … make 01 and 02 tight 500, replace the lg and retire lg … so we only have one system"*). Before 0.59.0 the ramp was Narrow and the Tight cut lived in a second, size-named system lobbied from the website's elder type. Case is a role — `uppercase` at the call site, `headlineCase="upper"` on `SectionText` — not a transform on the class.
 
 **Retired — the elder display voice.** Four aliases, each on the retirement clock ([[../../operations/01-release/04-retirements|retirements]]); they keep the uppercase their contract baked in, the swap adds `uppercase`:
 
@@ -244,7 +246,7 @@ The display ramp is **TG Rot Tight (width 64, drawn at weight 672 for the class'
 | `kol-display-section-sm` | `kol-sans-display-03 uppercase` |
 | `kol-display-subsection` | `kol-sans-display-03 uppercase` |
 
-`--kol-font-family-sans-tight` stays as a token. No `-xs/-sm/-md/-lg/-xl` type class is left in the theme.
+No `-xs/-sm/-md/-lg/-xl` type class is left in the theme.
 
 ## Font files
 
@@ -302,7 +304,7 @@ The earlier line — "no `text-transform`, ever" — was one call about button a
 | Component | Was | Now | Call |
 |---|---|---|---|
 | Avatar initials | `text-xs/sm/base/3xl` | `kol-helper-12/14/16/20` | Single glyph = single-line → helper. **`xl` dropped 30→20px** (largest helper stop). |
-| ToggleCheckbox / ToggleSwitch hint | `text-[10px]` | `kol-helper-10` | Inline single-line hint; keeps its `tracking-normal` de-emphasis override. |
+| Checkbox / Switch hint | `text-[10px]` | `kol-helper-10` | Inline single-line hint; keeps its `tracking-normal` de-emphasis override. |
 | Accordion chevron | `font-mono text-[18px]` | `kol-helper-16` | Affordance glyph; 18px sits between stops, took the tighter one. |
 | SideNav collapse button | `text-[14px] leading-none` | `kol-helper-14` | `leading-none` was hand-rolling what helper already is. |
 | AssetPlaceholder note | `text-[12px]` | `kol-helper-12` | "missing" — structurally single-line. |
@@ -314,7 +316,7 @@ The earlier line — "no `text-transform`, ever" — was one call about button a
 
 ## Prose color
 
-`.kol-prose` maps onto the kol-opacity **text roles**, not raw `fg-*` stops — body copy at `--kol-fg-default` (64), `em` climbs to `--kol-fg-strong` (80, italic), `strong` and all headings land on `--kol-fg-emphasis` (full ink); captions/cites sit at `--kol-fg-meta` (48). Edit the role token, every prose consumer follows. Raw stops remain only where a role has no business meaning (blockquote border `fg-32`, code wash `fg-04`).
+`.kol-prose` maps onto the kol-opacity **text roles**, not raw `fg-*` stops — body copy at `--kol-fg-body` (64), `em` climbs to `--kol-fg-strong` (80, italic), `strong` and all headings land on `--kol-fg-emphasis` (full ink); captions/cites sit at `--kol-fg-meta` (48). Edit the role token, every prose consumer follows. Raw stops remain only where a role has no business meaning (blockquote border `fg-32`, code wash `fg-04`).
 
 ## Prose wrapping
 

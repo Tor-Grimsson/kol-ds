@@ -30,7 +30,7 @@ export default function SectionTextPreview({ variant = 'block' }) {
         body="Label, headline, body and actions — pass the ones the section needs and nothing else renders. Type is picked by role, never threaded in as a class."
         actions={
           <>
-            <Button size="sm">Read more</Button>
+            <Button size="xs">Read more</Button>
             <Tag hash={false}>design-system</Tag>
           </>
         }

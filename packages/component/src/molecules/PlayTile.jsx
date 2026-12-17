@@ -2,25 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import Button from '../atoms/Button.jsx';
 import { readCover } from '../utilities/id3.js';
 
-/* taxonomy-ok: molecule — nests Button (atom). */
-
-/**
- * AudioTile · VideoTile — kol-r2b2's tiles, promoted verbatim (ColumnBrowserMediaFacts
- * 2026-08-27; re-ruled the same day, PlayDiscAndVideoBar). Finder model (user ruling
- * 2026-08-27): the COLUMN gets a square tile over full-bleed artwork with ONE control —
- * the Finder play/pause disc (`.kol-play-disc`: round, hidden at rest, shown on hover of
- * `.kol-media-tile`) — `AudioTile` (artwork = the file's embedded ID3 cover, `readCover`) /
- * `VideoTile` (artwork = the poster; the media element is hidden — the tile never shows a
- * decoded video frame). Timeline + volume belong to the player, `MediaPlayer`.
- *
- * They lived in `AudioPreview.jsx` beside a player of the same name until 2026-10-02, when
- * that player became `MediaPlayer`; this file is what was left.
- *
- * @param {string}    src       the media URL
- * @param {string}    poster    VideoTile — the poster URL
- * @param {ReactNode} fallback  AudioTile — shown when the file carries no cover art (2026-09-23:
- *                              it was an empty square, so a WAV read as a missing file)
- */
 export const formatLength = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
 export function useCover(src) {
@@ -36,10 +17,16 @@ export function useCover(src) {
 
 function PlayDisc({ playing, onClick }) {
   return (
-    <Button tone="primary" size="lg" radius="full" iconOnly={playing ? 'pause-solid' : 'play-solid'} onClick={onClick} aria-label={playing ? 'Pause' : 'Play'} iconSize={24} className="relative kol-play-disc" />
+    <Button variant="secondary" size="md" radius="full" iconOnly={playing ? 'pause-solid' : 'play-solid'} onClick={onClick} aria-label={playing ? 'Pause' : 'Play'} iconSize={24} className="relative kol-play-disc" />
   );
 }
 
+/**
+ * AudioTile — A square of a sound's cover art with a play button on hover.
+ *
+ * @param {string}    src         the sound's address
+ * @param {ReactNode} [fallback]  shown when the file has no cover
+ */
 export function AudioTile({ src, fallback = null }) {
   const ref = useRef(null);
   const [playing, setPlaying] = useState(false);
@@ -53,6 +40,12 @@ export function AudioTile({ src, fallback = null }) {
   );
 }
 
+/**
+ * VideoTile — A square of a video's poster with a play button on hover.
+ *
+ * @param {string} src       the video's address
+ * @param {string} [poster]  the picture shown in the square
+ */
 export function VideoTile({ src, poster }) {
   const ref = useRef(null);
   const [playing, setPlaying] = useState(false);

@@ -19,7 +19,7 @@ const HOPS = [
     id: 'library', icon: 'library', label: 'Library',
     groups: [
       { label: 'Atoms', leaves: ['Button', 'Badge', 'Input', 'Slider'] },
-      { label: 'Molecules', leaves: ['LabeledControl', 'PropertyInput'] },
+      { label: 'Molecules', leaves: ['LabeledControl', 'Stepper'] },
     ],
   },
   { id: 'icons', icon: 'grid', label: 'Icons' },

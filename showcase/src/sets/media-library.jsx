@@ -22,7 +22,7 @@ export default function MediaLibrarySet() {
   return (
     <div className="flex h-full min-h-0 w-full flex-col">
       <header className="flex shrink-0 items-center gap-4 border-b border-fg-08 px-5 py-3">
-        <Button size="sm" onClick={() => setPickerOpen(true)}>Open picker</Button>
+        <Button size="xs" onClick={() => setPickerOpen(true)}>Open picker</Button>
         <span className="kol-helper-12 text-meta">
           The modal view. The page below is the same body without the shell.
         </span>

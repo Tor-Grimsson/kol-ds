@@ -29,7 +29,7 @@ const COLLECTIONS = {
   prose: {
     root: 'kol-prose', h1: null, h2: null, h3: null, h4: null, lede: 'kol-sans-body-01 text-strong mb-6', body: null,
     quote: null, indent: 'kol-prose-indented', code: 'bg-ui-field border border-ui-line',
-    pullout: 'kol-prose-pullout kol-helper-12 tracking-widest text-body', list: null,
+    pullout: 'kol-prose-pullout kol-mono-12 font-medium tracking-widest text-body', list: null,
   },
   doc: {
     root: 'kol-doc-page', h1: 'kol-doc-heading', h2: 'kol-doc-section-title', h3: 'kol-doc-section-title', h4: 'kol-doc-eyebrow',

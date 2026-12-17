@@ -1,19 +1,17 @@
 import Divider from '../atoms/Divider.jsx'
 
 /**
- * SpecList — Label and value rows. compact definition list of [label | value] rows: label left and
- * muted, value right-aligned one tone brighter, Divider-separated between
- * rows (never after the last). Data-agnostic "key facts" strip — the caller
- * formats values before passing (e.g. "Limited (30)", "A3, A2, A1").
+ * SpecList — Facts as rows of a label and its value, with a line between the rows.
  *
- * @param {Array<{label: string, value: ReactNode}>} items rows, keyed by label
- * @param {boolean} framed wrap the list in leading + trailing Divider
+ * @param {Array}   items           `{ label, value }` for each row; the label is its key
+ * @param {boolean} [framed=false]  a line over the first row and under the last
+ * @param {string}  [className]     extra classes
  */
 export default function SpecList({ items = [], framed = false, className = '' }) {
   return (
     <>
       {framed && <Divider />}
-      <dl className="py-3">
+      <dl className={`py-3 ${className}`.trim()}>
         {items.map((item, index) => (
           <div key={item.label}>
             <div className="flex items-center justify-between gap-6 py-3">

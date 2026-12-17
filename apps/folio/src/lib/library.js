@@ -20,36 +20,36 @@ const BY_N = Object.fromEntries(CLASSES.map((c) => [c.n, c]))
 
 const KIND = {
   pitch: [1, 'PIT'], elevator: [1, 'PIT'], services: [1, 'SRV'], studio: [1, 'STU'], business: [1, 'PLN'], example: [1, 'PLN'],
-  about: [2, 'ABT'], bio: [2, 'BIO'], cover: [2, 'CVL'], resume: [2, 'RES'], cv: [2, 'CV'], testimonial: [2, 'TST'], skills: [2, 'SKL'], torg: [2, 'ABT'],
+  about: [2, 'ABT'], bio: [2, 'BIO'], cover: [2, 'CVL'], resume: [2, 'RES'], cv: [2, 'CV'], testimonial: [2, 'TST'], skills: [2, 'SKL'],
   application: [3, 'APP'], invitation: [3, 'INV'], recommendation: [3, 'REC'], registration: [3, 'REG'],
-  thesis: [4, 'THS'], erasmus: [4, 'ERA'], catalogue: [4, 'CAT'], lhi: [4, 'LHI'],
-  artwork: [5, 'ART'], pamphlet: [5, 'PAM'], poster: [5, 'PST'], programme: [5, 'PRG'], lyrics: [5, 'LYR'], write: [5, 'WRI'], info: [5, 'INF'], hugmyndir: [5, 'NTS'],
+  thesis: [4, 'THS'], erasmus: [4, 'ERA'], catalogue: [4, 'CAT'],
+  artwork: [5, 'ART'], pamphlet: [5, 'PAM'], poster: [5, 'PST'], programme: [5, 'PRG'], lyrics: [5, 'LYR'], write: [5, 'WRI'], info: [5, 'INF'], notes: [5, 'NTS'],
   press: [6, 'PRS'], comment: [6, 'CMT'],
 }
 const TYPE_LABEL = {
   PIT: 'Pitch', SRV: 'Services', STU: 'Studio', PLN: 'Business plan',
   ABT: 'About', BIO: 'Bio', CVL: 'Cover letter', CV: 'CV', TST: 'Testimonial', SKL: 'Skills',
   APP: 'Application', INV: 'Invitation', REC: 'Recommendation', REG: 'Registration',
-  THS: 'Thesis', ERA: 'Erasmus', CAT: 'Catalogue', LHI: 'LHÍ',
+  THS: 'Thesis', ERA: 'Erasmus', CAT: 'Catalogue',
   ART: 'Artwork', PAM: 'Pamphlet', PST: 'Poster', PRG: 'Programme', LYR: 'Lyrics', WRI: 'Writing', INF: 'Info', NTS: 'Notes',
   PRS: 'Press', CMT: 'Comment',
 }
 const TYPE_OF = { RES: 'CV' }
 const typeOf = (code) => (TYPE_LABEL[TYPE_OF[code] ?? code] ? TYPE_OF[code] ?? code : null)
-const PREFIX = { 'tsh-review': [6, 'REV'], 'tsh-bio': [5, 'BIO'], 'stef-': [3, 'REG'] }
+const PREFIX = { 'tin-review': [6, 'REV'], 'tin-bio': [5, 'BIO'], 'reg-': [3, 'REG'] }
 const FOLDER = {
   resume: [7, 'RES'],
   'business/bio': [2, 'BIO'], business: [1, 'DOC'],
-  'archive/docs-about': [2, 'ABT'], 'archive/docs-cv': [2, 'CV'], 'archive/docs-lhi': [4, 'CRS'],
-  'archive/docs-lhi/lhi-ritgerdir': [4, 'ESS'], 'archive/docs-lhi/lhi-verkefni': [4, 'ASG'], 'archive/docs-lhi/lhi-rasmus': [4, 'ERA'],
-  'archive/docs-art': [5, 'ART'], 'archive/docs-tsh': [5, 'MUS'], 'archive/docs-konsulat': [5, 'MUS'], 'archive/docs-ae': [5, 'ART'],
-  'archive/docs-archive': [5, 'NTS'], cv: [2, 'CV'], applications: [3, 'APP'], lhi: [4, 'CRS'], art: [5, 'ART'], press: [6, 'PRS'],
+  'archive/docs-about': [2, 'ABT'], 'archive/docs-cv': [2, 'CV'], 'archive/docs-school': [4, 'CRS'],
+  'archive/docs-school/essays': [4, 'ESS'], 'archive/docs-school/coursework': [4, 'ASG'], 'archive/docs-school/exchange': [4, 'ERA'],
+  'archive/docs-art': [5, 'ART'], 'archive/docs-tin': [5, 'MUS'], 'archive/docs-low': [5, 'MUS'],
+  'archive/docs-archive': [5, 'NTS'], cv: [2, 'CV'], applications: [3, 'APP'], school: [4, 'CRS'], art: [5, 'ART'], press: [6, 'PRS'],
   letters: [2, 'CVL'], portfolio: [5, 'PRT'], studio: [1, 'STU'], prints: [5, 'PRN'], opportunities: [3, 'OPP'],
 }
-const ORIGIN = { lhi: 'LHÍ', 'docs-lhi': 'LHÍ', 'frumkvaedi-2024': 'Frumkvæði', 'docs-tsh': 'Two Step Horror', 'docs-konsulat': 'Konsulat', 'docs-ae': 'Another Creation' }
+const ORIGIN = { school: 'NCA', 'docs-school': 'NCA', 'harbour-start-2025': 'Harbour Start', 'docs-tin': 'Tin Orchard', 'docs-low': 'Low Weather' }
 
-const BUSINESS_FILES = ORIGINALS.files.map((key) => ({ key, name: key.split('/').pop(), url: `${ORIGINALS.base}/${key}` }))
-const NAMED = { 'bio/about-letter': 'bio/about-2023-04-28-en-letter.pdf' }
+const BUSINESS_FILES = ORIGINALS.files.map((key) => ({ key, name: key.split('/').pop(), url: client().assetUrl(`originals/${key}`) }))
+const NAMED = { 'bio/about-letter': 'bio/about-2024-03-12-en-letter.pdf' }
 const BUSINESS = documentLibrary(glob(/^data\/business\/.+\.md$/), {
   base: 'business', root: 'data/business/', files: BUSINESS_FILES,
   match: (row, files) => (NAMED[row.id] ? files.filter((f) => f.key === NAMED[row.id]) : matchOriginals(row, files)),
@@ -65,15 +65,8 @@ const TOOLS = ['letters', 'portfolio', 'studio', 'prints', 'opportunities'].map(
 const RESUME = documentLibrary(glob(/^data\/resume\/.+\.md$/), { base: 'resume', root: 'data/resume/' })
 
 export const DATED = {
-  'press/press-is-dv-interview-a-opolandi-kott': { date: '2010-12-19' },
-  'press/press-is-frettabladid-48-stundir-i-berlin-01': { date: '2009-03' },
-  'press/press-is-frettabladid-48-stundir-i-berlin-02': { date: '2009-03' },
-  'press/press-is-frettabladid-48-stundir-i-berlin-03': { date: '2009-03' },
-  'press/press-is-frettabladid-48-stundir-i-berlin-04': { date: '2009-03' },
-  'press/press-is-mbl-two-step-horror-lokkandi-drungi': { date: '2011', record: 'Two Step Horror — Living Room Music (review)' },
-  'press/press-is-frettatiminn-two-step-horror-svol-sosa': { date: '2011', record: 'Two Step Horror — Living Room Music (review)' },
-  'press/press-is-mbl-konsulat-innrasin-mikla-01': { date: '2020', record: 'Konsulat — "Innrásin mikla"' },
-  'press/press-is-mbl-konsulat-innrasin-mikla-02': { date: '2020', record: 'Konsulat — "Innrásin mikla"' },
+  'press/press-2014-04-02-en-norrhaven-courier-salt-sequence': { date: '2014-04-02', record: 'Salt Sequence' },
+  'press/press-is-harbour-post-interview': { date: '2019', record: 'Low Weather — Glass Coast' },
 }
 const MONTHS = ['january|janúar', 'february|febrúar', 'march|mars', 'april|apríl', 'may|maí', 'june|júní', 'july|júlí', 'august|ágúst', 'september', 'october|október', 'november|nóvember', 'december|desember']
 const fromDateline = (s = '') => {

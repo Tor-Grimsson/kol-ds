@@ -6,34 +6,16 @@ import { Menu } from './Menu.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 
 /**
- * MenuList — The rows of every menu. THE rows of every menu (plan-2026-11-07-menu-system W1.1). `Menu`, `Dropdown` and `ContextMenu` (through
- * `Menu`) render it inside their PopoverPanel; nothing else maps rows. It is the list only — no panel, no trigger.
+ * MenuList — The rows of a menu, without the list around them.
  *
- *   <MenuList search={{ placeholder: 'Find' }} items={[
- *     { heading: 'Graph interval' },                         // a MenuLabel
- *     { label: 'Days', current: true, indicator: 'dot', onClick },
- *     { divider: true },                                     // a MenuDivider
- *     { label: 'Browser', icon: 'layout', items: [...] },    // a flyout of the same rows
- *   ]} />
+ * Menu draws it inside its list; put it in a `MenuPanel` to show rows that do not float.
  *
- *   items     rows as data — the row keys `Menu` documents: `label` · `icon` · `trailing` (+ `trailingSize`) · `current`
- *             · `indicator` 'dot' | 'check' | 'chevron' · `checked` (or `check`) · `kbd` · `tag` · `inset`
- *             · `highlighted` · `disabled` + `tooltip` · `tone: 'danger'` · `href` · `onClick` · `items` (a flyout) · `key`.
- *             A row may also carry MenuRow's own `rowClass` · `hover` · `size` · `height` · `prefix` · `onPointerEnter` /
- *             `onPointerLeave` (Dropdown's rows do); `iconLeft` a glyph node in MenuRow's own lead slot; `rowClass: null` MenuRow's own
- *             row (a list that had mapped MenuRow itself keeps its look, plan-2026-12-06-media-kolbox 8.2).
- *   search    `{ placeholder, empty }` — a search field above the rows that filters them by label
- *   onSelect  `(row)` on a pick, before the row's own `onClick` (Menu passes its own; a flyout's pick is its parent's)
- *   children  sit above the rows (under the search)
- *   dividerClassName  the rule's class, whole (default `kol-menu-rule` — the panel's edge-to-edge rule)
- *   headingClassName  the heading's class, whole (default the MenuLabel's)
- *
- * VARIANTS, by row (plan-2026-12-06-media-kolbox 8.1): `plain` (label and key), `choice` (a row carries `checked`: the ✓
- * column holds on every row, an icon row's too, no trailing mark), `icon` (a row carries `icon`: the glyph column).
- *
- * ONE LIST (plan-2026-11-29-one-set-fold W3): kolbox's rows are these rows. A flyout is a child `Menu` beside the panel,
- * opened by the pointer moving on its row, a click, ArrowRight or Enter, closed by the pointer moving on another row,
- * ArrowLeft or Escape in it; where it stands is the theme's (`--kol-menu-flyout-*`).
+ * @param {Array} [items=[]] the rows, as Menu's `items`; a row may also carry `href`, `shortcut`, `trailing` and `current`
+ * @param {Object} [search] `{ placeholder, empty }`: a field above the rows that filters them by label
+ * @param {Function} [onSelect] `(row)` on a pick, before the row's own `onClick`
+ * @param {string} [dividerClassName=kol-menu-rule] the rule's class
+ * @param {string} [headingClassName] the heading's class
+ * @param {ReactNode} [children] above the rows, under the search
  */
 
 export const MenuLabel = ({ className = 'kol-menu-label kol-helper-12', children }) => <div className={className}>{children}</div>
@@ -56,7 +38,7 @@ export function MenuList({ items = [], search, onSelect, dividerClassName = 'kol
   const shut = (el) => { if (flyout !== null) { setFlyout(null); focusPanel(el) } }
   return (
     <>
-      {search && <div className="pb-1"><SearchInput variant="outline" size="sm" value={q} onChange={(e) => setQ(e.target?.value ?? e)} onClear={() => setQ('')} placeholder={search.placeholder || 'Search'} /></div>}
+      {search && <div className="pb-1"><SearchInput size="xs" value={q} onChange={(e) => setQ(e.target?.value ?? e)} onClear={() => setQ('')} placeholder={search.placeholder || 'Search'} /></div>}
       {children}
       {rows.map((it, i) => {
         if (it.divider) return <MenuDivider key={it.key ?? `d${i}`} className={dividerClassName} />

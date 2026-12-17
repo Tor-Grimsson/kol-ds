@@ -49,8 +49,8 @@ export default function WalkthroughPanel({ steps = [], iconComponent, onClose })
       maxWidth: 960, width: '100%', zIndex: 10,
     }}>
       <Button
-        tone="primary"
-        size="md"
+        variant="secondary"
+        size="xs"
         iconOnly="chevron-left"
         iconComponent={iconComponent}
         disabled={step === 0}
@@ -65,7 +65,7 @@ export default function WalkthroughPanel({ steps = [], iconComponent, onClose })
         {onClose && (
           <Button
             variant="nav"
-            size="sm"
+            size="xs"
             iconOnly="x"
             iconComponent={iconComponent}
             aria-label="Close walkthrough"
@@ -76,7 +76,7 @@ export default function WalkthroughPanel({ steps = [], iconComponent, onClose })
         {current.actions ? (
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
             {Array.isArray(current.actions)
-              ? current.actions.map((a, i) => <Button key={a.label ?? i} tone="primary" size="md" iconLeft={a.icon} iconComponent={iconComponent} onClick={a.onClick}>{a.label}</Button>)
+              ? current.actions.map((a, i) => <Button key={a.label ?? i} variant="secondary" size="xs" iconLeft={a.icon} iconComponent={iconComponent} onClick={a.onClick}>{a.label}</Button>)
               : (warnJsx('walkthrough[].actions', 'Pass [{ label, onClick }]; the panel draws the buttons.'), current.actions)}
           </div>
         ) : (
@@ -100,8 +100,8 @@ export default function WalkthroughPanel({ steps = [], iconComponent, onClose })
       </div>
 
       <Button
-        tone="primary"
-        size="md"
+        variant="secondary"
+        size="xs"
         iconOnly="chevron-right"
         iconComponent={iconComponent}
         disabled={step === steps.length - 1}

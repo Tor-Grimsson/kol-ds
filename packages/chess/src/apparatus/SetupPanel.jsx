@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Button, Input, Dropdown } from '@kolkrabbi/kol-component'
+import { Button, SearchInput, Dropdown } from '@kolkrabbi/kol-component'
 import { useChessControls } from '../context/ChessControlsContext.jsx'
 
 /**
@@ -48,35 +48,34 @@ export default function SetupPanel({ className = '', actions = null }) {
         </div>
         <div className="flex items-center gap-2 text-fg-64">
           <Button
-            tone="ghost"
-            size="sm"
+            variant="ghost"
+            size="xs"
             iconOnly="search"
             onClick={() => setShowSearch(!showSearch)}
             title="Search games"
             aria-label="Search games"
           />
-          <Button tone="ghost" size="sm" iconOnly="refresh" onClick={toggleOrientation} title="Flip board" aria-label="Flip board" />
-          <Button tone="ghost" size="sm" iconOnly="x" onClick={loadEmptyPosition} title="Clear board" aria-label="Clear board" />
-          <Button tone="ghost" size="sm" iconOnly="copy" onClick={handleExportPgn} title="Copy PGN" aria-label="Copy PGN" />
-          <Button tone="ghost" size="sm" iconOnly="edit" onClick={toggleEditMode} selected={isEditMode} title="Toggle edit mode" aria-label="Toggle edit mode" />
+          <Button variant="ghost" size="xs" iconOnly="refresh" onClick={toggleOrientation} title="Flip board" aria-label="Flip board" />
+          <Button variant="ghost" size="xs" iconOnly="x" onClick={loadEmptyPosition} title="Clear board" aria-label="Clear board" />
+          <Button variant="ghost" size="xs" iconOnly="copy" onClick={handleExportPgn} title="Copy PGN" aria-label="Copy PGN" />
+          <Button variant="ghost" size="xs" iconOnly="edit" onClick={toggleEditMode} selected={isEditMode} title="Toggle edit mode" aria-label="Toggle edit mode" />
           {actions}
         </div>
       </div>
 
       {showSearch && (
-        <Input
-          type="text"
+        <SearchInput
+         
           value={searchQuery}
           onChange={(event) => setSearchQuery(event.target.value)}
           placeholder="Search games"
-          iconLeft="search"
         />
       )}
 
       <div className="flex items-center gap-2">
         <span className="kol-helper-10 text-fg-64">PIECE SET</span>
         <Dropdown
-          size="sm"
+          size="xs"
           variant="grey"
           value={pieceSet}
           onChange={setPieceSet}
@@ -92,7 +91,7 @@ export default function SetupPanel({ className = '', actions = null }) {
       <div className="flex items-center gap-2">
         <span className="kol-helper-10 text-fg-64">BOARD THEME</span>
         <Dropdown
-          size="sm"
+          size="xs"
           variant="grey"
           value={boardTheme}
           onChange={setBoardTheme}

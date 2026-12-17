@@ -28,7 +28,7 @@ const Section = ({ title, text, lines = [], numbered }) => (
 export default function CatalogFile({ back, title, subtitle, sections, actions = [], preview, ...rest }) {
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-8 pt-3 pb-8" {...rest}>
-      <Button tone="ghost" iconLeft="chevron-left" onClick={back.onClick} className="-ml-3 self-start">{back.label}</Button>
+      <Button variant="ghost" iconLeft="chevron-left" onClick={back.onClick} className="-ml-3 self-start">{back.label}</Button>
       <h1 className="mt-2 text-[22px]/[28px] font-normal text-surface-on-primary">{title}</h1>
       <p className="mt-1 text-[12px] leading-4 text-oq-64">{subtitle}</p>
       {sections && (
@@ -40,7 +40,7 @@ export default function CatalogFile({ back, title, subtitle, sections, actions =
               <div className="mt-auto flex flex-col gap-4 pt-6">
                 <div className="h-px bg-(--kol-ui-line)" />
                 <div className="flex gap-2">
-                  {actions.map(({ label, primary, ...a }) => <Button key={label} tone={primary ? 'primary' : undefined} {...a}>{label}</Button>)}
+                  {actions.map(({ label, primary, ...a }) => <Button key={label} variant={primary ? 'secondary' : undefined} {...a}>{label}</Button>)}
                 </div>
               </div>
             </div>

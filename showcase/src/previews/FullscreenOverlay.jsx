@@ -21,7 +21,7 @@ export default function FullscreenOverlayPreview() {
     <div className="flex flex-col items-start gap-2">
       <div className="flex flex-wrap items-center gap-3">
         <Button onClick={() => launch(true)}>Open overlay</Button>
-        <Button tone="outline" onClick={() => launch(false)}>
+        <Button variant="outline" onClick={() => launch(false)}>
           Open without close button
         </Button>
       </div>
@@ -40,7 +40,7 @@ export default function FullscreenOverlayPreview() {
             {closeButton ? 'closeButton: true — × rendered top right' : 'closeButton: false — Esc / backdrop only'}
           </p>
           <div>
-            <Button tone="outline" size="sm" onClick={() => setOpen(false)}>
+            <Button variant="outline" size="xs" onClick={() => setOpen(false)}>
               Done
             </Button>
           </div>

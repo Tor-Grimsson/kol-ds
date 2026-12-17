@@ -27,10 +27,10 @@ const TYPE = {
   'kol-mono-12':         ['12', '16px', '—',     'mono 400'],
   'kol-mono-14':         ['14', '18px', '—',     'mono 400'],
   'kol-mono-20':         ['20', '26px', '—',     'mono 400'],
-  'kol-sans-heading-03': ['32', '120%', '—',     'sans-compact 500'],
-  'kol-sans-heading-05': ['20', '125%', '—',     'sans-compact 500'],
-  'kol-sans-display-02': ['44', '100%', '—',     'sans-narrow 600'],
-  'kol-sans-display-03': ['36', '100%', '—',     'sans-narrow 600'],
+  'kol-sans-heading-03': ['32', '120%', '—',     'sans-set 500'],
+  'kol-sans-heading-05': ['20', '125%', '—',     'sans-set 500'],
+  'kol-sans-display-02': ['44', '100%', '—',     'sans-semicondensed 600'],
+  'kol-sans-display-03': ['36', '100%', '—',     'sans-semicondensed 600'],
 }
 const INKPC = { 'text-emphasis': '100', 'text-body': '64', 'text-meta': '48' }
 

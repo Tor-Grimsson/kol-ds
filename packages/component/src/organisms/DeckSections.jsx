@@ -15,7 +15,7 @@ const WEIGHTS = [200, 300, 400, 500, 600, 700, 800].map((w) => ({ value: w, labe
 const ALIGN = [['left', 'text-align-left', 'Left'], ['center', 'text-align-center', 'Centre'], ['right', 'text-align-right', 'Right']]
 const kind = (value, icon, name) => ({ value, label: <Tooltip label={name}><span role="img" aria-label={name} className="flex" data-bg-kind-icon={value}><IconLoader name={icon} size={16} /></span></Tooltip> })
 const KINDS = [kind('solid', 'paint-bucket', 'Solid'), kind('gradient', 'paint-gradient', 'Gradient'), kind('image', 'paint-image', 'Image')]
-const WHITE = 'var(--kol-color-absolute-white)'
+const WHITE = 'var(--kol-color-white)'
 const num = (raw) => { const n = parseFloat(raw); return Number.isFinite(n) ? n : null }
 const hexOf = (engine, c) => { const h = engine.resolveColor(c); return typeof h === 'string' && h.startsWith('#') ? h.slice(0, 7).toUpperCase() : null }
 const toHex = (v) => `#${String(v).replace('#', '').slice(0, 6).toUpperCase()}`
@@ -31,7 +31,7 @@ function Field({ value, onCommit, lead, icon, trailing, ...rest }) {
   const unit = typeof trailing === 'string'
   const glued = unit && value !== '' && value != null
   return (
-    <Input size="sm" prefix={lead} iconLeft={icon} {...(glued ? {} : unit ? { suffix: trailing } : { slotRight: trailing })}
+    <Input size="xs" prefix={lead} iconLeft={icon} {...(glued ? {} : unit ? { suffix: trailing } : { slotRight: trailing })}
       value={glued ? `${value}${trailing}` : value} onCommit={(text) => { const n = num(text); if (n != null) onCommit?.(n) }}
       className="w-full" hug {...rest} />
   )

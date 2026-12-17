@@ -27,19 +27,23 @@
 :root[data-font="special-gothic"] {
   --kol-font-family-sans:         'Inter', sans-serif;
   --kol-font-family-sans-neutral: 'Inter', sans-serif;
-  --kol-font-family-sans-narrow:  'Special Gothic Narrow', 'Special Gothic', sans-serif;
-  --kol-font-family-sans-compact: 'Special Gothic Compact', 'Special Gothic', sans-serif;
-  --kol-font-family-sans-tight:   'Special Gothic Tight', 'Special Gothic', sans-serif;
+  --kol-font-family-sans-condensed:      'Special Gothic Condensed', 'Special Gothic', sans-serif;
+  --kol-font-family-sans-semicondensed:  'Special Gothic SemiCondensed', 'Special Gothic', sans-serif;
+  --kol-font-family-sans-semiexpanded:   'Special Gothic SemiExpanded', 'Special Gothic', sans-serif;
+  --kol-font-family-sans-expanded:       'Special Gothic Expanded', 'Special Gothic', sans-serif;
   --kol-font-family-sans-set:     'Special Gothic', sans-serif;
+  --kol-text-display-weight: 400;
 }
 
 :root[data-font="inter"] {
   --kol-font-family-sans:         'Inter', sans-serif;
   --kol-font-family-sans-neutral: 'Inter', sans-serif;
-  --kol-font-family-sans-narrow:  'Inter', sans-serif;
-  --kol-font-family-sans-compact: 'Inter', sans-serif;
-  --kol-font-family-sans-tight:   'Inter', sans-serif;
+  --kol-font-family-sans-condensed:      'Inter', sans-serif;
+  --kol-font-family-sans-semicondensed:  'Inter', sans-serif;
+  --kol-font-family-sans-semiexpanded:   'Inter', sans-serif;
+  --kol-font-family-sans-expanded:       'Inter', sans-serif;
   --kol-font-family-sans-set:     'Inter', sans-serif;
+  --kol-text-display-weight: 500;
   --kol-tracking-128: -2.85px; --kol-tracking-112: -2.5px;  --kol-tracking-96: -2.14px; --kol-tracking-80: -1.78px;
   --kol-tracking-72: -1.61px;  --kol-tracking-64: -1.43px;  --kol-tracking-56: -1.25px; --kol-tracking-48: -1.07px;
   --kol-tracking-40: -0.89px;  --kol-tracking-36: -0.79px;  --kol-tracking-32: -0.69px; --kol-tracking-28: -0.59px;
@@ -51,10 +55,12 @@
 :root[data-font="malromur"] {
   --kol-font-family-sans:         'TG Malromur', serif;
   --kol-font-family-sans-neutral: 'TG Malromur', serif;
-  --kol-font-family-sans-narrow:  'TG Malromur', serif;
-  --kol-font-family-sans-compact: 'TG Malromur', serif;
-  --kol-font-family-sans-tight:   'TG Malromur', serif;
+  --kol-font-family-sans-condensed:      'TG Malromur', serif;
+  --kol-font-family-sans-semicondensed:  'TG Malromur', serif;
+  --kol-font-family-sans-semiexpanded:   'TG Malromur', serif;
+  --kol-font-family-sans-expanded:       'TG Malromur', serif;
   --kol-font-family-sans-set:     'TG Malromur', serif;
+  --kol-text-display-weight: 500;
 }
 
 :root[data-font="inter"]          { --kol-text-display-01: var(--kol-ramp-size-h4); }

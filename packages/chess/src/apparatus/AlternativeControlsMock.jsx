@@ -42,8 +42,8 @@ const AlternativeControlsMock = () => {
           className="flex-shrink-0"
           actions={
             <Button
-              tone="ghost"
-              size="sm"
+              variant="ghost"
+              size="xs"
               iconOnly="settings-01"
               className="lg:hidden"
               selected={mobileSettingsOpen}

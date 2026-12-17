@@ -40,7 +40,7 @@ function OffOn({ on, onChange }) {
 }
 
 function CommitInput({ value, onCommit, lead, ...rest }) {
-  return <Input size="sm" prefix={lead} className="min-w-0 flex-1" value={String(value)} onCommit={(text) => { if (text !== '') onCommit(text) }} {...rest} />
+  return <Input size="xs" prefix={lead} className="min-w-0 flex-1" value={String(value)} onCommit={(text) => { if (text !== '') onCommit(text) }} {...rest} />
 }
 
 function AboutButton({ about }) {
@@ -62,7 +62,7 @@ function RollScopes({ scopes, onRoll, onReset, extra = null }) {
   return (
     <ButtonGroup layout="grid" data-roll-scopes>
       {scopes.map((s) => (
-        <Button key={s.id} tone="primary" className="min-w-0 pr-1 pl-1" onClick={(e) => (e.altKey ? onReset(s) : onRoll(s))}>
+        <Button key={s.id} variant="secondary" className="min-w-0 pr-1 pl-1" onClick={(e) => (e.altKey ? onReset(s) : onRoll(s))}>
           <span className="truncate">{s.label}</span>
         </Button>
       ))}
@@ -110,7 +110,7 @@ function StageRolls({ engine, def, view, tab, onPatch, levels }) {
       )}
       {all.length > 0 && (
         <div className="flex flex-wrap items-center gap-2">
-          {levels ?? <Button tone="primary" className="min-w-0 flex-1" onClick={(e) => (e.altKey ? reset(all) : roll(all))}>{motion ? 'Randomize motion' : 'Randomize all'}</Button>}
+          {levels ?? <Button variant="secondary" className="min-w-0 flex-1" onClick={(e) => (e.altKey ? reset(all) : roll(all))}>{motion ? 'Randomize motion' : 'Randomize all'}</Button>}
           <Button iconOnly="refresh" aria-label="Reset to defaults" onClick={() => reset(all)} />
         </div>
       )}
@@ -131,8 +131,10 @@ function PostList({ engine, parts, chain, from, layer, hostView, setStagePropAt,
 }
 
 /**
- * EffectChips — The halftone family's picker. From kol-fxr's Effect.jsx: the family has five members, wider than one
- * track in the rail, so it is drawn as the Dropdown field. `engine` as EffectBody's.
+ * EffectChips — Pick a photo layer's halftone effect from its family. Draws nothing for any other effect.
+ *
+ * @param {Object} engine  your app's effect engine, the one EffectBody takes; this uses `useComposeState`, `resolvedChain`, `effectCategories`, `categoryOf` and `FILTERS`
+ * @param {Object} layer  the photo layer
  */
 export function EffectChips({ engine, layer }) {
   const { addFilter, replaceFilter } = engine.useComposeState()
@@ -208,14 +210,14 @@ export default function EffectBody({ engine, parts, layer, tab, editor = false }
           <StageRolls engine={engine} def={stage.def} view={view} tab="effect" onPatch={patchStage} levels={(
             <>
               {[['type', 'Type'], ['category', 'Category'], ['preset', 'Preset']].filter(([lvl]) => engine.canEffectLevel(stage.def, lvl)).map(([lvl, label]) => (
-                <Button key={lvl} tone="primary" aria-label={`Randomize ${label.toLowerCase()}`} onClick={() => {
+                <Button key={lvl} variant="secondary" aria-label={`Randomize ${label.toLowerCase()}`} onClick={() => {
                   const rand = engine.mulberry32(engine.randomSeed() >>> 0)
                   if (lvl === 'preset') { const v = engine.randomEffectPreset(stage.def, view, rand); if (v != null) patchStage(engine.presetPatchFor(stage.def, v)); return }
                   const id = engine.randomEffectId(stage.id, lvl, rand)
                   if (id) replaceFilter(layer.id, at, id)
                 }}>{label}</Button>
               ))}
-              <Button tone="primary" aria-label="Randomize settings" onClick={() => patchStage(engine.nudgeSettings(view, engine.allScopeParams(params, view), engine.mulberry32(engine.randomSeed() >>> 0)))}>Settings</Button>
+              <Button variant="secondary" aria-label="Randomize settings" onClick={() => patchStage(engine.nudgeSettings(view, engine.allScopeParams(params, view), engine.mulberry32(engine.randomSeed() >>> 0)))}>Settings</Button>
               <AboutButton about={engine.aboutOf(stage.def, true)} />
             </>
           )} />

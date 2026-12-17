@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import {Divider, LabeledControlSection, SettingsFooter, SettingsPanel, SettingsSections, ViewToggle } from '@kolkrabbi/kol-component'
+import {Divider, LabeledControlSection, SettingsFooter, SettingsPanel, SettingsSections, ToggleGroup } from '@kolkrabbi/kol-component'
 import SettingsScaffold from './SettingsScaffold.jsx'
 import SettingsShortcuts from './SettingsShortcuts.jsx'
 import SettingsLinks, { SettingsColophon } from './SettingsLinks.jsx'
@@ -61,8 +61,8 @@ import About from './About.jsx'
 const SHORTCUTS = 'Shortcuts'
 const COLUMN = 320
 const PAIR = [
-  { value: 'options', label: 'OPTIONS', icon: 'slider-01' },
-  { value: 'shortcuts', label: 'SHORTCUTS', icon: 'view-list' },
+  { value: 'options', ariaLabel: 'OPTIONS', icon: 'slider-01' },
+  { value: 'shortcuts', ariaLabel: 'SHORTCUTS', icon: 'view-list' },
 ]
 
 export default function HubSettings({
@@ -195,8 +195,8 @@ export default function HubSettings({
         searchKeys={['label', 'section', 'group', 'combo']}
         trailingActions={splitShortcuts ? (tab, setTab) => (
           <>
-            <ViewToggle variant="icon" size="sm" tone="sunken" options={PAIR} viewMode={mode}
-              onViewChange={(v) => { setMode(v); setTab('settings') }} />
+            <ToggleGroup ariaLabel="Settings view" options={PAIR} value={mode}
+              onChange={(v) => { setMode(v); setTab('settings') }} />
             <Divider variant="vertical" />
           </>
         ) : undefined}

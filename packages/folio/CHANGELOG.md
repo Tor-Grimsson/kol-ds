@@ -1,5 +1,11 @@
 # @kolkrabbi/kol-folio
 
+## 0.14.0 — 2026-12-17
+
+- Its chrome sets `classic` where it removed the variant, as no variant now draws kolbox.
+- Its controls pass the new size names, 24 high as before. Needs kol-component 0.456.0 and kol-theme 0.297.0.
+- The dashboard draws the calendar with `Schedule`; `week` and `onWeek` work as before.
+
 ## 0.13.0 — 2026-12-15
 
 - The library's list row is kol-shell's `BrowseBar`: the sub-shelf, the sort and the view switch are filled Dropdowns and the track, as in fxr (plan-2026-12-15-browse-alignment 1.3). The top bar is kol-shell's `BrowserTopBar`; the breadcrumb is its `size="lg"` (1.4).

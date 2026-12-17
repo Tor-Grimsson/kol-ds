@@ -38,7 +38,7 @@ function RailTier({ sections }) {
   return (
     <div className="flex flex-col gap-3">
       <p className="kol-mono-14 text-meta">Tier 1, the rail. <code>SettingsPanel variant="rail"</code> over <code>SettingsSections</code>; a text <code>TabsRow</code> under the header when the content is big. the studio hub's tier, and AppHub's default.</p>
-      <Button tone="primary" size="md" onClick={() => setOpen(true)}>Open the rail</Button>
+      <Button variant="secondary" size="xs" onClick={() => setOpen(true)}>Open the rail</Button>
       <SettingsPanel open={open} variant="rail" title="Settings" onClose={() => setOpen(false)} footer={<SettingsFooter onReset={() => {}} />}>
         <TabsRow variant="text" size={12} tracked tabs={[{ id: 'settings', label: 'Settings' }, { id: 'shortcuts', label: 'Shortcuts' }, { id: 'about', label: 'About' }]} value={tab} onChange={setTab} ariaLabel="Settings tabs" />
         {tab === 'settings' && <SettingsSections sections={sections} divided />}

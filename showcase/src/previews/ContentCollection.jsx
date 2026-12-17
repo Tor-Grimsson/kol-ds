@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ContentCollection, ContentItem, TabsRow } from '@kolkrabbi/kol-component'
+import { ContentCollection, Item, TabsRow } from '@kolkrabbi/kol-component'
 
 export const frame = 800
 
@@ -27,7 +27,7 @@ export default function ContentCollectionPreview({ variant = 'fluid' }) {
       />
       <ContentCollection form={form} cols={cols}>
         {ITEMS.map((item) => (
-          <ContentItem key={item.title} form={form === 'grid' ? 'card' : 'row'} variant="default" {...item} />
+          <Item key={item.title} filled={form === 'grid'} title={item.title} description={`${item.date}, ${item.size}`} />
         ))}
       </ContentCollection>
     </div>

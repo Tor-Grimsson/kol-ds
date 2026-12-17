@@ -8,38 +8,25 @@ const snapTo = (v, min, max, step) => {
 }
 
 /**
- * Knob — drag-to-set rotary knob numeric input. The ROTARY TWIN of
- * Slider (molecules/Slider.jsx): both implement the shared value-control
- * contract — `value` / `min` / `max` / `step` / `onChange(next: number)` /
- * `label` / `size` / `disabled` / `formatValue`. Controlled; onChange always
- * fires with the plain number.
+ * Knob — A dial you drag up and down to set a number.
  *
- * ONE KNOB, TWO VARIANTS (user ruling 2026-10-02: *"knob being the more simple form, rotary dial
- * being more of a variant"*). It was `RotaryDial` with kol-hardware's `Knob` wrapped over it; the
- * name is `Knob` now, `dial` is the ring-and-disc drawing that name used to mean, and `RotaryDial`
- * is the alias on the retirement ledger.
+ * Up and Right step it up, Down and Left step it down. Alt and a click put it back to `defaultValue`.
  *
- * Vertical pointer drag rotates the whole dial over a 270° sweep (−135° to
- * +135°) mapped onto min–max; a full sweep is ~200px of drag, movement
- * measured absolute from drag start. A local visual buffer keeps rotation
- * smooth while parent updates are RAF-throttled; the final value fires on
- * release. Focus + arrow keys step the value (role="slider" with
- * aria-valuemin/max/now). The label and readout rows render only when
- * `label` is set; label text renders as authored.
- *
- * @param {string}   label       text under the dial; also gates the label + readout rows
- * @param {number}   value       controlled value within min–max
- * @param {Function} onChange    (next: number) => void — RAF-throttled while dragging, final on release
- * @param {number}   min         minimum value (default 0)
- * @param {number}   max         maximum value (default 100)
- * @param {number}   step        drag snap / arrow-key increment (default 1)
- * @param {number}   size        dial px size (default 80); derives ring + disc radii
- * @param {boolean}  disabled    blocks drag + keyboard and dims the control (default false)
- * @param {Function} formatValue optional readout formatter (value: number) => string; default `${value}%`
- * @param {'dial'|'panel'} variant  `dial` (default) = the ring and disc · `panel` = the rack knob (kol-hardware's, merged 2026-10-01): a cap in the hardware colors;
- *                            there `size` is `sm · md · lg · xl` (24 · 32 · 40 · 64) and it also takes `labelPlacement`
- *                            (`column · row · row-left · row-right`), `bipolar`, `labelMinWidth` and `onHold`
- * @param {number}   defaultValue alt-click the dial resets to this (falls back to `min`) — Slider carries the same gesture
+ * @param {string}   [label]          the name under the dial; with it, the value shows under the name
+ * @param {number}   [value=0]        the number, from `min` to `max`
+ * @param {Function} [onChange]       `(next) => void`, while dragging and on release
+ * @param {number}   [min=0]          the lowest number
+ * @param {number}   [max=100]        the highest number
+ * @param {number}   [step=1]         the step for a drag and a key
+ * @param {number|'sm'|'md'|'lg'|'xl'} [size=80]  `dial`: its size in px; `panel`: 24, 32, 40 or 64 by name
+ * @param {boolean}  [disabled=false] cannot be turned
+ * @param {Function} [formatValue]    `(value) => string`, the value under the name; the default adds %
+ * @param {number}   [defaultValue]   the number Alt and a click go back to
+ * @param {'dial'|'panel'} [variant='dial']  `panel` is the small knob of a hardware rack
+ * @param {'column'|'row'|'row-left'|'row-right'} [labelPlacement='column']  `panel`: where the name sits
+ * @param {boolean}  [bipolar=false]  `panel`: runs from -100 to 100 with the middle as rest
+ * @param {number}   [labelMinWidth]  `panel`, `row-right`: the name's least width
+ * @param {Function} [onHold]         `panel`: `({ label, value, min, max, defaultValue }) => void` on a long press
  */
 export default function Knob({
   label,

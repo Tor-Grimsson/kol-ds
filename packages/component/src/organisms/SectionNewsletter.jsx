@@ -1,5 +1,4 @@
 import { useId, useState } from 'react'
-import { VARIANT_TONE } from '../utilities/tone.js'
 import { bleedClass } from './sectionBleed.js'
 import { surfaceClass } from '../utilities/sectionSurface.js'
 import Input from '../atoms/Input.jsx'
@@ -8,6 +7,8 @@ import SectionText from '../molecules/SectionText.jsx'
 import useSectionTheme from '../hooks/useSectionTheme.js'
 import { minHeightClass } from './sectionHeights.js'
 
+
+const SUBMIT_LOOK = { primary: 'secondary', secondary: 'primary', outline: 'outline', ghost: 'ghost', grey: 'secondary', control: 'ghost' }
 /**
  * SectionNewsletter — A newsletter signup card. the newsletter card of the section family
  * (SectionNewsletter, kol-website 2026-08-27 — user: the newsletter as a card
@@ -49,7 +50,7 @@ import { minHeightClass } from './sectionHeights.js'
  * @param {string}    id           anchor id on the section (e.g. "signup")
  * @param {string}    inputId      id override for the email input (default useId-generated)
  * @param {object}    slotClass · slotStyle   per-slot class / style on the SectionText (reveal seam)
- * @param {'sm'|'md'|'lg'} [controlSize='md']  size step for BOTH the email Input and the submit
+ * @param {'xs'|'sm'|'md'|'lg'} [controlSize='xs']  size step for BOTH the email Input and the submit
  * @param {string} [submitVariant='primary']  the submit Button's variant (SectionNewsletterSubmitVariant,
  *   kol-website 2026-09-01): `primary` is the page's second surface, which on an inverse band is
  *   dark-on-dark and reads as disabled — a consumer on a dark band passes `secondary`, the
@@ -71,7 +72,7 @@ import { minHeightClass } from './sectionHeights.js'
  */
 export default function SectionNewsletter({
   height = '40',
-  controlSize = 'md',
+  controlSize = 'xs',
   submitVariant = 'primary',
   fullBleed = false,
   theme,
@@ -157,7 +158,7 @@ export default function SectionNewsletter({
             />
             <Button
               type="submit"
-              {...(VARIANT_TONE[submitVariant] ? { tone: VARIANT_TONE[submitVariant] } : { variant: submitVariant })}
+              variant={SUBMIT_LOOK[submitVariant] ?? submitVariant}
               size={controlSize}
               disabled={status === 'submitting'}
               className="w-full sm:w-auto"

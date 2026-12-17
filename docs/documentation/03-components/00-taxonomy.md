@@ -18,6 +18,7 @@ tags:
   - domain/components
   - domain/taxonomy
 related:
+  - "[[../../operations/13-new-showcase/01-tools-walk|The Tools walk]]"
   - "[[families/INDEX|component families]]"
   - "[[../00-overview/05-names|names]]"
   - "[[02-placement|component placement]]"

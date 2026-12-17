@@ -32,7 +32,7 @@ export function ToolRow({ children, more = [], end }) {
       </div>
       {over && more.length > 0 && <>
         <span ref={at} className="flex shrink-0">
-          <Tooltip asChild label="More tools"><Button size="sm" iconOnly="more" aria-label="More tools" pressed={open} onMouseDown={(e) => e.preventDefault()} onClick={() => setOpen((o) => !o)} /></Tooltip>
+          <Tooltip asChild label="More tools"><Button size="xs" iconOnly="more" aria-label="More tools" pressed={open} onMouseDown={(e) => e.preventDefault()} onClick={() => setOpen((o) => !o)} /></Tooltip>
         </span>
         {open && <Menu open anchor={at} aria-label="More tools" items={menuItems(more)} onClose={() => setOpen(false)} />}
       </>}

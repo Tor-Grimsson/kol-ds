@@ -91,7 +91,7 @@ export const DOCS_GUIDES = [
 
 export const DOCS_SPECIMENS = [
   { id: 'spec-foundations', label: 'Tokens', path: '/foundations/tokens', source: 'packages/theme/kol-theme.css · kol-opacity.css' },
-  { id: 'spec-color', label: 'Color', path: '/foundations/color', source: 'packages/theme/kol-color.css · packages/framework/kol-brand-color.css' },
+  { id: 'spec-color', label: 'Color', path: '/foundations/color', source: 'packages/theme/kol-color.css and kol-color-bases.css' },
   { id: 'spec-styles', label: 'Styles', path: '/foundations/styles', source: 'showcase/src/usage/styles.json (scripts/extract-styles.mjs)' },
   { id: 'spec-effects', label: 'Effects', path: '/foundations/effects', source: 'showcase/src/usage/styles.json (scripts/extract-styles.mjs)' },
   { id: 'spec-typography', label: 'Typography', path: '/foundations/typography', source: 'packages/theme/kol-typography.css · kol-type-roles.css' },

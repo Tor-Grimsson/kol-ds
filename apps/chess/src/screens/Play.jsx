@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ChessBoard, NotationPanel } from '@kolkrabbi/kol-chess'
-import { Badge, Dropdown, EditorShell, LabeledControl, LabeledControlSection, LeftRail, RailAct, RailResize, Slider, ToggleSwitch, TreeRow } from '@kolkrabbi/kol-component'
+import { Badge, Dropdown, EditorShell, LabeledControl, LabeledControlSection, LeftRail, RailAct, RailResize, Slider, Switch, TreeRow } from '@kolkrabbi/kol-component'
 import { EditorRightRail, RailTop, RightRailTop, ToolRail } from '@kolkrabbi/kol-shell'
 import { ANY, BANDS, ENGINE_ELOS, OPP_BANDS, TIME_CLASSES, YEARS, usePlay } from '../play/PlayPage.jsx'
 import NewGameDialog from '../play/NewGameDialog.jsx'
@@ -138,7 +138,7 @@ export default function Play() {
             </LabeledControl>
           </LabeledControlSection>
           {engineSection(prefs.engineElo, p.setEngineElo)}
-          <LabeledControlSection variant="editor" label="SHOW HOW IT PICKS" end={<ToggleSwitch size="sm" checked={p.extras} onChange={p.setExtras} aria-label="Show opponent internals" />}>
+          <LabeledControlSection variant="editor" label="SHOW HOW IT PICKS" end={<Switch size="sm" checked={p.extras} onChange={p.setExtras} aria-label="Show opponent internals" />}>
             {p.extras && <HowItPicks p={p} />}
           </LabeledControlSection>
         </EditorRightRail>

@@ -47,7 +47,7 @@ export default function SectionCardsPreview() {
       actions={
         <>
           <Button>Explore projects</Button>
-          <Button tone="ghost">Get in touch</Button>
+          <Button variant="ghost">Get in touch</Button>
         </>
       }
       actionsClassName="pt-8"

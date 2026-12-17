@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
-import ToggleCheckbox from '../atoms/ToggleCheckbox.jsx'
+import Checkbox from '../atoms/Checkbox.jsx'
 import Dropdown from '../molecules/Dropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import { ModalDialog, useModal } from '../molecules/Modal.jsx'
@@ -11,7 +11,7 @@ const NEW = '__new'
 function Keep({ label, hint, checked, onChange }) {
   return (
     <label className="flex min-w-0 cursor-pointer items-start gap-2" data-keep={label}>
-      <ToggleCheckbox checked={checked} onChange={onChange} aria-label={label} />
+      <Checkbox checked={checked} onChange={onChange} aria-label={label} />
       <span className="flex min-w-0 flex-col gap-0.5 pt-0.5">
         <span className="kol-ui-label text-surface-on-primary">{label}</span>
         <span className="kol-ui-help text-oq-64">{hint}</span>
@@ -58,13 +58,13 @@ export default function WindowSaveAs({ onClose, engine }) {
         <>
           <span className="flex-1" />
           <Button onClick={onClose}>Cancel</Button>
-          <Button tone="accent" disabled={busy} onClick={submit}>Save</Button>
+          <Button variant="accent" disabled={busy} onClick={submit}>Save</Button>
         </>
       )}
     >
       <form className="flex flex-col gap-4 px-4 pb-4" data-window="save-as" onSubmit={(e) => { e.preventDefault(); submit() }}>
         <LabeledControl label="Name">
-          <Input size="sm" aria-label="Name" placeholder="Untitled" value={name} onChange={(e) => setName(e.target.value)} autoFocus className="w-full" />
+          <Input size="xs" aria-label="Name" placeholder="Untitled" value={name} onChange={(e) => setName(e.target.value)} autoFocus className="w-full" />
         </LabeledControl>
         <LabeledControl label="Location">
           <Dropdown ariaLabel="Location" options={folders} value={folder} onChange={pick} className="w-full" />

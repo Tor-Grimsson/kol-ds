@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { Button, CommandOverlay, ContentCard, HomeRail, Input, useSearch } from '@kolkrabbi/kol-component'
+import { Button, CommandOverlay, ContentCard, HomeRail, SearchInput, useSearch } from '@kolkrabbi/kol-component'
 import { BrowserTopBar, CatalogPage, CatalogSearch, useStyle } from '@kolkrabbi/kol-shell'
 import { CASES, STATE_NOTE, closed, serverOf } from './data.js'
 
@@ -46,8 +46,8 @@ function Screen({ id, onCase }) {
       }>
         <BrowserTopBar crumbs={[...(scope ? [scope.label] : []), s.open ? 'Search results' : scope ? 'Files' : 'Recents']} actions={<>
           {opened && <span className="kol-ui-help truncate" role="status" data-search-opened>Opened {opened}</span>}
-          <Button size="sm" onClick={() => setCommand(true)}>⌘K</Button>
-          {scope && <Input size="md" preset="rail" iconLeft="search" placeholder={`Search ${scope.label}`} aria-label={`Search ${scope.label}`} className="kol-search-field w-72 max-md:w-40" {...here.bar} />}
+          <Button size="xs" onClick={() => setCommand(true)}>⌘K</Button>
+          {scope && <SearchInput size="md" placeholder={`Search ${scope.label}`} aria-label={`Search ${scope.label}`} className="w-72 max-md:w-40" {...here.bar} />}
         </>} />
         {s.open
           ? <CatalogSearch {...s.results} card={card} onOpen={open}

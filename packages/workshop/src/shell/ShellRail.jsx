@@ -125,7 +125,7 @@ const ShellRail = ({ routes: allRoutes = [], basePath = '/', onNavigate, label =
       <nav className="shell-rail-icons" aria-label={label ?? undefined}>
         {routes.map((route) => (
           <Tooltip key={route.id} label={route.label} placement="right">
-            <Button variant="nav" size="md" iconOnly={route.icon ?? (route.children?.length ? 'folder' : 'file')}
+            <Button variant="nav" size="xs" iconOnly={route.icon ?? (route.children?.length ? 'folder' : 'file')}
               aria-label={route.label} aria-current={holds(route) ? 'page' : undefined}
               onClick={(e) => { navigate(getSectionRootPath(route, basePath)); onNavigate?.(e) }} />
           </Tooltip>

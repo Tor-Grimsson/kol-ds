@@ -29,12 +29,11 @@ kol-fxr's canvas editor: tools, layers, inspector, overlays, export. Alias: `fxr
 
 How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 
-110 components, 72 pictured. Default on the left, Kolbox on the right.
+107 components, 69 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
 | AccountMenu | its own preview |
-| AddLayerButton | drawn in LayerStack's preview |
 | AlignmentGrid | its own preview |
 | AppLanding | its own preview |
 | Avatar | its own preview |
@@ -71,9 +70,7 @@ How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 | HomePhone | its own preview |
 | HomeRail | its own preview |
 | IconFrame | its own preview |
-| IconToggle | its own preview |
 | Input | its own preview |
-| InspectorRail | its own preview |
 | KineticPanel | its own preview |
 | LayerStack | its own preview |
 | LineSwellSettings | no preview: a Line Swell form's settings, its presets drawn by the app's board engine; seen in kol-fxr's editor rail (2026-12-09) |
@@ -151,14 +148,6 @@ How the family works together: [[../../04-compositions/29-chassis|Chassis]].
 The account's circle and its menu.
 
 ![[../_assets/families/editor/account-menu--default.png|320]] ![[../_assets/families/editor/account-menu--kolbox.png|320]]
-
-## AddLayerButton
-
-Add a layer from a menu.
-
-Drawn in LayerStack's preview.
-
-![[../_assets/families/editor/layer-stack--default.png|320]] ![[../_assets/families/editor/layer-stack--kolbox.png|320]]
 
 ## AlignmentGrid
 
@@ -378,23 +367,11 @@ A STATIC square frame holding one icon.
 
 ![[../_assets/families/editor/icon-frame--default.png|320]] ![[../_assets/families/editor/icon-frame--kolbox.png|320]]
 
-## IconToggle
-
-An icon-only toggle whose ink shows its state.
-
-![[../_assets/families/editor/icon-toggle--default.png|320]] ![[../_assets/families/editor/icon-toggle--kolbox.png|320]]
-
 ## Input
 
 Single-input atom built on the .kol-control shell.
 
 ![[../_assets/families/editor/input--default.png|320]] ![[../_assets/families/editor/input--kolbox.png|320]]
-
-## InspectorRail
-
-The selection-routing shell of an inspector panel.
-
-![[../_assets/families/editor/inspector-rail--default.png|320]] ![[../_assets/families/editor/inspector-rail--kolbox.png|320]]
 
 ## KineticPanel
 

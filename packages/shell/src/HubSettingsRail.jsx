@@ -42,7 +42,7 @@ import About from './About.jsx'
  * @param {ReactNode} foot       the window's own keys in its foot, before the reset (media's sign-in, store and overview)
  */
 
-export const hubThemeToggle = <ThemeToggle variant="button" fill="none" label={false} size="sm" tone="default" />
+export const hubThemeToggle = <ThemeToggle variant="button" fill="none" label={false} size="xs" tone="default" />
 
 const RAIL_TABS = {
   shortcuts: {
@@ -154,7 +154,7 @@ export default function HubSettingsRail({ open, onClose, title = 'Settings', sec
       title={title}
       onClose={onClose}
       footer={tab === 'account' && account?.footer
-        ? <RailFoot><Button size="md" className="w-full" onClick={account.footer.onPress}>{account.footer.label}</Button></RailFoot>
+        ? <RailFoot><Button size="xs" className="w-full" onClick={account.footer.onPress}>{account.footer.label}</Button></RailFoot>
         : <SettingsFooter onReset={reset}>{hubThemeToggle}</SettingsFooter>}
     >
       {tabs.length > 1 && <TabsRow variant="text" size={12} tracked overflow="wrap" className="gap-x-6" tabs={tabs} value={tab} onChange={setTab} ariaLabel="Settings tabs" />}

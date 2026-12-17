@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ContentFilters, ContentCollection, ContentRow, ViewToggle, Dropdown, Divider, IconPlate, IconToggle, TabsRow, Tooltip, Slider, ToggleCheckbox, Menu, MenuRow, MenuDivider } from '@kolkrabbi/kol-component'
+import { ContentFilters, ContentCollection, ContentRow, ToggleGroup, Dropdown, Divider, IconPlate, Toggle, TabsRow, Tooltip, Slider, ToggleCheckbox, Menu, MenuRow, MenuDivider } from '@kolkrabbi/kol-component'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 /* taxonomy-ok: organism — an icon set's browser: the filter row with its size · ground · guide · LIST / GRID controls over the collection */
@@ -251,10 +251,10 @@ export default function IconBrowser({ items = [], filterGroups, title = 'Icons',
         <div className="flex items-center gap-6">
           {perRowControl && layout === 'grid' && <Slider label="Per row" min={2} max={32} value={perRow} onChange={setPerRow} size={120} formatValue={(v) => String(v)} displayWidth={3} />}
           <Dropdown tone="primary" options={SIZES} value={size} onChange={setSize} className="w-24" />
-          <ViewToggle tone="primary" variant="icon" options={GROUNDS} viewMode={ground} onViewChange={setGround} />
-          <IconToggle icon="grid" label="Guide" title="Keyline guide" pressed={guide} onChange={setGuide} size="md" />
-          {labelToggle && <IconToggle icon="font-01" label="Labels" title="Names under the plates" pressed={labels} onChange={setLabels} size="md" />}
-          {selectable && <IconToggle icon="pointer" label="Select" title="Select plates — click, shift-click a range, Escape clears" pressed={selecting} onChange={setSelecting} size="md" />}
+          <ToggleGroup ariaLabel="Ground" options={GROUNDS.map(({ value, label, icon }) => ({ value, icon, ariaLabel: label }))} value={ground} onChange={setGround} />
+          <Toggle icon="grid" label="Guide" title="Keyline guide" pressed={guide} onChange={setGuide} size="md" />
+          {labelToggle && <Toggle icon="font-01" label="Labels" title="Names under the plates" pressed={labels} onChange={setLabels} size="md" />}
+          {selectable && <Toggle icon="pointer" label="Select" title="Select plates — click, shift-click a range, Escape clears" pressed={selecting} onChange={setSelecting} size="md" />}
           {selectable && (selecting || selected.length > 0) && <span className="kol-mono-12 text-meta tabular-nums">{selected.length} selected</span>}
           {selectable && selecting && <ToggleCheckbox label="All shown" checked={allShown} onChange={(on) => setSelected(on ? [...new Set([...selected, ...visible])] : selected.filter((n) => !visibleSet.has(n)))} />}
           <Divider variant="vertical" />

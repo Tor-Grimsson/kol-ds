@@ -1,4 +1,4 @@
-import { ContentFilters, ContentCollection, ContentItem } from '@kolkrabbi/kol-component'
+import { ContentFilters, ContentCollection, Item } from '@kolkrabbi/kol-component'
 
 export const meta = {
   title: 'Content filters',
@@ -33,14 +33,7 @@ export default function ContentFiltersSet() {
         renderItem={(filtered, viewMode, layout) => (
           <ContentCollection form={layout === 'grid' ? 'grid' : 'list'}>
             {filtered.map((item) => (
-              <ContentItem
-                key={item.title}
-                form={layout === 'grid' ? 'card' : 'row'}
-                variant="default"
-                title={item.title}
-                date={item.date}
-                size={item.size}
-              />
+              <Item key={item.title} filled={layout === 'grid'} title={item.title} description={`${item.date}, ${item.size}`} />
             ))}
           </ContentCollection>
         )}

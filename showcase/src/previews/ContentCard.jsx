@@ -23,7 +23,7 @@ function CatalogExpand() {
               <p className="kol-mono-14 text-emphasis">Empty 7U</p>
               <p className="kol-mono-12 text-body">Seven units, power, performance and patch panels left open — the rack you start from.</p>
             </div>
-            <Button size="sm" onClick={(e) => e.stopPropagation()}>Use preset</Button>
+            <Button size="xs" onClick={(e) => e.stopPropagation()}>Use preset</Button>
           </>
         }
       />
@@ -59,8 +59,8 @@ const slide = (title, i) => (
     control={<ActionButton chrome="media" icon="download" confirmIcon="check" label="Download" confirmLabel="Downloaded" onAction={() => {}} />}
     actions={
       <div className="flex h-full flex-col items-center justify-between" onClick={stop}>
-        <ActionButton chrome="inline" size="sm" icon="star" confirmIcon="star-solid" label="Favourite" toggle onAction={() => {}} />
-        <ActionButton chrome="inline" size="sm" icon="trash" confirmIcon="check" label="Delete" confirmLabel="Deleted" onAction={() => {}} />
+        <ActionButton chrome="inline" size="xs" icon="star" confirmIcon="star-solid" label="Favourite" toggle onAction={() => {}} />
+        <ActionButton chrome="inline" size="xs" icon="trash" confirmIcon="check" label="Delete" confirmLabel="Deleted" onAction={() => {}} />
       </div>
     }
   />
@@ -92,7 +92,7 @@ function Specimens({ variant }) {
       <ContentCard variant="file" tone="primary" onClick={() => {}} title={S.title} date={S.date} size={S.size} />
       <ContentCard variant="file" tone="sunken" onClick={() => {}} title={S.title} date={S.date} size={S.size} />
       <ContentCard variant="file" title="Morph W 1791484577796 - a name far longer than the card" date={S.date} size={S.size}
-        actions={<div className="flex flex-col justify-between"><ActionButton chrome="inline" size="sm" icon="settings" label="Settings" onAction={() => {}} /><ActionButton chrome="inline" size="sm" icon="trash" label="Delete" onAction={() => {}} /></div>} />
+        actions={<div className="flex flex-col justify-between"><ActionButton chrome="inline" size="xs" icon="settings" label="Settings" onAction={() => {}} /><ActionButton chrome="inline" size="xs" icon="trash" label="Delete" onAction={() => {}} /></div>} />
     </div>
   )
   if (variant === 'catalog') return (

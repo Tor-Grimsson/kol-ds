@@ -8,6 +8,7 @@ The maintenance home + npm host + showcase for the KOL design system. See `ARCHI
 
 ## Later — user ideas, not scheduled
 
+- **The Chassis search opens around its field** (2026-12-16, parked on his word for the Chassis work: "see how the input does not move one pixel? the container creates AROUND input"). Today a press in the Home rail's field opens `SearchPopover`, which draws a second field in its own box, shifted and focused instead. Wanted, as Figma does it: one field that keeps its icon and text exactly where they are, with the panel drawn around it. TALK, same day: every search in the Chassis is the same search input (the Home rail's field, its panel, a place's own field in the top bar, ⌘K's), and the new showcase's header search with them (he pointed at the header's field and the one in the window it opens, `CommandOverlay`: there the text is larger, the corners tighter, with an outline and the ⌘K keys shown); the input itself is step 2.2b of `plan-2026-12-16-small-kol-code.md`. Files: `HomeRail.jsx`, `SearchPopover.jsx` (kol-component). His five pictures: `_local/tmp/284-chassis-search-panel/`.
 - **When the old names are gone everywhere** (2026-12-15, plan-2026-12-15-folio-host-pages 4.4). Two follow-ups wait on tickets in other repos. (1) When all seven OldNamesIconMenuRow and ToneGreyFaintToPrimary receipts close (kol-atlas, kol-fxr, kol-hq, kol-mirror, kol-monitor), drop the old names from KOL: `Icon`, `MenuDropdownItem`, `ControlSection`, `tone="grey"`, `tone="faint"` (`docs/operations/01-release/04-retirements.md`). (2) When MarkdownPageComesToBranding closes and MarkdownPageFromStyleguide is settled, `MarkdownPage`'s research and site variants, `[data-markdown="research"]`, `[data-markdown="site"]` and `.kol-sheet` go to `_local/retired/`.
 - **Media preview's star and tags, redrawn** (2026-12-07, parked on his word: "this components is ugly and text too small"). Out of the preview pane in both skins (plan-2026-12-06-media-explorer-back 5.1); Get Info keeps the tags, the context menu keeps the favourite. They come back redrawn at the facts' text size.
 
@@ -34,25 +35,25 @@ KOL Figma pages follow `~/.claude/skills/kol-figma/PAGE-SETUP.md` (the kol-figma
 
 **Figma, his ruling 2026-12-09:** grab from fxr's Figma file `fxr--kol` (`uaSKxmR49yOgWg9c3fTwpi`), do not draw from scratch; correct against the code. Open from that session: empty Media states, the Folio landing, the variable and component sync since 12-05 (`session-log/2026-12-09-figma-media-folio-workshop.md`). LAW: dropping checks never drops a law; a brief holds only what was talked about.
 
+## Current state (2026-12-17 — small KOL, everything in code)
+
+plan-2026-12-16-small-kol-code built in code through W4.1, unpublished: Button after shadcn, heights 24/28/32/40, kolbox default (`classic` is the old), sets 5 and 6, Docs/Theme/Type/Blocks, public build is `apps/showcase` only. 138 of 144 notes hold (`_local/tmp/294-notes/notes.md`). Next: his walk, 2.28's two questions, the publish with `_local/tmp/295-code-run/publish-tickets.md` (`session-log/2026-12-17-small-kol-all-code.md`).
+
+## Current state (2026-12-16 — small KOL, the new showcase)
+
+The new showcase (`apps/showcase`, `pnpm showcase`) is a skeleton with one finished page, Accordion, and the tabs Home, Docs, Components (Core and Tools), Blocks, Charts, Theme, Type; the old one is `pnpm showcase:all`. Plan `plan-2026-12-16-small-kol-code.md`: W1 built, W2 to W4 open; the Figma plan starts after it. shadcn decides layout, kolbox the look; no checks in this rebuild; when he only states something, ask before changing it. NOT published: kol-component 0.456.0, kol-theme 0.297.0, kol-workshop 0.59.1, kol-shell 0.172.1, kol-framework 0.89.1, kol-store 0.5.2, kol-folio 0.13.1, kol-content 0.19.2, kol-notes 0.3.2, with tickets to consumers going out at publish (`session-log/2026-12-16-small-kol-new-showcase.md`).
+
+## Current state (2026-12-16 — colour cut, code and Figma)
+
+Colour names 675 to 399, one accent per theme, brand colours moved to kol-branding, starred colour added; published kol-theme 0.295.0, kol-component 0.455.0, kol-framework 0.89.0. Figma library colours 412 to 193, 86 component colours hidden from the picker, Sets page trashed; library not yet published (his click). Five `OldColourNames-*` tickets out (`session-log/2026-12-16-colour-cut-code-and-figma.md`).
+
 ## Current state (2026-12-16 — browse, landing and viewer, Figma caught up, minimized UI)
 
-Four plans closed and published (kol-theme 0.291.0, kol-component 0.452.0, kol-shell 0.172.0, kol-framework 0.86.0, kol-folio 0.13.0) (`session-log/2026-12-16-browse-landing-figma-minimized-ui.md`). The minimized editor follows Figma's (48 pill, right rail floats whole, 12 inside the rulers) but keeps Layers in view, his ruling; `RailFloat` retired. Figma library caught up and published. Open: Metric on Kolbox W3/W4, showcase deploy, the parked 651-components talk.
+Four plans closed and published (kol-theme 0.291.0, kol-component 0.452.0, kol-shell 0.172.0, kol-framework 0.86.0, kol-folio 0.13.0) (`session-log/2026-12-16-browse-landing-figma-minimized-ui.md`). The minimized editor follows Figma's (48 pill, right rail floats whole, 12 inside the rulers) but keeps Layers in view, his ruling; `RailFloat` retired. Figma library caught up and published. The lockfile was refreshed after the publishes broke the Vercel deploy's frozen install. Open: Metric on Kolbox W3/W4, showcase deploy, the parked 651-components talk.
 
 ## Current state (2026-12-15 night — one search, Folio's switcher, a page for every app)
 
 Three plans built, checked once and published (kol-theme 0.288.0, kol-search 0.5.0, kol-markdown 0.2.2, kol-component 0.450.0, kol-shell 0.168.0, kol-workshop 0.59.0, kol-folio 0.10.0): `plan-2026-12-15-one-search.md`, `-folio-switcher.md`, `-showcase-noticed.md` (`session-log/2026-12-15-one-search-switcher-app-pages.md`). Search is one model per app (`docs/documentation/04-compositions/30-search-system.md`); every app place has a page in `docs/documentation/09-apps/`, held by the `app-pages` gate. Left: his look. Notes `OneSearch` filed to kol-fxr, kol-website, kol-monitor. `pnpm picture:families` is his to run, never an agent's step.
-
-## Current state (2026-12-15 evening — Folio takes host pages, the Chassis, the lobby cleared)
-
-plan-2026-12-15-folio-host-pages BUILT and published (kol-folio 0.9.0, kol-component 0.449.0, kol-theme 0.287.0, kol-shell 0.167.0, kol-chess 0.19.0); his walk on `pnpm folio` is what is left. The frame fxr, Folio, chess and record share is the Chassis (`docs/documentation/04-compositions/29-chassis.md`); Kolbox is only its Style. Finished tickets leave `lobby/` for `lobby-history/` in the turn they close. `pnpm validate:render` goes before a publish; it is red on the chess app only, whose screen types in the script predate the new layout.
-
-## Current state (2026-12-15 — chess: A Kolbox dashboard, B the live site, checked)
-
-plan-2026-12-14-chess-home-dashboard built and browser-checked (`session-log/2026-12-15-chess-home-dashboard-built-checked.md`): `/a` Kolbox with Home a dashboard and Games the list, Board tabs Controls/Engine/Review; `/b` the restored live site. Unpublished: kol-theme 0.287.0, kol-shell 0.167.0 (mono switch gone), kol-component 0.449.0, kol-chess 0.19.0 (all published later the same day).
-
-## Current state (2026-12-14 — chess in fxr's two rails, built without checks)
-
-plan-2026-12-14-database-on-fxr W7 is BUILT with no checks and no pictures, on his word: A and B are one frame (`apps/chess/src/screens/Frame.jsx`) and one set of screens; Overview is fxr's Home, every other screen has its own left rail and right rail, Settings is the window. kol-theme 0.286.0 published (FontClassesIgnoreSwitches closed). kol-component 0.448.0, kol-chess 0.18.0 and kol-dashboards 0.24.0 published. Spec: `docs/operations/07-apps-tier/12-chess-sitemap.md`.
 
 ## Repo standup (2026-06-15)
 

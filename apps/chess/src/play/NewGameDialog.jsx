@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Button, ButtonGroup, Dropdown, FullscreenOverlay, LabeledControl } from '@kolkrabbi/kol-component'
+import { Button, ToggleGroup, Dropdown, FullscreenOverlay, LabeledControl } from '@kolkrabbi/kol-component'
 import { OPPONENTS, findOpponent } from './opponents.js'
 import { PRESETS, UNLIMITED } from './timeControls.js'
 
@@ -54,7 +54,7 @@ const NewGameDialog = ({ open, initial, onStart, onClose }) => {
             <LabeledControl label="OPPONENT" labelClass="kol-helper-12 text-fg-64">
               <Dropdown
                 className="w-full"
-                size="lg"
+                size="md"
                 value={draft.opponentKey}
                 options={OPPONENTS.map((o) => ({ value: o.key, label: o.label }))}
                 onChange={(v) => setDraft((d) => ({ ...d, opponentKey: v }))}
@@ -66,7 +66,7 @@ const NewGameDialog = ({ open, initial, onStart, onClose }) => {
           <LabeledControl label="YOU PLAY" labelClass="kol-helper-12 text-fg-64">
             <Dropdown
               className="w-full"
-              size="lg"
+              size="md"
               value={draft.colour}
               options={COLOURS}
               onChange={(v) => setDraft((d) => ({ ...d, colour: v }))}
@@ -74,10 +74,9 @@ const NewGameDialog = ({ open, initial, onStart, onClose }) => {
           </LabeledControl>
 
           <LabeledControl label="TIME CONTROL" labelClass="kol-helper-12 text-fg-64">
-            <ButtonGroup
-              layout="joined"
+            <ToggleGroup
               vertical
-              size="lg"
+              size="md"
               className="w-full"
               ariaLabel="Time control"
               value={draft.controlId}
@@ -88,10 +87,10 @@ const NewGameDialog = ({ open, initial, onStart, onClose }) => {
         </div>
 
         <div className="mt-8 flex flex-col gap-2">
-          <Button variant="accent" size="lg" className="w-full" onClick={start}>
+          <Button variant="accent" size="md" className="w-full" onClick={start}>
             Start game
           </Button>
-          <Button tone="primary" size="md" className="w-full" onClick={onClose}>
+          <Button variant="secondary" size="xs" className="w-full" onClick={onClose}>
             Cancel
           </Button>
         </div>

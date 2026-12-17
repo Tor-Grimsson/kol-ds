@@ -196,7 +196,7 @@ export function MobileSettingsRow({ label, tone = 'text', children }) {
  * ScreenSettings — Settings on a phone. kol-fxr's ScreenSettings (plan 63 6.1, frame 3150): a full screen over the tab bar:
  * MobileNavBar (Settings, Done), the account (OptionRow, or Not signed in), then the app's sections in its order, each a
  * large MobileSectionHeader over its rows (MobileSettingsRow, the control at the right), then the account's rows, signed
- * in only. Controls on a phone are KOL's at the finger's size: `ToggleSwitch size="touch"`, `Dropdown`.
+ * in only. Controls on a phone are KOL's at the finger's size: `Switch size="touch"`, `Dropdown`.
  *
  * @param {Object}   [account]       `{ name, email, avatar }`
  * @param {Array}    sections        `[[title, [[label, control], …]], …]`
@@ -261,9 +261,9 @@ export function ScreenLogIn({ onClose, picture, lines = [], onSignIn, onSignUp, 
         {picture && <img alt="" src={picture} className="absolute inset-0 size-full object-cover" />}
       </div>
       <p className="absolute top-[446px] left-1/2 m-0 -translate-x-1/2 text-center text-[20px] leading-[24px] whitespace-nowrap text-surface-on-primary" data-mobile-caption>{lines.map((l, i) => <span key={i} className="block">{l}</span>)}</p>
-      <Button size="lg" className={`absolute top-[584px] bg-surface-on-primary text-surface-primary left-1/2 h-11 w-[350px] -translate-x-1/2 rounded-[var(--kol-radius-6)] ${words}`} onClick={onSignIn}>{signIn}</Button>
-      <Button variant="bare" size="lg" className={`absolute top-[644.5px] left-1/2 h-11 w-[350px] -translate-x-1/2 text-surface-on-primary ${words}`} onClick={onSignUp}>{signUp}</Button>
-      <Button variant="bare" size="lg" className={`absolute top-[696.5px] left-1/2 h-11 -translate-x-1/2 text-(--kol-palette-teal) ${words}`} onClick={onRequest} data-log-in-help>{request}</Button>
+      <Button size="md" className={`absolute top-[584px] bg-surface-on-primary text-surface-primary left-1/2 h-11 w-[350px] -translate-x-1/2 rounded-[var(--kol-radius-6)] ${words}`} onClick={onSignIn}>{signIn}</Button>
+      <Button variant="bare" size="md" className={`absolute top-[644.5px] left-1/2 h-11 w-[350px] -translate-x-1/2 text-surface-on-primary ${words}`} onClick={onSignUp}>{signUp}</Button>
+      <Button variant="bare" size="md" className={`absolute top-[696.5px] left-1/2 h-11 -translate-x-1/2 text-(--kol-palette-teal) ${words}`} onClick={onRequest} data-log-in-help>{request}</Button>
     </MobileScreen>
   )
 }

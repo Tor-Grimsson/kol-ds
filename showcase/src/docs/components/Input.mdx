@@ -68,7 +68,7 @@ state. With `unitQuiet` its unit takes the affixes' muted ink, 2 after the value
 
 <Api name="Input" rows={[
   {"prop":"minChars","type":"number","def":"6","desc":"variant=\"bare\": the least width in characters (1 for a one-digit cell). Under bare the unit takes the value's type and ink."},
-  {"prop":"unitQuiet","type":"boolean","def":"false","desc":"variant=\"bare\": the unit in the affixes' muted ink (--kol-input-affix-color; fg-meta, kolbox oq-64), 2 after the value, still in the value's type."},
+  {"prop":"unitQuiet","type":"boolean","def":"false","desc":"variant=\"bare\": the unit in the affixes' muted ink (--kol-fg-body), 2 after the value, still in the value's type."},
   {"prop":"value","type":"string","def":"—","desc":"Field value (controlled)."},
   {"prop":"onChange","type":"(event) => void","def":"—","desc":"Change handler."},
   {"prop":"variant","type":"filled | outline | bare","def":"filled","desc":"Filled = button-primary chrome; outline = the one secondary treatment; bare = no chrome, as wide as its text. ghost is a legacy alias for outline."},

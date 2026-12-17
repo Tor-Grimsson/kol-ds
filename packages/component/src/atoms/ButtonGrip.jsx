@@ -10,18 +10,14 @@ const MIN_H = {
 }
 
 /**
- * ButtonGrip — The handle a row is reordered by. The handle a row is reordered by (ButtonGripPart, kol-fxr 2026-12-03, his answer: the grip stands). A button
- * 20 wide by its row's height, your icons' `drag-handle` at 12, no ground; the host starts its drag from `onPointerDown`
- * (with `usePointerSort`, exported beside it) and ArrowUp and ArrowDown call `onMove(-1)` and `onMove(1)`. A press never
- * reaches the row (it would select it). StepList's rows draw it, so there is one grip.
+ * ButtonGrip — The handle a row is dragged by to put it in order.
  *
- * The ink a theme may set: `--kol-button-grip-ink` (unset oq-48; kolbox oq-64), the ink on hover, the accent's 1px focus line.
+ * Start the drag from `onPointerDown`, with `usePointerSort`. The arrow keys move the row one place.
  *
- * @param {string} label  its name ("Reorder step 3")
- * @param {(e: PointerEvent) => void} [onPointerDown]  the host starts its drag
- * @param {(delta: -1|1) => void} [onMove]  ArrowUp and ArrowDown
- * @param {'xs'|'sm'|'md'|'lg'} [size]  the box's least height on the control ladder; unset, it is its row's height alone
- *   (so StepList's rows keep theirs); the glyph is 12 at every size
+ * @param {string} label  its name, "Reorder step 3"
+ * @param {(e: PointerEvent) => void} [onPointerDown]  start your drag here
+ * @param {(delta: -1|1) => void} [onMove]  Arrow Up and Arrow Down
+ * @param {'xs'|'sm'|'md'|'lg'} [size]  the least height; unset, the row's height
  */
 export default function ButtonGrip({ label, onPointerDown, onMove, size, className = '', ...rest }) {
   const onKeyDown = (e) => {

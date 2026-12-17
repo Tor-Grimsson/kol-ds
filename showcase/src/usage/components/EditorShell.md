@@ -34,7 +34,7 @@ import { EditorShell } from '@kolkrabbi/kol-component'
 From `kol-fxr/src/editor/pages/Editor.jsx`:
 
 ```jsx
-<EditorShell docked
+<EditorShell docked rulers={showRulers}
       left={(
         <>
         {/* the layer menu on a row and on the canvas (round 4, W1); mounted with the rail so a collapsed rail keeps it */}

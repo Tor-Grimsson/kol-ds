@@ -6,7 +6,7 @@ export default function ChartHead({ title, view, views, onView, seriesOptions = 
   return (
     <div className="pb-4">
       <Card.Head title={shown} rightPad="pb-6" right={<div className="flex items-center gap-1">
-        <TabsRow variant="chip" size="sm" value={view} onChange={onView} ariaLabel="Chart" tabs={views} />
+        <TabsRow variant="chip" size="xs" value={view} onChange={onView} ariaLabel="Chart" tabs={views} />
         <MenuMore label="Series" minWidth={200}
           items={seriesOptions.map((c) => {
             const on = picked.includes(c.key)

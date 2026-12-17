@@ -3,7 +3,7 @@ title: Sizes
 type: reference
 status: canonical
 created: 2026-09-03
-updated: 2026-12-13
+updated: 2026-12-16
 verified: 2026-09-03
 description: One height per size, every family
 aliases:
@@ -51,21 +51,40 @@ one box.
 
 ## The table
 
+**24, 28, 32 and 40 since 2026-12-17** (plan-2026-12-16-small-kol-code 2.59, his question *"what do we use 22 for?"*): `xs` 24, `sm` 28, `md` 32, `lg` 40, shadcn's names. A control with no size is `xs`. Only a hardware panel keeps 22, as its own value (`.kol-hw-panel`). IconFrame keeps its own 22 and 24.
+
 **`sm` is 24 since 2026-12-08** (his ruling: *"I think it makes more sense to unify either 24 or 26, not both"*, then *"lets unify to 24"*). It was 26 on Default while Kolbox's one control height was 24.
 
-**One ladder for both Styles since 2026-12-09** (his *"default can follow workbox"*): three names share 24, and `lg` is 32. A site has two heights, 24 and 32, and uses **`lg`** where it wants the larger control (SizeNamesAcrossComponents, 2026-12-13). A further step is added when a site brings a real case for one.
+**Four real sizes since 2026-12-16** (plan-2026-12-16-small-kol-code 1.3): 22, 24, 32 and 40 in every theme. Apps use `xs` and `sm`; sites, sign-in screens and docs pages use `md` and `lg`. A control with no size is `sm`. From 2026-12-09 until then three names shared 24 and `lg` was 32.
 
 | | **xs** | **sm** | **md** | **lg** |
 |---|---|---|---|---|
-| **Height**, both Styles (`--kol-size-*`) | **24** | **24** | **24** | **32** |
+| **Height**, both Styles (`--kol-size-*`) | **24** | **28** | **32** | **40** |
 | Height on Default under a finger | 32 | 32 | 36 | 40 |
-| Text (`--kol-ctl-text-*`) | Default 12, Kolbox 11 | same | same | same |
-| Inset at the sides (`--kol-ctl-px-*`) | 12 | 12 | 12 | 12 |
-| Radius | 4 | 4 | 4 | 4 |
-| Solo glyph (`--kol-glyph-solo-*`) | 16 | 16 | 16 | 20 |
-| Adjacent glyph (`--kol-glyph-adj-*`) | 16 | 16 | 16 | 16 |
+| Text (`--kol-ctl-text-*`) | Default 12, Kolbox 11 | 12 | 14 | 16 |
+| Inset at the sides (`--kol-ctl-px-*`) | 12 | 12 | 12 | 16 |
+| Radius (Kolbox) | 4 | 4 | 8 | 8 |
+| Solo glyph (`--kol-glyph-solo-*`) | 16 | 16 | 20 | 24 |
+| Adjacent glyph (`--kol-glyph-adj-*`) | 16 | 16 | 16 | 18 |
 
-`--kol-ctl-*` is the fixed ladder, 22, 24, 32 and 40, for what is not a control.
+**`size={28}` is `sm` since 2026-12-17.** Button still reads `28` as `sm` and warns in development; `.kol-btn-28` stays in kol-theme for a part that names the class.
+
+`--kol-ctl-*` is the fixed ladder for what is not a control.
+
+## Showcase measures
+
+**`md` (32) is the base on the showcase** (plan-2026-12-16-small-kol-code 2.31, his ruling: *"showcase is a website so our BASE level is around 32px for buttons"*). Compact (`xs`, `sm`) is its own set, for rails and settings parts.
+
+| Measure | Value |
+|---|---|
+| Control and field | 32 high, text 14 |
+| Compact (rails, settings parts) | 24 high, its own text |
+| Label | 14, medium |
+| Description and error under a field | 14, quieter |
+| Smallest text | 12 |
+| Corners | A control's corner is a quarter of its height, to the step of 4 at or under it: 22, 24 and 28 have 4, 32 and 40 have 8. 12 on cards, menus and windows, 16 on a Rail that slides over. Round parts stay round |
+| Gaps | 8 inside a part, 16 between parts, 24 between sets of fields, nothing from 1 to 3 |
+| Preview height | 288, 384 or 480, set by the example's `height` export and never changed by anything that opens; the part fills to 32 from the edges; a part taller than 480 scrolls in it; under 768 wide it is a least height and a wider part scrolls sideways |
 
 ## By number
 
@@ -75,10 +94,10 @@ is the same on every pointer; the size names are what move to the touch step.
 
 | Token | px | Size name |
 |---|---|---|
-| `--kol-ctl-22` | 22 | `xs` |
-| `--kol-ctl-24` | 24 | `sm` |
+| `--kol-ctl-22` | 22 | — (the hardware panel; `xs` until 2026-12-17) |
+| `--kol-ctl-24` | 24 | `xs` (`sm` until 2026-12-17) |
 | `--kol-ctl-26` | 26 | — (`sm` until 2026-12-08) |
-| `--kol-ctl-28` | 28 | — |
+| `--kol-ctl-28` | 28 | `sm` |
 | `--kol-ctl-32` | 32 | `md` |
 | `--kol-ctl-40` | 40 | `lg` |
 | `--kol-ctl-44` | 44 | — (the touch size) |
@@ -106,7 +125,7 @@ written as the variant's). `kol-design-tokens.css`, beside float's window width.
 | `--kol-timeline-h-expanded` | 480 | the same timeline expanded (the real dock's most) |
 | `--kol-timeline-h` | 200 | `TimelineDock layers`, every theme (plan-2026-11-29-one-set-fold W4 run 2; the kolbox token's value, which stays for its readers until W6) |
 | `--kol-timeline-h-expanded` | 480 | the same timeline expanded |
-| `--kol-ctl` | 24 (`var(--kol-ctl-24)`) | the kolbox control height, one place: `Button variant="kolbox"` (every tone, `iconOnly` and its hover frame), `ButtonSplit`, `ButtonGroup layout="joined"`, `Input` sm, `Dropdown`, `DropdownStepper`, `TabsRow` sm, `Slider`, `ToggleSwitch`, `ToggleCheckbox`, `ColorInputRow`, `LabeledControl`'s inline row, `TimelineDock`'s time and zoom fields; apps/kolbox's `h-control` and apps/style's `--kolbox-control` read it. Was 28 (his ruling 2026-11-19: "they should all be 24 not 28") |
+| `--kol-ctl` | 24 (`var(--kol-ctl-24)`) | the kolbox control height, one place: `Button variant="kolbox"` (every tone, `iconOnly` and its hover frame), `ButtonSplit`, `ButtonGroup layout="joined"`, `Input` sm, `Dropdown`, `DropdownStepper`, `TabsRow` sm, `Slider`, `Switch`, `Checkbox`, `ColorInputRow`, `LabeledControl`'s inline row, `TimelineDock`'s time and zoom fields; apps/kolbox's `h-control` and apps/style's `--kolbox-control` read it. Was 28 (his ruling 2026-11-19: "they should all be 24 not 28") |
 
 Kolbox heights that are not the control: menu and tree rows 24 (`xs`), the Home rail's rows 28 (`TreeRow` sm), the
 tooltip 28, the top rail's mode track 36 (`TabsRow` md), the tool dock's cells 32, `Input` md 32 and lg 32, the
@@ -123,8 +142,8 @@ size in kolbox: the top rail (56), the tab windows (320), the Layer Effects wind
 
 | Token | Default | Kolbox | Read by |
 |---|---|---|---|
-| `--kol-size-xs`, `-sm`, `-md`, `-lg` | 24, 24, 24, 32 | 24, 24, 24, 32 | every control in the sweep below marked on the ladder |
-| `--kol-ctl-text-*` | 12 at every step | 11 at every step | the text of every control on the ladder, Button's and the control shell's (Input, SearchInput, Stepper, Textarea, ViewToggle) |
+| `--kol-size-xs`, `-sm`, `-md`, `-lg` | 24, 28, 32, 40 | 24, 28, 32, 40 | every control in the sweep below marked on the ladder |
+| `--kol-ctl-text-*` | 12, 12, 14, 16 | 11, 12, 14, 16 | the text of every control on the ladder, Button's and the control shell's (Input, SearchInput, Stepper, Textarea, ViewToggle) |
 | `--kol-glyph-solo-*` | 16, 16, 16, 20 | 16, 16, 16, 20 | a Button's glyph alone |
 | `--kol-glyph-adj-*` | 16 at every step | 16 at every step | a Button's glyph beside a label |
 | `--kol-ctl-px-*` | 12 at every step | 12 at every step | a Button's inset at the sides |
@@ -135,27 +154,27 @@ Two tools hold it. `pnpm measure:skins <showcase url>` opens every control's pre
 
 ## Sweep
 
+Since 2026-12-17 the ladder's `xs` is 24 and `sm` 28 (the table above); the sweep below is the record of 2026-12-13.
+
 Every component with a `size` prop, measured on the showcase with `getComputedStyle` on 2026-12-13 (plan-2026-12-13-one-size-one-height W1): height in px, Default and Kolbox the same unless written.
 
 | Component | xs | sm | md | lg | Mark |
 |---|---|---|---|---|---|
-| Button, ButtonSplit, CloseButton | 24 | 24 | 24 | 32 | on the ladder |
-| Dropdown, MultiSelect | 24 | 24 | 24 | 32 | on the ladder |
-| Input | 24 | 24 | 24 | 32 | on the ladder (md was 32, its text 8 to 16) |
-| SearchInput | 24 | 24 | 24 | 32 | on the ladder (md was 32, lg 36) |
-| Stepper | 24 | 24 | 24 | 32 | on the ladder (md was 32, lg 39) |
-| ViewToggle | 24 | 24 | 24 | 32 | on the ladder (md was 32, lg 34) |
-| Combobox | 24 | 24 | 24 | 32 | on the ladder (its box was 26, the field's line gap) |
-| IconFrame | 24 | 24 | 24 | 32 | on the ladder (was the fixed 22, 24, 32, 40) |
-| IconToggle | 24 | 24 | 24 | 32 | on the ladder (lg was 24) |
-| the playback bar's icon buttons | | | 24 | 32 | on the ladder (was the fixed 32, 40) |
+| Button, ButtonSplit, CloseButton | 22 | 24 | 32 | 40 | on the ladder |
+| Dropdown, MultiSelect | 22 | 24 | 32 | 40 | on the ladder |
+| Input | 22 | 24 | 32 | 40 | on the ladder (md was 32, its text 8 to 16) |
+| SearchInput | | 24 | 32 | | on the ladder |
+| Stepper | 22 | 24 | 32 | 40 | on the ladder (md was 32, lg 39) |
+| Toggle, ToggleGroup | 22 | 24 | 32 | 40 | on the ladder, with 28 |
+| Combobox | 22 | 24 | 32 | 40 | on the ladder (its box was 26, the field's line gap) |
+| IconFrame | 22 | 24 | 32 | 40 | on the ladder (was the fixed 22, 24, 32, 40) |
+| the playback bar's icon buttons | | 24 | 32 | | on the ladder (was the fixed 32, 40) |
 | Textarea | 24 | 24 | 26 | 32 | its own: it grows with its rows, the step is its floor; text on the ladder |
 | ActionButton | 28 | 32 | 36 | 40 | its own: its glyph plus padding, floating over media and code, never in a row with a Button |
-| ToggleSwitch | 24 | 24 | 24 | 24 | its own: the size is the indicator's (8, 10, 14), in a 24 row |
+| Switch | 24 | 24 | 24 | 24 | its own: the size is the indicator's (8, 10, 14), in a 24 row |
 | OptionRow | 24 | 24 | 32 | 40 | its own: a list row, rows have their own heights |
 | TabsRow | 48 | 48 | 48 | 48 | its own: a bar, `size` is not its height |
-| ValueField | 36 | 28 | 36 | 44 | its own: Float's capsule (Float is out) |
-| Tag, Pill | Default 12, Kolbox 24 | 16, 24 | 22, 24 | 28, 24 | its own: the chip's sizes; Kolbox's one height is the named exception |
+| Tag | Default 12, Kolbox 24 | 16, 24 | 22, 24 | 28, 24 | its own: the chip's sizes; Kolbox's one height is the named exception |
 | Badge, Kbd | 16, 20 | 20, 16 | 24, 20 | 28, 20 | its own: a count and a key cap, sized to their text |
 | Avatar | 20 | 32 | 40 | 56 | its own: a picture |
 
@@ -167,9 +186,9 @@ Two mechanisms reach the same number. **Neither is free to drift from it.**
 
 | Family | Class | How it gets there |
 |---|---|---|
-| Input · SearchInput · Stepper · ViewToggle · Combobox | `.kol-control-*` | **pinned** at every step since 2026-12-13, no padding above or below at md and lg; a Textarea takes the step as a floor and grows |
+| Input · SearchInput · Stepper · Combobox | `.kol-control-*` | **pinned** at every step since 2026-12-13, no padding above or below at md and lg; a Textarea takes the step as a floor and grows |
 | Button, with a label | `.kol-btn-*` | **pinned** height since 2026-12-08, no padding above or below |
-| ToggleSwitch (`primary` / `outline` shells) | `.toggle-switch--*` | **derived** — same padding |
+| Switch (`primary` / `outline` shells) | `.toggle-switch--*` | **derived** — same padding |
 | Button `iconOnly` | `.kol-btn-icon.kol-btn-*` | **pinned** square |
 | IconFrame | `.kol-icon-frame-*` | **pinned** square |
 | Dropdown trigger | `.kol-dd-trigger.kol-btn-*` | **pinned** height |
@@ -246,7 +265,7 @@ it.
 
 So: `xs` is a fine-pointer size. If it is ever wanted on a touch surface the
 remedy is the established one — a `::before` extent that lifts the hit box
-without moving the drawn size, as `ToggleSwitch` and `Slider` got in theme
+without moving the drawn size, as `Switch` and `Slider` got in theme
 0.51.0 — but nothing ships that today and no consumer needs it.
 
 ## History

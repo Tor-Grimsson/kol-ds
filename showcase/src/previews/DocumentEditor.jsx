@@ -26,7 +26,7 @@ export default function DocumentEditorPreview() {
   return (
     <div className="flex flex-col items-start gap-3">
       <div className="flex gap-2">
-        <Button size="sm" iconLeft="edit" onClick={() => setOpen('edit')}>Edit field-notes.md</Button>
+        <Button size="xs" iconLeft="edit" onClick={() => setOpen('edit')}>Edit field-notes.md</Button>
       </div>
       <span className="kol-helper-10 text-meta">last: {log}</span>
       {open === 'edit' && (
@@ -43,7 +43,7 @@ export function examples() {
   return (
     <div className="flex flex-col items-start gap-3">
       <div className="flex gap-2">
-        <Button size="sm" iconLeft="plus" onClick={() => setOpen('new')}>New document</Button>
+        <Button size="xs" iconLeft="plus" onClick={() => setOpen('new')}>New document</Button>
       </div>
       <span className="kol-helper-10 text-meta">last: {log}</span>
       {open === 'new' && (

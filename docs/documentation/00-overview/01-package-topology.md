@@ -54,7 +54,7 @@ UI packages, an engine tier and a clients tier. Every content/domain system that
 
 The domain packages import these — they are **not** duplicated:
 
-- **Form/atoms:** `Button`, `Input`, `Dropdown`, `Slider`, `Tag`, `Pill`, `Divider`, `Avatar`, `QuantityInput`, `SegmentedToggle`, `ToggleSwitch`, `CopyButton` _(`PriceDisplay` moved to store)_
+- **Form/atoms:** `Button`, `Input`, `Dropdown`, `Slider`, `Tag`, `Pill`, `Divider`, `Avatar`, `QuantityInput`, `SegmentedToggle`, `Switch`, `CopyButton` _(`PriceDisplay` moved to store)_
 - **Molecules/organisms:** `Table`, `Image`, `CodeBlock`, `ImageBlock`, `VideoBlock`, `SpecList`, `TabsRow`, `ContentFilters`, `DropdownTagFilter`, `ShellSearchOverlay`, `GalleryCarousel`, `DocsToc`
 - **Hooks:** `usePrefersReducedMotion`, `useAxisAnimation`, `useScrollSpy`
 
@@ -81,7 +81,7 @@ Per-package READMEs carry the authoritative tables; the dedicated docs are linke
 
 ## Cascade contract
 
-Consumer import order is `tailwindcss` → `kol-theme` → `kol-brand-color.css` → `kol-framework.css`, and the framework import **must** carry `layer(components)`:
+Consumer import order is `tailwindcss` → `kol-theme` → `kol-framework.css` (the brand sheet left for `@kolkrabbi/kol-brand` on 2026-12-16), and the framework import **must** carry `layer(components)`:
 
 ```css
 @import "@kolkrabbi/kol-framework/kol-framework.css" layer(components);

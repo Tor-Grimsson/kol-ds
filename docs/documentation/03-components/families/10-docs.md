@@ -29,7 +29,7 @@ Documentation: the docs shell, search, the workshop's exhibit parts. Alias: `wor
 
 How the family works together: [[../../04-compositions/04-workshop-system|Workshop system]].
 
-32 components, 27 pictured. Default on the left, Kolbox on the right.
+31 components, 26 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
@@ -64,7 +64,6 @@ How the family works together: [[../../04-compositions/04-workshop-system|Worksh
 | TagGraph | no preview: the tag graph opens over the whole shell (the T key or the rail's Tag graph); drawn live on the site, not in a card (2026-12-13) |
 | TagModeOverlay | no preview: the tag mode overlay covers the whole shell (the T key); drawn live on the site, not in a card (2026-12-13) |
 | TagPath | its own preview |
-| TocRow | its own preview |
 
 ---
 
@@ -261,9 +260,3 @@ No preview: the tag mode overlay covers the whole shell (the T key); drawn live 
 A tag is a PATH, not a string.
 
 ![[../_assets/families/docs/tag-path--default.png|320]] ![[../_assets/families/docs/tag-path--kolbox.png|320]]
-
-## TocRow
-
-One entry of a numbered contents list.
-
-![[../_assets/families/docs/toc-row--default.png|320]] ![[../_assets/families/docs/toc-row--kolbox.png|320]]

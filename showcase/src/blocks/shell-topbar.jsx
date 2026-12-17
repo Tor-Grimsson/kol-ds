@@ -53,9 +53,9 @@ export default function ShellTopbar() {
         }}
         actions={
           <>
-            <Button tone="ghost" size="sm" iconOnly="bell" aria-label="Notifications" onClick={() => {}} />
-            <Button tone="ghost" size="sm" iconOnly="user" aria-label="Account" onClick={() => {}} />
-            <Button tone="accent" size="sm" onClick={() => {}}>Sign in</Button>
+            <Button variant="ghost" size="xs" iconOnly="bell" aria-label="Notifications" onClick={() => {}} />
+            <Button variant="ghost" size="xs" iconOnly="user" aria-label="Account" onClick={() => {}} />
+            <Button variant="accent" size="xs" onClick={() => {}}>Sign in</Button>
           </>
         }
       />

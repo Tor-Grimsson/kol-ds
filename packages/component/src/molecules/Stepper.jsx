@@ -1,34 +1,23 @@
-/**
- * Stepper — A number input with step buttons. number input + chevron buttons, built on the .kol-control shell.
- *
- *   size="xs" / "sm" (default) / "md" / "lg" — matched padding + type class.
- *   Chevron scale follows the size: 6 / 8 / 10 / 12 px each, stacked. xs is the
- *   panel step (ControlsXsStep, kol-monitor 2026-09-01).
- *
- *   options — step through a LIST instead of a number range (the rack's
- *   ‹ value › Selector, as a variant of this on the ladder; user: "selector
- *   could be a variant of ours if we make it follow the size ladder"). `value`
- *   is one of the options, the field is read-only, the chevrons step and WRAP
- *   at both ends, and `onChange` reports the option in the same event shape
- *   as the number path — `{ target: { value: option } }`.
- *
- *   layout="inline" — `‹ value ›` on ONE line (StepperInlineVariant, kol-monitor
- *   2026-09-02; the rack's Selector shape, the other half of its collapse onto
- *   this): the chevrons flank the value as left/right hit targets, the value is
- *   centred in a 3ch floor so the row does not jitter as it steps, and there is
- *   NO `.kol-control` field chrome — it is inline text on the panel. Value
- *   `text-body`, chevrons `text-meta`, type from the size ladder; casing is the
- *   caller's. Works for `options` and for the number range alike. Default
- *   `stacked` is the field with the chevron stack, exactly as before.
- *
- * Loaded from `00-kol/chevron-{up,down}.svg` via the Icon registry — first
- * stroke icons in the kol curated set. For a plain number input without
- * bump affordance, use `<Input type="number" />`.
- */
+import { useRef } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
+import ButtonBase from '../atoms/ButtonBase.jsx'
 
-const CHEVRON_SIZE = { xs: 6,            sm: 8,             md: 10,            lg: 12 }
+const CHEVRON_SIZE = { xs: 8,            sm: 8,             md: 10,            lg: 12 }
 
+/**
+ * Stepper — A number with small arrows to step it up and down.
+ *
+ * @param {number|string}       [value]              the number, or one of `options`
+ * @param {Function}            onChange             called with `{ target: { value } }`, as a field's event
+ * @param {number}              [min]                the lowest it goes
+ * @param {number}              [max]                the highest it goes
+ * @param {number}              [step=1]             how far one press moves it
+ * @param {Array}               [options]            a list to step through in place of numbers; it starts again at each end
+ * @param {ReactNode}           [unit]               the unit after the number, such as % or °
+ * @param {'stacked'|'inline'}  [layout='stacked']   arrows stacked at the end of a field, or left and right of the value with no field
+ * @param {'xs'|'sm'|'md'|'lg'} [size='xs']          the height
+ * @param {string}              [className]          extra classes
+ */
 export default function Stepper({
   value,
   onChange,
@@ -36,12 +25,14 @@ export default function Stepper({
   max,
   step = 1,
   options,
+  unit,
   layout = 'stacked',
-  size = 'sm',
+  size = 'xs',
   className = '',
   style = {},
   ...props
 }) {
+  const field = useRef(null)
   const stepList = (dir) => {
     const i = options.indexOf(value)
     const n = i < 0 ? 0 : (i + dir + options.length) % options.length
@@ -75,19 +66,19 @@ export default function Stepper({
     const chev = CHEVRON_SIZE[size]
     return (
       <div className={`inline-flex items-center justify-center gap-0.5 select-none kol-control-${size} ${className}`.trim()} style={style}>
-        <button type="button" onClick={handleDecrement} className="inline-flex items-center justify-center px-0.5 text-oq-40 hover:text-emphasis transition-colors" aria-label="Previous">
+        <ButtonBase onClick={handleDecrement} className="inline-flex items-center justify-center px-0.5 text-oq-40 transition-colors [--kol-press-hover-fg:var(--kol-fg-emphasis)]" aria-label="Previous">
           <IconLoader name="chevron-left" size={chev} />
-        </button>
-        <span className="min-w-[3ch] text-center text-body" {...props}>{value ?? ''}</span>
-        <button type="button" onClick={handleIncrement} className="inline-flex items-center justify-center px-0.5 text-oq-40 hover:text-emphasis transition-colors" aria-label="Next">
+        </ButtonBase>
+        <span className="min-w-[3ch] text-center text-body" {...props}>{value ?? ''}{unit != null && <span className="text-meta">{unit}</span>}</span>
+        <ButtonBase onClick={handleIncrement} className="inline-flex items-center justify-center px-0.5 text-oq-40 transition-colors [--kol-press-hover-fg:var(--kol-fg-emphasis)]" aria-label="Next">
           <IconLoader name="chevron-right" size={chev} />
-        </button>
+        </ButtonBase>
       </div>
     )
   }
 
   const shellCls = [
-    'kol-control',
+    'kol-control kol-input',
     `kol-control-${size}`,
     'relative',
     className,
@@ -95,38 +86,53 @@ export default function Stepper({
 
   const chevronWidth = CHEVRON_SIZE[size]
   const inputPaddingRight = chevronWidth + 4
+  const keep = (e) => {
+    if (e.target === field.current) return
+    e.preventDefault()
+    field.current?.focus()
+  }
+  const arrows = (e) => {
+    if (!options) return
+    if (e.key === 'ArrowUp') { e.preventDefault(); handleIncrement() }
+    if (e.key === 'ArrowDown') { e.preventDefault(); handleDecrement() }
+  }
+
+  const input = (
+    <input
+      ref={field}
+      type={options ? 'text' : 'number'}
+      readOnly={options ? true : undefined}
+      value={value ?? ''}
+      onChange={options ? undefined : handleInputChange}
+      min={options ? undefined : min}
+      max={options ? undefined : max}
+      step={options ? undefined : step}
+      onKeyDown={arrows}
+      className={`${unit != null ? 'shrink-0' : 'w-full'} min-w-0 bg-transparent border-none outline-none text-auto hide-number-spinners`}
+      style={unit != null ? { width: `${Math.max(1, String(value ?? '').length)}ch` } : { paddingRight: `${inputPaddingRight}px` }}
+      {...props}
+    />
+  )
+  const unitMark = <span aria-hidden="true" className="min-w-0 flex-1 cursor-text text-meta" style={{ paddingRight: `${inputPaddingRight}px` }}>{unit}</span>
 
   return (
-    <div className={shellCls} style={style}>
-      <input
-        type={options ? 'text' : 'number'}
-        readOnly={options ? true : undefined}
-        value={value ?? ''}
-        onChange={options ? undefined : handleInputChange}
-        min={options ? undefined : min}
-        max={options ? undefined : max}
-        step={options ? undefined : step}
-        className="w-full min-w-0 bg-transparent border-none outline-none text-auto hide-number-spinners"
-        style={{ paddingRight: `${inputPaddingRight}px` }}
-        {...props}
-      />
+    <div className={shellCls} style={style} onMouseDown={keep}>
+      {unit != null ? <span className="flex min-w-0 flex-1 items-center">{input}{unitMark}</span> : input}
       <div className="absolute top-1/2 -translate-y-1/2 right-2 flex flex-col shrink-0 leading-none">
-        <button
-          type="button"
+        <ButtonBase
           onClick={handleIncrement}
-          className="flex items-center justify-center text-oq-48 hover:text-emphasis transition-colors"
+          className="flex items-center justify-center text-oq-48 transition-colors [--kol-press-hover-fg:var(--kol-fg-emphasis)]"
           aria-label="Increment"
         >
           <IconLoader name="chevron-up" size={chevronWidth} />
-        </button>
-        <button
-          type="button"
+        </ButtonBase>
+        <ButtonBase
           onClick={handleDecrement}
-          className="flex items-center justify-center text-oq-48 hover:text-emphasis transition-colors"
+          className="flex items-center justify-center text-oq-48 transition-colors [--kol-press-hover-fg:var(--kol-fg-emphasis)]"
           aria-label="Decrement"
         >
           <IconLoader name="chevron-down" size={chevronWidth} />
-        </button>
+        </ButtonBase>
       </div>
     </div>
   )

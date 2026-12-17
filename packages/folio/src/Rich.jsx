@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import {Button, CanvasRuler, ColorPickerPopover, Dropdown, Input, LabeledControl, LabeledControlSection, ModalShell, QuantityInput, TreeRow } from '@kolkrabbi/kol-component'
+import {Button, CanvasRuler, ColorPickerPopover, Dropdown, SearchInput, LabeledControl, LabeledControlSection, ModalShell, QuantityInput, TreeRow } from '@kolkrabbi/kol-component'
 import { useSettings } from './settings.js'
 import GOOGLE from './google-fonts.json'
 
@@ -92,18 +92,18 @@ function listLevel(page, deeper) {
 }
 
 const Nav = ({ children, className = '', ...rest }) => (
-  <Button size="sm" tone="ghost" pressed={rest['aria-pressed']} onMouseDown={(e) => e.preventDefault()} {...rest} className={className}>{children}</Button>
+  <Button size="xs" variant="ghost" pressed={rest['aria-pressed']} onMouseDown={(e) => e.preventDefault()} {...rest} className={className}>{children}</Button>
 )
 const Drop = ({ w, label, options, ...rest }) => (
-  <Dropdown size="sm" tone="primary" ariaLabel={label} options={options.map(([value, text]) => ({ value, label: text }))} {...rest} className={`shrink-0 justify-between ${w}`} />
+  <Dropdown size="xs" tone="primary" ariaLabel={label} options={options.map(([value, text]) => ({ value, label: text }))} {...rest} className={`shrink-0 justify-between ${w}`} />
 )
 const Rule = () => <span className="mx-2.5 h-6 w-px shrink-0 bg-(--kol-ui-line)" />
 const ALIGN_ICON = { left: 'text-align-left', center: 'text-align-center', right: 'text-align-right', justify: 'text-justify-left' }
 const Align = ({ kind, on, onClick }) => (
-  <Button size="sm" iconOnly={ALIGN_ICON[kind]} aria-label={`Align ${kind}`} pressed={on} onMouseDown={(e) => e.preventDefault()} onClick={onClick} />
+  <Button size="xs" iconOnly={ALIGN_ICON[kind]} aria-label={`Align ${kind}`} pressed={on} onMouseDown={(e) => e.preventDefault()} onClick={onClick} />
 )
 const Mark = ({ icon, label, on, ...rest }) => (
-  <Button size="sm" iconOnly={icon} aria-label={label} pressed={on} onMouseDown={(e) => e.preventDefault()} {...rest} />
+  <Button size="xs" iconOnly={icon} aria-label={label} pressed={on} onMouseDown={(e) => e.preventDefault()} {...rest} />
 )
 const Dialog = ({ title, onClose, children, footer }) => (
   <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/32 px-4 pt-[12vh]" onMouseDown={onClose}>
@@ -133,20 +133,20 @@ function FontChooser({ family, variant, size, onDone, onClose }) {
   return (
     <Dialog title="Fonts" onClose={onClose}>
       <div className="px-4 pt-4">
-        <Input size="md" text iconLeft="search" autoFocus aria-label="Search fonts" placeholder="Search fonts" value={q} onChange={(e) => setQ(e.target.value)} className="w-full" />
+        <SearchInput autoFocus aria-label="Search fonts" placeholder="Search fonts" value={q} onChange={(e) => setQ(e.target.value)} className="w-full" />
       </div>
       <div className="mt-4 grid h-49 grid-cols-[16.5rem_1fr]">
         <div className="flex min-h-0 flex-col border-r border-ui-line">
           <p className="px-4 pb-2.5 kol-ui-help text-oq-64">Family, {FONTS.length} on Google Fonts</p>
           <div aria-label="Family" className="min-h-0 flex-1 overflow-y-auto px-2.5">
-            {list.map(([name, cat]) => <TreeRow list key={name} size="sm" label={name} active={name === f} trailing={!SYSTEM_NAMES.has(name) && <span className="shrink-0 kol-ui-help text-oq-64">{cat}</span>} onClick={() => pick(name)} className="w-full" />)}
+            {list.map(([name, cat]) => <TreeRow list key={name} size="xs" label={name} active={name === f} trailing={!SYSTEM_NAMES.has(name) && <span className="shrink-0 kol-ui-help text-oq-64">{cat}</span>} onClick={() => pick(name)} className="w-full" />)}
             {!list.length && <p className="px-3 py-2 kol-ui-help text-oq-64">No family matches “{q}”.</p>}
           </div>
         </div>
         <div className="flex min-h-0 flex-col">
           <p className="px-4 pb-2.5 kol-ui-help text-oq-64">Style</p>
           <div aria-label="Style" className="min-h-0 flex-1 overflow-y-auto pr-4 pl-2.5">
-            {styles.map((s) => <TreeRow list key={s} size="sm" active={s === v} onClick={() => setV(s)} className="w-full"
+            {styles.map((s) => <TreeRow list key={s} size="xs" active={s === v} onClick={() => setV(s)} className="w-full"
               label={<span style={{ fontFamily: `"${f}"`, fontWeight: parseInt(s, 10), fontStyle: s.endsWith('i') ? 'italic' : 'normal' }}>{styleName(s)}</span>} />)}
           </div>
         </div>
@@ -156,7 +156,7 @@ function FontChooser({ family, variant, size, onDone, onClose }) {
           <p className="text-xl/7" style={{ fontFamily: `"${f}"`, fontWeight: parseInt(v, 10), fontStyle: v.endsWith('i') ? 'italic' : 'normal' }}>The quick brown fox</p>
           <p className="mt-2 kol-ui-help text-oq-64">{`${f} ${styleName(v)}, ${size} pt`}</p>
         </div>
-        <Button size="sm" tone="accent" onClick={() => onDone(f, v)}>Done</Button>
+        <Button size="xs" variant="accent" onClick={() => onDone(f, v)}>Done</Button>
       </div>
     </Dialog>
   )
@@ -169,7 +169,7 @@ function SpacingDialog({ initial, onApply, onClose }) {
     <Dialog title="Paragraph spacing" onClose={onClose} footer={
       <div className="flex h-20 items-center justify-end gap-7 border-t border-ui-line pr-4">
         <Nav onClick={onClose}>Cancel</Nav>
-        <Button size="sm" tone="accent" onClick={() => onApply(s)}>Apply</Button>
+        <Button size="xs" variant="accent" onClick={() => onApply(s)}>Apply</Button>
       </div>
     }>
       <div className="py-4">
@@ -546,7 +546,7 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
   const rail = shown && (
     <LabeledControlSection variant="editor" label="Image">
       <LabeledControl horizontal label="Placement">
-        <Dropdown size="sm" ariaLabel="Placement" className="min-w-0 flex-1" value={placeOf(shown)} onChange={(k) => onImage((el) => setPlace(el, k))} options={PLACES.map(([value, label]) => ({ value, label }))} />
+        <Dropdown size="xs" ariaLabel="Placement" className="min-w-0 flex-1" value={placeOf(shown)} onChange={(k) => onImage((el) => setPlace(el, k))} options={PLACES.map(([value, label]) => ({ value, label }))} />
       </LabeledControl>
       <LabeledControl horizontal label="Width">
         <QuantityInput controls="field" ariaLabel="Image width" downLabel="Narrower" upLabel="Wider" value={Math.round(shown.getBoundingClientRect().width / scale)} min={40} max={2000} step={10} unit="px" onChange={(n) => onImage((el) => setWide(el, n))} className="min-w-0 flex-1" />
@@ -555,7 +555,7 @@ export default function Rich({ source, sheet, onSheet, onInput, find, repl, matc
   )
 
   const status = <>
-    <Dropdown tone="primary" size="sm" ariaLabel="Page view" value={view} onChange={pickView} options={VIEWS.map(([value, label]) => ({ value, label }))} />
+    <Dropdown tone="primary" size="xs" ariaLabel="Page view" value={view} onChange={pickView} options={VIEWS.map(([value, label]) => ({ value, label }))} />
   </>
 
   return <>

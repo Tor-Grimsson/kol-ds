@@ -1,16 +1,15 @@
 import { useMemo, useState } from 'react'
 import IconPlate from '../atoms/IconPlate.jsx'
-import IconToggle from '../atoms/IconToggle.jsx'
-import Pill from '../atoms/Pill.jsx'
-import ButtonGroup from '../molecules/ButtonGroup.jsx'
-import ViewToggle from '../atoms/ViewToggle.jsx'
+import Toggle from '../atoms/Toggle.jsx'
+import Badge from '../atoms/Badge.jsx'
+import ToggleGroup from '../molecules/ToggleGroup.jsx'
 
 /* taxonomy-ok: organism — a toolbar of atoms over a wall of IconPlate pairs */
 
 const SIZES = [24, 48, 96, 128]
 const GROUNDS = [
-  { value: 'dark', label: 'Dark ground', icon: 'mode-toggle-01' },
-  { value: 'light', label: 'Light ground', icon: 'brightness' },
+  { value: 'dark', ariaLabel: 'Dark ground', icon: 'mode-toggle-01' },
+  { value: 'light', ariaLabel: 'Light ground', icon: 'brightness' },
 ]
 const stateLabel = (s) => s.charAt(0).toUpperCase() + s.slice(1)
 const ACTUAL = 16
@@ -68,15 +67,15 @@ export default function CompareGrid({ items = [], labels = { a: 'A', b: 'B' }, d
   return (
     <div className={`flex flex-col gap-6 ${className}`.trim()}>
       <div className="flex flex-wrap items-center gap-4">
-        <ButtonGroup layout="joined" ariaLabel="Size" value={size} onChange={setSize} options={SIZES.map((v) => ({ value: v, label: String(v) }))} size="sm" />
-        <ViewToggle variant="icon" options={GROUNDS} viewMode={ground} onViewChange={setGround} />
-        <IconToggle icon="grid" label="Guide" title="Keyline guide" pressed={guide} onChange={setGuide} size="sm" />
+        <ToggleGroup track ariaLabel="Size" value={size} onChange={setSize} options={SIZES.map((v) => ({ value: v, label: String(v) }))} size="xs" />
+        <ToggleGroup ariaLabel="Ground" options={GROUNDS} value={ground} onChange={setGround} />
+        <Toggle icon="grid" label="Guide" title="Keyline guide" pressed={guide} onChange={setGuide} size="xs" />
         {hasStates && (
-          <ButtonGroup layout="joined"
+          <ToggleGroup track
             ariaLabel="Show"
             value={filter}
             onChange={setFilter}
-            size="sm"
+            size="xs"
             options={[{ value: 'all', label: `All ${items.length}` }, ...states.map((s) => ({ value: s, label: `${stateLabel(s)} ${counts[s]}` }))]}
           />
         )}
@@ -90,7 +89,7 @@ export default function CompareGrid({ items = [], labels = { a: 'A', b: 'B' }, d
             </div>
             <span className="flex flex-wrap items-center justify-center gap-2">
               <span className="kol-mono-12 text-emphasis">{item.label}</span>
-              {item.state && <Pill size="sm" variant={item.state === 'same' ? 'secondary' : 'primary'}>{stateLabel(item.state)}</Pill>}
+              {item.state && <Badge size="sm" variant={item.state === 'same' ? 'outline' : 'secondary'}>{stateLabel(item.state)}</Badge>}
             </span>
           </div>
         ))}

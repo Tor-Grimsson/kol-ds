@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Input, Tag, ViewToggle, Dropdown, Divider, AssetPlaceholder } from '@kolkrabbi/kol-component'
+import { Input, Tag, ToggleGroup, Dropdown, Divider, AssetPlaceholder } from '@kolkrabbi/kol-component'
 
 export const meta = {
   title: 'Filter bar',
@@ -30,7 +30,7 @@ export default function FilterBar() {
     <div className="flex h-full min-h-0 w-full flex-col gap-5 bg-surface-primary p-6">
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Input variant="filled" size="sm" placeholder="Search work…" value={q} onChange={(e) => setQ(e?.target?.value ?? e)} iconLeft="search" />
+          <Input variant="filled" size="xs" placeholder="Search work…" value={q} onChange={(e) => setQ(e?.target?.value ?? e)} iconLeft="search" />
           <div className="flex flex-wrap items-center gap-2">
             {TAGS.map((t) => (
               <button key={t} type="button" onClick={() => toggle(t)}>
@@ -40,7 +40,7 @@ export default function FilterBar() {
           </div>
           <div className="ml-auto flex items-center gap-4">
             <Dropdown
-              size="sm"
+              size="xs"
               value={sort}
               onChange={setSort}
               options={[
@@ -49,16 +49,7 @@ export default function FilterBar() {
                 { value: 'az', label: 'A → Z' },
               ]}
             />
-            <ViewToggle
-              viewMode={view}
-              onViewChange={setView}
-              variant="icon"
-              iconVariant="solid"
-              options={[
-                { value: 'grid', label: 'Grid view', icon: 'grid' },
-                { value: 'list', label: 'List view', icon: 'view-list' },
-              ]}
-            />
+            <ToggleGroup ariaLabel="View" value={view} onChange={setView} options={[{ value: 'grid', icon: 'grid', ariaLabel: 'Grid view' }, { value: 'list', icon: 'view-list', ariaLabel: 'List view' }]} />
           </div>
         </div>
         <Divider />

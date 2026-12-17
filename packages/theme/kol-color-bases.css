@@ -1,0 +1,101 @@
+:root {
+  --kol-base-default-grey-1000: #ffffff;
+  --kol-base-default-grey-985: #fafafa;
+  --kol-base-default-grey-961: #f2f2f2;
+  --kol-base-default-grey-805: #bfbfbf;
+  --kol-base-default-grey-569: #667799;
+  --kol-base-default-grey-215: #19191d;
+  --kol-base-default-grey-184: #121215;
+  --kol-base-default-grey-150: #0b0b0c;
+  --kol-base-default-grey-000: #000000;
+
+  --kol-base-default-blue-851: #c8caf4;
+  --kol-base-default-blue-670: #0d99ff;
+  --kol-base-default-blue-627: #0c8ce9;
+  --kol-base-default-blue-546: #2563eb;
+  --kol-base-default-blue-470: #3740d3;
+
+  --kol-base-default-green-904: #d4e6cb;
+  --kol-base-default-green-656: #66a44c;
+  --kol-base-default-green-627: #16a34a;
+
+  --kol-base-default-red-871: #f0caca;
+  --kol-base-default-red-585: #ce4646;
+  --kol-base-default-red-577: #dc2626;
+
+  --kol-base-default-yellow-912: #ffe32e;
+  --kol-base-default-yellow-860: #d0d79d;
+  --kol-base-default-yellow-640: #b88003;
+
+  --kol-base-default-orange-907: #f5ddb3;
+  --kol-base-default-orange-684: #db8000;
+
+  --kol-base-default-teal-914: #d0e8e9;
+  --kol-base-default-teal-654: #49a0a2;
+
+  --kol-base-default-purple-871: #e0c8ff;
+  --kol-base-default-purple-579: #9437ff;
+
+  --kol-base-default-brown-610: #a67a33;
+
+  --kol-base-default-magenta-703: #fa5cab;
+}
+
+:root {
+  --kol-base-kolbox-grey-1000: #ffffff;
+  --kol-base-kolbox-grey-961: #f2f2f2;
+  --kol-base-kolbox-grey-949: #eeeeee;
+  --kol-base-kolbox-grey-925: #e6e6e6;
+  --kol-base-kolbox-grey-894: #ebdbb2;
+  --kol-base-kolbox-grey-876: #d6d6d6;
+  --kol-base-kolbox-grey-814: #c2c2c2;
+  --kol-base-kolbox-grey-764: #b2b2b2;
+  --kol-base-kolbox-grey-650: #8f8f8f;
+  --kol-base-kolbox-grey-619: #928374;
+  --kol-base-kolbox-grey-617: #858585;
+  --kol-base-kolbox-grey-535: #6d6d6d;
+  --kol-base-kolbox-grey-475: #5c5c5c;
+  --kol-base-kolbox-grey-387: #444444;
+  --kol-base-kolbox-grey-345: #393939;
+  --kol-base-kolbox-grey-277: #282828;
+  --kol-base-kolbox-grey-248: #212121;
+  --kol-base-kolbox-grey-235: #1e1e1e;
+  --kol-base-kolbox-grey-200: #161616;
+  --kol-base-kolbox-grey-168: #0f0f0f;
+  --kol-base-kolbox-grey-000: #000000;
+
+  --kol-base-kolbox-blue-670: #0d99ff;
+  --kol-base-kolbox-blue-627: #0c8ce9;
+
+  --kol-base-kolbox-green-765: #b8bb26;
+  --kol-base-kolbox-green-546: #79740e;
+
+  --kol-base-kolbox-red-660: #fb4934;
+  --kol-base-kolbox-red-437: #9d0006;
+
+  --kol-base-kolbox-yellow-832: #fabd2f;
+  --kol-base-kolbox-yellow-618: #b57614;
+
+  --kol-base-kolbox-orange-731: #fe8019;
+  --kol-base-kolbox-orange-513: #af3a03;
+
+  --kol-base-kolbox-teal-756: #8ec07c;
+  --kol-base-kolbox-teal-534: #427b58;
+
+  --kol-base-kolbox-purple-705: #d3869b;
+  --kol-base-kolbox-purple-489: #8f3f71;
+}
+
+:root {
+  --kol-base-folio-grey-982: #faf9f5;
+  --kol-base-folio-grey-939: #ecebe3;
+  --kol-base-folio-grey-872: #d4d6cc;
+  --kol-base-folio-grey-723: #a4a79c;
+  --kol-base-folio-grey-560: #73766d;
+  --kol-base-folio-grey-361: #3b3f35;
+  --kol-base-folio-grey-275: #262922;
+  --kol-base-folio-grey-227: #1b1d19;
+
+  --kol-base-folio-green-752: #a1b4a8;
+  --kol-base-folio-green-448: #365f49;
+}

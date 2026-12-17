@@ -1,12 +1,18 @@
-import { createContext, useContext, useMemo, useRef, useState, useEffect, Suspense } from 'react'
+import { Fragment, createContext, useContext, useMemo, useRef, useState, useEffect, Suspense } from 'react'
 import { Outlet, Link, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import { ShellHeader, useTheme } from '@kolkrabbi/kol-framework'
 import ShellRail, { RAIL_FOLD_EVENT, ShellRailFilterContext, ShellRailModeContext } from './ShellRail.jsx'
-import { Button, ButtonGroup, FullscreenOverlay, IconFrame, Input, Kbd, Rail, TabsRow, CommandOverlay, Tooltip, useDragResize, useScrollFade } from '@kolkrabbi/kol-component'
+import { Button, ButtonGroup, Divider, FullscreenOverlay, IconFrame, Input, SearchInput, Kbd, Rail, TabsRow, CommandOverlay, Tooltip, useDragResize, useScrollFade } from '@kolkrabbi/kol-component'
 import { HubSettingsRail } from '@kolkrabbi/kol-shell'
 import { createIndex, search } from '@kolkrabbi/kol-search'
 import { useTagMode } from '../tags/TagModeContext.jsx'
 import TagModeOverlay from '../tags/TagModeOverlay.jsx'
+
+const SiteButton = ({ icon, label, ariaLabel, onPress, className = '' }) => (
+  <Button variant="tab" size="md" iconSize={18} aria-label={ariaLabel} onClick={onPress}
+    className={`rounded-[var(--kol-radius-8)]! not-hover:bg-transparent! hover:bg-[var(--kol-ui-field)]! ${className}`}
+    {...(label ? { iconLeft: icon, children: label } : { iconOnly: icon })} />
+)
 
 export const ShellTocContext = (globalThis[Symbol.for('@kolkrabbi/kol-workshop/ShellTocContext')] ??= createContext(null))
 
@@ -65,9 +71,10 @@ const useRailGrab = (token, side, hide) => {
  *                                       (`open` while an icon rail is hovered), so a consumer can
  *                                       drop what does not fit a strip
  * @param {ReactNode} grip     the resize handle — not drawn on an icon rail
+ * @param {boolean}   [plain]  no filter, the header's 24 at the side, a line that fades at the top and bottom (`ShellLayout bar="site"`)
  * @param {Object}    railRef
  */
-export function ShellNavColumn({ mode = 'open', children, grip, railRef }) {
+export function ShellNavColumn({ mode = 'open', children, grip, railRef, plain = false }) {
   const [peek, setPeek] = useState(false)
   const icons = mode === 'icons'
   const shown = icons && !peek ? 'icons' : 'open'
@@ -76,13 +83,13 @@ export function ShellNavColumn({ mode = 'open', children, grip, railRef }) {
     <aside
       ref={railRef}
       aria-label="Navigation"
-      className={`shell-rail shell-rail--nav kol-scroll-fade shell-sidebar-sticky hidden lg:block ${icons ? `shell-rail--icons ${peek ? 'is-peek' : ''}` : ''}`.trim()}
+      className={`shell-rail shell-rail--nav kol-scroll-fade shell-sidebar-sticky hidden lg:block ${plain ? 'shell-rail--plain ' : ''}${icons ? `shell-rail--icons ${peek ? 'is-peek' : ''}` : ''}`.trim()}
       onMouseEnter={icons ? () => setPeek(true) : undefined}
       onMouseLeave={icons ? () => setPeek(false) : undefined}
     >
-      {shown === 'open' && (
+      {shown === 'open' && !plain && (
         <div className="shell-rail-filter">
-          <Input size="md" iconLeft="filter" aria-label="Filter" placeholder="Filter" value={q} onChange={(e) => setQ(e.target.value)}
+          <Input size="xs" iconLeft="filter" aria-label="Filter" placeholder="Filter" value={q} onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => e.key === 'Escape' && (setQ(''), e.currentTarget.blur())} slotRight={<Kbd size="sm">/</Kbd>} className="w-full" />
         </div>
       )}
@@ -96,7 +103,7 @@ export function ShellNavColumn({ mode = 'open', children, grip, railRef }) {
   )
 }
 
-const MainColumn = ({ children, fullHeight, width = 'canvas', padStart, padEnd }) => {
+const MainColumn = ({ children, fullHeight, width = 'canvas', padStart, padEnd, plain }) => {
   const cap = {
     canvas: 'w-full max-w-[var(--kol-content-canvas)]',
     shell: 'w-full mx-auto max-w-[var(--kol-content-shell)]',
@@ -110,16 +117,16 @@ const MainColumn = ({ children, fullHeight, width = 'canvas', padStart, padEnd }
   >
     {fullHeight
       ? children
-      : <div className={`${cap} pt-6 md:pt-6 lg:pt-8 pb-16`}>{children}</div>
+      : <div className={`${cap} pt-6 md:pt-6 ${plain ? 'lg:pt-10' : 'lg:pt-8'} pb-16`}>{children}</div>
     }
   </main>
   )
 }
 
-const TocColumn = ({ children, grip, railRef }) => (
-  <aside ref={railRef} aria-label="Table of contents" className="shell-rail shell-rail--toc kol-scroll-fade shell-sidebar-sticky hidden xl:block">
+const TocColumn = ({ children, grip, railRef, plain }) => (
+  <aside ref={railRef} aria-label="Table of contents" className={`shell-rail shell-rail--toc kol-scroll-fade shell-sidebar-sticky hidden flex-col xl:flex${plain ? ' shell-rail--plain' : ''}`}>
     {grip}
-    <div className="w-full">{children}</div>
+    <div className="flex min-h-0 w-full flex-1 flex-col">{children}</div>
   </aside>
 )
 
@@ -132,9 +139,13 @@ const writeSettings = (next) => {
 }
 
 const QUICK_MAX = 12
-const quickList = (ranked) => {
+const SEARCH_EVENT = 'kol-shell-search'
+/** Opens the shell's search with a text already typed, from anywhere on a page. */
+export const openShellSearch = (query = '') => window.dispatchEvent(new CustomEvent(SEARCH_EVENT, { detail: query }))
+
+const quickList = (ranked, max) => {
   const out = []
-  for (let i = 0; i < ranked.length && out.length < QUICK_MAX;) {
+  for (let i = 0; i < ranked.length && out.length < max;) {
     let j = i
     while (j < ranked.length && ranked[j].score === ranked[i].score) j++
     const lanes = new Map()
@@ -143,7 +154,7 @@ const quickList = (ranked) => {
     for (let k = 0; queues.some((q) => k < q.length); k++) queues.forEach((q) => { if (k < q.length) out.push(q[k]) })
     i = j
   }
-  return out.slice(0, QUICK_MAX)
+  return out.slice(0, max)
 }
 
 const WITHIN_MAX = 5
@@ -161,11 +172,11 @@ const toRow = ({ item, reasons, highlights }) => {
     action: item.action,
   }
 }
-const quickRows = (ranked, q) => {
+const quickRows = (ranked, q, max) => {
   const inside = new Map()
   ranked.forEach((r) => { if (r.item.within) inside.set(r.item.within, [...(inside.get(r.item.within) ?? []), r]) })
   return [
-    ...quickList(ranked.filter((r) => !r.item.within)).map(toRow),
+    ...quickList(ranked.filter((r) => !r.item.within), max).map(toRow),
     ...[...inside].flatMap(([within, hits]) => [
       ...hits.slice(0, WITHIN_MAX).map(toRow),
       ...(hits[0].item.withinHref ? [{ id: `within:${within}`, label: `All ${within.toLowerCase()} for “${q}”`, group: within, hint: `${hits.length}`, href: `${hits[0].item.withinHref}?q=${encodeURIComponent(q)}` }] : []),
@@ -181,6 +192,7 @@ const toSearchItem = (item, i) => ({
 })
 
 /**
+ * @param {number} [searchLimit=12]  the most rows the search window shows
  * @param {string} [searchPath]  where Enter takes the query (`${searchPath}?q=…`) — the
  *                               shared results page (kol-workshop `SearchPage`). Omitted,
  *                               Enter keeps the older behaviour: the tag browser in place.
@@ -200,8 +212,10 @@ const toSearchItem = (item, i) => ({
  *                               so it names the space you are in
  * @param {Array}  [shortcuts]   the consumer's own keys, `{ id, label, combo, key, run }` — listed
  *                               in the `S` sheet and bound by the same handler (2026-09-30)
- * @param {'tabs'|'docs'} [bar]  `tabs` (default) the two-row ShellHeader; `docs` one bar as kol-fxr's docs draws it: the
- *                              mark, the space's name as a tag, the spaces as tabs, the search field, the actions
+ * @param {'tabs'|'docs'|'site'} [bar]  `tabs` (default) the two-row ShellHeader; `docs` one bar as kol-fxr's docs draws it: the
+ *                              mark, the space's name as a tag, the spaces as tabs, the search field, the actions; `site`
+ *                              (2026-12-16, after shadcn's) that bar with a search field, `barTools` and the theme toggle
+ *                              between dividers, no settings button, no line under it and no filter in the left rail
  * @param {Object}   [display]  the settings window's Display section (HubSettingsRail's): `{ styleDefault: 'kolbox' }` names
  *                              the skin the app opens in
  * @param {Function} [renderSidebar]  `({ activeRoute, onNavigate, mode }) => node` — the space's
@@ -209,7 +223,7 @@ const toSearchItem = (item, i) => ({
  *                               2026-10-02): every `ShellRail` reads it by itself, so `mode`
  *                               is only for what else the consumer puts in the rail
  */
-const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand: brandProp, siteMark, mark, brandLogoSrc, brandLogoAlt = '', renderSidebar, searchItems, searchPath, settings = [], app, brandLabel, defaultTocContent, isActive: isActiveProp, actions, barTools = [], shortcuts = [] }) => {
+const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand: brandProp, siteMark, mark, brandLogoSrc, brandLogoAlt = '', renderSidebar, searchItems, searchPath, searchLimit = QUICK_MAX, settings = [], app, brandLabel, defaultTocContent, isActive: isActiveProp, actions, barTools = [], shortcuts = [] }) => {
   const theme = useTheme()
   const [isNavDrawerOpen, setIsNavDrawerOpen] = useState(false)
   const [prefs, setPrefs] = useState(readSettings)
@@ -244,6 +258,11 @@ const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand
       setLocalQuery('')
     }
   }
+  useEffect(() => {
+    const onSearch = (e) => { setIsSearchOpen(true); setSearchQuery(e.detail) }
+    window.addEventListener(SEARCH_EVENT, onSearch)
+    return () => window.removeEventListener(SEARCH_EVENT, onSearch)
+  })
   const [tocContent, setTocContent] = useState(null)
   const [pageMeta, setPageMeta] = useState(null)
   const [isFullHeight, setIsFullHeight] = useState(false)
@@ -365,6 +384,9 @@ const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [])
 
+  const site = bar === 'site'
+  const themeLabel = theme.theme === 'dark' ? 'Light mode' : 'Dark mode'
+  const siteRule = <Divider variant="vertical" opacity="12" className="max-md:hidden" />
   const isActive = isActiveProp ?? ((href) => location.pathname === href || location.pathname.startsWith(`${href}/`))
   const joinPath = (p) => `${basePath.replace(/\/$/, '')}/${String(p ?? '').replace(/^\//, '')}`
   const activeRoute = routes.find((r) => r.path && isActive(joinPath(r.path))) ?? null
@@ -420,10 +442,10 @@ const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand
     <>
       {actions}
       <Tooltip label="Search">
-        <IconFrame name="search" variant="nav" size="md" onClick={() => setIsSearchOpen(true)} aria-label="Search" />
+        <IconFrame name="search" variant="nav" size="sm" onClick={() => setIsSearchOpen(true)} aria-label="Search" />
       </Tooltip>
       <Tooltip label="Settings">
-        <IconFrame name="settings-01" variant="nav" size="md" onClick={() => setIsSettingsOpen(true)} aria-label="Settings" />
+        <IconFrame name="settings-01" variant="nav" size="sm" onClick={() => setIsSettingsOpen(true)} aria-label="Settings" />
       </Tooltip>
     </>
   )
@@ -437,7 +459,7 @@ const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand
       ? search(searchIndex, `"${q}"`, { scope: quickScope }).results.filter((r) => !r.item.within && r.reasons.some((x) => x.field === 'title'))
       : []
     const ids = new Set(titled.map((r) => r.item.id))
-    return quickRows([...titled, ...ranked.filter((r) => !ids.has(r.item.id))], q)
+    return quickRows([...titled, ...ranked.filter((r) => !ids.has(r.item.id))], q, searchLimit)
   })() : []
   const searchTabs = useMemo(() => {
     const used = new Set((searchItems ?? []).map((i) => i.space).filter(Boolean))
@@ -482,26 +504,42 @@ const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand
         <ShellTocCollapsedContext.Provider value={setTocCollapsed}>
         <ShellNavCollapsedContext.Provider value={setNavCollapsed}>
         <div className="fixed inset-0 flex flex-col bg-[var(--kol-page-ground,var(--kol-surface-primary))] text-auto">
-          {bar === 'docs' ? (!topHidden && (
-            <header className="shell-docs-bar z-50 flex h-[72px] shrink-0 items-center gap-6 border-b border-[color:var(--kol-ui-line)] bg-[var(--kol-page-ground,var(--kol-surface-primary))] px-6 max-md:gap-3 max-md:px-4">
-              <Link to="/" aria-label="Home" className="flex shrink-0 items-center gap-3 text-emphasis no-underline">
-                {siteMark ?? mark}
-              </Link>
+          {bar === 'docs' || bar === 'site' ? (!topHidden && (
+            <header className={`shell-docs-bar z-50 flex h-16 shrink-0 items-center gap-6 ${site ? '' : 'border-b border-[color:var(--kol-ui-line)]'} bg-[var(--kol-page-ground,var(--kol-surface-primary))] px-6 max-md:gap-3 max-md:px-4`}>
+              {(siteMark ?? mark) && (
+                <Link to="/" aria-label="Home" className="flex shrink-0 items-center gap-3 text-emphasis no-underline">
+                  {siteMark ?? mark}
+                </Link>
+              )}
               {!tabsHidden && (
                 <nav aria-label="Sections" className="min-w-0 max-lg:hidden">
-                  <TabsRow variant="text" tabs={navItems.map((n) => ({ id: n.href, label: n.label }))} value={navItems.find((n) => isActive?.(n.href))?.href ?? (activeRoute?.path ? joinPath(activeRoute.path) : undefined)}
+                  <TabsRow variant="chip" size={site ? 'md' : undefined} className={site ? '[&_[role=tab]]:rounded-[var(--kol-radius-8)]! [&_[role=tab]:not(:hover)]:bg-transparent! [&_[role=tab]:hover]:bg-[var(--kol-ui-field)]!' : undefined} ariaLabel="Sections" tabs={navItems.map((n) => ({ id: n.href, label: n.label }))} value={navItems.find((n) => isActive?.(n.href))?.href ?? (activeRoute?.path ? joinPath(activeRoute.path) : undefined)}
                     onChange={(href) => navigate(href)} />
                 </nav>
               )}
               <div className="ml-auto flex shrink-0 items-center gap-2">
-                <ButtonGroup layout="joined" variant="icons" options={[
+                {site ? (
+                  <>
+                    <SearchInput size="md" readOnly placeholder="Search" aria-label="Search" aria-keyshortcuts="Meta+K" className="w-64 max-md:hidden"
+                      onClick={() => setIsSearchOpen(true)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setIsSearchOpen(true) } }} />
+                    <SiteButton icon="search" ariaLabel="Search" onPress={() => setIsSearchOpen(true)} className="md:hidden" />
+                    {barTools.map((t) => (
+                      <Fragment key={t.ariaLabel}>
+                        {siteRule}
+                        <SiteButton {...t} />
+                      </Fragment>
+                    ))}
+                    {siteRule}
+                    <SiteButton icon="mode-toggle-01" ariaLabel={themeLabel} onPress={theme.cycle} />
+                  </>
+                ) : <ButtonGroup layout="joined" variant="icons" options={[
                   { icon: 'search', ariaLabel: 'Search', onPress: () => setIsSearchOpen(true) },
                   ...barTools.map((t) => ({ dividerBefore: true, ...t })),
                   { icon: 'settings-01', ariaLabel: 'Settings', dividerBefore: true, onPress: () => setIsSettingsOpen(true) },
-                  { icon: 'mode-toggle-01', ariaLabel: theme.theme === 'dark' ? 'Light mode' : 'Dark mode', dividerBefore: true, onPress: theme.cycle },
-                ]} />
+                  { icon: 'mode-toggle-01', ariaLabel: themeLabel, dividerBefore: true, onPress: theme.cycle },
+                ]} />}
                 {actions}
-                <Tooltip label="Open navigation menu"><Button variant="nav" size="sm" iconOnly="hamburger" className="lg:hidden" onClick={() => setIsNavDrawerOpen(true)} aria-label="Open navigation menu" /></Tooltip>
+                <span className="inline-flex lg:hidden">{site ? <SiteButton icon="hamburger" ariaLabel="Open navigation menu" onPress={() => setIsNavDrawerOpen(true)} /> : <Tooltip label="Open navigation menu"><Button variant="nav" size="xs" iconOnly="hamburger" onClick={() => setIsNavDrawerOpen(true)} aria-label="Open navigation menu" /></Tooltip>}</span>
               </div>
             </header>
           )) : (
@@ -536,12 +574,12 @@ const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand
           >
               <div className={`shell-content-grid grid ${gridCols}`} data-layout={layoutType}>
                   {showNav && (
-                    <ShellNavColumn mode={navIcons ? 'icons' : 'open'} railRef={navGrab.ref} grip={navGrab.grab}>
+                    <ShellNavColumn plain={site} mode={navIcons ? 'icons' : 'open'} railRef={navGrab.ref} grip={site ? null : navGrab.grab}>
                       {(mode) => (renderSidebar ? renderSidebar({ activeRoute, mode }) : <ShellRail routes={routes} basePath={basePath} />)}
                     </ShellNavColumn>
                   )}
 
-                  <MainColumn fullHeight={isFullHeight} width={contentWidth} padStart={showNav} padEnd={showToc}>
+                  <MainColumn plain={site} fullHeight={isFullHeight} width={contentWidth} padStart={showNav} padEnd={showToc}>
                     <div className={isFullHeight ? 'flex flex-col flex-1 min-h-0 [&>*]:flex-1 [&>*]:flex [&>*]:flex-col [&>*]:min-h-0' : ''}>
                       <Suspense fallback={<div className="flex items-center justify-center p-12 text-fg-48">Loading…</div>}>
                         <Outlet />
@@ -550,7 +588,7 @@ const ShellLayout = ({ bar = 'tabs', display, routes = [], basePath = '/', brand
                   </MainColumn>
 
                   {showToc && (
-                    <TocColumn railRef={tocGrab.ref} grip={tocGrab.grab}>
+                    <TocColumn plain={site} railRef={tocGrab.ref} grip={site ? null : tocGrab.grab}>
                       {effectiveTocContent}
                     </TocColumn>
                   )}

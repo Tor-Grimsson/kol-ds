@@ -30,7 +30,7 @@ export default function FloatActionMenu({ actions, icon = 'more', iconMotion = '
   return (
     <div className={className} style={floatMotion(motion).style}>
       <span ref={popover.refs.setReference} {...popover.getReferenceProps()} className="inline-flex">
-        <Button iconOnly={glyph} size="lg" radius="full" aria-label={open ? 'Close' : 'Actions'} pressed={open}
+        <Button iconOnly={glyph} size="md" radius="full" aria-label={open ? 'Close' : 'Actions'} pressed={open}
           className={`kol-float-action${turn ? ` kol-float-turn${open ? ' is-open' : ''}` : ''}`} />
       </span>
       <PopoverPanel popover={popover} panel={false} motion={motion} className="kol-more-sheet" style={{ minWidth: 220 }}>

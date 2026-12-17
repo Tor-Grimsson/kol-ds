@@ -13,6 +13,14 @@
  * `data-theme-variant` selector is used when some code file names its Style. A property in a Tailwind
  * `@theme` block is Tailwind's scale and is not listed. KEEP names what is unread on purpose: aliases
  * in their window, ladder steps, and the documented type roles.
+ *
+ * A COLOUR name is held to more (plan-2026-12-16-colour-cut W3). It is used only when something drawn
+ * ends at it: a rule of a used class, a code file or a Tailwind utility reads it, or reads a name that
+ * reads it. KEEP does not excuse a colour. A colour whose every value is one other name (not a ladder
+ * step, not a base) fails as a repeat, unless it is a status colour, a Tailwind `--color-*`, set by code,
+ * a skin's hook (set under a Style only, or read with a different fallback), or an alias another repo
+ * reads that has its row in 04-retirements.md. The colour count is printed. Sibling repos are read when
+ * they exist; with none found, a ledger row alone keeps an alias and an undrawn colour is listed, not failed.
  */
 import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync, existsSync } from 'node:fs'
 import { join, dirname, extname, relative } from 'node:path'
@@ -50,6 +58,8 @@ const themeReal = new Set(themeFiles.map((f) => relative(REPO, f)))
 
 const classes = new Map()
 const props = new Map()
+const defs = new Map()
+const drawRules = []
 const variants = new Map()
 const tailwind = new Set()
 for (const f of themeFiles) {
@@ -66,6 +76,13 @@ for (const f of themeFiles) {
     if (!d.prop.startsWith('--') || d.prop.startsWith('--tw-')) return
     if (d.parent?.type === 'atrule' && d.parent.name === 'theme') { tailwind.add(d.prop); return }
     if (!props.has(d.prop)) props.set(d.prop, `${file}:${d.source.start.line}`)
+    let sel = '', n = d.parent; while (n && n.type !== 'root') { sel = `${n.selector ?? `@${n.name} ${n.params}`} ${sel}`; n = n.parent }
+    if (!defs.has(d.prop)) defs.set(d.prop, [])
+    defs.get(d.prop).push({ value: d.value.trim(), sel })
+  })
+  root.walkDecls((d) => {
+    if (d.prop.startsWith('--') || !/var\(/.test(d.value) || d.parent?.type !== 'rule') return
+    drawRules.push({ selector: d.parent.selector, value: d.value })
   })
 }
 
@@ -75,6 +92,11 @@ const varReads = new Set()
 const prefixes = new Set()
 const suffixes = new Set()
 const propSuffixes = new Set()
+const codeReads = new Set()
+const outsideReads = new Set()
+let outsideFiles = 0
+const codeSets = new Set()
+const codeFallbacks = []
 let files = 0
 for (const root of ROOTS) for (const f of walk(root, [])) {
   files++
@@ -83,6 +105,11 @@ for (const root of ROOTS) for (const f of walk(root, [])) {
   const isTheme = themeReal.has(rel) || f.startsWith(THEME + '/')
   for (const m of src.matchAll(/(?:var\(\s*|[\w\]]-\(|\[)(--[\w-]+)/g)) varReads.add(m[1])
   if (isTheme) continue
+  const outside = !f.startsWith(REPO + '/')
+  if (outside) outsideFiles++
+  for (const m of src.matchAll(/(?:var\(\s*|[\w\]]-\(|\[|['"`])(--[\w-]+)/g)) { codeReads.add(m[1]); if (outside) outsideReads.add(m[1]) }
+  for (const m of src.matchAll(/(?:^|[\s;{\['"`])(--[\w-]+)['"`]?\s*:/gm)) codeSets.add(m[1])
+  for (const m of src.matchAll(/var\(\s*(--[\w-]+)\s*,([^()]*(?:\([^()]*(?:\([^()]*\))*[^()]*\))*[^()]*)\)/g)) codeFallbacks.push([m[1], m[2].replace(/\s|_/g, '')])
   const code = f.endsWith('.css') ? '' : src
   for (const m of code.matchAll(/['"`](--[a-zA-Z][\w-]*)['"`]/g)) varReads.add(m[1])
   for (const m of code.matchAll(/[A-Za-z_][\w-]*(?::[\w-]+)*/g)) words.add(m[0])
@@ -109,14 +136,55 @@ const KEEP = [
   ['an alias in its window (04-retirements.md)', (n, f) => f === 'kol-inverse-aliases.css' || /kolbox|folio/.test(n) || onLedger(n)],
   ['a ladder step or a state form of a utility', (n, f) => /^\.(hover:|focus:|active:|focus-visible:)?(bg|text|border)-(fg|oq|ui-)/.test(n) || /^--kol-(tracking|ramp)-/.test(n) || f === 'kol-opaque.css' || f === 'kol-opacity.css'],
   ['a type role of a documented set (markdown, reader)', (n) => /^\.kol-(md|reader)-/.test(n)],
+  ['a step of the font width ladder', (n) => /^--kol-font-family-sans-(semi)?(condensed|expanded)$/.test(n)],
 ]
 const keptBy = (x) => KEEP.find(([, t]) => t(x.name, x.at.split(':')[0]))?.[0] ?? null
+
+const LADDER = /^--kol-(fg|oq)(-[a-z]+)*-\d+$/
+const BASE = /^--kol-base-/
+const COLOUR_LIT = /^(#[0-9a-fA-F]{3,8}|(rgba?|hsla?|color-mix|oklch|oklab|lab|lch|color|light-dark)\(.*\)|transparent|currentColor)$/
+const memo = new Map()
+const isColour = (p, seen = new Set()) => {
+  if (memo.has(p)) return memo.get(p)
+  if (seen.has(p) || !defs.has(p)) return false
+  seen.add(p)
+  const r = defs.get(p).some(({ value }) => { if (COLOUR_LIT.test(value)) return true; const m = value.match(/^var\(\s*(--[\w-]+)\s*(?:,\s*(.*))?\)$/); return !!m && (isColour(m[1], seen) || (!!m[2] && COLOUR_LIT.test(m[2].trim()))) })
+  memo.set(p, r); return r
+}
+const colours = [...defs.keys()].filter((p) => !tailwind.has(p) && isColour(p))
+const deadClass = new Set(unusedClasses.map(([c]) => c))
+const liveRule = (selector) => selector.split(',').some((one) => [...one.matchAll(/\.(-?[a-zA-Z_][\w-]*(?:\\:[\w-]+)*)/g)].every((m) => !deadClass.has(m[1].replace(/\\/g, ''))))
+const refsOf = (v) => [...v.matchAll(/var\(\s*(--[\w-]+)/g)].map((m) => m[1])
+const UTIL = /^(bg|text|border(-[trblxy])?|fill|stroke|ring|outline|divide|from|via|to|accent|caret|decoration|placeholder|shadow)-/
+const twWords = new Set([...words].map((w) => w.replace(/^.*:/, '')).filter((w) => UTIL.test(w)).map((w) => w.replace(UTIL, '')))
+const reached = new Set()
+const queue = [...codeReads, ...[...defs.keys()].filter(built)]
+for (const r of drawRules) if (liveRule(r.selector)) queue.push(...refsOf(r.value))
+for (const t of tailwind) if (twWords.has(t.replace(/^--color-/, ''))) queue.push(t)
+const twDefs = new Map()
+for (const f of themeFiles) postcss.parse(readFileSync(f, 'utf8')).walkAtRules('theme', (a) => a.walkDecls((d) => twDefs.set(d.prop, d.value)))
+while (queue.length) { const p = queue.pop(); if (reached.has(p)) continue; reached.add(p)
+  for (const { value } of defs.get(p) ?? []) queue.push(...refsOf(value))
+  if (twDefs.has(p)) queue.push(...refsOf(twDefs.get(p))) }
+const themeFallbacks = []
+for (const f of themeFiles) for (const m of readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/var\(\s*(--[\w-]+)\s*,([^()]*(?:\([^()]*(?:\([^()]*\))*[^()]*\))*[^()]*)\)/g)) themeFallbacks.push([m[1], m[2].replace(/\s/g, '')])
+const repeatOf = (p) => { const vs = defs.get(p).map(({ value }) => value.match(/^var\(\s*(--[\w-]+)\s*\)$/)?.[1]); return vs.every((v) => v && v === vs[0]) ? vs[0] : null }
+const bare = new Set()
+for (const r of drawRules) for (const m of r.value.matchAll(/var\(\s*(--[\w-]+)\s*\)/g)) bare.add(m[1])
+const rootLevel = (sel) => sel.replace(/@[a-z]+ \([^)]*\)/g, '').replace(/:is\([^)]*\)|:not\([^)]*\)|\[data-theme[^\]]*\]|:root|\bhtml\b|\.dark\b|\.light\b|[\s,]/g, '') === ''
+const hook = (p, x) => defs.get(p).every(({ sel }) => /data-theme-variant/.test(sel)) || [...themeFallbacks, ...codeFallbacks].some(([n, fb]) => n === p && fb !== `var(${x})`) || (bare.has(p) && !defs.get(p).some(({ sel }) => rootLevel(sel)))
+const colourDead = colours.filter((p) => !reached.has(p)).map((p) => ({ kind: 'colour', name: p, at: props.get(p), kept: outsideFiles ? null : 'no sibling repo found to read it' }))
+const repeats = colours.flatMap((p) => { const x = repeatOf(p)
+  if (!x || LADDER.test(x) || BASE.test(x) || /^--(kol-status-|ui-(error|warning|info|success)$|color-)/.test(p) || codeSets.has(p) || hook(p, x)) return []
+  if ((outsideReads.has(p) || !outsideFiles) && onLedger(p)) return []
+  return [{ kind: 'repeat', name: p, at: props.get(p), kept: null, of: x }] })
 
 const list = [
   ...unusedVariants.map(([n, at]) => ({ kind: 'style', name: `data-theme-variant="${n}"`, at })),
   ...unusedClasses.map(([n, at]) => ({ kind: 'class', name: `.${n}`, at })),
-  ...unusedProps.map(([n, at]) => ({ kind: 'property', name: n, at })),
+  ...unusedProps.filter(([n]) => !colours.includes(n)).map(([n, at]) => ({ kind: 'property', name: n, at })),
 ].map((x) => ({ ...x, kept: keptBy(x) }))
+list.push(...colourDead, ...repeats)
 const dead = list.filter((x) => !x.kept)
 
 if (OUT) {
@@ -124,9 +192,9 @@ if (OUT) {
   writeFileSync(join(OUT, 'unused.json'), JSON.stringify(list, null, 1) + '\n')
   writeFileSync(join(OUT, 'unused.md'), ['| kind | name | defined at |', '|---|---|---|', ...list.map((x) => `| ${x.kind} | \`${x.name}\` | ${x.at} |`)].join('\n') + '\n')
 }
-const summary = `theme-unused: ${dead.length} nothing uses, ${list.length - dead.length} kept on purpose (${unusedVariants.length} Styles, ${unusedClasses.length} of ${classes.size} classes, ${unusedProps.length} of ${props.size} properties unread; ${files} files read)`
+const summary = `theme-unused: ${dead.length} nothing uses or only repeat another, ${list.length - dead.length} kept on purpose (${unusedVariants.length} Styles, ${unusedClasses.length} of ${classes.size} classes, ${unusedProps.length} of ${props.size} properties unread; ${colours.length} colour names, ${colourDead.length} undrawn, ${repeats.length} repeats; ${files} files read)`
 if (CHECK && dead.length) {
-  for (const x of dead.slice(0, 40)) console.log(`  ${x.at}  ${x.name}`)
+  for (const x of dead.slice(0, 40)) console.log(`  ${x.at}  ${x.name}${x.of ? ` only repeats ${x.of}` : ''}`)
   console.log(`\n${summary} — use it or move it to _local/retired/`)
   process.exit(1)
 }

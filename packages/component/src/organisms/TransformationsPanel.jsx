@@ -1,23 +1,48 @@
 import { useState } from 'react'
 import Button from '../atoms/Button.jsx'
-import Input from '../atoms/Input.jsx'
 import OriginPicker from '../atoms/OriginPicker.jsx'
+import AlignmentGrid from '../molecules/AlignmentGrid.jsx'
+import ButtonGroup from '../molecules/ButtonGroup.jsx'
 import Dropdown from '../molecules/Dropdown.jsx'
+import FieldPair from '../molecules/FieldPair.jsx'
+import Stepper from '../molecules/Stepper.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import {LabeledControlSection } from './SettingsPanel.jsx'
 
 const Btn = ({ icon, label, ...rest }) => <Tooltip label={label} triggerClassName="relative inline-flex shrink-0"><Button iconOnly={icon} aria-label={label} iconSize={16} className="size-6! shrink-0" {...rest} /></Tooltip>
 
-function StepField({ label, value, unit, onChange, ...rest }) {
-  const set = (n) => Number.isFinite(n) && onChange(Math.round(n * 100) / 100)
-  return <Input size="sm" stepper aria-label={label} value={`${value}${unit}`} className="ml-3 w-[101px]! shrink-0" inputClassName="text-right" onCommit={(t) => set(parseFloat(t))} {...rest} />
+function Row({ before, label, value, unit, onChange, after, disabled = false, ...rest }) {
+  const set = (e) => { const n = Number(e.target.value); if (e.target.value !== '' && Number.isFinite(n)) onChange(Math.round(n * 100) / 100) }
+  return (
+    <div className="flex items-center gap-2" {...rest}>
+      {before}
+      <fieldset disabled={disabled} className="m-0 min-w-0 flex-1 border-0 p-0">
+        <Stepper aria-label={label} value={value} unit={unit} onChange={set} className="w-full [&_input]:text-right" />
+      </fieldset>
+      {after ?? <span className="size-6 shrink-0" />}
+    </div>
+  )
 }
-const ROW = 'ml-[13px] flex items-center [&>:last-child]:ml-2.5'
 
 const LINES = [['box', 'Metrics'], ['baseline', 'Baseline'], ['xHeight', 'x-height'], ['capHeight', 'Cap height'], ['ascender', 'Ascender'], ['descender', 'Descender']]
-const ALIGN = [['left', 'align-horizontal-left', 'Align left'], ['centre', 'align-horizontal-center', 'Align centre'], ['right', 'align-horizontal-right', 'Align right'], ['top', 'align-vertical-top', 'Align top'], ['middle', 'align-vertical-center', 'Align middle'], ['bottom', 'align-vertical-bottom', 'Align bottom']]
-const COMBINE = [['union', 'boolean-unite', 'Union'], ['subtract', 'boolean-subtract', 'Subtract'], ['intersect', 'boolean-intersect', 'Intersect']]
+const ALIGN = { h: { start: 'left', center: 'centre', end: 'right' }, v: { start: 'top', center: 'middle', end: 'bottom' } }
+const COMBINE = [['union', 'boolean-unite-solid', 'Union'], ['subtract', 'boolean-subtract-solid', 'Subtract'], ['intersect', 'boolean-intersect-solid', 'Intersect']]
 
+/**
+ * TransformationsPanel — Scale, rotate, slant, flip, align and combine shapes by set amounts, as a rail section.
+ *
+ * The amounts are kept in the panel; a button sends its change with the amount in its field. The align row is an AlignmentGrid.
+ *
+ * @param {Object} [origin]  the point changes happen around, `{ pick, at, line }`: a point on the box, a place on the canvas, or a font line
+ * @param {boolean} [placing=false]  the origin is being placed on the canvas
+ * @param {Function} onView  `(patch) => void`, a change to `origin` or `placing`
+ * @param {Function} onTransform  `(kind, ...amounts) => void`; kind is scale, rotate, slantX, slantY, flipX or flipY
+ * @param {boolean} [canAlign=false]  the align buttons are on
+ * @param {Function} [onAlign]  `(how) => void`: left, centre, right, top, middle or bottom
+ * @param {boolean} [stroke=false]  a stroke letter, whose lines cannot be combined
+ * @param {boolean} [canCombine=false]  the combine buttons are on
+ * @param {Function} [onCombine]  `(op) => void`: union, subtract or intersect
+ */
 export default function TransformationsPanel({ origin = {}, placing = false, onView, onTransform, canAlign = false, onAlign, stroke = false, canCombine = false, onCombine }) {
   const [v, setV] = useState({ scale: 110, scaleY: 110, locked: true, rotate: 5, slantX: 5, slantY: 5 })
   const put = (k) => (n) => setV((s) => ({ ...s, [k]: n }))
@@ -27,54 +52,41 @@ export default function TransformationsPanel({ origin = {}, placing = false, onV
     <LabeledControlSection variant="editor" label="Transformations">
       <div className="flex flex-col gap-2" data-transformations>
         <div className="flex items-center gap-2" data-transform-group="origin">
-          <OriginPicker size="sm" ariaLabel="Transform origin" value={origin.pick} onChange={(pick) => onView?.({ origin: { ...origin, pick, at: null } })} />
+          <OriginPicker size="xs" ariaLabel="Transform origin" value={origin.pick} onChange={(pick) => onView?.({ origin: { ...origin, pick, at: null } })} />
           <Btn icon="crosshair" label="Place the origin on the canvas" pressed={placing || !!origin.at} aria-pressed={placing || !!origin.at}
             onClick={() => onView?.(origin.at ? { origin: { ...origin, at: null }, placing: false } : { placing: !placing })} data-origin-place />
           <Dropdown fused={false} ariaLabel="Origin on a metric line" className="min-w-0 flex-1" value={origin.line ?? 'box'}
             options={LINES.map(([value, label]) => ({ value, label }))} onChange={(line) => onView?.({ origin: { ...origin, line: line === 'box' ? null : line, at: null } })} data-origin-line />
         </div>
         <div className="flex flex-col gap-1">
-          <div className={ROW} data-transform-group="scale">
-            <Btn icon="contract-cross" label="Scale down" onClick={() => press('scale', 100 / v.scale, 100 / sy)} data-scale-down />
-            <StepField label="Scale" value={v.scale} unit="%" onChange={put('scale')} data-scale />
-            <Btn icon="expand-cross" label="Scale up" onClick={() => press('scale', v.scale / 100, sy / 100)} data-scale-up />
-          </div>
-          <div className={ROW} data-transform-group="scale-height">
-            <Btn icon={v.locked ? 'lock' : 'unlock'} label={v.locked ? 'Scale width and height apart' : 'Scale width and height together'} pressed={v.locked} aria-pressed={v.locked}
-              onClick={() => setV((s) => ({ ...s, locked: !s.locked, scaleY: s.scale }))} data-scale-lock />
-            <StepField label="Scale height" value={sy} unit="%" disabled={v.locked} onChange={put('scaleY')} data-scale-y />
-            <span className="ml-2.5 size-6 shrink-0" />
-          </div>
-          <div className={ROW} data-transform-group="rotate">
-            <Btn icon="rotate-left" label="Rotate counter clockwise" onClick={() => press('rotate', v.rotate)} data-rotate-ccw />
-            <StepField label="Rotate" value={v.rotate} unit="°" onChange={put('rotate')} data-rotate />
-            <Btn icon="rotate-right" label="Rotate clockwise" onClick={() => press('rotate', -v.rotate)} data-rotate-cw />
-          </div>
-          <div className={ROW} data-transform-group="slant">
-            <Btn icon="arrow-left" label="Slant left" onClick={() => press('slantX', -v.slantX)} data-slant-left />
-            <StepField label="Slant across" value={v.slantX} unit="°" onChange={put('slantX')} data-slant-x />
-            <Btn icon="arrow-right" label="Slant right" onClick={() => press('slantX', v.slantX)} data-slant-right />
-          </div>
-          <div className={ROW} data-transform-group="slant-up">
-            <Btn icon="arrow-down" label="Slant down" onClick={() => press('slantY', -v.slantY)} data-slant-down />
-            <StepField label="Slant up" value={v.slantY} unit="°" onChange={put('slantY')} data-slant-y />
-            <Btn icon="arrow-up" label="Slant up" onClick={() => press('slantY', v.slantY)} data-slant-up />
-          </div>
+          <Row label="Scale, in percent" unit="%" value={v.scale} onChange={put('scale')} data-transform-group="scale"
+            before={<Btn icon="contract-cross" label="Scale down" onClick={() => press('scale', 100 / v.scale, 100 / sy)} />}
+            after={<Btn icon="expand-cross" label="Scale up" onClick={() => press('scale', v.scale / 100, sy / 100)} />} />
+          <Row label="Scale height, in percent" unit="%" value={sy} onChange={put('scaleY')} disabled={v.locked} data-transform-group="scale-height"
+            before={<Btn icon={v.locked ? 'lock' : 'unlock'} label={v.locked ? 'Scale width and height apart' : 'Scale width and height together'} pressed={v.locked} aria-pressed={v.locked}
+              onClick={() => setV((s) => ({ ...s, locked: !s.locked, scaleY: s.scale }))} />} />
+          <Row label="Rotate, in degrees" unit="°" value={v.rotate} onChange={put('rotate')} data-transform-group="rotate"
+            before={<Btn icon="rotate-left" label="Rotate counter clockwise" onClick={() => press('rotate', v.rotate)} />}
+            after={<Btn icon="rotate-right" label="Rotate clockwise" onClick={() => press('rotate', -v.rotate)} />} />
+          <Row label="Slant across, in degrees" unit="°" value={v.slantX} onChange={put('slantX')} data-transform-group="slant"
+            before={<Btn icon="arrow-left" label="Slant left" onClick={() => press('slantX', -v.slantX)} />}
+            after={<Btn icon="arrow-right" label="Slant right" onClick={() => press('slantX', v.slantX)} />} />
+          <Row label="Slant up, in degrees" unit="°" value={v.slantY} onChange={put('slantY')} data-transform-group="slant-up"
+            before={<Btn icon="arrow-down" label="Slant down" onClick={() => press('slantY', -v.slantY)} />}
+            after={<Btn icon="arrow-up" label="Slant up" onClick={() => press('slantY', v.slantY)} />} />
         </div>
-        <div className="flex items-center justify-center gap-2" data-transform-group="flip">
-          <Btn icon="flip-horizontal" label="Flip across" onClick={() => press('flipX')} data-flip="h" />
-          <Btn icon="flip-vertical" label="Flip up" onClick={() => press('flipY')} data-flip="v" />
-          <Btn icon="rotate-object" label="Turn a quarter" onClick={() => press('rotate', -90)} data-turn />
-        </div>
-        <div className="flex items-center justify-center gap-2" data-transform-group="align">
-          {ALIGN.map(([how, icon, label]) => <Btn key={how} icon={icon} label={label} disabled={!canAlign} onClick={() => onAlign?.(how)} data-align-to={how} />)}
-        </div>
-        <div className="flex items-center justify-center gap-2" data-transform-group="combine">
-          {COMBINE.map(([op, icon, label]) => (
-            <Btn key={op} icon={icon} label={stroke ? `${label}: a stroke letter's lines are not filled shapes` : label} disabled={stroke || !canCombine}
-              onClick={() => onCombine?.(op)} data-combine={op} />
-          ))}
-        </div>
+        <FieldPair
+          first={<ButtonGroup layout="joined" variant="icons" className="w-full" data-transform-group="flip" options={[
+            { icon: 'flip-horizontal', ariaLabel: 'Flip across', onPress: () => press('flipX') },
+            { icon: 'flip-vertical', ariaLabel: 'Flip up', onPress: () => press('flipY') },
+            { icon: 'rotate-object', ariaLabel: 'Turn a quarter', onPress: () => press('rotate', -90) },
+          ]} />}
+          second={<fieldset disabled={stroke || !canCombine} className="m-0 min-w-0 border-0 p-0" data-transform-group="combine">
+            <ButtonGroup layout="joined" variant="icons" className="w-full" options={COMBINE.map(([op, icon, label]) => (
+              { icon, ariaLabel: stroke ? `${label}: a stroke letter's lines are not filled shapes` : label, onPress: () => onCombine?.(op) }
+            ))} />
+          </fieldset>} />
+        <AlignmentGrid layout="strips" disabled={!canAlign} onAlign={(axis, mode) => onAlign?.(ALIGN[axis][mode])} />
       </div>
     </LabeledControlSection>
   )

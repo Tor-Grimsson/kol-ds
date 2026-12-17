@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-chess
 
+## 0.19.1 — 2026-12-16
+
+- Its search field is `SearchInput` and its labels are `Badge`s. Needs kol-component 0.456.0 and kol-theme 0.297.0.
+
 ## 0.19.0 — 2026-12-14
 
 - Playback plays to the end: the auto-play timer re-arms after every move (it stepped once and stopped, on the live site too). The board selects no text. `GamePaste` takes `trigger={false}` and `anchor`, so a menu row can open it with no button (plan-2026-12-14-chess-home-dashboard W5, W6).

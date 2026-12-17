@@ -56,7 +56,7 @@ export default function WindowExportFrame({ form, name: formName, frame, tweaks,
           <Button onClick={() => setO({ ...frame.FRAME_START, format: 'svg' })}>Reset</Button>
           <span className="flex-1" />
           <Button onClick={onClose}>Cancel</Button>
-          <Button tone="accent" iconLeft="download" disabled={!svg || busy} onClick={run}>Export</Button>
+          <Button variant="accent" iconLeft="download" disabled={!svg || busy} onClick={run}>Export</Button>
         </>
       )}>
       <div className="-mx-4 -mt-2 flex flex-col [&>section:first-child]:before:hidden">
@@ -67,7 +67,7 @@ export default function WindowExportFrame({ form, name: formName, frame, tweaks,
         <TabsRow variant="track" choice ariaLabel="Format" tabs={FORMATS} value={o.format} onChange={(v) => setO((x) => ({ ...x, format: v }))} className="w-full" data-control="Format" />
         <LabeledControl label="Name">
           <div className="flex w-full items-center gap-2">
-            <Input size="sm" aria-label="File name" data-control="Name" value={name} onChange={(e) => setName(e.target.value)} className="min-w-0 flex-1" />
+            <Input size="xs" aria-label="File name" data-control="Name" value={name} onChange={(e) => setName(e.target.value)} className="min-w-0 flex-1" />
             <span className="kol-ui-meta shrink-0 font-[family-name:var(--kol-type-text-font,var(--kol-font-family-mono))] text-oq-64">.{o.format}</span>
           </div>
         </LabeledControl>

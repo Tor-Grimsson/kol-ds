@@ -48,20 +48,20 @@ Default and Kolbox are the two Styles; Settings (⌘ + ,) puts a site in one, `d
 
 | Role | Variable | Default light | Default dark | Kolbox light | Kolbox dark |
 | --- | --- | --- | --- | --- | --- |
-| page | `--kol-surface-primary` | `#fafafa` | `#121215` | `#ffffff` | `#212121` |
-| panel | `--kol-surface-secondary` | `#f2f2f2` | `#19191d` | `#ffffff` | `#282828` |
-| well | `--kol-surface-sunken` | `#ffffff` | `#0a0a0a` | `#ffffff` | `#0a0a0a` |
-| ink | `--kol-surface-on-primary` | `#121215` | `#fafafa` | `#000000` | `#ffffff` |
-| ink-muted | `--kol-fg-64` | `#121215a3` | `#fafafaa3` | `#000000a3` | `#ffffffa3` |
-| ink-meta | `--kol-fg-48` | `#1212157a` | `#fafafa7a` | `#0000007a` | `#ffffff7a` |
-| line | `--kol-fg-12` | `#1212151f` | `#fafafa1f` | `#0000001f` | `#ffffff1f` |
+| page | `--kol-surface-primary` | `#ffffff` | `#212121` | `#ffffff` | `#212121` |
+| panel | `--kol-surface-secondary` | `#ffffff` | `#282828` | `#ffffff` | `#282828` |
+| well | `--kol-surface-sunken` | `#eeeeee` | `#161616` | `#eeeeee` | `#161616` |
+| ink | `--kol-surface-on-primary` | `#000000` | `#ffffff` | `#000000` | `#ffffff` |
+| ink-muted | `--kol-fg-64` | `#000000a3` | `#ffffffa3` | `#000000a3` | `#ffffffa3` |
+| ink-meta | `--kol-fg-48` | `#0000007a` | `#ffffff7a` | `#0000007a` | `#ffffff7a` |
+| line | `--kol-fg-12` | `#0000001f` | `#ffffff1f` | `#0000001f` | `#ffffff1f` |
 | accent | `--kol-accent-primary` | `#0d99ff` | `#0c8ce9` | `#0d99ff` | `#0c8ce9` |
 | on-accent | `--kol-accent-on-primary` | `#ffffff` | `#ffffff` | `#ffffff` | `#ffffff` |
-| tool-canvas | `--kol-ui-canvas` | `#f1f1f1` | `#1b1b1e` | `#f2f2f2` | `#393939` |
-| tool-field | `--kol-ui-field` | `#1212150a` | `#fafafa0a` | `#f2f2f2` | `#ffffff0f` |
-| tool-line | `--kol-ui-line` | `#e7e7e8` | `#252527` | `#e6e6e6` | `#444444` |
-| tool-selected | `--kol-ui-selected` | `#e5f4ff` | `#394360` | `#e5f4ff` | `#394360` |
-| danger | `--kol-status-danger` | `#dc2626` | `#dc2626` | `#dc2626` | `#dc2626` |
+| tool-canvas | `--kol-ui-canvas` | `#f2f2f2` | `#393939` | `#f2f2f2` | `#393939` |
+| tool-field | `--kol-ui-field` | `#f2f2f2` | `#ffffff0f` | `#f2f2f2` | `#ffffff0f` |
+| tool-line | `--kol-ui-line` | `#e6e6e6` | `#444444` | `#e6e6e6` | `#444444` |
+| tool-selected | `--kol-ui-selected` | `#0100ef` | `#000010d` | `#0100ef` | `#000010d` |
+| danger | `--kol-status-danger` | `#9d0006` | `#fb5f4c` | `#9d0006` | `#fb5f4c` |
 
 ## Corners
 
@@ -72,19 +72,19 @@ Default and Kolbox are the two Styles; Settings (⌘ + ,) puts a site in one, `d
 | button-sm | 4px | 4px |
 | button-md | 4px | 4px |
 | button-lg | 4px | 4px |
-| input-md | 4px | 4px |
-| dropdown | 0px | 4px |
-| tag | 6px | 6px |
-| menu | 8px | 13px |
+| input-md | 8px | 8px |
+| dropdown | 4px | 4px |
+| tag | 9999px | 9999px |
+| menu | 12px | 12px |
 
 ## Control sizes
 
 | Size | Default height | Default text | Kolbox height | Kolbox text |
 | --- | --- | --- | --- | --- |
-| xs | 24px | 12px TG Rot Mono | 24px | 11px Inter |
-| sm | 24px | 12px TG Rot Mono | 24px | 11px Inter |
-| md | 24px | 12px TG Rot Mono | 24px | 11px Inter |
-| lg | 32px | 12px TG Rot Mono | 32px | 11px Inter |
+| xs | 24px | 11px Inter | 24px | 11px Inter |
+| sm | 28px | 12px Inter | 28px | 12px Inter |
+| md | 32px | 14px Inter | 32px | 14px Inter |
+| lg | 40px | 16px Inter | 40px | 16px Inter |
 
 ## Text styles
 
@@ -92,14 +92,14 @@ Default and Kolbox are the two Styles; Settings (⌘ + ,) puts a site in one, `d
 
 | Role | Class | Default | Kolbox |
 | --- | --- | --- | --- |
-| title | `.kol-ui-title` | TG Rot Mono 16px/22px 500 | Inter 16px/22px 500 |
-| section | `.kol-ui-section` | TG Rot Mono 11px/16px 500 | Inter 11px/16px 500 |
-| label | `.kol-ui-label` | TG Rot Mono 11px/16px 500 | Inter 11px/16px 500 |
-| row | `.kol-ui-row` | TG Rot Mono 11px/16px 400 | Inter 11px/16px 400 |
-| help | `.kol-ui-help` | TG Rot Mono 11px/15px 400 | Inter 11px/15px 400 |
-| body | `.kol-ui-body` | TG Rot Mono 14px/20px 400 | Inter 14px/20px 400 |
-| value | `.kol-ui-value` | TG Rot Mono 12px/16px 400 | Inter 11px/16px 450 |
-| meta | `.kol-ui-meta` | TG Rot Mono 10px/14px 400 | Inter 11px/16px 450 |
+| title | `.kol-ui-title` | Inter 16px/22px 500 | Inter 16px/22px 500 |
+| section | `.kol-ui-section` | Inter 11px/16px 500 | Inter 11px/16px 500 |
+| label | `.kol-ui-label` | Inter 11px/16px 500 | Inter 11px/16px 500 |
+| row | `.kol-ui-row` | Inter 11px/16px 400 | Inter 11px/16px 400 |
+| help | `.kol-ui-help` | Inter 11px/15px 400 | Inter 11px/15px 400 |
+| body | `.kol-ui-body` | Inter 14px/20px 400 | Inter 14px/20px 400 |
+| value | `.kol-ui-value` | Inter 11px/16px 450 | Inter 11px/16px 450 |
+| meta | `.kol-ui-meta` | Inter 11px/16px 450 | Inter 11px/16px 450 |
 
 ## Rich text
 
@@ -109,39 +109,39 @@ The markdown sets, `data-markdown="<set>"` on a container. A set's type is the s
 
 | Set | Element | Default | Kolbox |
 | --- | --- | --- | --- |
-| article | h1 | TG Rot Narrow 64px/64px 500 | TG Rot Narrow 64px/64px 500 |
-| article | h2 | TG Rot Compact 32px/36px 400 | TG Rot Compact 32px/36px 400 |
-| article | h3 | TG Rot Compact 24px/32px 400 | TG Rot Compact 24px/32px 400 |
+| article | h1 | TG Rot SemiCondensed 64px/64px 500 | TG Rot SemiCondensed 64px/64px 500 |
+| article | h2 | TG Rot 32px/36px 400 | TG Rot 32px/36px 400 |
+| article | h3 | TG Rot 24px/32px 400 | TG Rot 24px/32px 400 |
 | article | p | Inter 16px/24px 300 | Inter 16px/24px 300 |
-| article | code | TG Rot Mono 16px/normal 400 | Inter 16px/normal 400 |
+| article | code | Inter 16px/normal 400 | Inter 16px/normal 400 |
 | article | blockquote | Inter 24px/32px 600 | Inter 24px/32px 600 |
-| docs | h1 | TG Rot Compact 32px/36px 500 | TG Rot Compact 32px/36px 500 |
-| docs | h2 | TG Rot Compact 24px/34px 500 | TG Rot Compact 24px/34px 500 |
-| docs | h3 | TG Rot Compact 18px/27px 500 | TG Rot Compact 18px/27px 500 |
+| docs | h1 | TG Rot 32px/36px 500 | TG Rot 32px/36px 500 |
+| docs | h2 | TG Rot 24px/34px 500 | TG Rot 24px/34px 500 |
+| docs | h3 | TG Rot 18px/27px 500 | TG Rot 18px/27px 500 |
 | docs | p | Inter 16px/24px 400 | Inter 16px/24px 400 |
-| docs | code | TG Rot Mono 16px/normal 400 | Inter 16px/normal 400 |
+| docs | code | Inter 16px/normal 400 | Inter 16px/normal 400 |
 | docs | blockquote | Inter 16px/24px 400 | Inter 16px/24px 400 |
-| research | h1 | TG Rot Narrow 36px/40px 700 | TG Rot Narrow 36px/40px 700 |
-| research | h2 | TG Rot Narrow 24px/32px 700 | TG Rot Narrow 24px/32px 700 |
-| research | h3 | TG Rot Narrow 18px/24px 700 | TG Rot Narrow 18px/24px 700 |
+| research | h1 | TG Rot SemiCondensed 36px/40px 700 | TG Rot SemiCondensed 36px/40px 700 |
+| research | h2 | TG Rot SemiCondensed 24px/32px 700 | TG Rot SemiCondensed 24px/32px 700 |
+| research | h3 | TG Rot SemiCondensed 18px/24px 700 | TG Rot SemiCondensed 18px/24px 700 |
 | research | p | Inter 16px/24px 400 | Inter 16px/24px 400 |
-| research | code | TG Rot Mono 16px/normal 400 | Inter 16px/normal 400 |
+| research | code | Inter 16px/normal 400 | Inter 16px/normal 400 |
 | research | blockquote | Times 16px/normal 400 | Times 16px/normal 400 |
-| site | h1 | TG Rot Narrow 64px/64px 500 | TG Rot Narrow 64px/64px 500 |
-| site | h2 | TG Rot Compact 32px/36px 400 | TG Rot Compact 32px/36px 400 |
-| site | h3 | TG Rot Compact 24px/32px 400 | TG Rot Compact 24px/32px 400 |
+| site | h1 | TG Rot SemiCondensed 64px/64px 500 | TG Rot SemiCondensed 64px/64px 500 |
+| site | h2 | TG Rot 32px/36px 400 | TG Rot 32px/36px 400 |
+| site | h3 | TG Rot 24px/32px 400 | TG Rot 24px/32px 400 |
 | site | p | Inter 16px/24px 300 | Inter 16px/24px 300 |
-| site | code | TG Rot Mono 16px/normal 400 | Inter 16px/normal 400 |
+| site | code | Inter 16px/normal 400 | Inter 16px/normal 400 |
 | site | blockquote | Inter 24px/32px 600 | Inter 24px/32px 600 |
 | folio | h1 | Times 16px/normal 400 | Times 16px/normal 400 |
 | folio | h2 | Times 16px/normal 400 | Times 16px/normal 400 |
 | folio | h3 | Times 16px/normal 400 | Times 16px/normal 400 |
 | folio | p | Times 16px/normal 400 | Times 16px/normal 400 |
-| folio | code | TG Rot Mono 16px/normal 400 | Inter 16px/normal 400 |
+| folio | code | Inter 16px/normal 400 | Inter 16px/normal 400 |
 | folio | blockquote | Times 16px/normal 400 | Times 16px/normal 400 |
-| workshop | h1 | Times 16px/normal 400 | Times 16px/normal 400 |
-| workshop | h2 | Times 16px/normal 400 | Times 16px/normal 400 |
-| workshop | h3 | Times 16px/normal 400 | Times 16px/normal 400 |
-| workshop | p | Times 16px/normal 400 | Times 16px/normal 400 |
-| workshop | code | TG Rot Mono 16px/normal 400 | Inter 16px/normal 400 |
-| workshop | blockquote | Times 16px/normal 400 | Times 16px/normal 400 |
+| workshop | h1 | Inter 32px/36px 500 | Inter 32px/36px 500 |
+| workshop | h2 | Inter 24px/34px 500 | Inter 24px/34px 500 |
+| workshop | h3 | Inter 16px/24px 500 | Inter 16px/24px 500 |
+| workshop | p | Inter 14px/20px 400 | Inter 14px/20px 400 |
+| workshop | code | Inter 16px/normal 400 | Inter 16px/normal 400 |
+| workshop | blockquote | Inter 14px/20px 400 | Inter 14px/20px 400 |

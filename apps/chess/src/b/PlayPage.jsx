@@ -1,4 +1,4 @@
-import { Badge, Button, Dropdown, LabeledControl, SectionText, Slider, ToggleSwitch } from '@kolkrabbi/kol-component'
+import { Badge, Button, Dropdown, LabeledControl, SectionText, Slider, Switch } from '@kolkrabbi/kol-component'
 import { ChessBoard, NotationPanel } from '@kolkrabbi/kol-chess'
 import { ANY, BANDS, ENGINE_ELOS, OPP_BANDS, TIME_CLASSES, YEARS, usePlay } from '../play/PlayPage.jsx'
 import NewGameDialog from '../play/NewGameDialog.jsx'
@@ -20,13 +20,13 @@ export const PlayStatus = ({ p }) => {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <Button tone="primary" size="sm" onClick={() => setDialogOpen(true)}>
+        <Button variant="secondary" size="xs" onClick={() => setDialogOpen(true)}>
           New game
         </Button>
-        <Button tone="ghost" size="sm" disabled={over || !started} onClick={resign}>
+        <Button variant="ghost" size="xs" disabled={over || !started} onClick={resign}>
           Resign
         </Button>
-        <Button tone="ghost" size="sm" disabled={!started || over} onClick={takeback}>
+        <Button variant="ghost" size="xs" disabled={!started || over} onClick={takeback}>
           Takeback
         </Button>
       </div>
@@ -41,7 +41,7 @@ export const PlayExtras = ({ p }) => {
     <>
       <div className="flex items-center justify-between gap-3 border-t border-oq-08 pt-3">
         <span className="kol-helper-12 text-fg-64">SHOW HOW IT PICKS</span>
-        <ToggleSwitch
+        <Switch
           size="sm"
           checked={extras}
           onChange={setExtras}

@@ -50,6 +50,7 @@ const GATES = [
   ['dd-trigger', 'validate-dd-trigger.mjs'],
   ['skin-geometry', 'validate-skin-geometry.mjs'],
   ['colour-roles', 'validate-colour-roles.mjs'],
+  ['scheme-copies', 'generate-scheme-copies.mjs'],
   ['system', 'extract-system.mjs'],
   ['families', 'extract-families.mjs'],
   ['styles', 'extract-styles.mjs'],
@@ -71,7 +72,7 @@ const GATES = [
   ['app-pages', 'validate-app-pages.mjs'],
 ]
 
-const ARGS = { 'validate-colour-roles.mjs': ['--check'], 'extract-system.mjs': ['--check'], 'extract-families.mjs': ['--check'], 'extract-styles.mjs': ['--check'], 'sync-mdx-frontmatter.mjs': ['--check'], 'validate-retirements.mjs': ['--check'], 'extract-icon-cuts.mjs': ['--check'], 'validate-props.mjs': ['--check'], 'validate-dd-trigger.mjs': ['--check'], 'validate-skin-geometry.mjs': ['--check'], 'count-comments.mjs': ['--check'], 'scan-theme-unused.mjs': ['--check'], 'validate-shadows.mjs': ['--check'] }
+const ARGS = { 'validate-colour-roles.mjs': ['--check'], 'extract-system.mjs': ['--check'], 'extract-families.mjs': ['--check'], 'extract-styles.mjs': ['--check'], 'sync-mdx-frontmatter.mjs': ['--check'], 'validate-retirements.mjs': ['--check'], 'extract-icon-cuts.mjs': ['--check'], 'validate-props.mjs': ['--check'], 'validate-dd-trigger.mjs': ['--check'], 'validate-skin-geometry.mjs': ['--check'], 'count-comments.mjs': ['--check'], 'scan-theme-unused.mjs': ['--check'], 'validate-shadows.mjs': ['--check'], 'generate-scheme-copies.mjs': ['--check'] }
 
 const results = []
 for (const [name, file] of GATES) {

@@ -4,7 +4,7 @@ import { OriginPicker, Input } from '@kolkrabbi/kol-component'
 export const stage = 'hug'
 export const sizes = ['sm', '2xs', 'xs', 'md']
 
-export default function OriginPickerPreview({ size = 'sm' }) {
+export default function OriginPickerPreview({ size = 'xs' }) {
   const [v, setV] = useState([0.5, 0.5])
   const field = size === '2xs' ? 'xs' : size
   return (

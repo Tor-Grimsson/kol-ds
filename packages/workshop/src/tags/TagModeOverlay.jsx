@@ -80,7 +80,7 @@ const TagModeOverlay = () => {
             {hasFilters && (
               <>
                 <div className="flex items-center justify-between pl-5 min-[1600px]:pl-6">
-                  <Button tone="primary" size="sm" onClick={clearTags}>
+                  <Button variant="secondary" size="xs" onClick={clearTags}>
                     Clear filters
                   </Button>
                 </div>

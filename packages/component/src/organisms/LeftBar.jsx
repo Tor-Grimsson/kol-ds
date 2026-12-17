@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import Input from '../atoms/Input.jsx'
-import ButtonGroup from '../molecules/ButtonGroup.jsx'
+import SearchInput from '../molecules/SearchInput.jsx'
+import ToggleGroup from '../molecules/ToggleGroup.jsx'
 import NavRow from '../molecules/NavRow.jsx'
 import GlyphCell, { GlyphArt, LABELS, labelFill } from '../atoms/GlyphCell.jsx'
 import { RailResizeSplit } from '../utilities/RailResize.jsx'
@@ -31,7 +32,7 @@ const ICONS = {
 const iconOf = (p) => ICONS[`${p.kind}:${p.value ?? ''}`] ?? (p.kind === 'script' ? 'globe' : undefined)
 
 const searchField = (value, onChange, rest = {}) => (
-  <Input size="sm" iconLeft="search" placeholder="Search" aria-label="Search glyphs" value={value}
+  <SearchInput placeholder="Search" aria-label="Search glyphs" value={value}
     onChange={(e) => onChange(e.target.value)} className="w-full" {...rest} />
 )
 
@@ -42,7 +43,7 @@ export function EditBar({ list, tiles, params, pick, search, onSearch, view, onV
   return (
     <div className="flex h-full min-h-0 flex-col" data-left-bar="edit">
       <div className="flex shrink-0 justify-center pt-2" data-bar-part="choice">
-        <ButtonGroup layout="joined" variant="track" ariaLabel="What the bar shows" value={view} onChange={onView}
+        <ToggleGroup track className="w-full" ariaLabel="What the bar shows" value={view} onChange={onView}
           options={[{ value: 'grid', label: <IconLoader name="grid" size={16} />, ariaLabel: 'Grid' }, { value: 'list', label: <IconLoader name="rows" size={16} />, ariaLabel: 'List' }]} />
       </div>
       <div className="shrink-0 px-2 pt-2 pb-1 font-sans text-[12px] leading-4 font-[450] text-surface-on-primary" data-bar-part="title">{pickTitle(pick)}</div>
@@ -67,7 +68,7 @@ export function EditBar({ list, tiles, params, pick, search, onSearch, view, onV
 const Title = ({ children }) => <div className="px-4 pt-4 pb-1 font-sans text-[11px] leading-4 font-[450] text-(--kol-oq-48)" data-bar-group-title>{children}</div>
 
 const num = (label, value, set, rest = {}) => (
-  <Input size="sm" type="number" aria-label={label} prefix={label === 'Left side-bearing' ? 'L' : label === 'Right side-bearing' ? 'R' : 'W'} value={Math.round(value)}
+  <Input size="xs" type="number" aria-label={label} prefix={label === 'Left side-bearing' ? 'L' : label === 'Right side-bearing' ? 'R' : 'W'} value={Math.round(value)}
     onChange={(e) => { const v = Number(e.target.value); if (e.target.value !== '' && Number.isFinite(v)) set(v) }} className="min-w-0 flex-1" {...rest} />
 )
 function GlyphFoot({ glyph, nums, label, onLabel }) {
@@ -79,7 +80,7 @@ function GlyphFoot({ glyph, nums, label, onLabel }) {
       {nums && <div className="flex justify-center px-6">{num('Width', nums.width, nums.setWidth, { 'data-foot': 'width' })}</div>}
       <div className="flex h-6 items-center gap-2 px-2 text-surface-on-primary" data-foot="unicode"><span className="text-(--kol-oq-48)">Unicode</span>{glyph.unicode.toString(16).toUpperCase().padStart(4, '0')}</div>
       <div className="flex" data-foot="labels">
-        <ButtonGroup layout="joined" variant="track" ariaLabel="Colour label" className="w-full [&_.kol-tabs-tab]:px-0" value={label ?? 'none'} onChange={(v) => onLabel(v === 'none' ? null : v)}
+        <ToggleGroup track ariaLabel="Colour label" className="w-full [&_.kol-tabs-tab]:px-0" value={label ?? 'none'} onChange={(v) => onLabel(v === 'none' ? null : v)}
           options={[{ value: 'none', label: <IconLoader name="x" size={12} />, ariaLabel: 'No label' },
             ...LABELS.map((k) => ({ value: k, ariaLabel: k.replace('-', ' '), label: <span data-label-pick={k} className="block size-[11px] rounded-full" style={{ backgroundColor: labelFill(k) }} /> }))]} />
       </div>

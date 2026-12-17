@@ -64,7 +64,7 @@ The parts, by family.
 | Family | Parts (kolbox's name → KOL's) | Where | Batch |
 |---|---|---|---|
 | Type | kolbox's eleven steps → `kol-ui-title` … `kol-ui-meta` | kol-theme | 0 |
-| Controls | Toggle → `ToggleSwitch`, Checkbox → `ToggleCheckbox`, Button and IconButton → `Button` (`iconOnly`), SplitButton → `ButtonSplit`, IconGroup → `ButtonGroup layout="joined"`, Kbd and Keys → `Kbd`, `KbdKeys`, Link → `Link` (new), XYPad → `XYPad`, OriginPicker → `OriginPicker` (no variant) | kol-component | 1 to 3 |
+| Controls | Toggle → `Switch`, Checkbox → `Checkbox`, Button and IconButton → `Button` (`iconOnly`), SplitButton → `ButtonSplit`, IconGroup → `ButtonGroup layout="joined"`, Kbd and Keys → `Kbd`, `KbdKeys`, Link → `Link` (new), XYPad → `XYPad`, OriginPicker → `OriginPicker` (no variant) | kol-component | 1 to 3 |
 | Fields | Input → `Input`, Textarea → `Textarea`, Slider → `Slider`, LabeledControl → `LabeledControl`, PropertyRow → `FieldPair`, Tabs → `TabsRow`, AlignmentRow → `AlignmentGrid`, GroupLabel → `DividerLabel` (new) | kol-component | 2, 3 |
 | Floating | Menu → `Menu` (+ `MenuScroll`, new), Dropdown → `Dropdown`, DropdownStepper (new), Tooltip → `Tooltip`, Popover → `PopoverPanel` (its shell `ModalShell`, its layer `PopoverLayer`), Modal → `ModalDialog`, the confirm and the prompt → `ModalProvider`, Toast (new), AccountChip → `AccountMenu` | kol-component | 4 |
 | Color | ColorField → `SBSquare`, HueSlider → `HueStrip`, OpacitySlider → `AlphaStrip`, ColorWheel → `WheelTriangle`, SwatchGrid (new), SwatchStack → `SwatchStack`, FillRow → `ColorInputRow`, PopoverColor → `ColorPickerPopover` | kol-component | 2, 4, 5 |

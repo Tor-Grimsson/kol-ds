@@ -14,7 +14,7 @@ const GLYPH_TO_ICON = {
 
 const ToolbarButton = ({ label, onClick }) => {
   const { icon, label: ariaLabel } = GLYPH_TO_ICON[label]
-  return <Button tone="primary" size="sm" iconOnly={icon} onClick={onClick} aria-label={ariaLabel} />
+  return <Button variant="secondary" size="xs" iconOnly={icon} onClick={onClick} aria-label={ariaLabel} />
 }
 
 const ChessBoardWithSidebarContent = ({ className = '', onToggleFullscreen = null, isFullscreen = false }) => {

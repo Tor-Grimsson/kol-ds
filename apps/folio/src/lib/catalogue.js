@@ -21,15 +21,16 @@ const schoolYear = (date) => {
   return `${from}–${String(from + 1).slice(2)}`
 }
 
-const PUBLICATION = { mbl: 'Morgunblaðið', dv: 'DV', 'DV': 'DV' }
+const PUBLICATION = { hp: 'Harbour Post', nc: 'Norrhaven Courier' }
+const PUBLISHED = new RegExp(`^(${Object.keys(PUBLICATION).join('|')})\\b`, 'i')
 
 function schooling(doc) {
   const path = doc.id
-  if (/lhi-(LIS|KVI)|lhi-verkefni/.test(path)) return { key: 'hi-art-theory-2009', title: 'HÍ Art Theory — 2009–10' }
-  if (doc.code === 'ERA') return { key: 'lhi-design-erasmus', title: 'LHÍ Design — 2013–14', subtitle: 'Erasmus, Weißensee Berlin' }
-  if (/ritgerdir/.test(path)) return { key: 'lhi-fine-arts-2006', title: 'LHÍ Fine Arts — 2006–07' }
-  if (/fine-arts/.test(path)) return { key: 'lhi-fine-arts-2008', title: 'LHÍ Fine Arts — 2008–09' }
-  if (/ba-design/.test(path)) return { key: 'lhi-design-2014', title: 'LHÍ Design — 2014–15' }
+  if (/theory-/.test(path)) return { key: 'art-theory-2011', title: 'Saltmere Art Theory — 2011–12' }
+  if (doc.code === 'ERA') return { key: 'nca-design-exchange', title: 'NCA Design — 2017–18', subtitle: 'Exchange, Vossberg Academy' }
+  if (/essays/.test(path)) return { key: 'nca-fine-arts-2013', title: 'NCA Fine Arts — 2012–13' }
+  if (/fine-arts/.test(path)) return { key: 'nca-fine-arts-2015', title: 'NCA Fine Arts — 2014–15' }
+  if (/ba-design/.test(path)) return { key: 'nca-design-2019', title: 'NCA Design — 2018–19' }
   return { key: `schooling-${schoolYear(doc.date)}`, title: `Schooling — ${schoolYear(doc.date)}` }
 }
 
@@ -49,25 +50,25 @@ export function bookOf(doc) {
       return schooling(doc)
     case 'applications':
       if (s.startsWith('application-grant')) return { key: `grant-${year}`, title: `Grant applications — ${year}` }
-      if (s.startsWith('application-tsh-kraumur')) return { key: 'kraumur', title: 'Kraumur — Two Step Horror' }
-      if (/^stef-tsh|^registration-2011-is-stef/.test(s)) return { key: 'stef-2011', title: 'STEF — Two Step Horror, 2011' }
-      if (/lhi/.test(s)) return { key: 'lhi-application-2012', title: 'LHÍ Visual Communication — application, 2012' }
+      if (s.startsWith('application-tin-orchard-music-fund')) return { key: 'music-fund', title: 'Saltmere Music Fund — Tin Orchard' }
+      if (/^reg-tin|^registration-2015-is-composers-register/.test(s)) return { key: 'register-2015', title: 'Composers\' Register — Tin Orchard, 2015' }
+      if (/norrhaven-college/.test(s)) return { key: 'nca-application-2016', title: 'NCA Visual Communication — application, 2016' }
       if (doc.collection === 'opportunities') return { key: 'opportunities', title: 'Opportunities' }
       break
     case 'studio':
       if (doc.id.startsWith('pitch/')) return { key: 'pitch', title: 'Pitch' }
-      if (doc.id.startsWith('frumkvaedi-2024/')) return { key: 'frumkvaedi-2024', title: 'Frumkvæði — 2024' }
+      if (doc.id.startsWith('harbour-start-2025/')) return { key: 'harbour-start-2025', title: 'Harbour Start — 2025' }
       return { key: 'studio', title: 'The studio' }
     case 'work':
-      if (doc.code === 'LYR') return { key: 'lyrics', title: 'Lyrics — Two Step Horror' }
-      if (doc.code === 'NTS') return { key: 'notes', title: 'Notes — 2010–13' }
-      if (s.startsWith('write-prump')) return { key: 'prump-2009', title: 'Prump er ekki list — 2009' }
-      if (doc.code === 'INF') return { key: 'artwork-texts', title: 'Artwork texts — 2009–13' }
+      if (doc.code === 'LYR') return { key: 'lyrics', title: 'Lyrics — Tin Orchard' }
+      if (doc.code === 'NTS') return { key: 'notes', title: 'Notes — 2013–14' }
+      if (s.startsWith('write-salt-letters')) return { key: 'salt-letters-2013', title: 'Salt letters — 2013' }
+      if (doc.code === 'INF') return { key: 'artwork-texts', title: 'Artwork texts — 2014–16' }
       if (doc.code === 'PRT') return { key: 'portfolio', title: 'Portfolio' }
       if (doc.code === 'PRN') return { key: 'prints', title: 'Prints' }
-      if (doc.code === 'MUS') return { key: 'konsulat', title: 'Konsulat — 2016' }
-      if (s.startsWith('tsh-bio')) return { key: 'tsh-bio', title: 'Two Step Horror — bio, 2014' }
-      if (s.includes('papay-gyro-nights')) return { key: 'papay-2012', title: 'Papay Gyro Nights — 2012' }
+      if (doc.code === 'MUS') return { key: 'low-weather', title: 'Low Weather — 2019' }
+      if (s.startsWith('tin-bio')) return { key: 'tin-bio', title: 'Tin Orchard — bio, 2016' }
+      if (s.includes('driftlight-film-nights')) return { key: 'driftlight-2016', title: 'Driftlight Film Nights — 2016' }
       break
     case 'press': {
       const base = s.replace(/-0\d$/, '')
@@ -81,73 +82,16 @@ export function bookOf(doc) {
 }
 
 const CHAPTER = {
-  'open application': 'Open application',
-  'atvinnuumsókn form': 'Atvinnuumsókn — job application form',
-  'Ferilskra_VMST_snidmat_950290628': 'Ferilskrá — Vinnumálastofnun template',
-  '!cv freelance': 'Freelance',
-  '! ferilskrá': 'Ferilskrá',
-  '! ferilskrá english': 'Ferilskrá, English',
-  'cv 13.des': 'Art',
-  'CV last update (jan 2012) art': 'Art',
-  'CV last update (august 2012) art': 'Art',
-  'cv-art-2012': 'Art',
-  'CV - sept 2013': 'Art',
-  '!cv freelance (15.nov.12)': 'Freelance',
-  'cv 2015': 'Art',
-  'tór-grímsson-info': 'Info',
-  'tor-grimsson-cv': 'Designer',
-  'cv-2009-02': 'Art',
-  'cv-2012': 'Art',
-  'torg-about-2010-01': 'About', 'torg-about-2010-02': 'About', 'torg-bio-2010': 'Bio',
-  'bio text': 'Bio, capabilities',
-  'about-letter': 'About, letter', 'about-talk': 'About-me talk — Kynning 6.–7. mars', bio: 'Bio — Tór Grímsson',
-  Afangalysing_HO09: 'Áfangalýsing — LIS004G', Efnisaatlun_fyrirlestra_HO09: 'Efnisáætlun fyrirlestra — LIS004G',
-  Lestrarlisti_HO09: 'Lestrarlisti — LIS004G', Ritgeroarefni_HO09: 'Ritgerðarefni — LIS004G',
-  Kennsluaatlun_og_lesefni_namskeiosins: 'Kennsluáætlun og lesefni — LIS101G', 'íkanografía glósur': 'Íkanógrafía, glósur — LIS101G',
-  Fraedi_2009_dagskra: 'Fræði 2009, dagskrá — KVI101G', Thydingar_til_bradabirgoa: 'Þýðingar til bráðabirgða — KVI101G',
-  'glósur 1b': 'Glósur 1b — KVI101G', Thydingalisti_fyrir_prof: 'Þýðingalisti fyrir próf — KVI101G',
-  'Thydingalisti_fyrir_prof (endurunnið fyrir próf)': 'Þýðingalisti fyrir próf, endurunninn — KVI101G',
-  'Þýðingarlisti Íslenskaður': 'Þýðingalisti, íslenskaður — KVI101G', Greining2009: 'Greiningarverkefni — KVI101G',
-  'Amadeus - Milos Forman, Greiningarverkefni I': 'Amadeus, Miloš Forman — greiningarverkefni I',
-  'Marxísk myndgreining the french ambassadors': 'Marxísk myndgreining — The Ambassadors',
-  'Nam June Paik fadir video listarinnar': 'Nam June Paik, faðir vídeólistarinnar',
-  'Maya Deren - Ritual in transfigured time': 'Maya Deren — Ritual in Transfigured Time',
-  '"Tv-Selló" eftir Nam June Paik': '„TV-Selló“ eftir Nam June Paik',
-  'Paul McCarthy The black and white tapes': 'Paul McCarthy — The Black and White Tapes',
-  moti2: 'Letter of motivation, Weißensee', 'Letter of motivaton UDK': 'Letter of motivation, UdK', uppló: 'Uppló',
-  PeriodStudents: 'Confirmation of study period',
-  'catalogue-2009-is-en-lhi-fine-arts-graduation': 'Graduation catalogue',
-  'thesis-2009-02-is-ba-fine-arts-unheimlich': 'BA thesis — Unheimlich / Óhugnaður / Macabre',
-  'thesis-2014-is-ba-design-fagurfraedi-faranleikans': 'BA thesis — Fagurfræði fáránleikans',
-  'application-grant-small': 'Small grant', 'application-grant-large': 'Large grant', 'application-grant-2009-02': 'Grant',
-  'application-tsh-kraumur-2011-01': 'Application', 'application-tsh-kraumur-2011-02': 'Follow-up',
-  'stef-tsh-2011-02': 'STEF registration, draft', 'stef-tsh-2011-03': 'STEF registration',
-  'registration-2011-is-stef-two-step-horror': 'STEF registration, filed',
-  'application-lhi-2012': 'Letter to the admissions committee', 'application-2012-03-22-is-en-lhi-visual-communication': 'Application',
-  'application-invitation-crymo': 'Invitation — Gallerí Crymo, 2010', 'application-proposal-substrate': 'Proposal — While in their possession, 2010',
-  'application form': 'Application form',
-  'info-artwork-02': 'Artwork list', 'info-artwork-01': 'Artwork list', 'info-artwork-mbe-2012': 'M.B.E. — My Black Earth',
-  'info-artwork-mute-2012': 'Mute', 'info-opening-text-2013': 'Opening — Skyndreymi og táknvilla', 'info-artwork-video-rant': 'Video rant',
-  'write-prump-list': 'Prump er ekki list', 'write-prump-nyju-fotin': 'Nýju fötin', 'write-prump-fésarumræð': 'Fésarumræða',
-  'tsh-bio-en': 'Bio, English', 'tsh-bio-is': 'Bio, Icelandic', Konsulat: 'Invaders', 'konsulat-credit': 'Credits',
-  'ae-karolina': 'Karólína — project form, 2015', 'write-rant-myndlist': 'Rant — myndlist, 2010',
-  'programme-2012-02-papay-gyro-nights': 'Programme', 'poster-2012-02-papay-gyro-nights': 'Poster',
+  'application-tin-orchard-music-fund-2015-01': 'Application', 'application-tin-orchard-music-fund-2015-02': 'Follow-up',
+  'reg-tin-2015-01': 'Register, draft', 'reg-tin-2015-02': 'Register',
+  'registration-2015-is-composers-register-tin-orchard': 'Register, filed',
+  'tin-bio-en': 'Bio, English', 'tin-bio-is': 'Bio, Icelandic',
+  'application-grant-2014-small': 'Small grant', 'application-grant-2014-large': 'Large grant',
+  'poster-2016-09-driftlight-film-nights': 'Poster', 'programme-2016-09-driftlight-film-nights': 'Programme',
 }
 
 const PRESS = {
-  'press-olafur-ruv': 'RÚV Rás 2 — 700IS Hreindýraland, 2008',
-  'press-dv': 'DV — before the interview, 2010',
-  'press-interview-nuclear-bunker': 'Nuclear bunker selection — interview, 2011',
-  'press-magmart-interview': 'Magmart — interview on Mute, 2012',
-  'press-interview-tsh-bast-2012': 'Bast — Two Step Horror interview, 2012',
-  'press-svartval-en': 'Svartval — artist text, 2013',
-  'press-interview-2013-en-01': 'Fascinated by the Beauty in Darkness — interview, 2013',
-  'press-interview-2013-en-02': 'Fascinated by the Beauty in Darkness — interview, 2013',
-  'press-rant-2013-01': 'Rant — on music and art, 2013', 'press-rant-2013-02': 'Rant — on music and art, 2013',
-  'press-interview-straumur': 'Straumur — Two Step Horror interview, 2014',
-  'tsh-review-vb': 'Review — Two Step Horror, 2010',
-  'tsh-review-lrm': 'TPR Mag — Two Step Horror, Bad Sides and Rejects, 2012',
-  'comment-is-facebook-sigurbjorg-einisdottir': 'Facebook — Sigurbjörg Einisdóttir, comment',
+  'press-en-low-weather-review-quote': 'Low Weather — a review quote',
 }
 
 const part = (title) => /\((\d+)\)\s*$/.exec(title)?.[1]
@@ -156,7 +100,7 @@ export function pressTitle(doc) {
   const s = stem(doc)
   if (PRESS[s]) return PRESS[s]
   let t = doc.rawTitle.replace(/\s*\(\d+\)\s*$/, '')
-  t = t.replace(/^(mbl|dv)\b/i, (m) => PUBLICATION[m.toLowerCase()] ?? m)
+  t = t.replace(PUBLISHED, (m) => PUBLICATION[m.toLowerCase()] ?? m)
   const year = doc.date?.slice(0, 4)
   return year && !t.includes(year) ? `${t}, ${year}` : t
 }
@@ -202,7 +146,7 @@ export const SUBSHELVES = {
 export function subOf(doc) {
   if (doc.folder !== 'work') return null
   if (['WRI', 'NTS'].includes(doc.code)) return 'writing'
-  if (['LYR', 'MUS'].includes(doc.code) || stem(doc).startsWith('tsh-bio')) return 'lyrics'
+  if (['LYR', 'MUS'].includes(doc.code) || stem(doc).startsWith('tin-bio')) return 'lyrics'
   if (['PRT', 'PRN'].includes(doc.code)) return 'portfolio'
   return 'art-texts'
 }

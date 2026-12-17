@@ -92,7 +92,7 @@ export default function KindPreviewSet() {
                 <Preview row={row} />
               </div>
             </div>
-            <div><Button tone="outline" size="sm" onClick={() => setOpen(row)}>Open in overlay</Button></div>
+            <div><Button variant="outline" size="xs" onClick={() => setOpen(row)}>Open in overlay</Button></div>
           </li>
         ))}
       </ul>

@@ -12,8 +12,8 @@ body {
 }
 
 ::selection {
-  background-color: var(--kol-surface-on-primary);
-  color: var(--kol-surface-primary);
+  background-color: color-mix(in srgb, var(--kol-base-default-blue-546) 28%, transparent);
+  color: inherit;
 }
 .kol-select-accent::selection,
 .kol-select-accent ::selection {

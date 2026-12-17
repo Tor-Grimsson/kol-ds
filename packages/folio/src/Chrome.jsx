@@ -16,7 +16,7 @@ export function useKolboxScope() {
     const html = document.documentElement
     const was = html.getAttribute('data-theme-variant')
     if (style === 'kolbox') html.setAttribute('data-theme-variant', 'kolbox')
-    else html.removeAttribute('data-theme-variant')
+    else html.setAttribute('data-theme-variant', 'classic')
     return () => (was == null ? html.removeAttribute('data-theme-variant') : html.setAttribute('data-theme-variant', was))
   }, [style])
 }
@@ -54,7 +54,7 @@ export function LangToggle({ langs = [], lang, onLang, size = 18 }) {
   return (
     <span className="inline-flex items-center gap-2" role="group" aria-label="Language">
       {langs.map((l) => (
-        <Button size="sm" key={l} tone="ghost" iconOnly={FLAG[l] ?? 'globe'} iconSize={size} onClick={() => onLang(l)} aria-pressed={l === lang} title={l}
+        <Button size="xs" key={l} variant="ghost" iconOnly={FLAG[l] ?? 'globe'} iconSize={size} onClick={() => onLang(l)} aria-pressed={l === lang} title={l}
           className={`transition-opacity ${l === lang ? '' : 'opacity-40 hover:opacity-80'}`} />
       ))}
     </span>

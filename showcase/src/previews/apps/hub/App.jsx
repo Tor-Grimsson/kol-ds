@@ -79,7 +79,7 @@ export default function App() {
     { title: '1. Home', text: ['What you opened last and what you saved — RECENT and SAVED — one page, before you go looking.'], illustration: <Art name="home-01" /> },
     { title: '2. Tool', text: ['The work itself. Every app on the Hub brings its own; this one is a placeholder.'], illustration: <Art name="layers" /> },
     { title: '3. Keys', text: ['⌥1 is Home, then the rail in order. Comma opens Settings and closes it again. S shows every shortcut.'], illustration: <Art name="nav-settings" /> },
-    { title: 'Get started', actions: (close) => <Button tone="primary" size="md" onClick={() => { close(); navigate('/tool') }}>Open the tool</Button> },
+    { title: 'Get started', actions: (close) => <Button variant="secondary" size="xs" onClick={() => { close(); navigate('/tool') }}>Open the tool</Button> },
   ]
 
   return (

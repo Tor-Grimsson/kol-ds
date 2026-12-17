@@ -43,7 +43,7 @@ export function TagGraphPage() {
       <HomeDoc id="search-graph" />
       <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
         <LabeledControl label="Filter">
-          <Input size="sm" placeholder="tag or page" value={filter} onChange={(e) => setFilter(e.target.value)} />
+          <Input size="xs" placeholder="tag or page" value={filter} onChange={(e) => setFilter(e.target.value)} />
         </LabeledControl>
         <LabeledControl label="Show">
           <SettingsChipRow options={SHOW} selected={show} onToggle={toggleShow} />

@@ -7,7 +7,7 @@ export const sizes = ['tile', 'grid', 48]
 export default function SwatchTilePreview({ size = 'tile' }) {
   return (
     <div className="grid grid-cols-4 gap-6">
-      <SwatchTile hex="#FFCF33" name="Yellow 300" meta="--kol-color-yellow-300" size={size} anchor />
+      <SwatchTile hex="#FFE32E" name="Yellow" meta="--kol-palette-yellow" size={size} anchor />
     </div>
   )
 }

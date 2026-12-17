@@ -116,7 +116,7 @@ export default function StudioCreate({
   )
 
   const insert = (part) => onPlace ? (
-    <ActionButton chrome="inline" size="sm" icon="plus" label="Insert" onAction={(e) => { e?.stopPropagation(); onPlace(part) }} />
+    <ActionButton chrome="inline" size="xs" icon="plus" label="Insert" onAction={(e) => { e?.stopPropagation(); onPlace(part) }} />
   ) : undefined
   const [cols, setCols] = useState(null)
   const phoneRows = useMediaQuery('(max-width: 767px)')
@@ -145,7 +145,7 @@ export default function StudioCreate({
             <IconFrame
               name="edit"
               variant="nav"
-              size="md"
+              size="sm"
               iconSize={16}
               aria-label="Rename"
               onPointerDown={(e) => e.preventDefault()}

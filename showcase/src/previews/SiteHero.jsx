@@ -14,7 +14,7 @@ export default function SiteHeroPreview() {
       markTitle="Kolkrabbi"
       title="Kolkrabbi"
       tagline="A design studio rooted in craft and clarity."
-      actions={<Button tone="accent" size="md">Styleguide</Button>}
+      actions={<Button variant="accent" size="xs">Styleguide</Button>}
       minHeight="560px"
     />
   )

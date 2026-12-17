@@ -1910,6 +1910,7 @@
     ],
     "composes": [
       "CanvasZoomContext",
+      "RULER",
       "Tooltip",
       "Button"
     ]
@@ -1920,6 +1921,7 @@
     ],
     "composes": [
       "CanvasZoomContext",
+      "RULER",
       "Tooltip",
       "Button"
     ]
@@ -1930,6 +1932,7 @@
     ],
     "composes": [
       "CanvasZoomContext",
+      "RULER",
       "Tooltip",
       "Button"
     ]
@@ -1940,6 +1943,7 @@
     ],
     "composes": [
       "CanvasZoomContext",
+      "RULER",
       "Tooltip",
       "Button"
     ]
@@ -1950,6 +1954,7 @@
     ],
     "composes": [
       "CanvasZoomContext",
+      "RULER",
       "Tooltip",
       "Button"
     ]
@@ -1960,6 +1965,7 @@
     ],
     "composes": [
       "CanvasZoomContext",
+      "RULER",
       "Tooltip",
       "Button"
     ]
@@ -1970,6 +1976,7 @@
     ],
     "composes": [
       "CanvasZoomContext",
+      "RULER",
       "Tooltip",
       "Button"
     ]
@@ -1980,6 +1987,7 @@
     ],
     "composes": [
       "CanvasZoomContext",
+      "RULER",
       "Tooltip",
       "Button"
     ]
@@ -2016,6 +2024,7 @@
     ],
     "composes": [
       "CanvasZoomContext",
+      "RULER",
       "Tooltip",
       "Button"
     ]
@@ -2026,6 +2035,7 @@
     ],
     "composes": [
       "CanvasZoomContext",
+      "RULER",
       "Tooltip",
       "Button"
     ]

@@ -226,7 +226,7 @@ export default function App() {
   );
 
   return (
-    <PageShell mode="fixed" className="gap-10 [--kol-shell-page-wash:var(--kol-media-page-ground,var(--kol-surface-primary))]">
+    <PageShell mode="fixed" className="gap-10 [--kol-shell-page-wash:var(--kol-page-ground)]">
       <MediaLibrary
         variant="explorer"
         client={client}

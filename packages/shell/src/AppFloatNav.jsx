@@ -350,7 +350,7 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
     const shown = canH ? tabs.slice(0, -1).filter((t) => !isH || t.selected) : tabs
     const slot = (t) => (
       <Tooltip key={t.value} placement={top ? 'bottom' : 'top'} offset={12} label={t.label}>
-        <Button tone="ghost" iconOnly={t.icon} iconComponent={iconComponent} aria-label={t.label} pressed={t.selected} onClick={() => press(t.value)} />
+        <Button variant="ghost" iconOnly={t.icon} iconComponent={iconComponent} aria-label={t.label} pressed={t.selected} onClick={() => press(t.value)} />
       </Tooltip>
     )
     const order = main ? [...shown, main] : shown
@@ -369,7 +369,7 @@ function Transport({ items = [], sheetFor = {}, placement = 'bottom', collapsibl
         {shown.map(slot)}
         {main && (
           <button type="button" aria-label={isH ? 'Show transport controls' : 'Hide transport controls'} aria-expanded={!isH} onClick={toggleH} data-collapse-h=""
-            className="inline-flex h-9 w-4 shrink-0 items-center justify-center rounded-full text-oq-64 hover:text-oq-96 cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)]">
+            className="inline-flex h-9 w-4 shrink-0 items-center justify-center rounded-full text-oq-64 hover:text-oq-96 cursor-pointer kol-press">
             <IconLoader name={isH ? 'chevron-left' : 'chevron-right'} size="var(--kol-app-chev-sm)" />
           </button>
         )}
@@ -430,7 +430,7 @@ function TransportToolbar({ playing = false, time = 0, loop = false, loopLength 
       end={
         <>
           {onLoop && <ToolRailSlot icon="repeat" label="Loop" lit={loop} onClick={() => onLoop(!loop)} />}
-          {onLoop && <Input size="sm"
+          {onLoop && <Input size="xs"
             key={length}
             prefix="Loop /"
             aria-label="Loop length in seconds"

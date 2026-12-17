@@ -1,28 +1,13 @@
 /**
- * Kbd — A key cap for a shortcut. a key cap: one key or chord (↵, ⌘K, Esc) shown as an affordance.
- * Replaces the two hand-rolled <kbd> chips (SearchInput's shortcut hint and
- * the search modal footer) that had drifted apart (2026-09-30). A plate, so it
- * takes oq — never fg (icons-use-oq law).
+ * Kbd — A key to press, drawn as a small cap.
  *
- * aria-hidden by default: a cap is a hint beside a label, not the label.
- *
- * @param {'sm'|'md'} size  sm = inside a control (16px, helper-10) ·
- *                          md = beside helper-12 text (20px)
- * @param {string}    icon  kol-icons name drawn before the children — a key
- *                          with a symbol (↵ `corner-down-left`, ⌘ `command`)
- *                          is a GLYPH, never a typed character in the mono face.
- *                          It follows the cap: 10 in `sm`, 12 in `md` (2026-10-02 —
- *                          it was 12 in both, so in the small ⌘K cap the ⌘ outgrew the K)
- * ONE CAP, ITS LOOK THE THEME'S (plan-2026-11-29-one-set-fold W2): the plate, the ink, the gap, the type and the glyph's
- *                          line are `--kol-kbd-*` (kol-theme kol-components-atoms.css); the default theme leaves them
- *                          unset, `data-theme-variant="kolbox"` sets kolbox's (its canvas plate, mono 10 / 14 and 11 / 16,
- *                          no gap, a 1px glyph line).
- * @param {'default'|'kolbox'} variant  `kolbox` is accepted and does nothing (its branch is in `_tmp/2026-11-29-one-set-fold/`).
- * @param {boolean}   onAccent  on a lit accent row the cap takes the on-accent ink over a 15% wash of it.
- *
- * KbdKeys (a member of Kbd): a drawn shortcut ('⌘⇧S') split into one cap per key, each modifier its own and the rest
- * one key; ⌘ is the `command` glyph. `keys`, `size`, `onAccent`, `variant`, `className`.
+ * @param {ReactNode} children          the key
+ * @param {string}    [icon]            an icon in place of the key, or before it
+ * @param {'sm'|'md'} [size='md']       16 or 20 high
+ * @param {boolean}   [onAccent=false]  the look for a key on the accent color
+ * @param {string}    [className]       extra classes
  */
+import { Fragment } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
 const SIZE = {
@@ -31,8 +16,7 @@ const SIZE = {
 }
 const GLYPH = { sm: 10, md: 12 }
 
-export default function Kbd({ size = 'md', icon, variant, onAccent = false, className = '', children, accent, ...rest }) {
-  if (accent === 'secondary') rest['data-accent'] = accent
+export default function Kbd({ size = 'md', icon, variant, onAccent = false, className = '', children, ...rest }) {
   return (
     <kbd
       aria-hidden="true"
@@ -50,17 +34,33 @@ const keysOf = (s) => {
   const rest = String(s).slice(m.length)
   return [...m, ...(rest ? [rest] : [])]
 }
+const chordsOf = (s) => String(s).length > 1 && String(s).includes('+') ? String(s).split('+').map((k) => k.trim()) : null
 
 const KEY_ICON = { '⌘': 'command', '↵': 'corner-down-left' }
 
-export function KbdKeys({ keys, size, onAccent, variant, className = '' }) {
+/**
+ * KbdKeys — A whole shortcut, one cap for each key.
+ *
+ * @param {string}    keys              the whole shortcut, such as `⌘⇧S`, or keys pressed together with a `+`, such as `Ctrl+B`
+ * @param {'sm'|'md'} [size='md']       16 or 20 high
+ * @param {boolean}   [onAccent=false]  the look for keys on the accent color
+ * @param {string}    [className]       extra classes
+ */
+export function KbdKeys({ keys, size, onAccent, className = '' }) {
   return (
-    <span aria-hidden className={`inline-flex shrink-0 items-center gap-0.5 ${className}`} data-keys={keys}>
-      {keysOf(keys).map((k, i) => (
-        KEY_ICON[k]
-          ? <Kbd key={i} size={size} onAccent={onAccent} icon={KEY_ICON[k]} />
-          : <Kbd key={i} size={size} onAccent={onAccent}>{k}</Kbd>
-      ))}
+    <span aria-hidden className={`inline-flex shrink-0 items-center gap-1 ${className}`} data-keys={keys}>
+      {chordsOf(keys)
+        ? chordsOf(keys).map((k, i) => (
+          <Fragment key={i}>
+            {i > 0 && <span>+</span>}
+            <Kbd size={size} onAccent={onAccent}>{k}</Kbd>
+          </Fragment>
+        ))
+        : keysOf(keys).map((k, i) => (
+          KEY_ICON[k]
+            ? <Kbd key={i} size={size} onAccent={onAccent} icon={KEY_ICON[k]} />
+            : <Kbd key={i} size={size} onAccent={onAccent}>{k}</Kbd>
+        ))}
     </span>
   )
 }

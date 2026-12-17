@@ -104,8 +104,8 @@ function FileImages({ images, cover, back, editing, onImages, onCover, onBack })
                 <span className="truncate text-body">{label}</span>
                 {editing && (onCover || onBack) ? (
                   <span className="flex shrink-0 gap-1">
-                    {onCover && <Button size="xs" tone="primary" pressed={isCover} onClick={() => pickCover(img.src)} aria-label={`Use ${label} as cover`}>Cover</Button>}
-                    {onBack && <Button size="xs" tone="primary" pressed={isBack} onClick={() => pickBack(img.src)} aria-label={`Use ${label} as back`}>Back</Button>}
+                    {onCover && <Button size="xs" variant="secondary" pressed={isCover} onClick={() => pickCover(img.src)} aria-label={`Use ${label} as cover`}>Cover</Button>}
+                    {onBack && <Button size="xs" variant="secondary" pressed={isBack} onClick={() => pickBack(img.src)} aria-label={`Use ${label} as back`}>Back</Button>}
                   </span>
                 ) : role ? <span className="shrink-0 text-meta">{role}</span> : null}
               </figcaption>
@@ -155,7 +155,7 @@ function FileRailBody({ item, editing, onRenamed }) {
   const text = (v, cls = '') => <span className={`kol-mono-12 text-body ${cls}`.trim()}>{v}</span>
   const rows = [
     editName
-      ? { label: 'Name', align: 'fill', render: () => <Input size="sm" className="w-full" value={draftName} onChange={(e) => setDraftName(e.target.value)} onCommit={commitName} aria-label="Name" /> }
+      ? { label: 'Name', align: 'fill', render: () => <Input size="xs" className="w-full" value={draftName} onChange={(e) => setDraftName(e.target.value)} onCommit={commitName} aria-label="Name" /> }
       : { label: 'Name', text: true, value: text(name, 'truncate') },
     ...((editTags || draftTags.length > 0) ? [editTags
       ? { label: 'Tags', align: 'fill', render: () => (
@@ -165,7 +165,7 @@ function FileRailBody({ item, editing, onRenamed }) {
               {draftTags.map((t) => <Tag key={t} size="sm" hash={false} onRemove={() => setTags(draftTags.filter((x) => x !== t))}>{t}</Tag>)}
             </div>
           )}
-          <Input size="sm" className="w-full" placeholder="Add a tag" value={newTag} onChange={(e) => setNewTag(e.target.value)} onCommit={addTag} aria-label="Add a tag" />
+          <Input size="xs" className="w-full" placeholder="Add a tag" value={newTag} onChange={(e) => setNewTag(e.target.value)} onCommit={addTag} aria-label="Add a tag" />
         </div>
       ) }
       : { label: 'Tags', text: true, value: (
@@ -174,10 +174,10 @@ function FileRailBody({ item, editing, onRenamed }) {
         </span>
       ) }] : []),
     ...((editNote || draftNote.trim()) ? [editNote
-      ? { label: 'Note', align: 'fill', render: () => <Textarea size="sm" rows={3} value={draftNote} onChange={(e) => setDraftNote(e.target.value)} onBlur={commitNote} placeholder="Add a note" aria-label="Note" /> }
+      ? { label: 'Note', align: 'fill', render: () => <Textarea size="xs" rows={3} value={draftNote} onChange={(e) => setDraftNote(e.target.value)} onBlur={commitNote} placeholder="Add a note" aria-label="Note" /> }
       : { label: 'Note', text: true, value: text(draftNote.trim(), 'text-right') }] : []),
     ...((editing && onCover && !hasImages) ? [{ label: 'Cover', align: 'fill', render: () => (
-      <Button size="sm" tone="primary" onClick={async () => { const src = await pickImage(); if (src) onCover(src) }}>Upload image</Button>
+      <Button size="xs" variant="secondary" onClick={async () => { const src = await pickImage(); if (src) onCover(src) }}>Upload image</Button>
     ) }] : []),
   ]
   const detailSections = [
@@ -202,7 +202,7 @@ function fileRailFoot(item, ask, onClose, edit) {
   const { name, verbs, download } = item
   if (!(edit || download || verbs?.duplicate || verbs?.remove)) return undefined
   const verb = (icon, label, onClick) => (
-    <Tooltip label={label}><Button variant="nav" size="sm" iconOnly={icon} onClick={onClick} aria-label={label} /></Tooltip>
+    <Tooltip label={label}><Button variant="nav" size="xs" iconOnly={icon} onClick={onClick} aria-label={label} /></Tooltip>
   )
   return (
     <SettingsFooter>

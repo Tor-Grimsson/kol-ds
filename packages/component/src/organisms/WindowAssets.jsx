@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import ButtonGroup from '../molecules/ButtonGroup.jsx'
+import ToggleGroup from '../molecules/ToggleGroup.jsx'
 import MediaTile from '../molecules/MediaTile.jsx'
 import NavRow from '../molecules/NavRow.jsx'
 import WindowPane from './WindowPane.jsx'
@@ -54,7 +54,7 @@ export default function WindowAssets({ logos = [], onLogo, loadImages, onImage, 
   return (
     <WindowPane title="Assets" name="assets" onClose={onClose}>
       <section className="flex flex-col gap-2" data-assets-logos>
-        <Title actions={<ButtonGroup layout="joined" variant="icons" options={VIEWS.map(([v, icon, label]) => ({ icon, ariaLabel: label, pressed: view === v, onPress: () => setView(v) }))}/>}>Logos</Title>
+        <Title actions={<ToggleGroup ariaLabel="View" value={view} onChange={setView} options={VIEWS.map(([v, icon, label]) => ({ value: v, icon, ariaLabel: label }))}/>}>Logos</Title>
         {view === 'grid' ? (
           <div className="grid grid-cols-2 gap-2">
             {logos.map((l) => (

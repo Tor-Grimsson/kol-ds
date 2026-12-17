@@ -26,7 +26,7 @@ related:
 
 The basics every family uses: buttons, fields, menus, rails, windows, layout. A part two families share is Core.
 
-252 components, 235 pictured. Default on the left, Kolbox on the right.
+227 components, 210 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
@@ -51,7 +51,6 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | CodeBlock | its own preview |
 | CodeCell | its own preview |
 | CollectionTable | its own preview |
-| ColorField | its own preview |
 | ColorInputRow | its own preview |
 | ColorRamp | its own preview |
 | Combobox | its own preview |
@@ -65,14 +64,12 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | ConstructionUnitBlock | drawn in ConstructionForm's preview |
 | ContentCard | its own preview |
 | ContentCollection | its own preview |
-| ContentItem | its own preview |
 | ContentMedia | its own preview |
 | ContentRow | its own preview |
 | ContentText | its own preview |
 | ContextMenu | its own preview |
 | CopyButton | its own preview |
 | CropOverlay | no preview: editing chrome over a consumer photo layer — packages/design-editor runs it on real layers (2026-09-03 ruling) |
-| Delta | its own preview |
 | Divider | its own preview |
 | DividerLabel | its own preview |
 | Dropdown | its own preview |
@@ -97,8 +94,6 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | IconLoader | its own preview |
 | IconPlate | its own preview |
 | InTooltip | its own preview |
-| IndexRow | its own preview |
-| InlineAddRow | its own preview |
 | InputMode | its own preview |
 | Kbd | its own preview |
 | KbdKeys | drawn in Kbd's preview |
@@ -110,9 +105,7 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | LayerRow | its own preview |
 | LeftRail | no preview: the editor's Pages and Layers rail over the app's pages, layer tree, find and inserts; seen in kol-fxr's editor (2026-12-09) |
 | Link | its own preview |
-| LinkAddRow | its own preview |
 | LinkPreview | its own preview |
-| LoaderOverlay | its own preview |
 | Menu | its own preview |
 | MenuDatePicker | its own preview |
 | MenuDivider | drawn in Menu's preview |
@@ -162,13 +155,11 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | PanelShell | its own preview |
 | ParamBindDot | its own preview |
 | PasswordInput | its own preview |
-| Pill | its own preview |
 | PlaybackBar | its own preview |
 | PopoverLayer | drawn in PopoverPanel's preview |
 | PopoverPanel | its own preview |
 | ProfileCard | its own preview |
 | ProgressBar | its own preview |
-| PropertyInput | its own preview |
 | QuantityInput | its own preview |
 | QuickLookFrame | its own preview |
 | Rail | its own preview |
@@ -195,37 +186,25 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | RailStrokeLine | drawn in RailSections's preview |
 | RailTabs | drawn in Rail's preview |
 | RailTrigger | its own preview |
-| ReadingChapterNav | its own preview |
-| ReadingHighlight | its own preview |
-| ReadingNotes | its own preview |
-| ReadingSettings | its own preview |
 | ResizeHandle | its own preview |
 | RowMenuButton | no preview: renders only on a coarse-pointer device, inside a row or tile that has a context menu (MediaTile, ColumnBrowser, the media pages); nothing to show on a desktop preview (2026-09-23) |
 | SBSquare | drawn in ColorPickerPopover's preview |
 | SearchInput | its own preview |
 | SectionCardItem | its own preview |
 | SectionHeader | its own preview |
-| SectionLabel | its own preview |
 | SectionSplit | its own preview |
 | SectionText | its own preview |
 | SelectionOverlay | its own preview |
 | SettingsChoice | drawn in SettingsPanel's preview |
 | SettingsColophon | its own preview |
 | SettingsDisclosure | drawn in WindowGenerator's preview |
-| SettingsFieldMap | its own preview |
 | SettingsFooter | drawn in SettingsPanel's preview |
-| SettingsGrid | drawn in ModalDialog's preview |
-| SettingsLights | its own preview |
 | SettingsLinks | its own preview |
-| SettingsPoint | its own preview |
-| SettingsRamp | its own preview |
-| SettingsRampHead | drawn in SettingsRamp's preview |
 | SettingsRow | drawn in SettingsPanel's preview |
 | SettingsScaffold | its own preview |
 | SettingsSections | its own preview |
 | SettingsShortcuts | its own preview |
 | SettingsSwitch | drawn in SettingsPanel's preview |
-| ShapeDropdown | its own preview |
 | ShortcutsOverlay | its own preview |
 | SizeOrDownload | its own preview |
 | Slider | its own preview |
@@ -236,7 +215,6 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | SpecList | its own preview |
 | SpectrumControls | its own preview |
 | SpectrumGrid | its own preview |
-| SplitToolButton | its own preview |
 | StatusBar | its own preview |
 | StatusChip | its own preview |
 | Stepper | its own preview |
@@ -249,10 +227,8 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | SwatchTile | its own preview |
 | SwitcherTools | no preview: a portal into the RailSwitcher's tools slot: it draws only inside a switcher, in the switcher's own row (2026-12-09) |
 | Table | its own preview |
-| TableColumnSummary | its own preview |
 | Textarea | its own preview |
 | ThemeToggle | its own preview |
-| TiltBento | its own preview |
 | TiltCard | its own preview |
 | Toast | its own preview |
 | ToastHost | drawn in Toast's preview |
@@ -266,7 +242,6 @@ The basics every family uses: buttons, fields, menus, rails, windows, layout. A 
 | TreeRow | its own preview |
 | VariantsControl | its own preview |
 | VectorLoader | its own preview |
-| ViewToggle | its own preview |
 | WalkthroughPanel | its own preview |
 | WheelTriangle | drawn in WindowColor's preview |
 | WindowAssets | its own preview |
@@ -415,12 +390,6 @@ A full-screen CMS record editor.
 
 ![[../_assets/families/core/collection-table--default.png|320]] ![[../_assets/families/core/collection-table--kolbox.png|320]]
 
-## ColorField
-
-A color row with swatch, name and hex.
-
-![[../_assets/families/core/color-field--default.png|320]] ![[../_assets/families/core/color-field--kolbox.png|320]]
-
 ## ColorInputRow
 
 Swatch chip + `#` hex input row.
@@ -511,12 +480,6 @@ A grid or list of content items.
 
 ![[../_assets/families/core/content-collection--default.png|320]] ![[../_assets/families/core/content-collection--kolbox.png|320]]
 
-## ContentItem
-
-A card or a row by layout.
-
-![[../_assets/families/core/content-item--default.png|320]] ![[../_assets/families/core/content-item--kolbox.png|320]]
-
 ## ContentMedia
 
 The media slot of the content-card system.
@@ -552,12 +515,6 @@ Copy text to the clipboard.
 Crop handles over a photo layer.
 
 No preview: editing chrome over a consumer photo layer — packages/design-editor runs it on real layers (2026-09-03 ruling).
-
-## Delta
-
-A change against a previous value.
-
-![[../_assets/families/core/delta--default.png|320]] ![[../_assets/families/core/delta--kolbox.png|320]]
 
 ## Divider
 
@@ -705,18 +662,6 @@ A glyph's specimen plate.
 
 ![[../_assets/families/core/in-tooltip--default.png|320]] ![[../_assets/families/core/in-tooltip--kolbox.png|320]]
 
-## IndexRow
-
-One line of a dense index.
-
-![[../_assets/families/core/index-row--default.png|320]] ![[../_assets/families/core/index-row--kolbox.png|320]]
-
-## InlineAddRow
-
-An input row that adds an item.
-
-![[../_assets/families/core/inline-add-row--default.png|320]] ![[../_assets/families/core/inline-add-row--kolbox.png|320]]
-
 ## InputMode
 
 An Input with its mode menu.
@@ -787,23 +732,11 @@ A text action in the link color.
 
 ![[../_assets/families/core/link--default.png|320]] ![[../_assets/families/core/link--kolbox.png|320]]
 
-## LinkAddRow
-
-Add a named link.
-
-![[../_assets/families/core/link-add-row--default.png|320]] ![[../_assets/families/core/link-add-row--kolbox.png|320]]
-
 ## LinkPreview
 
 
 
 ![[../_assets/families/core/link-preview--default.png|320]] ![[../_assets/families/core/link-preview--kolbox.png|320]]
-
-## LoaderOverlay
-
-Mounts a loading curtain over everything, dead center.
-
-![[../_assets/families/core/loader-overlay--default.png|320]] ![[../_assets/families/core/loader-overlay--kolbox.png|320]]
 
 ## Menu
 
@@ -1115,12 +1048,6 @@ A password field with its reveal.
 
 ![[../_assets/families/core/password-input--default.png|320]] ![[../_assets/families/core/password-input--kolbox.png|320]]
 
-## Pill
-
-A static label chip.
-
-![[../_assets/families/core/pill--default.png|320]] ![[../_assets/families/core/pill--kolbox.png|320]]
-
 ## PlaybackBar
 
 Play and scrub media.
@@ -1152,12 +1079,6 @@ A digital name card.
 How far along something is.
 
 ![[../_assets/families/core/progress-bar--default.png|320]] ![[../_assets/families/core/progress-bar--kolbox.png|320]]
-
-## PropertyInput
-
-Stacked label + input for inspector-style property panels.
-
-![[../_assets/families/core/property-input--default.png|320]] ![[../_assets/families/core/property-input--kolbox.png|320]]
 
 ## QuantityInput
 
@@ -1347,30 +1268,6 @@ A corner button that opens the hidden rail.
 
 ![[../_assets/families/core/rail-trigger--default.png|320]] ![[../_assets/families/core/rail-trigger--kolbox.png|320]]
 
-## ReadingChapterNav
-
-The chapters either side, as two capsules.
-
-![[../_assets/families/core/reading-chapter-nav--default.png|320]] ![[../_assets/families/core/reading-chapter-nav--kolbox.png|320]]
-
-## ReadingHighlight
-
-A marked passage with its note marker.
-
-![[../_assets/families/core/reading-highlight--default.png|320]] ![[../_assets/families/core/reading-highlight--kolbox.png|320]]
-
-## ReadingNotes
-
-The selected highlight and its note.
-
-![[../_assets/families/core/reading-notes--default.png|320]] ![[../_assets/families/core/reading-notes--kolbox.png|320]]
-
-## ReadingSettings
-
-The controls for how the text is set.
-
-![[../_assets/families/core/reading-settings--default.png|320]] ![[../_assets/families/core/reading-settings--kolbox.png|320]]
-
 ## ResizeHandle
 
 
@@ -1408,12 +1305,6 @@ The card SectionCards is made of.
 A section's label row with the rule beneath.
 
 ![[../_assets/families/core/section-header--default.png|320]] ![[../_assets/families/core/section-header--kolbox.png|320]]
-
-## SectionLabel
-
-A section's name with its arrow.
-
-![[../_assets/families/core/section-label--default.png|320]] ![[../_assets/families/core/section-label--kolbox.png|320]]
 
 ## SectionSplit
 
@@ -1455,12 +1346,6 @@ Drawn in WindowGenerator's preview.
 
 ![[../_assets/families/core/window-generator--default.png|320]] ![[../_assets/families/core/window-generator--kolbox.png|320]]
 
-## SettingsFieldMap
-
-
-
-![[../_assets/families/core/settings-field-map--default.png|320]] ![[../_assets/families/core/settings-field-map--kolbox.png|320]]
-
 ## SettingsFooter
 
 Reset settings to their defaults.
@@ -1469,45 +1354,11 @@ Drawn in SettingsPanel's preview.
 
 ![[../_assets/families/core/settings-panel--default.png|320]] ![[../_assets/families/core/settings-panel--kolbox.png|320]]
 
-## SettingsGrid
-
-
-
-Drawn in ModalDialog's preview.
-
-![[../_assets/families/core/modal-dialog--default.png|320]] ![[../_assets/families/core/modal-dialog--kolbox.png|320]]
-
-## SettingsLights
-
-
-
-![[../_assets/families/core/settings-lights--default.png|320]] ![[../_assets/families/core/settings-lights--kolbox.png|320]]
-
 ## SettingsLinks
 
 The links block of a settings page.
 
 ![[../_assets/families/core/settings-links--default.png|320]] ![[../_assets/families/core/settings-links--kolbox.png|320]]
-
-## SettingsPoint
-
-
-
-![[../_assets/families/core/settings-point--default.png|320]] ![[../_assets/families/core/settings-point--kolbox.png|320]]
-
-## SettingsRamp
-
-
-
-![[../_assets/families/core/settings-ramp--default.png|320]] ![[../_assets/families/core/settings-ramp--kolbox.png|320]]
-
-## SettingsRampHead
-
-
-
-Drawn in SettingsRamp's preview.
-
-![[../_assets/families/core/settings-ramp--default.png|320]] ![[../_assets/families/core/settings-ramp--kolbox.png|320]]
 
 ## SettingsRow
 
@@ -1542,12 +1393,6 @@ An on/off setting.
 Drawn in SettingsPanel's preview.
 
 ![[../_assets/families/core/settings-panel--default.png|320]] ![[../_assets/families/core/settings-panel--kolbox.png|320]]
-
-## ShapeDropdown
-
-A tool button with a shape menu.
-
-![[../_assets/families/core/shape-dropdown--default.png|320]] ![[../_assets/families/core/shape-dropdown--kolbox.png|320]]
 
 ## ShortcutsOverlay
 
@@ -1608,12 +1453,6 @@ A hue strip over a saturation square.
 Every ramp by every stop.
 
 ![[../_assets/families/core/spectrum-grid--default.png|320]] ![[../_assets/families/core/spectrum-grid--kolbox.png|320]]
-
-## SplitToolButton
-
-A tool button with a variant menu.
-
-![[../_assets/families/core/split-tool-button--default.png|320]] ![[../_assets/families/core/split-tool-button--kolbox.png|320]]
 
 ## StatusBar
 
@@ -1689,12 +1528,6 @@ Data table.
 
 ![[../_assets/families/core/table--default.png|320]] ![[../_assets/families/core/table--kolbox.png|320]]
 
-## TableColumnSummary
-
-A result column's head with its summary.
-
-![[../_assets/families/core/table-column-summary--default.png|320]] ![[../_assets/families/core/table-column-summary--kolbox.png|320]]
-
 ## Textarea
 
 Multi-line text input.
@@ -1706,12 +1539,6 @@ Multi-line text input.
 Switch between light and dark.
 
 ![[../_assets/families/core/theme-toggle--default.png|320]] ![[../_assets/families/core/theme-toggle--kolbox.png|320]]
-
-## TiltBento
-
-A tilting media card for bento walls.
-
-![[../_assets/families/core/tilt-bento--default.png|320]] ![[../_assets/families/core/tilt-bento--kolbox.png|320]]
 
 ## TiltCard
 
@@ -1792,12 +1619,6 @@ A button opening a page's variant rows.
 Any SVG fetched by URL and inlined.
 
 ![[../_assets/families/core/vector-loader--default.png|320]] ![[../_assets/families/core/vector-loader--kolbox.png|320]]
-
-## ViewToggle
-
-Control for switching between view modes.
-
-![[../_assets/families/core/view-toggle--default.png|320]] ![[../_assets/families/core/view-toggle--kolbox.png|320]]
 
 ## WalkthroughPanel
 

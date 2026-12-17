@@ -33,7 +33,7 @@ export default function MobileFileRow({ src, glyph, folder = false, name, sub, s
         <span className="truncate text-[17px] leading-[21px] text-surface-on-primary" data-name>{name}</span>
         {sub && <span className="truncate text-[15px] leading-[18px] text-oq-64">{sub}</span>}
       </span>
-      {starred && <span className="shrink-0 text-(--kol-accent-secondary)"><IconLoader name="star-solid" size={24} /></span>}
+      {starred && <span className="shrink-0 text-(--kol-status-starred)"><IconLoader name="star-solid" size={24} /></span>}
     </button>
   )
 }

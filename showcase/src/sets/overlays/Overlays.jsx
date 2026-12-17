@@ -10,7 +10,7 @@ function Group({ title, ships, children }) {
 
 const SHOTS = ['tt-01', 'tt-02', 'tt-03', 'tt-06', 'tt-07'].map((n) => ({ url: `/samples/photos/${n}.jpg`, kind: 'image', alt: n }))
 
-const Open = ({ onClick, children }) => <Button tone="primary" size="md" onClick={onClick}>{children}</Button>
+const Open = ({ onClick, children }) => <Button variant="secondary" size="xs" onClick={onClick}>{children}</Button>
 
 function Dialogs() {
   const { prompt, confirm, alert } = useModal()
@@ -28,7 +28,7 @@ function Dialogs() {
       ))}
       <ModalDialog open={dialog != null} onClose={() => setDialog(null)} title="Filter by browser" variant={dialog ?? 'lift'}>
         <div className="flex flex-col gap-4 p-6">
-          <div className="flex gap-2"><Button tone="primary" size="md" onClick={() => setDialog(null)}>Apply filter</Button><Button tone="ghost" size="md" onClick={() => setDialog(null)}>Cancel</Button></div>
+          <div className="flex gap-2"><Button variant="secondary" size="xs" onClick={() => setDialog(null)}>Apply filter</Button><Button variant="ghost" size="xs" onClick={() => setDialog(null)}>Cancel</Button></div>
         </div>
       </ModalDialog>
     </>

@@ -4,7 +4,7 @@
 - **Category:** flat
 - **Family:** Editor
 - **Tags:** `family/editor` `used-by/kol-fxr`
-- **Real-world usages found:** 5 across 5 files in 1 apps
+- **Real-world usages found:** 6 across 5 files in 1 apps
 - **Weighted inbound:** 15★ across 5 edges — 5×3★
 - **Used in:** kol-fxr
 
@@ -14,8 +14,8 @@ Weighted, not counted: a 5★ dependent is a near-copy and breaks if this is rem
 
 | ★ | uses | file |
 |---|---|---|
+| 3 | 2 | `kol-fxr/src/editor/pages/Editor.jsx` |
 | 3 | 1 | `kol-fxr/src/deck/DeckScreen.jsx` |
-| 3 | 1 | `kol-fxr/src/editor/pages/Editor.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Labs.jsx` |
 | 3 | 1 | `kol-fxr/src/editor/pages/Morph.jsx` |
 | 3 | 1 | `kol-fxr/src/typelab/TypeScreen.jsx` |

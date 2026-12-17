@@ -23,8 +23,8 @@ export function examples({ variant = 'bar' }) {
     <div className="w-[560px] rounded-[var(--kol-radius-8)] border border-fg-08">
       <Slot name="foot" bar className="justify-end">
         <Slot as="span" name="count" className="kol-mono-12 text-fg-48 mr-auto">2 folders, 1 file, 9.3 MB</Slot>
-        <Button tone="ghost">Cancel</Button>
-        <Button tone="accent">Use</Button>
+        <Button variant="ghost">Cancel</Button>
+        <Button variant="accent">Use</Button>
       </Slot>
     </div>
   )

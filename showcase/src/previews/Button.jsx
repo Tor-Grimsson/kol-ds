@@ -27,5 +27,5 @@ export function examples({ variant = 'default', tone = 'default', size = 'md' })
 }
 
 export function Card() {
-  return <Button tone="primary">Button</Button>
+  return <Button variant="secondary">Button</Button>
 }

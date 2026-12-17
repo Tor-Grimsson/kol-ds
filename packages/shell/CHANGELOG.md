@@ -1,5 +1,17 @@
 # @kolkrabbi/kol-shell
 
+## 0.173.0 — 2026-12-17
+
+- `applyStyle`/`useStyle`: the word `default` is stamped as `data-theme-variant="classic"` (no attribute now draws kolbox). The Style choice reads Classic and Kolbox.
+- `SettingsAccount invites={false}` draws the profile rows alone.
+- `MenuBar`: ArrowLeft and ArrowRight walk the bar while a menu is open; its buttons keep their fill when hovered and open.
+- Its controls pass the new size names, the same heights as before. Needs kol-component 0.456.0 and kol-theme 0.297.0.
+- `DocsSite` titles read `--kol-font-family-sans-set`.
+- `MenuBar`'s lists are the KOL menu, with the theme's list and rows; `width` is the least width, with no default.
+- The search fields of `CatalogLibrary`, `DocsSite` and `PhoneScreens` are the one `SearchInput`.
+- Prop comments for `ToolRail`, `ZoomReadout`, `SelectionMeasure` and `Timecode`.
+- `ZoomReadout`'s buttons are drawn on kol-component's `ButtonBase`.
+
 ## 0.172.0 — 2026-12-16
 
 - **BREAKING:** `RailFloat` is no longer re-exported (kol-component retired it, plan-2026-12-16-minimized-ui 3.1); `RailHeader` stays. Needs kol-component unreleased.

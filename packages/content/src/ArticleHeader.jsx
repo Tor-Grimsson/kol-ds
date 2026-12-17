@@ -1,4 +1,4 @@
-import { Pill } from '@kolkrabbi/kol-component'
+import { Badge } from '@kolkrabbi/kol-component'
 import { Image } from '@kolkrabbi/kol-component'
 import AuthorLine from './AuthorLine.jsx'
 
@@ -26,12 +26,12 @@ import AuthorLine from './AuthorLine.jsx'
  * belongs. Three real capabilities were missing here, and only those crossed:
  * an author PHOTO (the twin hand-rolled an `<img>` because Avatar did initials
  * only — fixed in the atom, not here), a responsive-image `srcSet`, and the
- * smaller tag Pill on narrow viewports. The twin did that last one by rendering
+ * smaller tag Badge on narrow viewports. The twin did that last one by rendering
  * the whole tag row TWICE behind `lg:hidden`/`hidden lg:flex`; one row with a
  * `tagSize` prop replaces both copies.
  *
- * @param {string[]} tags         Pill labels; row hidden when empty
- * @param {'sm'|'md'|'lg'} [tagSize='md'] Pill size for the tag row
+ * @param {string[]} tags         Badge labels; row hidden when empty
+ * @param {'sm'|'md'|'lg'} [tagSize='md'] Badge size for the tag row
  * @param {string}   title        display title
  * @param {string}   authorName   author name (rendered in its authored case)
  * @param {string}   authorTitle  author role/title line
@@ -72,7 +72,7 @@ export default function ArticleHeader({
         {tags.length > 0 && (
           <div {...part('tags', 'flex flex-wrap items-center gap-2 pb-6')}>
             {tags.map((tag) => (
-              <Pill key={tag} variant="inverse" size={tagSize}>{tag}</Pill>
+              <Badge key={tag} variant="default" size={tagSize}>{tag}</Badge>
             ))}
           </div>
         )}

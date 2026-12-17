@@ -1,6 +1,6 @@
 {
   "name": "@kolkrabbi/kol-framework",
-  "version": "0.86.0",
+  "version": "0.90.0",
   "description": "Site shell and page layout",
   "license": "MIT",
   "type": "module",
@@ -10,14 +10,13 @@
     ".": "./src/index.js",
     "./vite": "./src/vite.js",
     "./src/*": "./src/*",
-    "./kol-framework.css": "./kol-framework.css",
-    "./kol-brand-color.css": "./kol-brand-color.css"
+    "./kol-framework.css": "./kol-framework.css"
   },
   "peerDependencies": {
-    "@kolkrabbi/kol-component": ">=0.416.0",
+    "@kolkrabbi/kol-component": ">=0.456.0",
     "@kolkrabbi/kol-icons": ">=0.68.0",
     "@kolkrabbi/kol-markdown": ">=0.2.0",
-    "@kolkrabbi/kol-theme": ">=0.290.0",
+    "@kolkrabbi/kol-theme": ">=0.297.0",
     "react": "^18.3.0 || ^19.0.0",
     "react-dom": "^18.3.0 || ^19.0.0",
     "react-router-dom": "^6.0.0 || ^7.0.0",

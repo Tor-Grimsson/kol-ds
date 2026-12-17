@@ -1,46 +1,29 @@
-
+import { useLayoutEffect, useRef } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 
+const grow = (ta) => {
+  if (ta && ta.scrollHeight > ta.clientHeight) ta.style.height = `${ta.scrollHeight + ta.offsetHeight - ta.clientHeight}px`
+}
+
 /**
- * Textarea — Multi-line text input. multi-line text atom built on the .kol-control shell with the
- * `--textarea` modifier (display: block).
+ * Textarea — A field for longer text, over several lines.
  *
- *   variant="filled" (default) — persistent solid bg
- *   variant="ghost"            — legacy alias, resolves to outline
- *   variant="outline"          — bordered, transparent bg
- *   ONE TEXTAREA, ITS LOOK THE THEME'S (plan-2026-11-29-one-set-fold W2): the fill, the line, the padding, the type
- *                                and how it resizes are `--kol-textarea-*` (kol-theme kol-components-atoms.css); the
- *                                default theme leaves them unset (the grip below), `data-theme-variant="kolbox"` sets
- *                                kolbox's (the field, the one edge, 8 by 4 in, mono 12 / 16, native vertical resize, no
- *                                grip). Its old
- *                                theme branch is in `_tmp/2026-11-29-one-set-fold/`.
- *   size="sm" / "md" (default) / "lg" — padding + type class
- *
- * Default rows = 3 (kept short — long content gets scrollbars instead of
- * dominating the panel). Resize is real (2026-07-08): native resize is
- * OFF (Firefox's built-in grip cannot be hidden any other way) and the
- * kol-icon-set-interface `resize-grip` icon IS the drag handle — corner drag,
- * min 120×40. One grip, every browser.
- *
- * The X-drag is container-clamped (2026-08-12, TextareaResizeClamp): the
- * width write caps at the parent's content width, so a drag can never
- * overflow the box the Textarea sits in. `axis` narrows the drag:
- *   axis="both" (default) — corner drag, clamped
- *   axis="y"              — height only; rail-mounted textareas have
- *                           nowhere meaningful to grow on X
- *
- * Controlled OR uncontrolled:
- *   - pass `value` + `onChange` for controlled,
- *   - pass `value` alone (no onChange) and we route through defaultValue.
- *
- * Pairs with `<Input>` for single-line.
+ * @param {string}              [value]             the text
+ * @param {Function}            [onChange]          called with the event on every key
+ * @param {string}              [placeholder]       the words shown while it is empty
+ * @param {'filled'|'outline'}  [variant='filled']  filled, or a border only
+ * @param {'xs'|'sm'|'md'|'lg'} [size='xs']         the text size and the spacing
+ * @param {number}              [rows=3]            how many lines it shows before it grows with the text
+ * @param {'both'|'y'}          [axis='both']       the directions its corner drags in
+ * @param {boolean}             [disabled=false]    cannot be changed
+ * @param {string}              [className]         extra classes
  */
 
 export default function Textarea({
   value,
   onChange,
   variant = 'filled',
-  size = 'md',
+  size = 'xs',
   rows,
   axis = 'both',
   placeholder,
@@ -49,6 +32,8 @@ export default function Textarea({
   ...props
 }) {
   const resolvedVariant = variant === 'ghost' ? 'outline' : variant
+  const ref = useRef(null)
+  useLayoutEffect(() => grow(ref.current), [value])
 
   const wrapperCls = [
     'kol-control',
@@ -67,6 +52,7 @@ export default function Textarea({
   return (
     <label className={wrapperCls} aria-disabled={disabled || undefined}>
       <textarea
+        ref={ref}
         {...valueProps}
         rows={rows ?? 3}
         placeholder={placeholder}
@@ -74,6 +60,7 @@ export default function Textarea({
         spellCheck={false}
         className="block w-full bg-transparent border-none outline-none text-auto"
         {...props}
+        onInput={(e) => { grow(e.currentTarget); props.onInput?.(e) }}
       />
       <span
         aria-hidden="true"
@@ -87,13 +74,12 @@ export default function Textarea({
           const startY = e.clientY
           const startW = shell.offsetWidth
           const startH = ta.offsetHeight
-          const parent = shell.parentElement
-          let maxW = Infinity
-          if (parent) {
-            const pcs = getComputedStyle(parent)
-            maxW = parent.clientWidth
-              - parseFloat(pcs.paddingLeft) - parseFloat(pcs.paddingRight)
-          }
+          let clip = shell.parentElement
+          while (clip && clip !== document.body && getComputedStyle(clip).overflowX === 'visible') clip = clip.parentElement
+          const right = clip && clip !== document.body
+            ? clip.getBoundingClientRect().left + clip.clientLeft + clip.clientWidth - parseFloat(getComputedStyle(clip).paddingRight)
+            : document.documentElement.clientWidth
+          const maxW = right - shell.getBoundingClientRect().left
           const move = (ev) => {
             if (axis !== 'y') {
               shell.style.width = `${Math.max(Math.min(startW + ev.clientX - startX, maxW), 120)}px`

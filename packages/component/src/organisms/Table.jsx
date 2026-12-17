@@ -1,29 +1,7 @@
 import { Fragment, useMemo, useState } from 'react'
 import { IconLoader } from '@kolkrabbi/kol-icons'
-import { INDICATOR } from '../hooks/glyphLadders.js'
 import FileTable from './FileTable.jsx'
 
-/**
- * Table — data table.
- * Styles: src/styles/kol-components-organisms.css.
- *
- * Variants:
- *   default — bordered, column dividers, header bg
- *   simple  — borderless, flush, no column dividers
- *   list    — the caller's own columns as a list of 48 rows (below); the file list is FileTable
- *   catalog — a catalogue: every row a link to its item, the caller's own cells (below)
- *
- * SORTING (2026-08-01): a column opts in with `sortable: true`. Clicking its
- * header cycles asc → desc → none, and the glyph says which. The header is a
- * real <button> inside the <th>, so it is keyboard-reachable and screen
- * readers get `aria-sort` on the cell. Uncontrolled by design — a table that
- * sorts itself needs no state from the page. Pass `sortValue(row)` when the
- * rendered cell is not what should be compared (a chip, a link, a date
- * string).
- *
- * `onOpen(row)` on default and simple: a click on a row opens it (a read-only CollectionTable's record,
- * plan-2026-12-13-chess-ui-match 5.1); the row takes the pointer cursor.
- */
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' })
 
 const WIDTHS = {
@@ -31,17 +9,18 @@ const WIDTHS = {
   column: '',
 }
 
-const TableDefault = ({ caption, columns, rows, variant = 'default', className = '', width = 'panel', rowClassName, compact = false, lastRule = false, onOpen }) => {
-  const [sort, setSort] = useState({ key: null, dir: null })
+const TableDefault = ({ caption, columns, rows, footer, variant = 'default', className = '', width = 'panel', rowClassName, size = 'sm', compact = false, lastRule = false, onOpen, sort: heldKey, dir: heldDir = 'desc', onSort }) => {
+  const [own, setOwn] = useState({ key: null, dir: null })
+  const sort = onSort ? { key: heldKey ?? null, dir: heldKey != null ? heldDir : null } : own
 
-  const cycle = (key) =>
-    setSort((prev) =>
+  const cycle = (key) => onSort ? onSort(key) :
+    setOwn((prev) =>
       prev.key !== key ? { key, dir: 'asc' }
       : prev.dir === 'asc' ? { key, dir: 'desc' }
       : { key: null, dir: null })
 
   const sorted = useMemo(() => {
-    if (!sort.key || !sort.dir) return rows
+    if (onSort || !sort.key || !sort.dir) return rows
     const col = columns.find((c) => c.accessor === sort.key)
     if (!col) return rows
     const val = (r) => (col.sortValue ? col.sortValue(r) : r[col.accessor])
@@ -51,10 +30,10 @@ const TableDefault = ({ caption, columns, rows, variant = 'default', className =
       if (typeof x === 'number' && typeof y === 'number') return (x - y) * sign
       return collator.compare(String(x ?? ''), String(y ?? '')) * sign
     })
-  }, [rows, columns, sort])
+  }, [rows, columns, sort, onSort])
 
   const variantClass = variant === 'simple' ? 'kol-table--simple' : ''
-  const wrapperClass = ['kol-table-wrapper', variantClass, lastRule && 'kol-table--last-rule', compact && 'kol-table--compact', WIDTHS[width] ?? WIDTHS.panel, className].filter(Boolean).join(' ')
+  const wrapperClass = ['kol-table-wrapper', variantClass, lastRule && 'kol-table--last-rule', size === 'md' && 'kol-table--md', compact && 'kol-table--compact', WIDTHS[width] ?? WIDTHS.panel, className].filter(Boolean).join(' ')
   return (
   <div className={wrapperClass}>
     <table className="kol-table">
@@ -76,11 +55,7 @@ const TableDefault = ({ caption, columns, rows, variant = 'default', className =
                   onClick={() => cycle(column.accessor)}
                 >
                   {column.header}
-                  <IconLoader
-                    name={sort.key === column.accessor && sort.dir === 'desc' ? 'chevron-down' : 'chevron-up'}
-                    size={INDICATOR.sm}
-                    className={sort.key === column.accessor ? 'opacity-100' : 'opacity-0 group-hover:opacity-40'}
-                  />
+                  <IconLoader name={sort.key !== column.accessor ? 'arrows-vertical' : sort.dir === 'asc' ? 'arrow-up' : 'arrow-down'} size={16} />
                 </button>
               ) : (
                 column.header
@@ -100,6 +75,15 @@ const TableDefault = ({ caption, columns, rows, variant = 'default', className =
           </tr>
         ))}
       </tbody>
+      {footer ? (
+        <tfoot className="kol-table-tfoot">
+          <tr className="kol-table-row">
+            {columns.map((column) => (
+              <td key={column.accessor} className={column.wrap ? 'kol-table-cell-text kol-table-cell-text--wrap' : 'kol-table-cell-text'} style={column.style}>{footer[column.accessor]}</td>
+            ))}
+          </tr>
+        </tfoot>
+      ) : null}
     </table>
   </div>
   )
@@ -138,6 +122,28 @@ function TableList({ columns = [], rows = [], rowKey = (r) => r.id, onOpen, rowH
   )
 }
 
+/**
+ * Table — Rows and columns of data; a column can sort the rows.
+ *
+ * @param {Array}                                          columns              `{ header, accessor, render, sortable, sortValue, wrap, style }` for each column
+ * @param {Array}                                          rows                 one object per row, read by each column's `accessor`
+ * @param {'default'|'simple'|'list'|'catalog'|'files'}    [variant='default']  `default` with lines and a header fill, `simple` with neither, `list` a row of 48 per item, `catalog` every row a link, `files` the file list
+ * @param {Object}                                         [footer]             a last row read by each column's `accessor`, such as a total
+ * @param {string}                                         [caption]            what the table holds, for screen readers
+ * @param {'panel'|'column'}                               [width='panel']      as wide as a panel, or as its column
+ * @param {'sm'|'md'}                                      [size='sm']          `default` and `simple`: the cells' text, the control text of that size
+ * @param {boolean}                                        [compact=false]      shorter rows, and the `sm` text at every size
+ * @param {boolean}                                        [lastRule=false]     a line under the last row
+ * @param {Function}                                       [onOpen]             `(row) => void`; a row is pressed
+ * @param {Function}                                       [rowClassName]       `(row, index) => string`, classes for a row
+ * @param {Function}                                       [rowKey]             `list` and `catalog`: `(row) => key`
+ * @param {Function}                                       [rowHref]            `list` and `catalog`: `(row) => address`; the row is a link
+ * @param {ElementType}                                    [linkComponent]      `list` and `catalog`: a router's Link
+ * @param {string}                                         [sort]               the column sorted by: its `sortKey` in `list` and `catalog`, its `accessor` in the others
+ * @param {'asc'|'desc'}                                   [dir='desc']         the direction
+ * @param {Function}                                       [onSort]             `(key) => void`; set, you hold the sort and pass the rows sorted
+ * @param {string}                                         [className]          extra classes
+ */
 const Table = (props) => {
   if (props.variant === 'files') return <FileTable {...props} />
   if (props.variant === 'catalog') return <TableList {...props} />

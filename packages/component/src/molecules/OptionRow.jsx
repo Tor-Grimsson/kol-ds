@@ -1,7 +1,7 @@
 /**
  * OptionRow — One row in a list you move through. one row in a list you move through: the search modal's results, a browser's rows, a
  * dropdown's options. Lifted out of ShellSearchOverlay (2026-09-30), where it was hand-rolled next to
- * DropdownTagFilter's, FieldRow's and ColumnBrowser's own — four rows for one job.
+ * MultiSelect's, FieldRow's and ColumnBrowser's own — four rows for one job.
  *
  * The box is the control's: `min-h` on the --kol-ctl-* ramp (22 · 24 · 32 · 40) with a 1px
  * transparent ring, so a row lines up with the field or button beside it at the same size.
@@ -19,7 +19,7 @@
  * @param {string}    icon     kol-icons name, drawn in oq (icons-use-oq law)
  * @param {ReactNode} leading  anything else in the icon column (a check, a thumb) — wins over icon; hidden from a screen
  *                             reader unless `leadingLabelled`
- * @param {boolean}   leadingLabelled `leading` holds a control or a named mark (a ToggleCheckbox, a layer's named mark): it
+ * @param {boolean}   leadingLabelled `leading` holds a control or a named mark (a Checkbox, a layer's named mark): it
  *                             stays in the accessibility tree (OptionRowLeadingReachable, kol-fxr 2026-12-03)
  * @param {number}    height   a row off the ramp, its whole height in px, border inside it, no vertical padding: 28 (the
  *                             type lab's layer rows), 56 (the media picker's phone list, a 40 picture as `leading`), 24
@@ -49,16 +49,16 @@
  */
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { glyphSize } from '../hooks/glyphLadders.js'
+import ButtonBase from '../atoms/ButtonBase.jsx'
 
 export const ROW_HEIGHT = {
-  xs: 'min-h-[var(--kol-option-row-h-xs,var(--kol-size-xs))] py-0.5',
+  xs: 'min-h-[var(--kol-option-row-h-xs,var(--kol-ctl-xs))] py-[3px]',
   sm: 'min-h-[var(--kol-ctl-sm)] py-[3px]',
   md: 'min-h-[var(--kol-option-row-h-md,var(--kol-ctl-md))] py-[var(--kol-option-row-py-md,0.375rem)]',
   lg: 'min-h-[var(--kol-ctl-lg)] py-[var(--kol-option-row-py-lg,10px)]',
 }
 export const ROW_TYPE = { xs: 'kol-mono-12', sm: 'kol-mono-12', md: 'kol-mono-14', lg: 'kol-mono-14' }
 
-const TONE = 'bg-[var(--kol-option-row-hover-bg,var(--kol-tone-bg,var(--kol-surface-secondary)))]'
 export const ROW_FILL = {
   selected: 'bg-[var(--kol-option-row-selected-bg,var(--kol-tone-pressed-bg,var(--kol-surface-on-primary)))] text-[var(--kol-option-row-selected-fg,var(--kol-tone-pressed-fg,var(--kol-surface-primary)))]',
   active: 'bg-[var(--kol-option-row-active-bg,var(--kol-tone-bg,var(--kol-surface-secondary)))] text-fg',
@@ -66,7 +66,7 @@ export const ROW_FILL = {
 }
 
 export default function OptionRow({
-  as: Tag = 'div',
+  as = 'div',
   size = 'md',
   type,
   active = false,
@@ -89,10 +89,12 @@ export default function OptionRow({
 }) {
   const state = disabled ? 'text-strong opacity-[var(--kol-opacity-disabled)]'
     : selected ? ROW_FILL.selected : active ? ROW_FILL.active : trail ? ROW_FILL.trail
-    : `${muted ? 'text-[var(--kol-option-row-muted,var(--kol-fg-48))]' : 'text-[var(--kol-option-row-ink,var(--kol-fg-80))]'}${hover ? ` hover:${TONE}` : ''}`
+    : `${muted ? 'text-[var(--kol-option-row-muted,var(--kol-fg-48))]' : 'text-[var(--kol-option-row-ink,var(--kol-fg-80))]'}`
   const lead = leading ?? (icon && <IconLoader name={icon} size={glyphSize(size)} />)
   return (
-    <Tag
+    <ButtonBase
+      as={as === 'button' ? undefined : as}
+      hover={hover && !disabled && !selected && !active && !trail}
       className={`kol-option-row kol-option-row--${size} flex items-center gap-2 px-[var(--kol-option-row-px,16px)] border border-transparent ${height ? '' : ROW_HEIGHT[size] ?? ROW_HEIGHT.md} rounded-[var(--kol-radius-4)] ${disabled ? 'cursor-not-allowed' : 'cursor-pointer'} text-left ${type ?? `kol-option-row-type${size === 'md' || size === 'lg' ? ' kol-option-row-type--14' : ''}`} transition-colors ${state} ${className}`.trim()}
       {...rest}
       style={height ? { height, ...rest.style } : rest.style}
@@ -108,6 +110,6 @@ export default function OptionRow({
         {hint && <span className={`kol-option-row-hint ml-auto truncate${selected ? ' opacity-60' : ' text-[var(--kol-option-row-hint-ink,var(--kol-fg-48))]'}`}>{hint}</span>}
       </span>
       {trailing && <span className="flex shrink-0 items-center">{trailing}</span>}
-    </Tag>
+    </ButtonBase>
   )
 }

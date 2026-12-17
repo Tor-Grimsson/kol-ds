@@ -14,7 +14,7 @@ export default function AnimatedTitlePreview() {
         title="Words fly in <br /> one <b>by</b> one"
         containerClass="kol-sans-display-02 text-emphasis text-center"
       />
-      <Button size="sm" onClick={() => setRun((n) => n + 1)}>Replay</Button>
+      <Button size="xs" onClick={() => setRun((n) => n + 1)}>Replay</Button>
     </div>
   )
 }

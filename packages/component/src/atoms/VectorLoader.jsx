@@ -1,23 +1,12 @@
 import { useState, useEffect } from 'react'
 
 /**
- * VectorLoader — Any SVG fetched by URL and inlined. ANY SVG by URL, fetched and INLINED so `currentColor` theming works (`Logomark` until kol-component
- * 0.308.0 — user 2026-10-28: "Logomark is the loader Im talking about, it just has a terrible name"; the old name
- * stays an alias on the retirements ledger). `src` is the URL; `svgUrl` is the old prop and still works. Pair it
- * with a path export — `@kolkrabbi/kol-identity/svg/kolkrabbi/kolkrabbi-wordmark.svg?url` — or any file of your own.
- * Fetches and inlines so currentColor theming works: an
- * <img> renders a currentColor mark black in dark mode (invisible). Ported
- * verbatim from the kol-mirror cut (module-level cache; async resolve even on
- * cache hit — sync setState in an effect cascades renders).
+ * VectorLoader — Draws any SVG file by its address, in the color of the text around it.
  *
- * The fetched markup is SANITIZED before injection — `<style>`/`<script>`
- * stripped, `on*` attributes dropped (LogomarkInlineStyleLeak, kol-chess
- * 2026-09-01). An SVG *document* may legitimately carry its own `<style>` — a
- * theme-aware favicon does — but once inlined, that `<style>` is
- * DOCUMENT-GLOBAL: kol-chess pointed `svgUrl` at its favicon and every <svg>
- * in the app took OS-keyed ink and ignored `data-theme`, presenting two
- * packages away as "the theme toggle is broken". A mark that needs its own
- * styling inlines it as attributes, not a stylesheet.
+ * @param {string}  src          the address of the SVG
+ * @param {string}  [svgUrl]     the old name of `src`
+ * @param {number}  [size=20]    its width and height
+ * @param {string}  [className]  extra classes
  */
 
 const svgCache = new Map()

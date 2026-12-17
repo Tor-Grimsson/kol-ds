@@ -40,8 +40,8 @@ export function RailForms({ rows = [], active = -1, onSelect, onMove, onDuplicat
   return (
     <LabeledControlSection variant="editor" label="Forms">
       <StepList variant="labs" items={items} activeIndex={active} onSelect={onSelect} onMove={onMove} />
-      {onAdd && <Button tone="primary" iconLeft="plus" className="w-full" onClick={onAdd}>Add form</Button>}
-      {onEdit && <Button tone="primary" className="w-full" aria-label={EDIT_FORMS_TIP} onClick={onEdit}>Edit forms on canvas</Button>}
+      {onAdd && <Button variant="secondary" iconLeft="plus" className="w-full" onClick={onAdd}>Add form</Button>}
+      {onEdit && <Button variant="secondary" className="w-full" aria-label={EDIT_FORMS_TIP} onClick={onEdit}>Edit forms on canvas</Button>}
       {selected && (
         <div className="flex flex-col gap-2 pt-1">
           <span className={`${SECTION} text-surface-on-primary`}>Selected form</span>
@@ -57,12 +57,12 @@ export function RailForms({ rows = [], active = -1, onSelect, onMove, onDuplicat
       )}
       <span className={`pt-1 ${LABEL} text-oq-64`}>Randomize forms</span>
       <ButtonGroup layout="grid">
-        <Button tone="primary" onClick={rolls.color}>Color</Button>
-        <Button tone="primary" onClick={rolls.transform}>Transform</Button>
-        <Button tone="primary" onClick={rolls.scale}>Scale</Button>
-        <Button tone="primary" onClick={rolls.animation}>Animation</Button>
+        <Button variant="secondary" onClick={rolls.color}>Color</Button>
+        <Button variant="secondary" onClick={rolls.transform}>Transform</Button>
+        <Button variant="secondary" onClick={rolls.scale}>Scale</Button>
+        <Button variant="secondary" onClick={rolls.animation}>Animation</Button>
       </ButtonGroup>
-      <Button tone="primary" className="w-full" onClick={rolls.rearrange}>Rearrange</Button>
+      <Button variant="secondary" className="w-full" onClick={rolls.rearrange}>Rearrange</Button>
     </LabeledControlSection>
   )
 }
@@ -74,11 +74,11 @@ export function RailCameraPoses({ slots = [null, null, null], poses = true, onSa
         const tip = s ? 'Recall pose (shift-click = overwrite)' : 'Save pose'
         return (
           <Tooltip key={i} label={tip}>
-            <Button tone="ghost" pressed={!!s} aria-label={tip} onClick={(e) => ((e.shiftKey || !s) ? onSave?.(i) : onRecall?.(i))}>{i + 1}</Button>
+            <Button variant="ghost" pressed={!!s} aria-label={tip} onClick={(e) => ((e.shiftKey || !s) ? onSave?.(i) : onRecall?.(i))}>{i + 1}</Button>
           </Tooltip>
         )
       })}
-      <Button tone="primary" className="ml-auto" onClick={onReset}>Reset</Button>
+      <Button variant="secondary" className="ml-auto" onClick={onReset}>Reset</Button>
     </div>
   )
   return header ? <LabeledControlSection variant="editor" label="Camera">{row}</LabeledControlSection> : <LabeledControlSection variant="editor">{row}</LabeledControlSection>

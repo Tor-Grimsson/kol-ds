@@ -4,7 +4,7 @@ import ContentText from './ContentText.jsx'
 import { useAppItem } from './AppItem.jsx'
 import { toneClass } from '../utilities/tone.js'
 import Button from '../atoms/Button.jsx'
-import IconToggle from '../atoms/IconToggle.jsx'
+import Toggle from '../atoms/Toggle.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
 
@@ -384,12 +384,11 @@ export const fileAgo = (t) => {
 }
 export const fileDay = (t) => (t ? new Date(t).toISOString().slice(0, 10) : '')
 
-function ContentCardRecord({ file, media, meta, onOpen, onSelect, selected = false, ratio, fit = 'contain', onDownload, onStar, onSettings, onRemove, onMenu, accent }) {
+function ContentCardRecord({ file, media, meta, onOpen, onSelect, selected = false, ratio, fit = 'contain', onDownload, onStar, onSettings, onRemove, onMenu }) {
   const stop = (fn) => (e) => { e.stopPropagation(); fn(file, e) }
   const src = file.coverSvg ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(file.coverSvg)}` : file.thumb
   return (
     <div
-      data-accent={accent === 'secondary' ? accent : undefined}
       role="listitem"
       tabIndex={0}
       aria-label={file.name}
@@ -415,7 +414,7 @@ function ContentCardRecord({ file, media, meta, onOpen, onSelect, selected = fal
         )}
         <span className="absolute top-4 right-4 flex gap-1">
           {onDownload && <Tooltip label="Download"><Button iconOnly="download" aria-label="Download" onClick={stop(onDownload)} onDoubleClick={(e) => e.stopPropagation()} className="kol-content-card-on-panel size-6!" /></Tooltip>}
-          {onStar && <IconToggle icon="star" iconOn="star-solid" label="Star" title={file.starred ? 'Unstar' : 'Star'} tone="accent" accent="secondary" pressed={!!file.starred} onChange={() => onStar(file)} onDoubleClick={(e) => e.stopPropagation()} className={`kol-content-card-on-panel ${file.starred ? '' : 'invisible group-hover:visible group-focus-within:visible group-data-selected:visible [@media(hover:none)]:visible'}`} data-file-star />}
+          {onStar && <Toggle plain icon="star" iconOn="star-solid" label="Star" title={file.starred ? 'Unstar' : 'Star'} tone="starred" pressed={!!file.starred} onChange={() => onStar(file)} onDoubleClick={(e) => e.stopPropagation()} className={`kol-content-card-on-panel ${file.starred ? '' : 'invisible group-hover:visible group-focus-within:visible group-data-selected:visible [@media(hover:none)]:visible'}`} data-file-star />}
         </span>
       </div>
       <div className={`kol-content-card-foot flex h-[59px] shrink-0 items-center gap-3 border-t px-4 py-3 ${ratio ? 'absolute inset-x-0 bottom-0 bg-inherit' : ''}`}>

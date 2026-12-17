@@ -1,0 +1,39 @@
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { SECTIONS, hrefOf, laterIn, pagesIn } from './catalog.js'
+import ComponentPage from './ComponentPage.jsx'
+import EmptyPage from './EmptyPage.jsx'
+import Home from './Home.jsx'
+import SectionPage from './SectionPage.jsx'
+import Shell from './Shell.jsx'
+import StatesPage from './StatesPage.jsx'
+import BlockPage from './blocks/BlockPage.jsx'
+import BlockView from './blocks/BlockView.jsx'
+import DarkMode from './pages/DarkMode.jsx'
+import Figma from './pages/Figma.jsx'
+import Installation from './pages/Installation.jsx'
+import Skills from './pages/Skills.jsx'
+import ThemePage from './pages/ThemePage.jsx'
+import TypePage from './pages/TypePage.jsx'
+
+const OWN = { States: StatesPage, Installation, 'Dark mode': DarkMode, Skills, Figma }
+const LANDING = { theme: ThemePage, type: TypePage }
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/view/:slug" element={<BlockView />} />
+      <Route element={<Shell />}>
+        <Route path="/" element={<Home />} />
+        {SECTIONS.map((s) => {
+          const Landing = LANDING[s.id]
+          return <Route key={s.id} path={s.path} element={Landing ? <Landing /> : <SectionPage key={s.id} section={s} />} />
+        })}
+        {SECTIONS.flatMap((s) => [...pagesIn(s), ...laterIn(s)].map(({ name }) => {
+          const Page = s.components ? ComponentPage : s.id === 'blocks' ? BlockPage : OWN[name] ?? EmptyPage
+          return <Route key={s.id + name} path={hrefOf(s, name)} element={<Page key={name} name={name} />} />
+        }))}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
+  )
+}

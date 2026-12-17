@@ -34,7 +34,7 @@ const PlayLobby = ({ onNewGame, onPickOpponent }) => {
 
   return (
     <div className="flex flex-col gap-6">
-      <Button variant="accent" size="lg" className="w-full sm:w-auto sm:self-start" onClick={onNewGame}>
+      <Button variant="accent" size="md" className="w-full sm:w-auto sm:self-start" onClick={onNewGame}>
         New game
       </Button>
 

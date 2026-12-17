@@ -17,7 +17,7 @@ export default function SectionHead({ title, count, meta, description, value, co
   const isCollapsed = collapsedV ?? folded ?? false
   const collapse = onCollapseV ?? onFold
   const chevron = collapse && (
-    <Button tone="ghost" size="sm" iconOnly={isCollapsed ? 'chevron-down' : 'chevron-up'}
+    <Button variant="ghost" size="xs" iconOnly={isCollapsed ? 'chevron-down' : 'chevron-up'}
       aria-label={isCollapsed ? 'Expand' : 'Collapse'} aria-expanded={!isCollapsed} onClick={collapse}
       className={tabs?.length ? '[--kol-tone-fg:var(--kol-oq-64)]' : undefined} />
   )
@@ -29,7 +29,7 @@ export default function SectionHead({ title, count, meta, description, value, co
             const lit = t.key === tab
             return (
               <button key={t.key} type="button" role="tab" aria-selected={lit} onClick={() => onTab?.(t.key)}
-                className={`relative shrink-0 inline-flex items-start h-[26px] bg-transparent border-0 p-0 uppercase whitespace-nowrap cursor-pointer transition-colors focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)] ${lit ? 'kol-app-panel text-fg-96' : 'kol-app-label text-fg-48 hover:text-fg-80'}`}>
+                className={`relative shrink-0 inline-flex items-start h-[26px] bg-transparent border-0 p-0 uppercase whitespace-nowrap cursor-pointer transition-colors kol-press ${lit ? 'kol-app-panel text-fg-96' : 'kol-app-label text-fg-48 hover:text-fg-80'}`}>
                 {t.label}
                 {lit && <span className="absolute left-0 right-0 -bottom-px h-0.5 bg-fg-96" aria-hidden="true" />}
               </button>

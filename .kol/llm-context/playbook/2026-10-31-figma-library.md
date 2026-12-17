@@ -463,3 +463,11 @@ File: https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH · status: `✓` done+
 - Nothing moved. RailFloat set 1877:9436 and NavRailFloat 2085:16101 have no parent (off every page since before 2026-12-02, see 22:07 that day); a deleted master cannot be moved without restoring it, and restoring was not asked.
 - Every page searched by name. The only RailFloat instances (4) and NavRailFloat instances (2) are inside `_FloatLayout` 1365:9772 and 711:28146, both on `_trash`. 0 in a live master or screen.
 - Nothing touched, so no audit run. Laws 6 and 15 still name RailFloat, which the code no longer has: out of date.
+
+## 2026-12-16 08:04 — Colour cut (plan figma-colour-cut, W1 to W4)
+- 412 colour variables to 193, 72 colour styles to 45; `kol-brand-color` removed. Record in `_local/retired/237-figma-colours/`, named version "before colour cut".
+- 802 layers moved first (masters, then only screen layers that set their own colour); `_stash`, `_trash` and Sets left unbound on his ruling.
+- Values: 460 matched, 59 set to the code; part-scoped and `color-mix` values listed in plan 3.2, not guessed.
+- Colors page redrawn as six short frames on util parts (section 3546:3325); Sets sections to `_trash`, Sets page removed.
+- Other files: 0 on a leaving colour in atlas, website and iconset; float 0 on 10 pages, 6 pages unreadable by script.
+- Check: 0 layers, styles or variables on a removed colour; invalid assets 0. Not published.

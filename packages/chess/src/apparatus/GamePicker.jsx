@@ -24,7 +24,7 @@ export default function GamePicker({ className = '', actions = null }) {
     <div className={`flex items-center justify-between gap-2 ${className}`}>
       <div className="flex flex-col gap-1 flex-1">
         <Dropdown
-          size="sm"
+          size="xs"
           variant="grey"
           options={filteredGames.map((game) => ({
             label: `${game.player?.username || 'Player'} vs ${game.opponent?.username || 'Opponent'}`,
@@ -44,7 +44,7 @@ export default function GamePicker({ className = '', actions = null }) {
       <div className="flex items-center gap-2">
         {selectedGame && (
           <span ref={infoPopover.refs.setReference} {...infoPopover.getReferenceProps()} className="inline-flex">
-            <Button tone="ghost" size="sm" iconOnly="star-solid" selected={infoOpen} title="Game info" aria-label="Game info" />
+            <Button variant="ghost" size="xs" iconOnly="star-solid" selected={infoOpen} title="Game info" aria-label="Game info" />
           </span>
         )}
         {actions}

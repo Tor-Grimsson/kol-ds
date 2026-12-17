@@ -1,5 +1,5 @@
 import Button from '../atoms/Button.jsx'
-import ToggleSwitch from '../atoms/ToggleSwitch.jsx'
+import Switch from '../atoms/Switch.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
 import { ModalDialog } from '../molecules/Modal.jsx'
 
@@ -20,16 +20,16 @@ export default function ModalRollScopes({ open, onClose, scopes = [], onScope, e
       <div className="flex flex-col gap-2 px-4 pb-3" data-roll-scopes-window>
         {scopes.map((s) => (
           <LabeledControl horizontal key={s.id} label={s.label} labelWidth={160}>
-            <span className="flex flex-1 justify-end"><ToggleSwitch variant="bare" aria-label={s.label} checked={!!s.on} onChange={(v) => onScope?.(s.id, v)} /></span>
+            <span className="flex flex-1 justify-end"><Switch variant="bare" aria-label={s.label} checked={!!s.on} onChange={(v) => onScope?.(s.id, v)} /></span>
           </LabeledControl>
         ))}
         <LabeledControl horizontal label="Effects" labelWidth={160}>
-          <span className="flex flex-1 justify-end"><ToggleSwitch variant="bare" aria-label="Effects" checked={!!effects} onChange={(v) => onEffects?.(!!v)} /></span>
+          <span className="flex flex-1 justify-end"><Switch variant="bare" aria-label="Effects" checked={!!effects} onChange={(v) => onEffects?.(!!v)} /></span>
         </LabeledControl>
         <p className="kol-ui-help text-oq-64">A scope switched off still rolls from its own button.</p>
       </div>
       <div className="flex px-4 pb-4">
-        <Button tone="accent" size={size} className="w-full" onClick={onClose}>Done</Button>
+        <Button variant="accent" size={size} className="w-full" onClick={onClose}>Done</Button>
       </div>
     </ModalDialog>
   )

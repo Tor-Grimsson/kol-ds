@@ -11,7 +11,7 @@ export default function InputModePreview() {
   return (
     <div className="flex w-46 flex-col gap-2">
       <FieldPair
-        first={<InputMode size="sm" width="100%" prefix="W" value={w} onCommit={setW} modes={SIZING} mode={wMode} modeTag={wMode !== 'Fixed'} onModeChange={setWMode} data-mode-w />}
+        first={<InputMode size="xs" width="100%" prefix="W" value={w} onCommit={setW} modes={SIZING} mode={wMode} modeTag={wMode !== 'Fixed'} onModeChange={setWMode} data-mode-w />}
         second={<span />}
       />
     </div>
@@ -27,11 +27,11 @@ export function examples() {
     <div className="flex w-46 flex-col gap-2">
       <FieldPair
         first={<span />}
-        second={<InputMode size="sm" width="100%" prefix="H" value={h} onCommit={(v) => { setH(v); setHMode('Fixed') }} modes={SIZING} mode={hMode} modeTag={hMode !== 'Fixed'} onModeChange={setHMode} data-mode-h />}
+        second={<InputMode size="xs" width="100%" prefix="H" value={h} onCommit={(v) => { setH(v); setHMode('Fixed') }} modes={SIZING} mode={hMode} modeTag={hMode !== 'Fixed'} onModeChange={setHMode} data-mode-h />}
       />
       <FieldPair
         first={<span />}
-        second={<InputMode size="sm" width="100%" value={gap} onCommit={setGap} modes={['Fixed', 'Auto']} mode={gapMode} modeTag={gapMode !== 'Fixed'} onModeChange={setGapMode} data-mode-gap />}
+        second={<InputMode size="xs" width="100%" value={gap} onCommit={setGap} modes={['Fixed', 'Auto']} mode={gapMode} modeTag={gapMode !== 'Fixed'} onModeChange={setGapMode} data-mode-gap />}
       />
     </div>
   )

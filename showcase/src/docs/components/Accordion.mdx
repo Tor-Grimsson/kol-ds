@@ -43,10 +43,9 @@ import { Accordion, AccordionPanel } from '@kolkrabbi/kol-component'
 
 ## Behavior
 
-Composition-based: `<Accordion>` wraps `<AccordionPanel>` children. Each panel
-owns its open/closed state independently — **multiple panels can be open at
-once** (additive). For single-open behavior, lift the state to the parent and
-pass controlled `open` + `onToggle` to each panel.
+Composition-based: `<Accordion>` wraps `<AccordionPanel>` children. One panel
+is open at a time: opening a panel closes the one that was open. `defaultOpen`
+marks the one that starts open.
 
 ## Props
 

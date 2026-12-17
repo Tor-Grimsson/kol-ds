@@ -5,6 +5,7 @@ import { floatMotion } from './motion.js'
 import useFloatPresence from '../hooks/useFloatPresence.js'
 import Button from '../atoms/Button.jsx'
 import { openLayer, subscribeLayers, layerCovers } from './layerStack.js'
+import { lockScroll } from './scrollLock.js'
 import {
   useFloating,
   autoUpdate,
@@ -45,7 +46,10 @@ import {
  * Position middleware: `offset` (gap), `flip` (auto-flip on overflow),
  * `shift` (slide along the cross-axis to stay in viewport), optional
  * `size` (clamp to available width/height). `autoUpdate` keeps everything
- * synced on scroll / resize / layout shift.
+ * synced on scroll / resize / layout shift. Where the browser has CSS anchor
+ * positioning and the anchor is an element, the card is tied to it by
+ * `anchor()` at the place computed, so it moves with its button in the same
+ * frame while anything scrolls.
  *
  * Interaction defaults: click toggles, outside-click + Esc dismiss, role
  * defaults to `dialog` (use `role: 'menu' | 'listbox' | 'tooltip'` for
@@ -89,17 +93,44 @@ export function usePopover({
   }
 
   middleware.push(hideMw({ strategy: 'referenceHidden' }))
+  if (ANCHORED) middleware.push(AT)
   const data = useFloating({
     open,
     onOpenChange,
     placement,
     middleware,
+    strategy: ANCHORED ? 'fixed' : 'absolute',
     whileElementsMounted: autoUpdate,
     elements: referenceElement ? { reference: referenceElement } : undefined,
   })
 
+  const name = `--kol-pop-${useId().replace(/[^\w-]/g, '')}`
+  const ref = data.elements.reference
+  const [loose, setLoose] = useState(false)
+  const tied = ANCHORED && open && !loose && ref instanceof Element && data.isPositioned && data.middlewareData.at
+  useLayoutEffect(() => {
+    if (!ANCHORED || !open || !(ref instanceof Element)) return undefined
+    ref.style.setProperty('anchor-name', [ref.style.getPropertyValue('anchor-name'), name].filter(Boolean).join(', '))
+    return () => {
+      const rest = ref.style.getPropertyValue('anchor-name').split(',').map((n) => n.trim()).filter((n) => n && n !== name)
+      if (rest.length) ref.style.setProperty('anchor-name', rest.join(', '))
+      else ref.style.removeProperty('anchor-name')
+    }
+  }, [open, ref, name])
+  useEffect(() => { if (!open) setLoose(false) }, [open])
+  const floating = data.elements.floating
+  useLayoutEffect(() => {
+    if (!tied || !floating) return
+    const cs = getComputedStyle(floating)
+    if (Math.abs(parseFloat(cs.left) - data.x) > 1 || Math.abs(parseFloat(cs.top) - data.y) > 1) setLoose(true)
+  }, [tied, floating]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const at = data.middlewareData.at
+  const placed = tied
+    ? { position: 'fixed', positionAnchor: name, left: `calc(anchor(left) + ${data.x - at.x}px)`, top: `calc(anchor(top) + ${data.y - at.y}px)` }
+    : data.floatingStyles
   const hidden = data.middlewareData.hide?.referenceHidden
-  const floatingStyles = hidden ? { ...data.floatingStyles, visibility: 'hidden' } : data.floatingStyles
+  const floatingStyles = hidden ? { ...placed, visibility: 'hidden' } : placed
 
   const interactions = useInteractions([
     useClick(data.context, { enabled: click }),
@@ -111,6 +142,9 @@ export function usePopover({
 
   return { ...data, floatingStyles, ...interactions, open }
 }
+
+const ANCHORED = typeof CSS !== 'undefined' && !!CSS.supports?.('anchor-name', '--a')
+const AT = { name: 'at', fn: ({ rects }) => ({ data: { x: rects.reference.x, y: rects.reference.y } }) }
 
 const anchorEl = (anchor) => (anchor && 'current' in anchor ? anchor.current : anchor)
 const later = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
@@ -221,35 +255,20 @@ export function PopoverLayer({ anchor, open, onClose, placement = 'bottom-start'
 const FloatDepth = (globalThis[Symbol.for('@kolkrabbi/kol-component/FloatDepth')] ??= createContext(0))
 
 /**
- * Tooltip — A short label floating beside a control. THE tooltip (plan-2026-11-29-one-set-fold 1.1): the measured tip kolbox built (W31.2 batch 4, W23.2,
- * KolboxTooltipDelayAndSize 2026-11-28) for everyone. Its look is the theme's (`--kol-tooltip-*`, kol-theme
- * `.kol-tooltip`): the default theme draws KOL's mono plate, `data-theme-variant="kolbox"` a dark tip with its
- * point. `variant` ("kolbox", "folio") is accepted and does nothing (the folio CSS-only tip went to
- * `_tmp/2026-11-29-one-set-fold/`).
+ * Tooltip — A short label that shows when you point at a control.
  *
- *   <Tooltip label="Pattern" shortcut="P" placement="bottom">
- *     <Button iconOnly="ptrn-checker" ... />
- *   </Tooltip>
+ * It opens after the pointer or the keyboard focus has rested on the trigger, at once when another tip has just closed,
+ * and closes on leave, press or Escape. A touch never opens it. It is drawn over the page, so no parent cuts it off.
+ * Inside a rail it sits beside the trigger. No label, no tooltip.
  *
- * Portalled to <body>, fixed, placed from the trigger's box, so no overflow-hidden parent cuts it. It opens after the
- * trigger has held the pointer or the keyboard focus `delay` ms (unset: the theme's `--kol-tooltip-delay`), at once
- * when another tip closed under 500 ms ago, and closes at once on leave, press, blur or Escape. A touch never opens it.
- *
- *   placement  unset: under the trigger, centred, over it when there is no room under; inside a rail (`[data-rail]`)
- *              level with the trigger at its left, so it never sits over a section's divider, and a tip too long for
- *              the rail wraps to its width; in a rail's head (`[data-rail-head]`: RailHeader, a section's head row)
- *              under again, where buttons stand side by side and a tip at the left covers the neighbour (2026-12-06). 'top' | 'bottom' | 'left' | 'right' (a `-start` / `-end` suffix is read as
- *              its side): that side, flipped to the other when there is no room. Kept 8 inside the window. Unset, a
- *              theme may name it where the trigger sits (`--kol-tooltip-placement`, the same values).
- *   offset     the gap to the trigger (6)
- *   shortcut   a key chip after the label (`.kol-tooltip-key`)
- *   asChild    no wrapper: the tip hangs on its one child element, whose own ref and handlers are kept (React 18: a
- *              component only if it forwards its ref). Use when the trigger's box IS the layout.
- *   triggerClassName  the wrapper's class (unset: inline, filling its row when the trigger is `w-full`)
- *   disabled   stays mounted, never opens (a jack mid-patch: dropping the label would remount the trigger)
- * No label: no tooltip, the children as they are. A tooltip inside another's trigger hides the outer one while it is
- * open. The trigger's resolved `--kol-tone-*` ride onto the portalled tip, so a tip in a `kol-tone-*` wrapper wears
- * that tone in the default theme.
+ * @param {ReactNode} label the text
+ * @param {string} [shortcut] a key after the text
+ * @param {'top'|'bottom'|'left'|'right'} [placement] the side; unset, under the trigger, or over it when there is no room
+ * @param {number} [offset=6] the gap to the trigger
+ * @param {number} [delay] milliseconds before it opens; unset, the theme's
+ * @param {boolean} [asChild=false] no wrapper: the tip hangs on its one child element
+ * @param {string} [triggerClassName] the wrapper's class
+ * @param {boolean} [disabled=false] never opens
  */
 const TIP_EDGE = 8
 const TIP_WARM = 500
@@ -400,10 +419,11 @@ function TooltipOn({ label, shortcut, placement, offset = 6, delay, children, tr
  * the window every popover window, ModalDialog and useModal prompt draws. Header: a `leading` slot (tabs, or an icon and
  * a name), the `title`, the `actions`, the close (only with `onClose`: a dialog with none cannot be dismissed). The body
  * is the children and scrolls; `footer`, when given, is a row of buttons under it. `width` any CSS length (unset: the
- * theme's `--kol-popover-w`). Its look is the theme's (`--kol-modal-*`, kol-theme `.kol-panel-shell`). Other props
- * (role, aria-*, data-*, style, handlers) and the ref go on the dialog. `KolboxShell` is its old name.
+ * theme's `--kol-popover-w`). `header={false}` leaves the header out, for content that draws its own. Its look is the
+ * theme's (`--kol-modal-*`, kol-theme `.kol-panel-shell`). Other props (role, aria-*, data-*, style, handlers) and the
+ * ref go on the dialog. `KolboxShell` is its old name.
  */
-export const PanelShell = forwardRef(function PanelShell({ onClose, title, leading, actions, footer, edges, width, className = '', children, ...rest }, ref) {
+export const PanelShell = forwardRef(function PanelShell({ onClose, title, leading, actions, footer, edges, width, header = true, className = '', children, ...rest }, ref) {
   return (
     <section
       ref={ref}
@@ -415,13 +435,15 @@ export const PanelShell = forwardRef(function PanelShell({ onClose, title, leadi
       style={width ? { width } : undefined}
       {...rest}
     >
-      <header className="flex shrink-0 items-center gap-1 py-2 pr-2 pl-4">
-        {leading}
-        {title && <h2 className="kol-panel-shell-title min-w-0 flex-1 truncate">{title}</h2>}
-        {!title && <span className="flex-1" />}
-        {actions}
-        {onClose && <Button size="sm" tone="ghost" iconOnly="x" aria-label="Close" onClick={onClose} />}
-      </header>
+      {header && (
+        <header className="flex shrink-0 items-center gap-1 py-2 pr-2 pl-4">
+          {leading}
+          {title && <h2 className="kol-panel-shell-title min-w-0 flex-1 truncate">{title}</h2>}
+          {!title && <span className="flex-1" />}
+          {actions}
+          {onClose && <Button size="xs" variant="ghost" iconOnly="x" aria-label="Close" onClick={onClose} />}
+        </header>
+      )}
       <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">{children}</div>
       {footer && <footer className="flex shrink-0 items-center justify-end gap-2 px-4 pb-4">{footer}</footer>}
       {edges}
@@ -431,28 +453,39 @@ export const PanelShell = forwardRef(function PanelShell({ onClose, title, leadi
 /** @deprecated 2026-11-29 → PanelShell (plan-2026-11-29-one-set-fold 1.3) */
 export const KolboxShell = PanelShell
 
-function PopoverWindow({ anchor, open, onClose, placement = 'left-start', variant, ...shell }) { // eslint-disable-line no-unused-vars
+function PopoverWindow({ anchor, open, onClose, placement = 'left-start', kind = 'popover', variant, ...shell }) { // eslint-disable-line no-unused-vars
   return (
-    <PopoverLayer anchor={anchor} open={open} onClose={onClose} placement={placement} kind="popover">
+    <PopoverLayer anchor={anchor} open={open} onClose={onClose} placement={placement} kind={kind}>
       <PanelShell onClose={onClose} {...shell} />
     </PopoverLayer>
   )
 }
 
 /**
- * PopoverPanel — A floating panel in a portal. renders the floater into a portal with default panel chrome.
+ * PopoverPanel — A card that opens from a button, for content that is not a list.
  *
- * Props:
- *   popover         — the value returned from `usePopover`
- *   panel           — apply default `.kol-popover` chrome (default: true)
- *   modal           — focus modality (default: false — non-modal popover)
- *   focus           — wrap in FloatingFocusManager (default: true)
- *   className       — extra classes on the panel
- *   style           — extra inline styles merged with floatingStyles
- *   motion          — the float card's enter and leave (FloatActionStatesAndMotion, 2026-11-04): unset, the panel
- *                     mounts and unmounts as it always has; `true` · `{ duration, ease }` fades it in and out from its
- *                     trigger's side (`.kol-float-motion`, `--kol-float-*`), held in the tree while it leaves; `false`
- *                     the same card with no motion
+ * With `popover`, the value of `usePopover({ open, onOpenChange, placement })`, it draws your content in the card; put
+ * `popover.refs.setReference` and `popover.getReferenceProps()` on the button. Without it, it is a small window with a
+ * title and a close button, beside `anchor`.
+ *
+ * @param {Object} [popover] what `usePopover` returns
+ * @param {boolean} [panel=true] the card; `false` for your own
+ * @param {boolean} [focus=true] keeps the focus inside while it is open
+ * @param {boolean} [modal=false] the rest of the page cannot be reached while it is open
+ * @param {boolean} [lockScroll=false] the page holds still while it is open; a list inside it still scrolls
+ * @param {boolean|Object} [motion] fades in and out from its button; `{ duration, ease }` to set them
+ * @param {string} [tone] its tone
+ * @param {string} [className] on the card
+ * @param {Object} [style] on the card
+ * @param {Element|Object} [anchor] the window's: what it opens beside
+ * @param {boolean} [open] the window's: open or not
+ * @param {Function} [onClose] the window's: its close button, Escape and an outside press
+ * @param {ReactNode} [title] the window's title
+ * @param {'left-start'|'right-start'|'bottom-start'|'bottom-end'|'beside'|'over'|'center'} [placement=left-start] the window's side
+ * @param {boolean} [header=true] the window's header; `false` for content that draws its own
+ * @param {string} [kind=popover] the window's layer kind, on its `data-overlay`
+ * @param {ReactNode} [footer] the window's buttons, under its content
+ * @param {string} [width] the window's width
  */
 
 export function PopoverPanel(props) {
@@ -465,6 +498,7 @@ function PopoverPanelOn({
   children,
   panel = true,
   modal = false,
+  lockScroll: lock = false,
   focus = true,
   tone,
   motion,
@@ -479,6 +513,7 @@ function PopoverPanelOn({
   const shown = fm ? presence.mounted : popover.open
   const floatingEl = popover.elements?.floating
   useEffect(() => (shown && floatingEl ? openLayer(floatingEl) : undefined), [shown, floatingEl])
+  useEffect(() => (lock && popover.open ? lockScroll() : undefined), [lock, popover.open])
   if (!shown) return null
 
   const { refs, floatingStyles, context, getFloatingProps } = popover

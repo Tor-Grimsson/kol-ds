@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { BrowserTopBar, CatalogPage } from '@kolkrabbi/kol-shell'
-import { Avatar, Badge, Button, ButtonGroup, Table } from '@kolkrabbi/kol-component'
+import { Avatar, Badge, Button, ToggleGroup, Table } from '@kolkrabbi/kol-component'
 import { getManifest } from '../data/sample-games.js'
 import { queueGame } from '../lib/gameHandoff'
 import { dateOf, useGames } from '../lib/games.js'
@@ -38,7 +38,7 @@ const Tile = ({ fen, label, verb, onClick }) => (
   <div className="flex min-w-0 flex-col gap-3">
     <Thumb fen={fen ?? 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR'} />
     <p className="kol-ui-row truncate text-fg-80">{label}</p>
-    <Button tone="primary" size="md" className="w-full" onClick={onClick}>{verb}</Button>
+    <Button variant="secondary" size="xs" className="w-full" onClick={onClick}>{verb}</Button>
   </div>
 )
 
@@ -70,7 +70,7 @@ export default function Home() {
     { header: 'Result', render: (g) => RESULT_LABEL[g.playerResult] ?? g.playerResult },
     { header: 'Moves', render: (g) => movesOf(g.pgn) },
     { header: 'Date', render: (g) => dateOf(g) },
-    { header: '', width: 96, render: (g) => <Button tone="primary" size="sm" onClick={(e) => { e.stopPropagation(); load(g) }}>Review</Button> },
+    { header: '', width: 96, render: (g) => <Button variant="secondary" size="xs" onClick={(e) => { e.stopPropagation(); load(g) }}>Review</Button> },
     { header: '', width: 48, render: (g) => <Button iconOnly={starred.includes(g.id) ? 'star-solid' : 'star'} aria-label="Star" onClick={(e) => { e.stopPropagation(); toggleStar(g.id) }} /> },
   ]
 
@@ -82,8 +82,8 @@ export default function Home() {
           crumbs={['Home']}
           actions={(
             <>
-              <Button size="lg" radius="full" iconLeft="plus" onClick={() => go('play', { act: 'new' })} data-create-pill="new">New game</Button>
-              <Button size="lg" radius="full" iconLeft="edit" onClick={() => go('analysis', { act: 'paste' })} data-create-pill="paste">Paste game</Button>
+              <Button size="md" radius="full" iconLeft="plus" onClick={() => go('play', { act: 'new' })} data-create-pill="new">New game</Button>
+              <Button size="md" radius="full" iconLeft="edit" onClick={() => go('analysis', { act: 'paste' })} data-create-pill="paste">Paste game</Button>
             </>
           )}
         />
@@ -103,10 +103,10 @@ export default function Home() {
                   <div className="grid gap-6 md:grid-cols-[240px_repeat(3,minmax(0,1fr))]">
                     <div className="flex flex-col gap-3">
                       <h2 className="kol-ui-title text-surface-on-primary">Play</h2>
-                      <ButtonGroup layout="joined" ariaLabel="Time control" options={CONTROLS.map((id) => ({ value: id, label: id }))} value={control} onChange={setControl} />
-                      <Button tone="accent" size="lg" className="w-full" onClick={() => go('play', { act: 'new', control })}>Start game</Button>
-                      <Button tone="primary" size="md" className="w-full" onClick={() => go('play')}>Play the bot</Button>
-                      <Button tone="primary" size="md" className="w-full" onClick={() => go('play')}>Play an engine</Button>
+                      <ToggleGroup track ariaLabel="Time control" options={CONTROLS.map((id) => ({ value: id, label: id }))} value={control} onChange={setControl} />
+                      <Button variant="accent" size="md" className="w-full" onClick={() => go('play', { act: 'new', control })}>Start game</Button>
+                      <Button variant="secondary" size="xs" className="w-full" onClick={() => go('play')}>Play the bot</Button>
+                      <Button variant="secondary" size="xs" className="w-full" onClick={() => go('play')}>Play an engine</Button>
                     </div>
                     <Tile fen={latest ? finalFen(latest.pgn) : undefined} label={latest ? `vs ${latest.opponent?.username}` : 'Reading the archive…'} verb="Review game" onClick={() => load(latest)} />
                     <Tile label={LESSONS[0]?.title} verb="Next lesson" onClick={() => go('database')} />
@@ -124,12 +124,12 @@ export default function Home() {
                       </button>
                     ))}
                   </div>
-                  <Button tone="ghost" size="md" iconRight="chevron-down" onClick={() => go('games')}>View more games</Button>
+                  <Button variant="ghost" size="xs" iconRight="chevron-down" onClick={() => go('games')}>View more games</Button>
                 </Card>
 
                 <Card title="Game history">
                   <Table variant="list" columns={columns} rows={history} onOpen={load} />
-                  <Button tone="ghost" size="md" iconRight="chevron-right" onClick={() => go('games')}>View all games</Button>
+                  <Button variant="ghost" size="xs" iconRight="chevron-right" onClick={() => go('games')}>View all games</Button>
                 </Card>
               </div>
 

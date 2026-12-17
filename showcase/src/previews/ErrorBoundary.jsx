@@ -5,7 +5,7 @@ function Bomb() {
   const [armed, setArmed] = useState(false)
   if (armed) throw new Error('Preview crash: the bomb went off')
   return (
-    <Button tone="primary" onClick={() => setArmed(true)}>
+    <Button variant="secondary" onClick={() => setArmed(true)}>
       Throw an error
     </Button>
   )

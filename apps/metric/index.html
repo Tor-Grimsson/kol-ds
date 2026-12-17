@@ -25,7 +25,7 @@
         var t = localStorage.getItem('kol-theme')
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
         var s = localStorage.getItem('kol-style')
-        if (s && s !== 'default') document.documentElement.setAttribute('data-theme-variant', s)
+        document.documentElement.setAttribute('data-theme-variant', s && s !== 'default' ? s : 'classic')
       } catch (e) {}
     </script>
   </head>

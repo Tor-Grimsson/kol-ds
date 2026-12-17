@@ -63,7 +63,7 @@ export default function EditorShellPreview({ variant = 'default' }) {
         topbar={
           <div className="flex h-12 items-center justify-between px-4">
             <span className="kol-mono-12">Untitled composition</span>
-            <Button size="sm">Export</Button>
+            <Button size="xs">Export</Button>
           </div>
         }
         leftHeader={<div className="flex h-10 items-center px-4 kol-mono-12">Layers</div>}

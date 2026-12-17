@@ -7,7 +7,7 @@ const columns = [
 ]
 
 const rows = [
-  { id: 1, token: '--kol-fg-default', value: '#121215', usage: 'Primary text' },
+  { id: 1, token: '--kol-fg-body', value: '#121215', usage: 'Primary text' },
   { id: 2, token: '--kol-bg-subtle', value: '#f2f2f2', usage: 'Surface' },
   { id: 3, token: '--kol-accent', value: '#3b5bdb', usage: 'Links, focus' },
 ]

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Button from '../atoms/Button.jsx'
 import Input from '../atoms/Input.jsx'
-import ToggleSwitch from '../atoms/ToggleSwitch.jsx'
+import Switch from '../atoms/Switch.jsx'
 import ColorInputRow from '../molecules/ColorInputRow.jsx'
 import Dropdown from '../molecules/Dropdown.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
@@ -45,7 +45,7 @@ const sectionsOf = (spec, keys) => {
 function Field({ name, value, onCommit, unit, describedBy, numeric = false }) {
   const [draft, setDraft] = useState(null)
   return (
-    <Input size="sm" className="min-w-0 flex-1" aria-label={name} aria-describedby={describedBy} inputMode={numeric ? 'numeric' : undefined} suffix={unit}
+    <Input size="xs" className="min-w-0 flex-1" aria-label={name} aria-describedby={describedBy} inputMode={numeric ? 'numeric' : undefined} suffix={unit}
       value={draft ?? String(value ?? '')}
       onFocus={() => setDraft(String(value ?? ''))} onChange={(e) => setDraft(e.target.value)}
       onBlur={() => { if (draft != null && draft !== String(value ?? '')) onCommit(draft.trim()); setDraft(null) }}
@@ -77,7 +77,7 @@ function Control({ name, s, value, onChange, describedBy, picker }) {
   if (s.editor === 'text') return <Field name={name} value={value} describedBy={describedBy} onCommit={(t) => onChange(t)} />
   if (s.editor === 'boolean') {
     const on = value === true || value === 'true'
-    return <span className="flex flex-1 justify-end"><ToggleSwitch aria-label={name} checked={on} onChange={(v) => onChange(v)} /></span>
+    return <span className="flex flex-1 justify-end"><Switch aria-label={name} checked={on} onChange={(v) => onChange(v)} /></span>
   }
   if (s.editor === 'enum' && s.options?.length === 2) return <TabsRow variant="track" choice className="w-full" tabs={two(s.options)} value={String(value)} onChange={(v) => onChange(v)} />
   if (s.editor === 'enum') return <Dropdown fused={false} ariaLabel={name} className="min-w-0 flex-1" value={String(value)} options={two(s.options ?? [])} onChange={(v) => onChange(v)} />

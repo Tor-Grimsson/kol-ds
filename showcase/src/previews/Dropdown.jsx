@@ -14,7 +14,7 @@ export const tones = ['default', 'primary', 'secondary', 'inverted', 'outline', 
 export const sizes = ['sm', 'md', 'lg', 'xs']
 export const picker = 'multi'
 
-export default function DropdownPreview({ variant = 'primary', tone = 'default', size = 'sm' }) {
+export default function DropdownPreview({ variant = 'primary', tone = 'default', size = 'xs' }) {
   const [value, setValue] = useState('newest')
   if (variant === 'field') return <div className="flex w-56 flex-col gap-3"><Dropdown fused={false} value={value} onChange={setValue} options={OPTIONS} ariaLabel="Sort" /></div>
   return <Dropdown value={value} onChange={setValue} variant={variant} tone={tone} size={size} options={OPTIONS} ariaLabel="Sort" stayOpen />

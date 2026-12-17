@@ -24,10 +24,10 @@
  */
 
 /** Icon alone in a pinned square. Pairs with squares 22 · 24 · 32 · 40. */
-export const SOLO = { xs: 12, sm: 16, md: 20, lg: 24 }
+export const SOLO = { xs: 16, sm: 16, 28: 16, md: 20, lg: 24 }
 
 /** Icon beside a label, inside the step's line box. */
-export const ADJACENT = { xs: 10, sm: 14, md: 16, lg: 18 }
+export const ADJACENT = { xs: 14, sm: 16, 28: 16, md: 16, lg: 18 }
 
 /**
  * Indicator glyph — a caret/chevron that DECORATES a control rather than
@@ -37,7 +37,7 @@ export const ADJACENT = { xs: 10, sm: 14, md: 16, lg: 18 }
  * Dropdown's caret each hand-typed their number (Dropdown took the ADJACENT
  * step, the oversize the user called): two transcriptions, the folklore
  * threshold. */
-export const INDICATOR = { xs: 8, sm: 12, md: 14, lg: 16 }
+export const INDICATOR = { xs: 12, sm: 12, md: 14, lg: 16 }
 
 /**
  * Resolve a glyph size. `solo` picks the ladder; `size` indexes it.
@@ -61,7 +61,7 @@ export function indicatorSize(size) {
  * explorer's header frames and tool groups (sm; the groups as literals in
  * kol-theme, CSS cannot read this). Half the cell was tried first and read too
  * small (2026-12-08). */
-export const INSET = { xs: 12, sm: 14, md: 18, lg: 22 }
+export const INSET = { xs: 14, sm: 14, md: 18, lg: 22 }
 
 /** Resolve an inset glyph size. Falls back to the md step like the others. */
 export function insetGlyph(size) {

@@ -1,9 +1,7 @@
 import Figure from '../atoms/Figure.jsx'
 
 /**
- * getEmbedUrl — turn a YouTube/Vimeo share URL into its embeddable player URL.
- * Kept verbatim from the source; it is the only real logic in this block.
- * Returns null for anything it can't parse (→ the file player is used).
+ * getEmbedUrl — The player address for a YouTube or Vimeo link, or null.
  */
 export function getEmbedUrl(url) {
   if (!url) return null
@@ -15,26 +13,19 @@ export function getEmbedUrl(url) {
 }
 
 /**
- * VideoBlock — A captioned video for prose. a captioned prose video: the DS Figure shell (optional label,
- * aspect-locked bordered frame, optional figcaption) wrapping either an
- * <iframe> embed (YouTube/Vimeo, auto-parsed from `url`) or a native <video>
- * file player. Embed wins when `url` parses; otherwise the `file` player runs.
- * The long-form sibling of ImageBlock — both compose the same Figure atom.
+ * VideoBlock — A video in a Figure, from a file or from YouTube or Vimeo.
  *
- * De-Sanitized: flat props, no CMS `value` object. Renders nothing when
- * neither an embed nor a file source resolves. Label/caption authored as-is.
- *
- * @param {string}  url      YouTube/Vimeo share URL → iframe embed
- * @param {string}  file     direct video file URL → native <video>
- * @param {string}  poster   poster image for the file player
- * @param {string}  label    small mono label above the frame
- * @param {string}  caption  figcaption below the frame
- * @param {string}  aspect   CSS aspect-ratio for the frame (default '5/3')
- * @param {boolean} autoplay autoplay the file player (forces muted)
- * @param {boolean} muted    mute the file player (forced true when autoplay)
- * @param {boolean} controls show file-player controls (default true)
- * @param {boolean} loop     loop file playback
- * @param {string}  className extra classes on the <figure>
+ * @param {string}  [url]              a YouTube or Vimeo address, played in their own player
+ * @param {string}  [file]             a video file's address, played when there is no `url`
+ * @param {string}  [poster]           the picture shown before the file plays
+ * @param {string}  [label]            a small line over the frame
+ * @param {string}  [caption]          a line under the frame
+ * @param {string}  [aspect='5/3']     the frame's shape
+ * @param {boolean} [autoplay=false]   the file plays at once, without sound
+ * @param {boolean} [muted=false]      the file plays without sound
+ * @param {boolean} [controls=true]    the browser's controls on the file
+ * @param {boolean} [loop=false]       the file starts again at its end
+ * @param {string}  [className]        extra classes
  */
 export default function VideoBlock({
   url,

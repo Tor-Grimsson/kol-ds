@@ -118,7 +118,7 @@ export default function ShellHeader({
               {actions}
               {showThemeToggle && (
                 <>
-                  <ThemeToggle fill="none" label={false} size="md" />
+                  <ThemeToggle fill="none" label={false} size="xs" />
                 </>
               )}
               {onMenuClick && (
@@ -126,7 +126,7 @@ export default function ShellHeader({
                   <IconFrame
                     name="hamburger"
                     variant="nav"
-                    size="md"
+                    size="sm"
                     className={menuBelowLg ? 'lg:hidden' : ''}
                     onClick={onMenuClick}
                     aria-label="Open navigation menu"

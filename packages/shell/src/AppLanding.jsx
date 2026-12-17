@@ -24,7 +24,7 @@ import { Button, Carousel, SectionSplit, useMediaQuery } from '@kolkrabbi/kol-co
  * @param {ReactNode} [footer]
  */
 const Act = ({ phone, primary, ...p }) => (phone
-  ? <Button size="lg" {...(primary ? { variant: 'accent' } : { tone: 'primary' })} className="px-5" {...p} />
+  ? <Button size="md" {...(primary ? { variant: 'accent' } : { tone: 'primary' })} className="px-5" {...p} />
   : <Button {...(primary ? { variant: 'accent' } : {})} {...p} />)
 
 export default function AppLanding({ mark, name, headerAction, title, lede, actions = [], note, picture, stills = [], footer, children }) {
@@ -74,13 +74,13 @@ export function DemoBar({ phone, text, phoneText = text, action, onAction }) {
   if (phone) return (
     <div className="fixed inset-x-0 top-0 z-[60] flex h-[47px] items-center justify-between gap-3 bg-accent-tint px-4 font-sans text-[15px] leading-5 text-surface-on-primary" data-demo-bar>
       <span>{phoneText}</span>
-      <Button size="lg" variant="bare" onClick={onAction}>{action}</Button>
+      <Button size="md" variant="bare" onClick={onAction}>{action}</Button>
     </div>
   )
   return (
     <div className="text-[length:var(--kol-kolbox-text)] leading-[var(--kol-kolbox-text-lh)] tracking-[var(--kol-kolbox-text-ls)] font-[var(--kol-kolbox-label-weight,500)] relative z-[60] flex h-8 shrink-0 items-center gap-3 bg-accent-tint px-3 font-sans text-surface-on-primary" data-demo-bar>
       <span className="min-w-0 flex-1 truncate">{text}</span>
-      <Button tone="accent" onClick={onAction}>{action}</Button>
+      <Button variant="accent" onClick={onAction}>{action}</Button>
     </div>
   )
 }

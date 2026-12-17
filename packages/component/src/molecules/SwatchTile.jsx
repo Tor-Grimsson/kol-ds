@@ -1,9 +1,9 @@
-import ColorSwatch from './ColorSwatch.jsx'
+import Swatch from './Swatch.jsx'
 import SwatchCaption from './SwatchCaption.jsx'
 import { isLight } from '../hooks/cssVar.js'
 
 /**
- * SwatchTile — A color swatch with its name and value. A color swatch with its name and value under it. the ColorSwatch chip plus its caption, so a
+ * SwatchTile — A color swatch with its name and value. A color swatch with its name and value under it. the Swatch chip plus its caption, so a
  * swatch grid stops being drawn by hand at every call site (2026-11-07). Each `size` is the form an existing
  * caller drew, carried through class for class:
  *
@@ -23,9 +23,9 @@ import { isLight } from '../hooks/cssVar.js'
  * @param {'tile'|'grid'|number} size - The form (default 'tile')
  * @param {number|string} height - 'tile' only: the bar's depth (default 96)
  * @param {boolean} anchor - Mark the palette's canonical stop
- * @param {boolean} selected - Passed to ColorSwatch
- * @param {Function} onClick - Passed to ColorSwatch (makes the chip a button)
- * @param {string} title - Passed to ColorSwatch (its tooltip)
+ * @param {boolean} selected - Passed to Swatch
+ * @param {Function} onClick - Passed to Swatch (makes the chip a button)
+ * @param {string} title - Passed to Swatch (its tooltip)
  * @param {string} chipClassName - Extra classes on the chip (e.g. a border on near-ground tokens)
  * @param {string} className - Extra classes on the wrapper
  */
@@ -48,7 +48,7 @@ export default function SwatchTile({
   if (size === 'grid') return (
     <div className={`flex min-w-0 flex-col gap-1.5 ${className}`.trim()}>
       <div className="relative">
-        <ColorSwatch {...chip} size="fill" />
+        <Swatch {...chip} size="fill" />
         {anchor && value && (
           <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
             <span className="w-2.5 h-2.5 rounded-full" style={{ background: isLight(value) ? '#000' : '#fff' }} />
@@ -63,7 +63,7 @@ export default function SwatchTile({
 
   if (typeof size === 'number') return (
     <div className={`flex flex-col items-start gap-1.5 ${className}`.trim()}>
-      <ColorSwatch {...chip} size={size} />
+      <Swatch {...chip} size={size} />
       <SwatchCaption name={name} value={value} meta={meta} />
     </div>
   )
@@ -71,7 +71,7 @@ export default function SwatchTile({
   return (
     <div className={`flex flex-col ${className}`.trim()} style={{ gap: 6 }}>
       <div className="relative w-full" style={{ height }}>
-        <ColorSwatch {...chip} size="stretch" />
+        <Swatch {...chip} size="stretch" />
         {anchor && (
           <span
             aria-label="Canonical anchor"

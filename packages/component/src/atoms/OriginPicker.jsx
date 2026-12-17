@@ -8,7 +8,7 @@ const pointName = (xi, yi) => (xi === 1 && yi === 1 ? 'center' : `${X_NAME[xi]} 
 
 const SIZE = {
   '2xs': 'gap-0.5 [--op-cell:4px] [--op-dot:4px] [--kol-tone-bg:transparent] rounded-[var(--kol-radius-2)]',
-  xs: 'p-0.5 [--op-cell:6px] [--op-dot:4px] rounded-[var(--kol-radius-2)] pointer-coarse:not-[.kol-hw-panel_*]:p-px pointer-coarse:not-[.kol-hw-panel_*]:[--op-cell:10px] pointer-coarse:not-[.kol-hw-panel_*]:[--op-dot:6px]',
+  xs: 'p-0 pointer-coarse:p-px [--op-cell:8px] [--op-dot:4px] rounded-[var(--kol-radius-4)] pointer-coarse:[--op-cell:10px] pointer-coarse:[--op-dot:6px]',
   sm: 'p-0 pointer-coarse:p-px [--op-cell:8px] [--op-dot:4px] rounded-[var(--kol-radius-4)] pointer-coarse:[--op-cell:10px] pointer-coarse:[--op-dot:6px]',
   md: 'p-px [--op-cell:10px] [--op-dot:6px] rounded-[var(--kol-radius-4)] pointer-coarse:p-0.75',
 }
@@ -18,46 +18,26 @@ const ALIGN = ['items-start', 'items-center', 'items-end']
 const BARS = { horizontal: ['h-1.75', 'h-2.5', 'h-1.25'], vertical: ['w-1.75', 'w-2.5', 'w-1.25'] }
 
 /**
- * OriginPicker — Pick one of nine anchor points. a 3×3 transform-origin / anchor value picker.
+ * OriginPicker — Pick one of nine points on a box: a corner, an edge's middle or the centre.
  *
- * Lobby OriginPicker (kol-fxr, 2026-10-31): fxr's layer inspector hand-built it as `AnchorPicker`
- * (nine 6 px radio dots on surface-secondary) beside its X / Y fields. `AlignmentGrid` is not it —
- * that fires align actions and holds no value; this holds one.
+ * The square is a field's height at the same size, so it sits beside an Input. The arrow keys move the point.
  *
- * ON THE CONTROL RAMP. The square is exactly a field's height at the same `size`, so it sits beside
- * an `Input` without a step: xs 22 · sm 24 · md 32 (touch 32 · 32 · 36, as the fields grow). Below the ramp, `2xs` is
- * the 16 icon slot (kolbox's rail row, 2026-11-18): nine 4 dots 2 apart on no ground. The
- * ground is the control's (`--kol-tone-bg`, else surface-secondary), so `tone` and a toned wrapper
- * reach it as they reach an Input. No border — the field family has none.
- *
- * INKS (the icon ink law — oq, never fg): a point rests at oq-24, a hovered one lifts to oq-48, the
- * selected one is the accent. Focus is the segmented strip's quiet ring, drawn on the square.
- *
- * A11y: a radiogroup of nine radios with a roving tabindex — Tab lands on the selected point,
- * ←/→ move x and ↑/↓ move y (selection and focus together, no wrap).
- *
- *   <OriginPicker value={anchor} onChange={setAnchor} ariaLabel="Transform origin" size="sm" />
- *
- * @param {[number, number]} value - The selected point `[x, y]`, each 0 · 0.5 · 1 (0 = left / top)
- * @param {(value:[number, number]) => void} onChange - Fired with the new `[x, y]` on click or arrow key
- * @param {'2xs'|'xs'|'sm'|'md'} [size='sm'] - The control step — the square matches a field of this size; `2xs` is the 16 icon slot
- * @param {string} [tone='default'] - The control set's tone (the ground); default inherits a wrapper's
- * @param {string} [ariaLabel='Origin'] - The group's accessible name
- * @param {string} [className] - Extra classes on the square
- * @param {'horizontal'|'vertical'} [flow] - Auto layout's alignment (2026-12-05): the picked point draws three
- *   bars across the flow instead of the dot, and the box is the cell's width and two field rows tall (`size` unused)
- *
- *   <OriginPicker flow="horizontal" value={align} onChange={setAlign} ariaLabel="Alignment" />
+ * @param {[number, number]} value  the point, `[x, y]`, each 0, 0.5 or 1 from the top left
+ * @param {(value: [number, number]) => void} onChange  called with the new point
+ * @param {'2xs'|'xs'|'sm'|'md'} [size='xs']  the square matches a field of this size; `2xs` is a 16 icon
+ * @param {'horizontal'|'vertical'} [flow]  for auto layout: the picked point draws three bars, and the box fills its cell, two fields tall
+ * @param {string} [tone='default']  the ground's tone
+ * @param {string} [ariaLabel='Origin']  its name for a screen reader
+ * @param {string} [className]  on the square
  */
 export default function OriginPicker({
   value = [0.5, 0.5],
   onChange,
   flow,
-  size = 'sm',
+  size = 'xs',
   tone = 'default',
   ariaLabel = 'Origin',
   className = '',
-  accent,
 }) {
   const refs = useRef([])
   const sel = [STEPS.indexOf(value?.[0]), STEPS.indexOf(value?.[1])]
@@ -80,14 +60,13 @@ export default function OriginPicker({
 
   return (
     <div
-      data-accent={accent === 'secondary' ? accent : undefined}
       role="radiogroup"
       aria-label={ariaLabel}
       className={[
         `kol-origin-picker ${flow ? 'grid' : 'inline-grid'} grid-cols-3 shrink-0`,
         flow ? 'bg-[var(--kol-input-bg,var(--kol-tone-bg,var(--kol-surface-secondary)))]' : 'bg-[var(--kol-tone-bg,var(--kol-surface-secondary))]',
         'has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-[var(--kol-focus-ring-quiet)] has-[:focus-visible]:-outline-offset-2',
-        flow ? FLOW_BOX : SIZE[size] ?? SIZE.sm,
+        flow ? FLOW_BOX : SIZE[size] ?? SIZE.xs,
         toneClass(tone),
         className,
       ].filter(Boolean).join(' ')}

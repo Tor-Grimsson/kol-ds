@@ -48,7 +48,7 @@ export default function AccountForm({ title, fields = [], okLabel, footer, onSub
           autoFocus={i === 0}
           placeholder={f.placeholder}
           aria-label={f.placeholder}
-          size="md"
+          size="xs"
           value={vals[f.id]}
           onChange={(e) => setVals((v) => ({ ...v, [f.id]: e.target.value }))}
           className="w-full"
@@ -61,7 +61,7 @@ export default function AccountForm({ title, fields = [], okLabel, footer, onSub
           {footer.text} <a href={footer.href ?? '#'} onClick={(e) => { if (footer.onPress) { e.preventDefault(); footer.onPress() } }} className="text-emphasis underline">{footer.link}</a>
         </p>
       )}
-      <Button type="submit" size="md" className={`self-start${box ? '' : ' mt-4'}`} disabled={busy || !!done}>{okLabel}</Button>
+      <Button type="submit" size="xs" className={`self-start${box ? '' : ' mt-4'}`} disabled={busy || !!done}>{okLabel}</Button>
     </>
   )
   return box

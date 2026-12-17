@@ -11,7 +11,7 @@ export default function WindowSwatchesPreview() {
   const pick = (hex) => { if (hex) setRecent((r) => [hex, ...r.filter((h) => h !== hex)].slice(0, 8)); setValue(hex ? hex.toUpperCase() : null) }
   return (
     <>
-      <Button size="sm" pressed={open} onClick={() => setOpen(!open)}>Swatches</Button>
+      <Button size="xs" pressed={open} onClick={() => setOpen(!open)}>Swatches</Button>
       {open && <WindowSwatches value={value} recent={recent} custom={custom} onPick={pick}
         onAdd={(hex) => setCustom((c) => (c.includes(hex) ? c : [...c, hex]))} onClose={() => setOpen(false)} />}
     </>

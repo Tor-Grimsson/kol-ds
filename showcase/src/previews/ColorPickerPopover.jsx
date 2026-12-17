@@ -50,7 +50,7 @@ function footerFor(variant, set) {
           </button>
         ))}
       </div>
-      <Button size="sm" tone="ghost" onClick={() => { set('transparent'); close() }}>None</Button>
+      <Button size="xs" variant="ghost" onClick={() => { set('transparent'); close() }}>None</Button>
     </div>
   ) : undefined
 }

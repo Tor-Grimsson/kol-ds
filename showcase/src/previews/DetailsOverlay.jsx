@@ -20,7 +20,7 @@ export default function DetailsOverlayPreview() {
   const [open, setOpen] = useState(false)
   return (
     <>
-      <Button tone="ghost" size="sm" iconOnly="maximize" aria-label="Expand" onClick={() => setOpen(true)} />
+      <Button variant="ghost" size="xs" iconOnly="maximize" aria-label="Expand" onClick={() => setOpen(true)} />
       <DetailsOverlay open={open} onClose={() => setOpen(false)} title="Projects" columns={columns} rows={rows} />
     </>
   )

@@ -27,8 +27,8 @@ const PasteGame = ({ onLoad }) => {
   return (
     <>
       <Button
-        tone="ghost"
-        size="sm"
+        variant="ghost"
+        size="xs"
         iconLeft="edit"
         ref={popover.refs.setReference}
         {...popover.getReferenceProps()}
@@ -45,7 +45,7 @@ const PasteGame = ({ onLoad }) => {
           />
           {error && <p className="kol-mono-12 text-fg-secondary">{error}</p>}
           <div className="flex items-center gap-2">
-            <Button tone="primary" size="sm" onClick={handleLoad} disabled={busy || !input.trim()}>
+            <Button variant="secondary" size="xs" onClick={handleLoad} disabled={busy || !input.trim()}>
               {busy ? 'Loading…' : 'Load game'}
             </Button>
           </div>

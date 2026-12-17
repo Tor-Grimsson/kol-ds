@@ -38,14 +38,14 @@ import Button from '../atoms/Button.jsx'
  * @param {Function}  [onClose]     the ×
  * @param {string}    [className]
  */
-const CTL = 'inline-flex size-6 shrink-0 items-center justify-center rounded-full text-oq-64 hover:text-oq-96 hover:bg-ui-field-hover focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)] cursor-pointer'
+const CTL = 'inline-flex size-6 shrink-0 items-center justify-center rounded-full text-oq-64 hover:text-oq-96 hover:bg-ui-field-hover kol-press cursor-pointer'
 const CHEV = '[--kol-app-ic:var(--kol-app-chev-sm)]'
 
 export default function Header({ variant = 'property', icon, title, kind, onSwitch, end, onExpand, onCollapseH, collapsedV = false, onCollapseV, onMinimise, onClose, className = '' }) {
   const toggles = <>
-    {onExpand && <Button tone="ghost" size="sm" iconOnly="arrow-upright" aria-label="Expand" onClick={onExpand} />}
-    {onCollapseH && <Button tone="ghost" size="sm" iconOnly={variant === 'nav' ? 'panel-left' : 'panel-right'} aria-label="Collapse" onClick={onCollapseH} />}
-    {onCollapseV && <Button tone="ghost" size="sm" iconOnly={collapsedV ? 'chevron-down' : 'chevron-up'} className={CHEV}
+    {onExpand && <Button variant="ghost" size="xs" iconOnly="arrow-upright" aria-label="Expand" onClick={onExpand} />}
+    {onCollapseH && <Button variant="ghost" size="xs" iconOnly={variant === 'nav' ? 'panel-left' : 'panel-right'} aria-label="Collapse" onClick={onCollapseH} />}
+    {onCollapseV && <Button variant="ghost" size="xs" iconOnly={collapsedV ? 'chevron-down' : 'chevron-up'} className={CHEV}
       aria-label={collapsedV ? 'Expand' : 'Collapse'} aria-expanded={!collapsedV} onClick={onCollapseV} />}
   </>
   const any = end || onExpand || onCollapseH || onCollapseV
@@ -57,7 +57,7 @@ export default function Header({ variant = 'property', icon, title, kind, onSwit
       <div className="ml-auto flex items-center gap-4">
         {end}{toggles}
         {onClose && <button type="button" aria-label="Close" onClick={onClose}
-          className="ml-3 size-7 inline-flex items-center justify-center rounded-md text-[20px] leading-none text-oq-64 hover:text-(--kol-fg-96) hover:bg-(--kol-oq-08) focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)]">×</button>}
+          className="ml-3 size-7 inline-flex items-center justify-center rounded-md text-[20px] leading-none text-oq-64 hover:text-(--kol-fg-96) hover:bg-(--kol-oq-08) kol-press">×</button>}
       </div>
     </header>
   )
@@ -74,7 +74,7 @@ export default function Header({ variant = 'property', icon, title, kind, onSwit
 
   const slot = variant === 'nav' && !isValidElement(title) && title != null && title !== false
     ? (
-      <button type="button" onClick={onSwitch} className="flex h-10 w-full items-center gap-2.5 rounded-[var(--kol-app-list-r)] px-2.5 text-left cursor-pointer hover:bg-ui-field-hover focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)]">
+      <button type="button" onClick={onSwitch} className="flex h-10 w-full items-center gap-2.5 rounded-[var(--kol-app-list-r)] px-2.5 text-left cursor-pointer hover:bg-ui-field-hover kol-press">
         {icon && <IconLoader name={icon} size={18} className="shrink-0 text-oq-96" />}
         <span className="kol-app-body-lg min-w-0 flex-1 truncate text-fg-emphasis">{title}</span>
         {onSwitch && <IconLoader name="chevron-down" size="var(--kol-app-chev-sm)" className="shrink-0 text-oq-64" />}
@@ -90,7 +90,7 @@ export default function Header({ variant = 'property', icon, title, kind, onSwit
           : <span className="kol-app-panel text-emphasis min-w-0 flex-1 truncate">{slot}</span>)}
       {(any || onClose) && <span className="ml-auto flex shrink-0 items-center gap-1">
         {end}{toggles}
-        {onClose && <Button tone="ghost" size="sm" iconOnly="x" aria-label="Close" onClick={onClose} />}
+        {onClose && <Button variant="ghost" size="xs" iconOnly="x" aria-label="Close" onClick={onClose} />}
       </span>}
     </div>
   )

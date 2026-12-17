@@ -4,61 +4,37 @@ import SliderPanel from './SliderPanel.jsx'
 import LabeledControl from './LabeledControl.jsx'
 
 /**
- * Slider — range slider with label and a value readout. The LINEAR VARIANT of
- * Knob (molecules/Knob.jsx): both implement the shared value-control
- * contract — `value` / `min` / `max` / `step` / `onChange(next: number)` /
- * `label` / `size` / `disabled` / `formatValue` / `defaultValue`.
- * Controlled; onChange always fires with the plain number.
+ * Slider — A track to pick a number between two ends.
  *
- * One bare inline row: label · track · readout. (Bordered `default` and chip
- * `subtle` variants retired 2026-07-08 — minimal is the only single slider.)
- *
- * Track color is `--kol-slider-track`. Set it per-instance via
- * `style={{ '--kol-slider-track': '…' }}` on this component, or from ANY
- * ancestor — `.slider-black` reads it as a fallback rather than declaring it,
- * so it inherits (SliderTrackVariableNotForwarded, kol-mirror 2026-08-30: both
- * routes were documented and neither was wired, so consumers were reaching into
- * `.slider-black` by specificity from their own stylesheets).
- * `--kol-slider-playhead` works the same way on the dual rail.
- * The minimal track reads the shared track tokens (`--kol-track-h` · `-r` · `-bg` · `-run`, kol-theme
- * `.kol-track`, 2026-11-07) — ProgressBar draws the same track from them.
- *
- * DUAL + PLAYHEAD (SliderDualThumbAndPlayhead, kol-mirror 2026-08-30):
- * `variant="dual"` stacks two native ranges on one rail for an in/out pair,
- * with an optional draggable playhead. Built because mirror was maintaining a
- * verbatim copy of this component's CSS at 10 call sites to get it — 8 of which
- * needed nothing else. The clamp lives HERE, not in the consumer: an in-thumb
- * that can cross its out-thumb is a bug every caller would re-fix.
- *
- * @param {Object} props
- * @param {string} props.label - Slider label text
- * @param {number} props.min - Minimum value (default: 0)
- * @param {number} props.max - Maximum value (default: 100)
- * @param {number} props.value - Controlled value within min–max
- * @param {Function} props.onChange - (next: number) => void change handler
- * @param {number} props.step - Slider step increment (default: 1)
- * @param {number} props.size - Track length in px (mirrors Knob's dial px size); unset = fluid flex-1 track
- * @param {boolean} props.disabled - Disables track + readout and dims the control (default: false)
- * @param {Function} props.formatValue - Optional formatter for displayed value; Knob's default readout is `${value}%`
- * @param {string} props.className - Additional wrapper classes
- * @param {number} props.displayWidth - Width of the value readout, in characters (default: 6)
- * @param {'rail'} props.readoutPreset - the readout Input's `preset` (2026-10-25): `rail` takes the chip to 8 at the sides, a rail row's digits
- * @param {string} props.fontSize - Font size for label/value (e.g., '11px')
- * @param {Object} props.style - forwarded to the wrapper; the seam for `--kol-slider-track` / `--kol-slider-playhead`
- * @param {number} props.defaultValue - alt-click the control resets to this (falls back to `min`). Same contract on Knob
- * @param {'input'|'value'|'none'} props.readout - `input` (default) an editable Input · `value` a plain right-aligned span, Knob's own display-only readout · `none`.
- * @param {'minimal'|'dual'|'scrub'|'panel'} props.variant - `dual` = two thumbs on one rail; `scrub` = a media scrubber: the thin track with the 4 × 28 pill knob (`.kol-playback-scrub`; `PlaybackBar`'s, 2026-10-02); `panel` = the rack slider (was kol-hardware `Fader`, merged 2026-10-01): a drawn 2px track for a hardware panel; takes `value`, `onChange`, `min`, `max`, `step` and `label` plus `onHold`. ONE SLIDER, ITS LOOK THE THEME'S, the row's gap, the range's hit height and field, the run, the readout's width, padding and type are `--kol-slider-*` (kol-theme, Slider); the default theme leaves them unset, `data-theme-variant="kolbox"` sets kolbox's (the 2px oq-24 track with the run in the ink, a 16 range, the value mono 12 / 16 40 wide; with the `input` readout the track in an oq-16 field and the number 2 apart, at least 48). The old branches are in `_tmp/2026-11-29-one-set-fold/`
- * @param {number[]} props.stops - values marked on the track, a 2 mark each under the thumb's centre (a variable font's named weights); every horizontal slider's since W2 run 2
- * @param {'horizontal'|'vertical'} props.direction - `vertical` stands the track upright at `height`, label above and readout below (2026-10-02 — the volume ranges were hand-drawn for want of it). On `panel`, horizontal takes the row and shows a readout
- * @param {number} props.height - vertical only — the track's length in px (default 96; panel 60)
- * @param {string} props['aria-label'] - names the range when there is no visible `label`
- * @param {Function} props.onHold - panel only — touch hold, 500ms: `({ label, value, min, max, step }) => void`; the holder opens its sheet
- * @param {number} props.value2 - dual only — the out value
- * @param {Function} props.onChange2 - dual only — (next: number) => void for the out thumb
- * @param {string} props.label1 - dual only — replaces the formatted in value above the rail
- * @param {string} props.label2 - dual only — replaces the formatted out value
- * @param {number|null} props.playhead - dual only — marker position in min…max; null renders nothing and attaches no listeners
- * @param {Function} props.onPlayheadChange - dual only — (next: number) => void; omit and the marker is not draggable and the rail does not seek
+ * @param {string}                              [label]                    the words before the track
+ * @param {number}                              [value=0]                  the value
+ * @param {Function}                            onChange                   `(next) => void`, always a plain number
+ * @param {number}                              [min=0]                    the low end
+ * @param {number}                              [max=100]                  the high end
+ * @param {number}                              [step=1]                   how far the value moves at a time
+ * @param {number[]}                            [stops]                    values marked on the track
+ * @param {'input'|'value'|'none'}              [readout='input']          the value beside the track: a field to type in, plain text, or nothing
+ * @param {Function}                            [formatValue]              `(value) => text`, how the value reads
+ * @param {number}                              [displayWidth=6]           the readout's width, in characters
+ * @param {'rail'}                              [readoutPreset]            `rail` fits the readout to a rail's rows
+ * @param {number}                              [defaultValue]             where an Alt-click puts it back; unset, `min`
+ * @param {boolean}                             [disabled=false]           cannot be moved
+ * @param {'minimal'|'dual'|'scrub'|'panel'}    [variant='minimal']        `dual` has two ends, `scrub` scrubs through a video, `panel` is the slider of a hardware panel
+ * @param {'horizontal'|'vertical'}             [direction='horizontal']   `vertical` stands it upright
+ * @param {number}                              [size]                     the track's length in px; unset, it fills the row
+ * @param {number}                              [height=96]                vertical only: the track's length in px, 60 on `panel`
+ * @param {number}                              [value2]                   dual only: the high end's value
+ * @param {Function}                            [onChange2]                dual only: `(next) => void` for the high end
+ * @param {string}                              [label1]                   dual only: the words over the low end, in place of its value
+ * @param {string}                              [label2]                   dual only: the words over the high end
+ * @param {number|null}                         [playhead=null]            dual only: a marker between the ends
+ * @param {Function}                            [onPlayheadChange]         dual only: `(next) => void`; set, the marker can be dragged and a press on the track moves it
+ * @param {Function}                            [onHold]                   panel only: a long press on a touch screen, `({ label, value, min, max, step }) => void`
+ * @param {string}                              [fontSize]                 the label's and the value's text size
+ * @param {Object}                              [style]                    on the outer box; set `--kol-slider-track` or `--kol-slider-playhead` here
+ * @param {string}                              [id]                       the track's id, so a label elsewhere reaches it (Field sets it); on `dual`, the low end's
+ * @param {string}                              [aria-label]               its name, when there is no label
+ * @param {string}                              [className]                extra classes
  */
 const Slider = ({
   label,
@@ -88,10 +64,11 @@ const Slider = ({
   height,
   onHold,
   stops,
-  accent,
+  id,
   'aria-label': ariaLabel,
 }) => {
-  const sliderId = useId()
+  const ownId = useId()
+  const sliderId = id ?? ownId
   const readoutKind = readout ?? 'input'
 
   const handleChange = (e) => {
@@ -196,18 +173,25 @@ const Slider = ({
   )
   const labelClass = `kol-helper-12 text-strong ${disabled ? 'opacity-50' : ''}`.trim()
   const row = ({ className: cls, style: st, onClick, children }) => {
-    if (!label) return <div data-accent={accent === 'secondary' ? accent : undefined} className={cls} style={st} onClick={onClick}>{children}</div>
+    if (!label) return <div className={cls} style={st} onClick={onClick}>{children}</div>
     const outer = cls.split(/\s+/).filter((c) => !/^(control-slider|control-slider--input|shadow-none|h-7)$/.test(c)).join(' ')
     return (
-      <LabeledControl data-accent={accent === 'secondary' ? accent : undefined} horizontal label={labelEl} labelWidth="fit-content" labelClass={labelClass}
-        className={`${/(^|\s)(hidden|block|flex|inline-flex|grid)(?=\s|$)/.test(outer) ? '' : 'inline-flex'} ${outer}`} style={st} onClick={onClick}>
+      <LabeledControl horizontal label={labelEl} labelWidth="fit-content" labelClass={labelClass}
+        className={`${/(^|\s)(hidden|block|flex|inline-flex|grid)(?=\s|$)/.test(outer) ? '' : 'inline-flex'} gap-3 ${outer}`} style={st} onClick={onClick}>
         <div className={`flex w-full ${cls.split(/\s+/).filter((c) => /^(control-slider|control-slider--input|shadow-none|h-7)$/.test(c)).join(' ')}`}>{children}</div>
       </LabeledControl>
     )
   }
+  const valueBox = (text, sizes, cls = '') => (
+    <span className={`kol-slider-value inline-grid shrink-0 whitespace-nowrap ${cls} ${disabled ? 'opacity-50' : ''}`} style={fontSize ? { fontSize } : undefined}>
+      {sizes.map((t, i) => <span key={i} aria-hidden="true" className="invisible [grid-area:1/1]">{t}</span>)}
+      <span className="[grid-area:1/1]">{text}</span>
+    </span>
+  )
+  const ends = [fmt(min), fmt(max)]
   const column = ({ className: cls, style: st, onClick, children }) => (label
-    ? <LabeledControl data-accent={accent === 'secondary' ? accent : undefined} label={labelEl} labelClass={labelClass} className={cls} style={st} onClick={onClick}>{children}</LabeledControl>
-    : <div data-accent={accent === 'secondary' ? accent : undefined} className={cls} style={st} onClick={onClick}>{children}</div>)
+    ? <LabeledControl label={labelEl} labelClass={labelClass} className={cls} style={st} onClick={onClick}>{children}</LabeledControl>
+    : <div className={cls} style={st} onClick={onClick}>{children}</div>)
 
   if (variant === 'dual') {
     const v1 = value ?? min
@@ -232,6 +216,7 @@ const Slider = ({
             onPointerDown={(e) => { if (e.target === e.currentTarget) seekTo(e.clientX) }}
           >
             <div className="kol-slider-dual-rail" />
+            <div className="kol-slider-dual-run" style={{ left: `calc(6px + (100% - 12px) * ${max > min ? (v1 - min) / (max - min) : 0})`, right: `calc(6px + (100% - 12px) * ${max > min ? 1 - (v2 - min) / (max - min) : 0})` }} />
             {playhead != null && max > min && (
               <div
                 className="kol-slider-dual-playhead"
@@ -241,11 +226,12 @@ const Slider = ({
             )}
             <input
               type="range"
+              id={id}
               min={min} max={max} step={step} value={v1}
               disabled={disabled}
               aria-label={label1 ?? 'In'}
               onChange={(e) => onChange?.(Math.min(Number(e.target.value), v2))}
-              className="kol-slider-range kol-slider-range--in"
+              className="kol-slider-range"
               style={{ zIndex: 1 }}
             />
             <input
@@ -254,11 +240,14 @@ const Slider = ({
               disabled={disabled}
               aria-label={label2 ?? 'Out'}
               onChange={(e) => onChange2?.(Math.max(Number(e.target.value), v1))}
-              className="kol-slider-range kol-slider-range--out"
+              className="kol-slider-range"
               style={{ zIndex: 2 }}
             />
           </div>
         </div>
+        {!showLabels && readoutKind !== 'none' && (
+          valueBox(`${fmt(v1)} to ${fmt(v2)}`, ends.flatMap((a) => ends.map((b) => `${a} to ${b}`)))
+        )}
       </> })
   }
 
@@ -285,7 +274,7 @@ const Slider = ({
     <span className={`relative flex items-center ${length ? 'flex-none' : 'min-w-0 flex-1'}`}>
       {rangeInput}
       {stops.map((v) => (
-        <span key={v} data-slider-stop={v} className="pointer-events-none absolute top-1/2 size-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-oq-64"
+        <span key={v} data-slider-stop={v} className="pointer-events-none absolute top-[calc(50%+6px)] size-0.5 -translate-x-1/2 rounded-full bg-oq-64"
           style={{ left: `calc(var(--kol-slider-field-px, 0px) + 6px + (100% - 12px - 2 * var(--kol-slider-field-px, 0px)) * ${(v - min) / ((max - min) || 1)})` }} />
       ))}
     </span>
@@ -296,7 +285,7 @@ const Slider = ({
       type="text"
       inputMode="decimal"
       variant="filled"
-      size="sm"
+      size="xs"
       preset={readoutPreset}
       chars={displayWidth}
       value={draft}
@@ -308,14 +297,7 @@ const Slider = ({
       onKeyDown={onKeyDown}
       className="kol-slider-number"
     />
-  ) : readoutKind === 'value' ? (
-    <span
-      className={`kol-slider-value shrink-0 ${disabled ? 'opacity-50' : ''}`}
-      style={fontSize ? { fontSize } : undefined}
-    >
-      {displayValue}
-    </span>
-  ) : null
+  ) : readoutKind === 'value' ? valueBox(displayValue, ends, vertical ? 'text-center' : '') : null
 
   if (vertical) {
     return column({ className: `inline-flex flex-col items-center gap-2 ${className}`, style, onClick: onAltReset, children: <>

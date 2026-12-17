@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-print
 
+## 0.2.2 — 2026-12-17
+
+- PrintStudio's fields, Layout dropdown and export buttons take the new size names (`xs`); PDF is the `primary` Button.
+
 ## 0.2.1 — 2026-12-13
 
 - Comments out: every comment the no-comments rule does not allow is gone (`docs/operations/11-development-rules/01-no-comments.md`); the code is unchanged.

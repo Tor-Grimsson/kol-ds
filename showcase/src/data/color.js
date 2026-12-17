@@ -4,7 +4,7 @@
  * Single source of truth for the /reference color surface. Two top-level
  * groups:
  *
- *   BRAND_COLORS_SECTIONS  — identity layer: aliases · hue ramps · cream · grey
+ *   THEME_COLORS_SECTIONS  — the theme's accent and its base colours
  *   UI_COLORS_SECTIONS     — chrome layer:    surface · state · absolute ·
  *                            fg-* opacity primitives · fg-* class families
  *
@@ -16,97 +16,17 @@
  * `columns` is a string key resolved by COLOR_COLUMNS in Reference.jsx
  * (JSX render funcs can't live in pure data files; that's the bridge).
  */
+import { BASE_RAMPS, BASE_THEMES } from '../lib/bases.js'
 
-export const BRAND_RAMPS = [
-  {
-    id: 'brand-yellow', label: 'Yellow', anchor: 300,
-    stops: [100, 200, 300, 400, 500],
-    note: 'Pure-yellow lock — `#FF` red channel through all stops, no orange contamination.',
-    rowNotes: {
-      100: 'Lightest tint.',
-      300: 'Anchor — saffron. Brand primary.',
-      500: 'Deepest yellow before orange territory.',
-    },
-  },
-  {
-    id: 'brand-red', label: 'Red', anchor: 200,
-    stops: [100, 200, 300, 400, 500],
-    note: 'Rust / terracotta. Anchor at 200 (light side) per source refs.',
-    rowNotes: {
-      100: 'Light rust.',
-      200: 'Anchor — rust / terracotta. Brand secondary.',
-      500: 'Deepest rust.',
-    },
-  },
-  {
-    id: 'brand-blue', label: 'Blue', anchor: 400,
-    stops: [100, 200, 300, 400, 500],
-    note: 'Saturated steel descending into navy. Anchor at 400 — canonical brand navy.',
-    rowNotes: {
-      100: 'Saturated steel blue.',
-      200: 'Bridge — saturated → desaturated.',
-      400: 'Anchor — navy. Ink on brand-primary.',
-      500: 'Deepest navy.',
-    },
-  },
-  {
-    id: 'brand-orange', label: 'Orange', anchor: 300,
-    stops: [100, 200, 300, 400, 500],
-    note: 'Hybrid hue lock — light tints + deep stops, no yellow lean at saturated mid.',
-    rowNotes: {
-      100: 'Light cream-orange.',
-      300: 'Anchor — saturated orange.',
-      500: 'Deepest orange.',
-    },
-  },
-  {
-    id: 'brand-teal', label: 'Teal', anchor: 300,
-    stops: [100, 200, 300, 400, 500],
-    note: 'Cool counterpoint to the warm dominant. Anchor at 300; tints derived from anchor.',
-    rowNotes: {
-      100: 'Light pastel teal.',
-      300: 'Anchor — cool counterpoint to the warm dominant.',
-      500: 'Deepest teal.',
-    },
-  },
-  {
-    id: 'cream', label: 'Cream',
-    stops: [100, 200, 300, 400, 500],
-    note: 'Utility neutral, no anchor.',
-    rowNotes: {
-      100: 'Lightest cream.',
-    },
-  },
-  {
-    id: 'grey', label: 'Greyscale',
-    stops: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900],
-    note: 'Fixed 10-stop neutral (theme-independent) — the slide-deck scale. Theme-aware opaque greys use --kol-oq-*.',
-    rowNotes: {
-      50:  'Paper.',
-      900: 'Ink. Page bg in dark mode.',
-    },
-  },
-]
-
-const HUE_RAMPS = BRAND_RAMPS.filter(r => r.id.startsWith('brand-'))
-const CREAM_RAMP = BRAND_RAMPS.find(r => r.id === 'cream')
-const GREY_RAMP  = BRAND_RAMPS.find(r => r.id === 'grey')
-
-const rampTokenBase = (id) =>
-  id.startsWith('brand-') ? id.replace('brand-', 'kol-color-')
-  : id === 'cream'        ? 'kol-color-cream'
-  : id
-
-const rampToRows = (ramp) => ramp.stops.map(s => ({
-  token: `--${rampTokenBase(ramp.id)}-${s}`,
-  note:  ramp.rowNotes?.[s] || (s === ramp.anchor ? 'Anchor.' : ''),
-}))
+const baseRows = (theme) => BASE_RAMPS
+  .filter((r) => r.theme === theme)
+  .flatMap((r) => r.stops.map((s) => ({ token: s.token, note: '' })))
 
 const aliasRows = [
-  { token: '--kol-accent-primary',      resolvesTo: '--kol-color-yellow-300', use: 'Dominant identity color (kicker, link, accent-tinted text)' },
-  { token: '--kol-accent-on-primary',   resolvesTo: '--kol-color-blue-400',   use: 'Ink that goes on top of accent-primary' },
-  { token: '--kol-accent-secondary',    resolvesTo: '--kol-color-red-200',    use: 'Secondary identity color' },
-  { token: '--kol-accent-on-secondary', resolvesTo: '--kol-color-cream-100',  use: 'Ink that goes on top of accent-secondary' },
+  { token: '--kol-accent-primary',      resolvesTo: '--kol-base-default-blue-670', use: 'Dominant identity color (kicker, link, accent-tinted text)' },
+  { token: '--kol-accent-on-primary',   resolvesTo: '--kol-base-default-grey-1000', use: 'Ink that goes on top of accent-primary' },
+  { token: '--kol-accent-secondary',    resolvesTo: '--kol-accent-primary', use: 'Secondary identity color' },
+  { token: '--kol-accent-on-secondary', resolvesTo: '--kol-accent-on-primary', use: 'Ink that goes on top of accent-secondary' },
 ]
 
 const surfaceRows = [
@@ -148,20 +68,7 @@ const fgPrimitiveRows = [
 ]
 
 const fgInverseRows = [
-  { token: '--kol-fg-inverse-01', utility: 'text-fg-inverse-01 / bg-fg-inverse-01 / border-fg-inverse-01', use: 'Barely visible — texture, near-invisible washes' },
-  { token: '--kol-fg-inverse-02', utility: 'text-fg-inverse-02 / bg-fg-inverse-02 / border-fg-inverse-02', use: 'Faint background tint' },
-  { token: '--kol-fg-inverse-04', utility: 'text-fg-inverse-04 / bg-fg-inverse-04 / border-fg-inverse-04', use: 'Code block bg, very subtle fill' },
-  { token: '--kol-fg-inverse-08', utility: 'text-fg-inverse-08 / bg-fg-inverse-08 / border-fg-inverse-08', use: 'Hairlines, dividers, default border (workhorse)' },
-  { token: '--kol-fg-inverse-12', utility: 'text-fg-inverse-12 / bg-fg-inverse-12 / border-fg-inverse-12', use: 'Soft borders, hover-state bgs' },
-  { token: '--kol-fg-inverse-16', utility: 'text-fg-inverse-16 / bg-fg-inverse-16 / border-fg-inverse-16', use: 'Faint elements, secondary borders' },
-  { token: '--kol-fg-inverse-24', utility: 'text-fg-inverse-24 / bg-fg-inverse-24 / border-fg-inverse-24', use: 'Disabled hints, lightest descriptor stop' },
-  { token: '--kol-fg-inverse-32', utility: 'text-fg-inverse-32 / bg-fg-inverse-32 / border-fg-inverse-32', use: 'Dim labels, quiet UI hints' },
-  { token: '--kol-fg-inverse-40', utility: 'text-fg-inverse-40 / bg-fg-inverse-40 / border-fg-inverse-40', use: 'Outline-button border' },
-  { token: '--kol-fg-inverse-48', utility: 'text-fg-inverse-48 / bg-fg-inverse-48 / border-fg-inverse-48', use: 'Labels, eyebrows, captions' },
-  { token: '--kol-fg-inverse-64', utility: 'text-fg-inverse-64 / bg-fg-inverse-64 / border-fg-inverse-64', use: 'Running copy, link default' },
   { token: '--kol-fg-inverse-80', utility: 'text-fg-inverse-80 / bg-fg-inverse-80 / border-fg-inverse-80', use: 'Lede paragraphs, emphasized body, <strong>' },
-  { token: '--kol-fg-inverse-88', utility: 'text-fg-inverse-88 / bg-fg-inverse-88 / border-fg-inverse-88', use: 'Near-emphasis (rarely needed; prefer text-emphasis)' },
-  { token: '--kol-fg-inverse-96', utility: 'text-fg-inverse-96 / bg-fg-inverse-96 / border-fg-inverse-96', use: 'Strong text just below full ink' },
 ]
 
 const oqStandardRows = [
@@ -182,20 +89,7 @@ const oqStandardRows = [
 ]
 
 const oqInverseRows = [
-  { token: '--kol-oq-inverse-01', utility: 'text-oq-inverse-01 / bg-oq-inverse-01 / border-oq-inverse-01', use: 'Barely visible — texture, near-invisible washes' },
-  { token: '--kol-oq-inverse-02', utility: 'text-oq-inverse-02 / bg-oq-inverse-02 / border-oq-inverse-02', use: 'Faint background tint' },
-  { token: '--kol-oq-inverse-04', utility: 'text-oq-inverse-04 / bg-oq-inverse-04 / border-oq-inverse-04', use: 'Code block bg, very subtle fill' },
-  { token: '--kol-oq-inverse-08', utility: 'text-oq-inverse-08 / bg-oq-inverse-08 / border-oq-inverse-08', use: 'Hairlines, dividers, default border (workhorse)' },
-  { token: '--kol-oq-inverse-12', utility: 'text-oq-inverse-12 / bg-oq-inverse-12 / border-oq-inverse-12', use: 'Soft borders, hover-state bgs' },
-  { token: '--kol-oq-inverse-16', utility: 'text-oq-inverse-16 / bg-oq-inverse-16 / border-oq-inverse-16', use: 'Faint elements, secondary borders' },
-  { token: '--kol-oq-inverse-24', utility: 'text-oq-inverse-24 / bg-oq-inverse-24 / border-oq-inverse-24', use: 'Disabled hints, lightest descriptor stop' },
-  { token: '--kol-oq-inverse-32', utility: 'text-oq-inverse-32 / bg-oq-inverse-32 / border-oq-inverse-32', use: 'Dim labels, quiet UI hints' },
-  { token: '--kol-oq-inverse-40', utility: 'text-oq-inverse-40 / bg-oq-inverse-40 / border-oq-inverse-40', use: 'Outline-button border' },
   { token: '--kol-oq-inverse-48', utility: 'text-oq-inverse-48 / bg-oq-inverse-48 / border-oq-inverse-48', use: 'Labels, eyebrows, captions' },
-  { token: '--kol-oq-inverse-64', utility: 'text-oq-inverse-64 / bg-oq-inverse-64 / border-oq-inverse-64', use: 'Running copy, link default' },
-  { token: '--kol-oq-inverse-80', utility: 'text-oq-inverse-80 / bg-oq-inverse-80 / border-oq-inverse-80', use: 'Lede paragraphs, emphasized body, <strong>' },
-  { token: '--kol-oq-inverse-88', utility: 'text-oq-inverse-88 / bg-oq-inverse-88 / border-oq-inverse-88', use: 'Near-emphasis (rarely needed; prefer text-emphasis)' },
-  { token: '--kol-oq-inverse-96', utility: 'text-oq-inverse-96 / bg-oq-inverse-96 / border-oq-inverse-96', use: 'Strong text just below full ink' },
 ]
 
 const fgFamilyRows = [
@@ -204,61 +98,29 @@ const fgFamilyRows = [
   { property: 'border-fg-NN', example: 'border-fg-08', hover: 'hover:border-fg-08', use: 'Borders, dividers, hairlines' },
 ]
 
-export const BRAND_COLORS_SECTIONS = [
+export const THEME_COLORS_SECTIONS = [
   {
-    id: 'brand-aliases',
-    label: '01 — brand · aliases',
-    title: 'Brand aliases',
+    id: 'accent',
+    label: '01 — accent',
+    title: 'Accent',
     intro:
-      "Semantic identity tokens. Pointers to ramp stops; consume these, not the " +
-      "raw stops, for brand-tinted surfaces.",
-    reasoning:
-      "Edit these four lines to rebrand without touching any consumer. Pairs " +
-      "(primary + on-primary, secondary + on-secondary) ensure ink-on-fill " +
-      "contrast holds across the system.",
+      "One accent per theme. The primary names the theme's base; the secondary " +
+      "names alias the primary.",
     tables: [
-      { caption: 'Brand aliases', columns: 'alias', rows: aliasRows },
+      { caption: 'Accent', columns: 'alias', rows: aliasRows },
     ],
   },
   {
-    id: 'brand-ramps',
-    label: '02 — brand · ramps',
-    title: 'Brand ramps',
+    id: 'bases',
+    label: '02 — bases',
+    title: 'Base colours',
     intro:
-      "Five hue families × 5 stops each (100–500). Anchors marked in the Note " +
-      "column. Hex values resolve live from kol-color.css — edit a token there, " +
-      "this updates on next render.",
-    reasoning:
-      "Anchor positions vary per ramp (yellow at 300, red at 200, blue at 400) " +
-      "— that's intentional, matching the source design references rather than " +
-      "enforcing a symmetry rule. Stops are derived around the anchor, not " +
-      "evenly distributed.",
-    tables: [{
-      caption: 'Brand hue ramps',
-      columns: 'ramp',
-      rows: HUE_RAMPS.flatMap(rampToRows),
-    }],
-  },
-  {
-    id: 'cream',
-    label: '03 — brand · cream',
-    title: 'Cream ramp',
-    intro: "Utility neutral, no anchor. 5 stops (100–500).",
-    tables: [
-      { caption: 'Cream ramp', columns: 'ramp', rows: rampToRows(CREAM_RAMP) },
-    ],
-  },
-  {
-    id: 'grey',
-    label: '04 — brand · greyscale',
-    title: 'Greyscale',
-    intro:
-      "Fixed 10-stop neutral (theme-independent) — the slide-deck scale. " +
-      "Carries the canvas (60%) and structural ink (30%) of the 60/30/10 ratio. " +
-      "Theme-aware opaque greys use --kol-oq-*.",
-    tables: [
-      { caption: 'Greyscale', columns: 'ramp', rows: rampToRows(GREY_RAMP) },
-    ],
+      "Every theme colour names one of these (kol-color-bases.css): a set per " +
+      "theme, named by theme, hue and step, the step the OKLCH lightness times " +
+      "1000. Hex values resolve live.",
+    tables: BASE_THEMES.map((theme) => (
+      { caption: theme, columns: 'ramp', rows: baseRows(theme) }
+    )),
   },
 ]
 

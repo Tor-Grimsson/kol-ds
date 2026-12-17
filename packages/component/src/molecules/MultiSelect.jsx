@@ -4,33 +4,28 @@ import { Menu } from './Menu.jsx'
 import { indicatorSize } from '../hooks/glyphLadders.js'
 
 /**
- * MultiSelect — Several settings in one dropdown. closed it is the Dropdown's trigger, reading the
- * current value of every setting; open it is a popover with one column per setting, each under
- * its name, and it stays open while you pick across columns.
+ * MultiSelect — Several settings in one dropdown.
  *
- * WHY IT EXISTS (user, 2026-10-01, on the preview card's knob bar — variant, tone and size as
- * three controls in a row: *"or make a new component with multi select dropdown toggle, like an
- * 'overlay multi settings' component"*, then on the first mock: *"it should popover … I want this
- * component available for further development"*). First cut — the shape is open.
+ * Closed, the trigger reads every setting's value. Open, each setting is a column under its name, and the list stays
+ * open while you pick across them.
  *
- * Each setting is pick-one; the component holds several of them. For many-of-N in one list use
- * `SettingsMulti`; for one setting use `Dropdown`.
- *
- * @param {Array}    groups     `[{ id, label, options: [{ value, label }] }]` — one column each
- * @param {Object}   value      `{ [group.id]: value }` (controlled)
- * @param {Function} onChange   `(groupId, value) => void`
- * @param {ReactNode} [label]   the trigger's text; default is every current value, joined
- * @param {'xs'|'sm'|'md'|'lg'} [size='sm']
- * @param {'start'|'end'} [align='start']  the panel's edge flush with the trigger's
- * @param {string}   [className]
+ * @param {Array} [groups=[]] `[{ id, label, options: [{ value, label }] }]`, one column each
+ * @param {Object} [value={}] `{ [id]: value }`
+ * @param {Function} [onChange] `(id, value)` when a row is picked
+ * @param {ReactNode} [label] the trigger's text; unset, every value, joined
+ * @param {'xs'|'sm'|'md'|'lg'} [size=xs] the trigger, the rows and the headings
+ * @param {'start'|'end'} [align=start] which edge the list keeps with the trigger
+ * @param {boolean} [defaultOpen=false] opens on mount
+ * @param {string} [className] on the root
  */
-const ROW = { xs: 'kol-control-xs px-1 h-[var(--kol-ctl-xs)]', sm: 'kol-control-sm px-2 h-[var(--kol-ctl-sm)]', md: 'kol-control-md px-3 h-[var(--kol-ctl-md)]', lg: 'kol-control-lg px-4 h-[var(--kol-ctl-lg)]' }
+const ROW = { xs: 'kol-control-xs px-2 h-[var(--kol-ctl-xs)]', sm: 'kol-control-sm px-2 h-[var(--kol-ctl-sm)]', md: 'kol-control-md px-3 h-[var(--kol-ctl-md)]', lg: 'kol-control-lg px-4 h-[var(--kol-ctl-lg)]' }
 
-export default function MultiSelect({ groups = [], value = {}, onChange, label, size = 'sm', align = 'start', defaultOpen = false, className = '' }) {
+export default function MultiSelect({ groups = [], value = {}, onChange, label, size = 'xs', align = 'start', defaultOpen = false, className = '' }) {
   const labelOf = (g) => g.options.find((o) => o.value === value[g.id])?.label ?? value[g.id]
   return (
     <Menu
       align={align}
+      size={size}
       role="dialog"
       defaultOpen={defaultOpen}
       closeOnSelect={false}
@@ -44,16 +39,16 @@ export default function MultiSelect({ groups = [], value = {}, onChange, label, 
           aria-expanded={open}
           data-state={open ? 'open' : 'closed'}
         >
-          <span className="kol-dd-label"><span>{label ?? groups.map(labelOf).filter(Boolean).join(' · ')}</span></span>
+          <span className="kol-dd-label"><span>{label ?? groups.map(labelOf).filter(Boolean).join(', ')}</span></span>
           <IconLoader name="chevron-down" size={indicatorSize(size)} className="kol-dd-caret" />
         </button>
       )}
     >
-      <div className="flex gap-2">
+      <div className="flex gap-4">
         {groups.map((g) => (
           <div key={g.id} role="listbox" aria-label={g.label} className="flex min-w-32 flex-col">
-            <div className={`${ROW[size] ?? ROW.sm} flex shrink-0 items-center text-meta`}>{g.label}</div>
-            <MenuList items={g.options.map((o) => ({ key: o.value, hover: false, size, rowClass: ROW[size] ?? ROW.sm,
+            <div className="kol-menu-label flex shrink-0 items-center text-meta">{g.label}</div>
+            <MenuList items={g.options.map((o) => ({ key: o.value, hover: false, size, rowClass: ROW[size] ?? ROW.xs,
               onClick: () => onChange?.(g.id, o.value), indicator: o.value === value[g.id] ? 'dot' : undefined, label: o.label ?? o.value }))} />
           </div>
         ))}

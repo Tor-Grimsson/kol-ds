@@ -36,6 +36,20 @@ Live work only: every row here is a file in `inbox/`.
 
 | | Entry | About | Staged | State |
 |---|---|---|---|---|
+| 🔵 | [DashboardWall](inbox/DashboardWall.md) | **kol-website**: Folio's dashboard as one screen for a big monitor, design approved, pictures attached | 2026-12-17 | filed |
+| 🔵 | [BrowserMenuOnPhone](inbox/BrowserMenuOnPhone.md) | **kol-website**: on a phone the browser frame draws the whole menu above every page | 2026-12-17 | filed |
+| 🔵 | [FolioResumeApplications](inbox/FolioResumeApplications.md) | **kol-website**: Folio's Resume gets the PDF button and the applications; A4Pages cuts text in two-column sections | 2026-12-17 | filed |
+| 🔵 | [PhoneRail](inbox/PhoneRail.md) | **kol-fxr**: the phone's one rail: three rests, swipe down anywhere, one slider in focus | 2026-12-17 | filed |
+| 🔵 | [PhoneTopBar](inbox/PhoneTopBar.md) | **kol-fxr**: a phone editing screen's top with no band, each control on its own ground | 2026-12-17 | filed |
+| 🔵 | [PhoneCatalog](inbox/PhoneCatalog.md) | **kol-fxr**: a two-level list for the rail, its title fixed, a page in a row's place | 2026-12-17 | filed |
+| 🔵 | [PhoneHoldButton](inbox/PhoneHoldButton.md) | **kol-fxr**: a tap for the first action, a hold for the list, the hold shown | 2026-12-17 | filed |
+| 🔵 | [SliderTouchDrag](inbox/SliderTouchDrag.md) | **kol-fxr**: the slider under a finger, slower the further off the track | 2026-12-17 | filed |
+| 🔵 | [PhoneControlSizes](inbox/PhoneControlSizes.md) | **kol-fxr**: one size table for every control on a phone, arrows on dropdowns, small windows at the foot | 2026-12-17 | filed |
+| 🔵 | [MobileScreenSafeArea](inbox/MobileScreenSafeArea.md) | **kol-fxr**: `MobileScreen`'s fixed 47 becomes the phone's own inset | 2026-12-17 | filed |
+| 🔵 | [ModulePatchButtonsCut](inbox/ModulePatchButtonsCut.md) | **kol-fxr**: Save is cut in the 6 HP Patch module | 2026-12-17 | filed |
+| 🔵 | [PopoverClosesOnEmptyCanvas](inbox/PopoverClosesOnEmptyCanvas.md) | **kol-fxr**: `PopoverLayer`: a press on empty canvas closes the popover | 2026-12-17 | filed |
+| 🔵 | [RailFieldMathAndScrub](inbox/RailFieldMathAndScrub.md) | **kol-fxr**: `RailField` takes sums (`100*2`), and dragging its letter changes the number | 2026-12-17 | filed |
+| 🔵 | [TypeZoomStepperUnderDock](inbox/TypeZoomStepperUnderDock.md) | **kol-fxr**: the dock covers Type's zoom stepper in a window 1024 wide | 2026-12-17 | filed |
 
 ## Closed
 
@@ -64,6 +78,14 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 
 | | Receipt | Destination | Last known | Remainder here |
 |---|---|---|---|---|
+| 🟢 | [BrandColoursHome-branding](outbox/BrandColoursHome-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🟢 `closed` 2026-12-16 — kol-brand 0.3.0 | none — retired 2026-12-16, kol-theme 0.294.0, kol-framework 0.88.0 |
+| 🔵 | [OldColourNames-fxr](outbox/OldColourNames-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 `filed` 2026-12-16 | none until it returns |
+| 🔵 | [OldColourNames-website](outbox/OldColourNames-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🔵 `filed` 2026-12-16 | none until it returns |
+| 🟢 | [OldColourNames-branding](outbox/OldColourNames-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🟢 `closed` 2026-12-16 — kol-brand 0.4.0, kol-deck 0.4.4 | none |
+| 🔵 | [OldColourNames-mirror](outbox/OldColourNames-mirror.md) | **kol-mirror** — `~/dev/projects/kol-mirror/lobby/INDEX.md` | 🔵 `filed` 2026-12-16 | none until it returns |
+| 🔵 | [OldColourNames-monitor](outbox/OldColourNames-monitor.md) | **kol-monitor** — `~/dev/projects/kol-monitor/lobby/INDEX.md` | 🔵 `filed` 2026-12-16 | none until it returns |
+| 🟢 | [ColourOwnSwatches-fxr](outbox/ColourOwnSwatches-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-16 | **none** |
+| 🟢 | [ColourOwnValues-website](outbox/ColourOwnValues-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 closed 2026-12-16 | **none** |
 | 🔵 | [MinimizedUI-fxr](outbox/MinimizedUI-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 `filed` 2026-12-16 | none until it returns |
 | 🟢 | [BrowseAlignment-website](outbox/BrowseAlignment-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 closed 2026-12-15 | **none** |
 | 🟢 | [BrowseAlignment-fxr](outbox/BrowseAlignment-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🟢 closed 2026-12-15 | **none** |
@@ -95,6 +117,13 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 
 | Date | Event |
 |---|---|
+| 2026-12-17 | 🟢 **`FolioDemoOwnCorpus` closed**: apps/folio runs on a made-up corpus, 0 files match kol-website's record data; the release ticket `KolRelease1217-website` carries the receipt |
+| 2026-12-17 | ⚫ **`PhoneStageUnderRail`, `PhoneMenuSize` and `PhoneRecentsTopBand` withdrawn by kol-fxr**: built in fxr first, filed again once they work |
+| 2026-12-17 | 🔵 **`PhoneStageUnderRail`, `PhoneMenuSize` and `PhoneRecentsTopBand` filed from kol-fxr** (plan 102 W3, the phone walk) |
+| 2026-12-16 | 🔵 **`StarredColourRole` filed from kol-fxr**: the starred yellow reaches the star through the secondary accent, now the primary's copy; it wants a role colour of its own |
+| 2026-12-16 | 🟢 **`StarredColourRole` closed** — kol-theme 0.293.0 `--kol-status-starred` (#B57614 light, #FABD2F dark), kol-component 0.454.0 `IconToggle tone="starred"` on every star; remainder to kol-fxr: bump, Home's folder star onto the role |
+| 2026-12-16 | 🔵 **`BrandColoursHome-branding`, `ColourOwnSwatches-fxr` and `ColourOwnValues-website` filed to kol-branding, kol-fxr and kol-website**: the brand colours leave KOL (plan-2026-12-16-colour-tokens 4.2) |
+| 2026-12-16 | 🔵 **`OldColourNames-fxr`, `OldColourNames-website`, `OldColourNames-branding`, `OldColourNames-mirror`, `OldColourNames-monitor`** filed: each repo moves off the old colour names (plan-2026-12-16-colour-cut) |
 | 2026-12-16 | 🟢 **`CarouselRulesInTheme` closed**: kol-theme 0.290.0, kol-framework 0.86.0, kol-shell 0.171.0; receipt returned to kol-fxr |
 | 2026-12-15 | 🔵 **`CarouselRulesInTheme` filed from kol-fxr**: AppLanding's Carousel draws from kol-framework.css, which fxr leaves out; the stills stacked |
 | 2026-12-15 | 🟢 **`SignedOutLanding` closed**: kol-shell 0.170.0; receipt returned to kol-fxr |
@@ -1096,3 +1125,7 @@ Verified from the published tarball, not the version doc: npm was serving 200 on
 | 2026-12-09 | 🔵 FolioDashboardSlot, FolioResumeFeature and FolioBrandBookMode filed from kol-website (plan record-into-folio W2) |
 | 2026-12-09 | 🟡 FolioDashboardSlot, FolioResumeFeature and FolioBrandBookMode read; plan-2026-12-09-folio-website-tickets |
 | 2026-12-09 | 🟢 FolioDashboardSlot, FolioResumeFeature and FolioBrandBookMode closed on kol-folio 0.5.0 (plan-2026-12-09-folio-tickets-and-leftovers W1); kol-website's remainders in each resolution |
+| 2026-12-17 | 🔵 FolioDemoOwnCorpus filed from kol-website |
+| 2026-12-17 | 🔵 FolioResumeApplications filed from kol-website |
+| 2026-12-17 | 🔵 DashboardWall filed from kol-website |
+| 2026-12-17 | 🔵 BrowserMenuOnPhone filed from kol-website |

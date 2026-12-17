@@ -20,16 +20,16 @@ related:
 
 | Family | Components | Pictured | Belongs |
 |---|---|---|---|
-| [[01-core\|Core]] | 252 | 235 | The basics every family uses: buttons, fields, menus, rails, windows, layout. A part two families share is Core. |
-| [[02-editor\|Editor]] | 110 | 72 | kol-fxr's canvas editor: tools, layers, inspector, overlays, export. |
+| [[01-core\|Core]] | 227 | 210 | The basics every family uses: buttons, fields, menus, rails, windows, layout. A part two families share is Core. |
+| [[02-editor\|Editor]] | 107 | 69 | kol-fxr's canvas editor: tools, layers, inspector, overlays, export. |
 | [[03-type-lab\|Type lab]] | 10 | 5 | Font tools: glyph and kerning views, specimens drawn in a tool, the type tester. |
 | [[04-media\|Media]] | 22 | 22 | Pictures and video: viewers, galleries, the media window and library. |
 | [[05-timeline\|Timeline]] | 7 | 7 | Time-based parts: curves, keyframes, scrubbers, function plots, selection measures. |
 | [[06-dashboard\|Dashboard]] | 52 | 52 | Metrics only: charts, live cards, legends (kol-dashboards). |
-| [[07-workbox\|Workbox]] | 17 | 17 | Tasks, planning and the overview of them: kanban, task and project cards, calendars. |
+| [[07-workbox\|Workbox]] | 14 | 14 | Tasks, planning and the overview of them: kanban, task and project cards, calendars. |
 | [[08-reader\|Reader]] | 8 | 4 | Folio's reading and writing parts (kol-folio). |
-| [[09-website\|Website]] | 28 | 28 | A public site: navbar, footers, Section parts, content cards. |
-| [[10-docs\|Docs]] | 32 | 27 | Documentation: the docs shell, search, the workshop's exhibit parts. |
+| [[09-website\|Website]] | 27 | 27 | A public site: navbar, footers, Section parts, content cards. |
+| [[10-docs\|Docs]] | 31 | 26 | Documentation: the docs shell, search, the workshop's exhibit parts. |
 | [[11-chess\|Chess]] | 21 | 21 | The chess apparatus (kol-chess). |
 | [[12-store\|Store]] | 4 | 4 | Commerce: prints, prices, buy buttons (kol-store). |
 | [[13-hardware\|Hardware]] | 87 | 84 | Hardware panels and instruments (kol-hardware). |

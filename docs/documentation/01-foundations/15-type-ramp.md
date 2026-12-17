@@ -3,7 +3,7 @@ title: Type ramp
 type: reference
 status: draft
 created: 2026-11-14
-updated: 2026-12-13
+updated: 2026-12-17
 description: The size ramp and its styles
 aliases:
   - type-ramp
@@ -155,9 +155,9 @@ value. Switching the attribute on one page changes it to each set (showcase: Mar
 | `article` | the website article | `.kol-prose` | the website's articles |
 | `site` | the brand-guide text style, on `SiteLayout`: hero, chapter cards, one section per heading. Names no markdown element, so its elements are article's | `.kol-prose` in a page wash | brand pages |
 | `folio` | the reading app's text (`kol-reader-*`) | `.kol-reader-*` | folio, from W3.2 |
-| `workshop` | the workshop's documentation text (`kol-doc-*`) | `.kol-doc-*` | kol-workshop's DocumentationReader |
+| `workshop` | the workshop's documentation text (`kol-doc-*`); kolbox has its own, same sizes, Inter headings and lines of 36, 34, 24 and 20. Headings at `--kol-fg-emphasis`, lede and body at `--kol-fg-body`. In markdown: 16 between blocks, 40 over an h2, 32 over an h3 | `.kol-doc-*` | kol-workshop's DocumentationReader |
 
-Article held two generations of h1, title and display; the ramp-bound one is built. `MarkdownPage` folio and workshop render on the article's
+Article held two generations of h1, title and display; the ramp-bound one is built. `MarkdownPage` folio renders on the article's
 page structure (`.kol-prose`). "Document" in KOL names the sheet style (kol-branding's document app, `DocumentView`, `DocumentLibrary`), so it is not free
 as a package name.
 
@@ -187,13 +187,14 @@ the number shown, or a ramp step where the pair is one ([[03-typography|typograp
 |---|---|---|---|
 | workshop | eyebrow, table-th | 10 / 10 | U8 |
 | workshop | caption | 12 / 16 | L6 |
-| workshop | code-inline | 12 / auto | U6 |
+| workshop | code-inline | 12 / 12 | U6 |
 | workshop | code | 14 / 22.4 | T5 |
 | workshop | footer | 10 / 14 | T8 |
 | workshop | table-token | 12 / 12 | U6 |
 | workshop | table-copy | 12 / 18 | T6 (equal, written raw) |
 | workshop | heading | 32 / 38.4 | H5 |
 | workshop | section-title | 24 / 24 | U1 |
+| workshop | subsection-title | 16 / 24 | T4 |
 | workshop | lede | 16 / 25.6 | T4 |
 | workshop | body | 14 / 22.4 | T5 |
 | card | eyebrow, kicker, meta | 12 / 12 | U6 |
@@ -223,13 +224,20 @@ the number shown, or a ramp step where the pair is one ([[03-typography|typograp
 
 ## TG Rot
 
-**The default since plan-2026-12-03-font-modes-tg-rot-default W1 (unpublished).** The three slot tokens
-`--kol-font-family-sans-narrow`, `-sans-compact` and `-sans-tight` name `'TG Rot Narrow'`, `'TG Rot Compact'` and
-`'TG Rot Tight'`: the one file `public/fonts/tg-typefaces/TGRotVF.woff2`, with its italic `TGRotItalicVF.woff2` (both from the Glyphs export `kol-foundry/tg-collection/web/tg-rot/`; `desktop/` there holds the otf and ttf; the files, dates and update steps are in [[03-typography|Typography]] § Font files) (width 64 to 172, weight 100 to 900, named
-instances at widths 64 Condensed, 82 SemiCondensed, 100, 136 SemiExpanded and 172 Expanded, each in weights 100, 300,
-400, 500, 600, 700 and 900) pinned to the width below. `display-01` and the top bar wordmark are back at their Right
-Grotesk sizes, and the Special Gothic Tight face lost its 70% scale. Special Gothic stays declared for the `special-gothic`
-mode. The library's sans set draws the whole TG Rot at its default width (Font modes, below).
+The default font. Its five widths carry the font's own names and the font's own values (since kol-theme 0.297.0), each in
+weights 100 to 900, from one file, `public/fonts/tg-typefaces/TGRotVF.woff2`, and its italic `TGRotItalicVF.woff2`:
+
+| Width | Value | Token | Used by |
+|---|---|---|---|
+| Condensed | 64 | `--kol-font-family-sans-condensed` | `display-01` to `04` and the top bar wordmark, at 700 |
+| SemiCondensed | 82 | `--kol-font-family-sans-semicondensed` | `heading-01`, `02`, prose and article h1 |
+| Normal | 100 | `--kol-font-family-sans-set` | `heading-03` to `05`, doc headings, h2 to h6, the sans set |
+| SemiExpanded | 136 | `--kol-font-family-sans-semiexpanded` | |
+| Expanded | 172 | `--kol-font-family-sans-expanded` | |
+
+Until 0.297.0 the code used Right Grotesk's names, Narrow, Compact and Tight, at widths 87.4, 112.6 and 64 chosen to imitate
+it. The old tokens are aliases ([[../../operations/01-release/04-retirements|retirements]]). The measurements below are the
+record of that match, not how the theme draws now.
 
 ### The match, measured
 
@@ -294,10 +302,10 @@ column per font; code has `data-font` on the root, beside `data-theme` and `data
 `packages/theme/kol-typography-modes.css` (imported by `kol-theme.css` and `kol-core.css` after the mono file). No
 attribute is the default, TG Rot. Each value is a Figma column, copied row for row; no class changes.
 
-| `data-font` | Figma column | `sans`, `sans-neutral` | `sans-narrow`, `-compact`, `-tight` | Tracking | Faces it loads |
+| `data-font` | Figma column | `sans`, `sans-neutral` | `sans-condensed` to `-expanded` | Tracking | Faces it loads |
 |---|---|---|---|---|---|
-| none | Right Grotesk (TG Rot after W3) | Inter | TG Rot, pinned 87.4, 112.6, 64 | 0 | TG Rot Narrow, Compact, Tight |
-| `special-gothic` | Special Gothic | Inter | Special Gothic, pinned 75, 81.7, 75 | 0 | Special Gothic Narrow, Compact, Tight |
+| none | Right Grotesk (TG Rot after W3) | Inter | TG Rot at 64, 82, 136, 172 | 0 | TG Rot |
+| `special-gothic` | Special Gothic | Inter | Special Gothic at 75, 87.5, 112.5, 125 | 0 | Special Gothic |
 | `inter` | Inter | Inter | Inter | Inter's curve | Inter |
 | `malromur` | Malromur | TG Malromur | TG Malromur | 0 | TG Malromur (`TGMalromurRomanVF.woff2`, `TGMalromurItalicVF.woff2` from `tg-collection/web/tg-malromur/`, weight 300 to 900 read from their `fvar`) |
 
@@ -307,7 +315,7 @@ attribute is the default, TG Rot. Each value is a Figma column, copied row for r
 - `font/mono` is JetBrains Mono in every column, so `--kol-font-family-mono` is not set by a mode. The float family, `--kol-font-family-float`, is gone since the float fold (2026-12-04): the app roles read `--kol-font-family-sans` and follow the mode; the old token is an alias of the sans until 2027-01-03.
 - Rows with no token in code: `font/family`, `font/name`, `font/pair/display`, `font/pair/text`, `font/link`, `font/role`, `font/description`, `font/detail`, `tracking-text/*` (strings for the doc frames). The Tailwind `--font-display` and `--font-text` are not emitted, as nothing uses them, so a mode does not set them.
 - `font-style/*`, `font-weight/*` and `font-has/*` name Figma styles. In code the browser does the same from each face's weight range: a weight outside it falls to the nearer end.
-- The Special Gothic Tight cut is his setting (Font Book, width 75, weight 400): its face declares weight 400 alone, so the 500 the display classes ask for draws at 400, as the TG Rot faces map weight. Measured: the hero line at 100px sets 964 px, the same as Special Gothic at width 75 weight 400 (at 500 it is 1051).
+- A mode sets the display weight, `--kol-text-display-weight`: 700 for TG Rot, 400 for Special Gothic (his setting, Font Book, width 75, weight 400), 500 for Inter and Malromur.
 - Tracking: `--kol-tracking-<size>` is the column's `tracking/<size>` in px, 0 in every column but Inter's. Since W5.2 (plan-2026-12-04-type-in-figma-one-ramp-one-specimen) every type class whose family a mode switches and that sets a letter spacing adds its size's token to its own value, `calc(<own em> + var(--kol-tracking-<size>, 0px))`, so the default sets as before and Inter's curve applies in `inter` (`.kol-prose-lede` at 24: 0.48 px, in `inter` 0.01 px). The slot classes `kol-sans-display-*` and `kol-sans-heading-*` set no letter spacing and do not read it; the list is in [[03-typography|type classes]].
 - The showcase's settings (the gear) have a **Type** section with one **Font** row, the five modes; the choice is kept in localStorage `kol-font` and stamped by `showcase/index.html`'s boot script before first paint, like the theme.
 
@@ -480,7 +488,6 @@ Weight is the rule's own; "inherited" takes the element's (400 under the theme's
 | Token | Cut | Weight | Class | Where | Under the switch |
 |---|---|---|---|---|---|
 | `--kol-font-family-sans-narrow` | Narrow | 500 | `SocialMocks` type | `styleguide/src/SocialMocks.jsx:45` | Special Gothic, width 75 under `-widths` |
-| `--kol-font-family-sans-narrow` | Narrow | (alias: `--kol-font-family-heading`) | `:root` | `framework/kol-brand-color.css:135` | Special Gothic, width 75 under `-widths` |
 | `--kol-font-family-sans-narrow` | Narrow | inherited | `StationeryMocks` type | `styleguide/src/StationeryMocks.jsx:52` | Special Gothic, width 75 under `-widths` |
 | named in code (`familyFor`) | every cut, by name | its `weight` prop, 100 to 900 | `BlockType` style | `styleguide/src/BlockType.jsx:67` | stays Right Grotesk (names the family) |
 | `--kol-font-family-sans-narrow` | Narrow | inherited | `TypeLab` FACES | `styleguide/src/TypeLab.jsx:24` | Special Gothic, width 75 under `-widths` |

@@ -47,7 +47,7 @@ import { surfaceClass } from '../utilities/sectionSurface.js'
  * caller's `className="w-full"` no longer fights a second width utility.
  *
  * THE DISCLOSURE IS A BUTTON, NOT A SWITCH. The source opened the shelf with
- * `ToggleSwitch` — a form control that states a persistent setting, used for a
+ * `Switch` — a form control that states a persistent setting, used for a
  * reveal that sets nothing. Ruling applied here rather than minted as a second
  * component: a disclosure is a button carrying `aria-expanded` +
  * `aria-controls`, `plus` closed / `minus` open. Over MEDIA it is
@@ -130,7 +130,7 @@ export default function ProfileCard({
       <IconFrame
         name={isOpen ? 'minus' : 'plus'}
         variant={controlVariant}
-        size="md"
+        size="sm"
         radius="full"
         aria-expanded={isOpen}
         aria-controls={shelfId}

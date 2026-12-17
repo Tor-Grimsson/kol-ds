@@ -66,7 +66,7 @@ What apps/metric drew itself, now exported with props for its data and no baked 
 | `RecordsTable` | `columns` · `rows` · `empty` | KOL's simple Table for a card body, or the empty text |
 | `TrendChart` | `metric` (`{ key, label, fmt }`) · `series` (`[cur, prev]`) · `multi` · `unit` · `period` · `onPick` · `color` · `height` (number or `fill`) · `fit` · `loading` | a trend over time buckets: fitted y axis, faint comparison line, dotted unfinished period, tooltip (right click pins) |
 | `ChartWithLegend` | `items` (`{ key, label, color, value? }`) · `children` | a chart over its legend row; without `items` the row stays, empty, so the card never changes height |
-| `SegmentBar` | `segments` (`{ label, value, color }`) · `total` | one 8px bar split by share; `ProportionBar` is the ink-ladder one |
+| `SegmentBar` | deprecated alias of `ProportionBar` (2026-12-17) | use `ProportionBar` |
 | `FunnelChart` | `title` · `steps` (`{ label, visitors }`) · `loading` | steps as columns, the drop-off to the next on each chip, the conversion rate in the head |
 | `JourneyExplorer` | `journeys` (`{ items, count }`) · `loading` | where journeys go from a page or come from; three columns that open as a path is picked |
 | `WorldMap` | `rows` (`{ key: ISO code, label, value, filter }`) · `onFilter` · `loading` · `shapes` · `unit` | countries shaded by value, tooltip, click filters; Natural Earth 1:110m shapes built in |

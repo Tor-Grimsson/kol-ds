@@ -4,11 +4,7 @@ import { armLongPress } from '../utilities/armLongPress.js'
 const NO_HOLD = { move() {}, cancel() {} }
 
 /**
- * SliderPanel — Slider's `variant="panel"`: the rack slider. A 2px track and an 8px thumb for a
- * 24px hardware panel, drawn rather than a native range, with a vertical direction. It was
- * kol-hardware's `Fader` (kol-monitor's rack, lifted 2026-09-01) and is carried here class for
- * class — merged into Slider 2026-10-01 (user ruling: one slider, not two that look alike).
- * Not exported: reach it through `<Slider variant="panel">`.
+ * SliderPanel — The slider of a hardware panel, a 2 track and an 8 thumb; reached through `<Slider variant="panel">`.
  */
 export default function SliderPanel({ value, onChange, min = 0, max = 100, step = 1, label, direction = 'horizontal', height, onHold }) {
   const trackRef = useRef(null)

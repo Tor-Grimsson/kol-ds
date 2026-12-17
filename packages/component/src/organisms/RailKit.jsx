@@ -1,4 +1,4 @@
-import ButtonGroup from '../molecules/ButtonGroup.jsx'
+import ToggleGroup from '../molecules/ToggleGroup.jsx'
 import Button from '../atoms/Button.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import { RAIL_ROW } from '../hooks/railRow.js'
@@ -40,7 +40,7 @@ export { default as RailHeader } from '../molecules/RailHeader.jsx'
 
 /** RailTabs — Segmented tabs across the rail. segmented tabs across the rail: `tabs` `[{ value, label }]`, controlled by `value` / `onChange`. */
 export function RailTabs({ tabs = [], value, onChange, ariaLabel = 'Tabs', className = '' }) {
-  return <ButtonGroup layout="joined" size="sm" className={`w-full ${className}`.trim()} options={tabs} value={value} onChange={onChange} ariaLabel={ariaLabel} />
+  return <ToggleGroup track size="xs" className={`w-full ${className}`.trim()} options={tabs} value={value} onChange={onChange} ariaLabel={ariaLabel} />
 }
 
 /** RailHint — One quiet line of guidance. one quiet line of guidance under a row or a group; a sentence, never a label. */
@@ -81,7 +81,7 @@ export function RailNav({ items = [], value, onChange, iconComponent, ariaLabel 
             iconSize={RAIL_ROW.glyph}
             iconComponent={iconComponent}
             variant="nav"
-            size="md"
+            size="xs"
             aria-current={value === it.id ? 'page' : undefined}
             style={{ color: RAIL_ROW.active }}
             aria-label={it.label}

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import {Button, Input, LabeledControlSection, Rail, TreeRow } from '@kolkrabbi/kol-component'
+import {Button, SearchInput, LabeledControlSection, Rail, TreeRow } from '@kolkrabbi/kol-component'
 import { writerHost } from './host.js'
 
 export { menuItems, barMenus, ToolRow, CommandPalette } from './ToolRow.jsx'
@@ -18,13 +18,13 @@ export function RailLibrary({ current, onContext, header, onNew }) {
     const n = q.trim().toLowerCase()
     return library.docs().filter((d) => !d.hidden && (!n || d.title.toLowerCase().includes(n)))
   }, [q, live])
-  const action = (icon, label, onClick, pressed) => <Button size="sm" iconOnly={icon} aria-label={label} pressed={pressed} onClick={onClick} className="size-4!" />
+  const action = (icon, label, onClick, pressed) => <Button size="xs" iconOnly={icon} aria-label={label} pressed={pressed} onClick={onClick} className="size-4!" />
   const shelves = SHELVES.map((s) => [s, docs.filter((d) => d.shelf === s.id)]).filter(([, list], i) => list.length || (i === 0 && !SHELVES.some((x) => docs.some((d) => d.shelf === x.id))))
   return (
     <Rail mode="docked" side="left" aria-label="Library" header={header}>
       {finding && (
         <div className="px-4 pt-1 pb-2">
-          <Input size="md" text iconLeft="search" autoFocus aria-label="Filter the library" placeholder="Filter" value={q} onChange={(e) => setQ(e.target.value)}
+          <SearchInput autoFocus aria-label="Filter the library" placeholder="Filter" value={q} onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); closeFind() } }} className="w-full" />
         </div>
       )}
@@ -34,7 +34,7 @@ export function RailLibrary({ current, onContext, header, onNew }) {
             <nav className="-mx-1.5 flex flex-col">
               {list.map((d) => {
                 const path = pathOf(d)
-                return <TreeRow list key={d.key} size="sm" label={d.title} aria-current={path === current ? 'page' : undefined} onClick={() => navigate(path)} onContextMenu={(e) => onContext?.(e, path, d.title)} />
+                return <TreeRow list key={d.key} size="xs" label={d.title} aria-current={path === current ? 'page' : undefined} onClick={() => navigate(path)} onContextMenu={(e) => onContext?.(e, path, d.title)} />
               })}
             </nav>
           )}

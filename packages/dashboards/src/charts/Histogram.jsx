@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from 'react'
 import useChartTooltip from '../shared/useChartTooltip.js'
 import DashTooltip from '../shared/DashTooltip.jsx'
 
@@ -7,6 +8,20 @@ const Histogram = ({
 }) => {
   const maxCount = Math.max(...data.map(d => d.count), 1)
   const { activeIndex, handlers, containerHandlers, containerRef } = useChartTooltip()
+  const labels = useRef(null)
+  const [every, setEvery] = useState(1)
+  useLayoutEffect(() => {
+    const row = labels.current
+    if (!row) return
+    const fit = () => {
+      const widest = Math.max(0, ...[...row.querySelectorAll('span')].map((s) => s.offsetWidth))
+      setEvery(Math.max(1, Math.ceil((widest + 8) / (row.clientWidth / Math.max(data.length, 1)))))
+    }
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(row)
+    return () => ro.disconnect()
+  }, [data])
 
   return (
     <div className="flex min-w-0 flex-1 min-h-0">
@@ -41,10 +56,10 @@ const Histogram = ({
           </DashTooltip>
         </div>
 
-        <div className="flex items-start gap-1">
+        <div ref={labels} className="flex items-start gap-1">
           {data.map((bucket, idx) => (
-            <div key={idx} className="flex-1 flex flex-col items-center min-w-0 overflow-hidden">
-              <span className="dash-caption text-fg-64 truncate w-full text-center">{bucket.range}</span>
+            <div key={idx} className="flex-1 flex flex-col items-center min-w-0">
+              <span className={`dash-caption text-fg-64 whitespace-nowrap ${idx % every ? 'invisible' : ''}`}>{bucket.range}</span>
             </div>
           ))}
         </div>

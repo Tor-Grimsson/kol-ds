@@ -3,18 +3,14 @@ import { pushLayer, popLayer, isTopLayer } from '../utilities/layerStack.js'
 import CloseButton from './CloseButton.jsx'
 
 /**
- * FullscreenOverlay — The scrim and sheet every overlay wears. the scrim + centred sheet every overlay in the repo
- * wears. Owns dismissal (Escape, backdrop, close button), scroll lock and
- * stacking; the consumer supplies the panel.
+ * FullscreenOverlay — A sheet over the whole page, closed by Escape, a press outside or its close button.
  *
- * The close control is the DS `Button` (icon-only, the `x` glyph) — the estate's
- * ONE close idiom, and therefore ONE SIZE: `sm` (24), matching `ShellDrawer`'s
- * (2026-09-03). It took Button's `md` default while the drawer's went to `sm`,
- * which is two sizes for one idiom — the thing the single-idiom ruling exists to
- * stop. It was a hand-rolled <button> printing a
- * literal `×` TEXT CHARACTER until 2026-08-01: no icon, no states, and a
- * typographic multiplication sign standing in for a glyph the icon set has
- * always shipped.
+ * @param {boolean}   open                 shown or not
+ * @param {Function}  [onClose]            called to close it
+ * @param {boolean}   [closeButton=true]   draws the close button
+ * @param {boolean}   [scrim=false]        dims the page behind it
+ * @param {Object}    [initialFocus]       a ref to what takes the focus first
+ * @param {ReactNode} children             what it shows
  */
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'

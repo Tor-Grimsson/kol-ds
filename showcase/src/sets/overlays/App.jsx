@@ -6,7 +6,7 @@ import Overlays from './Overlays.jsx'
 export default function App() {
   return (
     <PageShell className="gap-10 [--kol-page-header-mb:0]">
-      <PageHeader title="OVERLAYS" actions={<ThemeToggle fill="none" label={false} size="sm" />} />
+      <PageHeader title="OVERLAYS" actions={<ThemeToggle fill="none" label={false} size="xs" />} />
       <div className="mt-8"><Overlays /></div>
     </PageShell>
   )

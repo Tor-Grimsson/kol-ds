@@ -46,7 +46,7 @@ export function examples({ variant = 'default' }) {
     <div className="flex w-full flex-col gap-6">
       <div className="flex flex-wrap items-center gap-3">
         <Button onClick={() => setGrab(true)}>Over · bottom · grabber</Button>
-        <Button tone="ghost" onClick={() => setDocked((v) => !v)}>{docked ? 'Collapse' : 'Expand'} the bottom rail</Button>
+        <Button variant="ghost" onClick={() => setDocked((v) => !v)}>{docked ? 'Collapse' : 'Expand'} the bottom rail</Button>
       </div>
       <div className="flex h-72 flex-col overflow-hidden rounded border border-fg-08">
         <div className="flex flex-1 items-center justify-center kol-mono-12 text-meta">the page</div>
@@ -75,12 +75,12 @@ function Kit() {
         <RailHeader title="Inspector" subtitle="Scanline · spaced drift" actions={<IconFrame name="refresh" variant="nav" size="sm" aria-label="Reset" onClick={() => {}} />} />
         <RailTabs tabs={TABS} value={tab} onChange={setTab} />
         <LabeledControlSection label="Source">
-          <RailRow label="Type" align="fill"><Dropdown size="sm" className="w-full" options={[{ value: 'scanline', label: 'Scanline' }, { value: 'halftone', label: 'Halftone' }]} value="scanline" onChange={() => {}} ariaLabel="Type" /></RailRow>
+          <RailRow label="Type" align="fill"><Dropdown size="xs" className="w-full" options={[{ value: 'scanline', label: 'Scanline' }, { value: 'halftone', label: 'Halftone' }]} value="scanline" onChange={() => {}} ariaLabel="Type" /></RailRow>
           <RailRow label="Loop"><TabsRow variant="track" choice fill={false} tabs={[{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }]} value={loop} onChange={setLoop} ariaLabel="Loop" /></RailRow>
           <RailHint>Shift-drag a value for fine steps.</RailHint>
         </LabeledControlSection>
-        <RailActions><Button size="sm">Randomise</Button><Button size="sm" tone="primary">Save as preset</Button></RailActions>
-        <RailFoot tabs={FOOT} value={foot} onChange={setFoot}><RailActions row><Button size="sm" tone="primary">Play</Button><Button size="sm" tone="primary">Stop</Button></RailActions></RailFoot>
+        <RailActions><Button size="xs">Randomise</Button><Button size="xs" variant="secondary">Save as preset</Button></RailActions>
+        <RailFoot tabs={FOOT} value={foot} onChange={setFoot}><RailActions row><Button size="xs" variant="secondary">Play</Button><Button size="xs" variant="secondary">Stop</Button></RailActions></RailFoot>
       </div>
     </div>
   )

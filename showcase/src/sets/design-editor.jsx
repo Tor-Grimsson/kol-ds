@@ -9,7 +9,6 @@ import {
   ColorInputRow,
   Button,
   LayerStack,
-  InspectorRail,
   XYPad,
 } from '@kolkrabbi/kol-component'
 
@@ -256,13 +255,7 @@ export default function DesignEditorSet() {
   )
 
   const inspector = tab === 'design' ? (
-    <InspectorRail
-      selectedIds={selectedId ? [selectedId] : []}
-      renderers={{
-        single: () => designBody,
-      }}
-      className="[&:empty]:hidden"
-    />
+    selectedId ? designBody : null
   ) : (
     <LayerStack
       layers={boxes.map((b) => ({ ...b, type: 'shape', visible: b.visible !== false }))}

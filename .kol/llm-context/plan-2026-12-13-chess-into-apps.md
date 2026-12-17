@@ -21,6 +21,8 @@
 - *"are the images from shocase not supposed to be in this doc? system tracker? … I think the docs is kinda messy tbh … we should connect the componnet names in whatever doc its in to the _assets images of those components via wikilinks. right? … log this as open for when we talk about chess migration"*
 - Where it stands: not cancelled. It is plan-2026-12-13-family-pages 2.1 (showcase pictures per component into `docs/documentation/03-components/_assets/families/`) and 2.2 (family pages with the pictures wikilinked), still DRAFT and unbuilt. It does not yet reach the system tracker or the other docs that name a component, and `docs/operations/03-showcase/` is a separate pile of audit docs to sort.
 
+**The ship talk now lives in** plan-2026-12-16-chess-ship (PARKED).
+
 ## Waiting for the talk after W5 (taken out of the build plan 2026-12-13)
 
 - What ships, piece by piece: the engine, the opponent, the database, the review. Each yes goes into `packages/chess` or its own package; each no stays in the kol-chess repo.

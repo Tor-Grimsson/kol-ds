@@ -78,7 +78,7 @@ export default function RailFile({ file, title = 'File', verbs = [], onClose, on
           <LabeledControlSection variant="editor">
             <LabeledControl horizontal label="Name">
               {editing
-                ? <Input size="sm" aria-label="Name" value={name} onChange={(e) => setName(e.target.value)} onBlur={commitName} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} className="flex-1" />
+                ? <Input size="xs" aria-label="Name" value={name} onChange={(e) => setName(e.target.value)} onBlur={commitName} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} className="flex-1" />
                 : <Value>{name}</Value>}
             </LabeledControl>
             {(editing || tags.length > 0) && (
@@ -86,7 +86,7 @@ export default function RailFile({ file, title = 'File', verbs = [], onClose, on
                 {editing ? (
                   <div className="flex w-full flex-col gap-2">
                     {tags.length > 0 && <div className="flex flex-wrap gap-1">{tags.map((t) => <Tag key={t} variant="tertiary" hash={false} onRemove={() => putTags(tags.filter((x) => x !== t))} data-file-tag>{t}</Tag>)}</div>}
-                    <Input size="sm" aria-label="Add a tag" placeholder="Add a tag" value={tag} onChange={(e) => setTag(e.target.value)} onBlur={addTag} onKeyDown={(e) => e.key === 'Enter' && addTag()} />
+                    <Input size="xs" aria-label="Add a tag" placeholder="Add a tag" value={tag} onChange={(e) => setTag(e.target.value)} onBlur={addTag} onKeyDown={(e) => e.key === 'Enter' && addTag()} />
                   </div>
                 ) : <span className="flex min-w-0 flex-1 flex-wrap justify-end gap-1">{tags.map((t) => <Tag key={t} variant="tertiary" hash={false} data-file-tag>{t}</Tag>)}</span>}
               </LabeledControl>

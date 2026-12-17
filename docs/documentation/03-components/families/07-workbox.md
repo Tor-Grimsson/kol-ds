@@ -26,7 +26,7 @@ related:
 
 Tasks, planning and the overview of them: kanban, task and project cards, calendars. Alias: `planner`.
 
-17 components, 17 pictured. Default on the left, Kolbox on the right.
+14 components, 14 pictured. Default on the left, Kolbox on the right.
 
 | Component | Drawn |
 |---|---|
@@ -42,11 +42,8 @@ Tasks, planning and the overview of them: kanban, task and project cards, calend
 | PeriodNav | its own preview |
 | ProjectCard | its own preview |
 | RailFlyout | its own preview |
-| SizeChip | its own preview |
 | TaskCard | its own preview |
-| TaskRow | its own preview |
 | TopControlsBar | its own preview |
-| ValueField | its own preview |
 
 ---
 
@@ -122,32 +119,14 @@ A section's pages in a hover card.
 
 ![[../_assets/families/workbox/rail-flyout--default.png|320]] ![[../_assets/families/workbox/rail-flyout--kolbox.png|320]]
 
-## SizeChip
-
-A task's size as one letter.
-
-![[../_assets/families/workbox/size-chip--default.png|320]] ![[../_assets/families/workbox/size-chip--kolbox.png|320]]
-
 ## TaskCard
 
 A task as a row with a date.
 
 ![[../_assets/families/workbox/task-card--default.png|320]] ![[../_assets/families/workbox/task-card--kolbox.png|320]]
 
-## TaskRow
-
-A task row with check, title and date.
-
-![[../_assets/families/workbox/task-row--default.png|320]] ![[../_assets/families/workbox/task-row--kolbox.png|320]]
-
 ## TopControlsBar
 
 The one bar of controls over a workspace.
 
 ![[../_assets/families/workbox/top-controls-bar--default.png|320]] ![[../_assets/families/workbox/top-controls-bar--kolbox.png|320]]
-
-## ValueField
-
-A read-only value in a field's capsule.
-
-![[../_assets/families/workbox/value-field--default.png|320]] ![[../_assets/families/workbox/value-field--kolbox.png|320]]

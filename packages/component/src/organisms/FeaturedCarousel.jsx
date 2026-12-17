@@ -290,7 +290,7 @@ export default function FeaturedCarousel({
                             <a
                               href={item.href}
                               onClick={onNavigate ? (e) => onNavigate(item.href, e) : undefined}
-                              className="kol-btn kol-btn-primary kol-btn-sm kol-mono-12"
+                              className="kol-btn kol-btn-primary kol-btn-xs kol-mono-12"
                             >
                               {item.ctaLabel || ctaLabel}
                             </a>

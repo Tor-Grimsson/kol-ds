@@ -5,7 +5,7 @@ import Button from '../atoms/Button.jsx'
 import Divider from '../atoms/Divider.jsx'
 import Dropdown from '../molecules/Dropdown.jsx'
 import Input from '../atoms/Input.jsx'
-import ViewToggle from '../atoms/ViewToggle.jsx'
+import ToggleGroup from '../molecules/ToggleGroup.jsx'
 import FullscreenOverlay from '../molecules/FullscreenOverlay.jsx'
 import ModalShell from '../molecules/ModalShell.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
@@ -535,7 +535,7 @@ function Toolbar({ viewMode, onViewMode }) {
         <div className="flex items-center gap-2">
           <Button
             variant="nav"
-            size="sm"
+            size="xs"
             iconOnly="filter"
             iconSize={16}
             quiet
@@ -545,7 +545,7 @@ function Toolbar({ viewMode, onViewMode }) {
           />
           {searchOpen ? (
             <Input
-              size="sm"
+              size="xs"
               variant="outline"
               width="200px"
               value={search}
@@ -558,7 +558,7 @@ function Toolbar({ viewMode, onViewMode }) {
           ) : (
             <Button
               variant="nav"
-              size="sm"
+              size="xs"
               iconOnly="search"
               iconSize={16}
               quiet
@@ -579,7 +579,7 @@ function Toolbar({ viewMode, onViewMode }) {
               Flat
             </button>
           </Tooltip>
-          <ViewToggle viewMode={viewMode} onViewChange={onViewMode} variant="icon" />
+          <ToggleGroup ariaLabel="View" value={viewMode} onChange={onViewMode} options={VIEW_OPTIONS.map(({ value: v, label, icon }) => ({ value: v, icon, ariaLabel: label }))} />
           <Divider variant="vertical" />
           <SortControls />
         </div>
@@ -625,9 +625,9 @@ function FilesBody({ files, viewMode, onOpen, onPick }) {
   }
   const actionsFor = (row) => (
     <div className="flex items-center gap-2">
-      {onPick && <ActionButton chrome="inline" size="sm" icon="plus" confirmIcon="check" label="Use" confirmLabel="Used" onAction={() => onPick(row)} />}
-      <ActionButton chrome="inline" size="sm" icon="copy" confirmIcon="check" label="Copy URL" confirmLabel="Copied" onAction={() => copy(urlFor(row))} />
-      <ActionButton chrome="inline" size="sm" icon="download" confirmIcon="check" label="Download" confirmLabel="Downloaded" href={urlFor(row)} />
+      {onPick && <ActionButton chrome="inline" size="xs" icon="plus" confirmIcon="check" label="Use" confirmLabel="Used" onAction={() => onPick(row)} />}
+      <ActionButton chrome="inline" size="xs" icon="copy" confirmIcon="check" label="Copy URL" confirmLabel="Copied" onAction={() => copy(urlFor(row))} />
+      <ActionButton chrome="inline" size="xs" icon="download" confirmIcon="check" label="Download" confirmLabel="Downloaded" href={urlFor(row)} />
     </div>
   )
   const nameFor = (row) => <Tooltip label={row.key} asChild><span>{row.displayKey}</span></Tooltip>
@@ -697,8 +697,8 @@ function LibraryViewer({ index, onIndexChange, onClose, onPick }) {
       onClose={onClose}
       actions={(item, i) => (
         <>
-          {onPick && <Button size="sm" onClick={() => onPick(viewable[i])}>Use</Button>}
-          <Button size="sm" onClick={() => copy(item.url)}>
+          {onPick && <Button size="xs" onClick={() => onPick(viewable[i])}>Use</Button>}
+          <Button size="xs" onClick={() => copy(item.url)}>
             {copied === item.url ? 'Copied' : 'Copy URL'}
           </Button>
         </>
@@ -801,7 +801,7 @@ function LibraryChrome({ onOpen, onPick }) {
   )
   const kinds = useMemo(() => [...new Set(sorted.map((o) => o.kind))].sort(), [sorted])
   const store = (cls = '') => buckets.length > 1 && (
-    <Dropdown size="sm" className={`min-w-0 max-w-[45vw] md:w-48 md:max-w-none ${cls}`.trim()} options={buckets.map((b) => ({ value: b.id, label: b.label }))} value={bucket} onChange={setBucket} aria-label="Store" />
+    <Dropdown size="xs" className={`min-w-0 max-w-[45vw] md:w-48 md:max-w-none ${cls}`.trim()} options={buckets.map((b) => ({ value: b.id, label: b.label }))} value={bucket} onChange={setBucket} aria-label="Store" />
   )
 
   return (
@@ -817,9 +817,9 @@ function LibraryChrome({ onOpen, onPick }) {
         headerActions={store('max-md:hidden')}
         trailingActions={(
           <>
-            <div className="hidden md:flex items-center gap-6"><ViewToggle viewMode={viewMode} onViewChange={setViewMode} variant="icon" options={VIEW_OPTIONS} /></div>
+            <div className="hidden md:flex items-center gap-6"><ToggleGroup ariaLabel="View" value={viewMode} onChange={setViewMode} options={VIEW_OPTIONS.map(({ value: v, label, icon }) => ({ value: v, icon, ariaLabel: label }))} /></div>
             <div className="md:hidden">
-              <MenuItem label={<IconLoader name="more" size={16} />} caret={false} align="end" size="sm" buttonClassName="shrink-0 px-2">
+              <MenuItem label={<IconLoader name="more" size={16} />} caret={false} align="end" size="xs" buttonClassName="shrink-0 px-2">
                 {({ close }) => (
                   <div className="py-1 w-[200px]">
                     <MenuList dividerClassName="my-1" items={[
@@ -964,8 +964,8 @@ export function PickerBrowse({ client, accept, onClose, onSelect, title = 'MEDIA
         footer={!phone && (
           <div className="mt-auto flex items-center justify-end gap-4">
             <span className="kol-mono-12 text-meta truncate mr-auto">{file ? file.key : 'Select a file'}</span>
-            <Button tone="primary" size="md" onClick={onClose}>Cancel</Button>
-            <Button size="md" disabled={!ok} onClick={() => use()}>Use</Button>
+            <Button variant="secondary" size="xs" onClick={onClose}>Cancel</Button>
+            <Button size="xs" disabled={!ok} onClick={() => use()}>Use</Button>
           </div>
         )}>
         <MastheadContext.Provider value={null}>

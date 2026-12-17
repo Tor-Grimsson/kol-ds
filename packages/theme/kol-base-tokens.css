@@ -1,111 +1,72 @@
 
 :root,
 :is([data-theme="light"], .light) {
-  --kol-color-ab-white: #ffffff;
-  --kol-color-ab-black: #000000;
-  --kol-color-white: #fcfbf8;
-  --kol-color-black: #0e0e11;
+  --kol-color-ab-white: var(--kol-base-default-grey-1000);
+  --kol-color-ab-black: var(--kol-base-default-grey-000);
+  --kol-color-white: var(--kol-base-default-grey-985);
+  --kol-color-black: var(--kol-base-default-grey-150);
 
-  --kol-neutral-980: #fafafa;
-  --kol-neutral-973: #f8f8f8;
-  --kol-neutral-949: #f2f2f2;
-  --kol-neutral-933: #eeeeee;
-  --kol-neutral-878: #e0e0e0;
-  --kol-neutral-839: #d4d4d8;
-  --kol-neutral-259: #424242;
-  --kol-neutral-129: #212121;
-  --kol-neutral-137: #202026;
-  --kol-neutral-106: #19191d;
-  --kol-neutral-076: #121215;
-  --kol-neutral-045: #0b0b0c;
 
-  --kol-surface-primary: var(--kol-neutral-980);
-  --kol-surface-on-primary: var(--kol-neutral-076);
+  --kol-surface-primary: var(--kol-base-default-grey-985);
+  --kol-surface-on-primary: var(--kol-base-default-grey-184);
 
-  --kol-surface-secondary: var(--kol-neutral-949);
-  --kol-surface-on-secondary: var(--kol-neutral-106);
+  --kol-surface-secondary: var(--kol-base-default-grey-961);
+  --kol-surface-on-secondary: var(--kol-base-default-grey-215);
 
   --kol-surface-tertiary: var(--kol-color-ab-white);
   --kol-surface-on-tertiary: var(--kol-color-black);
 
-  --kol-surface-sunken: var(--kol-oq-ab-100);
-  --kol-surface-secondary-hover: rgb(from var(--kol-surface-secondary) calc(r - 8) calc(g - 8) calc(b - 8));
-  --kol-surface-secondary-press: rgb(from var(--kol-surface-secondary) calc(r - 16) calc(g - 16) calc(b - 16));
+  --kol-surface-sunken: var(--kol-surface-ab-split);
+  --kol-surface-deep: var(--kol-surface-sunken);
 
   --kol-surface-inverse: var(--kol-color-black);
   --kol-surface-on-inverse: var(--kol-color-white);
 
-  --kol-surface-secondary-inverse: var(--kol-neutral-129);
-  --kol-surface-tertiary-inverse: var(--kol-neutral-259);
+  --kol-surface-contrast: var(--kol-base-default-grey-961);
 
-  --kol-surface-contrast: var(--kol-neutral-949);
-
-  --kol-surface-support-split: var(--kol-neutral-933);
-  --kol-surface-support-split-inverse: var(--kol-neutral-137);
   --kol-surface-ab-split: var(--kol-color-ab-white);
-  --kol-surface-ab-split-inverse: var(--kol-color-ab-black);
 }
 
 :is([data-theme="dark"], .dark) {
-  --kol-surface-primary: var(--kol-neutral-076);
-  --kol-surface-on-primary: var(--kol-neutral-980);
+  --kol-surface-primary: var(--kol-base-default-grey-184);
+  --kol-surface-on-primary: var(--kol-base-default-grey-985);
 
-  --kol-surface-secondary: var(--kol-neutral-106);
-  --kol-surface-on-secondary: var(--kol-neutral-973);
+  --kol-surface-secondary: var(--kol-base-default-grey-215);
+  --kol-surface-on-secondary: var(--kol-base-default-grey-985);
 
   --kol-surface-tertiary: var(--kol-color-black);
   --kol-surface-sunken: var(--kol-oq-ab-96);
-  --kol-surface-secondary-hover: var(--kol-surface-sunken);
-  --kol-surface-secondary-press: rgb(from var(--kol-surface-sunken) calc(r - 8) calc(g - 8) calc(b - 8));
+  --kol-surface-deep: var(--kol-surface-sunken);
   --kol-surface-on-tertiary: var(--kol-color-ab-white);
 
   --kol-surface-inverse: var(--kol-color-white);
   --kol-surface-on-inverse: var(--kol-color-black);
 
-  --kol-surface-secondary-inverse: var(--kol-neutral-878);
-  --kol-surface-tertiary-inverse: var(--kol-neutral-839);
+  --kol-surface-contrast: var(--kol-base-default-grey-150);
 
-  --kol-surface-contrast: var(--kol-neutral-045);
-
-  --kol-surface-support-split: var(--kol-neutral-137);
-  --kol-surface-support-split-inverse: var(--kol-neutral-933);
   --kol-surface-ab-split: var(--kol-color-ab-black);
-  --kol-surface-ab-split-inverse: var(--kol-color-ab-white);
 }
 
 @media (prefers-color-scheme: dark) {
+  /* GENERATED from the rule above by scripts/generate-scheme-copies.mjs */
   :root:not([data-theme]) {
-    --kol-surface-primary: var(--kol-neutral-076);
-    --kol-surface-on-primary: var(--kol-neutral-980);
-
-    --kol-surface-secondary: var(--kol-neutral-106);
-    --kol-surface-on-secondary: var(--kol-neutral-973);
-
+    --kol-surface-primary: var(--kol-base-default-grey-184);
+    --kol-surface-on-primary: var(--kol-base-default-grey-985);
+    --kol-surface-secondary: var(--kol-base-default-grey-215);
+    --kol-surface-on-secondary: var(--kol-base-default-grey-985);
     --kol-surface-tertiary: var(--kol-color-black);
     --kol-surface-sunken: var(--kol-oq-ab-96);
-    --kol-surface-secondary-hover: var(--kol-surface-sunken);
-    --kol-surface-secondary-press: rgb(from var(--kol-surface-sunken) calc(r - 8) calc(g - 8) calc(b - 8));
+    --kol-surface-deep: var(--kol-surface-sunken);
     --kol-surface-on-tertiary: var(--kol-color-ab-white);
-
     --kol-surface-inverse: var(--kol-color-white);
     --kol-surface-on-inverse: var(--kol-color-black);
-
-    --kol-surface-secondary-inverse: var(--kol-neutral-878);
-    --kol-surface-tertiary-inverse: var(--kol-neutral-839);
-
-    --kol-surface-contrast: var(--kol-neutral-045);
-
-    --kol-surface-support-split: var(--kol-neutral-137);
-    --kol-surface-support-split-inverse: var(--kol-neutral-933);
+    --kol-surface-contrast: var(--kol-base-default-grey-150);
     --kol-surface-ab-split: var(--kol-color-ab-black);
-    --kol-surface-ab-split-inverse: var(--kol-color-ab-white);
-
   }
 }
 
 :root {
   --kol-surface-absolute-split: var(--kol-surface-ab-split);
-  --kol-surface-absolute-split-inverse: var(--kol-surface-ab-split-inverse);
 }
 
 :root {
@@ -117,8 +78,8 @@
   --kol-ctl-40: 40px;
   --kol-ctl-44: 44px;
 
-  --kol-ctl-xs: var(--kol-ctl-22);
-  --kol-ctl-sm: var(--kol-ctl-24);
+  --kol-ctl-xs: var(--kol-ctl-24);
+  --kol-ctl-sm: var(--kol-ctl-28);
   --kol-ctl-md: var(--kol-ctl-32);
   --kol-ctl-lg: var(--kol-ctl-40);
 }
@@ -131,7 +92,7 @@
   }
 }
 :root {
-  --kol-size-xs: var(--kol-ctl-24); --kol-size-sm: var(--kol-ctl-24); --kol-size-md: var(--kol-ctl-24); --kol-size-lg: var(--kol-ctl-32);
+  --kol-size-xs: var(--kol-ctl-24); --kol-size-sm: var(--kol-ctl-28); --kol-size-md: var(--kol-ctl-32); --kol-size-lg: var(--kol-ctl-40);
   /* @deprecated 2026-12-08 → --kol-size-xs */
   --kol-rung-xs: var(--kol-size-xs);
   /* @deprecated 2026-12-08 → --kol-size-sm */
@@ -140,23 +101,24 @@
   --kol-rung-md: var(--kol-size-md);
   /* @deprecated 2026-12-08 → --kol-size-lg */
   --kol-rung-lg: var(--kol-size-lg);
-  --kol-glyph-solo-xs: 16px; --kol-glyph-solo-sm: 16px; --kol-glyph-solo-md: 16px; --kol-glyph-solo-lg: 20px;
-  --kol-glyph-adj-xs: 16px;  --kol-glyph-adj-sm: 16px;  --kol-glyph-adj-md: 16px;  --kol-glyph-adj-lg: 16px;
-  --kol-ctl-px-xs: 12px;     --kol-ctl-px-sm: 12px;     --kol-ctl-px-md: 12px;     --kol-ctl-px-lg: 12px;
+  --kol-glyph-solo-xs: 16px; --kol-glyph-solo-sm: 16px; --kol-glyph-solo-md: 20px; --kol-glyph-solo-lg: 24px;
+  --kol-glyph-adj-xs: 16px;  --kol-glyph-adj-sm: 16px;  --kol-glyph-adj-md: 16px;  --kol-glyph-adj-lg: 18px;
+  --kol-ctl-px-xs: 12px;     --kol-ctl-px-sm: 12px;     --kol-ctl-px-md: 12px;     --kol-ctl-px-lg: 16px;
+  --kol-size-28: var(--kol-ctl-28); --kol-glyph-solo-28: 16px; --kol-glyph-adj-28: 16px; --kol-ctl-px-28: 12px; --kol-ctl-text-28: 13px; --kol-ctl-text-lh-28: 18px;
   --kol-ctl-font: var(--kol-font-family-mono); --kol-ctl-weight: 400; --kol-ctl-ls: normal;
   --kol-ui-row-font: var(--kol-font-family-mono);
   --kol-ui-title-font: var(--kol-font-family-mono); --kol-ui-section-font: var(--kol-font-family-mono); --kol-ui-label-font: var(--kol-font-family-mono);
   --kol-ui-help-font: var(--kol-font-family-mono); --kol-ui-body-font: var(--kol-font-family-mono); --kol-ui-document-font: var(--kol-font-family-mono);
   --kol-ctl-text-xs: var(--kol-ramp-size-l6);  --kol-ctl-text-lh-xs: var(--kol-ramp-line-height-l6);
   --kol-ctl-text-sm: var(--kol-ramp-size-l6);  --kol-ctl-text-lh-sm: var(--kol-ramp-line-height-l6);
-  --kol-ctl-text-md: var(--kol-ramp-size-l6);  --kol-ctl-text-lh-md: var(--kol-ramp-line-height-l6);
-  --kol-ctl-text-lg: var(--kol-ramp-size-l6);  --kol-ctl-text-lh-lg: var(--kol-ramp-line-height-l6);
+  --kol-ctl-text-md: var(--kol-ramp-size-l5);  --kol-ctl-text-lh-md: var(--kol-ramp-line-height-l5);
+  --kol-ctl-text-lg: var(--kol-ramp-size-l4);  --kol-ctl-text-lh-lg: var(--kol-ramp-line-height-l4);
 }
 @media (pointer: coarse) {
   :root { --kol-size-xs: var(--kol-ctl-xs); --kol-size-sm: var(--kol-ctl-sm); --kol-size-md: var(--kol-ctl-md); --kol-size-lg: var(--kol-ctl-lg); }
 }
-[data-theme-variant="kolbox"] {
-  --kol-size-xs: var(--kol-ctl-24); --kol-size-sm: var(--kol-ctl-24); --kol-size-md: var(--kol-ctl-24); --kol-size-lg: var(--kol-ctl-32);
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) {
+  --kol-size-xs: var(--kol-ctl-24); --kol-size-sm: var(--kol-ctl-28); --kol-size-md: var(--kol-ctl-32); --kol-size-lg: var(--kol-ctl-40);
   /* @deprecated 2026-12-08 → --kol-size-xs */
   --kol-rung-xs: var(--kol-size-xs);
   /* @deprecated 2026-12-08 → --kol-size-sm */
@@ -168,17 +130,17 @@
   --kol-ctl-font: var(--kol-font-family-sans); --kol-ctl-weight: var(--kol-ui-label-weight, 500); --kol-ctl-ls: var(--kol-ui-text-ls);
   --kol-ui-row-font: var(--kol-font-family-sans);
   --kol-type-text-font: var(--kol-font-family-sans); --kol-type-label-font: var(--kol-font-family-sans); --kol-type-label-ls: var(--kol-ui-text-ls);
-  --kol-codeblock-bg: var(--kol-ui-field); --kol-codeblock-rule: var(--kol-ui-line);
+  --kol-codeblock-bg: var(--kol-oq-08); --kol-codeblock-rule: var(--kol-ui-line);
   --kol-ui-title-font: var(--kol-font-family-sans); --kol-ui-section-font: var(--kol-font-family-sans); --kol-ui-label-font: var(--kol-font-family-sans);
   --kol-ui-help-font: var(--kol-font-family-sans); --kol-ui-body-font: var(--kol-font-family-sans); --kol-ui-document-font: var(--kol-font-family-sans);
   --kol-ctl-text-xs: var(--kol-ui-text); --kol-ctl-text-lh-xs: var(--kol-ui-text-lh);
-  --kol-ctl-text-sm: var(--kol-ui-text); --kol-ctl-text-lh-sm: var(--kol-ui-text-lh);
-  --kol-ctl-text-md: var(--kol-ui-text); --kol-ctl-text-lh-md: var(--kol-ui-text-lh);
-  --kol-ctl-text-lg: var(--kol-ui-text); --kol-ctl-text-lh-lg: var(--kol-ui-text-lh);
+  --kol-ctl-text-sm: var(--kol-ramp-size-l6); --kol-ctl-text-lh-sm: var(--kol-ramp-line-height-l6);
+  --kol-ctl-text-md: var(--kol-ramp-size-l5); --kol-ctl-text-lh-md: var(--kol-ramp-line-height-l5);
+  --kol-ctl-text-lg: var(--kol-ramp-size-l4); --kol-ctl-text-lh-lg: var(--kol-ramp-line-height-l4);
 }
 @media (pointer: coarse) {
-  [data-theme-variant="kolbox"] {
+  :is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) {
     --kol-ctl-text-xs: 13px; --kol-ctl-text-lh-xs: 18px; --kol-ctl-text-sm: 13px; --kol-ctl-text-lh-sm: 18px;
-    --kol-ctl-text-md: 13px; --kol-ctl-text-lh-md: 18px; --kol-ctl-text-lg: 13px; --kol-ctl-text-lh-lg: 18px;
+    --kol-ctl-text-md: 14px; --kol-ctl-text-lh-md: 18px; --kol-ctl-text-lg: 16px; --kol-ctl-text-lh-lg: 21px;
   }
 }

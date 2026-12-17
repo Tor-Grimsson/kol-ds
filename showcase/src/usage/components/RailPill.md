@@ -27,19 +27,16 @@ import { RailPill } from '@kolkrabbi/kol-component'
 From `kol-fxr/src/editor/pages/Editor.jsx`:
 
 ```jsx
-<RailPill name={currentPresetName || 'Untitled'} onExpand={toggleLeftRail} />
+<RailPill name={currentPresetName || 'Untitled'} onExpand={toggleMinimize} markRef={pillMark} onMark={() => setPillMenu((o) => !o)}>
+            {leftRail({ pages: chrome.floats.pages, layers: chrome.floats.layers })}
+          </RailPill>
+          {/* the right rail whole, as one floating card (MinimizedUI-fxr) */}
+          <RailPillRight>
+            <RailTop.Provider value={<RightRailTop zoom play onPreview={openOutputWindow} onExport={() => onWindow('export')} />
 ```
 
 From `kol-fxr/src/editor/pages/Editor.jsx`:
 
 ```jsx
-<RailPill name={currentPresetName || 'Untitled'} onExpand={toggleMinimize} markRef={pillMark} onMark={() => setPillMenu((o) => !o)}>
-            {leftRail({ pages: chrome.floats.pages, layers: chrome.floats.layers })}
-          </RailPill>
-          <RailPillRight onPreview={openOutputWindow}>
-            {RIGHT_SECTIONS.filter((n) => chrome.floats[`rs:${n}`]).map((n) => (
-              <div key={n} className={`kol-kolbox-surface max-h-full w-(--kol-kolbox-rail-w) shrink-0 overflow-y-auto rounded-[var(--kol-radius-12)] ${SECTION_ONLY[n]}`} data-float-piece="right" data-float-section={n}>{rightRail}</div>
-            ))}
-          </RailPillRight>
-        </>
+<RailPill name={currentPresetName || 'Untitled'} onExpand={toggleLeftRail} />
 ```

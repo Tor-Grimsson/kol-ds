@@ -20,7 +20,7 @@ import { Button } from '@kolkrabbi/kol-component'
  * @param {number}          print.price        price shown in the button label
  * @param {string}          print.currency     ISO 4217 (default 'EUR')
  * @param {'row'|'stack'}   layout             button layout direction (default 'row')
- * @param {'sm'|'md'|'lg'}  size               button size (default 'md')
+ * @param {'sm'|'md'|'lg'}  size               button size (default 'sm')
  * @param {boolean}         showPrice          show the formatted price in the label (default true)
  * @param {string}          buyLabel           label for the primary button (default 'Buy')
  * @param {string}          podLabel           label for the POD button (default 'Order Print')
@@ -30,7 +30,7 @@ import { Button } from '@kolkrabbi/kol-component'
 export default function PrintBuyButton({
   print,
   layout = 'row',
-  size = 'md',
+  size = 'sm',
   showPrice = true,
   buyLabel = 'Buy',
   podLabel = 'Order Print',
@@ -79,7 +79,7 @@ export default function PrintBuyButton({
     <div className={`${layoutClass} ${className}`}>
       {hasPrimary && (
         <Button
-          tone="accent"
+          variant="accent"
           size={size}
           href={primaryUrl}
           target="_blank"
@@ -91,7 +91,7 @@ export default function PrintBuyButton({
 
       {hasPOD && (
         <Button
-          tone={hasPrimary ? 'inverted' : 'primary'}
+          variant={hasPrimary ? 'primary' : 'secondary'}
           size={size}
           href={printOnDemandUrl}
           target="_blank"

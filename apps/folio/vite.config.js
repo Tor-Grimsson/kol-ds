@@ -8,7 +8,7 @@ import { devFavicon } from '@kolkrabbi/kol-framework/vite'
 // Rules: docs/operations/07-apps-tier/01-tier-rules.md
 export default defineConfig(({ command }) => ({
   plugins: [devFavicon({ label: 'Fo' }), react(), tailwindcss()],
-  base: '/', /* folio runs on `pnpm folio` only, never on the showcase: it carries record's real corpus (2026-12-06) */
+  base: '/', /* folio runs on `pnpm folio` only, never on the showcase */
   server: { port: 5217, host: true },
   build: { outDir: 'dist', emptyOutDir: true },
   publicDir: command === 'build' ? false : '../../public',

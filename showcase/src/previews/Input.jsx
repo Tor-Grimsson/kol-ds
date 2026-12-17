@@ -28,17 +28,17 @@ export function examples({ size = 'md' }) {
       </div>
       <Input
         variant="filled"
-        size="sm"
+        size="xs"
         slotLeft={<ColorSwatch hex={`#${hex}`} size={18} />}
         chars={6}
         value={hex}
         onChange={(e) => setHex(e.target.value.replace(/^#/, '').toUpperCase())}
       />
       <div className="grid grid-cols-2 gap-2 max-w-55">
-        <Input variant="property" size="sm" affordance="X" value={x} onChange={(e) => setX(e.target.value)} />
-        <Input variant="property" size="sm" value={pct} onChange={(e) => setPct(e.target.value)} unit="%" />
+        <Input variant="property" size="xs" affordance="X" value={x} onChange={(e) => setX(e.target.value)} />
+        <Input variant="property" size="xs" value={pct} onChange={(e) => setPct(e.target.value)} unit="%" />
       </div>
-      <Input size="sm" stepper value={scale} onCommit={setScale} width={101} data-stepper />
+      <Input size="xs" stepper value={scale} onCommit={setScale} width={101} data-stepper />
       <Input size={size} iconLeft="search" placeholder="Search" />
       <Input variant="bare" hug value={frame} onCommit={setFrame} />
       <Input variant="bare" minChars={1} value="7" unit="s" onChange={() => {}} />

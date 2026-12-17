@@ -1,136 +1,86 @@
-import { IconLoader } from '@kolkrabbi/kol-icons'
+import ButtonBase from '../atoms/ButtonBase.jsx'
 import IconGlyph from '../utilities/IconGlyph.jsx'
 
-/* taxonomy-ok: molecule — nests kol-icons's Icon. */
-
 /**
- * TreeRow — One row of a navigation tree. One row of a float tree: glyph · name · count · chevron. (float-everything W8 rows 120 · 122 · 123,
- * 2026-11-04 — style-float--kol-ds-ui 48:3564 tree row, 48:3606 nav item, 48:3904 flyout row.) The navigation rows of the
- * float are one row at four sizes, so the sidebar, its flyout and the drawer read as one list:
+ * TreeRow — One row of a tree: its icon, its name, a count, and the arrow that opens its children.
  *
- *   xs  26 · glyph 14 · `kol-app-label` (11)  — a drawer's child row
- *   sm  32 · glyph 15 · `kol-app-hint` (12)   — a tree's row, the sidebar's child row
- *   md  34 · glyph 16 · `kol-app-hint` (12)   — a flyout's destination (`FlyoutRow`)
- *   lg  40 · glyph 18 · Inter 13               — the sidebar's nav item
+ * The arrow stands beside the pressed area, so a row is picked without opening it. Tree draws these rows from a list.
  *
- * On the list radius (`--kol-app-list-r`), 10 in. At rest the name is fg-64 and the glyph oq-64; `active` lifts the
- * row to fg-12 with the emphasis ink (hover fg-04 — his LayerStack board pick C, 2026-11-12) (the selection rule — translucent, so glass shows through); `open` is the parent
- * of the active row: the emphasis ink, no lift. `count` sits right in mono (`kol-app-ruler`, fg-64). A row with
- * `expanded` defined draws the chevron at its end — right when shut, down when open — and `onToggle` is its press.
- *
- * `list` (kolbox's ListRow, a plain prop since plan-2026-11-29-one-set-fold W5): the list's row, below.
- * Folio's own library rows went to
- * `_tmp/2026-11-29-one-set-fold/TreeRow.pre-w5.jsx`; apps/folio draws them itself.
- *
- * @param {boolean}   [list]      the list's row (below)
- * @param {'xs'|'sm'|'md'|'lg'} [size='sm']
- * @param {string}    [icon]
- * @param {ReactNode} label
- * @param {ReactNode} [count]
- * @param {boolean}   [active]
- * @param {boolean}   [open]      the active row's parent — bright, not lifted
- * @param {boolean}   [expanded]  defined → the chevron; true = down
- * @param {Function}  [onToggle]  the chevron's press (else the row's own)
- * @param {number}    [depth=0]   indent, 16 per level
- * @param {string}    [href]      renders an anchor
- * @param {Function}  [onClick]
- * @param {ReactNode} [trailing]  controls at the end (LayerRow's eye and lock)
- * @param {ReactNode} [leading]   `list` only: a control before the name (a 20 IconToggle), the name 28 in
- * @param {string}    [className]
+ * @param {ReactNode}           label             the name
+ * @param {string|ReactNode}    [icon]            an icon before the name, by name or your own at 16
+ * @param {'xs'|'sm'|'md'|'lg'} [size='xs']       24, 28, 32 or 40 high; a row with an arrow and no size is 32
+ * @param {ReactNode}           [count]           a number at the right
+ * @param {boolean}             [active=false]    the row you are on
+ * @param {boolean}             [expanded]        set, the row has children and an arrow; true when they show
+ * @param {Function}            [onToggle]        the arrow is pressed; unset, the arrow is drawn and the row opens on its press
+ * @param {number}              [depth=0]         how deep in the tree, 24 a step
+ * @param {boolean}             [tree=false]      keeps the arrow's place on a row without one, so the icons line up
+ * @param {string}              [href]            the row is a link
+ * @param {ElementType}         [linkComponent]   a router's Link, given `to` in place of `href`
+ * @param {Function}            [onClick]         the row is pressed
+ * @param {ReactNode}           [leading]         a control before the name, beside the row
+ * @param {ReactNode}           [trailing]        text at the end, inside the row
+ * @param {boolean}             [dimmed=false]    the name and icon faded, for a hidden layer
+ * @param {boolean}             [disabled=false]  cannot be pressed
+ * @param {string}              [className]       extra classes on the row
  */
 export const TREE_ROW = {
-  xs: { h: 'h-6.5', ic: 14, type: 'kol-app-label' },
-  sm: { h: 'h-8', ic: 15, type: 'kol-app-hint' },
-  md: { h: 'h-8.5', ic: 16, type: 'kol-app-hint' },
-  lg: { h: 'h-10', ic: 18, type: 'font-[family-name:var(--kol-font-family-sans)] text-[13px] leading-[18px]' },
+  xs: { h: 'h-6', icon: 16, gap: 'gap-2', lead: 'var(--kol-spacing-2)' },
+  sm: { h: 'h-7', icon: 16, gap: 'gap-2', lead: 'var(--kol-spacing-2)' },
+  md: { h: 'h-8', icon: 16, gap: 'gap-2', lead: 'var(--kol-spacing-2)' },
+  lg: { h: 'h-10', icon: 20, gap: 'gap-3', lead: 'var(--kol-spacing-3)' },
 }
 
-function TreeRowDefault({ size = 'sm', icon, label, count, active = false, open = false, expanded, onToggle, depth = 0, href, onClick, trailing, className = '', ...rest }) {
-  const S = TREE_ROW[size] ?? TREE_ROW.sm
-  const bright = active || open
-  const Tag = href ? 'a' : 'button'
-  const toggle = expanded !== undefined && (
-    <span
-      role={onToggle ? 'button' : undefined}
-      aria-label={onToggle ? (expanded ? 'Collapse' : 'Expand') : undefined}
-      onClick={onToggle ? (e) => { e.preventDefault(); e.stopPropagation(); onToggle() } : undefined}
-      className="inline-flex shrink-0 text-oq-64"
-    >
-      <IconLoader name={expanded ? 'chevron-down' : 'chevron-right'} size={12} />
-    </span>
-  )
-  return (
-    <Tag
-      {...(href ? { href } : { type: 'button' })}
-      onClick={onClick ?? (expanded !== undefined && !href ? onToggle : undefined)}
-      aria-current={active ? 'page' : undefined}
-      aria-expanded={expanded}
-      className={`group flex w-full ${S.h} shrink-0 items-center gap-2.5 rounded-[var(--kol-app-list-r)] pr-2.5 text-left no-underline cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)] ${active ? 'bg-ui-field-strong' : 'hover:bg-ui-field'} ${className}`.trim()}
-      style={{ paddingLeft: 10 + depth * 16 }}
-      {...rest}
-    >
-      {icon && <IconLoader name={icon} size={S.ic} className={`shrink-0 ${bright ? 'text-oq-96' : 'text-oq-64 group-hover:text-oq-96'}`} />}
-      <span className={`${S.type} min-w-0 flex-1 truncate ${bright ? 'text-fg-emphasis' : 'text-body group-hover:text-fg-emphasis'}`}>{label}</span>
-      {count != null && <span className="kol-app-ruler shrink-0 tabular-nums text-body">{count}</span>}
-      {trailing}
-      {toggle}
-    </Tag>
-  )
-}
-
-const TREE_ROW_LIST = {
-  xs: { row: 'h-6 gap-2', bar: 'before:absolute before:top-1/2 before:-translate-y-1/2 before:left-0 before:h-3.5 before:w-0.5 before:rounded-xs', icon: 16, pad: 'var(--kol-spacing-2)' },
-  sm: { row: 'relative h-7 gap-2.5', bar: 'before:absolute before:top-1.75 before:left-0 before:h-3.5 before:w-0.5', icon: 18, pad: '6px' },
-  lg: { row: 'h-10 gap-3', bar: '', icon: 20, pad: 'var(--kol-spacing-3)' },
-  md: { row: 'h-7.5 gap-2', bar: '', icon: 16, pad: '6px' },
-}
-function TreeRowList({ size = 'xs', icon, label, depth = 0, tree: treeProp = false, expanded, onToggle, active = false, dimmed = false, disabled = false, onClick, trailing, leading, count, href, linkComponent: Link = 'a', className = '', ...rest }) {
-  const v = TREE_ROW_LIST[size] ?? TREE_ROW_LIST.xs
-  const implied = !treeProp && (expanded !== undefined || href != null)
-  const tree = treeProp || implied
-  const Tag = href != null ? Link : 'button'
-  const own = href != null ? (Link === 'a' ? { href } : { to: href }) : { type: 'button', disabled }
+export default function TreeRow({ size, icon, label, count, active = false, expanded, onToggle, depth = 0, tree = false, href, linkComponent, onClick, leading, trailing, dimmed = false, disabled = false, className = '', style, list, variant, open, ...rest }) {
+  const branch = expanded !== undefined
+  const slot = tree || branch
+  const key = size ?? (slot ? 'md' : 'xs')
+  const S = TREE_ROW[key] ?? TREE_ROW.xs
+  const indent = style?.paddingLeft ?? `calc(${leading != null ? '28px' : S.lead} + ${depth} * var(--kol-spacing-6))`
+  const arrow = branch && onToggle
+  const faded = dimmed ? 'opacity-40' : ''
   const row = (
-    <Tag
-      {...own}
+    <ButtonBase
+      href={href}
+      linkComponent={linkComponent}
+      disabled={disabled}
+      hover={!active}
       aria-current={active || undefined}
-      aria-expanded={tree && expanded !== undefined ? expanded : undefined}
-      onClick={onClick ?? (implied && expanded !== undefined ? onToggle : undefined)}
-      className={`kol-tree-row--list kol-tree-row--list-${size} kol-tree-row--kolbox kol-tree-row--type-${tree ? 'xs' : size}${active ? ` is-active ${v.bar}` : ''} relative flex w-full min-w-0 shrink-0 items-center ${tree ? 'h-8 gap-2' : v.row} pr-2 text-left outline-none focus-visible:outline-solid focus-visible:outline-1 disabled:opacity-40 ${className}`.trim()}
-      style={{ paddingLeft: `calc(${leading != null ? '28px' : tree ? 'var(--kol-spacing-2)' : v.pad} + ${depth} * var(--kol-spacing-6))` }}
+      aria-expanded={branch && !arrow ? expanded : undefined}
+      onClick={onClick ?? (branch ? onToggle : undefined)}
+      className={`kol-tree-row kol-tree-row--list kol-tree-row--list-${key} kol-tree-row--kolbox${active ? ' is-active' : ''} relative flex w-full min-w-0 shrink-0 items-center ${S.h} ${S.gap} pr-2 text-left ${className}`.trim()}
+      style={{ ...style, paddingLeft: indent }}
       {...rest}
     >
-      {tree ? (
-        <span className={`relative h-4 w-9 shrink-0 ${dimmed ? 'opacity-40' : ''}`}>
-          {expanded !== undefined && (onToggle ? (
-            <span
-              role="button"
-              aria-label={expanded ? 'Collapse' : 'Expand'}
-              aria-expanded={expanded}
-              onClick={(e) => { e.stopPropagation(); onToggle() }}
-              onDoubleClick={(e) => e.stopPropagation()}
-              className="kol-tree-row-toggle absolute -top-0.5 -left-1 flex size-5 items-center justify-center"
-            >
-              <IconGlyph name={expanded ? 'chevron-down' : 'chevron-right'} />
-            </span>
-          ) : <IconGlyph name={expanded ? 'chevron-down' : 'chevron-right'} className="absolute top-0.5 left-0" />)}
-          {icon && <IconGlyph name={icon} className="kol-tree-row-type absolute top-0 right-0" />}
+      {slot ? (
+        <span className={`relative h-4 w-9 shrink-0 ${faded}`}>
+          {branch && !arrow && <IconGlyph name="chevron-right" className={`kol-tree-row-chevron absolute top-0.5 left-0 ${expanded ? 'rotate-90' : ''}`} />}
+          {typeof icon === 'string' ? <IconGlyph name={icon} className="kol-tree-row-type absolute top-0 right-0" /> : icon && <span className="absolute top-0 right-0 flex size-4 overflow-hidden rounded-(--kol-radius-4)">{icon}</span>}
         </span>
-      ) : icon && <IconGlyph name={icon} size={v.icon} className={size === 'sm' && !active ? 'kol-tree-row-icon--muted' : ''} />}
-      <span className={`min-w-0 flex-1 truncate ${dimmed ? 'opacity-40' : ''}`}>{label}</span>
-      {!treeProp && count != null && <span className="kol-tree-row-count--list shrink-0 tabular-nums">{count}</span>}
+      ) : typeof icon === 'string' ? <IconGlyph name={icon} size={S.icon} className={`kol-tree-row-type ${faded}`} /> : icon}
+      <span className={`min-w-0 flex-1 truncate ${faded}`}>{label}</span>
+      {count != null && <span className="kol-tree-row-count--list shrink-0 tabular-nums">{count}</span>}
       {trailing}
-    </Tag>
+    </ButtonBase>
   )
-  if (leading == null) return row
+  if (!arrow && leading == null) return row
   return (
-    <div className="relative flex w-full min-w-0 shrink-0">
+    <div className="kol-tree-row-line relative flex w-full min-w-0 shrink-0">
       {row}
-      <span className="absolute inset-y-0 flex items-center" style={{ left: `calc(var(--kol-spacing-1) + ${depth} * var(--kol-spacing-6))` }}>{leading}</span>
+      {arrow && (
+        <span className={`pointer-events-none absolute inset-y-0 flex items-center ${faded}`} style={{ left: indent }}>
+          <ButtonBase
+            aria-label={expanded ? 'Collapse' : 'Expand'}
+            aria-expanded={expanded}
+            onClick={(e) => { e.stopPropagation(); onToggle() }}
+            onDoubleClick={(e) => e.stopPropagation()}
+            className="kol-tree-row-toggle pointer-events-auto relative -left-1 flex size-5 items-center justify-center"
+          >
+            <IconGlyph name="chevron-right" className={`kol-tree-row-chevron ${expanded ? 'rotate-90' : ''}`} />
+          </ButtonBase>
+        </span>
+      )}
+      {leading != null && <span className="absolute inset-y-0 flex items-center" style={{ left: `calc(var(--kol-spacing-1) + ${depth} * var(--kol-spacing-6))` }}>{leading}</span>}
     </div>
   )
-}
-export default function TreeRow({ accent, list = false, variant, ...props }) {
-  if (accent === 'secondary') props['data-accent'] = accent
-  return list ? <TreeRowList {...props} /> : <TreeRowDefault {...props} />
 }

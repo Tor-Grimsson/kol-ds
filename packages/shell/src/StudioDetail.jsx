@@ -113,7 +113,7 @@ export default function StudioDetail({ back, title, subtitle, description, secti
             <div className="flex flex-col" style={{ gap: 16, marginTop: 32, paddingBottom: 'var(--kol-shell-bar-clear, 0px)' }}>
               <Divider />
               <div className="flex" style={{ gap: 12 }}>
-                {actions.map((a) => <Button key={a.label} tone="primary" size="md" iconLeft={a.icon} onClick={a.onClick}>{a.label}</Button>)}
+                {actions.map((a) => <Button key={a.label} variant="secondary" size="xs" iconLeft={a.icon} onClick={a.onClick}>{a.label}</Button>)}
               </div>
             </div>
           )}

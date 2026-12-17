@@ -25,7 +25,7 @@ function PickerPage({ variant }) {
         voice="mono"
       />
       <div className="flex flex-col items-start gap-6">
-        <Button tone="primary" size="md" onClick={() => setOpen(true)}>Pick media</Button>
+        <Button variant="secondary" size="xs" onClick={() => setOpen(true)}>Pick media</Button>
         {picked && (
           <div className="flex items-start gap-4">
             {picked.kind === 'video'

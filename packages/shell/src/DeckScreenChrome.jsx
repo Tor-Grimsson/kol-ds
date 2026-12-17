@@ -108,9 +108,9 @@ export default function DeckScreenChrome({
             {header}
             {!panel && (
               <div className="mx-4 mt-4 mb-4 flex h-6 overflow-hidden rounded-[var(--kol-radius-4)] border border-(--kol-ui-line)" data-new-slide>
-                <Button tone="ghost" iconRight="chevron-down" className="h-full! min-w-0 flex-1 rounded-none! [--kol-btn-ghost-fg:var(--kol-surface-on-primary)]" aria-expanded={newSlideOpen} onClick={onNewSlide}>New slide</Button>
+                <Button variant="ghost" iconRight="chevron-down" className="h-full! min-w-0 flex-1 rounded-none! [--kol-btn-ghost-fg:var(--kol-surface-on-primary)]" aria-expanded={newSlideOpen} onClick={onNewSlide}>New slide</Button>
                 <span aria-hidden className="w-px shrink-0 bg-(--kol-ui-line)" />
-                <Button tone="ghost" iconOnly="plus" aria-label="Add a blank slide" className="h-full! w-6! shrink-0 rounded-none!" onClick={onAddBlank} data-add-slide />
+                <Button variant="ghost" iconOnly="plus" aria-label="Add a blank slide" className="h-full! w-6! shrink-0 rounded-none!" onClick={onAddBlank} data-add-slide />
               </div>
             )}
           </>}>

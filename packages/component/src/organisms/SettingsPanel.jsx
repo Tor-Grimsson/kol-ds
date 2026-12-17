@@ -5,10 +5,11 @@ import Dropdown from '../molecules/Dropdown.jsx'
 import CloseButton from '../molecules/CloseButton.jsx'
 import Divider from '../atoms/Divider.jsx'
 import LabeledControl from '../molecules/LabeledControl.jsx'
-import ToggleSwitch from '../atoms/ToggleSwitch.jsx'
+import Switch from '../atoms/Switch.jsx'
 import Rail from './Rail.jsx'
 import FullscreenOverlay from '../molecules/FullscreenOverlay.jsx'
 import ModalShell from '../molecules/ModalShell.jsx'
+import { CollapsibleBody } from '../molecules/Collapsible.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
 import { RailHeader } from './RailKit.jsx'
 
@@ -29,7 +30,7 @@ import { RailHeader } from './RailKit.jsx'
  * where the DS already owned one.
  *
  * The CONTROLS are the DS controls, not the source's word-buttons: a switch
- * row is `ToggleSwitch`, a choice row is a `Dropdown` (2026-08-27) — the source's
+ * row is `Switch`, a choice row is a `Dropdown` (2026-08-27) — the source's
  * segmented variant was flagged by the user as the thing to fix here, not to
  * copy. Sections are the DS `Section` (pass `divided` on every one and the
  * hairline lands between siblings on its own).
@@ -143,13 +144,13 @@ export function SettingsRow({ label, hint, align = 'end', labelWidth = 160, text
   )
 }
 
-/** SettingsSwitch — An on/off setting. the row's on/off control: the DS ToggleSwitch, bare, sm.
+/** SettingsSwitch — An on/off setting. the row's on/off control: the DS Switch, bare, sm.
  *  `disabledHint` rides a DS `Tooltip` so a switch that cannot act says why;
  *  inside a row's `hint` it wins while hovered, as the native `title` did. */
 export function SettingsSwitch({ on = false, onChange, disabled = false, disabledHint, label, title }) {
   const tip = title ?? (disabled ? disabledHint : undefined)
   const toggle = (
-    <ToggleSwitch
+    <Switch
       size="sm"
       checked={on}
       onChange={onChange}
@@ -283,12 +284,12 @@ function ControlSectionBody({ label, end, variant, divided = false, gap, rowGap,
  *  rebuilt this same Dropdown in a local `ChoiceRow`, which is the exact
  *  duplication this component exists to prevent. A component that wraps another
  *  has to forward the wrapped one's seams or it becomes a wall. */
-export function SettingsChoice({ options = [], value, onChange, ariaLabel, tone = 'default', size = 'sm', variant, className = '' }) {
+export function SettingsChoice({ options = [], value, onChange, ariaLabel, tone = 'default', size = 'xs', variant, className = '' }) {
   const opts = options.map((o) => (o != null && typeof o === 'object' ? o : { value: o, label: String(o) }))
   return <Dropdown size={size} variant={variant} tone={tone} value={value} onChange={onChange} options={opts} className={`w-full ${className}`.trim()} ariaLabel={ariaLabel} />
 }
 
-export const CHIP_CLS = 'kol-control kol-control-sm kol-mono-12'
+export const CHIP_CLS = 'kol-control kol-control-xs kol-mono-12'
 export const chipCls = (on) => `${CHIP_CLS} ${on ? 'kol-control--filled' : 'text-meta hover:text-emphasis'}`
 
 /**
@@ -303,7 +304,7 @@ export const chipCls = (on) => `${CHIP_CLS} ${on ? 'kol-control--filled' : 'text
  *                           tone. It was hard-coded `primary` until 2026-09-29, so on a sunken settings
  *                           page it was the one lighter dropdown in the section.
  */
-export function SettingsMulti({ options = [], selected = [], onToggle, noun = 'kinds', tone = 'default', size = 'sm', variant, className = '' }) {
+export function SettingsMulti({ options = [], selected = [], onToggle, noun = 'kinds', tone = 'default', size = 'xs', variant, className = '' }) {
   const on = selected instanceof Set ? selected : new Set(selected)
   const opts = options.map((o) => ({ value: o.value, label: o.label ?? String(o.value) }))
   return <Dropdown multiple label={`${on.size} of ${options.length} ${noun}`} size={size} variant={variant} tone={tone} value={on} options={opts} onChange={(v) => onToggle?.(v)} className={`w-full ${className}`.trim()} />
@@ -366,29 +367,27 @@ export function SettingsFooter({ onReset, resetLabel = 'Reset to defaults', rese
         {children}
         {(onReset || resetDisabled) && (
           <Tooltip label={resetDisabled ? 'Nothing to reset' : resetLabel}>
-            <Button variant="nav" size="sm" iconOnly="refresh" onClick={resetDisabled ? undefined : onReset} aria-label={resetLabel} aria-disabled={resetDisabled || undefined} className={resetDisabled ? 'opacity-40 pointer-events-none' : ''} />
+            <Button variant="nav" size="xs" iconOnly="refresh" onClick={resetDisabled ? undefined : onReset} aria-label={resetLabel} aria-disabled={resetDisabled || undefined} className={resetDisabled ? 'opacity-40 pointer-events-none' : ''} />
           </Tooltip>
         )}
       </div>
   )
 }
 
-/** SettingsDisclosure — A settings group that starts closed. the settings window's group that starts closed (`Dialog variant="settings"`, W7.2):
- *  `LabeledControlSection variant="settings"` whose label is the toggle — the 12 chevron, the title, its note right
- *  (plan-2026-11-12-float-rails-figma W13.1; it typed a 16px › until then). Lives here beside the section it draws. */
+/** SettingsDisclosure — A settings group that starts closed: the settings window's Collapsible, with the 12 chevron, the title and its note at the right. */
 export function SettingsDisclosure({ label, note, open, onToggle, children }) {
-  const head = (
-    <button type="button" aria-expanded={!!open} onClick={() => onToggle?.(!open)}
-      className="flex flex-1 items-center gap-[11px] h-[19px] text-left rounded focus-visible:outline-none focus-visible:shadow-[var(--kol-app-focus)]">
-      <IconLoader name="chevron-right" size="var(--kol-app-chev-sm)" className={`shrink-0 text-oq-64 transition-transform ${open ? 'rotate-90' : ''}`} />
-      <span className={`text-[11px] leading-[13px] text-scream font-(family-name:--kol-font-family-sans) font-medium`}>{label}</span>
-      {note && <span className={`text-[10px] leading-[12px] text-oq-64 font-(family-name:--kol-font-family-sans) ml-auto`}>{note}</span>}
-    </button>
-  )
   return (
-    <LabeledControlSection variant="settings" label={head} gap={4} rowGap="settings">
-      {open ? children : null}
-    </LabeledControlSection>
+    <div data-labeled-control-section="" className="flex flex-col">
+      <div className="flex items-baseline justify-between gap-4 pr-3" data-rail-head>
+        <button type="button" aria-expanded={!!open} onClick={() => onToggle?.(!open)}
+          className="flex flex-1 items-center gap-[11px] h-[19px] text-left rounded kol-press">
+          <IconLoader name="chevron-right" size="var(--kol-app-chev-sm)" className={`shrink-0 text-oq-64 transition-transform duration-300 ease-(--kol-ease-house) motion-reduce:transition-none ${open ? 'rotate-90' : ''}`} />
+          <span className={`text-[11px] leading-[13px] text-scream font-(family-name:--kol-font-family-sans) font-medium`}>{label}</span>
+          {note && <span className={`text-[10px] leading-[12px] text-oq-64 font-(family-name:--kol-font-family-sans) ml-auto`}>{note}</span>}
+        </button>
+      </div>
+      <CollapsibleBody open={!!open}><div className="flex flex-col gap-[7px] pt-4">{children}</div></CollapsibleBody>
+    </div>
   )
 }
 

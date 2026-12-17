@@ -10,8 +10,8 @@ export default function SettingsPanelPreview({ variant = 'drawer' }) {
   if (variant === 'rail') return (
     <div className="flex w-60 flex-col">
       <LabeledControlSection variant="rail" label="Position" end={<Button iconOnly="plus" aria-label="Add" className="size-4!" />}>
-        <LabeledControl horizontal label="X"><Input size="sm" defaultValue="140" /></LabeledControl>
-        <LabeledControl horizontal label="Y"><Input size="sm" defaultValue="280" /></LabeledControl>
+        <LabeledControl horizontal label="X"><Input size="xs" defaultValue="140" /></LabeledControl>
+        <LabeledControl horizontal label="Y"><Input size="xs" defaultValue="280" /></LabeledControl>
       </LabeledControlSection>
       <LabeledControlSection variant="rail" label="Effects" />
     </div>
@@ -19,13 +19,13 @@ export default function SettingsPanelPreview({ variant = 'drawer' }) {
   if (variant === 'section') return (
     <div className="flex w-60 flex-col gap-6" data-control-section-specimen>
       <LabeledControlSection label="Motion">
-        <LabeledControl horizontal label="Speed"><Input size="sm" defaultValue="1.0" /></LabeledControl>
+        <LabeledControl horizontal label="Speed"><Input size="xs" defaultValue="1.0" /></LabeledControl>
       </LabeledControlSection>
       <LabeledControlSection>
-        <LabeledControl horizontal label="Opacity"><Input size="sm" defaultValue="100" /></LabeledControl>
+        <LabeledControl horizontal label="Opacity"><Input size="xs" defaultValue="100" /></LabeledControl>
       </LabeledControlSection>
       <LabeledControlSection variant="inspector" label="ASPECT">
-        <LabeledControl horizontal label="Ratio"><Input size="sm" defaultValue="16:9" /></LabeledControl>
+        <LabeledControl horizontal label="Ratio"><Input size="xs" defaultValue="16:9" /></LabeledControl>
       </LabeledControlSection>
     </div>
   )
@@ -35,7 +35,7 @@ export default function SettingsPanelPreview({ variant = 'drawer' }) {
   const toggleKind = (k) => set({ kinds: s.kinds.includes(k) ? s.kinds.filter((x) => x !== k) : [...s.kinds, k] })
   return (
     <>
-      <Button size="sm" onClick={() => setOpen(true)}>Display settings</Button>
+      <Button size="xs" onClick={() => setOpen(true)}>Display settings</Button>
       <SettingsPanel open={open} variant={variant} title="Display settings" onClose={() => setOpen(false)} footer={<SettingsFooter onReset={() => setS(DEFAULTS)} />}>
         <LabeledControlSection label="Structure" divided rowGap={1}>
           <SettingsRow label="Columns" hint="Finder-style columns instead of folder rows"><SettingsSwitch label="Columns" on={s.columns} onChange={(v) => set({ columns: v })} /></SettingsRow>

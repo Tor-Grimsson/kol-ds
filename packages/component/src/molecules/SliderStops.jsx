@@ -5,25 +5,22 @@ import { useRef, useState } from 'react'
 const OFF = 32
 
 /**
- * SliderStops — A gradient bar with draggable color stops. The stops of a gradient over the bar they make (SliderStopsGradient, kol-fxr 2026-12-03, his answer: the
- * gradient bar stands; the stop row in the paint popover). Each stop is a keyboard slider; a press on the bar adds one,
- * a stop dragged more than 32 off the bar (with more than `min` stops) fades and is let go on release. Holds no state:
- * the host passes `stops` and answers the callbacks (the drag is live through `onChange`, `onCommit` ends a run).
+ * SliderStops — A gradient bar with stops you drag.
  *
- * Keys on a focused stop: Left and Right move it 1 % (Shift 10 %), Delete or Backspace remove it (above `min`).
- * The bar is 16 high and fully round; a stop 14 square at radius 2 in its own colour, ringed 2 in white then 1 in the
- * line (`--kol-slider-stops-line`, unset black at 32 %), the accent when selected (kol-theme `.kol-slider-stops-thumb`).
+ * A press on the bar adds a stop; a stop dragged well off the bar is removed. Left and Right move a focused stop,
+ * Delete removes it. It holds no state: the host keeps the stops.
  *
- * @param {{ pos: number, color: string }[]} stops  the thumbs, `pos` 0 to 1
- * @param {string} background  the bar's CSS background (the host builds the gradient)
- * @param {number} [selected]  the selected stop's index
- * @param {(i: number) => void} [onSelect]  a stop focused or pressed
- * @param {(stops: object[]) => void} [onChange]  positions moved (live)
- * @param {(pos: number) => void} [onAdd]  a press on the bar, at its position
- * @param {(i: number) => void} [onRemove]  a stop dragged off or Delete; not offered at `min` stops
- * @param {number} [min=2]  stops that always stay
- * @param {() => void} [onCommit]  a drag or a key run ended (the host's undo step)
- * @param {string} [aria-label='Gradient stops']  names the bar
+ * @param {Object[]} [stops]          `{ pos, color }` each, `pos` from 0 to 1
+ * @param {string}   [background]     the bar's CSS background, the gradient the host builds
+ * @param {number}   [selected]       the selected stop's index
+ * @param {Function} [onSelect]       `(i) => void`, a stop focused or pressed
+ * @param {Function} [onChange]       `(stops) => void`, while a stop moves
+ * @param {Function} [onAdd]          `(pos) => void`, a press on the bar
+ * @param {Function} [onRemove]       `(i) => void`, a stop dragged off or deleted
+ * @param {number}   [min=2]          stops that always stay
+ * @param {Function} [onCommit]       `() => void`, a drag or a run of keys ended
+ * @param {string}   [aria-label='Gradient stops']  the bar's name
+ * @param {string}   [className]      extra classes
  */
 export default function SliderStops({ stops = [], background, selected, onSelect, onChange, onAdd, onRemove, min = 2, onCommit, 'aria-label': ariaLabel = 'Gradient stops', className = '' }) {
   const bar = useRef(null)

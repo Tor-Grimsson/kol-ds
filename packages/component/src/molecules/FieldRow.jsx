@@ -26,7 +26,7 @@ import OptionRow from './OptionRow.jsx'
  * text, no input (a read-only CollectionTable, plan-2026-12-13-chess-ui-match 5.1).
  */
 
-export function StatusChip({ value, options = [], onChange, variant = 'neutral', size = 'sm', cycle = false, placeholder, ariaLabel }) {
+export function StatusChip({ value, options = [], onChange, variant = 'neutral', size = 'xs', cycle = false, placeholder, ariaLabel }) {
   const [open, setOpen] = useState(false)
   const popover = usePopover({
     open,
@@ -89,7 +89,7 @@ export function StatusChip({ value, options = [], onChange, variant = 'neutral',
                   type="button"
                   role="option"
                   aria-selected={val === value}
-                  size="sm"
+                  size="xs"
                   className="w-full"
                   onClick={() => {
                     onChange?.(val)
@@ -137,7 +137,7 @@ export default function FieldRow({
       aria-label={label}
       disabled={disabled || !onPick}
       onClick={onPick}
-      className="kol-control kol-control--filled kol-control-sm kol-mono-12 w-full text-left text-meta enabled:cursor-pointer disabled:opacity-60"
+      className="kol-control kol-control--filled kol-control-xs kol-mono-12 w-full text-left text-meta enabled:cursor-pointer disabled:opacity-60"
     >
       Choose File...
     </button>
@@ -151,7 +151,7 @@ export default function FieldRow({
   } else if (type === 'text') {
     control = (
       <Input
-        size="sm"
+        size="xs"
         value={value ?? ''}
         onChange={(e) => onChange?.(e?.target ? e.target.value : e)}
         placeholder={placeholder}
@@ -181,7 +181,7 @@ export default function FieldRow({
     ) : mediaEmpty
   } else if (type === 'file') {
     control = value ? (
-      <span className="kol-control kol-control--filled kol-control-sm kol-mono-12 flex w-full items-center gap-2">
+      <span className="kol-control kol-control--filled kol-control-xs kol-mono-12 flex w-full items-center gap-2">
         <span className="min-w-0 flex-1 truncate">{value.name ?? value}</span>
         {onChange && (
           <button

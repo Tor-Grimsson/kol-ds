@@ -18,7 +18,7 @@ import Input from '../atoms/Input.jsx'
  *
  * @param {Array}  fields   two Input prop sets — `[{ prefix: 'X', value, onChange, ... }, { prefix: 'Y', ... }]`
  * @param {'filled'|'outline'} [variant]  passed to both `fields` Inputs
- * @param {'sm'|'md'|'lg'} [size]  passed to both
+ * @param {'xs'|'sm'|'md'|'lg'} [size]  passed to both
  * @param {ReactNode} [first]  the left cell (in place of `fields[0]`)
  * @param {ReactNode} [second]  the right cell (in place of `fields[1]`)
  * @param {ReactNode} [trailing]  the icon columns

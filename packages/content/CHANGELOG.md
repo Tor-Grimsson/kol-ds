@@ -1,5 +1,10 @@
 # @kolkrabbi/kol-content
 
+## 0.19.2 — 2026-12-16
+
+- Its controls pass the new size names, 24 high as before. Needs kol-component 0.456.0 and kol-theme 0.297.0.
+- `ArticleHeader`'s labels are `Badge`s.
+
 ## 0.19.1 — 2026-12-13
 
 - Comments out: every comment the no-comments rule does not allow is gone (`docs/operations/11-development-rules/01-no-comments.md`); the code is unchanged.
