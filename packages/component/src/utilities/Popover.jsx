@@ -219,7 +219,9 @@ export function PopoverLayer({ anchor, open, onClose, placement = 'bottom-start'
       if (!me || placement === 'center' || (hit && hit !== me && later(me, hit))) return
       if (me.contains(e.target) || anchorEl(anchor)?.contains?.(e.target)) return
       if (kind === 'popover' && e.target.closest?.('[data-canvas]')) {
-        if (!e.target.closest('[data-layer-id]')) spend(e)
+        if (e.target.closest('[data-layer-id], [data-gradient-handle], [data-eyedropping]')) return
+        onClose?.()
+        spend(e)
         return
       }
       onClose?.()
@@ -269,6 +271,7 @@ const FloatDepth = (globalThis[Symbol.for('@kolkrabbi/kol-component/FloatDepth')
  * @param {boolean} [asChild=false] no wrapper: the tip hangs on its one child element
  * @param {string} [triggerClassName] the wrapper's class
  * @param {boolean} [disabled=false] never opens
+ * @param {boolean} [defaultOpen=false] open at first, until the pointer leaves the trigger or presses it; it follows the trigger as the page scrolls
  */
 const TIP_EDGE = 8
 const TIP_WARM = 500
@@ -289,11 +292,12 @@ export function Tooltip({ variant, ...props }) { // eslint-disable-line no-unuse
   return <TooltipOn {...props} />
 }
 
-function TooltipOn({ label, shortcut, placement, offset = 6, delay, children, triggerClassName, asChild = false, disabled = false }) {
+function TooltipOn({ label, shortcut, placement, offset = 6, delay, children, triggerClassName, asChild = false, disabled = false, defaultOpen = false }) {
   const wrap = useRef(null)
   const tip = useRef(null)
   const timer = useRef(null)
-  const [open, setOpenState] = useState(false)
+  const [open, setOpenState] = useState(defaultOpen)
+  const [moved, setMoved] = useState(0)
   const [covered, setCovered] = useState(false)
   const [pos, setPos] = useState(null)
   const [ambient, setAmbient] = useState(null)
@@ -315,6 +319,13 @@ function TooltipOn({ label, shortcut, placement, offset = 6, delay, children, tr
   }
   useEffect(() => () => { clearTimeout(timer.current); if (shown.current) tipClosedAt = performance.now() }, [])
   useEffect(() => (open ? subscribeLayers(() => held() && setOpen(false)) : undefined), [open]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!show) return undefined
+    const move = () => setMoved((n) => n + 1)
+    window.addEventListener('scroll', move, true)
+    window.addEventListener('resize', move)
+    return () => { window.removeEventListener('scroll', move, true); window.removeEventListener('resize', move) }
+  }, [show])
 
   useLayoutEffect(() => {
     if (!show) return setPos(null)
@@ -328,6 +339,7 @@ function TooltipOn({ label, shortcut, placement, offset = 6, delay, children, tr
     }
     const r = w0.getBoundingClientRect()
     const vw = window.innerWidth, vh = window.innerHeight
+    if (r.bottom < 0 || r.top > vh) return setPos(null)
     t.style.maxWidth = ''; t.style.whiteSpace = ''; t.style.height = ''
     let w = t.offsetWidth, h = t.offsetHeight
     let x, y, wrapped = null
@@ -365,7 +377,7 @@ function TooltipOn({ label, shortcut, placement, offset = 6, delay, children, tr
     x = Math.max(TIP_EDGE, Math.min(x, vw - TIP_EDGE - w))
     y = Math.max(TIP_EDGE, Math.min(y, vh - TIP_EDGE - h))
     setPos({ x, y, wrapped, side, point: Math.max(10, Math.min(r.left + r.width / 2 - x, w - 10)) })
-  }, [show, label, shortcut, placement, offset]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [show, label, shortcut, placement, offset, moved]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const tipNode = show && typeof document !== 'undefined' && createPortal(
     <span

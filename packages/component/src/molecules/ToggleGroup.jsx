@@ -2,6 +2,7 @@ import Button from '../atoms/Button.jsx'
 import { IconLoader } from '@kolkrabbi/kol-icons'
 import { TabsTrack } from './TabsRow.jsx'
 
+const ICONS_H = { sm: 'var(--kol-ctl-28)', md: 'var(--kol-ctl-32)', lg: 'var(--kol-ctl-40)' }
 const STEP = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }
 
 /**
@@ -14,11 +15,12 @@ const STEP = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }
  * @param {'xs'|'sm'|'md'|'lg'}       [size='xs']       24, 28, 32 or 40 high
  * @param {boolean}                   [vertical=false]  the buttons stand in a column
  * @param {boolean}                   [track=false]     one bar with the one that is on lit inside it, as in a tool's rail
+ * @param {boolean}                   [icons=false]     icon buttons joined in one outlined group, a line between them, as ButtonGroup's `joined` `icons`
  * @param {boolean}                   [disabled=false]  none can be pressed
  * @param {string}                    ariaLabel         the name of the group
  * @param {string}                    [className]       extra classes; `w-full` shares the width between the buttons
  */
-export default function ToggleGroup({ options = [], value, onChange, multiple = false, size = 'xs', vertical = false, track = false, disabled = false, ariaLabel, className = '' }) {
+export default function ToggleGroup({ options = [], value, onChange, multiple = false, size = 'xs', vertical = false, track = false, icons = false, disabled = false, ariaLabel, className = '' }) {
   const wide = /(^|\s)w-full(\s|$)/.test(className)
   if (track) {
     return (
@@ -39,6 +41,16 @@ export default function ToggleGroup({ options = [], value, onChange, multiple = 
     if (at < 0) return
     e.preventDefault()
     cells[(at + step + cells.length) % cells.length].focus()
+  }
+  if (icons) {
+    return (
+      <div role="group" aria-label={ariaLabel} onKeyDown={onKeyDown} style={ICONS_H[size] ? { '--kol-btn-group-h': ICONS_H[size] } : undefined}
+        className={`kol-btn-group--icons inline-flex shrink-0 overflow-hidden ${className}`.trim()}>
+        {options.map((o) => (
+          <Button key={o.value} iconOnly={o.icon} size={size} pressed={isOn(o.value)} disabled={disabled || o.disabled} aria-label={o.ariaLabel} onClick={() => press(o.value)} />
+        ))}
+      </div>
+    )
   }
   return (
     <div role="group" aria-label={ariaLabel} onKeyDown={onKeyDown}

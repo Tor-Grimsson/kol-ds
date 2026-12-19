@@ -24,7 +24,8 @@ const Resume = lazy(() => import('./FolioResume.jsx'))
  *                          `{ id, icon, label, path, element, children }`: `element` is drawn inside Folio's frame at
  *                          `${path}/*` and may hold its own nested `<Routes>`; `children` are pages under it, two levels
  *                          deep; a page with no `element` opens its first child. A string moves one of Folio's own
- *                          places into the list (`'resume'`, `'print'`, `'workbox'`) or a shelf, by its id. A document's
+ *                          places into the list (`'resume'`, `'print'`, `'workbox'`) or a shelf, by its id; `{ id, children }` with no
+ *                          `path` moves one of Folio's places in with the host's pages after its own rows. A document's
  *                          address wins over a page's
  * @param {Object} [account] `{ name, initial, picture }`, the chip at the rail's foot; none, no foot
  * @param {Object} [print]  the studio's details for the Print place: `{ studio, logoSvg, logoPngUrl, meta, templates }`,
@@ -40,7 +41,7 @@ export default function Folio({ client, library, base, workbox, dashboard, pages
   setLibrary(library)
   setPlaces([
     ...(workbox ? [{ id: 'workbox', icon: 'layout-dashboard', label: 'Workbox', path: '/workbox', element: workbox }] : []),
-    ...(library?.SHELVES?.some((s) => s.id === 'resume') ? [{ id: 'resume', icon: 'book-open', label: 'Resume', path: '/resume', children: [{ path: '/resume', label: 'Source' }, { path: '/resume/library', label: 'Library' }], element: <Suspense fallback={null}><Resume /></Suspense> }] : []),
+    ...(library?.SHELVES?.some((s) => s.id === 'resume') ? [{ id: 'resume', icon: 'book-open', label: 'Resume', path: '/resume', children: [{ path: '/resume', label: 'Source' }, { path: '/resume/library', label: 'Library' }, { path: '/resume/applications', label: 'Applications' }], element: <Suspense fallback={null}><Resume /></Suspense> }] : []),
   ], pages, library?.SHELVES)
   const routes = <Suspense fallback={null}><Routes /></Suspense>
   return base ? <BrowserRouter basename={base}>{routes}</BrowserRouter> : routes

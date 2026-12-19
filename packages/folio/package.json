@@ -1,6 +1,6 @@
 {
   "name": "@kolkrabbi/kol-folio",
-  "version": "0.14.0",
+  "version": "0.16.1",
   "private": false,
   "description": "A library of texts with reader and writer",
   "license": "MIT",
@@ -31,7 +31,7 @@
     "@codemirror/state": "6.7.6",
     "@codemirror/theme-one-dark": "6.1.3",
     "@codemirror/view": "6.43.15",
-    "@kolkrabbi/kol-resume": "^0.2.2",
+    "@kolkrabbi/kol-resume": "^0.3.0",
     "@kolkrabbi/kol-search": "workspace:^",
     "@replit/codemirror-minimap": "0.5.2",
     "codemirror": "6.0.2",
@@ -39,14 +39,14 @@
     "yaml": "^2.9.0"
   },
   "peerDependencies": {
-    "@kolkrabbi/kol-component": ">=0.456.0",
-    "@kolkrabbi/kol-dashboards": ">=0.24.0",
+    "@kolkrabbi/kol-component": ">=0.458.0",
+    "@kolkrabbi/kol-dashboards": ">=0.26.0",
     "@kolkrabbi/kol-framework": ">=0.82.0",
-    "@kolkrabbi/kol-icons": ">=0.82.0",
+    "@kolkrabbi/kol-icons": ">=0.83.0",
     "@kolkrabbi/kol-print": ">=0.2.0",
-    "@kolkrabbi/kol-shell": ">=0.170.0",
+    "@kolkrabbi/kol-shell": ">=0.174.0",
     "@kolkrabbi/kol-styleguide": ">=0.35.0",
-    "@kolkrabbi/kol-theme": ">=0.297.0",
+    "@kolkrabbi/kol-theme": ">=0.299.0",
     "react": "^18.3.0 || ^19.0.0",
     "react-dom": "^18.3.0 || ^19.0.0",
     "react-router-dom": "^6.0.0 || ^7.0.0"

@@ -73,11 +73,11 @@ export default function TypeScreenChrome({
   )
   const editBar = !inFont && !inMotion && (
     <>
-      <span className="absolute bottom-2 left-[30px] z-20" data-edit-bar="preview">
+      <span className="absolute bottom-2 left-[30px] z-20 @max-xl:bottom-17" data-edit-bar="preview">
         <Tooltip label="Preview" shortcut="Space"><Button iconOnly="eye-on" aria-label="Preview" aria-pressed={previewOn} onClick={() => onPreview?.(!previewOn)}
           className={previewOn ? 'bg-(--kol-ui-selected)! text-(--kol-ui-selected-ink)!' : ''} /></Tooltip>
       </span>
-      <span className="absolute right-3 bottom-2 z-20 flex h-6 items-center rounded-(--kol-radius-6) bg-surface-secondary" data-edit-bar="size">
+      <span className="absolute right-3 bottom-2 z-20 flex h-6 @max-xl:bottom-17 items-center rounded-(--kol-radius-6) bg-surface-secondary" data-edit-bar="size">
         <Button iconOnly="minus" aria-label="Zoom out" onClick={onZoomOut} />
         <span className="min-w-10 text-center font-sans text-[11px] leading-4 text-surface-on-primary" data-zoom-value>{Math.round(zoom * 100)}%</span>
         <Button iconOnly="plus" aria-label="Zoom in" onClick={onZoomIn} />
@@ -120,7 +120,7 @@ export default function TypeScreenChrome({
         toolbar={inMotion || inFont ? null : dock}>
         <div className="flex h-full min-h-0 flex-col">
           {tabBar}
-          <div ref={stageRef} className={`relative min-h-0 flex-1 overflow-hidden [&_[data-mark=dimension]_text]:font-sans! ${inMotion ? 'pb-(--kol-kolbox-timeline-h)' : ''}`} data-type-stage={inFont ? 'font' : 'edit'}>
+          <div ref={stageRef} className={`@container relative min-h-0 flex-1 overflow-hidden [&_[data-mark=dimension]_text]:font-sans! ${inMotion ? 'pb-(--kol-kolbox-timeline-h)' : ''}`} data-type-stage={inFont ? 'font' : 'edit'}>
             {inFont && fontView}
             {!inFont && (
               <div className={`relative isolate h-full [&_[data-mark]:not([data-mark=form])]:opacity-(--kol-type-construction) ${showOnly ? '[&_svg]:invisible [&_[data-type-ruler]_svg]:visible [&_[data-mark=form]]:visible [&_[data-mark=form]]:fill-(--color-construction-form) [&_[data-mark=form]]:[fill-opacity:1] [&_[data-mark=form]]:stroke-none [&_[data-frame]]:border-transparent' : ''}`}

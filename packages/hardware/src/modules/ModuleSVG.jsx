@@ -24,8 +24,8 @@ export default function ModuleSVG({ jack: Jack, words = {}, fileRef, onFile, acc
           <div style={{ display: 'flex', lineHeight: 0 }}>
             <Dropdown size="xs" tone="outline" value={current || words.library} options={names.map((o) => ({ value: o, label: o }))} onChange={onSelect} />
           </div>
-          <Button tone="outline" size="xs" onClick={onLoad}>{words.Load}</Button>
-          <Button tone="outline" size="xs" onClick={() => onSelect(null)}>{words.Clr}</Button>
+          <Button variant="outline" size="xs" onClick={onLoad}>{words.Load}</Button>
+          <Button variant="outline" size="xs" onClick={() => onSelect(null)}>{words.Clr}</Button>
         </div>
         <ModuleCvKnob jack={Jack} port="scl" moduleId={id} signalRef={sclRef} value={scale} onChange={onScaleChange} label={words.scale} variant="row-right" direction="horizontal" />
       </div>

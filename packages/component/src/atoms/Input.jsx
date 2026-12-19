@@ -29,6 +29,9 @@ import FieldError from './FieldError.jsx'
  * @param {Function}                                                    [onClear]             shows an x while there is text, and is called by it
  * @param {string}                                                      [clearLabel='Clear']  the name of the x
  * @param {boolean}                                                     [stepper=false]       up and down arrows for a number; needs `onCommit`
+ * @param {boolean}                                                     [scrub=false]         dragging the `prefix` or `iconLeft` sideways changes the number, 1 a pixel, 10 with Shift, inside `min` and `max`; Escape puts the start back; needs `onCommit`
+ * @param {Function}                                                    [onScrubStart]        called as a drag starts, before its first commit
+ * @param {Function}                                                    [onScrubEnd]          called as a drag ends
  * @param {boolean|string}                                              [error]               marks the field, and a string shows under it
  * @param {boolean}                                                     [disabled=false]      cannot be changed
  * @param {number}                                                      [chars]               the width in characters
@@ -82,6 +85,49 @@ export function useFieldCommit(value, commit, { step = true } = {}) {
   }
 }
 
+export function useFieldScrub(value, commit, { min, max, onScrubStart, onScrubEnd } = {}) {
+  return (e) => {
+    const m = STEPPABLE.exec(String(value ?? ''))
+    if (e.button !== 0 || !m || !commit) return
+    e.preventDefault()
+    const el = e.currentTarget, places = (m[1].split('.')[1] ?? '').length, unit = m[2] ?? ''
+    const lo = min === undefined || min === '' ? -Infinity : Number(min), hi = max === undefined || max === '' ? Infinity : Number(max)
+    const start = parseFloat(m[1]), startText = String(value)
+    let at = start, x = e.clientX, sent = start, on = false
+    el.setPointerCapture?.(e.pointerId)
+    const send = (n) => { if (n !== sent) { sent = n; commit(`${n}${unit}`) } }
+    const move = (ev) => {
+      if (ev.pointerId !== e.pointerId) return
+      if (!on) { on = true; onScrubStart?.() }
+      at = Math.min(hi, Math.max(lo, at + (ev.clientX - x) * (ev.shiftKey ? 10 : 1)))
+      x = ev.clientX
+      send(Number(at.toFixed(places)))
+    }
+    const stopClick = (ev) => { ev.preventDefault(); ev.stopPropagation() }
+    const done = () => {
+      el.removeEventListener('pointermove', move)
+      el.removeEventListener('pointerup', up)
+      el.removeEventListener('pointercancel', up)
+      window.removeEventListener('keydown', key, true)
+      if (!on) return
+      window.addEventListener('click', stopClick, true)
+      setTimeout(() => window.removeEventListener('click', stopClick, true))
+      onScrubEnd?.()
+    }
+    const up = (ev) => { if (ev.pointerId === e.pointerId) done() }
+    const key = (ev) => {
+      if (ev.key !== 'Escape') return
+      ev.preventDefault(); ev.stopPropagation()
+      if (sent !== start) { sent = start; commit(startText) }
+      done()
+    }
+    el.addEventListener('pointermove', move)
+    el.addEventListener('pointerup', up)
+    el.addEventListener('pointercancel', up)
+    window.addEventListener('keydown', key, true)
+  }
+}
+
 /** @deprecated 2026-11-29 → useFieldCommit (the same hook; plan-2026-11-29-one-set-fold W2, on the retirement ledger) */
 export const useKolboxField = useFieldCommit
 
@@ -116,6 +162,9 @@ export default function Input({
   hug = false,
   text = false,
   stepper = false,
+  scrub = false,
+  onScrubStart,
+  onScrubEnd,
   ...inputProps
 }) {
   const size = sizeProp ?? 'xs'
@@ -144,6 +193,10 @@ export default function Input({
   const commitProps = onCommit
     ? { ...field, onChange: (e) => { field.onChange(e); onChange?.(e) } }
     : null
+
+  const scrubDown = useFieldScrub(value, onCommit, { min: inputProps.min, max: inputProps.max, onScrubStart, onScrubEnd })
+  const scrubProps = scrub && commitProps && !disabled ? { onPointerDown: scrubDown } : null
+  const scrubCls = scrubProps ? ' cursor-ew-resize touch-none' : ''
 
   const inputRef = useRef(null)
   const errorId = useId()
@@ -206,12 +259,12 @@ export default function Input({
         <span className="kol-input-slot flex items-center shrink-0">{slotLeft}</span>
       )}
       {iconLeft && (
-        <span aria-hidden="true" className="kol-input-icon flex items-center shrink-0">
+        <span aria-hidden="true" className={`kol-input-icon flex items-center shrink-0${scrubCls}`} {...scrubProps}>
           <IconLoader name={iconLeft} size={iconSize ?? `var(--kol-input-icon, ${resolvedIconSize}px)`} />
         </span>
       )}
       {prefix !== undefined && (
-        <span aria-hidden="true" className="kol-input-lead shrink-0">{prefix}</span>
+        <span aria-hidden="true" className={`kol-input-lead shrink-0${scrubCls}`} {...scrubProps}>{prefix}</span>
       )}
       {affordance !== undefined && (
         <span aria-hidden="true" className="text-meta pr-1.5 shrink-0 inline-flex items-center">{affordance}</span>

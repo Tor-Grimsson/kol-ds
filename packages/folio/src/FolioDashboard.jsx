@@ -1,7 +1,7 @@
 import { createElement, isValidElement, useState } from 'react'
 import { Schedule } from '@kolkrabbi/kol-component'
 import { TopControlsBar, FooterStrip } from '@kolkrabbi/kol-shell'
-import { KanbanColumn, TaskCard, ProjectCard } from '@kolkrabbi/kol-dashboards'
+import { KanbanColumn, TaskCard, ProjectCard, DashboardWall } from '@kolkrabbi/kol-dashboards'
 
 const TABS = [
   { value: 'tasks', label: 'Tasks', icon: 'checklist' },
@@ -29,10 +29,15 @@ const toDate = (d) => (d instanceof Date ? d : new Date(d ?? Date.now()))
  * @param {Array<{value, label, icon, element?}>} tabs  a tab with `element` draws the host's body under the bar
  * @param {string} tab, {Function} onTab:  controlled when `tab` is given
  * @param {{label, onPress, icon?}} action  the bar's primary action
+ * @param {boolean} wall  the board is kol-dashboards' `DashboardWall`, one screen for a big monitor (DashboardWall, 2026-12-17):
+ *   no bar on it, the tabs with an `element` are its pages (1 to 9), the bar comes back on a page. With it `onToggle`,
+ *   `onAdd`, `onEdit`, `onMove` and `onRemove` take `(kind, next, prev)`, the item as it becomes; an event takes `end`,
+ *   a task `source`; `pulse`, `projects`, `late`, `signedOut`, `onSignIn`, `working`, `done`, `wallMode`,
+ *   `onWallMode` and `now` are DashboardWall's
  */
 export default function FolioDashboard({
   name, status, menuItems, lanes = [], onToggle, project, week, today, onWeek, events = [], running = [],
-  footer, tabs = TABS, tab, onTab, action, className = '',
+  footer, tabs = TABS, tab, onTab, action, className = '', wall = false, ...wallProps
 }) {
   const [ownTab, setOwnTab] = useState(tabs[0]?.value ?? 'tasks')
   const [ownWeek, setOwnWeek] = useState(() => toDate(today))
@@ -42,6 +47,13 @@ export default function FolioDashboard({
   const goWeek = (d) => { if (week === undefined) setOwnWeek(d); onWeek?.(d) }
   const host = tabs.find((t) => t.value === current)?.element
   const cols = `repeat(${Math.max(lanes.length, 1)}, minmax(0, 1fr))${project ? ' 320px' : ''}`
+
+  if (wall && host == null) {
+    return (
+      <DashboardWall {...wallProps} lanes={lanes} events={events} status={status} onToggle={onToggle} className={className}
+        pages={tabs.filter((t) => t.element).map(({ value, label }) => ({ value, label }))} onPage={pickTab} />
+    )
+  }
 
   return (
     <div className={`flex flex-col gap-6 p-6 ${className}`.trim()} data-workbox-board>

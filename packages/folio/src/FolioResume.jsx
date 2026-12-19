@@ -1,14 +1,14 @@
 import { Navigate, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ContentCard, ContentCollection, SectionText } from '@kolkrabbi/kol-component'
-import { KitOptions, KitPreview, ResumeGrid, ResumeMarginalia, ResumeProvider, ResumeRail, ResumeSource, TREATMENTS, readLang } from '@kolkrabbi/kol-resume'
+import { KitOptions, ResumeProvider, ResumeSource, TREATMENTS, readKitOptions, readLang } from '@kolkrabbi/kol-resume'
 import '@kolkrabbi/kol-resume/kol-resume.css'
-import { DOCS } from './shelf.js'
 import { client } from './client.js'
-import { resumeOf } from './resume.js'
+import { RESUME, treatmentPdfName } from './resumeData.js'
+import ResumeKit from './ResumeKit.jsx'
+import ResumePdf from './ResumePdf.jsx'
+import ResumeApplications from './ResumeApplications.jsx'
 
-const RESUME = resumeOf(DOCS.filter((d) => d.shelf === 'resume'))
 const assetUrl = (key) => client().assetUrl(key)
-const LAYOUTS = { marginalia: ResumeMarginalia, rail: ResumeRail, grid: ResumeGrid }
 
 function Library() {
   const { search } = useLocation()
@@ -28,17 +28,19 @@ function Library() {
 
 function Treatment() {
   const { slug } = useParams()
+  const { search } = useLocation()
   const [params] = useSearchParams()
   const t = TREATMENTS.find((x) => x.slug === slug)
   if (!t) return <Navigate to="/resume/library" replace />
   const lang = readLang(params)
-  const Layout = LAYOUTS[t.slug]
+  const { pages: parts, role, company } = readKitOptions(params)
   return (
     <>
       <div className="sticky top-0 z-20 flex flex-wrap items-center gap-2 border-b border-fg-08 bg-surface-primary px-6 py-3 print:hidden">
         <KitOptions kit={t.kind === 'kit'} />
+        <ResumePdf key={slug + search} sheet={`/sheet/t/${slug}${search}`} name={treatmentPdfName(t, { lang, role, company })} />
       </div>
-      <div className="overflow-x-auto">{t.kind === 'kit' ? <KitPreview mode={t.mode} lang={lang} /> : <Layout lang={lang} />}</div>
+      <div className="overflow-x-auto"><ResumeKit treatment={slug} lang={lang} parts={parts} role={role} company={company} /></div>
     </>
   )
 }
@@ -51,6 +53,7 @@ export default function FolioResume() {
         <Route index element={<ResumeSource />} />
         <Route path="library" element={<Library />} />
         <Route path="t/:slug" element={<Treatment />} />
+        <Route path="applications" element={<ResumeApplications />} />
       </Routes>
     </ResumeProvider>
   )

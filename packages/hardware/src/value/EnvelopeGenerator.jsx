@@ -220,12 +220,12 @@ export default function EnvelopeGenerator({ generator, reference = 'panel', clas
   const ownClock = !g.now
   const transport = (
     <div className="flex h-6 shrink-0 items-center gap-3">
-      {ownClock && <Button tone="ghost" size="sm" iconOnly={g.playing ? 'pause-solid' : 'play-solid'} aria-label={g.playing ? 'Pause' : 'Play'} onClick={() => g.setPlaying(!g.playing)} />}
+      {ownClock && <Button variant="ghost" size="sm" iconOnly={g.playing ? 'pause-solid' : 'play-solid'} aria-label={g.playing ? 'Pause' : 'Play'} onClick={() => g.setPlaying(!g.playing)} />}
       {ownClock && <Field label="BPM" value={g.bpm} chars={3} onCommit={(v) => g.setBpm(Math.max(1, Math.min(999, num(v, g.bpm))))} />}
       {mode === 'adsr' && (
         <>
           <Toggle value={g.cycle} onChange={g.setCycle} label="cycle" />
-          {ownClock && <Button tone="ghost" size="sm" onClick={g.fire}>Trigger</Button>}
+          {ownClock && <Button variant="ghost" size="sm" onClick={g.fire}>Trigger</Button>}
         </>
       )}
       <span className="ml-auto text-fg-48">{mode === 'adsr' ? `${passSec.toFixed(2)} s` : ''}</span>
@@ -274,10 +274,10 @@ export default function EnvelopeGenerator({ generator, reference = 'panel', clas
           )}
         </div>
         <div className="flex min-h-6 shrink-0 flex-wrap items-center justify-between gap-x-2">
-          {mode === 'equation' && <Button tone="ghost" size="sm" iconLeft="maximize" onClick={g.fit}>Fit</Button>}
-          {panel && <Button tone="ghost" size="sm" iconLeft="columns" onClick={() => setCollapsed(!collapsed)} className="hidden lg:inline-flex">{collapsed ? 'Expand' : 'Collapse'}</Button>}
-          {g.save && <Button tone="ghost" size="sm" iconLeft="save" onClick={g.save}>Save</Button>}
-          <Button tone="ghost" size="sm" iconLeft="refresh" onClick={mode === 'equation' ? g.reset : () => g.setAdsr(ADSR_DEFAULTS)}>Reset</Button>
+          {mode === 'equation' && <Button variant="ghost" size="sm" iconLeft="maximize" onClick={g.fit}>Fit</Button>}
+          {panel && <Button variant="ghost" size="sm" iconLeft="columns" onClick={() => setCollapsed(!collapsed)} className="hidden lg:inline-flex">{collapsed ? 'Expand' : 'Collapse'}</Button>}
+          {g.save && <Button variant="ghost" size="sm" iconLeft="save" onClick={g.save}>Save</Button>}
+          <Button variant="ghost" size="sm" iconLeft="refresh" onClick={mode === 'equation' ? g.reset : () => g.setAdsr(ADSR_DEFAULTS)}>Reset</Button>
         </div>
         <Divider className="shrink-0 py-1" />
         {mode === 'equation' ? (

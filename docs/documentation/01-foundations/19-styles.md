@@ -82,9 +82,9 @@ Default and Kolbox are the two Styles; Settings (⌘ + ,) puts a site in one, `d
 | Size | Default height | Default text | Kolbox height | Kolbox text |
 | --- | --- | --- | --- | --- |
 | xs | 24px | 11px Inter | 24px | 11px Inter |
-| sm | 28px | 12px Inter | 28px | 12px Inter |
-| md | 32px | 14px Inter | 32px | 14px Inter |
-| lg | 40px | 16px Inter | 40px | 16px Inter |
+| sm | 28px | 11px Inter | 28px | 11px Inter |
+| md | 32px | 11px Inter | 32px | 11px Inter |
+| lg | 40px | 11px Inter | 40px | 11px Inter |
 
 ## Text styles
 

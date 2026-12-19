@@ -3,7 +3,7 @@ import { Button, Tooltip } from '@kolkrabbi/kol-component'
 function SlotKey({ icon, onClick, title }) {
   return (
     <Tooltip label={title} triggerClassName="inline-flex shrink-0">
-      <Button tone="outline" size="xs" iconOnly={icon} iconSize={10} aria-label={title} onClick={onClick} />
+      <Button variant="outline" size="xs" iconOnly={icon} iconSize={10} aria-label={title} onClick={onClick} />
     </Tooltip>
   )
 }

@@ -55,15 +55,15 @@
     },
     "sm": {
      "height": "28px",
-     "text": "12px Inter"
+     "text": "11px Inter"
     },
     "md": {
      "height": "32px",
-     "text": "14px Inter"
+     "text": "11px Inter"
     },
     "lg": {
      "height": "40px",
-     "text": "16px Inter"
+     "text": "11px Inter"
     }
    },
    "uiType": {
@@ -348,7 +348,7 @@
    },
    "shadows": {
     "float": "rgba(0, 0, 0, 0.16) 0px 8px 24px -8px, rgba(0, 0, 0, 0.12) 0px 2px 6px -2px",
-    "menu": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
+    "menu": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
     "modal": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
     "tooltip": "rgba(0, 0, 0, 0.35) 0px 5px 12px 0px, rgba(0, 0, 0, 0.5) 0px 1px 3px 0px",
     "rail-up": "rgba(0, 0, 0, 0.16) 0px -8px 40px 0px",
@@ -427,15 +427,15 @@
     },
     "sm": {
      "height": "28px",
-     "text": "12px Inter"
+     "text": "11px Inter"
     },
     "md": {
      "height": "32px",
-     "text": "14px Inter"
+     "text": "11px Inter"
     },
     "lg": {
      "height": "40px",
-     "text": "16px Inter"
+     "text": "11px Inter"
     }
    },
    "uiType": {
@@ -720,7 +720,7 @@
    },
    "shadows": {
     "float": "rgba(0, 0, 0, 0.4) 0px 8px 24px -8px, rgba(0, 0, 0, 0.3) 0px 2px 6px -2px",
-    "menu": "color(srgb 1 1 1 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.35) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
+    "menu": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.35) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
     "modal": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.35) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
     "tooltip": "rgba(0, 0, 0, 0.35) 0px 5px 12px 0px, rgba(0, 0, 0, 0.5) 0px 1px 3px 0px",
     "rail-up": "rgba(0, 0, 0, 0.45) 0px -8px 40px 0px",
@@ -801,15 +801,15 @@
     },
     "sm": {
      "height": "28px",
-     "text": "12px Inter"
+     "text": "11px Inter"
     },
     "md": {
      "height": "32px",
-     "text": "14px Inter"
+     "text": "11px Inter"
     },
     "lg": {
      "height": "40px",
-     "text": "16px Inter"
+     "text": "11px Inter"
     }
    },
    "uiType": {
@@ -1094,7 +1094,7 @@
    },
    "shadows": {
     "float": "rgba(0, 0, 0, 0.16) 0px 8px 24px -8px, rgba(0, 0, 0, 0.12) 0px 2px 6px -2px",
-    "menu": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
+    "menu": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
     "modal": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.06) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
     "tooltip": "rgba(0, 0, 0, 0.35) 0px 5px 12px 0px, rgba(0, 0, 0, 0.5) 0px 1px 3px 0px",
     "rail-up": "rgba(0, 0, 0, 0.16) 0px -8px 40px 0px",
@@ -1173,15 +1173,15 @@
     },
     "sm": {
      "height": "28px",
-     "text": "12px Inter"
+     "text": "11px Inter"
     },
     "md": {
      "height": "32px",
-     "text": "14px Inter"
+     "text": "11px Inter"
     },
     "lg": {
      "height": "40px",
-     "text": "16px Inter"
+     "text": "11px Inter"
     }
    },
    "uiType": {
@@ -1466,7 +1466,7 @@
    },
    "shadows": {
     "float": "rgba(0, 0, 0, 0.4) 0px 8px 24px -8px, rgba(0, 0, 0, 0.3) 0px 2px 6px -2px",
-    "menu": "color(srgb 1 1 1 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.35) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
+    "menu": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.35) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
     "modal": "rgba(0, 0, 0, 0.5) 0px 1px 3px 0px, rgba(0, 0, 0, 0.35) 0px 3px 8px 0px, rgba(255, 255, 255, 0.3) 0px 0px 0.5px 0px inset, rgba(255, 255, 255, 0.08) 0px 0.5px 0px 0px inset",
     "tooltip": "rgba(0, 0, 0, 0.35) 0px 5px 12px 0px, rgba(0, 0, 0, 0.5) 0px 1px 3px 0px",
     "rail-up": "rgba(0, 0, 0, 0.45) 0px -8px 40px 0px",
@@ -1509,9 +1509,14 @@
    "allowed": "CSS written into the print preview frame, which loads no theme"
   },
   {
-   "at": "packages/theme/kol-components-atoms.css:991",
+   "at": "packages/theme/kol-components-atoms.css:997",
    "text": "box-shadow: 0 0 4px 3.5px rgba(0, 0, 0, 0.4);",
    "allowed": "the play disc sits on media, so its halo is black on any page"
+  },
+  {
+   "at": "packages/theme/kol-components-organisms.css:1138",
+   "text": "box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);",
+   "allowed": "a sheet of paper on the desk, white with a black shadow in either mode, as kol-styleguide drew it"
   }
  ]
 }

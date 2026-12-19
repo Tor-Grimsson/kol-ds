@@ -471,3 +471,163 @@ File: https://www.figma.com/design/n48kE2bJtrFjl7wxst30xH · status: `✓` done+
 - Colors page redrawn as six short frames on util parts (section 3546:3325); Sets sections to `_trash`, Sets page removed.
 - Other files: 0 on a leaving colour in atlas, website and iconset; float 0 on 10 pages, 6 pages unreadable by script.
 - Check: 0 layers, styles or variables on a removed colour; invalid assets 0. Not published.
+
+## 2026-12-17 12:32 — Showcase W1, phases 1.1 and 1.2 Atoms (plan figma-showcase)
+- Named version "Before Showcase W1". kolbox dark and kolbox light only: 23 values set to the theme; Light and Dark untouched. Pages after Utilities: `---`, Showcase, Atoms 3565:69274, Molecules, Organisms, Charts, Files, Workbox.
+- Atoms: 22 parts in 14 sections, masters moved in place (instances kept). ToggleCheckbox to Checkbox, ToggleSwitch to Switch, ProgressBar to Progress, `_kol-toc-row` to DocsTocRow, `_Slider base` to SliderTrack. Button tone to variant, destructive and link built. Spinner, KbdKeys, AvatarGroup, Toggle built.
+- Kbd size is now the `kol-kbd` mode (md, sm), law 7: 40 sm instances swapped and set to sm. Trash in section 3569:93030 with `_`.
+- Check: audit 0 errors, invalid assets 0, nesting 0 fakes of 789, 0 unbound fills or strokes, 0 unstyled text. Not published.
+
+## 2026-12-17 12:50 — Showcase W1 Atoms, law 13 pass (8 parts, corner icons)
+- Measured at 1280 in kolbox dark and light on vite 5432 (killed). Rows: Slider 24 (scrub 28), panel 8, vertical 101.5x116 and 35x70; SliderTrack rebuilt (track ui-field-strong, 4 high minimal and dual, run and thumbs on-primary, panel thumb fg-72).
+- kol-mono and kol-helper classes render the text font (Inter, font/sans), never TG Rot Mono: DocsTocRow, StickyNavCard, LinkPreview rebound.
+- DocsTocRow got kind=list (the shell-nav-item rows of DocsToc list). StickyNavCard 142 and 64, no fill off active, passed keeps its content hidden. LinkPreview 240, menu/bg, radius 12, shadow/kolbox, 16:9 media.
+- AccountMenu rebuilt: MenuTrigger xs with Avatar 20 (iconOnly and with Nora), chip 47 and 83. Four corner-* icons redrawn: straight points, radius 12.
+- Check: audit 2 errors, list-no-gap on DocsToc (the code's gap is 0; needs his ruling), invalid assets 0, nesting 0 fakes of 788, 983 instances, 0 unlinked, 0 unbound paints. Not published.
+
+## 2026-12-17 13:19 — phase 1.2 Files and Workbox pages (showcase, kolbox dark)
+- Files page 3565:69278: Files set 3588:1270 (view rows, columns, grid), FileRow set 3587:1814 (folder, selected, menu), ColumnBrowser and MediaTile moved in from the old pages and corrected to code; sections refit, 200 apart.
+- Workbox page 3565:69279: Schedule set 3594:492 (view day, week, month, timeline; `bar` boolean), doc frame 3594:608. Every view checked node by node against the live showcase at 1280: 0 boxes off by more than 1px. The bar's view switch is ButtonGroup joined xs with tab-filled Buttons (no ToggleGroup master exists yet).
+- CalendarHead and CalendarEvent (0 instances, not in code) moved to _trash with the _ prefix.
+- Check: audit 3 errors, all code-forced LAW 16 hits needing his ruling (Files rows gap 0 from Tree, timeline lanes gap 0, Running this week cards both filled); invalid assets 0, nesting 0 fakes of 101, 0 unlinked. Not published.
+
+## 2026-12-17 13:42 — phase 1.2 Charts page (showcase, kolbox dark)
+- Charts page 3565:69277: 17 sections at 2200 steps from 0,0, one master each (TopStats 3590:10 to ProportionBar 559:19008), each in a util Header, Specimen and Footer doc frame. Data from the showcase examples; WorldMap is 176 country paths from world.json.
+- Measured at 1280 in kolbox dark and light on vite 5473 (killed): every root matches the DOM; boxes within 1px except text advance (Figma's Inter sets up to 3px wider) and library inner sizes (CardTab, SearchInput, Funnel badge).
+- Fixed on the way: Funnel step 1 head and bar were flipped and rotated; Histogram top tick wrapped; Journey Dropdown was a `_trash` master, relinked to Dropdown xs at the code's 131.
+- Added `dash/card-bg`. Gradient fades are masks; dash-body line-height left unbound (one text).
+- Check: audit 0 errors after fixes (clip-off-sheet 5, retired master 1, section strokes 17 fixed); 0 unbound fills or strokes, 0 unstyled text; nesting 0 fakes of 20; invalid assets 0 on Charts (15 on `_trash`, 1 on Molecules, not mine). Not published.
+
+## 2026-12-17 14:06 — phase 1.2 Organisms page (showcase, kolbox dark)
+- Organisms page 3565:69276: 7 sections 200 apart from 0,0 (AlertDialog, CommandOverlay, DatePicker, ModalShell, Questionnaire, Rail, Table), one master each, util Header, Specimen and Footer doc frames.
+- Built: AlertDialog 3611:2298, Questionnaire 3614:2313, Calendar 3613:78188, CalendarDay 3613:78187. MenuDatePicker moved in and combined into DatePicker 3613:84481. CommandOverlay, ModalShell, Rail and Table moved in and corrected in place.
+- New variables: modal/r-layer, command/r-md, command/in-r, rail/fill (kol-color, kolbox values from code).
+- Measured at 1280 in kolbox dark and light on vite 5487 (killed): AlertDialog 480x104, CommandOverlay md 586x417, Calendar 224x240, DatePicker panel 240x256. Rail over is 380, radius 16, fill rail/fill.
+- Off code: the DatePicker trigger is 122 against 116 (the Atoms Button label is 500 with ls 0; code is 450 with 0.07); Table rows are 40 against md 43 (size should be a variable mode); Questionnaire is 134 because no RadioGroup master exists yet (live 378).
+- Fixed on other pages: on the Atoms Button 8:32, the destructive variants got a 10% error wash and a wired label, and tab-filled got its iconLeft. The CommandOverlay footer keys are now KbdKeys sm instances, and the retired Inputs were swapped to Input 9:20.
+- Check: the audit's only errors are 2 list-no-gap hits on the CommandOverlay md list (the code's rows touch; needs his ruling). 0 unbound fills, strokes or text. Invalid assets 0 and nesting 0 fakes of 167 on the page. Not published.
+## 2026-12-17 14:12 — Organisms fixes after coordinator ruling
+- kolbox dark ctl/weight Regular, Button labels ls 0.5%: md 42 (code 43.4), lg 53 (54.7), xs/sm 39 (41); DatePicker trigger 122 vs 116, Figma Inter sets 'Pick a date' 74 against code 70.
+- kol-table collection (sm 12/16, md 14/18) bound on TableCell text; rows sm 41, md 43, compact stays the code's boolean.
+- Rail CloseButton size xs 24 (code closeSize xs). Questionnaire has no Progress label in code; nested run width override refused (179 vs 149.3).
+
+
+## 2026-12-17 14:38 — phase 1.2 Molecules page (showcase, kolbox dark)
+- Molecules page 3565:69275: 35 sections in catalog order, 200 apart from 0,0; 59 catalog parts, one master each, every one in a util Header, Specimen and Footer doc frame. Old doc frames to _trash with the _ prefix.
+- Measured on vite 5450 (killed) at 1280: 143 variant and child boxes within 1px of the code, 0 diffs. TabsRow chip is 1.2 wider in light than dark (font rendering).
+- SearchInput: variant `expanding` true/false; size became the new kol-search-input collection (xs, md). Its xs variant went to _trash, md uses set to md mode.
+- QuickLookFrame and FileQuickLook: header, body and footer are slots now. Their header is the existing ModalHeader 1625:8555, moved here from the old Molecules page. Its window row got the code's xs Buttons and CloseButton, Inter Quick Look type and quicklook inks. A duplicate ModalHeader I had built went to _trash.
+- FieldPair left its one-variant set. Every set has a description, taken from its showcase page. Removed 15 unused properties from retired components in _trash.
+- Check: the audit has 3 errors, all code against law: list-no-gap on Combobox list and Tree (the code's gap is 0), and row-selected-filled on TreeRow active (the code uses tree-row/field; the rule asks for an `fg/12` variable name that no longer exists). Invalid assets 0 in the file; nesting 0 fakes of 345; 0 unbound fills, strokes or text. Not published.
+## 2026-12-17 14:44 — Questionnaire finished on Molecules masters
+- RadioGroup description=true got a boolean `option 3` row (default off, Molecules look unchanged); Questionnaire uses it with the code's card overrides (ui/field, radius/12, spacing/3): 448x378, code 378.
+- Progress run 149.3 via the Track's rest padding (448x2/3) with run fill, the Track master's own mechanism.
+- Swapped 4 TabsRow instances off _trash onto TabsRow 9:123 (track, text). Calendar texts are bound by font family: 0 unstyled.
+
+## 2026-12-17 14:54 — phase 1.3 examples: Charts, Files, Workbox (kolbox dark)
+- Charts 3565:69277: one section "Chart" 3605:21623 holds the 17 master doc frames, then Examples 3630:19622 with the 13 chart.md examples in order. 16 emptied sections went to _trash with the _ prefix.
+- Files 3565:69278: section Files 3586:54278 holds the 7 master doc frames, then Examples 3631:1069 (basic, rows, columns, grid). 3 emptied sections went to _trash. 4 moved doc frames got clip on.
+- Workbox 3565:69279: Examples 3632:216 under the Schedule doc frame: day, week, month, timeline, running, views, switch. Open a day is left out (it differs from Month only in behaviour) and named in the Header intro.
+- New masters: CalendarScale 3630:2629 with its own doc frame. Schedule gained `empty` and `emptyText` (week "Nothing this week" line), plus a hidden meta line in running row 1.
+- Each example is a 640 box with a 288, 384 or 480 preview and a CodeBlock 514:18882 instance (Molecules, instance only) holding the full source. The example frames do not count their stroke in layout, so every demo sits at the code's x 33.
+- Gotcha: use_figma skips hidden instance children by default. Set figma.skipInvisibleInstanceChildren=false before you look for a hidden layer.
+- Check at 1280: chart demos are within 0.5px of the code. Off: Files grid +4 (master 373, code 369). Bar examples sit +8 lower (the ButtonGroup stand-in is 32 high, the code's bar 24). Titles sit 2 lower (24/32, code 24/34). Running's Wed date is 9 left (the today offset cannot be overridden).
+- Audit: 0 detached, 0 fakes, 0 invalid assets. The errors are not from this work: master-off-master-page (the audit list lacks the new pages), list-no-gap and list-two-lit (Files rows, Schedule rows, running cards), and 4 FileRow doc instances of TreeRow on _trash. Not published.
+
+## 2026-12-17 15:04 — phase 1.3 follow-up: Charts, Files, Workbox closed to the code
+
+- Schedule bar: ButtonGroup stand-in swapped for ToggleGroup 3618:3224 at size xs in all 5 variants; variants now hug, so the bar adds to the height as in the code.
+- New ScheduleDate set 3633:21336 (today=true pulls the ink box 9 left, as -ml-[9px]); the week variant's 7 dates use it, old date frames in _trash.
+- Schedule set gained a data axis; view=month, data=fewer 3633:156318 carries the Fewer views rows (60/80/60/60/60) and bars by ScheduleMonth's lane rule.
+- Sparkline 3633:153778 (data=visitors/bounces/sessions) and ProportionBar 3633:153793 (data=device/browser) carry the showcase data; example recolours reset.
+- CalendarHeatmap cells take STEP_BG: oq/08, or surface/secondary under palette/blue at 30/55/78/100, from the showcase's 26 weeks.
+- FileRow's 4 TreeRows relinked to Molecules TreeRow 2927:14211 (folder=expanded false, file=leaf, selected=active).
+- Left for Molecules: Button tab-filled xs is 32 high, not 24, and its label is not wired to label#8:0 (labels set as text overrides); ToggleGroup horizontal has 2 items, code shows 3 (Files) and 4 (Switch); Breadcrumb is 20 high, not 16 (grid instance set to 16).
+
+## 2026-12-17 15:30 — phase 1.3 examples: Organisms (kolbox dark)
+- An Examples doc per section below its masters doc: AlertDialog 2, CommandOverlay 3, DatePicker 8, ModalShell 7 (move-and-resize left out, motion only), Questionnaire 2, Rail 5, Table 3.
+- New master SortControls 3635:9587 (slot `options` of three SortHeaders) in the Table specimen; Table masters doc widened to 2200 so its annotations stay inside.
+- Audit on 3565:69276: 1576 instances, 0 unlinked, 0 renamed; left: CommandOverlay list-no-gap (code-forced).
+- Instance slots that are nested inside another instance go stale after each edit: re-find the row from the top instance every time, and add children while the top instance is still unparented.
+- Gaps for others: no slotted menu sheet (ContextMenu and Menu lists are fixed frames), so the Table Columns menu is drawn closed; Button outline has no disabled state; SortHeader has no quiet arrow and is 12 high (code 16); RailHeader title 14/14 (code 13/22, 8 px short); TableCell 12/16 (code md 14/18).
+
+## 2026-12-17 15:35 — Organisms fixes after review (kolbox dark)
+- Table examples: kol-table md mode on both Tables, text 14/18 from the mode; basic cells hug (42), data-table cells fill the 48 row the Checkbox sets.
+- RailHeader title (docked=false): new kol-color rail/head-title-size 14/13, rail/head-title-lh 14/22, rail/head-title-font mono/sans, weight bound to ui/title-weight; case original, 0.5 %. The rail-header example is 38, as the code.
+- FullscreenOverlay 13 px: not the master's centring. In the code `.kol-btn` (position relative) comes after `.kol-overlay-close` (absolute), so the close button sits in flow and pushes the content 26 down. A code bug; master left as designed.
+- Page ground: kolbox dark page/ground = surface/secondary 282828, as the theme (organisms.css 499). The 161616 is the showcase's own override (apps/showcase index.css, page-ground = surface-sunken). No value changed.
+
+## 2026-12-17 15:42 — phase 1.3 examples: Atoms (kolbox dark), plus three master gaps
+- Examples frame per section on 3565:69274: Avatar 6, Badge 8, Button 15, Checkbox 5, Divider 4, IconLoader 5, Kbd 3, Link 3, Progress 9, Slider 5, Switch 3, Textarea 5, Toggle 5. Sections hug their content, 200 apart; the Spinner doc moved into Progress, the empty Spinner section to _trash as `_Spinner`.
+- Button outline: 8 disabled variants (xs to lg, text and icon) in a new grid row 30, opacity bound to the disabled variable (0.4, the live `Uploading` and `Saving` buttons read 0.4).
+- SortHeader 79:213: 16 high (was 12), gap 8 (was 4), Inter Medium 12/12 ls 1, an IconLoader 16 in all three: arrows-vertical in oq-48 when inactive, arrow-up and arrow-down when active. NAME reads 63x16, code 63.77x16.
+- Button kind=tab padding is already the code's (12 at xs, sm, md; 16 at lg). The Columns trigger is narrower because the menu trigger rule sets padding-right 7 and gap 3 (molecules.css 2029); the Table example instance should take those two as overrides.
+- Swapped IconLoader instances keep their old name: set it back to the component's name after every swap. Progress run widths: Track FILL plus paddingRight, not a resize of the run. A grid set's child moves with setGridChildPosition; gridRowAnchorIndex is read-only.
+- Audit: 0 unlinked, 0 renamed, 0 fakes (894 checked), 0 invalid assets. Left: master-off-master-page and clip-off on doc frames, because audit.js MASTER_PAGES lacks 3565:69274; DocsToc list-no-gap (master). Not published.
+
+## 2026-12-17 15:52 Molecules page examples (plan 2026-12-17-figma-showcase 1.3)
+- 35 sections on Molecules 3565:69275, 178 Example cards, all instances; within 2px of the showcase at 1280 except Menu/first (drawn open, 268 by design).
+- Breadcrumb 2910:7794 takes size from a new collection kol-breadcrumb (md 20 high, sm 16 high, Inter 12/16 at 450). ToggleGroup 3618:3321 gained booleans option 3 and option 4, default still 2.
+- ContextMenu 3609:1379 and Menu 1311:11714 lists are SLOT `items` now; the slot binding renames the frame to the property name, so read it by id afterwards.
+- Code text in Example cards coloured per token with setRangeFills (oneDark values, the code has no tokens for them).
+- Audit: 0 unlinked, 0 renamed, 537/537 nesting, 0 invalid assets. Left: Tree and Combobox list-no-gap and TreeRow active fill (ui-field), all as the code draws them. Not published.
+
+## 2026-12-17 15:58 kol-color kolbox light against the code
+- 184 colour and 120 named number/font variables read in kolbox light and compared with the theme's computed values in the showcase (headless Chrome, kolbox light and dark). 0 differences; nothing written.
+- The 8 reported (fg-80, fg-body, fg-strong, oq-48, oq-64, ui-line, label-color, input-placeholder) already equal the code. Apparent diffs come from code syntax naming the default look (`command/group-ink` says fg-strong, kolbox uses oq-64) or the showcase's own page-ground and menu-bg.
+
+## 2026-12-17 15:59 — phase 1.3 follow-up: Atoms master gaps closed
+- SliderTrack minimal: run in flow (FILL) and one padding (right, or top when vertical) carries the value, so any value lands exactly; `stops` boolean adds the code's 2x2 oq/64 dots. label#577:8 cannot drive slot text (Figma limit).
+- Checkbox row 20, Switch in a field 20 (the code's hit 20), DividerLabel example 12/16 (comfortable density; the Molecules master stays 11/15).
+- Toggle gets the code's tone axis (default, danger, accent, starred; 128 variants); IconToggle gets starred, and its danger and accent pressed icons now take ui/error and accent/primary.
+- Button: `kbd` boolean with an exposed Kbd (kol-kbd mode sm); `kind=disclosure` xs (rest, hover) as ButtonDisclosure, used as View Code in Example 3630:7774. Kbd master is Inter Regular, ls 0, gap 0 (kolbox is the code's default theme).
+- DocsToc rail=true hugs (pad 64/24, 152 vs 150.87); rail=false has 4 rows. StickyNavCard state axis replaced by the code's isActive and collapsed toggles.
+
+## 2026-12-17 16:02 — phase 1.3: Molecules masters landed, switches to the code
+
+- Schedule variants: ToggleGroup at option 3 and 4 (Day, Week, Month, Timeline), labels through label#8:0, the instance hugs so the xs Buttons sit at 24; my text overrides reset.
+- Fewer views shows 2 (Week, Month) by instance override; Files basic shows 3 (Columns, Rows, Grid) at md.
+- Files Breadcrumbs take kol-breadcrumb sm, the basic example's Files md, as Files.jsx passes size to Breadcrumb.
+- Every demo box on Charts, Files and Workbox now equals the live one at 1280 (Switch 534, Fewer views 918, grid 369).
+
+## 2026-12-17 16:03 — Table Columns menu drawn open, SortControls re-measured
+- Columns trigger: MenuTrigger open=true, inner Button pr 7 gap 3, 95 wide (code 93.14).
+- Menu: ContextMenu 3609:1379 instance, absolute in the stack at 446,82.5, 160 wide, three MenuRow indicator=check (Status, Email, Amount). Labels set as text overrides: the MenuRow check variant's visible label is not wired to label#273:0.
+- ContextMenu stays 282 high (code 88): its items slot is fixed 266 with no auto layout, and an instance cannot resize it. Molecules gap.
+- SortControls 206x16 at 216,136 (code 208.5 at 214.8,136); SortHeader 63/58/53 vs 63.8/58.8/54.
+- Filter Input value text broke to 23.6 wide after the Atoms Input change (master 1810:1556 value FIXED, auto resize off); set FILL on this instance.
+
+## 2026-12-17 16:38 — phase 1.3: Molecules misfits closed, every drawn part now a master
+- New masters from the code: Radio (card variant), InputMode, ButtonGrip, StepList and StepList/item, MenuPanel, VideoTile, AudioTile; Card got title, header, action, body, showFooter, showMedia and media and footer slots.
+- Examples rebuilt in place on Item, Menu, Card, TabsRow, Tree, Media, Stepper, Breadcrumb, RadioGroup, Field, Input: every demo box within 0.01 of the live one, except Breadcrumb FolderCount (297 vs 293.47).
+- A hidden instance shows 0 children to the plugin; to edit it, unbind its visible reference, edit, then put the reference back. A slot child in an instance can refuse removal once; remove one at a time and re-find the slot.
+- ContextMenu and Menu items slots hug as vertical auto layout (pad 8, gap 2): 3 items is 92, as the code measures. MenuRow label wired in every variant.
+
+## 2026-12-17 16:41 — Columns menu through the label property; Questionnaire cards
+- Columns menu: fresh ContextMenu instance, three MenuRow check rows set through label#273:0; old instance (with text overrides) moved to _trash 1544:1773. Width set to 160 on the instance; 160x92 at 446,82.5 vs code 160x88 at 446,81.5 (the slot's gap 2 vs code 0).
+- Columns trigger 95 came from the Button stroke counted in layout (strokesIncludedInLayout); off on this instance, now 93 at x 513 (code 93.14 at 512.86).
+- Questionnaire 3614:2313: the code draws the choices as cards (pad 12, radius 12, 448x68, gap 12); Radio card=true and fill on the three choices, master back to 448x378. Texts were already the code's.
+- Organisms audit: 248 instances, 0 unlinked, 0 renamed; errors only the 2 known CommandOverlay list-no-gap.
+
+## 2026-12-17 16:44 — Columns menu is a Menu, not a ContextMenu
+- Menu master open=true items slot 3609:1112: gap 2 -> 0, as --kol-menu-gap 0px (molecules.css 1934); padding 8 already matched --kol-menu-pad.
+- Columns: Menu open=true instance in the data-table stack, three MenuRow check rows through label; its own Button hidden, since the MenuTrigger beside it is the code's trigger and Menu's Button sits left where the code right-aligns (bottom-end). Panel 160x88 at 446,82.5 (code 446,81.5). ContextMenu instance moved to _trash.
+
+## 2026-12-17 17:19 — Showcase 1.3 closing check (312)
+- Audit on the six showcase pages: only the code-forced list exceptions remain (DocsToc, Combobox, Menu items, Tree, CommandOverlay, Files, Schedule rows; TreeRow and StepList/item active; Schedule running). Nesting check 0 fakes on all six.
+- Charts Heat map: 56 cells drawn at the code's color-mix step, palette/yellow over palette/blue at round(v/53*100)%.
+- Opened what the code opens: Menu Icons, Checkboxes, Pick one, Search (open Menu 1311:11606, the code's rows), Dropdown basic, Combobox basic (value "o"), MenuBar, MenuNavigation With icons. Left closed where the open master cannot hold the code's rows: Dropdown Scrollable and Stepper (absolute list), Combobox Many, MultiSelect (no open master), MenuNavigation basic (one column only).
+- Masters: pressed tab Button label to fg/emphasis (5 variants); MenuBar open trigger text hugs ("Edit" was cut); Field FieldLabel hugs.
+- Duplicate masters from 1.2 merged: ButtonGrip set 2910:11127 (has size) now in the Molecules Item specimen, 1.2 copy retired; CalendarScale 2748:7724 and InputMode 3035:11567 (both unused, the old InputMode drew no mode menu) retired to _trash with their empty doc frames.
+- Lesson: an instance refuses child x/y and nested resize, so an open master with an absolute list cannot change its row count; it needs an auto-layout list.
+
+## 2026-12-17 17:41 — Showcase 1.3 closing check, second round (312)
+
+- Dropdown open variants and Combobox open are auto-layout and hug; list is a slot (list#3683:0, list#3683:9). Scrollable, Stepper and Combobox Many drawn open with the code's rows; row labels FILL so the pick check stays in the row.
+- MultiSelect set 3683:30720 (open false/true, columns slot) from MultiSelect.jsx, in the Dropdown specimen; example 3634:86004 open, Weight/Width, "Regular, Normal".
+- MenuNavigation 3617:73135: twoColumns true/false (links w-56, gap 4, wrap 452), items and links slots; basic example 3640:7021 open on Shop with the code's four links.
+- DatePicker Presets: Figma already equals the code (trigger 258,60; panel 408x256); the code's popover runs 28 past the 638 preview, align start from a centred trigger.
+- Code block in light: the showcase uses One Dark hex in both themes, plain text fg-80; Figma matched already. Line numbers set to the code's computed One Dark line-number colour.
+- InputMode set 3687:17948 modeTag true/false (label in place of the chevron, value fg-body). Sparkline, WeeklyBars, ProportionBar instances in their tier specimens; WeeklyBars' followers shifted 50.
+- Audit: only the allowed exceptions plus Menu-list gap 0 (MultiSelect columns, code-forced). Nesting 0 fakes on six pages. Port 5455 stopped.
+- Lesson: a plugin script with an empty `while` walking up parents (no step) hangs the call to its deadline; always advance the pointer.

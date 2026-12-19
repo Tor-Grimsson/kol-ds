@@ -1,5 +1,23 @@
 # @kolkrabbi/kol-theme
 
+## 0.299.0 — 2026-12-19
+
+Six looks 0.298.0 changed in a dense app, put back (FxrTextAndHoverAfterRelease, kol-fxr):
+- Kolbox control text at `sm`, `md` and `lg` is `--kol-ui-text` again (11, 12 with `comfortable`); with `data-density="comfortable"` it takes the ramp, 13, 14 and 16, so the showcase keeps its 14. The `md` track tabs follow it.
+- The account chip's photo has its 1px ring again.
+- A joined ButtonSplit fills both halves on hover, and its open chevron has the accent tint and ink: the one-fill rule for menu buttons leaves `.kol-btn-split-menu` alone. A Dropdown and other menu buttons keep their one fill.
+- A kolbox menu draws no line round it in dark: `--kol-menu-edge` is gone from `--kol-menu-shadow`, and the token with it.
+- The slider's track is 2 high again, the range slider's too, with the thumb centred on it.
+
+## 0.298.0 — 2026-12-19
+
+- `kol-sources.css` no longer names kol-store (retired 2026-12-19).
+- A fused Dropdown list's side padding (1 on the panel, 8 on a row, 11 at md) is the same in every skin; only kolbox set it. DashboardWall's inks and lines read the colour roles (`--kol-fg-body`, `--kol-fg-scream`, `--kol-ui-line`, `--kol-ui-line-strong`, `--kol-ui-field-strong`).
+- `.kol-a4-sheet`, `.kol-a4-clip` and `.kol-a4-measure` in `kol-components-organisms.css`, for kol-component's `A4Pages` (from kol-styleguide's own sheet).
+- A button that opens a menu no longer takes the down fill while pressed, and an icon one (the Menu's icon trigger, the icon ButtonSplit's ⌄) no fill on hover or open: one fill at rest, held and open. Kolbox: Dropdown's list is its field's fill, solid, at the field's corner, its rows' text in line with the field's; MenuBar's menus (`.kol-menubar-menu`) are one step above the bar in dark. `--kol-app-window-r` is cut: its one reader was MenuBar's capsule.
+- `.kol-dash-wall-*` in `kol-components-dashboards.css`: DashboardWall's look, one unit from the container's width and height, one column under 900.
+- `data-density="phone"` (PhoneControlSizes, kol-fxr): on any container, its controls and the windows opened while it is up take the phone's table, controls 44, rows 48, type 16 / 20, icons 20, chevrons and carets 16, buttons round, fields 8 on `--kol-ui-field`; no `!important`. `.kol-chevron svg` reads `--kol-chevron-glyph` (8 unset). The Slider's touch rules (`[data-slider-touch]`, `[data-slider-speed]`) and PhoneRail's (`[data-phone-rail]`) are new.
+
 ## 0.297.0 — 2026-12-16
 
 - `.kol-row-hit`, `.kol-color-picker-panel` and `.kol-search-popover` are deprecated (no part draws them); `--kol-app-chev-md`, `--kol-kolbox-track` and `--kol-slider-value-bg` are gone (nothing read them). The color picker's ring on a colour field is an allowed shadow.

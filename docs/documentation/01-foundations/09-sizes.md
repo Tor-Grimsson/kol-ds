@@ -148,6 +148,8 @@ size in kolbox: the top rail (56), the tab windows (320), the Layer Effects wind
 | `--kol-glyph-adj-*` | 16 at every step | 16 at every step | a Button's glyph beside a label |
 | `--kol-ctl-px-*` | 12 at every step | 12 at every step | a Button's inset at the sides |
 
+**Phone density** (Unreleased, PhoneControlSizes, kol-fxr 2026-12-17): `data-density="phone"` on any container, beside the root's `comfortable`, sizes the controls inside it and the windows (`[role=dialog]`, `.kol-panel-shell`) opened while one is on the page: a control 44 (button, field, dropdown, icon button), a list row 48, type 16 / 20, a small label and a tab 14 / 20, an icon 20, a chevron and a caret 16 (`--kol-chevron`, `--kol-chevron-glyph`, `--kol-dd-caret`, `--kol-btn-chevron`), a button fully round, a field's and a dropdown's corner 8 on `--kol-ui-field` with no line and 12 in, the label column 96 and wrapping. It sits in `kol-design-tokens.css` beside `comfortable`, with no `!important`. PhoneRail sets it on its head and body.
+
 `--kol-ctl-*` stays the fixed ladder for everything else, the same in both skins. The one named exception is Tag: Kolbox's is fxr's control-height chip and Default's a four-size pill, so its box stays the skin's.
 
 Two tools hold it. `pnpm measure:skins <showcase url>` opens every control's preview in both skins and lists where the geometry differs (0 today; `--all` for every preview). The `skin-geometry` gate in `pnpm validate` fails on a geometry value inside a skin's rule.

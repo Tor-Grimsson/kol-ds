@@ -36,20 +36,6 @@ Live work only: every row here is a file in `inbox/`.
 
 | | Entry | About | Staged | State |
 |---|---|---|---|---|
-| 🔵 | [DashboardWall](inbox/DashboardWall.md) | **kol-website**: Folio's dashboard as one screen for a big monitor, design approved, pictures attached | 2026-12-17 | filed |
-| 🔵 | [BrowserMenuOnPhone](inbox/BrowserMenuOnPhone.md) | **kol-website**: on a phone the browser frame draws the whole menu above every page | 2026-12-17 | filed |
-| 🔵 | [FolioResumeApplications](inbox/FolioResumeApplications.md) | **kol-website**: Folio's Resume gets the PDF button and the applications; A4Pages cuts text in two-column sections | 2026-12-17 | filed |
-| 🔵 | [PhoneRail](inbox/PhoneRail.md) | **kol-fxr**: the phone's one rail: three rests, swipe down anywhere, one slider in focus | 2026-12-17 | filed |
-| 🔵 | [PhoneTopBar](inbox/PhoneTopBar.md) | **kol-fxr**: a phone editing screen's top with no band, each control on its own ground | 2026-12-17 | filed |
-| 🔵 | [PhoneCatalog](inbox/PhoneCatalog.md) | **kol-fxr**: a two-level list for the rail, its title fixed, a page in a row's place | 2026-12-17 | filed |
-| 🔵 | [PhoneHoldButton](inbox/PhoneHoldButton.md) | **kol-fxr**: a tap for the first action, a hold for the list, the hold shown | 2026-12-17 | filed |
-| 🔵 | [SliderTouchDrag](inbox/SliderTouchDrag.md) | **kol-fxr**: the slider under a finger, slower the further off the track | 2026-12-17 | filed |
-| 🔵 | [PhoneControlSizes](inbox/PhoneControlSizes.md) | **kol-fxr**: one size table for every control on a phone, arrows on dropdowns, small windows at the foot | 2026-12-17 | filed |
-| 🔵 | [MobileScreenSafeArea](inbox/MobileScreenSafeArea.md) | **kol-fxr**: `MobileScreen`'s fixed 47 becomes the phone's own inset | 2026-12-17 | filed |
-| 🔵 | [ModulePatchButtonsCut](inbox/ModulePatchButtonsCut.md) | **kol-fxr**: Save is cut in the 6 HP Patch module | 2026-12-17 | filed |
-| 🔵 | [PopoverClosesOnEmptyCanvas](inbox/PopoverClosesOnEmptyCanvas.md) | **kol-fxr**: `PopoverLayer`: a press on empty canvas closes the popover | 2026-12-17 | filed |
-| 🔵 | [RailFieldMathAndScrub](inbox/RailFieldMathAndScrub.md) | **kol-fxr**: `RailField` takes sums (`100*2`), and dragging its letter changes the number | 2026-12-17 | filed |
-| 🔵 | [TypeZoomStepperUnderDock](inbox/TypeZoomStepperUnderDock.md) | **kol-fxr**: the dock covers Type's zoom stepper in a window 1024 wide | 2026-12-17 | filed |
 
 ## Closed
 
@@ -78,6 +64,8 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 
 | | Receipt | Destination | Last known | Remainder here |
 |---|---|---|---|---|
+| 🟢 | [RecordOffDocumentLibraryAndDeck-website](outbox/RecordOffDocumentLibraryAndDeck-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🟢 `closed` 2026-12-19 | plan 2.5 is free to go |
+| 🟢 | [A4PagesCutsLines-branding](outbox/A4PagesCutsLines-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🟢 `closed` 2026-12-19 — moved to KOL from here | FolioResumeApplications part 3 now rides on RecordOffDocumentLibraryAndDeck |
 | 🟢 | [BrandColoursHome-branding](outbox/BrandColoursHome-branding.md) | **kol-branding** — `~/dev/projects/kol-branding/lobby/INDEX.md` | 🟢 `closed` 2026-12-16 — kol-brand 0.3.0 | none — retired 2026-12-16, kol-theme 0.294.0, kol-framework 0.88.0 |
 | 🔵 | [OldColourNames-fxr](outbox/OldColourNames-fxr.md) | **kol-fxr** — `~/dev/projects/kol-fxr/lobby/INDEX.md` | 🔵 `filed` 2026-12-16 | none until it returns |
 | 🔵 | [OldColourNames-website](outbox/OldColourNames-website.md) | **kol-website** — `~/dev/projects/kol-website/lobby/INDEX.md` | 🔵 `filed` 2026-12-16 | none until it returns |
@@ -117,6 +105,24 @@ Tickets this repo filed into another lobby, while they are waiting there. A fini
 
 | Date | Event |
 |---|---|
+| 2026-12-19 | 🟢 **`FxrTextAndHoverAfterRelease` closed** → **kol-theme@0.299.0**: control text 11 unless `comfortable`, chip ring, split hover, no menu line, 2px track; receipt to kol-fxr |
+| 2026-12-19 | 🟢 **`FolioResumeApplications` closed** → **kol-folio@0.16.0**: the PDF button, the check and Applications in Folio's Resume; receipt to kol-website |
+| 2026-12-19 | 🟢 **`BrowseViewSwitchLook` closed** → **kol-component@0.458.0** ToggleGroup `icons`, **kol-shell@0.175.0** BrowseControls uses it; receipt to kol-fxr |
+| 2026-12-19 | 🟢 **`HardwareButtonTone` closed** → **kol-hardware@0.13.7**: every Button on `variant`; receipt to kol-fxr |
+| 2026-12-17 | 🟢 **`PhoneHoldButton` closed**: kol-shell Unreleased, a tap runs the first, a 450 hold or the down arrow opens the list, slid off runs nothing |
+| 2026-12-17 | 🟢 **`PhoneCatalog` closed**: kol-shell Unreleased, the two-level list in the rail's catalog, rows 48 |
+| 2026-12-17 | 🟢 **`PhoneRail` closed**: kol-shell Unreleased, rests 163, 45% and the top bar's foot at 390x844, the stage unmoved |
+| 2026-12-17 | 🟢 **`PhoneTopBar` closed**: kol-shell Unreleased, `PhoneTopBar` and its round 44 `PhoneButton`, shared with the rail's head |
+| 2026-12-17 | 🟢 **`MobileScreenSafeArea` closed**: kol-shell Unreleased, `MobileScreen`'s top is `max(8px, env(safe-area-inset-top))` |
+| 2026-12-17 | 🟢 **`SliderTouchDrag` closed**: kol-component Unreleased, Slider under a finger at full, half and a tenth speed, an up or down move scrolls |
+| 2026-12-17 | 🟢 **`PhoneControlSizes` closed**: kol-theme Unreleased, `data-density="phone"` gives every control the table, no `!important`; the small window at the foot not done |
+| 2026-12-17 | 🟢 **`DashboardWall` closed**: kol-dashboards Unreleased, `DashboardWall` with `FolioDashboard wall` (kol-folio Unreleased) and `.kol-dash-wall-*` (kol-theme Unreleased); the Folio demo shows it |
+| 2026-12-17 | 🟢 **`PopoverClosesOnEmptyCanvas` closed**: kol-component Unreleased, a press on empty canvas closes the popover, the selection kept; layers, gradient handles and the eyedropper keep it open |
+| 2026-12-17 | 🟢 **`RailFieldMathAndScrub` closed**: kol-component Unreleased, `RailField` reads sums (`readSum`, no `eval`) and its lead drags the number (Input `scrub`) |
+| 2026-12-17 | 🟢 **`ModulePatchButtonsCut` closed**: kol-hardware Unreleased, Load and Save whole in the 6 HP row of 80 |
+| 2026-12-17 | 🟢 **`TypeZoomStepperUnderDock` closed**: kol-component Unreleased, the zoom stepper and Preview rise above the dock under 576 of canvas |
+| 2026-12-17 | 🟢 **`BrowserMenuOnPhone` closed**: kol-shell unreleased, under 768 the browser frame's menu is a Rail opened from the top bar; 37 of 37 Folio addresses open with their title in view at 390×844, 768 and wider unchanged |
+| 2026-12-17 | 🟡 **`FolioResumeApplications` part 4 built, part 3 filed**: a Folio place carries the host's `children` (kol-folio unreleased); `A4PagesCutsLines` filed to kol-branding |
 | 2026-12-17 | 🟢 **`FolioDemoOwnCorpus` closed**: apps/folio runs on a made-up corpus, 0 files match kol-website's record data; the release ticket `KolRelease1217-website` carries the receipt |
 | 2026-12-17 | ⚫ **`PhoneStageUnderRail`, `PhoneMenuSize` and `PhoneRecentsTopBand` withdrawn by kol-fxr**: built in fxr first, filed again once they work |
 | 2026-12-17 | 🔵 **`PhoneStageUnderRail`, `PhoneMenuSize` and `PhoneRecentsTopBand` filed from kol-fxr** (plan 102 W3, the phone walk) |
@@ -1129,3 +1135,4 @@ Verified from the published tarball, not the version doc: npm was serving 200 on
 | 2026-12-17 | 🔵 FolioResumeApplications filed from kol-website |
 | 2026-12-17 | 🔵 DashboardWall filed from kol-website |
 | 2026-12-17 | 🔵 BrowserMenuOnPhone filed from kol-website |
+| 2026-12-19 | 🔵 FxrTextAndHoverAfterRelease filed from kol-fxr |

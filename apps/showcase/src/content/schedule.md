@@ -7,10 +7,14 @@ source: packages/component/src/organisms/Schedule.jsx
 parts:
   - Schedule
 examples:
-  - basic
+  - day
+  - week
+  - month
+  - timeline
   - open-a-day
   - running
   - views
+  - switch
 tags:
   - domain/components
 ---

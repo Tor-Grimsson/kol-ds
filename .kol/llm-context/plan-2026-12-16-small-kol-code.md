@@ -1,7 +1,7 @@
 # Plan — A small KOL in code: kolbox, Core and Tools
 
 **Raised:** 2026-12-16, the user, walking the library after the colour cut. Points verbatim in `_local/tmp/283-figma-notes/notes.md` (20 points). His ruling: *"I think we should be focusing on the basics for showcase, non descript components that have frequent use. following shadcn. once we have that then we can go through each group to build in figma. then when all the components are in we can build the views without problems because all the parts will already be in. but it makes no sense building views without having done the componets. which is what you have been doing."* Then: *"my point with this is that we are trying to maintain 700+ components in code and figma and its just too much, it drifts too quickly and its not managable"*; the second set is design tools, not AI elements; *"we make kolbox default and default secondary, and we dont build secondary, we just build default"*. Earlier drafts: `_local/tmp/283-figma-notes/plan-draft-1.md`, `plan-draft-2.md`, `plan-draft-3.md`.
-**Status:** Agreed 2026-12-16. W1, W2, W3 and W4.1 built in code 2026-12-17 (the run's notes: `_local/tmp/295-code-run/lead-log.md`; what other repos change: `publish-tickets.md`). 2.61, 2.62, 4.2, 2.63, 2.64 and 5.1 built 2026-12-17. **Parked 2026-12-17 on his word ("we are not doing this now, I have other work").** Pick up at 2.65. Open: 5.2 (the old Folio files out of the history, his to run), 2.65 (his seventh walk), W6 (the inbox), his walk, and the publish with its tickets, which closes this plan. After it: the Figma plan (`plan-2026-12-16-figma-core-and-tools.md`), then the design tools as a plan of their own. 2.28 stays open for new entries; Schedule's height waits with the design tools. Nothing published.
+**Status:** Agreed 2026-12-16. W1, W2, W3 and W4.1 built in code 2026-12-17 (the run's notes: `_local/tmp/295-code-run/lead-log.md`; what other repos change: `publish-tickets.md`). 2.61, 2.62, 4.2, 2.63, 2.64 and 5.1 built 2026-12-17. **Reopened 2026-12-17** (parked earlier the same day), run in one goal loop with `plan-2026-12-17-figma-showcase.md`. Published 2026-12-17 (14 packages). 2.65 and W6 built 2026-12-17, nothing published. Open: his walk, and a publish of what they change, which closes this plan. After it: the Figma plan (`plan-2026-12-16-figma-core-and-tools.md`), then the design tools as a plan of their own. 2.28 stays open for new entries; Schedule's height waits with the design tools. Nothing published.
 **Shape:** W › phase › list.
 Showcase families: `showcase/src/nav/families.js`, doc `docs/documentation/03-components/00-taxonomy.md` § Family.
 **Laws carried:** never delete (retire to `_local/retired/`); /upig for every publish; a consumer-facing change goes out with a ticket to each consumer. The Figma half is its own plan: `plan-2026-12-16-figma-core-and-tools.md`, started when this one closes.
@@ -670,23 +670,24 @@ His words: *"previews need to have fixed heights, not fit to height, then everyt
 - The cards in `src/cards/` are not charts: they go to the second Blocks set, dashboards, PARKED until the first set is in use.
 - **Acceptance:** the Chart page has an example for each of 12 charts (the 14 less Candlestick and SegmentBar), each at one of the three heights, light and dark, no text under 12, no console error; metric's card looks the same with ProportionBar.
 
-### 2.65 — The seventh walk (2026-12-17, his pictures 610 to 623 in `_local/tmp/307-seventh-walk/`) — not built
+### 2.65 — The seventh walk (2026-12-17, his pictures 610 to 623 in `_local/tmp/307-seventh-walk/`) — ✅ built 2026-12-17: View Code 16 under the label, line 3 at 0.34 ink; corners 0.8 curve; 54 menu buttons 0 fill change; open lists 14 and 17 from what is behind in dark; Dropdown text 1 off; Tooltip key shows; Schedule four views at 480. Notes and pictures in `_local/tmp/312-goal-run/265/`
 His words: *"if you cant then make it back like it was because im not saying this for a fourth time."*
-- **View Code, the fourth time (S17 again).** The label sits too low. It goes in a 40 high row 16 from the foot, as shadcn's "Show more" does (611). The code fades as in 612: the lines behind dim evenly and the label stands clear on them. If that cannot be matched, it goes back to how it was before 2.63.
-- **A pressed menu button flashes (615, 616, 619, "all of them on menu page").** Cause: 2.63's follow-up gave every button that opens a menu the down fill while held, against 2.51. It comes out: a menu button (Menu, MenuBar, MenuNavigation, Dropdown, ButtonSplit's arrow) looks the same at rest, held and open. Tabs keep their down step.
-- **Dropdown's list (614, "you are fucking this up").** Cause: 2.63 took the list's check to the right like Menu's, and the list now floats off its field, lighter, over the fields under it. Dropdown's list goes back to sitting on its field as 2.51 built it, in the field's ground; only the check moves. Its check is the house check icon at its normal stroke: the 1px 12px mark reads as a corner.
-- **A menu on MenuBar blends with the bar (617).** The bar and its menu are one fill. The menu takes the overlay step above the bar, as an open menu does on a card.
-- **Outdated floats (MenuFloat on the Menu page, MenuBar's "Capsule", 618).** Both leave their pages. MenuFloat and `variant="capsule"` are asked "do we need this?" by their call sites; with none outside the showcase they retire.
-- **Tooltip's Shortcut (620).** It shows two icon buttons and no key. The example opens its tooltip on load so the key shows, or it joins Basic.
-- **Schedule (623).** It was four big views, and now it is one with a switch. Day, Week, Month and Timeline come back as four examples, each at 480; the switch stays as one example of its own.
+- **View Code, the fourth time (S17 again).** The label sits 8 too low (20 from its middle to the foot, shadcn's 28) and the third code line is cut off hard. The label is 24 high with 16 under it, as 611's row. The code fades as in 612: ink falls steadily from the first line to nothing above the label, with no hard edge. The closed code block grows from 112 to 128 so that three lines and the label fit. If it cannot be matched, it goes back to the version before 2.63 (label centred, `linear-gradient(black 50%, transparent)`).
+- **The Corners example's icons (613, "wrong icon its not a corner").** It is on the Collapsible page, not Dropdown's check, which stays as built. The four `corner-*` icons have legs three times as long as their curve, so they read as a bracket. All four are redrawn as one clearly round quarter, as in `corner-independent`; the rail's corner fields and kol-fxr get it with the icons package.
+- **A pressed menu button flashes (615, 616, 619, "all of them on menu page").** Cause: one rule from 2.63's follow-up (`kol-components-molecules.css`, the `:active` line under the menu buttons' fill) gives them the down fill, against 2.51. The line goes. Tabs keep their down step.
+- **An open list has the colour of what is behind it (614, 617; 608 before them: "menu same color, should be darker?").** Cause: every menu is `--kol-menu-bg`, which is also a card's fill and the MenuBar's. A Dropdown's list takes its own field's fill, solid, so on a card it is darker, as its field is. MenuBar's menu goes one step above the bar. Dropdown's list text starts where its field's text starts (today it is 7 further in), and its radius is its field's.
+- **Outdated floats (MenuFloat on the Menu page, MenuBar's "Capsule", 618).** Both examples leave their pages. MenuFloat stays in the code: AppFloatNav, RailTrigger and FloatActionMenu in kol-shell draw with it. `variant="capsule"` has no caller in any repo: it is deprecated and draws the bar.
+- **Tooltip's Shortcut (620).** It shows two icon buttons and no key. The example opens with its tooltip showing.
+- **Schedule (623).** Day, Week, Month and Timeline come back as four examples, each 480 and with one view, so no bar over it (`views={['day']}`). The switch is one example of its own, last. The now line does not run through an event's text.
 - **Acceptance:**
-  - View Code's label is 16 from the foot of its row and overlaps no code line at full ink; beside 611 and 612 on one sheet.
+  - View Code: 16 under the label; the third line's ink is under half the first's; no line is cut; beside 611 and 612 on one sheet.
+  - The four corner icons at 16: the curve is at least half of each side.
   - A menu button's fill is the same at rest, held and open, on every example of Menu, MenuBar, MenuNavigation, Dropdown and ButtonSplit, light and dark.
-  - Dropdown's list touches its field (gap 0) and its fill is the field's; the check is the house icon.
-  - On MenuBar an open menu's fill differs from the bar's by 8 of 255 or more in dark.
-  - MenuFloat and Capsule are on no page; 0 imports of what retires.
+  - An open list differs from the card or bar behind it by 8 of 255 or more in dark; in light, its shadow or line shows its edge.
+  - Dropdown's list text starts within 1 of its field's text.
+  - MenuFloat and Capsule are on no page; AppFloatNav still draws.
   - Tooltip's Shortcut shows its key without a hover.
-  - Schedule has Day, Week, Month and Timeline as four previews at 480.
+  - Schedule has Day, Week, Month and Timeline at 480, nothing cut at the foot that cannot be scrolled to.
 
 ## W3 — The rest of the site, then the switch
 
@@ -739,30 +740,56 @@ His words: *"if you cant then make it back like it was because im not saying thi
 - The ticket moves to `lobby/done/` with its receipt when this phase closes.
 - **Acceptance:** 0 files under `apps/folio/src/fixture` byte-identical to a file in kol-website's `apps/record/data`; every place in the demo opens with 0 page errors; the docs' Folio pictures are retaken from it; the same check passes on the rest of the repo outside `_local/`; every Folio picture in `docs/` is looked at by eye, as a picture of a page cannot be matched by hash.
 
-### 5.2 — The old Folio files out of the repo's history (asked 2026-12-17: *"its public, its been public, lets get those files out"*) — not built, his to run
+### 5.2 — The old Folio files out of the repo's history (asked 2026-12-17: *"its public, its been public, lets get those files out"*) — done 2026-12-17: he ran it and pushed; 487 of 523 old files are out of every commit; the other 36 are the brand book's copy in `.kol/llm-context/lobby-history/_assets/2026-12-09-folio-brand-book/`, public brand material
 - Cause: on 2026-12-09 the Folio tickets (FolioResumeFeature, FolioBrandBookMode, FolioDashboardSlot) copied record's documents into `apps/folio/src/fixture/data/`, against the Folio plan's rule (plan-2026-11-05-folio 1.1), and the repo is public.
 - The new fixture and the retaken docs pictures are copied to `_local/tmp/308-history-purge/` to put back after the rewrite.
 - His steps, in order: commit the tree; `brew install git-filter-repo`; `git filter-repo --force --invert-paths --path apps/folio/src/fixture/ --path docs/documentation/09-apps/_assets/folio/ --path-glob 'docs/documentation/_assets/chassis/folio-*.png'`; copy the three folders back from 308; commit; add the remote again; force-push main and the tags; clone fresh on the iMac; ask GitHub Support to purge cached views.
 - **Acceptance:** a fresh clone holds 0 files matching kol-website's `apps/record/data`, in any commit; the iMac's clone is the fresh one.
 
 ## W6 — The inbox (taken into the plan 2026-12-17, on his word)
-Each ticket's own "Done when" is its acceptance line; a part made for one app still lands in the KOL, never in the app.
+A part made for one app still lands in the KOL, never in the app. Reviewed 2026-12-17: kol-fxr's tickets carry no "Done when", so their lines are written here. Built in this order: 6.7, 6.2, 6.5, 6.6, 6.1, 6.3, 6.4.
 
-### 6.1 — kol-fxr's phone set — not built
-- PhoneRail, PhoneTopBar, PhoneCatalog, PhoneHoldButton, SliderTouchDrag, PhoneControlSizes and MobileScreenSafeArea are one cause: KOL has no phone editing screen of its own, so fxr built one. They are built together, from fxr's running code, PhoneControlSizes' table first because the other six read it.
-- **Acceptance:** each ticket's "Done when", measured in fxr at 390 wide; one recording of the rail and a slider drag.
+### 6.1 — kol-fxr's phone set — ✅ built 2026-12-17: `data-density="phone"` sizes match fxr with 0 `!important`; rail rests 163, 380, 792 with the stage 348×480 at all three; slider 1.0, 0.5, 0.11 of speed at 0, 40, 120 off the track; hold opens at 450; MobileScreen top 8. Left: the small window docking at the foot (WindowPane), and Kinetic's panels on DropdownStepper, which is fxr's
+- Cause: KOL has no phone editing screen, so kol-fxr built one (`../kol-fxr/src/editor/phone/`). That running code is the reference, for look and behaviour.
+- Three are changes to what KOL has. PhoneControlSizes is a third value of the density attribute, `phone`, beside `comfortable`. SliderTouchDrag goes into Slider, on touch only. MobileScreenSafeArea is one value in MobileScreen: `max(8px, env(safe-area-inset-top))` for the fixed 47.
+- Four are new, in kol-shell: PhoneRail, PhoneTopBar, PhoneCatalog and PhoneHoldButton. The round 44 icon button is one control shared by the top bar and the rail's head. PhoneHoldButton also opens its list with the down arrow.
+- They share one page, with the design tools (not listed until those are): one phone screen with all four. No new page in Core.
+- Order: the density, the slider, the top bar, the rail, the catalog, the hold button.
+- **Acceptance, at 390×844 beside fxr's own screen:**
+  - Under `phone`, every control measures the ticket's table, with no `!important`.
+  - The rail rests at 163, 45% and the top bar's foot; the stage's box is the same at all three.
+  - The slider moves at full speed on the track, half at 40 off it and a tenth at 120; an up or down move scrolls the page.
+  - A tap on the hold button runs the first action, a 450 ms hold opens the list, sliding off runs nothing.
+  - MobileScreen's top padding is 8 with no inset.
+  - One recording of the rail and a slider drag.
 
-### 6.2 — kol-fxr's two cuts — not built
+### 6.2 — kol-fxr's two cuts — done 2026-12-17: Load and Save 38.5 each in the row of 80, the words 28.6 and 28.3 whole; at 1024×768 with both rails open (canvas 435) stepper, Preview and dock cross 0 times, light and dark
 - ModulePatchButtonsCut (Save is cut in the 6 HP Patch module) and TypeZoomStepperUnderDock (the dock covers Type's zoom stepper at 1024 wide).
-- **Acceptance:** Save whole at 6 HP; the stepper clear of the dock at 1024, both measured.
+- The module stays 6 HP wide, since 41 patches are laid out on it. The stepper rises above the dock by a container query on the canvas, and Preview at the left follows the same rule.
+- **Acceptance:** Load and Save are whole inside the module's 80; at 1024×768 with both rails open, stepper, Preview and dock do not cross.
 
-### 6.3 — Folio's Resume (FolioResumeApplications) — not built
-- Parts 3 and 4 go now: A4Pages breaks only where no line or picture is cut, and a host page can sit under one of Folio's own places. Parts 1 and 2 wait on kol-branding's `ResumeApplicationsAndPdf`.
-- **Acceptance:** a two-column resume over three pages has no cut line, in English and Icelandic; `/resume/applications` opens from the package.
+### 6.3 — Folio's Resume (FolioResumeApplications) — ✅ part 4 built 2026-12-17 (`/resume/applications` under Resume in the demo); part 3 ticketed to kol-branding as A4PagesCutsLines; parts 1 to 3 open there
+- Only part 4 is this repo's to build now: one of Folio's own places can carry `children`, so a host page sits under it.
+- Part 3 (A4Pages cuts lines) is in kol-styleguide, which lives in kol-branding. It goes there as a ticket with record's `Pages.jsx` as the reference. Parts 1 and 2 wait on kol-branding's `ResumeApplicationsAndPdf`, still in its inbox.
+- The ticket stays open here until those are back.
+- **Acceptance:** the demo opens a host page at `/resume/applications`, under Resume in the rail; the part 3 ticket is in kol-branding's inbox.
 
-### 6.4 — DashboardWall — not built
+### 6.4 — DashboardWall — ✅ built 2026-12-17: no scroll at 2560 by 1440 and 1440 by 900, smallest text 19.3 on the big one, axe 0 and contrast 13.7 and 5.25 to 1 at the least in light and dark, nothing cut at 200 %, 36 of 36 keyboard checks, wall mode over 30 faked minutes holds the wake lock and shifts 10 times
 - Folio's dashboard as one screen for a big monitor, design approved with pictures. Its parts are dashboards cards, so it is built in kol-dashboards.
-- **Acceptance:** the ticket's "Done when", at its pictures' size, light and dark.
+- Last in this W: it is the largest. Reference: `lobby/_assets/DashboardWall.html`. The parts come from kol-dashboards; only what it lacks is new.
+- **Acceptance:** the ticket's five "Done when" lines, light and dark.
+
+### 6.5 — The browser frame on a phone (BrowserMenuOnPhone, from kol-website) — ✅ built 2026-12-17: 37 of 37 addresses open with their title in view at 390×844; 42 taps close the Rail at scroll 0; 22 of 22 boxes unchanged at 768 and 1280
+- Cause: under 768 wide `CatalogPage`'s browser frame stacks the whole menu above the page, so a tap changes a page below the fold. On a phone the page comes first; the top bar keeps a button that opens the menu as a Rail, and a tap in it closes the Rail and shows the page at its top. The home screen keeps its menu in view. In `packages/shell/src/CatalogPage.jsx`.
+- **Acceptance:** at 390×844 every Folio address opens with its own title in view; a tap in the menu shows the new page with no scroll and focus on the page; the Rail closes on Escape and a tap outside; at 768 and wider nothing changes.
+
+### 6.6 — Number fields take a sum and a drag (RailFieldMathAndScrub, from kol-fxr) — done 2026-12-17: 200, 15, 40, 24; no sum keeps the value; 50px drag 50, Shift 500, held in min and max; Escape restores; `readSum`, no `eval`, `sum.check.mjs` passes
+- Cause: `RailField` reads its text with `parseFloat`, so `100*2` arrives as 100, and its lead letter is a static label. It reads a sum (`+ - * /`, brackets, a leading minus, a unit ignored), and dragging the lead changes the number (1 a pixel, 10 with Shift, held in min and max, Escape undoes), with `onScrubStart` and `onScrubEnd` for one undo step.
+- **Acceptance:** `100*2`, `10+5`, `80/2`, `(4+4)*3` commit 200, 15, 40, 24; text that is no sum returns the old value; a 50px drag moves 50, with Shift 500 inside the bounds; Escape restores the start value; the sum is read by a small parser, never `eval`.
+
+### 6.7 — A press on empty canvas closes a popover (PopoverClosesOnEmptyCanvas, from kol-fxr) — done 2026-12-17: one press closes it, the layer still selected; a gradient handle drag and an eyedropper pick leave it open
+- Cause: `PopoverLayer`'s `down` handler spends a press inside `[data-canvas]` that is not on a layer and returns before `onClose`. A popover closes on that press too, and the press is still spent, so the selection stays. The eyedropper and the gradient handles also press the canvas with the colour panel open: those do not close it.
+- **Acceptance:** with the colour panel open over a canvas, one press on empty canvas closes it and the layer is still selected; a pick with the eyedropper and a drag of a gradient handle leave it open.
 
 ## PARKED
 - Design tools (2.53), a plan of their own after the Figma plan: the nine groups from Alignment to Foundry, with their lines in 2.31 (compact parts), 2.32 (TypeTester, VariableLoader, VariablePlayer) and 2.37 (Bezier, FunctionPlot, Stroke, TransformationsPanel, ColorPicker, PaletteGenerator, GlyphMetrics). They come after Core is done and he has walked them.

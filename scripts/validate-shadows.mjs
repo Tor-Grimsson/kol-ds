@@ -23,6 +23,7 @@ export const ALLOWED = [
   ['packages/component/src/utilities/OverlayGradientHandles.jsx', 'drop-shadow(', 'a gradient line drawn over the canvas, haloed black so it reads on any picture'],
   ['packages/print/src/PrintStudio.jsx', '.sheet{', 'CSS written into the print preview frame, which loads no theme'],
   ['packages/theme/kol-components-atoms.css:.kol-play-disc', '', 'the play disc sits on media, so its halo is black on any page'],
+  ['packages/theme/kol-components-organisms.css:.kol-a4-sheet', '', 'a sheet of paper on the desk, white with a black shadow in either mode, as kol-styleguide drew it'],
 ]
 
 const LITERAL = /rgba?\(\s*\d|hsla?\(\s*\d|#[0-9a-fA-F]{3,8}\b/

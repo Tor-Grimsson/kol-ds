@@ -13,6 +13,7 @@ examples:
   - text
   - vertical
   - track
+  - icons
   - disabled
 tags:
   - domain/components

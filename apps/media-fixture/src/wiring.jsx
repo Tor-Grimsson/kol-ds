@@ -5,7 +5,7 @@ import { isOptimisable, prepareUpload } from '@kolkrabbi/kol-media-client'
 import { DEFAULTS } from './defaults.js'
 export { DEFAULTS }
 export { useMediaTool, TOOL_SHORTCUTS } from './tool.jsx'
-export { useNotesTool, useDecksTool } from './libraryTools.jsx'
+export { useNotesTool } from './libraryTools.jsx'
 
 const THUMBABLE = new Set(['image', 'video'])
 

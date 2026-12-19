@@ -1,5 +1,23 @@
 # @kolkrabbi/kol-folio
 
+## 0.16.1 — 2026-12-19
+
+- Resume's PDF, Create and New application buttons take the grey fill, not the ink one (the variants gate). Peer `@kolkrabbi/kol-theme` >=0.299.0.
+
+## 0.16.0 — 2026-12-19
+
+- Resume gets the PDF button on every treatment and Applications (`/resume/applications`): the list, a new one started from a letter, and one open as the kit that goes out, its fields saved through the client. A host that cannot write sees the kit and the PDF button only. Copied from kol-website's record (FolioResumeApplications parts 1 and 2).
+- The check before a PDF: brackets left, a kennitala, the birth date, the home address, missing Icelandic, a picture that did not load, dead links (with the client's `links`). A fault stops the PDF and is named under the toolbar.
+- `/sheet/t/<treatment>` and `/sheet/a/<application>`: the bare sheet both ways to a PDF read, the client's optional `pdf` or the print window.
+- Peer `@kolkrabbi/kol-component` >=0.458.0; `@kolkrabbi/kol-resume` ^0.3.0.
+
+## 0.15.0 — 2026-12-19
+
+- Peers: `@kolkrabbi/kol-component` >=0.457.0, `@kolkrabbi/kol-theme` >=0.298.0, `@kolkrabbi/kol-dashboards` >=0.26.0, `@kolkrabbi/kol-shell` >=0.174.0, `@kolkrabbi/kol-icons` >=0.83.0; kol-resume ^0.2.3 (the resume's sheets break on KOL's A4Pages).
+- `FolioDashboard` takes `wall`: the board is kol-dashboards' `DashboardWall`, the tabs with an `element` its pages; with it the callbacks take `(kind, next, prev)` (DashboardWall). Needs kol-dashboards unreleased.
+- One of Folio's own places can carry the host's pages: `{ id: 'resume', children: [...] }` in `pages`, no `path`, puts them under Resume after Source and Library (FolioResumeApplications part 4).
+- Under 768 the browser frame shows the page first with the menu in a Rail; the home screen keeps the menu in the column (BrowserMenuOnPhone). Needs kol-shell unreleased.
+
 ## 0.14.0 — 2026-12-17
 
 - Its chrome sets `classic` where it removed the variant, as no variant now draws kolbox.

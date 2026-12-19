@@ -59,7 +59,6 @@ export const FRAMES = [
       { id: 'home', label: 'Home', pages: ['SiteHero', 'FeaturedCarousel', 'FeatureSplit', 'NewsletterBand', 'CtaGlobal'] },
       { id: 'stack', label: 'Stack', pages: ['StackHero', 'ArticleHeader', 'StickyNavCard', 'ContentCollection'] },
       { id: 'pages', label: 'Pages', pages: ['SectionText', 'PageSection'] },
-      { id: 'prints', label: 'Prints', pages: ['PrintsGrid'] },
     ],
     evidence: ['StackHero', 'ArticleHeader', 'StickyNavCard', 'ContentCollection', 'SectionText', 'PageSection'],
   }),
@@ -102,7 +101,6 @@ export const PAGE_INFO = {
   FeatureSplit: { pkg: 'kol-component', purpose: 'A feature beside its image.', runs: 'kolkrabbi.io (fits)' },
   NewsletterBand: { pkg: 'kol-component', purpose: 'The newsletter sign-up band.', runs: 'kolkrabbi.io (fits)' },
   CtaGlobal: { pkg: 'kol-component', purpose: 'The closing call to action.', runs: 'kolkrabbi.io (fits)' },
-  PrintsGrid: { pkg: 'kol-store', purpose: 'The prints listing.', runs: 'kolkrabbi.io /prints (fits)' },
 }
 
 export const NOT_A_PAGE = {

@@ -14,7 +14,6 @@ examples:
   - pick-one
   - search
   - menu-list
-  - menu-float
 tags:
   - domain/components
 ---

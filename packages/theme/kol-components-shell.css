@@ -189,6 +189,12 @@
 
 .kol-menubar-trigger:focus-visible { outline-color: var(--kol-accent-primary); }
 .kol-menubar--rail { --kol-menubar-trigger-h: var(--kol-ctl); }
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))):is([data-theme="dark"], .dark) .kol-menubar-menu,
+:is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) :is([data-theme="dark"], .dark) .kol-menubar-menu { --kol-menu-bg: color-mix(in srgb, var(--kol-surface-secondary), var(--kol-surface-on-primary) 8%); }
+@media (prefers-color-scheme: dark) {
+  /* GENERATED from the rule above by scripts/generate-scheme-copies.mjs */
+  :root:not([data-theme]):is([data-theme-variant="kolbox"], :where(html:not([data-theme-variant]))) .kol-menubar-menu { --kol-menu-bg: color-mix(in srgb, var(--kol-surface-secondary), var(--kol-surface-on-primary) 8%); }
+}
 
 .kol-breadcrumb {
   gap: var(--kol-breadcrumb-gap, 12px);
@@ -245,3 +251,11 @@
 [data-settings-window="settings"] .kol-settings-sections > :first-child { border-top: 1px solid var(--kol-ui-line); padding-top: 20px; }
 
 :root:has(.kol-phone-tabs) { --kol-phone-nav-clear: 91px; }
+
+[data-phone-rail] { transition: height 200ms ease-out, background-color 120ms, box-shadow 120ms; }
+[data-phone-rail][data-dragging] { transition: background-color 120ms, box-shadow 120ms; }
+@media (prefers-reduced-motion: reduce) { [data-phone-rail] { transition: none; } }
+[data-phone-rail]:has([data-slider-drag]) :is([data-phone-grab], [data-phone-tabs]) { visibility: hidden; }
+[data-phone-rail]:has([data-slider-drag]) [data-phone-body] * { visibility: hidden; }
+[data-phone-rail]:has([data-slider-drag]) [data-phone-body] :is([data-slider-drag], [data-slider-drag] *) { visibility: visible; }
+[data-phone-rail] [data-slider-drag] { position: relative; border-radius: var(--kol-radius-4); background-color: var(--kol-surface-secondary); box-shadow: 0 0 0 8px var(--kol-surface-secondary); }

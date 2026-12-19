@@ -71,3 +71,4 @@ export {
   formatB2Size,
   timeAgo,
 } from './metrics-constants.js'
+export { default as DashboardWall } from './wall/DashboardWall.jsx'

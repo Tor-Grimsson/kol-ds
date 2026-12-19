@@ -103,10 +103,6 @@ export function createFixtureClient({ settings } = {}) {
     async loadNote(slug) { return library.loadNote(slug) },
     async saveNote(note) { return library.saveNote(note) },
     async deleteNote(slug) { return library.deleteNote(slug) },
-    async listDecks() { return library.listDecks() },
-    async loadDeck(slug) { return library.loadDeck(slug) },
-    async saveDeck(deck) { return library.saveDeck(deck) },
-    async deleteDeck(slug) { return library.deleteDeck(slug) },
 
     reset: () => { bucket.reset(); d1.reset({ idOf: bucket.idOf }); library.reset() },
   }

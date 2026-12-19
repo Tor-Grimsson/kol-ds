@@ -1,7 +1,7 @@
 
-export const FAMILIES = ["Core","Editor","Type lab","Media","Timeline","Dashboard","Workbox","Reader","Website","Docs","Chess","Store","Hardware","Showcase"]
+export const FAMILIES = ["Core","Editor","Type lab","Media","Timeline","Dashboard","Workbox","Reader","Website","Docs","Chess","Hardware","Showcase"]
 
-export const FAMILY_ALIASES = { fxr: 'Editor', fontlab: 'Type lab', metrics: 'Dashboard', planner: 'Workbox', folio: 'Reader', site: 'Website', workshop: 'Docs', prints: 'Store', mirror: 'Hardware' }
+export const FAMILY_ALIASES = { fxr: 'Editor', fontlab: 'Type lab', metrics: 'Dashboard', planner: 'Workbox', folio: 'Reader', site: 'Website', workshop: 'Docs', mirror: 'Hardware' }
 
 export const APP_ONLY = {
   Chess: [
@@ -617,10 +617,6 @@ export const FAMILY_BY_NAME = {
   PlaybackControls: ['Chess', 2],
   SetupPanel: ['Chess', 2],
   VariationTree: ['Chess', 1],
-  DiagonalMarqueeRiver: ['Store', 2],
-  PriceDisplay: ['Store', 2],
-  PrintBuyButton: ['Store', 2],
-  PrintsGrid: ['Store', 2],
   ChannelStrip: ['Hardware', 2],
   EnvelopeGenerator: ['Hardware', 2],
   EnvelopeModeToggle: ['Hardware', 2],

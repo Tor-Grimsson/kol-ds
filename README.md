@@ -20,11 +20,9 @@ All published under `@kolkrabbi/*`. The UI tier is a four-layer stack — `theme
 | `kol-dashboards` | Domain | Analytics — card family, hand-rolled SVG charts (no d3), `MetricsDashboard`. |
 | `kol-chess` | Domain | Chess board + apparatus + pieces + a bundled `./data` adapter. |
 | `kol-content` | Domain | CMS — the `/stack` (blog) + `/work` (portfolio) Sanity streams. |
-| `kol-store` | Domain | Commerce — `ProductDetailLayout`, `PriceDisplay`, marquee. |
 | `kol-media-client` | Client | Read-only client for the kol-media CDN. Plain ESM, no React. |
-| `kol-scrape` | Tool | Zero-dep presence/press scraper CLI. |
 
-The brand side (kol-styleguide, kol-brand-template, kol-brand, kol-print, kol-deck, kol-resume, kol-identity) is published from kol-branding since 2026-12-05, and the foundry system lives in kol-website.
+The brand side (kol-styleguide, kol-brand-template, kol-brand, kol-deck, kol-resume, kol-identity) is published from kol-branding since 2026-12-05, kol-scrape since 2026-12-19, and the foundry system lives in kol-website.
 
 ## Consuming
 
@@ -54,11 +52,10 @@ CSS cascade order is load-bearing — import in exactly this order:
 @source "../node_modules/@kolkrabbi/kol-dashboards/src";
 @source "../node_modules/@kolkrabbi/kol-framework/src";
 @source "../node_modules/@kolkrabbi/kol-icons/src";
-@source "../node_modules/@kolkrabbi/kol-store/src";
 @source "../node_modules/@kolkrabbi/kol-workshop/src";
 ```
 
-Only `kol-theme` (CSS-only) and the non-UI packages (`kol-media-client`, `kol-scrape`) need no line. Newly added `@source` paths need a dev-server restart — HMR won't pick them up.
+Only `kol-theme` (CSS-only) and the non-UI packages (`kol-media-client`) need no line. Newly added `@source` paths need a dev-server restart — HMR won't pick them up.
 
 ```jsx
 import { Button, Tag } from '@kolkrabbi/kol-component'

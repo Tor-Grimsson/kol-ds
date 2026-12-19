@@ -3,7 +3,7 @@ title: Dashboards system
 type: reference
 status: canonical
 created: 2026-07-31
-updated: 2026-12-15
+updated: 2026-12-17
 verified: 2026-07-09
 description: Hand-rolled SVG charts and the dashboard grid
 aliases:
@@ -14,6 +14,7 @@ aliases:
   - analytics
 sources:
   - packages/dashboards/src/index.js
+  - packages/dashboards/src/wall/DashboardWall.jsx
   - packages/dashboards/README.md
   - showcase/src/sets/metrics-dashboard.jsx
 tags:
@@ -133,6 +134,7 @@ The float look on the card set and the card kinds the exploration added (float-e
 | `useCountUp` | count-up animation hook |
 | `formatMetric`, `formatCompact`, `formatPercent`, `formatDelta` | number formatters |
 | `MetricsDashboard` | the full site / project / infra / sessions apparatus |
+| `DashboardWall` | Folio's dashboard as one screen for a big monitor (Unreleased, plan-2026-12-16-small-kol-code 6.4). `lanes` (with `working` and `done` lane ids), `events` (`date`, `time`, `end`, `label`), `pulse` (`{ week: { visitors, before }, today, online, apps, deploys }`), `projects` (`{ title, done, all }`), `late` and `signedOut` per block, `pages` + `onPage`, `status`, `wallMode` + `onWallMode`, `now`; `onAdd(kind, item)`, `onEdit`, `onMove` and `onToggle` as `(kind, next, prev)`, `onRemove(kind, item)` after ten seconds to undo. Keys N, arrows, Enter, Space, `[` `]`, `-` `=`, Delete, ⌘Z, F, 1 to 9. Look: kol-theme `.kol-dash-wall-*` |
 | `RANGES`, `DEPLOY_STATE_COLORS`, `DEPLOY_STATE_LABELS`, `TYPE_COLORS`, `PALETTE`, `MILESTONE_COLORS`, `formatB2Size`, `timeAgo` | view-level tokens + formatters |
 
 ## Injection seam

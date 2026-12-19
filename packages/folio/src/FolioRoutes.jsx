@@ -1,4 +1,4 @@
-import { isValidElement, useLayoutEffect, useRef } from 'react'
+import { isValidElement, lazy, Suspense, useLayoutEffect, useRef } from 'react'
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import FolioShelf from './FolioShelf.jsx'
 import FolioDocument from './FolioDocument.jsx'
@@ -8,6 +8,8 @@ import { Frame } from './Chrome.jsx'
 import FolioBrowser from './Browser.jsx'
 import { routedPlaces, trailOf } from './features.js'
 import Shell, { useIsDocument } from './Shell.jsx'
+
+const Sheet = lazy(() => import('./FolioSheet.jsx'))
 
 function PlacePage({ place: p }) {
   const navigate = useNavigate()
@@ -47,6 +49,7 @@ export default function FolioRoutes() {
   const places = useIsDocument() ? [] : routedPlaces()
   return (
     <Routes>
+      {places.some((p) => p.id === 'resume') && <Route path="/sheet/*" element={<Suspense fallback={null}><Sheet /></Suspense>} />}
       <Route element={<Shell />}>
         <Route path="/" element={<FolioShelf />} />
         <Route path="/landing" element={<FolioFront />} />

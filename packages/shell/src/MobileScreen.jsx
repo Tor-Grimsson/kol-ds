@@ -4,7 +4,7 @@ import { Button } from '@kolkrabbi/kol-component'
 
 /**
  * MobileScreen — The phone's screen. kol-fxr's MobileScreen (plan 63, Figma 149:27241; lifted 2026-12-09,
- * plan-2026-12-08-ds-owns-the-ui 3.2): fixed over the window, the top 47 left empty for the phone's own status bar, the
+ * plan-2026-12-08-ds-owns-the-ui 3.2): fixed over the window, the top left to the phone's status bar (its safe-area inset, at least 8), the
  * body below it holding the screen. Marked `data-mobile-screen`, so an app's desk-to-touch stretch can stand aside while
  * a phone screen is up.
  *
@@ -14,7 +14,7 @@ import { Button } from '@kolkrabbi/kol-component'
  */
 export default function MobileScreen({ ground = false, children, className = '', ...rest }) {
   return (
-    <div data-mobile-screen className={`fixed inset-0 flex flex-col overflow-hidden pt-[47px] font-[family-name:var(--kol-font-family-sans)] text-surface-on-primary ${ground ? 'bg-surface-primary' : 'bg-surface-secondary'} ${className}`} {...rest}>
+    <div data-mobile-screen className={`fixed inset-0 flex flex-col overflow-hidden pt-[max(8px,env(safe-area-inset-top))] font-[family-name:var(--kol-font-family-sans)] text-surface-on-primary ${ground ? 'bg-surface-primary' : 'bg-surface-secondary'} ${className}`} {...rest}>
       <div className="relative min-h-0 flex-1" data-mobile-body>{children}</div>
     </div>
   )

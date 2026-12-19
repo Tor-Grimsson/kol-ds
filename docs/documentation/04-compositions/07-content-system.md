@@ -23,7 +23,6 @@ tags:
 related:
   - "[[../03-components/families/09-website|Website family]]"
   - "[[../00-overview/01-package-topology|package topology]]"
-  - "[[06-store-system|store system]]"
   - "[[20-markdown-page|Markdown page]]"
 ---
 

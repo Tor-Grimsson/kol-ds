@@ -82,11 +82,11 @@ export default function ModuleRecorder({
           <Button variant="destructive" size="xs" onClick={onRecord} disabled={isActive}>
             {status === 'rendering' ? 'RENDER' : 'REC'}
           </Button>
-          <Button tone="primary" size="xs" onClick={isActive ? onStop : onClear} disabled={!(isActive || status === 'done')}>
+          <Button variant="secondary" size="xs" onClick={isActive ? onStop : onClear} disabled={!(isActive || status === 'done')}>
             {isActive ? 'STOP' : status === 'done' ? 'CLR' : 'STOP'}
           </Button>
           {blobUrl && (
-            <Button tone="outline" size="xs" href={blobUrl} download={`${fileName || 'kol'}-${mode === 'offline' ? 'render' : 'realtime'}.webm`}>
+            <Button variant="outline" size="xs" href={blobUrl} download={`${fileName || 'kol'}-${mode === 'offline' ? 'render' : 'realtime'}.webm`}>
               SAVE
             </Button>
           )}

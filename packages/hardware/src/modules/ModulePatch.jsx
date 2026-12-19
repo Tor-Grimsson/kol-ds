@@ -39,10 +39,10 @@ export default function ModulePatch({ tab, onTabChange, value, options, onValueC
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 3, padding: '0 2px' }}>
             <div style={{ display: 'flex', gap: 3 }}>
-              <Button tone="outline" size="xs" className="flex-1" onClick={onLoad}>{words.load}</Button>
-              <Button tone="outline" size="xs" className="flex-1" onClick={onSave}>{words.save}</Button>
+              <Button variant="outline" size="xs" className="min-w-0 flex-1 px-1" onClick={onLoad}>{words.load}</Button>
+              <Button variant="outline" size="xs" className="min-w-0 flex-1 px-1" onClick={onSave}>{words.save}</Button>
             </div>
-            <Button tone="outline" size="xs" className="flex-1" onClick={onClear}>{words.clear}</Button>
+            <Button variant="outline" size="xs" className="flex-1" onClick={onClear}>{words.clear}</Button>
           </div>
           <span className="kol-hw-micro text-fg-24" style={{ padding: '0 4px' }}>
             {count}
@@ -52,8 +52,8 @@ export default function ModulePatch({ tab, onTabChange, value, options, onValueC
 
       {tab === 'file' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 3, padding: '0 2px' }}>
-          <Button tone="outline" size="xs" className="flex-1" onClick={onExport}>{words.export}</Button>
-          <Button tone="outline" size="xs" className="flex-1" onClick={onImport}>{words.import}</Button>
+          <Button variant="outline" size="xs" className="flex-1" onClick={onExport}>{words.export}</Button>
+          <Button variant="outline" size="xs" className="flex-1" onClick={onImport}>{words.import}</Button>
         </div>
       )}
     </div>

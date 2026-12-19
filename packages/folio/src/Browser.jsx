@@ -111,8 +111,9 @@ function LibraryRail({ place, trail, children }) {
 }
 
 export default function FolioBrowser({ place, crumbs = [], actions, rail, bar = true, children }) {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   const narrow = useNarrow()
+  const params = new URLSearchParams(search)
   const trail = place ? [] : trailOf(pathname)
   const sidebar = narrow || isHome(pathname) ? <LibraryRail place={place} trail={trail}>{rail}</LibraryRail>
     : rail ? <Rail mode="docked" side="left" aria-label="Book"><div className="flex flex-col gap-1 px-2 pb-3 pt-2">{rail}</div></Rail>
@@ -120,7 +121,7 @@ export default function FolioBrowser({ place, crumbs = [], actions, rail, bar = 
 
   return (
     <div className="h-dvh overflow-hidden" data-folio-browser>
-      <CatalogPage browser sidebar={sidebar}>
+      <CatalogPage browser home={pathname === '/' && !params.has('shelf') && !params.has('place')} sidebar={sidebar}>
         {bar && <BrowserTopBar crumbs={crumbs} actions={actions} />}
         {children}
       </CatalogPage>

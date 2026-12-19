@@ -9,7 +9,6 @@ parts:
 examples:
   - basic
   - app-mark
-  - capsule
   - menu-item
 tags:
   - domain/components

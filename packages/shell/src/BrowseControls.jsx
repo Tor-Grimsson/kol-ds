@@ -4,7 +4,7 @@ import { ToggleGroup, Dropdown, Menu } from '@kolkrabbi/kol-component'
 /**
  * BrowseControls — A listing's filters, order and view. the one set of browse controls (plan-2026-12-15-browse-alignment
  * 1.1): a filled Dropdown per filter, the sort Dropdown with its "Sort by" and "Order" groups, then the grid or list
- * switch on its track. Data only: the look is KOL's, the same on every page, so it takes no size, tone or variant.
+ * switch as joined icons. Data only: the look is KOL's, the same on every page, so it takes no size, tone or variant.
  * An absent `filters`, `sort` or `onView` draws nothing in its place; with none of them it draws nothing.
  *
  *   <BrowseControls filters={[{ id: 'type', label: 'Type', value, options, onChange }]}
@@ -34,7 +34,7 @@ export function BrowseControls({ filters = [], sort, view = 'grid', onView }) {
           )} />
       )}
       {onView && (
-        <ToggleGroup ariaLabel="View" value={view} onChange={onView} options={[
+        <ToggleGroup icons ariaLabel="View" value={view} onChange={onView} options={[
           { value: 'grid', icon: 'grid', ariaLabel: 'Grid view' },
           { value: 'list', icon: 'list-bullet', ariaLabel: 'List view' },
         ]} />

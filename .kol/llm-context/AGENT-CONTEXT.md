@@ -35,6 +35,18 @@ KOL Figma pages follow `~/.claude/skills/kol-figma/PAGE-SETUP.md` (the kol-figma
 
 **Figma, his ruling 2026-12-09:** grab from fxr's Figma file `fxr--kol` (`uaSKxmR49yOgWg9c3fTwpi`), do not draw from scratch; correct against the code. Open from that session: empty Media states, the Folio landing, the variable and component sync since 12-05 (`session-log/2026-12-09-figma-media-folio-workshop.md`). LAW: dropping checks never drops a law; a brief holds only what was talked about.
 
+## Current state (2026-12-19 — close the open tickets)
+
+plan-2026-12-19-close-open-tickets done (session-log/2026-12-19-close-open-tickets.md): kol-branding on the 12-17 release (tone, sizes, deprecated toggles gone, 0 KOL warnings); Resume's PDF button, check and Applications built in kol-folio 0.16.0; kol-resume 0.3.0 and kol-styleguide 0.37.0 published; KolRelease1217-branding, FolioResumeApplications and ResumeApplicationsAndPdf closed. Record's switch to Folio is kol-website's remainder. Later: kol-theme 0.299.0 put back six looks fxr lost in 0.298.0 (control text 11 unless `comfortable`, chip ring, split hover, menu line, slider track) and kol-folio 0.16.1 moved Resume's buttons to the grey fill.
+
+## Current state (2026-12-19 — tighten what KOL packages)
+
+kol-controls and kol-store retired, kol-scrape moved to kol-branding, A4Pages into kol-component (Unreleased, publish as 0.457.0 with kol-theme 0.298.0, which kol-styleguide 0.36.0 and kol-resume 0.2.3 name). Open: plan 2.3 TALK (DocumentLibrary, IconBrowser, kol-deck in use), W3 kol-growth parked; nothing published (`session-log/2026-12-19-tighten-packages.md`). Then 2.3 built in kol-branding (local copies, kol-deck retired), the fixture's decks retired here, `RecordOffDocumentLibraryAndDeck` ticketed to kol-website. Later: kol-hardware 0.13.7 (Buttons on `variant`), kol-component 0.458.0 (ToggleGroup `icons`) and kol-shell 0.175.0 (BrowseControls uses it) closed HardwareButtonTone and BrowseViewSwitchLook; kol-website finished its ticket, so kol-deck's npm deprecation is next.
+
+## Current state (2026-12-19 — code W6 and the Figma showcase)
+
+Overnight goal run: code plan 2.65 and W6 (phone, ModulePatch, folio pages, DashboardWall, browser menu, rail math, Popover) and Figma plan W1 (six kolbox Showcase pages in the library, instances only) built, nothing published. Next: his walk, then /upig closes the code plan; his look and rulings on the Figma plan's "For his review" list, then his library publish (`session-log/2026-12-19-code-w6-and-figma-showcase.md`).
+
 ## Current state (2026-12-17 — small KOL, everything in code)
 
 plan-2026-12-16-small-kol-code built in code through W4.1, unpublished: Button after shadcn, heights 24/28/32/40, kolbox default (`classic` is the old), sets 5 and 6, Docs/Theme/Type/Blocks, public build is `apps/showcase` only. 138 of 144 notes hold (`_local/tmp/294-notes/notes.md`). Next: his walk, 2.28's two questions, the publish with `_local/tmp/295-code-run/publish-tickets.md` (`session-log/2026-12-17-small-kol-all-code.md`).
@@ -42,18 +54,6 @@ plan-2026-12-16-small-kol-code built in code through W4.1, unpublished: Button a
 ## Current state (2026-12-16 — small KOL, the new showcase)
 
 The new showcase (`apps/showcase`, `pnpm showcase`) is a skeleton with one finished page, Accordion, and the tabs Home, Docs, Components (Core and Tools), Blocks, Charts, Theme, Type; the old one is `pnpm showcase:all`. Plan `plan-2026-12-16-small-kol-code.md`: W1 built, W2 to W4 open; the Figma plan starts after it. shadcn decides layout, kolbox the look; no checks in this rebuild; when he only states something, ask before changing it. NOT published: kol-component 0.456.0, kol-theme 0.297.0, kol-workshop 0.59.1, kol-shell 0.172.1, kol-framework 0.89.1, kol-store 0.5.2, kol-folio 0.13.1, kol-content 0.19.2, kol-notes 0.3.2, with tickets to consumers going out at publish (`session-log/2026-12-16-small-kol-new-showcase.md`).
-
-## Current state (2026-12-16 — colour cut, code and Figma)
-
-Colour names 675 to 399, one accent per theme, brand colours moved to kol-branding, starred colour added; published kol-theme 0.295.0, kol-component 0.455.0, kol-framework 0.89.0. Figma library colours 412 to 193, 86 component colours hidden from the picker, Sets page trashed; library not yet published (his click). Five `OldColourNames-*` tickets out (`session-log/2026-12-16-colour-cut-code-and-figma.md`).
-
-## Current state (2026-12-16 — browse, landing and viewer, Figma caught up, minimized UI)
-
-Four plans closed and published (kol-theme 0.291.0, kol-component 0.452.0, kol-shell 0.172.0, kol-framework 0.86.0, kol-folio 0.13.0) (`session-log/2026-12-16-browse-landing-figma-minimized-ui.md`). The minimized editor follows Figma's (48 pill, right rail floats whole, 12 inside the rulers) but keeps Layers in view, his ruling; `RailFloat` retired. Figma library caught up and published. The lockfile was refreshed after the publishes broke the Vercel deploy's frozen install. Open: Metric on Kolbox W3/W4, showcase deploy, the parked 651-components talk.
-
-## Current state (2026-12-15 night — one search, Folio's switcher, a page for every app)
-
-Three plans built, checked once and published (kol-theme 0.288.0, kol-search 0.5.0, kol-markdown 0.2.2, kol-component 0.450.0, kol-shell 0.168.0, kol-workshop 0.59.0, kol-folio 0.10.0): `plan-2026-12-15-one-search.md`, `-folio-switcher.md`, `-showcase-noticed.md` (`session-log/2026-12-15-one-search-switcher-app-pages.md`). Search is one model per app (`docs/documentation/04-compositions/30-search-system.md`); every app place has a page in `docs/documentation/09-apps/`, held by the `app-pages` gate. Left: his look. Notes `OneSearch` filed to kol-fxr, kol-website, kol-monitor. `pnpm picture:families` is his to run, never an agent's step.
 
 ## Repo standup (2026-06-15)
 

@@ -43,6 +43,7 @@ export async function pickFromCanvasElement(canvas, { signal } = {}) {
 
   const prevCursor = canvas.style.cursor
   canvas.style.cursor = 'crosshair'
+  canvas.setAttribute('data-eyedropping', '')
 
   return new Promise((resolve) => {
     const cleanup = () => {
@@ -50,6 +51,7 @@ export async function pickFromCanvasElement(canvas, { signal } = {}) {
       document.removeEventListener('keydown', onKey, true)
       signal?.removeEventListener('abort', onAbort)
       canvas.style.cursor = prevCursor
+      canvas.removeAttribute('data-eyedropping')
     }
 
     const onDown = (e) => {

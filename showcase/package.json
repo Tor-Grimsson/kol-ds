@@ -23,7 +23,6 @@
     "@kolkrabbi/kol-notes": "workspace:*",
     "@kolkrabbi/kol-search": "workspace:*",
     "@kolkrabbi/kol-shell": "workspace:*",
-    "@kolkrabbi/kol-store": "workspace:*",
     "@kolkrabbi/kol-theme": "workspace:*",
     "@kolkrabbi/kol-workshop": "workspace:*",
     "@mdx-js/react": "^3.1.1",

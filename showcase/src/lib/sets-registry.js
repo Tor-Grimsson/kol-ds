@@ -60,7 +60,6 @@ export const SET_FAMILY = {
   'media-library': 'component',
   overlays: 'component',
   'metrics-dashboard': 'dashboards',
-  'prints-store': 'store',
   'record-manager-cms': 'component',
   'section-set': 'component',
   'stack-blog': 'content',

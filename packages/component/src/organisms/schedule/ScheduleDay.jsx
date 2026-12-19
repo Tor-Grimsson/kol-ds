@@ -23,18 +23,14 @@ export default function ScheduleDay({ allDay = [], events = [], from = 7, to = 1
             {String(h).padStart(2, '0')}:00
           </span>
         ))}
+        {nowY != null && <span className="absolute left-[110px] right-[18px] h-px bg-[var(--kol-surface-on-primary)]" style={{ top: nowY }} />}
         {events.map((e, i) => (
-          <span key={i} className="kol-mono-10 absolute left-[110px] right-[18px] flex items-start overflow-hidden rounded-(--kol-radius-4) bg-ui-field-strong px-3 py-1 text-fg-emphasis"
+          <span key={i} className="kol-mono-10 absolute left-[110px] right-[18px] flex items-start overflow-hidden rounded-(--kol-radius-4) [background:linear-gradient(var(--kol-ui-field-strong),var(--kol-ui-field-strong)),var(--kol-surface-primary)] px-3 py-1 text-fg-emphasis"
             style={{ top: y(e.start), height: Math.max(HOUR - 2, y(e.end) - y(e.start) - 2) }}>
             <span className="truncate">{e.label}</span>
           </span>
         ))}
-        {nowY != null && (
-          <>
-            <span className="kol-mono-10 absolute right-[30px] text-fg-emphasis" style={{ top: nowY - 18 }}>{nowLabel}</span>
-            <span className="absolute left-[110px] right-[18px] h-px bg-[var(--kol-surface-on-primary)]" style={{ top: nowY }} />
-          </>
-        )}
+        {nowY != null && <span className="kol-mono-10 absolute right-[30px] text-fg-emphasis" style={{ top: nowY - 18 }}>{nowLabel}</span>}
       </div>
     </div>
   )

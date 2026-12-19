@@ -1,5 +1,10 @@
 # @kolkrabbi/kol-dashboards
 
+## 0.26.0 — 2026-12-19
+
+- Peers: `@kolkrabbi/kol-component` >=0.457.0, `@kolkrabbi/kol-theme` >=0.298.0.
+- `DashboardWall`: Folio's dashboard as one screen for a big monitor (DashboardWall, plan-2026-12-16-small-kol-code 6.4): Today, Now, Pulse, the week and the projects, every item from the keys with ten seconds to undo a delete, `late` and `signedOut` per block, and wall mode (full screen, a screen wake lock, the pointer hidden, dimmed in the evening, a small shift every three minutes). Changes come as `(kind, next, prev)`. Needs kol-theme unreleased.
+
 ## 0.25.0 — 2026-12-17
 
 - `SegmentBar` retires into `ProportionBar`: the name is a deprecated alias of ProportionBar and goes in a later release; its `total` prop is gone.

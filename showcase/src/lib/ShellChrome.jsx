@@ -152,7 +152,7 @@ const RAIL_ICONS = {
   'pkg-tier-UI': 'metrics', 'pkg-tier-app': 'desktop', 'pkg-tier-engine': 'bolt', 'pkg-tier-client': 'cloud', 'pkg-tier-brand kit': 'kolkrabbi', 'pkg-tier-deprecated alias': 'trash',
   'set-app-shell': 'panel-left', 'set-chess-apparatus': 'chess-rook', 'set-content-filters': 'filter', 'set-content-set-reference': 'rows',
   'set-design-editor': 'pen-nib', 'set-kind-preview': 'eye-on', 'set-media-library': 'image',
-  'set-metrics-dashboard': 'stat-chart-a', 'set-mixer': 'slider-02', 'set-prints-store': 'bucket', 'set-rack': 'rack-v',
+  'set-metrics-dashboard': 'stat-chart-a', 'set-mixer': 'slider-02', 'set-rack': 'rack-v',
   'set-loaders': 'refresh', 'set-record-manager-cms': 'database', 'set-section-set': 'row', 'set-stack-blog': 'journal', 'set-styleguide': 'paint-drop', 'set-work-portfolio': 'grid',
 }
 const RAIL_ICON_RULES = [

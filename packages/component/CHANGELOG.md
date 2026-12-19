@@ -1,5 +1,18 @@
 # @kolkrabbi/kol-component
 
+## 0.458.0 — 2026-12-19
+
+- ToggleGroup `icons`: icon buttons joined in one outlined group with a line between them, the look of ButtonGroup's `joined` `icons`, keeping ToggleGroup's `aria-pressed` and arrow keys (BrowseViewSwitchLook, kol-fxr). A showcase example, Icons.
+
+## 0.457.0 — 2026-12-19
+
+- `A4Pages` (new here, from kol-styleguide): content flowed over A4 sheets, a page breaking only where no line of text, picture or rule crosses in any column (kol-website record's breaks, A4PagesCutsLines); `paged` shows one sheet at a time. Needs kol-theme's `.kol-a4-*`.
+- `Tooltip` takes `defaultOpen`; an open tip follows its trigger as the page scrolls. Dropdown hands its trigger's fill to its list. Schedule's day view draws the now line under the events.
+- A popover over a canvas closes on a press on empty canvas, the press still spent so the selection stays; a layer, a gradient handle or an armed eyedropper keeps it open. `pickFromCanvasElement` marks its canvas `data-eyedropping` while armed.
+- `RailField` and `RailFieldMode` take a sum (`100*2`, `10+5`, `(4+4)*3`), read by `readSum`, never `eval`. Input takes `scrub`, `onScrubStart` and `onScrubEnd`: its lead or icon drags the number, 1 a pixel, 10 with Shift, held in `min` and `max`, Escape restores; every `RailField` scrubs.
+- `TypeScreenChrome`'s zoom stepper and Preview rise above the dock when the canvas is under 576 wide.
+- `Slider` under a finger (SliderTouchDrag, kol-fxr): on a touch screen the row takes the drag, slower the further the finger is off the track (half at 40, a tenth at 120, the speed shown), a tap sets the place, an up or down move scrolls; `onDragState`; mouse and keys unchanged. A chevron (`IconGlyph`) and a dropdown's caret read `--kol-chevron` and `--kol-dd-caret`, their sizes unchanged when unset.
+
 ## 0.456.0 — 2026-12-16
 
 - **BREAKING:** `CardFeatureItem` leaves the exports (nobody imports it); use `SectionCardItem`.

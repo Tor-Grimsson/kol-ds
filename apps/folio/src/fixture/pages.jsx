@@ -45,7 +45,6 @@ const StandIn = ({ headline, body }) => <Page eyebrow="Tools" headline={headline
 
 export const PAGES = [
   { id: 'dashboard', icon: 'layout-dashboard', label: 'Dashboard', path: '/dashboard', element: FixtureDashboard },
-  'resume',
   'brand',
   { id: 'studio', icon: 'briefcase', label: 'Studio', children: [
     { label: 'About', path: '/studio/about', element: About },

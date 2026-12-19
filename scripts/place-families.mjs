@@ -41,7 +41,7 @@ const ruled = {}
 for (const [f, names] of Object.entries(RULED)) for (const n of names.split(' ')) ruled[n] = f
 
 const BY_PKG = {
-  '@kolkrabbi/kol-chess': 'Chess', '@kolkrabbi/kol-dashboards': 'Dashboard', '@kolkrabbi/kol-store': 'Store',
+  '@kolkrabbi/kol-chess': 'Chess', '@kolkrabbi/kol-dashboards': 'Dashboard',
   '@kolkrabbi/kol-hardware': 'Hardware', '@kolkrabbi/kol-workshop': 'Docs', '@kolkrabbi/kol-folio': 'Reader',
   '@kolkrabbi/kol-notes': 'Reader', '@kolkrabbi/kol-content': 'Website', '@kolkrabbi/kol-growth': 'Website',
   '@kolkrabbi/kol-icons': 'Core', showcase: 'Showcase',
@@ -92,7 +92,7 @@ if (process.argv.includes('--check')) {
 }
 if (existsSync(out) && !process.argv.includes('--seed')) { console.log('families.js exists; use --check, or --seed to overwrite'); process.exit(1) }
 
-const FAMILIES = ['Core', 'Editor', 'Type lab', 'Media', 'Timeline', 'Dashboard', 'Workbox', 'Reader', 'Website', 'Docs', 'Chess', 'Store', 'Hardware', 'Showcase']
+const FAMILIES = ['Core', 'Editor', 'Type lab', 'Media', 'Timeline', 'Dashboard', 'Workbox', 'Reader', 'Website', 'Docs', 'Chess', 'Hardware', 'Showcase']
 const lines = []
 for (const f of FAMILIES) {
   const names = Object.keys(placed).filter((n) => placed[n][0] === f).sort()
@@ -112,7 +112,7 @@ writeFileSync(out, `/* The family axis (docs/documentation/03-components/00-taxo
 export const FAMILIES = ${JSON.stringify(FAMILIES)}
 
 /* an alias finds its family in search and tags (family/workbox is the tag) */
-export const FAMILY_ALIASES = { fxr: 'Editor', fontlab: 'Type lab', metrics: 'Dashboard', planner: 'Workbox', folio: 'Reader', site: 'Website', workshop: 'Docs', prints: 'Store', mirror: 'Hardware' }
+export const FAMILY_ALIASES = { fxr: 'Editor', fontlab: 'Type lab', metrics: 'Dashboard', planner: 'Workbox', folio: 'Reader', site: 'Website', workshop: 'Docs', mirror: 'Hardware' }
 
 export const familyOf = (name) => FAMILY_BY_NAME[name]?.[0]
 

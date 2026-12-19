@@ -31,7 +31,7 @@ export const PAGE_ICON = {
   LayoutGuide: 'roadmap', MarkdownPage: 'file', DocumentIndex: 'view-list', A4Pages: 'copy', DocumentationReader: 'book-open',
   SearchPage: 'search', ExhibitOverview: 'grid-3x3', ExhibitPage: 'target', StackHero: 'journal', ArticleHeader: 'type-02',
   StickyNavCard: 'pushpin', ContentCollection: 'grid', FeaturedCarousel: 'video', FeatureSplit: 'columns', NewsletterBand: 'email-01',
-  CtaGlobal: 'arrow-upright', ProductDetailLayout: 'tablet', PrintsGrid: 'image',
+  CtaGlobal: 'arrow-upright',
   TimeSet: 'stopwatch',
 }
 export const GROUP_ICON = {

@@ -110,11 +110,11 @@ function Example({ Demo, code, fill, height: preview = 288 }) {
         <div className="flex w-full justify-center-safe"><Demo /></div>
       </div>
       <div className="relative border-t border-fg-08 bg-(--kol-codeblock-bg) [&_.kol-codeblock]:w-max [&_.kol-codeblock]:min-w-full [&_.kol-codeblock]:overflow-visible [&_.kol-codeblock-filename]:hidden">
-        <div ref={box} inert={!open} style={{ height: height ?? 112 }}
-          className={`scrollbar-none transition-[height,mask-position] ${move} [mask-image:linear-gradient(black_62%,transparent_82%)] [mask-size:100%_200%] ${open ? 'overflow-auto [mask-position:top]' : 'overflow-hidden [mask-position:bottom]'}`}>
+        <div ref={box} inert={!open} style={{ height: height ?? 128 }}
+          className={`scrollbar-none transition-[height,mask-position] ${move} [mask-image:linear-gradient(black_calc(50%_+_28px),transparent_calc(50%_+_88px))] [mask-size:100%_200%] ${open ? 'overflow-auto [mask-position:top]' : 'overflow-hidden [mask-position:bottom]'}`}>
           <CodeBlock bare numbers fold={false} copy={false} actions={false} language="jsx" code={code} />
         </div>
-        <div className={`absolute inset-0 flex items-end justify-center pb-2 transition-[opacity,visibility] ${move} ${open ? 'invisible opacity-0' : ''}`}>
+        <div className={`absolute inset-0 flex items-end justify-center pb-4 transition-[opacity,visibility] ${move} ${open ? 'invisible opacity-0' : ''}`}>
           <ButtonDisclosure className="[--kol-btn-tone-fg:var(--kol-surface-on-primary)]" onClick={() => setHeight(Math.min(box.current.scrollHeight, CODE_MAX))}>View Code</ButtonDisclosure>
         </div>
         <div className={`transition-[opacity,visibility] ${move} ${open ? '' : 'invisible opacity-0'}`}><CopyButton text={code} className="kol-frame-control" /></div>

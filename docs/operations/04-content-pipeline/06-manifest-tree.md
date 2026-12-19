@@ -111,9 +111,8 @@ the design system, documented. Source root: `docs/documentation`
 | Website family | `/documentation/09-website` | `docs/documentation/03-components/families/09-website.md` | `vault` |
 | Docs family | `/documentation/10-docs` | `docs/documentation/03-components/families/10-docs.md` | `vault` |
 | Chess family | `/documentation/11-chess` | `docs/documentation/03-components/families/11-chess.md` | `vault` |
-| Store family | `/documentation/12-store` | `docs/documentation/03-components/families/12-store.md` | `vault` |
-| Hardware family | `/documentation/13-hardware` | `docs/documentation/03-components/families/13-hardware.md` | `vault` |
-| Showcase family | `/documentation/14-showcase` | `docs/documentation/03-components/families/14-showcase.md` | `vault` |
+| Hardware family | `/documentation/12-hardware` | `docs/documentation/03-components/families/12-hardware.md` | `vault` |
+| Showcase family | `/documentation/13-showcase` | `docs/documentation/03-components/families/13-showcase.md` | `vault` |
 | Families | `/documentation/families-INDEX` | `docs/documentation/03-components/families/INDEX.md` | `vault` |
 
 ### Compositions · `04-compositions`
@@ -124,7 +123,6 @@ the design system, documented. Source root: `docs/documentation`
 | Reference shells | `/documentation/02-shells` | `docs/documentation/04-compositions/02-shells.md` | `vault` |
 | Composition gallery | `/documentation/03-slug-composition-gallery` | `docs/documentation/04-compositions/03-slug-composition-gallery.md` | `vault` |
 | Workshop system | `/documentation/04-workshop-system` | `docs/documentation/04-compositions/04-workshop-system.md` | `vault` |
-| Store system | `/documentation/06-store-system` | `docs/documentation/04-compositions/06-store-system.md` | `vault` |
 | Content system | `/documentation/07-content-system` | `docs/documentation/04-compositions/07-content-system.md` | `vault` |
 | Chess system | `/documentation/08-chess-system` | `docs/documentation/04-compositions/08-chess-system.md` | `vault` |
 | Dashboards system | `/documentation/09-dashboards-system` | `docs/documentation/04-compositions/09-dashboards-system.md` | `vault` |

@@ -3,7 +3,7 @@ title: System tracker
 type: reference
 status: active
 created: 2026-12-13
-updated: 2026-12-17
+updated: 2026-12-19
 description: Every component against the one-system test
 covers:
   - how many components are on the system, failing, or unknown
@@ -30,7 +30,7 @@ control that takes `size`: height, text, geometry.
 
 ## Totals
 
-**607 of 617 components on the system (98%).** 1 failing, 9 unknown.
+**603 of 613 components on the system (98%).** 1 failing, 9 unknown.
 
 Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/src/nav/kinds.js`).
 
@@ -49,7 +49,6 @@ Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | Website | 27 | 27 | 0 | 0 |
 | Docs | 31 | 31 | 0 | 0 |
 | Chess | 21 | 21 | 0 | 0 |
-| Store | 4 | 4 | 0 | 0 |
 | Hardware | 87 | 87 | 0 | 0 |
 
 ## Components
@@ -635,15 +634,6 @@ Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | `SetupPanel` | on |  |
 | `VariationTree` | on |  |
 
-### Store
-
-| Component | State | Why |
-|---|---|---|
-| `DiagonalMarqueeRiver` | on |  |
-| `PriceDisplay` | on |  |
-| `PrintBuyButton` | on |  |
-| `PrintsGrid` | on |  |
-
 ### Hardware
 
 | Component | State | Why |
@@ -744,3 +734,4 @@ Not counted: 28 pages, 20 with no UI, 41 aliases, 10 showcase parts (`showcase/s
 | 2026-12-15 | 651 | 651 | 0 | 0 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
 | 2026-12-16 | 650 | 650 | 0 | 0 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
 | 2026-12-17 | 617 | 607 | 1 | 9 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |
+| 2026-12-19 | 613 | 603 | 1 | 9 | plan-2026-12-13-family-pages, plan-2026-12-13-tracker-to-green W3 |

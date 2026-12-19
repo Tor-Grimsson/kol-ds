@@ -18,7 +18,6 @@ sources:
   - packages/shell/src/GridCard.jsx
   - packages/content/src/ListingCard.jsx
   - packages/content/src/WorkCard.jsx
-  - packages/store/src/PrintGridCard.jsx
 related:
   - "[[01-inventory|component inventory]]"
   - "[[02-placement|placement rules]]"

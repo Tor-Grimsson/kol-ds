@@ -117,12 +117,14 @@ const DropdownOn = ({
   const triggerRef = useRef(null)
   const [scale, setScale] = useState(1)
   const [inPanel, setInPanel] = useState(false)
+  const [fill, setFill] = useState('')
   useLayoutEffect(() => {
     if (!isOpen || !triggerRef.current) return
     const laid = triggerRef.current.offsetWidth
     const s = laid ? triggerRef.current.getBoundingClientRect().width / laid : 1
     setScale(Math.abs(s - 1) > 0.01 ? s : 1)
     setInPanel(!!triggerRef.current.closest('.kol-hw-panel'))
+    setFill(getComputedStyle(triggerRef.current).getPropertyValue('--kol-btn-tone-bg').trim())
   }, [isOpen])
 
   const resolvedSize = size || 'xs'
@@ -198,7 +200,7 @@ const DropdownOn = ({
               ))}
               {multiple && <span className="kol-dd-ghost" aria-hidden="true">{label}</span>}
             </span>
-            <IconLoader name="chevron-down" size={indicatorSize(resolvedSize)} className="kol-dd-caret" />
+            <IconLoader name="chevron-down" size={`var(--kol-dd-caret, ${indicatorSize(resolvedSize)}px)`} className="kol-dd-caret" />
           </>
         )}
         {triggerAdornment}
@@ -247,6 +249,7 @@ const DropdownOn = ({
       panelClassName={`${resolvedVariant ? `kol-dd-panel--${resolvedVariant}` : ''} ${toneClass(tone)} ${inPanel ? 'kol-hw-panel' : ''}`.replace(/\s+/g, ' ').trim()}
       panelStyle={{
         '--kol-dd-max-rows': maxRows ?? 10,
+        '--kol-dd-list-bg': fill || undefined,
         '--kol-dd-row-h': rowHeight == null ? `var(--kol-ctl-${resolvedSize})` : typeof rowHeight === 'number' ? `${rowHeight}px` : rowHeight,
       }}
     >

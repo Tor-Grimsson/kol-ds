@@ -26,6 +26,10 @@ Newest first, as they stood in the ledger. 39 tickets in `done/` never had a row
 
 | | Entry | About | Staged | Closed | State |
 |---|---|---|---|---|---|
+| 🟢 | [FxrTextAndHoverAfterRelease](done/FxrTextAndHoverAfterRelease.md) | **kol-fxr** — six looks 0.298.0 changed in fxr | 2026-12-19 | 2026-12-19 | `closed` 2026-12-19 — kol-theme 0.299.0 |
+| 🟢 | [FolioResumeApplications](done/FolioResumeApplications.md) | **kol-website** — Folio's Resume gets the PDF button and the applications | 2026-12-17 | 2026-12-19 | `closed` 2026-12-19 — kol-folio 0.16.0 |
+| 🟢 | [BrowseViewSwitchLook](done/BrowseViewSwitchLook.md) | **kol-fxr** — BrowseControls' grid or list switch drawn as joined icons | 2026-12-19 | 2026-12-19 | `closed` 2026-12-19 — kol-component 0.458.0 ToggleGroup `icons`, kol-shell 0.175.0 |
+| 🟢 | [HardwareButtonTone](done/HardwareButtonTone.md) | **kol-fxr** — kol-hardware's Buttons passed `tone` and warned on kol-component 0.457.0 | 2026-12-19 | 2026-12-19 | `closed` 2026-12-19 — kol-hardware 0.13.7, every Button on `variant` |
 | 🟢 | [FileStarAtRest](done/FileStarAtRest.md) | **kol-fxr** — FileTable and ContentCard show a star only on hover, focus or when starred, starred in yellow | 2026-12-15 | 2026-12-15 | `closed` 2026-12-15, kol-component 0.451.0 (and kol-theme 0.289.0) |
 | 🟢 | [SettingsAccountTabInset](done/SettingsAccountTabInset.md) | **kol-fxr** — the settings window's Account tab is inset 16 twice; its dividers stop short | 2026-12-15 | 2026-12-15 | `closed` 2026-12-15, kol-shell 0.170.0 (and kol-theme 0.289.0) |
 | 🟢 | [SignedOutLanding](done/SignedOutLanding.md) | **kol-fxr** — one signed-out landing for every open app, AppLanding grown into it; **TALK first: name the components before building** | 2026-12-15 | 2026-12-15 | `closed` 2026-12-15, kol-shell 0.170.0 |

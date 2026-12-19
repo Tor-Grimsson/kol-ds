@@ -178,9 +178,8 @@ A **closed set**, added 2026-12-13 (plan-2026-12-13-component-families), because
 | **Website** | A public site: navbar, footers, Section parts, content cards. | site | [[families/09-website\|Website page]] |
 | **Docs** | Documentation: the docs shell, search, the workshop's exhibit parts. | workshop | [[families/10-docs\|Docs page]] |
 | **Chess** | The chess apparatus (kol-chess). | | [[families/11-chess\|Chess page]] |
-| **Store** | Commerce: prints, prices, buy buttons (kol-store). | prints | [[families/12-store\|Store page]] |
-| **Hardware** | Hardware panels and instruments (kol-hardware). | mirror | [[families/13-hardware\|Hardware page]] |
-| **Showcase** | Parts only the showcase draws: its Specimen set and its own pages. | | [[families/14-showcase\|Showcase page]] |
+| **Hardware** | Hardware panels and instruments (kol-hardware). | mirror | [[families/12-hardware\|Hardware page]] |
+| **Showcase** | Parts only the showcase draws: its Specimen set and its own pages. | | [[families/13-showcase\|Showcase page]] |
 
 An alias finds the family in search and in tags (`family/workbox` is the tag; `planner` maps to it). Placement order, first match wins: his rulings on [[../00-overview/07-unused-components|the unused components page]], the package, the name when a subject word leads it (Media, Doc, Glyph, Curve, Calendar, Chess), the origin in `component-origins.json`, `SHOWN_IN`'s parent, then who renders it, the apps and the KOL parts (the usage index's `via`, since plan-2026-12-13-system-tracker 4.1): a basic part of kol-component with a user is Core by decision (rule 9), two families make it Core (6), one makes it that family's (7). A part nothing renders is Core under rule 8 until the unused audit rules on it. Each entry carries the rule that placed it.
 

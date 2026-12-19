@@ -31,8 +31,7 @@ related:
 | [[09-website\|Website]] | 27 | 27 | A public site: navbar, footers, Section parts, content cards. |
 | [[10-docs\|Docs]] | 31 | 26 | Documentation: the docs shell, search, the workshop's exhibit parts. |
 | [[11-chess\|Chess]] | 21 | 21 | The chess apparatus (kol-chess). |
-| [[12-store\|Store]] | 4 | 4 | Commerce: prints, prices, buy buttons (kol-store). |
-| [[13-hardware\|Hardware]] | 87 | 84 | Hardware panels and instruments (kol-hardware). |
-| [[14-showcase\|Showcase]] | 0 | 0 | Parts only the showcase draws: its Specimen set and its own pages. |
+| [[12-hardware\|Hardware]] | 87 | 84 | Hardware panels and instruments (kol-hardware). |
+| [[13-showcase\|Showcase]] | 0 | 0 | Parts only the showcase draws: its Specimen set and its own pages. |
 
 Regenerate with `pnpm extract:families`; take the pictures with `pnpm picture:families` (by hand, it starts the showcase on a task port).

@@ -134,6 +134,11 @@
   --kol-ui-title-font: var(--kol-font-family-sans); --kol-ui-section-font: var(--kol-font-family-sans); --kol-ui-label-font: var(--kol-font-family-sans);
   --kol-ui-help-font: var(--kol-font-family-sans); --kol-ui-body-font: var(--kol-font-family-sans); --kol-ui-document-font: var(--kol-font-family-sans);
   --kol-ctl-text-xs: var(--kol-ui-text); --kol-ctl-text-lh-xs: var(--kol-ui-text-lh);
+  --kol-ctl-text-sm: var(--kol-ui-text); --kol-ctl-text-lh-sm: var(--kol-ui-text-lh);
+  --kol-ctl-text-md: var(--kol-ui-text); --kol-ctl-text-lh-md: var(--kol-ui-text-lh);
+  --kol-ctl-text-lg: var(--kol-ui-text); --kol-ctl-text-lh-lg: var(--kol-ui-text-lh);
+}
+:root[data-density="comfortable"]:is([data-theme-variant="kolbox"], :not([data-theme-variant])) {
   --kol-ctl-text-sm: var(--kol-ramp-size-l6); --kol-ctl-text-lh-sm: var(--kol-ramp-line-height-l6);
   --kol-ctl-text-md: var(--kol-ramp-size-l5); --kol-ctl-text-lh-md: var(--kol-ramp-line-height-l5);
   --kol-ctl-text-lg: var(--kol-ramp-size-l4); --kol-ctl-text-lh-lg: var(--kol-ramp-line-height-l4);

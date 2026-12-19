@@ -62,7 +62,7 @@ export const APPS = [
       { path: '/mockups/*', what: 'The static mockups of the Figma proposal' },
     ] },
   { name: 'media-fixture', layer: 'fixture', what: 'The fake bucket, the fake D1 (notes, decks, settings) and the wiring hooks every media, notes, deck and brand app shares.',
-    layers: ['Fixture'], packages: ['kol-media-client', 'kol-component', 'kol-deck'], optIns: [], consumer: 'Nothing — it stands in for the repo’s own client. Its verbs are the contract the real client meets.' },
+    layers: ['Fixture'], packages: ['kol-media-client', 'kol-component'], optIns: [], consumer: 'Nothing — it stands in for the repo’s own client. Its verbs are the contract the real client meets.' },
   { name: 'workshop-fixture', layer: 'fixture', what: 'An invented corpus — spaces, a component tree, vault docs with frontmatter and tags — for the workshop, markdown and search apps.',
     layers: ['Fixture'], packages: ['kol-markdown', 'kol-search'], optIns: [], consumer: 'Nothing — it stands in for the repo’s own content.' },
 ]

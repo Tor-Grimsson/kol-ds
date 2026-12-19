@@ -1,41 +1,121 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { Schedule } from '@kolkrabbi/kol-component'
+import { KanbanColumn, TaskCard } from '@kolkrabbi/kol-dashboards'
 import FolioDashboard from '@kolkrabbi/kol-folio/dashboard'
 
+const pad = (n) => String(n).padStart(2, '0')
+const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+const TODAY = new Date()
+const MONDAY = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() - ((TODAY.getDay() + 6) % 7))
+const day = (i) => iso(new Date(MONDAY.getFullYear(), MONDAY.getMonth(), MONDAY.getDate() + i))
+const T = (TODAY.getDay() + 6) % 7
+const HOUR = 36e5
+
 const LANES = [
-  { id: 'lobby', title: 'Lobby', tasks: [
-    { id: 1, title: 'Draft the spring catalogue', group: 'Brief', date: '2026-12-18' },
-    { id: 2, title: 'Collect cover references', group: 'Todo' },
-    { id: 3, title: 'Book the print proof', group: 'Other', date: '2026-12-20' },
+  { id: 'backlog', title: 'Backlog', tasks: [
+    { id: 1, title: 'Order paper samples for the winter prints', source: 'Backlog' },
+    { id: 2, title: 'Write the case study for the bakery identity', source: 'Backlog' },
+  ] },
+  { id: 'todo', title: 'Todo', tasks: [
+    { id: 3, title: 'Reply to the gallery about the spring show', source: 'Todoist' },
+    { id: 4, title: 'Test the new grid on a phone', source: 'Todoist' },
+    { id: 5, title: 'Renew the font licence', source: 'Other' },
   ] },
   { id: 'doing', title: 'Doing', tasks: [
-    { id: 4, title: 'Set the type for chapter two', group: 'Brief', date: '2026-12-15' },
-    { id: 5, title: 'Index the image library', group: 'Todo' },
+    { id: 6, title: 'Draw the bakery logo in three weights', source: 'Ferrow Works' },
+    { id: 7, title: 'Set the winter catalogue, all sixteen pages', source: 'Ferrow Works' },
+    { id: 8, title: 'Fix the shop checkout', source: 'Ferrow Works' },
   ] },
   { id: 'done', title: 'Done', tasks: [
-    { id: 6, title: 'Pick the paper stock', group: 'Other', date: '2026-12-10' },
-    { id: 7, title: 'Write the colophon', group: 'Todo', date: '2026-12-09' },
+    { id: 9, title: 'Send the invoice', source: 'Other' },
+    { id: 10, title: 'Back up the archive', source: 'Other' },
   ] },
 ]
 
+const EVENTS = [
+  { id: 'e1', date: day(0), time: '10:00', end: '11:00', label: 'Planning' },
+  { id: 'e2', date: day(1), time: '12:00', end: '13:00', label: 'Lunch' },
+  { id: 'e3', date: day(2), time: '09:00', end: '10:00', label: 'Print check' },
+  { id: 'e4', date: day(T), time: '10:00', end: '11:00', label: 'Stand-up' },
+  { id: 'e5', date: day(T), time: '13:00', end: '15:00', label: 'Client review' },
+  { id: 'e6', date: day(4), time: '14:00', end: '15:00', label: 'Type crit' },
+  { id: 'e7', date: day(5), time: '11:00', end: '12:00', label: 'Market' },
+]
+
+const PULSE = {
+  week: { visitors: 412, before: 365 },
+  today: 58,
+  apps: [
+    { label: 'Website', visitors: 240, before: 198 },
+    { label: 'Shop', visitors: 96, before: 104 },
+    { label: 'Docs', visitors: 48, before: 41 },
+    { label: 'Journal', visitors: 20, before: 17 },
+    { label: 'Labs', visitors: 8, before: 5 },
+  ],
+  deploys: [
+    { project: 'website', source: 'v2.14', state: 'READY', created: TODAY - HOUR },
+    { project: 'shop', source: 'v1.8', state: 'ERROR', created: TODAY - 3 * HOUR },
+    { project: 'docs', source: 'v0.31', state: 'READY', created: TODAY - 7 * HOUR },
+    { project: 'journal', source: 'v1.2', state: 'READY', created: TODAY - 25 * HOUR },
+    { project: 'labs', source: 'v0.9', state: 'READY', created: TODAY - 48 * HOUR },
+  ],
+}
+
+const PROJECTS = [{ id: 'p1', title: 'Winter prints', done: 5, all: 8 }, { id: 'p2', title: 'Bakery identity', done: 2, all: 6 }]
+
+let nextId = 100
+
+function Lanes({ lanes }) {
+  return (
+    <div className="grid grid-cols-4 gap-4 items-start p-6">
+      {lanes.map((l) => (
+        <KanbanColumn key={l.id} title={l.title} count={l.tasks.length}>
+          {l.tasks.map((t) => <TaskCard key={t.id} size="sm" title={t.title} done={!!t.done} />)}
+        </KanbanColumn>
+      ))}
+    </div>
+  )
+}
+
 export default function FixtureDashboard() {
-  const [done, setDone] = useState(() => new Set([6, 7]))
-  const toggle = (_lane, id) => setDone((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n })
-  const lanes = LANES.map((l) => ({ ...l, tasks: l.tasks.map((t) => ({ ...t, chip: t.date ? undefined : 'S', done: done.has(t.id) })) }))
-  const open = LANES.flatMap((l) => l.tasks).filter((t) => !done.has(t.id)).length
+  const [tasks, setTasks] = useState(() => LANES.flatMap((l) => l.tasks.map((t) => ({ ...t, lane: l.id }))))
+  const [events, setEvents] = useState(EVENTS)
+  const [projects, setProjects] = useState(PROJECTS)
+  const lanes = useMemo(() => LANES.map((l) => ({ ...l, tasks: tasks.filter((t) => t.lane === l.id) })), [tasks])
+
+  const lists = { task: [tasks, setTasks], event: [events, setEvents], project: [projects, setProjects] }
+  const put = (kind, next, prev) => {
+    const set = lists[kind][1]
+    if (kind === 'project' && next.index !== prev.index) {
+      set((ps) => { const rest = ps.filter((p) => p.id !== prev.id); const { index, ...p } = next; rest.splice(index, 0, p); return rest })
+      return
+    }
+    set((xs) => xs.map((x) => (x.id === prev.id ? { ...next, index: undefined } : x)))
+  }
+  const add = (kind, item) => lists[kind][1]((xs) => [...xs, { ...item, id: nextId++ }])
+  const remove = (kind, item) => lists[kind][1]((xs) => xs.filter((x) => x.id !== item.id))
+
+  const tabs = [
+    { value: 'wall', label: 'Wall', icon: 'layout-dashboard' },
+    { value: 'projects', label: 'Projects', icon: 'folder', element: <Lanes lanes={lanes} /> },
+    { value: 'calendar', label: 'Calendar', icon: 'calendar', element: <div className="p-6"><Schedule date={TODAY} today={iso(TODAY)} events={events.map((e) => ({ date: e.date, label: e.label, time: e.time }))} /></div> },
+  ]
+
   return (
     <FolioDashboard
-      name="Studio / Dashboard"
+      wall
+      name="Ferrow Works / Dashboard"
       status={{ label: 'Saved', icon: 'check' }}
-      menuItems={[{ label: 'Rename', onPress: () => {} }, { label: 'Duplicate', onPress: () => {} }]}
+      tabs={tabs}
       lanes={lanes}
-      onToggle={toggle}
-      project={{ eyebrow: 'Project', status: 'Active', title: 'Spring catalogue', description: "The season's prints, set and proofed.",
-        progress: { label: 'Completion', pct: 40, note: '2 / 5 done' }, action: 'Details', onAction: () => {} }}
-      today="2026-12-15"
-      events={[{ date: '2026-12-15', label: 'Chapter two type', time: '10:00' }, { date: '2026-12-18', label: 'Catalogue draft due' }]}
-      running={[{ label: 'Spring catalogue', meta: 'Week 3 of 6', range: '1 Dec – 12 Jan' }]}
-      footer={{ start: `${open} open tasks`, end: ['Briefs', 'Todos', 'Other'] }}
-      action={{ label: 'New task', onPress: () => {} }}
+      events={events}
+      pulse={PULSE}
+      projects={projects}
+      onAdd={add}
+      onEdit={put}
+      onMove={put}
+      onToggle={put}
+      onRemove={remove}
     />
   )
 }

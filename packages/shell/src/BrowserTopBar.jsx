@@ -1,4 +1,5 @@
 import { Breadcrumb, Button } from '@kolkrabbi/kol-component'
+import { useBrowserMenu } from './browserMenu.js'
 
 /* taxonomy-ok: organism, a browser page's top bar: the way back, the breadcrumb and the page's actions */
 /**
@@ -7,10 +8,13 @@ import { Breadcrumb, Button } from '@kolkrabbi/kol-component'
    (Create, Share, the adjust icon, the star). crumbs: KOL's Breadcrumb items, strings or { label, onPress }. lead: a node before the breadcrumb (Home's KOL mark and
    its one menu, round 4 W12: Home has no top rail, so the way out sits here).
    nav { back, forward } (plan 93 2.2, his pictures 08 to 10 measured): Figma's two arrows before the breadcrumb, each a
-   24 button, the first 20 in, touching, the breadcrumb 8 after them (76 in); a missing handler dims its arrow. */
+   24 button, the first 20 in, touching, the breadcrumb 8 after them (76 in); a missing handler dims its arrow.
+   Under 768 in CatalogPage's browser frame it leads with the Menu button that opens the frame's sidebar as a Rail. */
 export default function BrowserTopBar({ crumbs = [], lead, nav, actions }) {
+  const menu = useBrowserMenu()
   return (
     <header className={`flex h-[49px] shrink-0 items-center gap-4 ${nav ? 'pl-5' : 'pl-8'} pr-8 max-md:order-first max-md:gap-2 max-md:px-4`} data-browser-top-bar>
+      {menu && <Button size="xs" iconOnly="hamburger" aria-label="Menu" aria-expanded={menu.open} onClick={menu.onOpen} className="shrink-0" />}
       {lead}
       <div className="flex min-w-0 flex-1 items-center gap-2">
         {nav && (

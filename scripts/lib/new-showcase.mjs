@@ -118,6 +118,7 @@ const off = (names, why) => Object.fromEntries(names.split(/\s+/).filter(Boolean
 
 /** Parts deliberately not on the new showcase, each with its reason. */
 export const OFF_SHOWCASE = {
+  ...off('A4Pages', 'a print part: content over A4 sheets, drawn by Folio\'s Resume and kol-branding\'s kit preview'),
   ...off(`ConstructionForm ConstructionFrameLine ConstructionGuide ConstructionAnchor ConstructionDimension ConstructionUnitBlock
     CurveOverlay IconPlate KeylineGuide FpsChip CodeCell CropOverlay OverlayShapeHandles OverlayGradientHandles OverlayLineSwell
     OverlayKineticElement OverlaySoftforms OverlayLetterTool OverlayCropChip FindBar StatusBar SelectionOverlay PageControls FieldRow
@@ -155,6 +156,7 @@ export const OFF_SHOWCASE = {
     DetailsOverlay ChangeBadge DeltaBadge Behaviours GoalsTable ColorKey RecordsTable SectionHead TaskCard SourceCard CaptureCard
     KanbanColumn ProjectCard ContinueCard LiveCard Candlestick SegmentBar DashboardGrid GridCard CalendarIcon MetricsDashboard`,
   'kol-dashboards: a dashboard\'s cards and frame; apps/metric draws them, the Chart page shows the charts'),
+  ...off('DashboardWall', 'kol-dashboards: a whole screen for a big monitor; the Folio demo draws it at /dashboard (plan 6.4)'),
   ...off('Folio Rich ToolRow CommandPalette', 'kol-folio: the texts app and its writer; apps/folio runs it'),
   ...off(`SiteLayout Layout PageSection PortalFooter ScrollToTop PageHero SiteHero CategoryPage MarkdownPage DocumentIndex IndexCard
     DocumentHeader WebsiteLayout WebsiteNavbar TakeoverMenu WebsiteFooter CursorOverlay CursorTrail`,
@@ -178,7 +180,6 @@ export const OFF_SHOWCASE = {
     CatalogPage CatalogGrid SettingsShortcuts AppHub HubHome AccountForm SignInPage HubSettings HubDev AppStudio StudioCreate
     StudioCreateAction StudioDetail`,
   'kol-shell: an app\'s own screen or frame (editor, docs site, hub, catalog, studio, phone screens); the apps draw them'),
-  ...off('DiagonalMarqueeRiver PriceDisplay PrintsGrid PrintBuyButton', 'kol-store: storefront parts; kol-website\'s shop draws them'),
   ...off(`DocumentationReader DocsArticle DocsHeader DocsFrontmatter DocTable DocFigure TagModeGate ExhibitSidebar ExhibitCard
     ExhibitLinkCard SearchPage ResultRow`,
   'kol-workshop: the docs viewer, its shell and tag system; a docs site draws them'),

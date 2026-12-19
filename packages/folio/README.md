@@ -29,6 +29,7 @@ import { Folio } from '@kolkrabbi/kol-folio'
 - A page's `element` is a component or a node, drawn at `${path}/*`. It may hold its own nested `<Routes>`, with paths relative to the page's.
 - `children` are rows under it, two levels deep. A page with no `element` opens its first child; a child with no `element` is a route inside its parent's.
 - A string is one of Folio's own places (`'resume'`, `'print'`, `'workbox'`) or a shelf's id; it moves into the list. An id the library does not have is left out. Folio's Resume and a `resume` shelf share an id: the string means the place, and the shelf stays under Shelves.
+- One of Folio's own places with `children` is `{ id, children }`, no `path`: it moves into the list as the string does, and the host's pages follow its own rows. `{ id: 'resume', children: [{ label: 'Applications', path: '/resume/applications', element: Applications }] }` puts Applications under Resume.
 - A document's address wins over a page's, so `/prints` can be a page while `/prints/01-overview` is a document.
 
 The frame is the Chassis: `docs/documentation/04-compositions/29-chassis.md` in kol-ds-ui.
@@ -37,9 +38,9 @@ The frame is the Chassis: `docs/documentation/04-compositions/29-chassis.md` in 
 
 `account` is `{ name, initial, picture, menu }`: the chip at the rail's foot. `menu` is the host's rows, `[{ label, icon?, onPress }]`, drawn in the chip's menu after Folio's own (Sign out is one); Folio does no signing in.
 
-`@kolkrabbi/kol-folio/dashboard` is Folio's dashboard as one component taking data: `name`, `status`, `lanes`, `onToggle`, `project`, `week`, `onWeek`, `today`, `events`, `running`, `footer`, `tabs` (a tab with `element` draws the host's body under the bar), `tab`, `onTab`, `action`. It fetches nothing and needs `@kolkrabbi/kol-dashboards` installed; the props are documented in `src/FolioDashboard.jsx`.
+`@kolkrabbi/kol-folio/dashboard` is Folio's dashboard as one component taking data: `name`, `status`, `lanes`, `onToggle`, `project`, `week`, `onWeek`, `today`, `events`, `running`, `footer`, `tabs` (a tab with `element` draws the host's body under the bar), `tab`, `onTab`, `action`, and `wall`, which draws the board as kol-dashboards' `DashboardWall` (one screen for a big monitor; its props pass through). It fetches nothing and needs `@kolkrabbi/kol-dashboards` installed; the props are documented in `src/FolioDashboard.jsx`.
 
-The client's contract is in `src/client.js`: `list`, `read`, `save`, `create`, `convert`, `meta`, `upload`, `assetUrl`, and the optional `check`.
+The client's contract is in `src/client.js`: `list`, `read`, `save`, `create`, `convert`, `meta`, `upload`, `assetUrl`, and the optional `check`. Resume's PDF button uses three more, all optional: `pdf({ path, name })` answers the sheet at `path` as a PDF `Blob`, or `{ faults }` (without it, the browser's print window opens on the same sheet); `links(urls)` answers `{ offline, links: [{ url, dead, why }] }` for the check; `sent({ key, name, blob })` keeps the PDF an application was sent with.
 
 In the host's stylesheet, after kol-theme:
 

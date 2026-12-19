@@ -7,7 +7,7 @@ import BRIEF from 'layouts-fixture/documents/field-manual-brief.md?raw'
 import ChessApparatus from '../../../showcase/src/sets/chess-apparatus.jsx'
 import { FRAMES, siteTree } from './nav.js'
 
-const previews = import.meta.glob('../../../showcase/src/previews/{SectionText,DocumentIndex,Notes,MediaLibrary,TimeSet,HubHome,HubSettings,HubDev,StudioCreate,StudioDetail,SettingsScaffold,EditorShell,MetricsDashboard,SearchPage,ExhibitOverview,ExhibitPage,StackHero,ArticleHeader,StickyNavCard,ContentCollection,FeaturedCarousel,FeatureSplit,NewsletterBand,CtaGlobal,ProductDetailLayout,PrintsGrid}.jsx')
+const previews = import.meta.glob('../../../showcase/src/previews/{SectionText,DocumentIndex,Notes,MediaLibrary,TimeSet,HubHome,HubSettings,HubDev,StudioCreate,StudioDetail,SettingsScaffold,EditorShell,MetricsDashboard,SearchPage,ExhibitOverview,ExhibitPage,StackHero,ArticleHeader,StickyNavCard,ContentCollection,FeaturedCarousel,FeatureSplit,NewsletterBand,CtaGlobal}.jsx')
 const previewOf = (name) => previews[`../../../showcase/src/previews/${name}.jsx`]
 
 const { brand, logoSources, business, assets } = VOYAGER

@@ -1,5 +1,13 @@
 # @kolkrabbi/kol-hardware
 
+## 0.13.7 — 2026-12-19
+
+- Every Button here passes `variant` in place of `tone` (outline, ghost, and `primary` as `secondary`, the same look), so a rack page shows no KOL warning (HardwareButtonTone, kol-fxr). Peer `@kolkrabbi/kol-component` >=0.457.0.
+
+## 0.13.6 — 2026-12-19
+
+- ModulePatch's Load and Save fit the 6 HP row (80): each `min-w-0 px-1`, the words whole.
+
 ## 0.13.5 — 2026-12-16
 
 - ModuleRecorder's REC button asks for `variant="destructive"`; it looks the same and no longer warns in dev.

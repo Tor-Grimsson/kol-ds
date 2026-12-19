@@ -34,6 +34,7 @@ import LabeledControl from './LabeledControl.jsx'
  * @param {Object}                              [style]                    on the outer box; set `--kol-slider-track` or `--kol-slider-playhead` here
  * @param {string}                              [id]                       the track's id, so a label elsewhere reaches it (Field sets it); on `dual`, the low end's
  * @param {string}                              [aria-label]               its name, when there is no label
+ * @param {Function}                            [onDragState]              `(on) => void`, a finger's drag starting and ending; on a touch screen the row takes the finger, slower the further it is off the track
  * @param {string}                              [className]                extra classes
  */
 const Slider = ({
@@ -66,6 +67,7 @@ const Slider = ({
   stops,
   id,
   'aria-label': ariaLabel,
+  onDragState,
 }) => {
   const ownId = useId()
   const sliderId = id ?? ownId
@@ -101,6 +103,60 @@ const Slider = ({
   useEffect(() => { if (!editing) setDraft(displayValue) }, [displayValue, editing])
 
   const trackRef = useRef(null)
+  const rangeRef = useRef(null)
+  const touch = useRef(null)
+  const [drag, setDrag] = useState(null)
+  const live = useRef({})
+  live.current = { value, min, max, step, onChange, onDragState }
+
+  const onTouchDown = (e) => {
+    if (e.pointerType !== 'touch' || touch.current || disabled || !onChange) return
+    if (!window.matchMedia('(pointer: coarse)').matches || e.target.closest('button, input:not([type=range]), a')) return
+    const input = rangeRef.current
+    if (!input) return
+    const r = input.getBoundingClientRect()
+    if (e.clientX < r.left - 8 || e.clientX > r.right + 8) return
+    const pad = parseFloat(getComputedStyle(input).paddingLeft) || 0
+    const s = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, left: r.left + pad, width: r.width - 2 * pad, mid: r.top + r.height / 2, at: value, on: false }
+    touch.current = s
+    const put = (v) => {
+      const { min: lo, max: hi, step: st, onChange: set } = live.current
+      const dec = String(st).split('.')[1]?.length ?? 0
+      set(Number(Math.min(hi, Math.max(lo, lo + Math.round((v - lo) / st) * st)).toFixed(dec)))
+    }
+    const move = (ev) => {
+      if (ev.pointerId !== s.id) return
+      if (!s.on) {
+        const dx = Math.abs(ev.clientX - s.x0)
+        if (dx < 5 || dx < Math.abs(ev.clientY - s.y0)) return
+        s.on = true
+        s.x = ev.clientX
+        live.current.onDragState?.(true)
+        setDrag({ speed: 1 })
+      }
+      const { min: lo, max: hi } = live.current
+      const d = Math.abs(ev.clientY - s.mid)
+      const speed = d <= 16 ? 1 : d <= 40 ? 1 - 0.5 * (d - 16) / 24 : d <= 120 ? 0.5 - 0.4 * (d - 40) / 80 : 0.1
+      s.at = Math.min(hi, Math.max(lo, s.at + (ev.clientX - s.x) / s.width * (hi - lo) * speed))
+      s.x = ev.clientX
+      setDrag({ speed })
+      put(s.at)
+    }
+    const end = (ev) => {
+      if (ev.pointerId !== s.id) return
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', end)
+      window.removeEventListener('pointercancel', end)
+      touch.current = null
+      if (s.on) { setDrag(null); live.current.onDragState?.(false); return }
+      if (ev.type !== 'pointerup' || Math.hypot(ev.clientX - s.x0, ev.clientY - s.y0) > 5) return
+      const { min: lo, max: hi } = live.current
+      put(lo + Math.min(1, Math.max(0, (ev.clientX - s.left) / s.width)) * (hi - lo))
+    }
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', end)
+    window.addEventListener('pointercancel', end)
+  }
 
   const seekTo = useCallback(
     (clientX) => {
@@ -172,12 +228,12 @@ const Slider = ({
     <label htmlFor={sliderId} style={fontSize ? { fontSize } : undefined}>{label}</label>
   )
   const labelClass = `kol-helper-12 text-strong ${disabled ? 'opacity-50' : ''}`.trim()
-  const row = ({ className: cls, style: st, onClick, children }) => {
-    if (!label) return <div className={cls} style={st} onClick={onClick}>{children}</div>
+  const row = ({ className: cls, style: st, onClick, children, ...more }) => {
+    if (!label) return <div className={cls} style={st} onClick={onClick} {...more}>{children}</div>
     const outer = cls.split(/\s+/).filter((c) => !/^(control-slider|control-slider--input|shadow-none|h-7)$/.test(c)).join(' ')
     return (
       <LabeledControl horizontal label={labelEl} labelWidth="fit-content" labelClass={labelClass}
-        className={`${/(^|\s)(hidden|block|flex|inline-flex|grid)(?=\s|$)/.test(outer) ? '' : 'inline-flex'} gap-3 ${outer}`} style={st} onClick={onClick}>
+        className={`${/(^|\s)(hidden|block|flex|inline-flex|grid)(?=\s|$)/.test(outer) ? '' : 'inline-flex'} gap-x-3 ${outer}`} style={st} onClick={onClick} {...more}>
         <div className={`flex w-full ${cls.split(/\s+/).filter((c) => /^(control-slider|control-slider--input|shadow-none|h-7)$/.test(c)).join(' ')}`}>{children}</div>
       </LabeledControl>
     )
@@ -257,6 +313,7 @@ const Slider = ({
 
   const rangeInput = (
     <input
+      ref={rangeRef}
       id={sliderId}
       type="range"
       min={min}
@@ -306,7 +363,13 @@ const Slider = ({
       </> })
   }
 
-  return row({ className: `control-slider shadow-none ${readoutKind === 'input' ? 'control-slider--input' : ''} ${scrub ? 'h-7' : ''} ${className}`, style, onClick: onAltReset, children: <>
+  const touchRow = scrub ? {} : {
+    'data-slider-touch': '',
+    'data-slider-drag': drag ? '' : undefined,
+    'data-slider-speed': drag && drag.speed < 1 ? `${Math.round(drag.speed * 100)} %` : undefined,
+    onPointerDown: onTouchDown,
+  }
+  return row({ className: `control-slider shadow-none ${readoutKind === 'input' ? 'control-slider--input' : ''} ${scrub ? 'h-7' : ''} ${className}`, style, onClick: onAltReset, ...touchRow, children: <>
       {range}
       {readoutNode}
     </> })

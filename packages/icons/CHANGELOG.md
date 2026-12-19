@@ -1,5 +1,9 @@
 # @kolkrabbi/kol-icons
 
+## 0.83.0 — 2026-12-19
+
+- `corner-top-left`, `corner-top-right`, `corner-bottom-left` and `corner-bottom-right` are redrawn as one round quarter (radius 12, legs 3), as in `corner-independent`; they read as a bracket before.
+
 ## 0.82.2 — 2026-12-16
 
 - `cuts.json` lists `bookmark-solid` as solid.

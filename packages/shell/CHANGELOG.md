@@ -1,5 +1,16 @@
 # @kolkrabbi/kol-shell
 
+## 0.175.0 — 2026-12-19
+
+- BrowseControls' grid or list switch draws as joined icons (ToggleGroup `icons`) in place of the filled two-cell group (BrowseViewSwitchLook, kol-fxr). Peer `@kolkrabbi/kol-component` >=0.458.0.
+
+## 0.174.0 — 2026-12-19
+
+- Peers: `@kolkrabbi/kol-component` >=0.457.0, `@kolkrabbi/kol-theme` >=0.298.0.
+- MenuBar: `variant="capsule"` is deprecated (warns once in dev) and draws the bar; its menus carry `kol-menubar-menu`.
+- `CatalogPage browser` on a phone (BrowserMenuOnPhone, kol-website): under 768 the page comes first and the `sidebar` is a left Rail opened by `BrowserTopBar`'s new Menu button; a tap on a row closes it, scrolls the page to its top and focuses it; Escape and a tap outside close it. `home` keeps the sidebar in the column above the page. 768 and wider unchanged.
+- kol-fxr's phone set: `PhoneRail`, `PhoneTopBar`, `PhoneButton`, `PhoneCatalog` and `PhoneHoldButton`, a phone's editing screen with one rail over the picture at three rests. `MobileScreen`'s top is `max(8px, env(safe-area-inset-top))`, was a fixed 47 (MobileScreenSafeArea).
+
 ## 0.173.0 — 2026-12-17
 
 - `applyStyle`/`useStyle`: the word `default` is stamped as `data-theme-variant="classic"` (no attribute now draws kolbox). The Style choice reads Classic and Kolbox.

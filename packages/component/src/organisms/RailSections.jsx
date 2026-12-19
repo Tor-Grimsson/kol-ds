@@ -8,6 +8,7 @@ import Dropdown from '../molecules/Dropdown.jsx'
 import FieldPair from '../molecules/FieldPair.jsx'
 import InputMode from '../molecules/InputMode.jsx'
 import { Tooltip } from '../utilities/Popover.jsx'
+import { readSum } from '../hooks/sum.js'
 import {LabeledControlSection } from './SettingsPanel.jsx'
 
 /* taxonomy-ok: organism — an editor right rail's sections (Position, Layout, Appearance) and their small parts */
@@ -22,7 +23,8 @@ import {LabeledControlSection } from './SettingsPanel.jsx'
  *   RailHeadAct      the selection head's icon button at its own size, its label under it
  *   RailHeadSplit    the selection head's boolean: the operation and the ⌄ that opens the menu
  *   RailDim          a group of controls dimmed with its reason, one tip over the group
- *   RailField        a number cell (`onCommit(n)`; text that is not a number is dropped); a string `trailing` is its unit
+ *   RailField        a number cell (`onCommit(n)`; a sum such as `100*2` is read, text that is no sum is dropped); a string
+ *                    `trailing` is its unit; dragging its lead or icon sideways changes the number (`onScrubStart`, `onScrubEnd`)
  *   RailFieldMode    W or H with its sizing (`sizing: { modes, mode, onMode }`)
  *   RailAlignment    the alignment strips (`onAlign(axis, mode)`)
  *   RailPosition     alignment, X and Y, rotation, rotate 90 and the flips
@@ -34,7 +36,7 @@ import {LabeledControlSection } from './SettingsPanel.jsx'
  *   RailStrokeLine   the stroke's position and weight, its settings and Individual sides
  */
 
-const num = (raw) => { const n = parseFloat(raw); return Number.isFinite(n) ? n : null }
+const num = readSum
 
 export const RailAct = ({ className = '', icon, label, lit, reason, ...props }) => {
   const btn = <Button iconOnly={icon} aria-label={label} pressed={lit} {...props} disabled={!!reason || props.disabled} className={`size-4! rounded-xs ${className}`}/>
@@ -73,6 +75,7 @@ export function RailField({ value, onCommit, lead, icon, trailing, ...rest }) {
       onCommit={(text) => { const n = num(text); if (n != null) onCommit?.(n) }}
       className="w-full"
       hug
+      scrub
       {...rest}
     />
   )

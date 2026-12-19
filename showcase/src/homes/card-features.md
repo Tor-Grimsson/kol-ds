@@ -3,13 +3,12 @@ title: Features
 type: index
 status: active
 created: 2026-09-30
-updated: 2026-09-30
+updated: 2026-12-19
 description: A section that lists what a product does
 tags:
   - domain/cards
   - domain/compositions
   - domain/layout
-  - domain/store
 ---
 
 # Features

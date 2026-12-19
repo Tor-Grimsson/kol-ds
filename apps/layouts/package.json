@@ -25,7 +25,6 @@
     "@kolkrabbi/kol-notes": "workspace:*",
     "@kolkrabbi/kol-search": "workspace:*",
     "@kolkrabbi/kol-shell": "workspace:*",
-    "@kolkrabbi/kol-store": "workspace:*",
     "@kolkrabbi/kol-styleguide": "0.33.0",
     "@kolkrabbi/kol-theme": "workspace:*",
     "@kolkrabbi/kol-workshop": "workspace:*",

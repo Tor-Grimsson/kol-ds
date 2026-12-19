@@ -22,7 +22,6 @@ Everything assembled FROM components — blocks, sets, shells, and the seven dom
 | [[02-shells\|Reference shells]] | The documented app shells, and their uses |
 | [[03-slug-composition-gallery\|Composition gallery]] | How a slug page lists its components |
 | [[04-workshop-system\|Workshop system]] | The handrolled docs subsystem in kol-workshop |
-| [[06-store-system\|Store system]] | The commerce and storefront package |
 | [[07-content-system\|Content system]] | The two Sanity CMS streams, stack and work |
 | [[08-chess-system\|Chess system]] | Board, pieces, and the play/analysis apparatus |
 | [[09-dashboards-system\|Dashboards system]] | Hand-rolled SVG charts and the dashboard grid |

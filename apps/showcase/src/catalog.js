@@ -33,6 +33,7 @@ export const SECTIONS = [
       Analog: ['FlipToggle', 'JackSocket', 'Knob', 'LED', 'XYPad'],
       Time: ['Timecode', 'TimelineDock', 'TimeStrip'],
       Foundry: ['GlyphMetrics', 'TypeTester', 'VariableLoader', 'VariablePlayer'],
+      Phone: ['PhoneRail'],
     }),
   },
   {
